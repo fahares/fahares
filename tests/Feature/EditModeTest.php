@@ -219,7 +219,7 @@ class EditModeTest extends TestCase
             \DB::table('role_permissions')->insertOrIgnore(['role' => 'editor', 'permission' => 'subjects.edit']);
             \App\Auth\Permissions::flush();
             $page = $this->actingAs($editor)->get(route('catalogers.show', $cataloger))->assertOk();
-            foreach (['title_prefix+nickname', 'birth_year_solar+death_year_solar+birth_year_hijri+death_year_hijri', 'meta__specialty', 'meta__birth_place+meta__death_place+meta__resting_place'] as $key) {
+            foreach (['birth_year_solar+death_year_solar+birth_year_hijri+death_year_hijri', 'meta__specialty', 'meta__birth_place+meta__death_place+meta__resting_place'] as $key) {
                 $page->assertSee('data-inline-key="cataloger.' . $cataloger->id . '.' . $key . '"', false);
             }
 

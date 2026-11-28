@@ -10,7 +10,8 @@ use Illuminate\Http\Request;
 
 /**
  * The catalogers of the panel: list, create (backlog item 40) and edit. One form serves both, with the profile fields
- * of the public page: title, nickname, years, bio, avatar, the link to a person, and the profile kept in metadata.
+ * of the public page: years, bio, avatar, the link to a person, and the profile kept in metadata. The title and the
+ * short name («عنوان»، «شهرت») were dropped by the user's decision (step 14.463).
  */
 class CatalogerController extends Controller
 {
@@ -71,8 +72,6 @@ class CatalogerController extends Controller
 
         return $request->validate([
             'name' => 'required|string|max:255',
-            'title_prefix' => 'nullable|string|max:100',
-            'nickname' => 'nullable|string|max:150',
             'birth_year_solar' => $year,
             'death_year_solar' => $year,
             'birth_year_hijri' => $year,
@@ -89,7 +88,7 @@ class CatalogerController extends Controller
 
     private function fill(Cataloger $cataloger, array $validated, Request $request): void
     {
-        foreach (['name', 'title_prefix', 'nickname', 'birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri', 'bio', 'person_id'] as $column) {
+        foreach (['name', 'birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri', 'bio', 'person_id'] as $column) {
             $value = $validated[$column] ?? null;
             $cataloger->{$column} = is_string($value) ? (trim($value) === '' ? null : trim($value)) : $value;
         }

@@ -29,8 +29,6 @@ class AdminCatalogersTest extends TestCase
 
         $this->actingAs($this->admin)->post('/admin/catalogers', [
             'name' => 'محمدتقی دانش‌پژوه',
-            'title_prefix' => 'استاد',
-            'nickname' => ' دانش‌پژوه ',
             'death_year_solar' => 1375,
             'person_id' => $person->id,
             'meta' => [
@@ -44,8 +42,6 @@ class AdminCatalogersTest extends TestCase
 
         $made = Cataloger::where('name', 'محمدتقی دانش‌پژوه')->latest('id')->first();
         $this->assertSame(\Illuminate\Support\Str::slug('محمدتقی دانش‌پژوه', '-', null) . '-2', $made->slug);
-        $this->assertSame('استاد', $made->title_prefix);
-        $this->assertSame('دانش‌پژوه', $made->nickname);
         $this->assertSame(1375, $made->death_year_solar);
         $this->assertSame($person->id, $made->person_id);
         $this->assertSame([

@@ -35,13 +35,7 @@
         {{-- the rest of the panel's form in the edit mode (step 14.462): an empty line shows only there --}}
         @php
             $edit = fn (array $columns, ?string $label = null) => \App\Support\EditMode::editor('cataloger', $cataloger, $columns, $label);
-            $titles = array_filter([$cataloger->title_prefix ? 'عنوان: ' . $cataloger->title_prefix : null, $cataloger->nickname ? 'مشهور به ' . $cataloger->nickname : null]);
         @endphp
-        {{-- the panel's title and short name are not on the public page: this line is the edit mode's only --}}
-        <p class="text-sm text-muted" x-show="$store.edit.on" x-cloak data-cataloger-titles>
-            {{ $titles ? implode(' · ', $titles) : 'عنوان و نام مشهور: ثبت نشده' }}
-            <x-edit.pencil :editor="$edit(['title_prefix', 'nickname'], 'عنوان و نام مشهور')" />
-        </p>
         <p class="text-base text-muted" @unless($cataloger->life_years_text) x-show="$store.edit.on" x-cloak @endunless data-cataloger-years>
             {{ $cataloger->life_years_text ? Fa::digits($cataloger->life_years_text) : 'سال‌های زندگی: ثبت نشده' }}
             <x-edit.pencil :editor="$edit(['birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri'], 'سال‌های زندگی')" />

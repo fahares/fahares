@@ -23,9 +23,7 @@ final class EditMode
         'cataloger' => [Cataloger::class, 'catalogers.edit', [
             'name' => ['نام فهرست‌نگار', 'text', ['required', 'string', 'max:255']],
             'bio' => ['زندگی‌نامه و کارنامه', 'textarea', ['nullable', 'string', 'max:20000']],
-            // the rest of the panel's form (step 14.462): titles, years, and the profile kept in metadata
-            'title_prefix' => ['عنوان پیش از نام', 'text', ['nullable', 'string', 'max:100']],
-            'nickname' => ['نام مشهور', 'text', ['nullable', 'string', 'max:150']],
+            // the rest of the panel's form (step 14.462): years, and the profile kept in metadata
             'birth_year_solar' => ['سال تولد (شمسی)', 'year', ['nullable', 'integer', 'min:1', 'max:2100']],
             'death_year_solar' => ['سال وفات (شمسی)', 'year', ['nullable', 'integer', 'min:1', 'max:2100']],
             'birth_year_hijri' => ['سال تولد (قمری)', 'year', ['nullable', 'integer', 'min:1', 'max:2100']],

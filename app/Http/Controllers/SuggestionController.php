@@ -187,7 +187,7 @@ class SuggestionController extends Controller
             $q = trim((string) $request->query('q', ''));
             $id = \App\Http\Controllers\Admin\SuggestionController::recordId('cataloger', $q);
             $records = $id ? \App\Models\Cataloger::whereKey($id)->get() : (mb_strlen($q) < 2 ? collect()
-                : \App\Models\Cataloger::where(fn ($w) => $w->where('name', 'like', "%{$q}%")->orWhere('nickname', 'like', "%{$q}%"))
+                : \App\Models\Cataloger::where('name', 'like', "%{$q}%")
                     ->orderByDesc('volumes_count')->limit(10)->get());
 
             return response()->json($records->map(fn ($r) => SuggestionRegistry::describe($r))->values());
