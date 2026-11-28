@@ -69,7 +69,16 @@ class Work extends Model
         'probably_heterogeneous' => ['ظاهراً غیر همانند', 'نسخه‌های این مدخل ظاهراً متن‌هایی جدا با عنوانی یکسان‌اند'],
         'unidentified' => ['ناشناخته', 'اثر در فهرست شناسایی نشده است'],
         'similarity_unknown' => ['همانندی نامعلوم', 'معلوم نیست نسخه‌های این مدخل یک متن‌اند'],
+        // «بعضاً همانند» of the catalogue, and a genre heading that gathers many works (step 14.467, backlog item 130)
+        'partly_similar' => ['بعضاً همانند', 'برخی نسخه‌های این مدخل یک متن‌اند و برخی نه'],
+        'collective' => ['مدخل گردآورنده', 'زیر این عنوان نسخه‌های آثار گوناگونی از یک گونه آمده است'],
     ];
+
+    /**
+     * Entry statuses whose copies are not known to be one text (step 14.467): the oldest copy dates its own text, not
+     * «the work», so a work of more than one copy gets no estimated date of composition (EstimateDatesCommand).
+     */
+    public const UNDATED_ENTRY_STATUSES = ['heterogeneous', 'probably_heterogeneous', 'unidentified', 'similarity_unknown', 'partly_similar', 'collective'];
 
     protected static function primaryContributorPivot(): array
     {
