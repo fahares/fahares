@@ -19,6 +19,10 @@ use Illuminate\Support\Facades\DB;
  * where a biography names no city for one of those three but a country or a region («من أهل خوارزم», «ولد بالهند»),
  * that is proposed (step 14.380); not for a person who already has a city of that kind, of any status.
  *
+ * A reading a reviewer judged under another kind is known too (backlog item 169): «سفر به اصفهان» approved as «تحصیل»
+ * leaves no row of the kind it was read as, so the kind and the place each period had before a reviewer changed its
+ * kind are read from the audit log (fahares:review-life-periods and the person's page both write it there).
+ *
  * With --prune (step 14.227) the proposals a tighter reading no longer gives are taken back: a row that is still
  * «proposed» and of origin «machine» is deleted when the biographies no longer yield its kind and city for the person,
  * and the years and the quoted clause of one they still yield are read again. An approved or a rejected period is a
@@ -37,7 +41,7 @@ class ProposeLifePeriodsCommand extends Command
     public function handle(): int
     {
         $apply = (bool) $this->option('apply');
-        $counts = ['entries' => 0, 'read' => 0, 'new' => 0, 'known' => 0, 'people' => 0, 'with_years' => 0, 'regions' => 0, 'beside_a_place' => 0];
+        $counts = ['entries' => 0, 'read' => 0, 'new' => 0, 'known' => 0, 'retyped' => 0, 'people' => 0, 'with_years' => 0, 'regions' => 0, 'beside_a_place' => 0];
         // every reading of this run: "person|kind|city (or country or region)" => the columns a proposal of it holds
         $yielded = [];
         $kinds = [];
@@ -45,13 +49,15 @@ class ProposeLifePeriodsCommand extends Command
         $people = [];
         // what this run has proposed so far: a dry run writes nothing, and a person's entries may lie in two chunks
         $proposed = [];
+        // "person|kind|place" of the readings a reviewer gave another kind
+        $retyped = self::retyped();
         DB::table('source_entries as se')->join('source_items as si', 'si.id', '=', 'se.source_item_id')->join('sources as s', 's.id', '=', 'se.source_id')
             // an entry may still name a person that was merged away or removed
             ->join('people as p', 'p.id', '=', 'se.citable_id')
             ->where('se.citable_type', Person::class)->whereNotNull('si.text')
             ->when($this->option('person'), fn ($q, $id) => $q->where('se.citable_id', (int) $id))
             ->select(['se.id', 'se.citable_id as person_id', 's.title as source', 'se.volume_number as volume', 'se.page_start as page', 'si.text'])
-            ->orderBy('se.id')->chunkById(300, function ($entries) use ($apply, &$counts, &$kinds, &$shown, &$people, &$proposed, &$yielded) {
+            ->orderBy('se.id')->chunkById(300, function ($entries) use ($apply, $retyped, &$counts, &$kinds, &$shown, &$people, &$proposed, &$yielded) {
                 // what each person of the chunk has already, of any status
                 $have = $proposed;
                 // … and the kinds a person has a city for: no country or region is proposed beside it
@@ -76,6 +82,10 @@ class ProposeLifePeriodsCommand extends Command
                         $yielded[$key] ??= self::columns($found, $source, (int) $entry->id);
                         if (isset($have[$key])) {
                             $counts['known']++;
+                            continue;
+                        }
+                        if (isset($retyped[$key])) {
+                            $counts['retyped']++;
                             continue;
                         }
                         // A country or a region says less than the place of that kind the person has already
@@ -138,6 +148,38 @@ class ProposeLifePeriodsCommand extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The readings a reviewer judged and gave another kind, as "person|kind|place" of the kind and the place (city, or
+     * country or region) the period had before: every change of a period's kind in the audit log. The person is the
+     * period's own now, since a period follows a person merged into another; a period since removed keeps the one
+     * of the log.
+     */
+    private static function retyped(): array
+    {
+        $before = [];
+        DB::table('audit_logs')->where('auditable_type', Person::class)->where('old_values', 'like', '%"person_period"%')
+            ->select(['id', 'old_values', 'new_values'])->lazyById(1000)->each(function ($log) use (&$before) {
+                $old = json_decode((string) $log->old_values, true)['person_period'] ?? null;
+                $new = json_decode((string) $log->new_values, true)['person_period'] ?? null;
+                if (! is_array($old) || ! is_array($new) || ! isset($old['id'], $old['person_id'], $old['kind']) || $old['kind'] === ($new['kind'] ?? null)) {
+                    return;
+                }
+                if (($place = ($old['city'] ?? null) ?: ($old['region'] ?? null)) !== null) {
+                    $before[] = [(int) $old['id'], (int) $old['person_id'], $old['kind'], $place];
+                }
+            });
+        $owner = [];
+        foreach (array_chunk(array_unique(array_column($before, 0)), 1000) as $ids) {
+            $owner += DB::table('person_periods')->whereIn('id', $ids)->pluck('person_id', 'id')->all();
+        }
+        $keys = [];
+        foreach ($before as [$id, $person, $kind, $place]) {
+            $keys[($owner[$id] ?? $person) . "|{$kind}|{$place}"] = true;
+        }
+
+        return $keys;
     }
 
     /**

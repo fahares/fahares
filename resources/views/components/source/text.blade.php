@@ -18,9 +18,11 @@
     $address = $entry->placeLabel() . ($entry->is_primary && $record instanceof \App\Models\Manuscript && $entry->entry_number ? Fa::digits('، ردیف ' . $entry->entry_number) : '')
         . ($entry->itemLabel() ? '، ' . $entry->itemLabel() : '');
     // a printed catalogue's or bibliography's text in Persian digits; Fankha's as the corpus has it
+    // the edit mode fixes the digitisation of this text in place (backlog items 62 and 67, phase 3): the columns it has
+    $textEditor = \App\Support\EditMode::editor('source_entry', $entry, array_values(array_filter(['entry_text', 'copy_text'], fn ($c) => filled($entry->{$c}))) ?: ['entry_text'], 'متن مأخذ: ' . $entry->textTitle());
     $digits = fn (?string $t) => in_array($entry->source?->kind, [\App\Models\Source::KIND_LIBRARY_CATALOGUE, \App\Models\Source::KIND_BIBLIOGRAPHY], true) ? Fa::digits($t) : $t;
 @endphp
-<x-ui.source-text data-source-text data-machine-item="{{ $entry->reviewKey() }}" :title="$entry->textTitle()" :address="$address"
+<x-ui.source-text data-source-text data-edit-block data-machine-item="{{ $entry->reviewKey() }}" :title="$entry->textTitle()" :address="$address"
     :viewer="$viewer ? '$dispatch(\'open-catalog-viewer\', ' . \Illuminate\Support\Js::from($viewer) . ')' : null" :collapsible="$long"
     :link="$entry->sourceItem?->url()" :page="$entry->pageTextUrl()" :image="$viewer ? $entry->thumbUrl() : null">
     @if($entry->isAwaitingReview() && ($field || $entry->source_item_id))
@@ -30,6 +32,11 @@
                 report-label="گزارش نشانی نادرست"
                 :report="$field ? ['field' => $field] : null" :review="$entry->badgeReview()" />
         </x-slot:badge>
+    @endif
+    @if($textEditor)
+        <div x-show="$store.edit.on" x-cloak class="flex items-center justify-end gap-1.5 mb-2 text-xs text-muted" data-source-text-edit>
+            خطای دیجیتال‌سازی را همین‌جا اصلاح کنید <x-edit.pencil :editor="$textEditor" />
+        </div>
     @endif
     <x-source.stale-text :entry="$entry" />
     @if($workText)

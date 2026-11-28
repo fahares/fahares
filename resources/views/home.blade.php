@@ -10,6 +10,10 @@
 
 @section('content')
 <div class="pb-6">
+    {{-- the edit mode's way to the home page's texts and sections (backlog item 67) --}}
+    @can('home.manage')
+        <div class="flex justify-center pt-3" x-show="$store.edit.on" x-cloak><x-edit.panel-link :href="route('admin.home.index')" can="home.manage" label="ویرایش صفحۀ خانه در پنل" /></div>
+    @endcan
 
     {{-- Header banner (admin → صفحۀ خانه → تصویر سربرگ); the search sheet sits on its lower edge --}}
     @if($hero)

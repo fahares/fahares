@@ -27,7 +27,8 @@
                 ردۀ اصلی
             @endif
         </p>
-        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->name }}</h1>
+        {{-- the edit mode's ✎ of the name (backlog item 67, phase 3) --}}
+        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></h1>
         <p class="text-sm text-muted">
             <span class="text-ink font-semibold tabular-nums">{{ Fa::num($subject->works_count) }}</span> اثر
             · <span class="text-ink font-semibold tabular-nums">{{ Fa::num($totalManuscripts) }}</span> نسخه
@@ -62,8 +63,11 @@
 
     <x-ui.section title="آثار" :count="$works->total()">
         <x-slot:actions>
+            <x-list-stats.button param="subject" :id="$subject->id" />
             <x-ui.btn size="sm" :href="route('search', ['type' => 'works', 'subject_id' => $subject->id])">جست‌وجوی پیشرفته در این موضوع</x-ui.btn>
         </x-slot:actions>
+        {{-- The copies of the subject's works and of its branches (backlog item 106) --}}
+        <x-list-stats.summary param="subject" :id="$subject->id" />
 
         <form action="{{ route('subjects.show', $subject) }}" method="GET" class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2 mb-4">
             @if($hasChildren)

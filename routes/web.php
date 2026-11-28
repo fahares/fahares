@@ -64,6 +64,9 @@ Route::get('/insights', [InsightsController::class, 'index'])->name('insights');
 Route::get('/insights/lookup', [InsightsController::class, 'lookup'])->middleware('throttle:120,1')->name('insights.lookup');
 // The cities of the map, asked for by its script (step 14.377)
 Route::get('/insights/map-data', [InsightsController::class, 'map'])->middleware('throttle:120,1')->name('insights.map');
+// The summary of a long list on a record page, asked for when not in the cache (backlog item 106)
+Route::get('/list-stats/{param}/{id}', [\App\Http\Controllers\ListStatsController::class, 'show'])
+    ->whereIn('param', \App\Support\ListStats::PARAMS)->whereNumber('id')->middleware('throttle:60,1')->name('list-stats');
 // The topic pages (backlog item 153); /insights itself is their hub
 Route::get('/insights/{topic}', [InsightsController::class, 'index'])
     ->whereIn('topic', array_keys(config('insights.topics')))->name('insights.topic');
@@ -311,6 +314,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::post('/suggestions/{suggestion}/ask', [AdminSuggestionController::class, 'ask'])->middleware('throttle:30,60')->name('suggestions.ask');
     });
     Route::post('/suggestions/direct-edit', [AdminSuggestionController::class, 'directEdit'])->middleware('can:suggestions.direct_edit')->name('suggestions.direct-edit');
+    // the permission each kind of edit needs is checked there (step 14.459)
+    Route::post('/suggestions/direct-edit/{log}/undo', [AdminSuggestionController::class, 'undoDirectEdit'])->whereNumber('log')->name('suggestions.direct-edit.undo');
+    // the edit mode's columns outside the registry: a cataloger, a subject, a source entry's text (backlog item 67, step 14.459)
+    Route::post('/inline-edit', [\App\Http\Controllers\Admin\InlineEditController::class, 'update'])->name('inline.update');
+    // ...or filed as an adopted reading with its source; that adopts, so it needs the review permission too (backlog item 67)
+    Route::post('/suggestions/direct-reading', [AdminSuggestionController::class, 'directReading'])->middleware(['can:suggestions.direct_edit', 'can:suggestions.review'])->name('suggestions.direct-reading');
 
     // A copy's record made from the panel: a treatise the catalogues do not list (backlog item 149)
     // A treatise placed in another «مجموعه» by hand (backlog item 163, step 14.330)
