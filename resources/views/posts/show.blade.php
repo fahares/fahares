@@ -27,6 +27,8 @@
 
     <header class="text-center grid justify-items-center gap-2 pb-2">
         <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance">{{ $post->title }}</h1>
+        {{-- the edit mode's way to this text (backlog item 67) --}}
+        <x-edit.panel-link :href="route('admin.posts.edit', $post)" can="posts.manage" />
         <p class="text-sm text-muted">
             @if($post->byline){{ $post->byline }}@endif
             @if($post->byline && $post->published_at)<span aria-hidden="true"> · </span>@endif

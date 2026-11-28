@@ -14,6 +14,8 @@
 
     <header class="text-center pb-2">
         <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance">{{ $page->title }}</h1>
+        {{-- the edit mode's way to this text (backlog item 67) --}}
+        <x-edit.panel-link :href="route('admin.pages.edit', $page)" can="pages.manage" class="mt-2" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>

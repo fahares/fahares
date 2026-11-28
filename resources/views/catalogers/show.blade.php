@@ -30,10 +30,28 @@
             </div>
         </div>
         <p class="text-xs font-bold text-cinnabar">فهرست‌نگار و نسخه‌شناس</p>
-        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $cataloger->name }}</h1>
-        @if($cataloger->life_years_text)<p class="text-base text-muted">{{ Fa::digits($cataloger->life_years_text) }}</p>@endif
+        {{-- the edit mode's ✎ of the name and of the biography (backlog item 67, phase 3) --}}
+        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $cataloger->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('cataloger', $cataloger, ['name'])" /></h1>
+        {{-- the rest of the panel's form in the edit mode (step 14.462): an empty line shows only there --}}
+        @php
+            $edit = fn (array $columns, ?string $label = null) => \App\Support\EditMode::editor('cataloger', $cataloger, $columns, $label);
+            $titles = array_filter([$cataloger->title_prefix ? 'عنوان: ' . $cataloger->title_prefix : null, $cataloger->nickname ? 'مشهور به ' . $cataloger->nickname : null]);
+        @endphp
+        {{-- the panel's title and short name are not on the public page: this line is the edit mode's only --}}
+        <p class="text-sm text-muted" x-show="$store.edit.on" x-cloak data-cataloger-titles>
+            {{ $titles ? implode(' · ', $titles) : 'عنوان و نام مشهور: ثبت نشده' }}
+            <x-edit.pencil :editor="$edit(['title_prefix', 'nickname'], 'عنوان و نام مشهور')" />
+        </p>
+        <p class="text-base text-muted" @unless($cataloger->life_years_text) x-show="$store.edit.on" x-cloak @endunless data-cataloger-years>
+            {{ $cataloger->life_years_text ? Fa::digits($cataloger->life_years_text) : 'سال‌های زندگی: ثبت نشده' }}
+            <x-edit.pencil :editor="$edit(['birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri'], 'سال‌های زندگی')" />
+        </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
-            @if(! empty($cataloger->metadata['specialty']))<x-ui.chip>{{ $cataloger->metadata['specialty'] }}</x-ui.chip>@endif
+            @if(! empty($cataloger->metadata['specialty']))
+                <span class="inline-flex items-center gap-1"><x-ui.chip>{{ $cataloger->metadata['specialty'] }}</x-ui.chip> <x-edit.pencil :editor="$edit(['meta__specialty'])" /></span>
+            @elseif($edit(['meta__specialty']))
+                <span class="inline-flex items-center gap-1 text-xs text-muted" x-show="$store.edit.on" x-cloak>تخصص: ثبت نشده <x-edit.pencil :editor="$edit(['meta__specialty'])" /></span>
+            @endif
             @if($cataloger->person)<x-ui.chip :href="route('people.show', $cataloger->person)" tone="accent">مدخل در اشخاص فهارس</x-ui.chip>@endif
         </div>
     </header>
@@ -60,7 +78,21 @@
                         </div>
                     @endif
                 </div>
-                @if(! empty($cataloger->metadata['birth_place']) || ! empty($cataloger->metadata['resting_place']) || ! empty($cataloger->metadata['death_place']))
+                @php
+                    $hasPlaces = ! empty($cataloger->metadata['birth_place']) || ! empty($cataloger->metadata['resting_place']) || ! empty($cataloger->metadata['death_place']);
+                    $placesEditor = $edit(['meta__birth_place', 'meta__death_place', 'meta__resting_place'], 'زادگاه، محل درگذشت و آرامگاه');
+                @endphp
+                @if($placesEditor)
+                    {{-- the edit mode's ✎ of the places, with the block it puts back --}}
+                    <div class="mt-4 pt-3 border-t border-line" data-edit-block @unless($hasPlaces) x-show="$store.edit.on" x-cloak @endunless>
+                        <div class="flex justify-end mb-1"><x-edit.pencil :editor="$placesEditor" /></div>
+                        <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
+                            <x-ui.meta label="زادگاه" :empty="empty($cataloger->metadata['birth_place'])">{{ $cataloger->metadata['birth_place'] ?? '' }}</x-ui.meta>
+                            <x-ui.meta label="درگذشت در" :empty="empty($cataloger->metadata['death_place'])">{{ $cataloger->metadata['death_place'] ?? '' }}</x-ui.meta>
+                            <x-ui.meta label="آرامگاه" :empty="empty($cataloger->metadata['resting_place'])">{{ $cataloger->metadata['resting_place'] ?? '' }}</x-ui.meta>
+                        </x-ui.meta-list>
+                    </div>
+                @elseif($hasPlaces)
                     <div class="mt-4 pt-3 border-t border-line">
                         <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
                             @if(! empty($cataloger->metadata['birth_place']))<x-ui.meta label="زادگاه">{{ $cataloger->metadata['birth_place'] }}</x-ui.meta>@endif
@@ -73,9 +105,19 @@
         </aside>
 
         <div class="min-w-0 space-y-10">
+            @php
+                $bioEditor = \App\Support\EditMode::editor('cataloger', $cataloger, ['bio']);
+            @endphp
+            @if(! $cataloger->bio && $bioEditor)
+                {{-- no biography yet: the edit mode can write one --}}
+                <div x-show="$store.edit.on" x-cloak data-edit-block>
+                    <h2 class="rubric text-lg"><span>زندگی‌نامه و کارنامه</span> <x-edit.pencil :editor="$bioEditor" /></h2>
+                    <p class="mt-2 text-sm text-muted">ثبت نشده</p>
+                </div>
+            @endif
             @if($cataloger->bio)
-                <x-ui.section title="زندگی‌نامه و کارنامه">
-                    <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]">{{ $cataloger->bio }}</p>
+                <x-ui.section title="زندگی‌نامه و کارنامه" data-edit-block>
+                    <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]">{{ $cataloger->bio }} <x-edit.pencil :editor="$bioEditor" class="ms-1" /></p>
                     @if(! empty($cataloger->metadata['sources']))
                         <p class="mt-3 text-xs text-muted leading-loose">منابع:
                             @foreach($cataloger->metadata['sources'] as $source)

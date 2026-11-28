@@ -14754,6 +14754,47 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **محافظ:** پیش از هر نوشتنی، برای هر ۴۷ مورد این‌ها سنجیده شد: نام، شمار نسخه‌ها، باز بودن مورد و شناسۀ آن، و `copy_date_raw` هر نسخۀ جابه‌جاشونده. هر مورد در یک تراکنش انجام شد: تفکیک‌ها، `AuditLog` با action `split` برای هر کدام، `status = split` با `decision.created_ids`، و `CollectiveReview::settle`.
   - **نتیجه:** شخص‌های ۷۴۸۳۳ تا ۷۴۸۸۷، یعنی ۵۵ شخص تازه. بیشینۀ `scribed_gap` در شخص‌های اصلی و تازه ۶۲ است. پیش از اجرا روی `fahares_prod` آزموده شد.
   - **پشتیبان:** `step14_441_before_split47_prod_20261128.json`. `/tmp` کانتینر پاک شد.
+- **۱۹۲ تفکیک با فاصلۀ ۱۵۱ تا ۳۰۰ سال (۷ آذر ۱۴۰۵):**
+  - **روش:** همان خوشه‌بندی و همان اسکریپت. خوشه‌ها: ۲۱۳ رکورد دوخوشه‌ای، ۷ رکورد سه‌خوشه‌ای و ۱ رکورد یک‌خوشه‌ای.
+  - **پرچم‌های بررسی دستی:**
+    - نسخه‌های یک مجلد در دو خوشه (کتابخانه و پایۀ شماره یکسان).
+    - نسخه‌ای که بیش از ۶۰ سال پیش از وفات مؤلف تاریخ خورده است.
+    - مؤلف هم‌نام کاتب.
+    - تاریخ تخمینی.
+    - همان اثر در دو خوشه.
+    - روز و ماه یکسان با اختلاف صدگان.
+  - **کنارگذاشته‌ها:** ۲۹ مورد کنار گذاشته شد، شمارۀ موردهای صف: 775، 1182، 869، 2527، 1327، 2587، 1385، 2571، 794، 593، 1129، 725، 1323، 2654، 1107، 1215، 1456، 963، 1425، 1440، 2608، 2651، 1438، 817، 1374، 846، 888، 519، 2520.
+  - **آزمایش روی `fahares_prod`:** محافظ شناسۀ مورد صف با `LOCAL=1` برداشته شد، چون رونوشت از پشتیبان روز پیش است و مورد ۲۵۵۲ آنجا ۲۵۵۱ است. در پروداکشن محافظ کامل بود.
+  - **نتیجه:** شخص‌های ۷۴۸۸۸ تا ۷۵۰۸۶ (۱۹۹ شخص). بیشینۀ `scribed_gap` مانده ۶۹ است.
+  - **فایل‌ها:** طرح `step14_441_plan_split192_20261128.json` و پشتیبان `step14_441_before_split192_prod_20261128.json`. `/tmp` کانتینر پاک شد.
+- **۱۱۴ تفکیک با فاصلۀ ۱۰۱ تا ۱۵۰ سال (۷ آذر ۱۴۰۵):**
+  - **روش:** همان خوشه‌بندی و اسکریپت. خوشه‌ها: ۱۶۱ رکورد دوخوشه‌ای و ۶ رکورد یک‌خوشه‌ای.
+  - **قاعدۀ افزوده:** هر رکوردی که `copy_date_raw` یکی از نسخه‌هایش «قرن» یا «حدود» دارد کنار رفت (۲۲ مورد).
+  - **کنارگذاشته‌ها:** کنارگذاشته‌های دستی و تخمینی با شمارۀ موردهای صف در `step14_441_skipped_101_150_20261128.json` هستند.
+  - **نتیجه:** شخص‌های ۷۵۰۸۷ تا ۷۵۲۰۰. بیشینۀ `scribed_gap` مانده ۳۸ است.
+  - **فایل‌ها:** طرح `step14_441_plan_split114_20261128.json` و پشتیبان `step14_441_before_split114_prod_20261128.json`. `/tmp` کانتینر پاک شد.
+- **۴۸ تفکیک با فاصلۀ ۷۶ تا ۱۰۰ سال (۷ آذر ۱۴۰۵):**
+  - **قاعده‌ها:** افزون بر پرچم‌های پیشین، این رکوردها کنار رفتند:
+    - رکوردی که عنوان اثری در هر دو خوشه آمده است.
+    - رکوردی که یک جفت نسخه از دو خوشه با `copy_date_from` بر ۱۰۰ بخش‌پذیر است، یا متن تاریخ آن‌ها بی رقم یکسان است.
+    - رکوردی با «قرن»، «حدود» یا «محتمل» در تاریخ.
+    - رکوردی با فاصلۀ ۷۵ یا کمتر.
+  - **کنارگذاشتۀ دستی:** چهار مورد دستی هم کنار رفت: 1187 («دهه اول صفر» ۱۰۷۷ و ۱۱۶۶)، 1062 («1199 تا 1300ق»)، 1224 («8-786ق») و 1324 («با تاریخ 1225ق»). فهرست همه در `step14_441_skipped_71_100_20261128.json` است.
+  - **نتیجه:** شخص‌های ۷۵۲۰۱ تا ۷۵۲۴۸. بیشینۀ `scribed_gap` مانده ۱۴ است.
+  - **فایل‌ها:** طرح `step14_441_plan_split48_20261128.json` و پشتیبان `step14_441_before_split48_prod_20261128.json`. `/tmp` کانتینر پاک شد.
+- **اصلاح خطای صدگان (۷ آذر ۱۴۰۵):**
+  - **یافتن نامزدها:** جفت نسخه‌های یک شخص با `copy_date_from` یکسان و فاصلۀ ۱۰۰، ۲۰۰ یا ۳۰۰، و پرچم «تاریخ پیش از مؤلف»، در سه دستۀ ۷۱ تا ۳۰۰.
+  - **روز هفته:** روز هفته با تقویم قمری جدولی سنجیده شد (JD = d + ⌈29.5(m−1)⌉ + 354(y−1) + ⌊(3+11y)/30⌋ + 1948438.5)، با یک روز رواداری.
+  - **اجرا:**
+    - نخست `RecordSplitter::undo` بر لاگ `split` شخص ۱۱۰۸۸ اجرا شد، همراه با یک `AuditLog` با action `rollback_split` و ثبت `status = dismissed` برای مورد ۸۴۹.
+    - سپس برای هر ۱۳ نسخه `copy_date_raw` تازه با `Manuscript::save()` نوشته شد. قلاب‌ها بازه و کاتب را از نو حساب کردند. برای هر نسخه یک `AuditLog` با action `corpus_update` و دلیل در `corpus_fix` ثبت شد.
+    - در پایان `PersonReviewQueue::refresh()` اجرا شد. نتیجه: ۵۸ مورد تازه، ۴ مورد بازگشوده، ۱۸ مورد gone.
+  - **اثر جانبی بازسازی صف:** همۀ ۵۸ مورد تازه از نوع `duplicate` بودند. ۲۴ تای آن‌ها جفت شخص اصلی و شخص جداشدۀ همین گام‌اند. این تکرار نیست و تفکیکِ تصمیم‌گرفته را دوباره پیشنهاد می‌کند. این ۲۴ مورد (2670 تا 2722) به تأیید کاربر `status = distinct` شدند و یادداشت گرفتند. پشتیبانشان در `step14_441_before_distinct_prod_20261128.json` است. ۳۴ مورد دیگر به این کار ربطی ندارند و باز ماندند. تفکیک از پنل و از صفحۀ مشارکت هم همین جفت را دوباره به صف «تکراری؟» می‌فرستاد. کد برای این اصلاح شد:
+- `PersonReviewQueue::splitFamilies()` ریشۀ خانوادۀ هر شخص جداشده را می‌سازد. منبعش لاگ‌های `split` شخص است: نقشۀ `old_values.created_id` به `auditable_id`، که تا ریشه دنبال می‌شود.
+- `upsert` گروه تازۀ `duplicate` را که همۀ اعضایش یک ریشه دارند با `status = distinct` می‌سازد و به دلیلش «split from one another» می‌افزاید.
+- `upsert` در شمارش «تازه‌وارد» عضوی را که ریشه‌اش در میان ریشه‌های اعضای پیشین است نمی‌شمارد. پس گروه بسته باز نمی‌شود.
+- آزمون‌ها در `PersonReviewTest`: `test_records_split_from_one_another_are_not_asked_again_as_namesakes` و `test_a_closed_group_is_not_reopened_by_a_record_split_from_one_of_it`.
+  - **فایل‌ها:** طرح `step14_441_plan_fix13_20261128.json` و پشتیبان `step14_441_before_fix13_prod_20261128.json`، شامل ستون‌های تاریخ ۱۳ نسخه، شخص‌ها، مورد ۸۴۹ و لاگ تفکیک. `/tmp` کانتینر پاک شد.
 
 ### گام ۱۴.۴۴۲: شمارۀ رسالۀ تکراری در مسجد اعظم (۲۱)، سپهسالار (۲۲) و مجلس (۴)
 - **روش (`fahares_prod`، شناسۀ کتابخانه‌ها همان‌جا):** گروه‌بندی بر پایۀ `collection_key` و `Manuscript::collectionKey()['part']`؛ شمارۀ تکراری یعنی دست‌کم دو `work_id`. نخستین جای ارجاع با `CatalogCitations::brackets/places`.
@@ -14900,6 +14941,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **نام‌ها:** اجرای آزمایشی برابر تمرین؛ `--apply` «renamed 91، alias added 90، record patched 141»؛ اجرای دوم همه «already» و یک «rename conflict» (۱۰۵۵۱).
   - **صفحه‌ها:** `pages-step14_451/` (ج ۱، ۸، ۱۲، ۱۹ و ۳۲؛ تنها پنج صفحه فرق داشت)، `sources:import-pages` برای همین پنج جلد. `/tmp` کانتینر پاک است.
 
+### گام ۱۴.۴۵۲: عددهای فنخا
+- **جفت‌سازی (`scripts/fankha_pdf_ocr_step14_449/numbers_pairs.py` پیکره):** عدد دورقمی یا بیشتر متن که در صفحۀ PDF نیست، با عددی از PDF جفت می‌شود که یک رقم با آن فرق دارد (یا دو رقم کنار هم جابه‌جا، یا یک رقم کم و زیاد) و همسایۀ بی‌واسطه‌اش (واژه یا عدد) از یک سو، و در عدد دورقمی از هر دو سو، یکی است. عدد آغاز سطر پیش از «.» (ردیف نسخه) کنار می‌ماند.
+- **اعمال در پیکره (`numbers_apply.py`):** هر عدد با پیرامونش در متن پیشین (۲۰، ۱۲، ۸ یا ۵ نویسه) درون صفحۀ خودش جسته می‌شود، چون اصلاح‌های واژه جای‌ها را جابه‌جا کرده بود. ۷ عدد جا نیفتاد.
+- **پروندۀ سایت:** `database/data/fankha_ocr_numbers_step14_452.json`، ساختۀ `nums/build_num_patches.py` (در `fahares-sources/fankha/pdf-check/`) از رونوشت fahares_prod پس از تمرین ۱۴.۴۵۱. تکه با `whole: true` همۀ مقدار است. ۵۷۹ تکه چنین است.
+- **`PatchTextWordsCommand`:** ستون‌های تازه `manuscripts.shelfmark` و `source_entries.citation_text`. شمارۀ نسخه پس از متن مدخل نوشته می‌شود و `shelfmark_key` (۱۰۰ نویسۀ نخست) و `collection_key` (`Manuscript::resolvedCollectionKey` با متن مدخل و کلید پیشین) را با خود دارد. شمارۀ گرفته‌شده: `library_id` همان، `shelfmark_key` همان یا تهی، `shelfmark` همان → «conflict». در تولید هیچ نسخه‌ای `shelfmark_key` تهی یا ناهمسان ندارد.
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان همان فیلدها و کلیدهای شمارۀ نسخه، سپس اجرای آزمایشی، `--apply` دو بار (دومی برای شمارۀ آزادشده) و اجرای سوم برای وارسی، و وارد کردن دوبارۀ متن صفحه‌های فنخا از متن تازه.
+
 ### گام ۱۴.۴۵۳: `ListStats` و خلاصۀ فهرست در صفحه‌های رکورد
 - **کد:** `App\Support\ListStats` (`total`، `shown`، `cached`، `for`، `build`، `percent`، `forget`)؛ کامپوننت‌های `x-list-stats.button` و `x-list-stats.summary`؛ نمای `list-stats/panel`؛ مسیر `list-stats` (`/list-stats/{param}/{id}`، `throttle:60,1`، `X-Robots-Tag: noindex`) در `ListStatsController`. `InsightsScope::copies()` شرط‌های دامنه را بر خود جدول `manuscripts` می‌دهد، بی جدول موقت.
 - **پیکربندی:** `insights.list_stats_min` (۳۰) و `insights.list_stats_ttl` (۸۶۴۰۰ ثانیه).
@@ -14914,3 +14962,100 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سال‌های کتابت:** کمینه و بیشینۀ میانۀ نسخه‌هایی که `copy_date_to - copy_date_from <= insights.exact_span` (۱۰).
 - **خروجی افزوده تنها برای `scribe`:** `works` (`known`، `estimated`)، `works_dated` و `years` (`from`، `to`، `count`) یا null. کلید cache: `list-stats:v2:…`.
 - **نما:** `list-stats/panel` برای کاتب ستون‌هایی دولایه می‌کشد (`bg-cinnabar/70` و `bg-cinnabar/35`، با `data-estimated`) و سطر «سال کتابت» را در «ویژگی نسخه‌ها» می‌آورد. ستون‌ها پیوند ندارند، چون صفحۀ آمار فیلتر سدۀ تألیف ندارد.
+### گام ۱۴.۴۵۴: حالت ویرایش درجا (مورد ۶۷، فاز ۱)
+- **سرور:** `SuggestionController::directEdit` اکنون `log_id` (اگر چیزی تغییر نکرده باشد، تهی) و `field` (`current`، `prefill` و `pair` پس از ذخیره، از `editState`) را برمی‌گرداند. مسیر تازۀ `admin.suggestions.direct-edit.undo` (`POST /admin/suggestions/direct-edit/{log}/undo`، با مجوز `suggestions.direct_edit`) برای `undoDirectEdit` است. این متد فقط لاگ `verify` با `direct_edit` را برمی‌گرداند که از خود کاربر باشد، و حداکثر `UNDO_MINUTES = 15` دقیقه از آن گذشته باشد. بازگرداندن از همان `AuditLogController::undo` می‌گذرد، که لاگ بازگردانده‌شده و تغییر بعدی همان ستون‌ها را رد می‌کند (۴۲۲).
+- **مرورگر:** store تازۀ `edit` در `app.js`. این store فقط وقتی روشن می‌شود که صفحه `<meta name="edit-mode">` داشته باشد؛ آن تگ با `@can('suggestions.direct_edit')` در `layouts/app` آمده است. وضعیت در `localStorage['edit-mode']` می‌ماند. store همراه خودش `suggest.on` و `html[data-edit-mode]` را هم روشن می‌کند (✎ سبز در `app.css`).
+- **`suggest-desk.js`:**
+  - `start()` در حالت ویرایش، برای ورودی‌های `INLINE_INPUTS`، به‌جای فرم، کادر `[data-inline-editor]` را باز می‌کند. این کادر با teleport به body می‌رود و زیر بلوک فیلد جا می‌گیرد.
+  - `submitDirect()` مقدار `config.fields` را به‌روز می‌کند و `refreshField()` را صدا می‌زند. این تابع همان نشانی را دوباره می‌گیرد و درون هر `closest('[data-edit-block]') ?? parentElement` از ✎ های همان فیلد را جایگزین می‌کند؛ اگر شمار ✎ ها فرق کند، صفحه دوباره بار می‌شود.
+  - `takeBack()` مسیر بازگردانی را صدا می‌زند و مقدار پیشین `config.fields` را برمی‌گرداند.
+  - `data-edit-block` روی `x-ui.section`، `x-ui.quote` و `x-suggest.centered` گذاشته شد، که ✎ آن‌ها بیرون از عنصر مقدار است.
+- **آزمون:** `tests/Feature/EditModeTest.php` (کلید فقط برای داور، پاسخ ذخیره و محافظت `ProtectedColumns`، بازگرداندن یک‌باره، کاربر دیگر ۴۰۳، تغییر بعدی ۴۲۲، و گذشتن ۱۵ دقیقه).
+
+### گام ۱۴.۴۵۵: `sources:drop-repeated-citations` و تکرار استناد در `RecordMerger`
+- **سنجش ریشه (fahares_prod):** همۀ ۱٬۳۹۳ مدخل `origin = fankha_citation` با `legacy_type` تهی روی نسخه‌ای هستند که هدف یک `entity_redirects` از نوع `manuscripts` است. `created_at` همه ۲۰۲۶-۱۰-۲۳ است (`sources:backfill` گام ۱۳.۱، با `legacy_type = catalog_reference` یا `fankha_citation`). `updated_at`ها با `entity_redirects.created_at` می‌خوانند: ۱٬۰۳۰ مدخل در ۲۰۲۶-۱۱-۰۵ (۱٬۰۳۲ هدایت، گام ۱۴.۱۶) و ۳۲۸ مدخل در ۲۰۲۶-۱۱-۰۸ (۳۲۶ هدایت، گام ۱۴.۸۵). نویسنده `RecordMerger::moveAttachments` است (گام ۱۳.۳): هر مدخل جز `source_citation` با `legacy_type = null` و `legacy_id = null` به نسخۀ ماندنی می‌رود.
+- **جفت‌ها:** خودپیوند `source_entries` روی `citable_type`، `citable_id` و `citation_text <=>`. نتیجه ۱۲۰ جفت بود: ۱۱۶ جفت میان `fankha_citation` و تهی، ۲ جفت تهی و تهی، ۱ جفت `fankha_citation_more` و تهی، و ۱ جفت `fankha_citation_more` با ردیف ۰ و ۱. هیچ ردیفی از `claims`، `work_people` یا `person_periods` به مدخل‌های تهی پیوند ندارد. `status` همه `unverified` است و `text_status` شش جفت `auto` (با متن برابر) و بقیه `none`.
+- **[RepeatedCitations](../app/Sources/RepeatedCitations.php):** `key` (متن trim‌شده). `adds` نخستین فیلد از `entry_text`، `copy_text`، `notes`، `locations`، `confirmed_fields`، `source_item_id` و `reviewed_by` را برمی‌گرداند که تکرار پر دارد و مدخل ماندنی ندارد، یا `status` اگر تکرار داوری شده باشد. `otherPlace` فیلدهای جا را برمی‌گرداند (`source_id`، `source_volume_id`، `catalog_volume_part_id`، `volume_number`، `page_start`، `page_end`، `entry_number`، `shelfmark_page`، `cataloger_id`) که تکرار در آن‌ها مقدار دیگری دارد. فیلد تهی تکرار ناسازگار شمرده نمی‌شود.
+- **[RecordMerger](../app/Suggestions/RecordMerger.php):** `repeatedCitations($source, $target)` ردیف‌هایی از استنادهای فنخای نسخۀ حذف‌شده را می‌دهد که یکی از استنادهای نسخۀ ماندنی همان `key` را دارد، با `adds === null` و `otherPlace === []`. `moveAttachments` این ردیف‌ها را پیش از جابه‌جایی پاک می‌کند و در `dropped_source_entries` برمی‌گرداند. `undoAttachments` آن‌ها را با `insertOrIgnore` برمی‌گرداند. اگر مدخلی از `moved_entries` دیگر نباشد، ردیفش از `DropRepeatedCitationsCommand::droppedRow` (لاگ `delete` با `corpus_fix` همین گام) با `citable_id` و `legacy_*` پیش از ادغام درج می‌شود.
+- **[DropRepeatedCitationsCommand](../app/Console/Commands/DropRepeatedCitationsCommand.php):** نسخه‌هایی که مدخل `fankha_citation` بی‌`legacy_type` دارند، در دسته‌های ۱٬۰۰۰ نسخه‌ای. مدخل‌های هر نسخه با `key` گروه می‌شوند. مدخل ماندنی به ترتیب `fankha_citation`، `fankha_citation_more` و سپس کوچک‌ترین شناسه است. هر مدخل بی‌`legacy_type` دیگر گروه برداشته می‌شود، مگر آنکه پیوند داشته باشد، `adds` چیزی بدهد، یا جای دیگری داشته باشد و مدخل ماندنی خودش بی‌`legacy_type` باشد. حذف با شرط `whereNull('legacy_type')` انجام می‌شود، و هر کدام در تراکنش خود و با لاگ `delete` روی `SourceEntry`: `old_values` ردیف کامل است، و `new_values` شامل `corpus_fix`، `manuscript_id`، `kept_entry_id` و `other_place`. ردیف پیش از حذف به `--backup` (jsonl، پیش‌فرض `storage/app/private/backups/`) نوشته می‌شود.
+- **آزمون‌ها:** `DropRepeatedCitationsTest` (۴ آزمون): تکرار در ادغام برداشته و با بازگردانی برگردانده می‌شود؛ متن یکسان در جلد دیگر یا با `copy_text` بیشتر جابه‌جا می‌شود؛ اجرای خشک، `--apply` و اجرای دوم فرمان؛ و بازگرداندن ادغام کهنه پس از فرمان.
+- **تمرین روی fahares_prod (اجرای خشک):** «repeats at the same place 117، at an older place 1، kept 0». ردیف جای کهنه ۷۰۰۱۱۴ است (`source_id=100085 source_volume_id=499` در برابر `100088/515`).
+- **اجرا در تولید، پس از انتشار:** پشتیبان ردیف‌های `source_entries` همین نسخه‌ها، سپس با `prod-run`:
+  - `php artisan sources:drop-repeated-citations`
+  - `php artisan sources:drop-repeated-citations --apply --backup=/tmp/step14_455_repeated_citations.jsonl`
+  - اجرای خشک دوم باید صفر بدهد. فایل پشتیبان بی‌درنگ به `fahares-sources/backups/step13/` برود و از `/tmp` کانتینر پاک شود.
+- **اجرا در تولید (۷ آذر ۱۴۰۵):**
+  - پشتیبان پیش از اجرا، از راه ssh فقط‌خواندنی: `backups/step13/step14_455_before_fankha_citation_without_legacy_prod_20261128.jsonl.gz` (۱٬۳۹۳ سطر، md5 `5fb13d3d…`).
+  - با `prod-run` اجرای خشک «117 / 1 / 0» داد، و `--apply` «Removed 118 repeated entries».
+  - پشتیبان فرمان `backups/step13/step14_455_repeated_citations_prod_20261128.jsonl.gz` است (۱۱۸ سطر، md5 دو سو برابر پیش از فشرده‌سازی، `96ad4bec…`). از `/tmp` کانتینر پاک شد.
+  - اجرای خشک دوم «0 / 0 / 0» داد. ۱۱۸ لاگ `delete` با `corpus_fix` همین گام ثبت شد، و ۱٬۲۷۵ مدخل `fankha_citation` بی‌`legacy_type` ماند.
+
+### گام ۱۴.۴۵۶: وارسی مورد ۱۲۱
+- **پرس‌وجوها (fahares_prod):** `field_suggestions` #426: `approved`، `applied_value = 684/8`، `reviewed_at` ۲۰۲۶-۱۱-۱۰. لاگ `verify` نسخۀ ۱۱۷۱۵. نسخه‌های کتابخانۀ ۳۸ با شمارۀ `684/%` و `688/%`: 684/1 تا 684/3 (نسخه‌های ۱۸۳۰۷۷، ۲۹۹۴۵۹ و ۳۳۰۱۲۳، ص ۳۲۵ و ۳۲۶ ج ۱) و 688/1 تا 688/20 بی 688/8 (ص ۵۰۷ به بعد). `source_pages` برای جلدهای ۵۲، ۳۳۱ و ۳۳۳ هیچ ردیفی ندارد.
+- **برگه‌ها:** ج ۱ از `fahares-sources/mashhad-ilahiyat/v01.pdf` با `v01.map.json` (ص ۵۰۷ تا ۵۱۰ = برگ ۵۱۷ تا ۵۲۰). ج ۲ و ۳ از `storage/catalogs/mashhad-ilahiyat/v02/p0100.webp` و `v03/p0900.webp` سایت.
+
+### گام ۱۴.۴۵۷: `ProposeLifePeriodsCommand::retyped`
+- **[ProposeLifePeriodsCommand](../app/Console/Commands/ProposeLifePeriodsCommand.php):** `retyped()` ردیف‌های `audit_logs` شخص را که `old_values` آن‌ها `person_period` دارد (`like '%"person_period"%'`، `lazyById(1000)`) می‌خواند. هر ردیفی که `kind` پیشین و تازه‌اش فرق دارد، کلید «شخص|گونۀ پیشین|`city` یا `region` پیشین» می‌سازد. شخص از `person_periods.person_id` کنونی همان `id` است، و برای دورۀ حذف‌شده، `person_id` سیاهه.
+- خوانشی که در `$have` نیست ولی در این کلیدهاست، با شمار `retyped` کنار می‌رود. `$placed` از آن چیزی نمی‌گیرد. `--prune` دست نخورد.
+- **سنجش (`fahares_prod`، پشتیبان `fahares-db-20261125-034701`):** کد پیشین «new 300، known 7899»؛ کد تازه «new 207، known 7895، retyped 97»، هر دو با `regions 207` و `beside_a_place 43`. هر اجرا حدود ۵ دقیقه.
+- **آزمون:** `PersonPeriodsTest::test_a_reading_a_reviewer_gave_another_kind_is_not_proposed_again`: تغییر گونه با `fahares:review-life-periods` و با فرم صفحۀ شخص، «وفات در اصفهان» که همچنان پیشنهاد می‌شود، و دوره‌ای که به شخص ادغام‌شده رفته است.
+
+### گام ۱۴.۴۵۸: اصلاح محتوایی درجا (مورد ۶۷، فاز ۲)
+- **سرور:** مسیر `admin.suggestions.direct-reading` (`POST /admin/suggestions/direct-reading`، با `can:suggestions.direct_edit` و `can:suggestions.review`).
+  - `SuggestionController::directReading` یک `FieldSuggestion` با `kind = field`، `payload.direct = true`، `notify_submitter = false` و `rationale_citation` (لازم) می‌سازد. سپس، مانند `StructureController::apply`، آن را با `approve()` و `outcome = adopt` می‌پذیرد. `previous_standing` و `public_note` همان قاعدۀ `approve()` را دارند؛ برای فیلد شخص `person_action` فرستاده می‌شود و برای تاریخ هجری `hijri_year`.
+  - اگر `approve()` بپذیرد: به لاگ `direct: true` افزوده می‌شود و پاسخ مانند `directEdit` است (`log_id`، و `field` با `adopted`).
+  - اگر نپذیرد: ردیف پیشنهاد پاک می‌شود و خطای session به ۴۲۲ برمی‌گردد (`applied_value` با نام `suggested_value`).
+- **بازگردانی:** `undoDirectEdit` اکنون لاگ `verify` با `direct` و `suggestion_id` را هم می‌پذیرد. `AuditLogController::undo` قرائت پیشین را برمی‌گرداند و پیشنهاد `direct` را `undone` می‌کند.
+- **`x-suggest.desk`:** هر فیلد `adopted` دارد (قرائت منتخب دارد یا نه)، و پیکربندی `readingUrl` دارد. کادر درجا خانه‌های `documented`، `rationale`، `previousStanding` و `publicNote` را دارد.
+- **جای کادر:** `placeInline()` آن را `position: fixed` و بر پایۀ `getBoundingClientRect` می‌گذارد و با `@scroll.window` و `@resize.window` دوباره حساب می‌کند. مختصات صفحه در RTL، وقتی صفحه پهن‌تر از پنجره شود، `scrollX` منفی می‌گیرد و کادر را بیرون می‌برد. زیر بلوک فیلد جا می‌گیرد، و برای `section` زیر ✎ سرعنوان.
+- **آزمون:** `test_a_documented_edit_is_an_adopted_reading_in_the_public_history` (نیاز به مأخذ؛ قرائت پذیرفته با `contributor` «ویراستار فهارس»؛ قرائت دوم بی یادداشت عمومی ۴۲۲ می‌گیرد و ردیفی نمی‌سازد؛ «قول دیگر»؛ بازگرداندن)، و `test_a_documented_edit_needs_the_review_permission_too`.
+
+### گام ۱۴.۴۵۹: حالت ویرایش برای ستون‌های بیرون از رجیستری (مورد ۶۷، فاز ۳)
+- **`App\Support\EditMode`:**
+  - `TARGETS`: هدف ⇐ [مدل، مجوز، ستون ⇐ [برچسب، ورودی، قاعده‌ها]]. هدف‌ها: `cataloger` (`name`، `bio`؛ `catalogers.edit`)، `subject` (`name`؛ `subjects.edit`) و `source_entry` (`entry_text`، `copy_text`؛ `source_entries.edit`).
+  - `allowed()`: کلید و `<meta name="edit-mode">` برای دارندۀ یکی از `PERMISSIONS`.
+  - `editor()`: پیکربندی ✎ (کلید `target.id.col+col`)، یا null بی مجوز.
+- **`Admin\InlineEditController::update`** (`admin.inline.update`):
+  - فقط ستون‌های فهرست را با قاعده‌هایشان می‌پذیرد. نام موضوع باید یکتا باشد، و `slug` موضوع مانند فرم پنل از نام ساخته می‌شود.
+  - متن مأخذ `text_status = edited`، `text_volume_number` و `text_page` می‌گیرد، مانند `SourceEntryController::update`.
+  - لاگ `update` فقط با ستون‌های تغییرکرده نوشته می‌شود.
+  - تغییر نام موضوع `ReindexWorks` را در صف می‌گذارد (آثار و نسخه‌هایشان، در دسته‌های ۵۰۰تایی).
+- **بازگردانی:** `undoDirectEdit` لاگ `update` همین سه مدل را هم برمی‌گرداند، با مجوز بخش. مسیر دیگر میان‌افزار `can:suggestions.direct_edit` ندارد و مجوز هر نوع را خودش می‌سنجد. بازگرداندن نام موضوع هم `ReindexWorks` را در صف می‌گذارد.
+- **مرورگر:**
+  - `resources/js/inline-edit.js` (`inlineEdit`) و `x-edit.inline-desk` در `layouts/app`.
+  - ✎ با `x-edit.pencil` (`data-inline-key`، رویداد `edit-inline`) می‌آید، و پیوند پنل با `x-edit.panel-link`.
+  - `refresh()` و جای کادر مانند `suggest-desk.js` است. در هر دو، برای `section` یا بلوکی بلندتر از ۲۴۰ پیکسل، کادر زیر ✎ می‌آید.
+  - `data-edit-block` روی `x-ui.source-text` در `x-source.text` و روی بخش زندگی‌نامۀ فهرست‌نگار گذاشته شد.
+- **Blade:** `@php(...)` یک‌خطی در `catalogers/show` درست ترجمه نشد (ParseError)؛ به‌جایش بلوک `@php … @endphp` آمد.
+- **آزمون:** `test_columns_outside_the_registry_are_edited_in_place_with_their_sections_permission` و `test_a_source_entrys_text_is_fixed_in_place_and_kept_from_automatic_readings`.
+
+### گام ۱۴.۴۶۰: `manuscript_work_relations`
+- **جدول:** `manuscript_id` و `work_id` (هر دو `cascadeOnDelete`)، `type`، `note` (۵۰۰)، `suggestion_id`؛ یکتا بر سه ستون نخست. گونه‌ها در `RecordRelations::CROSS_TYPES`، اکنون تنها `possibly_of`.
+- **کد:** `RecordRelations::addCross` (ردیف تکراری چیزی نمی‌افزاید؛ نسخه‌ای که خود ذیل همان اثر است رد می‌شود). `RecordRelations::for` این ردیف‌ها را برای هر دو سو می‌آورد و ردیفی را که نسخه‌اش اکنون ذیل همان اثر است نشان نمی‌دهد. عنوان بخش در صفحۀ نسخه، وقتی چنین ردیفی هست، «رابطه با نسخه‌ها و آثار دیگر» است.
+- **ادغام، حذف و بازگردانی:** `moveOnMerge` ردیف‌های رکورد حذف‌شونده را به رکورد ماندگار می‌برد (`cross_updated`). ردیفی که تکراری می‌شود یا نسخه‌اش ذیل همان اثر است پاک می‌شود (`cross_deleted`)، و `undoMove` هر دو را برمی‌گرداند. `RecordRemover::remove` ردیف‌ها را در `cross_relations` نگه می‌دارد، و `undo` آن‌هایی را که دو سویشان هنوز هست برمی‌گرداند.
+- **لاگ:** کنش `verify` با `added_record_relation` (`table` و `id`)، همان لاگ رابطۀ پیشنهادی، که بازگردانی‌اش ردیف را پاک می‌کند.
+
+### گام ۱۴.۴۶۱: `works:split-quran-translations`
+- **یافتن:** اثر مبدأ با عنوان («قرآن کریم (مترجم)» یا عنوان تازه‌اش)، بی پدیدآور و جای فنخای ج ۲۵ ص ۱۵ (`RecordEntries::fankhaOf`). اثر مقصد با عنوان و نام دقیق پدیدآور. نسخه با `library` و `shelfmark` ذیل اثر. هیچ شناسه‌ای در کد نیست.
+- **کنش‌ها و لاگ‌ها:**
+  - `SPLITS`: `splitWork` با `copy_subjects`؛ زبان‌های اثر اردو «عربی، اردو» است. لاگ `split` روی اثر مبدأ، با `split_group`، که اجرای دوباره اثر ساخته‌شده را از آن می‌یابد. شخص تازه با لاگ `create`.
+  - `MOVES`: `moveManuscript`، با لاگ `verify` روی نسخه.
+  - `MERGES`: `mergeWork` (با نشانی جایگزین)، با لاگ `merge` روی اثر ماندگار.
+  - `RELATIONS`: `addCross`.
+  - عنوان تازه با لاگ `update`: `primary_title`، `clean_title` و `alternative_titles`.
+  - همۀ لاگ‌ها `corpus_fix = split-quran-translations (step 14.461)` دارند.
+  - `EstimateText::UNDATED_TITLES` عنوان تازه را دارد.
+- **تمرین (`fahares_prod`):** migration گام ۱۴.۴۶۰، سپس اجرای آزمایشی «split 5, merge 1, move 5, relation 1, retitle 1» و `--apply` به همان شمار. #۵۰۹۳۵ با ۴۱۵ نسخه ماند. اثرهای تازه #۷۲۶۲۲ تا #۷۲۶۲۶ شدند، و #۵۰۹۳۷ با ۳۰۱ به #۱۶۳۵۱ می‌رود. اجرای دوم: «already 16». صفحه‌های طبسی ۴۴، #۷۲۶۲۲ و #۵۰۹۳۵ روی همین رونوشت دیده شدند.
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان ردیف‌های اثرهای #۵۰۹۳۵، #۵۰۹۳۷، #۱۶۳۵۱، #۴۸۰۱۳، #۵۰۹۳۳ و نسخه‌های #۵۰۹۳۵ و #۵۰۹۳۷، سپس `prod-run … php artisan works:split-quran-translations` و همان با `--apply`.
+
+### گام ۱۴.۴۶۲: مشخصات فهرست‌نگار و توضیح موضوع در حالت ویرایش
+- **`EditMode::TARGETS`:**
+  - `cataloger`: افزون بر نام و زندگی‌نامه، `title_prefix`، `nickname`، چهار ستون سال (ورودی `year`) و `meta__specialty`، `meta__birth_place`، `meta__death_place`، `meta__resting_place`.
+  - `subject`: `description`.
+- **کلید `meta__<key>`:** آن کلید از ستون `metadata` است (`EditMode::META_PREFIX`، و `EditMode::value()` برای خواندنش). `InlineEditController` کلیدها را در `metadata` می‌نویسد، کلید خالی را برمی‌دارد (مانند `CatalogerController::fill`) و کلیدهای دیگر را نگه می‌دارد. لاگ `update` کل `metadata` پیشین و تازه را دارد، پس بازگردانی کل آن را برمی‌گرداند.
+- **سال‌ها:** ورودی `year` پیش از اعتبارسنجی رقم فارسی و عربی را به لاتین برمی‌گرداند. در کادر `inputmode=numeric` دارد.
+- **صفحه‌ها:**
+  - `catalogers/show`: سطر `data-cataloger-titles` (فقط با `$store.edit.on`) و سطر `data-cataloger-years`، که خالی‌اش فقط در حالت ویرایش دیده می‌شود. چیپ تخصص با ✎ آمد.
+  - بلوک جاها `data-edit-block` گرفت. ردیف‌هایش `x-ui.meta` با `:empty` است، که خالی‌اش با `$store.suggest.on` دیده می‌شود و حالت ویرایش آن را روشن می‌کند.
+  - `subjects/show`: `data-subject-description`.
+- **آزمون:** `test_a_catalogers_years_and_places_and_a_subjects_description_are_edited_in_place`.

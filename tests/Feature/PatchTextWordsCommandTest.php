@@ -113,4 +113,32 @@ class PatchTextWordsCommandTest extends TestCase
             ->expectsTable(['outcome', 'fields'], [['patched', 0], ['already', 0], ['conflict', 0], ['protected', 0], ['edited entry', 1], ['missing', 0], ['refused', 0]]);
         $this->assertSame('متن دستی قضای خوش', DB::table('source_entries')->where('id', $entry)->value('copy_text'));
     }
+
+    public function test_a_whole_shelfmark_is_patched_once_with_its_key_and_one_another_copy_has_is_left()
+    {
+        $work = $this->work([]);
+        $copy = fn (string $shelfmark) => $this->copies[] = \Tests\Support\InsertRecords::copy([
+            'work_id' => $work, 'sequence_number' => 1, 'volume_number' => 99, 'page_start' => 1, 'page_end' => 1,
+            'city' => 'تهران', 'library' => 'مجلس', 'shelfmark' => $shelfmark, 'raw_text' => "تهران؛ مجلس؛ شماره نسخه: {$shelfmark}",
+        ]);
+        $misread = $copy('113');
+        $taken = $copy('2200');
+        $copy('220');
+        DB::table('manuscripts')->whereIn('id', $this->copies)->update(['library_id' => null]);
+
+        $patches = [
+            ['table' => 'copy', 'id' => $misread, 'column' => 'shelfmark', 'patches' => [['old' => '113', 'new' => '1130', 'whole' => true]]],
+            ['table' => 'copy', 'id' => $taken, 'column' => 'shelfmark', 'patches' => [['old' => '2200', 'new' => '220', 'whole' => true]]],
+        ];
+        $this->patchWords($patches)->expectsTable(['outcome', 'fields'], [['patched', 1], ['already', 0], ['conflict', 1], ['protected', 0], ['edited entry', 0], ['missing', 0], ['refused', 0]]);
+
+        $row = DB::table('manuscripts')->where('id', $misread)->first();
+        $this->assertSame('1130', $row->shelfmark);
+        $this->assertSame('1130', $row->shelfmark_key);
+        $this->assertSame('2200', DB::table('manuscripts')->where('id', $taken)->value('shelfmark'));
+
+        // the old stretch stands inside the new one: a second run finds it done, not «11300»
+        $this->patchWords($patches)->expectsTable(['outcome', 'fields'], [['patched', 0], ['already', 1], ['conflict', 1], ['protected', 0], ['edited entry', 0], ['missing', 0], ['refused', 0]]);
+        $this->assertSame('1130', DB::table('manuscripts')->where('id', $misread)->value('shelfmark'));
+    }
 }
