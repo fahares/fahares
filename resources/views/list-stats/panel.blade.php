@@ -115,8 +115,12 @@
     @endif
 
     <div class="min-w-0">
+        {{-- A feature no copy of the list has is left out, and the heading with them when none is left (step 14.469) --}}
+        @if($param === 'scribe' || $stats['autograph'] || $stats['illuminated'])
         <div class="text-xs font-bold text-muted mb-1.5">ویژگی نسخه‌ها</div>
-        <p class="-mt-1 mb-1.5 text-[11px] text-muted leading-relaxed">سهم از همۀ نسخه‌های این فهرست</p>
+        @if($stats['autograph'] || $stats['illuminated'])
+            <p class="-mt-1 mb-1.5 text-[11px] text-muted leading-relaxed">سهم از همۀ نسخه‌های این فهرست</p>
+        @endif
         <dl class="grid grid-cols-[max-content_1fr] gap-x-3 gap-y-0.5">
             @if($param === 'scribe')
                 {{-- The years of copying as a line: for a scribe a bar of one or two centuries says little --}}
@@ -131,11 +135,16 @@
                     @endif
                 </dd>
             @endif
-            <dt>@if($local && $stats['autograph'])<a href="{{ $local(['autograph' => 1]) }}" rel="nofollow" class="text-ink hover:text-cinnabar transition">خط مؤلف</a>@else<span class="text-ink">خط مؤلف</span>@endif</dt>
+            @if($stats['autograph'])
+            <dt>@if($local)<a href="{{ $local(['autograph' => 1]) }}" rel="nofollow" class="text-ink hover:text-cinnabar transition">خط مؤلف</a>@else<span class="text-ink">خط مؤلف</span>@endif</dt>
             <dd class="text-xs text-muted tabular-nums" data-list-stats-autograph>{{ ListStats::percent($stats['autograph'], $total) }}٪ <span>({{ Fa::num($stats['autograph']) }})</span></dd>
+            @endif
+            @if($stats['illuminated'])
             <dt class="text-ink">مذهّب</dt>
             <dd class="text-xs text-muted tabular-nums" data-list-stats-illuminated>{{ ListStats::percent($stats['illuminated'], $total) }}٪ <span>({{ Fa::num($stats['illuminated']) }})</span></dd>
+            @endif
         </dl>
-        <a href="{{ $url() }}" rel="nofollow" class="inline-block mt-2 text-xs font-bold text-cinnabar hover:underline">نمودارهای کامل در صفحۀ آمار ←</a>
+        @endif
+        <a href="{{ $url() }}" rel="nofollow" class="inline-block {{ $param === 'scribe' || $stats['autograph'] || $stats['illuminated'] ? 'mt-2' : '' }} text-xs font-bold text-cinnabar hover:underline">نمودارهای کامل در صفحۀ آمار ←</a>
     </div>
 </div>

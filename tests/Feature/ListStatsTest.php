@@ -106,7 +106,17 @@ class ListStatsTest extends TestCase
             ->assertSee('data-list-stats="author"', false)
             ->assertSee('هرات')
             ->assertSee(e(route('insights', ['author' => $author->id, 'copy_city' => 'هرات'])), false)
-            ->assertSee(e(route('insights', ['author' => $author->id, 'century' => 11])), false);
+            ->assertSee(e(route('insights', ['author' => $author->id, 'century' => 11])), false)
+            // no copy is an autograph or illuminated: neither line, nor their heading (step 14.469)
+            ->assertDontSee('data-list-stats-autograph', false)->assertDontSee('data-list-stats-illuminated', false)->assertDontSee('ویژگی نسخه‌ها')
+            ->assertSee('نمودارهای کامل در صفحۀ آمار');
+
+        // A feature some copy has is shown, the other is not
+        $other = $this->person();
+        $this->copies($this->work($other), 5);
+        $this->copies($this->work($other), 1, ['is_illuminated' => true]);
+        $this->get(route('list-stats', ['author', $other->id]))->assertOk()
+            ->assertSee('ویژگی نسخه‌ها')->assertSee('data-list-stats-illuminated', false)->assertDontSee('data-list-stats-autograph', false);
 
         // Built: drawn with the page
         $this->get(route('people.show', $author))->assertOk()

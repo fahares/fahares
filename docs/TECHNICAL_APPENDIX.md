@@ -15099,3 +15099,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `insights/charts/authors.blade.php`: دو بار رسم (با و بی تخمین) زیر `x-data="{ estimates }"` و نشان `[data-insights-estimates-switch]`.
 - `InsightsTables::layers()` و `InsightsNotes::works()`: ستون‌ها و متن لایۀ تخمینی. آزمون: `InsightsPageTest::test_works_of_no_date_with_a_placed_estimate_are_a_layer_of_their_own`.
 
+### گام ۱۴.۴۶۹: `list-stats/panel.blade.php` بی ردیف صفر
+- ردیف‌های `[data-list-stats-autograph]` و `[data-list-stats-illuminated]` زیر `@if($stats[...])`؛ عنوان ستون تنها با `scribe` یا یکی از این دو.
+
