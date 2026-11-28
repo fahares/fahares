@@ -15123,12 +15123,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۴۶۹: `list-stats/panel.blade.php` بی ردیف صفر
 - ردیف‌های `[data-list-stats-autograph]` و `[data-list-stats-illuminated]` زیر `@if($stats[...])`؛ عنوان ستون تنها با `scribe` یا یکی از این دو.
 
-### گام ۱۴.۴۷۱: `App\Support\Referrers`
-- `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
-- `VisitStatsController::index`: `sign_in` و `self` در `totals.internal` جمع می‌شوند. `sites` بر پایۀ `label` جمع می‌شود، پس دو میزبان Outlook یک ردیف می‌شوند.
-- `PageViews::referrer()`: `www.` را پیش از سنجش با میزبان درخواست از هر دو سو برمی‌دارد.
-- آزمون‌ها: `tests/Unit/ReferrersTest.php`، و `VisitStatsTest::test_the_stats_page_shows_trend_referrers_and_top_records_to_those_allowed` با ردیف‌های Gmail و `accounts.google.com`.
-
 ### گام ۱۴.۴۷۰: `works:link-named-authors`
 - **گروه‌بندی:** اثرهایی که `author_id` ندارند و `author_name` دارند، بر پایۀ `key()`: نام نرمال‌شده بی فاصله و نیم‌فاصله. شخص با نام دقیق هر یک از گونه‌های نوشتاری جسته می‌شود، و نام شخص تازه نامی است که بیشتر اثرها نوشته‌اند.
 - **تاریخ مدخل:** `life()` متن پس از نام را می‌خواند: «، 838 - 905 قمری»، «، - 527 قمری»، «، ق 12 قمری»، «، 1126؟ - 1208 قمری». آوانگاری لاتین پس از تاریخ تا کمانک سال‌های میلادی است و ممکن است در سطر بعد آمده باشد. `agrees()` ناسازگاری را چنین می‌سنجد: سال وفات بیش از یک سال فاصله داشته باشد، یا سده دیگر باشد.
@@ -15150,3 +15144,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - در این تمرین آوانگاری شخص‌های تازه خالی ماند، چون سطرِ پس از تاریخ خوانده نمی‌شد. پیش از اجرای تولید درست شد.
   - صفحۀ #۷۵۲۶۹ («ازهری») ۱۰ اثر دارد، و #۷۰۸۳۴ چهار انتساب.
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
+
+### گام ۱۴.۴۷۱: `App\Support\Referrers`
+- `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
+- `VisitStatsController::index`: `sign_in` و `self` در `totals.internal` جمع می‌شوند. `sites` بر پایۀ `label` جمع می‌شود، پس دو میزبان Outlook یک ردیف می‌شوند.
+- `PageViews::referrer()`: `www.` را پیش از سنجش با میزبان درخواست از هر دو سو برمی‌دارد.
+- آزمون‌ها: `tests/Unit/ReferrersTest.php`، و `VisitStatsTest::test_the_stats_page_shows_trend_referrers_and_top_records_to_those_allowed` با ردیف‌های Gmail و `accounts.google.com`.
