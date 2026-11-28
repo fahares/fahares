@@ -51,9 +51,25 @@ final class EstimateText
             ->whereRaw('date_estimates.year_to - date_estimates.year_from <= ' . self::MAX_SPAN);
     }
 
+    /**
+     * The works that get no estimated date of composition: the Quran's date is not a question the copies answer (the
+     * user, step 14.176), nor is that of an entry whose copies are not one text (Work::UNDATED_ENTRY_STATUSES, step
+     * 14.467) once it has more than one copy.
+     */
+    public static function undatedWorks(): \Illuminate\Database\Query\Builder
+    {
+        $titles = array_merge(self::UNDATED_TITLES, array_map(fn ($t) => strtr($t, ['ی' => 'ي', 'ک' => 'ك']), self::UNDATED_TITLES));
+
+        return DB::table('works')->select('works.id')->where(fn ($q) => $q->whereIn('works.primary_title', array_unique($titles))
+            ->orWhere(fn ($q) => $q->whereIn('works.entry_status', \App\Models\Work::UNDATED_ENTRY_STATUSES)->where('works.manuscripts_count', '>', 1)));
+    }
+
     public static function for(string $type, int $id, string $field): ?array
     {
-        // the Quran's date is not a question the copies answer (the user, step 14.176)
+        if ($type === 'work' && $field === 'composition' && self::undatedWorks()->where('works.id', $id)->exists()) {
+            return null;
+        }
+        // the Quran by its title, whatever the field (step 14.176)
         if ($type === 'work' && in_array(trim(strtr((string) DB::table('works')->where('id', $id)->value('primary_title'), ['ي' => 'ی', 'ك' => 'ک'])), self::UNDATED_TITLES, true)) {
             return null;
         }

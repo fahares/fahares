@@ -15093,6 +15093,27 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`suggest-desk.js`:** `refreshField()` پس از بلوک‌های فیلد، هر `[data-edit-refresh]` صفحه را با همتای آن در صفحۀ تازه، با `replaceWith(document.importNode(…))`، جایگزین می‌کند. عنصر ممکن است از `div` به `section` تغییر کند. Alpine از راه MutationObserver، `x-data` بخش تازه، مانند `{ all: false }` تاریخچه، را راه می‌اندازد. ذخیره و بازگردانی هر دو از `refreshField` می‌گذرند.
 - **آزمون:** `test_the_readings_and_history_sections_are_there_to_be_refreshed`.
 
+### گام ۱۴.۴۶۷: `works:label-entry-statuses` و `EstimateText::undatedWorks`
+- **وضع‌ها:** `Work::ENTRY_STATUSES` با `partly_similar` («بعضاً همانند») و `collective` («مدخل گردآورنده»)؛ `Work::UNDATED_ENTRY_STATUSES` همۀ این شش وضع است.
+- **بی‌تاریخ:** `EstimateText::undatedWorks()` اثرهایی است که عنوانشان در `UNDATED_TITLES` است (با گونۀ «ي/ك» آن)، یا وضعشان یکی از این شش است و `manuscripts_count > 1`. `EstimateDatesCommand::estimateRows` ردیف `composition` این اثرها را نمی‌نویسد، ولی موتور کران‌ها را از آن‌ها می‌گذراند. `EstimateText::for` هم برایشان null می‌دهد.
+- **برچسب‌ها:** متن مدخل از `EntryColumns` (`fe.entry_text`) خوانده می‌شود، تنها برای اثری که وضعش تهی است. قاعده‌ها به ترتیب:
+  - «(ظاهراً|احتمالاً|شاید) غیر همانند» ← `probably_heterogeneous`؛
+  - «غیر همانند» ← `heterogeneous`؛
+  - «بعضاً همانند» ← `partly_similar`؛
+  - «همانندی نامعلوم» ← `similarity_unknown`.
+  - شرط «پیش از دونقطه» گذاشته نشد، چون تنها هشت برچسب درست را می‌انداخت و هیچ برچسب نادرستی را بیرون نمی‌گذاشت.
+- **مدخل گردآورنده:** فهرست `COLLECTIVE` (شناسه و عنوان دقیق، بی پدیدآور) از رونوشت پروداکشن ساخته شد، با شناسه‌های همان پروداکشن. اثری که عنوانش عوض شده باشد هشدار «not found or changed» می‌گیرد.
+- **پس از نوشتن:** ردیف‌های `date_estimates` (`composition`) همۀ `undatedWorks` پاک می‌شوند و این اثرها دوباره به نمایۀ جست‌وجو می‌روند. ردیف‌های تخمین داده‌های برگرفته‌اند و هر شب دوباره ساخته می‌شوند، پس پاک کردنشان لاگ ندارد.
+- **تمرین (`fahares_prod`):**
+  - اجرای آزمایشی: «collective 50 (7,199 copies), heterogeneous 73, probably_heterogeneous 42, similarity_unknown 14, partly_similar 19».
+  - `--apply` در ۷ ثانیه ۱۹۸ اثر را برچسب زد و ۱٬۹۱۲ تخمین را برداشت. اجرای دوم چیزی نیافت.
+  - `fahares:estimate-dates` (تنها شمارش): ۵۱٬۲۵۲ تخمین تألیف، در برابر ۵۱٬۲۷۴ پیش از آن.
+  - صفحه‌های #۵۸۴۶ («مدخل گردآورنده»)، #۴۴۴۶۵ (ناشناخته)، #۴۰۴۲۸ («بعضاً همانند») و #۵۰۹۳۵ بی تاریخ تخمینی دیده شدند.
+- **اجرای تولید (۷ آذر ۱۴۰۵، پس از انتشار ۳۳۲، به تأیید کاربر «Yes, after the release»):**
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_467_before.json.gz` (md5 `36c82eb0…`، برابر در دو سو). محتوا: وضع ۱٬۸۰۲ اثر برچسب‌دار و ۵۳٬۱۵۲ ردیف `composition` جدول `date_estimates`.
+  - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply` نتیجۀ «Labelled 198 works; took away 1912 estimates of composition» داد. اجرای دوم: «0 works to label».
+  - **وارسی:** در fahares.net، #۵۸۴۶ «مدخل گردآورنده» دارد و #۴۰۴۲۸ «بعضاً همانند»، و #۴۴۴۶۵ بی تاریخ تخمینی است. `/tmp` کانتینر پاک است.
+
 ### گام ۱۴.۴۶۸: لایۀ `estimated` در `compositions`
 - `Insights::withEstimates()`: `EstimateText::placedCompositions()` پیوسته به جدول آثار دامنه، تنها آثاری که `composition_date_from` و `composition_date_to` هر دو تهی است و عنوانشان در `EstimateText::UNDATED_TITLES` (اکنون `public`) نیست. هر ردیف `centuries` کلید `estimated` می‌گیرد، و نتیجه `estimated` (شمار آثار)، `estimated_shown` و `with_estimates_coverage`. `CACHE_KEY` به `insights.v26` رفت.
 - `insights/century-bars.blade.php`: با `'estimated' => true` لایۀ `[data-insights-estimated]` (هاشور با `repeating-linear-gradient` و `--color-cinnabar`) را می‌افزاید و `count` هر ستون را با آن جمع می‌کند.
