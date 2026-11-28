@@ -312,6 +312,11 @@ export default (config) => ({
                 const next = fresh[i].closest('[data-edit-block]') ?? fresh[i].parentElement;
                 block.innerHTML = next.innerHTML;
             });
+            // ...and the page's readings and correction history, which a reading or its undo changes (step 14.466)
+            document.querySelectorAll('[data-edit-refresh]').forEach((section) => {
+                const next = doc.querySelector(`[data-edit-refresh="${CSS.escape(section.dataset.editRefresh)}"]`);
+                if (next) section.replaceWith(document.importNode(next, true));
+            });
         } catch (e) {
             window.location.reload();
         }

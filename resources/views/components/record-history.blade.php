@@ -5,7 +5,8 @@
     $shown = 10;
 @endphp
 @if($history->isNotEmpty())
-<x-ui.section id="correction-history" title="تاریخچۀ اصلاحات" :count="$history->count()" x-data="{ all: false }">
+{{-- data-edit-refresh: the edit mode puts it back in place after an edit, the placeholder below when empty (step 14.466) --}}
+<x-ui.section id="correction-history" title="تاریخچۀ اصلاحات" :count="$history->count()" x-data="{ all: false }" data-edit-refresh="history">
     <ol class="space-y-2.5 text-sm leading-7">
         @foreach($history as $i => $item)
             @php $c = $item['contributor']; @endphp
@@ -46,4 +47,6 @@
         </button>
     @endif
 </x-ui.section>
+@else
+    <div hidden data-edit-refresh="history"></div>
 @endif
