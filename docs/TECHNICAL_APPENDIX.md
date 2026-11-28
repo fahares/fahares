@@ -14993,3 +14993,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - خوانشی که در `$have` نیست ولی در این کلیدهاست، با شمار `retyped` کنار می‌رود. `$placed` از آن چیزی نمی‌گیرد. `--prune` دست نخورد.
 - **سنجش (`fahares_prod`، پشتیبان `fahares-db-20261125-034701`):** کد پیشین «new 300، known 7899»؛ کد تازه «new 207، known 7895، retyped 97»، هر دو با `regions 207` و `beside_a_place 43`. هر اجرا حدود ۵ دقیقه.
 - **آزمون:** `PersonPeriodsTest::test_a_reading_a_reviewer_gave_another_kind_is_not_proposed_again`: تغییر گونه با `fahares:review-life-periods` و با فرم صفحۀ شخص، «وفات در اصفهان» که همچنان پیشنهاد می‌شود، و دوره‌ای که به شخص ادغام‌شده رفته است.
+
+### گام ۱۴.۴۵۸: اصلاح محتوایی درجا (مورد ۶۷، فاز ۲)
+- **سرور:** مسیر `admin.suggestions.direct-reading` (`POST /admin/suggestions/direct-reading`، با `can:suggestions.direct_edit` و `can:suggestions.review`).
+  - `SuggestionController::directReading` یک `FieldSuggestion` با `kind = field`، `payload.direct = true`، `notify_submitter = false` و `rationale_citation` (لازم) می‌سازد. سپس، مانند `StructureController::apply`، آن را با `approve()` و `outcome = adopt` می‌پذیرد. `previous_standing` و `public_note` همان قاعدۀ `approve()` را دارند؛ برای فیلد شخص `person_action` فرستاده می‌شود و برای تاریخ هجری `hijri_year`.
+  - اگر `approve()` بپذیرد: به لاگ `direct: true` افزوده می‌شود و پاسخ مانند `directEdit` است (`log_id`، و `field` با `adopted`).
+  - اگر نپذیرد: ردیف پیشنهاد پاک می‌شود و خطای session به ۴۲۲ برمی‌گردد (`applied_value` با نام `suggested_value`).
+- **بازگردانی:** `undoDirectEdit` اکنون لاگ `verify` با `direct` و `suggestion_id` را هم می‌پذیرد. `AuditLogController::undo` قرائت پیشین را برمی‌گرداند و پیشنهاد `direct` را `undone` می‌کند.
+- **`x-suggest.desk`:** هر فیلد `adopted` دارد (قرائت منتخب دارد یا نه)، و پیکربندی `readingUrl` دارد. کادر درجا خانه‌های `documented`، `rationale`، `previousStanding` و `publicNote` را دارد.
+- **جای کادر:** `placeInline()` آن را `position: fixed` و بر پایۀ `getBoundingClientRect` می‌گذارد و با `@scroll.window` و `@resize.window` دوباره حساب می‌کند. مختصات صفحه در RTL، وقتی صفحه پهن‌تر از پنجره شود، `scrollX` منفی می‌گیرد و کادر را بیرون می‌برد. زیر بلوک فیلد جا می‌گیرد، و برای `section` زیر ✎ سرعنوان.
+- **آزمون:** `test_a_documented_edit_is_an_adopted_reading_in_the_public_history` (نیاز به مأخذ؛ قرائت پذیرفته با `contributor` «ویراستار فهارس»؛ قرائت دوم بی یادداشت عمومی ۴۲۲ می‌گیرد و ردیفی نمی‌سازد؛ «قول دیگر»؛ بازگرداندن)، و `test_a_documented_edit_needs_the_review_permission_too`.

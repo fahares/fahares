@@ -566,6 +566,80 @@ class SuggestionController extends Controller
         ]);
     }
 
+    /**
+     * A documented correction from the record page's edit mode (backlog item 67, phase 2): filed as a field suggestion
+     * in the reviewer's name, with its source, and adopted at once through approve(), so it is a reading of the
+     * public history («ویراستار فهارس», see Contributions) and the earlier adopted reading steps back as approve()
+     * has it. Undoing it leaves the row «undone», as with the structural tools (StructureController).
+     */
+    public function directReading(Request $request, SuggestionApplier $applier)
+    {
+        $validated = $request->validate([
+            'type' => ['required', Rule::in(array_keys(SuggestionRegistry::TYPES))],
+            'id' => 'required|integer',
+            'field_name' => 'required|string|max:100',
+            'suggested_value' => 'nullable|string|max:20000',
+            'person_id' => 'nullable|integer|exists:people,id',
+            'pair_value' => 'nullable|string|max:600',
+            'rationale_citation' => 'required|string|max:2000',
+            'public_note' => 'nullable|string|max:2000',
+            'previous_standing' => ['nullable', Rule::in(['alternative', 'superseded'])],
+        ], ['rationale_citation.required' => 'مأخذ این اصلاح را بنویسید.']);
+
+        $record = SuggestionRegistry::modelClass($validated['type'])::find($validated['id']);
+        $field = $record ? SuggestionRegistry::fieldOf($record, $validated['field_name']) : null;
+        if (! $record || ! $field) {
+            throw ValidationException::withMessages(['field_name' => 'رکورد یا فیلد پیدا نشد.']);
+        }
+        $value = trim(str_replace(["\r\n", "\r"], "\n", (string) ($validated['suggested_value'] ?? ''))) ?: null;
+
+        $user = $request->user();
+        $suggestion = FieldSuggestion::create([
+            'suggestable_type' => $record::class,
+            'suggestable_id' => $record->id,
+            'kind' => 'field',
+            'field_name' => $field['name'],
+            'current_value' => SuggestionRegistry::currentValue($record, $field),
+            'suggested_value' => $value ?? '',
+            'rationale_citation' => trim($validated['rationale_citation']),
+            'payload' => ['direct' => true] + ($request->has('pair_value') ? ['pair' => trim((string) ($validated['pair_value'] ?? ''))] : []),
+            'user_id' => $user->id,
+            'guest_name' => $user->name,
+            'guest_email' => $user->email,
+            'notify_submitter' => false,
+            'status' => 'pending',
+        ]);
+
+        // What the reviewer's approval form would send: the value as it stands, adopted
+        $request->merge(['applied_value' => $value, 'outcome' => 'adopt', 'previous_standing' => $validated['previous_standing'] ?? 'superseded']
+            + ($field['input'] === 'hijri_date' ? ['hijri_year' => HijriYear::parse($value)] : [])
+            + ($field['input'] === 'person' ? (! empty($validated['person_id']) ? ['person_action' => 'link', 'person_id' => $validated['person_id']] : ['person_action' => 'text']) : []));
+        try {
+            $this->approve($request, $suggestion, $applier);
+        } catch (\Throwable $e) {
+            $suggestion->delete();
+            throw $e;
+        }
+        if ($suggestion->fresh()?->status !== 'approved') {
+            // approve() refused, e.g. the value cannot be applied or the earlier reading needs a public note
+            $errors = session()->pull('errors');
+            $suggestion->delete();
+            throw ValidationException::withMessages($errors ? collect($errors->getBag('default')->messages())->mapWithKeys(fn ($m, $k) => [$k === 'applied_value' ? 'suggested_value' : $k => $m])->all() : ['form' => 'ثبت انجام نشد.']);
+        }
+        $log = AuditLog::activeForSuggestion($suggestion->id);
+        $log?->update(['new_values' => $log->new_values + ['direct' => true]]);
+
+        $fresh = $record->fresh();
+        $after = $fresh ? SuggestionRegistry::fieldOf($fresh, $field['name']) : null;
+        session()->forget('success');
+
+        return response()->json([
+            'message' => 'اصلاح با مأخذش ثبت شد.',
+            'log_id' => $log?->id,
+            'field' => $after ? self::editState($fresh, $after) + ['adopted' => true] : null,
+        ]);
+    }
+
     /** What the record page's form starts from for a field: its value now, as <x-suggest.desk> gives it. */
     public static function editState(Model $record, array $field): array
     {
@@ -585,7 +659,9 @@ class SuggestionController extends Controller
      */
     public function undoDirectEdit(Request $request, AuditLog $log, AuditLogController $audit)
     {
-        abort_unless($log->user_id === auth()->id() && $log->action === 'verify' && ! empty($log->new_values['direct_edit']), 403);
+        // a typo fix, or a documented correction filed and adopted at once (directReading)
+        $direct = ! empty($log->new_values['direct_edit']) || (! empty($log->new_values['direct']) && ! empty($log->new_values['suggestion_id']));
+        abort_unless($log->user_id === auth()->id() && $log->action === 'verify' && $direct, 403);
         if ($log->created_at->lt(now()->subMinutes(self::UNDO_MINUTES))) {
             return response()->json(['message' => 'زمان بازگردانی گذشته است؛ از لاگ ممیزی بازگردانید.'], 422);
         }

@@ -315,6 +315,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     });
     Route::post('/suggestions/direct-edit', [AdminSuggestionController::class, 'directEdit'])->middleware('can:suggestions.direct_edit')->name('suggestions.direct-edit');
     Route::post('/suggestions/direct-edit/{log}/undo', [AdminSuggestionController::class, 'undoDirectEdit'])->whereNumber('log')->middleware('can:suggestions.direct_edit')->name('suggestions.direct-edit.undo');
+    // ...or filed as an adopted reading with its source; that adopts, so it needs the review permission too (backlog item 67)
+    Route::post('/suggestions/direct-reading', [AdminSuggestionController::class, 'directReading'])->middleware(['can:suggestions.direct_edit', 'can:suggestions.review'])->name('suggestions.direct-reading');
 
     // A copy's record made from the panel: a treatise the catalogues do not list (backlog item 149)
     // A treatise placed in another «مجموعه» by hand (backlog item 163, step 14.330)
