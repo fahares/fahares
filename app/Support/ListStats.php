@@ -2,7 +2,9 @@
 
 namespace App\Support;
 
+use App\Support\DateEstimates\EstimateText;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 /**
  * The small summary of a long list on a record page (backlog item 106): the copies of an author's works, of a work,
@@ -14,6 +16,11 @@ use Illuminate\Support\Facades\Cache;
  * read with the page. The summary itself reads every copy of the list (13 s for a library of 44 000 copies on a cold
  * buffer), so a page draws it only from the cache; otherwise the page asks for it after it is shown (the route
  * list-stats), and the first reader of the day builds it under a lock.
+ *
+ * A scribe's copies mostly lie within one or two centuries, so a scribe's summary has, in place of the centuries of
+ * copying, the centuries of composition of the works copied: the date the work records, else the estimate of the
+ * date engine that the work's page shows («میان … و …», EstimateText::placedCompositions) as a layer of its own; and
+ * the years of copying as a line of text.
  */
 class ListStats
 {
@@ -129,12 +136,53 @@ class ListStats
             }
         }
         ksort($stats['centuries']);
+        if ($param === 'scribe') {
+            $stats += self::scribed($scope);
+        }
         $stats['dated'] = array_sum($stats['centuries']);
         $stats['placed'] = array_sum($cities);
         uksort($cities, fn ($a, $b) => [$cities[$b], $a] <=> [$cities[$a], $b]);
         $stats['cities'] = collect($cities)->take(3)->map(fn ($n, $city) => ['city' => $city, 'count' => $n])->values()->all();
 
         return $stats;
+    }
+
+    /**
+     * The centuries of composition of the works a scribe copied, a copy for each: «known» from the work's own date
+     * within one century, «estimated» from the middle of the placed estimate of a work with no date of its own; and
+     * the earliest and latest year of the copies dated to a year (a range of up to insights.exact_span years).
+     */
+    private static function scribed(InsightsScope $scope): array
+    {
+        [$first, $last] = config('insights.author_centuries');
+        $century = fn (string $year) => "FLOOR(({$year} - 1) / 100) + 1";
+        $estimates = EstimateText::placedCompositions(DB::query())->select('date_estimates.subject_id', 'date_estimates.year_from', 'date_estimates.year_to');
+        $rows = $scope->copies()->join('works as cw', 'cw.id', '=', 'manuscripts.work_id')
+            ->leftJoinSub($estimates, 'ce', 'ce.subject_id', '=', 'cw.id')
+            ->selectRaw('CASE WHEN cw.composition_date_from IS NOT NULL AND cw.composition_date_to IS NOT NULL'
+                . ' AND FLOOR((cw.composition_date_from - 1) / 100) = FLOOR((cw.composition_date_to - 1) / 100)'
+                . ' THEN ' . $century('cw.composition_date_from') . ' END AS k, '
+                . 'CASE WHEN ce.year_from IS NOT NULL THEN ' . $century('FLOOR((ce.year_from + ce.year_to) / 2)') . ' END AS e, COUNT(*) AS n')
+            ->groupBy('k', 'e')->get();
+        $works = ['known' => [], 'estimated' => []];
+        foreach ($rows as $row) {
+            [$layer, $c] = $row->k !== null ? ['known', (int) $row->k] : ($row->e !== null ? ['estimated', (int) $row->e] : [null, 0]);
+            if ($layer && $c >= $first && $c <= $last) {
+                $works[$layer][$c] = ($works[$layer][$c] ?? 0) + (int) $row->n;
+            }
+        }
+        ksort($works['known']);
+        ksort($works['estimated']);
+
+        $years = $scope->copies()->whereNotNull('copy_date_from')->whereNotNull('copy_date_to')
+            ->whereRaw('copy_date_to - copy_date_from <= ?', [(int) config('insights.exact_span')])
+            ->selectRaw('MIN(FLOOR((copy_date_from + copy_date_to) / 2)) AS f, MAX(FLOOR((copy_date_from + copy_date_to) / 2)) AS t, COUNT(*) AS n')->first();
+
+        return [
+            'works' => $works,
+            'works_dated' => array_sum($works['known']) + array_sum($works['estimated']),
+            'years' => $years && $years->n ? ['from' => (int) $years->f, 'to' => (int) $years->t, 'count' => (int) $years->n] : null,
+        ];
     }
 
     /** A share in per cent for the page: «۱۲٫۵» below ten, whole above; «کمتر از ۰٫۱» for a few in many */
@@ -153,7 +201,7 @@ class ListStats
 
     private static function key(string $what, string $param, int $id): string
     {
-        return "list-stats:v1:{$what}:{$param}:{$id}";
+        return "list-stats:v2:{$what}:{$param}:{$id}";
     }
 
     private static function ttl(): int

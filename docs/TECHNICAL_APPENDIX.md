@@ -14908,3 +14908,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زمان روی fahares_prod محلی (buffer pool ۱۲۸ MB، اسکن کامل جدول):** مؤلف ۱۱۱۰، ۰٫۵ ثانیه؛ اثر ۵۰۹۳۳ (۲٬۵۹۸ نسخه)، ۰٫۳ ثانیه؛ موضوع ۲ (۲۹٬۶۷۶ نسخه)، ۴ ثانیه؛ کتابخانۀ ۴ (۴۴٬۷۳۹ نسخه)، ۱۳ ثانیه. از همین رو صفحه خلاصه را تنها از cache می‌کشد و در غیر آن، پس از نمایش، آن را از مسیر `list-stats` می‌گیرد.
 - **صفحۀ اثر:** ستون سده به `works.show?century=N#manuscripts` و «خط مؤلف» به `?autograph=1` می‌رود (`WorkCopyFilters`).
 - **آزمون:** `tests/Feature/ListStatsTest.php`.
+
+### گام ۱۴.۴۶۴: `ListStats::scribed()`
+- **سدۀ تألیف:** نسخه‌های دامنه با `works` (`cw`) و زیرپرسش `EstimateText::placedCompositions` (`ce`، بازه‌ای تا `MAX_SPAN` = ۱۵۰ سال) پیوند می‌خورند. `known` سدۀ `composition_date_from` است وقتی `composition_date_from` و `composition_date_to` در یک سده‌اند. وگرنه `estimated` سدۀ `FLOOR((year_from + year_to) / 2)` است. سده‌ها در بازۀ `insights.author_centuries` شمرده می‌شوند.
+- **سال‌های کتابت:** کمینه و بیشینۀ میانۀ نسخه‌هایی که `copy_date_to - copy_date_from <= insights.exact_span` (۱۰).
+- **خروجی افزوده تنها برای `scribe`:** `works` (`known`، `estimated`)، `works_dated` و `years` (`from`، `to`، `count`) یا null. کلید cache: `list-stats:v2:…`.
+- **نما:** `list-stats/panel` برای کاتب ستون‌هایی دولایه می‌کشد (`bg-cinnabar/70` و `bg-cinnabar/35`، با `data-estimated`) و سطر «سال کتابت» را در «ویژگی نسخه‌ها» می‌آورد. ستون‌ها پیوند ندارند، چون صفحۀ آمار فیلتر سدۀ تألیف ندارد.

@@ -71,8 +71,9 @@ class ListStatsTest extends TestCase
         $this->assertSame('۶٫۷', ListStats::percent(1, 15));
         $this->assertSame('کمتر از ۰٫۱', ListStats::percent(1, 5000));
 
-        // The same copies under the work's own filter
+        // The same copies under the work's own filter; only a scribe's summary has the centuries of composition
         $this->assertSame(15, ListStats::for('work', $work->id)['total']);
+        $this->assertArrayNotHasKey('works', $stats);
     }
 
     public function test_a_short_list_has_neither_summary_nor_button()
@@ -129,6 +130,39 @@ class ListStatsTest extends TestCase
             ->assertSee('data-list-stats="author"', false)
             ->assertSee('data-list-stats="scribe"', false)
             ->assertSee(e(route('insights', ['scribe' => $person->id])), false);
+    }
+
+    public function test_a_scribe_summary_counts_the_centuries_of_composition_of_the_works_copied()
+    {
+        $scribe = $this->person('scribe');
+        $dated = $this->work();
+        $dated->forceFill(['composition_date_raw' => '650ق'])->save();
+        $estimated = $this->work();
+        $wide = $this->work();
+        $none = $this->work();
+        \Illuminate\Support\Facades\DB::table('date_estimates')->insert([
+            ['subject_type' => 'work', 'subject_id' => $estimated->id, 'field' => 'composition', 'year_from' => 900, 'year_to' => 1000], // middle 950: century 10
+            ['subject_type' => 'work', 'subject_id' => $wide->id, 'field' => 'composition', 'year_from' => 700, 'year_to' => 1000], // wider than MAX_SPAN: none
+            ['subject_type' => 'work', 'subject_id' => $dated->id, 'field' => 'composition', 'year_from' => 800, 'year_to' => 900], // the work's own date wins
+        ]);
+        $this->copies($dated, 3, ['scribe_id' => $scribe->id, 'copy_date_raw' => '1050ق']);
+        $this->copies($estimated, 2, ['scribe_id' => $scribe->id, 'copy_date_raw' => '1080ق']);
+        $this->copies($wide, 1, ['scribe_id' => $scribe->id, 'copy_date_raw' => 'قرن 11']);
+        $this->copies($none, 1, ['scribe_id' => $scribe->id]);
+
+        $stats = ListStats::for('scribe', $scribe->id);
+
+        $this->assertSame(['known' => [7 => 3], 'estimated' => [10 => 2]], $stats['works']);
+        $this->assertSame(5, $stats['works_dated']);
+        $this->assertSame(['from' => 1050, 'to' => 1080, 'count' => 5], $stats['years']);
+
+        $this->get(route('people.show', $scribe))->assertOk()
+            ->assertSee('روزگار تألیف آثاری که کتابت کرده')
+            ->assertSee('data-list-stats-works', false)
+            ->assertSee('data-estimated', false)
+            ->assertSee('۱۰۵۰ تا ۱۰۸۰ ق')
+            ->assertSee('۵ از ۷ نسخۀ کتابت‌شده تاریخ تألیف اثرشان یا تخمین آن را دارند (۲ با تخمین)')
+            ->assertDontSee('سده‌های کتابت</div>', false);
     }
 
     public function test_a_work_filters_its_own_list_by_century_and_libraries_and_subjects_link_to_their_insights()
