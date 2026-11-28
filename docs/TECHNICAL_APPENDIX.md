@@ -15046,3 +15046,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون‌ها:** `AdminCatalogersTest` دیگر آن دو را نمی‌فرستد و نمی‌سنجد، و `EditModeTest` کلید ✎ آن‌ها را نمی‌جوید.
 - **مانده:** ستون‌ها در جدول `catalogers` و migration آغازینش مانده‌اند. پرونده‌های `database/data/catalogers_profiles_*.json` سابقه‌اند و کدی آن‌ها را نمی‌خواند. برداشتن ستون‌ها migration تازه با `dropColumn` می‌خواهد که داده را پاک می‌کند، پس پیش از آن تأیید کاربر و پشتیبان لازم است.
 
+### گام ۱۴.۴۶۵: migration برداشتن `catalogers.title_prefix` و `catalogers.nickname`
+- **پشتیبان (پروداکشن، فقط خواندن):** `ssh fahares-app "php artisan tinker --execute=…"`. خروجی شامل `id`، `name`، `title_prefix` و `nickname` ردیف‌هایی است که یکی از آن دو را دارند، و به‌شکل JSON به `../fahares-sources/backups/step13/step14_465_catalogers_title_nickname_prod.json` رفت: ۷۰ ردیف، با md5 `40c7f353bee8629cc77ddc2bbbc1c98b`.
+- **`2026_11_28_200001_drop_title_prefix_and_nickname_from_catalogers`:**
+  - `up`: `dropColumn` روی همان ستون‌هایی که هنوز هستند (`Schema::hasColumn`)؛
+  - `down`: هر دو را تهی و nullable، پس از `slug`، برمی‌گرداند.
+- **سازگاری:** کدی که از گام ۱۴.۴۶۳ به بعد منتشر می‌شود این ستون‌ها را نمی‌خواند، پس کد تازه روی هر دو شکل جدول کار می‌کند. جدول ۱۰۷ ردیف دارد و migration در کسری از ثانیه تمام می‌شود.
+- **پس از انتشار:** باید `php artisan migrate:status` در `fahares-app` دیده شود.
+
