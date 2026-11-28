@@ -15109,4 +15109,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--apply` در ۷ ثانیه ۱۹۸ اثر را برچسب زد و ۱٬۹۱۲ تخمین را برداشت. اجرای دوم چیزی نیافت.
   - `fahares:estimate-dates` (تنها شمارش): ۵۱٬۲۵۲ تخمین تألیف، در برابر ۵۱٬۲۷۴ پیش از آن.
   - صفحه‌های #۵۸۴۶ («مدخل گردآورنده»)، #۴۴۴۶۵ (ناشناخته)، #۴۰۴۲۸ («بعضاً همانند») و #۵۰۹۳۵ بی تاریخ تخمینی دیده شدند.
-- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `id` و `entry_status` همۀ اثرها و ردیف‌های `composition` جدول `date_estimates`، سپس `prod-run … php artisan works:label-entry-statuses` و همان با `--apply`.
+- **اجرای تولید (۷ آذر ۱۴۰۵، پس از انتشار ۳۳۲، به تأیید کاربر «Yes, after the release»):**
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_467_before.json.gz` (md5 `36c82eb0…`، برابر در دو سو). محتوا: وضع ۱٬۸۰۲ اثر برچسب‌دار و ۵۳٬۱۵۲ ردیف `composition` جدول `date_estimates`.
+  - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply` نتیجۀ «Labelled 198 works; took away 1912 estimates of composition» داد. اجرای دوم: «0 works to label».
+  - **وارسی:** در fahares.net، #۵۸۴۶ «مدخل گردآورنده» دارد و #۴۰۴۲۸ «بعضاً همانند»، و #۴۴۴۶۵ بی تاریخ تخمینی است. `/tmp` کانتینر پاک است.
