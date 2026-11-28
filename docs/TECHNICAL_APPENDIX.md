@@ -15114,6 +15114,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply` نتیجۀ «Labelled 198 works; took away 1912 estimates of composition» داد. اجرای دوم: «0 works to label».
   - **وارسی:** در fahares.net، #۵۸۴۶ «مدخل گردآورنده» دارد و #۴۰۴۲۸ «بعضاً همانند»، و #۴۴۴۶۵ بی تاریخ تخمینی است. `/tmp` کانتینر پاک است.
 
+### گام ۱۴.۴۶۸: لایۀ `estimated` در `compositions`
+- `Insights::withEstimates()`: `EstimateText::placedCompositions()` پیوسته به جدول آثار دامنه، تنها آثاری که `composition_date_from` و `composition_date_to` هر دو تهی است و عنوانشان در `EstimateText::UNDATED_TITLES` (اکنون `public`) نیست. هر ردیف `centuries` کلید `estimated` می‌گیرد، و نتیجه `estimated` (شمار آثار)، `estimated_shown` و `with_estimates_coverage`. `CACHE_KEY` به `insights.v26` رفت.
+- `insights/century-bars.blade.php`: با `'estimated' => true` لایۀ `[data-insights-estimated]` (هاشور با `repeating-linear-gradient` و `--color-cinnabar`) را می‌افزاید و `count` هر ستون را با آن جمع می‌کند.
+- `insights/charts/authors.blade.php`: دو بار رسم (با و بی تخمین) زیر `x-data="{ estimates }"` و نشان `[data-insights-estimates-switch]`.
+- `InsightsTables::layers()` و `InsightsNotes::works()`: ستون‌ها و متن لایۀ تخمینی. آزمون: `InsightsPageTest::test_works_of_no_date_with_a_placed_estimate_are_a_layer_of_their_own`.
+
+### گام ۱۴.۴۶۹: `list-stats/panel.blade.php` بی ردیف صفر
+- ردیف‌های `[data-list-stats-autograph]` و `[data-list-stats-illuminated]` زیر `@if($stats[...])`؛ عنوان ستون تنها با `scribe` یا یکی از این دو.
+
+
 ### گام ۱۴.۴۷۰: `works:link-named-authors`
 - **گروه‌بندی:** اثرهایی که `author_id` ندارند و `author_name` دارند، بر پایۀ `key()`: نام نرمال‌شده بی فاصله و نیم‌فاصله. شخص با نام دقیق هر یک از گونه‌های نوشتاری جسته می‌شود، و نام شخص تازه نامی است که بیشتر اثرها نوشته‌اند.
 - **تاریخ مدخل:** `life()` متن پس از نام را می‌خواند: «، 838 - 905 قمری»، «، - 527 قمری»، «، ق 12 قمری»، «، 1126؟ - 1208 قمری». آوانگاری لاتین پس از تاریخ تا کمانک سال‌های میلادی است و ممکن است در سطر بعد آمده باشد. `agrees()` ناسازگاری را چنین می‌سنجد: سال وفات بیش از یک سال فاصله داشته باشد، یا سده دیگر باشد.
@@ -15135,12 +15145,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - در این تمرین آوانگاری شخص‌های تازه خالی ماند، چون سطرِ پس از تاریخ خوانده نمی‌شد. پیش از اجرای تولید درست شد.
   - صفحۀ #۷۵۲۶۹ («ازهری») ۱۰ اثر دارد، و #۷۰۸۳۴ چهار انتساب.
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
-### گام ۱۴.۴۶۸: لایۀ `estimated` در `compositions`
-- `Insights::withEstimates()`: `EstimateText::placedCompositions()` پیوسته به جدول آثار دامنه، تنها آثاری که `composition_date_from` و `composition_date_to` هر دو تهی است و عنوانشان در `EstimateText::UNDATED_TITLES` (اکنون `public`) نیست. هر ردیف `centuries` کلید `estimated` می‌گیرد، و نتیجه `estimated` (شمار آثار)، `estimated_shown` و `with_estimates_coverage`. `CACHE_KEY` به `insights.v26` رفت.
-- `insights/century-bars.blade.php`: با `'estimated' => true` لایۀ `[data-insights-estimated]` (هاشور با `repeating-linear-gradient` و `--color-cinnabar`) را می‌افزاید و `count` هر ستون را با آن جمع می‌کند.
-- `insights/charts/authors.blade.php`: دو بار رسم (با و بی تخمین) زیر `x-data="{ estimates }"` و نشان `[data-insights-estimates-switch]`.
-- `InsightsTables::layers()` و `InsightsNotes::works()`: ستون‌ها و متن لایۀ تخمینی. آزمون: `InsightsPageTest::test_works_of_no_date_with_a_placed_estimate_are_a_layer_of_their_own`.
-
-### گام ۱۴.۴۶۹: `list-stats/panel.blade.php` بی ردیف صفر
-- ردیف‌های `[data-list-stats-autograph]` و `[data-list-stats-illuminated]` زیر `@if($stats[...])`؛ عنوان ستون تنها با `scribe` یا یکی از این دو.
-
