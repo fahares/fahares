@@ -15150,3 +15150,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `VisitStatsController::index`: `sign_in` و `self` در `totals.internal` جمع می‌شوند. `sites` بر پایۀ `label` جمع می‌شود، پس دو میزبان Outlook یک ردیف می‌شوند.
 - `PageViews::referrer()`: `www.` را پیش از سنجش با میزبان درخواست از هر دو سو برمی‌دارد.
 - آزمون‌ها: `tests/Unit/ReferrersTest.php`، و `VisitStatsTest::test_the_stats_page_shows_trend_referrers_and_top_records_to_those_allowed` با ردیف‌های Gmail و `accounts.google.com`.
+### گام ۱۴.۴۷۲: `SearchController::phraseQuotes` و سطر راهنما
+- `str_replace` گیومه‌های دوتایی («» “” „ ‟ ″ ＂ 〝〞〟) به `"`. سپس `preg_replace` برای جفت‌های تکی: `'…'`، `‘…’` و `‚…‘` (هر ترکیبی از `'‘’‚‛`) تنها وقتی پیش از گیومۀ آغاز و پس از گیومۀ پایان حرفی (`\pL`) نباشد و درون جفت `"` یا گیومۀ تکی نباشد؛ و `‹…›` و `「…」`/`『…』`.
+- `search.blade.php`: `div.relative` زیر کادر با متن راهنما و `<x-search-help class="inline-block" />`. در `search-help` جعبۀ popover از `end-0` به `start-0` رفت و `relative` از `details` برداشته شد، تا جای جعبه را سطر راهنما تعیین کند. صفحۀ خانه (`:popover="false"`) دست نخورد.
+- آزمون: `SearchSortTest::test_persian_quotes_are_an_exact_phrase`.
