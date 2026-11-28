@@ -15123,3 +15123,25 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۴۶۹: `list-stats/panel.blade.php` بی ردیف صفر
 - ردیف‌های `[data-list-stats-autograph]` و `[data-list-stats-illuminated]` زیر `@if($stats[...])`؛ عنوان ستون تنها با `scribe` یا یکی از این دو.
 
+
+### گام ۱۴.۴۷۰: `works:link-named-authors`
+- **گروه‌بندی:** اثرهایی که `author_id` ندارند و `author_name` دارند، بر پایۀ `key()`: نام نرمال‌شده بی فاصله و نیم‌فاصله. شخص با نام دقیق هر یک از گونه‌های نوشتاری جسته می‌شود، و نام شخص تازه نامی است که بیشتر اثرها نوشته‌اند.
+- **تاریخ مدخل:** `life()` متن پس از نام را می‌خواند: «، 838 - 905 قمری»، «، - 527 قمری»، «، ق 12 قمری»، «، 1126؟ - 1208 قمری». آوانگاری لاتین پس از تاریخ تا کمانک سال‌های میلادی است و ممکن است در سطر بعد آمده باشد. `agrees()` ناسازگاری را چنین می‌سنجد: سال وفات بیش از یک سال فاصله داشته باشد، یا سده دیگر باشد.
+- **قاعده‌ها:** به ترتیب:
+  - چند شخص هم‌نام ← `namesakes`؛
+  - نام بی «،» با یک شخص ← `given name only`؛
+  - نام کامل با یک شخص ← پیوند، یا `dates differ`؛
+  - بی شخص و بی تاریخ ← «name only»؛
+  - تاریخ‌های گوناگون در اثرهای یک نام ← `works give different dates`؛
+  - هم‌نام نزدیک (`RecordCreator::personDuplicates`) ← `near namesake`؛
+  - سال بالاتر از ۱۴۵۰ یا سدۀ بالاتر از ۱۵ ← `date out of range`؛
+  - و گرنه شخص تازه: `createPerson` و سپس `life_dates_raw`. لاگ `create` این شخص `corpus_fix` می‌گیرد.
+- **پیوند:** `ContributorRelations::set`، که ردیف نامِ تنها را برمی‌دارد. لاگ `verify` با `author_id` پیشین، که بازگردانی‌اش ردیف نام را برمی‌گرداند.
+- **بخش ۲:** `database/data/item179_entry_people.json`: ۴۹ اثر با `work_id` پروداکشن که با عنوان سنجیده می‌شود، و `role` یکی از `author`، `translator` یا `doubtful_authors`. نام بی فاصلۀ پیش از «،» خوانده می‌شود («غفاری ، رضا»).
+  - `translator` از راه `addRole` ثبت می‌شود.
+  - `doubtful_authors` ردیف `author` است با `certainty = doubtful` و `hedge_raw` «یکی از چند انتساب»، و پس از ردیف‌های دیگر جا می‌گیرد، بی پدیدآور اصلی. لاگش `verify` است با `added_contributor`.
+- **`--review=FILE`:** پروندۀ TSV داوری با ستون‌های `why`، `name`، `works`، `copies`، `work_ids` و `detail`.
+- **تمرین (`fahares_prod`):** ۴۲ ثانیه. «link 30, person made 75, link to a new person 131, file: author 6, translator 4, doubtful_authors 4, already 38». داوری ۳۱۱ اثر زیر ۱۸۹ نام. اجرای دوم «name only 2650, file: already 52».
+  - در این تمرین آوانگاری شخص‌های تازه خالی ماند، چون سطرِ پس از تاریخ خوانده نمی‌شد. پیش از اجرای تولید درست شد.
+  - صفحۀ #۷۵۲۶۹ («ازهری») ۱۰ اثر دارد، و #۷۰۸۳۴ چهار انتساب.
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
