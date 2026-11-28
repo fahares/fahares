@@ -44,6 +44,15 @@ class RecordRelations
         'distinct_from' => ['نسخۀ جدایی است، نه همانِ', 'نسخه‌های جدایی که با این نسخه یکی نیستند'],
     ];
 
+    /**
+     * A copy's relations with a work other than its own (manuscript_work_relations, step 14.460, backlog item 130):
+     * type => [label on the copy's page, label on the work's page]. possibly_of: the catalogue doubts the copy is of the
+     * work («دانسته نیست آیا ترجمه حاضر از ملاهادی است»), so it stays under its own work and points at this one.
+     */
+    public const CROSS_TYPES = [
+        'possibly_of' => ['احتمالاً نسخه‌ای است از', 'نسخه‌هایی که احتمالاً از این اثرند'],
+    ];
+
     /** Types with no direction: one option, and a pair is the same either way round */
     public const SYMMETRIC = ['same_set', 'possibly_same', 'distinct_from'];
 
@@ -171,6 +180,24 @@ class RecordRelations
         ];
     }
 
+    /** Adds "{copy} is {type} {work}" (CROSS_TYPES); the row's id, or null when it is there already. */
+    public static function addCross(Manuscript $manuscript, Work $work, string $type, ?string $note): ?int
+    {
+        if (! isset(self::CROSS_TYPES[$type])) {
+            throw new InvalidArgumentException('نوع رابطه نامعتبر است.');
+        }
+        if ((int) $manuscript->work_id === $work->id) {
+            throw new InvalidArgumentException('این نسخه هم‌اکنون ذیل همین اثر است.');
+        }
+        $where = ['manuscript_id' => $manuscript->id, 'work_id' => $work->id, 'type' => $type];
+        if (DB::table('manuscript_work_relations')->where($where)->exists()) {
+            return null;
+        }
+
+        return DB::table('manuscript_work_relations')->insertGetId($where + ['note' => $note ? mb_substr($note, 0, 500) : null,
+            'created_at' => now(), 'updated_at' => now()]);
+    }
+
     /**
      * Adds a work's relation with a work the site has no record of (work_text_relations, step 14.280): "{work} is a
      * {type} of {text}", or with an option starting with "~" the other way round.
@@ -246,6 +273,23 @@ class RecordRelations
                 'credit' => trim((string) ($row->suggestion_id ? $credits->get($row->suggestion_id) : '')) ?: null]));
         }
 
+        // a copy and a work other than its own (step 14.460)
+        $isCopy = $record instanceof Manuscript;
+        $cross = DB::table('manuscript_work_relations')->where($isCopy ? 'manuscript_id' : 'work_id', $record->id)->orderBy('id')->get();
+        if ($cross->isNotEmpty()) {
+            $others = ($isCopy ? Work::class : Manuscript::class)::whereIn('id', $cross->pluck($isCopy ? 'work_id' : 'manuscript_id'))->get()->keyBy('id');
+            foreach ($cross as $row) {
+                $other = $others->get($isCopy ? $row->work_id : $row->manuscript_id);
+                // a copy moved to the work since is the work's own copy, no longer «possibly» one
+                $copyWork = $isCopy ? (int) $record->work_id : (int) $other?->work_id;
+                if (! $other || ! isset(self::CROSS_TYPES[$row->type]) || $copyWork === (int) $row->work_id) {
+                    continue;
+                }
+                $label = self::CROSS_TYPES[$row->type][$isCopy ? 0 : 1];
+                $groups->put($label, ($groups->get($label) ?? collect())->push(['record' => $other, 'note' => $row->note, 'credit' => null]));
+            }
+        }
+
         return $groups;
     }
 
@@ -256,7 +300,20 @@ class RecordRelations
     public static function moveOnMerge(Model $source, Model $target): array
     {
         [$table, $key, $relatedKey] = self::shape($source);
-        $log = ['table' => $table, 'updated' => [], 'deleted' => [], 'texts' => []];
+        $log = ['table' => $table, 'updated' => [], 'deleted' => [], 'texts' => [], 'cross_updated' => [], 'cross_deleted' => []];
+        // a copy's relations with other works go with it, as do a work's with copies (step 14.460)
+        $crossKey = $source instanceof Manuscript ? 'manuscript_id' : 'work_id';
+        foreach (DB::table('manuscript_work_relations')->where($crossKey, $source->id)->get() as $row) {
+            $moved = [$crossKey => $target->id] + ['manuscript_id' => $row->manuscript_id, 'work_id' => $row->work_id];
+            $own = (int) DB::table('manuscripts')->where('id', $moved['manuscript_id'])->value('work_id') === (int) $moved['work_id'];
+            if ($own || DB::table('manuscript_work_relations')->where($moved + ['type' => $row->type])->where('id', '!=', $row->id)->exists()) {
+                DB::table('manuscript_work_relations')->where('id', $row->id)->delete();
+                $log['cross_deleted'][] = (array) $row;
+            } else {
+                DB::table('manuscript_work_relations')->where('id', $row->id)->update([$crossKey => $target->id]);
+                $log['cross_updated'][] = [$row->id, $crossKey];
+            }
+        }
         // a work's relations with works that have no record go with it
         if ($source instanceof Work) {
             $log['texts'] = DB::table('work_text_relations')->where('work_id', $source->id)->pluck('id')->all();
@@ -315,6 +372,10 @@ class RecordRelations
             DB::table($log['table'])->insertOrIgnore($row);
         }
         DB::table('work_text_relations')->whereIn('id', $log['texts'] ?? [])->update(['work_id' => $sourceId]);
+        foreach ($log['cross_updated'] ?? [] as [$id, $column]) {
+            DB::table('manuscript_work_relations')->where('id', $id)->update([$column => $sourceId]);
+        }
+        DB::table('manuscript_work_relations')->insertOrIgnore($log['cross_deleted'] ?? []);
         if ($log['table'] === 'work_relations') {
             $rows = DB::table('work_relations')->whereIn('id', [...array_column($log['updated'], 0), ...array_column($log['deleted'], 'id')])->get(['work_id', 'related_work_id']);
             self::partsChanged([$sourceId, ...$rows->pluck('work_id')->all(), ...$rows->pluck('related_work_id')->all()]);
