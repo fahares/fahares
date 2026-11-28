@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(\App\Http\Middleware\CloudflareClientIp::class);
         // search/click only records which rank of an anonymous search was opened (SearchController::click)
         $middleware->validateCsrfTokens(except: ['telegram/webhook', 'search/click', 'messages/inbound']);
-        // Visit stats (backlog item 103), noted after the response is sent
+        // Visit stats (backlog item 103): the signed tag a counted page carries (step 14.473)
         $middleware->web(append: [\App\Http\Middleware\RecordPageView::class]);
         // Private and form pages say noindex (backlog item 72); global, so a sign-in redirect says it too
         $middleware->append(\App\Http\Middleware\RobotsHeader::class);

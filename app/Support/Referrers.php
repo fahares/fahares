@@ -4,7 +4,7 @@ namespace App\Support;
 
 /**
  * The groups of the referring domains on «آمار بازدید» (step 14.471). A referrer is kept as its domain only
- * (PageViews::referrer); an Android app that opens a link sends its package name instead (android-app://com.whatsapp/),
+ * (PageViews::referrerOf); an Android app that opens a link sends its package name instead (android-app://com.whatsapp/),
  * which is named here for people to read.
  */
 final class Referrers

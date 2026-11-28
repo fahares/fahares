@@ -11,12 +11,19 @@ use Illuminate\Console\Command;
  */
 class AggregatePageViewsCommand extends Command
 {
-    protected $signature = 'fahares:aggregate-page-views';
+    protected $signature = 'fahares:aggregate-page-views
+        {--landing : Only add the landing pages to the folded days whose single views are kept (step 14.473), once}';
 
     protected $description = 'Fold the past days of page views into daily counts and prune the old single views';
 
     public function handle(): int
     {
+        if ($this->option('landing')) {
+            $days = PageViews::foldLanding();
+            $this->info(sprintf('Landing pages added to %d days (%s).', count($days), $days ? reset($days) . ' … ' . end($days) : '-'));
+
+            return self::SUCCESS;
+        }
         // Views of yesterday's last minutes may still wait in the buffer
         $loaded = PageViews::flush(true);
         $days = PageViews::aggregate();

@@ -32,6 +32,7 @@ use App\Http\Controllers\PersonController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\InsightsController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\VisitBeaconController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SubjectController;
 use App\Http\Controllers\FeedbackController;
@@ -58,6 +59,16 @@ Route::get('/search/export', [SearchController::class, 'export'])->middleware('t
 Route::post('/search/export/queue', [SearchController::class, 'queueExport'])->middleware(['auth', 'throttle:3,10'])->name('search.export.queue');
 Route::get('/search/export/file/{file}', [SearchController::class, 'downloadExport'])->middleware('signed')->name('search.export.file');
 Route::post('/search/click', [SearchController::class, 'click'])->middleware('throttle:60,1')->name('search.click');
+// Visit stats: a counted page's tag, sent back by the browser that ran it (step 14.473). No throttle: its cache
+// is the database, and a beacon only appends a line to a file
+Route::post('/visits/beacon', VisitBeaconController::class)->name('visits.beacon')
+    ->withoutMiddleware([
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    ]);
 
 // Statistical insights: figures built nightly by fahares:build-insights
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights');

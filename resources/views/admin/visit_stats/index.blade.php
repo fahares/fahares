@@ -31,7 +31,10 @@
 
 <div class="space-y-6 text-[13px]">
     <x-admin.notice>
-        صفحه‌هایی شمرده می‌شوند که مرورگر یک انسان باز کرده است. ربات‌ها، پیش‌بارگذاری مرورگر، پنل مدیریت و درخواست‌های داخلی شمرده نمی‌شوند.
+        صفحه‌ای شمرده می‌شود که در مرورگر باز و اجرا شده باشد. ربات‌ها، خزنده‌هایی که صفحه را بی اجرا می‌خوانند، پیش‌بارگذاری مرورگر، پنل مدیریت و درخواست‌های داخلی شمرده نمی‌شوند.
+        @if($beaconSince && $daily[0]['day']->toDateString() < $beaconSince)
+            <strong>پیش از @jdate(\Illuminate\Support\Carbon::parse($beaconSince), 'date')</strong> هر صفحۀ فرستاده‌شده شمرده می‌شد، از جمله خزنده‌هایی که خود را مرورگر نشان می‌دهند؛ برای همین شمار آن روزها بسیار بیشتر است.
+        @endif
         هیچ IP، شناسۀ کاربر یا کوکی‌ای ذخیره نمی‌شود. بازدیدکنندۀ یکتا با هش IP و مرورگر و نمکی که هر روز عوض و پاک می‌شود شمرده می‌شود، پس فقط در همان روز معنا دارد و جمع چند روز آدم‌های یکتا نیست.
         بازدیدها با چند دقیقه تأخیر می‌رسند. روزها به وقت تهران‌اند.
         <a href="{{ route('admin.search-stats.index', ['days' => $days]) }}" class="font-bold text-cinnabar hover:underline">آمار جست‌وجو</a>
@@ -100,6 +103,36 @@
                 </x-ui.card>
             @endforeach
         </div>
+
+        @if($landing->isNotEmpty())
+            <section class="space-y-2">
+                <h2 class="rubric text-base">صفحه‌های فرود</h2>
+                <p class="text-[11px] text-muted">صفحه‌هایی که خواننده از بیرون سایت به آن‌ها رسیده است: از جست‌وجوگر، پیام‌رسان یا سایت دیگر. ورود مستقیم (بی ارجاع‌دهنده) در این فهرست نیست.</p>
+                <x-admin.table :is-empty="false" empty="">
+                    <x-slot:head>
+                        <x-admin.th>صفحه</x-admin.th>
+                        <x-admin.th>ورود از بیرون</x-admin.th>
+                        <x-admin.th>از کجا</x-admin.th>
+                    </x-slot:head>
+                    @foreach($landing as $entry)
+                        <x-admin.row>
+                            <x-admin.cell main>
+                                <span class="text-[11px] text-muted">{{ PageViews::TYPE_LABELS[$entry->type] ?? $entry->type }}:</span>
+                                @if($entry->url)
+                                    <a href="{{ $entry->url }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $entry->label }}</a>
+                                @else
+                                    <span class="text-muted">{{ $entry->label }} (یافت نشد)</span>
+                                @endif
+                            </x-admin.cell>
+                            <x-admin.cell label="ورود از بیرون" class="tabular-nums">{{ Fa::num($entry->views) }}</x-admin.cell>
+                            <x-admin.cell label="از کجا" class="text-[12px] text-muted">
+                                {{ collect($entry->groups)->map(fn ($n, $g) => (\App\Support\Referrers::GROUPS[$g] ?? $g) . ' ' . Fa::num($n))->implode('، ') }}
+                            </x-admin.cell>
+                        </x-admin.row>
+                    @endforeach
+                </x-admin.table>
+            </section>
+        @endif
 
         <div class="grid gap-6 xl:grid-cols-2">
             @foreach($top as $type => $items)
