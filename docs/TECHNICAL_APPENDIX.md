@@ -14899,3 +14899,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **وصله‌ها:** پروندۀ بی `raw_text` در `/tmp/step14_451_patches.json` (`05eea738…`)، با `--file`. اجرای آزمایشی «patched 6118»؛ `--apply` «Updated 6101 records»؛ اجرای دوم «already 6118».
   - **نام‌ها:** اجرای آزمایشی برابر تمرین؛ `--apply` «renamed 91، alias added 90، record patched 141»؛ اجرای دوم همه «already» و یک «rename conflict» (۱۰۵۵۱).
   - **صفحه‌ها:** `pages-step14_451/` (ج ۱، ۸، ۱۲، ۱۹ و ۳۲؛ تنها پنج صفحه فرق داشت)، `sources:import-pages` برای همین پنج جلد. `/tmp` کانتینر پاک است.
+
+### گام ۱۴.۴۵۷: `ProposeLifePeriodsCommand::retyped`
+- **[ProposeLifePeriodsCommand](../app/Console/Commands/ProposeLifePeriodsCommand.php):** `retyped()` ردیف‌های `audit_logs` شخص را که `old_values` آن‌ها `person_period` دارد (`like '%"person_period"%'`، `lazyById(1000)`) می‌خواند. هر ردیفی که `kind` پیشین و تازه‌اش فرق دارد، کلید «شخص|گونۀ پیشین|`city` یا `region` پیشین» می‌سازد. شخص از `person_periods.person_id` کنونی همان `id` است، و برای دورۀ حذف‌شده، `person_id` سیاهه.
+- خوانشی که در `$have` نیست ولی در این کلیدهاست، با شمار `retyped` کنار می‌رود. `$placed` از آن چیزی نمی‌گیرد. `--prune` دست نخورد.
+- **سنجش (`fahares_prod`، پشتیبان `fahares-db-20261125-034701`):** کد پیشین «new 300، known 7899»؛ کد تازه «new 207، known 7895، retyped 97»، هر دو با `regions 207` و `beside_a_place 43`. هر اجرا حدود ۵ دقیقه.
+- **آزمون:** `PersonPeriodsTest::test_a_reading_a_reviewer_gave_another_kind_is_not_proposed_again`: تغییر گونه با `fahares:review-life-periods` و با فرم صفحۀ شخص، «وفات در اصفهان» که همچنان پیشنهاد می‌شود، و دوره‌ای که به شخص ادغام‌شده رفته است.
