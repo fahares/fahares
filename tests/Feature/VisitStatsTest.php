@@ -158,21 +158,26 @@ class VisitStatsTest extends TestCase
             ['day' => $today, 'type' => 'work', 'ref' => (string) $work->id, 'visitor' => 'a', 'referrer' => 'google.com', 'is_mobile' => true, 'is_member' => false],
             ['day' => $today, 'type' => 'work', 'ref' => (string) $work->id, 'visitor' => 'b', 'referrer' => 'example.org', 'is_mobile' => false, 'is_member' => true],
             ['day' => $today, 'type' => 'source_page', 'ref' => 'monzavi/5/3366', 'visitor' => 'a', 'referrer' => null, 'is_mobile' => true, 'is_member' => false],
+            ['day' => $today, 'type' => 'work', 'ref' => (string) $work->id, 'visitor' => 'c', 'referrer' => 'com.google.android.gm', 'is_mobile' => true, 'is_member' => false],
+            ['day' => $today, 'type' => 'page', 'ref' => 'home', 'visitor' => 'c', 'referrer' => 'accounts.google.com', 'is_mobile' => true, 'is_member' => true],
         ]);
 
         $admin = User::create(['name' => 'مدیر بازدید', 'email' => 'visit-admin@fahares.net', 'password' => 'password123', 'role' => 'admin']);
         $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
             ->assertSee('بازدید در هر روز')
             ->assertSee('جست‌وجوی Google')->assertSee('example.org')
+            // Gmail is mail, not a search; the way back from signing in with Google is no way into the site
+            ->assertSee('ایمیل و پیام‌رسان')->assertSee('Gmail (برنامه)')->assertDontSee('accounts.google.com')
+            ->assertSee('۱ بازدید دیگر با کلیک درون خود سایت')
             ->assertSeeInOrder(['پربازدیدترین آثار', 'اثر پربازدید آزمون', 'صفحه‌های منبع پربازدید', 'ج ۵، ص ۳۳۶۶'])
             ->assertSee(route('admin.search-stats.index', ['days' => 30]), false);
         $this->actingAs($admin)->get(route('admin.dashboard'))->assertSee(route('admin.visit-stats.index'), false);
         // The record's page tells its admins its views
-        $this->actingAs($admin)->get(route('works.show', $work))->assertSee('۲ بازدید');
+        $this->actingAs($admin)->get(route('works.show', $work))->assertSee('۳ بازدید');
 
         $editor = User::create(['name' => 'ویراستار بازدید', 'email' => 'visit-editor@fahares.net', 'password' => 'password123', 'role' => 'editor']);
         $this->actingAs($editor)->get(route('admin.visit-stats.index'))->assertForbidden();
-        $this->actingAs($editor)->get(route('works.show', $work))->assertDontSee('۲ بازدید');
+        $this->actingAs($editor)->get(route('works.show', $work))->assertDontSee('۳ بازدید');
 
         Permissions::save(['editor' => array_merge(Permissions::defaults()['editor'], ['visits.stats'])]);
         $this->actingAs($editor)->get(route('admin.visit-stats.index'))->assertOk();

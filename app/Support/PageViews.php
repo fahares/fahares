@@ -143,12 +143,13 @@ final class PageViews
         if (! is_string($host) || $host === '') {
             return null;
         }
-        $host = strtolower($host);
-        if ($host === strtolower($request->getHost())) {
+        $host = preg_replace('~^www\.~', '', strtolower($host));
+        // www.fahares.net and fahares.net are one site
+        if ($host === preg_replace('~^www\.~', '', strtolower($request->getHost()))) {
             return self::SELF;
         }
 
-        return mb_substr(preg_replace('~^www\.~', '', $host), 0, 100);
+        return mb_substr($host, 0, 100);
     }
 
     /** One reader of one day, without anything that can be traced back to them */

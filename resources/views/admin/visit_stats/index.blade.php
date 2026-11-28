@@ -24,7 +24,7 @@
         ['ورود از Google', $pct($sources['google'], $entries), Fa::num($sources['google']) . ' ورود به سایت'],
         ['کاربران واردشده', $pct($totals['members'], $views), Fa::num($totals['members']) . ' بازدید؛ بقیه مهمان'],
     ];
-    $sourceLabels = ['google' => 'جست‌وجوی Google', 'engines' => 'جست‌وجوگرهای دیگر', 'direct' => 'مستقیم (بی ارجاع‌دهنده)', 'sites' => 'سایت‌های دیگر'];
+    $sourceLabels = \App\Support\Referrers::GROUPS;
 @endphp
 
 <x-admin.tabs :options="$periods" />
@@ -77,8 +77,8 @@
 
         <div class="grid gap-4 md:grid-cols-3">
             @foreach([
-                ['ورود به سایت', collect($sourceLabels)->mapWithKeys(fn ($l, $k) => [$l => $sources[$k]]), 'بازدیدهایی که از بیرون سایت آمده‌اند؛ ' . Fa::num($totals['internal']) . ' بازدید دیگر با کلیک درون خود سایت بوده است.'],
-                ['سایت‌های ارجاع‌دهنده', collect($sites), 'فقط دامنه ثبت می‌شود.'],
+                ['ورود به سایت', collect($sourceLabels)->mapWithKeys(fn ($l, $k) => [$l => $sources[$k]]), 'بازدیدهایی که از بیرون سایت آمده‌اند؛ ' . Fa::num($totals['internal']) . ' بازدید دیگر با کلیک درون خود سایت یا بازگشت از ورود با حساب Google بوده است.'],
+                ['سایت‌ها و برنامه‌های ارجاع‌دهنده', collect($sites), 'فقط دامنه، یا نام برنامه در اندروید، ثبت می‌شود.'],
                 ['دستگاه و کاربر', collect(['موبایل' => $totals['mobile'], 'دسکتاپ' => $views - $totals['mobile'], 'کاربر واردشده' => $totals['members'], 'مهمان' => $views - $totals['members']]), 'سهم از همۀ بازدیدها.'],
             ] as [$title, $counts, $note])
                 <x-ui.card class="space-y-2">
@@ -88,7 +88,7 @@
                     @forelse($counts->filter() as $label => $n)
                         <div>
                             <div class="flex items-baseline gap-2">
-                                <span class="text-ink" @if($title === 'سایت‌های ارجاع‌دهنده') dir="ltr" @endif>{{ $label }}</span>
+                                <span class="text-ink" @if($title === 'سایت‌ها و برنامه‌های ارجاع‌دهنده') dir="auto" @endif>{{ $label }}</span>
                                 <span class="leader"></span>
                                 <span class="tabular-nums text-muted">{{ Fa::num($n) }} <span class="text-[11px]">({{ $pct($n, $whole) }})</span></span>
                             </div>

@@ -15123,3 +15123,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۴۶۹: `list-stats/panel.blade.php` بی ردیف صفر
 - ردیف‌های `[data-list-stats-autograph]` و `[data-list-stats-illuminated]` زیر `@if($stats[...])`؛ عنوان ستون تنها با `scribe` یا یکی از این دو.
 
+### گام ۱۴.۴۷۱: `App\Support\Referrers`
+- `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
+- `VisitStatsController::index`: `sign_in` و `self` در `totals.internal` جمع می‌شوند. `sites` بر پایۀ `label` جمع می‌شود، پس دو میزبان Outlook یک ردیف می‌شوند.
+- `PageViews::referrer()`: `www.` را پیش از سنجش با میزبان درخواست از هر دو سو برمی‌دارد.
+- آزمون‌ها: `tests/Unit/ReferrersTest.php`، و `VisitStatsTest::test_the_stats_page_shows_trend_referrers_and_top_records_to_those_allowed` با ردیف‌های Gmail و `accounts.google.com`.
+

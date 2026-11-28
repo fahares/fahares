@@ -13,6 +13,7 @@ use App\Models\Subject;
 use App\Models\Work;
 use App\Support\Fa;
 use App\Support\PageViews;
+use App\Support\Referrers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -23,9 +24,6 @@ use Illuminate\Support\Collection;
 class VisitStatsController extends Controller
 {
     public const PERIODS = SearchStatsController::PERIODS;
-
-    /** Search engines besides Google, told apart from the other referring sites */
-    private const SEARCH_ENGINES = '~(^|\.)(bing|yandex|duckduckgo|yahoo|ecosia|baidu|qwant|startpage|brave)\.~';
 
     /** Other pages by their route name */
     private const PAGE_LABELS = [
@@ -68,21 +66,21 @@ class VisitStatsController extends Controller
 
         $views = (int) $site->sum('views');
         $referrers = $sum('_referrer');
-        $sources = ['google' => 0, 'engines' => 0, 'direct' => 0, 'sites' => 0];
+        $sources = array_fill_keys(array_keys(Referrers::GROUPS), 0);
         $sites = [];
+        $internal = 0;
         foreach ($referrers as $host => $n) {
-            if ($host === PageViews::SELF) {
+            $group = Referrers::group((string) $host);
+            // A click inside the site, or the way back from signing in with Google
+            if ($group === 'self' || $group === 'sign_in') {
+                $internal += $n;
+
                 continue;
             }
-            $group = match (true) {
-                $host === '' => 'direct',
-                str_contains($host, 'google') => 'google',
-                (bool) preg_match(self::SEARCH_ENGINES, $host) => 'engines',
-                default => 'sites',
-            };
             $sources[$group] += $n;
             if ($group !== 'direct') {
-                $sites[$host] = $n;
+                $label = Referrers::label((string) $host);
+                $sites[$label] = ($sites[$label] ?? 0) + $n;
             }
         }
         arsort($sites);
@@ -105,7 +103,7 @@ class VisitStatsController extends Controller
                 'busiest' => (int) $site->max('visitors'),
                 'mobile' => (int) ($sum('_device')['mobile'] ?? 0),
                 'members' => (int) ($sum('_member')['member'] ?? 0),
-                'internal' => (int) ($referrers[PageViews::SELF] ?? 0),
+                'internal' => $internal,
             ],
             'sources' => $sources,
             'sites' => array_slice($sites, 0, 15, true),
