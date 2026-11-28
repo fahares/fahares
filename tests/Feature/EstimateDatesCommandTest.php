@@ -56,6 +56,29 @@ class EstimateDatesCommandTest extends TestCase
         return DB::table('date_estimates')->where(['subject_type' => $type, 'subject_id' => $id, 'field' => $field])->first();
     }
 
+    public function test_an_entry_whose_copies_are_not_one_text_gets_no_estimate_of_composition_but_bounds_pass_through_it()
+    {
+        // step 14.467: «غیر همانند» of three copies; the oldest dates only its own text
+        $mixed = $this->work('ادعیۀ آزمایشی گوناگون', null);
+        DB::table('works')->where('id', $mixed->id)->update(['entry_status' => 'heterogeneous', 'manuscripts_count' => 2]);
+        $this->copy($mixed, 900);
+        $this->copy($mixed, 1200);
+        // the same label on one copy: that copy does date its text
+        $single = $this->work('رسالۀ آزمایشی تک‌نسخه', null);
+        DB::table('works')->where('id', $single->id)->update(['entry_status' => 'heterogeneous', 'manuscripts_count' => 1]);
+        $this->copy($single, 1000);
+        // a commentary on the mixed entry still bounds it, and the bound still reaches the base text's author
+        $base = $this->work('متن آزمایشی پایه', null, $author = $this->person('مؤلف آزمایشی پایه'));
+        DB::table('work_relations')->insert(['work_id' => $mixed->id, 'related_work_id' => $base->id, 'type' => 'commentary', 'created_at' => now(), 'updated_at' => now()]);
+
+        $this->artisan('fahares:estimate-dates --apply')->assertSuccessful();
+
+        $this->assertNull($this->estimate('work', $mixed->id, 'composition'));
+        $this->assertNull(\App\Support\DateEstimates\EstimateText::for('work', $mixed->id, 'composition'));
+        $this->assertSame(1000, (int) $this->estimate('work', $single->id, 'composition')->year_to);
+        $this->assertSame(900, (int) $this->estimate('work', $base->id, 'composition')->year_to);
+    }
+
     public function test_a_copying_or_a_composition_that_lasted_is_a_start_and_an_end()
     {
         // a copy written from 1052 to 1057 (step 14.222): the work was there by 1052, the scribe alive in 1057

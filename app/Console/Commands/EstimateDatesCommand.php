@@ -147,7 +147,13 @@ class EstimateDatesCommand extends Command
      */
     private function estimateRows(Engine $engine, Solution $s): \Generator
     {
+        // an entry whose copies are not one text, and the Quran, get no estimate of composition (step 14.467); the
+        // bounds still pass through them to the works they tie
+        $undated = array_flip(EstimateText::undatedWorks()->pluck('id')->all());
         foreach ($s->bounded() as $var) {
+            if (DateVar::type($var) === 'work' && DateVar::field($var) === 'composition' && isset($undated[DateVar::id($var)])) {
+                continue;
+            }
             $documented = $engine->seedFrom($var) !== null && $engine->seedTo($var) !== null;
             // the periods of a life are documented dates of the person, never an estimate of their own
             if ($documented || DateVar::isPeriod($var) || isset($s->quarantined[$var]) || $s->isEmpty($var)) {

@@ -15088,3 +15088,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سازگاری:** کدی که از گام ۱۴.۴۶۳ به بعد منتشر می‌شود این ستون‌ها را نمی‌خواند، پس کد تازه روی هر دو شکل جدول کار می‌کند. جدول ۱۰۷ ردیف دارد و migration در کسری از ثانیه تمام می‌شود.
 - **پس از انتشار:** باید `php artisan migrate:status` در `fahares-app` دیده شود.
 
+### گام ۱۴.۴۶۷: `works:label-entry-statuses` و `EstimateText::undatedWorks`
+- **وضع‌ها:** `Work::ENTRY_STATUSES` با `partly_similar` («بعضاً همانند») و `collective` («مدخل گردآورنده»)؛ `Work::UNDATED_ENTRY_STATUSES` همۀ این شش وضع است.
+- **بی‌تاریخ:** `EstimateText::undatedWorks()` اثرهایی است که عنوانشان در `UNDATED_TITLES` است (با گونۀ «ي/ك» آن)، یا وضعشان یکی از این شش است و `manuscripts_count > 1`. `EstimateDatesCommand::estimateRows` ردیف `composition` این اثرها را نمی‌نویسد، ولی موتور کران‌ها را از آن‌ها می‌گذراند. `EstimateText::for` هم برایشان null می‌دهد.
+- **برچسب‌ها:** متن مدخل از `EntryColumns` (`fe.entry_text`) خوانده می‌شود، تنها برای اثری که وضعش تهی است. قاعده‌ها به ترتیب:
+  - «(ظاهراً|احتمالاً|شاید) غیر همانند» ← `probably_heterogeneous`؛
+  - «غیر همانند» ← `heterogeneous`؛
+  - «بعضاً همانند» ← `partly_similar`؛
+  - «همانندی نامعلوم» ← `similarity_unknown`.
+  - شرط «پیش از دونقطه» گذاشته نشد، چون تنها هشت برچسب درست را می‌انداخت و هیچ برچسب نادرستی را بیرون نمی‌گذاشت.
+- **مدخل گردآورنده:** فهرست `COLLECTIVE` (شناسه و عنوان دقیق، بی پدیدآور) از رونوشت پروداکشن ساخته شد، با شناسه‌های همان پروداکشن. اثری که عنوانش عوض شده باشد هشدار «not found or changed» می‌گیرد.
+- **پس از نوشتن:** ردیف‌های `date_estimates` (`composition`) همۀ `undatedWorks` پاک می‌شوند و این اثرها دوباره به نمایۀ جست‌وجو می‌روند. ردیف‌های تخمین داده‌های برگرفته‌اند و هر شب دوباره ساخته می‌شوند، پس پاک کردنشان لاگ ندارد.
+- **تمرین (`fahares_prod`):**
+  - اجرای آزمایشی: «collective 50 (7,199 copies), heterogeneous 73, probably_heterogeneous 42, similarity_unknown 14, partly_similar 19».
+  - `--apply` در ۷ ثانیه ۱۹۸ اثر را برچسب زد و ۱٬۹۱۲ تخمین را برداشت. اجرای دوم چیزی نیافت.
+  - `fahares:estimate-dates` (تنها شمارش): ۵۱٬۲۵۲ تخمین تألیف، در برابر ۵۱٬۲۷۴ پیش از آن.
+  - صفحه‌های #۵۸۴۶ («مدخل گردآورنده»)، #۴۴۴۶۵ (ناشناخته)، #۴۰۴۲۸ («بعضاً همانند») و #۵۰۹۳۵ بی تاریخ تخمینی دیده شدند.
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `id` و `entry_status` همۀ اثرها و ردیف‌های `composition` جدول `date_estimates`، سپس `prod-run … php artisan works:label-entry-statuses` و همان با `--apply`.
