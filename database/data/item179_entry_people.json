@@ -1,0 +1,556 @@
+{
+ "_about": "Step 14.470 (backlog item 179, part 2): people the entry text of a work of no author names, read one by one (Sonnet, checked by Claude) and approved by the user on 7 Azar 1405. role author: the work's author; doubtful_authors: alternative attributions, each an author row of certainty doubtful, none the primary; translator: a translator row. Each person: the name and dates as the entry writes them. work_id is production's, checked against title.",
+ "works": [
+  {
+   "work_id": 5189,
+   "title": "اسرار تلگراف بی سیم",
+   "role": "translator",
+   "people": [
+    {
+     "name": "عماد الملک، احمد خان",
+     "dates": "ق14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 5611,
+   "title": "اسناد پلتیکی مملکت مصر",
+   "role": "translator",
+   "people": [
+    {
+     "name": "علی",
+     "dates": "ق14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 6238,
+   "title": "اصل البزاز القرشی",
+   "role": "author",
+   "people": [
+    {
+     "name": "بزاز قرشی، محمد بن جعفر",
+     "dates": "ق3 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 6253,
+   "title": "اصل علاء بن رزین القلاء الثقفی",
+   "role": "author",
+   "people": [
+    {
+     "name": "ثقفی، علاء بن رزین قلاء",
+     "dates": "ق 2 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 10905,
+   "title": "بینوایان (ترجمه)",
+   "role": "translator",
+   "people": [
+    {
+     "name": "شیخ ابراهیم زنجانی",
+     "dates": "ق 14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 11150,
+   "title": "پرنسس دوکنتی (ترجمه)",
+   "role": "translator",
+   "people": [
+    {
+     "name": "حشمت السلطان، محمد علی بن رکن الدوله",
+     "dates": "-1334قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 12122,
+   "title": "تاریخ ناپلئون چهارم",
+   "role": "translator",
+   "people": [
+    {
+     "name": "غفاری ، رضا",
+     "dates": "ق 13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 12773,
+   "title": "تحریر اصول اقلیدس (ترجمه)",
+   "role": "translator",
+   "people": [
+    {
+     "name": "فرهاد میرزا قاجار",
+     "dates": "1233-1305 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 12774,
+   "title": "تحریر اصول اقلیدس (ترجمه)",
+   "role": "translator",
+   "people": [
+    {
+     "name": "منجم، محمد مهدی بن محمد حسن",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 15004,
+   "title": "تسخیر ارواح (اسپریتیسم)",
+   "role": "translator",
+   "people": [
+    {
+     "name": "محمد تقی بن محمد قلی",
+     "dates": "ق 14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 17528,
+   "title": "تمثیل",
+   "role": "translator",
+   "people": [
+    {
+     "name": "قراچه داغی، محمد جعفر بن محمد باقر",
+     "dates": "- 1310 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 17997,
+   "title": "توردومند",
+   "role": "translator",
+   "people": [
+    {
+     "name": "طبیب ، نصرالله",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 18380,
+   "title": "جادوگر فلاماند",
+   "role": "translator",
+   "people": [
+    {
+     "name": "سیاح ، محسن",
+     "dates": "ق 14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 19139,
+   "title": "جغرافیای صورتی ینگی دنیا",
+   "role": "translator",
+   "people": [
+    {
+     "name": "صحافباشی ، اسماعیل بن ابراهیم",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 20061,
+   "title": "جنگ چین و قشون ملل متحده",
+   "role": "translator",
+   "people": [
+    {
+     "name": "صحافباشی، اسماعیل بن ابراهیم",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 20918,
+   "title": "چراغ تحت البحری",
+   "role": "translator",
+   "people": [
+    {
+     "name": "علی بخش میرزا قاجار",
+     "dates": "1254- قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 23589,
+   "title": "حدیث مصافحه",
+   "role": "translator",
+   "people": [
+    {
+     "name": "رامتینی، علی",
+     "dates": "- 715 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 23797,
+   "title": "حرکت افواج",
+   "role": "translator",
+   "people": [
+    {
+     "name": "فیروزکوهی، محمد کریم",
+     "dates": "ق14قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 24616,
+   "title": "حکایت موسیو لمارکی",
+   "role": "translator",
+   "people": [
+    {
+     "name": "موسوی منشی، محمد رضا",
+     "dates": "ق 14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 26711,
+   "title": "خوشنویسی",
+   "role": "author",
+   "people": [
+    {
+     "name": "کلهر، محمد رضا بن محمد رحیم",
+     "dates": "1245-1310 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 26898,
+   "title": "داستان پسر کنت دومنت کریستو",
+   "role": "translator",
+   "people": [
+    {
+     "name": "ثقفی، خلیل بن عبدالباقی",
+     "dates": "1276-1346 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 26938,
+   "title": "داستان دخترکی از کردستان",
+   "role": "translator",
+   "people": [
+    {
+     "name": "محلاتی، اسماعیل",
+     "dates": "ق 13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 27371,
+   "title": "دره نادره",
+   "role": "author",
+   "people": [
+    {
+     "name": "استرآبادی، محمد مهدی بن محمد نصیر",
+     "dates": "1100 - 1180 ؟ قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 35704,
+   "title": "سرگذشت گراپرل",
+   "role": "translator",
+   "people": [
+    {
+     "name": "منوچهر بن عماد الدوله",
+     "dates": "ق14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 35950,
+   "title": "سفرنامه ادوارد شاطن",
+   "role": "translator",
+   "people": [
+    {
+     "name": "عبدالحسین بن محمد تقی خان",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 35955,
+   "title": "سفرنامه استرآباد",
+   "role": "translator",
+   "people": [
+    {
+     "name": "رحیم بن حکیم الممالک",
+     "dates": "ق 14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 35969,
+   "title": "سفرنامه ایران",
+   "role": "translator",
+   "people": [
+    {
+     "name": "آبکار مسیحی",
+     "dates": "ق 14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 35971,
+   "title": "سفرنامه بحری",
+   "role": "translator",
+   "people": [
+    {
+     "name": "علی بن رضی حکیم باشی",
+     "dates": "ق 13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 35985,
+   "title": "سفرنامه ترکستان مسیو موزر",
+   "role": "translator",
+   "people": [
+    {
+     "name": "مترجم، میرزا علیخان",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 36041,
+   "title": "سفرنامه خیوق (خیوه)",
+   "role": "translator",
+   "people": [
+    {
+     "name": "اعتماد السلطنه، محمد حسن بن علی",
+     "dates": "1259 - 1313 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 36136,
+   "title": "سفرنامه مالزی",
+   "role": "translator",
+   "people": [
+    {
+     "name": "علیقلی",
+     "dates": "ق 13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 36139,
+   "title": "سفرنامه محمد رضا بیک",
+   "role": "translator",
+   "people": [
+    {
+     "name": "محتاج تفرشی، محمد علی",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 36175,
+   "title": "سفرنامه ملکه انگلیس",
+   "role": "translator",
+   "people": [
+    {
+     "name": "ریشارخان، رضا",
+     "dates": "ق14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 36176,
+   "title": "سفرنامه ملکه انگلیس",
+   "role": "translator",
+   "people": [
+    {
+     "name": "معلم تبریزی، محمد اسماعیل",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 36177,
+   "title": "سفرنامه موزر",
+   "role": "translator",
+   "people": [
+    {
+     "name": "مترجم، علی بن محمد اسماعیل",
+     "dates": "ق14قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 36191,
+   "title": "سفرنامه هندوستان",
+   "role": "translator",
+   "people": [
+    {
+     "name": "غفاری، رضا",
+     "dates": "ق 13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 37104,
+   "title": "سیاحت نامه سواحل افریقا",
+   "role": "translator",
+   "people": [
+    {
+     "name": "علیقلی",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 37113,
+   "title": "سیاحت نامه کره",
+   "role": "translator",
+   "people": [
+    {
+     "name": "منوچهر بن عماد الدوله",
+     "dates": "ق 14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 37118,
+   "title": "سیاحت نامه هانری فوشر",
+   "role": "translator",
+   "people": [
+    {
+     "name": "مترجم الملک، زین العابدین",
+     "dates": "ق14 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 37934,
+   "title": "شرح اختراعات قرن نوزدهم",
+   "role": "translator",
+   "people": [
+    {
+     "name": "علی بخش میرزا قاجار",
+     "dates": "1254 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 41266,
+   "title": "شرح لفظ الجلالة",
+   "role": "author",
+   "people": [
+    {
+     "name": "بحرانی، علی بن عبدالله",
+     "dates": "- 1319 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 41297,
+   "title": "شرح ماشین خودنویس",
+   "role": "translator",
+   "people": [
+    {
+     "name": "صحافباشی، اسماعیل بن ابراهیم",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 42082,
+   "title": "شش هفته در رود نیل",
+   "role": "translator",
+   "people": [
+    {
+     "name": "محمد طاهر قاجار",
+     "dates": "1250 - 1317 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 52597,
+   "title": "کتاب پاتنجل الهندی",
+   "role": "translator",
+   "people": [
+    {
+     "name": "ابوریحان بیرونی، محمد بن احمد",
+     "dates": "362 - 440 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 53042,
+   "title": "کتاب گرافیک (ترجمه)",
+   "role": "translator",
+   "people": [
+    {
+     "name": "میرزا هارطون",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 54624,
+   "title": "کونستیتوسیون دولت عثمانی",
+   "role": "translator",
+   "people": [
+    {
+     "name": "میرزا هارطون",
+     "dates": "ق13 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 60159,
+   "title": "مصالحه المحق مع خصمه",
+   "role": "author",
+   "people": [
+    {
+     "name": "قزوینی، حسین بن محمد ابراهیم",
+     "dates": "1126؟ - 1208 قمری"
+    }
+   ]
+  },
+  {
+   "work_id": 70834,
+   "title": "الهداية فی النحو",
+   "role": "doubtful_authors",
+   "people": [
+    {
+     "name": "زبیری، زبیر بن احمد",
+     "dates": "- 317 قمری"
+    },
+    {
+     "name": "ابن درستویه، عبدالله بن جعفر",
+     "dates": "258-347 قمری"
+    },
+    {
+     "name": "ابوحیان، محمد بن یوسف",
+     "dates": "654 - 745 قمری"
+    },
+    {
+     "name": "غزنوی، عبدالجلیل بن فیروز",
+     "dates": ""
+    }
+   ]
+  },
+  {
+   "work_id": 71797,
+   "title": "عریضه مأمورین به پادشاه انگلیس",
+   "role": "translator",
+   "people": [
+    {
+     "name": "حکیم کاضولانی",
+     "dates": "ق 13 قمری"
+    }
+   ]
+  }
+ ]
+}
