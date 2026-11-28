@@ -181,7 +181,7 @@
                 <div class="space-y-2 pt-1 border-t border-line">
                     <label class="flex items-center gap-2 pt-2 text-[13px] cursor-pointer">
                         <input type="checkbox" x-model="documented" data-inline-documented class="rounded text-emerald-600">
-                        <span><strong>این اصلاح محتوایی است:</strong> با مأخذ در تاریخچۀ اصلاحات ثبت شود.</span>
+                        <span><strong>این اصلاح محتوایی است:</strong> با مأخذش قرائت منتخب شود و در اصلاحات عمومی صفحه بیاید.</span>
                     </label>
                     <div x-show="documented" class="space-y-2">
                         <label class="grid gap-1"><span class="text-xs font-bold text-ink">مأخذ:</span>
