@@ -14976,3 +14976,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۴۵۶: وارسی مورد ۱۲۱
 - **پرس‌وجوها (fahares_prod):** `field_suggestions` #426: `approved`، `applied_value = 684/8`، `reviewed_at` ۲۰۲۶-۱۱-۱۰. لاگ `verify` نسخۀ ۱۱۷۱۵. نسخه‌های کتابخانۀ ۳۸ با شمارۀ `684/%` و `688/%`: 684/1 تا 684/3 (نسخه‌های ۱۸۳۰۷۷، ۲۹۹۴۵۹ و ۳۳۰۱۲۳، ص ۳۲۵ و ۳۲۶ ج ۱) و 688/1 تا 688/20 بی 688/8 (ص ۵۰۷ به بعد). `source_pages` برای جلدهای ۵۲، ۳۳۱ و ۳۳۳ هیچ ردیفی ندارد.
 - **برگه‌ها:** ج ۱ از `fahares-sources/mashhad-ilahiyat/v01.pdf` با `v01.map.json` (ص ۵۰۷ تا ۵۱۰ = برگ ۵۱۷ تا ۵۲۰). ج ۲ و ۳ از `storage/catalogs/mashhad-ilahiyat/v02/p0100.webp` و `v03/p0900.webp` سایت.
+
+### گام ۱۴.۴۵۷: `ProposeLifePeriodsCommand::retyped`
+- **[ProposeLifePeriodsCommand](../app/Console/Commands/ProposeLifePeriodsCommand.php):** `retyped()` ردیف‌های `audit_logs` شخص را که `old_values` آن‌ها `person_period` دارد (`like '%"person_period"%'`، `lazyById(1000)`) می‌خواند. هر ردیفی که `kind` پیشین و تازه‌اش فرق دارد، کلید «شخص|گونۀ پیشین|`city` یا `region` پیشین» می‌سازد. شخص از `person_periods.person_id` کنونی همان `id` است، و برای دورۀ حذف‌شده، `person_id` سیاهه.
+- خوانشی که در `$have` نیست ولی در این کلیدهاست، با شمار `retyped` کنار می‌رود. `$placed` از آن چیزی نمی‌گیرد. `--prune` دست نخورد.
+- **سنجش (`fahares_prod`، پشتیبان `fahares-db-20261125-034701`):** کد پیشین «new 300، known 7899»؛ کد تازه «new 207، known 7895، retyped 97»، هر دو با `regions 207` و `beside_a_place 43`. هر اجرا حدود ۵ دقیقه.
+- **آزمون:** `PersonPeriodsTest::test_a_reading_a_reviewer_gave_another_kind_is_not_proposed_again`: تغییر گونه با `fahares:review-life-periods` و با فرم صفحۀ شخص، «وفات در اصفهان» که همچنان پیشنهاد می‌شود، و دوره‌ای که به شخص ادغام‌شده رفته است.

@@ -313,6 +313,46 @@ class PersonPeriodsTest extends TestCase
         $this->assertSame(PersonPeriod::PROPOSED, $otherCity->fresh()->status);
     }
 
+    public function test_a_reading_a_reviewer_gave_another_kind_is_not_proposed_again()
+    {
+        // Backlog item 169: «سفر به اصفهان» approved as «تحصیل» left no row of the kind it was read as
+        $person = $this->person('شخص آزمایشی گونۀ دیگر');
+        $code = 'period-test-' . uniqid();
+        $source = \App\Models\Source::create(['code' => $code, 'kind' => \App\Models\Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'معجم آزمایشی گونه', 'short_name' => 'معجم آزمایشی گونه']);
+        $volume = \App\Models\SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => $code]);
+        $item = \App\Models\SourceItem::create(['source_id' => $source->id, 'source_volume_id' => $volume->id, 'volume_number' => 1, 'item_key' => '9#1', 'position' => 9, 'kind' => 'entry',
+            'page_start' => 9, 'page_end' => 9, 'title' => $person->name, 'title_normalized' => $person->name, 'text_status' => 'auto',
+            'text' => 'فقيه. رحل الى اصفهان سنة 1200. و قدم بغداد سنة 1210. و تولى القضاء بحلب.'])->id;
+        DB::table('source_entries')->insert(['citable_type' => Person::class, 'citable_id' => $person->id, 'source_id' => $source->id, 'source_item_id' => $item,
+            'volume_number' => 1, 'page_start' => 9, 'role' => 'entry', 'origin' => 'match', 'status' => 'unverified', 'created_at' => now(), 'updated_at' => now()]);
+        $rows = fn () => PersonPeriod::where('person_id', $person->id)->orderBy('id')->get()->map(fn ($p) => [$p->kind, $p->city, $p->status])->all();
+
+        $this->artisan('fahares:propose-life-periods', ['--person' => $person->id, '--apply' => true])->assertSuccessful();
+        $this->assertSame([['travel', 'اصفهان', 'proposed'], ['travel', 'بغداد', 'proposed'], ['office', 'حلب', 'proposed']], $rows());
+        [$isfahan, $baghdad] = PersonPeriod::where('person_id', $person->id)->orderBy('id')->get()->all();
+
+        // one is approved as a study by the command of decisions, the other as a residence on the person's page
+        $file = storage_path('framework/testing-period-decisions-kind.json');
+        file_put_contents($file, json_encode([['id' => $isfahan->id, 'verdict' => 'approve', 'place' => 'اصفهان', 'kind' => 'study', 'year' => 1200]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('fahares:review-life-periods', ['file' => $file, '--apply' => true])->assertSuccessful();
+        unlink($file);
+        $this->actingAs($this->admin)->put(route('admin.people.periods.update', [$person->id, $baghdad->id]),
+            ['kind' => 'residence', 'place' => 'بغداد', 'mode' => 'point', 'start' => 1210])->assertRedirect();
+        $this->assertSame([['study', 'اصفهان', 'approved'], ['residence', 'بغداد', 'approved'], ['office', 'حلب', 'proposed']], $rows());
+
+        // read again, neither travel comes back; a reading of another kind in the same city still does
+        \App\Models\SourceItem::whereKey($item)->update(['text' => 'فقيه. رحل الى اصفهان سنة 1200. و قدم بغداد سنة 1210. و تولى القضاء بحلب. و توفي باصفهان.']);
+        $this->artisan('fahares:propose-life-periods', ['--person' => $person->id, '--apply' => true])->expectsOutputToContain('retyped')->assertSuccessful();
+        $this->assertSame([['study', 'اصفهان', 'approved'], ['residence', 'بغداد', 'approved'], ['office', 'حلب', 'proposed'], ['death', 'اصفهان', 'proposed']], $rows());
+
+        // the period follows a person it is merged into, and the reading is still known there
+        $other = $this->person('شخص آزمایشی گونۀ دیگر، نام دیگر');
+        PersonPeriod::where('person_id', $person->id)->update(['person_id' => $other->id]);
+        DB::table('source_entries')->where('source_item_id', $item)->update(['citable_id' => $other->id]);
+        $this->artisan('fahares:propose-life-periods', ['--person' => $other->id, '--apply' => true])->assertSuccessful();
+        $this->assertSame(4, PersonPeriod::where('person_id', $other->id)->count());
+    }
+
     public function test_birth_and_death_years_of_approved_rows_are_carried_to_a_record_that_has_none()
     {
         $row = fn (Person $person, string $kind, int $year, string $status = PersonPeriod::APPROVED) => PersonPeriod::create(
