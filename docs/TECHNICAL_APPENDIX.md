@@ -15149,7 +15149,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - شخص تازه با `century_hijri` و `death_year_gregorian` و سپس `life_dates_raw` ساخته می‌شود («1828 - 1905 میلادی» دامنۀ وفات ۱۳۲۲–۱۳۲۳ می‌گیرد).
   - **تمرین (`fahares_prod`):** «person fixed 1, link 24, person made 5, link to a new person 6». فهرست داوری به ۲۸۱ اثر زیر ۱۷۳ نام رسید. اجرای دوم «reviewed: already».
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها، و ستون‌های تاریخ شخص #۱۲۹۵۳. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
-- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
 
 ### گام ۱۴.۴۷۱: `App\Support\Referrers`
 - `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
