@@ -1,15 +1,16 @@
 @props(['popover' => true])
 
 {{-- What the search box understands, which no one finds by chance (backlog item 83, phase 8); on the search page a
-     popover, on the home page a panel that opens under the examples --}}
-<details {{ $attributes->class(['text-ink/80', 'relative' => $popover]) }}>
+     popover at the end of the hint line under the box, placed by that line (relative) so that on a phone it starts at
+     the line's right edge and stays on the screen (step 14.472); on the home page a panel that opens under the examples --}}
+<details {{ $attributes->class(['text-ink/80']) }}>
     <summary class="cursor-pointer list-none text-cinnabar hover:underline">راهنمای جست‌وجو</summary>
     <div @class([
         'bg-surface border border-line text-right leading-6',
-        'absolute z-30 mt-2 w-[min(22rem,85vw)] end-0 shadow-xl p-4 space-y-2' => $popover,
+        'absolute z-30 mt-2 w-[min(22rem,85vw)] start-0 shadow-xl p-4 space-y-2' => $popover,
         'mt-3 p-4 sm:p-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 text-xs sm:text-sm' => ! $popover,
     ])>
-        <p><b>عبارت دقیق</b> در گیومه: <code dir="rtl">"شرح لمعه"</code> یا <code dir="rtl">«شرح لمعه»</code></p>
+        <p><b>عبارت دقیق</b> در گیومه: <code dir="rtl">"شرح لمعه"</code>، <code dir="rtl">«شرح لمعه»</code> یا هر گیومۀ دیگر</p>
         <p><b>بی این واژه</b> با خط تیره پیش از آن: <code dir="rtl">شرح -حاشیه</code></p>
         <p><b>این یا آن</b> با خط عمودی: <code dir="rtl">کافی | شافی</code></p>
         <p><b>با هم:</b> <code dir="rtl">"شرح لمعه" -حاشیه</code></p>

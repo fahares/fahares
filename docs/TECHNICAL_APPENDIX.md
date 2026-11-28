@@ -15144,3 +15144,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - در این تمرین آوانگاری شخص‌های تازه خالی ماند، چون سطرِ پس از تاریخ خوانده نمی‌شد. پیش از اجرای تولید درست شد.
   - صفحۀ #۷۵۲۶۹ («ازهری») ۱۰ اثر دارد، و #۷۰۸۳۴ چهار انتساب.
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
+
+### گام ۱۴.۴۷۲: `SearchController::phraseQuotes` و سطر راهنما
+- `str_replace` گیومه‌های دوتایی («» “” „ ‟ ″ ＂ 〝〞〟) به `"`. سپس `preg_replace` برای جفت‌های تکی: `'…'`، `‘…’` و `‚…‘` (هر ترکیبی از `'‘’‚‛`) تنها وقتی پیش از گیومۀ آغاز و پس از گیومۀ پایان حرفی (`\pL`) نباشد و درون جفت `"` یا گیومۀ تکی نباشد؛ و `‹…›` و `「…」`/`『…』`.
+- `search.blade.php`: `div.relative` زیر کادر با متن راهنما و `<x-search-help class="inline-block" />`. در `search-help` جعبۀ popover از `end-0` به `start-0` رفت و `relative` از `details` برداشته شد، تا جای جعبه را سطر راهنما تعیین کند. صفحۀ خانه (`:popover="false"`) دست نخورد.
+- آزمون: `SearchSortTest::test_persian_quotes_are_an_exact_phrase`.

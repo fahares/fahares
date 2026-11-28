@@ -35,6 +35,11 @@
                     جست‌وجو
                 </button>
             </div>
+            {{-- The first line of the help, where the eye is when typing (step 14.472) --}}
+            <div class="relative -mt-2 text-xs text-muted">
+                جهت جست‌وجوی عبارت دقیق (بدون موارد مشابه) از گیومه استفاده کنید.
+                <x-search-help class="inline-block" />
+            </div>
 
             <!-- Search Controls: Scope Radios & Type Tabs -->
             <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-line text-xs">
@@ -55,7 +60,6 @@
                         @endif
                     </select>
                 </label>
-                <x-search-help />
 
                 <!-- Type Tabs -->
                 <div class="flex items-center gap-2">

@@ -53,5 +53,15 @@ class SearchSortTest extends TestCase
         $this->assertSame('"شرح لمعه" -حاشیه', $quotes('«شرح لمعه» -حاشیه'));
         $this->assertSame('"شرح لمعه"', $quotes('“شرح لمعه”'));
         $this->assertSame('شرح لمعه', $quotes('شرح لمعه'));
+        // every other kind (step 14.472); a lone single quote is an apostrophe and stays
+        foreach (['„شرح لمعه“', '‟شرح لمعه”', '＂شرح لمعه＂', '″شرح لمعه″', '〝شرح لمعه〞', "'شرح لمعه'", '‘شرح لمعه’', '‹شرح لمعه›', '「شرح لمعه」', '‚شرح لمعه‘'] as $q) {
+            $this->assertSame('"شرح لمعه"', $quotes($q), $q);
+        }
+        $this->assertSame('"شرح لمعه" -حاشیه', $quotes('‘شرح لمعه’ -حاشیه'));
+        $this->assertSame("Ma'mun", $quotes("Ma'mun"));
+        $this->assertSame("Ma'mun Rashid's", $quotes("Ma'mun Rashid's"));
+
+        // the first line of the help under the box, with the help at its end
+        $this->get(route('search'))->assertOk()->assertSeeInOrder(['جهت جست‌وجوی عبارت دقیق (بدون موارد مشابه) از گیومه استفاده کنید.', 'راهنمای جست‌وجو', 'یا هر گیومۀ دیگر']);
     }
 }

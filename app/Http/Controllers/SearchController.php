@@ -387,10 +387,20 @@ class SearchController extends Controller
     /** The most results a search with «|» and a chosen order is sorted among: the engine cannot sort a union */
     public const ANY_OF_SORT_LIMIT = 10000;
 
-    /** «شرح لمعه» and “شرح لمعه”, as a Persian keyboard types them, are the engine's exact phrase "شرح لمعه" */
+    /**
+     * Every kind of quotation mark is the engine's exact phrase "شرح لمعه" (step 14.472): the double ones «» “” „ ‟
+     * ″ ＂ 〝〞 at once, and the single ones ‹› ‘’ ‚ ‛ ' and 「」 only when they come in a pair around words, since a
+     * lone one is an apostrophe («Ma'mun»)
+     */
     public static function phraseQuotes(string $searchQuery): string
     {
-        return str_replace(['«', '»', '“', '”'], '"', $searchQuery);
+        $searchQuery = str_replace(['«', '»', '“', '”', '„', '‟', '″', '＂', '〝', '〞', '〟'], '"', $searchQuery);
+
+        return preg_replace(
+            ["/(?<!\\pL)['‘’‚‛](?=\\S)([^'‘’‚‛\"]+?)(?<=\\S)['‘’‚‛](?!\\pL)/u", '/‹([^‹›"]+)›/u', '/[「『]([^「」『』"]+)[」』]/u'],
+            '"$1"',
+            $searchQuery,
+        );
     }
 
     /** The parts of «الف | ب | ج», at most five; an empty part is dropped */
