@@ -15080,3 +15080,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سال‌های کتابت:** کمینه و بیشینۀ میانۀ نسخه‌هایی که `copy_date_to - copy_date_from <= insights.exact_span` (۱۰).
 - **خروجی افزوده تنها برای `scribe`:** `works` (`known`، `estimated`)، `works_dated` و `years` (`from`، `to`، `count`) یا null. کلید cache: `list-stats:v2:…`.
 - **نما:** `list-stats/panel` برای کاتب ستون‌هایی دولایه می‌کشد (`bg-cinnabar/70` و `bg-cinnabar/35`، با `data-estimated`) و سطر «سال کتابت» را در «ویژگی نسخه‌ها» می‌آورد. ستون‌ها پیوند ندارند، چون صفحۀ آمار فیلتر سدۀ تألیف ندارد.
+### گام ۱۴.۴۶۵: migration برداشتن `catalogers.title_prefix` و `catalogers.nickname`
+- **پشتیبان (پروداکشن، فقط خواندن):** `ssh fahares-app "php artisan tinker --execute=…"`. خروجی شامل `id`، `name`، `title_prefix` و `nickname` ردیف‌هایی است که یکی از آن دو را دارند، و به‌شکل JSON به `../fahares-sources/backups/step13/step14_465_catalogers_title_nickname_prod.json` رفت: ۷۰ ردیف، با md5 `40c7f353bee8629cc77ddc2bbbc1c98b`.
+- **`2026_11_28_200001_drop_title_prefix_and_nickname_from_catalogers`:**
+  - `up`: `dropColumn` روی همان ستون‌هایی که هنوز هستند (`Schema::hasColumn`)؛
+  - `down`: هر دو را تهی و nullable، پس از `slug`، برمی‌گرداند.
+- **سازگاری:** کدی که از گام ۱۴.۴۶۳ به بعد منتشر می‌شود این ستون‌ها را نمی‌خواند، پس کد تازه روی هر دو شکل جدول کار می‌کند. جدول ۱۰۷ ردیف دارد و migration در کسری از ثانیه تمام می‌شود.
+- **پس از انتشار:** باید `php artisan migrate:status` در `fahares-app` دیده شود.
+
