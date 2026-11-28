@@ -14947,6 +14947,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پروندۀ سایت:** `database/data/fankha_ocr_numbers_step14_452.json`، ساختۀ `nums/build_num_patches.py` (در `fahares-sources/fankha/pdf-check/`) از رونوشت fahares_prod پس از تمرین ۱۴.۴۵۱. تکه با `whole: true` همۀ مقدار است. ۵۷۹ تکه چنین است.
 - **`PatchTextWordsCommand`:** ستون‌های تازه `manuscripts.shelfmark` و `source_entries.citation_text`. شمارۀ نسخه پس از متن مدخل نوشته می‌شود و `shelfmark_key` (۱۰۰ نویسۀ نخست) و `collection_key` (`Manuscript::resolvedCollectionKey` با متن مدخل و کلید پیشین) را با خود دارد. شمارۀ گرفته‌شده: `library_id` همان، `shelfmark_key` همان یا تهی، `shelfmark` همان → «conflict». در تولید هیچ نسخه‌ای `shelfmark_key` تهی یا ناهمسان ندارد.
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان همان فیلدها و کلیدهای شمارۀ نسخه، سپس اجرای آزمایشی، `--apply` دو بار (دومی برای شمارۀ آزادشده) و اجرای سوم برای وارسی، و وارد کردن دوبارۀ متن صفحه‌های فنخا از متن تازه.
+
 ### گام ۱۴.۴۵۳: `ListStats` و خلاصۀ فهرست در صفحه‌های رکورد
 - **کد:** `App\Support\ListStats` (`total`، `shown`، `cached`، `for`، `build`، `percent`، `forget`)؛ کامپوننت‌های `x-list-stats.button` و `x-list-stats.summary`؛ نمای `list-stats/panel`؛ مسیر `list-stats` (`/list-stats/{param}/{id}`، `throttle:60,1`، `X-Robots-Tag: noindex`) در `ListStatsController`. `InsightsScope::copies()` شرط‌های دامنه را بر خود جدول `manuscripts` می‌دهد، بی جدول موقت.
 - **پیکربندی:** `insights.list_stats_min` (۳۰) و `insights.list_stats_ttl` (۸۶۴۰۰ ثانیه).
