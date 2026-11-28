@@ -15144,4 +15144,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (`fahares_prod`):** ۴۲ ثانیه. «link 30, person made 75, link to a new person 131, file: author 6, translator 4, doubtful_authors 4, already 38». داوری ۳۱۱ اثر زیر ۱۸۹ نام. اجرای دوم «name only 2650, file: already 52».
   - در این تمرین آوانگاری شخص‌های تازه خالی ماند، چون سطرِ پس از تاریخ خوانده نمی‌شد. پیش از اجرای تولید درست شد.
   - صفحۀ #۷۵۲۶۹ («ازهری») ۱۰ اثر دارد، و #۷۰۸۳۴ چهار انتساب.
-- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
+- **بخش ۳، تصمیم‌های داوری:** بخش‌های `person_fixes`، `links` و `new` در همان پرونده، که پیش از قاعده‌ها اجرا می‌شوند (`reviewed()`).
+  - اثر تنها وقتی پیوند می‌خورد که هنوز پدیدآور ندارد و `author_name` آن همان نامی است که داوری دید.
+  - شخص با شناسه پیدا می‌شود و نامش سنجیده می‌شود. درستی تاریخ تنها وقتی انجام می‌شود که `life_dates_raw` همان مقدار پیشین باشد. درستی «رازی» `death_year_gregorian` نادرست ۱۹۳۱ را هم پاک می‌کند.
+  - شخص تازه با `century_hijri` و `death_year_gregorian` و سپس `life_dates_raw` ساخته می‌شود («1828 - 1905 میلادی» دامنۀ وفات ۱۳۲۲–۱۳۲۳ می‌گیرد).
+  - **تمرین (`fahares_prod`):** «person fixed 1, link 24, person made 5, link to a new person 6». فهرست داوری به ۲۸۱ اثر زیر ۱۷۳ نام رسید. اجرای دوم «reviewed: already».
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها، و ستون‌های تاریخ شخص #۱۲۹۵۳. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.

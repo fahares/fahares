@@ -552,5 +552,173 @@
     }
    ]
   }
+ ],
+ "_about_reviewed": "The review list of step 14.470's first dry run, judged case by case (Sonnet, checked by Claude) and approved by the user on 7 Azar 1405: links ties the works (still of no author, with exactly that author name) to the person (id and name checked); new makes a person with those dates and ties the works; person_fixes corrects a person's life dates first.",
+ "person_fixes": [
+  {
+   "person_id": 12953,
+   "person_name": "رازی، محمد بن علی",
+   "life_dates_raw": [
+    "ق 14 قمری",
+    "ق8 قمری"
+   ],
+   "why": "his works are of the 8th century (جواب سؤال, 766ق); the entry's «(- 14c)» is the Gregorian century; his Gregorian death year 1931 was read from that wrong century",
+   "death_year_gregorian": null
+  }
+ ],
+ "links": [
+  {
+   "name": "کاظم بن محمد علی شکر",
+   "work_ids": [
+    6261
+   ],
+   "person_id": 66446,
+   "person_name": "کاظم بن محمد علی شکر"
+  },
+  {
+   "name": "بلیناس حکیم",
+   "work_ids": [
+    6281,
+    18680
+   ],
+   "person_id": 22976,
+   "person_name": "بلیناس حکیم"
+  },
+  {
+   "name": "ابوالحسن بن مهدی",
+   "work_ids": [
+    10687
+   ],
+   "person_id": 12999,
+   "person_name": "ابوالحسن بن مهدی"
+  },
+  {
+   "name": "بزرگمهر",
+   "work_ids": [
+    10829,
+    11113,
+    11132,
+    11294,
+    13435,
+    15496,
+    32475,
+    44398,
+    45030,
+    48479
+   ],
+   "person_id": 58247,
+   "person_name": "بزرگمهر"
+  },
+  {
+   "name": "حاجی بکتاش ولی",
+   "work_ids": [
+    11004,
+    49721,
+    62654
+   ],
+   "person_id": 74732,
+   "person_name": "حاجی بکتاش ولی"
+  },
+  {
+   "name": "آذر پژوه",
+   "work_ids": [
+    16348
+   ],
+   "person_id": 70555,
+   "person_name": "آذر پژوه"
+  },
+  {
+   "name": "ماطاوس ملکیانس",
+   "work_ids": [
+    19129
+   ],
+   "person_id": 19912,
+   "person_name": "ماطاوس ملکیانس"
+  },
+  {
+   "name": "رازی، محمد بن علی",
+   "work_ids": [
+    20224
+   ],
+   "person_id": 12953,
+   "person_name": "رازی، محمد بن علی"
+  },
+  {
+   "name": "بلال بن سنان",
+   "work_ids": [
+    23392
+   ],
+   "person_id": 41290,
+   "person_name": "بلال بن سنان"
+  },
+  {
+   "name": "منوچهر بن گشن جم زادسپرا",
+   "work_ids": [
+    26834
+   ],
+   "person_id": 70566,
+   "person_name": "منوچهر بن گشن جم زادسپرا"
+  },
+  {
+   "name": "جالینوس",
+   "work_ids": [
+    43518
+   ],
+   "person_id": 4166,
+   "person_name": "جالینوس"
+  },
+  {
+   "name": "ارسطو",
+   "work_ids": [
+    71747
+   ],
+   "person_id": 160,
+   "person_name": "ارسطو"
+  }
+ ],
+ "new": [
+  {
+   "name": "شرتونی، رشید",
+   "work_ids": [
+    17543
+   ],
+   "life_dates_raw": "1864 - 1906 میلادی",
+   "death_year_gregorian": 1906,
+   "century_hijri": 14
+  },
+  {
+   "name": "اصفهانی، عبدالرحیم",
+   "work_ids": [
+    35877
+   ],
+   "life_dates_raw": "ق8 قمری",
+   "century_hijri": 8
+  },
+  {
+   "name": "ورن، ژول",
+   "work_ids": [
+    37074,
+    37103
+   ],
+   "life_dates_raw": "1828 - 1905 میلادی",
+   "death_year_gregorian": 1905,
+   "century_hijri": 14
+  },
+  {
+   "name": "درویش یوسف کشمیری",
+   "work_ids": [
+    71487
+   ],
+   "life_dates_raw": "قرن 13 قمری",
+   "century_hijri": 13
+  },
+  {
+   "name": "مرعشی، محمود بن علی",
+   "work_ids": [
+    70492
+   ],
+   "life_dates_raw": "ق 10 قمری",
+   "century_hijri": 10
+  }
  ]
 }

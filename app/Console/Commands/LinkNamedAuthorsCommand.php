@@ -51,12 +51,14 @@ class LinkNamedAuthorsCommand extends Command
         $this->counts = [];
         $this->review = [];
 
-        $works = EntryColumns::query('works', ['id', 'author_name', 'raw_text', 'manuscripts_count'])
-            ->whereNull('works.author_id')->whereNotNull('works.author_name')->where('works.author_name', '!=', '')
-            ->orderBy('works.id')->get()->groupBy(fn ($w) => self::key($w->author_name));
-        $this->line(sprintf('%d works under %d names with no person', $works->flatten(1)->count(), $works->count()));
+        $run = function () use ($creator, $apply) {
+            // the review list's cases, judged one by one, before the rules (part 3)
+            $this->reviewed($creator, $apply);
+            $works = EntryColumns::query('works', ['id', 'author_name', 'raw_text', 'manuscripts_count'])
+                ->whereNull('works.author_id')->whereNotNull('works.author_name')->where('works.author_name', '!=', '')
+                ->orderBy('works.id')->get()->groupBy(fn ($w) => self::key($w->author_name));
+            $this->line(sprintf('%d works under %d names with no person', $works->flatten(1)->count(), $works->count()));
 
-        $run = function () use ($works, $creator, $apply) {
             foreach ($works as $group) {
                 // the spellings of one name (with or without its half-space) are one person, named as most works write it
                 $spellings = $group->groupBy(fn ($w) => trim($w->author_name))->sortByDesc(fn ($g) => $g->count());
@@ -289,6 +291,69 @@ class LinkNamedAuthorsCommand extends Command
                     AuditLog::create(['user_id' => null, 'auditable_type' => Work::class, 'auditable_id' => $work->id, 'action' => 'verify',
                         'old_values' => ['contributors' => []], 'new_values' => ['added_contributor' => ['table' => 'work_people', 'id' => $id, 'person_id' => $person?->id], 'corpus_fix' => self::STEP]]);
                 }
+            }
+        }
+    }
+
+    /**
+     * Part 3: the cases of the first dry run's review list that the user approved (the file's person_fixes, links and
+     * new). A work is tied only while it has no author and still bears that author name; a person by id only while
+     * its name is the one the review saw. On a dry run a work under «new» or a fixed person is reported, not tied.
+     */
+    private function reviewed(RecordCreator $creator, bool $apply): void
+    {
+        $file = (string) $this->option('file');
+        $file = str_starts_with($file, '/') ? $file : base_path($file);
+        $plan = is_file($file) ? json_decode(file_get_contents($file), true) : [];
+        $open = fn (array $ids, string $name) => Work::whereIn('id', $ids)->whereNull('author_id')->where('author_name', $name)->get();
+
+        foreach ($plan['person_fixes'] ?? [] as $fix) {
+            $person = Person::find($fix['person_id']);
+            [$from, $to] = $fix['life_dates_raw'];
+            if (! $person || $person->name !== $fix['person_name'] || $person->life_dates_raw !== $from) {
+                $this->count($person?->life_dates_raw === $to ? 'reviewed: already' : 'reviewed: missing', "person #{$fix['person_id']} «{$fix['person_name']}» {$from} → {$to}");
+
+                continue;
+            }
+            $this->count('reviewed: person fixed', "#{$person->id} «{$person->name}» {$from} → {$to}");
+            if ($apply) {
+                $old = $person->only(['life_dates_raw', 'death_year_hijri', 'century_hijri', 'death_year_gregorian', 'death_from', 'death_to']);
+                $person->update(['life_dates_raw' => $to] + array_intersect_key($fix, ['death_year_gregorian' => 0]));
+                AuditLog::create(['user_id' => null, 'auditable_type' => Person::class, 'auditable_id' => $person->id, 'action' => 'update',
+                    'old_values' => $old, 'new_values' => $person->fresh()->only(array_keys($old)) + ['corpus_fix' => self::STEP]]);
+            }
+        }
+        foreach ($plan['links'] ?? [] as $link) {
+            $person = Person::find($link['person_id']);
+            $works = $open($link['work_ids'], $link['name']);
+            if (! $person || $person->name !== $link['person_name'] || $works->isEmpty()) {
+                $this->count('reviewed: already or missing', "«{$link['name']}» → #{$link['person_id']}");
+
+                continue;
+            }
+            foreach ($works as $work) {
+                $this->count('reviewed: link', "#{$work->id} «{$work->primary_title}» → #{$person->id} «{$person->name}»");
+                $this->tie($work, $person, 'reviewed link', $apply);
+            }
+        }
+        foreach ($plan['new'] ?? [] as $new) {
+            $works = $open($new['work_ids'], $new['name']);
+            if ($works->isEmpty()) {
+                $this->count('reviewed: already or missing', "new «{$new['name']}»");
+
+                continue;
+            }
+            $this->count('reviewed: person made', "«{$new['name']}» {$new['life_dates_raw']} ← " . $works->count() . ' works');
+            $person = null;
+            if ($apply) {
+                $person = $creator->createPerson(['name' => $new['name'], 'century_hijri' => $new['century_hijri'] ?? null,
+                    'death_year_gregorian' => $new['death_year_gregorian'] ?? null]);
+                $person->update(['life_dates_raw' => $new['life_dates_raw']]);
+                $log = AuditLog::where('auditable_type', Person::class)->where('auditable_id', $person->id)->where('action', 'create')->latest('id')->first();
+                $log?->update(['new_values' => (array) $log->new_values + ['corpus_fix' => self::STEP]]);
+            }
+            foreach ($works as $work) {
+                $this->tie($work, $person, 'reviewed link to a new person', $apply);
             }
         }
     }
