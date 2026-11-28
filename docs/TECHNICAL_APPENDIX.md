@@ -15149,6 +15149,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - شخص تازه با `century_hijri` و `death_year_gregorian` و سپس `life_dates_raw` ساخته می‌شود («1828 - 1905 میلادی» دامنۀ وفات ۱۳۲۲–۱۳۲۳ می‌گیرد).
   - **تمرین (`fahares_prod`):** «person fixed 1, link 24, person made 5, link to a new person 6». فهرست داوری به ۲۸۱ اثر زیر ۱۷۳ نام رسید. اجرای دوم «reviewed: already».
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها، و ستون‌های تاریخ شخص #۱۲۹۵۳. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
+- **اجرای تولید، بخش‌های ۱ و ۲ (۷ آذر ۱۴۰۵، پس از انتشار ۳۳۷، به تأیید کاربر «Yes, after the release»):**
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_470_before.json.gz` (md5 `25399bc7…`، برابر در دو سو). محتوا: `author_id` و `author_name` ۲۶٬۹۹۹ اثر بی پدیدآور، ۹۲۴ ردیف `work_people` آن‌ها، شخص #۱۲۹۵۳، و بیشترین شناسۀ شخص پیش از اجرا (۷۵۲۵۱).
+  - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply --review=/tmp/item179_review.tsv` نتیجۀ «link 30, person made 75, link to a new person 131, file: author 6, translator 4, doubtful_authors 4, already 38» داد. اجرای دوم: «name only 2650, file: already 52».
+  - **وارسی:** «ازهری، خالد بن عبدالله» شخص #۷۵۲۷۰ شد، با آوانگاری، با «838 - 905 قمری» و با ۱۰ اثر. #۷۰۸۳۴ چهار «یکی از چند انتساب» دارد، و #۲۷۳۷۱ به استرآبادی پیوند خورده است. `/tmp` کانتینر پاک است.
+  - **بخش ۳ (تصمیم‌های داوری)** در انتشار بعد می‌آید و همان دستور دوباره اجرا می‌شود.
 
 ### گام ۱۴.۴۷۱: `App\Support\Referrers`
 - `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
