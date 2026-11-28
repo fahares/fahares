@@ -15117,3 +15117,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `insights/charts/authors.blade.php`: دو بار رسم (با و بی تخمین) زیر `x-data="{ estimates }"` و نشان `[data-insights-estimates-switch]`.
 - `InsightsTables::layers()` و `InsightsNotes::works()`: ستون‌ها و متن لایۀ تخمینی. آزمون: `InsightsPageTest::test_works_of_no_date_with_a_placed_estimate_are_a_layer_of_their_own`.
 
+- **اجرای تولید (۷ آذر ۱۴۰۵، پس از انتشار ۳۳۲، به تأیید کاربر «Yes, after the release»):**
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_467_before.json.gz` (md5 `36c82eb0…`، برابر در دو سو). محتوا: وضع ۱٬۸۰۲ اثر برچسب‌دار و ۵۳٬۱۵۲ ردیف `composition` جدول `date_estimates`.
+  - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply` نتیجۀ «Labelled 198 works; took away 1912 estimates of composition» داد. اجرای دوم: «0 works to label».
+  - **وارسی:** در fahares.net، #۵۸۴۶ «مدخل گردآورنده» دارد و #۴۰۴۲۸ «بعضاً همانند»، و #۴۴۴۶۵ بی تاریخ تخمینی است. `/tmp` کانتینر پاک است.
