@@ -208,4 +208,44 @@ class EditModeTest extends TestCase
             $source->delete();
         }
     }
+
+    /** Step 14.462: the rest of a cataloger's profile, and a subject's description shown and edited in place. */
+    public function test_a_catalogers_years_and_places_and_a_subjects_description_are_edited_in_place()
+    {
+        $cataloger = \App\Models\Cataloger::create(['name' => 'فهرست‌نگار سال‌ها', 'slug' => 'edit-mode-' . uniqid(), 'metadata' => ['specialty' => 'نسخه‌شناسی', 'external_links' => ['x']]]);
+        $subject = \App\Models\Subject::create(['name' => 'موضوع توضیح ' . uniqid(), 'slug' => 'edit-mode-' . uniqid()]);
+        $editor = $this->user('editor');
+        try {
+            \DB::table('role_permissions')->insertOrIgnore(['role' => 'editor', 'permission' => 'subjects.edit']);
+            \App\Auth\Permissions::flush();
+            $page = $this->actingAs($editor)->get(route('catalogers.show', $cataloger))->assertOk();
+            foreach (['title_prefix+nickname', 'birth_year_solar+death_year_solar+birth_year_hijri+death_year_hijri', 'meta__specialty', 'meta__birth_place+meta__death_place+meta__resting_place'] as $key) {
+                $page->assertSee('data-inline-key="cataloger.' . $cataloger->id . '.' . $key . '"', false);
+            }
+
+            // a year in Persian digits; a place into the metadata, its other keys kept
+            $this->postJson(route('admin.inline.update'), ['target' => 'cataloger', 'id' => $cataloger->id, 'values' => ['birth_year_solar' => '۱۳۱۵', 'death_year_solar' => '']])->assertOk();
+            $this->postJson(route('admin.inline.update'), ['target' => 'cataloger', 'id' => $cataloger->id, 'values' => ['birth_year_hijri' => 'سال']])->assertStatus(422);
+            $log = AuditLog::find($this->postJson(route('admin.inline.update'), ['target' => 'cataloger', 'id' => $cataloger->id,
+                'values' => ['meta__birth_place' => 'خمینی‌شهر', 'meta__specialty' => '']])->assertOk()->json('log_id'));
+            $cataloger->refresh();
+            $this->assertSame(1315, (int) $cataloger->birth_year_solar);
+            $this->assertEquals(['external_links' => ['x'], 'birth_place' => 'خمینی‌شهر'], $cataloger->metadata);
+            $this->get(route('catalogers.show', $cataloger))->assertSee('متولد ۱۳۱۵')->assertSee('خمینی‌شهر');
+            // taken back whole
+            $this->postJson(route('admin.suggestions.direct-edit.undo', $log))->assertOk();
+            $this->assertEquals(['specialty' => 'نسخه‌شناسی', 'external_links' => ['x']], $cataloger->fresh()->metadata);
+
+            // a subject's description: written in place, then shown to every reader
+            $this->get(route('subjects.show', $subject))->assertSee('توضیحی ثبت نشده است.');
+            $this->postJson(route('admin.inline.update'), ['target' => 'subject', 'id' => $subject->id, 'values' => ['description' => 'شاخه‌ای از علوم قرآنی.']])->assertOk();
+            $this->actingAs($this->user('user'))->get(route('subjects.show', $subject->fresh()))->assertSee('شاخه‌ای از علوم قرآنی.')->assertDontSee('توضیحی ثبت نشده است.');
+        } finally {
+            \DB::table('role_permissions')->where(['role' => 'editor', 'permission' => 'subjects.edit'])->delete();
+            \App\Auth\Permissions::flush();
+            AuditLog::whereIn('auditable_type', [\App\Models\Cataloger::class, \App\Models\Subject::class])->whereIn('auditable_id', [$cataloger->id, $subject->id])->delete();
+            $cataloger->delete();
+            $subject->delete();
+        }
+    }
 }

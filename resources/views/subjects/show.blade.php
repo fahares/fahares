@@ -34,6 +34,13 @@
             · <span class="text-ink font-semibold tabular-nums">{{ Fa::num($totalManuscripts) }}</span> نسخه
             @if($hasChildren) · {{ Fa::num($subject->children->count()) }} زیرشاخه @endif
         </p>
+        {{-- the subject's description, written in the panel or in the edit mode (step 14.462) --}}
+        @php
+            $descriptionEditor = \App\Support\EditMode::editor('subject', $subject, ['description']);
+        @endphp
+        @if($subject->description || $descriptionEditor)
+            <p class="max-w-3xl mt-1 text-sm leading-loose whitespace-pre-line {{ $subject->description ? 'text-ink' : 'text-muted' }}" @unless($subject->description) x-show="$store.edit.on" x-cloak @endunless data-subject-description>{{ $subject->description ? Fa::digits($subject->description) : 'توضیحی ثبت نشده است.' }} <x-edit.pencil :editor="$descriptionEditor" /></p>
+        @endif
         @if($topLanguages->isNotEmpty())
             <div class="flex flex-wrap justify-center gap-1.5 mt-1">
                 @foreach($topLanguages as $lang)

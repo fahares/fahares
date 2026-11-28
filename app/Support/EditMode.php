@@ -23,15 +23,38 @@ final class EditMode
         'cataloger' => [Cataloger::class, 'catalogers.edit', [
             'name' => ['نام فهرست‌نگار', 'text', ['required', 'string', 'max:255']],
             'bio' => ['زندگی‌نامه و کارنامه', 'textarea', ['nullable', 'string', 'max:20000']],
+            // the rest of the panel's form (step 14.462): titles, years, and the profile kept in metadata
+            'title_prefix' => ['عنوان پیش از نام', 'text', ['nullable', 'string', 'max:100']],
+            'nickname' => ['نام مشهور', 'text', ['nullable', 'string', 'max:150']],
+            'birth_year_solar' => ['سال تولد (شمسی)', 'year', ['nullable', 'integer', 'min:1', 'max:2100']],
+            'death_year_solar' => ['سال وفات (شمسی)', 'year', ['nullable', 'integer', 'min:1', 'max:2100']],
+            'birth_year_hijri' => ['سال تولد (قمری)', 'year', ['nullable', 'integer', 'min:1', 'max:2100']],
+            'death_year_hijri' => ['سال وفات (قمری)', 'year', ['nullable', 'integer', 'min:1', 'max:2100']],
+            'meta__specialty' => ['تخصص', 'text', ['nullable', 'string', 'max:5000']],
+            'meta__birth_place' => ['زادگاه', 'text', ['nullable', 'string', 'max:5000']],
+            'meta__death_place' => ['محل درگذشت', 'text', ['nullable', 'string', 'max:5000']],
+            'meta__resting_place' => ['آرامگاه', 'text', ['nullable', 'string', 'max:5000']],
         ]],
         'subject' => [Subject::class, 'subjects.edit', [
             'name' => ['نام موضوع', 'text', ['required', 'string', 'max:255']],
+            'description' => ['توضیح موضوع', 'textarea', ['nullable', 'string', 'max:20000']],
         ]],
         'source_entry' => [SourceEntry::class, 'source_entries.edit', [
             'entry_text' => ['متن مدخل', 'textarea', ['nullable', 'string', 'max:20000']],
             'copy_text' => ['سطر نسخه', 'textarea', ['nullable', 'string', 'max:20000']],
         ]],
     ];
+
+    /** A column named «meta__<key>» is that key of the model's metadata (CatalogerController::TEXT_META). */
+    public const META_PREFIX = 'meta__';
+
+    /** A column's value now, a metadata key's included. */
+    public static function value(object $model, string $column): string
+    {
+        return str_starts_with($column, self::META_PREFIX)
+            ? (string) (($model->metadata ?? [])[substr($column, strlen(self::META_PREFIX))] ?? '')
+            : (string) ($model->{$column} ?? '');
+    }
 
     /** The permissions that each open some part of the edit mode. */
     public const PERMISSIONS = ['suggestions.direct_edit', 'catalogers.edit', 'subjects.edit', 'source_entries.edit', 'home.manage', 'pages.manage', 'posts.manage'];
@@ -67,7 +90,7 @@ final class EditMode
         $inputs = [];
         foreach ($columns as $column) {
             [$columnLabel, $input] = $defs[$column];
-            $inputs[] = ['name' => $column, 'label' => $columnLabel, 'input' => $input, 'value' => (string) ($model->{$column} ?? '')];
+            $inputs[] = ['name' => $column, 'label' => $columnLabel, 'input' => $input, 'value' => self::value($model, $column)];
         }
 
         return [

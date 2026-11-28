@@ -28,7 +28,7 @@
                             <textarea x-model="values[input.name]" rows="7" class="{{ $inputClass }}"></textarea>
                         </template>
                         <template x-if="input.input !== 'textarea'">
-                            <input type="text" x-model="values[input.name]" @keydown.enter.prevent="save()" class="{{ $inputClass }}">
+                            <input type="text" x-model="values[input.name]" @keydown.enter.prevent="save()" :inputmode="input.input === 'year' ? 'numeric' : null" :class="input.input === 'year' && 'font-mono !w-32'" class="{{ $inputClass }}">
                         </template>
                         <span x-show="errors[input.name]" x-text="errors[input.name]" class="text-xs text-red-600 dark:text-red-400 font-bold"></span>
                     </label>

@@ -40,10 +40,22 @@ class InlineEditController extends Controller
         if (isset($rules['values.name']) && $model instanceof Subject) {
             $rules['values.name'][] = Rule::unique('subjects', 'name')->ignore($model->id);
         }
+        // a year may come in Persian or Arabic digits
+        $request->merge(['values' => collect((array) $request->input('values'))->map(fn ($v, $c) => ($defs[$c][1] ?? null) === 'year' && is_string($v) ? strtr(trim($v), array_combine([...mb_str_split('۰۱۲۳۴۵۶۷۸۹'), ...mb_str_split('٠١٢٣٤٥٦٧٨٩')], [...range(0, 9), ...range(0, 9)])) : $v)->all()]);
         $values = array_map(
             fn ($v) => ($v = trim(str_replace(["\r\n", "\r"], "\n", (string) $v))) === '' ? null : $v,
             $request->validate($rules, ['values.name.unique' => 'موضوعی با همین نام هست؛ برای یکی کردن، ابزار ادغام موضوع‌ها را به کار ببرید.'])['values']
         );
+        // the keys of the metadata go into its column, an emptied one dropped as the panel's form does
+        $meta = array_filter($values, fn ($c) => str_starts_with($c, EditMode::META_PREFIX), ARRAY_FILTER_USE_KEY);
+        $values = array_diff_key($values, $meta);
+        if ($meta) {
+            $metadata = $model->metadata ?? [];
+            foreach ($meta as $column => $value) {
+                $metadata[substr($column, strlen(EditMode::META_PREFIX))] = $value;
+            }
+            $values['metadata'] = array_filter($metadata, fn ($v) => $v !== null) ?: null;
+        }
 
         $log = DB::transaction(function () use ($model, $values, $request) {
             $model->forceFill($values);
@@ -82,7 +94,7 @@ class InlineEditController extends Controller
         return response()->json([
             'message' => $log ? 'ویرایش اعمال شد.' : 'تغییری نبود.',
             'log_id' => $log?->id,
-            'values' => collect($defs)->keys()->mapWithKeys(fn ($c) => [$c => (string) ($model->fresh()->{$c} ?? '')])->all(),
+            'values' => collect($defs)->keys()->mapWithKeys(fn ($c) => [$c => EditMode::value($model->fresh(), $c)])->all(),
         ]);
     }
 }
