@@ -15024,19 +15024,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **Blade:** `@php(...)` یک‌خطی در `catalogers/show` درست ترجمه نشد (ParseError)؛ به‌جایش بلوک `@php … @endphp` آمد.
 - **آزمون:** `test_columns_outside_the_registry_are_edited_in_place_with_their_sections_permission` و `test_a_source_entrys_text_is_fixed_in_place_and_kept_from_automatic_readings`.
 
-### گام ۱۴.۴۶۲: مشخصات فهرست‌نگار و توضیح موضوع در حالت ویرایش
-- **`EditMode::TARGETS`:**
-  - `cataloger`: افزون بر نام و زندگی‌نامه، `title_prefix`، `nickname`، چهار ستون سال (ورودی `year`) و `meta__specialty`، `meta__birth_place`، `meta__death_place`، `meta__resting_place`.
-  - `subject`: `description`.
-- **کلید `meta__<key>`:** آن کلید از ستون `metadata` است (`EditMode::META_PREFIX`، و `EditMode::value()` برای خواندنش). `InlineEditController` کلیدها را در `metadata` می‌نویسد، کلید خالی را برمی‌دارد (مانند `CatalogerController::fill`) و کلیدهای دیگر را نگه می‌دارد. لاگ `update` کل `metadata` پیشین و تازه را دارد، پس بازگردانی کل آن را برمی‌گرداند.
-- **سال‌ها:** ورودی `year` پیش از اعتبارسنجی رقم فارسی و عربی را به لاتین برمی‌گرداند. در کادر `inputmode=numeric` دارد.
-- **صفحه‌ها:**
-  - `catalogers/show`: سطر `data-cataloger-titles` (فقط با `$store.edit.on`) و سطر `data-cataloger-years`، که خالی‌اش فقط در حالت ویرایش دیده می‌شود. چیپ تخصص با ✎ آمد.
-  - بلوک جاها `data-edit-block` گرفت. ردیف‌هایش `x-ui.meta` با `:empty` است، که خالی‌اش با `$store.suggest.on` دیده می‌شود و حالت ویرایش آن را روشن می‌کند.
-  - `subjects/show`: `data-subject-description`.
-- **آزمون:** `test_a_catalogers_years_and_places_and_a_subjects_description_are_edited_in_place`.
-
-
 ### گام ۱۴.۴۶۰: `manuscript_work_relations`
 - **جدول:** `manuscript_id` و `work_id` (هر دو `cascadeOnDelete`)، `type`، `note` (۵۰۰)، `suggestion_id`؛ یکتا بر سه ستون نخست. گونه‌ها در `RecordRelations::CROSS_TYPES`، اکنون تنها `possibly_of`.
 - **کد:** `RecordRelations::addCross` (ردیف تکراری چیزی نمی‌افزاید؛ نسخه‌ای که خود ذیل همان اثر است رد می‌شود). `RecordRelations::for` این ردیف‌ها را برای هر دو سو می‌آورد و ردیفی را که نسخه‌اش اکنون ذیل همان اثر است نشان نمی‌دهد. عنوان بخش در صفحۀ نسخه، وقتی چنین ردیفی هست، «رابطه با نسخه‌ها و آثار دیگر» است.
@@ -15055,3 +15042,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `EstimateText::UNDATED_TITLES` عنوان تازه را دارد.
 - **تمرین (`fahares_prod`):** migration گام ۱۴.۴۶۰، سپس اجرای آزمایشی «split 5, merge 1, move 5, relation 1, retitle 1» و `--apply` به همان شمار. #۵۰۹۳۵ با ۴۱۵ نسخه ماند. اثرهای تازه #۷۲۶۲۲ تا #۷۲۶۲۶ شدند، و #۵۰۹۳۷ با ۳۰۱ به #۱۶۳۵۱ می‌رود. اجرای دوم: «already 16». صفحه‌های طبسی ۴۴، #۷۲۶۲۲ و #۵۰۹۳۵ روی همین رونوشت دیده شدند.
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان ردیف‌های اثرهای #۵۰۹۳۵، #۵۰۹۳۷، #۱۶۳۵۱، #۴۸۰۱۳، #۵۰۹۳۳ و نسخه‌های #۵۰۹۳۵ و #۵۰۹۳۷، سپس `prod-run … php artisan works:split-quran-translations` و همان با `--apply`.
+
+### گام ۱۴.۴۶۲: مشخصات فهرست‌نگار و توضیح موضوع در حالت ویرایش
+- **`EditMode::TARGETS`:**
+  - `cataloger`: افزون بر نام و زندگی‌نامه، `title_prefix`، `nickname`، چهار ستون سال (ورودی `year`) و `meta__specialty`، `meta__birth_place`، `meta__death_place`، `meta__resting_place`.
+  - `subject`: `description`.
+- **کلید `meta__<key>`:** آن کلید از ستون `metadata` است (`EditMode::META_PREFIX`، و `EditMode::value()` برای خواندنش). `InlineEditController` کلیدها را در `metadata` می‌نویسد، کلید خالی را برمی‌دارد (مانند `CatalogerController::fill`) و کلیدهای دیگر را نگه می‌دارد. لاگ `update` کل `metadata` پیشین و تازه را دارد، پس بازگردانی کل آن را برمی‌گرداند.
+- **سال‌ها:** ورودی `year` پیش از اعتبارسنجی رقم فارسی و عربی را به لاتین برمی‌گرداند. در کادر `inputmode=numeric` دارد.
+- **صفحه‌ها:**
+  - `catalogers/show`: سطر `data-cataloger-titles` (فقط با `$store.edit.on`) و سطر `data-cataloger-years`، که خالی‌اش فقط در حالت ویرایش دیده می‌شود. چیپ تخصص با ✎ آمد.
+  - بلوک جاها `data-edit-block` گرفت. ردیف‌هایش `x-ui.meta` با `:empty` است، که خالی‌اش با `$store.suggest.on` دیده می‌شود و حالت ویرایش آن را روشن می‌کند.
+  - `subjects/show`: `data-subject-description`.
+- **آزمون:** `test_a_catalogers_years_and_places_and_a_subjects_description_are_edited_in_place`.
