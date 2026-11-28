@@ -15093,3 +15093,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`suggest-desk.js`:** `refreshField()` پس از بلوک‌های فیلد، هر `[data-edit-refresh]` صفحه را با همتای آن در صفحۀ تازه، با `replaceWith(document.importNode(…))`، جایگزین می‌کند. عنصر ممکن است از `div` به `section` تغییر کند. Alpine از راه MutationObserver، `x-data` بخش تازه، مانند `{ all: false }` تاریخچه، را راه می‌اندازد. ذخیره و بازگردانی هر دو از `refreshField` می‌گذرند.
 - **آزمون:** `test_the_readings_and_history_sections_are_there_to_be_refreshed`.
 
+### گام ۱۴.۴۶۸: لایۀ `estimated` در `compositions`
+- `Insights::withEstimates()`: `EstimateText::placedCompositions()` پیوسته به جدول آثار دامنه، تنها آثاری که `composition_date_from` و `composition_date_to` هر دو تهی است و عنوانشان در `EstimateText::UNDATED_TITLES` (اکنون `public`) نیست. هر ردیف `centuries` کلید `estimated` می‌گیرد، و نتیجه `estimated` (شمار آثار)، `estimated_shown` و `with_estimates_coverage`. `CACHE_KEY` به `insights.v26` رفت.
+- `insights/century-bars.blade.php`: با `'estimated' => true` لایۀ `[data-insights-estimated]` (هاشور با `repeating-linear-gradient` و `--color-cinnabar`) را می‌افزاید و `count` هر ستون را با آن جمع می‌کند.
+- `insights/charts/authors.blade.php`: دو بار رسم (با و بی تخمین) زیر `x-data="{ estimates }"` و نشان `[data-insights-estimates-switch]`.
+- `InsightsTables::layers()` و `InsightsNotes::works()`: ستون‌ها و متن لایۀ تخمینی. آزمون: `InsightsPageTest::test_works_of_no_date_with_a_placed_estimate_are_a_layer_of_their_own`.
+
