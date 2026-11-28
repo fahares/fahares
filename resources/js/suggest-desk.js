@@ -67,10 +67,14 @@ export default (config) => ({
     conflictId: null,
     // The edit mode's editor in place (backlog item 67): where it stands on the page, and the edit to take back
     inline: false,
-    inlinePos: { top: 0, left: 0, width: 0 },
+    inlinePos: { top: 0, left: 0, width: 420 },
     undo: null,
     undoTimer: null,
     undoBusy: false,
+    // ...and its «correction of substance»: filed as an adopted reading with its source (config.readingUrl)
+    documented: false,
+    publicNote: '',
+    previousStanding: 'superseded',
 
     init() {
         const params = new URLSearchParams(window.location.search);
@@ -259,20 +263,31 @@ export default (config) => ({
     },
 
     openInline(name) {
-        const button = document.querySelector(`[data-suggest-field="${CSS.escape(name)}"]`);
-        // under the field's text: its block, as refreshField puts it back
-        const rect = (button?.closest('[data-edit-block]') ?? button?.parentElement)?.getBoundingClientRect();
-        const width = Math.min(['textarea', 'list', 'quote'].includes(this.field.input) ? 560 : 420, window.innerWidth - 16);
-        // its right edge on the block's (RTL), kept inside the page
-        const right = rect ? rect.right : window.innerWidth - 8;
-        this.inlinePos = {
-            top: (rect ? rect.bottom : 80) + window.scrollY + 6,
-            left: Math.max(8, Math.min(right - width, window.innerWidth - width - 8)) + window.scrollX,
-            width,
-        };
+        this.placeInline(name);
         this.open = false;
+        this.documented = false;
+        this.publicNote = '';
+        this.previousStanding = 'superseded';
         this.inline = true;
         this.$nextTick(() => this.$refs.inlineInput?.querySelector('input, textarea, select')?.focus());
+    },
+
+    // Fixed under the field and kept there while the page scrolls (@scroll.window): page coordinates go wrong in RTL
+    // once anything widens the page, as scrollX is then negative
+    placeInline(name = this.field.name) {
+        const button = document.querySelector(`[data-suggest-field="${CSS.escape(name)}"]`);
+        const block = button?.closest('[data-edit-block]') ?? button?.parentElement;
+        const rect = block?.getBoundingClientRect();
+        // a section's ✎ is in its heading: under the heading, not under the whole section
+        const below = (block?.tagName === 'SECTION' ? button : block)?.getBoundingClientRect();
+        const width = Math.min(['textarea', 'list', 'quote'].includes(this.field.input) ? 560 : 420, document.documentElement.clientWidth - 16);
+        // its right edge on the block's (RTL), kept inside the window
+        const right = rect ? rect.right : document.documentElement.clientWidth - 8;
+        this.inlinePos = {
+            top: (below ? below.bottom : 80) + 6,
+            left: Math.max(8, Math.min(right - width, document.documentElement.clientWidth - width - 8)),
+            width,
+        };
     },
 
     // «فرم کامل»: the same field in the suggestion form, e.g. to file it as a documented suggestion
@@ -536,8 +551,15 @@ export default (config) => ({
         body.append('suggested_value', this.value);
         if (this.field.pair) body.append('pair_value', this.pairValue);
         if (this.personId) body.append('person_id', this.personId);
+        // In place, a correction of substance goes as a reading with its source
+        const documented = this.inline && this.documented && this.config.readingUrl;
+        if (documented) {
+            body.append('rationale_citation', this.rationale.trim());
+            body.append('public_note', this.publicNote.trim());
+            body.append('previous_standing', this.previousStanding);
+        }
         try {
-            const res = await fetch(this.config.directUrl, {
+            const res = await fetch(documented ? this.config.readingUrl : this.config.directUrl, {
                 method: 'POST',
                 headers: { Accept: 'application/json', 'X-CSRF-TOKEN': this.config.csrf },
                 body,
@@ -547,10 +569,11 @@ export default (config) => ({
                 // In place: the new value goes where the old one was, and the edit can be taken back for a while
                 const name = this.field.name;
                 const def = this.config.fields[name];
-                const before = { current: def.current, prefill: def.prefill, pair: def.pair ? { ...def.pair } : null };
+                const before = { current: def.current, prefill: def.prefill, pair: def.pair ? { ...def.pair } : null, adopted: def.adopted };
                 if (data.field) {
                     def.current = data.field.current;
                     def.prefill = data.field.prefill;
+                    if (data.field.adopted) def.adopted = true;
                     if (def.pair) def.pair = { ...def.pair, current: data.field.pair };
                 }
                 await this.refreshField(name);

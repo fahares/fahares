@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AuditLog;
+use App\Models\FieldSuggestion;
 use App\Models\Person;
 use App\Models\User;
 use App\Suggestions\ProtectedColumns;
@@ -21,6 +22,7 @@ class EditModeTest extends TestCase
     protected function tearDown(): void
     {
         AuditLog::where('auditable_type', Person::class)->whereIn('auditable_id', $this->people)->delete();
+        FieldSuggestion::where('suggestable_type', Person::class)->whereIn('suggestable_id', $this->people)->delete();
         Person::whereIn('id', $this->people)->delete();
         User::whereIn('id', $this->users)->delete();
         parent::tearDown();
@@ -97,5 +99,47 @@ class EditModeTest extends TestCase
         $this->travel(16)->minutes();
         $last = AuditLog::where('auditable_type', Person::class)->where('auditable_id', $person->id)->latest('id')->first();
         $this->postJson(route('admin.suggestions.direct-edit.undo', $last))->assertStatus(422)->assertJsonFragment(['message' => 'زمان بازگردانی گذشته است؛ از لاگ ممیزی بازگردانید.']);
+    }
+
+    private function reading(Person $person, string $value, array $extra = [])
+    {
+        return $this->postJson(route('admin.suggestions.direct-reading'), ['type' => 'person', 'id' => $person->id, 'field_name' => 'bio_notes', 'suggested_value' => $value] + $extra);
+    }
+
+    /** Phase 2 (step 14.458): a correction of substance is filed as an adopted reading with its source. */
+    public function test_a_documented_edit_is_an_adopted_reading_in_the_public_history()
+    {
+        $person = $this->person();
+        $editor = $this->user('editor');
+        $this->actingAs($editor)->get(route('people.show', $person))->assertOk()->assertSee('data-inline-documented', false);
+
+        $this->reading($person, 'متن مستند')->assertStatus(422)->assertJsonValidationErrors('rationale_citation');
+        $data = $this->reading($person, 'متن مستند', ['rationale_citation' => 'تذکرۀ نصرآبادی، ص ۱۲'])->assertOk()->json();
+
+        $this->assertSame('متن مستند', $person->fresh()->bio_notes);
+        $this->assertTrue($data['field']['adopted']);
+        $reading = FieldSuggestion::where('suggestable_type', Person::class)->where('suggestable_id', $person->id)->sole();
+        $this->assertSame(['approved', 'adopted', 'متن مستند', 'تذکرۀ نصرآبادی، ص ۱۲', $editor->id], [$reading->status, $reading->standing, $reading->applied_value, $reading->rationale_citation, $reading->user_id]);
+        $this->assertTrue($reading->payload['direct']);
+        // ...in the record's public history as the site's editor
+        $this->assertSame(\App\Suggestions\Contributions::STAFF_LABEL, \App\Suggestions\Contributions::contributor($reading)['name']);
+
+        // a second reading of the field needs the reason it is preferred
+        $this->reading($person, 'متن سوم', ['rationale_citation' => 'مأخذ دیگر'])->assertStatus(422)->assertJsonValidationErrors('public_note');
+        $this->assertSame(1, FieldSuggestion::where('suggestable_type', Person::class)->where('suggestable_id', $person->id)->count());
+        $second = $this->reading($person, 'متن سوم', ['rationale_citation' => 'مأخذ دیگر', 'public_note' => 'تصریح مأخذ دیگر', 'previous_standing' => 'alternative'])->assertOk()->json();
+        $this->assertSame('alternative', $reading->fresh()->standing);
+
+        // taken back: the earlier reading is adopted again, and the row is «undone», not sent to the queue
+        $this->postJson(route('admin.suggestions.direct-edit.undo', $second['log_id']))->assertOk();
+        $this->assertSame(['متن مستند', 'adopted'], [$person->fresh()->bio_notes, $reading->fresh()->standing]);
+        $this->assertSame('undone', FieldSuggestion::latest('id')->where('suggestable_id', $person->id)->where('suggestable_type', Person::class)->first()->status);
+    }
+
+    public function test_a_documented_edit_needs_the_review_permission_too()
+    {
+        $person = $this->person();
+        $this->actingAs($this->user('user'))->reading($person, 'متن', ['rationale_citation' => 'مأخذ'])->assertForbidden();
+        $this->assertSame('متن کهنه', $person->fresh()->bio_notes);
     }
 }

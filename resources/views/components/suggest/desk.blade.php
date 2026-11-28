@@ -11,6 +11,10 @@
         ->groupBy('field_name')
         ->pluck('n', 'field_name');
 
+    // The fields with an adopted reading: a documented edit in place asks what becomes of it (backlog item 67)
+    $adopted = FieldSuggestion::where('suggestable_type', $record::class)->where('suggestable_id', $record->id)
+        ->where('kind', 'field')->where('standing', 'adopted')->pluck('field_name')->flip();
+
     $fields = [];
     // With one address field per catalogue reference of the copy (backlog item 51)
     foreach (SuggestionRegistry::recordFields($record) as $name => $def) {
@@ -23,6 +27,7 @@
             // Start the edit from the stored text, never from display stand-ins like «بی‌تاریخ»
             'prefill' => $def['input'] === 'boolean' || (! empty($def['bit_column']) && $record->{$name} === null) ? '' : ($current ?? ''),
             'pending' => (int) ($pending[$name] ?? 0),
+            'adopted' => isset($adopted[$name]),
             'withRow' => ! empty($def['with_row']),
             'canBeAbsent' => ! empty($def['can_be_absent']),
             'unit' => $def['unit'] ?? 'ص',
@@ -68,6 +73,8 @@
         // Reviewers may fix a typo at once, without a suggestion or a reading
         'directUrl' => auth()->user()?->can('suggestions.direct_edit') ? route('admin.suggestions.direct-edit') : null,
         // ...and take it back for a while from the edit mode (backlog item 67)
+        // ...or file it as an adopted reading with its source, for whoever may also adopt readings
+        'readingUrl' => auth()->user()?->can('suggestions.direct_edit') && auth()->user()->can('suggestions.review') ? route('admin.suggestions.direct-reading') : null,
         'undoUrl' => auth()->user()?->can('suggestions.direct_edit') ? route('admin.suggestions.direct-edit.undo', ['log' => '__LOG__']) : null,
         // ...and run a structural tool at once, after its preview in the panel (backlog item 45)
         'structureUrl' => auth()->user()?->can('structure.direct') && in_array($type, SuggestionRegistry::STRUCTURE_TYPES, true) ? route('admin.structure.show', [$type, $record->id]) : null,
@@ -120,8 +127,9 @@
         <div x-show="inline" x-cloak x-transition.opacity data-inline-editor role="dialog" :aria-label="'ویرایش ' + field.label"
             @click.outside="if (!submitting && !$event.target.closest('[data-suggest-field]')) inline = false"
             @keydown.ctrl.enter.prevent="submitDirect()" @keydown.meta.enter.prevent="submitDirect()"
-            :style="`position:absolute; top:${inlinePos.top}px; left:${inlinePos.left}px; width:${inlinePos.width}px`"
-            class="z-50 p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-right text-sm space-y-2">
+            @scroll.window.passive="inline && placeInline()" @resize.window="inline && placeInline()"
+            :style="{ position: 'fixed', top: inlinePos.top + 'px', left: inlinePos.left + 'px', width: inlinePos.width + 'px' }"
+            class="z-50 max-h-[80vh] overflow-y-auto p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-right text-sm space-y-2">
             <div class="flex items-baseline justify-between gap-2">
                 <span class="font-bold text-ink" x-text="field.label"></span>
                 <span class="text-[11px] text-muted">ذخیره: <kbd dir="ltr">Ctrl+Enter</kbd> · انصراف: <kbd dir="ltr">Esc</kbd></span>
@@ -168,6 +176,32 @@
                         <input type="text" x-model="pairValue" dir="ltr" data-pair-value class="{{ $inputClass }} text-left"></label>
                 </template>
             </div>
+            <!-- A correction of substance is filed as an adopted reading with its source (backlog item 67, phase 2) -->
+            <template x-if="config.readingUrl">
+                <div class="space-y-2 pt-1 border-t border-line">
+                    <label class="flex items-center gap-2 pt-2 text-[13px] cursor-pointer">
+                        <input type="checkbox" x-model="documented" data-inline-documented class="rounded text-emerald-600">
+                        <span><strong>این اصلاح محتوایی است:</strong> با مأخذ در تاریخچۀ اصلاحات ثبت شود.</span>
+                    </label>
+                    <div x-show="documented" class="space-y-2">
+                        <label class="grid gap-1"><span class="text-xs font-bold text-ink">مأخذ:</span>
+                            <input type="text" x-model="rationale" data-inline-citation class="{{ $inputClass }}" placeholder="مثلاً: ترقیمۀ نسخه، برگ ۲۱۰ب؛ یا الذریعه، ج ۴، ص ۱۲"></label>
+                        <p x-show="errors.rationale_citation" x-text="errors.rationale_citation" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
+                        <template x-if="field.adopted">
+                            <div class="space-y-2 p-2 rounded-sm bg-paper">
+                                <p class="text-xs text-muted">این فیلد قرائت منتخب پیشینی دارد. آن قرائت:</p>
+                                <div class="flex gap-4 text-xs">
+                                    <label class="inline-flex items-center gap-1.5"><input type="radio" value="superseded" x-model="previousStanding" class="text-emerald-600"> منسوخ شود</label>
+                                    <label class="inline-flex items-center gap-1.5"><input type="radio" value="alternative" x-model="previousStanding" class="text-emerald-600"> «قول دیگر» بماند</label>
+                                </div>
+                                <label class="grid gap-1"><span class="text-xs font-bold text-ink">یادداشت عمومی: چرا این قول ترجیح دارد؟</span>
+                                    <textarea x-model="publicNote" rows="2" data-inline-public-note class="{{ $inputClass }}"></textarea></label>
+                                <p x-show="errors.public_note || errors.previous_standing" x-text="errors.public_note || errors.previous_standing" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
             <p x-show="errors.suggested_value || errors.form || errors.field_name" x-text="errors.suggested_value || errors.form || errors.field_name" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
             <div class="flex items-center gap-2">
                 <button type="button" @click="submitDirect()" :disabled="submitting" data-inline-save
