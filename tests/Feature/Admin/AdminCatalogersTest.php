@@ -83,4 +83,12 @@ class AdminCatalogersTest extends TestCase
             ->assertSessionHasErrors('person_id');
         $this->assertFalse(Cataloger::where('name', 'فهرست‌نگار تازه')->exists());
     }
+
+    /** Step 14.465: the title and the short name of a cataloger are gone with their columns. */
+    public function test_the_catalogers_title_and_short_name_columns_are_dropped()
+    {
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('catalogers', 'title_prefix'));
+        $this->assertFalse(\Illuminate\Support\Facades\Schema::hasColumn('catalogers', 'nickname'));
+        $this->actingAs($this->admin)->get('/admin/catalogers/create')->assertOk()->assertDontSee('name="nickname"', false)->assertDontSee('name="title_prefix"', false);
+    }
 }
