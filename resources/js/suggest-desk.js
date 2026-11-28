@@ -278,8 +278,8 @@ export default (config) => ({
         const button = document.querySelector(`[data-suggest-field="${CSS.escape(name)}"]`);
         const block = button?.closest('[data-edit-block]') ?? button?.parentElement;
         const rect = block?.getBoundingClientRect();
-        // a section's ✎ is in its heading: under the heading, not under the whole section
-        const below = (block?.tagName === 'SECTION' ? button : block)?.getBoundingClientRect();
+        // under a section's or a tall block's ✎ (a heading, a long source text), not under the whole of it
+        const below = (block?.tagName === 'SECTION' || (rect && rect.height > 240) ? button : block)?.getBoundingClientRect();
         const width = Math.min(['textarea', 'list', 'quote'].includes(this.field.input) ? 560 : 420, document.documentElement.clientWidth - 16);
         // its right edge on the block's (RTL), kept inside the window
         const right = rect ? rect.right : document.documentElement.clientWidth - 8;

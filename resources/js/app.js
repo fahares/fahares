@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import QRCode from 'qrcode';
 import suggestDesk from './suggest-desk';
+import inlineEdit from './inline-edit';
 import convertDesk from './convert-desk';
 import structureDesk from './structure-desk';
 import feedbackForm from './feedback-form';
@@ -85,6 +86,7 @@ Alpine.data('suggestToggle', () => ({
 // Review of machine-extracted data from its ⓘ badge (backlog item 59)
 Alpine.store('machineReview', machineReview);
 Alpine.data('suggestDesk', suggestDesk);
+Alpine.data('inlineEdit', inlineEdit);
 Alpine.data('convertDesk', convertDesk);
 Alpine.data('structureDesk', structureDesk);
 Alpine.data('feedbackForm', feedbackForm);

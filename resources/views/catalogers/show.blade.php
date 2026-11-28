@@ -30,7 +30,8 @@
             </div>
         </div>
         <p class="text-xs font-bold text-cinnabar">فهرست‌نگار و نسخه‌شناس</p>
-        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $cataloger->name }}</h1>
+        {{-- the edit mode's ✎ of the name and of the biography (backlog item 67, phase 3) --}}
+        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $cataloger->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('cataloger', $cataloger, ['name'])" /></h1>
         @if($cataloger->life_years_text)<p class="text-base text-muted">{{ Fa::digits($cataloger->life_years_text) }}</p>@endif
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
             @if(! empty($cataloger->metadata['specialty']))<x-ui.chip>{{ $cataloger->metadata['specialty'] }}</x-ui.chip>@endif
@@ -73,9 +74,19 @@
         </aside>
 
         <div class="min-w-0 space-y-10">
+            @php
+                $bioEditor = \App\Support\EditMode::editor('cataloger', $cataloger, ['bio']);
+            @endphp
+            @if(! $cataloger->bio && $bioEditor)
+                {{-- no biography yet: the edit mode can write one --}}
+                <div x-show="$store.edit.on" x-cloak data-edit-block>
+                    <h2 class="rubric text-lg"><span>زندگی‌نامه و کارنامه</span> <x-edit.pencil :editor="$bioEditor" /></h2>
+                    <p class="mt-2 text-sm text-muted">ثبت نشده</p>
+                </div>
+            @endif
             @if($cataloger->bio)
-                <x-ui.section title="زندگی‌نامه و کارنامه">
-                    <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]">{{ $cataloger->bio }}</p>
+                <x-ui.section title="زندگی‌نامه و کارنامه" data-edit-block>
+                    <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]">{{ $cataloger->bio }} <x-edit.pencil :editor="$bioEditor" class="ms-1" /></p>
                     @if(! empty($cataloger->metadata['sources']))
                         <p class="mt-3 text-xs text-muted leading-loose">منابع:
                             @foreach($cataloger->metadata['sources'] as $source)

@@ -14992,3 +14992,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`x-suggest.desk`:** هر فیلد `adopted` دارد (قرائت منتخب دارد یا نه)، و پیکربندی `readingUrl` دارد. کادر درجا خانه‌های `documented`، `rationale`، `previousStanding` و `publicNote` را دارد.
 - **جای کادر:** `placeInline()` آن را `position: fixed` و بر پایۀ `getBoundingClientRect` می‌گذارد و با `@scroll.window` و `@resize.window` دوباره حساب می‌کند. مختصات صفحه در RTL، وقتی صفحه پهن‌تر از پنجره شود، `scrollX` منفی می‌گیرد و کادر را بیرون می‌برد. زیر بلوک فیلد جا می‌گیرد، و برای `section` زیر ✎ سرعنوان.
 - **آزمون:** `test_a_documented_edit_is_an_adopted_reading_in_the_public_history` (نیاز به مأخذ؛ قرائت پذیرفته با `contributor` «ویراستار فهارس»؛ قرائت دوم بی یادداشت عمومی ۴۲۲ می‌گیرد و ردیفی نمی‌سازد؛ «قول دیگر»؛ بازگرداندن)، و `test_a_documented_edit_needs_the_review_permission_too`.
+
+### گام ۱۴.۴۵۹: حالت ویرایش برای ستون‌های بیرون از رجیستری (مورد ۶۷، فاز ۳)
+- **`App\Support\EditMode`:**
+  - `TARGETS`: هدف ⇐ [مدل، مجوز، ستون ⇐ [برچسب، ورودی، قاعده‌ها]]. هدف‌ها: `cataloger` (`name`، `bio`؛ `catalogers.edit`)، `subject` (`name`؛ `subjects.edit`) و `source_entry` (`entry_text`، `copy_text`؛ `source_entries.edit`).
+  - `allowed()`: کلید و `<meta name="edit-mode">` برای دارندۀ یکی از `PERMISSIONS`.
+  - `editor()`: پیکربندی ✎ (کلید `target.id.col+col`)، یا null بی مجوز.
+- **`Admin\InlineEditController::update`** (`admin.inline.update`):
+  - فقط ستون‌های فهرست را با قاعده‌هایشان می‌پذیرد. نام موضوع باید یکتا باشد، و `slug` موضوع مانند فرم پنل از نام ساخته می‌شود.
+  - متن مأخذ `text_status = edited`، `text_volume_number` و `text_page` می‌گیرد، مانند `SourceEntryController::update`.
+  - لاگ `update` فقط با ستون‌های تغییرکرده نوشته می‌شود.
+  - تغییر نام موضوع `ReindexWorks` را در صف می‌گذارد (آثار و نسخه‌هایشان، در دسته‌های ۵۰۰تایی).
+- **بازگردانی:** `undoDirectEdit` لاگ `update` همین سه مدل را هم برمی‌گرداند، با مجوز بخش. مسیر دیگر میان‌افزار `can:suggestions.direct_edit` ندارد و مجوز هر نوع را خودش می‌سنجد. بازگرداندن نام موضوع هم `ReindexWorks` را در صف می‌گذارد.
+- **مرورگر:**
+  - `resources/js/inline-edit.js` (`inlineEdit`) و `x-edit.inline-desk` در `layouts/app`.
+  - ✎ با `x-edit.pencil` (`data-inline-key`، رویداد `edit-inline`) می‌آید، و پیوند پنل با `x-edit.panel-link`.
+  - `refresh()` و جای کادر مانند `suggest-desk.js` است. در هر دو، برای `section` یا بلوکی بلندتر از ۲۴۰ پیکسل، کادر زیر ✎ می‌آید.
+  - `data-edit-block` روی `x-ui.source-text` در `x-source.text` و روی بخش زندگی‌نامۀ فهرست‌نگار گذاشته شد.
+- **Blade:** `@php(...)` یک‌خطی در `catalogers/show` درست ترجمه نشد (ParseError)؛ به‌جایش بلوک `@php … @endphp` آمد.
+- **آزمون:** `test_columns_outside_the_registry_are_edited_in_place_with_their_sections_permission` و `test_a_source_entrys_text_is_fixed_in_place_and_kept_from_automatic_readings`.
+

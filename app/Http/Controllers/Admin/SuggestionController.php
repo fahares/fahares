@@ -659,9 +659,16 @@ class SuggestionController extends Controller
      */
     public function undoDirectEdit(Request $request, AuditLog $log, AuditLogController $audit)
     {
-        // a typo fix, or a documented correction filed and adopted at once (directReading)
+        // a typo fix, or a documented correction filed and adopted at once (directReading), with the permission to make it;
+        // or a column outside the registry, with the permission of its section (InlineEditController, step 14.459)
         $direct = ! empty($log->new_values['direct_edit']) || (! empty($log->new_values['direct']) && ! empty($log->new_values['suggestion_id']));
-        abort_unless($log->user_id === auth()->id() && $log->action === 'verify' && $direct, 403);
+        $target = \App\Support\EditMode::targetOf($log->auditable_type);
+        $allowed = match ($log->action) {
+            'verify' => $direct && $request->user()->can('suggestions.direct_edit'),
+            'update' => $target && $request->user()->can(\App\Support\EditMode::TARGETS[$target][1]),
+            default => false,
+        };
+        abort_unless($log->user_id === auth()->id() && $allowed, 403);
         if ($log->created_at->lt(now()->subMinutes(self::UNDO_MINUTES))) {
             return response()->json(['message' => 'زمان بازگردانی گذشته است؛ از لاگ ممیزی بازگردانید.'], 422);
         }
@@ -669,6 +676,10 @@ class SuggestionController extends Controller
             DB::transaction(fn () => $audit->undo($log, $request));
         } catch (\Throwable $e) {
             return response()->json(['message' => $e->getMessage()], 422);
+        }
+        // a subject's name, back in the search documents of its works
+        if ($log->auditable_type === \App\Models\Subject::class && isset($log->new_values['name']) && ($subject = \App\Models\Subject::find($log->auditable_id))) {
+            \App\Jobs\ReindexWorks::dispatch($subject->works()->pluck('works.id')->all());
         }
 
         return response()->json(['message' => 'ویرایش بازگردانده شد.']);

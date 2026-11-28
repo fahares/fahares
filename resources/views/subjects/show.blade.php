@@ -27,7 +27,8 @@
                 ردۀ اصلی
             @endif
         </p>
-        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->name }}</h1>
+        {{-- the edit mode's ✎ of the name (backlog item 67, phase 3) --}}
+        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></h1>
         <p class="text-sm text-muted">
             <span class="text-ink font-semibold tabular-nums">{{ Fa::num($subject->works_count) }}</span> اثر
             · <span class="text-ink font-semibold tabular-nums">{{ Fa::num($totalManuscripts) }}</span> نسخه

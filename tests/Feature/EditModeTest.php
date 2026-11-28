@@ -142,4 +142,70 @@ class EditModeTest extends TestCase
         $this->actingAs($this->user('user'))->reading($person, 'متن', ['rationale_citation' => 'مأخذ'])->assertForbidden();
         $this->assertSame('متن کهنه', $person->fresh()->bio_notes);
     }
+
+    /** Phase 3 (step 14.459): a cataloger, a subject and a source entry's text, each with its own section's permission. */
+    public function test_columns_outside_the_registry_are_edited_in_place_with_their_sections_permission()
+    {
+        \Illuminate\Support\Facades\Queue::fake();
+        $cataloger = \App\Models\Cataloger::create(['name' => 'فهرست‌نگار ویرایش', 'slug' => 'edit-mode-' . uniqid(), 'bio' => null]);
+        $subject = \App\Models\Subject::create(['name' => 'موضوع ویرایش ' . uniqid(), 'slug' => 'edit-mode-' . uniqid()]);
+        $taken = \App\Models\Subject::create(['name' => 'موضوع گرفته ' . uniqid(), 'slug' => 'edit-mode-' . uniqid()]);
+        $editor = $this->user('editor');
+        try {
+            // an editor holds catalogers.edit by default, subjects.edit when given
+            \DB::table('role_permissions')->insertOrIgnore(['role' => 'editor', 'permission' => 'subjects.edit']);
+            \App\Auth\Permissions::flush();
+            $this->actingAs($editor)->get(route('catalogers.show', $cataloger))->assertOk()
+                ->assertSee('data-inline-key="cataloger.' . $cataloger->id . '.name"', false)
+                ->assertSee('data-inline-key="cataloger.' . $cataloger->id . '.bio"', false)->assertSee('data-inline-desk', false);
+
+            $data = $this->postJson(route('admin.inline.update'), ['target' => 'cataloger', 'id' => $cataloger->id, 'values' => ['bio' => " زندگی‌نامۀ تازه \r\n"]])->assertOk()->json();
+            $this->assertSame('زندگی‌نامۀ تازه', $cataloger->fresh()->bio);
+            $log = AuditLog::findOrFail($data['log_id']);
+            $this->assertSame(['update', ['bio' => null], ['bio' => 'زندگی‌نامۀ تازه']], [$log->action, $log->old_values, $log->new_values]);
+            // a column not in the list is not written
+            $this->postJson(route('admin.inline.update'), ['target' => 'cataloger', 'id' => $cataloger->id, 'values' => ['slug' => 'x']])->assertStatus(422);
+            $this->postJson(route('admin.inline.update'), ['target' => 'cataloger', 'id' => $cataloger->id, 'values' => ['name' => '']])->assertStatus(422);
+
+            $this->postJson(route('admin.suggestions.direct-edit.undo', $log))->assertOk();
+            $this->assertNull($cataloger->fresh()->bio);
+
+            // a subject: its name stays unique, and its works are indexed again in the queue
+            $this->postJson(route('admin.inline.update'), ['target' => 'subject', 'id' => $subject->id, 'values' => ['name' => $taken->name]])
+                ->assertStatus(422)->assertJsonValidationErrors('values.name');
+            $this->postJson(route('admin.inline.update'), ['target' => 'subject', 'id' => $subject->id, 'values' => ['name' => 'نام تازۀ موضوع ' . $subject->id]])->assertOk();
+            $this->assertSame('نام تازۀ موضوع ' . $subject->id, $subject->fresh()->name);
+            \Illuminate\Support\Facades\Queue::assertPushed(\App\Jobs\ReindexWorks::class);
+
+            // without the section's permission
+            $reader = $this->user('user');
+            $this->actingAs($reader)->postJson(route('admin.inline.update'), ['target' => 'subject', 'id' => $subject->id, 'values' => ['name' => 'نه']])->assertForbidden();
+            $this->actingAs($reader)->get(route('subjects.show', $subject->fresh()))->assertOk()->assertDontSee('data-inline-key', false)->assertDontSee('data-inline-desk', false);
+        } finally {
+            \DB::table('role_permissions')->where(['role' => 'editor', 'permission' => 'subjects.edit'])->delete();
+            \App\Auth\Permissions::flush();
+            AuditLog::whereIn('auditable_type', [\App\Models\Cataloger::class, \App\Models\Subject::class])->whereIn('auditable_id', [$cataloger->id, $subject->id])->delete();
+            $cataloger->delete();
+            $subject->delete();
+            $taken->delete();
+        }
+    }
+
+    public function test_a_source_entrys_text_is_fixed_in_place_and_kept_from_automatic_readings()
+    {
+        $source = \App\Models\Source::create(['code' => 'edit-mode-' . uniqid(), 'kind' => \App\Models\Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست آزمایشی ویرایش']);
+        $work = \App\Models\Work::create(['primary_title' => 'اثر ویرایش', 'clean_title' => 'اثر ویرایش', 'slug' => 'edit-mode-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $entry = \App\Models\SourceEntry::create(['citable_type' => \App\Models\Work::class, 'citable_id' => $work->id, 'source_id' => $source->id,
+            'volume_number' => 1, 'page_start' => 7, 'role' => \App\Models\SourceEntry::ROLE_MENTION, 'origin' => \App\Models\SourceEntry::ORIGIN_CATALOGUE, 'entry_text' => 'متن با غلظ']);
+        try {
+            $this->actingAs($this->user('editor'))->postJson(route('admin.inline.update'), ['target' => 'source_entry', 'id' => $entry->id, 'values' => ['entry_text' => 'متن با غلط']])->assertOk();
+            $entry->refresh();
+            $this->assertSame(['متن با غلط', \App\Models\SourceEntry::TEXT_EDITED, 7], [$entry->entry_text, $entry->text_status, $entry->text_page]);
+        } finally {
+            AuditLog::where('auditable_type', \App\Models\SourceEntry::class)->where('auditable_id', $entry->id)->delete();
+            $entry->delete();
+            $work->delete();
+            $source->delete();
+        }
+    }
 }
