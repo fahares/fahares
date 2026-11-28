@@ -14941,6 +14941,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **نام‌ها:** اجرای آزمایشی برابر تمرین؛ `--apply` «renamed 91، alias added 90، record patched 141»؛ اجرای دوم همه «already» و یک «rename conflict» (۱۰۵۵۱).
   - **صفحه‌ها:** `pages-step14_451/` (ج ۱، ۸، ۱۲، ۱۹ و ۳۲؛ تنها پنج صفحه فرق داشت)، `sources:import-pages` برای همین پنج جلد. `/tmp` کانتینر پاک است.
 
+### گام ۱۴.۴۵۲: عددهای فنخا
+- **جفت‌سازی (`scripts/fankha_pdf_ocr_step14_449/numbers_pairs.py` پیکره):** عدد دورقمی یا بیشتر متن که در صفحۀ PDF نیست، با عددی از PDF جفت می‌شود که یک رقم با آن فرق دارد (یا دو رقم کنار هم جابه‌جا، یا یک رقم کم و زیاد) و همسایۀ بی‌واسطه‌اش (واژه یا عدد) از یک سو، و در عدد دورقمی از هر دو سو، یکی است. عدد آغاز سطر پیش از «.» (ردیف نسخه) کنار می‌ماند.
+- **اعمال در پیکره (`numbers_apply.py`):** هر عدد با پیرامونش در متن پیشین (۲۰، ۱۲، ۸ یا ۵ نویسه) درون صفحۀ خودش جسته می‌شود، چون اصلاح‌های واژه جای‌ها را جابه‌جا کرده بود. ۷ عدد جا نیفتاد.
+- **پروندۀ سایت:** `database/data/fankha_ocr_numbers_step14_452.json`، ساختۀ `nums/build_num_patches.py` (در `fahares-sources/fankha/pdf-check/`) از رونوشت fahares_prod پس از تمرین ۱۴.۴۵۱. تکه با `whole: true` همۀ مقدار است. ۵۷۹ تکه چنین است.
+- **`PatchTextWordsCommand`:** ستون‌های تازه `manuscripts.shelfmark` و `source_entries.citation_text`. شمارۀ نسخه پس از متن مدخل نوشته می‌شود و `shelfmark_key` (۱۰۰ نویسۀ نخست) و `collection_key` (`Manuscript::resolvedCollectionKey` با متن مدخل و کلید پیشین) را با خود دارد. شمارۀ گرفته‌شده: `library_id` همان، `shelfmark_key` همان یا تهی، `shelfmark` همان → «conflict». در تولید هیچ نسخه‌ای `shelfmark_key` تهی یا ناهمسان ندارد.
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان همان فیلدها و کلیدهای شمارۀ نسخه، سپس اجرای آزمایشی، `--apply` دو بار (دومی برای شمارۀ آزادشده) و اجرای سوم برای وارسی، و وارد کردن دوبارۀ متن صفحه‌های فنخا از متن تازه.
 ### گام ۱۴.۴۵۳: `ListStats` و خلاصۀ فهرست در صفحه‌های رکورد
 - **کد:** `App\Support\ListStats` (`total`، `shown`، `cached`، `for`، `build`، `percent`، `forget`)؛ کامپوننت‌های `x-list-stats.button` و `x-list-stats.summary`؛ نمای `list-stats/panel`؛ مسیر `list-stats` (`/list-stats/{param}/{id}`، `throttle:60,1`، `X-Robots-Tag: noindex`) در `ListStatsController`. `InsightsScope::copies()` شرط‌های دامنه را بر خود جدول `manuscripts` می‌دهد، بی جدول موقت.
 - **پیکربندی:** `insights.list_stats_min` (۳۰) و `insights.list_stats_ttl` (۸۶۴۰۰ ثانیه).
