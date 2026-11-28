@@ -181,6 +181,38 @@ class InsightsPageTest extends TestCase
         $this->assertSame($this->century($before, 'compositions', 13)['range'] + 1, $this->century($after, 'compositions', 13)['range']);
     }
 
+    public function test_works_of_no_date_with_a_placed_estimate_are_a_layer_of_their_own()
+    {
+        $before = Insights::build();
+        $estimate = fn (Work $work, ?int $from, ?int $to) => \Illuminate\Support\Facades\DB::table('date_estimates')->insert([
+            'subject_type' => 'work', 'subject_id' => $work->id, 'field' => 'composition', 'year_from' => $from, 'year_to' => $to]);
+        // within one century; half in each of two; too wide and one-sided, which place nothing; and a dated work, whose estimate is not read
+        $estimate($this->work('اثر تخمینی یک سده'), 1210, 1240);
+        $estimate($this->work('اثر تخمینی دو سده'), 1151, 1250);
+        $estimate($this->work('اثر تخمینی دو سدۀ دیگر'), 1151, 1250);
+        $estimate($this->work('اثر با بازۀ پهن'), 1000, 1300);
+        $estimate($this->work('اثر یک‌کرانه'), null, 1240);
+        $dated = $this->work('اثر تاریخ‌دار با تخمین');
+        $dated->forceFill(['composition_date_raw' => '1220ق'])->save();
+        $estimate($dated, 1200, 1230);
+
+        $after = Insights::build();
+        $c = fn (array $data, int $century) => $this->century($data, 'compositions', $century)['estimated'];
+
+        $this->assertSame($before['compositions']['estimated'] + 3, $after['compositions']['estimated']);
+        $this->assertSame($c($before, 13) + 2, $c($after, 13));
+        $this->assertSame($c($before, 12) + 1, $c($after, 12));
+        $this->assertSame($c($before, 11), $c($after, 11));
+        // the dated layers are as they were, but for the one dated work
+        $this->assertSame($before['compositions']['counted'] + 1, $after['compositions']['counted']);
+        $this->assertSame($this->century($before, 'compositions', 12)['count'], $this->century($after, 'compositions', 12)['count']);
+
+        $page = $this->get(route('insights.topic', 'time'))->assertOk();
+        $page->assertSee('data-insights-estimates-switch', false)->assertSee('data-insights-estimated', false)->assertSee('با تاریخ‌های تخمینی')
+            ->assertSee(e(route('search', ['type' => 'works', 'century' => 13, 'estimates' => 1])), false)
+            ->assertSee('جمع با تخمینی');
+    }
+
     public function test_copies_are_banded_by_the_years_after_their_authors_death()
     {
         $band = fn (array $data, ?int $upto) => collect($data['copy_gap']['bands'])->firstWhere('upto', $upto);

@@ -36,7 +36,7 @@ class Insights
     // v16: the periods of residence, and the reviewers' word on the places of a life (step 14.291)
     // v24: the cities of the periods of people's lives (backlog item 139, step 14.369)
     // v25: every scribe of a copy and every author of a work is counted, not the first one alone (backlog item 160, step 14.391)
-    private const CACHE_KEY = 'insights.v25';
+    private const CACHE_KEY = 'insights.v26';
 
     // The copies of one century per work and century (build)
     private const WORK_CENTURIES = 'insights_work_centuries';
@@ -301,7 +301,43 @@ class Insights
             ->get();
         $layers = self::centuryLayers($rows, $from, $to);
 
-        return $layers + ['coverage' => self::share($layers['counted'], $totalWorks)];
+        $layers = self::withEstimates($layers, $scope);
+
+        return $layers + ['coverage' => self::share($layers['counted'], $totalWorks),
+            'with_estimates_coverage' => self::share($layers['counted'] + $layers['estimated'], $totalWorks)];
+    }
+
+    /**
+     * The works of no date of composition that fahares:estimate-dates placed in time (EstimateText::placedCompositions,
+     * «میان ۱۱۸۵ و ۱۲۴۰ ق» on the work's page), as a layer of their own over the dated ones (step 14.468, backlog item
+     * 104): each spread over the centuries its estimate covers by their share of its years, as a range of a century is.
+     */
+    private static function withEstimates(array $layers, InsightsScope $scope): array
+    {
+        $rows = \App\Support\DateEstimates\EstimateText::placedCompositions(DB::query())
+            ->join($scope->worksTable(), 'works.id', '=', 'date_estimates.subject_id')
+            ->whereNull('works.composition_date_from')->whereNull('works.composition_date_to')
+            // the scope's table has no titles; the Quran gets no estimate (EstimateText::for)
+            ->whereNotIn('works.id', DB::table('works as untimed')->whereIn('untimed.primary_title', \App\Support\DateEstimates\EstimateText::UNDATED_TITLES)->select('untimed.id'))
+            ->selectRaw('date_estimates.year_from AS f, date_estimates.year_to AS t, COUNT(*) AS n')
+            ->groupBy('f', 't')
+            ->get();
+        $cells = [];
+        $works = 0;
+        foreach ($rows as $row) {
+            $f = max(1, (int) $row->f);
+            $t = max($f, (int) $row->t);
+            $works += (int) $row->n;
+            for ($c = intdiv($f - 1, 100) + 1; $c <= intdiv($t - 1, 100) + 1; $c++) {
+                $cells[$c] = ($cells[$c] ?? 0) + $row->n * (min($t, $c * 100) - max($f, $c * 100 - 99) + 1) / ($t - $f + 1);
+            }
+        }
+        foreach ($layers['centuries'] as &$century) {
+            $century['estimated'] = (int) round($cells[$century['century']] ?? 0);
+        }
+        unset($century);
+
+        return $layers + ['estimated' => $works, 'estimated_shown' => array_sum(array_column($layers['centuries'], 'estimated'))];
     }
 
     /**

@@ -58,10 +58,14 @@ class InsightsTables
     /** The four layers of a chart of centuries (Insights::centuryLayers), and its decades where it has them */
     private function layers(array $layers, string $unit, string $file, bool $decades = false): array
     {
-        $rows = array_filter($layers['centuries'], fn ($c) => $c['count'] > 0);
+        // the works' chart has a layer of estimated dates too (step 14.468)
+        $estimated = ($layers['estimated_shown'] ?? 0) > 0;
+        $rows = array_filter($layers['centuries'], fn ($c) => $c['count'] + ($estimated ? $c['estimated'] : 0) > 0);
         $tables = [self::table("شمار {$unit} در هر سده", $file,
-            [['سدۀ هجری', 'year'], ['سال معین', 'num'], ['سال معین، مردد', 'num'], ['تنها سده یا بخشی از آن', 'num'], ['تنها سده، مردد', 'num'], ['جمع', 'num']],
-            array_map(fn ($c) => [$c['century'], $c['exact'], $c['exact_doubtful'], $c['range'], $c['range_doubtful'], $c['count']], $rows))];
+            array_merge([['سدۀ هجری', 'year'], ['سال معین', 'num'], ['سال معین، مردد', 'num'], ['تنها سده یا بخشی از آن', 'num'], ['تنها سده، مردد', 'num'], ['جمع', 'num']],
+                $estimated ? [['تخمینی', 'num'], ['جمع با تخمینی', 'num']] : []),
+            array_map(fn ($c) => array_merge([$c['century'], $c['exact'], $c['exact_doubtful'], $c['range'], $c['range_doubtful'], $c['count']],
+                $estimated ? [$c['estimated'], $c['count'] + $c['estimated']] : []), $rows))];
         if ($decades) {
             $list = [];
             foreach ($rows as $c) {

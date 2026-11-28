@@ -31,13 +31,29 @@
             @include('insights.explain', ['note' => $notes['authors'], 'tables' => $tables['authors']])
         </div>
 
-        <div x-show="by === 'works'" @if($a['counted'] >= $min) x-cloak @endif>
+        {{-- The works of no date that the date engine placed in time are a layer of their own, on from the start (step 14.468) --}}
+        <div x-show="by === 'works'" @if($a['counted'] >= $min) x-cloak @endif x-data="{ estimates: {{ $w['estimated_shown'] > 0 ? 'true' : 'false' }} }" data-insights-works-chart>
             @include('insights.small', ['n' => $w['counted'], 'what' => 'اثرِ تاریخ‌دار'])
-            <p class="text-xs text-muted mb-4">شمار آثار در هر سدۀ هجری بر پایۀ تاریخ تألیف، آن‌جا که فهرست آن را آورده است.</p>
-            @include('insights.century-bars', ['rows' => $w['centuries'], 'unit' => 'اثر', 'label' => 'شمار آثار در هر سده',
-                'href' => fn ($c) => $search('works', ['century' => $c])])
+            <p class="text-xs text-muted mb-4">شمار آثار در هر سدۀ هجری بر پایۀ تاریخ تألیف، آن‌جا که فهرست آن را آورده است@if($w['estimated_shown'] > 0)، و با لایۀ «تخمینی» برای آثاری که تاریخ ندارند ولی زمانشان از وفات مؤلف، نسخه‌ها و مانند آن برآورد شده است@endif.</p>
+            @if($w['estimated_shown'] > 0)
+                <label class="inline-flex items-center gap-2 text-xs text-ink mb-4 cursor-pointer">
+                    <input type="checkbox" x-model="estimates" class="accent-cinnabar" data-insights-estimates-switch>
+                    <span>با تاریخ‌های تخمینی ({{ Fa::num($w['estimated']) }} اثر)</span>
+                </label>
+                <div x-show="estimates">
+                    @include('insights.century-bars', ['rows' => $w['centuries'], 'unit' => 'اثر', 'label' => 'شمار آثار در هر سده، با تاریخ‌های تخمینی', 'estimated' => true,
+                        'href' => fn ($c) => $search('works', ['century' => $c, 'estimates' => 1])])
+                </div>
+            @endif
+            <div @if($w['estimated_shown'] > 0) x-show="! estimates" x-cloak @endif>
+                @include('insights.century-bars', ['rows' => $w['centuries'], 'unit' => 'اثر', 'label' => 'شمار آثار در هر سده',
+                    'href' => fn ($c) => $search('works', ['century' => $c])])
+            </div>
             <p class="mt-5 text-xs text-muted leading-relaxed">
                 بر پایۀ {{ Fa::num($w['counted']) }} اثر، یعنی تنها {{ $pct($w['coverage']) }} آثار، که تاریخ تألیفشان ثبت شده است.
+                @if($w['estimated_shown'] > 0)
+                    لایۀ هاشورخوردۀ «تخمینی» {{ Fa::num($w['estimated']) }} اثر بی تاریخ را می‌افزاید که سامانۀ تخمین تاریخ آن‌ها را در بازه‌ای تا {{ Fa::digits(\App\Support\DateEstimates\EstimateText::MAX_SPAN) }} سال جا داده است؛ با آن‌ها نمودار {{ $pct($w['with_estimates_coverage']) }} آثار را دربر دارد. اثری که بازۀ تخمینش دو سده را می‌پوشاند، به نسبت سال‌ها میان آن دو پخش شده است.
+                @endif
                 @include('insights.doubtful-note', ['layers' => $w, 'unit' => 'اثر', 'what' => 'تاریخ تألیفشان'])
                 @if($w['open'] > 0){{ Fa::num($w['open']) }} اثر با بازۀ باز («پیش از …») جدا شمرده شده است.@endif
                 جست‌وجوی هر سده، آثاری را هم که تاریخ تألیف ندارند به سدۀ وفات مؤلفشان می‌آورد.

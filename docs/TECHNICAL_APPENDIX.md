@@ -15110,3 +15110,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `fahares:estimate-dates` (تنها شمارش): ۵۱٬۲۵۲ تخمین تألیف، در برابر ۵۱٬۲۷۴ پیش از آن.
   - صفحه‌های #۵۸۴۶ («مدخل گردآورنده»)، #۴۴۴۶۵ (ناشناخته)، #۴۰۴۲۸ («بعضاً همانند») و #۵۰۹۳۵ بی تاریخ تخمینی دیده شدند.
 - **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `id` و `entry_status` همۀ اثرها و ردیف‌های `composition` جدول `date_estimates`، سپس `prod-run … php artisan works:label-entry-statuses` و همان با `--apply`.
+### گام ۱۴.۴۶۸: لایۀ `estimated` در `compositions`
+- `Insights::withEstimates()`: `EstimateText::placedCompositions()` پیوسته به جدول آثار دامنه، تنها آثاری که `composition_date_from` و `composition_date_to` هر دو تهی است و عنوانشان در `EstimateText::UNDATED_TITLES` (اکنون `public`) نیست. هر ردیف `centuries` کلید `estimated` می‌گیرد، و نتیجه `estimated` (شمار آثار)، `estimated_shown` و `with_estimates_coverage`. `CACHE_KEY` به `insights.v26` رفت.
+- `insights/century-bars.blade.php`: با `'estimated' => true` لایۀ `[data-insights-estimated]` (هاشور با `repeating-linear-gradient` و `--color-cinnabar`) را می‌افزاید و `count` هر ستون را با آن جمع می‌کند.
+- `insights/charts/authors.blade.php`: دو بار رسم (با و بی تخمین) زیر `x-data="{ estimates }"` و نشان `[data-insights-estimates-switch]`.
+- `InsightsTables::layers()` و `InsightsNotes::works()`: ستون‌ها و متن لایۀ تخمینی. آزمون: `InsightsPageTest::test_works_of_no_date_with_a_placed_estimate_are_a_layer_of_their_own`.
+
