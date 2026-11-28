@@ -248,4 +248,21 @@ class EditModeTest extends TestCase
             $subject->delete();
         }
     }
+
+    /** Step 14.466: the readings and the correction history are always on the page, as a placeholder when empty, for the edit mode to put back. */
+    public function test_the_readings_and_history_sections_are_there_to_be_refreshed()
+    {
+        $person = $this->person();
+        $this->actingAs($this->user('editor'));
+        $this->get(route('people.show', $person))->assertOk()
+            ->assertSee('<div hidden data-edit-refresh="readings"></div>', false)->assertSee('<div hidden data-edit-refresh="history"></div>', false);
+
+        $this->reading($person, 'متن مستند', ['rationale_citation' => 'تذکرۀ نصرآبادی'])->assertOk();
+        $page = $this->get(route('people.show', $person))->assertOk();
+        $html = $page->getContent();
+        $this->assertMatchesRegularExpression('/<section[^>]*id="suggestion-readings"[^>]*data-edit-refresh="readings"/', $html);
+        $this->assertMatchesRegularExpression('/<section[^>]*id="correction-history"[^>]*data-edit-refresh="history"/', $html);
+        $page->assertDontSee('<div hidden data-edit-refresh="readings"></div>', false);
+    }
 }
+

@@ -15088,3 +15088,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سازگاری:** کدی که از گام ۱۴.۴۶۳ به بعد منتشر می‌شود این ستون‌ها را نمی‌خواند، پس کد تازه روی هر دو شکل جدول کار می‌کند. جدول ۱۰۷ ردیف دارد و migration در کسری از ثانیه تمام می‌شود.
 - **پس از انتشار:** باید `php artisan migrate:status` در `fahares-app` دیده شود.
 
+### گام ۱۴.۴۶۶: `data-edit-refresh`
+- **Blade:** `x-suggest.readings` (`#suggestion-readings`) و `x-record-history` (`#correction-history`) خاصیت `data-edit-refresh="readings"` و `data-edit-refresh="history"` گرفتند. وقتی تهی‌اند، `<div hidden data-edit-refresh="…">` می‌گذارند.
+- **`suggest-desk.js`:** `refreshField()` پس از بلوک‌های فیلد، هر `[data-edit-refresh]` صفحه را با همتای آن در صفحۀ تازه، با `replaceWith(document.importNode(…))`، جایگزین می‌کند. عنصر ممکن است از `div` به `section` تغییر کند. Alpine از راه MutationObserver، `x-data` بخش تازه، مانند `{ all: false }` تاریخچه، را راه می‌اندازد. ذخیره و بازگردانی هر دو از `refreshField` می‌گذرند.
+- **آزمون:** `test_the_readings_and_history_sections_are_there_to_be_refreshed`.
+

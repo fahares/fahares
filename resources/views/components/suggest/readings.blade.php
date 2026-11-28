@@ -1,7 +1,8 @@
 {{-- Readings of the record's fields from approved suggestions (shared by the record page, see AppServiceProvider and SuggestionReadings) --}}
 @php $readings = $suggestionReadings ?? collect(); @endphp
 @if($readings->isNotEmpty())
-    <x-ui.section id="suggestion-readings" title="اقوال، اصلاحات و تعلیقات">
+    {{-- data-edit-refresh: the edit mode puts it back in place after an edit, the placeholder below when empty (step 14.466) --}}
+    <x-ui.section id="suggestion-readings" title="اقوال، اصلاحات و تعلیقات" data-edit-refresh="readings">
         <div class="space-y-5">
 
         @foreach($readings->reject(fn ($r) => isset($r['merged_into'])) as $r)
@@ -42,4 +43,6 @@
         @endforeach
         </div>
     </x-ui.section>
+@else
+    <div hidden data-edit-refresh="readings"></div>
 @endif
