@@ -34,7 +34,8 @@
     }
 @endphp
 @php
-    $title = $isManuscript ? 'رابطه با نسخه‌های دیگر' : 'رابطه با آثار دیگر';
+    // a copy that may be of another work (step 14.460) names works too
+    $title = $isManuscript ? ($groups->has(\App\Suggestions\RecordRelations::CROSS_TYPES['possibly_of'][0]) ? 'رابطه با نسخه‌ها و آثار دیگر' : 'رابطه با نسخه‌های دیگر') : 'رابطه با آثار دیگر';
     $payload = ['general' => true, 'relation' => $isManuscript ? 'manuscript_relation' : 'work_relation'];
     $textPayload = ['general' => true, 'relation' => 'work_relation_text'];
 @endphp
