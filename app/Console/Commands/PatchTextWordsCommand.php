@@ -15,7 +15,8 @@ use Illuminate\Support\Facades\File;
 
 /**
  * Patches words corrected in a catalogue's text into the text fields the site made from it (step 14.449: Fankha's
- * OCR words put back as printed, backlog item 124). The decision file, written by the corpus side, gives for each
+ * OCR words put back as printed, backlog item 124; step 14.452: its numbers, a copy's shelfmark among them, saved
+ * through the model so that its keys follow, and refused when another copy of the library has the new one). The decision file, written by the corpus side, gives for each
  * field of a work, copy, copy note or entry the stretches to replace: each stretch occurs once in the value the site
  * had. A stretch is replaced only where it still occurs exactly once; a field where the new stretch already stands and
  * the old does not is «already»; anything else is a conflict and stays. A column a reviewed correction protects, and
@@ -33,9 +34,9 @@ class PatchTextWordsCommand extends Command
     /** The tables a patch may touch, and their text columns. */
     private const TABLES = [
         'work' => ['table' => 'works', 'model' => Work::class, 'columns' => ['description', 'incipit_text', 'explicit_text', 'print_info', 'dedication', 'composition_place', 'composition_date_raw', 'raw_text']],
-        'copy' => ['table' => 'manuscripts', 'model' => Manuscript::class, 'columns' => ['incipit_text', 'explicit_text', 'binding', 'paper', 'copy_place', 'copy_date_raw', 'copy_date_note', 'commissioned_by', 'raw_text']],
+        'copy' => ['table' => 'manuscripts', 'model' => Manuscript::class, 'columns' => ['incipit_text', 'explicit_text', 'binding', 'paper', 'copy_place', 'copy_date_raw', 'copy_date_note', 'commissioned_by', 'raw_text', 'shelfmark']],
         'note' => ['table' => 'manuscript_notes', 'model' => ManuscriptNote::class, 'columns' => ['text']],
-        'entry' => ['table' => 'source_entries', 'model' => SourceEntry::class, 'columns' => ['entry_text', 'copy_text']],
+        'entry' => ['table' => 'source_entries', 'model' => SourceEntry::class, 'columns' => ['entry_text', 'copy_text', 'citation_text']],
     ];
 
     public function handle(): int
@@ -87,6 +88,18 @@ class PatchTextWordsCommand extends Command
                 continue;
             }
             [$value, $outcome] = $this->resolve($row->$column ?? '', $item['patches']);
+            // a shelfmark another copy of the library already has would make the two one record: left for review
+            if ($outcome === 'patched' && $kind === 'copy' && $column === 'shelfmark'
+                && DB::table('manuscripts')->where('library_id', $row->library_id)
+                    // the indexed key, or none where a row was written without it
+                    ->where(fn ($q) => $q->where('shelfmark_key', mb_substr($value, 0, 100))->orWhereNull('shelfmark_key'))
+                    ->where('shelfmark', $value)->where('id', '!=', $row->id)->exists()) {
+                $outcome = 'conflict';
+                $problems[] = "copy #{$row->id}: shelfmark «{$value}» is another copy's of the same library";
+                $counts[$outcome]++;
+
+                continue;
+            }
             $counts[$outcome]++;
             if ($outcome === 'conflict') {
                 $problems[] = "{$kind} #{$row->id}: {$column} changed on the site; the patch can't be placed";
@@ -98,13 +111,15 @@ class PatchTextWordsCommand extends Command
             }
         }
 
+        // a copy's shelfmark is written after its entry text, which its bound-volume key reads
+        uasort($updates, fn ($a, $b) => (int) isset($a['new']['shelfmark']) <=> (int) isset($b['new']['shelfmark']));
         if ($apply && $updates) {
             $copies = [];
             $works = [];
             DB::transaction(function () use ($updates, $step, &$copies, &$works) {
                 foreach ($updates as $u) {
                     $def = self::TABLES[$u['kind']];
-                    DB::table($def['table'])->where('id', $u['row']->id)->update($u['new'] + ['updated_at' => now()]);
+                    DB::table($def['table'])->where('id', $u['row']->id)->update($this->withKeys($u) + ['updated_at' => now()]);
                     AuditLog::create([
                         'user_id' => null,
                         'auditable_type' => $def['model'],
@@ -139,6 +154,25 @@ class PatchTextWordsCommand extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * The columns to write: a copy's new shelfmark brings its sort key and its bound-volume key, as the model's saving
+     * hook makes them (written here with the query builder: a model save would also give the copy's entry whatever
+     * legacy text column the row still has).
+     */
+    private function withKeys(array $u): array
+    {
+        if ($u['kind'] !== 'copy' || ! isset($u['new']['shelfmark'])) {
+            return $u['new'];
+        }
+        $shelfmark = $u['new']['shelfmark'];
+        $text = DB::table('source_entries')->where('legacy_type', 'manuscript')->where('legacy_id', $u['row']->id)->value('copy_text');
+
+        return $u['new'] + [
+            'shelfmark_key' => mb_substr($shelfmark, 0, 100),
+            'collection_key' => Manuscript::resolvedCollectionKey($shelfmark, $text, $u['row']->collection_key),
+        ];
+    }
+
     /** A copy note is protected when reviewers changed the copy's notes; a work or copy column by its own corrections. */
     private function isProtected(string $kind, object $row, string $column, array $guards): bool
     {
@@ -157,6 +191,15 @@ class PatchTextWordsCommand extends Command
      */
     private function resolve(string $value, array $patches): array
     {
+        // a patch that is the field's whole value («113» → «1130») compares the whole value: its old stretch may stand
+        // inside its new one, and a stretch search would patch it again on every run
+        if (count($patches) === 1 && ! empty($patches[0]['whole'])) {
+            return match ($value) {
+                $patches[0]['new'] => [null, 'already'],
+                $patches[0]['old'] => [$patches[0]['new'], 'patched'],
+                default => [null, 'conflict'],
+            };
+        }
         // a short new stretch («المعلول») may stand elsewhere in the field too, so it needs only to be there
         if (collect($patches)->every(fn ($p) => ! str_contains($value, $p['old']) && str_contains($value, $p['new']))) {
             return [null, 'already'];
