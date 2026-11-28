@@ -14972,6 +14972,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `php artisan sources:drop-repeated-citations`
   - `php artisan sources:drop-repeated-citations --apply --backup=/tmp/step14_455_repeated_citations.jsonl`
   - اجرای خشک دوم باید صفر بدهد. فایل پشتیبان بی‌درنگ به `fahares-sources/backups/step13/` برود و از `/tmp` کانتینر پاک شود.
+- **اجرا در تولید (۷ آذر ۱۴۰۵):**
+  - پشتیبان پیش از اجرا، از راه ssh فقط‌خواندنی: `backups/step13/step14_455_before_fankha_citation_without_legacy_prod_20261128.jsonl.gz` (۱٬۳۹۳ سطر، md5 `5fb13d3d…`).
+  - با `prod-run` اجرای خشک «117 / 1 / 0» داد، و `--apply` «Removed 118 repeated entries».
+  - پشتیبان فرمان `backups/step13/step14_455_repeated_citations_prod_20261128.jsonl.gz` است (۱۱۸ سطر، md5 دو سو برابر پیش از فشرده‌سازی، `96ad4bec…`). از `/tmp` کانتینر پاک شد.
+  - اجرای خشک دوم «0 / 0 / 0» داد. ۱۱۸ لاگ `delete` با `corpus_fix` همین گام ثبت شد، و ۱٬۲۷۵ مدخل `fankha_citation` بی‌`legacy_type` ماند.
 
 ### گام ۱۴.۴۵۶: وارسی مورد ۱۲۱
 - **پرس‌وجوها (fahares_prod):** `field_suggestions` #426: `approved`، `applied_value = 684/8`، `reviewed_at` ۲۰۲۶-۱۱-۱۰. لاگ `verify` نسخۀ ۱۱۷۱۵. نسخه‌های کتابخانۀ ۳۸ با شمارۀ `684/%` و `688/%`: 684/1 تا 684/3 (نسخه‌های ۱۸۳۰۷۷، ۲۹۹۴۵۹ و ۳۳۰۱۲۳، ص ۳۲۵ و ۳۲۶ ج ۱) و 688/1 تا 688/20 بی 688/8 (ص ۵۰۷ به بعد). `source_pages` برای جلدهای ۵۲، ۳۳۱ و ۳۳۳ هیچ ردیفی ندارد.
