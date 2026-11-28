@@ -15041,7 +15041,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - همۀ لاگ‌ها `corpus_fix = split-quran-translations (step 14.461)` دارند.
   - `EstimateText::UNDATED_TITLES` عنوان تازه را دارد.
 - **تمرین (`fahares_prod`):** migration گام ۱۴.۴۶۰، سپس اجرای آزمایشی «split 5, merge 1, move 5, relation 1, retitle 1» و `--apply` به همان شمار. #۵۰۹۳۵ با ۴۱۵ نسخه ماند. اثرهای تازه #۷۲۶۲۲ تا #۷۲۶۲۶ شدند، و #۵۰۹۳۷ با ۳۰۱ به #۱۶۳۵۱ می‌رود. اجرای دوم: «already 16». صفحه‌های طبسی ۴۴، #۷۲۶۲۲ و #۵۰۹۳۵ روی همین رونوشت دیده شدند.
-- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان ردیف‌های اثرهای #۵۰۹۳۵، #۵۰۹۳۷، #۱۶۳۵۱، #۴۸۰۱۳، #۵۰۹۳۳ و نسخه‌های #۵۰۹۳۵ و #۵۰۹۳۷، سپس `prod-run … php artisan works:split-quran-translations` و همان با `--apply`.
+- **اجرای تولید (۷ آذر ۱۴۰۵، پس از انتشار ۳۲۷، به تأیید کاربر «Yes, after the release»):**
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_461_before.json.gz` (md5 `fbf62f50…`، برابر در دو سو). محتوا: ۵ اثر (#۵۰۹۳۵، #۵۰۹۳۷، #۱۶۳۵۱، #۴۸۰۱۳، #۵۰۹۳۳) با ردیف‌های مردم، زبان، موضوع، رابطه و مأخذ آن‌ها، و `work_id` ۴۲۹ نسخۀ #۵۰۹۳۵ و #۵۰۹۳۷.
+  - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply` نتیجۀ «split 5, merge 1, move 5, relation 1, retitle 1» داد و #۵۰۹۳۵ با ۴۱۵ نسخه ماند. اجرای دوم: «already 16».
+  - **اثرهای تازه:**
+    - #۷۲۰۳۸: مازندرانی؛
+    - #۷۲۰۳۹: کلارستانی؛
+    - #۷۲۰۴۰: همدانی؛
+    - #۷۲۰۴۱: محمد هادی بن محمد امین؛
+    - #۷۲۰۴۲: اردو.
+  - **وارسی در سایت:** `/works/50937` به `/works/16351` می‌رود؛ صفحۀ طبسی ۴۴ «احتمالاً نسخه‌ای است از» دارد و صفحۀ #۷۲۰۳۸ «نسخه‌هایی که احتمالاً از این اثرند». `/tmp` کانتینر پاک است.
 
 ### گام ۱۴.۴۶۲: مشخصات فهرست‌نگار و توضیح موضوع در حالت ویرایش
 - **`EditMode::TARGETS`:**
@@ -15065,21 +15074,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون‌ها:** `AdminCatalogersTest` دیگر آن دو را نمی‌فرستد و نمی‌سنجد، و `EditModeTest` کلید ✎ آن‌ها را نمی‌جوید.
 - **مانده:** ستون‌ها در جدول `catalogers` و migration آغازینش مانده‌اند. پرونده‌های `database/data/catalogers_profiles_*.json` سابقه‌اند و کدی آن‌ها را نمی‌خواند. برداشتن ستون‌ها migration تازه با `dropColumn` می‌خواهد که داده را پاک می‌کند، پس پیش از آن تأیید کاربر و پشتیبان لازم است.
 
-- **اجرای تولید (۷ آذر ۱۴۰۵، پس از انتشار ۳۲۷، به تأیید کاربر «Yes, after the release»):**
-  - **پشتیبان:** `../fahares-sources/backups/step13/step14_461_before.json.gz` (md5 `fbf62f50…`، برابر در دو سو). محتوا: ۵ اثر (#۵۰۹۳۵، #۵۰۹۳۷، #۱۶۳۵۱، #۴۸۰۱۳، #۵۰۹۳۳) با ردیف‌های مردم، زبان، موضوع، رابطه و مأخذ آن‌ها، و `work_id` ۴۲۹ نسخۀ #۵۰۹۳۵ و #۵۰۹۳۷.
-  - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply` نتیجۀ «split 5, merge 1, move 5, relation 1, retitle 1» داد و #۵۰۹۳۵ با ۴۱۵ نسخه ماند. اجرای دوم: «already 16».
-  - **اثرهای تازه:**
-    - #۷۲۰۳۸: مازندرانی؛
-    - #۷۲۰۳۹: کلارستانی؛
-    - #۷۲۰۴۰: همدانی؛
-    - #۷۲۰۴۱: محمد هادی بن محمد امین؛
-    - #۷۲۰۴۲: اردو.
-  - **وارسی در سایت:** `/works/50937` به `/works/16351` می‌رود؛ صفحۀ طبسی ۴۴ «احتمالاً نسخه‌ای است از» دارد و صفحۀ #۷۲۰۳۸ «نسخه‌هایی که احتمالاً از این اثرند». `/tmp` کانتینر پاک است.
 ### گام ۱۴.۴۶۴: `ListStats::scribed()`
 - **سدۀ تألیف:** نسخه‌های دامنه با `works` (`cw`) و زیرپرسش `EstimateText::placedCompositions` (`ce`، بازه‌ای تا `MAX_SPAN` = ۱۵۰ سال) پیوند می‌خورند. `known` سدۀ `composition_date_from` است وقتی `composition_date_from` و `composition_date_to` در یک سده‌اند. وگرنه `estimated` سدۀ `FLOOR((year_from + year_to) / 2)` است. سده‌ها در بازۀ `insights.author_centuries` شمرده می‌شوند.
 - **سال‌های کتابت:** کمینه و بیشینۀ میانۀ نسخه‌هایی که `copy_date_to - copy_date_from <= insights.exact_span` (۱۰).
 - **خروجی افزوده تنها برای `scribe`:** `works` (`known`، `estimated`)، `works_dated` و `years` (`from`، `to`، `count`) یا null. کلید cache: `list-stats:v2:…`.
 - **نما:** `list-stats/panel` برای کاتب ستون‌هایی دولایه می‌کشد (`bg-cinnabar/70` و `bg-cinnabar/35`، با `data-estimated`) و سطر «سال کتابت» را در «ویژگی نسخه‌ها» می‌آورد. ستون‌ها پیوند ندارند، چون صفحۀ آمار فیلتر سدۀ تألیف ندارد.
+
 ### گام ۱۴.۴۶۵: migration برداشتن `catalogers.title_prefix` و `catalogers.nickname`
 - **پشتیبان (پروداکشن، فقط خواندن):** `ssh fahares-app "php artisan tinker --execute=…"`. خروجی شامل `id`، `name`، `title_prefix` و `nickname` ردیف‌هایی است که یکی از آن دو را دارند، و به‌شکل JSON به `../fahares-sources/backups/step13/step14_465_catalogers_title_nickname_prod.json` رفت: ۷۰ ردیف، با md5 `40c7f353bee8629cc77ddc2bbbc1c98b`.
 - **`2026_11_28_200001_drop_title_prefix_and_nickname_from_catalogers`:**
