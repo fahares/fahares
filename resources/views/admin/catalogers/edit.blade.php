@@ -45,17 +45,9 @@
         @csrf
         @unless($creating) @method('PUT') @endunless
 
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <x-admin.field label="عنوان" for="title_prefix" error="title_prefix" hint="استاد، دکتر، علامه…">
-                <input type="text" name="title_prefix" id="title_prefix" value="{{ old('title_prefix', $cataloger->title_prefix) }}" maxlength="100" class="admin-field w-full">
-            </x-admin.field>
-            <x-admin.field label="نام رسمی" for="name" error="name" class="sm:col-span-2">
-                <input type="text" name="name" id="name" value="{{ old('name', $cataloger->name) }}" required maxlength="255" class="admin-field w-full font-bold">
-            </x-admin.field>
-            <x-admin.field label="شهرت" for="nickname" error="nickname" hint="حائری، دانش‌پژوه…">
-                <input type="text" name="nickname" id="nickname" value="{{ old('nickname', $cataloger->nickname) }}" maxlength="150" class="admin-field w-full">
-            </x-admin.field>
-        </div>
+        <x-admin.field label="نام رسمی" for="name" error="name">
+            <input type="text" name="name" id="name" value="{{ old('name', $cataloger->name) }}" required maxlength="255" class="admin-field w-full font-bold">
+        </x-admin.field>
 
         <x-admin.field :label="$creating ? 'تصویر (اختیاری)' : 'تصویر تازه (اختیاری)'" for="avatar" error="avatar" hint="بهترین ابعاد: کادر مربعی ۱:۱ با چهره در میانه (حداکثر ۳ مگابایت).">
             <x-admin.file name="avatar" accept="image/*" />

@@ -15054,3 +15054,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - بلوک جاها `data-edit-block` گرفت. ردیف‌هایش `x-ui.meta` با `:empty` است، که خالی‌اش با `$store.suggest.on` دیده می‌شود و حالت ویرایش آن را روشن می‌کند.
   - `subjects/show`: `data-subject-description`.
 - **آزمون:** `test_a_catalogers_years_and_places_and_a_subjects_description_are_edited_in_place`.
+
+### گام ۱۴.۴۶۳: برداشتن `title_prefix` و `nickname` از کد
+- **کجاها برداشته شد:**
+  - `Admin\CatalogerController`: قاعده‌ها و `fill()`؛
+  - `admin/catalogers/edit`: دو خانۀ فرم. «نام رسمی» اکنون تمام عرض است؛
+  - `EditMode::TARGETS['cataloger']`؛
+  - سطر `data-cataloger-titles` در `catalogers/show`؛
+  - جست‌وجوی `type=cataloger` در `SuggestionController::lookup`، که دیگر `orWhere('nickname', …)` ندارد.
+- **آزمون‌ها:** `AdminCatalogersTest` دیگر آن دو را نمی‌فرستد و نمی‌سنجد، و `EditModeTest` کلید ✎ آن‌ها را نمی‌جوید.
+- **مانده:** ستون‌ها در جدول `catalogers` و migration آغازینش مانده‌اند. پرونده‌های `database/data/catalogers_profiles_*.json` سابقه‌اند و کدی آن‌ها را نمی‌خواند. برداشتن ستون‌ها migration تازه با `dropColumn` می‌خواهد که داده را پاک می‌کند، پس پیش از آن تأیید کاربر و پشتیبان لازم است.
+
