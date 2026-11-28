@@ -72,6 +72,10 @@ class RecordRemover
             [$table, $key, $relatedKey] = self::RELATIONS[$record::class];
             $relations = ['table' => $table, 'rows' => DB::table($table)->where($key, $record->id)->orWhere($relatedKey, $record->id)->get()->map(fn ($r) => (array) $r)->all()];
         }
+        // a copy's relations with other works, and a work's with copies (step 14.460): deleted with it (cascade)
+        $cross = $record instanceof Manuscript || $record instanceof Work
+            ? DB::table('manuscript_work_relations')->where($record instanceof Manuscript ? 'manuscript_id' : 'work_id', $record->id)->get()->map(fn ($r) => (array) $r)->all()
+            : [];
         $referrals = $record instanceof Work ? DB::table('referrals')->where('target_work_id', $record->id)->pluck('id')->all() : [];
 
         // the copy's catalogue volume and cataloger are its citation entry's (step 14.402); read before it goes
@@ -83,7 +87,8 @@ class RecordRemover
             RecordRelations::partsChanged(array_values(array_diff(array_column($relations['rows'] ?? [], 'work_id'), [$record->id])));
         }
 
-        return ['snapshot' => ['attributes' => $record->getAttributes(), 'pivots' => $pivots], 'relations' => $relations, 'referral_ids' => $referrals];
+        return ['snapshot' => ['attributes' => $record->getAttributes(), 'pivots' => $pivots], 'relations' => $relations, 'referral_ids' => $referrals]
+            + ($cross ? ['cross_relations' => $cross] : []);
     }
 
     /** Restores what remove() deleted, from the values it returned. */
@@ -113,6 +118,12 @@ class RecordRemover
             DB::table($relations['table'])->insertOrIgnore($relations['rows']);
             if ($relations['table'] === 'work_relations') {
                 RecordRelations::partsChanged(array_column($relations['rows'], 'work_id'));
+            }
+        }
+        // the other end may be gone since: only the rows whose copy and work both stand come back
+        foreach ($old['cross_relations'] ?? [] as $row) {
+            if (DB::table('manuscripts')->where('id', $row['manuscript_id'])->exists() && DB::table('works')->where('id', $row['work_id'])->exists()) {
+                DB::table('manuscript_work_relations')->insertOrIgnore($row);
             }
         }
         DB::table('referrals')->whereIn('id', $old['referral_ids'] ?? [])->whereNull('target_work_id')->update(['target_work_id' => $attributes['id']]);

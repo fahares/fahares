@@ -28,7 +28,9 @@ final class EstimateText
         . ' AND year_to - year_from <= ' . self::MAX_SPAN . '))';
 
     /** Works that get no estimated date of composition. */
-    private const UNDATED_TITLES = ['القرآن الکریم', 'قرآن کریم'];
+    private const UNDATED_TITLES = ['القرآن الکریم', 'قرآن کریم',
+        // the copies of many translations whose translator is not known (step 14.461, backlog item 130)
+        \App\Console\Commands\SplitQuranTranslationsCommand::REMAINDER_TITLE];
 
     private const ROUTES = ['person' => 'people.show', 'work' => 'works.show', 'manuscript' => 'manuscripts.show'];
 

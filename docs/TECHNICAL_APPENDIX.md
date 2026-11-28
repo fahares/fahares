@@ -15024,6 +15024,25 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **Blade:** `@php(...)` یک‌خطی در `catalogers/show` درست ترجمه نشد (ParseError)؛ به‌جایش بلوک `@php … @endphp` آمد.
 - **آزمون:** `test_columns_outside_the_registry_are_edited_in_place_with_their_sections_permission` و `test_a_source_entrys_text_is_fixed_in_place_and_kept_from_automatic_readings`.
 
+### گام ۱۴.۴۶۰: `manuscript_work_relations`
+- **جدول:** `manuscript_id` و `work_id` (هر دو `cascadeOnDelete`)، `type`، `note` (۵۰۰)، `suggestion_id`؛ یکتا بر سه ستون نخست. گونه‌ها در `RecordRelations::CROSS_TYPES`، اکنون تنها `possibly_of`.
+- **کد:** `RecordRelations::addCross` (ردیف تکراری چیزی نمی‌افزاید؛ نسخه‌ای که خود ذیل همان اثر است رد می‌شود). `RecordRelations::for` این ردیف‌ها را برای هر دو سو می‌آورد و ردیفی را که نسخه‌اش اکنون ذیل همان اثر است نشان نمی‌دهد. عنوان بخش در صفحۀ نسخه، وقتی چنین ردیفی هست، «رابطه با نسخه‌ها و آثار دیگر» است.
+- **ادغام، حذف و بازگردانی:** `moveOnMerge` ردیف‌های رکورد حذف‌شونده را به رکورد ماندگار می‌برد (`cross_updated`). ردیفی که تکراری می‌شود یا نسخه‌اش ذیل همان اثر است پاک می‌شود (`cross_deleted`)، و `undoMove` هر دو را برمی‌گرداند. `RecordRemover::remove` ردیف‌ها را در `cross_relations` نگه می‌دارد، و `undo` آن‌هایی را که دو سویشان هنوز هست برمی‌گرداند.
+- **لاگ:** کنش `verify` با `added_record_relation` (`table` و `id`)، همان لاگ رابطۀ پیشنهادی، که بازگردانی‌اش ردیف را پاک می‌کند.
+
+### گام ۱۴.۴۶۱: `works:split-quran-translations`
+- **یافتن:** اثر مبدأ با عنوان («قرآن کریم (مترجم)» یا عنوان تازه‌اش)، بی پدیدآور و جای فنخای ج ۲۵ ص ۱۵ (`RecordEntries::fankhaOf`). اثر مقصد با عنوان و نام دقیق پدیدآور. نسخه با `library` و `shelfmark` ذیل اثر. هیچ شناسه‌ای در کد نیست.
+- **کنش‌ها و لاگ‌ها:**
+  - `SPLITS`: `splitWork` با `copy_subjects`؛ زبان‌های اثر اردو «عربی، اردو» است. لاگ `split` روی اثر مبدأ، با `split_group`، که اجرای دوباره اثر ساخته‌شده را از آن می‌یابد. شخص تازه با لاگ `create`.
+  - `MOVES`: `moveManuscript`، با لاگ `verify` روی نسخه.
+  - `MERGES`: `mergeWork` (با نشانی جایگزین)، با لاگ `merge` روی اثر ماندگار.
+  - `RELATIONS`: `addCross`.
+  - عنوان تازه با لاگ `update`: `primary_title`، `clean_title` و `alternative_titles`.
+  - همۀ لاگ‌ها `corpus_fix = split-quran-translations (step 14.461)` دارند.
+  - `EstimateText::UNDATED_TITLES` عنوان تازه را دارد.
+- **تمرین (`fahares_prod`):** migration گام ۱۴.۴۶۰، سپس اجرای آزمایشی «split 5, merge 1, move 5, relation 1, retitle 1» و `--apply` به همان شمار. #۵۰۹۳۵ با ۴۱۵ نسخه ماند. اثرهای تازه #۷۲۶۲۲ تا #۷۲۶۲۶ شدند، و #۵۰۹۳۷ با ۳۰۱ به #۱۶۳۵۱ می‌رود. اجرای دوم: «already 16». صفحه‌های طبسی ۴۴، #۷۲۶۲۲ و #۵۰۹۳۵ روی همین رونوشت دیده شدند.
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان ردیف‌های اثرهای #۵۰۹۳۵، #۵۰۹۳۷، #۱۶۳۵۱، #۴۸۰۱۳، #۵۰۹۳۳ و نسخه‌های #۵۰۹۳۵ و #۵۰۹۳۷، سپس `prod-run … php artisan works:split-quran-translations` و همان با `--apply`.
+
 ### گام ۱۴.۴۶۲: مشخصات فهرست‌نگار و توضیح موضوع در حالت ویرایش
 - **`EditMode::TARGETS`:**
   - `cataloger`: افزون بر نام و زندگی‌نامه، `title_prefix`، `nickname`، چهار ستون سال (ورودی `year`) و `meta__specialty`، `meta__birth_place`، `meta__death_place`، `meta__resting_place`.
