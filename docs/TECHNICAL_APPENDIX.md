@@ -14957,11 +14957,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **صفحۀ اثر:** ستون سده به `works.show?century=N#manuscripts` و «خط مؤلف» به `?autograph=1` می‌رود (`WorkCopyFilters`).
 - **آزمون:** `tests/Feature/ListStatsTest.php`.
 
-### گام ۱۴.۴۶۴: `ListStats::scribed()`
-- **سدۀ تألیف:** نسخه‌های دامنه با `works` (`cw`) و زیرپرسش `EstimateText::placedCompositions` (`ce`، بازه‌ای تا `MAX_SPAN` = ۱۵۰ سال) پیوند می‌خورند. `known` سدۀ `composition_date_from` است وقتی `composition_date_from` و `composition_date_to` در یک سده‌اند. وگرنه `estimated` سدۀ `FLOOR((year_from + year_to) / 2)` است. سده‌ها در بازۀ `insights.author_centuries` شمرده می‌شوند.
-- **سال‌های کتابت:** کمینه و بیشینۀ میانۀ نسخه‌هایی که `copy_date_to - copy_date_from <= insights.exact_span` (۱۰).
-- **خروجی افزوده تنها برای `scribe`:** `works` (`known`، `estimated`)، `works_dated` و `years` (`from`، `to`، `count`) یا null. کلید cache: `list-stats:v2:…`.
-- **نما:** `list-stats/panel` برای کاتب ستون‌هایی دولایه می‌کشد (`bg-cinnabar/70` و `bg-cinnabar/35`، با `data-estimated`) و سطر «سال کتابت» را در «ویژگی نسخه‌ها» می‌آورد. ستون‌ها پیوند ندارند، چون صفحۀ آمار فیلتر سدۀ تألیف ندارد.
 ### گام ۱۴.۴۵۴: حالت ویرایش درجا (مورد ۶۷، فاز ۱)
 - **سرور:** `SuggestionController::directEdit` اکنون `log_id` (اگر چیزی تغییر نکرده باشد، تهی) و `field` (`current`، `prefill` و `pair` پس از ذخیره، از `editState`) را برمی‌گرداند. مسیر تازۀ `admin.suggestions.direct-edit.undo` (`POST /admin/suggestions/direct-edit/{log}/undo`، با مجوز `suggestions.direct_edit`) برای `undoDirectEdit` است. این متد فقط لاگ `verify` با `direct_edit` را برمی‌گرداند که از خود کاربر باشد، و حداکثر `UNDO_MINUTES = 15` دقیقه از آن گذشته باشد. بازگرداندن از همان `AuditLogController::undo` می‌گذرد، که لاگ بازگردانده‌شده و تغییر بعدی همان ستون‌ها را رد می‌کند (۴۲۲).
 - **مرورگر:** store تازۀ `edit` در `app.js`. این store فقط وقتی روشن می‌شود که صفحه `<meta name="edit-mode">` داشته باشد؛ آن تگ با `@can('suggestions.direct_edit')` در `layouts/app` آمده است. وضعیت در `localStorage['edit-mode']` می‌ماند. store همراه خودش `suggest.on` و `html[data-edit-mode]` را هم روشن می‌کند (✎ سبز در `app.css`).
@@ -15059,3 +15054,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - بلوک جاها `data-edit-block` گرفت. ردیف‌هایش `x-ui.meta` با `:empty` است، که خالی‌اش با `$store.suggest.on` دیده می‌شود و حالت ویرایش آن را روشن می‌کند.
   - `subjects/show`: `data-subject-description`.
 - **آزمون:** `test_a_catalogers_years_and_places_and_a_subjects_description_are_edited_in_place`.
+
+### گام ۱۴.۴۶۴: `ListStats::scribed()`
+- **سدۀ تألیف:** نسخه‌های دامنه با `works` (`cw`) و زیرپرسش `EstimateText::placedCompositions` (`ce`، بازه‌ای تا `MAX_SPAN` = ۱۵۰ سال) پیوند می‌خورند. `known` سدۀ `composition_date_from` است وقتی `composition_date_from` و `composition_date_to` در یک سده‌اند. وگرنه `estimated` سدۀ `FLOOR((year_from + year_to) / 2)` است. سده‌ها در بازۀ `insights.author_centuries` شمرده می‌شوند.
+- **سال‌های کتابت:** کمینه و بیشینۀ میانۀ نسخه‌هایی که `copy_date_to - copy_date_from <= insights.exact_span` (۱۰).
+- **خروجی افزوده تنها برای `scribe`:** `works` (`known`، `estimated`)، `works_dated` و `years` (`from`، `to`، `count`) یا null. کلید cache: `list-stats:v2:…`.
+- **نما:** `list-stats/panel` برای کاتب ستون‌هایی دولایه می‌کشد (`bg-cinnabar/70` و `bg-cinnabar/35`، با `data-estimated`) و سطر «سال کتابت» را در «ویژگی نسخه‌ها» می‌آورد. ستون‌ها پیوند ندارند، چون صفحۀ آمار فیلتر سدۀ تألیف ندارد.
