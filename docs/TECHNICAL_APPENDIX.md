@@ -15153,7 +15153,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** `../fahares-sources/backups/step13/step14_470_before.json.gz` (md5 `25399bc7…`، برابر در دو سو). محتوا: `author_id` و `author_name` ۲۶٬۹۹۹ اثر بی پدیدآور، ۹۲۴ ردیف `work_people` آن‌ها، شخص #۱۲۹۵۳، و بیشترین شناسۀ شخص پیش از اجرا (۷۵۲۵۱).
   - **اجرا:** اجرای آزمایشی برابر تمرین بود. `prod-run --wait quran-130 … --apply --review=/tmp/item179_review.tsv` نتیجۀ «link 30, person made 75, link to a new person 131, file: author 6, translator 4, doubtful_authors 4, already 38» داد. اجرای دوم: «name only 2650, file: already 52».
   - **وارسی:** «ازهری، خالد بن عبدالله» شخص #۷۵۲۷۰ شد، با آوانگاری، با «838 - 905 قمری» و با ۱۰ اثر. #۷۰۸۳۴ چهار «یکی از چند انتساب» دارد، و #۲۷۳۷۱ به استرآبادی پیوند خورده است. `/tmp` کانتینر پاک است.
-  - **بخش ۳ (تصمیم‌های داوری)** در انتشار بعد می‌آید و همان دستور دوباره اجرا می‌شود.
+- **اجرای تولید، بخش ۳ (۸ آذر ۱۴۰۵، پس از انتشار، به تأیید کاربر «Yes, after the release»):**
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_470b_before.json.gz` (md5 `745f0563…`، برابر در دو سو). محتوا: ۳۰ اثر پرونده با ردیف‌های `work_people` آن‌ها، و شخص #۱۲۹۵۳.
+  - **اجرا:** اجرای آزمایشی برابر تمرین بود. `--apply` نتیجۀ «person fixed 1, link 24, person made 5, link to a new person 6» داد. اجرای دوم: «reviewed: already».
+  - **فهرست داوری نهایی** (۲۸۱ اثر زیر ۱۷۳ نام): `reconciliations/fankha_named_authors_review_step14_470.tsv` پیکره (`f5147c0`).
+  - **وارسی در سایت:** #۴۵۰۳۰ («ظفرنامه») به «بزرگمهر»، #۲۰۲۲۴ به «رازی، محمد بن علی»، و #۳۷۰۷۴ به «ورن، ژول». `/tmp` کانتینر پاک است.
 
 ### گام ۱۴.۴۷۱: `App\Support\Referrers`
 - `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
