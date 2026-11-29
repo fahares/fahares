@@ -61,6 +61,9 @@ final class PageViews
      */
     public const SITE = '_site';
 
+    /** Seconds a page's tag may be sent back after the page was made (step 14.474) */
+    public const TAG_LIFETIME = 1800;
+
     /** The pages reached from outside the site, keyed «group|type|ref» (step 14.473) */
     public const LANDING = '_landing';
 
@@ -88,7 +91,10 @@ final class PageViews
         if (! self::shouldRecord($request, $response) || ! ($subject = self::subject($request))) {
             return null;
         }
-        $payload = rtrim(strtr(base64_encode(json_encode([$subject[0], $subject[1], auth()->check()], JSON_UNESCAPED_UNICODE)), '+/', '-_'), '=');
+        // The time it was given and a nonce of its own (step 14.474): a tag kept and sent again is counted once
+        $payload = rtrim(strtr(base64_encode(json_encode(
+            [$subject[0], $subject[1], auth()->check(), now()->getTimestamp(), bin2hex(random_bytes(6))], JSON_UNESCAPED_UNICODE
+        )), '+/', '-_'), '=');
 
         return $payload . '.' . self::signature($payload);
     }
@@ -103,7 +109,12 @@ final class PageViews
                 return;
             }
             $subject = json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true);
-            if (! is_array($subject) || count($subject) !== 3) {
+            if (! is_array($subject) || count($subject) !== 5) {
+                return;
+            }
+            // A tag older than TAG_LIFETIME is not counted: a browser sends it the moment the page has run
+            $age = now()->getTimestamp() - (int) $subject[3];
+            if ($age > self::TAG_LIFETIME || $age < -60) {
                 return;
             }
             $day = self::today();
@@ -116,6 +127,7 @@ final class PageViews
                 self::referrerOf(mb_substr((string) $request->input('r'), 0, 2000), $request->getHost()),
                 (bool) preg_match(self::MOBILE_AGENTS, (string) $request->userAgent()),
                 (bool) $subject[2],
+                (string) $subject[4],
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
             $dir = self::directory();
@@ -245,28 +257,75 @@ final class PageViews
                 @unlink($file);
             }
         }
+        // The loaded nonces are kept for today and yesterday only
+        $yesterday = now(self::TIMEZONE)->subDay()->toDateString();
+        foreach (glob("$dir/seen-*") ?: [] as $file) {
+            if (substr(basename($file), 5) < $yesterday) {
+                @unlink($file);
+            }
+        }
 
         return $loaded;
     }
 
+    /**
+     * Loads one closed file into page_views. A view whose tag nonce was loaded before (today or yesterday, which a
+     * tag cannot outlive) is a tag sent again and is left out (step 14.474). Under a lock, since the nightly
+     * aggregate flushes too and two runs must not both let the same nonce through.
+     */
     private static function load(string $file): int
     {
-        $rows = [];
-        foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
-            $view = json_decode($line, true);
-            if (! is_array($view) || count($view) !== 7) {
-                continue;
+        $dir = self::directory();
+        $lock = fopen("$dir/seen.lock", 'c');
+        flock($lock, LOCK_EX);
+        try {
+            $seen = self::seenNonces();
+            $rows = $nonces = [];
+            foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+                $view = json_decode($line, true);
+                // 7 fields: a view noted before step 14.474, with no nonce
+                if (! is_array($view) || (count($view) !== 7 && count($view) !== 8)) {
+                    continue;
+                }
+                [$day, $type, $key, $visitor, $referrer, $mobile, $member] = $view;
+                if (isset($view[7])) {
+                    $nonce = (string) $view[7];
+                    if (isset($seen[$nonce])) {
+                        continue;
+                    }
+                    $seen[$nonce] = true;
+                    $nonces[] = $nonce;
+                }
+                $rows[] = ['day' => $day, 'type' => $type, 'ref' => $key, 'visitor' => $visitor, 'referrer' => $referrer,
+                    'is_mobile' => (bool) $mobile, 'is_member' => (bool) $member];
             }
-            [$day, $type, $key, $visitor, $referrer, $mobile, $member] = $view;
-            $rows[] = ['day' => $day, 'type' => $type, 'ref' => $key, 'visitor' => $visitor, 'referrer' => $referrer,
-                'is_mobile' => (bool) $mobile, 'is_member' => (bool) $member];
+            foreach (array_chunk($rows, 1000) as $chunk) {
+                DB::table('page_views')->insert($chunk);
+            }
+            if ($nonces) {
+                file_put_contents("$dir/seen-" . self::today(), implode("\n", $nonces) . "\n", FILE_APPEND);
+            }
+            @unlink($file);
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
         }
-        foreach (array_chunk($rows, 1000) as $chunk) {
-            DB::table('page_views')->insert($chunk);
-        }
-        @unlink($file);
 
         return count($rows);
+    }
+
+    /** The nonces loaded today and yesterday, as nonce => true */
+    private static function seenNonces(): array
+    {
+        $dir = self::directory();
+        $seen = [];
+        foreach ([self::today(), now(self::TIMEZONE)->subDay()->toDateString()] as $day) {
+            foreach (@file("$dir/seen-$day", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $nonce) {
+                $seen[$nonce] = true;
+            }
+        }
+
+        return $seen;
     }
 
     /** The day's counts from the single views: one row per record or page, and the site's breakdowns */
