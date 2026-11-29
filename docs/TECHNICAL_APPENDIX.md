@@ -15158,6 +15158,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا:** اجرای آزمایشی برابر تمرین بود. `--apply` نتیجۀ «person fixed 1, link 24, person made 5, link to a new person 6» داد. اجرای دوم: «reviewed: already».
   - **فهرست داوری نهایی** (۲۸۱ اثر زیر ۱۷۳ نام): `reconciliations/fankha_named_authors_review_step14_470.tsv` پیکره (`f5147c0`).
   - **وارسی در سایت:** #۴۵۰۳۰ («ظفرنامه») به «بزرگمهر»، #۲۰۲۲۴ به «رازی، محمد بن علی»، و #۳۷۰۷۴ به «ورن، ژول». `/tmp` کانتینر پاک است.
+- **ادغام اثر تکراری (۸ آذر ۱۴۰۵، به تأیید کاربر «بله، در پروداکشن ادغام شود»):** #۱۰۶۸۷ «بیان بشارات کتب سابقه بر پیامبر اسلام (ص)» (ج ۶ ص ۲۷۴) همان #۱۰۱۸۴ «بشارات کتب سابقه…» (ج ۶ ص ۲۰) است. پدیدآور (ابوالحسن بن مهدی)، تاریخ (۱۳۰۱) و نسخه یکی است: رضوی 20792، با همان آغاز و انجام. فنخا آن نسخه را یک بار از «فهرست اهدایی» و یک بار از «رایانه» آورده است.
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_470_merge10687_before.json` (md5 `7fa004e2…`، برابر در دو سو). محتوا: دو اثر، دو نسخه و ۶ مدخل.
+  - **ادغام:** `RecordMerger::mergeWork` از راه `prod-run`، با لاگ `merge`. عنوان «بیان بشارات…» عنوان دیگر اثر ماندگار شد. نسخۀ #۵۸۴۹۳ در #۵۵۹۷۹ ادغام شد و هر دو استناد روی آن ماند.
+  - **وارسی:** در سایت، `/works/10687` به #۱۰۱۸۴ و `/manuscripts/58493` به #۵۵۹۷۹ می‌روند.
 
 ### گام ۱۴.۴۷۱: `App\Support\Referrers`
 - `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
