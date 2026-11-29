@@ -11,9 +11,12 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Visit stats (backlog item 103): the site's own count of the pages people open, tied to the record each one shows.
  *
- * A view is noted after the response is sent (RecordPageView) as one line appended to a file of the current
- * minute; `fahares:flush-page-views` loads the closed minutes into page_views every minute, so no page waits on
- * an INSERT. Nothing identifies the reader: no IP, no account, no cookie. Unique visitors are told apart by a
+ * A page that may be counted carries a signed tag (RecordPageView adds it); the browser sends it back once the
+ * page has run (app.js, step 14.473), so crawlers that read pages without running them are not counted. The view
+ * is then noted as one line appended to a file of the current minute; `fahares:flush-page-views` loads the closed
+ * minutes into page_views every minute, so no request waits on an INSERT. Until step 14.473 a view was noted when
+ * the page was sent, crawlers included (SiteSetting «visits.beacon_since»).
+ * Nothing identifies the reader: no IP, no account, no cookie. Unique visitors are told apart by a
  * hash of IP and user agent with a salt that is drawn each day and deleted the next, so a hash cannot be traced
  * back nor matched across days. page_views keeps 30 days; `fahares:aggregate-page-views` folds each day into
  * page_view_daily first, which keeps the counts for good.
@@ -58,6 +61,9 @@ final class PageViews
      */
     public const SITE = '_site';
 
+    /** The pages reached from outside the site, keyed «group|type|ref» (step 14.473) */
+    public const LANDING = '_landing';
+
     /** The referrer of a click inside the site */
     public const SELF = 'self';
 
@@ -73,22 +79,43 @@ final class PageViews
         return config('visits.buffer');
     }
 
-    /** Notes a view of the page, if it is a page a person opened; never fails the request */
-    public static function record(Request $request, Response $response): void
+    /**
+     * The tag a page that may be counted carries: its record or page and whether the reader is signed in, signed so
+     * a script cannot count views of pages it never opened. Null for a page that is not counted.
+     */
+    public static function tag(Request $request, Response $response): ?string
+    {
+        if (! self::shouldRecord($request, $response) || ! ($subject = self::subject($request))) {
+            return null;
+        }
+        $payload = rtrim(strtr(base64_encode(json_encode([$subject[0], $subject[1], auth()->check()], JSON_UNESCAPED_UNICODE)), '+/', '-_'), '=');
+
+        return $payload . '.' . self::signature($payload);
+    }
+
+    /** Notes the view a page's tag stands for, sent back by the browser that ran the page; never fails the request */
+    public static function recordBeacon(Request $request): void
     {
         try {
-            if (! self::shouldRecord($request, $response) || ! ($subject = self::subject($request))) {
+            $tag = (string) $request->input('v');
+            [$payload, $signature] = array_pad(explode('.', $tag, 2), 2, '');
+            if ($payload === '' || ! hash_equals(self::signature($payload), $signature) || ! self::fromPerson($request)) {
+                return;
+            }
+            $subject = json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true);
+            if (! is_array($subject) || count($subject) !== 3) {
                 return;
             }
             $day = self::today();
             $line = json_encode([
                 $day,
-                $subject[0],
-                $subject[1],
+                (string) $subject[0],
+                (string) $subject[1],
                 self::visitor($request, $day),
-                self::referrer($request),
+                // The page's own referrer, which the browser read; the beacon's is the page itself
+                self::referrerOf(mb_substr((string) $request->input('r'), 0, 2000), $request->getHost()),
                 (bool) preg_match(self::MOBILE_AGENTS, (string) $request->userAgent()),
-                auth()->check(),
+                (bool) $subject[2],
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
             $dir = self::directory();
@@ -99,6 +126,12 @@ final class PageViews
         }
     }
 
+    private static function signature(string $payload): string
+    {
+        return substr(hash_hmac('sha256', 'page-view|' . $payload, (string) config('app.key')), 0, 20);
+    }
+
+    /** A page that may be counted: a page a person opened, not an error, a fetch, the panel or a prefetch */
     public static function shouldRecord(Request $request, Response $response): bool
     {
         return $request->isMethod('GET')
@@ -106,7 +139,12 @@ final class PageViews
             && str_starts_with((string) $response->headers->get('Content-Type'), 'text/html')
             && ! $request->ajax() && ! $request->expectsJson() && ! $request->hasHeader('X-Livewire')
             && ! $request->is('admin', 'admin/*', 'up')
-            && ! in_array($request->ip(), ['127.0.0.1', '::1'], true)
+            && self::fromPerson($request);
+    }
+
+    private static function fromPerson(Request $request): bool
+    {
+        return ! in_array($request->ip(), ['127.0.0.1', '::1'], true)
             // A browser always names its languages; scripts and many crawlers that pass as browsers do not
             && trim((string) $request->headers->get('Accept-Language')) !== ''
             && Visitors::isPerson($request);
@@ -137,15 +175,15 @@ final class PageViews
     }
 
     /** The referring site's domain only, «self» for a click inside the site, null when there is none */
-    public static function referrer(Request $request): ?string
+    public static function referrerOf(string $url, string $ownHost): ?string
     {
-        $host = parse_url((string) $request->headers->get('referer'), PHP_URL_HOST);
+        $host = parse_url($url, PHP_URL_HOST);
         if (! is_string($host) || $host === '') {
             return null;
         }
         $host = preg_replace('~^www\.~', '', strtolower($host));
         // www.fahares.net and fahares.net are one site
-        if ($host === preg_replace('~^www\.~', '', strtolower($request->getHost()))) {
+        if ($host === preg_replace('~^www\.~', '', strtolower($ownHost))) {
             return self::SELF;
         }
 
@@ -258,8 +296,59 @@ final class PageViews
         foreach ($views()->selectRaw("COALESCE(referrer, '') AS host")->selectRaw($count)->groupBy('host')->get() as $row) {
             $add('_referrer', $row->host, $row);
         }
+        foreach (self::landingRows($day) as $key => $row) {
+            $add(self::LANDING, $key, $row);
+        }
 
         return $rows;
+    }
+
+    /**
+     * The pages reached from outside the site on a day (step 14.473), as «group|type|ref» => (object) [views,
+     * visitors], the group being that of the referrer (Referrers::group). Visitors are summed over the referrers.
+     */
+    public static function landingRows(string $day): array
+    {
+        $landing = [];
+        $rows = DB::table('page_views')->where('day', $day)->whereNotNull('referrer')->where('referrer', '<>', self::SELF)
+            ->select('type', 'ref', 'referrer')->selectRaw('COUNT(*) AS views, COUNT(DISTINCT visitor) AS visitors')
+            ->groupBy('type', 'ref', 'referrer')->get();
+        foreach ($rows as $row) {
+            $group = Referrers::group((string) $row->referrer);
+            if ($group === 'direct' || ! isset(Referrers::GROUPS[$group])) {
+                continue;
+            }
+            // page_view_daily.ref holds 120 characters
+            $key = mb_substr("$group|{$row->type}|{$row->ref}", 0, 120);
+            $landing[$key] ??= (object) ['views' => 0, 'visitors' => 0];
+            $landing[$key]->views += (int) $row->views;
+            $landing[$key]->visitors += (int) $row->visitors;
+        }
+
+        return $landing;
+    }
+
+    /** Adds the landing pages to the folded days whose single views are still kept; returns the days */
+    public static function foldLanding(): array
+    {
+        $last = self::lastAggregated();
+        if (! $last) {
+            return [];
+        }
+        $days = DB::table('page_views')->where('day', '<=', $last)->distinct()->orderBy('day')->pluck('day')
+            ->map(fn ($day) => Carbon::parse($day)->toDateString());
+        foreach ($days as $day) {
+            $rows = [];
+            foreach (self::landingRows($day) as $key => $row) {
+                $rows[] = ['day' => $day, 'type' => self::LANDING, 'ref' => $key, 'views' => $row->views, 'visitors' => $row->visitors];
+            }
+            DB::transaction(function () use ($day, $rows) {
+                DB::table('page_view_daily')->where('day', $day)->where('type', self::LANDING)->delete();
+                DB::table('page_view_daily')->insert($rows);
+            });
+        }
+
+        return $days->all();
     }
 
     /** The last day folded into page_view_daily; the views of later days are counted from page_views */

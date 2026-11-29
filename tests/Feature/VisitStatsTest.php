@@ -33,10 +33,81 @@ class VisitStatsTest extends TestCase
         parent::tearDown();
     }
 
+    /** Opens a page as a browser does: it loads the page, runs it and sends its tag back (step 14.473) */
     private function visit(string $url, array $headers = [], string $ip = self::IP): \Illuminate\Testing\TestResponse
     {
         // The test client keeps the headers of earlier requests
-        return $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => $ip])->withHeaders($headers + self::BROWSER)->get($url);
+        $response = $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => $ip])->withHeaders($headers + self::BROWSER)->get($url);
+        if ($tag = $this->tag($response)) {
+            // The beacon's own referrer is the page; the page's referrer goes in its body
+            $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => $ip])->withHeaders(['Referer' => $url] + $headers + self::BROWSER)
+                ->post($tag['url'], ['v' => $tag['v'], 'r' => $headers['Referer'] ?? ''])->assertNoContent();
+        }
+
+        return $response;
+    }
+
+    /** The counted page's tag and the beacon's address, or null */
+    private function tag(\Illuminate\Testing\TestResponse $response): ?array
+    {
+        if (! preg_match('~<meta name="fahares-view" content="([^"]+)" data-url="([^"]+)">~', (string) $response->getContent(), $m)) {
+            return null;
+        }
+
+        return ['v' => html_entity_decode($m[1]), 'url' => html_entity_decode($m[2])];
+    }
+
+    public function test_a_page_counts_only_when_the_browser_sends_its_tag_back(): void
+    {
+        $library = $this->library();
+        $page = route('libraries.show', $library);
+        $response = $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders(self::BROWSER)->get($page)->assertOk();
+        $tag = $this->tag($response);
+        $this->assertNotNull($tag, 'a counted page carries its tag');
+        $this->assertSame('', $this->noted(), 'a page read and not run is not counted');
+
+        $beacon = fn (string $v, array $headers = []) => $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])
+            ->withHeaders($headers + self::BROWSER)->post($tag['url'], ['v' => $v, 'r' => 'https://t.me/'])->assertNoContent();
+        // A tag changed to another record, a bad signature, or a crawler's beacon
+        [$payload, $signature] = explode('.', $tag['v']);
+        $forged = rtrim(strtr(base64_encode(json_encode(['library', (string) ($library->id + 1), false])), '+/', '-_'), '=');
+        $beacon($forged . '.' . $signature);
+        $beacon($payload . '.0000');
+        $beacon($tag['v'], ['User-Agent' => 'Mozilla/5.0 (compatible; bingbot/2.0)']);
+        $this->assertSame('', $this->noted());
+
+        $beacon($tag['v']);
+        PageViews::flush(true);
+        $view = DB::table('page_views')->sole();
+        $this->assertSame(['library', (string) $library->id, 't.me'], [$view->type, $view->ref, $view->referrer]);
+
+        // The beacon sets no cookie and opens no session
+        $this->flushHeaders()->withHeaders(self::BROWSER)->post($tag['url'], ['v' => $tag['v']])->assertNoContent()->assertCookieMissing(config('session.cookie'));
+    }
+
+    public function test_landing_pages_are_folded_by_the_group_of_their_referrer(): void
+    {
+        $work = Work::create(['primary_title' => 'اثر فرود آزمون', 'clean_title' => 'اثر فرود آزمون', 'slug' => 'landing-work-' . uniqid(), 'volume_number' => 1, 'page_start' => 10]);
+        $day = now(PageViews::TIMEZONE)->subDays(2)->toDateString();
+        $view = fn (string $visitor, ?string $referrer, string $type = 'work', ?string $ref = null) => ['day' => $day, 'type' => $type, 'ref' => $ref ?? (string) $work->id,
+            'visitor' => $visitor, 'referrer' => $referrer, 'is_mobile' => false, 'is_member' => false];
+        DB::table('page_views')->insert([
+            $view('a', 'google.com'), $view('b', 'google.com'), $view('c', 'com.google.android.gm'),
+            $view('d', null), $view('e', PageViews::SELF), $view('f', 'accounts.google.com', 'page', 'home'),
+        ]);
+
+        $this->artisan('fahares:aggregate-page-views')->assertSuccessful();
+        $landing = DB::table('page_view_daily')->where('type', PageViews::LANDING)->orderBy('ref')->pluck('views', 'ref')->all();
+        $this->assertSame(["google|work|{$work->id}" => 2, "messaging|work|{$work->id}" => 1], array_map('intval', $landing));
+
+        // Days folded before the landing pages get them from the views still kept
+        DB::table('page_view_daily')->where('type', PageViews::LANDING)->delete();
+        $this->artisan('fahares:aggregate-page-views', ['--landing' => true])->assertSuccessful();
+        $this->assertSame(2, DB::table('page_view_daily')->where('type', PageViews::LANDING)->count());
+
+        $admin = User::create(['name' => 'مدیر فرود', 'email' => 'landing-admin@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
+            ->assertSeeInOrder(['صفحه‌های فرود', 'اثر فرود آزمون', '۳', 'جست‌وجوی Google ۲، ایمیل و پیام‌رسان ۱']);
     }
 
     private function noted(): string

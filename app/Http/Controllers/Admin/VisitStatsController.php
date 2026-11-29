@@ -8,6 +8,7 @@ use App\Models\Library;
 use App\Models\Manuscript;
 use App\Models\Person;
 use App\Models\Post;
+use App\Models\SiteSetting;
 use App\Models\Source;
 use App\Models\Subject;
 use App\Models\Work;
@@ -53,7 +54,7 @@ class VisitStatsController extends Controller
         }
         $today = now(PageViews::TIMEZONE)->startOfDay();
         $since = $today->copy()->subDays($days - 1);
-        $rows = PageViews::rows($since->toDateString(), [PageViews::SITE, '_device', '_member', '_referrer']);
+        $rows = PageViews::rows($since->toDateString(), [PageViews::SITE, '_device', '_member', '_referrer', PageViews::LANDING]);
 
         $site = $rows->where('type', PageViews::SITE)->keyBy('day');
         // Every day of the period, so a quiet day shows as a gap rather than disappearing
@@ -85,6 +86,24 @@ class VisitStatsController extends Controller
         }
         arsort($sites);
 
+        // Landing pages (step 14.473): the pages reached from outside, with the ways in to each
+        $landing = [];
+        foreach ($rows->where('type', PageViews::LANDING) as $row) {
+            [$group, $type, $ref] = array_pad(explode('|', $row->ref, 3), 3, '');
+            $entry = $landing["$type|$ref"] ??= (object) ['type' => $type, 'ref' => $ref, 'views' => 0, 'groups' => []];
+            $entry->views += (int) $row->views;
+            $entry->groups[$group] = ($entry->groups[$group] ?? 0) + (int) $row->views;
+        }
+        $landing = collect($landing)->sortByDesc('views')->take(20);
+        foreach ($landing->groupBy('type') as $type => $entries) {
+            $labels = $this->labels($type, $entries->pluck('ref'));
+            foreach ($entries as $entry) {
+                $entry->label = $labels[$entry->ref]['label'] ?? $entry->ref;
+                $entry->url = $labels[$entry->ref]['url'] ?? null;
+                arsort($entry->groups);
+            }
+        }
+
         $top = [];
         foreach (array_keys(PageViews::TYPE_LABELS) as $type) {
             $items = PageViews::top($type, $since->toDateString(), $type === 'source_page' ? 20 : 10);
@@ -107,6 +126,8 @@ class VisitStatsController extends Controller
             ],
             'sources' => $sources,
             'sites' => array_slice($sites, 0, 15, true),
+            'landing' => $landing->values(),
+            'beaconSince' => SiteSetting::get('visits.beacon_since'),
             'top' => $top,
             'lastAggregated' => PageViews::lastAggregated(),
         ]);

@@ -14,6 +14,7 @@ import sendOnce from './send-once';
 import insightsCombo from './insights-filter';
 import announcement from './announcement';
 import chartTip from './chart-tip';
+import pageView from './page-view';
 import insightsMap from './insights-map';
 import insightsDynasties from './insights-dynasties';
 
@@ -101,4 +102,5 @@ Alpine.data('announcement', announcement);
 
 sendOnce();
 chartTip();
+pageView();
 Alpine.start();
