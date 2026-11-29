@@ -15156,6 +15156,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `PageViews::referrer()`: `www.` را پیش از سنجش با میزبان درخواست از هر دو سو برمی‌دارد.
 - آزمون‌ها: `tests/Unit/ReferrersTest.php`، و `VisitStatsTest::test_the_stats_page_shows_trend_referrers_and_top_records_to_those_allowed` با ردیف‌های Gmail و `accounts.google.com`.
 
+### گام ۱۴.۴۷۲: `SearchController::phraseQuotes` و سطر راهنما
+- `str_replace` گیومه‌های دوتایی («» “” „ ‟ ″ ＂ 〝〞〟) به `"`. سپس `preg_replace` برای جفت‌های تکی: `'…'`، `‘…’` و `‚…‘` (هر ترکیبی از `'‘’‚‛`) تنها وقتی پیش از گیومۀ آغاز و پس از گیومۀ پایان حرفی (`\pL`) نباشد و درون جفت `"` یا گیومۀ تکی نباشد؛ و `‹…›` و `「…」`/`『…』`.
+- `search.blade.php`: `div.relative` زیر کادر با متن راهنما و `<x-search-help class="inline-block" />`. در `search-help` جعبۀ popover از `end-0` به `start-0` رفت و `relative` از `details` برداشته شد، تا جای جعبه را سطر راهنما تعیین کند. صفحۀ خانه (`:popover="false"`) دست نخورد.
+- آزمون: `SearchSortTest::test_persian_quotes_are_an_exact_phrase`.
+
 ### گام ۱۴.۴۷۳: beacon بازدید و `_landing`
 - `RecordPageView::handle` (دیگر `terminate` نیست): اگر `PageViews::tag()` برچسبی بدهد، پیش از `</head>` می‌نشیند: `<meta name="fahares-view" content="{payload}.{sig}" data-url="/visits/beacon">`. `payload` همان JSON `[type, ref, member]` به base64url است و `sig` بیست نویسۀ نخست `hash_hmac('sha256', 'page-view|' . payload, app.key)`. شرط‌های `shouldRecord` همان پیشین است. IP محلی، `Accept-Language` تهی و `Visitors::isPerson` به `fromPerson()` رفتند تا beacon هم آن‌ها را بسنجد.
 - `resources/js/page-view.js` (در `app.js`): `sendBeacon` با `URLSearchParams({v, r: document.referrer})`. با `document.prerendering` منتظر `prerenderingchange` می‌ماند.
@@ -15169,7 +15174,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `PageViews::tag()`: payload `[type, ref, member, now()->getTimestamp(), bin2hex(random_bytes(6))]`. `recordBeacon()` تنها پنج‌جزئی را می‌پذیرد، با سن میان −۶۰ و `TAG_LIFETIME` (۱۸۰۰ ثانیه)، و nonce را جزء هشتم سطر بافر می‌نویسد.
 - `PageViews::load()`: زیر `flock` روی `seen.lock` در `visits.buffer`، nonceهای `seen-{امروز}` و `seen-{دیروز}` را می‌خواند (`seenNonces()`)، سطر با nonce دیده‌شده را کنار می‌گذارد و nonceهای تازه را به `seen-{امروز}` می‌افزاید. سطر هفت‌جزئی (پیش از این گام) بی سنجش بار می‌شود. `flush()` پرونده‌های `seen-*` پیش از دیروز را پاک می‌کند.
 - آزمون: `VisitStatsTest::test_a_tag_sent_again_counts_once_and_an_old_tag_not_at_all`، شامل تکرار در یک پرونده و میان دو بار کردن، باز کردن دوم صفحه، `travel(TAG_LIFETIME + 60)`، سطر هفت‌جزئی و پاک شدن `seen-` کهنه.
-### گام ۱۴.۴۷۲: `SearchController::phraseQuotes` و سطر راهنما
-- `str_replace` گیومه‌های دوتایی («» “” „ ‟ ″ ＂ 〝〞〟) به `"`. سپس `preg_replace` برای جفت‌های تکی: `'…'`، `‘…’` و `‚…‘` (هر ترکیبی از `'‘’‚‛`) تنها وقتی پیش از گیومۀ آغاز و پس از گیومۀ پایان حرفی (`\pL`) نباشد و درون جفت `"` یا گیومۀ تکی نباشد؛ و `‹…›` و `「…」`/`『…』`.
-- `search.blade.php`: `div.relative` زیر کادر با متن راهنما و `<x-search-help class="inline-block" />`. در `search-help` جعبۀ popover از `end-0` به `start-0` رفت و `relative` از `details` برداشته شد، تا جای جعبه را سطر راهنما تعیین کند. صفحۀ خانه (`:popover="false"`) دست نخورد.
-- آزمون: `SearchSortTest::test_persian_quotes_are_an_exact_phrase`.
