@@ -15143,7 +15143,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (`fahares_prod`):** ۴۲ ثانیه. «link 30, person made 75, link to a new person 131, file: author 6, translator 4, doubtful_authors 4, already 38». داوری ۳۱۱ اثر زیر ۱۸۹ نام. اجرای دوم «name only 2650, file: already 52».
   - در این تمرین آوانگاری شخص‌های تازه خالی ماند، چون سطرِ پس از تاریخ خوانده نمی‌شد. پیش از اجرای تولید درست شد.
   - صفحۀ #۷۵۲۶۹ («ازهری») ۱۰ اثر دارد، و #۷۰۸۳۴ چهار انتساب.
-- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
+- **بخش ۳، تصمیم‌های داوری:** بخش‌های `person_fixes`، `links` و `new` در همان پرونده، که پیش از قاعده‌ها اجرا می‌شوند (`reviewed()`).
+  - اثر تنها وقتی پیوند می‌خورد که هنوز پدیدآور ندارد و `author_name` آن همان نامی است که داوری دید.
+  - شخص با شناسه پیدا می‌شود و نامش سنجیده می‌شود. درستی تاریخ تنها وقتی انجام می‌شود که `life_dates_raw` همان مقدار پیشین باشد. درستی «رازی» `death_year_gregorian` نادرست ۱۹۳۱ را هم پاک می‌کند.
+  - شخص تازه با `century_hijri` و `death_year_gregorian` و سپس `life_dates_raw` ساخته می‌شود («1828 - 1905 میلادی» دامنۀ وفات ۱۳۲۲–۱۳۲۳ می‌گیرد).
+  - **تمرین (`fahares_prod`):** «person fixed 1, link 24, person made 5, link to a new person 6». فهرست داوری به ۲۸۱ اثر زیر ۱۷۳ نام رسید. اجرای دوم «reviewed: already».
+- **اجرا در تولید (پس از انتشار و تأیید کاربر):** پشتیبان `author_id` و `author_name` همۀ اثرهای بی `author_id`، و ردیف‌های `work_people` آن‌ها، و ستون‌های تاریخ شخص #۱۲۹۵۳. سپس `prod-run … php artisan works:link-named-authors --review=/tmp/item179_review.tsv` و همان با `--apply`. پروندۀ داوری به `reconciliations/` پیکره می‌رود.
 
 ### گام ۱۴.۴۷۱: `App\Support\Referrers`
 - `Referrers::group($host)`: `self` (`PageViews::SELF` و `SITE_HOSTS`)، `direct`، `sign_in` (`accounts.google.com`)، `messaging` (`MESSAGING` و `MESSAGING_PATTERNS`)، `google` (`GOOGLE_SEARCH`)، `engines` (`SEARCH_ENGINES`، که از `VisitStatsController` به این‌جا آمد و به پایان دامنه بسته شد)، `sites`. `Referrers::label($host)` نام برنامه یا پیام‌رسان را می‌دهد و در غیر این صورت خود دامنه را. `Referrers::GROUPS` برچسب‌های کارت «ورود به سایت» است.
@@ -15164,3 +15169,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `PageViews::tag()`: payload `[type, ref, member, now()->getTimestamp(), bin2hex(random_bytes(6))]`. `recordBeacon()` تنها پنج‌جزئی را می‌پذیرد، با سن میان −۶۰ و `TAG_LIFETIME` (۱۸۰۰ ثانیه)، و nonce را جزء هشتم سطر بافر می‌نویسد.
 - `PageViews::load()`: زیر `flock` روی `seen.lock` در `visits.buffer`، nonceهای `seen-{امروز}` و `seen-{دیروز}` را می‌خواند (`seenNonces()`)، سطر با nonce دیده‌شده را کنار می‌گذارد و nonceهای تازه را به `seen-{امروز}` می‌افزاید. سطر هفت‌جزئی (پیش از این گام) بی سنجش بار می‌شود. `flush()` پرونده‌های `seen-*` پیش از دیروز را پاک می‌کند.
 - آزمون: `VisitStatsTest::test_a_tag_sent_again_counts_once_and_an_old_tag_not_at_all`، شامل تکرار در یک پرونده و میان دو بار کردن، باز کردن دوم صفحه، `travel(TAG_LIFETIME + 60)`، سطر هفت‌جزئی و پاک شدن `seen-` کهنه.
+### گام ۱۴.۴۷۲: `SearchController::phraseQuotes` و سطر راهنما
+- `str_replace` گیومه‌های دوتایی («» “” „ ‟ ″ ＂ 〝〞〟) به `"`. سپس `preg_replace` برای جفت‌های تکی: `'…'`، `‘…’` و `‚…‘` (هر ترکیبی از `'‘’‚‛`) تنها وقتی پیش از گیومۀ آغاز و پس از گیومۀ پایان حرفی (`\pL`) نباشد و درون جفت `"` یا گیومۀ تکی نباشد؛ و `‹…›` و `「…」`/`『…』`.
+- `search.blade.php`: `div.relative` زیر کادر با متن راهنما و `<x-search-help class="inline-block" />`. در `search-help` جعبۀ popover از `end-0` به `start-0` رفت و `relative` از `details` برداشته شد، تا جای جعبه را سطر راهنما تعیین کند. صفحۀ خانه (`:popover="false"`) دست نخورد.
+- آزمون: `SearchSortTest::test_persian_quotes_are_an_exact_phrase`.

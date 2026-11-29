@@ -147,4 +147,38 @@ class LinkNamedAuthorsTest extends TestCase
         $this->run179()->expectsOutputToContain('file: already 4')->assertSuccessful();
         $this->assertSame($logs, AuditLog::count());
     }
+
+    public function test_the_reviewed_cases_fix_a_person_tie_works_and_make_people(): void
+    {
+        $razi = $this->person('رازی، محمد بن علی', ['life_dates_raw' => 'ق 14 قمری', 'death_year_gregorian' => 1931]);
+        $answer = $this->work('جواب سؤال', 'رازی، محمد بن علی', 'رازی، محمد بن علی، ق8 قمری');
+        $galen = $this->person('جالینوس');
+        $sina = $this->work('الصناعة الصغيرة', 'جالینوس');
+        $taken = $this->work('اثر دارای پدیدآور', 'جالینوس');
+        $taken->update(['author_name' => 'دیگری']);
+        $verne = $this->work('سیاحت تحت البحر', 'ورن، ژول', 'ورن، ژول، 1828 - 1905 قمری');
+        file_put_contents($this->file, json_encode([
+            'person_fixes' => [['person_id' => $razi->id, 'person_name' => 'رازی، محمد بن علی', 'life_dates_raw' => ['ق 14 قمری', 'ق8 قمری'], 'death_year_gregorian' => null]],
+            'links' => [['name' => 'رازی، محمد بن علی', 'work_ids' => [$answer->id], 'person_id' => $razi->id, 'person_name' => 'رازی، محمد بن علی'],
+                ['name' => 'جالینوس', 'work_ids' => [$sina->id, $taken->id], 'person_id' => $galen->id, 'person_name' => 'جالینوس']],
+            'new' => [['name' => 'ورن، ژول', 'work_ids' => [$verne->id], 'life_dates_raw' => '1828 - 1905 میلادی', 'death_year_gregorian' => 1905, 'century_hijri' => 14]],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->run179(false)->assertSuccessful();
+        $this->assertSame('ق 14 قمری', $razi->fresh()->life_dates_raw);
+
+        $this->run179()->assertSuccessful();
+
+        $razi->refresh();
+        $this->assertSame(['ق8 قمری', 8, null], [$razi->life_dates_raw, (int) $razi->century_hijri, $razi->death_year_gregorian]);
+        $this->assertSame($razi->id, $answer->fresh()->author_id);
+        $this->assertSame($galen->id, $sina->fresh()->author_id);
+        $this->assertNull($taken->fresh()->author_id, 'a work whose author name changed since the review is left');
+        $jules = Person::where('name', 'ورن، ژول')->sole();
+        $this->assertSame([14, 1905, $jules->id], [(int) $jules->century_hijri, (int) $jules->death_year_gregorian, $verne->fresh()->author_id]);
+
+        $logs = AuditLog::count();
+        $this->run179()->expectsOutputToContain('reviewed: already 1')->assertSuccessful();
+        $this->assertSame($logs, AuditLog::count());
+    }
 }
