@@ -70,7 +70,10 @@ class VisitStatsTest extends TestCase
             ->withHeaders($headers + self::BROWSER)->post($tag['url'], ['v' => $v, 'r' => 'https://t.me/'])->assertNoContent();
         // A tag changed to another record, a bad signature, or a crawler's beacon
         [$payload, $signature] = explode('.', $tag['v']);
-        $forged = rtrim(strtr(base64_encode(json_encode(['library', (string) ($library->id + 1), false])), '+/', '-_'), '=');
+        $fields = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
+        $this->assertCount(5, $fields, 'record, key, signed in, time given, nonce');
+        $fields[1] = (string) ($library->id + 1);
+        $forged = rtrim(strtr(base64_encode(json_encode($fields)), '+/', '-_'), '=');
         $beacon($forged . '.' . $signature);
         $beacon($payload . '.0000');
         $beacon($tag['v'], ['User-Agent' => 'Mozilla/5.0 (compatible; bingbot/2.0)']);
@@ -83,6 +86,45 @@ class VisitStatsTest extends TestCase
 
         // The beacon sets no cookie and opens no session
         $this->flushHeaders()->withHeaders(self::BROWSER)->post($tag['url'], ['v' => $tag['v']])->assertNoContent()->assertCookieMissing(config('session.cookie'));
+    }
+
+    public function test_a_tag_sent_again_counts_once_and_an_old_tag_not_at_all(): void
+    {
+        $library = $this->library();
+        $page = route('libraries.show', $library);
+        $open = fn () => $this->tag($this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders(self::BROWSER)->get($page));
+        $beacon = fn (array $tag) => $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])
+            ->withHeaders(self::BROWSER)->post($tag['url'], ['v' => $tag['v']])->assertNoContent();
+
+        // One tag sent three times, in the same minute and after a load; a second opening of the page is a view of its own
+        $first = $open();
+        $beacon($first);
+        $beacon($first);
+        $this->assertSame(1, PageViews::flush(true));
+        $beacon($first);
+        $this->assertSame(0, PageViews::flush(true), 'a nonce loaded before is not loaded again');
+        $second = $open();
+        $this->assertNotSame($first['v'], $second['v'], 'each opening has its own tag');
+        $beacon($second);
+        $this->assertSame(1, PageViews::flush(true));
+        $this->assertSame(2, DB::table('page_views')->count());
+
+        // A tag sent back more than half an hour after the page was made
+        $old = $open();
+        $this->travel(PageViews::TAG_LIFETIME + 60)->seconds();
+        $beacon($old);
+        $this->assertSame('', $this->noted());
+
+        // A view noted before step 14.474, with no nonce, still loads
+        file_put_contents($this->buffer . '/views-200001010000.jsonl', json_encode([PageViews::today(), 'library', (string) $library->id, 'abc', null, false, false]) . "\n");
+        $this->assertSame(1, PageViews::flush(true));
+
+        // The nonces of the day before yesterday are deleted
+        $stale = $this->buffer . '/seen-' . now(PageViews::TIMEZONE)->subDays(2)->toDateString();
+        file_put_contents($stale, "x\n");
+        PageViews::flush(true);
+        $this->assertFileDoesNotExist($stale);
+        $this->assertFileExists($this->buffer . '/seen-' . PageViews::today());
     }
 
     public function test_landing_pages_are_folded_by_the_group_of_their_referrer(): void
