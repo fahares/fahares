@@ -826,10 +826,15 @@ class Manuscript extends Model
         return ['chain' => $chain, 'mother' => null];
     }
 
-    /** What the catalogue says of a photograph's mother («نسخه اصل: …»), up to the first «؛»; not «همان نسخه بالا» */
+    /**
+     * What the catalogue says of a photograph's mother («نسخه اصل: …»), up to the first «؛»; not «همان نسخه بالا».
+     * Fankha also writes «نسخه اصلی:» (252 photographs), «نسخه‌های اصل:», «نسخ اصل:», a bare «اصل:» opening a line or
+     * a part, and an OCR-cut «سخه اصل:» (step 14.483, backlog item 71).
+     */
     public function getOriginalNoteAttribute(): ?string
     {
-        if (! preg_match('/(?:نسخه\s+اصل|اصل\s+نسخه)\s*:\s*([^؛\[\n]+)/u', (string) $this->fankhaText(), $m)) {
+        $pattern = '/(?<!\p{L})(?:ن?سخ[هۀ]?(?:\x{200C}?(?:ی|های))?[\s\x{200C}]*اصلی?|اصل\s+نسخه|(?<=^|؛)\s*اصل)\s*:\s*([^؛\[\n]+)/mu';
+        if (! preg_match($pattern, (string) $this->fankhaText(), $m)) {
             return null;
         }
         $note = preg_replace('/^[\s.،]+|[\s.،]+$/u', '', $m[1]);
