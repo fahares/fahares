@@ -24,6 +24,7 @@ class Library extends Model
         return [
             'manuscripts_count' => 'integer',
             'aliases' => 'array',
+            'links' => 'array',
             'logo_on_dark' => 'boolean',
             'logo_width' => 'integer',
             'logo_height' => 'integer',

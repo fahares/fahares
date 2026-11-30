@@ -42,13 +42,34 @@
                                 </span>
                             </span>
                         </template>
+                        {{-- a list of labelled links (step 14.482): a row each, its kind, its label and its URL --}}
+                        <template x-if="input.input === 'links'">
+                            <span class="grid gap-2" data-inline-links>
+                                <template x-for="(link, i) in values[input.name]" :key="i">
+                                    <span class="grid gap-1 p-2 rounded-sm border border-line bg-paper">
+                                        <span class="flex gap-1.5">
+                                            <select x-model="link.kind" class="shrink-0 px-2 py-1.5 rounded-sm border border-line-strong bg-surface text-ink text-xs">
+                                                <template x-for="(name, kind) in input.kinds" :key="kind">
+                                                    <option :value="kind" x-text="name" :selected="kind === link.kind"></option>
+                                                </template>
+                                            </select>
+                                            <input type="text" x-model="link.label" :placeholder="'برچسب (اگر خالی بماند: ' + (input.kinds[link.kind] ?? '') + ')'" @keydown.enter.prevent="save()" class="{{ $inputClass }} !py-1.5 text-[13px]">
+                                            <button type="button" @click="removeLink(input, i)" title="حذف این پیوند" class="shrink-0 px-2 rounded-sm border border-line-strong text-muted hover:text-cinnabar hover:border-cinnabar cursor-pointer">×</button>
+                                        </span>
+                                        <input type="url" x-model="link.url" dir="ltr" placeholder="https://…" @keydown.enter.prevent="save()" class="{{ $inputClass }} !py-1.5 text-[13px] font-mono text-left">
+                                        <span x-show="errors[input.name + '.' + i + '.url'] || errors[input.name + '.' + i + '.kind']" x-text="errors[input.name + '.' + i + '.url'] || errors[input.name + '.' + i + '.kind']" class="text-xs text-red-600 dark:text-red-400 font-bold"></span>
+                                    </span>
+                                </template>
+                                <button type="button" @click="addLink(input)" class="justify-self-start px-3 py-1 rounded-sm border border-line-strong text-xs font-bold cursor-pointer hover:border-emerald-600">+ پیوند دیگر</button>
+                            </span>
+                        </template>
                         <template x-if="input.input === 'checkbox'">
                             <span class="flex items-center gap-1.5 text-xs">
                                 <input type="checkbox" :checked="values[input.name] === '1'" @change="values[input.name] = $event.target.checked ? '1' : ''">
                                 <span x-text="input.label"></span>
                             </span>
                         </template>
-                        <template x-if="!['textarea', 'lines', 'image', 'checkbox'].includes(input.input)">
+                        <template x-if="!['textarea', 'lines', 'image', 'checkbox', 'links'].includes(input.input)">
                             <input type="text" x-model="values[input.name]" @keydown.enter.prevent="save()" :inputmode="input.input === 'year' ? 'numeric' : null" :class="input.input === 'year' && 'font-mono !w-32'" class="{{ $inputClass }}">
                         </template>
                         <span x-show="errors[input.name]" x-text="errors[input.name]" class="text-xs text-red-600 dark:text-red-400 font-bold"></span>

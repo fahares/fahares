@@ -25,6 +25,7 @@ class Cataloger extends Model
             'volumes_count' => 'integer',
             'supervised_count' => 'integer',
             'metadata' => 'array',
+            'links' => 'array',
         ];
     }
 

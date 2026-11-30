@@ -85,6 +85,8 @@
             <textarea name="meta[sources]" id="meta_sources" rows="3" class="admin-field w-full leading-7">{{ old('meta.sources', Form::sourcesText($meta['sources'] ?? [])) }}</textarea>
         </x-admin.field>
 
+        <x-admin.links :record="$cataloger" hint="وبگاه شخصی فهرست‌نگار، اگر دارد، یا پیوندهای دیگر به کارنامۀ او. برچسب خالی یعنی نام همان نوع." />
+
         {{-- The person this cataloger is, among the authors and scribes: search by name, or type the id --}}
         <x-admin.field label="پیوند به شخص" for="person_id" error="person_id" hint="اگر این فهرست‌نگار در جدول اشخاص هم هست (مثلاً پدیدآور اثری است). خالی یعنی بدون پیوند.">
             <div x-data="{
