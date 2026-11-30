@@ -197,8 +197,9 @@ class SourceController extends Controller
         $cited = \App\Models\SourceCitationForm::with('citing:id,code,title,short_name')->where('cited_source_id', $source->id)->orderBy('citing_source_id')->orderBy('id')->get();
         $citing = \App\Models\SourceCitationForm::with('cited:id,code,title,short_name')->where('citing_source_id', $source->id)->orderBy('id')->get();
         $bibliography = DB::table('source_entries')->where('legacy_type', 'work_bibliography')->where('source_id', $source->id)->count();
+        $allCatalogers = Cataloger::orderBy('name')->get(['id', 'name']);
 
-        return view('admin.sources.show', compact('source', 'volumes', 'catalogVolumes', 'entries', 'pages', 'unplaced', 'history', 'libraries', 'cited', 'citing', 'bibliography'));
+        return view('admin.sources.show', compact('source', 'volumes', 'catalogVolumes', 'entries', 'pages', 'unplaced', 'history', 'libraries', 'cited', 'citing', 'bibliography', 'allCatalogers'));
     }
 
     public function update(Request $request, Source $source)
@@ -253,13 +254,28 @@ class SourceController extends Controller
             }
         }
 
+        // the catalogers who wrote it, as far as the form sent them (step 14.478, item 41)
+        $catalogers = null;
+        if ($request->has('catalogers_sent')) {
+            $ids = $request->validate(['catalogers' => 'nullable|array', 'catalogers.*' => 'nullable|integer|exists:catalogers,id'])['catalogers'] ?? [];
+            $ids = collect($ids)->filter()->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
+            $had = $source->catalogers()->pluck('catalogers.id')->sort()->values()->all();
+            if ($ids !== $had) {
+                $catalogers = [$had, $ids];
+            }
+        }
+
         $source->fill($validated);
         $changed = $source->getDirty();
-        if (! $changed) {
+        if (! $changed && ! $catalogers) {
             return redirect()->route('admin.sources.show', $source)->with('success', 'تغییری داده نشد.');
         }
         $old = array_intersect_key($source->getOriginal(), $changed);
         $source->save();
+        if ($catalogers) {
+            $source->syncCatalogers($catalogers[1]);
+            [$old['catalogers'], $changed['catalogers']] = $catalogers;
+        }
         SourceMerger::forget([$source->id]);
 
         AuditLog::create([
