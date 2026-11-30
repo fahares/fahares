@@ -6,7 +6,7 @@
 @section('content')
 @php
     // Volumes first; manuscripts when there are no volumes or the reader is paging through manuscripts
-    $defaultTab = ($volumes->isEmpty() || request()->filled('manuscripts_page')) ? 'manuscripts' : 'volumes';
+    $defaultTab = (($volumes->isEmpty() && $references->isEmpty()) || request()->filled('manuscripts_page')) ? 'manuscripts' : 'volumes';
 @endphp
 @php use App\Support\Fa; @endphp
 <div x-data="{ activeTab: '{{ $defaultTab }}' }" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -149,7 +149,7 @@
             <div class="inline-flex border border-line-strong rounded-sm overflow-hidden text-sm" role="tablist">
                 <button type="button" role="tab" @click="activeTab = 'volumes'" :aria-selected="activeTab === 'volumes'"
                     :class="activeTab === 'volumes' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'" class="px-4 py-1.5 transition cursor-pointer">
-                    فهرست‌ها <span class="tabular-nums">{{ Fa::num($catalogues->count()) }}</span>
+                    فهرست‌ها <span class="tabular-nums">{{ Fa::num($catalogues->count() + $references->count()) }}</span>
                 </button>
                 <button type="button" role="tab" @click="activeTab = 'manuscripts'" :aria-selected="activeTab === 'manuscripts'"
                     :class="activeTab === 'manuscripts' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'" class="px-4 py-1.5 transition cursor-pointer border-s border-line-strong">
@@ -159,9 +159,9 @@
 
             <!-- TAB: VOLUMES -->
             <div x-show="activeTab === 'volumes'" @if($defaultTab !== 'volumes') style="display: none;" @endif>
-                @if($volumes->isEmpty())
+                @if($volumes->isEmpty() && $references->isEmpty())
                     <p class="text-sm text-muted">مجلدی برای این فهرست‌نگار ثبت نشده است.</p>
-                @else
+                @elseif($volumes->isNotEmpty())
                     {{-- each printed catalogue once, with its cover, its page and the cataloger's volumes of it (step 13.109) --}}
                     <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10" data-cataloger-catalogues>
                         @foreach($catalogues as $cat)
@@ -199,6 +199,25 @@
                             </ul>
                         </x-ui.section>
                     @endif
+                @endif
+                {{-- the bibliographies and books of lives they wrote, each with its cover and page (step 14.478, item 41) --}}
+                @if($references->isNotEmpty())
+                    <x-ui.section title="کتاب‌شناسی‌ها و مآخذ" :count="$references->count()" :class="$volumes->isNotEmpty() ? 'mt-10' : ''" data-cataloger-references>
+                        <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                            @foreach($references as $source)
+                                <li data-cataloger-reference>
+                                    <a href="{{ route('sources.show', $source->code) }}" class="group grid gap-2 content-start">
+                                        <x-source.cover :source="$source" :title="$source->title" class="w-full group-hover:-translate-y-1 transition duration-300 motion-reduce:transition-none" />
+                                        <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $source->title }}</span>
+                                        <span class="text-[11px] text-muted leading-5">
+                                            {{ \App\Models\Source::KIND_LABELS[$source->kind] ?? 'منبع' }}
+                                            @if(($source->volumes_count ?? 1) > 1)· {{ Fa::num($source->volumes_count) }} جلد@endif
+                                        </span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </x-ui.section>
                 @endif
             </div>
 

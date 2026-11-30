@@ -121,6 +121,12 @@ class Cataloger extends Model
             ->withTimestamps();
     }
 
+    /** The bibliographies and books of lives this cataloger wrote (step 14.478, item 41): al-Dhari'a for Aqa Buzurg. */
+    public function sources(): BelongsToMany
+    {
+        return $this->belongsToMany(Source::class, 'cataloger_source')->withPivot('role')->withTimestamps();
+    }
+
     /** The parts of volumes this cataloger wrote (step 13.150). */
     public function catalogVolumeParts(): BelongsToMany
     {

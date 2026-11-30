@@ -47,7 +47,10 @@
             <p class="flex flex-wrap justify-center md:justify-start items-center gap-x-3 gap-y-1 text-sm text-muted" @unless($about || $source->publication_year || $source->publication_place) x-show="$store.suggest.on" x-cloak @endunless data-source-makers>
                 @foreach($makers as $field => [$label, $value])
                     <span class="inline-flex items-center gap-1" @unless($value) x-show="$store.suggest.on" x-cloak @endunless>
-                        @if($value){{ Fa::digits($value) }}@else<span class="text-muted/70">{{ $label }}: ثبت نشده</span>@endif
+                        {{-- the maker a cataloger, their page (step 14.478, item 41) --}}
+                        @if($value && $field === 'compiler' && $source->catalogers->isNotEmpty())
+                            @if($source->catalogers->count() === 1)<a href="{{ route('catalogers.show', $source->catalogers->first()) }}" class="text-ink hover:text-cinnabar" data-source-cataloger>{{ Fa::digits($value) }}</a>@else{!! $source->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar" data-source-cataloger>' . e($c->display_name ?? $c->name) . '</a>')->implode('، ') !!}@endif
+                        @elseif($value){{ Fa::digits($value) }}@else<span class="text-muted/70">{{ $label }}: ثبت نشده</span>@endif
                         <x-suggest.field :name="$field" />
                     </span>
                 @endforeach

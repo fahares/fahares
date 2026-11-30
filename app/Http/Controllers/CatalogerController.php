@@ -104,6 +104,9 @@ class CatalogerController extends Controller
             ];
         })->values();
 
+        // the bibliographies and books of lives they wrote, apart from the library catalogues (step 14.478, item 41)
+        $references = $cataloger->sources()->orderBy('title')->get();
+
         // the copies they catalogued: named, of their volumes without parts, and of their parts (Cataloger::catalogedCopies)
         // a page in Fankha's order, found on the entries (step 14.402), then the page's copies
         $manuscripts = $cataloger->catalogedCitations()->orderBy('fe.volume_number')->orderBy('fe.page_start')->orderBy('c.legacy_id')
@@ -116,6 +119,6 @@ class CatalogerController extends Controller
             ->whereIn('id', $manuscripts->pluck('legacy_id'))->get()->keyBy('id');
         $manuscripts->setCollection($manuscripts->getCollection()->map(fn ($row) => $copies->get($row->legacy_id))->filter()->values());
 
-        return view('catalogers.show', compact('cataloger', 'volumes', 'catalogues', 'parts', 'manuscripts'));
+        return view('catalogers.show', compact('cataloger', 'volumes', 'catalogues', 'parts', 'references', 'manuscripts'));
     }
 }
