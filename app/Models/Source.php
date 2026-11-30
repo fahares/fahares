@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -151,6 +152,12 @@ class Source extends Model
     public function entries(): HasMany
     {
         return $this->hasMany(SourceEntry::class);
+    }
+
+    /** The catalogers who wrote this book, when it is not a library's catalogue (step 14.478, item 41). */
+    public function catalogers(): BelongsToMany
+    {
+        return $this->belongsToMany(Cataloger::class, 'cataloger_source')->withPivot('role')->withTimestamps();
     }
 
     public function library(): BelongsTo
