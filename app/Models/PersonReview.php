@@ -9,7 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * One item of the admin queue «بازبینی اشخاص»: a group of records that may be one person
  * (type duplicate) or a record that may hold several people (type mixed). See PersonReviewQueue. Type author_link
  * (step 14.17) is a work whose author is a name only and the one person it may be: person_ids holds that person and
- * suggestion the work and the evidence (AuthorLinkQueue).
+ * suggestion the work and the evidence (AuthorLinkQueue). Type author_name (step 14.477) is a name the catalogue gives
+ * as the author of works with no person: person_ids holds the people it may be, suggestion the name and its works
+ * (AuthorNameController).
  */
 class PersonReview extends Model
 {
@@ -23,6 +25,7 @@ class PersonReview extends Model
         'gone' => 'دیگر وجود ندارد',
         'linked' => 'پیوند خورد',
         'not_linked' => 'شخص دیگری است',
+        'kept' => 'نام بماند',
     ];
 
     protected $guarded = ['id'];

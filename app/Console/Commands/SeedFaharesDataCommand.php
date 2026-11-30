@@ -347,14 +347,7 @@ class SeedFaharesDataCommand extends Command
                 $styleStr = implode('، ', $styleList);
             }
 
-            // Dense Metadata Payload
-            $metadata = [
-                'incipits' => $m['incipits'] ?? [],
-                'explicits' => $m['explicits'] ?? [],
-                'editorial_notes' => $m['editorial_notes'] ?? [],
-                'ownership_and_seals' => $m['ownership_and_seals'] ?? [],
-                'residual_notes' => $m['residual_notes'] ?? null,
-            ];
+            $metadata = self::copyMetadata($m);
 
             $copyYear = (int) ($m['copy_date_sort_year'] ?? 0);
             if ($copyYear === 0) {
@@ -425,6 +418,25 @@ class SeedFaharesDataCommand extends Command
         }
 
         return $msInsertedCount;
+    }
+
+    /** A parsed copy's metadata column. */
+    public static function copyMetadata(array $m): array
+    {
+        $metadata = [
+            'incipits' => $m['incipits'] ?? [],
+            'explicits' => $m['explicits'] ?? [],
+            'editorial_notes' => $m['editorial_notes'] ?? [],
+            'ownership_and_seals' => $m['ownership_and_seals'] ?? [],
+            'residual_notes' => $m['residual_notes'] ?? null,
+        ];
+        // a copy listed under a «غیر همانند» entry: a text of its own with the entry's title (item 12, step 14.479);
+        // the loader dropped the parser's flag until then
+        if (! empty($m['is_distinct_work'])) {
+            $metadata['is_distinct_work'] = true;
+        }
+
+        return $metadata;
     }
 
     protected function ingestReferrals(int $volNum, array $referrals): int
