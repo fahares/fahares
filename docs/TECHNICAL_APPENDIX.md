@@ -15255,6 +15255,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - لاگ: TSV `id, volume, shelfmark, v2, outcome`، پیش‌فرض `storage/logs/mark-distinct-copies-<Ymd-His>.tsv`.
 - **بارگذار:** `SeedFaharesDataCommand::copyMetadata()` (بیرون کشیده از `ingestWorkManuscripts`) پرچم `is_distinct_work` JSON را نگه می‌دارد.
 - **تمرین (`fahares_prod`، پشتیبان `fahares-db-20261130-034702`):** dry run `Would flag 16289`، `--apply` `Flagged 16289`، اجرای دوم `already 16289`. پس از آن ۱۶٬۲۹۲ نسخه پرچم دارند (با ۳ نسخۀ گام ۹.۲) و ۱۶٬۲۸۹ ردیف ممیزی.
+- **اجرا در تولید (۹ آذر ۱۴۰۵، پس از استقرار):**
+  - **پشتیبان:** `id` و `metadata` همۀ ۱۶٬۲۸۹ شناسۀ فایل، با tinker و درون همان `prod-run`، در `fahares-sources/backups/step13/step14_479_distinct_copies_prod_before_20261130.json.gz` (md5 `e085e3a5…`). هیچ‌کدام پیش از اجرا پرچم نداشتند.
+  - **اجرا با `prod-run`:** dry run `set 16289`، `--apply` `Flagged 16289`، dry run دوم `already 16289`. هیچ نسخه‌ای `skipped` نشد. لاگ TSV اجرا در `…/step14_479_distinct_copies_apply_log_20261130.tsv.gz` است و پرونده‌های `/tmp` کانتینر پاک شدند.
+  - **وارسی:** ۱۶٬۲۹۲ نسخه `is_distinct_work = true` دارند (با ۳ نسخۀ گام ۹.۲). صفحۀ `/m/14696` برچسب «اثر متمایز» دارد.
 - **آزمون:** `MarkDistinctCopiesCommandTest` (۳ آزمون): نوشتن تنها برای نسخه با کلید درست، نگه‌داشتن باقی `metadata`، ممیزی، لاگ و اجرای دوم؛ رد فایل بی کلید؛ `copyMetadata`.
 
 ### گام ۱۴.۴۸۰: تخمین در `dedications`
