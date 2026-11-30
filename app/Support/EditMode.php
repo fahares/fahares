@@ -33,6 +33,8 @@ final class EditMode
             'meta__birth_place' => ['زادگاه', 'text', ['nullable', 'string', 'max:5000']],
             'meta__death_place' => ['محل درگذشت', 'text', ['nullable', 'string', 'max:5000']],
             'meta__resting_place' => ['آرامگاه', 'text', ['nullable', 'string', 'max:5000']],
+            // a list of labelled URLs (step 14.482): its rules are ExternalLinks::rules()
+            'links' => ['پیوندها', 'links', []],
         ]],
         'subject' => [Subject::class, 'subjects.edit', [
             'name' => ['نام موضوع', 'text', ['required', 'string', 'max:255']],
@@ -46,6 +48,8 @@ final class EditMode
             'aliases' => ['نام‌های دیگر (هر نام در یک سطر)', 'lines', ['nullable', 'string', 'max:5000']],
             'logo' => ['نشان کتابخانه', 'image', []],
             'logo_on_dark' => ['نشان روشن است و زمینۀ تیره می‌خواهد', 'checkbox', ['nullable', 'boolean']],
+            // the website and the portal of digital copies (step 14.482, backlog items 180 and 7)
+            'links' => ['پیوندها', 'links', []],
         ]],
         'source_entry' => [SourceEntry::class, 'source_entries.edit', [
             'entry_text' => ['متن مدخل', 'textarea', ['nullable', 'string', 'max:20000']],
@@ -56,9 +60,12 @@ final class EditMode
     /** A column named «meta__<key>» is that key of the model's metadata (CatalogerController::TEXT_META). */
     public const META_PREFIX = 'meta__';
 
-    /** A column's value now, a metadata key's included. */
-    public static function value(object $model, string $column): string
+    /** A column's value now, a metadata key's included; a list of links stays a list of rows. */
+    public static function value(object $model, string $column): string|array
     {
+        if ($column === 'links') {
+            return array_map(fn ($l) => ['kind' => $l['kind'] ?? 'other', 'label' => (string) ($l['label'] ?? ''), 'url' => (string) ($l['url'] ?? '')], (array) ($model->links ?? []));
+        }
         if ($model instanceof Library && $column === 'logo') {
             return (string) $model->logo_url;
         }
@@ -109,7 +116,8 @@ final class EditMode
         $inputs = [];
         foreach ($columns as $column) {
             [$columnLabel, $input] = $defs[$column];
-            $inputs[] = ['name' => $column, 'label' => $columnLabel, 'input' => $input, 'value' => self::value($model, $column)];
+            $inputs[] = ['name' => $column, 'label' => $columnLabel, 'input' => $input, 'value' => self::value($model, $column)]
+                + ($input === 'links' ? ['kinds' => ExternalLinks::kinds($model)] : []);
         }
 
         return [

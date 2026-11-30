@@ -24,7 +24,10 @@ export default (config) => ({
 
     start(editor) {
         this.editor = editor;
-        this.values = Object.fromEntries(editor.inputs.map((i) => [i.name, i.value]));
+        // a list of links (step 14.482) is copied, so a row dropped and not saved stays on the ✎; an empty list gets a blank row
+        this.values = Object.fromEntries(editor.inputs.map((i) => [i.name, i.input === 'links'
+            ? (i.value.length ? i.value.map((l) => ({ ...l })) : [this.blankLink(i, [])])
+            : i.value]));
         this.files = {};
         this.removeImage = false;
         this.errors = {};
@@ -40,7 +43,7 @@ export default (config) => ({
         const rect = block?.getBoundingClientRect();
         // under a section's or a tall block's ✎ (a heading, a long source text), not under the whole of it
         const below = (block?.tagName === 'SECTION' || (rect && rect.height > 240) ? button : block)?.getBoundingClientRect();
-        const width = Math.min(this.editor.inputs.some((i) => i.input === 'textarea') ? 640 : 420, document.documentElement.clientWidth - 16);
+        const width = Math.min(this.editor.inputs.some((i) => ['textarea', 'links'].includes(i.input)) ? 640 : 420, document.documentElement.clientWidth - 16);
         const right = rect ? rect.right : document.documentElement.clientWidth - 8;
         this.pos = {
             top: Math.min((below ? below.bottom : 80) + 6, window.innerHeight - 120),
@@ -75,6 +78,21 @@ export default (config) => ({
             this.errors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
         }
         this.saving = false;
+    },
+
+    // A row of a list of links (step 14.482): the first kind that the list does not have yet, or the last kind
+    blankLink(input, rows = this.values[input.name] ?? []) {
+        const kinds = Object.keys(input.kinds ?? {});
+        const used = rows.map((l) => l.kind);
+        return { kind: kinds.find((k) => !used.includes(k)) ?? kinds[kinds.length - 1] ?? 'other', label: '', url: '' };
+    },
+
+    addLink(input) {
+        this.values[input.name].push(this.blankLink(input));
+    },
+
+    removeLink(input, index) {
+        this.values[input.name].splice(index, 1);
     },
 
     // A library's logo (step 14.476): the file, its plate and «حذف نشان» as a form to admin.inline.logo

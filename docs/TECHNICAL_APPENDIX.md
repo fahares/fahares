@@ -15270,3 +15270,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
+### گام ۱۴.۴۸۲: ستون `links` و `ExternalLinks`
+- مهاجرت `2026_11_30_200001_add_links_to_libraries_and_catalogers`: ستون `links` (JSON، nullable) در `libraries` و `catalogers`. cast آن در هر دو مدل `array` است. شکل داده: `[{kind, label, url}]`.
+- `App\Support\ExternalLinks`:
+  - `KINDS`: برای `Library` نوع‌های `website`، `portal` و `other`، و برای `Cataloger` نوع‌های `website` و `other`. نام هر نوع برچسب پیش‌فرض است.
+  - `rows()`: ردیف‌های فرم را پیش از اعتبارسنجی trim می‌کند و ردیف بی برچسب و بی نشانی را کنار می‌گذارد.
+  - `rules($class, $key)` و `messages($key)`: بیشینه ۲۰ پیوند، `kind` از نوع‌های همان کلاس، `label` تا ۲۵۵ نویسه، `url` الزامی با `url:http,https` تا ۲۰۴۸ نویسه.
+  - `normalize()`: برچسب خالی `null` می‌شود و نشانی تکراری یک بار می‌ماند. فهرست خالی `null` است.
+  - `of($record, $kind = null)`: پیوندها برای صفحه، با برچسب پیش‌فرض و `host`.
+- `EditMode::TARGETS`: ستون `links` با نوع ورودی تازۀ `links` برای `library` و `cataloger`. `value()` برای آن آرایۀ ردیف‌ها را می‌دهد (امضای آن `string|array` شد) و `editor()` برای این ورودی `kinds` را هم می‌فرستد.
+- `InlineEditController::update`: قواعد `ExternalLinks::rules($class, 'values.links')`. ردیف‌ها پیش از اعتبارسنجی با `rows()` پاک می‌شوند و پس از آن با `normalize()`. مقدار آرایه از trim رشته‌ای بیرون ماند. لاگ `update` و بازگردانی همان مسیر ستون‌های دیگر است: `rollbackUpdate` ستون را برمی‌گرداند.
+- `inline-edit.js`: `blankLink(input, rows)` (نخستین نوعی که هنوز نیامده)، `addLink` و `removeLink`. فهرست هنگام باز شدن کپی می‌شود و فهرست خالی یک ردیف خالی می‌گیرد. `inline-desk.blade.php`: برای `links` هر ردیف select نوع، برچسب و نشانی (`dir=ltr`) و «×» دارد، و دکمۀ «+ پیوند دیگر». خطای هر ردیف از کلید `links.{i}.url` خوانده می‌شود.
+- پنل: کامپوننت `x-admin.links` با `links[i][kind|label|url]` و `links_sent`. `Admin\LibraryController::update` و `Admin\CatalogerController` (ساختن و ویرایش) فقط وقتی `links_sent` آمده باشد ستون را می‌نویسند. لاگ `update` همان `toArray()` پیشین و پسین است.
+- صفحه‌ها: کامپوننت `x-external-links` (`data-external-links`، هر پیوند `data-external-link="{kind}"`، `rel="noopener noreferrer external"`) با مداد حالت ویرایش. در `libraries/show` و `catalogers/show` در سرصفحه می‌آید. اگر پیوندی نباشد، فقط در حالت ویرایش با «پیوندی ثبت نشده» دیده می‌شود. `manuscripts/show`: پیوندهای `portal` کتابخانه زیر «محل نگهداری» (`data-library-portal`).
+- داده‌ای منتقل نشد. ۶۰ فهرست‌نگار در `metadata.external_links` (روی `fahares_prod`) پیوند ویکی‌نور، ویکی‌شیعه یا ویکی‌پدیا دارند که در صفحه نمایش داده نمی‌شوند. انتقال آن‌ها به `links` به تصمیم کاربر ماند.
+- آزمون: `ExternalLinksTest` (۴ آزمون): ویرایش درجا، پاک‌سازی ردیف‌ها، رد `javascript:` و نوع ناشناخته، رسیدن پرتال به صفحۀ نسخه، دو بازگردانی، کاربر بی‌مجوز، نوع کتابخانه برای فهرست‌نگار، فرم پنل هر دو و فرمی که این فیلد را ندارد، و بازگردانی از لاگ ممیزی.
