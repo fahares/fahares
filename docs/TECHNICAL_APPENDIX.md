@@ -15270,3 +15270,27 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
+### گام ۱۴.۴۸۸: `explicit_tails_step14_488.json`
+- **`fankha_v2_db_compare.py` (corpus):** پرس‌وجوی آثار جلد را از `source_entries` (`legacy_type = 'work'`، `fe.volume_number`) می‌خواند، چون `works.volume_number` دیگر نیست. `bibliography` تهی خوانده می‌شود. پرس‌وجوی نسخه‌ها `fe.copy_text`، `fe.entry_number` و `ce.citation_text` (مدخل `fankha_citation` با `legacy_index = 0`) را می‌خواند. خروجی روی `fahares_prod` (پشتیبان ۹ آذر) در پوشۀ موقت نشست: `explicit_text` به‌ترتیب `trimmed` ۵۴۸، `trimmed_inner` ۱۶۴ و `emptied` ۳۳۵.
+- **`fankha_v2_explicit_tail_lines_export.py` (corpus):**
+  - ورودی: ردیف‌های `explicit_text` با `trimmed` یا `trimmed_inner` که `protected` نیستند.
+  - `new_value()`: `k` = نخستین سطری که حرف‌های v2 تا آن هست. از سطر آخر تا `k`، سطرهای `note_line()` بریده می‌شوند.
+  - `note_line()`:
+    - نقل نیست: `QUOTE` (`«`، `(`، `[`، رقم، «بسم»، «الحمد»، `×`، `…`)، `××` در ۸۰ حرف نخست، `LABEL` («انجام …:»، «کاتب:»، «رقم:» …).
+    - و یا `SCOPE` (جلد، ج N، جزء، «از اول/ابتدا …»، شامل، فقط، کامل، ناقص، «در فهرست» …)، یا: ۴۰ حرف نخستش در ستون‌های دیگر نسخۀ v2 است، `is_note()` گام ۱۴.۱۶۰ را دارد و `COLOPHON` («و …»، «تمت»، «الحمد»، «کتبه»، «حرره» …) نیست.
+  - همان سطر: `cut()` گام ۱۴.۱۶۰، تنها اگر متن مانده با `.` `!` `؟` `»` `)` تمام شود یا دنباله با `...`/`…` آغاز شود (سه‌نقطه با انجام می‌ماند). دنباله‌ای که با `»` یا `)` آغاز شود کنار می‌رود.
+  - `metadata.explicits` و `editorial_notes` مانند گام ۱۴.۱۶۰.
+  - شمارش: `cut lines (moved)` ۷۱، `cut lines (dropped)` ۴۳، `cut same line (moved)` ۲۹، `no note to cut` ۵۴۵، `metadata list differs` ۱۶، `in text_excerpts` ۸.
+- **اجرا:** `php artisan fahares:rebuild-copies --file=database/data/explicit_tails_step14_488.json`، سپس `--apply`. روی `fahares_prod`: `write 143`، `pointers_linked=3`، دو نسخه به مجلد فهرست پیوند دوباره خوردند. اجرای دوم: `already 143`.
+
+### گام ۱۴.۴۸۹: `works:lift-description-authors`
+- **یافتن:** `works.description regexp '^[^\n]{2,120}\n[ \t]*[a-zA-Zā…(][^\n]*(\n|$)'` و سطر دوم بی حرف فارسی: ۵۸ اثر روی `fahares_prod`.
+- **`fankha_description_author_lines_export.py` (corpus):** فهرست‌های `SECOND` (۳۳)، `TRIM` (۱۸، با شمار سطرهای ناتهی: #۶۲۳۴ سه سطر) و `AUTHOR` (۳). `REST` برای #۲۹۰۳۵ و `V2_TEXT` برای #۳۹۷۸۱ (`v19-1764`) و #۶۴۳۱۰ (`v31-1783`). `person()`: نام با `bare()` گام ۱۴.۶۱ و بی «، - قرن N»؛ سده از «ق/قرن N» یا آخرین سال سه‌چهاررقمی، و برای «میلادی» هیچ؛ `؟` پیش یا پس از نام `hedge` است. شرح تهی `null` می‌شود. کنار ماندند: #۱۱۱۶۰، #۱۱۷۳۱، #۳۳۴۵۶، #۳۶۱۴۴.
+- **`app/Console/Commands/LiftDescriptionAuthorsCommand.php`:**
+  - شرط: `description` برابر `from` است (برابر `to` یعنی `already`)، و `ProtectedColumns` روی `description` (و برای `author`، `author_name`) نیست.
+  - `trim`: تنها شرح.
+  - `author`: اثر نباید پدیدآور یا ردیف پدیدآور داشته باشد. اگر `PersonNameMatcher::match(name, century)` شخص بدهد، `ContributorRelations::set`. وگرنه `author_name` و ردیف نام‌تنها در `position` ۰ با `certainty` از `hedge`. نام «؟»دار به شخص پیوند نمی‌خورد.
+  - `second_author`: ردیف `author` در `max(position) + 1`، اگر همان شخص یا نام نباشد. اگر اثر ردیف پدیدآور نداشته باشد، نخست ردیفی از `author_name` در `position` ۰ ساخته می‌شود. `recountContributions()` و `searchable()` برای شخص.
+  - ممیزی: `corpus_update` با `old_values`/`new_values` و `category`.
+- **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
+- **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
