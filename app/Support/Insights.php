@@ -36,7 +36,7 @@ class Insights
     // v16: the periods of residence, and the reviewers' word on the places of a life (step 14.291)
     // v24: the cities of the periods of people's lives (backlog item 139, step 14.369)
     // v25: every scribe of a copy and every author of a work is counted, not the first one alone (backlog item 160, step 14.391)
-    private const CACHE_KEY = 'insights.v26';
+    private const CACHE_KEY = 'insights.v27';
 
     // The copies of one century per work and century (build)
     private const WORK_CENTURIES = 'insights_work_centuries';
@@ -314,11 +314,7 @@ class Insights
      */
     private static function withEstimates(array $layers, InsightsScope $scope): array
     {
-        $rows = \App\Support\DateEstimates\EstimateText::placedCompositions(DB::query())
-            ->join($scope->worksTable(), 'works.id', '=', 'date_estimates.subject_id')
-            ->whereNull('works.composition_date_from')->whereNull('works.composition_date_to')
-            // the scope's table has no titles; the Quran gets no estimate (EstimateText::for)
-            ->whereNotIn('works.id', DB::table('works as untimed')->whereIn('untimed.primary_title', \App\Support\DateEstimates\EstimateText::UNDATED_TITLES)->select('untimed.id'))
+        $rows = self::estimatedWorks($scope)
             ->selectRaw('date_estimates.year_from AS f, date_estimates.year_to AS t, COUNT(*) AS n')
             ->groupBy('f', 't')
             ->get();
@@ -338,6 +334,16 @@ class Insights
         unset($century);
 
         return $layers + ['estimated' => $works, 'estimated_shown' => array_sum(array_column($layers['centuries'], 'estimated'))];
+    }
+
+    /** The works of the scope with no date of composition and an estimate that places them (`date_estimates.year_from`, `year_to`) */
+    private static function estimatedWorks(InsightsScope $scope): \Illuminate\Database\Query\Builder
+    {
+        return \App\Support\DateEstimates\EstimateText::placedCompositions(DB::query())
+            ->join($scope->worksTable(), 'works.id', '=', 'date_estimates.subject_id')
+            ->whereNull('works.composition_date_from')->whereNull('works.composition_date_to')
+            // the scope's table has no titles; the Quran gets no estimate (EstimateText::for)
+            ->whereNotIn('works.id', DB::table('works as untimed')->whereIn('untimed.primary_title', \App\Support\DateEstimates\EstimateText::UNDATED_TITLES)->select('untimed.id'));
     }
 
     /**
@@ -815,10 +821,20 @@ class Insights
             ->whereRaw('FLOOR((works.composition_date_from - 1) / 100) + 1 BETWEEN ? AND ?', [$first, $last])
             ->selectRaw('FLOOR((works.composition_date_from - 1) / 100) + 1 AS c, COUNT(*) AS n, SUM(works.id IN (' . $withDedication->toSql() . ')) AS d', $withDedication->getBindings())
             ->groupBy('c')->get()->keyBy(fn ($r) => (int) $r->c);
+        // The works of no date whose estimated composition lies within one century, counted beside the dated ones for
+        // the share «with estimates» (step 14.480, backlog item 104)
+        $estimated = self::estimatedWorks($scope)
+            ->whereRaw('FLOOR((date_estimates.year_from - 1) / 100) = FLOOR((date_estimates.year_to - 1) / 100)')
+            ->whereRaw('FLOOR((date_estimates.year_from - 1) / 100) + 1 BETWEEN ? AND ?', [$first, $last])
+            ->selectRaw('FLOOR((date_estimates.year_from - 1) / 100) + 1 AS c, COUNT(*) AS n, SUM(works.id IN (' . $withDedication->toSql() . ')) AS d', $withDedication->getBindings())
+            ->groupBy('c')->get()->keyBy(fn ($r) => (int) $r->c);
         $centuries = [];
         for ($c = $first; $c <= $last; $c++) {
             $r = $byCentury[$c] ?? null;
-            $centuries[] = ['century' => $c, 'works' => (int) ($r->n ?? 0), 'count' => (int) ($r->d ?? 0), 'share' => self::share((int) ($r->d ?? 0), (int) ($r->n ?? 0))];
+            $e = $estimated[$c] ?? null;
+            [$n, $d, $en, $ed] = [(int) ($r->n ?? 0), (int) ($r->d ?? 0), (int) ($e->n ?? 0), (int) ($e->d ?? 0)];
+            $centuries[] = ['century' => $c, 'works' => $n, 'count' => $d, 'share' => self::share($d, $n),
+                'estimated_works' => $en, 'estimated_count' => $ed, 'with_estimates_share' => self::share($d + $ed, $n + $en)];
         }
 
         return [
@@ -829,6 +845,7 @@ class Insights
             'linked' => $linked,
             'linked_works' => count($linkedWorks),
             'centuries' => $centuries,
+            'estimated_works' => array_sum(array_column($centuries, 'estimated_works')),
             'courts' => self::courts(array_map(fn ($c) => ['count' => count($c['works']), 'names' => $c['names']], $courts)),
         ];
     }

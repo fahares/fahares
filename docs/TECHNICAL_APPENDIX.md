@@ -15207,3 +15207,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - سایت: روی `fahares_prod` هیچ `catalog_volumes`، `libraries` یا `catalogs` با عنوان این مآخذ نیست، و یزد ۲۱ کتابخانه دارد که همه واقعی‌اند. `RemediateCatalogsAndCatalogersCommand` فقط `database/data/fankha_catalogs_master_verified.json` (۲۵۹ مجلد) را می‌خواند. منابع موجود: `dharia`، `kashf`، `idah`، `hadiyya`، `monzavi`، `monzavi-nuskhe`، `mushar-fa`، `sarkis`، `kalam-turath`، `kashf-hujub`، `zaydiyya`، `hadith-mss`، `rayhana`، `kahhala`، `zirikli`. بروکلمان، سزگین، معجم الشامل، معجم المخطوطات المطبوعة، مؤلفات الغزالی و کتاب‌شناسی‌های تک‌جلدی (فیض، ملاصدرا، شیخ بهائی، فارابی، ابن سینا) منبع ندارند.
 - `sources` به فهرست‌نگار پیوندی ندارد و فقط متن `compiler` را دارد. منابعی که پدیدآورشان فهرست‌نگار است: `dharia`، `tabaqat` و `mosaffa` (آقابزرگ طهرانی)، `monzavi` و `monzavi-nuskhe` (احمد منزوی)، `hadith-mss` (علی صدرائی خوئی)، `zaydiyya` (سید احمد حسینی اشکوری)، `tazkira` (احمد گلچین معانی).
 
+### گام ۱۴.۴۸۰: تخمین در `dedications`
+- `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
+- `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
+

@@ -352,8 +352,11 @@ class InsightsTables
         return [
             self::table('کسانی که اثری به نام یا به درخواستشان نوشته شده', 'dedicatees', [['نام', 'text'], ['اثر', 'num'], ['به درخواست', 'num']],
                 array_map(fn ($r) => [$r['name'], $r['count'], $r['asked']], $dd['items'])),
-            self::table('آثار تقدیم‌شده یا سفارشی در هر سدۀ تألیف', 'dedications-by-century', [['سدۀ هجری', 'year'], ['اثرِ تاریخ‌دار', 'num'], ['تقدیم‌شده یا سفارشی', 'num'], ['سهم', 'pct']],
-                array_map(fn ($c) => [$c['century'], $c['works'], $c['count'], $c['share']], array_filter($dd['centuries'], fn ($c) => $c['works'] > 0))),
+            // with the works of an estimated date beside the dated ones (step 14.480)
+            self::table('آثار تقدیم‌شده یا سفارشی در هر سدۀ تألیف', 'dedications-by-century',
+                [['سدۀ هجری', 'year'], ['اثرِ تاریخ‌دار', 'num'], ['تقدیم‌شده یا سفارشی', 'num'], ['سهم', 'pct'], ['اثر با تاریخ تخمینی', 'num'], ['تقدیم‌شده یا سفارشی از آن‌ها', 'num'], ['سهم با تخمینی‌ها', 'pct']],
+                array_map(fn ($c) => [$c['century'], $c['works'], $c['count'], $c['share'], $c['estimated_works'] ?? 0, $c['estimated_count'] ?? 0, $c['with_estimates_share'] ?? $c['share']],
+                    array_filter($dd['centuries'], fn ($c) => $c['works'] + ($c['estimated_works'] ?? 0) > 0))),
             self::courtTable($dd['courts'], 'آثار تقدیم‌شده یا سفارشی به تفکیک دربار', 'dedications-by-court', 'اثر'),
         ];
     }
