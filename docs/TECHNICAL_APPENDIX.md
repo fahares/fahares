@@ -15207,3 +15207,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - سایت: روی `fahares_prod` هیچ `catalog_volumes`، `libraries` یا `catalogs` با عنوان این مآخذ نیست، و یزد ۲۱ کتابخانه دارد که همه واقعی‌اند. `RemediateCatalogsAndCatalogersCommand` فقط `database/data/fankha_catalogs_master_verified.json` (۲۵۹ مجلد) را می‌خواند. منابع موجود: `dharia`، `kashf`، `idah`، `hadiyya`، `monzavi`، `monzavi-nuskhe`، `mushar-fa`، `sarkis`، `kalam-turath`، `kashf-hujub`، `zaydiyya`، `hadith-mss`، `rayhana`، `kahhala`، `zirikli`. بروکلمان، سزگین، معجم الشامل، معجم المخطوطات المطبوعة، مؤلفات الغزالی و کتاب‌شناسی‌های تک‌جلدی (فیض، ملاصدرا، شیخ بهائی، فارابی، ابن سینا) منبع ندارند.
 - `sources` به فهرست‌نگار پیوندی ندارد و فقط متن `compiler` را دارد. منابعی که پدیدآورشان فهرست‌نگار است: `dharia`، `tabaqat` و `mosaffa` (آقابزرگ طهرانی)، `monzavi` و `monzavi-nuskhe` (احمد منزوی)، `hadith-mss` (علی صدرائی خوئی)، `zaydiyya` (سید احمد حسینی اشکوری)، `tazkira` (احمد گلچین معانی).
 
+### گام ۱۴.۴۷۹: `metadata.is_distinct_work` و `fahares:mark-distinct-copies`
+- **سنجش (پارسر v2، `json/fankha_v2`):** `heterogeneous` اثر `null` است یا `{qualifier, hedge}`. ساده (`qualifier = null`): ۱٬۳۸۱ اثر، ۱۶٬۳۸۸ نسخه. `doubtful` (ظاهراً، احتمالاً): ۷۲ اثر، ۴۶۸ نسخه. `partial` (بعضاً): ۳ اثر، ۳۳ نسخه. پارسر v1 (`json/fankha`) پرچم را روی ۱۸٬۰۰۴ نسخه از ۱٬۵۱۱ اثر می‌گذارد. در `fahares_prod` فقط ۳ نسخه `metadata.is_distinct_work = true` داشتند.
+- **پیکره (کامیت `973da9d`):**
+  - `fankha_v2_rebuild_export.is_distinct(work)`: تنها `heterogeneous` ساده. `values(c, work=None)` آن را در `metadata.is_distinct_work` می‌نویسد. `fankha_v2_new_works_export.copy_record(c, w)` و `fankha_v2_bent_heads_export` اثر را می‌دهند.
+  - `fankha_v2_distinct_copies_export.py --db fahares_prod --out … --left …`: نسخه‌های سایت از `source_entries` فنخا (`legacy_type = manuscript`، `copy_text`). تطبیق: (۱) `rkey` متن، یکتا در هر دو سو؛ (۲) جلد، شهر، کتابخانه و شماره نسخه با صفحۀ ±۱؛ (۳) جلد و شماره نسخه با صفحۀ ±۱. شناسه‌ای که دو بار پیدا شود کنار می‌رود.
+  - **خروجی روی کپی ۹ آذر:** ۱۶٬۰۴۲ با متن، ۲۴۲ با شماره نسخه، ۵ با شماره نسخۀ بی کتابخانه؛ ۸۵ پیدا نشد و ۱۴ دوباره. وارسی: عنوان اثر سایت و v2 در همۀ ۱۶٬۲۸۹، بی فاصله و نیم‌فاصله، یکی است.
+- **فایل تصمیم:** `database/data/fankha_distinct_copies_20261130.json` (`copies: [{id, volume, shelfmark, v2}]`) و `…_left.tsv` (۹۹ نسخۀ v2 کنارمانده).
+- **فرمان** [`MarkDistinctCopiesCommand`](../app/Console/Commands/MarkDistinctCopiesCommand.php) `fahares:mark-distinct-copies [--file] [--log] [--apply]`:
+  - پیش از هر نوشتن، رکوردی بی `id`، `volume` یا `shelfmark` کل فایل را رد می‌کند.
+  - در دسته‌های ۱۰۰۰تایی با `EntryColumns` (جلد از `fe.volume_number`) می‌خواند. نتیجه: `set`، `already`، `skipped: no such copy`، `skipped: another volume or shelfmark` (شماره نسخه با `trim`).
+  - `JSON_SET(COALESCE(metadata, '{}'), '$.is_distinct_work', true)` و `updated_at`، و برای هر نسخه `AuditLog` `corpus_update` با `corpus_fix = item12_distinct_work`، در یک تراکنش. پرچم فقط افزوده می‌شود. نمایه دوباره ساخته نمی‌شود، چون `toSearchableArray` پرچم را ندارد.
+  - لاگ: TSV `id, volume, shelfmark, v2, outcome`، پیش‌فرض `storage/logs/mark-distinct-copies-<Ymd-His>.tsv`.
+- **بارگذار:** `SeedFaharesDataCommand::copyMetadata()` (بیرون کشیده از `ingestWorkManuscripts`) پرچم `is_distinct_work` JSON را نگه می‌دارد.
+- **تمرین (`fahares_prod`، پشتیبان `fahares-db-20261130-034702`):** dry run `Would flag 16289`، `--apply` `Flagged 16289`، اجرای دوم `already 16289`. پس از آن ۱۶٬۲۹۲ نسخه پرچم دارند (با ۳ نسخۀ گام ۹.۲) و ۱۶٬۲۸۹ ردیف ممیزی.
+- **آزمون:** `MarkDistinctCopiesCommandTest` (۳ آزمون): نوشتن تنها برای نسخه با کلید درست، نگه‌داشتن باقی `metadata`، ممیزی، لاگ و اجرای دوم؛ رد فایل بی کلید؛ `copyMetadata`.
+
