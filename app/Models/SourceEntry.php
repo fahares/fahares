@@ -583,24 +583,36 @@ class SourceEntry extends Model
         return $this->role === self::ROLE_ENTRY ? $title : "{$title}، {$this->roleLabel()}";
     }
 
+    /**
+     * The page the viewer opens: where the copy's number stands, when that is after the heading of its work (backlog
+     * item 140: in Golpaygani's and the Majlis catalogue a copy may stand up to 18 pages on), else the entry's page.
+     */
+    public function viewerPage(): ?int
+    {
+        $page = $this->page_start;
+
+        return $page && $this->shelfmark_page > $page && $this->shelfmark_page - $page <= 40 ? $this->shelfmark_page : $page;
+    }
+
     /** The detail of the `open-catalog-viewer` event, or null when the volume has no page images. */
     public function viewer(): ?array
     {
         $volume = $this->sourceVolume;
         $code = $volume?->facsimile_code;
-        if (! $code || ! $this->page_start || $this->source?->hasPageImages() === false) {
+        $page = $this->viewerPage();
+        if (! $code || ! $page || $this->source?->hasPageImages() === false) {
             return null;
         }
         // The images are the volume's: a page outside its scanned pages, or an entry that names another volume than
         // the one it hangs on, has no image here (step 14.325: «rasht-hamedan/v01/p1175», «dairat/v1043»).
-        if (($volume->page_first && $this->page_start < $volume->page_first) || ($volume->page_last && $this->page_start > $volume->page_last)) {
+        if (($volume->page_first && $this->page_start < $volume->page_first) || ($volume->page_last && $page > $volume->page_last)) {
             return null;
         }
         if ($this->volume_number !== null && $volume->volume_number !== null && (int) $this->volume_number !== (int) $volume->volume_number) {
             return null;
         }
 
-        return ['catalog' => $code, 'catalogName' => $this->sourceName(), 'volume' => $volume->volume_number ?? $this->volume_number ?? 1, 'page' => $this->page_start];
+        return ['catalog' => $code, 'catalogName' => $this->sourceName(), 'volume' => $volume->volume_number ?? $this->volume_number ?? 1, 'page' => $page];
     }
 
     /** The text of the cited page, for a source the site has as text only (plan docs/plans/source-page-text.md). */

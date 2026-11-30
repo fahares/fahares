@@ -50,6 +50,7 @@
                     @if(! empty($field['can_be_absent'])) «نیست» یعنی نسخه در این فهرست نیامده است و پیوندش از صفحۀ نسخه برداشته می‌شود. با تأیید، نشانی «دستی و بازبینی‌شده» می‌شود و نشان ⓘ برداشته می‌شود.@endif
                 </p>
                 @if($pageRef && ($viewer = $pageRef->viewer()))
+                    @php($viewer = ['page' => $pageRef->page_start] + $viewer) {{-- the address under review, not the copy's own page --}}
                     <div class="flex flex-wrap gap-2 pt-1">
                         <x-ui.btn size="sm" @click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($viewer) }})">برگۀ فعلی (ص {{ $fa($viewer['page']) }})</x-ui.btn>
                         @if($suggestedPage)

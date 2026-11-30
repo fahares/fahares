@@ -428,6 +428,10 @@ class BibliographyLinks
 
         foreach (array_filter([self::normalize($name), $before === '' ? '' : self::normalize("$before $name")]) as $name) {
             foreach (self::sources() as $key => $src) {
+                // a bare author's name after a comma says whose book the name before it is: «گنج بخش، منزوی 2257/3»
+                if ($before !== '' && isset($src['bare_name']) && $name === $src['bare_name']) {
+                    continue;
+                }
                 if (preg_match('/^' . $src['pattern'] . '$/u', $name)) {
                     // «کحاله (چاپ جدید) 286/1» cites another edition, whose pages do not match
                     return isset($src['other_edition']) && preg_match('/' . $src['other_edition'] . '[\s)]*$/u', self::normalize($gap))
