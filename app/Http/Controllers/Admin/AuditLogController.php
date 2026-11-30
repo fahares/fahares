@@ -731,7 +731,13 @@ class AuditLogController extends Controller
             throw new \Exception("رکورد هدف جهت بازگردانی یافت نشد.");
         }
 
-        $target->forceFill(\App\Sources\RecordEntries::restore($target, $log->old_values ?? []))->save();
+        $old = $log->old_values ?? [];
+        // a source's catalogers are a list of ids, not a column (step 14.478, item 41)
+        if ($target instanceof \App\Models\Source && array_key_exists('catalogers', $old)) {
+            $target->syncCatalogers((array) $old['catalogers']);
+            unset($old['catalogers']);
+        }
+        $target->forceFill(\App\Sources\RecordEntries::restore($target, $old))->save();
         if ($target instanceof \App\Models\Library) {
             $target->syncManuscriptCopies();
         }

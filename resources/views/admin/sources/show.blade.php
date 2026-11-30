@@ -100,6 +100,26 @@
                     @endforeach
                 </select>
             </x-admin.field>
+            {{-- the catalogers who wrote it, its card on their page (step 14.478, item 41); a library's catalogue has them on its volumes --}}
+            @if($source->kind !== \App\Models\Source::KIND_LIBRARY_CATALOGUE || $source->catalogers()->exists())
+                @php
+                    $mine = old('catalogers', $source->catalogers()->pluck('catalogers.id')->all());
+                    $mine = array_merge(array_values(array_filter((array) $mine)), [null]);
+                @endphp
+                <input type="hidden" name="catalogers_sent" value="1">
+                <x-admin.field label="فهرست‌نگاران پدیدآورنده" error="catalogers" hint="کتاب در صفحۀ این فهرست‌نگاران، در بخش «کتاب‌شناسی‌ها و مآخذ» می‌آید، و پدیدآورنده در صفحۀ منبع به صفحۀ آنان پیوند می‌خورد.">
+                    <div class="grid sm:grid-cols-2 gap-2" data-source-catalogers>
+                        @foreach($mine as $i => $id)
+                            <select name="catalogers[]" aria-label="فهرست‌نگار {{ $fa($i + 1) }}" class="admin-field w-full">
+                                <option value="">—</option>
+                                @foreach($allCatalogers as $c)
+                                    <option value="{{ $c->id }}" @selected((int) $id === $c->id)>{{ $c->name }}</option>
+                                @endforeach
+                            </select>
+                        @endforeach
+                    </div>
+                </x-admin.field>
+            @endif
             {{-- Who sees it on the record pages (step 14.426, App\Support\SourceVisibility) --}}
             @php
                 $audience = (array) ($source->audience ?? []);

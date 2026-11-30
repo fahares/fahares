@@ -160,6 +160,13 @@ class Source extends Model
         return $this->belongsToMany(Cataloger::class, 'cataloger_source')->withPivot('role')->withTimestamps();
     }
 
+    /** Set the catalogers who wrote it to these ids (step 14.478): the admin form and the rollback of its log. */
+    public function syncCatalogers(array $ids): void
+    {
+        $this->catalogers()->sync(collect($ids)->map(fn ($id) => (int) $id)->filter()->unique()
+            ->mapWithKeys(fn ($id) => [$id => ['role' => 'author']])->all());
+    }
+
     public function library(): BelongsTo
     {
         return $this->belongsTo(Library::class);
