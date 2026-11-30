@@ -390,6 +390,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Documented dates that cannot both be right, found nightly by fahares:estimate-dates (step 14.167)
     Route::middleware('can:suggestions.review')->group(function () {
+        // Copies in «شکسته» dated before 1001 AH, to compare with their Fankha page (step 14.477, backlog item 54)
+        Route::get('/copy-reviews', [\App\Http\Controllers\Admin\CopyReviewController::class, 'index'])->name('copy-reviews.index');
+        Route::post('/copy-reviews/{review}/fix', [\App\Http\Controllers\Admin\CopyReviewController::class, 'fix'])->name('copy-reviews.fix');
+        Route::post('/copy-reviews/{review}/status', [\App\Http\Controllers\Admin\CopyReviewController::class, 'status'])->name('copy-reviews.status');
         Route::get('/date-conflicts', [\App\Http\Controllers\Admin\DateConflictController::class, 'index'])->name('date-conflicts.index');
         Route::post('/date-conflicts/{conflict}/dismiss', [\App\Http\Controllers\Admin\DateConflictController::class, 'dismiss'])->name('date-conflicts.dismiss');
         Route::post('/date-conflicts/{conflict}/reopen', [\App\Http\Controllers\Admin\DateConflictController::class, 'reopen'])->name('date-conflicts.reopen');
@@ -400,6 +404,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/author-links', [\App\Http\Controllers\Admin\AuthorLinkController::class, 'index'])->name('author-links.index');
         Route::post('/author-links/{review}/link', [\App\Http\Controllers\Admin\AuthorLinkController::class, 'link'])->name('author-links.link');
         Route::post('/author-links/{review}/reject', [\App\Http\Controllers\Admin\AuthorLinkController::class, 'reject'])->name('author-links.reject');
+        // A name the catalogue gives as a work's author with no person of the site (step 14.477, backlog item 179)
+        Route::get('/author-names', [\App\Http\Controllers\Admin\AuthorNameController::class, 'index'])->name('author-names.index');
+        Route::post('/author-names/{review}/link', [\App\Http\Controllers\Admin\AuthorNameController::class, 'link'])->name('author-names.link');
+        Route::post('/author-names/{review}/create', [\App\Http\Controllers\Admin\AuthorNameController::class, 'create'])->name('author-names.create');
+        Route::post('/author-names/{review}/status', [\App\Http\Controllers\Admin\AuthorNameController::class, 'status'])->name('author-names.status');
 
         // An entry of a work's related works, and the work of the site it may name (backlog item 6, step 14.274)
         Route::get('/work-entry-links', [\App\Http\Controllers\Admin\WorkEntryLinkController::class, 'index'])->name('work-entry-links.index');

@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Claim;
 use App\Models\DateConflict;
 use App\Models\Manuscript;
+use App\Models\ManuscriptReview;
 use App\Models\Person;
 use App\Models\PersonPeriod;
 use App\Models\PersonReview;
@@ -40,6 +41,9 @@ class ReviewQueues
             ['group' => 'people', 'label' => 'پیوند پدیدآور', 'hint' => 'پدیدآوری که فهرست فقط نامش را آورده و شخصی که شاید همان است',
                 'route' => 'admin.author-links.index', 'active' => 'admin.author-links.*', 'can' => 'structure.link',
                 'query' => fn () => PersonReview::where('type', 'author_link')->where('status', 'open')],
+            ['group' => 'people', 'label' => 'پدیدآور بی‌شخص', 'hint' => 'نامی که فهرست پدیدآور آورده و شخصی در سایت ندارد؛ پیوند به شخص، ساختن شخص یا ماندن نام',
+                'route' => 'admin.author-names.index', 'active' => 'admin.author-names.*', 'can' => 'structure.link', 'soft' => true,
+                'query' => fn () => PersonReview::where('type', 'author_name')->where('status', 'open')],
             ['group' => 'people', 'label' => 'زندگی‌نامه‌های خودکار اشخاص', 'hint' => 'زندگی‌نامه‌هایی که ماشین به شخص پیوند داده است',
                 'route' => 'admin.person-lives.index', 'active' => 'admin.person-lives.*', 'can' => 'catalog_refs.review',
                 'query' => fn () => SourceEntry::awaitingReview()->where('citable_type', Person::class)->whereNotNull('source_item_id')],
@@ -55,6 +59,9 @@ class ReviewQueues
             ['group' => 'works', 'label' => 'پیوند آثار مرتبط', 'hint' => 'آثار مرتبطی که فهرست نام برده و اثری از سایت که شاید همان است',
                 'route' => 'admin.work-entry-links.index', 'active' => 'admin.work-entry-links.*', 'can' => 'structure.link', 'soft' => true, 'dated' => false,
                 'query' => fn () => WorkEntryLink::review()->where('link_status', WorkEntryLink::PROPOSED)],
+            ['group' => 'works', 'label' => 'شکسته پیش از قرن ۱۱', 'hint' => 'نسخه‌هایی که خطشان شکسته است و تاریخشان پیش از ۱۰۰۱ق؛ سنجش با برگۀ فنخا',
+                'route' => 'admin.copy-reviews.index', 'active' => 'admin.copy-reviews.*', 'can' => 'suggestions.review', 'soft' => true,
+                'query' => fn () => ManuscriptReview::where('type', 'early_shekasteh')->where('status', 'open')],
             ['group' => 'works', 'label' => 'تناقض‌های تاریخی', 'hint' => 'تاریخ‌هایی که با هم نمی‌خوانند، مانند کتابت پیش از تألیف',
                 'route' => 'admin.date-conflicts.index', 'active' => 'admin.date-conflicts.*', 'can' => 'suggestions.review', 'soft' => true, 'dated' => false,
                 'query' => fn () => DateConflict::open()->where('direct', true)],
