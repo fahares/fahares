@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Cataloger;
+use App\Models\Library;
 use App\Models\SourceEntry;
 use App\Models\Subject;
 use App\Models\User;
@@ -37,6 +38,15 @@ final class EditMode
             'name' => ['نام موضوع', 'text', ['required', 'string', 'max:255']],
             'description' => ['توضیح موضوع', 'textarea', ['nullable', 'string', 'max:20000']],
         ]],
+        // a library's short name, its other names and its logo (step 14.476): what the panel's library form edits
+        // besides the name, city and description, which the page's own fields edit through the suggestion registry.
+        // «lines» is a list kept one item per line; «image» goes through admin.inline.logo, not admin.inline.update.
+        'library' => [Library::class, 'libraries.edit', [
+            'name' => ['نام کوتاه در فهرست‌ها', 'text', ['required', 'string', 'max:255']],
+            'aliases' => ['نام‌های دیگر (هر نام در یک سطر)', 'lines', ['nullable', 'string', 'max:5000']],
+            'logo' => ['نشان کتابخانه', 'image', []],
+            'logo_on_dark' => ['نشان روشن است و زمینۀ تیره می‌خواهد', 'checkbox', ['nullable', 'boolean']],
+        ]],
         'source_entry' => [SourceEntry::class, 'source_entries.edit', [
             'entry_text' => ['متن مدخل', 'textarea', ['nullable', 'string', 'max:20000']],
             'copy_text' => ['سطر نسخه', 'textarea', ['nullable', 'string', 'max:20000']],
@@ -49,13 +59,24 @@ final class EditMode
     /** A column's value now, a metadata key's included. */
     public static function value(object $model, string $column): string
     {
+        if ($model instanceof Library && $column === 'logo') {
+            return (string) $model->logo_url;
+        }
+        $value = str_starts_with($column, self::META_PREFIX) ? null : ($model->{$column} ?? null);
+        if (is_array($value)) {
+            return implode("\n", $value);
+        }
+        if (is_bool($value)) {
+            return $value ? '1' : '';
+        }
+
         return str_starts_with($column, self::META_PREFIX)
             ? (string) (($model->metadata ?? [])[substr($column, strlen(self::META_PREFIX))] ?? '')
             : (string) ($model->{$column} ?? '');
     }
 
     /** The permissions that each open some part of the edit mode. */
-    public const PERMISSIONS = ['suggestions.direct_edit', 'catalogers.edit', 'subjects.edit', 'source_entries.edit', 'home.manage', 'pages.manage', 'posts.manage'];
+    public const PERMISSIONS = ['suggestions.direct_edit', 'catalogers.edit', 'libraries.edit', 'subjects.edit', 'source_entries.edit', 'home.manage', 'pages.manage', 'posts.manage'];
 
     /** Whether the user gets the edit mode's switch: any part of it is theirs. */
     public static function allowed(?User $user): bool

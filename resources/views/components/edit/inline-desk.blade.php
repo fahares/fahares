@@ -4,6 +4,7 @@
     $inputClass = 'w-full px-3 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-[15px] leading-relaxed focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15 outline-none transition';
     $config = [
         'url' => route('admin.inline.update'),
+        'logoUrl' => route('admin.inline.logo'),
         'undoUrl' => route('admin.suggestions.direct-edit.undo', ['log' => '__LOG__']),
         'csrf' => csrf_token(),
     ];
@@ -23,11 +24,31 @@
             <div x-ref="inputs" class="space-y-2">
                 <template x-for="input in (editor?.inputs ?? [])" :key="input.name">
                     <label class="grid gap-1">
-                        <span x-show="editor.inputs.length > 1" class="text-xs font-bold text-ink" x-text="input.label"></span>
-                        <template x-if="input.input === 'textarea'">
-                            <textarea x-model="values[input.name]" rows="7" class="{{ $inputClass }}"></textarea>
+                        <span x-show="editor.inputs.length > 1 && input.input !== 'checkbox'" class="text-xs font-bold text-ink" x-text="input.label"></span>
+                        <template x-if="input.input === 'textarea' || input.input === 'lines'">
+                            <textarea x-model="values[input.name]" :rows="input.input === 'lines' ? 5 : 7" class="{{ $inputClass }}"></textarea>
                         </template>
-                        <template x-if="input.input !== 'textarea'">
+                        {{-- a library's logo (step 14.476): the image now, a new file, or none --}}
+                        <template x-if="input.input === 'image'">
+                            <span class="grid gap-2">
+                                <img x-show="input.value && !removeImage && !files[input.name]" :src="input.value" alt="" class="max-h-24 w-auto justify-self-start rounded-sm border border-line bg-[#FBF8F1] p-2">
+                                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-inline-file
+                                    @change="files[input.name] = $event.target.files[0] ?? null; removeImage = false"
+                                    class="block w-full text-xs file:ml-3 file:px-3 file:py-1.5 file:rounded-sm file:border file:border-line-strong file:bg-paper file:font-bold file:cursor-pointer">
+                                <span class="text-[11px] text-muted">PNG، JPG، WebP یا GIF، تا ۲ مگابایت؛ نه SVG. بلندی دست‌کم ۲۰۰ پیکسل تا روی صفحه‌های پرتراکم تیز بماند.</span>
+                                <span x-show="input.value" class="flex items-center gap-1.5 text-xs">
+                                    <input type="checkbox" x-model="removeImage" @change="if (removeImage) { files[input.name] = null; $el.closest('label').querySelector('[data-inline-file]').value = '' }">
+                                    حذف نشان
+                                </span>
+                            </span>
+                        </template>
+                        <template x-if="input.input === 'checkbox'">
+                            <span class="flex items-center gap-1.5 text-xs">
+                                <input type="checkbox" :checked="values[input.name] === '1'" @change="values[input.name] = $event.target.checked ? '1' : ''">
+                                <span x-text="input.label"></span>
+                            </span>
+                        </template>
+                        <template x-if="!['textarea', 'lines', 'image', 'checkbox'].includes(input.input)">
                             <input type="text" x-model="values[input.name]" @keydown.enter.prevent="save()" :inputmode="input.input === 'year' ? 'numeric' : null" :class="input.input === 'year' && 'font-mono !w-32'" class="{{ $inputClass }}">
                         </template>
                         <span x-show="errors[input.name]" x-text="errors[input.name]" class="text-xs text-red-600 dark:text-red-400 font-bold"></span>

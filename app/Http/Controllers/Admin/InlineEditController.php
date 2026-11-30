@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Jobs\ReindexWorks;
 use App\Models\AuditLog;
+use App\Models\Library;
 use App\Models\SourceEntry;
 use App\Models\Subject;
 use App\Support\EditMode;
@@ -33,7 +34,10 @@ class InlineEditController extends Controller
         $model = $class::findOrFail($request->integer('id'));
 
         $rules = [];
-        foreach (array_intersect_key($defs, (array) $request->input('values')) as $column => [, , $columnRules]) {
+        foreach (array_intersect_key($defs, (array) $request->input('values')) as $column => [, $input, $columnRules]) {
+            if ($input === 'image') {
+                continue; // a file: InlineEditController::logo
+            }
             $rules["values.{$column}"] = $columnRules;
         }
         abort_if(! $rules, 422, 'ستونی برای ویرایش فرستاده نشد.');
@@ -46,6 +50,14 @@ class InlineEditController extends Controller
             fn ($v) => ($v = trim(str_replace(["\r\n", "\r"], "\n", (string) $v))) === '' ? null : $v,
             $request->validate($rules, ['values.name.unique' => 'موضوعی با همین نام هست؛ برای یکی کردن، ابزار ادغام موضوع‌ها را به کار ببرید.'])['values']
         );
+        // a list kept one item per line (a library's other names, as the panel's form keeps them), and a switch
+        foreach ($values as $column => $value) {
+            $values[$column] = match ($defs[$column][1]) {
+                'lines' => array_values(array_unique(array_filter(array_map('trim', preg_split('/\R/u', (string) $value))))) ?: null,
+                'checkbox' => (bool) $value,
+                default => $value,
+            };
+        }
         // the keys of the metadata go into its column, an emptied one dropped as the panel's form does
         $meta = array_filter($values, fn ($c) => str_starts_with($c, EditMode::META_PREFIX), ARRAY_FILTER_USE_KEY);
         $values = array_diff_key($values, $meta);
@@ -86,6 +98,10 @@ class InlineEditController extends Controller
             ]);
         });
 
+        // the copies carry the library's name (LibraryController::update)
+        if ($log && $model instanceof Library && isset($log->new_values['name'])) {
+            $model->syncManuscriptCopies();
+        }
         // a subject's name is in the search documents of its works and of their copies
         if ($log && $model instanceof Subject && isset($log->new_values['name'])) {
             ReindexWorks::dispatch($model->works()->pluck('works.id')->all());
@@ -96,5 +112,52 @@ class InlineEditController extends Controller
             'log_id' => $log?->id,
             'values' => collect($defs)->keys()->mapWithKeys(fn ($c) => [$c => EditMode::value($model->fresh(), $c)])->all(),
         ]);
+    }
+
+    /**
+     * A library's logo from its page (step 14.476): a new image, its plate, or none. The previous file stays on the
+     * disk, so «بازگردانی» and the audit log can put it back; the panel's form (LibraryController::update) drops it.
+     */
+    public function logo(Request $request)
+    {
+        abort_unless($request->user()->can(EditMode::TARGETS['library'][1]), 403);
+        $validated = $request->validate([
+            'id' => 'required|integer',
+            // No SVG: it can carry scripts and would be served from our own origin
+            'logo' => 'nullable|file|mimes:png,jpg,jpeg,webp,gif|max:2048',
+            'logo_on_dark' => 'nullable|boolean',
+            'remove_logo' => 'nullable|boolean',
+        ], ['logo.mimes' => 'نشان باید PNG، JPG، WebP یا GIF باشد.', 'logo.max' => 'نشان نباید بیش از ۲ مگابایت باشد.']);
+        $library = Library::findOrFail($validated['id']);
+        $columns = ['logo_path', 'logo_width', 'logo_height', 'logo_on_dark'];
+        $old = $library->only($columns);
+
+        $library->logo_on_dark = (bool) ($validated['logo_on_dark'] ?? false);
+        if ($request->hasFile('logo')) {
+            $file = $request->file('logo');
+            [$library->logo_width, $library->logo_height] = @getimagesize($file->getRealPath()) ?: [null, null];
+            $library->logo_path = \Illuminate\Support\Facades\Storage::disk('public')->putFileAs(
+                'libraries/logos', $file, "library_{$library->id}_" . now()->format('YmdHis') . '_' . Str::random(4) . '.' . strtolower($file->extension() ?: 'png')
+            );
+        } elseif ($request->boolean('remove_logo')) {
+            $library->forceFill(['logo_path' => null, 'logo_width' => null, 'logo_height' => null]);
+        }
+
+        $log = null;
+        if ($library->isDirty()) {
+            $library->save();
+            $new = array_intersect_key($library->only($columns), $library->getChanges());
+            $log = AuditLog::create([
+                'user_id' => $request->user()->id,
+                'auditable_type' => Library::class,
+                'auditable_id' => $library->id,
+                'action' => 'update',
+                'old_values' => array_intersect_key($old, $new),
+                'new_values' => $new,
+                'ip_address' => $request->ip(),
+            ]);
+        }
+
+        return response()->json(['message' => $log ? 'نشان ذخیره شد.' : 'تغییری نبود.', 'log_id' => $log?->id]);
     }
 }

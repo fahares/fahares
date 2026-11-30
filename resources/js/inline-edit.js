@@ -9,6 +9,8 @@ export default (config) => ({
     open: false,
     editor: null,
     values: {},
+    files: {},
+    removeImage: false,
     pos: { top: 0, left: 0, width: 420 },
     errors: {},
     saving: false,
@@ -23,10 +25,12 @@ export default (config) => ({
     start(editor) {
         this.editor = editor;
         this.values = Object.fromEntries(editor.inputs.map((i) => [i.name, i.value]));
+        this.files = {};
+        this.removeImage = false;
         this.errors = {};
         this.place();
         this.open = true;
-        this.$nextTick(() => this.$refs.inputs?.querySelector('input, textarea')?.focus());
+        this.$nextTick(() => this.$refs.inputs?.querySelector('input:not([type=checkbox]), textarea')?.focus());
     },
 
     // Fixed under the ✎'s block, kept there while the page scrolls
@@ -51,7 +55,7 @@ export default (config) => ({
         this.errors = {};
         const editor = this.editor;
         try {
-            const res = await fetch(this.config.url, {
+            const res = editor.inputs.some((i) => i.input === 'image') ? await this.upload(editor) : await fetch(this.config.url, {
                 method: 'POST',
                 headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': this.config.csrf },
                 body: JSON.stringify({ target: editor.target, id: editor.id, values: this.values }),
@@ -71,6 +75,20 @@ export default (config) => ({
             this.errors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
         }
         this.saving = false;
+    },
+
+    // A library's logo (step 14.476): the file, its plate and «حذف نشان» as a form to admin.inline.logo
+    upload(editor) {
+        const form = new FormData();
+        form.append('id', editor.id);
+        form.append('logo_on_dark', this.values.logo_on_dark === '1' ? '1' : '0');
+        form.append('remove_logo', this.removeImage ? '1' : '0');
+        if (this.files.logo) form.append('logo', this.files.logo);
+        return fetch(this.config.logoUrl, {
+            method: 'POST',
+            headers: { Accept: 'application/json', 'X-CSRF-TOKEN': this.config.csrf },
+            body: form,
+        });
     },
 
     // The block around each ✎ of this editor, from the page as the server now renders it; the ✎ carries its values

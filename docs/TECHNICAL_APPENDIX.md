@@ -15187,3 +15187,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `PageViews::tag()`: payload `[type, ref, member, now()->getTimestamp(), bin2hex(random_bytes(6))]`. `recordBeacon()` تنها پنج‌جزئی را می‌پذیرد، با سن میان −۶۰ و `TAG_LIFETIME` (۱۸۰۰ ثانیه)، و nonce را جزء هشتم سطر بافر می‌نویسد.
 - `PageViews::load()`: زیر `flock` روی `seen.lock` در `visits.buffer`، nonceهای `seen-{امروز}` و `seen-{دیروز}` را می‌خواند (`seenNonces()`)، سطر با nonce دیده‌شده را کنار می‌گذارد و nonceهای تازه را به `seen-{امروز}` می‌افزاید. سطر هفت‌جزئی (پیش از این گام) بی سنجش بار می‌شود. `flush()` پرونده‌های `seen-*` پیش از دیروز را پاک می‌کند.
 - آزمون: `VisitStatsTest::test_a_tag_sent_again_counts_once_and_an_old_tag_not_at_all`، شامل تکرار در یک پرونده و میان دو بار کردن، باز کردن دوم صفحه، `travel(TAG_LIFETIME + 60)`، سطر هفت‌جزئی و پاک شدن `seen-` کهنه.
+
+### گام ۱۴.۴۷۶: کتابخانه در `EditMode`
+
+- `EditMode::TARGETS['library']`: مجوز `libraries.edit`؛ ستون‌های `name` (text)، `aliases` (نوع تازۀ `lines`)، `logo` (نوع تازۀ `image`) و `logo_on_dark` (نوع تازۀ `checkbox`). `libraries.edit` به `PERMISSIONS` افزوده شد. `value()` آرایه را با سطر، بولی را `'1'`/`''` و `logo` را `logo_url` می‌دهد.
+- `InlineEditController::update`: ستون `image` را نمی‌پذیرد. `lines` مانند `LibraryController::update` به آرایۀ یکتا و بی‌خالی (یا null) و `checkbox` به bool تبدیل می‌شود. تغییر `name` کتابخانه `syncManuscriptCopies()` را صدا می‌زند؛ بازگردانی از `AuditLogController::rollbackUpdate` همین کار را می‌کند.
+- `InlineEditController::logo` (`POST admin/inline-edit/logo`، `admin.inline.logo`): فرم چندبخشی `id`، `logo` (png/jpg/jpeg/webp/gif، ۲ مگابایت)، `logo_on_dark`، `remove_logo`. فایل با نام `library_{id}_{YmdHis}_{4 حرف}.{ext}` ذخیره می‌شود و فایل پیشین می‌ماند. لاگ `update` ستون‌های تغییرکردۀ `logo_path`، `logo_width`، `logo_height` و `logo_on_dark` را دارد، پس `undoDirectEdit` آن را برمی‌گرداند. فایل‌های جاافتاده در `libraries/logos` پاک‌سازی خودکار ندارند.
+- `inline-edit.js`: `upload()` برای ویرایشگری که ورودی `image` دارد، `files` و `removeImage`. `inline-desk.blade.php`: textarea برای `lines`، پیش‌نمایش و انتخاب فایل و «حذف نشان» برای `image`، و checkbox.
+- `libraries/show.blade.php`: نشان و ردیف نام‌ها هر کدام `data-edit-block` و مداد دارند. در حالت ویرایش، اگر نشان یا نام دیگری نباشد، «ثبت نشده» نشان داده می‌شود.
+- آزمون: `LibraryEditModeTest` (۴ آزمون): مداد فقط برای دارندۀ مجوز، نام‌های سطربه‌سطر و رسیدن نام کوتاه به نسخه و بازگردانی، آپلود و جایگزینی و بازگردانی و حذف نشان، رد SVG و کاربر بی‌مجوز.
+

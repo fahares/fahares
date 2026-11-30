@@ -18,7 +18,13 @@
 
     <!-- LIBRARY HEADER -->
     <header class="text-center grid justify-items-center gap-2 pb-6">
-        <x-library-logo :library="$library" size="lg" class="mb-2" />
+        @php $editLibrary = fn (array $columns, ?string $label = null) => \App\Support\EditMode::editor('library', $library, $columns, $label); @endphp
+        {{-- the logo and the other names, in place in the edit mode (step 14.476) --}}
+        <div data-edit-block class="inline-flex items-start gap-1.5 mb-2">
+            <x-library-logo :library="$library" size="lg" />
+            @unless($library->logo_url)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>نشان: ثبت نشده</span>@endunless
+            <x-edit.pencil :editor="$editLibrary(['logo', 'logo_on_dark'], 'نشان کتابخانه')" />
+        </div>
         <p class="text-xs font-bold text-cinnabar">کتابخانه و مرکز نگهداری</p>
         <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">
             <x-suggest.centered name="full_name">{{ $library->display_name }}</x-suggest.centered>
@@ -36,12 +42,15 @@
                 <a href="{{ route('insights.topic', 'libraries') }}#firsthand" class="text-cinnabar hover:underline">دربارۀ این رقم</a>
             </p>
         @endif
-        @if($library->full_name || $library->aliases)
-            <div class="flex flex-wrap justify-center items-center gap-1.5 mt-1">
+        @php $namesEditor = $editLibrary(['name', 'aliases'], 'نام کوتاه و نام‌های دیگر'); @endphp
+        @if($library->full_name || $library->aliases || $namesEditor)
+            <div data-edit-block class="flex flex-wrap justify-center items-center gap-1.5 mt-1" @unless($library->full_name || $library->aliases) x-show="$store.edit.on" x-cloak @endunless>
                 @if($library->full_name)<x-ui.chip title="نام کوتاه در فهرست‌ها">{{ $library->short_name }}</x-ui.chip>@endif
                 @foreach($library->aliases ?? [] as $alias)
                     <x-ui.chip title="نام دیگر">{{ $alias }}</x-ui.chip>
                 @endforeach
+                @unless($library->aliases)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>نام دیگری ثبت نشده</span>@endunless
+                <x-edit.pencil :editor="$namesEditor" />
             </div>
         @endif
     </header>

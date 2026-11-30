@@ -329,6 +329,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/suggestions/direct-edit/{log}/undo', [AdminSuggestionController::class, 'undoDirectEdit'])->whereNumber('log')->name('suggestions.direct-edit.undo');
     // the edit mode's columns outside the registry: a cataloger, a subject, a source entry's text (backlog item 67, step 14.459)
     Route::post('/inline-edit', [\App\Http\Controllers\Admin\InlineEditController::class, 'update'])->name('inline.update');
+    Route::post('/inline-edit/logo', [\App\Http\Controllers\Admin\InlineEditController::class, 'logo'])->name('inline.logo');
     // ...or filed as an adopted reading with its source; that adopts, so it needs the review permission too (backlog item 67)
     Route::post('/suggestions/direct-reading', [AdminSuggestionController::class, 'directReading'])->middleware(['can:suggestions.direct_edit', 'can:suggestions.review'])->name('suggestions.direct-reading');
 
