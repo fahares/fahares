@@ -15257,3 +15257,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (`fahares_prod`، پشتیبان `fahares-db-20261130-034702`):** dry run `Would flag 16289`، `--apply` `Flagged 16289`، اجرای دوم `already 16289`. پس از آن ۱۶٬۲۹۲ نسخه پرچم دارند (با ۳ نسخۀ گام ۹.۲) و ۱۶٬۲۸۹ ردیف ممیزی.
 - **آزمون:** `MarkDistinctCopiesCommandTest` (۳ آزمون): نوشتن تنها برای نسخه با کلید درست، نگه‌داشتن باقی `metadata`، ممیزی، لاگ و اجرای دوم؛ رد فایل بی کلید؛ `copyMetadata`.
 
+### گام ۱۴.۴۸۰: تخمین در `dedications`
+- `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
+- `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
+

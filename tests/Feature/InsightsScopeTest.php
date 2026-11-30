@@ -324,6 +324,12 @@ class InsightsScopeTest extends TestCase
         $this->assertSame([4, 80.0, 3, 1, 3], [$dd['works'], $dd['coverage'], $dd['names'], $dd['linked'], $dd['linked_works']]);
         $thirteenth = collect($dd['centuries'])->firstWhere('century', 13);
         $this->assertSame([4, 4], [$thirteenth['works'], $thirteenth['count']]);
+        // The work of no date has an estimate within the same century: counted apart, for the share with estimates (step 14.480)
+        $this->assertSame([0, 0, 100.0], [$thirteenth['estimated_works'], $thirteenth['estimated_count'], $thirteenth['with_estimates_share']]);
+        \Illuminate\Support\Facades\DB::table('date_estimates')->insert(['subject_type' => 'work', 'subject_id' => $other->id, 'field' => 'composition', 'year_from' => 1210, 'year_to' => 1260]);
+        $dd = Insights::build(InsightsScope::fromArray(['author' => $author->id]))['dedications'];
+        $thirteenth = collect($dd['centuries'])->firstWhere('century', 13);
+        $this->assertSame([4, 4, 1, 0, 80.0, 1], [$thirteenth['works'], $thirteenth['count'], $thirteenth['estimated_works'], $thirteenth['estimated_count'], $thirteenth['with_estimates_share'], $dd['estimated_works']]);
 
         $this->get(route('people.show', $king) . '?tab=role-dedicatee')->assertOk()->assertSee("activeTab: 'role-dedicatee'", false);
         $this->get(route('people.show', $king) . '?tab=nothing')->assertOk()->assertDontSee("activeTab: 'nothing'", false);
