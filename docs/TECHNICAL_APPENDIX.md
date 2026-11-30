@@ -15225,6 +15225,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - آزمون: `LeftoverReviewQueuesTest`.
   - آزمون نخست: اجرای آزمایشی، پخش میان دو صف، اجرای دوباره، پیوند بخشی و «نام بماند»، و ساختن شخص.
   - آزمون دوم: پر شدن صف شکسته، اصلاح خط و پیوندها، بازگردانی از لاگ، و «درست است».
+- **اجرا در تولید (۹ آذر ۱۴۰۵):**
+  - **پشتیبان:** همۀ ۲٬۷۲۵ ردیف `person_reviews` با tinker و درون همان `prod-run`، در `fahares-sources/backups/step13/step14_477_person_reviews_before_20261130.json.gz` (md5 `6c320b6a…`). `manuscript_reviews` پیش از اجرا خالی بود. برای بازگرداندن، ردیف‌های تازۀ `person_reviews` (`id` بزرگ‌تر از بیشینۀ پشتیبان) و همۀ ردیف‌های `manuscript_reviews` حذف شوند.
+  - **اجرا با `prod-run`:** dry run، سپس `--apply`: `author_link` ۱۹۷ (و ۲۳ از پیش)، `author_name` ۲٬۲۲۷ نام با ۲٬۷۱۱ اثر، و `early_shekasteh` ۸۳. #۱۸۵۶۶۰ بیرون ماند. dry run دوم: `already queued` ۲۲۰، ۲٬۲۲۷ و ۸۳.
 
 ### گام ۱۴.۴۷۸: `fankha_general_references.py` در پیکره
 
