@@ -15197,6 +15197,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `libraries/show.blade.php`: نشان و ردیف نام‌ها هر کدام `data-edit-block` و مداد دارند. در حالت ویرایش، اگر نشان یا نام دیگری نباشد، «ثبت نشده» نشان داده می‌شود.
 - آزمون: `LibraryEditModeTest` (۴ آزمون): مداد فقط برای دارندۀ مجوز، نام‌های سطربه‌سطر و رسیدن نام کوتاه به نسخه و بازگردانی، آپلود و جایگزینی و بازگردانی و حذف نشان، رد SVG و کاربر بی‌مجوز.
 
+### گام ۱۴.۴۷۷: `reviews:queue-leftovers`، `AuthorNameController` و `CopyReviewController`
+
+- `reviews:queue-leftovers {--apply} {--only=authors|shekasteh} {--wider} {--list=}` (`QueueLeftoversCommand`). همه در یک تراکنش.
+  - **authors:** اثرهای `author_id IS NULL` با `author_name` را، مانند `works:link-named-authors`، با `LinkNamedAuthorsCommand::key()` گروه می‌کند.
+    - اگر درست یک `Person` با یکی از نگارش‌های نام باشد، هر اثر یک `PersonReview` از نوع `author_link` می‌گیرد، با کلید `author_link:work:{id}`. این نوع را `AuthorLinkQueue` و `AuthorLinkController` می‌خوانند. اگر کلید باشد، با هر وضعی، چیزی ساخته نمی‌شود.
+    - وگرنه نام یک `PersonReview` از نوع تازۀ `author_name` می‌گیرد، با کلید `name:{key}`. کلید بلندتر از ۱۵۰ نویسه با md5 کوتاه می‌شود. در `person_ids` هم‌نام‌ها می‌آیند، به ترتیب `works_count`. اگر هم‌نامی نباشد، تا ۵ شخص از نمایۀ `PersonNameMatcher` می‌آیند، یعنی کسانی که این نام، نام یا نام دیگرشان است. `suggestion` چنین است: `{name, spellings, work_ids, candidates: namesakes|near|null, source}`. موردِ باز در اجرای دوباره `work_ids` تازه را به خود می‌افزاید.
+    - `RecordCreator::personDuplicates()` برای هر نام نمایۀ همۀ اشخاص را از نو می‌سازد. برای ۲٬۳۷۵ نام بیش از ده دقیقه طول کشید. دستور یک `PersonNameMatcher` را برای همه به کار می‌برد و اجرا ۶ ثانیه شد.
+  - **shekasteh:** شناسه‌ها از پیوندهای `/manuscripts/{id}` در `docs/review-shekasteh-before-11th-century.md` خوانده می‌شوند. هنوز باید `script_names LIKE '%شکسته%'` باشد، و `copy_date_hijri_year <= 1000` (یا اگر سال نیست، `copy_date_to <= 1000`). `--wider` همۀ نسخه‌های دیگر با همین شرط را هم می‌برد.
+  - هر نسخه یک `ManuscriptReview` از نوع `early_shekasteh` می‌گیرد، با کلید `manuscript:{id}` و `suggestion` به شکل `{script_names, copy_date_raw, year, list: item54|wider, source}`.
+- جدول تازۀ `manuscript_reviews`: `type`، `key` (یکتا با `type`)، `manuscript_id` (nullOnDelete)، `reason`، `suggestion`، `status` (`open|deferred|fixed|kept|gone`)، `decision`، `decided_by` و `decided_at`. مدل آن `ManuscriptReview` است. `PersonReview::STATUSES` وضع `kept` («نام بماند») را گرفت.
+- `AuthorNameController` (`admin/author-names`، `can:structure.link`):
+  - `index`: سه زبانۀ «در انتظار»، «بعداً» و «تصمیم‌گرفته»؛ جست‌وجو در `key`؛ `candidates=1`؛ ترتیب از بیشترین اثر.
+  - `link(person_id, work_ids[])`.
+  - `create(name, death_year_hijri?, century_hijri?, work_ids[])`: افزون بر آن `people.edit` می‌خواهد و از `RecordCreator::createPerson` می‌سازد. لاگ `create` شخص را هم ثبت می‌کند.
+  - `status(kept|deferred|open)`.
+  - پیوند از راه `ContributorRelations::set` است. لاگ `verify` اثر چنین است: old برابر `$result['old'] + author_id: null`، و new برابر `$result['new'] + review: author_name:{id}`. این همان شکل `works:link-named-authors` است.
+  - مورد تا اثری بی‌پدیدآور دارد باز می‌ماند. اثرهای باز `openWorks()`اند: `work_ids`ی که هنوز `author_id` ندارند و `TRIM(author_name)`شان یکی از `spellings` است. `decision.links[]` هر پیوند را نگه می‌دارد و «نام بماند» در `kept_work_ids` می‌آید.
+- `CopyReviewController` (`admin/copy-reviews`، `can:suggestions.review`):
+  - `fix(script_names, copy_date_raw, hijri_year)` فقط آنچه را عوض شده می‌نویسد. هر دو از راه `SuggestionApplier::apply` با فیلدهای رجیستری `script_names` و `copy_date_raw` نوشته می‌شوند.
+  - سپس `CopyScripts::sync` پیوندهای `manuscript_script` را از `ScriptNameCleaner::clean()['scripts']` بازمی‌نویسد، مانند `ManuscriptCreator`، و `manuscripts_count` خط‌ها را بازمی‌شمارد.
+  - لاگ `verify` نسخه پیوندهای پیشین و پسین را در `script_links` نگه می‌دارد. `AuditLogController::rollbackVerify` آن را با `CopyScripts::restore` برمی‌گرداند. پیش از این گام، اصلاح `script_names` با پیشنهاد پیوندها را عوض نمی‌کرد.
+  - `status(kept)` لاگ `review` بی‌بازگردانی دارد.
+  - `choices()` «شکسته»، «نستعلیق شکسته» یا «شکسته نستعلیق» را با `SCRIPT_CHOICES` جایگزین می‌کند: شکسته تعلیق، تعلیق، نستعلیق و نسخ. خوانشی که دستی را دو بار نام ببرد کنار می‌رود.
+  - برگه‌های فنخا از `fankhaEntry` خوانده می‌شوند: `page_start` و نشانه‌های `<!-- page: N -->` درون `copy_text`.
+- `ReviewQueues`: «پدیدآور بی‌شخص» (people، soft) و «شکسته پیش از قرن ۱۱» (works، soft).
+- آزمون: `LeftoverReviewQueuesTest`.
+  - آزمون نخست: اجرای آزمایشی، پخش میان دو صف، اجرای دوباره، پیوند بخشی و «نام بماند»، و ساختن شخص.
+  - آزمون دوم: پر شدن صف شکسته، اصلاح خط و پیوندها، بازگردانی از لاگ، و «درست است».
+
 ### گام ۱۴.۴۷۸: `fankha_general_references.py` در پیکره
 
 - مخزن `fahares-corpus`، شاخۀ `claude/item41-general-references`، کامیت `986735e`. پارسری برای `catalogs/fankha_catalogs_parsed.json` در مخزن نبود و فایل یک بار بیرون از آن ساخته شده بود. اسکریپت تازه همین فایل را می‌خواند و بازنویسی می‌کند (`--write`؛ بی آن فقط فهرست را چاپ می‌کند).

@@ -516,6 +516,9 @@ class AuditLogController extends Controller
         // a work's subjects or languages a reviewer wrote: the links go back with the wording (step 14.415)
         $termLinks = $old['term_links'] ?? null;
         unset($old['term_links']);
+        // a copy's script links a reviewer's «نوع خط» rewrote (step 14.477) go back with the wording
+        $scriptLinks = $old['script_links'] ?? null;
+        unset($old['script_links']);
         if ($relationRow = $log->new_values['added_record_relation'] ?? null) {
             $made = $relationRow['table'] === 'work_relations' ? DB::table('work_relations')->where('id', $relationRow['id'])->value('work_id') : null;
             DB::table($relationRow['table'])->where('id', $relationRow['id'])->delete();
@@ -555,6 +558,10 @@ class AuditLogController extends Controller
         }
         if ($old) {
             $target->forceFill($old)->save();
+        }
+        if (is_array($scriptLinks) && $target instanceof Manuscript) {
+            \App\Support\CopyScripts::restore($target->id, $scriptLinks);
+            $target->searchable();
         }
         if ($termLinks && $target instanceof Work) {
             \App\Support\WorkTerms::restore($target, $termLinks);
