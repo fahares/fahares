@@ -138,7 +138,10 @@ class PhotoSeriesTest extends TestCase
         // the photocopy shows its series beside a number written without it; a number with the mark does not repeat it
         $this->get(route('manuscripts.show', Manuscript::find($book)))->assertOk()->assertSee('data-series-mark', false);
         $this->assertNull(Manuscript::find($p2)->seriesMark());
-        $this->get(route('manuscripts.show', Manuscript::find($p2)))->assertOk()->assertSee('رساله‌های این مجموعه');
-        $this->get(route('manuscripts.show', Manuscript::find($m1)))->assertOk()->assertDontSee('data-series-mark', false);
+        // the shelfmark column of the collection's list is wide enough for the mark (step 14.495)
+        $this->get(route('manuscripts.show', Manuscript::find($p2)))->assertOk()->assertSee('رساله‌های این مجموعه')
+            ->assertSee('shrink-0 min-w-24 whitespace-nowrap', false);
+        $this->get(route('manuscripts.show', Manuscript::find($m1)))->assertOk()->assertDontSee('data-series-mark', false)
+            ->assertSee('shrink-0 min-w-16 whitespace-nowrap', false);
     }
 }

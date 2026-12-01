@@ -90,11 +90,14 @@
             @endif
             <h3 class="text-xs font-bold text-muted mb-2">رساله‌های این مجموعه</h3>
         @endif
+        {{-- the shelfmark column grows with its text (a series mark such as «عکسی» does not fit 4rem) and is wider
+             when a mark is there, so the titles stay in line (step 14.495) --}}
+        @php $shelfCol = $siblings->contains(fn ($s) => $s->seriesMark()) ? 'min-w-24' : 'min-w-16'; @endphp
         <ol class="divide-y divide-line text-sm border-y border-line">
             @foreach($siblings as $i => $m)
                 @php $current = $m->is($manuscript); @endphp
                 <li @if($i >= 12) x-show="all" x-cloak @endif class="py-2 flex items-baseline gap-3 {{ $current ? 'font-bold' : '' }}">
-                    <span class="shrink-0 w-16 text-muted tabular-nums"><span dir="ltr">{{ \App\Support\Fa::digits($m->shelfmark) }}</span><x-series-mark :manuscript="$m" /></span>
+                    <span class="shrink-0 {{ $shelfCol }} whitespace-nowrap text-muted tabular-nums"><span dir="ltr">{{ \App\Support\Fa::digits($m->shelfmark) }}</span><x-series-mark :manuscript="$m" /></span>
                     <span class="flex-1 min-w-0">
                         @if($current)
                             <span class="text-ink">{{ $m->work?->primary_title ?? 'نسخه' }}</span>
