@@ -140,7 +140,7 @@ class NumberedCopyCatalogueTest extends TestCase
         $this->assertSame(SourceEntry::TEXT_NONE, $broken->fresh()->text_status);
 
         $this->artisan('sources:take-texts', ['source' => $source->code, '--extractor' => 'numbered_copies'])
-            ->expectsTable(['', 'count'], [['without text', '4'], ['no page or pages', '0'], ['not found', '1'], ['taken', '3'], ['page from the citation', '0'], ['by a misprint', '1'], ['address changed', '2']])
+            ->expectsTable(['', 'count'], [['without text', '4'], ['no page or pages', '0'], ['not found', '1'], ['taken', '3'], ['page from the citation', '0'], ['volume or page moved', '0'], ['by a misprint', '1'], ['address changed', '2']])
             ->assertSuccessful();
         $this->assertSame('numbered_copies', $source->fresh()->extractor);
         $broken->refresh();
@@ -148,6 +148,9 @@ class NumberedCopyCatalogueTest extends TestCase
         $this->assertStringStartsWith('حاشیة شرح الفناری', $broken->entry_text);
         $this->assertSame([1480, 1488, 4408], [$far->fresh()->page_start, $far->fresh()->shelfmark_page, $far->fresh()->entry_number]);
         $this->assertSame(4523, $misprint->fresh()->entry_number);
+        // the viewer opens the page the copy stands on, eight pages after its work's heading (backlog item 140)
+        $this->assertSame(1488, $far->fresh()->viewer()['page']);
+        $this->assertSame(1495, $broken->fresh()->viewer()['page']);
         $this->assertSame(SourceEntry::TEXT_NONE, $missing->fresh()->text_status);
         $this->assertSame('متن داور', $edited->fresh()->entry_text);
         // each change rolls back from the audit log
@@ -157,7 +160,7 @@ class NumberedCopyCatalogueTest extends TestCase
 
         // a second run has nothing to take
         $this->artisan('sources:take-texts', ['source' => $source->code])
-            ->expectsTable(['', 'count'], [['without text', '1'], ['no page or pages', '0'], ['not found', '1'], ['taken', '0'], ['page from the citation', '0'], ['by a misprint', '0'], ['address changed', '0']])
+            ->expectsTable(['', 'count'], [['without text', '1'], ['no page or pages', '0'], ['not found', '1'], ['taken', '0'], ['page from the citation', '0'], ['volume or page moved', '0'], ['by a misprint', '0'], ['address changed', '0']])
             ->assertSuccessful();
 
         // the page view links the copy eight pages after its work's heading, and the heading where it stands
@@ -166,5 +169,47 @@ class NumberedCopyCatalogueTest extends TestCase
             ->assertSee('<a href="' . route('manuscripts.show', $far->citable) . '" class="book-sheet__mark book-sheet__mark--manuscript"', false);
         $this->get("/sources/{$source->code}/3/page/1495")->assertOk()->assertSee('آثار این صفحه', false)
             ->assertSee('<a href="' . route('works.show', $broken->citable->work) . '" class="book-sheet__mark book-sheet__mark--work"', false);
+    }
+
+    /**
+     * Backlog item 140: a page outside the entry's volume is read in the volume that holds it, a page whose last digit
+     * fell off at the one page of its volume that begins with it and shows the copy, and an entry with no page through
+     * its whole volume; each move rolls back from the audit log.
+     */
+    public function test_the_command_finds_a_copy_whose_page_is_outside_its_volume()
+    {
+        $library = Library::create(['name' => 'گلپایگانی', 'city' => 'قم', 'slug' => 'golpaygani-' . uniqid()]);
+        $source = Source::create(['code' => 'catalogue-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست گلپایگانی', 'library_id' => $library->id, 'extractor' => 'numbered_copies']);
+        $v3 = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 3, 'facsimile_code' => 'golpaygani-test', 'page_first' => 1101, 'page_last' => 1782]);
+        $v4 = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 4, 'facsimile_code' => 'golpaygani-test', 'page_first' => 1783, 'page_last' => 2366]);
+        foreach (self::PAGES as $page => $text) {
+            DB::table('source_pages')->insert(['source_volume_id' => $v3->id, 'page' => $page, 'text' => $text]);
+        }
+        DB::table('source_pages')->insert(['source_volume_id' => $v4->id, 'page' => 1884, 'text' => "دیوان زرگر (شعر- فارسی)\n۹۰۰۱) نسخه شماره: ۲۶۸۴-۱۴/۱۳۴\nنسخ، بی کا، ۱۰برگ، ۱۵ سطر ، ۱۵×۲۱سم\n"]);
+        $cite = function (string $shelfmark, ?int $page) use ($library, $source, $v3) {
+            $work = Work::create(['primary_title' => 'اثر ' . $shelfmark, 'clean_title' => 'اثر ' . $shelfmark, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+            $copy = Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1]);
+
+            return SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $source->id, 'source_volume_id' => $v3->id,
+                'volume_number' => 3, 'page_start' => $page, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_FANKHA_CITATION,
+                'status' => SourceEntry::STATUS_UNVERIFIED, 'citation_text' => "[ف: 3-{$page}]"]);
+        };
+        $other = $cite('2684-14/134', 1884);   // «[ف: 3-1884]»: page 1884 is in vol. 4
+        $short = $cite('2608/3-14/58', 149);   // «[ف: 3-149]» for p. 1495
+        $bare = $cite('1756/5-10/66', null);   // no page at all
+        $lost = $cite('9999-1/1', 150);        // no page of vol. 3 begins with 150 and shows it
+
+        $this->artisan('sources:take-texts', ['source' => $source->code])
+            ->expectsTable(['', 'count'], [['without text', '4'], ['no page or pages', '0'], ['not found', '1'], ['taken', '3'], ['page from the citation', '0'], ['volume or page moved', '3'], ['by a misprint', '0'], ['address changed', '0']])
+            ->assertSuccessful();
+        $other->refresh();
+        $this->assertSame([$v4->id, 4, 1884, 4, SourceEntry::TEXT_AUTO], [$other->source_volume_id, $other->volume_number, $other->page_start, $other->text_volume_number, $other->text_status]);
+        $this->assertSame([3, 1495, 4523], [$short->fresh()->volume_number, $short->fresh()->page_start, $short->fresh()->entry_number]);
+        $this->assertSame([1495, 4525], [$bare->fresh()->page_start, $bare->fresh()->entry_number]);
+        $this->assertSame([SourceEntry::TEXT_NONE, 150], [$lost->fresh()->text_status, $lost->fresh()->page_start]);
+
+        $log = AuditLog::where('auditable_type', SourceEntry::class)->where('auditable_id', $other->id)->latest('id')->firstOrFail();
+        $this->assertSame([$v3->id, 3, 1884], [$log->old_values['source_volume_id'], $log->old_values['volume_number'], $log->old_values['page_start']]);
+        $this->assertSame($v4->id, $log->new_values['source_volume_id']);
     }
 }

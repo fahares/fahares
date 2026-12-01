@@ -48,6 +48,8 @@
             @endif
             @if($cataloger->person)<x-ui.chip :href="route('people.show', $cataloger->person)" tone="accent">مدخل در اشخاص فهارس</x-ui.chip>@endif
         </div>
+        {{-- a personal website and other links (step 14.482, backlog item 180) --}}
+        <x-external-links :record="$cataloger" :editor="$edit(['links'], 'پیوندهای فهرست‌نگار')" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>

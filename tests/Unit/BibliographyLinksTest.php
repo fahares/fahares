@@ -380,9 +380,20 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([], $cites('نسخه‌های منزوی 1843'));
         $this->assertSame([], $cites('نسخه‌های منزوی موزه ملی پاکستان 388-390'));
         $this->assertSame([], $cites('گنج بخش منزوی 1531'));
-        $this->assertSame([], $cites('فهرست منزوی 1531'));
-        // the فهرستواره is still its own book
+        $this->assertSame([], $cites('گنج بخش، منزوی 2257/3'));
+        $this->assertSame([], $cites('فرهنگ نامه‌ها از علی نقی منزوی 238'));
+        $this->assertSame([], $cites('مقالات منزوی 3630'));
+        // «منزوی» alone and «فهرست منزوی» are this book (backlog item 123)
+        $this->assertSame([['monzavi-nuskhe', 3, 1902]], $cites('منزوی 1902/3'));
+        $this->assertSame([['monzavi-nuskhe', 3, 2587]], $cites('منزوی 2587'));
+        $this->assertSame([['monzavi-nuskhe', 2, 1047]], $cites('فهرست منزوی 1047/2'));
+        $this->assertSame([['monzavi-nuskhe', 6, 4168]], $cites('فهرست فارسی منزوی 4168/6، مکتبة امیرالمؤمنین'));
+        $this->assertSame([['monzavi-nuskhe', 6, 4090], ['monzavi-nuskhe', 6, 4215]], $cites('منزوی 4090/6 و 4215'));
+        $this->assertSame([['monzavi-nuskhe', 1, 551]], $cites('دنا 187/6، منزوی 551/1'));
+        // the فهرستواره is still its own book, also when a comma parts its name from «منزوی»
         $this->assertSame([['monzavi', 5, 3366]], $cites('فهرستواره منزوی 3366/5'));
+        $this->assertSame([['monzavi', 2, 1176]], $cites('فهرستواره، منزوی 1176/2'));
+        $this->assertSame([], array_filter($cites('فهرستواره فارسی، منزوی 2767/4'), fn ($c) => $c[0] === 'monzavi-nuskhe'));
 
         $html = (string) BibliographyLinks::html('نسخه‌های منزوی 3298/2');
         $this->assertStringContainsString('title="دیدن برگۀ فهرست نسخه‌های خطی فارسی، ج ۴، ص ۳۲۹۸"', $html);
@@ -404,6 +415,9 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([['69/13', 'dharia', 13, 69]], $cites('الذریعة 69/13 و 5 نسخه دیگر'));
         $this->assertSame([['69/13', 'dharia', 13, 69]], $cites('الذریعة 69/13 و 1350 ق'));
         $this->assertSame([['4369', 'monzavi-nuskhe', 6, 4369]], $cites('[نسخه‌های منزوی 4369]'));
+        // «منزوی» alone after a mark, but not after a word that says whose book it is
+        $this->assertSame([['1902/3', 'monzavi-nuskhe', 3, 1902]], $cites('[فرهنگ سخنوران 513؛ منزوی 1902/3]'));
+        $this->assertSame([], $cites('[گنج بخش، منزوی 2257/3؛ علی نقی منزوی 238؛ گنج بخش منزوی 1531]'));
     }
 
     public function test_tabaqat_cited_by_century_opens_the_page_of_the_centurys_volume()

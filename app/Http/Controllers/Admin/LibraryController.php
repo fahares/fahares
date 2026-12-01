@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Library;
+use App\Support\ExternalLinks;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -41,7 +42,9 @@ class LibraryController extends Controller
 
     public function update(Request $request, Library $library)
     {
-        $validated = $request->validate([
+        // the external links (step 14.482): their rows trimmed and an empty row dropped before the rules
+        $request->merge(['links' => ExternalLinks::rows($request->input('links'))]);
+        $validated = $request->validate(ExternalLinks::rules(Library::class, 'links') + [
             'name' => 'required|string|max:255',
             'full_name' => 'nullable|string|max:255',
             'city' => 'required|string|max:255',
@@ -52,7 +55,7 @@ class LibraryController extends Controller
             'logo' => 'nullable|file|mimes:png,jpg,jpeg,webp,gif|max:2048',
             'logo_on_dark' => 'boolean',
             'remove_logo' => 'boolean',
-        ]);
+        ], ExternalLinks::messages('links'));
 
         $oldValues = $library->toArray();
 
@@ -65,7 +68,7 @@ class LibraryController extends Controller
             // One other name per line
             'aliases' => array_values(array_unique(array_filter(array_map('trim', preg_split('/\R/u', (string) ($validated['aliases'] ?? '')))))) ?: null,
             'logo_on_dark' => (bool) ($validated['logo_on_dark'] ?? false),
-        ]);
+        ] + ($request->boolean('links_sent') ? ['links' => ExternalLinks::normalize($validated['links'] ?? null)] : []));
 
         // Logos go to the public disk, which is the persistent volume in production
         if ($request->hasFile('logo')) {
