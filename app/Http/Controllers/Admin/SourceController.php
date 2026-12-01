@@ -11,6 +11,7 @@ use App\Models\Library;
 use App\Models\Source;
 use App\Models\SourceVolume;
 use App\Sources\SourceMerger;
+use App\Sources\SourceRegistrar;
 use App\Sources\VolumeEditor;
 use App\Support\EntryColumns;
 use Illuminate\Http\Request;
@@ -134,30 +135,8 @@ class SourceController extends Controller
             return back()->withInput()->withErrors(['last_pages' => 'برای هر جلد یک صفحۀ آخر لازم است، یا هیچ.']);
         }
 
-        $source = DB::transaction(function () use ($v, $last, $request) {
-            $source = Source::create([
-                'code' => $v['code'], 'kind' => $v['kind'], 'rank' => $v['rank'] ?? Source::KIND_RANKS[$v['kind']], 'title' => $v['title'],
-                'short_name' => $v['short_name'] ?? null, 'compiler' => $v['compiler'] ?? null, 'publisher' => $v['publisher'] ?? null,
-                'publication_year' => $v['publication_year'] ?? null, 'edition_label' => $v['edition_label'] ?? null,
-                'edition_of_id' => $v['edition_of_id'] ?? null, 'library_id' => $v['library_id'] ?? null, 'unit' => $v['unit'],
-                'volumes_count' => (int) $v['volumes'], 'metadata' => ['made_by' => 'admin', 'images' => false],
-            ]);
-            $first = 1;
-            for ($n = 1; $n <= (int) $v['volumes']; $n++) {
-                $pages = isset($last[$n - 1]) ? ['page_first' => $first, 'page_last' => $last[$n - 1]] : [];
-                $row = ['volume_number' => $n, 'title' => $v['title'] . ((int) $v['volumes'] > 1 ? ' - جلد ' . $n : ''), 'created_at' => now(), 'updated_at' => now()] + $pages;
-                // a library's catalogue is a catalog volume too, under the same id, which copies are tied to
-                $id = $v['kind'] === Source::KIND_LIBRARY_CATALOGUE
-                    ? DB::table('catalog_volumes')->insertGetId($row + ['library_id' => $v['library_id'] ?? null, 'pages_count' => isset($pages['page_last']) ? $pages['page_last'] - $first + 1 : null])
-                    : null;
-                DB::table('source_volumes')->insert(($id ? ['id' => $id] : []) + $row + ['source_id' => $source->id]);
-                $first = $request->boolean('runs_on') && isset($last[$n - 1]) ? $last[$n - 1] + 1 : 1;
-            }
-            AuditLog::create(['user_id' => auth()->id(), 'auditable_type' => Source::class, 'auditable_id' => $source->id, 'action' => 'create',
-                'old_values' => null, 'new_values' => $source->only(['code', 'kind', 'rank', 'title', 'volumes_count']) + ['last_pages' => $last], 'ip_address' => $request->ip()]);
-
-            return $source;
-        });
+        $source = DB::transaction(fn () => SourceRegistrar::create($v, $last, $request->boolean('runs_on'), ['made_by' => 'admin', 'images' => false],
+            auth()->id(), $request->ip()));
         SourceMerger::forget([$source->id]);
 
         return redirect()->route('admin.sources.citations.create', $source)
@@ -167,14 +146,7 @@ class SourceController extends Controller
     /** @return list<int> the sources whose title is the same once spelling is evened out, or holds it */
     private function similar(string $title): array
     {
-        $plain = fn (string $t) => str_replace(' ', '', SourceMerger::normalize(\App\Sources\CitationForms::normalize(SourceMerger::baseTitle($t))));
-        $mine = $plain($title);
-
-        return Source::get(['id', 'title'])->filter(function ($s) use ($plain, $mine) {
-            $theirs = $plain($s->title);
-
-            return $theirs === $mine || (mb_strlen($mine) >= 6 && (str_contains($theirs, $mine) || str_contains($mine, $theirs) && mb_strlen($theirs) >= 6));
-        })->pluck('id')->all();
+        return SourceRegistrar::similar($title);
     }
 
     public function show(Source $source)
