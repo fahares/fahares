@@ -15667,3 +15667,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش (`fahares_prod`، همۀ `source_pages` با رقم، `inProse($text, $code)`):** پیش ۹۹٬۰۹۵، پس ۱۰۴٬۷۷۸. بر پایۀ (صفحه، منبع ارجاع‌دهنده > منبع) هیچ کاهشی نیست و افزایش ۵٬۶۸۳ است: `fuqaha` ۴٬۰۶۱ (kahhala، zirikli، hadiyya، dharia، kashf، idah)، `masjid-azam-ostadi` ۱٬۵۶۴ (dharia ۱٬۳۷۹)، `fankha` ۴۶، `mosaffa` ۱۰ و `sarkis` ۲. ۱٬۰۴۶ ارجاع جابه‌جا شدند: همان ارجاع که اکنون کل بازه («624-625») متن پیوند است، یا «کشف الظنون 1-33» که پیش‌تر ستون ۱ خوانده می‌شد و اکنون جلد ۱ ستون ۳۳ است.
 - **آزمون:** `BibliographyLinksTest::test_a_dash_pair_after_a_name_in_a_page_text`.
 - **تولید:** `PrintedPage::prose()` پیوندها را هنگام نمایش می‌سازد و کش ندارد. دستور داده‌ای لازم نیست.
+- **اجرای تولید (۱۰ آذر ۱۴۰۵):**
+  - **پشتیبان:** مقدار ۸۳ فیلد پیش از اجرا در `fahares-sources/backups/step13/step14_500_masjid_azam_before_20261201.json.gz` (md5 `5587eb39…`)، خوانده با tinker بی‌قفل.
+  - **اجرا:** یک `prod-run --wait` با فایل تصمیمِ درون ایمیج. اجرای آزمایشی «Would update 77 records»، `--apply` «Updated 77 records»، و اجرای دوم «already 83». `/tmp` کانتینر پاک است.
+
+### گام ۱۴.۵۰۱: `acknowledgments.categories`
+- migration `2026_12_01_200001_acknowledgments_many_categories` ستون JSON `categories` را می‌افزاید، `category` هر ردیف را به `["…"]` می‌برد و `category` و نمایه‌اش را برمی‌دارد. `down` نخستین دسته را برمی‌گرداند.
+- مدل: cast `array`، `inCategory($key)` و `category_labels` به ترتیب `CATEGORIES`. `PageController::thanks` هر دسته را با `inCategory` از همۀ نام‌های نمایان پر می‌کند.
+- پنل: `categories` آرایه‌ای با دست‌کم یک عضو است و به ترتیب `CATEGORIES` و بی‌تکرار ذخیره می‌شود. `position` اکنون یک ترتیب برای کل فهرست است: نام تازه `min - 1` می‌گیرد و `move` در کل فهرست جابه‌جا می‌کند. لاگ ممیزی مقدارهای cast‌شده را نگه می‌دارد (دسته‌ها آرایه، تاریخ `Y-m-d`) تا `rollbackUpdate` با `forceFill` درست برگرداند.
+- **آزمون:** `ThanksPageTest`: نام دودسته‌ای دوبار در صفحه، و ترتیب و بی‌تکراری دسته‌ها و لاگ آن‌ها در ویرایش.
