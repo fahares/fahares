@@ -801,13 +801,13 @@
    "metadata": {
     "facsimile": {
      "files": [
-      "malek/v07.pdf"
+      "_ahamd/leftovers/malek-07.pdf"
      ],
      "leaf_maps": [
-      "malek/v07.map.json"
+      "malek/v07-ahamd.map.json"
      ],
-     "note": "docibox 1114692؛ اسکن چاپ ۱۳۶۹؛ هر برگ دو صفحه‌ی چاپی (راست، سپس چپ)، ۹۶ dpi",
-     "step": "14.145"
+     "note": "هارد ahamd («ملي ملك/07 - مجموعه ها و جنگ ها»، ۴۹۹ تصویر، تک‌صفحه)؛ برگ = صفحه + ۱۰؛ ص ۳ برگ بی‌سرصفحۀ ۱۳؛ جای اسکن ۹۶ dpi docibox 1114692 (گام ۱۴.۱۴۵)",
+     "step": "14.486"
     }
    }
   },
@@ -820,13 +820,13 @@
    "metadata": {
     "facsimile": {
      "files": [
-      "malek/v08.pdf"
+      "_ahamd/leftovers/malek-08.pdf"
      ],
      "leaf_maps": [
-      "malek/v08.map.json"
+      "malek/v08-ahamd.map.json"
      ],
-     "note": "docibox 1114693؛ اسکن چاپ ۱۳۶۹؛ هر برگ دو صفحه‌ی چاپی (راست، سپس چپ)، ۹۶ dpi",
-     "step": "14.145"
+     "note": "هارد ahamd («ملي ملك/08 - مجموعه ها و جنگ ها»، ۵۰۴ تصویر، تک‌صفحه)؛ برگ = صفحه + ۶؛ ص ۱ برگ بی‌سرصفحۀ ۷؛ جای اسکن ۹۶ dpi docibox 1114693 (گام ۱۴.۱۴۵)",
+     "step": "14.486"
     }
    }
   },
