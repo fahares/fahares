@@ -15515,6 +15515,45 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا:** پرونده هنوز منتشر نشده بود، پس درون همان قفل با `tar | prod-run` به `/tmp/c493` رفت و پس از اجرا پاک شد. پیش‌نمایش و اجرا برابر تمرین بودند: «set 20 pages; left 10». اجرای دوم «set 0» داد.
   - **وارسی:** `/m/65591` برگۀ `majlis/v10/p2040` را باز می‌کند و `/m/236289` برگۀ `rasht-hamedan/v01/p1680` را.
 
+### گام ۱۴.۴۹۴: `fankha_bibliography.py` و `sources:import-bibliography-names`
+- **پیکره:**
+  - `catalogs/bibliography_sources.tsv`: `key` (همان `sources.code`)، `registered` (`yes`/`new`)، `kind`، `title`، `short_name`، `authors`، `volumes`، `edition` («?» یعنی چاپ معلوم نیست)، `note`.
+  - `catalogs/bibliography_names.tsv`: `key`، `name` و `new`. `new = yes` نامی است که سایت هنوز نمی‌خواند.
+  - `scripts/fankha_bibliography.py`:
+    - `normalize()` حرف به حرف است (ي/ی، ك/ک، ة/ۀ/ه، أ/إ/آ/ا، ؤ/و، ZWNJ/فاصله، رقم‌ها)، پس جای هر نام در متن اصلی پیدا می‌شود.
+    - نام تنها جایی منبع شمرده می‌شود که ارجاع می‌تواند آغاز شود: آغاز رشته، یا پس از «،»، «؛»، «-»، «(»، «»» یا فاصله. پس از آن هم باید جا، جداکننده یا پایان بیاید. نام بلندتر برتر است.
+    - `places()` این ریخت‌ها را می‌خواند: «ج N ص N»، «page/volume»، «volume: page»، «ص N» و عدد تنها. عدد پس از «ش»، «قرن»، «سال»، «چاپ»… و عدد پیش از «نسخه» جا نیست.
+    - `fit()`: منبع یک‌جلدی جلد ۱ می‌گیرد. «1/55» وقتی تنها ترتیب وارونه جلدی از منبع است، وارونه خوانده می‌شود.
+    - `--write` پروندۀ `json/fankha_bibliography.jsonl` را می‌سازد. `--sample KEY` نمونه‌ها را نشان می‌دهد.
+    - شمارش: ۴۵٬۲۲۲ رشته، ۵۲٬۸۶۵ ارجاع؛ ۳۸٬۷۸۷ رشته (۸۵٫۸٪) منبعی از جدول دارند.
+    - `tests/test_bibliography.py` ده آزمون دارد.
+- **سایت:**
+  - **`CitationForms::pattern()`:**
+    - با regex و نام هر دو، `(?:regex|names)` می‌سازد.
+    - «و» میان واژه‌های نام اختیاری است (`\s?(?:و\s?)?`)، چون `sourceAfter` آن را می‌اندازد.
+    - میان واژه‌ها «،» هم پذیرفته است (`\s?[،,]?\s?`).
+    - الگوهای امروز همه یا regex دارند یا نام، پس خواندنشان عوض نمی‌شود.
+  - **`App\Sources\SourceRegistrar`:** `similar()` و `create()` از `SourceController::store` بیرون آمدند. فهرست کتابخانه، مانند پیش، ردیف `catalog_volumes` با همان id هم می‌گیرد.
+  - **`sources:import-bibliography-names`:** `database/data/bibliography_*.tsv` را، که رونوشت جدول پیکره است، می‌خواند.
+    - **منبع ثبت‌نشده:** با `SourceRegistrar::create` ساخته می‌شود و `metadata.bibliography_table` (`fankha_name`، `edition_known`، `note`) را نگه می‌دارد. سپس `SourceCitationForm` با `citing_source_id = fankha` و `names` می‌گیرد.
+    - **منبع ثبت‌شده:** نام‌های `new = yes` به الگوی بی‌ارجاع‌دهنده‌اش افزوده می‌شوند.
+    - **منبع با عنوان نزدیک:** کنار می‌رود، مگر منبعی از خود جدول باشد یا در `--despite-similar` آمده باشد. «دائرة‌المعارف بزرگ اسلامی» به فهرست‌های کتابخانۀ همان مرکز (#۱۰۰۰۹۰ و #۱۰۰۰۹۱) نزدیک است.
+    - **ذخیره:** مانند `CitationFormController::run`: `CitationFormEditor::run`، `snapshot`، `sync` (با `--now` درجا) و `AuditLog` با `new_values.command`.
+    - **گزینه‌ها:** `--dry-run`، `--only` و `--now`.
+    - `spellings()` «،» نام را فاصله می‌کند و برای «مؤ» ریخت «مو» را هم می‌افزاید.
+- **تمرین روی `fahares_prod`:**
+  - اجرای نخست: `Made 45 sources and 46 forms; 10848 works`. «بروکلمان، ذیل» به عنوان بروکلمان نزدیک بود. پس از اصلاح، اجرای دوم: `Made 1 sources and 1 forms; 164 works`. اجرای سوم: `Made 0`.
+  - در همۀ منبع‌ها `lost 0`.
+  - بیشترین افزوده‌ها: dena ۸٬۶۸۳، mushtarak-pakistan ۸۲۹، amir-najaf ۷۹۵، mosul-awqaf ۴۳۰، sokhanvaran ۳۴۶، baghdad-awqaf ۲۸۸.
+  - `work_bibliography` وصل از ۲۳٬۳۹۴ به ۳۶٬۸۲۱ رسید.
+  - **«unread» بزرگ:** بروکلمان (۴۰۰)، سزگین (۸۱)، فهرست کتب مشایخ (۱۱۶) و برگل (۳۰). صفحۀ تنهای منبع چندجلدی، بی مرز صفحۀ جلدها، جلد نمی‌گیرد.
+- **آزمون:** `ImportBibliographyNamesTest`:
+  - منبع تازه و نام تازۀ منبع ثبت‌شده، و دو منبع چسبیده با «،»؛
+  - پیش‌اجرا و اجرای دوم؛
+  - منبع با عنوان نزدیک؛
+  - سازگاری جدول با `config/bibliography.php`؛
+  - `pattern()`.
+
 ### گام ۱۴.۴۹۵: ستون شمارۀ `manuscript-collection`
 - `resources/views/components/manuscript-collection.blade.php`: `w-16` ستون شماره (شماره در `span[dir=ltr]` و `<x-series-mark>`) به `min-w-16 whitespace-nowrap` بدل شد، و اگر `$siblings->contains(fn ($s) => $s->seriesMark())`، به `min-w-24`. `seriesMark()` از `fankhaEntry` می‌خواند که هر ردیف یک بار بار می‌کند.
 - **آزمون:** `PhotoSeriesTest`: صفحۀ مجموعۀ عکسی `min-w-24` دارد و مجموعۀ بی نشان `min-w-16`.
