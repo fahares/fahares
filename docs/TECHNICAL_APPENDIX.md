@@ -15301,7 +15301,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** `../fahares-sources/backups/step13/step14_483_before.json`، با دو ردیف `manuscripts` (۲۳۵۹۶۹ و ۲۳۷۶۴۳) و رابطه‌هایشان (هیچ ردیفی نبود).
   - **اجرا (`prod-run --wait item71-original`):** اجرای آزمایشی «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Would link 0».
   - **وارسی:** صفحۀ زندۀ `/m/235969` «عکسی یا میکروفیلمِ نمازی ۶۰۹» را با پیوند نشان می‌دهد، `/m/237643` بخش عکسی‌ها را، و `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را. فایلی در `/tmp` کانتینر گذاشته نشد.
-- **پیکره (`12edfbe`):** به خواست کاربر، «سخه» در آغاز سه سطر نسخه به «نسخه» برگشت: ج ۶ سطر ۵۲۴۸، ج ۳۲ سطر ۷۱۳۹، ج ۳۳ سطر ۳۵۰۲۰. فهرست در `reconciliations/fankha_ocr_cut_nuskha_step14_483.tsv`. دیگر سطری با «سخه» آغاز نمی‌شود. متن این سه نسخه در سایت در مورد ۱۲۴ مانده است.
+- **پیکره (`12edfbe`):** به خواست کاربر، «سخه» در آغاز سه سطر نسخه به «نسخه» برگشت: ج ۶ سطر ۵۲۴۸، ج ۳۲ سطر ۷۱۳۹، ج ۳۳ سطر ۳۵۰۲۰. فهرست در `reconciliations/fankha_ocr_cut_nuskha_step14_483.tsv`. دیگر سطری با «سخه» آغاز نمی‌شود. متن این سه نسخه در سایت هم درست شد (پایین).
+- **متن سایت (۱۰ آذر ۱۴۰۵، به خواست کاربر):**
+  - **فایل:** `database/data/fankha_ocr_cut_nuskha_step14_483.json` برای `fahares:patch-text-words`: `copy_text` سه ردیف `source_entries` (118237، 368554، 382321؛ پاره‌های «\nسخه اصل:» و «\nسخه حاضر،») و `text` سه یادداشت نسخه (36551، 240947، 414552؛ با `whole`). نسخه‌ها: 56826، 307143، 320910.
+  - **صفحه‌ها:** برای هر جلد یک `jsonl.gz` با همان یک صفحه، از متن کنونی تولید با همان یک جایگزینی، برای `sources:import-pages fankha … --volume=N` (ج ۶ ص ۱۱۶، ج ۳۲ ص ۲۰۶، ج ۳۳ ص ۶۲۶). این فرمان تنها صفحه‌های داده‌شده را upsert می‌کند.
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_483_texts_before.json`، متن کامل سه صفحه، سه ردیف مدخل و سه یادداشت پیش از اجرا.
+  - **تمرین روی fahares_prod:** «Would update 6»، `--apply` «Updated 6»، اجرای دوم «already 6»؛ سه صفحه «1 pages saved» و در هیچ‌یک «\nسخه» نماند.
+  - **اجرای تولید (`prod-run --wait item71-original`):** بارگذاری درون قفل (`MD5SUMS` برابر)، «Would update 6 records»، `--apply` «Updated 6 records»، سه «1 pages saved»، اجرای دوم «Would update 0». `/tmp/up483` پاک شد.
+  - **وارسی:** صفحه‌های زندۀ `/sources/fankha/6/page/116`، `/32/page/206` و `/33/page/626` و نسخه‌های 56826، 307143 و 320910 «نسخه اصل» و «نسخه حاضر» دارند و «سخه»ی بریده ندارند.
 
 ### گام ۱۴.۴۸۴: `SourceEntry::viewerPage()`، جای تازه در `sources:take-texts`، و «منزوی» تنها
 - **برگۀ نسخه (مورد ۱۴۰):** [`SourceEntry::viewerPage()`](../app/Models/SourceEntry.php) برابر `shelfmark_page` است اگر از `page_start` بزرگ‌تر و حداکثر ۴۰ صفحه پس از آن باشد (همان مرز `PrintedPage::marks`)، و وگرنه `page_start`. `viewer()` و `thumbUrl()` آن را باز می‌کنند. مرز جلد برای `page_start` و برای همین صفحه سنجیده می‌شود.
