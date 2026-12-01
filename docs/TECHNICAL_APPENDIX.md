@@ -15376,3 +15376,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ممیزی: `corpus_update` با `old_values`/`new_values` و `category`.
 - **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
+
+### گام ۱۴.۴۹۱: `compound_mixed_people_step14_491.php` و پارسر v2 2.10.0
+- **اسکریپت (`php artisan tinker database/data/compound_mixed_people_step14_491.php < /dev/null`):** همه در یک تراکنش است. هر گام نخست نام و نسخه‌های شخص را می‌سنجد و اگر نخواند همه را برمی‌گرداند. `DRY=1` در پایان rollback می‌کند. `BACKUP=1` پیش از هر نوشتن، ردیف‌های `people`، `manuscript_people`، `manuscripts` (`scribe_id`، `scribe_name`، `has_other_scribes`)، `work_people` و `person_reviews` مربوط را در یک سطر `BACKUP {json}` چاپ می‌کند.
+  - نام تازه: #57148 و #58788، با صورت پیشین در `wrong_names`. ممیزی `rename`.
+  - `PersonMerger::merge(keepPrintedNames: true)`: #61421 و #49282 در #5796. ردیف‌های تکراری باز `حسینبنمنصورسبزواری` و `judged:5796,61421` به `merged`.
+  - `RecordSplitter::splitPerson`: نسخۀ #30853 از #5796. #325900، #27360 و #241334، و #322775 از #5238. #235995 و #275368 از #3097. ممیزی `split`. ردیف‌های mixed `person:5796`، `person:5238` و `person:3097` به `split`، با شناسه‌های تازه در `decision`.
+  - #56225: ردیف کاتب نسخۀ #245242 به #5796 در `position` ۱، ردیف نام‌تنهای «علی اکبر» در `position` ۰، `scribe_id` تهی و `has_other_scribes`. `EntityRedirect` از 56225 به 5796، سپس حذف.
+  - #3097 به #7829: ردیف کاتب #267270 جابه‌جا شد، و ردیف نام‌تنهای #59319 (`position` ۰) پیوند خورد. ممیزی `move_copy` و `link_copy`.
+- **اجرای آزمایشی:** روی `fahares_prod` و روی پروداکشن، هر دو با `DRY=1`. نتیجه یکسان بود: #5796 با ۲۸ نسخه، #75338 با ۱، #5238 با ۲، دو شخص تازه با ۳ و ۱، #3097 با ۲، #7829 با ۱۲، دو شخص تازه هر کدام با ۱.
+- **پیکره (`fahares-corpus`، شاخۀ `item28-compound-scribes`):** `apply_compound_people(w)` در پایان `parse_work`. کلید جست‌وجو نام بی برچسب صفحه است، با ی/ک فارسی و نیم‌فاصله به‌جای فاصله.
+  - `split` و `others`: هر جزء عضوی از `scribes` با `text_only` و `compound` (نام چاپی) می‌شود. `hedge` و `portion` همان عضو اصلی است.
+  - `edit`: `person_set.name`. `keep`، `not_a_name` و `review`: نام چاپی. بی تصمیم: فقط «و دیگران/و غیره/و چند کاتب دیگر» پایانی جدا می‌شود.
+  - نشان نسخه: `scribes_and_others`. اثر: `authors` (همان ساختار) و `authors_and_others`. چهار آزمون تازه در `tests/test_fankha_v2_cases.py`.
