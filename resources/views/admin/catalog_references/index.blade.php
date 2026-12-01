@@ -143,7 +143,7 @@
             <x-admin.cell class="basis-full md:min-w-72">
                 <span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
                     @if($viewer)
-                        <button type="button" @click="$dispatch('open-catalog-viewer', @js($viewer))" class="font-bold text-cinnabar hover:underline cursor-pointer">ص {{ Fa::digits($ref->page_start) }}</button>
+                        <button type="button" @click="$dispatch('open-catalog-viewer', @js(['page' => $ref->page_start] + $viewer))" class="font-bold text-cinnabar hover:underline cursor-pointer">ص {{ Fa::digits($ref->page_start) }}</button>
                         @if($ref->shelfmark_page && $ref->shelfmark_page !== $ref->page_start)
                             <button type="button" @click="$dispatch('open-catalog-viewer', @js(['page' => $ref->shelfmark_page] + $viewer))" class="text-muted hover:text-cinnabar cursor-pointer">شماره در ص {{ Fa::digits($ref->shelfmark_page) }}</button>
                         @endif

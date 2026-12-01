@@ -9,6 +9,7 @@ use App\Models\Library;
 use App\Models\SourceEntry;
 use App\Models\Subject;
 use App\Support\EditMode;
+use App\Support\ExternalLinks;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -38,6 +39,10 @@ class InlineEditController extends Controller
             if ($input === 'image') {
                 continue; // a file: InlineEditController::logo
             }
+            if ($input === 'links') {
+                $rules += ExternalLinks::rules($class, "values.{$column}");
+                continue;
+            }
             $rules["values.{$column}"] = $columnRules;
         }
         abort_if(! $rules, 422, 'ستونی برای ویرایش فرستاده نشد.');
@@ -46,15 +51,18 @@ class InlineEditController extends Controller
         }
         // a year may come in Persian or Arabic digits
         $request->merge(['values' => collect((array) $request->input('values'))->map(fn ($v, $c) => ($defs[$c][1] ?? null) === 'year' && is_string($v) ? strtr(trim($v), array_combine([...mb_str_split('۰۱۲۳۴۵۶۷۸۹'), ...mb_str_split('٠١٢٣٤٥٦٧٨٩')], [...range(0, 9), ...range(0, 9)])) : $v)->all()]);
+        // a list of links: its rows trimmed, an empty row dropped, before the rules see them
+        $request->merge(['values' => collect((array) $request->input('values'))->map(fn ($v, $c) => ($defs[$c][1] ?? null) === 'links' ? ExternalLinks::rows($v) : $v)->all()]);
         $values = array_map(
-            fn ($v) => ($v = trim(str_replace(["\r\n", "\r"], "\n", (string) $v))) === '' ? null : $v,
-            $request->validate($rules, ['values.name.unique' => 'موضوعی با همین نام هست؛ برای یکی کردن، ابزار ادغام موضوع‌ها را به کار ببرید.'])['values']
+            fn ($v) => is_array($v) ? $v : (($v = trim(str_replace(["\r\n", "\r"], "\n", (string) $v))) === '' ? null : $v),
+            $request->validate($rules, ['values.name.unique' => 'موضوعی با همین نام هست؛ برای یکی کردن، ابزار ادغام موضوع‌ها را به کار ببرید.'] + ExternalLinks::messages('values.links'))['values']
         );
         // a list kept one item per line (a library's other names, as the panel's form keeps them), and a switch
         foreach ($values as $column => $value) {
             $values[$column] = match ($defs[$column][1]) {
                 'lines' => array_values(array_unique(array_filter(array_map('trim', preg_split('/\R/u', (string) $value))))) ?: null,
                 'checkbox' => (bool) $value,
+                'links' => ExternalLinks::normalize($value ?: null),
                 default => $value,
             };
         }

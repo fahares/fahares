@@ -113,15 +113,15 @@ class ShelfmarkCataloguesTest extends TestCase
         };
         $paged = $cite('211', 262, '[ف: 1-262]');
         $alone = $cite('651/2', null, '[ف: 290]');
-        $nothing = $cite('657/1', null, '[ف]');
+        $nothing = $cite('657/1', null, '[ف]'); // no page at all: sought through the volume (backlog item 140)
 
         $this->artisan('sources:take-texts', ['source' => $source->code, '--extractor' => 'listed_shelfmarks'])
-            ->expectsTable(['', 'count'], [['without text', '3'], ['no page or pages', '1'], ['not found', '0'], ['taken', '2'], ['page from the citation', '1'], ['by a misprint', '0'], ['address changed', '0']])
+            ->expectsTable(['', 'count'], [['without text', '3'], ['no page or pages', '0'], ['not found', '0'], ['taken', '3'], ['page from the citation', '1'], ['volume or page moved', '1'], ['by a misprint', '0'], ['address changed', '0']])
             ->assertSuccessful();
         $this->assertSame([SourceEntry::TEXT_AUTO, 262], [$paged->fresh()->text_status, $paged->fresh()->page_start]);
         $alone->refresh();
         $this->assertSame([SourceEntry::TEXT_AUTO, 290, 290], [$alone->text_status, $alone->page_start, $alone->shelfmark_page]);
-        $this->assertSame(SourceEntry::TEXT_NONE, $nothing->fresh()->text_status);
+        $this->assertSame([SourceEntry::TEXT_AUTO, 290], [$nothing->fresh()->text_status, $nothing->fresh()->page_start]);
         // the rollback gives the page back as it was: none
         $log = AuditLog::where('auditable_type', SourceEntry::class)->where('auditable_id', $alone->id)->latest('id')->firstOrFail();
         $this->assertNull($log->old_values['page_start']);
