@@ -15283,6 +15283,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `inline-edit.js`: `blankLink(input, rows)` (نخستین نوعی که هنوز نیامده)، `addLink` و `removeLink`. فهرست هنگام باز شدن کپی می‌شود و فهرست خالی یک ردیف خالی می‌گیرد. `inline-desk.blade.php`: برای `links` هر ردیف select نوع، برچسب و نشانی (`dir=ltr`) و «×» دارد، و دکمۀ «+ پیوند دیگر». خطای هر ردیف از کلید `links.{i}.url` خوانده می‌شود.
 - پنل: کامپوننت `x-admin.links` با `links[i][kind|label|url]` و `links_sent`. `Admin\LibraryController::update` و `Admin\CatalogerController` (ساختن و ویرایش) فقط وقتی `links_sent` آمده باشد ستون را می‌نویسند. لاگ `update` همان `toArray()` پیشین و پسین است.
 - صفحه‌ها: کامپوننت `x-external-links` (`data-external-links`، هر پیوند `data-external-link="{kind}"`، `rel="noopener noreferrer external"`) با مداد حالت ویرایش. در `libraries/show` و `catalogers/show` در سرصفحه می‌آید. اگر پیوندی نباشد، فقط در حالت ویرایش با «پیوندی ثبت نشده» دیده می‌شود. `manuscripts/show`: پیوندهای `portal` کتابخانه زیر «محل نگهداری» (`data-library-portal`).
+- `catalogers:move-external-links {--apply}` (`MoveCatalogerExternalLinksCommand`): `metadata.external_links` (`{wikinoor|wikishia|wikipedia: url}`، یا `[]`) را به `links` می‌برد، با `kind = other` و برچسب ویکی‌نور، ویکی‌شیعه یا ویکی‌پدیا، پس از پیوندهای موجود و با `normalize()`. کلید از `metadata` برداشته می‌شود و فرادادۀ تهی `null` می‌شود. مقدار غیر http(s) با هشدار کنار می‌رود. همه در یک تراکنش. برای هر فهرست‌نگار لاگ `update` با `old_values = {metadata, links}` ثبت می‌شود، پس `rollbackUpdate` آن را برمی‌گرداند. dry run روی `fahares_prod` (۱۰ آذر): ۲۳ فهرست‌نگار با ۲۶ نشانی، و ۳۷ با فهرست خالی.
+- آزمون: `ExternalLinksTest` (۵ آزمون؛ پنجمی دستور انتقال، اجرای دوباره و بازگردانی از لاگ): ویرایش درجا، پاک‌سازی ردیف‌ها، رد `javascript:` و نوع ناشناخته، رسیدن پرتال به صفحۀ نسخه، دو بازگردانی، کاربر بی‌مجوز، نوع کتابخانه برای فهرست‌نگار، فرم پنل هر دو و فرمی که این فیلد را ندارد، و بازگردانی از لاگ ممیزی.
 - داده‌ای منتقل نشد. ۶۰ فهرست‌نگار در `metadata.external_links` (روی `fahares_prod`) پیوند ویکی‌نور، ویکی‌شیعه یا ویکی‌پدیا دارند که در صفحه نمایش داده نمی‌شوند. انتقال آن‌ها به `links` به تصمیم کاربر ماند.
 - آزمون: `ExternalLinksTest` (۴ آزمون): ویرایش درجا، پاک‌سازی ردیف‌ها، رد `javascript:` و نوع ناشناخته، رسیدن پرتال به صفحۀ نسخه، دو بازگردانی، کاربر بی‌مجوز، نوع کتابخانه برای فهرست‌نگار، فرم پنل هر دو و فرمی که این فیلد را ندارد، و بازگردانی از لاگ ممیزی.
 
@@ -15318,6 +15320,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار (هر کدام با `prod-run` و تأیید کاربر):**
   1. پشتیبان ستون‌های `TextRefresh::COLUMNS` با `source_volume_id` و `volume_number` برای ۸۰ مأخذ بی‌متن منبع ۱۰۰۰۲۰. سپس `php artisan sources:take-texts 100020`. اجرای دوم باید «taken 0» بدهد.
   2. `php artisan tinker database/data/citation_form_monzavi_nuskhe_step14_484.php < /dev/null`، نخست با `PREVIEW=1`. پشتیبانش snapshot همان ممیزی است.
+- **اجرای پروداکشن (۱۰ آذر ۱۴۰۵، پس از انتشار ۳۵۴، به اجازۀ کاربر؛ `prod-run` با نام `compassionate-agnesi-015cad`):**
+  - **پشتیبان:** ستون‌های `TextRefresh::COLUMNS` با `id`، `source_volume_id` و `volume_number` برای هر ۸۰ مأخذ بی‌متن منبع ۱۰۰۰۲۰، از خروجی tinker یکراست روی این دستگاه: `../fahares-sources/backups/step13/step14_484_golpa_untexted_before.json.gz` (md5 `2c057df18f81074d86b75dfcf6bd3143`).
+  - **`sources:take-texts 100020`:** اجرای آزمایشی، اجرای اصلی و تمرین یکی بودند: ۸۰ بی‌متن، ۱۴ برداشته، ۱۳ جابه‌جا، ۱ با غلط چاپی و ۶۶ یافت‌نشده. اجرای دوم «without text 66، taken 0» داد.
+  - **فرم منزوی:** پیش‌نمایش و اجرا برابر تمرین بودند: `read 2751, gained 120, lost 0, moved 1, unread 12, works 121`، و `queued false`، یعنی آثار همان‌جا دوباره ساخته شدند. اجرای دوم «form #42 already has the pattern» داد. ممیزی فرم #۲۱۴۱۲۴ است و snapshot در آن است. پس از اجرا ۲٬۷۳۹ مأخذ اثر `source_id` این منبع را دارند.
+  - **وارسی:** `/works/29323` (دیوان جنونی اردبیلی) نمایشگر `monzavi-nuskhe/v03/p2274` را دارد، و `/m/281356` (مسالک الافهام، #۶۶۶۵۹۷) برگۀ `golpaygani/v08/p4301` را، که برگۀ خود نسخه است (سرعنوان در ص ۴۲۹۷). `/tmp` کانتینر پرونده‌ای از این گام ندارد.
 
 ### گام ۱۴.۴۸۵: access log ‏Traefik
 - **سنجش ساعت ۱۳:۱۵ تهران (۰۹:۴۵ UTC):** `sar` میزبان در ۱۳:۰۰ تا ۱۳:۴۰ حدود ۵۰٪ CPU آزاد، load ۲ تا ۳ و ۵ گیگابایت حافظۀ در دسترس نشان داد. MariaDB، Meilisearch و `coolify-proxy` هفت روز بی restart بالا بودند. لاگ Meilisearch در ۰۹:۲۰ تا ۱۰:۱۵ UTC هر دقیقه ۱۱ تا ۴۶ جستجوی موفق از اپ داشت (۰۹:۴۵: ‏۲۶). `application_deployment_queues` در Coolify استقرارها را در ۰۹:۲۹، ۰۹:۵۹، ۱۰:۱۰ و ۱۴:۵۸ UTC نشان داد.
@@ -15364,6 +15371,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `metadata.explicits` و `editorial_notes` مانند گام ۱۴.۱۶۰.
   - شمارش: `cut lines (moved)` ۷۱، `cut lines (dropped)` ۴۳، `cut same line (moved)` ۲۹، `no note to cut` ۵۴۵، `metadata list differs` ۱۶، `in text_excerpts` ۸.
 - **اجرا:** `php artisan fahares:rebuild-copies --file=database/data/explicit_tails_step14_488.json`، سپس `--apply`. روی `fahares_prod`: `write 143`، `pointers_linked=3`، دو نسخه به مجلد فهرست پیوند دوباره خوردند. اجرای دوم: `already 143`.
+- **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان `id`، `explicit_text` و `metadata` هر ۱۴۳ ردیف را tinker مستقیم به این دستگاه فرستاد: `fahares-sources/backups/step13/step14_488_explicits_before.jsonl` (md5 `eaad2a68…`)، بی فایلی در کانتینر. اجرای آزمایشی: `write 143`. `--apply`: `pointers_linked=3`، دو نسخه پیوند دوباره به مجلد. اجرای دوم: `already 143`.
 
 ### گام ۱۴.۴۸۹: `works:lift-description-authors`
 - **یافتن:** `works.description regexp '^[^\n]{2,120}\n[ \t]*[a-zA-Zā…(][^\n]*(\n|$)'` و سطر دوم بی حرف فارسی: ۵۸ اثر روی `fahares_prod`.
@@ -15375,6 +15383,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `second_author`: ردیف `author` در `max(position) + 1`، اگر همان شخص یا نام نباشد. اگر اثر ردیف پدیدآور نداشته باشد، نخست ردیفی از `author_name` در `position` ۰ ساخته می‌شود. `recountContributions()` و `searchable()` برای شخص.
   - ممیزی: `corpus_update` با `old_values`/`new_values` و `category`.
 - **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
+- **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان ۵۴ ردیف `works` (`description`، `author_name`، `author_id`، `has_other_authors`) و ۴۷ ردیف `work_people` آن‌ها، مستقیم به `fahares-sources/backups/step13/step14_489_works_before.jsonl` (md5 `b32b7eae…`). اجرای آزمایشی و `--apply` شمارش تمرین را داشتند (`second_author` ۲۲ با شخص و ۱۱ با نام، `trim` ۱۸، `author` ۱ و ۲). اجرای دوم: `already 54`.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
 
 ### گام ۱۴.۴۹۱: `compound_mixed_people_step14_491.php` و پارسر v2 2.10.0
