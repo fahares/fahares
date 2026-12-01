@@ -141,4 +141,17 @@ class PatchTextWordsCommandTest extends TestCase
         $this->patchWords($patches)->expectsTable(['outcome', 'fields'], [['patched', 0], ['already', 1], ['conflict', 1], ['protected', 0], ['edited entry', 0], ['missing', 0], ['refused', 0]]);
         $this->assertSame('1130', DB::table('manuscripts')->where('id', $misread)->value('shelfmark'));
     }
+
+    public function test_a_source_pages_text_is_patched_and_logged()
+    {
+        $source = \App\Models\Source::create(['code' => 'patch-pages', 'kind' => \App\Models\Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'فهرست آزمایشی']);
+        $volume = \App\Models\SourceVolume::create(['source_id' => $source->id, 'volume_number' => 3, 'facsimile_code' => 'patch-pages']);
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 8, 'text' => '[ذریعه 110-15، مرعشی 342-4، مشار عربی 595].']);
+        $patches = [['table' => 'page', 'id' => $page, 'column' => 'text', 'patches' => [['old' => 'ذریعه 110-15،', 'new' => 'ذریعه 15-110،'], ['old' => 'مرعشی 342-4،', 'new' => 'مرعشی 4-342،']]]];
+
+        $this->patchWords($patches)->assertSuccessful();
+        $this->assertSame('[ذریعه 15-110، مرعشی 4-342، مشار عربی 595].', DB::table('source_pages')->where('id', $page)->value('text'));
+        $this->assertSame(1, AuditLog::where('auditable_type', \App\Models\SourcePage::class)->where('auditable_id', $page)->count());
+        $this->patchWords($patches)->expectsTable(['outcome', 'fields'], [['patched', 0], ['already', 1], ['conflict', 0], ['protected', 0], ['edited entry', 0], ['missing', 0], ['refused', 0]]);
+    }
 }
