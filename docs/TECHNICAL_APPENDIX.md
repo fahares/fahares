@@ -15270,9 +15270,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
-### گام ۱۴.۴۹۰: `SuggestionRegistry::unseenSourceFields`
-- `SuggestionRegistry::unseenSourceFields($record)`: برای رکوردی با `HasSourceEntries`، نام فیلدهای `fankha_page` (مدخل `is_primary`) و `source_entry_{id}` (کارت‌ها) که `SourceVisibility::forViewer()->shows($source, $seesFirstHand)` برایشان نادرست است. `components/suggest/desk.blade.php` آن‌ها را از `recordFields` کم می‌کند. `recordFields` و سنجش پیشنهاد فرستاده‌شده دست نخوردند.
-- `components/source/page-card.blade.php`: متن و `title` دکمۀ برگه «دیدن برگه»؛ متغیر `$name` برداشته شد. آزمون: `CatalogReferencesTest` (مهمان هیچ «فنخا» نمی‌بیند؛ ویراستار «نشانی در فنخا» را دارد).
 ### گام ۱۴.۴۸۲: ستون `links` و `ExternalLinks`
 - مهاجرت `2026_11_30_200001_add_links_to_libraries_and_catalogers`: ستون `links` (JSON، nullable) در `libraries` و `catalogers`. cast آن در هر دو مدل `array` است. شکل داده: `[{kind, label, url}]`.
 - `App\Support\ExternalLinks`:
@@ -15379,3 +15376,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ممیزی: `corpus_update` با `old_values`/`new_values` و `category`.
 - **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
+
+### گام ۱۴.۴۹۰: `SuggestionRegistry::unseenSourceFields`
+- `SuggestionRegistry::unseenSourceFields($record)`: برای رکوردی با `HasSourceEntries`، نام فیلدهای `fankha_page` (مدخل `is_primary`) و `source_entry_{id}` (کارت‌ها) که `SourceVisibility::forViewer()->shows($source, $seesFirstHand)` برایشان نادرست است. `components/suggest/desk.blade.php` آن‌ها را از `recordFields` کم می‌کند. `recordFields` و سنجش پیشنهاد فرستاده‌شده دست نخوردند.
+- `components/source/page-card.blade.php`: متن و `title` دکمۀ برگه «دیدن برگه»؛ متغیر `$name` برداشته شد. آزمون: `CatalogReferencesTest` (مهمان هیچ «فنخا» نمی‌بیند؛ ویراستار «نشانی در فنخا» را دارد).
