@@ -15318,6 +15318,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار (هر کدام با `prod-run` و تأیید کاربر):**
   1. پشتیبان ستون‌های `TextRefresh::COLUMNS` با `source_volume_id` و `volume_number` برای ۸۰ مأخذ بی‌متن منبع ۱۰۰۰۲۰. سپس `php artisan sources:take-texts 100020`. اجرای دوم باید «taken 0» بدهد.
   2. `php artisan tinker database/data/citation_form_monzavi_nuskhe_step14_484.php < /dev/null`، نخست با `PREVIEW=1`. پشتیبانش snapshot همان ممیزی است.
+- **اجرای پروداکشن (۱۰ آذر ۱۴۰۵، پس از انتشار ۳۵۴، به اجازۀ کاربر؛ `prod-run` با نام `compassionate-agnesi-015cad`):**
+  - **پشتیبان:** ستون‌های `TextRefresh::COLUMNS` با `id`، `source_volume_id` و `volume_number` برای هر ۸۰ مأخذ بی‌متن منبع ۱۰۰۰۲۰، از خروجی tinker یکراست روی این دستگاه: `../fahares-sources/backups/step13/step14_484_golpa_untexted_before.json.gz` (md5 `2c057df18f81074d86b75dfcf6bd3143`).
+  - **`sources:take-texts 100020`:** اجرای آزمایشی، اجرای اصلی و تمرین یکی بودند: ۸۰ بی‌متن، ۱۴ برداشته، ۱۳ جابه‌جا، ۱ با غلط چاپی و ۶۶ یافت‌نشده. اجرای دوم «without text 66، taken 0» داد.
+  - **فرم منزوی:** پیش‌نمایش و اجرا برابر تمرین بودند: `read 2751, gained 120, lost 0, moved 1, unread 12, works 121`، و `queued false`، یعنی آثار همان‌جا دوباره ساخته شدند. اجرای دوم «form #42 already has the pattern» داد. ممیزی فرم #۲۱۴۱۲۴ است و snapshot در آن است. پس از اجرا ۲٬۷۳۹ مأخذ اثر `source_id` این منبع را دارند.
+  - **وارسی:** `/works/29323` (دیوان جنونی اردبیلی) نمایشگر `monzavi-nuskhe/v03/p2274` را دارد، و `/m/281356` (مسالک الافهام، #۶۶۶۵۹۷) برگۀ `golpaygani/v08/p4301` را، که برگۀ خود نسخه است (سرعنوان در ص ۴۲۹۷). `/tmp` کانتینر پرونده‌ای از این گام ندارد.
 
 ### گام ۱۴.۴۸۵: access log ‏Traefik
 - **سنجش ساعت ۱۳:۱۵ تهران (۰۹:۴۵ UTC):** `sar` میزبان در ۱۳:۰۰ تا ۱۳:۴۰ حدود ۵۰٪ CPU آزاد، load ۲ تا ۳ و ۵ گیگابایت حافظۀ در دسترس نشان داد. MariaDB، Meilisearch و `coolify-proxy` هفت روز بی restart بالا بودند. لاگ Meilisearch در ۰۹:۲۰ تا ۱۰:۱۵ UTC هر دقیقه ۱۱ تا ۴۶ جستجوی موفق از اپ داشت (۰۹:۴۵: ‏۲۶). `application_deployment_queues` در Coolify استقرارها را در ۰۹:۲۹، ۰۹:۵۹، ۱۰:۱۰ و ۱۴:۵۸ UTC نشان داد.
