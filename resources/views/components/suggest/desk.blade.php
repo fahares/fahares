@@ -47,6 +47,7 @@
                 default => false,
             },
             'options' => $def['options'] ?? [],
+            'required' => ! empty($def['required']),
             'newNote' => isset($def['new_note_type']),
         ];
     }
@@ -151,8 +152,9 @@
                 </template>
                 <template x-if="field.input === 'choice'">
                     <select x-model="value" class="{{ $inputClass }} w-56">
+                        <option value="" disabled :selected="value === ''">— برگزینید —</option>
                         <template x-for="option in field.options" :key="option">
-                            <option :value="option" x-text="option" :selected="option === value"></option>
+                            <option :value="option" x-text="option || '—'" :selected="option === value"></option>
                         </template>
                     </select>
                 </template>
@@ -515,9 +517,10 @@
 
                         <!-- One of a few values, by its label: the type of a copy's note (step 14.269) -->
                         <template x-if="mode === 'field' && field.input === 'choice'">
-                            <select x-model="value" required class="{{ $inputClass }} w-56">
+                            <select x-model="value" :required="field.required" class="{{ $inputClass }} w-56">
+                                <option value="" disabled :selected="value === ''">— برگزینید —</option>
                                 <template x-for="option in field.options" :key="option">
-                                    <option :value="option" x-text="option" :selected="option === value"></option>
+                                    <option :value="option" x-text="option || '—'" :selected="option === value"></option>
                                 </template>
                             </select>
                         </template>

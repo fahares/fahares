@@ -191,7 +191,15 @@
                             <span x-show="personId" class="block text-emerald-700 dark:text-emerald-300" x-text="'✓ پیوند به شخص #' + personId"></span>
                         </div>
                     </template>
-                    <template x-if="!field || !['catalog_page', 'boolean', 'person'].includes(field.input)">
+                    <template x-if="field && field.input === 'choice'">
+                        <select name="suggested_value" x-model="value" class="{{ $input }}">
+                            <option value="" disabled :selected="value === ''">— برگزینید —</option>
+                            <template x-for="option in field.options" :key="option">
+                                <option :value="option" x-text="option || '—'" :selected="option === value"></option>
+                            </template>
+                        </select>
+                    </template>
+                    <template x-if="!field || !['catalog_page', 'boolean', 'person', 'choice'].includes(field.input)">
                         <textarea name="suggested_value" rows="3" x-model="value" class="{{ $input }}"></textarea>
                     </template>
                 </div>

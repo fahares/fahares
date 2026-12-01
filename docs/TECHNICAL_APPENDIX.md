@@ -15557,6 +15557,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - بیشترین افزوده‌ها: dena ۸٬۶۸۳، mushtarak-pakistan ۸۲۹، amir-najaf ۷۹۵، mosul-awqaf ۴۳۰، sokhanvaran ۳۴۶، baghdad-awqaf ۲۸۸.
   - `work_bibliography` وصل از ۲۳٬۳۹۴ به ۳۶٬۸۲۱ رسید.
   - **«unread» بزرگ:** بروکلمان (۴۰۰)، سزگین (۸۱)، فهرست کتب مشایخ (۱۱۶) و برگل (۳۰). صفحۀ تنهای منبع چندجلدی، بی مرز صفحۀ جلدها، جلد نمی‌گیرد.
+- **تولید:**
+  - `CACHE_STORE=array php artisan sources:import-bibliography-names --despite-similar=dme --now`، از راه `prod-run`.
+  - در cache پایگاه داده، `Cache::rememberForever` درون تراکنش فرمان با نوشتن هم‌زمان درخواست‌ها برخورد کرد (MariaDB 1020). پس از اجرا `CitationForms::forget()` با cache پیش‌فرض اجرا شد.
+  - ssh اجرا پس از پایان فرمان باز ماند، چون کانتینر برنامه در همان دقیقه از نو آغاز شده بود. کار تمام شده بود (۴۷ ردیف لاگ ممیزی با `new_values.command` و ۴۶ منبع)، پس اتصال بسته شد.
 - **آزمون:** `ImportBibliographyNamesTest`:
   - منبع تازه و نام تازۀ منبع ثبت‌شده، و دو منبع چسبیده با «،»؛
   - پیش‌اجرا و اجرای دوم؛
@@ -15623,3 +15627,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تأییدنشده:** نشانی رکورد `https://www.fihrist.org.uk/catalog/manuscript_N` (شناسۀ `TEI/@xml:id`) از الگوی سایت Fihrist گرفته شده است. صفحۀ سایت پشت بررسی ضدربات Anubis است و باز نشد.
 - **آزمون:** `ImportCatalogueCopiesTest::test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key`.
 - **اجرا در تولید، پس از انتشار:** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-kings.json --dry-run` و بعد بی آن.
+- فیلد پیشنهاد `work_form` (`SuggestionRegistry`): `input: choice`، `options` = برچسب‌های `WORK_FORMS` و `codes` = خود `WORK_FORMS`.
+  - `currentValue` با `codes` برچسب را می‌دهد، پس `current` و `prefill` کادر «رساله» است.
+  - `submittedValue` مقدار تهی را برای choice پاک‌شدنی (`clearable`) می‌پذیرد، چون درخواست «خالی شود» مقداری نمی‌فرستد.
+  - `SuggestionApplier`، `case 'choice'`: برچسب یا کلید را به کلید برمی‌گرداند؛ جز این `InvalidArgumentException`.
+- فرم‌ها:
+  - `fieldChoices` اکنون `options` را هم می‌دهد.
+  - `admin/suggestions/partials/convert` برای choice یک `select` دارد. `field-approve` گزینۀ تهی را «—» نشان می‌دهد.
+  - `suggest/desk` `required` فیلد را به select می‌دهد و دیگر آن را ثابت نمی‌گذارد؛ نوع یادداشت همچنان required است. هر دو select یک گزینۀ غیرفعال «— برگزینید —» برای مقدار تهی دارند.
+  - `admin/works/create` یک `select` از `WORK_FORMS` دارد و `WorkController` `Rule::in(array_keys(WORK_FORMS))` را می‌سنجد.
+- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`. `ConvertSuggestionTest::valueFor` برای choice آخرین گزینه را برمی‌دارد.

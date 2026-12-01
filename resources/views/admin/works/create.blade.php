@@ -103,8 +103,14 @@
                 <x-admin.field label="محل تألیف" for="composition_place" error="composition_place">
                     <input type="text" name="composition_place" id="composition_place" value="{{ old('composition_place') }}" maxlength="300" class="admin-field w-full">
                 </x-admin.field>
-                <x-admin.field label="قالب (نثر، نظم و…)" for="work_form" error="work_form">
-                    <input type="text" name="work_form" id="work_form" value="{{ old('work_form') }}" maxlength="100" class="admin-field w-full">
+                {{-- one of the forms the site knows, stored as its key (step 14.497) --}}
+                <x-admin.field label="قالب" for="work_form" error="work_form">
+                    <select name="work_form" id="work_form" class="admin-field w-full">
+                        <option value="">—</option>
+                        @foreach(\App\Support\SearchFilters::WORK_FORMS as $form => $formLabel)
+                            <option value="{{ $form }}" @selected(old('work_form') === $form)>{{ $formLabel }}</option>
+                        @endforeach
+                    </select>
                 </x-admin.field>
             </div>
             <x-admin.field label="آغاز اثر" for="incipit_text" error="incipit_text">
