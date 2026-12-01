@@ -22,6 +22,13 @@
 
     <div class="post-body">{!! $page->body_html !!}</div>
 
+    @if($page->slug === 'about')
+        {{-- step 14.499 --}}
+        <p class="pt-4 border-t border-line text-sm text-muted">
+            از کسانی که به فهارس یاری رسانده‌اند، در صفحۀ <a href="{{ route('thanks') }}" class="text-cinnabar hover:underline">سپاس‌گزاری</a> یاد شده است.
+        </p>
+    @endif
+
     @if(auth()->user()?->can('pages.manage'))
         <p class="pt-6 border-t border-line text-xs">
             <a href="{{ route('admin.pages.edit', $page) }}" class="text-cinnabar hover:underline font-bold">ویرایش این صفحه در پنل</a>

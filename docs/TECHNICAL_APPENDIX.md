@@ -15664,3 +15664,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `suggest/desk` `required` فیلد را به select می‌دهد و دیگر آن را ثابت نمی‌گذارد؛ نوع یادداشت همچنان required است. هر دو select یک گزینۀ غیرفعال «— برگزینید —» برای مقدار تهی دارند.
   - `admin/works/create` یک `select` از `WORK_FORMS` دارد و `WorkController` `Rule::in(array_keys(WORK_FORMS))` را می‌سنجد.
 - **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`. `ConvertSuggestionTest::valueFor` برای choice آخرین گزینه را برمی‌دارد.
+- فیلد پیشنهاد `work_form` (`SuggestionRegistry`) همچنان `input: text` است و `current` و `prefill` آن کد خام است.
+- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`.
+
+### گام ۱۴.۴۹۹: صفحۀ «سپاس‌گزاری»
+- **داده:** migration `2026_12_01_100001_create_acknowledgments_table` جدول `acknowledgments` (`category`، `name`، `title`، `description`، `helped_on`، `url`، `note`، `is_visible`، `position`) را می‌سازد و صفحۀ ثابت `thanks` را از `database/content/thanks.md` در `pages` می‌گذارد. migration سبک است و داده‌ای را جابه‌جا نمی‌کند.
+- **مدل:** `Acknowledgment::CATEGORIES` هفت دسته دارد. `ordered()` بر پایۀ `position` و سپس `id` نزولی مرتب می‌کند. نام تازه `position = min - 1` می‌گیرد و بالای دسته‌اش می‌نشیند.
+- **عمومی:** `PageController::thanks` (`/thanks`، نام مسیر `thanks`) نام‌های دارای `is_visible` را به ترتیب `CATEGORIES` گروه‌بندی می‌کند. تاریخ با `@jdate(…, 'MMMM y')` نمایش داده می‌شود و `note` هرگز. `Page::ROUTES` کلید `thanks` گرفت تا ویرایشگر صفحه‌ها پیوند «دیدن در سایت» را بسازد.
+- **پنل:** `Admin\AcknowledgmentController` (index، store، update، destroy، move) زیر `can:pages.manage`. هر کار در `audit_logs` ثبت می‌شود. در update فقط فیلدهای عوض‌شده، به شکل خام ذخیره‌شده، ثبت می‌شوند تا `rollbackUpdate` بتواند برشان گرداند. پیوند باید با `http`، `https` یا `/` آغاز شود.
+- **تاریخ:** `Jalali::parseDate` تاریخ شمسی تایپ‌شده («۱۴۰۵/۹/۱۰»، «1405-09-10») را با `IntlDateFormatter` غیرمنعطف به `Y-m-d` میلادی در وقت تهران برمی‌گرداند. برای تاریخ نادرست `null` می‌دهد.
+- **آزمون:** `ThanksPageTest` (شش آزمون) و دو مسیر تازه در `AccessMatrixTest`.
+
+### گام ۱۴.۵۰۰: عددهای وارونۀ مسجد اعظم و `page` در `fahares:patch-text-words`
+- **منبع:** `fahares-sources/masjid-azam-ostadi/word/ostady01.doc` تا `ostady04.doc` (Word 97، code page 1256، ذخیره ۱۳۸۹، و ج ۳ و ۴ دوباره در ۱۳۹۷–۱۳۹۸)، با `soffice --convert-to "txt:Text (encoded):UTF8"` به `ostady0N.txt`. PDFهای qomlib.ir (`Portals/0/manshoratfile/khati1.pdf` تا `khati5.pdf`) قلم TrueType زیرمجموعه بی ToUnicode دارند و رمزگشای زرنگار مجلس آن‌ها را نمی‌خواند. `khati5` نمایۀ موضوعی است.
+- **سنجش (`word/scripts/`):**
+  - `cmp3.py` سطرها را با `difflib` روی اسکلت بی‌رقم هم‌تراز می‌کند و رقم‌های سطرهای هم‌تراز را می‌سنجد. رقم‌های ۷ و ۹ چسبیده به واژه نشانۀ «علیه‌السلام» و «صلی‌الله‌علیه‌وآله» در قلم بدرند و کنار می‌روند.
+  - `cmp7.py` جفت‌های «a-b» متن سایت را با جفت‌های «a/b» ورد می‌سنجد. پیش از وصله: ج ۳ ۹۰ جفت وارونه و ۱٬۰۳۳ جفت درست داشت، ج ۲ یک جفت وارونه، و ج ۱ و ۴ هیچ.
+  - `fixes.py` و `gen.py` فایل تصمیم را از `fahares_prod` ساختند. ارجاع‌های ج ۳ تنها تا ص ۴۶ گرفته شدند. از بازه‌های برگ تنها پنج بازه‌ای که عدد نخستشان بزرگ‌تر است جابه‌جا شدند (ص ۱۰، ۱۱، ۹۰، ۲۱۲ و ۲۹۱). یازده بازۀ صعودی مانند «1 - 9» درست‌اند و ماندند.
+  - تکۀ وصله کروشه یا پرانتز دربرگیرنده است، و جز آن عنوان و «…». تکه‌های هم‌پوشان یکی شدند. هر تکه در صفحه یک بار می‌آید و همان تکه در `entry_text`، `copy_text` و `citation_text` مدخل‌های همان جلد جست‌وجو شد.
+- **فرمان:** `PatchTextWordsCommand::TABLES` جدول `page` (`source_pages`، ستون `text`) را گرفت. صفحه دادۀ مشتق و ستون حفاظت‌شده ندارد و تنها `AuditLog` با `auditable_type` = `SourcePage` می‌گیرد. آزمون: `PatchTextWordsCommandTest::test_a_source_pages_text_is_patched_and_logged`.
+- **فایل تصمیم:** ۸۳ فیلد در ۷۷ رکورد: ۳۲ صفحه، `entry_text` ۴۵، `citation_text` ۵ و `copy_text` ۲.
+- **تمرین (`fahares_prod`):** اجرای آزمایشی «patched 83»، `--apply` «Updated 77 records»، و اجرای دوم «already 83». `cmp7.py` پس از آن در ج ۲ و ۳ جفت وارونه‌ای نیافت، جز همان یازده بازۀ صعودی.

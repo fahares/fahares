@@ -148,6 +148,8 @@ Route::get('/posts/{id}', [PostController::class, 'show'])
 
 // Fixed pages whose text is edited in the admin panel
 Route::get('/about', [PageController::class, 'about'])->name('about');
+// «سپاس‌گزاری»: the people and institutions the project thanks (step 14.499)
+Route::get('/thanks', [PageController::class, 'thanks'])->name('thanks');
 // The «تماس با ما» page and its form (backlog item 173)
 Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:5,60')->name('contact.store');
@@ -492,6 +494,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::middleware('can:pages.manage')->group(function () {
         Route::get('/pages/{page}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
         Route::put('/pages/{page}', [AdminPageController::class, 'update'])->name('pages.update');
+        // the «سپاس‌گزاری» page's list (step 14.499)
+        Route::post('/acknowledgments/{acknowledgment}/move', [\App\Http\Controllers\Admin\AcknowledgmentController::class, 'move'])->name('acknowledgments.move');
+        Route::resource('acknowledgments', \App\Http\Controllers\Admin\AcknowledgmentController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 
     // The sources registry: sources, their volumes' library and people, and the parts of a volume (step 14.50, backlog items 70 and 111)

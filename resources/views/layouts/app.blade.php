@@ -457,6 +457,7 @@
                         <li><a href="{{ route('insights') }}" class="hover:text-amber-100 transition">آمار: نسخه‌ها در گذر سده‌ها</a></li>
                         <li><a href="{{ route('contributions.index') }}" class="hover:text-amber-100 transition">{{ config('contributions.title') }}</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">درباره فهارس</a></li>
+                        <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">سپاس‌گزاری</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">تماس با ما</a></li>
                         <li x-data><button type="button" @click="$dispatch('open-feedback')" class="hover:text-amber-100 transition cursor-pointer text-right">گزارش اشکال یا پیشنهاد</button></li>
                     </ul>

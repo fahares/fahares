@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Manuscript;
 use App\Models\ManuscriptNote;
 use App\Models\SourceEntry;
+use App\Models\SourcePage;
 use App\Models\Work;
 use App\Suggestions\ProtectedColumns;
 use App\Support\DerivedData;
@@ -16,7 +17,8 @@ use Illuminate\Support\Facades\File;
 /**
  * Patches words corrected in a catalogue's text into the text fields the site made from it (step 14.449: Fankha's
  * OCR words put back as printed, backlog item 124; step 14.452: its numbers, a copy's shelfmark among them, saved
- * through the model so that its keys follow, and refused when another copy of the library has the new one). The decision file, written by the corpus side, gives for each
+ * through the model so that its keys follow, and refused when another copy of the library has the new one; step 14.500:
+ * a source page's text, for Masjid Azam's vol./page numbers the site had reversed). The decision file, written by the corpus side, gives for each
  * field of a work, copy, copy note or entry the stretches to replace: each stretch occurs once in the value the site
  * had. A stretch is replaced only where it still occurs exactly once; a field where the new stretch already stands and
  * the old does not is «already»; anything else is a conflict and stays. A column a reviewed correction protects, and
@@ -37,6 +39,7 @@ class PatchTextWordsCommand extends Command
         'copy' => ['table' => 'manuscripts', 'model' => Manuscript::class, 'columns' => ['incipit_text', 'explicit_text', 'binding', 'paper', 'copy_place', 'copy_date_raw', 'copy_date_note', 'commissioned_by', 'raw_text', 'shelfmark']],
         'note' => ['table' => 'manuscript_notes', 'model' => ManuscriptNote::class, 'columns' => ['text']],
         'entry' => ['table' => 'source_entries', 'model' => SourceEntry::class, 'columns' => ['entry_text', 'copy_text', 'citation_text']],
+        'page' => ['table' => 'source_pages', 'model' => SourcePage::class, 'columns' => ['text']],
     ];
 
     public function handle(): int
@@ -134,6 +137,7 @@ class PatchTextWordsCommand extends Command
                         'note' => $copies[] = $u['row']->manuscript_id,
                         'entry' => $u['row']->legacy_type === 'work' ? $works[] = $u['row']->legacy_id
                             : ($u['row']->legacy_type === 'manuscript' ? $copies[] = $u['row']->legacy_id : null),
+                        'page' => null,
                     };
                 }
             });

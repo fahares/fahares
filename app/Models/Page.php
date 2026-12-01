@@ -16,6 +16,7 @@ class Page extends Model
     /** Slugs of the pages and the public route of each. */
     public const ROUTES = [
         'about' => 'about',
+        'thanks' => 'thanks',
     ];
 
     protected $guarded = ['id'];
