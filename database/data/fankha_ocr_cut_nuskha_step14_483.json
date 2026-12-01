@@ -1,0 +1,81 @@
+{
+ "step": "14.483",
+ "source": "three Fankha copy lines whose «نسخه» the OCR cut to «سخه» (vols 6, 32, 33), fixed in the corpus; backlog items 71 and 124",
+ "patches": [
+  {
+   "table": "entry",
+   "id": 118237,
+   "column": "copy_text",
+   "patches": [
+    {
+     "old": "\nسخه اصل:",
+     "new": "\nنسخه اصل:",
+     "fix": "fahares-corpus 12edfbe"
+    }
+   ]
+  },
+  {
+   "table": "entry",
+   "id": 368554,
+   "column": "copy_text",
+   "patches": [
+    {
+     "old": "\nسخه حاضر،",
+     "new": "\nنسخه حاضر،",
+     "fix": "fahares-corpus 12edfbe"
+    }
+   ]
+  },
+  {
+   "table": "entry",
+   "id": 382321,
+   "column": "copy_text",
+   "patches": [
+    {
+     "old": "\nسخه اصل:",
+     "new": "\nنسخه اصل:",
+     "fix": "fahares-corpus 12edfbe"
+    }
+   ]
+  },
+  {
+   "table": "note",
+   "id": 36551,
+   "column": "text",
+   "patches": [
+    {
+     "old": "سخه اصل: کتابخانه واتیکان-رم 913",
+     "new": "نسخه اصل: کتابخانه واتیکان-رم 913",
+     "whole": true,
+     "fix": "fahares-corpus 12edfbe"
+    }
+   ]
+  },
+  {
+   "table": "note",
+   "id": 240947,
+   "column": "text",
+   "patches": [
+    {
+     "old": "سخه اصل: ایاصوفیا 4849",
+     "new": "نسخه اصل: ایاصوفیا 4849",
+     "whole": true,
+     "fix": "fahares-corpus 12edfbe"
+    }
+   ]
+  },
+  {
+   "table": "note",
+   "id": 414552,
+   "column": "text",
+   "patches": [
+    {
+     "old": "سخه حاضر، قسمتی از این کتاب است و تا نواقض وضوء را در بر دارد، و ظاهراً مؤلف، موفق نشده است بیش از این مقدار را بنویسد",
+     "new": "نسخه حاضر، قسمتی از این کتاب است و تا نواقض وضوء را در بر دارد، و ظاهراً مؤلف، موفق نشده است بیش از این مقدار را بنویسد",
+     "whole": true,
+     "fix": "fahares-corpus 12edfbe"
+    }
+   ]
+  }
+ ]
+}
