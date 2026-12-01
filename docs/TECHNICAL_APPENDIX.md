@@ -15406,6 +15406,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - **#۷۹ و #۸۰:** گونه‌های ارجاع (`regexp_replace` شماره‌ها) نشان می‌دهند که این ارجاع‌ها از «فهرست اهدایی رهبری»اند:
       - #۷۹: «[رایانه]» ۱۶۲، «[اهدائی - ف: N اخبار N - N]» و گونه‌هایش ۹۸، «[ف: N-N]» ۵.
       - #۸۰: «اهدائی» ۱۱۱ از ۱۱۲.
+- **اجرا در تولید (۱۰ آذر ۱۴۰۵، پس از انتشار batch358، `5a835566`؛ به تأیید کاربر «Yes, after release»):**
+  - **انتقال:** `_ahamd/leftovers/send.sh` (رونوشت `f58-work/send.sh` با چهار پوشه) هنگام استقرار اجرا شد. دو تکه با «Connection closed by remote host» شکستند، و دور دوم هر ۵۷۷ برگۀ مانده را فرستاد. سنجش نهایی «local 2029, production 2029»، سپس `chown`/`chmod`.
+  - **پیش از اجرا:** پس از استقرار، md5 داده در کانتینر با کامیت یکی بود (`9f583c11…`).
+  - **پشتیبان:** `catalog_volumes` و `source_volumes` #۴۲۹، #۴۳۰، #۴۴۵ و #۴۴۶، با tinker و درون `prod-run`، در `../fahares-sources/backups/step13/before_step14_486_set_facsimiles_20261201.json` (md5 `b2b317ac265d8985b2519c68b8a87f55`). کد #۴۲۹ و #۴۳۰ تهی بود و ملک ۷ و ۸ `malek` ۳–۴۸۷ و ۱–۴۹۳.
+  - **اجرا:** اجرای آزمایشی «4 updated» (همان چهار جلد). `prod-run --wait`: «0 created, 4 updated, 266 unchanged»، و اجرای آزمایشی پس از آن «0 updated, 270 unchanged».
+  - **وارسی:** نسخه‌های 12645 (مجلس ۲۵ ص ۲۹۵)، 10481 (مجلس ۲۶ ص ۳۸۷)، 10152 (ملک ۷ ص ۲۷۱) و 10132 (ملک ۸ ص ۲۰۷) نشانی برگۀ درست را دارند. برگه‌ها پاسخ ۲۰۰ دادند، با همان اندازۀ محلی. `/tmp` کانتینر پاک است.
 
 ### گام ۱۴.۴۸۷: `reviews:queue-fankha-ocr`، `FankhaOcrFix` و `FankhaOcrReviewController`
 - **فهرست صف:** `database/data/fankha_ocr_review_step14_487.json`، ساختۀ `scripts/fankha_pdf_ocr_step14_449/review_queue.py` پیکره (`efd5da7`)، که از `fahares-sources/fankha/pdf-check` اجرا می‌شود: `python3 -I <پیکره>/scripts/fankha_pdf_ocr_step14_449/review_queue.py <پیکره> <خروجی>`.
