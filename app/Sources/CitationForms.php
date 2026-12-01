@@ -86,14 +86,21 @@ class CitationForms
         return self::$memo[$key] = $sources;
     }
 
-    /** The regex of a form: its own, or one of its names, longest first, evened out as the citations are. */
+    /**
+     * The regex of a form: one of its names, longest first, evened out as the citations are; or its own regex, or
+     * either of the two (step 14.494: the names of backlog item 42's table of equivalents beside a pattern of
+     * config/bibliography.php, «حاجی خلیفه» and «چلبی» beside کشف الظنون's).
+     */
     public static function pattern(?string $regex, array $names): string
     {
-        if (filled($regex)) {
-            return $regex;
-        }
+        // a «و» between words may be gone from the name a citation is read with (BibliographyLinks::sourceAfter drops it),
+        // and a comma may part them («الفهرس الشامل، الحدیث النبوی»)
         $names = collect($names)->map(fn ($n) => self::normalize((string) $n))->filter()->unique()
-            ->sortByDesc(fn ($n) => mb_strlen($n))->map(fn ($n) => str_replace(' ', '\s?', preg_quote($n, '/')));
+            ->sortByDesc(fn ($n) => mb_strlen($n))->map(fn ($n) => collect(explode(' و ', $n))
+                ->map(fn ($part) => str_replace(' ', '\s?[،,]?\s?', preg_quote($part, '/')))->implode('\s?(?:و\s?)?'));
+        if (filled($regex)) {
+            return $names->isEmpty() ? $regex : '(?:' . $regex . '|' . $names->implode('|') . ')';
+        }
 
         return $names->isEmpty() ? '(?!)' : '(?:' . $names->implode('|') . ')';
     }
