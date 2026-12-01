@@ -15271,6 +15271,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
 
+### گام ۱۴.۴۸۳: صورت‌های دیگر «نسخه اصل» و `fahares:link-named-mothers`
+- **`Manuscript::getOriginalNoteAttribute()`:** الگو `(?<!\p{L})(?:ن?سخ[هۀ]?(?:\x{200C}?(?:ی|های))?[\s\x{200C}]*اصلی?|اصل\s+نسخه|(?<=^|؛)\s*اصل)\s*:` (پرچم `m`). «اصل:» تنها در آغاز سطر یا پس از «؛» خوانده می‌شود، تا «حاصل:» یا «اصل» درون جمله گرفته نشود. «همان نسخه بالا» مانند پیش `null` است.
+- **سنجش روی fahares_prod (رونوشت پشتیبان ۹ آذر):** از عکسی‌هایی که «اصل» در متن فنخایشان هست، الگوی پیشین ۱۷٬۵۰۰ و الگوی تازه ۱۷٬۷۶۱ را می‌خواند؛ ۲۶۲ خوانش تازه است و هیچ خوانش پیشینی عوض نشد. ۲۵۲ تا «نسخه اصلی:» دارند.
+- **نامزدهای پیوند:** عکسی‌های بی `facsimile_of`، `possibly_same` و `same_copy` که یادداشتشان تنها با صورت‌های تازه خوانده می‌شود، در برابر نسخه‌های غیرعکسی همان اثر: عدد پیش از «/» شمارۀ نسخه در یادداشت باشد. دو نامزد ماند. 36700 → 34845 کنار رفت، چون یادداشت «انجمن آثار ملی ۳۳۵» است و نامزد مجلس سنا ۳۳۵/۲. 235969 → 237643 (نمازی خوی ۶۰۹) ماند. نامزدهایی که تنها واژه‌ای از نام کتابخانه را داشتند همه نادرست بودند (مانند «شیخ» یا «مسجد»).
+- **فرمان:** [LinkNamedMothersCommand](../app/Console/Commands/LinkNamedMothersCommand.php) و آزمونش، بی‌تغییر از پیش از گام ۱۴.۳۹۲ برگشتند. **فایل:** `database/data/named_mothers_step14_483.json`، یک ردیف.
+- **آزمون:** `ManuscriptOriginalNoteTest` (ده صورت، با «همان نسخه بالا»، «اصل» درون جمله و «حاصل:») و `LinkNamedMothersCommandTest`.
+- **تمرین روی fahares_prod:** «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Linked 0». `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را نشان داد، `/m/235969` پیوند به نمازی ۶۰۹ را، و `/m/237643` بخش «عکسی و میکروفیلم‌های این نسخه» را.
+- **اجرا در تولید پس از استقرار:** پس از پشتیبان (دو نسخه و رابطه‌هایشان)، `php artisan fahares:link-named-mothers --file=database/data/named_mothers_step14_483.json --apply`. انتظار: «Linked 1».
+
+### گام ۱۴.۴۸۵: access log ‏Traefik
+- **سنجش ساعت ۱۳:۱۵ تهران (۰۹:۴۵ UTC):** `sar` میزبان در ۱۳:۰۰ تا ۱۳:۴۰ حدود ۵۰٪ CPU آزاد، load ۲ تا ۳ و ۵ گیگابایت حافظۀ در دسترس نشان داد. MariaDB، Meilisearch و `coolify-proxy` هفت روز بی restart بالا بودند. لاگ Meilisearch در ۰۹:۲۰ تا ۱۰:۱۵ UTC هر دقیقه ۱۱ تا ۴۶ جستجوی موفق از اپ داشت (۰۹:۴۵: ‏۲۶). `application_deployment_queues` در Coolify استقرارها را در ۰۹:۲۹، ۰۹:۵۹، ۱۰:۱۰ و ۱۴:۵۸ UTC نشان داد.
+- **پیکربندی:** Coolify پیکربندی proxy را در `servers.proxy.last_saved_proxy_configuration` نگه می‌دارد و `StartProxy` آن را روی دیسک می‌نویسد. پس تغییر از راه `SaveProxyConfiguration::run()` ثبت شد و سپس فرمان‌های `StartProxy::startCommands()` با `instant_remote_process` اجرا شدند. `StartProxy::handle()` به کار نرفت، چون `proxy.type` این سرور خالی است. Coolify پیش از این ذخیره `last_saved_settings` نداشت و برای همین از پیکربندی پیشین پشتیبان نگرفت. آن پیکربندی در `fahares-sources/backups/step13/step14_485_coolify_proxy_compose_before_20261130.yml` نگه داشته شد.
+- **افزوده‌ها:** در `command` دو مقدار `--accesslog=true` و `--accesslog.format=common` آمد. سرویس `traefik` هم `logging: {driver: json-file, options: {max-size: 50m, max-file: '5'}}` گرفت.
+- **Traffic Analytics (`ConfigureTrafficAnalytics`) کنار رفت:** `trafficAnalyticsUnsupportedReason()` به سبب `proxy.type` خالی آن را رد کرد، و ثبت `type` روی ساختن label برنامه‌ها اثر می‌گذاشت.
+- **وارسی:** کاوشگر `/up` هر ۰٫۵ ثانیه از بیرون نشان داد که قطعی از ۱۸:۴۸:۲۴٫۸ تا ۱۸:۴۸:۲۸٫۳ بود. یک خطای تکی ۱۸:۵۰:۰۲ هم پس از بالا آمدن کانتینر دیده شد. کانتینر تازه `healthy` است و `443/udp` هم دارد. در دو دقیقۀ اول ۱٬۲۶۲ سطر ثبت شد که نام router در آن‌ها برای fahares ‏`https-{0,1}-9qjcshcsq1hcstpoorqvkew6@docker` و برای dawawin ‏`dawawin-new@docker` است. خواندن: `ssh fahares-server 'docker logs --since 1h coolify-proxy'`.
+
 ### گام ۱۴.۴۸۶: مجلس ج ۲۵ و ۲۶ (`majlis` v25، v26) و وضع مانده‌های موردهای ۱۲۲، ۱۲۴، ۱۲۷ و ۱۴۱
 - **پرونده‌ها:** docibox 1297133 (۷۰۰۱–۷۵۰۰، ۵۵۵ برگ) و 1297134 (۷۵۰۱–۸۰۰۰، ۵۳۹ برگ)، JBIG2 ۳۰۰ dpi، همان خانوادۀ ج ۳۵ (1297135). پیوند نمادین `../fahares-sources/majlis/v25.pdf` و `v26.pdf`.
 - **ابزار:** `../fahares-sources/majlis/work/qom2526/`، رونوشت `f58-work` گام ۱۴.۲۰۸ (`make_strips.py`، `build_map.py`، `make_check.py`، `coverage.py`؛ `S` ثابت شد). `volumes.tsv`، `fixes.json`، `refs.tsv` (ارجاع‌های #۴۲۹–#۴۳۱ از `fahares_prod`). نوار سرصفحه را دو زیرعامل Sonnet برگ‌به‌برگ خواندند (`strips/429/pages.tsv` و `strips/430/pages.tsv`). سه برگ از هر جلد هم با چشم سنجیده شد.
@@ -15296,18 +15312,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - آستان قدس ج ۲، ۳، ۵، ۸، ۱۴، ۱۹، ۲۱ (دو پرونده) و ۲۲؛
     - مسجد اعظم `01/BO27470@1.pdf`؛
     - صدر بازار ج ۳، کاخ گلستان ادبی و «آشنایی با چند نسخه».
-### گام ۱۴.۴۸۳: صورت‌های دیگر «نسخه اصل» و `fahares:link-named-mothers`
-- **`Manuscript::getOriginalNoteAttribute()`:** الگو `(?<!\p{L})(?:ن?سخ[هۀ]?(?:\x{200C}?(?:ی|های))?[\s\x{200C}]*اصلی?|اصل\s+نسخه|(?<=^|؛)\s*اصل)\s*:` (پرچم `m`). «اصل:» تنها در آغاز سطر یا پس از «؛» خوانده می‌شود، تا «حاصل:» یا «اصل» درون جمله گرفته نشود. «همان نسخه بالا» مانند پیش `null` است.
-- **سنجش روی fahares_prod (رونوشت پشتیبان ۹ آذر):** از عکسی‌هایی که «اصل» در متن فنخایشان هست، الگوی پیشین ۱۷٬۵۰۰ و الگوی تازه ۱۷٬۷۶۱ را می‌خواند؛ ۲۶۲ خوانش تازه است و هیچ خوانش پیشینی عوض نشد. ۲۵۲ تا «نسخه اصلی:» دارند.
-- **نامزدهای پیوند:** عکسی‌های بی `facsimile_of`، `possibly_same` و `same_copy` که یادداشتشان تنها با صورت‌های تازه خوانده می‌شود، در برابر نسخه‌های غیرعکسی همان اثر: عدد پیش از «/» شمارۀ نسخه در یادداشت باشد. دو نامزد ماند. 36700 → 34845 کنار رفت، چون یادداشت «انجمن آثار ملی ۳۳۵» است و نامزد مجلس سنا ۳۳۵/۲. 235969 → 237643 (نمازی خوی ۶۰۹) ماند. نامزدهایی که تنها واژه‌ای از نام کتابخانه را داشتند همه نادرست بودند (مانند «شیخ» یا «مسجد»).
-- **فرمان:** [LinkNamedMothersCommand](../app/Console/Commands/LinkNamedMothersCommand.php) و آزمونش، بی‌تغییر از پیش از گام ۱۴.۳۹۲ برگشتند. **فایل:** `database/data/named_mothers_step14_483.json`، یک ردیف.
-- **آزمون:** `ManuscriptOriginalNoteTest` (ده صورت، با «همان نسخه بالا»، «اصل» درون جمله و «حاصل:») و `LinkNamedMothersCommandTest`.
-- **تمرین روی fahares_prod:** «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Linked 0». `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را نشان داد، `/m/235969` پیوند به نمازی ۶۰۹ را، و `/m/237643` بخش «عکسی و میکروفیلم‌های این نسخه» را.
-- **اجرا در تولید پس از استقرار:** پس از پشتیبان (دو نسخه و رابطه‌هایشان)، `php artisan fahares:link-named-mothers --file=database/data/named_mothers_step14_483.json --apply`. انتظار: «Linked 1».
-
-### گام ۱۴.۴۸۵: access log ‏Traefik
-- **سنجش ساعت ۱۳:۱۵ تهران (۰۹:۴۵ UTC):** `sar` میزبان در ۱۳:۰۰ تا ۱۳:۴۰ حدود ۵۰٪ CPU آزاد، load ۲ تا ۳ و ۵ گیگابایت حافظۀ در دسترس نشان داد. MariaDB، Meilisearch و `coolify-proxy` هفت روز بی restart بالا بودند. لاگ Meilisearch در ۰۹:۲۰ تا ۱۰:۱۵ UTC هر دقیقه ۱۱ تا ۴۶ جستجوی موفق از اپ داشت (۰۹:۴۵: ‏۲۶). `application_deployment_queues` در Coolify استقرارها را در ۰۹:۲۹، ۰۹:۵۹، ۱۰:۱۰ و ۱۴:۵۸ UTC نشان داد.
-- **پیکربندی:** Coolify پیکربندی proxy را در `servers.proxy.last_saved_proxy_configuration` نگه می‌دارد و `StartProxy` آن را روی دیسک می‌نویسد. پس تغییر از راه `SaveProxyConfiguration::run()` ثبت شد و سپس فرمان‌های `StartProxy::startCommands()` با `instant_remote_process` اجرا شدند. `StartProxy::handle()` به کار نرفت، چون `proxy.type` این سرور خالی است. Coolify پیش از این ذخیره `last_saved_settings` نداشت و برای همین از پیکربندی پیشین پشتیبان نگرفت. آن پیکربندی در `fahares-sources/backups/step13/step14_485_coolify_proxy_compose_before_20261130.yml` نگه داشته شد.
-- **افزوده‌ها:** در `command` دو مقدار `--accesslog=true` و `--accesslog.format=common` آمد. سرویس `traefik` هم `logging: {driver: json-file, options: {max-size: 50m, max-file: '5'}}` گرفت.
-- **Traffic Analytics (`ConfigureTrafficAnalytics`) کنار رفت:** `trafficAnalyticsUnsupportedReason()` به سبب `proxy.type` خالی آن را رد کرد، و ثبت `type` روی ساختن label برنامه‌ها اثر می‌گذاشت.
-- **وارسی:** کاوشگر `/up` هر ۰٫۵ ثانیه از بیرون نشان داد که قطعی از ۱۸:۴۸:۲۴٫۸ تا ۱۸:۴۸:۲۸٫۳ بود. یک خطای تکی ۱۸:۵۰:۰۲ هم پس از بالا آمدن کانتینر دیده شد. کانتینر تازه `healthy` است و `443/udp` هم دارد. در دو دقیقۀ اول ۱٬۲۶۲ سطر ثبت شد که نام router در آن‌ها برای fahares ‏`https-{0,1}-9qjcshcsq1hcstpoorqvkew6@docker` و برای dawawin ‏`dawawin-new@docker` است. خواندن: `ssh fahares-server 'docker logs --since 1h coolify-proxy'`.
+- **ادامه (۱۰ آذر ۱۴۰۵)، هارد `ahamd`:**
+  - **کپی:** `../fahares-sources/_ahamd/leftovers/fetch.py` ردیف‌های ۲۰۷، ۳۵۷، ۳۵۸، ۳۷۶، ۴۲۷، ۴۸۴، ۵۶۴، ۵۶۹، ۵۷۰، ۵۷۲–۵۷۴، ۵۸۶، ۵۸۸ و ۵۹۲ سیاهه را در `_ahamd/leftovers/<name>.pdf` می‌گذارد، با `MD5SUMS`. پوشه‌های تصویر ملک بی بازفشرده‌سازی در PDF رفتند. اجرا با `python3 -I` شکست خورد، چون pymupdf در user site است، و بی `-I` تکرار شد. `bands.py` نوار بالا و پای برگ‌ها را کنار هم می‌گذارد. `q.sh` پرس‌وجو روی `fahares_prod` است.
+  - **ملک ج ۷ (#۴۴۵):** ۴۹۹ تصویر. برگ ۱۴–۴۹۷ = ص ۴–۴۸۷ (صفحه + ۱۰). برگ ۱۳ ص ۳ است، بی سرصفحه، با مدخل ۳۵۸۵ و «۹۲۵»، «۹۲۶» شمارۀ ردیف؛ زیرعامل این برگ را از جلد دیگری پنداشته بود. ص ۲ (یک ارجاع، 3016) در اسکن نیست. سنجش با چشم در برگ ۱۳–۲۴، ۲۵۳–۲۶۴ و ۴۹۳–۴۹۹. نگاشت `malek/v07-ahamd.map.json`.
+  - **ملک ج ۸ (#۴۴۶):** ۵۰۴ تصویر. برگ ۷–۴۹۹ = ص ۱–۴۹۳ (صفحه + ۶)، بی شکاف (`_ahamd/leftovers/strips/malek-08/pages.tsv`). نگاشت `malek/v08-ahamd.map.json`.
+  - **پوشش:** ج ۷ ۲٬۲۴۰/۲٬۲۴۱ و ج ۸ ۱٬۶۸۵/۱٬۶۸۵.
+  - **سنجش کور:** `checkM`، seed 148602. نتیجه ۸ «yes»، ۲ «prev»، ۶ «unsure» (بخش مجموعه‌ای که شماره‌اش در صفحۀ پیش است و عنوان بخش روی برگه) و ۴ «no». هر ۴ «no» فریب بودند.
+  - **برگه‌ها:** `extract_edition_pages.py --width 1200 --mupdf` در `_ahamd/leftovers/out/malek/`. نام‌ها همان نام‌های پیشین‌اند (۴۸۵ و ۴۹۳)، و روی برگه‌های storage محلی رونوشت شدند. اجرای نخست ج ۸ با `timeout` قطع شد و چهار پوشۀ `tmp*` در پوشۀ خروجی ماند، که پاک شدند.
+  - **داده:** ردیف ملک ۷ و ۸ در `catalog_facsimiles.json` پرونده، نگاشت، یادداشت، `page_first`/`page_last` و `step` 14.486 گرفت. تمرین: «0 created, 2 updated, 268 unchanged»، و اجرای آزمایشی دوم «0 updated, 270 unchanged».
+  - **پیدا نشد:** صفحه‌های جاافتاده در پرونده‌های هارد هم نیستند:
+    - آستان قدس ج ۸ (برگ ۱۶ = ص ۹، برگ ۱۷ = ص ۱۲)؛
+    - ج ۱۴ (برگ ۴۳۲ = ص ۴۱۹، برگ ۴۳۳ = ص ۴۲۲)؛
+    - ج ۱۹ (برگ ۱۶ = ص ۵، برگ ۱۷ = ص ۱۰؛ برگ ۸–۱۱ پیش‌گفتار با شمارۀ حروفی است)؛
+    - ج ۲۱ (برگ ۵۸۱ = ص ۵۶۵، برگ ۵۸۲ = ص ۵۷۶؛ بخش ۲، برگ ۸۰۴ = ص ۱۶۷۵، برگ ۸۰۵ = ص ۱۶۷۸)؛
+    - ج ۲۲ (برگ ۴۳۰ = ص ۴۲۷، برگ ۴۳۱ = ص ۴۳۰).
+  - **صفحه‌های بی‌ارجاع:** صدر بازار ۳ ص ۷۲۳–۷۲۵ (برگ ۲۱۳–۲۱۵) و کاخ گلستان ص ۷۹۶–۷۹۸ (برگ ۱۰۰۱–۱۰۰۳) سفید یا عنوان نمایه‌اند و ارجاعی ندارند. کاخ گلستان ص ۸۴۸ (۱ ارجاع) پس از پایان پرونده (حدود ص ۸۲۳) است. «آشنایی» از حدود ص ۱۵۵ آغاز می‌شود.
+  - **شناسایی:**
+    - **مسجد اعظم `01/BO27470@1.pdf`:** فهرست ماشین‌نویس الفبایی است. برگ ۳۰ = ص ۱۴ و «اخلاق ناصری» را دارد. «ف مخ» ص ۱۴ «آداب المشق» است (1295/3، 3914/1، 4143/2).
+    - **آستان قدس `ج 5/فهرست آستان5.pdf`:** شماره در پای برگ است و برگ = صفحه + ۲۰ (برگ ۳۰۰ = ص ۲۸۲، ۶۰۰ = ۵۸۰، ۷۰۰ = ۶۸۰). ص ۶۲۸ (برگ ۶۴۸) «فقه – کتب چاپی» است، با مدخل‌های ۶۷۷–۶۷۹.
+    - **#۷۹ و #۸۰:** گونه‌های ارجاع (`regexp_replace` شماره‌ها) نشان می‌دهند که این ارجاع‌ها از «فهرست اهدایی رهبری»اند:
+      - #۷۹: «[رایانه]» ۱۶۲، «[اهدائی - ف: N اخبار N - N]» و گونه‌هایش ۹۸، «[ف: N-N]» ۵.
+      - #۸۰: «اهدائی» ۱۱۱ از ۱۱۲.
