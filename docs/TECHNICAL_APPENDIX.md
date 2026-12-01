@@ -15385,3 +15385,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
 - **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان ۵۴ ردیف `works` (`description`، `author_name`، `author_id`، `has_other_authors`) و ۴۷ ردیف `work_people` آن‌ها، مستقیم به `fahares-sources/backups/step13/step14_489_works_before.jsonl` (md5 `b32b7eae…`). اجرای آزمایشی و `--apply` شمارش تمرین را داشتند (`second_author` ۲۲ با شخص و ۱۱ با نام، `trim` ۱۸، `author` ۱ و ۲). اجرای دوم: `already 54`.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
+
+### گام ۱۴.۴۹۳: `database/data/cut_pages_step14_493.php`
+- **یافتن:** مأخذهایی با `source_id` و `page_start` که `citation_text` آن‌ها با `REGEXP CONCAT('[-: ]', page_start, '[0-9]+ *\\]')` جور است. روی رونوشت ۱۰ آذر و در تولید ۳۱ ارجاع، همه `text_status = none`.
+- **قاعده:** جاهای ارجاع با `(\d*)\s*-\s*(\d+)` خوانده می‌شوند. جلد هر جا یا تهی است («ف: -1680») یا برابر جلد مأخذ (`volume_number`، وگرنه جلد `source_volume_id`). نشانی تازه پذیرفته است اگر:
+  - درست یک جا صفحه‌ای داشته باشد بلندتر از `page_start` که با آن آغاز شود؛
+  - هیچ جایی خود `page_start` نباشد؛
+  - صفحه در بازۀ `page_first..page_last` جلد باشد، اگر بازه ثبت شده است.
+  - تنها `page_start` نوشته می‌شود (`page_end` و `shelfmark_page` هر ۳۱ تهی بودند)، با `AuditLog` `update` و `command = cut_pages_step14_493`. با `PREVIEW=1` تنها گزارش می‌دهد.
+- **تمرین روی `fahares_prod`:** «set 20 pages; left 10»، و اجرای دوم «set 0». منبع‌ها: ۱۰۰۰۳۰ (مجلس، ج ۱۰) ۷، ۱۰۰۰۰۷ ۶، ۱۰۰۰۹۸ ۳، و ۱۰۰۰۲۶، ۱۰۰۰۲۷، ۱۰۰۰۵۴، ۱۰۰۰۶۰، ۱۰۰۰۶۹ و ۱۰۰۰۷۴ هر کدام ۱. مانده‌ها:
+  - ۱۰۰۰۳۵ (فیلم‌ها) ۶: «3 - 1 و 18» که دو جاست، «1-24 و 2-245»، و «2-1777» بیرون از ج ۲ (۲–۳۴۸)؛
+  - مجلس ج ۱۵ «2681» ۳، که جلد ۱–۳۸۶ است؛
+  - رشت و همدان «1161» ۱، زیر ۱۲۴۲.
+  - تصویر برگه: مجلس ج ۱۰ ص ۲۰۴۰ «۸- تحریر اکرمانالاووس» (#۴۵۰۸۸۶، ۳۹۳۴/۸) و رشت و همدان ص ۱۶۸۰ «قرآن [۱۰]» (#۶۲۱۵۳۶).
+- **اجرای پروداکشن (۱۰ آذر ۱۴۰۵، به اجازۀ کاربر؛ `prod-run` با نام `compassionate-agnesi-015cad`):**
+  - **پشتیبان:** ۳۱ ردیف (`id`، `source_id`، `source_volume_id`، `volume_number`، `page_start`، `page_end`، `text_status` و `citation_text`)، از خروجی tinker یکراست روی این دستگاه: `../fahares-sources/backups/step13/step14_493_cut_pages_before.json.gz` (md5 `bf191dc017e22fbc695ed06dc5e84b44`).
+  - **اجرا:** پرونده هنوز منتشر نشده بود، پس درون همان قفل با `tar | prod-run` به `/tmp/c493` رفت و پس از اجرا پاک شد. پیش‌نمایش و اجرا برابر تمرین بودند: «set 20 pages; left 10». اجرای دوم «set 0» داد.
+  - **وارسی:** `/m/65591` برگۀ `majlis/v10/p2040` را باز می‌کند و `/m/236289` برگۀ `rasht-hamedan/v01/p1680` را.
+
