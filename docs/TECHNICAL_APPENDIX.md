@@ -15659,3 +15659,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `PatchTextWordsCommand::TABLES` جدول `page` (`source_pages`، ستون `text`) را گرفت. صفحه دادۀ مشتق و ستون حفاظت‌شده ندارد و تنها `AuditLog` با `auditable_type` = `SourcePage` می‌گیرد. آزمون: `PatchTextWordsCommandTest::test_a_source_pages_text_is_patched_and_logged`.
 - **فایل تصمیم:** ۸۳ فیلد در ۷۷ رکورد: ۳۲ صفحه، `entry_text` ۴۵، `citation_text` ۵ و `copy_text` ۲.
 - **تمرین (`fahares_prod`):** اجرای آزمایشی «patched 83»، `--apply` «Updated 77 records»، و اجرای دوم «already 83». `cmp7.py` پس از آن در ج ۲ و ۳ جفت وارونه‌ای نیافت، جز همان یازده بازۀ صعودی.
+
+### گام ۱۴.۵۰۱: `acknowledgments.categories`
+- migration `2026_12_01_200001_acknowledgments_many_categories` ستون JSON `categories` را می‌افزاید، `category` هر ردیف را به `["…"]` می‌برد و `category` و نمایه‌اش را برمی‌دارد. `down` نخستین دسته را برمی‌گرداند.
+- مدل: cast `array`، `inCategory($key)` و `category_labels` به ترتیب `CATEGORIES`. `PageController::thanks` هر دسته را با `inCategory` از همۀ نام‌های نمایان پر می‌کند.
+- پنل: `categories` آرایه‌ای با دست‌کم یک عضو است و به ترتیب `CATEGORIES` و بی‌تکرار ذخیره می‌شود. `position` اکنون یک ترتیب برای کل فهرست است: نام تازه `min - 1` می‌گیرد و `move` در کل فهرست جابه‌جا می‌کند. لاگ ممیزی مقدارهای cast‌شده را نگه می‌دارد (دسته‌ها آرایه، تاریخ `Y-m-d`) تا `rollbackUpdate` با `forceFill` درست برگرداند.
+- **آزمون:** `ThanksPageTest`: نام دودسته‌ای دوبار در صفحه، و ترتیب و بی‌تکراری دسته‌ها و لاگ آن‌ها در ویرایش.

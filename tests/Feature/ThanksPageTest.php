@@ -21,10 +21,10 @@ class ThanksPageTest extends TestCase
 
     public function test_the_page_shows_only_visible_names_by_category_and_links_the_contributions_page()
     {
-        Acknowledgment::create(['category' => 'sources', 'name' => 'نام نمایان', 'title' => 'کتابدار',
+        Acknowledgment::create(['categories' => ['sources', 'scholarly'], 'name' => 'نام نمایان', 'title' => 'کتابدار',
             'description' => 'تصویر چند نسخه را فرستاد.', 'helped_on' => '2026-11-30', 'url' => '/people/5',
             'note' => 'یادداشت پنهان', 'is_visible' => true]);
-        Acknowledgment::create(['category' => 'technical', 'name' => 'نام پنهان', 'is_visible' => false]);
+        Acknowledgment::create(['categories' => ['technical'], 'name' => 'نام پنهان', 'is_visible' => false]);
 
         $this->get(route('thanks'))
             ->assertOk()
@@ -41,6 +41,10 @@ class ThanksPageTest extends TestCase
             ->assertSee(route('contributions.index'), false)
             ->assertDontSee('ویرایش این صفحه در پنل');
 
+        // a name in two categories is shown under each (step 14.501)
+        $html = $this->get(route('thanks'))->assertSeeInOrder(['منابع و تصویر نسخه‌ها', 'نام نمایان', 'مشاورۀ علمی', 'نام نمایان'])->getContent();
+        $this->assertSame(2, substr_count($html, 'تصویر چند نسخه را فرستاد.'));
+
         $this->get(route('about'))->assertSee(route('thanks'), false);
     }
 
@@ -50,9 +54,9 @@ class ThanksPageTest extends TestCase
         $this->get(route('admin.acknowledgments.index'))->assertOk()->assertSee('افزودن نام');
 
         $this->post(route('admin.acknowledgments.store'), [
-            'category' => 'data', 'name' => 'نخستین', 'helped_on' => '۱۴۰۵/۹/۱۰', 'is_visible' => '1',
+            'categories' => ['data'], 'name' => 'نخستین', 'helped_on' => '۱۴۰۵/۹/۱۰', 'is_visible' => '1',
         ])->assertRedirect()->assertSessionHas('success');
-        $this->post(route('admin.acknowledgments.store'), ['category' => 'data', 'name' => 'دومین']);
+        $this->post(route('admin.acknowledgments.store'), ['categories' => ['data'], 'name' => 'دومین']);
 
         $first = Acknowledgment::where('name', 'نخستین')->firstOrFail();
         $second = Acknowledgment::where('name', 'دومین')->firstOrFail();
@@ -66,28 +70,40 @@ class ThanksPageTest extends TestCase
         $this->assertSame(['نخستین', 'دومین'], Acknowledgment::ordered()->pluck('name')->all());
 
         $this->put(route('admin.acknowledgments.update', $first), [
-            'category' => 'data', 'name' => 'نخستین ویراسته', 'helped_on' => '1405/9/10', 'is_visible' => '1',
+            'categories' => ['data'], 'name' => 'نخستین ویراسته', 'helped_on' => '1405/9/10', 'is_visible' => '1',
         ])->assertSessionHas('success');
         $log = AuditLog::where('auditable_type', Acknowledgment::class)->where('action', 'update')->latest('id')->firstOrFail();
         $this->assertSame(['name' => 'نخستین'], $log->old_values);
+
+        // several categories, kept in the page's order and without repeats (step 14.501)
+        $this->put(route('admin.acknowledgments.update', $first), [
+            'categories' => ['technical', 'data', 'technical'], 'name' => 'نخستین ویراسته', 'helped_on' => '1405/9/10', 'is_visible' => '1',
+        ])->assertSessionHas('success');
+        $this->assertSame(['data', 'technical'], $first->fresh()->categories);
+        $log = AuditLog::where('auditable_type', Acknowledgment::class)->where('action', 'update')->latest('id')->firstOrFail();
+        $this->assertSame(['categories' => ['data']], $log->old_values);
+        $this->assertSame(['categories' => ['data', 'technical']], $log->new_values);
+        $this->get(route('admin.acknowledgments.index'))->assertSee('یاری فنی');
 
         $this->get(route('thanks'))->assertSee('نخستین ویراسته')->assertSee('ویرایش این صفحه در پنل');
 
         $this->delete(route('admin.acknowledgments.destroy', $second))->assertSessionHas('success');
         $this->assertNull($second->fresh());
-        $this->assertSame(4, AuditLog::where('auditable_type', Acknowledgment::class)->count());
+        $this->assertSame(5, AuditLog::where('auditable_type', Acknowledgment::class)->count());
     }
 
     public function test_a_wrong_date_or_link_is_refused()
     {
         $this->actingAs($this->admin());
 
-        $this->post(route('admin.acknowledgments.store'), ['category' => 'data', 'name' => 'x', 'helped_on' => '1405/13/40'])
+        $this->post(route('admin.acknowledgments.store'), ['categories' => ['data'], 'name' => 'x', 'helped_on' => '1405/13/40'])
             ->assertSessionHasErrors('helped_on');
-        $this->post(route('admin.acknowledgments.store'), ['category' => 'data', 'name' => 'x', 'url' => 'javascript:alert(1)'])
+        $this->post(route('admin.acknowledgments.store'), ['categories' => ['data'], 'name' => 'x', 'url' => 'javascript:alert(1)'])
             ->assertSessionHasErrors('url');
-        $this->post(route('admin.acknowledgments.store'), ['category' => 'nope', 'name' => 'x'])
-            ->assertSessionHasErrors('category');
+        $this->post(route('admin.acknowledgments.store'), ['categories' => ['nope'], 'name' => 'x'])
+            ->assertSessionHasErrors('categories.0');
+        $this->post(route('admin.acknowledgments.store'), ['name' => 'x'])
+            ->assertSessionHasErrors('categories');
         $this->assertSame(0, Acknowledgment::count());
     }
 
@@ -102,10 +118,10 @@ class ThanksPageTest extends TestCase
 
     public function test_guests_cannot_reach_the_panel_list()
     {
-        $item = Acknowledgment::create(['category' => 'data', 'name' => 'x']);
+        $item = Acknowledgment::create(['categories' => ['data'], 'name' => 'x']);
 
         $this->get(route('admin.acknowledgments.index'))->assertRedirect(route('login'));
-        $this->post(route('admin.acknowledgments.store'), ['category' => 'data', 'name' => 'y'])->assertRedirect(route('login'));
+        $this->post(route('admin.acknowledgments.store'), ['categories' => ['data'], 'name' => 'y'])->assertRedirect(route('login'));
         $this->delete(route('admin.acknowledgments.destroy', $item))->assertRedirect(route('login'));
         $this->assertSame(1, Acknowledgment::count());
     }
