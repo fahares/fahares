@@ -501,13 +501,17 @@ class CatalogReferencesTest extends TestCase
 
         // the reader sees the printed catalogue's page, so Fankha's card is not sent to a guest (steps 14.376 and 14.426)
         $this->get(route('manuscripts.show', $ms))->assertOk()->assertSee('چاپ ۱۳۶۵')
-            ->assertDontSee('مأخذ دست دوم')->assertDontSee('دیدن برگه در فنخا')->assertDontSee('data-secondary-sources', false);
+            ->assertDontSee('مأخذ دست دوم')->assertDontSee('data-secondary-sources', false)
+            // ...nor its place in the correction form: no «فنخا» in the page at all (backlog item 147, step 14.490)
+            ->assertDontSee('فنخا', false);
         $editor = User::factory()->create(['role' => 'editor']);
         $this->actingAs($editor)->get(route('manuscripts.show', $ms))->assertOk()
             // the library catalogues first (the page seen before the one Fankha cites), Fankha last
             // Fankha's own card folded under them, «مأخذ دست دوم», and no «به نشانی فنخا» (backlog item 147)
-            ->assertSeeInOrder(['در مآخذ نسخه‌شناسی', 'چاپ ۱۳۶۵', $this->fankhaVolume->title, 'مأخذ دست دوم', 'دیدن برگه در فنخا'])
-            ->assertDontSee('به نشانی فنخا')
+            ->assertSeeInOrder(['در مآخذ نسخه‌شناسی', 'چاپ ۱۳۶۵', $this->fankhaVolume->title, 'مأخذ دست دوم', 'دیدن برگه'])
+            ->assertDontSee('به نشانی فنخا')->assertDontSee('دیدن برگه در فنخا')
+            // its audience may correct the place in Fankha
+            ->assertSee('نشانی در فنخا', false)
             // no citation window of its own: citing is on the source's text and image pages (step 14.390, backlog item 133)
             ->assertDontSee('citationModalOpen', false)->assertDontSee('ارجاع به فهرست چاپی')->assertDontSee('درایتی، مصطفی')
             ->assertSee('فهرست نسخه‌های خطی کتابخانه مسجد اعظم قم، چاپ ۱۳۶۵، رضا استادی، ج ۲، ص ۴۱۴')->assertSee('catalogs/masjid-azam-ostadi/v02/p0415.webp', false)

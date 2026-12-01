@@ -6,7 +6,6 @@
     $label = $entry->cardLabel($record);
     $viewer = $entry->viewer();
     $field = $entry->suggestionField();
-    $name = $entry->sourceName();
 @endphp
 <div class="suggest-row space-y-2 pb-4 border-b border-line last:border-b-0 last:pb-0" data-source-card data-machine-item="{{ $entry->reviewKey() }}">
     <div class="flex items-start gap-1">
@@ -28,11 +27,11 @@
         @if($field)<x-suggest.field :name="$field" class="shrink-0" />@endif
     </div>
     @if($viewer)
-        <button type="button" @click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($viewer) }})" class="block w-full group cursor-pointer" title="دیدن برگه در {{ $name }}">
+        <button type="button" @click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($viewer) }})" class="block w-full group cursor-pointer" title="دیدن برگه">
             <div class="aspect-[16/9] lg:aspect-[4/3] overflow-hidden border border-line bg-white">
                 <img src="{{ $entry->thumbUrl() }}" alt="برگۀ {{ $label }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('button').remove()">
             </div>
-            <span class="block mt-1.5 text-xs font-semibold text-cinnabar">دیدن برگه در {{ $name }}</span>
+            <span class="block mt-1.5 text-xs font-semibold text-cinnabar">دیدن برگه</span>
         </button>
     @endif
     @if($pageText = $entry->pageTextUrl())
