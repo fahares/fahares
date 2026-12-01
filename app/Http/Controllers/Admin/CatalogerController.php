@@ -16,7 +16,7 @@ use Illuminate\Http\Request;
  */
 class CatalogerController extends Controller
 {
-    /** The metadata keys the form edits; any other key (external_links, made_by …) is kept as it is */
+    /** The metadata keys the form edits; any other key (made_by …) is kept as it is; external_links went to the links column (step 14.482) */
     public const TEXT_META = ['specialty' => 'تخصص', 'birth_place' => 'زادگاه', 'death_place' => 'محل درگذشت', 'resting_place' => 'آرامگاه'];
 
     public const LIST_META = ['institutions' => 'نهادهای محل خدمت', 'major_catalogs' => 'فهرست‌های شاخص'];
