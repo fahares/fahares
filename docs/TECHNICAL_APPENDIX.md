@@ -15698,3 +15698,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۵۰۳: صفحۀ سپاس‌گزاری بی‌گروه
 - `PageController::thanks` نام‌های نمایان را با `ordered()` به `pages.thanks` می‌دهد (`$items`، نه `$groups`). هر `li` شناسۀ `ack{id}` و برچسب‌های `category_labels` را دارد. سرفصل دسته‌ها برداشته شد.
 - **آزمون:** `ThanksPageTest`: نام دودسته‌ای یک بار با هر دو برچسب، و ترتیب `position` بی‌توجه به دسته.
+### گام ۱۴.۵۰۲: خط تیره در `BibliographyLinks::readProse`
+- **[readProse](../app/Support/BibliographyLinks.php):** `$dash = N\s*-\s*N(?!\s*[\/:0-9۰-۹])` (عدد دوم ادامه ندارد، نه «3-850/2») در `$number` میان `$volumePage` و ریخت پیشین، و در تکرار پس از `[و،,]`. «240/6-241» همچنان «240/6» است، چون جایگزین خط تیره پس از «240» به «/» می‌خورد.
+- **[read()](../app/Support/BibliographyLinks.php)، شاخۀ `da`/`db`:** بی‌تغییر برای جفت (`pairs_by_fit` → `fittingLink`، `pairsAfterName` → جلد نخست). بازۀ ستون (`volumeOfColumn` عدد نخست) در `self::$citing[1] === 'page_text'` شرط `da < db` را ندارد: «ملاصدرا 871-96»، «احوال میر سید علی همدانی 127-125»، «کشف الحجب 592-591» و «معجم المطبوعات 1923- 24» عدد نخست را چون پیش نگه می‌دارند. در مآخذ (`bibliography`) شرط مانده است، پس `source_entries` و مآخذ آثار تغییری نمی‌خواهند.
+- **ترتیب «صفحه-جلد»** (ج ۳ مسجد اعظم پیش از اجرای گام ۱۴.۵۰۰ در تولید، «ذریعه 240-6»): الذریعه `pairs_by_fit` دارد (فرم سراسری، گام ۱۴.۱۰۱)، پس `fittingLink` تنها ترتیب جور را می‌گیرد. «6-20» که هر دو ترتیب جور است خوانده نمی‌شود.
+- **سنجش (`fahares_prod`، همۀ `source_pages` با رقم، `inProse($text, $code)`):** پیش ۹۹٬۰۹۵، پس ۱۰۴٬۷۷۸. بر پایۀ (صفحه، منبع ارجاع‌دهنده > منبع) هیچ کاهشی نیست و افزایش ۵٬۶۸۳ است: `fuqaha` ۴٬۰۶۱ (kahhala، zirikli، hadiyya، dharia، kashf، idah)، `masjid-azam-ostadi` ۱٬۵۶۴ (dharia ۱٬۳۷۹)، `fankha` ۴۶، `mosaffa` ۱۰ و `sarkis` ۲. ۱٬۰۴۶ ارجاع جابه‌جا شدند: همان ارجاع که اکنون کل بازه («624-625») متن پیوند است، یا «کشف الظنون 1-33» که پیش‌تر ستون ۱ خوانده می‌شد و اکنون جلد ۱ ستون ۳۳ است.
+- **آزمون:** `BibliographyLinksTest::test_a_dash_pair_after_a_name_in_a_page_text`.
+- **تولید:** `PrintedPage::prose()` پیوندها را هنگام نمایش می‌سازد و کش ندارد. دستور داده‌ای لازم نیست.
