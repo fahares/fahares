@@ -41,9 +41,14 @@ class ThanksPageTest extends TestCase
             ->assertSee(route('contributions.index'), false)
             ->assertDontSee('ویرایش این صفحه در پنل');
 
-        // a name in two categories is shown under each (step 14.501)
-        $html = $this->get(route('thanks'))->assertSeeInOrder(['منابع و تصویر نسخه‌ها', 'نام نمایان', 'مشاورۀ علمی', 'نام نمایان'])->getContent();
-        $this->assertSame(2, substr_count($html, 'تصویر چند نسخه را فرستاد.'));
+        // a name in two categories is shown once, with both as labels (step 14.503)
+        $html = $this->get(route('thanks'))->assertSeeInOrder(['نام نمایان', 'منابع و تصویر نسخه‌ها', 'مشاورۀ علمی', 'تصویر چند نسخه را فرستاد.'])->getContent();
+        $this->assertSame(1, substr_count($html, 'تصویر چند نسخه را فرستاد.'));
+        $this->assertSame(1, substr_count($html, '>نام نمایان<'));
+
+        // the panel's order, whatever the categories
+        Acknowledgment::create(['categories' => ['technical'], 'name' => 'نام دوم', 'is_visible' => true, 'position' => -5]);
+        $this->get(route('thanks'))->assertSeeInOrder(['نام دوم', 'نام نمایان']);
 
         $this->get(route('about'))->assertSee(route('thanks'), false);
     }
