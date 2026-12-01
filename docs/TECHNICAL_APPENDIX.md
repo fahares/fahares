@@ -15610,3 +15610,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `PatchTextWordsCommand::TABLES` جدول `page` (`source_pages`، ستون `text`) را گرفت. صفحه دادۀ مشتق و ستون حفاظت‌شده ندارد و تنها `AuditLog` با `auditable_type` = `SourcePage` می‌گیرد. آزمون: `PatchTextWordsCommandTest::test_a_source_pages_text_is_patched_and_logged`.
 - **فایل تصمیم:** ۸۳ فیلد در ۷۷ رکورد: ۳۲ صفحه، `entry_text` ۴۵، `citation_text` ۵ و `copy_text` ۲.
 - **تمرین (`fahares_prod`):** اجرای آزمایشی «patched 83»، `--apply` «Updated 77 records»، و اجرای دوم «already 83». `cmp7.py` پس از آن در ج ۲ و ۳ جفت وارونه‌ای نیافت، جز همان یازده بازۀ صعودی.
+- **اجرای تولید (۱۰ آذر ۱۴۰۵):**
+  - **پشتیبان:** مقدار ۸۳ فیلد پیش از اجرا در `fahares-sources/backups/step13/step14_500_masjid_azam_before_20261201.json.gz` (md5 `5587eb39…`)، خوانده با tinker بی‌قفل.
+  - **اجرا:** یک `prod-run --wait` با فایل تصمیمِ درون ایمیج. اجرای آزمایشی «Would update 77 records»، `--apply` «Updated 77 records»، و اجرای دوم «already 83». `/tmp` کانتینر پاک است.
