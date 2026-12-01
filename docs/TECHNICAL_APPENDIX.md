@@ -15557,6 +15557,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - بیشترین افزوده‌ها: dena ۸٬۶۸۳، mushtarak-pakistan ۸۲۹، amir-najaf ۷۹۵، mosul-awqaf ۴۳۰، sokhanvaran ۳۴۶، baghdad-awqaf ۲۸۸.
   - `work_bibliography` وصل از ۲۳٬۳۹۴ به ۳۶٬۸۲۱ رسید.
   - **«unread» بزرگ:** بروکلمان (۴۰۰)، سزگین (۸۱)، فهرست کتب مشایخ (۱۱۶) و برگل (۳۰). صفحۀ تنهای منبع چندجلدی، بی مرز صفحۀ جلدها، جلد نمی‌گیرد.
+- **تولید:**
+  - `CACHE_STORE=array php artisan sources:import-bibliography-names --despite-similar=dme --now`، از راه `prod-run`.
+  - در cache پایگاه داده، `Cache::rememberForever` درون تراکنش فرمان با نوشتن هم‌زمان درخواست‌ها برخورد کرد (MariaDB 1020). پس از اجرا `CitationForms::forget()` با cache پیش‌فرض اجرا شد.
+  - ssh اجرا پس از پایان فرمان باز ماند، چون کانتینر برنامه در همان دقیقه از نو آغاز شده بود. کار تمام شده بود (۴۷ ردیف لاگ ممیزی با `new_values.command` و ۴۶ منبع)، پس اتصال بسته شد.
 - **آزمون:** `ImportBibliographyNamesTest`:
   - منبع تازه و نام تازۀ منبع ثبت‌شده، و دو منبع چسبیده با «،»؛
   - پیش‌اجرا و اجرای دوم؛
