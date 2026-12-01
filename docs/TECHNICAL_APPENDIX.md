@@ -15702,3 +15702,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش (`fahares_prod`، همۀ `source_pages` با رقم، `inProse($text, $code)`):** پیش ۹۹٬۰۹۵، پس ۱۰۴٬۷۷۸. بر پایۀ (صفحه، منبع ارجاع‌دهنده > منبع) هیچ کاهشی نیست و افزایش ۵٬۶۸۳ است: `fuqaha` ۴٬۰۶۱ (kahhala، zirikli، hadiyya، dharia، kashf، idah)، `masjid-azam-ostadi` ۱٬۵۶۴ (dharia ۱٬۳۷۹)، `fankha` ۴۶، `mosaffa` ۱۰ و `sarkis` ۲. ۱٬۰۴۶ ارجاع جابه‌جا شدند: همان ارجاع که اکنون کل بازه («624-625») متن پیوند است، یا «کشف الظنون 1-33» که پیش‌تر ستون ۱ خوانده می‌شد و اکنون جلد ۱ ستون ۳۳ است.
 - **آزمون:** `BibliographyLinksTest::test_a_dash_pair_after_a_name_in_a_page_text`.
 - **تولید:** `PrintedPage::prose()` پیوندها را هنگام نمایش می‌سازد و کش ندارد. دستور داده‌ای لازم نیست.
+
+### گام ۱۴.۵۰۴: ارجاع به نسخه از راه `source_entries` در متن صفحه
+- **شکل‌ها ([database/data/citation_forms_step14_504.php](../database/data/citation_forms_step14_504.php)):** سه فرم `page_text` با منبع ارجاع‌دهندۀ `masjid-azam-ostadi`: `catalogue-4c7c0fc2e037` (مرعشی، ۳۸ جلد)، `catalogue-af2952129bfd` (مجلس، ۵۲)، `catalogue-86c8a806d584` (آستان قدس، ۳۰). نام‌ها: «مرعشی»، «فهرست مرعشی»؛ «مجلس»، «فهرست مجلس»؛ «آستان قدس»، «آستان قدس رضوی»، «فهرست آستان قدس»، «فهرست رضوی». گزینه‌ها: `pairs_after_name` و `volume_first`. «رضوی» تنها گذاشته نشد. «الفبایی آستان قدس 151» در اندازه‌گیری به آستان قدس خوانده نشد (عدد تنها جلد یگانه‌ای نمی‌سازد).
+- **قاعدۀ `volume_first`** ([CitationForms::READING](../app/Sources/CitationForms.php)، [BibliographyLinks::link](../app/Support/BibliographyLinks.php)): جفت «/» فقط به ترتیب «جلد/صفحه» خوانده می‌شود. بدون آن، «مرعشی 1/ 21» جلد ۲۱ ص ۱ بود. در پنل: چک‌باکس `volume_first` ([CitationFormController](../app/Http/Controllers/Admin/CitationFormController.php)).
+- **`CitationForms::bounds`:** جلدی که چند ردیف `source_volumes` دارد (آستان قدس ج ۱: ۷۴۷/۵۲۸ صفحه، ج ۲) کمینۀ صفحۀ نخست و بیشینۀ صفحۀ آخر همه را می‌گیرد. پیش‌تر ردیف آخر برنده بود. این مرزها فقط ارجاع منبع «plain» را محدود می‌کنند.
+- **[PrintedPage](../app/Support/PrintedPage.php):**
+  - `marks()` به هر نشان `work` می‌دهد: `work_id` نسخه یا شناسۀ اثر. همچنین `$carried` را برمی‌گرداند: اثر یگانۀ مدخل‌هایی با `page_start < page`. `find()` آن را در `$blocks[0]['work']` می‌گذارد.
+  - `pieces()` به هر تکۀ متن ساده `work` آخرین نشان پیش از آن را می‌دهد (نشان `catalogue` به حساب نمی‌آید)، و در آغاز بلوک `work` را.
+  - `copies()` در `find()`: ارجاع‌های بی‌`url` و بی‌`viewer` در تکه‌های دارای اثر را جمع می‌کند و دو یا سه پرس‌وجو می‌زند: کد منبع‌ها؛ `source_entries ⋈ manuscripts` (نقش `entry`، رد نشده، `work_id` دار، `page_start between p-30 and p`، `coalesce(page_end, page_start) >= p`؛ نمایۀ `source_entries_place`)؛ و نسخه‌های یگانه با `work` و `libraryRecord`. خروجی در `self::$copies["code|vol|page"][work] = [url, title]` نگه داشته می‌شود. عنوان پیوند «نسخۀ {اثر} در {کتابخانه}، ش {شماره}» است.
+  - `text($text, $author, $work)` اثر را در `self::$work` نگه می‌دارد. `prose()` پس از شاخۀ صفحۀ موجود، `<a … data-cite="copy">` به `manuscripts.show` می‌سازد.
+  - نمای [show.blade.php](../resources/views/source-pages/show.blade.php) `$p['work']` را به `text()` می‌دهد.
+  - `prose()` جلد ارجاع‌شده را در `self::$volumes["code|vol"]` و `hasPageTexts` را در `self::$paged` نگه می‌دارد (در `find()` پاک می‌شوند). `exists()` پارامتر سوم `$paged` گرفت. پیش‌تر هر ارجاع دو تا سه پرس‌وجو داشت.
+- **سنجش (`fahares_prod`):**
+  - **گذر A:** `inProse(PageMarks::strip(text), code)` روی همۀ `source_pages`. پیش و پس از فرم‌ها تنها سه جفت عوض شدند. مسجد اعظم به مرعشی: ۰ → ۱٬۰۷۰ ارجاع خوانده‌شده. به مجلس: ۰ → ۸۲۰. به آستان قدس: ۰ → ۲۰۳. پیش از فرم‌ها هیچ ارجاع «plain» به منبعی که نسخه در `source_entries` دارد در هیچ متنی نبود، پس مقصد تازه جای دیگری اثر ندارد.
+  - **گذر B:** `PrintedPage::find` + `pieces` + `text` روی ۲٬۸۶۳ صفحۀ مسجد اعظم. وضع ۲٬۰۹۳ ارجاع (مرعشی / مجلس / آستان قدس):
+
+    | وضع | مرعشی | مجلس | آستان قدس |
+    |---|---|---|---|
+    | `copy` | ۸۹۱ | ۶۲۵ | ۱۵۴ |
+    | بی نسخه از اثر | ۱۴۳ | ۱۴۸ | ۲۵ |
+    | چند نسخه از اثر | ۵ | ۱۰ | ۱۶ |
+    | بی مدخل بر صفحه | ۱۲ | ۲۰ | ۷ |
+    | بی اثر | ۱۹ | ۱۷ | ۱ |
+
+    صفحۀ متن مجلس ۰ بود. اثر مدخل ادامه‌دار ۱۶۷ پیوند افزود و هیچ پیوندی را عوض نکرد.
+  - **نمونۀ دستی:** ۳۵ پیوند، همه درست. صفحۀ ۳/۷ به ms115392، ms115397، ms327652 و ms327648 پیوند دارد. کل صفحه ۶۶ پرس‌وجو می‌زند.
+  - **کنار گذاشته:** بازگشت به `Titles::agree` ۳۵ پیوند می‌افزود (۲ مبهم)، ولی «… الجديدة» را به «… القديمة» و «حساب» و «منشآت» را به هر هم‌نامی می‌برد.
+- **آزمون:**
+  - `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work`
+  - `BibliographyLinksTest::test_a_volume_first_source_reads_a_slash_pair_volume_first`
+  - `CitationFormsTest::test_a_slash_pair_volume_first_is_turned_on_in_the_panel`
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_forms_step14_504.php < /dev/null`. دستور سه فرم می‌سازد و `CitationForms::forget()` کش را پاک می‌کند. بار دوم چیزی را عوض نمی‌کند. روی `fahares_prod` اجرا شد.

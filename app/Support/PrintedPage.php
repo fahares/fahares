@@ -68,9 +68,12 @@ class PrintedPage
         $firstEntry = SourceItem::where('source_volume_id', $volume->id)->where('kind', '!=', 'preface')->min('page_start');
         $records = [];
         if ($paged && $items->isEmpty() && count($blocks) === 1) {
-            $blocks[0]['marks'] = self::marks($blocks[0]['text'], $source, $volume, $page);
+            $blocks[0]['marks'] = self::marks($blocks[0]['text'], $source, $volume, $page, $carried);
+            $blocks[0]['work'] = $carried;
             $records = collect($blocks[0]['marks'])->where('kind', '!=', 'catalogue')->unique('url')->map(fn ($m) => array_intersect_key($m, array_flip(['url', 'title', 'kind'])))->values()->all();
         }
+        self::$copies = self::copies($blocks, $source->code);
+        self::$volumes = self::$paged = [];
 
         return new self($source, $volume, $page, $items, $blocks, $firstEntry !== null && $page < $firstEntry,
             self::neighbour($source, $volume, $page, -1), self::neighbour($source, $volume, $page, 1), $records, $footnotes);
@@ -244,7 +247,18 @@ class PrintedPage
      *   centred, each hemistich as wide as the longest, the blank lines around it dropped.
      * A mark that runs over a line break or into a poem closes at the line's end and opens again on the next.
      */
-    public static function text(string $text, ?array $author = null): HtmlString
+    public static function text(string $text, ?array $author = null, ?int $work = null): HtmlString
+    {
+        $was = self::$work;
+        self::$work = $work;
+        try {
+            return self::lines($text, $author);
+        } finally {
+            self::$work = $was;
+        }
+    }
+
+    private static function lines(string $text, ?array $author): HtmlString
     {
         $stack = [];
         $parts = [];
@@ -338,9 +352,13 @@ class PrintedPage
         foreach (BibliographyLinks::inProse($text, self::$citing) as $seg) {
             $label = e(Fa::digits($seg['text']));
             $cite = $seg['cite'] ?? null;
-            $volume = $cite ? SourceVolume::whereHas('source', fn ($q) => $q->where('code', $cite['source']))->where('volume_number', $cite['volume'])->first() : null;
-            if ($volume && self::exists($volume, $cite['page'])) {
+            // a volume is looked up once for the page's citations of it (step 14.504)
+            $volume = $cite ? self::$volumes["{$cite['source']}|{$cite['volume']}"] ??= SourceVolume::whereHas('source', fn ($q) => $q->where('code', $cite['source']))
+                ->where('volume_number', $cite['volume'])->first() ?? false : false;
+            if ($volume && self::exists($volume, $cite['page'], self::$paged[$volume->id] ??= self::hasPageTexts($volume))) {
                 $html .= '<a href="' . e(route('source-pages.show', [$cite['source'], $cite['volume'], $cite['page']])) . '" class="book-sheet__cite" data-cite>' . $label . '</a>';
+            } elseif ($cite && ! isset($seg['url']) && ($copy = self::copy($cite))) {
+                $html .= '<a href="' . e($copy['url']) . '" class="book-sheet__cite" title="' . e($copy['title']) . '" data-cite="copy">' . $label . '</a>';
             } elseif (isset($seg['viewer'])) {
                 $html .= '<a href="#" class="book-sheet__cite" data-cite onclick="event.preventDefault(); window.dispatchEvent(new CustomEvent(\'open-catalog-viewer\', { detail: '
                     . e(json_encode($seg['viewer'], JSON_UNESCAPED_UNICODE)) . ' }))">' . $label . '</a>';
@@ -350,6 +368,96 @@ class PrintedPage
         }
 
         return $html;
+    }
+
+    /** @var array<string, SourceVolume|false> the cited volumes, by «code|volume», and whether each has page texts, for the page being shown */
+    private static array $volumes = [];
+
+    private static array $paged = [];
+
+    /** The work of the entry whose text text() reads, while it reads it (step 14.504). */
+    private static ?int $work = null;
+
+    /**
+     * The copies of other catalogues the page's citations point to (step 14.504): [«code|volume|page» => [work => [url,
+     * title]]], from the entries those catalogues' copies have (source_entries, made from Fankha's «[ف: 26 - 218]»)
+     * where the site has no text or image of the cited page.
+     */
+    private static array $copies = [];
+
+    /**
+     * A cited page of a catalogue the site has no page of («مرعشی 3-2» in the Masjid-e A'zam catalogue), as the copy
+     * of the citing entry's work its entries put on that page: one query for the page's citations, one for the copies.
+     * A page holding no copy of that work, or more than one, leaves the citation plain.
+     */
+    private static function copies(array $blocks, string $citing): array
+    {
+        $wanted = [];
+        foreach ($blocks as $block) {
+            foreach (empty($block['marks']) ? [] : self::pieces($block) as $piece) {
+                if (isset($piece['url']) || empty($piece['work']) || ! preg_match('/[0-9۰-۹]/u', $piece['text'])) {
+                    continue;
+                }
+                foreach (BibliographyLinks::inProse($piece['text'], $citing) as $seg) {
+                    $cite = $seg['cite'] ?? null;
+                    if ($cite && ! isset($seg['url']) && ! isset($seg['viewer'])) {
+                        $wanted[$cite['source']][$cite['volume']][$cite['page']] = true;
+                    }
+                }
+            }
+        }
+        if (! $wanted) {
+            return [];
+        }
+        $ids = Source::whereIn('code', array_keys($wanted))->pluck('id', 'code');
+        $rows = DB::table('source_entries as e')->join('manuscripts as m', 'm.id', '=', 'e.citable_id')
+            ->where('e.citable_type', Manuscript::class)->where('e.role', SourceEntry::ROLE_ENTRY)
+            ->where('e.status', '!=', SourceEntry::STATUS_REJECTED)->whereNotNull('m.work_id')
+            ->where(function ($q) use ($wanted, $ids) {
+                foreach ($wanted as $code => $volumes) {
+                    foreach ($volumes as $volume => $pages) {
+                        foreach (array_keys($pages) as $page) {
+                            // an entry runs on over a few pages at most: the index on source, volume and first page
+                            $q->orWhere(fn ($q) => $q->where('e.source_id', $ids[$code] ?? 0)->where('e.volume_number', $volume)
+                                ->whereBetween('e.page_start', [$page - 30, $page])->whereRaw('coalesce(e.page_end, e.page_start) >= ?', [$page]));
+                        }
+                    }
+                }
+            })->get(['e.source_id', 'e.volume_number', 'e.page_start', 'e.page_end', 'e.citable_id', 'm.work_id']);
+
+        $codes = $ids->flip();
+        $found = [];
+        foreach ($wanted as $code => $volumes) {
+            foreach ($volumes as $volume => $pages) {
+                foreach (array_keys($pages) as $page) {
+                    foreach ($rows as $r) {
+                        if ($codes[$r->source_id] === $code && (int) $r->volume_number === $volume && $r->page_start <= $page && ($r->page_end ?? $r->page_start) >= $page) {
+                            $found["{$code}|{$volume}|{$page}"][(int) $r->work_id][(int) $r->citable_id] = true;
+                        }
+                    }
+                }
+            }
+        }
+        $one = collect($found)->flatMap(fn ($works) => collect($works)->filter(fn ($copies) => count($copies) === 1)->map(fn ($copies) => array_key_first($copies)))->values();
+        $manuscripts = Manuscript::with(['work:id,primary_title,clean_title', 'libraryRecord:id,name'])->whereIn('id', $one->unique())->get()->keyBy('id');
+
+        $copies = [];
+        foreach ($found as $key => $works) {
+            foreach ($works as $work => $held) {
+                if (count($held) === 1 && ($m = $manuscripts->get(array_key_first($held)))) {
+                    $copies[$key][$work] = ['url' => route('manuscripts.show', $m), 'title' => trim('نسخۀ ' . ($m->work?->primary_title ?? '')
+                        . ($m->libraryRecord ? ' در ' . $m->libraryRecord->name : '') . ($m->shelfmark ? '، ش ' . Fa::digits($m->shelfmark) : ''))];
+                }
+            }
+        }
+
+        return $copies;
+    }
+
+    /** The copy a citation points to, for the work of the entry being read. */
+    private static function copy(array $cite): ?array
+    {
+        return self::$work ? self::$copies["{$cite['source']}|{$cite['volume']}|{$cite['page']}"][self::$work] ?? null : null;
     }
 
     /** A mark's opening element; $first false for a mark opened again on the next line, which takes no id. */
@@ -383,22 +491,27 @@ class PrintedPage
     }
 
     /**
-     * The block cut at its marks: plain text, and the marked lines with their record.
+     * The block cut at its marks: plain text, and the marked lines with their record. A piece of plain text carries the
+     * work of the entry it stands in, the work of the last line marked before it or, at the head of the page, of the entry
+     * running on from the page before (step 14.504), which its citations of
+     * other catalogues' copies are read for (copies()).
      *
-     * @return list<array{text: string, url?: string, kind?: string, title?: string}>
+     * @return list<array{text: string, url?: string, kind?: string, title?: string, work?: ?int}>
      */
     public static function pieces(array $block): array
     {
         $pieces = [];
         $from = 0;
+        $work = $block['work'] ?? null;
         foreach ($block['marks'] ?? [] as $mark) {
             if ($mark['at'] > $from) {
-                $pieces[] = ['text' => mb_substr($block['text'], $from, $mark['at'] - $from)];
+                $pieces[] = ['text' => mb_substr($block['text'], $from, $mark['at'] - $from), 'work' => $work];
             }
             $pieces[] = ['text' => mb_substr($block['text'], $mark['at'], $mark['length'])] + $mark;
             $from = $mark['at'] + $mark['length'];
+            $work = $mark['kind'] === 'catalogue' ? $work : ($mark['work'] ?? null);
         }
-        $pieces[] = ['text' => mb_substr($block['text'], $from)];
+        $pieces[] = ['text' => mb_substr($block['text'], $from), 'work' => $work];
 
         return array_values(array_filter($pieces, fn ($p) => $p['text'] !== ''));
     }
@@ -409,7 +522,7 @@ class PrintedPage
      * («1- القرآن الکریم») links their work, and a work's author line in Fankha («شیروانی، محمد بن حسن، 1033 - 1098
      * قمری»), which opens with the author's name as the site has it, links the person. A line is marked to its end, once.
      */
-    private static function marks(string $text, Source $source, SourceVolume $volume, int $page): array
+    private static function marks(string $text, Source $source, SourceVolume $volume, int $page, ?int &$carried = null): array
     {
         // an entry is read from its first page on; a catalogue's entries are short, so a few pages back is enough, but
         // a copy may stand far after its work's heading (Golpaygani prints a work's copies one after another, step 14.206)
@@ -423,24 +536,28 @@ class PrintedPage
             ->sortBy('id');
         $entries->loadMorph('citable', [Manuscript::class => ['work:id,primary_title,clean_title', 'libraryRecord:id,name'],
             \App\Models\Work::class => ['author', 'authors']]);
+        // the work of the entry that runs on from the page before, whose text opens the page (step 14.504)
+        $works = $entries->filter(fn (SourceEntry $e) => $e->page_start < $page)
+            ->map(fn (SourceEntry $e) => $e->citable instanceof Manuscript ? $e->citable->work_id : $e->citable->id)->filter()->unique();
+        $carried = $works->count() === 1 ? (int) $works->first() : null;
 
         $wanted = [];
         foreach ($entries as $e) {
             $first = fn (?string $t) => trim((string) strtok(trim((string) $t), "\n"));
             if ($e->citable instanceof Manuscript) {
-                $wanted[] = [$first($e->copy_text), route('manuscripts.show', $e->citable), 'manuscript', $first($e->copy_text)];
+                $wanted[] = [$first($e->copy_text), route('manuscripts.show', $e->citable), 'manuscript', $first($e->copy_text), 'work' => $e->citable->work_id];
                 if ($e->citable->work && ($heading = $first($e->entry_text)) !== '') {
-                    $wanted[] = [$heading, route('works.show', $e->citable->work), 'work', $e->citable->work->primary_title];
+                    $wanted[] = [$heading, route('works.show', $e->citable->work), 'work', $e->citable->work->primary_title, 'work' => $e->citable->work_id];
                 }
             } else {
-                $wanted[] = [$first($e->entry_text), route('works.show', $e->citable), 'work', $e->citable->primary_title ?? $first($e->entry_text)];
+                $wanted[] = [$first($e->entry_text), route('works.show', $e->citable), 'work', $e->citable->primary_title ?? $first($e->entry_text), 'work' => $e->citable->id];
                 // its authors' lines, each the first of the entry's lines that opens with the author's name
                 $lines = array_values(array_filter(array_map('trim', explode("\n", (string) $e->entry_text))));
                 foreach (collect([$e->citable->author, ...($e->citable->authors ?? [])])->filter()->unique('id') as $person) {
                     $line = $person->name ? collect($lines)->first(fn ($l) => str_starts_with($l, $person->name)) : null;
                     if ($line) {
                         // the same author's line under another work is that work's: claimed once for each
-                        $wanted[] = [$line, route('people.show', $person), 'person', $person->name, $e->id];
+                        $wanted[] = [$line, route('people.show', $person), 'person', $person->name, $e->id, 'work' => $e->citable->id];
                     }
                 }
             }
@@ -468,7 +585,7 @@ class PrintedPage
             }
             $after[$needle] = $at + 1;
             $end = mb_strpos($text, "\n", $at);
-            $marks[] = ['at' => $at, 'length' => ($end === false ? mb_strlen($text) : $end) - $at, 'url' => $url, 'kind' => $kind, 'title' => $title];
+            $marks[] = ['at' => $at, 'length' => ($end === false ? mb_strlen($text) : $end) - $at, 'url' => $url, 'kind' => $kind, 'title' => $title, 'work' => $w['work'] ?? null];
         }
         usort($marks, fn ($a, $b) => $a['at'] <=> $b['at']);
 
@@ -541,9 +658,9 @@ class PrintedPage
     }
 
     /** Whether the volume has a printed page, as the text page and the links to it judge. */
-    public static function exists(SourceVolume $volume, int $page): bool
+    public static function exists(SourceVolume $volume, int $page, ?bool $paged = null): bool
     {
-        return self::hasPageTexts($volume)
+        return ($paged ?? self::hasPageTexts($volume))
             ? DB::table('source_pages')->where('source_volume_id', $volume->id)->where('page', $page)->exists()
             : SourceItem::where('source_volume_id', $volume->id)->where('page_start', '<=', $page)->where('page_end', '>=', $page)->exists();
     }

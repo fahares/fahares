@@ -123,7 +123,7 @@
                                             . ($p['viewer'] ? ' onclick="event.preventDefault(); window.dispatchEvent(new CustomEvent(\'open-catalog-viewer\', { detail: ' . e(json_encode($p['viewer'], JSON_UNESCAPED_UNICODE)) . ' }))"' : '')
                                             . '>' . e(Fa::digits($p['text'])) . '</a>',
                                         isset($p['url']) => '<a href="' . e($p['url']) . '" class="book-sheet__mark book-sheet__mark--' . $p['kind'] . '" title="' . e($p['title']) . '" data-record-link="' . $p['kind'] . '">' . e(Fa::digits($p['text'])) . '</a>',
-                                        default => (string) \App\Support\PrintedPage::text($p['text']),
+                                        default => (string) \App\Support\PrintedPage::text($p['text'], null, $p['work'] ?? null),
                                     })->implode('') !!}</div>
                                 @else
                                     <div class="whitespace-pre-line">{{ \App\Support\PrintedPage::text($block['text'], $author) }}</div>

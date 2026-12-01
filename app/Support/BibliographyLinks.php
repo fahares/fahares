@@ -471,6 +471,10 @@ class BibliographyLinks
     /** Fankha writes «page/volume»; the reverse order is accepted only when it is the one that fits. */
     private static function link(string $key, int $first, int $second): ?array
     {
+        // a source cited «volume/page» (the Masjid-e A'zam catalogue's «مرعشی 16/ 275», step 14.504): that order only
+        if (! empty(self::sources()[$key]['volume_first'])) {
+            return ($volume = self::volume($key, $first)) ? self::pageLink($key, $volume, $second) : null;
+        }
         // the book's own volume numbers first: «هدیة العارفین 2/6» is column 6 of volume 2, not column 2 of «6»
         foreach ([false, true] as $series) {
             if ($volume = self::volume($key, $second, $series)) {

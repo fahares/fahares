@@ -247,6 +247,73 @@ class SourcePageViewTest extends TestCase
         $this->assertSame(3, substr_count($html, 'data-record-link="manuscript"'));
     }
 
+    public function test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work()
+    {
+        // the Masjid-e A'zam catalogue vol. 3 p. 7 in short (step 14.504): one volume, two works, each citing Marashi,
+        // Majlis and Astan Quds volume first, which the site has only as their copies' entries
+        $habl = Work::create(['primary_title' => 'الحبل المتین', 'clean_title' => 'الحبل المتین', 'slug' => 'w-' . uniqid()]);
+        $wajiza = Work::create(['primary_title' => 'الوجیزة', 'clean_title' => 'الوجیزة', 'slug' => 'w-' . uniqid()]);
+        $other = Work::create(['primary_title' => 'مشرق الشمسین', 'clean_title' => 'مشرق الشمسین', 'slug' => 'w-' . uniqid()]);
+        $copy = fn (Work $w, string $shelfmark) => Manuscript::create(['work_id' => $w->id, 'shelfmark' => $shelfmark]);
+        $source = Source::create(['code' => 'masjid-azam-ostadi', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست نسخه‌های خطی کتابخانه مسجد اعظم قم']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 3]);
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 7, 'text' => implode("\n", [
+            '( شماره 5 )', '',
+            '1 - حبل المتین «برگ 1 - 143» (فقه - عربی)', 'از: شیخ بهاء الدین محمد بن حسین عاملی (1030 ق)',
+            '[مرعشی 3-2، مجلس 25/ 318، آستان قدس 14-584، مرعشی 2-3].', '',
+            '2 - الوجیزة (144 - 145) (درایه - عربی)', 'از: شیخ بهاء الدین محمد بن حسین عاملی.',
+            '[مرعشی 1-39، مجلس 26-39، آستان قدس 14-584].',
+            '145 برگ، 21 × 29',
+        ])]);
+        $local = [$copy($habl, '5'), $copy($wajiza, '5')];
+        foreach ([[$local[0], "1 - حبل المتین «برگ 1 - 143» (فقه - عربی)\nاز: شیخ بهاء الدین"], [$local[1], "2 - الوجیزة (144 - 145) (درایه - عربی)\nاز: شیخ بهاء الدین"]] as [$m, $heading]) {
+            SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $m->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id,
+                'volume_number' => 3, 'page_start' => 7, 'text_page' => 7, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => 'catalogue',
+                'status' => SourceEntry::STATUS_VERIFIED, 'entry_text' => $heading, 'copy_text' => "( شماره 5 )\n145 برگ، 21 × 29"]);
+        }
+
+        $catalogue = fn (string $code, string $title, int $volumes) => Source::create(['code' => $code, 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => $title, 'volumes_count' => $volumes]);
+        $marashi = $catalogue('catalogue-marashi', 'فهرست مرعشی', 38);
+        $majlis = $catalogue('catalogue-majlis', 'فهرست مجلس', 52);
+        $astan = $catalogue('catalogue-astan', 'فهرست آستان قدس', 30);
+        $cited = function (Source $s, int $volume, int $page, Manuscript $m, ?int $last = null) {
+            SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $m->id, 'source_id' => $s->id, 'volume_number' => $volume,
+                'page_start' => $page, 'page_end' => $last, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_FANKHA_CITATION,
+                'status' => SourceEntry::STATUS_UNVERIFIED, 'citation_text' => "[ف: {$volume} - {$page}]"]);
+
+            return $m;
+        };
+        $hablMarashi = $cited($marashi, 3, 2, $copy($habl, '1200'));
+        $hablMajlis = $cited($majlis, 25, 317, $copy($habl, '8030'), 318);
+        $cited($marashi, 1, 39, $copy($other, '310'));
+        $wajizaMarashi = $cited($marashi, 1, 39, $copy($wajiza, '311'));
+        // Majlis 26-39 holds no copy of al-Wajiza; Astan Quds 14-584 holds two of it and one of al-Habl
+        $cited($majlis, 26, 39, $copy($other, '4410'));
+        $cited($astan, 14, 584, $copy($wajiza, '2001'));
+        $cited($astan, 14, 584, $copy($wajiza, '2002'));
+        $hablAstan = $cited($astan, 14, 584, $copy($habl, '2003'));
+        // a volume registered twice, whole and in part, holds the pages of both (CitationForms::bounds)
+        SourceVolume::create(['source_id' => $astan->id, 'volume_number' => 14, 'page_first' => 1, 'pages_count' => 600]);
+        SourceVolume::create(['source_id' => $astan->id, 'volume_number' => 14, 'page_first' => 1, 'page_last' => 300]);
+        // «مرعشی 2-3» is volume 2, page 3, which holds a copy of al-Habl only under its other reading
+        $cited($marashi, 3, 2, $copy($wajiza, '1201'));
+        $cited($marashi, 2, 3, $copy($other, '900'));
+
+        foreach ([[$marashi, ['مرعشی']], [$majlis, ['مجلس']], [$astan, ['آستان قدس']]] as [$s, $names]) {
+            \App\Models\SourceCitationForm::create(['cited_source_id' => $s->id, 'citing_source_id' => $source->id, 'context' => 'page_text',
+                'names' => $names, 'options' => ['volumes' => $s->volumes_count, 'pairs_after_name' => true, 'volume_first' => true]]);
+        }
+        \App\Sources\CitationForms::forget();
+
+        $html = $this->get('/sources/masjid-azam-ostadi/3/page/7')->assertOk()->getContent();
+        $link = fn (Manuscript $m, string $text) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__cite" title="نسخۀ ' . $m->work->primary_title . '، ش ' . \App\Support\Fa::digits($m->shelfmark) . '" data-cite="copy">' . $text . '</a>';
+        // the first work's citations link its copies; a page whose page_start..page_end holds the page counts
+        $this->assertStringContainsString('[مرعشی ' . $link($hablMarashi, '۳-۲') . '، مجلس ' . $link($hablMajlis, '۲۵/ ۳۱۸') . '، آستان قدس ' . $link($hablAstan, '۱۴-۵۸۴') . '، مرعشی ۲-۳].', $html);
+        // the second's: Marashi 1-39 holds one copy of al-Wajiza beside another work's; Majlis 26-39 none; Astan Quds two
+        $this->assertStringContainsString('[مرعشی ' . $link($wajizaMarashi, '۱-۳۹') . '، مجلس ۲۶-۳۹، آستان قدس ۱۴-۵۸۴].', $html);
+        $this->assertSame(4, substr_count($html, 'data-cite="copy"'));
+    }
+
     public function test_a_heading_shared_by_a_catalogues_copies_links_their_work_once()
     {
         // Masjid-e A'zam: «1- القرآن الکریم» heads the copies «ش 714…» and «ش 1392…»
