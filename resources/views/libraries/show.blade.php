@@ -53,6 +53,8 @@
                 <x-edit.pencil :editor="$namesEditor" />
             </div>
         @endif
+        {{-- the website and the portal of digital copies (step 14.482, backlog items 180 and 7) --}}
+        <x-external-links :record="$library" :editor="$editLibrary(['links'], 'پیوندهای کتابخانه')" class="mt-1" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>

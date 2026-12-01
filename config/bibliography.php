@@ -177,11 +177,15 @@ return [
         // scripts/facsimile/monzavi_nuskhe_page_mapping.json). Its six volumes number their pages on, and Fankha's volume
         // is often wrong («نسخه‌های منزوی 3298/2» is in volume 4), so the page tells the volume (runs), and a bare page
         // («نسخه‌های منزوی 4369») is linked. Fankha writes «نسخه‌های منزوی 1902/3», «نسخه‌های فارسی منزوی 1287/2»,
-        // «نسخه‌های خطی فارسی، منزوی 461/1», «نسخه‌ها منزوی», «نسخه‌های منزوی ص 1697» or «… ج 4305/6»; not «منزوی»
-        // alone, «فهرست منزوی» or «گنج بخش منزوی» (his Ganjbakhsh catalogue), nor «نسخه‌های منزوی موزه ملی پاکستان».
+        // «نسخه‌های خطی فارسی، منزوی 461/1», «نسخه‌ها منزوی», «نسخه‌های منزوی ص 1697» or «… ج 4305/6»; and «منزوی»
+        // alone or «فهرست منزوی» (backlog item 123: of 129 such references, 4 found their work on the فهرستواره's page,
+        // and two of those were misspelt «فهرستواره»). Not «گنج بخش منزوی» (his Ganjbakhsh catalogue), «علی نقی منزوی»
+        // or «فهرستواره فارسی، منزوی», where a word before «منزوی» says whose book it is (bare_name), nor «نسخه‌های
+        // منزوی موزه ملی پاکستان».
         'monzavi-nuskhe' => [
             'label' => 'فهرست نسخه‌های خطی فارسی',
-            'pattern' => '(?:فهرست )?نسخه(?: ?ها ?ی?)?(?: خطی)?(?: فارسی)? ?منزوی',
+            'pattern' => '(?:(?:فهرست )?نسخه(?: ?ها ?ی?)?(?: خطی)?(?: فارسی)? ?منزوی|فهرست (?:فارسی )?منزوی|(?<![\\p{L}\\p{M}][\\s،,])(?<![\\p{L}\\p{M}][،,]\\s)منزوی)',
+            'bare_name' => 'منزوی',
             'volumes' => 6,
             'pairs_after_name' => true,
             'kind' => 'union_catalogue',

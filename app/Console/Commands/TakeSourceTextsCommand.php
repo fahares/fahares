@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Manuscript;
 use App\Models\Source;
 use App\Models\SourceEntry;
+use App\Models\SourceVolume;
 use App\Sources\Extractors\Extractors;
 use App\Sources\Extractors\NumberedCopyCatalogueExtractor as Copies;
 use App\Sources\TextRefresh;
@@ -17,7 +18,10 @@ use Illuminate\Console\Command;
  * it has (TextRefresh::find, with the extractor's own reading of a misprinted shelfmark), and its address becomes the
  * one found: the page of the entry's heading, the copy's page and its number. --extractor sets the source's printed
  * format first (one of Extractors::FORMATS). A citation of a one-volume catalogue that names its page alone, «[ف: 62]»,
- * is read at that page (backlog item 147). A text already taken, or written by hand, is never touched, so a second
+ * is read at that page (backlog item 147). A page outside the entry's volume (Golpaygani's «[ف: 1-4301]», backlog item
+ * 140) is read in the volume whose pages hold it, or, when its last digits fell off («[ف: 4-188]» for p. 1884), at the
+ * pages of its own volume that begin with it; an entry with no page is sought through its whole volume. Such a move
+ * is taken only when one place alone shows the copy's own numbers. A text already taken, or written by hand, is never touched, so a second
  * run finds nothing to do. Each change is an «update» in the audit log, so it rolls back like any other.
  */
 class TakeSourceTextsCommand extends Command
@@ -56,7 +60,7 @@ class TakeSourceTextsCommand extends Command
 
         $ids = SourceEntry::where('source_id', $source->id)->where('citable_type', Manuscript::class)
             ->where('text_status', SourceEntry::TEXT_NONE)->orderBy('volume_number')->orderBy('page_start')->orderBy('id')->pluck('id');
-        $stats = ['without text' => $ids->count(), 'no page or pages' => 0, 'not found' => 0, 'taken' => 0, 'page from the citation' => 0, 'by a misprint' => 0, 'address changed' => 0];
+        $stats = ['without text' => $ids->count(), 'no page or pages' => 0, 'not found' => 0, 'taken' => 0, 'page from the citation' => 0, 'volume or page moved' => 0, 'by a misprint' => 0, 'address changed' => 0];
         $missed = [];
         $single = $source->volumes()->count() === 1;
         // a batch at a time: a large catalogue's copies (the Majlis catalogue's 40,000) at once outgrow PHP's memory
@@ -72,12 +76,24 @@ class TakeSourceTextsCommand extends Command
                     $cited = (int) $c[1];
                     $entry->page_start = $cited;
                 }
-                if (! $entry->page_start || ! Extractors::canRead($entry)) {
+                $moved = null;
+                if (! Extractors::canRead($entry)) {
                     $stats['no page or pages']++;
 
                     continue;
                 }
-                $found = TextRefresh::find($entry, null, null);
+                $found = $entry->page_start ? TextRefresh::find($entry, null, null) : null;
+                if (! $found && ($place = $this->relocate($entry, $source))) {
+                    [$volume, $found] = $place;
+                    $moved = $entry->only(['source_volume_id', 'volume_number', 'page_start']);
+                    $entry->forceFill(['source_volume_id' => $volume->id, 'volume_number' => $volume->volume_number])->setRelation('sourceVolume', $volume);
+                    $stats['volume or page moved']++;
+                }
+                if (! $found && ! $entry->page_start) {
+                    $stats['no page or pages']++;
+
+                    continue;
+                }
                 if (! $found) {
                     $stats['not found']++;
                     $missed[] = [$entry->id, $entry->volumeNumber(), $entry->page_start, $entry->citable?->shelfmark];
@@ -91,15 +107,21 @@ class TakeSourceTextsCommand extends Command
                     !== Copies::numbers((string) $entry->citable?->shelfmark)) {
                     $stats['by a misprint']++;
                 }
-                if (! $cited && $found['page_start'] !== $entry->page_start) {
+                if (! $cited && ! $moved && $found['page_start'] !== $entry->page_start) {
                     $stats['address changed']++;
                 }
                 if ($dry) {
+                    $moved && $this->line("  moved: #{$entry->id} v{$moved['volume_number']} p{$moved['page_start']} → v{$entry->volume_number} p{$found['page_start']}");
+
                     continue;
                 }
                 $old = TextRefresh::apply($entry, null, null, $found);
                 if ($cited) {
                     $old['page_start'] = null;
+                }
+                if ($moved) {
+                    $old = $moved + $old;
+                    $this->line("  moved: #{$entry->id} v{$moved['volume_number']} p{$moved['page_start']} → v{$entry->volume_number} p{$found['page_start']}");
                 }
                 AuditLog::create([
                     'user_id' => null,
@@ -107,7 +129,7 @@ class TakeSourceTextsCommand extends Command
                     'auditable_id' => $entry->id,
                     'action' => 'update',
                     'old_values' => array_diff_key($old, ['id' => 0]),
-                    'new_values' => $entry->fresh()->only(TextRefresh::COLUMNS) + ['command' => 'sources:take-texts'],
+                    'new_values' => $entry->fresh()->only([...TextRefresh::COLUMNS, ...($moved ? ['source_volume_id', 'volume_number'] : [])]) + ['command' => 'sources:take-texts'],
                 ]);
             }
         }
@@ -120,5 +142,50 @@ class TakeSourceTextsCommand extends Command
         $dry && $this->warn('Dry run: nothing is saved.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Another place for an entry whose page is outside its volume, or that has none (backlog item 140): the volume
+     * whose pages hold its page; else the pages of its own volume whose number begins with its page, a page whose
+     * last digits fell off; else, for an entry with no page, its whole volume. Only a place that alone shows the
+     * copy's own numbers is taken, never a misprint of them.
+     *
+     * @return array{0: SourceVolume, 1: array}|null
+     */
+    private function relocate(SourceEntry $entry, Source $source): ?array
+    {
+        $own = $entry->sourceVolume;
+        $page = (int) $entry->page_start;
+        if (! $own || ! $own->page_first || ! $own->page_last || ($page && $page >= $own->page_first && $page <= $own->page_last)) {
+            return null;
+        }
+        $shelfmark = (string) $entry->citable?->shelfmark;
+        $exact = fn (?array $found) => $found && ($source->extractor !== 'numbered_copies'
+            || Copies::numbers((string) preg_replace('/^.*?شماره\s*:?/u', '', strtok((string) $found['copy_text'], "\n"))) === Copies::numbers($shelfmark));
+        $in = function (SourceVolume $volume, iterable $pages, bool $near = false) use ($entry, $exact) {
+            $probe = (clone $entry)->forceFill(['source_volume_id' => $volume->id, 'volume_number' => $volume->volume_number])->setRelation('sourceVolume', $volume);
+            $places = [];
+            foreach ($pages as $p) {
+                $probe->page_start = $p;
+                $found = $near ? TextRefresh::find($probe, null, null) : Extractors::extract($probe, $p, null, true);
+                if ($exact($found)) {
+                    $places[$found['shelfmark_page'] . '|' . $found['entry_number']] = $found;
+                }
+            }
+
+            return count($places) === 1 ? [$volume, reset($places)] : null;
+        };
+
+        if ($page) {
+            $holder = $source->volumes()->where('id', '!=', $own->id)->where('page_first', '<=', $page)->where('page_last', '>=', $page)->get();
+            if ($holder->count() === 1 && ($place = $in($holder->first(), [$page], true))) {
+                return $place;
+            }
+            $pages = array_filter(array_keys(Extractors::pages($own->id)), fn ($p) => $p > $page && str_starts_with((string) $p, (string) $page));
+
+            return $pages ? $in($own, $pages) : null;
+        }
+
+        return $in($own, array_keys(Extractors::pages($own->id)));
     }
 }
