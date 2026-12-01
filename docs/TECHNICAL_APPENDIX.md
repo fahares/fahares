@@ -15703,6 +15703,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `BibliographyLinksTest::test_a_dash_pair_after_a_name_in_a_page_text`.
 - **تولید:** `PrintedPage::prose()` پیوندها را هنگام نمایش می‌سازد و کش ندارد. دستور داده‌ای لازم نیست.
 
+### گام ۱۴.۵۰۳: صفحۀ سپاس‌گزاری بی‌گروه
+- `PageController::thanks` نام‌های نمایان را با `ordered()` به `pages.thanks` می‌دهد (`$items`، نه `$groups`). هر `li` شناسۀ `ack{id}` و برچسب‌های `category_labels` را دارد. سرفصل دسته‌ها برداشته شد.
+- **آزمون:** `ThanksPageTest`: نام دودسته‌ای یک بار با هر دو برچسب، و ترتیب `position` بی‌توجه به دسته.
+
 ### گام ۱۴.۵۰۴: ارجاع به نسخه از راه `source_entries` در متن صفحه
 - **شکل‌ها ([database/data/citation_forms_step14_504.php](../database/data/citation_forms_step14_504.php)):** سه فرم `page_text` با منبع ارجاع‌دهندۀ `masjid-azam-ostadi`: `catalogue-4c7c0fc2e037` (مرعشی، ۳۸ جلد)، `catalogue-af2952129bfd` (مجلس، ۵۲)، `catalogue-86c8a806d584` (آستان قدس، ۳۰). نام‌ها: «مرعشی»، «فهرست مرعشی»؛ «مجلس»، «فهرست مجلس»؛ «آستان قدس»، «آستان قدس رضوی»، «فهرست آستان قدس»، «فهرست رضوی». گزینه‌ها: `pairs_after_name` و `volume_first`. «رضوی» تنها گذاشته نشد. «الفبایی آستان قدس 151» در اندازه‌گیری به آستان قدس خوانده نشد (عدد تنها جلد یگانه‌ای نمی‌سازد).
 - **قاعدۀ `volume_first`** ([CitationForms::READING](../app/Sources/CitationForms.php)، [BibliographyLinks::link](../app/Support/BibliographyLinks.php)): جفت «/» فقط به ترتیب «جلد/صفحه» خوانده می‌شود. بدون آن، «مرعشی 1/ 21» جلد ۲۱ ص ۱ بود. در پنل: چک‌باکس `volume_first` ([CitationFormController](../app/Http/Controllers/Admin/CitationFormController.php)).
@@ -15734,6 +15738,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `BibliographyLinksTest::test_a_volume_first_source_reads_a_slash_pair_volume_first`
   - `CitationFormsTest::test_a_slash_pair_volume_first_is_turned_on_in_the_panel`
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_forms_step14_504.php < /dev/null`. دستور سه فرم می‌سازد و `CitationForms::forget()` کش را پاک می‌کند. بار دوم چیزی را عوض نمی‌کند. روی `fahares_prod` اجرا شد.
-### گام ۱۴.۵۰۳: صفحۀ سپاس‌گزاری بی‌گروه
-- `PageController::thanks` نام‌های نمایان را با `ordered()` به `pages.thanks` می‌دهد (`$items`، نه `$groups`). هر `li` شناسۀ `ack{id}` و برچسب‌های `category_labels` را دارد. سرفصل دسته‌ها برداشته شد.
-- **آزمون:** `ThanksPageTest`: نام دودسته‌ای یک بار با هر دو برچسب، و ترتیب `position` بی‌توجه به دسته.
