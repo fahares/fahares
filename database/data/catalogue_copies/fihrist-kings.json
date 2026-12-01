@@ -1,0 +1,5203 @@
+{
+ "step": "14.498",
+ "library": {
+  "slug": "uk-cambridge-kings-college",
+  "name": "کینگز کالج",
+  "city": "کمبریج",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کینگز کالج دانشگاه کمبریج"
+ },
+ "copies": [
+  {
+   "shelfmark": "Pote 1",
+   "folios": 400,
+   "lines": 21,
+   "dimensions": "17.5×28.7سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "نور محمد بن غلام حسین",
+   "copy_date_raw": "1081ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11952",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "ارشاد السّالکین",
+    "author_name": "یوسف بن شیخ محمد نجم الدین گردیزی",
+    "language": "فارسی",
+    "key": "fihrist:work_11031",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 2",
+   "folios": 166,
+   "lines": 21,
+   "dimensions": "11.5×15سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12080",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رسائل اخوان الصفا",
+    "author_name": "اخوان الصفاء",
+    "language": "عربی",
+    "key": "fihrist:work_20050",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 3",
+   "folios": 253,
+   "lines": 15,
+   "dimensions": "15.5×22.5سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "محمد اشرف ولد مولانا علی",
+   "copy_date_raw": "1109ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12152",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای ابو الفضل",
+    "author_name": "ابو الفضل بن مبارک",
+    "language": "فارسی",
+    "key": "fihrist:work_127",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 4",
+   "folios": 89,
+   "lines": 15,
+   "dimensions": "19×22.3سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12166",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "احوال راجه های جی جیپور",
+    "language": "فارسی",
+    "key": "fihrist:work_10998",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 5",
+   "folios": 553,
+   "lines": 15,
+   "dimensions": "16.5×29.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12177",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-akbari-v6-1281",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 6",
+   "lines": 11,
+   "dimensions": "13×20سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12188",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "اخبار جهانگیری",
+    "author_name": "محمد صادق دهلوی",
+    "language": "فارسی",
+    "key": "fihrist:work_10988",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 7",
+   "folios": 100,
+   "lines": 14,
+   "dimensions": "16.5×28.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12202",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "axlaq-e-padesahi-v2-1155",
+    "method": "title_site_no_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 8/1",
+   "folios": 70,
+   "lines": 21,
+   "dimensions": "16.5×26.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12213",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "مجموعة من تصانیف میر محمد باقر داماد",
+    "author_name": "داماد، محمد باقر بن محمد",
+    "language": "فارسی",
+    "key": "fihrist:work_11013",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 8/2",
+   "folios": 70,
+   "lines": 21,
+   "dimensions": "16.5×26.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12213",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "as-sirat-ul-mustaqim-v21-972",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 9",
+   "folios": 250,
+   "lines": 19,
+   "dimensions": "14×24.2سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12229",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-mawaqif-v32-737",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 10",
+   "folios": 110,
+   "lines": 15,
+   "dimensions": "15.5×20سم",
+   "script_names": "نسخ",
+   "scribe_name": "خواجه بخش",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11953",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "aw-ul-misba-v21-2054",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 11",
+   "folios": 364,
+   "lines": 19,
+   "dimensions": "14.5×26.3سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11967",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "aar-ul-bilad-wa-axbar-ul-ibad-v1-53",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 12",
+   "folios": 391,
+   "lines": 23,
+   "dimensions": "16.5×27.8سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "شیخ احمد قادری",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11980",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rasael-ol-ejaz-v16-952",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 13",
+   "folios": 47,
+   "lines": 15,
+   "dimensions": "12.5×22سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11991",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "کتاب الاکر",
+    "author_name": "ثیودوسیوس",
+    "language": "عربی",
+    "key": "fihrist:work_6068",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 14/1",
+   "folios": 170,
+   "lines": 15,
+   "dimensions": "14×21.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1159ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12007",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "کیان تپهی",
+    "author_name": "ولی، بنوالی داس",
+    "language": "فارسی",
+    "key": "fihrist:work_10982",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 14/2",
+   "folios": 170,
+   "lines": 15,
+   "dimensions": "14×21.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1159ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12007",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رام گیتا",
+    "author_name": "ولی، بنوالی داس",
+    "language": "فارسی",
+    "key": "fihrist:work_10983",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 14/3",
+   "folios": 170,
+   "lines": 15,
+   "dimensions": "14×21.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1159ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12007",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "مصباح الهدا",
+    "author_name": "ولی، بنوالی داس",
+    "language": "فارسی",
+    "key": "fihrist:work_10984",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 14/4",
+   "folios": 170,
+   "lines": 15,
+   "dimensions": "14×21.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1159ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12007",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "arjon-gita-v3-2",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 14/5",
+   "folios": 170,
+   "lines": 15,
+   "dimensions": "14×21.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1159ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12007",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "سؤال وجواب دارا شکوه با بابا لال",
+    "author_name": "ولی، بنوالی داس",
+    "language": "فارسی",
+    "key": "fihrist:work_10986",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 15",
+   "folios": 145,
+   "lines": 17,
+   "dimensions": "13×22.8سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "989ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12018",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "axlaq-e-mohseni-v2-1186",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 16",
+   "folios": 294,
+   "lines": 17,
+   "dimensions": "15.7×21.2سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12029",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "habib-os-seyar-fi-axbar-e-afrad-el-basar-v12-913",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 17",
+   "folios": 70,
+   "lines": 15,
+   "dimensions": "13.4×23سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "شیخ کرم الله",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12040",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "samarat-ol-foad-v9-1281",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 18",
+   "folios": 261,
+   "lines": 21,
+   "dimensions": "13.5×23سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محمد ارزانی",
+   "copy_date_raw": "1109ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12051",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "axbar-ol-axyar-fi-asrar-el-abrar-v2-832",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 19",
+   "folios": 139,
+   "lines": 19,
+   "dimensions": "11.6×23.5سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12062",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "axlaq-e-naseri-v2-1200",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 20",
+   "folios": 20,
+   "lines": 12,
+   "dimensions": "14.8×22.1سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12081",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "احوال بیبی جُلیانا",
+    "author_name": "Gaston Bruit (fl. 1773)",
+    "language": "عربی",
+    "key": "fihrist:work_11002",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 21",
+   "folios": 400,
+   "lines": 13,
+   "dimensions": "15.2×23.4سم",
+   "script_names": "نستعلیق و شکسته",
+   "scribe_name": "محمد درویش",
+   "copy_date_raw": "1147ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12092",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "anvar-e-soheyli-v5-296",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 22",
+   "folios": 112,
+   "lines": 13,
+   "dimensions": "10.2×18.2سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "محمد علی",
+   "copy_date_raw": "1181ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12103",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای ملا طغرا",
+    "author_name": "ملا طغرای مشهدی",
+    "language": "فارسی",
+    "key": "fihrist:work_10996",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 23",
+   "folios": 250,
+   "lines": 17,
+   "dimensions": "16×21.2سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12114",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "المختص",
+    "author_name": "غزالی",
+    "author_slug": "qazzali-mohammad-ebn-e-mohammad-621",
+    "language": "عربی",
+    "key": "fihrist:work_2998",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 24",
+   "folios": 17,
+   "lines": 11,
+   "dimensions": "13.6×22.5سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "میر حسین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12126",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "آداب المتعلّمین",
+    "language": "عربی",
+    "key": "fihrist:work_3036",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 25",
+   "folios": 316,
+   "lines": 17,
+   "dimensions": "16×25سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "عبد الرحیم لاهوری",
+   "copy_date_raw": "1132ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12139",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "extiyarat-e-badii-v2-1050",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 26",
+   "folios": 224,
+   "lines": 13,
+   "dimensions": "15.8×24.2سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "محمد بخش، آشوب",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12148",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 27/1",
+   "folios": 193,
+   "lines": 16,
+   "dimensions": "20.3×29.3سم",
+   "range": "1–34",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "عبد الرحیم",
+   "copy_date_raw": "1055ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12149",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای میرم سیاه قزوینی",
+    "author_name": "قزوینی، میرم سیاه",
+    "language": "فارسی",
+    "key": "fihrist:work_10999",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 27/2",
+   "folios": 193,
+   "lines": 16,
+   "dimensions": "20.3×29.3سم",
+   "range": "35–134",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1055ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12149",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای بیانی",
+    "author_name": "خواجه عبد الله مروارید بیانی",
+    "author_slug": "bayani-kermani-abd-ol-lah-ebn-e-mohammad-18174",
+    "language": "فارسی",
+    "key": "fihrist:work_10232",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 27/3",
+   "folios": 193,
+   "lines": 16,
+   "dimensions": "20.3×29.3سم",
+   "range": "135–193",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1055ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12149",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای جامی",
+    "author_name": "جامی",
+    "author_slug": "jami-abd-or-rahman-ebn-e-ahmad-3031",
+    "language": "فارسی",
+    "key": "fihrist:work_10994",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 28",
+   "folios": 121,
+   "lines": 13,
+   "dimensions": "11.2×18.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12150",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای جامی",
+    "author_name": "جامی",
+    "author_slug": "jami-abd-or-rahman-ebn-e-ahmad-3031",
+    "language": "فارسی",
+    "key": "fihrist:work_10994",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 29",
+   "folios": 86,
+   "lines": 23,
+   "dimensions": "16×24.7سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12151",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "alfaz-e-adviye-v4-1706",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 30",
+   "folios": 250,
+   "lines": 17,
+   "dimensions": "13.5×23سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "رحمت الله",
+   "copy_date_raw": "1047ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12153",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "akam-un-nujum-v2-546",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 31(1)",
+   "folios": 363,
+   "lines": 21,
+   "dimensions": "16.5×29.2سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "جلال الدین",
+   "copy_date_raw": "1107ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12154",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-akbari-v6-1281",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 31(2)",
+   "folios": 219,
+   "lines": 25,
+   "dimensions": "20.2×36.4سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1108ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12155",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-akbari-v6-1281",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 31(3)/1",
+   "folios": 671,
+   "lines": 25,
+   "dimensions": "16.5×29سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12156",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-akbari-v6-1281",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 31(3)/2",
+   "folios": 671,
+   "lines": 25,
+   "dimensions": "16.5×29سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12156",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-akbari-v6-1281",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 32",
+   "folios": 25,
+   "lines": 6,
+   "dimensions": "17.3×23سم",
+   "script_names": "تعلیق",
+   "copy_date_raw": "941ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12157",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای عبد الحی",
+    "author_name": "عبد الحی",
+    "language": "فارسی",
+    "key": "fihrist:work_11011",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 33(1)",
+   "folios": 259,
+   "lines": 23,
+   "dimensions": "19.5×33سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1063ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12158",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "اقبالنامه",
+    "author_name": "معتمد خان، محمد شریف",
+    "language": "فارسی",
+    "key": "fihrist:work_20926",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 33(2)",
+   "folios": 200,
+   "lines": 16,
+   "dimensions": "14×22.3سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1086ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12159",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "اقبالنامه",
+    "author_name": "معتمد خان، محمد شریف",
+    "language": "فارسی",
+    "key": "fihrist:work_20926",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 34",
+   "folios": 336,
+   "lines": 15,
+   "dimensions": "14.5×22.8سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12160",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-ufuq-ul-mubin-v4-1380",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 35",
+   "folios": 150,
+   "lines": 10,
+   "dimensions": "11×17سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "عبد الشکور بن محمد رضا هنسوی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12161",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "asrar-ol-owliya-v3-805",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 36",
+   "folios": 100,
+   "lines": 15,
+   "dimensions": "20×22.9سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1196ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12162",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای مادهرام",
+    "author_name": "مادهورام",
+    "language": "فارسی",
+    "key": "fihrist:work_4409",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 37/1",
+   "folios": 30,
+   "lines": 14,
+   "dimensions": "10×16.9سم",
+   "range": "1–14",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12163",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "ayine-ye-sahi-v1-758",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 37/2",
+   "folios": 30,
+   "lines": 14,
+   "dimensions": "10×16.9سم",
+   "range": "15–30",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12163",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "iya-ul-qalb-v21-2121",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 38/1",
+   "folios": 124,
+   "lines": 17,
+   "dimensions": "12.8×21.5سم",
+   "range": "1–90",
+   "script_names": "نسخ",
+   "copy_date_raw": "1094ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12164",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح الآداب الباقیة",
+    "author_name": "زین العابدین",
+    "language": "عربی",
+    "key": "fihrist:work_11024",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 38/2",
+   "folios": 124,
+   "lines": 17,
+   "dimensions": "12.8×21.5سم",
+   "range": "91–124",
+   "script_names": "نسخ",
+   "scribe_name": "لطف الله بن سید نظام الدین مهانی",
+   "copy_date_raw": "1094ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12164",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-adab-ul-baqiya-fi-s-i-adab-is-sarifiyya-v1-123",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 39",
+   "folios": 586,
+   "lines": 17,
+   "dimensions": "15.5×25.3سم",
+   "script_names": "نسخ و نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12165",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "kataib-u-alam-ul-axyar-min-fuqaha-i-mahab-in-numan-il-muxtar-v26-170",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 40",
+   "lines": 14,
+   "dimensions": "13.5×22.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12167",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "abvab-ol-jenan-v1-896",
+    "method": "title_author_many"
+   }
+  },
+  {
+   "shelfmark": "Pote 41",
+   "folios": 200,
+   "lines": 23,
+   "dimensions": "11×19.6سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12168",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "asraf-ul-wasail-ila-fahm-is-samail-v3-1462",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 42",
+   "folios": 125,
+   "lines": 15,
+   "dimensions": "13×21سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12169",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "آئینۀ بخت",
+    "language": "فارسی",
+    "key": "fihrist:work_11016",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 43",
+   "folios": 100,
+   "lines": 11,
+   "dimensions": "10.4×17.1سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1119ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12170",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای خانزاد خان",
+    "author_name": "أمان الله خان بن محبت خان",
+    "language": "فارسی",
+    "key": "fihrist:work_20906",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 44",
+   "folios": 112,
+   "lines": 11,
+   "dimensions": "11.7×17.6سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "پرکاس",
+   "copy_date_raw": "1163ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12171",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "انشای بیدل",
+    "author_name": "بیدل، عبد القادر",
+    "author_slug": "bidel-e-dehlavi-abd-ol-qader-ebn-e-abd-ol-xaleq-13410",
+    "language": "فارسی",
+    "key": "fihrist:work_1989",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 45",
+   "folios": 400,
+   "lines": 19,
+   "dimensions": "18.5×27.4سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12172",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "آداب عالمگیری",
+    "author_name": "قابل خان",
+    "language": "فارسی",
+    "key": "fihrist:work_6390",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 46/1",
+   "folios": 143,
+   "lines": 6,
+   "dimensions": "12.9×20سم",
+   "range": "1–80",
+   "script_names": "نسخ",
+   "scribe_name": "سیف الدین محمد بن غلام محیی الدین بن محمد بن هاشم الدلواری",
+   "copy_date_raw": "1141ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12173",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "itbaq-u-ahab-fi-l-mawaiz-wa-l-xutab-v4-764",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 46/2",
+   "folios": 143,
+   "lines": 6,
+   "dimensions": "12.9×20سم",
+   "range": "81–120",
+   "script_names": "نسخ",
+   "scribe_name": "سیف الدین محمد بن غلام محیی الدین بن محمد بن هاشم الدلواری",
+   "copy_date_raw": "1141ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12173",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "atwaq-u-ahab-v4-801",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 46/3",
+   "folios": 143,
+   "lines": 6,
+   "dimensions": "12.9×20سم",
+   "range": "121–143",
+   "script_names": "نسخ",
+   "scribe_name": "سیف الدین محمد بن غلام محیی الدین بن محمد بن هاشم الدلواری",
+   "copy_date_raw": "1147ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12173",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "nawabig-ul-kalim-v33-1808",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 47",
+   "folios": 250,
+   "lines": 17,
+   "dimensions": "15.5×25.5سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12174",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بهادر شاه نامه",
+    "author_name": "مقرّب خان دانشمند خان",
+    "language": "فارسی",
+    "key": "fihrist:work_20592",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 48",
+   "folios": 280,
+   "lines": 21,
+   "dimensions": "17.5×29.2سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محمد اعظم قادری",
+   "copy_date_raw": "1153ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12175",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "bahar-e-danes-v6-308",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 49",
+   "folios": 90,
+   "lines": 25,
+   "dimensions": "17.8×27.5سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1139ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12176",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "bahar-e-soxan-v6-320",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 50",
+   "folios": 72,
+   "lines": 17,
+   "dimensions": "12×20.9سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12178",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بیچ گَنِتْ",
+    "author_name": "بهاسکراکاریا",
+    "language": "فارسی",
+    "key": "fihrist:work_9473",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 51",
+   "folios": 229,
+   "lines": 20,
+   "dimensions": "12.5×22.6سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1112ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12179",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "bar-ul-jawahir-fi-all-i-lugat-is-sair-v5-1168",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 52",
+   "folios": 99,
+   "lines": 13,
+   "dimensions": "12.9×21.2سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1151ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12180",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بهاگوت",
+    "language": "هندی",
+    "key": "fihrist:work_10989",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 53/1",
+   "folios": 147,
+   "lines": 8,
+   "dimensions": "10.3×15.7سم",
+   "range": "1–111",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "پران ناهه",
+   "copy_date_raw": "1148ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12181",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "پربوده ناٹک",
+    "author_name": "نندداس",
+    "language": "هندی",
+    "key": "fihrist:work_11023",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 53/2",
+   "folios": 147,
+   "lines": 8,
+   "dimensions": "10.3×15.7سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1148ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12181",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بدایع الخلق",
+    "language": "هندی",
+    "key": "fihrist:work_11036",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 54",
+   "folios": 217,
+   "lines": 10,
+   "dimensions": "13.3×23.4سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1134ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12182",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بهاگوت",
+    "language": "فارسی",
+    "key": "fihrist:work_10989",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 55",
+   "folios": 150,
+   "lines": 17,
+   "dimensions": "14.3×22.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12183",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "padmavat-d-e-asar-v6-926",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 56",
+   "lines": 23,
+   "dimensions": "12.7×18سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "جهانگیر",
+   "copy_date_raw": "829ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12184",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "borzu-name-v5-1581",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 57",
+   "folios": 309,
+   "lines": 15,
+   "dimensions": "13.8×19.9سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12185",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بهاگوت",
+    "language": "هندی",
+    "key": "fihrist:work_10989",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 58",
+   "folios": 500,
+   "lines": 14,
+   "dimensions": "13×21سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "ممتاز علی",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12186",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "bahjat-ul-mabahij-fi-talxis-i-mabahij-il-muhaj-fi-manahij-il-ujaj-v6-379",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 59",
+   "folios": 82,
+   "lines": 23,
+   "dimensions": "14.6×20.8سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "عوض بن محمد معین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12187",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "bustan-ul-arifin-v5-1753",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 60/1",
+   "lines": 18,
+   "dimensions": "12.8×23سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "زین علی قرواتی",
+   "copy_date_raw": "1151ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12189",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "پوٹهی بهاوتی",
+    "author_name": "دگهرن",
+    "language": "هندی",
+    "key": "fihrist:work_11019",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 60/2",
+   "lines": 18,
+   "dimensions": "12.8×23سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1151ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12189",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "پوٹهی چتراول",
+    "author_name": "فاضل علی پرکاس",
+    "language": "هندی",
+    "key": "fihrist:work_11020",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 60/3",
+   "lines": 18,
+   "dimensions": "12.8×23سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1151ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12189",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "سب سیا",
+    "author_name": "بهازی",
+    "language": "هندی",
+    "key": "fihrist:work_11021",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 60/4",
+   "lines": 18,
+   "dimensions": "12.8×23سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "زین علی قرواتی",
+   "copy_date_raw": "1151ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12189",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "فاضل علی پرکاس",
+    "author_name": "سگهدیو",
+    "language": "هندی",
+    "key": "fihrist:work_11022",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 61",
+   "folios": 150,
+   "lines": 15,
+   "dimensions": "20×22.7سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "روشن علی",
+   "copy_date_raw": "1198ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12190",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بدایع العقول",
+    "language": "فارسی",
+    "key": "fihrist:work_11017",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 62(1)",
+   "folios": 184,
+   "lines": 12,
+   "dimensions": "17.2×27.6سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1194ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12191",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بهاگوت",
+    "language": "فارسی",
+    "key": "fihrist:work_10989",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 62(2)",
+   "folios": 200,
+   "lines": 13,
+   "dimensions": "17×28.5سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1194ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12192",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بهاگوت",
+    "language": "فارسی",
+    "key": "fihrist:work_10989",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 63",
+   "folios": 450,
+   "lines": 15,
+   "dimensions": "20×25.7سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "975ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12193",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "کتاب بدو الخلق",
+    "author_name": "کسائی، محمد بن عبد الله",
+    "language": "عربی",
+    "key": "fihrist:work_3070",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 64",
+   "folios": 427,
+   "lines": 22,
+   "dimensions": "17.5×31.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1095ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12194",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "برهان مآثر",
+    "author_name": "علی بن عزیز الله طباطبائی",
+    "language": "فارسی",
+    "key": "fihrist:work_1531",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 65(1)",
+   "folios": 187,
+   "dimensions": "10×21.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12195",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "[بیاض اشعار]",
+    "language": "فارسی",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 65(2)",
+   "folios": 150,
+   "dimensions": "12.7×22.2سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12196",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "[بیاض مراثی]",
+    "language": "فارسی",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 65(3)",
+   "folios": 70,
+   "dimensions": "13.5×24.5سم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12197",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "[بیاض منتخبات نثر]",
+    "language": "فارسی",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 66",
+   "folios": 68,
+   "lines": 13,
+   "dimensions": "13×22سم",
+   "script_names": "نستعلیق و شکسته",
+   "copy_date_raw": "1101ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12198",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "بیکت چنتامنی",
+    "language": "فارسی",
+    "key": "fihrist:work_11034",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 67",
+   "folios": 485,
+   "lines": 15,
+   "dimensions": "15.5×24.5سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "حافظ محمد سعادت الله خان جلسیری",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12199",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ محمود شاه",
+    "author_name": "شهاب حکیم علی بن محمود الکرمانی",
+    "language": "فارسی",
+    "key": "fihrist:work_11018",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 68",
+   "folios": 232,
+   "lines": 15,
+   "dimensions": "15.5×24.8سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "محمد روشن",
+   "copy_date_raw": "1200ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12200",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "taj-ul-maatir-v6-1171",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 69",
+   "folios": 400,
+   "lines": 25,
+   "dimensions": "18×28.5سم",
+   "scribe_name": "سید تاج الدین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12201",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "at-talwi-ila-kasf-i-aqayiq-it-tanqi-v9-456",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 70/1",
+   "folios": 500,
+   "lines": 27,
+   "dimensions": "14.8×26.3سم",
+   "script_names": "نسخ",
+   "scribe_name": "محمود بن حبیب الله النخجوانی",
+   "copy_date_raw": "980ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12203",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "anwar-ut-tanzil-wa-asrar-ut-tawil-v5-241",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 70/2",
+   "folios": 500,
+   "lines": 27,
+   "dimensions": "14.8×26.3سم",
+   "script_names": "نسخ",
+   "scribe_name": "محمود بن حبیب الله النخجوانی",
+   "copy_date_raw": "980ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12203",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-kassaf-an-aqayiq-i-gawami-it-tanzil-wa-uyun-ul-aqawil-fi-wujuh-it-tawil-v26-294",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 71",
+   "folios": 582,
+   "lines": 23,
+   "dimensions": "20×32.5سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12204",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "تاریخ-دلگشا-71895",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 72",
+   "folios": 169,
+   "lines": 37,
+   "dimensions": "25.3×32.2سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12205",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "العقد الفاخر الحسن فی طبقات اعیان اهل الیمن",
+    "author_name": "الخزرجی، علی بن الحسن",
+    "language": "عربی",
+    "key": "fihrist:work_10987",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 73",
+   "folios": 120,
+   "lines": 15,
+   "dimensions": "19.1×22.2سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "امام بخش",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12206",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ العالی فی سلک اللآلی",
+    "language": "فارسی",
+    "key": "fihrist:work_11029",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 74",
+   "folios": 55,
+   "lines": 16,
+   "dimensions": "16.5×25.7سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12207",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تذکرۀ شیخ محمد علی حزین",
+    "author_name": "محمد علی حزین",
+    "language": "فارسی",
+    "key": "fihrist:work_4773",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 75",
+   "folios": 250,
+   "lines": 19,
+   "dimensions": "15.5×25.8سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "نور محمد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12208",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tazkerat-ol-owliya-v7-1602",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 76",
+   "folios": 514,
+   "lines": 19,
+   "dimensions": "17.5×29سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12209",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "maarej-on-nobovva-fi-madarej-el-fotovva-v30-197",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 77",
+   "folios": 550,
+   "lines": 18,
+   "dimensions": "15.7×22.2سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1004ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12210",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mn-ot-tavarix-v31-2088",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 78",
+   "folios": 374,
+   "lines": 31,
+   "dimensions": "20.4×29.2سم",
+   "script_names": "نسخ",
+   "scribe_name": "علی",
+   "copy_date_raw": "1064ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12211",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-xamis-fi-awal-i-nafs-in-nafis-v14-122",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 79",
+   "folios": 130,
+   "lines": 15,
+   "dimensions": "14×23.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1094ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12212",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "ejaz-e-musavi-v4-1004",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 80(1)",
+   "folios": 93,
+   "lines": 18,
+   "dimensions": "16×25.8سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1096ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12214",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ شیر شاه",
+    "author_name": "عباس خان بن شیخ علی شیروانی",
+    "language": "فارسی",
+    "key": "fihrist:work_4593",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 80(2)",
+   "folios": 200,
+   "lines": 21,
+   "dimensions": "13.3×20.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12215",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ شیر شاه",
+    "author_name": "عباس خان بن شیخ علی شیروانی",
+    "language": "فارسی",
+    "key": "fihrist:work_4593",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 81(1)",
+   "folios": 141,
+   "lines": 15,
+   "dimensions": "20.3×23سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1197ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12216",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ کشمیر",
+    "author_name": "چاڈوره، حیدر ملک",
+    "language": "فارسی",
+    "key": "fihrist:work_20443",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 81(2)",
+   "folios": 27,
+   "lines": 15,
+   "dimensions": "12.5×21.8سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12217",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarif-e-kesmir-v8-1035",
+    "method": "title_author_many"
+   }
+  },
+  {
+   "shelfmark": "Pote 82(1)",
+   "folios": 400,
+   "lines": 15,
+   "dimensions": "20×22.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12218",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tohfe-ye-hakim-momen-v7-573",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 82(2)",
+   "folios": 430,
+   "lines": 15,
+   "dimensions": "19.8×22.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12219",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tohfe-ye-hakim-momen-v7-573",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 83",
+   "folios": 400,
+   "lines": 19,
+   "dimensions": "16.3×26.8سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12220",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tahib-u-tahib-il-kamal-fi-asma-ir-rijal-v9-1103",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 84",
+   "folios": 133,
+   "lines": 17,
+   "dimensions": "13.5×20.5سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1127ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12221",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ همایونی",
+    "author_name": "جوهر آفتابچی",
+    "language": "فارسی",
+    "key": "fihrist:work_7081",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 85",
+   "folios": 165,
+   "lines": 15,
+   "dimensions": "15.8×24.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12222",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "teymur-name-v9-1199",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 86",
+   "folios": 294,
+   "lines": 31,
+   "dimensions": "20.8×28سم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12223",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-kassaf-an-aqayiq-i-gawami-it-tanzil-wa-uyun-ul-aqawil-fi-wujuh-it-tawil-v26-294",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 87",
+   "folios": 249,
+   "lines": 25,
+   "dimensions": "18.5×30.1سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12224",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "sefvat-os-safa-fi-manaqeb-el-owliya-va-maarej-el-asfiya-v21-1177",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 88(1)",
+   "folios": 270,
+   "lines": 15,
+   "dimensions": "18×29.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12225",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jahangir-name-v11-282",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 88(2)",
+   "folios": 486,
+   "lines": 15,
+   "dimensions": "15.2×30.8سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1197ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12226",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jahangir-name-v11-282",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 88(3)",
+   "folios": 56,
+   "lines": 23,
+   "dimensions": "16.2×23سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12227",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jahangir-name-v11-282",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 89",
+   "folios": 257,
+   "lines": 15,
+   "dimensions": "20.2×22.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12228",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ قطبشاهی",
+    "language": "فارسی",
+    "key": "fihrist:work_10388",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 90",
+   "folios": 300,
+   "lines": 19,
+   "dimensions": "13.3×22.8سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12230",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "nahaj-ul-balaga-v33-2186",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 91",
+   "folios": 543,
+   "lines": 17,
+   "dimensions": "18×27سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1075ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12231",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تفسیر اورنگزیبی",
+    "author_name": "معین الدین بن صدر",
+    "language": "عربی",
+    "key": "fihrist:work_10992",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 92",
+   "folios": 81,
+   "lines": 15,
+   "dimensions": "12.5×22.2سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12232",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(کلمات الشعراء) تذکرة الشعراء",
+    "author_name": "سرخوش، محمد افضل",
+    "author_slug": "sarxus-e-lahuri-mohammad-afzal-ebn-e-mohammad-masum-58255",
+    "language": "فارسی",
+    "key": "fihrist:work_20872",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 93(1)",
+   "folios": 193,
+   "lines": 17,
+   "dimensions": "13.7×22سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1126ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12233",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tuzok-e-teymuri-v9-945",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 93(2)",
+   "folios": 149,
+   "lines": 15,
+   "dimensions": "13.3×21.3سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12234",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tuzok-e-teymuri-v9-945",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 94(1)",
+   "folios": 142,
+   "lines": 18,
+   "dimensions": "11.4×20.8سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "محمد بخش، آشوب",
+   "copy_date_raw": "1196ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12235",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ شهادت فرخ سیر",
+    "author_name": "محمد بخش، آشوب",
+    "language": "فارسی",
+    "key": "fihrist:work_10997",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 94(2)",
+   "folios": 118,
+   "lines": 18,
+   "dimensions": "11.4×20.8سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "محمد بخش، آشوب",
+   "copy_date_raw": "1196ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12236",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ شهادت فرخ سیر",
+    "author_name": "محمد بخش، آشوب",
+    "language": "فارسی",
+    "key": "fihrist:work_10997",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 95",
+   "folios": 421,
+   "lines": 25,
+   "dimensions": "12.2×24.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12237",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tajziyat-ol-amsar-va-tazjiyat-ol-asar-v6-2369",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 96",
+   "folios": 166,
+   "lines": 17,
+   "dimensions": "13.8×24سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12238",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tozuk-e-babori-v8-361",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 97",
+   "folios": 55,
+   "lines": 15,
+   "dimensions": "16.2×28.2سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "زین العابدین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12239",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "nuzhat-ul-arwa-wa-rawat-ul-afra-v33-578",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 98",
+   "folios": 150,
+   "lines": 25,
+   "dimensions": "16.5×30سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12240",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "کتاب الضعفاء",
+    "author_name": "ابن الجوزی، ابو الفرج جمال الدین عبد الرحمن بن علی بن محمد",
+    "author_slug": "ebn-e-jawzi-abd-or-raman-ebn-e-ali-800",
+    "language": "عربی",
+    "key": "fihrist:work_11012",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 99",
+   "folios": 287,
+   "lines": 35,
+   "dimensions": "20.3×29.7سم",
+   "script_names": "نسخ",
+   "scribe_name": "عبد الرحمن بن محمد بن آدم الجبرتی",
+   "copy_date_raw": "1004ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12241",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "wafa-ul-wafa-bi-tarix-il-mustafa-v34-1145",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 100(1)",
+   "folios": 500,
+   "lines": 25,
+   "dimensions": "19.5×31.9سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1055ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11954",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تیسیر البخاری فی شرح صحیح البخاری",
+    "author_name": "البخاری، محمد بن اسمعیل",
+    "language": "فارسی",
+    "key": "fihrist:work_10990",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 100(2)",
+   "folios": 619,
+   "lines": 21,
+   "dimensions": "21.5×31.8سم",
+   "scribe_name": "سیف الدین محمد بن غلام محیی الدین بن محمد بن هاشم الدلواری",
+   "copy_date_raw": "1153ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11955",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تیسیر البخاری فی شرح صحیح البخاری",
+    "author_name": "البخاری، محمد بن اسمعیل",
+    "language": "فارسی",
+    "key": "fihrist:work_10990",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 101",
+   "folios": 200,
+   "lines": 16,
+   "dimensions": "16.5×25.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11956",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jahangosa-ye-naderi-v11-280",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 102(1)",
+   "folios": 243,
+   "lines": 25,
+   "dimensions": "31.3×46.2سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "امام بخش",
+   "copy_date_raw": "1198ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11957",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "golsan-e-ebrahimi-v27-223",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 102(2)",
+   "folios": 308,
+   "lines": 25,
+   "dimensions": "31.3×46.2سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11958",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "golsan-e-ebrahimi-v27-223",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 103",
+   "folios": 200,
+   "lines": 16,
+   "dimensions": "15.8×24سم",
+   "scribe_name": "نجابت علی",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11959",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tazkerat-ol-abrar-va-l-asrar-v7-1554",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 104",
+   "folios": 500,
+   "lines": 21,
+   "dimensions": "18×26.7سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11960",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "habib-os-seyar-fi-axbar-e-afrad-el-basar-v12-913",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 105(1)",
+   "folios": 338,
+   "lines": 25,
+   "dimensions": "19.5×27.4سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11961",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "فتوح ابن اعثم کوفی",
+    "author_name": "ابن اعثم الکوفی",
+    "author_slug": "ebn-e-asam-e-kufi-amad-ebn-e-asam-51980",
+    "language": "فارسی",
+    "key": "fihrist:work_781",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 105(2)",
+   "folios": 191,
+   "lines": 25,
+   "dimensions": "21×30.6سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11962",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "فتوح ابن اعثم کوفی",
+    "author_name": "ابن اعثم الکوفی",
+    "author_slug": "ebn-e-asam-e-kufi-amad-ebn-e-asam-51980",
+    "language": "فارسی",
+    "key": "fihrist:work_781",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 106",
+   "folios": 331,
+   "lines": 15,
+   "dimensions": "14.1×22.3سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11963",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تذکرة الشعراء دولتشاه",
+    "author_name": "دولتشاه سمرقندی",
+    "language": "فارسی",
+    "key": "fihrist:work_20871",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 107",
+   "folios": 200,
+   "lines": 11,
+   "dimensions": "13.7×23.4سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11964",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-qanunca-v24-1798",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 108",
+   "folios": 162,
+   "lines": 20,
+   "dimensions": "17.5×24.6سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "980ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11965",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-o-ole-l-albab-fi-marefat-et-tavarix-va-l-ansab-v17-50",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 109",
+   "folios": 500,
+   "lines": 22,
+   "dimensions": "21.2×28.9سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11966",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(تاریخ سلاطین دهلی) مرات جهان نما",
+    "author_name": "محمد بقا سهارنپوری",
+    "language": "فارسی",
+    "key": "fihrist:work_7846",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 110/1",
+   "folios": 422,
+   "lines": 21,
+   "dimensions": "13×20.3سم",
+   "range": "1پ تا 208ر",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "مصطفی",
+   "copy_date_raw": "1019ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11968",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(ترجمۀ فارسی) وفیات الاعیان",
+    "author_name": "ابن خلکان",
+    "author_slug": "ebn-e-xallekan-ahmad-ebn-e-mohammad-3733",
+    "language": "فارسی",
+    "key": "fihrist:work_20614",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 110/2",
+   "folios": 422,
+   "lines": 21,
+   "dimensions": "13×20.3سم",
+   "range": "211پ تا 422پ",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "مصطفی",
+   "copy_date_raw": "1019ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11968",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(ترجمۀ فارسی) وفیات الاعیان",
+    "author_name": "ابن خلکان",
+    "author_slug": "ebn-e-xallekan-ahmad-ebn-e-mohammad-3733",
+    "language": "فارسی",
+    "key": "fihrist:work_20614",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 111",
+   "folios": 79,
+   "lines": 17,
+   "dimensions": "12.6×21.5سم",
+   "range": "7پ تا 85ر",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11969",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تاریخ مهابت جنگ",
+    "language": "فارسی",
+    "key": "fihrist:work_8089",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 112(1)",
+   "folios": 590,
+   "lines": 25,
+   "dimensions": "25.5×37.1سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11970",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-alfi-v6-1285",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 112(2)",
+   "folios": 752,
+   "lines": 15,
+   "dimensions": "19.1×22.3سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11971",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-alfi-v6-1285",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 113(1)",
+   "folios": 350,
+   "lines": 27,
+   "dimensions": "25.1×38.4سم",
+   "scribe_name": "فیروز بن عبد الحمید",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11972",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mavaheb-e-aliye-v32-796",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 113(2)",
+   "folios": 320,
+   "lines": 27,
+   "dimensions": "25.6×36.8سم",
+   "scribe_name": "فیروز بن عبد الحمید",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11973",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mavaheb-e-aliye-v32-796",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 114",
+   "folios": 332,
+   "lines": 17,
+   "dimensions": "16.6×26.4سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11974",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarix-e-gz-v6-1819",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 115",
+   "folios": 150,
+   "lines": 14,
+   "dimensions": "10.1×16.8سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1072ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11975",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tohfat-ol-eraqayn-v7-837",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 116",
+   "folios": 178,
+   "lines": 17,
+   "dimensions": "12.5×21.3سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11976",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-mojam-fi-tarix-e-moluk-el-ajam-v30-515",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 117",
+   "folios": 178,
+   "lines": 17,
+   "dimensions": "11.5×18سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11977",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tarir-u-usul-i-uqlidis-v7-200",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 118",
+   "lines": 18,
+   "dimensions": "12.3×23.2سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11978",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "nafahat-ol-ons-men-hazarat-el-qodos-v33-1388",
+    "method": "words_author_many"
+   }
+  },
+  {
+   "shelfmark": "Pote 119",
+   "folios": 383,
+   "lines": 15,
+   "dimensions": "17.3×24.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11979",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tohfat-ol-hend-v7-1144",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 120",
+   "folios": 70,
+   "lines": 12,
+   "dimensions": "15.8×26.3سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "شیخ فضل الله درویش",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11981",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "neyrang-e-esq-v34-56",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 121",
+   "folios": 484,
+   "lines": 14,
+   "dimensions": "9.7×11سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1081ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11982",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "masnavi-ye-manavi-v27-1880",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 122",
+   "folios": 313,
+   "lines": 15,
+   "dimensions": "11.2×21.4سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11983",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "ساقی نامۀ طغرای مشهدی",
+    "author_name": "ملا طغرای مشهدی",
+    "language": "فارسی",
+    "key": "fihrist:work_20086",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 123",
+   "folios": 180,
+   "lines": 19,
+   "dimensions": "16.5×24.8سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11984",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "حکایت ورقا وگلشاه",
+    "author_name": "ضیائی",
+    "language": "ترکی",
+    "key": "fihrist:work_11089",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 124",
+   "folios": 123,
+   "lines": 15,
+   "dimensions": "18×30.5سم",
+   "range": "648–772",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11985",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "مثنویات شیخ علی حزین",
+    "author_name": "محمد علی حزین",
+    "language": "فارسی",
+    "key": "fihrist:work_11052",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 125",
+   "folios": 200,
+   "lines": 14,
+   "dimensions": "15.5×23.8سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "میر شکر الله",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11986",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "چراغ هدایت",
+    "author_name": "آرزو، سراج الدین علی خان",
+    "author_slug": "arezu-seraj-od-din-ali-ebn-e-hosam-od-din-23600",
+    "language": "فارسی",
+    "key": "fihrist:work_11077",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 126",
+   "folios": 200,
+   "lines": 21,
+   "dimensions": "16×25.8سم",
+   "script_names": "نسخ",
+   "scribe_name": "خواجه محمد گدا البخاری",
+   "copy_date_raw": "1126ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11987",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "جوامع الکلم",
+    "author_name": "علی بن عبد الملک بن قاضی خان المتقی",
+    "author_slug": "mottaqi-ali-ebn-e-hesam-od-din-3748",
+    "language": "عربی",
+    "key": "fihrist:work_11071",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 127",
+   "folios": 140,
+   "lines": 19,
+   "dimensions": "12.0×23.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11988",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jame-e-abbasi-v9-1552",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 128",
+   "folios": 150,
+   "lines": 19,
+   "dimensions": "20.8×31سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1179ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11989",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "جوگ باششت",
+    "language": "فارسی",
+    "key": "fihrist:work_10314",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 129",
+   "folios": 150,
+   "lines": 14,
+   "dimensions": "10.7×19.8سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11990",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jam-e-jam-v9-1334",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 130",
+   "folios": 100,
+   "lines": 15,
+   "dimensions": "10.6×19.5سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "عبد الرزاق",
+   "copy_date_raw": "1195ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11992",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(مجموعة الصنایع) جواهر الصنایع",
+    "language": "فارسی",
+    "key": "fihrist:work_3590",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 131",
+   "folios": 300,
+   "lines": 15,
+   "dimensions": "15.4×22.5سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "عبد الرزاق",
+   "copy_date_raw": "1195ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11993",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "cahar-onsor-v11-433",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 132",
+   "folios": 120,
+   "lines": 15,
+   "dimensions": "19.2×23.2سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11994",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jowhar-e-samsam-v11-224",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 133",
+   "folios": 250,
+   "lines": 21,
+   "dimensions": "15×27سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11995",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "الشافیة لابن الحاجب",
+    "author_name": "ابن الحاجب، عثمان بن عمر",
+    "author_slug": "ebn-e-ajeb-osman-ebn-e-omar-10030",
+    "language": "عربی",
+    "key": "fihrist:work_20351",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 134",
+   "folios": 270,
+   "lines": 15,
+   "dimensions": "12×20.5سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11996",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "jazb-ol-qolub-ela-diyar-el-mahbub-v10-167",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 135",
+   "lines": 3,
+   "dimensions": "11×18.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11997",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شاهنامۀ فردوسی",
+    "author_name": "فردوسی",
+    "language": "فارسی",
+    "key": "fihrist:work_2149",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 136(1)",
+   "folios": 400,
+   "lines": 15,
+   "dimensions": "20×22.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11998",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "ayat-ul-ayawan-il-kubra-v13-1210",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 136(2)",
+   "folios": 360,
+   "lines": 15,
+   "dimensions": "20×22.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11999",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "ayat-ul-ayawan-il-kubra-v13-1210",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 137(1)",
+   "folios": 350,
+   "lines": 13,
+   "dimensions": "15.8×24.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12000",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "ayat-ul-ayawan-il-kubra-v13-1210",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 137(2)",
+   "folios": 300,
+   "lines": 13,
+   "dimensions": "15.5×23.9سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "حافظ محمد سعادت الله خان جلسیری",
+   "copy_date_raw": "1200ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12001",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "ayat-ul-ayawan-il-kubra-v13-1210",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 138(1)",
+   "folios": 545,
+   "lines": 15,
+   "dimensions": "13×25.5سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12002",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "habib-os-seyar-fi-axbar-e-afrad-el-basar-v12-913",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 138(2)",
+   "folios": 285,
+   "lines": 27,
+   "dimensions": "17×29.8سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12003",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "habib-os-seyar-fi-axbar-e-afrad-el-basar-v12-913",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 138(3)",
+   "folios": 446,
+   "lines": 27,
+   "dimensions": "19×27.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "966ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12004",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "habib-os-seyar-fi-axbar-e-afrad-el-basar-v12-913",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 138(4)",
+   "folios": 250,
+   "lines": 20,
+   "dimensions": "18.7×29سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "امیر عبد الجلیل بن میر جنگیه",
+   "copy_date_raw": "1077ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12005",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "habib-os-seyar-fi-axbar-e-afrad-el-basar-v12-913",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 139",
+   "folios": 415,
+   "lines": 21,
+   "dimensions": "23.5×31.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1198ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12006",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "hamle-ye-heydari-v13-1061",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 140",
+   "folios": 250,
+   "lines": 23,
+   "dimensions": "16×25.7سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12008",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-kassaf-an-aqayiq-i-gawami-it-tanzil-wa-uyun-ul-aqawil-fi-wujuh-it-tawil-v26-294",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 141",
+   "folios": 180,
+   "lines": 19,
+   "dimensions": "16×27.3سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "حافظ موسی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12009",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح ملا جامی",
+    "author_name": "ابن الحاجب، عثمان بن عمر",
+    "author_slug": "ebn-e-ajeb-osman-ebn-e-omar-10030",
+    "language": "عربی",
+    "key": "fihrist:work_20215",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 142",
+   "folios": 120,
+   "lines": 23,
+   "dimensions": "12.8×19.2سم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12010",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "حاشیة علی شرح حکمة العین",
+    "author_name": "قزوینی، عبد الغفار بن عبد الکریم",
+    "author_slug": "qazvini-abd-ol-qaffar-ebn-e-abd-ol-karim-1533",
+    "language": "عربی",
+    "key": "fihrist:work_21158",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 143",
+   "folios": 180,
+   "lines": 21,
+   "dimensions": "11×20.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1002ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12011",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح ملا جامی",
+    "author_name": "ابن الحاجب، عثمان بن عمر",
+    "author_slug": "ebn-e-ajeb-osman-ebn-e-omar-10030",
+    "language": "عربی",
+    "key": "fihrist:work_20217",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 144",
+   "folios": 224,
+   "lines": 5,
+   "dimensions": "15.5×26سم",
+   "script_names": "نسخ",
+   "scribe_name": "حسین بن عبد الرحمن انصاری",
+   "copy_date_raw": "991ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12012",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "الحسامی",
+    "author_name": "حسام الدین الرهاوی",
+    "language": "عربی",
+    "key": "fihrist:work_11055",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 145",
+   "folios": 200,
+   "lines": 21,
+   "dimensions": "14×23سم",
+   "script_names": "نسخ",
+   "scribe_name": "الیاس بن ابی بکر",
+   "copy_date_raw": "996ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12013",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "albat-ul-kammiyat-fi-l-adab-wa-n-nawadir-il-mutaalliqa-bi-l-xamriyyat-v13-823",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 146",
+   "folios": 293,
+   "lines": 21,
+   "dimensions": "14.5×24.5سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "منصور",
+   "copy_date_raw": "1066ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12014",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تلخیص المفتاح مع وخواص",
+    "author_name": "قزوینی، جلال الدین محمد بن عبد الرحمن",
+    "language": "عربی",
+    "key": "fihrist:work_21193",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 147",
+   "folios": 150,
+   "lines": 11,
+   "dimensions": "12.3×21.5سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "شیخ حامد بن شیخ محمود",
+   "copy_date_raw": "1109ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12015",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-kassaf-an-aqayiq-i-gawami-it-tanzil-wa-uyun-ul-aqawil-fi-wujuh-it-tawil-v26-294",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 148",
+   "folios": 200,
+   "lines": 21,
+   "dimensions": "15×22.3سم",
+   "script_names": "نسخ",
+   "scribe_name": "عبد الجلیل",
+   "copy_date_raw": "994ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12016",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "lawami-ul-asrar-fi-s-i-matali-il-anwar-v27-1162",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 149",
+   "folios": 143,
+   "lines": 15,
+   "dimensions": "12×23سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1113ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12017",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "hojjat-ol-hend-v12-994",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 150",
+   "folios": 172,
+   "lines": 17,
+   "dimensions": "14×23سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1079ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12019",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "bidayat-ul-uqul-v5-1345",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 151/1",
+   "folios": 456,
+   "lines": 19,
+   "dimensions": "15×25.9سم",
+   "range": "1–7",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "سعد الله ابراهیم آبادی",
+   "copy_date_raw": "1102ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12020",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "مرآت الحدائق",
+    "author_name": "عباسی، عبد اللطیف",
+    "author_slug": "abbasi-abd-ol-latif-ebn-e-abd-ol-lah-31562",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 151/8",
+   "folios": 456,
+   "lines": 19,
+   "dimensions": "15×25.9سم",
+   "range": "32پ تا 456",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "سعد الله ابراهیم آبادی",
+   "copy_date_raw": "1102ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12020",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "hadiqat-ol-haqiqat-va-sariat-ot-tariqa-v12-1477",
+    "method": "words_author_many"
+   }
+  },
+  {
+   "shelfmark": "Pote 151/9",
+   "folios": 456,
+   "lines": 19,
+   "dimensions": "15×25.9سم",
+   "range": "32پ تا 456",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "سعد الله ابراهیم آبادی",
+   "copy_date_raw": "1102ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12020",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "latayef-ol-hadayeq-men-nafayes-d-daqayeq-v27-733",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 152",
+   "folios": 328,
+   "lines": 21,
+   "dimensions": "18×26.8سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محمد پور ابو العراقی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12021",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "xamse-ye-nezami-ye-ganjavi-v14-116",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 153",
+   "folios": 244,
+   "lines": 19,
+   "dimensions": "16×23.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "979ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12022",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "xamse-xosrow-dehlavi-v14-111",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 154",
+   "folios": 100,
+   "lines": 12,
+   "dimensions": "10×16.2سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1140ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12023",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "xamse-ye-nezami-ye-ganjavi-v14-116",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 155",
+   "folios": 612,
+   "lines": 21,
+   "dimensions": "15.5×26سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12024",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "xolasat-ol-axbar-fi-bayan-e-ahval-el-axyar-v13-1901",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 156",
+   "folios": 376,
+   "lines": 21,
+   "dimensions": "15.8×24.6سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12025",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "xolasat-ot-tavarix-v13-2003",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 157",
+   "folios": 79,
+   "lines": 15,
+   "dimensions": "19.5×22.4سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12026",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "خوان نعمت",
+    "language": "فارسی",
+    "key": "fihrist:work_11075",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 158",
+   "folios": 99,
+   "lines": 15,
+   "dimensions": "15.8×23.9سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1200ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12027",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "خزاین الفتوح",
+    "author_name": "امیر خسرو دهلوی",
+    "author_slug": "amir-xosro-xosro-ebn-e-mahmud-923",
+    "language": "فارسی",
+    "key": "fihrist:work_6380",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 159",
+   "folios": 299,
+   "lines": 11,
+   "dimensions": "10.6×16.4سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "شیو رام داس سرجدح",
+   "copy_date_raw": "1113ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12028",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-hafez-e-sirazi-v15-267",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 160",
+   "folios": 300,
+   "lines": 14,
+   "dimensions": "14.3×21سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12030",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-orfi-ye-sirazi-v15-1203",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 161",
+   "folios": 100,
+   "lines": 12,
+   "dimensions": "11×18.3سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محد امین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12031",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-sahi-ye-sabzevari-v15-836",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 162",
+   "folios": 150,
+   "lines": 10,
+   "dimensions": "16.7×22.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1195ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12032",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "دستور العمل",
+    "author_name": "طضرمل",
+    "language": "فارسی",
+    "key": "fihrist:work_6922",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 163",
+   "folios": 350,
+   "lines": 15,
+   "dimensions": "11.9×20.8سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1081ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12033",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-salim-e-tehrani-v15-754",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 164",
+   "folios": 120,
+   "lines": 15,
+   "dimensions": "17.8×28.7سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12034",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-vali-v15-2173",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 165",
+   "folios": 250,
+   "lines": 15,
+   "dimensions": "15.3×24.4سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12035",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-naziri-ye-neysaburi-v15-2060",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 166",
+   "folios": 24,
+   "lines": 11,
+   "dimensions": "19.8×22.8سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12036",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-mazhar-e-dehlavi-v15-1772",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 167",
+   "folios": 300,
+   "lines": 15,
+   "dimensions": "15×26.9سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12037",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-xaqani-ye-sirvani-v15-388",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 168/1",
+   "folios": 139,
+   "lines": 14,
+   "dimensions": "12.2×20.1سم",
+   "range": "1–34",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1195ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12038",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "منتخب دیوان یقین",
+    "author_name": "یقین",
+    "language": "هندی",
+    "key": "fihrist:work_11042",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 168/2",
+   "folios": 139,
+   "lines": 14,
+   "dimensions": "12.2×20.1سم",
+   "range": "35–52",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1195ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12038",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "منتخب دیوان سودا",
+    "author_name": "سودا، محمد رفیع",
+    "language": "هندی",
+    "key": "fihrist:work_10663",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 168/3",
+   "folios": 139,
+   "lines": 14,
+   "dimensions": "12.2×20.1سم",
+   "range": "53–139",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1195ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12038",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "منتخب دیوان نعیم",
+    "author_name": "نعیم",
+    "language": "هندی",
+    "key": "fihrist:work_11043",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 169",
+   "folios": 400,
+   "lines": 15,
+   "dimensions": "11.3×20سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "محمد بخش، آشوب",
+   "copy_date_raw": "1196ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12039",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "دیوان آشوب",
+    "author_name": "محمد بخش، آشوب",
+    "language": "فارسی",
+    "key": "fihrist:work_11067",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 170",
+   "folios": 200,
+   "lines": 16,
+   "dimensions": "12.9×23.5سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12041",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-saeb-e-tabrizi-v15-970",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 171",
+   "folios": 350,
+   "lines": 17,
+   "dimensions": "14.3×25.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12042",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-kamal-e-esfahani-v15-1508",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 172/1",
+   "folios": 350,
+   "lines": 17,
+   "dimensions": "12.8×2سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محد شفیع قریشی ملتانی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-taleb-e-amoli-v15-1070",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 172/2",
+   "folios": 350,
+   "lines": 17,
+   "dimensions": "12.8×2سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محد شفیع قریشی ملتانی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-taleb-e-amoli-v15-1070",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 173",
+   "folios": 200,
+   "lines": 14,
+   "dimensions": "11.5×21.4سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12044",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-asir-e-esfahani-v14-2750",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 174",
+   "folios": 250,
+   "lines": 11,
+   "dimensions": "14.2×21.3سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12045",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "دیوان میر تقی",
+    "author_name": "میر تقی",
+    "language": "هندی",
+    "key": "fihrist:work_3871",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 175",
+   "folios": 350,
+   "lines": 19,
+   "dimensions": "15.8×27.1سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12046",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-anvari-ye-abivardi-v15-6",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 176/1",
+   "folios": 160,
+   "lines": 15,
+   "dimensions": "12.5×23سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12047",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-safia-v15-886",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 176/2",
+   "folios": 160,
+   "lines": 15,
+   "dimensions": "12.5×23سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12047",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "قصاید رکن الدین",
+    "author_name": "اوحدی، رکن الدین",
+    "language": "فارسی",
+    "key": "fihrist:work_11060",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 177",
+   "folios": 100,
+   "lines": 15,
+   "dimensions": "10.9×18سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "فضل الله ولد محمد شفیع",
+   "copy_date_raw": "1186ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12048",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-qani-kesmiri-v15-1297",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 178",
+   "folios": 150,
+   "lines": 13,
+   "dimensions": "15.9×22.3سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1096ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12049",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-fetrat-e-mashadi-v15-1375",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 179",
+   "folios": 30,
+   "lines": 15,
+   "dimensions": "15×21.8سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "یزدانی میرک باغ",
+   "copy_date_raw": "973ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12050",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "دیوان آهی",
+    "author_name": "آهی هروی",
+    "language": "فارسی",
+    "key": "fihrist:work_99",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 180",
+   "folios": 67,
+   "lines": 13,
+   "dimensions": "13×19.4سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12052",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "دیوان آبرو",
+    "author_name": "آبرو",
+    "language": "هندی",
+    "key": "fihrist:work_11057",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 181",
+   "folios": 19,
+   "lines": 19,
+   "dimensions": "8.9×21.4سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "محمد رضا بخشی",
+   "copy_date_raw": "1061ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12053",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-yusof-e-samlu-v15-2232",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 182",
+   "folios": 255,
+   "lines": 13,
+   "dimensions": "15.4×23سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "شیوناهه",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12054",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "دانش آرای",
+    "author_name": "شوناث",
+    "language": "فارسی",
+    "key": "fihrist:work_11050",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 183/1",
+   "folios": 79,
+   "lines": 23,
+   "dimensions": "13×22.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1077ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12055",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "as-samsiya-fi-l-qawaid-il-mantiqiya-v21-380",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 183/2",
+   "folios": 79,
+   "lines": 23,
+   "dimensions": "13×22.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1077ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12055",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "داؤد حاشیه",
+    "author_name": "ملا داؤود",
+    "language": "عربی",
+    "key": "fihrist:work_11041",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 184",
+   "folios": 657,
+   "lines": 27,
+   "dimensions": "19.2×29سم",
+   "script_names": "نسخ",
+   "scribe_name": "الله قلی ولد شاه قلی سمرقندی",
+   "copy_date_raw": "1050ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12056",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "dorrat-ot-taj-le-qorrat-ed-dabbaj-v14-1031",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 185",
+   "folios": 150,
+   "lines": 14,
+   "dimensions": "17×28.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12057",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "ده مجلس",
+    "language": "فارسی",
+    "key": "fihrist:work_6745",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 186",
+   "folios": 65,
+   "lines": 7,
+   "dimensions": "20.5×33سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "میر علی الکاتب السلطانی",
+   "copy_date_raw": "938ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12058",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-helali-ye-joqatayi-v15-2202",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 187",
+   "folios": 189,
+   "lines": 14,
+   "dimensions": "10.8×18.5سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محمد عارف",
+   "copy_date_raw": "1137ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12059",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "دانش نامۀ جهان",
+    "author_name": "حسینی اصفهانی، علی بن علی امیران",
+    "language": "فارسی",
+    "key": "fihrist:work_3",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 188",
+   "folios": 464,
+   "lines": 15,
+   "dimensions": "17.3×29.9سم",
+   "range": "95–559",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12060",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "d-e-hazin-e-lahiji-v15-284",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 189",
+   "folios": 235,
+   "lines": 15,
+   "dimensions": "14.5×22.1سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1030ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12061",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "zaxirat-ol-moluk-v16-130",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 190",
+   "folios": 350,
+   "lines": 49,
+   "dimensions": "24.6×38.1سم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12063",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "tohfe-ye-hoseyn-sahi-v7-543",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 191(1)",
+   "folios": 250,
+   "lines": 31,
+   "dimensions": "16.1×27.9سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1003ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12064",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 191(2)",
+   "folios": 350,
+   "lines": 21,
+   "dimensions": "17.4×27سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12065",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 191(3)",
+   "folios": 200,
+   "lines": 25,
+   "dimensions": "18×34سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12066",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 191(4)",
+   "folios": 300,
+   "lines": 21,
+   "dimensions": "15.8×25.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12067",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 191(5)",
+   "folios": 200,
+   "lines": 28,
+   "dimensions": "14.6×26.1سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1006ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12068",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 191(6)",
+   "folios": 250,
+   "lines": 17,
+   "dimensions": "14×25.1سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12069",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 191(7)",
+   "folios": 102,
+   "lines": 17,
+   "dimensions": "15.4×24.8سم",
+   "range": "10–112",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12070",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 192(1)",
+   "folios": 667,
+   "lines": 19,
+   "dimensions": "17×26.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12071",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "روضة الاحباب فی سیر النبی والآل والاصحاب",
+    "author_name": "دشتکی، عطا الله بن فضل الله",
+    "language": "فارسی",
+    "key": "fihrist:work_1946",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 192(2)",
+   "folios": 350,
+   "lines": 15,
+   "dimensions": "15×25.4سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "سید محمد باقر حسینی",
+   "copy_date_raw": "1172ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12072",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "روضة الاحباب فی سیر النبی والآل والاصحاب",
+    "author_name": "دشتکی، عطا الله بن فضل الله",
+    "language": "فارسی",
+    "key": "fihrist:work_1946",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 193",
+   "folios": 100,
+   "lines": 25,
+   "dimensions": "16.4×25.6سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12073",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "احکام النجوم",
+    "author_name": "مغربی، محیی الدین",
+    "language": "عربی",
+    "key": "fihrist:work_20043",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 194",
+   "folios": 80,
+   "lines": 11,
+   "dimensions": "11.1×18.8سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12074",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رقعات عنایت خانی",
+    "language": "فارسی",
+    "key": "fihrist:work_11090",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 195/1",
+   "folios": 38,
+   "lines": 15,
+   "dimensions": "18.8×22.2سم",
+   "range": "1–32",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1076ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12075",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rag-derpen-v16-464",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 195/2",
+   "folios": 38,
+   "lines": 15,
+   "dimensions": "18.8×22.2سم",
+   "range": "33–36",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1076ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12075",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "nesat-ara-dar-elm-e-musiqi-v33-848",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 196",
+   "folios": 102,
+   "lines": 18,
+   "dimensions": "21×31.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12076",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "راماین",
+    "language": "هندی",
+    "key": "fihrist:work_2374",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 197",
+   "folios": 424,
+   "lines": 18,
+   "dimensions": "14.7×26سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12077",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "راماین",
+    "language": "هندی",
+    "key": "fihrist:work_2374",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 198",
+   "folios": 40,
+   "lines": 11,
+   "dimensions": "16.2×22.4سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "راجا ولی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12078",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "راجاولی",
+    "author_name": "ولی، بنوالی داس",
+    "language": "فارسی",
+    "key": "fihrist:work_11079",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 199",
+   "folios": 50,
+   "lines": 13,
+   "dimensions": "11.3×19.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12079",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تذکرۀ صیدیه",
+    "author_name": "ابن ابی طالب الزاهدی الجلانی، علی",
+    "language": "فارسی",
+    "key": "fihrist:work_11074",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 200",
+   "folios": 86,
+   "lines": 15,
+   "dimensions": "11.1×18.2سم",
+   "range": "418–503",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1146ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12082",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(الرسالة المعینیة) رسالۀ هیئت",
+    "author_name": "نصیر الدین طوسی، محمد بن محمد،597-672 هـ",
+    "author_slug": "nasir-od-din-e-tusi-mohammad-ebn-e-mohammad-516",
+    "language": "فارسی",
+    "key": "fihrist:work_11072",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 201",
+   "folios": 120,
+   "lines": 9,
+   "dimensions": "15.6×24.8سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12083",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "kolliyat-v26-1150",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 202",
+   "folios": 50,
+   "lines": 15,
+   "dimensions": "12.7×22.1سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "شیخ محمد یقین بن شیخ نور الله",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12084",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رقعات امان الله حسینی",
+    "author_name": "أمان الله خان بن محبت خان",
+    "language": "فارسی",
+    "key": "fihrist:work_20906",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 203/1",
+   "folios": 96,
+   "lines": 17,
+   "dimensions": "11.6×19.2سم",
+   "range": "1پ تا 79ر",
+   "script_names": "نستعلیق",
+   "scribe_name": "محمد شریف بن سلطان محمد ملتانی",
+   "copy_date_raw": "1020ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12085",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رساله فی کیفیة الحکم علی تحاویل سنی العالم",
+    "author_name": "مغربی، محیی الدین",
+    "language": "عربی",
+    "key": "fihrist:work_3521",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 203/2",
+   "folios": 96,
+   "lines": 17,
+   "dimensions": "11.6×19.2سم",
+   "range": "79پ تا 96ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1020ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12085",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رساله در استخراج تقویم",
+    "language": "فارسی",
+    "key": "fihrist:work_11084",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 204",
+   "folios": 239,
+   "lines": 13,
+   "dimensions": "15.4×24.3سم",
+   "range": "9–247",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12086",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رسالۀ محمد شاه وخاندوران",
+    "language": "فارسی",
+    "key": "fihrist:work_11076",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 205/1",
+   "folios": 73,
+   "lines": 14,
+   "dimensions": "12.9×22.5سم",
+   "range": "1–24",
+   "script_names": "نستعلیق",
+   "scribe_name": "جواد الله تهانیسری",
+   "copy_date_raw": "1194ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12087",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رقایم کرایم",
+    "author_name": "اورنگزیب، پادشاه هندوستان",
+    "language": "فارسی",
+    "key": "fihrist:work_5273",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 205/2",
+   "folios": 73,
+   "lines": 14,
+   "dimensions": "12.9×22.5سم",
+   "range": "25–73",
+   "script_names": "نستعلیق",
+   "scribe_name": "جواد الله تهانیسری",
+   "copy_date_raw": "1194ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12087",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "کلمات طیبات",
+    "author_name": "اورنگزیب، پادشاه هندوستان",
+    "language": "فارسی",
+    "key": "fihrist:work_3295",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 206",
+   "folios": 36,
+   "lines": 17,
+   "dimensions": "17.1×26.8سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1091ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12088",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رسالۀ هیئت",
+    "author_name": "قوشجی، علی بن محمد",
+    "language": "فارسی",
+    "key": "fihrist:work_4319",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 207",
+   "folios": 100,
+   "lines": 12,
+   "dimensions": "13.6×21سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "غلام",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12089",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "aruz-e-sayfi-v22-1467",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 208",
+   "folios": 100,
+   "lines": 14,
+   "dimensions": "14.2×25سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12090",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رقعات ابراهیم",
+    "language": "فارسی",
+    "key": "fihrist:work_20909",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 209",
+   "folios": 250,
+   "lines": 21,
+   "dimensions": "14.4×24.2سم",
+   "script_names": "نسخ",
+   "scribe_name": "شیخ عبد الرسول ولد شیخ محمد",
+   "copy_date_raw": "1145ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12091",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "riyaz-ol-ensa-v17-301",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 210",
+   "folios": 45,
+   "lines": 14,
+   "dimensions": "11.2×19.8سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محمد عالم",
+   "copy_date_raw": "1194ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12093",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "rawzat-ol-anvar-v17-46",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 211",
+   "folios": 30,
+   "lines": 17,
+   "dimensions": "15×23.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "984ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12094",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "kanz-ot-tohaf-v26-1392",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "Pote 212",
+   "folios": 250,
+   "lines": 12,
+   "dimensions": "19.9×17.4سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12095",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "zij-e-jadid-e-mohammad-sahi-v17-1136",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 213",
+   "folios": 209,
+   "lines": 19,
+   "dimensions": "13.5×24سم",
+   "script_names": "نستعلیق هندی",
+   "copy_date_raw": "1093ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12096",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "zayn-ol-axbar-v17-1165",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 214",
+   "folios": 200,
+   "lines": 22,
+   "dimensions": "17.6×24.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12097",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "zij-e-oloq-beyk-v17-1125",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 215",
+   "folios": 150,
+   "lines": 17,
+   "dimensions": "12.5×24.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1049ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12098",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "zobdat-ol-loqat-v17-754",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 216",
+   "folios": 256,
+   "lines": 17,
+   "dimensions": "12.2×19.1سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12099",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "zad-ol-mosaferin-v17-490",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 217",
+   "folios": 439,
+   "lines": 15,
+   "dimensions": "13×22.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12100",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "serr-e-akbar-v18-42",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 218",
+   "folios": 200,
+   "lines": 10,
+   "dimensions": "15.7×24.5سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12101",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "سهس رس",
+    "language": "هندی",
+    "key": "fihrist:work_11088",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 219",
+   "lines": 11,
+   "dimensions": "11.3×21سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "عبد الواحد",
+   "copy_date_raw": "1020ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12102",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "سیاست نامۀ نظام الملک",
+    "author_name": "نظام الملک",
+    "author_slug": "nezam-ol-molk-hasan-ebn-e-ali-18747",
+    "language": "فارسی",
+    "key": "fihrist:work_8887",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 220",
+   "folios": 100,
+   "lines": 14,
+   "dimensions": "13×20.4سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12104",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "سعدیه شرح تصریف الزنجانی",
+    "language": "عربی",
+    "key": "fihrist:work_21131",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 221",
+   "folios": 105,
+   "lines": 13,
+   "dimensions": "16.8×23.3سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12105",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "سنگهاسن بتیسی",
+    "author_name": "Vikramāditya Shakāri, King of Ujjayn",
+    "language": "فارسی",
+    "key": "fihrist:work_1433",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 222",
+   "folios": 108,
+   "lines": 15,
+   "dimensions": "17.7×23.4سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "میر اسد علی",
+   "copy_date_raw": "1197ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12106",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "samar-ol-falasefa-v18-1071",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 223",
+   "folios": 59,
+   "lines": 17,
+   "dimensions": "14.3×24.9سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12107",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "seraj-ol-estexraj-v17-1656",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 224",
+   "folios": 120,
+   "lines": 7,
+   "dimensions": "12.4×21.8سم",
+   "script_names": "شکسته نستعلیق",
+   "copy_date_raw": "1138ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12108",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "سوندر سنگار",
+    "author_name": "سوندر مهاکوی",
+    "language": "هندی",
+    "key": "fihrist:work_11063",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 225",
+   "folios": 350,
+   "lines": 23,
+   "dimensions": "13.2×22.8سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح عیون الحکمة",
+    "language": "عربی",
+    "key": "fihrist:work_20177",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 226",
+   "folios": 300,
+   "lines": 21,
+   "dimensions": "22.5×30.8سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "عبد الله",
+   "copy_date_raw": "1144ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12110",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "wiqayat-ur-riwaya-fi-masail-il-hidaya-v34-1188",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 227",
+   "folios": 500,
+   "lines": 17,
+   "dimensions": "15.8×22.3سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12111",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-asbah-wa-n-nazair-il-fiqhiyya-ala-mahab-il-anafiyya-v3-1398",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 228",
+   "folios": 447,
+   "lines": 31,
+   "dimensions": "19.5×26.2سم",
+   "script_names": "نسخ",
+   "scribe_name": "علی نقی نعمت اللهی",
+   "copy_date_raw": "967ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12112",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "التحفة السعدیة",
+    "author_name": "قطب الدین الشیرازی، محمد بن مسعود",
+    "author_slug": "qotb-od-din-sirazi-mamud-ebn-e-masud-2419",
+    "language": "عربی",
+    "key": "fihrist:work_10545",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 229",
+   "folios": 100,
+   "lines": 19,
+   "dimensions": "14×24.2سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12113",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-isn-ul-asin-min-kalam-i-sayyid-il-mursalin-v13-95",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 230",
+   "folios": 200,
+   "lines": 17,
+   "dimensions": "14.4×24.8سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "محمد واصل بن قازیل الله بنده پنگوانی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12115",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "الفوائد-الوافیة-بحل-مشکلات-الکافیة-71936",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 231",
+   "folios": 350,
+   "lines": 21,
+   "dimensions": "11.5×22سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12116",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح اشارات",
+    "language": "فارسی",
+    "key": "fihrist:work_20358",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 232",
+   "folios": 189,
+   "lines": 15,
+   "dimensions": "14.5×25سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12117",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح ارجوزة فی الطب",
+    "language": "عربی",
+    "key": "fihrist:work_1412",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 233",
+   "folios": 350,
+   "lines": 21,
+   "dimensions": "16.5×27سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12118",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح زیج الغ بیگ",
+    "language": "فارسی",
+    "key": "fihrist:work_4369",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 234",
+   "folios": 375,
+   "lines": 19,
+   "dimensions": "15×25.7سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12119",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تجرید العقائد مع شرح",
+    "author_name": "نصیر الدین طوسی، محمد بن محمد،597-672 هـ",
+    "author_slug": "nasir-od-din-e-tusi-mohammad-ebn-e-mohammad-516",
+    "language": "عربی",
+    "key": "fihrist:work_481",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 235",
+   "folios": 518,
+   "lines": 21,
+   "dimensions": "13.5×24سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12120",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-mawaqif-v32-737",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 236",
+   "folios": 243,
+   "lines": 23,
+   "dimensions": "14×22سم",
+   "script_names": "نسخ",
+   "scribe_name": "محمد منیر البداونی",
+   "copy_date_raw": "1106ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12121",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح حکمة العین",
+    "language": "عربی",
+    "key": "fihrist:work_21157",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 237(1)",
+   "folios": 368,
+   "lines": 17,
+   "dimensions": "14×23سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "عبد الله",
+   "copy_date_raw": "1108ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12122",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mujaz-ul-qanun-v32-846",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 237(2)",
+   "folios": 352,
+   "lines": 19,
+   "dimensions": "15×24.7سم",
+   "script_names": "شکسته نستعلیق",
+   "scribe_name": "محمد خان",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12123",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mujaz-ul-qanun-v32-846",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 238",
+   "folios": 300,
+   "lines": 15,
+   "dimensions": "14.5×24.5سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12124",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شاهنامۀ شاه اسمعیل",
+    "author_name": "میر محمد قاسم قاسمی گنابادی",
+    "author_slug": "qasemi-gonabadi-mohammad-qasem-30975",
+    "language": "فارسی",
+    "key": "fihrist:work_4013",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 239",
+   "folios": 68,
+   "lines": 15,
+   "dimensions": "12.3×21.8سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12125",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح صد کلمۀ بطلیموس",
+    "author_name": "بطلیموس",
+    "language": "فارسی",
+    "key": "fihrist:work_20139",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 240",
+   "folios": 100,
+   "lines": 19,
+   "dimensions": "12.8×21.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1113ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12127",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح تصریف",
+    "language": "عربی",
+    "key": "fihrist:work_21131",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 241",
+   "folios": 246,
+   "lines": 21,
+   "dimensions": "17.3×29.5سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "محمد زمان ولد محمد کبیر بن شیخ حسام الدین قریشی",
+   "copy_date_raw": "1130ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12128",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(شرح مثنوی) مکاشفات رضوی",
+    "author_name": "جلال الدین رومی",
+    "language": "فارسی",
+    "key": "fihrist:work_11038",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 242",
+   "folios": 120,
+   "lines": 15,
+   "dimensions": "14.3×21.8سم",
+   "script_names": "نستعلیق هندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12129",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "al-mutawwal-fi-sarh-i-talxis-il-mifta-v30-58",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 243",
+   "folios": 120,
+   "lines": 23,
+   "dimensions": "14.5×23.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1044ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12130",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "مختصر فی النحو",
+    "author_name": "دولت آبادی، احمد بن عمر، ت. 849 ه",
+    "author_slug": "dowlat-abadi-ahmad-ebn-e-sams-od-din-5066",
+    "language": "عربی",
+    "key": "fihrist:work_11039",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 244",
+   "folios": 200,
+   "lines": 17,
+   "dimensions": "20×30سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "هدایت الله بن سید عطا الله",
+   "copy_date_raw": "1160ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12131",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "wiqayat-ur-riwaya-fi-masail-il-hidaya-v34-1188",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 245",
+   "folios": 239,
+   "lines": 19,
+   "dimensions": "17×25سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "سید محمد",
+   "copy_date_raw": "1087ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12132",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "(شرح فرسی) الهدایة",
+    "author_name": "المرغینانی، علی بن ابی بکر",
+    "author_slug": "marqinani-ali-ebn-e-abi-bakr-50079",
+    "language": "فارسی",
+    "key": "fihrist:work_20379",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 246",
+   "folios": 639,
+   "lines": 21,
+   "dimensions": "18.5×29.5سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "سید فرید ولد سید هپون",
+   "copy_date_raw": "1078ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12133",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "nahaj-ul-balaga-v33-2186",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 247",
+   "folios": 200,
+   "lines": 19,
+   "dimensions": "13.3×24سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12134",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "matali-ul-anwar-v29-1775",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 248(1)",
+   "folios": 418,
+   "lines": 20,
+   "dimensions": "17×28سم",
+   "range": "3پ تا 420ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "1005ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12135",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mujaz-ul-qanun-v32-846",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 248(2)",
+   "folios": 288,
+   "lines": 21,
+   "dimensions": "17.4×29سم",
+   "range": "9–296",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12136",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mujaz-ul-qanun-v32-846",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 248(3)",
+   "folios": 303,
+   "lines": 21,
+   "dimensions": "17×27.8سم",
+   "script_names": "نسخ",
+   "scribe_name": "جالینوس بن محمود مطبب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12137",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "mujaz-ul-qanun-v32-846",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 249/1",
+   "folios": 14,
+   "lines": 13,
+   "dimensions": "13.5×23.8سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "حافظ محمد سعادت الله خان جلسیری",
+   "copy_date_raw": "1200ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12138",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "sollam-ol-olum-fi-sanaat-el-mizan-v18-947",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 249/2",
+   "folios": 14,
+   "lines": 13,
+   "dimensions": "13.5×23.8سم",
+   "script_names": "نستعلیق هندی",
+   "scribe_name": "حافظ محمد سعادت الله خان جلسیری",
+   "copy_date_raw": "1200ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12138",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "رسالة من علاقة شرح سلم",
+    "author_name": "قوام الدین",
+    "language": "عربی",
+    "key": "fihrist:work_11091",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 250/1",
+   "folios": 200,
+   "lines": 15,
+   "dimensions": "20×25.5سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12140",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح اشکال التأسیس",
+    "language": "عربی",
+    "key": "fihrist:work_20184",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 250/2",
+   "folios": 200,
+   "lines": 15,
+   "dimensions": "20×25.5سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12140",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "s-ul-mulaxxas-fi-l-haya-v20-1495",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 250/3",
+   "folios": 200,
+   "lines": 15,
+   "dimensions": "20×25.5سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12140",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شرح تشریح الافلاک",
+    "language": "عربی",
+    "key": "fihrist:work_11078",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 251",
+   "folios": 120,
+   "lines": 21,
+   "dimensions": "10×17.7سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12141",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "تهذیب المنطق",
+    "author_name": "جمال الدین محمد بن محمود الحسینی الشهرستانی",
+    "language": "عربی",
+    "key": "fihrist:work_407",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Pote 252",
+   "folios": 745,
+   "lines": 19,
+   "dimensions": "17×27.5سم",
+   "script_names": "شکسته نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12142",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "amal-e-saleh-v22-2708",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 253",
+   "folios": 450,
+   "lines": 11,
+   "dimensions": "14×24سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12143",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شاه جهان نامه",
+    "author_name": "کلیم، ابو طالب",
+    "language": "فارسی",
+    "key": "fihrist:work_20828",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Pote 254",
+   "folios": 300,
+   "lines": 15,
+   "dimensions": "15.7×24.2سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "ممتاز علی",
+   "copy_date_raw": "1199ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12144",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "savahed-un-nubuwwa-li-taqwiyat-i-ahl-il-futuwwa-v21-515",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 255",
+   "folios": 124,
+   "lines": 15,
+   "dimensions": "12×20سم",
+   "script_names": "نسخ",
+   "scribe_name": "ابن محمد ابراهیم عزیز الله",
+   "copy_date_raw": "1119ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12145",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "as-savahed-ur-rububiya-fi-l-manahij-is-sulukiya-v21-489",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "Pote 256(1)",
+   "folios": 120,
+   "lines": 13,
+   "dimensions": "12×20.3سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "عنایت الله بن محمد ظفر",
+   "copy_date_raw": "1021ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12146",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شبستان خیال",
+    "author_name": "فتاحی، محمد یحیی ابن سیبک",
+    "language": "فارسی",
+    "key": "fihrist:work_20305",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 256(2)",
+   "folios": 80,
+   "lines": 12,
+   "dimensions": "12×17.9سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "غلام قدیری، غلامی، ولد محمد داود، رستم، ولد محمود، عیسی",
+   "copy_date_raw": "1165ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12147",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "title": "شبستان خیال",
+    "author_name": "فتاحی، محمد یحیی ابن سیبک",
+    "language": "فارسی",
+    "key": "fihrist:work_20305",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Pote 257",
+   "folios": 200,
+   "lines": 15,
+   "dimensions": "13.5×25.7سم",
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12260",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "work": {
+    "slug": "xamse-ye-nezami-ye-ganjavi-v14-116",
+    "method": "override"
+   }
+  }
+ ]
+}

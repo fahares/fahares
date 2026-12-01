@@ -15589,6 +15589,45 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۴۹۷: `Work::getWorkFormLabelAttribute`
 - `SearchFilters::WORK_FORMS[$work_form] ?? $work_form`، و `null` برای قالب تهی. جای `{{ $work->work_form }}` در `works/show` (تراشه و `x-ui.meta`)، `people/show` و `subjects/show` و جای `$validWorkForms[...]` در `search.blade.php` نشست. `$validWorkForms` از `SearchController` برداشته شد.
+- فیلد پیشنهاد `work_form` (`SuggestionRegistry`) همچنان `input: text` است و `current` و `prefill` آن کد خام است.
+- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`.
+
+### گام ۱۴.۴۹۸: Fihrist، کینگز کالج کمبریج (`fihrist-kings.json`) و `catalogs:import-copies` بی جلد
+- **منبع:** `git clone --depth 1 https://github.com/fihristorg/fihrist-mss`، commit `53baa404449f8308e437213b9f414b727a49501b` (۱ دسامبر ۲۰۲۶). مخزن ۲۰۱ MB مجموعه دارد (`collections/<مجموعه>/*.xml`، TEI P5) و پرونده‌های مرجع `authority/works_base.xml` (۱۲٬۴۰۰ اثر) و `persons_base.xml` (۹٬۸۸۷ شخص، بیشتر با VIAF). مخزن مجوز ندارد (`license: null`).
+- **آمار کل** (`ElementTree`، msItem برگ): ۳۸٬۰۸۳ اثر؛ `textLang/@mainLang` fa ۹٬۷۵۵، ar ۹٬۶۶۷، per ۱٬۶۷۰، ota ۸۴۲، syc ۲۴۶، gez ۲۲۵، ps ۱۹۹، swa ۱۷۵ و جز آن. ۲۶٬۹۵۲ عنوان به خط عربی دارند، ۲۲٬۲۸۷ کلید اثر (`title/@key`)، ۱۲٬۳۹۱ نام مؤلف به خط عربی، ۱۰٬۴۲۴ `origDate`، ۴٬۱۰۷ پیوند به نسخۀ دیجیتال، و ۳۹۴ نسخه نشان `change="#ai-…"` دارند. عنوان یکسان‌شده با `primary_title` و `alternative_titles` رونوشت تولید: ۶٬۰۱۵ برابر (۲٬۹۰۷ یکتا).
+- **پرونده‌ها:** `../fahares-sources/fihrist/` با `kings/` (۲۹۱ XML)، `parse_tei.py`، `match_works.py` (با `overrides.tsv`)، `build_import.py`، `build.sh`، `README.md` و `MD5SUMS`. `works.tsv` و `people.tsv` از `fahares_prod`:
+  - `select w.id,w.slug,w.primary_title,ifnull(w.clean_title,''),ifnull(w.alternative_titles,''),ifnull(w.author_name,''),ifnull(p.name,''),ifnull(p.death_year_hijri,''),w.manuscripts_count,ifnull(w.subject_summary,''),ifnull(p.slug,''),ifnull(p.aliases,'') from works w left join people p on p.id=w.author_id`
+  - `select id,slug,name,ifnull(aliases,''),ifnull(death_year_hijri,''),works_count from people`
+- **خواندن (`parse_tei.py`):** هر msItem برگ یک نسخه است. نسخۀ چندقلمی «مجموعه» است و قلم‌هایش «/n» می‌گیرند. شمارۀ نسخه `idno` بی «King's » است: «Pote 131»، «Pote 100(1)» و «Pote 14/4». `Manuscript::collectionKeyOf` کلید «Pote 14» و «Pote 31(3)» را می‌دهد.
+  - عنوان و نام: نخستین `title` یا `persName` به خط عربی که `xml:lang` آن «-Latn» ندارد. آوانویسی هم نگه داشته می‌شود.
+  - تاریخ: تاریخ قلم (یادداشت انجامه) و اگر نبود `origin/origDate` با تقویم `#Hijri-qamari`، به شکل «1081ق». اگر تاریخ هجری نبود، تاریخ میلادی با «م».
+  - کاتب: `persName[@role~="scr"]`. «Anonymous» نوشته نمی‌شود.
+  - شمار برگ از `extent` («c. 300 folios»، «Ff. 78»). سطر از `layout/@ruledLines` یا «N lines». اندازه از `dimensions[@type="leaf"]`، به شکل «پهنا×بلندیسم».
+  - خط از `handNote/@script`، با جدول `SCRIPTS`: «Indian nastaʿlīq» ← «نستعلیق هندی» (`ScriptNameCleaner` آن را «نستعلیق» می‌شمارد)، و «shikasta» ← «شکسته نستعلیق».
+  - جای رساله از `locus` («ff.1v-79r» ← «1پ تا 79ر»).
+  - در `build_import.py`، «ي/ك/ى» به «ی/ک»، «هء» پایانی به «ۀ»، و نشانه‌های جهت (U+200E، U+200F، U+202A تا U+202E، U+2066 تا U+2069) حذف می‌شوند. عنوان «(ترجمۀ فارسی) وفیات الاعیان» این نشانه‌ها را داشت.
+- **تطبیق (`match_works.py`):** همان یکسان‌سازی و فهرست‌های `../eshkevari/match_works.py`، که با `importlib` از پوشۀ خودش بار می‌شود. سال وفات Fihrist میلادی است («1644 or 5-1720 or 21»، «d. 1492») و به هجری برگردانده می‌شود: `(g − 622) × 365.2425 / 354.367 + 1`. نام‌ها پیش از سنجش «X الدين» و «X الله» را یک واژه می‌کنند. «داراشکوه» و «دارا شکوه» با سنجش نام بی فاصله برابرند.
+  - **هم‌خوانی مؤلف:** سال‌ها تا ۱۰ سال فاصله، با دست‌کم یک واژۀ مشترک نام؛ یا دو واژۀ مشترک. برای عنوان برابر این‌ها هم بس است: سال‌ها تا ۳ سال فاصله (چون «بهاء الدین عاملی» در سایت «شیخ بهائی» است)، یا یک واژۀ مشترک وقتی سایت تنها یک اثر با آن عنوان دارد.
+  - **تطبیق واژه‌ای:** همۀ واژه‌های عنوان در عنوان سایت باشند؛ یا عنوان سایت (دو واژه و بیشتر) آغاز عنوان Fihrist باشد، نه هر جای آن. عنوانی که «شرح»، «حاشیه»، «موجز»، «مختصر»، «تلخیص»، «منتخب» یا «ترجمه» دارد با اثری که این واژه را ندارد جور نمی‌شود.
+  - **نتیجۀ پیش از دستی:** ۶۶ عنوان و مؤلف، ۳۳ واژه و مؤلف، ۸ تنها عنوان، ۴ چندنامزدی، و ۱ اثر سایت بی مؤلف.
+  - **۸۶ تصمیم دستی** در `overrides.tsv`: ۶۷ به اثر موجود، ۹ `new!`، ۶ `skip`، ۳ `new:<عنوان>` و ۱ `new`. `new!` اثر تازه بی مؤلف است، برای شرحی که Fihrist به نام صاحب متن آورده است.
+  - **نتیجه:** ۱۷۹ نسخه زیر اثر موجود، ۱۴۳ زیر اثر تازه، و ۶ کنار گذاشته.
+- **مؤلف اثر تازه:** قاعدۀ اشکوری (یک شخص با سال وفات ±۳ و نسبت) روی سال هجری‌شده، که برای ۲۶ نسخه شخصی از سایت داد.
+- **فرمان `catalogs:import-copies`:**
+  - **دادۀ بی `volume`:** جلد، صفحه و `source_entries` ساخته نمی‌شود. پیام دیگر `source_kind` (این‌جا `online`)، `source_url` و `source_text` را به `ManuscriptCreator` می‌دهد. `Manuscript::provenance()` نشانی را پیوند «دیدن در فهرست برخط کتابخانه ↗» می‌کند (گام ۱۴.۴۴۵).
+  - **`work.key`:** نسخه‌های هم‌کلید زیر اثری می‌روند که نخستین آن‌ها ساخت (`$made`). خروجی شمار اثر را جدا می‌گوید: «322 copies made (143 under new works, 127 works)».
+  - **`--undo` از تازه‌ترین:** `ManuscriptCreator::undo` اثر ساخته‌شده را تنها وقتی پاک می‌کند که نسخه‌ای نداشته باشد. پس لاگ‌ها به ترتیب `id` نزولی برگردانده می‌شوند. در تمرین نخست به ترتیب صعودی، ۱۳ اثرِ گروه‌های هم‌کلید ماند و روی `fahares_prod` با `RecordRemover` پاک شد.
+  - کتابخانه: slug `uk-cambridge-kings-college`، نام «کینگز کالج»، شهر «کمبریج»، کشور «بریتانیا»، `full_name` «کتابخانۀ کینگز کالج دانشگاه کمبریج». منبع اطلاع: «Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا».
+- **تمرین (`fahares_prod`، رونوشت ۱ آذر):**
+  - خشک: «create: 322 copies (179 under existing works, 143 under new works, 127 works)».
+  - اجرا: «322 copies made (143 under new works, 127 works)». اثرها از ۷۱٬۸۸۵ به ۷۲٬۰۱۲ و نسخه‌ها از ۳۲۳٬۶۲۳ به ۳۲۳٬۹۴۵ رسید. شمار اشخاص تغییری نکرد.
+  - اجرای دوم: «322 unchanged».
+  - صفحه‌ها: ۵۴ صفحه ۲۰۰ دادند (کتابخانه، ۴۰ نسخۀ تصادفی، سه قلم مجموعه و ۱۰ اثر). سه مجموعه ساخته شد.
+  - `--undo`: شمارها به ۷۱٬۸۸۵ و ۳۲۳٬۶۲۳ برگشت. `collections`، `manuscript_script` و `language_work` یتیم ندارند.
+- **نشانی رکورد:** `https://www.fihrist.org.uk/catalog/manuscript_N` (شناسۀ `TEI/@xml:id`). سایت پشت بررسی ضدربات Anubis است و از این‌جا باز نشد. کاربر `manuscript_11952` (Pote 1) را در مرورگر خودش سنجید و درست بود (۱۰ آذر ۱۴۰۵).
+- **مؤلف «Anonymous»:** نامی که با «Anonymous»، «Unknown» یا «Not named» آغاز می‌شود (مانند «Anonymous (fl. 1026)») مؤلف اثر تازه نمی‌شود.
+- **آزمون:** `ImportCatalogueCopiesTest::test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key`.
+- **اجرا در تولید، پس از انتشار:** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-kings.json --dry-run` و بعد بی آن.
 - فیلد پیشنهاد `work_form` (`SuggestionRegistry`): `input: choice`، `options` = برچسب‌های `WORK_FORMS` و `codes` = خود `WORK_FORMS`.
   - `currentValue` با `codes` برچسب را می‌دهد، پس `current` و `prefill` کادر «رساله» است.
   - `submittedValue` مقدار تهی را برای choice پاک‌شدنی (`clearable`) می‌پذیرد، چون درخواست «خالی شود» مقداری نمی‌فرستد.
