@@ -1,0 +1,67 @@
+@extends('layouts.app')
+
+@section('title', $page->title . ' | فهارس')
+@section('meta_description', $page->excerpt)
+
+@section('content')
+<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
+        <a href="{{ route('home') }}" class="hover:text-cinnabar">فهارس</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold truncate">{{ $page->title }}</span>
+    </nav>
+
+    <header class="text-center pb-2">
+        <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance">{{ $page->title }}</h1>
+        <x-edit.panel-link :href="route('admin.acknowledgments.index')" can="pages.manage" class="mt-2" />
+    </header>
+
+    <div class="jadval" aria-hidden="true"></div>
+
+    @if(trim((string) $page->body) !== '')
+        <div class="post-body">{!! $page->body_html !!}</div>
+    @endif
+
+    {{-- the acknowledgments, by category (step 14.499) --}}
+    @foreach($groups as $key => $group)
+        <section id="{{ $key }}" class="space-y-3 scroll-mt-24">
+            <h2 class="rubric text-lg">{{ $group['label'] }}</h2>
+            <ul class="divide-y divide-line border-y border-line">
+                @foreach($group['items'] as $item)
+                    <li class="py-3 space-y-1">
+                        <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                            @if($item->url)
+                                <a href="{{ $item->url }}" class="font-bold text-ink hover:text-cinnabar" @if(str_starts_with($item->url, 'http')) rel="noopener" target="_blank" @endif>{{ $item->name }}</a>
+                            @else
+                                <span class="font-bold text-ink">{{ $item->name }}</span>
+                            @endif
+                            @if($item->title)
+                                <span class="text-sm text-muted">{{ $item->title }}</span>
+                            @endif
+                            @if($item->helped_on)
+                                <span class="ms-auto text-xs text-muted whitespace-nowrap">@jdate($item->helped_on, 'MMMM y')</span>
+                            @endif
+                        </p>
+                        @if($item->description)
+                            <p class="text-sm leading-7 text-ink/90">{{ $item->description }}</p>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    @endforeach
+
+    <p class="pt-2 text-sm text-muted">
+        اصلاح‌ها و تعلیقه‌هایی که پژوهشگران بر داده‌های فهارس فرستاده‌اند و پذیرفته شده، در صفحۀ
+        <a href="{{ route('contributions.index') }}" class="text-cinnabar hover:underline">{{ config('contributions.title') }}</a>
+        آمده است.
+    </p>
+
+    @if(auth()->user()?->can('pages.manage'))
+        <p class="text-xs">
+            <a href="{{ route('admin.acknowledgments.index') }}" class="text-cinnabar hover:underline font-bold">ویرایش این صفحه در پنل</a>
+        </p>
+    @endif
+</article>
+@endsection

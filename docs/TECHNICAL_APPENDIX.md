@@ -15587,3 +15587,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `SearchFilters::WORK_FORMS[$work_form] ?? $work_form`، و `null` برای قالب تهی. جای `{{ $work->work_form }}` در `works/show` (تراشه و `x-ui.meta`)، `people/show` و `subjects/show` و جای `$validWorkForms[...]` در `search.blade.php` نشست. `$validWorkForms` از `SearchController` برداشته شد.
 - فیلد پیشنهاد `work_form` (`SuggestionRegistry`) همچنان `input: text` است و `current` و `prefill` آن کد خام است.
 - **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`.
+
+### گام ۱۴.۴۹۹: صفحۀ «سپاس‌گزاری»
+- **داده:** migration `2026_12_01_100001_create_acknowledgments_table` جدول `acknowledgments` (`category`، `name`، `title`، `description`، `helped_on`، `url`، `note`، `is_visible`، `position`) را می‌سازد و صفحۀ ثابت `thanks` را از `database/content/thanks.md` در `pages` می‌گذارد. migration سبک است و داده‌ای را جابه‌جا نمی‌کند.
+- **مدل:** `Acknowledgment::CATEGORIES` هفت دسته دارد. `ordered()` بر پایۀ `position` و سپس `id` نزولی مرتب می‌کند. نام تازه `position = min - 1` می‌گیرد و بالای دسته‌اش می‌نشیند.
+- **عمومی:** `PageController::thanks` (`/thanks`، نام مسیر `thanks`) نام‌های دارای `is_visible` را به ترتیب `CATEGORIES` گروه‌بندی می‌کند. تاریخ با `@jdate(…, 'MMMM y')` نمایش داده می‌شود و `note` هرگز. `Page::ROUTES` کلید `thanks` گرفت تا ویرایشگر صفحه‌ها پیوند «دیدن در سایت» را بسازد.
+- **پنل:** `Admin\AcknowledgmentController` (index، store، update، destroy، move) زیر `can:pages.manage`. هر کار در `audit_logs` ثبت می‌شود. در update فقط فیلدهای عوض‌شده، به شکل خام ذخیره‌شده، ثبت می‌شوند تا `rollbackUpdate` بتواند برشان گرداند. پیوند باید با `http`، `https` یا `/` آغاز شود.
+- **تاریخ:** `Jalali::parseDate` تاریخ شمسی تایپ‌شده («۱۴۰۵/۹/۱۰»، «1405-09-10») را با `IntlDateFormatter` غیرمنعطف به `Y-m-d` میلادی در وقت تهران برمی‌گرداند. برای تاریخ نادرست `null` می‌دهد.
+- **آزمون:** `ThanksPageTest` (شش آزمون) و دو مسیر تازه در `AccessMatrixTest`.
