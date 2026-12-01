@@ -15624,7 +15624,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - اجرای دوم: «322 unchanged».
   - صفحه‌ها: ۵۴ صفحه ۲۰۰ دادند (کتابخانه، ۴۰ نسخۀ تصادفی، سه قلم مجموعه و ۱۰ اثر). سه مجموعه ساخته شد.
   - `--undo`: شمارها به ۷۱٬۸۸۵ و ۳۲۳٬۶۲۳ برگشت. `collections`، `manuscript_script` و `language_work` یتیم ندارند.
-- **تأییدنشده:** نشانی رکورد `https://www.fihrist.org.uk/catalog/manuscript_N` (شناسۀ `TEI/@xml:id`) از الگوی سایت Fihrist گرفته شده است. صفحۀ سایت پشت بررسی ضدربات Anubis است و باز نشد.
+- **نشانی رکورد:** `https://www.fihrist.org.uk/catalog/manuscript_N` (شناسۀ `TEI/@xml:id`). سایت پشت بررسی ضدربات Anubis است و از این‌جا باز نشد. کاربر `manuscript_11952` (Pote 1) را در مرورگر خودش سنجید و درست بود (۱۰ آذر ۱۴۰۵).
+- **مؤلف «Anonymous»:** نامی که با «Anonymous»، «Unknown» یا «Not named» آغاز می‌شود (مانند «Anonymous (fl. 1026)») مؤلف اثر تازه نمی‌شود.
 - **آزمون:** `ImportCatalogueCopiesTest::test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key`.
 - **اجرا در تولید، پس از انتشار:** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-kings.json --dry-run` و بعد بی آن.
 - فیلد پیشنهاد `work_form` (`SuggestionRegistry`): `input: choice`، `options` = برچسب‌های `WORK_FORMS` و `codes` = خود `WORK_FORMS`.
