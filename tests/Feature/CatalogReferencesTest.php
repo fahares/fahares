@@ -95,7 +95,8 @@ class CatalogReferencesTest extends TestCase
         $this->assertTrue($ms->sources()->cards()->first()->is($ref));
         $this->assertTrue($ref->isAwaitingReview());
         $this->assertSame(1, SourceEntry::awaitingReview()->where('citable_id', $ms->id)->count());
-        $this->assertSame(['catalog' => 'masjid-azam-ostadi', 'catalogName' => 'فهرست نسخه‌های خطی کتابخانه مسجد اعظم قم', 'volume' => 2, 'page' => 414], $ref->viewer());
+        // the address is the entry's page; the viewer opens the page the copy's number stands on (backlog item 140)
+        $this->assertSame(['catalog' => 'masjid-azam-ostadi', 'catalogName' => 'فهرست نسخه‌های خطی کتابخانه مسجد اعظم قم', 'volume' => 2, 'page' => 415], $ref->viewer());
 
         $ref->update(['source_volume_id' => $this->fankhaVolume->id]);
         $this->assertNull($ref->fresh()->viewer(), 'a volume without page images has no viewer');
@@ -513,7 +514,7 @@ class CatalogReferencesTest extends TestCase
             ->assertSee('نشانی در فنخا', false)
             // no citation window of its own: citing is on the source's text and image pages (step 14.390, backlog item 133)
             ->assertDontSee('citationModalOpen', false)->assertDontSee('ارجاع به فهرست چاپی')->assertDontSee('درایتی، مصطفی')
-            ->assertSee('فهرست نسخه‌های خطی کتابخانه مسجد اعظم قم، چاپ ۱۳۶۵، رضا استادی، ج ۲، ص ۴۱۴')->assertSee('catalogs/masjid-azam-ostadi/v02/p0414.webp', false)
+            ->assertSee('فهرست نسخه‌های خطی کتابخانه مسجد اعظم قم، چاپ ۱۳۶۵، رضا استادی، ج ۲، ص ۴۱۴')->assertSee('catalogs/masjid-azam-ostadi/v02/p0415.webp', false)
             ->assertSee('masjid-azam-ostadi')
             ->assertSee($note)
             ->assertSee('گزارش نشانی نادرست');
