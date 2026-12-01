@@ -15270,3 +15270,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
+### گام ۱۴.۴۹۰: `SuggestionRegistry::unseenSourceFields`
+- `SuggestionRegistry::unseenSourceFields($record)`: برای رکوردی با `HasSourceEntries`، نام فیلدهای `fankha_page` (مدخل `is_primary`) و `source_entry_{id}` (کارت‌ها) که `SourceVisibility::forViewer()->shows($source, $seesFirstHand)` برایشان نادرست است. `components/suggest/desk.blade.php` آن‌ها را از `recordFields` کم می‌کند. `recordFields` و سنجش پیشنهاد فرستاده‌شده دست نخوردند.
+- `components/source/page-card.blade.php`: متن و `title` دکمۀ برگه «دیدن برگه»؛ متغیر `$name` برداشته شد. آزمون: `CatalogReferencesTest` (مهمان هیچ «فنخا» نمی‌بیند؛ ویراستار «نشانی در فنخا» را دارد).

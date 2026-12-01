@@ -17,7 +17,9 @@
 
     $fields = [];
     // With one address field per catalogue reference of the copy (backlog item 51)
-    foreach (SuggestionRegistry::recordFields($record) as $name => $def) {
+    // ...but for the places in a source the reader does not see on the page, Fankha's (backlog item 147)
+    $unseen = array_flip(SuggestionRegistry::unseenSourceFields($record));
+    foreach (array_diff_key(SuggestionRegistry::recordFields($record), $unseen) as $name => $def) {
         $field = ['name' => $name] + $def;
         $current = SuggestionRegistry::currentValue($record, $field);
         $fields[$name] = [
