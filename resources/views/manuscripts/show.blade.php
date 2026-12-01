@@ -273,7 +273,8 @@
                     @endif
                 @endforeach
                 @if($secondHandGroups->isNotEmpty())
-                    <x-source.secondary>
+                    {{-- open when a catalogue on the web is all the copy has: the record there is its one description (step 14.498) --}}
+                    <x-source.secondary :open="$firstHandGroups->isEmpty() && $secondHandGroups->contains(fn ($g) => $g['entries']->contains(fn ($e) => $e->recordUrl()))">
                         @foreach($secondHandGroups as $group)
                             @foreach($group['entries'] as $entry)
                                 <x-source.page-card :entry="$entry" :record="$manuscript" />
@@ -286,7 +287,15 @@
                     <div class="space-y-1 pb-4 border-b border-line last:border-b-0 last:pb-0" data-provenance="{{ $provenance['kind'] }}">
                         <div class="text-xs text-muted">منبع اطلاع</div>
                         <p class="text-sm font-bold text-ink leading-6">{{ Fa::digits($provenance['label']) }}</p>
-                        @if($provenance['url'])
+                        {{-- the online catalogue's own romanization of the title and author (Fihrist, step 14.498) --}}
+                        @if($romanized = array_filter([$manuscript->metadata['fihrist']['title'] ?? null, $manuscript->metadata['fihrist']['author'] ?? null]))
+                            <div class="text-xs text-muted leading-6" data-provenance-romanized>
+                                <div>آوانویسی در Fihrist:</div>
+                                <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $romanized) }}</div>
+                            </div>
+                        @endif
+                        {{-- the link once: not again when a card above already opens that record (step 14.498) --}}
+                        @if($provenance['url'] && ! $sources->entries->contains(fn ($e) => $e->recordUrl() === $provenance['url']))
                             <a href="{{ $provenance['url'] }}" target="_blank" rel="nofollow noopener" class="inline-block text-xs font-bold text-cinnabar hover:underline" data-provenance-link>دیدن در فهرست برخط کتابخانه ↗</a>
                         @endif
                         @if($provenance['suggestion_id'])
