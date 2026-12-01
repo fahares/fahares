@@ -350,8 +350,10 @@ class BibliographyLinks
                     $volume = $key && self::pairsAfterName($key) ? self::volume($key, self::int($m['da'][0])) : null;
                     $link = $volume ? self::pageLink($key, $volume, self::int($m['db'][0])) : null;
                 }
-                // «مشار عربی 624-625», «معجم المطبوعات 1536-1537»: a range of columns, which tell their volume
-                if (! $link && $named && self::int($m['da'][0]) < self::int($m['db'][0])
+                // «مشار عربی 624-625», «معجم المطبوعات 1536-1537»: a range of columns, which tell their volume; in a page
+                // text also a range written short or backwards, «ملاصدرا 871-96», «کشف الحجب 592-591», whose first
+                // number was linked before readProse() took the dash (step 14.502)
+                if (! $link && $named && (self::int($m['da'][0]) < self::int($m['db'][0]) || self::$citing[1] === 'page_text')
                     && ($volume = self::volumeOfColumn($named, self::int($m['da'][0])))) {
                     $key = $named;
                     $link = self::pageLink($key, $volume, self::int($m['da'][0]));

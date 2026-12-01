@@ -377,6 +377,8 @@ class BibliographyLinksTest extends TestCase
             $this->assertSame([['240/6', 'dharia', 6, 240]], $cites('ذریعه 240/6-241'));
             // a range of columns: the first one's
             $this->assertSame([['624-625', 'mushar-ar', 1, 624]], $cites('مشار عربی 624-625'));
+            $this->assertSame([['871-96', 'mushar-ar', 1, 871]], $cites('مشار عربی 871-96'), 'a range written short');
+            $this->assertSame([], BibliographyLinks::citations('مشار عربی 871-96'), 'as before in a bibliography line');
         } finally {
             config(['bibliography.sources.dharia.pairs_by_fit' => null]);
             \App\Sources\CitationForms::forget();
