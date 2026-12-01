@@ -15285,6 +15285,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - صفحه‌ها: کامپوننت `x-external-links` (`data-external-links`، هر پیوند `data-external-link="{kind}"`، `rel="noopener noreferrer external"`) با مداد حالت ویرایش. در `libraries/show` و `catalogers/show` در سرصفحه می‌آید. اگر پیوندی نباشد، فقط در حالت ویرایش با «پیوندی ثبت نشده» دیده می‌شود. `manuscripts/show`: پیوندهای `portal` کتابخانه زیر «محل نگهداری» (`data-library-portal`).
 - `catalogers:move-external-links {--apply}` (`MoveCatalogerExternalLinksCommand`): `metadata.external_links` (`{wikinoor|wikishia|wikipedia: url}`، یا `[]`) را به `links` می‌برد، با `kind = other` و برچسب ویکی‌نور، ویکی‌شیعه یا ویکی‌پدیا، پس از پیوندهای موجود و با `normalize()`. کلید از `metadata` برداشته می‌شود و فرادادۀ تهی `null` می‌شود. مقدار غیر http(s) با هشدار کنار می‌رود. همه در یک تراکنش. برای هر فهرست‌نگار لاگ `update` با `old_values = {metadata, links}` ثبت می‌شود، پس `rollbackUpdate` آن را برمی‌گرداند. dry run روی `fahares_prod` (۱۰ آذر): ۲۳ فهرست‌نگار با ۲۶ نشانی، و ۳۷ با فهرست خالی.
 - آزمون: `ExternalLinksTest` (۵ آزمون؛ پنجمی دستور انتقال، اجرای دوباره و بازگردانی از لاگ): ویرایش درجا، پاک‌سازی ردیف‌ها، رد `javascript:` و نوع ناشناخته، رسیدن پرتال به صفحۀ نسخه، دو بازگردانی، کاربر بی‌مجوز، نوع کتابخانه برای فهرست‌نگار، فرم پنل هر دو و فرمی که این فیلد را ندارد، و بازگردانی از لاگ ممیزی.
+- داده‌ای منتقل نشد. ۶۰ فهرست‌نگار در `metadata.external_links` (روی `fahares_prod`) پیوند ویکی‌نور، ویکی‌شیعه یا ویکی‌پدیا دارند که در صفحه نمایش داده نمی‌شوند. انتقال آن‌ها به `links` به تصمیم کاربر ماند.
+- آزمون: `ExternalLinksTest` (۴ آزمون): ویرایش درجا، پاک‌سازی ردیف‌ها، رد `javascript:` و نوع ناشناخته، رسیدن پرتال به صفحۀ نسخه، دو بازگردانی، کاربر بی‌مجوز، نوع کتابخانه برای فهرست‌نگار، فرم پنل هر دو و فرمی که این فیلد را ندارد، و بازگردانی از لاگ ممیزی.
+
 ### گام ۱۴.۴۸۳: صورت‌های دیگر «نسخه اصل» و `fahares:link-named-mothers`
 - **`Manuscript::getOriginalNoteAttribute()`:** الگو `(?<!\p{L})(?:ن?سخ[هۀ]?(?:\x{200C}?(?:ی|های))?[\s\x{200C}]*اصلی?|اصل\s+نسخه|(?<=^|؛)\s*اصل)\s*:` (پرچم `m`). «اصل:» تنها در آغاز سطر یا پس از «؛» خوانده می‌شود، تا «حاصل:» یا «اصل» درون جمله گرفته نشود. «همان نسخه بالا» مانند پیش `null` است.
 - **سنجش روی fahares_prod (رونوشت پشتیبان ۹ آذر):** از عکسی‌هایی که «اصل» در متن فنخایشان هست، الگوی پیشین ۱۷٬۵۰۰ و الگوی تازه ۱۷٬۷۶۱ را می‌خواند؛ ۲۶۲ خوانش تازه است و هیچ خوانش پیشینی عوض نشد. ۲۵۲ تا «نسخه اصلی:» دارند.
@@ -15294,9 +15297,84 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین روی fahares_prod:** «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Linked 0». `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را نشان داد، `/m/235969` پیوند به نمازی ۶۰۹ را، و `/m/237643` بخش «عکسی و میکروفیلم‌های این نسخه» را.
 - **اجرا در تولید پس از استقرار:** پس از پشتیبان (دو نسخه و رابطه‌هایشان)، `php artisan fahares:link-named-mothers --file=database/data/named_mothers_step14_483.json --apply`. انتظار: «Linked 1».
 
+### گام ۱۴.۴۸۴: `SourceEntry::viewerPage()`، جای تازه در `sources:take-texts`، و «منزوی» تنها
+- **برگۀ نسخه (مورد ۱۴۰):** [`SourceEntry::viewerPage()`](../app/Models/SourceEntry.php) برابر `shelfmark_page` است اگر از `page_start` بزرگ‌تر و حداکثر ۴۰ صفحه پس از آن باشد (همان مرز `PrintedPage::marks`)، و وگرنه `page_start`. `viewer()` و `thumbUrl()` آن را باز می‌کنند. مرز جلد برای `page_start` و برای همین صفحه سنجیده می‌شود.
+  - دو جای پنل خود نشانی را می‌خواهند و `['page' => page_start] + viewer` می‌دهند: دکمۀ «ص …» در `admin/catalog_references/index` (کنار «شماره در ص …»)، و «برگۀ فعلی» در `admin/suggestions/partials/field-approve`.
+  - **سنجش (`fahares_prod`، پشتیبان `fahares-db-20261130-034702`):** `shelfmark_page > page_start` در گلپایگانی ۷٬۴۹۹ (بیش از ۵ صفحه: ۶۲۷)، مجلس ۳٬۱۷۲ (۷۲۹)، مسجد اعظم ۱٬۸۷۹ (۰)، ملک ۱٬۴۱۱ (۹)، شهید مطهری ۱٬۳۴۹، الخطیب ۵۶۱ (۲۰) و مروی ۴۴۳. در مجلس `shelfmark_page` صفحۀ رسالۀ همان مأخذ در مجموعه است (مانند #۵۲۳۴۱۹: سرعنوان مجموعه ص ۱۳۱، رساله ص ۱۳۷).
+- **[`TakeSourceTextsCommand::relocate()`](../app/Console/Commands/TakeSourceTextsCommand.php):** برای مأخذی که `find()` نیافت و صفحه‌اش بیرون از `page_first..page_last` جلد خودش است، یا صفحه ندارد:
+  1. جلد دیگرِ همان منبع که تنها جلدِ دارای آن صفحه است، با `TextRefresh::find`.
+  2. صفحه‌های جلد خود که از صفحۀ ثبت‌شده بزرگ‌ترند و با رقم‌های آن آغاز می‌شوند، با `Extractors::extract(…, strict: true)`.
+  3. بی صفحه: همۀ صفحه‌های جلد خود.
+  - در هر سه، تنها یافته‌هایی شمرده می‌شوند که عددهای سطر نسخه (`Copies::numbers`) با شمارۀ نسخه برابرند (برای `numbered_copies`). جای تازه تنها اگر یکی باشد (کلید `shelfmark_page|entry_number`) پذیرفته می‌شود.
+  - `source_volume_id` و `volume_number` پیش از `TextRefresh::apply` عوض می‌شوند. `old_values` ممیزی آن دو و `page_start` پیشین را هم دارد و `new_values` آن دو را. ردیف تازۀ جدول خروجی: `volume or page moved`. هر جابه‌جایی یک سطر `moved: #id vV pP → vV' pP'` می‌نویسد.
+  - **تمرین روی `fahares_prod`:** `sources:take-texts 100020`: ۸۰ بی‌متن، ۱۴ برداشته، ۱۳ جابه‌جا، ۱ با غلط چاپی، ۶۶ یافت‌نشده. جابه‌جاها: جلد از صفحه ۶ (#۶۶۶۵۹۷ ج ۱ ص ۴۳۰۱ ← ج ۸ ص ۴۲۹۷؛ #۳۹۵۴۷۷ و #۳۹۵۴۷۸ ج ۳ ص ۱ ← ج ۱ ص ۳؛ #۴۴۹۸۱۰، #۶۲۵۵۴۶، #۶۱۵۲۵۸)، رقم افتاده ۶ (#۵۲۸۱۲۶ ص ۱۸۸ ← ۱۸۸۴؛ #۶۲۵۱۰۱ ص ۳۲ ← ۳۲۰۷؛ #۶۵۹۴۳۹ و #۶۵۹۵۲۴ ص ۴۲۰ ← ۴۲۰۴ و ۴۲۰۵؛ #۷۰۲۳۱۳ ص ۴۷۷ ← ۴۷۷۰؛ #۷۱۱۸۷۶ ص ۴۹۰ ← ۴۹۰۰)، و بی‌صفحه ۱ (#۴۲۴۹۳۸ ← ج ۱ ص ۴۱۱). عنوان اثر سایت و سرعنوان مدخل در هر ۱۴ یکی بود. در ۶ مورد رقم افتاده، `citation_text` فنخا خود صفحۀ درست را دارد («[ف: 7-4207]»)، پس بُرش در درون‌ریزی رخ داده است.
+  - **مانده:** سه ارجاع بیرون از جلد بی جای یگانه: #۴۶۰۹۹۲ (ج ۲ ص ۹۲)، #۷۱۱۵۹۸ (ج ۳ ص ۴۹۰، دو جای ممکن در ج ۷ و ۸) و #۶۸۴۱۵۶ (ج ۸ ص ۲۵۱۴). فهرست ۶۶ ارجاع: `../fahares-sources/golpaygani/work/take_texts_not_found_step14_484.tsv`.
+  - **صفحۀ بریده در منبع‌های دیگر:** `citation_text` که صفحه‌ای با رقم بیشتر از `page_start` دارد («[ف: 15-2681]» با ص ۲۶۸) در ۳۰ ارجاع بی‌متن دیگر هست: مجلس ۸، ۱۰۰۰۳۵ ۶، ۱۰۰۰۰۷ ۶، ۱۰۰۰۹۸ ۴ و ۶ منبع با ۱. برای منبعی که استخراج‌گر دارد، `sources:take-texts` همین قاعده را دارد.
+- **«منزوی» تنها (مورد ۱۲۳):** الگوی `monzavi-nuskhe` در [config/bibliography.php](../config/bibliography.php) دو شاخۀ تازه دارد: `فهرست (?:فارسی )?منزوی`، و `منزوی` تنها با دو نگاه‌به‌پشت، `(?<![\p{L}\p{M}][\s،,])` و `(?<![\p{L}\p{M}][،,]\s)`. با این دو، در متن صفحه‌ها «منزوی» پس از یک واژه («علی نقی منزوی»، «گنج بخش، منزوی») خوانده نمی‌شود.
+  - در مآخذ اثر، نام از `sourceAfter` می‌آید. کلید تازۀ `bare_name` (`منزوی`) نام تنها را نمی‌پذیرد اگر واژه‌ای با «،» پیش از آن آمده باشد (`$before`). آنگاه نام دوبخشی خوانده می‌شود: «فهرستواره، منزوی» فهرستواره است و «گنج بخش، منزوی» هیچ.
+  - **سنجش نام کتاب:** متن صفحه‌های فهرستواره (۸٬۵۱۶ صفحه) دیده شد. آیا سه واژۀ نخست عنوان اثر در صفحۀ ارجاع یا صفحۀ پس از آن هست؟ نتیجه: فهرستواره ۸٬۷۰۴ از ۱۳٬۰۹۹ (۶۶٪)؛ «نسخه‌های منزوی» ۱۴ از ۳٬۰۳۸؛ «منزوی» تنها ۴ از ۱۱۹؛ «فهرست منزوی» ۰ از ۱۰؛ «گنج بخش منزوی» ۰ از ۳۶. آن ۴ تا: «فهرستوارن منزوی 148/7» و «فهرسنواره منزوی 1217/2» (غلط املایی؛ خوانده نمی‌شوند)، «منزوی 41/7» (جلد ۷؛ خوانده نمی‌شود) و «منزوی 1975/3» (آیینه حق‌نما؛ پیوند می‌گیرد، ولی ص ۱۹۷۵ نسخه‌ها «ترجمان اللغة» است).
+  - **تصویر برگه:** ص ۲۲۷۴ (دیوان جنونی اردبیلی)، ۹۶۸ (صدق کلام الهی)، ۱۴۵۲ (نزهة الارواح) و ۱۰۴۷ (الهامات، برای «الهامیه») درست بودند. ص ۲۲۹ (احکام موالید) و ۲۵۸۷ (دیوان نوربخش) همان بخش‌اند و مدخل در صفحۀ پیشین است. ص ۳۹۲ (رسالة الشبکة) آغاز بخش طبیعیات است و مدخل در آن نیست.
+  - **فرم در تولید:** الگو از `source_citation_forms` خوانده می‌شود (فرم #۴۲ روی رونوشت). [database/data/citation_form_monzavi_nuskhe_step14_484.php](../database/data/citation_form_monzavi_nuskhe_step14_484.php) همان کار پنل را می‌کند (`CitationFormController::run`): `CitationFormEditor::run` و `snapshot`، سپس `sync` آثار، و `AuditLog` `update` با snapshot، پس از تاریخچۀ فرم در پنل برمی‌گردد. با `PREVIEW=1` تنها گزارش می‌دهد، و اجرای دوم «already has the pattern» می‌گوید.
+  - **تمرین روی `fahares_prod`:** `read 2751, gained 120, lost 0, moved 1, unread 12, works 121`. `moved` «نسخه‌های منزوی 3053/4، منزوی 3736/5» است، که اکنون دو ارجاع جداست. `other: monzavi 2` در دو رشته‌ای است که ارجاع فهرستواره‌شان پیش و پس یکی است («فهرستواره منزوی 3390/5 و 3651/5. منزوی جامع التجارب…»). پس از اجرا ۲٬۷۴۵ مأخذ اثر به این منبع پیوند دارند.
+- **آزمون‌ها:** `NumberedCopyCatalogueTest::test_the_command_finds_a_copy_whose_page_is_outside_its_volume` و دو بند تازه در `test_the_command_takes_the_texts_a_source_has_none_of_and_the_page_marks_them` (`viewer()['page']`)؛ `BibliographyLinksTest` (Unit): بندهای تازه در `test_monzavi_nuskhe_opens_the_page_viewer_by_the_page_whatever_volume_fankha_names` و `test_monzavi_nuskhe_in_fankhas_page_text`.
+- **اجرا در تولید، پس از انتشار (هر کدام با `prod-run` و تأیید کاربر):**
+  1. پشتیبان ستون‌های `TextRefresh::COLUMNS` با `source_volume_id` و `volume_number` برای ۸۰ مأخذ بی‌متن منبع ۱۰۰۰۲۰. سپس `php artisan sources:take-texts 100020`. اجرای دوم باید «taken 0» بدهد.
+  2. `php artisan tinker database/data/citation_form_monzavi_nuskhe_step14_484.php < /dev/null`، نخست با `PREVIEW=1`. پشتیبانش snapshot همان ممیزی است.
+
 ### گام ۱۴.۴۸۵: access log ‏Traefik
 - **سنجش ساعت ۱۳:۱۵ تهران (۰۹:۴۵ UTC):** `sar` میزبان در ۱۳:۰۰ تا ۱۳:۴۰ حدود ۵۰٪ CPU آزاد، load ۲ تا ۳ و ۵ گیگابایت حافظۀ در دسترس نشان داد. MariaDB، Meilisearch و `coolify-proxy` هفت روز بی restart بالا بودند. لاگ Meilisearch در ۰۹:۲۰ تا ۱۰:۱۵ UTC هر دقیقه ۱۱ تا ۴۶ جستجوی موفق از اپ داشت (۰۹:۴۵: ‏۲۶). `application_deployment_queues` در Coolify استقرارها را در ۰۹:۲۹، ۰۹:۵۹، ۱۰:۱۰ و ۱۴:۵۸ UTC نشان داد.
 - **پیکربندی:** Coolify پیکربندی proxy را در `servers.proxy.last_saved_proxy_configuration` نگه می‌دارد و `StartProxy` آن را روی دیسک می‌نویسد. پس تغییر از راه `SaveProxyConfiguration::run()` ثبت شد و سپس فرمان‌های `StartProxy::startCommands()` با `instant_remote_process` اجرا شدند. `StartProxy::handle()` به کار نرفت، چون `proxy.type` این سرور خالی است. Coolify پیش از این ذخیره `last_saved_settings` نداشت و برای همین از پیکربندی پیشین پشتیبان نگرفت. آن پیکربندی در `fahares-sources/backups/step13/step14_485_coolify_proxy_compose_before_20261130.yml` نگه داشته شد.
 - **افزوده‌ها:** در `command` دو مقدار `--accesslog=true` و `--accesslog.format=common` آمد. سرویس `traefik` هم `logging: {driver: json-file, options: {max-size: 50m, max-file: '5'}}` گرفت.
 - **Traffic Analytics (`ConfigureTrafficAnalytics`) کنار رفت:** `trafficAnalyticsUnsupportedReason()` به سبب `proxy.type` خالی آن را رد کرد، و ثبت `type` روی ساختن label برنامه‌ها اثر می‌گذاشت.
 - **وارسی:** کاوشگر `/up` هر ۰٫۵ ثانیه از بیرون نشان داد که قطعی از ۱۸:۴۸:۲۴٫۸ تا ۱۸:۴۸:۲۸٫۳ بود. یک خطای تکی ۱۸:۵۰:۰۲ هم پس از بالا آمدن کانتینر دیده شد. کانتینر تازه `healthy` است و `443/udp` هم دارد. در دو دقیقۀ اول ۱٬۲۶۲ سطر ثبت شد که نام router در آن‌ها برای fahares ‏`https-{0,1}-9qjcshcsq1hcstpoorqvkew6@docker` و برای dawawin ‏`dawawin-new@docker` است. خواندن: `ssh fahares-server 'docker logs --since 1h coolify-proxy'`.
+
+### گام ۱۴.۴۸۶: مجلس ج ۲۵ و ۲۶ (`majlis` v25، v26) و وضع مانده‌های موردهای ۱۲۲، ۱۲۴، ۱۲۷ و ۱۴۱
+- **پرونده‌ها:** docibox 1297133 (۷۰۰۱–۷۵۰۰، ۵۵۵ برگ) و 1297134 (۷۵۰۱–۸۰۰۰، ۵۳۹ برگ)، JBIG2 ۳۰۰ dpi، همان خانوادۀ ج ۳۵ (1297135). پیوند نمادین `../fahares-sources/majlis/v25.pdf` و `v26.pdf`.
+- **ابزار:** `../fahares-sources/majlis/work/qom2526/`، رونوشت `f58-work` گام ۱۴.۲۰۸ (`make_strips.py`، `build_map.py`، `make_check.py`، `coverage.py`؛ `S` ثابت شد). `volumes.tsv`، `fixes.json`، `refs.tsv` (ارجاع‌های #۴۲۹–#۴۳۱ از `fahares_prod`). نوار سرصفحه را دو زیرعامل Sonnet برگ‌به‌برگ خواندند (`strips/429/pages.tsv` و `strips/430/pages.tsv`). سه برگ از هر جلد هم با چشم سنجیده شد.
+- **نگاشت‌ها:**
+  - ج ۲۵: پیش‌گفتار (برگ ۷–۲۷، ص «ده» تا «سی» به حروف) با `range` [28, 553] کنار ماند. برگ ۲۸ = ص ۱ (`fix`). برگ ۲۹–۴۹۴ = ص ۲–۴۶۷ (برگ − ۲۷)، برگ ۴۹۸–۵۵۱ = ص ۴۷۲–۵۲۵، و برگ ۵۵۳ = ص ۵۲۸. شکاف‌ها: ۴۶۸–۴۷۱ (سه برگ بی‌شماره، یعنی سفید، جداکنندۀ نمایه و آغاز نمایه) و ۵۲۶–۵۲۷. برگ ۳۹۸ خوابیده است (ص ۳۷۱).
+  - ج ۲۶: برگ ۷–۴۸۸ = ص ۸–۴۸۹ (برگ + ۱)، برگ ۴۹۱–۵۲۶ = ص ۴۹۴–۵۲۹، و برگ ۵۲۸–۵۳۸ = ص ۵۳۲–۵۴۲. شکاف‌ها: ۴۹۰–۴۹۳ و ۵۳۰–۵۳۱. برگ ۵۰۶ بی‌شماره (ص ۵۰۹) پر شد. برگ ۲۸۴ خوابیده است.
+- **پوشش (`coverage.py`):** ج ۲۵ ۶۸۶/۶۸۷ (بیرون: ص ۷۱۱۸)، ج ۲۶ ۷۴۵/۷۴۶ (بیرون: ص ۷).
+- **سنجش کور** (`checkA`، seed 148601، از هر جلد ۸ ارجاع و ۲ فریب): ۴ از ۴ فریب «نیست»؛ ۱۴ «هست» و ۲ «prev» (7801/2 و 7539/3: شمارۀ مجموعه در برگۀ پیش، و بخش با عنوانش روی برگه).
+- **تصویرها:** `extract_edition_pages.py --width 1200 --mupdf` در `storage/app/public/catalogs/majlis/v25` (۵۲۲ برگه، ۳۹ مگابایت) و `v26` (۵۲۹، ۴۲ مگابایت).
+- **داده:** دو ردیف تازه در پایان `catalog_facsimiles.json` (`step` 14.486).
+- **تمرین (`fahares_prod`):** «0 created, 2 updated, 268 unchanged»، و اجرای آزمایشی دوم «0 updated, 270 unchanged».
+- **مختصر مجلس (#۴۴۱):** ۱۰۹ ارجاع به ص ۹۷۰–۹۸۹. این ارجاع‌ها «متفرقات» و «یادداشت‌ها»ی مجموعه‌های 9450، 9464، 9466 و 9469 و چند مجموعۀ دیگرند، و بیشترشان «مختصر ف: -N» هستند. در اسکن خزانه‌ها 1407:
+  - ص ۹۰۰ و ۹۲۰ متن‌اند، و ص ۹۲۰ با «یعقوب نامه» پایان می‌یابد.
+  - ص ۹۳۵ و ۹۴۵ نمایۀ موضوعی‌اند، و ص ۹۵۵ تا ۹۸۹ نمایۀ نام‌ها.
+  - «متفرقات» با ردیف‌های ۶۶۰۸ تا ۶۶۲۰ در ص ۷۱۰–۷۱۱ آمده است (برای نمونه 9466/45).
+  - فنخا در ص ۹۳۰–۹۶۹ ارجاعی ندارد.
+- **وضع پرونده‌ها (`docibox/_list.tsv` ۲۳ آبان؛ `_bi-tasvir/ahamd-inventory.tsv` و `ahamd-matches.md`):**
+  - **مجلس:** ۲۴/۳ (1204529)، ۲/۴۰ (1197674)، ۲/۲۷ (1231005) و مختصر ۱۳۸۶ (1187084) `no-file-404` هستند.
+  - **آستان قدس:** docibox ج ۱۳ تا ۲۰ را تحویل نداد (`not-delivered-20261114`)، و ج ۲۴ (1159459) `pending` است.
+  - **بوعلی و کاخ گلستان:** بوعلی ۱۳۷۰ (1325817) و کاخ گلستان ادبی (1231386) `pending` هستند.
+  - **هارد `ahamd`:** این پرونده‌ها روی هارد هستند، ولی هارد در این گام وصل نبود (`/run/media/tabib` نیست):
+    - ملک ۰۷ (۵۲۰ مگابایت)، ۰۸ (۳۹۱) و ۱۰؛
+    - آستان قدس ج ۲، ۳، ۵، ۸، ۱۴، ۱۹، ۲۱ (دو پرونده) و ۲۲؛
+    - مسجد اعظم `01/BO27470@1.pdf`؛
+    - صدر بازار ج ۳، کاخ گلستان ادبی و «آشنایی با چند نسخه».
+
+### گام ۱۴.۴۸۸: `explicit_tails_step14_488.json`
+- **`fankha_v2_db_compare.py` (corpus):** پرس‌وجوی آثار جلد را از `source_entries` (`legacy_type = 'work'`، `fe.volume_number`) می‌خواند، چون `works.volume_number` دیگر نیست. `bibliography` تهی خوانده می‌شود. پرس‌وجوی نسخه‌ها `fe.copy_text`، `fe.entry_number` و `ce.citation_text` (مدخل `fankha_citation` با `legacy_index = 0`) را می‌خواند. خروجی روی `fahares_prod` (پشتیبان ۹ آذر) در پوشۀ موقت نشست: `explicit_text` به‌ترتیب `trimmed` ۵۴۸، `trimmed_inner` ۱۶۴ و `emptied` ۳۳۵.
+- **`fankha_v2_explicit_tail_lines_export.py` (corpus):**
+  - ورودی: ردیف‌های `explicit_text` با `trimmed` یا `trimmed_inner` که `protected` نیستند.
+  - `new_value()`: `k` = نخستین سطری که حرف‌های v2 تا آن هست. از سطر آخر تا `k`، سطرهای `note_line()` بریده می‌شوند.
+  - `note_line()`:
+    - نقل نیست: `QUOTE` (`«`، `(`، `[`، رقم، «بسم»، «الحمد»، `×`، `…`)، `××` در ۸۰ حرف نخست، `LABEL` («انجام …:»، «کاتب:»، «رقم:» …).
+    - و یا `SCOPE` (جلد، ج N، جزء، «از اول/ابتدا …»، شامل، فقط، کامل، ناقص، «در فهرست» …)، یا: ۴۰ حرف نخستش در ستون‌های دیگر نسخۀ v2 است، `is_note()` گام ۱۴.۱۶۰ را دارد و `COLOPHON` («و …»، «تمت»، «الحمد»، «کتبه»، «حرره» …) نیست.
+  - همان سطر: `cut()` گام ۱۴.۱۶۰، تنها اگر متن مانده با `.` `!` `؟` `»` `)` تمام شود یا دنباله با `...`/`…` آغاز شود (سه‌نقطه با انجام می‌ماند). دنباله‌ای که با `»` یا `)` آغاز شود کنار می‌رود.
+  - `metadata.explicits` و `editorial_notes` مانند گام ۱۴.۱۶۰.
+  - شمارش: `cut lines (moved)` ۷۱، `cut lines (dropped)` ۴۳، `cut same line (moved)` ۲۹، `no note to cut` ۵۴۵، `metadata list differs` ۱۶، `in text_excerpts` ۸.
+- **اجرا:** `php artisan fahares:rebuild-copies --file=database/data/explicit_tails_step14_488.json`، سپس `--apply`. روی `fahares_prod`: `write 143`، `pointers_linked=3`، دو نسخه به مجلد فهرست پیوند دوباره خوردند. اجرای دوم: `already 143`.
+
+### گام ۱۴.۴۸۹: `works:lift-description-authors`
+- **یافتن:** `works.description regexp '^[^\n]{2,120}\n[ \t]*[a-zA-Zā…(][^\n]*(\n|$)'` و سطر دوم بی حرف فارسی: ۵۸ اثر روی `fahares_prod`.
+- **`fankha_description_author_lines_export.py` (corpus):** فهرست‌های `SECOND` (۳۳)، `TRIM` (۱۸، با شمار سطرهای ناتهی: #۶۲۳۴ سه سطر) و `AUTHOR` (۳). `REST` برای #۲۹۰۳۵ و `V2_TEXT` برای #۳۹۷۸۱ (`v19-1764`) و #۶۴۳۱۰ (`v31-1783`). `person()`: نام با `bare()` گام ۱۴.۶۱ و بی «، - قرن N»؛ سده از «ق/قرن N» یا آخرین سال سه‌چهاررقمی، و برای «میلادی» هیچ؛ `؟` پیش یا پس از نام `hedge` است. شرح تهی `null` می‌شود. کنار ماندند: #۱۱۱۶۰، #۱۱۷۳۱، #۳۳۴۵۶، #۳۶۱۴۴.
+- **`app/Console/Commands/LiftDescriptionAuthorsCommand.php`:**
+  - شرط: `description` برابر `from` است (برابر `to` یعنی `already`)، و `ProtectedColumns` روی `description` (و برای `author`، `author_name`) نیست.
+  - `trim`: تنها شرح.
+  - `author`: اثر نباید پدیدآور یا ردیف پدیدآور داشته باشد. اگر `PersonNameMatcher::match(name, century)` شخص بدهد، `ContributorRelations::set`. وگرنه `author_name` و ردیف نام‌تنها در `position` ۰ با `certainty` از `hedge`. نام «؟»دار به شخص پیوند نمی‌خورد.
+  - `second_author`: ردیف `author` در `max(position) + 1`، اگر همان شخص یا نام نباشد. اگر اثر ردیف پدیدآور نداشته باشد، نخست ردیفی از `author_name` در `position` ۰ ساخته می‌شود. `recountContributions()` و `searchable()` برای شخص.
+  - ممیزی: `corpus_update` با `old_values`/`new_values` و `category`.
+- **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
+- **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
