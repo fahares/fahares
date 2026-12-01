@@ -258,7 +258,7 @@
                                     @endif
                                     @if($work->effective_composition_year)<span>تألیف {{ Fa::digits($work->effective_composition_year) }} ق</span>
                                     @elseif($filters->get('estimates') && ($estimate = \App\Support\DateEstimates\EstimateText::for('work', $work->id, 'composition')))<span class="text-muted">تألیف {{ Fa::digits($estimate['text']) }} (تخمینی)</span>@endif
-                                    @if($work->work_form)<span>{{ $validWorkForms[$work->work_form] ?? $work->work_form }}</span>@endif
+                                    @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                                     @if($work->composition_place)<span>{{ $work->composition_place }}</span>@endif
                                     @if(! empty($work->copy_century_text))<span class="text-muted">نسخه‌ها {{ Fa::digits($work->copy_century_text) }}</span>@endif
                                     @if($work->has_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">دستخط مؤلف</x-ui.chip>@endif

@@ -235,10 +235,9 @@ class SearchController extends Controller
         $tabCounts = $searchQuery !== '' && ! $exportLimit ? $this->tabCounts($searchQuery, $scope, $type, $results->total(), $alternatives) : [];
         $suggestion = ! $exportLimit && $results->total() === 0 && $searchQuery !== '' ? $this->getDidYouMeanSuggestion($searchQuery, $type) : null;
         $searchLogId = $exportLimit || $engineDown ? null : $this->logSearch($request, $searchQuery, $type, $scope, $filters, $results->total(), $results->currentPage());
-        $validWorkForms = SearchFilters::WORK_FORMS;
 
         return compact('results', 'query', 'type', 'scope', 'filters', 'options', 'sortKey', 'perPage', 'direct', 'searchLogId', 'engineDown',
-            'tabCounts', 'suggestion', 'validWorkForms');
+            'tabCounts', 'suggestion');
     }
 
     /**

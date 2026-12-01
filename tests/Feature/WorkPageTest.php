@@ -47,4 +47,15 @@ class WorkPageTest extends TestCase
             ->assertSeeInOrder(['کهن‌ترین نسخۀ تاریخ‌دار', 'شمارۀ کهن‌ترین', '۸۹۹ق'])
             ->assertSee('ج ۲۴، ص ۴۳۹');
     }
+
+    public function test_the_form_of_a_work_is_shown_in_persian()
+    {
+        $this->assertSame('رساله', (new Work(['work_form' => 'treatise']))->work_form_label);
+        $this->assertSame('نثر مسجع', (new Work(['work_form' => 'نثر مسجع']))->work_form_label, 'a value an editor typed stands as it is');
+        $this->assertNull((new Work())->work_form_label);
+
+        $work = Work::create(['primary_title' => 'اثر آزمایشی قالب', 'clean_title' => 'اثر آزمایشی قالب', 'slug' => 'work-form-' . uniqid(), 'work_form' => 'treatise']);
+        // the page shows «رساله»; the suggestion form still holds the stored value to edit
+        $this->get(route('works.show', $work))->assertOk()->assertSee('رساله');
+    }
 }

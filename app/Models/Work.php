@@ -102,6 +102,16 @@ class Work extends Model
         return $this->primary_title ?? '';
     }
 
+    /** The work's form in Persian («رساله» for treatise); a value typed by an editor is shown as it stands (step 14.497) */
+    public function getWorkFormLabelAttribute(): ?string
+    {
+        if (! $this->work_form) {
+            return null;
+        }
+
+        return \App\Support\SearchFilters::WORK_FORMS[$this->work_form] ?? $this->work_form;
+    }
+
     public function getPersianSlugAttribute(): string
     {
         $title = $this->clean_title ?: $this->primary_title;

@@ -124,7 +124,7 @@
 
         <div class="flex flex-wrap justify-center gap-1.5 mt-2">
             @if($languageFrom->language_summary)<x-ui.chip>{{ $languageFrom->language_summary }}</x-ui.chip>@endif
-            @if($work->work_form)<x-ui.chip>{{ $work->work_form }}</x-ui.chip>@endif
+            @if($work->work_form)<x-ui.chip>{{ $work->work_form_label }}</x-ui.chip>@endif
             @if($dateFrom->composition_year_hijri)
                 <x-ui.chip>تألیف {{ Fa::digits($dateFrom->composition_year_hijri) }} ق</x-ui.chip>
             @endif
@@ -276,7 +276,7 @@
                         </x-ui.meta>
                     @endif
                     <x-ui.meta label="زبان" field="language_summary" :empty="! $languageFrom->language_summary">{{ $languageFrom->language_summary }}@if($work->inherits('language')) <x-work-inherited :from="$languageFrom" />@endif</x-ui.meta>
-                    <x-ui.meta label="قالب" field="work_form" :empty="! $work->work_form">{{ $work->work_form }}</x-ui.meta>
+                    <x-ui.meta label="قالب" field="work_form" :empty="! $work->work_form">{{ $work->work_form_label }}</x-ui.meta>
                     {{-- The subject is corrected like any field, its links with its wording (step 14.415); a wording the
                          site has no subject for is shown as it stands --}}
                     @php $linkedSubjects = $subjectFrom->subjects && $subjectFrom->subjects->count(); @endphp
