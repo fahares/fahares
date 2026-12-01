@@ -273,7 +273,8 @@
                     @endif
                 @endforeach
                 @if($secondHandGroups->isNotEmpty())
-                    <x-source.secondary>
+                    {{-- open when a catalogue on the web is all the copy has: the record there is its one description (step 14.498) --}}
+                    <x-source.secondary :open="$firstHandGroups->isEmpty() && $secondHandGroups->contains(fn ($g) => $g['entries']->contains(fn ($e) => $e->recordUrl()))">
                         @foreach($secondHandGroups as $group)
                             @foreach($group['entries'] as $entry)
                                 <x-source.page-card :entry="$entry" :record="$manuscript" />
@@ -293,7 +294,8 @@
                                 <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $romanized) }}</div>
                             </div>
                         @endif
-                        @if($provenance['url'])
+                        {{-- the link once: not again when a card above already opens that record (step 14.498) --}}
+                        @if($provenance['url'] && ! $sources->entries->contains(fn ($e) => $e->recordUrl() === $provenance['url']))
                             <a href="{{ $provenance['url'] }}" target="_blank" rel="nofollow noopener" class="inline-block text-xs font-bold text-cinnabar hover:underline" data-provenance-link>دیدن در فهرست برخط کتابخانه ↗</a>
                         @endif
                         @if($provenance['suggestion_id'])

@@ -640,6 +640,12 @@ class SourceEntry extends Model
         return route('source-pages.show', [$this->source->code, $this->sourceVolume->volume_number, $page]);
     }
 
+    /** The record's address in a catalogue on the web, where the entry has no page (Fihrist, step 14.498); only a web address. */
+    public function recordUrl(): ?string
+    {
+        return preg_match('~^https?://\S+$~i', (string) $this->url) ? $this->url : null;
+    }
+
     /** The page image the viewer opens, small enough for the side card. */
     public function thumbUrl(): ?string
     {
