@@ -15270,3 +15270,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
+
+### گام ۱۴.۴۸۷: `reviews:queue-fankha-ocr`، `FankhaOcrFix` و `FankhaOcrReviewController`
+- **فهرست صف:** `database/data/fankha_ocr_review_step14_487.json`، ساختۀ `scripts/fankha_pdf_ocr_step14_449/review_queue.py` پیکره (`efd5da7`)، که از `fahares-sources/fankha/pdf-check` اجرا می‌شود: `python3 -I <پیکره>/scripts/fankha_pdf_ocr_step14_449/review_queue.py <پیکره> <خروجی>`.
+  - `words` (۲٬۲۵۱): ردیف‌های `UNSURE` در `judge/final.tsv` با `items.json`. هر ردیف `vol`، `page`، `text` (واژۀ متن)، `print` (شکل چاپ با `form()` در `judge/apply.py`)، `print_raw` و `left`/`right` دارد. `left`/`right` تا ۳۰ نویسه از متن پیکره پیش از اعمال (`e71cd0b^`) در همان سطر است.
+  - `headings` (۱۳۹ واژه در ۴۹ گروه): `judge/heading_kept.json`، گروه‌شده بر جفت واژه. ۸۸ تا «هیئت ← هیأت» است.
+  - `names` (۱۲۳): `fankha_ocr_names_review_step14_451.tsv` بی پنج ردیف `DROPPED` («قزنجائی/فرنجائی»، که گام ۱۴.۴۵۱ با تصویر بست).
+  - `shelfmarks` (۱۲۱): `fankha_ocr_shelfmark_taken_step14_452.tsv`.
+- **`reviews:queue-fankha-ocr {--apply} {--file=} {--export=}`** (`QueueFankhaOcrCommand`): برای هر ردیف یک `ManuscriptReview` می‌سازد، همه در یک تراکنش.
+  - `fankha_word`، با کلید `word:{id}` برای واژه‌ها و `heading:{متن}:{چاپ}` برای گروه سرعنوان. `suggestion` چنین است: `{list: unsure|heading, text, print, places: [{vol, page, left, right, line?}], source}`. `left`/`right` سرعنوان از خود سطر ● خوانده می‌شود. این نوع نسخه ندارد و `manuscript_id` تهی است.
+  - `fankha_name`، با کلید `name:{work|copy}:{id}:{واژه}`. برای کاتب، `manuscript_id` همان نسخه است. رکوردی که دیگر نیست صف نمی‌گیرد.
+  - `fankha_shelfmark`، با کلید `manuscript:{id}`. نسخه‌ای که شماره‌اش اکنون همان چاپ است صف نمی‌گیرد.
+  - کلیدی که هست، با هر وضعی، دست نمی‌خورد. اجرای آزمایشی برای هر واژه می‌شمارد که آیا در سایت جایی دارد.
+  - `--export=<tsv>` تصمیم‌های `fixed` و `kept` را برای پیکره می‌نویسد: `type، key، status، vol، page، text، reading، left، right، record، id، decided_at`، یک ردیف برای هر جای واژه.
+- **`App\Support\FankhaOcrFix`:**
+  - `fieldsOf(vol, page)`: متن صفحه (`source_pages` جلد فنخا)، مدخل‌های فنخایی که صفحه را در بر دارند (`page_start` تا `page_end`: `entry_text`، `copy_text`، `citation_text`)، و ستون‌های متنی اثرها و نسخه‌هایشان (همان ستون‌های `fahares:patch-text-words`، تنها آن‌ها که هنوز در جدول‌اند) و `manuscript_notes.text`. این‌ها نوشته نمی‌شوند و «why» می‌گیرند: مدخل `text_status = edited`، ستونی که `ProtectedColumns` نگه می‌دارد، و `author_name`/`scribe_name`.
+  - `hits()`: جای واژۀ کامل (پیش و پسش حرف، حرکت، تطویل، همزه یا ZWNJ نیست)، به شرطی که پنج حرف چسبیده به آن، بی فاصله و ZWNJ، از یک سو با `left`/`right` بخواند؛ همان قاعدۀ `site_patches.py` گام ۱۴.۴۵۱. فیلدی که واژه را بیش از یک بار دارد نوشته نمی‌شود.
+  - `writeWord()` در تراکنش فراخواننده با query builder می‌نویسد. برای هر رکورد یک لاگ `update` می‌گذارد (old/new تنها ستون‌های عوض‌شده، با `review: fankha_word:{id}` و `step: 14.487`). `rollbackUpdate` لاگ را با `forceFill` برمی‌گرداند، برای `SourcePage` و `SourceEntry` هم. کنترلر سپس `DerivedData::syncCopies`/`syncWorks` را صدا می‌زند.
+  - `writeName()` کار `fahares:fix-person-names` را برای یک مورد می‌کند: با `person`، نام شخص را (اگر واژه یک بار و کامل در آن باشد و نام محافظت نشده باشد) با `wrong_names` و `normalized_name` می‌نویسد؛ سپس نام خود رکورد را و ردیف نامش را در `work_people`/`manuscript_people`.
+  - `shelfmarkHolder()`: نسخۀ دیگر همان کتابخانه با همان شماره.
+  - `ProtectedColumns::for($class, $ids)`: پارامتر تازۀ `$ids` تنها لاگ‌های همان رکوردها را می‌خواند. بی آن، هر صفحۀ صف همۀ لاگ‌های `verify` را می‌خواند و اجرای آزمایشی دستور بیش از ۲ دقیقه طول کشید؛ با آن ۴۸ ثانیه.
+- **`FankhaOcrReviewController`** (`admin/fankha-ocr`، `can:suggestions.review`):
+  - `index(kind=word|name|shelfmark, view, list=unsure|heading)`.
+  - `fix(reading=print|typed, typed, person)`: شمارۀ نسخه از راه `SuggestionApplier` با فیلد `shelfmark` رجیستری نوشته می‌شود، با لاگ `verify`. اگر نسخۀ دیگری از کتابخانه آن شماره را داشته باشد، رد می‌شود. `decision` چنین است: `{reading, as, person, written[], left[]}`.
+  - `status(kept|deferred|open)`.
+  - تصویر برگه `storage/catalogs/fankha/vNN/pNNNN.webp` است. برای گروه سرعنوان دو برگۀ نخست نشان داده می‌شود و برگه‌های دیگر پیوندند.
+- `ReviewQueues`: «واژه‌های نامطمئن فنخا»، «نام‌های نامطمئن فنخا» و «شمارۀ نسخۀ گرفته‌شده» (گروه catalogues، soft). `ManuscriptReview::TYPES` سه نوع تازه گرفت.
+- **آزمون:** `FankhaOcrReviewTest` (۴ آزمون).
+  - واژه: اجرای آزمایشی، صف، اجرای دوباره، جاها، نوشتن در صفحه و مدخل و اثر و نسخه، کنار ماندن مدخل دستی و جای بی‌زمینه، بازگردانی صفحه از لاگ، و `--export`.
+  - خوانش نوشته‌شده و «متن درست است».
+  - نام با شخص.
+  - شمارۀ نسخۀ گرفته‌شده که پس از آزاد شدن نوشته می‌شود.
+- **«ي/ك» در نوشتۀ آزاد فهرست‌نگار (سنجش روی پیکره `8aa2711`):** حدود ۶۰۰ هزار واژه با «ي» یا «ك» عربی، تقریباً همه در نقل عربی. واژه‌هایی که تنها فارسی‌اند (با پ، چ، ژ یا گ، یا «كه»، «اين»، «كرده» و مانند این‌ها) ۱٬۳۹۱ جا در حدود ۷۴۰ سطرند. از این‌ها ۳۸۴ سطر آغاز و انجام است، که نقل خود نسخه است و حروفش می‌ماند. ۳۳۰ سطر نوشتۀ آزاد است و ۱۶ سطر سرنسخه. سطرها با آغازشان دسته شدند: ●، «آغاز»، «انجام»، شمارۀ نسخه، یا جز آن.
