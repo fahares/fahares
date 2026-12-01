@@ -11,7 +11,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * (step 14.17) is a work whose author is a name only and the one person it may be: person_ids holds that person and
  * suggestion the work and the evidence (AuthorLinkQueue). Type author_name (step 14.477) is a name the catalogue gives
  * as the author of works with no person: person_ids holds the people it may be, suggestion the name and its works
- * (AuthorNameController).
+ * (AuthorNameController). Type dedication_name (step 14.492) is a dedicatee or commissioner of the «اهدا / به درخواست»
+ * field with no person: person_ids holds the people it may be, suggestion the name and its work_people rows
+ * (DedicationNameController).
  */
 class PersonReview extends Model
 {

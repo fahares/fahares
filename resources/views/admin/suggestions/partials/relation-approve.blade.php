@@ -29,6 +29,7 @@
         @php $relInput = 'admin-field w-full'; @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">رابطه در صفحۀ هر دو رکورد نمایش داده می‌شود. این تغییر از «گزارش ممیزی» بازگرداندنی است.</p>
             <label class="block space-y-1">
@@ -57,6 +58,7 @@
         @php $relInput = 'admin-field w-full'; @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">اثر دیگر در فهارس رکوردی ندارد؛ رابطه فقط در صفحۀ اثر #{{ \App\Support\Fa::digits($target->id) }} و به‌صورت متن نمایش داده می‌شود. اگر آن اثر در فهارس هست، پیشنهاد را رد کنید و «رابطۀ دو اثر» ثبت کنید. این تغییر از «گزارش ممیزی» بازگرداندنی است.</p>
             <label class="block space-y-1">
@@ -94,6 +96,7 @@
         @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">سطری که انتخاب می‌کنید از بخش «اشخاص مرتبط با اثر» حذف می‌شود. این تغییر از «گزارش ممیزی» بازگرداندنی است و سطر با همۀ اطلاعاتش برمی‌گردد.</p>
             @if($removeRows->isEmpty())
@@ -118,6 +121,7 @@
         @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             @php $roleRecord = $target instanceof \App\Models\Work ? 'اثر' : 'نسخه'; @endphp
             <p class="leading-relaxed text-ink">شخص با نقشی که تعیین می‌کنید در بخش «اشخاص مرتبط با {{ $roleRecord }}» در صفحۀ {{ $roleRecord }}، و اگر به جدول اشخاص پیوند بخورد در صفحۀ آن شخص هم، نمایش داده می‌شود. این تغییر از «گزارش ممیزی» بازگرداندنی است.</p>
@@ -160,6 +164,7 @@
     @elseif(in_array($apply, ['contributor_set', 'contributor_add', 'alias'], true) && $target && ($relationTarget || ! $relation['target']))
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">
                 @switch($apply)
@@ -203,6 +208,7 @@
         @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">
                 نشانی کنونی: <strong>{{ $target->libraryRecord?->name ?? $target->library ?? '—' }}</strong>{{ $target->city ? '، ' . $target->city : '' }}، شمارۀ <strong>{{ $target->shelfmark ?? 'بی‌شماره' }}</strong>.
@@ -244,6 +250,7 @@
         @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">
                 فهرست‌نگاران جلدهای انتخاب‌شده از راه همان ویرایشگر جلد (پنل منابع) تغییر می‌کنند، و فهرست‌نگار نسخه‌های آن جلدها و شمارها به‌روز می‌شود.
@@ -304,6 +311,7 @@
         @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">
                 {{ $isWork ? 'اثر' : 'شخص' }} تازه‌ای ساخته می‌شود و موارد تیک‌خورده به آن منتقل می‌شوند. بقیه در رکورد کنونی (#{{ \App\Support\Fa::digits($target->id) }}) می‌مانند. این تغییر از «گزارش ممیزی» بازگرداندنی است.
@@ -368,6 +376,7 @@
         @else
             <form action="{{ $formAction }}" method="POST" class="space-y-4">
                 @csrf
+                @include('admin.suggestions.partials.revision-field')
                 @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
                 <div class="px-4 py-3 bg-surface border border-s-4 border-amber-600/50 text-amber-800 dark:text-amber-300 leading-relaxed">
                     رکورد #{{ \App\Support\Fa::digits($target->id) }} حذف می‌شود و نشانی‌اش صفحۀ «این رکورد حذف شده است» را نشان می‌دهد{{ $target instanceof \App\Models\Manuscript ? '، و به صفحۀ اثرش هدایت می‌شود' : '' }}.
@@ -383,6 +392,7 @@
         @php $libInput = 'admin-field w-full'; @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">
                 نام کنونی: <strong>{{ $target->name }}</strong>، {{ $target->city }}.
@@ -402,6 +412,7 @@
         @php $libInput = 'admin-field w-full'; @endphp
         <form action="{{ $formAction }}" method="POST" class="space-y-4" x-data="{ keep: @js(old('keep', 'target')) }">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <div class="space-y-1.5">
                 <span class="block font-bold text-ink">کدام کتابخانه بماند؟</span>
@@ -432,6 +443,7 @@
     @else
         <form action="{{ $formAction }}" method="POST" class="space-y-4" x-data="{ keep: @js(old('keep', 'target')) }">
             @csrf
+            @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
 
             @if($relation['key'] === 'move_to_work')

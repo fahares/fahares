@@ -19,6 +19,7 @@
         $suggestion->status === 'undone' => ['اقدام مستقیم بازگردانده شد', 'default'],
         $suggestion->status === 'converted' => ['تبدیل شد', 'default'],
         $suggestion->status === 'withdrawn' => ['از صفحه برداشته شد', 'default'],
+        $suggestion->status === 'retracted' => ['پیشنهاددهنده پس گرفت', 'default'],
         default => ['رد شد، به دست ' . ($suggestion->reviewer?->name ?: 'مدیر'), 'default'],
     };
 
@@ -122,6 +123,8 @@
             @endif
         </div>
     </header>
+
+    @include('admin.suggestions.partials.revisions')
 
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_25rem] gap-5 items-start">
         <div class="space-y-4 min-w-0">
@@ -428,6 +431,7 @@
                     </x-slot:approve>
                     <x-slot:reject>
                         <form action="{{ route('admin.suggestions.reject', $suggestion) }}" method="POST" class="space-y-3">
+                            @include('admin.suggestions.partials.revision-field')
                             @csrf
                             <div class="space-y-1">
                                 <label for="reject_public_note" class="block font-bold text-ink">علت رد <span class="font-normal text-xs text-muted">(یادداشت عمومی؛ پیشنهاددهنده آن را می‌بیند)</span></label>

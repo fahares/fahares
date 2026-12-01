@@ -203,6 +203,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/settings/profile/avatar', [ProfileController::class, 'updateAvatar'])->middleware('throttle:20,60')->name('profile.avatar');
     Route::delete('/settings/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
     Route::post('/my/suggestions/{suggestion}/credit', [MySuggestionsController::class, 'credit'])->name('my.suggestions.credit');
+    // The submitter edits a suggestion until it is approved, or takes it back while it waits (backlog item 33)
+    Route::post('/my/suggestions/{suggestion}/edit', [MySuggestionsController::class, 'update'])->middleware('throttle:30,60')->name('my.suggestions.update');
+    Route::post('/my/suggestions/{suggestion}/retract', [MySuggestionsController::class, 'retract'])->name('my.suggestions.retract');
     // Letters with the site's staff (backlog item 91)
     Route::get('/my/messages', [\App\Http\Controllers\MessagesController::class, 'index'])->name('my.messages');
     Route::get('/my/messages/{thread}', [\App\Http\Controllers\MessagesController::class, 'show'])->name('my.messages.show');
@@ -394,6 +397,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/copy-reviews', [\App\Http\Controllers\Admin\CopyReviewController::class, 'index'])->name('copy-reviews.index');
         Route::post('/copy-reviews/{review}/fix', [\App\Http\Controllers\Admin\CopyReviewController::class, 'fix'])->name('copy-reviews.fix');
         Route::post('/copy-reviews/{review}/status', [\App\Http\Controllers\Admin\CopyReviewController::class, 'status'])->name('copy-reviews.status');
+        // What the check of Fankha's text against its PDF left for the page image: words, names, shelfmarks (step 14.487, backlog item 124)
+        Route::get('/fankha-ocr', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'index'])->name('fankha-ocr.index');
+        Route::post('/fankha-ocr/{review}/fix', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'fix'])->name('fankha-ocr.fix');
+        Route::post('/fankha-ocr/{review}/status', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'status'])->name('fankha-ocr.status');
         Route::get('/date-conflicts', [\App\Http\Controllers\Admin\DateConflictController::class, 'index'])->name('date-conflicts.index');
         Route::post('/date-conflicts/{conflict}/dismiss', [\App\Http\Controllers\Admin\DateConflictController::class, 'dismiss'])->name('date-conflicts.dismiss');
         Route::post('/date-conflicts/{conflict}/reopen', [\App\Http\Controllers\Admin\DateConflictController::class, 'reopen'])->name('date-conflicts.reopen');
@@ -409,6 +416,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::post('/author-names/{review}/link', [\App\Http\Controllers\Admin\AuthorNameController::class, 'link'])->name('author-names.link');
         Route::post('/author-names/{review}/create', [\App\Http\Controllers\Admin\AuthorNameController::class, 'create'])->name('author-names.create');
         Route::post('/author-names/{review}/status', [\App\Http\Controllers\Admin\AuthorNameController::class, 'status'])->name('author-names.status');
+        // A dedicatee or commissioner of the «اهدا / به درخواست» field with no person of the site (step 14.492, backlog item 35)
+        Route::get('/dedication-names', [\App\Http\Controllers\Admin\DedicationNameController::class, 'index'])->name('dedication-names.index');
+        Route::post('/dedication-names/{review}/link', [\App\Http\Controllers\Admin\DedicationNameController::class, 'link'])->name('dedication-names.link');
+        Route::post('/dedication-names/{review}/create', [\App\Http\Controllers\Admin\DedicationNameController::class, 'create'])->name('dedication-names.create');
+        Route::post('/dedication-names/{review}/status', [\App\Http\Controllers\Admin\DedicationNameController::class, 'status'])->name('dedication-names.status');
 
         // An entry of a work's related works, and the work of the site it may name (backlog item 6, step 14.274)
         Route::get('/work-entry-links', [\App\Http\Controllers\Admin\WorkEntryLinkController::class, 'index'])->name('work-entry-links.index');

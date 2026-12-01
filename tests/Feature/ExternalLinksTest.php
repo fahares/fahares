@@ -126,4 +126,36 @@ class ExternalLinksTest extends TestCase
         $this->post(route('admin.audit-logs.rollback', $log))->assertRedirect();
         $this->assertNull($library->fresh()->links);
     }
+
+    public function test_the_catalogers_encyclopedia_links_move_from_the_metadata()
+    {
+        $two = Cataloger::create(['name' => 'فهرست‌نگار دانشنامه', 'slug' => 'links-' . uniqid(), 'links' => [['kind' => 'website', 'label' => null, 'url' => 'https://me.example.org/']],
+            'metadata' => ['specialty' => 'نسخه‌شناسی', 'external_links' => ['wikinoor' => 'https://wikinoor.ir/x', 'wikishia' => 'https://fa.wikishia.net/view/x']]]);
+        $empty = Cataloger::create(['name' => 'فهرست‌نگار بی‌پیوند', 'slug' => 'links-' . uniqid(), 'metadata' => ['external_links' => []]]);
+
+        // a dry run writes nothing
+        $this->artisan('catalogers:move-external-links')->assertSuccessful();
+        $this->assertArrayHasKey('external_links', $two->fresh()->metadata);
+
+        $this->artisan('catalogers:move-external-links', ['--apply' => true])->assertSuccessful();
+        $two->refresh();
+        $this->assertSame(['specialty' => 'نسخه‌شناسی'], $two->metadata);
+        $this->assertSame([
+            ['kind' => 'website', 'label' => null, 'url' => 'https://me.example.org/'],
+            ['kind' => 'other', 'label' => 'ویکی‌نور', 'url' => 'https://wikinoor.ir/x'],
+            ['kind' => 'other', 'label' => 'ویکی‌شیعه', 'url' => 'https://fa.wikishia.net/view/x'],
+        ], $two->links);
+        $this->assertNull($empty->fresh()->metadata);
+        $this->assertNull($empty->fresh()->links);
+        $this->get(route('catalogers.show', $two))->assertSee('ویکی‌شیعه')->assertSee('href="https://wikinoor.ir/x"', false);
+
+        // a second run finds nothing; the audit log takes a cataloger back
+        $count = AuditLog::count();
+        $this->artisan('catalogers:move-external-links', ['--apply' => true])->assertSuccessful();
+        $this->assertSame($count, AuditLog::count());
+        $log = AuditLog::where('auditable_type', Cataloger::class)->where('auditable_id', $two->id)->latest('id')->first();
+        $this->actingAs($this->user('admin'))->post(route('admin.audit-logs.rollback', $log))->assertRedirect();
+        $this->assertSame('https://wikinoor.ir/x', $two->fresh()->metadata['external_links']['wikinoor']);
+        $this->assertCount(1, $two->fresh()->links);
+    }
 }

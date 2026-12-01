@@ -20,6 +20,15 @@ class FieldSuggestion extends Model
         'edit' => 'ویرایش',
     ];
 
+    /** Taken back by its submitter before a decision; an edit sends it to the queue again (backlog item 33). */
+    public const RETRACTED = 'retracted';
+
+    /** The kinds the submitter edits; a vote of «تصحیح جمعی» is a choice, not a text (review_queue). */
+    public const EDITABLE_KINDS = ['field', 'general', 'relation', 'note', 'feedback'];
+
+    /** The statuses the submitter edits in: until approval (user decision, 9 Azar 1405). */
+    public const EDITABLE_STATUSES = ['pending', 'rejected', self::RETRACTED];
+
     protected static function booted(): void
     {
         // Decided while waiting for the submitter's answer: no longer waiting (backlog item 91). The decision's
@@ -27,7 +36,10 @@ class FieldSuggestion extends Model
         static::saving(function (self $s) {
             if ($s->isDirty('status') && $s->status !== 'pending') {
                 $s->awaiting_reply_since = null;
-                $s->reviewed_at ??= now();
+                // taken back by its submitter: nobody decided it (backlog item 33)
+                if ($s->status !== self::RETRACTED) {
+                    $s->reviewed_at ??= now();
+                }
             }
         });
         // the claim a suggestion was made from follows its decision (backlog item 147, step 14.255)
@@ -42,6 +54,7 @@ class FieldSuggestion extends Model
     {
         return [
             'reviewed_at' => 'datetime',
+            'edited_at' => 'datetime',
             'payload' => 'array',
             'resolution' => 'array',
             'notify_submitter' => 'boolean',
@@ -187,6 +200,31 @@ class FieldSuggestion extends Model
     public function relationDefinition(): ?array
     {
         return $this->kind === 'relation' ? SuggestionRegistry::relation($this->suggestable_type, $this->field_name) : null;
+    }
+
+    /** The submitter's edits and retractions, newest first (backlog item 33) */
+    public function revisions(): HasMany
+    {
+        return $this->hasMany(FieldSuggestionRevision::class)->latest('id');
+    }
+
+    /** Whether this user may still edit it: their own, not yet approved, and a text of their own (not a vote). */
+    public function editableBy(?User $user): bool
+    {
+        return $user !== null && $this->user_id === $user->id
+            && in_array($this->status, self::EDITABLE_STATUSES, true)
+            && in_array($this->kind, self::EDITABLE_KINDS, true)
+            && $this->review_queue === null
+            // a reviewer's own direct action is filed as a suggestion too (backlog item 45)
+            && empty($this->payload['direct'])
+            // feedback is about a page; the rest need their record
+            && ($this->kind === 'feedback' || $this->suggestable_id !== null);
+    }
+
+    /** ...and take it back: only while it waits for a decision. */
+    public function retractableBy(?User $user): bool
+    {
+        return $this->editableBy($user) && $this->status === 'pending';
     }
 
     /** The other record a relational suggestion points at. */

@@ -17,7 +17,9 @@
 
     $fields = [];
     // With one address field per catalogue reference of the copy (backlog item 51)
-    foreach (SuggestionRegistry::recordFields($record) as $name => $def) {
+    // ...but for the places in a source the reader does not see on the page, Fankha's (backlog item 147)
+    $unseen = array_flip(SuggestionRegistry::unseenSourceFields($record));
+    foreach (array_diff_key(SuggestionRegistry::recordFields($record), $unseen) as $name => $def) {
         $field = ['name' => $name] + $def;
         $current = SuggestionRegistry::currentValue($record, $field);
         $fields[$name] = [
@@ -68,6 +70,7 @@
         'signedIn' => auth()->check(),
         'verified' => (bool) auth()->user()?->hasVerifiedEmail(),
         'registerUrl' => route('register.post'),
+        'myUrl' => route('my.suggestions'),
         'loginUrl' => route('login'),
         'googleUrl' => route('auth.google'),
         // Reviewers may fix a typo at once, without a suggestion or a reading
@@ -106,6 +109,8 @@
         ['key' => 'catalog', 'label' => 'در فهرست یا منبع چاپی چنین آمده', 'detail' => 'optional', 'placeholder' => 'نام منبع، جلد و صفحه (اگر در دست دارید)'],
         ['key' => 'other', 'label' => 'دلیل یا منبع دیگر', 'detail' => 'required', 'placeholder' => 'در یک جمله بنویسید'],
     ]));
+    // Opened from «پیشنهادهای من» to edit one of the user's own suggestions about this record (backlog item 33)
+    $config['editing'] = \App\Suggestions\SuggestionEditForm::state(request()->query('edit_suggestion'), $record, $config);
     $inputClass = 'w-full px-3 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-[15px] leading-relaxed focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 outline-none transition';
     $labelClass = 'block text-[13px] font-bold text-ink';
 @endphp
@@ -240,7 +245,7 @@
             class="bg-surface w-full max-w-xl rounded-sm border border-gold shadow-2xl text-right max-h-[92vh] overflow-y-auto text-sm text-ink">
 
             <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 sm:px-7 pt-5 pb-3 bg-surface border-b border-line">
-                <h3 id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? title : ''"></h3>
+                <h3 id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? 'ویرایش پیشنهاد #' + (editing ? editing.id : editedId) : title) : ''"></h3>
                 <button type="button" @click="close()" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-sm text-muted hover:text-ink hover:bg-paper text-lg cursor-pointer" aria-label="بستن">✕</button>
             </div>
             <div class="px-5 sm:px-7 py-5">
@@ -249,7 +254,10 @@
             <template x-if="done">
                 <div class="space-y-4">
                     <div class="p-4 rounded-sm bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 font-bold leading-relaxed" x-text="done"></div>
-                    <p class="text-[13px] text-muted leading-relaxed">
+                    <p class="text-[13px] text-muted leading-relaxed" x-show="editedId">
+                        <a :href="config.myUrl" class="font-bold text-cinnabar hover:underline" data-edit-back>بازگشت به «پیشنهادهای من»</a>
+                    </p>
+                    <p class="text-[13px] text-muted leading-relaxed" x-show="!editedId">
                         نتیجۀ بررسی به شما خبر داده می‌شود. وضعیت همۀ پیشنهادهایتان در
                         <a href="{{ route('my.suggestions') }}" class="font-bold text-cinnabar hover:underline">«پیشنهادهای من»</a> هست.
                     </p>
@@ -263,14 +271,25 @@
             <template x-if="!done">
                 <form @submit.prevent="submit()" @input="saveDraft()" @change="saveDraft()" class="space-y-5">
 
+                    <!-- Editing one of the user's own suggestions (backlog item 33) -->
+                    <template x-if="editing">
+                        <div class="p-3 rounded-sm bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 text-[13px] text-sky-900 dark:text-sky-200 leading-relaxed space-y-1.5" data-editing-banner>
+                            <p x-show="editing.status === 'pending' && !editing.awaiting">این پیشنهاد هنوز در انتظار داوری است؛ داور نسخۀ ویرایش‌شده را می‌بیند.</p>
+                            <p x-show="editing.status === 'pending' && editing.awaiting">داور پرسشی دربارۀ این پیشنهاد کرده است؛ ویرایش آن پاسخ شما به‌شمار می‌آید و پیشنهاد به صف داوری برمی‌گردد.</p>
+                            <p x-show="editing.status === 'rejected'">این پیشنهاد رد شده بود. با ذخیرۀ تغییرات، دوباره به صف داوری می‌رود.</p>
+                            <p x-show="editing.status === 'retracted'">این پیشنهاد را پس گرفته بودید. با ذخیره، دوباره به صف داوری می‌رود.</p>
+                            <p x-show="editing.publicNote" class="whitespace-pre-line"><span class="font-bold">یادداشت داور:</span> <span x-text="editing.publicNote"></span></p>
+                        </div>
+                    </template>
+
                     <template x-if="mode === 'general'">
                         <div class="space-y-3">
                             <template x-if="config.relations.length">
                                 <div class="space-y-1.5">
                                     <span class="block text-[13px] font-bold text-ink">نوع پیشنهاد:</span>
-                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" value="" x-model="relationKey" @change="chooseRelation()" class="mt-1 text-cinnabar"> توضیح آزاد</label>
+                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" value="" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> توضیح آزاد</label>
                                     <template x-for="r in config.relations" :key="r.key">
-                                        <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="r.key" x-model="relationKey" @change="chooseRelation()" class="mt-1 text-cinnabar"> <span x-text="r.label"></span></label>
+                                        <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="r.key" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> <span x-text="r.label"></span></label>
                                     </template>
                                 </div>
                             </template>
@@ -391,7 +410,7 @@
                             <div class="space-y-1.5">
                                 <span class="block text-[13px] font-bold text-ink">نوع یادداشت:</span>
                                 <template x-for="t in Object.values(config.noteTypes)" :key="t.key">
-                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="t.key" x-model="noteType" class="mt-1 text-cinnabar"> <span x-text="t.label"></span></label>
+                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="t.key" x-model="noteType" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> <span x-text="t.label"></span></label>
                                 </template>
                                 <p class="text-xs text-muted leading-relaxed" x-text="noteDef.hint"></p>
                             </div>
@@ -412,6 +431,16 @@
                             <template x-if="noteDef.files">
                                 <div class="space-y-1.5 p-3 rounded-sm bg-paper border border-line">
                                     <span class="block text-[13px] font-bold text-ink">بارگذاری تصویر (اختیاری؛ حداکثر <span x-text="config.maxFiles"></span> تصویر):</span>
+                                        <template x-if="keptFiles.length">
+                                            <div class="flex flex-wrap gap-3" data-kept-files>
+                                                <template x-for="f in keptFiles" :key="f.index">
+                                                    <label class="flex flex-col items-center gap-1 text-xs cursor-pointer">
+                                                        <img :src="f.url" alt="" class="w-20 h-20 object-cover rounded-sm border border-line" :class="f.keep ? '' : 'opacity-30'">
+                                                        <span class="flex items-center gap-1"><input type="checkbox" x-model="f.keep" class="rounded text-cinnabar"> بماند</span>
+                                                    </label>
+                                                </template>
+                                            </div>
+                                        </template>
                                         <div class="space-y-1.5">
                                             <input type="file" accept="image/jpeg,image/png,image/webp" multiple @change="pickFiles($event)" class="block w-full text-ink/80">
                                             <p class="text-xs text-muted">تصویرهای بزرگ پیش از ارسال کوچک می‌شوند.</p>
@@ -437,7 +466,7 @@
                             x-text="mode === 'general' ? (relation && relation.needs_text ? (relation.apply === 'rename_library' ? 'نام تازۀ کتابخانه:' : (relation.apply === 'split' ? 'کدام نسخه‌ها یا آثار از رکورد دیگری‌اند، و آن رکورد چیست؟' : (relation.apply === 'person_period' ? 'کجا، از کی تا کی، و به استناد کدام مأخذ؟' : (relation.apply === 'text_relation' ? 'عنوان و پدیدآور آن اثر (مثلاً «شرح الکافیة؛ قمولی، احمد بن محمد»):' : 'نام دیگر:')))) : (relation && relation.apply === 'person_role' ? 'توضیح (اختیاری؛ مثلاً «مهر بیضی به تاریخ ۱۲۴۰ق در برگ نخست»):' : (relationKey ? 'توضیح (اختیاری):' : 'شرح پیشنهاد:'))) : (field.adds ? field.adds : 'مقدار درست:')"></label>
 
                         <template x-if="mode === 'general' || ['textarea', 'quote', 'list'].includes(field.input)">
-                            <textarea x-model="value" :rows="relationKey ? 2 : 5" :required="!relationKey || (relation && relation.needs_text)" class="{{ $inputClass }}"
+                            <textarea x-model="value" :rows="relationKey ? 2 : 5" :required="!relationKey || Boolean(relation && relation.needs_text)" class="{{ $inputClass }}"
                                 :placeholder="mode === 'field' && field.input === 'list' ? 'هر مورد در یک سطر' : ''"></textarea>
                         </template>
 
@@ -578,14 +607,14 @@
 
                     <div class="pt-4 flex flex-wrap items-center justify-end gap-3 border-t border-line">
                         <button type="button" @click="cancel()" class="px-4 py-2.5 rounded-sm text-muted hover:bg-paper font-semibold cursor-pointer">انصراف</button>
-                        <template x-if="config.structureUrl && mode === 'general' && relationKey">
+                        <template x-if="!editing && config.structureUrl && mode === 'general' && relationKey">
                             <button type="button" @click="openStructure()"
                                 title="بی‌آنکه پیشنهادی ثبت شود: در پنل، اثر تغییر را می‌بینید و پس از تأیید اجرا می‌شود"
                                 class="px-4 py-2.5 rounded-sm border border-gold text-cinnabar hover:bg-amber-50 dark:hover:bg-amber-950/30 font-bold transition">
                                 اعمال مستقیم (با پیش‌نمایش)
                             </button>
                         </template>
-                        <template x-if="config.directUrl && mode === 'field'">
+                        <template x-if="!editing && config.directUrl && mode === 'field'">
                             {{-- adding a title is no typo fix: the same action under its own name (step 14.286) --}}
                             <button type="button" @click="submitDirect()" :disabled="submitting" data-direct-edit
                                 :title="field.adds || picking ? 'بی‌درنگ افزوده می‌شود، مستند نمی‌خواهد و پیشنهاد یا قول به‌شمار نمی‌آید' : 'فقط برای غلط تایپی و خطای آشکار: بی‌درنگ اعمال می‌شود، مستند نمی‌خواهد و قول به‌شمار نمی‌آید'"
@@ -595,7 +624,7 @@
                             </button>
                         </template>
                         <button type="submit" :disabled="submitting" class="px-6 py-2.5 bg-cinnabar hover:opacity-90 disabled:opacity-60 text-on-cinnabar rounded-sm font-bold transition cursor-pointer">
-                            <span x-text="submitting ? 'در حال ارسال…' : (config.signedIn ? 'ارسال پیشنهاد' : 'ادامه')"></span>
+                            <span x-text="submitting ? 'در حال ارسال…' : (editing ? (editing.status === 'pending' ? 'ذخیرۀ ویرایش' : 'ذخیره و ارسال دوباره') : (config.signedIn ? 'ارسال پیشنهاد' : 'ادامه'))"></span>
                         </button>
                     </div>
                 </form>

@@ -15270,6 +15270,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
+### گام ۱۴.۴۸۱: ویرایش و پس گرفتن پیشنهاد (مورد ۳۳)
+- migration `2026_11_30_100001_add_revisions_to_field_suggestions`: `field_suggestions.revision` (شمار ویرایش‌ها و پس گرفتن‌ها) و `edited_at`؛ جدول `field_suggestion_revisions` (`action` = `edit` یا `retract`، `status_before`، `before` به JSON: `suggested_value`، `rationale_citation`، `payload`، `current_value` و تصمیم پیشین داور). مدل `FieldSuggestionRevision`.
+- `FieldSuggestion`: وضعیت تازۀ `RETRACTED` (`retracted`)؛ `editableBy()` (مال خود کاربر، وضعیت `pending`/`rejected`/`retracted`، نوع غیر از رأی `review_queue`، نه `payload.direct`، رکورد موجود) و `retractableBy()` (فقط `pending`). قلاب `saving` برای `retracted` دیگر `reviewed_at` نمی‌گذارد.
+- `SuggestionInput`: اعتبارسنجی و ساختن ستون‌های پیشنهاد از `SuggestionController::store` بیرون کشیده شد تا ویرایش همان را به کار برد (`columns()`، `noteColumns()`). `SuggestionEditor::edit()` و `retract()`: قفل ردیف، نگه‌داشت نسخه، بازگشایی ردشده/پس‌گرفته، پاک کردن `awaiting_reply_since` با `reply_state = answered`، لاگ ممیزی (`suggestion_edit`، `suggestion_retract`) و اعلان `suggestion.edited`.
+- مسیرها: `POST /my/suggestions/{s}/edit` (`my.suggestions.update`، JSON برای فرم صفحۀ رکورد، redirect برای بازخورد) و `POST /my/suggestions/{s}/retract`. نوع، رکورد و `field_name` از خود پیشنهاد گرفته می‌شود. تصویرهای یادداشت: `keep_files[]` (شمارۀ تصویرهای ماندنی) و `files[]` تازه، روی هم حداکثر `NoteTypes::MAX_FILES`؛ تصویر برداشته‌شده روی دیسک می‌ماند.
+- فرم صفحۀ رکورد: `?edit_suggestion=<id>` و `SuggestionEditForm::state()` در `config.editing` (جزئیات آغاز فرم و مقدارها، از جمله جداکردن «پایه»ی ذخیره‌شده در `rationale_citation` به `basisKey` و متن). `suggest-desk.js`: `startEdit()`، `stopEditing()`؛ پیش‌نویس `sessionStorage` در ویرایش نه خوانده می‌شود نه نوشته.
+- داوری: `partials/revision-field` در فرم‌های تأیید، رد، تبدیل، بستن بازخورد و ذخیرۀ یادداشت؛ `guardRevision()` در `approve`، `reject`، `convert`، `resolveFeedback` و `saveNote`. تاریخچه در `partials/revisions` با `WordDiff`؛ برچسب «ویرایش شد» و «پس گرفته شد» در فهرست میز داوری.
+- `desk.blade.php`: `:required` متن رابطه با `Boolean(...)`؛ `undefined` نشانی `required` را برنمی‌داشت.
+
 ### گام ۱۴.۴۸۲: ستون `links` و `ExternalLinks`
 - مهاجرت `2026_11_30_200001_add_links_to_libraries_and_catalogers`: ستون `links` (JSON، nullable) در `libraries` و `catalogers`. cast آن در هر دو مدل `array` است. شکل داده: `[{kind, label, url}]`.
 - `App\Support\ExternalLinks`:
@@ -15283,6 +15292,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `inline-edit.js`: `blankLink(input, rows)` (نخستین نوعی که هنوز نیامده)، `addLink` و `removeLink`. فهرست هنگام باز شدن کپی می‌شود و فهرست خالی یک ردیف خالی می‌گیرد. `inline-desk.blade.php`: برای `links` هر ردیف select نوع، برچسب و نشانی (`dir=ltr`) و «×» دارد، و دکمۀ «+ پیوند دیگر». خطای هر ردیف از کلید `links.{i}.url` خوانده می‌شود.
 - پنل: کامپوننت `x-admin.links` با `links[i][kind|label|url]` و `links_sent`. `Admin\LibraryController::update` و `Admin\CatalogerController` (ساختن و ویرایش) فقط وقتی `links_sent` آمده باشد ستون را می‌نویسند. لاگ `update` همان `toArray()` پیشین و پسین است.
 - صفحه‌ها: کامپوننت `x-external-links` (`data-external-links`، هر پیوند `data-external-link="{kind}"`، `rel="noopener noreferrer external"`) با مداد حالت ویرایش. در `libraries/show` و `catalogers/show` در سرصفحه می‌آید. اگر پیوندی نباشد، فقط در حالت ویرایش با «پیوندی ثبت نشده» دیده می‌شود. `manuscripts/show`: پیوندهای `portal` کتابخانه زیر «محل نگهداری» (`data-library-portal`).
+- `catalogers:move-external-links {--apply}` (`MoveCatalogerExternalLinksCommand`): `metadata.external_links` (`{wikinoor|wikishia|wikipedia: url}`، یا `[]`) را به `links` می‌برد، با `kind = other` و برچسب ویکی‌نور، ویکی‌شیعه یا ویکی‌پدیا، پس از پیوندهای موجود و با `normalize()`. کلید از `metadata` برداشته می‌شود و فرادادۀ تهی `null` می‌شود. مقدار غیر http(s) با هشدار کنار می‌رود. همه در یک تراکنش. برای هر فهرست‌نگار لاگ `update` با `old_values = {metadata, links}` ثبت می‌شود، پس `rollbackUpdate` آن را برمی‌گرداند. dry run روی `fahares_prod` (۱۰ آذر): ۲۳ فهرست‌نگار با ۲۶ نشانی، و ۳۷ با فهرست خالی.
+- **اجرای پروداکشن (۱۰ آذر ۱۴۰۵، پس از انتشار `bbb85792`):**
+  - **پشتیبان:** `id`، `metadata` و `links` همۀ ۱۰۷ فهرست‌نگار، با tinker درون `prod-run` و یکراست به `fahares-sources/backups/step13/step14_482_catalogers_before_20261201.json` (md5 `a702be8c…`). در آن ۶۰ ردیف کلید `external_links` داشتند و هیچ ردیفی `links` نداشت.
+  - **اجرا با `prod-run`:** dry run «would move: 23 … (26 URLs), 37 with an empty list; 60 in all». `--apply` «moved: 23 … 60 in all». dry run دوم «0 in all».
+  - **بازگشت:** هر فهرست‌نگار لاگ `update` دارد. می‌توان از لاگ ممیزی بازگرداند، یا `metadata` و `links` را از پشتیبان نوشت.
+  - **وارسی:** `catalogers/21` (ویکی‌نور و ویکی‌شیعه)، `catalogers/51` (۲ پیوند)، `catalogers/108` و `catalogers/5` روی fahares.net. فایلی در `/tmp` کانتینر نماند.
+- آزمون: `ExternalLinksTest` (۵ آزمون؛ پنجمی دستور انتقال، اجرای دوباره و بازگردانی از لاگ): ویرایش درجا، پاک‌سازی ردیف‌ها، رد `javascript:` و نوع ناشناخته، رسیدن پرتال به صفحۀ نسخه، دو بازگردانی، کاربر بی‌مجوز، نوع کتابخانه برای فهرست‌نگار، فرم پنل هر دو و فرمی که این فیلد را ندارد، و بازگردانی از لاگ ممیزی.
 - داده‌ای منتقل نشد. ۶۰ فهرست‌نگار در `metadata.external_links` (روی `fahares_prod`) پیوند ویکی‌نور، ویکی‌شیعه یا ویکی‌پدیا دارند که در صفحه نمایش داده نمی‌شوند. انتقال آن‌ها به `links` به تصمیم کاربر ماند.
 - آزمون: `ExternalLinksTest` (۴ آزمون): ویرایش درجا، پاک‌سازی ردیف‌ها، رد `javascript:` و نوع ناشناخته، رسیدن پرتال به صفحۀ نسخه، دو بازگردانی، کاربر بی‌مجوز، نوع کتابخانه برای فهرست‌نگار، فرم پنل هر دو و فرمی که این فیلد را ندارد، و بازگردانی از لاگ ممیزی.
 
@@ -15294,6 +15310,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `ManuscriptOriginalNoteTest` (ده صورت، با «همان نسخه بالا»، «اصل» درون جمله و «حاصل:») و `LinkNamedMothersCommandTest`.
 - **تمرین روی fahares_prod:** «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Linked 0». `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را نشان داد، `/m/235969` پیوند به نمازی ۶۰۹ را، و `/m/237643` بخش «عکسی و میکروفیلم‌های این نسخه» را.
 - **اجرا در تولید پس از استقرار:** پس از پشتیبان (دو نسخه و رابطه‌هایشان)، `php artisan fahares:link-named-mothers --file=database/data/named_mothers_step14_483.json --apply`. انتظار: «Linked 1».
+- **اجرای تولید (۱۰ آذر ۱۴۰۵):**
+  - md5 فایل در `/app` با شاخه برابر بود (`c2278087cc79…`).
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_483_before.json`، با دو ردیف `manuscripts` (۲۳۵۹۶۹ و ۲۳۷۶۴۳) و رابطه‌هایشان (هیچ ردیفی نبود).
+  - **اجرا (`prod-run --wait item71-original`):** اجرای آزمایشی «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Would link 0».
+  - **وارسی:** صفحۀ زندۀ `/m/235969` «عکسی یا میکروفیلمِ نمازی ۶۰۹» را با پیوند نشان می‌دهد، `/m/237643` بخش عکسی‌ها را، و `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را. فایلی در `/tmp` کانتینر گذاشته نشد.
+- **پیکره (`12edfbe`):** به خواست کاربر، «سخه» در آغاز سه سطر نسخه به «نسخه» برگشت: ج ۶ سطر ۵۲۴۸، ج ۳۲ سطر ۷۱۳۹، ج ۳۳ سطر ۳۵۰۲۰. فهرست در `reconciliations/fankha_ocr_cut_nuskha_step14_483.tsv`. دیگر سطری با «سخه» آغاز نمی‌شود. متن این سه نسخه در سایت هم درست شد (پایین).
+- **متن سایت (۱۰ آذر ۱۴۰۵، به خواست کاربر):**
+  - **فایل:** `database/data/fankha_ocr_cut_nuskha_step14_483.json` برای `fahares:patch-text-words`: `copy_text` سه ردیف `source_entries` (118237، 368554، 382321؛ پاره‌های «\nسخه اصل:» و «\nسخه حاضر،») و `text` سه یادداشت نسخه (36551، 240947، 414552؛ با `whole`). نسخه‌ها: 56826، 307143، 320910.
+  - **صفحه‌ها:** برای هر جلد یک `jsonl.gz` با همان یک صفحه، از متن کنونی تولید با همان یک جایگزینی، برای `sources:import-pages fankha … --volume=N` (ج ۶ ص ۱۱۶، ج ۳۲ ص ۲۰۶، ج ۳۳ ص ۶۲۶). این فرمان تنها صفحه‌های داده‌شده را upsert می‌کند.
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_483_texts_before.json`، متن کامل سه صفحه، سه ردیف مدخل و سه یادداشت پیش از اجرا.
+  - **تمرین روی fahares_prod:** «Would update 6»، `--apply` «Updated 6»، اجرای دوم «already 6»؛ سه صفحه «1 pages saved» و در هیچ‌یک «\nسخه» نماند.
+  - **اجرای تولید (`prod-run --wait item71-original`):** بارگذاری درون قفل (`MD5SUMS` برابر)، «Would update 6 records»، `--apply` «Updated 6 records»، سه «1 pages saved»، اجرای دوم «Would update 0». `/tmp/up483` پاک شد.
+  - **وارسی:** صفحه‌های زندۀ `/sources/fankha/6/page/116`، `/32/page/206` و `/33/page/626` و نسخه‌های 56826، 307143 و 320910 «نسخه اصل» و «نسخه حاضر» دارند و «سخه»ی بریده ندارند.
 
 ### گام ۱۴.۴۸۴: `SourceEntry::viewerPage()`، جای تازه در `sources:take-texts`، و «منزوی» تنها
 - **برگۀ نسخه (مورد ۱۴۰):** [`SourceEntry::viewerPage()`](../app/Models/SourceEntry.php) برابر `shelfmark_page` است اگر از `page_start` بزرگ‌تر و حداکثر ۴۰ صفحه پس از آن باشد (همان مرز `PrintedPage::marks`)، و وگرنه `page_start`. `viewer()` و `thumbUrl()` آن را باز می‌کنند. مرز جلد برای `page_start` و برای همین صفحه سنجیده می‌شود.
@@ -15318,6 +15347,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار (هر کدام با `prod-run` و تأیید کاربر):**
   1. پشتیبان ستون‌های `TextRefresh::COLUMNS` با `source_volume_id` و `volume_number` برای ۸۰ مأخذ بی‌متن منبع ۱۰۰۰۲۰. سپس `php artisan sources:take-texts 100020`. اجرای دوم باید «taken 0» بدهد.
   2. `php artisan tinker database/data/citation_form_monzavi_nuskhe_step14_484.php < /dev/null`، نخست با `PREVIEW=1`. پشتیبانش snapshot همان ممیزی است.
+- **اجرای پروداکشن (۱۰ آذر ۱۴۰۵، پس از انتشار ۳۵۴، به اجازۀ کاربر؛ `prod-run` با نام `compassionate-agnesi-015cad`):**
+  - **پشتیبان:** ستون‌های `TextRefresh::COLUMNS` با `id`، `source_volume_id` و `volume_number` برای هر ۸۰ مأخذ بی‌متن منبع ۱۰۰۰۲۰، از خروجی tinker یکراست روی این دستگاه: `../fahares-sources/backups/step13/step14_484_golpa_untexted_before.json.gz` (md5 `2c057df18f81074d86b75dfcf6bd3143`).
+  - **`sources:take-texts 100020`:** اجرای آزمایشی، اجرای اصلی و تمرین یکی بودند: ۸۰ بی‌متن، ۱۴ برداشته، ۱۳ جابه‌جا، ۱ با غلط چاپی و ۶۶ یافت‌نشده. اجرای دوم «without text 66، taken 0» داد.
+  - **فرم منزوی:** پیش‌نمایش و اجرا برابر تمرین بودند: `read 2751, gained 120, lost 0, moved 1, unread 12, works 121`، و `queued false`، یعنی آثار همان‌جا دوباره ساخته شدند. اجرای دوم «form #42 already has the pattern» داد. ممیزی فرم #۲۱۴۱۲۴ است و snapshot در آن است. پس از اجرا ۲٬۷۳۹ مأخذ اثر `source_id` این منبع را دارند.
+  - **وارسی:** `/works/29323` (دیوان جنونی اردبیلی) نمایشگر `monzavi-nuskhe/v03/p2274` را دارد، و `/m/281356` (مسالک الافهام، #۶۶۶۵۹۷) برگۀ `golpaygani/v08/p4301` را، که برگۀ خود نسخه است (سرعنوان در ص ۴۲۹۷). `/tmp` کانتینر پرونده‌ای از این گام ندارد.
 
 ### گام ۱۴.۴۸۵: access log ‏Traefik
 - **سنجش ساعت ۱۳:۱۵ تهران (۰۹:۴۵ UTC):** `sar` میزبان در ۱۳:۰۰ تا ۱۳:۴۰ حدود ۵۰٪ CPU آزاد، load ۲ تا ۳ و ۵ گیگابایت حافظۀ در دسترس نشان داد. MariaDB، Meilisearch و `coolify-proxy` هفت روز بی restart بالا بودند. لاگ Meilisearch در ۰۹:۲۰ تا ۱۰:۱۵ UTC هر دقیقه ۱۱ تا ۴۶ جستجوی موفق از اپ داشت (۰۹:۴۵: ‏۲۶). `application_deployment_queues` در Coolify استقرارها را در ۰۹:۲۹، ۰۹:۵۹، ۱۰:۱۰ و ۱۴:۵۸ UTC نشان داد.
@@ -15352,6 +15386,38 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - مسجد اعظم `01/BO27470@1.pdf`؛
     - صدر بازار ج ۳، کاخ گلستان ادبی و «آشنایی با چند نسخه».
 
+### گام ۱۴.۴۸۷: `reviews:queue-fankha-ocr`، `FankhaOcrFix` و `FankhaOcrReviewController`
+- **فهرست صف:** `database/data/fankha_ocr_review_step14_487.json`، ساختۀ `scripts/fankha_pdf_ocr_step14_449/review_queue.py` پیکره (`efd5da7`)، که از `fahares-sources/fankha/pdf-check` اجرا می‌شود: `python3 -I <پیکره>/scripts/fankha_pdf_ocr_step14_449/review_queue.py <پیکره> <خروجی>`.
+  - `words` (۲٬۲۵۱): ردیف‌های `UNSURE` در `judge/final.tsv` با `items.json`. هر ردیف `vol`، `page`، `text` (واژۀ متن)، `print` (شکل چاپ با `form()` در `judge/apply.py`)، `print_raw` و `left`/`right` دارد. `left`/`right` تا ۳۰ نویسه از متن پیکره پیش از اعمال (`e71cd0b^`) در همان سطر است.
+  - `headings` (۱۳۹ واژه در ۴۹ گروه): `judge/heading_kept.json`، گروه‌شده بر جفت واژه. ۸۸ تا «هیئت ← هیأت» است.
+  - `names` (۱۲۳): `fankha_ocr_names_review_step14_451.tsv` بی پنج ردیف `DROPPED` («قزنجائی/فرنجائی»، که گام ۱۴.۴۵۱ با تصویر بست).
+  - `shelfmarks` (۱۲۱): `fankha_ocr_shelfmark_taken_step14_452.tsv`.
+- **`reviews:queue-fankha-ocr {--apply} {--file=} {--export=}`** (`QueueFankhaOcrCommand`): برای هر ردیف یک `ManuscriptReview` می‌سازد، همه در یک تراکنش.
+  - `fankha_word`، با کلید `word:{id}` برای واژه‌ها و `heading:{متن}:{چاپ}` برای گروه سرعنوان. `suggestion` چنین است: `{list: unsure|heading, text, print, places: [{vol, page, left, right, line?}], source}`. `left`/`right` سرعنوان از خود سطر ● خوانده می‌شود. این نوع نسخه ندارد و `manuscript_id` تهی است.
+  - `fankha_name`، با کلید `name:{work|copy}:{id}:{واژه}`. برای کاتب، `manuscript_id` همان نسخه است. رکوردی که دیگر نیست صف نمی‌گیرد.
+  - `fankha_shelfmark`، با کلید `manuscript:{id}`. نسخه‌ای که شماره‌اش اکنون همان چاپ است صف نمی‌گیرد.
+  - کلیدی که هست، با هر وضعی، دست نمی‌خورد. اجرای آزمایشی برای هر واژه می‌شمارد که آیا در سایت جایی دارد.
+  - `--export=<tsv>` تصمیم‌های `fixed` و `kept` را برای پیکره می‌نویسد: `type، key، status، vol، page، text، reading، left، right، record، id، decided_at`، یک ردیف برای هر جای واژه.
+- **`App\Support\FankhaOcrFix`:**
+  - `fieldsOf(vol, page)`: متن صفحه (`source_pages` جلد فنخا)، مدخل‌های فنخایی که صفحه را در بر دارند (`page_start` تا `page_end`: `entry_text`، `copy_text`، `citation_text`)، و ستون‌های متنی اثرها و نسخه‌هایشان (همان ستون‌های `fahares:patch-text-words`، تنها آن‌ها که هنوز در جدول‌اند) و `manuscript_notes.text`. این‌ها نوشته نمی‌شوند و «why» می‌گیرند: مدخل `text_status = edited`، ستونی که `ProtectedColumns` نگه می‌دارد، و `author_name`/`scribe_name`.
+  - `hits()`: جای واژۀ کامل (پیش و پسش حرف، حرکت، تطویل، همزه یا ZWNJ نیست)، به شرطی که پنج حرف چسبیده به آن، بی فاصله و ZWNJ، از یک سو با `left`/`right` بخواند؛ همان قاعدۀ `site_patches.py` گام ۱۴.۴۵۱. فیلدی که واژه را بیش از یک بار دارد نوشته نمی‌شود.
+  - `writeWord()` در تراکنش فراخواننده با query builder می‌نویسد. برای هر رکورد یک لاگ `update` می‌گذارد (old/new تنها ستون‌های عوض‌شده، با `review: fankha_word:{id}` و `step: 14.487`). `rollbackUpdate` لاگ را با `forceFill` برمی‌گرداند، برای `SourcePage` و `SourceEntry` هم. کنترلر سپس `DerivedData::syncCopies`/`syncWorks` را صدا می‌زند.
+  - `writeName()` کار `fahares:fix-person-names` را برای یک مورد می‌کند: با `person`، نام شخص را (اگر واژه یک بار و کامل در آن باشد و نام محافظت نشده باشد) با `wrong_names` و `normalized_name` می‌نویسد؛ سپس نام خود رکورد را و ردیف نامش را در `work_people`/`manuscript_people`.
+  - `shelfmarkHolder()`: نسخۀ دیگر همان کتابخانه با همان شماره.
+  - `ProtectedColumns::for($class, $ids)`: پارامتر تازۀ `$ids` تنها لاگ‌های همان رکوردها را می‌خواند. بی آن، هر صفحۀ صف همۀ لاگ‌های `verify` را می‌خواند و اجرای آزمایشی دستور بیش از ۲ دقیقه طول کشید؛ با آن ۴۸ ثانیه.
+- **`FankhaOcrReviewController`** (`admin/fankha-ocr`، `can:suggestions.review`):
+  - `index(kind=word|name|shelfmark, view, list=unsure|heading)`.
+  - `fix(reading=print|typed, typed, person)`: شمارۀ نسخه از راه `SuggestionApplier` با فیلد `shelfmark` رجیستری نوشته می‌شود، با لاگ `verify`. اگر نسخۀ دیگری از کتابخانه آن شماره را داشته باشد، رد می‌شود. `decision` چنین است: `{reading, as, person, written[], left[]}`.
+  - `status(kept|deferred|open)`.
+  - تصویر برگه `storage/catalogs/fankha/vNN/pNNNN.webp` است. برای گروه سرعنوان دو برگۀ نخست نشان داده می‌شود و برگه‌های دیگر پیوندند.
+- `ReviewQueues`: «واژه‌های نامطمئن فنخا»، «نام‌های نامطمئن فنخا» و «شمارۀ نسخۀ گرفته‌شده» (گروه catalogues، soft). `ManuscriptReview::TYPES` سه نوع تازه گرفت.
+- **آزمون:** `FankhaOcrReviewTest` (۴ آزمون).
+  - واژه: اجرای آزمایشی، صف، اجرای دوباره، جاها، نوشتن در صفحه و مدخل و اثر و نسخه، کنار ماندن مدخل دستی و جای بی‌زمینه، بازگردانی صفحه از لاگ، و `--export`.
+  - خوانش نوشته‌شده و «متن درست است».
+  - نام با شخص.
+  - شمارۀ نسخۀ گرفته‌شده که پس از آزاد شدن نوشته می‌شود.
+- **«ي/ك» در نوشتۀ آزاد فهرست‌نگار (سنجش روی پیکره `8aa2711`):** حدود ۶۰۰ هزار واژه با «ي» یا «ك» عربی، تقریباً همه در نقل عربی. واژه‌هایی که تنها فارسی‌اند (با پ، چ، ژ یا گ، یا «كه»، «اين»، «كرده» و مانند این‌ها) ۱٬۳۹۱ جا در حدود ۷۴۰ سطرند. از این‌ها ۳۸۴ سطر آغاز و انجام است، که نقل خود نسخه است و حروفش می‌ماند. ۳۳۰ سطر نوشتۀ آزاد است و ۱۶ سطر سرنسخه. سطرها با آغازشان دسته شدند: ●، «آغاز»، «انجام»، شمارۀ نسخه، یا جز آن.
+
 ### گام ۱۴.۴۸۸: `explicit_tails_step14_488.json`
 - **`fankha_v2_db_compare.py` (corpus):** پرس‌وجوی آثار جلد را از `source_entries` (`legacy_type = 'work'`، `fe.volume_number`) می‌خواند، چون `works.volume_number` دیگر نیست. `bibliography` تهی خوانده می‌شود. پرس‌وجوی نسخه‌ها `fe.copy_text`، `fe.entry_number` و `ce.citation_text` (مدخل `fankha_citation` با `legacy_index = 0`) را می‌خواند. خروجی روی `fahares_prod` (پشتیبان ۹ آذر) در پوشۀ موقت نشست: `explicit_text` به‌ترتیب `trimmed` ۵۴۸، `trimmed_inner` ۱۶۴ و `emptied` ۳۳۵.
 - **`fankha_v2_explicit_tail_lines_export.py` (corpus):**
@@ -15364,6 +15430,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `metadata.explicits` و `editorial_notes` مانند گام ۱۴.۱۶۰.
   - شمارش: `cut lines (moved)` ۷۱، `cut lines (dropped)` ۴۳، `cut same line (moved)` ۲۹، `no note to cut` ۵۴۵، `metadata list differs` ۱۶، `in text_excerpts` ۸.
 - **اجرا:** `php artisan fahares:rebuild-copies --file=database/data/explicit_tails_step14_488.json`، سپس `--apply`. روی `fahares_prod`: `write 143`، `pointers_linked=3`، دو نسخه به مجلد فهرست پیوند دوباره خوردند. اجرای دوم: `already 143`.
+- **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان `id`، `explicit_text` و `metadata` هر ۱۴۳ ردیف را tinker مستقیم به این دستگاه فرستاد: `fahares-sources/backups/step13/step14_488_explicits_before.jsonl` (md5 `eaad2a68…`)، بی فایلی در کانتینر. اجرای آزمایشی: `write 143`. `--apply`: `pointers_linked=3`، دو نسخه پیوند دوباره به مجلد. اجرای دوم: `already 143`.
 
 ### گام ۱۴.۴۸۹: `works:lift-description-authors`
 - **یافتن:** `works.description regexp '^[^\n]{2,120}\n[ \t]*[a-zA-Zā…(][^\n]*(\n|$)'` و سطر دوم بی حرف فارسی: ۵۸ اثر روی `fahares_prod`.
@@ -15375,6 +15442,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `second_author`: ردیف `author` در `max(position) + 1`، اگر همان شخص یا نام نباشد. اگر اثر ردیف پدیدآور نداشته باشد، نخست ردیفی از `author_name` در `position` ۰ ساخته می‌شود. `recountContributions()` و `searchable()` برای شخص.
   - ممیزی: `corpus_update` با `old_values`/`new_values` و `category`.
 - **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
+- **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان ۵۴ ردیف `works` (`description`، `author_name`، `author_id`، `has_other_authors`) و ۴۷ ردیف `work_people` آن‌ها، مستقیم به `fahares-sources/backups/step13/step14_489_works_before.jsonl` (md5 `b32b7eae…`). اجرای آزمایشی و `--apply` شمارش تمرین را داشتند (`second_author` ۲۲ با شخص و ۱۱ با نام، `trim` ۱۸، `author` ۱ و ۲). اجرای دوم: `already 54`.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
 
 ### گام ۱۴.۴۹۴: `fankha_bibliography.py` و `sources:import-bibliography-names`
@@ -15415,3 +15483,37 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - منبع با عنوان نزدیک؛
   - سازگاری جدول با `config/bibliography.php`؛
   - `pattern()`.
+### گام ۱۴.۴۹۰: `SuggestionRegistry::unseenSourceFields`
+- `SuggestionRegistry::unseenSourceFields($record)`: برای رکوردی با `HasSourceEntries`، نام فیلدهای `fankha_page` (مدخل `is_primary`) و `source_entry_{id}` (کارت‌ها) که `SourceVisibility::forViewer()->shows($source, $seesFirstHand)` برایشان نادرست است. `components/suggest/desk.blade.php` آن‌ها را از `recordFields` کم می‌کند. `recordFields` و سنجش پیشنهاد فرستاده‌شده دست نخوردند.
+- `components/source/page-card.blade.php`: متن و `title` دکمۀ برگه «دیدن برگه»؛ متغیر `$name` برداشته شد. آزمون: `CatalogReferencesTest` (مهمان هیچ «فنخا» نمی‌بیند؛ ویراستار «نشانی در فنخا» را دارد).
+
+### گام ۱۴.۴۹۲: `reviews:queue-dedications` و `DedicationNameController`
+- `reviews:queue-dedications {--apply} {--show=15}` (`QueueDedicationNamesCommand`)، در یک تراکنش. سطرهای `work_people` با `role IN (dedicatee, commissioner)`، `person_id IS NULL`، `suggestion_id IS NULL` و `name` پر را با `key()` گروه می‌کند. `key()` همان `LinkNamedAuthorsCommand::key(PersonNameMatcher::clean(name))` است.
+  - هر نام یک `PersonReview` از نوع تازۀ `dedication_name` می‌گیرد، با کلید `QueueLeftoversCommand::nameKey()` (`name:{key}`). `tier` برابر `namesake|namesakes|near|null` است.
+  - `candidates()`: اشخاصی که `name`شان یکی از نگارش‌هاست، به ترتیب `works_count` و `manuscripts_count` و تا ۱۰ نفر. اگر نباشند، تا ۵ نفر از نمایۀ `PersonNameMatcher::ids()`.
+  - `suggestion` چنین است: `{name, spellings, row_ids, candidates, source: step 14.492}`. مورد باز در اجرای دوباره `row_ids` و `spellings` تازه را می‌افزاید، و مورد بسته دست نمی‌خورد.
+- `DedicationNameController` (`admin/dedication-names`، `can:structure.link`)، به الگوی `AuthorNameController`:
+  - `index`: ترتیب با `JSON_LENGTH(person_ids) > 0 DESC` و سپس شمار `row_ids`.
+  - `link(person_id, row_ids[])`.
+  - `create(name, death_year_hijri?, century_hijri?, row_ids[])`: افزون بر آن `people.edit` می‌خواهد و از `RecordCreator::createPerson` می‌سازد.
+  - `status(kept|deferred|open)`؛ «نام بماند» سطرها را در `decision.kept_row_ids` نگه می‌دارد.
+  - `openRows()`: `row_ids`ی که هنوز نقش تقدیم یا سفارش، `person_id IS NULL` و `suggestion_id IS NULL` دارند.
+  - پیوند در `tie()` است. سطر `person_id` را می‌گیرد و `name` تهی می‌شود، با لاگ `update` روی `WorkPerson` که old آن `{person_id: null, name}` است و `rollbackUpdate` بازش می‌گرداند. اگر اثر همان شخص را در همان نقش داشته باشد، سطر نام حذف می‌شود، با لاگ `verify` روی `Work` که old آن `{removed_person_role}` است و `rollbackVerify` آن را بازمی‌گرداند. `RecountsPerson` شمارها را به‌روز می‌کند و اثر دوباره نمایه می‌شود.
+- `ReviewQueues`: «تقدیم‌شده بی‌شخص» (people، soft). آزمون: `DedicationNameQueueTest`.
+
+### گام ۱۴.۴۹۳: `database/data/cut_pages_step14_493.php`
+- **یافتن:** مأخذهایی با `source_id` و `page_start` که `citation_text` آن‌ها با `REGEXP CONCAT('[-: ]', page_start, '[0-9]+ *\\]')` جور است. روی رونوشت ۱۰ آذر و در تولید ۳۱ ارجاع، همه `text_status = none`.
+- **قاعده:** جاهای ارجاع با `(\d*)\s*-\s*(\d+)` خوانده می‌شوند. جلد هر جا یا تهی است («ف: -1680») یا برابر جلد مأخذ (`volume_number`، وگرنه جلد `source_volume_id`). نشانی تازه پذیرفته است اگر:
+  - درست یک جا صفحه‌ای داشته باشد بلندتر از `page_start` که با آن آغاز شود؛
+  - هیچ جایی خود `page_start` نباشد؛
+  - صفحه در بازۀ `page_first..page_last` جلد باشد، اگر بازه ثبت شده است.
+  - تنها `page_start` نوشته می‌شود (`page_end` و `shelfmark_page` هر ۳۱ تهی بودند)، با `AuditLog` `update` و `command = cut_pages_step14_493`. با `PREVIEW=1` تنها گزارش می‌دهد.
+- **تمرین روی `fahares_prod`:** «set 20 pages; left 10»، و اجرای دوم «set 0». منبع‌ها: ۱۰۰۰۳۰ (مجلس، ج ۱۰) ۷، ۱۰۰۰۰۷ ۶، ۱۰۰۰۹۸ ۳، و ۱۰۰۰۲۶، ۱۰۰۰۲۷، ۱۰۰۰۵۴، ۱۰۰۰۶۰، ۱۰۰۰۶۹ و ۱۰۰۰۷۴ هر کدام ۱. مانده‌ها:
+  - ۱۰۰۰۳۵ (فیلم‌ها) ۶: «3 - 1 و 18» که دو جاست، «1-24 و 2-245»، و «2-1777» بیرون از ج ۲ (۲–۳۴۸)؛
+  - مجلس ج ۱۵ «2681» ۳، که جلد ۱–۳۸۶ است؛
+  - رشت و همدان «1161» ۱، زیر ۱۲۴۲.
+  - تصویر برگه: مجلس ج ۱۰ ص ۲۰۴۰ «۸- تحریر اکرمانالاووس» (#۴۵۰۸۸۶، ۳۹۳۴/۸) و رشت و همدان ص ۱۶۸۰ «قرآن [۱۰]» (#۶۲۱۵۳۶).
+- **اجرای پروداکشن (۱۰ آذر ۱۴۰۵، به اجازۀ کاربر؛ `prod-run` با نام `compassionate-agnesi-015cad`):**
+  - **پشتیبان:** ۳۱ ردیف (`id`، `source_id`، `source_volume_id`، `volume_number`، `page_start`، `page_end`، `text_status` و `citation_text`)، از خروجی tinker یکراست روی این دستگاه: `../fahares-sources/backups/step13/step14_493_cut_pages_before.json.gz` (md5 `bf191dc017e22fbc695ed06dc5e84b44`).
+  - **اجرا:** پرونده هنوز منتشر نشده بود، پس درون همان قفل با `tar | prod-run` به `/tmp/c493` رفت و پس از اجرا پاک شد. پیش‌نمایش و اجرا برابر تمرین بودند: «set 20 pages; left 10». اجرای دوم «set 0» داد.
+  - **وارسی:** `/m/65591` برگۀ `majlis/v10/p2040` را باز می‌کند و `/m/236289` برگۀ `rasht-hamedan/v01/p1680` را.
