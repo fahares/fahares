@@ -16,7 +16,7 @@
         <input type="text" name="title" id="{{ $key }}_title" value="{{ $item?->title }}" class="{{ $input }}" placeholder="مثلاً: کتابدار کتابخانۀ …">
     </div>
     <fieldset class="sm:col-span-2">
-        <legend class="{{ $label }}">دسته‌ها <span class="font-normal text-muted">(یک یا چند؛ نام زیر هر دستۀ برگزیده نمایش داده می‌شود)</span></legend>
+        <legend class="{{ $label }}">دسته‌ها <span class="font-normal text-muted">(یک یا چند؛ کنار نام در صفحه نوشته می‌شوند)</span></legend>
         <div class="flex flex-wrap gap-x-5 gap-y-2">
             @foreach(\App\Models\Acknowledgment::CATEGORIES as $value => $text)
                 <label class="inline-flex items-center gap-2 cursor-pointer">

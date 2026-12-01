@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * A person or institution thanked on the «سپاس‌گزاری» page (step 14.499). The admin enters each one in the panel;
  * only visible ones are shown, so a name waits there until its owner has agreed to be named.
- * One may belong to several categories and is then shown under each (step 14.501). The order is the admin's, one
+ * One may belong to several categories (step 14.501); the page shows it once, with them as labels (step 14.503). The order is the admin's, one
  * order for the whole list: a new one goes to the top.
  */
 class Acknowledgment extends Model

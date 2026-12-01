@@ -15668,3 +15668,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - مدل: cast `array`، `inCategory($key)` و `category_labels` به ترتیب `CATEGORIES`. `PageController::thanks` هر دسته را با `inCategory` از همۀ نام‌های نمایان پر می‌کند.
 - پنل: `categories` آرایه‌ای با دست‌کم یک عضو است و به ترتیب `CATEGORIES` و بی‌تکرار ذخیره می‌شود. `position` اکنون یک ترتیب برای کل فهرست است: نام تازه `min - 1` می‌گیرد و `move` در کل فهرست جابه‌جا می‌کند. لاگ ممیزی مقدارهای cast‌شده را نگه می‌دارد (دسته‌ها آرایه، تاریخ `Y-m-d`) تا `rollbackUpdate` با `forceFill` درست برگرداند.
 - **آزمون:** `ThanksPageTest`: نام دودسته‌ای دوبار در صفحه، و ترتیب و بی‌تکراری دسته‌ها و لاگ آن‌ها در ویرایش.
+
+### گام ۱۴.۵۰۳: صفحۀ سپاس‌گزاری بی‌گروه
+- `PageController::thanks` نام‌های نمایان را با `ordered()` به `pages.thanks` می‌دهد (`$items`، نه `$groups`). هر `li` شناسۀ `ack{id}` و برچسب‌های `category_labels` را دارد. سرفصل دسته‌ها برداشته شد.
+- **آزمون:** `ThanksPageTest`: نام دودسته‌ای یک بار با هر دو برچسب، و ترتیب `position` بی‌توجه به دسته.
