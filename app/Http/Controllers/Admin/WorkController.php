@@ -103,7 +103,7 @@ class WorkController extends Controller
             'composition_place' => 'nullable|string|max:300',
             'subject_summary' => 'nullable|string|max:500',
             'language_summary' => 'nullable|string|max:500',
-            'work_form' => 'nullable|string|max:100',
+            'work_form' => ['nullable', \Illuminate\Validation\Rule::in(array_keys(\App\Support\SearchFilters::WORK_FORMS))],
             'incipit_text' => 'nullable|string|max:5000',
             'explicit_text' => 'nullable|string|max:5000',
             'description' => 'nullable|string|max:20000',

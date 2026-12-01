@@ -98,6 +98,7 @@ class ConvertSuggestionTest extends TestCase
             'boolean' => 'بله',
             'integer' => '5',
             'hijri_date' => '۱۰۹۵ق',
+            'choice' => $field['options'][array_key_last($field['options'])],
             default => 'مقدار تازه',
         };
     }
