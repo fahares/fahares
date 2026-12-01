@@ -412,6 +412,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::post('/author-names/{review}/link', [\App\Http\Controllers\Admin\AuthorNameController::class, 'link'])->name('author-names.link');
         Route::post('/author-names/{review}/create', [\App\Http\Controllers\Admin\AuthorNameController::class, 'create'])->name('author-names.create');
         Route::post('/author-names/{review}/status', [\App\Http\Controllers\Admin\AuthorNameController::class, 'status'])->name('author-names.status');
+        // A dedicatee or commissioner of the «اهدا / به درخواست» field with no person of the site (step 14.492, backlog item 35)
+        Route::get('/dedication-names', [\App\Http\Controllers\Admin\DedicationNameController::class, 'index'])->name('dedication-names.index');
+        Route::post('/dedication-names/{review}/link', [\App\Http\Controllers\Admin\DedicationNameController::class, 'link'])->name('dedication-names.link');
+        Route::post('/dedication-names/{review}/create', [\App\Http\Controllers\Admin\DedicationNameController::class, 'create'])->name('dedication-names.create');
+        Route::post('/dedication-names/{review}/status', [\App\Http\Controllers\Admin\DedicationNameController::class, 'status'])->name('dedication-names.status');
 
         // An entry of a work's related works, and the work of the site it may name (backlog item 6, step 14.274)
         Route::get('/work-entry-links', [\App\Http\Controllers\Admin\WorkEntryLinkController::class, 'index'])->name('work-entry-links.index');
