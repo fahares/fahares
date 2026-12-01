@@ -15556,3 +15556,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - منبع با عنوان نزدیک؛
   - سازگاری جدول با `config/bibliography.php`؛
   - `pattern()`.
+
+### گام ۱۴.۴۹۷: `Work::getWorkFormLabelAttribute`
+- `SearchFilters::WORK_FORMS[$work_form] ?? $work_form`، و `null` برای قالب تهی. جای `{{ $work->work_form }}` در `works/show` (تراشه و `x-ui.meta`)، `people/show` و `subjects/show` و جای `$validWorkForms[...]` در `search.blade.php` نشست. `$validWorkForms` از `SearchController` برداشته شد.
+- فیلد پیشنهاد `work_form` (`SuggestionRegistry`) همچنان `input: text` است و `current` و `prefill` آن کد خام است.
+- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`.
