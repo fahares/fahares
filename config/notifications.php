@@ -74,6 +74,12 @@ return [
             'roles' => ['*'],
             'channels' => ['database' => true, 'mail' => true, 'webpush' => false, 'telegram' => false],
         ],
+        // The submitter edited a suggestion, or reopened a rejected one by editing it (backlog item 33)
+        'suggestion.edited' => [
+            'label' => 'ویرایش پیشنهاد به دست پیشنهاددهنده',
+            'permission' => 'suggestions.review',
+            'channels' => ['database' => true, 'mail' => true, 'webpush' => false, 'telegram' => false],
+        ],
         'suggestion.replied' => [
             'label' => 'پاسخ پیشنهاددهنده به پرسش داور',
             'permission' => 'suggestions.review',

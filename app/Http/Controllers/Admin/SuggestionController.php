@@ -205,6 +205,7 @@ class SuggestionController extends Controller
         // An alternative reading can later be adopted; anything else is reviewed once
         $promoting = $suggestion->status === 'approved' && $suggestion->standing === 'alternative';
         abort_unless($suggestion->status === 'pending' || $promoting, 409, 'این پیشنهاد پیش‌تر داوری شده است.');
+        $this->guardRevision($request, $suggestion);
 
         // An answer of «تصحیح جمعی» on people, or a vote on a machine's guess (step 14.417), is decided with its item in
         // the panel's queue, which settles it
@@ -692,6 +693,7 @@ class SuggestionController extends Controller
     public function saveNote(Request $request, FieldSuggestion $suggestion)
     {
         abort_unless($suggestion->kind === 'note' && in_array($suggestion->status, ['pending', 'approved', 'withdrawn'], true), 404);
+        $this->guardRevision($request, $suggestion);
         $validated = $request->validate([
             'note' => 'nullable|array',
             'remove_files' => 'nullable|array',
@@ -761,6 +763,7 @@ class SuggestionController extends Controller
     public function resolveFeedback(Request $request, FieldSuggestion $suggestion)
     {
         abort_unless($suggestion->kind === 'feedback' && $suggestion->status === 'pending', 404);
+        $this->guardRevision($request, $suggestion);
         $validated = $request->validate(['public_note' => 'nullable|string|max:2000', 'admin_notes' => 'nullable|string|max:1000']);
         $suggestion->update([
             'status' => 'approved',
@@ -1207,6 +1210,7 @@ class SuggestionController extends Controller
     public function convert(Request $request, FieldSuggestion $suggestion)
     {
         abort_unless($suggestion->status === 'pending', 409, 'فقط پیشنهاد در انتظار داوری را می‌توان تبدیل کرد.');
+        $this->guardRevision($request, $suggestion);
         $validated = $request->validate([
             'kind' => ['required', Rule::in(SuggestionRegistry::KINDS)],
             'target_type' => ['required_unless:kind,feedback', 'nullable', Rule::in(array_keys(SuggestionRegistry::TYPES))],
@@ -1445,6 +1449,20 @@ class SuggestionController extends Controller
      * one is first undone on the record through its audit log, which also reopens it (a promoted
      * alternative goes back to being an alternative). The submitter's earlier notice is not recalled.
      */
+    /**
+     * The submitter edits a suggestion until it is approved (backlog item 33): a decision taken on the page of an
+     * older text is refused, and the reviewer sees the new one. Forms without the field (older pages) are let through.
+     */
+    private function guardRevision(Request $request, FieldSuggestion $suggestion): void
+    {
+        if ($request->filled('revision') && (int) $request->input('revision') !== (int) $suggestion->revision) {
+            $message = 'پیشنهاددهنده در این میان این پیشنهاد را ' . ($suggestion->status === FieldSuggestion::RETRACTED ? 'پس گرفته' : 'ویرایش کرده') . ' است؛ نسخۀ تازه را ببینید و دوباره تصمیم بگیرید.';
+            throw new \Illuminate\Http\Exceptions\HttpResponseException($request->expectsJson()
+                ? response()->json(['message' => $message], 409)
+                : redirect()->route('admin.suggestions.show', $suggestion)->with('error', $message));
+        }
+    }
+
     public function reopen(Request $request, FieldSuggestion $suggestion)
     {
         abort_unless(in_array($suggestion->status, ['approved', 'rejected'], true), 409, 'فقط پیشنهاد تأییدشده یا ردشده را می‌توان بازگرداند.');
@@ -1519,6 +1537,7 @@ class SuggestionController extends Controller
 
     public function reject(Request $request, FieldSuggestion $suggestion)
     {
+        $this->guardRevision($request, $suggestion);
         $validated = $request->validate([
             'admin_notes' => 'nullable|string|max:1000',
             'public_note' => 'nullable|string|max:2000',

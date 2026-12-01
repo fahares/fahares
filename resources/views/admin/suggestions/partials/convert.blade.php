@@ -49,6 +49,7 @@
 
     <form action="{{ route('admin.suggestions.convert', $suggestion) }}" method="POST" class="mt-4 space-y-3" x-data="convertDesk(@js($setup))">
         @csrf
+        @include('admin.suggestions.partials.revision-field')
         @if($errors->hasAny($errorKeys) || $errors->has('note.*'))
             <div class="px-4 py-3 bg-surface border border-s-4 border-cinnabar/50 text-cinnabar font-bold">{{ $errors->first() }}</div>
         @endif

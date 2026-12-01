@@ -33,6 +33,7 @@
         <x-slot:approve>
             <form action="{{ route('admin.suggestions.resolve', $suggestion) }}" method="POST" class="space-y-3">
                 @csrf
+                @include('admin.suggestions.partials.revision-field')
                 <textarea name="public_note" rows="3" placeholder="پاسخ به فرستنده (برای او فرستاده می‌شود؛ اختیاری)" aria-label="پاسخ به فرستنده" class="{{ $input }}"></textarea>
                 <input type="text" name="admin_notes" placeholder="یادداشت داخلی (فقط داوران)" aria-label="یادداشت داخلی" class="{{ $input }}">
                 <p class="px-3 py-2 bg-paper border border-line text-xs text-ink leading-6" data-approve-summary><b>با این کار:</b> بازخورد «رسیدگی‌شده» ثبت می‌شود و پاسخ، اگر نوشته شود، برای فرستنده می‌رود.</p>
@@ -41,6 +42,7 @@
         </x-slot:approve>
         <x-slot:reject>
             <form action="{{ route('admin.suggestions.reject', $suggestion) }}" method="POST" class="space-y-3">
+                @include('admin.suggestions.partials.revision-field')
                 @csrf
                 <textarea name="public_note" rows="2" placeholder="توضیح برای فرستنده (اختیاری)" aria-label="توضیح برای فرستنده" class="{{ $input }}"></textarea>
                 <input type="text" name="admin_notes" placeholder="یادداشت داخلی (فقط داوران)" aria-label="یادداشت داخلی" class="{{ $input }}">

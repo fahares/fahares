@@ -17,6 +17,7 @@
         'edit' => ['ویرایش اعمال شد', 'bg-stone-100 dark:bg-stone-800 text-ink/80 border-line-strong'],
         'published' => ['منتشر شد', 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/60'],
         'converted' => ['تبدیل شد', 'bg-sky-50 dark:bg-sky-950/30 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-900/60'],
+        'retracted' => ['پس گرفته‌اید', 'bg-stone-100 dark:bg-stone-800 text-ink/80 border-line-strong'],
         'withdrawn' => ['برداشته شد', 'bg-stone-100 dark:bg-stone-800 text-ink/80 border-line-strong'],
         'undone' => ['بازگردانده شد', 'bg-stone-100 dark:bg-stone-800 text-ink/80 border-line-strong'],
         'approved' => ['رسیدگی شد', 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/60'],
@@ -64,7 +65,7 @@
                     @else
                         <span class="font-bold text-muted">رکورد دیگر وجود ندارد (شاید ادغام شده است)</span>
                     @endif
-                    <div class="text-[11px] text-muted">#{{ $s->id }} · {{ $s->field_label }} · فرستاده در {{ $date($s->created_at) }}@if($s->reviewed_at) · داوری در {{ $date($s->reviewed_at) }}@endif</div>
+                    <div class="text-[11px] text-muted">#{{ $s->id }} · {{ $s->field_label }} · فرستاده در {{ $date($s->created_at) }}@if($s->edited_at) · ویرایش در {{ $date($s->edited_at) }}@endif @if($s->reviewed_at) · داوری در {{ $date($s->reviewed_at) }}@endif</div>
                 </div>
                 <span class="{{ $pill }} {{ $statusClass }} shrink-0">{{ $statusLabel }}</span>
             </div>
@@ -97,6 +98,31 @@
                         <p class="text-ink/80 whitespace-pre-line break-words"><span class="font-bold text-muted">پرسش داور:</span> {{ \Illuminate\Support\Str::limit($lastQuestion->body, 300) }}</p>
                     @endif
                     <a href="{{ route('my.messages.show', $s->thread) }}" class="inline-block text-xs font-bold text-cinnabar hover:underline">{{ $s->awaiting_reply_since ? 'منتظر پاسخ شما؛ پاسخ دهید' : 'دیدن گفت‌وگو' }} ←</a>
+                </div>
+            @endif
+
+            {{-- Until approval the submitter edits it, and takes it back while it waits (backlog item 33) --}}
+            @if($s->editableBy(auth()->user()))
+                @php $editUrl = \App\Http\Controllers\MySuggestionsController::editUrl($s); @endphp
+                <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-line text-xs" data-suggestion-actions x-data="{ editing: false }">
+                    @if($editUrl)
+                        <a href="{{ $editUrl }}" class="px-3 py-1.5 rounded-sm border border-line-strong font-bold text-cinnabar hover:border-cinnabar" data-edit-suggestion>{{ $s->status === 'pending' ? 'ویرایش' : 'ویرایش و ارسال دوباره' }}</a>
+                    @elseif($s->kind === 'feedback')
+                        <button type="button" @click="editing = !editing" class="px-3 py-1.5 rounded-sm border border-line-strong font-bold text-cinnabar hover:border-cinnabar cursor-pointer" data-edit-suggestion>{{ $s->status === 'pending' ? 'ویرایش' : 'ویرایش و ارسال دوباره' }}</button>
+                    @endif
+                    @if($s->retractableBy(auth()->user()))
+                        <form action="{{ route('my.suggestions.retract', $s) }}" method="POST" onsubmit="return confirm('این پیشنهاد پس گرفته شود؟ بعداً با ویرایش می‌توانید دوباره بفرستیدش.')">
+                            @csrf
+                            <button type="submit" class="px-3 py-1.5 rounded-sm text-muted hover:text-ink hover:bg-paper font-bold cursor-pointer" data-retract-suggestion>پس گرفتن</button>
+                        </form>
+                    @endif
+                    @if($s->kind === 'feedback')
+                        <form x-show="editing" x-cloak action="{{ route('my.suggestions.update', $s) }}" method="POST" class="basis-full space-y-2">
+                            @csrf
+                            <textarea name="suggested_value" rows="4" required minlength="5" maxlength="5000" class="w-full p-2 rounded-lg border border-line-strong bg-paper text-ink">{{ old('suggested_value', $s->suggested_value) }}</textarea>
+                            <button type="submit" class="px-3 py-2 rounded-sm bg-cinnabar text-on-cinnabar hover:opacity-90 font-bold">{{ $s->status === 'pending' ? 'ذخیرۀ ویرایش' : 'ذخیره و ارسال دوباره' }}</button>
+                        </form>
+                    @endif
                 </div>
             @endif
 

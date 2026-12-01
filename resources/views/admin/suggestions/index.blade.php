@@ -20,12 +20,14 @@
     $statusChip = function ($sug) {
         return match (true) {
             $sug->status === 'pending' && $sug->awaiting_reply_since => ['منتظر پاسخ', 'default'],
+            $sug->status === 'pending' && $sug->edited_at && $sug->edited_at >= ($sug->reviewed_at ?? $sug->created_at) && $sug->revision > 0 && ! $sug->reply_state => ['ویرایش شد', 'good'],
             $sug->status === 'pending' && $sug->reply_state === 'answered' => ['پاسخ داد', 'good'],
             $sug->status === 'pending' && $sug->reply_state === 'unanswered' => ['بی‌پاسخ ماند', 'accent'],
             $sug->status === 'pending' => ['در انتظار', 'accent'],
             $sug->status === 'approved' => [$sug->kind === 'note' ? 'منتشر شد' : (! empty($sug->payload['direct']) ? 'اقدام مستقیم' : ($sug->standing_label ?? 'تأیید شد')), 'good'],
             $sug->status === 'converted' => ['تبدیل شد', 'default'],
             $sug->status === 'withdrawn' => ['برداشته شد', 'default'],
+            $sug->status === 'retracted' => ['پس گرفته شد', 'default'],
             $sug->status === 'undone' => ['اقدام مستقیم، بازگردانده شد', 'default'],
             default => ['رد شد', 'default'],
         };

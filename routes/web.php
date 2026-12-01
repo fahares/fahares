@@ -203,6 +203,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/settings/profile/avatar', [ProfileController::class, 'updateAvatar'])->middleware('throttle:20,60')->name('profile.avatar');
     Route::delete('/settings/profile/avatar', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
     Route::post('/my/suggestions/{suggestion}/credit', [MySuggestionsController::class, 'credit'])->name('my.suggestions.credit');
+    // The submitter edits a suggestion until it is approved, or takes it back while it waits (backlog item 33)
+    Route::post('/my/suggestions/{suggestion}/edit', [MySuggestionsController::class, 'update'])->middleware('throttle:30,60')->name('my.suggestions.update');
+    Route::post('/my/suggestions/{suggestion}/retract', [MySuggestionsController::class, 'retract'])->name('my.suggestions.retract');
     // Letters with the site's staff (backlog item 91)
     Route::get('/my/messages', [\App\Http\Controllers\MessagesController::class, 'index'])->name('my.messages');
     Route::get('/my/messages/{thread}', [\App\Http\Controllers\MessagesController::class, 'show'])->name('my.messages.show');
