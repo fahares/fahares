@@ -198,7 +198,9 @@ class ImportCatalogueCopiesTest extends TestCase
         $data = [
             'library' => ['slug' => $slug, 'name' => 'کینگز کالج آزمون', 'city' => 'کمبریج', 'country' => 'بریتانیا', 'full_name' => 'کتابخانۀ کینگز کالج آزمون'],
             'copies' => [
-                $online('Pote 1', 11952, ['title' => 'ارشاد السالکین', 'author_name' => 'یوسف گردیزی', 'language' => 'فارسی', 'key' => 'fihrist:work_1']),
+                $online('Pote 1', 11952, ['title' => 'ارشاد السالکین', 'author_name' => 'یوسف گردیزی', 'language' => 'فارسی', 'key' => 'fihrist:work_1',
+                    'transliteration' => 'eršād-os sālekīn']) + ['fihrist' => ['record' => 'manuscript_11952', 'title' => 'Irshād al-Sālikīn',
+                        'author' => 'Gardīzī, Yūsuf', 'summary' => '1 copy of Irshād al-Sālikīn.', 'subjects' => ['Sufism']]],
                 $online('Pote 2', 11953, ['slug' => $this->riaz->slug, 'method' => 'title_author']),
                 $online('Pote 31(1)', 11954, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
                 $online('Pote 31(2)', 11955, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
@@ -218,12 +220,18 @@ class ImportCatalogueCopiesTest extends TestCase
         $one = $copies['Pote 1'];
         $this->assertSame(['online', 'https://www.fihrist.org.uk/catalog/manuscript_11952'], [$one->provenance()['kind'], $one->provenance()['url']]);
         $this->assertSame(1081, $one->copy_date_hijri_year);
+        // the record in the catalogue's own words, beside the provenance; the new work's transliteration in the site's scheme
+        $this->assertSame(['Irshād al-Sālikīn', ['Sufism']], [$one->metadata['fihrist']['title'], $one->metadata['fihrist']['subjects']]);
+        $this->assertSame('online', $one->metadata['provenance']['kind']);
+        $this->assertSame('eršād-os sālekīn', $one->work->transliteration);
+        $this->assertNull($copies['Pote 2']->metadata['fihrist'] ?? null);
         $this->assertSame($this->riaz->id, $copies['Pote 2']->work_id);
         $this->assertSame($copies['Pote 31(1)']->work_id, $copies['Pote 31(2)']->work_id);
         $this->assertSame(2, Work::find($copies['Pote 31(1)']->work_id)->manuscripts_count);
 
         $this->followingRedirects()->get(route('manuscripts.show', $one->id))->assertOk()
-            ->assertSee('https://www.fihrist.org.uk/catalog/manuscript_11952', false)->assertSee('دیدن در فهرست برخط کتابخانه');
+            ->assertSee('https://www.fihrist.org.uk/catalog/manuscript_11952', false)->assertSee('دیدن در فهرست برخط کتابخانه')
+            ->assertSee('آوانویسی در Fihrist')->assertSee('Irshād al-Sālikīn — Gardīzī, Yūsuf');
 
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
             ->expectsOutputToContain('0 copies made (0 under new works), 4 unchanged.');

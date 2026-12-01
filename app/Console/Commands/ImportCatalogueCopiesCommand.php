@@ -129,6 +129,11 @@ class ImportCatalogueCopiesCommand extends Command
                     continue;
                 }
                 $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
+                // the record in the online catalogue's own words (Fihrist's LC romanization and English prose), kept
+                // beside the provenance for an English site and for search; the page shows its romanized title
+                if (! empty($copy['fihrist'])) {
+                    $manuscript->update(['metadata' => ['fihrist' => $copy['fihrist']] + ($manuscript->metadata ?? [])]);
+                }
                 if ($isNew) {
                     $this->describeWork($manuscript, $copy, $records);
                     if ($key !== null) {
@@ -242,6 +247,8 @@ class ImportCatalogueCopiesCommand extends Command
             'subject_summary' => $work['subject'] ?? null,
             'language_summary' => isset($work['language']) ? str_replace(' و ', '، ', $work['language']) : null,
             'description' => $work['description'] ?? null,
+            // in the site's own scheme, turned from the catalogue's (Fihrist: LC romanization, step 14.498)
+            'transliteration' => $work['transliteration'] ?? null,
         ], fn ($v) => $v !== null && $v !== ''));
         $records->linkTerms($model);
         $model->searchable();

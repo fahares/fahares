@@ -286,6 +286,13 @@
                     <div class="space-y-1 pb-4 border-b border-line last:border-b-0 last:pb-0" data-provenance="{{ $provenance['kind'] }}">
                         <div class="text-xs text-muted">منبع اطلاع</div>
                         <p class="text-sm font-bold text-ink leading-6">{{ Fa::digits($provenance['label']) }}</p>
+                        {{-- the online catalogue's own romanization of the title and author (Fihrist, step 14.498) --}}
+                        @if($romanized = array_filter([$manuscript->metadata['fihrist']['title'] ?? null, $manuscript->metadata['fihrist']['author'] ?? null]))
+                            <div class="text-xs text-muted leading-6" data-provenance-romanized>
+                                <div>آوانویسی در Fihrist:</div>
+                                <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $romanized) }}</div>
+                            </div>
+                        @endif
                         @if($provenance['url'])
                             <a href="{{ $provenance['url'] }}" target="_blank" rel="nofollow noopener" class="inline-block text-xs font-bold text-cinnabar hover:underline" data-provenance-link>دیدن در فهرست برخط کتابخانه ↗</a>
                         @endif
