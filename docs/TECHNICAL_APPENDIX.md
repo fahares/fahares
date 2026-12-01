@@ -15466,6 +15466,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان ۵۴ ردیف `works` (`description`، `author_name`، `author_id`، `has_other_authors`) و ۴۷ ردیف `work_people` آن‌ها، مستقیم به `fahares-sources/backups/step13/step14_489_works_before.jsonl` (md5 `b32b7eae…`). اجرای آزمایشی و `--apply` شمارش تمرین را داشتند (`second_author` ۲۲ با شخص و ۱۱ با نام، `trim` ۱۸، `author` ۱ و ۲). اجرای دوم: `already 54`.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
 
+- **اجرا در تولید (۱۰ آذر ۱۴۰۵):**
+  - **پشتیبان:** همۀ ۸۳ ردیف `manuscript_reviews` (همه `early_shekasteh`) در `fahares-sources/backups/step13/step14_487_manuscript_reviews_before_20261201.json.gz` (md5 `b9cfa121…`). برای بازگرداندن، ردیف‌های `fankha_*` حذف شوند.
+  - **اجرا با `prod-run`:** اجرای آزمایشی برابر تمرین بود (found on the site ۲٬۲۸۵، not found ۱۵). سپس `--apply`. شمار پس از آن: `fankha_word` ۲٬۳۰۰، `fankha_name` ۱۲۳، `fankha_shelfmark` ۱۲۱، همه `open`.
+
 ### گام ۱۴.۴۹۰: `SuggestionRegistry::unseenSourceFields`
 - `SuggestionRegistry::unseenSourceFields($record)`: برای رکوردی با `HasSourceEntries`، نام فیلدهای `fankha_page` (مدخل `is_primary`) و `source_entry_{id}` (کارت‌ها) که `SourceVisibility::forViewer()->shows($source, $seesFirstHand)` برایشان نادرست است. `components/suggest/desk.blade.php` آن‌ها را از `recordFields` کم می‌کند. `recordFields` و سنجش پیشنهاد فرستاده‌شده دست نخوردند.
 - `components/source/page-card.blade.php`: متن و `title` دکمۀ برگه «دیدن برگه»؛ متغیر `$name` برداشته شد. آزمون: `CatalogReferencesTest` (مهمان هیچ «فنخا» نمی‌بیند؛ ویراستار «نشانی در فنخا» را دارد).
@@ -15518,3 +15522,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۴۹۵: ستون شمارۀ `manuscript-collection`
 - `resources/views/components/manuscript-collection.blade.php`: `w-16` ستون شماره (شماره در `span[dir=ltr]` و `<x-series-mark>`) به `min-w-16 whitespace-nowrap` بدل شد، و اگر `$siblings->contains(fn ($s) => $s->seriesMark())`، به `min-w-24`. `seriesMark()` از `fankhaEntry` می‌خواند که هر ردیف یک بار بار می‌کند.
 - **آزمون:** `PhotoSeriesTest`: صفحۀ مجموعۀ عکسی `min-w-24` دارد و مجموعۀ بی نشان `min-w-16`.
+
+### گام ۱۴.۴۹۶: «ي/ك» در نوشتۀ فهرست‌نگار فنخا
+- **پیکره:** `scripts/fankha_yk_step14_496/yk_persian.py <پیکره> [--write] [--report r.tsv] [--changes c.json]`، روی شاخۀ `yk-persian-step14_496` (`349164d`). شمار: ۳۳۲ سطر و ۲٬۴۸۳ واژه. اجرای دوم: صفر. `--changes` برای هر سطر جلد، صفحه‌ها (برچسب پیش از سطر و برچسب‌های درون آن) و تکه‌های عوض‌شده را می‌دهد. تکه‌ها ۷۱۱ تاست.
+- **فیلدهای سایت:** `scripts/sources/fankha_yk_patches.php <changes.json> <out.json>` روی `fahares_prod` اجرا شد و `database/data/fankha_yk_patches_step14_496.json` را برای `fahares:patch-text-words` ساخت.
+  - میدان جست‌وجو `FankhaOcrFix::fieldsOf()` صفحه‌هاست. صفحه و نام‌ها کنار می‌روند.
+  - هر تکه در فیلدی وصله می‌شود که در آن درست یک بار آمده باشد. تکه‌ای که درون تکۀ بلندتر وصله‌شده است جدا نمی‌آید.
+  - شمار: ۷۰۲ از ۷۱۱ تکه در سایت پیدا شد. ۲۴ بار تکه در فیلدی دو بار آمده بود و کنار رفت.
+  - ۶۱۶ فیلد: `copy_text` ۲۰۳، یادداشت ۱۸۱، `entry_text` ۱۱۱، شرح ۹۵، `copy_date_raw` ۱۱، `print_info` ۸، `copy_place` ۵، و یک آغاز و یک انجام نسخه که پارسر شرح فهرست‌نگار را در آن‌ها نهاده بود.
+- **صفحه‌ها:** `scripts/sources/fankha_pages.py` از متن تازه در `fahares-sources/fankha/pages-step14_496/`.
+  - متن ۲۶۴ صفحه‌ای که سطرهای عوض‌شده در آن‌هاست از تولید خوانده شد. ۲۲۹ صفحه فرق داشت و همۀ فرق‌ها نویسه‌به‌نویسه «ي→ی» یا «ك→ک» بود.
+  - همین صفحه‌ها در `import/NN.jsonl.gz` (۳۲ جلد، با `MD5SUMS`) برای `sources:import-pages` آماده شد. این دستور upsert است و صفحه‌های دیگر را دست نمی‌زند.
+- **تمرین (`fahares_prod`):** `--apply` «Updated 613 records»، سپس ۳۲ `sources:import-pages`، و اجرای دوم «already 616».
+- **اجرای تولید (۱۰ آذر ۱۴۰۵):**
+  - **پشتیبان:** مقدار ۶۱۶ فیلد در `fahares-sources/backups/step13/step14_496_yk_before_20261201.json.gz` (md5 `0da9e452…`؛ بخش `pages` آن ناقص است و به کار نمی‌آید). متن ۲۲۹ صفحه در `step14_496_yk_pages_before_20261201.json.gz` (md5 `cec6494b…`). در هر دو فایل، پس از JSON، اعلان tinker («> ») آمده است.
+  - **اجرا:** یک `prod-run` با فایل‌ها درون همان اجرا (`tar |`، با `MD5SUMS`). اجرای آزمایشی «Would update 613 records» داد. سپس `--apply` «Updated 613 records»، ۳۲ `sources:import-pages` با ۲۲۹ صفحه، و اجرای دوم «already 616». `/tmp` کانتینر پاک است.
