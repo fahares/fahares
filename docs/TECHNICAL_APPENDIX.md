@@ -15515,9 +15515,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا:** پرونده هنوز منتشر نشده بود، پس درون همان قفل با `tar | prod-run` به `/tmp/c493` رفت و پس از اجرا پاک شد. پیش‌نمایش و اجرا برابر تمرین بودند: «set 20 pages; left 10». اجرای دوم «set 0» داد.
   - **وارسی:** `/m/65591` برگۀ `majlis/v10/p2040` را باز می‌کند و `/m/236289` برگۀ `rasht-hamedan/v01/p1680` را.
 
-### گام ۱۴.۴۹۵: ستون شمارۀ `manuscript-collection`
-- `resources/views/components/manuscript-collection.blade.php`: `w-16` ستون شماره (شماره در `span[dir=ltr]` و `<x-series-mark>`) به `min-w-16 whitespace-nowrap` بدل شد، و اگر `$siblings->contains(fn ($s) => $s->seriesMark())`، به `min-w-24`. `seriesMark()` از `fankhaEntry` می‌خواند که هر ردیف یک بار بار می‌کند.
-- **آزمون:** `PhotoSeriesTest`: صفحۀ مجموعۀ عکسی `min-w-24` دارد و مجموعۀ بی نشان `min-w-16`.
 ### گام ۱۴.۴۹۴: `fankha_bibliography.py` و `sources:import-bibliography-names`
 - **پیکره:**
   - `catalogs/bibliography_sources.tsv`: `key` (همان `sources.code`)، `registered` (`yes`/`new`)، `kind`، `title`، `short_name`، `authors`، `volumes`، `edition` («?» یعنی چاپ معلوم نیست)، `note`.
@@ -15556,6 +15553,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - منبع با عنوان نزدیک؛
   - سازگاری جدول با `config/bibliography.php`؛
   - `pattern()`.
+
+### گام ۱۴.۴۹۵: ستون شمارۀ `manuscript-collection`
+- `resources/views/components/manuscript-collection.blade.php`: `w-16` ستون شماره (شماره در `span[dir=ltr]` و `<x-series-mark>`) به `min-w-16 whitespace-nowrap` بدل شد، و اگر `$siblings->contains(fn ($s) => $s->seriesMark())`، به `min-w-24`. `seriesMark()` از `fankhaEntry` می‌خواند که هر ردیف یک بار بار می‌کند.
+- **آزمون:** `PhotoSeriesTest`: صفحۀ مجموعۀ عکسی `min-w-24` دارد و مجموعۀ بی نشان `min-w-16`.
 
 ### گام ۱۴.۴۹۷: `Work::getWorkFormLabelAttribute`
 - `SearchFilters::WORK_FORMS[$work_form] ?? $work_form`، و `null` برای قالب تهی. جای `{{ $work->work_form }}` در `works/show` (تراشه و `x-ui.meta`)، `people/show` و `subjects/show` و جای `$validWorkForms[...]` در `search.blade.php` نشست. `$validWorkForms` از `SearchController` برداشته شد.
