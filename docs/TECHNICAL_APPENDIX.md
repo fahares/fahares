@@ -15392,9 +15392,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان ۵۴ ردیف `works` (`description`، `author_name`، `author_id`، `has_other_authors`) و ۴۷ ردیف `work_people` آن‌ها، مستقیم به `fahares-sources/backups/step13/step14_489_works_before.jsonl` (md5 `b32b7eae…`). اجرای آزمایشی و `--apply` شمارش تمرین را داشتند (`second_author` ۲۲ با شخص و ۱۱ با نام، `trim` ۱۸، `author` ۱ و ۲). اجرای دوم: `already 54`.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
 
-### گام ۱۴.۴۹۵: ستون شمارۀ `manuscript-collection`
-- `resources/views/components/manuscript-collection.blade.php`: `w-16` ستون شماره (شماره در `span[dir=ltr]` و `<x-series-mark>`) به `min-w-16 whitespace-nowrap` بدل شد، و اگر `$siblings->contains(fn ($s) => $s->seriesMark())`، به `min-w-24`. `seriesMark()` از `fankhaEntry` می‌خواند که هر ردیف یک بار بار می‌کند.
-- **آزمون:** `PhotoSeriesTest`: صفحۀ مجموعۀ عکسی `min-w-24` دارد و مجموعۀ بی نشان `min-w-16`.
 ### گام ۱۴.۴۹۰: `SuggestionRegistry::unseenSourceFields`
 - `SuggestionRegistry::unseenSourceFields($record)`: برای رکوردی با `HasSourceEntries`، نام فیلدهای `fankha_page` (مدخل `is_primary`) و `source_entry_{id}` (کارت‌ها) که `SourceVisibility::forViewer()->shows($source, $seesFirstHand)` برایشان نادرست است. `components/suggest/desk.blade.php` آن‌ها را از `recordFields` کم می‌کند. `recordFields` و سنجش پیشنهاد فرستاده‌شده دست نخوردند.
 - `components/source/page-card.blade.php`: متن و `title` دکمۀ برگه «دیدن برگه»؛ متغیر `$name` برداشته شد. آزمون: `CatalogReferencesTest` (مهمان هیچ «فنخا» نمی‌بیند؛ ویراستار «نشانی در فنخا» را دارد).
+
+### گام ۱۴.۴۹۵: ستون شمارۀ `manuscript-collection`
+- `resources/views/components/manuscript-collection.blade.php`: `w-16` ستون شماره (شماره در `span[dir=ltr]` و `<x-series-mark>`) به `min-w-16 whitespace-nowrap` بدل شد، و اگر `$siblings->contains(fn ($s) => $s->seriesMark())`، به `min-w-24`. `seriesMark()` از `fankhaEntry` می‌خواند که هر ردیف یک بار بار می‌کند.
+- **آزمون:** `PhotoSeriesTest`: صفحۀ مجموعۀ عکسی `min-w-24` دارد و مجموعۀ بی نشان `min-w-16`.
