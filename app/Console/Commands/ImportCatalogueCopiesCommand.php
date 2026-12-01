@@ -29,6 +29,11 @@ use Illuminate\Support\Facades\File;
  * Safe to run again: a copy the library already has under the shelfmark is left alone and counted as unchanged. Its
  * entry, if the first version of this command wrote it as a match awaiting review (step 14.447), is settled as the
  * catalogue's own entry, unless a reviewer has since acted on it.
+ *
+ * A catalogue on the web, with no printed pages (Fihrist, step 14.498), has no volume in the data: no volume or source
+ * entry is made, and each copy's provenance is the online catalogue (source_kind «online») with the address of its
+ * record there, which the copy's page links. A new work may carry the catalogue's own key of the work (work.key): the
+ * copies with one key go under the one work the first of them made.
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -76,24 +81,33 @@ class ImportCatalogueCopiesCommand extends Command
 
         return DB::transaction(function () use ($data, $dry, $library, $creator, $records) {
             $library ??= Library::create(collect($data['library'])->only(['slug', 'name', 'city', 'country', 'full_name'])->all() + ['manuscripts_count' => 0]);
-            $volume = $this->volume($library, $data['volume'], $dry);
-            if (! $volume) {
-                $this->reportCopies($data['copies'], $library);
-                $this->info('(dry run)');
+            // a catalogue on the web has no volume of printed pages to cite (step 14.498)
+            $volume = $source = null;
+            if (isset($data['volume'])) {
+                $volume = $this->volume($library, $data['volume'], $dry);
+                if (! $volume) {
+                    $this->reportCopies($data['copies'], $library);
+                    $this->info('(dry run)');
 
-                return self::SUCCESS;
+                    return self::SUCCESS;
+                }
+                $source = DB::table('source_volumes')->where('id', $volume->id)->first();
+                if (! $source) {
+                    throw new \RuntimeException("The volume #{$volume->id} has no row in source_volumes: the volume sync did not run.");
+                }
             }
-            $source = DB::table('source_volumes')->where('id', $volume->id)->first();
-            if (! $source) {
-                throw new \RuntimeException("The volume #{$volume->id} has no row in source_volumes: the volume sync did not run.");
-            }
+            // the works made in this run, by the catalogue's key of the work
+            $made = [];
 
-            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'settled' => 0];
+            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0];
             foreach ($data['copies'] as $copy) {
                 $have = $creator->duplicates($library->id, $copy['shelfmark']);
                 if ($have->isNotEmpty()) {
                     $counts['unchanged']++;
                     // step 14.447 wrote the entry as a match awaiting review; a reviewer's word, if any, stays
+                    if (! $source) {
+                        continue;
+                    }
                     $stale = SourceEntry::where('citable_type', Manuscript::class)->whereIn('citable_id', $have->pluck('id'))
                         ->where('source_volume_id', $source->id)->where('origin', SourceEntry::ORIGIN_MATCH)
                         ->where('status', SourceEntry::STATUS_UNVERIFIED)->whereNull('reviewed_by');
@@ -103,12 +117,27 @@ class ImportCatalogueCopiesCommand extends Command
                     continue;
                 }
                 $counts['create']++;
+                $key = isset($copy['work']['slug']) ? null : ($copy['work']['key'] ?? null);
+                $isNew = ! isset($copy['work']['slug']) && ($key === null || ! array_key_exists($key, $made));
                 $counts['new_work'] += isset($copy['work']['slug']) ? 0 : 1;
+                $counts['works'] += $isNew ? 1 : 0;
                 if ($dry) {
+                    if ($key !== null) {
+                        $made[$key] ??= null;
+                    }
+
                     continue;
                 }
-                $manuscript = $creator->create($this->form($copy, $library));
-                $this->describeWork($manuscript, $copy, $records);
+                $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
+                if ($isNew) {
+                    $this->describeWork($manuscript, $copy, $records);
+                    if ($key !== null) {
+                        $made[$key] = $manuscript->work_id;
+                    }
+                }
+                if (! $source) {
+                    continue;
+                }
                 SourceEntry::create([
                     'citable_type' => Manuscript::class,
                     'citable_id' => $manuscript->id,
@@ -135,7 +164,8 @@ class ImportCatalogueCopiesCommand extends Command
                 // the «منابع» page lists the sources from a day's cache (sources:shelf)
                 Cache::forget('sources:shelf');
             }
-            $this->info(sprintf('%d copies made (%d under new works), %d unchanged%s%s.', $counts['create'], $counts['new_work'],
+            $this->info(sprintf('%d copies made (%d under new works%s), %d unchanged%s%s.', $counts['create'], $counts['new_work'],
+                $counts['works'] < $counts['new_work'] ? ", {$counts['works']} works" : '',
                 $counts['unchanged'], $counts['settled'] ? ", {$counts['settled']} entries settled as the catalogue's own" : '', $dry ? ' (dry run)' : ''));
 
             return self::SUCCESS;
@@ -164,17 +194,21 @@ class ImportCatalogueCopiesCommand extends Command
         return $volume;
     }
 
-    /** The panel form's fields for one copy (Admin\ManuscriptController::rules). */
-    private function form(array $copy, Library $library): array
+    /**
+     * The panel form's fields for one copy (Admin\ManuscriptController::rules).
+     *
+     * @param  ?int  $madeWork  the work this run made for an earlier copy with the same key of the catalogue's work
+     */
+    private function form(array $copy, Library $library, ?int $madeWork = null): array
     {
         $work = $copy['work'];
-        $existing = isset($work['slug']);
+        $existing = isset($work['slug']) || $madeWork !== null;
 
         return array_filter([
             'library_id' => $library->id,
             'shelfmark' => $copy['shelfmark'],
             'work_mode' => $existing ? 'existing' : 'new',
-            'work_id' => $existing ? Work::where('slug', $work['slug'])->value('id') : null,
+            'work_id' => $madeWork ?? (isset($work['slug']) ? Work::where('slug', $work['slug'])->value('id') : null),
             'work_title' => $existing ? null : $work['title'],
             'author_name' => $existing ? null : ($work['author_name'] ?? null),
             'author_id' => ! $existing && isset($work['author_slug']) ? Person::where('slug', $work['author_slug'])->value('id') : null,
@@ -189,7 +223,10 @@ class ImportCatalogueCopiesCommand extends Command
             'script_names' => $copy['script_names'] ?? null,
             'incipit_text' => $copy['incipit_text'] ?? null,
             'explicit_text' => $copy['explicit_text'] ?? null,
-            'source_kind' => Manuscript::PROVENANCE_CATALOGUE,
+            // a printed catalogue, or one on the web with the address of the copy's record there (step 14.498)
+            'source_kind' => $copy['source_kind'] ?? Manuscript::PROVENANCE_CATALOGUE,
+            'source_url' => $copy['source_url'] ?? null,
+            'source_text' => $copy['source_text'] ?? null,
         ], fn ($v) => $v !== null && $v !== '');
     }
 
@@ -227,7 +264,8 @@ class ImportCatalogueCopiesCommand extends Command
         $shelfmarks = collect($data['copies'])->pluck('shelfmark')->all();
         $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)->pluck('id');
         $logs = \App\Models\AuditLog::where('auditable_type', Manuscript::class)->whereIn('auditable_id', $ids)
-            ->where('action', 'create')->get()->filter(fn ($log) => ! empty($log->new_values['panel']));
+            // the newest first: a work made for the first copy of a key keeps it until its later copies are gone
+            ->where('action', 'create')->orderByDesc('id')->get()->filter(fn ($log) => ! empty($log->new_values['panel']));
         $this->line(sprintf('undo: %d copies%s', $logs->count(), $dry ? ' (dry run)' : ''));
         if ($dry) {
             return self::SUCCESS;
@@ -237,7 +275,7 @@ class ImportCatalogueCopiesCommand extends Command
                 $creator->undo($log);
             }
             if (Manuscript::where('library_id', $library->id)->doesntExist()) {
-                $volume = CatalogVolume::where('library_id', $library->id)->where('facsimile_code', $data['volume']['facsimile_code'])
+                $volume = ! isset($data['volume']) ? null : CatalogVolume::where('library_id', $library->id)->where('facsimile_code', $data['volume']['facsimile_code'])
                     ->where('volume_number', $data['volume']['volume_number'])->first();
                 if ($volume) {
                     $sourceId = DB::table('source_volumes')->where('id', $volume->id)->value('source_id');
@@ -251,7 +289,7 @@ class ImportCatalogueCopiesCommand extends Command
                     }
                 }
                 $library->delete();
-                $this->line('undo: volume and library removed');
+                $this->line(isset($data['volume']) ? 'undo: volume and library removed' : 'undo: library removed');
             }
         });
         Cache::forget('sources:shelf');
@@ -272,7 +310,10 @@ class ImportCatalogueCopiesCommand extends Command
 
     private function reportCopies(array $copies, ?Library $library): void
     {
-        $new = collect($copies)->filter(fn ($c) => ! isset($c['work']['slug']))->count();
-        $this->line(sprintf('create: %d copies (%d under existing works, %d under new works)', count($copies), count($copies) - $new, $new));
+        $newCopies = collect($copies)->filter(fn ($c) => ! isset($c['work']['slug']));
+        // the copies with one key of the catalogue's work make one new work
+        $works = $newCopies->filter(fn ($c) => ! isset($c['work']['key']))->count() + $newCopies->pluck('work.key')->filter()->unique()->count();
+        $this->line(sprintf('create: %d copies (%d under existing works, %d under new works%s)', count($copies), count($copies) - $newCopies->count(),
+            $newCopies->count(), $works < $newCopies->count() ? ", {$works} works" : ''));
     }
 }

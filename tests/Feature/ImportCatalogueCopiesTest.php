@@ -184,6 +184,58 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertTrue(Person::whereKey($this->attar->id)->exists());
     }
 
+    /**
+     * A catalogue on the web (Fihrist, step 14.498): no volume and no source entry; each copy's provenance is the online
+     * catalogue with its record's address, which the page links. The copies with one key of the catalogue's work go
+     * under the one new work the first made, and undo, newest first, takes that work back too.
+     */
+    public function test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key()
+    {
+        $slug = 'icc-kings-' . uniqid();
+        $online = fn (string $shelfmark, int $record, array $work) => ['shelfmark' => $shelfmark, 'folios' => 400, 'lines' => 21,
+            'dimensions' => '17.5×28.7سم', 'script_names' => 'نستعلیق هندی', 'copy_date_raw' => '1081ق', 'source_kind' => 'online',
+            'source_url' => "https://www.fihrist.org.uk/catalog/manuscript_{$record}", 'source_text' => 'Fihrist', 'work' => $work];
+        $data = [
+            'library' => ['slug' => $slug, 'name' => 'کینگز کالج آزمون', 'city' => 'کمبریج', 'country' => 'بریتانیا', 'full_name' => 'کتابخانۀ کینگز کالج آزمون'],
+            'copies' => [
+                $online('Pote 1', 11952, ['title' => 'ارشاد السالکین', 'author_name' => 'یوسف گردیزی', 'language' => 'فارسی', 'key' => 'fihrist:work_1']),
+                $online('Pote 2', 11953, ['slug' => $this->riaz->slug, 'method' => 'title_author']),
+                $online('Pote 31(1)', 11954, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
+                $online('Pote 31(2)', 11955, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
+            ],
+        ];
+        File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful()
+            ->expectsOutputToContain('create: 4 copies (1 under existing works, 3 under new works, 2 works)');
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
+            ->expectsOutputToContain('4 copies made (3 under new works, 2 works), 0 unchanged.');
+
+        $library = Library::where('slug', $slug)->firstOrFail();
+        $this->assertSame(0, CatalogVolume::where('library_id', $library->id)->count());
+        $copies = Manuscript::where('library_id', $library->id)->get()->keyBy('shelfmark');
+        $this->assertSame(0, SourceEntry::where('citable_type', Manuscript::class)->whereIn('citable_id', $copies->pluck('id'))->count());
+        $one = $copies['Pote 1'];
+        $this->assertSame(['online', 'https://www.fihrist.org.uk/catalog/manuscript_11952'], [$one->provenance()['kind'], $one->provenance()['url']]);
+        $this->assertSame(1081, $one->copy_date_hijri_year);
+        $this->assertSame($this->riaz->id, $copies['Pote 2']->work_id);
+        $this->assertSame($copies['Pote 31(1)']->work_id, $copies['Pote 31(2)']->work_id);
+        $this->assertSame(2, Work::find($copies['Pote 31(1)']->work_id)->manuscripts_count);
+
+        $this->followingRedirects()->get(route('manuscripts.show', $one->id))->assertOk()
+            ->assertSee('https://www.fihrist.org.uk/catalog/manuscript_11952', false)->assertSee('دیدن در فهرست برخط کتابخانه');
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
+            ->expectsOutputToContain('0 copies made (0 under new works), 4 unchanged.');
+
+        $newWorks = $copies->pluck('work_id')->diff([$this->riaz->id])->values();
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful()
+            ->expectsOutputToContain('undo: library removed');
+        $this->assertNull(Library::where('slug', $slug)->first());
+        $this->assertSame(0, Work::whereIn('id', $newWorks)->count());
+        $this->assertTrue(Work::whereKey($this->riaz->id)->exists());
+    }
+
     public function test_a_format_by_name_is_labelled_as_a_format_and_not_in_centimetres()
     {
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
