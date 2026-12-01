@@ -48,6 +48,28 @@ class Jalali
         return Fa::digits($formatter->format($date));
     }
 
+    /**
+     * A Jalali date typed in a form, «۱۴۰۵/۹/۱۰» or «1405-09-10», as a Gregorian Y-m-d; null when it is not a valid
+     * date (step 14.499).
+     */
+    public static function parseDate(?string $value): ?string
+    {
+        $value = trim(strtr((string) $value, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+            '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', '-' => '/', '.' => '/']));
+        if (! preg_match('#^\d{4}/\d{1,2}/\d{1,2}$#', $value)) {
+            return null;
+        }
+
+        $formatter = new IntlDateFormatter('fa_IR@calendar=persian', IntlDateFormatter::NONE, IntlDateFormatter::NONE,
+            self::TIMEZONE, IntlDateFormatter::TRADITIONAL, 'y/M/d');
+        $formatter->setLenient(false);
+        $timestamp = $formatter->parse($value);
+
+        return $timestamp === false
+            ? null
+            : (new \DateTimeImmutable('@' . $timestamp))->setTimezone(new \DateTimeZone(self::TIMEZONE))->format('Y-m-d');
+    }
+
     /** Relative time in Persian: «۳ ساعت پیش». */
     public static function ago(?DateTimeInterface $date): string
     {

@@ -54,6 +54,8 @@ class AccessMatrixTest extends TestCase
             ['post', '/admin/home-page/items'],
             ['get', '/admin/pages/about/edit'],
             ['put', '/admin/pages/about'],
+            ['get', '/admin/acknowledgments'],
+            ['post', '/admin/acknowledgments'],
             ['get', '/admin/posts'],
             ['get', '/admin/posts/create'],
             ['post', '/admin/posts'],
