@@ -15371,6 +15371,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `metadata.explicits` و `editorial_notes` مانند گام ۱۴.۱۶۰.
   - شمارش: `cut lines (moved)` ۷۱، `cut lines (dropped)` ۴۳، `cut same line (moved)` ۲۹، `no note to cut` ۵۴۵، `metadata list differs` ۱۶، `in text_excerpts` ۸.
 - **اجرا:** `php artisan fahares:rebuild-copies --file=database/data/explicit_tails_step14_488.json`، سپس `--apply`. روی `fahares_prod`: `write 143`، `pointers_linked=3`، دو نسخه به مجلد فهرست پیوند دوباره خوردند. اجرای دوم: `already 143`.
+- **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان `id`، `explicit_text` و `metadata` هر ۱۴۳ ردیف را tinker مستقیم به این دستگاه فرستاد: `fahares-sources/backups/step13/step14_488_explicits_before.jsonl` (md5 `eaad2a68…`)، بی فایلی در کانتینر. اجرای آزمایشی: `write 143`. `--apply`: `pointers_linked=3`، دو نسخه پیوند دوباره به مجلد. اجرای دوم: `already 143`.
 
 ### گام ۱۴.۴۸۹: `works:lift-description-authors`
 - **یافتن:** `works.description regexp '^[^\n]{2,120}\n[ \t]*[a-zA-Zā…(][^\n]*(\n|$)'` و سطر دوم بی حرف فارسی: ۵۸ اثر روی `fahares_prod`.
@@ -15382,4 +15383,5 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `second_author`: ردیف `author` در `max(position) + 1`، اگر همان شخص یا نام نباشد. اگر اثر ردیف پدیدآور نداشته باشد، نخست ردیفی از `author_name` در `position` ۰ ساخته می‌شود. `recountContributions()` و `searchable()` برای شخص.
   - ممیزی: `corpus_update` با `old_values`/`new_values` و `category`.
 - **تمرین روی `fahares_prod`:** `second_author (person) 22`، `second_author (name) 11`، `trim 18`، `author (person) 1` (#۳۹۸۸۸ به #۳۶۳۴۰)، `author (name) 2`. اجرای دوم: `already 54`. سده و تاریخ هر ۲۳ شخص پیوندخورده با سطر فنخا خواند. صفحه‌های `/works/44377` و `/works/63292` با سرور محلی دیده شدند.
+- **پروداکشن (۱۰ آذر ۱۴۰۵، سه `prod-run`):** پشتیبان ۵۴ ردیف `works` (`description`، `author_name`، `author_id`، `has_other_authors`) و ۴۷ ردیف `work_people` آن‌ها، مستقیم به `fahares-sources/backups/step13/step14_489_works_before.jsonl` (md5 `b32b7eae…`). اجرای آزمایشی و `--apply` شمارش تمرین را داشتند (`second_author` ۲۲ با شخص و ۱۱ با نام، `trim` ۱۸، `author` ۱ و ۲). اجرای دوم: `already 54`.
 - **آزمون:** `LiftDescriptionAuthorsCommandTest`: پدیدآور دوم با شخص و با نام، ردیف نخست برای اثر بی ردیف، `trim`، `author` با «؟»، اثر محافظت‌شده، اجرای دوم.
