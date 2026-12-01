@@ -25,6 +25,8 @@ class AuditLog extends Model
         'bulk_verify' => 'تأیید گروهی',
         'review' => 'داوری',
         'reopen' => 'بازگشایی',
+        'suggestion_edit' => 'ویرایش پیشنهاد به دست پیشنهاددهنده',
+        'suggestion_retract' => 'پس گرفتن پیشنهاد',
         'merge' => 'ادغام',
         'split' => 'تفکیک',
         'volume_people' => 'فهرست‌نگاران جلد',

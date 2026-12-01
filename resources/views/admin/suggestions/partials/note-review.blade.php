@@ -68,6 +68,7 @@
             </x-slot:approve>
             <x-slot:reject>
                 <form action="{{ route('admin.suggestions.reject', $suggestion) }}" method="POST" class="space-y-3">
+                    @include('admin.suggestions.partials.revision-field')
                     @csrf
                     <textarea name="public_note" rows="3" placeholder="علت رد (پیشنهاددهنده می‌بیند)" aria-label="علت رد" class="{{ $input }}"></textarea>
                     <textarea name="admin_notes" rows="2" placeholder="یادداشت داخلی (فقط داوران)" aria-label="یادداشت داخلی" class="{{ $input }}"></textarea>

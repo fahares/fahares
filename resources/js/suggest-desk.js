@@ -49,6 +49,8 @@ export default (config) => ({
     noteType: '',
     note: {},
     noteFiles: [],
+    // A note's images from before, while it is edited: {index, url, keep}
+    keptFiles: [],
     rightsOk: false,
     submitting: false,
     errors: {},
@@ -75,8 +77,16 @@ export default (config) => ({
     documented: false,
     publicNote: '',
     previousStanding: 'superseded',
+    // One of the user's own suggestions, opened from «پیشنهادهای من» with ?edit_suggestion= (backlog item 33):
+    // config.editing while its form is open, and its id once it is saved
+    editing: null,
+    editedId: null,
 
     init() {
+        if (this.config.editing) {
+            this.$nextTick(() => this.startEdit());
+            return;
+        }
         const params = new URLSearchParams(window.location.search);
         const key = params.get('suggest');
         if (!key) return;
@@ -97,6 +107,26 @@ export default (config) => ({
         // Bring the field itself into view too, for when the form closes
         if (detail.field) document.querySelector(`[data-suggest-field="${CSS.escape(detail.field)}"]`)?.scrollIntoView({ block: 'center' });
         this.$nextTick(() => this.start(detail));
+    },
+
+    // The form of the suggestion being edited, filled with what it says now; its kind and field stay
+    startEdit() {
+        const edit = this.config.editing;
+        if (edit.detail.field) document.querySelector(`[data-suggest-field="${CSS.escape(edit.detail.field)}"]`)?.scrollIntoView({ block: 'center' });
+        this.start({ ...edit.detail, form: true, editing: true, conflict: edit.conflict ?? undefined });
+        Object.assign(this, JSON.parse(JSON.stringify(edit.state)));
+        this.open = true;
+    },
+
+    // After the edit is saved, or when another form is opened: the page's address no longer asks for it
+    stopEditing() {
+        this.config.editing = null;
+        this.editing = null;
+        const params = new URLSearchParams(window.location.search);
+        if (!params.has('edit_suggestion')) return;
+        params.delete('edit_suggestion');
+        const query = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
     },
 
     keyFor(detail) {
@@ -134,7 +164,7 @@ export default (config) => ({
     },
 
     saveDraft() {
-        if (!this.formKey || this.formKey === 'mode') return;
+        if (!this.formKey || this.formKey === 'mode' || this.editing) return;
         const draft = {
             value: this.value, pairValue: this.pairValue, rationale: this.rationale, basisKey: this.basisKey, personId: this.personId, relationKey: this.relationKey,
             roleKey: this.roleKey, roleName: this.roleName, newShelfmark: this.newShelfmark, volumeId: this.volumeId,
@@ -154,6 +184,13 @@ export default (config) => ({
     },
 
     start(detail) {
+        if (detail.editing) {
+            this.editing = this.config.editing;
+        } else if (this.editing) {
+            this.stopEditing();
+        }
+        this.editedId = null;
+        this.keptFiles = [];
         this.formKey = this.keyFor(detail);
         this.conflictId = detail.conflict ?? null;
         if (detail.mode) {
@@ -209,7 +246,7 @@ export default (config) => ({
         }
         this.inline = false;
         this.toggleCredit();
-        this.restoreDraft();
+        if (!this.editing) this.restoreDraft();
         if (this.picking) this.chooseNewNote();
         // Opened from one of the record's people rows: its role, person or name, and the row itself (over any draft)
         // Opened with the other record chosen, e.g. from «احتمالاً همان نسخه» (step 14.16)
@@ -651,10 +688,13 @@ export default (config) => ({
         body.append('rationale_citation', this.fullRationale);
         if (this.personId) body.append('person_id', this.personId);
         if (this.creditOn) body.append('credit_name', this.creditName);
+        // an edit keeps the name's choice as the form now shows it, unticked too
+        else if (this.editing) body.append('credit_name', '');
+        if (this.editing && kind === 'note') this.keptFiles.filter((f) => f.keep).forEach((f) => body.append('keep_files[]', f.index));
         if (this.conflictId) body.append('date_conflict_id', this.conflictId);
 
         try {
-            const res = await fetch(this.config.storeUrl, {
+            const res = await fetch(this.editing ? this.editing.url : this.config.storeUrl, {
                 method: 'POST',
                 headers: { Accept: 'application/json', 'X-CSRF-TOKEN': this.config.csrf },
                 body,
@@ -662,8 +702,15 @@ export default (config) => ({
             const data = await res.json().catch(() => ({}));
             if (res.ok) {
                 this.done = data.message;
-                this.clearDraft();
-                if (this.mode === 'field') this.config.fields[this.field.name].pending++;
+                if (this.editing) {
+                    // a rejected or retracted one is pending again
+                    if (this.mode === 'field' && this.editing.status !== 'pending') this.config.fields[this.field.name].pending++;
+                    this.editedId = this.editing.id;
+                    this.stopEditing();
+                } else {
+                    this.clearDraft();
+                    if (this.mode === 'field') this.config.fields[this.field.name].pending++;
+                }
             } else if (res.status === 401) {
                 // Signed out meanwhile: keep the text and offer to sign in again
                 this.saveDraft();

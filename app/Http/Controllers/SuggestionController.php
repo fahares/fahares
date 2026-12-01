@@ -7,11 +7,9 @@ use App\Models\DateConflict;
 use App\Models\FieldSuggestion;
 use App\Models\Person;
 use App\Notifications\SuggestionNotifier;
-use App\Suggestions\NoteTypes;
-use App\Suggestions\RelationInput;
+use App\Suggestions\SuggestionInput;
 use App\Suggestions\SuggestionRegistry;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -32,92 +30,30 @@ class SuggestionController extends Controller
             ]);
         }
 
-        $validated = $request->validate([
-            'type' => ['required', Rule::in(array_keys(SuggestionRegistry::TYPES))],
-            'id' => 'required|integer',
-            'kind' => ['required', Rule::in(SuggestionRegistry::KINDS)],
-            'field_name' => 'nullable|string|max:100',
-            'suggested_value' => 'required_if:kind,field,general|nullable|string|max:20000',
-            'rationale_citation' => 'nullable|string|max:5000',
-            'person_id' => 'nullable|integer|exists:people,id',
-            'pair_value' => 'nullable|string|max:600',
-            'target_id' => 'nullable|integer',
-            'credit_name' => 'nullable|string|max:150',
-            'role' => 'nullable|string|max:30',
-            'role_name' => 'nullable|string|max:600',
-            'role_row_id' => 'nullable|integer',
-            'shelfmark' => 'nullable|string|max:255',
-            'volume_id' => 'nullable|integer',
-            'note' => 'nullable|array',
-            'files' => 'nullable|array|max:' . NoteTypes::MAX_FILES,
-            'files.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
-            'rights_confirmed' => 'nullable|boolean',
-            'date_conflict_id' => 'nullable|integer',
-        ], [
-            'suggested_value.required' => 'متن پیشنهاد را وارد کنید.',
-            'files.max' => 'حداکثر ' . NoteTypes::MAX_FILES . ' تصویر می‌توانید بارگذاری کنید.',
-            'files.*.image' => 'فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.',
-            'files.*.mimes' => 'فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.',
-            'files.*.max' => 'حجم هر تصویر حداکثر ۲ مگابایت است.',
-        ]);
+        $validated = $request->validate(SuggestionInput::rules(), SuggestionInput::messages());
 
         $record = SuggestionRegistry::modelClass($validated['type'])::find($validated['id']);
         if (! $record) {
             throw ValidationException::withMessages(['id' => 'رکورد مورد نظر پیدا نشد.']);
         }
 
-        $field = null;
-        if ($validated['kind'] === 'field') {
-            // an address field must be one of this record's own: its reference, or a page its bibliography cites
-            $field = SuggestionRegistry::fieldOf($record, $validated['field_name'] ?? null);
-            if (! $field) {
-                throw ValidationException::withMessages(['field_name' => 'این فیلد برای پیشنهاد اصلاح تعریف نشده است.']);
-            }
-            $fieldValue = SuggestionRegistry::submittedValue($field, $validated['suggested_value'] ?? '');
-            if (mb_strlen(trim($validated['rationale_citation'] ?? '')) < 5) {
-                throw ValidationException::withMessages(['rationale_citation' => 'مستند یا منبع پیشنهاد را بنویسید (دست‌کم ۵ نویسه).']);
-            }
-        }
-
         if ($validated['kind'] === 'note') {
             return $this->storeNote($request, $record, $validated);
         }
 
-        $relation = null;
-        $relationPayload = [];
-        if ($validated['kind'] === 'relation') {
-            ['relation' => $relation, 'payload' => $relationPayload] = RelationInput::validate($validated['type'], $record, $validated);
-            if (mb_strlen(trim($validated['rationale_citation'] ?? '')) < 5) {
-                throw ValidationException::withMessages(['rationale_citation' => 'مستند یا منبع پیشنهاد را بنویسید (دست‌کم ۵ نویسه).']);
-            }
-        }
-
+        $columns = SuggestionInput::columns($request, $record, $validated);
         $user = $request->user();
-        $payload = array_filter([
-            'person_id' => $field && $field['input'] === 'person' ? ($validated['person_id'] ?? null) : null,
-        ]) + $relationPayload;
-        // the transliteration sent with a title, and the one the record had then (step 14.286)
-        if ($field && isset($field['pair']) && $request->has('pair_value')) {
-            $payload += ['pair' => trim((string) ($validated['pair_value'] ?? '')), 'pair_current' => (string) SuggestionRegistry::pairCurrent($record, $field)];
-        }
 
         $suggestion = FieldSuggestion::create([
             'suggestable_type' => $record::class,
             'suggestable_id' => $record->id,
-            'kind' => $validated['kind'],
-            'field_name' => $field['name'] ?? $relation['key'] ?? null,
-            'current_value' => $field ? SuggestionRegistry::currentValue($record, $field) : null,
-            // A relation needs no extra text; its label stands in when the submitter adds none
-            'suggested_value' => $field ? $fieldValue : (trim($validated['suggested_value'] ?? '') ?: $relation['label']),
-            'rationale_citation' => $validated['rationale_citation'] ?? null,
-            'payload' => $payload ?: null,
             'user_id' => $user->id,
             'guest_name' => $user->name,
             'guest_email' => $user->email,
             'status' => 'pending',
             'date_conflict_id' => DateConflict::idNaming($validated['date_conflict_id'] ?? null, $validated['type'], (int) $record->id),
             // credit_name is sent only when the submitter ticked the consent box; held until the email is verified
-        ] + HeldCredit::columns($user, $validated['credit_name'] ?? null));
+        ] + $columns + HeldCredit::columns($user, $validated['credit_name'] ?? null));
 
         SuggestionNotifier::submitted($suggestion);
 
@@ -134,40 +70,24 @@ class SuggestionController extends Controller
      */
     private function storeNote(Request $request, $record, array $validated)
     {
-        $type = SuggestionRegistry::typeKey($record::class);
-        $noteType = $validated['field_name'] ?? null;
-        if (! NoteTypes::allowed($type, $noteType)) {
-            throw ValidationException::withMessages(['field_name' => 'این نوع یادداشت برای این رکورد تعریف نشده است.']);
-        }
-
         $user = $request->user();
-        $files = empty(NoteTypes::TYPES[$noteType]['files']) ? [] : $request->file('files', []);
+        $files = SuggestionInput::noteTakesFiles($validated['field_name'] ?? null) ? $request->file('files', []) : [];
         if ($files && ! $request->boolean('rights_confirmed')) {
             throw ValidationException::withMessages(['rights_confirmed' => 'تأیید کنید که تصویر را خودتان تهیه کرده‌اید یا اجازۀ انتشار آن را دارید.']);
         }
-        $values = NoteTypes::clean($noteType, (array) ($validated['note'] ?? []), (bool) $files);
+        $columns = SuggestionInput::noteColumns($record, $validated, (bool) $files);
 
         $suggestion = FieldSuggestion::create([
             'suggestable_type' => $record::class,
             'suggestable_id' => $record->id,
-            'kind' => 'note',
-            'field_name' => $noteType,
-            'suggested_value' => NoteTypes::summary($noteType, $values),
-            'rationale_citation' => trim($validated['rationale_citation'] ?? '') ?: null,
-            'payload' => $values,
             'user_id' => $user->id,
             'guest_name' => $user->name,
             'guest_email' => $user->email,
             'status' => 'pending',
-        ] + HeldCredit::columns($user, $validated['credit_name'] ?? null));
+        ] + $columns + HeldCredit::columns($user, $validated['credit_name'] ?? null));
 
         if ($files) {
-            $paths = [];
-            foreach ($files as $file) {
-                // Unguessable names on the persistent public volume; served through NoteFileController
-                $paths[] = $file->storeAs("notes/{$suggestion->id}", Str::random(40) . '.' . $file->extension(), 'public');
-            }
-            $suggestion->update(['payload' => $values + ['files' => $paths]]);
+            $suggestion->update(['payload' => $columns['payload'] + ['files' => self::storeNoteFiles($suggestion, $files)]]);
         }
 
         SuggestionNotifier::submitted($suggestion);
@@ -175,6 +95,12 @@ class SuggestionController extends Controller
         $message = 'یادداشت شما ثبت شد و پس از بررسی هیئت علمی در صفحه منتشر می‌شود. سپاس از همراهی‌تان.';
 
         return $request->expectsJson() ? response()->json(['message' => $message]) : back()->with('success', $message);
+    }
+
+    /** Unguessable names on the persistent public volume; served through NoteFileController. */
+    public static function storeNoteFiles(FieldSuggestion $suggestion, array $files): array
+    {
+        return array_map(fn ($file) => $file->storeAs("notes/{$suggestion->id}", Str::random(40) . '.' . $file->extension(), 'public'), $files);
     }
 
     /**

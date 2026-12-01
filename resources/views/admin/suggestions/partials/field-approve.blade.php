@@ -2,6 +2,7 @@
 <form action="{{ route('admin.suggestions.approve', $suggestion) }}" method="POST" class="space-y-4"
     x-data="{ outcome: @js(old('outcome', 'adopt')) }">
     @csrf
+    @include('admin.suggestions.partials.revision-field')
 
     @if($errors->any())
         <x-admin.notice tone="error">{{ $errors->first() }}</x-admin.notice>

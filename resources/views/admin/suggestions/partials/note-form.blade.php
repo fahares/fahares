@@ -1,6 +1,7 @@
 {{-- Publishes or saves a research note; its fields sit in the desk's main column with form="note-form" (step 14.72) --}}
 <form id="note-form" action="{{ route('admin.suggestions.note', $suggestion) }}" method="POST" class="space-y-3">
     @csrf
+    @include('admin.suggestions.partials.revision-field')
     <div class="space-y-1">
         <label for="note_public_note" class="block font-bold text-ink">یادداشت عمومی <span class="font-normal text-xs text-muted">(پیشنهاددهنده آن را می‌بیند و زیر یادداشت در صفحه نمایش داده می‌شود؛ اختیاری)</span></label>
         <textarea id="note_public_note" name="public_note" rows="2" class="{{ $input }}">{{ old('public_note', $suggestion->public_note) }}</textarea>

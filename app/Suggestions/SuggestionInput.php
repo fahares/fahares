@@ -1,0 +1,132 @@
+<?php
+
+namespace App\Suggestions;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * The suggestion form's input, checked and turned into a suggestion's columns: shared by a new suggestion
+ * (SuggestionController::store) and by its submitter's edit (MySuggestionsController::update, backlog item 33).
+ */
+final class SuggestionInput
+{
+    public static function rules(): array
+    {
+        return [
+            'type' => ['required', Rule::in(array_keys(SuggestionRegistry::TYPES))],
+            'id' => 'required|integer',
+            'kind' => ['required', Rule::in(SuggestionRegistry::KINDS)],
+            'field_name' => 'nullable|string|max:100',
+            'suggested_value' => 'required_if:kind,field,general|nullable|string|max:20000',
+            'rationale_citation' => 'nullable|string|max:5000',
+            'person_id' => 'nullable|integer|exists:people,id',
+            'pair_value' => 'nullable|string|max:600',
+            'target_id' => 'nullable|integer',
+            'credit_name' => 'nullable|string|max:150',
+            'role' => 'nullable|string|max:30',
+            'role_name' => 'nullable|string|max:600',
+            'role_row_id' => 'nullable|integer',
+            'shelfmark' => 'nullable|string|max:255',
+            'volume_id' => 'nullable|integer',
+            'note' => 'nullable|array',
+            'files' => 'nullable|array|max:' . NoteTypes::MAX_FILES,
+            'files.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'rights_confirmed' => 'nullable|boolean',
+            'date_conflict_id' => 'nullable|integer',
+        ];
+    }
+
+    public static function messages(): array
+    {
+        return [
+            'suggested_value.required' => 'متن پیشنهاد را وارد کنید.',
+            'suggested_value.required_if' => 'متن پیشنهاد را وارد کنید.',
+            'files.max' => 'حداکثر ' . NoteTypes::MAX_FILES . ' تصویر می‌توانید بارگذاری کنید.',
+            'files.*.image' => 'فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.',
+            'files.*.mimes' => 'فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.',
+            'files.*.max' => 'حجم هر تصویر حداکثر ۲ مگابایت است.',
+        ];
+    }
+
+    /**
+     * The columns of a field correction, a relation or a general suggestion about $record: kind, field_name,
+     * current_value, suggested_value, rationale_citation and payload.
+     */
+    public static function columns(Request $request, Model $record, array $validated): array
+    {
+        $field = null;
+        if ($validated['kind'] === 'field') {
+            // an address field must be one of this record's own: its reference, or a page its bibliography cites
+            $field = SuggestionRegistry::fieldOf($record, $validated['field_name'] ?? null);
+            if (! $field) {
+                throw ValidationException::withMessages(['field_name' => 'این فیلد برای پیشنهاد اصلاح تعریف نشده است.']);
+            }
+            $fieldValue = SuggestionRegistry::submittedValue($field, $validated['suggested_value'] ?? '');
+            self::requireCitation($validated);
+        }
+
+        $relation = null;
+        $relationPayload = [];
+        if ($validated['kind'] === 'relation') {
+            ['relation' => $relation, 'payload' => $relationPayload] = RelationInput::validate($validated['type'], $record, $validated);
+            self::requireCitation($validated);
+        }
+
+        $payload = array_filter([
+            'person_id' => $field && $field['input'] === 'person' ? ($validated['person_id'] ?? null) : null,
+        ]) + $relationPayload;
+        // the transliteration sent with a title, and the one the record had then (step 14.286)
+        if ($field && isset($field['pair']) && $request->has('pair_value')) {
+            $payload += ['pair' => trim((string) ($validated['pair_value'] ?? '')), 'pair_current' => (string) SuggestionRegistry::pairCurrent($record, $field)];
+        }
+
+        return [
+            'kind' => $validated['kind'],
+            'field_name' => $field['name'] ?? $relation['key'] ?? null,
+            'current_value' => $field ? SuggestionRegistry::currentValue($record, $field) : null,
+            // A relation needs no extra text; its label stands in when the submitter adds none
+            'suggested_value' => $field ? $fieldValue : (trim($validated['suggested_value'] ?? '') ?: $relation['label']),
+            'rationale_citation' => $validated['rationale_citation'] ?? null,
+            'payload' => $payload ?: null,
+        ];
+    }
+
+    /**
+     * A research note's columns: its typed fields in payload. $hasFiles: whether images go with it, new or kept;
+     * the caller stores the files and adds their paths.
+     */
+    public static function noteColumns(Model $record, array $validated, bool $hasFiles): array
+    {
+        $type = SuggestionRegistry::typeKey($record::class);
+        $noteType = $validated['field_name'] ?? null;
+        if (! NoteTypes::allowed($type, $noteType)) {
+            throw ValidationException::withMessages(['field_name' => 'این نوع یادداشت برای این رکورد تعریف نشده است.']);
+        }
+        $values = NoteTypes::clean($noteType, (array) ($validated['note'] ?? []), $hasFiles);
+
+        return [
+            'kind' => 'note',
+            'field_name' => $noteType,
+            'current_value' => null,
+            'suggested_value' => NoteTypes::summary($noteType, $values),
+            'rationale_citation' => trim($validated['rationale_citation'] ?? '') ?: null,
+            'payload' => $values,
+        ];
+    }
+
+    /** Whether the note type takes images. */
+    public static function noteTakesFiles(?string $noteType): bool
+    {
+        return ! empty(NoteTypes::TYPES[$noteType]['files']);
+    }
+
+    private static function requireCitation(array $validated): void
+    {
+        if (mb_strlen(trim($validated['rationale_citation'] ?? '')) < 5) {
+            throw ValidationException::withMessages(['rationale_citation' => 'مستند یا منبع پیشنهاد را بنویسید (دست‌کم ۵ نویسه).']);
+        }
+    }
+}
