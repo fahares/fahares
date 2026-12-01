@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Cataloger;
 use App\Models\Person;
+use App\Support\ExternalLinks;
 use Illuminate\Http\Request;
 
 /**
@@ -15,7 +16,7 @@ use Illuminate\Http\Request;
  */
 class CatalogerController extends Controller
 {
-    /** The metadata keys the form edits; any other key (external_links, made_by …) is kept as it is */
+    /** The metadata keys the form edits; any other key (made_by …) is kept as it is; external_links went to the links column (step 14.482) */
     public const TEXT_META = ['specialty' => 'تخصص', 'birth_place' => 'زادگاه', 'death_place' => 'محل درگذشت', 'resting_place' => 'آرامگاه'];
 
     public const LIST_META = ['institutions' => 'نهادهای محل خدمت', 'major_catalogs' => 'فهرست‌های شاخص'];
@@ -69,8 +70,10 @@ class CatalogerController extends Controller
     private function validated(Request $request): array
     {
         $year = 'nullable|integer|min:1|max:2100';
+        // the external links (step 14.482): their rows trimmed and an empty row dropped before the rules
+        $request->merge(['links' => ExternalLinks::rows($request->input('links'))]);
 
-        return $request->validate([
+        return $request->validate(ExternalLinks::rules(Cataloger::class, 'links') + [
             'name' => 'required|string|max:255',
             'birth_year_solar' => $year,
             'death_year_solar' => $year,
@@ -83,7 +86,7 @@ class CatalogerController extends Controller
             'meta.*' => 'nullable|string|max:5000',
         ], [
             'person_id.exists' => 'شخصی با این شناسه نیست.',
-        ]);
+        ] + ExternalLinks::messages('links'));
     }
 
     private function fill(Cataloger $cataloger, array $validated, Request $request): void
@@ -91,6 +94,9 @@ class CatalogerController extends Controller
         foreach (['name', 'birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri', 'bio', 'person_id'] as $column) {
             $value = $validated[$column] ?? null;
             $cataloger->{$column} = is_string($value) ? (trim($value) === '' ? null : trim($value)) : $value;
+        }
+        if ($request->boolean('links_sent')) {
+            $cataloger->links = ExternalLinks::normalize($validated['links'] ?? null);
         }
 
         $meta = $cataloger->metadata ?? [];

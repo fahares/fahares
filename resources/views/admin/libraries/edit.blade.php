@@ -48,6 +48,8 @@
             <textarea name="description" id="description" rows="4" class="admin-field w-full leading-7">{{ old('description', $library->description) }}</textarea>
         </x-admin.field>
 
+        <x-admin.links :record="$library" hint="وبگاه کتابخانه و نشانی مخزن نسخه‌های دیجیتال آن؛ پیوند «نسخه‌های دیجیتال» در صفحۀ هر نسخۀ این کتابخانه هم می‌آید. برچسب خالی یعنی نام همان نوع." />
+
         <x-admin.field label="نشان (لوگو)" for="logo" error="logo" hint="PNG با زمینۀ شفاف بهتر است؛ JPG، WebP و GIF هم پذیرفته می‌شود (حداکثر ۲ مگابایت). نشان روی پلاکی با رنگ ثابت نمایش داده می‌شود.">
             @if($library->logo_url)
                 <div class="flex items-center gap-4 pb-1">
