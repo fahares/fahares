@@ -7,6 +7,7 @@ use App\Models\Cataloger;
 use App\Models\Library;
 use App\Models\Manuscript;
 use App\Models\Person;
+use App\Models\Source;
 use App\Models\SourceEntry;
 use App\Models\Work;
 use App\Suggestions\ManuscriptCreator;
@@ -72,6 +73,9 @@ class ImportCatalogueCopiesCommand extends Command
 
         $library = Library::where('slug', $data['library']['slug'])->first();
         $this->line(($library ? 'unchanged' : 'create') . ': library ' . $data['library']['name'] . '، ' . $data['library']['city']);
+        if (isset($data['source'])) {
+            $this->line((Source::where('code', $data['source']['code'])->exists() ? 'unchanged' : 'create') . ': source ' . $data['source']['code']);
+        }
         if (! $library && $dry) {
             $this->reportCopies($data['copies'], null);
             $this->info('(dry run)');
@@ -96,14 +100,25 @@ class ImportCatalogueCopiesCommand extends Command
                     throw new \RuntimeException("The volume #{$volume->id} has no row in source_volumes: the volume sync did not run.");
                 }
             }
+            // a catalogue on the web as a source of the site: each copy's entry in it is its record there (step 14.498)
+            $online = isset($data['source']) && ! $dry ? $this->onlineSource($data['source']) : null;
             // the works made in this run, by the catalogue's key of the work
             $made = [];
 
-            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0];
+            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0];
             foreach ($data['copies'] as $copy) {
                 $have = $creator->duplicates($library->id, $copy['shelfmark']);
                 if ($have->isNotEmpty()) {
                     $counts['unchanged']++;
+                    // a copy made before the catalogue was a source takes its entry now
+                    if (isset($data['source'], $copy['source_url'])) {
+                        foreach ($have as $had) {
+                            if ($this->lacksEntry($had, $data['source']['code'])) {
+                                $counts['linked']++;
+                                $dry || $this->onlineEntry($had, $online, $copy['source_url']);
+                            }
+                        }
+                    }
                     // step 14.447 wrote the entry as a match awaiting review; a reviewer's word, if any, stays
                     if (! $source) {
                         continue;
@@ -129,11 +144,19 @@ class ImportCatalogueCopiesCommand extends Command
                     continue;
                 }
                 $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
+                // the record in the online catalogue's own words (Fihrist's LC romanization and English prose), kept
+                // beside the provenance for an English site and for search; the page shows its romanized title
+                if (! empty($copy['fihrist'])) {
+                    $manuscript->update(['metadata' => ['fihrist' => $copy['fihrist']] + ($manuscript->metadata ?? [])]);
+                }
                 if ($isNew) {
                     $this->describeWork($manuscript, $copy, $records);
                     if ($key !== null) {
                         $made[$key] = $manuscript->work_id;
                     }
+                }
+                if ($online && isset($copy['source_url'])) {
+                    $this->onlineEntry($manuscript, $online, $copy['source_url']);
                 }
                 if (! $source) {
                     continue;
@@ -164,12 +187,50 @@ class ImportCatalogueCopiesCommand extends Command
                 // the «منابع» page lists the sources from a day's cache (sources:shelf)
                 Cache::forget('sources:shelf');
             }
-            $this->info(sprintf('%d copies made (%d under new works%s), %d unchanged%s%s.', $counts['create'], $counts['new_work'],
+            $this->info(sprintf('%d copies made (%d under new works%s), %d unchanged%s%s%s.', $counts['create'], $counts['new_work'],
                 $counts['works'] < $counts['new_work'] ? ", {$counts['works']} works" : '',
-                $counts['unchanged'], $counts['settled'] ? ", {$counts['settled']} entries settled as the catalogue's own" : '', $dry ? ' (dry run)' : ''));
+                $counts['unchanged'], $counts['settled'] ? ", {$counts['settled']} entries settled as the catalogue's own" : '',
+                $counts['linked'] ? ", {$counts['linked']} given their entry in the source" : '', $dry ? ' (dry run)' : ''));
 
             return self::SUCCESS;
         });
+    }
+
+    /** The catalogue on the web as a source of the site, made on the first run (step 14.498). */
+    private function onlineSource(array $spec): Source
+    {
+        $kind = $spec['kind'] ?? Source::KIND_UNION_CATALOGUE;
+
+        return Source::firstOrCreate(['code' => $spec['code']], collect($spec)->only(['title', 'short_name', 'visibility', 'publisher',
+            'publication_place', 'description'])->all() + ['kind' => $kind, 'rank' => Source::KIND_RANKS[$kind] ?? Source::KIND_RANKS[Source::KIND_OTHER],
+                'volumes_count' => 0]);
+    }
+
+    /** Whether the copy has no entry yet in the source of that code (made or still to be made). */
+    private function lacksEntry(Manuscript $copy, string $code): bool
+    {
+        $id = Source::where('code', $code)->value('id');
+
+        return ! $id || SourceEntry::where('citable_type', Manuscript::class)->where('citable_id', $copy->id)->where('source_id', $id)->doesntExist();
+    }
+
+    /**
+     * The copy's entry in the catalogue on the web: no volume or page, its record's address there. Verified as made:
+     * the copy is made from this very record, so the citation is not in doubt (as a printed catalogue's, step 14.450).
+     */
+    private function onlineEntry(Manuscript $copy, Source $source, string $url): SourceEntry
+    {
+        return SourceEntry::create([
+            'citable_type' => Manuscript::class,
+            'citable_id' => $copy->id,
+            'source_id' => $source->id,
+            'url' => $url,
+            'text_status' => SourceEntry::TEXT_NONE,
+            'role' => SourceEntry::ROLE_ENTRY,
+            'origin' => SourceEntry::ORIGIN_CATALOGUE,
+            'status' => SourceEntry::STATUS_VERIFIED,
+            'reviewed_at' => now(),
+        ]);
     }
 
     /** The catalogue's volume, made on the first run (it joins the source registry through the volume sync), with its cataloguers. */
@@ -242,6 +303,8 @@ class ImportCatalogueCopiesCommand extends Command
             'subject_summary' => $work['subject'] ?? null,
             'language_summary' => isset($work['language']) ? str_replace(' و ', '، ', $work['language']) : null,
             'description' => $work['description'] ?? null,
+            // in the site's own scheme, turned from the catalogue's (Fihrist: LC romanization, step 14.498)
+            'transliteration' => $work['transliteration'] ?? null,
         ], fn ($v) => $v !== null && $v !== ''));
         $records->linkTerms($model);
         $model->searchable();
@@ -290,6 +353,12 @@ class ImportCatalogueCopiesCommand extends Command
                 }
                 $library->delete();
                 $this->line(isset($data['volume']) ? 'undo: volume and library removed' : 'undo: library removed');
+            }
+            // the catalogue on the web, when no record cites it any more (its copies' entries went with them)
+            if (isset($data['source']) && ($source = Source::where('code', $data['source']['code'])->first())
+                && SourceEntry::where('source_id', $source->id)->doesntExist() && DB::table('source_volumes')->where('source_id', $source->id)->doesntExist()) {
+                $source->delete();
+                $this->line('undo: source removed');
             }
         });
         Cache::forget('sources:shelf');

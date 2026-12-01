@@ -197,8 +197,12 @@ class ImportCatalogueCopiesTest extends TestCase
             'source_url' => "https://www.fihrist.org.uk/catalog/manuscript_{$record}", 'source_text' => 'Fihrist', 'work' => $work];
         $data = [
             'library' => ['slug' => $slug, 'name' => 'کینگز کالج آزمون', 'city' => 'کمبریج', 'country' => 'بریتانیا', 'full_name' => 'کتابخانۀ کینگز کالج آزمون'],
+            'source' => ['code' => $slug . '-fihrist', 'kind' => 'union_catalogue', 'visibility' => 'always', 'short_name' => 'Fihrist',
+                'title' => 'Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا'],
             'copies' => [
-                $online('Pote 1', 11952, ['title' => 'ارشاد السالکین', 'author_name' => 'یوسف گردیزی', 'language' => 'فارسی', 'key' => 'fihrist:work_1']),
+                $online('Pote 1', 11952, ['title' => 'ارشاد السالکین', 'author_name' => 'یوسف گردیزی', 'language' => 'فارسی', 'key' => 'fihrist:work_1',
+                    'transliteration' => 'eršād-os sālekīn']) + ['fihrist' => ['record' => 'manuscript_11952', 'title' => 'Irshād al-Sālikīn',
+                        'author' => 'Gardīzī, Yūsuf', 'summary' => '1 copy of Irshād al-Sālikīn.', 'subjects' => ['Sufism']]],
                 $online('Pote 2', 11953, ['slug' => $this->riaz->slug, 'method' => 'title_author']),
                 $online('Pote 31(1)', 11954, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
                 $online('Pote 31(2)', 11955, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
@@ -214,24 +218,47 @@ class ImportCatalogueCopiesTest extends TestCase
         $library = Library::where('slug', $slug)->firstOrFail();
         $this->assertSame(0, CatalogVolume::where('library_id', $library->id)->count());
         $copies = Manuscript::where('library_id', $library->id)->get()->keyBy('shelfmark');
-        $this->assertSame(0, SourceEntry::where('citable_type', Manuscript::class)->whereIn('citable_id', $copies->pluck('id'))->count());
+        // each copy's entry in the catalogue on the web: no page, its record's address; verified, without ⓘ
+        $source = \App\Models\Source::where('code', $slug . '-fihrist')->firstOrFail();
+        $this->assertSame([\App\Models\Source::KIND_UNION_CATALOGUE, 'always'], [$source->kind, $source->visibility]);
+        $entries = SourceEntry::where('citable_type', Manuscript::class)->whereIn('citable_id', $copies->pluck('id'))->get();
+        $this->assertSame(4, $entries->count());
         $one = $copies['Pote 1'];
+        $entry = $entries->firstWhere('citable_id', $one->id);
+        $this->assertSame([$source->id, null, null, 'https://www.fihrist.org.uk/catalog/manuscript_11952', SourceEntry::ORIGIN_CATALOGUE, SourceEntry::STATUS_VERIFIED],
+            [$entry->source_id, $entry->source_volume_id, $entry->page_start, $entry->recordUrl(), $entry->origin, $entry->status]);
+        $this->assertFalse($entry->isAwaitingReview());
         $this->assertSame(['online', 'https://www.fihrist.org.uk/catalog/manuscript_11952'], [$one->provenance()['kind'], $one->provenance()['url']]);
         $this->assertSame(1081, $one->copy_date_hijri_year);
+        // the record in the catalogue's own words, beside the provenance; the new work's transliteration in the site's scheme
+        $this->assertSame(['Irshād al-Sālikīn', ['Sufism']], [$one->metadata['fihrist']['title'], $one->metadata['fihrist']['subjects']]);
+        $this->assertSame('online', $one->metadata['provenance']['kind']);
+        $this->assertSame('eršād-os sālekīn', $one->work->transliteration);
+        $this->assertNull($copies['Pote 2']->metadata['fihrist'] ?? null);
         $this->assertSame($this->riaz->id, $copies['Pote 2']->work_id);
         $this->assertSame($copies['Pote 31(1)']->work_id, $copies['Pote 31(2)']->work_id);
         $this->assertSame(2, Work::find($copies['Pote 31(1)']->work_id)->manuscripts_count);
 
-        $this->followingRedirects()->get(route('manuscripts.show', $one->id))->assertOk()
-            ->assertSee('https://www.fihrist.org.uk/catalog/manuscript_11952', false)->assertSee('دیدن در فهرست برخط کتابخانه');
+        // the card of the source opens the record; the provenance names the catalogue and does not link it again
+        $page = $this->followingRedirects()->get(route('manuscripts.show', $one->id))->assertOk()
+            ->assertSee('data-record-link', false)->assertSee('دیدن رکورد در Fihrist')
+            ->assertDontSee('data-provenance-link', false)
+            ->assertSee('آوانویسی در Fihrist')->assertSee('Irshād al-Sālikīn — Gardīzī, Yūsuf');
+        $this->assertSame(1, substr_count($page->getContent(), 'https://www.fihrist.org.uk/catalog/manuscript_11952'));
+
+        // a copy made before the catalogue was a source takes its entry on the next run
+        SourceEntry::where('id', $entry->id)->delete();
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
+            ->expectsOutputToContain('0 copies made (0 under new works), 4 unchanged, 1 given their entry in the source.');
 
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
             ->expectsOutputToContain('0 copies made (0 under new works), 4 unchanged.');
 
         $newWorks = $copies->pluck('work_id')->diff([$this->riaz->id])->values();
         $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful()
-            ->expectsOutputToContain('undo: library removed');
+            ->expectsOutputToContain('undo: source removed');
         $this->assertNull(Library::where('slug', $slug)->first());
+        $this->assertFalse(\App\Models\Source::where('code', $slug . '-fihrist')->exists());
         $this->assertSame(0, Work::whereIn('id', $newWorks)->count());
         $this->assertTrue(Work::whereKey($this->riaz->id)->exists());
     }

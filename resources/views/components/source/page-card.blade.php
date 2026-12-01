@@ -34,6 +34,10 @@
             <span class="block mt-1.5 text-xs font-semibold text-cinnabar">دیدن برگه</span>
         </button>
     @endif
+    @if($recordUrl = $entry->recordUrl())
+        {{-- a catalogue on the web: the record there is the place (step 14.498) --}}
+        <a href="{{ $recordUrl }}" target="_blank" rel="nofollow noopener" class="inline-block text-xs font-bold text-cinnabar hover:underline" data-record-link>دیدن رکورد در {{ $entry->sourceName() }} ↗</a>
+    @endif
     @if($pageText = $entry->pageTextUrl())
         <a href="{{ $pageText }}" class="inline-block text-xs text-muted hover:text-cinnabar" data-page-text>متن صفحه ←</a>
     @endif

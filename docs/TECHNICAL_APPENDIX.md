@@ -15625,9 +15625,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - صفحه‌ها: ۵۴ صفحه ۲۰۰ دادند (کتابخانه، ۴۰ نسخۀ تصادفی، سه قلم مجموعه و ۱۰ اثر). سه مجموعه ساخته شد.
   - `--undo`: شمارها به ۷۱٬۸۸۵ و ۳۲۳٬۶۲۳ برگشت. `collections`، `manuscript_script` و `language_work` یتیم ندارند.
 - **نشانی رکورد:** `https://www.fihrist.org.uk/catalog/manuscript_N` (شناسۀ `TEI/@xml:id`). سایت پشت بررسی ضدربات Anubis است و از این‌جا باز نشد. کاربر `manuscript_11952` (Pote 1) را در مرورگر خودش سنجید و درست بود (۱۰ آذر ۱۴۰۵).
+- **متن انگلیسی و آوانویسی LC (به خواست کاربر، ۱۰ آذر ۱۴۰۵):**
+  - **ذخیره:** `parse_tei.py` (تابع `english`) رکورد را به زبان خود Fihrist هم برمی‌دارد. این‌ها در `metadata.fihrist` هر نسخه ذخیره می‌شوند:
+    - شناسه و نشانی رکورد، شمارۀ نسخه و مجموعه؛
+    - عنوان، مؤلف و کاتب به آوانویسی LC، و VIAF مؤلف؛
+    - زبان، خلاصه، یادداشت‌های قلم و کتاب‌شناسی آن؛
+    - برگ‌شمار، شمارش برگ‌ها، صفحه‌آرایی، خط‌ها، تزیین، جلد، وضع نسخه؛
+    - اصل، تاریخچۀ مالکیت، راه رسیدن به کتابخانه، منبع توصیف، و موضوع‌های LCSH.
+  - میانگین اندازۀ آن ۲٫۴ کیلوبایت و بیشینه‌اش ۷ کیلوبایت است. `catalogs:import-copies` آن را پس از `ManuscriptCreator::create` کنار `provenance` می‌نویسد.
+  - **نمایش:** `manuscripts/show` در بخش «منبع اطلاع»، زیر عنوان «آوانویسی در Fihrist:»، عنوان و مؤلف LC را چپ‌چین نشان می‌دهد (`data-provenance-romanized`). متن انگلیسی نمایش داده نمی‌شود.
+  - **تبدیل به شیوۀ سایت (`lc_to_site.py`):** فقط برای اثر تازه، در `works.transliteration`. اثرهای موجود آوانویسی فنخا را نگه می‌دارند. عنوانی که این‌جا ساخته شده (`new:`) آوانویسی نمی‌گیرد. ۱۴۰ نسخه آوانویسی گرفتند.
+    - **فارسی:** kh ← x، sh ← š، ch ← č، gh ← q، zh ← ž، th ← s، dh ← z، و w ← v. حرف‌های نقطه‌دار بی نقطه می‌شوند. i کوتاه ← e و u کوتاه ← o. «ah» و «a» پایانی ← e، جز «va». اضافۀ «-i/-yi» ← «-e/-ye». «X al-Y» ← «X-ol Y»، با حرف شمسی («xolāsat-ot tavārīx»).
+    - **عربی:** حرف‌های نقطه‌دار می‌مانند. «ah» ← a، و «wa-» ← «wa ». حرکت پیش از «ال» را LC ندارد و حدس زده می‌شود: نخستین اسم هر رشته «-u» و پس از آن «-i». پس از مصوت حرکتی افزوده نمی‌شود («abū-l fazl»). «ال» آغازی: «aš-šawāhid».
+    - **سنجش روی ۱۳۸ اثرِ موجود با آوانویسی فنخا:** ۲۹ پس از یکسان‌سازی برابرند و ۵۴ دست‌کم ۸۵٪ شبیه. بیشترِ بقیه را سایت با عنوان دیگری دارد («Tārīkh-i Vaṣṣāf» در برابر «tajzīyat-ol amsār»). پس اختلاف از تبدیل نیست. شیوۀ خود سایت هم یکدست نیست («zayn» و «zeyn»، «rawzat» و «rowzat»).
+  - **تمرین:** ورود، اجرای دوم «322 unchanged»، و `--undo` که شمارها را به ۷۱٬۸۸۵ اثر و ۳۲۳٬۶۲۳ نسخه برگرداند. Pote 131 در صفحه «Chahār ʿUnṣūr (“Four Elements”) — Bīdil, ʿAbd al-Qādir, 1644 or 5-1720 or 21» را نشان داد.
+- **Fihrist در «مآخذ نسخه‌شناسی» (به خواست کاربر، ۱۰ آذر ۱۴۰۵):**
+  - **مهاجرت `2026_12_01_200001_add_url_to_source_entries`:** ستون `source_entries.url` (varchar 500، تهی‌پذیر) در پایان جدول ساخته می‌شود. این کار `ALGORITHM=INSTANT` است و جدول ۸۱۳٬۸۹۵ ردیفی بازسازی نمی‌شود؛ روی `fahares_prod` ۰٫۲ ثانیه طول کشید. پیش‌تر روی رونوشتِ جدول با `algorithm=instant` سنجیده شد.
+  - **`SourceEntry::recordUrl()`:** نشانی رکورد، فقط اگر با http یا https آغاز شود.
+  - **`components/source/page-card`:** پیوند «دیدن رکورد در {نام منبع} ↗» (`data-record-link`، `nofollow noopener`). برچسب کارت بی جلد و صفحه فقط نام منبع است: «Fihrist».
+  - **`manuscripts/show`:** پیوند «منبع اطلاع» تنها وقتی می‌آید که کارتی همان نشانی را باز نکند، تا پیوند دو بار نیاید.
+  - **مأخذ دست دوم:** Fihrist از نوع `union_catalogue` است و مانند فنخا زیر «مأخذ دست دوم» می‌آید (`isSecondHand`). وقتی نسخه مأخذ دست اولی ندارد و کارتی از این دسته پیوند رکورد دارد، این بخش باز نشان داده می‌شود. نسخه‌هایی که تنها فنخا دارند همان‌طور بسته می‌مانند.
+  - **دادۀ `source` در `catalogs:import-copies`:**
+    - منبع با `code` یافته یا ساخته می‌شود، با `kind` و `rank` نوع آن و `volumes_count` صفر. Fihrist: `code` «fihrist»، `union_catalogue`، `visibility` «always» (فهرستگان‌های دیگر «fallback» هستند)، `short_name` «Fihrist».
+    - هر نسخه یک مأخذ می‌گیرد: بی جلد و صفحه، با `url` رکورد، `origin = catalogue`، `status = verified` و `text_status = none`.
+    - نسخه‌ای که پیش‌تر بی مأخذ ساخته شده، در اجرای بعد مأخذش را می‌گیرد: «N given their entry in the source».
+    - `--undo` منبع را هم برمی‌دارد، وقتی مأخذ و جلدی برایش نمانده باشد.
+  - **تمرین:** خشک «create: source fihrist»؛ اجرا با ۳۲۲ مأخذ، همه با نشانی و `verified`؛ اجرای دوم «322 unchanged». `/sources`، `/sources/fihrist` (۳۲۲ نسخه) و صفحۀ Pote 131 پاسخ ۲۰۰ دادند. `--undo` «source removed» داد و هیچ ردیفی از `source_entries` با `url` نماند. ستون `url` روی `fahares_prod` می‌ماند.
 - **مؤلف «Anonymous»:** نامی که با «Anonymous»، «Unknown» یا «Not named» آغاز می‌شود (مانند «Anonymous (fl. 1026)») مؤلف اثر تازه نمی‌شود.
 - **آزمون:** `ImportCatalogueCopiesTest::test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key`.
-- **اجرا در تولید، پس از انتشار:** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-kings.json --dry-run` و بعد بی آن.
+- **اجرا در تولید، پس از انتشار:** پس از استقرار (که مهاجرت ستون `url` را اجرا می‌کند)، پشتیبان کامل گرفته می‌شود. سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-kings.json --dry-run` و بعد بی آن.
 - فیلد پیشنهاد `work_form` (`SuggestionRegistry`): `input: choice`، `options` = برچسب‌های `WORK_FORMS` و `codes` = خود `WORK_FORMS`.
   - `currentValue` با `codes` برچسب را می‌دهد، پس `current` و `prefill` کادر «رساله» است.
   - `submittedValue` مقدار تهی را برای choice پاک‌شدنی (`clearable`) می‌پذیرد، چون درخواست «خالی شود» مقداری نمی‌فرستد.
