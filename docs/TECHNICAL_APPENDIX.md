@@ -15389,3 +15389,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `split` و `others`: هر جزء عضوی از `scribes` با `text_only` و `compound` (نام چاپی) می‌شود. `hedge` و `portion` همان عضو اصلی است.
   - `edit`: `person_set.name`. `keep`، `not_a_name` و `review`: نام چاپی. بی تصمیم: فقط «و دیگران/و غیره/و چند کاتب دیگر» پایانی جدا می‌شود.
   - نشان نسخه: `scribes_and_others`. اثر: `authors` (همان ساختار) و `authors_and_others`. چهار آزمون تازه در `tests/test_fankha_v2_cases.py`.
+- **اجرای پروداکشن (۱۰ آذر ۱۴۰۵، `prod-run`، `BACKUP=1`):** `committed`. شخص‌های تازه: #75343 (نسخۀ ۱۳۱۹ سبزواری)، #75344 و #75345 (از #5238)، #75346 و #75347 (از #3097). پشتیبان ردیف‌های پیش از نوشتن: `fahares-sources/backups/step13/step14_491_compound_mixed_people_before.log.gz` (۳٬۷۸۶ بایت، سطر `BACKUP {json}`). بررسی پس از اجرا: ردیف‌های mixed و `judged:5796,61421` بسته، #56225، #61421 و #49282 حذف، `/people/56225` با ۳۰۱ به #5796، و `/tmp` کانتینر پاک.
