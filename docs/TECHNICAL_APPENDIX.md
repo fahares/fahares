@@ -15738,3 +15738,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `BibliographyLinksTest::test_a_volume_first_source_reads_a_slash_pair_volume_first`
   - `CitationFormsTest::test_a_slash_pair_volume_first_is_turned_on_in_the_panel`
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_forms_step14_504.php < /dev/null`. دستور سه فرم می‌سازد و `CitationForms::forget()` کش را پاک می‌کند. بار دوم چیزی را عوض نمی‌کند. روی `fahares_prod` اجرا شد.
+- **اجرای تولید (۱۰ آذر ۱۴۰۵، `prod-run`):** «3 forms»، همۀ فرم‌ها ۷۶. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_504_citation_forms_before_and_run.txt`. صفحۀ ۳/۷ در سایت چهار `data-cite="copy"` دارد (ms115392، ms115397، ms327652، ms327648).
