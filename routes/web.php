@@ -397,6 +397,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/copy-reviews', [\App\Http\Controllers\Admin\CopyReviewController::class, 'index'])->name('copy-reviews.index');
         Route::post('/copy-reviews/{review}/fix', [\App\Http\Controllers\Admin\CopyReviewController::class, 'fix'])->name('copy-reviews.fix');
         Route::post('/copy-reviews/{review}/status', [\App\Http\Controllers\Admin\CopyReviewController::class, 'status'])->name('copy-reviews.status');
+        // What the check of Fankha's text against its PDF left for the page image: words, names, shelfmarks (step 14.487, backlog item 124)
+        Route::get('/fankha-ocr', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'index'])->name('fankha-ocr.index');
+        Route::post('/fankha-ocr/{review}/fix', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'fix'])->name('fankha-ocr.fix');
+        Route::post('/fankha-ocr/{review}/status', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'status'])->name('fankha-ocr.status');
         Route::get('/date-conflicts', [\App\Http\Controllers\Admin\DateConflictController::class, 'index'])->name('date-conflicts.index');
         Route::post('/date-conflicts/{conflict}/dismiss', [\App\Http\Controllers\Admin\DateConflictController::class, 'dismiss'])->name('date-conflicts.dismiss');
         Route::post('/date-conflicts/{conflict}/reopen', [\App\Http\Controllers\Admin\DateConflictController::class, 'reopen'])->name('date-conflicts.reopen');

@@ -40,12 +40,14 @@ class ProtectedColumns
     /** @var array<int, string[]> record id => columns a sync left alone */
     private array $skipped = [];
 
-    public static function for(string $modelClass): self
+    /** With $ids, only those records' corrections are read (a page of the panel needs a few, not the whole log). */
+    public static function for(string $modelClass, ?array $ids = null): self
     {
         $guard = new self;
         // ...and a copy made in the panel (ManuscriptCreator, backlog item 149): what its maker gave it is no
         // catalogue's text, so its «create» entry protects the columns it lists as a correction would
         AuditLog::where('auditable_type', $modelClass)->whereIn('action', ['verify', 'create'])
+            ->when($ids !== null, fn ($q) => $q->whereIn('auditable_id', $ids ?: [0]))
             ->select(['auditable_id', 'action', 'new_values'])
             ->orderBy('id')
             ->each(function (AuditLog $log) use ($guard) {

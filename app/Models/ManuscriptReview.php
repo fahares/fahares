@@ -11,7 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class ManuscriptReview extends Model
 {
-    public const TYPES = ['early_shekasteh' => 'شکسته پیش از قرن ۱۱'];
+    /** fankha_*: what the check of Fankha's text against its PDF left (step 14.487, FankhaOcrReviewController); a word has no copy */
+    public const TYPES = ['early_shekasteh' => 'شکسته پیش از قرن ۱۱', 'fankha_word' => 'واژۀ نامطمئن فنخا', 'fankha_name' => 'نام نامطمئن فنخا', 'fankha_shelfmark' => 'شمارۀ نسخۀ گرفته‌شده'];
 
     public const STATUSES = [
         'open' => 'در انتظار',
