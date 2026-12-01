@@ -15568,10 +15568,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `resources/views/components/manuscript-collection.blade.php`: `w-16` ستون شماره (شماره در `span[dir=ltr]` و `<x-series-mark>`) به `min-w-16 whitespace-nowrap` بدل شد، و اگر `$siblings->contains(fn ($s) => $s->seriesMark())`، به `min-w-24`. `seriesMark()` از `fankhaEntry` می‌خواند که هر ردیف یک بار بار می‌کند.
 - **آزمون:** `PhotoSeriesTest`: صفحۀ مجموعۀ عکسی `min-w-24` دارد و مجموعۀ بی نشان `min-w-16`.
 
-### گام ۱۴.۴۹۷: `Work::getWorkFormLabelAttribute`
-- `SearchFilters::WORK_FORMS[$work_form] ?? $work_form`، و `null` برای قالب تهی. جای `{{ $work->work_form }}` در `works/show` (تراشه و `x-ui.meta`)، `people/show` و `subjects/show` و جای `$validWorkForms[...]` در `search.blade.php` نشست. `$validWorkForms` از `SearchController` برداشته شد.
-- فیلد پیشنهاد `work_form` (`SuggestionRegistry`) همچنان `input: text` است و `current` و `prefill` آن کد خام است.
-- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`.
 ### گام ۱۴.۴۹۶: «ي/ك» در نوشتۀ فهرست‌نگار فنخا
 - **پیکره:** `scripts/fankha_yk_step14_496/yk_persian.py <پیکره> [--write] [--report r.tsv] [--changes c.json]`، روی شاخۀ `yk-persian-step14_496` (`349164d`). شمار: ۳۳۲ سطر و ۲٬۴۸۳ واژه. اجرای دوم: صفر. `--changes` برای هر سطر جلد، صفحه‌ها (برچسب پیش از سطر و برچسب‌های درون آن) و تکه‌های عوض‌شده را می‌دهد. تکه‌ها ۷۱۱ تاست.
 - **فیلدهای سایت:** `scripts/sources/fankha_yk_patches.php <changes.json> <out.json>` روی `fahares_prod` اجرا شد و `database/data/fankha_yk_patches_step14_496.json` را برای `fahares:patch-text-words` ساخت.
@@ -15586,3 +15582,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای تولید (۱۰ آذر ۱۴۰۵):**
   - **پشتیبان:** مقدار ۶۱۶ فیلد در `fahares-sources/backups/step13/step14_496_yk_before_20261201.json.gz` (md5 `0da9e452…`؛ بخش `pages` آن ناقص است و به کار نمی‌آید). متن ۲۲۹ صفحه در `step14_496_yk_pages_before_20261201.json.gz` (md5 `cec6494b…`). در هر دو فایل، پس از JSON، اعلان tinker («> ») آمده است.
   - **اجرا:** یک `prod-run` با فایل‌ها درون همان اجرا (`tar |`، با `MD5SUMS`). اجرای آزمایشی «Would update 613 records» داد. سپس `--apply` «Updated 613 records»، ۳۲ `sources:import-pages` با ۲۲۹ صفحه، و اجرای دوم «already 616». `/tmp` کانتینر پاک است.
+
+### گام ۱۴.۴۹۷: `Work::getWorkFormLabelAttribute`
+- `SearchFilters::WORK_FORMS[$work_form] ?? $work_form`، و `null` برای قالب تهی. جای `{{ $work->work_form }}` در `works/show` (تراشه و `x-ui.meta`)، `people/show` و `subjects/show` و جای `$validWorkForms[...]` در `search.blade.php` نشست. `$validWorkForms` از `SearchController` برداشته شد.
+- فیلد پیشنهاد `work_form` (`SuggestionRegistry`) همچنان `input: text` است و `current` و `prefill` آن کد خام است.
+- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`.
