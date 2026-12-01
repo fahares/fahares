@@ -15270,3 +15270,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Insights::estimatedWorks()`: پرس‌وجوی مشترک آثار بی تاریخ با تخمین جادار (از `withEstimates()` بیرون کشیده شد). `dedications()` برای هر سده `estimated_works`، `estimated_count` و `with_estimates_share` می‌دهد (تنها تخمین‌هایی که `year_from` و `year_to` در یک سده‌اند) و `estimated_works` روی هم. `CACHE_KEY` به `insights.v27` رفت.
 - `insights/charts/dedications.blade.php`: دو بار رسم زیر `[data-insights-dedication-centuries]` با نشان `[data-insights-dedication-estimates]`. آزمون: `InsightsScopeTest`.
 
+### گام ۱۴.۴۹۲: `reviews:queue-dedications` و `DedicationNameController`
+- `reviews:queue-dedications {--apply} {--show=15}` (`QueueDedicationNamesCommand`)، در یک تراکنش. سطرهای `work_people` با `role IN (dedicatee, commissioner)`، `person_id IS NULL`، `suggestion_id IS NULL` و `name` پر را با `key()` گروه می‌کند. `key()` همان `LinkNamedAuthorsCommand::key(PersonNameMatcher::clean(name))` است.
+  - هر نام یک `PersonReview` از نوع تازۀ `dedication_name` می‌گیرد، با کلید `QueueLeftoversCommand::nameKey()` (`name:{key}`). `tier` برابر `namesake|namesakes|near|null` است.
+  - `candidates()`: اشخاصی که `name`شان یکی از نگارش‌هاست، به ترتیب `works_count` و `manuscripts_count` و تا ۱۰ نفر. اگر نباشند، تا ۵ نفر از نمایۀ `PersonNameMatcher::ids()`.
+  - `suggestion` چنین است: `{name, spellings, row_ids, candidates, source: step 14.492}`. مورد باز در اجرای دوباره `row_ids` و `spellings` تازه را می‌افزاید، و مورد بسته دست نمی‌خورد.
+- `DedicationNameController` (`admin/dedication-names`، `can:structure.link`)، به الگوی `AuthorNameController`:
+  - `index`: ترتیب با `JSON_LENGTH(person_ids) > 0 DESC` و سپس شمار `row_ids`.
+  - `link(person_id, row_ids[])`.
+  - `create(name, death_year_hijri?, century_hijri?, row_ids[])`: افزون بر آن `people.edit` می‌خواهد و از `RecordCreator::createPerson` می‌سازد.
+  - `status(kept|deferred|open)`؛ «نام بماند» سطرها را در `decision.kept_row_ids` نگه می‌دارد.
+  - `openRows()`: `row_ids`ی که هنوز نقش تقدیم یا سفارش، `person_id IS NULL` و `suggestion_id IS NULL` دارند.
+  - پیوند در `tie()` است. سطر `person_id` را می‌گیرد و `name` تهی می‌شود، با لاگ `update` روی `WorkPerson` که old آن `{person_id: null, name}` است و `rollbackUpdate` بازش می‌گرداند. اگر اثر همان شخص را در همان نقش داشته باشد، سطر نام حذف می‌شود، با لاگ `verify` روی `Work` که old آن `{removed_person_role}` است و `rollbackVerify` آن را بازمی‌گرداند. `RecountsPerson` شمارها را به‌روز می‌کند و اثر دوباره نمایه می‌شود.
+- `ReviewQueues`: «تقدیم‌شده بی‌شخص» (people، soft). آزمون: `DedicationNameQueueTest`.
