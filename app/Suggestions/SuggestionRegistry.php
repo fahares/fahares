@@ -425,6 +425,35 @@ class SuggestionRegistry
     public const ABSENT = 'نیست';
 
     /**
+     * The fields of a record's places in sources the reader does not see on its page (backlog item 147, step 14.490):
+     * Fankha's own place (fankha_page) and its other printings' (source_entry_{id}) where the reader sees the record
+     * first-hand (SourceVisibility). They have no button on the page, so the form leaves them out, and with them
+     * Fankha's name; a suggestion sent for one is still checked against recordFields.
+     *
+     * @return list<string>
+     */
+    public static function unseenSourceFields(Model $record): array
+    {
+        if (! method_exists($record, 'sources') || ! in_array(\App\Models\Concerns\HasSourceEntries::class, class_uses_recursive($record), true)) {
+            return [];
+        }
+        $sources = $record->sources();
+        $seesFirstHand = $sources->seesFirstHand();
+        $visibility = \App\Support\SourceVisibility::forViewer();
+        $unseen = [];
+        if (($primary = $sources->primary()) && ! $visibility->shows($primary->source, $seesFirstHand)) {
+            $unseen[] = 'fankha_page';
+        }
+        foreach ($sources->cards() as $entry) {
+            if (! $visibility->shows($entry->source, $seesFirstHand)) {
+                $unseen[] = self::SOURCE_ENTRY_PREFIX . $entry->id;
+            }
+        }
+
+        return $unseen;
+    }
+
+    /**
      * The fields of one record: the fixed list plus, for a manuscript, one address field per catalogue
      * reference shown on its page (backlog item 51).
      */
