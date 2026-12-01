@@ -15521,5 +15521,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۴۹۷: `Work::getWorkFormLabelAttribute`
 - `SearchFilters::WORK_FORMS[$work_form] ?? $work_form`، و `null` برای قالب تهی. جای `{{ $work->work_form }}` در `works/show` (تراشه و `x-ui.meta`)، `people/show` و `subjects/show` و جای `$validWorkForms[...]` در `search.blade.php` نشست. `$validWorkForms` از `SearchController` برداشته شد.
-- فیلد پیشنهاد `work_form` (`SuggestionRegistry`) همچنان `input: text` است و `current` و `prefill` آن کد خام است.
-- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`.
+- فیلد پیشنهاد `work_form` (`SuggestionRegistry`): `input: choice`، `options` = برچسب‌های `WORK_FORMS` و `codes` = خود `WORK_FORMS`.
+  - `currentValue` با `codes` برچسب را می‌دهد، پس `current` و `prefill` کادر «رساله» است.
+  - `submittedValue` مقدار تهی را برای choice پاک‌شدنی (`clearable`) می‌پذیرد، چون درخواست «خالی شود» مقداری نمی‌فرستد.
+  - `SuggestionApplier`، `case 'choice'`: برچسب یا کلید را به کلید برمی‌گرداند؛ جز این `InvalidArgumentException`.
+- فرم‌ها:
+  - `fieldChoices` اکنون `options` را هم می‌دهد.
+  - `admin/suggestions/partials/convert` برای choice یک `select` دارد. `field-approve` گزینۀ تهی را «—» نشان می‌دهد.
+  - `suggest/desk` `required` فیلد را به select می‌دهد و دیگر آن را ثابت نمی‌گذارد؛ نوع یادداشت همچنان required است. هر دو select یک گزینۀ غیرفعال «— برگزینید —» برای مقدار تهی دارند.
+  - `admin/works/create` یک `select` از `WORK_FORMS` دارد و `WorkController` `Rule::in(array_keys(WORK_FORMS))` را می‌سنجد.
+- **آزمون:** `WorkPageTest::test_the_form_of_a_work_is_shown_in_persian`. `ConvertSuggestionTest::valueFor` برای choice آخرین گزینه را برمی‌دارد.

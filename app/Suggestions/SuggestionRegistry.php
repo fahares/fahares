@@ -214,6 +214,8 @@ class SuggestionRegistry
                 'unit' => $def['unit'] ?? 'ص',
                 'clearable' => self::clearable($def),
                 'pair' => $def['pair']['label'] ?? null,
+                // a choice's values, by their labels (step 14.497)
+                'options' => $def['options'] ?? [],
             ];
             // What the record holds now, so a reviewer who converts a suggestion sees what it would replace
             if ($record) {
@@ -303,7 +305,8 @@ class SuggestionRegistry
     {
         $value = trim(str_replace(["\r\n", "\r"], "\n", (string) $value));
         // one of the field's own values (step 14.269)
-        if ($field['input'] === 'choice' && ! in_array($value, $field['options'], true)) {
+        // ...or none, when the field may be emptied (a request to empty it sends no value)
+        if ($field['input'] === 'choice' && ! in_array($value, $field['options'], true) && ! ($value === '' && self::clearable($field))) {
             throw \Illuminate\Validation\ValidationException::withMessages(['suggested_value' => 'یکی از گزینه‌های فهرست را برگزینید.']);
         }
         if ($field['input'] !== 'catalog_page' || (! empty($field['can_be_absent']) && $value === self::ABSENT)) {
@@ -836,6 +839,12 @@ class SuggestionRegistry
         if (isset($field['note_type_of'])) {
             return ManuscriptNote::TYPES[ManuscriptNote::find($field['note_type_of'])?->type] ?? null;
         }
+        // a value stored as its key is shown by its label (step 14.497)
+        if (isset($field['codes'])) {
+            $value = $record->{$name};
+
+            return $value === null || $value === '' ? null : ($field['codes'][$value] ?? (string) $value);
+        }
         if (isset($field['note_id']) || isset($field['new_note_type'])) {
             return isset($field['note_id']) ? ManuscriptNote::find($field['note_id'])?->text : null;
         }
@@ -949,7 +958,9 @@ class SuggestionRegistry
             // the wording and the links to the site's subjects and languages change together (step 14.415, WorkTerms)
             'subject_summary' => ['label' => 'موضوع', 'input' => 'text', 'terms' => true],
             'language_summary' => ['label' => 'زبان', 'input' => 'text', 'terms' => true],
-            'work_form' => ['label' => 'قالب (نثر، نظم و…)', 'input' => 'text'],
+            // one of the forms, chosen by its label and stored as its key; «این فیلد خالی شود» takes it away (step 14.497)
+            'work_form' => ['label' => 'قالب', 'input' => 'choice', 'options' => array_values(\App\Support\SearchFilters::WORK_FORMS),
+                'codes' => \App\Support\SearchFilters::WORK_FORMS],
             'dedication' => ['label' => 'اهدا / به درخواست', 'input' => 'text'],
             'description' => ['label' => 'معرفی اثر', 'input' => 'textarea'],
             'incipit_text' => ['label' => 'آغاز اثر', 'input' => 'textarea'],

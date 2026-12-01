@@ -104,6 +104,17 @@ class SuggestionApplier
                 $record->{$name} = in_array($value, ['1', 'true', 'بله'], true);
                 break;
 
+            // one of the field's values, by its label or its key, stored as its key (step 14.497)
+            case 'choice':
+                if ($value !== null && isset($field['codes'])) {
+                    $value = isset($field['codes'][$value]) ? $value : array_search($value, $field['codes'], true);
+                    if ($value === false) {
+                        throw new InvalidArgumentException('یکی از گزینه‌های فهرست را برگزینید.');
+                    }
+                }
+                $record->{$name} = $value;
+                break;
+
             case 'hijri_date':
                 $year = $input['hijri_year'] ?? null;
                 $year = $year === null || $year === '' ? null : (int) $year;

@@ -31,7 +31,7 @@
             @php $choice = old('applied_value', trim($suggestion->applied_value ?? $suggestion->suggested_value)); @endphp
             <select id="applied_value" name="applied_value" class="admin-field font-semibold">
                 @foreach($field['options'] as $option)
-                    <option value="{{ $option }}" @selected($option === $choice)>{{ $option }}</option>
+                    <option value="{{ $option }}" @selected($option === $choice)>{{ $option === '' ? '—' : $option }}</option>
                 @endforeach
             </select>
         </div>

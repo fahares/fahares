@@ -55,7 +55,26 @@ class WorkPageTest extends TestCase
         $this->assertNull((new Work())->work_form_label);
 
         $work = Work::create(['primary_title' => 'اثر آزمایشی قالب', 'clean_title' => 'اثر آزمایشی قالب', 'slug' => 'work-form-' . uniqid(), 'work_form' => 'treatise']);
-        // the page shows «رساله»; the suggestion form still holds the stored value to edit
-        $this->get(route('works.show', $work))->assertOk()->assertSee('رساله');
+        // the page and its suggestion form show «رساله», never the key
+        $this->get(route('works.show', $work))->assertOk()->assertSee('رساله')->assertDontSee('treatise');
+
+        // the form is chosen from the list by its label, stored as its key, and the empty choice takes it away
+        $registry = \App\Suggestions\SuggestionRegistry::class;
+        $field = $registry::fieldOf($work, 'work_form');
+        $this->assertSame('choice', $field['input']);
+        $this->assertSame('رساله', $registry::currentValue($work, $field));
+        $this->assertSame('منظوم (شعر)', $registry::submittedValue($field, 'منظوم (شعر)'));
+        try {
+            $registry::submittedValue($field, 'treatise-ish');
+            $this->fail('a value off the list was taken');
+        } catch (\Illuminate\Validation\ValidationException) {
+        }
+        $applier = app(\App\Suggestions\SuggestionApplier::class);
+        $applier->apply($work, $field, ['applied_value' => 'منظوم (شعر)']);
+        $this->assertSame('verse', $work->fresh()->work_form);
+        $applier->apply($work->fresh(), $field, ['applied_value' => '']);
+        $this->assertNull($work->fresh()->work_form);
+        $this->expectException(\InvalidArgumentException::class);
+        $applier->apply($work->fresh(), $field, ['applied_value' => 'نثر']);
     }
 }
