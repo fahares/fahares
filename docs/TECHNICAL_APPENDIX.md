@@ -15296,6 +15296,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `ManuscriptOriginalNoteTest` (ده صورت، با «همان نسخه بالا»، «اصل» درون جمله و «حاصل:») و `LinkNamedMothersCommandTest`.
 - **تمرین روی fahares_prod:** «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Linked 0». `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را نشان داد، `/m/235969` پیوند به نمازی ۶۰۹ را، و `/m/237643` بخش «عکسی و میکروفیلم‌های این نسخه» را.
 - **اجرا در تولید پس از استقرار:** پس از پشتیبان (دو نسخه و رابطه‌هایشان)، `php artisan fahares:link-named-mothers --file=database/data/named_mothers_step14_483.json --apply`. انتظار: «Linked 1».
+- **اجرای تولید (۱۰ آذر ۱۴۰۵):**
+  - md5 فایل در `/app` با شاخه برابر بود (`c2278087cc79…`).
+  - **پشتیبان:** `../fahares-sources/backups/step13/step14_483_before.json`، با دو ردیف `manuscripts` (۲۳۵۹۶۹ و ۲۳۷۶۴۳) و رابطه‌هایشان (هیچ ردیفی نبود).
+  - **اجرا (`prod-run --wait item71-original`):** اجرای آزمایشی «Would link 1»؛ `--apply` «Linked 1»؛ اجرای دوم «Would link 0».
+  - **وارسی:** صفحۀ زندۀ `/m/235969` «عکسی یا میکروفیلمِ نمازی ۶۰۹» را با پیوند نشان می‌دهد، `/m/237643` بخش عکسی‌ها را، و `/m/82080` «نسخۀ مادر: کتابخانه واتیکان-رم ۹۱۱» را. فایلی در `/tmp` کانتینر گذاشته نشد.
+- **پیکره (`12edfbe`):** به خواست کاربر، «سخه» در آغاز سه سطر نسخه به «نسخه» برگشت: ج ۶ سطر ۵۲۴۸، ج ۳۲ سطر ۷۱۳۹، ج ۳۳ سطر ۳۵۰۲۰. فهرست در `reconciliations/fankha_ocr_cut_nuskha_step14_483.tsv`. دیگر سطری با «سخه» آغاز نمی‌شود. متن این سه نسخه در سایت در مورد ۱۲۴ مانده است.
 
 ### گام ۱۴.۴۸۴: `SourceEntry::viewerPage()`، جای تازه در `sources:take-texts`، و «منزوی» تنها
 - **برگۀ نسخه (مورد ۱۴۰):** [`SourceEntry::viewerPage()`](../app/Models/SourceEntry.php) برابر `shelfmark_page` است اگر از `page_start` بزرگ‌تر و حداکثر ۴۰ صفحه پس از آن باشد (همان مرز `PrintedPage::marks`)، و وگرنه `page_start`. `viewer()` و `thumbUrl()` آن را باز می‌کنند. مرز جلد برای `page_start` و برای همین صفحه سنجیده می‌شود.
