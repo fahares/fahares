@@ -25,6 +25,8 @@ class RecordRelations
         'versification' => ['نظمی است از', 'منظومه‌ها'],
         'supplement' => ['تکمله یا ذیلی است بر', 'تکمله‌ها و ذیل‌ها'],
         'refutation' => ['ردیه یا نقدی است بر', 'ردیه‌ها و نقدها'],
+        // Another recension of the same text: reworked, or forged under another name (step 14.506)
+        'recension' => ['تحریر دیگری است از', 'تحریرهای دیگر'],
         // The whole and its part: a chapter, a selection or a volume recorded as a work of its own. The part reads the
         // author, subject and language it lacks from the whole (WorkParts, step 14.308)
         'part' => ['بخش یا جلدی است از', 'بخش‌ها و مجلدها'],

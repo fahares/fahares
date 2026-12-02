@@ -15753,3 +15753,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نمایش صفحه‌های مسجد اعظم: ۱٬۷۰۹ `book-sheet__copy` و ۰ ارجاعی که تنها به نسخه برود.
 - **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` گسترش یافت: نمایشگر با نشانه، نمایشگر بی‌نشانه، و نسخه به‌جای جلد بی‌تصویر.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_form_sepahsalar_step14_505.php < /dev/null`. روی `fahares_prod` اجرا شد.
+### گام ۱۴.۵۰۶: نقش `falsely_attributed`، رابطۀ `recension` و `works:split-adab-al-mashq`
+- **نقش:** `WorkPerson::FALSELY_ATTRIBUTED` در `ROLES` (نخستین نقش) و `PERSON_TABS` ثبت شد. این نقش جدا از `AUTHOR` است، پس `Person::authoredWorks` و `works_count` آن را نمی‌شمارند. `works/show` زیر سطر پدیدآور `data-falsely-attributed` را نشان می‌دهد. `SuggestionRegistry::personRoles` آن را از `ROLES` می‌گیرد. چرا نقش، نه مقدار تازۀ `certainty`: `certainty` روی ردیف پدیدآور است و همۀ شمارش‌ها و فهرست‌های پدیدآور باید آن را کنار می‌گذاشتند.
+- **رابطه:** `RecordRelations::WORK_TYPES['recension']` = «تحریر دیگری است از» / «تحریرهای دیگر».
+- **فرمان:** آثار با عنوان و یک نسخه پیدا می‌شوند (مفتاح 914 / سلطنتی 2221)، نه با شناسه. هر تغییر با ابزار خود سایت انجام می‌شود و در سابقه به همان شکل ثبت می‌شود (`verify` + `direct_edit`، `merge` برای `mergeWork`). ترتیب: نخست ادغام ۳۸۶، چون `MergeComparison` پدیدآور اثر ادغام‌شده را به مقصدِ بی‌پدیدآور می‌دهد، و سپس پاک‌کردن پدیدآور. رابطۀ `related` جفت در `removed_record_relations` همان سابقه نگه داشته می‌شود تا بازگرداندن آن را برگرداند. اجرای دوم: «already 9».
+- **کپی پروداکشن:** ۳۸۵ شش نسخه و ۳۸۷ سی‌ودو نسخه دارد. میرعماد `works_count` ۰، باباشاه ۱. پیشنهاد در انتظار ۶۹۰ (عنوان «آداب مشق» ← «آداب المشق») با ادغام به ۳۸۷ رفت و بی‌موضوع شد.
+- **آزمون:** `SplitAdabAlMashqTest` (۵ آزمون).
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan works:split-adab-al-mashq --apply` (اول بی `--apply`).
