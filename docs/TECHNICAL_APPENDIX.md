@@ -15753,3 +15753,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نمایش صفحه‌های مسجد اعظم: ۱٬۷۰۹ `book-sheet__copy` و ۰ ارجاعی که تنها به نسخه برود.
 - **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` گسترش یافت: نمایشگر با نشانه، نمایشگر بی‌نشانه، و نسخه به‌جای جلد بی‌تصویر.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_form_sepahsalar_step14_505.php < /dev/null`. روی `fahares_prod` اجرا شد.
+- **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «4 forms»، همۀ فرم‌ها ۷۷. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_505_citation_forms_before_and_run.txt`. در صفحۀ ۳/۸ سایت دو `book-sheet__copy` و نمایشگر برای marashi ۴/۳۴۲، ۱/۳۴۹، sepahsalar ۱/۱۶۲ و majlis ۳۵/۸۳ هست.
