@@ -528,13 +528,18 @@ class PrintedPage
         $pieces = [];
         $from = 0;
         $work = $block['work'] ?? null;
+        $previous = null;
         foreach ($block['marks'] ?? [] as $mark) {
             if ($mark['at'] > $from) {
                 $pieces[] = ['text' => mb_substr($block['text'], $from, $mark['at'] - $from), 'work' => $work];
             }
             $pieces[] = ['text' => mb_substr($block['text'], $mark['at'], $mark['length'])] + $mark;
             $from = $mark['at'] + $mark['length'];
-            $work = $mark['kind'] === 'catalogue' ? $work : ($mark['work'] ?? null);
+            // an author's line right under a heading keeps the heading's work: the same «از: …» under two works of the
+            // page is claimed by them in the entries' order, not the order printed (step 14.507)
+            $underHeading = $mark['kind'] === 'person' && ($previous['kind'] ?? null) === 'work';
+            $work = $mark['kind'] === 'catalogue' || $underHeading ? $work : ($mark['work'] ?? null);
+            $previous = $mark;
         }
         $pieces[] = ['text' => mb_substr($block['text'], $from), 'work' => $work];
 
@@ -545,7 +550,8 @@ class PrintedPage
      * The lines of the records made from this page: each source entry on it is found by the first line of its text
      * (a work's heading in entry_text, a copy's line in copy_text), and a heading shared by a catalogue's copies
      * («1- القرآن الکریم») links their work, and a work's author line in Fankha («شیروانی، محمد بن حسن، 1033 - 1098
-     * قمری»), which opens with the author's name as the site has it, links the person. A line is marked to its end, once.
+     * قمری»), which opens with the author's name as the site has it, or a catalogue copy's «از: …» line that names its
+     * work's one author, links the person. A line is marked to its end, once.
      */
     private static function marks(string $text, Source $source, SourceVolume $volume, int $page, ?int &$carried = null): array
     {
@@ -559,7 +565,7 @@ class PrintedPage
             ->get()->filter(fn (SourceEntry $e) => $e->citable && in_array($page, array_filter([$e->text_page, $e->shelfmark_page, $e->page_start]), true)
                 || ($e->citable && $e->page_start <= $page && ($e->page_end ?? $e->page_start) >= $page))
             ->sortBy('id');
-        $entries->loadMorph('citable', [Manuscript::class => ['work:id,primary_title,clean_title', 'libraryRecord:id,name'],
+        $entries->loadMorph('citable', [Manuscript::class => ['work:id,primary_title,clean_title,author_id', 'work.author', 'work.authors', 'libraryRecord:id,name'],
             \App\Models\Work::class => ['author', 'authors']]);
         // the work of the entry that runs on from the page before, whose text opens the page (step 14.504)
         $works = $entries->filter(fn (SourceEntry $e) => $e->page_start < $page)
@@ -573,6 +579,14 @@ class PrintedPage
                 $wanted[] = [$first($e->copy_text), route('manuscripts.show', $e->citable), 'manuscript', $first($e->copy_text), 'work' => $e->citable->work_id];
                 if ($e->citable->work && ($heading = $first($e->entry_text)) !== '') {
                     $wanted[] = [$heading, route('works.show', $e->citable->work), 'work', $e->citable->work->primary_title, 'work' => $e->citable->work_id];
+                }
+                // a catalogue's «از: سید محمد کاظم طباطبائی یزدی (1337 ق).» under the heading (step 14.507): the work's
+                // one author, when the line names him as authors() reads al-Dhari'a's mark; not «از: همو» nor «از: ؟»
+                $people = $e->citable->work ? collect([$e->citable->work->author, ...($e->citable->work->authors ?? [])])->filter()->unique('id') : collect();
+                $line = $people->count() === 1 ? collect(explode("\n", (string) $e->entry_text))->map(fn ($l) => trim($l))
+                    ->first(fn ($l) => preg_match('/^از\s*:/u', $l)) : null;
+                if ($line && self::names($people->first(), preg_replace('/^از\s*:\s*|\(.*$/u', '', $line))) {
+                    $wanted[] = [$line, route('people.show', $people->first()), 'person', $people->first()->name, $e->id, 'work' => $e->citable->work_id];
                 }
             } else {
                 $wanted[] = [$first($e->entry_text), route('works.show', $e->citable), 'work', $e->citable->primary_title ?? $first($e->entry_text), 'work' => $e->citable->id];

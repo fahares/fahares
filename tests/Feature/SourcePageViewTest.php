@@ -357,6 +357,54 @@ class SourcePageViewTest extends TestCase
             . '<span class="book-poem__h">تاسعة و مائة و مرة</span><span class="book-poem__h">من بعد ألف من سنين الهجرة</span></span>يعني سنة ۱۲۰۹ ه‍.', $html);
     }
 
+    public function test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him()
+    {
+        // the Masjid-e A'zam catalogue vol. 3 p. 9 in short (step 14.507): two works of one author, each «از:» under its
+        // heading; then «از: همو», and a work of two authors
+        $source = Source::create(['code' => 'masjid-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 50, 'title' => 'فهرست مسجد اعظم']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 3, 'facsimile_code' => 'masjid-test']);
+        $person = fn (string $name) => \App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid(), 'is_author' => true]);
+        $yazdi = $person('یزدی، محمد کاظم بن عبدالعظیم');
+        $majlisi = $person('مجلسی، محمد باقر بن محمد تقی');
+        $other = $person('خوانساری، حسین بن محمد');
+        $entries = [
+            ['الحاشیة علی المکاسب', $yazdi, "1 - الحاشیة علی المکاسب «1 - 188» (فقه - عربی)\nاز: سید محمد کاظم طباطبائی یزدی (1337 ق).\n[ذریعه 6-220]."],
+            ['رسالة فی منجزات المریض', $yazdi, "2 - رسالة فی منجزات المریض «191 - 228» (فقه - عربی)\nاز: سید محمد کاظم طباطبائی یزدی (1337 ق).\nچاپ شده است."],
+            ['حق الیقین', $majlisi, "1 - حق الیقین «1 - 105» (اعتقادات - فارسی)\nاز: همو."],
+            ['قصص الانبیاء', $majlisi, "2 - قصص الانبیاء «106 - 262» (فارسی)\nاز: علامه محمد باقر بن محمد تقی مجلسی (1111 ق)."],
+        ];
+        $works = [];
+        foreach ($entries as $i => [$title, $author, $text]) {
+            $works[] = $work = Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1,
+                'author_id' => $author->id, 'author_name' => $author->name]);
+            $copy = Manuscript::create(['work_id' => $work->id, 'shelfmark' => (string) (145 + $i), 'volume_number' => 1, 'page_start' => 1]);
+            $this->entry($source, $volume, $copy, ['entry_text' => $text, 'page_start' => 9, 'text_page' => 9]);
+        }
+        // the last work has two authors: its line, though it names one, links neither
+        DB::table('work_people')->insert(['work_id' => $works[3]->id, 'person_id' => $other->id, 'role' => \App\Models\WorkPerson::AUTHOR, 'position' => 1]);
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 9, 'text' => implode("\n", array_column($entries, 2))]);
+
+        $html = $this->get('/sources/masjid-test/3/page/9')->assertOk()->getContent();
+        // both of Yazdi's lines, each once
+        $this->assertSame(2, substr_count($html, '<a href="' . route('people.show', $yazdi) . '" class="book-sheet__mark book-sheet__mark--person" title="یزدی، محمد کاظم بن عبدالعظیم" data-record-link="person">از: سید محمد کاظم طباطبائی یزدی (۱۳۳۷ ق).</a>'));
+        $this->assertStringNotContainsString(route('people.show', $majlisi), $html);
+        $this->assertStringNotContainsString(route('people.show', $other), $html);
+        $this->assertStringContainsString(route('works.show', $works[0]), $html);
+    }
+
+    public function test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it()
+    {
+        $block = ['text' => "عنوان\nاز: فلان\n[مرعشی 4-342]", 'work' => 1, 'marks' => [
+            ['at' => 0, 'length' => 5, 'url' => '/w/2', 'kind' => 'work', 'title' => 'عنوان', 'work' => 2],
+            // the same author's line claimed by another work of the page
+            ['at' => 6, 'length' => 8, 'url' => '/p/9', 'kind' => 'person', 'title' => 'فلان', 'work' => 3],
+        ]];
+        $this->assertSame(2, collect(\App\Support\PrintedPage::pieces($block))->last()['work']);
+        // a person's line under no heading takes its own work
+        $block['marks'] = [$block['marks'][1]];
+        $this->assertSame(3, collect(\App\Support\PrintedPage::pieces($block))->last()['work']);
+    }
+
     public function test_al_dharias_author_mark_links_the_works_author_when_it_names_him()
     {
         $source = Source::create(['code' => 'dharia-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'الذریعة']);

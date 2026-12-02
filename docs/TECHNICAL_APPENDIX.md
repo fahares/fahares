@@ -15763,3 +15763,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan works:split-adab-al-mashq --apply` (اول بی `--apply`).
 - **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «4 forms»، همۀ فرم‌ها ۷۷. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_505_citation_forms_before_and_run.txt`. در صفحۀ ۳/۸ سایت دو `book-sheet__copy` و نمایشگر برای marashi ۴/۳۴۲، ۱/۳۴۹، sepahsalar ۱/۱۶۲ و majlis ۳۵/۸۳ هست.
 - **اجرای تولید (۱۱ آذر ۱۴۰۵):** پشتیبان JSON پیش از اجرا (works «آداب…مشق»، manuscripts آن‌ها، work_people، manuscript_people، work_relations، subject_work، language_work، source_entries، field_suggestions، سه شخص؛ بیشینۀ `audit_logs.id` = 215282) با `php` در کانتینر app خوانده و مستقیم روی لپ‌تاپ نوشته شد. پس از اجرا، ۹ سطر سابقه با «14.506» ثبت شد. اثر ۳۸۵ شش نسخه دارد و ۳۸۷ سی‌ودو. `works_count` میرعماد ۰ است (`is_author` 0) و باباشاه ۱. رابطۀ «related» #11199 جایش را به «recension» داد.
+
+### گام ۱۴.۵۰۷: سطر «از:» نسخه در `PrintedPage::marks`؛ فرم‌های دانشگاه در متن مسجد اعظم
+- **[PrintedPage::marks](../app/Support/PrintedPage.php):**
+  - `loadMorph` برای `Manuscript` اکنون `work.author` و `work.authors` را هم می‌گیرد (`author_id` در ستون‌های `work`).
+  - مدخل نسخه، وقتی اثرش یک پدیدآور یکتا دارد، نخستین سطر `entry_text` را که با `/^از\s*:/u` آغاز می‌شود برمی‌گزیند. اگر `names($person, …)` روی سطرِ بی «از:» و بی بخش پرانتزی درست باشد، `[$line, people.show, 'person', name, $e->id, 'work' => work_id]` به `$wanted` افزوده می‌شود. `$e->id` در کلید است، پس سطر همسان دو اثر هر کدام یک بار گرفته می‌شود.
+- **[PrintedPage::pieces](../app/Support/PrintedPage.php):** نشان `person` درست پس از نشان `work` کار عنوانِ بالا را نگه می‌دارد. سطرهای همسان به ترتیب `id` مدخل گرفته می‌شوند، نه به ترتیب چاپ. بدون این، ارجاع‌های پس از سطر نویسنده (`copies()`) برای اثر دیگری خوانده می‌شدند. نشان `person` بی عنوانِ بالا، مانند پیش، کار خود را می‌گیرد.
+- **[citation_forms_university_step14_507.php](../database/data/citation_forms_university_step14_507.php):** فرم‌های `page_text` مسجد اعظم:
+  - `catalogue-459301b5ba0f` با نام‌های «دانشگاه»، «دانشگاه تهران»، «فهرست دانشگاه» و «فهرست دانشگاه تهران»؛ ۱۷ جلد، `pairs_after_name` و `volume_first`.
+  - `catalogue-37ef5a7d7428` با نام‌های «نشریه دانشگاه» و «نشریه دانشگاه تهران»؛ ۱۳ جلد.
+  - سنجش روی `source_entries`: از ۴۳۰ ارجاع، در ۱۹۸ ارجاع مدخلی از همان اثر در همان جلد و صفحۀ `459301b5ba0f` هست، در ۷۱ ارجاع در `e745d8f70fe2` (ج ۱ تا ۷، مشکوة) و در ۱۵ ارجاع در `37ef5a7d7428`.
+  - `sourceAfter` هر نام را به یک منبع می‌دهد، پس ج ۱ تا ۷ ماند (مورد ۱۸۲). این ارجاع‌ها `plain` جلدی از `459301b5ba0f` خوانده می‌شوند که در سایت نیست، و پیوندی نمی‌گیرند.
+- **سنجش (`fahares_prod`، پس از فرم‌ها):** همۀ ۲٬۸۶۳ صفحۀ مسجد اعظم از راه `app()->handle()` نمایش داده شدند:
+  - ۲٬۱۵۱ `book-sheet__mark--person`؛ نمونۀ ۶۰تایی ۶۰ درست.
+  - ۱٬۸۶۱ `data-cite="copy"` (در گام ۱۴.۵۰۵: ۱٬۷۰۹)، که ۱۳۷ تای آن‌ها نسخۀ دانشگاه است.
+- **شمارش نام‌های ارجاع:** ریز ارجاع‌های درون [ … ] به ازای نام و «خوانده‌شده با `inProse`». از این شمارش، `CACHE_STORE=array` لازم است، چون `CitationForms` فرم‌ها را در کش پایدار نگه می‌دارد و tinker با `DB_DATABASE=fahares_prod` در غیر این صورت فرم‌های `fahares_db` را می‌خواند.
+- **آزمون:**
+  - `SourcePageViewTest::test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`
+  - `SourcePageViewTest::test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it`
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_university_step14_507.php < /dev/null`. انتظار: «6 forms». روی `fahares_prod` اجرا شد.
