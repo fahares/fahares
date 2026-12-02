@@ -15761,3 +15761,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کپی پروداکشن:** ۳۸۵ شش نسخه و ۳۸۷ سی‌ودو نسخه دارد. میرعماد `works_count` ۰، باباشاه ۱. پیشنهاد در انتظار ۶۹۰ (عنوان «آداب مشق» ← «آداب المشق») با ادغام به ۳۸۷ رفت و بی‌موضوع شد.
 - **آزمون:** `SplitAdabAlMashqTest` (۵ آزمون).
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan works:split-adab-al-mashq --apply` (اول بی `--apply`).
+- **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «4 forms»، همۀ فرم‌ها ۷۷. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_505_citation_forms_before_and_run.txt`. در صفحۀ ۳/۸ سایت دو `book-sheet__copy` و نمایشگر برای marashi ۴/۳۴۲، ۱/۳۴۹، sepahsalar ۱/۱۶۲ و majlis ۳۵/۸۳ هست.
