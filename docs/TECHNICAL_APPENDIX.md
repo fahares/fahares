@@ -15753,6 +15753,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نمایش صفحه‌های مسجد اعظم: ۱٬۷۰۹ `book-sheet__copy` و ۰ ارجاعی که تنها به نسخه برود.
 - **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` گسترش یافت: نمایشگر با نشانه، نمایشگر بی‌نشانه، و نسخه به‌جای جلد بی‌تصویر.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_form_sepahsalar_step14_505.php < /dev/null`. روی `fahares_prod` اجرا شد.
+
 ### گام ۱۴.۵۰۶: نقش `falsely_attributed`، رابطۀ `recension` و `works:split-adab-al-mashq`
 - **نقش:** `WorkPerson::FALSELY_ATTRIBUTED` در `ROLES` (نخستین نقش) و `PERSON_TABS` ثبت شد. این نقش جدا از `AUTHOR` است، پس `Person::authoredWorks` و `works_count` آن را نمی‌شمارند. `works/show` زیر سطر پدیدآور `data-falsely-attributed` را نشان می‌دهد. `SuggestionRegistry::personRoles` آن را از `ROLES` می‌گیرد. چرا نقش، نه مقدار تازۀ `certainty`: `certainty` روی ردیف پدیدآور است و همۀ شمارش‌ها و فهرست‌های پدیدآور باید آن را کنار می‌گذاشتند.
 - **رابطه:** `RecordRelations::WORK_TYPES['recension']` = «تحریر دیگری است از» / «تحریرهای دیگر».
