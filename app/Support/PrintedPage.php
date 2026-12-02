@@ -352,25 +352,50 @@ class PrintedPage
         foreach (BibliographyLinks::inProse($text, self::$citing) as $seg) {
             $label = e(Fa::digits($seg['text']));
             $cite = $seg['cite'] ?? null;
-            // a volume is looked up once for the page's citations of it (step 14.504)
-            $volume = $cite ? self::$volumes["{$cite['source']}|{$cite['volume']}"] ??= SourceVolume::whereHas('source', fn ($q) => $q->where('code', $cite['source']))
-                ->where('volume_number', $cite['volume'])->first() ?? false : false;
-            if ($volume && self::exists($volume, $cite['page'], self::$paged[$volume->id] ??= self::hasPageTexts($volume))) {
+            // a volume is looked up once for the page's citations of it (step 14.504); a volume registered more than
+            // once (Astan Quds' volume 1, whole and in parts) is each of its rows
+            $volumes = $cite ? self::$volumes["{$cite['source']}|{$cite['volume']}"] ??= SourceVolume::with('source')
+                ->whereHas('source', fn ($q) => $q->where('code', $cite['source']))->where('volume_number', $cite['volume'])->orderBy('id')->get() : collect();
+            $paged = $volumes->first(fn (SourceVolume $v) => self::exists($v, $cite['page'], self::$paged[$v->id] ??= self::hasPageTexts($v)));
+            // a citation read but not linked (a catalogue cited only in this source's page texts, step 14.57): the page
+            // in the viewer when the site has the volume's images (step 14.505), and the copy of the entry's work on it
+            $plain = $cite && ! isset($seg['url']) && ! isset($seg['viewer']);
+            $viewer = $plain ? self::image($volumes, $cite['page']) : ($seg['viewer'] ?? null);
+            $copy = $plain ? self::copy($cite) : null;
+            if ($paged) {
                 $html .= '<a href="' . e(route('source-pages.show', [$cite['source'], $cite['volume'], $cite['page']])) . '" class="book-sheet__cite" data-cite>' . $label . '</a>';
-            } elseif ($cite && ! isset($seg['url']) && ($copy = self::copy($cite))) {
-                $html .= '<a href="' . e($copy['url']) . '" class="book-sheet__cite" title="' . e($copy['title']) . '" data-cite="copy">' . $label . '</a>';
-            } elseif (isset($seg['viewer'])) {
+            } elseif ($viewer) {
                 $html .= '<a href="#" class="book-sheet__cite" data-cite onclick="event.preventDefault(); window.dispatchEvent(new CustomEvent(\'open-catalog-viewer\', { detail: '
-                    . e(json_encode($seg['viewer'], JSON_UNESCAPED_UNICODE)) . ' }))">' . $label . '</a>';
+                    . e(json_encode($viewer, JSON_UNESCAPED_UNICODE)) . ' }))">' . $label . '</a>';
+            } elseif ($copy) {
+                // no page of the catalogue on the site: the citation is the copy's
+                $html .= '<a href="' . e($copy['url']) . '" class="book-sheet__cite" title="' . e($copy['title']) . '" data-cite="copy">' . $label . '</a>';
+                $copy = null;
             } else {
                 $html .= $label;
+            }
+            if ($copy) {
+                $html .= '<a href="' . e($copy['url']) . '" class="book-sheet__copy" title="' . e($copy['title']) . '" data-cite="copy">نسخه</a>';
             }
         }
 
         return $html;
     }
 
-    /** @var array<string, SourceVolume|false> the cited volumes, by «code|volume», and whether each has page texts, for the page being shown */
+    /** The cited page in the page viewer, when one of the volume's rows has its images and holds the page (as SourceEntry::viewer). */
+    private static function image(Collection $volumes, int $page): ?array
+    {
+        $volume = $volumes->first(function (SourceVolume $v) use ($page) {
+            $last = $v->page_last ?: ($v->pages_count ? ($v->page_first ?: 1) + $v->pages_count - 1 : null);
+
+            return $v->facsimile_code && $v->source?->hasPageImages() && $page >= ($v->page_first ?: 1) && ($last === null || $page <= $last);
+        });
+
+        return $volume ? ['catalog' => $volume->facsimile_code, 'catalogName' => $volume->source->short_name ?: $volume->source->title,
+            'volume' => $volume->volume_number, 'page' => $page] : null;
+    }
+
+    /** @var array<string, Collection<int, SourceVolume>> the cited volumes, by «code|volume», and whether each has page texts, for the page being shown */
     private static array $volumes = [];
 
     private static array $paged = [];

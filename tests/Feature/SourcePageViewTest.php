@@ -299,6 +299,11 @@ class SourcePageViewTest extends TestCase
         $cited($marashi, 3, 2, $copy($wajiza, '1201'));
         $cited($marashi, 2, 3, $copy($other, '900'));
 
+        // step 14.505: Marashi's volumes 2 and 3 have their images, the others none
+        foreach ([2, 3] as $n) {
+            SourceVolume::create(['source_id' => $marashi->id, 'volume_number' => $n, 'facsimile_code' => 'marashi', 'page_first' => 2, 'page_last' => 400]);
+        }
+
         foreach ([[$marashi, ['مرعشی']], [$majlis, ['مجلس']], [$astan, ['آستان قدس']]] as [$s, $names]) {
             \App\Models\SourceCitationForm::create(['cited_source_id' => $s->id, 'citing_source_id' => $source->id, 'context' => 'page_text',
                 'names' => $names, 'options' => ['volumes' => $s->volumes_count, 'pairs_after_name' => true, 'volume_first' => true]]);
@@ -306,12 +311,21 @@ class SourcePageViewTest extends TestCase
         \App\Sources\CitationForms::forget();
 
         $html = $this->get('/sources/masjid-azam-ostadi/3/page/7')->assertOk()->getContent();
-        $link = fn (Manuscript $m, string $text) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__cite" title="نسخۀ ' . $m->work->primary_title . '، ش ' . \App\Support\Fa::digits($m->shelfmark) . '" data-cite="copy">' . $text . '</a>';
-        // the first work's citations link its copies; a page whose page_start..page_end holds the page counts
-        $this->assertStringContainsString('[مرعشی ' . $link($hablMarashi, '۳-۲') . '، مجلس ' . $link($hablMajlis, '۲۵/ ۳۱۸') . '، آستان قدس ' . $link($hablAstan, '۱۴-۵۸۴') . '، مرعشی ۲-۳].', $html);
-        // the second's: Marashi 1-39 holds one copy of al-Wajiza beside another work's; Majlis 26-39 none; Astan Quds two
+        $title = fn (Manuscript $m) => 'نسخۀ ' . $m->work->primary_title . '، ش ' . \App\Support\Fa::digits($m->shelfmark);
+        $link = fn (Manuscript $m, string $text) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__cite" title="' . $title($m) . '" data-cite="copy">' . $text . '</a>';
+        $tag = fn (Manuscript $m) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__copy" title="' . $title($m) . '" data-cite="copy">نسخه</a>';
+        $viewer = fn (int $volume, int $page, string $text) => '<a href="#" class="book-sheet__cite" data-cite onclick="event.preventDefault(); window.dispatchEvent(new CustomEvent(\'open-catalog-viewer\', { detail: '
+            . e(json_encode(['catalog' => 'marashi', 'catalogName' => 'فهرست مرعشی', 'volume' => $volume, 'page' => $page], JSON_UNESCAPED_UNICODE)) . ' }))">' . $text . '</a>';
+        // the first work's citations: a page of a catalogue whose images the site has opens in the viewer, with its copy
+        // beside it (step 14.505); a catalogue with none links the copy; a page whose page_start..page_end holds the page
+        // counts; a page holding no copy of the work, in the viewer alone
+        $this->assertStringContainsString('[مرعشی ' . $viewer(3, 2, '۳-۲') . $tag($hablMarashi) . '، مجلس ' . $link($hablMajlis, '۲۵/ ۳۱۸')
+            . '، آستان قدس ' . $link($hablAstan, '۱۴-۵۸۴') . '، مرعشی ' . $viewer(2, 3, '۲-۳') . '].', $html);
+        // the second's: Marashi 1-39 holds one copy of al-Wajiza beside another work's (volume 1 has no images); Majlis
+        // 26-39 none; Astan Quds two
         $this->assertStringContainsString('[مرعشی ' . $link($wajizaMarashi, '۱-۳۹') . '، مجلس ۲۶-۳۹، آستان قدس ۱۴-۵۸۴].', $html);
         $this->assertSame(4, substr_count($html, 'data-cite="copy"'));
+        $this->assertSame(1, substr_count($html, 'class="book-sheet__copy"'));
     }
 
     public function test_a_heading_shared_by_a_catalogues_copies_links_their_work_once()

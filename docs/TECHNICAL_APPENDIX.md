@@ -15739,3 +15739,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `CitationFormsTest::test_a_slash_pair_volume_first_is_turned_on_in_the_panel`
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_forms_step14_504.php < /dev/null`. دستور سه فرم می‌سازد و `CitationForms::forget()` کش را پاک می‌کند. بار دوم چیزی را عوض نمی‌کند. روی `fahares_prod` اجرا شد.
 - **اجرای تولید (۱۰ آذر ۱۴۰۵، `prod-run`):** «3 forms»، همۀ فرم‌ها ۷۶. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_504_citation_forms_before_and_run.txt`. صفحۀ ۳/۷ در سایت چهار `data-cite="copy"` دارد (ms115392، ms115397، ms327652، ms327648).
+
+### گام ۱۴.۵۰۵: ارجاع «plain» به نمایشگر، نسخه همچون نشانه؛ فرم سپهسالار
+- **[PrintedPage::prose](../app/Support/PrintedPage.php):**
+  - `self::$volumes["code|vol"]` اکنون همۀ ردیف‌های آن جلد است (`with('source')`، به ترتیب `id`). صفحۀ متن با نخستین ردیفی گرفته می‌شود که `exists()` آن صفحه را دارد.
+  - ارجاع بی‌`url` و بی‌`viewer` («plain») `image($volumes, $page)` را می‌گیرد: نخستین ردیف با `facsimile_code` و `hasPageImages()` که صفحه را در `page_first`..`page_last` (یا `page_first + pages_count - 1`) دارد. خروجی `{catalog, catalogName, volume, page}` است، مانند `SourceEntry::viewer`.
+  - ترتیب: صفحۀ متن، نمایشگر، نسخه (وقتی تصویر نیست)، متن ساده. `copy()` پس از پیوند صفحه یا نمایشگر `<a class="book-sheet__copy" data-cite="copy">نسخه</a>` می‌گذارد.
+- **[app.css](../resources/css/app.css):** `.book-sheet__copy`: برچسب کوچک گرد، `font-size: .72em`، با حاشیۀ شنگرفی. در پیش‌نمایش حدود ۲۷ پیکسل بلندی دارد.
+- **[citation_form_sepahsalar_step14_505.php](../database/data/citation_form_sepahsalar_step14_505.php):** `catalogue-0ebf22c6bcd9` با نام‌های «سپهسالار» و «فهرست سپهسالار»، ۵ جلد، `pairs_after_name` و `volume_first`. سنجش: از ۹۶ ارجاع در تکه‌های دارای اثر، `source_entries` با همان اثر در ۶۴ ارجاع جلد-صفحه در این فهرست و ۰ در `sepahsalar-motahhari` (در ترتیب صفحه-جلد هر دو ۰).
+- **سنجش (`fahares_prod`):**
+  - همۀ `source_pages`: ارجاع‌های plain به `page`، `viewer` و `none` بخش شدند. تنها `masjid-azam-ostadi` نمایشگر گرفت: مرعشی ۱٬۰۷۰، مجلس ۸۲۰، آستان قدس ۲۰۰ (۳ بی‌تصویر) و سپهسالار ۹۷. ارجاع‌های plain فنخا (دنا، مشترک پاکستان و جز آن‌ها) `none` ماندند.
+  - همۀ ۱٬۷۵۵ مسیر `catalogs/{code}/vNN/pNNNN.webp` در تولید بررسی شد و تنها `majlis/v38/p0628.webp` نبود.
+  - نمایش صفحه‌های مسجد اعظم: ۱٬۷۰۹ `book-sheet__copy` و ۰ ارجاعی که تنها به نسخه برود.
+- **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` گسترش یافت: نمایشگر با نشانه، نمایشگر بی‌نشانه، و نسخه به‌جای جلد بی‌تصویر.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_form_sepahsalar_step14_505.php < /dev/null`. روی `fahares_prod` اجرا شد.
