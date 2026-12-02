@@ -15782,3 +15782,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `SourcePageViewTest::test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`
   - `SourcePageViewTest::test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it`
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_university_step14_507.php < /dev/null`. انتظار: «6 forms». روی `fahares_prod` اجرا شد.
+- **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «6 forms»، همۀ فرم‌ها ۷۹. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_507_citation_forms_before_and_run.txt`. در سایت، `book-sheet__mark--person` در ۳/۹ سه بار هست. `title="نسخۀ … در دانشگاه، ش …"` در ۱/۲۱۸، ۱/۳۹۳، ۱/۴۰۴ و ۲/۶ دیده می‌شود.
