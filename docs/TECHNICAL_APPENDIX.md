@@ -15739,3 +15739,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `CitationFormsTest::test_a_slash_pair_volume_first_is_turned_on_in_the_panel`
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_forms_step14_504.php < /dev/null`. دستور سه فرم می‌سازد و `CitationForms::forget()` کش را پاک می‌کند. بار دوم چیزی را عوض نمی‌کند. روی `fahares_prod` اجرا شد.
 - **اجرای تولید (۱۰ آذر ۱۴۰۵، `prod-run`):** «3 forms»، همۀ فرم‌ها ۷۶. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_504_citation_forms_before_and_run.txt`. صفحۀ ۳/۷ در سایت چهار `data-cite="copy"` دارد (ms115392، ms115397، ms327652، ms327648).
+
+### گام ۱۴.۵۰۶: نقش `falsely_attributed`، رابطۀ `recension` و `works:split-adab-al-mashq`
+- **نقش:** `WorkPerson::FALSELY_ATTRIBUTED` در `ROLES` (نخستین نقش) و `PERSON_TABS` ثبت شد. این نقش جدا از `AUTHOR` است، پس `Person::authoredWorks` و `works_count` آن را نمی‌شمارند. `works/show` زیر سطر پدیدآور `data-falsely-attributed` را نشان می‌دهد. `SuggestionRegistry::personRoles` آن را از `ROLES` می‌گیرد. چرا نقش، نه مقدار تازۀ `certainty`: `certainty` روی ردیف پدیدآور است و همۀ شمارش‌ها و فهرست‌های پدیدآور باید آن را کنار می‌گذاشتند.
+- **رابطه:** `RecordRelations::WORK_TYPES['recension']` = «تحریر دیگری است از» / «تحریرهای دیگر».
+- **فرمان:** آثار با عنوان و یک نسخه پیدا می‌شوند (مفتاح 914 / سلطنتی 2221)، نه با شناسه. هر تغییر با ابزار خود سایت انجام می‌شود و در سابقه به همان شکل ثبت می‌شود (`verify` + `direct_edit`، `merge` برای `mergeWork`). ترتیب: نخست ادغام ۳۸۶، چون `MergeComparison` پدیدآور اثر ادغام‌شده را به مقصدِ بی‌پدیدآور می‌دهد، و سپس پاک‌کردن پدیدآور. رابطۀ `related` جفت در `removed_record_relations` همان سابقه نگه داشته می‌شود تا بازگرداندن آن را برگرداند. اجرای دوم: «already 9».
+- **کپی پروداکشن:** ۳۸۵ شش نسخه و ۳۸۷ سی‌ودو نسخه دارد. میرعماد `works_count` ۰، باباشاه ۱. پیشنهاد در انتظار ۶۹۰ (عنوان «آداب مشق» ← «آداب المشق») با ادغام به ۳۸۷ رفت و بی‌موضوع شد.
+- **آزمون:** `SplitAdabAlMashqTest` (۵ آزمون).
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan works:split-adab-al-mashq --apply` (اول بی `--apply`).

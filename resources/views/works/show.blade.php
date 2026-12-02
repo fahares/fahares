@@ -121,6 +121,22 @@
             @if($work->inherits('author'))<x-work-inherited :from="$authorFrom" />@endif
             </x-suggest.centered>
         </p>
+        {{-- A name the work was wrongly given, beside its author rather than only among the related people (step 14.506) --}}
+        @php
+            $falselyAttributed = $work->workPeople()->where('role', \App\Models\WorkPerson::FALSELY_ATTRIBUTED)->with('person')->get();
+        @endphp
+        @if($falselyAttributed->isNotEmpty())
+            <p class="text-sm text-muted" data-falsely-attributed>به نادرستی منسوب به
+                @foreach($falselyAttributed as $p)
+                    @if($p->person)
+                        <a href="{{ route('people.show', $p->person) }}" class="text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $p->person->name }}</a>
+                    @else
+                        <span class="text-ink">{{ $p->name }}</span>
+                    @endif
+                    @unless($loop->last)، @endunless
+                @endforeach
+            </p>
+        @endif
 
         <div class="flex flex-wrap justify-center gap-1.5 mt-2">
             @if($languageFrom->language_summary)<x-ui.chip>{{ $languageFrom->language_summary }}</x-ui.chip>@endif
