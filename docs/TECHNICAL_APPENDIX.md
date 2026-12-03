@@ -15960,6 +15960,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - سنجش با اثرهای `source_entries`: ۳۶۸ ارجاع به همان اثر می‌رسند، ۳۵ به اثر دیگر و ۳ به صفحۀ بی‌مدخل.
 - **آزمون:** `LinkPageRefsTest::test_the_masjid_catalogues_reference_to_its_own_volume_links_the_page_its_volumes_hold`. این آزمون پنج حالت را می‌سنجد: صفحۀ بیرون از جلد، بی «رجوع»، بی «به»، صفحۀ خود، و ارجاع درست.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs masjid-azam-ostadi --only=references`. پیش از اجرا شمار ردیف‌های `source_page_links` صفحه‌های این منبع گرفته شود. امروز صفر است.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پشت batch381):** «Saved 402 links (removed 0 of the last run, kept 0 rejected)». پیش از اجرا `source_page_links` صفحه‌های این منبع `[]` بود. پرونده: `../fahares-sources/backups/step13/step14_513_page_links_before_and_run.txt`. در سایت، `r344` (۳/۲۱۴ ← ۲/۵۱۷) و `r832` (۳/۳۰۶ ← ۱/۳۵۸) با `book-sheet__mark--page` نمایش داده می‌شوند.
 
 ### گام ۱۴.۵۱۴: قاعدۀ خواندن `volumes_in`؛ «دانشگاه» ج ۱ تا ۷ به مشکوة
 - **گزینۀ فرم:** `options.volumes_in = {"source": "<code>", "to": N}`. این گزینه در `CitationForms::READING` است، پس در `sources()` به مدخل منبع می‌رسد. پنل هم آن را نگه می‌دارد، چون `CitationFormController` تنها گزینه‌های شناخته‌شدۀ خود را بازنویسی می‌کند.
@@ -15991,3 +15992,32 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **شناسه‌ها:** کتابخانه #۱۰۵۲ با ۲۹۰ نسخه؛ منبع `fihrist` با ۶۱۲ مأخذ (۳۲۲ + ۲۹۰)؛ ECOM 18 (گعز) #۳۳۵۶۱۷؛ Pote 311 (بی‌عنوان) #۳۳۵۷۰۳؛ ۲۰ نسخه زیر `al-quran-ul-karim-v24-2013`.
   - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+
+### گام ۱۴.۵۱۸: ۲۰ شکل ارجاع برای فهرستگان حدیث، معجم التراث الکلامی و طبقات الفقهاء
+- **[citation_forms_hadith_kalam_step14_518.php](../database/data/citation_forms_hadith_kalam_step14_518.php):** فرم‌های `page_text` با `updateOrCreate` روی (cited، citing، context). سه گونه:
+  - `page/volume`: `[volumes => n]`
+  - `volume/page`: با `pairs_after_name` و `volume_first`
+  - `dash volume, slash page`: `[volumes => n, pairs_after_name => true]`. این‌جا خط تیره جلد را پیش از صفحه می‌خواند، و «/» در `BibliographyLinks::link` صفحه/جلد خوانده می‌شود.
+  - hadith-mss ← `catalogue-459301b5ba0f` افزون بر این `volumes_in => [source => catalogue-e745d8f70fe2, to => 7]` گرفت (گام ۱۴.۵۱۴). برازش با مشکوة: 0/128/0/272؛ برای kalam-turath: 2/0/0/100. plain_with_entries در hadith-mss از 16843 به 17347 رسید.
+- **برازش (`sources:fit-citation-form`، جلد‌اول / صفحه‌اول / هر دو / هیچ):**
+  - **hadith-mss:**
+    - مرعشی 8/592/0/66، آستان قدس 6/396/0/198، مجلس 4/370/8/32، دانشگاه 0/234/0/166
+    - ملک 0/224/0/24، ملی 2/262/0/38، سپهسالار 0/128/0/32، نشریه 0/164/0/36
+    - الهیات مشهد 0/96/0/8، گوهرشاد 0/90/0/6، وزیری 2/116/0/24، فیضیه 0/78/0/64
+    - مجلس سنا 0/22/0/6، مرکز احیاء 0/6/0/0
+    - بی شکل: گلپایگانی 0/0/0/416، الهیات تهران 0/0/0/106
+  - **kalam-turath:**
+    - مرعشی 106/0/0/16، مجلس 54/0/0/28، دانشگاه 38/0/0/64، نشریه 20/0/0/26، سپهسالار 10/0/0/8
+    - بی شکل: الهیات مشهد 2/0/0/2، الگلپایگانی 0/0/0/10
+- **برازش با نام (طبقات الفقهاء):** در صفحۀ ارجاع‌شده یا صفحۀ پیش و پس آن، یکی از دو واژۀ بلند عنوان مدخل‌های صفحۀ ارجاع‌دهنده جسته شد.
+  - اعیان، با خط تیره: vf 698، pf 1، هر دو 5، هیچ 51
+  - اعیان، با «/»: vf 0، pf 746، هر دو 4، هیچ 162
+  - طبقات اعلام الشیعه: vf 362، pf 56 از 1040
+  - نقباء البشر: pf 41 از 460
+- **پس از فرم‌ها (`fahares_prod`):**
+  - hadith-mss: cites 20479، plain 18373
+  - kalam-turath: cites 11528
+  - fuqaha: text از 1387 به 2190
+  - کل فرم‌ها 124
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
