@@ -492,7 +492,6 @@ return [
                 'runs' => [[1, 2]],
             ],
         ],
-<<<<<<< HEAD
         // Fuat Sezgin's Tarikh al-turath al-'arabi, the Arabic translation of GAS (khazaneha 121, ../fahares-sources/sezgin/):
         // vols. 1 and 2 (Imam University 1991, in four and five parts each paged from 1: catalogs sezgin, sezgin-p2 …),
         // 4, 5, 6 (King Saud University 1986-2008) and 8 (Imam University 1988); vols. 3, 7, 9 and 10 are not in hand.
@@ -512,7 +511,8 @@ return [
                 'last_pages' => [1 => 676, 2 => 705, 4 => 601, 5 => 618, 6 => 778, 8 => 728],
                 'map' => 'sezgin_pages.json',
                 'parted' => [1, 2],
-=======
+            ],
+        ],
         // DENA, Derayati's Fehrestvare-ye dastneveshtha-ye Iran (first printing, Majlis 1389), 12 volumes, each numbered from
         // 1 (vol. 11 its authors, vol. 12 its scribes): the publisher's typeset PDFs, which the user gave (step 14.529). Leaf
         // = page + 6 in vols. 1-10, = page in 11-12; vol. 5 lacks pp. 1137-1192 (../fahares-sources/dena/make_map.py).
@@ -648,7 +648,6 @@ return [
                 'name' => 'استوری',
                 'last_pages' => [1 => 781],
                 'missing' => [1 => range(59, 432)],
->>>>>>> 73d221a3
             ],
         ],
         // Abd al-Aziz Tabataba'i's Maktabat al-Allama al-Hilli (Mu'assasat Al al-Bayt, Qom, published after his death):
