@@ -20,7 +20,7 @@ becomes the entry's entry_number (Ahl al-Bayt fi al-Maktaba al-Arabiyya, book 10
 
 Usage (Rayhanat al-Adab, the default book):
     python3 fetch_eshia.py fetch   OUT [--book 10984] [--volumes 1-8] [--delay 2]
-    python3 fetch_eshia.py extract OUT [--book 10984] [--volumes 1-8] [--arabic] [--numbered]
+    python3 fetch_eshia.py extract OUT [--book 10984] [--volumes 1-8] [--arabic] [--numbered] [--end PAGE] [--fixes FILE]
 """
 import argparse
 import gzip
@@ -153,6 +153,12 @@ def clean(fragment):
 
 def extract(args):
     out = Path(args.out)
+    # lines eshia's text lacks, read from the scan: {volume: {page: [{"after": paragraph, "line": text}]}}
+    fixes = {}
+    for file in args.fixes or []:
+        for vol, pages in json.loads(Path(file).read_text(encoding='utf-8')).items():
+            for pg, items in (pages.items() if isinstance(pages, dict) else []):
+                fixes.setdefault(vol, {}).setdefault(pg, []).extend(items)
     for volume in volumes(args.volumes):
         folder = raw_path(args.out, args.book, volume, 1).parent
         files = sorted(folder.glob('*.html.gz'))
@@ -162,8 +168,29 @@ def extract(args):
         for path in files:
             page = int(path.name.split('.')[0])
             lines = []
-            for kind, text in blocks(gzip.open(path, 'rt', encoding='utf-8').read()):
-                if kind == 'heading' and (NUMBERED.match(text) or not args.numbered):
+            found = blocks(gzip.open(path, 'rt', encoding='utf-8').read())
+            for fix in fixes.get(str(volume), {}).get(str(page), []):
+                # {"after", "line"}: a paragraph eshia lacks; {"paragraph", "text"}: one it has without its start
+                at = next((i for i, (_, t) in enumerate(found) if t == fix.get('after', fix.get('paragraph'))), None)
+                if at is None:
+                    raise SystemExit(f'fix of page {page}: no paragraph «{fix.get("after", fix.get("paragraph"))}»')
+                if 'after' in fix:
+                    found.insert(at + 1, ('line', fix['line']))
+                else:
+                    found[at] = (found[at][0], fix['text'])
+            for kind, text in found:
+                if args.end and page > args.end:
+                    # the indexes after the last entry: the page's text, no entry's
+                    lines.append(text)
+                    continue
+                if args.numbered:
+                    number = NUMBERED.match(text)
+                    last = max((e['number'] or 0 for e in entries), default=0)
+                    n = int(number.group(1).translate(DIGITS)) if number else None
+                    # a numbered heading opens an entry only above the last one (Qissat al-Tayr's ways «١ ـ أمّا حديث …»
+                    # inside entry 594 do not); a paragraph «٤٥٤ ـ طرق حديث … :» eshia left unmarked opens the next one
+                    kind = 'heading' if n and (n > last if kind == 'heading' else n == last + 1 and text.rstrip().endswith(':')) else 'line'
+                if kind == 'heading':
                     title = text.rstrip(' -–:\u200c')
                     number = NUMBERED.match(title)
                     entries.append({'heading': NUMBERED.sub('', title), 'page': page, 'lines': [title], 'breaks': [],
@@ -205,7 +232,11 @@ def main():
     ap.add_argument('--delay', type=float, default=2)
     ap.add_argument('--arabic', action='store_true', help="an Arabic book: keep its ي and ك")
     ap.add_argument('--numbered', action='store_true',
-                    help="only a numbered heading opens an entry; another («مخطوطاته», «ترجمته») is a line of the entry it is in")
+                    help="only a numbered heading opens an entry, and only above the last number; another («مخطوطاته», «ترجمته») "
+                         "is a line of the entry it is in; an unmarked paragraph «N ـ title :» with the next number opens one")
+    ap.add_argument('--fixes', action='append', help='a JSON file of lines to add or paragraphs to complete, read from the '
+                    'scan or another text of the print (eshia_fixes_10399.json); may be given more than once')
+    ap.add_argument('--end', type=int, help='the last page of the entries; the pages after it (indexes) join no entry')
     args = ap.parse_args()
     global ARABIC
     ARABIC = args.arabic
