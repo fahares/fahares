@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\DB;
  * The VIAF ids of the authors of the Fihrist copies (step 14.522, backlog item 184). A copy imported from Fihrist
  * (catalogs:import-copies, steps 14.498 and 14.512) keeps the record in Fihrist's words in metadata.fihrist: the
  * author's VIAF address (author_viaf, «http://viaf.org/viaf/57523601/») and, in the later imports, Fihrist's key of
- * the person (author_key), which is «person_<VIAF id>» for a person with a VIAF record («person_f…» otherwise).
+ * the person (author_key), which is mostly «person_<VIAF id>» («person_f…» for a person with none). Not always: Ibn
+ * al-Zubayr's key «person_85091963» is his LC number. So the address wins, and an id read from the key alone is used
+ * only when Wikidata knows it as a VIAF id (--wikidata, the file fahares:fetch-wikidata-ids writes).
  *
  * The id goes to the author of the copy's work (people.authority_ids.viaf) only when that is one person and certain:
  * the work has one author row, with that person and no doubt («certainty» empty), and no other authors; and Fihrist's
@@ -21,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  * Mulakhkhaṣ) while the site's work is the commentary. Left for review, never guessed:
  *
  * - a copy whose Fihrist author is not the site's person by name, or a person with no transliteration (or only common words) to compare;
- * - a copy whose address and key give two different ids;
+ * - a copy with no address whose key Wikidata does not know as a VIAF id;
  * - a person whose copies give two different ids;
  * - an id that two people would get, or that another person already has (namesakes, or a duplicate person);
  * - a person who already has another id.
@@ -30,6 +32,9 @@ use Illuminate\Support\Facades\DB;
  * the name check: «accept» gives the id although the names differ («Iṣfahānī» for Shufurwa), «reject» leaves the
  * person without it and out of the review list (Fihrist names the author of the text a commentary explains). A
  * decision whose name is not the person's (another database's ids) is ignored with a warning.
+ *
+ * With the id come the person's Wikidata item and LC id from the --wikidata file, where the person has none; a
+ * person who has another one is left for review. A person who has the VIAF id gets them on a later run.
  *
  * Every person given an id is an «update» in the audit log and can be undone there. --dry-run writes nothing;
  * --review=FILE writes the cases left for review (TSV). Safe to run again after every new Fihrist collection
@@ -40,13 +45,16 @@ class LinkViafCommand extends Command
     protected $signature = 'fahares:link-viaf
         {--dry-run : Report only; write nothing}
         {--review= : Write the cases left for review to this TSV file}
-        {--decisions=database/data/viaf_decisions.json : The reviewer decisions on the name check}';
+        {--decisions=database/data/viaf_decisions.json : The reviewer decisions on the name check}
+        {--wikidata=database/data/viaf_wikidata.json : The Wikidata and LC ids of the VIAF ids (fahares:fetch-wikidata-ids)}';
 
     protected $description = 'Give the authors of the Fihrist copies their VIAF ids (step 14.522, backlog item 184)';
 
     public const STEP = 'link-viaf (step 14.522)';
 
-    public const TWO_IN_COPY = 'copy gives two VIAF ids';
+    public const KEY_UNCONFIRMED = 'Fihrist key not known as a VIAF id';
+
+    public const OTHER_ID = 'person already has another Wikidata or LC id';
 
     public const TWO_FOR_PERSON = 'person gets two VIAF ids';
 
@@ -72,7 +80,8 @@ class LinkViafCommand extends Command
     {
         $dry = (bool) $this->option('dry-run');
         $this->counts = array_fill_keys(['fihrist copies', 'with a VIAF id', 'work of no author', 'author not certain',
-            'accepted by decision', 'rejected by decision', 'people given an id', 'people unchanged', 'people for review'], 0);
+            'accepted by decision', 'rejected by decision', 'people given an id', 'wikidata ids added', 'lc ids added',
+            'people unchanged', 'people for review'], 0);
         $this->review = [];
 
         $copies = DB::table('manuscripts as m')->join('works as w', 'w.id', '=', 'm.work_id')
@@ -91,6 +100,11 @@ class LinkViafCommand extends Command
             ->get(['id', 'name', 'transliteration', 'alias_transliterations', 'authority_ids'])->keyBy('id');
 
         $decisions = $this->decisions($people);
+        // VIAF id => its Wikidata item and LC id; null with no file, when no key-only id is known
+        $wikidataFile = (string) $this->option('wikidata');
+        $wikidata = $wikidataFile !== '' && is_file($wikidataFile)
+            ? array_map(fn ($ids) => (array) $ids, (array) (json_decode((string) file_get_contents($wikidataFile), true)['ids'] ?? []))
+            : null;
 
         // person id => VIAF id => the copies that give it; VIAF id => the people it would go to
         $byPerson = [];
@@ -98,16 +112,13 @@ class LinkViafCommand extends Command
         $fihristNames = [];
         $unnamed = [];
         foreach ($copies as $copy) {
-            $ids = self::viafIds($copy->viaf_url, $copy->author_key);
+            $ids = self::viafIds($copy->viaf_url, null);
+            $fromKey = ! $ids;
+            $ids = $ids ?: self::viafIds(null, $copy->author_key);
             if (! $ids) {
                 continue;
             }
             $this->counts['with a VIAF id']++;
-            if (count($ids) > 1) {
-                $this->toReview(self::TWO_IN_COPY, $copy->author_id, $ids, [$copy->id], (string) $copy->fihrist_author);
-
-                continue;
-            }
             if (! $copy->author_id) {
                 $this->counts['work of no author']++;
 
@@ -123,6 +134,11 @@ class LinkViafCommand extends Command
             $viaf = $ids[0];
             $person = $people->get($copy->author_id);
             if (! $person) {
+                continue;
+            }
+            if ($fromKey && ! isset($wikidata[$viaf])) {
+                $this->toReview(self::KEY_UNCONFIRMED, $person, [$viaf], [$copy->id], (string) $copy->fihrist_author);
+
                 continue;
             }
             $decision = $decisions[$person->id][$viaf] ?? null;
@@ -191,26 +207,44 @@ class LinkViafCommand extends Command
                 continue;
             }
             $current = trim((string) ($person->authority_ids['viaf'] ?? ''));
-            if ($current === $viaf) {
-                $this->counts['people unchanged']++;
-
-                continue;
-            }
-            if ($current !== '') {
+            if ($current !== '' && $current !== $viaf) {
                 $this->toReview(self::HAS_OTHER, $person, [$current, $viaf], $copyIds, $fihristNames[$viaf]);
 
                 continue;
             }
-            $changes[] = [$person, $viaf];
-            $this->counts['people given an id']++;
+            $new = $current === '' ? ['viaf' => $viaf] : [];
+            // ...and the Wikidata item and LC id of the VIAF id, where the person has none
+            foreach (['wikidata', 'lc'] as $key) {
+                $id = trim((string) ($wikidata[$viaf][$key] ?? ''));
+                $has = trim((string) ($person->authority_ids[$key] ?? ''));
+                if ($id === '' || $has === $id) {
+                    continue;
+                }
+                if ($has !== '') {
+                    $this->toReview(self::OTHER_ID, $person, [$viaf], $copyIds, "{$key}: {$has} on the person, {$id} in Wikidata");
+
+                    continue;
+                }
+                $new[$key] = $id;
+                $this->counts[$key . ' ids added']++;
+            }
+            if (! $new) {
+                $this->counts['people unchanged']++;
+
+                continue;
+            }
+            $changes[] = [$person, $new];
+            if (isset($new['viaf'])) {
+                $this->counts['people given an id']++;
+            }
         }
         $this->counts['people for review'] = count(array_unique(array_filter(array_column($this->review, 'person_id'))));
 
         if (! $dry) {
             DB::transaction(function () use ($changes) {
-                foreach ($changes as [$person, $viaf]) {
+                foreach ($changes as [$person, $new]) {
                     $old = $person->authority_ids;
-                    $person->authority_ids = array_merge((array) ($old ?? []), ['viaf' => $viaf]);
+                    $person->authority_ids = array_merge((array) ($old ?? []), $new);
                     // only the ids change: no hook of the names or dates, nothing for the search index
                     $person->saveQuietly();
                     AuditLog::create(['user_id' => null, 'auditable_type' => Person::class, 'auditable_id' => $person->id, 'action' => 'update',
@@ -236,7 +270,7 @@ class LinkViafCommand extends Command
             file_put_contents($file, implode("\n", $lines) . "\n");
             $this->line('Review list written to ' . $file);
         }
-        $this->line($dry ? 'Dry run: nothing written' : count($changes) . ' people given a VIAF id');
+        $this->line($dry ? 'Dry run: nothing written' : $this->counts['people given an id'] . ' people given a VIAF id; ' . count($changes) . ' people changed');
 
         return self::SUCCESS;
     }

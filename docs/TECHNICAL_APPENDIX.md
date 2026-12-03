@@ -16054,7 +16054,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - `skeletons()`: NFD، حذف نشانه‌ها و ʿ ʾ ‘ ’. ḍ و ẓ به z. kh→x، gh→q، sh/th→s، dh/zh→z، ch→c. حذف واکه‌ها و w/v/y و حرف تکراری و h پایانی. واژه‌های `COMMON` کنار می‌روند.
     - پذیرش: برابری یک واژه، یا دربرگیری وقتی هر دو دست‌کم سه حرف دارند (Dāmād در mīrdāmād). کل بخش نخست، چسبیده، هم سنجیده می‌شود (Dārā Shikūh و dārāšokūh). `null` وقتی یکی از دو سو خالی است.
     - Fihrist ā را a با ماکرون ترکیبی می‌نویسد. پیش از نرمال‌سازی، `[^\p{L}]` واژه‌ها را در نشانه‌ها می‌شکست.
-  - دلیل‌های داوری: `TWO_IN_COPY`، `NAME_DIFFERS`، `NO_NAME`، `TWO_FOR_PERSON`، `SHARED`، `TAKEN` (شناسه روی شخص دیگری در `authority_ids`)، `HAS_OTHER`.
+  - دلیل‌های داوری: `KEY_UNCONFIRMED`، `OTHER_ID`، `NAME_DIFFERS`، `NO_NAME`، `TWO_FOR_PERSON`، `SHARED`، `TAKEN` (شناسه روی شخص دیگری در `authority_ids`)، `HAS_OTHER`.
   - نوشتن: در یک تراکنش، `authority_ids` با `array_merge` و `saveQuietly()`، بی hook نام و تاریخ و بی ایندکس جست‌وجو. `AuditLog` با action `update`، و `old_values.authority_ids` و `new_values.corpus_fix = link-viaf (step 14.522)`. بازگشت عمومی `update` ستون را برمی‌گرداند.
 - **ادغام:** `PersonMerger` کلیدهای `authority_ids` شخص حذف‌شونده را که شخص ماندنی ندارد می‌افزاید (`new_values.added_authority_ids`). `AuditLogController::rollbackMerge` همان‌ها را با `array_diff_assoc` برمی‌دارد.
 - **آزمون:** [LinkViafCommandTest](../tests/Feature/LinkViafCommandTest.php)، ۶ آزمون و ۵۷ assertion.
@@ -16069,4 +16069,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `yusuf` از `COMMON` بیرون رفت، چون `sf` همان Ṣafī است (#198).
   - آزمون‌های دیگر با `--decisions=` اجرا می‌شوند تا پروندۀ تولید در آن‌ها اثر نکند. اکنون ۷ آزمون و ۶۵ assertion است.
 - **تمرین دوم (`fahares_prod` = `fahares-db-20261203-162339`، با ایتون 1052):** copies 612، with viaf 396، no author 100، not certain 2، accepted 3، rejected 21، given 153، review 1 (`TWO_IN_COPY` #68264: 81958605 / 85091963). اجرای دوم: unchanged 153. migration روی این رونوشت ۰٫۱۳ ثانیه طول کشید.
+- **ویکی‌داده (`fahares:fetch-wikidata-ids`، [FetchWikidataIdsCommand](../app/Console/Commands/FetchWikidataIdsCommand.php)):**
+  - شناسه‌ها با `viafIds(address, key)` از همۀ نسخه‌های Fihrist گرفته می‌شوند، از نشانی و از کلید هر دو.
+  - پرسش SPARQL: `SELECT ?item ?viaf ?lc WHERE { VALUES ?viaf {…} ?item wdt:P214 ?viaf . OPTIONAL { ?item wdt:P244 ?lc } }`، در دسته‌های ۲۰۰تایی و با POST به `query.wikidata.org/sparql`.
+  - خروجی `database/data/viaf_wikidata.json`: `ids` یعنی viaf ← {wikidata، lc}، و `ambiguous`.
+  - شناسه‌ای که دو قلم دارد، `[]` می‌گیرد: VIAF بودنش تأیید است، ولی قلمی برایش نیست. قلمی که دو LC دارد، تنها wikidata می‌گیرد.
+  - viaf.org با curl کد ۴۰۳ داد.
+  - نتیجه روی `fahares_prod`: looked up 210، known 165، with LC 159، ambiguous 1 (7716905: Q2669359، nr93027510 / n78082879).
+  - شناسه‌های تنها از کلید: ۸ تا. ۵ تا در ویکی‌داده P214 هستند. ۳ تا نیستند (19150940100226602830، 309839329، 81402153)، و هیچ‌کدام با «n» پیشوند در P244 نیامد.
+- **`link-viaf` پس از آن:**
+  - شناسه از `author_viaf` گرفته می‌شود. تنها وقتی نشانی نیست، از `author_key` خوانده می‌شود، و آن هم باید در `ids` پروندۀ `--wikidata` باشد، وگرنه `KEY_UNCONFIRMED`. `TWO_IN_COPY` برداشته شد.
+  - `wikidata` و `lc` پرونده برای شخص افزوده می‌شوند، اگر نداشته باشد. اگر مقدار دیگری داشته باشد، `OTHER_ID`. شخص بی‌تغییر تنها وقتی است که چیزی افزوده نشود.
+  - شمارهای تازه: `wikidata ids added` و `lc ids added`. پیام پایانی: «N people given a VIAF id; M people changed».
+  - آزمون‌های دیگر با `--wikidata=` اجرا می‌شوند. اکنون ۹ آزمون و ۸۴ assertion است، و `Http::fake` برای دستور fetch به کار رفته.
+- **تمرین سوم (`fahares_prod`، `authority_ids` همه null و سپس اجرا):**
+  - given 153، wikidata 126، lc 122، review 1 (`KEY_UNCONFIRMED` #31521). اجرای دوم: unchanged 153.
+  - ابن زبیر #68264: `{"viaf":"81958605","wikidata":"Q3147471","lc":"n85091963"}`.
 - **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
