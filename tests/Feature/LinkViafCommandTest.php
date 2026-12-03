@@ -278,15 +278,20 @@ class LinkViafCommandTest extends TestCase
         $this->copy($this->work($kashfi), null, 'person_314816930');
         $other = $this->person('ناشناخته');
         $this->copy($this->work($other), null, 'person_22020399');
+        $moved = $this->person('ابونصر همدانی');
+        $this->copy($this->work($moved), null, 'person_12169967');
 
         $file = sys_get_temp_dir() . '/viaf_decisions_' . uniqid() . '.json';
         file_put_contents($file, json_encode(['decisions' => [
             ['person_id' => $kashfi->id, 'name' => $kashfi->name, 'viaf' => '314816930', 'decision' => Link::ACCEPT, 'why' => 'seen on viaf.org'],
+            // viaf.org redirects the key's id to a newer cluster: that one is written
+            ['person_id' => $moved->id, 'name' => $moved->name, 'viaf' => '12169967', 'decision' => Link::ACCEPT, 'why' => 'redirect', 'use' => '1248146997279018891528'],
         ]], JSON_UNESCAPED_UNICODE));
         $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
         $this->artisan("fahares:link-viaf --wikidata= --decisions={$file} --review={$review}")
-            ->expectsOutputToContain('2 people given a VIAF id')->assertSuccessful();
+            ->expectsOutputToContain('3 people given a VIAF id')->assertSuccessful();
 
+        $this->assertSame(['viaf' => '1248146997279018891528'], $moved->fresh()->authority_ids);
         $this->assertSame(['viaf' => '90060282'], $fayz->fresh()->authority_ids);
         $this->assertSame(['viaf' => '314816930'], $kashfi->fresh()->authority_ids);
         $this->assertNull($other->fresh()->authority_ids);

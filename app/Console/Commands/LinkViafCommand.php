@@ -29,10 +29,11 @@ use Illuminate\Support\Facades\DB;
  * - an id that two people would get, or that another person already has (namesakes, or a duplicate person);
  * - a person who already has another id.
  *
- * A reviewer's decisions on such cases (--decisions, a JSON file of {person_id, name, viaf, decision, why}) settle
+ * A reviewer's decisions on such cases (--decisions, a JSON file of {person_id, name, viaf, decision, why, use?}) settle
  * the name check: «accept» gives the id although the names differ («Iṣfahānī» for Shufurwa), «reject» leaves the
  * person without it and out of the review list (Fihrist names the author of the text a commentary explains). A
- * decision whose name is not the person's (another database's ids) is ignored with a warning.
+ * decision whose name is not the person's (another database's ids) is ignored with a warning. «use» on an accept
+ * is the id written instead, when viaf.org redirects the given id to a newer cluster.
  *
  * With the id come the person's Wikidata item and LC id from the --wikidata file, where the person has none; a
  * person who has another one is left for review. The LC heading («lc_label») comes with the LC id it is the heading
@@ -78,6 +79,9 @@ class LinkViafCommand extends Command
 
     private array $review = [];
 
+    /** person id => VIAF id => the id to write instead: VIAF moved the cluster («use» of an accept decision) */
+    private array $uses = [];
+
     public function handle(): int
     {
         $dry = (bool) $this->option('dry-run');
@@ -85,6 +89,7 @@ class LinkViafCommand extends Command
             'accepted by decision', 'rejected by decision', 'people given an id', 'wikidata ids added', 'lc ids added', 'lc labels added',
             'people unchanged', 'people for review'], 0);
         $this->review = [];
+        $this->uses = [];
 
         $copies = DB::table('manuscripts as m')->join('works as w', 'w.id', '=', 'm.work_id')
             ->whereRaw("JSON_EXISTS(m.metadata, '$.fihrist')")
@@ -169,6 +174,8 @@ class LinkViafCommand extends Command
 
                 continue;
             }
+            // the cluster VIAF now redirects the id to, where the reviewer saw one
+            $viaf = $decision === self::ACCEPT ? ($this->uses[$person->id][$viaf] ?? $viaf) : $viaf;
             $byPerson[$copy->author_id][$viaf][] = $copy->id;
             $byViaf[$viaf][$copy->author_id] = true;
             $fihristNames[$viaf] ??= (string) $copy->fihrist_author;
@@ -317,6 +324,9 @@ class LinkViafCommand extends Command
                 continue;
             }
             $out[$id][(string) $d['viaf']] = $decision;
+            if ($decision === self::ACCEPT && preg_match('/^\d+$/', (string) ($d['use'] ?? ''))) {
+                $this->uses[$id][(string) $d['viaf']] = (string) $d['use'];
+            }
         }
 
         return $out;
