@@ -96,6 +96,17 @@ return [
             'cues' => '(?<![\p{L}\p{M}])به\s*$',
         ],
     ],
+    // Kahhala's «أعيان الشيعة 5: 47» (step 14.523): part 5 page 47 of al-A'yan's 56-part first printing; the life of the
+    // citing entry's subject is looked for in that part of the ten volumes the site has (PageLinks\EarlierPrinting)
+    'kahhala' => [
+        'earlier' => [
+            'source' => 'ayan',
+            'printing' => 'parts',
+            'forms' => [
+                '(?<![\p{L}\p{M}])[اأ]ع[يی]ان\s+ال[شس][يی]ع[ةه]\s*[:،,]?\s*(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})(?![\d:\/])',
+            ],
+        ],
+    ],
     // Tabaqat's «ذ», al-Dhari'a by the same author (step 14.103): «(ذ 243:16)» page and volume (some volume first, read in
     // the order that fits), «(ذ 4 رقم 483)» or «(ذ 150:1 رقم 720)» the entry's number in its volume, which «قم» misprints
     'tabaqat' => [
