@@ -106,6 +106,55 @@
    "viaf": "89770781",
    "decision": "reject",
    "why": "al-Qānūncha is al-Jighmīnī's epitome of Ibn Sīnā's Qānūn; Fihrist names Ibn Sīnā"
+  },
+  {
+   "person_id": 821,
+   "name": "ابن سینا، حسین بن عبدالله",
+   "viaf": "89770781",
+   "decision": "accept",
+   "why": "Fihrist «Avicenna»: Ibn Sīnā"
+  },
+  {
+   "person_id": 18513,
+   "name": "ملا عبدالله بن حسین یزدی",
+   "viaf": "24447170",
+   "decision": "accept",
+   "why": "Fihrist «Bihābādī, ʻAbd Allāh, -1573 or 1574»: Mullā ʿAbd Allāh b. Ḥusayn Yazdī Bihābādī (d. 981/1573); his other copies give the same VIAF id as «Yazdī, ʿAbd Allāh ibn al-Ḥusayn»"
+  },
+  {
+   "person_id": 4159,
+   "name": "ابو مخنف، لوط بن یحیی",
+   "viaf": "61536715",
+   "decision": "accept",
+   "why": "Fihrist «H̱azāʿī, Lūṭ ibn Yaḥyá, -773»: Abū Mikhnaf Lūṭ b. Yaḥyā"
+  },
+  {
+   "person_id": 516,
+   "name": "نصیرالدین طوسی، محمد بن محمد",
+   "viaf": "7603024",
+   "decision": "reject",
+   "why": "Fihrist names al-Birjandī, who wrote a commentary on a work of Naṣīr al-Dīn Ṭūsī"
+  },
+  {
+   "person_id": 3021,
+   "name": "علی بن موسی (ع)، امام هشتم",
+   "viaf": "298140737",
+   "decision": "accept",
+   "why": "Fihrist «ʿAlī al-Riḍā ibn Mūsá»: the eighth Imam"
+  },
+  {
+   "person_id": 5016,
+   "name": "شیخ صدوق، محمد بن علی",
+   "viaf": "90043815",
+   "decision": "accept",
+   "why": "Fihrist «Ibn Bābawayh al-Qummī, Muḥammad ibn ʻAlī»: Shaykh Ṣadūq"
+  },
+  {
+   "person_id": 2187,
+   "name": "فاضل مقداد، مقداد بن عبدالله",
+   "viaf": "49537725",
+   "decision": "accept",
+   "why": "Fihrist «Suyūrī, al-Miqdād ibn ʿAbd Allāh»: Fāḍil Miqdād"
   }
  ]
 }

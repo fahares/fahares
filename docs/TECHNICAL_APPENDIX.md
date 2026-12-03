@@ -16291,9 +16291,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - آزمون‌ها: ۹ آزمون و ۸۶ assertion، و id.loc.gov با `Http::fake` جایگزین شده است.
   - تمرین روی `fahares_prod`: افزایشی 122 lc_label؛ از صفر 153/126/122/122؛ اجرای دوم unchanged 153.
 - **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
-- **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
-
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، پس از انتشار ۳۹۰ (65f062e9)، با درخواست کاربر):**
+  - **پشتیبان کامل:** با `ssh fahares-server`، `mariadb-dump --single-transaction --quick` بی `cache`، `sessions` و `jobs`، در `~/backups/before_step14_522_viaf_20261203_1805.sql.gz`. حجم ۴۱۸ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `d6003b27dee9dcda8e767927d6c0f18e`. ۷۵ جدول دارد، به‌اندازۀ پشتیبان ۱۴.۵۲۱، و `people` و `audit_logs` در آن هستند. روی میزبان می‌ماند.
+  - **تولید ۹۴۷ نسخۀ Fihrist داشت (با وادهام #1053، گام ۱۴.۵۲۱).** نخستین dry run با پروندۀ منتشرشده: 61 `KEY_UNCONFIRMED`.
+  - **ساخت دوبارۀ پرونده:** `fahares:fetch-wikidata-ids --out=/tmp/viaf_wikidata_14522.json` با ssh سادۀ فقط‌خواندنی اجرا شد. looked up 260، known 197، with LC 188، ambiguous 1. پرونده به `database/data/viaf_wikidata.json` آمد (md5 `d005b828…`، برابر) و از `/tmp` پاک شد.
+  - **۷ تصمیم تازه** در `viaf_decisions.json`، که اکنون ۲۲ تصمیم دارد. پذیرش: 821، 18513، 4159، 3021، 5016، 2187. رد: 516/7603024 (بیرجندی).
+  - **اجرا:** هر دو پرونده درون قفل با `tar | prod-run` به `/tmp/viaf14522` رفتند و پس از اجرا پاک شدند. dry run، سپس اجرای اصلی:
+    - copies 947، with viaf 590، no author 124، not certain 5، accepted 26، rejected 23
+    - **given 185، wikidata 151، lc 145، lc_label 145**، review 15 شخص در ۲۰ ردیف، همه `KEY_UNCONFIRMED`
+  - **وارسی:** ۱۸۵ شخص `authority_ids` دارند و ۱۸۵ ردیف `audit_logs` با `link-viaf (step 14.522)` ثبت شد. #621، #821 و #68264 درست‌اند. صفحۀ fahares.net/people/621 سه پیوند دارد و LC آن `title="Ghazzālī, 1058-1111"` دارد.
+  - فهرست داوری: `../fahares-sources/fihrist/viaf-review-step14_522.tsv`.
+  - در `/tmp` کانتینر پرونده‌ای از این اجرا نماند.
 
 ### گام ۱۴.۵۲۳: `PageLinks\EarlierPrinting` و بخش `earlier` در `sources:link-page-refs`
 - **[config/page_links.php](../config/page_links.php):** `kahhala.earlier` = `[source => ayan, printing => parts, forms => […]]`. فرم: «[اأ]ع[يی]ان ال[شس][يی]ع[ةه]» و پس از آن `(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})`.
