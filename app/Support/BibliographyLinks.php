@@ -712,17 +712,22 @@ class BibliographyLinks
      *
      * @return list<array{text: string, url?: string, title?: string, viewer?: array, internal?: bool, cite?: array}>
      */
-    public static function inProse(string $text, ?string $citing = null): array
+    public static function inProse(string $text, ?string $citing = null, string $before = ''): array
     {
-        // as the source of the page cites the others, the forms of any source included
-        $was = self::$citing;
+        // as the source of the page cites the others, the forms of any source included; $before, the words that come
+        // before the text on its line, for a contextual name (step 14.532)
+        [$was, $wasBefore] = [self::$citing, self::$before];
         self::$citing = [$citing ?? 'fankha', 'page_text'];
+        self::$before = $before;
         try {
             return self::readProse($text);
         } finally {
-            self::$citing = $was;
+            [self::$citing, self::$before] = [$was, $wasBefore];
         }
     }
+
+    /** The words before the text inProse() reads, on its line (step 14.532). */
+    private static string $before = '';
 
     private static function readProse(string $text): array
     {
@@ -796,7 +801,10 @@ class BibliographyLinks
             } elseif (isset($m['context'][0])) {
                 // the last library the words before it name, within the window, gives the book's name; its numbers are
                 // read as if that name came before them, as an ibid's are
-                $before = mb_substr(substr($plain, 0, $m[0][1]), -($context['window'] ?? 250));
+                // the words before it on its line, past a link that parts them (step 14.532), spelt as the text is read
+                $prior = preg_replace('/[\x{064B}-\x{0652}ـ]/u', '', strtr(self::$before, ['ي' => 'ی', 'ى' => 'ی', 'ك' => 'ک', 'ة' => 'ه',
+                    'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', "\u{200C}" => ' ']));
+                $before = mb_substr($prior . substr($plain, 0, $m[0][1]), -($context['window'] ?? 250));
                 // within the copy's own clause, «نسخة في …» or «وأخرى …»: an earlier copy's library is another's
                 if (isset($context['clause']) && preg_match_all('/' . $context['clause'] . '/u', $before, $c, PREG_OFFSET_CAPTURE)) {
                     $before = substr($before, end($c[0])[1]);

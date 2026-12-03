@@ -75,7 +75,7 @@ class HoldingResolver
                 ->filter(fn (Manuscript $m) => $m->work && collect(array_merge(...$m->work->searchTitles()))->contains(fn ($t) => Titles::agree($t, $entry->title)))->values();
         }
         if ($copies->isEmpty()) {
-            return [null, "{$basis}:none"];
+            return $basis === 'work' && ($related = $this->related($libraries, $holding, $entry)) ? [$related, 'related+both'] : [null, "{$basis}:none"];
         }
 
         $byNumber = $holding['shelfmark'] === null ? null : $this->ofNumber($copies, $holding['shelfmark']);
@@ -92,11 +92,33 @@ class HoldingResolver
         } else {
             [$ids, $how] = $byNumber !== null ? [$byNumber, 'shelfmark'] : [$byPage, 'page'];
         }
+        if ($ids->isEmpty() && $basis === 'work' && ($related = $this->related($libraries, $holding, $entry))) {
+            return [$related, 'related+both'];
+        }
         if ($ids->count() !== 1) {
             return [null, $basis . ':' . ($how === 'conflict' ? 'conflict' : ($ids->isEmpty() ? 'none' : 'several'))];
         }
 
         return [$copies->firstWhere('id', $ids->first()), "{$basis}+{$how}"];
+    }
+
+    /**
+     * A copy of a work made on the entry's, a selection or the like named in the holding's own words («منتخب تذكرة خواص
+     * الأمة ، نسخة … رقم ٢٨٢٤ ، … فهرسها ٨ / ٢٨», whose copy is «تذكرة الخواص (منتخب)», step 14.532), when no copy of
+     * the entry's own work is the holding's: its title without the part in brackets is the entry's, and the number and
+     * the catalogue page both name it alone.
+     */
+    private function related(array $libraries, array $holding, SourceItem $entry): ?Manuscript
+    {
+        if ($holding['shelfmark'] === null || $holding['page'] === null) {
+            return null;
+        }
+        $related = $this->byNumberOrPage($libraries, $holding)->load('work')->filter(fn (Manuscript $m) => $m->work
+            && collect(array_merge(...$m->work->searchTitles()))->contains(fn ($t) => ! Titles::agree($t, $entry->title)
+                && Titles::agree(trim(preg_replace('/\s*[(\[][^)\]]*[)\]]\s*/u', ' ', $t)), $entry->title)))->values();
+        $both = $this->ofNumber($related, $holding['shelfmark'])->intersect($this->ofPage($related, $holding['volume'], $holding['page']))->values();
+
+        return $both->count() === 1 ? $related->firstWhere('id', $both->first()) : null;
     }
 
     /**

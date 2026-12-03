@@ -49,7 +49,7 @@ class LinkPageRefsCommand extends Command
         'references' => ['title', 'context', 'page', 'page-titled', 'number'],
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
-        'holdings' => ['work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        'holdings' => ['related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
         // step 14.523: the life of the citing entry's subject in the part of the earlier printing
         'earlier' => ['name'],
     ];

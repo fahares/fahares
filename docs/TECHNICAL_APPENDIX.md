@@ -16437,3 +16437,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
+
+### گام ۱۴.۵۳۲: پیش‌زمینۀ سطر در `PrintedPage::inline` و `HoldingResolver::related`
+- **[PrintedPage::inline](../app/Support/PrintedPage.php):**
+  - متن تکه‌هایی که پیش‌تر در همان سطر خوانده شده‌اند، بی نشان‌ها، در `$before` گرد می‌آید و به `prose($token, $before)` داده می‌شود.
+  - `prose` آن را به `BibliographyLinks::inProse($text, $citing, $before)` می‌دهد.
+  - در شاخۀ `context` (گام ۱۴.۵۲۵)، `$before` با همان نگاشت خواندن (ی، ک، ه، ا، بی حرکات و کشیده) پیش از متن تکه افزوده می‌شود، و سپس `window` و `clause` روی آن اعمال می‌شوند.
+- **[HoldingResolver::related](../app/Support/PageLinks/HoldingResolver.php):**
+  - تنها با پایۀ `work` و وقتی هیچ نسخه‌ای یافت نشده آزموده می‌شود: چه نسخه‌های اثر در آن کتابخانه تهی باشند، چه شماره و صفحه به هیچ‌کدام نرسند.
+  - نامزدها از `byNumberOrPage` می‌آیند. عنوانی از `searchTitles` اثر نامزد که با عنوان مدخل نمی‌خواند، ولی بی بخش `(...)` یا `[...]` می‌خواند، شرط است.
+  - `ofNumber ∩ ofPage` باید دقیقاً یکی باشد. روش: `related+both`، که به `ENABLED.holdings` افزوده شد.
+- **سنجش (`--dry-run --all`، `fahares_prod`):** ahl-al-bayt: related+both 1، و کل ۴۳ پیوند. monzavi: related+both 1 (#213040 «العروس (ترجمه)»)، و کل ۷٬۵۴۰.
+- **آزمون:**
+  - `LinkMonzaviHoldingsTest::test_a_copy_of_a_work_made_on_the_entrys_is_linked_when_number_and_page_both_name_it` (تازه)
+  - `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`، که با `$before` گسترش یافت.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دو دستور اجرا شوند: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings` و `php artisan sources:link-page-refs monzavi --only=holdings`. پیوندهای ردشده می‌مانند و باقی از نو ساخته می‌شوند.
