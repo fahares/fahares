@@ -16451,3 +16451,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کتابخانه #۱۰۵۴. Codrington-Reade 4 «[دعاهای روزهای هفته]»، Codrington-Reade 40 (روضة الصفا، 996ق، ۲۷۷ برگ، ۲۷ سطر)، RAS Persian 114(1) (تاریخ اکبری، 1146ق، ۲۴×۴۲٫۵سم)، RAS Persian 277 (دیوان جامی)، `/libraries/1054`، `/sources/fihrist?library=1054` و صفحۀ ۴۰ منبع پاسخ ۲۰۰ دادند.
   - `--undo`: ۷۲٬۲۵۷ اثر، ۳۲۴٬۵۶۹ نسخه، و ۹۴۷ مأخذ Fihrist ماند.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل (`< /dev/null` کنار `docker exec`، پیش از `|`)، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-ras.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_date_step14_526.php < /dev/null`.
+
+### گام ۱۴.۵۳۱: دانشگاه بیرمنگام، مجموعۀ مینگانا (`fihrist-birmingham.json`)
+- **پرونده‌ها:** `../fahares-sources/fihrist/birmingham/` (۴۱۳ XML، ۴۵۰ قلم، همه `ar`)، `birmingham-latin-titles.tsv` و `birmingham-latin-titles-fa.tsv`، `overrides-birmingham.tsv` (۵۴ تصمیم)، و `birmingham-entries.raw.json` و `birmingham-entries.json`. `build.sh` پس از RAS آن را می‌سازد.
+- **کتابخانه:** `uk-birmingham-cadbury-research-library`، «دانشگاه بیرمنگام»، بیرمنگام، بریتانیا، «کتابخانۀ پژوهشی کدبری دانشگاه بیرمنگام (مجموعۀ مینگانا)». شماره‌ها به صورت «Islamic Arabic 891/3» می‌مانند.
+- **عنوان:**
+  - ۲۰ عنوان از پرونده‌های مرجع (`title_from = authority`).
+  - `latin_list.py` ۲۱۰ قلم بی عنوان عربی‌نویس را فهرست کرد. زیرعامل (Sonnet) پیش‌نویس داد: ۱۶۴ `title`، ۴۴ `description` و ۲ `unsure`.
+  - `FIXES` در `apply_titles.py` هفت مورد بیرمنگام را دارد: Islamic Arabic 280 و 281 «حاشية شرح الاشموني على الالفية»، 598 «[وصیت]»، 706 «[حاشیه (عنوان نامعلوم)]»، 1083 «[رسائل]»، 1212 «القرانات في البروج الاثني عشر» و 1623 «[تفسیری بر قرآن]».
+  - **`WRONG` (تازه):** عنوانی را که از هر جا آمده باشد جایگزین می‌کند (`title_from = manual-fix`). 885 و 1382 «غيث المواهب العلية في شرح الحكم العطائية» (پروندۀ مرجع «التنوير في إسقاط التدبير» داده بود). 726 «تاريخ الرسل والملوك»، 803 «الابتهاج بالكلام على الاسراء والمعراج» و 1418 «[دستنامۀ طریقت قادریه…]»، که عنوانشان توضیح انگلیسی بود («Short extract of …»، «Excerpt of …»، «A handbook of …»).
+- **تطبیق (`match_works.py`):** ۶۲ عنوان و مؤلف، ۳۳ کلید، ۳۱ واژه‌ها، ۳ تنها عنوان، ۱ عنوان و مؤلف چندنامزدی و ۴۸ دستی، یعنی ۱۷۸ نسخه زیر اثر موجود. ۲۰۲ بی‌همتا، ۵۱ توضیح، ۸ مؤلف دیگر، ۵ چندنامزدی بی مؤلف و ۶ دستی، یعنی ۲۷۲ نسخه زیر ۲۴۹ اثر تازه.
+- **`overrides-birmingham.tsv`:**
+  - **۴۲ همانندی که از میان عنوان‌های نزدیک با دست یافته شد** (مؤلف یکی است و عنوان عبارت دیگری دارد)، از جمله ضوء الدواوين (۳)، لواقح الانوار (۲)، شرح الاسباب والعلامات (۲)، التعجب من اغلاط العامة، و «حياة الحيوان» (1133 و 1461) که به «حياة الحيوان الكبرى» (`ayat-ul-ayawan-il-kubra-v13-1210`) رفت، نه به «منتخب» آن.
+  - **دیگر همانندها:** 301 «ديوان» ابن الفارض ← `d-u-ibn-i-fari-v14-2644`. 389 «مراح الارواح»، که «صاحب المراح» همان ابن مسعود است ← `mira-ul-arwa-v29-31`. 885 و 1382 ← `gay-ul-mawahib-il-illiyya-fi-s-il-ikam-il-ataiya-v23-838`. 726 ← `tarix-ur-rusul-wa-l-muluk-v6-1560`. 803 ← `qissa-tul-miraj-v25-346`.
+  - **`new`:** 1183 «حاشية على الكشاف» بی مؤلف (نه «انموذج الكشاف»)، 1188/1 «شرح اللمعة في حل السبعة» (نه «رسالة في الزيج»)، 401 «شرح البسملة» بی مؤلف، 147 «الاصلاح» قره‌پیری (نه ابوحاتم رازی)، 1539 «نيل المرام» بی مؤلف، و 672 «المغني» که کلید Fihrist آن از آنِ «موجز القانون» ابن نفیس است.
+- **همپوشانی با RAS:** از کلیدهای اثرهای تازه، RAS ۲۰۷ و بیرمنگام ۲۰۱ دارند و یکی مشترک است. پس از ورود RAS در تولید، `site-copies.tsv` دوباره برون‌داده می‌شود، RAS به نقشۀ کلید در `build.sh` می‌رود و پروندۀ بیرمنگام دوباره ساخته می‌شود.
+- **تمرین (`fahares_prod`، رونوشت `fahares-db-20261203-194107`):**
+  - خشک: «create: 450 copies (176 under existing works, 274 under new works, 251 works)».
+  - اجرا: «450 copies made (274 under new works, 251 works)» در ۱ دقیقه. خشک دوم «450 unchanged».
+  - کتابخانه #۱۰۵۵. از ۴۵۰ نسخه، همه شمار برگ دارند، ۲۵۹ سال کتابت و ۴۴۸ خط. نمونه‌ها: Islamic Arabic 251 (انوار التنزيل، 1073ق، ۱۹۹ برگ، ۳۳ سطر، ۱۹٫۳×۲۷٫۸سم)، Islamic Arabic 512 (الفتوحات المكية، 672ق، ۳۴۷ برگ).
+  - `--undo`: «undo: 450 copies»، «library removed». پس از آن، هیچ اثر تازه‌ای نماند و ۹۴۷ مأخذ Fihrist ماند. خشکِ پروندۀ نهایی: «178 under existing works, 272 under new works, 249 works».
+- **اجرا در تولید:** پس از انتشار و ورود RAS، و ساختن دوبارۀ پرونده؛ با تأیید کاربر، پشتیبان کامل و `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-birmingham.json --dry-run < /dev/null`، سپس بی `--dry-run`.
