@@ -15654,6 +15654,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مؤلف «Anonymous»:** نامی که با «Anonymous»، «Unknown» یا «Not named» آغاز می‌شود (مانند «Anonymous (fl. 1026)») مؤلف اثر تازه نمی‌شود.
 - **آزمون:** `ImportCatalogueCopiesTest::test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key`.
 - **اجرا در تولید، پس از انتشار:** پس از استقرار (که مهاجرت ستون `url` را اجرا می‌کند)، پشتیبان کامل گرفته می‌شود. سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-kings.json --dry-run` و بعد بی آن.
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `7870300a`، به تأیید کاربر):**
+  - مهاجرت `2026_12_01_200001_add_url_to_source_entries` در استقرار اجرا شده بود (batch 109).
+  - **پشتیبان کامل:** با `ssh fahares-server`، `mariadb-dump --single-transaction --quick` بی `cache`، `sessions` و `jobs`، در `~/backups/before_step14_498_fihrist_20261203_1136.sql.gz`. حجم ۴۳۶ مگابایت، خط پایانی «Dump completed»، md5 `cb10072abec25eff7f4af731a744c4f7`. روی میزبان می‌ماند.
+  - **با `prod-run`:** خشک «create: library کینگز کالج، کمبریج / create: source fihrist / create: 322 copies (179 under existing works, 143 under new works, 127 works)». اجرا «322 copies made (143 under new works, 127 works), 0 unchanged.». خشک دوم «322 unchanged».
+  - **شناسه‌ها:** کتابخانه #۱۰۵۱ با ۳۲۲ نسخه؛ منبع `fihrist` #۱۰۰۳۰۸ با ۳۲۲ مأخذ؛ Pote 1 #۳۳۵۲۷۷ و Pote 131 #۳۳۵۴۴۳.
+  - **سنجش در fahares.net:** `/m/335277`، `/m/335443`، `/sources/fihrist`، `/sources` و `/libraries/1051` پاسخ ۲۰۰ دادند. صفحۀ هر دو نسخه پیوند رکورد (`data-record-link`) و «آوانویسی در Fihrist» را دارد.
+  - **خطای هم‌زمان:** `laravel.log` در ۰۸:۱۳:۱۰ (UTC)، هم‌زمان با تراکنش ورود، یک خطای ۱۲۰۵ (Lock wait timeout) برای `CREATE TEMPORARY TABLE insights_scope_copies` از یک درخواست صفحه ثبت کرد. این تنها خطای امروز است. نوشتن نسخه‌ها در یک تراکنش، قفل جدول‌ها را تا پایان آن نگه می‌دارد. پیش از ورود مجموعه‌های بزرگ‌تر (مورد ۱۸۱) باید اندازۀ تراکنش کوچک‌تر شود.
 - فیلد پیشنهاد `work_form` (`SuggestionRegistry`): `input: choice`، `options` = برچسب‌های `WORK_FORMS` و `codes` = خود `WORK_FORMS`.
   - `currentValue` با `codes` برچسب را می‌دهد، پس `current` و `prefill` کادر «رساله» است.
   - `submittedValue` مقدار تهی را برای choice پاک‌شدنی (`clearable`) می‌پذیرد، چون درخواست «خالی شود» مقداری نمی‌فرستد.
