@@ -16231,6 +16231,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - با `pairs_after_name`، خط تیره جلد را پیش از صفحه می‌خواند. در «:» و «/»، `BibliographyLinks::link` عدد دوم را جلد می‌گیرد اگر از `volumes` بزرگ‌تر نباشد، وگرنه عدد نخست را. پس تنها ارجاعی به صفحه‌ای کوچک‌تر از شمار جلدها، با «:» جلد‌اول، ممکن است وارونه خوانده شود.
 - **پس از اجرا (`fahares_prod`):** کل فرم‌ها 181. خوانده‌شده‌ها: kahhala 21418 (plain 7057)، zirikli 6770 (plain 3942)، fuqaha 21592 (plain 10807)، rawdat 2114 (plain 1851).
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_520.php < /dev/null`. انتظار: «16 sources made, 0 left as like another; 57 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «16 sources made, 0 left as like another; 57 forms; 181 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_520_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `/sources/{kahhala,zirikli,fuqaha,rawdat}/1/page/100` پاسخ 200 می‌دهند.
 
 ### گام ۱۴.۵۲۱: کالج وادهام (`fihrist-wadham.json`)؛ شمار برگ در `parse_tei.py`
 - **پرونده‌ها:** `../fahares-sources/fihrist/wadham/` (۲۳۳ XML، ۳۳۵ قلم؛ ۱۵۱ قلم در ۴۹ مجلد چندرساله‌ای)، `overrides-wadham.tsv` (۴۰ تصمیم)، `wadham-entries.json`، `wadham-work-matches.tsv`. `build.sh` اکنون کینگز کالج و ایتون را تنها برای نگاشت کلید می‌خواند و پروندۀ دادۀ آن‌ها را بازنمی‌سازد.
@@ -16438,4 +16439,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - **استوری:** تنها ج ۱، ص ۱ تا ۵۸ و ۴۳۳ تا ۷۸۱.
   - **نگاشت‌ها:** `../fahares-sources/_maps_step14_529.py` و `_maps_step14_529_west.py`.
   - **جلدهای موصل و بغداد:** در `catalog_facsimiles.json` (`library_slug` تهی) آمدند، چون جلدهای فهرست‌اند. تمرین «0 created, 6 updated».
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «16 sources made, 0 left as like another; 57 forms; 181 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_520_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `/sources/{kahhala,zirikli,fuqaha,rawdat}/1/page/100` پاسخ 200 می‌دهند.
