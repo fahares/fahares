@@ -16180,9 +16180,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرای دوم:** registry بی «volumes given pages»، و set-facsimiles «0 created, 0 updated, 278 unchanged». منبع تازه‌ای ساخته نشد.
   - **صفحه‌های نمونه:** ۵۰ صفحۀ اثر و نسخۀ ارجاع‌دهندۀ تصادفی پاسخ ۲۰۰ دادند. ۲۵ صفحه پیوند برگه داشتند، و ۲۵ دیگر ارجاع به جلدی بی‌تصویرند (۲۴ مشترک پاکستان).
   - **`sources:link-coverage catalogue-8ebe2ad8f35a`:** ۹۴ ارجاع خوانده شد (برگه ۸۹). نام‌های خوانده‌نشدۀ پرتکرار «التراث العربی» (۱۵) و «فهرست مرعشی» (۷) هستند.
-- **پروداکشن:** در انتظار است:
-  1. انتقال ۱۲٬۵۶۱ تصویر (۱٫۴ گیگابایت) به `catalogs/`.
-  2. پس از استقرار: `sources:backfill --only=registry`، `catalogs:set-facsimiles` و `sources:import-pages damghan /tmp/damghan-v01.jsonl.gz --volume=1`.
+- **پروداکشن (۱۲ آذر ۱۴۰۵، به تأیید کاربر):**
+  - **انتقال تصویرها:** ۱۲٬۵۶۱ تصویر با `tar | ssh fahares-app` در شش جریان رفت. سه جریان معجم التاریخ در میانه بریده شد (Connection reset)، و دور دوم ۲۳۸ پروندۀ مانده را فرستاد. فهرست نام و اندازۀ هر ده پوشه در دو سو یکسان است.
+  - **`sources:backfill --only=registry`:** پس از استقرار batch389، جلسۀ گام ۱۴.۵۱۵ آن را اجرا کرد («volumes given pages 21»). جلدهای برگل، الحلی، معجم التاریخ، مشترک پاکستان ج ۳، الفهرس الشامل و مشایخ ج ۲ صفحه گرفتند. منبع تکراری ساخته نشد، و جلدهای بروجردی، ریو و مجمع در منبع خود ماندند. پس اجرای دوباره لازم نبود.
+  - **پشتیبان:** همۀ ردیف‌های `sources`، `source_volumes` و `catalog_volumes`، پس از همان اجرا. پرونده `../fahares-sources/backups/step13/step14_519_sources_volumes_before.json` است (md5 `107547067a88eb58d5e251e7b14b4c97`).
+  - **`catalogs:set-facsimiles`:** نخست اجرای آزمایشی، سپس اجرای اصلی؛ «0 created, 8 updated, 270 unchanged»، مانند تمرین.
+  - **`sources:import-pages damghan … --volume=1`:** «410 pages saved». پرونده در قفل `prod-run` فرستاده و پس از ورود از `/tmp` پاک شد.
+  - **وارسی:**
+    - صفحه‌های منابع و صفحۀ متن دامغان پاسخ ۲۰۰ دادند.
+    - `api/page-images` بازۀ هر جلد را می‌دهد، با بخش‌های مشترک پاکستان ج ۳.
+    - صفحه‌های اثر ۲۷۱۷۰، ۴۱۶۶۸، ۱۳۰۱۴ و ۴۲۰۴۶ پیوند برگۀ ریو، الحلی، معجم التاریخ و الفهرس الشامل را دارند.
+    - `laravel.log` خطایی ندارد.
   - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
