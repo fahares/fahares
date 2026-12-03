@@ -599,7 +599,7 @@ return [
                 'missing' => [1 => [41, 127]],
             ],
         ],
-        // GAL Supplementband I-III (Leiden 1937-42; Digital Library of India scans).
+        // GAL Supplementband I-III (Leiden 1937-42; Digital Library of India scans); each scan ends a page short (976, 1048, 1330).
         'brockelmann-suppl' => [
             'label' => 'Geschichte der arabischen Litteratur، ذیل (Supplementband)',
             'pattern' => 'بروکلمان ذیل',
@@ -610,11 +610,11 @@ return [
             'viewer' => [
                 'catalog' => 'brockelmann-suppl',
                 'name' => 'بروکلمان، ذیل',
-                'last_pages' => [1 => 976, 2 => 1048, 3 => 1330],
+                'last_pages' => [1 => 975, 2 => 1047, 3 => 1329],
             ],
         ],
         // Storey's Persian Literature, vol. 1 (pages numbered on through its sections and fascicles): only pp. 1-58
-        // (Section I, 1927, truncated scan) and 433-781 (Section II, 1939) are in hand; vol. 2 not.
+        // (Section I, 1927, truncated scan) and 433-780 (Section II, 1939; its p. 781 not scanned) are in hand; vol. 2 not.
         'storey' => [
             'label' => 'Persian Literature: A Bio-Bibliographical Survey',
             'pattern' => 'استوری',
@@ -625,7 +625,7 @@ return [
             'viewer' => [
                 'catalog' => 'storey',
                 'name' => 'استوری',
-                'last_pages' => [1 => 781],
+                'last_pages' => [1 => 780],
                 'missing' => [1 => range(59, 432)],
             ],
         ],
