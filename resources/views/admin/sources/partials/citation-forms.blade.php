@@ -12,6 +12,7 @@
             ! empty($o['volume_first']) ? 'جلد پیش از صفحه، با «/» هم' : null,
             ! empty($o['series_volumes']) ? 'شمارۀ سری: ' . collect($o['series_volumes'])->map(fn ($to, $from) => \App\Support\Fa::digits("{$from}→{$to}"))->implode('، ') : null,
             ! empty($o['other_edition']) ? 'چاپ دیگر را کنار می‌گذارد' : null,
+            ! empty($o['volumes_in']['source']) ? 'ج ۱ تا ' . \App\Support\Fa::num($o['volumes_in']['to'] ?? 0) . ' از منبع ' . $o['volumes_in']['source'] : null,
         ])->filter()->implode(' · ');
     };
     $contexts = \App\Models\SourceCitationForm::CONTEXTS;
