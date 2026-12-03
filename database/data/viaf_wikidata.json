@@ -3,7 +3,7 @@
     "fetched": "2026-12-03",
     "source": "https://query.wikidata.org/sparql (P214 VIAF, P244 LC)",
     "note": "VIAF id => its Wikidata item and LC id. An id missing here is not known to Wikidata as a VIAF id.",
-    "looked_up": 210,
+    "looked_up": 260,
     "ids": {
         "100186291": {
             "wikidata": "Q731866",
@@ -24,6 +24,11 @@
             "wikidata": "Q3147445",
             "lc": "n82165741",
             "lc_label": "Ibn Ḥajar al-Haythamī, Aḥmad ibn Muḥammad, approximately 1503-approximately 1566"
+        },
+        "100648969": {
+            "wikidata": "Q170046",
+            "lc": "n84033098",
+            "lc_label": "Jaʻfar al-Ṣādiq, 702?-765 or 766"
         },
         "101359236": {
             "wikidata": "Q43459",
@@ -60,10 +65,20 @@
             "lc": "n80149963",
             "lc_label": "Ṭūsī, Muḥammad ibn al-Ḥasan, 995-1067?"
         },
+        "117158606": {
+            "wikidata": "Q135441843",
+            "lc": "n90687404",
+            "lc_label": "Khvānsārī, Jamāl al-Dīn, -1713?"
+        },
         "118045836": {
             "wikidata": "Q119017277",
             "lc": "no2013013958",
             "lc_label": "Hānsavī, ʻAbd al-Vāsiʻ"
+        },
+        "118352174": {
+            "wikidata": "Q135441857",
+            "lc": "nr92004974",
+            "lc_label": "Ibn Fahd, Aḥmad ibn Muḥammad, 1356 or 1357-1437 or 1438"
         },
         "120724759": {
             "wikidata": "Q194091",
@@ -75,10 +90,20 @@
             "lc": "n83043209",
             "lc_label": "Shahrastānī, Muḥammad ibn ʻAbd al-Karīm, 1086?-1153"
         },
+        "12313247": {
+            "wikidata": "Q83428",
+            "lc": "n80120959",
+            "lc_label": "Paracelsus, 1493-1541"
+        },
         "12392936": {
             "wikidata": "Q302835",
             "lc": "n82136884",
             "lc_label": "Ṭūsī, Naṣīr al-Dīn Muḥammad ibn Muḥammad, 1201-1274"
+        },
+        "12537163": {
+            "wikidata": "Q716704",
+            "lc": "n83056178",
+            "lc_label": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274"
         },
         "13587539": {
             "wikidata": "Q129453182",
@@ -105,6 +130,11 @@
             "lc": "n2016002539",
             "lc_label": "Muḥammad Kāẓim ibn Muḥammad Amīn, -1681 or 1682"
         },
+        "159962989": {
+            "wikidata": "Q4116938",
+            "lc": "nr92018469",
+            "lc_label": "Dawwānī, Muḥammad ibn Asʻad, 1426 or 1427-1512 or 1513"
+        },
         "16882481": {
             "wikidata": "Q129453180",
             "lc": "no2001096386",
@@ -119,6 +149,11 @@
             "wikidata": "Q11904467",
             "lc": "nr93017584",
             "lc_label": "Ghaffārī, Ahmad ibn Muhammad, approximately 1495-1567 or 1568"
+        },
+        "170708729": {
+            "wikidata": "Q129453402",
+            "lc": "no2011072261",
+            "lc_label": "Dasht-i Bayāz̤ī, Muḥammad Karīm ibn Faṣīḥ al-Dīn, active 16th century"
         },
         "17089446": {
             "wikidata": "Q3109034",
@@ -149,6 +184,11 @@
             "wikidata": "Q563574",
             "lc": "n88155208",
             "lc_label": "Gardīzī, ʻAbd al-Ḥayy ibn Z̤aḥḥāk, active 11th century"
+        },
+        "177317241": {
+            "wikidata": "Q129453365",
+            "lc": "no2011123142",
+            "lc_label": "Shahshahānī, ʻAbd al-Vahhāb ibn Muḥammad Amīn, active 19th century"
         },
         "17950016": {
             "wikidata": "Q4212231",
@@ -188,6 +228,11 @@
             "lc": "n89239060",
             "lc_label": "Makkī, Abū Ṭālib Muḥammad ibn ʻAlī, -996"
         },
+        "19911704": {
+            "wikidata": "Q6538102",
+            "lc": "n82220489",
+            "lc_label": "Ibn Hishām, ʻAbd Allāh ibn Yūsuf, 1309-1360"
+        },
         "19930855": {
             "wikidata": "Q3063378",
             "lc": "n88286025",
@@ -210,6 +255,11 @@
             "wikidata": "Q20397919",
             "lc": "nr91035876",
             "lc_label": "Bahārī, Muḥibb Allāh ibn ʻAbd al-Shakūr, -1707 or 1708"
+        },
+        "24447170": {
+            "wikidata": "Q5847560",
+            "lc": "nr89016446",
+            "lc_label": "Yazdī, ʻAbd Allāh ibn al-Ḥusayn, -1606 or 1607"
         },
         "2474895": {
             "wikidata": "Q234908",
@@ -276,10 +326,18 @@
             "lc": "nr2001009710",
             "lc_label": "Āmulī, Muḥammad ibn Maḥmūd, -1352 or 1353"
         },
+        "29521580": {
+            "wikidata": "Q138990962"
+        },
         "29665940": {
             "wikidata": "Q6533412",
             "lc": "n82162164",
             "lc_label": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249"
+        },
+        "298140737": {
+            "wikidata": "Q25105",
+            "lc": "n80115654",
+            "lc_label": "ʻAlī al-Riḍā ibn Mūsá, -818 or 819"
         },
         "29927659": {
             "wikidata": "Q213385",
@@ -295,6 +353,16 @@
             "wikidata": "Q129453206",
             "lc": "no2013073526",
             "lc_label": "Sayfī Bukhārī, active 15th century"
+        },
+        "305410904": {
+            "wikidata": "Q22908529",
+            "lc": "nr93005400",
+            "lc_label": "ʻAlawī, Aḥmad ibn Zayn al-ʻĀbidīn, active 17th century"
+        },
+        "306066767": {
+            "wikidata": "Q141800783",
+            "lc": "n79120109",
+            "lc_label": "Ghazālī Mashhadī, 1526-1572"
         },
         "306124845": {
             "wikidata": "Q118417474",
@@ -339,6 +407,11 @@
             "lc": "n50039100",
             "lc_label": "ʻAlī ibn Abī Ṭālib, Caliph, approximately 600-661"
         },
+        "35256148": {
+            "wikidata": "Q4703373",
+            "lc": "n82241711",
+            "lc_label": "Zarnūjī, Burhān al-Dīn, active 12th century-13th century"
+        },
         "36318254": {
             "wikidata": "Q137002352"
         },
@@ -356,6 +429,11 @@
             "wikidata": "Q28712807",
             "lc": "n82246843",
             "lc_label": "Nawājī, Muḥammad ibn Ḥasan, 1386-1455"
+        },
+        "3964249": {
+            "wikidata": "Q97259932",
+            "lc": "n86808534",
+            "lc_label": "Qummī, Abū al-Qāsim, 1737-1816"
         },
         "39812919": {
             "wikidata": "Q982653",
@@ -411,6 +489,11 @@
             "wikidata": "Q287479",
             "lc": "nr90002611",
             "lc_label": "Iṣṭakhrī, Ibrāhīm ibn Muḥammad, -957 or 958"
+        },
+        "47935028": {
+            "wikidata": "Q2908840",
+            "lc": "nr94010125",
+            "lc_label": "Jurjānī, Ismāʻīl ibn Ḥasan, 1042 or 1043-1136 or 1137"
         },
         "49372318": {
             "wikidata": "Q71394",
@@ -487,6 +570,9 @@
             "lc": "n84167320",
             "lc_label": "Khazrajī, ʻAlī ibn al-Ḥasan, -1409 or 1410"
         },
+        "56368539": {
+            "wikidata": "Q123581724"
+        },
         "56731778": {
             "wikidata": "Q6240",
             "lc": "n79086812",
@@ -522,6 +608,11 @@
             "lc": "n78093327",
             "lc_label": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465"
         },
+        "61536715": {
+            "wikidata": "Q337009",
+            "lc": "nr89011404",
+            "lc_label": "Abū Mikhnaf, -774"
+        },
         "6178410": {
             "wikidata": "Q485547",
             "lc": "n50038449",
@@ -531,6 +622,11 @@
             "wikidata": "Q4998760",
             "lc": "n84145508",
             "lc_label": "Marghīnānī, ʻAlī ibn Abī Bakr, -1196 or 1197"
+        },
+        "63854943": {
+            "wikidata": "Q135441847",
+            "lc": "nr90003064",
+            "lc_label": "Mujāhid, Muḥammad ibn ʻAlī, 1766 or 1767-1826 or 1827"
         },
         "63856938": {
             "wikidata": "Q109260136",
@@ -551,6 +647,11 @@
             "wikidata": "Q764947",
             "lc": "n79106223",
             "lc_label": "Taftāzānī, Masʻūd ibn ʻUmar, 1322-1389?"
+        },
+        "64932206": {
+            "wikidata": "Q936019",
+            "lc": "nr94029685",
+            "lc_label": "Rashtī, Kāẓim ibn Qāsim, -1843"
         },
         "65143027": {
             "wikidata": "Q7502254",
@@ -610,6 +711,9 @@
             "lc": "n88675354",
             "lc_label": "Qazwīnī, Zakarīyā ibn Muḥammad, approximately 1203-1283"
         },
+        "7603024": {
+            "wikidata": "Q114413753"
+        },
         "76503034": {
             "wikidata": "Q207817",
             "lc": "n79065219",
@@ -622,6 +726,11 @@
             "wikidata": "Q123581802",
             "lc": "no2006096032",
             "lc_label": "Ṭughrā-yi Mashhadī, active 17th century"
+        },
+        "79259058": {
+            "wikidata": "Q47467954",
+            "lc": "nr89017407",
+            "lc_label": "Bahāʼ al-Dīn al-Irbilī, ʻAlī ibn ʻĪsá, -1292 or 1293"
         },
         "79263034": {
             "wikidata": "Q6411722",
@@ -698,6 +807,16 @@
             "lc": "nr96002485",
             "lc_label": "Fayz̤ī, Abū al-Fayz̤ ibn Mubārak, 1547 or 1548-1595"
         },
+        "90042555": {
+            "wikidata": "Q333703",
+            "lc": "n81070765",
+            "lc_label": "Rāzī, Fakhr al-Dīn Muḥammad ibn ʻUmar, 1149 or 1150-1210"
+        },
+        "90042708": {
+            "wikidata": "Q25454625",
+            "lc": "nr91027556",
+            "lc_label": "Ghazzī, Muḥammad ibn Qāsim, 1454 or 1455-1512 or 1513"
+        },
         "90042997": {
             "wikidata": "Q312458",
             "lc": "n79068673",
@@ -708,6 +827,16 @@
             "lc": "n80038012",
             "lc_label": "Dhahabī, Muḥammad ibn Aḥmad, 1274-1348"
         },
+        "90043532": {
+            "wikidata": "Q27263305",
+            "lc": "n84033077",
+            "lc_label": "Damāmīnī, Muḥammad ibn Abī Bakr, 1361 or 1362-1424?"
+        },
+        "90043815": {
+            "wikidata": "Q2743660",
+            "lc": "nr90021741",
+            "lc_label": "Ibn Bābawayh al-Qummī, Muḥammad ibn ʻAlī, 918 or 919-991 or 992"
+        },
         "90045618": {
             "wikidata": "Q4115262",
             "lc": "n83055935",
@@ -717,6 +846,11 @@
             "wikidata": "Q330616",
             "lc": "nr91003385",
             "lc_label": "Damīrī, Muḥammad ibn Mūsá, 1341?-1405"
+        },
+        "90046369": {
+            "wikidata": "Q5934574",
+            "lc": "nr91037727",
+            "lc_label": "Quṭb al-Taḥtānī, Muḥammad ibn Muḥammad, 1294 or 1295-1364 or 1365"
         },
         "90047204": {
             "wikidata": "Q423644",
@@ -733,6 +867,11 @@
             "lc": "nr91038592",
             "lc_label": "Diyārbakrī, Ḥusayn ibn Muḥammad, -1558 or 1559"
         },
+        "90059858": {
+            "wikidata": "Q6932995",
+            "lc": "n88259632",
+            "lc_label": "Muḥaqqiq al-Ḥillī, Jaʻfar ibn al-Ḥasan, 1205 or 1206-1277"
+        },
         "90062645": {
             "wikidata": "Q339427",
             "lc": "n85345052",
@@ -747,6 +886,11 @@
             "wikidata": "Q4120093",
             "lc": "n81008266",
             "lc_label": "Ibn al-Jazarī, Muḥammad ibn Muḥammad, 1350-1429"
+        },
+        "90076153": {
+            "wikidata": "Q755939",
+            "lc": "n86099931",
+            "lc_label": "Majlisī, Muḥammad Bāqir ibn Muḥammad Taqī, 1627 or 1628-approximately 1699"
         },
         "90077852": {
             "wikidata": "Q5848108",
@@ -783,6 +927,11 @@
             "lc": "n84033080",
             "lc_label": "Samhūdī, ʻAlī ibn ʻAbd Allāh, 1440-1506"
         },
+        "96972070": {
+            "wikidata": "Q315920",
+            "lc": "nr92014932",
+            "lc_label": "ʻAskarī, al-Ḥasan ibn ʻAlī, -874"
+        },
         "97090468": {
             "wikidata": "Q797848",
             "lc": "n50053659",
@@ -812,6 +961,11 @@
             "wikidata": "Q286097",
             "lc": "n82164402",
             "lc_label": "Ḥarīrī, 1054-1122"
+        },
+        "9918029": {
+            "wikidata": "Q3456753",
+            "lc": "n82231560",
+            "lc_label": "Jurjānī, ʻAbd al-Qāhir ibn ʻAbd al-Raḥmān, -1078?"
         },
         "9992190": {
             "wikidata": "Q75863537",
