@@ -20,9 +20,9 @@ use Illuminate\Support\Facades\Schema;
 class CitationForms
 {
     /** The reading rules a form may hold; the rest of a config entry is how a citation is shown. */
-    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'volume_first', 'other_edition', 'unit'];
+    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'volume_first', 'other_edition', 'unit', 'volumes_in'];
 
-    private const CACHE_KEY = 'citation-forms:v1';
+    private const CACHE_KEY = 'citation-forms:v2';
 
     /** @var array<string, array<string, array>> citing code => sources, for this request */
     private static array $memo = [];
@@ -156,9 +156,26 @@ class CitationForms
                 ->leftJoin('sources as c', 'c.id', '=', 'f.citing_source_id')
                 ->orderBy('f.id')
                 ->get(['f.*', 's.code as cited_code', 's.title', 's.short_name', 's.volumes_count', 'c.code as citing_code']);
-            $bounds = DB::table('source_volumes')->whereIn('source_id', $forms->pluck('cited_source_id')->unique())
+            // the sources a form sends the first volumes of its series to (volumes_in, step 14.514): «دانشگاه» 1-7 is the
+            // Meshkat catalogue, whose volumes' pages place a citation in them
+            $targets = DB::table('sources')->whereIn('code', $forms->map(fn ($f) => json_decode($f->options ?? '[]', true)['volumes_in']['source'] ?? null)->filter()->unique()->values())
+                ->get(['id', 'code', 'title', 'short_name'])->keyBy('code');
+            $bounds = DB::table('source_volumes')->whereIn('source_id', $forms->pluck('cited_source_id')->merge($targets->pluck('id'))->unique()->values())
                 ->whereNotNull('volume_number')->get(['source_id', 'volume_number', 'page_first', 'page_last', 'pages_count'])
                 ->groupBy('source_id');
+            $options = function ($f) use ($targets, $bounds) {
+                $options = json_decode($f->options ?? '[]', true) ?: [];
+                if (isset($options['volumes_in'])) {
+                    $target = $targets->get($options['volumes_in']['source'] ?? '');
+                    if ($target) {
+                        $options['volumes_in'] += ['to' => 0, 'label' => $target->short_name ?: $target->title, 'bounds' => self::bounds($bounds[$target->id] ?? collect())];
+                    } else {
+                        unset($options['volumes_in']);
+                    }
+                }
+
+                return $options;
+            };
 
             return $forms->map(fn ($f) => [
                 'id' => (int) $f->id,
@@ -169,7 +186,7 @@ class CitationForms
                 'context' => $f->context,
                 'names' => json_decode($f->names ?? '[]', true) ?: [],
                 'regex' => $f->regex,
-                'options' => json_decode($f->options ?? '[]', true) ?: [],
+                'options' => $options($f),
                 'label' => $f->short_name ?: $f->title,
                 'volumes_count' => (int) $f->volumes_count,
                 // the pages each volume holds, where the registry knows them

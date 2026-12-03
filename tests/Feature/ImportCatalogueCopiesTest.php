@@ -206,14 +206,16 @@ class ImportCatalogueCopiesTest extends TestCase
                 $online('Pote 2', 11953, ['slug' => $this->riaz->slug, 'method' => 'title_author']),
                 $online('Pote 31(1)', 11954, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
                 $online('Pote 31(2)', 11955, ['title' => 'اکبرنامه', 'language' => 'فارسی', 'key' => 'fihrist:work_2']),
+                // no title the catalogue can give (step 14.512)
+                $online('Pote 311', 11956, ['untitled' => true, 'language' => 'عربی']),
             ],
         ];
         File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
 
         $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful()
-            ->expectsOutputToContain('create: 4 copies (1 under existing works, 3 under new works, 2 works)');
+            ->expectsOutputToContain('create: 5 copies (1 under existing works, 4 under new works, 3 works)');
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
-            ->expectsOutputToContain('4 copies made (3 under new works, 2 works), 0 unchanged.');
+            ->expectsOutputToContain('5 copies made (4 under new works, 3 works), 0 unchanged.');
 
         $library = Library::where('slug', $slug)->firstOrFail();
         $this->assertSame(0, CatalogVolume::where('library_id', $library->id)->count());
@@ -222,7 +224,7 @@ class ImportCatalogueCopiesTest extends TestCase
         $source = \App\Models\Source::where('code', $slug . '-fihrist')->firstOrFail();
         $this->assertSame([\App\Models\Source::KIND_UNION_CATALOGUE, 'always'], [$source->kind, $source->visibility]);
         $entries = SourceEntry::where('citable_type', Manuscript::class)->whereIn('citable_id', $copies->pluck('id'))->get();
-        $this->assertSame(4, $entries->count());
+        $this->assertSame(5, $entries->count());
         $one = $copies['Pote 1'];
         $entry = $entries->firstWhere('citable_id', $one->id);
         $this->assertSame([$source->id, null, null, 'https://www.fihrist.org.uk/catalog/manuscript_11952', SourceEntry::ORIGIN_CATALOGUE, SourceEntry::STATUS_VERIFIED],
@@ -238,6 +240,7 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertSame($this->riaz->id, $copies['Pote 2']->work_id);
         $this->assertSame($copies['Pote 31(1)']->work_id, $copies['Pote 31(2)']->work_id);
         $this->assertSame(2, Work::find($copies['Pote 31(1)']->work_id)->manuscripts_count);
+        $this->assertSame('بی‌عنوان (کینگز کالج آزمون، ش Pote 311)', $copies['Pote 311']->work->primary_title);
 
         // the card of the source opens the record; the provenance names the catalogue and does not link it again
         $page = $this->followingRedirects()->get(route('manuscripts.show', $one->id))->assertOk()
@@ -249,10 +252,10 @@ class ImportCatalogueCopiesTest extends TestCase
         // a copy made before the catalogue was a source takes its entry on the next run
         SourceEntry::where('id', $entry->id)->delete();
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
-            ->expectsOutputToContain('0 copies made (0 under new works), 4 unchanged, 1 given their entry in the source.');
+            ->expectsOutputToContain('0 copies made (0 under new works), 5 unchanged, 1 given their entry in the source.');
 
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
-            ->expectsOutputToContain('0 copies made (0 under new works), 4 unchanged.');
+            ->expectsOutputToContain('0 copies made (0 under new works), 5 unchanged.');
 
         $newWorks = $copies->pluck('work_id')->diff([$this->riaz->id])->values();
         $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful()
@@ -261,6 +264,30 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertFalse(\App\Models\Source::where('code', $slug . '-fihrist')->exists());
         $this->assertSame(0, Work::whereIn('id', $newWorks)->count());
         $this->assertTrue(Work::whereKey($this->riaz->id)->exists());
+    }
+
+    /**
+     * A catalogue on the web of several libraries (Fihrist, step 14.512): its page lists the copies of all of them,
+     * thirty a page in the order they came, and narrows the list to one library (?library=).
+     */
+    public function test_the_page_of_an_online_catalogue_of_two_libraries_narrows_its_copies_by_library()
+    {
+        $code = 'icc-fihrist-' . uniqid();
+        $file = fn (string $slug, string $name, array $shelfmarks) => ['library' => ['slug' => $slug, 'name' => $name, 'city' => 'کمبریج', 'country' => 'بریتانیا', 'full_name' => "کتابخانۀ {$name}"],
+            'source' => ['code' => $code, 'kind' => 'union_catalogue', 'visibility' => 'always', 'short_name' => 'Fihrist', 'title' => 'Fihrist آزمون'],
+            'copies' => array_map(fn ($s) => ['shelfmark' => $s, 'source_kind' => 'online', 'source_url' => 'https://www.fihrist.org.uk/catalog/manuscript_' . crc32($name . $s),
+                'source_text' => 'Fihrist', 'work' => ['slug' => $this->riaz->slug]], $shelfmarks)];
+        foreach ([['icc-kings-' . uniqid(), 'کینگز آزمون', ['K 1', 'K 2']], ['icc-eton-' . uniqid(), 'ایتون آزمون', ['E 1']]] as [$slug, $name, $marks]) {
+            File::put($this->file, json_encode($file($slug, $name, $marks), JSON_UNESCAPED_UNICODE));
+            $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        }
+        $eton = Library::where('name', 'ایتون آزمون')->firstOrFail();
+
+        $this->get(route('sources.show', $code))->assertOk()
+            ->assertSee('data-linked-library', false)->assertSee('کتابخانۀ کینگز آزمون (۲)')->assertSee('کتابخانۀ ایتون آزمون (۱)')
+            ->assertSee('E ۱');
+        $this->get(route('sources.show', [$code, 'library' => $eton->id]))->assertOk()
+            ->assertSee('E ۱')->assertDontSee('K ۱')->assertDontSee('K ۲');
     }
 
     public function test_a_format_by_name_is_labelled_as_a_format_and_not_in_centimetres()

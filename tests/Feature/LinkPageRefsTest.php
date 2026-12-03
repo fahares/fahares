@@ -204,6 +204,26 @@ class LinkPageRefsTest extends TestCase
         $this->assertNull(BibliographyLinks::place('dharia', 900, 7));
     }
 
+    public function test_the_masjid_catalogues_reference_to_its_own_volume_links_the_page_its_volumes_hold()
+    {
+        // step 14.513: «به جلد 2 ص 304 رجوع شود», bounded by the source's own volumes (it has no bibliography entry)
+        $masjid = Source::create(['code' => 'masjid-azam-ostadi', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 50, 'title' => 'فهرست مسجد اعظم']);
+        $volume = fn (int $n, int $last) => SourceVolume::create(['source_id' => $masjid->id, 'volume_number' => $n, 'facsimile_code' => 'masjid-azam-ostadi',
+            'page_first' => 1, 'page_last' => $last]);
+        [$v2, $v3] = [$volume(2, 827), $volume(3, 647)];
+        $target = DB::table('source_pages')->insertGetId(['source_volume_id' => $v2->id, 'page' => 304, 'text' => 'ش 120، نسخ']);
+        $from = DB::table('source_pages')->insertGetId(['source_volume_id' => $v3->id, 'page' => 9, 'text' => implode("\n", [
+            '1 - حق الیقین «1 - 105» (اعتقادات - فارسی)', 'از: علامه مجلسی (1111 ق).', 'به جلد 2 ص 304 رجوع شود.',
+            'به ج 2 ص 900 مراجعه شود.', 'به جلد 2 ص 304 ذریعه.', 'ذریعه ج 2 ص 304 رجوع شود.', 'به ج 3 ص 9 همین فهرست رجوع شود.',
+        ])]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'masjid-azam-ostadi', '--only' => 'references'])->assertSuccessful();
+
+        // only the first: p. 900 is past volume 2's pages, the third has no «رجوع», the fourth no «به», the last is its own page
+        $links = DB::table('source_page_links')->where('source_page_id', $from)->get();
+        $this->assertSame([[SourcePage::class, $target, 'جلد 2 ص 304']], $links->map(fn ($l) => [$l->target_type, $l->target_id, $l->span])->all());
+    }
+
     public function test_a_source_without_forms_is_refused()
     {
         Source::create(['code' => 'kashf', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'کشف الظنون']);
