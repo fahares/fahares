@@ -16037,3 +16037,27 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پس از اجرا (`fahares_prod`):** کل فرم‌ها 181. خوانده‌شده‌ها: kahhala 21418 (plain 7057)، zirikli 6770 (plain 3942)، fuqaha 21592 (plain 10807)، rawdat 2114 (plain 1851).
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_520.php < /dev/null`. انتظار: «16 sources made, 0 left as like another; 57 forms».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «16 sources made, 0 left as like another; 57 forms; 181 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_520_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `/sources/{kahhala,zirikli,fuqaha,rawdat}/1/page/100` پاسخ 200 می‌دهند.
+
+### گام ۱۴.۵۲۳: `PageLinks\EarlierPrinting` و بخش `earlier` در `sources:link-page-refs`
+- **[config/page_links.php](../config/page_links.php):** `kahhala.earlier` = `[source => ayan, printing => parts, forms => […]]`. فرم: «[اأ]ع[يی]ان ال[شس][يی]ع[ةه]» و پس از آن `(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})`.
+- **[EarlierPrinting](../app/Support/PageLinks/EarlierPrinting.php):**
+  - **سازنده:** دامنۀ هر جزء را از `bibliography.sources.ayan.earlier.parts.parts` می‌سازد. دامنه از آغاز جزء است تا آغاز جزء بعد، یا تا `text.last_pages` جلد اگر جزء بعد در جلد دیگری آغاز شود. `source_items` منبع ارجاع‌شده به ازای جلد خوانده می‌شوند.
+  - **`in()`:** جای ارجاع و `span` آن (تنها دو عدد) را برمی‌گرداند. ارجاعی که درونش نشان نور باشد کنار می‌رود.
+  - **`resolve()`:** نامزد، `source_item` درون دامنه است که همۀ این شرط‌ها را بگذراند:
+    - `ItemMatcher::authorHits(subject, title) >= 2`؛
+    - هر واژۀ عنوان کحاله که بیش از دو حرف دارد و جزو `COMMON` نیست، در عنوان نامزد هست؛
+    - نام و نام پدر، از «X بن Y» در آغاز نام، به‌صورت واژۀ کامل در عنوان نامزد هست. «عبد/ابو/ابی» به واژۀ بعد چسبانده می‌شود.
+    - بیشترین `hits` باید یکتا باشد. روش‌ها: `name`، `two-names`، `no-name`، `no-part`، `no-holder`.
+  - **`subject()`:** عنوان مدخل، و پس از آن نام آغازین متن. متن پس از عنوان، از پس سال میلادی («… م») در ۶۰ نویسۀ نخست، تا نخستین «.» یا «(» خوانده می‌شود، حداکثر ۱۲۰ نویسه.
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php):**
+  - `KIND_EARLIER = 'earlier'`، و `ENABLED['earlier'] = ['name']`.
+  - `earlier()` مانند `holdings()` کار می‌کند و `target` آن `[SourceItem, id]` است.
+  - `save()` برای این بخش `target_type` را SourceItem و `kind` را earlier می‌گیرد.
+  - نمایش: `PrintedPage::linked` آن را مانند پیوند مدخل نشان می‌دهد (`book-sheet__mark--entry`، `data-noor="earlier"`).
+- **دورهای نمونه (`--all --sample --per-kind=60`، `fahares_prod`):**
+  - **تنها `authorHits >= 2`:** name 597، two-names 259، no-name 259؛ حدود ۱۰ نادرست در ۵۰.
+  - **با واژه‌های عنوان:** name 475؛ ۵ تا ۷ نادرست در ۶۰.
+  - **با نام و نام پدر:** name 435، no-name 576، two-names 104، no-part 1؛ ۶۰ از ۶۰ درست.
+- **اجرا روی `fahares_prod`:** «Saved 435 links». کحاله ۱/۵ «۵: ۱۰۲» را به `/sources/ayan/2/110-2` می‌برد.
+- **آزمون:** `LinkPageRefsTest::test_kahhalas_citation_of_the_first_printing_of_ayan_links_the_subjects_life_in_its_part`. این آزمون سه حالت را می‌سنجد: هم‌نسبتِ دیگر در همان جزء، همان نام در جزء دیگر، و نبود نام.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs kahhala --only=earlier`. پیش از آن، شمار `source_page_links` با `kind = earlier` گرفته شود. امروز صفر است.

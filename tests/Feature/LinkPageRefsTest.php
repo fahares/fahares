@@ -224,6 +224,37 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame([[SourcePage::class, $target, 'جلد 2 ص 304']], $links->map(fn ($l) => [$l->target_type, $l->target_id, $l->span])->all());
     }
 
+    public function test_kahhalas_citation_of_the_first_printing_of_ayan_links_the_subjects_life_in_its_part()
+    {
+        // step 14.523: «أعيان الشيعة 5: 102» is part 5 of the 56-part printing, the site's volume 2 pp. 85-250
+        // (config bibliography.sources.ayan.earlier.parts); the life there whose heading names the subject and his father
+        $ayan = Source::create(['code' => 'ayan', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'أعیان الشیعة']);
+        $kahhala = Source::create(['code' => 'kahhala', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'معجم المؤلفین']);
+        $av = SourceVolume::create(['source_id' => $ayan->id, 'volume_number' => 2, 'facsimile_code' => 'ayan']);
+        $life = fn (int $page, string $title, int $n) => SourceItem::create(['source_id' => $ayan->id, 'source_volume_id' => $av->id, 'volume_number' => 2,
+            'item_key' => "2-{$n}", 'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title, 'title_normalized' => $title,
+            'page_start' => $page, 'page_end' => $page, 'text' => $title]);
+        $right = $life(110, 'أبو اسحق إبراهيم بن احمد بن محمد العدل الطبري', 1);
+        // the same nisba, another man; and the right man's name in another part (volume 2 p. 300 is part 7)
+        $life(120, 'إبراهيم بن علي الطبري', 2);
+        $life(300, 'إبراهيم بن احمد الطبري', 3);
+        $kv = SourceVolume::create(['source_id' => $kahhala->id, 'volume_number' => 1, 'facsimile_code' => 'kahhala']);
+        $text = "ابراهيم الطبري\n... - 393 ه ... - 1003 م ابراهيم بن احمد بن محمد الطبري. فقيه.\n( ط ) أعيان الشيعة 5: 102، أعيان الشيعة 7: 20\n\n"
+            . "جعفر التستري\n... - 1303 ه ... - 1885 م جعفر بن حسين التستري. واعظ.\n( ط ) أعيان الشيعة 5: 140";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $kv->id, 'page' => 5, 'text' => $text]);
+        foreach (explode("\n\n", $text) as $n => $entry) {
+            SourceItem::create(['source_id' => $kahhala->id, 'source_volume_id' => $kv->id, 'volume_number' => 1, 'item_key' => "1-{$n}", 'position' => $n + 1,
+                'kind' => SourceItem::KIND_ENTRY, 'title' => strtok($entry, "\n"), 'title_normalized' => strtok($entry, "\n"), 'page_start' => 5, 'page_end' => 5, 'text' => $entry]);
+        }
+
+        $this->artisan('sources:link-page-refs', ['source' => 'kahhala', '--only' => 'earlier'])->assertSuccessful();
+
+        // part 7 holds no life of the right name and father; «جعفر التستري» has none in part 5
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->get();
+        $this->assertSame([['earlier', SourceItem::class, $right->id, '5: 102']], $links->map(fn ($l) => [$l->kind, $l->target_type, $l->target_id, $l->span])->all());
+        $this->assertSame('ابراهيم الطبري ابراهيم بن احمد بن محمد الطبري', \App\Support\PageLinks\EarlierPrinting::subject(SourceItem::where('title', 'ابراهيم الطبري')->first()));
+    }
+
     public function test_a_source_without_forms_is_refused()
     {
         Source::create(['code' => 'kashf', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'کشف الظنون']);
