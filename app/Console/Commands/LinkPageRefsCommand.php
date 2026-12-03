@@ -150,6 +150,14 @@ class LinkPageRefsCommand extends Command
         // another source the page refers to (step 14.103: Tabaqat's «ذ» is al-Dhari'a), or the source itself
         $target = isset($config['source']) ? Source::where('code', $config['source'])->firstOrFail()->id : $source->id;
         $resolver = new EntryResolver($target);
+        // a source with no entry in config('bibliography.sources') (the Masjid-e A'zam catalogue, step 14.513): the
+        // pages of its own volumes bound a reference
+        if (! isset($config['bibliography'])) {
+            $config['own_pages'] = DB::table('source_volumes')->where('source_id', $target)->whereNotNull('volume_number')
+                ->get(['volume_number', 'page_first', 'page_last', 'pages_count'])->groupBy('volume_number')
+                ->map(fn ($rows) => [$rows->min(fn ($r) => $r->page_first ?: 1),
+                    $rows->max(fn ($r) => $r->page_last ?: (($r->page_first ?: 1) + (int) $r->pages_count - 1))])->all();
+        }
         $links = [];
         $count = [];
         $this->pages($source, function (PageText $text) use ($resolver, $config, $source, &$links, &$count) {
