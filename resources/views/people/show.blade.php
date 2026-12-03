@@ -85,7 +85,7 @@
         <span class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
             {{-- The person's records in the world's authority files: VIAF from Fihrist (step 14.522, backlog item 184) --}}
             @foreach($person->authorityLinks() as $authority)
-                <span>شناسۀ {{ $authority['label'] }}: <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}">{{ $authority['id'] }}</a></span>
+                <span>شناسۀ {{ $authority['label'] }}: <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}" @if($authority['title']) title="{{ $authority['title'] }}" @endif>{{ $authority['id'] }}</a></span>
             @endforeach
             <span>شناسۀ فهارس: <span class="font-mono text-ink font-bold">#{{ $person->id }}</span></span>
         </span>

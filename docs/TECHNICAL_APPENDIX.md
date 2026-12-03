@@ -16136,6 +16136,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - fuqaha: text از 1387 به 2190
   - کل فرم‌ها 124
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
 
 ### گام ۱۴.۵۱۹: تصویر برگه برای ده منبع بی‌تصویر، و دو خطای `backfill --only=registry`
 - **سیاهه:** منابع بی `facsimile_code` و بی `source_pages` در `fahares_prod` (رونوشت ۱۲ آذر): ۴۵ منبع گام ۱۴.۴۹۴ (۱۰۰۲۶۲ تا ۱۰۰۳۰۷)، و ۱۰۰۱۹۴، ۱۰۰۱۹۶، ۱۰۰۱۹۷، ۱۰۰۲۰۱ و ۱۰۰۲۰۲. جست‌وجو در نام پرونده‌ها و در `_list.tsv` داکی‌باکس و سه کانال تلگرام.
@@ -16250,7 +16251,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - `skeletons()`: NFD، حذف نشانه‌ها و ʿ ʾ ‘ ’. ḍ و ẓ به z. kh→x، gh→q، sh/th→s، dh/zh→z، ch→c. حذف واکه‌ها و w/v/y و حرف تکراری و h پایانی. واژه‌های `COMMON` کنار می‌روند.
     - پذیرش: برابری یک واژه، یا دربرگیری وقتی هر دو دست‌کم سه حرف دارند (Dāmād در mīrdāmād). کل بخش نخست، چسبیده، هم سنجیده می‌شود (Dārā Shikūh و dārāšokūh). `null` وقتی یکی از دو سو خالی است.
     - Fihrist ā را a با ماکرون ترکیبی می‌نویسد. پیش از نرمال‌سازی، `[^\p{L}]` واژه‌ها را در نشانه‌ها می‌شکست.
-  - دلیل‌های داوری: `TWO_IN_COPY`، `NAME_DIFFERS`، `NO_NAME`، `TWO_FOR_PERSON`، `SHARED`، `TAKEN` (شناسه روی شخص دیگری در `authority_ids`)، `HAS_OTHER`.
+  - دلیل‌های داوری: `KEY_UNCONFIRMED`، `OTHER_ID`، `NAME_DIFFERS`، `NO_NAME`، `TWO_FOR_PERSON`، `SHARED`، `TAKEN` (شناسه روی شخص دیگری در `authority_ids`)، `HAS_OTHER`.
   - نوشتن: در یک تراکنش، `authority_ids` با `array_merge` و `saveQuietly()`، بی hook نام و تاریخ و بی ایندکس جست‌وجو. `AuditLog` با action `update`، و `old_values.authority_ids` و `new_values.corpus_fix = link-viaf (step 14.522)`. بازگشت عمومی `update` ستون را برمی‌گرداند.
 - **ادغام:** `PersonMerger` کلیدهای `authority_ids` شخص حذف‌شونده را که شخص ماندنی ندارد می‌افزاید (`new_values.added_authority_ids`). `AuditLogController::rollbackMerge` همان‌ها را با `array_diff_assoc` برمی‌دارد.
 - **آزمون:** [LinkViafCommandTest](../tests/Feature/LinkViafCommandTest.php)، ۶ آزمون و ۵۷ assertion.
@@ -16258,6 +16259,38 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - copies 322، with viaf 233، no author 55، not certain 0، given 102، review 12 people / 13 rows (NAME_DIFFERS 12، NO_NAME 1). اجرای دوم: unchanged 102. زمان ۱۳ تا ۲۰ ثانیه.
   - بی `namesAgree`: given 106، و SHARED 5 و TWO_FOR_PERSON 2.
   - از ۱۱۵ جفت (شخص، سرعنوان) کینگز: ۱۰۲ پذیرفته، ۱۲ رد و ۱ null. پذیرفته‌ها یکی‌یکی دیده شدند و نادرستی در آن‌ها دیده نشد. ضعیف‌ترین پذیرش‌ها تنها بر نسبت‌اند، مانند «Muḥammad ʿAbd Allāh, Nūr al-dīn, al-Shīrāzī» برای عین‌الملک شیرازی.
+- **تصمیم‌ها (`--decisions`، پیش‌فرض `database/data/viaf_decisions.json`):** فهرستی از `{person_id, name, viaf, decision: accept|reject, why}`.
+  - تصمیمی که نامش با `people.name` همان شناسه برابر نیست، با هشدار کنار می‌رود (پایگاه دیگر).
+  - `reject` پیش از سنجش نام، و `accept` به‌جای آن. شمارها `accepted by decision` و `rejected by decision` هستند. بررسی‌های تعارض پس از آن همچنان اجرا می‌شوند.
+  - ۱۵ تصمیم: ۳ پذیرش (8634، 1750، 4430) و ۱۲ رد.
+  - `yusuf` از `COMMON` بیرون رفت، چون `sf` همان Ṣafī است (#198).
+  - آزمون‌های دیگر با `--decisions=` اجرا می‌شوند تا پروندۀ تولید در آن‌ها اثر نکند. اکنون ۷ آزمون و ۶۵ assertion است.
+- **تمرین دوم (`fahares_prod` = `fahares-db-20261203-162339`، با ایتون 1052):** copies 612، with viaf 396، no author 100، not certain 2، accepted 3، rejected 21، given 153، review 1 (`TWO_IN_COPY` #68264: 81958605 / 85091963). اجرای دوم: unchanged 153. migration روی این رونوشت ۰٫۱۳ ثانیه طول کشید.
+- **ویکی‌داده (`fahares:fetch-wikidata-ids`، [FetchWikidataIdsCommand](../app/Console/Commands/FetchWikidataIdsCommand.php)):**
+  - شناسه‌ها با `viafIds(address, key)` از همۀ نسخه‌های Fihrist گرفته می‌شوند، از نشانی و از کلید هر دو.
+  - پرسش SPARQL: `SELECT ?item ?viaf ?lc WHERE { VALUES ?viaf {…} ?item wdt:P214 ?viaf . OPTIONAL { ?item wdt:P244 ?lc } }`، در دسته‌های ۲۰۰تایی و با POST به `query.wikidata.org/sparql`.
+  - خروجی `database/data/viaf_wikidata.json`: `ids` یعنی viaf ← {wikidata، lc}، و `ambiguous`.
+  - شناسه‌ای که دو قلم دارد، `[]` می‌گیرد: VIAF بودنش تأیید است، ولی قلمی برایش نیست. قلمی که دو LC دارد، تنها wikidata می‌گیرد.
+  - viaf.org با curl کد ۴۰۳ داد.
+  - نتیجه روی `fahares_prod`: looked up 210، known 165، with LC 159، ambiguous 1 (7716905: Q2669359، nr93027510 / n78082879).
+  - شناسه‌های تنها از کلید: ۸ تا. ۵ تا در ویکی‌داده P214 هستند. ۳ تا نیستند (19150940100226602830، 309839329، 81402153)، و هیچ‌کدام با «n» پیشوند در P244 نیامد.
+- **`link-viaf` پس از آن:**
+  - شناسه از `author_viaf` گرفته می‌شود. تنها وقتی نشانی نیست، از `author_key` خوانده می‌شود، و آن هم باید در `ids` پروندۀ `--wikidata` باشد، وگرنه `KEY_UNCONFIRMED`. `TWO_IN_COPY` برداشته شد.
+  - `wikidata` و `lc` پرونده برای شخص افزوده می‌شوند، اگر نداشته باشد. اگر مقدار دیگری داشته باشد، `OTHER_ID`. شخص بی‌تغییر تنها وقتی است که چیزی افزوده نشود.
+  - شمارهای تازه: `wikidata ids added` و `lc ids added`. پیام پایانی: «N people given a VIAF id; M people changed».
+  - آزمون‌های دیگر با `--wikidata=` اجرا می‌شوند. اکنون ۹ آزمون و ۸۴ assertion است، و `Http::fake` برای دستور fetch به کار رفته.
+- **تمرین سوم (`fahares_prod`، `authority_ids` همه null و سپس اجرا):**
+  - given 153، wikidata 126، lc 122، review 1 (`KEY_UNCONFIRMED` #31521). اجرای دوم: unchanged 153.
+  - ابن زبیر #68264: `{"viaf":"81958605","wikidata":"Q3147471","lc":"n85091963"}`.
+- **سرعنوان LC:**
+  - `FetchWikidataIdsCommand::lcLabel()` نشانی `https://id.loc.gov/authorities/names/{lc}.json` را با GET می‌خواند. شناسه باید با `^n[a-z]?\d+$` بخواند. سرعنوان، `mads:authoritativeLabel` گرهی است که `@id` آن `http://id.loc.gov/authorities/names/{lc}` است، و آن برچسبی که `@language` ندارد. برچسب‌های دیگر خط عربی یا عبری‌اند.
+  - هر شناسه یک درخواست می‌فرستد، با `retry(2)`. ۱۵۹ درخواست حدود ۳ دقیقه طول کشید. `--skip-lc-labels` این گام را کنار می‌گذارد.
+  - در پرونده به شکل `ids.{viaf}.lc_label` ذخیره می‌شود.
+  - `link-viaf` آن را در `authority_ids.lc_label` می‌نویسد، تنها وقتی LC شخص (پیشین یا تازه) همان `lc` پرونده است و سرعنوانی ندارد. شمار آن `lc labels added` است.
+  - `Person::authorityLinks()` آن را `title` پیوند LC می‌کند. `PersonMerger` اگر شخص ماندنی `lc` داشته باشد، `lc_label` شخص حذف‌شونده را نمی‌آورد.
+  - آزمون‌ها: ۹ آزمون و ۸۶ assertion، و id.loc.gov با `Http::fake` جایگزین شده است.
+  - تمرین روی `fahares_prod`: افزایشی 122 lc_label؛ از صفر 153/126/122/122؛ اجرای دوم unchanged 153.
+- **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
 - **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
 
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
