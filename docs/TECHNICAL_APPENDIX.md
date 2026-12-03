@@ -16108,6 +16108,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   6. `tinker database/data/citation_forms_ahl_al_bayt_step14_515.php < /dev/null`، پس از `absent_sources_step14_520.php`
   7. `scout:import "App\Models\SourceItem"`
   8. پاک کردن `/tmp/ahl`
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`، پس از استقرار batch389، به خواست کاربر):**
+  - **پشتیبان:** با tinker، شامل ردیف منبع #۱۰۰۳۰۲، جلد #۱۰۰۰۶۵۱ (بی `facsimile_code`)، ۱۸ مأخذ آن، ۰ صفحه، ۰ مدخل، ۱۸۱ شکل و ۲۴۰ منبع. پرونده `fahares-sources/backups/step13/ahl_al_bayt_before_step14_515.json` است (۱۱۰ کیلوبایت).
+  - **`sources:backfill --only=registry`:**
+    - «volumes given pages 21». جلد `ahl-al-bayt` پوشه و ص ۱ تا ۶۶۸ را گرفت.
+    - ۲۰ جلد دیگر از منابع گام ۱۴.۵۱۹ بودند (bregel، hilli، mujam-tarikh، mushtarak-pakistan، shamil-hadith و shaykhi)، که شاخه‌شان بر این شاخه ساخته شده بود و در همان انتشار آمد. برنامۀ آن گام هم همین فرمان را داشت.
+    - تصویرهای آن منابع از پیش روی سرور بودند (مثلاً mujam-tarikh ۵٬۰۳۶ و shamil-hadith ۱٬۸۵۷). به جلسۀ آن گام خبر داده شد.
+  - **ورود متن:** `01.jsonl.gz` و `01.entries.jsonl.gz` با `tar | prod-run` به `/tmp/ahl` رفتند، با md5 یکسان. `import-pages` ۷۲۴ صفحه ذخیره کرد و `segment` «created 856» داد.
+  - **`link-items --near`:** «created 17»، با همان روش‌های تمرین.
+  - **شکل‌ها:** «18 forms; 199 in all». منابع گام ۱۴.۵۲۰ در تولید بودند، پس هیچ شکلی رد نشد.
+  - **`scout:import "App\Models\SourceItem"`:** تا شناسۀ ۳۵۱۸۷۴. سپس `/tmp/ahl` پاک شد.
+  - **وارسی در fahares.net:**
+    - `/sources/ahl-al-bayt`، ص ۱۷ و ۳۶۱، و اثرهای ۴۹۱۷۴ و ۶۲۹۷۶ پاسخ ۲۰۰ دادند.
+    - ص ۱۷ ارجاع‌ها را به `/sources/zirikli/6/page/297` و `7/page/70` پیوند می‌دهد.
+    - ص ۳۶۱ «أحمد بن حنبل» را دارد که از قائمیه بازگردانده شد. نشانی قائمیه و eshia در HTML نیست.
+    - صفحۀ اثر ۴۹۱۷۴ به `ahl-al-bayt/1/361-2` (مدخل ۵۵۸) پیوند دارد.
+  - **ارجاع‌های مانده:** به گام ۱۴.۵۲۴ جلسۀ author-lines-links سپرده شد (۲۷ کتاب بی‌ردیف و ۱۸ شکل). پروندۀ آن گام پس از پروندۀ این گام اجرا می‌شود.
 
 ### گام ۱۴.۵۱۸: ۲۰ شکل ارجاع برای فهرستگان حدیث، معجم التراث الکلامی و طبقات الفقهاء
 - **[citation_forms_hadith_kalam_step14_518.php](../database/data/citation_forms_hadith_kalam_step14_518.php):** فرم‌های `page_text` با `updateOrCreate` روی (cited، citing، context). سه گونه:
