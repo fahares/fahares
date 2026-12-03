@@ -277,9 +277,11 @@ class ImportCatalogueCopiesTest extends TestCase
             'source' => ['code' => $code, 'kind' => 'union_catalogue', 'visibility' => 'always', 'short_name' => 'Fihrist', 'title' => 'Fihrist آزمون'],
             'copies' => array_map(fn ($s) => ['shelfmark' => $s, 'source_kind' => 'online', 'source_url' => 'https://www.fihrist.org.uk/catalog/manuscript_' . crc32($name . $s),
                 'source_text' => 'Fihrist', 'work' => ['slug' => $this->riaz->slug]], $shelfmarks)];
-        foreach ([['icc-kings-' . uniqid(), 'کینگز آزمون', ['K 1', 'K 2']], ['icc-eton-' . uniqid(), 'ایتون آزمون', ['E 1']]] as [$slug, $name, $marks]) {
+        foreach ([['icc-kings-' . uniqid(), 'کینگز آزمون', ['K 1', 'K 2']], ['icc-eton-' . uniqid(), 'ایتون آزمون', ['E 1']]] as $i => [$slug, $name, $marks]) {
             File::put($this->file, json_encode($file($slug, $name, $marks), JSON_UNESCAPED_UNICODE));
             $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+            // the page's count, kept a day, follows the second import (it kept the first's: step 14.512)
+            $this->assertSame($i === 0 ? 2 : 3, $this->get(route('sources.show', $code))->viewData('linked')['rows']->total());
         }
         $eton = Library::where('name', 'ایتون آزمون')->firstOrFail();
 
