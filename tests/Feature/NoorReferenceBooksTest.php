@@ -319,6 +319,44 @@ class NoorReferenceBooksTest extends TestCase
         }
     }
 
+    public function test_ahl_al_bayts_scan_and_eshia_text_come_to_the_source_made_before_its_pages()
+    {
+        // step 14.515: sources:import-bibliography-names made the source and its volume without pages (step 14.494); the
+        // registry gives the volume the config's folder and pages, and keeps the source's other metadata
+        $source = Source::create(['code' => 'ahl-al-bayt', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => Source::KIND_RANKS[Source::KIND_BIBLIOGRAPHY],
+            'title' => 'أهل البیت فی المکتبة العربیة', 'short_name' => 'اهل البیت فی المکتبة العربیة', 'unit' => 'صفحه',
+            'metadata' => ['made_by' => 'sources:import-bibliography-names', 'images' => false, 'bibliography_table' => ['edition_known' => true]]]);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'title' => 'أهل البیت فی المکتبة العربیة']);
+        $this->artisan('sources:backfill', ['--only' => ['registry']])->assertSuccessful();
+        $volume->refresh();
+        $source->refresh();
+        $this->assertSame(['ahl-al-bayt', 1, 668], [$volume->facsimile_code, $volume->page_first, $volume->page_last]);
+        $this->assertSame([true, 'sources:import-bibliography-names', ['edition_known' => true]],
+            [$source->hasPageImages(), $source->metadata['made_by'], $source->metadata['bibliography_table']]);
+        $this->assertSame(1, SourceVolume::where('source_id', $source->id)->count());
+
+        // eshia's headings «<span class="KalamateKhas2">٦٨٩ ـ مقتل أمير المؤمنين …</span>»: the number apart, the Arabic kept
+        $this->artisan('sources:import-pages', ['volume' => 'ahl-al-bayt', 'pages' => self::FIXTURES . 'ahl-al-bayt-v01-p526.jsonl', '--volume' => 1])->assertSuccessful();
+        $this->artisan('sources:segment', ['volume' => 'ahl-al-bayt', '--volume' => 1, '--origin' => 'eshia',
+            '--entries' => self::FIXTURES . 'ahl-al-bayt-v01-p526.entries.jsonl'])->assertSuccessful();
+        $item = SourceItem::where('source_volume_id', $volume->id)->sole();
+        $this->assertSame([689, 'مقتل أمير المؤمنين عليّ بن أبي طالب عليه‌السلام'], [$item->entry_number, $item->title]);
+
+        $work = $this->work('ahl-al-bayt', 'مقتل امیرالمؤمنین علی بن ابی طالب', 'ابوالحسن بکری، احمد بن عبدالله', 1, 526,
+            'أهل البيت في المكتبة العربية ص 526 رقم 689');
+        $this->artisan('sources:link-items', ['volume' => 'ahl-al-bayt', '--volume' => 1])->assertSuccessful();
+        $this->assertSame('526#1', SourceEntry::where('origin', SourceEntry::ORIGIN_MATCH)->where('citable_id', $work->id)->sole()->sourceItem->item_key);
+
+        // its page texts print Arabic digits, «هدية العارفين ٢ / ٣٤٧»: they are read as the Persian ones are
+        $this->assertSame([['source' => 'hadiyya', 'volume' => 2, 'page' => 347]], BibliographyLinks::citations('هدیة العارفین ٣٤٧/٢'));
+        // and its page shows them as links (PrintedPage::prose let only Latin and Persian digits through)
+        \App\Models\SourcePage::create(['source_volume_id' => $volume->id, 'page' => 17, 'text' => 'وترجم له الزركلي في الأعلام ٦ / ٢٩٧ وذكر له كتابيه.']);
+        $this->withoutVite()->get('/sources/ahl-al-bayt/1/page/17')->assertOk()->assertSee('book-sheet__cite', false)->assertSee('zirikli', false);
+
+        $link = collect(BibliographyLinks::segments('اهل البیت فی المکتبة العربیة 19'))->first(fn ($seg) => isset($seg['cite']));
+        $this->assertSame(['catalog' => 'ahl-al-bayt', 'catalogName' => 'اهل البیت فی المکتبة العربیة', 'volume' => 1, 'page' => 19], $link['viewer']);
+    }
+
     private function volume(string $code, string $name, int $number, string $kind = Source::KIND_BIBLIOGRAPHY): SourceVolume
     {
         $source = Source::create(['code' => $code, 'kind' => $kind, 'rank' => Source::KIND_RANKS[$kind], 'title' => $name, 'short_name' => $name,

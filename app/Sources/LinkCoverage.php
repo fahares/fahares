@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\DB;
 class LinkCoverage
 {
     /** A name of one to three words right before a «volume-page» pair, «ج N ص M» or «N/M», as the page text has it. */
-    private const PAIR = '/(?<name>(?:[\p{L}\p{M}\x{200C}]+[ \t]+){0,3}[\p{L}\p{M}\x{200C}]{2,})[ \t]*[:،,(]?[ \t]*(?:ج[ \t]*)?(?<a>[0-9۰-۹]{1,4})[ \t]*(?:[-\/:]|[،,]?[ \t]*ص)[ \t]*(?<b>[0-9۰-۹]{1,4})(?![0-9۰-۹])/u';
+    private const PAIR = '/(?<name>(?:[\p{L}\p{M}\x{200C}]+[ \t]+){0,3}[\p{L}\p{M}\x{200C}]{2,})[ \t]*[:،,(]?[ \t]*(?:ج[ \t]*)?(?<a>[0-9۰-۹٠-٩]{1,4})[ \t]*(?:[-\/:]|[،,]?[ \t]*ص)[ \t]*(?<b>[0-9۰-۹٠-٩]{1,4})(?![0-9۰-۹٠-٩])/u';
 
     /** Words that are not a source's name, dropped from the front of a name read before a pair. */
     private const NOT_NAMES = ['و', 'در', 'به', 'از', 'ج', 'ص', 'صص', 'ش', 'ر', 'ک', 'رک', 'نیز', 'همان', 'برگ', 'سطر', 'شماره', 'سال', 'قمری', 'شمسی', 'ق', 'ه', 'م', 'في', 'فی', 'من', 'ذکره', 'راجع', 'انظر', 'تاریخ', 'سنه', 'سنة'];
@@ -49,7 +49,7 @@ class LinkCoverage
         foreach ($ids->chunk(500) as $chunk) {
             foreach (DB::table('source_pages')->whereIn('id', $chunk)->get(['id', 'text']) as $row) {
                 $text = PageMarks::strip((string) $row->text);
-                if (! preg_match('/[0-9۰-۹]/u', $text)) {
+                if (! preg_match('/[0-9۰-۹٠-٩]/u', $text)) {
                     continue;
                 }
                 $read = [];
