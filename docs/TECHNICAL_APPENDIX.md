@@ -15998,6 +15998,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مدخل‌های مشکوة:** `copies()` مدخل را با `volume_number` می‌جوید. در رونوشت تولید، تنها ۲۵ مدخل از ۲٬۹۸۷ مدخل مشکوة صفحه‌ای بیرون از جلد ثبت‌شدۀ خود دارند. برای همین جست‌وجو در رشته لازم نشد.
 - **دادۀ تولید:** `database/data/citation_forms_meshkat_step14_514.php`. این فایل `volumes_in` را به چهار فرم «دانشگاه» در `page_text` می‌دهد (منبع ارجاع‌دهنده: گلپایگانی، مسجد اعظم، فهرست مجلس یا منزوی). با `$undo = true` گزینه برداشته می‌شود. روی رونوشت تمرین شد و سپس برگردانده شد.
 - **آزمون:** `CitationFormsTest::test_the_first_volumes_of_a_series_are_read_as_another_sources` (تازه).
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `1fa560d0`، به تأیید کاربر):**
+  - پروندۀ داده روی سرور همان پروندۀ شاخه بود (md5 `976780296e5d4cea4c1320725dcdef7c`). قفل `prod-run` آزاد بود.
+  - **پشتیبان کامل:** با `ssh fahares-server`، در `~/backups/before_step14_512_eton_20261203_1419.sql.gz`. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `6eb8643b1da1e4cb5f26863b6f3f3a9b`. روی میزبان می‌ماند. فرمان ssh پس از پایان dump برنگشت و دستی بسته شد؛ پرونده پس از آن جداگانه سنجیده شد.
+  - **با `prod-run`:** خشک «create: 290 copies (169 under existing works, 121 under new works, 114 works)»، همانند تمرین. اجرا «290 copies made (121 under new works, 114 works), 0 unchanged.». خشک دوم «290 unchanged».
+  - **شناسه‌ها:** کتابخانه #۱۰۵۲ با ۲۹۰ نسخه؛ منبع `fihrist` با ۶۱۲ مأخذ (۳۲۲ + ۲۹۰)؛ ECOM 18 (گعز) #۳۳۵۶۱۷؛ Pote 311 (بی‌عنوان) #۳۳۵۷۰۳؛ ۲۰ نسخه زیر `al-quran-ul-karim-v24-2013`.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
 
 ### گام ۱۴.۵۱۵: «أهل البيت في المكتبة العربية» (`ahl-al-bayt`): برگه، متن، مدخل، پیوند و رقم‌های عربی
 - **شناسایی:**
@@ -16129,6 +16136,62 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - fuqaha: text از 1387 به 2190
   - کل فرم‌ها 124
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
+
+### گام ۱۴.۵۱۹: تصویر برگه برای ده منبع بی‌تصویر، و دو خطای `backfill --only=registry`
+- **سیاهه:** منابع بی `facsimile_code` و بی `source_pages` در `fahares_prod` (رونوشت ۱۲ آذر): ۴۵ منبع گام ۱۴.۴۹۴ (۱۰۰۲۶۲ تا ۱۰۰۳۰۷)، و ۱۰۰۱۹۴، ۱۰۰۱۹۶، ۱۰۰۱۹۷، ۱۰۰۲۰۱ و ۱۰۰۲۰۲. جست‌وجو در نام پرونده‌ها و در `_list.tsv` داکی‌باکس و سه کانال تلگرام.
+- **دریافت:** ۱۰ پیام خزانه‌ها با `tdl --proxy http://127.0.0.1:20171 dl` (بی نماینده، Telegram از لپ‌تاپ «connection refused» می‌دهد). پرونده‌ها به پوشۀ هر منبع در `../fahares-sources/` رفتند، با `MD5SUMS`.
+- **منابع، پرونده و نگاشت:**
+
+  | منبع | پرونده | برگ ← صفحه | ارجاع‌های روی برگه (رونوشت) |
+  |---|---|---|---|
+  | `rieu` | داکی‌باکس 1277750، 1287294، 1287295 | +۸، −۴۲۰، −۸۴۴ (لایۀ متن، همۀ برگ‌ها) | ۱۰ از ۱۳ |
+  | `majma-iraq` | داکی‌باکس 1115993، 1115994، 1115992 | +۱ | ۸۵ از ۸۶ |
+  | `shamil-hadith` | داکی‌باکس 1325618، 1325617، 1282952 | نگاشت `shamil-hadith/make_maps.py`؛ ۱۰۶ صفحه نبوده | ۲۲ از ۲۲ |
+  | `mushtarak-pakistan` ج ۳ | خزانه‌ها 2673، عکس دوصفحه‌ای | `mushtarak-pakistan/make_map.py`، `--photo` | ۱۰۹ از ۸۲۶ |
+  | `mujam-tarikh` | خزانه‌ها 5069 (ج ۱–۵) و 1553 (ج ۶) | +۴۱، +۴۳، +۴۴؛ جلد از میانۀ صفحه آغاز می‌شود | ۲۴ از ۲۵ |
+  | `shaykhi` ج ۲ | خزانه‌ها 3213، اسکن دوصفحه‌ای | `shaykhi/make_map.py`، `--keep-foot` | ۸۴ از ۸۹ |
+  | `bregel` | خزانه‌ها 8552 و 8553 | `bregel/make_map.py`، `--crop 0,0.07,0.76,0.88` | ۱۳ از ۱۶ |
+  | `hilli` | خزانه‌ها 1131، PDF حروف‌چینی‌شده | برگ = صفحه، `--crop 0.17,0.03,0.83,0.85` | ۲۶ از ۲۶ |
+  | فهرست دامغان (۱۰۰۲۰۱، `damghan`) | خزانه‌ها 8638، PDF با لایۀ متن | +۱۵، `--crop 0.19,0.15,0.84,0.83` | ۵۷۰ از ۵۷۸ |
+  | الهیات تهران ج ۲ (۱۰۰۱۹۶) | خزانه‌ها 2818 | +۱۱ | — |
+
+- **سنجش چاپ:**
+  - **دامغان:** عنوان اثر ۴۴۴ ارجاع از ۵۷۰ در صفحۀ ارجاع‌شده یا یک صفحه پیش و پس از آن هست.
+  - **الحلی:** ۲۲ ارجاع از ۲۶ عنوان اثر را در همان صفحه دارند.
+  - **معجم التاریخ:** ۱۳ از ۱۶.
+  - **مشایخ ج ۲:** ۵ از ۵.
+  - **برگل:** ج ۱، ۸ از ۸؛ ج ۲، ۳ از ۶.
+  - **مجمع و الفهرس الشامل:** با دیدن مدخل‌های ص ۲۳۶ ج ۱ و ۷۱۱ ج ۲.
+- **کنار ماند:**
+  - **سزگین (چاپ عربی، `../fahares-sources/sezgin/`):** ۱۹ ارجاع درست و ۱۸ نادرست یا ناقص. صفحۀ آلمانی GAS در حاشیه آمده است.
+  - **خزانه‌ها 8617:** بخش‌های پیاپی تراثنا، با صفحه‌شماری مجله.
+  - **خزانه‌ها 133:** ملحق حلب ۱۹۸۶.
+- **کد:**
+  - **`BackfillSourcesCommand::registry`:**
+    - گروه جلدهای `catalog_volumes` منبعی را که جلدهایش در آن‌اند نگه می‌دارد. منبعی که گروهی نیست، یا `merged_codes` دارد، دست نمی‌خورد. منبع گروهی که تنها همین جلدها را دارد کلید و کتابخانۀ تازه را می‌گیرد.
+    - پیش از این، جلدهای ۷۷۰ تا ۷۹۲ (امیرالمؤمنین، اوقاف موصل و بغداد، مجمع، ریو) به پنج منبع `catalogue-…` تازه می‌رفتند. جلدهای ۶۷۴ و ۶۷۵ بروجردی هم، که کتابخانه‌شان ۳۳۷ به ۳۷ شده، به منبع دوم می‌رفتند. این را رونوشت ۱۲ آذر (۱۰۰۳۰۹ تا ۱۰۰۳۱۴) نشان داد.
+    - جلد منبع config که در `viewer.last_pages` نیست پوشه نمی‌گیرد (مجمع ج ۴).
+    - بازنویسی جلدهای فهرست `facsimile_code` را از `catalog_volumes` می‌گیرد. پس تصویر ریو و مجمع از `catalog_facsimiles.json` می‌آید (`library_slug` تهی، با عنوان دقیق).
+  - **`BibliographyLinks::volumeOfColumn`:** ارجاع بی‌جلد به منبع یک‌جلدی که تنها تصویر دارد، جلد ۱ است.
+  - **`extract_edition_pages.py --photo`:** نیمه‌ها بی `outer_trim` و `bottom_trim` می‌مانند. پیش از آن، سایۀ لبه در مشترک پاکستان متن را می‌برید.
+  - **`scripts/sources/pdf_text_pages.py`:**
+    - متن صفحه از لایۀ PDF گرفته می‌شود. NFKC، و پرانتز و کروشۀ وارونه برگردانده می‌شوند. ویرگول، دونقطه و نقطه‌ویرگول پس از واژه می‌آیند. کشیده و سرصفحه برداشته می‌شوند.
+    - لایۀ الحلی وارد نشد: حرف‌ها از هم جدا و ترکیب‌ها گم‌اند.
+  - **دامغان بی استخراج‌گر ماند:** `take-texts --extractor=numbered_copies` در اجرای آزمایشی ۰ از ۵۷۰ یافت.
+- **آزمون:**
+  - `BackfillSourcesTest::test_volumes_of_a_source_made_from_the_bibliography_table_stay_in_it`، `…_a_catalogue_whose_volumes_moved_to_another_library_keeps_its_source` و `…_a_reference_work_volume_with_no_last_page_gets_no_folder`.
+  - `BibliographyLinksTest::test_sources_given_page_images_in_step_14_519_open_the_viewer_at_the_cited_page`.
+- **تمرین روی `fahares_prod`:**
+  - **ترتیب:** `sources:backfill --only=registry`، `catalogs:set-facsimiles` («8 updated») و `sources:import-pages damghan … --volume=1` («410 pages saved»).
+  - **اجرای دوم:** registry بی «volumes given pages»، و set-facsimiles «0 created, 0 updated, 278 unchanged». منبع تازه‌ای ساخته نشد.
+  - **صفحه‌های نمونه:** ۵۰ صفحۀ اثر و نسخۀ ارجاع‌دهندۀ تصادفی پاسخ ۲۰۰ دادند. ۲۵ صفحه پیوند برگه داشتند، و ۲۵ دیگر ارجاع به جلدی بی‌تصویرند (۲۴ مشترک پاکستان).
+  - **`sources:link-coverage catalogue-8ebe2ad8f35a`:** ۹۴ ارجاع خوانده شد (برگه ۸۹). نام‌های خوانده‌نشدۀ پرتکرار «التراث العربی» (۱۵) و «فهرست مرعشی» (۷) هستند.
+- **پروداکشن:** در انتظار است:
+  1. انتقال ۱۲٬۵۶۱ تصویر (۱٫۴ گیگابایت) به `catalogs/`.
+  2. پس از استقرار: `sources:backfill --only=registry`، `catalogs:set-facsimiles` و `sources:import-pages damghan /tmp/damghan-v01.jsonl.gz --volume=1`.
+  - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
 
 ### گام ۱۴.۵۲۰: ۱۶ منبع غایب و ۵۷ شکل ارجاع
 - **[absent_sources_step14_520.php](../database/data/absent_sources_step14_520.php):**

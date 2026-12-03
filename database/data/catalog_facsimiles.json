@@ -5369,6 +5369,142 @@
      "step": "14.486"
     }
    }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 1,
+   "title": "فهرست نسخ خطی دامغان - جلد 1",
+   "facsimile_code": "damghan",
+   "page_first": 1,
+   "page_last": 410,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "damghan/v01.pdf"
+     ],
+     "note": "فهرست دست‌نویس مؤسسۀ الجواد (اشکوری و درایتی) برای مدرسۀ فتحعلی‌بیگ (صادقیه) و قمر بنی هاشم، پروندۀ PDF با لایۀ متن، خزانه‌ها 8638؛ برگ = صفحه + ۱۵؛ ۴۴۴ از ۵۷۰ ارجاع فنخا عنوان اثر را در همان صفحه یا صفحۀ کنارش دارند",
+     "step": "14.519"
+    }
+   }
+  },
+  {
+   "library_slug": "thran-alhyat-40",
+   "volume_number": 2,
+   "title": "فهرست نسخه های خطی کتابخانه دانشکده الهیات و معارف اسلامی دانشگاه تهران - 2",
+   "facsimile_code": "tehran-ilahiyat",
+   "page_first": 1,
+   "page_last": 343,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-khazaneha/2818 - فهرست نسخه های خطی و عکسی کتابخانه دانشکده الهیات و معارف.pdf"
+     ],
+     "note": "انتشارات دانشگاه تهران ۱۰۸۲/۲، ۱۳۴۸؛ خزانه‌ها 2818 (همان داکی‌باکس 1094906)؛ برگ = صفحه + ۱۱، سنجیده در ص ۹، ۴۹، ۱۳۹، ۲۳۹، ۳۲۹ و ۳۳۹",
+     "step": "14.519"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 1,
+   "title": "فهرس مخطوطات مکتبة المجمع العلمی العراقی - جلد 1",
+   "facsimile_code": "majma-iraq",
+   "page_first": 1,
+   "page_last": 312,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/مخطوطات المجمع العلمي العراقي - الاول - 1979 [1115993].pdf"
+     ],
+     "note": "داکی‌باکس 1115993، بغداد ۱۹۷۹؛ برگ = صفحه + ۱، سنجیده در ص ۷، ۱۴، ۱۱۹، ۲۳۶، ۲۴۳ و ۲۹۹",
+     "step": "14.519"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 2,
+   "title": "فهرس مخطوطات مکتبة المجمع العلمی العراقی - جلد 2",
+   "facsimile_code": "majma-iraq",
+   "page_first": 1,
+   "page_last": 452,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/مخطوطات المجمع العلمي العراقي - الثانی - 1981 [1115994].pdf"
+     ],
+     "note": "داکی‌باکس 1115994، بغداد ۱۹۸۱؛ برگ = صفحه + ۱، سنجیده در ص ۹، ۲۹، ۱۹۹، ۴۲۹ و ۴۵۱",
+     "step": "14.519"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 3,
+   "title": "فهرس مخطوطات مکتبة المجمع العلمی العراقی - جلد 3",
+   "facsimile_code": "majma-iraq",
+   "page_first": 1,
+   "page_last": 388,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/مخطوطات المجمع العلمي العراقی - الثالث - 1983 [1115992].pdf"
+     ],
+     "note": "داکی‌باکس 1115992، بغداد ۱۹۸۳؛ برگ = صفحه + ۱، سنجیده در ص ۱۹۹، ۳۲۹، ۳۶۹ و ۳۸۷",
+     "step": "14.519"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 1,
+   "title": "Catalogue of the Persian Manuscripts in the British Museum - جلد 1",
+   "facsimile_code": "rieu",
+   "page_first": 1,
+   "page_last": 432,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/Catalogue of the Persian manuscripts in the British museum (volume 1) - 1 - 1879 [1277750].pdf"
+     ],
+     "note": "داکی‌باکس 1277750 (اسکن archive.org با لایۀ متن انگلیسی)؛ برگ = صفحه + ۸، خوانده از سرصفحۀ همۀ برگ‌ها",
+     "step": "14.519"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 2,
+   "title": "Catalogue of the Persian Manuscripts in the British Museum - جلد 2",
+   "facsimile_code": "rieu",
+   "page_first": 433,
+   "page_last": 877,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/Catalogue of the Persian manuscripts in the British museum (volume 2) - 2 - 1881 [1287294].pdf"
+     ],
+     "note": "داکی‌باکس 1287294؛ برگ = صفحه − ۴۲۰، خوانده از سرصفحۀ همۀ برگ‌ها",
+     "step": "14.519"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 3,
+   "title": "Catalogue of the Persian Manuscripts in the British Museum - جلد 3",
+   "facsimile_code": "rieu",
+   "page_first": 881,
+   "page_last": 1229,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/Catalogue of the Persian manuscripts in the British museum (volume 3) - 3 - 1883 [1287295].pdf"
+     ],
+     "note": "داکی‌باکس 1287295؛ برگ = صفحه − ۸۴۴، خوانده از سرصفحۀ همۀ برگ‌ها",
+     "step": "14.519"
+    }
+   }
   }
  ]
 }
