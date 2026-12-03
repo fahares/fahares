@@ -15943,6 +15943,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - **در کد:** `SourceController::linkedVersion()` شمارۀ نسخۀ کش هر منبع است (`sources:linked-version:{id}`، همیشگی). در کلید شمار و کلید کتابخانه‌ها (`sources:linked-libraries:{id}:{version}`) می‌آید. `forgetLinked()` آن را یکی بالا می‌برد. `catalogs:import-copies` پس از ورود (منبع برخط و منبع جلد چاپی) و پس از `--undo` آن را صدا می‌زند.
     - آزمون صفحۀ چندکتابخانه‌ای اکنون شمار را پس از هر ورود می‌سنجد (۲ و سپس ۳). روی `fahares_prod` با ایتون (که پس از آن برگردانده شد)، گزینه‌ها «کتابخانۀ کینگز کالج دانشگاه کمبریج (۳۲۲)» و «کتابخانۀ کالج ایتون (۲۹۰)» بودند، و گزینش ایتون تنها نسخه‌های ECOM و Pote ایتون را نشان داد.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-eton.json --dry-run` و بعد بی آن.
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `1fa560d0`، به تأیید کاربر):**
+  - پروندۀ داده روی سرور همان پروندۀ شاخه بود (md5 `976780296e5d4cea4c1320725dcdef7c`). قفل `prod-run` آزاد بود.
+  - **پشتیبان کامل:** با `ssh fahares-server`، در `~/backups/before_step14_512_eton_20261203_1419.sql.gz`. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `6eb8643b1da1e4cb5f26863b6f3f3a9b`. روی میزبان می‌ماند. فرمان ssh پس از پایان dump برنگشت و دستی بسته شد؛ پرونده پس از آن جداگانه سنجیده شد.
+  - **با `prod-run`:** خشک «create: 290 copies (169 under existing works, 121 under new works, 114 works)»، همانند تمرین. اجرا «290 copies made (121 under new works, 114 works), 0 unchanged.». خشک دوم «290 unchanged».
+  - **شناسه‌ها:** کتابخانه #۱۰۵۲ با ۲۹۰ نسخه؛ منبع `fihrist` با ۶۱۲ مأخذ (۳۲۲ + ۲۹۰)؛ ECOM 18 (گعز) #۳۳۵۶۱۷؛ Pote 311 (بی‌عنوان) #۳۳۵۷۰۳؛ ۲۰ نسخه زیر `al-quran-ul-karim-v24-2013`.
+  - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
 #### گام ۱۴.۵۱۶ — برچسب «نسخه» بالانویس (۱۲ آذر ۱۴۰۵)
 - **`resources/css/app.css`، `.book-sheet__copy`:** `position: relative; top: -0.55em` به‌جای `vertical-align`، با `line-height: 1` و `font-size: 0.55em`، تا جعبۀ سطر بلندتر نشود. `display: inline-block` و `border` برداشته شد. زمینه `color-mix(cinnabar 12%)` است و در hover به ۲۲٪ می‌رسد.
 - **ناحیۀ کلیک:** `::before` با `position: absolute; inset: -0.6em -0.3em` و بی‌محتوا.
@@ -15990,10 +15997,33 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مدخل‌های مشکوة:** `copies()` مدخل را با `volume_number` می‌جوید. در رونوشت تولید، تنها ۲۵ مدخل از ۲٬۹۸۷ مدخل مشکوة صفحه‌ای بیرون از جلد ثبت‌شدۀ خود دارند. برای همین جست‌وجو در رشته لازم نشد.
 - **دادۀ تولید:** `database/data/citation_forms_meshkat_step14_514.php`. این فایل `volumes_in` را به چهار فرم «دانشگاه» در `page_text` می‌دهد (منبع ارجاع‌دهنده: گلپایگانی، مسجد اعظم، فهرست مجلس یا منزوی). با `$undo = true` گزینه برداشته می‌شود. روی رونوشت تمرین شد و سپس برگردانده شد.
 - **آزمون:** `CitationFormsTest::test_the_first_volumes_of_a_series_are_read_as_another_sources` (تازه).
-- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `1fa560d0`، به تأیید کاربر):**
-  - پروندۀ داده روی سرور همان پروندۀ شاخه بود (md5 `976780296e5d4cea4c1320725dcdef7c`). قفل `prod-run` آزاد بود.
-  - **پشتیبان کامل:** با `ssh fahares-server`، در `~/backups/before_step14_512_eton_20261203_1419.sql.gz`. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `6eb8643b1da1e4cb5f26863b6f3f3a9b`. روی میزبان می‌ماند. فرمان ssh پس از پایان dump برنگشت و دستی بسته شد؛ پرونده پس از آن جداگانه سنجیده شد.
-  - **با `prod-run`:** خشک «create: 290 copies (169 under existing works, 121 under new works, 114 works)»، همانند تمرین. اجرا «290 copies made (121 under new works, 114 works), 0 unchanged.». خشک دوم «290 unchanged».
-  - **شناسه‌ها:** کتابخانه #۱۰۵۲ با ۲۹۰ نسخه؛ منبع `fihrist` با ۶۱۲ مأخذ (۳۲۲ + ۲۹۰)؛ ECOM 18 (گعز) #۳۳۵۶۱۷؛ Pote 311 (بی‌عنوان) #۳۳۵۷۰۳؛ ۲۰ نسخه زیر `al-quran-ul-karim-v24-2013`.
-  - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
-  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+
+### گام ۱۴.۵۲۱: کالج وادهام (`fihrist-wadham.json`)؛ شمار برگ در `parse_tei.py`
+- **پرونده‌ها:** `../fahares-sources/fihrist/wadham/` (۲۳۳ XML، ۳۳۵ قلم؛ ۱۵۱ قلم در ۴۹ مجلد چندرساله‌ای)، `overrides-wadham.tsv` (۴۰ تصمیم)، `wadham-entries.json`، `wadham-work-matches.tsv`. `build.sh` اکنون کینگز کالج و ایتون را تنها برای نگاشت کلید می‌خواند و پروندۀ دادۀ آن‌ها را بازنمی‌سازد.
+- **شماره:** «Wadh.Minasian 142» ← «Minasian 142» (`shelfmark()`، پیشوند `Wadh.`).
+- **کتابخانه:** `uk-oxford-wadham-college`، «کالج وادهام»، آکسفورد، بریتانیا، «کتابخانۀ فردوسی کالج وادهام دانشگاه آکسفورد».
+- **خط‌ها:** `nasta_aliq`، `nastaliq`، `nastaʿaliq`، `nastiʿalīq`، `nastaʿalīq` (نستعلیق) و `shikastah` (شکسته نستعلیق) به جدول افزوده شدند.
+- **جای رساله:** `locus` وادهام برگ را با «a» و «b» می‌نویسد («ff. 1a-421a»). `folio_range` آن را «ر» و «پ» می‌خواند. ۱۵۲ قلم جای خود را دارند.
+- **شمار برگ (`ms_fields`):**
+  - `extent` تنها با `ext.text` خوانده می‌شود، نه با `itertext()`. پیش‌تر عددهای `dimensions` درونش بی فاصله به آن می‌چسبیدند («185 ff. 291922.513.5»).
+  - الگو `((?:\d+\s*\+\s*)*\d+)\s*(folios|fols?.|ff.|leaves)` است و بزرگ‌ترین عدد را برمی‌گزیند («3+68+1 ff.» ← ۶۸). عدد ۳۰۰۰ و بیشتر پذیرفته نمی‌شود.
+  - کینگز کالج بی‌تغییر ماند. وادهام از ۱۷۷ به ۳۲۹ نسخه با شمار برگ رسید. در ایتون ۲۱ نسخه (ECOM 1 تا 16 و جز آن) اکنون شمار برگ دارند و در تولید ندارند.
+- **کلید و عنوان ساختگی:** در `match_works.py` و `build_import.py`، عنوانی که با «[» آغاز می‌شود نه از `work-keys.tsv` اثر می‌گیرد و نه کلید اثر تازه دارد. ۱۹ قلم «[ادعیه]» در Fihrist کلید `work_2976` دارند. «فقه» و «بلاغت» با `new:[رساله‌ای در …]` همین‌طور شدند.
+- **`work-keys.tsv`:** از `site-copies.tsv` تازه (۶۱۲ ردیف، کینگز کالج و ایتون): ۴۷۲ کلید.
+- **`overrides-wadham.tsv`:**
+  - ۱۰ «حاشیه علی تهذیب المنطق» (بهابادی همان ملا عبدالله یزدی است) ← `asiyat-u-tahib-il-mantiq-v11-861`.
+  - ۷ «الفیه» ابن مالک ← `al-xulasa-fi-n-naw-v13-2101`.
+  - ۳ «الالفیة الشهید» ← `al-alfiya-fi-fiqh-is-salat-il-yawmiya-v4-1773`.
+  - ۴ «ترجمۀ قطب شاهی» ← `ترجمۀ-قطب-شاهی-ترجمۀ-اربعین-بهایی-71992`.
+  - آتشکده، ارشاد المضلین، الفوائد الحائریة القدیمة («الفرائد» در Fihrist)، الاعراب عن قواعد الاعراب و بهجة الانوار.
+  - یک `new!` (ترجمۀ مفتاح الفلاح)، یک `untitled`، و ۹ `new:` (پزشکی، برگ‌های پراکنده، فقه، بلاغت).
+- **نتیجه:** ۱۹۵ نسخه زیر اثر موجود (۹۶ عنوان و مؤلف، ۱۳ واژه‌ها، ۱۵ دیگر، ۴۲ کلید، ۲۹ دستی) و ۱۴۰ نسخه زیر ۱۳۲ اثر تازه. ۳۳۱ نسخه آغاز و ۳۳۲ انجام دارند.
+- **کتابخانۀ میناسیان اصفهان (#۹۸۸):** سه نسخۀ فنخا («1» شرح التلویحات، «2» کامل الصناعة) با عنوان هیچ قلم Wadham برابر نیست.
+- **پشتیبان و رونوشت:** `fahares-backup.sh db` روی میزبان: `fahares-db-20261203-162339` (telegram=ok، restic=ok)، سپس `refresh-prod-copy --yes`. رونوشت ۳۲۴٬۲۳۴ نسخه دارد که ۶۱۲ تای آن از Fihrist است. `works.tsv` و `people.tsv` دوباره از آن گرفته شدند و تصمیم‌ها تغییری نکردند.
+- **تمرین (`fahares_prod`):**
+  - خشک: «create: 335 copies (195 under existing works, 140 under new works, 132 works)».
+  - اجرای نخست در Minasian 33 با «Out of range value for column 'folios'» ایستاد. «7 copies made» بود، و `--undo` «7 copies» داد.
+  - پس از رفع، «335 copies made (140 under new works, 132 works)» و خشک دوم «335 unchanged».
+  - Minasian 119 (۶۸ برگ، زیر حاشیۀ تهذیب)، Minasian 142 (۶۲ برگ، «[ادعیه]»)، Minasian 33 (۱۸۵ برگ، قرآن)، Minasian 80/2 (۸۰ر تا ۸۷پ، کلید مجموعۀ «Minasian 80»)، `/libraries/1055` و `/sources/fihrist?library=1055` پاسخ ۲۰۰ دادند.
+  - `--undo`: اثرها ۷۲٬۱۲۵ و نسخه‌ها ۳۲۴٬۲۳۴، و ۶۱۲ مأخذ Fihrist ماند.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wadham.json --dry-run` و بعد بی آن.
