@@ -523,7 +523,9 @@ class SuggestionRegistry
         if ($record instanceof Work) {
             foreach (\App\Support\BibliographyLinks::viewerPages($record->sources()->bibliography()->pluck('citation_text')) as $vp) {
                 $name = self::bibliographyPageName($vp);
-                $fields[$name] = self::bibliographyPageField($name);
+                if ($field = self::bibliographyPageField($name)) {
+                    $fields[$name] = $field;
+                }
             }
             // each other title is a field of its own, and one more adds a title (step 14.286)
             foreach ((array) $record->alternative_titles as $item) {
@@ -789,7 +791,9 @@ class SuggestionRegistry
             return null;
         }
         $source = collect(config('bibliography.sources', []))->first(fn ($src) => ($src['viewer']['catalog'] ?? null) === $m[1]);
-        if (! $source) {
+        // a source whose citations a page map places (Sezgin, step 14.527) has no such field: the image's page is not
+        // the cited one, so a new address could not be written back into the citation (rewriteCitation)
+        if (! $source || isset($source['viewer']['map'])) {
             return null;
         }
 

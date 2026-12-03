@@ -17,6 +17,9 @@ class BibliographyLinks
     /** The source whose text is read and where in it: Fankha's bibliography strings, or a source's page text in inProse(). */
     private static array $citing = ['fankha', 'bibliography'];
 
+    /** The page maps read (mappedPage), by file name. */
+    private static array $pageMaps = [];
+
     /**
      * The entry as escaped HTML with Persian digits and the linked citations as anchors. A citation whose
      * page image is on the site opens the page viewer; the anchor keeps the online edition as its href. A source the
@@ -604,6 +607,17 @@ class BibliographyLinks
             'title' => "{$src['label']}، ج {$volume}، {$unit} {$page} — {$src['site']}",
         ] : null;
         $viewer = $src['viewer'] ?? null;
+        // a source whose cited pages are not its images' (Sezgin: the German GAS page, step 14.527): the map places them
+        if ($viewer && isset($viewer['map'])) {
+            if ($at = self::mappedPage($viewer, $volume, $page)) {
+                $link = [
+                    'url' => $link['url'] ?? '#',
+                    'title' => "دیدن برگۀ {$src['label']}، ج {$volume}، {$unit} {$page}",
+                    'viewer' => self::mappedViewer($viewer, $volume, $page, $at),
+                ];
+            }
+            $viewer = null;
+        }
         // «نسخه‌های منزوی 3298/2»: a page of another volume of the run is in that one (as textVolume for a text source)
         if ($viewer && isset($viewer['runs']) && ($held = self::textVolume($viewer, $volume, $page))) {
             $volume = $held;
@@ -633,6 +647,38 @@ class BibliographyLinks
         }
 
         return $link !== null ? $link + ['volume' => $volume, 'cite' => ['source' => $key, 'volume' => $volume, 'page' => $page]] : null;
+    }
+
+    /**
+     * The image a cited page opens, for a viewer with a page map (config viewer.map, a JSON file in database/data of
+     * volume -> cited page -> [catalog, page]): Sezgin is cited by the German GAS's pages, which the Arabic edition
+     * prints in its margin, and its volumes 1 and 2 come in parts paged from 1, each a catalog of its own (sezgin-p2 …).
+     * Null for a page the map does not place, or a viewer without a map.
+     *
+     * @return ?array{0: string, 1: int}
+     */
+    public static function mappedPage(array $viewer, int $volume, int $page): ?array
+    {
+        if (! isset($viewer['map'])) {
+            return null;
+        }
+        $map = self::$pageMaps[$viewer['map']] ??= json_decode((string) @file_get_contents(database_path('data/' . $viewer['map'])), true) ?: [];
+        $at = $map[$volume][$page] ?? null;
+
+        return $at ? [(string) $at[0], (int) $at[1]] : null;
+    }
+
+    /**
+     * The viewer detail of a page a page map placed: the image's catalog and page, with the cited page and, where they
+     * differ, the printed page of the image in words («جزء ۳، ص ۲۹۱ چاپ عربی»), for the card's heading on the work page.
+     */
+    public static function mappedViewer(array $viewer, int $volume, int $page, array $at): array
+    {
+        $part = preg_match('/-p(\d+)$/', $at[0], $m) ? (int) $m[1] : (in_array($volume, $viewer['parted'] ?? [], true) ? 1 : null);
+        $printed = $part ? "جزء {$part}، ص {$at[1]} چاپ عربی" : ($at[1] !== $page ? "ص {$at[1]} چاپ عربی" : null);
+
+        return ['catalog' => $at[0], 'catalogName' => $viewer['name'], 'volume' => $volume, 'page' => $at[1], 'cited' => $page]
+            + ($printed ? ['printed' => $printed] : []);
     }
 
     /**
