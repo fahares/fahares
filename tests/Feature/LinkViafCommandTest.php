@@ -267,6 +267,41 @@ class LinkViafCommandTest extends TestCase
         Http::assertSent(fn ($request) => isset($request['query']) && str_contains($request['query'], '"85091963"') && str_contains($request['query'], '"81958605"'));
     }
 
+    public function test_a_key_is_confirmed_by_another_copys_address_or_a_reviewers_accept(): void
+    {
+        // the same id in another copy's VIAF address
+        $fayz = $this->person('فیض کاشانی');
+        $this->copy($this->work($fayz), '90060282');
+        $this->copy($this->work($fayz, 'اثر دوم'), null, 'person_90060282');
+        // a key a reviewer saw on viaf.org
+        $kashfi = $this->person('کشفی، جعفر بن ابی اسحاق');
+        $this->copy($this->work($kashfi), null, 'person_314816930');
+        $other = $this->person('ناشناخته');
+        $this->copy($this->work($other), null, 'person_22020399');
+        $moved = $this->person('ابونصر همدانی');
+        $this->copy($this->work($moved), null, 'person_12169967');
+
+        $file = sys_get_temp_dir() . '/viaf_decisions_' . uniqid() . '.json';
+        file_put_contents($file, json_encode(['decisions' => [
+            ['person_id' => $kashfi->id, 'name' => $kashfi->name, 'viaf' => '314816930', 'decision' => Link::ACCEPT, 'why' => 'seen on viaf.org'],
+            // viaf.org redirects the key's id to a newer cluster: that one is written
+            ['person_id' => $moved->id, 'name' => $moved->name, 'viaf' => '12169967', 'decision' => Link::ACCEPT, 'why' => 'redirect', 'use' => '1248146997279018891528'],
+        ]], JSON_UNESCAPED_UNICODE));
+        $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
+        $this->artisan("fahares:link-viaf --wikidata= --decisions={$file} --review={$review}")
+            ->expectsOutputToContain('3 people given a VIAF id')->assertSuccessful();
+
+        $this->assertSame(['viaf' => '1248146997279018891528'], $moved->fresh()->authority_ids);
+        $this->assertSame(['viaf' => '90060282'], $fayz->fresh()->authority_ids);
+        $this->assertSame(['viaf' => '314816930'], $kashfi->fresh()->authority_ids);
+        $this->assertNull($other->fresh()->authority_ids);
+        $rows = array_slice(array_filter(explode("\n", file_get_contents($review))), 1);
+        @unlink($file);
+        @unlink($review);
+        $this->assertCount(1, $rows);
+        $this->assertStringStartsWith(Link::KEY_UNCONFIRMED . "\t" . $other->id, $rows[0]);
+    }
+
     public function test_the_person_page_links_to_viaf(): void
     {
         $person = $this->person('گردیزی، یوسف', ['authority_ids' => ['viaf' => '57523601']]);
