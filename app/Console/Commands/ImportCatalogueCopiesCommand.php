@@ -190,8 +190,12 @@ class ImportCatalogueCopiesCommand extends Command
             }
             if (! $dry) {
                 $library->update(['manuscripts_count' => Manuscript::where('library_id', $library->id)->count()]);
-                // the «منابع» page lists the sources from a day's cache (sources:shelf)
+                // the «منابع» page lists the sources from a day's cache (sources:shelf), and a source's page its
+                // copies' libraries (SourceController::libraries, step 14.512)
                 Cache::forget('sources:shelf');
+                if ($online) {
+                    Cache::forget("sources:linked-libraries:{$online->id}");
+                }
             }
             $this->info(sprintf('%d copies made (%d under new works%s), %d unchanged%s%s%s.', $counts['create'], $counts['new_work'],
                 $counts['works'] < $counts['new_work'] ? ", {$counts['works']} works" : '',
@@ -370,6 +374,9 @@ class ImportCatalogueCopiesCommand extends Command
             }
         });
         Cache::forget('sources:shelf');
+        if (isset($data['source']) && ($id = Source::where('code', $data['source']['code'])->value('id'))) {
+            Cache::forget("sources:linked-libraries:{$id}");
+        }
 
         return self::SUCCESS;
     }

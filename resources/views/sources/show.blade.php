@@ -202,7 +202,7 @@
                 @if(count($linked['types']) > 1)
                     <span class="flex rounded-sm border border-line-strong overflow-hidden" aria-label="نوع">
                         @foreach($linked['types'] as $t)
-                            <a href="{{ route('sources.show', array_filter([$source->code, 'list' => $t, 'q' => $linked['q'], 'volume' => $linked['volume']])) }}#linked" @class(['px-3 py-1.5 font-bold', 'bg-cinnabar text-white' => $t === $linked['type'], 'bg-paper text-muted hover:text-ink' => $t !== $linked['type']]) @if($t === $linked['type']) aria-current="true" @endif>{{ $labels[$t] }} <span class="tabular-nums">{{ Fa::num($counts[$t]) }}</span></a>
+                            <a href="{{ route('sources.show', array_filter([$source->code, 'list' => $t, 'q' => $linked['q'], 'volume' => $linked['volume'], 'library' => $t === 'manuscripts' ? $linked['library'] : null])) }}#linked" @class(['px-3 py-1.5 font-bold', 'bg-cinnabar text-white' => $t === $linked['type'], 'bg-paper text-muted hover:text-ink' => $t !== $linked['type']]) @if($t === $linked['type']) aria-current="true" @endif>{{ $labels[$t] }} <span class="tabular-nums">{{ Fa::num($counts[$t]) }}</span></a>
                         @endforeach
                     </span>
                 @endif
@@ -217,8 +217,17 @@
                         @endforeach
                     </select>
                 @endif
+                {{-- a catalogue of several libraries with no volumes: its copies by library (step 14.512) --}}
+                @if($linked['libraries'])
+                    <select name="library" aria-label="کتابخانه" class="px-2 py-1.5 rounded-sm border border-line-strong bg-paper text-ink text-xs" onchange="this.form.requestSubmit()" data-linked-library>
+                        <option value="">همۀ کتابخانه‌ها</option>
+                        @foreach($linked['libraries'] as $id => $lib)
+                            <option value="{{ $id }}" @selected($linked['library'] === $id)>{{ $lib['name'] }} ({{ Fa::num($lib['count']) }})</option>
+                        @endforeach
+                    </select>
+                @endif
                 <x-ui.btn type="submit" size="sm">جست‌وجو</x-ui.btn>
-                @if($linked['q'] !== '' || $linked['volume'])
+                @if($linked['q'] !== '' || $linked['volume'] || $linked['library'])
                     <a href="{{ route('sources.show', [$source->code, 'list' => $linked['type']]) }}#linked" class="text-cinnabar hover:underline">پاک کردن</a>
                 @endif
             </form>
