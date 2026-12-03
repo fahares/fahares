@@ -15783,3 +15783,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `SourcePageViewTest::test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it`
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_university_step14_507.php < /dev/null`. انتظار: «6 forms». روی `fahares_prod` اجرا شد.
 - **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «6 forms»، همۀ فرم‌ها ۷۹. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_507_citation_forms_before_and_run.txt`. در سایت، `book-sheet__mark--person` در ۳/۹ سه بار هست. `title="نسخۀ … در دانشگاه، ش …"` در ۱/۲۱۸، ۱/۳۹۳، ۱/۴۰۴ و ۲/۶ دیده می‌شود.
+
+### گام ۱۴.۵۰۸: `sources:link-coverage` (مرحلۀ ۰ مورد ۱۸۳)
+- **[LinkCoverage](../app/Sources/LinkCoverage.php)::measure(Source, sample, maxPages):**
+  - **ارجاع‌ها:** متن هر صفحه، بی نشان‌های نور (`PageMarks::strip`)، با `BibliographyLinks::inProse($text, $source->code)` خوانده می‌شود، یعنی همان خواندنی که `PrintedPage::prose` در نمایش دارد. هر تکۀ دارای `cite` در یکی از این گروه‌ها شمرده می‌شود: `text` (`internal`)، `viewer`، `url`، یا `plain`.
+  - `plain_with_entries`: ارجاع plain که صفحه‌اش در منبع ارجاع‌شده مدخلی دارد، با بازۀ `page_start`..`page_end` و حداکثر ۳۰ صفحه، مانند `PrintedPage::copies`. اگر اثر جور باشد، چنین ارجاعی می‌تواند به نسخه برود.
+  - **نام‌ها:** الگوی `PAIR` یک تا چهار واژه را پیش از «N-M»، «N/M»، «N:M» یا «ج N ص M» می‌گیرد. واژه‌های `NOT_NAMES` از آغاز نام کنار می‌روند، و «ـ» تنها هم که جای خط تیره نشسته است. هر نام یک `total` و یک `read` دارد. جفتی خوانده‌شده است که جایش درون بازۀ یک تکۀ `cite` باشد.
+  - **سطرهای مدخل:** `sample` صفحه به ترتیب تصادفی ثابت (`inRandomOrder(1405)`) با `PrintedPage::find` ساخته می‌شوند. نشان‌های `work`، `manuscript` و `person` بلوک‌ها شمرده می‌شوند، در برابر `source_entries` (`role = entry`، ردنشده) که روی همان صفحه آغاز می‌شوند. منبعی که مدخل‌ها را با `source_items` نگه می‌دارد، `items` و `items_linked` می‌گیرد.
+  - `stored_links`: ردیف‌های ردنشدۀ `source_page_links` در صفحه‌های منبع.
+- **[LinkCoverageCommand](../app/Console/Commands/LinkCoverageCommand.php):** `sources:link-coverage {source?*} --sample=100 --max-pages= --top=15`. بی کد، همۀ منابعی را که `source_pages` دارند می‌سنجد. خروجی‌ها در `storage/app/coverage/`: `summary.tsv` (یا `summary-{codes}.tsv`) و `{code}.tsv` با ستون‌های `name, total, read, unread, example`.
+- **اجرا روی `fahares_prod`:** `docker exec … -e DB_DATABASE=fahares_prod -e CACHE_STORE=array fahares_app php artisan sources:link-coverage --sample=100 --top=12`. ۳۲ منبع در چند دقیقه سنجیده شدند. شمار ارجاع‌های خوانده‌شده:
+  - فنخا ۴۱٬۸۲۹ (۹٬۴۲۸ متن، ۱۸٬۱۹۰ نمایشگر، ۱۴٬۰۶۴ plain)
+  - منزوی ۱۸٬۵۳۹
+  - کحاله ۱۴٬۳۶۱
+  - طبقات الفقهاء ۹٬۹۸۲
+  - معجم التراث الکلامی ۷٬۹۹۳
+  - مسجد اعظم ۴٬۸۸۳ (۲٬۳۴۷ plain با مدخل)
+  - گلپایگانی ۳٬۶۵۸
+  - فهرست مجلس ۳٬۳۷۸
+  - الذریعة ۱۴۲ (ارجاع درونی‌اش در `source_page_links` است: ۶۱۲ مدخل در نمونه و ۵۲ پیوندخورده)
+- **آزمون:** `LinkCoverageTest::test_it_counts_the_citations_read_and_the_names_no_form_reads`.
