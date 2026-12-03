@@ -331,6 +331,184 @@ return [
                 'bare' => false,
             ],
         ],
+        // Abd al-Aziz Tabataba'i's Ahl al-Bayt fi al-Maktaba al-Arabiyya (Mu'assasat Al al-Bayt, Qom 1417 AH, one volume,
+        // 856 numbered works), made by sources:import-bibliography-names (step 14.494); step 14.515 gave it the Qaimiyeh
+        // scan (book 335754) and eshia's text with its headings (book 10399), the print Fankha cites: «… ص 526 رقم 689».
+        // Fankha's names for it are the citation form of step 14.494.
+        'ahl-al-bayt' => [
+            'label' => 'أهل البیت فی المکتبة العربیة',
+            'pattern' => 'اهل البیت(?: علیهم السلام)? فی المکتبه العربیه',
+            'volumes' => 1,
+            'kind' => 'bibliography',
+            'compiler' => 'سید عبدالعزیز طباطبائی',
+            'publisher' => 'مؤسسة آل البیت علیهم السلام لإحیاء التراث',
+            'edition_label' => 'قم، ۱۴۱۷ق',
+            'url' => 'https://lib.eshia.ir/10399/{volume}/{page}',
+            'site' => 'کتابخانۀ مدرسۀ فقاهت',
+            // the scan (leaf = page + 2) ends at p. 668, the last entry; the indexes after it keep eshia's url
+            'viewer' => [
+                'catalog' => 'ahl-al-bayt',
+                'name' => 'اهل البیت فی المکتبة العربیة',
+                'last_pages' => [1 => 668],
+            ],
+            'text' => [
+                'catalog' => 'ahl-al-bayt',
+                'name' => 'اهل البیت فی المکتبة العربیة',
+                'last_pages' => [1 => 728],
+            ],
+        ],
+        // From here to al-Hilli: sources made by sources:import-bibliography-names (step 14.494) that get page images in
+        // step 14.519; Fankha's names for them stay their citation forms of that step. Rieu's and the Iraqi Academy's
+        // volumes are library catalogue volumes too, and take their images from database/data/catalog_facsimiles.json.
+        // Rieu's catalogue (British Museum, 1879-83), pages numbered on through its three volumes: archive.org's scan
+        // with its English text layer (docibox 1277750, 1287294, 1287295; leaf = page + 8, page - 420 and page - 844,
+        // read off every leaf's header). Fankha sometimes names the wrong volume, which the page then places.
+        'rieu' => [
+            'label' => 'Catalogue of the Persian Manuscripts in the British Museum',
+            'pattern' => 'ریو',
+            'volumes' => 3,
+            'kind' => 'library_catalogue',
+            'compiler' => 'چارلز ریو',
+            'edition_label' => 'لندن: موزۀ بریتانیا، ۱۸۷۹–۱۸۸۳م',
+            'viewer' => [
+                'catalog' => 'rieu',
+                'name' => 'ریو',
+                'first_pages' => [2 => 433, 3 => 881],
+                'last_pages' => [1 => 432, 2 => 877, 3 => 1229],
+                'runs' => [[1, 2, 3]],
+            ],
+        ],
+        // The Iraqi Academy's manuscripts (Baghdad 1979-83): volumes 1-3 from docibox (1115993, 1115994, 1115992;
+        // leaf = page + 1 in all three, read on pp. 7-451). Volume 4 (one citation) is not in hand.
+        'majma-iraq' => [
+            'label' => 'فهرس مخطوطات مکتبة المجمع العلمی العراقی',
+            'pattern' => 'مجمع العلمی العراقی',
+            'volumes' => 4,
+            'kind' => 'library_catalogue',
+            'edition_label' => 'بغداد: المجمع العلمی العراقی، ۱۹۷۹–۱۹۸۳م',
+            'viewer' => [
+                'catalog' => 'majma-iraq',
+                'name' => 'مجمع العلمی العراقی',
+                'last_pages' => [1 => 312, 2 => 452, 3 => 388],
+            ],
+        ],
+        // al-Fihris al-Shamil, al-Hadith (Mu'assasat Al al-Bayt, Amman 1991-92), pages numbered on through three
+        // volumes: docibox 1325618, 1325617, 1282952. The scans skip pages, so each volume has a page map
+        // (../fahares-sources/shamil-hadith/make_maps.py); the pages no leaf was placed on are missing.
+        'shamil-hadith' => [
+            'label' => 'الفهرس الشامل للتراث العربی الإسلامی المخطوط: الحدیث النبوی الشریف و علومه و رجاله',
+            'pattern' => 'الفهرس الشامل الحدیث النبوی و علومه',
+            'volumes' => 3,
+            'kind' => 'bibliography',
+            'compiler' => 'مؤسسة آل البیت',
+            'edition_label' => 'عمّان: مؤسسة آل البیت، ۱۹۹۱–۱۹۹۲م',
+            'viewer' => [
+                'catalog' => 'shamil-hadith',
+                'name' => 'الفهرس الشامل، الحدیث',
+                'first_pages' => [1 => 3, 2 => 679, 3 => 1345],
+                'last_pages' => [1 => 675, 2 => 1341, 3 => 1971],
+                'missing' => [
+                    1 => [13, 14, 271, 272, 319, 320, 456, 457, 458, 674],
+                    2 => [680, 752, 753, 754, 766, 767, 768, 789, 790, 791, 792, 799, 800, 870, 871, 872, 873, 883, 884, 885,
+                        886, 887, 945, 946, 947, 1041, 1042, 1043, 1044, 1045, 1053, 1054, 1056, 1057, 1059, 1060, 1061, 1062,
+                        1063, 1069, 1070, 1072, 1073, 1074, 1075, 1121, 1122, 1123, 1124, 1136, 1137, 1138, 1236, 1237, 1238,
+                        1239, 1253, 1254, 1255, 1256, 1257, 1327, 1328],
+                    3 => [1346, 1654, 1655, 1656, 1657, 1719, 1720, 1721, 1722, 1723, 1729, 1730, 1731, 1732, 1733, 1734, 1735,
+                        1753, 1754, 1755, 1756, 1757, 1759, 1760, 1886, 1887, 1888, 1889, 1957, 1958, 1966, 1967, 1970],
+                ],
+                'runs' => [[1, 2, 3]],
+            ],
+        ],
+        // Monzavi's union catalogue of Persian manuscripts in Pakistan (14 volumes): only volume 3 (mysticism, pp. 1210-2133)
+        // is in hand, as photographs of open spreads (khazaneha 2673; page map ../fahares-sources/mushtarak-pakistan/
+        // make_map.py: pp. 1264-1265 and 1764-1765 were not photographed).
+        'mushtarak-pakistan' => [
+            'label' => 'فهرست مشترک نسخه‌های خطی فارسی پاکستان',
+            'pattern' => 'مشترک پاکستان',
+            'volumes' => 14,
+            'kind' => 'union_catalogue',
+            'compiler' => 'احمد منزوی',
+            'edition_label' => 'اسلام‌آباد: مرکز تحقیقات فارسی ایران و پاکستان، ۱۳۶۲–۱۳۷۶ش',
+            'viewer' => [
+                'catalog' => 'mushtarak-pakistan',
+                'name' => 'مشترک پاکستان',
+                'first_pages' => [3 => 1210],
+                'last_pages' => [3 => 2133],
+                'missing' => [3 => [1264, 1265, 1764, 1765]],
+            ],
+        ],
+        // Qara Balut's Mu'jam al-tarikh (Kayseri): khazaneha 5069 holds vols. 1-5 in one scan, pages numbered on through
+        // them; 1553 is vol. 6, the indexes, numbered from 1. A volume starts mid-page, so its first page is also the last
+        // of the one before (783, 1608, 2413, 3050). Leaf = page + 41 in vol. 1, + 43 in vols. 2-3, + 44 in vols. 4-5;
+        // 13 of 16 citations tested name their work on the page.
+        'mujam-tarikh' => [
+            'label' => 'معجم التاریخ التراث الإسلامی فی مکتبات العالم',
+            'pattern' => 'معجم التاریخ التراث الاسلامی',
+            'volumes' => 6,
+            'kind' => 'bibliography',
+            'compiler' => 'علی رضا قره بلوط، احمد طوران قره بلوط',
+            'edition_label' => 'قیصری (ترکیه)',
+            'viewer' => [
+                'catalog' => 'mujam-tarikh',
+                'name' => 'معجم التاریخ التراث الاسلامی',
+                'first_pages' => [2 => 783, 3 => 1608, 4 => 2413, 5 => 3050],
+                'last_pages' => [1 => 783, 2 => 1608, 3 => 2413, 4 => 3050, 5 => 4069, 6 => 963],
+                'runs' => [[1, 2, 3, 4, 5]],
+            ],
+        ],
+        // Abu al-Qasim Ibrahimi Kermani's Fihrist-e kotob-e mashayekh-e 'ezam: khazaneha 3213, Tehran University central
+        // library's scan of open spreads. Volume 2 (84 of Fankha's 89 citations; ../fahares-sources/shaykhi/make_map.py) is
+        // mapped; five leaves photograph the spread before them again. Volume 1 (leaves 17-152) is not mapped yet.
+        'shaykhi' => [
+            'label' => 'فهرست کتب مشایخ عظام',
+            'pattern' => 'فهرست کتب مشایخ',
+            'volumes' => 2,
+            'kind' => 'bibliography',
+            'compiler' => 'ابوالقاسم ابراهیمی کرمانی',
+            'edition_label' => 'کرمان: چاپخانۀ سعادت',
+            'viewer' => [
+                'catalog' => 'shaykhi',
+                'name' => 'فهرست کتب مشایخ',
+                'first_pages' => [2 => 2],
+                'last_pages' => [2 => 465],
+            ],
+        ],
+        // Bregel's Persian Storey (Mo'assese-ye motale'at va tahqiqat-e farhangi): khazaneha 8552 (vol. 1, Quran, pp. 1-424,
+        // all 8 citations tested on the page) and 8553 (vol. 2, history, pp. 425-1041; pp. 593-608 and 879-1014 are not in
+        // the scan; ../fahares-sources/bregel/make_map.py). Fankha sometimes writes «/1» for a page of vol. 2.
+        'bregel' => [
+            'label' => 'ادبیات فارسی بر مبنای تألیف استوری',
+            'pattern' => 'برگل',
+            'volumes' => 2,
+            'kind' => 'bibliography',
+            'compiler' => 'یوری برگل',
+            'edition_label' => 'تهران: مؤسسۀ مطالعات و تحقیقات فرهنگی',
+            'viewer' => [
+                'catalog' => 'bregel',
+                'name' => 'برگل',
+                'first_pages' => [2 => 425],
+                'last_pages' => [1 => 424, 2 => 1041],
+                'missing' => [2 => [...range(593, 608), ...range(879, 1014)]],
+                'runs' => [[1, 2]],
+            ],
+        ],
+        // Abd al-Aziz Tabataba'i's Maktabat al-Allama al-Hilli (Mu'assasat Al al-Bayt, Qom, published after his death):
+        // khazaneha 1131, a typeset PDF with a text layer, leaf = page; 22 of Fankha's 26 citations name their work on
+        // the very page. That layer spaces letters apart and drops ligatures («اء الدین» for «بهاء الدین»), so the site
+        // has its page images only.
+        'hilli' => [
+            'label' => 'مکتبة العلامة الحلی',
+            'pattern' => 'مکتبه العلامه الحلی',
+            'volumes' => 1,
+            'kind' => 'bibliography',
+            'compiler' => 'سید عبدالعزیز طباطبائی',
+            'edition_label' => 'قم: مؤسسة آل البیت لإحیاء التراث',
+            'viewer' => [
+                'catalog' => 'hilli',
+                'name' => 'مکتبة العلامة الحلی',
+                'last_pages' => [1 => 264],
+            ],
+        ],
         // Golchin-Ma'ani's Tarikh-e tazkereh-ha-ye farsi (two volumes) from Noor's History database, and Aqa Bozorg's
         // Mosaffa al-maqal (one volume, his authors of rijal books) from its Aqa Bozorg database (step 14.68,
         // scripts/sources/noor_reference_books.py): «تاریخ تذکره‌های فارسی 136/1», «مصفی المقال 245», «مصفی المقال ص 245».

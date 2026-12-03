@@ -32,6 +32,10 @@ foot of the text, so it is left out there.
 typeset on pages whose text fills about 57 x 65 per cent of them, the same box on every page. The page is rendered so
 that the box comes out --width wide.
 
+Photographs of open spreads taken by hand (Fehrest-e moshtarak-e Pakistan vol. 3, step 14.519) take --photo: the dark
+around the book is the table and the fingers holding it, and the outer trim cut into the text where a shadow fell, so
+the halves are left as cut at the gutter.
+
 --mupdf renders with PyMuPDF instead of pdftoppm (step 14.192): on the 300 dpi JPEG scans of Sepahsalar pdftoppm took about
 7 s of CPU per page at 1100 px, MuPDF about 1 s. The output is the same size and goes through the same trims.
 """
@@ -143,6 +147,7 @@ def render(job):
     pdf, leaf, width, target, edges, pad, foot = job[:7]
     mupdf = len(job) > 7 and job[7]
     crop = job[8] if len(job) > 8 else None
+    photo = len(job) > 9 and job[9]
     if os.path.exists(target):
         return 'skip'
     leaf, side = (int(leaf), None) if ':' not in str(leaf) else (int(str(leaf).split(':')[0]), str(leaf).split(':')[1])
@@ -173,8 +178,10 @@ def render(job):
         if side:
             spread = np.asarray(Image.open(base + '.pgm').convert('L'))
             x = gutter(spread)
-            half = outer_trim(spread[:, :x] if side == 'l' else spread[:, x:], side)
-            half = half if foot else bottom_trim(half)
+            half = spread[:, :x] if side == 'l' else spread[:, x:]
+            if not photo:
+                half = outer_trim(half, side)
+                half = half if foot else bottom_trim(half)
             Image.fromarray(half).save(base + '.pgm')
         if crop:
             im = Image.open(base + '.pgm')
@@ -200,6 +207,7 @@ def main():
     parser.add_argument('--pad-trim', action='store_true', help='drop the white padding and thin frame around a scan placed on a larger PDF page')
     parser.add_argument('--mupdf', action='store_true', help='render with PyMuPDF instead of pdftoppm (step 14.192: about 7 times less CPU on 300 dpi JPEG scans)')
     parser.add_argument('--keep-foot', action='store_true', help='do not trim the foot of a half page (spreads on grey paper)')
+    parser.add_argument('--photo', action='store_true', help='photographs of open spreads (step 14.519): the dark around the book is the table and fingers, not a scanner bed, so the halves are not trimmed')
     parser.add_argument('--crop', help='X0,Y0,X1,Y1: keep this box of every page, as fractions of its width and height (typeset pages with wide white margins, step 14.267); the box comes out --width wide')
     parser.add_argument('--out', default=os.path.join(REPO, 'storage', 'app', 'public', 'catalogs'))
     args = parser.parse_args()
@@ -213,7 +221,7 @@ def main():
     else:
         leaves = {page: page + args.offset for page in range(args.first, args.last + 1)}
     crop = tuple(float(v) for v in args.crop.split(',')) if args.crop else None
-    jobs = [(args.pdf, leaf, args.width, os.path.join(folder, f'p{page:04d}.webp'), args.trim_edges, args.pad_trim, args.keep_foot, args.mupdf, crop) for page, leaf in sorted(leaves.items())]
+    jobs = [(args.pdf, leaf, args.width, os.path.join(folder, f'p{page:04d}.webp'), args.trim_edges, args.pad_trim, args.keep_foot, args.mupdf, crop, args.photo) for page, leaf in sorted(leaves.items())]
     with ProcessPoolExecutor(args.workers) as pool:
         results = list(pool.map(render, jobs, chunksize=8))
     print(f"{len(jobs)} pages: {results.count('done')} rendered, {results.count('skip')} already there, in {folder}")

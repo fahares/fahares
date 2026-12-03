@@ -520,4 +520,22 @@ class BibliographyLinksTest extends TestCase
         // not in the page texts of the sources, whose citations are read by their own forms
         $this->assertSame([], array_filter(BibliographyLinks::inProse('(طبقات اعلام الشیعه قرن 10 ص 8)', 'fankha'), fn ($s) => isset($s['url'])));
     }
+
+    public function test_sources_given_page_images_in_step_14_519_open_the_viewer_at_the_cited_page()
+    {
+        $viewer = fn (string $entry) => array_values(array_map(fn ($s) => [$s['viewer']['catalog'], $s['viewer']['volume'], $s['viewer']['page']],
+            array_filter(BibliographyLinks::segments($entry), fn ($s) => isset($s['viewer']))));
+
+        // a book of one volume with page images only: the bare page is its page
+        $this->assertSame([['hilli', 1, 191]], $viewer('مكتبة العلامة الحلى ص 191'));
+        $this->assertSame([], $viewer('مکتبة العلامة الحلی 400'), 'past its last page');
+        // Rieu numbers its pages on through three volumes; a page Fankha gives the wrong volume is placed by the page
+        $this->assertSame([['rieu', 2, 436]], $viewer('ریو 436/2-440'));
+        $this->assertSame([['rieu', 2, 713]], $viewer('ریو 713/1'));
+        // Mu'jam al-Tarikh: page 1608 ends volume 2 and begins volume 3
+        $this->assertSame([['mujam-tarikh', 3, 1679]], $viewer('معجم التاریخ التراث الاسلامی ج3، ص 1679'));
+        // a page the scan lacks keeps no viewer link
+        $this->assertSame([], $viewer('برگل 600/2'));
+        $this->assertSame([['bregel', 2, 733]], $viewer('برگل 733/2'));
+    }
 }
