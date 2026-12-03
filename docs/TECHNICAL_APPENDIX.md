@@ -16108,6 +16108,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   6. `tinker database/data/citation_forms_ahl_al_bayt_step14_515.php < /dev/null`، پس از `absent_sources_step14_520.php`
   7. `scout:import "App\Models\SourceItem"`
   8. پاک کردن `/tmp/ahl`
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`، پس از استقرار batch389، به خواست کاربر):**
+  - **پشتیبان:** با tinker، شامل ردیف منبع #۱۰۰۳۰۲، جلد #۱۰۰۰۶۵۱ (بی `facsimile_code`)، ۱۸ مأخذ آن، ۰ صفحه، ۰ مدخل، ۱۸۱ شکل و ۲۴۰ منبع. پرونده `fahares-sources/backups/step13/ahl_al_bayt_before_step14_515.json` است (۱۱۰ کیلوبایت).
+  - **`sources:backfill --only=registry`:**
+    - «volumes given pages 21». جلد `ahl-al-bayt` پوشه و ص ۱ تا ۶۶۸ را گرفت.
+    - ۲۰ جلد دیگر از منابع گام ۱۴.۵۱۹ بودند (bregel، hilli، mujam-tarikh، mushtarak-pakistan، shamil-hadith و shaykhi)، که شاخه‌شان بر این شاخه ساخته شده بود و در همان انتشار آمد. برنامۀ آن گام هم همین فرمان را داشت.
+    - تصویرهای آن منابع از پیش روی سرور بودند (مثلاً mujam-tarikh ۵٬۰۳۶ و shamil-hadith ۱٬۸۵۷). به جلسۀ آن گام خبر داده شد.
+  - **ورود متن:** `01.jsonl.gz` و `01.entries.jsonl.gz` با `tar | prod-run` به `/tmp/ahl` رفتند، با md5 یکسان. `import-pages` ۷۲۴ صفحه ذخیره کرد و `segment` «created 856» داد.
+  - **`link-items --near`:** «created 17»، با همان روش‌های تمرین.
+  - **شکل‌ها:** «18 forms; 199 in all». منابع گام ۱۴.۵۲۰ در تولید بودند، پس هیچ شکلی رد نشد.
+  - **`scout:import "App\Models\SourceItem"`:** تا شناسۀ ۳۵۱۸۷۴. سپس `/tmp/ahl` پاک شد.
+  - **وارسی در fahares.net:**
+    - `/sources/ahl-al-bayt`، ص ۱۷ و ۳۶۱، و اثرهای ۴۹۱۷۴ و ۶۲۹۷۶ پاسخ ۲۰۰ دادند.
+    - ص ۱۷ ارجاع‌ها را به `/sources/zirikli/6/page/297` و `7/page/70` پیوند می‌دهد.
+    - ص ۳۶۱ «أحمد بن حنبل» را دارد که از قائمیه بازگردانده شد. نشانی قائمیه و eshia در HTML نیست.
+    - صفحۀ اثر ۴۹۱۷۴ به `ahl-al-bayt/1/361-2` (مدخل ۵۵۸) پیوند دارد.
+  - **ارجاع‌های مانده:** به گام ۱۴.۵۲۴ جلسۀ author-lines-links سپرده شد (۲۷ کتاب بی‌ردیف و ۱۸ شکل). پروندۀ آن گام پس از پروندۀ این گام اجرا می‌شود.
 
 ### گام ۱۴.۵۱۸: ۲۰ شکل ارجاع برای فهرستگان حدیث، معجم التراث الکلامی و طبقات الفقهاء
 - **[citation_forms_hadith_kalam_step14_518.php](../database/data/citation_forms_hadith_kalam_step14_518.php):** فرم‌های `page_text` با `updateOrCreate` روی (cited، citing، context). سه گونه:
@@ -16136,6 +16152,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - fuqaha: text از 1387 به 2190
   - کل فرم‌ها 124
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
 
 ### گام ۱۴.۵۱۹: تصویر برگه برای ده منبع بی‌تصویر، و دو خطای `backfill --only=registry`
 - **سیاهه:** منابع بی `facsimile_code` و بی `source_pages` در `fahares_prod` (رونوشت ۱۲ آذر): ۴۵ منبع گام ۱۴.۴۹۴ (۱۰۰۲۶۲ تا ۱۰۰۳۰۷)، و ۱۰۰۱۹۴، ۱۰۰۱۹۶، ۱۰۰۱۹۷، ۱۰۰۲۰۱ و ۱۰۰۲۰۲. جست‌وجو در نام پرونده‌ها و در `_list.tsv` داکی‌باکس و سه کانال تلگرام.
@@ -16186,9 +16203,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرای دوم:** registry بی «volumes given pages»، و set-facsimiles «0 created, 0 updated, 278 unchanged». منبع تازه‌ای ساخته نشد.
   - **صفحه‌های نمونه:** ۵۰ صفحۀ اثر و نسخۀ ارجاع‌دهندۀ تصادفی پاسخ ۲۰۰ دادند. ۲۵ صفحه پیوند برگه داشتند، و ۲۵ دیگر ارجاع به جلدی بی‌تصویرند (۲۴ مشترک پاکستان).
   - **`sources:link-coverage catalogue-8ebe2ad8f35a`:** ۹۴ ارجاع خوانده شد (برگه ۸۹). نام‌های خوانده‌نشدۀ پرتکرار «التراث العربی» (۱۵) و «فهرست مرعشی» (۷) هستند.
-- **پروداکشن:** در انتظار است:
-  1. انتقال ۱۲٬۵۶۱ تصویر (۱٫۴ گیگابایت) به `catalogs/`.
-  2. پس از استقرار: `sources:backfill --only=registry`، `catalogs:set-facsimiles` و `sources:import-pages damghan /tmp/damghan-v01.jsonl.gz --volume=1`.
+- **پروداکشن (۱۲ آذر ۱۴۰۵، به تأیید کاربر):**
+  - **انتقال تصویرها:** ۱۲٬۵۶۱ تصویر با `tar | ssh fahares-app` در شش جریان رفت. سه جریان معجم التاریخ در میانه بریده شد (Connection reset)، و دور دوم ۲۳۸ پروندۀ مانده را فرستاد. فهرست نام و اندازۀ هر ده پوشه در دو سو یکسان است.
+  - **`sources:backfill --only=registry`:** پس از استقرار batch389، جلسۀ گام ۱۴.۵۱۵ آن را اجرا کرد («volumes given pages 21»). جلدهای برگل، الحلی، معجم التاریخ، مشترک پاکستان ج ۳، الفهرس الشامل و مشایخ ج ۲ صفحه گرفتند. منبع تکراری ساخته نشد، و جلدهای بروجردی، ریو و مجمع در منبع خود ماندند. پس اجرای دوباره لازم نبود.
+  - **پشتیبان:** همۀ ردیف‌های `sources`، `source_volumes` و `catalog_volumes`، پس از همان اجرا. پرونده `../fahares-sources/backups/step13/step14_519_sources_volumes_before.json` است (md5 `107547067a88eb58d5e251e7b14b4c97`).
+  - **`catalogs:set-facsimiles`:** نخست اجرای آزمایشی، سپس اجرای اصلی؛ «0 created, 8 updated, 270 unchanged»، مانند تمرین.
+  - **`sources:import-pages damghan … --volume=1`:** «410 pages saved». پرونده در قفل `prod-run` فرستاده و پس از ورود از `/tmp` پاک شد.
+  - **وارسی:**
+    - صفحه‌های منابع و صفحۀ متن دامغان پاسخ ۲۰۰ دادند.
+    - `api/page-images` بازۀ هر جلد را می‌دهد، با بخش‌های مشترک پاکستان ج ۳.
+    - صفحه‌های اثر ۲۷۱۷۰، ۴۱۶۶۸، ۱۳۰۱۴ و ۴۲۰۴۶ پیوند برگۀ ریو، الحلی، معجم التاریخ و الفهرس الشامل را دارند.
+    - `laravel.log` خطایی ندارد.
   - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
@@ -16238,6 +16263,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo`: اثرها ۷۲٬۱۲۵ و نسخه‌ها ۳۲۴٬۲۳۴، و ۶۱۲ مأخذ Fihrist ماند.
 - **برگ‌های ۲۱ نسخۀ ایتون:** `database/data/fihrist_eton_folios_step14_521.php` شمار برگ را تنها برای نسخه‌ای می‌نویسد که `folios` آن تهی است. با `$undo = true` همان شمارها را تهی می‌کند. روی `fahares_prod`: «written: 21 of 21»، اجرای دوم «written: 0 of 21»، و `$undo` «emptied: 21 of 21».
 - **اجرا در تولید، پس از انتشار (کاربر تأیید کرد):** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wadham.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_folios_step14_521.php < /dev/null`.
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `cb3642e3`):**
+  - هر دو پروندۀ داده روی سرور با شاخه برابر بودند (md5 `22174ce3…` و `3ecf50e8…`).
+  - **پشتیبان کامل:** `~/backups/before_step14_521_wadham_20261203_1749.sql.gz` روی میزبان. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `afed11e433dfd61e74343db69a47044f`.
+    - تلاش نخست پرونده‌ای ۲۰ بایتی ساخت، چون `< /dev/null` به `gzip` رسید نه به `docker exec`. این پیش از ورود دیده و پاک شد.
+    - درس: `< /dev/null` پیش از `|` و کنار `docker exec` می‌آید، و پیش از هر ورود اندازه و «Dump completed» سنجیده می‌شود.
+  - **با `prod-run`:** خشک «create: 335 copies (195 under existing works, 140 under new works, 132 works)»، همانند تمرین. اجرا «335 copies made (140 under new works, 132 works), 0 unchanged.». خشک دوم «335 unchanged». سپس برگ‌های ایتون: «written: 21 of 21» (ECOM 1 اکنون ۱۲۰ برگ دارد).
+  - **نشان:** `1053-wadham.png` (۱۰۰۰×۳۳۰، md5 `d998d70aece942589641f8d35e000b95`) با `tar | prod-run` و `storeLogo` ثبت شد: `libraries/logos/library_1053_1796308545.png`، با `logo_on_dark = false`. `/tmp` کانتینر پاک است.
+  - **شناسه‌ها:** کتابخانه #۱۰۵۳ با ۳۳۵ نسخه. منبع `fihrist` اکنون ۹۴۷ مأخذ دارد (۳۲۲ + ۲۹۰ + ۳۳۵). Minasian 33 #۳۳۵۸۹۶، Minasian 119 #۳۳۵۹۵۷، Minasian 142 #۳۳۵۹۶۸.
+  - **سنجش در fahares.net:** سه نسخه، `/libraries/1053` (با نشان)، `/sources/fihrist` (با `data-linked-library`) و `/sources/fihrist?library=1053` پاسخ ۲۰۰ دادند. `storage/logs` کانتینر پرونده‌ای نداشت.
 
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
@@ -16250,7 +16284,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - `skeletons()`: NFD، حذف نشانه‌ها و ʿ ʾ ‘ ’. ḍ و ẓ به z. kh→x، gh→q، sh/th→s، dh/zh→z، ch→c. حذف واکه‌ها و w/v/y و حرف تکراری و h پایانی. واژه‌های `COMMON` کنار می‌روند.
     - پذیرش: برابری یک واژه، یا دربرگیری وقتی هر دو دست‌کم سه حرف دارند (Dāmād در mīrdāmād). کل بخش نخست، چسبیده، هم سنجیده می‌شود (Dārā Shikūh و dārāšokūh). `null` وقتی یکی از دو سو خالی است.
     - Fihrist ā را a با ماکرون ترکیبی می‌نویسد. پیش از نرمال‌سازی، `[^\p{L}]` واژه‌ها را در نشانه‌ها می‌شکست.
-  - دلیل‌های داوری: `TWO_IN_COPY`، `NAME_DIFFERS`، `NO_NAME`، `TWO_FOR_PERSON`، `SHARED`، `TAKEN` (شناسه روی شخص دیگری در `authority_ids`)، `HAS_OTHER`.
+  - دلیل‌های داوری: `KEY_UNCONFIRMED`، `OTHER_ID`، `NAME_DIFFERS`، `NO_NAME`، `TWO_FOR_PERSON`، `SHARED`، `TAKEN` (شناسه روی شخص دیگری در `authority_ids`)، `HAS_OTHER`.
   - نوشتن: در یک تراکنش، `authority_ids` با `array_merge` و `saveQuietly()`، بی hook نام و تاریخ و بی ایندکس جست‌وجو. `AuditLog` با action `update`، و `old_values.authority_ids` و `new_values.corpus_fix = link-viaf (step 14.522)`. بازگشت عمومی `update` ستون را برمی‌گرداند.
 - **ادغام:** `PersonMerger` کلیدهای `authority_ids` شخص حذف‌شونده را که شخص ماندنی ندارد می‌افزاید (`new_values.added_authority_ids`). `AuditLogController::rollbackMerge` همان‌ها را با `array_diff_assoc` برمی‌دارد.
 - **آزمون:** [LinkViafCommandTest](../tests/Feature/LinkViafCommandTest.php)، ۶ آزمون و ۵۷ assertion.
@@ -16258,6 +16292,38 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - copies 322، with viaf 233، no author 55، not certain 0، given 102، review 12 people / 13 rows (NAME_DIFFERS 12، NO_NAME 1). اجرای دوم: unchanged 102. زمان ۱۳ تا ۲۰ ثانیه.
   - بی `namesAgree`: given 106، و SHARED 5 و TWO_FOR_PERSON 2.
   - از ۱۱۵ جفت (شخص، سرعنوان) کینگز: ۱۰۲ پذیرفته، ۱۲ رد و ۱ null. پذیرفته‌ها یکی‌یکی دیده شدند و نادرستی در آن‌ها دیده نشد. ضعیف‌ترین پذیرش‌ها تنها بر نسبت‌اند، مانند «Muḥammad ʿAbd Allāh, Nūr al-dīn, al-Shīrāzī» برای عین‌الملک شیرازی.
+- **تصمیم‌ها (`--decisions`، پیش‌فرض `database/data/viaf_decisions.json`):** فهرستی از `{person_id, name, viaf, decision: accept|reject, why}`.
+  - تصمیمی که نامش با `people.name` همان شناسه برابر نیست، با هشدار کنار می‌رود (پایگاه دیگر).
+  - `reject` پیش از سنجش نام، و `accept` به‌جای آن. شمارها `accepted by decision` و `rejected by decision` هستند. بررسی‌های تعارض پس از آن همچنان اجرا می‌شوند.
+  - ۱۵ تصمیم: ۳ پذیرش (8634، 1750، 4430) و ۱۲ رد.
+  - `yusuf` از `COMMON` بیرون رفت، چون `sf` همان Ṣafī است (#198).
+  - آزمون‌های دیگر با `--decisions=` اجرا می‌شوند تا پروندۀ تولید در آن‌ها اثر نکند. اکنون ۷ آزمون و ۶۵ assertion است.
+- **تمرین دوم (`fahares_prod` = `fahares-db-20261203-162339`، با ایتون 1052):** copies 612، with viaf 396، no author 100، not certain 2، accepted 3، rejected 21، given 153، review 1 (`TWO_IN_COPY` #68264: 81958605 / 85091963). اجرای دوم: unchanged 153. migration روی این رونوشت ۰٫۱۳ ثانیه طول کشید.
+- **ویکی‌داده (`fahares:fetch-wikidata-ids`، [FetchWikidataIdsCommand](../app/Console/Commands/FetchWikidataIdsCommand.php)):**
+  - شناسه‌ها با `viafIds(address, key)` از همۀ نسخه‌های Fihrist گرفته می‌شوند، از نشانی و از کلید هر دو.
+  - پرسش SPARQL: `SELECT ?item ?viaf ?lc WHERE { VALUES ?viaf {…} ?item wdt:P214 ?viaf . OPTIONAL { ?item wdt:P244 ?lc } }`، در دسته‌های ۲۰۰تایی و با POST به `query.wikidata.org/sparql`.
+  - خروجی `database/data/viaf_wikidata.json`: `ids` یعنی viaf ← {wikidata، lc}، و `ambiguous`.
+  - شناسه‌ای که دو قلم دارد، `[]` می‌گیرد: VIAF بودنش تأیید است، ولی قلمی برایش نیست. قلمی که دو LC دارد، تنها wikidata می‌گیرد.
+  - viaf.org با curl کد ۴۰۳ داد.
+  - نتیجه روی `fahares_prod`: looked up 210، known 165، with LC 159، ambiguous 1 (7716905: Q2669359، nr93027510 / n78082879).
+  - شناسه‌های تنها از کلید: ۸ تا. ۵ تا در ویکی‌داده P214 هستند. ۳ تا نیستند (19150940100226602830، 309839329، 81402153)، و هیچ‌کدام با «n» پیشوند در P244 نیامد.
+- **`link-viaf` پس از آن:**
+  - شناسه از `author_viaf` گرفته می‌شود. تنها وقتی نشانی نیست، از `author_key` خوانده می‌شود، و آن هم باید در `ids` پروندۀ `--wikidata` باشد، وگرنه `KEY_UNCONFIRMED`. `TWO_IN_COPY` برداشته شد.
+  - `wikidata` و `lc` پرونده برای شخص افزوده می‌شوند، اگر نداشته باشد. اگر مقدار دیگری داشته باشد، `OTHER_ID`. شخص بی‌تغییر تنها وقتی است که چیزی افزوده نشود.
+  - شمارهای تازه: `wikidata ids added` و `lc ids added`. پیام پایانی: «N people given a VIAF id; M people changed».
+  - آزمون‌های دیگر با `--wikidata=` اجرا می‌شوند. اکنون ۹ آزمون و ۸۴ assertion است، و `Http::fake` برای دستور fetch به کار رفته.
+- **تمرین سوم (`fahares_prod`، `authority_ids` همه null و سپس اجرا):**
+  - given 153، wikidata 126، lc 122، review 1 (`KEY_UNCONFIRMED` #31521). اجرای دوم: unchanged 153.
+  - ابن زبیر #68264: `{"viaf":"81958605","wikidata":"Q3147471","lc":"n85091963"}`.
+- **سرعنوان LC:**
+  - `FetchWikidataIdsCommand::lcLabel()` نشانی `https://id.loc.gov/authorities/names/{lc}.json` را با GET می‌خواند. شناسه باید با `^n[a-z]?\d+$` بخواند. سرعنوان، `mads:authoritativeLabel` گرهی است که `@id` آن `http://id.loc.gov/authorities/names/{lc}` است، و آن برچسبی که `@language` ندارد. برچسب‌های دیگر خط عربی یا عبری‌اند.
+  - هر شناسه یک درخواست می‌فرستد، با `retry(2)`. ۱۵۹ درخواست حدود ۳ دقیقه طول کشید. `--skip-lc-labels` این گام را کنار می‌گذارد.
+  - در پرونده به شکل `ids.{viaf}.lc_label` ذخیره می‌شود.
+  - `link-viaf` آن را در `authority_ids.lc_label` می‌نویسد، تنها وقتی LC شخص (پیشین یا تازه) همان `lc` پرونده است و سرعنوانی ندارد. شمار آن `lc labels added` است.
+  - `Person::authorityLinks()` آن را `title` پیوند LC می‌کند. `PersonMerger` اگر شخص ماندنی `lc` داشته باشد، `lc_label` شخص حذف‌شونده را نمی‌آورد.
+  - آزمون‌ها: ۹ آزمون و ۸۶ assertion، و id.loc.gov با `Http::fake` جایگزین شده است.
+  - تمرین روی `fahares_prod`: افزایشی 122 lc_label؛ از صفر 153/126/122/122؛ اجرای دوم unchanged 153.
+- **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
 - **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
 
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.

@@ -11,6 +11,7 @@ use App\Models\Person;
 use App\Models\Work;
 use App\Services\PersonMerger;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /**
@@ -86,17 +87,17 @@ class LinkViafCommandTest extends TestCase
         $this->copy($this->work($this->person('بی‌شناسه')), null, 'person_f5738');
         $this->copy($this->work(null), '149871335');
 
-        $this->artisan('fahares:link-viaf --dry-run')->expectsOutputToContain('Dry run: nothing written')->assertSuccessful();
+        $this->artisan('fahares:link-viaf --dry-run --decisions= --wikidata=')->expectsOutputToContain('Dry run: nothing written')->assertSuccessful();
         $this->assertNull($gurdizi->fresh()->authority_ids);
 
-        $this->artisan('fahares:link-viaf')->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
+        $this->artisan('fahares:link-viaf --decisions= --wikidata=')->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
         $this->assertSame(['viaf' => '57523601'], $gurdizi->fresh()->authority_ids);
         $log = AuditLog::where('auditable_type', Person::class)->where('auditable_id', $gurdizi->id)->where('action', 'update')->sole();
         $this->assertSame(['authority_ids' => null], $log->old_values);
         $this->assertSame(Link::STEP, $log->new_values['corpus_fix']);
 
         // again: nothing changes
-        $this->artisan('fahares:link-viaf')->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
+        $this->artisan('fahares:link-viaf --decisions= --wikidata=')->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
         $this->assertSame(1, AuditLog::where('auditable_type', Person::class)->where('auditable_id', $gurdizi->id)->count());
     }
 
@@ -120,9 +121,12 @@ class LinkViafCommandTest extends TestCase
         $b = $this->person('همنام ب');
         $this->copy($this->work($a), '444');
         $this->copy($this->work($b), '444');
-        // a copy whose address and key differ
+        // a copy whose address and key differ: the address wins (the key is an LC number); a key alone that Wikidata
+        // does not know (no file here) is not taken as a VIAF id
         $mixed = $this->person('نشانی و کلید');
         $this->copy($this->work($mixed), '81958605', 'person_85091963');
+        $keyOnly = $this->person('تنها کلید');
+        $this->copy($this->work($keyOnly), null, 'person_19150940100226602830');
         // an id another person has already, and a person who has another id
         $this->person('دارندۀ شناسه', ['authority_ids' => ['viaf' => '555']]);
         $late = $this->person('تازه');
@@ -136,9 +140,10 @@ class LinkViafCommandTest extends TestCase
         $this->copy($this->work($bare), '888');
 
         $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
-        $this->artisan("fahares:link-viaf --review={$review}")->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
+        $this->artisan("fahares:link-viaf --decisions= --wikidata= --review={$review}")->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
 
-        foreach ([$doubtful, $first, $twice, $a, $b, $mixed, $late, $commentator, $bare] as $person) {
+        $this->assertSame(['viaf' => '81958605'], $mixed->fresh()->authority_ids);
+        foreach ([$doubtful, $first, $twice, $a, $b, $keyOnly, $late, $commentator, $bare] as $person) {
             $this->assertNull($person->fresh()->authority_ids, $person->name);
         }
         $this->assertSame(['viaf' => '999', 'wikidata' => 'Q1'], $other->fresh()->authority_ids);
@@ -148,12 +153,118 @@ class LinkViafCommandTest extends TestCase
         $reasons = collect($rows)->mapToGroups(fn ($r) => [$r[0] => (int) $r[1]])->map->sort()->map->values()->all();
         $this->assertSame([$twice->id], $reasons[Link::TWO_FOR_PERSON]->all());
         $this->assertSame([$a->id, $b->id], $reasons[Link::SHARED]->all());
-        $this->assertSame([$mixed->id], $reasons[Link::TWO_IN_COPY]->all());
+        $this->assertSame([$keyOnly->id], $reasons[Link::KEY_UNCONFIRMED]->all());
         $this->assertSame([$late->id], $reasons[Link::TAKEN]->all());
         $this->assertSame([$other->id], $reasons[Link::HAS_OTHER]->all());
         $this->assertSame([$commentator->id], $reasons[Link::NAME_DIFFERS]->all());
         $this->assertSame([$bare->id], $reasons[Link::NO_NAME]->all());
         $this->assertCount(8, $rows);
+    }
+
+    public function test_a_reviewers_decisions_settle_the_name_check(): void
+    {
+        $shufurwa = $this->person('شفروه، عبدالمؤمن بن هبة الله', ['transliteration' => 'šaqarve, ‘abd-ol-mo’men ebn-e hebat-ol-lāh']);
+        $this->copy($this->work($shufurwa), '81975768', null, 'Iṣfahānī, ʿAbd al-Muʼmin ibn Hibat Allāh, d. 1203 or 4');
+        $commentator = $this->person('قاضی زاده رومی، موسی بن محمود', ['transliteration' => 'qāzī-zāde rūmī, mūsā ebn-e maḥmūd']);
+        $this->copy($this->work($commentator), '777', null, 'Jighmīnī, Maḥmūd ibn Muḥammad, d. -1221?');
+        $other = $this->person('دیگری', ['transliteration' => 'dīgarī']);
+        $this->copy($this->work($other), '888', null, 'Ibn Sīnā, 980-1037');
+
+        $file = sys_get_temp_dir() . '/viaf_decisions_' . uniqid() . '.json';
+        file_put_contents($file, json_encode(['decisions' => [
+            ['person_id' => $shufurwa->id, 'name' => $shufurwa->name, 'viaf' => '81975768', 'decision' => Link::ACCEPT, 'why' => 'same person'],
+            ['person_id' => $commentator->id, 'name' => $commentator->name, 'viaf' => '777', 'decision' => Link::REJECT, 'why' => 'commentary'],
+            // a decision made on another database: the name is not the person's
+            ['person_id' => $other->id, 'name' => 'نام دیگر', 'viaf' => '888', 'decision' => Link::ACCEPT, 'why' => '-'],
+        ]], JSON_UNESCAPED_UNICODE));
+        $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
+
+        $this->artisan("fahares:link-viaf --wikidata= --decisions={$file} --review={$review}")
+            ->expectsOutputToContain('ignored: the person is «دیگری»')
+            ->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
+
+        $this->assertSame(['viaf' => '81975768'], $shufurwa->fresh()->authority_ids);
+        $this->assertNull($commentator->fresh()->authority_ids);
+        $this->assertNull($other->fresh()->authority_ids);
+        $rows = array_slice(array_filter(explode("\n", file_get_contents($review))), 1);
+        @unlink($file);
+        @unlink($review);
+        $this->assertCount(1, $rows);
+        $this->assertStringStartsWith(Link::NAME_DIFFERS . "\t" . $other->id, $rows[0]);
+    }
+
+    public function test_the_wikidata_file_confirms_keys_and_brings_wikidata_and_lc_ids(): void
+    {
+        $zubayr = $this->person('ابن زبیر، احمد بن ابراهیم');
+        $this->copy($this->work($zubayr), '81958605', 'person_85091963');
+        $known = $this->person('کلید شناخته');
+        $this->copy($this->work($known), null, 'person_118045836');
+        $other = $this->person('ویکی‌داده دیگر', ['authority_ids' => ['wikidata' => 'Q1']]);
+        $this->copy($this->work($other), '222');
+        // a person who has the VIAF id already gets the others on a later run
+        $earlier = $this->person('پیشین', ['authority_ids' => ['viaf' => '333']]);
+        $this->copy($this->work($earlier), '333');
+
+        $file = sys_get_temp_dir() . '/viaf_wikidata_' . uniqid() . '.json';
+        file_put_contents($file, json_encode(['ids' => [
+            '81958605' => ['wikidata' => 'Q3147471', 'lc' => 'n85091963', 'lc_label' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308'],
+            '118045836' => ['wikidata' => 'Q5'],
+            // the person has another Wikidata item: the LC id and its heading still come
+            '222' => ['wikidata' => 'Q2', 'lc' => 'n2', 'lc_label' => 'Two'],
+            '333' => ['wikidata' => 'Q3', 'lc' => 'n3'],
+        ]]));
+        $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
+        $this->artisan("fahares:link-viaf --decisions= --wikidata={$file} --review={$review}")
+            ->expectsOutputToContain('3 people given a VIAF id; 4 people changed')->assertSuccessful();
+
+        $this->assertSame(['viaf' => '81958605', 'wikidata' => 'Q3147471', 'lc' => 'n85091963', 'lc_label' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308'], $zubayr->fresh()->authority_ids);
+        $this->assertSame(['viaf' => '118045836', 'wikidata' => 'Q5'], $known->fresh()->authority_ids);
+        $this->assertSame(['wikidata' => 'Q1', 'viaf' => '222', 'lc' => 'n2', 'lc_label' => 'Two'], $other->fresh()->authority_ids);
+        $this->assertSame(['viaf' => '333', 'wikidata' => 'Q3', 'lc' => 'n3'], $earlier->fresh()->authority_ids);
+        $rows = array_slice(array_filter(explode("\n", file_get_contents($review))), 1);
+        @unlink($file);
+        @unlink($review);
+        $this->assertCount(1, $rows);
+        $this->assertStringStartsWith(Link::OTHER_ID . "\t" . $other->id, $rows[0]);
+
+        // the page links to all three
+        $this->get(route('people.show', $zubayr))->assertOk()
+            ->assertSee('href="https://www.wikidata.org/wiki/Q3147471"', false)
+            ->assertSee('href="https://id.loc.gov/authorities/names/n85091963.html"', false)
+            ->assertSee('title="Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308"', false);
+    }
+
+    public function test_the_fetch_command_writes_the_wikidata_file(): void
+    {
+        $this->copy($this->work(null), '81958605', 'person_85091963');
+        $this->copy($this->work(null), '7716905');
+        $this->copy($this->work(null), '444');
+        Http::fake([\App\Console\Commands\FetchWikidataIdsCommand::ENDPOINT => Http::response(['results' => ['bindings' => [
+            ['viaf' => ['value' => '81958605'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q3147471'], 'lc' => ['value' => 'n85091963']],
+            ['viaf' => ['value' => '7716905'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q2669359'], 'lc' => ['value' => 'nr93027510']],
+            ['viaf' => ['value' => '7716905'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q2669359'], 'lc' => ['value' => 'n78082879']],
+            ['viaf' => ['value' => '444'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q1'], 'lc' => null],
+            ['viaf' => ['value' => '444'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q2']],
+        ]]]),
+            // the LC heading is the label with no language tag
+            \App\Console\Commands\FetchWikidataIdsCommand::LC . 'n85091963.json' => Http::response([
+                ['@id' => '_:b1', 'http://www.loc.gov/mads/rdf/v1#authoritativeLabel' => [['@value' => 'Not this one']]],
+                ['@id' => 'http://id.loc.gov/authorities/names/n85091963', 'http://www.loc.gov/mads/rdf/v1#authoritativeLabel' => [
+                    ['@language' => 'und-arab', '@value' => 'ابن الزبير'], ['@value' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308']]],
+            ]),
+        ]);
+        $file = sys_get_temp_dir() . '/viaf_wikidata_' . uniqid() . '.json';
+
+        $this->artisan("fahares:fetch-wikidata-ids --out={$file}")->expectsOutputToContain('3 known to Wikidata (1 with an LC id), 2 ambiguous')->assertSuccessful();
+
+        $data = json_decode(file_get_contents($file), true);
+        @unlink($file);
+        $this->assertSame(['wikidata' => 'Q3147471', 'lc' => 'n85091963', 'lc_label' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308'], $data['ids']['81958605']);
+        // two LC ids: the item stays, the LC id goes; two items: neither
+        $this->assertSame(['wikidata' => 'Q2669359'], $data['ids']['7716905']);
+        $this->assertSame([], $data['ids']['444']);
+        $this->assertArrayNotHasKey('85091963', $data['ids']);
+        Http::assertSent(fn ($request) => isset($request['query']) && str_contains($request['query'], '"85091963"') && str_contains($request['query'], '"81958605"'));
     }
 
     public function test_the_person_page_links_to_viaf(): void
@@ -178,5 +289,11 @@ class LinkViafCommandTest extends TestCase
 
         $this->assertSame(['wikidata' => 'Q5', 'viaf' => '57523601'], $kept->fresh()->authority_ids);
         $this->assertSame(['viaf' => '57523601'], $log->new_values['added_authority_ids']);
+
+        // the LC heading goes with its own LC id only
+        $lc = $this->person('ال‌سی', ['authority_ids' => ['lc' => 'n1']]);
+        $other = $this->person('ال‌سی دیگر', ['authority_ids' => ['lc' => 'n2', 'lc_label' => 'Two']]);
+        app(PersonMerger::class)->merge($other, $lc);
+        $this->assertSame(['lc' => 'n1'], $lc->fresh()->authority_ids);
     }
 }
