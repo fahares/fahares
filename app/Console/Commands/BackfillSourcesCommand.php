@@ -103,6 +103,8 @@ class BackfillSourcesCommand extends Command
             $kind = $src['kind'] ?? self::CONFIG_KINDS[$key] ?? Source::KIND_OTHER;
             // the page images the viewer shows, or the page texts of a source the site has as text only
             $pages = $src['viewer'] ?? $src['text'] ?? [];
+            // a source made before its pages came (sources:import-bibliography-names) keeps its other metadata
+            $had = json_decode((string) DB::table('sources')->where('code', $key)->value('metadata'), true) ?: [];
             $id = $this->upsertSource(['code' => $key], [
                 'kind' => $kind,
                 'rank' => Source::KIND_RANKS[$kind],
@@ -110,11 +112,21 @@ class BackfillSourcesCommand extends Command
                 'short_name' => $pages['name'] ?? $src['label'],
                 'volumes_count' => $src['volumes'],
                 'unit' => ($src['unit'] ?? null) === 'ستون' ? 'ستون' : 'صفحه',
-                'metadata' => json_encode(['config' => $key] + (isset($src['viewer']) || ! isset($src['text']) ? [] : ['images' => false]), JSON_UNESCAPED_UNICODE),
+                'metadata' => json_encode(['config' => $key] + (isset($src['viewer']) || ! isset($src['text']) ? [] : ['images' => false])
+                    + array_diff_key($had, ['config' => 1, 'images' => 1]), JSON_UNESCAPED_UNICODE),
             ] + array_intersect_key($src, array_flip(['compiler', 'publisher', 'edition_label'])));
             $stats['reference works']++;
             $stats['volumes made'] += Sync::ensureVolumes($id, range(1, $src['volumes']), $pages['catalog'] ?? null,
                 fn ($v) => ['page_first' => $pages['first_pages'][$v] ?? ($pages ? 1 : null), 'page_last' => $pages['last_pages'][$v] ?? null], $this->dry);
+            // its volumes made before then have no pages: they take the config's folder and page range (step 14.515)
+            if (isset($pages['catalog'])) {
+                foreach (DB::table('source_volumes')->where('source_id', $id)->whereNull('facsimile_code')->get(['id', 'volume_number']) as $v) {
+                    $stats['volumes given pages'] = ($stats['volumes given pages'] ?? 0) + 1;
+                    $this->dry || DB::table('source_volumes')->where('id', $v->id)->update(['facsimile_code' => $pages['catalog'],
+                        'page_first' => $pages['first_pages'][$v->volume_number] ?? 1, 'page_last' => $pages['last_pages'][$v->volume_number] ?? null,
+                        'updated_at' => now()]);
+                }
+            }
         }
 
         // catalog_volumes: one source per library and title, and one per later printing

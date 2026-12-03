@@ -331,6 +331,32 @@ return [
                 'bare' => false,
             ],
         ],
+        // Abd al-Aziz Tabataba'i's Ahl al-Bayt fi al-Maktaba al-Arabiyya (Mu'assasat Al al-Bayt, Qom 1417 AH, one volume,
+        // 856 numbered works), made by sources:import-bibliography-names (step 14.494); step 14.515 gave it the Qaimiyeh
+        // scan (book 335754) and eshia's text with its headings (book 10399), the print Fankha cites: «… ص 526 رقم 689».
+        // Fankha's names for it are the citation form of step 14.494.
+        'ahl-al-bayt' => [
+            'label' => 'أهل البیت فی المکتبة العربیة',
+            'pattern' => 'اهل البیت(?: علیهم السلام)? فی المکتبه العربیه',
+            'volumes' => 1,
+            'kind' => 'bibliography',
+            'compiler' => 'سید عبدالعزیز طباطبائی',
+            'publisher' => 'مؤسسة آل البیت علیهم السلام لإحیاء التراث',
+            'edition_label' => 'قم، ۱۴۱۷ق',
+            'url' => 'https://lib.eshia.ir/10399/{volume}/{page}',
+            'site' => 'کتابخانۀ مدرسۀ فقاهت',
+            // the scan (leaf = page + 2) ends at p. 668, the last entry; the indexes after it keep eshia's url
+            'viewer' => [
+                'catalog' => 'ahl-al-bayt',
+                'name' => 'اهل البیت فی المکتبة العربیة',
+                'last_pages' => [1 => 668],
+            ],
+            'text' => [
+                'catalog' => 'ahl-al-bayt',
+                'name' => 'اهل البیت فی المکتبة العربیة',
+                'last_pages' => [1 => 728],
+            ],
+        ],
         // Golchin-Ma'ani's Tarikh-e tazkereh-ha-ye farsi (two volumes) from Noor's History database, and Aqa Bozorg's
         // Mosaffa al-maqal (one volume, his authors of rijal books) from its Aqa Bozorg database (step 14.68,
         // scripts/sources/noor_reference_books.py): «تاریخ تذکره‌های فارسی 136/1», «مصفی المقال 245», «مصفی المقال ص 245».
