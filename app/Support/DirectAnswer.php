@@ -45,6 +45,8 @@ class DirectAnswer
         /** The printed entries of a source on the page (al-Dhari'a…), and that source */
         public Collection $items = new Collection,
         public ?\App\Models\Source $source = null,
+        /** The printed page the citation names, when the site holds its text (step 14.533) */
+        public ?string $pageLink = null,
     ) {}
 
     public static function for(string $query): ?self
@@ -97,15 +99,35 @@ class DirectAnswer
         return $this->manuscripts->count() + $this->works->count() + $this->libraryCounts->count() + $this->items->count();
     }
 
-    /** The printed page the citation names, when the site holds a source with that volume's pages: /sources/dharia/3/page/402 */
+    /** The printed page the citation names, when the site holds it: /sources/dharia/3/page/402, /sources/fankha/12/page/345 */
     public function pageUrl(): ?string
     {
-        // a page with no entry is likely beyond the volume, which has no page to show
-        if ($this->kind !== self::CITATION || ! $this->source || ! $this->volume || ! $this->page || $this->items->isEmpty()) {
-            return null;
+        return $this->pageLink;
+    }
+
+    /**
+     * The page of the sources that the site shows, the first that has it: a volume with page texts needs that page's
+     * text, one without them an entry on the page (as SourcePageController shows it). Without a volume, a source of
+     * one volume only.
+     */
+    private static function pageLink(iterable $sourceIds, ?int $volume, int $page): ?string
+    {
+        foreach ($sourceIds as $id) {
+            $volumes = \App\Models\SourceVolume::where('source_id', $id)->when($volume, fn ($q) => $q->where('volume_number', $volume))->limit(2)->get();
+            if ($volumes->count() !== 1) {
+                continue;
+            }
+            $vol = $volumes->first();
+            $pages = \Illuminate\Support\Facades\DB::table('source_pages')->where('source_volume_id', $vol->id);
+            $found = (clone $pages)->exists()
+                ? $pages->where('page', $page)->exists()
+                : \App\Models\SourceItem::where('source_volume_id', $vol->id)->where('page_start', '<=', $page)->where('page_end', '>=', $page)->exists();
+            if ($found && ($code = \App\Models\Source::whereKey($id)->value('code'))) {
+                return route('source-pages.show', [$code, $vol->volume_number, $page]);
+            }
         }
 
-        return route('source-pages.show', [$this->source->code, $this->volume, $this->page]);
+        return null;
     }
 
     /** Manuscripts of a library whose shelfmark is the number, or a part or variant of it: «1189»، «1189/4»، «1189 ط» */
@@ -163,7 +185,7 @@ class DirectAnswer
             return new self(self::CITATION, (string) $page,
                 manuscripts: $inOrder($copies, Manuscript::with(['work.author', 'libraryRecord'])->whereIn('id', $copies)->get()->keyBy('id')),
                 works: $inOrder($works, Work::with('author')->whereIn('id', $works)->get()->keyBy('id')),
-                volume: $volume, page: $page, fankha: true);
+                volume: $volume, page: $page, fankha: true, pageLink: self::pageLink([$fankhaId], $volume, $page));
         }
 
         // A source whose printed entries the site holds: «ذریعه ج ۳ ص ۴۰۲» (phase 7)
@@ -173,7 +195,8 @@ class DirectAnswer
                 ->where('page_start', '<=', $page)->whereRaw('COALESCE(page_end, page_start) >= ?', [$page])
                 ->orderBy('volume_number')->orderBy('position')->limit(self::LIMIT)->get();
 
-            return new self(self::CITATION, (string) $page, volume: $volume, page: $page, items: $items, source: $source);
+            return new self(self::CITATION, (string) $page, volume: $volume, page: $page, items: $items, source: $source,
+                pageLink: self::pageLink([$source->id], $volume, $page));
         }
 
         [$library, $alternatives] = self::matchLibrary($rest);
@@ -188,14 +211,18 @@ class DirectAnswer
             // A link the reviewers rejected points at the wrong manuscript
             ->where(fn ($q) => $q->whereNull('status')->orWhere('status', '!=', SourceEntry::STATUS_REJECTED))
             ->when($volume, fn ($q) => $q->where('volume_number', $volume));
-        $ids = $entries()->where('page_start', $page)->pluck('citable_id');
-        if ($ids->isEmpty()) {
-            $ids = $entries()->where('page_start', '<', $page)->where('page_end', '>=', $page)->pluck('citable_id');
+        $found = $entries()->where('page_start', $page)->get(['citable_id', 'source_id']);
+        if ($found->isEmpty()) {
+            $found = $entries()->where('page_start', '<', $page)->where('page_end', '>=', $page)->get(['citable_id', 'source_id']);
         }
+        $ids = $found->pluck('citable_id');
+        // the page of the catalogue the entries are in, or of the library's catalogues when none is
+        $sourceIds = $found->isNotEmpty() ? $found->pluck('source_id')->unique()
+            : \App\Models\Source::where('library_id', $library->id)->orderBy('id')->pluck('id');
 
         return new self(self::CITATION, (string) $page, $library, $alternatives,
             Manuscript::whereKey($ids->unique()->take(self::LIMIT))->with(['work.author', 'libraryRecord'])->get()->sortBy('shelfmark_key')->values(),
-            volume: $volume, page: $page);
+            volume: $volume, page: $page, pageLink: self::pageLink($sourceIds, $volume, $page));
     }
 
     private static function shelfmarkQuery(string $number)
