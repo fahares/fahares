@@ -16086,4 +16086,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین سوم (`fahares_prod`، `authority_ids` همه null و سپس اجرا):**
   - given 153، wikidata 126، lc 122، review 1 (`KEY_UNCONFIRMED` #31521). اجرای دوم: unchanged 153.
   - ابن زبیر #68264: `{"viaf":"81958605","wikidata":"Q3147471","lc":"n85091963"}`.
+- **سرعنوان LC:**
+  - `FetchWikidataIdsCommand::lcLabel()` نشانی `https://id.loc.gov/authorities/names/{lc}.json` را با GET می‌خواند. شناسه باید با `^n[a-z]?\d+$` بخواند. سرعنوان، `mads:authoritativeLabel` گرهی است که `@id` آن `http://id.loc.gov/authorities/names/{lc}` است، و آن برچسبی که `@language` ندارد. برچسب‌های دیگر خط عربی یا عبری‌اند.
+  - هر شناسه یک درخواست می‌فرستد، با `retry(2)`. ۱۵۹ درخواست حدود ۳ دقیقه طول کشید. `--skip-lc-labels` این گام را کنار می‌گذارد.
+  - در پرونده به شکل `ids.{viaf}.lc_label` ذخیره می‌شود.
+  - `link-viaf` آن را در `authority_ids.lc_label` می‌نویسد، تنها وقتی LC شخص (پیشین یا تازه) همان `lc` پرونده است و سرعنوانی ندارد. شمار آن `lc labels added` است.
+  - `Person::authorityLinks()` آن را `title` پیوند LC می‌کند. `PersonMerger` اگر شخص ماندنی `lc` داشته باشد، `lc_label` شخص حذف‌شونده را نمی‌آورد.
+  - آزمون‌ها: ۹ آزمون و ۸۶ assertion، و id.loc.gov با `Http::fake` جایگزین شده است.
+  - تمرین روی `fahares_prod`: افزایشی 122 lc_label؛ از صفر 153/126/122/122؛ اجرای دوم unchanged 153.
 - **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.

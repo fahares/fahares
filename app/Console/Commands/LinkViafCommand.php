@@ -34,7 +34,8 @@ use Illuminate\Support\Facades\DB;
  * decision whose name is not the person's (another database's ids) is ignored with a warning.
  *
  * With the id come the person's Wikidata item and LC id from the --wikidata file, where the person has none; a
- * person who has another one is left for review. A person who has the VIAF id gets them on a later run.
+ * person who has another one is left for review. The LC heading («lc_label») comes with the LC id it is the heading
+ * of, for the English site. A person who has the VIAF id gets them on a later run.
  *
  * Every person given an id is an «update» in the audit log and can be undone there. --dry-run writes nothing;
  * --review=FILE writes the cases left for review (TSV). Safe to run again after every new Fihrist collection
@@ -80,7 +81,7 @@ class LinkViafCommand extends Command
     {
         $dry = (bool) $this->option('dry-run');
         $this->counts = array_fill_keys(['fihrist copies', 'with a VIAF id', 'work of no author', 'author not certain',
-            'accepted by decision', 'rejected by decision', 'people given an id', 'wikidata ids added', 'lc ids added',
+            'accepted by decision', 'rejected by decision', 'people given an id', 'wikidata ids added', 'lc ids added', 'lc labels added',
             'people unchanged', 'people for review'], 0);
         $this->review = [];
 
@@ -227,6 +228,13 @@ class LinkViafCommand extends Command
                 }
                 $new[$key] = $id;
                 $this->counts[$key . ' ids added']++;
+            }
+            // ...and the LC heading, with the LC id it is the heading of
+            $label = trim((string) ($wikidata[$viaf]['lc_label'] ?? ''));
+            $lcNow = $new['lc'] ?? trim((string) ($person->authority_ids['lc'] ?? ''));
+            if ($label !== '' && $lcNow === ($wikidata[$viaf]['lc'] ?? null) && trim((string) ($person->authority_ids['lc_label'] ?? '')) === '') {
+                $new['lc_label'] = $label;
+                $this->counts['lc labels added']++;
             }
             if (! $new) {
                 $this->counts['people unchanged']++;

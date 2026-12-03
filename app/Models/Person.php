@@ -105,7 +105,7 @@ class Person extends Model
     /**
      * The person's records in the authority files, in the order of AUTHORITIES.
      *
-     * @return array<int, array{key: string, label: string, id: string, url: string}>
+     * @return array<int, array{key: string, label: string, id: string, url: string, title: string}>
      */
     public function authorityLinks(): array
     {
@@ -114,7 +114,9 @@ class Person extends Model
         foreach (self::AUTHORITIES as $key => $file) {
             $id = trim((string) ($ids[$key] ?? ''));
             if ($id !== '') {
-                $links[] = ['key' => $key, 'label' => $file['label'], 'id' => $id, 'url' => sprintf($file['url'], rawurlencode($id))];
+                // the LC heading (lc_label, for the English site) is the link's title
+                $links[] = ['key' => $key, 'label' => $file['label'], 'id' => $id, 'url' => sprintf($file['url'], rawurlencode($id)),
+                    'title' => $key === 'lc' ? trim((string) ($ids['lc_label'] ?? '')) : ''];
             }
         }
 

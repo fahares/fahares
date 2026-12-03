@@ -207,18 +207,19 @@ class LinkViafCommandTest extends TestCase
 
         $file = sys_get_temp_dir() . '/viaf_wikidata_' . uniqid() . '.json';
         file_put_contents($file, json_encode(['ids' => [
-            '81958605' => ['wikidata' => 'Q3147471', 'lc' => 'n85091963'],
+            '81958605' => ['wikidata' => 'Q3147471', 'lc' => 'n85091963', 'lc_label' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308'],
             '118045836' => ['wikidata' => 'Q5'],
-            '222' => ['wikidata' => 'Q2', 'lc' => 'n2'],
+            // the person has another Wikidata item: the LC id and its heading still come
+            '222' => ['wikidata' => 'Q2', 'lc' => 'n2', 'lc_label' => 'Two'],
             '333' => ['wikidata' => 'Q3', 'lc' => 'n3'],
         ]]));
         $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
         $this->artisan("fahares:link-viaf --decisions= --wikidata={$file} --review={$review}")
             ->expectsOutputToContain('3 people given a VIAF id; 4 people changed')->assertSuccessful();
 
-        $this->assertSame(['viaf' => '81958605', 'wikidata' => 'Q3147471', 'lc' => 'n85091963'], $zubayr->fresh()->authority_ids);
+        $this->assertSame(['viaf' => '81958605', 'wikidata' => 'Q3147471', 'lc' => 'n85091963', 'lc_label' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308'], $zubayr->fresh()->authority_ids);
         $this->assertSame(['viaf' => '118045836', 'wikidata' => 'Q5'], $known->fresh()->authority_ids);
-        $this->assertSame(['wikidata' => 'Q1', 'viaf' => '222', 'lc' => 'n2'], $other->fresh()->authority_ids);
+        $this->assertSame(['wikidata' => 'Q1', 'viaf' => '222', 'lc' => 'n2', 'lc_label' => 'Two'], $other->fresh()->authority_ids);
         $this->assertSame(['viaf' => '333', 'wikidata' => 'Q3', 'lc' => 'n3'], $earlier->fresh()->authority_ids);
         $rows = array_slice(array_filter(explode("\n", file_get_contents($review))), 1);
         @unlink($file);
@@ -229,7 +230,8 @@ class LinkViafCommandTest extends TestCase
         // the page links to all three
         $this->get(route('people.show', $zubayr))->assertOk()
             ->assertSee('href="https://www.wikidata.org/wiki/Q3147471"', false)
-            ->assertSee('href="https://id.loc.gov/authorities/names/n85091963.html"', false);
+            ->assertSee('href="https://id.loc.gov/authorities/names/n85091963.html"', false)
+            ->assertSee('title="Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308"', false);
     }
 
     public function test_the_fetch_command_writes_the_wikidata_file(): void
@@ -243,19 +245,26 @@ class LinkViafCommandTest extends TestCase
             ['viaf' => ['value' => '7716905'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q2669359'], 'lc' => ['value' => 'n78082879']],
             ['viaf' => ['value' => '444'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q1'], 'lc' => null],
             ['viaf' => ['value' => '444'], 'item' => ['value' => 'http://www.wikidata.org/entity/Q2']],
-        ]]])]);
+        ]]]),
+            // the LC heading is the label with no language tag
+            \App\Console\Commands\FetchWikidataIdsCommand::LC . 'n85091963.json' => Http::response([
+                ['@id' => '_:b1', 'http://www.loc.gov/mads/rdf/v1#authoritativeLabel' => [['@value' => 'Not this one']]],
+                ['@id' => 'http://id.loc.gov/authorities/names/n85091963', 'http://www.loc.gov/mads/rdf/v1#authoritativeLabel' => [
+                    ['@language' => 'und-arab', '@value' => 'ابن الزبير'], ['@value' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308']]],
+            ]),
+        ]);
         $file = sys_get_temp_dir() . '/viaf_wikidata_' . uniqid() . '.json';
 
         $this->artisan("fahares:fetch-wikidata-ids --out={$file}")->expectsOutputToContain('3 known to Wikidata (1 with an LC id), 2 ambiguous')->assertSuccessful();
 
         $data = json_decode(file_get_contents($file), true);
         @unlink($file);
-        $this->assertSame(['wikidata' => 'Q3147471', 'lc' => 'n85091963'], $data['ids']['81958605']);
+        $this->assertSame(['wikidata' => 'Q3147471', 'lc' => 'n85091963', 'lc_label' => 'Ibn al-Zubayr, Aḥmad ibn Ibrāhīm, 1230-1308'], $data['ids']['81958605']);
         // two LC ids: the item stays, the LC id goes; two items: neither
         $this->assertSame(['wikidata' => 'Q2669359'], $data['ids']['7716905']);
         $this->assertSame([], $data['ids']['444']);
         $this->assertArrayNotHasKey('85091963', $data['ids']);
-        Http::assertSent(fn ($request) => str_contains($request['query'], '"85091963"') && str_contains($request['query'], '"81958605"'));
+        Http::assertSent(fn ($request) => isset($request['query']) && str_contains($request['query'], '"85091963"') && str_contains($request['query'], '"81958605"'));
     }
 
     public function test_the_person_page_links_to_viaf(): void
@@ -280,5 +289,11 @@ class LinkViafCommandTest extends TestCase
 
         $this->assertSame(['wikidata' => 'Q5', 'viaf' => '57523601'], $kept->fresh()->authority_ids);
         $this->assertSame(['viaf' => '57523601'], $log->new_values['added_authority_ids']);
+
+        // the LC heading goes with its own LC id only
+        $lc = $this->person('ال‌سی', ['authority_ids' => ['lc' => 'n1']]);
+        $other = $this->person('ال‌سی دیگر', ['authority_ids' => ['lc' => 'n2', 'lc_label' => 'Two']]);
+        app(PersonMerger::class)->merge($other, $lc);
+        $this->assertSame(['lc' => 'n1'], $lc->fresh()->authority_ids);
     }
 }

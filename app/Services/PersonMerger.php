@@ -110,6 +110,10 @@ class PersonMerger
             // The removed person's authority ids that the kept one has none of (step 14.522); a different id of the
             // same file stays the kept one's
             $addedAuthorityIds = array_diff_key((array) ($source->authority_ids ?? []), (array) ($target->authority_ids ?? []));
+            // the LC heading goes with its own LC id only
+            if (isset($target->authority_ids['lc'])) {
+                unset($addedAuthorityIds['lc_label']);
+            }
 
             // 3.1 Keep source name and its aliases as parallel names of the target, a misspelt name as a hidden form
             $target->update([
