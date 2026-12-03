@@ -15,15 +15,17 @@
         <label for="{{ $key }}_title" class="{{ $label }}">عنوان یا وابستگی <span class="font-normal text-muted">(اختیاری)</span></label>
         <input type="text" name="title" id="{{ $key }}_title" value="{{ $item?->title }}" class="{{ $input }}" placeholder="مثلاً: کتابدار کتابخانۀ …">
     </div>
-    <div>
-        <label for="{{ $key }}_category" class="{{ $label }}">دسته</label>
-        <select name="category" id="{{ $key }}_category" class="{{ $input }}" required>
+    <fieldset class="sm:col-span-2">
+        <legend class="{{ $label }}">دسته‌ها <span class="font-normal text-muted">(یک یا چند؛ کنار نام در صفحه نوشته می‌شوند)</span></legend>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
             @foreach(\App\Models\Acknowledgment::CATEGORIES as $value => $text)
-                <option value="{{ $value }}" @selected(($item?->category ?? $category ?? null) === $value)>{{ $text }}</option>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" name="categories[]" value="{{ $value }}" @checked($item?->inCategory($value)) class="accent-cinnabar"> {{ $text }}
+                </label>
             @endforeach
-        </select>
-    </div>
-    <div>
+        </div>
+    </fieldset>
+    <div class="sm:col-span-2">
         <label for="{{ $key }}_helped_on" class="{{ $label }}">تاریخ <span class="font-normal text-muted">(شمسی، اختیاری؛ ماه و سال آن نمایش داده می‌شود)</span></label>
         <input type="text" name="helped_on" id="{{ $key }}_helped_on" value="{{ $item?->helped_on ? \App\Support\Jalali::format($item->helped_on) : '' }}" class="{{ $input }}" dir="ltr" placeholder="۱۴۰۵/۹/۱۰">
     </div>

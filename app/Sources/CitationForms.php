@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Schema;
 class CitationForms
 {
     /** The reading rules a form may hold; the rest of a config entry is how a citation is shown. */
-    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'other_edition', 'unit'];
+    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'volume_first', 'other_edition', 'unit'];
 
     private const CACHE_KEY = 'citation-forms:v1';
 
@@ -180,18 +180,18 @@ class CitationForms
 
     private static function bounds($volumes): array
     {
-        $bounds = ['first_pages' => [], 'last_pages' => []];
+        // a volume registered more than once (Astan Quds' volume 1, its whole and its parts) holds the pages of them all
+        $firsts = $lasts = [];
         foreach ($volumes as $v) {
+            $n = (int) $v->volume_number;
             $first = $v->page_first ? (int) $v->page_first : 1;
             $last = $v->page_last ? (int) $v->page_last : ($v->pages_count ? $first + (int) $v->pages_count - 1 : null);
-            if ($first !== 1) {
-                $bounds['first_pages'][(int) $v->volume_number] = $first;
-            }
+            $firsts[$n] = min($firsts[$n] ?? $first, $first);
             if ($last) {
-                $bounds['last_pages'][(int) $v->volume_number] = $last;
+                $lasts[$n] = max($lasts[$n] ?? $last, $last);
             }
         }
 
-        return $bounds;
+        return ['first_pages' => array_filter($firsts, fn ($first) => $first !== 1), 'last_pages' => $lasts];
     }
 }

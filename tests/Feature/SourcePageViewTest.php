@@ -247,6 +247,88 @@ class SourcePageViewTest extends TestCase
         $this->assertSame(3, substr_count($html, 'data-record-link="manuscript"'));
     }
 
+    public function test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work()
+    {
+        // the Masjid-e A'zam catalogue vol. 3 p. 7 in short (step 14.504): one volume, two works, each citing Marashi,
+        // Majlis and Astan Quds volume first, which the site has only as their copies' entries
+        $habl = Work::create(['primary_title' => 'الحبل المتین', 'clean_title' => 'الحبل المتین', 'slug' => 'w-' . uniqid()]);
+        $wajiza = Work::create(['primary_title' => 'الوجیزة', 'clean_title' => 'الوجیزة', 'slug' => 'w-' . uniqid()]);
+        $other = Work::create(['primary_title' => 'مشرق الشمسین', 'clean_title' => 'مشرق الشمسین', 'slug' => 'w-' . uniqid()]);
+        $copy = fn (Work $w, string $shelfmark) => Manuscript::create(['work_id' => $w->id, 'shelfmark' => $shelfmark]);
+        $source = Source::create(['code' => 'masjid-azam-ostadi', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست نسخه‌های خطی کتابخانه مسجد اعظم قم']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 3]);
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 7, 'text' => implode("\n", [
+            '( شماره 5 )', '',
+            '1 - حبل المتین «برگ 1 - 143» (فقه - عربی)', 'از: شیخ بهاء الدین محمد بن حسین عاملی (1030 ق)',
+            '[مرعشی 3-2، مجلس 25/ 318، آستان قدس 14-584، مرعشی 2-3].', '',
+            '2 - الوجیزة (144 - 145) (درایه - عربی)', 'از: شیخ بهاء الدین محمد بن حسین عاملی.',
+            '[مرعشی 1-39، مجلس 26-39، آستان قدس 14-584].',
+            '145 برگ، 21 × 29',
+        ])]);
+        $local = [$copy($habl, '5'), $copy($wajiza, '5')];
+        foreach ([[$local[0], "1 - حبل المتین «برگ 1 - 143» (فقه - عربی)\nاز: شیخ بهاء الدین"], [$local[1], "2 - الوجیزة (144 - 145) (درایه - عربی)\nاز: شیخ بهاء الدین"]] as [$m, $heading]) {
+            SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $m->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id,
+                'volume_number' => 3, 'page_start' => 7, 'text_page' => 7, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => 'catalogue',
+                'status' => SourceEntry::STATUS_VERIFIED, 'entry_text' => $heading, 'copy_text' => "( شماره 5 )\n145 برگ، 21 × 29"]);
+        }
+
+        $catalogue = fn (string $code, string $title, int $volumes) => Source::create(['code' => $code, 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => $title, 'volumes_count' => $volumes]);
+        $marashi = $catalogue('catalogue-marashi', 'فهرست مرعشی', 38);
+        $majlis = $catalogue('catalogue-majlis', 'فهرست مجلس', 52);
+        $astan = $catalogue('catalogue-astan', 'فهرست آستان قدس', 30);
+        $cited = function (Source $s, int $volume, int $page, Manuscript $m, ?int $last = null) {
+            SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $m->id, 'source_id' => $s->id, 'volume_number' => $volume,
+                'page_start' => $page, 'page_end' => $last, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_FANKHA_CITATION,
+                'status' => SourceEntry::STATUS_UNVERIFIED, 'citation_text' => "[ف: {$volume} - {$page}]"]);
+
+            return $m;
+        };
+        $hablMarashi = $cited($marashi, 3, 2, $copy($habl, '1200'));
+        $hablMajlis = $cited($majlis, 25, 317, $copy($habl, '8030'), 318);
+        $cited($marashi, 1, 39, $copy($other, '310'));
+        $wajizaMarashi = $cited($marashi, 1, 39, $copy($wajiza, '311'));
+        // Majlis 26-39 holds no copy of al-Wajiza; Astan Quds 14-584 holds two of it and one of al-Habl
+        $cited($majlis, 26, 39, $copy($other, '4410'));
+        $cited($astan, 14, 584, $copy($wajiza, '2001'));
+        $cited($astan, 14, 584, $copy($wajiza, '2002'));
+        $hablAstan = $cited($astan, 14, 584, $copy($habl, '2003'));
+        // a volume registered twice, whole and in part, holds the pages of both (CitationForms::bounds)
+        SourceVolume::create(['source_id' => $astan->id, 'volume_number' => 14, 'page_first' => 1, 'pages_count' => 600]);
+        SourceVolume::create(['source_id' => $astan->id, 'volume_number' => 14, 'page_first' => 1, 'page_last' => 300]);
+        // «مرعشی 2-3» is volume 2, page 3, which holds a copy of al-Habl only under its other reading
+        $cited($marashi, 3, 2, $copy($wajiza, '1201'));
+        $cited($marashi, 2, 3, $copy($other, '900'));
+
+        // step 14.505: Marashi's volumes 2 and 3 have their images, the others none
+        foreach ([2, 3] as $n) {
+            SourceVolume::create(['source_id' => $marashi->id, 'volume_number' => $n, 'facsimile_code' => 'marashi', 'page_first' => 2, 'page_last' => 400]);
+        }
+
+        foreach ([[$marashi, ['مرعشی']], [$majlis, ['مجلس']], [$astan, ['آستان قدس']]] as [$s, $names]) {
+            \App\Models\SourceCitationForm::create(['cited_source_id' => $s->id, 'citing_source_id' => $source->id, 'context' => 'page_text',
+                'names' => $names, 'options' => ['volumes' => $s->volumes_count, 'pairs_after_name' => true, 'volume_first' => true]]);
+        }
+        \App\Sources\CitationForms::forget();
+
+        $html = $this->get('/sources/masjid-azam-ostadi/3/page/7')->assertOk()->getContent();
+        $title = fn (Manuscript $m) => 'نسخۀ ' . $m->work->primary_title . '، ش ' . \App\Support\Fa::digits($m->shelfmark);
+        $link = fn (Manuscript $m, string $text) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__cite" title="' . $title($m) . '" data-cite="copy">' . $text . '</a>';
+        $tag = fn (Manuscript $m) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__copy" title="' . $title($m) . '" data-cite="copy">نسخه</a>';
+        $viewer = fn (int $volume, int $page, string $text) => '<a href="#" class="book-sheet__cite" data-cite onclick="event.preventDefault(); window.dispatchEvent(new CustomEvent(\'open-catalog-viewer\', { detail: '
+            . e(json_encode(['catalog' => 'marashi', 'catalogName' => 'فهرست مرعشی', 'volume' => $volume, 'page' => $page], JSON_UNESCAPED_UNICODE)) . ' }))">' . $text . '</a>';
+        // the first work's citations: a page of a catalogue whose images the site has opens in the viewer, with its copy
+        // beside it (step 14.505); a catalogue with none links the copy; a page whose page_start..page_end holds the page
+        // counts; a page holding no copy of the work, in the viewer alone. A citation with its tag is kept on one line
+        // with the stops after it (step 14.510)
+        $this->assertStringContainsString('[مرعشی <span class="book-sheet__glue">' . $viewer(3, 2, '۳-۲') . $tag($hablMarashi) . '،</span> مجلس ' . $link($hablMajlis, '۲۵/ ۳۱۸')
+            . '، آستان قدس ' . $link($hablAstan, '۱۴-۵۸۴') . '، مرعشی ' . $viewer(2, 3, '۲-۳') . '].', $html);
+        // the second's: Marashi 1-39 holds one copy of al-Wajiza beside another work's (volume 1 has no images); Majlis
+        // 26-39 none; Astan Quds two
+        $this->assertStringContainsString('[مرعشی ' . $link($wajizaMarashi, '۱-۳۹') . '، مجلس ۲۶-۳۹، آستان قدس ۱۴-۵۸۴].', $html);
+        $this->assertSame(4, substr_count($html, 'data-cite="copy"'));
+        $this->assertSame(1, substr_count($html, 'class="book-sheet__copy"'));
+    }
+
     public function test_a_heading_shared_by_a_catalogues_copies_links_their_work_once()
     {
         // Masjid-e A'zam: «1- القرآن الکریم» heads the copies «ش 714…» and «ش 1392…»
@@ -274,6 +356,54 @@ class SourcePageViewTest extends TestCase
         $this->assertSame('أولها:<span class="book-poem" data-poem><span class="book-poem__h">حمدا لربي واجب الوجود</span><span class="book-poem__h">العالم القدير و المريد</span></span>'
             . 'إلى قوله:<span class="book-poem" data-poem><span class="book-poem__h">تم الختام ثامن العشرينا</span><span class="book-poem__h">من شهر شعبان من السنينا</span>'
             . '<span class="book-poem__h">تاسعة و مائة و مرة</span><span class="book-poem__h">من بعد ألف من سنين الهجرة</span></span>يعني سنة ۱۲۰۹ ه‍.', $html);
+    }
+
+    public function test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him()
+    {
+        // the Masjid-e A'zam catalogue vol. 3 p. 9 in short (step 14.507): two works of one author, each «از:» under its
+        // heading; then «از: همو», and a work of two authors
+        $source = Source::create(['code' => 'masjid-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 50, 'title' => 'فهرست مسجد اعظم']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 3, 'facsimile_code' => 'masjid-test']);
+        $person = fn (string $name) => \App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid(), 'is_author' => true]);
+        $yazdi = $person('یزدی، محمد کاظم بن عبدالعظیم');
+        $majlisi = $person('مجلسی، محمد باقر بن محمد تقی');
+        $other = $person('خوانساری، حسین بن محمد');
+        $entries = [
+            ['الحاشیة علی المکاسب', $yazdi, "1 - الحاشیة علی المکاسب «1 - 188» (فقه - عربی)\nاز: سید محمد کاظم طباطبائی یزدی (1337 ق).\n[ذریعه 6-220]."],
+            ['رسالة فی منجزات المریض', $yazdi, "2 - رسالة فی منجزات المریض «191 - 228» (فقه - عربی)\nاز: سید محمد کاظم طباطبائی یزدی (1337 ق).\nچاپ شده است."],
+            ['حق الیقین', $majlisi, "1 - حق الیقین «1 - 105» (اعتقادات - فارسی)\nاز: همو."],
+            ['قصص الانبیاء', $majlisi, "2 - قصص الانبیاء «106 - 262» (فارسی)\nاز: علامه محمد باقر بن محمد تقی مجلسی (1111 ق)."],
+        ];
+        $works = [];
+        foreach ($entries as $i => [$title, $author, $text]) {
+            $works[] = $work = Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1,
+                'author_id' => $author->id, 'author_name' => $author->name]);
+            $copy = Manuscript::create(['work_id' => $work->id, 'shelfmark' => (string) (145 + $i), 'volume_number' => 1, 'page_start' => 1]);
+            $this->entry($source, $volume, $copy, ['entry_text' => $text, 'page_start' => 9, 'text_page' => 9]);
+        }
+        // the last work has two authors: its line, though it names one, links neither
+        DB::table('work_people')->insert(['work_id' => $works[3]->id, 'person_id' => $other->id, 'role' => \App\Models\WorkPerson::AUTHOR, 'position' => 1]);
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 9, 'text' => implode("\n", array_column($entries, 2))]);
+
+        $html = $this->get('/sources/masjid-test/3/page/9')->assertOk()->getContent();
+        // both of Yazdi's lines, each once
+        $this->assertSame(2, substr_count($html, '<a href="' . route('people.show', $yazdi) . '" class="book-sheet__mark book-sheet__mark--person" title="یزدی، محمد کاظم بن عبدالعظیم" data-record-link="person">از: سید محمد کاظم طباطبائی یزدی (۱۳۳۷ ق).</a>'));
+        $this->assertStringNotContainsString(route('people.show', $majlisi), $html);
+        $this->assertStringNotContainsString(route('people.show', $other), $html);
+        $this->assertStringContainsString(route('works.show', $works[0]), $html);
+    }
+
+    public function test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it()
+    {
+        $block = ['text' => "عنوان\nاز: فلان\n[مرعشی 4-342]", 'work' => 1, 'marks' => [
+            ['at' => 0, 'length' => 5, 'url' => '/w/2', 'kind' => 'work', 'title' => 'عنوان', 'work' => 2],
+            // the same author's line claimed by another work of the page
+            ['at' => 6, 'length' => 8, 'url' => '/p/9', 'kind' => 'person', 'title' => 'فلان', 'work' => 3],
+        ]];
+        $this->assertSame(2, collect(\App\Support\PrintedPage::pieces($block))->last()['work']);
+        // a person's line under no heading takes its own work
+        $block['marks'] = [$block['marks'][1]];
+        $this->assertSame(3, collect(\App\Support\PrintedPage::pieces($block))->last()['work']);
     }
 
     public function test_al_dharias_author_mark_links_the_works_author_when_it_names_him()

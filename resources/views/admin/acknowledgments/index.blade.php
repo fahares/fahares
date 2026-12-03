@@ -15,7 +15,7 @@
 @section('content')
 <div class="space-y-6 text-[13px]">
 
-    <p class="text-muted max-w-3xl leading-7">کسانی که در صفحۀ سپاس‌گزاری از ایشان یاد می‌شود. هر نام تا وقتی «نمایش در سایت» تیک نخورده پنهان می‌ماند؛ نام کسی را بی اجازۀ خودش نمایش ندهید. تازه‌ها بالای دستۀ خود می‌نشینند و ترتیب را با ↑ و ↓ می‌شود عوض کرد. هر تغییر در لاگ ممیزی ثبت می‌شود.</p>
+    <p class="text-muted max-w-3xl leading-7">کسانی که در صفحۀ سپاس‌گزاری از ایشان یاد می‌شود. هر نام تا وقتی «نمایش در سایت» تیک نخورده پنهان می‌ماند؛ نام کسی را بی اجازۀ خودش نمایش ندهید. هر نام یک بار در صفحه می‌آید و دسته‌هایش کنارش نوشته می‌شود. تازه‌ها بالای فهرست می‌نشینند و ترتیب را با ↑ و ↓ می‌شود عوض کرد؛ صفحه به همین ترتیب است. هر تغییر در لاگ ممیزی ثبت می‌شود.</p>
 
     @if($errors->any())
         <x-admin.notice tone="error" class="space-y-1">
@@ -26,7 +26,7 @@
     @endif
 
     <section id="new" class="{{ $box }} p-4 sm:p-5 scroll-mt-24">
-        <details {{ $groups->isEmpty() || $errors->any() ? 'open' : '' }}>
+        <details {{ $items->isEmpty() || $errors->any() ? 'open' : '' }}>
             <summary class="cursor-pointer font-bold text-cinnabar">+ افزودن نام</summary>
             <div class="mt-4">
                 @include('admin.acknowledgments.partials.form', ['item' => null])
@@ -34,19 +34,20 @@
         </details>
     </section>
 
-    @foreach(\App\Models\Acknowledgment::CATEGORIES as $category => $categoryLabel)
-        @php $list = $groups->get($category, collect()); @endphp
-        @continue($list->isEmpty())
-        <section id="{{ $category }}" class="{{ $box }} p-4 sm:p-5 space-y-4 scroll-mt-24">
-            <h2 class="rubric text-lg">{{ $categoryLabel }}</h2>
+    @if($items->isNotEmpty())
+        <section class="{{ $box }} p-4 sm:p-5 space-y-4">
+            <h2 class="rubric text-lg">نام‌ها</h2>
 
-            @foreach($list as $item)
-                <div class="border-t border-line pt-4 space-y-3 {{ $item->is_visible ? '' : 'opacity-70' }}">
+            @foreach($items as $item)
+                <div id="ack{{ $item->id }}" class="border-t border-line pt-4 space-y-3 scroll-mt-24 {{ $item->is_visible ? '' : 'opacity-70' }}">
                     <div class="flex flex-wrap items-center gap-2">
                         <p class="font-bold text-ink">{{ $item->name }}</p>
                         @unless($item->is_visible)
                             <span class="text-xs px-2 py-0.5 rounded-sm bg-amber-100 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">پنهان</span>
                         @endunless
+                        @foreach($item->category_labels as $categoryLabel)
+                            <span class="text-xs px-2 py-0.5 rounded-sm border border-line text-muted">{{ $categoryLabel }}</span>
+                        @endforeach
                         <div class="ms-auto flex gap-1.5">
                             <form action="{{ route('admin.acknowledgments.move', $item) }}" method="POST">@csrf<input type="hidden" name="direction" value="up"><button class="{{ $btn }}" title="بالاتر" {{ $loop->first ? 'disabled' : '' }}>↑</button></form>
                             <form action="{{ route('admin.acknowledgments.move', $item) }}" method="POST">@csrf<input type="hidden" name="direction" value="down"><button class="{{ $btn }}" title="پایین‌تر" {{ $loop->last ? 'disabled' : '' }}>↓</button></form>
@@ -62,6 +63,6 @@
                 </div>
             @endforeach
         </section>
-    @endforeach
+    @endif
 </div>
 @endsection

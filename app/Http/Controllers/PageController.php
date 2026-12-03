@@ -14,15 +14,15 @@ class PageController extends Controller
         return view('pages.show', compact('page'));
     }
 
-    /** «سپاس‌گزاری» (step 14.499): the page's introduction, then the visible acknowledgments by category. */
+    /**
+     * «سپاس‌گزاری» (step 14.499): the page's introduction, then the visible acknowledgments in the panel's order,
+     * each once, with its categories as labels (step 14.503; 14.501 repeated one under each of its categories).
+     */
     public function thanks()
     {
         $page = Page::where('slug', 'thanks')->firstOrFail();
-        $byCategory = Acknowledgment::visible()->ordered()->get()->groupBy('category');
-        $groups = collect(Acknowledgment::CATEGORIES)
-            ->filter(fn ($label, $key) => $byCategory->has($key))
-            ->map(fn ($label, $key) => ['label' => $label, 'items' => $byCategory[$key]]);
+        $items = Acknowledgment::visible()->ordered()->get();
 
-        return view('pages.thanks', compact('page', 'groups'));
+        return view('pages.thanks', compact('page', 'items'));
     }
 }

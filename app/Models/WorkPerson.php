@@ -22,8 +22,14 @@ class WorkPerson extends Model
     /** The role of the work's authors; the primary one (works.author_id) is at position 0. */
     public const AUTHOR = 'author';
 
+    /** The role of a person the work is wrongly attributed to. */
+    public const FALSELY_ATTRIBUTED = 'falsely_attributed';
+
     /** Roles in display order. */
     public const ROLES = [
+        // A name the work was wrongly given (step 14.506): a forger's «عماد الحسنی» in a recension of باباشاه's
+        // «آداب المشق». Not an author, so the person's own works do not count it; his page lists it in a tab of its own
+        self::FALSELY_ATTRIBUTED => 'منسوب به (انتساب نادرست)',
         'translator' => 'مترجم',
         'original_author' => 'مؤلف متن اصلی',
         'dedicatee' => 'تقدیم‌شده به',
@@ -35,6 +41,7 @@ class WorkPerson extends Model
 
     /** The person page's tab for each role: the works this person is connected with in it. */
     public const PERSON_TABS = [
+        self::FALSELY_ATTRIBUTED => 'آثاری که به نادرستی به او منسوب‌اند',
         'translator' => 'ترجمه‌ها',
         'original_author' => 'ترجمه‌های آثار او',
         'dedicatee' => 'آثار تقدیم‌شده به او',

@@ -15699,3 +15699,186 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `PatchTextWordsCommand::TABLES` جدول `page` (`source_pages`، ستون `text`) را گرفت. صفحه دادۀ مشتق و ستون حفاظت‌شده ندارد و تنها `AuditLog` با `auditable_type` = `SourcePage` می‌گیرد. آزمون: `PatchTextWordsCommandTest::test_a_source_pages_text_is_patched_and_logged`.
 - **فایل تصمیم:** ۸۳ فیلد در ۷۷ رکورد: ۳۲ صفحه، `entry_text` ۴۵، `citation_text` ۵ و `copy_text` ۲.
 - **تمرین (`fahares_prod`):** اجرای آزمایشی «patched 83»، `--apply` «Updated 77 records»، و اجرای دوم «already 83». `cmp7.py` پس از آن در ج ۲ و ۳ جفت وارونه‌ای نیافت، جز همان یازده بازۀ صعودی.
+- **اجرای تولید (۱۰ آذر ۱۴۰۵):**
+  - **پشتیبان:** مقدار ۸۳ فیلد پیش از اجرا در `fahares-sources/backups/step13/step14_500_masjid_azam_before_20261201.json.gz` (md5 `5587eb39…`)، خوانده با tinker بی‌قفل.
+  - **اجرا:** یک `prod-run --wait` با فایل تصمیمِ درون ایمیج. اجرای آزمایشی «Would update 77 records»، `--apply` «Updated 77 records»، و اجرای دوم «already 83». `/tmp` کانتینر پاک است.
+
+### گام ۱۴.۵۰۱: `acknowledgments.categories`
+- migration `2026_12_01_200001_acknowledgments_many_categories` ستون JSON `categories` را می‌افزاید، `category` هر ردیف را به `["…"]` می‌برد و `category` و نمایه‌اش را برمی‌دارد. `down` نخستین دسته را برمی‌گرداند.
+- مدل: cast `array`، `inCategory($key)` و `category_labels` به ترتیب `CATEGORIES`. `PageController::thanks` هر دسته را با `inCategory` از همۀ نام‌های نمایان پر می‌کند.
+- پنل: `categories` آرایه‌ای با دست‌کم یک عضو است و به ترتیب `CATEGORIES` و بی‌تکرار ذخیره می‌شود. `position` اکنون یک ترتیب برای کل فهرست است: نام تازه `min - 1` می‌گیرد و `move` در کل فهرست جابه‌جا می‌کند. لاگ ممیزی مقدارهای cast‌شده را نگه می‌دارد (دسته‌ها آرایه، تاریخ `Y-m-d`) تا `rollbackUpdate` با `forceFill` درست برگرداند.
+- **آزمون:** `ThanksPageTest`: نام دودسته‌ای دوبار در صفحه، و ترتیب و بی‌تکراری دسته‌ها و لاگ آن‌ها در ویرایش.
+
+### گام ۱۴.۵۰۲: خط تیره در `BibliographyLinks::readProse`
+- **[readProse](../app/Support/BibliographyLinks.php):** `$dash = N\s*-\s*N(?!\s*[\/:0-9۰-۹])` (عدد دوم ادامه ندارد، نه «3-850/2») در `$number` میان `$volumePage` و ریخت پیشین، و در تکرار پس از `[و،,]`. «240/6-241» همچنان «240/6» است، چون جایگزین خط تیره پس از «240» به «/» می‌خورد.
+- **[read()](../app/Support/BibliographyLinks.php)، شاخۀ `da`/`db`:** بی‌تغییر برای جفت (`pairs_by_fit` → `fittingLink`، `pairsAfterName` → جلد نخست). بازۀ ستون (`volumeOfColumn` عدد نخست) در `self::$citing[1] === 'page_text'` شرط `da < db` را ندارد: «ملاصدرا 871-96»، «احوال میر سید علی همدانی 127-125»، «کشف الحجب 592-591» و «معجم المطبوعات 1923- 24» عدد نخست را چون پیش نگه می‌دارند. در مآخذ (`bibliography`) شرط مانده است، پس `source_entries` و مآخذ آثار تغییری نمی‌خواهند.
+- **ترتیب «صفحه-جلد»** (ج ۳ مسجد اعظم پیش از اجرای گام ۱۴.۵۰۰ در تولید، «ذریعه 240-6»): الذریعه `pairs_by_fit` دارد (فرم سراسری، گام ۱۴.۱۰۱)، پس `fittingLink` تنها ترتیب جور را می‌گیرد. «6-20» که هر دو ترتیب جور است خوانده نمی‌شود.
+- **سنجش (`fahares_prod`، همۀ `source_pages` با رقم، `inProse($text, $code)`):** پیش ۹۹٬۰۹۵، پس ۱۰۴٬۷۷۸. بر پایۀ (صفحه، منبع ارجاع‌دهنده > منبع) هیچ کاهشی نیست و افزایش ۵٬۶۸۳ است: `fuqaha` ۴٬۰۶۱ (kahhala، zirikli، hadiyya، dharia، kashf، idah)، `masjid-azam-ostadi` ۱٬۵۶۴ (dharia ۱٬۳۷۹)، `fankha` ۴۶، `mosaffa` ۱۰ و `sarkis` ۲. ۱٬۰۴۶ ارجاع جابه‌جا شدند: همان ارجاع که اکنون کل بازه («624-625») متن پیوند است، یا «کشف الظنون 1-33» که پیش‌تر ستون ۱ خوانده می‌شد و اکنون جلد ۱ ستون ۳۳ است.
+- **آزمون:** `BibliographyLinksTest::test_a_dash_pair_after_a_name_in_a_page_text`.
+- **تولید:** `PrintedPage::prose()` پیوندها را هنگام نمایش می‌سازد و کش ندارد. دستور داده‌ای لازم نیست.
+
+### گام ۱۴.۵۰۳: صفحۀ سپاس‌گزاری بی‌گروه
+- `PageController::thanks` نام‌های نمایان را با `ordered()` به `pages.thanks` می‌دهد (`$items`، نه `$groups`). هر `li` شناسۀ `ack{id}` و برچسب‌های `category_labels` را دارد. سرفصل دسته‌ها برداشته شد.
+- **آزمون:** `ThanksPageTest`: نام دودسته‌ای یک بار با هر دو برچسب، و ترتیب `position` بی‌توجه به دسته.
+
+### گام ۱۴.۵۰۴: ارجاع به نسخه از راه `source_entries` در متن صفحه
+- **شکل‌ها ([database/data/citation_forms_step14_504.php](../database/data/citation_forms_step14_504.php)):** سه فرم `page_text` با منبع ارجاع‌دهندۀ `masjid-azam-ostadi`: `catalogue-4c7c0fc2e037` (مرعشی، ۳۸ جلد)، `catalogue-af2952129bfd` (مجلس، ۵۲)، `catalogue-86c8a806d584` (آستان قدس، ۳۰). نام‌ها: «مرعشی»، «فهرست مرعشی»؛ «مجلس»، «فهرست مجلس»؛ «آستان قدس»، «آستان قدس رضوی»، «فهرست آستان قدس»، «فهرست رضوی». گزینه‌ها: `pairs_after_name` و `volume_first`. «رضوی» تنها گذاشته نشد. «الفبایی آستان قدس 151» در اندازه‌گیری به آستان قدس خوانده نشد (عدد تنها جلد یگانه‌ای نمی‌سازد).
+- **قاعدۀ `volume_first`** ([CitationForms::READING](../app/Sources/CitationForms.php)، [BibliographyLinks::link](../app/Support/BibliographyLinks.php)): جفت «/» فقط به ترتیب «جلد/صفحه» خوانده می‌شود. بدون آن، «مرعشی 1/ 21» جلد ۲۱ ص ۱ بود. در پنل: چک‌باکس `volume_first` ([CitationFormController](../app/Http/Controllers/Admin/CitationFormController.php)).
+- **`CitationForms::bounds`:** جلدی که چند ردیف `source_volumes` دارد (آستان قدس ج ۱: ۷۴۷/۵۲۸ صفحه، ج ۲) کمینۀ صفحۀ نخست و بیشینۀ صفحۀ آخر همه را می‌گیرد. پیش‌تر ردیف آخر برنده بود. این مرزها فقط ارجاع منبع «plain» را محدود می‌کنند.
+- **[PrintedPage](../app/Support/PrintedPage.php):**
+  - `marks()` به هر نشان `work` می‌دهد: `work_id` نسخه یا شناسۀ اثر. همچنین `$carried` را برمی‌گرداند: اثر یگانۀ مدخل‌هایی با `page_start < page`. `find()` آن را در `$blocks[0]['work']` می‌گذارد.
+  - `pieces()` به هر تکۀ متن ساده `work` آخرین نشان پیش از آن را می‌دهد (نشان `catalogue` به حساب نمی‌آید)، و در آغاز بلوک `work` را.
+  - `copies()` در `find()`: ارجاع‌های بی‌`url` و بی‌`viewer` در تکه‌های دارای اثر را جمع می‌کند و دو یا سه پرس‌وجو می‌زند: کد منبع‌ها؛ `source_entries ⋈ manuscripts` (نقش `entry`، رد نشده، `work_id` دار، `page_start between p-30 and p`، `coalesce(page_end, page_start) >= p`؛ نمایۀ `source_entries_place`)؛ و نسخه‌های یگانه با `work` و `libraryRecord`. خروجی در `self::$copies["code|vol|page"][work] = [url, title]` نگه داشته می‌شود. عنوان پیوند «نسخۀ {اثر} در {کتابخانه}، ش {شماره}» است.
+  - `text($text, $author, $work)` اثر را در `self::$work` نگه می‌دارد. `prose()` پس از شاخۀ صفحۀ موجود، `<a … data-cite="copy">` به `manuscripts.show` می‌سازد.
+  - نمای [show.blade.php](../resources/views/source-pages/show.blade.php) `$p['work']` را به `text()` می‌دهد.
+  - `prose()` جلد ارجاع‌شده را در `self::$volumes["code|vol"]` و `hasPageTexts` را در `self::$paged` نگه می‌دارد (در `find()` پاک می‌شوند). `exists()` پارامتر سوم `$paged` گرفت. پیش‌تر هر ارجاع دو تا سه پرس‌وجو داشت.
+- **سنجش (`fahares_prod`):**
+  - **گذر A:** `inProse(PageMarks::strip(text), code)` روی همۀ `source_pages`. پیش و پس از فرم‌ها تنها سه جفت عوض شدند. مسجد اعظم به مرعشی: ۰ → ۱٬۰۷۰ ارجاع خوانده‌شده. به مجلس: ۰ → ۸۲۰. به آستان قدس: ۰ → ۲۰۳. پیش از فرم‌ها هیچ ارجاع «plain» به منبعی که نسخه در `source_entries` دارد در هیچ متنی نبود، پس مقصد تازه جای دیگری اثر ندارد.
+  - **گذر B:** `PrintedPage::find` + `pieces` + `text` روی ۲٬۸۶۳ صفحۀ مسجد اعظم. وضع ۲٬۰۹۳ ارجاع (مرعشی / مجلس / آستان قدس):
+
+    | وضع | مرعشی | مجلس | آستان قدس |
+    |---|---|---|---|
+    | `copy` | ۸۹۱ | ۶۲۵ | ۱۵۴ |
+    | بی نسخه از اثر | ۱۴۳ | ۱۴۸ | ۲۵ |
+    | چند نسخه از اثر | ۵ | ۱۰ | ۱۶ |
+    | بی مدخل بر صفحه | ۱۲ | ۲۰ | ۷ |
+    | بی اثر | ۱۹ | ۱۷ | ۱ |
+
+    صفحۀ متن مجلس ۰ بود. اثر مدخل ادامه‌دار ۱۶۷ پیوند افزود و هیچ پیوندی را عوض نکرد.
+  - **نمونۀ دستی:** ۳۵ پیوند، همه درست. صفحۀ ۳/۷ به ms115392، ms115397، ms327652 و ms327648 پیوند دارد. کل صفحه ۶۶ پرس‌وجو می‌زند.
+  - **کنار گذاشته:** بازگشت به `Titles::agree` ۳۵ پیوند می‌افزود (۲ مبهم)، ولی «… الجديدة» را به «… القديمة» و «حساب» و «منشآت» را به هر هم‌نامی می‌برد.
+- **آزمون:**
+  - `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work`
+  - `BibliographyLinksTest::test_a_volume_first_source_reads_a_slash_pair_volume_first`
+  - `CitationFormsTest::test_a_slash_pair_volume_first_is_turned_on_in_the_panel`
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_forms_step14_504.php < /dev/null`. دستور سه فرم می‌سازد و `CitationForms::forget()` کش را پاک می‌کند. بار دوم چیزی را عوض نمی‌کند. روی `fahares_prod` اجرا شد.
+- **اجرای تولید (۱۰ آذر ۱۴۰۵، `prod-run`):** «3 forms»، همۀ فرم‌ها ۷۶. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_504_citation_forms_before_and_run.txt`. صفحۀ ۳/۷ در سایت چهار `data-cite="copy"` دارد (ms115392، ms115397، ms327652، ms327648).
+
+### گام ۱۴.۵۰۵: ارجاع «plain» به نمایشگر، نسخه همچون نشانه؛ فرم سپهسالار
+- **[PrintedPage::prose](../app/Support/PrintedPage.php):**
+  - `self::$volumes["code|vol"]` اکنون همۀ ردیف‌های آن جلد است (`with('source')`، به ترتیب `id`). صفحۀ متن با نخستین ردیفی گرفته می‌شود که `exists()` آن صفحه را دارد.
+  - ارجاع بی‌`url` و بی‌`viewer` («plain») `image($volumes, $page)` را می‌گیرد: نخستین ردیف با `facsimile_code` و `hasPageImages()` که صفحه را در `page_first`..`page_last` (یا `page_first + pages_count - 1`) دارد. خروجی `{catalog, catalogName, volume, page}` است، مانند `SourceEntry::viewer`.
+  - ترتیب: صفحۀ متن، نمایشگر، نسخه (وقتی تصویر نیست)، متن ساده. `copy()` پس از پیوند صفحه یا نمایشگر `<a class="book-sheet__copy" data-cite="copy">نسخه</a>` می‌گذارد.
+- **[app.css](../resources/css/app.css):** `.book-sheet__copy`: برچسب کوچک گرد، `font-size: .72em`، با حاشیۀ شنگرفی. در پیش‌نمایش حدود ۲۷ پیکسل بلندی دارد.
+- **[citation_form_sepahsalar_step14_505.php](../database/data/citation_form_sepahsalar_step14_505.php):** `catalogue-0ebf22c6bcd9` با نام‌های «سپهسالار» و «فهرست سپهسالار»، ۵ جلد، `pairs_after_name` و `volume_first`. سنجش: از ۹۶ ارجاع در تکه‌های دارای اثر، `source_entries` با همان اثر در ۶۴ ارجاع جلد-صفحه در این فهرست و ۰ در `sepahsalar-motahhari` (در ترتیب صفحه-جلد هر دو ۰).
+- **سنجش (`fahares_prod`):**
+  - همۀ `source_pages`: ارجاع‌های plain به `page`، `viewer` و `none` بخش شدند. تنها `masjid-azam-ostadi` نمایشگر گرفت: مرعشی ۱٬۰۷۰، مجلس ۸۲۰، آستان قدس ۲۰۰ (۳ بی‌تصویر) و سپهسالار ۹۷. ارجاع‌های plain فنخا (دنا، مشترک پاکستان و جز آن‌ها) `none` ماندند.
+  - همۀ ۱٬۷۵۵ مسیر `catalogs/{code}/vNN/pNNNN.webp` در تولید بررسی شد و تنها `majlis/v38/p0628.webp` نبود.
+  - نمایش صفحه‌های مسجد اعظم: ۱٬۷۰۹ `book-sheet__copy` و ۰ ارجاعی که تنها به نسخه برود.
+- **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` گسترش یافت: نمایشگر با نشانه، نمایشگر بی‌نشانه، و نسخه به‌جای جلد بی‌تصویر.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan tinker database/data/citation_form_sepahsalar_step14_505.php < /dev/null`. روی `fahares_prod` اجرا شد.
+
+### گام ۱۴.۵۰۶: نقش `falsely_attributed`، رابطۀ `recension` و `works:split-adab-al-mashq`
+- **نقش:** `WorkPerson::FALSELY_ATTRIBUTED` در `ROLES` (نخستین نقش) و `PERSON_TABS` ثبت شد. این نقش جدا از `AUTHOR` است، پس `Person::authoredWorks` و `works_count` آن را نمی‌شمارند. `works/show` زیر سطر پدیدآور `data-falsely-attributed` را نشان می‌دهد. `SuggestionRegistry::personRoles` آن را از `ROLES` می‌گیرد. چرا نقش، نه مقدار تازۀ `certainty`: `certainty` روی ردیف پدیدآور است و همۀ شمارش‌ها و فهرست‌های پدیدآور باید آن را کنار می‌گذاشتند.
+- **رابطه:** `RecordRelations::WORK_TYPES['recension']` = «تحریر دیگری است از» / «تحریرهای دیگر».
+- **فرمان:** آثار با عنوان و یک نسخه پیدا می‌شوند (مفتاح 914 / سلطنتی 2221)، نه با شناسه. هر تغییر با ابزار خود سایت انجام می‌شود و در سابقه به همان شکل ثبت می‌شود (`verify` + `direct_edit`، `merge` برای `mergeWork`). ترتیب: نخست ادغام ۳۸۶، چون `MergeComparison` پدیدآور اثر ادغام‌شده را به مقصدِ بی‌پدیدآور می‌دهد، و سپس پاک‌کردن پدیدآور. رابطۀ `related` جفت در `removed_record_relations` همان سابقه نگه داشته می‌شود تا بازگرداندن آن را برگرداند. اجرای دوم: «already 9».
+- **کپی پروداکشن:** ۳۸۵ شش نسخه و ۳۸۷ سی‌ودو نسخه دارد. میرعماد `works_count` ۰، باباشاه ۱. پیشنهاد در انتظار ۶۹۰ (عنوان «آداب مشق» ← «آداب المشق») با ادغام به ۳۸۷ رفت و بی‌موضوع شد.
+- **آزمون:** `SplitAdabAlMashqTest` (۵ آزمون).
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان این دستور اجرا شود: `php artisan works:split-adab-al-mashq --apply` (اول بی `--apply`).
+- **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «4 forms»، همۀ فرم‌ها ۷۷. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_505_citation_forms_before_and_run.txt`. در صفحۀ ۳/۸ سایت دو `book-sheet__copy` و نمایشگر برای marashi ۴/۳۴۲، ۱/۳۴۹، sepahsalar ۱/۱۶۲ و majlis ۳۵/۸۳ هست.
+- **اجرای تولید (۱۱ آذر ۱۴۰۵):** پشتیبان JSON پیش از اجرا (works «آداب…مشق»، manuscripts آن‌ها، work_people، manuscript_people، work_relations، subject_work، language_work، source_entries، field_suggestions، سه شخص؛ بیشینۀ `audit_logs.id` = 215282) با `php` در کانتینر app خوانده و مستقیم روی لپ‌تاپ نوشته شد. پس از اجرا، ۹ سطر سابقه با «14.506» ثبت شد. اثر ۳۸۵ شش نسخه دارد و ۳۸۷ سی‌ودو. `works_count` میرعماد ۰ است (`is_author` 0) و باباشاه ۱. رابطۀ «related» #11199 جایش را به «recension» داد.
+
+### گام ۱۴.۵۰۷: سطر «از:» نسخه در `PrintedPage::marks`؛ فرم‌های دانشگاه در متن مسجد اعظم
+- **[PrintedPage::marks](../app/Support/PrintedPage.php):**
+  - `loadMorph` برای `Manuscript` اکنون `work.author` و `work.authors` را هم می‌گیرد (`author_id` در ستون‌های `work`).
+  - مدخل نسخه، وقتی اثرش یک پدیدآور یکتا دارد، نخستین سطر `entry_text` را که با `/^از\s*:/u` آغاز می‌شود برمی‌گزیند. اگر `names($person, …)` روی سطرِ بی «از:» و بی بخش پرانتزی درست باشد، `[$line, people.show, 'person', name, $e->id, 'work' => work_id]` به `$wanted` افزوده می‌شود. `$e->id` در کلید است، پس سطر همسان دو اثر هر کدام یک بار گرفته می‌شود.
+- **[PrintedPage::pieces](../app/Support/PrintedPage.php):** نشان `person` درست پس از نشان `work` کار عنوانِ بالا را نگه می‌دارد. سطرهای همسان به ترتیب `id` مدخل گرفته می‌شوند، نه به ترتیب چاپ. بدون این، ارجاع‌های پس از سطر نویسنده (`copies()`) برای اثر دیگری خوانده می‌شدند. نشان `person` بی عنوانِ بالا، مانند پیش، کار خود را می‌گیرد.
+- **[citation_forms_university_step14_507.php](../database/data/citation_forms_university_step14_507.php):** فرم‌های `page_text` مسجد اعظم:
+  - `catalogue-459301b5ba0f` با نام‌های «دانشگاه»، «دانشگاه تهران»، «فهرست دانشگاه» و «فهرست دانشگاه تهران»؛ ۱۷ جلد، `pairs_after_name` و `volume_first`.
+  - `catalogue-37ef5a7d7428` با نام‌های «نشریه دانشگاه» و «نشریه دانشگاه تهران»؛ ۱۳ جلد.
+  - سنجش روی `source_entries`: از ۴۳۰ ارجاع، در ۱۹۸ ارجاع مدخلی از همان اثر در همان جلد و صفحۀ `459301b5ba0f` هست، در ۷۱ ارجاع در `e745d8f70fe2` (ج ۱ تا ۷، مشکوة) و در ۱۵ ارجاع در `37ef5a7d7428`.
+  - `sourceAfter` هر نام را به یک منبع می‌دهد، پس ج ۱ تا ۷ ماند (مورد ۱۸۲). این ارجاع‌ها `plain` جلدی از `459301b5ba0f` خوانده می‌شوند که در سایت نیست، و پیوندی نمی‌گیرند.
+- **سنجش (`fahares_prod`، پس از فرم‌ها):** همۀ ۲٬۸۶۳ صفحۀ مسجد اعظم از راه `app()->handle()` نمایش داده شدند:
+  - ۲٬۱۵۱ `book-sheet__mark--person`؛ نمونۀ ۶۰تایی ۶۰ درست.
+  - ۱٬۸۶۱ `data-cite="copy"` (در گام ۱۴.۵۰۵: ۱٬۷۰۹)، که ۱۳۷ تای آن‌ها نسخۀ دانشگاه است.
+- **شمارش نام‌های ارجاع:** ریز ارجاع‌های درون [ … ] به ازای نام و «خوانده‌شده با `inProse`». از این شمارش، `CACHE_STORE=array` لازم است، چون `CitationForms` فرم‌ها را در کش پایدار نگه می‌دارد و tinker با `DB_DATABASE=fahares_prod` در غیر این صورت فرم‌های `fahares_db` را می‌خواند.
+- **آزمون:**
+  - `SourcePageViewTest::test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`
+  - `SourcePageViewTest::test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it`
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_university_step14_507.php < /dev/null`. انتظار: «6 forms». روی `fahares_prod` اجرا شد.
+- **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «6 forms»، همۀ فرم‌ها ۷۹. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_507_citation_forms_before_and_run.txt`. در سایت، `book-sheet__mark--person` در ۳/۹ سه بار هست. `title="نسخۀ … در دانشگاه، ش …"` در ۱/۲۱۸، ۱/۳۹۳، ۱/۴۰۴ و ۲/۶ دیده می‌شود.
+
+### گام ۱۴.۵۰۸: `sources:link-coverage` (مرحلۀ ۰ مورد ۱۸۳)
+- **[LinkCoverage](../app/Sources/LinkCoverage.php)::measure(Source, sample, maxPages):**
+  - **ارجاع‌ها:** متن هر صفحه، بی نشان‌های نور (`PageMarks::strip`)، با `BibliographyLinks::inProse($text, $source->code)` خوانده می‌شود، یعنی همان خواندنی که `PrintedPage::prose` در نمایش دارد. هر تکۀ دارای `cite` در یکی از این گروه‌ها شمرده می‌شود: `text` (`internal`)، `viewer`، `url`، یا `plain`.
+  - `plain_with_entries`: ارجاع plain که صفحه‌اش در منبع ارجاع‌شده مدخلی دارد، با بازۀ `page_start`..`page_end` و حداکثر ۳۰ صفحه، مانند `PrintedPage::copies`. اگر اثر جور باشد، چنین ارجاعی می‌تواند به نسخه برود.
+  - **نام‌ها:** الگوی `PAIR` یک تا چهار واژه را پیش از «N-M»، «N/M»، «N:M» یا «ج N ص M» می‌گیرد. واژه‌های `NOT_NAMES` از آغاز نام کنار می‌روند، و «ـ» تنها هم که جای خط تیره نشسته است. هر نام یک `total` و یک `read` دارد. جفتی خوانده‌شده است که جایش درون بازۀ یک تکۀ `cite` باشد.
+  - **سطرهای مدخل:** `sample` صفحه به ترتیب تصادفی ثابت (`inRandomOrder(1405)`) با `PrintedPage::find` ساخته می‌شوند. نشان‌های `work`، `manuscript` و `person` بلوک‌ها شمرده می‌شوند، در برابر `source_entries` (`role = entry`، ردنشده) که روی همان صفحه آغاز می‌شوند. منبعی که مدخل‌ها را با `source_items` نگه می‌دارد، `items` و `items_linked` می‌گیرد.
+  - `stored_links`: ردیف‌های ردنشدۀ `source_page_links` در صفحه‌های منبع.
+- **[LinkCoverageCommand](../app/Console/Commands/LinkCoverageCommand.php):** `sources:link-coverage {source?*} --sample=100 --max-pages= --top=15`. بی کد، همۀ منابعی را که `source_pages` دارند می‌سنجد. خروجی‌ها در `storage/app/coverage/`: `summary.tsv` (یا `summary-{codes}.tsv`) و `{code}.tsv` با ستون‌های `name, total, read, unread, example`.
+- **اجرا روی `fahares_prod`:** `docker exec … -e DB_DATABASE=fahares_prod -e CACHE_STORE=array fahares_app php artisan sources:link-coverage --sample=100 --top=12`. ۳۲ منبع در چند دقیقه سنجیده شدند. شمار ارجاع‌های خوانده‌شده:
+  - فنخا ۴۱٬۸۲۹ (۹٬۴۲۸ متن، ۱۸٬۱۹۰ نمایشگر، ۱۴٬۰۶۴ plain)
+  - منزوی ۱۸٬۵۳۹
+  - کحاله ۱۴٬۳۶۱
+  - طبقات الفقهاء ۹٬۹۸۲
+  - معجم التراث الکلامی ۷٬۹۹۳
+  - مسجد اعظم ۴٬۸۸۳ (۲٬۳۴۷ plain با مدخل)
+  - گلپایگانی ۳٬۶۵۸
+  - فهرست مجلس ۳٬۳۷۸
+  - الذریعة ۱۴۲ (ارجاع درونی‌اش در `source_page_links` است: ۶۱۲ مدخل در نمونه و ۵۲ پیوندخورده)
+- **آزمون:** `LinkCoverageTest::test_it_counts_the_citations_read_and_the_names_no_form_reads`.
+
+### گام ۱۴.۵۰۹: `sources:fit-citation-form` و ۲۴ شکل ارجاع
+- **[FormFit](../app/Sources/FormFit.php)::measure(citing, cited, names):**
+  - مدخل‌های `role = entry` و ردنشدۀ منبع ارجاع‌دهنده، هزارتا هزارتا خوانده می‌شوند. متن هر مدخل `entry_text`، `copy_text` و متن `sourceItem` آن است، با ی/ک یکسان، ZWNJ به‌جای فاصله و رقم لاتین.
+  - اثر مدخل: اثرِ نسخه، یا خود اثر برای مدخل `Work`.
+  - الگو: یکی از نام‌ها، بی حرف پیش و پس از آن، سپس `[\s:،,(]*`، سپس `ج` اختیاری، سپس `A [-/:] B` یا `A ، ص B`.
+  - `held()`: «اثر|جلد|صفحه» همۀ نسخه‌های آن آثار در منبع ارجاع‌شده، از `page_start` تا `page_end` و حداکثر ۳۰ صفحه، مانند `PrintedPage::copies`.
+  - هر ارجاع در یکی از چهار گروه شمرده می‌شود: `volume_first`، `page_first`، `both` یا `neither`، با پنج نمونه از هر گروه.
+- **[FitCitationFormCommand](../app/Console/Commands/FitCitationFormCommand.php):** `sources:fit-citation-form {citing} {cited} --name=…`. تنها می‌خواند و چیزی نمی‌نویسد.
+- **[citation_forms_catalogues_step14_509.php](../database/data/citation_forms_catalogues_step14_509.php):** فرم‌های `page_text` با `updateOrCreate` روی (cited، citing، context).
+  - صفحه/جلد: `['volumes' => n]`. ترتیب پیش‌فرض `BibliographyLinks::link` است، و خط تیره خوانده نمی‌شود، چون `pairs_after_name` ندارد.
+  - جلد/صفحه: `pairs_after_name` و `volume_first`.
+  - `volumes` برابر `volumes_count` منبع است، جز دانشگاه که ۱۷ است (مورد ۱۸۲).
+  - کل فرم‌ها در `fahares_prod` از ۷۹ به ۱۰۳ رسید.
+- **سنجش برازش (`fahares_prod`)، به ترتیب جلد‌اول / صفحه‌اول / هر دو / هیچ:**
+  - **گلپایگانی:**
+    - آستان قدس 112/5462/3/995
+    - سپهسالار قدیم 84/5147/0/635 (مطهری 0/6/0/5860)
+    - ملک 129/4287/0/331
+    - مجلس 46/4124/66/1129
+    - الهیات 36/5208/0/357
+    - گوهرشاد 56/4557/0/470
+    - فاضل خوانساری 36/1845/0/246
+    - دانشگاه 2/628/0/2175
+    - مرعشی 38/4681/22/679
+  - **فهرست مجلس:**
+    - مرعشی 436/4/3/609
+    - ملک 157/1/0/283
+    - آستان قدس 170/0/0/154
+    - مجلس 135/0/2/259
+    - سپهسالار 91/1/0/103
+    - دانشگاه 184/0/0/702
+    - ملی 114/1/1/162
+    - نشریه 61/0/0/376
+  - **منزوی:**
+    - مجلس 2/1772/6/822
+    - ملک 6/1734/6/630
+    - آستان قدس 0/714/0/808
+    - دانشگاه 2/1742/2/1556
+    - سپهسالار 2/862/0/424
+    - ملی 0/626/0/440
+    - نشریه 10/1040/4/2306
+  - **بی برازش:** الذریعة با هر هفت فهرست، همه «neither»؛ ملک ← دانشگاه 1/2/0/257؛ مطهری ← دانشگاه 0/0/0/1684.
+- **پس از فرم‌ها (`sources:link-coverage … --sample=0`):** ستون‌ها به ترتیب cites / plain / plain_with_entries.
+  - گلپایگانی: 11369 / 7711 / 7192
+  - فهرست مجلس: 6351 / 2973 / 2379
+  - منزوی: 35797 / 17258 / 12690
+  - نمایش ۹ صفحۀ نمونه، از هر منبع سه صفحه: پیوندها به نمایشگر مرعشی، مجلس، سپهسالار و آستان قدس رفتند، و به نسخۀ همان اثر.
+- **آزمون:** `LinkCoverageTest::test_the_fit_of_a_citation_form_is_the_order_whose_page_holds_a_copy_of_the_citing_work`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_catalogues_step14_509.php < /dev/null`. انتظار: «24 forms».
+
+### گام ۱۴.۵۱۰: بازخوانی کروشه‌های متن مسجد اعظم؛ `book-sheet__glue`؛ فرم «ملی تهران»
+- **[masjid_azam_brackets_step14_510.php](../database/data/masjid_azam_brackets_step14_510.php):** فقط صفحه‌هایی از `masjid-azam-ostadi` که دنبالۀ کروشه‌هایشان با `^(\[\])*$` نمی‌خواند دست می‌خورند. قاعده‌ها:
+  - نخست `[\[\]](\d+) [\[\]](?=\S)` به `[$1] ` بدل می‌شود («شماره ]592 ]ضمیمه» → «[592] ضمیمه»).
+  - کروشه‌ای که کنار کروشۀ دیگر است دست نمی‌خورد («][...]»).
+  - پس از «..» بسته است. پیش از «..»، اگر کروشه‌ای باز نباشد، باز است. این دو حالت وضعیت جفت‌شدن را تغییر نمی‌دهند، چون کروشۀ جای افتاده گاه بسته ندارد.
+  - پس از فاصله، آغاز سطر، «« » یا «(» و پیش از غیر فاصله، باز است. پس از غیر فاصله و پیش از فاصله، پایان متن یا «. ، ؛ : ) »» بسته است. در حالت‌های دیگر، از روی جفت‌شدن خوانده می‌شود.
+  - کروشه‌ای که بخواهد دوباره باز کند یا چیزی را ببندد که باز نیست، همان می‌ماند.
+  - روی `fahares_prod`: ۷۳ صفحه (ج ۱: ۳۲، ج ۲: ۲، ج ۳: ۹، ج ۴: ۳۰). اجرای دوم: ۰.
+  - همین قاعده با Python روی `masjid-azam_v0{1,3,4}_pages.jsonl.gz` اجرا شد (۳۲، ۹ و ۳۰ صفحه، و v05 بی تغییر). نسخۀ پیشین با نام `*_pages.before_step14_510.jsonl.gz` کنارش ماند و `MD5SUMS` به‌روز شد. متن ۷۱ صفحۀ مشترک با خروجی PHP یکی است، جز ۳/۴۰، که شماره‌های آن پیش‌تر در پایگاه داده جابه‌جا شده بود. ج ۲ پایگاه داده پروندۀ jsonl ندارد.
+- **[PrintedPage::prose](../app/Support/PrintedPage.php):** وقتی ارجاعی هم پیوند (صفحه یا نمایشگر) دارد و هم `book-sheet__copy`، این دو در `<span class="book-sheet__glue">` قرار می‌گیرند. نشانه‌های آغاز بخش بعدی (`/^[\]).،؛:»!؟]*/u`) هم درون همان span می‌روند. [app.css](../resources/css/app.css): `.book-sheet__glue { white-space: nowrap; }`.
+- **[citation_form_melli_step14_510.php](../database/data/citation_form_melli_step14_510.php):** فرم `page_text` برای `catalogue-b9897ff5222f` با نام‌های «ملی تهران» و «فهرست ملی تهران»، ۳۰ جلد، با `pairs_after_name` و `volume_first`. جلدهای تصویردار (`facsimile_code` `melli`) نمایشگر را باز می‌کنند و `copy()` برچسب نسخه را می‌دهد (در ۱/۲۱۸: «ملی، ش ۱۱۹۵»).
+- **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` اکنون span و «،» درون آن را هم می‌سنجد.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان متن صفحه‌های مسجد اعظم و `source_citation_forms`، این دو دستور به ترتیب اجرا شوند: `php artisan tinker database/data/masjid_azam_brackets_step14_510.php < /dev/null` («73 pages changed») و `php artisan tinker database/data/citation_form_melli_step14_510.php < /dev/null` («7 forms»).
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «24 forms; 103 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_509_citation_forms_before_and_run.txt`. در سایت، ۶/۳۳۳۷ گلپایگانی، ۲۹/۳۲۶ فهرست مجلس و ۳/۲۰۳۵ منزوی هر کدام ۱۳ یا ۱۴ `data-cite` دارند، با نمایشگر فهرست‌های تازه.

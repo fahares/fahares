@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * A person or institution thanked on the «سپاس‌گزاری» page (step 14.499). The admin enters each one in the panel;
  * only visible ones are shown, so a name waits there until its owner has agreed to be named.
- * Within a category the order is the admin's: a new one goes to the top.
+ * One may belong to several categories (step 14.501); the page shows it once, with them as labels (step 14.503). The order is the admin's, one
+ * order for the whole list: a new one goes to the top.
  */
 class Acknowledgment extends Model
 {
@@ -27,6 +28,7 @@ class Acknowledgment extends Model
     protected function casts(): array
     {
         return [
+            'categories' => 'array',
             'helped_on' => 'date',
             'is_visible' => 'boolean',
             'position' => 'integer',
@@ -43,8 +45,14 @@ class Acknowledgment extends Model
         return $query->where('is_visible', true);
     }
 
-    public function getCategoryLabelAttribute(): string
+    public function inCategory(string $category): bool
     {
-        return self::CATEGORIES[$this->category] ?? $this->category;
+        return in_array($category, $this->categories ?? [], true);
+    }
+
+    /** @return list<string> the labels of its categories, in the page's order */
+    public function getCategoryLabelsAttribute(): array
+    {
+        return array_values(array_filter(self::CATEGORIES, fn ($key) => $this->inCategory($key), ARRAY_FILTER_USE_KEY));
     }
 }

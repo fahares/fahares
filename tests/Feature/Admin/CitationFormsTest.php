@@ -163,6 +163,22 @@ class CitationFormsTest extends TestCase
         $this->actingAs($this->admin)->get(route('admin.sources.citations.edit', [$dharia, $form]))->assertOk()->assertSee('name="pairs_by_fit" value="1" class="accent-cinnabar" checked', false);
     }
 
+    public function test_a_slash_pair_volume_first_is_turned_on_in_the_panel()
+    {
+        $dharia = $this->source('dharia', 'الذریعة الی تصانیف الشیعة', 26);
+        $this->artisan('sources:import-citation-forms')->assertSuccessful();
+        $form = SourceCitationForm::sole();
+        $values = ['context' => 'bibliography', 'citing_source_id' => '', 'names' => '', 'regex' => $form->regex, 'volumes' => 26, 'pairs_after_name' => 1, 'volume_first' => 1];
+
+        // step 14.504: «مرعشی 16/ 275» of the Masjid-e A'zam catalogue, volume 16
+        $this->actingAs($this->admin)->put(route('admin.sources.citations.update', [$dharia, $form]), $values)->assertRedirect(route('admin.sources.show', $dharia));
+        $this->assertSame(['volumes' => 26, 'pairs_after_name' => true, 'volume_first' => true], $form->fresh()->options);
+        $this->actingAs($this->admin)->get(route('admin.sources.show', $dharia))->assertOk()->assertSee('جلد پیش از صفحه، با «/» هم');
+        $this->actingAs($this->admin)->get(route('admin.sources.citations.edit', [$dharia, $form]))->assertOk()->assertSee('name="volume_first" value="1" class="accent-cinnabar" checked', false);
+        $this->actingAs($this->admin)->put(route('admin.sources.citations.update', [$dharia, $form]), ['volume_first' => 0] + $values);
+        $this->assertSame(['volumes' => 26, 'pairs_after_name' => true], $form->fresh()->options);
+    }
+
     public function test_no_form_is_saved_before_the_config_patterns_are_imported()
     {
         $dharia = $this->source('dharia', 'الذریعة الی تصانیف الشیعة', 26);

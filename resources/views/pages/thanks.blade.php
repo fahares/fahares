@@ -23,34 +23,38 @@
         <div class="post-body">{!! $page->body_html !!}</div>
     @endif
 
-    {{-- the acknowledgments, by category (step 14.499) --}}
-    @foreach($groups as $key => $group)
-        <section id="{{ $key }}" class="space-y-3 scroll-mt-24">
-            <h2 class="rubric text-lg">{{ $group['label'] }}</h2>
-            <ul class="divide-y divide-line border-y border-line">
-                @foreach($group['items'] as $item)
-                    <li class="py-3 space-y-1">
-                        <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                            @if($item->url)
-                                <a href="{{ $item->url }}" class="font-bold text-ink hover:text-cinnabar" @if(str_starts_with($item->url, 'http')) rel="noopener" target="_blank" @endif>{{ $item->name }}</a>
-                            @else
-                                <span class="font-bold text-ink">{{ $item->name }}</span>
-                            @endif
-                            @if($item->title)
-                                <span class="text-sm text-muted">{{ $item->title }}</span>
-                            @endif
-                            @if($item->helped_on)
-                                <span class="ms-auto text-xs text-muted whitespace-nowrap">@jdate($item->helped_on, 'MMMM y')</span>
-                            @endif
-                        </p>
-                        @if($item->description)
-                            <p class="text-sm leading-7 text-ink/90">{{ $item->description }}</p>
+    {{-- the acknowledgments, each once with its categories (steps 14.499, 14.503) --}}
+    @if($items->isNotEmpty())
+        <ul class="divide-y divide-line border-y border-line">
+            @foreach($items as $item)
+                <li id="ack{{ $item->id }}" class="py-4 space-y-1.5">
+                    <p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        @if($item->url)
+                            <a href="{{ $item->url }}" class="font-bold text-ink hover:text-cinnabar" @if(str_starts_with($item->url, 'http')) rel="noopener" target="_blank" @endif>{{ $item->name }}</a>
+                        @else
+                            <span class="font-bold text-ink">{{ $item->name }}</span>
                         @endif
-                    </li>
-                @endforeach
-            </ul>
-        </section>
-    @endforeach
+                        @if($item->title)
+                            <span class="text-sm text-muted">{{ $item->title }}</span>
+                        @endif
+                        @if($item->helped_on)
+                            <span class="ms-auto text-xs text-muted whitespace-nowrap">@jdate($item->helped_on, 'MMMM y')</span>
+                        @endif
+                    </p>
+                    @if($item->category_labels)
+                        <p class="flex flex-wrap gap-1.5">
+                            @foreach($item->category_labels as $categoryLabel)
+                                <span class="text-xs px-2 py-0.5 rounded-sm border border-line text-muted">{{ $categoryLabel }}</span>
+                            @endforeach
+                        </p>
+                    @endif
+                    @if($item->description)
+                        <p class="text-sm leading-7 text-ink/90">{{ $item->description }}</p>
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+    @endif
 
     <p class="pt-2 text-sm text-muted">
         اصلاح‌ها و تعلیقه‌هایی که پژوهشگران بر داده‌های فهارس فرستاده‌اند و پذیرفته شده، در صفحۀ

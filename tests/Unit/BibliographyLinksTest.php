@@ -357,6 +357,55 @@ class BibliographyLinksTest extends TestCase
         // a name after «و» is no pair of the book before it
         $this->assertSame([['69/13', 'dharia', 13, 69]], $cites('الذریعة 69/13 و مشترک 46/7', 'monzavi'));
     }
+
+    public function test_a_dash_pair_after_a_name_in_a_page_text()
+    {
+        $cites = fn (string $text) => array_map(fn ($s) => [$s['text'], $s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_values(array_filter(BibliographyLinks::inProse($text, 'masjid-azam-ostadi'), fn ($s) => isset($s['cite']))));
+
+        config(['bibliography.sources.dharia.pairs_by_fit' => true]);
+        \App\Sources\CitationForms::forget();
+        try {
+            // step 14.502: the Masjid-e A'zam catalogue's «ذریعه 6-240», volume and page, read as in a bibliography line
+            $this->assertSame([['6-240', 'dharia', 6, 240], ['302', 'mushar-ar', 1, 302]],
+                $cites('[ذریعه 6-240، مرعشی 3-2، مجلس 25-318، مشار عربی: 302].'));
+            $this->assertSame([['3-404', 'dharia', 3, 404], ['23-200', 'dharia', 23, 200]], $cites('[الذریعه 3-404]. [الذریعه 23-200، آستان قدس 14-584]'));
+            // the pairs after it, joined by «،»; a pair whose orders both fit is not read
+            $this->assertSame([['3-432', 'dharia', 3, 432], ['13-368', 'dharia', 13, 368]], $cites('الذریعة 3-432، 13-368'));
+            $this->assertSame([], $cites('ذریعه 6-20'));
+            // «page/volume» and a dash after it, as before
+            $this->assertSame([['240/6', 'dharia', 6, 240]], $cites('ذریعه 240/6-241'));
+            // a range of columns: the first one's
+            $this->assertSame([['624-625', 'mushar-ar', 1, 624]], $cites('مشار عربی 624-625'));
+            $this->assertSame([['871-96', 'mushar-ar', 1, 871]], $cites('مشار عربی 871-96'), 'a range written short');
+            $this->assertSame([], BibliographyLinks::citations('مشار عربی 871-96'), 'as before in a bibliography line');
+        } finally {
+            config(['bibliography.sources.dharia.pairs_by_fit' => null]);
+            \App\Sources\CitationForms::forget();
+        }
+    }
+    public function test_a_volume_first_source_reads_a_slash_pair_volume_first()
+    {
+        $cites = fn (string $text) => array_map(fn ($s) => [$s['text'], $s['cite']['volume'], $s['cite']['page']],
+            array_values(array_filter(BibliographyLinks::inProse($text, 'masjid-azam-ostadi'), fn ($s) => isset($s['cite']) && $s['cite']['source'] === 'test-marashi')));
+        $marashi = ['pattern' => 'مرعشی', 'label' => 'فهرست مرعشی', 'volumes' => 38, 'pairs_after_name' => true, 'plain' => ['first_pages' => [], 'last_pages' => []]];
+
+        config(['bibliography.sources.test-marashi' => $marashi]);
+        \App\Sources\CitationForms::forget();
+        try {
+            // Fankha's «page/volume»: «1/ 21» is volume 21
+            $this->assertSame([['1/ 21', 21, 1], ['3-2', 3, 2]], $cites('[مرعشی 1/ 21، مرعشی 3-2]'));
+            // step 14.504: the Masjid-e A'zam catalogue writes the volume first, with a dash or a slash
+            config(['bibliography.sources.test-marashi.volume_first' => true]);
+            \App\Sources\CitationForms::forget();
+            $this->assertSame([['1/ 21', 1, 21], ['16/ 275', 16, 275], ['3-2', 3, 2]], $cites('[مرعشی 1/ 21، مرعشی 16/ 275، مرعشی 3-2]'));
+            $this->assertSame([], $cites('مرعشی 275/16'), 'no volume 275');
+        } finally {
+            config(['bibliography.sources.test-marashi' => null]);
+            \App\Sources\CitationForms::forget();
+        }
+    }
+
     public function test_monzavi_nuskhe_opens_the_page_viewer_by_the_page_whatever_volume_fankha_names()
     {
         $cites = fn (string $entry) => array_map(fn ($c) => [$c['source'], $c['volume'], $c['page']], BibliographyLinks::citations($entry));

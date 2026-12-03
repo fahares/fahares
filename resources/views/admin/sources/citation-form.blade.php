@@ -101,6 +101,11 @@
                         <input type="checkbox" name="pairs_by_fit" value="1" class="accent-cinnabar" @checked($val('pairs_by_fit', ! empty($o['pairs_by_fit'])))>
                         پس از نام، جفت «:» یا «-» به هر دو ترتیب می‌آید و به ترتیبی خوانده می‌شود که با جلدها جور است: «۱۵: ۲۷۶»، «۳۸۷: ۴»
                     </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="hidden" name="volume_first" value="0">
+                        <input type="checkbox" name="volume_first" value="1" class="accent-cinnabar" @checked($val('volume_first', ! empty($o['volume_first'])))>
+                        «/» هم جلد را پیش از صفحه می‌آورد: «۱۶/ ۲۷۵» جلد ۱۶، ص ۲۷۵
+                    </label>
                 </div>
             </div>
             <p class="text-xs text-muted leading-6 -mt-2">
