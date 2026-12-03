@@ -15860,6 +15860,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نمایش ۹ صفحۀ نمونه، از هر منبع سه صفحه: پیوندها به نمایشگر مرعشی، مجلس، سپهسالار و آستان قدس رفتند، و به نسخۀ همان اثر.
 - **آزمون:** `LinkCoverageTest::test_the_fit_of_a_citation_form_is_the_order_whose_page_holds_a_copy_of_the_citing_work`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_catalogues_step14_509.php < /dev/null`. انتظار: «24 forms».
+
 ### گام ۱۴.۵۱۰: بازخوانی کروشه‌های متن مسجد اعظم؛ `book-sheet__glue`؛ فرم «ملی تهران»
 - **[masjid_azam_brackets_step14_510.php](../database/data/masjid_azam_brackets_step14_510.php):** فقط صفحه‌هایی از `masjid-azam-ostadi` که دنبالۀ کروشه‌هایشان با `^(\[\])*$` نمی‌خواند دست می‌خورند. قاعده‌ها:
   - نخست `[\[\]](\d+) [\[\]](?=\S)` به `[$1] ` بدل می‌شود («شماره ]592 ]ضمیمه» → «[592] ضمیمه»).
