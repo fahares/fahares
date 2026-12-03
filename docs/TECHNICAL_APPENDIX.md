@@ -16273,6 +16273,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **شناسه‌ها:** کتابخانه #۱۰۵۳ با ۳۳۵ نسخه. منبع `fihrist` اکنون ۹۴۷ مأخذ دارد (۳۲۲ + ۲۹۰ + ۳۳۵). Minasian 33 #۳۳۵۸۹۶، Minasian 119 #۳۳۵۹۵۷، Minasian 142 #۳۳۵۹۶۸.
   - **سنجش در fahares.net:** سه نسخه، `/libraries/1053` (با نشان)، `/sources/fihrist` (با `data-linked-library`) و `/sources/fihrist?library=1053` پاسخ ۲۰۰ دادند. `storage/logs` کانتینر پرونده‌ای نداشت.
 
+
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
 - **مدل:** `Person::AUTHORITIES` (viaf، wikidata، lc: برچسب و الگوی نشانی) و `Person::authorityLinks()`. صفحۀ شخص (`people/show`) پیوندها را کنار «شناسۀ فهارس» می‌گذارد (`data-authority`).
@@ -16451,3 +16452,52 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹.
   2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
+
+### گام ۱۴.۵۲۶: انجمن پادشاهی آسیایی (`fihrist-ras.json`)؛ عنوان از پرونده‌های مرجع؛ عنوان فارسی برای عنوان لاتین
+- **پرونده‌ها:** `../fahares-sources/fihrist/ras/` (۶۵۲ XML، ۶۹۴ قلم)، `authority/` (`works_base.xml` و `persons_base.xml` از commit `53baa404`)، `authority.py`، `apply_titles.py`، `ras-latin-titles.tsv` و `ras-latin-titles-fa.tsv`، `overrides-ras.tsv` (۷۹ تصمیم)، `translit_match.py` (آزموده و کنار گذاشته)، و `ras-entries.raw.json` و `ras-entries.json`.
+- **کتابخانه:** `uk-london-royal-asiatic-society`، «انجمن پادشاهی آسیایی»، لندن، بریتانیا، «کتابخانۀ انجمن پادشاهی آسیایی بریتانیا و ایرلند».
+- **شماره (`shelfmark()`):**
+  - «CODRINGTON/READE NO 40. BOX 18.» ← «Codrington-Reade 40». «/» آن را رسالۀ یک مجلد می‌خواند و جعبه جای نگهداری است.
+  - «CODRINGTON/READE ELLIS NO 20 (1)» ← «Codrington-Reade Ellis 20(1)».
+  - «RAS Persian 114 (1).» ← «RAS Persian 114(1)»، و «RAS Persian 11. BOX 5» ← «RAS Persian 11».
+  - ۹۴۷ شمارۀ کتابخانه‌های پیشین بی‌تغییر ماند و شماره‌ها در هر مجموعه یکتا هستند.
+- **خواننده (`parse_tei.py`):**
+  - **برگ:** «Folios 277» (`\bfolios\s+(\d+)`).
+  - **سطر:** وقتی `<layout>` نیست، از `layoutDesc` («27 lines on a page»).
+  - **تاریخ هجری:** در `origDate[@calendar="#Hijri-qamari"]`، سال بیش از ۱۴۵۰ پذیرفته نمی‌شود و `@when` به کار می‌رود (RAS Arabic 57: متن «1717»، when «1129»). `hijri_in_words` سال را از متن `origin` بی `origDate` می‌خواند («A.H. 996»، «Last day of Jumada I A.H. 996»، «25 Shawwal 1224»)، و سال سموت و میلادی را نمی‌گیرد.
+  - **نتیجۀ تاریخ:** تاریخ هجری از ۸۵ به ۳۰۲ قلم رسید. در ایتون یک قلم، ECOM 6 («Rajab 1741»)، دیگر سال هجری نمی‌گیرد. کینگز کالج و Wadham بی‌تغییر ماندند.
+- **`build_import.py`:**
+  - `dimensions()` اینچ را به سانتی‌متر برمی‌گرداند (گرد به نیم) و عدد ناقص («4.75.») را رها می‌کند.
+  - خط‌های `ta_liq` (تعلیق)، `ruq_ah` و `riqa_` (رقاع) و `diwani` (دیوانی) افزوده شدند.
+- **عنوان از پرونده‌های مرجع (`authority.py`، `from_authority` در `parse_tei.py`):**
+  - برای قلمی که عنوان عربی‌نویس ندارد، صورت‌های عربی کلید اثر در `works_base.xml` به ترتیب سنجیده می‌شوند. یک صورت تنها وقتی پذیرفته می‌شود که سه همخوان نخست واژۀ نخستش با آوانویسی رکورد و با عنوان یکسان (`type="uniform"`) برابر باشد.
+  - در این سنجش، «ال» آغاز و «ة» کنار می‌روند، d و z یک دسته‌اند (ض)، و w و v انداخته می‌شوند.
+  - **نتیجه:** ۱۵۸ از ۳۳۰ عنوان. مؤلف هم همین‌گونه از `persons_base.xml` آمد: ۶۲ نام.
+  - **رد درست:** «Habib us-Siyar» با کلید `work_645` صورت نخست «احکام الدین» را نگرفت و «حبيب السير» را گرفت. «Pand-namah» با کلید «خسرو وشیرین» رد شد.
+- **عنوان فارسی برای ۱۶۴ عنوان لاتین (به خواست کاربر):**
+  - `ras-latin-titles.tsv` (شماره، زبان، آوانویسی، مؤلف، آغاز، خلاصه) به یک زیرعامل (Sonnet) داده شد.
+  - **خروجی:** `ras-latin-titles-fa.tsv` با ۹۹ `title`، ۶۱ `description` و ۴ `unsure`.
+  - **بازبینی:** همه خوانده شد. `FIXES` در `apply_titles.py` چهار مورد را اصلاح کرد: «رساله در بیان اطعمه…»، «انوارنامه»، «[فرهنگ پشتو به فارسی]» و «منتخب اللغات دانکنی».
+  - `apply_titles.py` عنوان‌ها را پیش از تطبیق در `ras-entries.json` می‌نشاند (`title_from = manual-*`). توضیح و نامطمئن کروشه می‌گیرند.
+- **تطبیق (`match_works.py`):**
+  - **عنوان کروشه‌دار:** روش `description`، اثر تازه، بی جست‌وجوی عنوان و بی کلید.
+  - **شتاب:** واژه‌نامۀ `by_word` (هر واژۀ عنوان) و `by_first` (نخستین واژۀ عنوان دوواژه‌ای و بیشتر). نامزدهای «واژه‌ها» تنها از اشتراک و اجتماع آن‌ها گرفته می‌شوند، با همان شرط پیشین. اجرای ایتون، Wadham یا RAS در حدود یک دقیقه است، بیشترش خواندن `works.tsv`.
+  - **`translit_match.py`:** آوانویسی LC را با `works.transliteration` می‌سنجید. از ۱۷۲ عنوان لاتین تنها ۱۲ برابر یافت، پس به کار گرفته نشد.
+  - **نتیجه:** ۲۱۶ کلید، ۷۰ عنوان و مؤلف، ۲۴ واژه‌ها، ۱۳ تنها عنوان، ۵ دیگر و ۷۱ دستی، یعنی ۳۹۹ نسخه زیر اثر موجود. ۶۵ توضیح، ۱۹۱ بی‌همتا، ۲۰ مؤلف دیگر، ۱۱ چندنامزدی بی مؤلف و ۸ دستی، یعنی ۲۹۵ نسخه زیر ۲۷۴ اثر تازه.
+- **`overrides-ras.tsv`:**
+  - **کلید نادرست:** «عمل صالح» (`amal-e-saleh-v22-2708`؛ کلید Fihrist از آنِ «گلشان»).
+  - **شرح الکافی مازندرانی:** `s-u-kafi-v20-855`.
+  - **«منتخب اللغات» رشیدی:** `mn-ul-lugat-i-sahjahani-v31-2198` (RAS Arabic 41 و Ellis Persian 24).
+  - **۶۱ همانندی که با دست یافته شد،** از جمله منهج الصادقین (۳)، نزهة الارواح فارسی (۴)، الکافی، الاستبصار، خریدة العجائب (۲)، انشای هرکرن (۳)، جامع الحکایات (۴)، تزوک تیموری (۲)، و نگارستان جوینی (۲).
+  - **شش دیوانِ «دیوان»:** جامی (۳)، فصیحی، ناصر علی و سلمان ساوجی.
+  - **«تاریخ بخارا»:** ترجمۀ نرشخی (`tarix-e-boxara-t-v6-1347`).
+  - **`new` در برابر عنوانِ تنها:** شرح الفیه، مینوی خرد، منهاج الیقین، همیشه بهار (۲)، هزار و یک شب، و شاهجهان‌نامۀ بی مؤلف.
+  - **`new!`:** ترجمۀ ترکی فتوح الشام.
+- **`fihrist_eton_date_step14_526.php`:** ECOM 6 «1741ق» ← «1741م». روی `fahares_prod`، `copy_date_hijri_year` را ۱۱۵۳ و بازه را ۱۱۵۳ تا ۱۱۵۴ گرفت. `$undo` آن را برگرداند.
+- **رونوشت:** `fahares-backup.sh db` ← `fahares-db-20261203-194107`، و `refresh-prod-copy --yes`. رونوشت ۷۲٬۲۵۷ اثر و ۳۲۴٬۵۶۹ نسخه دارد، که ۹۴۷ تای آن از Fihrist است. با `works.tsv` و `people.tsv` تازه، تصمیم‌ها تغییری نکرد.
+- **تمرین (`fahares_prod`):**
+  - خشک: «create: 694 copies (399 under existing works, 295 under new works, 274 works)».
+  - اجرا: «694 copies made (295 under new works, 274 works)» در ۲ دقیقه و ۵۰ ثانیه. خشک دوم «694 unchanged».
+  - کتابخانه #۱۰۵۴. Codrington-Reade 4 «[دعاهای روزهای هفته]»، Codrington-Reade 40 (روضة الصفا، 996ق، ۲۷۷ برگ، ۲۷ سطر)، RAS Persian 114(1) (تاریخ اکبری، 1146ق، ۲۴×۴۲٫۵سم)، RAS Persian 277 (دیوان جامی)، `/libraries/1054`، `/sources/fihrist?library=1054` و صفحۀ ۴۰ منبع پاسخ ۲۰۰ دادند.
+  - `--undo`: ۷۲٬۲۵۷ اثر، ۳۲۴٬۵۶۹ نسخه، و ۹۴۷ مأخذ Fihrist ماند.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل (`< /dev/null` کنار `docker exec`، پیش از `|`)، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-ras.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_date_step14_526.php < /dev/null`.
