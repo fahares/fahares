@@ -16422,3 +16422,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `LinkPageRefsTest::test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings`. پیش از آن، شمار `source_page_links` با `kind = holding` در صفحه‌های أهل البيت گرفته شود. امروز صفر است.
 - **اصلاح `clause`:** در `ahl-al-bayt.holdings` و `ahl-al-bayt.contextual` (گام ۱۴.۵۲۵)، `و?ال?اخری` به `(?:و\s*)?(?:ال)?اخری` تغییر کرد. پوشش أهل البيت 1589 شد (پیش‌تر 1591). رونوشت محلی `fahares_prod` دوباره تازه شده بود، پس پروندۀ ۱۴.۵۲۵ پیش از سنجش دوباره روی آن اجرا شد.
+
+### گام ۱۴.۵۳۰: `sources:tie-items-by-title`
+- **[TieItemsByTitleCommand](../app/Console/Commands/TieItemsByTitleCommand.php):**
+  - `Titles::key` هر مدخل (`kind = entry`) با `Titles::key` عنوان اصلی و عنوان پاک هر اثر سنجیده می‌شود. آثار ۲۰٬۰۰۰تا ۲۰٬۰۰۰تا خوانده می‌شوند.
+  - مدخل بسته می‌شود اگر از آثار هم‌کلید، دقیقاً یکی `author_id` داشته باشد و `ItemMatcher::authorHits(name, سطر دوم) >= 2` باشد.
+  - **ردیف پیوند:** `source_entries` با `legacy_type = title_author_tie` و `legacy_id = item id`؛ `role` برابر entry، `origin` برابر match، `match_method` برابر `title_author_line`، `confidence` برابر 80، و `status` بررسی‌نشده؛ همراه `entry_text`، مگر آن‌که متن ویرایش شده باشد.
+  - اگر ردیف دیگری مدخل را به همان اثر بسته باشد، دست نمی‌خورد (kept). ردیفی که کسی بررسی کرده هم کنار گذاشته می‌شود.
+  - **پیوند مؤلف (`authorLinks`):** `source_page_links` با `kind = author` و `target_type` برابر Person، روی صفحۀ آغاز مدخل. `offset` برابر جای نخستین `span` در متن آن صفحه است. پیوندهای ردشده می‌مانند و باقی از نو ساخته می‌شوند.
+  - **`authorSpan`:** پس از «لل» یا «ل»، تا یکی از این‌ها: «المتوفّى»، «المتوفی»، «المعروف»، «مؤلّف»، «المولود»، «نزيل»، «من أعلام»، `.`، `(`، `[`، `:`، یا رقم. اگر بیش از ۹۰ نویسه باشد، در مرز واژه بریده می‌شود.
+  - نمایش: `book-sheet__mark--person-guess` با `data-noor="author"`.
+- **اجرا روی `fahares_prod`:** «14 of 856 entries tie»؛ سپس «10 tied, 4 kept as they were, 13 author lines linked». ۱/۸۵ سرعنوان را به `/works/14211` و سطر مؤلف را به `/people/17543` می‌برد.
+- **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
