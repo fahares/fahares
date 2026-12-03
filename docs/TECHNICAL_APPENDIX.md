@@ -16108,6 +16108,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   6. `tinker database/data/citation_forms_ahl_al_bayt_step14_515.php < /dev/null`، پس از `absent_sources_step14_520.php`
   7. `scout:import "App\Models\SourceItem"`
   8. پاک کردن `/tmp/ahl`
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`، پس از استقرار batch389، به خواست کاربر):**
+  - **پشتیبان:** با tinker، شامل ردیف منبع #۱۰۰۳۰۲، جلد #۱۰۰۰۶۵۱ (بی `facsimile_code`)، ۱۸ مأخذ آن، ۰ صفحه، ۰ مدخل، ۱۸۱ شکل و ۲۴۰ منبع. پرونده `fahares-sources/backups/step13/ahl_al_bayt_before_step14_515.json` است (۱۱۰ کیلوبایت).
+  - **`sources:backfill --only=registry`:**
+    - «volumes given pages 21». جلد `ahl-al-bayt` پوشه و ص ۱ تا ۶۶۸ را گرفت.
+    - ۲۰ جلد دیگر از منابع گام ۱۴.۵۱۹ بودند (bregel، hilli، mujam-tarikh، mushtarak-pakistan، shamil-hadith و shaykhi)، که شاخه‌شان بر این شاخه ساخته شده بود و در همان انتشار آمد. برنامۀ آن گام هم همین فرمان را داشت.
+    - تصویرهای آن منابع از پیش روی سرور بودند (مثلاً mujam-tarikh ۵٬۰۳۶ و shamil-hadith ۱٬۸۵۷). به جلسۀ آن گام خبر داده شد.
+  - **ورود متن:** `01.jsonl.gz` و `01.entries.jsonl.gz` با `tar | prod-run` به `/tmp/ahl` رفتند، با md5 یکسان. `import-pages` ۷۲۴ صفحه ذخیره کرد و `segment` «created 856» داد.
+  - **`link-items --near`:** «created 17»، با همان روش‌های تمرین.
+  - **شکل‌ها:** «18 forms; 199 in all». منابع گام ۱۴.۵۲۰ در تولید بودند، پس هیچ شکلی رد نشد.
+  - **`scout:import "App\Models\SourceItem"`:** تا شناسۀ ۳۵۱۸۷۴. سپس `/tmp/ahl` پاک شد.
+  - **وارسی در fahares.net:**
+    - `/sources/ahl-al-bayt`، ص ۱۷ و ۳۶۱، و اثرهای ۴۹۱۷۴ و ۶۲۹۷۶ پاسخ ۲۰۰ دادند.
+    - ص ۱۷ ارجاع‌ها را به `/sources/zirikli/6/page/297` و `7/page/70` پیوند می‌دهد.
+    - ص ۳۶۱ «أحمد بن حنبل» را دارد که از قائمیه بازگردانده شد. نشانی قائمیه و eshia در HTML نیست.
+    - صفحۀ اثر ۴۹۱۷۴ به `ahl-al-bayt/1/361-2` (مدخل ۵۵۸) پیوند دارد.
+  - **ارجاع‌های مانده:** به گام ۱۴.۵۲۴ جلسۀ author-lines-links سپرده شد (۲۷ کتاب بی‌ردیف و ۱۸ شکل). پروندۀ آن گام پس از پروندۀ این گام اجرا می‌شود.
 
 ### گام ۱۴.۵۱۸: ۲۰ شکل ارجاع برای فهرستگان حدیث، معجم التراث الکلامی و طبقات الفقهاء
 - **[citation_forms_hadith_kalam_step14_518.php](../database/data/citation_forms_hadith_kalam_step14_518.php):** فرم‌های `page_text` با `updateOrCreate` روی (cited، citing، context). سه گونه:
@@ -16187,9 +16203,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرای دوم:** registry بی «volumes given pages»، و set-facsimiles «0 created, 0 updated, 278 unchanged». منبع تازه‌ای ساخته نشد.
   - **صفحه‌های نمونه:** ۵۰ صفحۀ اثر و نسخۀ ارجاع‌دهندۀ تصادفی پاسخ ۲۰۰ دادند. ۲۵ صفحه پیوند برگه داشتند، و ۲۵ دیگر ارجاع به جلدی بی‌تصویرند (۲۴ مشترک پاکستان).
   - **`sources:link-coverage catalogue-8ebe2ad8f35a`:** ۹۴ ارجاع خوانده شد (برگه ۸۹). نام‌های خوانده‌نشدۀ پرتکرار «التراث العربی» (۱۵) و «فهرست مرعشی» (۷) هستند.
-- **پروداکشن:** در انتظار است:
-  1. انتقال ۱۲٬۵۶۱ تصویر (۱٫۴ گیگابایت) به `catalogs/`.
-  2. پس از استقرار: `sources:backfill --only=registry`، `catalogs:set-facsimiles` و `sources:import-pages damghan /tmp/damghan-v01.jsonl.gz --volume=1`.
+- **پروداکشن (۱۲ آذر ۱۴۰۵، به تأیید کاربر):**
+  - **انتقال تصویرها:** ۱۲٬۵۶۱ تصویر با `tar | ssh fahares-app` در شش جریان رفت. سه جریان معجم التاریخ در میانه بریده شد (Connection reset)، و دور دوم ۲۳۸ پروندۀ مانده را فرستاد. فهرست نام و اندازۀ هر ده پوشه در دو سو یکسان است.
+  - **`sources:backfill --only=registry`:** پس از استقرار batch389، جلسۀ گام ۱۴.۵۱۵ آن را اجرا کرد («volumes given pages 21»). جلدهای برگل، الحلی، معجم التاریخ، مشترک پاکستان ج ۳، الفهرس الشامل و مشایخ ج ۲ صفحه گرفتند. منبع تکراری ساخته نشد، و جلدهای بروجردی، ریو و مجمع در منبع خود ماندند. پس اجرای دوباره لازم نبود.
+  - **پشتیبان:** همۀ ردیف‌های `sources`، `source_volumes` و `catalog_volumes`، پس از همان اجرا. پرونده `../fahares-sources/backups/step13/step14_519_sources_volumes_before.json` است (md5 `107547067a88eb58d5e251e7b14b4c97`).
+  - **`catalogs:set-facsimiles`:** نخست اجرای آزمایشی، سپس اجرای اصلی؛ «0 created, 8 updated, 270 unchanged»، مانند تمرین.
+  - **`sources:import-pages damghan … --volume=1`:** «410 pages saved». پرونده در قفل `prod-run` فرستاده و پس از ورود از `/tmp` پاک شد.
+  - **وارسی:**
+    - صفحه‌های منابع و صفحۀ متن دامغان پاسخ ۲۰۰ دادند.
+    - `api/page-images` بازۀ هر جلد را می‌دهد، با بخش‌های مشترک پاکستان ج ۳.
+    - صفحه‌های اثر ۲۷۱۷۰، ۴۱۶۶۸، ۱۳۰۱۴ و ۴۲۰۴۶ پیوند برگۀ ریو، الحلی، معجم التاریخ و الفهرس الشامل را دارند.
+    - `laravel.log` خطایی ندارد.
   - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
@@ -16239,6 +16263,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo`: اثرها ۷۲٬۱۲۵ و نسخه‌ها ۳۲۴٬۲۳۴، و ۶۱۲ مأخذ Fihrist ماند.
 - **برگ‌های ۲۱ نسخۀ ایتون:** `database/data/fihrist_eton_folios_step14_521.php` شمار برگ را تنها برای نسخه‌ای می‌نویسد که `folios` آن تهی است. با `$undo = true` همان شمارها را تهی می‌کند. روی `fahares_prod`: «written: 21 of 21»، اجرای دوم «written: 0 of 21»، و `$undo` «emptied: 21 of 21».
 - **اجرا در تولید، پس از انتشار (کاربر تأیید کرد):** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wadham.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_folios_step14_521.php < /dev/null`.
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `cb3642e3`):**
+  - هر دو پروندۀ داده روی سرور با شاخه برابر بودند (md5 `22174ce3…` و `3ecf50e8…`).
+  - **پشتیبان کامل:** `~/backups/before_step14_521_wadham_20261203_1749.sql.gz` روی میزبان. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `afed11e433dfd61e74343db69a47044f`.
+    - تلاش نخست پرونده‌ای ۲۰ بایتی ساخت، چون `< /dev/null` به `gzip` رسید نه به `docker exec`. این پیش از ورود دیده و پاک شد.
+    - درس: `< /dev/null` پیش از `|` و کنار `docker exec` می‌آید، و پیش از هر ورود اندازه و «Dump completed» سنجیده می‌شود.
+  - **با `prod-run`:** خشک «create: 335 copies (195 under existing works, 140 under new works, 132 works)»، همانند تمرین. اجرا «335 copies made (140 under new works, 132 works), 0 unchanged.». خشک دوم «335 unchanged». سپس برگ‌های ایتون: «written: 21 of 21» (ECOM 1 اکنون ۱۲۰ برگ دارد).
+  - **نشان:** `1053-wadham.png` (۱۰۰۰×۳۳۰، md5 `d998d70aece942589641f8d35e000b95`) با `tar | prod-run` و `storeLogo` ثبت شد: `libraries/logos/library_1053_1796308545.png`، با `logo_on_dark = false`. `/tmp` کانتینر پاک است.
+  - **شناسه‌ها:** کتابخانه #۱۰۵۳ با ۳۳۵ نسخه. منبع `fihrist` اکنون ۹۴۷ مأخذ دارد (۳۲۲ + ۲۹۰ + ۳۳۵). Minasian 33 #۳۳۵۸۹۶، Minasian 119 #۳۳۵۹۵۷، Minasian 142 #۳۳۵۹۶۸.
+  - **سنجش در fahares.net:** سه نسخه، `/libraries/1053` (با نشان)، `/sources/fihrist` (با `data-linked-library`) و `/sources/fihrist?library=1053` پاسخ ۲۰۰ دادند. `storage/logs` کانتینر پرونده‌ای نداشت.
 
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
@@ -16333,3 +16366,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا روی `fahares_prod`:** «Saved 435 links». کحاله ۱/۵ «۵: ۱۰۲» را به `/sources/ayan/2/110-2` می‌برد.
 - **آزمون:** `LinkPageRefsTest::test_kahhalas_citation_of_the_first_printing_of_ayan_links_the_subjects_life_in_its_part`. این آزمون سه حالت را می‌سنجد: هم‌نسبتِ دیگر در همان جزء، همان نام در جزء دیگر، و نبود نام.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs kahhala --only=earlier`. پیش از آن، شمار `source_page_links` با `kind = earlier` گرفته شود. امروز صفر است.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «0 earlier links before»، و سپس «Saved 435 links (removed 0 of the last run, kept 0 rejected)». خروجی: `../fahares-sources/backups/step13/step14_523_earlier_links_run.txt`. در سایت، `r1178` در کحاله ۱/۵ به `/sources/ayan/2/110-2` می‌رود.
+
+### گام ۱۴.۵۲۴: «و» چسبیده در `BibliographyLinks::readProse` و ۲۷ منبع غایب دیگر
+- **[BibliographyLinks::readProse](../app/Support/BibliographyLinks.php):** آغاز الگوی نام از `(?<![\p{L}\p{M}])` به `(?:(?<![\p{L}\p{M}])|(?<=(?<![\p{L}\p{M}])و))` تغییر کرد. پس نام پس از «و»ی چسبیده‌ای که خود پس از حرفی نیامده، خوانده می‌شود. گروه `name` و تکه‌ای که به `segments()` داده می‌شود، هر دو بی «و» آغاز می‌شوند. «بالذریعة» و «قالوالذریعة» خوانده نمی‌شوند.
+- **[absent_sources_step14_524.php](../database/data/absent_sources_step14_524.php):** همان ساخت گام ۱۴.۵۲۰.
+  - ۲۷ منبع تازه، با `metadata.made_by = absent_sources_step14_524`.
+  - ۳۸ فرم `page_text`:
+    - برای ahl-al-bayt: ۱۸، با `volume_first` و `pairs_after_name`؛
+    - برای fuqaha: ۱۶، با `pairs_after_name`؛
+    - برای rawdat: ۴، با `pairs_after_name`.
+  - riyad و amal، که پیش‌تر ثبت شده بودند، و daw-lami و tabaqat-shafiiyya از گام ۱۴.۵۲۰، تنها فرم گرفتند.
+- **پس از اجرا (`fahares_prod`):** کل فرم‌ها 237. خوانده‌شده‌ها: ahl-al-bayt 1232، fuqaha 29317، rawdat 2516.
+- **آزمون:** `Tests\Unit\BibliographyLinksTest::test_a_source_name_is_read_after_a_waw_written_on_it`.
+- **تولید:** پس از انتشار، و پس از پروندۀ گام ۱۴.۵۱۵، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_524.php < /dev/null`. انتظار: «27 sources made, 0 left as like another; 38 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
