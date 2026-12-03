@@ -611,6 +611,13 @@ class SourceEntry extends Model
         if ($this->volume_number !== null && $volume->volume_number !== null && (int) $this->volume_number !== (int) $volume->volume_number) {
             return null;
         }
+        // a cited page that is not the image's (Sezgin's German pages, step 14.527): the source's page map places it
+        $config = config('bibliography.sources.' . ($this->source?->metadata['config'] ?? $this->source?->code) . '.viewer');
+        if (isset($config['map'])) {
+            $at = \App\Support\BibliographyLinks::mappedPage($config, (int) $volume->volume_number, $page);
+
+            return $at ? ['catalogName' => $this->sourceName()] + \App\Support\BibliographyLinks::mappedViewer($config, (int) $volume->volume_number, $page, $at) : null;
+        }
 
         return ['catalog' => $code, 'catalogName' => $this->sourceName(), 'volume' => $volume->volume_number ?? $this->volume_number ?? 1, 'page' => $page];
     }

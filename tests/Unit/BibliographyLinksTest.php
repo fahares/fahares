@@ -549,4 +549,23 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([], $viewer('برگل 600/2'));
         $this->assertSame([['bregel', 2, 733]], $viewer('برگل 733/2'));
     }
+
+    public function test_sezgin_citations_open_the_arabic_page_their_german_page_is_on()
+    {
+        $viewer = fn (string $entry) => array_values(array_map(fn ($s) => [$s['viewer']['catalog'], $s['viewer']['volume'], $s['viewer']['page']],
+            array_filter(BibliographyLinks::segments($entry), fn ($s) => isset($s['viewer']))));
+
+        // the German page in the Arabic edition's margin: «كتاب الميزان» of Jabir, German IV 246, Arabic 344
+        $this->assertSame([['sezgin', 4, 344]], $viewer('سزگین 246/4'));
+        // vol. 4 from 300 on is cited by its Arabic pages (Jabir's lists), as are pages past the German ones (vol. 8)
+        $this->assertSame([['sezgin', 4, 311]], $viewer('تاریخ التراث العربی: 4/ 311'));
+        $this->assertSame([['sezgin', 8, 430]], $viewer('سزگین 430/8'));
+        // vols. 1 and 2 come in parts paged from 1, each a catalog of its own: German I 540 is in part 3, II 229 in part 2
+        $this->assertSame([['sezgin-p3', 1, 291]], $viewer('سزگین 540/1'));
+        $this->assertSame([['sezgin-p2', 2, 210]], $viewer('سزگین 229/2'));
+        // a page the map does not place has no viewer link: a work that is on neither page, a volume not in hand
+        $this->assertSame([], $viewer('سزگین 289/2'));
+        $this->assertSame([], $viewer('سزگین 39/3'));
+        $this->assertSame([], $viewer('سزگین 1334/2'));
+    }
 }
