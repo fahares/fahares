@@ -15803,3 +15803,53 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - فهرست مجلس ۳٬۳۷۸
   - الذریعة ۱۴۲ (ارجاع درونی‌اش در `source_page_links` است: ۶۱۲ مدخل در نمونه و ۵۲ پیوندخورده)
 - **آزمون:** `LinkCoverageTest::test_it_counts_the_citations_read_and_the_names_no_form_reads`.
+
+### گام ۱۴.۵۰۹: `sources:fit-citation-form` و ۲۴ شکل ارجاع
+- **[FormFit](../app/Sources/FormFit.php)::measure(citing, cited, names):**
+  - مدخل‌های `role = entry` و ردنشدۀ منبع ارجاع‌دهنده، هزارتا هزارتا خوانده می‌شوند. متن هر مدخل `entry_text`، `copy_text` و متن `sourceItem` آن است، با ی/ک یکسان، ZWNJ به‌جای فاصله و رقم لاتین.
+  - اثر مدخل: اثرِ نسخه، یا خود اثر برای مدخل `Work`.
+  - الگو: یکی از نام‌ها، بی حرف پیش و پس از آن، سپس `[\s:،,(]*`، سپس `ج` اختیاری، سپس `A [-/:] B` یا `A ، ص B`.
+  - `held()`: «اثر|جلد|صفحه» همۀ نسخه‌های آن آثار در منبع ارجاع‌شده، از `page_start` تا `page_end` و حداکثر ۳۰ صفحه، مانند `PrintedPage::copies`.
+  - هر ارجاع در یکی از چهار گروه شمرده می‌شود: `volume_first`، `page_first`، `both` یا `neither`، با پنج نمونه از هر گروه.
+- **[FitCitationFormCommand](../app/Console/Commands/FitCitationFormCommand.php):** `sources:fit-citation-form {citing} {cited} --name=…`. تنها می‌خواند و چیزی نمی‌نویسد.
+- **[citation_forms_catalogues_step14_509.php](../database/data/citation_forms_catalogues_step14_509.php):** فرم‌های `page_text` با `updateOrCreate` روی (cited، citing، context).
+  - صفحه/جلد: `['volumes' => n]`. ترتیب پیش‌فرض `BibliographyLinks::link` است، و خط تیره خوانده نمی‌شود، چون `pairs_after_name` ندارد.
+  - جلد/صفحه: `pairs_after_name` و `volume_first`.
+  - `volumes` برابر `volumes_count` منبع است، جز دانشگاه که ۱۷ است (مورد ۱۸۲).
+  - کل فرم‌ها در `fahares_prod` از ۷۹ به ۱۰۳ رسید.
+- **سنجش برازش (`fahares_prod`)، به ترتیب جلد‌اول / صفحه‌اول / هر دو / هیچ:**
+  - **گلپایگانی:**
+    - آستان قدس 112/5462/3/995
+    - سپهسالار قدیم 84/5147/0/635 (مطهری 0/6/0/5860)
+    - ملک 129/4287/0/331
+    - مجلس 46/4124/66/1129
+    - الهیات 36/5208/0/357
+    - گوهرشاد 56/4557/0/470
+    - فاضل خوانساری 36/1845/0/246
+    - دانشگاه 2/628/0/2175
+    - مرعشی 38/4681/22/679
+  - **فهرست مجلس:**
+    - مرعشی 436/4/3/609
+    - ملک 157/1/0/283
+    - آستان قدس 170/0/0/154
+    - مجلس 135/0/2/259
+    - سپهسالار 91/1/0/103
+    - دانشگاه 184/0/0/702
+    - ملی 114/1/1/162
+    - نشریه 61/0/0/376
+  - **منزوی:**
+    - مجلس 2/1772/6/822
+    - ملک 6/1734/6/630
+    - آستان قدس 0/714/0/808
+    - دانشگاه 2/1742/2/1556
+    - سپهسالار 2/862/0/424
+    - ملی 0/626/0/440
+    - نشریه 10/1040/4/2306
+  - **بی برازش:** الذریعة با هر هفت فهرست، همه «neither»؛ ملک ← دانشگاه 1/2/0/257؛ مطهری ← دانشگاه 0/0/0/1684.
+- **پس از فرم‌ها (`sources:link-coverage … --sample=0`):** ستون‌ها به ترتیب cites / plain / plain_with_entries.
+  - گلپایگانی: 11369 / 7711 / 7192
+  - فهرست مجلس: 6351 / 2973 / 2379
+  - منزوی: 35797 / 17258 / 12690
+  - نمایش ۹ صفحۀ نمونه، از هر منبع سه صفحه: پیوندها به نمایشگر مرعشی، مجلس، سپهسالار و آستان قدس رفتند، و به نسخۀ همان اثر.
+- **آزمون:** `LinkCoverageTest::test_the_fit_of_a_citation_form_is_the_order_whose_page_holds_a_copy_of_the_citing_work`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_catalogues_step14_509.php < /dev/null`. انتظار: «24 forms».
