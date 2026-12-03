@@ -107,8 +107,13 @@ class PersonMerger
             $newWorksCount = $target->authoredWorks()->count();
             $newManuscriptsCount = $target->scribedManuscripts()->count();
 
+            // The removed person's authority ids that the kept one has none of (step 14.522); a different id of the
+            // same file stays the kept one's
+            $addedAuthorityIds = array_diff_key((array) ($source->authority_ids ?? []), (array) ($target->authority_ids ?? []));
+
             // 3.1 Keep source name and its aliases as parallel names of the target, a misspelt name as a hidden form
             $target->update([
+                'authority_ids' => ((array) ($target->authority_ids ?? []) + $addedAuthorityIds) ?: null,
                 'works_count' => $newWorksCount,
                 'manuscripts_count' => $newManuscriptsCount,
                 'is_author' => $newWorksCount > 0,
@@ -167,6 +172,7 @@ class PersonMerger
                     'new_manuscripts_count' => $newManuscriptsCount,
                     'added_aliases' => $addedAliases,
                     'added_wrong_names' => $addedWrongNames,
+                    'added_authority_ids' => $addedAuthorityIds,
                     'name_choice' => $nameChoice,
                 ] + $extraNewValues,
                 'ip_address' => $ip,
