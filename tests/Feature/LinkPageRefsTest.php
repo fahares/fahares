@@ -255,6 +255,27 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame('ابراهيم الطبري ابراهيم بن احمد بن محمد الطبري', \App\Support\PageLinks\EarlierPrinting::subject(SourceItem::where('title', 'ابراهيم الطبري')->first()));
     }
 
+    public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
+    {
+        // step 14.528, with the source's own config
+        $holdings = \App\Support\PageLinks\ClauseHoldings::in(implode("\n", [
+            '٤٧ ـ الأربعون الزاهرة',
+            'نسخة في المكتبة الناصرية في لكهنو ، وهي مكتبة العلاّمة صاحب العبقات.',
+            'نسخة كتبت سنة ٨٤٩ ، في مكتبة آية الله السيّد المرعشي العامة في قم ، رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ / ٢٠٦ ، والعربي ١ / ١٥٩.',
+            // two libraries in one clause: not read; no number: not read
+            'نسخة في مكتبة ملك ثم في مكتبة الأوقاف ببغداد رقم ٥٠ ، ذكرت في فهرسها ١ / ٢.',
+            'نسخة في المكتبة المركزية لجامعة طهران ، ذكرت في فهرسها ١٦ / ٤٠٧.',
+            'وأخرى في دار الكتب الوطنية في طهران رقم ١٣٥٧ / ع ، كما في فهرسها ٩ / ٣٥٢.',
+        ]), config('page_links.ahl-al-bayt.holdings'));
+
+        $this->assertSame([
+            ['٤٦٣٨', 'مرعشی', 12, 206, '4638'],
+            ['١٣٥٧', 'ملی', 9, 352, '1357'],
+        ], array_map(fn ($h) => [$h['span'], $h['form'], $h['volume'], $h['page'], $h['shelfmark']], $holdings));
+        $text = "نسخة كتبت سنة ٨٤٩ ، في مكتبة آية الله السيّد المرعشي العامة في قم ، رقم ٤٦٣٨";
+        $this->assertSame('٤٦٣٨', mb_substr($text, \App\Support\PageLinks\ClauseHoldings::in($text, config('page_links.ahl-al-bayt.holdings'))[0]['offset'], 4));
+    }
+
     public function test_a_source_without_forms_is_refused()
     {
         Source::create(['code' => 'kashf', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'کشف الظنون']);

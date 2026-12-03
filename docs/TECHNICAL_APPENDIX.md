@@ -16395,3 +16395,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`. این آزمون چهار حالت را می‌سنجد: کتابخانۀ بند، کتابخانۀ ناموجود در بند بعدی، بند بی کتابخانه، و منبع بی پیکربندی.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_ahl_al_bayt_step14_525.php < /dev/null`. انتظار: «26 sources made, 1 left as like another; 44 forms».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «26 sources made, 1 left as like another; 44 forms; 280 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_525_sources_forms_before_and_run.txt`. در سایت، `ahl-al-bayt/1/page/33` نمایشگر `marashi` 12/206 را باز می‌کند.
+
+### گام ۱۴.۵۲۸: `PageLinks\ClauseHoldings` و `holdings.reader = clauses`
+- **[ClauseHoldings](../app/Support/PageLinks/ClauseHoldings.php)::in(text, config):**
+  - متن با همان نگاشتی که `BibliographyLinks::readProse` به کار می‌برد خوانده می‌شود: ی، ک، ه، ا، بی حرکات، با نگاه داشتن جای هر نویسه.
+  - بندها با `config.clause` بریده می‌شوند. در هر بند، کلیدهای `patterns` (الگو ⇒ form) جسته می‌شوند. اگر دقیقاً یک form پیدا شود و `other` بیش از یک بار تطبیق نخورد، بند خوانده می‌شود.
+  - پس از نام کتابخانه، شماره از `(?:برقم|رقمها|رقم)\s*N(/N)?` و صفحۀ فهرست از `فهرسه(ا|ما)\s*:?\s*V / P` خوانده می‌شود. بند بی شماره کنار می‌رود.
+  - خروجی هم‌شکل `Holdings::in` است: `offset`، `span` (خود شماره)، `form`، `volume`، `page`، `shelfmark` (با رقم لاتین).
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php)::holdings():** اگر `config.reader === 'clauses'` باشد، `ClauseHoldings::in` به کار می‌رود، وگرنه `Holdings::in`. `HoldingResolver`، روش‌ها و `ENABLED` همان‌اند که بودند.
+- **[config/page_links.php](../config/page_links.php) `ahl-al-bayt.holdings`:** `reader`، `clause`، ۱۰ الگوی `patterns`، `other`، و `libraries` (form ⇒ [شهر، نام]): مرعشی، دانشگاه، رضوی، ملک، فیضیه، وزیری، ملی، مجلس، سپهسالار و الهیات مشهد.
+- **اجرا روی `fahares_prod` (`--dry-run --all`):**
+  - title+both 19، title+shelfmark 17، work+both 3، work+shelfmark 2، work+page-not-number 1. این‌ها روی هم ۴۲ پیوند ENABLED می‌شوند. این شمار پس از اصلاح `clause` است؛ پیش از آن ۴۰ بود، و دو پیوند تازه هر دو نسخۀ عکسی‌اند.
+  - title:none 16 و work:none 3 کنار ماندند.
+  - هر ۴۲ یکی‌یکی خوانده شد و همه درست بودند. اجرای واقعی پیش از اصلاح «Saved 40 links» داد. صفحۀ ۱/۳۳ «۴۶۳۸» را به `/manuscripts/27944` می‌برد.
+- **سنجش پیوند اثر (برای تصمیم بعدی):** ۸۵۶ مدخل، که ۹۳ تا عنوانی هم‌`Titles::key` با اثری دارند. از این ۹۳، ۶۵ تا تنها یک اثر دارند، و در ۱۴ تا سطر دوم مدخل مؤلف اثر را نام می‌برد (`authorHits >= 2`).
+- **آزمون:** `LinkPageRefsTest::test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings`. پیش از آن، شمار `source_page_links` با `kind = holding` در صفحه‌های أهل البيت گرفته شود. امروز صفر است.
+- **اصلاح `clause`:** در `ahl-al-bayt.holdings` و `ahl-al-bayt.contextual` (گام ۱۴.۵۲۵)، `و?ال?اخری` به `(?:و\s*)?(?:ال)?اخری` تغییر کرد. پوشش أهل البيت 1589 شد (پیش‌تر 1591). رونوشت محلی `fahares_prod` دوباره تازه شده بود، پس پروندۀ ۱۴.۵۲۵ پیش از سنجش دوباره روی آن اجرا شد.
