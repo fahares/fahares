@@ -15925,3 +15925,27 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - سنجش با اثرهای `source_entries`: ۳۶۸ ارجاع به همان اثر می‌رسند، ۳۵ به اثر دیگر و ۳ به صفحۀ بی‌مدخل.
 - **آزمون:** `LinkPageRefsTest::test_the_masjid_catalogues_reference_to_its_own_volume_links_the_page_its_volumes_hold`. این آزمون پنج حالت را می‌سنجد: صفحۀ بیرون از جلد، بی «رجوع»، بی «به»، صفحۀ خود، و ارجاع درست.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs masjid-azam-ostadi --only=references`. پیش از اجرا شمار ردیف‌های `source_page_links` صفحه‌های این منبع گرفته شود. امروز صفر است.
+### گام ۱۴.۵۱۲: `catalogs:import-copies` بی تراکنش کل، کلید اثر Fihrist، نسخۀ بی‌عنوان، کالج ایتون (`fihrist-eton.json`)
+- **تراکنش:** `handle()` دیگر درون `DB::transaction` نیست. هر نسخه (`create`، `metadata.fihrist`، `describeWork`، مأخذ برخط و مأخذ چاپی) در `DB::transaction` خودش ساخته می‌شود. `--undo` هم هر `ManuscriptCreator::undo` را جدا اجرا می‌کند، و برداشتن جلد، کتابخانه و منبع را در یک تراکنش پایانی. ایتون روی `fahares_prod` در ۱۶ ثانیه وارد شد.
+- **`work.untitled`:** `work_mode = untitled`، یعنی اثر «بی‌عنوان (نام کتابخانه، ش …)» در `ManuscriptCreator::work`. `work_title` اکنون `$work['title'] ?? null` است.
+- **کلید اثر میان مجموعه‌ها (`../fahares-sources/fihrist/`):**
+  - `export_copies.php`: فقط خواندنی، با tinker روی تولید، و `/tmp` پاک شد. خروجی `site-copies.tsv` با ۳۲۲ ردیف است: `metadata.fihrist.record`، slug اثر، slug کتابخانه و شماره.
+  - `work_keys.py`: نسخه را با کتابخانه و شماره در `*-entries.json` همان مجموعه می‌یابد. خروجی `work-keys.tsv`: ۲۶۷ کلید، بی ناسازگاری.
+  - `match_works.py` آرگومان چهارم را می‌خواند. روش `fihrist_key` پیش از تصمیم دستی و پس از قاعده‌ها می‌آید، و slug اثرِ تازه‌تر از `works.tsv` را هم می‌پذیرد.
+  - `build_import.py` از این پس `work_key` و `author_key` را در `metadata.fihrist` می‌نویسد. پروندۀ کینگز کالج بازسازی نمی‌شود (`build.sh`)، چون با `works.tsv` تازه، اثرهای خودش را با قاعده‌ها برمی‌گزید (۸۳۹ سطر تغییر).
+- **قرآن:** عنوان یکسان‌شدۀ «القرآن»، «القرآن الکریم»، «قرآن کریم» یا «قرآن» به `al-quran-ul-karim-v24-2013` می‌رود (روش `quran`). ۲۰ نسخه در ایتون.
+- **زبان‌ها:** `OTHER_LANGUAGES` تهی است. `LANGUAGES` گعز، سریانی، عبری، فارسی یهودی، سواحیلی، انگلیسی، لاتین و ترکی جغتایی را دارد، و خط `geez` «گعز» است.
+- **ایتون (`eton/`، ۲۶۹ XML، ۲۹۰ قلم):**
+  - شماره: «Eton Pote 12» ← «Pote 12»، و «ECOM 1» همان.
+  - کتابخانه: `uk-windsor-eton-college`، «کالج ایتون»، ویندزر، بریتانیا، «کتابخانۀ کالج ایتون».
+  - نام خط‌های Fraser: `nasta_liq`، `nast_liq`، `nat_aliq`، `naskhi`، `rayhani`، `maghribi`، `muhaqqaq` و `kufic` به جدول افزوده شدند. ۱۶۷ قلم «unknown» دارند.
+  - `overrides-eton.tsv`: ۷۱ تصمیم. ۴۳ به اثر موجود. ۸ `new!` (شرح‌ها، از جمله الصراح من الصحاح و تذهیب التهذیب). ۱۰ `new:` با عنوان فارسی توصیفی، از جمله ECOM 18. ۹ `untitled`. یک `new` (مفردات میر علی تبریزی، که قاعده‌ها به سقازاده داده بودند). ظفرنامۀ شرف‌الدین علی یزدی (Pote 277 و 399) به `zafar-name-ye-teymuri-v22-868` رفت.
+  - نتیجه: ۱۶۹ زیر اثر موجود (۵۳ عنوان و مؤلف، ۱۰ واژه‌ها، ۶ دیگر، ۳۷ کلید، ۲۰ قرآن و ۴۳ دستی)، ۱۲۱ زیر ۱۱۴ اثر تازه. ۸ اثرِ ساختۀ کینگز کالج نسخه‌ای از ایتون گرفتند.
+- **پشتیبان و رونوشت:** با `ssh fahares-server`، `/usr/local/bin/fahares-backup.sh db` بیرون از زمان‌بندی اجرا شد: `fahares-db-20261203-132403` (telegram=ok، restic=ok). سپس `scripts/dev/refresh-prod-copy --yes`. رونوشت پیشین `fahares_prod_20261130` نگه داشته شد. `works.tsv` و `people.tsv` دوباره از آن گرفته شدند.
+- **تمرین (`fahares_prod`):**
+  - خشک: «create: 290 copies (169 under existing works, 121 under new works, 114 works)».
+  - اجرا: «290 copies made (121 under new works, 114 works)». خشک دوم «290 unchanged».
+  - `/m/335617` (ECOM 18)، `/m/335703` (Pote 311، «بی‌عنوان (کالج ایتون، ش Pote 311)»)، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند.
+  - `--undo`: اثرها ۷۲٬۰۱۱، نسخه‌ها ۳۲۳٬۹۴۴، و ۳۲۲ مأخذ Fihrist کینگز کالج ماند.
+- **آزمون:** `test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key` نسخۀ بی‌عنوان دارد.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-eton.json --dry-run` و بعد بی آن.

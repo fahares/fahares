@@ -83,7 +83,10 @@ class ImportCatalogueCopiesCommand extends Command
             return self::SUCCESS;
         }
 
-        return DB::transaction(function () use ($data, $dry, $library, $creator, $records) {
+        // No transaction around the whole run: one held over hundreds of copies locks the tables the site reads, and a
+        // page request timed out on it (step 14.498). Each copy is made in its own (copy()), and a run that stops half
+        // way is finished by running it again: a copy made is «unchanged», and one without its entry gets it.
+        return (function () use ($data, $dry, $library, $creator, $records) {
             $library ??= Library::create(collect($data['library'])->only(['slug', 'name', 'city', 'country', 'full_name'])->all() + ['manuscripts_count' => 0]);
             // a catalogue on the web has no volume of printed pages to cite (step 14.498)
             $volume = $source = null;
@@ -143,44 +146,47 @@ class ImportCatalogueCopiesCommand extends Command
 
                     continue;
                 }
-                $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
-                // the record in the online catalogue's own words (Fihrist's LC romanization and English prose), kept
-                // beside the provenance for an English site and for search; the page shows its romanized title
-                if (! empty($copy['fihrist'])) {
-                    $manuscript->update(['metadata' => ['fihrist' => $copy['fihrist']] + ($manuscript->metadata ?? [])]);
-                }
-                if ($isNew) {
-                    $this->describeWork($manuscript, $copy, $records);
-                    if ($key !== null) {
-                        $made[$key] = $manuscript->work_id;
+                // the copy, its record and its entries together, in a transaction of its own
+                DB::transaction(function () use ($copy, $library, $key, $isNew, $online, $source, $volume, $creator, $records, &$made) {
+                    $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
+                    // the record in the online catalogue's own words (Fihrist's LC romanization and English prose), kept
+                    // beside the provenance for an English site and for search; the page shows its romanized title
+                    if (! empty($copy['fihrist'])) {
+                        $manuscript->update(['metadata' => ['fihrist' => $copy['fihrist']] + ($manuscript->metadata ?? [])]);
                     }
-                }
-                if ($online && isset($copy['source_url'])) {
-                    $this->onlineEntry($manuscript, $online, $copy['source_url']);
-                }
-                if (! $source) {
-                    continue;
-                }
-                SourceEntry::create([
-                    'citable_type' => Manuscript::class,
-                    'citable_id' => $manuscript->id,
-                    'source_id' => $source->source_id,
-                    'source_volume_id' => $source->id,
-                    'volume_number' => $volume->volume_number,
-                    'page_start' => $copy['page'],
-                    'page_end' => $copy['page_end'] ?? null,
-                    'text_page' => $copy['page'],
-                    'text_volume_number' => $volume->volume_number,
-                    // the entry as printed: its first lines link the copy and its work on the page text (PrintedPage::marks)
-                    'entry_text' => $copy['entry_text'] ?? null,
-                    'copy_text' => $copy['copy_text'] ?? null,
-                    'text_status' => isset($copy['entry_text']) || isset($copy['copy_text']) ? SourceEntry::TEXT_AUTO : SourceEntry::TEXT_NONE,
-                    'role' => SourceEntry::ROLE_ENTRY,
-                    // the copy is made from this very entry: its place in the catalogue is not in doubt (step 14.450)
-                    'origin' => SourceEntry::ORIGIN_CATALOGUE,
-                    'status' => SourceEntry::STATUS_VERIFIED,
-                    'reviewed_at' => now(),
-                ]);
+                    if ($isNew) {
+                        $this->describeWork($manuscript, $copy, $records);
+                        if ($key !== null) {
+                            $made[$key] = $manuscript->work_id;
+                        }
+                    }
+                    if ($online && isset($copy['source_url'])) {
+                        $this->onlineEntry($manuscript, $online, $copy['source_url']);
+                    }
+                    if (! $source) {
+                        return;
+                    }
+                    SourceEntry::create([
+                        'citable_type' => Manuscript::class,
+                        'citable_id' => $manuscript->id,
+                        'source_id' => $source->source_id,
+                        'source_volume_id' => $source->id,
+                        'volume_number' => $volume->volume_number,
+                        'page_start' => $copy['page'],
+                        'page_end' => $copy['page_end'] ?? null,
+                        'text_page' => $copy['page'],
+                        'text_volume_number' => $volume->volume_number,
+                        // the entry as printed: its first lines link the copy and its work on the page text (PrintedPage::marks)
+                        'entry_text' => $copy['entry_text'] ?? null,
+                        'copy_text' => $copy['copy_text'] ?? null,
+                        'text_status' => isset($copy['entry_text']) || isset($copy['copy_text']) ? SourceEntry::TEXT_AUTO : SourceEntry::TEXT_NONE,
+                        'role' => SourceEntry::ROLE_ENTRY,
+                        // the copy is made from this very entry: its place in the catalogue is not in doubt (step 14.450)
+                        'origin' => SourceEntry::ORIGIN_CATALOGUE,
+                        'status' => SourceEntry::STATUS_VERIFIED,
+                        'reviewed_at' => now(),
+                    ]);
+                });
             }
             if (! $dry) {
                 $library->update(['manuscripts_count' => Manuscript::where('library_id', $library->id)->count()]);
@@ -193,7 +199,7 @@ class ImportCatalogueCopiesCommand extends Command
                 $counts['linked'] ? ", {$counts['linked']} given their entry in the source" : '', $dry ? ' (dry run)' : ''));
 
             return self::SUCCESS;
-        });
+        })();
     }
 
     /** The catalogue on the web as a source of the site, made on the first run (step 14.498). */
@@ -268,9 +274,10 @@ class ImportCatalogueCopiesCommand extends Command
         return array_filter([
             'library_id' => $library->id,
             'shelfmark' => $copy['shelfmark'],
-            'work_mode' => $existing ? 'existing' : 'new',
+            // a copy the catalogue gives no title: the site's «بی‌عنوان (کتابخانه، ش …)» (step 14.512)
+            'work_mode' => $existing ? 'existing' : (! empty($work['untitled']) ? 'untitled' : 'new'),
             'work_id' => $madeWork ?? (isset($work['slug']) ? Work::where('slug', $work['slug'])->value('id') : null),
-            'work_title' => $existing ? null : $work['title'],
+            'work_title' => $existing ? null : ($work['title'] ?? null),
             'author_name' => $existing ? null : ($work['author_name'] ?? null),
             'author_id' => ! $existing && isset($work['author_slug']) ? Person::where('slug', $work['author_slug'])->value('id') : null,
             'scribe_name' => $copy['scribe_name'] ?? null,
@@ -333,10 +340,11 @@ class ImportCatalogueCopiesCommand extends Command
         if ($dry) {
             return self::SUCCESS;
         }
-        DB::transaction(function () use ($logs, $creator, $library, $data) {
-            foreach ($logs as $log) {
-                $creator->undo($log);
-            }
+        // each copy in a transaction of its own (ManuscriptCreator::undo), not one over all of them (step 14.512)
+        foreach ($logs as $log) {
+            DB::transaction(fn () => $creator->undo($log));
+        }
+        DB::transaction(function () use ($library, $data) {
             if (Manuscript::where('library_id', $library->id)->doesntExist()) {
                 $volume = ! isset($data['volume']) ? null : CatalogVolume::where('library_id', $library->id)->where('facsimile_code', $data['volume']['facsimile_code'])
                     ->where('volume_number', $data['volume']['volume_number'])->first();
