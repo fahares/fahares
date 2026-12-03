@@ -15908,23 +15908,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `SourcePageViewTest::test_the_majlis_catalogues_copy_number_links_the_copy_and_its_treatise_line_the_work` (تازه)
   - `test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`: گسترش یافت با گلپایگانی، مروی، توصیفی که تنها نام می‌برد، و پیوند تنها روی نام.
 
-### گام ۱۴.۵۱۳: ارجاع درونی مسجد اعظم، و `own_pages` در `References`
-- **[config/page_links.php](../config/page_links.php):** `masjid-azam-ostadi.references` تعریف شد.
-  - فرم: `(?:ج|جلد)\s*(?<volume>\d{1,2})\s*[،,]?\s*ص\s*(?<page>\d{1,4})`، با نگاه به جلوی `(?:همین\s*فهرست\s*)?(?:رجوع|مراجعه)`.
-  - `cues`: `به\s*$`.
-  - کلید `bibliography` ندارد.
-- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php)::references():** اگر پیکربندی `bibliography` نداشته باشد، `own_pages` را می‌سازد: «جلد ⇒ [کمینۀ صفحۀ نخست، بیشینۀ صفحۀ آخر]» ردیف‌های `source_volumes` منبع مقصد. صفحۀ آخر از `page_last` می‌آید، یا از `page_first + pages_count - 1`.
-- **[References](../app/Support/PageLinks/References.php)::place():**
-  - هر جا پیش‌تر `BibliographyLinks::place` فراخوانده می‌شد، اکنون این تابع است.
-  - اگر `bibliography` باشد، همان `BibliographyLinks::place` را می‌خواند.
-  - اگر نباشد، جفت (جلد، صفحه) را در `own_pages` می‌سنجد. با `$ordered` تنها یک ترتیب را می‌آزماید، و بی آن هر دو ترتیب را.
-- **اجرا روی `fahares_prod`:**
-  - `--dry-run`: ۴۰۲ پیوند، همه با روش `page`، چون `source_items` ندارد.
-  - اجرای واقعی: «Saved 402 links».
-  - صفحۀ ۳/۲۱۴ «جلد 2 ص 517» را به `/sources/masjid-azam-ostadi/2/page/517` می‌برد.
-  - سنجش با اثرهای `source_entries`: ۳۶۸ ارجاع به همان اثر می‌رسند، ۳۵ به اثر دیگر و ۳ به صفحۀ بی‌مدخل.
-- **آزمون:** `LinkPageRefsTest::test_the_masjid_catalogues_reference_to_its_own_volume_links_the_page_its_volumes_hold`. این آزمون پنج حالت را می‌سنجد: صفحۀ بیرون از جلد، بی «رجوع»، بی «به»، صفحۀ خود، و ارجاع درست.
-- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs masjid-azam-ostadi --only=references`. پیش از اجرا شمار ردیف‌های `source_page_links` صفحه‌های این منبع گرفته شود. امروز صفر است.
 ### گام ۱۴.۵۱۲: `catalogs:import-copies` بی تراکنش کل، کلید اثر Fihrist، نسخۀ بی‌عنوان، کالج ایتون (`fihrist-eton.json`)
 - **تراکنش:** `handle()` دیگر درون `DB::transaction` نیست. هر نسخه (`create`، `metadata.fihrist`، `describeWork`، مأخذ برخط و مأخذ چاپی) در `DB::transaction` خودش ساخته می‌شود. `--undo` هم هر `ManuscriptCreator::undo` را جدا اجرا می‌کند، و برداشتن جلد، کتابخانه و منبع را در یک تراکنش پایانی. ایتون روی `fahares_prod` در ۱۶ ثانیه وارد شد.
 - **`work.untitled`:** `work_mode = untitled`، یعنی اثر «بی‌عنوان (نام کتابخانه، ش …)» در `ManuscriptCreator::work`. `work_title` اکنون `$work['title'] ?? null` است.
@@ -15954,6 +15937,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ناحیۀ کلیک:** `::before` با `position: absolute; inset: -0.6em -0.3em` و بی‌محتوا.
 - **آزمون:** نشانه‌گذاری HTML تغییری نکرد و آزمون‌ها همان ماندند.
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پشت batch381):** «Saved 402 links (removed 0 of the last run, kept 0 rejected)». پیش از اجرا `source_page_links` صفحه‌های این منبع `[]` بود. پرونده: `../fahares-sources/backups/step13/step14_513_page_links_before_and_run.txt`. در سایت، `r344` (۳/۲۱۴ ← ۲/۵۱۷) و `r832` (۳/۳۰۶ ← ۱/۳۵۸) با `book-sheet__mark--page` نمایش داده می‌شوند.
+
+### گام ۱۴.۵۱۳: ارجاع درونی مسجد اعظم، و `own_pages` در `References`
+- **[config/page_links.php](../config/page_links.php):** `masjid-azam-ostadi.references` تعریف شد.
+  - فرم: `(?:ج|جلد)\s*(?<volume>\d{1,2})\s*[،,]?\s*ص\s*(?<page>\d{1,4})`، با نگاه به جلوی `(?:همین\s*فهرست\s*)?(?:رجوع|مراجعه)`.
+  - `cues`: `به\s*$`.
+  - کلید `bibliography` ندارد.
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php)::references():** اگر پیکربندی `bibliography` نداشته باشد، `own_pages` را می‌سازد: «جلد ⇒ [کمینۀ صفحۀ نخست، بیشینۀ صفحۀ آخر]» ردیف‌های `source_volumes` منبع مقصد. صفحۀ آخر از `page_last` می‌آید، یا از `page_first + pages_count - 1`.
+- **[References](../app/Support/PageLinks/References.php)::place():**
+  - هر جا پیش‌تر `BibliographyLinks::place` فراخوانده می‌شد، اکنون این تابع است.
+  - اگر `bibliography` باشد، همان `BibliographyLinks::place` را می‌خواند.
+  - اگر نباشد، جفت (جلد، صفحه) را در `own_pages` می‌سنجد. با `$ordered` تنها یک ترتیب را می‌آزماید، و بی آن هر دو ترتیب را.
+- **اجرا روی `fahares_prod`:**
+  - `--dry-run`: ۴۰۲ پیوند، همه با روش `page`، چون `source_items` ندارد.
+  - اجرای واقعی: «Saved 402 links».
+  - صفحۀ ۳/۲۱۴ «جلد 2 ص 517» را به `/sources/masjid-azam-ostadi/2/page/517` می‌برد.
+  - سنجش با اثرهای `source_entries`: ۳۶۸ ارجاع به همان اثر می‌رسند، ۳۵ به اثر دیگر و ۳ به صفحۀ بی‌مدخل.
+- **آزمون:** `LinkPageRefsTest::test_the_masjid_catalogues_reference_to_its_own_volume_links_the_page_its_volumes_hold`. این آزمون پنج حالت را می‌سنجد: صفحۀ بیرون از جلد، بی «رجوع»، بی «به»، صفحۀ خود، و ارجاع درست.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs masjid-azam-ostadi --only=references`. پیش از اجرا شمار ردیف‌های `source_page_links` صفحه‌های این منبع گرفته شود. امروز صفر است.
 
 ### گام ۱۴.۵۱۴: قاعدۀ خواندن `volumes_in`؛ «دانشگاه» ج ۱ تا ۷ به مشکوة
 - **گزینۀ فرم:** `options.volumes_in = {"source": "<code>", "to": N}`. این گزینه در `CitationForms::READING` است، پس در `sources()` به مدخل منبع می‌رسد. پنل هم آن را نگه می‌دارد، چون `CitationFormController` تنها گزینه‌های شناخته‌شدۀ خود را بازنویسی می‌کند.
