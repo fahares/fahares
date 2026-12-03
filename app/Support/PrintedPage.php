@@ -384,7 +384,7 @@ class PrintedPage
 
     private static function prose(string $text): string
     {
-        if (! preg_match('/[0-9۰-۹]/u', $text)) {
+        if (! preg_match('/[0-9۰-۹٠-٩]/u', $text)) {
             return e(Fa::digits($text));
         }
         $html = '';
@@ -475,7 +475,7 @@ class PrintedPage
         $wanted = [];
         foreach ($blocks as $block) {
             foreach (empty($block['marks']) ? [] : self::pieces($block) as $piece) {
-                if (isset($piece['url']) || empty($piece['work']) || ! preg_match('/[0-9۰-۹]/u', $piece['text'])) {
+                if (isset($piece['url']) || empty($piece['work']) || ! preg_match('/[0-9۰-۹٠-٩]/u', $piece['text'])) {
                     continue;
                 }
                 foreach (BibliographyLinks::inProse($piece['text'], $citing) as $seg) {

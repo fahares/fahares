@@ -349,6 +349,9 @@ class NoorReferenceBooksTest extends TestCase
 
         // its page texts print Arabic digits, «هدية العارفين ٢ / ٣٤٧»: they are read as the Persian ones are
         $this->assertSame([['source' => 'hadiyya', 'volume' => 2, 'page' => 347]], BibliographyLinks::citations('هدیة العارفین ٣٤٧/٢'));
+        // and its page shows them as links (PrintedPage::prose let only Latin and Persian digits through)
+        \App\Models\SourcePage::create(['source_volume_id' => $volume->id, 'page' => 17, 'text' => 'وترجم له الزركلي في الأعلام ٦ / ٢٩٧ وذكر له كتابيه.']);
+        $this->withoutVite()->get('/sources/ahl-al-bayt/1/page/17')->assertOk()->assertSee('book-sheet__cite', false)->assertSee('zirikli', false);
 
         $link = collect(BibliographyLinks::segments('اهل البیت فی المکتبة العربیة 19'))->first(fn ($seg) => isset($seg['cite']));
         $this->assertSame(['catalog' => 'ahl-al-bayt', 'catalogName' => 'اهل البیت فی المکتبة العربیة', 'volume' => 1, 'page' => 19], $link['viewer']);
