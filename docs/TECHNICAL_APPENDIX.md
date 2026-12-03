@@ -16053,7 +16053,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - هر ۱۷ کلاس رقم در `BibliographyLinks` و ۲ کلاس در `LinkCoverage` ٠-٩ را هم می‌پذیرند، و `int()` آن‌ها را می‌خواند.
   - `PrintedPage::prose` و `copies` متنی را که رقم لاتین یا فارسی نداشت بی‌خواندن نمایش می‌دادند. سنجش صفحۀ نمایش این را نشان داد: ص ۱۷ «الزركلي في الأعلام ۶ / ۲۹۷» را بی پیوند داشت. این دو نگهبان هم ٠-٩ را می‌پذیرند، و اکنون همان ارجاع به `/sources/zirikli/6/page/297` می‌رود. دیگر الگوهای `PrintedPage` (سطر نویسنده و سرعنوان فهرست‌ها) دست نخوردند.
   - در نمایش، `Fa::digits` رقم‌های عربی را مانند همۀ متن‌های سایت فارسی نشان می‌دهد.
-- **شکل‌های ارجاع ([citation_forms_ahl_al_bayt_step14_515.php](../database/data/citation_forms_ahl_al_bayt_step14_515.php)):**
+- **شکل‌های ارجاع ([citation_forms_ahl_al_bayt_step14_515.php](../database/data/citation_forms_ahl_al_bayt_step14_515.php)، ۸ شکل برای منابع با برگه و ۱۰ شکل برای منابع بی‌برگه):**
   - این کتاب «جلد / صفحه» می‌نویسد. شکل‌های عمومی فنخا صفحه را پیش می‌گیرند و جفتی را که عدد دومش از شمار جلدها بیشتر است می‌چرخانند. پس بیشتر ارجاع‌ها درست درمی‌آمدند، ولی «الذريعة ٢١ / ٥» ص ۲۱ ج ۵ خوانده می‌شد.
   - ۸ شکل با `volume_first` و `pairs_after_name` در بافت `page_text`: هدية العارفين، إيضاح المكنون، معجم المؤلفين، الذريعة، الأعلام (و «أعلام الزركلي» که پیش‌تر خوانده نمی‌شد)، روضات الجنات، أعيان الشيعة و كشف الظنون. روی رونوشت شناسه‌های #۲۴۳ تا #۲۵۰ گرفتند.
 - **تمرین روی `fahares_prod` (رونوشت ۱۲ آذر):**
@@ -16065,11 +16065,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
      - **پیش از بازگرداندن نام‌ها:** «فضائل علی» ابن حنبل (اثر ۴۹۱۷۴) به ۵۵۷، که از اسکافی است، رفته بود (`ambiguous`). پس از آن به ۵۵۸ رسید (`title_author`).
      - **بی پیوند:** «مطلوب کل طالب (ترجمه)» (اثر ۶۰۵۹۳، ص ۴۳۸ تا ۴۴۴) بی مؤلف است. مدخل آن صفحه‌ها ۶۲۵ «المائة كلمة» است، متنی که «مطلوب کل طالب» شرح آن است. تصمیمش با داور است.
   5. `tinker citation_forms_ahl_al_bayt_step14_515.php`: «8 forms; 189 in all».
+  6. **دوباره از آغاز:** پس از این تمرین، رونوشت `fahares_prod` از پشتیبان ساعت ۱۱:۲۹ همان روز تازه شد و همۀ تمرین پاک شد. همان ترتیب دوباره اجرا شد، این بار با ۱۰ شکل تازه:
+     - **گذر اول:** «volumes given pages 1»، ۷۲۴ صفحه، «created 856»، «created 17» و «11 forms; 135 in all». هفت منبع گام ۱۴.۵۲۰ و `wafayat` روی رونوشت نبودند.
+     - **گذر دوم:** «unchanged 856»، «unchanged 17» و بی «volumes given pages».
 - **پوشش (`sources:link-coverage ahl-al-bayt`):**
   - **پیش از کار:** ۰ صفحه.
   - **پس از ورود متن، با رقم‌های فارسی و لاتین:** ۰ ارجاع خوانده شد.
   - **پس از پذیرش رقم‌های عربی:** ۴۰۶ ارجاع (viewer ۳۸۳، text ۲۲، url ۱).
   - **پس از شکل‌ها:** ۴۴۵ ارجاع (viewer ۴۲۱، text ۲۲، url ۲). ۲٬۰۷۱ جفت خوانده نمی‌شوند.
+  - **پس از ۱۰ شکل کتاب‌های بی‌برگه:** ۶۲۸ ارجاع (plain ۱۸۳). ۱٬۸۸۸ جفت خوانده نمی‌شوند. شکل‌های `tarikh-baghdad`، `ibar`، `tahdhib-tahdhib`، `mujam-udaba`، `mujam-rijal-hadith`، `durar-kamina` و `wafayat` پس از اجرای `absent_sources_step14_520.php` ساخته می‌شوند، چون اسکریپت منبعی را که هنوز نیست رد می‌کند و نامش را می‌گوید.
   - **نام‌های بی‌شکل پرتکرار:** «ذكرت في فهرسها» ۹۵ (نام کتابخانه پیش از آن است)، سیر أعلام النبلاء ۸۶، تاریخ بغداد ۳۰، الوافي بالوفيات ۲۵، البداية والنهاية ۲۲، العبر ۲۱، شذرات الذهب ۲۱ و المنتظم ۱۶. هیچ‌کدام در سایت نیستند و به مرحلۀ ۲ طرح [page-text-linking-all-sources](plans/page-text-linking-all-sources.md) می‌روند.
 - **نمونۀ ۵۰تایی** (seed 1405، از ۴۲۲ ارجاع با نمایشگر):
   - هر ۵۰ ارجاع جلد و صفحه را همان‌گونه که چاپ شده خواندند.
@@ -16095,7 +16099,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   3. `sources:import-pages ahl-al-bayt /tmp/ahl/01.jsonl.gz --volume=1`
   4. `sources:segment ahl-al-bayt --volume=1 --origin=eshia --entries=/tmp/ahl/01.entries.jsonl.gz`
   5. `sources:link-items ahl-al-bayt --volume=1 --near`
-  6. `tinker database/data/citation_forms_ahl_al_bayt_step14_515.php < /dev/null`
+  6. `tinker database/data/citation_forms_ahl_al_bayt_step14_515.php < /dev/null`، پس از `absent_sources_step14_520.php`
   7. `scout:import "App\Models\SourceItem"`
   8. پاک کردن `/tmp/ahl`
 
