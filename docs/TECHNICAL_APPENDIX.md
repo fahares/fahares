@@ -16366,3 +16366,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `Tests\Unit\BibliographyLinksTest::test_a_source_name_is_read_after_a_waw_written_on_it`.
 - **تولید:** پس از انتشار، و پس از پروندۀ گام ۱۴.۵۱۵، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_524.php < /dev/null`. انتظار: «27 sources made, 0 left as like another; 38 forms».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
+
+### گام ۱۴.۵۲۵: `page_links.<code>.contextual` در `BibliographyLinks::readProse`؛ ۴۴ شکل و ۲۶ منبع برای أهل البيت
+- **[BibliographyLinks::readProse](../app/Support/BibliographyLinks.php):**
+  - اگر منبع ارجاع‌دهنده پیکربندی `contextual()` داشته باشد (`page_links.<citing>.contextual`، تنها در `page_text`)، الگوی خواندن شاخۀ تازه‌ای می‌گیرد: `(?<context>names)` و پس از آن `(?<cat>number)`.
+  - در این شاخه، `window` نویسۀ پیش از ارجاع خوانده می‌شود. اگر `clause` باشد، تنها پس از آخرین تطبیق آن. هر الگوی `libraries` که جای آخرین تطبیقش از همه دیرتر باشد، برنده است. در جای برابر، الگوی نخست می‌ماند. مقدار `''` یعنی هیچ.
+  - شماره‌ها مانند «همان‌جا» خوانده می‌شوند: `segments($name . ' ' . numbers)`. این کار بی تکرار با `segments` ارجاع معمولی انجام می‌شود.
+  - `$context` بیرون از الگوی کش‌شده حساب می‌شود، چون `$proseRegex` به ازای هر منبع ارجاع‌دهنده کش می‌شود.
+- **[config/page_links.php](../config/page_links.php) `ahl-al-bayt.contextual`:**
+  - `names`: `فهرسها|فهرسهما`
+  - `window`: 250
+  - `clause`: `نسخه|نسخ|مخطوطه|و?ال?اخری|و اخری`
+  - `libraries`: ۱۰ کتابخانه به نام شکل‌هایشان، و یک الگوی عام (`المکتبه|مکتبه|خزانه|دار الکتب|کلیه|المدرسه|مدرسه|معهد`) با مقدار `''`.
+- **[citation_forms_ahl_al_bayt_step14_525.php](../database/data/citation_forms_ahl_al_bayt_step14_525.php):**
+  - ۲۶ منبع تازه، با `made_by = citation_forms_ahl_al_bayt_step14_525`. tabaqat-hanabila با `similar` کنار رفت.
+  - ۴۴ فرم برای ahl-al-bayt، با `volume_first` و `pairs_after_name`. دانشگاه افزون بر این `volumes_in` مشکوة دارد.
+- **سنجش (`fahares_prod`):**
+  - هر ارجاعی که پیش از آن «فهرسها» آمده، با ۱۵۰ نویسۀ پیش از آن چاپ و یکی‌یکی خوانده شد. دور نخست 64 خوانده، 2 نادرست (۱/۴۴۰). پس از گسترش `clause` و الگوی عام، و افزودن سپهسالار و الهیات مشهد، 63 خوانده و 0 نادرست.
+  - پوشش: cites 1591 (از 1232)، unread_pairs 977.
+- **آزمون:** `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`. این آزمون چهار حالت را می‌سنجد: کتابخانۀ بند، کتابخانۀ ناموجود در بند بعدی، بند بی کتابخانه، و منبع بی پیکربندی.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_ahl_al_bayt_step14_525.php < /dev/null`. انتظار: «26 sources made, 1 left as like another; 44 forms».

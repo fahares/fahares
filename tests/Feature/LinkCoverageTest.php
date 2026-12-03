@@ -51,6 +51,37 @@ class LinkCoverageTest extends TestCase
         $this->artisan('sources:link-coverage', ['source' => ['no-such']])->assertFailed();
     }
 
+    public function test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names()
+    {
+        // step 14.525: Ahl al-Bayt's «… في مكتبة آية الله السيّد المرعشي … ، ذكرت في فهرسها ١٢ / ٢٠٦»
+        $citing = Source::create(['code' => 'ahl-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'أهل البيت']);
+        $marashi = Source::create(['code' => 'catalogue-marashi', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مرعشی', 'volumes_count' => 38]);
+        SourceCitationForm::create(['cited_source_id' => $marashi->id, 'citing_source_id' => $citing->id, 'context' => 'page_text',
+            'names' => ['فهرس مکتبة المرعشی'], 'options' => ['volumes' => 38, 'pairs_after_name' => true, 'volume_first' => true]]);
+        CitationForms::forget();
+        config(['page_links.ahl-test.contextual' => [
+            'names' => '(?:فهرسها)', 'window' => 250,
+            'clause' => '(?<![\p{L}\p{M}])(?:نسخه|و?ال?اخری)(?![\p{L}\p{M}])',
+            'libraries' => [
+                'مکتبه\s+(?:ایه\s+الله\s+)?(?:السید\s+)?المرعشی' => 'فهرس مکتبة المرعشی',
+                '(?<![\p{L}\p{M}])(?:المکتبه|مکتبه|کلیه|مدرسه)(?![\p{L}\p{M}])' => '',
+            ],
+        ]]);
+        \App\Support\BibliographyLinks::forget();
+        $cites = fn (string $text) => array_map(fn ($s) => [$s['text'], $s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_values(array_filter(\App\Support\BibliographyLinks::inProse($text, 'ahl-test'), fn ($s) => isset($s['cite']))));
+
+        $this->assertSame([['١٢ / ٢٠٦', 'catalogue-marashi', 12, 206]],
+            $cites('نسخة كتبت سنة ٨٤٩ ، في مكتبة آية الله السيّد المرعشي العامة في قم ، رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ / ٢٠٦.'));
+        // the next copy's clause names a library the site has no catalogue of: not Marashi's, named before it
+        $this->assertSame([['١٢ / ٢٠٦', 'catalogue-marashi', 12, 206]],
+            $cites('نسخة في مكتبة آية الله السيّد المرعشي ، ذكرت في فهرسها ١٢ / ٢٠٦ ، والاخرى في كلية الإلهيّات في مشهد ، ذكرت في فهرسها ٣ / ٨١٢.'));
+        // no library in the clause: nothing read, though one is named in an earlier clause
+        $this->assertSame([], $cites('في مكتبة آية الله السيّد المرعشي. نسخة كتبت سنة ٩٦٣ ، ذكرت في فهرسها ٢ / ١٧٤'));
+        // a source without the config reads «فهرسها» as nothing
+        $this->assertSame([], array_filter(\App\Support\BibliographyLinks::inProse('في مكتبة آية الله السيّد المرعشي ، ذكرت في فهرسها ١٢ / ٢٠٦', 'fankha'), fn ($s) => isset($s['cite'])));
+    }
+
     public function test_the_fit_of_a_citation_form_is_the_order_whose_page_holds_a_copy_of_the_citing_work()
     {
         // step 14.509: Golpaygani writes Marashi page/volume, «مرعشی۱۰۲/۱»
