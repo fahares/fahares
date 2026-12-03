@@ -15660,6 +15660,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **با `prod-run`:** خشک «create: library کینگز کالج، کمبریج / create: source fihrist / create: 322 copies (179 under existing works, 143 under new works, 127 works)». اجرا «322 copies made (143 under new works, 127 works), 0 unchanged.». خشک دوم «322 unchanged».
   - **شناسه‌ها:** کتابخانه #۱۰۵۱ با ۳۲۲ نسخه؛ منبع `fihrist` #۱۰۰۳۰۸ با ۳۲۲ مأخذ؛ Pote 1 #۳۳۵۲۷۷ و Pote 131 #۳۳۵۴۴۳.
   - **سنجش در fahares.net:** `/m/335277`، `/m/335443`، `/sources/fihrist`، `/sources` و `/libraries/1051` پاسخ ۲۰۰ دادند. صفحۀ هر دو نسخه پیوند رکورد (`data-record-link`) و «آوانویسی در Fihrist» را دارد.
+  - **نشان کتابخانه (به خواست کاربر):**
+    - `logo-black.svg` از سایت کینگز کالج (`/themes/custom/kings/assets/img/`) برداشته شد. نسخۀ سفید هم هست، ولی برای زمینۀ روشن سایت مناسب نیست. پرونده‌ها در `../fahares-sources/library-logos/originals/kings-dl/` هستند.
+    - SVG با `magick -density 400 -trim -resize 1200x` به `1051-kings.png` (۱۲۰۰×۱۵۵، شفاف، md5 `5f86b2e78a2f63da0620afb6d71a6fc8`) تبدیل شد.
+    - با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1051_1796289399.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است. صفحۀ کتابخانه در fahares.net نشان را می‌نمایاند.
+  - **جلد Fihrist:** نمانده است. سایت Fihrist پشت بررسی ضدربات است و از این‌جا باز نمی‌شود. نشان Fihrist در GitHub (`avatars.githubusercontent.com/u/41052815`) تنها ۱۳۹×۱۳۹ پیکسل است و در `../fahares-sources/fihrist/cover-dl/` نگه داشته شد. تصمیم با کاربر است.
   - **خطای هم‌زمان:** `laravel.log` در ۰۸:۱۳:۱۰ (UTC)، هم‌زمان با تراکنش ورود، یک خطای ۱۲۰۵ (Lock wait timeout) برای `CREATE TEMPORARY TABLE insights_scope_copies` از یک درخواست صفحه ثبت کرد. این تنها خطای امروز است. نوشتن نسخه‌ها در یک تراکنش، قفل جدول‌ها را تا پایان آن نگه می‌دارد. پیش از ورود مجموعه‌های بزرگ‌تر (مورد ۱۸۱) باید اندازۀ تراکنش کوچک‌تر شود.
 - فیلد پیشنهاد `work_form` (`SuggestionRegistry`): `input: choice`، `options` = برچسب‌های `WORK_FORMS` و `codes` = خود `WORK_FORMS`.
   - `currentValue` با `codes` برچسب را می‌دهد، پس `current` و `prefill` کادر «رساله» است.
