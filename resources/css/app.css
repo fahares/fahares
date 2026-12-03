@@ -445,22 +445,25 @@ body {
     border-bottom: 1px solid color-mix(in srgb, var(--cinnabar) 35%, transparent);
 }
 .book-sheet__cite:hover { border-color: var(--cinnabar); }
-/* beside a citation of a catalogue's page, the copy of the entry's work on that page (step 14.505): a small tag, big
-   enough to tap */
+/* beside a citation of a catalogue's page, the copy of the entry's work on that page (step 14.505): a small raised tag
+   on a pale ground (step 14.516). It is lifted by relative position, not vertical-align, so the line keeps its height;
+   ::before widens what a finger can tap without showing. */
 .book-sheet__copy {
-    display: inline-block;
-    margin-inline-start: 0.25em;
-    padding: 0 0.4em;
-    font-size: 0.72em;
-    line-height: 1.6;
-    vertical-align: 0.1em;
+    position: relative;
+    top: -0.55em;
+    margin-inline-start: 0.15em;
+    padding: 0.05em 0.35em;
+    font-family: var(--font-sans);
+    font-size: 0.55em;
+    line-height: 1;
     color: var(--cinnabar);
-    border: 1px solid color-mix(in srgb, var(--cinnabar) 40%, transparent);
-    border-radius: 0.6em;
+    background: color-mix(in srgb, var(--cinnabar) 12%, transparent);
+    border-radius: 0.3em;
 }
+.book-sheet__copy::before { content: ""; position: absolute; inset: -0.6em -0.3em; }
 /* a citation, its copy tag and the stops after it, kept on one line (step 14.510) */
 .book-sheet__glue { white-space: nowrap; }
-.book-sheet__copy:hover { background: color-mix(in srgb, var(--cinnabar) 10%, transparent); border-color: var(--cinnabar); }
+.book-sheet__copy:hover { background: color-mix(in srgb, var(--cinnabar) 22%, transparent); }
 .book-sheet__mark:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
 /* a line wholly in Latin letters (Fankha's transliteration) reads left to right, on a line of its own */
 .book-sheet__latin {

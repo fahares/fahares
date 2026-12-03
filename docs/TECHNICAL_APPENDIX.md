@@ -15949,3 +15949,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo`: اثرها ۷۲٬۰۱۱، نسخه‌ها ۳۲۳٬۹۴۴، و ۳۲۲ مأخذ Fihrist کینگز کالج ماند.
 - **آزمون:** `test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key` نسخۀ بی‌عنوان دارد.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-eton.json --dry-run` و بعد بی آن.
+#### گام ۱۴.۵۱۶ — برچسب «نسخه» بالانویس (۱۲ آذر ۱۴۰۵)
+- **`resources/css/app.css`، `.book-sheet__copy`:** `position: relative; top: -0.55em` به‌جای `vertical-align`، با `line-height: 1` و `font-size: 0.55em`، تا جعبۀ سطر بلندتر نشود. `display: inline-block` و `border` برداشته شد. زمینه `color-mix(cinnabar 12%)` است و در hover به ۲۲٪ می‌رسد.
+- **ناحیۀ کلیک:** `::before` با `position: absolute; inset: -0.6em -0.3em` و بی‌محتوا.
+- **آزمون:** نشانه‌گذاری HTML تغییری نکرد و آزمون‌ها همان ماندند.
