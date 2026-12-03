@@ -5505,6 +5505,108 @@
      "step": "14.519"
     }
    }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 2,
+   "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 2",
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 487,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v02.pdf"
+     ],
+     "note": "archive.org waq44213 (02_44214)؛ برگ = صفحه؛ سنجیده در ص ۳۵، ۱۶۷، ۱۷۰، ۱۷۵ و ۳۰۰",
+     "step": "14.529"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 4,
+   "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 4",
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 352,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v04.pdf"
+     ],
+     "note": "archive.org waq44213 (04_44216)؛ برگ = صفحه؛ ص ۷۷ دو ارجاع فنخا را دارد",
+     "step": "14.529"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 5,
+   "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 5",
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 452,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v05.pdf"
+     ],
+     "note": "archive.org waq44213 (05_44217)؛ برگ = صفحه تا ص ۳۸۰؛ برگ‌های ۳۸۲ تا ۳۸۴ لوحه؛ سپس برگ = صفحه − ۲ (نگاشت mosul-awqaf/v05.map.json)",
+     "step": "14.529"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 1,
+   "title": "فهرس المخطوطات العربیة فی مکتبة الأوقاف العامة فی بغداد - جلد 1",
+   "facsimile_code": "baghdad-awqaf",
+   "page_first": 1,
+   "page_last": 798,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "baghdad-awqaf/v01.pdf"
+     ],
+     "note": "archive.org Awqaf-baghdad؛ برگ = صفحه؛ ۵ از ۵ ارجاع، و ص ۱۶۲، ۲۹۳ و ۵۵۵",
+     "step": "14.529"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 2,
+   "title": "فهرس المخطوطات العربیة فی مکتبة الأوقاف العامة فی بغداد - جلد 2",
+   "facsimile_code": "baghdad-awqaf",
+   "page_first": 1,
+   "page_last": 655,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "baghdad-awqaf/v02.pdf"
+     ],
+     "note": "archive.org Awqaf-baghdad؛ برگ = صفحه",
+     "step": "14.529"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 4,
+   "title": "فهرس المخطوطات العربیة فی مکتبة الأوقاف العامة فی بغداد - جلد 4",
+   "facsimile_code": "baghdad-awqaf",
+   "page_first": 1,
+   "page_last": 604,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "baghdad-awqaf/v04.pdf"
+     ],
+     "note": "archive.org Awqaf-baghdad؛ برگ = صفحه تا ص ۳۶۸؛ برگ ۳۷۰ سفید؛ سپس برگ = صفحه + ۱ (baghdad-awqaf/v04.map.json)",
+     "step": "14.529"
+    }
+   }
   }
  ]
 }

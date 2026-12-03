@@ -16273,7 +16273,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **شناسه‌ها:** کتابخانه #۱۰۵۳ با ۳۳۵ نسخه. منبع `fihrist` اکنون ۹۴۷ مأخذ دارد (۳۲۲ + ۲۹۰ + ۳۳۵). Minasian 33 #۳۳۵۸۹۶، Minasian 119 #۳۳۵۹۵۷، Minasian 142 #۳۳۵۹۶۸.
   - **سنجش در fahares.net:** سه نسخه، `/libraries/1053` (با نشان)، `/sources/fihrist` (با `data-linked-library`) و `/sources/fihrist?library=1053` پاسخ ۲۰۰ دادند. `storage/logs` کانتینر پرونده‌ای نداشت.
 
-
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
 - **مدل:** `Person::AUTHORITIES` (viaf، wikidata، lc: برچسب و الگوی نشانی) و `Person::authorityLinks()`. صفحۀ شخص (`people/show`) پیوندها را کنار «شناسۀ فهارس» می‌گذارد (`data-authority`).
@@ -16412,53 +16411,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_ahl_al_bayt_step14_525.php < /dev/null`. انتظار: «26 sources made, 1 left as like another; 44 forms».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «26 sources made, 1 left as like another; 44 forms; 280 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_525_sources_forms_before_and_run.txt`. در سایت، `ahl-al-bayt/1/page/33` نمایشگر `marashi` 12/206 را باز می‌کند.
 
-### گام ۱۴.۵۲۷: سزگین، `viewer.map` و `sezgin_pages.json`
-- **پرونده‌ها (خزانه‌ها 121، `../fahares-sources/sezgin/unpacked/`):** برگ = صفحۀ عربی در همۀ پرونده‌ها.
-
-  | ج فنخا (GAS) | پرونده | چاپ | برگ | صفحۀ آلمانی حاشیه | کد تصویر |
-  |---|---|---|---|---|---|
-  | ۱ | tta0101 تا tta0104 | جامعة الإمام ۱۴۱۱ق | ۵۰۷، ۳۰۹، ۳۹۹، ۵۸۴ | ۶–۲۳۲، ۲۳۷–۳۸۹، ۳۹۴–۵۸۶، ۵۸۹–۶۷۶ | `sezgin`، `sezgin-p2` تا `-p4`، `v01` |
-  | ۲ | tta0201 تا tta0205 | جامعة الإمام | ۱۷۶، ۳۷۳، ۲۶۹، ۲۸۹، ۳۳۰ | ۳–۱۰۷، ۱۰۹–۳۱۳، ۳۱۶–۴۷۳، ۴۷۴–۶۵۰، ۶۵۱–۷۰۵ | `sezgin`، `sezgin-p2` تا `-p5`، `v02` |
-  | ۴ | tta0400 | جامعة الملک سعود ۱۴۰۶ق | ۶۰۱ | ۴–۳۴۶ (نمایه از برگ ۵۱۴، به صفحۀ آلمانی) | `sezgin/v04` |
-  | ۵ | tta0500 | جامعة الملک سعود ۱۴۲۳ق | ۶۱۸ | ۲–۴۱۵، رقم عربی با «ص» | `sezgin/v05` |
-  | ۶ | tta0600 | جامعة الملک سعود ۱۴۲۹ق | ۷۷۸ | ۳–۳۱۰، رقم عربی با «ص» | `sezgin/v06` |
-  | ۸ | tta0800 | جامعة الإمام ۱۴۰۸ق | ۷۲۸ | ۱–۲۶۲ | `sezgin/v08` |
-
-  tta0300 «مجموعات المخطوطات العربیة» است، نه ج ۳ (طب)، که تنها پیش‌گفتار ۱۵ برگی آن (tta0300p) هست. ج ۷، ۹ و ۱۰ نیستند.
-- **حاشیه‌ها (`../fahares-sources/sezgin/margins/`):**
-  - `marks.py` هر لکۀ بیرون از قاب متن را در ۱۵۰ dpi جدا می‌کند.
-  - `glyphs.py` و `ocr.py` رقم‌ها را با نمونه‌های برچسب‌خورده می‌خوانند (`labels/`: base برای ج ۴، imam برای ج ۱، ۲ و ۸، arabic برای ج ۵ و ۶). «ص» پس از رقم عربی کنار می‌رود.
-  - `seq.py` بلندترین زنجیرۀ فزاینده را می‌گیرد. `align.py` شماره‌های افتاده را با هم‌ترازی پویا به لکه‌های میان دو حلقه می‌دهد.
-  - `final.py` دو اصلاح دستی (ج ۱: ۱۵۳؛ ج ۲: ۱۷۲ و ۱۷۳) و درون‌یابی شماره‌های مانده را می‌افزاید. خروجی `german_margins.json` است: `{file: {german: [leaf, how, y]}}`.
-  - **درون‌یابی‌شده:** ج ۱: ۵۲ از ۶۶۱؛ ج ۲: ۴۲؛ ج ۴: ۱۴؛ ج ۵: ۱۹۲ از ۴۱۴؛ ج ۶: ۱۰۲ از ۳۰۸؛ ج ۸: ۱۵.
-  - **وارسی:** همۀ ۳۳۰ خوانش ج ۴ و ۹۳ پرشدۀ ج ۱، ۲ و ۸ روی تصویر دیده شدند. دو پرشدۀ نادرست اصلاح شد.
-- **سنجش ارجاع‌ها:** `fankha_citations_prodcopy.tsv`، و `results/*.json` از پنج زیرعامل که دو صفحۀ نامزد هر ارجاع را دیدند.
-  - ج ۴: آلمانی تا ۲۹۹ و ۳۱۴؛ عربی ۳۰۶–۴۴۶.
-  - ج ۱، ۲، ۵، ۶ و ۸: آلمانی، جز ۱۰۷/۱ (یکی از دو اثر)، ۴۵۴/۱، ۴۳۰/۸ و ۴۳۳/۸.
-- **[scripts/sources/sezgin_page_map.py](../scripts/sources/sezgin_page_map.py):** `database/data/sezgin_pages.json` را می‌سازد: `{volume: {cited page: [catalog, Arabic page]}}`.
-  - برای هر صفحۀ آلمانی، برگه‌ای که بیشترِ آن صفحه را دارد. این از جای شمارۀ آن صفحه و شمارۀ بعدی روی برگ حساب می‌شود.
-  - در جلد یک‌بخشی، صفحه‌های پس از پایان آلمانی خودِ صفحۀ عربی‌اند.
-  - `ARABIC` و `NONE` همان قاعدۀ بالا را دارند.
-- **کد:**
-  - **`config/bibliography.php`:** ردیف `sezgin` با `viewer.map` و `viewer.parted`. `last_pages` بازۀ صفحه‌های ارجاع‌پذیر است (۶۷۶، ۷۰۵، ۶۰۱، ۶۱۸، ۷۷۸، ۷۲۸)، نه برگ‌های پوشۀ `sezgin`.
-  - **`BibliographyLinks::mappedPage` و `mappedViewer`:** `pageLink` برای viewer با `map` تنها نگاشت را می‌خواند. جزئیات viewer `cited` و `printed` هم دارد («جزء ۳، ص ۲۹۱ چاپ عربی»).
-  - **`SourceEntry::viewer`:** همان نگاشت.
-  - **`works/show.blade.php`:** سرعنوان کارت برگه صفحۀ ارجاع‌شده را دارد. فیلد پیشنهاد نشانی تنها وقتی هست که `bibliographyPageField` آن را بشناسد.
-  - **`SuggestionRegistry::bibliographyPageField`:** برای منبع نگاشت‌دار تهی است. پیش از این، کد تصویری که منبعی در config ندارد (`sezgin-p3`) صفحۀ اثر را با خطای ۵۰۰ می‌شکست. نشانی تازه هم نمی‌توانست به ارجاع آلمانی بازنویسی شود.
-- **تصویر:** `extract_edition_pages.py --offset 0 --width 1100 --mupdf`، بی برش، تا حاشیه بماند. ۵٬۹۶۱ پرونده، ۴۸۴ مگابایت، در `storage/app/public/catalogs/sezgin*` نسخۀ اصلی.
-- **آزمون:** `Tests\Unit\BibliographyLinksTest::test_sezgin_citations_open_the_arabic_page_their_german_page_is_on` و `Tests\Feature\SezginPagesTest` (۳ آزمون).
-- **تمرین روی `fahares_prod`:**
-  - رونوشت در میانۀ کار، ساعت ۲۰:۲۲، از پشتیبان ۱۹:۴۱ تازه شد، پس اجرا تکرار شد.
-  - `sources:backfill --only=registry`: «volumes given pages 6». اجرای دوم بی آن سطر بود.
-  - `SourceEntry::viewer`: ج ۱ ۱۶ از ۱۶، ج ۲ ۱۳ از ۲۰، ج ۴ ۵۸ از ۵۹، و ج ۵، ۶ و ۸ همه. ج ۳ و ۷ هیچ.
-  - ۵۰ صفحۀ اثر تصادفی پاسخ ۲۰۰ دادند.
-  - `sources:link-coverage sezgin` چیزی نمی‌شمارد، چون منبع متن صفحه ندارد.
-- **مانده:** `/cite?catalog=sezgin-p3…` پاسخ ۴۰۴ می‌دهد (دکمۀ «ارجاع» در نمایشگر برای بخش‌های ۲ تا ۵)، چون هیچ `source_volumes` این کد را ندارد.
-- **تولید:**
-  1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹.
-  2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
-
 ### گام ۱۴.۵۲۶: انجمن پادشاهی آسیایی (`fihrist-ras.json`)؛ عنوان از پرونده‌های مرجع؛ عنوان فارسی برای عنوان لاتین
 - **پرونده‌ها:** `../fahares-sources/fihrist/ras/` (۶۵۲ XML، ۶۹۴ قلم)، `authority/` (`works_base.xml` و `persons_base.xml` از commit `53baa404`)، `authority.py`، `apply_titles.py`، `ras-latin-titles.tsv` و `ras-latin-titles-fa.tsv`، `overrides-ras.tsv` (۷۹ تصمیم)، `translit_match.py` (آزموده و کنار گذاشته)، و `ras-entries.raw.json` و `ras-entries.json`.
 - **کتابخانه:** `uk-london-royal-asiatic-society`، «انجمن پادشاهی آسیایی»، لندن، بریتانیا، «کتابخانۀ انجمن پادشاهی آسیایی بریتانیا و ایرلند».
@@ -16507,3 +16459,84 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کتابخانه #۱۰۵۴. Codrington-Reade 4 «[دعاهای روزهای هفته]»، Codrington-Reade 40 (روضة الصفا، 996ق، ۲۷۷ برگ، ۲۷ سطر)، RAS Persian 114(1) (تاریخ اکبری، 1146ق، ۲۴×۴۲٫۵سم)، RAS Persian 277 (دیوان جامی)، `/libraries/1054`، `/sources/fihrist?library=1054` و صفحۀ ۴۰ منبع پاسخ ۲۰۰ دادند.
   - `--undo`: ۷۲٬۲۵۷ اثر، ۳۲۴٬۵۶۹ نسخه، و ۹۴۷ مأخذ Fihrist ماند.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل (`< /dev/null` کنار `docker exec`، پیش از `|`)، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-ras.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_date_step14_526.php < /dev/null`.
+
+### گام ۱۴.۵۲۷: سزگین، `viewer.map` و `sezgin_pages.json`
+- **پرونده‌ها (خزانه‌ها 121، `../fahares-sources/sezgin/unpacked/`):** برگ = صفحۀ عربی در همۀ پرونده‌ها.
+
+  | ج فنخا (GAS) | پرونده | چاپ | برگ | صفحۀ آلمانی حاشیه | کد تصویر |
+  |---|---|---|---|---|---|
+  | ۱ | tta0101 تا tta0104 | جامعة الإمام ۱۴۱۱ق | ۵۰۷، ۳۰۹، ۳۹۹، ۵۸۴ | ۶–۲۳۲، ۲۳۷–۳۸۹، ۳۹۴–۵۸۶، ۵۸۹–۶۷۶ | `sezgin`، `sezgin-p2` تا `-p4`، `v01` |
+  | ۲ | tta0201 تا tta0205 | جامعة الإمام | ۱۷۶، ۳۷۳، ۲۶۹، ۲۸۹، ۳۳۰ | ۳–۱۰۷، ۱۰۹–۳۱۳، ۳۱۶–۴۷۳، ۴۷۴–۶۵۰، ۶۵۱–۷۰۵ | `sezgin`، `sezgin-p2` تا `-p5`، `v02` |
+  | ۴ | tta0400 | جامعة الملک سعود ۱۴۰۶ق | ۶۰۱ | ۴–۳۴۶ (نمایه از برگ ۵۱۴، به صفحۀ آلمانی) | `sezgin/v04` |
+  | ۵ | tta0500 | جامعة الملک سعود ۱۴۲۳ق | ۶۱۸ | ۲–۴۱۵، رقم عربی با «ص» | `sezgin/v05` |
+  | ۶ | tta0600 | جامعة الملک سعود ۱۴۲۹ق | ۷۷۸ | ۳–۳۱۰، رقم عربی با «ص» | `sezgin/v06` |
+  | ۸ | tta0800 | جامعة الإمام ۱۴۰۸ق | ۷۲۸ | ۱–۲۶۲ | `sezgin/v08` |
+
+  tta0300 «مجموعات المخطوطات العربیة» است، نه ج ۳ (طب)، که تنها پیش‌گفتار ۱۵ برگی آن (tta0300p) هست. ج ۷، ۹ و ۱۰ نیستند.
+- **حاشیه‌ها (`../fahares-sources/sezgin/margins/`):**
+  - `marks.py` هر لکۀ بیرون از قاب متن را در ۱۵۰ dpi جدا می‌کند.
+  - `glyphs.py` و `ocr.py` رقم‌ها را با نمونه‌های برچسب‌خورده می‌خوانند (`labels/`: base برای ج ۴، imam برای ج ۱، ۲ و ۸، arabic برای ج ۵ و ۶). «ص» پس از رقم عربی کنار می‌رود.
+  - `seq.py` بلندترین زنجیرۀ فزاینده را می‌گیرد. `align.py` شماره‌های افتاده را با هم‌ترازی پویا به لکه‌های میان دو حلقه می‌دهد.
+  - `final.py` دو اصلاح دستی (ج ۱: ۱۵۳؛ ج ۲: ۱۷۲ و ۱۷۳) و درون‌یابی شماره‌های مانده را می‌افزاید. خروجی `german_margins.json` است: `{file: {german: [leaf, how, y]}}`.
+  - **درون‌یابی‌شده:** ج ۱: ۵۲ از ۶۶۱؛ ج ۲: ۴۲؛ ج ۴: ۱۴؛ ج ۵: ۱۹۲ از ۴۱۴؛ ج ۶: ۱۰۲ از ۳۰۸؛ ج ۸: ۱۵.
+  - **وارسی:** همۀ ۳۳۰ خوانش ج ۴ و ۹۳ پرشدۀ ج ۱، ۲ و ۸ روی تصویر دیده شدند. دو پرشدۀ نادرست اصلاح شد.
+- **سنجش ارجاع‌ها:** `fankha_citations_prodcopy.tsv`، و `results/*.json` از پنج زیرعامل که دو صفحۀ نامزد هر ارجاع را دیدند.
+  - ج ۴: آلمانی تا ۲۹۹ و ۳۱۴؛ عربی ۳۰۶–۴۴۶.
+  - ج ۱، ۲، ۵، ۶ و ۸: آلمانی، جز ۱۰۷/۱ (یکی از دو اثر)، ۴۵۴/۱، ۴۳۰/۸ و ۴۳۳/۸.
+- **[scripts/sources/sezgin_page_map.py](../scripts/sources/sezgin_page_map.py):** `database/data/sezgin_pages.json` را می‌سازد: `{volume: {cited page: [catalog, Arabic page]}}`.
+  - برای هر صفحۀ آلمانی، برگه‌ای که بیشترِ آن صفحه را دارد. این از جای شمارۀ آن صفحه و شمارۀ بعدی روی برگ حساب می‌شود.
+  - در جلد یک‌بخشی، صفحه‌های پس از پایان آلمانی خودِ صفحۀ عربی‌اند.
+  - `ARABIC` و `NONE` همان قاعدۀ بالا را دارند.
+- **کد:**
+  - **`config/bibliography.php`:** ردیف `sezgin` با `viewer.map` و `viewer.parted`. `last_pages` بازۀ صفحه‌های ارجاع‌پذیر است (۶۷۶، ۷۰۵، ۶۰۱، ۶۱۸، ۷۷۸، ۷۲۸)، نه برگ‌های پوشۀ `sezgin`.
+  - **`BibliographyLinks::mappedPage` و `mappedViewer`:** `pageLink` برای viewer با `map` تنها نگاشت را می‌خواند. جزئیات viewer `cited` و `printed` هم دارد («جزء ۳، ص ۲۹۱ چاپ عربی»).
+  - **`SourceEntry::viewer`:** همان نگاشت.
+  - **`works/show.blade.php`:** سرعنوان کارت برگه صفحۀ ارجاع‌شده را دارد. فیلد پیشنهاد نشانی تنها وقتی هست که `bibliographyPageField` آن را بشناسد.
+  - **`SuggestionRegistry::bibliographyPageField`:** برای منبع نگاشت‌دار تهی است. پیش از این، کد تصویری که منبعی در config ندارد (`sezgin-p3`) صفحۀ اثر را با خطای ۵۰۰ می‌شکست. نشانی تازه هم نمی‌توانست به ارجاع آلمانی بازنویسی شود.
+- **تصویر:** `extract_edition_pages.py --offset 0 --width 1100 --mupdf`، بی برش، تا حاشیه بماند. ۵٬۹۶۱ پرونده، ۴۸۴ مگابایت، در `storage/app/public/catalogs/sezgin*` نسخۀ اصلی.
+- **آزمون:** `Tests\Unit\BibliographyLinksTest::test_sezgin_citations_open_the_arabic_page_their_german_page_is_on` و `Tests\Feature\SezginPagesTest` (۳ آزمون).
+- **تمرین روی `fahares_prod`:**
+  - رونوشت در میانۀ کار، ساعت ۲۰:۲۲، از پشتیبان ۱۹:۴۱ تازه شد، پس اجرا تکرار شد.
+  - `sources:backfill --only=registry`: «volumes given pages 6». اجرای دوم بی آن سطر بود.
+  - `SourceEntry::viewer`: ج ۱ ۱۶ از ۱۶، ج ۲ ۱۳ از ۲۰، ج ۴ ۵۸ از ۵۹، و ج ۵، ۶ و ۸ همه. ج ۳ و ۷ هیچ.
+  - ۵۰ صفحۀ اثر تصادفی پاسخ ۲۰۰ دادند.
+  - `sources:link-coverage sezgin` چیزی نمی‌شمارد، چون منبع متن صفحه ندارد.
+- **مانده:** `/cite?catalog=sezgin-p3…` پاسخ ۴۰۴ می‌دهد (دکمۀ «ارجاع» در نمایشگر برای بخش‌های ۲ تا ۵)، چون هیچ `source_volumes` این کد را ندارد.
+- **تولید:**
+  1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹.
+  2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
+
+### گام ۱۴.۵۲۹: دنا، و تصویر هفت منبع از archive.org
+- **دنا (`../fahares-sources/dena/`، از `dena.rar` کاربر، md5 در `MD5SUMS`):**
+  - **پرونده‌ها:** ۱۲ PDF با لایۀ متن (Acrobat Distiller؛ ج ۵ با Distiller 4 و قلم‌های ZarNormalPS بی ToUnicode).
+  - **فاصلۀ برگ:** برگ = صفحه + ۶ در ج ۱ تا ۱۰، و برگ = صفحه در ج ۱۱ و ۱۲ (نمایۀ مؤلفان و کاتبان). ج ۵ ص ۱۱۳۷ تا ۱۱۹۲ را ندارد: برگ ۱۱۴۲ = ص ۱۱۳۶ و برگ ۱۱۴۳ = ص ۱۱۹۳ (`dena/make_map.py`).
+  - **صفحۀ پایانی جلدها:** ۱۱۴۹، ۱۲۱۰، ۱۱۵۱، ۱۲۸۹، ۱۲۹۶، ۱۲۸۷، ۱۲۷۲، ۱۲۹۳، ۱۲۶۶، ۱۲۶۰، ۱۳۸۰ و ۱۱۴۳.
+  - **سنجش چاپ:** ۴۰۰ ارجاع تصادفی فنخا سنجیده شد. در ج ۱ تا ۴ و ۶ تا ۹، ۳۲۱ عنوان در همان صفحه بود، ۳ در صفحۀ کنار، و ۲۱ نبود (بیشتر نوشتار دیگر عنوان).
+  - **تصویر:** `--crop 0.17,0.13,0.82,0.84`، و برای ج ۵ `0.08,0.07,0.90,0.92`، با پهنای ۱۰۰۰؛ ۱۴٬۹۴۰ صفحه و ۱٫۹ گیگابایت.
+  - **متن:**
+    - `pdftotext` بی گزینه دو ستون را در هم می‌ریزد، و `-layout` آن‌ها را کنار هم می‌گذارد.
+    - `pdf_text_pages.py --columns 2` با `-bbox-layout` هر سطر را به ستون میانه‌اش می‌برد، ستون راست را پیش از چپ می‌خواند و واژه‌ها را راست به چپ می‌چیند.
+    - هر واژۀ عربی‌خط در جعبه وارونه است. نخست برگردانده و سپس NFKC می‌شود، تا «لا» به «ال» بدل نشود. کروشه و پرانتز قرینه می‌شوند. نوار سرصفحه که شمارۀ صفحه را دارد کنار می‌رود.
+    - نتیجه ۱۳٬۶۳۴ صفحه است، با `vNN.jsonl.gz`.
+  - **پیکربندی (`config/bibliography.php`):** `viewer` و `text`. `text` ج ۵ را ندارد.
+  - **تمرین روی `fahares_prod`:**
+    - registry ۱۲ جلد را با `dena` و بازۀ صفحه پر کرد، بی منبع تازه.
+    - `import-pages` ۱۱ جلد را وارد کرد («… pages saved»).
+    - «دنا 1097/2» به ج ۲ ص ۱۰۹۷ می‌رود، و «دنا 1150/5» که در پرونده نیست پیوند ندارد.
+    - `link-coverage dena` (۸۰۰ صفحه): ارجاع‌های درون دنا («[ف: ۵ - ۳۸۲]»، «نشریه: ۳ - ۳۶۱») هنوز خوانده نمی‌شوند. مورد ۱۸۶.
+- **جست‌وجوی بیرونی:**
+  - **روش:** زیرعامل با WebSearch و API فرادادۀ archive.org جست. دانلود با `curl` از `archive.org/download` بود، و هر جلد با دیدن شمارۀ صفحه و عنوان چند ارجاع سنجیده شد.
+  - **سنجش، به ترتیب ارجاع‌های روی برگه در رونوشت:**
+    - **اوقاف موصل (`waq44213`، ۹ جلد):** ج ۲ و ۴ برگ = صفحه. ج ۵ برگ = صفحه تا ۳۸۰ و از ۳۸۷ صفحه − ۲. ۳۹۸ از ۴۲۹.
+    - **اوقاف بغداد (`Awqaf-baghdad`):** ج ۱ و ۲ برگ = صفحه. ج ۴ تا ۳۶۸ برگ = صفحه و از ۳۷۱ صفحه + ۱. ۲۸۴ از ۲۸۷.
+    - **ذخائر (`FP155367`):** صفحه‌شماری پیوسته، و ج ۲ از ص ۶۳۶. ۱۰۲ از ۱۰۲.
+    - **فؤاد سید (`1-0538`):** برگ = صفحه + ۸ از ص ۱۵. ۵۴ از ۵۵.
+    - **بروکلمان ۰۰ و ۰۳:**
+      - ج ۱ ص ۴۱ و ۱۲۷ را ندارد، و پنج بستۀ ده‌صفحه‌ای در آن دو بار اسکن شده است. نخستین نسخۀ هر بسته گرفته شد.
+      - ج ۲ برگ = صفحه + ۲۰. ۱۳۳ از ۱۳۸.
+      - فنخا «466/2» و «492/2» را از ذیل ۲ آورده است.
+    - **ذیل بروکلمان (DLI):** +۲۳، +۲۳ و +۱۷. ۱۶۴ از ۱۶۴.
+    - **استوری:** تنها ج ۱، ص ۱ تا ۵۸ و ۴۳۳ تا ۷۸۱.
+  - **نگاشت‌ها:** `../fahares-sources/_maps_step14_529.py` و `_maps_step14_529_west.py`.
+  - **جلدهای موصل و بغداد:** در `catalog_facsimiles.json` (`library_slug` تهی) آمدند، چون جلدهای فهرست‌اند. تمرین «0 created, 6 updated».
