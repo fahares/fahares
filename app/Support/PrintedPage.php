@@ -349,8 +349,20 @@ class PrintedPage
             return e(Fa::digits($text));
         }
         $html = '';
+        // a citation with its copy tag is kept on one line with the stops right after it (step 14.510): the tag is an
+        // inline block, and a browser may wrap a «]» or «.» after it to the next line on its own
+        $glued = false;
         foreach (BibliographyLinks::inProse($text, self::$citing) as $seg) {
             $label = e(Fa::digits($seg['text']));
+            if ($glued) {
+                preg_match('/^[\]).،؛:»!؟]*/u', $label, $stops);
+                $html .= $stops[0] . '</span>';
+                $label = substr($label, strlen($stops[0]));
+                $glued = false;
+                if ($label === '') {
+                    continue;
+                }
+            }
             $cite = $seg['cite'] ?? null;
             // a volume is looked up once for the page's citations of it (step 14.504); a volume registered more than
             // once (Astan Quds' volume 1, whole and in parts) is each of its rows
@@ -362,6 +374,10 @@ class PrintedPage
             $plain = $cite && ! isset($seg['url']) && ! isset($seg['viewer']);
             $viewer = $plain ? self::image($volumes, $cite['page']) : ($seg['viewer'] ?? null);
             $copy = $plain ? self::copy($cite) : null;
+            if ($copy && ($paged || $viewer)) {
+                $html .= '<span class="book-sheet__glue">';
+                $glued = true;
+            }
             if ($paged) {
                 $html .= '<a href="' . e(route('source-pages.show', [$cite['source'], $cite['volume'], $cite['page']])) . '" class="book-sheet__cite" data-cite>' . $label . '</a>';
             } elseif ($viewer) {
@@ -379,7 +395,7 @@ class PrintedPage
             }
         }
 
-        return $html;
+        return $html . ($glued ? '</span>' : '');
     }
 
     /** The cited page in the page viewer, when one of the volume's rows has its images and holds the page (as SourceEntry::viewer). */

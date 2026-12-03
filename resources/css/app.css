@@ -458,6 +458,8 @@ body {
     border: 1px solid color-mix(in srgb, var(--cinnabar) 40%, transparent);
     border-radius: 0.6em;
 }
+/* a citation, its copy tag and the stops after it, kept on one line (step 14.510) */
+.book-sheet__glue { white-space: nowrap; }
 .book-sheet__copy:hover { background: color-mix(in srgb, var(--cinnabar) 10%, transparent); border-color: var(--cinnabar); }
 .book-sheet__mark:hover { color: var(--cinnabar); border-color: var(--cinnabar); }
 /* a line wholly in Latin letters (Fankha's transliteration) reads left to right, on a line of its own */

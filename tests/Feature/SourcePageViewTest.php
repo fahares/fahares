@@ -318,8 +318,9 @@ class SourcePageViewTest extends TestCase
             . e(json_encode(['catalog' => 'marashi', 'catalogName' => 'فهرست مرعشی', 'volume' => $volume, 'page' => $page], JSON_UNESCAPED_UNICODE)) . ' }))">' . $text . '</a>';
         // the first work's citations: a page of a catalogue whose images the site has opens in the viewer, with its copy
         // beside it (step 14.505); a catalogue with none links the copy; a page whose page_start..page_end holds the page
-        // counts; a page holding no copy of the work, in the viewer alone
-        $this->assertStringContainsString('[مرعشی ' . $viewer(3, 2, '۳-۲') . $tag($hablMarashi) . '، مجلس ' . $link($hablMajlis, '۲۵/ ۳۱۸')
+        // counts; a page holding no copy of the work, in the viewer alone. A citation with its tag is kept on one line
+        // with the stops after it (step 14.510)
+        $this->assertStringContainsString('[مرعشی <span class="book-sheet__glue">' . $viewer(3, 2, '۳-۲') . $tag($hablMarashi) . '،</span> مجلس ' . $link($hablMajlis, '۲۵/ ۳۱۸')
             . '، آستان قدس ' . $link($hablAstan, '۱۴-۵۸۴') . '، مرعشی ' . $viewer(2, 3, '۲-۳') . '].', $html);
         // the second's: Marashi 1-39 holds one copy of al-Wajiza beside another work's (volume 1 has no images); Majlis
         // 26-39 none; Astan Quds two

@@ -15790,3 +15790,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `SourcePageViewTest::test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it`
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_university_step14_507.php < /dev/null`. انتظار: «6 forms». روی `fahares_prod` اجرا شد.
 - **اجرای تولید (۱۱ آذر ۱۴۰۵، `prod-run`):** «6 forms»، همۀ فرم‌ها ۷۹. پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_507_citation_forms_before_and_run.txt`. در سایت، `book-sheet__mark--person` در ۳/۹ سه بار هست. `title="نسخۀ … در دانشگاه، ش …"` در ۱/۲۱۸، ۱/۳۹۳، ۱/۴۰۴ و ۲/۶ دیده می‌شود.
+
+### گام ۱۴.۵۱۰: بازخوانی کروشه‌های متن مسجد اعظم؛ `book-sheet__glue`؛ فرم «ملی تهران»
+- **[masjid_azam_brackets_step14_510.php](../database/data/masjid_azam_brackets_step14_510.php):** فقط صفحه‌هایی از `masjid-azam-ostadi` که دنبالۀ کروشه‌هایشان با `^(\[\])*$` نمی‌خواند دست می‌خورند. قاعده‌ها:
+  - نخست `[\[\]](\d+) [\[\]](?=\S)` به `[$1] ` بدل می‌شود («شماره ]592 ]ضمیمه» → «[592] ضمیمه»).
+  - کروشه‌ای که کنار کروشۀ دیگر است دست نمی‌خورد («][...]»).
+  - پس از «..» بسته است. پیش از «..»، اگر کروشه‌ای باز نباشد، باز است. این دو حالت وضعیت جفت‌شدن را تغییر نمی‌دهند، چون کروشۀ جای افتاده گاه بسته ندارد.
+  - پس از فاصله، آغاز سطر، «« » یا «(» و پیش از غیر فاصله، باز است. پس از غیر فاصله و پیش از فاصله، پایان متن یا «. ، ؛ : ) »» بسته است. در حالت‌های دیگر، از روی جفت‌شدن خوانده می‌شود.
+  - کروشه‌ای که بخواهد دوباره باز کند یا چیزی را ببندد که باز نیست، همان می‌ماند.
+  - روی `fahares_prod`: ۷۳ صفحه (ج ۱: ۳۲، ج ۲: ۲، ج ۳: ۹، ج ۴: ۳۰). اجرای دوم: ۰.
+  - همین قاعده با Python روی `masjid-azam_v0{1,3,4}_pages.jsonl.gz` اجرا شد (۳۲، ۹ و ۳۰ صفحه، و v05 بی تغییر). نسخۀ پیشین با نام `*_pages.before_step14_510.jsonl.gz` کنارش ماند و `MD5SUMS` به‌روز شد. متن ۷۱ صفحۀ مشترک با خروجی PHP یکی است، جز ۳/۴۰، که شماره‌های آن پیش‌تر در پایگاه داده جابه‌جا شده بود. ج ۲ پایگاه داده پروندۀ jsonl ندارد.
+- **[PrintedPage::prose](../app/Support/PrintedPage.php):** وقتی ارجاعی هم پیوند (صفحه یا نمایشگر) دارد و هم `book-sheet__copy`، این دو در `<span class="book-sheet__glue">` قرار می‌گیرند. نشانه‌های آغاز بخش بعدی (`/^[\]).،؛:»!؟]*/u`) هم درون همان span می‌روند. [app.css](../resources/css/app.css): `.book-sheet__glue { white-space: nowrap; }`.
+- **[citation_form_melli_step14_510.php](../database/data/citation_form_melli_step14_510.php):** فرم `page_text` برای `catalogue-b9897ff5222f` با نام‌های «ملی تهران» و «فهرست ملی تهران»، ۳۰ جلد، با `pairs_after_name` و `volume_first`. جلدهای تصویردار (`facsimile_code` `melli`) نمایشگر را باز می‌کنند و `copy()` برچسب نسخه را می‌دهد (در ۱/۲۱۸: «ملی، ش ۱۱۹۵»).
+- **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` اکنون span و «،» درون آن را هم می‌سنجد.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان متن صفحه‌های مسجد اعظم و `source_citation_forms`، این دو دستور به ترتیب اجرا شوند: `php artisan tinker database/data/masjid_azam_brackets_step14_510.php < /dev/null` («73 pages changed») و `php artisan tinker database/data/citation_form_melli_step14_510.php < /dev/null` («7 forms»).
