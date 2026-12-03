@@ -16027,6 +16027,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - fuqaha: text از 1387 به 2190
   - کل فرم‌ها 124
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
+
+### گام ۱۴.۵۲۰: ۱۶ منبع غایب و ۵۷ شکل ارجاع
+- **[absent_sources_step14_520.php](../database/data/absent_sources_step14_520.php):**
+  - هر کتابی که `code` آن هنوز نیست و `SourceRegistrar::similar` چیزی برایش نمی‌یابد، با `SourceRegistrar::create` ساخته می‌شود. واحد صفحه است و `metadata.made_by = absent_sources_step14_520`. جلدهایش بی صفحۀ نخست و آخر ساخته می‌شوند.
+  - سپس برای هر جفت (منبع ارجاع‌دهنده، کتاب) یک فرم `page_text` ساخته می‌شود، با `volumes` برابر `volumes_count` و `pairs_after_name`.
+- **ترتیب (`fahares_prod`):** نسبت ارجاع‌هایی که نخستین عددشان کوچک‌تر است، به ازای هر نام و جداکننده.
+  - کحاله با «:»: شذرات 99٪ از 1558، الوافی 96٪، سیر النبلاء 97٪
+  - کحاله با «/»: طبقات الشافعیه 0٪ از 202
+  - زرکلی با «:»: 98 تا 100٪
+  - طبقات الفقهاء با «-»: 93 تا 100٪؛ با «/»: 0 تا 4٪
+  - روضات با «:»: 0 تا 7٪
+  - با `pairs_after_name`، خط تیره جلد را پیش از صفحه می‌خواند. در «:» و «/»، `BibliographyLinks::link` عدد دوم را جلد می‌گیرد اگر از `volumes` بزرگ‌تر نباشد، وگرنه عدد نخست را. پس تنها ارجاعی به صفحه‌ای کوچک‌تر از شمار جلدها، با «:» جلد‌اول، ممکن است وارونه خوانده شود.
+- **پس از اجرا (`fahares_prod`):** کل فرم‌ها 181. خوانده‌شده‌ها: kahhala 21418 (plain 7057)، zirikli 6770 (plain 3942)، fuqaha 21592 (plain 10807)، rawdat 2114 (plain 1851).
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_520.php < /dev/null`. انتظار: «16 sources made, 0 left as like another; 57 forms».
 
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
@@ -16055,19 +16070,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - آزمون‌های دیگر با `--decisions=` اجرا می‌شوند تا پروندۀ تولید در آن‌ها اثر نکند. اکنون ۷ آزمون و ۶۵ assertion است.
 - **تمرین دوم (`fahares_prod` = `fahares-db-20261203-162339`، با ایتون 1052):** copies 612، with viaf 396، no author 100، not certain 2، accepted 3، rejected 21، given 153، review 1 (`TWO_IN_COPY` #68264: 81958605 / 85091963). اجرای دوم: unchanged 153. migration روی این رونوشت ۰٫۱۳ ثانیه طول کشید.
 - **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
-
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
-
-### گام ۱۴.۵۲۰: ۱۶ منبع غایب و ۵۷ شکل ارجاع
-- **[absent_sources_step14_520.php](../database/data/absent_sources_step14_520.php):**
-  - هر کتابی که `code` آن هنوز نیست و `SourceRegistrar::similar` چیزی برایش نمی‌یابد، با `SourceRegistrar::create` ساخته می‌شود. واحد صفحه است و `metadata.made_by = absent_sources_step14_520`. جلدهایش بی صفحۀ نخست و آخر ساخته می‌شوند.
-  - سپس برای هر جفت (منبع ارجاع‌دهنده، کتاب) یک فرم `page_text` ساخته می‌شود، با `volumes` برابر `volumes_count` و `pairs_after_name`.
-- **ترتیب (`fahares_prod`):** نسبت ارجاع‌هایی که نخستین عددشان کوچک‌تر است، به ازای هر نام و جداکننده.
-  - کحاله با «:»: شذرات 99٪ از 1558، الوافی 96٪، سیر النبلاء 97٪
-  - کحاله با «/»: طبقات الشافعیه 0٪ از 202
-  - زرکلی با «:»: 98 تا 100٪
-  - طبقات الفقهاء با «-»: 93 تا 100٪؛ با «/»: 0 تا 4٪
-  - روضات با «:»: 0 تا 7٪
-  - با `pairs_after_name`، خط تیره جلد را پیش از صفحه می‌خواند. در «:» و «/»، `BibliographyLinks::link` عدد دوم را جلد می‌گیرد اگر از `volumes` بزرگ‌تر نباشد، وگرنه عدد نخست را. پس تنها ارجاعی به صفحه‌ای کوچک‌تر از شمار جلدها، با «:» جلد‌اول، ممکن است وارونه خوانده شود.
-- **پس از اجرا (`fahares_prod`):** کل فرم‌ها 181. خوانده‌شده‌ها: kahhala 21418 (plain 7057)، zirikli 6770 (plain 3942)، fuqaha 21592 (plain 10807)، rawdat 2114 (plain 1851).
-- **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_520.php < /dev/null`. انتظار: «16 sources made, 0 left as like another; 57 forms».
