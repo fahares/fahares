@@ -190,6 +190,43 @@ class CitationFormsTest extends TestCase
         $this->assertArrayHasKey('dharia', CitationForms::sources());
     }
 
+    public function test_the_first_volumes_of_a_series_are_read_as_another_sources()
+    {
+        // step 14.514 (backlog item 182): «دانشگاه» 1-7 is the Meshkat catalogue, whose volume 3 in five parts (the site's
+        // volumes 3-7) numbers its pages on through them; 8 on is the Central Library's
+        $citing = $this->source('golpaygani-test', 'فهرست گلپایگانی', 1, Source::KIND_LIBRARY_CATALOGUE);
+        $central = $this->source('univ-test', 'فهرست کتب خطی کتابخانه مرکزی دانشگاه تهران', 0, Source::KIND_LIBRARY_CATALOGUE);
+        DB::table('source_volumes')->insert(['source_id' => $central->id, 'volume_number' => 9, 'page_first' => 761, 'page_last' => 1504]);
+        $meshkat = $this->source('meshkat-test', 'فهرست کتابخانه دانشگاه تهران (اهدایی مشکوه)', 0, Source::KIND_LIBRARY_CATALOGUE);
+        foreach ([1 => [2, 275], 2 => [2, 898], 3 => [4, 690], 4 => [694, 1052], 5 => [1056, 2109], 6 => [2115, 2600], 7 => [2601, 2808]] as $n => [$first, $last]) {
+            DB::table('source_volumes')->insert(['source_id' => $meshkat->id, 'volume_number' => $n, 'page_first' => $first, 'page_last' => $last]);
+        }
+        $form = SourceCitationForm::create(['cited_source_id' => $central->id, 'citing_source_id' => $citing->id, 'context' => 'page_text',
+            'names' => ['دانشگاه'], 'options' => ['volumes' => 17, 'volumes_in' => ['source' => 'meshkat-test', 'to' => 7]]]);
+        CitationForms::forget();
+
+        $cited = fn (string $text) => array_values(array_filter(array_column(BibliographyLinks::inProse($text, 'golpaygani-test'), 'cite')));
+        $at = fn (string $source, int $volume, int $page) => ['source' => $source, 'volume' => $volume, 'page' => $page];
+        $this->assertSame([$at('meshkat-test', 5, 1491), $at('meshkat-test', 5, 1500)], $cited('[التراث العربی 341/4؛ دانشگاه 1491/5 و 1500؛ مشار 742]'));
+        // a page of volume 3 in a later part, and of a later part in volume 3
+        $this->assertSame([$at('meshkat-test', 4, 973), $at('meshkat-test', 3, 402)], $cited('دانشگاه 973/3؛ دانشگاه 402/5'));
+        $this->assertSame([$at('univ-test', 9, 1183)], $cited('دانشگاه 1183/9'));
+        $this->assertSame([], $cited('دانشگاه 500/1'), 'volume 1 has no page 500, and volume 2 does not go on from it');
+        $this->assertSame([], $cited('دانشگاه 3000/5'), 'no part holds it');
+
+        // a form of the Meshkat catalogue for the citing source reads it as its own
+        SourceCitationForm::create(['cited_source_id' => $meshkat->id, 'citing_source_id' => $citing->id, 'context' => 'page_text',
+            'names' => ['مشکوة'], 'options' => ['volumes' => 7]]);
+        CitationForms::forget();
+        $this->assertSame([$at('meshkat-test', 5, 1491), $at('meshkat-test', 4, 973)], $cited('دانشگاه 1491/5؛ مشکوة 973/4'));
+
+        $this->actingAs($this->admin)->get(route('admin.sources.show', $central))->assertOk()->assertSee('ج ۱ تا ۷ از منبع meshkat-test');
+        // a form whose source is gone reads its volumes as its own
+        $form->update(['options' => ['volumes' => 17, 'volumes_in' => ['source' => 'gone', 'to' => 7]]]);
+        CitationForms::forget();
+        $this->assertSame([$at('univ-test', 5, 1491)], $cited('دانشگاه 1491/5'));
+    }
+
     public function test_a_citing_sources_own_form_is_read_in_its_page_texts_only()
     {
         $dharia = $this->source('dharia', 'الذریعة الی تصانیف الشیعة', 26);

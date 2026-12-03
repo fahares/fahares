@@ -581,6 +581,18 @@ class BibliographyLinks
         if ($page < 1) {
             return null;
         }
+        // the first volumes of the series are another source's (volumes_in, step 14.514): «دانشگاه 1491/5» is the Meshkat
+        // catalogue's, shown as the citing source's form of it shows it, else as a page the site may have
+        if (($in = $src['volumes_in'] ?? null) && $volume >= 1 && $volume <= $in['to']) {
+            $placed = self::volumeIn($in, $volume, $page);
+
+            return match (true) {
+                $placed === null => null,
+                isset(self::sources()[$in['source']]) => self::pageLink($in['source'], $placed, $page),
+                default => ['title' => "{$in['label']}، ج {$placed}، ص {$page}", 'volume' => $placed,
+                    'cite' => ['source' => $in['source'], 'volume' => $placed, 'page' => $page]],
+            };
+        }
 
         $unit = $src['unit'] ?? 'ص';
         $link = isset($src['url']) && $volume <= ($src['url_volumes'] ?? $src['volumes']) ? [
@@ -617,6 +629,33 @@ class BibliographyLinks
         }
 
         return $link !== null ? $link + ['volume' => $volume, 'cite' => ['source' => $key, 'volume' => $volume, 'page' => $page]] : null;
+    }
+
+    /**
+     * The volume of a volumes_in source a cited volume and page are in: the cited one when it holds the page, else the
+     * one volume of its run that does («دانشگاه 3-973»: the Meshkat catalogue's volume 3 in five parts, registered as
+     * volumes 3-7, numbers its pages on through them, so page 973 is in volume 4). A run is the volumes each of whose
+     * first page comes after the last of the one before. Null when no volume holds the page or its pages are unknown.
+     */
+    private static function volumeIn(array $in, int $volume, int $page): ?int
+    {
+        $first = $in['bounds']['first_pages'] ?? [];
+        $last = $in['bounds']['last_pages'] ?? [];
+        $holds = fn (int $v) => isset($last[$v]) && $page >= ($first[$v] ?? 1) && $page <= $last[$v];
+        if ($holds($volume)) {
+            return $volume;
+        }
+        $goesOn = fn (int $v) => isset($last[$v - 1]) && ($first[$v] ?? 1) > $last[$v - 1];
+        $run = [$volume];
+        for ($v = $volume; $v > 1 && $goesOn($v); $v--) {
+            $run[] = $v - 1;
+        }
+        for ($v = $volume + 1; $v <= $in['to'] && $goesOn($v); $v++) {
+            $run[] = $v;
+        }
+        $holding = array_values(array_filter($run, $holds));
+
+        return count($holding) === 1 ? $holding[0] : null;
     }
 
     /**
