@@ -15937,6 +15937,53 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **`sources/show`:** کنار جست‌وجو و جلد، یک `<select data-linked-library>` با «همۀ کتابخانه‌ها» و هر کتابخانه با شمارش می‌آید. «پاک کردن» آن را هم پاک می‌کند.
   - **آزمون:** `test_the_page_of_an_online_catalogue_of_two_libraries_narrows_its_copies_by_library`. روی `fahares_prod` با ایتون (که پس از آن برگردانده شد)، گزینه‌ها «کتابخانۀ کینگز کالج دانشگاه کمبریج (۳۲۲)» و «کتابخانۀ کالج ایتون (۲۹۰)» بودند، و گزینش ایتون تنها نسخه‌های ECOM و Pote ایتون را نشان داد.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-eton.json --dry-run` و بعد بی آن.
+#### گام ۱۴.۵۱۶ — برچسب «نسخه» بالانویس (۱۲ آذر ۱۴۰۵)
+- **`resources/css/app.css`، `.book-sheet__copy`:** `position: relative; top: -0.55em` به‌جای `vertical-align`، با `line-height: 1` و `font-size: 0.55em`، تا جعبۀ سطر بلندتر نشود. `display: inline-block` و `border` برداشته شد. زمینه `color-mix(cinnabar 12%)` است و در hover به ۲۲٪ می‌رسد.
+- **ناحیۀ کلیک:** `::before` با `position: absolute; inset: -0.6em -0.3em` و بی‌محتوا.
+- **آزمون:** نشانه‌گذاری HTML تغییری نکرد و آزمون‌ها همان ماندند.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پشت batch381):** «Saved 402 links (removed 0 of the last run, kept 0 rejected)». پیش از اجرا `source_page_links` صفحه‌های این منبع `[]` بود. پرونده: `../fahares-sources/backups/step13/step14_513_page_links_before_and_run.txt`. در سایت، `r344` (۳/۲۱۴ ← ۲/۵۱۷) و `r832` (۳/۳۰۶ ← ۱/۳۵۸) با `book-sheet__mark--page` نمایش داده می‌شوند.
+
+### گام ۱۴.۵۱۳: ارجاع درونی مسجد اعظم، و `own_pages` در `References`
+- **[config/page_links.php](../config/page_links.php):** `masjid-azam-ostadi.references` تعریف شد.
+  - فرم: `(?:ج|جلد)\s*(?<volume>\d{1,2})\s*[،,]?\s*ص\s*(?<page>\d{1,4})`، با نگاه به جلوی `(?:همین\s*فهرست\s*)?(?:رجوع|مراجعه)`.
+  - `cues`: `به\s*$`.
+  - کلید `bibliography` ندارد.
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php)::references():** اگر پیکربندی `bibliography` نداشته باشد، `own_pages` را می‌سازد: «جلد ⇒ [کمینۀ صفحۀ نخست، بیشینۀ صفحۀ آخر]» ردیف‌های `source_volumes` منبع مقصد. صفحۀ آخر از `page_last` می‌آید، یا از `page_first + pages_count - 1`.
+- **[References](../app/Support/PageLinks/References.php)::place():**
+  - هر جا پیش‌تر `BibliographyLinks::place` فراخوانده می‌شد، اکنون این تابع است.
+  - اگر `bibliography` باشد، همان `BibliographyLinks::place` را می‌خواند.
+  - اگر نباشد، جفت (جلد، صفحه) را در `own_pages` می‌سنجد. با `$ordered` تنها یک ترتیب را می‌آزماید، و بی آن هر دو ترتیب را.
+- **اجرا روی `fahares_prod`:**
+  - `--dry-run`: ۴۰۲ پیوند، همه با روش `page`، چون `source_items` ندارد.
+  - اجرای واقعی: «Saved 402 links».
+  - صفحۀ ۳/۲۱۴ «جلد 2 ص 517» را به `/sources/masjid-azam-ostadi/2/page/517` می‌برد.
+  - سنجش با اثرهای `source_entries`: ۳۶۸ ارجاع به همان اثر می‌رسند، ۳۵ به اثر دیگر و ۳ به صفحۀ بی‌مدخل.
+- **آزمون:** `LinkPageRefsTest::test_the_masjid_catalogues_reference_to_its_own_volume_links_the_page_its_volumes_hold`. این آزمون پنج حالت را می‌سنجد: صفحۀ بیرون از جلد، بی «رجوع»، بی «به»، صفحۀ خود، و ارجاع درست.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs masjid-azam-ostadi --only=references`. پیش از اجرا شمار ردیف‌های `source_page_links` صفحه‌های این منبع گرفته شود. امروز صفر است.
+
+### گام ۱۴.۵۱۴: قاعدۀ خواندن `volumes_in`؛ «دانشگاه» ج ۱ تا ۷ به مشکوة
+- **گزینۀ فرم:** `options.volumes_in = {"source": "<code>", "to": N}`. این گزینه در `CitationForms::READING` است، پس در `sources()` به مدخل منبع می‌رسد. پنل هم آن را نگه می‌دارد، چون `CitationFormController` تنها گزینه‌های شناخته‌شدۀ خود را بازنویسی می‌کند.
+- **`CitationForms::rows()`:** منبعِ مقصد را از جدول `sources` می‌خواند و `label` و `bounds` جلدهایش را (با همان `bounds()`) به گزینه می‌افزاید. اگر مقصد نباشد، گزینه برداشته می‌شود و جلدها از آنِ خود منبع خوانده می‌شوند. کلید cache به `citation-forms:v2` رفت تا پس از استقرار ساختار تازه خوانده شود.
+- **`BibliographyLinks::pageLink()`:** جلد ۱ تا `to` با `volumeIn()` در جلد مقصد جا می‌گیرد.
+  - اگر منبع ارجاع‌دهنده برای مقصد فرمی داشته باشد، ارجاع با `pageLink` همان مقصد ساخته می‌شود.
+  - اگر نداشته باشد، ارجاع خوانده می‌شود ولی پیوند نمی‌گیرد: `cite` مقصد را دارد، `url` و `viewer` ندارد. سپس `PrintedPage::prose` آن را به برگۀ نمایشگر (`image()`) و نسخۀ اثر (`copies()`) می‌برد.
+  - `volume` پیوند، جلدِ جاگرفته است، پس «و ۱۵۰۰» پس از آن هم در همان جلد خوانده می‌شود.
+- **`volumeIn()`:** اگر جلد ارجاع صفحه را داشته باشد، همان جلد برمی‌گردد. اگر نه، رشتۀ آن جلد ساخته می‌شود: جلدهایی که صفحۀ نخستشان پس از صفحۀ پایانی جلد پیشین است (در مشکوة جلدهای ۳ تا ۷، و ج ۲ با صفحۀ نخست ۲ در رشته نیست). جلدی برمی‌گردد که تنها جلدِ دارندۀ صفحه در رشته باشد. صفحه‌ای که هیچ جلدی ندارد خوانده نمی‌شود.
+- **سنجش (`sources:fit-citation-form <citing> catalogue-e745d8f70fe2 --name=دانشگاه --name="دانشگاه تهران"`، رونوشت تولید):** ستون‌ها به ترتیب: همۀ ارجاع‌ها، جلد پیش از صفحه، صفحه پیش از جلد.
+  - گلپایگانی: ۲٬۸۰۵ / ۶۲ / ۸۹۷
+  - مسجد اعظم: ۴۳۰ / ۷۱ / ۰
+  - فهرست مجلس: ۸۸۶ / ۱۷۶ / ۰
+  - منزوی: ۳٬۳۱۲ / ۰ / ۴۸۸
+  - در سنجش گام ۱۴.۵۰۹، همین ارجاع‌های گلپایگانی تنها ۲ بار به نسخه‌ای در فهرست مرکزی می‌رسیدند.
+- **`sources:link-coverage --sample=0`، پیش ← پس:** شمار ارجاع‌های بی‌پیوند (plain) که به صفحه‌ای با مدخل می‌رسند:
+  - گلپایگانی: ۷٬۱۹۲ ← ۷٬۴۸۷
+  - مسجد اعظم: ۲٬۳۸۷ ← ۲٬۴۵۷
+  - فهرست مجلس: ۲٬۳۷۹ ← ۲٬۶۶۶
+  - منزوی: ۱۲٬۶۹۰ ← ۱۳٬۲۷۴
+  - شمار همۀ ارجاع‌های خوانده‌شده ۲۲ تا ۶۹ تا کم شد. این‌ها ج ۱ تا ۷ با صفحه‌ای‌اند که مشکوة ندارد.
+- **مدخل‌های مشکوة:** `copies()` مدخل را با `volume_number` می‌جوید. در رونوشت تولید، تنها ۲۵ مدخل از ۲٬۹۸۷ مدخل مشکوة صفحه‌ای بیرون از جلد ثبت‌شدۀ خود دارند. برای همین جست‌وجو در رشته لازم نشد.
+- **دادۀ تولید:** `database/data/citation_forms_meshkat_step14_514.php`. این فایل `volumes_in` را به چهار فرم «دانشگاه» در `page_text` می‌دهد (منبع ارجاع‌دهنده: گلپایگانی، مسجد اعظم، فهرست مجلس یا منزوی). با `$undo = true` گزینه برداشته می‌شود. روی رونوشت تمرین شد و سپس برگردانده شد.
+- **آزمون:** `CitationFormsTest::test_the_first_volumes_of_a_series_are_read_as_another_sources` (تازه).
 - **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `1fa560d0`، به تأیید کاربر):**
   - پروندۀ داده روی سرور همان پروندۀ شاخه بود (md5 `976780296e5d4cea4c1320725dcdef7c`). قفل `prod-run` آزاد بود.
   - **پشتیبان کامل:** با `ssh fahares-server`، در `~/backups/before_step14_512_eton_20261203_1419.sql.gz`. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `6eb8643b1da1e4cb5f26863b6f3f3a9b`. روی میزبان می‌ماند. فرمان ssh پس از پایان dump برنگشت و دستی بسته شد؛ پرونده پس از آن جداگانه سنجیده شد.

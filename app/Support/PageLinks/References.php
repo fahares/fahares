@@ -60,7 +60,7 @@ class References
                 if ($last['number'] !== null && $number === null) {
                     $number = (int) $m['bare'][0];
                     $places = array_values(array_unique(array_map(fn ($p) => [$p[0], null], $last['places']), SORT_REGULAR));
-                } elseif ($last['volume'] !== null && ($p = BibliographyLinks::place($config['bibliography'], $last['volume'], (int) $m['bare'][0], true))) {
+                } elseif ($last['volume'] !== null && ($p = self::place($config, $last['volume'], (int) $m['bare'][0], true))) {
                     $places = [$p];
                 }
             }
@@ -95,21 +95,39 @@ class References
      */
     private static function places(array $config, array $m, ?int $number): array
     {
-        $key = $config['bibliography'];
         if (isset($m['volume'][0]) && ! isset($m['page'][0])) {
             $volume = (int) $m['volume'][0];
 
-            return $number !== null && BibliographyLinks::place($key, $volume, 1, true) ? [[$volume, null]] : [];
+            return $number !== null && self::place($config, $volume, 1, true) ? [[$volume, null]] : [];
         }
         if (isset($m['volume'][0])) {
-            return ($p = BibliographyLinks::place($key, (int) $m['volume'][0], (int) $m['page'][0], true)) ? [$p] : [];
+            return ($p = self::place($config, (int) $m['volume'][0], (int) $m['page'][0], true)) ? [$p] : [];
         }
         [$first, $second] = [(int) $m['first'][0], (int) $m['second'][0]];
         if (($config['order'] ?? null) !== 'fit') {
-            return ($p = BibliographyLinks::place($key, $first, $second)) ? [$p] : [];
+            return ($p = self::place($config, $first, $second)) ? [$p] : [];
         }
-        $fits = array_values(array_filter([[$second, $first], [$first, $second]], fn ($vp) => BibliographyLinks::place($key, $vp[0], $vp[1], true) !== null));
+        $fits = array_values(array_filter([[$second, $first], [$first, $second]], fn ($vp) => self::place($config, $vp[0], $vp[1], true) !== null));
 
         return $first === $second ? array_slice($fits, 0, 1) : $fits;
+    }
+
+    /**
+     * BibliographyLinks::place() for the source's key in config('bibliography.sources'), or, for a source with none
+     * (step 14.513), the pages of its own volumes (own_pages: volume => [first, last]); $ordered: the first is the volume.
+     */
+    private static function place(array $config, int $first, int $second, bool $ordered = false): ?array
+    {
+        if (isset($config['bibliography'])) {
+            return BibliographyLinks::place($config['bibliography'], $first, $second, $ordered);
+        }
+        foreach ($ordered ? [[$first, $second]] : [[$second, $first], [$first, $second]] as [$volume, $page]) {
+            [$from, $to] = $config['own_pages'][$volume] ?? [null, null];
+            if ($from !== null && $page >= $from && $page <= $to) {
+                return [$volume, $page];
+            }
+        }
+
+        return null;
     }
 }
