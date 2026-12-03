@@ -16404,3 +16404,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - پوشش: cites 1591 (از 1232)، unread_pairs 977.
 - **آزمون:** `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`. این آزمون چهار حالت را می‌سنجد: کتابخانۀ بند، کتابخانۀ ناموجود در بند بعدی، بند بی کتابخانه، و منبع بی پیکربندی.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_ahl_al_bayt_step14_525.php < /dev/null`. انتظار: «26 sources made, 1 left as like another; 44 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «26 sources made, 1 left as like another; 44 forms; 280 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_525_sources_forms_before_and_run.txt`. در سایت، `ahl-al-bayt/1/page/33` نمایشگر `marashi` 12/206 را باز می‌کند.
