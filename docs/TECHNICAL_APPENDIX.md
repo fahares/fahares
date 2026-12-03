@@ -15943,6 +15943,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - **در کد:** `SourceController::linkedVersion()` شمارۀ نسخۀ کش هر منبع است (`sources:linked-version:{id}`، همیشگی). در کلید شمار و کلید کتابخانه‌ها (`sources:linked-libraries:{id}:{version}`) می‌آید. `forgetLinked()` آن را یکی بالا می‌برد. `catalogs:import-copies` پس از ورود (منبع برخط و منبع جلد چاپی) و پس از `--undo` آن را صدا می‌زند.
     - آزمون صفحۀ چندکتابخانه‌ای اکنون شمار را پس از هر ورود می‌سنجد (۲ و سپس ۳). روی `fahares_prod` با ایتون (که پس از آن برگردانده شد)، گزینه‌ها «کتابخانۀ کینگز کالج دانشگاه کمبریج (۳۲۲)» و «کتابخانۀ کالج ایتون (۲۹۰)» بودند، و گزینش ایتون تنها نسخه‌های ECOM و Pote ایتون را نشان داد.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-eton.json --dry-run` و بعد بی آن.
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `1fa560d0`، به تأیید کاربر):**
+  - پروندۀ داده روی سرور همان پروندۀ شاخه بود (md5 `976780296e5d4cea4c1320725dcdef7c`). قفل `prod-run` آزاد بود.
+  - **پشتیبان کامل:** با `ssh fahares-server`، در `~/backups/before_step14_512_eton_20261203_1419.sql.gz`. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `6eb8643b1da1e4cb5f26863b6f3f3a9b`. روی میزبان می‌ماند. فرمان ssh پس از پایان dump برنگشت و دستی بسته شد؛ پرونده پس از آن جداگانه سنجیده شد.
+  - **با `prod-run`:** خشک «create: 290 copies (169 under existing works, 121 under new works, 114 works)»، همانند تمرین. اجرا «290 copies made (121 under new works, 114 works), 0 unchanged.». خشک دوم «290 unchanged».
+  - **شناسه‌ها:** کتابخانه #۱۰۵۲ با ۲۹۰ نسخه؛ منبع `fihrist` با ۶۱۲ مأخذ (۳۲۲ + ۲۹۰)؛ ECOM 18 (گعز) #۳۳۵۶۱۷؛ Pote 311 (بی‌عنوان) #۳۳۵۷۰۳؛ ۲۰ نسخه زیر `al-quran-ul-karim-v24-2013`.
+  - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
 #### گام ۱۴.۵۱۶ — برچسب «نسخه» بالانویس (۱۲ آذر ۱۴۰۵)
 - **`resources/css/app.css`، `.book-sheet__copy`:** `position: relative; top: -0.55em` به‌جای `vertical-align`، با `line-height: 1` و `font-size: 0.55em`، تا جعبۀ سطر بلندتر نشود. `display: inline-block` و `border` برداشته شد. زمینه `color-mix(cinnabar 12%)` است و در hover به ۲۲٪ می‌رسد.
 - **ناحیۀ کلیک:** `::before` با `position: absolute; inset: -0.6em -0.3em` و بی‌محتوا.
@@ -15996,9 +16003,111 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان کامل:** با `ssh fahares-server`، در `~/backups/before_step14_512_eton_20261203_1419.sql.gz`. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `6eb8643b1da1e4cb5f26863b6f3f3a9b`. روی میزبان می‌ماند. فرمان ssh پس از پایان dump برنگشت و دستی بسته شد؛ پرونده پس از آن جداگانه سنجیده شد.
   - **با `prod-run`:** خشک «create: 290 copies (169 under existing works, 121 under new works, 114 works)»، همانند تمرین. اجرا «290 copies made (121 under new works, 114 works), 0 unchanged.». خشک دوم «290 unchanged».
   - **شناسه‌ها:** کتابخانه #۱۰۵۲ با ۲۹۰ نسخه؛ منبع `fihrist` با ۶۱۲ مأخذ (۳۲۲ + ۲۹۰)؛ ECOM 18 (گعز) #۳۳۵۶۱۷؛ Pote 311 (بی‌عنوان) #۳۳۵۷۰۳؛ ۲۰ نسخه زیر `al-quran-ul-karim-v24-2013`.
-  - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
   - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+
+### گام ۱۴.۵۱۵: «أهل البيت في المكتبة العربية» (`ahl-al-bayt`): برگه، متن، مدخل، پیوند و رقم‌های عربی
+- **شناسایی:**
+  - **کتاب:** سید عبدالعزیز طباطبائی، مؤسسة آل البیت علیهم السلام لإحیاء التراث، قم ۱۴۱۷ق، یک جلد. ۸۵۶ عنوان شماره‌دار به ترتیب الفبا، از ص ۱۲ تا ۶۶۸، و نمایه‌ها تا ص ۷۲۸.
+  - **منبع پیشین:** `sources:import-bibliography-names` در گام ۱۴.۴۹۴ منبع و جلدش را بی `facsimile_code` ساخته بود. شناسۀ منبع در `fahares_prod` ۱۰۰۳۰۲ است و شکل ارجاع فنخا #۱۲۹.
+  - **ارجاع‌های فنخا:** ۱۸ ارجاع، همه با `page_start`، از ص ۱۹ تا ۶۵۳.
+- **منشأها:**
+  - **eshia:** `lib.eshia.ir/10399/1/{page}`، از ص ۱ تا ۷۲۹، با شمارۀ صفحۀ چاپی.
+  - **قائمیه:** کتاب `335754`. «PDF» (`file-access/5952650`، ۳۷۳ مگابایت) اسکن JPEG ۱۸۰۱×۲۸۱۰ در ۶۷۱ برگ است. «PDF متنی»، Word، EPUB و HTML بازتایپ‌اند.
+  - **rafed:** `books.rafed.net/view/702` فقط Word دارد.
+  - **archive.org:** `ahlalbaitfi` کتاب دیگری است («أهل البيت في آية التطهير»).
+  - **کتابخانۀ تصویری eshia** (`pdf.lib.eshia.ir`) این کتاب را ندارد.
+- **چاپ:** ص ۵۲۶ در eshia و برگۀ قائمیه مدخل ۶۸۹ «مقتل أمير المؤمنين» را دارد، همان «ص 526 رقم 689» فنخا. ص ۶۵۳ هم مدخل ۸۳۸ «نور العين» را دارد، اثر ۶۸۹۳۲.
+- **دریافت:**
+  - **PDF:** نخستین دانلود در ۳۰۰ مگابایت ایستاد و سرور ادامۀ `Range` را نمی‌پذیرد، پس دوباره از آغاز دانلود شد.
+  - **eshia:** هر صفحه حدود ۷ ثانیه طول کشید. `fetch_eshia.py fetch` در ص ۴۰۹ با پنج خطای پیاپی `SSL: UNEXPECTED_EOF` ایستاد و اجرای دوباره از همان‌جا ادامه داد.
+  - **متن قائمیه:** `fetch_range.py` گام ۱۴.۲۶۷ در سه بازۀ هم‌زمان (۶۶۸ صفحه).
+  - **جای پرونده‌ها:** همه در `../fahares-sources/ahl-al-bayt/` با `MD5SUMS`. md5 پروندۀ `v01.pdf` `64c994e7cb684efea54824a7f553c176` است.
+- **تصویرها:**
+  - برگ = صفحه + ۲، سنجیده روی ص ۱۸ (مدخل ۱۶)، ۵۲۶، ۵۹۸ (مدخل ۷۲۵) و ۶۶۸. برگ ۱ و ۲ جلد قائمیه‌اند، برگ ۴ صفحۀ عنوان، و برگ ۶۷۱ نشان قائمیه.
+  - برگ ۶۷۰ (ص ۶۶۸) با «والجزء الرابع فهارس عامة» تمام می‌شود، پس اسکن نمایه‌ها را ندارد.
+  - فرمان ساختن: `extract_edition_pages.py v01.pdf --code ahl-al-bayt --volume 1 --offset 2 --first 1 --last 668 --width 1240 --mupdf`. ۶۶۸ برگه، ۶۳ مگابایت. اسکریپت با `-I` PyMuPDF را نمی‌یابد، چون در site-packages کاربر است.
+- **انتقال تصویرها (۱۲ آذر ۱۴۰۵، به تأیید کاربر، پیش از انتشار):**
+  - `tar -cf - v01 | prod-run --wait ahl-al-bayt-pages -- 'tar -C /app/storage/app/public/catalogs/ahl-al-bayt --no-same-owner -xf -'`، سپس `chown ubuntu:ubuntu` و `chmod 775`. پیش از آن ۸۴ گیگابایت جای خالی بود.
+  - فهرست نام و اندازه در دو سو یک md5 داشت (`14faec06…`).
+  - ص ۱، ۵۲۶، ۶۵۳ و ۶۶۸ از `fahares.net/storage/catalogs/ahl-al-bayt/v01/` پاسخ ۲۰۰ با `image/webp` دادند.
+- **[fetch_eshia.py](../scripts/sources/fetch_eshia.py):**
+  - **سرعنوان:** سرعنوان این کتاب `<span class="KalamateKhas2" style=…>` است، بیرون از `<p>` و با `<span class="Alaem">` درونی. `HEADING` هر دو کلاس را می‌پذیرد و span درونی را هم در بر می‌گیرد. سرعنوان بیرون از بند، بند جدا می‌شود.
+  - **پایان متن:** متن در `<td class="Book_Title"` بریده می‌شود.
+  - **`--arabic`:** «ي» و «ك» را نگه می‌دارد.
+  - **`--numbered`:** تنها سرعنوانی که شماره‌اش از پیشین بزرگ‌تر است مدخل می‌سازد، و شماره در `entry_number` نوشته می‌شود. سرعنوان بی‌شماره («مخطوطاته»، «ترجمته») و «١ ـ أمّا حديث …» تا «٩ ـ …» (راه‌های مدخل ۵۹۴ «قصّة الطير») سطر همان مدخل می‌مانند. بندی که eshia بی‌نشان گذاشته و به شکل «N ـ … :» با شمارۀ بعدی است، مدخل می‌سازد: ۲۵۵، ۴۵۴ تا ۴۵۷، ۵۶۶، ۵۹۳ و ۶۲۵.
+  - **`--end 668`:** صفحه‌های نمایه به هیچ مدخلی نمی‌چسبند. پیش از آن، مدخل ۸۵۶ تا ص ۷۲۹ کشیده می‌شد.
+  - **`--fixes`** (چندباره): `{"after", "line"}` بندی می‌افزاید و `{"paragraph", "text"}` بندی را کامل می‌کند.
+    - [eshia_fixes_10399.json](../scripts/sources/eshia_fixes_10399.json): «٢٥٦ ـ الحسين شهيداً :» در ص ۱۳۸، خوانده از برگه، به خواست کاربر.
+- **[eshia_fill_from_ghaemiyeh.py](../scripts/sources/eshia_fill_from_ghaemiyeh.py):**
+  - **مشکل:** eshia نام مؤلف را از آغاز سطر نویسنده می‌اندازد. ص ۳۶۱ مدخل ۵۵۸ «إمام الحنابلة، المتوفّى سنة ٢٤١» دارد، در حالی که برگه «لأبي عبدالله أحمد بن حنبل ، إمام الحنابلة» دارد. ص ۵۲۶ هم «لأبي الحسن البكري» را ندارد. خام HTML eshia هم این واژه‌ها را ندارد، پس خطا از خوانش ما نیست.
+  - **راه‌حل:** متن قائمیه این واژه‌ها را در سطری جدا دارد و دنبالۀ بند را در سطر بعد، از ویرگول. اسکریپت هر جا بند eshia با همان دنباله آغاز شود و آن واژه‌ها را نداشته باشد، آن‌ها را بازمی‌گرداند. ۴۶ بند در ۴۱ صفحه کامل شد.
+  - **وارسی با برگه:** ص ۳۶۱، ۵۲۶ و ۵۹۷ («منقولة من الفصول المهمّة …») با برگه سنجیده شد.
+  - **شش مورد بی‌نیاز:** شش یافتۀ «درون بند» (ص ۳۶۴، ۳۷۰، ۶۰۳، ۶۱۵، ۶۳۱ و ۶۳۷) نام را در eshia دارند، با غلط ریز («لابي الاثير»، «الداوي»)، و دست نخوردند.
+  - **خروجی:** `eshia/fills_from_ghaemiyeh.json`.
+  - **نمونۀ دیگر:** مدخل ۷ («أحمد بن الحسن …» بی «لـ») در قائمیه هم همین است.
+- **فرمان نهایی:** `fetch_eshia.py extract … --book 10399 --volumes 1 --arabic --numbered --end 668 --fixes scripts/sources/eshia_fixes_10399.json --fixes eshia/fills_from_ghaemiyeh.json`. خروجی ۷۲۴ صفحه (۵ تا ۷۲۹) و ۸۵۶ مدخل، از ۱ تا ۸۵۶ بی شکاف.
+- **[BackfillSourcesCommand](../app/Console/Commands/BackfillSourcesCommand.php) `registry`:**
+  - جلدِ بی `facsimile_code` منبعی از `config/bibliography.php` که `catalog` دارد، پوشه و `page_first`/`page_last` همان را می‌گیرد («volumes given pages»). روی `fahares_prod` تنها همین یک جلد بود.
+  - فرادادۀ پیشین منبع (`made_by`، `bibliography_table`) نگه داشته می‌شود و تنها `config` و `images` از نو نوشته می‌شوند.
+- **[config/bibliography.php](../config/bibliography.php) `ahl-al-bayt`:**
+  - `viewer` تا ص ۶۶۸ است و `text` تا ۷۲۸.
+  - `url` به eshia است، برای ص ۶۶۹ به بعد.
+  - `publisher` از صفحۀ عنوان آمده و `edition_label` «قم، ۱۴۱۷ق» است.
+- **رقم‌های عربی:**
+  - `BibliographyLinks` و `LinkCoverage` تنها `[0-9۰-۹]` را می‌خواندند. صفحه‌ای که رقمش ٠ تا ٩ بود را `LinkCoverage` اصلاً کنار می‌گذاشت، و پیش از این تغییر «0 citations read» گزارش می‌داد.
+  - هر ۱۷ کلاس رقم در `BibliographyLinks` و ۲ کلاس در `LinkCoverage` ٠-٩ را هم می‌پذیرند، و `int()` آن‌ها را می‌خواند.
+  - `PrintedPage::prose` و `copies` متنی را که رقم لاتین یا فارسی نداشت بی‌خواندن نمایش می‌دادند. سنجش صفحۀ نمایش این را نشان داد: ص ۱۷ «الزركلي في الأعلام ۶ / ۲۹۷» را بی پیوند داشت. این دو نگهبان هم ٠-٩ را می‌پذیرند، و اکنون همان ارجاع به `/sources/zirikli/6/page/297` می‌رود. دیگر الگوهای `PrintedPage` (سطر نویسنده و سرعنوان فهرست‌ها) دست نخوردند.
+  - در نمایش، `Fa::digits` رقم‌های عربی را مانند همۀ متن‌های سایت فارسی نشان می‌دهد.
+- **شکل‌های ارجاع ([citation_forms_ahl_al_bayt_step14_515.php](../database/data/citation_forms_ahl_al_bayt_step14_515.php)، ۸ شکل برای منابع با برگه و ۱۰ شکل برای منابع بی‌برگه):**
+  - این کتاب «جلد / صفحه» می‌نویسد. شکل‌های عمومی فنخا صفحه را پیش می‌گیرند و جفتی را که عدد دومش از شمار جلدها بیشتر است می‌چرخانند. پس بیشتر ارجاع‌ها درست درمی‌آمدند، ولی «الذريعة ٢١ / ٥» ص ۲۱ ج ۵ خوانده می‌شد.
+  - ۸ شکل با `volume_first` و `pairs_after_name` در بافت `page_text`: هدية العارفين، إيضاح المكنون، معجم المؤلفين، الذريعة، الأعلام (و «أعلام الزركلي» که پیش‌تر خوانده نمی‌شد)، روضات الجنات، أعيان الشيعة و كشف الظنون. روی رونوشت شناسه‌های #۲۴۳ تا #۲۵۰ گرفتند.
+- **تمرین روی `fahares_prod` (رونوشت ۱۲ آذر):**
+  1. `sources:backfill --only=registry`: «volumes given pages 1». جلد #۱۰۰۰۶۵۱ پوشۀ `ahl-al-bayt` و ص ۱ تا ۶۶۸ را گرفت.
+  2. `sources:import-pages ahl-al-bayt …/01.jsonl.gz --volume=1`: ۷۲۴ صفحه، ۸۰۱٬۲۷۹ نویسه.
+  3. `sources:segment ahl-al-bayt --volume=1 --origin=eshia --entries=…`: «created 856». اجرای دوم پس از بازگرداندن نام‌ها «updated 46, unchanged 810» داد.
+  4. `sources:link-items ahl-al-bayt --volume=1 --near`: ۱۷ از ۱۸.
+     - **روش‌ها:** `title_author` ۱۳، `author_death` ۲ (۲۹۹ «درر السمط»، ۶۳۰ «ما نزل من القرآن في علي»)، `cited_number` ۱ (۶۸۹) و `title_only` ۱ (۸۱۰ «النجم الثاقب»). همه با خواندن درست‌اند.
+     - **پیش از بازگرداندن نام‌ها:** «فضائل علی» ابن حنبل (اثر ۴۹۱۷۴) به ۵۵۷، که از اسکافی است، رفته بود (`ambiguous`). پس از آن به ۵۵۸ رسید (`title_author`).
+     - **بی پیوند:** «مطلوب کل طالب (ترجمه)» (اثر ۶۰۵۹۳، ص ۴۳۸ تا ۴۴۴) بی مؤلف است. مدخل آن صفحه‌ها ۶۲۵ «المائة كلمة» است، متنی که «مطلوب کل طالب» شرح آن است. تصمیمش با داور است.
+  5. `tinker citation_forms_ahl_al_bayt_step14_515.php`: «8 forms; 189 in all».
+  6. **دوباره از آغاز:** پس از این تمرین، رونوشت `fahares_prod` از پشتیبان ساعت ۱۱:۲۹ همان روز تازه شد و همۀ تمرین پاک شد. همان ترتیب دوباره اجرا شد، این بار با ۱۰ شکل تازه:
+     - **گذر اول:** «volumes given pages 1»، ۷۲۴ صفحه، «created 856»، «created 17» و «11 forms; 135 in all». هفت منبع گام ۱۴.۵۲۰ و `wafayat` روی رونوشت نبودند.
+     - **گذر دوم:** «unchanged 856»، «unchanged 17» و بی «volumes given pages».
+- **پوشش (`sources:link-coverage ahl-al-bayt`):**
+  - **پیش از کار:** ۰ صفحه.
+  - **پس از ورود متن، با رقم‌های فارسی و لاتین:** ۰ ارجاع خوانده شد.
+  - **پس از پذیرش رقم‌های عربی:** ۴۰۶ ارجاع (viewer ۳۸۳، text ۲۲، url ۱).
+  - **پس از شکل‌ها:** ۴۴۵ ارجاع (viewer ۴۲۱، text ۲۲، url ۲). ۲٬۰۷۱ جفت خوانده نمی‌شوند.
+  - **پس از ۱۰ شکل کتاب‌های بی‌برگه:** ۶۲۸ ارجاع (plain ۱۸۳). ۱٬۸۸۸ جفت خوانده نمی‌شوند. شکل‌های `tarikh-baghdad`، `ibar`، `tahdhib-tahdhib`، `mujam-udaba`، `mujam-rijal-hadith`، `durar-kamina` و `wafayat` پس از اجرای `absent_sources_step14_520.php` ساخته می‌شوند، چون اسکریپت منبعی را که هنوز نیست رد می‌کند و نامش را می‌گوید.
+  - **نام‌های بی‌شکل پرتکرار:** «ذكرت في فهرسها» ۹۵ (نام کتابخانه پیش از آن است)، سیر أعلام النبلاء ۸۶، تاریخ بغداد ۳۰، الوافي بالوفيات ۲۵، البداية والنهاية ۲۲، العبر ۲۱، شذرات الذهب ۲۱ و المنتظم ۱۶. هیچ‌کدام در سایت نیستند و به مرحلۀ ۲ طرح [page-text-linking-all-sources](plans/page-text-linking-all-sources.md) می‌روند.
+- **نمونۀ ۵۰تایی** (seed 1405، از ۴۲۲ ارجاع با نمایشگر):
+  - هر ۵۰ ارجاع جلد و صفحه را همان‌گونه که چاپ شده خواندند.
+  - **عنوان مدخل در صفحۀ ارجاع‌شده:** ۳۴ نیمی از واژه‌های عنوان را داشتند. هدیة، زرکلی و کحاله به نام مؤلف مرتب‌اند، پس عنوان در آن‌ها کم دیده می‌شود.
+  - **نام مؤلف:** از ۸ موردی که هیچ واژه‌ای از عنوان نداشتند، ۷ نام مؤلف را داشتند.
+  - **۵۴۱:** مدخل «هديّة العارفين ٢ / ٢٣٦» را برای شخص دیگری از متن مدخل آورده است، نه مؤلف عنوان، پس سنجش با نام مؤلف عنوان این‌جا کار نمی‌کند.
+  - **۲۸۲:** هدیة ج ۲ ص ۳۴۳ در سایت متن صفحه ندارد و با این سنجش وارسی نشد.
+- **صفحه‌ها روی رونوشت:** درخواست‌ها با کرنل برنامه و کاربر `0:0` روی `fahares_prod` فرستاده شد.
+  - `/sources/ahl-al-bayt` و ۴۶ صفحۀ متن (ص ۵۲۶، ۷۰۰ و ۴۴ صفحۀ تصادفی با seed 1405) همه پاسخ ۲۰۰ دادند.
+  - نخستین اجرا ۵۰۰ داد، چون worktree پوشۀ `public/build` نداشت (Vite manifest). رونوشت آن از پوشۀ اصلی گذاشته شد.
+  - ص ۵۲۶ مدخل ۶۸۹ و برگۀ `p0526.webp` را دارد، و نشانی eshia و قائمیه در HTML نیست.
+  - صفحۀ اثرهای ۶۲۹۷۶ و ۴۹۱۷۴ «مدخل «…»» را با پیوند به `/sources/ahl-al-bayt/1/526-1` و `361-2` (مدخل ۵۵۸) دارند.
+- **آزمون:** `NoorReferenceBooksTest::test_ahl_al_bayts_scan_and_eshia_text_come_to_the_source_made_before_its_pages` این‌ها را می‌سنجد:
+  - صفحۀ متنی با «الزركلي في الأعلام ٦ / ٢٩٧» پیوند ارجاع می‌گیرد.
+  - منبعی که پیش‌تر بی برگه ساخته شده، پوشه و صفحه می‌گیرد و فرادادۀ پیشینش می‌ماند.
+  - مدخل ۶۸۹ شماره و عنوان عربی دارد.
+  - ارجاع «ص 526 رقم 689» پیوند می‌گیرد.
+  - «هدیة العارفین ٣٤٧/٢» با رقم عربی خوانده می‌شود.
+  - فیکسچرها `ahl-al-bayt-v01-p526{,.entries}.jsonl` هستند. ۵۰ آزمون مرتبط موفق است.
+- **ترتیب اجرا در تولید** (پس از انتشار، هر کدام با تأیید کاربر، پشتیبان و `prod-run`):
+  1. `sources:backfill --only=registry`
+  2. فرستادن `01.jsonl.gz` و `01.entries.jsonl.gz` با `tar | prod-run`
+  3. `sources:import-pages ahl-al-bayt /tmp/ahl/01.jsonl.gz --volume=1`
+  4. `sources:segment ahl-al-bayt --volume=1 --origin=eshia --entries=/tmp/ahl/01.entries.jsonl.gz`
+  5. `sources:link-items ahl-al-bayt --volume=1 --near`
+  6. `tinker database/data/citation_forms_ahl_al_bayt_step14_515.php < /dev/null`، پس از `absent_sources_step14_520.php`
+  7. `scout:import "App\Models\SourceItem"`
+  8. پاک کردن `/tmp/ahl`
 
 ### گام ۱۴.۵۱۸: ۲۰ شکل ارجاع برای فهرستگان حدیث، معجم التراث الکلامی و طبقات الفقهاء
 - **[citation_forms_hadith_kalam_step14_518.php](../database/data/citation_forms_hadith_kalam_step14_518.php):** فرم‌های `page_text` با `updateOrCreate` روی (cited، citing، context). سه گونه:
@@ -16029,6 +16138,62 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
 
+### گام ۱۴.۵۱۹: تصویر برگه برای ده منبع بی‌تصویر، و دو خطای `backfill --only=registry`
+- **سیاهه:** منابع بی `facsimile_code` و بی `source_pages` در `fahares_prod` (رونوشت ۱۲ آذر): ۴۵ منبع گام ۱۴.۴۹۴ (۱۰۰۲۶۲ تا ۱۰۰۳۰۷)، و ۱۰۰۱۹۴، ۱۰۰۱۹۶، ۱۰۰۱۹۷، ۱۰۰۲۰۱ و ۱۰۰۲۰۲. جست‌وجو در نام پرونده‌ها و در `_list.tsv` داکی‌باکس و سه کانال تلگرام.
+- **دریافت:** ۱۰ پیام خزانه‌ها با `tdl --proxy http://127.0.0.1:20171 dl` (بی نماینده، Telegram از لپ‌تاپ «connection refused» می‌دهد). پرونده‌ها به پوشۀ هر منبع در `../fahares-sources/` رفتند، با `MD5SUMS`.
+- **منابع، پرونده و نگاشت:**
+
+  | منبع | پرونده | برگ ← صفحه | ارجاع‌های روی برگه (رونوشت) |
+  |---|---|---|---|
+  | `rieu` | داکی‌باکس 1277750، 1287294، 1287295 | +۸، −۴۲۰، −۸۴۴ (لایۀ متن، همۀ برگ‌ها) | ۱۰ از ۱۳ |
+  | `majma-iraq` | داکی‌باکس 1115993، 1115994، 1115992 | +۱ | ۸۵ از ۸۶ |
+  | `shamil-hadith` | داکی‌باکس 1325618، 1325617، 1282952 | نگاشت `shamil-hadith/make_maps.py`؛ ۱۰۶ صفحه نبوده | ۲۲ از ۲۲ |
+  | `mushtarak-pakistan` ج ۳ | خزانه‌ها 2673، عکس دوصفحه‌ای | `mushtarak-pakistan/make_map.py`، `--photo` | ۱۰۹ از ۸۲۶ |
+  | `mujam-tarikh` | خزانه‌ها 5069 (ج ۱–۵) و 1553 (ج ۶) | +۴۱، +۴۳، +۴۴؛ جلد از میانۀ صفحه آغاز می‌شود | ۲۴ از ۲۵ |
+  | `shaykhi` ج ۲ | خزانه‌ها 3213، اسکن دوصفحه‌ای | `shaykhi/make_map.py`، `--keep-foot` | ۸۴ از ۸۹ |
+  | `bregel` | خزانه‌ها 8552 و 8553 | `bregel/make_map.py`، `--crop 0,0.07,0.76,0.88` | ۱۳ از ۱۶ |
+  | `hilli` | خزانه‌ها 1131، PDF حروف‌چینی‌شده | برگ = صفحه، `--crop 0.17,0.03,0.83,0.85` | ۲۶ از ۲۶ |
+  | فهرست دامغان (۱۰۰۲۰۱، `damghan`) | خزانه‌ها 8638، PDF با لایۀ متن | +۱۵، `--crop 0.19,0.15,0.84,0.83` | ۵۷۰ از ۵۷۸ |
+  | الهیات تهران ج ۲ (۱۰۰۱۹۶) | خزانه‌ها 2818 | +۱۱ | — |
+
+- **سنجش چاپ:**
+  - **دامغان:** عنوان اثر ۴۴۴ ارجاع از ۵۷۰ در صفحۀ ارجاع‌شده یا یک صفحه پیش و پس از آن هست.
+  - **الحلی:** ۲۲ ارجاع از ۲۶ عنوان اثر را در همان صفحه دارند.
+  - **معجم التاریخ:** ۱۳ از ۱۶.
+  - **مشایخ ج ۲:** ۵ از ۵.
+  - **برگل:** ج ۱، ۸ از ۸؛ ج ۲، ۳ از ۶.
+  - **مجمع و الفهرس الشامل:** با دیدن مدخل‌های ص ۲۳۶ ج ۱ و ۷۱۱ ج ۲.
+- **کنار ماند:**
+  - **سزگین (چاپ عربی، `../fahares-sources/sezgin/`):** ۱۹ ارجاع درست و ۱۸ نادرست یا ناقص. صفحۀ آلمانی GAS در حاشیه آمده است.
+  - **خزانه‌ها 8617:** بخش‌های پیاپی تراثنا، با صفحه‌شماری مجله.
+  - **خزانه‌ها 133:** ملحق حلب ۱۹۸۶.
+- **کد:**
+  - **`BackfillSourcesCommand::registry`:**
+    - گروه جلدهای `catalog_volumes` منبعی را که جلدهایش در آن‌اند نگه می‌دارد. منبعی که گروهی نیست، یا `merged_codes` دارد، دست نمی‌خورد. منبع گروهی که تنها همین جلدها را دارد کلید و کتابخانۀ تازه را می‌گیرد.
+    - پیش از این، جلدهای ۷۷۰ تا ۷۹۲ (امیرالمؤمنین، اوقاف موصل و بغداد، مجمع، ریو) به پنج منبع `catalogue-…` تازه می‌رفتند. جلدهای ۶۷۴ و ۶۷۵ بروجردی هم، که کتابخانه‌شان ۳۳۷ به ۳۷ شده، به منبع دوم می‌رفتند. این را رونوشت ۱۲ آذر (۱۰۰۳۰۹ تا ۱۰۰۳۱۴) نشان داد.
+    - جلد منبع config که در `viewer.last_pages` نیست پوشه نمی‌گیرد (مجمع ج ۴).
+    - بازنویسی جلدهای فهرست `facsimile_code` را از `catalog_volumes` می‌گیرد. پس تصویر ریو و مجمع از `catalog_facsimiles.json` می‌آید (`library_slug` تهی، با عنوان دقیق).
+  - **`BibliographyLinks::volumeOfColumn`:** ارجاع بی‌جلد به منبع یک‌جلدی که تنها تصویر دارد، جلد ۱ است.
+  - **`extract_edition_pages.py --photo`:** نیمه‌ها بی `outer_trim` و `bottom_trim` می‌مانند. پیش از آن، سایۀ لبه در مشترک پاکستان متن را می‌برید.
+  - **`scripts/sources/pdf_text_pages.py`:**
+    - متن صفحه از لایۀ PDF گرفته می‌شود. NFKC، و پرانتز و کروشۀ وارونه برگردانده می‌شوند. ویرگول، دونقطه و نقطه‌ویرگول پس از واژه می‌آیند. کشیده و سرصفحه برداشته می‌شوند.
+    - لایۀ الحلی وارد نشد: حرف‌ها از هم جدا و ترکیب‌ها گم‌اند.
+  - **دامغان بی استخراج‌گر ماند:** `take-texts --extractor=numbered_copies` در اجرای آزمایشی ۰ از ۵۷۰ یافت.
+- **آزمون:**
+  - `BackfillSourcesTest::test_volumes_of_a_source_made_from_the_bibliography_table_stay_in_it`، `…_a_catalogue_whose_volumes_moved_to_another_library_keeps_its_source` و `…_a_reference_work_volume_with_no_last_page_gets_no_folder`.
+  - `BibliographyLinksTest::test_sources_given_page_images_in_step_14_519_open_the_viewer_at_the_cited_page`.
+- **تمرین روی `fahares_prod`:**
+  - **ترتیب:** `sources:backfill --only=registry`، `catalogs:set-facsimiles` («8 updated») و `sources:import-pages damghan … --volume=1` («410 pages saved»).
+  - **اجرای دوم:** registry بی «volumes given pages»، و set-facsimiles «0 created, 0 updated, 278 unchanged». منبع تازه‌ای ساخته نشد.
+  - **صفحه‌های نمونه:** ۵۰ صفحۀ اثر و نسخۀ ارجاع‌دهندۀ تصادفی پاسخ ۲۰۰ دادند. ۲۵ صفحه پیوند برگه داشتند، و ۲۵ دیگر ارجاع به جلدی بی‌تصویرند (۲۴ مشترک پاکستان).
+  - **`sources:link-coverage catalogue-8ebe2ad8f35a`:** ۹۴ ارجاع خوانده شد (برگه ۸۹). نام‌های خوانده‌نشدۀ پرتکرار «التراث العربی» (۱۵) و «فهرست مرعشی» (۷) هستند.
+- **پروداکشن:** در انتظار است:
+  1. انتقال ۱۲٬۵۶۱ تصویر (۱٫۴ گیگابایت) به `catalogs/`.
+  2. پس از استقرار: `sources:backfill --only=registry`، `catalogs:set-facsimiles` و `sources:import-pages damghan /tmp/damghan-v01.jsonl.gz --volume=1`.
+  - **نشان کتابخانه (به خواست کاربر):** سایت کالج ایتون دو پرونده دارد: `crest.svg` (نشان، بیشترش تصویر درونی) و `footer-logo.svg` (نشان با «ETON COLLEGE» سفید). در دومی تنها یک `fill="#FFF"` هست، که نوشته است. آن به `#1A1919` برگشت. `1052-eton.png` (۹۰۰×۲۸۵، شفاف، md5 `218bc644af571b7c4d1a5580c86d41b0`) با `tar | prod-run` و `Library::storeLogo` ثبت شد: `logo_path` از تهی به `libraries/logos/library_1052_1796298702.png` رسید، با `logo_on_dark = false`. `/tmp` کانتینر پاک است و صفحۀ کتابخانه آن را دارد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
+
 ### گام ۱۴.۵۲۰: ۱۶ منبع غایب و ۵۷ شکل ارجاع
 - **[absent_sources_step14_520.php](../database/data/absent_sources_step14_520.php):**
   - هر کتابی که `code` آن هنوز نیست و `SourceRegistrar::similar` چیزی برایش نمی‌یابد، با `SourceRegistrar::create` ساخته می‌شود. واحد صفحه است و `metadata.made_by = absent_sources_step14_520`. جلدهایش بی صفحۀ نخست و آخر ساخته می‌شوند.
@@ -16043,6 +16208,37 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پس از اجرا (`fahares_prod`):** کل فرم‌ها 181. خوانده‌شده‌ها: kahhala 21418 (plain 7057)، zirikli 6770 (plain 3942)، fuqaha 21592 (plain 10807)، rawdat 2114 (plain 1851).
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_520.php < /dev/null`. انتظار: «16 sources made, 0 left as like another; 57 forms».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «16 sources made, 0 left as like another; 57 forms; 181 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_520_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `/sources/{kahhala,zirikli,fuqaha,rawdat}/1/page/100` پاسخ 200 می‌دهند.
+
+### گام ۱۴.۵۲۱: کالج وادهام (`fihrist-wadham.json`)؛ شمار برگ در `parse_tei.py`
+- **پرونده‌ها:** `../fahares-sources/fihrist/wadham/` (۲۳۳ XML، ۳۳۵ قلم؛ ۱۵۱ قلم در ۴۹ مجلد چندرساله‌ای)، `overrides-wadham.tsv` (۴۰ تصمیم)، `wadham-entries.json`، `wadham-work-matches.tsv`. `build.sh` اکنون کینگز کالج و ایتون را تنها برای نگاشت کلید می‌خواند و پروندۀ دادۀ آن‌ها را بازنمی‌سازد.
+- **شماره:** «Wadh.Minasian 142» ← «Minasian 142» (`shelfmark()`، پیشوند `Wadh.`).
+- **کتابخانه:** `uk-oxford-wadham-college`، «کالج وادهام»، آکسفورد، بریتانیا، «کتابخانۀ فردوسی کالج وادهام دانشگاه آکسفورد».
+- **خط‌ها:** `nasta_aliq`، `nastaliq`، `nastaʿaliq`، `nastiʿalīq`، `nastaʿalīq` (نستعلیق) و `shikastah` (شکسته نستعلیق) به جدول افزوده شدند.
+- **جای رساله:** `locus` وادهام برگ را با «a» و «b» می‌نویسد («ff. 1a-421a»). `folio_range` آن را «ر» و «پ» می‌خواند. ۱۵۲ قلم جای خود را دارند.
+- **شمار برگ (`ms_fields`):**
+  - `extent` تنها با `ext.text` خوانده می‌شود، نه با `itertext()`. پیش‌تر عددهای `dimensions` درونش بی فاصله به آن می‌چسبیدند («185 ff. 291922.513.5»).
+  - الگو `((?:\d+\s*\+\s*)*\d+)\s*(folios|fols?.|ff.|leaves)` است و بزرگ‌ترین عدد را برمی‌گزیند («3+68+1 ff.» ← ۶۸). عدد ۳۰۰۰ و بیشتر پذیرفته نمی‌شود.
+  - کینگز کالج بی‌تغییر ماند. وادهام از ۱۷۷ به ۳۲۹ نسخه با شمار برگ رسید. در ایتون ۲۱ نسخه (ECOM 1 تا 16 و جز آن) اکنون شمار برگ دارند و در تولید ندارند.
+- **کلید و عنوان ساختگی:** در `match_works.py` و `build_import.py`، عنوانی که با «[» آغاز می‌شود نه از `work-keys.tsv` اثر می‌گیرد و نه کلید اثر تازه دارد. ۱۹ قلم «[ادعیه]» در Fihrist کلید `work_2976` دارند. «فقه» و «بلاغت» با `new:[رساله‌ای در …]` همین‌طور شدند.
+- **`work-keys.tsv`:** از `site-copies.tsv` تازه (۶۱۲ ردیف، کینگز کالج و ایتون): ۴۷۲ کلید.
+- **`overrides-wadham.tsv`:**
+  - ۱۰ «حاشیه علی تهذیب المنطق» (بهابادی همان ملا عبدالله یزدی است) ← `asiyat-u-tahib-il-mantiq-v11-861`.
+  - ۷ «الفیه» ابن مالک ← `al-xulasa-fi-n-naw-v13-2101`.
+  - ۳ «الالفیة الشهید» ← `al-alfiya-fi-fiqh-is-salat-il-yawmiya-v4-1773`.
+  - ۴ «ترجمۀ قطب شاهی» ← `ترجمۀ-قطب-شاهی-ترجمۀ-اربعین-بهایی-71992`.
+  - آتشکده، ارشاد المضلین، الفوائد الحائریة القدیمة («الفرائد» در Fihrist)، الاعراب عن قواعد الاعراب و بهجة الانوار.
+  - یک `new!` (ترجمۀ مفتاح الفلاح)، یک `untitled`، و ۹ `new:` (پزشکی، برگ‌های پراکنده، فقه، بلاغت).
+- **نتیجه:** ۱۹۵ نسخه زیر اثر موجود (۹۶ عنوان و مؤلف، ۱۳ واژه‌ها، ۱۵ دیگر، ۴۲ کلید، ۲۹ دستی) و ۱۴۰ نسخه زیر ۱۳۲ اثر تازه. ۳۳۱ نسخه آغاز و ۳۳۲ انجام دارند.
+- **کتابخانۀ میناسیان اصفهان (#۹۸۸):** سه نسخۀ فنخا («1» شرح التلویحات، «2» کامل الصناعة) با عنوان هیچ قلم Wadham برابر نیست.
+- **پشتیبان و رونوشت:** `fahares-backup.sh db` روی میزبان: `fahares-db-20261203-162339` (telegram=ok، restic=ok)، سپس `refresh-prod-copy --yes`. رونوشت ۳۲۴٬۲۳۴ نسخه دارد که ۶۱۲ تای آن از Fihrist است. `works.tsv` و `people.tsv` دوباره از آن گرفته شدند و تصمیم‌ها تغییری نکردند.
+- **تمرین (`fahares_prod`):**
+  - خشک: «create: 335 copies (195 under existing works, 140 under new works, 132 works)».
+  - اجرای نخست در Minasian 33 با «Out of range value for column 'folios'» ایستاد. «7 copies made» بود، و `--undo` «7 copies» داد.
+  - پس از رفع، «335 copies made (140 under new works, 132 works)» و خشک دوم «335 unchanged».
+  - Minasian 119 (۶۸ برگ، زیر حاشیۀ تهذیب)، Minasian 142 (۶۲ برگ، «[ادعیه]»)، Minasian 33 (۱۸۵ برگ، قرآن)، Minasian 80/2 (۸۰ر تا ۸۷پ، کلید مجموعۀ «Minasian 80»)، `/libraries/1055` و `/sources/fihrist?library=1055` پاسخ ۲۰۰ دادند.
+  - `--undo`: اثرها ۷۲٬۱۲۵ و نسخه‌ها ۳۲۴٬۲۳۴، و ۶۱۲ مأخذ Fihrist ماند.
+- **برگ‌های ۲۱ نسخۀ ایتون:** `database/data/fihrist_eton_folios_step14_521.php` شمار برگ را تنها برای نسخه‌ای می‌نویسد که `folios` آن تهی است. با `$undo = true` همان شمارها را تهی می‌کند. روی `fahares_prod`: «written: 21 of 21»، اجرای دوم «written: 0 of 21»، و `$undo` «emptied: 21 of 21».
+- **اجرا در تولید، پس از انتشار (کاربر تأیید کرد):** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wadham.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_folios_step14_521.php < /dev/null`.
 
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
@@ -16095,3 +16291,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - آزمون‌ها: ۹ آزمون و ۸۶ assertion، و id.loc.gov با `Http::fake` جایگزین شده است.
   - تمرین روی `fahares_prod`: افزایشی 122 lc_label؛ از صفر 153/126/122/122؛ اجرای دوم unchanged 153.
 - **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
+- **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
+
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
+
