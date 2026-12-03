@@ -16302,6 +16302,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **وارسی:** ۱۸۵ شخص `authority_ids` دارند و ۱۸۵ ردیف `audit_logs` با `link-viaf (step 14.522)` ثبت شد. #621، #821 و #68264 درست‌اند. صفحۀ fahares.net/people/621 سه پیوند دارد و LC آن `title="Ghazzālī, 1058-1111"` دارد.
   - فهرست داوری: `../fahares-sources/fihrist/viaf-review-step14_522.tsv`.
   - در `/tmp` کانتینر پرونده‌ای از این اجرا نماند.
+- **کلیدهای تأییدنشده (پس از اجرا):**
+  - هیچ‌کدام از ۱۵ کلید، با پیشوند `n`، در id.loc.gov نبود (۴۰۴).
+  - ۶ تا (#14، 931، 2132، 2145، 9030، 13465) در تولید همان VIAF را داشتند، از `author_viaf` نسخۀ دیگر.
+  - `link-viaf` اکنون `$addressIds` را می‌سازد، یعنی همۀ شناسه‌های `author_viaf`. کلید وقتی پذیرفته است که در `ids` پروندۀ ویکی‌داده باشد، یا در `$addressIds`، یا تصمیم `accept` داشته باشد.
+  - viaf.org با مرورگر: 314816930 = Kashfī (پذیرش #2007، تصمیم ۲۳ام). صفحه‌های 314817693، 316546587، 22020399 و 266354900 خالی ماندند، و پس از آن 314816930 هم خالی ماند. محدودیت سایت است و دور زده نشد.
+  - آزمون ۱۰ و ۹۳ assertion.
+  - پس از انتشار، `link-viaf` دوباره اجرا شود. انتظار: given 1 (#2007، بی ویکی‌داده)، و `KEY_UNCONFIRMED` برای ۸ شخص.
 
 ### گام ۱۴.۵۲۳: `PageLinks\EarlierPrinting` و بخش `earlier` در `sources:link-page-refs`
 - **[config/page_links.php](../config/page_links.php):** `kahhala.earlier` = `[source => ayan, printing => parts, forms => […]]`. فرم: «[اأ]ع[يی]ان ال[شس][يی]ع[ةه]» و پس از آن `(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})`.

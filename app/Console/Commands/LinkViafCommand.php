@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\DB;
  * author's VIAF address (author_viaf, «http://viaf.org/viaf/57523601/») and, in the later imports, Fihrist's key of
  * the person (author_key), which is mostly «person_<VIAF id>» («person_f…» for a person with none). Not always: Ibn
  * al-Zubayr's key «person_85091963» is his LC number. So the address wins, and an id read from the key alone is used
- * only when Wikidata knows it as a VIAF id (--wikidata, the file fahares:fetch-wikidata-ids writes).
+ * only when Wikidata knows it as a VIAF id (--wikidata, the file fahares:fetch-wikidata-ids writes), when another
+ * copy gives it in a VIAF address, or when a reviewer accepted it (--decisions, after seeing the VIAF cluster).
  *
  * The id goes to the author of the copy's work (people.authority_ids.viaf) only when that is one person and certain:
  * the work has one author row, with that person and no doubt («certainty» empty), and no other authors; and Fihrist's
@@ -112,6 +113,13 @@ class LinkViafCommand extends Command
         $byViaf = [];
         $fihristNames = [];
         $unnamed = [];
+        // the ids some copy gives in a VIAF address: a key with one of them is confirmed by Fihrist itself
+        $addressIds = [];
+        foreach ($copies as $copy) {
+            foreach (self::viafIds($copy->viaf_url, null) as $id) {
+                $addressIds[$id] = true;
+            }
+        }
         foreach ($copies as $copy) {
             $ids = self::viafIds($copy->viaf_url, null);
             $fromKey = ! $ids;
@@ -137,12 +145,12 @@ class LinkViafCommand extends Command
             if (! $person) {
                 continue;
             }
-            if ($fromKey && ! isset($wikidata[$viaf])) {
+            $decision = $decisions[$person->id][$viaf] ?? null;
+            if ($fromKey && ! isset($wikidata[$viaf]) && ! isset($addressIds[$viaf]) && $decision !== self::ACCEPT) {
                 $this->toReview(self::KEY_UNCONFIRMED, $person, [$viaf], [$copy->id], (string) $copy->fihrist_author);
 
                 continue;
             }
-            $decision = $decisions[$person->id][$viaf] ?? null;
             if ($decision === self::REJECT) {
                 $this->counts['rejected by decision']++;
 
