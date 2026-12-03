@@ -48,11 +48,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -86,11 +83,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -124,11 +118,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -166,11 +157,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -205,11 +193,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -243,11 +228,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -281,11 +263,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -322,11 +301,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -361,11 +337,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -399,11 +372,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -438,11 +408,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -474,11 +441,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -510,11 +474,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -635,11 +596,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -725,6 +683,42 @@
     "transliteration": "al-burhān fī tartīb suwar-ul qur’ān",
     "key": "fihrist:work_22378",
     "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ECOM 18",
+   "script_names": "گعز",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_16698",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_16698",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_16698",
+    "shelfmark": "ECOM 18",
+    "collection": "Eton Windsor",
+    "work_key": "work_22377",
+    "author_key": "person_f407",
+    "title": "Mahleta sege",
+    "author": "Anonymous",
+    "language": "Geez",
+    "summary": "1 copy of an Ethiopian hymn to the Virgin Mary in Geez, on vellum.",
+    "extent": "ff.",
+    "hands": [
+     "Geez script"
+    ],
+    "origin": "Ethiopia Undated.",
+    "provenance": [
+     "This manuscript is part of a small collection of Islamic manuscripts held at Eton College Library, which are not part of the separate ‘Pote Collection’. (The Pote Collection was given in 1788 by Edward Ephraim Pote to Eton College and King’s College, Cambridge and is now held on loan at the Cambridge University Library)."
+    ],
+    "source": "Manuscript description based on M.S.Q. Fraser, Islamic manuscripts in the Eton College Library, 1996.",
+    "subjects": [
+     "Ethiopian chants"
+    ]
+   },
+   "work": {
+    "title": "[مهلتا سگه، سرودنامۀ حبشی به زبان گعز]",
+    "language": "گعز",
+    "method": "override"
    }
   },
   {
@@ -1210,11 +1204,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -1381,11 +1372,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -1727,11 +1715,10 @@
    },
    "work": {
     "title": "شرح تحریر المجسطی",
-    "author_name": "بطلیموس",
     "language": "عربی",
     "transliteration": "šarḥ taḥrīr-ul majisṭī",
     "key": "fihrist:work_11277",
-    "method": "author_differs"
+    "method": "override"
    }
   },
   {
@@ -2360,11 +2347,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -2411,11 +2395,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -3398,12 +3379,8 @@
     ]
    },
    "work": {
-    "title": "عباسنامه",
-    "author_name": "میرزا محمد طاهر وحید بن میرزا حسین خان قزوینی",
-    "language": "فارسی",
-    "transliteration": "‘abbās-nāme",
-    "key": "fihrist:work_1207",
-    "method": "no_match"
+    "slug": "abbas-name-v22-995",
+    "method": "override"
    }
   },
   {
@@ -4664,12 +4641,8 @@
     ]
    },
    "work": {
-    "title": "قرابادین",
-    "author_name": "مظفر ابن محمد الحسینی الشفائی",
-    "language": "فارسی",
-    "transliteration": "qarābādīn",
-    "key": "fihrist:work_502",
-    "method": "no_title"
+    "slug": "qarabadin-e-safai-v25-101",
+    "method": "override"
    }
   },
   {
@@ -10630,11 +10603,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
@@ -15365,11 +15335,8 @@
     ]
    },
    "work": {
-    "title": "القرآن",
-    "language": "عربی",
-    "transliteration": "al-qur’ān",
-    "key": "fihrist:work_112",
-    "method": "no_title"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
    }
   },
   {
