@@ -8,6 +8,7 @@ use App\Models\Source;
 use App\Models\SourceItem;
 use App\Models\SourcePage;
 use App\Support\PageLinks\CopyResolver;
+use App\Support\PageLinks\EarlierPrinting;
 use App\Support\PageLinks\EntryResolver;
 use App\Support\PageLinks\HoldingResolver;
 use App\Support\PageLinks\Holdings;
@@ -39,6 +40,8 @@ class LinkPageRefsCommand extends Command
 
     public const KIND_HOLDING = 'holding';
 
+    public const KIND_EARLIER = 'earlier';
+
     /** The methods whose links are saved: those a hand check found right in 49 of 50 or more (steps 13.155, 14.34). */
     public const ENABLED = [
         'copies' => ['exact', 'part'],
@@ -46,11 +49,13 @@ class LinkPageRefsCommand extends Command
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
         'holdings' => ['work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        // step 14.523: the life of the citing entry's subject in the part of the earlier printing
+        'earlier' => ['name'],
     ];
 
     protected $signature = 'sources:link-page-refs
         {source : The source\'s code, one config(\'page_links\') has}
-        {--only= : copies, references or holdings (default all the source has)}
+        {--only= : copies, references, holdings or earlier (default all the source has)}
         {--volume= : Only this volume}
         {--sample= : Write a random sample of the links of each method, with their context, to this file}
         {--per-kind=50 : Links of each method in the sample}
@@ -70,7 +75,7 @@ class LinkPageRefsCommand extends Command
         }
         $parts = $this->option('only') ? [$this->option('only')] : array_keys(array_intersect_key(self::ENABLED, $config));
         if (array_diff($parts, array_keys(self::ENABLED))) {
-            $this->error('--only is copies, references or holdings');
+            $this->error('--only is copies, references, holdings or earlier');
 
             return self::FAILURE;
         }
@@ -80,6 +85,7 @@ class LinkPageRefsCommand extends Command
             [$links, $count] = match ($part) {
                 'copies' => $this->copies($source, $config['copies']),
                 'holdings' => $this->holdings($source, $config['holdings']),
+                'earlier' => $this->earlier($source, $config['earlier']),
                 default => $this->references($source, $config['references']),
             };
             arsort($count);
@@ -197,14 +203,37 @@ class LinkPageRefsCommand extends Command
         return [$links, $count];
     }
 
+    /** A citation of another source in a printing the site does not have (step 14.523, EarlierPrinting). */
+    private function earlier(Source $source, array $config): array
+    {
+        $resolver = new EarlierPrinting($config);
+        $links = [];
+        $count = [];
+        $this->pages($source, function (PageText $text) use ($resolver, &$links, &$count) {
+            foreach ($resolver->in($text) as $cite) {
+                $holder = $text->holder($cite['offset']);
+                [$id, $method] = $resolver->resolve($cite, $holder);
+                $count[$method] = ($count[$method] ?? 0) + 1;
+                if ($id) {
+                    $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_EARLIER, 'text' => $cite['span'],
+                        'offset' => $cite['offset'], 'span' => $cite['span'], 'target' => [SourceItem::class, $id], 'method' => $method,
+                        'ref' => ['volume' => null, 'page' => null, 'title' => null], 'holder' => $holder];
+                }
+            }
+        });
+
+        return [$links, $count];
+    }
+
     /** The links of the part made again, but for those an editor rejected. */
     private function save(Source $source, string $part, array $links, array $marks): void
     {
         $now = now();
-        $types = $part === 'references' ? [SourceItem::class, SourcePage::class] : [Manuscript::class];
+        $types = match ($part) { 'references' => [SourceItem::class, SourcePage::class], 'earlier' => [SourceItem::class], default => [Manuscript::class] };
         DB::transaction(function () use ($source, $part, $links, $marks, $now, $types) {
             $scope = DB::table('source_page_links')->whereIn('target_type', $types)
-                ->where(fn ($q) => $part === 'copies' ? $q->whereIn('kind', $marks) : $q->where('kind', $part === 'holdings' ? self::KIND_HOLDING : self::KIND_REFERENCE))
+                ->where(fn ($q) => $part === 'copies' ? $q->whereIn('kind', $marks)
+                    : $q->where('kind', match ($part) { 'holdings' => self::KIND_HOLDING, 'earlier' => self::KIND_EARLIER, default => self::KIND_REFERENCE }))
                 ->whereIn('source_page_id', DB::table('source_pages')->join('source_volumes', 'source_volumes.id', '=', 'source_pages.source_volume_id')
                     ->where('source_volumes.source_id', $source->id)
                     ->when($this->option('volume'), fn ($q, $v) => $q->where('source_volumes.volume_number', $v))
@@ -243,7 +272,7 @@ class LinkPageRefsCommand extends Command
                 $p = $l['page'];
                 $at = $l['offset'] ?? 0;
                 $context = $one(mb_substr($p->text, max(0, $at - 90), min(90, $at))) . ' [[' . $l['span'] . ']] ' . $one(mb_substr($p->text, $at + mb_strlen((string) $l['span']), 60));
-                if ($part !== 'references') {
+                if ($part !== 'references' && $part !== 'earlier') {
                     $m = $l['target'];
                     $target = "#{$m->id} {$m->libraryRecord?->name} {$m->shelfmark} «" . ($m->work?->title ?? '') . '»';
                     $context = $part === 'holdings' ? $context : '«' . $l['text'] . '» ' . ($l['offset'] === null ? '' : $context);

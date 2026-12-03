@@ -111,6 +111,56 @@ class BackfillSourcesTest extends TestCase
         $this->assertSame('catalogue-madeelsewhere', $source->fresh()->code, 'its address stays');
     }
 
+    public function test_volumes_of_a_source_made_from_the_bibliography_table_stay_in_it()
+    {
+        // sources:import-bibliography-names made Rieu's catalogue and its volumes, no library's (step 14.494)
+        $rieu = Source::create(['code' => 'rieu-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => Source::KIND_RANKS[Source::KIND_LIBRARY_CATALOGUE],
+            'title' => 'Catalogue of the Persian Manuscripts in the British Museum', 'metadata' => ['made_by' => 'sources:import-bibliography-names']]);
+        $volumes = collect([1, 2])->map(fn ($n) => CatalogVolume::create(['title' => "Catalogue of the Persian Manuscripts in the British Museum - جلد {$n}",
+            'volume_number' => $n, 'catalog_id' => Catalog::where('code', 'fankha')->value('id')]));
+        $this->backfill(['--only' => ['registry']]);
+        SourceVolume::whereIn('id', $volumes->pluck('id'))->update(['source_id' => $rieu->id]);
+        $count = Source::count();
+
+        $this->backfill(['--only' => ['registry']]);
+
+        $this->assertSame($count, Source::count(), 'no second source for its volumes (step 14.519)');
+        $this->assertSame([$rieu->id, $rieu->id], SourceVolume::whereIn('id', $volumes->pluck('id'))->pluck('source_id')->all());
+        $this->assertSame('sources:import-bibliography-names', $rieu->fresh()->metadata['made_by'], 'it keeps its own metadata');
+    }
+
+    public function test_a_reference_work_volume_with_no_last_page_gets_no_folder()
+    {
+        // the Iraqi Academy: vols. 1-3 scanned, vol. 4 not in hand (step 14.519)
+        config(['bibliography.sources.majma-test' => ['label' => 'مجمع آزمون', 'pattern' => 'مجمع آزمون', 'volumes' => 2,
+            'kind' => Source::KIND_LIBRARY_CATALOGUE, 'viewer' => ['catalog' => 'majma-test', 'name' => 'مجمع آزمون', 'last_pages' => [1 => 312]]]]);
+        $source = Source::create(['code' => 'majma-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => Source::KIND_RANKS[Source::KIND_LIBRARY_CATALOGUE],
+            'title' => 'مجمع آزمون']);
+        SourceVolume::create(['source_id' => $source->id, 'volume_number' => 2]);
+
+        $this->backfill(['--only' => ['registry']]);
+
+        $volumes = SourceVolume::where('source_id', $source->id)->orderBy('volume_number')->get();
+        $this->assertSame([['majma-test', 1, 312], [null, null, null]],
+            $volumes->map(fn ($v) => [$v->facsimile_code, $v->page_first, $v->page_last])->all());
+    }
+
+    public function test_a_catalogue_whose_volumes_moved_to_another_library_keeps_its_source()
+    {
+        $this->backfill(['--only' => ['registry']]);
+        $source = SourceVolume::find($this->cited->id)->source;
+        $count = Source::count();
+        // the library was merged into another (Borujerdi, 337 into 37): its group key and code are new
+        $other = Library::create(['name' => 'مسجد اعظم (ادغام‌شده)', 'city' => 'قم', 'slug' => 'masjid-azam-b-' . uniqid()]);
+        CatalogVolume::where('library_id', $this->library->id)->whereNull('edition_of_id')->update(['library_id' => $other->id]);
+
+        $this->backfill(['--only' => ['registry']]);
+
+        $this->assertSame($count, Source::count());
+        $this->assertSame($source->id, SourceVolume::find($this->cited->id)->source_id);
+        $this->assertSame($other->id, $source->fresh()->library_id);
+    }
+
     public function test_fankha_entries_carry_their_text_and_the_place_it_was_taken_from()
     {
         $this->backfill();

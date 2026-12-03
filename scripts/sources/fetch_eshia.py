@@ -14,9 +14,13 @@ Rayhanat al-Adab already link to; its Rayhana is the Khayyam print whose scans t
              with the volume's entries, a heading each; an entry's key is its first page and its place among the
              entries that start there, «100#2». The text is Persian: Arabic ي, ى and ك become ی and ک.
 
+An Arabic book (--arabic) keeps its ي and ك. Its headings may be <span class="KalamateKhas2"> outside the paragraphs,
+with spans of their own inside («٤١ ـ أخبار المهدي <span class="Alaem">عليه‌السلام</span> :»); a heading's leading number
+becomes the entry's entry_number (Ahl al-Bayt fi al-Maktaba al-Arabiyya, book 10399, step 14.515).
+
 Usage (Rayhanat al-Adab, the default book):
     python3 fetch_eshia.py fetch   OUT [--book 10984] [--volumes 1-8] [--delay 2]
-    python3 fetch_eshia.py extract OUT [--book 10984] [--volumes 1-8]
+    python3 fetch_eshia.py extract OUT [--book 10984] [--volumes 1-8] [--arabic] [--numbered] [--end PAGE] [--fixes FILE]
 """
 import argparse
 import gzip
@@ -32,7 +36,12 @@ from pathlib import Path
 URL = 'https://lib.eshia.ir/{book}/{volume}/{page}'
 AGENT = 'fahares-source-fetch/1.0 (+https://fahares.net)'
 PERSIAN = str.maketrans({'ي': 'ی', 'ى': 'ی', 'ك': 'ک'})
-HEADING = re.compile(r'<span class="KalamateKhas">(.*?)</span>', re.S)
+# an entry's heading: its span, and the spans inside it, up to the span's own close
+HEADING = re.compile(r'<span class="KalamateKhas2?"[^>]*>((?:[^<]|<span[^>]*>[^<]*</span>|<(?!/?span\b)[^>]*>)*?)</span>', re.S)
+# «٤١ ـ أخبار المهدي»: the entry's number, in Arabic-Indic or Latin digits, and the dash after it
+NUMBERED = re.compile(r'^([0-9٠-٩۰-۹]+)\s*[ـ\-–]\s*')
+DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+ARABIC = False
 
 
 def volumes(spec):
@@ -110,6 +119,10 @@ def blocks(page_html):
     if not m:
         return []
     body = re.sub(r'<div class="sticky-menue">.*?</div>', '', m.group(1), flags=re.S)
+    # the text cell ends where the row of the book's name and page begins
+    body = body.split('<td class="Book_Title"')[0]
+    # a heading outside a paragraph (KalamateKhas2) becomes a paragraph of its own
+    body = re.sub(r'(?<!<p>)(' + HEADING.pattern + ')', r'<p>\1</p>', body, flags=re.S)
     out = []
     # a poem: a table whose cells are its hemistichs, a row a verse
     for part in re.split(r'(<table.*?</table>)', body, flags=re.S):
@@ -134,11 +147,18 @@ def blocks(page_html):
 
 def clean(fragment):
     text = html.unescape(re.sub(r'<[^>]+>', ' ', fragment.replace('&zwnj;', '‌')))
-    return ' '.join(text.split()).translate(PERSIAN)
+    text = ' '.join(text.split())
+    return text if ARABIC else text.translate(PERSIAN)
 
 
 def extract(args):
     out = Path(args.out)
+    # lines eshia's text lacks, read from the scan: {volume: {page: [{"after": paragraph, "line": text}]}}
+    fixes = {}
+    for file in args.fixes or []:
+        for vol, pages in json.loads(Path(file).read_text(encoding='utf-8')).items():
+            for pg, items in (pages.items() if isinstance(pages, dict) else []):
+                fixes.setdefault(vol, {}).setdefault(pg, []).extend(items)
     for volume in volumes(args.volumes):
         folder = raw_path(args.out, args.book, volume, 1).parent
         files = sorted(folder.glob('*.html.gz'))
@@ -148,10 +168,33 @@ def extract(args):
         for path in files:
             page = int(path.name.split('.')[0])
             lines = []
-            for kind, text in blocks(gzip.open(path, 'rt', encoding='utf-8').read()):
+            found = blocks(gzip.open(path, 'rt', encoding='utf-8').read())
+            for fix in fixes.get(str(volume), {}).get(str(page), []):
+                # {"after", "line"}: a paragraph eshia lacks; {"paragraph", "text"}: one it has without its start
+                at = next((i for i, (_, t) in enumerate(found) if t == fix.get('after', fix.get('paragraph'))), None)
+                if at is None:
+                    raise SystemExit(f'fix of page {page}: no paragraph «{fix.get("after", fix.get("paragraph"))}»')
+                if 'after' in fix:
+                    found.insert(at + 1, ('line', fix['line']))
+                else:
+                    found[at] = (found[at][0], fix['text'])
+            for kind, text in found:
+                if args.end and page > args.end:
+                    # the indexes after the last entry: the page's text, no entry's
+                    lines.append(text)
+                    continue
+                if args.numbered:
+                    number = NUMBERED.match(text)
+                    last = max((e['number'] or 0 for e in entries), default=0)
+                    n = int(number.group(1).translate(DIGITS)) if number else None
+                    # a numbered heading opens an entry only above the last one (Qissat al-Tayr's ways «١ ـ أمّا حديث …»
+                    # inside entry 594 do not); a paragraph «٤٥٤ ـ طرق حديث … :» eshia left unmarked opens the next one
+                    kind = 'heading' if n and (n > last if kind == 'heading' else n == last + 1 and text.rstrip().endswith(':')) else 'line'
                 if kind == 'heading':
                     title = text.rstrip(' -–:\u200c')
-                    entries.append({'heading': title, 'page': page, 'lines': [title], 'breaks': []})
+                    number = NUMBERED.match(title)
+                    entries.append({'heading': NUMBERED.sub('', title), 'page': page, 'lines': [title], 'breaks': [],
+                                    'number': int(number.group(1).translate(DIGITS)) if number else None})
                     lines += ['', title]
                     continue
                 lines.append(text)
@@ -168,7 +211,7 @@ def extract(args):
         for e in entries:
             per_page[e['page']] = per_page.get(e['page'], 0) + 1
             rows.append({
-                'key': f"{e['page']}#{per_page[e['page']]}", 'kind': 'entry', 'title': e['heading'],
+                'key': f"{e['page']}#{per_page[e['page']]}", 'kind': 'entry', 'title': e['heading'], 'entry_number': e['number'],
                 'page_start': e['page'], 'page_end': e['breaks'][-1][1] if e['breaks'] else e['page'],
                 'text': '\n'.join(e['lines']), 'page_breaks': [[at, p] for at, p in e['breaks']], 'parent_key': None,
             })
@@ -187,7 +230,16 @@ def main():
     ap.add_argument('--book', type=int, default=10984)
     ap.add_argument('--volumes', default='1-8')
     ap.add_argument('--delay', type=float, default=2)
+    ap.add_argument('--arabic', action='store_true', help="an Arabic book: keep its ي and ك")
+    ap.add_argument('--numbered', action='store_true',
+                    help="only a numbered heading opens an entry, and only above the last number; another («مخطوطاته», «ترجمته») "
+                         "is a line of the entry it is in; an unmarked paragraph «N ـ title :» with the next number opens one")
+    ap.add_argument('--fixes', action='append', help='a JSON file of lines to add or paragraphs to complete, read from the '
+                    'scan or another text of the print (eshia_fixes_10399.json); may be given more than once')
+    ap.add_argument('--end', type=int, help='the last page of the entries; the pages after it (indexes) join no entry')
     args = ap.parse_args()
+    global ARABIC
+    ARABIC = args.arabic
     Path(args.out).mkdir(parents=True, exist_ok=True)
     (fetch if args.command == 'fetch' else extract)(args)
 

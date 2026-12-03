@@ -100,10 +100,10 @@ class BibliographyLinks
     /** One citation's numbers changed: which number is the volume follows the citation's own form. */
     private static function renumber(string $text, int $oldVolume, int $oldPage, int $volume, int $page): ?string
     {
-        preg_match_all('/[0-9۰-۹]+/u', $text, $m);
+        preg_match_all('/[0-9۰-۹٠-٩]+/u', $text, $m);
         $numbers = array_map(fn ($n) => self::int($n), $m[0]);
         if (count($numbers) === 1) {
-            return $volume === $oldVolume ? preg_replace('/[0-9۰-۹]+/u', (string) $page, $text, 1) : null;
+            return $volume === $oldVolume ? preg_replace('/[0-9۰-۹٠-٩]+/u', (string) $page, $text, 1) : null;
         }
         if (count($numbers) !== 2) {
             return null;
@@ -117,7 +117,7 @@ class BibliographyLinks
         $new = $volumeFirst ? [$volume, $page] : [$page, $volume];
         $k = 0;
 
-        return preg_replace_callback('/[0-9۰-۹]+/u', function () use ($new, &$k) {
+        return preg_replace_callback('/[0-9۰-۹٠-٩]+/u', function () use ($new, &$k) {
             return (string) $new[$k++];
         }, $text);
     }
@@ -181,7 +181,7 @@ class BibliographyLinks
             }
         }
         $note = implode('، ', $words);
-        if (preg_match('/[0-9۰-۹]|(^|[\s(])(چاپ|چ|ط|طبع|الطبعة|افست)(\s|$|\))/u', $note)) {
+        if (preg_match('/[0-9۰-۹٠-٩]|(^|[\s(])(چاپ|چ|ط|طبع|الطبعة|افست)(\s|$|\))/u', $note)) {
             return null;
         }
 
@@ -238,7 +238,7 @@ class BibliographyLinks
      */
     private static function centurySpans(string $entry): array
     {
-        $d = '[0-9۰-۹]';
+        $d = '[0-9۰-۹٠-٩]';
         $spans = [];
         foreach (self::sources() as $key => $src) {
             $edition = collect($src['earlier'] ?? [])->firstWhere('places', 'centuries');
@@ -323,9 +323,9 @@ class BibliographyLinks
 
         // «ج 1، ص 185» / «ج 2 ستون 1511» / «ج1، صص 1235»; «1-93» (volume-column); «page/volume» or «volume: column»; a bare number
         preg_match_all(
-            '/ج\s*(?<jv>[0-9۰-۹]+)\s*[،,:]?\s*(?:صص|ص|ستون|-)\s*(?:ستون\s*)?(?<jp>[0-9۰-۹]+)'
-            . '|(?<da>[0-9۰-۹]+)\s*-\s*(?<db>[0-9۰-۹]+)(?!\s*[\/:0-9۰-۹])'
-            . '|(?<a>[0-9۰-۹]+)(?:\s*(?<sep>[\/:])\s*(?<b>[0-9۰-۹]+))?/u',
+            '/ج\s*(?<jv>[0-9۰-۹٠-٩]+)\s*[،,:]?\s*(?:صص|ص|ستون|-)\s*(?:ستون\s*)?(?<jp>[0-9۰-۹٠-٩]+)'
+            . '|(?<da>[0-9۰-۹٠-٩]+)\s*-\s*(?<db>[0-9۰-۹٠-٩]+)(?!\s*[\/:0-9۰-۹٠-٩])'
+            . '|(?<a>[0-9۰-۹٠-٩]+)(?:\s*(?<sep>[\/:])\s*(?<b>[0-9۰-۹٠-٩]+))?/u',
             $entry, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE | PREG_UNMATCHED_AS_NULL
         );
 
@@ -412,7 +412,7 @@ class BibliographyLinks
      */
     private static function sourceAfter(string $gap, ?string $current): ?string
     {
-        $pieces = preg_split('/([0-9۰-۹؛;،,:.\/\-–]+)/u', preg_replace('/\([^)]*\)/u', ' ', $gap), -1, PREG_SPLIT_DELIM_CAPTURE);
+        $pieces = preg_split('/([0-9۰-۹٠-٩؛;،,:.\/\-–]+)/u', preg_replace('/\([^)]*\)/u', ' ', $gap), -1, PREG_SPLIT_DELIM_CAPTURE);
         $clean = fn (string $piece) => trim(preg_replace(['/[^\p{L}\p{M}\x{200C}\s]+/u', '/(^|\s)(?:و|ج|ص|ش|رقم)(?=\s|$)/u'], ' ', $piece));
         $name = $before = '';
         for ($i = count($pieces) - 1; $i >= 0; $i -= 2) {
@@ -553,6 +553,10 @@ class BibliographyLinks
             return ! empty($plain['first_pages']) && count($holding) === 1 ? $holding[0] : null;
         }
         $viewer = self::sources()[$key]['viewer'] ?? [];
+        // a book of one volume with page images only: «مکتبة العلامة الحلی ص 191» (step 14.519)
+        if ($viewer && self::sources()[$key]['volumes'] === 1) {
+            return $column >= ($viewer['first_pages'][1] ?? 1) && $column <= ($viewer['last_pages'][1] ?? 0) ? 1 : null;
+        }
         if (empty($viewer['first_pages'])) {
             return null;
         }
@@ -570,7 +574,7 @@ class BibliographyLinks
     {
         $gap = preg_replace(['/\(\s*چاپ استانبول\s*\)/u', '/[\s:،,]+$/u'], ['', ''], $gap);
         // a comma stays, for a name it parts («مشار، فارسی»); sourceAfter reads the last name
-        $last = preg_split('/[0-9۰-۹؛;:.\/\-–()]+/u', $gap);
+        $last = preg_split('/[0-9۰-۹٠-٩؛;:.\/\-–()]+/u', $gap);
 
         return preg_match('/\p{L}$/u', $gap) ? self::sourceAfter(end($last), null) : null;
     }
@@ -694,7 +698,9 @@ class BibliographyLinks
 
     private static function int(string $digits): int
     {
-        return (int) strtr($digits, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']);
+        // Persian digits, and the Arabic ones of an Arabic book's page text (eshia's Ahl al-Bayt, step 14.515)
+        return (int) strtr($digits, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+            '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9']);
     }
 
     /**
@@ -722,23 +728,28 @@ class BibliographyLinks
     {
         // «ج 4 ص 424» and «… و ج 4 ص 52» after it (step 14.103), or «791/9», «1:28», «ج 9»; and the volume-and-page
         // citations joined to it by «و» or «،» («الذریعة 105/19 و 183/17 و 967/9»), which segments() reads as the same book's
-        $volumePage = 'ج\s*[0-9۰-۹]+\s*[،,]?\s*(?:صص|ص|ستون)\s*[0-9۰-۹]+';
-        $pair = '[0-9۰-۹]+\s*[\/:]\s*[0-9۰-۹]+';
+        $volumePage = 'ج\s*[0-9۰-۹٠-٩]+\s*[،,]?\s*(?:صص|ص|ستون)\s*[0-9۰-۹٠-٩]+';
+        $pair = '[0-9۰-۹٠-٩]+\s*[\/:]\s*[0-9۰-۹٠-٩]+';
         // two numbers joined by a dash, «ذریعه 6-240» (the Masjid-e A'zam catalogue's volume and page) or «مشار عربی
         // 624-625», read by segments() as it reads them in a bibliography: a pair of a pairs_by_fit or pairs_after_name
         // source, else a range of columns; not the start of «240/6», nor a pair whose second number goes on («3-850/2»)
-        $dash = '[0-9۰-۹]+\s*-\s*[0-9۰-۹]+(?!\s*[\/:0-9۰-۹])';
+        $dash = '[0-9۰-۹٠-٩]+\s*-\s*[0-9۰-۹٠-٩]+(?!\s*[\/:0-9۰-۹٠-٩])';
         // and a bare page after «و» that ends the citation («نسخه‌های منزوی 4090/6 و 4215]»), which segments() puts in the
         // volume before it; not «و 5 نسخه», a count
-        $bare = '[0-9۰-۹]+(?![0-9۰-۹])(?=\s*(?:[؛;\]\)،,.]|$|و\s))';
-        $number = '(?:(?:' . $volumePage . '|' . $dash . '|(?:ج\s*)?[0-9۰-۹]+(?:\s*[\/:]\s*[0-9۰-۹]+)?)(?:\s*[و،,]\s*(?:' . $volumePage . '|' . $dash . '|' . $pair . ')|\s*و\s*' . $bare . ')*)';
+        $bare = '[0-9۰-۹٠-٩]+(?![0-9۰-۹٠-٩])(?=\s*(?:[؛;\]\)،,.]|$|و\s))';
+        $number = '(?:(?:' . $volumePage . '|' . $dash . '|(?:ج\s*)?[0-9۰-۹٠-٩]+(?:\s*[\/:]\s*[0-9۰-۹٠-٩]+)?)(?:\s*[و،,]\s*(?:' . $volumePage . '|' . $dash . '|' . $pair . ')|\s*و\s*' . $bare . ')*)';
         // Monzavi's «ذریعه (3) 791/9»: the part of a volume printed in parts, whose pages run on through them
-        $part = '(?:\(\s*[0-9۰-۹]{1,2}\s*\)\s*)?';
-        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses
-        $regex = self::$proseRegex[implode('|', self::$citing)] ??= '/(?<![\p{L}\p{M}])(?<name>' . implode('|', array_map(fn ($s) => '(?:' . $s['pattern'] . ')', self::sources()))
+        $part = '(?:\(\s*[0-9۰-۹٠-٩]{1,2}\s*\)\s*)?';
+        $context = self::contextual();
+        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses. A name may follow a «و» written on it,
+        // «ومعجم المؤلّفين ٨ / ٢٩٦»، «والوافي بالوفيات» (step 14.524), when nothing is written on the «و»
+        $regex = self::$proseRegex[implode('|', self::$citing)] ??= '/(?:(?<![\p{L}\p{M}])|(?<=(?<![\p{L}\p{M}])و))(?<name>' . implode('|', array_map(fn ($s) => '(?:' . $s['pattern'] . ')', self::sources()))
             . ')(?![\p{L}\p{M}])\)?[\s:،,]*' . $part . $number
             . '|(?<![\p{L}\p{M}])(?<ibid>همان ?جا)[\s:،,]*' . $part . '(?<at>' . $number . ')'
-            . '|(?<other>[0-9۰-۹]+\s*\/\s*[0-9۰-۹]+)/u';
+            // a name the citing source gives a book by the words before it (config page_links.<code>.contextual, step
+            // 14.525): Ahl al-Bayt's «في مكتبة … المرعشي … رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ / ٢٠٦», the library's catalogue
+            . ($context ? '|(?<![\p{L}\p{M}])(?<context>' . $context['names'] . ')(?![\p{L}\p{M}])[\s:،,]*' . $part . '(?<cat>' . $number . ')' : '')
+            . '|(?<other>[0-9۰-۹٠-٩]+\s*\/\s*[0-9۰-۹٠-٩]+)/u';
 
         // the text as the patterns read it, a character for a character, and where each stands in the text
         $chars = mb_str_split($text);
@@ -782,6 +793,30 @@ class BibliographyLinks
                     continue;
                 }
                 $segments = [['text' => $slice($start, $numberStart)], ['text' => $slice($numberStart, $end)] + $cited[0]];
+            } elseif (isset($m['context'][0])) {
+                // the last library the words before it name, within the window, gives the book's name; its numbers are
+                // read as if that name came before them, as an ibid's are
+                $before = mb_substr(substr($plain, 0, $m[0][1]), -($context['window'] ?? 250));
+                // within the copy's own clause, «نسخة في …» or «وأخرى …»: an earlier copy's library is another's
+                if (isset($context['clause']) && preg_match_all('/' . $context['clause'] . '/u', $before, $c, PREG_OFFSET_CAPTURE)) {
+                    $before = substr($before, end($c[0])[1]);
+                }
+                $name = null;
+                $best = -1;
+                // the libraries the site has a catalogue of come first; any other library («''») named last reads nothing
+                foreach ($context['libraries'] as $pattern => $as) {
+                    if (preg_match_all('/' . $pattern . '/u', $before, $l, PREG_OFFSET_CAPTURE) && ($pos = end($l[0])[1]) > $best) {
+                        [$best, $name] = [$pos, $as];
+                    }
+                }
+                $name = $name === '' ? null : $name;
+                [$numberStart] = $original($m['cat'][1], $m['cat'][0]);
+                $cited = $name ? array_values(array_filter(self::segments($name . ' ' . $slice($numberStart, $end)), fn ($seg) => isset($seg['cite']))) : [];
+                $last = null;
+                if (! $cited) {
+                    continue;
+                }
+                $segments = [['text' => $slice($start, $numberStart)], ['text' => $slice($numberStart, $end)] + $cited[0]];
             } else {
                 // a citation of a book the site lacks: an ibid after it is that book's
                 $last = null;
@@ -809,6 +844,18 @@ class BibliographyLinks
     }
 
     /** The sources and how Fankha cites them: source_citation_forms, with config/bibliography.php's display details (step 14.57). */
+    /**
+     * The citing source's contextual names (config page_links.<code>.contextual, step 14.525): names, a regex of the
+     * words that stand for a book named before them («فهرسها»); libraries, a regex of each way the text names a
+     * library => the name its citation forms read that library's catalogue by; window, how far back to look.
+     */
+    private static function contextual(): ?array
+    {
+        $config = self::$citing[1] === 'page_text' ? config('page_links.' . self::$citing[0] . '.contextual') : null;
+
+        return $config && ! empty($config['libraries']) ? $config : null;
+    }
+
     private static function sources(): array
     {
         return \App\Sources\CitationForms::sources(...self::$citing);
