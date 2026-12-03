@@ -373,6 +373,11 @@ class SourcePageViewTest extends TestCase
             ['رسالة فی منجزات المریض', $yazdi, "2 - رسالة فی منجزات المریض «191 - 228» (فقه - عربی)\nاز: سید محمد کاظم طباطبائی یزدی (1337 ق).\nچاپ شده است."],
             ['حق الیقین', $majlisi, "1 - حق الیقین «1 - 105» (اعتقادات - فارسی)\nاز: همو."],
             ['قصص الانبیاء', $majlisi, "2 - قصص الانبیاء «106 - 262» (فارسی)\nاز: علامه محمد باقر بن محمد تقی مجلسی (1111 ق)."],
+            // step 14.511: Golpaygani's name line under the heading, and Marvi's «از …» in running prose
+            ['شرح بیست باب', $person('گنابادی، مظفر بن محمد قاسم'), "شرح بیست باب (هیئت- فارسی)\nگنابادی ، مظفر بن محمد قاسم، - ۱۰۳۱ ق\nبیست باب کتابی است درمعرفت تقویم."],
+            ['فرائد الاصول', $person('انصاری، مرتضی بن محمد امین'), "( ش ۲۴۲ و۷۸۰ )\nفرائد الاصول ـ الرسائل\n( اصول فقه ، عربی )\nاز شیخ مرتضی انصاری متوفای ۱۲۸۱ ، حدود صد سال است که از کتب درسی است ."],
+            // a description that only mentions a name is no author line
+            ['طب', $person('یزدی، محمد کاظم بن عبدالعظیم'), "طب (طب- فارسی)\nچند فصل کوتاه است در فایده علم طب از سید محمد کاظم طباطبائی یزدی."],
         ];
         $works = [];
         foreach ($entries as $i => [$title, $author, $text]) {
@@ -386,11 +391,40 @@ class SourcePageViewTest extends TestCase
         DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 9, 'text' => implode("\n", array_column($entries, 2))]);
 
         $html = $this->get('/sources/masjid-test/3/page/9')->assertOk()->getContent();
-        // both of Yazdi's lines, each once
-        $this->assertSame(2, substr_count($html, '<a href="' . route('people.show', $yazdi) . '" class="book-sheet__mark book-sheet__mark--person" title="یزدی، محمد کاظم بن عبدالعظیم" data-record-link="person">از: سید محمد کاظم طباطبائی یزدی (۱۳۳۷ ق).</a>'));
+        // both of Yazdi's lines, each once, the name alone linked (step 14.511)
+        $this->assertSame(2, substr_count($html, 'از: <a href="' . route('people.show', $yazdi) . '" class="book-sheet__mark book-sheet__mark--person" title="یزدی، محمد کاظم بن عبدالعظیم" data-record-link="person">سید محمد کاظم طباطبائی یزدی</a> (۱۳۳۷ ق).'));
+        $this->assertStringContainsString('data-record-link="person">گنابادی ، مظفر بن محمد قاسم</a>، - ۱۰۳۱ ق', $html);
+        $this->assertStringContainsString('از <a href="' . route('people.show', $works[5]->author_id), $html);
+        $this->assertStringContainsString('data-record-link="person">شیخ مرتضی انصاری</a> متوفای ۱۲۸۱', $html);
+        $this->assertStringNotContainsString(route('people.show', $works[6]->author_id), $html);
         $this->assertStringNotContainsString(route('people.show', $majlisi), $html);
         $this->assertStringNotContainsString(route('people.show', $other), $html);
         $this->assertStringContainsString(route('works.show', $works[0]), $html);
+    }
+
+    public function test_the_majlis_catalogues_copy_number_links_the_copy_and_its_treatise_line_the_work()
+    {
+        // the Majlis catalogue vol. 29 p. 326 in short (step 14.511): «(۸۹۱۷)» is the copy's number, «شماره ثبت» the
+        // accession number of the copy before; the second treatise's line is its work's heading
+        $source = Source::create(['code' => 'majlis-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 50, 'title' => 'فهرست مجلس']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 29, 'facsimile_code' => 'majlis-test']);
+        $hilli = \App\Models\Person::create(['name' => 'علامه حلی، حسن بن یوسف', 'normalized_name' => 'علامه حلی، حسن بن یوسف', 'slug' => 'p-' . uniqid(), 'is_author' => true]);
+        $work = Work::create(['primary_title' => 'اجازة للسيد مهنا', 'clean_title' => 'اجازة للسيد مهنا', 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1,
+            'author_id' => $hilli->id, 'author_name' => $hilli->name]);
+        $copy = Manuscript::create(['work_id' => $work->id, 'shelfmark' => '8917/2', 'volume_number' => 1, 'page_start' => 1]);
+        $this->entry($source, $volume, $copy, ['page_start' => 326, 'text_page' => 326,
+            'entry_text' => "(۸۹۱۷)\nمجموعه:\nمؤلف: حسن بن یوسف بن مطهر حلی (۶۴۸ـ۷۲۶ق)\n۲. اجازه به مهنا بن سنان عبیدلی مدنی «۶۵ پ ـ ۶۸ پ» (اجازه ـ عربی)"]);
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 326, 'text' => implode("\n", [
+            'جلد: مقوای بنفش.', '[شماره ثبت: ۷۸۸۴۵]', '(۸۹۱۷)', 'مجموعه:', 'مؤلف: حسن بن یوسف بن مطهر حلی (۶۴۸ـ۷۲۶ق)',
+            '۱. اجوبة المسائل المهنائیة الاولی «۱ پ ـ ۶۵ ر»', '(فقه ـ عربی)', 'کامل.', '۲. اجازه به مهنا بن سنان عبیدلی مدنی «۶۵ پ ـ ۶۸ پ» (اجازه ـ عربی)',
+        ])]);
+
+        $html = $this->get('/sources/majlis-test/29/page/326')->assertOk()->getContent();
+        $this->assertStringContainsString('<a href="' . route('manuscripts.show', $copy) . '" class="book-sheet__mark book-sheet__mark--manuscript" title="اجازة للسيد مهنا، ش ۸۹۱۷/۲" data-record-link="manuscript">(۸۹۱۷)</a>', $html);
+        $this->assertStringContainsString('data-record-link="person">حسن بن یوسف بن مطهر حلی</a> (۶۴۸ـ۷۲۶ق)', $html);
+        $this->assertStringContainsString('<a href="' . route('works.show', $work) . '" class="book-sheet__mark book-sheet__mark--work"', $html);
+        $this->assertStringContainsString('data-record-link="work">۲. اجازه به مهنا', $html);
+        $this->assertStringNotContainsString('data-record-link="work">(۸۹۱۷)', $html);
     }
 
     public function test_an_author_line_under_a_heading_keeps_the_headings_work_for_the_citations_after_it()

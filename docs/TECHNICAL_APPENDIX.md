@@ -15880,3 +15880,27 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `SourcePageViewTest::test_a_citation_of_a_catalogue_the_site_has_no_page_of_links_the_copy_of_the_entrys_work` اکنون span و «،» درون آن را هم می‌سنجد.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان متن صفحه‌های مسجد اعظم و `source_citation_forms`، این دو دستور به ترتیب اجرا شوند: `php artisan tinker database/data/masjid_azam_brackets_step14_510.php < /dev/null` («73 pages changed») و `php artisan tinker database/data/citation_form_melli_step14_510.php < /dev/null` («7 forms»).
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «24 forms; 103 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_509_citation_forms_before_and_run.txt`. در سایت، ۶/۳۳۳۷ گلپایگانی، ۲۹/۳۲۶ فهرست مجلس و ۳/۲۰۳۵ منزوی هر کدام ۱۳ یا ۱۴ `data-cite` دارند، با نمایشگر فهرست‌های تازه.
+
+### گام ۱۴.۵۱۱: `PrintedPage::authorSpan`، نشان بازه‌ای، و سطر «(شماره)» فهرست مجلس
+- **`authorSpan(entryText, person)`:** سطرهای ۱ تا ۴ متن مدخل را، پس از سطر نخست، می‌خواند و نام را با یکی از دو قاعده پیدا می‌کند.
+  - **پیشوند:** سطری که با `از\s*:?`، `مؤلف\s*:` یا `مولف\s*:` آغاز می‌شود. نام پس از پیشوند است.
+  - **بی‌پیشوند:** تنها سطر ۱ (زیر عنوان) و با ریخت `^[^،\d(]{2,40}\s*،\s*[^،\d(]{2,60}،`. نام از آغاز سطر است.
+  - نام پیش از `(`، `متوف[یا]`، `،\s*-`، `،\s*قرن`، ` - ` و رقم بریده می‌شود. پس از پیشوند، پیش از `[،,.]`، `که` و `استاد|صاحب|معروف|تاریخ|در|دریک` هم بریده می‌شود.
+  - دنبالۀ `[\s،,.]+` با regex یونیکد برداشته می‌شود، نه با `rtrim`: `rtrim` بایت‌ها را برمی‌دارد، و «،» (D8 8C) بایت پایانی‌اش را با «ی» (DB 8C) شریک است.
+  - نام دست‌کم سه نویسه است و باید `names($person, …)` را بگذراند.
+  - خروجی: `[line, offset, length]`.
+- **`marks()`:**
+  - نشان شخص `span` می‌گیرد. در حلقۀ یافتن، اگر `mb_substr($text, $at + offset, length)` همان بخش سطر باشد، `at` و `length` نشان به همان بازه می‌روند؛ اگر نباشد، نشانی گذاشته نمی‌شود.
+  - سطر نخست مدخل نسخه اگر `^\(\s*\d+(/\d+)?\s*\)$` باشد، نشان `manuscript` می‌گیرد، با عنوان «{اثر}، ش {شماره}». عنوان اثر آن‌گاه نخستین سطر `^\d+\s*[.\-ـ]\s*\S` است.
+  - عنوانِ ساخته‌شده با `implode('، ', array_filter(...))` است، نه `trim(..., '، ')`، به همان دلیل بایتی.
+- **سنجش (`sources:link-coverage … --sample=100 --top=0`):** ستون‌ها به ترتیب: entries، work، copy، person. «پیش» از اجرای گام ۱۴.۵۰۸ است.
+  - گلپایگانی: ۲۵۸ / ۱۱۵ / ۳۱۱ / ۵۴ (پیش ۰)
+  - فهرست مجلس: ۲۵۷ / ۱۶۹ (پیش ۸۹) / ۱۰۲ / ۸۶ (پیش ۸۲)
+  - مروی: ۴۳۷ / ۲۷۵ / ۳۰۸ / ۳۳ (پیش ۰)
+  - سپهسالار مطهری: ۲۲۳ / ۸۲ / ۱۳۲ / ۴ (پیش ۰)
+  - مسجد اعظم: ۲۴۹ / ۱۶۶ / ۱۵۷ / ۹۰
+  - ملک: ۷۳۳ / ۵۵۷ / ۱۱۰ / ۰
+- **بازبینی:** ۶۰ صفحۀ تصادفی (`inRandomOrder(11)`) از گلپایگانی، مروی و فهرست مجلس نمایش داده شد. ۷۵ نشان شخص و نسخه خوانده شد. پیش از افزودن برش‌های پس از پیشوند، نام‌های مروی تا پایان جمله کشیده می‌شدند؛ پس از آن همه درست بودند.
+- **آزمون:**
+  - `SourcePageViewTest::test_the_majlis_catalogues_copy_number_links_the_copy_and_its_treatise_line_the_work` (تازه)
+  - `test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`: گسترش یافت با گلپایگانی، مروی، توصیفی که تنها نام می‌برد، و پیوند تنها روی نام.
