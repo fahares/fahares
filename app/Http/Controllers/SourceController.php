@@ -94,9 +94,15 @@ class SourceController extends Controller
         $volume = ctype_digit((string) $request->query('volume')) ? (int) $request->query('volume') : null;
         $volume = $volume && $volumes->contains(fn ($r) => $r['volume']->volume_number === $volume) ? $volume : null;
 
+        // a catalogue of several libraries with no volumes (Fihrist, step 14.512): its copies by library, which the
+        // list is narrowed by (?library=); a book's catalogue has its volumes for that, and Fankha too many entries
+        $libraries = $type === 'manuscripts' && $volumes->isEmpty() ? $this->libraries($source) : [];
+        $library = ctype_digit((string) $request->query('library')) && isset($libraries[(int) $request->query('library')]) ? (int) $request->query('library') : null;
+
         $query = SourceEntry::where('source_id', $source->id)->where('citable_type', $type === 'works' ? Work::class : Manuscript::class)
             ->where('status', '!=', SourceEntry::STATUS_REJECTED)
-            ->when($volume, fn ($e) => $e->where('volume_number', $volume));
+            ->when($volume, fn ($e) => $e->where('volume_number', $volume))
+            ->when($library, fn ($e) => $e->whereIn('citable_id', Manuscript::where('library_id', $library)->select('id')));
         if ($q !== '') {
             // the titles keep the Arabic and the Persian letters as written: both sides are brought to the Persian ones
             $title = 'primary_title';
@@ -108,12 +114,44 @@ class SourceController extends Controller
             $query->whereIn('citable_id', $type === 'works' ? $titled : Manuscript::whereIn('work_id', $titled)->select('id'));
         }
         // Fankha's entries take a second or more to count, so the count is kept a day
-        $total = Cache::remember('sources:linked:' . md5(implode('|', [$source->id, $type, $volume, $q])), now()->addDay(), fn () => (clone $query)->count());
+        // the count is kept a day, under the source's version (linkedVersion): a command that adds entries to the source
+        // moves it on (step 14.512: after Eton's 290 copies the page kept King's 322 and its eleven pages)
+        $total = Cache::remember('sources:linked:' . md5(implode('|', [$source->id, $type, $volume, $q, $library, self::linkedVersion($source->id)])), now()->addDay(), fn () => (clone $query)->count());
         $rows = $query->with($type === 'works' ? ['citable.author'] : ['citable.work.author', 'citable.libraryRecord'])
             ->orderBy('volume_number')->orderBy('page_start')->orderBy('id')
             ->paginate(30, ['*'], 'page', null, $total)->withQueryString()->fragment('linked');
 
-        return compact('type', 'types', 'q', 'volume', 'rows');
+        return compact('type', 'types', 'q', 'volume', 'library', 'libraries', 'rows');
+    }
+
+    /** The version of a source's linked lists in the cache: their counts and libraries are kept under it. */
+    public static function linkedVersion(int $sourceId): int
+    {
+        return (int) Cache::get("sources:linked-version:{$sourceId}", 0);
+    }
+
+    /** Drops a source's cached counts and libraries, after its entries changed (catalogs:import-copies). */
+    public static function forgetLinked(int $sourceId): void
+    {
+        Cache::forever("sources:linked-version:{$sourceId}", self::linkedVersion($sourceId) + 1);
+    }
+
+    /**
+     * The libraries of the copies the source is cited for, when there are two or more: [id => [name, count]], the
+     * largest first. Kept a day, as the list's count.
+     *
+     * @return array<int, array{name: string, count: int}>
+     */
+    private function libraries(Source $source): array
+    {
+        $rows = Cache::remember("sources:linked-libraries:{$source->id}:" . self::linkedVersion($source->id), now()->addDay(), fn () => DB::table('source_entries as e')
+            ->join('manuscripts as m', 'm.id', '=', 'e.citable_id')->join('libraries as l', 'l.id', '=', 'm.library_id')
+            ->where('e.source_id', $source->id)->where('e.citable_type', Manuscript::class)->where('e.status', '!=', SourceEntry::STATUS_REJECTED)
+            ->groupBy('l.id', 'l.name', 'l.full_name')->orderByDesc(DB::raw('count(*)'))
+            ->get(['l.id', DB::raw('coalesce(l.full_name, l.name) as name'), DB::raw('count(*) as n')])
+            ->mapWithKeys(fn ($r) => [(int) $r->id => ['name' => $r->name, 'count' => (int) $r->n]])->all());
+
+        return count($rows) > 1 ? $rows : [];
     }
 
     /**

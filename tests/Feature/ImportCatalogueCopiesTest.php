@@ -266,6 +266,32 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertTrue(Work::whereKey($this->riaz->id)->exists());
     }
 
+    /**
+     * A catalogue on the web of several libraries (Fihrist, step 14.512): its page lists the copies of all of them,
+     * thirty a page in the order they came, and narrows the list to one library (?library=).
+     */
+    public function test_the_page_of_an_online_catalogue_of_two_libraries_narrows_its_copies_by_library()
+    {
+        $code = 'icc-fihrist-' . uniqid();
+        $file = fn (string $slug, string $name, array $shelfmarks) => ['library' => ['slug' => $slug, 'name' => $name, 'city' => 'کمبریج', 'country' => 'بریتانیا', 'full_name' => "کتابخانۀ {$name}"],
+            'source' => ['code' => $code, 'kind' => 'union_catalogue', 'visibility' => 'always', 'short_name' => 'Fihrist', 'title' => 'Fihrist آزمون'],
+            'copies' => array_map(fn ($s) => ['shelfmark' => $s, 'source_kind' => 'online', 'source_url' => 'https://www.fihrist.org.uk/catalog/manuscript_' . crc32($name . $s),
+                'source_text' => 'Fihrist', 'work' => ['slug' => $this->riaz->slug]], $shelfmarks)];
+        foreach ([['icc-kings-' . uniqid(), 'کینگز آزمون', ['K 1', 'K 2']], ['icc-eton-' . uniqid(), 'ایتون آزمون', ['E 1']]] as $i => [$slug, $name, $marks]) {
+            File::put($this->file, json_encode($file($slug, $name, $marks), JSON_UNESCAPED_UNICODE));
+            $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+            // the page's count, kept a day, follows the second import (it kept the first's: step 14.512)
+            $this->assertSame($i === 0 ? 2 : 3, $this->get(route('sources.show', $code))->viewData('linked')['rows']->total());
+        }
+        $eton = Library::where('name', 'ایتون آزمون')->firstOrFail();
+
+        $this->get(route('sources.show', $code))->assertOk()
+            ->assertSee('data-linked-library', false)->assertSee('کتابخانۀ کینگز آزمون (۲)')->assertSee('کتابخانۀ ایتون آزمون (۱)')
+            ->assertSee('E ۱');
+        $this->get(route('sources.show', [$code, 'library' => $eton->id]))->assertOk()
+            ->assertSee('E ۱')->assertDontSee('K ۱')->assertDontSee('K ۲');
+    }
+
     public function test_a_format_by_name_is_labelled_as_a_format_and_not_in_centimetres()
     {
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
