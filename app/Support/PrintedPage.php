@@ -203,6 +203,45 @@ class PrintedPage
      * «صدر المتألهین شیرازی») of two words or more, two of them not common ones like «محمد» or «سید». A word may carry
      * the Arabic «ال», «ل» or «لل» («لمحمد بن زكريا الرازي»).
      */
+    /**
+     * The author's name in a catalogue entry's lines under its heading (step 14.511), when it names $person: its line,
+     * and the name's place and length in the line. The line is one of the four after the heading:
+     * - «از: سید محمد کاظم طباطبائی یزدی (1337 ق).» (Masjid-e A'zam), «مؤلف: حسن بن یوسف بن مطهر حلی (۶۴۸ـ۷۲۶ق)»
+     *   (Majlis), or «از شیخ مرتضی انصاری متوفای 1281 ، …» (Marvi): the name after «از» or «مؤلف:», up to its dates;
+     * - the line right under the heading, «گنابادی ، مظفر بن محمد قاسم، - ۱۰۳۱ ق» (Golpaygani, as Fankha writes a name):
+     *   nisba and given name up to the dates or the century.
+     * The name ends before «(», «متوفای»/«متوفی», «، -», «، قرن», « - », a digit, or a closing comma or full stop.
+     *
+     * @return array{0: string, 1: int, 2: int}|null
+     */
+    private static function authorSpan(string $entryText, \App\Models\Person $person): ?array
+    {
+        $lines = array_values(array_filter(array_map('trim', explode("\n", $entryText)), fn ($l) => $l !== ''));
+        foreach (array_slice($lines, 1, 4, true) as $i => $line) {
+            if (preg_match('/^(?:از\s*:?|مؤلف\s*:|مولف\s*:)\s*/u', $line, $m) && mb_strlen($line) > mb_strlen($m[0])) {
+                $from = mb_strlen($m[0]);
+            } elseif ($i === 1 && preg_match('/^[^،\d۰-۹(]{2,40}\s*،\s*[^،\d۰-۹(]{2,60}،/u', $line)) {
+                $from = 0;
+            } else {
+                continue;
+            }
+            $rest = mb_substr($line, $from);
+            $name = preg_split('/\s*(?:\(|متوف[یا]|،\s*-|،\s*قرن|\s-\s|[0-9۰-۹])/u', $rest, 2)[0];
+            // after «از» the name runs into prose (Marvi: «… قرشی. از دانشمندان عامه است», «… عقدایی که به درخواست …»);
+            // Golpaygani's «nisba ، given» keeps its comma
+            if ($from > 0) {
+                $name = preg_split('/\s*(?:[،,.]|\sکه\s|\s(?:استاد|صاحب|معروف|تاریخ|در|دری?[کك])\s)/u', $name . ' ', 2)[0];
+            }
+            // not rtrim(): it trims bytes, and «،» shares its last byte with «ی»
+            $name = preg_replace('/[\s،,.]+$/u', '', $name);
+            if (mb_strlen($name) >= 3 && self::names($person, $name)) {
+                return [$line, $from, mb_strlen($name)];
+            }
+        }
+
+        return null;
+    }
+
     private static function names(\App\Models\Person $person, string $marked): bool
     {
         $norm = fn (string $s) => trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\s]/u', ' ', preg_replace('/\p{M}/u', '',
@@ -593,16 +632,24 @@ class PrintedPage
             $first = fn (?string $t) => trim((string) strtok(trim((string) $t), "\n"));
             if ($e->citable instanceof Manuscript) {
                 $wanted[] = [$first($e->copy_text), route('manuscripts.show', $e->citable), 'manuscript', $first($e->copy_text), 'work' => $e->citable->work_id];
-                if ($e->citable->work && ($heading = $first($e->entry_text)) !== '') {
+                $heading = $first($e->entry_text);
+                if (preg_match('/^\(\s*[0-9۰-۹]+(?:\s*\/\s*[0-9۰-۹]+)?\s*\)$/u', $heading)) {
+                    // the Majlis catalogue opens an entry with the copy's number, «(۸۹۱۷)» (step 14.511): it is the copy's,
+                    // and the work's heading is the treatise's numbered line under it, «۲. اجازه به مهنا …»
+                    $wanted[] = [$heading, route('manuscripts.show', $e->citable), 'manuscript',
+                        implode('، ', array_filter([$e->citable->work?->primary_title, 'ش ' . Fa::digits((string) $e->citable->shelfmark)])), 'work' => $e->citable->work_id];
+                    $heading = collect(explode("\n", (string) $e->entry_text))->map(fn ($l) => trim($l))
+                        ->first(fn ($l) => preg_match('/^[0-9۰-۹]+\s*[.\-ـ]\s*\S/u', $l)) ?? '';
+                }
+                if ($e->citable->work && $heading !== '') {
                     $wanted[] = [$heading, route('works.show', $e->citable->work), 'work', $e->citable->work->primary_title, 'work' => $e->citable->work_id];
                 }
-                // a catalogue's «از: سید محمد کاظم طباطبائی یزدی (1337 ق).» under the heading (step 14.507): the work's
-                // one author, when the line names him as authors() reads al-Dhari'a's mark; not «از: همو» nor «از: ؟»
+                // a catalogue's author line under the heading (steps 14.507, 14.511): the work's one author, when the
+                // line names him as authors() reads al-Dhari'a's mark; the name alone is linked
                 $people = $e->citable->work ? collect([$e->citable->work->author, ...($e->citable->work->authors ?? [])])->filter()->unique('id') : collect();
-                $line = $people->count() === 1 ? collect(explode("\n", (string) $e->entry_text))->map(fn ($l) => trim($l))
-                    ->first(fn ($l) => preg_match('/^از\s*:/u', $l)) : null;
-                if ($line && self::names($people->first(), preg_replace('/^از\s*:\s*|\(.*$/u', '', $line))) {
-                    $wanted[] = [$line, route('people.show', $people->first()), 'person', $people->first()->name, $e->id, 'work' => $e->citable->work_id];
+                if ($people->count() === 1 && ($found = self::authorSpan((string) $e->entry_text, $people->first()))) {
+                    $wanted[] = [$found[0], route('people.show', $people->first()), 'person', $people->first()->name, $e->id,
+                        'work' => $e->citable->work_id, 'span' => [$found[1], $found[2]]];
                 }
             } else {
                 $wanted[] = [$first($e->entry_text), route('works.show', $e->citable), 'work', $e->citable->primary_title ?? $first($e->entry_text), 'work' => $e->citable->id];
@@ -640,7 +687,16 @@ class PrintedPage
             }
             $after[$needle] = $at + 1;
             $end = mb_strpos($text, "\n", $at);
-            $marks[] = ['at' => $at, 'length' => ($end === false ? mb_strlen($text) : $end) - $at, 'url' => $url, 'kind' => $kind, 'title' => $title, 'work' => $w['work'] ?? null];
+            $length = ($end === false ? mb_strlen($text) : $end) - $at;
+            // a name inside its line (authorSpan()), where the page prints it as the entry's text has it
+            if (isset($w['span'])) {
+                [$offset, $length] = $w['span'];
+                if (mb_substr($text, $at + $offset, $length) !== mb_substr($line, $offset, $length)) {
+                    continue;
+                }
+                $at += $offset;
+            }
+            $marks[] = ['at' => $at, 'length' => $length, 'url' => $url, 'kind' => $kind, 'title' => $title, 'work' => $w['work'] ?? null];
         }
         usort($marks, fn ($a, $b) => $a['at'] <=> $b['at']);
 
