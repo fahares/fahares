@@ -347,6 +347,9 @@ class NoorReferenceBooksTest extends TestCase
         $this->artisan('sources:link-items', ['volume' => 'ahl-al-bayt', '--volume' => 1])->assertSuccessful();
         $this->assertSame('526#1', SourceEntry::where('origin', SourceEntry::ORIGIN_MATCH)->where('citable_id', $work->id)->sole()->sourceItem->item_key);
 
+        // its page texts print Arabic digits, «هدية العارفين ٢ / ٣٤٧»: they are read as the Persian ones are
+        $this->assertSame([['source' => 'hadiyya', 'volume' => 2, 'page' => 347]], BibliographyLinks::citations('هدیة العارفین ٣٤٧/٢'));
+
         $link = collect(BibliographyLinks::segments('اهل البیت فی المکتبة العربیة 19'))->first(fn ($seg) => isset($seg['cite']));
         $this->assertSame(['catalog' => 'ahl-al-bayt', 'catalogName' => 'اهل البیت فی المکتبة العربیة', 'volume' => 1, 'page' => 19], $link['viewer']);
     }
