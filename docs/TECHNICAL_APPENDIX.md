@@ -15908,6 +15908,36 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `SourcePageViewTest::test_the_majlis_catalogues_copy_number_links_the_copy_and_its_treatise_line_the_work` (تازه)
   - `test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`: گسترش یافت با گلپایگانی، مروی، توصیفی که تنها نام می‌برد، و پیوند تنها روی نام.
 
+### گام ۱۴.۵۱۲: `catalogs:import-copies` بی تراکنش کل، کلید اثر Fihrist، نسخۀ بی‌عنوان، کالج ایتون (`fihrist-eton.json`)
+- **تراکنش:** `handle()` دیگر درون `DB::transaction` نیست. هر نسخه (`create`، `metadata.fihrist`، `describeWork`، مأخذ برخط و مأخذ چاپی) در `DB::transaction` خودش ساخته می‌شود. `--undo` هم هر `ManuscriptCreator::undo` را جدا اجرا می‌کند، و برداشتن جلد، کتابخانه و منبع را در یک تراکنش پایانی. ایتون روی `fahares_prod` در ۱۶ ثانیه وارد شد.
+- **`work.untitled`:** `work_mode = untitled`، یعنی اثر «بی‌عنوان (نام کتابخانه، ش …)» در `ManuscriptCreator::work`. `work_title` اکنون `$work['title'] ?? null` است.
+- **کلید اثر میان مجموعه‌ها (`../fahares-sources/fihrist/`):**
+  - `export_copies.php`: فقط خواندنی، با tinker روی تولید، و `/tmp` پاک شد. خروجی `site-copies.tsv` با ۳۲۲ ردیف است: `metadata.fihrist.record`، slug اثر، slug کتابخانه و شماره.
+  - `work_keys.py`: نسخه را با کتابخانه و شماره در `*-entries.json` همان مجموعه می‌یابد. خروجی `work-keys.tsv`: ۲۶۷ کلید، بی ناسازگاری.
+  - `match_works.py` آرگومان چهارم را می‌خواند. روش `fihrist_key` پیش از تصمیم دستی و پس از قاعده‌ها می‌آید، و slug اثرِ تازه‌تر از `works.tsv` را هم می‌پذیرد.
+  - `build_import.py` از این پس `work_key` و `author_key` را در `metadata.fihrist` می‌نویسد. پروندۀ کینگز کالج بازسازی نمی‌شود (`build.sh`)، چون با `works.tsv` تازه، اثرهای خودش را با قاعده‌ها برمی‌گزید (۸۳۹ سطر تغییر).
+- **قرآن:** عنوان یکسان‌شدۀ «القرآن»، «القرآن الکریم»، «قرآن کریم» یا «قرآن» به `al-quran-ul-karim-v24-2013` می‌رود (روش `quran`). ۲۰ نسخه در ایتون.
+- **زبان‌ها:** `OTHER_LANGUAGES` تهی است. `LANGUAGES` گعز، سریانی، عبری، فارسی یهودی، سواحیلی، انگلیسی، لاتین و ترکی جغتایی را دارد، و خط `geez` «گعز» است.
+- **ایتون (`eton/`، ۲۶۹ XML، ۲۹۰ قلم):**
+  - شماره: «Eton Pote 12» ← «Pote 12»، و «ECOM 1» همان.
+  - کتابخانه: `uk-windsor-eton-college`، «کالج ایتون»، ویندزر، بریتانیا، «کتابخانۀ کالج ایتون».
+  - نام خط‌های Fraser: `nasta_liq`، `nast_liq`، `nat_aliq`، `naskhi`، `rayhani`، `maghribi`، `muhaqqaq` و `kufic` به جدول افزوده شدند. ۱۶۷ قلم «unknown» دارند.
+  - `overrides-eton.tsv`: ۷۱ تصمیم. ۴۳ به اثر موجود. ۸ `new!` (شرح‌ها، از جمله الصراح من الصحاح و تذهیب التهذیب). ۱۰ `new:` با عنوان فارسی توصیفی، از جمله ECOM 18. ۹ `untitled`. یک `new` (مفردات میر علی تبریزی، که قاعده‌ها به سقازاده داده بودند). ظفرنامۀ شرف‌الدین علی یزدی (Pote 277 و 399) به `zafar-name-ye-teymuri-v22-868` رفت.
+  - نتیجه: ۱۶۹ زیر اثر موجود (۵۳ عنوان و مؤلف، ۱۰ واژه‌ها، ۶ دیگر، ۳۷ کلید، ۲۰ قرآن و ۴۳ دستی)، ۱۲۱ زیر ۱۱۴ اثر تازه. ۸ اثرِ ساختۀ کینگز کالج نسخه‌ای از ایتون گرفتند.
+- **پشتیبان و رونوشت:** با `ssh fahares-server`، `/usr/local/bin/fahares-backup.sh db` بیرون از زمان‌بندی اجرا شد: `fahares-db-20261203-132403` (telegram=ok، restic=ok). سپس `scripts/dev/refresh-prod-copy --yes`. رونوشت پیشین `fahares_prod_20261130` نگه داشته شد. `works.tsv` و `people.tsv` دوباره از آن گرفته شدند.
+- **تمرین (`fahares_prod`):**
+  - خشک: «create: 290 copies (169 under existing works, 121 under new works, 114 works)».
+  - اجرا: «290 copies made (121 under new works, 114 works)». خشک دوم «290 unchanged».
+  - `/m/335617` (ECOM 18)، `/m/335703` (Pote 311، «بی‌عنوان (کالج ایتون، ش Pote 311)»)، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند.
+  - `--undo`: اثرها ۷۲٬۰۱۱، نسخه‌ها ۳۲۳٬۹۴۴، و ۳۲۲ مأخذ Fihrist کینگز کالج ماند.
+- **آزمون:** `test_an_online_catalogue_makes_copies_with_their_record_and_one_work_per_key` نسخۀ بی‌عنوان دارد.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-eton.json --dry-run` و بعد بی آن.
+#### گام ۱۴.۵۱۶ — برچسب «نسخه» بالانویس (۱۲ آذر ۱۴۰۵)
+- **`resources/css/app.css`، `.book-sheet__copy`:** `position: relative; top: -0.55em` به‌جای `vertical-align`، با `line-height: 1` و `font-size: 0.55em`، تا جعبۀ سطر بلندتر نشود. `display: inline-block` و `border` برداشته شد. زمینه `color-mix(cinnabar 12%)` است و در hover به ۲۲٪ می‌رسد.
+- **ناحیۀ کلیک:** `::before` با `position: absolute; inset: -0.6em -0.3em` و بی‌محتوا.
+- **آزمون:** نشانه‌گذاری HTML تغییری نکرد و آزمون‌ها همان ماندند.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پشت batch381):** «Saved 402 links (removed 0 of the last run, kept 0 rejected)». پیش از اجرا `source_page_links` صفحه‌های این منبع `[]` بود. پرونده: `../fahares-sources/backups/step13/step14_513_page_links_before_and_run.txt`. در سایت، `r344` (۳/۲۱۴ ← ۲/۵۱۷) و `r832` (۳/۳۰۶ ← ۱/۳۵۸) با `book-sheet__mark--page` نمایش داده می‌شوند.
+
 ### گام ۱۴.۵۱۳: ارجاع درونی مسجد اعظم، و `own_pages` در `References`
 - **[config/page_links.php](../config/page_links.php):** `masjid-azam-ostadi.references` تعریف شد.
   - فرم: `(?:ج|جلد)\s*(?<volume>\d{1,2})\s*[،,]?\s*ص\s*(?<page>\d{1,4})`، با نگاه به جلوی `(?:همین\s*فهرست\s*)?(?:رجوع|مراجعه)`.
@@ -15953,3 +15983,33 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - fuqaha: text از 1387 به 2190
   - کل فرم‌ها 124
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
+
+### گام ۱۴.۵۱۴: قاعدۀ خواندن `volumes_in`؛ «دانشگاه» ج ۱ تا ۷ به مشکوة
+- **گزینۀ فرم:** `options.volumes_in = {"source": "<code>", "to": N}`. این گزینه در `CitationForms::READING` است، پس در `sources()` به مدخل منبع می‌رسد. پنل هم آن را نگه می‌دارد، چون `CitationFormController` تنها گزینه‌های شناخته‌شدۀ خود را بازنویسی می‌کند.
+- **`CitationForms::rows()`:** منبعِ مقصد را از جدول `sources` می‌خواند و `label` و `bounds` جلدهایش را (با همان `bounds()`) به گزینه می‌افزاید. اگر مقصد نباشد، گزینه برداشته می‌شود و جلدها از آنِ خود منبع خوانده می‌شوند. کلید cache به `citation-forms:v2` رفت تا پس از استقرار ساختار تازه خوانده شود.
+- **`BibliographyLinks::pageLink()`:** جلد ۱ تا `to` با `volumeIn()` در جلد مقصد جا می‌گیرد.
+  - اگر منبع ارجاع‌دهنده برای مقصد فرمی داشته باشد، ارجاع با `pageLink` همان مقصد ساخته می‌شود.
+  - اگر نداشته باشد، ارجاع خوانده می‌شود ولی پیوند نمی‌گیرد: `cite` مقصد را دارد، `url` و `viewer` ندارد. سپس `PrintedPage::prose` آن را به برگۀ نمایشگر (`image()`) و نسخۀ اثر (`copies()`) می‌برد.
+  - `volume` پیوند، جلدِ جاگرفته است، پس «و ۱۵۰۰» پس از آن هم در همان جلد خوانده می‌شود.
+- **`volumeIn()`:** اگر جلد ارجاع صفحه را داشته باشد، همان جلد برمی‌گردد. اگر نه، رشتۀ آن جلد ساخته می‌شود: جلدهایی که صفحۀ نخستشان پس از صفحۀ پایانی جلد پیشین است (در مشکوة جلدهای ۳ تا ۷، و ج ۲ با صفحۀ نخست ۲ در رشته نیست). جلدی برمی‌گردد که تنها جلدِ دارندۀ صفحه در رشته باشد. صفحه‌ای که هیچ جلدی ندارد خوانده نمی‌شود.
+- **سنجش (`sources:fit-citation-form <citing> catalogue-e745d8f70fe2 --name=دانشگاه --name="دانشگاه تهران"`، رونوشت تولید):** ستون‌ها به ترتیب: همۀ ارجاع‌ها، جلد پیش از صفحه، صفحه پیش از جلد.
+  - گلپایگانی: ۲٬۸۰۵ / ۶۲ / ۸۹۷
+  - مسجد اعظم: ۴۳۰ / ۷۱ / ۰
+  - فهرست مجلس: ۸۸۶ / ۱۷۶ / ۰
+  - منزوی: ۳٬۳۱۲ / ۰ / ۴۸۸
+  - در سنجش گام ۱۴.۵۰۹، همین ارجاع‌های گلپایگانی تنها ۲ بار به نسخه‌ای در فهرست مرکزی می‌رسیدند.
+- **`sources:link-coverage --sample=0`، پیش ← پس:** شمار ارجاع‌های بی‌پیوند (plain) که به صفحه‌ای با مدخل می‌رسند:
+  - گلپایگانی: ۷٬۱۹۲ ← ۷٬۴۸۷
+  - مسجد اعظم: ۲٬۳۸۷ ← ۲٬۴۵۷
+  - فهرست مجلس: ۲٬۳۷۹ ← ۲٬۶۶۶
+  - منزوی: ۱۲٬۶۹۰ ← ۱۳٬۲۷۴
+  - شمار همۀ ارجاع‌های خوانده‌شده ۲۲ تا ۶۹ تا کم شد. این‌ها ج ۱ تا ۷ با صفحه‌ای‌اند که مشکوة ندارد.
+- **مدخل‌های مشکوة:** `copies()` مدخل را با `volume_number` می‌جوید. در رونوشت تولید، تنها ۲۵ مدخل از ۲٬۹۸۷ مدخل مشکوة صفحه‌ای بیرون از جلد ثبت‌شدۀ خود دارند. برای همین جست‌وجو در رشته لازم نشد.
+- **دادۀ تولید:** `database/data/citation_forms_meshkat_step14_514.php`. این فایل `volumes_in` را به چهار فرم «دانشگاه» در `page_text` می‌دهد (منبع ارجاع‌دهنده: گلپایگانی، مسجد اعظم، فهرست مجلس یا منزوی). با `$undo = true` گزینه برداشته می‌شود. روی رونوشت تمرین شد و سپس برگردانده شد.
+- **آزمون:** `CitationFormsTest::test_the_first_volumes_of_a_series_are_read_as_another_sources` (تازه).
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `1fa560d0`، به تأیید کاربر):**
+  - پروندۀ داده روی سرور همان پروندۀ شاخه بود (md5 `976780296e5d4cea4c1320725dcdef7c`). قفل `prod-run` آزاد بود.
+  - **پشتیبان کامل:** با `ssh fahares-server`، در `~/backups/before_step14_512_eton_20261203_1419.sql.gz`. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `6eb8643b1da1e4cb5f26863b6f3f3a9b`. روی میزبان می‌ماند. فرمان ssh پس از پایان dump برنگشت و دستی بسته شد؛ پرونده پس از آن جداگانه سنجیده شد.
+  - **با `prod-run`:** خشک «create: 290 copies (169 under existing works, 121 under new works, 114 works)»، همانند تمرین. اجرا «290 copies made (121 under new works, 114 works), 0 unchanged.». خشک دوم «290 unchanged».
+  - **شناسه‌ها:** کتابخانه #۱۰۵۲ با ۲۹۰ نسخه؛ منبع `fihrist` با ۶۱۲ مأخذ (۳۲۲ + ۲۹۰)؛ ECOM 18 (گعز) #۳۳۵۶۱۷؛ Pote 311 (بی‌عنوان) #۳۳۵۷۰۳؛ ۲۰ نسخه زیر `al-quran-ul-karim-v24-2013`.
+  - **سنجش در fahares.net:** `/m/335617`، `/m/335703`، `/libraries/1052` و `/sources/fihrist` پاسخ ۲۰۰ دادند. صفحۀ منبع جلد `covers/fihrist.webp` را دارد. پوشۀ `storage/logs` کانتینر پس از اجرا پرونده‌ای نداشت، یعنی این بار هیچ درخواستی به قفل نخورد.
