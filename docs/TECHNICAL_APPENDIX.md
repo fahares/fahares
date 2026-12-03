@@ -16345,7 +16345,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - علت صفحه‌های خالی: پنل مرورگر پنهان بود (`tabs_context`: «hidden»)، و این SPA در پس‌زمینه کشیده نمی‌شود. با پنل باز، هر صفحه ۸ تا ۳۰ ثانیه طول کشید، و محتوا پایین‌تر از فرم جست‌وجو است.
   - پذیرش برای 1663، 2047، 4883، 11958، 15511، 16796، 31521 و 40426. 40426 با `use: 1248146997279018891528` آمده، چون 12169967 به آن هدایت می‌شود.
   - `LinkViafCommand::$uses`: `use` یک تصمیم `accept` در `decisions()` خوانده می‌شود. پیش از `$byPerson` همان شناسه جای `$viaf` می‌نشیند. آزمون ۱۰ و ۹۴ assertion.
-  - پس از انتشار، `link-viaf` دوباره اجرا شود. انتظار: given 9، و review 0.
+- **اجرای دوم تولید (۱۲ آذر ۱۴۰۵، پس از انتشار ۳۹۴، 008f1711):**
+  - `viaf_decisions.json` روی سرور همان پرونده بود: md5 `82f1b24f…`، ۳۱ تصمیم.
+  - **پشتیبان کامل:** با `ssh fahares-server`، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_522_viaf2_20261203_2047.sql.gz`. حجم ۴۳۷٬۵۱۷٬۵۳۱ بایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `89e602c0fa0071ce035b0992e2b52858`، ۷۸ جدول. روی میزبان می‌ماند.
+  - **اجرا:** `prod-run` با `fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review-2.tsv`. هر دو یکسان بودند:
+    - copies 947، with viaf 590، no author 124، not certain 5، accepted 27، rejected 23
+    - **given 9**، wikidata 0، lc 0، lc_label 0، unchanged 185، **review 0** (فهرست تنها سطر سرستون داشت)
+  - **وارسی:** ۱۹۴ شخص `authority_ids` دارند و ۹ ردیف تازۀ `audit_logs` ثبت شد (۱۹۴ در کل). #2007 = 314816930، #40426 = 1248146997279018891528، #1663 = 16145304708378611094. صفحۀ fahares.net/people/2007 پیوند `data-authority="viaf"` دارد. در `/tmp` کانتینر پرونده‌ای نماند.
 
 ### گام ۱۴.۵۲۳: `PageLinks\EarlierPrinting` و بخش `earlier` در `sources:link-page-refs`
 - **[config/page_links.php](../config/page_links.php):** `kahhala.earlier` = `[source => ayan, printing => parts, forms => […]]`. فرم: «[اأ]ع[يی]ان ال[شس][يی]ع[ةه]» و پس از آن `(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})`.
