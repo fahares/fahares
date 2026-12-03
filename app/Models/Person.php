@@ -92,6 +92,35 @@ class Person extends Model
         return count($parts) > 1 && preg_match('/(?<!\d)(\d{3,4})(?!\d)/u', $parts[0], $m) ? (int) $m[1] : null;
     }
 
+    /**
+     * The authority files a person may have an id in (authority_ids, step 14.522): the label shown and the address of
+     * the record, %s standing for the id. VIAF ids come from the Fihrist copies (fahares:link-viaf); the others follow.
+     */
+    public const AUTHORITIES = [
+        'viaf' => ['label' => 'VIAF', 'url' => 'https://viaf.org/viaf/%s/'],
+        'wikidata' => ['label' => 'Wikidata', 'url' => 'https://www.wikidata.org/wiki/%s'],
+        'lc' => ['label' => 'LC', 'url' => 'https://id.loc.gov/authorities/names/%s.html'],
+    ];
+
+    /**
+     * The person's records in the authority files, in the order of AUTHORITIES.
+     *
+     * @return array<int, array{key: string, label: string, id: string, url: string}>
+     */
+    public function authorityLinks(): array
+    {
+        $ids = (array) ($this->authority_ids ?? []);
+        $links = [];
+        foreach (self::AUTHORITIES as $key => $file) {
+            $id = trim((string) ($ids[$key] ?? ''));
+            if ($id !== '') {
+                $links[] = ['key' => $key, 'label' => $file['label'], 'id' => $id, 'url' => sprintf($file['url'], rawurlencode($id))];
+            }
+        }
+
+        return $links;
+    }
+
     /** The highest number that a lone number in the life dates may be as a century («- 13» is «قرن 13»). */
     public const LAST_CENTURY = 15;
 
@@ -399,6 +428,8 @@ class Person extends Model
             'alias_transliterations' => 'array',
             // Misspelt forms (backlog item 90): searchable, not listed among the other names
             'wrong_names' => 'array',
+            // The ids in the world's authority files, {"viaf": "57523601"} (step 14.522, backlog item 184)
+            'authority_ids' => 'array',
             'birth_year_hijri' => 'integer',
             'death_year_hijri' => 'integer',
             'century_hijri' => 'integer',

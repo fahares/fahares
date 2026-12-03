@@ -1,0 +1,182 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Console\Commands\LinkViafCommand as Link;
+use App\Helpers\TextNormalizer;
+use App\Models\AuditLog;
+use App\Models\Library;
+use App\Models\Manuscript;
+use App\Models\Person;
+use App\Models\Work;
+use App\Services\PersonMerger;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+/**
+ * fahares:link-viaf (step 14.522, backlog item 184): the authors of the Fihrist copies get the VIAF id Fihrist gives,
+ * when the author is one person and certain; the rest go to review. The person's page links to VIAF.
+ */
+class LinkViafCommandTest extends TestCase
+{
+    private Library $library;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->library = Library::create(['name' => 'King\'s College', 'city' => 'کمبریج', 'slug' => 'test-viaf-' . uniqid()]);
+    }
+
+    /** A person whose transliteration is «testī» unless given: the heading of the test copies names it. */
+    private function person(string $name, array $attributes = []): Person
+    {
+        return Person::create($attributes + ['name' => $name, 'normalized_name' => TextNormalizer::normalize($name), 'slug' => 'test-viaf-' . uniqid(),
+            'transliteration' => 'testī, mohammad ebn-e ‘alī']);
+    }
+
+    private function work(?Person $author, string $title = 'اثر آزمایشی'): Work
+    {
+        return Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'test-viaf-' . uniqid(), 'volume_number' => 1,
+            'page_start' => 1, 'author_id' => $author?->id, 'author_name' => $author?->name]);
+    }
+
+    /** A copy imported from Fihrist, with the author's VIAF address and Fihrist's key of the person as given. */
+    private function copy(Work $work, ?string $viaf, ?string $key = null, string $heading = 'Testī, Muḥammad ibn ʿAlī, d. 1500'): Manuscript
+    {
+        return Manuscript::create(['work_id' => $work->id, 'library_id' => $this->library->id, 'shelfmark' => 'Pote ' . uniqid(),
+            'metadata' => ['fihrist' => array_filter(['record' => 'manuscript_' . uniqid(), 'author' => $heading,
+                'author_viaf' => $viaf ? "http://viaf.org/viaf/{$viaf}/" : null, 'author_key' => $key])]]);
+    }
+
+    public function test_viaf_ids_are_read_from_the_address_and_the_key(): void
+    {
+        $this->assertSame(['57523601'], Link::viafIds('http://viaf.org/viaf/57523601/', null));
+        $this->assertSame(['57523601'], Link::viafIds('http://viaf.org/viaf/57523601/', 'person_57523601'));
+        $this->assertSame(['81958605', '85091963'], Link::viafIds('http://viaf.org/viaf/81958605/', 'person_85091963'));
+        $this->assertSame(['155145541808496601063'], Link::viafIds(null, 'person_155145541808496601063'));
+        $this->assertSame([], Link::viafIds(null, 'person_f5738'));
+        $this->assertSame([], Link::viafIds('https://example.org/x', null));
+    }
+
+    public function test_fihrists_heading_is_compared_with_the_persons_transliteration(): void
+    {
+        // Fihrist writes the marks apart (a and a combining macron)
+        $this->assertTrue(Link::namesAgree(\Normalizer::normalize('Zamakhsharī, Maḥmūd ibn ʿUmar, 1075-1144', \Normalizer::FORM_D), ['zamaxšarī, mahmūd ebn-e ‘omar']));
+        $this->assertTrue(Link::namesAgree('Ghazzālī, 1058-1111', ['qazzālī, mohammad ebn-e mohammad']));
+        $this->assertTrue(Link::namesAgree('Ṭūsī, Naṣīr al-dīn Muḥammad ibn Muḥammad, 1201-1274', ['nasīr-od-dīn-e tūsī, mohammad ebn-e mohammad']));
+        $this->assertTrue(Link::namesAgree('Dāmād, Muḥammad Bāqir ibn Muḥammad, -1631?', ['mīrdāmād, mohammad bāqer ebn-e mohammad']));
+        $this->assertTrue(Link::namesAgree('Dārā Shikūh, Prince, son of Shahjahan, Emperor of India, 1615-1659', ['dārāšokūh-e bāberī, šāhzāde-ye hend']));
+        $this->assertTrue(Link::namesAgree('Ījī, ʿAḍud al-dīn ʿAbd al-Raḥmān ibn Aḥmad, d. 1355 ?', ['‘aẓod-od-dīn-e ījī, ‘abd-or-raḥmān e-bn-e aḥmad']));
+        $this->assertTrue(Link::namesAgree('Saʿdī Shīrāzī (d. 1291)', ['sa‘dī, mosleh ebn-e ‘abd-ol-lāh']));
+        // ...or another name's transliteration
+        $this->assertTrue(Link::namesAgree('Bīdil, ʿAbd al-Qādir', ['dehlavī, ‘abd-ol-qāder', 'bīdel']));
+        // the author of the text a commentary explains, not the commentator
+        $this->assertFalse(Link::namesAgree('Jighmīnī, Maḥmūd ibn Muḥammad, d. -1221?', ['qāzī-zāde rūmī, mūsā ebn-e maḥmūd']));
+        $this->assertFalse(Link::namesAgree('Maḥbūbī, ʿUbayd Allāh ibn Masʿūd, d. 1346 or 7', ['taftāzānī, mas‘ūd ebn-e ‘omar']));
+        $this->assertFalse(Link::namesAgree('Ibn Sīnā, 980-1037', ['ebn-e nafīs, ‘alī ebn-e ab-el-hazm']));
+        $this->assertNull(Link::namesAgree('Ṭūsī, Naṣīr al-dīn', ['']));
+    }
+
+    public function test_a_certain_author_gets_the_id_and_a_dry_run_writes_nothing(): void
+    {
+        $gurdizi = $this->person('گردیزی، یوسف بن محمد');
+        $this->copy($this->work($gurdizi), '57523601');
+        $this->copy($this->work($gurdizi, 'اثر دوم'), null, 'person_57523601');
+        // a copy of Fihrist with no VIAF id, and a work of no author
+        $this->copy($this->work($this->person('بی‌شناسه')), null, 'person_f5738');
+        $this->copy($this->work(null), '149871335');
+
+        $this->artisan('fahares:link-viaf --dry-run')->expectsOutputToContain('Dry run: nothing written')->assertSuccessful();
+        $this->assertNull($gurdizi->fresh()->authority_ids);
+
+        $this->artisan('fahares:link-viaf')->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
+        $this->assertSame(['viaf' => '57523601'], $gurdizi->fresh()->authority_ids);
+        $log = AuditLog::where('auditable_type', Person::class)->where('auditable_id', $gurdizi->id)->where('action', 'update')->sole();
+        $this->assertSame(['authority_ids' => null], $log->old_values);
+        $this->assertSame(Link::STEP, $log->new_values['corpus_fix']);
+
+        // again: nothing changes
+        $this->artisan('fahares:link-viaf')->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
+        $this->assertSame(1, AuditLog::where('auditable_type', Person::class)->where('auditable_id', $gurdizi->id)->count());
+    }
+
+    public function test_uncertain_authors_and_conflicts_are_left_for_review(): void
+    {
+        // a doubtful author, and a work of two authors
+        $doubtful = $this->person('مؤلف مشکوک');
+        $work = $this->work($doubtful);
+        DB::table('work_people')->where('work_id', $work->id)->update(['certainty' => 'doubtful']);
+        $this->copy($work, '111');
+        $first = $this->person('مؤلف نخست');
+        $shared = $this->work($first);
+        $shared->update(['has_other_authors' => true]);
+        $this->copy($shared, '222');
+        // two ids for one person
+        $twice = $this->person('دو شناسه');
+        $this->copy($this->work($twice), '333');
+        $this->copy($this->work($twice, 'اثر دیگر'), '334');
+        // one id for two people
+        $a = $this->person('همنام الف');
+        $b = $this->person('همنام ب');
+        $this->copy($this->work($a), '444');
+        $this->copy($this->work($b), '444');
+        // a copy whose address and key differ
+        $mixed = $this->person('نشانی و کلید');
+        $this->copy($this->work($mixed), '81958605', 'person_85091963');
+        // an id another person has already, and a person who has another id
+        $this->person('دارندۀ شناسه', ['authority_ids' => ['viaf' => '555']]);
+        $late = $this->person('تازه');
+        $this->copy($this->work($late), '555');
+        $other = $this->person('شناسۀ دیگر', ['authority_ids' => ['viaf' => '999', 'wikidata' => 'Q1']]);
+        $this->copy($this->work($other), '666');
+        // Fihrist names the author of the text explained; and a person with no transliteration
+        $commentator = $this->person('قاضی زاده رومی، موسی بن محمود', ['transliteration' => 'qāzī-zāde rūmī, mūsā ebn-e maḥmūd']);
+        $this->copy($this->work($commentator), '777', null, 'Jighmīnī, Maḥmūd ibn Muḥammad, d. -1221?');
+        $bare = $this->person('بی‌آوانگاری', ['transliteration' => null]);
+        $this->copy($this->work($bare), '888');
+
+        $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
+        $this->artisan("fahares:link-viaf --review={$review}")->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
+
+        foreach ([$doubtful, $first, $twice, $a, $b, $mixed, $late, $commentator, $bare] as $person) {
+            $this->assertNull($person->fresh()->authority_ids, $person->name);
+        }
+        $this->assertSame(['viaf' => '999', 'wikidata' => 'Q1'], $other->fresh()->authority_ids);
+
+        $rows = array_map(fn ($l) => explode("\t", $l), array_slice(array_filter(explode("\n", file_get_contents($review))), 1));
+        @unlink($review);
+        $reasons = collect($rows)->mapToGroups(fn ($r) => [$r[0] => (int) $r[1]])->map->sort()->map->values()->all();
+        $this->assertSame([$twice->id], $reasons[Link::TWO_FOR_PERSON]->all());
+        $this->assertSame([$a->id, $b->id], $reasons[Link::SHARED]->all());
+        $this->assertSame([$mixed->id], $reasons[Link::TWO_IN_COPY]->all());
+        $this->assertSame([$late->id], $reasons[Link::TAKEN]->all());
+        $this->assertSame([$other->id], $reasons[Link::HAS_OTHER]->all());
+        $this->assertSame([$commentator->id], $reasons[Link::NAME_DIFFERS]->all());
+        $this->assertSame([$bare->id], $reasons[Link::NO_NAME]->all());
+        $this->assertCount(8, $rows);
+    }
+
+    public function test_the_person_page_links_to_viaf(): void
+    {
+        $person = $this->person('گردیزی، یوسف', ['authority_ids' => ['viaf' => '57523601']]);
+        $this->assertSame('https://viaf.org/viaf/57523601/', $person->authorityLinks()[0]['url']);
+
+        $this->get(route('people.show', $person))->assertOk()
+            ->assertSee('href="https://viaf.org/viaf/57523601/"', false)
+            ->assertSee('شناسۀ VIAF');
+
+        $none = $this->person('بی‌شناسه');
+        $this->get(route('people.show', $none))->assertOk()->assertDontSee('viaf.org');
+    }
+
+    public function test_a_merge_keeps_the_ids_of_both(): void
+    {
+        $kept = $this->person('ماندنی', ['authority_ids' => ['wikidata' => 'Q5']]);
+        $removed = $this->person('رفتنی', ['authority_ids' => ['viaf' => '57523601', 'wikidata' => 'Q6']]);
+
+        $log = app(PersonMerger::class)->merge($removed, $kept);
+
+        $this->assertSame(['wikidata' => 'Q5', 'viaf' => '57523601'], $kept->fresh()->authority_ids);
+        $this->assertSame(['viaf' => '57523601'], $log->new_values['added_authority_ids']);
+    }
+}
