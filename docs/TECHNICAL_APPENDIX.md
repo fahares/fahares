@@ -16383,7 +16383,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پس از اجرا (`fahares_prod`):** کل فرم‌ها 237. خوانده‌شده‌ها: ahl-al-bayt 1232، fuqaha 29317، rawdat 2516.
 - **آزمون:** `Tests\Unit\BibliographyLinksTest::test_a_source_name_is_read_after_a_waw_written_on_it`.
 - **تولید:** پس از انتشار، و پس از پروندۀ گام ۱۴.۵۱۵، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_524.php < /dev/null`. انتظار: «27 sources made, 0 left as like another; 38 forms».
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
 
 ### گام ۱۴.۵۲۵: `page_links.<code>.contextual` در `BibliographyLinks::readProse`؛ ۴۴ شکل و ۲۶ منبع برای أهل البيت
 - **[BibliographyLinks::readProse](../app/Support/BibliographyLinks.php):**
@@ -16405,3 +16404,50 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`. این آزمون چهار حالت را می‌سنجد: کتابخانۀ بند، کتابخانۀ ناموجود در بند بعدی، بند بی کتابخانه، و منبع بی پیکربندی.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_ahl_al_bayt_step14_525.php < /dev/null`. انتظار: «26 sources made, 1 left as like another; 44 forms».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «26 sources made, 1 left as like another; 44 forms; 280 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_525_sources_forms_before_and_run.txt`. در سایت، `ahl-al-bayt/1/page/33` نمایشگر `marashi` 12/206 را باز می‌کند.
+
+### گام ۱۴.۵۲۷: سزگین، `viewer.map` و `sezgin_pages.json`
+- **پرونده‌ها (خزانه‌ها 121، `../fahares-sources/sezgin/unpacked/`):** برگ = صفحۀ عربی در همۀ پرونده‌ها.
+
+  | ج فنخا (GAS) | پرونده | چاپ | برگ | صفحۀ آلمانی حاشیه | کد تصویر |
+  |---|---|---|---|---|---|
+  | ۱ | tta0101 تا tta0104 | جامعة الإمام ۱۴۱۱ق | ۵۰۷، ۳۰۹، ۳۹۹، ۵۸۴ | ۶–۲۳۲، ۲۳۷–۳۸۹، ۳۹۴–۵۸۶، ۵۸۹–۶۷۶ | `sezgin`، `sezgin-p2` تا `-p4`، `v01` |
+  | ۲ | tta0201 تا tta0205 | جامعة الإمام | ۱۷۶، ۳۷۳، ۲۶۹، ۲۸۹، ۳۳۰ | ۳–۱۰۷، ۱۰۹–۳۱۳، ۳۱۶–۴۷۳، ۴۷۴–۶۵۰، ۶۵۱–۷۰۵ | `sezgin`، `sezgin-p2` تا `-p5`، `v02` |
+  | ۴ | tta0400 | جامعة الملک سعود ۱۴۰۶ق | ۶۰۱ | ۴–۳۴۶ (نمایه از برگ ۵۱۴، به صفحۀ آلمانی) | `sezgin/v04` |
+  | ۵ | tta0500 | جامعة الملک سعود ۱۴۲۳ق | ۶۱۸ | ۲–۴۱۵، رقم عربی با «ص» | `sezgin/v05` |
+  | ۶ | tta0600 | جامعة الملک سعود ۱۴۲۹ق | ۷۷۸ | ۳–۳۱۰، رقم عربی با «ص» | `sezgin/v06` |
+  | ۸ | tta0800 | جامعة الإمام ۱۴۰۸ق | ۷۲۸ | ۱–۲۶۲ | `sezgin/v08` |
+
+  tta0300 «مجموعات المخطوطات العربیة» است، نه ج ۳ (طب)، که تنها پیش‌گفتار ۱۵ برگی آن (tta0300p) هست. ج ۷، ۹ و ۱۰ نیستند.
+- **حاشیه‌ها (`../fahares-sources/sezgin/margins/`):**
+  - `marks.py` هر لکۀ بیرون از قاب متن را در ۱۵۰ dpi جدا می‌کند.
+  - `glyphs.py` و `ocr.py` رقم‌ها را با نمونه‌های برچسب‌خورده می‌خوانند (`labels/`: base برای ج ۴، imam برای ج ۱، ۲ و ۸، arabic برای ج ۵ و ۶). «ص» پس از رقم عربی کنار می‌رود.
+  - `seq.py` بلندترین زنجیرۀ فزاینده را می‌گیرد. `align.py` شماره‌های افتاده را با هم‌ترازی پویا به لکه‌های میان دو حلقه می‌دهد.
+  - `final.py` دو اصلاح دستی (ج ۱: ۱۵۳؛ ج ۲: ۱۷۲ و ۱۷۳) و درون‌یابی شماره‌های مانده را می‌افزاید. خروجی `german_margins.json` است: `{file: {german: [leaf, how, y]}}`.
+  - **درون‌یابی‌شده:** ج ۱: ۵۲ از ۶۶۱؛ ج ۲: ۴۲؛ ج ۴: ۱۴؛ ج ۵: ۱۹۲ از ۴۱۴؛ ج ۶: ۱۰۲ از ۳۰۸؛ ج ۸: ۱۵.
+  - **وارسی:** همۀ ۳۳۰ خوانش ج ۴ و ۹۳ پرشدۀ ج ۱، ۲ و ۸ روی تصویر دیده شدند. دو پرشدۀ نادرست اصلاح شد.
+- **سنجش ارجاع‌ها:** `fankha_citations_prodcopy.tsv`، و `results/*.json` از پنج زیرعامل که دو صفحۀ نامزد هر ارجاع را دیدند.
+  - ج ۴: آلمانی تا ۲۹۹ و ۳۱۴؛ عربی ۳۰۶–۴۴۶.
+  - ج ۱، ۲، ۵، ۶ و ۸: آلمانی، جز ۱۰۷/۱ (یکی از دو اثر)، ۴۵۴/۱، ۴۳۰/۸ و ۴۳۳/۸.
+- **[scripts/sources/sezgin_page_map.py](../scripts/sources/sezgin_page_map.py):** `database/data/sezgin_pages.json` را می‌سازد: `{volume: {cited page: [catalog, Arabic page]}}`.
+  - برای هر صفحۀ آلمانی، برگه‌ای که بیشترِ آن صفحه را دارد. این از جای شمارۀ آن صفحه و شمارۀ بعدی روی برگ حساب می‌شود.
+  - در جلد یک‌بخشی، صفحه‌های پس از پایان آلمانی خودِ صفحۀ عربی‌اند.
+  - `ARABIC` و `NONE` همان قاعدۀ بالا را دارند.
+- **کد:**
+  - **`config/bibliography.php`:** ردیف `sezgin` با `viewer.map` و `viewer.parted`. `last_pages` بازۀ صفحه‌های ارجاع‌پذیر است (۶۷۶، ۷۰۵، ۶۰۱، ۶۱۸، ۷۷۸، ۷۲۸)، نه برگ‌های پوشۀ `sezgin`.
+  - **`BibliographyLinks::mappedPage` و `mappedViewer`:** `pageLink` برای viewer با `map` تنها نگاشت را می‌خواند. جزئیات viewer `cited` و `printed` هم دارد («جزء ۳، ص ۲۹۱ چاپ عربی»).
+  - **`SourceEntry::viewer`:** همان نگاشت.
+  - **`works/show.blade.php`:** سرعنوان کارت برگه صفحۀ ارجاع‌شده را دارد. فیلد پیشنهاد نشانی تنها وقتی هست که `bibliographyPageField` آن را بشناسد.
+  - **`SuggestionRegistry::bibliographyPageField`:** برای منبع نگاشت‌دار تهی است. پیش از این، کد تصویری که منبعی در config ندارد (`sezgin-p3`) صفحۀ اثر را با خطای ۵۰۰ می‌شکست. نشانی تازه هم نمی‌توانست به ارجاع آلمانی بازنویسی شود.
+- **تصویر:** `extract_edition_pages.py --offset 0 --width 1100 --mupdf`، بی برش، تا حاشیه بماند. ۵٬۹۶۱ پرونده، ۴۸۴ مگابایت، در `storage/app/public/catalogs/sezgin*` نسخۀ اصلی.
+- **آزمون:** `Tests\Unit\BibliographyLinksTest::test_sezgin_citations_open_the_arabic_page_their_german_page_is_on` و `Tests\Feature\SezginPagesTest` (۳ آزمون).
+- **تمرین روی `fahares_prod`:**
+  - رونوشت در میانۀ کار، ساعت ۲۰:۲۲، از پشتیبان ۱۹:۴۱ تازه شد، پس اجرا تکرار شد.
+  - `sources:backfill --only=registry`: «volumes given pages 6». اجرای دوم بی آن سطر بود.
+  - `SourceEntry::viewer`: ج ۱ ۱۶ از ۱۶، ج ۲ ۱۳ از ۲۰، ج ۴ ۵۸ از ۵۹، و ج ۵، ۶ و ۸ همه. ج ۳ و ۷ هیچ.
+  - ۵۰ صفحۀ اثر تصادفی پاسخ ۲۰۰ دادند.
+  - `sources:link-coverage sezgin` چیزی نمی‌شمارد، چون منبع متن صفحه ندارد.
+- **مانده:** `/cite?catalog=sezgin-p3…` پاسخ ۴۰۴ می‌دهد (دکمۀ «ارجاع» در نمایشگر برای بخش‌های ۲ تا ۵)، چون هیچ `source_volumes` این کد را ندارد.
+- **تولید:**
+  1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹.
+  2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.

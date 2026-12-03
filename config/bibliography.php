@@ -492,6 +492,27 @@ return [
                 'runs' => [[1, 2]],
             ],
         ],
+        // Fuat Sezgin's Tarikh al-turath al-'arabi, the Arabic translation of GAS (khazaneha 121, ../fahares-sources/sezgin/):
+        // vols. 1 and 2 (Imam University 1991, in four and five parts each paged from 1: catalogs sezgin, sezgin-p2 …),
+        // 4, 5, 6 (King Saud University 1986-2008) and 8 (Imam University 1988); vols. 3, 7, 9 and 10 are not in hand.
+        // Fankha cites the volume of GAS and nearly always the German page, which the Arabic edition prints in its
+        // margin, so a citation opens the Arabic page the map gives (database/data/sezgin_pages.json, made by
+        // scripts/sources/sezgin_page_map.py from the margins read in step 14.527); last_pages bound the cited pages.
+        'sezgin' => [
+            'label' => 'تاریخ التراث العربی',
+            'pattern' => '(?:سزگین|تاریخ التراث العربی)',
+            'volumes' => 10,
+            'kind' => 'bibliography',
+            'compiler' => 'فؤاد سزگین',
+            'edition_label' => 'ترجمۀ عربی، ریاض: جامعة الإمام محمد بن سعود الإسلامیة (ج ۱، ۲ و ۸) و جامعة الملک سعود (ج ۴ تا ۶)، ۱۴۰۶–۱۴۲۹ق',
+            'viewer' => [
+                'catalog' => 'sezgin',
+                'name' => 'سزگین',
+                'last_pages' => [1 => 676, 2 => 705, 4 => 601, 5 => 618, 6 => 778, 8 => 728],
+                'map' => 'sezgin_pages.json',
+                'parted' => [1, 2],
+            ],
+        ],
         // Abd al-Aziz Tabataba'i's Maktabat al-Allama al-Hilli (Mu'assasat Al al-Bayt, Qom, published after his death):
         // khazaneha 1131, a typeset PDF with a text layer, leaf = page; 22 of Fankha's 26 citations name their work on
         // the very page. That layer spaces letters apart and drops ligatures («اء الدین» for «بهاء الدین»), so the site
