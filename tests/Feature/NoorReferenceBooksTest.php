@@ -330,7 +330,7 @@ class NoorReferenceBooksTest extends TestCase
         $this->artisan('sources:backfill', ['--only' => ['registry']])->assertSuccessful();
         $volume->refresh();
         $source->refresh();
-        $this->assertSame(['ahl-al-bayt', 1, 728], [$volume->facsimile_code, $volume->page_first, $volume->page_last]);
+        $this->assertSame(['ahl-al-bayt', 1, 668], [$volume->facsimile_code, $volume->page_first, $volume->page_last]);
         $this->assertSame([true, 'sources:import-bibliography-names', ['edition_known' => true]],
             [$source->hasPageImages(), $source->metadata['made_by'], $source->metadata['bibliography_table']]);
         $this->assertSame(1, SourceVolume::where('source_id', $source->id)->count());

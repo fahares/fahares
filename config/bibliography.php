@@ -341,13 +341,15 @@ return [
             'volumes' => 1,
             'kind' => 'bibliography',
             'compiler' => 'سید عبدالعزیز طباطبائی',
+            'publisher' => 'مؤسسة آل البیت علیهم السلام لإحیاء التراث',
             'edition_label' => 'قم، ۱۴۱۷ق',
             'url' => 'https://lib.eshia.ir/10399/{volume}/{page}',
             'site' => 'کتابخانۀ مدرسۀ فقاهت',
+            // the scan (leaf = page + 2) ends at p. 668, the last entry; the indexes after it keep eshia's url
             'viewer' => [
                 'catalog' => 'ahl-al-bayt',
                 'name' => 'اهل البیت فی المکتبة العربیة',
-                'last_pages' => [1 => 728],
+                'last_pages' => [1 => 668],
             ],
             'text' => [
                 'catalog' => 'ahl-al-bayt',
