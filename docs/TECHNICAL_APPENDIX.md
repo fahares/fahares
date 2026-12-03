@@ -16263,6 +16263,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo`: اثرها ۷۲٬۱۲۵ و نسخه‌ها ۳۲۴٬۲۳۴، و ۶۱۲ مأخذ Fihrist ماند.
 - **برگ‌های ۲۱ نسخۀ ایتون:** `database/data/fihrist_eton_folios_step14_521.php` شمار برگ را تنها برای نسخه‌ای می‌نویسد که `folios` آن تهی است. با `$undo = true` همان شمارها را تهی می‌کند. روی `fahares_prod`: «written: 21 of 21»، اجرای دوم «written: 0 of 21»، و `$undo` «emptied: 21 of 21».
 - **اجرا در تولید، پس از انتشار (کاربر تأیید کرد):** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wadham.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_folios_step14_521.php < /dev/null`.
+- **اجرا در تولید (۱۲ آذر ۱۴۰۵، پس از انتشار `cb3642e3`):**
+  - هر دو پروندۀ داده روی سرور با شاخه برابر بودند (md5 `22174ce3…` و `3ecf50e8…`).
+  - **پشتیبان کامل:** `~/backups/before_step14_521_wadham_20261203_1749.sql.gz` روی میزبان. حجم ۴۳۶ مگابایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `afed11e433dfd61e74343db69a47044f`.
+    - تلاش نخست پرونده‌ای ۲۰ بایتی ساخت، چون `< /dev/null` به `gzip` رسید نه به `docker exec`. این پیش از ورود دیده و پاک شد.
+    - درس: `< /dev/null` پیش از `|` و کنار `docker exec` می‌آید، و پیش از هر ورود اندازه و «Dump completed» سنجیده می‌شود.
+  - **با `prod-run`:** خشک «create: 335 copies (195 under existing works, 140 under new works, 132 works)»، همانند تمرین. اجرا «335 copies made (140 under new works, 132 works), 0 unchanged.». خشک دوم «335 unchanged». سپس برگ‌های ایتون: «written: 21 of 21» (ECOM 1 اکنون ۱۲۰ برگ دارد).
+  - **نشان:** `1053-wadham.png` (۱۰۰۰×۳۳۰، md5 `d998d70aece942589641f8d35e000b95`) با `tar | prod-run` و `storeLogo` ثبت شد: `libraries/logos/library_1053_1796308545.png`، با `logo_on_dark = false`. `/tmp` کانتینر پاک است.
+  - **شناسه‌ها:** کتابخانه #۱۰۵۳ با ۳۳۵ نسخه. منبع `fihrist` اکنون ۹۴۷ مأخذ دارد (۳۲۲ + ۲۹۰ + ۳۳۵). Minasian 33 #۳۳۵۸۹۶، Minasian 119 #۳۳۵۹۵۷، Minasian 142 #۳۳۵۹۶۸.
+  - **سنجش در fahares.net:** سه نسخه، `/libraries/1053` (با نشان)، `/sources/fihrist` (با `data-linked-library`) و `/sources/fihrist?library=1053` پاسخ ۲۰۰ دادند. `storage/logs` کانتینر پرونده‌ای نداشت.
 
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
