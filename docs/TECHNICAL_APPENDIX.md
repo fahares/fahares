@@ -16522,6 +16522,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش پیوند اثر (برای تصمیم بعدی):** ۸۵۶ مدخل، که ۹۳ تا عنوانی هم‌`Titles::key` با اثری دارند. از این ۹۳، ۶۵ تا تنها یک اثر دارند، و در ۱۴ تا سطر دوم مدخل مؤلف اثر را نام می‌برد (`authorHits >= 2`).
 - **آزمون:** `LinkPageRefsTest::test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings`. پیش از آن، شمار `source_page_links` با `kind = holding` در صفحه‌های أهل البيت گرفته شود. امروز صفر است.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پشت batch396):** «0 holding/author links before»، و سپس «Saved 42 links». خروجی: `../fahares-sources/backups/step13/step14_528_530_run.txt`.
 - **اصلاح `clause`:** در `ahl-al-bayt.holdings` و `ahl-al-bayt.contextual` (گام ۱۴.۵۲۵)، `و?ال?اخری` به `(?:و\s*)?(?:ال)?اخری` تغییر کرد. پوشش أهل البيت 1589 شد (پیش‌تر 1591). رونوشت محلی `fahares_prod` دوباره تازه شده بود، پس پروندۀ ۱۴.۵۲۵ پیش از سنجش دوباره روی آن اجرا شد.
 
 ### گام ۱۴.۵۲۹: دنا، و تصویر هفت منبع از archive.org
@@ -16581,3 +16582,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - [direct-answer.blade.php](../resources/views/search/direct-answer.blade.php) سرعنوان را با آن پیوند می‌دهد.
 - **منشأ «ذریعه ج 3 ص 402»:** این عبارت نمونۀ `catalogue` در `HomeController` است (گام ۱۴.۱۰۸، dd9bfad8، ۲۰۲۶-۱۱-۰۹). نخستین ردیف لاگ (۳۲۹۹) ساعت 07:40 UTC همان روز است.
 - **آزمون:** `SearchSourcesTest::test_a_source_page_is_answered_with_its_entries_and_exported` (پیوند، `results_count = 1`، و صفحۀ بی‌مدخل بی‌پیوند)، `DirectAnswerTest::test_a_catalogue_page_finds_its_entries` (فهرست کتابخانه بی متن صفحه بی‌پیوند، و با متن صفحه پیوند‌دار)، `SearchStatsTest::test_the_stats_page_shows_frequent_empty_and_unopened_searches` (عبارت صافی‌دار صفر در فهرست نیست).
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
