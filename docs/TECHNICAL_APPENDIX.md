@@ -16444,6 +16444,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `sources:link-coverage sezgin` چیزی نمی‌شمارد، چون منبع متن صفحه ندارد.
 - **مانده:** `/cite?catalog=sezgin-p3…` پاسخ ۴۰۴ می‌دهد (دکمۀ «ارجاع» در نمایشگر برای بخش‌های ۲ تا ۵)، چون هیچ `source_volumes` این کد را ندارد.
 - **تولید:**
-  1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹.
+  1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹. **انجام شد (۱۲ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/sezgin/send.sh`، شش جریان. یک جریان `sezgin-p4` ۳۵ دقیقه بی‌حرکت ماند. پس از کشتن آن، دور دوم مانده را فرستاد. اکنون هر جریان `timeout 300` و `ServerAliveInterval` دارد. پس از آن، فهرست نام و اندازۀ هر پنج پوشه در دو سو یکسان بود (۵٬۹۶۱ پرونده).
   2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
