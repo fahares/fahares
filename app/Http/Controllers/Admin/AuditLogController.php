@@ -214,6 +214,8 @@ class AuditLogController extends Controller
                 'is_scribe' => $targetManuscripts > 0,
                 'aliases' => array_values(array_diff((array) ($target->aliases ?? []), $addedAliases)),
                 'wrong_names' => $wrongNames ?: null,
+                // ...and the authority ids it added (step 14.522)
+                'authority_ids' => array_diff_assoc((array) ($target->authority_ids ?? []), (array) ($log->new_values['added_authority_ids'] ?? [])) ?: null,
             ]);
 
             // Recount works & manuscripts for restored source

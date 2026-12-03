@@ -449,6 +449,17 @@ class BibliographyLinksTest extends TestCase
         $this->assertStringContainsString('&quot;catalog&quot;:&quot;monzavi-nuskhe&quot;', $html);
     }
 
+    public function test_a_source_name_is_read_after_a_waw_written_on_it()
+    {
+        // step 14.524: «ومعجم المؤلّفين ٨ / ٢٩٦»، «والذریعة»; not a name inside a word that only ends with it
+        $cites = fn (string $text) => array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_values(array_filter(BibliographyLinks::inProse($text, 'fankha'), fn ($s) => isset($s['cite']))));
+
+        $this->assertSame([['dharia', 19, 105], ['kashf', 1, 93]], $cites('والذریعة 105/19 وکشف الظنون 1-93'));
+        $this->assertSame([], $cites('بالذریعة 105/19'));
+        $this->assertSame([], $cites('قالوالذریعة 105/19'));
+    }
+
     public function test_monzavi_nuskhe_in_fankhas_page_text()
     {
         $cites = fn (string $text) => array_map(fn ($s) => [$s['text'], $s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],

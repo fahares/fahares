@@ -96,6 +96,43 @@ return [
             'cues' => '(?<![\p{L}\p{M}])به\s*$',
         ],
     ],
+    // Ahl al-Bayt fi al-Maktaba al-Arabiyya's «نسخة … في مكتبة آية الله السيّد المرعشي … رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ /
+    // ٢٠٦» (step 14.525): the catalogue of the library its copy's clause names, read by BibliographyLinks as if that
+    // catalogue's name came before the numbers. The patterns are in the reader's spelling (ی، ک، ه for ة، ا for آ/أ/إ);
+    // the names are those of ahl-al-bayt's citation forms (citation_forms_ahl_al_bayt_step14_525.php). A library the site
+    // has no catalogue of maps to '' and reads nothing, so that an earlier library in the window is not taken for it.
+    'ahl-al-bayt' => [
+        'contextual' => [
+            'names' => '(?:فهرسها|فهرسهما)',
+            'window' => 250,
+            'clause' => '(?<![\p{L}\p{M}])(?:نسخه|نسخ|مخطوطه|و?ال?اخری|و اخری)(?![\p{L}\p{M}])',
+            'libraries' => [
+                'مکتبه\s+(?:ایه\s+الله\s+)?(?:السید\s+)?(?:شهاب\s+الدین\s+)?المرعشی' => 'فهرس مکتبة المرعشی',
+                'المکتبه\s+المرکزیه\s+(?:ل|ب|فی\s+)جامعه\s+طهران' => 'المکتبة المرکزیة لجامعة طهران',
+                'مکتبه\s+الامام\s+الرضا' => 'فهرس مکتبة الإمام الرضا',
+                'مکتبه\s+ملک' => 'فهرس مکتبة ملک',
+                '(?:مکتبه\s+)?المدرسه\s+الفیضیه' => 'فهرس المدرسة الفیضیة',
+                'مکتبه\s+الوزیری' => 'فهرس مکتبة الوزیری',
+                '(?:دار\s+الکتب|المکتبه)\s+الوطنیه\s+فی\s+طهران' => 'فهرس دار الکتب الوطنیة فی طهران',
+                'مکتبه\s+المجلس(?:\s+فی\s+طهران)?' => 'فهرس مکتبة المجلس',
+                '(?:مکتبه\s+)?مدرسه\s+سپهسالار' => 'فهرس مدرسة سپهسالار',
+                'کلیه\s+(?:الالهیات|الهیات)\s+(?:و\s*المعارف\s+الاسلامیه\s+)?فی\s+مشهد' => 'فهرس کلیة الإلهیات فی مشهد',
+                // any other library, school, college or institute («كلية الإلهيّات في مشهد»، «مدرسة سپهسالار»)
+                '(?<![\p{L}\p{M}])(?:المکتبه|مکتبه|خزانه|دار\s+الکتب|کلیه|المدرسه|مدرسه|معهد)(?![\p{L}\p{M}])' => '',
+            ],
+        ],
+    ],
+    // Kahhala's «أعيان الشيعة 5: 47» (step 14.523): part 5 page 47 of al-A'yan's 56-part first printing; the life of the
+    // citing entry's subject is looked for in that part of the ten volumes the site has (PageLinks\EarlierPrinting)
+    'kahhala' => [
+        'earlier' => [
+            'source' => 'ayan',
+            'printing' => 'parts',
+            'forms' => [
+                '(?<![\p{L}\p{M}])[اأ]ع[يی]ان\s+ال[شس][يی]ع[ةه]\s*[:،,]?\s*(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})(?![\d:\/])',
+            ],
+        ],
+    ],
     // Tabaqat's «ذ», al-Dhari'a by the same author (step 14.103): «(ذ 243:16)» page and volume (some volume first, read in
     // the order that fits), «(ذ 4 رقم 483)» or «(ذ 150:1 رقم 720)» the entry's number in its volume, which «قم» misprints
     'tabaqat' => [

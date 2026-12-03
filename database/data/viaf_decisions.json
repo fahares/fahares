@@ -1,0 +1,224 @@
+{
+ "step": "14.522",
+ "note": "Decisions on the name check of fahares:link-viaf (backlog item 184), by person id on production with the name as a check.",
+ "decisions": [
+  {
+   "person_id": 8634,
+   "name": "شفروه، عبدالمؤمن بن هبة الله",
+   "viaf": "81975768",
+   "decision": "accept",
+   "why": "Fihrist «Iṣfahānī, ʿAbd al-Muʼmin ibn Hibat Allāh»: the same ʿAbd al-Muʾmin b. Hibat Allāh, known as Shufurwa"
+  },
+  {
+   "person_id": 1750,
+   "name": "شیخ بهائی، محمد بن حسین",
+   "viaf": "27052262",
+   "decision": "accept",
+   "why": "Fihrist «ʿĀmilī, Bahāʼ al-dīn Muḥammad ibn Ḥusayn»: Shaykh Bahāʾī, author of Jāmiʿ-i ʿAbbāsī"
+  },
+  {
+   "person_id": 6180,
+   "name": "تاج الدین اسفراینی، محمد بن محمد",
+   "viaf": "90040229",
+   "decision": "reject",
+   "why": "Ḍawʾ al-Miṣbāḥ is a commentary on Muṭarrizī's Miṣbāḥ; Fihrist names Muṭarrizī"
+  },
+  {
+   "person_id": 6893,
+   "name": "بدرالدین دهلوی، اسحاق بن علی",
+   "viaf": "212332446",
+   "decision": "reject",
+   "why": "Asrār al-awliyāʾ records the sayings of Farīd al-dīn Ganj-i Shakkar; Fihrist names him, not the compiler"
+  },
+  {
+   "person_id": 6122,
+   "name": "تفتازانی، مسعود بن عمر",
+   "viaf": "106984322",
+   "decision": "reject",
+   "why": "al-Talwīḥ is a gloss on Ṣadr al-Sharīʿa al-Maḥbūbī's al-Tawḍīḥ; Fihrist names al-Maḥbūbī"
+  },
+  {
+   "person_id": 6122,
+   "name": "تفتازانی، مسعود بن عمر",
+   "viaf": "27296672",
+   "decision": "reject",
+   "why": "al-Muṭawwal is a commentary on al-Qazwīnī's Talkhīṣ al-Miftāḥ; Fihrist names al-Qazwīnī"
+  },
+  {
+   "person_id": 24803,
+   "name": "جهانگیر پادشاه بن اکبر شاه، امپراتور هند",
+   "viaf": "65267429",
+   "decision": "reject",
+   "why": "Fihrist names Muḥammad Hādī, who continued the Tūzuk-i Jahāngīrī, not Jahāngīr"
+  },
+  {
+   "person_id": 20086,
+   "name": "شریف الرضی، محمد بن حسین",
+   "viaf": "34436377",
+   "decision": "reject",
+   "why": "Nahj al-balāgha: Fihrist names ʿAlī b. Abī Ṭālib, the site its compiler al-Sharīf al-Raḍī"
+  },
+  {
+   "person_id": 427,
+   "name": "عبدالحق دهلوی، عبدالحق بن سیف الدین",
+   "viaf": "96961959",
+   "decision": "reject",
+   "why": "Jadhb al-qulūb is ʿAbd al-Ḥaqq Dihlawī's Persian abridgement of al-Samhūdī's Wafāʾ al-wafāʾ; Fihrist names al-Samhūdī"
+  },
+  {
+   "person_id": 15772,
+   "name": "قطب الدین رازی، محمد بن محمد",
+   "viaf": "4026337",
+   "decision": "reject",
+   "why": "Lawāmiʿ al-asrār is a commentary on al-Urmawī's Maṭāliʿ al-anwār; Fihrist names al-Urmawī"
+  },
+  {
+   "person_id": 73490,
+   "name": "برهان الشریعه، محمود بن عبیدالله",
+   "viaf": "6339279",
+   "decision": "reject",
+   "why": "Wiqāyat al-riwāya rests on al-Marghīnānī's Hidāya; Fihrist names al-Marghīnānī"
+  },
+  {
+   "person_id": 18413,
+   "name": "ابن نفیس، علی بن ابی الحزم",
+   "viaf": "89770781",
+   "decision": "reject",
+   "why": "Mūjiz al-Qānūn is Ibn al-Nafīs's epitome of Ibn Sīnā's Qānūn; Fihrist names Ibn Sīnā"
+  },
+  {
+   "person_id": 6656,
+   "name": "قاضی زاده رومی، موسی بن محمود",
+   "viaf": "5146153029805251752",
+   "decision": "reject",
+   "why": "Sharḥ al-Mulakhkhaṣ is Qāḍī-zāda's commentary on al-Jighmīnī; Fihrist names al-Jighmīnī"
+  },
+  {
+   "person_id": 4430,
+   "name": "علی بن حسین (ع)، امام چهارم",
+   "viaf": "81971228",
+   "decision": "accept",
+   "why": "Fihrist «Zayn al-ʿĀbidīn ʿAlī ibn al-Ḥusayn»: the fourth Imam, author of al-Ṣaḥīfa al-sajjādiyya"
+  },
+  {
+   "person_id": 8577,
+   "name": "چغمینی، محمود بن محمد",
+   "viaf": "89770781",
+   "decision": "reject",
+   "why": "al-Qānūncha is al-Jighmīnī's epitome of Ibn Sīnā's Qānūn; Fihrist names Ibn Sīnā"
+  },
+  {
+   "person_id": 821,
+   "name": "ابن سینا، حسین بن عبدالله",
+   "viaf": "89770781",
+   "decision": "accept",
+   "why": "Fihrist «Avicenna»: Ibn Sīnā"
+  },
+  {
+   "person_id": 18513,
+   "name": "ملا عبدالله بن حسین یزدی",
+   "viaf": "24447170",
+   "decision": "accept",
+   "why": "Fihrist «Bihābādī, ʻAbd Allāh, -1573 or 1574»: Mullā ʿAbd Allāh b. Ḥusayn Yazdī Bihābādī (d. 981/1573); his other copies give the same VIAF id as «Yazdī, ʿAbd Allāh ibn al-Ḥusayn»"
+  },
+  {
+   "person_id": 4159,
+   "name": "ابو مخنف، لوط بن یحیی",
+   "viaf": "61536715",
+   "decision": "accept",
+   "why": "Fihrist «H̱azāʿī, Lūṭ ibn Yaḥyá, -773»: Abū Mikhnaf Lūṭ b. Yaḥyā"
+  },
+  {
+   "person_id": 516,
+   "name": "نصیرالدین طوسی، محمد بن محمد",
+   "viaf": "7603024",
+   "decision": "reject",
+   "why": "Fihrist names al-Birjandī, who wrote a commentary on a work of Naṣīr al-Dīn Ṭūsī"
+  },
+  {
+   "person_id": 3021,
+   "name": "علی بن موسی (ع)، امام هشتم",
+   "viaf": "298140737",
+   "decision": "accept",
+   "why": "Fihrist «ʿAlī al-Riḍā ibn Mūsá»: the eighth Imam"
+  },
+  {
+   "person_id": 5016,
+   "name": "شیخ صدوق، محمد بن علی",
+   "viaf": "90043815",
+   "decision": "accept",
+   "why": "Fihrist «Ibn Bābawayh al-Qummī, Muḥammad ibn ʻAlī»: Shaykh Ṣadūq"
+  },
+  {
+   "person_id": 2187,
+   "name": "فاضل مقداد، مقداد بن عبدالله",
+   "viaf": "49537725",
+   "decision": "accept",
+   "why": "Fihrist «Suyūrī, al-Miqdād ibn ʿAbd Allāh»: Fāḍil Miqdād"
+  },
+  {
+   "person_id": 2007,
+   "name": "کشفی، جعفر بن ابی اسحاق",
+   "viaf": "314816930",
+   "decision": "accept",
+   "why": "Fihrist key only; viaf.org/viaf/314816930 (seen 3 Dec 2026) is «Kashfī, Jaʻfar ibn Abī Isḥāq, -1850 or 1851», with his Tuḥfat al-mulūk and Ijābat al-muḍṭarrīn"
+  },
+  {
+   "person_id": 2047,
+   "name": "وحید بهبهانی، محمد باقر بن محمد اکمل",
+   "viaf": "314817693",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Bahbahānī, Muḥammad Bāqir ibn Muḥammad Akmal, 1706 or 1707-1791 or 1792»"
+  },
+  {
+   "person_id": 4883,
+   "name": "کربلائی، علی بن حسین",
+   "viaf": "316546587",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Karbalāʼī, ʻAlī ibn Ḥusayn, active 18th century», with ʿAqd al-kisāʾ fī fiqh al-nisāʾ"
+  },
+  {
+   "person_id": 11958,
+   "name": "حسنی کاظمی، حیدر بن ابراهیم",
+   "viaf": "22020399",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Kāẓimī, Ḥaydar ibn Ibrāhīm, 1790 or 1791-1848 or 1849»"
+  },
+  {
+   "person_id": 15511,
+   "name": "تبریزی، محمد زمان بن محمد طاهر",
+   "viaf": "266354900",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Tabrīzī, Muḥammad Zamān ibn Muḥammad Ṭāhir, active 19th century»"
+  },
+  {
+   "person_id": 16796,
+   "name": "مؤذن خراسانی، محمد علی بن فرخ",
+   "viaf": "50450581",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Muʼaḏḏin Sabzawārī, Muḥammad ʻAlī, 1605-1667», author of Tuḥfa-yi ʿAbbāsī"
+  },
+  {
+   "person_id": 31521,
+   "name": "انصاری، روشن علی",
+   "viaf": "19150940100226602830",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Anṣārī Jawnpūrī, Rawshan ʻAlī»"
+  },
+  {
+   "person_id": 40426,
+   "name": "ابونصر همدانی، محمد بن عبدالرحمن",
+   "viaf": "12169967",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: redirects to 1248146997279018891528, «ʻAyn al-Quḍāh, Muḥammad ibn ʻAbd al-Raḥmān, active 16th century», whose works include Kitāb al-Sabʿiyyāt fī mawāʿiẓ al-bariyyāt, the work of the copy",
+   "use": "1248146997279018891528"
+  },
+  {
+   "person_id": 1663,
+   "name": "لاهیجی، عبدالرزاق بن علی",
+   "viaf": "16145304708378611094",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Lāhījī, ʻAbd al-Razzāq, active 17th century», «اللاهجي، عبد الرزاق بن علي، ت. 1051 هـ»"
+  }
+ ]
+}

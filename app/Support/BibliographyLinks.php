@@ -740,10 +740,15 @@ class BibliographyLinks
         $number = '(?:(?:' . $volumePage . '|' . $dash . '|(?:ج\s*)?[0-9۰-۹٠-٩]+(?:\s*[\/:]\s*[0-9۰-۹٠-٩]+)?)(?:\s*[و،,]\s*(?:' . $volumePage . '|' . $dash . '|' . $pair . ')|\s*و\s*' . $bare . ')*)';
         // Monzavi's «ذریعه (3) 791/9»: the part of a volume printed in parts, whose pages run on through them
         $part = '(?:\(\s*[0-9۰-۹٠-٩]{1,2}\s*\)\s*)?';
-        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses
-        $regex = self::$proseRegex[implode('|', self::$citing)] ??= '/(?<![\p{L}\p{M}])(?<name>' . implode('|', array_map(fn ($s) => '(?:' . $s['pattern'] . ')', self::sources()))
+        $context = self::contextual();
+        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses. A name may follow a «و» written on it,
+        // «ومعجم المؤلّفين ٨ / ٢٩٦»، «والوافي بالوفيات» (step 14.524), when nothing is written on the «و»
+        $regex = self::$proseRegex[implode('|', self::$citing)] ??= '/(?:(?<![\p{L}\p{M}])|(?<=(?<![\p{L}\p{M}])و))(?<name>' . implode('|', array_map(fn ($s) => '(?:' . $s['pattern'] . ')', self::sources()))
             . ')(?![\p{L}\p{M}])\)?[\s:،,]*' . $part . $number
             . '|(?<![\p{L}\p{M}])(?<ibid>همان ?جا)[\s:،,]*' . $part . '(?<at>' . $number . ')'
+            // a name the citing source gives a book by the words before it (config page_links.<code>.contextual, step
+            // 14.525): Ahl al-Bayt's «في مكتبة … المرعشي … رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ / ٢٠٦», the library's catalogue
+            . ($context ? '|(?<![\p{L}\p{M}])(?<context>' . $context['names'] . ')(?![\p{L}\p{M}])[\s:،,]*' . $part . '(?<cat>' . $number . ')' : '')
             . '|(?<other>[0-9۰-۹٠-٩]+\s*\/\s*[0-9۰-۹٠-٩]+)/u';
 
         // the text as the patterns read it, a character for a character, and where each stands in the text
@@ -788,6 +793,30 @@ class BibliographyLinks
                     continue;
                 }
                 $segments = [['text' => $slice($start, $numberStart)], ['text' => $slice($numberStart, $end)] + $cited[0]];
+            } elseif (isset($m['context'][0])) {
+                // the last library the words before it name, within the window, gives the book's name; its numbers are
+                // read as if that name came before them, as an ibid's are
+                $before = mb_substr(substr($plain, 0, $m[0][1]), -($context['window'] ?? 250));
+                // within the copy's own clause, «نسخة في …» or «وأخرى …»: an earlier copy's library is another's
+                if (isset($context['clause']) && preg_match_all('/' . $context['clause'] . '/u', $before, $c, PREG_OFFSET_CAPTURE)) {
+                    $before = substr($before, end($c[0])[1]);
+                }
+                $name = null;
+                $best = -1;
+                // the libraries the site has a catalogue of come first; any other library («''») named last reads nothing
+                foreach ($context['libraries'] as $pattern => $as) {
+                    if (preg_match_all('/' . $pattern . '/u', $before, $l, PREG_OFFSET_CAPTURE) && ($pos = end($l[0])[1]) > $best) {
+                        [$best, $name] = [$pos, $as];
+                    }
+                }
+                $name = $name === '' ? null : $name;
+                [$numberStart] = $original($m['cat'][1], $m['cat'][0]);
+                $cited = $name ? array_values(array_filter(self::segments($name . ' ' . $slice($numberStart, $end)), fn ($seg) => isset($seg['cite']))) : [];
+                $last = null;
+                if (! $cited) {
+                    continue;
+                }
+                $segments = [['text' => $slice($start, $numberStart)], ['text' => $slice($numberStart, $end)] + $cited[0]];
             } else {
                 // a citation of a book the site lacks: an ibid after it is that book's
                 $last = null;
@@ -815,6 +844,18 @@ class BibliographyLinks
     }
 
     /** The sources and how Fankha cites them: source_citation_forms, with config/bibliography.php's display details (step 14.57). */
+    /**
+     * The citing source's contextual names (config page_links.<code>.contextual, step 14.525): names, a regex of the
+     * words that stand for a book named before them («فهرسها»); libraries, a regex of each way the text names a
+     * library => the name its citation forms read that library's catalogue by; window, how far back to look.
+     */
+    private static function contextual(): ?array
+    {
+        $config = self::$citing[1] === 'page_text' ? config('page_links.' . self::$citing[0] . '.contextual') : null;
+
+        return $config && ! empty($config['libraries']) ? $config : null;
+    }
+
     private static function sources(): array
     {
         return \App\Sources\CitationForms::sources(...self::$citing);
