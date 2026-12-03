@@ -16027,6 +16027,28 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - fuqaha: text از 1387 به 2190
   - کل فرم‌ها 124
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_hadith_kalam_step14_518.php < /dev/null`. انتظار: «20 forms».
+
+### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
+- **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
+- **مدل:** `Person::AUTHORITIES` (viaf، wikidata، lc: برچسب و الگوی نشانی) و `Person::authorityLinks()`. صفحۀ شخص (`people/show`) پیوندها را کنار «شناسۀ فهارس» می‌گذارد (`data-authority`).
+- **[LinkViafCommand](../app/Console/Commands/LinkViafCommand.php):**
+  - نسخه‌ها: `JSON_EXISTS(metadata, '$.fihrist')` با join به `works`. شناسه‌ها با `viafIds()` از `author_viaf` (`viaf.org/viaf/(\d+)`) و `author_key` (`^person_(\d+)$`) خوانده می‌شوند. کلید `person_f…` شناسه ندارد.
+  - مؤلف بی‌تردید: `works.author_id`، `has_other_authors = 0`، یک ردیف `work_people` با نقش author و همان `person_id` و `certainty IS NULL`.
+  - `namesAgree(heading, transliterations)`:
+    - سرعنوان: پرانتز و تاریخ (از نخستین رقم یا «?») برداشته می‌شود. بخش پیش از نخستین ویرگول سنجیده می‌شود، یا کل سرعنوان اگر آن بخش جز واژه‌های رایج چیزی ندارد.
+    - `skeletons()`: NFD، حذف نشانه‌ها و ʿ ʾ ‘ ’. ḍ و ẓ به z. kh→x، gh→q، sh/th→s، dh/zh→z، ch→c. حذف واکه‌ها و w/v/y و حرف تکراری و h پایانی. واژه‌های `COMMON` کنار می‌روند.
+    - پذیرش: برابری یک واژه، یا دربرگیری وقتی هر دو دست‌کم سه حرف دارند (Dāmād در mīrdāmād). کل بخش نخست، چسبیده، هم سنجیده می‌شود (Dārā Shikūh و dārāšokūh). `null` وقتی یکی از دو سو خالی است.
+    - Fihrist ā را a با ماکرون ترکیبی می‌نویسد. پیش از نرمال‌سازی، `[^\p{L}]` واژه‌ها را در نشانه‌ها می‌شکست.
+  - دلیل‌های داوری: `TWO_IN_COPY`، `NAME_DIFFERS`، `NO_NAME`، `TWO_FOR_PERSON`، `SHARED`، `TAKEN` (شناسه روی شخص دیگری در `authority_ids`)، `HAS_OTHER`.
+  - نوشتن: در یک تراکنش، `authority_ids` با `array_merge` و `saveQuietly()`، بی hook نام و تاریخ و بی ایندکس جست‌وجو. `AuditLog` با action `update`، و `old_values.authority_ids` و `new_values.corpus_fix = link-viaf (step 14.522)`. بازگشت عمومی `update` ستون را برمی‌گرداند.
+- **ادغام:** `PersonMerger` کلیدهای `authority_ids` شخص حذف‌شونده را که شخص ماندنی ندارد می‌افزاید (`new_values.added_authority_ids`). `AuditLogController::rollbackMerge` همان‌ها را با `array_diff_assoc` برمی‌دارد.
+- **آزمون:** [LinkViafCommandTest](../tests/Feature/LinkViafCommandTest.php)، ۶ آزمون و ۵۷ assertion.
+- **تمرین (`fahares_prod`، `DB_DATABASE=fahares_prod SCOUT_DRIVER=null`):**
+  - copies 322، with viaf 233، no author 55، not certain 0، given 102، review 12 people / 13 rows (NAME_DIFFERS 12، NO_NAME 1). اجرای دوم: unchanged 102. زمان ۱۳ تا ۲۰ ثانیه.
+  - بی `namesAgree`: given 106، و SHARED 5 و TWO_FOR_PERSON 2.
+  - از ۱۱۵ جفت (شخص، سرعنوان) کینگز: ۱۰۲ پذیرفته، ۱۲ رد و ۱ null. پذیرفته‌ها یکی‌یکی دیده شدند و نادرستی در آن‌ها دیده نشد. ضعیف‌ترین پذیرش‌ها تنها بر نسبت‌اند، مانند «Muḥammad ʿAbd Allāh, Nūr al-dīn, al-Shīrāzī» برای عین‌الملک شیرازی.
+- **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
+
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.
 
 ### گام ۱۴.۵۲۰: ۱۶ منبع غایب و ۵۷ شکل ارجاع
