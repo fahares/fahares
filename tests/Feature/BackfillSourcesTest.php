@@ -41,7 +41,7 @@ class BackfillSourcesTest extends TestCase
         $this->work = Work::create([
             'catalog_id' => $fankha->id, 'primary_title' => 'دیوان قدسی', 'clean_title' => 'دیوان قدسی', 'slug' => 'work-src-' . uniqid(),
             'volume_number' => 15, 'page_start' => 120, 'page_end' => 121, 'raw_text' => "● دیوان قدسی\nشعر فارسی",
-            'bibliography' => ['الذریعة 101/25 و 107/8', 'دنا 2/207'],
+            'bibliography' => ['الذریعة 101/25 و 107/8', 'فهرستگان ناشناخته 2/207'],
         ]);
         $this->manuscript = Manuscript::create([
             'work_id' => $this->work->id, 'catalog_id' => $fankha->id, 'library_id' => $this->library->id, 'shelfmark' => '1939',
@@ -223,7 +223,7 @@ class BackfillSourcesTest extends TestCase
         $this->backfill();
 
         $rows = SourceEntry::where('legacy_type', 'work_bibliography')->where('legacy_id', $this->work->id)->orderBy('sort_order')->get();
-        $this->assertSame(['الذریعة 101/25 و 107/8', 'دنا 2/207'], $rows->pluck('citation_text')->all());
+        $this->assertSame(['الذریعة 101/25 و 107/8', 'فهرستگان ناشناخته 2/207'], $rows->pluck('citation_text')->all());
 
         $dharia = Source::where('code', 'dharia')->value('id');
         $this->assertSame([$dharia, 25, 101], [$rows[0]->source_id, $rows[0]->volume_number, $rows[0]->page_start]);
@@ -233,7 +233,7 @@ class BackfillSourcesTest extends TestCase
             ['source_id' => $dharia, 'volume' => 8, 'page' => 107],
         ], $rows[0]->locations);
         $this->assertSame(SourceEntry::ROLE_CITATION, $rows[0]->role);
-        $this->assertNull($rows[1]->source_id, 'دنا is not a source of the site yet');
+        $this->assertNull($rows[1]->source_id, 'an unknown name is no source of the site (step 14.529: DENA now is one)');
     }
 
     public function test_a_second_run_changes_nothing_and_follows_the_records()

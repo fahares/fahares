@@ -21,7 +21,7 @@ class BibliographyLinksTest extends TestCase
             ['90/25', 'https://lib.eshia.ir/71602/25/90'],
             ['107/8', 'https://lib.eshia.ir/71602/8/107'],
             ['369/4', 'https://lib.eshia.ir/10984/4/369'],
-        ], $this->links('دنا 2/ 207؛ الذریعة 90/25 و 107/8؛ ریحانة الادب 369/4'));
+        ], $this->links('دنتا 2/ 207؛ الذریعة 90/25 و 107/8؛ ریحانة الادب 369/4'));
     }
 
     public function test_only_citations_is_a_line_of_source_names_and_linked_citations()
@@ -31,8 +31,8 @@ class BibliographyLinksTest extends TestCase
         $this->assertTrue(BibliographyLinks::onlyCitations('ریحانة الأدب 375/4'));
         $this->assertTrue(BibliographyLinks::onlyCitations('الذریعة، ج 15، ص 326'));
         $this->assertFalse(BibliographyLinks::onlyCitations('الذریعة 326/15 (چاپ نجف)'));
-        $this->assertFalse(BibliographyLinks::onlyCitations('الذریعة 326/15؛ دنا 1102/1'));
-        $this->assertFalse(BibliographyLinks::onlyCitations('دنا 1102/1 (8 نسخه)'));
+        $this->assertFalse(BibliographyLinks::onlyCitations('الذریعة 326/15؛ دنتا 1102/1'));
+        $this->assertFalse(BibliographyLinks::onlyCitations('دنتا 1102/1 (8 نسخه)'));
         $this->assertFalse(BibliographyLinks::onlyCitations('کتاب‌شناسی آثار فیض 138'));
     }
 
@@ -60,7 +60,7 @@ class BibliographyLinksTest extends TestCase
         ], $this->links('الذريعة 109/20 و 130/24 و 131 و 162/5 و 317'));
 
         $this->assertCount(3, $this->links('الذریعة 130/24 و 131 و 135'));
-        $this->assertSame([], $this->links('دنا 2/207 و 208'));                  // not a linked source
+        $this->assertSame([], $this->links('دنتا 2/207 و 208'));                  // not a linked source
         $this->assertCount(1, $this->links('الذریعة 509/2 رقم 1998 و 20'));      // follows a number, not a citation
         $this->assertCount(1, $this->links('الذریعة 509/2؛ 20'));                 // only «و» joins a bare page
         $this->assertCount(1, $this->links('الذریعة 13/19-15 و 20'));
@@ -69,8 +69,8 @@ class BibliographyLinksTest extends TestCase
 
     public function test_other_sources_are_not_linked_even_after_a_known_one()
     {
-        // «دنا» is not linked; Monzavi, a text source since step 13.69, opens its page text (step 13.73)
-        $this->assertSame([['549/7', url('/sources/monzavi/7/page/549')]], $this->links('دنا 1177/2؛ فهرستواره منزوی 549/7'));
+        // «دنتا» is not linked; Monzavi, a text source since step 13.69, opens its page text (step 13.73)
+        $this->assertSame([['549/7', url('/sources/monzavi/7/page/549')]], $this->links('دنتا 1177/2؛ فهرستواره منزوی 549/7'));
         // Sarkis's «معجم المطبوعات» is a text source since step 14.18; the Najaf one is another book
         $this->assertSame([['865/9', 'https://lib.eshia.ir/71602/9/865']], $this->links('الذریعة 865/9، معجم المطبوعات النجفیة 23/1'));
         $this->assertSame([], $this->links('الذریعة 287/27'));
@@ -285,9 +285,9 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame('', BibliographyLinks::note('مشار، فارسی 299/1'));
         $this->assertSame('با انتساب به قوام الدین یوسف فرزند حسن', BibliographyLinks::note('فهرستواره منزوی 663/6 با انتساب به قوام الدین یوسف فرزند حسن'));
         // a number or a printing is not a note to move; nor is a line without a citation
-        $this->assertNull(BibliographyLinks::note('دنا 1102/1 (8 نسخه)، الذریعة 2/1'));
+        $this->assertNull(BibliographyLinks::note('دنتا 1102/1 (8 نسخه)، الذریعة 2/1'));
         $this->assertNull(BibliographyLinks::note('الذریعة 403/3 (چاپ نجف)'));
-        $this->assertNull(BibliographyLinks::note('در دنا به جهت تفاوت بسیار در ثبت اثر'));
+        $this->assertNull(BibliographyLinks::note('در دنتا به جهت تفاوت بسیار در ثبت اثر'));
     }
 
     public function test_a_pairs_by_fit_source_reads_a_pair_after_its_name_in_the_one_order_that_fits()
@@ -438,7 +438,7 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([['monzavi-nuskhe', 2, 1047]], $cites('فهرست منزوی 1047/2'));
         $this->assertSame([['monzavi-nuskhe', 6, 4168]], $cites('فهرست فارسی منزوی 4168/6، مکتبة امیرالمؤمنین'));
         $this->assertSame([['monzavi-nuskhe', 6, 4090], ['monzavi-nuskhe', 6, 4215]], $cites('منزوی 4090/6 و 4215'));
-        $this->assertSame([['monzavi-nuskhe', 1, 551]], $cites('دنا 187/6، منزوی 551/1'));
+        $this->assertSame([['monzavi-nuskhe', 1, 551]], $cites('دنتا 187/6، منزوی 551/1'));
         // the فهرستواره is still its own book, also when a comma parts its name from «منزوی»
         $this->assertSame([['monzavi', 5, 3366]], $cites('فهرستواره منزوی 3366/5'));
         $this->assertSame([['monzavi', 2, 1176]], $cites('فهرستواره، منزوی 1176/2'));
@@ -512,8 +512,8 @@ class BibliographyLinksTest extends TestCase
             $this->links('الذریعة 90/25؛ طبقات اعلام الشیعه، قرن 10، ص 8؛ ریحانة الادب 369/4'));
         $this->assertSame([['source' => 'dharia', 'volume' => 25, 'page' => 90]], BibliographyLinks::citations('الذریعة 90/25؛ طبقات اعلام الشیعه، قرن 10، ص 8'));
         $this->assertSame(
-            [['text' => 'طبقات اعلام الشیعه 169/6؛ دنا 5/2']],
-            BibliographyLinks::segments('طبقات اعلام الشیعه 169/6؛ دنا 5/2')
+            [['text' => 'طبقات اعلام الشیعه 169/6؛ دنتا 5/2']],
+            BibliographyLinks::segments('طبقات اعلام الشیعه 169/6؛ دنتا 5/2')
         );
         $this->assertStringContainsString('title="دیدن برگۀ طبقات أعلام الشیعة، ج ۷، ص ۸"', (string) BibliographyLinks::html('طبقات اعلام الشیعه، قرن 10، ص 8'));
 
@@ -537,5 +537,11 @@ class BibliographyLinksTest extends TestCase
         // a page the scan lacks keeps no viewer link
         $this->assertSame([], $viewer('برگل 600/2'));
         $this->assertSame([['bregel', 2, 733]], $viewer('برگل 733/2'));
+        // step 14.529: DENA, its vol. 5 lacking pp. 1137-1192; Storey's vol. 1 in hand only to p. 58 and from p. 433
+        $this->assertSame([['dena', 2, 1097]], $viewer('دنا 1097/2'));
+        $this->assertSame([], $viewer('دنا 1150/5'));
+        $this->assertSame([['dena', 5, 1200]], $viewer('دنا 1200/5'));
+        $this->assertSame([], $viewer('استوری 200/1'));
+        $this->assertSame([['storey', 1, 454]], $viewer('استوری 454/1'));
     }
 }
