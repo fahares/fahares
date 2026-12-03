@@ -85,6 +85,17 @@ return [
             ],
         ],
     ],
+    // the Masjid-e A'zam catalogue's «به جلد 2 ص 304 رجوع شود», «به ج 1 ص 219 مراجعه شود», «به جلد 2 ص 286 همین فهرست
+    // رجوع شود» (step 14.513): a volume and page of itself, between «به» and «رجوع/مراجعه»; bounded by its own volumes'
+    // pages, as it has no entry in config('bibliography.sources')
+    'masjid-azam-ostadi' => [
+        'references' => [
+            'forms' => [
+                '(?<![\p{L}\p{M}])(?:ج|جلد)\s*(?<volume>\d{1,2})\s*[،,]?\s*ص\s*(?<page>\d{1,4})(?=\s*(?:همین\s*فهرست\s*)?(?:رجوع|مراجعه))',
+            ],
+            'cues' => '(?<![\p{L}\p{M}])به\s*$',
+        ],
+    ],
     // Tabaqat's «ذ», al-Dhari'a by the same author (step 14.103): «(ذ 243:16)» page and volume (some volume first, read in
     // the order that fits), «(ذ 4 رقم 483)» or «(ذ 150:1 رقم 720)» the entry's number in its volume, which «قم» misprints
     'tabaqat' => [

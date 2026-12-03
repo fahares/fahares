@@ -15904,3 +15904,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:**
   - `SourcePageViewTest::test_the_majlis_catalogues_copy_number_links_the_copy_and_its_treatise_line_the_work` (تازه)
   - `test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`: گسترش یافت با گلپایگانی، مروی، توصیفی که تنها نام می‌برد، و پیوند تنها روی نام.
+
+### گام ۱۴.۵۱۳: ارجاع درونی مسجد اعظم، و `own_pages` در `References`
+- **[config/page_links.php](../config/page_links.php):** `masjid-azam-ostadi.references` تعریف شد.
+  - فرم: `(?:ج|جلد)\s*(?<volume>\d{1,2})\s*[،,]?\s*ص\s*(?<page>\d{1,4})`، با نگاه به جلوی `(?:همین\s*فهرست\s*)?(?:رجوع|مراجعه)`.
+  - `cues`: `به\s*$`.
+  - کلید `bibliography` ندارد.
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php)::references():** اگر پیکربندی `bibliography` نداشته باشد، `own_pages` را می‌سازد: «جلد ⇒ [کمینۀ صفحۀ نخست، بیشینۀ صفحۀ آخر]» ردیف‌های `source_volumes` منبع مقصد. صفحۀ آخر از `page_last` می‌آید، یا از `page_first + pages_count - 1`.
+- **[References](../app/Support/PageLinks/References.php)::place():**
+  - هر جا پیش‌تر `BibliographyLinks::place` فراخوانده می‌شد، اکنون این تابع است.
+  - اگر `bibliography` باشد، همان `BibliographyLinks::place` را می‌خواند.
+  - اگر نباشد، جفت (جلد، صفحه) را در `own_pages` می‌سنجد. با `$ordered` تنها یک ترتیب را می‌آزماید، و بی آن هر دو ترتیب را.
+- **اجرا روی `fahares_prod`:**
+  - `--dry-run`: ۴۰۲ پیوند، همه با روش `page`، چون `source_items` ندارد.
+  - اجرای واقعی: «Saved 402 links».
+  - صفحۀ ۳/۲۱۴ «جلد 2 ص 517» را به `/sources/masjid-azam-ostadi/2/page/517` می‌برد.
+  - سنجش با اثرهای `source_entries`: ۳۶۸ ارجاع به همان اثر می‌رسند، ۳۵ به اثر دیگر و ۳ به صفحۀ بی‌مدخل.
+- **آزمون:** `LinkPageRefsTest::test_the_masjid_catalogues_reference_to_its_own_volume_links_the_page_its_volumes_hold`. این آزمون پنج حالت را می‌سنجد: صفحۀ بیرون از جلد، بی «رجوع»، بی «به»، صفحۀ خود، و ارجاع درست.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs masjid-azam-ostadi --only=references`. پیش از اجرا شمار ردیف‌های `source_page_links` صفحه‌های این منبع گرفته شود. امروز صفر است.
