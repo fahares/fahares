@@ -15935,7 +15935,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کاربر پرسید چرا صفحۀ Fihrist تنها نسخه‌های کینگز کالج را نشان می‌دهد. علت صفحه‌بندی بود: ۶۱۲ مأخذ، ۳۰ تا در هر صفحه، به ترتیب جلد، صفحه و `id`. ایتون از صفحۀ ۱۱ آغاز می‌شد.
   - **`SourceController::libraries`:** برای فهرست نسخه‌های منبعی که جلد ندارد (فهرست برخط)، کتابخانه‌های نسخه‌ها با شمارشان آورده می‌شوند (`[id => [name, count]]`، بزرگ‌ترین نخست). اگر کتابخانه دو یا بیشتر باشد، `?library=` فهرست را محدود می‌کند. نتیجه یک روز در کش `sources:linked-libraries:{id}` می‌ماند، و `catalogs:import-copies` پس از ورود و `--undo` آن را پاک می‌کند. کلید کش شمار (`sources:linked:…`) کتابخانه را هم دارد.
   - **`sources/show`:** کنار جست‌وجو و جلد، یک `<select data-linked-library>` با «همۀ کتابخانه‌ها» و هر کتابخانه با شمارش می‌آید. «پاک کردن» آن را هم پاک می‌کند.
-  - **آزمون:** `test_the_page_of_an_online_catalogue_of_two_libraries_narrows_its_copies_by_library`. روی `fahares_prod` با ایتون (که پس از آن برگردانده شد)، گزینه‌ها «کتابخانۀ کینگز کالج دانشگاه کمبریج (۳۲۲)» و «کتابخانۀ کالج ایتون (۲۹۰)» بودند، و گزینش ایتون تنها نسخه‌های ECOM و Pote ایتون را نشان داد.
+  - **آزمون:** `test_the_page_of_an_online_catalogue_of_two_libraries_narrows_its_copies_by_library`.
+  - **شمار کهنه (کاربر دید، ۱۲ آذر ۱۴۰۵):**
+    - صفحۀ Fihrist در تولید «از مجموع 322 نتیجه» و ۱۱ صفحه نشان می‌داد. صفحۀ ۱۱ تنها هشت قرآن ایتون داشت.
+    - علت: شمار فهرست یک روز در کش `sources:linked:md5(source|type|volume|q)` می‌ماند و پس از ورود کینگز کالج ۳۲۲ را نگه داشته بود. سرعنوان «۶۱۲ نسخه» از جای دیگری شمرده می‌شود و درست بود.
+    - **در تولید:** با `prod-run` و tinker، کلید `manuscripts` (مقدار ۳۲۲) و `works` (تهی) فراموش شد. صفحه اکنون ۶۱۲ و ۲۱ صفحه دارد.
+    - **در کد:** `SourceController::linkedVersion()` شمارۀ نسخۀ کش هر منبع است (`sources:linked-version:{id}`، همیشگی). در کلید شمار و کلید کتابخانه‌ها (`sources:linked-libraries:{id}:{version}`) می‌آید. `forgetLinked()` آن را یکی بالا می‌برد. `catalogs:import-copies` پس از ورود (منبع برخط و منبع جلد چاپی) و پس از `--undo` آن را صدا می‌زند.
+    - آزمون صفحۀ چندکتابخانه‌ای اکنون شمار را پس از هر ورود می‌سنجد (۲ و سپس ۳). روی `fahares_prod` با ایتون (که پس از آن برگردانده شد)، گزینه‌ها «کتابخانۀ کینگز کالج دانشگاه کمبریج (۳۲۲)» و «کتابخانۀ کالج ایتون (۲۹۰)» بودند، و گزینش ایتون تنها نسخه‌های ECOM و Pote ایتون را نشان داد.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-eton.json --dry-run` و بعد بی آن.
 #### گام ۱۴.۵۱۶ — برچسب «نسخه» بالانویس (۱۲ آذر ۱۴۰۵)
 - **`resources/css/app.css`، `.book-sheet__copy`:** `position: relative; top: -0.55em` به‌جای `vertical-align`، با `line-height: 1` و `font-size: 0.55em`، تا جعبۀ سطر بلندتر نشود. `display: inline-block` و `border` برداشته شد. زمینه `color-mix(cinnabar 12%)` است و در hover به ۲۲٪ می‌رسد.
