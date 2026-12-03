@@ -234,7 +234,10 @@ class SearchController extends Controller
 
         $tabCounts = $searchQuery !== '' && ! $exportLimit ? $this->tabCounts($searchQuery, $scope, $type, $results->total(), $alternatives) : [];
         $suggestion = ! $exportLimit && $results->total() === 0 && $searchQuery !== '' ? $this->getDidYouMeanSuggestion($searchQuery, $type) : null;
-        $searchLogId = $exportLimit || $engineDown ? null : $this->logSearch($request, $searchQuery, $type, $scope, $filters, $results->total(), $results->currentPage());
+        // What the direct answer shows (the entries of a catalogue page, the libraries of a number) is found too:
+        // «ذریعه ج ۳ ص ۴۰۲» is not a search that found nothing (step 14.533)
+        $found = $results->total() + ($direct ? $direct->count() : 0);
+        $searchLogId = $exportLimit || $engineDown ? null : $this->logSearch($request, $searchQuery, $type, $scope, $filters, $found, $results->currentPage());
 
         return compact('results', 'query', 'type', 'scope', 'filters', 'options', 'sortKey', 'perPage', 'direct', 'searchLogId', 'engineDown',
             'tabCounts', 'suggestion');

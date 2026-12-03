@@ -16570,3 +16570,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا روی `fahares_prod`:** «14 of 856 entries tie»؛ سپس «10 tied, 4 kept as they were, 13 author lines linked». ۱/۸۵ سرعنوان را به `/works/14211` و سطر مؤلف را به `/people/17543` می‌برد.
 - **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
+
+### گام ۱۴.۵۳۳: آمار جست‌وجو و پاسخ مستقیم
+- **[SearchStatsController](../app/Http/Controllers/Admin/SearchStatsController.php):** `empty` (کاشی و نمودار روزانه) برابر `SUM(results_count = 0 AND filters IS NULL)` است، و فهرست بی‌نتیجه‌ها `whereNull('filters')` دارد. روی تولید، همۀ ردیف‌های صفر «تاریخ» صافی داشتند (ردیف‌های ۴۱۰۲، ۵۱۸۴، ۵۵۱۴ تا ۵۵۱۸ و دیگران).
+- **[SearchController::results](../app/Http/Controllers/SearchController.php):** `logSearch` شمار `$results->total() + $direct->count()` را می‌گیرد. `DirectAnswer::count()` جمع `manuscripts`، `works`، `libraryCounts` و `items` است و `isEmpty()` از روی آن خوانده می‌شود.
+- **[DirectAnswer::pageUrl](../app/Support/DirectAnswer.php):** برای `CITATION` با `source`، `volume`، `page` و دست‌کم یک `item`، مسیر `source-pages.show` را می‌دهد. [direct-answer.blade.php](../resources/views/search/direct-answer.blade.php) سرعنوان را با آن پیوند می‌دهد. ارجاع فنخا و فهرست کتابخانه پیوندی نمی‌گیرد.
+- **آزمون:** `SearchSourcesTest::test_a_source_page_is_answered_with_its_entries_and_exported` (پیوند، `results_count = 1`، و صفحۀ بی‌مدخل بی‌پیوند)، `SearchStatsTest::test_the_stats_page_shows_frequent_empty_and_unopened_searches` (عبارت صافی‌دار صفر در فهرست نیست).
