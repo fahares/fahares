@@ -116,11 +116,15 @@ class BackfillSourcesCommand extends Command
                     + array_diff_key($had, ['config' => 1, 'images' => 1]), JSON_UNESCAPED_UNICODE),
             ] + array_intersect_key($src, array_flip(['compiler', 'publisher', 'edition_label'])));
             $stats['reference works']++;
-            $stats['volumes made'] += Sync::ensureVolumes($id, range(1, $src['volumes']), $pages['catalog'] ?? null,
-                fn ($v) => ['page_first' => $pages['first_pages'][$v] ?? ($pages ? 1 : null), 'page_last' => $pages['last_pages'][$v] ?? null], $this->dry);
+            // a volume the config gives no last page has no pages on the site (Majma vol. 4, step 14.519): no folder either
+            $paged = fn ($v) => isset($pages['catalog']) && (! isset($pages['last_pages']) || isset($pages['last_pages'][$v]));
+            $stats['volumes made'] += Sync::ensureVolumes($id, range(1, $src['volumes']), null,
+                fn ($v) => ['facsimile_code' => $paged($v) ? $pages['catalog'] : null,
+                    'page_first' => $pages['first_pages'][$v] ?? ($pages ? 1 : null), 'page_last' => $pages['last_pages'][$v] ?? null], $this->dry);
             // its volumes made before then have no pages: they take the config's folder and page range (step 14.515)
             if (isset($pages['catalog'])) {
-                foreach (DB::table('source_volumes')->where('source_id', $id)->whereNull('facsimile_code')->get(['id', 'volume_number']) as $v) {
+                foreach (DB::table('source_volumes')->where('source_id', $id)->whereNull('facsimile_code')->get(['id', 'volume_number'])
+                    ->filter(fn ($v) => $paged((int) $v->volume_number)) as $v) {
                     $stats['volumes given pages'] = ($stats['volumes given pages'] ?? 0) + 1;
                     $this->dry || DB::table('source_volumes')->where('id', $v->id)->update(['facsimile_code' => $pages['catalog'],
                         'page_first' => $pages['first_pages'][$v->volume_number] ?? 1, 'page_last' => $pages['last_pages'][$v->volume_number] ?? null,
@@ -148,8 +152,25 @@ class BackfillSourcesCommand extends Command
 
                 continue;
             }
+            // the source the group's volumes are in already (step 14.519). One made another way (sources:import-bibliography-names:
+            // Rieu, the Iraqi Academy) keeps its own title and metadata; a group source of their own was made for them. A
+            // catalogue whose volumes moved to another library (Borujerdi, 337 to 37) has a new group key and code: a second
+            // source was made for it, and its volumes went there.
+            $owners = DB::table('source_volumes')->whereIn('id', array_map(fn ($m) => $m->id, $members))->distinct()->pluck('source_id');
+            $owner = $owners->count() === 1 ? DB::table('sources')->where('id', $owners[0])->first(['id', 'code', 'metadata']) : null;
+            $had = $owner ? json_decode((string) $owner->metadata, true) ?: [] : [];
+            if ($owner && (! isset($had['group']) || isset($had['merged_codes']))) {
+                $groupSource[$key] = $owner->id;
+                isset($had['merged_codes']) && $folded[$owner->id] = ($folded[$owner->id] ?? 0) + count($members);
+                $stats['catalogue sources']++;
+
+                continue;
+            }
             // a source whose volumes moved to another library keeps the code it was made with, and is found by its group
-            $found = DB::table('sources')->where('code', $code)->value('id') ?? DB::table('sources')->where('metadata->group', $key)->value('id');
+            // (an old source that holds other volumes too is being split, and its part goes to a source of its own)
+            $whole = $owner && DB::table('source_volumes')->where('source_id', $owner->id)->count() === count($members);
+            $found = DB::table('sources')->where('code', $code)->value('id') ?? DB::table('sources')->where('metadata->group', $key)->value('id')
+                ?? ($whole ? $owner->id : null);
             $groupSource[$key] = $this->upsertSource($found ? ['id' => $found] : ['code' => $code], [
                 'kind' => Source::KIND_LIBRARY_CATALOGUE,
                 'rank' => Source::KIND_RANKS[Source::KIND_LIBRARY_CATALOGUE],

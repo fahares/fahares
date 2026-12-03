@@ -553,6 +553,10 @@ class BibliographyLinks
             return ! empty($plain['first_pages']) && count($holding) === 1 ? $holding[0] : null;
         }
         $viewer = self::sources()[$key]['viewer'] ?? [];
+        // a book of one volume with page images only: «مکتبة العلامة الحلی ص 191» (step 14.519)
+        if ($viewer && self::sources()[$key]['volumes'] === 1) {
+            return $column >= ($viewer['first_pages'][1] ?? 1) && $column <= ($viewer['last_pages'][1] ?? 0) ? 1 : null;
+        }
         if (empty($viewer['first_pages'])) {
             return null;
         }
