@@ -88,7 +88,24 @@ class DirectAnswer
 
     public function isEmpty(): bool
     {
-        return $this->manuscripts->isEmpty() && $this->works->isEmpty() && $this->libraryCounts->isEmpty() && $this->items->isEmpty();
+        return $this->count() === 0;
+    }
+
+    /** How many records the answer shows, for the search stats */
+    public function count(): int
+    {
+        return $this->manuscripts->count() + $this->works->count() + $this->libraryCounts->count() + $this->items->count();
+    }
+
+    /** The printed page the citation names, when the site holds a source with that volume's pages: /sources/dharia/3/page/402 */
+    public function pageUrl(): ?string
+    {
+        // a page with no entry is likely beyond the volume, which has no page to show
+        if ($this->kind !== self::CITATION || ! $this->source || ! $this->volume || ! $this->page || $this->items->isEmpty()) {
+            return null;
+        }
+
+        return route('source-pages.show', [$this->source->code, $this->volume, $this->page]);
     }
 
     /** Manuscripts of a library whose shelfmark is the number, or a part or variant of it: «1189»، «1189/4»، «1189 ط» */
