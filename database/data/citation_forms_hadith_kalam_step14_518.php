@@ -56,7 +56,9 @@ foreach ($forms as $citing => [$order, $cited]) {
          'volume/page' => ['volumes' => $n, 'pairs_after_name' => true, 'volume_first' => true],
          'dash volume, slash page' => ['volumes' => $n, 'pairs_after_name' => true],
          default => ['volumes' => $n],
-       },
+       // step 14.514's rule: volumes 1-7 of «فهرست دانشگاه تهران» are the Meshkat catalogue's; فهرستگان حدیث cites them
+       // (128 of its 400 fit there, page/volume), معجم التراث hardly (2 of 102)
+       } + ($citing === 'hadith-mss' && $code === 'catalogue-459301b5ba0f' ? ['volumes_in' => ['source' => 'catalogue-e745d8f70fe2', 'to' => 7]] : []),
        'notes' => match ($order) {
          'volume/page' => 'جلد پیش از صفحه، با سنجش برازش بر نسخۀ همان اثر',
          'dash volume, slash page' => 'با خط تیره جلد پیش از صفحه، با «/» صفحه پیش از جلد؛ سنجش با نام صاحب مدخل در صفحۀ ارجاع‌شده',
