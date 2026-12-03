@@ -16047,6 +16047,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - copies 322، with viaf 233، no author 55، not certain 0، given 102، review 12 people / 13 rows (NAME_DIFFERS 12، NO_NAME 1). اجرای دوم: unchanged 102. زمان ۱۳ تا ۲۰ ثانیه.
   - بی `namesAgree`: given 106، و SHARED 5 و TWO_FOR_PERSON 2.
   - از ۱۱۵ جفت (شخص، سرعنوان) کینگز: ۱۰۲ پذیرفته، ۱۲ رد و ۱ null. پذیرفته‌ها یکی‌یکی دیده شدند و نادرستی در آن‌ها دیده نشد. ضعیف‌ترین پذیرش‌ها تنها بر نسبت‌اند، مانند «Muḥammad ʿAbd Allāh, Nūr al-dīn, al-Shīrāzī» برای عین‌الملک شیرازی.
-- **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
+- **تصمیم‌ها (`--decisions`، پیش‌فرض `database/data/viaf_decisions.json`):** فهرستی از `{person_id, name, viaf, decision: accept|reject, why}`.
+  - تصمیمی که نامش با `people.name` همان شناسه برابر نیست، با هشدار کنار می‌رود (پایگاه دیگر).
+  - `reject` پیش از سنجش نام، و `accept` به‌جای آن. شمارها `accepted by decision` و `rejected by decision` هستند. بررسی‌های تعارض پس از آن همچنان اجرا می‌شوند.
+  - ۱۵ تصمیم: ۳ پذیرش (8634، 1750، 4430) و ۱۲ رد.
+  - `yusuf` از `COMMON` بیرون رفت، چون `sf` همان Ṣafī است (#198).
+  - آزمون‌های دیگر با `--decisions=` اجرا می‌شوند تا پروندۀ تولید در آن‌ها اثر نکند. اکنون ۷ آزمون و ۶۵ assertion است.
+- **تمرین دوم (`fahares_prod` = `fahares-db-20261203-162339`، با ایتون 1052):** copies 612، with viaf 396، no author 100، not certain 2، accepted 3، rejected 21، given 153، review 1 (`TWO_IN_COPY` #68264: 81958605 / 85091963). اجرای دوم: unchanged 153. migration روی این رونوشت ۰٫۱۳ ثانیه طول کشید.
+- **تولید:** `prod-run` با `php artisan fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review.tsv`. فهرست داوری از `/tmp` کانتینر به `../fahares-sources/fihrist/` برده شود.
 
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پس از batch385):** «20 forms; 124 in all». پشتیبان پیشین جدول: `../fahares-sources/backups/step13/step14_518_citation_forms_before_and_run.txt`. در سایت، hadith-mss ۱/۱۶۷ و kalam-turath ۱/۱۹۴ هر کدام ۱۰ `data-cite` دارند، با نمایشگر مرعشی ۱۵/۶۱، ملک ۱/۱۸۲ و مرعشی ۱۳/۲۰، ۸/۱۸۲، ۲/۳۵۲ و ۲/۳۵۰.

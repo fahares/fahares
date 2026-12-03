@@ -86,17 +86,17 @@ class LinkViafCommandTest extends TestCase
         $this->copy($this->work($this->person('بی‌شناسه')), null, 'person_f5738');
         $this->copy($this->work(null), '149871335');
 
-        $this->artisan('fahares:link-viaf --dry-run')->expectsOutputToContain('Dry run: nothing written')->assertSuccessful();
+        $this->artisan('fahares:link-viaf --dry-run --decisions=')->expectsOutputToContain('Dry run: nothing written')->assertSuccessful();
         $this->assertNull($gurdizi->fresh()->authority_ids);
 
-        $this->artisan('fahares:link-viaf')->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
+        $this->artisan('fahares:link-viaf --decisions=')->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
         $this->assertSame(['viaf' => '57523601'], $gurdizi->fresh()->authority_ids);
         $log = AuditLog::where('auditable_type', Person::class)->where('auditable_id', $gurdizi->id)->where('action', 'update')->sole();
         $this->assertSame(['authority_ids' => null], $log->old_values);
         $this->assertSame(Link::STEP, $log->new_values['corpus_fix']);
 
         // again: nothing changes
-        $this->artisan('fahares:link-viaf')->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
+        $this->artisan('fahares:link-viaf --decisions=')->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
         $this->assertSame(1, AuditLog::where('auditable_type', Person::class)->where('auditable_id', $gurdizi->id)->count());
     }
 
@@ -136,7 +136,7 @@ class LinkViafCommandTest extends TestCase
         $this->copy($this->work($bare), '888');
 
         $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
-        $this->artisan("fahares:link-viaf --review={$review}")->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
+        $this->artisan("fahares:link-viaf --decisions= --review={$review}")->expectsOutputToContain('0 people given a VIAF id')->assertSuccessful();
 
         foreach ([$doubtful, $first, $twice, $a, $b, $mixed, $late, $commentator, $bare] as $person) {
             $this->assertNull($person->fresh()->authority_ids, $person->name);
@@ -154,6 +154,38 @@ class LinkViafCommandTest extends TestCase
         $this->assertSame([$commentator->id], $reasons[Link::NAME_DIFFERS]->all());
         $this->assertSame([$bare->id], $reasons[Link::NO_NAME]->all());
         $this->assertCount(8, $rows);
+    }
+
+    public function test_a_reviewers_decisions_settle_the_name_check(): void
+    {
+        $shufurwa = $this->person('شفروه، عبدالمؤمن بن هبة الله', ['transliteration' => 'šaqarve, ‘abd-ol-mo’men ebn-e hebat-ol-lāh']);
+        $this->copy($this->work($shufurwa), '81975768', null, 'Iṣfahānī, ʿAbd al-Muʼmin ibn Hibat Allāh, d. 1203 or 4');
+        $commentator = $this->person('قاضی زاده رومی، موسی بن محمود', ['transliteration' => 'qāzī-zāde rūmī, mūsā ebn-e maḥmūd']);
+        $this->copy($this->work($commentator), '777', null, 'Jighmīnī, Maḥmūd ibn Muḥammad, d. -1221?');
+        $other = $this->person('دیگری', ['transliteration' => 'dīgarī']);
+        $this->copy($this->work($other), '888', null, 'Ibn Sīnā, 980-1037');
+
+        $file = sys_get_temp_dir() . '/viaf_decisions_' . uniqid() . '.json';
+        file_put_contents($file, json_encode(['decisions' => [
+            ['person_id' => $shufurwa->id, 'name' => $shufurwa->name, 'viaf' => '81975768', 'decision' => Link::ACCEPT, 'why' => 'same person'],
+            ['person_id' => $commentator->id, 'name' => $commentator->name, 'viaf' => '777', 'decision' => Link::REJECT, 'why' => 'commentary'],
+            // a decision made on another database: the name is not the person's
+            ['person_id' => $other->id, 'name' => 'نام دیگر', 'viaf' => '888', 'decision' => Link::ACCEPT, 'why' => '-'],
+        ]], JSON_UNESCAPED_UNICODE));
+        $review = sys_get_temp_dir() . '/viaf_review_' . uniqid() . '.tsv';
+
+        $this->artisan("fahares:link-viaf --decisions={$file} --review={$review}")
+            ->expectsOutputToContain('ignored: the person is «دیگری»')
+            ->expectsOutputToContain('1 people given a VIAF id')->assertSuccessful();
+
+        $this->assertSame(['viaf' => '81975768'], $shufurwa->fresh()->authority_ids);
+        $this->assertNull($commentator->fresh()->authority_ids);
+        $this->assertNull($other->fresh()->authority_ids);
+        $rows = array_slice(array_filter(explode("\n", file_get_contents($review))), 1);
+        @unlink($file);
+        @unlink($review);
+        $this->assertCount(1, $rows);
+        $this->assertStringStartsWith(Link::NAME_DIFFERS . "\t" . $other->id, $rows[0]);
     }
 
     public function test_the_person_page_links_to_viaf(): void

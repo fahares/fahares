@@ -26,6 +26,11 @@ use Illuminate\Support\Facades\DB;
  * - an id that two people would get, or that another person already has (namesakes, or a duplicate person);
  * - a person who already has another id.
  *
+ * A reviewer's decisions on such cases (--decisions, a JSON file of {person_id, name, viaf, decision, why}) settle
+ * the name check: «accept» gives the id although the names differ («Iṣfahānī» for Shufurwa), «reject» leaves the
+ * person without it and out of the review list (Fihrist names the author of the text a commentary explains). A
+ * decision whose name is not the person's (another database's ids) is ignored with a warning.
+ *
  * Every person given an id is an «update» in the audit log and can be undone there. --dry-run writes nothing;
  * --review=FILE writes the cases left for review (TSV). Safe to run again after every new Fihrist collection
  * (backlog item 181): a person who has the id is left as is.
@@ -34,7 +39,8 @@ class LinkViafCommand extends Command
 {
     protected $signature = 'fahares:link-viaf
         {--dry-run : Report only; write nothing}
-        {--review= : Write the cases left for review to this TSV file}';
+        {--review= : Write the cases left for review to this TSV file}
+        {--decisions=database/data/viaf_decisions.json : The reviewer decisions on the name check}';
 
     protected $description = 'Give the authors of the Fihrist copies their VIAF ids (step 14.522, backlog item 184)';
 
@@ -54,6 +60,10 @@ class LinkViafCommand extends Command
 
     public const NO_NAME = 'no name to compare';
 
+    public const ACCEPT = 'accept';
+
+    public const REJECT = 'reject';
+
     private array $counts = [];
 
     private array $review = [];
@@ -62,7 +72,7 @@ class LinkViafCommand extends Command
     {
         $dry = (bool) $this->option('dry-run');
         $this->counts = array_fill_keys(['fihrist copies', 'with a VIAF id', 'work of no author', 'author not certain',
-            'people given an id', 'people unchanged', 'people for review'], 0);
+            'accepted by decision', 'rejected by decision', 'people given an id', 'people unchanged', 'people for review'], 0);
         $this->review = [];
 
         $copies = DB::table('manuscripts as m')->join('works as w', 'w.id', '=', 'm.work_id')
@@ -79,6 +89,8 @@ class LinkViafCommand extends Command
             ->get(['work_id', 'person_id', 'certainty'])->groupBy('work_id');
         $people = Person::whereIn('id', $copies->pluck('author_id')->filter()->unique()->all())
             ->get(['id', 'name', 'transliteration', 'alias_transliterations', 'authority_ids'])->keyBy('id');
+
+        $decisions = $this->decisions($people);
 
         // person id => VIAF id => the copies that give it; VIAF id => the people it would go to
         $byPerson = [];
@@ -113,8 +125,18 @@ class LinkViafCommand extends Command
             if (! $person) {
                 continue;
             }
+            $decision = $decisions[$person->id][$viaf] ?? null;
+            if ($decision === self::REJECT) {
+                $this->counts['rejected by decision']++;
+
+                continue;
+            }
             $agree = self::namesAgree((string) $copy->fihrist_author,
                 array_merge([(string) $person->transliteration], array_values((array) ($person->alias_transliterations ?? []))));
+            if ($agree !== true && $decision === self::ACCEPT) {
+                $this->counts['accepted by decision']++;
+                $agree = true;
+            }
             if ($agree !== true) {
                 $reason = $agree === null ? self::NO_NAME : self::NAME_DIFFERS;
                 $unnamed[$reason][$person->id][$viaf]['copies'][] = $copy->id;
@@ -220,6 +242,37 @@ class LinkViafCommand extends Command
     }
 
     /**
+     * The decisions of the --decisions file, person id => VIAF id => accept or reject. A decision for a person who is
+     * not here or has another name is left out with a warning.
+     *
+     * @return array<int, array<string, string>>
+     */
+    private function decisions($people): array
+    {
+        $file = (string) $this->option('decisions');
+        if ($file === '' || ! is_file($file)) {
+            return [];
+        }
+        $out = [];
+        foreach ((array) (json_decode((string) file_get_contents($file), true)['decisions'] ?? []) as $d) {
+            $id = (int) ($d['person_id'] ?? 0);
+            $decision = $d['decision'] ?? null;
+            if (! in_array($decision, [self::ACCEPT, self::REJECT], true) || ! isset($d['viaf'])) {
+                continue;
+            }
+            $person = $people->get($id) ?? Person::find($id, ['id', 'name']);
+            if (! $person || trim((string) $person->name) !== trim((string) ($d['name'] ?? ''))) {
+                $this->warn("decision for #{$id} «" . ($d['name'] ?? '') . '» ignored: ' . ($person ? "the person is «{$person->name}»" : 'no such person'));
+
+                continue;
+            }
+            $out[$id][(string) $d['viaf']] = $decision;
+        }
+
+        return $out;
+    }
+
+    /**
      * The VIAF ids a copy gives its author: the number of the VIAF address, and that of Fihrist's key «person_<id>».
      *
      * @return array<int, string>
@@ -239,7 +292,7 @@ class LinkViafCommand extends Command
 
     /** Words of a name that tell no one apart (given names, «ibn», «al-»…) and of the dates, as skeletons. */
     private const COMMON = ['ibn', 'bin', 'b', 'al', 'ol', 'od', 'or', 'ad', 'ud', 'din', 'abu', 'abd', 'allah', 'muhammad', 'ali',
-        'ahmad', 'hasan', 'husayn', 'mahmud', 'umar', 'ibrahim', 'yusuf', 'musa', 'shaykh', 'mirza', 'mawlana', 'khan',
+        'ahmad', 'hasan', 'husayn', 'mahmud', 'umar', 'ibrahim', 'musa', 'shaykh', 'mirza', 'mawlana', 'khan',
         'd', 'ca', 'fl', 'active', 'century', 'cent', 'known', 'of', 'prince', 'emperor', 'india', 'hajji'];
 
     /**
