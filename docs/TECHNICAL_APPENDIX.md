@@ -16540,3 +16540,32 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - **استوری:** تنها ج ۱، ص ۱ تا ۵۸ و ۴۳۳ تا ۷۸۱.
   - **نگاشت‌ها:** `../fahares-sources/_maps_step14_529.py` و `_maps_step14_529_west.py`.
   - **جلدهای موصل و بغداد:** در `catalog_facsimiles.json` (`library_slug` تهی) آمدند، چون جلدهای فهرست‌اند. تمرین «0 created, 6 updated».
+### گام ۱۴.۵۲۸: `PageLinks\ClauseHoldings` و `holdings.reader = clauses`
+- **[ClauseHoldings](../app/Support/PageLinks/ClauseHoldings.php)::in(text, config):**
+  - متن با همان نگاشتی که `BibliographyLinks::readProse` به کار می‌برد خوانده می‌شود: ی، ک، ه، ا، بی حرکات، با نگاه داشتن جای هر نویسه.
+  - بندها با `config.clause` بریده می‌شوند. در هر بند، کلیدهای `patterns` (الگو ⇒ form) جسته می‌شوند. اگر دقیقاً یک form پیدا شود و `other` بیش از یک بار تطبیق نخورد، بند خوانده می‌شود.
+  - پس از نام کتابخانه، شماره از `(?:برقم|رقمها|رقم)\s*N(/N)?` و صفحۀ فهرست از `فهرسه(ا|ما)\s*:?\s*V / P` خوانده می‌شود. بند بی شماره کنار می‌رود.
+  - خروجی هم‌شکل `Holdings::in` است: `offset`، `span` (خود شماره)، `form`، `volume`، `page`، `shelfmark` (با رقم لاتین).
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php)::holdings():** اگر `config.reader === 'clauses'` باشد، `ClauseHoldings::in` به کار می‌رود، وگرنه `Holdings::in`. `HoldingResolver`، روش‌ها و `ENABLED` همان‌اند که بودند.
+- **[config/page_links.php](../config/page_links.php) `ahl-al-bayt.holdings`:** `reader`، `clause`، ۱۰ الگوی `patterns`، `other`، و `libraries` (form ⇒ [شهر، نام]): مرعشی، دانشگاه، رضوی، ملک، فیضیه، وزیری، ملی، مجلس، سپهسالار و الهیات مشهد.
+- **اجرا روی `fahares_prod` (`--dry-run --all`):**
+  - title+both 19، title+shelfmark 17، work+both 3، work+shelfmark 2، work+page-not-number 1. این‌ها روی هم ۴۲ پیوند ENABLED می‌شوند. این شمار پس از اصلاح `clause` است؛ پیش از آن ۴۰ بود، و دو پیوند تازه هر دو نسخۀ عکسی‌اند.
+  - title:none 16 و work:none 3 کنار ماندند.
+  - هر ۴۲ یکی‌یکی خوانده شد و همه درست بودند. اجرای واقعی پیش از اصلاح «Saved 40 links» داد. صفحۀ ۱/۳۳ «۴۶۳۸» را به `/manuscripts/27944` می‌برد.
+- **سنجش پیوند اثر (برای تصمیم بعدی):** ۸۵۶ مدخل، که ۹۳ تا عنوانی هم‌`Titles::key` با اثری دارند. از این ۹۳، ۶۵ تا تنها یک اثر دارند، و در ۱۴ تا سطر دوم مدخل مؤلف اثر را نام می‌برد (`authorHits >= 2`).
+- **آزمون:** `LinkPageRefsTest::test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings`. پیش از آن، شمار `source_page_links` با `kind = holding` در صفحه‌های أهل البيت گرفته شود. امروز صفر است.
+- **اصلاح `clause`:** در `ahl-al-bayt.holdings` و `ahl-al-bayt.contextual` (گام ۱۴.۵۲۵)، `و?ال?اخری` به `(?:و\s*)?(?:ال)?اخری` تغییر کرد. پوشش أهل البيت 1589 شد (پیش‌تر 1591). رونوشت محلی `fahares_prod` دوباره تازه شده بود، پس پروندۀ ۱۴.۵۲۵ پیش از سنجش دوباره روی آن اجرا شد.
+
+### گام ۱۴.۵۳۰: `sources:tie-items-by-title`
+- **[TieItemsByTitleCommand](../app/Console/Commands/TieItemsByTitleCommand.php):**
+  - `Titles::key` هر مدخل (`kind = entry`) با `Titles::key` عنوان اصلی و عنوان پاک هر اثر سنجیده می‌شود. آثار ۲۰٬۰۰۰تا ۲۰٬۰۰۰تا خوانده می‌شوند.
+  - مدخل بسته می‌شود اگر از آثار هم‌کلید، دقیقاً یکی `author_id` داشته باشد و `ItemMatcher::authorHits(name, سطر دوم) >= 2` باشد.
+  - **ردیف پیوند:** `source_entries` با `legacy_type = title_author_tie` و `legacy_id = item id`؛ `role` برابر entry، `origin` برابر match، `match_method` برابر `title_author_line`، `confidence` برابر 80، و `status` بررسی‌نشده؛ همراه `entry_text`، مگر آن‌که متن ویرایش شده باشد.
+  - اگر ردیف دیگری مدخل را به همان اثر بسته باشد، دست نمی‌خورد (kept). ردیفی که کسی بررسی کرده هم کنار گذاشته می‌شود.
+  - **پیوند مؤلف (`authorLinks`):** `source_page_links` با `kind = author` و `target_type` برابر Person، روی صفحۀ آغاز مدخل. `offset` برابر جای نخستین `span` در متن آن صفحه است. پیوندهای ردشده می‌مانند و باقی از نو ساخته می‌شوند.
+  - **`authorSpan`:** پس از «لل» یا «ل»، تا یکی از این‌ها: «المتوفّى»، «المتوفی»، «المعروف»، «مؤلّف»، «المولود»، «نزيل»، «من أعلام»، `.`، `(`، `[`، `:`، یا رقم. اگر بیش از ۹۰ نویسه باشد، در مرز واژه بریده می‌شود.
+  - نمایش: `book-sheet__mark--person-guess` با `data-noor="author"`.
+- **اجرا روی `fahares_prod`:** «14 of 856 entries tie»؛ سپس «10 tied, 4 kept as they were, 13 author lines linked». ۱/۸۵ سرعنوان را به `/works/14211` و سطر مؤلف را به `/people/17543` می‌برد.
+- **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».

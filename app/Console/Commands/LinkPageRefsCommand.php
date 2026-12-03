@@ -7,6 +7,7 @@ use App\Models\Manuscript;
 use App\Models\Source;
 use App\Models\SourceItem;
 use App\Models\SourcePage;
+use App\Support\PageLinks\ClauseHoldings;
 use App\Support\PageLinks\CopyResolver;
 use App\Support\PageLinks\EarlierPrinting;
 use App\Support\PageLinks\EntryResolver;
@@ -188,8 +189,10 @@ class LinkPageRefsCommand extends Command
         $forms = $resolver->forms();
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($resolver, $forms, &$links, &$count) {
-            foreach (Holdings::in($text->page->text, $forms) as $holding) {
+        $this->pages($source, function (PageText $text) use ($resolver, $forms, $config, &$links, &$count) {
+            // a bibliography that names copies in running prose, a clause each (Ahl al-Bayt, step 14.528)
+            $holdings = ($config['reader'] ?? null) === 'clauses' ? ClauseHoldings::in($text->page->text, $config) : Holdings::in($text->page->text, $forms);
+            foreach ($holdings as $holding) {
                 $holder = $text->holder($holding['offset']);
                 [$copy, $method] = $resolver->resolve($holding, $holder);
                 $count[$method] = ($count[$method] ?? 0) + 1;

@@ -61,7 +61,7 @@ class LinkCoverageTest extends TestCase
         CitationForms::forget();
         config(['page_links.ahl-test.contextual' => [
             'names' => '(?:فهرسها)', 'window' => 250,
-            'clause' => '(?<![\p{L}\p{M}])(?:نسخه|و?ال?اخری)(?![\p{L}\p{M}])',
+            'clause' => '(?<![\p{L}\p{M}])(?:نسخه|(?:و\s*)?(?:ال)?اخری)(?![\p{L}\p{M}])',
             'libraries' => [
                 'مکتبه\s+(?:ایه\s+الله\s+)?(?:السید\s+)?المرعشی' => 'فهرس مکتبة المرعشی',
                 '(?<![\p{L}\p{M}])(?:المکتبه|مکتبه|کلیه|مدرسه)(?![\p{L}\p{M}])' => '',

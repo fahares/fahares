@@ -255,6 +255,63 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame('ابراهيم الطبري ابراهيم بن احمد بن محمد الطبري', \App\Support\PageLinks\EarlierPrinting::subject(SourceItem::where('title', 'ابراهيم الطبري')->first()));
     }
 
+    public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
+    {
+        // step 14.528, with the source's own config
+        $holdings = \App\Support\PageLinks\ClauseHoldings::in(implode("\n", [
+            '٤٧ ـ الأربعون الزاهرة',
+            'نسخة في المكتبة الناصرية في لكهنو ، وهي مكتبة العلاّمة صاحب العبقات.',
+            'نسخة كتبت سنة ٨٤٩ ، في مكتبة آية الله السيّد المرعشي العامة في قم ، رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ / ٢٠٦ ، والعربي ١ / ١٥٩.',
+            // two libraries in one clause: not read; no number: not read
+            'نسخة في مكتبة ملك ثم في مكتبة الأوقاف ببغداد رقم ٥٠ ، ذكرت في فهرسها ١ / ٢.',
+            'نسخة في المكتبة المركزية لجامعة طهران ، ذكرت في فهرسها ١٦ / ٤٠٧.',
+            'وأخرى في دار الكتب الوطنية في طهران رقم ١٣٥٧ / ع ، كما في فهرسها ٩ / ٣٥٢.',
+        ]), config('page_links.ahl-al-bayt.holdings'));
+
+        $this->assertSame([
+            ['٤٦٣٨', 'مرعشی', 12, 206, '4638'],
+            ['١٣٥٧', 'ملی', 9, 352, '1357'],
+        ], array_map(fn ($h) => [$h['span'], $h['form'], $h['volume'], $h['page'], $h['shelfmark']], $holdings));
+        $text = "نسخة كتبت سنة ٨٤٩ ، في مكتبة آية الله السيّد المرعشي العامة في قم ، رقم ٤٦٣٨";
+        $this->assertSame('٤٦٣٨', mb_substr($text, \App\Support\PageLinks\ClauseHoldings::in($text, config('page_links.ahl-al-bayt.holdings'))[0]['offset'], 4));
+    }
+
+    public function test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names()
+    {
+        // step 14.530: Ahl al-Bayt's «تذكرة الخواصّ …» and «لشمس الدين أبي المظفّر يوسف بن قز أوغلي …»
+        $source = Source::create(['code' => 'ahl-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'أهل البيت']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => 'ahl-test']);
+        $person = fn (string $name) => \App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid(), 'is_author' => true]);
+        $work = fn (string $title, $author) => Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'author_id' => $author?->id, 'author_name' => $author?->name]);
+        $sibt = $person('ابن جوزی، یوسف بن قزاوغلی');
+        $tadhkira = $work('تذكرة الخواص من الامة في خصائص الائمة', $sibt);
+        // the same title by another author, and a title whose work names nobody in the line
+        $work('الأربعون الزاهرة', $person('نوری، حسین بن محمد تقی'));
+        $entries = [
+            "١٦٤ ـ تذكرة الخواصّ من الأمّة في خصائص الأئمّة\nلشمس الدين أبي المظفّر يوسف بن قز أوغلي بن عبد الله البغدادي ، المعروف بسبط ابن الجوزي ، المتوفّى ٦٥٤.",
+            "٤٧ ـ الأربعون الزاهرة\nلشمس الدين ، محمّد بن محمّد الجزري ، المتوفّى ٨٣٣.",
+        ];
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 85, 'text' => implode("\n\n", $entries)]);
+        foreach ($entries as $n => $text) {
+            $title = preg_replace('/^\S+ ـ /u', '', strtok($text, "\n"));
+            SourceItem::create(['source_id' => $source->id, 'source_volume_id' => $volume->id, 'volume_number' => 1, 'item_key' => "85#{$n}", 'position' => $n + 1,
+                'kind' => SourceItem::KIND_ENTRY, 'title' => $title, 'title_normalized' => $title, 'page_start' => 85, 'page_end' => 85, 'text' => $text]);
+        }
+
+        $this->artisan('sources:tie-items-by-title', ['source' => 'ahl-test'])->assertSuccessful();
+        $this->artisan('sources:tie-items-by-title', ['source' => 'ahl-test'])->assertSuccessful();
+
+        $ties = \App\Models\SourceEntry::where('source_id', $source->id)->get();
+        $this->assertSame([[Work::class, $tadhkira->id, 'unverified', 'title_author_line']],
+            $ties->map(fn ($e) => [$e->citable_type, $e->citable_id, $e->status, $e->match_method])->all());
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->get();
+        $this->assertSame([['author', \App\Models\Person::class, $sibt->id, 'شمس الدين أبي المظفّر يوسف بن قز أوغلي بن عبد الله البغدادي']],
+            $links->map(fn ($l) => [$l->kind, $l->target_type, $l->target_id, $l->span])->all());
+        $this->assertSame('حافظ السيوطي ، جلال الدين أبي الفضل', \App\Console\Commands\TieItemsByTitleCommand::authorSpan('للحافظ السيوطي ، جلال الدين أبي الفضل ، المتوفّى ٩١١.'));
+        $this->assertNull(\App\Console\Commands\TieItemsByTitleCommand::authorSpan('في مناقب فاطمة ، لأبي السيادة'));
+    }
+
     public function test_a_source_without_forms_is_refused()
     {
         Source::create(['code' => 'kashf', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'کشف الظنون']);
