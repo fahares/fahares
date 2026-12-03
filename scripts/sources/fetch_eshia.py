@@ -154,7 +154,11 @@ def clean(fragment):
 def extract(args):
     out = Path(args.out)
     # lines eshia's text lacks, read from the scan: {volume: {page: [{"after": paragraph, "line": text}]}}
-    fixes = json.loads(Path(args.fixes).read_text(encoding='utf-8')) if args.fixes else {}
+    fixes = {}
+    for file in args.fixes or []:
+        for vol, pages in json.loads(Path(file).read_text(encoding='utf-8')).items():
+            for pg, items in (pages.items() if isinstance(pages, dict) else []):
+                fixes.setdefault(vol, {}).setdefault(pg, []).extend(items)
     for volume in volumes(args.volumes):
         folder = raw_path(args.out, args.book, volume, 1).parent
         files = sorted(folder.glob('*.html.gz'))
@@ -166,10 +170,14 @@ def extract(args):
             lines = []
             found = blocks(gzip.open(path, 'rt', encoding='utf-8').read())
             for fix in fixes.get(str(volume), {}).get(str(page), []):
-                at = next((i for i, (_, t) in enumerate(found) if t == fix['after']), None)
+                # {"after", "line"}: a paragraph eshia lacks; {"paragraph", "text"}: one it has without its start
+                at = next((i for i, (_, t) in enumerate(found) if t == fix.get('after', fix.get('paragraph'))), None)
                 if at is None:
-                    raise SystemExit(f'fix of page {page}: no paragraph «{fix["after"]}»')
-                found.insert(at + 1, ('line', fix['line']))
+                    raise SystemExit(f'fix of page {page}: no paragraph «{fix.get("after", fix.get("paragraph"))}»')
+                if 'after' in fix:
+                    found.insert(at + 1, ('line', fix['line']))
+                else:
+                    found[at] = (found[at][0], fix['text'])
             for kind, text in found:
                 if args.end and page > args.end:
                     # the indexes after the last entry: the page's text, no entry's
@@ -226,7 +234,8 @@ def main():
     ap.add_argument('--numbered', action='store_true',
                     help="only a numbered heading opens an entry, and only above the last number; another («مخطوطاته», «ترجمته») "
                          "is a line of the entry it is in; an unmarked paragraph «N ـ title :» with the next number opens one")
-    ap.add_argument('--fixes', help='a JSON file of lines to add, read from the scan (eshia_fixes_10399.json)')
+    ap.add_argument('--fixes', action='append', help='a JSON file of lines to add or paragraphs to complete, read from the '
+                    'scan or another text of the print (eshia_fixes_10399.json); may be given more than once')
     ap.add_argument('--end', type=int, help='the last page of the entries; the pages after it (indexes) join no entry')
     args = ap.parse_args()
     global ARABIC
