@@ -16285,3 +16285,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا روی `fahares_prod`:** «Saved 435 links». کحاله ۱/۵ «۵: ۱۰۲» را به `/sources/ayan/2/110-2` می‌برد.
 - **آزمون:** `LinkPageRefsTest::test_kahhalas_citation_of_the_first_printing_of_ayan_links_the_subjects_life_in_its_part`. این آزمون سه حالت را می‌سنجد: هم‌نسبتِ دیگر در همان جزء، همان نام در جزء دیگر، و نبود نام.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs kahhala --only=earlier`. پیش از آن، شمار `source_page_links` با `kind = earlier` گرفته شود. امروز صفر است.
+
+### گام ۱۴.۵۲۴: «و» چسبیده در `BibliographyLinks::readProse` و ۲۷ منبع غایب دیگر
+- **[BibliographyLinks::readProse](../app/Support/BibliographyLinks.php):** آغاز الگوی نام از `(?<![\p{L}\p{M}])` به `(?:(?<![\p{L}\p{M}])|(?<=(?<![\p{L}\p{M}])و))` تغییر کرد. پس نام پس از «و»ی چسبیده‌ای که خود پس از حرفی نیامده، خوانده می‌شود. گروه `name` و تکه‌ای که به `segments()` داده می‌شود، هر دو بی «و» آغاز می‌شوند. «بالذریعة» و «قالوالذریعة» خوانده نمی‌شوند.
+- **[absent_sources_step14_524.php](../database/data/absent_sources_step14_524.php):** همان ساخت گام ۱۴.۵۲۰.
+  - ۲۷ منبع تازه، با `metadata.made_by = absent_sources_step14_524`.
+  - ۳۸ فرم `page_text`:
+    - برای ahl-al-bayt: ۱۸، با `volume_first` و `pairs_after_name`؛
+    - برای fuqaha: ۱۶، با `pairs_after_name`؛
+    - برای rawdat: ۴، با `pairs_after_name`.
+  - riyad و amal، که پیش‌تر ثبت شده بودند، و daw-lami و tabaqat-shafiiyya از گام ۱۴.۵۲۰، تنها فرم گرفتند.
+- **پس از اجرا (`fahares_prod`):** کل فرم‌ها 237. خوانده‌شده‌ها: ahl-al-bayt 1232، fuqaha 29317، rawdat 2516.
+- **آزمون:** `Tests\Unit\BibliographyLinksTest::test_a_source_name_is_read_after_a_waw_written_on_it`.
+- **تولید:** پس از انتشار، و پس از پروندۀ گام ۱۴.۵۱۵، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_524.php < /dev/null`. انتظار: «27 sources made, 0 left as like another; 38 forms».

@@ -740,8 +740,9 @@ class BibliographyLinks
         $number = '(?:(?:' . $volumePage . '|' . $dash . '|(?:ج\s*)?[0-9۰-۹٠-٩]+(?:\s*[\/:]\s*[0-9۰-۹٠-٩]+)?)(?:\s*[و،,]\s*(?:' . $volumePage . '|' . $dash . '|' . $pair . ')|\s*و\s*' . $bare . ')*)';
         // Monzavi's «ذریعه (3) 791/9»: the part of a volume printed in parts, whose pages run on through them
         $part = '(?:\(\s*[0-9۰-۹٠-٩]{1,2}\s*\)\s*)?';
-        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses
-        $regex = self::$proseRegex[implode('|', self::$citing)] ??= '/(?<![\p{L}\p{M}])(?<name>' . implode('|', array_map(fn ($s) => '(?:' . $s['pattern'] . ')', self::sources()))
+        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses. A name may follow a «و» written on it,
+        // «ومعجم المؤلّفين ٨ / ٢٩٦»، «والوافي بالوفيات» (step 14.524), when nothing is written on the «و»
+        $regex = self::$proseRegex[implode('|', self::$citing)] ??= '/(?:(?<![\p{L}\p{M}])|(?<=(?<![\p{L}\p{M}])و))(?<name>' . implode('|', array_map(fn ($s) => '(?:' . $s['pattern'] . ')', self::sources()))
             . ')(?![\p{L}\p{M}])\)?[\s:،,]*' . $part . $number
             . '|(?<![\p{L}\p{M}])(?<ibid>همان ?جا)[\s:،,]*' . $part . '(?<at>' . $number . ')'
             . '|(?<other>[0-9۰-۹٠-٩]+\s*\/\s*[0-9۰-۹٠-٩]+)/u';
