@@ -16070,5 +16070,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - پس از رفع، «335 copies made (140 under new works, 132 works)» و خشک دوم «335 unchanged».
   - Minasian 119 (۶۸ برگ، زیر حاشیۀ تهذیب)، Minasian 142 (۶۲ برگ، «[ادعیه]»)، Minasian 33 (۱۸۵ برگ، قرآن)، Minasian 80/2 (۸۰ر تا ۸۷پ، کلید مجموعۀ «Minasian 80»)، `/libraries/1055` و `/sources/fihrist?library=1055` پاسخ ۲۰۰ دادند.
   - `--undo`: اثرها ۷۲٬۱۲۵ و نسخه‌ها ۳۲۴٬۲۳۴، و ۶۱۲ مأخذ Fihrist ماند.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wadham.json --dry-run` و بعد بی آن.
+- **برگ‌های ۲۱ نسخۀ ایتون:** `database/data/fihrist_eton_folios_step14_521.php` شمار برگ را تنها برای نسخه‌ای می‌نویسد که `folios` آن تهی است. با `$undo = true` همان شمارها را تهی می‌کند. روی `fahares_prod`: «written: 21 of 21»، اجرای دوم «written: 0 of 21»، و `$undo` «emptied: 21 of 21».
+- **اجرا در تولید، پس از انتشار (کاربر تأیید کرد):** پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wadham.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_folios_step14_521.php < /dev/null`.
 
