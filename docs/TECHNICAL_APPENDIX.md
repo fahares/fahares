@@ -16285,6 +16285,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا روی `fahares_prod`:** «Saved 435 links». کحاله ۱/۵ «۵: ۱۰۲» را به `/sources/ayan/2/110-2` می‌برد.
 - **آزمون:** `LinkPageRefsTest::test_kahhalas_citation_of_the_first_printing_of_ayan_links_the_subjects_life_in_its_part`. این آزمون سه حالت را می‌سنجد: هم‌نسبتِ دیگر در همان جزء، همان نام در جزء دیگر، و نبود نام.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs kahhala --only=earlier`. پیش از آن، شمار `source_page_links` با `kind = earlier` گرفته شود. امروز صفر است.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «0 earlier links before»، و سپس «Saved 435 links (removed 0 of the last run, kept 0 rejected)». خروجی: `../fahares-sources/backups/step13/step14_523_earlier_links_run.txt`. در سایت، `r1178` در کحاله ۱/۵ به `/sources/ayan/2/110-2` می‌رود.
 
 ### گام ۱۴.۵۲۴: «و» چسبیده در `BibliographyLinks::readProse` و ۲۷ منبع غایب دیگر
 - **[BibliographyLinks::readProse](../app/Support/BibliographyLinks.php):** آغاز الگوی نام از `(?<![\p{L}\p{M}])` به `(?:(?<![\p{L}\p{M}])|(?<=(?<![\p{L}\p{M}])و))` تغییر کرد. پس نام پس از «و»ی چسبیده‌ای که خود پس از حرفی نیامده، خوانده می‌شود. گروه `name` و تکه‌ای که به `segments()` داده می‌شود، هر دو بی «و» آغاز می‌شوند. «بالذریعة» و «قالوالذریعة» خوانده نمی‌شوند.
