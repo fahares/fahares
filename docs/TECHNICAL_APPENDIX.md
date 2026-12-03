@@ -15907,3 +15907,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:**
   - `SourcePageViewTest::test_the_majlis_catalogues_copy_number_links_the_copy_and_its_treatise_line_the_work` (تازه)
   - `test_a_catalogue_copys_author_line_links_its_works_one_author_when_it_names_him`: گسترش یافت با گلپایگانی، مروی، توصیفی که تنها نام می‌برد، و پیوند تنها روی نام.
+
+#### گام ۱۴.۵۱۶ — برچسب «نسخه» بالانویس (۱۲ آذر ۱۴۰۵)
+- **`resources/css/app.css`، `.book-sheet__copy`:** `position: relative; top: -0.55em` به‌جای `vertical-align`، با `line-height: 1` و `font-size: 0.55em`، تا جعبۀ سطر بلندتر نشود. `display: inline-block` و `border` برداشته شد. زمینه `color-mix(cinnabar 12%)` است و در hover به ۲۲٪ می‌رسد.
+- **ناحیۀ کلیک:** `::before` با `position: absolute; inset: -0.6em -0.3em` و بی‌محتوا.
+- **آزمون:** نشانه‌گذاری HTML تغییری نکرد و آزمون‌ها همان ماندند.
