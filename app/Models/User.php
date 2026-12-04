@@ -38,6 +38,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'is_verified_scholar' => 'boolean',
             'name_kept_at' => 'datetime',
             'search_history' => 'boolean',
+            'last_active_at' => 'datetime',
         ];
     }
 
