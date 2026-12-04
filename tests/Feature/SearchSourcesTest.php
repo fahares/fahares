@@ -55,8 +55,13 @@ class SearchSourcesTest extends TestCase
         $this->item('1442', 'التحفة الرضویة', 402);
         $this->item('1450', 'تحفة الأبرار', 405);
 
-        $this->get(route('search', ['q' => 'ذریعه ج ۳ ص ۴۰۲']))->assertOk()
-            ->assertSee('الذریعة، ج ۳، ص ۴۰۲')->assertSee('التحفة الرضویة')->assertDontSee('تحفة الأبرار');
+        $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (X11; Linux x86_64) Firefox/131.0'])->get(route('search', ['q' => 'ذریعه ج ۳ ص ۴۰۲']))->assertOk()
+            ->assertSee('الذریعة، ج ۳، ص ۴۰۲')->assertSee('التحفة الرضویة')->assertDontSee('تحفة الأبرار')
+            // the heading links the printed page, and the search is not logged as one that found nothing (step 14.533)
+            ->assertSee('href="' . route('source-pages.show', [$this->source->code, 3, 402]) . '"', false);
+        $this->assertSame(1, \App\Models\SearchLog::sole()->results_count);
+        // a page with no entry links nothing
+        $this->get(route('search', ['q' => 'ذریعه ج ۳ ص ۹۹۹']))->assertOk()->assertDontSee(route('source-pages.show', [$this->source->code, 3, 999]));
 
         $csv = $this->get(route('search.export', ['type' => 'sources', 'source_id' => $this->source->id, 'format' => 'csv']))->assertOk()->streamedContent();
         $this->assertStringStartsWith("\u{FEFF}شناسه,منبع,جلد,صفحه", $csv);

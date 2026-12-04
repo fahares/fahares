@@ -59,6 +59,28 @@ class LinkMonzaviHoldingsTest extends TestCase
         $this->assertSame(629, Holdings::base('629/1'));
     }
 
+    public function test_a_copy_of_a_work_made_on_the_entrys_is_linked_when_number_and_page_both_name_it()
+    {
+        // step 14.532: «منتخب تذكرة خواص الأمة ، نسخة … رقم ٢٨٢٤ ، … فهرسها ٨ / ٢٨», whose copy is «تذكرة الخواص (منتخب)»
+        $marashi = Library::create(['city' => 'قم', 'name' => 'مرعشی', 'slug' => 'l-' . uniqid()]);
+        $work = fn (string $title) => Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (string $shelfmark, Work $w) => Manuscript::create(['work_id' => $w->id, 'library_id' => $marashi->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'sequence_number' => 1]);
+        $cited = fn (Manuscript $m, int $volume, int $page) => SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $m->id, 'source_id' => $this->source->id,
+            'volume_number' => $volume, 'page_start' => $page, 'origin' => SourceEntry::ORIGIN_FANKHA_CITATION, 'citation_text' => "[ف: {$volume}-{$page}]"]);
+        $tadhkira = $work('تذكرة الخواص من الامة في خصائص الائمة');
+        $copy('1500', $tadhkira);
+        $muntakhab = $copy('2824', $work('تذكرة الخواص (منتخب)'));
+        $cited($muntakhab, 8, 28);
+        // the number alone, with another page, does not do
+        $cited($copy('2900', $work('تذكرة الخواص (ترجمه)')), 9, 1);
+        $entry = $this->entry('تذكرة الخواصّ من الأمّة في خصائص الأئمّة', 'تذكرة الخواصّ', $tadhkira);
+        $resolver = new \App\Support\PageLinks\HoldingResolver(['مرعشی' => [['قم', 'مرعشی']]]);
+
+        $this->assertSame([$muntakhab->id, 'related+both'], (fn ($r) => [$r[0]?->id, $r[1]])($resolver->resolve(['form' => 'مرعشی', 'volume' => 8, 'page' => 28, 'shelfmark' => '2824'], $entry)));
+        $this->assertSame([null, 'work:none'], (fn ($r) => [$r[0]?->id, $r[1]])($resolver->resolve(['form' => 'مرعشی', 'volume' => 8, 'page' => 30, 'shelfmark' => '2900'], $entry)));
+        $this->assertSame([null, 'work:none'], (fn ($r) => [$r[0]?->id, $r[1]])($resolver->resolve(['form' => 'مرعشی', 'volume' => null, 'page' => null, 'shelfmark' => '2824'], $entry)));
+    }
+
     public function test_a_holding_line_links_the_copy_of_the_entrys_work()
     {
         $library = fn (string $city, string $name) => Library::create(['city' => $city, 'name' => $name, 'slug' => 'l-' . uniqid()]);

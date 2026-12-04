@@ -61,7 +61,7 @@ class LinkCoverageTest extends TestCase
         CitationForms::forget();
         config(['page_links.ahl-test.contextual' => [
             'names' => '(?:فهرسها)', 'window' => 250,
-            'clause' => '(?<![\p{L}\p{M}])(?:نسخه|و?ال?اخری)(?![\p{L}\p{M}])',
+            'clause' => '(?<![\p{L}\p{M}])(?:نسخه|(?:و\s*)?(?:ال)?اخری)(?![\p{L}\p{M}])',
             'libraries' => [
                 'مکتبه\s+(?:ایه\s+الله\s+)?(?:السید\s+)?المرعشی' => 'فهرس مکتبة المرعشی',
                 '(?<![\p{L}\p{M}])(?:المکتبه|مکتبه|کلیه|مدرسه)(?![\p{L}\p{M}])' => '',
@@ -78,6 +78,11 @@ class LinkCoverageTest extends TestCase
             $cites('نسخة في مكتبة آية الله السيّد المرعشي ، ذكرت في فهرسها ١٢ / ٢٠٦ ، والاخرى في كلية الإلهيّات في مشهد ، ذكرت في فهرسها ٣ / ٨١٢.'));
         // no library in the clause: nothing read, though one is named in an earlier clause
         $this->assertSame([], $cites('في مكتبة آية الله السيّد المرعشي. نسخة كتبت سنة ٩٦٣ ، ذكرت في فهرسها ٢ / ١٧٤'));
+        // step 14.532: a link between the library and «فهرسها» parts the line; the words before the piece are given with it
+        $this->assertSame([['١٢ / ٢٠٦', 'catalogue-marashi', 12, 206]], array_map(fn ($s) => [$s['text'], $s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_values(array_filter(\App\Support\BibliographyLinks::inProse(' ، ذكرت في فهرسها ١٢ / ٢٠٦.', 'ahl-test',
+                'نسخة كتبت سنة ٨٤٩ ، في مكتبة آية الله السيّد المرعشي العامة في قم ، رقم ٤٦٣٨'), fn ($s) => isset($s['cite'])))));
+        $this->assertSame([], array_filter(\App\Support\BibliographyLinks::inProse(' ، ذكرت في فهرسها ١٢ / ٢٠٦.', 'ahl-test'), fn ($s) => isset($s['cite'])));
         // a source without the config reads «فهرسها» as nothing
         $this->assertSame([], array_filter(\App\Support\BibliographyLinks::inProse('في مكتبة آية الله السيّد المرعشي ، ذكرت في فهرسها ١٢ / ٢٠٦', 'fankha'), fn ($s) => isset($s['cite'])));
     }

@@ -50,7 +50,7 @@ class SearchStatsController extends Controller
 
         $totals = $base()->selectRaw('COUNT(*) AS searches')
             ->selectRaw("COUNT(DISTINCT NULLIF(query, '')) AS queries")
-            ->selectRaw('SUM(results_count = 0) AS empty')
+            ->selectRaw('SUM(results_count = 0 AND filters IS NULL) AS empty')
             ->selectRaw('SUM(results_count > 0) AS answered')
             ->selectRaw('SUM(clicked_position IS NOT NULL) AS clicked')
             ->selectRaw('SUM(clicked_position = 1) AS first_clicked')
@@ -59,7 +59,7 @@ class SearchStatsController extends Controller
             ->selectRaw('COUNT(DISTINCT user_id) AS users')
             ->first();
 
-        $daily = $base()->selectRaw('DATE(created_at) AS day, COUNT(*) AS n, SUM(results_count = 0) AS empty')
+        $daily = $base()->selectRaw('DATE(created_at) AS day, COUNT(*) AS n, SUM(results_count = 0 AND filters IS NULL) AS empty')
             ->groupBy('day')->orderBy('day')->get()->keyBy('day');
         // Every day of the period, so a quiet day shows as a gap rather than disappearing
         $calendar = [];
@@ -73,7 +73,16 @@ class SearchStatsController extends Controller
             ->groupBy('query');
 
         $top = $grouped()->orderByDesc('n')->limit(30)->get();
-        $empty = $grouped()->where('results_count', 0)->orderByDesc('n')->orderByDesc('last_at')->limit(30)->get();
+        // Found nothing with the words alone: a filter that narrows «تاریخ» to a century with no copy is not a
+        // gap in the collection (step 14.533)
+        $empty = $grouped()->where('results_count', 0)->whereNull('filters')->orderByDesc('n')->orderByDesc('last_at')->limit(30)->get();
+        // Found nothing with every word, and answered with fewer (step 14.534): what the words lacked
+        $relaxed = $base()->where('query', '!=', '')->whereNotNull('relaxed')->select('query')
+            ->selectRaw('COUNT(*) AS n, ROUND(AVG(results_count)) AS results, SUM(clicked_position IS NOT NULL) AS clicks, MAX(type) AS type, MAX(relaxed) AS relaxed, MAX(created_at) AS last_at')
+            ->groupBy('query')->orderByDesc('n')->orderByDesc('last_at')->limit(30)->get();
+        // The examples under the home search box, opened as they are, counted apart from the searches
+        $examples = SearchLog::where('kind', SearchLog::KIND_EXAMPLE)->where('created_at', '>=', $since)->select('query')
+            ->selectRaw('COUNT(*) AS n, SUM(clicked_position IS NOT NULL) AS clicks')->groupBy('query')->orderByDesc('n')->get();
         // Found something, yet nobody opened any of it: the results were likely not what was sought
         $unopened = $grouped()->where('results_count', '>', 0)->havingRaw('clicks = 0 AND n >= 2')->orderByDesc('n')->limit(30)->get();
 
@@ -112,6 +121,8 @@ class SearchStatsController extends Controller
             'top' => $top,
             'empty' => $empty,
             'unopened' => $unopened,
+            'relaxed' => $relaxed,
+            'examples' => $examples,
             'tabs' => $tabs,
             'scopes' => $scopes,
             'filters' => $filters,

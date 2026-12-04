@@ -16273,7 +16273,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **شناسه‌ها:** کتابخانه #۱۰۵۳ با ۳۳۵ نسخه. منبع `fihrist` اکنون ۹۴۷ مأخذ دارد (۳۲۲ + ۲۹۰ + ۳۳۵). Minasian 33 #۳۳۵۸۹۶، Minasian 119 #۳۳۵۹۵۷، Minasian 142 #۳۳۵۹۶۸.
   - **سنجش در fahares.net:** سه نسخه، `/libraries/1053` (با نشان)، `/sources/fihrist` (با `data-linked-library`) و `/sources/fihrist?library=1053` پاسخ ۲۰۰ دادند. `storage/logs` کانتینر پرونده‌ای نداشت.
 
-
 ### گام ۱۴.۵۲۲: `people.authority_ids` و `fahares:link-viaf`
 - **migration** `2026_12_03_100001_add_authority_ids_to_people`: `json('authority_ids')->nullable()` بی `after()`، پس ستون در پایان جدول می‌نشیند. روی رونوشتی از `people` (۶۶٬۷۹۴ ردیف) `ALTER TABLE … ADD COLUMN authority_ids JSON NULL, ALGORITHM=INSTANT` پذیرفته شد. پس قید `json_valid` مانع instant نیست. migration روی `fahares_prod` در ۰٫۱۶ ثانیه انجام شد.
 - **مدل:** `Person::AUTHORITIES` (viaf، wikidata، lc: برچسب و الگوی نشانی) و `Person::authorityLinks()`. صفحۀ شخص (`people/show`) پیوندها را کنار «شناسۀ فهارس» می‌گذارد (`data-authority`).
@@ -16342,7 +16341,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `link-viaf` اکنون `$addressIds` را می‌سازد، یعنی همۀ شناسه‌های `author_viaf`. کلید وقتی پذیرفته است که در `ids` پروندۀ ویکی‌داده باشد، یا در `$addressIds`، یا تصمیم `accept` داشته باشد.
   - viaf.org با مرورگر: 314816930 = Kashfī (پذیرش #2007، تصمیم ۲۳ام). صفحه‌های 314817693، 316546587، 22020399 و 266354900 خالی ماندند، و پس از آن 314816930 هم خالی ماند. محدودیت سایت است و دور زده نشد.
   - آزمون ۱۰ و ۹۳ assertion.
-  - پس از انتشار، `link-viaf` دوباره اجرا شود. انتظار: given 1 (#2007، بی ویکی‌داده)، و `KEY_UNCONFIRMED` برای ۸ شخص.
+  - علت صفحه‌های خالی: پنل مرورگر پنهان بود (`tabs_context`: «hidden»)، و این SPA در پس‌زمینه کشیده نمی‌شود. با پنل باز، هر صفحه ۸ تا ۳۰ ثانیه طول کشید، و محتوا پایین‌تر از فرم جست‌وجو است.
+  - پذیرش برای 1663، 2047، 4883، 11958، 15511، 16796، 31521 و 40426. 40426 با `use: 1248146997279018891528` آمده، چون 12169967 به آن هدایت می‌شود.
+  - `LinkViafCommand::$uses`: `use` یک تصمیم `accept` در `decisions()` خوانده می‌شود. پیش از `$byPerson` همان شناسه جای `$viaf` می‌نشیند. آزمون ۱۰ و ۹۴ assertion.
+- **اجرای دوم تولید (۱۲ آذر ۱۴۰۵، پس از انتشار ۳۹۴، 008f1711):**
+  - `viaf_decisions.json` روی سرور همان پرونده بود: md5 `82f1b24f…`، ۳۱ تصمیم.
+  - **پشتیبان کامل:** با `ssh fahares-server`، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_522_viaf2_20261203_2047.sql.gz`. حجم ۴۳۷٬۵۱۷٬۵۳۱ بایت، `gzip -t` درست، خط پایانی «Dump completed»، md5 `89e602c0fa0071ce035b0992e2b52858`، ۷۸ جدول. روی میزبان می‌ماند.
+  - **اجرا:** `prod-run` با `fahares:link-viaf --dry-run`، سپس بی آن با `--review=/tmp/viaf-review-2.tsv`. هر دو یکسان بودند:
+    - copies 947، with viaf 590، no author 124، not certain 5، accepted 27، rejected 23
+    - **given 9**، wikidata 0، lc 0، lc_label 0، unchanged 185، **review 0** (فهرست تنها سطر سرستون داشت)
+  - **وارسی:** ۱۹۴ شخص `authority_ids` دارند و ۹ ردیف تازۀ `audit_logs` ثبت شد (۱۹۴ در کل). #2007 = 314816930، #40426 = 1248146997279018891528، #1663 = 16145304708378611094. صفحۀ fahares.net/people/2007 پیوند `data-authority="viaf"` دارد. در `/tmp` کانتینر پرونده‌ای نماند.
 
 ### گام ۱۴.۵۲۳: `PageLinks\EarlierPrinting` و بخش `earlier` در `sources:link-page-refs`
 - **[config/page_links.php](../config/page_links.php):** `kahhala.earlier` = `[source => ayan, printing => parts, forms => […]]`. فرم: «[اأ]ع[يی]ان ال[شس][يی]ع[ةه]» و پس از آن `(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})`.
@@ -16402,6 +16410,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - پوشش: cites 1591 (از 1232)، unread_pairs 977.
 - **آزمون:** `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`. این آزمون چهار حالت را می‌سنجد: کتابخانۀ بند، کتابخانۀ ناموجود در بند بعدی، بند بی کتابخانه، و منبع بی پیکربندی.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/citation_forms_ahl_al_bayt_step14_525.php < /dev/null`. انتظار: «26 sources made, 1 left as like another; 44 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «26 sources made, 1 left as like another; 44 forms; 280 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_525_sources_forms_before_and_run.txt`. در سایت، `ahl-al-bayt/1/page/33` نمایشگر `marashi` 12/206 را باز می‌کند.
 
 ### گام ۱۴.۵۲۶: انجمن پادشاهی آسیایی (`fihrist-ras.json`)؛ عنوان از پرونده‌های مرجع؛ عنوان فارسی برای عنوان لاتین
 - **پرونده‌ها:** `../fahares-sources/fihrist/ras/` (۶۵۲ XML، ۶۹۴ قلم)، `authority/` (`works_base.xml` و `persons_base.xml` از commit `53baa404`)، `authority.py`، `apply_titles.py`، `ras-latin-titles.tsv` و `ras-latin-titles-fa.tsv`، `overrides-ras.tsv` (۷۹ تصمیم)، `translit_match.py` (آزموده و کنار گذاشته)، و `ras-entries.raw.json` و `ras-entries.json`.
@@ -16482,3 +16491,190 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - خشک: «create: 450 copies (187 under existing works, 263 under new works, 244 works)». اجرا: «450 copies made (263 under new works, 244 works)» در ۱۹ ثانیه. خشک دوم «450 unchanged».
   - `--undo`: «undo: 450 copies»، «library removed». ادغام‌ها در رونوشت ماندند، چنان‌که در تولید خواهند بود.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan tinker database/data/fihrist_ras_twins_step14_531.php < /dev/null` (JSON آن در `../fahares-sources/fihrist/` نگه داشته شود)، `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-birmingham.json --dry-run < /dev/null`، سپس بی `--dry-run`. لوگو: `../fahares-sources/library-logos/birmingham.png`.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل (`< /dev/null` کنار `docker exec`، پیش از `|`)، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-ras.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_date_step14_526.php < /dev/null`.
+
+### گام ۱۴.۵۲۷: سزگین، `viewer.map` و `sezgin_pages.json`
+- **پرونده‌ها (خزانه‌ها 121، `../fahares-sources/sezgin/unpacked/`):** برگ = صفحۀ عربی در همۀ پرونده‌ها.
+
+  | ج فنخا (GAS) | پرونده | چاپ | برگ | صفحۀ آلمانی حاشیه | کد تصویر |
+  |---|---|---|---|---|---|
+  | ۱ | tta0101 تا tta0104 | جامعة الإمام ۱۴۱۱ق | ۵۰۷، ۳۰۹، ۳۹۹، ۵۸۴ | ۶–۲۳۲، ۲۳۷–۳۸۹، ۳۹۴–۵۸۶، ۵۸۹–۶۷۶ | `sezgin`، `sezgin-p2` تا `-p4`، `v01` |
+  | ۲ | tta0201 تا tta0205 | جامعة الإمام | ۱۷۶، ۳۷۳، ۲۶۹، ۲۸۹، ۳۳۰ | ۳–۱۰۷، ۱۰۹–۳۱۳، ۳۱۶–۴۷۳، ۴۷۴–۶۵۰، ۶۵۱–۷۰۵ | `sezgin`، `sezgin-p2` تا `-p5`، `v02` |
+  | ۴ | tta0400 | جامعة الملک سعود ۱۴۰۶ق | ۶۰۱ | ۴–۳۴۶ (نمایه از برگ ۵۱۴، به صفحۀ آلمانی) | `sezgin/v04` |
+  | ۵ | tta0500 | جامعة الملک سعود ۱۴۲۳ق | ۶۱۸ | ۲–۴۱۵، رقم عربی با «ص» | `sezgin/v05` |
+  | ۶ | tta0600 | جامعة الملک سعود ۱۴۲۹ق | ۷۷۸ | ۳–۳۱۰، رقم عربی با «ص» | `sezgin/v06` |
+  | ۸ | tta0800 | جامعة الإمام ۱۴۰۸ق | ۷۲۸ | ۱–۲۶۲ | `sezgin/v08` |
+
+  tta0300 «مجموعات المخطوطات العربیة» است، نه ج ۳ (طب)، که تنها پیش‌گفتار ۱۵ برگی آن (tta0300p) هست. ج ۷، ۹ و ۱۰ نیستند.
+- **حاشیه‌ها (`../fahares-sources/sezgin/margins/`):**
+  - `marks.py` هر لکۀ بیرون از قاب متن را در ۱۵۰ dpi جدا می‌کند.
+  - `glyphs.py` و `ocr.py` رقم‌ها را با نمونه‌های برچسب‌خورده می‌خوانند (`labels/`: base برای ج ۴، imam برای ج ۱، ۲ و ۸، arabic برای ج ۵ و ۶). «ص» پس از رقم عربی کنار می‌رود.
+  - `seq.py` بلندترین زنجیرۀ فزاینده را می‌گیرد. `align.py` شماره‌های افتاده را با هم‌ترازی پویا به لکه‌های میان دو حلقه می‌دهد.
+  - `final.py` دو اصلاح دستی (ج ۱: ۱۵۳؛ ج ۲: ۱۷۲ و ۱۷۳) و درون‌یابی شماره‌های مانده را می‌افزاید. خروجی `german_margins.json` است: `{file: {german: [leaf, how, y]}}`.
+  - **درون‌یابی‌شده:** ج ۱: ۵۲ از ۶۶۱؛ ج ۲: ۴۲؛ ج ۴: ۱۴؛ ج ۵: ۱۹۲ از ۴۱۴؛ ج ۶: ۱۰۲ از ۳۰۸؛ ج ۸: ۱۵.
+  - **وارسی:** همۀ ۳۳۰ خوانش ج ۴ و ۹۳ پرشدۀ ج ۱، ۲ و ۸ روی تصویر دیده شدند. دو پرشدۀ نادرست اصلاح شد.
+- **سنجش ارجاع‌ها:** `fankha_citations_prodcopy.tsv`، و `results/*.json` از پنج زیرعامل که دو صفحۀ نامزد هر ارجاع را دیدند.
+  - ج ۴: آلمانی تا ۲۹۹ و ۳۱۴؛ عربی ۳۰۶–۴۴۶.
+  - ج ۱، ۲، ۵، ۶ و ۸: آلمانی، جز ۱۰۷/۱ (یکی از دو اثر)، ۴۵۴/۱، ۴۳۰/۸ و ۴۳۳/۸.
+- **[scripts/sources/sezgin_page_map.py](../scripts/sources/sezgin_page_map.py):** `database/data/sezgin_pages.json` را می‌سازد: `{volume: {cited page: [catalog, Arabic page]}}`.
+  - برای هر صفحۀ آلمانی، برگه‌ای که بیشترِ آن صفحه را دارد. این از جای شمارۀ آن صفحه و شمارۀ بعدی روی برگ حساب می‌شود.
+  - در جلد یک‌بخشی، صفحه‌های پس از پایان آلمانی خودِ صفحۀ عربی‌اند.
+  - `ARABIC` و `NONE` همان قاعدۀ بالا را دارند.
+- **کد:**
+  - **`config/bibliography.php`:** ردیف `sezgin` با `viewer.map` و `viewer.parted`. `last_pages` بازۀ صفحه‌های ارجاع‌پذیر است (۶۷۶، ۷۰۵، ۶۰۱، ۶۱۸، ۷۷۸، ۷۲۸)، نه برگ‌های پوشۀ `sezgin`.
+  - **`BibliographyLinks::mappedPage` و `mappedViewer`:** `pageLink` برای viewer با `map` تنها نگاشت را می‌خواند. جزئیات viewer `cited` و `printed` هم دارد («جزء ۳، ص ۲۹۱ چاپ عربی»).
+  - **`SourceEntry::viewer`:** همان نگاشت.
+  - **`works/show.blade.php`:** سرعنوان کارت برگه صفحۀ ارجاع‌شده را دارد. فیلد پیشنهاد نشانی تنها وقتی هست که `bibliographyPageField` آن را بشناسد.
+  - **`SuggestionRegistry::bibliographyPageField`:** برای منبع نگاشت‌دار تهی است. پیش از این، کد تصویری که منبعی در config ندارد (`sezgin-p3`) صفحۀ اثر را با خطای ۵۰۰ می‌شکست. نشانی تازه هم نمی‌توانست به ارجاع آلمانی بازنویسی شود.
+- **تصویر:** `extract_edition_pages.py --offset 0 --width 1100 --mupdf`، بی برش، تا حاشیه بماند. ۵٬۹۶۱ پرونده، ۴۸۴ مگابایت، در `storage/app/public/catalogs/sezgin*` نسخۀ اصلی.
+- **آزمون:** `Tests\Unit\BibliographyLinksTest::test_sezgin_citations_open_the_arabic_page_their_german_page_is_on` و `Tests\Feature\SezginPagesTest` (۳ آزمون).
+- **تمرین روی `fahares_prod`:**
+  - رونوشت در میانۀ کار، ساعت ۲۰:۲۲، از پشتیبان ۱۹:۴۱ تازه شد، پس اجرا تکرار شد.
+  - `sources:backfill --only=registry`: «volumes given pages 6». اجرای دوم بی آن سطر بود.
+  - `SourceEntry::viewer`: ج ۱ ۱۶ از ۱۶، ج ۲ ۱۳ از ۲۰، ج ۴ ۵۸ از ۵۹، و ج ۵، ۶ و ۸ همه. ج ۳ و ۷ هیچ.
+  - ۵۰ صفحۀ اثر تصادفی پاسخ ۲۰۰ دادند.
+  - `sources:link-coverage sezgin` چیزی نمی‌شمارد، چون منبع متن صفحه ندارد.
+- **`/cite` برای بخش‌ها (پس از اجرای تولید، به خواست کاربر):** `CiteController` کد `X-pN` را که در `source_volumes` نیست، جلدِ کد `X` با بخش N می‌خواند. پیش از این، دکمۀ «ارجاع» نمایشگر در بخش‌های ۲ تا ۵ پاسخ ۴۰۴ می‌داد. `SourceReference` آرگومان `part` گرفت: «ج ۱، جزء ۳، ص ۲۹۱». جلدهای `viewer.parted` در بخش ۱ هم «جزء ۱» می‌گیرند. آزمون: `SezginPagesTest::test_the_viewers_citation_of_a_page_of_a_later_part_names_the_part`.
+- **تولید:**
+  1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹. **انجام شد (۱۲ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/sezgin/send.sh`، شش جریان. یک جریان `sezgin-p4` ۳۵ دقیقه بی‌حرکت ماند. پس از کشتن آن، دور دوم مانده را فرستاد. اکنون هر جریان `timeout 300` و `ServerAliveInterval` دارد. پس از آن، فهرست نام و اندازۀ هر پنج پوشه در دو سو یکسان بود (۵٬۹۶۱ پرونده).
+  2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
+     **انجام شد (۱۳ آذر ۱۴۰۵، پس از batch398، به تأیید کاربر):**
+     - **پشتیبان:** ردیف‌های `sources`، `source_volumes` و `catalog_volumes` در `../fahares-sources/backups/step13/step14_527_sources_volumes_before.json` (md5 `0827abcf6b3a5b7c8e5c6ef12e171049`).
+     - **اجرای آزمایشی:** «volumes given pages 33». ۶ جلد سزگین بودند و ۲۷ جلد از منابع گام ۱۴.۵۲۹: dena ۱۲، اوقاف موصل و بغداد هر کدام ۳، brockelmann-suppl ۳، dhakhair ۲، brockelmann ۲، musawwara ۱ و storey ۱. تصویر همه روی سرور بود. کاربر گفت همه با هم اجرا شوند.
+     - **اجرای اصلی:** «volumes given pages 33». اجرای آزمایشی دوم هنوز ۶ جلد داشت: اوقاف موصل و بغداد. این دو فهرست کتابخانه‌اند و `facsimile_code` جلدشان در هر اجرا از `catalog_volumes` بازنویسی می‌شود. پس `catalogs:set-facsimiles` گام ۱۴.۵۲۹ لازم است.
+     - **وارسی در fahares.net:** صفحه‌های اثر ۵۳۰۹۴ (۲۴۶/۴ به ۳۴۴)، ۷۹۳۶ (۵۴۰/۱ به جزء ۳ ص ۲۹۱)، ۵۱۳۹۶، ۱۶۶۵۹ و ۵۸۳۲۱ برگه دارند. ۵۷۳۶۴ (فقه زیدی، ۲۸۹/۲) برگه ندارد. تصویرها و `api/page-images/sezgin-p3/1` پاسخ ۲۰۰ دادند، و `laravel.log` خطایی نداشت.
+
+### گام ۱۴.۵۲۸: `PageLinks\ClauseHoldings` و `holdings.reader = clauses`
+- **[ClauseHoldings](../app/Support/PageLinks/ClauseHoldings.php)::in(text, config):**
+  - متن با همان نگاشتی که `BibliographyLinks::readProse` به کار می‌برد خوانده می‌شود: ی، ک، ه، ا، بی حرکات، با نگاه داشتن جای هر نویسه.
+  - بندها با `config.clause` بریده می‌شوند. در هر بند، کلیدهای `patterns` (الگو ⇒ form) جسته می‌شوند. اگر دقیقاً یک form پیدا شود و `other` بیش از یک بار تطبیق نخورد، بند خوانده می‌شود.
+  - پس از نام کتابخانه، شماره از `(?:برقم|رقمها|رقم)\s*N(/N)?` و صفحۀ فهرست از `فهرسه(ا|ما)\s*:?\s*V / P` خوانده می‌شود. بند بی شماره کنار می‌رود.
+  - خروجی هم‌شکل `Holdings::in` است: `offset`، `span` (خود شماره)، `form`، `volume`، `page`، `shelfmark` (با رقم لاتین).
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php)::holdings():** اگر `config.reader === 'clauses'` باشد، `ClauseHoldings::in` به کار می‌رود، وگرنه `Holdings::in`. `HoldingResolver`، روش‌ها و `ENABLED` همان‌اند که بودند.
+- **[config/page_links.php](../config/page_links.php) `ahl-al-bayt.holdings`:** `reader`، `clause`، ۱۰ الگوی `patterns`، `other`، و `libraries` (form ⇒ [شهر، نام]): مرعشی، دانشگاه، رضوی، ملک، فیضیه، وزیری، ملی، مجلس، سپهسالار و الهیات مشهد.
+- **اجرا روی `fahares_prod` (`--dry-run --all`):**
+  - title+both 19، title+shelfmark 17، work+both 3، work+shelfmark 2، work+page-not-number 1. این‌ها روی هم ۴۲ پیوند ENABLED می‌شوند. این شمار پس از اصلاح `clause` است؛ پیش از آن ۴۰ بود، و دو پیوند تازه هر دو نسخۀ عکسی‌اند.
+  - title:none 16 و work:none 3 کنار ماندند.
+  - هر ۴۲ یکی‌یکی خوانده شد و همه درست بودند. اجرای واقعی پیش از اصلاح «Saved 40 links» داد. صفحۀ ۱/۳۳ «۴۶۳۸» را به `/manuscripts/27944` می‌برد.
+- **سنجش پیوند اثر (برای تصمیم بعدی):** ۸۵۶ مدخل، که ۹۳ تا عنوانی هم‌`Titles::key` با اثری دارند. از این ۹۳، ۶۵ تا تنها یک اثر دارند، و در ۱۴ تا سطر دوم مدخل مؤلف اثر را نام می‌برد (`authorHits >= 2`).
+- **آزمون:** `LinkPageRefsTest::test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings`. پیش از آن، شمار `source_page_links` با `kind = holding` در صفحه‌های أهل البيت گرفته شود. امروز صفر است.
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`، پشت batch396):** «0 holding/author links before»، و سپس «Saved 42 links». خروجی: `../fahares-sources/backups/step13/step14_528_530_run.txt`.
+- **اصلاح `clause`:** در `ahl-al-bayt.holdings` و `ahl-al-bayt.contextual` (گام ۱۴.۵۲۵)، `و?ال?اخری` به `(?:و\s*)?(?:ال)?اخری` تغییر کرد. پوشش أهل البيت 1589 شد (پیش‌تر 1591). رونوشت محلی `fahares_prod` دوباره تازه شده بود، پس پروندۀ ۱۴.۵۲۵ پیش از سنجش دوباره روی آن اجرا شد.
+
+### گام ۱۴.۵۲۹: دنا، و تصویر هفت منبع از archive.org
+- **دنا (`../fahares-sources/dena/`، از `dena.rar` کاربر، md5 در `MD5SUMS`):**
+  - **پرونده‌ها:** ۱۲ PDF با لایۀ متن (Acrobat Distiller؛ ج ۵ با Distiller 4 و قلم‌های ZarNormalPS بی ToUnicode).
+  - **فاصلۀ برگ:** برگ = صفحه + ۶ در ج ۱ تا ۱۰، و برگ = صفحه در ج ۱۱ و ۱۲ (نمایۀ مؤلفان و کاتبان). ج ۵ ص ۱۱۳۷ تا ۱۱۹۲ را ندارد: برگ ۱۱۴۲ = ص ۱۱۳۶ و برگ ۱۱۴۳ = ص ۱۱۹۳ (`dena/make_map.py`).
+  - **صفحۀ پایانی جلدها:** ۱۱۴۹، ۱۲۱۰، ۱۱۵۱، ۱۲۸۹، ۱۲۹۶، ۱۲۸۷، ۱۲۷۲، ۱۲۹۳، ۱۲۶۶، ۱۲۶۰، ۱۳۸۰ و ۱۱۴۳.
+  - **سنجش چاپ:** ۴۰۰ ارجاع تصادفی فنخا سنجیده شد. در ج ۱ تا ۴ و ۶ تا ۹، ۳۲۱ عنوان در همان صفحه بود، ۳ در صفحۀ کنار، و ۲۱ نبود (بیشتر نوشتار دیگر عنوان).
+  - **تصویر:** `--crop 0.17,0.13,0.82,0.84`، و برای ج ۵ `0.08,0.07,0.90,0.92`، با پهنای ۱۰۰۰؛ ۱۴٬۹۴۰ صفحه و ۱٫۹ گیگابایت.
+  - **متن:**
+    - `pdftotext` بی گزینه دو ستون را در هم می‌ریزد، و `-layout` آن‌ها را کنار هم می‌گذارد.
+    - `pdf_text_pages.py --columns 2` با `-bbox-layout` هر سطر را به ستون میانه‌اش می‌برد، ستون راست را پیش از چپ می‌خواند و واژه‌ها را راست به چپ می‌چیند.
+    - هر واژۀ عربی‌خط در جعبه وارونه است. نخست برگردانده و سپس NFKC می‌شود، تا «لا» به «ال» بدل نشود. کروشه و پرانتز قرینه می‌شوند. نوار سرصفحه که شمارۀ صفحه را دارد کنار می‌رود.
+    - نتیجه ۱۳٬۶۳۴ صفحه است، با `vNN.jsonl.gz`.
+  - **پیکربندی (`config/bibliography.php`):** `viewer` و `text`. `text` ج ۵ را ندارد.
+  - **تمرین روی `fahares_prod`:**
+    - registry ۱۲ جلد را با `dena` و بازۀ صفحه پر کرد، بی منبع تازه.
+    - `import-pages` ۱۱ جلد را وارد کرد («… pages saved»).
+    - «دنا 1097/2» به ج ۲ ص ۱۰۹۷ می‌رود، و «دنا 1150/5» که در پرونده نیست پیوند ندارد.
+    - `link-coverage dena` (۸۰۰ صفحه): ارجاع‌های درون دنا («[ف: ۵ - ۳۸۲]»، «نشریه: ۳ - ۳۶۱») هنوز خوانده نمی‌شوند. مورد ۱۸۶.
+- **جست‌وجوی بیرونی:**
+  - **روش:** زیرعامل با WebSearch و API فرادادۀ archive.org جست. دانلود با `curl` از `archive.org/download` بود، و هر جلد با دیدن شمارۀ صفحه و عنوان چند ارجاع سنجیده شد.
+  - **سنجش، به ترتیب ارجاع‌های روی برگه در رونوشت:**
+    - **اوقاف موصل (`waq44213`، ۹ جلد):** ج ۲ و ۴ برگ = صفحه. ج ۵ برگ = صفحه تا ۳۸۰ و از ۳۸۷ صفحه − ۲. ۳۹۸ از ۴۲۹.
+    - **اوقاف بغداد (`Awqaf-baghdad`):** ج ۱ و ۲ برگ = صفحه. ج ۴ تا ۳۶۸ برگ = صفحه و از ۳۷۱ صفحه + ۱. ۲۸۴ از ۲۸۷.
+    - **ذخائر (`FP155367`):** صفحه‌شماری پیوسته، و ج ۲ از ص ۶۳۶. ۱۰۲ از ۱۰۲.
+    - **فؤاد سید (`1-0538`):** برگ = صفحه + ۸ از ص ۱۵. ۵۴ از ۵۵.
+    - **بروکلمان ۰۰ و ۰۳:**
+      - ج ۱ ص ۴۱ و ۱۲۷ را ندارد، و پنج بستۀ ده‌صفحه‌ای در آن دو بار اسکن شده است. نخستین نسخۀ هر بسته گرفته شد.
+      - ج ۲ برگ = صفحه + ۲۰. ۱۳۳ از ۱۳۸.
+      - فنخا «466/2» و «492/2» را از ذیل ۲ آورده است.
+    - **ذیل بروکلمان (DLI):** +۲۳، +۲۳ و +۱۷. ۱۶۴ از ۱۶۴.
+    - **استوری:** تنها ج ۱، ص ۱ تا ۵۸ و ۴۳۳ تا ۷۸۱.
+  - **نگاشت‌ها:** `../fahares-sources/_maps_step14_529.py` و `_maps_step14_529_west.py`.
+  - **جلدهای موصل و بغداد:** در `catalog_facsimiles.json` (`library_slug` تهی) آمدند، چون جلدهای فهرست‌اند. تمرین «0 created, 6 updated».
+- **پروداکشن (۱۳ آذر ۱۴۰۵، پس از انتشار، به تأیید کاربر «منتشر شد، اجرا کن»):**
+  - **تصویرها:** پیش‌تر با `tar | ssh fahares-app` فرستاده شده بودند: دنا ۱۴٬۹۴۰، موصل ۱٬۲۸۵، بغداد ۲٬۰۵۵، ذخائر ۱٬۰۷۸، فؤاد سید ۵۵۳، بروکلمان ۱٬۲۳۹، ذیل ۳٬۳۵۱ و استوری ۴۰۶. فهرست نام و اندازۀ دو سو یکسان است.
+  - **`sources:backfill --only=registry`:** جلسۀ گام سزگین (۱۴.۵۲۷) آن را در ۱۸:۴۲ اجرا کرد («volumes given pages 33»، ۲۷ تا از این گام)، با پشتیبان پیشین `../fahares-sources/backups/step13/step14_527_sources_volumes_before.json`. جلدهای دنا، بروکلمان، ذیل، ذخائر، استوری و فؤاد سید هم صفحه گرفتند، پس اجرای دوباره لازم نبود.
+  - **پشتیبان:** همۀ ردیف‌های `sources`، `source_volumes` و `catalog_volumes`، پس از همان اجرا. پرونده `../fahares-sources/backups/step13/step14_529_sources_volumes_before.json` است (md5 `e30c9d99b65a0930570c10d88d78b319`).
+  - **`catalogs:set-facsimiles`:** نخست اجرای آزمایشی، سپس اجرای اصلی؛ «0 created, 6 updated, 278 unchanged».
+  - **`sources:import-pages dena … --volume=N`:** ۱۱ جلد و ۱۳٬۶۳۴ صفحه، هر پرونده در قفل `prod-run` فرستاده و از `/tmp` پاک شد.
+  - **وارسی:**
+    - `api/page-images` بازۀ جلدها را می‌دهد: دنا ج ۵ با بخش‌های ۱–۱۱۳۶ و ۱۱۹۳–۱۲۹۶، بروکلمان ج ۱ بی ص ۴۱ و ۱۲۷، و استوری ۱–۵۸ و ۴۳۳–۷۸۰.
+    - `/sources/dena/2/page/1097` متن صفحه را دارد.
+    - صفحه‌های اثر ۱۴۴۳۵، ۴۱۵۷۴، ۳۳۸۸۹، ۱۹۳۸۰ و ۹۵۶۴ پیوند برگۀ دنا، موصل و بغداد را دارند.
+    - `laravel.log` خطایی ندارد.
+
+### گام ۱۴.۵۳۰: `sources:tie-items-by-title`
+- **[TieItemsByTitleCommand](../app/Console/Commands/TieItemsByTitleCommand.php):**
+  - `Titles::key` هر مدخل (`kind = entry`) با `Titles::key` عنوان اصلی و عنوان پاک هر اثر سنجیده می‌شود. آثار ۲۰٬۰۰۰تا ۲۰٬۰۰۰تا خوانده می‌شوند.
+  - مدخل بسته می‌شود اگر از آثار هم‌کلید، دقیقاً یکی `author_id` داشته باشد و `ItemMatcher::authorHits(name, سطر دوم) >= 2` باشد.
+  - **ردیف پیوند:** `source_entries` با `legacy_type = title_author_tie` و `legacy_id = item id`؛ `role` برابر entry، `origin` برابر match، `match_method` برابر `title_author_line`، `confidence` برابر 80، و `status` بررسی‌نشده؛ همراه `entry_text`، مگر آن‌که متن ویرایش شده باشد.
+  - اگر ردیف دیگری مدخل را به همان اثر بسته باشد، دست نمی‌خورد (kept). ردیفی که کسی بررسی کرده هم کنار گذاشته می‌شود.
+  - **پیوند مؤلف (`authorLinks`):** `source_page_links` با `kind = author` و `target_type` برابر Person، روی صفحۀ آغاز مدخل. `offset` برابر جای نخستین `span` در متن آن صفحه است. پیوندهای ردشده می‌مانند و باقی از نو ساخته می‌شوند.
+  - **`authorSpan`:** پس از «لل» یا «ل»، تا یکی از این‌ها: «المتوفّى»، «المتوفی»، «المعروف»، «مؤلّف»، «المولود»، «نزيل»، «من أعلام»، `.`، `(`، `[`، `:`، یا رقم. اگر بیش از ۹۰ نویسه باشد، در مرز واژه بریده می‌شود.
+  - نمایش: `book-sheet__mark--person-guess` با `data-noor="author"`.
+- **اجرا روی `fahares_prod`:** «14 of 856 entries tie»؛ سپس «10 tied, 4 kept as they were, 13 author lines linked». ۱/۸۵ سرعنوان را به `/works/14211` و سطر مؤلف را به `/people/17543` می‌برد.
+- **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
+
+### گام ۱۴.۵۳۲: پیش‌زمینۀ سطر در `PrintedPage::inline` و `HoldingResolver::related`
+- **[PrintedPage::inline](../app/Support/PrintedPage.php):**
+  - متن تکه‌هایی که پیش‌تر در همان سطر خوانده شده‌اند، بی نشان‌ها، در `$before` گرد می‌آید و به `prose($token, $before)` داده می‌شود.
+  - `prose` آن را به `BibliographyLinks::inProse($text, $citing, $before)` می‌دهد.
+  - در شاخۀ `context` (گام ۱۴.۵۲۵)، `$before` با همان نگاشت خواندن (ی، ک، ه، ا، بی حرکات و کشیده) پیش از متن تکه افزوده می‌شود، و سپس `window` و `clause` روی آن اعمال می‌شوند.
+- **[HoldingResolver::related](../app/Support/PageLinks/HoldingResolver.php):**
+  - تنها با پایۀ `work` و وقتی هیچ نسخه‌ای یافت نشده آزموده می‌شود: چه نسخه‌های اثر در آن کتابخانه تهی باشند، چه شماره و صفحه به هیچ‌کدام نرسند.
+  - نامزدها از `byNumberOrPage` می‌آیند. عنوانی از `searchTitles` اثر نامزد که با عنوان مدخل نمی‌خواند، ولی بی بخش `(...)` یا `[...]` می‌خواند، شرط است.
+  - `ofNumber ∩ ofPage` باید دقیقاً یکی باشد. روش: `related+both`، که به `ENABLED.holdings` افزوده شد.
+- **سنجش (`--dry-run --all`، `fahares_prod`):** ahl-al-bayt: related+both 1، و کل ۴۳ پیوند. monzavi: related+both 1 (#213040 «العروس (ترجمه)»)، و کل ۷٬۵۴۰.
+- **آزمون:**
+  - `LinkMonzaviHoldingsTest::test_a_copy_of_a_work_made_on_the_entrys_is_linked_when_number_and_page_both_name_it` (تازه)
+  - `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`، که با `$before` گسترش یافت.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دو دستور اجرا شوند: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings` و `php artisan sources:link-page-refs monzavi --only=holdings`. پیوندهای ردشده می‌مانند و باقی از نو ساخته می‌شوند.
+
+### گام ۱۴.۵۳۳: آمار جست‌وجو و پاسخ مستقیم
+- **[SearchStatsController](../app/Http/Controllers/Admin/SearchStatsController.php):** `empty` (کاشی و نمودار روزانه) برابر `SUM(results_count = 0 AND filters IS NULL)` است، و فهرست بی‌نتیجه‌ها `whereNull('filters')` دارد. روی تولید، همۀ ردیف‌های صفر «تاریخ» صافی داشتند (ردیف‌های ۴۱۰۲، ۵۱۸۴، ۵۵۱۴ تا ۵۵۱۸ و دیگران).
+- **[SearchController::results](../app/Http/Controllers/SearchController.php):** `logSearch` شمار `$results->total() + $direct->count()` را می‌گیرد. `DirectAnswer::count()` جمع `manuscripts`، `works`، `libraryCounts` و `items` است و `isEmpty()` از روی آن خوانده می‌شود.
+- **[DirectAnswer::pageLink](../app/Support/DirectAnswer.php):** هنگام ساختن پاسخ `CITATION` حساب می‌شود و `pageUrl()` آن را برمی‌گرداند. فهرست منبع‌ها به ترتیب سنجیده می‌شود و نخستین منبعی که صفحه را دارد برگزیده می‌شود:
+  - **منبع‌ها:** برای فنخا شناسۀ `fankha` است. برای الذریعه و دیگر منابع مدخل‌دار، منبعی است که `matchSource` یافته. برای فهرست کتابخانه، `source_id`ِ ردیف‌های `source_entries` یافته است، و اگر ردیفی نباشد همۀ `sources` آن کتابخانه.
+  - **جلد:** باید دقیقاً یک `source_volumes` باشد. بی «ج»، فقط منبع تک‌جلدی پذیرفته می‌شود.
+  - **صفحه:** مانند `PrintedPage::find`. جلدی که `source_pages` دارد، باید ردیف همان صفحه را داشته باشد. جلدی که `source_pages` ندارد، باید مدخلی (`source_items`) روی آن صفحه داشته باشد.
+  - [direct-answer.blade.php](../resources/views/search/direct-answer.blade.php) سرعنوان را با آن پیوند می‌دهد.
+- **منشأ «ذریعه ج 3 ص 402»:** این عبارت نمونۀ `catalogue` در `HomeController` است (گام ۱۴.۱۰۸، dd9bfad8، ۲۰۲۶-۱۱-۰۹). نخستین ردیف لاگ (۳۲۹۹) ساعت 07:40 UTC همان روز است.
+- **آزمون:** `SearchSourcesTest::test_a_source_page_is_answered_with_its_entries_and_exported` (پیوند، `results_count = 1`، و صفحۀ بی‌مدخل بی‌پیوند)، `DirectAnswerTest::test_a_catalogue_page_finds_its_entries` (فهرست کتابخانه بی متن صفحه بی‌پیوند، و با متن صفحه پیوند‌دار)، `SearchStatsTest::test_the_stats_page_shows_frequent_empty_and_unopened_searches` (عبارت صافی‌دار صفر در فهرست نیست).
+
+### گام ۱۴.۵۳۴: جست‌وجوی سست‌تر برای بی‌نتیجه‌ها، یکسان‌سازی «ۃ ہ ۂ ھ»، «آیا منظور شما» و پاک‌سازی آمار
+- **داده:** ۱۷٬۱۶۷ جست‌وجوی تولید (۴ آبان تا ۱۳ آذر). سهم بی‌نتیجه با شمار واژه‌ها بالا می‌رود: یک واژه ۶٪، دو واژه ۱۵٪، سه واژه ۲۱٪، چهار واژه ۳۸٪، شش واژه و بیشتر ۵۷٪. عبارت داخل گیومه ۳۴٪ بی‌نتیجه است و فقط ۹٪ آن کلیک دارد. ۵۱۳ تا از ۹۱۳ بی‌نتیجۀ بی‌صافی پس از ۲۱ آبان روی سایت بازآزمایی شد: ۵۱۱ تا هنوز بی‌نتیجه بودند.
+- **[SearchController::relaxation](../app/Http/Controllers/SearchController.php):** وقتی جست‌وجو بی‌نتیجه است و شرط‌های زیر برقرار است، گام‌ها به ترتیب و روی هم امتحان می‌شوند. هر گام پیش از برگزیدن با `limit: 0` شمرده می‌شود و نخستین گامی که چیزی می‌یابد برگزیده می‌شود.
+  - **شرط‌ها:** صافی نباشد، `|` نباشد، زبانه `sources` نباشد، و پاسخ مستقیم هم نباشد.
+  - **گام‌ها:**
+    1. `quotes`: بی گیومه.
+    2. `split`: `unglued`، که «و» را از پیش «ال» + سه حرف برمی‌دارد و عدد را از حرف جدا می‌کند.
+    3. `filler`: بی `FILLER_WORDS`.
+    4. `partial`: `matchingStrategy: last`.
+  - **اجرای دوباره:** `search()` با `$relaxed` دوباره اجرا می‌شود. `$fullQuery` (واژه‌ها همان‌گونه که کاربر نوشته) به `tabCounts` (با `all`)، پیشنهاد و `logSearch` می‌رود. `facets` و موتور `$strategy` را می‌گیرند. پاسخ مستقیم و `byAuthor` در اجرای سست‌تر نیستند.
+  - **خروجی‌ها:** `idsOnly` (خروجی صف) هم همین راه را می‌رود.
+  - **صفحه:** [search.blade.php](../resources/views/search.blade.php) با `data-relaxed` بالای نتیجه‌ها می‌گوید چه سست شد، و پیوند زبانه‌هایی را می‌دهد که همۀ واژه‌ها را دارند. در صفحۀ بی‌نتیجه هم زبانۀ «منابع» پس از زبانه‌های رکوردها می‌آید.
+- **[TextNormalizer](../app/Helpers/TextNormalizer.php):** `ۃ` (U+06C3)، `ہ` (U+06C1)، `ۂ` (U+06C2) و `ھ` (U+06BE) به `ه` تبدیل می‌شوند. روی `fahares_prod` فقط ۳ نام شخص یکی از این حرف‌ها را دارند و هیچ عنوان اثر یا مدخلی ندارد.
+- **«آیا منظور شما»:** `closeness` شباهت را حرف‌به‌حرف حساب می‌کند، نه بایت‌به‌بایت. هر صورت دیگر عنوان سنجیده می‌شود و صورت نخست پیشنهاد می‌شود. آستانه از ۳۰ به `SUGGESTION_CLOSENESS = 70` رسید و برای پیشنهاد پایگاه داده هم به کار می‌رود.
+- **آمار:**
+  - **ستون تازه:** `search_logs.relaxed`، با migration `2026_12_04_100001`. ستونی nullable است و افزودنش فوری است.
+  - **نمونه‌های خانه:** پیوندشان `ex=1` دارد و با `kind = example` ثبت می‌شوند. `KIND_EXAMPLE` از فهرست جست‌وجوها بیرون است و جدا شمرده می‌شود.
+  - **اسکنرها:** `SearchLog::isProbe` جست‌وجوی دارای `<>`، `%xx`، `&#`، `\x` یا `alt=` را ثبت نمی‌کند.
+  - **فهرست تازه:** در [آمار جست‌وجو](../resources/views/admin/search_stats/index.blade.php) فهرست «با واژه‌های کمتر پاسخ داده شد» و کارت «نمونه‌های صفحۀ خانه» افزوده شد.
+- **بازآزمایی روی موتور محلی:**
+
+  | جست‌وجو | نتیجه | گام | پیشنهاد |
+  |---|---|---|---|
+  | «کلیله و دمنه بایسنقری» | ۳۸ | partial | «کلیله و دمنه» |
+  | «مرقع میرعماد» | ۱۴ | partial | — |
+  | «ایها الوالد» | ۴ | partial | «ایها الولد» |
+  | «الجدری والحصبه» | ۱ | split | «الجدری و الحصبه» |
+  | «غایۃ الامکان فی معرفۃ الزمان» | ۲ | — | — |
+  | «مثنوی معنوی» | ۱۷۸ | سست نشد | — |
+  | «ژرمینال» | ۰ | — | — |
+- **آزمون:** `SearchRelaxationTest`، شامل ۵ آزمون: گام‌ها با موتور ساختگی، `unglued` و `closeness`، حرف‌های اردو، نمونه‌ها و اسکنرها، و فهرست‌های آمار.

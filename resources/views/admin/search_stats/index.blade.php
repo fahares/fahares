@@ -69,10 +69,17 @@
         @foreach([
             ['پرتکرارترین جست‌وجوها', $top, 'جست‌وجویی ثبت نشده است.'],
             ['جست‌وجوهای بی‌نتیجه', $empty, 'همۀ جست‌وجوها نتیجه داشته‌اند.'],
+            ['با واژه‌های کمتر پاسخ داده شد', $relaxed, 'جست‌وجویی به سست‌کردن نیاز نداشت.'],
             ['نتیجه‌دار ولی بی‌کلیک', $unopened, 'جست‌وجوی تکراری بی‌کلیکی نیست.'],
         ] as [$title, $rows, $none])
             <section class="space-y-2">
                 <h2 class="rubric text-base">{{ $title }}</h2>
+                @if($title === 'جست‌وجوهای بی‌نتیجه')
+                    <p class="text-xs text-muted">فقط جست‌وجوهای بی‌صافی: عبارتی که با صافی‌ها (مثلاً سده یا موضوعی خاص) به هیچ رسیده، اینجا شمرده نمی‌شود.</p>
+                @endif
+                @if($title === 'با واژه‌های کمتر پاسخ داده شد')
+                    <p class="text-xs text-muted">با همۀ واژه‌ها چیزی پیدا نشد و صفحه نتیجه‌های جست‌وجوی سست‌ترش را نشان داد: بی گیومه، با جدا کردن «و» یا عدد، بی واژه‌هایی چون «کتاب» و «نسخه»، یا با بخشی از واژه‌ها. «میانگین نتیجه» شمار همین نتیجه‌هاست.</p>
+                @endif
                 @if($title === 'نتیجه‌دار ولی بی‌کلیک')
                     <p class="text-xs text-muted">دست‌کم دو بار جست‌وجو شده و نتیجه داشته، ولی هیچ نتیجه‌ای باز نشده است: احتمالاً نتیجه‌ها آن چیزی نبوده که کاربر می‌خواست.</p>
                 @endif
@@ -87,7 +94,7 @@
                     </x-slot:head>
                     @foreach($rows as $row)
                         <x-admin.row>
-                            <x-admin.cell main><a href="{{ $searchUrl($row) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $row->query }}</a></x-admin.cell>
+                            <x-admin.cell main><a href="{{ $searchUrl($row) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $row->query }}</a>@if($row->relaxed ?? null) <span class="text-[11px] text-muted">({{ \App\Models\SearchLog::RELAXED[$row->relaxed] ?? $row->relaxed }})</span>@endif</x-admin.cell>
                             <x-admin.cell label="دفعات" class="tabular-nums">{{ Fa::num($row->n) }}</x-admin.cell>
                             <x-admin.cell label="میانگین نتیجه" class="tabular-nums">{{ Fa::num((int) $row->results) }}</x-admin.cell>
                             <x-admin.cell label="باز شد" class="tabular-nums">{{ $pct((int) $row->clicks, (int) $row->n) }}</x-admin.cell>
@@ -104,6 +111,7 @@
                 ['تب جست‌وجو', $tabs->mapWithKeys(fn ($n, $k) => [$tabLabels[$k] ?? $k => $n])],
                 ['دامنۀ جست‌وجو', $scopes->mapWithKeys(fn ($n, $k) => [$scopeLabels[$k] ?? $k => $n])],
                 ['فیلترهای به‌کاررفته', $filters->mapWithKeys(fn ($n, $k) => [Stats::FILTER_LABELS[$k] ?? $k => $n])],
+                ['نمونه‌های صفحۀ خانه (جدا از جست‌وجوها)', $examples->pluck('n', 'query')],
                 ['رتبۀ نتیجۀ بازشده', collect([1 => 'اول', 2 => 'دوم', 3 => 'سوم', 4 => '۴ تا ۱۰', 11 => 'پس از ۱۰'])->mapWithKeys(fn ($l, $b) => [$l => $positions[$b] ?? 0])],
             ] as [$title, $counts])
                 <x-ui.card class="space-y-2">

@@ -350,6 +350,9 @@ class PrintedPage
     {
         $html = implode('', array_map(fn ($kind) => self::openTag($kind, false), $stack));
         $tokens = preg_split('/(\x{E020}[^\x{E021}]*\x{E021}|\x{E022})/u', $line, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        // the words of the line before each piece: a citation read by the words before it («… المرعشي … رقم ٤٦٣٨ ، ذكرت في
+        // فهرسها ١٢ / ٢٠٦», step 14.532) looks back past a link that parts it from them
+        $before = '';
         foreach ($tokens as $i => $token) {
             if ($token === "\u{E022}") {
                 if ($stack) {
@@ -363,7 +366,8 @@ class PrintedPage
                 $stack[] = $kind;
                 $html .= self::openTag($kind);
             } else {
-                $html .= in_array('latin', $stack, true) ? e($token) : self::prose($token);
+                $html .= in_array('latin', $stack, true) ? e($token) : self::prose($token, $before);
+                $before .= $token;
             }
         }
 
@@ -382,7 +386,7 @@ class PrintedPage
         self::$citing = $code;
     }
 
-    private static function prose(string $text): string
+    private static function prose(string $text, string $before = ''): string
     {
         if (! preg_match('/[0-9۰-۹٠-٩]/u', $text)) {
             return e(Fa::digits($text));
@@ -391,7 +395,7 @@ class PrintedPage
         // a citation with its copy tag is kept on one line with the stops right after it (step 14.510): the tag is an
         // inline block, and a browser may wrap a «]» or «.» after it to the next line on its own
         $glued = false;
-        foreach (BibliographyLinks::inProse($text, self::$citing) as $seg) {
+        foreach (BibliographyLinks::inProse($text, self::$citing, $before) as $seg) {
             $label = e(Fa::digits($seg['text']));
             if ($glued) {
                 preg_match('/^[\]).،؛:»!؟]*/u', $label, $stops);

@@ -60,7 +60,7 @@ class HomeController extends Controller
      */
     private function getSuggestedSearchesPool(): array
     {
-        $ex = fn (string $q, string $type, string $hint) => ['label' => $q, 'hint' => $hint, 'url' => route('search', ['q' => $q, 'type' => $type], false)];
+        $ex = fn (string $q, string $type, string $hint) => ['label' => $q, 'hint' => $hint, 'url' => route('search', ['q' => $q, 'type' => $type, 'ex' => 1], false)];
 
         return [
             'phrase' => [

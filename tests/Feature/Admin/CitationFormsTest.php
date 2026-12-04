@@ -68,7 +68,7 @@ class CitationFormsTest extends TestCase
         $this->source('dharia', 'الذریعة الی تصانیف الشیعة', 26);
         $this->source('kashf', 'کشف الظنون', 2);
         // «مؤلفین مشار» is not in this registry, as it was not in production's: it has no form and is read from config
-        $work = $this->work(['الذریعة 90/25 و 107/8', 'کشف الظنون 1266', 'دنا 2/207', 'مؤلفین مشار 89/1']);
+        $work = $this->work(['الذریعة 90/25 و 107/8', 'کشف الظنون 1266', 'دنتا 2/207', 'مؤلفین مشار 89/1']);
         $before = array_map(fn ($e) => BibliographyLinks::segments($e), \App\Sources\RecordEntries::bibliographyOf($work));
         $config = config('bibliography.sources');
         $this->assertSame($config, CitationForms::sources(), 'with no form, config is read as it is');
@@ -96,10 +96,10 @@ class CitationFormsTest extends TestCase
     public function test_a_form_of_a_new_source_is_previewed_saved_and_undone()
     {
         $dena = $this->source('dena-test', 'فهرستواره دستنوشته‌های ایران', 2, last: [800, 1200]);
-        $work = $this->work(['دنا 809/1', 'دنا 994/2-995 (51 نسخه)', 'دنا 2000/1', 'الاوقاف العامة 12/3']);
+        $work = $this->work(['دنتا 809/1', 'دنتا 994/2-995 (51 نسخه)', 'دنتا 2000/1', 'الاوقاف العامة 12/3']);
         $this->assertNull($this->entry($work)->source_id);
         $url = route('admin.sources.citations.store', $dena);
-        $form = ['context' => 'bibliography', 'citing_source_id' => '', 'names' => "دنا\nفهرستواره دستنوشته های ایران", 'volumes' => '', 'notes' => 'چاپ اول'];
+        $form = ['context' => 'bibliography', 'citing_source_id' => '', 'names' => "دنتا\nفهرستواره دستنوشته های ایران", 'volumes' => '', 'notes' => 'چاپ اول'];
 
         // the preview tells and saves nothing: 994/2 is read, 809/1 and 2000/1 are past volume 1's 800 pages
         $this->actingAs($this->admin)->post($url, $form + ['preview' => 1])->assertRedirect()
@@ -110,21 +110,21 @@ class CitationFormsTest extends TestCase
 
         $this->actingAs($this->admin)->post($url, $form)->assertRedirect(route('admin.sources.show', $dena));
         $made = SourceCitationForm::sole();
-        $this->assertSame(['دنا', 'فهرستواره دستنوشته های ایران'], $made->names);
+        $this->assertSame(['دنتا', 'فهرستواره دستنوشته های ایران'], $made->names);
         $this->assertSame([$dena->id, 2, 994], [(int) $this->entry($work, 1)->source_id, (int) $this->entry($work, 1)->volume_number, (int) $this->entry($work, 1)->page_start]);
         $this->assertSame(SourceVolume::where('source_id', $dena->id)->where('volume_number', 2)->value('id'), (int) $this->entry($work, 1)->source_volume_id);
         $this->assertNull($this->entry($work, 3)->source_id);
-        $this->assertStringNotContainsString('<a', (string) BibliographyLinks::html('دنا 994/2'), 'a source the site shows nothing of is read, not linked');
+        $this->assertStringNotContainsString('<a', (string) BibliographyLinks::html('دنتا 994/2'), 'a source the site shows nothing of is read, not linked');
         $this->actingAs($this->admin)->get(route('admin.sources.show', $dena))->assertOk()
             ->assertSee('ارجاع به این منبع در منابع دیگر')->assertSee('هر منبع')->assertSee('۱ رشتۀ تازه‌وصل');
 
-        // its long name only: «دنا» is no longer read and the string comes away; then «دنا» only, and it is back
+        // its long name only: «دنتا» is no longer read and the string comes away; then «دنتا» only, and it is back
         $update = route('admin.sources.citations.update', [$dena, $made]);
         $this->actingAs($this->admin)->put($update, ['names' => 'فهرستواره دستنوشته های ایران', 'preview' => 1] + $form)
             ->assertSessionHas('citation_preview', fn ($p) => $p['lost'] === 1);
         $this->actingAs($this->admin)->put($update, ['names' => 'فهرستواره دستنوشته های ایران'] + $form);
         $this->assertNull($this->entry($work, 1)->source_id);
-        $this->actingAs($this->admin)->put($update, ['names' => 'دنا'] + $form);
+        $this->actingAs($this->admin)->put($update, ['names' => 'دنتا'] + $form);
         $this->assertSame($dena->id, (int) $this->entry($work, 1)->source_id);
 
         // undone from the source page, latest first; then from the audit log; then the form itself
@@ -135,7 +135,7 @@ class CitationFormsTest extends TestCase
         $this->assertNull($this->entry($work, 1)->source_id);
         $this->assertSame(['فهرستواره دستنوشته های ایران'], $made->fresh()->names);
         $this->actingAs($this->admin)->post("/admin/audit-logs/{$logs[1]->id}/rollback")->assertSessionHas('success');
-        $this->assertSame([$dena->id, ['دنا', 'فهرستواره دستنوشته های ایران']], [(int) $this->entry($work, 1)->source_id, $made->fresh()->names]);
+        $this->assertSame([$dena->id, ['دنتا', 'فهرستواره دستنوشته های ایران']], [(int) $this->entry($work, 1)->source_id, $made->fresh()->names]);
         $this->actingAs($this->admin)->post(route('admin.sources.citations.undo', $logs[0]))->assertSessionHas('success');
         $this->assertNull(SourceCitationForm::find($made->id));
         $this->assertNull($this->entry($work, 1)->source_id);
@@ -184,7 +184,7 @@ class CitationFormsTest extends TestCase
         $dharia = $this->source('dharia', 'الذریعة الی تصانیف الشیعة', 26);
         $dena = $this->source('dena-test', 'فهرستواره دستنوشته‌های ایران', 2);
         $this->actingAs($this->admin)->get(route('admin.sources.citations.create', $dena))->assertSee('sources:import-citation-forms');
-        $this->actingAs($this->admin)->post(route('admin.sources.citations.store', $dena), ['context' => 'bibliography', 'names' => 'دنا'])
+        $this->actingAs($this->admin)->post(route('admin.sources.citations.store', $dena), ['context' => 'bibliography', 'names' => 'دنتا'])
             ->assertSessionHas('error');
         $this->assertSame(0, SourceCitationForm::count());
         $this->assertArrayHasKey('dharia', CitationForms::sources());
