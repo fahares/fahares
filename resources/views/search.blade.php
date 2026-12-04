@@ -232,6 +232,36 @@
                     </div>
                 </div>
 
+                {{-- Nothing with every word as typed: the results of fewer demands, said plainly (step 14.534) --}}
+                @if($relaxed ?? null)
+                    @php
+                        $tabNames = ['works' => 'اثر', 'manuscripts' => 'نسخه', 'authors' => 'پدیدآور', 'scribes' => 'کاتب', 'sources' => 'مدخل در منابع'];
+                        $fullElsewhere = collect($tabCounts ?? [])->except($type)->filter()->sortBy(fn ($n, $tab) => $tab === 'sources');
+                    @endphp
+                    <div class="mb-4 border border-line bg-paper px-4 py-3 text-sm space-y-2" data-relaxed="{{ $relaxed['kind'] }}">
+                        <p>
+                            @if($relaxed['kind'] === 'quotes')
+                                عبارت دقیق «{{ $query }}» پیدا نشد. نتیجه‌ها همین واژه‌ها را دارند، نه لزوماً پشت سر هم.
+                            @elseif($relaxed['strategy'] === 'last')
+                                با همۀ واژه‌های «{{ $query }}» چیزی پیدا نشد. نتیجه‌ها <b>بخشی از واژه‌ها</b> را دارند و آن‌ها که بیشتر دارند، نخست آمده‌اند.
+                            @else
+                                برای «{{ $query }}» چیزی پیدا نشد. نتیجه‌ها برای «<span class="font-semibold">{{ $relaxed['query'] }}</span>» است.
+                            @endif
+                        </p>
+                        @if($fullElsewhere->isNotEmpty())
+                            <p class="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                                <span class="text-muted">همۀ واژه‌ها در زبانه‌های دیگر:</span>
+                                @foreach($fullElsewhere as $tab => $count)
+                                    <a href="{{ route('search', ['q' => $query, 'type' => $tab, 'scope' => $scope]) }}" class="text-cinnabar hover:underline">{{ Fa::num($count) }} {{ $tabNames[$tab] }} ←</a>
+                                @endforeach
+                            </p>
+                        @endif
+                        @if(! empty($suggestion))
+                            <p class="text-xs">آیا منظور شما <a href="{{ route('search', array_merge(request()->except(['page', 'q']), ['q' => $suggestion])) }}" class="font-bold text-cinnabar hover:underline">«{{ $suggestion }}»</a> بود؟</p>
+                        @endif
+                    </div>
+                @endif
+
                 <div @if($searchLogId) data-search-log="{{ $searchLogId }}" data-click-url="{{ route('search.click') }}" @endif>
                 @if($type === 'works')
                     <ul class="divide-y divide-line border-y border-line">
@@ -427,7 +457,8 @@
 
                     @php
                         $tabLabels = ['works' => 'اثر', 'manuscripts' => 'نسخه', 'authors' => 'پدیدآور', 'scribes' => 'کاتب', 'sources' => 'مدخل در منابع'];
-                        $elsewhere = collect($tabCounts ?? [])->except($type)->filter();
+                        // the records first; a word somewhere in a printed text last (step 14.534)
+                        $elsewhere = collect($tabCounts ?? [])->except($type)->filter()->sortBy(fn ($n, $tab) => $tab === 'sources');
                     @endphp
                     @if($elsewhere->isNotEmpty())
                         <div class="flex flex-wrap justify-center gap-2 text-sm">

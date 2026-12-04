@@ -56,10 +56,16 @@ class SearchController extends Controller
      * The results of the search page and everything the page shows beside them, or a redirect to the one
      * manuscript a search names. An export (backlog item 83, phase 4) asks for one large page of the same results.
      */
-    protected function search(Request $request, ?int $exportLimit = null, bool $idsOnly = false): array|\Illuminate\Http\RedirectResponse
+    protected function search(Request $request, ?int $exportLimit = null, bool $idsOnly = false, ?array $relaxed = null): array|\Illuminate\Http\RedirectResponse
     {
         $rawQuery = trim((string) $request->input('q', ''));
         $searchQuery = self::phraseQuotes(TextNormalizer::normalize($rawQuery));
+        // The words as typed; a search that found nothing with them is run again with fewer (step 14.534)
+        $fullQuery = $searchQuery;
+        if ($relaxed) {
+            $searchQuery = $relaxed['query'];
+        }
+        $strategy = $relaxed['strategy'] ?? 'all';
         // «کافی | شافی»: any of the parts (phase 8); one part left is a plain search
         $alternatives = self::alternatives($searchQuery);
         if (count($alternatives) === 1) {
@@ -100,7 +106,7 @@ class SearchController extends Controller
         // A search that names a shelfmark or a catalogue page is answered directly (backlog item 83, phase 2);
         // one manuscript is opened at once
         $direct = null;
-        if (! $exportLimit && $rawQuery !== '' && ! $alternatives && (int) $request->input('page', 1) === 1 && $filters->isEmpty()) {
+        if (! $exportLimit && ! $relaxed && $rawQuery !== '' && ! $alternatives && (int) $request->input('page', 1) === 1 && $filters->isEmpty()) {
             $direct = DirectAnswer::for($rawQuery);
             if ($single = $direct?->single()) {
                 $this->logSearch($request, $searchQuery, $type, $scope, $filters, 1, 1, clickedPosition: 1);
@@ -112,7 +118,7 @@ class SearchController extends Controller
         $searchAttrs = self::scopeAttributes($type, $scope);
         // The counts beside each filter's choices, among the matches of the words (or all records) within the list
         // the tab is narrowed to; when the engine fails, the stored totals
-        $facets = $exportLimit || $idsOnly ? null : $this->facets($type, $searchQuery, $searchAttrs, $filters->contextEngine(), $alternatives);
+        $facets = $exportLimit || $idsOnly ? null : $this->facets($type, $searchQuery, $searchAttrs, $filters->contextEngine(), $alternatives, $strategy);
         $options = $exportLimit || $idsOnly ? [] : $this->filterOptions($type, $filters, $facets ?? [], $facets !== null);
 
         $model = self::MODELS[$type];
@@ -127,8 +133,11 @@ class SearchController extends Controller
         $matchedFields = [];
         $snippets = [];
         $engineDown = false;
+        // Found nothing with every word, no filter and no direct answer: the same search with fewer words (step 14.534)
+        $relax = fn () => $relaxed || $alternatives || $searchQuery === '' || $type === 'sources' || ! $filters->isEmpty() || ($direct && ! $direct->isEmpty())
+            ? null : $this->relaxation($type, $searchQuery, $searchAttrs, $filters->engine());
         // «قانون ابن سینا»: the title words once more among the named author's works, ranked up (step 14.128)
-        $byAuthor = $type === 'works' && ! $alternatives && ! $sort && $searchQuery !== '' && in_array($scope, ['titles_names', 'all'], true)
+        $byAuthor = $type === 'works' && ! $relaxed && ! $alternatives && ! $sort && $searchQuery !== '' && in_array($scope, ['titles_names', 'all'], true)
             ? AuthorInQuery::split($searchQuery) : null;
         if ($alternatives || $byAuthor) {
             $index = self::INDEXES[$type];
@@ -144,13 +153,17 @@ class SearchController extends Controller
                 $results = $idsOnly ? [] : new \Illuminate\Pagination\LengthAwarePaginator([], 0, $perPage, 1, ['path' => $request->url(), 'query' => $request->query()]);
             }
             if ($idsOnly) {
+                if (! $results && ! $engineDown && ($again = $relax())) {
+                    return $this->search($request, $exportLimit, $idsOnly, $again);
+                }
+
                 return ['type' => $type, 'query' => $query, 'ids' => $results];
             }
         } elseif ($searchQuery !== '') {
             $engineFilter = $filters->engine();
-            $builder = $model::search($searchQuery, function ($meili, $searchQuery, $options) use ($type, $searchAttrs, $engineFilter, $engineSort, $exportLimit, &$matchedFields, &$snippets) {
+            $builder = $model::search($searchQuery, function ($meili, $searchQuery, $options) use ($type, $searchAttrs, $engineFilter, $engineSort, $exportLimit, $strategy, &$matchedFields, &$snippets) {
                 $options = $engineSort($options);
-                $options['matchingStrategy'] = 'all';
+                $options['matchingStrategy'] = $strategy;
                 if ($type === 'sources' && ! $exportLimit) {
                     // The words in their place in the printed text, marked; \x01 and \x02 survive the escaping of the page
                     $options = ['attributesToRetrieve' => ['id', 'title', 'text'], 'attributesToCrop' => ['text:36'], 'cropMarker' => '…',
@@ -177,7 +190,12 @@ class SearchController extends Controller
             });
             if ($idsOnly) {
                 // A queued export: only the ids, in the order of the results, up to its limit
-                return ['type' => $type, 'query' => $query, 'ids' => $builder->take($exportLimit)->keys()->map(fn ($id) => (int) $id)->all()];
+                $ids = $builder->take($exportLimit)->keys()->map(fn ($id) => (int) $id)->all();
+                if (! $ids && ($again = $relax())) {
+                    return $this->search($request, $exportLimit, $idsOnly, $again);
+                }
+
+                return ['type' => $type, 'query' => $query, 'ids' => $ids];
             }
             // No query() callback: with one, Scout counts the total by fetching every match from the engine and
             // counting it in the database (40 s for «کافی» in production). The relations are loaded for the page alone.
@@ -211,6 +229,10 @@ class SearchController extends Controller
             $results = $ordered->paginate($perPage)->withQueryString();
         }
 
+        if (! $engineDown && $results->total() === 0 && ($again = $relax())) {
+            return $this->search($request, $exportLimit, $idsOnly, $again);
+        }
+
         if ($type === 'sources') {
             foreach ($results as $item) {
                 $item->snippet = $snippets[$item->id] ?? null;
@@ -232,22 +254,23 @@ class SearchController extends Controller
             $this->addCopyCenturies($results);
         }
 
-        $tabCounts = $searchQuery !== '' && ! $exportLimit ? $this->tabCounts($searchQuery, $scope, $type, $results->total(), $alternatives) : [];
-        $suggestion = ! $exportLimit && $results->total() === 0 && $searchQuery !== '' ? $this->getDidYouMeanSuggestion($searchQuery, $type) : null;
+        // The other tabs count every word as typed, so a relaxed page still tells where all of them are found
+        $tabCounts = $searchQuery !== '' && ! $exportLimit ? $this->tabCounts($fullQuery, $scope, $type, $results->total(), $alternatives) : [];
+        $suggestion = ! $exportLimit && ($results->total() === 0 || $relaxed) && $fullQuery !== '' ? $this->getDidYouMeanSuggestion($fullQuery, $type) : null;
         // What the direct answer shows (the entries of a catalogue page, the libraries of a number) is found too:
         // «ذریعه ج ۳ ص ۴۰۲» is not a search that found nothing (step 14.533)
         $found = $results->total() + ($direct ? $direct->count() : 0);
-        $searchLogId = $exportLimit || $engineDown ? null : $this->logSearch($request, $searchQuery, $type, $scope, $filters, $found, $results->currentPage());
+        $searchLogId = $exportLimit || $engineDown ? null : $this->logSearch($request, $fullQuery, $type, $scope, $filters, $found, $results->currentPage(), relaxed: $relaxed['kind'] ?? null);
 
         return compact('results', 'query', 'type', 'scope', 'filters', 'options', 'sortKey', 'perPage', 'direct', 'searchLogId', 'engineDown',
-            'tabCounts', 'suggestion');
+            'tabCounts', 'suggestion', 'relaxed');
     }
 
     /**
      * The engine's counts of the values of each filter among the matches of the words, or among all records when
      * there are none, within the context filter and before the others; null when the engine fails
      */
-    protected function facets(string $type, string $searchQuery, ?array $searchAttrs, ?string $context = null, array $alternatives = []): ?array
+    protected function facets(string $type, string $searchQuery, ?array $searchAttrs, ?string $context = null, array $alternatives = [], string $strategy = 'all'): ?array
     {
         $names = [
             'works' => ['subjects', 'languages', 'era_year', 'work_form', 'bibliographies', 'has_autograph'],
@@ -263,7 +286,7 @@ class SearchController extends Controller
                 return app(MeiliClient::class)->multiSearch(self::partQueries($index, $alternatives, $searchAttrs, $context),
                     (new MultiSearchFederation)->setLimit(0)->setFacetsByIndex([$index => $names])->setMergeFacets(['maxValuesPerFacet' => 500]))['facetDistribution'] ?? [];
             }
-            $options = ['matchingStrategy' => 'all', 'facets' => $names, 'limit' => 0];
+            $options = ['matchingStrategy' => $strategy, 'facets' => $names, 'limit' => 0];
             if ($searchAttrs && $searchQuery !== '') {
                 $options['attributesToSearchOn'] = $searchAttrs;
             }
@@ -608,12 +631,17 @@ class SearchController extends Controller
      * sends back with the rank of the result opened. Only a search's first page, by a person, with a query
      * or a filter, is counted; browsing on to page 2 is not a new search.
      */
-    protected function logSearch(Request $request, string $searchQuery, string $type, string $scope, SearchFilters $searchFilters, int $total, int $page, ?int $clickedPosition = null, string $kind = SearchLog::KIND_SEARCH, ?string $format = null): ?int
+    protected function logSearch(Request $request, string $searchQuery, string $type, string $scope, SearchFilters $searchFilters, int $total, int $page, ?int $clickedPosition = null, string $kind = SearchLog::KIND_SEARCH, ?string $format = null, ?string $relaxed = null): ?int
     {
         $filters = $searchFilters->values;
-        // An export of everything counts too; a bare page without words or filters is not a search
-        if (($searchQuery === '' && ! $filters && $kind === SearchLog::KIND_SEARCH) || $page > 1 || ! SearchLog::isCountable($request)) {
+        // An export of everything counts too; a bare page without words or filters is not a search; nor is a
+        // scanner's probe of the page (step 14.534)
+        if (($searchQuery === '' && ! $filters && $kind === SearchLog::KIND_SEARCH) || $page > 1 || ! SearchLog::isCountable($request) || SearchLog::isProbe($searchQuery)) {
             return null;
+        }
+        // One of the examples under the home search box, opened as it is, is counted apart (step 14.534)
+        if ($kind === SearchLog::KIND_SEARCH && ! $filters && $request->boolean('ex')) {
+            $kind = SearchLog::KIND_EXAMPLE;
         }
 
         try {
@@ -623,6 +651,7 @@ class SearchController extends Controller
                 'scope' => $scope,
                 'filters' => $filters ?: null,
                 'results_count' => $total,
+                'relaxed' => $relaxed,
                 'clicked_position' => $clickedPosition,
                 'is_member' => $request->user() !== null,
                 // Kept with the account unless the user turned it off in «حساب من»
@@ -796,6 +825,62 @@ class SearchController extends Controller
      * Hit counts for the other tabs, so a search on the wrong tab points to where the matches are.
      * The current tab keeps its filtered total; the others count the bare query in the same scope.
      */
+    /** Words that name no title: «کتاب مرجان جادو اثر شیخ بهایی», «نسخه کافی شماره ۴» (step 14.534) */
+    public const FILLER_WORDS = ['کتاب', 'اثر', 'نسخه', 'نسخۀ', 'نسخ', 'خطی', 'شماره', 'شمارۀ', 'مخطوط', 'مخطوطه', 'دستنویس'];
+
+    /**
+     * The same search with fewer demands, the first that finds something (step 14.534): without the quotes of an
+     * exact phrase; with «و» taken off an Arabic word it was written onto («والحصبه», which the title writes «و
+     * الحصبه») and a number parted from the word it touches («حکمت239»); without the filler words; and at last with
+     * only some of the words, the engine dropping them from the end («کلیله و دمنه بایسنقری»). Each is counted by the
+     * engine before it is chosen; null when none finds anything.
+     *
+     * @return array{query: string, strategy: string, kind: string}|null
+     */
+    protected function relaxation(string $type, string $searchQuery, ?array $searchAttrs, ?string $engineFilter): ?array
+    {
+        $steps = [];
+        $q = $searchQuery;
+        $add = function (string $next, string $strategy, string $kind) use (&$q, &$steps) {
+            $next = trim(preg_replace('/\s+/u', ' ', $next));
+            if ($next !== '' && ($next !== $q || $strategy !== 'all')) {
+                $q = $next;
+                $steps[] = ['query' => $next, 'strategy' => $strategy, 'kind' => $kind];
+            }
+        };
+        if (str_contains($q, '"')) {
+            $add(str_replace('"', ' ', $q), 'all', 'quotes');
+        }
+        $add(self::unglued($q), 'all', 'split');
+        $add(implode(' ', array_filter(explode(' ', $q), fn ($w) => ! in_array($w, self::FILLER_WORDS, true))), 'all', 'filler');
+        if (count(array_filter(explode(' ', $q), fn ($w) => ! str_starts_with($w, '-'))) > 1) {
+            $add($q, 'last', 'partial');
+        }
+
+        try {
+            $index = app(MeiliClient::class)->index(self::INDEXES[$type]);
+            foreach ($steps as $step) {
+                $options = ['matchingStrategy' => $step['strategy'], 'limit' => 0] + ($searchAttrs ? ['attributesToSearchOn' => $searchAttrs] : [])
+                    + ($engineFilter ? ['filter' => $engineFilter] : []);
+                if ($index->search($step['query'], $options)->getEstimatedTotalHits() > 0) {
+                    return $step;
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Search relaxation failed: ' . $e->getMessage());
+        }
+
+        return null;
+    }
+
+    /** «والحصبه» → «الحصبه», and «حکمت239» → «حکمت 239» */
+    public static function unglued(string $q): string
+    {
+        $q = preg_replace('/(?<![\p{L}\d])و(?=ال\p{L}{3,})/u', '', $q);
+
+        return preg_replace('/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L})/u', ' ', $q);
+    }
+
     protected function tabCounts(string $searchQuery, string $scope, string $type, int $currentTotal, array $alternatives = []): array
     {
         $indexes = self::INDEXES;
@@ -965,14 +1050,14 @@ class SearchController extends Controller
 
         foreach ($hits as $hit) {
             foreach ($fields as $field) {
-                // A title is indexed with its variant forms after it (backlog item 93): the first is as written
-                $val = $hit[$field] ?? '';
-                $val = trim(is_array($val) ? (string) ($val[0] ?? '') : (string) $val);
-                if (!empty($val) && mb_strtolower($val) !== mb_strtolower($query)) {
-                    similar_text(mb_strtolower($query), mb_strtolower($val), $percent);
-                    if ($percent > $highestScore && $percent >= 30) {
+                // A title is indexed with its variant forms after it (backlog item 93): the first is as written,
+                // and is what is suggested when any of them is close
+                $forms = array_values(array_filter(array_map(fn ($v) => trim((string) $v), (array) ($hit[$field] ?? []))));
+                foreach ($forms as $form) {
+                    $percent = self::closeness($query, $form);
+                    if ($percent > $highestScore && $percent >= self::SUGGESTION_CLOSENESS && TextNormalizer::normalize($forms[0]) !== TextNormalizer::normalize($query)) {
                         $highestScore = $percent;
-                        $bestCandidate = $val;
+                        $bestCandidate = $forms[0];
                     }
                 }
             }
@@ -982,7 +1067,32 @@ class SearchController extends Controller
     }
 
     /**
-     * Database fallback for suggestions.
+     * How close a suggestion must be to the words, in percent: «ایها الوالد» → «ایها الولد», not «صلاه الجمعه»,
+     * which the old 30 let through (step 14.534)
+     */
+    public const SUGGESTION_CLOSENESS = 70;
+
+    /** The likeness of two texts, by letters (not bytes), normalized */
+    public static function closeness(string $a, string $b): float
+    {
+        $letters = fn (string $t) => preg_split('//u', TextNormalizer::normalize($t), -1, PREG_SPLIT_NO_EMPTY);
+        [$x, $y] = [$letters($a), $letters($b)];
+        if (! $x || ! $y) {
+            return 0;
+        }
+        // one byte per distinct letter, so similar_text counts letters
+        $map = array_flip(array_values(array_unique([...$x, ...$y])));
+        if (count($map) > 254) {
+            return 0;
+        }
+        $bytes = fn (array $l) => implode('', array_map(fn ($c) => chr($map[$c] + 1), $l));
+        similar_text($bytes($x), $bytes($y), $percent);
+
+        return $percent;
+    }
+
+    /**
+     * Database fallback for suggestions: a title or name that begins as the words do, if close enough.
      */
     protected function getDatabaseSuggestion(string $query, string $type): ?string
     {
@@ -995,7 +1105,7 @@ class SearchController extends Controller
             $p = Person::where('name', 'LIKE', "{$prefix}%")
                 ->orderByDesc('works_count')
                 ->value('name');
-            if ($p && mb_strtolower($p) !== mb_strtolower($query)) {
+            if ($p && mb_strtolower($p) !== mb_strtolower($query) && self::closeness($query, $p) >= self::SUGGESTION_CLOSENESS) {
                 return $p;
             }
         }
@@ -1004,7 +1114,7 @@ class SearchController extends Controller
             ->orderByDesc('manuscripts_count')
             ->value('primary_title');
 
-        return ($w && mb_strtolower($w) !== mb_strtolower($query)) ? $w : null;
+        return ($w && mb_strtolower($w) !== mb_strtolower($query) && self::closeness($query, $w) >= self::SUGGESTION_CLOSENESS) ? $w : null;
     }
 }
 

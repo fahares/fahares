@@ -16571,6 +16571,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا روی `fahares_prod`:** «14 of 856 entries tie»؛ سپس «10 tied, 4 kept as they were, 13 author lines linked». ۱/۸۵ سرعنوان را به `/works/14211` و سطر مؤلف را به `/people/17543` می‌برد.
 - **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
 
 ### گام ۱۴.۵۳۳: آمار جست‌وجو و پاسخ مستقیم
 - **[SearchStatsController](../app/Http/Controllers/Admin/SearchStatsController.php):** `empty` (کاشی و نمودار روزانه) برابر `SUM(results_count = 0 AND filters IS NULL)` است، و فهرست بی‌نتیجه‌ها `whereNull('filters')` دارد. روی تولید، همۀ ردیف‌های صفر «تاریخ» صافی داشتند (ردیف‌های ۴۱۰۲، ۵۱۸۴، ۵۵۱۴ تا ۵۵۱۸ و دیگران).
@@ -16582,4 +16583,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - [direct-answer.blade.php](../resources/views/search/direct-answer.blade.php) سرعنوان را با آن پیوند می‌دهد.
 - **منشأ «ذریعه ج 3 ص 402»:** این عبارت نمونۀ `catalogue` در `HomeController` است (گام ۱۴.۱۰۸، dd9bfad8، ۲۰۲۶-۱۱-۰۹). نخستین ردیف لاگ (۳۲۹۹) ساعت 07:40 UTC همان روز است.
 - **آزمون:** `SearchSourcesTest::test_a_source_page_is_answered_with_its_entries_and_exported` (پیوند، `results_count = 1`، و صفحۀ بی‌مدخل بی‌پیوند)، `DirectAnswerTest::test_a_catalogue_page_finds_its_entries` (فهرست کتابخانه بی متن صفحه بی‌پیوند، و با متن صفحه پیوند‌دار)، `SearchStatsTest::test_the_stats_page_shows_frequent_empty_and_unopened_searches` (عبارت صافی‌دار صفر در فهرست نیست).
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
+
+### گام ۱۴.۵۳۴: جست‌وجوی سست‌تر برای بی‌نتیجه‌ها، یکسان‌سازی «ۃ ہ ۂ ھ»، «آیا منظور شما» و پاک‌سازی آمار
+- **داده:** ۱۷٬۱۶۷ جست‌وجوی تولید (۴ آبان تا ۱۳ آذر). سهم بی‌نتیجه با شمار واژه‌ها بالا می‌رود: یک واژه ۶٪، دو واژه ۱۵٪، سه واژه ۲۱٪، چهار واژه ۳۸٪، شش واژه و بیشتر ۵۷٪. عبارت داخل گیومه ۳۴٪ بی‌نتیجه است و فقط ۹٪ آن کلیک دارد. ۵۱۳ تا از ۹۱۳ بی‌نتیجۀ بی‌صافی پس از ۲۱ آبان روی سایت بازآزمایی شد: ۵۱۱ تا هنوز بی‌نتیجه بودند.
+- **[SearchController::relaxation](../app/Http/Controllers/SearchController.php):** وقتی جست‌وجو بی‌نتیجه است و شرط‌های زیر برقرار است، گام‌ها به ترتیب و روی هم امتحان می‌شوند. هر گام پیش از برگزیدن با `limit: 0` شمرده می‌شود و نخستین گامی که چیزی می‌یابد برگزیده می‌شود.
+  - **شرط‌ها:** صافی نباشد، `|` نباشد، زبانه `sources` نباشد، و پاسخ مستقیم هم نباشد.
+  - **گام‌ها:**
+    1. `quotes`: بی گیومه.
+    2. `split`: `unglued`، که «و» را از پیش «ال» + سه حرف برمی‌دارد و عدد را از حرف جدا می‌کند.
+    3. `filler`: بی `FILLER_WORDS`.
+    4. `partial`: `matchingStrategy: last`.
+  - **اجرای دوباره:** `search()` با `$relaxed` دوباره اجرا می‌شود. `$fullQuery` (واژه‌ها همان‌گونه که کاربر نوشته) به `tabCounts` (با `all`)، پیشنهاد و `logSearch` می‌رود. `facets` و موتور `$strategy` را می‌گیرند. پاسخ مستقیم و `byAuthor` در اجرای سست‌تر نیستند.
+  - **خروجی‌ها:** `idsOnly` (خروجی صف) هم همین راه را می‌رود.
+  - **صفحه:** [search.blade.php](../resources/views/search.blade.php) با `data-relaxed` بالای نتیجه‌ها می‌گوید چه سست شد، و پیوند زبانه‌هایی را می‌دهد که همۀ واژه‌ها را دارند. در صفحۀ بی‌نتیجه هم زبانۀ «منابع» پس از زبانه‌های رکوردها می‌آید.
+- **[TextNormalizer](../app/Helpers/TextNormalizer.php):** `ۃ` (U+06C3)، `ہ` (U+06C1)، `ۂ` (U+06C2) و `ھ` (U+06BE) به `ه` تبدیل می‌شوند. روی `fahares_prod` فقط ۳ نام شخص یکی از این حرف‌ها را دارند و هیچ عنوان اثر یا مدخلی ندارد.
+- **«آیا منظور شما»:** `closeness` شباهت را حرف‌به‌حرف حساب می‌کند، نه بایت‌به‌بایت. هر صورت دیگر عنوان سنجیده می‌شود و صورت نخست پیشنهاد می‌شود. آستانه از ۳۰ به `SUGGESTION_CLOSENESS = 70` رسید و برای پیشنهاد پایگاه داده هم به کار می‌رود.
+- **آمار:**
+  - **ستون تازه:** `search_logs.relaxed`، با migration `2026_12_04_100001`. ستونی nullable است و افزودنش فوری است.
+  - **نمونه‌های خانه:** پیوندشان `ex=1` دارد و با `kind = example` ثبت می‌شوند. `KIND_EXAMPLE` از فهرست جست‌وجوها بیرون است و جدا شمرده می‌شود.
+  - **اسکنرها:** `SearchLog::isProbe` جست‌وجوی دارای `<>`، `%xx`، `&#`، `\x` یا `alt=` را ثبت نمی‌کند.
+  - **فهرست تازه:** در [آمار جست‌وجو](../resources/views/admin/search_stats/index.blade.php) فهرست «با واژه‌های کمتر پاسخ داده شد» و کارت «نمونه‌های صفحۀ خانه» افزوده شد.
+- **بازآزمایی روی موتور محلی:**
+
+  | جست‌وجو | نتیجه | گام | پیشنهاد |
+  |---|---|---|---|
+  | «کلیله و دمنه بایسنقری» | ۳۸ | partial | «کلیله و دمنه» |
+  | «مرقع میرعماد» | ۱۴ | partial | — |
+  | «ایها الوالد» | ۴ | partial | «ایها الولد» |
+  | «الجدری والحصبه» | ۱ | split | «الجدری و الحصبه» |
+  | «غایۃ الامکان فی معرفۃ الزمان» | ۲ | — | — |
+  | «مثنوی معنوی» | ۱۷۸ | سست نشد | — |
+  | «ژرمینال» | ۰ | — | — |
+- **آزمون:** `SearchRelaxationTest`، شامل ۵ آزمون: گام‌ها با موتور ساختگی، `unglued` و `closeness`، حرف‌های اردو، نمونه‌ها و اسکنرها، و فهرست‌های آمار.

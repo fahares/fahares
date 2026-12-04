@@ -33,6 +33,10 @@ class TextNormalizer
                 'ٱ', // Alef Wasla -> Plain Alef
                 'ؤ', // Waw with Hamza -> Plain Waw
                 'ة', // Teh Marbuta -> Heh
+                'ۃ', // Teh Marbuta Goal (Urdu and Ottoman prints, «غایۃ») -> Heh (step 14.534)
+                'ہ', // Heh Goal (Urdu) -> Heh
+                'ۂ', // Heh Goal with Hamza -> Heh
+                'ھ', // Heh Doachashmee (Urdu) -> Heh
                 'ٰ', // Superscript Alef -> Plain Alef
                 'ۥ', // Small Waw
                 'ۦ', // Small Yeh
@@ -53,6 +57,10 @@ class TextNormalizer
                 'ا',
                 'ا',
                 'و',
+                'ه',
+                'ه',
+                'ه',
+                'ه',
                 'ه',
                 'ا',
                 '',

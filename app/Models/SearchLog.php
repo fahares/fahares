@@ -23,6 +23,17 @@ class SearchLog extends Model
     /** A download of the results as a file (backlog item 85) */
     public const KIND_EXPORT = 'export';
 
+    /** One of the examples under the home search box, opened as it is (step 14.534) */
+    public const KIND_EXAMPLE = 'example';
+
+    /** How a search that found nothing with every word was answered (step 14.534) */
+    public const RELAXED = [
+        'quotes' => 'بی گیومه',
+        'split' => '«و» یا عدد جدا شد',
+        'filler' => 'بی «کتاب»، «نسخه»…',
+        'partial' => 'با بخشی از واژه‌ها',
+    ];
+
     /** How long a search is kept */
     public const KEEP_DAYS = 365;
 
@@ -47,5 +58,11 @@ class SearchLog extends Model
     public static function isCountable(Request $request): bool
     {
         return \App\Support\Visitors::isPerson($request);
+    }
+
+    /** A scanner's probe of the page for markup injection, not a search: «'><asdf alt="">», «%3Casdf», «&#x27;» */
+    public static function isProbe(string $query): bool
+    {
+        return (bool) preg_match('/[<>＜＞]|%[0-9a-f]{2}|&#|&[lg]t;|\\\\(x[0-9a-f]{2}|0[0-7]{2})|\balt\s*=/iu', $query);
     }
 }
