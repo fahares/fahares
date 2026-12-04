@@ -16634,6 +16634,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `LinkMonzaviHoldingsTest::test_a_copy_of_a_work_made_on_the_entrys_is_linked_when_number_and_page_both_name_it` (تازه)
   - `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`، که با `$before` گسترش یافت.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دو دستور اجرا شوند: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings` و `php artisan sources:link-page-refs monzavi --only=holdings`. پیوندهای ردشده می‌مانند و باقی از نو ساخته می‌شوند.
+- **اجرای تولید (۱۳ آذر ۱۴۰۵، `prod-run --wait`):** «7313 holding links before»؛ ahl-al-bayt «Saved 43 links (removed 42 of the last run, kept 0 rejected)». خروجی منزوی نرسید، چون ssh پس از `tail -2` باز ماند. جلسۀ مدیریت کارها آن را بست (کد 255). خواندن تولید: ahl-al-bayt 43 holding (17:42 UTC، related 1)، monzavi 7540 (17:48 UTC، related 1)، پس ذخیرۀ تراکنشی هر دو کامل بود. پرونده: `../fahares-sources/backups/step13/step14_532_holdings_run.txt`. درس: در `prod-run`، خروجی دستور طولانی را به `tail` لوله نکن، چون اگر ssh پس از پایان باز بماند، قفل را نگه می‌دارد.
 
 ### گام ۱۴.۵۳۳: آمار جست‌وجو و پاسخ مستقیم
 - **[SearchStatsController](../app/Http/Controllers/Admin/SearchStatsController.php):** `empty` (کاشی و نمودار روزانه) برابر `SUM(results_count = 0 AND filters IS NULL)` است، و فهرست بی‌نتیجه‌ها `whereNull('filters')` دارد. روی تولید، همۀ ردیف‌های صفر «تاریخ» صافی داشتند (ردیف‌های ۴۱۰۲، ۵۱۸۴، ۵۵۱۴ تا ۵۵۱۸ و دیگران).
