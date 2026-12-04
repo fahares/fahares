@@ -16505,6 +16505,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:**
   1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹. **انجام شد (۱۲ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/sezgin/send.sh`، شش جریان. یک جریان `sezgin-p4` ۳۵ دقیقه بی‌حرکت ماند. پس از کشتن آن، دور دوم مانده را فرستاد. اکنون هر جریان `timeout 300` و `ServerAliveInterval` دارد. پس از آن، فهرست نام و اندازۀ هر پنج پوشه در دو سو یکسان بود (۵٬۹۶۱ پرونده).
   2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
+     **انجام شد (۱۳ آذر ۱۴۰۵، پس از batch398، به تأیید کاربر):**
+     - **پشتیبان:** ردیف‌های `sources`، `source_volumes` و `catalog_volumes` در `../fahares-sources/backups/step13/step14_527_sources_volumes_before.json` (md5 `0827abcf6b3a5b7c8e5c6ef12e171049`).
+     - **اجرای آزمایشی:** «volumes given pages 33». ۶ جلد سزگین بودند و ۲۷ جلد از منابع گام ۱۴.۵۲۹: dena ۱۲، اوقاف موصل و بغداد هر کدام ۳، brockelmann-suppl ۳، dhakhair ۲، brockelmann ۲، musawwara ۱ و storey ۱. تصویر همه روی سرور بود. کاربر گفت همه با هم اجرا شوند.
+     - **اجرای اصلی:** «volumes given pages 33». اجرای آزمایشی دوم هنوز ۶ جلد داشت: اوقاف موصل و بغداد. این دو فهرست کتابخانه‌اند و `facsimile_code` جلدشان در هر اجرا از `catalog_volumes` بازنویسی می‌شود. پس `catalogs:set-facsimiles` گام ۱۴.۵۲۹ لازم است.
+     - **وارسی در fahares.net:** صفحه‌های اثر ۵۳۰۹۴ (۲۴۶/۴ به ۳۴۴)، ۷۹۳۶ (۵۴۰/۱ به جزء ۳ ص ۲۹۱)، ۵۱۳۹۶، ۱۶۶۵۹ و ۵۸۳۲۱ برگه دارند. ۵۷۳۶۴ (فقه زیدی، ۲۸۹/۲) برگه ندارد. تصویرها و `api/page-images/sezgin-p3/1` پاسخ ۲۰۰ دادند، و `laravel.log` خطایی نداشت.
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
 
 ### گام ۱۴.۵۲۸: `PageLinks\ClauseHoldings` و `holdings.reader = clauses`
