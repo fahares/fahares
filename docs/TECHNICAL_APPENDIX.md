@@ -16560,7 +16560,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **جلدهای موصل و بغداد:** در `catalog_facsimiles.json` (`library_slug` تهی) آمدند، چون جلدهای فهرست‌اند. تمرین «0 created, 6 updated».
 - **پروداکشن (۱۳ آذر ۱۴۰۵، پس از انتشار، به تأیید کاربر «منتشر شد، اجرا کن»):**
   - **تصویرها:** پیش‌تر با `tar | ssh fahares-app` فرستاده شده بودند: دنا ۱۴٬۹۴۰، موصل ۱٬۲۸۵، بغداد ۲٬۰۵۵، ذخائر ۱٬۰۷۸، فؤاد سید ۵۵۳، بروکلمان ۱٬۲۳۹، ذیل ۳٬۳۵۱ و استوری ۴۰۶. فهرست نام و اندازۀ دو سو یکسان است.
-  - **`sources:backfill --only=registry`:** جلسۀ گام سزگین آن را در ۱۸:۴۲ اجرا کرد. جلدهای دنا، بروکلمان، ذیل، ذخائر، استوری و فؤاد سید هم صفحه گرفتند، پس اجرای دوباره لازم نبود.
+  - **`sources:backfill --only=registry`:** جلسۀ گام سزگین (۱۴.۵۲۷) آن را در ۱۸:۴۲ اجرا کرد («volumes given pages 33»، ۲۷ تا از این گام)، با پشتیبان پیشین `../fahares-sources/backups/step13/step14_527_sources_volumes_before.json`. جلدهای دنا، بروکلمان، ذیل، ذخائر، استوری و فؤاد سید هم صفحه گرفتند، پس اجرای دوباره لازم نبود.
   - **پشتیبان:** همۀ ردیف‌های `sources`، `source_volumes` و `catalog_volumes`، پس از همان اجرا. پرونده `../fahares-sources/backups/step13/step14_529_sources_volumes_before.json` است (md5 `e30c9d99b65a0930570c10d88d78b319`).
   - **`catalogs:set-facsimiles`:** نخست اجرای آزمایشی، سپس اجرای اصلی؛ «0 created, 6 updated, 278 unchanged».
   - **`sources:import-pages dena … --volume=N`:** ۱۱ جلد و ۱۳٬۶۳۴ صفحه، هر پرونده در قفل `prod-run` فرستاده و از `/tmp` پاک شد.
