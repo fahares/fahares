@@ -923,7 +923,7 @@
    },
    "work": {
     "slug": "al-ilam-bi-alam-i-bayt-il-lah-il-aram-v4-1101",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -2568,12 +2568,8 @@
     ]
    },
    "work": {
-    "title": "لوافیة فی شرح الکافیة",
-    "author_name": "ابن شرف شاه، حسن بن محمد، 645-715 هـ",
-    "language": "عربی",
-    "transliteration": "al-wāfiya fī šarḥ-ul kāfiya",
-    "key": "fihrist:work_2653",
-    "method": "no_match"
+    "slug": "al-wafiya-fi-s-il-kafiya-v34-201",
+    "method": "fihrist_key"
    }
   },
   {
@@ -3419,13 +3415,8 @@
     ]
    },
    "work": {
-    "title": "مواقع النجوم ومطالع اهلة الاسرار والعلوم",
-    "author_name": "ابن العربی، 560-638 هـ",
-    "author_slug": "ebn-e-arabi-mohammad-ebn-e-ali-1340",
-    "language": "عربی",
-    "transliteration": "mawāqi‘-un nujūm wa maṭāli‘ ahillat-ul asrār wa al-‘ulūm",
-    "key": "fihrist:work_2727",
-    "method": "no_match"
+    "slug": "mawaqi-un-nujum-wa-matali-u-ahillat-il-asrar-wa-l-ulum-v32-735",
+    "method": "override"
    }
   },
   {
@@ -4736,7 +4727,7 @@
    },
    "work": {
     "slug": "s-ul-unmuaj-fi-n-naw-v19-227",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -6169,12 +6160,8 @@
     ]
    },
    "work": {
-    "title": "خریدة العجائب وفریدة الفرائب",
-    "author_name": "ابن الوردی، زین الدین ابو حفص بن عمر",
-    "language": "عربی",
-    "transliteration": "xarīdat-ul ‘ajā’ib wa farīdat-ul ġāra’ib",
-    "key": "fihrist:work_2391",
-    "method": "no_match"
+    "slug": "xaridat-ul-ajayib-wa-faridat-ul-garayib-v13-1516",
+    "method": "fihrist_key"
    }
   },
   {
@@ -8848,12 +8835,8 @@
     ]
    },
    "work": {
-    "title": "خریدة العجائب وفریدة الفرائب",
-    "author_name": "ابن الوردی، زین الدین ابو حفص بن عمر",
-    "language": "عربی",
-    "transliteration": "xarīdat-ul ‘ajā’ib wa farīdat-ul ġāra’ib",
-    "key": "fihrist:work_2391",
-    "method": "no_match"
+    "slug": "xaridat-ul-ajayib-wa-faridat-ul-garayib-v13-1516",
+    "method": "fihrist_key"
    }
   },
   {
@@ -10528,7 +10511,7 @@
    },
    "work": {
     "slug": "maalim-ut-tanzil-wa-aqayiq-ut-tawil-v30-320",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -12674,7 +12657,7 @@
    },
    "work": {
     "slug": "maalim-ut-tanzil-wa-aqayiq-ut-tawil-v30-320",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -13050,7 +13033,7 @@
    },
    "work": {
     "slug": "maalim-ut-tanzil-wa-aqayiq-ut-tawil-v30-320",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -15282,12 +15265,8 @@
     ]
    },
    "work": {
-    "title": "خریدة العجائب وفریدة الفرائب",
-    "author_name": "ابن الوردی، زین الدین ابو حفص بن عمر",
-    "language": "عربی",
-    "transliteration": "xarīdat-ul ‘ajā’ib wa farīdat-ul ġāra’ib",
-    "key": "fihrist:work_2391",
-    "method": "no_match"
+    "slug": "xaridat-ul-ajayib-wa-faridat-ul-garayib-v13-1516",
+    "method": "fihrist_key"
    }
   },
   {
@@ -19176,12 +19155,8 @@
     ]
    },
    "work": {
-    "title": "الدر المسلوک فی احوال الانبیاء والاوصیاء والخلفاء والملوک",
-    "author_name": "الحر العاملی، محمد بن الحسن",
-    "language": "عربی",
-    "transliteration": "ad-durr-ul maslūk fī aḥwāl-il anbiyā’ wa al-awṣiyā’ wa al-mulūk",
-    "key": "fihrist:work_1471",
-    "method": "no_match"
+    "slug": "ad-durr-ul-masluk-fi-awal-il-anbiya-wa-l-awsiya-wa-l-xulafa-wa-l-muluk-v14-1342",
+    "method": "override"
    }
   },
   {
@@ -20734,12 +20709,8 @@
     ]
    },
    "work": {
-    "title": "خریدة العجائب وفریدة الفرائب",
-    "author_name": "ابن الوردی، زین الدین ابو حفص بن عمر",
-    "language": "عربی",
-    "transliteration": "xarīdat-ul ‘ajā’ib wa farīdat-ul ġāra’ib",
-    "key": "fihrist:work_2391",
-    "method": "no_match"
+    "slug": "xaridat-ul-ajayib-wa-faridat-ul-garayib-v13-1516",
+    "method": "fihrist_key"
    }
   },
   {
@@ -20923,13 +20894,8 @@
     ]
    },
    "work": {
-    "title": "قطر الندا وبل الصدا",
-    "author_name": "ابن هشام، عبد الله بن یوسف",
-    "author_slug": "ebn-e-hesam-abd-ol-lah-ebn-e-yusof-9061",
-    "language": "عربی",
-    "transliteration": "qaṭr-un nadā wa ball-uṣ ṣadā",
-    "key": "fihrist:work_1534",
-    "method": "no_match"
+    "slug": "qatr-un-nada-wa-ball-ussada-v25-829",
+    "method": "override"
    }
   },
   {
@@ -21123,13 +21089,8 @@
     ]
    },
    "work": {
-    "title": "قطر الندا وبل الصدا",
-    "author_name": "ابن هشام، عبد الله بن یوسف",
-    "author_slug": "ebn-e-hesam-abd-ol-lah-ebn-e-yusof-9061",
-    "language": "عربی",
-    "transliteration": "qaṭr-un nadā wa ball-uṣ ṣadā",
-    "key": "fihrist:work_1534",
-    "method": "no_match"
+    "slug": "qatr-un-nada-wa-ball-ussada-v25-829",
+    "method": "override"
    }
   },
   {
@@ -21326,7 +21287,7 @@
    },
    "work": {
     "slug": "xaridat-ul-ajayib-wa-faridat-ul-garayib-v13-1516",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   }
  ]
