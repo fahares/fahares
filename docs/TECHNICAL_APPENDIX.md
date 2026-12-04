@@ -16646,3 +16646,34 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   | «مثنوی معنوی» | ۱۷۸ | سست نشد | — |
   | «ژرمینال» | ۰ | — | — |
 - **آزمون:** `SearchRelaxationTest`، شامل ۵ آزمون: گام‌ها با موتور ساختگی، `unglued` و `closeness`، حرف‌های اردو، نمونه‌ها و اسکنرها، و فهرست‌های آمار.
+
+### گام ۱۴.۵۳۵: `SiteMetrics`، `member_days`، `auth_events_daily`، `not_found_daily`، `route_timings_daily`
+- **Migration `2026_12_05_100001_create_site_metrics_tables`:**
+  - ستون `users.last_active_at`.
+  - `member_days`: کلید اصلی `(user_id, day)`، روز به وقت تهران.
+  - `auth_events_daily`: کلید یکتای `(day, event)` و ستون `n`.
+  - `not_found_daily`: کلید یکتای `(day, path, referrer)`. ارجاع‌دهندۀ خالی `''` است.
+  - `route_timings_daily`: کلید یکتای `(day, route)`، با ستون‌های `requests`، `total_ms`، `max_ms`، `over_1s` و `over_3s`.
+- **[TouchMemberActivity](../app/Http/Middleware/TouchMemberActivity.php)** (گروه `web`): پس از پاسخ، اگر کاربر واردشده و آدم باشد (`Visitors::isPerson`)، `SiteMetrics::touchMember` را صدا می‌زند. این تابع فقط وقتی `last_active_at` پیش از امروزِ تهران است می‌نویسد: یک `update` و یک `insertOrIgnore`. باقی درخواست‌های روز فقط مدلِ بارشده را می‌خوانند.
+- **[CountAuthEvents](../app/Listeners/CountAuthEvents.php):** با کشف خودکار شنونده‌ها ثبت می‌شود و رویدادهای `Login`، `Failed`، `Lockout`، `Registered`، `Verified`، `PasswordReset` و `Logout` را می‌شمارد.
+  - ورود با کوکی «مرا به خاطر بسپار» (`remember` در درخواستی غیر POST) جدا شمرده می‌شود.
+  - شمارش با `upsert` و `n + 1` است.
+- **[RecordSiteMetrics](../app/Http/Middleware/RecordSiteMetrics.php)** (سراسری، در `terminate`): سراسری است تا نشانی‌ای که هیچ مسیری ندارد هم دیده شود. کارش را `SiteMetrics::noteRequest` می‌کند:
+  - **زمان:** برای هر مسیر نام‌دار، زمان از `LARAVEL_START` (در آزمون‌ها از `REQUEST_TIME_FLOAT`) سنجیده و نوشته می‌شود.
+  - **۴۰۴:** برای ۴۰۴ِ GET از یک آدم، به شرط آن‌که `isProbePath` نباشد، نشانی (rawurldecode، تا ۲۰۰ نویسه) و `PageViews::referrerOf` نوشته می‌شود.
+  - **پرونده:** هر دو به `storage/framework/site-metrics/metrics-YmdHi.jsonl` (`visits.metrics_buffer`) افزوده می‌شوند.
+- **`fahares:flush-site-metrics`:**
+  - هر دقیقه اجرا می‌شود. پرونده‌های بسته را با تغییر نام برمی‌دارد و در یک تراکنش با `upsert` و `VALUES()` جمع می‌کند. `max_ms` با `GREATEST` به‌روز می‌شود.
+  - با `--prune` (هر روز ساعت ۰۵:۲۰) ردیف‌های ۴۰۴ و زمان‌های قدیمی‌تر از `KEEP_DAYS = 365` پاک می‌شوند.
+  - `member_days` و `auth_events_daily` پاک نمی‌شوند.
+- **[MemberStatsController](../app/Http/Controllers/Admin/MemberStatsController.php)** (`admin.member-stats.index`، دسترسی `visits.stats`):
+  - کاشی‌ها: اعضای فعال امروز و در ۷ و ۳۰ روز، از روی `last_active_at`.
+  - نمودار روزانه: اعضای فعال و ثبت‌نام‌ها.
+  - **قیف به هفتۀ ثبت‌نام (از شنبه):**
+    - **تأیید:** `email_verified_at`.
+    - **بازگشت:** یک `member_days` پس از روز ثبت‌نام.
+    - **کار:** `field_suggestions`، `scholarly_annotations` یا `search_logs.user_id`.
+  - جدول رویدادهای حساب، با بیشترین شمار در یک روز.
+  - ۴۰ نشانی ۴۰۴ِ پرتکرار، با ارجاع‌دهنده‌ها.
+  - ۳۰ مسیر کند به ترتیب میانگین، فقط مسیرهایی با دست‌کم ۵ درخواست.
+- **آزمون:** `SiteMetricsTest`، شامل ۴ آزمون: روز عضو یک بار و روز بعد دوباره؛ شمار ورود، ورود ناموفق، ثبت‌نام و خروج؛ ۴۰۴ با ارجاع‌دهنده، بی ربات و اسکنر، و جمع زمان‌ها در دو بار flush؛ و صفحه و دسترسی آن.
