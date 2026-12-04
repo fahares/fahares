@@ -16466,33 +16466,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کتابخانه #۱۰۵۴. لوگو: `../fahares-sources/library-logos/1054-ras.png` (۱۱۹۹×۳۰۱)، با `tar | prod-run` و `storeLogo`، `logo_on_dark = false`، در `libraries/logos/library_1054_1796323820.png`.
   - `/libraries/1054` و `/sources/fihrist?library=1054` پاسخ ۲۰۰ دادند. فهرست کتابخانه‌های صفحۀ Fihrist: RAS ۶۹۴، وادهام ۳۳۵، کینگز ۳۲۲ و ایتون ۲۹۰.
 
-### گام ۱۴.۵۳۱: دانشگاه بیرمنگام، مجموعۀ مینگانا (`fihrist-birmingham.json`)
-- **پرونده‌ها:** `../fahares-sources/fihrist/birmingham/` (۴۱۳ XML، ۴۵۰ قلم، همه `ar`)، `birmingham-latin-titles.tsv` و `birmingham-latin-titles-fa.tsv`، `overrides-birmingham.tsv` (۵۸ تصمیم)، و `birmingham-entries.raw.json` و `birmingham-entries.json`. `build.sh` پس از RAS آن را می‌سازد.
-- **کتابخانه:** `uk-birmingham-cadbury-research-library`، «دانشگاه بیرمنگام»، بیرمنگام، بریتانیا، «کتابخانۀ پژوهشی کدبری دانشگاه بیرمنگام (مجموعۀ مینگانا)». شماره‌ها به صورت «Islamic Arabic 891/3» می‌مانند.
-- **عنوان:**
-  - ۲۰ عنوان از پرونده‌های مرجع (`title_from = authority`).
-  - `latin_list.py` ۲۱۰ قلم بی عنوان عربی‌نویس را فهرست کرد. زیرعامل (Sonnet) پیش‌نویس داد: ۱۶۴ `title`، ۴۴ `description` و ۲ `unsure`.
-  - `FIXES` در `apply_titles.py` هفت مورد بیرمنگام را دارد: Islamic Arabic 280 و 281 «حاشية شرح الاشموني على الالفية»، 598 «[وصیت]»، 706 «[حاشیه (عنوان نامعلوم)]»، 1083 «[رسائل]»، 1212 «القرانات في البروج الاثني عشر» و 1623 «[تفسیری بر قرآن]».
-  - **`WRONG` (تازه):** عنوانی را که از هر جا آمده باشد جایگزین می‌کند (`title_from = manual-fix`). 885 و 1382 «غيث المواهب العلية في شرح الحكم العطائية» (پروندۀ مرجع «التنوير في إسقاط التدبير» داده بود). 726 «تاريخ الرسل والملوك»، 803 «الابتهاج بالكلام على الاسراء والمعراج» و 1418 «[دستنامۀ طریقت قادریه…]»، که عنوانشان توضیح انگلیسی بود («Short extract of …»، «Excerpt of …»، «A handbook of …»).
-- **تطبیق (`match_works.py`)، پس از ورود RAS (`site-copies.tsv` تازه با ۱٬۶۴۱ نسخه، و RAS در نقشۀ کلید `build.sh`):** ۶۱ عنوان و مؤلف، ۴۴ کلید، ۲۶ واژه‌ها، ۳ تنها عنوان، ۱ عنوان و مؤلف چندنامزدی و ۵۲ دستی، یعنی ۱۸۷ نسخه زیر اثر موجود. ۱۹۳ بی‌همتا، ۵۱ توضیح، ۸ مؤلف دیگر، ۵ چندنامزدی بی مؤلف و ۶ دستی، یعنی ۲۶۳ نسخه زیر ۲۴۴ اثر تازه. کلیدهای RAS چهار نسخۀ «خريدة العجائب» (484، 687، 1194، 1654) را به `xaridat-ul-ajayib-wa-faridat-ul-garayib-v13-1516` و 272 را به «الوافية» رساندند.
-- **`overrides-birmingham.tsv`:**
-  - **۴۲ همانندی که از میان عنوان‌های نزدیک با دست یافته شد** (مؤلف یکی است و عنوان عبارت دیگری دارد)، از جمله ضوء الدواوين (۳)، لواقح الانوار (۲)، شرح الاسباب والعلامات (۲)، التعجب من اغلاط العامة، و «حياة الحيوان» (1133 و 1461) که به «حياة الحيوان الكبرى» (`ayat-ul-ayawan-il-kubra-v13-1210`) رفت، نه به «منتخب» آن.
-  - **دیگر همانندها:** 301 «ديوان» ابن الفارض ← `d-u-ibn-i-fari-v14-2644`. 389 «مراح الارواح»، که «صاحب المراح» همان ابن مسعود است ← `mira-ul-arwa-v29-31`. 885 و 1382 ← `gay-ul-mawahib-il-illiyya-fi-s-il-ikam-il-ataiya-v23-838`. 726 ← `tarix-ur-rusul-wa-l-muluk-v6-1560`. 803 ← `qissa-tul-miraj-v25-346`.
-  - **`new`:** 1183 «حاشية على الكشاف» بی مؤلف (نه «انموذج الكشاف»)، 1188/1 «شرح اللمعة في حل السبعة» (نه «رسالة في الزيج»)، 401 «شرح البسملة» بی مؤلف، 147 «الاصلاح» قره‌پیری (نه ابوحاتم رازی)، 1539 «نيل المرام» بی مؤلف، و 672 «المغني» که کلید Fihrist آن از آنِ «موجز القانون» ابن نفیس است.
-  - **پس از RAS:** 1670 و 1674 «قطر الندا» ← `qatr-un-nada-wa-ball-ussada-v25-829`. 307 «مواقع النجوم» ابن عربی ← `mawaqi-un-nujum-wa-matali-u-ahillat-il-asrar-wa-l-ulum-v32-735`. 1542 «الدر المسلوك»، که Fihrist به محمد حر عاملی داده و سایت به برادرش احمد ← `ad-durr-ul-masluk-fi-awal-il-anbiya-wa-l-awsiya-wa-l-xulafa-wa-l-muluk-v14-1342`.
-- **اثرهای دوتایی RAS (`fihrist_ras_twins_step14_531.php`):**
-  - جست‌وجو: عنوان اثرهای تازۀ RAS و بیرمنگام، با یکسان‌کردن املا (ی/ى/ا پایانی، ة/ه، همزه، فاصله و «و» چسبیده)، در برابر `works.tsv`، و سنجش مؤلف با چشم.
-  - هفت اثر تازۀ RAS (گام ۱۴.۵۲۶) اثرِ موجودند: 72469 «قطر الندا وبل الصدا» ← #51762، 72435 «مرآت آفتابنما» ← #58463، 72445 «حسینی‌شاهی» ← #24097، 72515 «عماد السعادت» (دو نسخه) ← #46734، 72532 «الطریقة المحمدیة والسیرة الاحمدیة» ← #44626، 72550 «تذکرۀ مقیمخانی» ← #14419، 72552 «تاریخ رقیمی» ← #11730.
-  - با `RecordMerger::mergeWork`، هر کدام در تراکنش خود. اثری که دیگر نیست یا نسخه‌ای جز RAS دارد کنار می‌ماند. JSON هر ادغام برای `undoWorkMerge` چاپ می‌شود.
-  - کنار ماند: «تاريخ عالم آرا» اسکندر منشی (عنوانِ نزدیک از فضلی بیگ است)، «صیدنامۀ خانی» بی مؤلف، و «شرح مثنوی» بی مؤلف. در بیرمنگام «کیمیای باسلیقا» 178/2 ترجمۀ عربی صالح بن نصرالله است، نه ترجمه‌های فارسی سایت.
-- **تمرین نخست (`fahares_prod`، رونوشت `fahares-db-20261203-194107`، پیش از RAS):** «450 copies made (274 under new works, 251 works)» در ۱ دقیقه، خشک دوم «450 unchanged» و `--undo` بی باقی‌مانده. کتابخانه #۱۰۵۵. همۀ ۴۵۰ نسخه شمار برگ دارند، ۲۵۹ سال کتابت و ۴۴۸ خط. Islamic Arabic 251 (انوار التنزيل، 1073ق، ۱۹۹ برگ، ۳۳ سطر، ۱۹٫۳×۲۷٫۸سم).
-- **تمرین دوم (رونوشت `fahares-db-20261204-204309`، با RAS):**
-  - `fihrist_ras_twins_step14_531.php`: هفت «merged». اجرای دوم هفت «unchanged». «قطر الندى» اکنون ۱۵ نسخه دارد (۱۲ + ۱ RAS + ۲ بیرمنگام) و «عماد السعادت» عنوان دیگرِ #46734 است.
-  - خشک: «create: 450 copies (187 under existing works, 263 under new works, 244 works)». اجرا: «450 copies made (263 under new works, 244 works)» در ۱۹ ثانیه. خشک دوم «450 unchanged».
-  - `--undo`: «undo: 450 copies»، «library removed». ادغام‌ها در رونوشت ماندند، چنان‌که در تولید خواهند بود.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan tinker database/data/fihrist_ras_twins_step14_531.php < /dev/null` (JSON آن در `../fahares-sources/fihrist/` نگه داشته شود)، `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-birmingham.json --dry-run < /dev/null`، سپس بی `--dry-run`. لوگو: `../fahares-sources/library-logos/birmingham.png`.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل (`< /dev/null` کنار `docker exec`، پیش از `|`)، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-ras.json --dry-run`، بعد بی آن، و `php artisan tinker database/data/fihrist_eton_date_step14_526.php < /dev/null`.
-
 ### گام ۱۴.۵۲۷: سزگین، `viewer.map` و `sezgin_pages.json`
 - **پرونده‌ها (خزانه‌ها 121، `../fahares-sources/sezgin/unpacked/`):** برگ = صفحۀ عربی در همۀ پرونده‌ها.
 
@@ -16620,6 +16593,32 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
+
+### گام ۱۴.۵۳۱: دانشگاه بیرمنگام، مجموعۀ مینگانا (`fihrist-birmingham.json`)
+- **پرونده‌ها:** `../fahares-sources/fihrist/birmingham/` (۴۱۳ XML، ۴۵۰ قلم، همه `ar`)، `birmingham-latin-titles.tsv` و `birmingham-latin-titles-fa.tsv`، `overrides-birmingham.tsv` (۵۸ تصمیم)، و `birmingham-entries.raw.json` و `birmingham-entries.json`. `build.sh` پس از RAS آن را می‌سازد.
+- **کتابخانه:** `uk-birmingham-cadbury-research-library`، «دانشگاه بیرمنگام»، بیرمنگام، بریتانیا، «کتابخانۀ پژوهشی کدبری دانشگاه بیرمنگام (مجموعۀ مینگانا)». شماره‌ها به صورت «Islamic Arabic 891/3» می‌مانند.
+- **عنوان:**
+  - ۲۰ عنوان از پرونده‌های مرجع (`title_from = authority`).
+  - `latin_list.py` ۲۱۰ قلم بی عنوان عربی‌نویس را فهرست کرد. زیرعامل (Sonnet) پیش‌نویس داد: ۱۶۴ `title`، ۴۴ `description` و ۲ `unsure`.
+  - `FIXES` در `apply_titles.py` هفت مورد بیرمنگام را دارد: Islamic Arabic 280 و 281 «حاشية شرح الاشموني على الالفية»، 598 «[وصیت]»، 706 «[حاشیه (عنوان نامعلوم)]»، 1083 «[رسائل]»، 1212 «القرانات في البروج الاثني عشر» و 1623 «[تفسیری بر قرآن]».
+  - **`WRONG` (تازه):** عنوانی را که از هر جا آمده باشد جایگزین می‌کند (`title_from = manual-fix`). 885 و 1382 «غيث المواهب العلية في شرح الحكم العطائية» (پروندۀ مرجع «التنوير في إسقاط التدبير» داده بود). 726 «تاريخ الرسل والملوك»، 803 «الابتهاج بالكلام على الاسراء والمعراج» و 1418 «[دستنامۀ طریقت قادریه…]»، که عنوانشان توضیح انگلیسی بود («Short extract of …»، «Excerpt of …»، «A handbook of …»).
+- **تطبیق (`match_works.py`)، پس از ورود RAS (`site-copies.tsv` تازه با ۱٬۶۴۱ نسخه، و RAS در نقشۀ کلید `build.sh`):** ۶۱ عنوان و مؤلف، ۴۴ کلید، ۲۶ واژه‌ها، ۳ تنها عنوان، ۱ عنوان و مؤلف چندنامزدی و ۵۲ دستی، یعنی ۱۸۷ نسخه زیر اثر موجود. ۱۹۳ بی‌همتا، ۵۱ توضیح، ۸ مؤلف دیگر، ۵ چندنامزدی بی مؤلف و ۶ دستی، یعنی ۲۶۳ نسخه زیر ۲۴۴ اثر تازه. کلیدهای RAS چهار نسخۀ «خريدة العجائب» (484، 687، 1194، 1654) را به `xaridat-ul-ajayib-wa-faridat-ul-garayib-v13-1516` و 272 را به «الوافية» رساندند.
+- **`overrides-birmingham.tsv`:**
+  - **۴۲ همانندی که از میان عنوان‌های نزدیک با دست یافته شد** (مؤلف یکی است و عنوان عبارت دیگری دارد)، از جمله ضوء الدواوين (۳)، لواقح الانوار (۲)، شرح الاسباب والعلامات (۲)، التعجب من اغلاط العامة، و «حياة الحيوان» (1133 و 1461) که به «حياة الحيوان الكبرى» (`ayat-ul-ayawan-il-kubra-v13-1210`) رفت، نه به «منتخب» آن.
+  - **دیگر همانندها:** 301 «ديوان» ابن الفارض ← `d-u-ibn-i-fari-v14-2644`. 389 «مراح الارواح»، که «صاحب المراح» همان ابن مسعود است ← `mira-ul-arwa-v29-31`. 885 و 1382 ← `gay-ul-mawahib-il-illiyya-fi-s-il-ikam-il-ataiya-v23-838`. 726 ← `tarix-ur-rusul-wa-l-muluk-v6-1560`. 803 ← `qissa-tul-miraj-v25-346`.
+  - **`new`:** 1183 «حاشية على الكشاف» بی مؤلف (نه «انموذج الكشاف»)، 1188/1 «شرح اللمعة في حل السبعة» (نه «رسالة في الزيج»)، 401 «شرح البسملة» بی مؤلف، 147 «الاصلاح» قره‌پیری (نه ابوحاتم رازی)، 1539 «نيل المرام» بی مؤلف، و 672 «المغني» که کلید Fihrist آن از آنِ «موجز القانون» ابن نفیس است.
+  - **پس از RAS:** 1670 و 1674 «قطر الندا» ← `qatr-un-nada-wa-ball-ussada-v25-829`. 307 «مواقع النجوم» ابن عربی ← `mawaqi-un-nujum-wa-matali-u-ahillat-il-asrar-wa-l-ulum-v32-735`. 1542 «الدر المسلوك»، که Fihrist به محمد حر عاملی داده و سایت به برادرش احمد ← `ad-durr-ul-masluk-fi-awal-il-anbiya-wa-l-awsiya-wa-l-xulafa-wa-l-muluk-v14-1342`.
+- **اثرهای دوتایی RAS (`fihrist_ras_twins_step14_531.php`):**
+  - جست‌وجو: عنوان اثرهای تازۀ RAS و بیرمنگام، با یکسان‌کردن املا (ی/ى/ا پایانی، ة/ه، همزه، فاصله و «و» چسبیده)، در برابر `works.tsv`، و سنجش مؤلف با چشم.
+  - هفت اثر تازۀ RAS (گام ۱۴.۵۲۶) اثرِ موجودند: 72469 «قطر الندا وبل الصدا» ← #51762، 72435 «مرآت آفتابنما» ← #58463، 72445 «حسینی‌شاهی» ← #24097، 72515 «عماد السعادت» (دو نسخه) ← #46734، 72532 «الطریقة المحمدیة والسیرة الاحمدیة» ← #44626، 72550 «تذکرۀ مقیمخانی» ← #14419، 72552 «تاریخ رقیمی» ← #11730.
+  - با `RecordMerger::mergeWork`، هر کدام در تراکنش خود. اثری که دیگر نیست یا نسخه‌ای جز RAS دارد کنار می‌ماند. JSON هر ادغام برای `undoWorkMerge` چاپ می‌شود.
+  - کنار ماند: «تاريخ عالم آرا» اسکندر منشی (عنوانِ نزدیک از فضلی بیگ است)، «صیدنامۀ خانی» بی مؤلف، و «شرح مثنوی» بی مؤلف. در بیرمنگام «کیمیای باسلیقا» 178/2 ترجمۀ عربی صالح بن نصرالله است، نه ترجمه‌های فارسی سایت.
+- **تمرین نخست (`fahares_prod`، رونوشت `fahares-db-20261203-194107`، پیش از RAS):** «450 copies made (274 under new works, 251 works)» در ۱ دقیقه، خشک دوم «450 unchanged» و `--undo` بی باقی‌مانده. کتابخانه #۱۰۵۵. همۀ ۴۵۰ نسخه شمار برگ دارند، ۲۵۹ سال کتابت و ۴۴۸ خط. Islamic Arabic 251 (انوار التنزيل، 1073ق، ۱۹۹ برگ، ۳۳ سطر، ۱۹٫۳×۲۷٫۸سم).
+- **تمرین دوم (رونوشت `fahares-db-20261204-204309`، با RAS):**
+  - `fihrist_ras_twins_step14_531.php`: هفت «merged». اجرای دوم هفت «unchanged». «قطر الندى» اکنون ۱۵ نسخه دارد (۱۲ + ۱ RAS + ۲ بیرمنگام) و «عماد السعادت» عنوان دیگرِ #46734 است.
+  - خشک: «create: 450 copies (187 under existing works, 263 under new works, 244 works)». اجرا: «450 copies made (263 under new works, 244 works)» در ۱۹ ثانیه. خشک دوم «450 unchanged».
+  - `--undo`: «undo: 450 copies»، «library removed». ادغام‌ها در رونوشت ماندند، چنان‌که در تولید خواهند بود.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan tinker database/data/fihrist_ras_twins_step14_531.php < /dev/null` (JSON آن در `../fahares-sources/fihrist/` نگه داشته شود)، `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-birmingham.json --dry-run < /dev/null`، سپس بی `--dry-run`. لوگو: `../fahares-sources/library-logos/birmingham.png`.
 
 ### گام ۱۴.۵۳۲: پیش‌زمینۀ سطر در `PrintedPage::inline` و `HoldingResolver::related`
 - **[PrintedPage::inline](../app/Support/PrintedPage.php):**
