@@ -57,4 +57,18 @@ class SezginPagesTest extends TestCase
         $this->get(route('works.show', $work))->assertOk()->assertSee('catalogs/sezgin-p3/v01/p0291.webp', false)
             ->assertSee('ج ۱، ص ۵۴۰ (جزء ۳، ص ۲۹۱ چاپ عربی)')->assertDontSee('bibliography_page_sezgin', false);
     }
+
+    public function test_the_viewers_citation_of_a_page_of_a_later_part_names_the_part()
+    {
+        Artisan::call('sources:backfill', ['--only' => ['registry']]);
+
+        // sezgin-p3 is part 3 of the volume whose code is sezgin; part 1 of a volume in parts is named too
+        $this->get(route('cite.show', ['catalog' => 'sezgin-p3', 'volume' => 1, 'page' => 291]))->assertOk()
+            ->assertSee('ج ۱، جزء ۳، ص ۲۹۱');
+        $this->get(route('cite.show', ['catalog' => 'sezgin', 'volume' => 1, 'page' => 454]))->assertOk()
+            ->assertSee('ج ۱، جزء ۱، ص ۴۵۴');
+        $this->get(route('cite.show', ['catalog' => 'sezgin', 'volume' => 4, 'page' => 344]))->assertOk()
+            ->assertSee('ج ۴، ص ۳۴۴')->assertDontSee('جزء');
+        $this->get(route('cite.show', ['catalog' => 'nowhere-p3', 'volume' => 1, 'page' => 1]))->assertNotFound();
+    }
 }

@@ -33,12 +33,20 @@ class CiteController extends Controller
         $volumeNumber = ctype_digit((string) $request->query('volume')) ? (int) $request->query('volume') : null;
         $page = ctype_digit((string) $request->query('page')) ? (int) $request->query('page') : null;
 
+        $part = null;
         if ($request->filled('catalog')) {
-            // the page viewer knows a volume by its facsimile code
-            $volume = SourceVolume::with('source')->where('facsimile_code', (string) $request->query('catalog'))
-                ->where('volume_number', $volumeNumber)->first();
+            // the page viewer knows a volume by its facsimile code; a part paged on its own has the volume's code with
+            // «-pN» (Sezgin's vols. 1 and 2, step 14.527: sezgin-p3 is part 3 of the volume whose code is sezgin)
+            $catalog = (string) $request->query('catalog');
+            $volume = SourceVolume::with('source')->where('facsimile_code', $catalog)->where('volume_number', $volumeNumber)->first();
+            if (! $volume && preg_match('/^(.+)-p(\d+)$/', $catalog, $m)) {
+                $volume = SourceVolume::with('source')->where('facsimile_code', $m[1])->where('volume_number', $volumeNumber)->first();
+                $part = (int) $m[2];
+            }
             abort_if(! $volume?->source, 404);
             $source = $volume->source;
+            $viewer = config('bibliography.sources.' . ($source->metadata['config'] ?? $source->code) . '.viewer', []);
+            $part ??= in_array((int) $volume->volume_number, $viewer['parted'] ?? [], true) ? 1 : null;
         } else {
             $source = Source::where('code', (string) $request->query('source'))->first();
             abort_if(! $source, 404);
@@ -58,7 +66,7 @@ class CiteController extends Controller
         // a page cited is one the volume has, as text or (from the page viewer) as an image
         abort_if($page !== null && (! $volume || ! ($volume->facsimile_code && $source->hasPageImages()) && ! PrintedPage::exists($volume, $page)), 404);
 
-        return new SourceReference($source, $volume, $volume ? $page : null);
+        return new SourceReference($source, $volume, $volume ? $page : null, part: $part);
     }
 
     private function download(string $body, string $name, string $type)
