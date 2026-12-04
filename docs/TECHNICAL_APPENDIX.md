@@ -16389,6 +16389,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پس از اجرا (`fahares_prod`):** کل فرم‌ها 237. خوانده‌شده‌ها: ahl-al-bayt 1232، fuqaha 29317، rawdat 2516.
 - **آزمون:** `Tests\Unit\BibliographyLinksTest::test_a_source_name_is_read_after_a_waw_written_on_it`.
 - **تولید:** پس از انتشار، و پس از پروندۀ گام ۱۴.۵۱۵، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_524.php < /dev/null`. انتظار: «27 sources made, 0 left as like another; 38 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
 
 ### گام ۱۴.۵۲۵: `page_links.<code>.contextual` در `BibliographyLinks::readProse`؛ ۴۴ شکل و ۲۶ منبع برای أهل البيت
 - **[BibliographyLinks::readProse](../app/Support/BibliographyLinks.php):**
@@ -16501,11 +16502,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `SourceEntry::viewer`: ج ۱ ۱۶ از ۱۶، ج ۲ ۱۳ از ۲۰، ج ۴ ۵۸ از ۵۹، و ج ۵، ۶ و ۸ همه. ج ۳ و ۷ هیچ.
   - ۵۰ صفحۀ اثر تصادفی پاسخ ۲۰۰ دادند.
   - `sources:link-coverage sezgin` چیزی نمی‌شمارد، چون منبع متن صفحه ندارد.
-- **مانده:** `/cite?catalog=sezgin-p3…` پاسخ ۴۰۴ می‌دهد (دکمۀ «ارجاع» در نمایشگر برای بخش‌های ۲ تا ۵)، چون هیچ `source_volumes` این کد را ندارد.
+- **`/cite` برای بخش‌ها (پس از اجرای تولید، به خواست کاربر):** `CiteController` کد `X-pN` را که در `source_volumes` نیست، جلدِ کد `X` با بخش N می‌خواند. پیش از این، دکمۀ «ارجاع» نمایشگر در بخش‌های ۲ تا ۵ پاسخ ۴۰۴ می‌داد. `SourceReference` آرگومان `part` گرفت: «ج ۱، جزء ۳، ص ۲۹۱». جلدهای `viewer.parted` در بخش ۱ هم «جزء ۱» می‌گیرند. آزمون: `SezginPagesTest::test_the_viewers_citation_of_a_page_of_a_later_part_names_the_part`.
 - **تولید:**
   1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹. **انجام شد (۱۲ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/sezgin/send.sh`، شش جریان. یک جریان `sezgin-p4` ۳۵ دقیقه بی‌حرکت ماند. پس از کشتن آن، دور دوم مانده را فرستاد. اکنون هر جریان `timeout 300` و `ServerAliveInterval` دارد. پس از آن، فهرست نام و اندازۀ هر پنج پوشه در دو سو یکسان بود (۵٬۹۶۱ پرونده).
   2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
+     **انجام شد (۱۳ آذر ۱۴۰۵، پس از batch398، به تأیید کاربر):**
+     - **پشتیبان:** ردیف‌های `sources`، `source_volumes` و `catalog_volumes` در `../fahares-sources/backups/step13/step14_527_sources_volumes_before.json` (md5 `0827abcf6b3a5b7c8e5c6ef12e171049`).
+     - **اجرای آزمایشی:** «volumes given pages 33». ۶ جلد سزگین بودند و ۲۷ جلد از منابع گام ۱۴.۵۲۹: dena ۱۲، اوقاف موصل و بغداد هر کدام ۳، brockelmann-suppl ۳، dhakhair ۲، brockelmann ۲، musawwara ۱ و storey ۱. تصویر همه روی سرور بود. کاربر گفت همه با هم اجرا شوند.
+     - **اجرای اصلی:** «volumes given pages 33». اجرای آزمایشی دوم هنوز ۶ جلد داشت: اوقاف موصل و بغداد. این دو فهرست کتابخانه‌اند و `facsimile_code` جلدشان در هر اجرا از `catalog_volumes` بازنویسی می‌شود. پس `catalogs:set-facsimiles` گام ۱۴.۵۲۹ لازم است.
+     - **وارسی در fahares.net:** صفحه‌های اثر ۵۳۰۹۴ (۲۴۶/۴ به ۳۴۴)، ۷۹۳۶ (۵۴۰/۱ به جزء ۳ ص ۲۹۱)، ۵۱۳۹۶، ۱۶۶۵۹ و ۵۸۳۲۱ برگه دارند. ۵۷۳۶۴ (فقه زیدی، ۲۸۹/۲) برگه ندارد. تصویرها و `api/page-images/sezgin-p3/1` پاسخ ۲۰۰ دادند، و `laravel.log` خطایی نداشت.
 
 ### گام ۱۴.۵۲۸: `PageLinks\ClauseHoldings` و `holdings.reader = clauses`
 - **[ClauseHoldings](../app/Support/PageLinks/ClauseHoldings.php)::in(text, config):**
@@ -16558,6 +16563,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - **استوری:** تنها ج ۱، ص ۱ تا ۵۸ و ۴۳۳ تا ۷۸۱.
   - **نگاشت‌ها:** `../fahares-sources/_maps_step14_529.py` و `_maps_step14_529_west.py`.
   - **جلدهای موصل و بغداد:** در `catalog_facsimiles.json` (`library_slug` تهی) آمدند، چون جلدهای فهرست‌اند. تمرین «0 created, 6 updated».
+- **پروداکشن (۱۳ آذر ۱۴۰۵، پس از انتشار، به تأیید کاربر «منتشر شد، اجرا کن»):**
+  - **تصویرها:** پیش‌تر با `tar | ssh fahares-app` فرستاده شده بودند: دنا ۱۴٬۹۴۰، موصل ۱٬۲۸۵، بغداد ۲٬۰۵۵، ذخائر ۱٬۰۷۸، فؤاد سید ۵۵۳، بروکلمان ۱٬۲۳۹، ذیل ۳٬۳۵۱ و استوری ۴۰۶. فهرست نام و اندازۀ دو سو یکسان است.
+  - **`sources:backfill --only=registry`:** جلسۀ گام سزگین (۱۴.۵۲۷) آن را در ۱۸:۴۲ اجرا کرد («volumes given pages 33»، ۲۷ تا از این گام)، با پشتیبان پیشین `../fahares-sources/backups/step13/step14_527_sources_volumes_before.json`. جلدهای دنا، بروکلمان، ذیل، ذخائر، استوری و فؤاد سید هم صفحه گرفتند، پس اجرای دوباره لازم نبود.
+  - **پشتیبان:** همۀ ردیف‌های `sources`، `source_volumes` و `catalog_volumes`، پس از همان اجرا. پرونده `../fahares-sources/backups/step13/step14_529_sources_volumes_before.json` است (md5 `e30c9d99b65a0930570c10d88d78b319`).
+  - **`catalogs:set-facsimiles`:** نخست اجرای آزمایشی، سپس اجرای اصلی؛ «0 created, 6 updated, 278 unchanged».
+  - **`sources:import-pages dena … --volume=N`:** ۱۱ جلد و ۱۳٬۶۳۴ صفحه، هر پرونده در قفل `prod-run` فرستاده و از `/tmp` پاک شد.
+  - **وارسی:**
+    - `api/page-images` بازۀ جلدها را می‌دهد: دنا ج ۵ با بخش‌های ۱–۱۱۳۶ و ۱۱۹۳–۱۲۹۶، بروکلمان ج ۱ بی ص ۴۱ و ۱۲۷، و استوری ۱–۵۸ و ۴۳۳–۷۸۰.
+    - `/sources/dena/2/page/1097` متن صفحه را دارد.
+    - صفحه‌های اثر ۱۴۴۳۵، ۴۱۵۷۴، ۳۳۸۸۹، ۱۹۳۸۰ و ۹۵۶۴ پیوند برگۀ دنا، موصل و بغداد را دارند.
+    - `laravel.log` خطایی ندارد.
 
 ### گام ۱۴.۵۳۰: `sources:tie-items-by-title`
 - **[TieItemsByTitleCommand](../app/Console/Commands/TieItemsByTitleCommand.php):**
@@ -16572,6 +16588,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
 - **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
+
+### گام ۱۴.۵۳۲: پیش‌زمینۀ سطر در `PrintedPage::inline` و `HoldingResolver::related`
+- **[PrintedPage::inline](../app/Support/PrintedPage.php):**
+  - متن تکه‌هایی که پیش‌تر در همان سطر خوانده شده‌اند، بی نشان‌ها، در `$before` گرد می‌آید و به `prose($token, $before)` داده می‌شود.
+  - `prose` آن را به `BibliographyLinks::inProse($text, $citing, $before)` می‌دهد.
+  - در شاخۀ `context` (گام ۱۴.۵۲۵)، `$before` با همان نگاشت خواندن (ی، ک، ه، ا، بی حرکات و کشیده) پیش از متن تکه افزوده می‌شود، و سپس `window` و `clause` روی آن اعمال می‌شوند.
+- **[HoldingResolver::related](../app/Support/PageLinks/HoldingResolver.php):**
+  - تنها با پایۀ `work` و وقتی هیچ نسخه‌ای یافت نشده آزموده می‌شود: چه نسخه‌های اثر در آن کتابخانه تهی باشند، چه شماره و صفحه به هیچ‌کدام نرسند.
+  - نامزدها از `byNumberOrPage` می‌آیند. عنوانی از `searchTitles` اثر نامزد که با عنوان مدخل نمی‌خواند، ولی بی بخش `(...)` یا `[...]` می‌خواند، شرط است.
+  - `ofNumber ∩ ofPage` باید دقیقاً یکی باشد. روش: `related+both`، که به `ENABLED.holdings` افزوده شد.
+- **سنجش (`--dry-run --all`، `fahares_prod`):** ahl-al-bayt: related+both 1، و کل ۴۳ پیوند. monzavi: related+both 1 (#213040 «العروس (ترجمه)»)، و کل ۷٬۵۴۰.
+- **آزمون:**
+  - `LinkMonzaviHoldingsTest::test_a_copy_of_a_work_made_on_the_entrys_is_linked_when_number_and_page_both_name_it` (تازه)
+  - `LinkCoverageTest::test_a_contextual_name_reads_the_catalogue_of_the_library_its_copys_clause_names`، که با `$before` گسترش یافت.
+- **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دو دستور اجرا شوند: `php artisan sources:link-page-refs ahl-al-bayt --only=holdings` و `php artisan sources:link-page-refs monzavi --only=holdings`. پیوندهای ردشده می‌مانند و باقی از نو ساخته می‌شوند.
 
 ### گام ۱۴.۵۳۳: آمار جست‌وجو و پاسخ مستقیم
 - **[SearchStatsController](../app/Http/Controllers/Admin/SearchStatsController.php):** `empty` (کاشی و نمودار روزانه) برابر `SUM(results_count = 0 AND filters IS NULL)` است، و فهرست بی‌نتیجه‌ها `whereNull('filters')` دارد. روی تولید، همۀ ردیف‌های صفر «تاریخ» صافی داشتند (ردیف‌های ۴۱۰۲، ۵۱۸۴، ۵۵۱۴ تا ۵۵۱۸ و دیگران).
