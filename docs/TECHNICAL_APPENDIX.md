@@ -16446,7 +16446,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:**
   1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹. **انجام شد (۱۲ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/sezgin/send.sh`، شش جریان. یک جریان `sezgin-p4` ۳۵ دقیقه بی‌حرکت ماند. پس از کشتن آن، دور دوم مانده را فرستاد. اکنون هر جریان `timeout 300` و `ServerAliveInterval` دارد. پس از آن، فهرست نام و اندازۀ هر پنج پوشه در دو سو یکسان بود (۵٬۹۶۱ پرونده).
   2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
-     **انجام شد (۱۲ آذر ۱۴۰۵، پس از batch397، به تأیید کاربر):**
+     **انجام شد (۱۳ آذر ۱۴۰۵، پس از batch398، به تأیید کاربر):**
      - **پشتیبان:** ردیف‌های `sources`، `source_volumes` و `catalog_volumes` در `../fahares-sources/backups/step13/step14_527_sources_volumes_before.json` (md5 `0827abcf6b3a5b7c8e5c6ef12e171049`).
      - **اجرای آزمایشی:** «volumes given pages 33». ۶ جلد سزگین بودند و ۲۷ جلد از منابع گام ۱۴.۵۲۹: dena ۱۲، اوقاف موصل و بغداد هر کدام ۳، brockelmann-suppl ۳، dhakhair ۲، brockelmann ۲، musawwara ۱ و storey ۱. تصویر همه روی سرور بود. کاربر گفت همه با هم اجرا شوند.
      - **اجرای اصلی:** «volumes given pages 33». اجرای آزمایشی دوم هنوز ۶ جلد داشت: اوقاف موصل و بغداد. این دو فهرست کتابخانه‌اند و `facsimile_code` جلدشان در هر اجرا از `catalog_volumes` بازنویسی می‌شود. پس `catalogs:set-facsimiles` گام ۱۴.۵۲۹ لازم است.
