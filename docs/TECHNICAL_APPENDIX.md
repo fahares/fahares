@@ -16576,7 +16576,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا روی `fahares_prod`:** «14 of 856 entries tie»؛ سپس «10 tied, 4 kept as they were, 13 author lines linked». ۱/۸۵ سرعنوان را به `/works/14211` و سطر مؤلف را به `/people/17543` می‌برد.
 - **آزمون:** `LinkPageRefsTest::test_an_entry_is_tied_to_the_work_of_its_title_whose_author_its_author_line_names`.
 - **تولید:** پس از انتشار، با `scripts/dev/prod-run` این دستور اجرا شود: `php artisan sources:tie-items-by-title ahl-al-bayt`. نخست `--dry-run`، و انتظار «14 of 856».
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).
 
 ### گام ۱۴.۵۳۲: پیش‌زمینۀ سطر در `PrintedPage::inline` و `HoldingResolver::related`
 - **[PrintedPage::inline](../app/Support/PrintedPage.php):**
@@ -16596,5 +16595,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۵۳۳: آمار جست‌وجو و پاسخ مستقیم
 - **[SearchStatsController](../app/Http/Controllers/Admin/SearchStatsController.php):** `empty` (کاشی و نمودار روزانه) برابر `SUM(results_count = 0 AND filters IS NULL)` است، و فهرست بی‌نتیجه‌ها `whereNull('filters')` دارد. روی تولید، همۀ ردیف‌های صفر «تاریخ» صافی داشتند (ردیف‌های ۴۱۰۲، ۵۱۸۴، ۵۵۱۴ تا ۵۵۱۸ و دیگران).
 - **[SearchController::results](../app/Http/Controllers/SearchController.php):** `logSearch` شمار `$results->total() + $direct->count()` را می‌گیرد. `DirectAnswer::count()` جمع `manuscripts`، `works`، `libraryCounts` و `items` است و `isEmpty()` از روی آن خوانده می‌شود.
-- **[DirectAnswer::pageUrl](../app/Support/DirectAnswer.php):** برای `CITATION` با `source`، `volume`، `page` و دست‌کم یک `item`، مسیر `source-pages.show` را می‌دهد. [direct-answer.blade.php](../resources/views/search/direct-answer.blade.php) سرعنوان را با آن پیوند می‌دهد. ارجاع فنخا و فهرست کتابخانه پیوندی نمی‌گیرد.
-- **آزمون:** `SearchSourcesTest::test_a_source_page_is_answered_with_its_entries_and_exported` (پیوند، `results_count = 1`، و صفحۀ بی‌مدخل بی‌پیوند)، `SearchStatsTest::test_the_stats_page_shows_frequent_empty_and_unopened_searches` (عبارت صافی‌دار صفر در فهرست نیست).
+- **[DirectAnswer::pageLink](../app/Support/DirectAnswer.php):** هنگام ساختن پاسخ `CITATION` حساب می‌شود و `pageUrl()` آن را برمی‌گرداند. فهرست منبع‌ها به ترتیب سنجیده می‌شود و نخستین منبعی که صفحه را دارد برگزیده می‌شود:
+  - **منبع‌ها:** برای فنخا شناسۀ `fankha` است. برای الذریعه و دیگر منابع مدخل‌دار، منبعی است که `matchSource` یافته. برای فهرست کتابخانه، `source_id`ِ ردیف‌های `source_entries` یافته است، و اگر ردیفی نباشد همۀ `sources` آن کتابخانه.
+  - **جلد:** باید دقیقاً یک `source_volumes` باشد. بی «ج»، فقط منبع تک‌جلدی پذیرفته می‌شود.
+  - **صفحه:** مانند `PrintedPage::find`. جلدی که `source_pages` دارد، باید ردیف همان صفحه را داشته باشد. جلدی که `source_pages` ندارد، باید مدخلی (`source_items`) روی آن صفحه داشته باشد.
+  - [direct-answer.blade.php](../resources/views/search/direct-answer.blade.php) سرعنوان را با آن پیوند می‌دهد.
+- **منشأ «ذریعه ج 3 ص 402»:** این عبارت نمونۀ `catalogue` در `HomeController` است (گام ۱۴.۱۰۸، dd9bfad8، ۲۰۲۶-۱۱-۰۹). نخستین ردیف لاگ (۳۲۹۹) ساعت 07:40 UTC همان روز است.
+- **آزمون:** `SearchSourcesTest::test_a_source_page_is_answered_with_its_entries_and_exported` (پیوند، `results_count = 1`، و صفحۀ بی‌مدخل بی‌پیوند)، `DirectAnswerTest::test_a_catalogue_page_finds_its_entries` (فهرست کتابخانه بی متن صفحه بی‌پیوند، و با متن صفحه پیوند‌دار)، `SearchStatsTest::test_the_stats_page_shows_frequent_empty_and_unopened_searches` (عبارت صافی‌دار صفر در فهرست نیست).
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run`):** `--dry-run` «14 of 856»، سپس «10 tied, 4 kept as they were, 13 author lines linked». خروجی در همان پرونده است. ۱/۸۵: `data-work-link` و `data-noor="author"` (`r1139`).

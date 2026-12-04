@@ -92,7 +92,14 @@ class DirectAnswerTest extends TestCase
         }
 
         $this->get(route('search', ['q' => 'فهرست مجلس ج ۳۳ ص ۲۹۴']))->assertOk()
-            ->assertSee('ج ۳۳، ص ۲۹۴')->assertSee('5005')->assertDontSee('5006');
+            ->assertSee('ج ۳۳، ص ۲۹۴')->assertSee('5005')->assertDontSee('5006')
+            ->assertDontSee(route('source-pages.show', [$source->code, 33, 294]));
+
+        // ...and the heading links the page once the site holds its text (step 14.533)
+        $volume = \App\Models\SourceVolume::create(['source_id' => $source->id, 'volume_number' => 33]);
+        \Illuminate\Support\Facades\DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 294, 'text' => 'متن صفحه']);
+        $this->get(route('search', ['q' => 'فهرست مجلس ج ۳۳ ص ۲۹۴']))->assertOk()
+            ->assertSee('href="' . route('source-pages.show', [$source->code, 33, 294]) . '"', false);
 
         // The union catalogue: the volume and page are the records' own
         $this->manuscript($this->majlis, '7007', ['volume_number' => 12, 'page_start' => 345, 'page_end' => 346]);
