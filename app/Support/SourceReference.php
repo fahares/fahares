@@ -27,6 +27,8 @@ final class SourceReference
         public readonly ?SourceVolume $volume = null,
         public readonly ?int $page = null,
         public readonly ?SourceItem $item = null,
+        // the part of a volume paged on its own (Sezgin's vols. 1 and 2, step 14.527): «ج ۱، جزء ۳»
+        public readonly ?int $part = null,
     ) {}
 
     public static function forPage(PrintedPage $printed): self
@@ -153,7 +155,7 @@ final class SourceReference
             return $this->issueLabel();
         }
 
-        return $this->volume?->volume_number ? 'ج ' . $this->volume->volume_number : null;
+        return $this->volume?->volume_number ? 'ج ' . $this->volume->volume_number . ($this->part ? '، جزء ' . $this->part : '') : null;
     }
 
     /** «ص ۳۳۶۶», «ستون ۱۲», or an entry's «ص ۴۰۲–۴۰۳، ش ۱۴۴۲»; the entry without a number by its heading. */

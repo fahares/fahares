@@ -16442,7 +16442,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `SourceEntry::viewer`: ج ۱ ۱۶ از ۱۶، ج ۲ ۱۳ از ۲۰، ج ۴ ۵۸ از ۵۹، و ج ۵، ۶ و ۸ همه. ج ۳ و ۷ هیچ.
   - ۵۰ صفحۀ اثر تصادفی پاسخ ۲۰۰ دادند.
   - `sources:link-coverage sezgin` چیزی نمی‌شمارد، چون منبع متن صفحه ندارد.
-- **مانده:** `/cite?catalog=sezgin-p3…` پاسخ ۴۰۴ می‌دهد (دکمۀ «ارجاع» در نمایشگر برای بخش‌های ۲ تا ۵)، چون هیچ `source_volumes` این کد را ندارد.
+- **`/cite` برای بخش‌ها (پس از اجرای تولید، به خواست کاربر):** `CiteController` کد `X-pN` را که در `source_volumes` نیست، جلدِ کد `X` با بخش N می‌خواند. پیش از این، دکمۀ «ارجاع» نمایشگر در بخش‌های ۲ تا ۵ پاسخ ۴۰۴ می‌داد. `SourceReference` آرگومان `part` گرفت: «ج ۱، جزء ۳، ص ۲۹۱». جلدهای `viewer.parted` در بخش ۱ هم «جزء ۱» می‌گیرند. آزمون: `SezginPagesTest::test_the_viewers_citation_of_a_page_of_a_later_part_names_the_part`.
 - **تولید:**
   1. پوشه‌های `sezgin`، `sezgin-p2` تا `sezgin-p5` با `tar | ssh fahares-app`، مانند گام ۱۴.۵۱۹. **انجام شد (۱۲ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/sezgin/send.sh`، شش جریان. یک جریان `sezgin-p4` ۳۵ دقیقه بی‌حرکت ماند. پس از کشتن آن، دور دوم مانده را فرستاد. اکنون هر جریان `timeout 300` و `ServerAliveInterval` دارد. پس از آن، فهرست نام و اندازۀ هر پنج پوشه در دو سو یکسان بود (۵٬۹۶۱ پرونده).
   2. پس از استقرار: `php artisan sources:backfill --only=registry` با `prod-run`. انتظار: «volumes given pages 6».
