@@ -16389,6 +16389,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پس از اجرا (`fahares_prod`):** کل فرم‌ها 237. خوانده‌شده‌ها: ahl-al-bayt 1232، fuqaha 29317، rawdat 2516.
 - **آزمون:** `Tests\Unit\BibliographyLinksTest::test_a_source_name_is_read_after_a_waw_written_on_it`.
 - **تولید:** پس از انتشار، و پس از پروندۀ گام ۱۴.۵۱۵، با `scripts/dev/prod-run` و پشتیبان `source_citation_forms` و شمار `sources` این دستور اجرا شود: `php artisan tinker database/data/absent_sources_step14_524.php < /dev/null`. انتظار: «27 sources made, 0 left as like another; 38 forms».
+- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
 
 ### گام ۱۴.۵۲۵: `page_links.<code>.contextual` در `BibliographyLinks::readProse`؛ ۴۴ شکل و ۲۶ منبع برای أهل البيت
 - **[BibliographyLinks::readProse](../app/Support/BibliographyLinks.php):**
@@ -16510,7 +16511,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
      - **اجرای آزمایشی:** «volumes given pages 33». ۶ جلد سزگین بودند و ۲۷ جلد از منابع گام ۱۴.۵۲۹: dena ۱۲، اوقاف موصل و بغداد هر کدام ۳، brockelmann-suppl ۳، dhakhair ۲، brockelmann ۲، musawwara ۱ و storey ۱. تصویر همه روی سرور بود. کاربر گفت همه با هم اجرا شوند.
      - **اجرای اصلی:** «volumes given pages 33». اجرای آزمایشی دوم هنوز ۶ جلد داشت: اوقاف موصل و بغداد. این دو فهرست کتابخانه‌اند و `facsimile_code` جلدشان در هر اجرا از `catalog_volumes` بازنویسی می‌شود. پس `catalogs:set-facsimiles` گام ۱۴.۵۲۹ لازم است.
      - **وارسی در fahares.net:** صفحه‌های اثر ۵۳۰۹۴ (۲۴۶/۴ به ۳۴۴)، ۷۹۳۶ (۵۴۰/۱ به جزء ۳ ص ۲۹۱)، ۵۱۳۹۶، ۱۶۶۵۹ و ۵۸۳۲۱ برگه دارند. ۵۷۳۶۴ (فقه زیدی، ۲۸۹/۲) برگه ندارد. تصویرها و `api/page-images/sezgin-p3/1` پاسخ ۲۰۰ دادند، و `laravel.log` خطایی نداشت.
-- **اجرای تولید (۱۲ آذر ۱۴۰۵، `prod-run --wait`):** «27 sources made, 0 left as like another; 38 forms; 237 in all». پشتیبان پیشین (شمار `sources` و همۀ `source_citation_forms`): `../fahares-sources/backups/step13/step14_524_sources_forms_before_and_run.txt`. در `/sources` هیچ‌کدام از عنوان‌های تازه دیده نمی‌شود. `ahl-al-bayt/1/page/50` دارای `data-cite` است، و `fuqaha/1/page/100` پاسخ 200 می‌دهد.
 
 ### گام ۱۴.۵۲۸: `PageLinks\ClauseHoldings` و `holdings.reader = clauses`
 - **[ClauseHoldings](../app/Support/PageLinks/ClauseHoldings.php)::in(text, config):**
