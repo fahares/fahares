@@ -513,6 +513,143 @@ return [
                 'parted' => [1, 2],
             ],
         ],
+        // DENA, Derayati's Fehrestvare-ye dastneveshtha-ye Iran (first printing, Majlis 1389), 12 volumes, each numbered from
+        // 1 (vol. 11 its authors, vol. 12 its scribes): the publisher's typeset PDFs, which the user gave (step 14.529). Leaf
+        // = page + 6 in vols. 1-10, = page in 11-12; vol. 5 lacks pp. 1137-1192 (../fahares-sources/dena/make_map.py).
+        // 321 of 345 tested citations name their work on the very page. Page texts come from the PDFs' word boxes
+        // (scripts/sources/pdf_text_pages.py --columns 2); vol. 5 is set in a Zar font with no Unicode, so it has images only.
+        'dena' => [
+            'label' => 'فهرستوارۀ دست‌نوشته‌های ایران (دنا)',
+            'pattern' => 'دنا',
+            'volumes' => 12,
+            'kind' => 'union_catalogue',
+            'compiler' => 'مصطفی درایتی',
+            'edition_label' => 'تهران: کتابخانه، موزه و مرکز اسناد مجلس شورای اسلامی، ۱۳۸۹ش',
+            'viewer' => [
+                'catalog' => 'dena',
+                'name' => 'دنا',
+                'last_pages' => [1 => 1149, 2 => 1210, 3 => 1151, 4 => 1289, 5 => 1296, 6 => 1287, 7 => 1272, 8 => 1293,
+                    9 => 1266, 10 => 1260, 11 => 1380, 12 => 1143],
+                'missing' => [5 => range(1137, 1192)],
+            ],
+            'text' => [
+                'catalog' => 'dena',
+                'name' => 'دنا',
+                'last_pages' => [1 => 1149, 2 => 1210, 3 => 1151, 4 => 1289, 6 => 1287, 7 => 1272, 8 => 1293,
+                    9 => 1266, 10 => 1260, 11 => 1380, 12 => 1143],
+            ],
+        ],
+        // Downloaded from archive.org in step 14.529 and read on the cited pages (maps in ../fahares-sources/{code}/
+        // and ../fahares-sources/_maps_step14_529*.py); only the volumes whose cited pages hold the cited works.
+        // The Mosul Awqaf catalogue (Salim Abd al-Razzaq, Baghdad 1982, waq44213): vols. 2, 4 and 5. Its vol. 1 in this
+        // printing is an index, and Fankha's vol. 1 and 7 citations are not on these pages; vol. 3 two of three not.
+        'mosul-awqaf' => [
+            'label' => 'فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل',
+            'pattern' => 'الاوقاف العامه موصل',
+            'volumes' => 7,
+            'kind' => 'library_catalogue',
+            'compiler' => 'سالم عبدالرزاق احمد',
+            'edition_label' => 'بغداد: وزارة الأوقاف، ۱۹۸۲م',
+            'viewer' => [
+                'catalog' => 'mosul-awqaf',
+                'name' => 'الاوقاف العامة موصل',
+                'last_pages' => [2 => 487, 4 => 352, 5 => 452],
+                'missing' => [5 => [381, 382, 383, 384, 385, 386]],
+            ],
+        ],
+        // Al-Jubouri's Baghdad Awqaf catalogue (Baghdad 1973, Awqaf-baghdad): vols. 1, 2 and 4; vol. 3 of this printing is
+        // poetry, where Fankha's three vol. 3 citations are not.
+        'baghdad-awqaf' => [
+            'label' => 'فهرس المخطوطات العربیة فی مکتبة الأوقاف العامة فی بغداد',
+            'pattern' => 'الاوقاف العامه بغداد',
+            'volumes' => 4,
+            'kind' => 'library_catalogue',
+            'compiler' => 'عبدالله الجبوری',
+            'edition_label' => 'بغداد: مطبعة الإرشاد، ۱۹۷۳م',
+            'viewer' => [
+                'catalog' => 'baghdad-awqaf',
+                'name' => 'الاوقاف العامة بغداد',
+                'last_pages' => [1 => 798, 2 => 655, 4 => 604],
+                'missing' => [4 => [369, 370]],
+            ],
+        ],
+        // Dhakha'ir al-turath al-arabi al-islami (FP155367, both volumes, pages numbered on; vol. 2 from p. 636).
+        'dhakhair' => [
+            'label' => 'ذخائر التراث العربی الإسلامی',
+            'pattern' => 'ذخائر التراث',
+            'volumes' => 2,
+            'kind' => 'bibliography',
+            'compiler' => 'عبدالجبار عبدالرحمن',
+            'edition_label' => 'بصره، ۱۴۰۳ق',
+            'viewer' => [
+                'catalog' => 'dhakhair',
+                'name' => 'ذخائر التراث',
+                'first_pages' => [1 => 5, 2 => 636],
+                'last_pages' => [1 => 631, 2 => 1086],
+                'runs' => [[1, 2]],
+            ],
+        ],
+        // Fu'ad Sayyid's Fihris al-makhtutat al-musawwara, vol. 1 part 1 (Cairo, Ma'had al-makhtutat; 1-0538): pp. 15-567.
+        'musawwara' => [
+            'label' => 'فهرس المخطوطات المصورة',
+            'pattern' => 'فهرس المخطوطات المصوره',
+            'volumes' => 3,
+            'kind' => 'bibliography',
+            'compiler' => 'فؤاد سید',
+            'edition_label' => 'قاهره: معهد المخطوطات العربیة',
+            'viewer' => [
+                'catalog' => 'musawwara',
+                'name' => 'فهرس المخطوطات المصورة',
+                'first_pages' => [1 => 15],
+                'last_pages' => [1 => 567],
+            ],
+        ],
+        // Brockelmann's GAL, 1st edition (Weimar/Berlin 1898-1902; Google scans): vol. 1 lacks pp. 41 and 127. Its pages
+        // are those of the 2nd edition too. Fankha sometimes gives a Supplement II page as «/2» (466/2, 492/2).
+        'brockelmann' => [
+            'label' => 'Geschichte der arabischen Litteratur',
+            'pattern' => 'بروکلمان',
+            'volumes' => 2,
+            'kind' => 'bibliography',
+            'compiler' => 'کارل بروکلمان',
+            'edition_label' => 'وایمار و برلین، ۱۸۹۸–۱۹۰۲م',
+            'viewer' => [
+                'catalog' => 'brockelmann',
+                'name' => 'بروکلمان',
+                'last_pages' => [1 => 527, 2 => 714],
+                'missing' => [1 => [41, 127]],
+            ],
+        ],
+        // GAL Supplementband I-III (Leiden 1937-42; Digital Library of India scans); each scan ends a page short (976, 1048, 1330).
+        'brockelmann-suppl' => [
+            'label' => 'Geschichte der arabischen Litteratur، ذیل (Supplementband)',
+            'pattern' => 'بروکلمان ذیل',
+            'volumes' => 3,
+            'kind' => 'bibliography',
+            'compiler' => 'کارل بروکلمان',
+            'edition_label' => 'لیدن: بریل، ۱۹۳۷–۱۹۴۲م',
+            'viewer' => [
+                'catalog' => 'brockelmann-suppl',
+                'name' => 'بروکلمان، ذیل',
+                'last_pages' => [1 => 975, 2 => 1047, 3 => 1329],
+            ],
+        ],
+        // Storey's Persian Literature, vol. 1 (pages numbered on through its sections and fascicles): only pp. 1-58
+        // (Section I, 1927, truncated scan) and 433-780 (Section II, 1939; its p. 781 not scanned) are in hand; vol. 2 not.
+        'storey' => [
+            'label' => 'Persian Literature: A Bio-Bibliographical Survey',
+            'pattern' => 'استوری',
+            'volumes' => 3,
+            'kind' => 'bibliography',
+            'compiler' => 'چارلز امبروز استوری',
+            'edition_label' => 'لندن: لوزاک، ۱۹۲۷–۱۹۵۳م',
+            'viewer' => [
+                'catalog' => 'storey',
+                'name' => 'استوری',
+                'last_pages' => [1 => 780],
+                'missing' => [1 => range(59, 432)],
+            ],
+        ],
         // Abd al-Aziz Tabataba'i's Maktabat al-Allama al-Hilli (Mu'assasat Al al-Bayt, Qom, published after his death):
         // khazaneha 1131, a typeset PDF with a text layer, leaf = page; 22 of Fankha's 26 citations name their work on
         // the very page. That layer spaces letters apart and drops ligatures («اء الدین» for «بهاء الدین»), so the site

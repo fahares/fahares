@@ -30,7 +30,8 @@
             @if($direct->kind === DirectAnswer::SHELFMARK)
                 شمارۀ <span dir="ltr">{{ Fa::digits($direct->number) }}</span> در {{ $libName }}
             @else
-                {{ $direct->source ? ($direct->source->short_name ?: $direct->source->title) : ($direct->fankha ? 'فنخا' : 'فهرست‌های ' . $libName) }}@if($direct->volume)، ج {{ Fa::digits($direct->volume) }}@endif، ص {{ Fa::digits($direct->page) }}
+                {{-- A source whose pages the site holds links the page itself (step 14.533) --}}
+                @if($pageUrl = $direct->pageUrl())<a href="{{ $pageUrl }}" class="hover:underline">@endif{{ $direct->source ? ($direct->source->short_name ?: $direct->source->title) : ($direct->fankha ? 'فنخا' : 'فهرست‌های ' . $libName) }}@if($direct->volume)، ج {{ Fa::digits($direct->volume) }}@endif، ص {{ Fa::digits($direct->page) }}@if($pageUrl)</a>@endif
             @endif
             @if($direct->manuscripts->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ Fa::num($direct->manuscripts->count()) }} نسخه</span>@endif
             @if($direct->items->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ Fa::num($direct->items->count()) }} مدخل</span>@endif

@@ -7,6 +7,7 @@ use App\Models\Manuscript;
 use App\Models\Source;
 use App\Models\SourceItem;
 use App\Models\SourcePage;
+use App\Support\PageLinks\ClauseHoldings;
 use App\Support\PageLinks\CopyResolver;
 use App\Support\PageLinks\EarlierPrinting;
 use App\Support\PageLinks\EntryResolver;
@@ -48,7 +49,7 @@ class LinkPageRefsCommand extends Command
         'references' => ['title', 'context', 'page', 'page-titled', 'number'],
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
-        'holdings' => ['work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        'holdings' => ['related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
         // step 14.523: the life of the citing entry's subject in the part of the earlier printing
         'earlier' => ['name'],
     ];
@@ -188,8 +189,10 @@ class LinkPageRefsCommand extends Command
         $forms = $resolver->forms();
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($resolver, $forms, &$links, &$count) {
-            foreach (Holdings::in($text->page->text, $forms) as $holding) {
+        $this->pages($source, function (PageText $text) use ($resolver, $forms, $config, &$links, &$count) {
+            // a bibliography that names copies in running prose, a clause each (Ahl al-Bayt, step 14.528)
+            $holdings = ($config['reader'] ?? null) === 'clauses' ? ClauseHoldings::in($text->page->text, $config) : Holdings::in($text->page->text, $forms);
+            foreach ($holdings as $holding) {
                 $holder = $text->holder($holding['offset']);
                 [$copy, $method] = $resolver->resolve($holding, $holder);
                 $count[$method] = ($count[$method] ?? 0) + 1;

@@ -55,13 +55,15 @@ class SearchStatsTest extends TestCase
     public function test_the_stats_page_shows_frequent_empty_and_unopened_searches(): void
     {
         $admin = User::create(['name' => 'مدیر آمار', 'email' => 'stats-admin@fahares.net', 'password' => 'password123', 'role' => 'admin']);
-        foreach ([['کافی', 40, 1], ['کافی', 40, null], ['واژۀ ناپیدا', 0, null], ['بی‌کلیک', 7, null], ['بی‌کلیک', 7, null]] as [$q, $n, $pos]) {
+        foreach ([['کافی', 40, 1], ['کافی', 40, null], ['واژۀ ناپیدا', 0, null], ['بی‌کلیک', 7, null], ['بی‌کلیک', 7, null], ['کافی', 0, null]] as $i => [$q, $n, $pos]) {
             SearchLog::create(['query' => $q, 'type' => 'works', 'scope' => 'titles_names', 'results_count' => $n, 'clicked_position' => $pos,
-                'filters' => $q === 'کافی' ? ['century' => '4'] : null]);
+                'filters' => $q === 'کافی' ? ['century' => $i === 5 ? '2' : '4'] : null]);
         }
 
+        // «کافی» in a century with no work is the filter's doing, not a search that found nothing (step 14.533)
         $this->actingAs($admin)->get(route('admin.search-stats.index'))->assertOk()
             ->assertSeeInOrder(['پرتکرارترین جست‌وجوها', 'کافی', 'جست‌وجوهای بی‌نتیجه', 'واژۀ ناپیدا', 'نتیجه‌دار ولی بی‌کلیک', 'بی‌کلیک'])
+            ->assertViewHas('empty', fn ($rows) => $rows->pluck('query')->all() === ['واژۀ ناپیدا'])
             ->assertSee('سده')->assertSee('۵');
 
         $editor = User::create(['name' => 'ویراستار آمار', 'email' => 'stats-editor@fahares.net', 'password' => 'password123', 'role' => 'editor']);

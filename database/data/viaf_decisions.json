@@ -162,6 +162,63 @@
    "viaf": "314816930",
    "decision": "accept",
    "why": "Fihrist key only; viaf.org/viaf/314816930 (seen 3 Dec 2026) is «Kashfī, Jaʻfar ibn Abī Isḥāq, -1850 or 1851», with his Tuḥfat al-mulūk and Ijābat al-muḍṭarrīn"
+  },
+  {
+   "person_id": 2047,
+   "name": "وحید بهبهانی، محمد باقر بن محمد اکمل",
+   "viaf": "314817693",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Bahbahānī, Muḥammad Bāqir ibn Muḥammad Akmal, 1706 or 1707-1791 or 1792»"
+  },
+  {
+   "person_id": 4883,
+   "name": "کربلائی، علی بن حسین",
+   "viaf": "316546587",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Karbalāʼī, ʻAlī ibn Ḥusayn, active 18th century», with ʿAqd al-kisāʾ fī fiqh al-nisāʾ"
+  },
+  {
+   "person_id": 11958,
+   "name": "حسنی کاظمی، حیدر بن ابراهیم",
+   "viaf": "22020399",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Kāẓimī, Ḥaydar ibn Ibrāhīm, 1790 or 1791-1848 or 1849»"
+  },
+  {
+   "person_id": 15511,
+   "name": "تبریزی، محمد زمان بن محمد طاهر",
+   "viaf": "266354900",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Tabrīzī, Muḥammad Zamān ibn Muḥammad Ṭāhir, active 19th century»"
+  },
+  {
+   "person_id": 16796,
+   "name": "مؤذن خراسانی، محمد علی بن فرخ",
+   "viaf": "50450581",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Muʼaḏḏin Sabzawārī, Muḥammad ʻAlī, 1605-1667», author of Tuḥfa-yi ʿAbbāsī"
+  },
+  {
+   "person_id": 31521,
+   "name": "انصاری، روشن علی",
+   "viaf": "19150940100226602830",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Anṣārī Jawnpūrī, Rawshan ʻAlī»"
+  },
+  {
+   "person_id": 40426,
+   "name": "ابونصر همدانی، محمد بن عبدالرحمن",
+   "viaf": "12169967",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: redirects to 1248146997279018891528, «ʻAyn al-Quḍāh, Muḥammad ibn ʻAbd al-Raḥmān, active 16th century», whose works include Kitāb al-Sabʿiyyāt fī mawāʿiẓ al-bariyyāt, the work of the copy",
+   "use": "1248146997279018891528"
+  },
+  {
+   "person_id": 1663,
+   "name": "لاهیجی، عبدالرزاق بن علی",
+   "viaf": "16145304708378611094",
+   "decision": "accept",
+   "why": "Fihrist key only; seen on viaf.org 3 Dec 2026: «Lāhījī, ʻAbd al-Razzāq, active 17th century», «اللاهجي، عبد الرزاق بن علي، ت. 1051 هـ»"
   }
  ]
 }
