@@ -16739,4 +16739,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نمونه‌ها: MS 44520 «دیوان صائب»، ۱۵۲ برگ، نستعلیق. MS 92308/30 «رسالة في أسرار البسملة والحمد» از رشتی، 1259ق، نسخ.
   - `--undo`: «undo: 1665 copies»، «library removed».
 - **لوگو:** `../fahares-sources/library-logos/soas.png`. نشان «SOAS» از نماد `sprite-soas-logo` درون صفحۀ نخست soas.ac.uk گرفته شد. سفید بود، پس `fill` آن سیاه شد (`originals/soas-dl/`). با Chrome بی‌سر به PNG شفاف ۱۴۰۰×۶۰۰ و سپس بریده، ۱۳۹۱×۳۹۵.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan tinker database/data/fihrist_twins_step14_536.php < /dev/null` (JSON آن در `../fahares-sources/fihrist/` نگه داشته شود)، و `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-soas.json --dry-run < /dev/null`، سپس بی `--dry-run`.
+- **اجرا در تولید (۱۴ آذر ۱۴۰۵، انتشار `2864b748`):**
+  - پشتیبان کامل `~/backups/before_step14536_20261205_1953.sql.gz` روی سرور، با `nohup` روی خود سرور تا قطع ssh آن را نبُرد (۴۵۳٬۷۸۰٬۹۷۸ بایت، `gzip -t` درست، «Dump completed»، md5 `158b72aa317b9200cebc8ec6bfce9b32`).
+  - `fihrist_twins_step14_536.php`: نُه «merged» و «moved: Minasian 92 (#335928)»، با همان شماره‌های تمرین. JSON آن در `../fahares-sources/fihrist/twins-merge-step14_536.txt` است. `/works/72470`، `/works/72593` و `/works/72168` به اثر سایت می‌روند.
+  - خشک: «create: 1665 copies (678 under existing works, 987 under new works, 937 works)». اجرا در ۱۹:۵۷. سرور ssh را در ۲۰:۰۲ بست (خروج ۲۵۵)، ولی فرمان در کانتینر ادامه یافت. `prod-run --wait` تا پایان آن صبر کرد و خشک بعدی «1665 unchanged» داد.
+  - کتابخانه #۱۰۵۶. لوگو: `../fahares-sources/library-logos/1056-soas.png`، با `tar | prod-run` و `storeLogo`، `logo_on_dark = false`، در `libraries/logos/library_1056_1796489191.png` (۱۳۹۱×۳۹۵).
+  - `/libraries/1056` و `/sources/fihrist?library=1056` پاسخ ۲۰۰ دادند. کتابخانه‌های صفحۀ Fihrist: سواس ۱٬۶۶۵، RAS ۶۹۴، بیرمنگام ۴۵۰، وادهام ۳۳۵، کینگز ۳۲۲ و ایتون ۲۹۰.
