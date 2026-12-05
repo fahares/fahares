@@ -1,0 +1,2455 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-st-andrews-university",
+  "name": "دانشگاه سنت اندروز",
+  "city": "سنت اندروز",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ دانشگاه سنت اندروز"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "ms1(o)",
+   "folios": 73,
+   "lines": 5,
+   "script_names": "نسخ",
+   "scribe_name": "Darwīsh Muḥammad Sulaymān",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد الله الذی هذانا للایمان والاسلام",
+   "explicit_text": "ان تزرع فی قلبی معرفتک کما ینبغی ان تعرف به و صلی الله علی سیدنا ونبینا ومولانا محمد خاتم النبین و امام المرسلین و علی اله واصبحه اجمعین والحمد الله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8909",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8909",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8909",
+    "shelfmark": "ms1(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_268",
+    "author_key": "person_60346321",
+    "title": "Dalāʼil al-khayrāt",
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, -1465",
+    "author_viaf": "http://viaf.org/viaf/60346321",
+    "scribe": "Darwīsh Muḥammad Sulaymān",
+    "language": "Arabic",
+    "summary": "1 copy of Dalāʼil al-khayrāt by Jazūlī, Muḥammad ibn Sulaymān, -1465",
+    "bibliography": [
+     "Brockelmann GAL II 252"
+    ],
+    "extent": "73 ff.",
+    "hands": [
+     "Excellent Naskhī Darwīsh Muḥammad Sulaymān"
+    ],
+    "condition": "good",
+    "origin": "n.d.",
+    "acquisition": "From Professor Kay's library",
+    "source": "Record based on the Oriental Handlist held in University of St Andrews Library with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Islam--Prayers and devotions"
+    ]
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms2(o)",
+   "folios": 46,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "858ق",
+   "incipit_text": "والعزلة من امارات الوصلة",
+   "explicit_text": "سلطان محمود نورالله",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8920",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8920",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8920",
+    "shelfmark": "ms2(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9988",
+    "author_key": "person_90054160",
+    "title": "Work on the pseudo-science of Tasrif",
+    "author": "Abd al-Rahman ibn Muhammad ibn 'Ali ibn Ahmad al-Bistami",
+    "language": "Arabic",
+    "summary": "1 copy of Work on the pseudo-science of Tasrif by Abd al-Rahman ibn Muhammad ibn 'Ali ibn Ahmad al-Bistami",
+    "notes": [
+     "Fragmentary work without beginning or end concerning the manipulation of letters and names, written in clear Naskhi, Arabic, with Greek title on cover which is not relevant to the contents. Includes many tables in red filled with numbers, letters and words in black. Includes religious and spiritual advice (e.g. \"wisdom does not dwell in a stomach that is filled with food\") Includes many references to other authorities (e.g. Ibrahim Al Khawwas)"
+    ],
+    "extent": "46ff. 8.5",
+    "hands": [
+     "Naskhi"
+    ],
+    "origin": "858 1454",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[رساله‌ای دربارۀ علم تصریف (علوم غریبه)]",
+    "author_name": "عبد الرحمن ابن محمد ابن علی‌ ابن احمد البیستمی",
+    "language": "عربی",
+    "transliteration": "work on ṯe pseudo-science of tasrif",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms3(o)",
+   "folios": 305,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1074ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمدالله رب العالمین",
+   "explicit_text": "من الجنة و الناس",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8932",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8932",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8932",
+    "shelfmark": "ms3(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "Quran",
+    "language": "Arabic",
+    "summary": "1 copy of al-Qurʼān",
+    "extent": "305ff.",
+    "origin": "1074 1663",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms4(o)",
+   "folios": 51,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "763ق",
+   "incipit_text": "بسم الله الرحمن الرحیم رب انعمت فزد الحمد الله رب العالمین",
+   "explicit_text": "لا یسعه القیاس الاان یعرف طرف المسایل ومذاهب القوم قال ابوبکر و ان حفظ جمیع کتب اصحبنا فلا بتعراف یتلمسذ للفتوکت حی مهدی الیه",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8948",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8948",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8948",
+    "shelfmark": "ms4(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_6839",
+    "author_key": "person_71176167",
+    "title": "Wiqāyat al-riwāyah fi masā'il al-hidāyah",
+    "author": "Burhān al-Sharīʻah, Maḥmūd ibn ʻUbayd Allāh, d. 1274 or 5",
+    "author_viaf": "http://viaf.org/viaf/71176167/",
+    "language": "Arabic",
+    "summary": "1 copy of Wiqāyat al-riwāyah fi masā'il al-hidāyah by Burhān al-Sharīʻah, Maḥmūd ibn ʻUbayd Allāh, d. 1274 or 5",
+    "bibliography": [
+     "Commentary on the Hidāyah هداية of Marghīnānī, ʻAlī ibn Abī Bakr, d. 1196 or 7 المرغيناني"
+    ],
+    "extent": "51ff. 8.75",
+    "origin": "763 1362",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Islamic law",
+     "Hanafites--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "wiqayat-ur-riwaya-fi-masail-il-hidaya-v34-1188",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms5(o)",
+   "folios": 10,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1300ق",
+   "incipit_text": "قال یوما خاتم المرسلین",
+   "explicit_text": "فی للخیاسة غصن",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8952",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8952",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8952",
+    "shelfmark": "ms5(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9976",
+    "author_key": "person_f407",
+    "title": "The soreh of horses",
+    "author": "Anonymous",
+    "language": "Arabic",
+    "summary": "1 copy of The soreh of horses",
+    "extent": "10ff. 5.2",
+    "hands": [
+     "naskhi"
+    ],
+    "binding": "good",
+    "condition": "good",
+    "origin": "1300 1882",
+    "acquisition": "W. Tweedie",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "سورة الخیل",
+    "language": "عربی",
+    "transliteration": "ṯe soreh of horses",
+    "key": "fihrist:work_9976",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms6(o)",
+   "folios": 145,
+   "lines": 5,
+   "dimensions": "14.5×21.5سم",
+   "script_names": "نسخ",
+   "incipit_text": "لو کنت من مازن لم تشبح ابلی",
+   "explicit_text": "کانمالبست او البست فنکاً فقلصت من حواشیه عن السوق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8955",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8955",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8955",
+    "shelfmark": "ms6(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_2077",
+    "author_key": "person_62346122",
+    "title": "Dīwān al-ḥamāsah",
+    "author": "Abū Tammām Ḥabīb ibn Aws al-Ṭāʼī, fl. 808-842",
+    "author_viaf": "http://viaf.org/viaf/62346122/",
+    "language": "Arabic",
+    "summary": "1 copy of Dīwān al-ḥamāsah by Abū Tammām Ḥabīb ibn Aws al-Ṭāʼī, fl. 808-842",
+    "bibliography": [
+     "Brockelmann GAL I 84"
+    ],
+    "extent": "145 ff. 8.5 5.75",
+    "hands": [
+     "Naskh"
+    ],
+    "provenance": [
+     "Presnted to general Tweedie in A.H. 1304/ 1886-1887"
+    ],
+    "source": "Record based on Handlist held in Univesrity of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Arabic poetry--To 622",
+     "Arabic poetry--750-1258--History and criticism"
+    ]
+   },
+   "work": {
+    "slug": "d-u-abu-tamam-v14-2664",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "ms7(o)",
+   "folios": 219,
+   "lines": 5,
+   "scribe_name": "General William Tweedie",
+   "copy_date_raw": "1307ق",
+   "incipit_text": "سایق الاظعان یطوی البیه طی منعماعرج علی الشبان طی",
+   "explicit_text": "یا ربنا ارنی انظر الیک بها عندالقدوم وعاملنی باکرام",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8964",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8964",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8964",
+    "shelfmark": "ms7(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20761",
+    "author_key": "person_118486738",
+    "title": "Dīwān ʻUmar ibn al-Fāriḍ",
+    "author": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 2-1235",
+    "author_viaf": "http://viaf.org/viaf/118486738/",
+    "scribe": "General William Tweedie",
+    "language": "Arabic",
+    "summary": "1 copy of Dīwān ʻUmar ibn al-Fāriḍ by Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 2-1235",
+    "extent": "219 ff. 9.5",
+    "hands": [
+     "European hand, written on one side of folio only General William Tweedie"
+    ],
+    "binding": "Handsomely bound in red leather Good condition",
+    "condition": "Good condition",
+    "origin": "23 Dhū al-Qaʻdah 1307 11 July 1890",
+    "acquisition": "Donated by William Tweedie",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Sufi poetry, Arabic",
+     "Sufism--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "دیوان-عمر-بن-الفارض-72473",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms8(o)",
+   "folios": 112,
+   "lines": 5,
+   "scribe_name": "General William Tweedie",
+   "copy_date_raw": "1306ق",
+   "incipit_text": "قفا بنک من ذکری حبیب و منزل بسقط اللوی بین الدخول فحومل",
+   "explicit_text": "اسم مکان",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8965",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8965",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8965",
+    "shelfmark": "ms8(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20325",
+    "author_key": "person_f541",
+    "title": "al-Muʻallaqāt al-sabʻ",
+    "author": "Aḥmad ibn Muḥammad ibn ʻAbd al-Karīm al-Mūsawī",
+    "scribe": "General William Tweedie",
+    "language": "Arabic",
+    "summary": "1 copy of al-Muʻallaqāt al-sabʻ by Aḥmad ibn Muḥammad ibn ʻAbd al-Karīm al-Mūsawī",
+    "extent": "112ff.",
+    "hands": [
+     "European hand, written on one side of folio only General William Tweedie"
+    ],
+    "origin": "1306 1889",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "mifta-ul-muglaqat-fi-s-il-muallaqat-v30-1814",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "ms9(o)",
+   "folios": 296,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1186ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمدالله رب العالمین",
+   "explicit_text": "من الجنة و الناس",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8966",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8966",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8966",
+    "shelfmark": "ms9(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "Quran",
+    "language": "Arabic",
+    "summary": "1 copy of al-Qurʼān",
+    "extent": "296 ff. 4.5",
+    "hands": [
+     "Naskhi"
+    ],
+    "binding": "In red silk case",
+    "origin": "1186 1772-1773",
+    "acquisition": "Mrs Imrie, 1953",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms10(o)",
+   "folios": 308,
+   "lines": 5,
+   "dimensions": "19×30.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1301ق",
+   "incipit_text": "الحمد الله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8910",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8910",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8910",
+    "shelfmark": "ms10(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "Quran",
+    "language": "Arabic",
+    "summary": "1 copy of al-Qurʼān",
+    "extent": "308 ff. 12 7.5",
+    "hands": [
+     "Naskhi"
+    ],
+    "origin": "1301 1883",
+    "acquisition": "Donated by William Tweedie",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms11(o)",
+   "folios": 15,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "بسم الله الرحمن الرحیم افترب للناس",
+   "explicit_text": "هُوَ مَوْلَاکُمْ فَنِعْمَ الْمَوْلَی وَنِعْمَ النَّصِیرُ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8911",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8911",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8911",
+    "shelfmark": "ms11(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9982",
+    "title": "17th dvision of Quran",
+    "language": "Arabic",
+    "summary": "17th dvision of Quran",
+    "extent": "15ff. 11.5",
+    "hands": [
+     "Naskhi"
+    ],
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "القران الکریم جزء 17",
+    "language": "عربی",
+    "transliteration": "17ṯ dvision of quran",
+    "key": "fihrist:work_9982",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms12(o)",
+   "folios": 32,
+   "lines": 5,
+   "dimensions": "18.5×28سم",
+   "script_names": "نسخ",
+   "incipit_text": "الا بامرربک مابین ایدینا وما خلفنا بین ذلک و ما کان ربک نسیا",
+   "explicit_text": "وَمَا لَهُم مِّن نَّاصِرِینَ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8912",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8912",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8912",
+    "shelfmark": "ms12(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9980",
+    "title": "Quran,Surah Al Iman and Maryam",
+    "language": "Arabic",
+    "summary": "1 copy of Quran,Surah Al Iman and Maryam",
+    "extent": "32ff. 11 7.25",
+    "binding": "Loosely swen together Folios are out of order",
+    "condition": "Folios are out of order",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "قرآن : سوره آل عمران و مریم",
+    "language": "عربی",
+    "transliteration": "quran,sura al iman and maryam",
+    "key": "fihrist:work_9980",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms13(o)",
+   "folios": 16,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "وانتخبت لنفسی بالجد دون اللعب وسمیتها بالکشف و البیان فی تقدیر العیان و الله سبحانه و تعالی الموفق لسداد و الهادی الی طریق الرشاد قال الراهب لخالد ایها والامیر لا تخرج من الحجرخارجا ولا تدخل علیه داخلا فانه مستغن بذاته عن الغیر و قال ایضا ان لم تعرف الطبائع الحاصلة الصافیة و تعزلها عن الا شیا الغریبة",
+   "explicit_text": "و الحمد الله وحده و صلاته علی من لا نبی بهده و علی اله و صبحه وسلم تسلیما کثیرا تمت الرسالة بحمدالله و کرمی وجوده ونعمی و الحمدالله اولا و اخرا و با طناو ظاهرا",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8913",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8913",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8913",
+    "shelfmark": "ms13(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9992",
+    "title": "Alkashf wa'lBayan fi Taqrir al'Iyan",
+    "language": "Arabic",
+    "summary": "1 copy of Alkashf wa'lBayan fi Taqrir al'Iyan",
+    "notes": [
+     "A work on alchemy, being 'the Revelation and Demonstration, or a statement of Personal Observation, science of the process of transmuting', probably written in Egypt or Syria in 17th or 18th century, in naskhi, Arabic. The latest author cited in the text is Shudhuri who died in 593/1197 so the original may date from the 12th century. Includes verses of poetry. Notes at the back of the beginning folio related to alchemy."
+    ],
+    "extent": "16ff. 8.5",
+    "hands": [
+     "Naskhi"
+    ],
+    "origin": "11-12th century 17-18th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "الکشف و البیان فی‌ تقریر العیان",
+    "language": "عربی",
+    "transliteration": "alkašf wa’lbayan fi taqrir al’iyan",
+    "key": "fihrist:work_9992",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms14(o)",
+   "folios": 159,
+   "lines": 5,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8914",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8914",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8914",
+    "shelfmark": "ms14(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9971",
+    "author_key": "person_f4218",
+    "title": "A christian work on religion",
+    "author": "The name of author does not appear",
+    "language": "Arabic",
+    "summary": "1 copy of A christian work on religion by The name of author does not appear",
+    "notes": [
+     "The early date of writing can be clearly seen from comparsion with M3. Siani 155 (frontispice to Studia Sinaitica II, of Studia Sinaitica III, P.23) and MS. BM or 4950 (Studia Sinaitica III, Plate II, p.3) both of which closely resemble this manuscript. The oldest MS. in St Andrews collection. One or two fols are missing at the beginning. The heading of the 2nd chapter, on the unity of God:الباب الثاني القول في وحدايتي"
+    ],
+    "bibliography": [
+     "British Museum of Oriental MSS II (Arabic), P.35, No.XXVI."
+    ],
+    "extent": "159ff. 11 11",
+    "hands": [
+     "Naskhi"
+    ],
+    "condition": "Recently bound in white leather pigskin, the top of each page has been affected by damp, so as to be often unreadable",
+    "origin": "9th Century",
+    "acquisition": "Mrs Lewis and Mrs Gibson",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[کتابی مسیحی دربارۀ دین]",
+    "author_name": "The name of author does not appear",
+    "language": "عربی",
+    "transliteration": "a christian work on religion",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms15(o)",
+   "folios": 13,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "و صلی الله علیه وصلم تسلیما کثیرالی یوم",
+   "explicit_text": "یهولا شروم هی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8915",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8915",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8915",
+    "shelfmark": "ms15(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9978",
+    "title": "Prayers perhaps from a Maghribi Shaikh",
+    "language": "Arabic",
+    "summary": "1 copy of Prayers perhaps from a Maghribi Shaikh",
+    "extent": "13 ff.",
+    "hands": [
+     "Naskhi and Maghribi"
+    ],
+    "acquisition": "Miss I.M. Hayward, 1950",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "کتاب دعا",
+    "language": "عربی",
+    "transliteration": "prayers perhaps from a maġribi šaix",
+    "key": "fihrist:work_9978",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "ms16(o)",
+   "folios": 8,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "لَطِیفٌ خَبِیرٌ",
+   "explicit_text": "قُل لَّن یَنفَعَکُمُ الْفِرَارُ إِن فَرَرْتُم مِّنَ الْمَوْتِ أَوِ الْقَتْلِ وَإِذًا",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8916",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8916",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8916",
+    "shelfmark": "ms16(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10912",
+    "author_key": "person_f2016",
+    "title": "Untitled",
+    "author": "Leaves of an ancient Quran, end of Soureh 31, 32 and begining of Soureh 33",
+    "language": "Arabic",
+    "summary": "1 copy of by Leaves of an ancient Quran, end of Soureh 31, 32 and begining of Soureh 33",
+    "extent": "8ff. 11",
+    "hands": [
+     "Magribi and Kufic"
+    ],
+    "provenance": [
+     "Probably North Africa or Spain"
+    ],
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "ms17(o)",
+   "folios": 153,
+   "lines": 5,
+   "dimensions": "14.5×21سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "711ق",
+   "incipit_text": "قال القاضی الامام السید ابو عبدالله الحسین ابن احمد الزورنی",
+   "explicit_text": "انشده بعض القرب شعرا من قول عنترة فقال صلی الله تعالی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8917",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8917",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8917",
+    "shelfmark": "ms17(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9975",
+    "author_key": "person_2439278",
+    "title": "Muallaqat with commentary of az-Zauzani",
+    "author": "Imruʼ al-Qays, 497-545",
+    "language": "Arabic",
+    "summary": "1 copy of Muallaqat with commentary of az-Zauzani by Imruʼ al-Qays, 497-545",
+    "notes": [
+     "The Muallaqat or 'suspended poems', with the commentary of az-Zauzani (date 486A.H and 1093 A.D).Tweedie's notes, suo more,cf. Nos. 5,6,7"
+    ],
+    "extent": "153ff. 8.25 5.75",
+    "foliation": "On European paper",
+    "hands": [
+     "Naskh"
+    ],
+    "condition": "Modern binding",
+    "origin": "711 1311",
+    "acquisition": "Tweedie Collection",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "s-ul-qasad-il-mualaqat-is-sab-v20-524",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "ms18(o)",
+   "folios": 324,
+   "lines": 5,
+   "dimensions": "26.5×47سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8918",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8918",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8918",
+    "shelfmark": "ms18(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "Quran",
+    "language": "With interlinear Persian translation",
+    "summary": "1 copy of al-Qurʼān",
+    "notes": [
+     "Magnificent Quran with interline Persian translation throughout and Persian marginal notes. Two double pages of of illumination, then glit against blue and green background."
+    ],
+    "extent": "324ff. 18.5 10.5",
+    "hands": [
+     "Naskhi"
+    ],
+    "origin": "19th century",
+    "acquisition": "Khalil Mardam Bey",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms19(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "scribe_name": "Muhammad Mu'min Abdallah al-Murwand",
+   "copy_date_raw": "1441م",
+   "incipit_text": "بسم الله الرحمن الرحیم صدق الله صدق الله",
+   "explicit_text": "من الجنة و الناس",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8919",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8919",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8919",
+    "shelfmark": "ms19(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "Quran",
+    "scribe": "Muhammad Mu'min Abdallah al-Murwand",
+    "language": "Arabic and Persian",
+    "summary": "1 copy of al-Qurʼān",
+    "notes": [
+     "A large beautiful Quran, richly tooled covers and flap"
+    ],
+    "bibliography": [
+     "GAL I. 33-36"
+    ],
+    "extent": "318+XXIV ff. 13.5",
+    "hands": [
+     "Muhammad Mu'min Abdallah al-Murwand"
+    ],
+    "origin": "845 A.H 1441A.D",
+    "provenance": [
+     "Written for Sultan Abu Said Shuja ad-Din Bahadur Khan. Later in library of Sultan Tipu in Mysore"
+    ],
+    "acquisition": "Wilkins, East India Company, 1806",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms20(o)",
+   "folios": 100,
+   "lines": 5,
+   "dimensions": "11.5×16.5سم",
+   "range": "1پ تا 106پ",
+   "script_names": "نسخ",
+   "incipit_text": "بسم الله الرحمن الرحیم و صلی الله علی سیدنا محمد و علی اله و صحبه و سلم",
+   "explicit_text": "حتی اعرفک حق معرفتک کماینبغی ان تعرف به وصلی الله علی سیدنا محمد خاتم النبین و امام المرسلین وعلی اله و صحبه وسلم تسلیم و اَلْحَمْدُ لِلّهِ رَبِّ الْعالَمین و هوحسبنا و نعم الوکیل",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8921",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8921",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8921",
+    "shelfmark": "ms20(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_268",
+    "author_key": "person_60346321",
+    "title": "Dalāʼil al-khayrāt",
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, d. 1465",
+    "author_viaf": "http://viaf.org/viaf/60346321/",
+    "language": "Arabic",
+    "summary": "1 copy of Dalāʼil al-khayrāt by Jazūlī, Muḥammad ibn Sulaymān, d. 1465",
+    "extent": "100ff. 6.5 4.5",
+    "hands": [
+     "Naskhi"
+    ],
+    "binding": "Elegant binding in Black and gold",
+    "origin": "undated",
+    "acquisition": "William Tweedie, 1883",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Islam--Prayers and devotions"
+    ]
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms21(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِیمِ یَا اللَّهَ یَا رَّحْماَنِ یَا رَّحِیمِ",
+   "explicit_text": "یا باقی یا روف یا صبور",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8922",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8922",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8922",
+    "shelfmark": "ms21(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9983",
+    "author_key": "person_f407",
+    "title": "99 names of God",
+    "author": "anonymous",
+    "language": "Arabic and Persian",
+    "summary": "99 names of God",
+    "extent": "13 lines",
+    "hands": [
+     "naskhi"
+    ],
+    "origin": "unknown date",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "نود نه اسم خدا",
+    "language": "عربی",
+    "transliteration": "99 names of god",
+    "key": "fihrist:work_9983",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms22a(o)",
+   "folios": 1,
+   "lines": 5,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8924",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8924",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8924",
+    "shelfmark": "ms22a(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9997",
+    "author_key": "person_f407",
+    "title": "Prayer sheet for illnesses",
+    "author": "anonymous",
+    "language": "Arabic and Persian",
+    "summary": "1 copy of Prayer sheet for illnesses",
+    "notes": [
+     "Large illuminated sheet in Arabic and Persian, Eighteenth table of a possibly bigger collection. Headings in squares describe ailments- to the right of the prayers to be said to remedy them. Blue, red, green, yellow and orange are generally used for text in Arabic, whereas black is used for Persian text. The Persian part describes what actions have to be taken and Arabic is the incantation to be used. Incantation for 18 different diseases. Central magic square (surrounded by Persian text)"
+    ],
+    "extent": "1ff. Large illuminated sheet",
+    "origin": "18th or 19th centry",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "دعا برای شفای مریض",
+    "language": "عربی",
+    "transliteration": "prayer šeet for illnesses",
+    "key": "fihrist:work_9997",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms22b(o)",
+   "lines": 5,
+   "dimensions": "11×18سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1266ق",
+   "incipit_text": "الحمد الله رب العالمین",
+   "explicit_text": "من الجنة و الناس",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8925",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8925",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8925",
+    "shelfmark": "ms22b(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "Quran",
+    "language": "Arabic",
+    "summary": "1 copy of al-Qurʼān",
+    "notes": [
+     "Covers upside down; top inscription in Persian: to obey the laws within the book, lower in Arabic - description of God (back cover) Front: desc of Qu'ran in Arabic - do not touch if not clean."
+    ],
+    "bibliography": [
+     "GAL I. 33-36"
+    ],
+    "extent": "ff. 7.1 4.3",
+    "hands": [
+     "Naskhi"
+    ],
+    "origin": "10th of Rabiol-Aval 1266 A.H 23 February 1850 A.D",
+    "provenance": [
+     "Isfahan"
+    ],
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Koran--Manuscripts"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms22(o)",
+   "folios": 2,
+   "lines": 5,
+   "dimensions": "21.5×33سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1184ق",
+   "incipit_text": "البیک حفظه تعالی الی جناب حضرة افخر البیکاوات الکرام المحترم البیک المکرم",
+   "explicit_text": "1771 م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8923",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8923",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8923",
+    "shelfmark": "ms22(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9991",
+    "author_key": "person_f3595",
+    "title": "Arabic Letter",
+    "author": "Sadwa al-Khazen",
+    "language": "Arabic",
+    "summary": "1 copy of Arabic Letter by Sadwa al-Khazen",
+    "notes": [
+     "Apparently written by a Syrian Christian, perhaps a Maronite, to an unnamed recipient who may have been Edward Wortley Montagu (1713-76), English traveller. Small black seal mark and traces of red wax on outer cover.",
+     "الله تعالي غب وصولي يحضي يلتم انامل جناب افخر البيکاوات الکرام المحترم البيک المکرم دام بقاه بالخير"
+    ],
+    "extent": "2ff. 13 8.5",
+    "hands": [
+     "Naski"
+    ],
+    "origin": "Shaban 1184 1771 A.D",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[نامه‌ای عربی]",
+    "author_name": "Sadwa al-Khazen",
+    "language": "عربی",
+    "transliteration": "arabic letter",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms23(o)",
+   "folios": 76,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "995ق",
+   "incipit_text": "چو مرغ امر ذی بالی ز آغاز نه از نیروی حمد آید به پرواز",
+   "explicit_text": "بوقتی شد آخر که تاریخ هجرت شود نهصدار هشت بر وی فرایی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8926",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8926",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8926",
+    "shelfmark": "ms23(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_601",
+    "author_key": "person_90042997",
+    "title": "Bahāristān",
+    "author": "Jāmī, 1414-1492",
+    "author_viaf": "http://viaf.org/viaf/90042997",
+    "language": "Persian",
+    "summary": "1 copy of Bahāristān by Jāmī, 1414-1492",
+    "notes": [
+     "A collection of short stories, good early copy of this work, which was written in AH 892/AD 1487. It is divided into 8 sections called 'raudah', meaning garden. This copy written in nasta 'liq, Persian in 1587, no place of writing is given but a gloss in Turkish on folio 5b suggests a Turkish provenance"
+    ],
+    "extent": "76ff. 5.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "origin": "13th Abio-Aval 995 A.H 21 February 1587",
+    "provenance": [
+     "Turkish"
+    ],
+    "acquisition": "General Tweedie",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Sufism--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "baharestan-v6-310",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms24(o)",
+   "folios": 115,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "900ق",
+   "incipit_text": "بسم الله الرحمن الرحیم حضرت پادشاه",
+   "explicit_text": "اخلاق محسنی به تمامی توشته",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8927",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8927",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8927",
+    "shelfmark": "ms24(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_219",
+    "author_key": "person_90770167",
+    "author": "Kāshifī, Husayn Vāʻiz, d. 1504 or 5",
+    "author_viaf": "http://viaf.org/viaf/90770167/",
+    "language": "Persian",
+    "summary": "1 copy of اخلاق محسنی by Kāshifī, Husayn Vāʻiz, d. 1504 or 5",
+    "notes": [
+     "An exposition of Islamic Ethics. This is one of the best known Persian ethical works and was originally composed in AH 900/AD 1495, and dedicated to Abu l'Muhsin, a son of Abu 'l Ghazi Sultan Husayn Baykara."
+    ],
+    "extent": "115ff.",
+    "hands": [
+     "Naskhi"
+    ],
+    "origin": "AH 900 AD 1495",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Islamic ethics -- Early works to 1800",
+     "Religious life--Islam--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "axlaq-e-mohseni-v2-1186",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms25(o)/1",
+   "folios": 21,
+   "lines": 5,
+   "dimensions": "11.5×16.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8928",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8928",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8928",
+    "shelfmark": "ms25(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21136",
+    "author_key": "person_22546363",
+    "title": "Shāh u gadā",
+    "author": "Hilālī, Badr al-Dīn, d. 1528 or 9",
+    "author_viaf": "http://viaf.org/viaf/22546363/",
+    "language": "Persian",
+    "summary": "3 works by Hilālī, Badr al-Dīn, d. 1528 or 9",
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 66."
+    ],
+    "extent": "21 ff. 6.5 4.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "origin": "16th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "sah-va-darvis-v18-1985",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "ms25(o)/2",
+   "folios": 21,
+   "lines": 5,
+   "dimensions": "11.5×16.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8928",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8928",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8928",
+    "shelfmark": "ms25(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_1405",
+    "author_key": "person_22546363",
+    "title": "Ṣifāt al-‘āshiqīn",
+    "author": "Hilālī, Badr al-Dīn, d. 1528 or 9",
+    "author_viaf": "http://viaf.org/viaf/22546363/",
+    "language": "Persian",
+    "summary": "3 works by Hilālī, Badr al-Dīn, d. 1528 or 9",
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 66."
+    ],
+    "extent": "21 ff. 6.5 4.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "origin": "16th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "صفات-العاشقین-72172",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms25(o)/3",
+   "folios": 21,
+   "lines": 5,
+   "dimensions": "11.5×16.5سم",
+   "script_names": "نسخ",
+   "incipit_text": "این کوی در پست زر که مهر پست برچرخ ز گردش سپهر پست",
+   "explicit_text": "تا من رسد خیال نبودی گفتم سخنی بدین بلندی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8928",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8928",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8928",
+    "shelfmark": "ms25(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20431",
+    "author_key": "person_22546363",
+    "title": "Laylā u Majnūn",
+    "author": "Hilālī, Badr al-Dīn, d. 1528 or 9",
+    "author_viaf": "http://viaf.org/viaf/22546363/",
+    "language": "Persian",
+    "summary": "3 works by Hilālī, Badr al-Dīn, d. 1528 or 9",
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 66."
+    ],
+    "extent": "21 ff. 6.5 4.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "origin": "16th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "leyli-va-majnun-v27-1307",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "ms26(o)",
+   "folios": 178,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "945ق",
+   "incipit_text": "الا یا ایها الساقی ادر کاسا و ناولها که عشق آسان نمود اول ولی افتاد مشکل‌ها.",
+   "explicit_text": "گفتم که لبت، گفت لبم آب حیات گفتم دهنت، گفت زهی حب نبات گفتم سخن تو، گفت حافظ گفتا شادی همه لطیفه گویان صلوات",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8929",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8929",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8929",
+    "shelfmark": "ms26(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20666",
+    "author_key": "person_56731778",
+    "title": "Dīvān of HāfiZ",
+    "author": "Al-Hāfiz al-Shīrāzī, Muhammad Shams al-Dīn",
+    "author_viaf": "http://viaf.org/viaf/56731778",
+    "language": "Persian",
+    "summary": "1 copy of Dīvān of HāfiZ",
+    "notes": [
+     "It is a full version of Diwan Hafiz, contains additional Ghazalyat and Rubaiyat"
+    ],
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 52."
+    ],
+    "extent": "178ff. 4.5",
+    "hands": [
+     "Nastaligh"
+    ],
+    "binding": "Elegantly bound in brown leather, cover stamped with floral design",
+    "origin": "1st Rajab 945 A.H 23 November 1538 A.D",
+    "provenance": [
+     "Shiraz, Iran"
+    ],
+    "acquisition": "General Tweedie",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "d-e-hafez-e-sirazi-v15-267",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms28(o)",
+   "folios": 551,
+   "lines": 5,
+   "dimensions": "21.5×34.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1014ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8930",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8930",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8930",
+    "shelfmark": "ms28(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_2149",
+    "author_key": "person_101359236",
+    "title": "Shāhnāmah of Firdausi",
+    "author": "Firdawsī",
+    "author_viaf": "http://viaf.org/viaf/101359236",
+    "language": "Persian",
+    "summary": "1 copy of Shāhnāmah of Firdausi by Firdawsī",
+    "notes": [
+     "Begins with الجزالاول کتاب شاهنامه فردوسي"
+    ],
+    "bibliography": [
+     "BP 2541"
+    ],
+    "extent": "551ff. 13.5 8.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "condition": "It has been repaired and rebound recently",
+    "origin": "1014 A.H 1605",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Epic literature, Iranian",
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "شاهنامۀ-فردوسی-72111",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms29(o)/1",
+   "folios": 184,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8931",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+    "shelfmark": "ms29(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20631",
+    "author_key": "person_16602675",
+    "title": "Dīvān",
+    "author": "Qāsim al-Anvār",
+    "language": "Persian",
+    "summary": "6 works by Qāsim al-Anvār",
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 63."
+    ],
+    "extent": "184 ff. 9.25 6.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "acquisition": "Robert Dundas",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "دیوان-سید-قاسم-73944",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms29(o)/2",
+   "folios": 184,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8931",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+    "shelfmark": "ms29(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9194",
+    "author_key": "person_16602675",
+    "title": "Maqāmāt al-Sālikīn",
+    "author": "Qāsim al-Anvār",
+    "language": "Persian",
+    "summary": "6 works by Qāsim al-Anvār",
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 63."
+    ],
+    "extent": "184 ff. 9.25 6.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "acquisition": "Robert Dundas",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "maqamat-ol-arefin-v31-298",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "ms29(o)/3",
+   "folios": 184,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8931",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+    "shelfmark": "ms29(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_2773",
+    "author_key": "person_16602675",
+    "title": "Anīs al-‘ārifīn",
+    "author": "Qāsim al-Anvār",
+    "language": "Persian",
+    "summary": "6 works by Qāsim al-Anvār",
+    "notes": [
+     "Begins with a short prose preface"
+    ],
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 63."
+    ],
+    "extent": "184 ff. 9.25 6.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "acquisition": "Robert Dundas",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "anis-ol-arefin-v5-461",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "ms29(o)/4",
+   "folios": 184,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8931",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+    "shelfmark": "ms29(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9195",
+    "author_key": "person_16602675",
+    "title": "Risālah-’i jūd u ‘adm",
+    "author": "Qāsim al-Anvār",
+    "language": "Persian",
+    "summary": "6 works by Qāsim al-Anvār",
+    "notes": [
+     "Called Risālat al-amānah رسالة الامانة in the copy described by Rieu",
+     "In mixed prose and verse"
+    ],
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 63."
+    ],
+    "extent": "184 ff. 9.25 6.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "acquisition": "Robert Dundas",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "رسالۀ جود و عدم",
+    "author_name": "قاسم الانوار",
+    "language": "فارسی",
+    "transliteration": "resāle-’e jūd o ‘adm",
+    "key": "fihrist:work_9195",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms29(o)/5",
+   "folios": 184,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8931",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+    "shelfmark": "ms29(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9196",
+    "author_key": "person_16602675",
+    "title": "Dar bayān-i band-i tarjī‘-i ‘Aṭṭār",
+    "author": "Qāsim al-Anvār",
+    "language": "Persian",
+    "summary": "6 works by Qāsim al-Anvār",
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 63."
+    ],
+    "extent": "184 ff. 9.25 6.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "acquisition": "Robert Dundas",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "در بیان بند ترجیع عطار",
+    "author_name": "قاسم الانوار",
+    "language": "فارسی",
+    "transliteration": "dar bayān-e band-e tarjī‘-e ‘attār",
+    "key": "fihrist:work_9196",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms29(o)/6",
+   "folios": 184,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "script_names": "نسخ",
+   "incipit_text": "من بیچاره سود",
+   "explicit_text": "بر اهل کمال",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8931",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8931",
+    "shelfmark": "ms29(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9197",
+    "author_key": "person_16602675",
+    "title": "Short prose tracts one of which is called simply Risālah",
+    "author": "Qāsim al-Anvār",
+    "language": "Persian",
+    "summary": "6 works by Qāsim al-Anvār",
+    "bibliography": [
+     "For a more detailed description see Meredith-Owens 1968, page 63."
+    ],
+    "extent": "184 ff. 9.25 6.5",
+    "hands": [
+     "Nastaliq"
+    ],
+    "acquisition": "Robert Dundas",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "رساله",
+    "author_name": "قاسم الانوار",
+    "language": "فارسی",
+    "transliteration": "šort prose tracts one of vheč es called semply resāle",
+    "key": "fihrist:work_9197",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "ms30(o)/1",
+   "folios": 186,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "range": "1پ تا 264پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "955ق",
+   "incipit_text": "حضرت پادشاه",
+   "explicit_text": "اخلاق محسنی به تمامی توشته شد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8933",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8933",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8933",
+    "shelfmark": "ms30(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_219",
+    "author_key": "person_90770167",
+    "title": "Akhlāq-i Muḥsinī",
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, d. 1504 or 5",
+    "author_viaf": "http://viaf.org/viaf/90770167/",
+    "language": "Persian",
+    "summary": "2 works by 2 authors on the subjects of Islamic ethics, India, and Persian poetry",
+    "bibliography": [
+     "no. 24 no. CCCXL"
+    ],
+    "extent": "186ff. 9.25 6.5",
+    "hands": [
+     "nastaliq"
+    ],
+    "binding": "renovated and rebound",
+    "condition": "renovated and rebound",
+    "origin": "955 Rajab 1548 September",
+    "acquisition": "General Tweedie",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "India--History--1000-1526",
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "axlaq-e-mohseni-v2-1186",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms30(o)/2",
+   "folios": 186,
+   "lines": 5,
+   "dimensions": "16.5×23.5سم",
+   "range": "265پ تا 350پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "955ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8933",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8933",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8933",
+    "shelfmark": "ms30(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_888",
+    "author_key": "person_76503034",
+    "title": "Qirān al-saʻdayn",
+    "author": "Amīr Khusraw Dihlavī, ca 1253-1325",
+    "author_viaf": "http://viaf.org/viaf/76503034/",
+    "language": "Persian",
+    "summary": "2 works by 2 authors on the subjects of Islamic ethics, India, and Persian poetry",
+    "bibliography": [
+     "no. 840 no. CCCXL"
+    ],
+    "extent": "186ff. 9.25 6.5",
+    "hands": [
+     "nastaliq"
+    ],
+    "binding": "renovated and rebound",
+    "condition": "renovated and rebound",
+    "origin": "955 Rajab 1548 September",
+    "acquisition": "General Tweedie",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "India--History--1000-1526",
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "qeran-os-sadayn-v25-147",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms31(o)",
+   "lines": 5,
+   "dimensions": "9×289.5سم",
+   "script_names": "نسخ",
+   "incipit_text": "رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8934",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8934",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8934",
+    "shelfmark": "ms31(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_240",
+    "author_key": "person_100206721",
+    "title": "Būstān-i Saʻdī",
+    "author": "Saʿdī",
+    "author_viaf": "http://viaf.org/viaf/100206721/",
+    "language": "Persian",
+    "summary": "1 copy of Būstān-i Saʻdī by Saʿdī",
+    "notes": [
+     "The poem has 10 sections each dealing with a different topic such as humility, good government, love, wisdom and justice. It begins with panegyrics and the whole is dedicated to Atabak Abubakr Sa'd ibn Zangy (1231-60), the ruler of Shiraz. This copy was written for George III, King of Great Britain (1760-1810), in various Persian scripts, much in minute writing within the large letters and leaves of the design on the scroll."
+    ],
+    "extent": "1 scroll 114 3.5",
+    "binding": "roll of paper illuminated in gold",
+    "origin": "12th century 18th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms32L(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "لایق نبود قطره بعان بردن",
+   "explicit_text": "پای ملخی پس سلیمان بردن",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8936",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8936",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8936",
+    "shelfmark": "ms32L(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9974",
+    "author_key": "person_f407",
+    "title": "Persian Poem",
+    "author": "unknown",
+    "language": "Persian",
+    "summary": "1 copy of شعر",
+    "extent": "ff.",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "شعر",
+    "language": "عربی",
+    "transliteration": "persian poem",
+    "key": "fihrist:work_9974",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "ms32a(o)",
+   "folios": 1,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1764م",
+   "incipit_text": "مه آنکه در مورد احوال شماها",
+   "explicit_text": "قلم شد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8937",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8937",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8937",
+    "shelfmark": "ms32a(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9977",
+    "author_key": "person_24160324",
+    "title": "Legal persian letter",
+    "author": "Muhammad 'Ali Khan, 'the Nabob of Arcot', ruler of the Carnatic",
+    "language": "Persian",
+    "summary": "1 copy of Legal persian letter by Muhammad 'Ali Khan, 'the Nabob of Arcot', ruler of the Carnatic",
+    "notes": [
+     "Letter in Persian, shikastah, with authority of Moghul Emperor Shah 'Alam II (1759-1806) from Muhammad 'Ali Khan, 'the Nabob of Arcot', ruler of the Carnatic (AH1162/AD1749-AH1210/AD1795)], referring to Qutb ad-Daulah Bahadur, dated AH1178/AD1764. Large seal impression carries name of emperor and nabob. There are also about thirty lines of a south Indian script. [Possibly connected with Sir J. Murray MacGregor]. This letter refers to an amount gold that they will receive by renting a land for three years. The amount of the gold that they will receive is based on the currency value at Bazar karafieh."
+    ],
+    "extent": "1ff. 13",
+    "hands": [
+     "shikastah"
+    ],
+    "origin": "1764 A.D",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[نامۀ حقوقی فارسی از نواب ارکات]",
+    "author_name": "Muhammad 'Ali Khan, 'the Nabob of Arcot', ruler of the Carnatic",
+    "language": "عربی",
+    "transliteration": "legal persian letter",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms32b(o)",
+   "lines": 5,
+   "dimensions": "13.5×33سم",
+   "script_names": "نسخ",
+   "incipit_text": "فوج دار صاحب مسلمی الله و تعالی",
+   "explicit_text": "روز بروزتابان دورخسان باد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8938",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8938",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8938",
+    "shelfmark": "ms32b(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9984",
+    "author_key": "person_f407",
+    "title": "Persian letter",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "1 copy of نامه فارسي",
+    "extent": "Letter. 13 5.25",
+    "hands": [
+     "mixed shikastah and nasta 'liq"
+    ],
+    "origin": "18th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "نامه فارسی",
+    "language": "عربی",
+    "transliteration": "persian letter",
+    "key": "fihrist:work_9984",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms32c(o)",
+   "folios": 1,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "قبله جهان کعبه کو",
+   "explicit_text": "عالی سلام",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8939",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8939",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8939",
+    "shelfmark": "ms32c(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9985",
+    "author_key": "person_f407",
+    "title": "Nameh",
+    "author": "anonymous",
+    "language": "Persain",
+    "summary": "1 copy of Nameh",
+    "extent": "1ff. 9.5",
+    "hands": [
+     "Indian nasta 'liq"
+    ],
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "نامه فارسی",
+    "language": "عربی",
+    "transliteration": "nameh",
+    "key": "fihrist:work_9985",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms32d(o)",
+   "folios": 1,
+   "lines": 5,
+   "dimensions": "18.5×70سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1119ق",
+   "incipit_text": "قبله ارباب فضایل وکعبه اصحاب فواضل مدظله العالی",
+   "explicit_text": "فی تاریخ غره شهر شعبان المعظم الف سنی ومائة وتسعة وتسعین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8940",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8940",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8940",
+    "shelfmark": "ms32d(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9984",
+    "author_key": "person_f407",
+    "title": "Persian Letter to James Robertson (1714-95), Professor of Hebrew, University of Edinburgh,",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "1 copy of نامه فارسي",
+    "notes": [
+     "Roll containing illuminated address to James Robertson (1714-95), Professor of Hebrew, University of Edinburgh, dated AH1199/AD1784. This letter contains some Ayat from Quran and some lines from Sadi Shirazi poem. The writer used Ayat to emphasise points"
+    ],
+    "extent": "1ff. 27.5 7.25",
+    "hands": [
+     "Nastaligh"
+    ],
+    "origin": "1119 1784",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "نامه فارسی",
+    "language": "عربی",
+    "transliteration": "persian letter to james robertson , professor of hebrew, university of edinburġ,",
+    "key": "fihrist:work_9984",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms32e(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "ایزد تعالی این کلام ها را فرمود",
+   "explicit_text": "فرمان تو",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8941",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8941",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8941",
+    "shelfmark": "ms32e(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9970",
+    "author_key": "person_f407",
+    "title": "Notebook containing the Ten Commandments in Persian",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "1 copy of Notebook containing the Ten Commandments in Persian",
+    "extent": "ff.",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[دفترچه‌ای شامل ده فرمان به فارسی]",
+    "language": "عربی",
+    "transliteration": "notebook containing ṯe ten commandments in persian",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms32f(o)",
+   "folios": 1,
+   "lines": 5,
+   "dimensions": "24×38سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1227ق",
+   "incipit_text": "در زمان بهرام شاه حاکمی بر قوم غوریان ستم بسیار کرد",
+   "explicit_text": "چنین باشد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8942",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8942",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8942",
+    "shelfmark": "ms32f(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9979",
+    "title": "Hekayat",
+    "language": "Persian",
+    "summary": "1 copy of Hekayat",
+    "extent": "1ff. 15 9.5",
+    "origin": "1227 1812",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "حکایت",
+    "language": "عربی",
+    "transliteration": "hekayat",
+    "key": "fihrist:work_9979",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "ms32g(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "بعد از سلام",
+   "explicit_text": "بجز اشتیاق چه نویسد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8943",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8943",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8943",
+    "shelfmark": "ms32g(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9981",
+    "title": "Persian Letter",
+    "language": "Persian",
+    "summary": "1 copy of Persian Letter",
+    "extent": "ff. 12.5",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[نامه‌ای فارسی]",
+    "language": "عربی",
+    "transliteration": "persian letter",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms32h(o)",
+   "folios": 1,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "افریدون که در زمین",
+   "explicit_text": "اثر خیر گذاشت",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8944",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8944",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8944",
+    "shelfmark": "ms32h(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9979",
+    "title": "Hekayat",
+    "language": "Persian",
+    "summary": "1 copy of Hekayat",
+    "extent": "1 ff. 7.5",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "حکایت",
+    "language": "عربی",
+    "transliteration": "hekayat",
+    "key": "fihrist:work_9979",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "ms32i(o)",
+   "lines": 5,
+   "dimensions": "16.5×33.5سم",
+   "script_names": "نسخ",
+   "incipit_text": "جوانی پاکباز و پاکروی بود",
+   "explicit_text": "مرا بگذار و دست دوست من بگیر",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8945",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8945",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8945",
+    "shelfmark": "ms32i(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9974",
+    "author_key": "person_f407",
+    "title": "Persian Poem",
+    "author": "unknown",
+    "language": "Persian",
+    "summary": "1 copy of شعر",
+    "extent": "ff. 13.20 6.40",
+    "hands": [
+     "Taligh"
+    ],
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "شعر",
+    "language": "عربی",
+    "transliteration": "persian poem",
+    "key": "fihrist:work_9974",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "ms32k(o)",
+   "folios": 1,
+   "lines": 5,
+   "dimensions": "25.5×13.5سم",
+   "script_names": "نسخ",
+   "incipit_text": "روی بر خاک عجم میگویم",
+   "explicit_text": "چومن کم روزی فتاد چه تدبیر",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8946",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8946",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8946",
+    "shelfmark": "ms32k(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9974",
+    "title": "Persian Poem",
+    "language": "Persian",
+    "summary": "1 copy of شعر",
+    "extent": "1 ff. 5.4 10",
+    "hands": [
+     "Taliq"
+    ],
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[شعری فارسی]",
+    "language": "عربی",
+    "transliteration": "persian poem",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms32m(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "آورده اند که اسکندر",
+   "explicit_text": "بعید نیست و نباشد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8947",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8947",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8947",
+    "shelfmark": "ms32m(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9996",
+    "title": "Persian story",
+    "language": "Persian",
+    "summary": "1 copy of حکايت",
+    "extent": "ff.",
+    "hands": [
+     "Taliq"
+    ],
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[حکایتی فارسی]",
+    "language": "عربی",
+    "transliteration": "persian story",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms32(o)",
+   "folios": 130,
+   "lines": 5,
+   "dimensions": "30.5×42سم",
+   "script_names": "نسخ",
+   "incipit_text": "مقاله پنجم از جلد دوم از کتاب عجائب در بیان احوال حیوانات البرو البحر مشتمل است بر مقدمه و بیست و هشت باب",
+   "explicit_text": "بحر هند عظیم است",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8935",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8935",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8935",
+    "shelfmark": "ms32(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21033",
+    "author_key": "person_74086465",
+    "title": "ʻAjāyib al-makhlūqāt va gharāʼib al-mawjūdāt",
+    "author": "Qazwīnī, Zakarīyā ibn Muḥammad, ca. 1203-1283",
+    "language": "Persian",
+    "summary": "1 copy of ʻAjāyib al-makhlūqāt va gharāʼib al-mawjūdāt by Qazwīnī, Zakarīyā ibn Muḥammad, ca. 1203-1283",
+    "notes": [
+     "The Persian version of the cosmographical treatise by Zakarīyā ibn Muḥammad Qazwīnī",
+     "Also contains part of 'Ain al-Haiyat by Muhammad Ibn Musa Kamal Ad-din Ad-damiri"
+    ],
+    "extent": "130ff. 16.5 12",
+    "origin": "18-19th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Cosmography Early works to 1800",
+     "Geography, Arab",
+     "Zoology Pre-Linnean works"
+    ]
+   },
+   "work": {
+    "slug": "ajayib-ul-maxluqat-wa-garayib-ul-mawjudat-v22-1084",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms41(o)",
+   "folios": 253,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "مناجات بحضرت رازق",
+   "explicit_text": "ضیائی بخشی افسانهاگفت در ان افسانها در خواب خوش خفت",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8949",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8949",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8949",
+    "shelfmark": "ms41(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_3481",
+    "author_key": "person_97126146",
+    "title": "Ṭūṭī′nāmah",
+    "author": "Nakhshabī, Z̤iyāʼ al-Dīn, d. 1350",
+    "author_viaf": "http://viaf.org/viaf/97126146/",
+    "language": "Persian",
+    "summary": "1 copy of Ṭūṭī′nāmah by Nakhshabī, Z̤iyāʼ al-Dīn, d. 1350",
+    "bibliography": [
+     "Ethé 445",
+     "no. 445"
+    ],
+    "extent": "253ff.",
+    "origin": "18th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "tuti-name-v22-712",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms42(o)",
+   "folios": 74,
+   "lines": 5,
+   "script_names": "نسخ",
+   "scribe_name": "Muhammad Aslam, son of Muhammad Hasanpuri",
+   "copy_date_raw": "1156ق",
+   "incipit_text": "خورشید رخت چو کشت پیدا ذرات دوکون شد هویدا",
+   "explicit_text": "ز آنجا بقار خانه راهی سازم تا هر چه هست بکل در بازم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8950",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8950",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8950",
+    "shelfmark": "ms42(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20622",
+    "author_key": "person_12221201",
+    "title": "Dīvān-i Maghribī",
+    "author": "Shams Maghribī, Muḥammad Shīrīn, 1349?-1406 or 7",
+    "author_viaf": "http://viaf.org/viaf/12221201/",
+    "scribe": "Muhammad Aslam, son of Muhammad Hasanpuri",
+    "language": "Persian",
+    "summary": "1 copy of Dīvān-i Maghribī",
+    "extent": "74ff.",
+    "hands": [
+     "Nastaliq Muhammad Aslam, son of Muhammad Hasanpuri"
+    ],
+    "origin": "1156 1734-1744",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "d-e-sams-e-maqrebi-v15-905",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms43(o)",
+   "folios": 131,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1209ق",
+   "incipit_text": "برضمایر ارباب بصایر مخفی نماند که چون کتاب حدیقه الاقالیم",
+   "explicit_text": "می سازند",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8951",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8951",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8951",
+    "shelfmark": "ms43(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9972",
+    "title": "Translation of work on geography",
+    "language": "Arabic",
+    "summary": "1 copy of Translation of work on geography",
+    "extent": "131ff.",
+    "origin": "1209 1794",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[ترجمۀ فارسی کتابی در جغرافیا (حدیقة الاقالیم)]",
+    "language": "عربی",
+    "transliteration": "translation of work on geography",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms53a(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1229ق",
+   "incipit_text": "اللهم الذی جعل العبادة وسیلة",
+   "explicit_text": "السلام علیهم و رحمة الله و برکاته",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8953",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8953",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8953",
+    "shelfmark": "ms53a(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9989",
+    "title": "Kitāb-i du‘ā ba zabān-i Fārsī",
+    "language": "Arabic and Persian",
+    "summary": "1 copy of کتاب دعا به زبان فارسي",
+    "extent": "ff.",
+    "origin": "14 Safar 1229 5 February 1814",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "کتاب دعا به زبان فارسی",
+    "language": "عربی",
+    "transliteration": "kitāb-i du‘ā ba zabān-i fārsī",
+    "key": "fihrist:work_9989",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms53c(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "یا من علا العرش واملاک",
+   "explicit_text": "غصیب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8954",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8954",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8954",
+    "shelfmark": "ms53c(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9973",
+    "title": "Collection of odes of the poets of Humyarm Saba' and Ma'in",
+    "language": "Arabic",
+    "summary": "1 copy of Collection of odes of the poets of Humyarm Saba' and Ma'in",
+    "extent": "ff.",
+    "origin": "20th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "مجموعة من قصاید شعرا حمیرو سبا ومعین فی القرآن العشرین",
+    "language": "عربی",
+    "transliteration": "collection of odes of ṯe poets of humyarm saba’ and ma’in",
+    "key": "fihrist:work_9973",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ms60(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1288ق",
+   "incipit_text": "اشاره الی قول علی علیه سلم",
+   "explicit_text": "من شهور سنه الف و ماثین وتسعو ثمانین فی الهجرة النبویة علی هاجرها الف الف سلام",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8956",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8956",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8956",
+    "shelfmark": "ms60(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9969",
+    "author_key": "person_f2304",
+    "title": "Man's Desires",
+    "author": "Muhammad Husayn al-Sharif",
+    "language": "Arabic",
+    "summary": "1 copy of Man's Desires by Muhammad Husayn al-Sharif",
+    "extent": "ff.",
+    "origin": "1288 1872",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[کتابی دربارۀ آرزوهای انسان]",
+    "author_name": "Muhammad Husayn al-Sharif",
+    "language": "عربی",
+    "transliteration": "man’s desires",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms61(o)",
+   "folios": 137,
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1547م",
+   "incipit_text": "اعلم ان کلمات النهجی الواقعة فی اوائک",
+   "explicit_text": "دون السالبة الصادقة لمولانا قره خلیل",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8957",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8957",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8957",
+    "shelfmark": "ms61(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_2023",
+    "author_key": "person_29665940",
+    "title": "al-Kāfiyah li-Ibn Ḥājib",
+    "author": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+    "author_viaf": "http://viaf.org/viaf/29665940",
+    "language": "Arabic",
+    "summary": "1 copy of al-Kāfiyah li-Ibn Ḥājib by Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+    "extent": "137 ff.",
+    "origin": "1547",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Arabic language--Grammar--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "al-kafiya-fi-n-naw-v25-1491",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms62(o)",
+   "folios": 96,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "لا یهدون الی منازله سبیلا و لا یجدون علی جداول",
+   "explicit_text": "السماة بالشرح الجغمینی المنسوبة الی قاضی ذادئه الروم رحمة الله علیه و علی والدیه والجمیع الموحدین والموحدات",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8958",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8958",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8958",
+    "shelfmark": "ms62(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_371",
+    "author_key": "person_73701246",
+    "title": "Sharḥ mulakhkhaṣ al-Jaghmīnī",
+    "author": "Qāḍīʹzādah, Mūsá ibn Muḥammad, d. ca. 1436",
+    "author_viaf": "http://viaf.org/viaf/73701246/",
+    "language": "Arabic",
+    "summary": "1 copy of Sharḥ mulakhkhaṣ al-Jaghmīnī by Qāḍīʹzādah, Mūsá ibn Muḥammad, d. ca. 1436",
+    "bibliography": [
+     "p.159",
+     "Commentary on al-Mulakhkhaṣ الملخص of Jighmīnī, Maḥmūd ibn Muḥammad, d. 1221? جغميني، محمود بن محمد ."
+    ],
+    "extent": "96ff.",
+    "origin": "11th century 17-18th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "s-ul-mulaxxas-fi-l-haya-v20-1495",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms64(o)",
+   "folios": 200,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "سلام حمد و سپاس برخالقی را که در خلقت انسان",
+   "explicit_text": "همین عمل کنند",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8959",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8959",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8959",
+    "shelfmark": "ms64(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_1154",
+    "author_key": "person_f3978",
+    "title": "Kifāyah-ʼi mujāhidīyah",
+    "author": "Shirāzī, Manṣūr ibn Muḥammad ibn Yūsuf ibn Ilyās",
+    "language": "Persian",
+    "summary": "The Kifāyah-ʼi Mujāhidīyah and a few other short tracts on medical subjects",
+    "extent": "200ff.",
+    "origin": "18th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "kefaya-ye-mojahediye-v26-842",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "ms65(o)",
+   "folios": 287,
+   "lines": 5,
+   "script_names": "نسخ",
+   "scribe_name": "Amir Muhammad Latif b. Khwaga `Abd al-Hamid Ansari",
+   "copy_date_raw": "1034ق",
+   "incipit_text": "رکن سوم از وقاعی که از سال جهلم از مولود حضرت رسالت صلی الله علیه و سلم بظهور پیوسته تا بوقت هجرت آنحضرت صلی الله علیه و سلم بمدینه سکینه در رکن این پنج باب است",
+   "explicit_text": "تمت الکتاب بعون الملک الوهاب علی یدعبد الضعیف",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8960",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8960",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8960",
+    "shelfmark": "ms65(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_3240",
+    "author_key": "person_51672236",
+    "title": "Maʻārij al-nubuwwah fī madārij al-futuwwah",
+    "author": "Muʻīn al-Dīn Farāhī, d. 1501 or 2",
+    "author_viaf": "http://viaf.org/viaf/51672236/",
+    "scribe": "Amir Muhammad Latif b. Khwaga `Abd al-Hamid Ansari",
+    "language": "Persian",
+    "summary": "1 copy of Maʻārij al-nubuwwah fī madārij al-futuwwah by Muʻīn al-Dīn Farāhī, d. 1501 or 2",
+    "extent": "287ff.",
+    "hands": [
+     "Amir Muhammad Latif b. Khwaga `Abd al-Hamid Ansari"
+    ],
+    "origin": "1034 1624",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team",
+    "subjects": [
+     "Muḥammad, Prophet, d. 632--Biography"
+    ]
+   },
+   "work": {
+    "slug": "maarej-on-nobovva-fi-madarej-el-fotovva-v30-197",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms66(o)",
+   "lines": 5,
+   "script_names": "نسخ",
+   "copy_date_raw": "1043ق",
+   "incipit_text": "الحمد الله النافع الحکیم",
+   "explicit_text": "گرچه نامه او سبه شد ازعصیان.باتمام انجامید و بآخر رسیدکتابت",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8961",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8961",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8961",
+    "shelfmark": "ms66(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9994",
+    "title": "Collected works on medicine",
+    "language": "Persian",
+    "summary": "1 copy of Collected works on medicine",
+    "extent": "ff.",
+    "origin": "1043 1634-1635",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "[مجموعۀ رساله‌هایی در پزشکی]",
+    "language": "عربی",
+    "transliteration": "collected works on medicine",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "ms67(o)",
+   "folios": 270,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "خدایا جهان",
+   "explicit_text": "الله الملک الوهاب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8962",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8962",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8962",
+    "shelfmark": "ms67(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20453",
+    "author_key": "person_2474895",
+    "title": "Iskandarnāmah",
+    "author": "Niẓāmī Ganjavī, 1140 or 41-1202 or 3",
+    "author_viaf": "http://viaf.org/viaf/2474895",
+    "language": "Persian",
+    "summary": "1 copy of Iskandarnāmah by Niẓāmī Ganjavī, 1140 or 41-1202 or 3",
+    "notes": [
+     "First part only"
+    ],
+    "extent": "270ff.",
+    "origin": "18th century",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "slug": "eskandar-name-v3-1090",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ms68(o)",
+   "folios": 104,
+   "lines": 5,
+   "script_names": "نسخ",
+   "incipit_text": "الاخیارات البروج",
+   "explicit_text": "سال شمسی است ودر",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_8963",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_8963",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_8963",
+    "shelfmark": "ms68(o)",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9993",
+    "title": "Kitāb-i akhtar-shināsī",
+    "language": "Persian",
+    "summary": "1 copy of کتاب اختر شناسي",
+    "notes": [
+     "اين کتاب شامل نمودارهاي از مکان سياره ها و اخترهاست"
+    ],
+    "extent": "104ff.",
+    "source": "Record based on Handlist held in University of St Andrews Library, Special Collections, with additional enhancements by the Fihrist team"
+   },
+   "work": {
+    "title": "کتاب اختر شناسی",
+    "language": "عربی",
+    "transliteration": "kitāb-i axtar-šināsī",
+    "key": "fihrist:work_9993",
+    "method": "no_match"
+   }
+  }
+ ]
+}

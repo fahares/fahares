@@ -16746,6 +16746,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کتابخانه #۱۰۵۶. لوگو: `../fahares-sources/library-logos/1056-soas.png`، با `tar | prod-run` و `storeLogo`، `logo_on_dark = false`، در `libraries/logos/library_1056_1796489191.png` (۱۳۹۱×۳۹۵).
   - `/libraries/1056` و `/sources/fihrist?library=1056` پاسخ ۲۰۰ دادند. کتابخانه‌های صفحۀ Fihrist: سواس ۱٬۶۶۵، RAS ۶۹۴، بیرمنگام ۴۵۰، وادهام ۳۳۵، کینگز ۳۲۲ و ایتون ۲۹۰.
 
+### گام ۱۴.۵۳۷: کالج ترینیتی کمبریج (`fihrist-trinity.json`) و دانشگاه سنت اندروز (`fihrist-standrews.json`)
+- **پرونده‌ها:** `../fahares-sources/fihrist/trinity/` (۸۴ XML) و `standrews/` (۵۸ XML)، از `collections/trinity college cambridge/` و `collections/university of st andrews/` در commit `53baa404`. همچنین `trinity-` و `standrews-latin-titles.tsv` با نسخه‌های `-fa`، و `overrides-trinity.tsv` (۲۵) و `overrides-standrews.tsv` (۳).
+- **کتابخانه‌ها:**
+  - `uk-cambridge-trinity-college`، «کالج ترینیتی دانشگاه کمبریج»، کمبریج، «کتابخانۀ رن کالج ترینیتی دانشگاه کمبریج».
+  - `uk-st-andrews-university`، «دانشگاه سنت اندروز»، سنت اندروز، «کتابخانۀ دانشگاه سنت اندروز».
+  - شماره‌ها همان‌گونه‌اند که هست: «R.13.45/4»، «O.3.53» و «ms29(o)/4».
+- **`parse_tei.py --parents` (تنها برای ترینیتی):** `whole_works()` از هر `msItem` بالایی پایین می‌رود. قلمی که `title` دارد و قلم‌های درونش مؤلفی جز مؤلف خودش ندارند، یک نسخه است و درون‌هایش بخش آن‌اند. در غیر این صورت درون‌ها نسخه‌اند.
+  - نمونه‌ها: R.13.1 «ترجمه مناقب ثواقب» با ۹ «باب»، R.13.101 و R.15.52 «كليات سعدی» با ۲۶ و ۲۸ «مجلس» (درون‌ها همان مؤلف را دارند)، و R.13.13 «شرح المعلقات» با شاعرانش.
+  - ۳۶۳ قلم به ۲۶۶ رسید. بی این گزینه، خروجی کینگز، ایتون و وادهام بی‌تغییر ماند.
+- **`WRONG`:** چهار عنوانِ آمیخته با توضیح انگلیسی: R.13.33/5 «سورة الجمعة»، R.13.33/6 «سورة الشعراء»، R.13.45/4 «شرح المنهاج» و R.13.47/14 «[بیتی از جامی]».
+- **عنوان لاتین:** زیرعامل (Sonnet) برای ترینیتی ۳ `title`، ۹۶ `description` و ۱ `unsure` داد، و برای سنت اندروز ۱، ۱۱ و ۱. همه خوانده شد.
+- **`build.sh`:** سواس به نقشۀ کلید رفت. `works.tsv`، `people.tsv` و `site-copies.tsv` (۳٬۷۵۶ نسخه) از رونوشت `fahares_prod` گرفته شدند، پس از افزودن سواس به آن. ترینیتی و سنت اندروز در یک حلقه ساخته می‌شوند.
+- **تطبیق:**
+  - **ترینیتی:** ۳۵ کلید، ۹ عنوان و مؤلف، ۳ تنها عنوان، ۲ واژه‌ها، ۱ عنوانِ اثرِ بی‌مؤلفِ سایت، ۱ قرآن و ۲۴ دستی، یعنی ۷۵ نسخه. ۹۸ توضیح، ۷۲ بی‌همتا، ۱۱ مؤلف دیگر، ۹ چندنامزدی بی مؤلف و ۱ دستی (`new`)، یعنی ۱۹۱ نسخه زیر ۱۸۸ اثر تازه.
+  - **سنت اندروز:** ۲۶ کلید، ۵ عنوان و مؤلف، ۱ واژه‌ها و ۳ دستی، یعنی ۳۵ نسخه. ۳۱ نسخه زیر ۲۸ اثر تازه.
+- **`overrides-trinity.tsv`:**
+  - **R.13.20:** رساله‌های مقتنی بهاءالدین سموقی (۱ تا ۱۱ و ۱۳)، هر کدام به اثرِ خود در سایت. «حقائق الإنذار» ← «الحقائق»، و «التقريع والبيان» (۷ و ۸) ← «التفریع و البیان».
+  - **همانند:** «بستان» سعدی ← `bustan-e-sadi-v6-289`. «ترجمه مناقب ثواقب» ← `savaqeb-ol-manaqeb-t-v9-1316`. «قصۀ امیر ابومسلم مروزی» ← `abu-moslem-name-v1-929`. «المنتخب من ديوان صفي الدين الحلي». «الدر المنثور» سبط ماردینی. «العمل المصحح». «الآجرومية». «الشذور الذهبية». «إشراق التواريخ». «الفريدة البارزية» ← «اللآلئ الفريدة» فاسی. «شرح فصول بقراط» ابن ابی صادق ← `s-ul-fusul-i-buqrat-v20-404`.
+  - **رد:** «وصيت رسول الله» بی مؤلف (قاعده آن را به «مکارم الاخلاق» طوسی داده بود) ← `new`. «شرح حديث أربعين منظوم» جامی (قاعده: «الاربعون حدیثا» بکری) ← `cehel-hadis-v11-466`.
+- **`overrides-standrews.tsv`:** ms8(o) «المعلقات السبع» با شرح موسوی ← `mifta-ul-muglaqat-fi-s-il-muallaqat-v30-1814`. ms17(o) شرح زوزنی ← `s-ul-qasad-il-mualaqat-is-sab-v20-524`. ms16(o) برگ‌های قرآنی کهن ← `al-quran-ul-karim-v24-2013`.
+- **تمرین (`fahares_prod`، رونوشت `fahares-db-20261205-034701` با ادغام‌ها و سواس):**
+  - **ترینیتی:** خشک «create: 266 copies (75 under existing works, 191 under new works, 188 works)». اجرا «266 copies made». خشک دوم «266 unchanged». برگ ۲۶۴، سال ۵۳ و خط ۱۵۲.
+  - **سنت اندروز:** «66 copies (35 under existing works, 31 under new works, 28 works)»، و خشک دوم «66 unchanged». برگ ۵۲، سال ۲۸ و خط ۶۴.
+  - `--undo` هر دو: «library removed».
+- **لوگوها:**
+  - **ترینیتی:** `../fahares-sources/library-logos/trinity.png` از `https://www.trin.cam.ac.uk/wp-content/uploads/logo-01.png`. صفحه‌های سایت پشت Cloudflare است، ولی این پرونده مستقیم آمد. PNG ۷۶۷×۳۳۴، بریده ۷۱۵×۳۱۱، نشان سرمه‌ای روی زمینۀ شفاف (اصل در `originals/trinity-dl/`).
+  - **سنت اندروز:** `standrews.png` از `https://www.st-andrews.ac.uk/php/meta/university-of-st-andrews-logo.png` (۵۴۱×۵۴۱ با زمینۀ شفاف)، بریده ۲۹۳×۴۵۱ (اصل در `originals/standrews-dl/`).
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-trinity.json --dry-run < /dev/null` و بی آن، و همین برای `fihrist-standrews.json`.
+
 ### گام ۱۴.۵۳۸: `RedirectWwwHost`
 - **سنجش پیش از تغییر (۱۴ آذر ۱۴۰۵، با user-agent گوگل):** `https://www.fahares.net/works/3499-اختیارات-بدیعی` و `https://www.fahares.net/sitemap.xml` پاسخ ۲۰۰ دادند و canonical صفحه `https://fahares.net/works/3499-…` بود. `http://www.fahares.net/…` پاسخ ۳۰۲ به `https://www.…` داد، از لایۀ جلوی برنامه. یک ۳۰۱ که برای www دیده شد مال slug غلط بود (`/works/3499-x`)، نه میزبان.
 - **sitemap:** آثار ۷۳٬۶۹۵ نشانی، نسخه‌ها ۳۴۷٬۳۷۸، و افراد دست‌کم ۶۰٬۰۰۰ (شمارش افراد پیش از پایان قطع شد). TTFB صفحۀ اثر ۱٫۱ تا ۱٫۳ ثانیه و صفحۀ اصلی ۴٫۷ ثانیه بود. HTML صفحۀ اثر ۲۲۶ کیلوبایت و صفحۀ نسخه ۲۵۹ کیلوبایت است.
