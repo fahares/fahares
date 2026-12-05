@@ -19,10 +19,11 @@
      has parts marked data-copy, «رونوشت متن» copies those alone, leaving out buttons inside it. --}}
 <div x-data="{ copied: false, open: {{ $collapsible ? 'false' : 'true' }}, leaf: false }" {{ $attributes }}>
     <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2">
-        <h3 class="flex items-center gap-1 text-sm font-bold text-ink">
-            <span>{{ $title }}</span>
+        {{-- the badge's hover text stays out of the heading, which names the source alone (step 14.539) --}}
+        <div class="flex items-center gap-1">
+            <h3 class="text-sm font-bold text-ink">{{ $title }}</h3>
             {{ $badge ?? '' }}
-        </h3>
+        </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
             @if($address)
                 <span class="text-muted">{{ $address }}</span>

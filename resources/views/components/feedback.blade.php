@@ -10,7 +10,7 @@
             <div class="flex items-center justify-between pb-3 border-b border-line">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-5 bg-cinnabar rounded-sm"></span>
-                    <h3 class="font-bold text-base text-ink">گزارش اشکال یا پیشنهاد</h3>
+                    <p class="font-bold text-base text-ink">گزارش اشکال یا پیشنهاد</p>
                 </div>
                 <button type="button" @click="open = false" class="text-stone-400 hover:text-stone-600 text-lg" aria-label="بستن">✕</button>
             </div>

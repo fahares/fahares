@@ -44,7 +44,7 @@
         <div :class="hasError && !loading ? 'flex' : 'hidden'" class="absolute inset-0 flex-col items-center justify-center gap-3 z-[5] p-6 text-center">
             <div class="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800/60 flex items-center justify-center text-2xl shadow-lg">📖</div>
             <div class="space-y-1">
-                <h3 class="text-sm font-bold text-ink">تصویر این صفحه در دسترس نیست</h3>
+                <p class="text-sm font-bold text-ink">تصویر این صفحه در دسترس نیست</p>
                 <p x-show="!absent" class="text-xs text-muted max-w-sm">
                     تصویر صفحۀ <span x-text="fa(page)" class="font-bold text-cinnabar"></span> از جلد <span x-text="fa(volume)" class="font-bold text-cinnabar"></span> <span x-text="catalogName" class="font-bold"></span> یافت نشد.
                 </p>
@@ -77,7 +77,7 @@
 
             <div class="flex items-center gap-2 min-w-0">
                 <span class="hidden sm:block w-2.5 h-6 bg-cinnabar rounded-xs shrink-0"></span>
-                <h2 class="text-sm font-bold text-ink truncate"><span class="hidden sm:inline">برگۀ مأخذ چاپی </span><span x-text="catalogName"></span></h2>
+                <p class="text-sm font-bold text-ink truncate"><span class="hidden sm:inline">برگۀ مأخذ چاپی </span><span x-text="catalogName"></span></p>
             </div>
 
             <div class="relative shrink-0">

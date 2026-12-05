@@ -247,7 +247,7 @@
             class="bg-surface w-full max-w-xl rounded-sm border border-gold shadow-2xl text-right max-h-[92vh] overflow-y-auto text-sm text-ink">
 
             <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 sm:px-7 pt-5 pb-3 bg-surface border-b border-line">
-                <h3 id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? 'ویرایش پیشنهاد #' + (editing ? editing.id : editedId) : title) : ''"></h3>
+                <p id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? 'ویرایش پیشنهاد #' + (editing ? editing.id : editedId) : title) : ''"></p>
                 <button type="button" @click="close()" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-sm text-muted hover:text-ink hover:bg-paper text-lg cursor-pointer" aria-label="بستن">✕</button>
             </div>
             <div class="px-5 sm:px-7 py-5">
@@ -641,7 +641,7 @@
         <div @click.outside="close()" role="dialog" aria-modal="true" aria-labelledby="suggest-gate-title"
             class="bg-surface w-full max-w-md rounded-sm p-6 sm:p-8 border border-gold shadow-2xl space-y-5 text-right max-h-[90vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-3">
-                <h3 id="suggest-gate-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="pendingSend ? 'یک گام تا ارسال' : 'ورود به فهارس'">ورود به فهارس</h3>
+                <p id="suggest-gate-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="pendingSend ? 'یک گام تا ارسال' : 'ورود به فهارس'">ورود به فهارس</p>
                 <button type="button" @click="close()" class="text-muted hover:text-ink text-lg cursor-pointer" aria-label="بازگشت به فرم">✕</button>
             </div>
             <p class="text-sm text-ink leading-7">پیشنهاد شما آماده است. برای ثبت آن یک ایمیل و گذرواژه بگذارید، یا با حساب گوگل وارد شوید. با همین حساب نتیجۀ بررسی را هم می‌بینید.</p>
