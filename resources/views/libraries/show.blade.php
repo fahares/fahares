@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', $library->display_name . ' | کتابخانه‌ها در فهارس')
-@section('meta_description', 'فهرست نسخه‌های خطی نگهداری‌شده در ' . $library->display_name . ' (' . ($library->city ?? '') . ') در سامانه فهارس')
+@section('meta_description', \App\Support\Seo::libraryDescription($library))
+@if($library->logo_url)@section('og_image', $library->logo_url)@endif
 
 @section('content')
 @php use App\Support\Fa; @endphp
@@ -189,3 +190,8 @@
 
 </div>
 @endsection
+
+@push('structured_data')
+<x-seo.json-ld :data="\App\Support\Seo::librarySchema($library)" />
+<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs([['کتابخانه‌ها', route('libraries.index')], [$library->display_name, null]])" />
+@endpush

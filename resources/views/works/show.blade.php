@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $work->primary_title . ' | شناسنامه اثر در فهارس')
-@section('meta_description', 'مشخصات کتاب‌شناختی و نسخه‌های خطی ' . $work->primary_title . ' در فهارس نسخه‌های خطی')
+@section('title', \App\Support\Seo::workTitle($work))
 @section('og_type', 'book')
 
 @section('content')
@@ -630,7 +629,7 @@
             <div class="flex items-center justify-between pb-3 border-b border-line">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-5 bg-cinnabar rounded-sm"></span>
-                    <h3 class="font-bold text-base text-ink">رمزینه هوشمند (QR Code) اثر</h3>
+                    <p class="font-bold text-base text-ink">رمزینه هوشمند (QR Code) اثر</p>
                 </div>
                 <button @click="qrModalOpen = false" class="text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 text-lg leading-none cursor-pointer">✕</button>
             </div>
@@ -688,17 +687,14 @@
 </div>
 @endsection
 
+@php
+    // the introduction the page shows: the work's own, else its Fankha entry where the reader may see it (step 14.539)
+    $seoIntro = $work->description ?? ($fankha && $visibility->shows($fankha->source, $seesFirstHand) ? $fankha->cleanEntryText() : null);
+@endphp
+@section('meta_description', \App\Support\Seo::workDescription($work, $seoIntro))
+
 @push('structured_data')
-<script type="application/ld+json">
-{
- "@@context": "https://schema.org",
- "@type": "Book",
- "name": "{{ addcslashes($work->primary_title, '"\\') }}",
-  @if($work->effective_author)"author": { "@type": "Person", "name": "{{ addcslashes($work->effective_author->name, '"\\') }}" },@endif
- "inLanguage": "fa",
- "url": "{{ route('works.show', $work) }}",
- "description": "{{ addcslashes(str_replace(["\r", "\n"], ' ', Str::limit(strip_tags($work->description ?? ($fankha && $visibility->shows($fankha->source, $seesFirstHand) ? $fankha->cleanEntryText() : null) ?? ''), 250)), '"\\') }}"
-}
-</script>
+<x-seo.json-ld :data="\App\Support\Seo::workSchema($work, $seoIntro)" />
+<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs([[$work->primary_title, null]])" />
 @endpush
 

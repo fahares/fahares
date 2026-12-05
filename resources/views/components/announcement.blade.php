@@ -57,7 +57,7 @@
                 </template>
 
                 <div :class="item.style === 'modal' ? 'p-6 pt-4 space-y-3' : 'p-4 pt-3 space-y-2'">
-                    <h2 id="announcement-title" class="font-bold text-ink leading-8" :class="item.style === 'modal' ? 'text-xl' : 'text-base'" x-text="item.title"></h2>
+                    <p id="announcement-title" class="font-bold text-ink leading-8" :class="item.style === 'modal' ? 'text-xl' : 'text-base'" x-text="item.title"></p>
 
                     <p x-show="item.body" x-text="item.body" class="whitespace-pre-line text-ink/85 leading-7" :class="item.style === 'modal' ? 'text-sm' : 'text-[13px]'"></p>
 

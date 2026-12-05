@@ -23,7 +23,7 @@
     <meta property="og:locale" content="fa_IR">
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="{{ $__env->hasSection('og_image') ? 'summary' : 'summary_large_image' }}">
     <meta name="twitter:title" content="@yield('title', 'فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب')">
     <meta name="twitter:description" content="@yield('meta_description', 'سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب')">
     <meta name="twitter:image" content="@yield('og_image', \App\Support\VersionedAsset::url('images/brand/og-image.jpg'))">
@@ -442,7 +442,7 @@
 
                 <!-- Col 2: Quick Links -->
                 <div>
-                    <h3 class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">دسترسی سریع</h3>
+                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">دسترسی سریع</p>
                     <ul class="space-y-2 text-sm text-stone-400">
                         <li><a href="{{ route('search', ['type' => 'works']) }}" class="hover:text-amber-100 transition">فهرست آثار و عناوین</a></li>
                         <li><a href="{{ route('subjects.index') }}" class="hover:text-amber-100 transition">درختواره موضوعات و علوم</a></li>
@@ -465,7 +465,7 @@
 
                 <!-- Col 3: Research & Features -->
                 <div>
-                    <h3 class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">امکانات پژوهشی</h3>
+                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">امکانات پژوهشی</p>
                     <ul class="space-y-2 text-sm text-stone-400">
                         <li>جست‌وجوی بلادرنگ با Meilisearch</li>
                         <li>فیلترهای کالبدشناسی (تذهیب، خط، سده)</li>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'نسخه خطی ' . ($manuscript->work?->primary_title ?? '') . ' | ' . ($manuscript->libraryRecord?->display_name ?? $manuscript->library) . ' (' . ($manuscript->shelfmark ?? 'بی‌شماره') . ')')
-@section('meta_description', 'شناسنامه کالبدشناسی نسخه خطی ' . ($manuscript->work?->primary_title ?? '') . ' در ' . ($manuscript->libraryRecord?->display_name ?? $manuscript->library) . ' با شماره بازیابی ' . ($manuscript->shelfmark ?? ''))
+@section('title', \App\Support\Seo::manuscriptTitle($manuscript))
+@section('meta_description', \App\Support\Seo::manuscriptDescription($manuscript))
 @section('og_type', 'article')
 
 @section('content')
@@ -715,7 +715,7 @@
             <div class="flex items-center justify-between pb-3 border-b border-line">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-5 bg-cinnabar rounded-sm"></span>
-                    <h3 class="font-bold text-base text-ink">رمزینه هوشمند (QR Code) نسخه</h3>
+                    <p class="font-bold text-base text-ink">رمزینه هوشمند (QR Code) نسخه</p>
                 </div>
                 <button @click="qrModalOpen = false" class="text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 text-lg leading-none cursor-pointer">✕</button>
             </div>
@@ -772,19 +772,11 @@
 @endsection
 
 @push('structured_data')
-<script type="application/ld+json">
-{
- "@@context": "https://schema.org",
- "@type": "Manuscript",
- "name": "نسخه خطی {{ addcslashes($manuscript->work?->primary_title ?? 'بدون عنوان', '"\\') }}",
- "identifier": "{{ addcslashes($manuscript->shelfmark ?? '', '"\\') }}",
- "holdingArchive": {
- "@type": "Library",
- "name": "{{ addcslashes($manuscript->libraryRecord?->display_name ?? $manuscript->library ?? '', '"\\') }}"
-  },
-  @if($manuscript->scribe_name)"creator": { "@type": "Person", "name": "{{ addcslashes($manuscript->scribe_name, '"\\') }}" },@endif
- "url": "{{ route('manuscripts.show', $manuscript) }}"
-}
-</script>
+<x-seo.json-ld :data="\App\Support\Seo::manuscriptSchema($manuscript)" />
+<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs(array_values(array_filter([
+    $manuscript->libraryRecord ? [$manuscript->libraryRecord->display_name, route('libraries.show', $manuscript->libraryRecord)] : null,
+    $manuscript->work ? [$manuscript->work->primary_title, route('works.show', $manuscript->work)] : null,
+    [$manuscript->shelfmark ?? 'نسخۀ خطی', null],
+])))" />
 @endpush
 

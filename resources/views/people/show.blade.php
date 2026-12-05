@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
-@section('title', $person->name . ' | اعلام و پدیدآوران فهارس')
-@section('meta_description', 'شناسنامه علمی، آثار و نسخه‌های کتابت‌شده ' . $person->name . ' در فهارس نسخه‌های خطی')
+@section('title', \App\Support\Seo::personTitle($person))
+@section('meta_description', \App\Support\Seo::personDescription($person))
+@section('og_type', 'profile')
 
 @section('content')
 @php
@@ -418,3 +419,8 @@
 
 </div>
 @endsection
+
+@push('structured_data')
+<x-seo.json-ld :data="\App\Support\Seo::personSchema($person)" />
+<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs([[$person->name, null]])" />
+@endpush

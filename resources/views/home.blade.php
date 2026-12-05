@@ -128,7 +128,7 @@
                         <div class="w-full aspect-[4/5] rounded-t-full rounded-b-sm border border-gold p-1 bg-surface">
                             <div class="w-full h-full rounded-t-full rounded-b-[2px] overflow-hidden bg-paper">
                                 @if($c->avatar_url)
-                                    <img src="{{ $c->avatar_url }}" alt="" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
+                                    <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
                                 @else
                                     <span class="w-full h-full grid place-items-center font-naskh text-3xl text-muted">{{ mb_substr($c->name, 0, 1) }}</span>
                                 @endif
@@ -266,3 +266,9 @@
 
 </div>
 @endsection
+
+@push('structured_data')
+@foreach(\App\Support\Seo::siteSchema() as $schema)
+<x-seo.json-ld :data="$schema" />
+@endforeach
+@endpush
