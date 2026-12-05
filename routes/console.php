@@ -11,6 +11,9 @@ Artisan::command('inspire', function () {
 // Visit stats (backlog item 103): the page views noted in the last minutes go into page_views; first, so the
 // queue worker below, which may run for 50 seconds, does not hold them back
 Schedule::command('fahares:flush-page-views')->everyMinute()->withoutOverlapping(5);
+// The 404s and the route timings (step 14.535); once a day the rows past a year are dropped
+Schedule::command('fahares:flush-site-metrics')->everyMinute()->withoutOverlapping(5);
+Schedule::command('fahares:flush-site-metrics --prune')->dailyAt('05:20')->withoutOverlapping(10);
 // and each night the past day is folded into daily counts and views older than 30 days are deleted
 Schedule::command('fahares:aggregate-page-views')->dailyAt('00:20')->timezone('Asia/Tehran')->withoutOverlapping(30);
 
