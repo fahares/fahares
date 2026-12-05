@@ -16777,7 +16777,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **علت:** این‌ها اثرهای تازۀ سواس بودند. نشانی‌شان از رونوشتی آمده بود که سواس را خودم در آن وارد کرده بودم، و شمارۀ اثر در آن با تولید فرق دارد. درس: پروندۀ هر مجموعه از رونوشتی ساخته شود که مجموعه‌های پیشین را خود تولید در آن نوشته باشد.
   - **درست کردن:** `fahares-backup.sh db` ← `fahares-db-20261205-205536`، و `refresh-prod-copy --yes`. `works.tsv`، `people.tsv` و `site-copies.tsv` دوباره گرفته شدند و هر دو پرونده دوباره ساخته شدند. تنها همان شش نشانی تغییر کرد (مانند `دیوان-شوکت-بخاری-73049`). تمرین روی این رونوشت همان عددها را داد، و پس از آن `--undo`.
 - **اجرا در تولید، پس از انتشار تازه:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-trinity.json --dry-run < /dev/null` و بی آن، و همین برای `fihrist-standrews.json`.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-trinity.json --dry-run < /dev/null` و بی آن، و همین برای `fihrist-standrews.json`.
 
 ### گام ۱۴.۵۳۸: `RedirectWwwHost`
 - **سنجش پیش از تغییر (۱۴ آذر ۱۴۰۵، با user-agent گوگل):** `https://www.fahares.net/works/3499-اختیارات-بدیعی` و `https://www.fahares.net/sitemap.xml` پاسخ ۲۰۰ دادند و canonical صفحه `https://fahares.net/works/3499-…` بود. `http://www.fahares.net/…` پاسخ ۳۰۲ به `https://www.…` داد، از لایۀ جلوی برنامه. یک ۳۰۱ که برای www دیده شد مال slug غلط بود (`/works/3499-x`)، نه میزبان.
