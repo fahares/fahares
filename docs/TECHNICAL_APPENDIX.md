@@ -16618,7 +16618,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `fihrist_ras_twins_step14_531.php`: هفت «merged». اجرای دوم هفت «unchanged». «قطر الندى» اکنون ۱۵ نسخه دارد (۱۲ + ۱ RAS + ۲ بیرمنگام) و «عماد السعادت» عنوان دیگرِ #46734 است.
   - خشک: «create: 450 copies (187 under existing works, 263 under new works, 244 works)». اجرا: «450 copies made (263 under new works, 244 works)» در ۱۹ ثانیه. خشک دوم «450 unchanged».
   - `--undo`: «undo: 450 copies»، «library removed». ادغام‌ها در رونوشت ماندند، چنان‌که در تولید خواهند بود.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run`: `php artisan tinker database/data/fihrist_ras_twins_step14_531.php < /dev/null` (JSON آن در `../fahares-sources/fihrist/` نگه داشته شود)، `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-birmingham.json --dry-run < /dev/null`، سپس بی `--dry-run`. لوگو: `../fahares-sources/library-logos/birmingham.png`.
+- **اجرا در تولید (انتشار `7692a6ce`):**
+  - پشتیبان کامل `~/backups/before_step14531_20261204_2149.sql.gz` روی سرور (۴۵۴٬۵۵۶٬۷۵۶ بایت، `gzip -t` درست، «Dump completed»، md5 `9128e746003349d47b4eae8cc8248124`). ssh پس از نوشتن پرونده بازنگشت و وارسی جدا انجام شد.
+  - ۱۳ آذر: خشک «create: 450 copies (187 under existing works, 263 under new works, 244 works)»، برابر تمرین. اجرا در ۲۲:۰۰. سرور اتصال را در ۲۲:۳۱ بست (خروج ۲۵۵، بی خروجی). خشکِ پس از آن «450 unchanged» داد.
+  - ۱۴ آذر، با تأیید جداگانۀ کاربر: `fihrist_ras_twins_step14_531.php`، هفت «merged» با همان شماره‌های تمرین. JSON ادغام‌ها در `../fahares-sources/fihrist/ras-twins-merge-step14_531.txt` است.
+  - لوگو: `../fahares-sources/library-logos/1055-birmingham.png`، با `tar | prod-run` و `storeLogo`، `logo_on_dark = false`، در `libraries/logos/library_1055_1796482973.png` (۱۴۰۰×۳۴۹).
+  - `/libraries/1055` و `/sources/fihrist?library=1055` پاسخ ۲۰۰ دادند. `/works/72469` به #51762 و `/works/72515` به #46734 می‌روند. کتابخانه‌های صفحۀ Fihrist: RAS ۶۹۴، بیرمنگام ۴۵۰، وادهام ۳۳۵، کینگز ۳۲۲ و ایتون ۲۹۰.
 
 ### گام ۱۴.۵۳۲: پیش‌زمینۀ سطر در `PrintedPage::inline` و `HoldingResolver::related`
 - **[PrintedPage::inline](../app/Support/PrintedPage.php):**
