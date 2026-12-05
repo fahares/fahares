@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
+        // www.fahares.net moves for good to fahares.net, before anything else runs (step 14.538)
+        $middleware->prepend(\App\Http\Middleware\RedirectWwwHost::class);
         // The visitor's address while Cloudflare proxies the site in an outage (backlog item 136)
         $middleware->append(\App\Http\Middleware\CloudflareClientIp::class);
         // search/click only records which rank of an anonymous search was opened (SearchController::click)
