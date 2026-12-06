@@ -267,6 +267,43 @@ class ImportCatalogueCopiesTest extends TestCase
     }
 
     /**
+     * A work an earlier import made is named by the record of one of its copies (step 14.540): its slug carries its id,
+     * which a local rehearsal copy gives otherwise than production, so the record decides and the slug may be stale.
+     */
+    public function test_a_work_named_by_the_record_of_one_of_its_copies_needs_no_slug_of_the_site()
+    {
+        $first = 'icc-rec-a-' . uniqid();
+        $second = 'icc-rec-b-' . uniqid();
+        $library = fn (string $slug) => ['slug' => $slug, 'name' => 'کتابخانۀ آزمون ' . $slug, 'city' => 'لندن', 'country' => 'بریتانیا', 'full_name' => 'کتابخانۀ آزمون'];
+        $copy = fn (string $shelfmark, string $record, array $work) => ['shelfmark' => $shelfmark, 'source_kind' => 'online',
+            'source_url' => "https://www.fihrist.org.uk/catalog/{$record}", 'source_text' => 'Fihrist', 'work' => $work,
+            'fihrist' => ['record' => $record]];
+        $record = 'manuscript_' . random_int(900000, 999999);
+        File::put($this->file, json_encode(['library' => $library($first), 'copies' => [
+            $copy('RAS Persian 1', $record, ['title' => 'دیوان شوکت بخاری', 'language' => 'فارسی', 'key' => 'fihrist:work_9']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $made = Manuscript::where('library_id', Library::where('slug', $first)->value('id'))->firstOrFail()->work_id;
+
+        // the slug the rehearsal copy gave the work is not the site's; its copy's record finds it
+        File::put($this->file, json_encode(['library' => $library($second), 'copies' => [
+            $copy('MS 1', 'manuscript_1', ['slug' => 'دیوان-شوکت-بخاری-99999999', 'via_record' => $record, 'method' => 'fihrist_key']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful()
+            ->expectsOutputToContain('create: 1 copies (1 under existing works, 0 under new works)');
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->assertSame($made, Manuscript::where('library_id', Library::where('slug', $second)->value('id'))->firstOrFail()->work_id);
+        $this->assertSame(2, Work::find($made)->manuscripts_count);
+
+        // a record the site does not have leaves the slug to decide, and a slug the site lacks stops the run
+        File::put($this->file, json_encode(['library' => $library($second . '-x'), 'copies' => [
+            $copy('MS 2', 'manuscript_2', ['slug' => 'دیوان-شوکت-بخاری-99999999', 'via_record' => 'manuscript_0', 'method' => 'fihrist_key']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertFailed()
+            ->expectsOutputToContain('Not on the site: دیوان-شوکت-بخاری-99999999');
+    }
+
+    /**
      * A catalogue on the web of several libraries (Fihrist, step 14.512): its page lists the copies of all of them,
      * thirty a page in the order they came, and narrows the list to one library (?library=).
      */

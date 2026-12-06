@@ -48,6 +48,9 @@ class ImportCatalogueCopiesCommand extends Command
     private const VOLUME_COLUMNS = ['title', 'volume_number', 'facsimile_code', 'page_first', 'page_last', 'pages_count', 'publisher',
         'publication_year', 'manuscripts_range', 'edition_label'];
 
+    /** @var array<string, int> the work of each catalogue record the data names in via_record */
+    private array $byRecord = [];
+
     public function handle(ManuscriptCreator $creator, RecordCreator $records): int
     {
         $path = $this->argument('file');
@@ -63,6 +66,9 @@ class ImportCatalogueCopiesCommand extends Command
             return $this->undo($data, $creator, $dry);
         }
 
+        // a work the catalogue's earlier imports made is named by the record of one of its copies (via_record): its slug
+        // carries the work's id, which a local rehearsal copy gives otherwise than production (step 14.540)
+        $this->byRecord = $this->worksByRecord($data['copies']);
         // works and people named by slug must all be there before anything is made
         $missing = $this->missingSlugs($data['copies']);
         if ($missing) {
@@ -280,7 +286,7 @@ class ImportCatalogueCopiesCommand extends Command
             'shelfmark' => $copy['shelfmark'],
             // a copy the catalogue gives no title: the site's «بی‌عنوان (کتابخانه، ش …)» (step 14.512)
             'work_mode' => $existing ? 'existing' : (! empty($work['untitled']) ? 'untitled' : 'new'),
-            'work_id' => $madeWork ?? (isset($work['slug']) ? Work::where('slug', $work['slug'])->value('id') : null),
+            'work_id' => $madeWork ?? $this->workId($work),
             'work_title' => $existing ? null : ($work['title'] ?? null),
             'author_name' => $existing ? null : ($work['author_name'] ?? null),
             'author_id' => ! $existing && isset($work['author_slug']) ? Person::where('slug', $work['author_slug'])->value('id') : null,
@@ -381,10 +387,36 @@ class ImportCatalogueCopiesCommand extends Command
         return self::SUCCESS;
     }
 
+    /** The site's work a copy goes under: the work of the record it names (via_record), or else the work of its slug. */
+    private function workId(array $work): ?int
+    {
+        if (isset($work['via_record'], $this->byRecord[$work['via_record']])) {
+            return $this->byRecord[$work['via_record']];
+        }
+
+        return isset($work['slug']) ? Work::where('slug', $work['slug'])->value('id') : null;
+    }
+
+    /** @return array<string, int> each via_record of the data with the work its copy is under now */
+    private function worksByRecord(array $copies): array
+    {
+        $records = collect($copies)->pluck('work.via_record')->filter()->unique()->values();
+        if ($records->isEmpty()) {
+            return [];
+        }
+
+        return Manuscript::query()
+            ->whereIn(DB::raw("json_value(metadata, '$.fihrist.record')"), $records->all())
+            ->get(['work_id', DB::raw("json_value(metadata, '$.fihrist.record') as record")])
+            ->pluck('work_id', 'record')->all();
+    }
+
     /** @return string[] the work and person slugs the data names that the site does not have */
     private function missingSlugs(array $copies): array
     {
-        $works = collect($copies)->pluck('work.slug')->filter()->unique();
+        // a work found by its record needs no slug on the site
+        $works = collect($copies)->reject(fn ($c) => isset($c['work']['via_record'], $this->byRecord[$c['work']['via_record']]))
+            ->pluck('work.slug')->filter()->unique();
         $people = collect($copies)->pluck('work.author_slug')->filter()->unique();
         $haveWorks = Work::whereIn('slug', $works)->pluck('slug');
         $havePeople = Person::whereIn('slug', $people)->pluck('slug');
