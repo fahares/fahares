@@ -16844,3 +16844,60 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (کپی محلی، با منچستر):** خشک «create: 4790 copies (1806 under existing works, 2984 under new works, 2834 works)». اجرا «4790 copies made» در ۴ دقیقه و ۲۲ ثانیه. خشک دوم «4790 unchanged». کمبریج در کپی ماند.
 - **لوگو:** `../fahares-sources/library-logos/cambridge.png` از `https://assets.webplatform.apps.cam.ac.uk/v1-latest/images/logo/ucam-logo-colour-text-black.svg`، با Chrome بی‌سر به PNG شفاف و سپس بریده، ۱۴۰۰×۲۹۱ (اصل در `originals/cambridge-dl/`).
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-cambridge.json --dry-run < /dev/null` و بی آن. این اجرا حدود ۵ دقیقه یا بیشتر طول می‌کشد، پس با `--wait` در پس‌زمینه اجرا شود.
+
+### گام ۱۴.۵۴۴: آغاز و انجام نسخه به‌صورت ردیف‌های `text_excerpts` (مورد ۱۷۷)
+- **ردیف نسخه:** `owner_type=Manuscript`، `kind`، `label`، `text`، `position`، و `same_as_excerpt_id`/`same_as_raw` روی ردیفی که متنش «برابر …» است. ردیف اشارۀ گام ۱۳.۹۹ (بی متن) به ردیف همان متن تبدیل شد. ردیفِ بی متن تنها در نسخه‌ای می‌ماند که فرمان هنوز به آن نرسیده است.
+- **`App\Support\CopyExcerpts`:**
+  - `merge(list, column, columnWins)` فهرست و ستون را با هم می‌خواند و یکی از این قاعده‌ها را برمی‌گزیند:
+    - `same`: هم‌خوان‌اند. فاصله‌ها و سطرهای خالی شمرده نمی‌شوند.
+    - `column_newer`: فهرست تک‌عضوی است و متن ستون را می‌گیرد.
+    - `column_lines`: شمار خط‌های ستون با شمار عضوهای فهرست برابر است و هر عضو خطِ متناظرش را می‌گیرد.
+    - `list_kept`: بقیۀ موارد، که فهرست می‌ماند. با `columnWins`، خط‌های ستون عضو می‌شوند.
+  - `items()` ردیف‌ها را برمی‌گرداند، یا برای نسخه‌ای که هنوز ردیف ندارد، نتیجۀ `merge` را.
+  - `materialize()`: پیش از هر نوشتن ردیف می‌سازد.
+  - `follow()`: پس از نویسنده‌ای که ستون یا فهرستِ `metadata` را نوشته، ردیف‌ها را هم‌گام می‌کند. این را هوک `updated` مدل صدا می‌زند، و برای نوشتن‌های `DB::table`، `DerivedData::syncCopies` → `fromColumns()`.
+  - `write()`: ردیف‌ها را بازنویسی می‌کند و شناسه را نگه می‌دارد.
+  - `restore()` و `restoreList()` برای بازگرداندن لاگ ممیزی‌اند.
+  - `settle()` کلیدهای `incipits`/`explicits` را از `metadata` برمی‌دارد و ستون‌ها را برابر ردیف‌ها می‌کند. اگر ستون تغییر کند، سند جست‌وجو را هم به‌روز می‌کند.
+- **مدل:** هوک `created` → `materialize`. هوک `updated` → `follow`، برای ستونی که تغییر کرده یا فهرستی که در `metadata` نوشته شده؛ نویسندۀ ردیف‌ها `$excerptRowsWritten` را می‌گذارد. هوک `deleted` ردیف‌ها را پاک می‌کند. `incipits_list`/`explicits_list` از `items()` ساخته می‌شوند و `excerpt_id` دارند؛ «برابر» از `sameAs` همان ردیف خوانده می‌شود.
+- **پیشنهادها:**
+  - فیلد `incipit_text`/`explicit_text` در نسخۀ تک‌آغاز ماند و همۀ ردیف‌ها را با یک متن جایگزین می‌کند، مثل پیش.
+  - در نسخۀ چندآغاز فیلد هر عضو `excerpt_<id>` است، و فیلد افزودن `incipit_new`/`explicit_new`.
+  - نام کهنۀ `incipit_<md5>` تا وقتی متنش در نسخه هست شناخته می‌شود (`fieldOf`، `quoteItem`).
+  - `meta_key` از این دو فیلد برداشته شد.
+- **لاگ ممیزی:**
+  - اعمال‌کننده ستون را مثل پیش ثبت می‌کند، به‌اضافۀ کلید `excerpts`، یعنی ردیف‌هایی که تغییر کردند، پیش و پس.
+  - `changedKeys()` کلید `excerpts` را نمی‌شمارد، پس تغییر آغاز و تغییر انجام با هم هم‌پوشانی ندارند (گام ۱۴.۴۲۳).
+  - `restoreExcerpts()` در `AuditLogController` در `rollbackVerify` و `rollbackUpdate` کار می‌کند. ردیف‌های تازه را یکی‌یکی برمی‌گرداند، و فهرست `metadata.incipits` لاگ‌های پیشین را به‌صورت ردیف‌های آن نوع.
+  - `ProtectedColumns` کلید `excerpts` را در `META_KEYS` دارد. حفاظتِ ستون `incipit_text` همچنان کار می‌کند.
+- **پیکره:**
+  - `rebuild-copies` فهرست‌های پرونده را با ردیف‌ها می‌سنجد (`withExcerpts`) و آن‌ها را در `metadata` می‌نویسد، و `syncCopies` ← `follow` از آن‌ها ردیف می‌سازد.
+  - `linkCopy` اشاره را روی هر ردیف می‌گذارد، و با `prune` آن را برمی‌دارد بی‌آن‌که ردیف را پاک کند.
+  - `refresh-derived` اشاره‌های هر ردیف را می‌سنجد.
+  - `MergeComparison` فهرست‌ها را همچون کلیدهای `metadata` نشان می‌دهد و ادغام می‌کند.
+  - `seed-fahares-data` همچنان فهرست می‌نویسد؛ پس از آن باید `fahares:copy-excerpts --apply` اجرا شود.
+- **`fahares:copy-excerpts`:**
+  - گزینه‌ها: `--apply`، `--from-id` و `--chunk=1000`. هر دسته در یک تراکنش اجرا می‌شود. نوعی که ردیف دارد رد می‌شود، پس فرمان را می‌توان دوباره اجرا کرد.
+  - کلیدهای فهرست با `JSON_REMOVE` برداشته می‌شوند. ستونی که تغییر کند با `corpus_update` و `corpus_fix: copy-excerpts` ثبت و دوباره نمایه می‌شود. ردیف‌های نسخه‌های حذف‌شده پاک می‌شوند.
+- **تمرین (`fahares_prod_177`، رونوشت `fahares_prod`):**
+  - خشک (۱۷ ثانیه) و اجرا (۲ دقیقه و ۱۱ ثانیه):
+
+    | | آغاز | انجام |
+    |---|---|---|
+    | ردیف | ۱۰۳٬۱۲۳ | ۱۱۹٬۷۹۶ |
+    | `same` | ۱۰۰٬۵۹۳ | ۱۱۶٬۰۲۴ |
+    | `column` | ۴٬۹۹۶ | ۳٬۶۶۱ |
+    | `column_newer` | ۶۶۷ | ۷۱۷ |
+    | `column_lines` | ۱۲ | ۳ |
+    | `list_kept` | ۱۲ | ۲۲ |
+    | `list_no_column` | ۱ | ۰ |
+    | اشارۀ نگه‌داشته | ۴٬۱۰۹ | ۱٬۱۸۶ |
+
+  - ستون در ۳۲ نسخه تغییر کرد. ۳۲۳٬۲۳۳ `metadata` بی فهرست شد و ۶ ردیف از نسخه‌های حذف‌شده پاک شد.
+  - اجرای دوم: `already_rows` ۱۰۶٬۲۸۱ و ۱۲۰٬۴۲۷، بی هیچ نوشتن.
+  - وارسی: ستونِ هیچ نسخه‌ای با ردیف‌هایش ناهم‌خوان نیست (۰ و ۰).
+  - `refresh-derived` ۱۵ اشارۀ تازه نشان داد: «برابر ۱» در ردیفی جز ردیف نخست، که ستون یک‌جا نمی‌توانست به آن اشاره کند. پس از `fahares:fill-text-excerpts --apply` این عدد ۰ شد.
+- **آزمون‌ها:** `CopyExcerptsTest` (۴ آزمون)، و `SuggestionWorkflowTest` (14.419 و 14.423)، `TextExcerptsTest` و `RebuildCopiesCommandTest` به ردیف‌ها برگردانده شدند. اجرای کامل ۱٬۳۰۷ آزمون موفق بود.
+- **اجرا در تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`، یکی‌یکی):**
+  1. `php artisan fahares:copy-excerpts --apply < /dev/null`، حدود ۲ تا ۳ دقیقه.
+  2. `php artisan fahares:fill-text-excerpts --apply < /dev/null`

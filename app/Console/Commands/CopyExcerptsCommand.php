@@ -55,6 +55,11 @@ class CopyExcerptsCommand extends Command
         }
         $this->newLine();
 
+        // rows of copies that are gone (a copy deleted before the model took its rows with it)
+        $orphans = DB::table('text_excerpts')->where('owner_type', Manuscript::class)->whereNotExists(fn ($q) => $q->from('manuscripts')->whereColumn('manuscripts.id', 'text_excerpts.owner_id'));
+        $this->count('rows:of_copies_gone', null, (clone $orphans)->count());
+        $apply && $orphans->delete();
+
         if ($apply && $reindex) {
             foreach (array_chunk(array_keys($reindex), 500) as $ids) {
                 Manuscript::whereIn('id', $ids)->get()->searchable();
