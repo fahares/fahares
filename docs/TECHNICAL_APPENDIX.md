@@ -17611,3 +17611,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `.book-tools` یک `flex-wrap` با خط جداکنندۀ بالایی است.
   - زیر ۴۸۰ پیکسل، `.book-turn` کوچک‌تر می‌شود. زیر ۴۲۰ پیکسل، برچسب «صفحه» `sr-only` می‌شود.
 - **آزمون:** `SourcesShelfTest::test_the_page_text_turns_and_goes_to_a_page_from_a_bar_over_the_sheet` بررسی می‌کند که «پس» در `data-page-nav` باشد، «ارجاع» نباشد، و نوار ابزار پیش از برگه بیاید.
+### گام ۱۴.۵۷۸: شکل‌های ارجاع فهرست گلپایگانی
+- **داده:** [citation_forms_golpaygani_step14_578.php](../database/data/citation_forms_golpaygani_step14_578.php) ۴ شکل `page_text` با `{volumes}` می‌سازد.
+  - هر شکل نام‌ها و `regex` شکل عمومی همان منبع (`citing_source_id` تهی) را با نام‌های تازه یکی می‌کند، چون `CitationForms::sources` تنها خاص‌ترین شکل هر منبع را نگه می‌دارد.
+  - با اجرای دوباره چیزی تغییر نمی‌کند.
+- **سنجش الذریعة:** `sources:fit-citation-form dharia <catalogue> --name=…` برای «المجلس»، «سپهسالار»، «الرضویة» و «إلهیات». هیچ‌کدام ترتیبی با برتری روشن نشان نداد.
+
+### گام ۱۴.۵۸۰: ارجاع‌های الذریعه به فهرست‌های مجلس و سپهسالار
+- **داده:** [citation_forms_dharia_step14_580.php](../database/data/citation_forms_dharia_step14_580.php) شکل‌ها را با گزینه‌های `{volumes, pairs_by_fit, shelfmarks}` می‌سازد.
+- **`CitationForms::READING`:** `shelfmarks` افزوده شد.
+- **`BibliographyLinks`:**
+  - `volumeOfColumn()` برای منبعی که `shelfmarks` دارد null برمی‌گرداند. جفت «/» آن منبع هم در `segments()` پیوند نمی‌گیرد.
+  - `$pairNamed`: نام پیش از پرانتزی باز، فقط برای جفت «:» و «-». عدد تنها، مانند «کشف الظنون (100.1 چاپ مصر)»، همچنان خوانده نمی‌شود.
+  - `withLead()`: تکه‌ای که با عدد آغاز می‌شود، با ۶۰ نویسۀ پایانی `$before` (همان سطر) خوانده می‌شود. سپس بخش آغازین از خروجی برداشته می‌شود. اگر ارجاعی از آن مرز بگذرد، چیزی بیش از خواندن خود تکه به دست نمی‌آید.
+  - `$volumePage` و الگوی `segments()`: «ج ۲ - ص ۴۱۵».
+- **`config/page_links.php`:** `dharia.contextual` با `names` «فهرسها» (با نشانۀ لاتین پیش از آن) و سه الگوی کتابخانه. هر کتابخانۀ دیگر، و هر نامی در پرانتز، به `''` می‌رسد.
+- **آزمون:** `tests/Feature/DhariaLibraryCatalogueTest.php`.
