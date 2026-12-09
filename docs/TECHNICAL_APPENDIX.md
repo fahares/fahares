@@ -16971,6 +16971,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo`: «library removed»، «source removed»، و صفر نسخه با `metadata.vhmml`. ورود دوباره یکسان بود.
   - ۴۵ نسخه، ۱۰ اثر، صفحۀ کتابخانه و دو صفحۀ منبع: ۵۸ پاسخ ۲۰۰ (`php -S` روی کپی).
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json --dry-run < /dev/null` و بی آن.
+
 ### گام ۱۴.۵۴۶: مورد ۶۴، شمارش پیشنهادهای شماره از روی فهرست چاپی
 - **داده:** رونوشت محلی `fahares_prod` (پشتیبان ۵ آذر). صفحه‌های متن همان پروداکشن‌اند: ۲۴۲ جلد در `source_pages` در هر دو. کار بیرون از کد سایت است: اسکریپت‌ها و خروجی‌ها در `../fahares-sources/item64-shelfmarks/` (`scripts/stage1.py`، `verify.php`، `stage3.py`، `report.py`، `build_page.py`؛ `decided.json` یک سطر برای هر نسخه).
 - **گروه‌های مشکوک (نسخه، نه ارجاع):**
@@ -17172,79 +17173,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** همۀ ردیف‌های `sources` (۲۹۳)، `source_volumes` (۱٬۴۹۲) و `catalog_volumes` (۴۷۷)، در `../fahares-sources/backups/step13/step14_549_sources_volumes_before.json` (md5 `6054279168812b77613e6ef0549aa5e7`).
   - **اجرا:** `sources:backfill --only=registry` «volumes given pages 2». `catalogs:set-facsimiles` «0 created, 1 updated, 284 unchanged». اجرای آزمایشی دوم بی سطر «given» بود و «285 unchanged» داد.
   - **وارسی در fahares.net:** `/works/42277` و ۵۲۸۸۰ برگۀ سزگین، ۲۱۵۳۰ برگۀ موصل، و ۱۱۹۹۲ و ۳۱۵۸۴ برگۀ استوری را دارند. تصویرهای `sezgin/v03/p0554`، `mosul-awqaf/v03/p0167` و `storey/v01/p0082` پاسخ ۲۰۰ دادند.
-### گام ۱۴.۵۶۱: `notes`، `note_links`، `recent_views`، `NotesController` و `<x-quick-note>`
-- **migration ‏`2026_12_09_200001`:**
-  - `notes`: `user_id`، `title` (اختیاری، ۲۰۰)، `body` (متن ساده تا ۲۰٬۰۰۰ نویسه)، `pinned`.
-  - `note_links`: `note_id`، `user_id` (کاربرِ یادداشت، برای یافتن یادداشت‌های خواننده روی یک رکورد)، `linkable_type`/`linkable_id`، `page` (مانند `bookmarks`)، `title`، `origin` (`manual` یا `text`) و `url` (نشانی‌ای که پیوند `text` از آن خوانده شد). کلید یکتا روی (یادداشت، نوع، شناسه، صفحه).
-  - `recent_views`: (`user_id`، `viewable_type`، `viewable_id`، `page`) یکتا، با `title` و `viewed_at`.
-  - هر نشانی که یادداشت داشت به یک `note` با پیوند `manual` به همان رکورد بدل می‌شود. سپس ستون `bookmarks.note` برداشته می‌شود.
-- **`App\Support\RecordUrl`:** نشانی‌های سایت در یک متن را می‌یابد: میزبان `app.url`، میزبانی که صفحه از آن خدمت می‌گیرد، و `fahares.net`. سپس آن‌ها را به رکورد بازمی‌گرداند: `/manuscripts|works|people|libraries/{id}…`، `/sources/{code}/{vol}/page/{n}` (`SourceVolume` با page) و `/sources/{code}/{vol}/{key}` (`SourceItem`).
-- **`Note`:**
-  - `syncTextLinks()`: پس از هر ذخیرۀ متن، پیوندهای `text` را از نو می‌سازد، حداکثر ۳۰ تا. پیوند `manual` دست نمی‌خورد.
-  - `html()`: متن را escape می‌کند و شکست سطرها را نگه می‌دارد. نشانیِ پیوندخورده به برچسب `.desk-chip` با عنوان رکورد بدل می‌شود و نشانی دیگر پیوند `nofollow` می‌شود.
-  - `heading()`: عنوان یادداشت، یا سطر نخست آن با عنوان رکوردها به‌جای نشانی‌ها.
-  - `toDesk()`: آنچه اسکریپت‌های صفحه می‌خوانند.
-- **مسیرها (با `auth`، زیر `/my/desk`):**
-  - `GET notes/for?type=&id=&page=`: ده یادداشت آخر کاربر روی یک رکورد و شمار آن‌ها.
-  - `GET notes/picker?q=`: ۱۵ بازدید اخیر و ۱۵ نشان از روی عنوانِ نگه‌داشته، بی بار کردن رکورد.
-  - `GET notes/export.txt`.
-  - `POST notes` (با `link` اختیاری).
-  - `PATCH` و `DELETE notes/{note}`.
-  - `POST notes/{note}/links` و `DELETE notes/{note}/links/{link}`.
-  - `DELETE recent`.
-  - یادداشت کاربر دیگر پاسخ ۴۰۴ می‌گیرد.
-- **`DeskController::index`** سه زبانه دارد (`?tab=notes|bookmarks|recent`). نشانی‌های پیشین با `type`، `folder` یا `sort` به زبانۀ نشان‌ها می‌روند. پیوندهای ۳۰ یادداشت هر صفحه با `morphWith` بار می‌شوند و عنوان‌هایشان تازه می‌شود. شمار یادداشت‌های رکوردهای نشان‌شده با یک پرس‌وجوی گروهی گرفته می‌شود. «اخیر» ۱۰۰ ردیف را با `morphWith` بار می‌کند.
-- **`<x-bookmark>`:** پنجرۀ کوچکش اکنون فقط پوشه دارد. دکمۀ «یادداشت» رخداد `quick-note` را می‌فرستد. خود مؤلفه `[data-desk-context]` را می‌نویسد و `RecentView::record()` را صدا می‌زند (یک upsert، و در یک بار از هر ۲۰ بار هرس به ۲۰۰ ردیف). بار تازۀ صفحۀ رکورد: یک شمارش روی `note_links_user_record` و یک upsert.
-- **`<x-quick-note>`** در layout برای کاربر واردشده می‌آید. تا باز نشود پرس‌وجویی نمی‌فرستد. کلید آن `KeyN` است، تا با چیدمان فارسی صفحه‌کلید هم کار کند، و در فیلدهای نوشتنی کار نمی‌کند. پیش‌نویس در `localStorage` و برای هر رکورد جدا نگه داشته می‌شود.
-- **ادغام:** `Bookmark::moveToTarget` اکنون `NoteLink::moveToTarget` و `RecentView::moveToTarget` را هم صدا می‌زند. یادداشتی که به هر دو رکورد پیوند داشت یکی را نگه می‌دارد. از دو بازدید، تاریخ دیرتر می‌ماند.
-- **آزمون‌ها:** `tests/Feature/DeskNotesTest.php` (۷). `BookmarksTest` بی یادداشت نشان به‌روز شد. پیش‌نمایش روی `fahares_prod` با کاربر آزمایشی انجام شد. تبدیل یادداشت نشان با rollback و migrate دوباره آزموده شد. جدول‌ها و کاربر سپس از کپی برداشته شدند.
-### گام ۱۴.۵۵۹: `line_library` و `contextual.line_libraries` («[ف: …]» دنا)
-- **[BibliographyLinks::lineLibraryLink](../app/Support/BibliographyLinks.php):** وقتی پیکربندی منبعِ ارجاع‌دهنده `contextual.line_libraries` دارد، نام `contextual.names` («ف») تنها پس از `contextual.after` (`\[[\s\/]*`) خوانده می‌شود.
-  - آخرین `(city - library ش:` در متن پیشین، سطر نسخه است. اگر پس از آن عددی با «.» و «(» بیاید، یعنی سطر نسخۀ دیگری آغاز شده، و چیزی خوانده نمی‌شود.
-  - «(ایران - مشهد - رضوی ش:» به `مشهد|رضوی` خوانده می‌شود.
-  - کلید کتابخانه بی فاصله و نیم‌فاصله است، و ی/ک/ه/الف یکسان می‌شوند (`tightKey`).
-  - فهرست از گزینۀ `line_library` شکل‌های ارجاعِ منبع (`CitationForms::READING`) می‌آید. کلید `city|library#volume` بر `city|library` مقدم است.
-  - «[ف: صفحه]» تنها برای فهرست یک‌جلدی خوانده می‌شود.
-  - پیوند با `pageLink` ساخته می‌شود، پس `volumes_in` (مشکات) هم کار می‌کند.
-- **[PrintedPage](../app/Support/PrintedPage.php):** با `contextual.across_lines`، متن پیشینِ هر تکه از خط‌های پیشین همان صفحه هم می‌آید (`$carry`، ۲۰۰۰ نویسۀ آخر). بی آن، مثل پیش تنها از همان خط می‌آید.
-- **داده:** [citation_forms_dena_libraries_step14_559.php](../database/data/citation_forms_dena_libraries_step14_559.php) ۸۱ شکل `page_text` دنا می‌سازد: نام‌ها از شکل‌های عمومی همان فهرست، و `{volumes, pairs_after_name, volume_first, line_library}`. فهرست دانشگاه `volumes_in` مشکات را هم دارد. شمار سنجش هر کتابخانه کنار آن یادداشت شده است. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DenaLineCatalogueTest`.
 
-### گام ۱۴.۵۶۲: کلید «series@city|library» در `line_library`
-- **[BibliographyLinks](../app/Support/BibliographyLinks.php):**
-  - `lineLibraries()` کلیدهای `line_library` شکل‌های منبعِ ارجاع‌دهنده را، فشرده با `tightKey`، به کد فهرست نگاه می‌دارد.
-  - `contextual()` نام هر کلیدِ دارای «@» را، از بلند به کوتاه، با `\s*` میان حرف‌ها پیش از `contextual.names` («ف») در الگو می‌گذارد.
-  - `lineLibraryLink()` نام خوانده‌شده را می‌گیرد. اگر آن نام «ف» نباشد، کلید «نام@شهر|کتابخانه» جسته می‌شود. «ف» تنها با کلید بی‌نام خوانده می‌شود.
-- **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
-- **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
-
-### گام ۱۴.۵۶۰: vHMML، ممتاز العلماء (`vhmml-mumtaz.json`)، و بازسازی `vhmml-mahmudabad.json`
-- **پرونده‌ها:** `../fahares-sources/vhmml/`.
-  - `tools/export_site.sh` آثار، اشخاص و نسخه‌های دو فهرست برخط را فقط‌خواندنی از `fahares_prod` می‌گیرد: `works.tsv`، `people.tsv`، `site-fihrist-records.tsv` (۲۲٬۹۱۸) و `site-vhmml-records.tsv` (با کلید عنوان یکنواخت). پیش از این، `../fihrist/works.tsv` به کار می‌رفت.
-  - `tools/vhmml_keys.py <records> <library slug>` نشان می‌دهد نسخه‌های هر عنوان یکنواختِ ورودهای پیشین زیر کدام اثر رفته‌اند. خود کتابخانه‌ای که بازسازی می‌شود کنار می‌ماند. خروجی آرگومان چهارم `match_works.py` است (`fihrist_key`).
-  - `tools/without_own.py`: `works.tsv` بی آثاری که همۀ نسخه‌هایشان از خود آن کتابخانه است، تا بازسازی آن کتابخانه نسخه‌هایش را با خودشان تطبیق ندهد. «لیلاوتی» را Fihrist ساخته و می‌ماند.
-  - `tools/near.py`: نامزدهای «اثر تازه» با عنوان نزدیک (difflib ≥ ۰٫۸، یا یکی سرآغاز دیگری، پس از حذف «ال» و حرف‌های اضافه) و یک واژۀ چهارحرفی مشترک در نام مؤلف، بی نام‌های رایج. خروجی آن `<name>-near.tsv` است و فقط برای بازبینی به کار می‌رود.
-  - عنوان‌های انگلیسی هر کتابخانه پروندۀ جدا دارند (`latin-titles-<name>-fa.tsv`)، چون «MS 75» در هر دو کتابخانه هست.
-  - `build_import.py`: `LIBRARIES['mumtaz']` و `STEPS`. آرگومان هفتم `site-vhmml-records.tsv` است، که اثرِ ساختۀ ورود vHMML پیشین را با «vhmml:<record>» نام می‌برد.
-  - `build.sh <checkout> [mahmudabad]` هر کتابخانه را با `build()` می‌سازد. کتابخانۀ بعدی باید با خروجی‌ای ساخته شود که پس از ورود کتابخانۀ پیشین در کپی محلی گرفته شده است.
-- **ممتاز العلماء (repository 1373، `in-lucknow-mumtaz-ul-ulama`):**
-  - ۴۲۰ رکورد با ۵۴۹ قلم. شمارۀ مشترک یا «/» در شماره ندارد.
-  - **تطبیق:** ۱۲۱ عنوان و مؤلف، ۹۱ دستی، ۴۱ واژه‌ها، ۳۰ کلید vHMML، ۵ تنها عنوان، ۵ اثرِ بی‌مؤلف سایت و ۷ چندنامزدی. اثر تازه: ۱۸۱ بی‌همتا، ۴۰ بی‌عنوان عربی، ۲۳ مؤلف دیگر و ۵ دیگر.
-  - **`overrides-mumtaz.tsv` (۹۲):** ۶۴ از `near.py` و ۲۰ از «مؤلف دیگر». نمونه‌ها: «کشف الظنون» کاتب چلبی، که همان حاجی خلیفه است؛ «الهدایة» صدوق؛ «الکامل» مبرد. همچنین ۸ کلید نادرست: قرآن، «الکافی»، «شرح الکافی» ملا صالح (که به «الصافی» رفته بود)، «توضیح الملل» و «مفاتیح الشرایع» (که به فهرست آن رفته بود).
-  - **بازبینی:** همۀ «کلید vHMML»، «مؤلف دیگر»، «چندنامزدی» و «تنها عنوان»، و «عنوان و مؤلف»های تک‌واژه‌ای.
-- **محمودآباد:**
-  - ۷۰ تصمیم تازه در `overrides-mahmudabad.tsv` آمد (اکنون ۱۱۳)، و ۳۳ عنوان انگلیسی آن به `latin-titles-mahmudabad-fa.tsv` رفت.
-  - با `works.tsv` تازه هیچ تصمیم قاعده‌ای عوض نشد. نتیجه: ۲۸۹ موجود (۱۴۶ عنوان و مؤلف، ۹۶ دستی) و ۳۶۷ تازه در ۳۴۲ اثر.
-  - `via_record`: ۲۳ نسخه. پنج تای آن (`manuscript_5013`، «نزهۀ اثنا عشریه») در تولید هنوز نیست. این رکورد را ورود بادلیان (گام ۱۴.۵۴۷) می‌سازد، و پیش از آن `missingSlugs` ورود را می‌ایستاند.
-- **تمرین (کپی محلی):**
-  - محمودآباد با پروندۀ پیشین `--undo` و با پروندۀ تازه وارد شد: «656 copies made (367 under new works, 342 works)».
-  - ممتاز العلماء: خشک «create: 549 copies (300 under existing works, 249 under new works, 199 works)»، و اجرا در ۱ دقیقه و ۳۵ ثانیه. اجرای دوم «549 unchanged» و خشک محمودآباد «656 unchanged» داد.
-  - `--undo` ممتاز العلماء «library removed» داد، و منبع `vhmml` با ۶۵۶ نسخۀ محمودآباد ماند. ورود دوباره یکسان بود.
-  - ۴۰ نسخه، ۱۰ اثر، دو صفحۀ کتابخانه و صفحۀ منبع: ۵۳ پاسخ ۲۰۰.
-  - خطای `1020 Record has changed since last read` روی `manuscript_script` دو بار ورود محلی را نیمه گذاشت. نشستی دیگر هم‌زمان Fihrist را در همان کپی وارد می‌کرد. اجرای دوباره، با تراکنشِ جدای هر نسخه، باقی را ساخت.
-- **اجرا در تولید، پس از انتشار و پس از ورود بادلیان (۱۴.۵۴۷):** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run` و یکی‌یکی (`--dry-run` نخست، و `< /dev/null`):
-  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json`
-  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mumtaz.json`
 ### گام ۱۴.۵۵۶: مجموعۀ ولکام (`fihrist-wellcome.json`)
 - **پرونده‌ها و کتابخانه:**
   - `../fahares-sources/fihrist/wellcome/` (۲۴۲ XML از `collections/wellcome trust/`)، `wellcome-latin-titles-fa.tsv` (۶۱، همه را خودم نوشتم) و `overrides-wellcome.tsv` (۳).
@@ -17298,3 +17227,78 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **تمرین روی `fahares_prod`** با `DRY=1` (تراکنش بازگردانده‌شده): ۴۱ اصلاح، متن ۴۳ مدخل دوباره برداشته شد، هیچ موردی کنار نماند.
   - **پشتیبان:** درون `prod-run`، در `fahares-sources/backups/step13/step14_554_high41_before_20261209.json.gz` (md5 `b61813df…`). شامل ۲۰۹ ردیف صف، ۴۱ نسخه و ۹۱ مدخل آن‌ها.
   - **اجرا:** با `prod-run`، خروج ۰: «fixed 41, retexts 43, skipped 0». گزارش کامل در `../fahares-sources/item64-shelfmarks/bulk_high_prod_20261209.log` است. ۴۱ رخداد `verify` در لاگ ممیزی ثبت شد و هر یک جداگانه بازگرداندنی است. وضع صف: ۴۱ اصلاح‌شده، ۱۶۸ باز.
+
+### گام ۱۴.۵۵۹: `line_library` و `contextual.line_libraries` («[ف: …]» دنا)
+- **[BibliographyLinks::lineLibraryLink](../app/Support/BibliographyLinks.php):** وقتی پیکربندی منبعِ ارجاع‌دهنده `contextual.line_libraries` دارد، نام `contextual.names` («ف») تنها پس از `contextual.after` (`\[[\s\/]*`) خوانده می‌شود.
+  - آخرین `(city - library ش:` در متن پیشین، سطر نسخه است. اگر پس از آن عددی با «.» و «(» بیاید، یعنی سطر نسخۀ دیگری آغاز شده، و چیزی خوانده نمی‌شود.
+  - «(ایران - مشهد - رضوی ش:» به `مشهد|رضوی` خوانده می‌شود.
+  - کلید کتابخانه بی فاصله و نیم‌فاصله است، و ی/ک/ه/الف یکسان می‌شوند (`tightKey`).
+  - فهرست از گزینۀ `line_library` شکل‌های ارجاعِ منبع (`CitationForms::READING`) می‌آید. کلید `city|library#volume` بر `city|library` مقدم است.
+  - «[ف: صفحه]» تنها برای فهرست یک‌جلدی خوانده می‌شود.
+  - پیوند با `pageLink` ساخته می‌شود، پس `volumes_in` (مشکات) هم کار می‌کند.
+- **[PrintedPage](../app/Support/PrintedPage.php):** با `contextual.across_lines`، متن پیشینِ هر تکه از خط‌های پیشین همان صفحه هم می‌آید (`$carry`، ۲۰۰۰ نویسۀ آخر). بی آن، مثل پیش تنها از همان خط می‌آید.
+- **داده:** [citation_forms_dena_libraries_step14_559.php](../database/data/citation_forms_dena_libraries_step14_559.php) ۸۱ شکل `page_text` دنا می‌سازد: نام‌ها از شکل‌های عمومی همان فهرست، و `{volumes, pairs_after_name, volume_first, line_library}`. فهرست دانشگاه `volumes_in` مشکات را هم دارد. شمار سنجش هر کتابخانه کنار آن یادداشت شده است. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest`.
+
+### گام ۱۴.۵۶۰: vHMML، ممتاز العلماء (`vhmml-mumtaz.json`)، و بازسازی `vhmml-mahmudabad.json`
+- **پرونده‌ها:** `../fahares-sources/vhmml/`.
+  - `tools/export_site.sh` آثار، اشخاص و نسخه‌های دو فهرست برخط را فقط‌خواندنی از `fahares_prod` می‌گیرد: `works.tsv`، `people.tsv`، `site-fihrist-records.tsv` (۲۲٬۹۱۸) و `site-vhmml-records.tsv` (با کلید عنوان یکنواخت). پیش از این، `../fihrist/works.tsv` به کار می‌رفت.
+  - `tools/vhmml_keys.py <records> <library slug>` نشان می‌دهد نسخه‌های هر عنوان یکنواختِ ورودهای پیشین زیر کدام اثر رفته‌اند. خود کتابخانه‌ای که بازسازی می‌شود کنار می‌ماند. خروجی آرگومان چهارم `match_works.py` است (`fihrist_key`).
+  - `tools/without_own.py`: `works.tsv` بی آثاری که همۀ نسخه‌هایشان از خود آن کتابخانه است، تا بازسازی آن کتابخانه نسخه‌هایش را با خودشان تطبیق ندهد. «لیلاوتی» را Fihrist ساخته و می‌ماند.
+  - `tools/near.py`: نامزدهای «اثر تازه» با عنوان نزدیک (difflib ≥ ۰٫۸، یا یکی سرآغاز دیگری، پس از حذف «ال» و حرف‌های اضافه) و یک واژۀ چهارحرفی مشترک در نام مؤلف، بی نام‌های رایج. خروجی آن `<name>-near.tsv` است و فقط برای بازبینی به کار می‌رود.
+  - عنوان‌های انگلیسی هر کتابخانه پروندۀ جدا دارند (`latin-titles-<name>-fa.tsv`)، چون «MS 75» در هر دو کتابخانه هست.
+  - `build_import.py`: `LIBRARIES['mumtaz']` و `STEPS`. آرگومان هفتم `site-vhmml-records.tsv` است، که اثرِ ساختۀ ورود vHMML پیشین را با «vhmml:<record>» نام می‌برد.
+  - `build.sh <checkout> [mahmudabad]` هر کتابخانه را با `build()` می‌سازد. کتابخانۀ بعدی باید با خروجی‌ای ساخته شود که پس از ورود کتابخانۀ پیشین در کپی محلی گرفته شده است.
+- **ممتاز العلماء (repository 1373، `in-lucknow-mumtaz-ul-ulama`):**
+  - ۴۲۰ رکورد با ۵۴۹ قلم. شمارۀ مشترک یا «/» در شماره ندارد.
+  - **تطبیق:** ۱۲۱ عنوان و مؤلف، ۹۱ دستی، ۴۱ واژه‌ها، ۳۰ کلید vHMML، ۵ تنها عنوان، ۵ اثرِ بی‌مؤلف سایت و ۷ چندنامزدی. اثر تازه: ۱۸۱ بی‌همتا، ۴۰ بی‌عنوان عربی، ۲۳ مؤلف دیگر و ۵ دیگر.
+  - **`overrides-mumtaz.tsv` (۹۲):** ۶۴ از `near.py` و ۲۰ از «مؤلف دیگر». نمونه‌ها: «کشف الظنون» کاتب چلبی، که همان حاجی خلیفه است؛ «الهدایة» صدوق؛ «الکامل» مبرد. همچنین ۸ کلید نادرست: قرآن، «الکافی»، «شرح الکافی» ملا صالح (که به «الصافی» رفته بود)، «توضیح الملل» و «مفاتیح الشرایع» (که به فهرست آن رفته بود).
+  - **بازبینی:** همۀ «کلید vHMML»، «مؤلف دیگر»، «چندنامزدی» و «تنها عنوان»، و «عنوان و مؤلف»های تک‌واژه‌ای.
+- **محمودآباد:**
+  - ۷۰ تصمیم تازه در `overrides-mahmudabad.tsv` آمد (اکنون ۱۱۳)، و ۳۳ عنوان انگلیسی آن به `latin-titles-mahmudabad-fa.tsv` رفت.
+  - با `works.tsv` تازه هیچ تصمیم قاعده‌ای عوض نشد. نتیجه: ۲۸۹ موجود (۱۴۶ عنوان و مؤلف، ۹۶ دستی) و ۳۶۷ تازه در ۳۴۲ اثر.
+  - `via_record`: ۲۳ نسخه. پنج تای آن (`manuscript_5013`، «نزهۀ اثنا عشریه») در تولید هنوز نیست. این رکورد را ورود بادلیان (گام ۱۴.۵۴۷) می‌سازد، و پیش از آن `missingSlugs` ورود را می‌ایستاند.
+- **تمرین (کپی محلی):**
+  - محمودآباد با پروندۀ پیشین `--undo` و با پروندۀ تازه وارد شد: «656 copies made (367 under new works, 342 works)».
+  - ممتاز العلماء: خشک «create: 549 copies (300 under existing works, 249 under new works, 199 works)»، و اجرا در ۱ دقیقه و ۳۵ ثانیه. اجرای دوم «549 unchanged» و خشک محمودآباد «656 unchanged» داد.
+  - `--undo` ممتاز العلماء «library removed» داد، و منبع `vhmml` با ۶۵۶ نسخۀ محمودآباد ماند. ورود دوباره یکسان بود.
+  - ۴۰ نسخه، ۱۰ اثر، دو صفحۀ کتابخانه و صفحۀ منبع: ۵۳ پاسخ ۲۰۰.
+  - خطای `1020 Record has changed since last read` روی `manuscript_script` دو بار ورود محلی را نیمه گذاشت. نشستی دیگر هم‌زمان Fihrist را در همان کپی وارد می‌کرد. اجرای دوباره، با تراکنشِ جدای هر نسخه، باقی را ساخت.
+- **اجرا در تولید، پس از انتشار و پس از ورود بادلیان (۱۴.۵۴۷):** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run` و یکی‌یکی (`--dry-run` نخست، و `< /dev/null`):
+  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json`
+  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mumtaz.json`
+
+### گام ۱۴.۵۶۱: `notes`، `note_links`، `recent_views`، `NotesController` و `<x-quick-note>`
+- **migration ‏`2026_12_09_200001`:**
+  - `notes`: `user_id`، `title` (اختیاری، ۲۰۰)، `body` (متن ساده تا ۲۰٬۰۰۰ نویسه)، `pinned`.
+  - `note_links`: `note_id`، `user_id` (کاربرِ یادداشت، برای یافتن یادداشت‌های خواننده روی یک رکورد)، `linkable_type`/`linkable_id`، `page` (مانند `bookmarks`)، `title`، `origin` (`manual` یا `text`) و `url` (نشانی‌ای که پیوند `text` از آن خوانده شد). کلید یکتا روی (یادداشت، نوع، شناسه، صفحه).
+  - `recent_views`: (`user_id`، `viewable_type`، `viewable_id`، `page`) یکتا، با `title` و `viewed_at`.
+  - هر نشانی که یادداشت داشت به یک `note` با پیوند `manual` به همان رکورد بدل می‌شود. سپس ستون `bookmarks.note` برداشته می‌شود.
+- **`App\Support\RecordUrl`:** نشانی‌های سایت در یک متن را می‌یابد: میزبان `app.url`، میزبانی که صفحه از آن خدمت می‌گیرد، و `fahares.net`. سپس آن‌ها را به رکورد بازمی‌گرداند: `/manuscripts|works|people|libraries/{id}…`، `/sources/{code}/{vol}/page/{n}` (`SourceVolume` با page) و `/sources/{code}/{vol}/{key}` (`SourceItem`).
+- **`Note`:**
+  - `syncTextLinks()`: پس از هر ذخیرۀ متن، پیوندهای `text` را از نو می‌سازد، حداکثر ۳۰ تا. پیوند `manual` دست نمی‌خورد.
+  - `html()`: متن را escape می‌کند و شکست سطرها را نگه می‌دارد. نشانیِ پیوندخورده به برچسب `.desk-chip` با عنوان رکورد بدل می‌شود و نشانی دیگر پیوند `nofollow` می‌شود.
+  - `heading()`: عنوان یادداشت، یا سطر نخست آن با عنوان رکوردها به‌جای نشانی‌ها.
+  - `toDesk()`: آنچه اسکریپت‌های صفحه می‌خوانند.
+- **مسیرها (با `auth`، زیر `/my/desk`):**
+  - `GET notes/for?type=&id=&page=`: ده یادداشت آخر کاربر روی یک رکورد و شمار آن‌ها.
+  - `GET notes/picker?q=`: ۱۵ بازدید اخیر و ۱۵ نشان از روی عنوانِ نگه‌داشته، بی بار کردن رکورد.
+  - `GET notes/export.txt`.
+  - `POST notes` (با `link` اختیاری).
+  - `PATCH` و `DELETE notes/{note}`.
+  - `POST notes/{note}/links` و `DELETE notes/{note}/links/{link}`.
+  - `DELETE recent`.
+  - یادداشت کاربر دیگر پاسخ ۴۰۴ می‌گیرد.
+- **`DeskController::index`** سه زبانه دارد (`?tab=notes|bookmarks|recent`). نشانی‌های پیشین با `type`، `folder` یا `sort` به زبانۀ نشان‌ها می‌روند. پیوندهای ۳۰ یادداشت هر صفحه با `morphWith` بار می‌شوند و عنوان‌هایشان تازه می‌شود. شمار یادداشت‌های رکوردهای نشان‌شده با یک پرس‌وجوی گروهی گرفته می‌شود. «اخیر» ۱۰۰ ردیف را با `morphWith` بار می‌کند.
+- **`<x-bookmark>`:** پنجرۀ کوچکش اکنون فقط پوشه دارد. دکمۀ «یادداشت» رخداد `quick-note` را می‌فرستد. خود مؤلفه `[data-desk-context]` را می‌نویسد و `RecentView::record()` را صدا می‌زند (یک upsert، و در یک بار از هر ۲۰ بار هرس به ۲۰۰ ردیف). بار تازۀ صفحۀ رکورد: یک شمارش روی `note_links_user_record` و یک upsert.
+- **`<x-quick-note>`** در layout برای کاربر واردشده می‌آید. تا باز نشود پرس‌وجویی نمی‌فرستد. کلید آن `KeyN` است، تا با چیدمان فارسی صفحه‌کلید هم کار کند، و در فیلدهای نوشتنی کار نمی‌کند. پیش‌نویس در `localStorage` و برای هر رکورد جدا نگه داشته می‌شود.
+- **ادغام:** `Bookmark::moveToTarget` اکنون `NoteLink::moveToTarget` و `RecentView::moveToTarget` را هم صدا می‌زند. یادداشتی که به هر دو رکورد پیوند داشت یکی را نگه می‌دارد. از دو بازدید، تاریخ دیرتر می‌ماند.
+- **آزمون‌ها:** `tests/Feature/DeskNotesTest.php` (۷). `BookmarksTest` بی یادداشت نشان به‌روز شد. پیش‌نمایش روی `fahares_prod` با کاربر آزمایشی انجام شد. تبدیل یادداشت نشان با rollback و migrate دوباره آزموده شد. جدول‌ها و کاربر سپس از کپی برداشته شدند.
+
+### گام ۱۴.۵۶۲: کلید «series@city|library» در `line_library`
+- **[BibliographyLinks](../app/Support/BibliographyLinks.php):**
+  - `lineLibraries()` کلیدهای `line_library` شکل‌های منبعِ ارجاع‌دهنده را، فشرده با `tightKey`، به کد فهرست نگاه می‌دارد.
+  - `contextual()` نام هر کلیدِ دارای «@» را، از بلند به کوتاه، با `\s*` میان حرف‌ها پیش از `contextual.names` («ف») در الگو می‌گذارد.
+  - `lineLibraryLink()` نام خوانده‌شده را می‌گیرد. اگر آن نام «ف» نباشد، کلید «نام@شهر|کتابخانه» جسته می‌شود. «ف» تنها با کلید بی‌نام خوانده می‌شود.
+- **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
+- **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
