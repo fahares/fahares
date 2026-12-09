@@ -84,7 +84,7 @@ function filterCombobox(config) {
             class="w-full text-xs p-2.5 rounded-sm border border-line-strong bg-paper text-ink flex items-center justify-between gap-2 hover:border-gold focus:outline-none focus:ring-1 focus:ring-cinnabar transition text-right">
         <span class="truncate" x-text="summary || @js($all)">{{ $all }}</span>
         <span class="flex items-center gap-1 shrink-0 text-muted">
-            <span x-show="anyChosen" x-cloak @click.stop="clear()" class="hover:text-cinnabar px-0.5" title="پاک کردن">✕</span>
+            <span x-show="anyChosen" x-cloak @click.stop="clear()" class="hover:text-cinnabar px-0.5" title="{{ __('پاک کردن') }}">✕</span>
             <svg class="w-4 h-4 transition-transform" :class="open && 'rotate-180'" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </span>
     </button>
@@ -104,7 +104,7 @@ function filterCombobox(config) {
                     <span class="text-[10px] text-muted tabular-nums shrink-0" x-show="item.count != null" x-text="fa(item.count)"></span>
                 </button>
             </template>
-            <p x-show="!filtered.length" class="text-center py-3 text-muted">موردی یافت نشد</p>
+            <p x-show="!filtered.length" class="text-center py-3 text-muted">{{ __('موردی یافت نشد') }}</p>
         </div>
     </div>
 </div>

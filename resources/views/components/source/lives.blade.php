@@ -12,7 +12,7 @@
         ->reject(fn ($e) => $e->isUnsureLife() && ! auth()->user()?->can('catalog_refs.review'))->sortBy(fn ($e) => [$e->source->rank, $e->volume_number, $e->page_start])->values();
 @endphp
 @if($lives->isNotEmpty())
-    <x-ui.section title="زندگی‌نامه در منابع" :count="$lives->count()">
+    <x-ui.section title="{{ __('زندگی‌نامه در منابع') }}" :count="$lives->count()">
         <ul class="divide-y divide-line border-y border-line text-sm" data-person-lives>
             @foreach($lives as $life)
                 <li class="py-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-1" data-machine-item="{{ $life->reviewKey() }}">

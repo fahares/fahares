@@ -10,7 +10,7 @@
 @endphp
 <x-ui.card framed class="space-y-3" x-data="{ more: false }">
     @if($direct->kind === DirectAnswer::NUMBER)
-        <h2 class="rubric text-base">نسخه‌ای با شمارۀ <span dir="ltr">{{ Num::digits($direct->number) }}</span> می‌جویید؟</h2>
+        <h2 class="rubric text-base">{{ __('نسخه‌ای با شمارۀ') }} <span dir="ltr">{{ Num::digits($direct->number) }}</span> {{ __('می‌جویید؟') }}</h2>
         <p class="text-xs text-muted">این شماره در {{ Num::num($direct->libraryCounts->count()) }} کتابخانه هست. کتابخانه را برگزینید:</p>
         <div class="flex flex-wrap gap-1.5 text-xs">
             @foreach($direct->libraryCounts->values() as $i => $row)

@@ -4,20 +4,20 @@
      popover at the end of the hint line under the box, placed by that line (relative) so that on a phone it starts at
      the line's right edge and stays on the screen (step 14.472); on the home page a panel that opens under the examples --}}
 <details {{ $attributes->class(['text-ink/80']) }}>
-    <summary class="cursor-pointer list-none text-cinnabar hover:underline">راهنمای جست‌وجو</summary>
+    <summary class="cursor-pointer list-none text-cinnabar hover:underline">{{ __('راهنمای جست‌وجو') }}</summary>
     <div @class([
         'bg-surface border border-line text-right leading-6',
         'absolute z-30 mt-2 w-[min(22rem,85vw)] start-0 shadow-xl p-4 space-y-2' => $popover,
         'mt-3 p-4 sm:p-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 text-xs sm:text-sm' => ! $popover,
     ])>
-        <p><b>عبارت دقیق</b> در گیومه: <code dir="rtl">"شرح لمعه"</code>، <code dir="rtl">«شرح لمعه»</code> یا هر گیومۀ دیگر</p>
-        <p><b>بی این واژه</b> با خط تیره پیش از آن: <code dir="rtl">شرح -حاشیه</code></p>
-        <p><b>این یا آن</b> با خط عمودی: <code dir="rtl">کافی | شافی</code></p>
-        <p><b>با هم:</b> <code dir="rtl">"شرح لمعه" -حاشیه</code></p>
-        <p><b>شمارۀ نسخه:</b> <code dir="rtl">مجلس ۱۱۸۹</code></p>
-        <p><b>صفحۀ فهرست:</b> <code dir="rtl">مرعشی ج ۳۳ ص ۲۹۴</code>، <code dir="rtl">ذریعه ج ۳ ص ۴۰۲</code></p>
-        <p><b>فقط یک فیلد</b> (کاتب، پدیدآور، آغاز و انجام…): از «جست‌وجوی عبارت در»@if(! $popover) در صفحۀ نتایج@endif.</p>
-        <p><b>چند فیلد با هم</b> (کاتب «محمد» و محل کتابت «اصفهان»): از «جست‌وجو در چند فیلد با هم»@if(! $popover) در همان صفحه@endif.</p>
+        <p><b>{{ __('عبارت دقیق') }}</b> {{ __('در گیومه:') }} <code dir="rtl">"شرح لمعه"</code>{{ __('،') }} <code dir="rtl">{{ __('«شرح لمعه»') }}</code> {{ __('یا هر گیومۀ دیگر') }}</p>
+        <p><b>{{ __('بی این واژه') }}</b> {{ __('با خط تیره پیش از آن:') }} <code dir="rtl">{{ __('شرح -حاشیه') }}</code></p>
+        <p><b>{{ __('این یا آن') }}</b> {{ __('با خط عمودی:') }} <code dir="rtl">{{ __('کافی | شافی') }}</code></p>
+        <p><b>{{ __('با هم:') }}</b> <code dir="rtl">"شرح لمعه" -حاشیه</code></p>
+        <p><b>{{ __('شمارۀ نسخه:') }}</b> <code dir="rtl">{{ __('مجلس ۱۱۸۹') }}</code></p>
+        <p><b>{{ __('صفحۀ فهرست:') }}</b> <code dir="rtl">{{ __('مرعشی ج ۳۳ ص ۲۹۴') }}</code>{{ __('،') }} <code dir="rtl">{{ __('ذریعه ج ۳ ص ۴۰۲') }}</code></p>
+        <p><b>{{ __('فقط یک فیلد') }}</b> (کاتب، پدیدآور، آغاز و انجام…): از «جست‌وجوی عبارت در»@if(! $popover) در صفحۀ نتایج@endif.</p>
+        <p><b>{{ __('چند فیلد با هم') }}</b> (کاتب «محمد» و محل کتابت «اصفهان»): از «جست‌وجو در چند فیلد با هم»@if(! $popover) در همان صفحه@endif.</p>
         <p @class(['text-muted', 'sm:col-span-2' => ! $popover])>ارقام فارسی و لاتین، «ي/ی» و «ك/ک»، و «ال» یکسان شمرده می‌شوند.</p>
     </div>
 </details>

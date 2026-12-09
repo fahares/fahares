@@ -9,10 +9,10 @@
 <div x-data class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
-        <a href="{{ route('home') }}" class="hover:text-cinnabar">فهارس</a>
+    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="{{ __('مسیر') }}">
+        <a href="{{ route('home') }}" class="hover:text-cinnabar">{{ __('فهارس') }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('libraries.index') }}" class="hover:text-cinnabar">کتابخانه‌ها</a>
+        <a href="{{ route('libraries.index') }}" class="hover:text-cinnabar">{{ __('کتابخانه‌ها') }}</a>
         <span aria-hidden="true">/</span>
         <span class="text-ink font-semibold truncate">{{ $library->display_name }}</span>
     </nav>
@@ -23,10 +23,10 @@
         {{-- the logo and the other names, in place in the edit mode (step 14.476) --}}
         <div data-edit-block class="inline-flex items-start gap-1.5 mb-2">
             <x-library-logo :library="$library" size="lg" />
-            @unless($library->logo_url)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>نشان: ثبت نشده</span>@endunless
+            @unless($library->logo_url)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>{{ __('نشان: ثبت نشده') }}</span>@endunless
             <x-edit.pencil :editor="$editLibrary(['logo', 'logo_on_dark'], 'نشان کتابخانه')" />
         </div>
-        <p class="text-xs font-bold text-cinnabar">کتابخانه و مرکز نگهداری</p>
+        <p class="text-xs font-bold text-cinnabar">{{ __('کتابخانه و مرکز نگهداری') }}</p>
         <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">
             <x-suggest.centered name="full_name">{{ $library->display_name }}</x-suggest.centered>
         </h1>
@@ -34,23 +34,23 @@
             <x-suggest.centered name="country">{{ $library->city ?? 'ایران' }}@if($library->country && $library->country !== 'ایران')، {{ $library->country }}@endif</x-suggest.centered>
         </p>
         <a href="#manuscripts" class="text-sm text-muted hover:text-cinnabar transition">
-            <span class="font-bold text-cinnabar tabular-nums">{{ Num::num($library->manuscripts_count) }}</span> نسخۀ ثبت‌شده
+            <span class="font-bold text-cinnabar tabular-nums">{{ Num::num($library->manuscripts_count) }}</span> {{ __('نسخۀ ثبت‌شده') }}
         </a>
         @if($coverage ?? null)
             <p class="text-xs text-muted max-w-[60ch] leading-relaxed" data-library-firsthand>
-                شناسه‌های اصلی <span class="font-bold text-ink tabular-nums">{{ Num::num($coverage['complete']) }}</span> نسخه
+                {{ __('شناسه‌های اصلی') }} <span class="font-bold text-ink tabular-nums">{{ Num::num($coverage['complete']) }}</span> نسخه
                 ({{ Num::digits(str_replace('.', '٫', (string) $coverage['share'])) }}٪ نسخه‌ها) با فهرست چاپی کتابخانه سنجیده و تأیید شده است.
-                <a href="{{ route('insights.topic', 'libraries') }}#firsthand" class="text-cinnabar hover:underline">دربارۀ این رقم</a>
+                <a href="{{ route('insights.topic', 'libraries') }}#firsthand" class="text-cinnabar hover:underline">{{ __('دربارۀ این رقم') }}</a>
             </p>
         @endif
         @php $namesEditor = $editLibrary(['name', 'aliases'], 'نام کوتاه و نام‌های دیگر'); @endphp
         @if($library->full_name || $library->aliases || $namesEditor)
             <div data-edit-block class="flex flex-wrap justify-center items-center gap-1.5 mt-1" @unless($library->full_name || $library->aliases) x-show="$store.edit.on" x-cloak @endunless>
-                @if($library->full_name)<x-ui.chip title="نام کوتاه در فهرست‌ها">{{ $library->short_name }}</x-ui.chip>@endif
+                @if($library->full_name)<x-ui.chip title="{{ __('نام کوتاه در فهرست‌ها') }}">{{ $library->short_name }}</x-ui.chip>@endif
                 @foreach($library->aliases ?? [] as $alias)
-                    <x-ui.chip title="نام دیگر">{{ $alias }}</x-ui.chip>
+                    <x-ui.chip title="{{ __('نام دیگر') }}">{{ $alias }}</x-ui.chip>
                 @endforeach
-                @unless($library->aliases)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>نام دیگری ثبت نشده</span>@endunless
+                @unless($library->aliases)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>{{ __('نام دیگری ثبت نشده') }}</span>@endunless
                 <x-edit.pencil :editor="$namesEditor" />
             </div>
         @endif
@@ -63,33 +63,33 @@
 
     <div class="flex flex-wrap items-center justify-between gap-3">
         <x-suggest.toggle type="library" />
-        <span class="text-xs text-muted">شناسۀ فهارس: <span class="font-mono text-ink font-bold">#{{ $library->id }}</span></span>
+        <span class="text-xs text-muted">{{ __('شناسۀ فهارس:') }} <span class="font-mono text-ink font-bold">#{{ $library->id }}</span></span>
     </div>
 
     <div class="min-w-0 space-y-10">
         <div @unless($library->description) x-show="$store.suggest.on" x-cloak @endunless>
-            <x-ui.section title="معرفی کتابخانه" field="description">
+            <x-ui.section title="{{ __('معرفی کتابخانه') }}" field="description">
                 @if($library->description)
                     <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line max-w-[72ch]">{{ $library->description }}</p>
                 @else
-                    <p class="text-sm text-muted">معرفی‌ای ثبت نشده است.</p>
+                    <p class="text-sm text-muted">{{ __('معرفی‌ای ثبت نشده است.') }}</p>
                 @endif
             </x-ui.section>
         </div>
 
         @if($catalogues->isNotEmpty() || $parts->isNotEmpty())
-            <x-ui.section title="فهرست‌های چاپی" :count="$catalogues->count() + $parts->count()">
+            <x-ui.section title="{{ __('فهرست‌های چاپی') }}" :count="$catalogues->count() + $parts->count()">
                 <ul class="space-y-1 text-sm" data-library-catalogues>
                     @foreach($catalogues as $catalogue)
                         <li class="flex gap-2.5 leading-relaxed">
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
                             @if($catalogue->isUnpublished() && $catalogue->editions->isNotEmpty())
                                 {{-- an unprinted catalogue comes after the printed one of the library (step 14.240) --}}
-                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>فهرست چاپ‌نشده</a>
+                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">{{ __('،') }} </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>{{ __('فهرست چاپ‌نشده') }}</a>
                                 </span>
                             @else
                             <span><a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline">{{ $catalogue->title }}</a>
-                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->title) }}</a>@endforeach
+                                @foreach($catalogue->editions as $edition)<span class="text-muted">{{ __('،') }} </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->title) }}</a>@endforeach
                             </span>
                             @endif
                         </li>
@@ -112,7 +112,7 @@
         {{-- the library's places in the sources, as a copy's or a work's (backlog item 170, step 14.405) --}}
         @php($libraryCards = $library->sources()->cards())
         @if($libraryCards->isNotEmpty())
-            <x-ui.section title="در منابع" :count="$libraryCards->count()">
+            <x-ui.section title="{{ __('در منابع') }}" :count="$libraryCards->count()">
                 <div class="space-y-4" data-library-sources>
                     @foreach($libraryCards as $entry)
                         <x-source.page-card :entry="$entry" :record="$library" />
@@ -122,21 +122,21 @@
         @endif
 
         <!-- MANUSCRIPTS TABLE -->
-        <x-ui.section id="manuscripts" title="نسخه‌ها" :count="$library->manuscripts_count">
+        <x-ui.section id="manuscripts" title="{{ __('نسخه‌ها') }}" :count="$library->manuscripts_count">
             <x-slot:actions><x-list-stats.button param="library" :id="$library->id" /></x-slot:actions>
             <x-list-stats.summary param="library" :id="$library->id" />
-            <x-search.list-tools :params="['type' => 'manuscripts', 'library_id' => $library->id]" placeholder="عنوان، پدیدآور، کاتب یا شماره در این کتابخانه…" />
+            <x-search.list-tools :params="['type' => 'manuscripts', 'library_id' => $library->id]" placeholder="{{ __('عنوان، پدیدآور، کاتب یا شماره در این کتابخانه…') }}" />
             <div class="bg-surface border border-line">
                 <div class="overflow-x-auto">
                     <table class="w-full text-right text-xs sm:text-[13px] min-w-[640px]">
                         <thead class="text-muted border-b border-gold">
                             <tr>
-                                <th class="py-3 px-3 font-semibold">اثر</th>
-                                <th class="py-3 px-3 font-semibold">پدیدآور</th>
-                                <th class="py-3 px-3 font-semibold">شماره</th>
-                                <th class="py-3 px-3 font-semibold">کاتب</th>
-                                <th class="py-3 px-3 font-semibold">تاریخ کتابت</th>
-                                <th class="py-3 px-3 font-semibold">خط</th>
+                                <th class="py-3 px-3 font-semibold">{{ __('اثر') }}</th>
+                                <th class="py-3 px-3 font-semibold">{{ __('پدیدآور') }}</th>
+                                <th class="py-3 px-3 font-semibold">{{ __('شماره') }}</th>
+                                <th class="py-3 px-3 font-semibold">{{ __('کاتب') }}</th>
+                                <th class="py-3 px-3 font-semibold">{{ __('تاریخ کتابت') }}</th>
+                                <th class="py-3 px-3 font-semibold">{{ __('خط') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-line text-ink tabular-nums">
@@ -153,7 +153,7 @@
                                         @if($ms->scribe_name)
                                             {{ $ms->scribe_name }}
                                         @elseif($ms->is_autograph)
-                                            <span class="text-emerald-700 dark:text-emerald-300">مؤلف</span>
+                                            <span class="text-emerald-700 dark:text-emerald-300">{{ __('مؤلف') }}</span>
                                         @else
                                             <span class="text-muted">—</span>
                                         @endif
@@ -162,7 +162,7 @@
                                     <td class="py-2.5 px-3">{{ $ms->script_names ?? '—' }}</td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="py-8 text-center text-muted">نسخه‌ای در این مرکز ثبت نشده است.</td></tr>
+                                <tr><td colspan="6" class="py-8 text-center text-muted">{{ __('نسخه‌ای در این مرکز ثبت نشده است.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -175,8 +175,8 @@
 
         <!-- MENTIONS: al-Dhari'a's library tags linked to it (step 13.145), a page at a time (backlog item 113) -->
         @php([$mentions, $mentionsPages] = \App\Support\SourceMentions::paginate($library))
-        <x-source.mentions id="mentions" :mentions="$mentions" :paginator="$mentionsPages" title="یادکرد در الذریعة"
-            note="این یادکردها برچسب‌های کتابخانۀ نگهدارنده در متن الذریعة‌اند که ماشین به این کتابخانه پیوند داده است، و ممکن است خطا داشته باشند." />
+        <x-source.mentions id="mentions" :mentions="$mentions" :paginator="$mentionsPages" title="{{ __('یادکرد در الذریعة') }}"
+            note="{{ __('این یادکردها برچسب‌های کتابخانۀ نگهدارنده در متن الذریعة‌اند که ماشین به این کتابخانه پیوند داده است، و ممکن است خطا داشته باشند.') }}" />
 
         <!-- READINGS: adopted, alternative and superseded readings from researchers -->
         <x-suggest.readings />
