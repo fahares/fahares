@@ -200,6 +200,30 @@
                         <span x-show="!copied">پیوند این جست‌وجو</span>
                         <span x-show="copied" x-cloak class="text-emerald-600">رونوشت شد</span>
                     </x-ui.btn>
+                    {{-- Kept on the desk, run again each morning for new results (step 14.569) --}}
+                    @auth
+                        @php
+                            $savedParams = collect(request()->except(\App\Models\SavedSearch::DROPPED))
+                                ->filter(fn ($v) => $v !== null && $v !== '' && $v !== [])->put('type', $type)->sortKeys()->all();
+                            $savedId = \App\Models\SavedSearch::where('user_id', auth()->id())->get(['id', 'params'])->first(fn ($s) => $s->params == $savedParams)?->id;
+                        @endphp
+                        <div x-data="{ saved: @js((bool) $savedId), busy: false,
+                                async save() {
+                                    if (this.saved) { location.href = @js(route('desk', ['tab' => 'follows'])); return; }
+                                    const title = prompt('نام این جست‌وجو در میز کار:', @js(\App\Models\SavedSearch::defaultTitle($type, $savedParams)));
+                                    if (title === null) return;
+                                    this.busy = true;
+                                    const res = await fetch(@js(route('desk.searches.store')), { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': @js(csrf_token()) }, body: JSON.stringify({ params: @js($savedParams), title }) });
+                                    this.busy = false;
+                                    if (res.ok) this.saved = true; else alert('ذخیره نشد؛ دوباره بکوشید.');
+                                } }">
+                            <x-ui.btn size="sm" @click="save()" ::disabled="busy" data-save-search
+                                      ::title="saved ? 'در میز کار، زبانۀ دنبال‌شده‌ها' : 'نگه داشتن در میز کار؛ هر صبح نتیجه‌های تازه‌اش را خبر می‌دهیم'">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                                <span x-text="saved ? 'ذخیره شده' : 'ذخیرۀ جست‌وجو'">{{ $savedId ? 'ذخیره شده' : 'ذخیرۀ جست‌وجو' }}</span>
+                            </x-ui.btn>
+                        </div>
+                    @endauth
                     {{-- The results as a file, with the same filters and order (backlog item 83, phase 4) --}}
                     @php
                         $exportLimit = auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT;

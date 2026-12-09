@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'میز کار | فهارس')
-@section('meta_description', 'یادداشت‌ها، نشان‌ها، پروژه‌ها و بازدیدهای اخیر شما در فهارس')
+@section('meta_description', 'یادداشت‌ها، نشان‌ها، پروژه‌ها، دنبال‌شده‌ها و بازدیدهای اخیر شما در فهارس')
 
 @section('content')
 @php
@@ -10,6 +10,7 @@
         'notes' => ['یادداشت‌ها', $noteTotal],
         'bookmarks' => ['نشان‌ها', $total],
         'projects' => ['پروژه‌ها', $projectTotal],
+        'follows' => ['دنبال‌شده‌ها', $followTotal],
         'recent' => ['بازدیدهای اخیر', $recentTotal],
     ];
 @endphp
@@ -29,7 +30,7 @@
             <a href="{{ route('profile') }}" title="تصویر کاربر"><x-ui.avatar :user="auth()->user()" size="lg" /></a>
             <div class="min-w-0">
                 <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">میز کار</h1>
-                <p class="mt-1 text-xs text-muted">یادداشت‌ها، نشان‌ها، پروژه‌ها و صفحه‌هایی که اخیراً دیده‌اید؛ همه فقط برای خودتان. در هر صفحه، دکمۀ گرد پایین صفحه یا کلید <kbd class="px-1 rounded border border-line-strong">n</kbd> یادداشت سریع را باز می‌کند.</p>
+                <p class="mt-1 text-xs text-muted">یادداشت‌ها، نشان‌ها، پروژه‌ها، جست‌وجوها و رکوردهایی که دنبال می‌کنید و صفحه‌هایی که اخیراً دیده‌اید؛ همه فقط برای خودتان. در هر صفحه، دکمۀ گرد پایین صفحه یا کلید <kbd class="px-1 rounded border border-line-strong">n</kbd> یادداشت سریع را باز می‌کند.</p>
             </div>
         </div>
         <dl class="grid grid-cols-3 gap-3 text-center" data-desk-summary>

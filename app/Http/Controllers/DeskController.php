@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Bookmark;
 use App\Models\FieldSuggestion;
+use App\Models\Follow;
 use App\Models\MessageThread;
 use App\Models\Note;
 use App\Models\NoteLink;
 use App\Models\Project;
 use App\Models\RecentView;
+use App\Models\SavedSearch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -30,7 +32,7 @@ class DeskController extends Controller
     {
         $user = $request->user();
         $tab = $request->query('tab');
-        if (! in_array($tab, ['notes', 'bookmarks', 'projects', 'recent'], true)) {
+        if (! in_array($tab, ['notes', 'bookmarks', 'projects', 'follows', 'recent'], true)) {
             $tab = $request->hasAny(['type', 'project', 'status', 'sort']) ? 'bookmarks' : 'notes';
         }
 
@@ -46,6 +48,7 @@ class DeskController extends Controller
             'noteTotal' => Note::where('user_id', $user->id)->count(),
             'recentTotal' => RecentView::where('user_id', $user->id)->count(),
             'projectTotal' => Project::where('user_id', $user->id)->count(),
+            'followTotal' => SavedSearch::where('user_id', $user->id)->count() + Follow::where('user_id', $user->id)->count(),
             'filters' => ['type' => $request->query('type'), 'project' => $request->query('project'), 'status' => $request->query('status'),
                 'q' => $request->query('q'), 'sort' => $request->query('sort') === 'title' ? 'title' : 'new'],
             'summary' => [
@@ -59,6 +62,7 @@ class DeskController extends Controller
             'notes' => $this->notesTab($request),
             'bookmarks' => $this->bookmarksTab($request),
             'projects' => $this->projectsTab($request),
+            'follows' => $this->followsTab($request),
             'recent' => $this->recentTab($request),
         });
     }
@@ -105,6 +109,37 @@ class DeskController extends Controller
         $projects = Project::where('user_id', $request->user()->id)->withCount('items')->latest('updated_at')->get();
 
         return ['projectList' => $projects];
+    }
+
+    /**
+     * The saved searches, each with the first of its new results, and the followed records with their news
+     * (step 14.569). The new results of all searches are loaded with one query per kind of record.
+     */
+    private function followsTab(Request $request): array
+    {
+        $user = $request->user();
+        $searches = SavedSearch::where('user_id', $user->id)->latest('id')->get();
+        $wanted = [];
+        foreach ($searches as $search) {
+            $search->shownIds = array_slice($search->new_ids ?? [], 0, 10);
+            $wanted[$search->model()] = array_merge($wanted[$search->model()] ?? [], $search->shownIds);
+        }
+        $records = [];
+        $loads = Bookmark::eagerLoads();
+        foreach ($wanted as $class => $ids) {
+            $records[$class] = $ids ? $class::with($loads[$class] ?? [])->whereIn('id', array_unique($ids))->get()->keyBy('id') : collect();
+        }
+        foreach ($searches as $search) {
+            $search->newRows = collect($search->shownIds)->map(fn ($id) => Bookmark::describe($records[$search->model()][$id] ?? null))->filter()->values();
+        }
+
+        $follows = Follow::where('user_id', $user->id)->latest('id')->get();
+        $follows->load(['followable' => fn (MorphTo $morph) => $morph->morphWith(Bookmark::eagerLoads())]);
+        foreach ($follows as $follow) {
+            $follow->row = Bookmark::describe($follow->followable);
+        }
+
+        return ['searches' => $searches, 'follows' => $follows->filter(fn ($f) => $f->row)->sortByDesc(fn ($f) => (bool) $f->news)->values()];
     }
 
     private function recentTab(Request $request): array

@@ -17229,3 +17229,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - زبانۀ نشان‌ها دو پرس‌وجو افزود: پروژه‌های کاربر، و `forItems`.
   - صفحۀ پروژه موارد را با `morphWith` تودرتو بار می‌کند.
 - **آزمون‌ها:** `tests/Feature/DeskProjectsTest.php` (۴). `BookmarksTest` برای وضعیت و پروژه به‌روز شد. تبدیل پوشه به پروژه روی `fahares_prod` با سه نشان آزمایشی در دو پوشه آزموده شد و سپس همه برداشته شد.
+
+### گام ۱۴.۵۶۹: `saved_searches`، `follows`، `desk:check-follows` و `FollowsController`
+- **migration ‏`2026_12_09_400001`:**
+  - `saved_searches`: `user_id`، `title`، `type` (زبانۀ جست‌وجو)، `params` (json)، `notify`، `checked_at`، `new_ids` (json؛ حداکثر ۲۰۰ شناسۀ تازه‌تر نخست)، `new_count`.
+  - `follows`: `user_id`، `followable_type`/`followable_id` (`Work`، `Person` یا `Library`)، `checked_at`، `news` (json: `since` و شمار `manuscripts`، `works` و `edits`). کلید یکتا روی (کاربر، نوع، شناسه).
+- **پارامترهای جست‌وجو:** همان پارامترهای `/search` نگه داشته می‌شوند، بی `page`، `per_page`، `format`، `total`، `_token` و مقدارهای خالی، با کلیدهای مرتب. دو جست‌وجو با پارامترهای برابر یکی شمرده می‌شوند.
+- **`desk:check-follows` ‏(`--user=`، `--quiet-notice`):** در `routes/console.php` هر روز ساعت ۰۶:۳۰ به وقت تهران زمان‌بندی شده است.
+  - **جست‌وجو:** `SearchController::exportIds()` با `Request::create` اجرا می‌شود، همان راهی که `ExportSearchResults` در صف می‌رود، و ۵٬۰۰۰ نتیجۀ نخست را می‌خواند. از میان آن‌ها، رکوردهایی که `created_at`شان پس از `checked_at` است تازه شمرده می‌شوند. ترتیب جست‌وجو بر پایۀ تاریخ ساخت نیست، پس نتیجۀ تازه‌ای که بیرون از این ۵٬۰۰۰ بیفتد دیده نمی‌شود.
+  - **دنبال کردن:**
+    - نسخه‌های تازه با `manuscripts.work_id` یا `library_id` شمرده می‌شوند، و برای شخص با `manuscript_people.person_id`، که کاتب را هم دارد.
+    - آثار تازۀ شخص با `works.author_id` شمرده می‌شوند.
+    - ویرایش‌ها ردیف‌های `audit_logs` رکوردند، جز `create` و جز ویرایش‌های خود کاربر.
+  - **اعلان:** `Notice('desk.follows', …)` برای هر کاربر، با حداکثر ده سطر. گونۀ `desk.follows` در `config/notifications.php` برای همۀ کاربران است. پیش‌فرض‌هایش: database روشن، و mail، webpush و telegram خاموش.
+- **مسیرها (با `auth`):**
+  - `POST /my/desk/searches`؛ `PATCH`، `DELETE` و `POST …/seen` برای `/my/desk/searches/{search}`.
+  - `POST /my/desk/follows` (دنبال کردن یا برداشتنش با `type` و `id`)؛ `DELETE` و `POST …/seen` برای `/my/desk/follows/{follow}`.
+  - رکوردِ کاربر دیگر ۴۰۴ می‌دهد.
+- **`<x-bookmark>`:** برای اثر، شخص و کتابخانه دکمۀ «دنبال کن» را دارد. یک پرس‌وجوی تازه می‌افزاید، و اگر `news` پر باشد آن را پاک می‌کند.
+- **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
+- **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
+- **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
