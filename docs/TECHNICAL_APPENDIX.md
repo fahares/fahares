@@ -16845,25 +16845,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **لوگو:** `../fahares-sources/library-logos/cambridge.png` از `https://assets.webplatform.apps.cam.ac.uk/v1-latest/images/logo/ucam-logo-colour-text-black.svg`، با Chrome بی‌سر به PNG شفاف و سپس بریده، ۱۴۰۰×۲۹۱ (اصل در `originals/cambridge-dl/`).
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-cambridge.json --dry-run < /dev/null` و بی آن. این اجرا حدود ۵ دقیقه یا بیشتر طول می‌کشد، پس با `--wait` در پس‌زمینه اجرا شود.
 
-### گام ۱۴.۵۴۸: `UnionLines` و `UnionLineResolver` (سطرهای نسخۀ دنا)
-- **[UnionLines](../app/Support/PageLinks/UnionLines.php):** متن صفحه را به ترتیب می‌خواند. سرمدخل `•\s*title\s*/` است. سطر نسخه `(city - library ش: shelf)` است، و «(ایران - مشهد - رضوی ش: …)» به `مشهد|رضوی` خوانده می‌شود.
-  - ارجاع سطر آخرین `[series: volume - page]` یا `[series: page]` است، تا سرمدخل یا نسخۀ بعد.
-  - `shelfmark()` شماره را به نوشتار سایت برمی‌گرداند: هر بخشِ جداشده با « - » را با «/» وارونه می‌کند.
-  - `main()` بزرگ‌ترین عدد شماره است.
-- **[UnionLineResolver](../app/Support/PageLinks/UnionLineResolver.php):** نمایه‌ها یک بار در هر اجرا ساخته می‌شوند. `memory_limit` به 2048M می‌رود.
-  - **نمایه‌ها:** کتابخانه با کلید `city|name` بی فاصله (OCR «م جلس» را هم می‌گیرد)، و نسخه‌ها با `library|shelfmark` دقیق و `library|main`. ارجاع فنخای هر نسخه از `source_entries` با `origin = fankha_citation` می‌آید.
-  - **کتابخانۀ سنا:** `تهران|مجلس` با series «سنا…» به `تهران|مجلس سنا` می‌رود.
-  - **ترتیب روش‌ها:** `exact+page`، `exact+title`، `base+page+title`، `base+page`، `base+title` (با «بدون» در شماره: `base+title:no-number`)، و `exact-alone`. اگر هیچ‌کدام نرسد، `exact:several`، `number:none`، `no-library` یا `unresolved`.
-  - **عنوان:** `Titles::agree` با `primary_title`، `clean_title` و `alternative_titles` اثر، در برابر هر نام سرمدخل جداشده با « = ».
-- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php):**
-  - `holdings` با `reader = union_lines` به `unionLines()` می‌رود. صفحه‌ها به ترتیب `id` خوانده می‌شوند، که در دنا ترتیب جلد و صفحه است (وارسی شد). سرمدخل از صفحۀ پیش به صفحۀ بعد می‌رود و با جلد تازه پاک می‌شود.
-  - هدف به‌جای مدل `[Manuscript::class, id]` است، چون ۲۲۷ هزار مدل جا نمی‌گیرد و `whereIn` بیش از ۶۵٬۵۳۵ placeholder برمی‌دارد. `sample()` نسخه را خودش بار می‌کند.
-  - روش‌های `line:exact+page`، `line:exact+title`، `line:base+page+title` و `line:base+title` به `ENABLED.holdings` افزوده شدند.
-  - پیکربندی: `config/page_links.php` → `'dena' => ['holdings' => ['reader' => 'union_lines']]`.
-- **سنجش (`fahares_prod`، `--dry-run --sample`):** نمونه در `storage/app/dena183/sample.holdings.txt`. ناهمخوانی عنوان در نمونه: exact+page 11 از 50، که همه از سرمدخلِ اشتباه بود و نه از نسخه. exact+title 4، base+page+title 4 و base+title 5، که همه گونۀ املایی بودند. exact-alone 47 و base+page 44، که بیشترشان اثر دیگری بودند.
-- **اجرا روی رونوشت:** «Saved 227482 links» در ۲ دقیقه و ۱۲ ثانیه. `sources:link-coverage dena` اکنون «227482 stored links» نشان می‌دهد (پیش‌تر 0).
-- **آزمون:** `LinkDenaLinesTest`، با دو آزمون: خواندن سطر، و پیوند با صفحه، عنوانِ صفحۀ پیش، سنا، شمارۀ بی‌نسخه و شمارۀ دوتایی.
-- **تولید:** `scripts/dev/prod-run <session> -- 'cd /var/www/html && php artisan sources:link-page-refs dena --only=holdings'`.
 ### گام ۱۴.۵۴۳: کتابخانۀ بریتانیا (`fihrist-bl.json`)
 - **پرونده‌ها و کتابخانه:**
   - `../fahares-sources/fihrist/bl/` (۳٬۱۸۳ XML)، `bl-latin-titles.tsv` و `-fa.tsv`، و `overrides-bl.tsv` (۸۷۸ سطر).
@@ -16887,3 +16868,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (کپی محلی، با کمبریج):** خشک «create: 4922 copies (1783 under existing works, 3139 under new works, 2757 works)». اجرا «4922 copies made». خشک دوم «4922 unchanged». بریتیش لایبرری در کپی ماند.
 - **لوگو:** `../fahares-sources/library-logos/bl.png` از SVG درون صفحۀ نخست bl.uk (`aria-label="British Library Logo"`، اصل در `originals/bl-dl/bl-logo.svg`)، با Chrome بی‌سر به PNG شفاف و سپس بریده، ۱۸۸×۴۹۸.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run --wait` در پس‌زمینه: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-bl.json --dry-run < /dev/null` و بی آن.
+
+### گام ۱۴.۵۴۸: `UnionLines` و `UnionLineResolver` (سطرهای نسخۀ دنا)
+- **[UnionLines](../app/Support/PageLinks/UnionLines.php):** متن صفحه را به ترتیب می‌خواند. سرمدخل `•\s*title\s*/` است. سطر نسخه `(city - library ش: shelf)` است، و «(ایران - مشهد - رضوی ش: …)» به `مشهد|رضوی` خوانده می‌شود.
+  - ارجاع سطر آخرین `[series: volume - page]` یا `[series: page]` است، تا سرمدخل یا نسخۀ بعد.
+  - `shelfmark()` شماره را به نوشتار سایت برمی‌گرداند: هر بخشِ جداشده با « - » را با «/» وارونه می‌کند.
+  - `main()` بزرگ‌ترین عدد شماره است.
+- **[UnionLineResolver](../app/Support/PageLinks/UnionLineResolver.php):** نمایه‌ها یک بار در هر اجرا ساخته می‌شوند. `memory_limit` به 2048M می‌رود.
+  - **نمایه‌ها:** کتابخانه با کلید `city|name` بی فاصله (OCR «م جلس» را هم می‌گیرد)، و نسخه‌ها با `library|shelfmark` دقیق و `library|main`. ارجاع فنخای هر نسخه از `source_entries` با `origin = fankha_citation` می‌آید.
+  - **کتابخانۀ سنا:** `تهران|مجلس` با series «سنا…» به `تهران|مجلس سنا` می‌رود.
+  - **ترتیب روش‌ها:** `exact+page`، `exact+title`، `base+page+title`، `base+page`، `base+title` (با «بدون» در شماره: `base+title:no-number`)، و `exact-alone`. اگر هیچ‌کدام نرسد، `exact:several`، `number:none`، `no-library` یا `unresolved`.
+  - **عنوان:** `Titles::agree` با `primary_title`، `clean_title` و `alternative_titles` اثر، در برابر هر نام سرمدخل جداشده با « = ».
+- **[LinkPageRefsCommand](../app/Console/Commands/LinkPageRefsCommand.php):**
+  - `holdings` با `reader = union_lines` به `unionLines()` می‌رود. صفحه‌ها به ترتیب `id` خوانده می‌شوند، که در دنا ترتیب جلد و صفحه است (وارسی شد). سرمدخل از صفحۀ پیش به صفحۀ بعد می‌رود و با جلد تازه پاک می‌شود.
+  - هدف به‌جای مدل `[Manuscript::class, id]` است، چون ۲۲۷ هزار مدل جا نمی‌گیرد و `whereIn` بیش از ۶۵٬۵۳۵ placeholder برمی‌دارد. `sample()` نسخه را خودش بار می‌کند.
+  - روش‌های `line:exact+page`، `line:exact+title`، `line:base+page+title` و `line:base+title` به `ENABLED.holdings` افزوده شدند.
+  - پیکربندی: `config/page_links.php` → `'dena' => ['holdings' => ['reader' => 'union_lines']]`.
+- **سنجش (`fahares_prod`، `--dry-run --sample`):** نمونه در `storage/app/dena183/sample.holdings.txt`. ناهمخوانی عنوان در نمونه: exact+page 11 از 50، که همه از سرمدخلِ اشتباه بود و نه از نسخه. exact+title 4، base+page+title 4 و base+title 5، که همه گونۀ املایی بودند. exact-alone 47 و base+page 44، که بیشترشان اثر دیگری بودند.
+- **اجرا روی رونوشت:** «Saved 227482 links» در ۲ دقیقه و ۱۲ ثانیه. `sources:link-coverage dena` اکنون «227482 stored links» نشان می‌دهد (پیش‌تر 0).
+- **آزمون:** `LinkDenaLinesTest`، با دو آزمون: خواندن سطر، و پیوند با صفحه، عنوانِ صفحۀ پیش، سنا، شمارۀ بی‌نسخه و شمارۀ دوتایی.
+- **تولید:** `scripts/dev/prod-run <session> -- 'cd /var/www/html && php artisan sources:link-page-refs dena --only=holdings'`.
