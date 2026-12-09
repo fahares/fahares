@@ -576,24 +576,36 @@ body {
     transition: border-color 0.15s, color 0.15s;
 }
 .book-turn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
-/* the bar over the sheet: back on the right, on to the left, and between them the page to go to and the tools; on a
-   phone the two turns share a row and the middle goes under them */
-.book-nav {
+/* the bar over the sheet (step 14.576): a row to turn the page, back on the right, on to the left and the page to go to
+   between them, which never wraps, so «on» keeps its place; under it a row of the page's tools, which may wrap */
+.book-bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    flex-direction: column;
+    gap: 0.6rem;
 }
-.book-nav__middle {
+.book-nav {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+}
+.book-nav__go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+}
+.book-tools {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
 }
-@media (max-width: 639px) {
-    .book-nav__middle { order: 3; width: 100%; }
+@media (max-width: 479px) {
+    .book-nav .book-turn { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
 }
 
 /* a desk note's link to a record whose address its text holds (step 14.561): the record's title as a small chip */

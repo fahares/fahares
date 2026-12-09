@@ -175,6 +175,11 @@ class SourcesShelfTest extends TestCase
         $html = $this->get(route('source-pages.show', [$catalogue->code, 1, 17]))->assertOk()->assertSee('data-page-nav', false)->getContent();
         // the page to go to sits in the bar over the sheet, before it
         $this->assertLessThan(strpos($html, 'data-printed-page'), strpos($html, 'id="go-to-page"'));
+        // the page's tools have a row of their own after the turns (step 14.576), so a new tool never pushes «on» away
+        $nav = substr($html, strpos($html, 'data-page-nav'), strpos($html, 'data-page-tools') - strpos($html, 'data-page-nav'));
+        $this->assertStringContainsString('rel="next"', $nav);
+        $this->assertStringNotContainsString('data-cite-link', $nav);
+        $this->assertLessThan(strpos($html, 'data-printed-page'), strpos($html, 'data-page-tools'));
     }
 
     private function tocFile(array $toc): string
