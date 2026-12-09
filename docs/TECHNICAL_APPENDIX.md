@@ -17315,3 +17315,33 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
 
+### گام ۱۴.۵۶۴: `projects`، `project_items`، `bookmarks.status`، `ProjectsController` و `DeskCitation`
+- **migration ‏`2026_12_09_300001`:**
+  - `projects`: `user_id`، `title` (۱۲۰؛ یکتا برای هر کاربر)، `description`.
+  - `project_items`: `project_id`، `itemable_type`/`itemable_id` (`Bookmark` یا `Note`)، `position`. کلید یکتا روی (پروژه، نوع، شناسه).
+  - `bookmarks.status`: یکی از کلیدهای `Bookmark::STATUSES` (`to-see`، `seen`، `image-requested`، `image-have`)، یا خالی.
+  - برای هر (کاربر، پوشه) یک پروژه ساخته می‌شود و نشان‌های آن پوشه به ترتیب شناسه در آن می‌آیند. سپس `bookmarks.folder` و نمایه‌اش برداشته می‌شوند. `down()` پوشه‌ها را از پروژه‌ها بازنمی‌سازد.
+- **مدل‌ها:**
+  - `Project::add()` مورد را در پایان پروژه می‌گذارد. `Project::forItems($class, $ids)` پروژه‌های فهرستی از نشان‌ها یا یادداشت‌ها را با یک پرس‌وجو برمی‌گرداند.
+  - با پاک شدن `Bookmark` یا `Note`، ردیف‌های `project_items` آن هم پاک می‌شوند (رخداد `deleted`).
+  - در ادغام، نشانِ ماندنی پروژه‌های نشانِ ادغام‌شده را هم می‌گیرد، و وضعیت آن را اگر خودش وضعیتی نداشته باشد.
+  - یادداشت پروژه‌هایش را در ویژگی سادۀ `projectList` نگه می‌دارد، نه در attribute مدل، تا ذخیره نشود.
+- **مسیرها (با `auth`، زیر `/my/desk/projects`):**
+  - `GET choices?type=bookmark|note&id=`: همۀ پروژه‌های کاربر، و اینکه آن مورد در هر یک هست یا نه.
+  - `POST /`: پروژه را می‌سازد، یا اگر پروژه‌ای با همان عنوان باشد همان را برمی‌گرداند، و مورد داده‌شده را در آن می‌گذارد.
+  - `GET`، `PATCH` و `DELETE {project}`.
+  - `POST` و `DELETE {project}/items`.
+  - `POST {project}/order` با `items` (شناسه‌های `project_items`؛ شناسۀ بیگانه نادیده گرفته می‌شود).
+  - `GET {project}/bibliography.{txt|bib|ris}`.
+  - مسیر `desk.folders` برداشته شد. `PATCH /my/desk/bookmarks/{id}` اکنون `status` می‌گیرد.
+- **`<x-project-picker kind= id-expr=>`:** درون یک `x-if` می‌آید تا فهرستش تنها با باز شدن گرفته شود. پس از هر تغییر، رخداد `projects-changed` را با پروژه‌های آن مورد می‌فرستد. `<x-bookmark>`، ردیف‌های زبانۀ نشان‌ها و یادداشت‌ها آن را به کار می‌برند.
+- **`App\Support\DeskCitation::for($record, $page)`:**
+  - صفحۀ منبع (`SourceVolume` با page) و `SourceItem` به `SourceReference` سپرده می‌شوند: متن با `chicago()` و نشانی، و `bibtex()` و `ris()` خودش.
+  - نسخه (`MANSCPT`)، اثر، شخص و کتابخانه (`GEN`) با پدیدآور، عنوان، کتابخانه، شهر، شمارۀ نسخه و نشانی کوتاه (`/works/12`) آورده می‌شوند. ورودی BibTeX آن‌ها `@misc` است.
+  - `SourceReference::latin()` عمومی شد.
+  - رکوردهای پروژه به ترتیب پروژه گرد می‌آیند، از نشان‌ها و از پیوندهای یادداشت‌ها، و هر رکورد یک بار.
+- **بار صفحه‌ها:**
+  - صفحۀ رکورد پرس‌وجوی تازه‌ای ندارد، چون وضعیت در همان پرس‌وجوی نشان خوانده می‌شود.
+  - زبانۀ نشان‌ها دو پرس‌وجو افزود: پروژه‌های کاربر، و `forItems`.
+  - صفحۀ پروژه موارد را با `morphWith` تودرتو بار می‌کند.
+- **آزمون‌ها:** `tests/Feature/DeskProjectsTest.php` (۴). `BookmarksTest` برای وضعیت و پروژه به‌روز شد. تبدیل پوشه به پروژه روی `fahares_prod` با سه نشان آزمایشی در دو پوشه آزموده شد و سپس همه برداشته شد.

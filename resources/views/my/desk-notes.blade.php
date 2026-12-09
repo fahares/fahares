@@ -1,5 +1,5 @@
 {{-- The desk's notes tab (step 14.561): a box to write a note, then the notes, pinned first, each with the records it
-     links to. Written, edited, pinned, linked and deleted without reloading, through the desk's `request`. The list
+     links to and the projects it is in (step 14.564). Written, edited, pinned, linked and deleted without reloading, through the desk's `request`. The list
      is the page's notes as `Note::toDesk()` gives them. --}}
 @php
     use App\Support\Fa;
@@ -10,7 +10,7 @@
         notes: @js($notes->getCollection()->map->toDesk()->values()),
         draft: { title: '', body: '' }, busy: false,
         editing: null, edit: { title: '', body: '' }, open: {},
-        picking: null, pickQ: '', picks: [], pickTimer: null,
+        picking: null, pickQ: '', picks: [], pickTimer: null, filing: null,
         url(n, tail = '') { return @js($notesUrl) + '/' + n.id + tail },
         put(note) {
             const i = this.notes.findIndex(x => x.id === note.id);
@@ -72,7 +72,8 @@
 
     <ul class="space-y-3" data-desk-note-list>
         <template x-for="n in notes" :key="n.id">
-            <li class="bg-surface p-4 rounded-sm border shadow-sm" :class="n.pinned ? 'border-gold' : 'border-line'" data-note-row>
+            <li class="bg-surface p-4 rounded-sm border shadow-sm" :class="n.pinned ? 'border-gold' : 'border-line'" data-note-row
+                @projects-changed="n.projects = $event.detail">
                 <div class="flex items-start gap-3">
                     <div class="min-w-0 flex-1 space-y-1.5">
                         <p class="text-[11px] text-muted">
@@ -92,6 +93,11 @@
                                 <button class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold">ذخیره</button>
                             </div>
                         </form>
+                        <div x-show="n.projects.length" class="flex flex-wrap gap-1 pt-1">
+                            <template x-for="p in n.projects" :key="p.id">
+                                <a :href="@js(url('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="'پروژه: ' + p.title"></a>
+                            </template>
+                        </div>
                         <div x-show="n.links.length" class="flex flex-wrap items-center gap-1.5 pt-1">
                             <template x-for="l in n.links" :key="l.id">
                                 <span class="inline-flex items-center gap-1 rounded-full border border-line-strong bg-paper ps-2.5 pe-1 py-0.5 text-[11px]">
@@ -108,9 +114,13 @@
                         <button type="button" class="text-muted hover:text-cinnabar" @click="pin(n)" x-text="n.pinned ? 'برداشتن سنجاق' : 'سنجاق'"></button>
                         <button type="button" class="text-muted hover:text-cinnabar" @click="startEdit(n)">ویرایش</button>
                         <button type="button" class="text-muted hover:text-cinnabar" @click="startPick(n)">پیوند به…</button>
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="filing = filing === n.id ? null : n.id">پروژه…</button>
                         <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">پاک کردن</button>
                     </div>
                 </div>
+                <template x-if="filing === n.id">
+                    <div class="mt-3 rounded-lg border border-line bg-paper p-3"><x-project-picker kind="note" id-expr="n.id" /></div>
+                </template>
                 <div x-show="picking === n.id" x-cloak class="mt-3 rounded-lg border border-line bg-paper p-3 space-y-2" data-note-picker>
                     <input type="search" x-model="pickQ" @input="loadPicksSoon()" placeholder="از بازدیدهای اخیر و نشان‌ها"
                            class="w-full rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">

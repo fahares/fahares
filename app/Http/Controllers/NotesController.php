@@ -130,10 +130,14 @@ class NotesController extends Controller
         }, 'fahares-notes.txt', ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
-    /** Loads the notes' links and their records, one query per kind, and keeps each link's title fresh. */
+    /** Loads the notes' links and their records, one query per kind, and keeps each link's title fresh; and their projects. */
     public static function loadLinks(Collection $notes): void
     {
         $notes->load(['links.linkable' => fn (MorphTo $morph) => $morph->morphWith(Bookmark::eagerLoads())]);
+        $projects = \App\Models\Project::forItems(Note::class, $notes->pluck('id'));
+        foreach ($notes as $note) {
+            $note->projectList = $projects[$note->id] ?? [];
+        }
         foreach ($notes->pluck('links')->flatten() as $link) {
             $link->row = Bookmark::describe($link->linkable, $link->page);
             $title = mb_substr($link->row['title'] ?? '', 0, 255);
