@@ -118,6 +118,8 @@ class DerivedData
                             'old_values' => ['folios' => $site], 'new_values' => ['folios' => $extent['folios'], 'pages' => $extent['pages'], 'extent_raw' => $extent['extent_raw'], 'corpus_fix' => 'derived data']]);
                     }
                 }
+                // the copies' incipits and explicits are rows (step 14.544): they follow what the writer set
+                \App\Support\CopyExcerpts::fromColumns($rows->pluck('id')->all());
                 foreach ($rows->groupBy('work_id') as $workId => $copies) {
                     $excerpts = FillTextExcerptsCommand::excerptsOf((int) $workId);
                     foreach ($copies as $copy) {

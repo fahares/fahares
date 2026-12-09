@@ -266,7 +266,10 @@ class SuggestionWorkflowTest extends TestCase
         }
 
         $m->refresh();
-        $this->assertSame([['label' => null, 'text' => 'بسم الله الرحمن الرحیم']], $m->metadata['incipits']);
+        // the copy's incipits are rows (step 14.544), and the column their text
+        $this->assertSame(['بسم الله الرحمن الرحیم'], \App\Support\CopyExcerpts::rowsOf($m, 'incipit')->pluck('text')->all());
+        $this->assertSame('بسم الله الرحمن الرحیم', $m->incipit_text);
+        $this->assertArrayNotHasKey('incipits', $m->metadata);
         $this->assertSame(['مهر الف', 'تملک ب'], $m->ownership_and_seals_list);
         $this->assertSame(120, $m->folios);
 
@@ -795,15 +798,15 @@ class SuggestionWorkflowTest extends TestCase
         $this->approve($incipit)->assertRedirect('/admin/suggestions');
         $this->actingAs($this->admin)->postJson('/admin/suggestions/direct-edit', ['type' => 'manuscript', 'id' => $m->id, 'field_name' => 'explicit_text', 'suggested_value' => 'انجام تازه'])->assertOk();
 
-        // the two logs share the column and no list of it
+        // the two logs share no column (their rows go with the column, step 14.544)
         $logs = AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $m->id)->where('action', 'verify')->orderBy('id')->get();
-        $this->assertSame([['incipit_text', 'metadata.incipits'], ['explicit_text', 'metadata.explicits']], [$logs[0]->changedKeys(), $logs[1]->changedKeys()]);
+        $this->assertSame([['incipit_text'], ['explicit_text']], [$logs[0]->changedKeys(), $logs[1]->changedKeys()]);
         $this->assertNull($logs[0]->laterOverlappingChange());
 
         $this->post("/admin/suggestions/{$incipit->id}/reopen")->assertSessionHas('success');
         $m->refresh();
         $this->assertSame(['pending', 'آغاز کهنه', 'انجام تازه'], [$incipit->fresh()->status, $m->incipit_text, $m->explicit_text]);
-        $this->assertSame([['آغاز کهنه'], ['انجام تازه']], [array_column($m->metadata['incipits'], 'text'), array_column($m->metadata['explicits'], 'text')]);
+        $this->assertSame([['آغاز کهنه'], ['انجام تازه']], [\App\Support\CopyExcerpts::rowsOf($m, 'incipit')->pluck('text')->all(), \App\Support\CopyExcerpts::rowsOf($m, 'explicit')->pluck('text')->all()]);
 
         // a later change of the same list still stands in the way
         $this->approve($incipit->fresh())->assertRedirect('/admin/suggestions');
@@ -828,47 +831,56 @@ class SuggestionWorkflowTest extends TestCase
         }
     }
 
-    /** Step 14.419: each incipit and explicit of a copy that has several is a field of its own, and one more is added. */
+    /**
+     * Step 14.419: each incipit and explicit of a copy that has several is a field of its own, and one more is added.
+     * Each is a row of text_excerpts, and its field is named by the row (step 14.544).
+     */
     public function test_each_incipit_of_a_copy_is_corrected_removed_or_added_by_itself()
     {
         $first = 'ثنای بیحد و عد ایزدیراست';
         $second = 'قال امیرالمؤمنین اعلم ان حسن الخط';
         $m = $this->manuscript(['incipit_text' => "{$first}\n{$second}", 'explicit_text' => 'تمت الرساله',
             'metadata' => ['incipits' => [['label' => null, 'text' => $first], ['label' => null, 'text' => $second]], 'explicits' => [['label' => null, 'text' => 'تمت الرساله']]]]);
-        $name = fn (string $text) => SuggestionRegistry::quoteItemName('incipit_text', $text);
+        $texts = fn (string $kind) => \App\Support\CopyExcerpts::rowsOf($m->fresh(), $kind)->pluck('text')->all();
+        [$one, $two] = \App\Support\CopyExcerpts::rowsOf($m, 'incipit')->map(fn ($row) => 'excerpt_' . $row->id)->all();
         $edit = fn (string $field, string $value) => $this->postJson('/admin/suggestions/direct-edit', ['type' => 'manuscript', 'id' => $m->id, 'field_name' => $field, 'suggested_value' => $value]);
 
         // two incipits: a button each and one that adds; the one explicit keeps the button of the whole, and can take another
         $this->actingAs($this->admin)->get(route('manuscripts.show', $m))->assertOk()
-            ->assertSee('data-suggest-field="' . $name($first) . '"', false)->assertSee('data-suggest-field="' . $name($second) . '"', false)
+            ->assertSee('data-suggest-field="' . $one . '"', false)->assertSee('data-suggest-field="' . $two . '"', false)
             ->assertSee('data-suggest-field="incipit_new"', false)->assertDontSee('data-suggest-field="incipit_text"', false)
             ->assertSee('data-suggest-field="explicit_text"', false)->assertSee('data-suggest-field="explicit_new"', false);
-        $this->assertSame($second, SuggestionRegistry::currentValue($m, SuggestionRegistry::fieldOf($m, $name($second))));
+        $this->assertSame($second, SuggestionRegistry::currentValue($m, SuggestionRegistry::fieldOf($m, $two)));
+        // a field named by the text, as before step 14.544, still finds its item
+        $this->assertSame($second, SuggestionRegistry::currentValue($m, SuggestionRegistry::fieldOf($m, SuggestionRegistry::quoteItemName('incipit_text', $second))));
 
-        // one corrected: the other stays, and the column follows the list
-        $edit($name($first), 'بسمله ثنای بیحد و عد ایزدیراست')->assertOk();
+        // one corrected: the other stays, the field keeps its name, and the column follows the rows
+        $edit($one, 'بسمله ثنای بیحد و عد ایزدیراست')->assertOk();
         $m->refresh();
-        $this->assertSame(['بسمله ثنای بیحد و عد ایزدیراست', $second], array_column($m->metadata['incipits'], 'text'));
+        $this->assertSame(['بسمله ثنای بیحد و عد ایزدیراست', $second], $texts('incipit'));
         $this->assertSame("بسمله ثنای بیحد و عد ایزدیراست\n{$second}", $m->incipit_text);
-        $edit($name($first), 'دوباره')->assertStatus(422);
+        $edit($one, $second)->assertStatus(422);
 
-        // the second belongs to another record now: emptied, it goes, and the rollback brings it back
-        $edit($name($second), '')->assertOk();
+        // the second belongs to another record now: emptied, it goes, and the rollback brings it back with its id
+        $edit($two, '')->assertOk();
         $m->refresh();
-        $this->assertSame([['بسمله ثنای بیحد و عد ایزدیراست'], 'بسمله ثنای بیحد و عد ایزدیراست'], [array_column($m->metadata['incipits'], 'text'), $m->incipit_text]);
+        $this->assertSame([['بسمله ثنای بیحد و عد ایزدیراست'], 'بسمله ثنای بیحد و عد ایزدیراست'], [$texts('incipit'), $m->incipit_text]);
         $log = AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $m->id)->where('action', 'verify')->latest('id')->first();
         $this->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
-        $this->assertSame(2, count($m->fresh()->metadata['incipits']));
+        $this->assertSame(['بسمله ثنای بیحد و عد ایزدیراست', $second], $texts('incipit'));
+        $this->assertSame("بسمله ثنای بیحد و عد ایزدیراست\n{$second}", $m->fresh()->incipit_text);
+        $this->assertSame([$one, $two], \App\Support\CopyExcerpts::rowsOf($m->fresh(), 'incipit')->map(fn ($row) => 'excerpt_' . $row->id)->all());
 
         // one more explicit added, none twice; a researcher's suggestion of one item is approved the same way
         $edit('explicit_new', 'تمت الرساله')->assertStatus(422);
         $edit('explicit_new', 'تم الکتاب')->assertOk();
-        $this->assertSame(['تمت الرساله', 'تم الکتاب'], array_column($m->fresh()->metadata['explicits'], 'text'));
-        $this->suggest($m, ['field_name' => SuggestionRegistry::quoteItemName('explicit_text', 'تم الکتاب'), 'suggested_value' => 'تم الکتاب بعون الله', 'rationale_citation' => 'خود نسخه'])->assertOk();
+        $this->assertSame(['تمت الرساله', 'تم الکتاب'], $texts('explicit'));
+        $added = 'excerpt_' . \App\Support\CopyExcerpts::rowsOf($m->fresh(), 'explicit')->last()->id;
+        $this->suggest($m, ['field_name' => $added, 'suggested_value' => 'تم الکتاب بعون الله', 'rationale_citation' => 'خود نسخه'])->assertOk();
         $s = $this->pendingFor($m);
         $this->assertSame('تم الکتاب', $s->current_value);
         $this->approve($s)->assertRedirect('/admin/suggestions');
-        $this->assertSame(["تمت الرساله\nتم الکتاب بعون الله", SuggestionRegistry::quoteItemName('explicit_text', 'تم الکتاب بعون الله')], [$m->fresh()->explicit_text, $s->fresh()->field_name]);
+        $this->assertSame(["تمت الرساله\nتم الکتاب بعون الله", $added], [$m->fresh()->explicit_text, $s->fresh()->field_name]);
     }
 
     /** Step 14.415: a work's subject and language are fields, and their links follow the corrected wording. */

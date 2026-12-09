@@ -253,6 +253,17 @@ class MergeComparison
     /** A column of the record; its source values (the bibliography, the Fankha text) are its entries' since step 14.407. */
     private static function read(Model $record, string $column): mixed
     {
+        // a copy's incipits and explicits are its rows (step 14.544): the comparison still sees them as the lists of
+        // its metadata, and a merged list written there becomes the rows again (CopyExcerpts::follow)
+        if ($record instanceof Manuscript && $column === 'metadata') {
+            $metadata = is_array($record->metadata) ? $record->metadata : [];
+            foreach (\App\Support\CopyExcerpts::META as $kind => $key) {
+                $items = array_map(fn ($item) => ['label' => $item['label'], 'text' => $item['text']], SuggestionRegistry::quoteList($record, \App\Support\CopyExcerpts::COLUMNS[$kind]));
+                $items ? $metadata[$key] = $items : $metadata = array_diff_key($metadata, [$key => 0]);
+            }
+
+            return $metadata;
+        }
         if ($record instanceof \App\Models\Work && $column === 'bibliography') {
             return \App\Sources\RecordEntries::bibliographyOf($record);
         }

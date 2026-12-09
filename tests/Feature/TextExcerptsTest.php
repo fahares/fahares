@@ -40,8 +40,11 @@ class TextExcerptsTest extends TestCase
             'incipit_parts' => [['label' => 'جلد دوم', 'text' => 'هذا الجزء الثانی']],
         ]], 'peers' => []], JSON_UNESCAPED_UNICODE));
 
+        // each copy's incipit and explicit is a row of its own (backlog item 177, step 14.544), linked to nothing yet
+        $this->assertSame(6, TextExcerpt::where('owner_type', Manuscript::class)->whereNotNull('text')->count());
         $this->artisan('fahares:fill-text-excerpts', ['--file' => $file])->assertSuccessful();
-        $this->assertSame(0, TextExcerpt::count());
+        $this->assertSame(0, TextExcerpt::where('owner_type', Work::class)->count());
+        $this->assertSame(0, TextExcerpt::whereNotNull('same_as_excerpt_id')->count());
 
         $this->artisan('fahares:fill-text-excerpts', ['--file' => $file, '--apply' => true])->assertSuccessful();
         $this->assertSame(4, TextExcerpt::where('owner_type', Work::class)->where('owner_id', $work->id)->count());
@@ -53,8 +56,9 @@ class TextExcerptsTest extends TestCase
         $this->assertSame('سپاس بی‌حد دوم', $target($glued, 'incipit'));
         $this->assertNull($target($missing, 'incipit'));
         $this->assertNull($target($plain, 'incipit'));
-        // The copy's own text is not touched
+        // The copy's own text is not touched: the link is on its row of that text
         $this->assertSame('برابر 2', $second->fresh()->incipit_text);
+        $this->assertSame('برابر 2', TextExcerpt::where('owner_type', Manuscript::class)->where('owner_id', $second->id)->where('kind', 'incipit')->value('text'));
 
         // The copy's page shows the excerpt it points at, the work's page its numbered and part incipits
         $this->get(route('manuscripts.show', $second))->assertOk()->assertSee('منطبق بر آغاز ۲ (دیباچه) اثر')->assertSee('سپاس بی‌حد دوم')->assertSee('در صفحۀ اثر');
@@ -63,7 +67,7 @@ class TextExcerptsTest extends TestCase
 
         // A second run writes no new rows
         $this->artisan('fahares:fill-text-excerpts', ['--file' => $file, '--apply' => true])->assertSuccessful();
-        $this->assertSame(8, TextExcerpt::count());
+        $this->assertSame(10, TextExcerpt::count());
         @unlink($file);
     }
 

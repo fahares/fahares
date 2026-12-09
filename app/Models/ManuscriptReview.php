@@ -12,7 +12,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ManuscriptReview extends Model
 {
     /** fankha_*: what the check of Fankha's text against its PDF left (step 14.487, FankhaOcrReviewController); a word has no copy */
-    public const TYPES = ['early_shekasteh' => 'شکسته پیش از قرن ۱۱', 'fankha_word' => 'واژۀ نامطمئن فنخا', 'fankha_name' => 'نام نامطمئن فنخا', 'fankha_shelfmark' => 'شمارۀ نسخۀ گرفته‌شده'];
+    public const TYPES = ['early_shekasteh' => 'شکسته پیش از قرن ۱۱', 'fankha_word' => 'واژۀ نامطمئن فنخا', 'fankha_name' => 'نام نامطمئن فنخا', 'fankha_shelfmark' => 'شمارۀ نسخۀ گرفته‌شده',
+        // a Fankha shelfmark the printed catalogue gives another way (step 14.554, backlog item 64; PrintedShelfmarkFix)
+        'printed_shelfmark' => 'شمارۀ نسخه از روی فهرست چاپی'];
 
     public const STATUSES = [
         'open' => 'در انتظار',

@@ -120,6 +120,30 @@ class RebuildCopiesCommandTest extends TestCase
         $this->assertSame('13گ (84-96)', $old['extent_raw']);
     }
 
+    public function test_the_incipits_the_file_gives_become_the_copys_rows()
+    {
+        // step 14.544: the copy holds its incipits as rows; the export's lists are compared with them and written to them
+        $meta = ['incipits' => [['label' => null, 'text' => 'آغاز همسایه']], 'explicits' => [], 'editorial_notes' => [], 'ownership_and_seals' => [], 'catalog_citation' => null, 'residual_notes' => null];
+        $id = $this->copy('12/3', "تهران؛ دانشگاه؛ شماره نسخه: 12/3\nبی‌کا", null, $meta);
+        DB::table('manuscripts')->where('id', $id)->update(['incipit_text' => 'آغاز همسایه']);
+        \App\Support\CopyExcerpts::materialize(Manuscript::find($id));
+        $this->assertSame(['آغاز همسایه'], \App\Support\CopyExcerpts::rowsOf(Manuscript::find($id), 'incipit')->pluck('text')->all());
+        $to = ['incipits' => [['label' => null, 'text' => 'آغاز یکم'], ['label' => 'دیباچه', 'text' => 'آغاز دوم']]] + $meta;
+        file_put_contents($this->file, json_encode(['records' => [$this->record($id, '12/3', [
+            'incipit_text' => ['from' => 'آغاز همسایه', 'to' => "آغاز یکم\nآغاز دوم"],
+            'metadata' => ['from' => $meta, 'to' => $to],
+        ])]], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('fahares:rebuild-copies', ['--file' => $this->file, '--apply' => true])->expectsOutputToContain('Rebuilding 1 copies.')->assertSuccessful();
+
+        $copy = Manuscript::find($id);
+        $this->assertSame(['آغاز یکم', 'آغاز دوم'], \App\Support\CopyExcerpts::rowsOf($copy, 'incipit')->pluck('text')->all());
+        $this->assertSame('دیباچه', \App\Support\CopyExcerpts::rowsOf($copy, 'incipit')[1]->label);
+        $this->assertArrayNotHasKey('incipits', $copy->metadata);
+        $this->artisan('fahares:rebuild-copies', ['--file' => $this->file])->expectsOutputToContain('Would rebuild 0 copies.')->assertSuccessful();
+        \App\Models\TextExcerpt::where('owner_type', Manuscript::class)->where('owner_id', $id)->delete();
+    }
+
     public function test_a_misread_shelfmark_is_corrected_with_its_sort_key()
     {
         $meta = ['incipits' => [], 'explicits' => [], 'editorial_notes' => [], 'ownership_and_seals' => [], 'catalog_citation' => '[ف: 44 - 112]', 'residual_notes' => null];

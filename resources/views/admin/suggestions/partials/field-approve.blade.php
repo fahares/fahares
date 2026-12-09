@@ -64,8 +64,8 @@
                 @endif
             @elseif($field['input'] === 'list')
                 <p class="text-xs text-muted">هر مورد در یک سطر. فهرست فعلی به‌طور کامل جایگزین می‌شود.</p>
-            @elseif($field['input'] === 'quote' && count($target?->metadata[$field['meta_key']] ?? []) > 1)
-                <x-admin.notice tone="warn">این نسخه اکنون {{ $fa(count($target->metadata[$field['meta_key']])) }} مورد ثبت‌شده دارد. با تأیید، همه با همین یک متن جایگزین می‌شوند.</x-admin.notice>
+            @elseif($field['input'] === 'quote' && $target && ($held = count(\App\Suggestions\SuggestionRegistry::quoteList($target, $field['name']))) > 1)
+                <x-admin.notice tone="warn">این نسخه اکنون {{ $fa($held) }} مورد ثبت‌شده دارد. با تأیید، همه با همین یک متن جایگزین می‌شوند.</x-admin.notice>
             @endif
         </div>
 

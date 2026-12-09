@@ -87,6 +87,12 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->avatar_path ? asset('storage/' . $this->avatar_path) : null;
     }
 
+    /** The records and source pages kept on the user's «میز کار» (step 14.551) */
+    public function bookmarks(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
     public function suggestions()
     {
         return $this->hasMany(FieldSuggestion::class);

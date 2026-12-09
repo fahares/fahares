@@ -41,6 +41,9 @@ class EntityRedirect extends Model
             ['entity_type' => $entityType, 'source_id' => $sourceId],
             ['target_id' => $targetId, 'created_at' => now()]
         );
+
+        // 3. The users' bookmarks of the merged record go to the record it went into (step 14.551)
+        Bookmark::moveToTarget($entityType, $sourceId, $targetId);
     }
 
     /**

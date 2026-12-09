@@ -1,0 +1,196 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "ie-dublin-trinity-college",
+  "name": "کالج ترینیتی دوبلین",
+  "city": "دوبلین",
+  "country": "ایرلند",
+  "full_name": "کتابخانۀ کالج ترینیتی دانشگاه دوبلین"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 1993/1",
+   "dimensions": "16×20.5سم",
+   "script_names": "نسخ",
+   "incipit_text": "الهی ما له شعر ساز و باز را فکر تیز لکه نشتر عقلدراز را",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4017",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4017",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4017",
+    "shelfmark": "MS 1993",
+    "collection": "Manuscripts and Archives Research Library",
+    "work_key": "work_9840",
+    "author_key": "person_f1237",
+    "title": "Dīwān-i Gulchīn",
+    "author": "Gulchīn, Pushto poet",
+    "language": "Pushto",
+    "summary": "3 works by 3 authors on the subject of Pushto poetry",
+    "notes": [
+     "Pushto poetry. Written on European paper, watermarked 1874"
+    ],
+    "bibliography": [
+     "Mackenzie no.113"
+    ],
+    "extent": "1a-81b f. 82a-122a f. 122b-136 f. 20.5 16",
+    "hands": [
+     "Naskhi hand"
+    ],
+    "origin": "19th century",
+    "acquisition": "Gift of General Sir Bindon Blood Gregorian.",
+    "source": "\"Manuscript description based on James Fuller Blumhardt and D.N MacKenzie : Catalogue of Pashto manuscripts in the British Isles, 1965\".",
+    "subjects": [
+     "Pushto poetry"
+    ]
+   },
+   "work": {
+    "title": "دیوان گلچین",
+    "author_name": "گلچین",
+    "language": "پشتو",
+    "transliteration": "dīvān-e golčīn",
+    "key": "fihrist:work_9840",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 1993/2",
+   "dimensions": "16×20.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4017",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4017",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4017",
+    "shelfmark": "MS 1993",
+    "collection": "Manuscripts and Archives Research Library",
+    "work_key": "work_20406",
+    "author_key": "person_f5495",
+    "title": "Munājāt",
+    "author": "Ḥāfiẓ, Pushto poet",
+    "language": "Pushto",
+    "summary": "3 works by 3 authors on the subject of Pushto poetry",
+    "notes": [
+     "Pushto poetry"
+    ],
+    "bibliography": [
+     "Mackenzie no.113"
+    ],
+    "extent": "1a-81b f. 82a-122a f. 122b-136 f. 20.5 16",
+    "hands": [
+     "Naskhi hand"
+    ],
+    "origin": "19th century",
+    "acquisition": "Gift of General Sir Bindon Blood Gregorian.",
+    "source": "\"Manuscript description based on James Fuller Blumhardt and D.N MacKenzie : Catalogue of Pashto manuscripts in the British Isles, 1965\".",
+    "subjects": [
+     "Pushto poetry"
+    ]
+   },
+   "work": {
+    "slug": "مناجات-80069",
+    "method": "fihrist_key",
+    "via_record": "manuscript_5147"
+   }
+  },
+  {
+   "shelfmark": "MS 1993/3",
+   "dimensions": "16×20.5سم",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4017",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4017",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4017",
+    "shelfmark": "MS 1993",
+    "collection": "Manuscripts and Archives Research Library",
+    "work_key": "work_20889",
+    "author_key": "person_f646",
+    "title": "Ghazal",
+    "author": "Banūrī, Pushto poet",
+    "language": "Pushto",
+    "summary": "3 works by 3 authors on the subject of Pushto poetry",
+    "notes": [
+     "Pushto poetry"
+    ],
+    "bibliography": [
+     "Mackenzie no.113"
+    ],
+    "extent": "1a-81b f. 82a-122a f. 122b-136 f. 20.5 16",
+    "hands": [
+     "Naskhi hand"
+    ],
+    "origin": "19th century",
+    "acquisition": "Gift of General Sir Bindon Blood Gregorian.",
+    "source": "\"Manuscript description based on James Fuller Blumhardt and D.N MacKenzie : Catalogue of Pashto manuscripts in the British Isles, 1965\".",
+    "subjects": [
+     "Pushto poetry"
+    ]
+   },
+   "work": {
+    "title": "غزل",
+    "author_name": "بنوری",
+    "language": "پشتو",
+    "transliteration": "qazal",
+    "key": "fihrist:work_20889",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 2018b",
+   "folios": 32,
+   "dimensions": "10×20سم",
+   "script_names": "نسخ",
+   "incipit_text": "پس له حمد له صلوت دا رنګ وایم زه وتات",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4018",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4018",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4018",
+    "shelfmark": "MS 2018b",
+    "collection": "Manuscripts and Archives Research Library",
+    "work_key": "work_7041",
+    "author_key": "person_f2399",
+    "title": "Rashīd al-bayān",
+    "author": "Mullā ʻAbd al-Rashīd, active in 1716",
+    "language": "Pushto",
+    "summary": "1 copy of Rashīd al-bayān by Mullā ʻAbd al-Rashīd, active in 1716",
+    "notes": [
+     "A manual of religious instruction in verse"
+    ],
+    "bibliography": [
+     "Mackenzie no.37"
+    ],
+    "extent": "32 f. 20 10",
+    "hands": [
+     "Naskhi hand"
+    ],
+    "origin": "19th century",
+    "acquisition": "Gift of Colonel H.F. Smyth Gregorian.",
+    "source": "\"Manuscript description based on James Fuller Blumhardt and D.N MacKenzie : Catalogue of Pashto manuscripts in the British Isles, 1965\".",
+    "subjects": [
+     "Pushto poetry",
+     "Islam--Doctrines"
+    ]
+   },
+   "work": {
+    "slug": "رشید-البیان-73133",
+    "method": "fihrist_key",
+    "via_record": "manuscript_8384"
+   }
+  }
+ ]
+}
