@@ -41,6 +41,9 @@ final class Permissions
         // Backlog item 149: a copy the catalogues do not list, from what a researcher saw
         'manuscripts.create' => ['review', 'ساختن رکورد نسخه و اثر', 'ساختن رکورد نسخه‌ای که در فهرست‌ها نیامده است، زیر اثری موجود، اثری تازه یا بی‌عنوان، و ساختن اثر تازه بی نسخه؛ از لاگ ممیزی بازگرداندنی است.', []],
         'catalog_refs.review' => ['review', 'نشانی‌های خودکار فهرست', 'تأیید و رد نشانی‌ها و داده‌های هوشواره، در پنل و در صفحه‌های سایت.', ['editor']],
+        // Backlog item 118: readers' public notes on pieces of the sources' text (step 14.582)
+        'notes.publish' => ['review', 'انتشار یادداشت بی‌داوری', 'یادداشت عمومی روی متن منابع، بی‌آنکه داوری شود، بی‌درنگ منتشر می‌شود.', ['editor']],
+        'notes.review' => ['review', 'داوری یادداشت‌های عمومی', 'انتشار یا رد یادداشت‌های عمومی دیگران روی متن منابع، و برداشتن یادداشت منتشرشده از نمایش.', ['editor']],
         'source_entries.edit' => ['review', 'اصلاح متن مأخذ', 'ویرایش متن مدخل‌های مأخذ و فهرست چاپی.', ['editor']],
         'people.edit' => ['data', 'ویرایش اشخاص', 'فهرست، جست‌وجو و ویرایش مشخصات اشخاص، و ساختن شخص تازه.', ['editor']],
         'people.merge' => ['data', 'ادغام اشخاص', 'ادغام دو شخص، از پنل یا از راه پیشنهاد.', ['editor']],

@@ -17649,3 +17649,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - خشک و اجرا: «4219 copies made (2669 under new works, 2316 works)». اجرای دوم: «0 copies made, 4219 unchanged».
   - `--undo`: «undo: 4219 copies». نسخه‌های کتابخانه از ۴٬۲۲۰ به ۱ رسید (نسخۀ Fihrist)، و آثار از ۸۸٬۰۳۹ به ۸۵٬۷۲۳ (همان ۲٬۳۱۶).
 - تولید: پس از بوسنی، `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-vienna.json`.
+
+### گام ۱۴.۵۸۲: یادداشت عمومی (`notes.public_status`) و `NoteReviewController`
+- **migration ‏`2026_12_10_100001`:**
+  - به `notes` این ستون‌ها افزوده شد: `public_status` (تهی، `pending`، `published` یا `rejected`؛ نمایه‌دار)، `credit_name`، `held_credit_name`، `published_at`، `reviewed_by`، `reviewed_at` و `review_note`.
+  - `notes.publish` و `notes.review` به نقش `editor` داده می‌شوند، اگر آن نقش در `role_permissions` سطری داشته باشد. سپس `Permissions::flush()`.
+- **`Note::makePublic($user, $name)`:**
+  - نام را با `HeldCredit::columns` می‌گذارد.
+  - با `notes.publish` وضعیت `published` می‌شود، وگرنه `pending`، و به دارندگان `notes.review` اعلان `notes.pending` می‌رود.
+  - پس از ویرایش متن یا عنوان یادداشت عمومی هم صدا زده می‌شود.
+  - `HeldCredit::release` نام‌های نگه‌داشتۀ یادداشت‌ها را هم آزاد می‌کند.
+- **مسیرها:**
+  - `PATCH /my/desk/notes/{note}/public` (`NotesController::publicity`): یادداشت بی تکۀ متن ۴۲۲ می‌دهد. برداشتن آخرین پیوند تکه‌دار، یادداشت را خصوصی می‌کند.
+  - `POST /my/desk/notes` حالا `public` و `credit_name` هم می‌گیرد.
+  - پنل: `GET /admin/notes` و `POST /admin/notes/{note}/review` (`decision`: `publish` یا `reject`، و `review_note`)، با `can:notes.review`. اعلان `notes.reviewed` به نویسنده می‌رود.
+- **`<x-text-notes>`:**
+  - برای مهمان هم رندر می‌شود.
+  - یادداشت‌های خود خواننده را با وضعیتشان می‌آورد، و تا ۲۰۰ یادداشت منتشرشدۀ دیگران را که `lost` نیستند.
+  - نشان یادداشت دیگران `desk-mark--public` است.
+  - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
+- **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).

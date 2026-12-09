@@ -649,3 +649,6 @@ body {
     border-radius: 2px;
 }
 .desk-mark:hover, .desk-mark--on { background: color-mix(in srgb, var(--color-gold, #c9a24a) 50%, transparent); }
+/* another reader's published note on the text (step 14.582) */
+.desk-mark--public { background: color-mix(in srgb, #3f8f8a 14%, transparent); border-bottom: 2px dotted #3f8f8a; }
+.desk-mark--public:hover, .desk-mark--public.desk-mark--on { background: color-mix(in srgb, #3f8f8a 30%, transparent); }
