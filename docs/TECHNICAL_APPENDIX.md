@@ -17161,3 +17161,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
 - **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
 
+### گام ۱۴.۵۶۷: گزینۀ `volume_map` شکل ارجاع
+- **[BibliographyLinks::link](../app/Support/BibliographyLinks.php):** اگر شکل ارجاع `volume_map` داشته باشد (`{"12": [9], "13": [10, 11, 12]}`)، عدد ارجاع شده کلید این جدول است. این عدد در ترتیب پیش‌فرض عدد دوم است، و با `volume_first` عدد اول.
+  - از جلدهای آن کلید، تنها جلدی پذیرفته می‌شود که صفحه را دارد. مرز صفحه‌ها از `viewer`، `text` یا `plain` منبع می‌آید.
+  - اگر هیچ جلدی یا بیش از یک جلد صفحه را داشته باشد، چیزی خوانده نمی‌شود.
+  - شمارۀ جلد خود منبع در این حالت به کار نمی‌رود.
+  - «همان‌جا» پس از آن هم همین‌گونه خوانده می‌شود.
+- **[CitationForms::READING](../app/Sources/CitationForms.php):** `volume_map` افزوده شد.
+- **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
+- **آزمون:** `CitationVolumeMapTest`.
+

@@ -474,6 +474,18 @@ class BibliographyLinks
     /** Fankha writes «page/volume»; the reverse order is accepted only when it is the one that fits. */
     private static function link(string $key, int $first, int $second): ?array
     {
+        // a source whose cited number is not its volume but a part of the site's volumes (volume_map, step 14.567):
+        // Monzavi's «طبقات 488/12» is page 488 of the twelfth century, the site's volume 9; of a century in several
+        // volumes, the one whose pages hold the page
+        if ($map = self::sources()[$key]['volume_map'] ?? null) {
+            [$n, $page] = empty(self::sources()[$key]['volume_first']) ? [$second, $first] : [$first, $second];
+            // the bounds of what the site shows of it: images, text, or only the pages its volumes have
+            $bounds = self::sources()[$key]['viewer'] ?? self::sources()[$key]['text'] ?? self::sources()[$key]['plain'] ?? [];
+            $holding = array_values(array_filter((array) ($map[$n] ?? []), fn ($v) => isset($bounds['last_pages'][$v])
+                && $page >= ($bounds['first_pages'][$v] ?? 1) && $page <= $bounds['last_pages'][$v]));
+
+            return count($holding) === 1 ? self::pageLink($key, (int) $holding[0], $page) : null;
+        }
         // a source cited «volume/page» (the Masjid-e A'zam catalogue's «مرعشی 16/ 275», step 14.504): that order only
         if (! empty(self::sources()[$key]['volume_first'])) {
             return ($volume = self::volume($key, $first)) ? self::pageLink($key, $volume, $second) : null;
