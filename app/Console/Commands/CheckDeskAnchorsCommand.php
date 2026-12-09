@@ -30,7 +30,7 @@ class CheckDeskAnchorsCommand extends Command
                     }
                     foreach ($group as $link) {
                         $checked++;
-                        $isLost = ! TextAnchor::found($link->quote, $text);
+                        $isLost = ! TextAnchor::found($link->quote, $text, $link->prefix, $link->suffix);
                         if ($isLost !== $link->lost) {
                             $link->update(['lost' => $isLost]);
                             $isLost ? $lost++ : $found++;

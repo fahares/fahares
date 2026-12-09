@@ -112,6 +112,24 @@ class NotesController extends Controller
         return $this->json($note);
     }
 
+    /**
+     * A new place for the piece of text a note is on, chosen by its writer when the old one is no longer found
+     * (step 14.589). A public note goes to review again, as after an edit.
+     */
+    public function reanchor(Request $request, Note $note, NoteLink $link): JsonResponse
+    {
+        $this->own($request, $note);
+        abort_unless($link->note_id === $note->id && $link->quote !== null, 404);
+        $anchor = $this->anchor($request, $link->linkable ?? abort(404));
+        abort_unless($anchor, 422);
+        $link->update($anchor + ['lost' => false]);
+        if ($note->public_status) {
+            $note->makePublic($request->user(), $note->credit_name ?? $note->held_credit_name);
+        }
+
+        return $this->json($note);
+    }
+
     /** Takes a link off; a link of the text comes back as long as its address is in the text. */
     public function unlink(Request $request, Note $note, NoteLink $link): JsonResponse
     {

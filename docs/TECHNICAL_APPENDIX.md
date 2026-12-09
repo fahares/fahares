@@ -17605,3 +17605,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نشان یادداشت دیگران `desk-mark--public` است.
   - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
 - **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
+
+### گام ۱۴.۵۸۹: `TextAnchor::locate`، `NotesController::reanchor` و `NoteReviewController::suggest`
+- **`TextAnchor::locate($quote, $text, $prefix, $suffix)`:**
+  - جای تکه را به‌صورت `[start, end)` در متن تاشده برمی‌گرداند. `found()` همین را به کار می‌برد.
+  - سه گام دارد:
+    1. خود تکه، در جایی که پیش و پسش بیشترین هم‌خوانی را با `prefix` و `suffix` دارد؛
+    2. آنچه میان `prefix` و `suffix` است، اگر هر دو دست‌کم ۸ حرف باشند و درازای میانشان میان نیم و یک‌ونیم برابر تکه باشد؛
+    3. پنجره‌ای به درازای تکه که Dice دوحرفی‌اش بیشترین است، دست‌کم `LIKENESS` (۰٫۷۵)، برای تکه‌های دست‌کم ۱۲ حرفی. جست‌وجو نخست با گام یک‌دهم تکه است، سپس حرف‌به‌حرف در پیرامون بهترین جا.
+  - `find()` در `resources/js/text-anchor.js` همین الگوریتم است. `desk:check-anchors` حالا `prefix` و `suffix` را هم می‌دهد.
+- **`PATCH /my/desk/notes/{note}/links/{link}/anchor`** (`desk.notes.reanchor`): لنگر تازه را با همان اعتبارسنجی `anchor` می‌گیرد و `lost` را برمی‌دارد. یادداشت عمومی را با `makePublic` دوباره به داوری می‌فرستد.
+  - در مؤلفه، یادداشت‌های خود خواننده `link` (شناسۀ `note_links`) دارند. حالت `moving` برچسب دکمۀ انتخاب را عوض می‌کند و `start()` را به `move()` می‌برد.
+- **`POST /admin/notes/{note}/suggest`** (`admin.notes.suggest`):
+  - هم `notes.review` لازم است و هم `suggestions.review`.
+  - `type` یکی از `source`، `manuscript`، `work` یا `person` است، و `ref` با `Admin\SuggestionController::recordId` خوانده می‌شود.
+  - `FieldSuggestion` با `kind=note` و `field_name=observation` ساخته می‌شود. `payload.text` عنوان و متن یادداشت است، همراه با نقل تکه. `rationale_citation` عنوان و صفحۀ منبع و نشانی آن است. `credit_name` و `held_credit_name` از یادداشت می‌آیند، و `payload.from_note` شناسۀ یادداشت است.
+  - کارت یادداشت در صف، پیشنهادهای ساخته‌شده از آن را نشان می‌دهد.
+- **آزمون‌ها:** دو آزمون تازه در `tests/Feature/PublicTextNotesTest.php`.
+
