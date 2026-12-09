@@ -17362,3 +17362,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **[CitationForms::READING](../app/Sources/CitationForms.php):** `volume_map` افزوده شد.
 - **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
 - **آزمون:** `CitationVolumeMapTest`.
+
+### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
+- **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
+  - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
+  - معجم التراث الکلامی: `{volumes, pairs_after_name, volume_first}`.
+  - با اجرای دوباره چیزی تغییر نمی‌کند. کد تغییری ندارد.
+- **سنجش:**
+  - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
+  - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
+  - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
+
