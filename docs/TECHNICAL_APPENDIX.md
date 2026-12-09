@@ -16819,4 +16819,28 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کپی محلی:** `fahares-db-20261205-205536`. ترینیتی و سنت اندروز روی آن وارد شدند و `works.tsv`، `people.tsv` و `site-copies.tsv` (۴٬۰۸۸) از آن گرفته شدند.
 - **تمرین:** خشک «create: 1618 copies (878 under existing works, 740 under new works, 700 works)». اجرا «1618 copies made». خشک دوم «1618 unchanged». `--undo`: «library removed».
 - **لوگو:** `../fahares-sources/library-logos/manchester.png` از `https://assets.manchester.ac.uk/corporate/images/design/logo-university-of-manchester.png`. PNG ۲۰۶×۸۶ و بزرگ‌ترش در سایت نیست (اصل در `originals/manchester-dl/`).
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-manchester.json --dry-run < /dev/null` و بی آن.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `3a3db715`):**
+  - پشتیبان `~/backups/before_step14540_20261209_1802.sql.gz` از کانتینری که با `MARIADB_DATABASE=default` برگزیده شد (`ywghcqimp5628ge4tygusi8q`): ۴۵۲٬۲۵۸٬۹۶۸ بایت، «Database: default»، «Dump completed»، md5 `bac4f9546103cef6d28a5cd4f8a5ead9`.
+  - خشک «create: 1618 copies (878 under existing works, 740 under new works, 700 works)»، برابر تمرین. `via_record` همۀ اثرهای ساختۀ ورودهای پیشین را یافت. اجرا: ssh را سرور بست (خروج ۲۵۵) و فرمان در کانتینر ادامه یافت. `prod-run --wait` پس از آن «1618 unchanged» داد.
+  - کتابخانه #۱۰۵۹، لوگو `libraries/logos/library_1059_1796827883.png`.
+
+### گام ۱۴.۵۴۱: کتابخانۀ دانشگاه کمبریج (`fihrist-cambridge.json`)
+- **پرونده‌ها:** `../fahares-sources/fihrist/cambridge/` (۳٬۱۰۸ XML از `collections/cambridge university/`، commit `53baa404`). مخزن دوباره گرفته شد، چون پوشۀ موقت پاک شده بود. همچنین `cambridge-latin-titles.tsv` و `-fa.tsv`، و `overrides-cambridge.tsv` (۳۶).
+- **کتابخانه:** `uk-cambridge-university-library`، «دانشگاه کمبریج»، کمبریج، «کتابخانۀ دانشگاه کمبریج».
+- **`parse_tei.py`:** با `--parents`. رکوردی که `msContents` ندارد اکنون قلمی نمی‌دهد، و پیش‌تر خواننده را می‌شکست. ۴٬۷۹۰ قلم در ۳٬۰۹۸ رکورد آمد.
+- **`shelfmark()`:** «Add_3290» و «Or_1» ← «Add. 3290» و «Or. 1». دو رکورد شمارۀ جلد بعد را دارند: `manuscript_15322` (پروندۀ Add_1995، که «Add_1996» دارد) ← «Add. 1995»، و `manuscript_15266` (Or_1140) ← «Or. 1140». پس از این، همۀ شماره‌ها یکتا هستند.
+- **عنوان لاتین (۱٬۵۳۲):**
+  - ۴۸۴ سطرِ `syc`، `gez`، `syr`، `en` و زبان‌های دیگر با `split_latin.py` توضیح ساده گرفتند («[متن سریانی: عنوان]»، با یادداشت `mechanical`).
+  - ۱٬۰۵۰ سطرِ دیگر را دو زیرعامل (Sonnet) پیش‌نویس کردند، و حاصل در یک پرونده آمد: ۹۶ `title`، ۱٬۴۲۹ `description` و ۷ `unsure`.
+  - بازبینی تنها نمونه‌ای بود.
+- **`build.sh`:** منچستر به نقشۀ کلید رفت. منچستر روی کپی محلی وارد شد، و `works.tsv`، `people.tsv` و `site-copies.tsv` (۵٬۷۰۶) از آن گرفته شدند.
+- **تطبیق:**
+  - **زیر اثر موجود (۱٬۸۰۶):** ۱٬۳۲۹ کلید، ۲۷۰ عنوان و مؤلف، ۸۴ واژه‌ها، ۵۷ تنها عنوان، ۳۵ دیگر و ۳۱ دستی.
+  - **زیر اثر تازه (۲٬۹۸۴، در ۲٬۸۳۴ اثر):** ۱٬۴۳۶ توضیح، ۱٬۳۲۲ بی‌همتا، ۱۱۵ مؤلف دیگر، ۸۱ چندنامزدی، ۲۵ عنوانِ عام و ۵ دستی.
+- **`overrides-cambridge.tsv`:**
+  - **کلید نادرست:** D. 21/13 «لوامع» جامی ← `lavame-o-anvar-el-kasf-va-s-sohud-ala-qolub-e-arbab-ez-zowq-va-l-jud-v27-1179` (کلید آن را به «لوایح» داده بود). `new` برای Ff. 1.2 و Ff. 6.40 «حكايات»، G. 11/2 «عجائب الاشياء»، K. 6/2 «عجائب المخلوقات» طوسی و Or. 1510/5 «زبدة الحقائق».
+  - **`strict_near.py`:** ۳۹ نامزد آمد و ۳۰ پذیرفته شد، از جمله «غرر الحكم» (۲)، «نسمة السحر» (۳)، «ولدنامه» (۳)، «معدن الشفاء سکندرشاهی» (۳)، «لیلی و مجنون» مکتبی و «مجالس العشاق». نُه نامزد که تنها یک واژۀ نام مؤلفشان یکی بود رد شدند: «ظفرنامه» شامی (۳)، «شرح مثنوی» ایوب پارسا، «رسالة»، «صلاة»، «ديوان» حاجری، «طریقت نامه» و «عشق نامه».
+  - بازبینی «القرآت» (Add. 1134 تا 1150، زیر قرآن با کلید) و بیشتر عنوان‌های نزدیک برای مصرف کمتر انجام نشد.
+- **تمرین (کپی محلی، با منچستر):** خشک «create: 4790 copies (1806 under existing works, 2984 under new works, 2834 works)». اجرا «4790 copies made» در ۴ دقیقه و ۲۲ ثانیه. خشک دوم «4790 unchanged». کمبریج در کپی ماند.
+- **لوگو:** `../fahares-sources/library-logos/cambridge.png` از `https://assets.webplatform.apps.cam.ac.uk/v1-latest/images/logo/ucam-logo-colour-text-black.svg`، با Chrome بی‌سر به PNG شفاف و سپس بریده، ۱۴۰۰×۲۹۱ (اصل در `originals/cambridge-dl/`).
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-cambridge.json --dry-run < /dev/null` و بی آن. این اجرا حدود ۵ دقیقه یا بیشتر طول می‌کشد، پس با `--wait` در پس‌زمینه اجرا شود.
