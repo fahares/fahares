@@ -17009,7 +17009,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`strict_near.py`:** ۱۸ نامزد آمد و ۱۵ پذیرفته شد، مانند «تجارب الأمم»، «قمع النفوس» (۲)، «جهان دانش» و «لطائف المنن». سه نامزد رد شد: «غزليات» هلالی، «أنیس الطالبین» و «تاج القصص».
 - **تمرین (کپی محلی، با بریتیش لایبرری):** خشک «create: 7110 copies (3002 under existing works, 4108 under new works, 3780 works)». اجرا «7110 copies made». خشک دوم «7110 unchanged». آکسفورد در کپی ماند.
 - **لوگو:** `../fahares-sources/library-logos/oxford.png` از `https://www.bodleian.ox.ac.uk/sites/default/files/bodreader/site-logo/bod-logo-website.png`. لوگو سفید بود، پس رنگ‌هایش وارونه شد (`-channel RGB -negate`). PNG ۳۲۱×۱۱۵ با زمینۀ شفاف، و بریده ۳۱۴×۸۸ (اصل در `originals/oxford-dl/`).
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run --wait` در پس‌زمینه: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-oxford.json --dry-run < /dev/null` و بی آن. این اجرا حدود یک ساعت در کانتینر طول می‌کشد.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، با انتشار batch416):**
+  - پشتیبان `~/backups/before_step14547_20261209_2047.sql.gz` (۴۵۶٬۶۱۴٬۳۷۰ بایت، «Database: default»، md5 `370b8dfd9f8556dac366abbd54e432ea`).
+  - خشک «create: 7110 copies (3002 under existing works, 4108 under new works, 3780 works)»، برابر تمرین. اجرا از ۲۰:۵۲. ssh زود بسته شد و فرمان تا حدود ۲۲:۱۰ در کانتینر کار کرد. خشک بعدی «7110 unchanged» داد.
+  - کتابخانه #۱۰۶۲. لوگو `1062-oxford.png` همراه لوگوهای گام‌های ۱۴.۵۵۵ و ۱۴.۵۵۸ ثبت شد (۳۱۴×۸۸).
 
 ### گام ۱۴.۵۴۸: `UnionLines` و `UnionLineResolver` (سطرهای نسخۀ دنا)
 - **[UnionLines](../app/Support/PageLinks/UnionLines.php):** متن صفحه را به ترتیب می‌خواند. سرمدخل `•\s*title\s*/` است. سطر نسخه `(city - library ش: shelf)` است، و «(ایران - مشهد - رضوی ش: …)» به `مشهد|رضوی` خوانده می‌شود.
@@ -17167,7 +17170,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تطبیق:** ۹۶ نسخه زیر اثر موجود و ۵۱ نسخه زیر اثر تازه. برای ۱۴۷ نسخه، بازبینی دستیِ تطبیق‌ها انجام نشد.
 - **تمرین (کپی محلی):** هر چهارده «copies made» و سپس «unchanged». مجموعه‌ها در کپی ماندند.
 - **لوگوها:** هنوز گرفته نشده‌اند.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `d0a1bb13`):**
+  - پشتیبان `~/backups/before_step14555_20261209_2220.sql.gz` (۴۷۰٬۱۹۷٬۳۶۰ بایت، «Database: default»، md5 `d8abf13cb89670642a6a6cb68d5a1f98`). همین پشتیبان برای گام‌های ۱۴.۵۵۶ و ۱۴.۵۵۸ هم بود.
+  - خشک هر چهارده پرونده برابر تمرین بود. ورود در یک `prod-run` انجام شد، و ssh پیش از پایان بسته شد. خشک بعدی برای همه «unchanged» داد.
+  - کتابخانه‌ها #۱۰۶۳ تا #۱۰۷۶.
+  - **لوگوها:** یک زیرعامل (Sonnet) آن‌ها را از سایت‌های خود نهادها گرفت (`../fahares-sources/library-logos/new-logos-14555-14558.tsv`، اصل‌ها در `originals/<key>-dl/`) و همه بازبینی شد. `register_14555_14558.php` و `map.tsv` آن‌ها را با `tar | prod-run` و `storeLogo` ثبت کردند، ۲۸ لوگو همراه بادلیان. ترینیتی هال و لستر پشت Cloudflare بودند و گرفته نشدند.
 - **اجرای تولید (۱۸ آذر ۱۴۰۵، پس از انتشار `24c0d4ac`، به تأیید کاربر «پس از انتشار خودت اجرا کن»، با `prod-run`):**
   - اجرای آزمایشی هر دو برابر تمرین بود.
   - **پشتیبان:** همۀ ردیف‌های `sources` (۲۹۳)، `source_volumes` (۱٬۴۹۲) و `catalog_volumes` (۴۷۷)، در `../fahares-sources/backups/step13/step14_549_sources_volumes_before.json` (md5 `6054279168812b77613e6ef0549aa5e7`).
@@ -17190,7 +17197,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `strict_near.py` تنها یک نامزد آورد، «قصيدة» ابن جماعه، که رد شد.
 - **تمرین (کپی محلی):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)». اجرا «243 copies made». خشک دوم «243 unchanged».
 - **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `d0a1bb13`):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)»، و سپس اجرا. خشک بعدی «243 unchanged» داد. کتابخانه #۱۰۷۷. لوگو `wellcome.png` جداگانه با همان اسکریپت ثبت شد (۱۳۳۲×۴۴۰).
 
 ### گام ۱۴.۵۵۷: `Num` و `LocalDate`
 
@@ -17226,7 +17233,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نخستین تمرین، بی `reuse_key`، برای «فصول أبقراط» (`work_7773`) پنج اثر ساخت. پس از بازگردانی و تمرین دوباره، `work_7773` یک اثر و ۵ نسخه دارد، `work_20969` (ابن قف) یک اثر و ۶ نسخه، و `work_20540` (کیلانی) یک اثر و ۲ نسخه.
   - روی هم ۶۹ نسخه ساخته شد. مجلس (۲) و مرعشی (۱) مأخذ گرفتند، و کمبریج Dd. 12.1/6 مأخذ Fihrist را از پیش داشت.
 - **لوگوها:** برای ۲۳ کتابخانۀ تازه هنوز گرفته نشده‌اند.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-hip-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `d0a1bb13`):**
+  - خشک ۲۸ پرونده بی «Not on the site» بود: `reuse_key` و `via_record` همۀ اثرها را یافتند.
+  - اجرا: ۶۹ نسخه ساخته شد. مجلس (۲) و مرعشی (۱) «given their entry in the source» گرفتند، و کمبریج «unchanged» ماند.
+  - کتابخانه‌های تازه #۱۰۷۷ به بعد.
+  - **لوگو:** شانزده کتابخانه. گرفته نشد: سلیمانیه، کوپرولو، بایزید و دارالکتب (TLS از این ماشین)، دانشگاه استانبول (دیوار آتش)، ملبورن (Cloudflare)، و سالم و مراغه (بی لوگوی رسمی). برای گوتا لوگوی دانشگاه ارفورت، برای بینکی «Yale Library»، و برای معهد التراث لوگوی دانشگاه حلب آمد.
+  - صفحۀ `/sources/fihrist`: ۵۰ کتابخانه و ۲۲٬۹۸۶ نسخه.
 - **اجرا در پروداکشن (۱۸ آذر ۱۴۰۵، ساعت ۲۰:۴۸، پس از انتشار، با تأیید کاربر):**
   - اجرای آزمایشی همان شمارش رونوشت محلی را داد و هیچ نسخه‌ای کنار نماند.
   - **پشتیبان:** همۀ ۲٬۶۲۷ ردیف `manuscript_reviews` پیش از اجرا، درون `prod-run`، در `fahares-sources/backups/step13/step14_554_manuscript_reviews_before_20261209.json.gz` (md5 `1a35c8b0…`).
