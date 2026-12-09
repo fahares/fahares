@@ -91,4 +91,26 @@ class DhariaLibraryCatalogueTest extends TestCase
         $this->assertSame([[1, 187]], $cites('در فهرست سپهسالار 1: 187 بنام رساله در قرائت'));
         $this->assertSame([], $cites('سپه 3: 2'));
     }
+
+    /**
+     * Step 14.590: a bare page is a page of the one volume that holds it only when every volume's pages are known; of a
+     * catalogue with two of its fourteen volumes ranged, «مشترک پاکستان 11-747» is no page of volume 5.
+     */
+    public function test_a_bare_page_needs_every_volume_ranged()
+    {
+        $citing = Source::create(['code' => 'golpaygani-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست گلپایگانی']);
+        $pakistan = Source::create(['code' => 'pakistan-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مشترک پاکستان', 'volumes_count' => 14]);
+        SourceVolume::create(['source_id' => $pakistan->id, 'volume_number' => 3, 'facsimile_code' => 'pakistan', 'page_first' => 1210, 'page_last' => 2133]);
+        SourceVolume::create(['source_id' => $pakistan->id, 'volume_number' => 5, 'facsimile_code' => 'pakistan', 'page_first' => 1, 'page_last' => 921]);
+        SourceCitationForm::create(['cited_source_id' => $pakistan->id, 'citing_source_id' => $citing->id, 'context' => 'page_text',
+            'names' => ['مشترک پاکستان'], 'options' => ['volumes' => 14]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'golpaygani-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([[5, 39]], $cites('فهرست مشترک پاکستان ۳۹/۵'));
+        $this->assertSame([], $cites('فهرست مشترک پاکستان ۱۱-۷۴۷'));
+        $this->assertSame([], $cites('مشترک پاکستان ۳۹-۴۰'));
+    }
 }

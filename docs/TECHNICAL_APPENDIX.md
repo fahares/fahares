@@ -17635,3 +17635,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
 - **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
+
+### گام ۱۴.۵۹۰: شکل‌های ارجاع فهرست مسجد اعظم؛ `volumeOfColumn`
+- **داده:** [citation_forms_masjid_azam_step14_590.php](../database/data/citation_forms_masjid_azam_step14_590.php) دو شکل `page_text` می‌سازد، برای `monzavi-nuskhe` و `catalogue-0305e021af80`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **`BibliographyLinks::volumeOfColumn()`، شاخۀ `viewer`:**
+  - اگر شمار جلدهای بازه‌دار کمتر از `volumes` باشد، null برمی‌گرداند.
+  - در غیر این صورت جلد را تنها وقتی برمی‌گرداند که فقط یک جلد صفحه را در بر بگیرد.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_a_bare_page_needs_every_volume_ranged`.
+

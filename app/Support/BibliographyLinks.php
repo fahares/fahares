@@ -581,16 +581,14 @@ class BibliographyLinks
         if ($viewer && self::sources()[$key]['volumes'] === 1) {
             return $column >= ($viewer['first_pages'][1] ?? 1) && $column <= ($viewer['last_pages'][1] ?? 0) ? 1 : null;
         }
-        if (empty($viewer['first_pages'])) {
+        // only when every volume's pages are known and one of them holds the page: of the Pakistan union catalogue, with
+        // two of its fourteen volumes ranged, «مشترک پاکستان 11-747» is not page 11 of volume 5 (step 14.590)
+        if (empty($viewer['first_pages']) || count($viewer['last_pages']) < self::sources()[$key]['volumes']) {
             return null;
         }
-        foreach ($viewer['last_pages'] as $volume => $last) {
-            if ($column >= ($viewer['first_pages'][$volume] ?? 1) && $column <= $last) {
-                return $volume;
-            }
-        }
+        $holding = array_keys(array_filter($viewer['last_pages'], fn ($last, $v) => $column >= ($viewer['first_pages'][$v] ?? 1) && $column <= $last, ARRAY_FILTER_USE_BOTH));
 
-        return null;
+        return count($holding) === 1 ? $holding[0] : null;
     }
 
     /** The source whose name ends the text before a number, with at most «:»، «،» or «(چاپ استانبول)» between. */
