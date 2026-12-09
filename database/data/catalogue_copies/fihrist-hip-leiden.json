@@ -1,0 +1,60 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "nl-leiden-university",
+  "name": "کتابخانۀ دانشگاه لیدن",
+  "city": "لیدن",
+  "country": "هلند",
+  "full_name": "کتابخانۀ دانشگاه لیدن"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Or. 58",
+   "folios": 56,
+   "lines": 23,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_6015",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_6015",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_6015",
+    "shelfmark": "Or. 58",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7762",
+    "author_key": "person_f5685",
+    "title": "Means to Arrive at the Questions about the Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Leiden University Library.",
+     "Since it is a gloss, it is not clear whether it contains all of al-Kīshī ’s text. The aphorisms are not cited verbatim, and commentaries on several aphorisms are omitted. The copy is wrongly labeled as a commentary by al-Kīlānī on the title page. This is a collection of ‘Abd al-Raḥmān al-Ṭabīb ’s glosses (ḥawāshi) on ‘Izz al-Dīn Ibrāhīm al-Kīshī ’s commentary on the Aphorisms. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 1b; Bk2: 9b; Bk3: 22a; Bk4: 32a; Bk5: 41a; Bk6: 48a; Bk7: 54b."
+    ],
+    "bibliography": [
+     "Petrus Voorhoeve 1980, 85"
+    ],
+    "extent": "56 leaves (ff. 1a-56b)",
+    "layout": "One column with 23 lines",
+    "origin": "Unknown date The copy is unnamed and undated.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "wasail-ul-wusul-ila-masail-il-fusul-v34-669",
+    "method": "title_author"
+   }
+  }
+ ]
+}

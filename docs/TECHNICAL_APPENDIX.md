@@ -16926,9 +16926,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - وارسی: ستونِ هیچ نسخه‌ای با ردیف‌هایش ناهم‌خوان نیست (۰ و ۰).
   - `refresh-derived` ۱۵ اشارۀ تازه نشان داد: «برابر ۱» در ردیفی جز ردیف نخست، که ستون یک‌جا نمی‌توانست به آن اشاره کند. پس از `fahares:fill-text-excerpts --apply` این عدد ۰ شد.
 - **آزمون‌ها:** `CopyExcerptsTest` (۴ آزمون)، و `SuggestionWorkflowTest` (14.419 و 14.423)، `TextExcerptsTest` و `RebuildCopiesCommandTest` به ردیف‌ها برگردانده شدند. اجرای کامل ۱٬۳۰۷ آزمون موفق بود.
-- **اجرا در تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`، یکی‌یکی):**
-  1. `php artisan fahares:copy-excerpts --apply < /dev/null`، حدود ۲ تا ۳ دقیقه.
-  2. `php artisan fahares:fill-text-excerpts --apply < /dev/null`
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، پس از انتشار با بستۀ ۴۱۶، با تأیید کاربر):**
+  - پشتیبان `~/backups/before_step14544_20261209_2059.sql.gz` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`) گرفته شد: ۵۷۰٬۱۲۵٬۹۵۲ بایت، «Database: default»، «Dump completed»، md5 `d370faed7e1890c40f0fbc5a1b255308`.
+  - `prod-run`: `fahares:copy-excerpts --apply`. اعداد برابر تمرین بود. ۶۱۹ آغاز و ۳۳۶ انجام پیش از اجرا، پس از انتشار، ردیف شده بودند (`already_rows`). ستون ۳۲ نسخه تغییر کرد، ۳۲۳٬۲۳۳ `metadata` بی فهرست شد و ۶ ردیف از نسخه‌های حذف‌شده پاک شد.
+  - `prod-run`: `fahares:fill-text-excerpts --apply`. نتیجه «refs: incipit_linked 4124، explicit_linked 1192»، برابر تمرین.
+  - وارسی: ۲۲۹٬۱۶۹ ردیف متن‌دار، ۰ ردیف بی متن، ۵٬۳۱۷ پیوند «برابر» و ۰ نسخه با فهرست در `metadata`. نسخۀ #13367 متن اصلاح‌شده («بقصاص») را نشان می‌دهد و #10494 «منطبق بر آغاز ۲ اثر» را.
 
 ### گام ۱۴.۵۴۵: vHMML، کتابخانۀ راجۀ محمودآباد (`vhmml-mahmudabad.json`)
 - **پرونده‌ها:** `../fahares-sources/vhmml/` با `MD5SUMS` و `README.md`.
@@ -17172,6 +17174,100 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا:** `sources:backfill --only=registry` «volumes given pages 2». `catalogs:set-facsimiles` «0 created, 1 updated, 284 unchanged». اجرای آزمایشی دوم بی سطر «given» بود و «285 unchanged» داد.
   - **وارسی در fahares.net:** `/works/42277` و ۵۲۸۸۰ برگۀ سزگین، ۲۱۵۳۰ برگۀ موصل، و ۱۱۹۹۲ و ۳۱۵۸۴ برگۀ استوری را دارند. تصویرهای `sezgin/v03/p0554`، `mosul-awqaf/v03/p0167` و `storey/v01/p0082` پاسخ ۲۰۰ دادند.
 
+### گام ۱۴.۵۵۶: مجموعۀ ولکام (`fihrist-wellcome.json`)
+- **پرونده‌ها و کتابخانه:**
+  - `../fahares-sources/fihrist/wellcome/` (۲۴۲ XML از `collections/wellcome trust/`)، `wellcome-latin-titles-fa.tsv` (۶۱، همه را خودم نوشتم) و `overrides-wellcome.tsv` (۳).
+  - کتابخانه: `uk-london-wellcome-collection`، «مجموعۀ ولکام»، لندن، «کتابخانۀ مجموعۀ ولکام».
+- **`--parents`:** از ۱۱٬۲۱۱ قلمِ برگ، ۲۴۳ نسخه ماند. مثلاً MS Arabic 653، مجموعۀ نامه‌های مهدی سودانی، ۱۲ قلم دارد.
+- **`build.sh`:** چهارده مجموعۀ کوچک پیش از ولکام ساخته می‌شوند، و نقشۀ کلید همان آکسفورد را دارد.
+- **تطبیق:**
+  - **زیر اثر موجود (۸۶):** ۷۹ کلید، ۶ عنوان و مؤلف، ۲ واژه‌ها و ۲ دیگر.
+  - **زیر اثر تازه (۱۵۷، در ۱۵۵ اثر):** ۸۸ بی‌همتا، ۶۰ توضیح، ۴ مؤلف دیگر، ۲ چندنامزدی و ۳ دستی.
+  - **`new`:**
+    - MS Arabic 6: «الطب الجديد الكيميائي»، که کلیدش به «[دعا]» رفته بود.
+    - MS Arabic 15: «المغني» کازرونی، که به «موجز القانون» رفته بود. همین تصمیم در بیرمنگام، Islamic Arabic 672، گرفته شد.
+    - MS Arabic 598/1: «التيسير» دانی، که به «رسالة فی الوفق» رفته بود.
+  - `strict_near.py` تنها یک نامزد آورد، «قصيدة» ابن جماعه، که رد شد.
+- **تمرین (کپی محلی):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)». اجرا «243 copies made». خشک دوم «243 unchanged».
+- **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
+
+### گام ۱۴.۵۵۸: پروژۀ شرح‌های عربی فصول بقراط (`fihrist-hip-*.json`)، و `reuse_key`
+- **پرونده‌ها:**
+  - `../fahares-sources/fihrist/hippocrates/` (۶۶ XML).
+  - `hippocrates-libraries.tsv`: پرونده، idno، کلید کتابخانه و شماره در آن. از جملۀ «Original manuscript in …» هر رکورد ساخته شد. MS 303 (UCLA)، MS R126 (کتابخانۀ کنگره)، Mxt. 1408 (کتابخانۀ ملی اتریش) و MS 885/1 (کوپرولو) با خواندن متن پیدا شدند.
+  - `hippocrates_build.py`: برای هر کتابخانه پروندۀ ورودی، تطبیق و `fihrist-hip-<key>.json` می‌سازد.
+  - `overrides-hippocrates.tsv`.
+- **کتابخانه‌ها (`LIBRARIES`، کلیدهای `hip-*`):**
+  - **۲۳ کتابخانۀ تازه:** `fr-paris-bnf`، `es-escorial-library`، `tr-istanbul-suleymaniye`، `de-gotha-research-library`، `eg-cairo-dar-al-kutub`، `tr-istanbul-beyazit` (مجموعۀ ولی‌الدین افندی)، `de-berlin-staatsbibliothek`، `sy-aleppo-salem-foundation`، `ie-dublin-chester-beatty`، `au-melbourne-university`، `us-new-haven-beinecke`، `lb-beirut-usj`، `us-los-angeles-ucla`، `ir-maragheh-public-library`، `sy-aleppo-mahad-al-turath`، `tr-istanbul-university`، `us-cambridge-houghton`، `ca-montreal-mcgill`، `va-vatican-library`، `nl-leiden-university`، `tr-istanbul-koprulu`، `us-washington-loc` و `at-vienna-onb`.
+  - **کتابخانه‌های موجود، با slug و نام خودشان:** `thran-mgls-4` (مجلس)، `km-mraashy-2` (مرعشی)، `uk-london-british-library`، `uk-cambridge-university-library` و `uk-london-wellcome-collection`.
+- **شماره‌ها:** «MS» از آغاز برداشته شد. همچنین «Arabe 2837» (به‌جای «2837 (fonds arabe)»)، «Tibb Taymur 119»، «Hekimoğlu Ali Paşa 574/2»، «Yeni Cami 919» (سلیمانیه)، «Or 1348» (به شیوۀ بریتیش لایبرری)، «Dd. 12.1/6» و «6617» برای مرعشی، که قلم نخستش «6617/1» است.
+- **رکورد دوتایی:** `MS_2508_Veliyeddin_Efendi.xml` و `MS_Veliyeddin_Efendi_2508.xml` یک نسخه‌اند (همان برگ‌ها و تاریخ ۴۶۰ق)، و اولی کنار ماند (`DROP`).
+- **مؤلف:** Fihrist نام را لاتین و سپس عربی آورده است («Ibn Abī Ṣādiq‏ابن أبي صادق»). `arabic_part()` بخش عربی را نگه می‌دارد.
+- **`overrides-hippocrates.tsv`:**
+  - شرح جالینوس به ترجمۀ حنین (Arabic MSS suppl. 87، Arabe 2835 تا 2837، Árabe 789 تا 791 و 818، ebr. 426) ← `s-u-fusul-i-buqrat-v20-403`.
+  - شرح عبداللطیف بغدادی (Or. quart. 881، Ar 5458/1 و 2، 885/1، 6617/1) ← `s-ul-fusul-i-buqrat-v20-408`.
+  - 6617/2 تا 4 `skip`: سایت قلم‌های دیگر مرعشی ۶۶۱۷ را به ترتیبی دیگر دارد.
+- **`reuse_key`:**
+  - `build_import.py` آن را برای اثر تازه‌ای می‌نویسد که کلیدش را قاعده‌ها داده‌اند. تصمیم دستی (`override`)، `new:` و عنوان کروشه‌دار آن را نمی‌گیرند.
+  - `ImportCatalogueCopiesCommand::worksByKey()` برای چنین کلیدی، اثرِ نخستین نسخه‌ای را که سایت با همان `metadata.fihrist.work_key` دارد در `$made` می‌گذارد.
+  - آزمون: `test_a_key_the_rules_gave_takes_the_work_an_earlier_run_made_for_it`.
+- **تمرین (کپی محلی):**
+  - نخستین تمرین، بی `reuse_key`، برای «فصول أبقراط» (`work_7773`) پنج اثر ساخت. پس از بازگردانی و تمرین دوباره، `work_7773` یک اثر و ۵ نسخه دارد، `work_20969` (ابن قف) یک اثر و ۶ نسخه، و `work_20540` (کیلانی) یک اثر و ۲ نسخه.
+  - روی هم ۶۹ نسخه ساخته شد. مجلس (۲) و مرعشی (۱) مأخذ گرفتند، و کمبریج Dd. 12.1/6 مأخذ Fihrist را از پیش داشت.
+- **لوگوها:** برای ۲۳ کتابخانۀ تازه هنوز گرفته نشده‌اند.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-hip-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرا در پروداکشن (۱۸ آذر ۱۴۰۵، ساعت ۲۰:۴۸، پس از انتشار، با تأیید کاربر):**
+  - اجرای آزمایشی همان شمارش رونوشت محلی را داد و هیچ نسخه‌ای کنار نماند.
+  - **پشتیبان:** همۀ ۲٬۶۲۷ ردیف `manuscript_reviews` پیش از اجرا، درون `prod-run`، در `fahares-sources/backups/step13/step14_554_manuscript_reviews_before_20261209.json.gz` (md5 `1a35c8b0…`).
+  - `scripts/dev/prod-run item64-shelfmarks -- 'cd /app && php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`، خروج ۰: «queued: ambiguous 73, high 41, low 33, taken 47, twin 15». ۲۰۹ ردیف با شناسه‌های ۲۶۲۸ تا ۲۸۳۶ ساخته شد.
+  - **بازگرداندن:** ردیف‌های `manuscript_reviews` با `type = printed_shelfmark` حذف شوند.
+- **تأیید گروهی ۴۱ مورد مطمئن در پروداکشن (۱۸ آذر ۱۴۰۵، با درخواست کاربر):**
+  - **روش:** `../fahares-sources/item64-shelfmarks/scripts/bulk_high.php`، همان کار دکمۀ «شمارۀ چاپ» با گزینۀ نخست، برای هر بازبینی باز با `level = high`. هر مورد جدا درون تراکنش است. `decision.bulk` گام را نام می‌برد و `decided_by` تهی است.
+  - **تمرین روی `fahares_prod`** با `DRY=1` (تراکنش بازگردانده‌شده): ۴۱ اصلاح، متن ۴۳ مدخل دوباره برداشته شد، هیچ موردی کنار نماند.
+  - **پشتیبان:** درون `prod-run`، در `fahares-sources/backups/step13/step14_554_high41_before_20261209.json.gz` (md5 `b61813df…`). شامل ۲۰۹ ردیف صف، ۴۱ نسخه و ۹۱ مدخل آن‌ها.
+  - **اجرا:** با `prod-run`، خروج ۰: «fixed 41, retexts 43, skipped 0». گزارش کامل در `../fahares-sources/item64-shelfmarks/bulk_high_prod_20261209.log` است. ۴۱ رخداد `verify` در لاگ ممیزی ثبت شد و هر یک جداگانه بازگرداندنی است. وضع صف: ۴۱ اصلاح‌شده، ۱۶۸ باز.
+
+### گام ۱۴.۵۵۹: `line_library` و `contextual.line_libraries` («[ف: …]» دنا)
+- **[BibliographyLinks::lineLibraryLink](../app/Support/BibliographyLinks.php):** وقتی پیکربندی منبعِ ارجاع‌دهنده `contextual.line_libraries` دارد، نام `contextual.names` («ف») تنها پس از `contextual.after` (`\[[\s\/]*`) خوانده می‌شود.
+  - آخرین `(city - library ش:` در متن پیشین، سطر نسخه است. اگر پس از آن عددی با «.» و «(» بیاید، یعنی سطر نسخۀ دیگری آغاز شده، و چیزی خوانده نمی‌شود.
+  - «(ایران - مشهد - رضوی ش:» به `مشهد|رضوی` خوانده می‌شود.
+  - کلید کتابخانه بی فاصله و نیم‌فاصله است، و ی/ک/ه/الف یکسان می‌شوند (`tightKey`).
+  - فهرست از گزینۀ `line_library` شکل‌های ارجاعِ منبع (`CitationForms::READING`) می‌آید. کلید `city|library#volume` بر `city|library` مقدم است.
+  - «[ف: صفحه]» تنها برای فهرست یک‌جلدی خوانده می‌شود.
+  - پیوند با `pageLink` ساخته می‌شود، پس `volumes_in` (مشکات) هم کار می‌کند.
+- **[PrintedPage](../app/Support/PrintedPage.php):** با `contextual.across_lines`، متن پیشینِ هر تکه از خط‌های پیشین همان صفحه هم می‌آید (`$carry`، ۲۰۰۰ نویسۀ آخر). بی آن، مثل پیش تنها از همان خط می‌آید.
+- **داده:** [citation_forms_dena_libraries_step14_559.php](../database/data/citation_forms_dena_libraries_step14_559.php) ۸۱ شکل `page_text` دنا می‌سازد: نام‌ها از شکل‌های عمومی همان فهرست، و `{volumes, pairs_after_name, volume_first, line_library}`. فهرست دانشگاه `volumes_in` مشکات را هم دارد. شمار سنجش هر کتابخانه کنار آن یادداشت شده است. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest`.
+
+### گام ۱۴.۵۶۰: vHMML، ممتاز العلماء (`vhmml-mumtaz.json`)، و بازسازی `vhmml-mahmudabad.json`
+- **پرونده‌ها:** `../fahares-sources/vhmml/`.
+  - `tools/export_site.sh` آثار، اشخاص و نسخه‌های دو فهرست برخط را فقط‌خواندنی از `fahares_prod` می‌گیرد: `works.tsv`، `people.tsv`، `site-fihrist-records.tsv` (۲۲٬۹۱۸) و `site-vhmml-records.tsv` (با کلید عنوان یکنواخت). پیش از این، `../fihrist/works.tsv` به کار می‌رفت.
+  - `tools/vhmml_keys.py <records> <library slug>` نشان می‌دهد نسخه‌های هر عنوان یکنواختِ ورودهای پیشین زیر کدام اثر رفته‌اند. خود کتابخانه‌ای که بازسازی می‌شود کنار می‌ماند. خروجی آرگومان چهارم `match_works.py` است (`fihrist_key`).
+  - `tools/without_own.py`: `works.tsv` بی آثاری که همۀ نسخه‌هایشان از خود آن کتابخانه است، تا بازسازی آن کتابخانه نسخه‌هایش را با خودشان تطبیق ندهد. «لیلاوتی» را Fihrist ساخته و می‌ماند.
+  - `tools/near.py`: نامزدهای «اثر تازه» با عنوان نزدیک (difflib ≥ ۰٫۸، یا یکی سرآغاز دیگری، پس از حذف «ال» و حرف‌های اضافه) و یک واژۀ چهارحرفی مشترک در نام مؤلف، بی نام‌های رایج. خروجی آن `<name>-near.tsv` است و فقط برای بازبینی به کار می‌رود.
+  - عنوان‌های انگلیسی هر کتابخانه پروندۀ جدا دارند (`latin-titles-<name>-fa.tsv`)، چون «MS 75» در هر دو کتابخانه هست.
+  - `build_import.py`: `LIBRARIES['mumtaz']` و `STEPS`. آرگومان هفتم `site-vhmml-records.tsv` است، که اثرِ ساختۀ ورود vHMML پیشین را با «vhmml:<record>» نام می‌برد.
+  - `build.sh <checkout> [mahmudabad]` هر کتابخانه را با `build()` می‌سازد. کتابخانۀ بعدی باید با خروجی‌ای ساخته شود که پس از ورود کتابخانۀ پیشین در کپی محلی گرفته شده است.
+- **ممتاز العلماء (repository 1373، `in-lucknow-mumtaz-ul-ulama`):**
+  - ۴۲۰ رکورد با ۵۴۹ قلم. شمارۀ مشترک یا «/» در شماره ندارد.
+  - **تطبیق:** ۱۲۱ عنوان و مؤلف، ۹۱ دستی، ۴۱ واژه‌ها، ۳۰ کلید vHMML، ۵ تنها عنوان، ۵ اثرِ بی‌مؤلف سایت و ۷ چندنامزدی. اثر تازه: ۱۸۱ بی‌همتا، ۴۰ بی‌عنوان عربی، ۲۳ مؤلف دیگر و ۵ دیگر.
+  - **`overrides-mumtaz.tsv` (۹۲):** ۶۴ از `near.py` و ۲۰ از «مؤلف دیگر». نمونه‌ها: «کشف الظنون» کاتب چلبی، که همان حاجی خلیفه است؛ «الهدایة» صدوق؛ «الکامل» مبرد. همچنین ۸ کلید نادرست: قرآن، «الکافی»، «شرح الکافی» ملا صالح (که به «الصافی» رفته بود)، «توضیح الملل» و «مفاتیح الشرایع» (که به فهرست آن رفته بود).
+  - **بازبینی:** همۀ «کلید vHMML»، «مؤلف دیگر»، «چندنامزدی» و «تنها عنوان»، و «عنوان و مؤلف»های تک‌واژه‌ای.
+- **محمودآباد:**
+  - ۷۰ تصمیم تازه در `overrides-mahmudabad.tsv` آمد (اکنون ۱۱۳)، و ۳۳ عنوان انگلیسی آن به `latin-titles-mahmudabad-fa.tsv` رفت.
+  - با `works.tsv` تازه هیچ تصمیم قاعده‌ای عوض نشد. نتیجه: ۲۸۹ موجود (۱۴۶ عنوان و مؤلف، ۹۶ دستی) و ۳۶۷ تازه در ۳۴۲ اثر.
+  - `via_record`: ۲۳ نسخه. پنج تای آن (`manuscript_5013`، «نزهۀ اثنا عشریه») در تولید هنوز نیست. این رکورد را ورود بادلیان (گام ۱۴.۵۴۷) می‌سازد، و پیش از آن `missingSlugs` ورود را می‌ایستاند.
+- **تمرین (کپی محلی):**
+  - محمودآباد با پروندۀ پیشین `--undo` و با پروندۀ تازه وارد شد: «656 copies made (367 under new works, 342 works)».
+  - ممتاز العلماء: خشک «create: 549 copies (300 under existing works, 249 under new works, 199 works)»، و اجرا در ۱ دقیقه و ۳۵ ثانیه. اجرای دوم «549 unchanged» و خشک محمودآباد «656 unchanged» داد.
+  - `--undo` ممتاز العلماء «library removed» داد، و منبع `vhmml` با ۶۵۶ نسخۀ محمودآباد ماند. ورود دوباره یکسان بود.
+  - ۴۰ نسخه، ۱۰ اثر، دو صفحۀ کتابخانه و صفحۀ منبع: ۵۳ پاسخ ۲۰۰.
+  - خطای `1020 Record has changed since last read` روی `manuscript_script` دو بار ورود محلی را نیمه گذاشت. نشستی دیگر هم‌زمان Fihrist را در همان کپی وارد می‌کرد. اجرای دوباره، با تراکنشِ جدای هر نسخه، باقی را ساخت.
+- **اجرا در تولید، پس از انتشار و پس از ورود بادلیان (۱۴.۵۴۷):** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run` و یکی‌یکی (`--dry-run` نخست، و `< /dev/null`):
+  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json`
+  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mumtaz.json`
+
 ### گام ۱۴.۵۶۱: `notes`، `note_links`، `recent_views`، `NotesController` و `<x-quick-note>`
 - **migration ‏`2026_12_09_200001`:**
   - `notes`: `user_id`، `title` (اختیاری، ۲۰۰)، `body` (متن ساده تا ۲۰٬۰۰۰ نویسه)، `pinned`.
@@ -17250,3 +17346,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
+### گام ۱۴.۵۶۲: کلید «series@city|library» در `line_library`
+- **[BibliographyLinks](../app/Support/BibliographyLinks.php):**
+  - `lineLibraries()` کلیدهای `line_library` شکل‌های منبعِ ارجاع‌دهنده را، فشرده با `tightKey`، به کد فهرست نگاه می‌دارد.
+  - `contextual()` نام هر کلیدِ دارای «@» را، از بلند به کوتاه، با `\s*` میان حرف‌ها پیش از `contextual.names` («ف») در الگو می‌گذارد.
+  - `lineLibraryLink()` نام خوانده‌شده را می‌گیرد. اگر آن نام «ف» نباشد، کلید «نام@شهر|کتابخانه» جسته می‌شود. «ف» تنها با کلید بی‌نام خوانده می‌شود.
+- **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
+- **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).

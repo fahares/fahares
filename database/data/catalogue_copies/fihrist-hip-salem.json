@@ -1,0 +1,112 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "sy-aleppo-salem-foundation",
+  "name": "بنیاد ژرژ و ماتیلد سالم",
+  "city": "حلب",
+  "country": "سوریه",
+  "full_name": "نسخه‌های خطی بنیاد ژرژ و ماتیلد سالم"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Ar. 454",
+   "folios": 114,
+   "lines": 20,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4042",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4042",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4042",
+    "shelfmark": "Ar. 454",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains a commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Manuscrits de la Fondation Georges et Mathilde Salem.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 2a (between f. 9 and f. 10 several folios are missing, so the copy lacks comm. on i. 12 to ii. 45); Bk3 (mislabeled \"Bk2\"); Bk4: 22a (between f. 43 and f. 44, a few folios are missing, so the copy lacks comm. on iv. 81-v.32); Bk6: 62b; Bk7: 101a. The copy is incomplete; quite a few folios are missing."
+    ],
+    "bibliography": [
+     "Sbath, Paul 1928-34 Bibliothèque de manuscrits Paul Sbath : catalogue. 3 p.96. Río Sánchez, Francisco del 2008 Catalogue des manuscrits de la Fondation Georges et Mathilde Salem (Alep, Syrie) p.253."
+    ],
+    "extent": "114 leaves (ff. 1a-114b; no folio numbers)",
+    "layout": "One column with 20 lines.The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated. Sbath estimates the date of copying as 14th century.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Ar. 1037",
+   "folios": 133,
+   "lines": 15,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4041",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4041",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4041",
+    "shelfmark": "Ar. 1037",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7774",
+    "author_key": "person_f4928",
+    "title": "Kitāb Taysīr al-Wuṣūl ʾilā tafsīr al-fuṣūl li-ʾAbuqrāṭ",
+    "author": "ʿAli bin Ṭāhir al-Ṭabīb al-Sinǧārī علي بن طاهر الطبيب السنجاري",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Manuscrits de la Fondation Georges et Mathilde Salem.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b (as Pormann and Joosse point out, it has a longer version of the introduction); the beginning of each Book is as follows: Bk 1: 2b; Bk 2: 15a; Bk 3: 34b; Bk 4: 50a; Bk 5: 78b; Bk 6: 101a; Bk 7: 116b."
+    ],
+    "bibliography": [
+     "Río Sánchez, Francisco del, Catalogue des manuscrits de la fondation Georges et Mathilde Salem (Alep, Syrie) 2008, p. 131, no. 235."
+    ],
+    "extent": "133 leaves (ff. 1a-133b)",
+    "layout": "One column with 15 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh.",
+     "The first hand copied 1a-3a, 8a-10b",
+     "The second hand entered many corrections in the margin (frequently with the mark صح)."
+    ],
+    "origin": "The copy is unnamed and undated. Sbath estimates the date of copying around the 14th century. The title and author are given on the front page as كتاب تيسير الوصول إلى تفسير الفصول لأبقراط by علي بن طاهر الطبيب السنجاري.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "کتاب تیسیر الوصول إلی تفسیر الفصول لأبقراط",
+    "author_name": "علی بن طاهر الطبیب السنجاری",
+    "language": "عربی",
+    "transliteration": "kitāb taysīr-ul wuṣūl ’ilā tafsīr-il fuṣūl li-’abuqrāṭ",
+    "key": "fihrist:work_7774",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}
