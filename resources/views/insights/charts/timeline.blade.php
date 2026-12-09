@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 1. Timeline of copying --}}
 <x-ui.section title="خط زمانی کتابت" id="timeline">
@@ -38,7 +38,7 @@
                     <button type="button" @click="sel = {{ $row['century'] }}"
                             :class="sel === {{ $row['century'] }} ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"
                             :aria-pressed="(sel === {{ $row['century'] }}).toString()"
-                            class="min-w-8 px-2 py-0.5 rounded-full border tabular-nums transition cursor-pointer">{{ Fa::digits($row['century']) }}</button>
+                            class="min-w-8 px-2 py-0.5 rounded-full border tabular-nums transition cursor-pointer">{{ Num::digits($row['century']) }}</button>
                 @endforeach
             </div>
             <div x-cloak class="mt-4">
@@ -84,11 +84,11 @@
         </div>
 
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Fa::num($t['shown']) }} نسخه، یعنی {{ $pct($t['coverage']) }} نسخه‌ها، که تاریخ کتابتشان ثبت شده است:
-            {{ Fa::num($t['exact']) }} با سال معین و {{ Fa::num($t['range']) }} تنها با سده یا بخشی از آن.
+            بر پایۀ {{ Num::num($t['shown']) }} نسخه، یعنی {{ $pct($t['coverage']) }} نسخه‌ها، که تاریخ کتابتشان ثبت شده است:
+            {{ Num::num($t['exact']) }} با سال معین و {{ Num::num($t['range']) }} تنها با سده یا بخشی از آن.
             @include('insights.doubtful-note', ['layers' => $t, 'unit' => 'نسخه', 'what' => 'تاریخ کتابتشان'])
-            @if($t['outside'] > 0){{ Fa::num($t['outside']) }} نسخۀ بیرون از سده‌های {{ Fa::digits(config('insights.centuries')[0]) }} تا {{ Fa::digits(config('insights.centuries')[1]) }} در نمودار نیامده است.@endif
-            @if($t['open'] > 0){{ Fa::num($t['open']) }} نسخه با بازۀ باز («پیش از ۱۱۰۰»، «پس از ۱۲۰۰») جدا شمرده شده و در نمودار نیامده است.@endif
+            @if($t['outside'] > 0){{ Num::num($t['outside']) }} نسخۀ بیرون از سده‌های {{ Num::digits(config('insights.centuries')[0]) }} تا {{ Num::digits(config('insights.centuries')[1]) }} در نمودار نیامده است.@endif
+            @if($t['open'] > 0){{ Num::num($t['open']) }} نسخه با بازۀ باز («پیش از ۱۱۰۰»، «پس از ۱۲۰۰») جدا شمرده شده و در نمودار نیامده است.@endif
         </p>
         @include('insights.explain', ['note' => $notes['timeline'], 'tables' => $tables['timeline']])
         </div>

@@ -1,7 +1,7 @@
 {{-- The desk's saved searches and followed records (step 14.569). Each morning `desk:check-follows` keeps the
      results a saved search gained and the news of a followed work, person or library; they show here until seen. --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $kinds = collect(\App\Models\Follow::TYPES)->mapWithKeys(fn ($t) => [$t[0] => $t[1]]);
 @endphp
 <div class="space-y-8" data-desk-follows>
@@ -39,7 +39,7 @@
                             <li class="truncate"><a href="{{ $row['url'] }}" class="text-ink hover:text-cinnabar">{{ $row['title'] }}</a>@if($row['sub'])<span class="text-muted"> — {{ $row['sub'] }}</span>@endif</li>
                         @endforeach
                         <li class="flex gap-3 pt-1 text-[11px]">
-                            @if($s->new_count > $s->newRows->count())<span class="text-muted">و {{ Fa::num($s->new_count - $s->newRows->count()) }} نتیجۀ دیگر</span>@endif
+                            @if($s->new_count > $s->newRows->count())<span class="text-muted">و {{ Num::num($s->new_count - $s->newRows->count()) }} نتیجۀ دیگر</span>@endif
                             <button type="button" class="text-muted hover:text-cinnabar" @click="request(@js(url('/my/desk/searches')) + '/' + id + '/seen', 'POST').then(() => count = 0)">دیدم</button>
                         </li>
                     </ul>

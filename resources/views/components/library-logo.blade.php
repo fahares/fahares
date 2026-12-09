@@ -31,7 +31,7 @@
             : 'bg-[#FBF8F1] border-[#E3D8C3]';
     @endphp
     <span {{ $attributes->class(["inline-flex shrink-0 items-center justify-center rounded-sm border $box $plate"]) }}>
-        <img src="{{ $library->logo_url }}" alt="{{ $decorative ? '' : 'نشان ' . $library->display_name }}" loading="lazy" decoding="async"
+        <img src="{{ $library->logo_url }}" alt="{{ $decorative ? '' : __('نشان :name', ['name' => $library->display_name]) }}" loading="lazy" decoding="async"
              @if($library->logo_width && $library->logo_height) width="{{ $library->logo_width }}" height="{{ $library->logo_height }}" @endif
              @if($style) style="{{ $style }}" @endif
              class="object-contain {{ $img }}">

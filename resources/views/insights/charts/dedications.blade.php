@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 2e1. Dedications and works written at someone's request (step 14.119) --}}
 @php
@@ -13,7 +13,7 @@
     $ddWith = $ddEstimated ? array_map(fn ($c) => ['works' => $c['works'] + $c['estimated_works'], 'count' => $c['count'] + $c['estimated_count'], 'share' => $c['with_estimates_share']] + $c, $dd['centuries']) : [];
     $ddWithCols = array_values(array_filter($ddWith, fn ($c) => $c['works'] >= config('insights.min_sample') * 10));
     $ddWithMax = max([0.1, ...array_column($ddWithCols, 'share')]);
-    $ddCenturies = fn (?array $c) => $c === null ? '' : ($c[0] === $c[1] ? 'سدۀ ' . Fa::digits($c[0]) : 'سده‌های ' . Fa::digits($c[0]) . ' تا ' . Fa::digits($c[1]));
+    $ddCenturies = fn (?array $c) => $c === null ? '' : ($c[0] === $c[1] ? 'سدۀ ' . Num::digits($c[0]) : 'سده‌های ' . Num::digits($c[0]) . ' تا ' . Num::digits($c[1]));
 @endphp
 @if($dd && $dd['works'] >= max(1, $min))
 <x-ui.section title="تقدیم و سفارش تألیف" id="dedications">
@@ -30,12 +30,12 @@
                         @endif
                         @if($row['centuries'])<span class="text-[11px] text-muted whitespace-nowrap">{{ $ddCenturies($row['centuries']) }}</span>@endif
                         <span class="leader" aria-hidden="true"></span>
-                        @if($row['asked'])<span class="text-[11px] text-muted tabular-nums" data-tip="آثاری که به درخواست او نوشته شده">{{ Fa::num($row['asked']) }} به درخواست</span>@endif
+                        @if($row['asked'])<span class="text-[11px] text-muted tabular-nums" data-tip="آثاری که به درخواست او نوشته شده">{{ Num::num($row['asked']) }} به درخواست</span>@endif
                         @if($row['person'])
-                            <span class="text-xs text-muted tabular-nums">{{ Fa::num($row['count']) }}</span>
+                            <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }}</span>
                         @else
                             <a href="{{ $search('works', ['f' => ['people' => $row['name']]]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar"
-                               title="جست‌وجوی این نام در کسان مرتبط با آثار">{{ Fa::num($row['count']) }}</a>
+                               title="جست‌وجوی این نام در کسان مرتبط با آثار">{{ Num::num($row['count']) }}</a>
                         @endif
                     </li>
                 @endforeach
@@ -48,7 +48,7 @@
             @if($ddSwitch)
                 <label class="inline-flex items-center gap-2 text-xs text-ink mb-3 cursor-pointer">
                     <input type="checkbox" x-model="estimates" class="accent-cinnabar" data-insights-dedication-estimates>
-                    <span>با تاریخ‌های تخمینی ({{ Fa::num($dd['estimated_works']) }} اثر)</span>
+                    <span>با تاریخ‌های تخمینی ({{ Num::num($dd['estimated_works']) }} اثر)</span>
                 </label>
             @endif
             @foreach(array_filter([$ddSwitch ? [true, $ddWithCols, $ddWithMax] : null, [false, $ddCols, $ddMax]]) as [$with, $cols, $max])
@@ -56,8 +56,8 @@
                     <div class="flex items-end gap-1 sm:gap-2 h-28 border-b border-line-strong" role="list" aria-label="سهم آثار تقدیم‌شده یا سفارشی در هر سدۀ تألیف{{ $with ? '، با تاریخ‌های تخمینی' : '' }}">
                         @foreach($cols as $col)
                             @php
-                                $tip = 'سدۀ ' . Fa::digits($col['century']) . ': ' . Fa::num($col['count']) . ' از ' . Fa::num($col['works']) . ' اثر (' . $pct($col['share']) . ')'
-                                    . ($with ? ' · ' . Fa::num($col['estimated_works']) . ' اثر با تاریخ تخمینی، ' . Fa::num($col['estimated_count']) . ' تقدیم‌شده' : '');
+                                $tip = 'سدۀ ' . Num::digits($col['century']) . ': ' . Num::num($col['count']) . ' از ' . Num::num($col['works']) . ' اثر (' . $pct($col['share']) . ')'
+                                    . ($with ? ' · ' . Num::num($col['estimated_works']) . ' اثر با تاریخ تخمینی، ' . Num::num($col['estimated_count']) . ' تقدیم‌شده' : '');
                             @endphp
                             <span role="listitem" class="flex-1 h-full flex flex-col justify-end items-center gap-1 min-w-0" data-tip="{{ $tip }}" aria-label="{{ $tip }}">
                                 <span class="text-[10px] text-muted tabular-nums whitespace-nowrap">{{ $pct($col['share']) }}</span>
@@ -67,7 +67,7 @@
                     </div>
                     <div class="flex gap-1 sm:gap-2 mt-1.5" aria-hidden="true">
                         @foreach($cols as $col)
-                            <span class="flex-1 text-center text-[10px] text-ink tabular-nums">{{ Fa::digits($col['century']) }}</span>
+                            <span class="flex-1 text-center text-[10px] text-ink tabular-nums">{{ Num::digits($col['century']) }}</span>
                         @endforeach
                     </div>
                 </div>
@@ -82,9 +82,9 @@
                     <li>
                         <span class="flex items-baseline gap-2">
                             <span class="text-ink">{{ $row['name'] }}</span>
-                            <span class="text-[11px] text-muted truncate min-w-0">{{ $row['people'] > 1 ? Fa::num($row['people']) . ' نام، بیش از همه ' : '' }}{{ $row['first'] }}</span>
+                            <span class="text-[11px] text-muted truncate min-w-0">{{ $row['people'] > 1 ? Num::num($row['people']) . ' نام، بیش از همه ' : '' }}{{ $row['first'] }}</span>
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums">{{ Fa::num($row['count']) }}</span>
+                            <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }}</span>
                         </span>
                         <span class="mt-1 block h-1 bg-line rounded-full overflow-hidden" aria-hidden="true">
                             <span class="block h-full bg-gold/70 rounded-full" style="width: max(2px, {{ round($row['count'] * 100 / $maxCourt, 2) }}%)"></span>
@@ -96,11 +96,11 @@
         @endif
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        {{ Fa::num($dd['works']) }} اثر ({{ $pct($dd['coverage']) }} آثار این آمار) تقدیم‌نامه یا سفارش‌دهنده دارند، با {{ Fa::num($dd['names']) }} نام. {{ Fa::num($dd['linked']) }} نامِ پیوندخورده به رکورد شخص، {{ Fa::num($dd['linked_works']) }} اثر از این آثار را دربر دارند.
+        {{ Num::num($dd['works']) }} اثر ({{ $pct($dd['coverage']) }} آثار این آمار) تقدیم‌نامه یا سفارش‌دهنده دارند، با {{ Num::num($dd['names']) }} نام. {{ Num::num($dd['linked']) }} نامِ پیوندخورده به رکورد شخص، {{ Num::num($dd['linked_works']) }} اثر از این آثار را دربر دارند.
         این داده از بند «اهدا / به درخواست» معرفی آثار است و با سفارش‌دهندۀ کتابت یک نسخه (بخش «سفارش‌دهندگان») فرق دارد.
         نام‌های پیوندخورده با همۀ صورت‌هایشان یک‌جا شمرده می‌شوند و به صفحۀ شخص می‌روند؛ نام‌های بی‌پیوند با صورت نوشتاری‌شان.
         سده‌ها، سدۀ آثاری است که کل بازۀ تاریخ تألیفشان در یک سده است؛
-        @if($ddEstimated)با نشان «با تاریخ‌های تخمینی»، {{ Fa::num($dd['estimated_works']) }} اثر بی تاریخ هم که بازۀ تخمینی تألیفشان در یک سده است در شمار آثار هر سده می‌آیند؛@endif سده‌هایی که کمتر از {{ Fa::num(config('insights.min_sample') * 10) }} اثر دارند، در نمودار نیامده‌اند.
+        @if($ddEstimated)با نشان «با تاریخ‌های تخمینی»، {{ Num::num($dd['estimated_works']) }} اثر بی تاریخ هم که بازۀ تخمینی تألیفشان در یک سده است در شمار آثار هر سده می‌آیند؛@endif سده‌هایی که کمتر از {{ Num::num(config('insights.min_sample') * 10) }} اثر دارند، در نمودار نیامده‌اند.
     </p>
     @include('insights.explain', ['note' => $notes['dedications'], 'tables' => $tables['dedications']])
 </x-ui.section>

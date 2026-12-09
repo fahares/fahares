@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 4. Scripts and languages --}}
 <x-ui.section title="سهم زبان‌ها" id="languages">
@@ -28,7 +28,7 @@
                         <span class="flex items-baseline gap-2">
                             <span class="text-ink group-hover:text-cinnabar transition">{{ $row['name'] }}</span>
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums" x-text="`${rows[{{ $i }}][by].toLocaleString('fa-IR')} · ${share(rows[{{ $i }}][by])}`">{{ Fa::num($row['works']) }} · {{ $pct(round($row['works'] * 100 / max(1, $langSum), 1)) }}</span>
+                            <span class="text-xs text-muted tabular-nums" x-text="`${rows[{{ $i }}][by].toLocaleString('fa-IR')} · ${share(rows[{{ $i }}][by])}`">{{ Num::num($row['works']) }} · {{ $pct(round($row['works'] * 100 / max(1, $langSum), 1)) }}</span>
                         </span>
                         <span class="mt-1 block h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                             <span class="block h-full bg-gold/80 group-hover:bg-gold rounded-full transition-[width]"
@@ -41,16 +41,16 @@
             @if($l['other']['works'] > 0)
                 <li class="text-muted">
                     <span class="flex items-baseline gap-2">
-                        <span>سایر ({{ Fa::num($l['other']['kinds']) }} زبان)</span>
+                        <span>سایر ({{ Num::num($l['other']['kinds']) }} زبان)</span>
                         <span class="leader" aria-hidden="true"></span>
-                        <span class="text-xs tabular-nums" x-text="`${other[by].toLocaleString('fa-IR')} · ${share(other[by])}`">{{ Fa::num($l['other']['works']) }}</span>
+                        <span class="text-xs tabular-nums" x-text="`${other[by].toLocaleString('fa-IR')} · ${share(other[by])}`">{{ Num::num($l['other']['works']) }}</span>
                     </span>
                 </li>
             @endif
         </ul>
         <p class="mt-4 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Fa::num($l['with_language']) }} اثر، یعنی {{ $pct($l['coverage']) }} آثار، که زبانشان ثبت شده است.
-            {{ Fa::num($l['multilingual']) }} اثرِ چندزبانه در هر زبانِ خود شمرده شده‌اند، پس جمع سهم‌ها کمی بیش از شمار آثار است.
+            بر پایۀ {{ Num::num($l['with_language']) }} اثر، یعنی {{ $pct($l['coverage']) }} آثار، که زبانشان ثبت شده است.
+            {{ Num::num($l['multilingual']) }} اثرِ چندزبانه در هر زبانِ خود شمرده شده‌اند، پس جمع سهم‌ها کمی بیش از شمار آثار است.
             در شمارش «نسخه‌ها» نسخه‌های هر اثر به زبان آن اثر نسبت داده شده است.
         </p>
         @include('insights.explain', ['note' => $notes['languages'], 'tables' => $tables['languages']])

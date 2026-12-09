@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $sourceName = $item->source->short_name ?: $item->source->title;
     $heading = $item->title !== '' ? $item->title : 'پیش از نخستین مدخل';
 @endphp
@@ -20,9 +20,9 @@
         <span aria-hidden="true">/</span>
         <a href="{{ route('sources.show', $item->source->code) }}" class="hover:text-cinnabar">{{ $sourceName }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('sources.show', $item->source->code) }}#v{{ $item->volume_number }}" class="hover:text-cinnabar">{{ Fa::digits('ج ' . $item->volume_number) }}</a>
+        <a href="{{ route('sources.show', $item->source->code) }}#v{{ $item->volume_number }}" class="hover:text-cinnabar">{{ Num::digits('ج ' . $item->volume_number) }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ $item->pageUrl() }}" class="hover:text-cinnabar">{{ Fa::digits(($item->source->unit === 'ستون' ? 'ستون ' : 'ص ') . $item->page_start) }}</a>
+        <a href="{{ $item->pageUrl() }}" class="hover:text-cinnabar">{{ Num::digits(($item->source->unit === 'ستون' ? 'ستون ' : 'ص ') . $item->page_start) }}</a>
     </nav>
 
     <header class="text-center grid justify-items-center gap-2 pb-6">
@@ -32,7 +32,7 @@
         <x-source.cite-link :source="$item->source->code" :volume="$item->volume_number" :entry="$item->urlKey()" label="ارجاع به این مدخل" />
         <x-bookmark :record="$item" />
         @if($item->parent)
-            <p class="text-xs text-muted">ذیل <a href="{{ $item->parent->url() }}" class="text-cinnabar hover:underline">«{{ $item->parent->title }}»{{ $item->parent->entry_number ? Fa::digits(' (ش ' . $item->parent->entry_number . ')') : '' }}</a></p>
+            <p class="text-xs text-muted">ذیل <a href="{{ $item->parent->url() }}" class="text-cinnabar hover:underline">«{{ $item->parent->title }}»{{ $item->parent->entry_number ? Num::digits(' (ش ' . $item->parent->entry_number . ')') : '' }}</a></p>
         @endif
     </header>
 
@@ -44,13 +44,13 @@
                 @foreach($item->pageSegments() as $i => $segment)
                     @if($i > 0)
                         <div class="my-3 flex items-center gap-2 text-[11px] text-muted" data-page-turn>
-                            <span class="flex-1 border-t border-dashed border-line"></span><a href="{{ $item->pageUrl($segment['page']) }}" class="hover:text-cinnabar" title="متن کامل صفحه">{{ Fa::digits(($item->source->unit === 'ستون' ? 'ستون ' : 'ص ') . $segment['page']) }}</a><span class="flex-1 border-t border-dashed border-line"></span>
+                            <span class="flex-1 border-t border-dashed border-line"></span><a href="{{ $item->pageUrl($segment['page']) }}" class="hover:text-cinnabar" title="متن کامل صفحه">{{ Num::digits(($item->source->unit === 'ستون' ? 'ستون ' : 'ص ') . $segment['page']) }}</a><span class="flex-1 border-t border-dashed border-line"></span>
                         </div>
                     @endif
-                    <div class="whitespace-pre-line font-lotus text-[1.15rem]" data-copy>{{ Fa::digits($segment['text']) }}</div>
+                    <div class="whitespace-pre-line font-lotus text-[1.15rem]" data-copy>{{ Num::digits($segment['text']) }}</div>
                 @endforeach
                 @if($item->footnotes)
-                    <div class="mt-4 pt-3 border-t border-line text-xs text-muted whitespace-pre-line" data-footnotes>{{ Fa::digits($item->footnotes) }}</div>
+                    <div class="mt-4 pt-3 border-t border-line text-xs text-muted whitespace-pre-line" data-footnotes>{{ Num::digits($item->footnotes) }}</div>
                 @endif
             </x-ui.source-text>
             </x-source.cite-quote>
@@ -71,10 +71,10 @@
 
             <nav class="flex justify-between gap-4 text-sm" aria-label="مدخل‌های پیش و پس">
                 @if($previous)
-                    <a href="{{ $previous->url() }}" class="text-cinnabar hover:underline" rel="prev">→ {{ $previous->title ?: 'پیش‌گفتار' }}{{ $previous->entry_number ? Fa::digits(' (' . $previous->entry_number . ')') : '' }}</a>
+                    <a href="{{ $previous->url() }}" class="text-cinnabar hover:underline" rel="prev">→ {{ $previous->title ?: 'پیش‌گفتار' }}{{ $previous->entry_number ? Num::digits(' (' . $previous->entry_number . ')') : '' }}</a>
                 @else<span></span>@endif
                 @if($next)
-                    <a href="{{ $next->url() }}" class="text-cinnabar hover:underline" rel="next">{{ $next->title }}{{ $next->entry_number ? Fa::digits(' (' . $next->entry_number . ')') : '' }} ←</a>
+                    <a href="{{ $next->url() }}" class="text-cinnabar hover:underline" rel="next">{{ $next->title }}{{ $next->entry_number ? Num::digits(' (' . $next->entry_number . ')') : '' }} ←</a>
                 @endif
             </nav>
         </div>
@@ -105,18 +105,18 @@
                         @php $v = $item->viewer($page); $thumb = asset('storage/catalogs/' . $v['catalog'] . '/v' . str_pad($v['volume'], 2, '0', STR_PAD_LEFT) . '/p' . str_pad($page, 4, '0', STR_PAD_LEFT) . '.webp'); @endphp
                         <button type="button" @click="$dispatch('open-catalog-viewer', @js($v))" class="block w-full group cursor-pointer" title="دیدن برگه در {{ $sourceName }}" data-viewer-card>
                             <div class="aspect-[4/3] overflow-hidden border border-line bg-white">
-                                <img src="{{ $thumb }}" alt="{{ Fa::digits('برگۀ ص ' . $page) }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('[data-viewer-card]').remove()">
+                                <img src="{{ $thumb }}" alt="{{ Num::digits('برگۀ ص ' . $page) }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('[data-viewer-card]').remove()">
                             </div>
-                            <span class="block mt-1.5 text-xs font-semibold text-cinnabar">{{ Fa::digits('دیدن برگۀ ص ' . $page) }}</span>
+                            <span class="block mt-1.5 text-xs font-semibold text-cinnabar">{{ Num::digits('دیدن برگۀ ص ' . $page) }}</span>
                         </button>
-                        <a href="{{ $item->pageUrl($page) }}" class="block -mt-2 text-xs text-muted hover:text-cinnabar" data-text-page>{{ Fa::digits('متن کامل ص ' . $page) }}</a>
+                        <a href="{{ $item->pageUrl($page) }}" class="block -mt-2 text-xs text-muted hover:text-cinnabar" data-text-page>{{ Num::digits('متن کامل ص ' . $page) }}</a>
                     @endforeach
                 </x-ui.card>
             @else
                 <x-ui.card class="space-y-2">
                     <div class="text-xs text-muted">صفحۀ چاپی</div>
                     @foreach(range($item->page_start, $item->page_end) as $page)
-                        <a href="{{ $item->pageUrl($page) }}" class="block text-sm font-semibold text-cinnabar hover:underline" data-text-page>{{ Fa::digits('متن کامل ' . ($item->source->unit === 'ستون' ? 'ستون ' : 'ص ') . $page) }} ←</a>
+                        <a href="{{ $item->pageUrl($page) }}" class="block text-sm font-semibold text-cinnabar hover:underline" data-text-page>{{ Num::digits('متن کامل ' . ($item->source->unit === 'ستون' ? 'ستون ' : 'ص ') . $page) }} ←</a>
                     @endforeach
                 </x-ui.card>
             @endif

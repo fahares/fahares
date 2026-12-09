@@ -5,7 +5,7 @@
 
 @section('content')
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $tabs = [
         'notes' => ['یادداشت‌ها', $noteTotal],
         'bookmarks' => ['نشان‌ها', $total],
@@ -37,7 +37,7 @@
         <dl class="grid grid-cols-3 gap-3 text-center" data-desk-summary>
             @foreach([['pending', 'پیشنهاد در انتظار داوری', route('my.suggestions')], ['messages', 'پیام تازه', route('my.messages')], ['notifications', 'اعلان خوانده‌نشده', route('notifications.index')]] as [$key, $label, $url])
                 <a href="{{ $url }}" class="p-3 rounded-sm bg-paper border border-line hover:border-gold transition">
-                    <dd class="text-xl font-bold {{ $summary[$key] ? 'text-cinnabar' : 'text-muted' }}">{{ Fa::num($summary[$key]) }}</dd>
+                    <dd class="text-xl font-bold {{ $summary[$key] ? 'text-cinnabar' : 'text-muted' }}">{{ Num::num($summary[$key]) }}</dd>
                     <dt class="text-[11px] text-muted">{{ $label }}</dt>
                 </a>
             @endforeach
@@ -48,7 +48,7 @@
         @foreach($tabs as $key => [$label, $n])
             <a href="{{ route('desk', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif
                class="px-4 py-2 -mb-px border-b-2 transition {{ $tab === $key ? 'border-cinnabar text-cinnabar font-bold' : 'border-transparent text-muted hover:text-ink' }}">
-                {{ $label }} <span class="text-[11px] {{ $tab === $key ? '' : 'text-muted' }}">{{ Fa::num($n) }}</span>
+                {{ $label }} <span class="text-[11px] {{ $tab === $key ? '' : 'text-muted' }}">{{ Num::num($n) }}</span>
             </a>
         @endforeach
     </nav>

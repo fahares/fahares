@@ -72,7 +72,7 @@ function filterCombobox(config) {
 <div x-data="filterCombobox({ selectedId: @js($multiple ? '' : (string) ($selected ?? '')), selectedIds: @js($multiple ? array_values((array) ($selected ?? [])) : []), multiple: @js((bool) $multiple), items: @js($items) })" class="relative space-y-2" @click.outside="open = false" @keydown.escape="open = false">
     <div class="flex items-center justify-between">
         <span class="block text-xs font-bold text-ink/80">{{ $label }}</span>
-        <span class="text-[10px] text-muted">{{ \App\Support\Fa::num(count($items)) }}{{ $unit ? ' ' . $unit : '' }}</span>
+        <span class="text-[10px] text-muted">{{ \App\Support\Num::num(count($items)) }}{{ $unit ? ' ' . $unit : '' }}</span>
     </div>
     @if($multiple)
         <template x-for="id in selectedIds" :key="id"><input type="hidden" name="{{ $name }}[]" :value="id"></template>

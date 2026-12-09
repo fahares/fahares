@@ -7491,6 +7491,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا:** با `prod-run`. خروجی `marked 613` و `added 19` بود و اجرای بعدی `marked 0` و `add_skipped 19` داد.
   - **وارسی:** `/works/92` نشانه‌ی «(؟)» را با `title` نشان می‌دهد.
 - **آزمون:** `MarkHedgedAuthorsCommandTest`.
+
 ### گام ۱۴.۳۹: `MergeComparison::READING`
 - **`rows`:** فیلدهای `value` و `contributor` که هر دو رکورد دارند و فرق می‌کنند، اگر فیلد ثبت‌شده در `SuggestionRegistry` باشد (یعنی صفحه قولش را نشان می‌دهد)، گزینه‌ی `READING` را به‌عنوان پیش‌فرض می‌گیرند. فیلدهای `text` پیش‌فرض `BOTH` دارند.
 - **`apply`:** برای هر `READING` یک `FieldSuggestion` تأییدشده روی رکورد ماندنی می‌سازد:
@@ -9027,6 +9028,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`components/search-help.blade.php`:** راهنمای پیشین `search.blade.php`، با `popover` (پیش‌فرض true: پنجره‌ی شناور صفحه‌ی نتایج؛ false: پنلِ دوستونیِ زیر نمونه‌های خانه). مورد «با هم» افزوده شد.
 - **`SearchController::phraseQuotes()`:** پس از `TextNormalizer::normalize` روی عبارت جست‌وجو، `«`، `»`، `“` و `”` را `"` می‌کند. پیش از این `«شرح لمعه»` ۱۳۶ نتیجه داشت، برابر بی‌گیومه. متن نمایه‌شده دست نمی‌خورد و `DirectAnswer` همچنان عبارت خام را می‌گیرد.
 - **آزمون‌ها:** `HomePageTest` (ترتیب تازه، راهنما و نمونه‌های ثابت)، `SearchSortTest::test_persian_quotes_are_an_exact_phrase`.
+
 ### گام ۱۴.۱۰۹: داوری مدل برای منزوی، و تصمیم مدل برای «مبهم» در `sources:link-items` (مورد ۸۶)
 - **کد:** تصمیم `--decisions` تا امروز فقط به جای بی‌تطبیق می‌رسید. اکنون به جای `ambiguous` هم می‌رسد، یعنی وقتی چند مدخل هم‌عنوان روی صفحه است و `ItemMatcher` فقط حدس زده است. اگر شاهد در مدخل نباشد یا مدل «نیست» بگوید، همان حدس `ambiguous` (اطمینان ۳۰) برای داور می‌ماند. آزمون: `IstanbulSourcesTest::test_a_model_decision_chooses_among_entries_of_one_title`.
 - **وضع پیش از کار (پروداکشن، `link-items --near --dry-run`):** ۷٬۰۸۸ جای ارجاع. ۳۷۰ جا بی‌تطبیق بود، ۴۷۱ مبهم و ۲۹ بی‌مدخل روی صفحه. شمارهای ۳۷۵ و ۵۳۴ گام ۱۳.۶۹ پس از تغییر رشته‌های کتاب‌شناسی کهنه شده بود.
@@ -9421,6 +9423,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **علت:** در regex متن صفحه‌ها، `$number` فقط `$volumePage` («ج N ص N») را با `[و،,]` زنجیر می‌کرد. شکل `N/N` یا `N:N` تنها بود، پس تطبیق «الذریعة 105/19 و 183/17 و 967/9» در `105/19` تمام می‌شد. دو جفت بعدی در شاخه‌ی `other` (کتابی که سایت ندارد) می‌افتادند.
 - **تغییر:** پس از نخستین عدد، هر شمار از `\s*[و،,]\s*(?:$volumePage|$pair)` پذیرفته می‌شود (`$pair` = `N\s*[\/:]\s*N`). عدد تنها در زنجیره نیست، تا «و 3 نسخه» صفحه خوانده نشود. بُرش تطبیق‌شده به `segments()` می‌رود که فاصله‌ی «و» یا «،» را با `sourceAfter` همان منبع نگه می‌دارد. اگر جفتی پیوند نگیرد، متن ساده می‌ماند.
 - **آزمون:** `BibliographyLinksTest::test_a_volume_and_page_after_a_name_in_a_page_text`، با همان تکه‌ی صفحه‌ی ۹۴، «(ذریعه 90/25، 107/8)» و «الذریعة 69/13 و مشترک 46/7».
+
 ### گام ۱۴.۱۲۶: نامزدهای «ترتیب دیگر» و داوری Opus
 - **نامزدها (اسکریپت یک‌باره روی `fahares_prod` پس از ادغام‌های ۱۴.۱۲۳):**
   - **پاک‌سازی نام:** نرمال‌سازی و حذف پرانتز. «X، Y» برگردانده می‌شود. `TITLES` و «سید» و «میر» حذف می‌شوند و «ابن» به «بن» تبدیل می‌شود.
@@ -9553,12 +9556,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `scripts/dev/prod-run copy-merge-gaps -- 'cd /app && php artisan fahares:fill-copy-merge-gaps /tmp/step14.16-link-copy-references-20261105_041431.json --apply --backup=/tmp/step14_131_backup.json …'`: «Written: 11 incipits and 7 explicits «برابر», 1 copies get their script links, 1 readings removed.» اجرای دوم: «0 … 0 … 0 … 0».
   - پشتیبان: `step14_131_fill_copy_merge_gaps_backup.json` (۱۲ نسخه، sha256 `ddb86abe6e26943c…`). بازگردانی: همان دستور با `--revert=` این فایل.
   - پس از اجرا: `manuscript_script` برای 75533 یک ردیف دارد و قول #65 دیگر نیست.
+
 ### گام ۱۴.۱۳۲: `<x-suggest.contribute>` و `<x-suggest.contribute-item>`
 - `components/suggest/contribute-item.blade.php` ردیف یک بخش خالی را با `@push('contribute')` به پشته می‌فرستد. ورودی‌هایش `title`، `hint`، `label` و `payload` است. `payload` همان جزئیات رویداد `suggest-field` است که دکمه‌ی بخش پر می‌فرستد.
 - `components/suggest/contribute.blade.php` پشته را با `$__env->yieldPushContent('contribute')` می‌خواند و اگر خالی نبود، جعبه‌ی `#contribute` را می‌سازد. پشته هنگام رسیدن به این کامپوننت خوانده می‌شود، پس جعبه باید پس از همه‌ی بخش‌ها بیاید: پس از `<x-suggest.notes>` در `works`، `manuscripts`، `people`، `libraries` و `sources/show`.
 - `record-relations`، `work-people`، `manuscript-people` و `suggest/notes` وقتی خالی‌اند، به جای `<x-ui.section>` یک `contribute-item` می‌گذارند. جمله‌ی «پس از بررسی، با نام شما…» از هر دعوت به سرِ جعبه رفت.
 - این چهار کامپوننت جای دیگری به کار نرفته‌اند، پس پشته‌ی بی‌جعبه پیش نمی‌آید.
 - آزمون: `SuggestionWorkflowTest::test_relations_between_works_and_between_manuscripts` با `assertSeeInOrder` می‌سنجد که پیش از رابطه، عنوان بخش پس از `id="contribute"` است و پس از آن، پیش از جعبه.
+
 ### گام ۱۴.۱۳۳: `fahares:link-named-mothers`
 - **نامزدها (fahares_prod):**
   - عکسی‌هایی که هیچ رابطه‌ی `facsimile_of`، `possibly_same` یا `same_copy` ندارند: ۱۵٬۱۰۸.
@@ -9764,6 +9769,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `gaps` جاهای خالی میان `segments` است. `gapsLabel` فقط جاهای خالی دست‌کم `LONG_GAP` (۳) صفحه را دارد و زیر کادر پرش و در پیام می‌آید. جلدی که فقط صفحه‌های سفید پراکنده دارد سطری نمی‌گیرد. `inShortGap` پیام «شاید در اصل منبع سفید بوده است» را برمی‌گزیند.
 - **آزمون:** `PageImagesTest` (جلد پیوسته بی‌`segments`، جلد با جای خالی، و `segments()`). منطق `step`/`absent` با node روی دامنه‌ی ج ۱۰ وارسی شد: ۵۵۵→۱۰۸۱، ۱۰۸۱→۵۵۵، ۱۶۷۵→۱۶۷۷، از ۷۰۰ به ۵۵۵ و ۱۰۸۱، و ۲ و ۲۲۳۰ در دو سر.
 - **پس از استقرار:** فرمان داده‌ای لازم نیست.
+
 ### گام ۱۴.۱۴۱: پارسر v2.1.0
 - **پیکره `9af818c`:** `scripts/fankha_parser_v2.py` و `scripts/fankha_v2_db_compare.py`. `PARSER_VERSION = '2.1.0'`. `json/fankha_v2` دوباره ساخته شد.
 - **`ORIG_IN`:**
@@ -17192,6 +17198,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
 
+### گام ۱۴.۵۵۷: `Num` و `LocalDate`
+
+- **پرونده‌ها:** `app/Support/Num.php`، `app/Support/LocalDate.php`، `config/locales.php` (کلیدهای `digits`، `thousands`، `calendar`)، `lang/fa/num.php` و `lang/ar/num.php` (نخستین پرونده‌های رشته با کلید معنایی)، `tests/Feature/LocaleFormatsTest.php`.
+- **`Num::digits($text, $locale = null)`:** هر رقم متن را، در هر یک از سه شکل (فارسی، هندی‌عربی، لاتین)، به شکل زبان می‌برد. در فارسی همان خروجی `Fa::digits` است. `Num::num` جداکنندۀ `thousands` زبان را می‌گذارد و `Num::approx` واژۀ «هزار» را از `num.thousands` می‌گیرد («٧١ ألف» در عربی؛ صورت درست معدود با بازبین عرب‌زبان است).
+- **`LocalDate::format($date, $format, $locale = null)`:** اگر `calendar` زبان `persian` باشد همان `Jalali::format` است؛ وگرنه `IntlDateFormatter` همان زبان با تقویم میلادی، همان الگوهای `Jalali::FORMATS` و ساعت تهران، و سپس `Num::digits`. نمونه در عربی: «٢٠٢٦/١٢/٠٩» و «٩ ديسمبر ٢٠٢٦». `LocalDate::ago` با Carbon به زبان صفحه است.
+- **قاعده:** `Num` و `LocalDate` فقط برای آنچه خواننده می‌بیند. کلید، فیلد نمایه، دادۀ ذخیره‌شده و خروجی فرمان‌ها با `Fa` (نمونه: `ManuscriptCreator.php:70` که کلید شمارۀ نسخه را با `Fa::digits` می‌جوید). آزمون `test_public_templates_do_not_use_fa_or_jalali` قالب عمومی‌ای را که `Fa::` یا `Jalali::` داشته باشد می‌گیرد؛ قالب‌های `admin/`، `components/admin/`، `vendor/` و `layouts/admin` معاف‌اند.
+- **انتقال قالب‌ها:** جایگزینی مکانیکی `Fa::(digits|num|approx)(` → `Num::…` و `Jalali::(format|ago)(` → `LocalDate::…` در ۹۰ قالب (۷۱۸ جا) و پنج جای تازه که ادغام `main` آورد، با `use` و `@use` همان پرونده‌ها. جاهایی که `Num` درون صفت HTML است بازبینی شد: همه `title` و `data-tip` (متن راهنما) بودند، نه نشانی، مقدار فرم یا دادۀ اسکریپت.
+- **دام قالب کامپایل‌شده:** تغییر یک directive (`@jdate`) قالب‌های از پیش کامپایل‌شده را باطل نمی‌کند. در checkout محلی، قالب کهنه تا `php artisan view:clear` همان `Jalali::format` را صدا می‌زند (در فارسی بی اثر). در پروداکشن هر استقرار کانتینر تازه است.
+- **مانده برای گام‌های بعد:** ۱۸۳ فراخوانی `Fa` در `app/` (مدل‌ها و کنترلرهایی که جملۀ فارسی می‌سازند)، `toLocaleString('fa-IR')` در JS، و «سده/قرن» که با رشته‌ها می‌آید.
+
 ### گام ۱۴.۵۵۸: پروژۀ شرح‌های عربی فصول بقراط (`fihrist-hip-*.json`)، و `reuse_key`
 - **پرونده‌ها:**
   - `../fahares-sources/fihrist/hippocrates/` (۶۶ XML).
@@ -17303,6 +17319,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
 - **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
 
+### گام ۱۴.۵۶۳: رشته‌های صفحۀ اثر و قالب اصلی، `lang/ar.json`
+
+- **پرونده‌ها:** `resources/views/works/show.blade.php`، `resources/views/layouts/app.blade.php`، `app/Support/Seo.php` (فقط `workTitle`، `workDescription`، `breadcrumbs`)، `lang/ar.json`، `scripts/dev/i18n-wrap`، `scripts/dev/i18n-keys`، `tests/Feature/TranslationsTest.php`، `docs/plans/i18n-glossary.md`.
+- **روش:** متن فارسی کلید است (`__('آغاز')`). فارسی پرونده ندارد و کلید بی ترجمه خودش برمی‌گردد، پس خروجی فارسی همان است. جمله با جای‌نگهدار: `__('دیدن برگه در :source', [...])`. عدد و معدود: `trans_choice(':count نسخۀ خطی', $n, ['count' => Num::num($n)])`؛ `count` داده‌شده جای عدد خام را می‌گیرد، پس رقم‌ها به شکل زبان‌اند. آن‌جا که عدد درون `<span>` پررنگ است، `{!! trans_choice(...) !!}` با `count` دارای همان `<span>`.
+- **صورت‌های جمع عربی:** `{0} …|{1} …|{2} …|[3,10] :count …|[11,*] :count …`. صورت‌های ۱ و ۲ عدد را نمی‌نویسند («نسخة خطية واحدة»، «نسختان خطيتان»).
+- **رشته در اسکریپت Alpine:** `x-text="n + ' {{ __('مورد') }}'"`. برای همین ترجمه‌ها نباید `'`، `"`، `<`، `>`، `&` یا `\` داشته باشند (آزمون `test_a_translation_keeps_the_placeholders_and_breaks_no_markup`). شمارهای ساخته‌شده در مرورگر صورت جمع عربی ندارند («٣ نسخة»)؛ کار بستۀ JS است.
+- **`scripts/dev/i18n-wrap [--dry] <قالب>…`:** قالب را به تکه‌های comment، php، echo، directive، script، tag و text می‌شکند. خودکار فقط دو چیز را می‌پیچد: متنی که همۀ محتوای میان دو تگ است، و صفت ساده‌ای که خواننده می‌بیند (`title`، `alt`، `placeholder`، `aria-label`، `label`، `data-tip`، و هر صفت سادۀ جزء `<x-…>`). متنِ کنار `{{ }}`، متن چندسطری، متن دارای `& ' "`، و فارسی درون PHP و Alpine و script را با شمارۀ نوع فهرست می‌کند. در این گام: ۱۵۸ جا خودکار و ۸۳ جا دستی.
+- **آزمون‌ها (`TranslationsTest`):** هر کلید `__()`/`trans_choice()`/`@lang()` کد در `lang/<زبان>.json` هر زبان غیرپیش‌فرض هست؛ جای‌نگهدارها حفظ شده‌اند؛ عربی حرف ویژۀ فارسی (پ چ ژ گ ی ک ۀ)، رقم فارسی و نیم‌فاصله ندارد؛ صورت‌های جمع برای ۰، ۱، ۲، ۳، ۱۰، ۱۱، ۱۰۰ و ۱۲۳۴؛ و صفحۀ اثر در `/ar/` عربی و در نشانی فارسی مانند پیش است. سه کلید در کد ساخته می‌شوند و در `DYNAMIC` آزمون آمده‌اند: «ص»، «ستون»، «فهارس».
+- **سنجش صفحۀ عربی روی کپی محلی** (`/ar/works/7206-…`): از ۲۱۹ تکه‌متن دیدنی عربی‌خط، ۱۳۰ تکه عربی است. ۸۹ تکۀ فارسی مانده از این‌هاست: جزءهای مشترک (`suggest.*`، `date-estimate`، `catalog-viewer`، `record-relations`، فرم بازخورد)، واژگان پایه («عربی»، نام موضوع)، و خود داده (نام کتابخانه، متن مأخذ).
+- **مقایسۀ HTML فارسی:** ۵۸ پرونده. با یکسان گرفتن رقم‌ها ۵۴ پرونده یکی بود؛ چهار تفاوت دیگر از دادۀ کپی محلی بود که نشست دیگری هم‌زمان تغییر می‌داد (کتابخانه‌ای تازه در فیلتر صفحۀ یک اثر، نمونه‌جستجوی تصادفی صفحۀ نخست، و یک درصد در آمار). مقایسۀ بایت‌به‌بایت در این اجرا به‌سبب همان تغییر داده‌ها ممکن نبود.
+- **مانده:** بقیۀ قالب‌ها و جزءها (گام ۳ طرح)، ۱۸۳ فراخوانی `Fa` در `app/`، واژگان پایه (گام ۴)، برچسب «النص بالفارسية» کنار متن‌های فارسی، و فونت رابط عربی.
+
 ### گام ۱۴.۵۶۴: `projects`، `project_items`، `bookmarks.status`، `ProjectsController` و `DeskCitation`
 - **migration ‏`2026_12_09_300001`:**
   - `projects`: `user_id`، `title` (۱۲۰؛ یکتا برای هر کاربر)، `description`.
@@ -17333,6 +17361,48 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - زبانۀ نشان‌ها دو پرس‌وجو افزود: پروژه‌های کاربر، و `forItems`.
   - صفحۀ پروژه موارد را با `morphWith` تودرتو بار می‌کند.
 - **آزمون‌ها:** `tests/Feature/DeskProjectsTest.php` (۴). `BookmarksTest` برای وضعیت و پروژه به‌روز شد. تبدیل پوشه به پروژه روی `fahares_prod` با سه نشان آزمایشی در دو پوشه آزموده شد و سپس همه برداشته شد.
+
+### گام ۱۴.۵۶۵: مشترک پاکستان ج ۵ از noorlib
+
+- **دریافت:** noorlib.ir کتاب 31661 تنها چند صفحۀ رایگان را در نمایشگر می‌دهد (`/api/book/getBookPageContent` برای باقی: «امکان واکشی محتوای صفحه وجود ندارد»، حتی با حساب واردشده). کاربر از پنجرۀ «دانلود کتاب» کل کتاب (۹۴۵ صفحه، از اعتبار بستۀ طلایی) را خواست. صفحۀ «دانلودها» پروفایل دکمۀ دانلود دارد که به `/file/book/download/<guid>` می‌رود. پنل مرورگر داخلی دانلود را قطع می‌کند (`ERR_ABORTED`)، ولی همان نشانی با `curl` بی کوکی PDF را داد.
+- **پرونده:** `../fahares-sources/mushtarak-pakistan/noorlib/noorlib-31661-v05.pdf` (۹۴۷ برگ، ۶۷۲×۹۸۶، md5 `8abd739035c0188c8448375ad28e1c6e`، در `MD5SUMS`). برگ ۳ تا ۲۶ پیشگفتار است با صفحه‌شماری جدا (۱ تا ۲۴).
+- **نقشه:** `v05.map.json`: برگ = صفحه + ۲۶، جز ص ۶۰۷ تا ۷۵۲ که برگ = ۱۳۸۵ − صفحه. سرصفحۀ برگ‌های ۶۳۲ (۶۰۶)، ۶۳۳ (۷۵۲)، ۷۷۶ (۶۰۹)، ۷۷۸ (۶۰۷)، ۷۷۹ (۷۵۳)، ۸۰۰ (۷۷۴) و ۹۴۷ (۹۲۱) دیده شد. ص ۳۰ «بدایع الانشاء» و ص ۸۵۸ (نامه به خواجه نصیر) با ارجاع فنخا می‌خوانند.
+- **برگه‌ها:** `extract_edition_pages.py --code mushtarak-pakistan --volume 5 --map v05.map.json --width 672 --mupdf`، ۹۲۱ پرونده، ۷۴ مگابایت، در `storage/app/public/catalogs/mushtarak-pakistan/v05` نسخۀ اصلی.
+- **کد:** `config/bibliography.php`: `last_pages` مشترک پاکستان `[3 => 2133, 5 => 921]`. `BibliographyLinksTest`: «مشترک پاکستان 609/5» به برگه می‌رود، 3466/5 نه، و «39/5» در آزمون صفحۀ ۹۴ فنخا اکنون پیوند دارد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 1»، اجرای دوم بی آن. صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ پاسخ ۲۰۰ و برگۀ مشترک پاکستان دارند.
+- **فرهنگ سخنوران:** چاپ طلایه (زمستان ۱۳۶۸، دو جلد با صفحه‌شماری پیوسته، fanuus) در `../fahares-sources/sokhanvaran/` نگه داشته شد. ص ۲۳۲ آن «جنون» و ص ۴۳۶ «سایل» است، ولی فنخا «راقم مشهدی» را در ۲۳۲ و «ضیاء اصفهانی» را در ۴۳۶ می‌آورد؛ پس چاپ دیگری است.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
+
+### گام ۱۴.۵۶۷: گزینۀ `volume_map` شکل ارجاع
+- **[BibliographyLinks::link](../app/Support/BibliographyLinks.php):** اگر شکل ارجاع `volume_map` داشته باشد (`{"12": [9], "13": [10, 11, 12]}`)، عدد ارجاع شده کلید این جدول است. این عدد در ترتیب پیش‌فرض عدد دوم است، و با `volume_first` عدد اول.
+  - از جلدهای آن کلید، تنها جلدی پذیرفته می‌شود که صفحه را دارد. مرز صفحه‌ها از `viewer`، `text` یا `plain` منبع می‌آید.
+  - اگر هیچ جلدی یا بیش از یک جلد صفحه را داشته باشد، چیزی خوانده نمی‌شود.
+  - شمارۀ جلد خود منبع در این حالت به کار نمی‌رود.
+  - «همان‌جا» پس از آن هم همین‌گونه خوانده می‌شود.
+- **[CitationForms::READING](../app/Sources/CitationForms.php):** `volume_map` افزوده شد.
+- **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
+- **آزمون:** `CitationVolumeMapTest`.
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، به تأیید کاربر «بله، بفرست و اجرا کن»):**
+  - **برگه‌ها:** ۲۲:۰۵، پیش از انتشار. ۹۲۱ پرونده رفت و دور دوم «missing 0 of 1841» داد.
+  - **پشتیبان:** پس از استقرار `2cf27f3d`، ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_565_sources_volumes_before.json` (md5 `82bfff6acfd5b8e9e3c00837822e7ad7`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 1» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ برگۀ مشترک پاکستان دارند، و `mushtarak-pakistan/v05/p0609.webp` پاسخ ۲۰۰ داد.
+
+### گام ۱۴.۵۶۸: رشته‌های صفحۀ نسخه و جزءهای مشترک
+
+- **قالب‌ها:** `manuscripts/show`، `works/partials/copy-filters`، `list-stats/panel` و جزءهای `suggest/*`، `source/*`، `manuscript-*`، `work-*`، `record-relations`، `record-history`، `contributors`، `date-conflict-note`، `bookmark`، `web-push`، `visit-count`، `library-logo`، `search/list-tools`، `ui/machine-badge`، `ui/source-text`، `edit/pencil`، `password-toggle`.
+- **`scripts/dev/i18n-left <قالب>…`:** هر سطری که پس از کنار گذاشتن `__('…')`، `trans_choice('…')`، comment و «،» هنوز حرف فارسی دارد. آنچه می‌ماند باید یکی از این‌ها باشد: مقایسه با داده، regex، مقدار فرستاده به سرور.
+- **آنچه دانسته پیچیده نشد:**
+  - `suggest/desk`: واحد «ص/ستون» و سازندۀ «ج … ص … ردیف …» (سطرهای ۳۵ و ۴۹۶ تا ۴۹۹) مقدار ذخیره‌شدنی می‌سازند و می‌خوانند؛ `value="بله"`/`"خیر"` به سرور می‌رود.
+  - `record-relations`: «پدیدآور متن اصلی» کلید گروه است.
+  - `manuscripts/show`: `$sealKind` از روی متن داده تعیین می‌شود؛ فقط نمایشش `__($sealKind)` شد (کلیدهای پویا: «مهر»، «وقف»، «تملک» در `DYNAMIC` آزمون).
+- **جمله‌های چندپاره:** جایی که میان جمله تگ HTML یا مقدار Alpine است (پیوند، `<strong x-text>`)، پاره‌ها جدا کلید شده‌اند تا خروجی فارسی بایت‌به‌بایت بماند، مثل «این نسخه عکسی یا میکروفیلمِ» + پیوند + «است.». در عربی پارۀ پایانی «.» ترجمه شده است. این‌ها برای زبان چپ‌به‌راست باید یک کلید با جای‌نگهدار HTML شوند.
+- **دو تغییر جز پیچیدن:** پیش‌فرض prop در `work-inherited` (`label`) و پارامتر `$label` در `suggest/notes` از متن فارسی به `null` رفت و متن در جای نمایش با `?? __('…')` می‌آید، چون پیش‌فرض نمی‌تواند `__()` را صدا بزند.
+- **رشته‌هایی که هنوز از PHP می‌آیند و فارسی می‌مانند:** برچسب رابطه‌ها (`RecordRelations`)، `Source::legend`، `textTitle()`، `machineNote()`، `cardLabel()`، `rangeLabel()`، متن تخمین تاریخ، برچسب فیلدهای میز پیشنهاد (`SuggestionFields`). کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** ۵۶ از ۵۸ پرونده بایت‌به‌بایت یکی؛ دو تفاوت از نمونه‌جستجوی تصادفی صفحۀ نخست و ترتیب دو شهر هم‌شمار در یک فیلتر.
+- **سنجش صفحۀ عربی اثر نمونه:** تکه‌متن‌های فارسی از ۸۹ به ۴۱ رسید (از ۲۱۹). مانده: داده، نمایشگر برگه (`catalog-viewer`)، فرم بازخورد و متن‌های ساختۀ PHP.
 
 ### گام ۱۴.۵۶۹: `saved_searches`، `follows`، `desk:check-follows` و `FollowsController`
 - **migration ‏`2026_12_09_400001`:**

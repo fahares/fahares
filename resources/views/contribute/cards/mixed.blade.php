@@ -1,7 +1,7 @@
 {{-- One record whose copies span more than a lifetime (MixedRecordQueue::card): the copies in date order, the scribe's
      name as each catalogue wrote it. The boxes join the answer form for «برخی از نفر دیگری است»; with no answer of the
      reader's yet, they hold the machine's suggestion (MixedRecordQueue::suggestedSplit, step 14.430). --}}
-@use('App\Support\Fa')
+@use('App\Support\Num')
 @use('App\Services\PersonReviewQueue')
 @php
     $p = $profile['person'] ?? null;
@@ -13,7 +13,7 @@
     <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">آیا همۀ این نسخه‌ها را یک نفر نوشته است؟</h2>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">
         این نسخه‌ها به نام یک کاتب ثبت شده‌اند، ولی تاریخ کتابتشان
-        @if($profile['span'] ?? null) از {{ Fa::digits((string) $profile['span'][0]) }} تا {{ Fa::digits((string) $profile['span'][1]) }} ق @endif
+        @if($profile['span'] ?? null) از {{ Num::digits((string) $profile['span'][0]) }} تا {{ Num::digits((string) $profile['span'][1]) }} ق @endif
         است؛ بیش از عمر یک نفر. شاید دو کاتب هم‌نام در یک رکورد آمده‌اند.
     </p>
 </div>
@@ -21,13 +21,13 @@
 @if($p)
     <p class="m-0">
         <a href="{{ route('people.show', $p) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $p->name }}</a>
-        <span class="text-xs text-muted">· {{ Fa::num($p->manuscripts_count) }} نسخه@if($p->death_year_hijri) · درگذشت {{ Fa::digits((string) $p->death_year_hijri) }} ق@endif</span>
+        <span class="text-xs text-muted">· {{ Num::num($p->manuscripts_count) }} نسخه@if($p->death_year_hijri) · درگذشت {{ Num::digits((string) $p->death_year_hijri) }} ق@endif</span>
     </p>
 @endif
 
 @if($suggested && $mine === null)
     <p class="text-xs text-muted leading-6 m-0" x-show="answer === 'split'" x-cloak>
-        {{ Fa::num(count($suggested)) }} نسخه از پیش علامت خورده است: پیشنهاد ماشین در بزرگ‌ترین فاصلۀ تاریخ‌ها. آن را بسنجید و اگر نادرست است، علامت‌ها را عوض کنید.
+        {{ Num::num(count($suggested)) }} نسخه از پیش علامت خورده است: پیشنهاد ماشین در بزرگ‌ترین فاصلۀ تاریخ‌ها. آن را بسنجید و اگر نادرست است، علامت‌ها را عوض کنید.
     </p>
 @endif
 
@@ -39,7 +39,7 @@
             <label for="copy-{{ $c->id }}" class="w-20 shrink-0 tabular-nums font-bold text-ink">{{ PersonReviewQueue::copyWhen($c) ?? '—' }}</label>
             <span class="min-w-0">
                 <a href="{{ route('manuscripts.permalink', $c->id) }}" target="_blank" class="text-ink hover:text-cinnabar">{{ $c->title }}</a>
-                <span class="block text-[11px] text-muted">{{ implode('، ', array_filter([$c->city, $c->library, $c->shelfmark ? Fa::digits($c->shelfmark) : null])) }}@if($c->scribe_name) · در فهرست: {{ $c->scribe_name }}@endif</span>
+                <span class="block text-[11px] text-muted">{{ implode('، ', array_filter([$c->city, $c->library, $c->shelfmark ? Num::digits($c->shelfmark) : null])) }}@if($c->scribe_name) · در فهرست: {{ $c->scribe_name }}@endif</span>
             </span>
         </li>
     @endforeach

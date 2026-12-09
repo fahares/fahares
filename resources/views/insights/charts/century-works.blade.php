@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 3b. The most-copied works of each century (backlog item 146) --}}
 @php $cw = $data['century_works']; @endphp
@@ -14,15 +14,15 @@
             @foreach($centuryCols as $col)
                 <div class="min-w-0">
                     <h3 class="flex items-baseline gap-2 border-b border-line-strong pb-1 mb-2">
-                        <span class="font-naskh font-bold text-ink">سدۀ {{ Fa::digits($col['century']) }}</span>
-                        <span class="text-[11px] text-muted tabular-nums">{{ Fa::num($col['count']) }} نسخه</span>
+                        <span class="font-naskh font-bold text-ink">سدۀ {{ Num::digits($col['century']) }}</span>
+                        <span class="text-[11px] text-muted tabular-nums">{{ Num::num($col['count']) }} نسخه</span>
                     </h3>
                     <ol class="space-y-1.5 text-sm">
                         @foreach($col['items'] as $work)
                             <li class="flex items-baseline gap-2">
                                 <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar transition truncate min-w-0" title="{{ $work['title'] }}{{ $work['author'] ? ' — ' . $work['author'] : '' }}">{{ $work['title'] }}</a>
                                 <span class="leader" aria-hidden="true"></span>
-                                <a href="{{ $search('manuscripts', ['work_id' => $work['id'], 'century' => $col['century']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Fa::num($work['count']) }}</a>
+                                <a href="{{ $search('manuscripts', ['work_id' => $work['id'], 'century' => $col['century']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Num::num($work['count']) }}</a>
                             </li>
                         @endforeach
                     </ol>
@@ -30,7 +30,7 @@
             @endforeach
         </div>
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Fa::num($cw['counted']) }} نسخه که تاریخ کتابتشان در یک سده است. رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است («اشعار»، «جنگ») نیامده‌اند.
+            بر پایۀ {{ Num::num($cw['counted']) }} نسخه که تاریخ کتابتشان در یک سده است. رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است («اشعار»، «جنگ») نیامده‌اند.
         </p>
         @include('insights.explain', ['note' => $notes['centuryWorks'], 'tables' => $tables['centuryWorks']])
     </x-ui.card>
