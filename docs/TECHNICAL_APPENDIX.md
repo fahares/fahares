@@ -17687,3 +17687,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نشان یادداشت دیگران `desk-mark--public` است.
   - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
 - **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
+
+### گام ۱۴.۵۹۴: رشته‌های آمار، منابع، موضوع، جریده و مشارکت
+
+- **قالب‌ها:** همۀ `insights/*` (صفحه، فرم فیلتر، ۳۴ نمودار)، `sources/*`، `source-pages/show`، `source-items/show`، `catalogers/*`، `subjects/*`، `cite/show`، `posts/*`، `pages/*`، `lists/*`، `records/removed`، `contribute/*`، `contributions/*` و جزءهای `catalog-viewer`، `quick-note`، `announcement`، `maintenance-notice`، `source/cite-link`، `source/cite-quote`، `source/toc`، `ui/machine-review-toast`.
+- **صورت جمع روی کلید `__()`:** `__()` مقدار «{0} …|{1} …» را همان‌طور چاپ می‌کند؛ تنها `trans_choice` یکی را برمی‌گزیند. `test_plural_forms_are_only_on_counted_keys` این را می‌گیرد. شش کلید گام ۱۴.۵۸۴ چنین بودند.
+- **کلید دوشاخه:** `__($many ? 'جلدهای :numbers' : 'جلد :numbers', […])` به جای چسباندن یک واژۀ متغیر در جمله («یک/ده درصد»، «زیرموضوع/موضوع»). الگوی `CHOICE` در `i18n-keys` و آزمون هر دو شاخه را کلید می‌شمارد؛ شرط نباید «}» یا سطر تازه داشته باشد.
+- **کلید پویا از ثابت PHP:** `RecordRelations::WORK_TYPES/MANUSCRIPT_TYPES/CROSS_TYPES`، `Insights::DERIVED`، `SourceReference::PARTS` و «پدیدآور متن اصلی». `i18n-keys --missing` این‌ها را نمی‌بیند؛ آزمون می‌بیند.
+- **اسمی که به جمله داده می‌شود:** سه یادداشت آمار (`thin`، `small`، `doubtful-note`) شمار و یک اسم (`:what`، `:unit`) می‌گیرند که فراخواننده با `__()` می‌دهد. در عربی اسم پس از عدد صرف می‌شود، پس ترجمه اسم را در پرانتز آورده است («:n فقط (:what)»). اگر بازبین عربی‌زبان نپسندد، باید هر فراخوانی جملۀ خودش را بگیرد.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** نام و عنوان و شرح موضوع‌های آمار (`config/insights.php`)، برچسب‌های دامنه (`InsightsScope::labels`)، پیش‌تنظیم‌ها، عنوان و ستون‌های جدول داده (`InsightsTables`)، `Source::KIND_LABELS`، `placeLabel()`، `Person::centuriesText`، `PersonPeriod::KINDS`، `Dynasties::regions`، عنوان صف‌های مشارکت (`config/contributions.php`) و `$queue->describe()`.
+- **مقایسۀ HTML فارسی:** دو عکس ۶۹ صفحه‌ای پشت سر هم روی کپی محلی. با یکسان گرفتن رقم‌ها و فاصله‌ها ۵۴ صفحه برابر بود؛ در ۱۵ صفحۀ دیگر تفاوت‌ها یا داده بود (نشست دیگری کتابخانۀ تازه‌ای وارد می‌کرد، نمونه‌جستجوهای تصادفی صفحۀ نخست) یا جمله‌های JS که از چسباندن به `.replace` رفته‌اند (برچسب نمایشگر برگه، راهنمای ستون‌های خط زمانی، «؛ بیشتر در …»، دو جملۀ نقشه). **پوشش ناقص:** صفحۀ برگۀ چاپی، صفحۀ مدخل و `/lists` در کپی محلی خطای ۵۰۰ می‌دهند (جدول‌های `note_links` و فهرست‌ها در کپی نیست)، پس مقایسه نشدند و تنها آزمون‌ها آن‌ها را می‌سنجند.
+- **مانده:** `compare`، `messages/*`، `my/*`، `auth/*`، `components/bookmark`، `text-notes`، `project-picker`، `components/feedback*` و رشته‌های `app/`.
+
