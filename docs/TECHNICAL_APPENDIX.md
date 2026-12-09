@@ -17558,6 +17558,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مقایسۀ HTML فارسی:** جز صفحۀ نخست (نمونۀ تصادفی)، تنها دو تفاوت در همۀ صفحه‌های دارای میز پیشنهاد: `.replace` در JS، و سطرشکنی پیش از پیوند «پیشنهادهای من» که یک فاصله شد.
 - **مانده:** `components/bookmark` و `my/desk-*` در انتشارهای ۴۱۹ و ۴۲۰ از سمت `main` آمدند و متنشان در `__()` نیست. نشست میز کار هنوز این پرونده‌ها را عوض می‌کند (مرحلۀ «د» در صف)، پس پیچیدنشان به پایان آن مرحله‌ها می‌ماند.
 
+- **فهرست کتب مشایخ ج ۱ (`shaykhi`):** `../fahares-sources/shaykhi/v01-02.pdf`، برگ ۱۸ تا ۱۵۲. صفحۀ راست برگ L برابر 2L − ۳۴ است. سرصفحۀ برگ‌های ۱۸، ۲۰، ۴۰، ۸۰، ۱۲۰، ۱۵۱ و ۱۵۲ دیده شد و برگ تکراری ندارد (برخلاف ج ۲). نقشه `shaykhi/v01.map.json`، ص ۲ تا ۲۷۰. ص ۵۶–۵۷ شرح آثار حاج محمدکریم‌خان است، که ارجاع‌های «الکتاب المبین»، «مصباح السالکین»، «مجالس» و «توحید» به آن است. برگه‌ها با `--keep-foot --mupdf --width 1611` ساخته شدند (۲۶۹ پرونده).
+- **استوری ج ۲، بخش ۲، E. Medicine (۱۹۷۱):** archive.org `StoreyPersianLiteratureMedicine`، در `../fahares-sources/storey/medicine/` (`v02-medicine.pdf` md5 `631ebb5b96442e18b915cb42b8337a5f`، و `text.pdf` با لایۀ متن). هر برگ یک دوصفحه‌ای است: چپ = 2L + ۱۸۴، راست = 2L + ۱۸۵، ص ۱۹۳ (برگ ۴) تا ۳۴۷ (برگ ۸۱). این از شمارۀ صفحه‌های لایۀ متن هر ۸۱ برگ سنجیده شد. ص ۲۱۹ «Mufarrih al-qulub» و ص ۲۹۴ «Asbab al-tadwiyah» را دارند. نقشه `storey/medicine/v02.map.json`، ۱۵۵ برگه.
+- **کد:** `config/bibliography.php`: `shaykhi` با `first_pages` `[1 => 2, 2 => 2]` و `last_pages` `[1 => 270, 2 => 465]`. `storey` با `first_pages` `[2 => 193]` و `last_pages` `[1 => 780, 2 => 347]`. `BibliographyLinksTest` هر دو را می‌سنجد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 2»، اجرای دوم بی آن. اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. ۳۲۰۲۵ (424/1) و ۳۴۰۳۹ (359/2) بی‌پیوند ماندند.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».
+
 ### گام ۱۴.۵۷۵: اشتراک پروژه (`share_token`، `published_at`) و `ListsController`
 - **migration ‏`2026_12_09_600001`:** به `projects` این ستون‌ها افزوده شد: `share_token` (۴۰، یکتا)، `published_at` (نمایه‌دار)، `public_name` (۱۵۰) و `share_notes`.
 - **`PATCH /my/desk/projects/{project}/share`** (`ProjectsController::share`):
@@ -17669,3 +17677,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نشان یادداشت دیگران `desk-mark--public` است.
   - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
 - **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
+
+### گام ۱۴.۵۸۴: رشته‌های جستجو، صفحۀ نخست، شخص و کتابخانه
+
+- **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
+- **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
+- **`i18n-wrap`:** متنی که حرف ندارد (فقط نشانه) و متن درون `<code>` دیگر پیچیده نمی‌شود؛ دومی با «example in <code>, left as data» گزارش می‌شود.
+- **دانسته دست‌نخورده:** مقایسه با داده (`!== 'ایران'`، `str_starts_with(…, 'کتابخانه')`)، «ج …» و «ص …» که به پرس‌وجوی جستجو می‌رود، regexهای یکسان‌سازی حروف در `combobox`، و `"\x01ال\x02"`.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
+- **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).

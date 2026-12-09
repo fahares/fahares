@@ -147,6 +147,15 @@ def process(src):
             prev = toks[idx - 1][0] if idx else 'tag'
             nxt = toks[idx + 1][0] if idx + 1 < len(toks) else 'tag'
             core = t.strip()
+            # punctuation alone («،») is the same in every language, and what stands in <code> is an example to type
+            if not re.search(r'[ء-غف-ي\u067E-\u06D3]', core):
+                out.append(t)
+                continue
+            in_code = idx and toks[idx - 1][0] == 'tag' and re.match(r'<code\b', toks[idx - 1][1])
+            if in_code:
+                left.append('example in <code>, left as data: ' + core[:50])
+                out.append(t)
+                continue
             if prev in ('tag', 'comment') and nxt in ('tag', 'comment') and simple(core):
                 wrapped, key = wrap_text(t)
                 keys.append(key)
