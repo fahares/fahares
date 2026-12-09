@@ -8,15 +8,15 @@
     $typeNames = Insights::DERIVED;
 @endphp
 @if(! $scope->get('work') && count($dv['items']) > 1)
-<x-ui.section title="متن‌های پرشرح، پرحاشیه و پرترجمه" id="derived">
+<x-ui.section title="{{ __('متن‌های پرشرح، پرحاشیه و پرترجمه') }}" id="derived">
     <x-ui.card class="!p-0 overflow-x-auto">
         @php $maxDerived = max(1, $dv['items'][0]['count']); @endphp
         <table class="w-full text-sm" data-derived>
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
                     <th scope="col" class="px-3 sm:px-4 py-2.5 text-right font-semibold w-10">#</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">متن</th>
-                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">اثر بر پایۀ آن</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('متن') }}</th>
+                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('اثر بر پایۀ آن') }}</th>
                 </tr>
             </thead>
             <tbody>

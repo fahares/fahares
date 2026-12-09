@@ -21,15 +21,15 @@
 {{-- «منابع و مراجع» (step 13.80): the sources by kind, each with what the site has of it; a box narrows the list --}}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8" x-data="{ q: '' }">
     <header class="text-center grid justify-items-center gap-2 pb-2">
-        <p class="text-xs font-bold text-cinnabar">کتاب‌هایی که فهارس از آن‌ها ساخته شده است</p>
-        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">منابع و مراجع</h1>
+        <p class="text-xs font-bold text-cinnabar">{{ __('کتاب‌هایی که فهارس از آن‌ها ساخته شده است') }}</p>
+        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ __('منابع و مراجع') }}</h1>
         <p class="text-sm text-muted max-w-2xl leading-relaxed">
             فهرست‌های چاپی کتابخانه‌ها که نسخه‌ها از آن‌ها آمده‌اند، کتاب‌شناسی‌ها و تراجمی که آثار و اشخاص به آن‌ها پیوند دارند، و فهرستگانی که از این فهرست‌ها گرد آمده است.
             هر منبع با جلدهایش، متن صفحه‌ها و برگۀ چاپی‌اش، هرجا که سایت آن را دارد.
         </p>
         <div class="relative w-full max-w-md mt-3">
-            <label for="sources-q" class="sr-only">نام منبع</label>
-            <input id="sources-q" type="text" x-model="q" placeholder="نام منبع یا کتابخانه" autocomplete="off"
+            <label for="sources-q" class="sr-only">{{ __('نام منبع') }}</label>
+            <input id="sources-q" type="text" x-model="q" placeholder="{{ __('نام منبع یا کتابخانه') }}" autocomplete="off"
                 class="w-full pr-10 pl-4 py-2.5 bg-surface rounded-sm border border-line-strong text-sm text-ink placeholder:text-muted focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 outline-none">
             <svg class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </div>
@@ -64,8 +64,8 @@
                             </span>
                             @if($text || $images)
                                 <span class="flex gap-1.5">
-                                    @if($text)<span class="px-1.5 text-[10px] font-bold text-gold border border-gold/50 rounded-sm" title="متن صفحه‌ها در سایت هست">متن</span>@endif
-                                    @if($images)<span class="px-1.5 text-[10px] font-bold text-muted border border-line-strong rounded-sm" title="برگۀ چاپی در سایت هست">برگه</span>@endif
+                                    @if($text)<span class="px-1.5 text-[10px] font-bold text-gold border border-gold/50 rounded-sm" title="{{ __('متن صفحه‌ها در سایت هست') }}">{{ __('متن') }}</span>@endif
+                                    @if($images)<span class="px-1.5 text-[10px] font-bold text-muted border border-line-strong rounded-sm" title="{{ __('برگۀ چاپی در سایت هست') }}">{{ __('برگه') }}</span>@endif
                                 </span>
                             @endif
                         </a>

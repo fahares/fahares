@@ -5,7 +5,7 @@
     <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="rubric text-lg m-0">{{ config('contributions.review_title') }}</h2>
         @if($review['mine'] && $review['mine']['answers'])
-            <p class="text-xs text-muted m-0">پاسخ‌های شما: <b class="text-ink tabular-nums">{{ Num::num($review['mine']['answers']) }}</b>@if($review['mine']['approved']) · پذیرفته: <b class="text-ink tabular-nums">{{ Num::num($review['mine']['approved']) }}</b>@endif
+            <p class="text-xs text-muted m-0">{{ __('پاسخ‌های شما:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['answers']) }}</b>@if($review['mine']['approved']) · پذیرفته: <b class="text-ink tabular-nums">{{ Num::num($review['mine']['approved']) }}</b>@endif
                 @if(($review['mine']['weight'] ?? 1) > 1) · وزن نظر شما: <b class="text-ink tabular-nums">{{ Num::num($review['mine']['weight']) }}</b> @endif</p>
         @endif
     </div>
@@ -18,10 +18,10 @@
             <a href="{{ route('contribute.next', $key) }}" class="group block bg-surface border border-line hover:border-cinnabar transition p-4 space-y-1.5" data-review-queue="{{ $key }}">
                 <span class="flex items-baseline justify-between gap-2">
                     <span class="font-bold text-ink group-hover:text-cinnabar">{{ $q['queue']->title() }}</span>
-                    <span class="text-xs text-muted tabular-nums shrink-0"><b class="text-cinnabar">{{ Num::num($q['waiting']) }}</b> مورد مانده</span>
+                    <span class="text-xs text-muted tabular-nums shrink-0"><b class="text-cinnabar">{{ Num::num($q['waiting']) }}</b> {{ __('مورد مانده') }}</span>
                 </span>
                 <span class="block text-xs text-muted leading-6">{{ $q['queue']->blurb() }}</span>
-                <span class="inline-block text-xs font-semibold text-cinnabar">شروع ←</span>
+                <span class="inline-block text-xs font-semibold text-cinnabar">{{ __('شروع ←') }}</span>
             </a>
         @endforeach
     </div>

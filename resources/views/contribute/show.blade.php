@@ -20,8 +20,8 @@
 
     @if(! $card)
         <x-ui.card class="space-y-3 text-center">
-            <p class="text-sm text-ink m-0">داوری این مورد پایان یافته است یا دیگر در صف نیست.</p>
-            <x-ui.btn :href="route('contribute.next', [$queue->key()] + $filters)" variant="primary">مورد بعدی</x-ui.btn>
+            <p class="text-sm text-ink m-0">{{ __('داوری این مورد پایان یافته است یا دیگر در صف نیست.') }}</p>
+            <x-ui.btn :href="route('contribute.next', [$queue->key()] + $filters)" variant="primary">{{ __('مورد بعدی') }}</x-ui.btn>
         </x-ui.card>
     @else
         {{-- The card's own inputs (records or copies to mark) join the answer form through form="review-answer" --}}
@@ -35,7 +35,7 @@
                     {!! $hidden() !!}
 
                     @if($previous)
-                        <p class="m-0 text-xs text-muted">پاسخ پیشین شما: <b class="text-ink">{{ $queue->describe($previous) }}</b>. اگر نظرتان عوض شده، پاسخ تازه را بزنید.</p>
+                        <p class="m-0 text-xs text-muted">{{ __('پاسخ پیشین شما:') }} <b class="text-ink">{{ $queue->describe($previous) }}</b>{{ __('. اگر نظرتان عوض شده، پاسخ تازه را بزنید.') }}</p>
                     @endif
                     @if($errors->any())
                         <p class="m-0 text-xs font-bold text-cinnabar">{{ $errors->first() }}</p>
@@ -43,9 +43,9 @@
 
                     <div>
                         <button type="button" @click="notes = ! notes" class="text-xs text-cinnabar hover:underline cursor-pointer" :aria-expanded="notes">
-                            <span x-text="notes ? 'بستن توضیح' : 'افزودن مستند یا توضیح (اختیاری)'">افزودن مستند یا توضیح (اختیاری)</span>
+                            <span x-text="notes ? 'بستن توضیح' : 'افزودن مستند یا توضیح (اختیاری)'">{{ __('افزودن مستند یا توضیح (اختیاری)') }}</span>
                         </button>
-                        <textarea name="note" x-show="notes" x-cloak rows="3" maxlength="2000" placeholder="مثلاً: شمارۀ نسخه در سطر دوم برگه آمده، ولی عنوان دیگری است."
+                        <textarea name="note" x-show="notes" x-cloak rows="3" maxlength="2000" placeholder="{{ __('مثلاً: شمارۀ نسخه در سطر دوم برگه آمده، ولی عنوان دیگری است.') }}"
                                   class="mt-2 w-full p-2.5 rounded-sm border border-line-strong bg-paper text-ink text-sm leading-7">{{ old('note', $previous?->rationale_citation) }}</textarea>
                     </div>
 
@@ -65,7 +65,7 @@
                             @endif
                         @endforeach
                         <button type="submit" formaction="{{ route('contribute.skip', [$queue->key(), $itemId]) }}" formnovalidate
-                                class="px-4 py-3 rounded-sm border border-transparent text-muted text-sm hover:text-cinnabar transition cursor-pointer text-center">نمی‌دانم؛ مورد بعدی</button>
+                                class="px-4 py-3 rounded-sm border border-transparent text-muted text-sm hover:text-cinnabar transition cursor-pointer text-center">{{ __('نمی‌دانم؛ مورد بعدی') }}</button>
                     </div>
 
                     @foreach($detailed as $value)
@@ -82,11 +82,11 @@
                 </form>
             @else
                 <div class="pt-4 border-t border-line space-y-3 text-center">
-                    <p class="m-0 text-sm text-ink leading-7">برای پاسخ دادن وارد شوید یا در یک دقیقه ثبت‌نام کنید. پاسخ شما فقط به داوران می‌رسد و اگر پذیرفته شد، نامتان کنارش درج می‌شود.</p>
+                    <p class="m-0 text-sm text-ink leading-7">{{ __('برای پاسخ دادن وارد شوید یا در یک دقیقه ثبت‌نام کنید. پاسخ شما فقط به داوران می‌رسد و اگر پذیرفته شد، نامتان کنارش درج می‌شود.') }}</p>
                     <div class="flex flex-wrap justify-center gap-2">
-                        <x-ui.btn :href="route('contribute.sign-in', [$queue->key(), $itemId])" variant="primary">ورود و پاسخ</x-ui.btn>
-                        <x-ui.btn :href="route('register')">ثبت‌نام</x-ui.btn>
-                        <form method="POST" action="{{ route('contribute.skip', [$queue->key(), $itemId]) }}">@csrf {!! $hidden() !!}<x-ui.btn type="submit" variant="ghost">مورد بعدی</x-ui.btn></form>
+                        <x-ui.btn :href="route('contribute.sign-in', [$queue->key(), $itemId])" variant="primary">{{ __('ورود و پاسخ') }}</x-ui.btn>
+                        <x-ui.btn :href="route('register')">{{ __('ثبت‌نام') }}</x-ui.btn>
+                        <form method="POST" action="{{ route('contribute.skip', [$queue->key(), $itemId]) }}">@csrf {!! $hidden() !!}<x-ui.btn type="submit" variant="ghost">{{ __('مورد بعدی') }}</x-ui.btn></form>
                     </div>
                 </div>
             @endauth

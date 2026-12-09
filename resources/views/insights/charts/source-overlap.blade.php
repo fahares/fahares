@@ -5,13 +5,13 @@
 {{-- 5b. The catalogues that describe one copy (backlog item 146) --}}
 @php $ov = $data['source_overlap']; @endphp
 @if($ov['described'] >= max(1, $min))
-<x-ui.section title="هر نسخه در چند فهرست وصف شده" id="source-overlap">
+<x-ui.section title="{{ __('هر نسخه در چند فهرست وصف شده') }}" id="source-overlap">
     <x-ui.card>
         @include('insights.small', ['n' => $ov['described'], 'what' => 'نسخه با فهرست کتابخانه'])
         @php $maxOverlap = max([1, ...$ov['counts']]); @endphp
         <div class="grid lg:grid-cols-2 gap-8">
             <div>
-                <p class="text-xs text-muted mb-3">شمار فهرست‌های چاپی کتابخانه‌ای که هر نسخه را وصف کرده‌اند.</p>
+                <p class="text-xs text-muted mb-3">{{ __('شمار فهرست‌های چاپی کتابخانه‌ای که هر نسخه را وصف کرده‌اند.') }}</p>
                 <ul class="space-y-2.5 text-sm">
                     @foreach(['هنوز بی فهرست کتابخانه', 'یک فهرست', 'دو فهرست', 'سه فهرست و بیشتر'] as $k => $name)
                         @continue($ov['counts'][$k] === 0)
@@ -30,13 +30,13 @@
             </div>
             <div>
                 @if($ov['pairs'])
-                    <p class="text-xs text-muted mb-3">فهرست‌هایی که بیشترین نسخۀ مشترک را دارند.</p>
+                    <p class="text-xs text-muted mb-3">{{ __('فهرست‌هایی که بیشترین نسخۀ مشترک را دارند.') }}</p>
                     <ol class="space-y-2.5 text-sm">
                         @foreach($ov['pairs'] as $pair)
                             <li class="flex items-baseline gap-2">
                                 <span class="min-w-0">
                                     @foreach($pair['sources'] as $source)
-                                        <a href="{{ route('sources.show', $source['key']) }}" class="text-ink hover:text-cinnabar transition">{{ $source['title'] }}</a>@if(! $loop->last) <span class="text-muted">و</span> @endif
+                                        <a href="{{ route('sources.show', $source['key']) }}" class="text-ink hover:text-cinnabar transition">{{ $source['title'] }}</a>@if(! $loop->last) <span class="text-muted">{{ __('و') }}</span> @endif
                                     @endforeach
                                 </span>
                                 <span class="leader" aria-hidden="true"></span>
@@ -45,7 +45,7 @@
                         @endforeach
                     </ol>
                 @else
-                    <p class="text-sm text-muted">در این دامنه نسخه‌ای نیست که دو فهرست کتابخانه وصفش کرده باشند.</p>
+                    <p class="text-sm text-muted">{{ __('در این دامنه نسخه‌ای نیست که دو فهرست کتابخانه وصفش کرده باشند.') }}</p>
                 @endif
             </div>
         </div>

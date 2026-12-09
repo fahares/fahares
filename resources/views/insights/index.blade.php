@@ -66,7 +66,7 @@
         @if($topic)
             <span class="text-cinnabar/80">@include('insights.topic-icon', ['slug' => $topic, 'class' => 'size-9'])</span>
         @endif
-        <p class="text-xs font-bold text-cinnabar">آمار</p>
+        <p class="text-xs font-bold text-cinnabar">{{ __('آمار') }}</p>
         @if($scope->isEmpty())
             <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $page ? $page['title'] : 'نسخه‌ها در گذر سده‌ها' }}</h1>
             @if($page)
@@ -81,20 +81,20 @@
             <h1 class="font-naskh text-[24px] sm:text-[32px] font-bold leading-[1.6] text-ink text-balance">{{ $page ? $page['title'] . ' در ' : 'آمار ' }}نسخه‌های {{ implode('، ', $scopeLabels) }}</h1>
             <p class="text-sm text-muted">
                 {{ Num::num($data['totals']['manuscripts']) }} نسخه از {{ Num::num($data['totals']['works']) }} اثر
-                · <a href="{{ $here([]) }}" class="text-cinnabar font-semibold hover:underline">بازگشت به آمار کل</a>
+                · <a href="{{ $here([]) }}" class="text-cinnabar font-semibold hover:underline">{{ __('بازگشت به آمار کل') }}</a>
             </p>
-            <ul class="flex flex-wrap justify-center gap-2 text-xs" aria-label="فیلترهای این آمار">
+            <ul class="flex flex-wrap justify-center gap-2 text-xs" aria-label="{{ __('فیلترهای این آمار') }}">
                 @foreach($scope->labels() as [$param, $label, $link])
                     <li class="inline-flex items-center gap-1 border border-line-strong bg-surface ps-2.5 rounded-full">
                         @if($link)<a href="{{ $link }}" class="text-ink hover:text-cinnabar">{{ $label }}</a>@else<span class="text-ink">{{ $label }}</span>@endif
-                        <a href="{{ $here($scope->without($param)) }}" class="px-2 py-0.5 text-muted hover:text-cinnabar" aria-label="برداشتن فیلتر {{ $label }}" title="برداشتن این فیلتر">×</a>
+                        <a href="{{ $here($scope->without($param)) }}" class="px-2 py-0.5 text-muted hover:text-cinnabar" aria-label="برداشتن فیلتر {{ $label }}" title="{{ __('برداشتن این فیلتر') }}">×</a>
                     </li>
                 @endforeach
             </ul>
         @endif
     </header>
 
-    <nav class="flex flex-wrap justify-center gap-1.5 text-sm" aria-label="صفحه‌های آمار" data-insights-tabs>
+    <nav class="flex flex-wrap justify-center gap-1.5 text-sm" aria-label="{{ __('صفحه‌های آمار') }}" data-insights-tabs>
         @foreach([null => ['name' => 'همه']] + $topics as $slug => $tab)
             @php $slug = $slug === '' ? null : $slug; @endphp
             <a href="{{ $pageUrl($slug, $scope->query()) }}" @if($slug === $topic) aria-current="page" @endif
@@ -105,7 +105,7 @@
     @include('insights.filter-form')
 
     @if($data['totals']['manuscripts'] === 0 && $data['totals']['works'] === 0)
-        <x-ui.card><p class="text-sm text-muted text-center py-6">در این دامنه نسخه یا اثری نیست. فیلترها را کمتر کنید یا <a href="{{ $here([]) }}" class="text-cinnabar hover:underline">به آمار کل</a> برگردید.</p></x-ui.card>
+        <x-ui.card><p class="text-sm text-muted text-center py-6">{{ __('در این دامنه نسخه یا اثری نیست. فیلترها را کمتر کنید یا') }} <a href="{{ $here([]) }}" class="text-cinnabar hover:underline">{{ __('به آمار کل') }}</a> {{ __('برگردید.') }}</p></x-ui.card>
     @else
 
     @php $notes = \App\Support\InsightsNotes::for($data); @endphp
@@ -185,7 +185,7 @@
                 @include('insights.charts.' . $row)
             @endif
         @endforeach
-        <nav class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm" aria-label="صفحه‌های دیگر آمار">
+        <nav class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm" aria-label="{{ __('صفحه‌های دیگر آمار') }}">
             @foreach($topics as $slug => $tab)
                 @continue($slug === $topic)
                 <a href="{{ $pageUrl($slug, $scope->query()) }}" class="text-cinnabar hover:underline">{{ $tab['name'] }} ←</a>

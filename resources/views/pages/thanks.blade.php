@@ -6,8 +6,8 @@
 @section('content')
 <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
-    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
-        <a href="{{ route('home') }}" class="hover:text-cinnabar">فهارس</a>
+    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="{{ __('مسیر') }}">
+        <a href="{{ route('home') }}" class="hover:text-cinnabar">{{ __('فهارس') }}</a>
         <span aria-hidden="true">/</span>
         <span class="text-ink font-semibold truncate">{{ $page->title }}</span>
     </nav>
@@ -57,14 +57,14 @@
     @endif
 
     <p class="pt-2 text-sm text-muted">
-        اصلاح‌ها و تعلیقه‌هایی که پژوهشگران بر داده‌های فهارس فرستاده‌اند و پذیرفته شده، در صفحۀ
+        {{ __('اصلاح‌ها و تعلیقه‌هایی که پژوهشگران بر داده‌های فهارس فرستاده‌اند و پذیرفته شده، در صفحۀ') }}
         <a href="{{ route('contributions.index') }}" class="text-cinnabar hover:underline">{{ config('contributions.title') }}</a>
-        آمده است.
+        {{ __('آمده است.') }}
     </p>
 
     @if(auth()->user()?->can('pages.manage'))
         <p class="text-xs">
-            <a href="{{ route('admin.acknowledgments.index') }}" class="text-cinnabar hover:underline font-bold">ویرایش این صفحه در پنل</a>
+            <a href="{{ route('admin.acknowledgments.index') }}" class="text-cinnabar hover:underline font-bold">{{ __('ویرایش این صفحه در پنل') }}</a>
         </p>
     @endif
 </article>

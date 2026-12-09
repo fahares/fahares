@@ -12,7 +12,7 @@
     $showFacsimiles = $scope->get('facsimile') === null && $fx['count'] >= max(1, $min);
 @endphp
 @if($showFacsimiles)
-<x-ui.section title="نسخه‌های عکسی" id="facsimiles">
+<x-ui.section title="{{ __('نسخه‌های عکسی') }}" id="facsimiles">
     <x-ui.card>
         <p class="text-sm text-ink">
             <a href="{{ $search('manuscripts', ['facsimile' => '1']) }}" class="font-semibold tabular-nums hover:text-cinnabar">{{ Num::num($fx['count']) }}</a>
@@ -25,15 +25,15 @@
                         <a href="{{ route('libraries.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
                         <span class="text-xs text-muted">{{ $row['city'] }}</span>
                         <span class="leader" aria-hidden="true"></span>
-                        <span class="text-[11px] text-muted tabular-nums" data-tip="سهم عکسی‌ها در نسخه‌های این کتابخانه">{{ $pct($row['share']) }}</span>
+                        <span class="text-[11px] text-muted tabular-nums" data-tip="{{ __('سهم عکسی‌ها در نسخه‌های این کتابخانه') }}">{{ $pct($row['share']) }}</span>
                         <a href="{{ $search('manuscripts', ['facsimile' => '1', 'library_id' => $row['id']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Num::num($row['count']) }}</a>
                     </li>
                 @endforeach
             </ol>
         @endif
         <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            <a href="{{ route('insights', $scope->query() + ['facsimile' => '0']) }}" class="text-cinnabar hover:underline">آمار بی نسخه‌های عکسی</a>
-            <a href="{{ route('insights', $scope->query() + ['facsimile' => '1']) }}" class="text-cinnabar hover:underline">آمار تنها نسخه‌های عکسی</a>
+            <a href="{{ route('insights', $scope->query() + ['facsimile' => '0']) }}" class="text-cinnabar hover:underline">{{ __('آمار بی نسخه‌های عکسی') }}</a>
+            <a href="{{ route('insights', $scope->query() + ['facsimile' => '1']) }}" class="text-cinnabar hover:underline">{{ __('آمار تنها نسخه‌های عکسی') }}</a>
         </p>
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">

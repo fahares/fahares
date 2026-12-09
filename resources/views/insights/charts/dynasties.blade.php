@@ -8,7 +8,7 @@
     the dynasty's share of the copies made anywhere in its years.
 --}}
 @php $dy = $data['dynasties']; @endphp
-<x-ui.section title="نسخه‌ها در روزگار هر سلسله" id="dynasties">
+<x-ui.section title="{{ __('نسخه‌ها در روزگار هر سلسله') }}" id="dynasties">
     <x-ui.card>
         @if($dy['ruled'] < $min)
             @include('insights.thin', ['n' => $dy['ruled'], 'what' => 'نسخه با سال و محل کتابت'])
@@ -49,35 +49,35 @@
                 ];
             @endphp
             <p class="text-xs text-muted mb-4">
-                هر نسخه به حکومتی داده شده که شهر کتابتش در سال کتابت در قلمرو آن بوده است. سلسلۀ دیرپا تنها به خاطر سال‌های بیشترش نسخۀ بیشتری دارد؛ پس سنجۀ نخست «نسخه در هر ده سال حکومت» است، نه شمار.
+                {{ __('هر نسخه به حکومتی داده شده که شهر کتابتش در سال کتابت در قلمرو آن بوده است. سلسلۀ دیرپا تنها به خاطر سال‌های بیشترش نسخۀ بیشتری دارد؛ پس سنجۀ نخست «نسخه در هر ده سال حکومت» است، نه شمار.') }}
             </p>
 
             <div x-data="insightsDynasties(@js($rowsData))" class="mb-6" data-insights-dynasty-rows>
                 <div class="flex flex-wrap items-center gap-1.5 text-xs mb-2">
-                    <span class="text-muted me-1">دوره:</span>
+                    <span class="text-muted me-1">{{ __('دوره:') }}</span>
                     @foreach([[250, 650, 'تا حملۀ مغول'], [640, 920, 'ایلخانی و تیموری'], [900, 1150, 'صفوی و گورکانی'], [1140, 1350, 'افشار تا قاجار'], [0, 1450, 'همه']] as [$from, $to, $name])
                         <button type="button" @click="show({{ $from }}, {{ $to }})" class="px-2.5 py-0.5 rounded-full border border-line bg-surface text-ink hover:border-cinnabar transition cursor-pointer">{{ $name }}</button>
                     @endforeach
                 </div>
                 <div x-ref="chart" class="relative w-full overflow-hidden select-none touch-pan-y" role="img"
-                     aria-label="سلسله‌ها به تفکیک منطقه در گذر سال‌های هجری؛ هر نوار یک سلسله است و پررنگی‌اش شمار نسخه‌های هر ده سال حکومت آن. همین ارقام در فهرست و جدول زیر آمده است."></div>
+                     aria-label="{{ __('سلسله‌ها به تفکیک منطقه در گذر سال‌های هجری؛ هر نوار یک سلسله است و پررنگی‌اش شمار نسخه‌های هر ده سال حکومت آن. همین ارقام در فهرست و جدول زیر آمده است.') }}"></div>
                 <p class="mt-2 text-xs text-ink min-h-5">
                     <template x-if="selected">
                         <span>
                             <strong x-text="selected.n"></strong> <span class="text-muted" x-text="years(selected) + ' · ' + selected.r"></span>:
                             <span x-text="figures(selected)"></span><span x-show="selected.cities.length" x-text="'؛ بیشتر در ' + selected.cities.map(([name, n]) => name + ' (' + fa(n) + ')').join('، ')"></span>.
-                            <a :href="mapLink(selected)" class="text-cinnabar hover:underline whitespace-nowrap" data-insights-dynasty-map>روی نقشه ←</a>
+                            <a :href="mapLink(selected)" class="text-cinnabar hover:underline whitespace-nowrap" data-insights-dynasty-map>{{ __('روی نقشه ←') }}</a>
                         </span>
                     </template>
-                    <span x-show="! selected" class="text-muted text-[11px]">هر نوار یک سلسله است، از آغاز تا پایان حکومتش، در ردیف‌های منطقۀ خود؛ هر چه پررنگ‌تر، نسخۀ بیشتری در هر ده سالِ آن کتابت شده است. قاب نوار بالا یا خود ردیف‌ها را بکشید تا سال‌ها جابه‌جا شود (بزرگ‌نمایی: دو انگشت، یا Ctrl و چرخ موس) و روی هر سلسله بزنید.</span>
+                    <span x-show="! selected" class="text-muted text-[11px]">{{ __('هر نوار یک سلسله است، از آغاز تا پایان حکومتش، در ردیف‌های منطقۀ خود؛ هر چه پررنگ‌تر، نسخۀ بیشتری در هر ده سالِ آن کتابت شده است. قاب نوار بالا یا خود ردیف‌ها را بکشید تا سال‌ها جابه‌جا شود (بزرگ‌نمایی: دو انگشت، یا Ctrl و چرخ موس) و روی هر سلسله بزنید.') }}</span>
                 </p>
-                <noscript><p class="text-xs text-muted">نمودار ردیفی سلسله‌ها به JavaScript نیاز دارد؛ فهرست زیر همان ارقام را دارد.</p></noscript>
+                <noscript><p class="text-xs text-muted">{{ __('نمودار ردیفی سلسله‌ها به JavaScript نیاز دارد؛ فهرست زیر همان ارقام را دارد.') }}</p></noscript>
             </div>
 
             <div x-data="{ kind: 'copies', by: 'density' }" data-insights-dynasty-list>
                 @if(count($kinds) > 1)
                     <div class="flex flex-wrap items-center gap-1.5 text-xs mb-2">
-                        <span class="text-muted me-1">شمردن:</span>
+                        <span class="text-muted me-1">{{ __('شمردن:') }}</span>
                         @foreach($kinds as $kind => [$kindName])
                             <button type="button" @click="kind = '{{ $kind }}'" :aria-pressed="(kind === '{{ $kind }}').toString()"
                                     :class="kind === '{{ $kind }}' ? 'bg-ink text-paper border-ink' : 'bg-surface text-ink border-line hover:border-ink'"
@@ -86,7 +86,7 @@
                     </div>
                 @endif
                 <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-                    <span class="text-muted me-1">چیدن بر پایۀ:</span>
+                    <span class="text-muted me-1">{{ __('چیدن بر پایۀ:') }}</span>
                     @foreach($readingNames as $key => $name)
                         <button type="button" @click="by = '{{ $key }}'" :aria-pressed="(by === '{{ $key }}').toString()"
                                 :class="by === '{{ $key }}' ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"
@@ -126,7 +126,7 @@
                                     @endforeach
                                     @if($row['city_kinds'] > count($row['cities'])) و {{ Num::num($row['city_kinds'] - count($row['cities'])) }} شهر دیگر @endif
                                     @if($row['cities']) · @endif
-                                    <a href="{{ $mapLink($row) }}" class="text-cinnabar hover:underline whitespace-nowrap">روی نقشه</a>
+                                    <a href="{{ $mapLink($row) }}" class="text-cinnabar hover:underline whitespace-nowrap">{{ __('روی نقشه') }}</a>
                                 </span>
                             </li>
                         @endforeach

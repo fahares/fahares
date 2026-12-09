@@ -4,7 +4,7 @@
 {{-- The authors with the most works and with the most copies (backlog item 162, step 14.314) --}}
 @php $ta = $data['top_authors']; @endphp
 @if(! $scope->get('author') && ! $scope->get('work') && count($ta['by_works']) > 1)
-<x-ui.section title="مؤلفان پرکار و پرنسخه" id="top-authors">
+<x-ui.section title="{{ __('مؤلفان پرکار و پرنسخه') }}" id="top-authors">
     <div class="grid lg:grid-cols-2 gap-6">
         @foreach([['by_works', 'بیشترین اثر', 'works'], ['by_copies', 'بیشترین نسخه', 'copies']] as [$list, $heading, $order])
             <x-ui.card class="!p-0 overflow-x-auto" data-top-authors="{{ $order }}">
@@ -12,9 +12,9 @@
                     <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">{{ $heading }}</caption>
                     <thead class="text-xs text-muted border-b border-line">
                         <tr>
-                            <th scope="col" class="px-3 py-2.5 text-right font-semibold">مؤلف</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">اثر</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">نسخه</th>
+                            <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('مؤلف') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اثر') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('نسخه') }}</th>
                         </tr>
                     </thead>
                     <tbody>

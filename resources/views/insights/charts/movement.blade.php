@@ -3,7 +3,7 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 2b. From the place of copying to the present library --}}
-<x-ui.section title="از محل کتابت تا کتابخانۀ امروز" id="movement">
+<x-ui.section title="{{ __('از محل کتابت تا کتابخانۀ امروز') }}" id="movement">
     <x-ui.card>
         @if($mv['mapped'] < $min)
             @include('insights.thin', ['n' => $mv['mapped'], 'what' => 'نسخه با محل کتابت شناخته'])
@@ -21,7 +21,7 @@
             },
             share(v) { return (Math.round(v * 1000 / Math.max(1, this.city.total)) / 10).toLocaleString('fa-IR') + '٪' },
         }">
-        <p class="text-xs text-muted mb-3">نسخه‌هایی که در یک شهر کتابت شده‌اند امروز در کتابخانه‌های کدام شهرها هستند، یا نسخه‌های کتابخانه‌های یک شهر از کجا آمده‌اند.</p>
+        <p class="text-xs text-muted mb-3">{{ __('نسخه‌هایی که در یک شهر کتابت شده‌اند امروز در کتابخانه‌های کدام شهرها هستند، یا نسخه‌های کتابخانه‌های یک شهر از کجا آمده‌اند.') }}</p>
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
             @foreach(['from' => 'از محل کتابت', 'to' => 'به شهر امروز'] as $key => $name)
                 <button type="button" @click="dir = '{{ $key }}'; sel = 0" :aria-pressed="(dir === '{{ $key }}').toString()"

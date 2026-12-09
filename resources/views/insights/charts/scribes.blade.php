@@ -12,14 +12,14 @@
         : ($row['centuries'] ? ($row['centuries'][0] === $row['centuries'][1] ? 'سدۀ ' . Num::digits($row['centuries'][0]) : 'سده‌های ' . Num::digits($row['centuries'][0]) . ' تا ' . Num::digits($row['centuries'][1])) : '');
 @endphp
 @if(! $scope->get('scribe') && count($sb['items']) > 1)
-<x-ui.section title="کاتبان پرکار" id="scribes">
+<x-ui.section title="{{ __('کاتبان پرکار') }}" id="scribes">
     <x-ui.card class="!p-0 overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">کاتب</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">سال‌ها و شهر</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">نسخه</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('کاتب') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('سال‌ها و شهر') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('نسخه') }}</th>
                 </tr>
             </thead>
             <tbody>

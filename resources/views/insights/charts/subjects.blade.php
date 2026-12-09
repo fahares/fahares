@@ -3,7 +3,7 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 2c. Subjects across the centuries --}}
-<x-ui.section title="موضوع‌ها در گذر سده‌ها" id="subjects">
+<x-ui.section title="{{ __('موضوع‌ها در گذر سده‌ها') }}" id="subjects">
     <x-ui.card>
         @php $sg = $data['subjects']; @endphp
         @if($sg['counted'] < $min || count($sg['rows']) < 2)

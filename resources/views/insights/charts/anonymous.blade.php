@@ -4,7 +4,7 @@
 {{-- The works with no author, by subject and by the century of their oldest copy (backlog item 162, step 14.339) --}}
 @php $an = $data['anonymous']; @endphp
 @if(! $scope->get('author') && ! $scope->get('work'))
-<x-ui.section title="آثار بی مؤلف" id="anonymous">
+<x-ui.section title="{{ __('آثار بی مؤلف') }}" id="anonymous">
     <x-ui.card>
         @if($an['works'] < $min)
             @include('insights.thin', ['n' => $an['works'], 'what' => 'اثر'])
@@ -20,7 +20,7 @@
             </p>
             <div class="grid lg:grid-cols-2 gap-8">
                 <div>
-                    <p class="text-xs text-muted mb-3">سهم آثار بی مؤلف در آثار هر موضوع، از بیشترین.</p>
+                    <p class="text-xs text-muted mb-3">{{ __('سهم آثار بی مؤلف در آثار هر موضوع، از بیشترین.') }}</p>
                     @if(count($an['subjects']) > 0)
                         <ul class="space-y-2.5 text-sm" data-anonymous-subjects>
                             @foreach($an['subjects'] as $row)
@@ -37,12 +37,12 @@
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-xs text-muted">در این دامنه موضوعی با اثر بسنده نیست.</p>
+                        <p class="text-xs text-muted">{{ __('در این دامنه موضوعی با اثر بسنده نیست.') }}</p>
                     @endif
                 </div>
                 <div>
-                    <p class="text-xs text-muted mb-3">سهم آثار بی مؤلف در آثاری که کهن‌ترین نسخۀ تاریخ‌دارشان از هر سده است.</p>
-                    <div class="flex items-end gap-1 h-36 border-b border-line-strong" role="list" aria-label="سهم آثار بی مؤلف در هر سده">
+                    <p class="text-xs text-muted mb-3">{{ __('سهم آثار بی مؤلف در آثاری که کهن‌ترین نسخۀ تاریخ‌دارشان از هر سده است.') }}</p>
+                    <div class="flex items-end gap-1 h-36 border-b border-line-strong" role="list" aria-label="{{ __('سهم آثار بی مؤلف در هر سده') }}">
                         @foreach($an['centuries'] as $col)
                             @php $shown = $col['works'] >= config('insights.min_sample'); @endphp
                             <div role="listitem" class="flex-1 h-full flex flex-col justify-end items-center gap-0.5 min-w-0"
@@ -59,7 +59,7 @@
                             <span class="flex-1 text-center text-[10px] text-ink tabular-nums">{{ Num::digits($col['century']) }}</span>
                         @endforeach
                     </div>
-                    <p class="text-center text-[11px] text-muted mt-0.5">سدۀ هجری کهن‌ترین نسخه · سهم به درصد</p>
+                    <p class="text-center text-[11px] text-muted mt-0.5">{{ __('سدۀ هجری کهن‌ترین نسخه · سهم به درصد') }}</p>
                 </div>
             </div>
             <p class="mt-5 text-xs text-muted leading-relaxed">

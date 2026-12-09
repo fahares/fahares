@@ -4,7 +4,7 @@
 @endphp
 {{-- 2f. Size of the copies --}}
 @php $sz = $data['sizes']; @endphp
-<x-ui.section title="اندازۀ نسخه‌ها" id="sizes">
+<x-ui.section title="{{ __('اندازۀ نسخه‌ها') }}" id="sizes">
     <x-ui.card>
         @if($sz['with_folios'] < $min)
             @include('insights.thin', ['n' => $sz['with_folios'], 'what' => 'نسخه با شمار برگ'])
@@ -34,8 +34,8 @@
                     </ul>
                 </div>
                 <div>
-                    <p class="text-xs text-muted mb-3">میانگین شمار برگ نسخه‌های هر سده، و زیر آن میانگین سطرهای هر صفحه.</p>
-                    <div class="flex items-end gap-1 h-36 border-b border-line-strong" role="list" aria-label="میانگین شمار برگ در هر سده">
+                    <p class="text-xs text-muted mb-3">{{ __('میانگین شمار برگ نسخه‌های هر سده، و زیر آن میانگین سطرهای هر صفحه.') }}</p>
+                    <div class="flex items-end gap-1 h-36 border-b border-line-strong" role="list" aria-label="{{ __('میانگین شمار برگ در هر سده') }}">
                         @foreach($sz['centuries'] as $col)
                             @php $shown = $col['with_folios'] >= config('insights.min_sample'); @endphp
                             <div role="listitem" class="flex-1 h-full flex flex-col justify-end items-center gap-0.5 min-w-0"
@@ -52,12 +52,12 @@
                             <span class="flex-1 text-center text-[10px] text-ink tabular-nums">{{ Num::digits($col['century']) }}</span>
                         @endforeach
                     </div>
-                    <div class="flex gap-1 mt-0.5" aria-label="میانگین سطرهای هر سده">
+                    <div class="flex gap-1 mt-0.5" aria-label="{{ __('میانگین سطرهای هر سده') }}">
                         @foreach($sz['centuries'] as $col)
                             <span class="flex-1 text-center text-[10px] text-muted tabular-nums" data-tip="میانگین سطر در سدۀ {{ Num::digits($col['century']) }}">{{ $col['with_lines'] >= config('insights.min_sample') ? Num::digits(str_replace('.', '٫', (string) $col['lines'])) : '·' }}</span>
                         @endforeach
                     </div>
-                    <p class="text-center text-[11px] text-muted mt-0.5">سدۀ هجری · سطر در صفحه</p>
+                    <p class="text-center text-[11px] text-muted mt-0.5">{{ __('سدۀ هجری · سطر در صفحه') }}</p>
                 </div>
             </div>
             <p class="mt-5 text-xs text-muted leading-relaxed">

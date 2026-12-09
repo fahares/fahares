@@ -11,8 +11,8 @@
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
                     <th scope="col" class="px-3 sm:px-4 py-2.5 text-right font-semibold w-10">#</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">اثر</th>
-                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">نسخه</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('اثر') }}</th>
+                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('نسخه') }}</th>
                 </tr>
             </thead>
             <tbody>

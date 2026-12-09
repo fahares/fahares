@@ -3,14 +3,14 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 2d. Features of the copies across the centuries --}}
-<x-ui.section title="ویژگی‌های نسخه‌ها در گذر سده‌ها" id="features">
+<x-ui.section title="{{ __('ویژگی‌های نسخه‌ها در گذر سده‌ها') }}" id="features">
     <x-ui.card>
         @php $fg = $data['features']; @endphp
         @if($fg['counted'] < $min)
             @include('insights.thin', ['n' => $fg['counted'], 'what' => 'نسخۀ تاریخ‌دار'])
         @else
             @include('insights.small', ['n' => $fg['counted'], 'what' => 'نسخۀ تاریخ‌دار'])
-            <p class="text-xs text-muted mb-4">نسخه‌های مذهّب، تصحیح‌شده، مقابله‌شده، حاشیه‌دار و به خط مؤلف در هر سده: شمارشان، یا سهمشان از نسخه‌های آن سده.</p>
+            <p class="text-xs text-muted mb-4">{{ __('نسخه‌های مذهّب، تصحیح‌شده، مقابله‌شده، حاشیه‌دار و به خط مؤلف در هر سده: شمارشان، یا سهمشان از نسخه‌های آن سده.') }}</p>
             @include('insights.century-grid', ['grid' => $fg, 'label' => 'سهم ویژگی‌های نسخه در هر سده',
                 'href' => fn ($flag, $c) => $search('manuscripts', ['flags' => [$flag], 'century' => $c])])
             <p class="mt-4 text-xs text-muted leading-relaxed">

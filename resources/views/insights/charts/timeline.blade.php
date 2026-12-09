@@ -3,7 +3,7 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 1. Timeline of copying --}}
-<x-ui.section title="خط زمانی کتابت" id="timeline">
+<x-ui.section title="{{ __('خط زمانی کتابت') }}" id="timeline">
     <x-ui.card>
         @if($t['shown'] < $min)
             @include('insights.thin', ['n' => $t['shown'], 'what' => 'نسخۀ تاریخ‌دار'])
@@ -25,7 +25,7 @@
                 if (at <= start + 99) { parts.push({ years: start + 100 - at, name: null }) }
                 return parts;
             } }">
-        <p class="text-xs text-muted mb-4">شمار نسخه‌های کتابت‌شده در هر سدۀ هجری. نسخه‌ای که تنها سده یا بخشی از سده دارد («قرن ۱۳»، «اواخر قرن ۱۲») لایۀ خود را دارد و اگر بازه‌اش دو سده را بگیرد، میان آن دو بخش شده است. روی هر سده بزنید تا نسخه‌های آن در جست‌وجو باز شود.</p>
+        <p class="text-xs text-muted mb-4">{{ __('شمار نسخه‌های کتابت‌شده در هر سدۀ هجری. نسخه‌ای که تنها سده یا بخشی از سده دارد («قرن ۱۳»، «اواخر قرن ۱۲») لایۀ خود را دارد و اگر بازه‌اش دو سده را بگیرد، میان آن دو بخش شده است. روی هر سده بزنید تا نسخه‌های آن در جست‌وجو باز شود.') }}</p>
 
         @include('insights.century-bars', ['rows' => $t['centuries'], 'unit' => 'نسخه', 'label' => 'شمار نسخه‌ها در هر سده',
             'href' => fn ($c) => $search('manuscripts', ['century' => $c])])
@@ -33,7 +33,7 @@
         {{-- Decades of one century --}}
         <div class="mt-6 pt-4 border-t border-line">
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <span class="text-muted me-1">دهه‌های سدۀ</span>
+                <span class="text-muted me-1">{{ __('دهه‌های سدۀ') }}</span>
                 @foreach($t['centuries'] as $row)
                     <button type="button" @click="sel = {{ $row['century'] }}"
                             :class="sel === {{ $row['century'] }} ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"
@@ -61,7 +61,7 @@
                     </template>
                 </div>
                 <div x-show="band.length" class="mt-2" data-insights-band>
-                    <div class="flex gap-px h-6 text-[10px] leading-6 text-ink" role="list" aria-label="حکومت‌ها در این سده">
+                    <div class="flex gap-px h-6 text-[10px] leading-6 text-ink" role="list" aria-label="{{ __('حکومت‌ها در این سده') }}">
                         <template x-for="(part, i) in band" :key="sel + '-' + i">
                             <span role="listitem" class="min-w-0 truncate text-center px-1" :style="`flex: ${part.years} 1 0`"
                                   :class="part.name ? (i % 2 ? 'bg-gold/35' : 'bg-gold/55') : 'bg-line/60'"
@@ -70,14 +70,14 @@
                         </template>
                     </div>
                     <p class="mt-1 text-[11px] text-muted">
-                        حکومت بر <span class="text-ink" x-text="rule[sel]?.city"></span>، شهری که بیشترین نسخۀ سال‌دار این سده در آن کتابت شده است
-                        (<span x-text="rule[sel]?.count.toLocaleString('fa-IR')"></span> نسخه). مرز حکومت‌ها تقریبی و به دقت دهه است.
+                        {{ __('حکومت بر') }} <span class="text-ink" x-text="rule[sel]?.city"></span>، شهری که بیشترین نسخۀ سال‌دار این سده در آن کتابت شده است
+                        (<span x-text="rule[sel]?.count.toLocaleString('fa-IR')"></span> {{ __('نسخه). مرز حکومت‌ها تقریبی و به دقت دهه است.') }}
                     </p>
                 </div>
-                <p class="mt-2 text-[11px] text-muted">تنها نسخه‌های سال‌دار، چون نسخه‌ای که تنها سده‌اش معلوم است، دهه ندارد.</p>
+                <p class="mt-2 text-[11px] text-muted">{{ __('تنها نسخه‌های سال‌دار، چون نسخه‌ای که تنها سده‌اش معلوم است، دهه ندارد.') }}</p>
                 <p class="mt-3 text-xs">
                     <a :href="`{{ $search('manuscripts') }}&century=${sel}`" class="text-cinnabar font-semibold hover:underline">
-                        دیدن نسخه‌های سال‌دار سدۀ <span x-text="sel.toLocaleString('fa-IR')"></span> در جست‌وجو ←
+                        {{ __('دیدن نسخه‌های سال‌دار سدۀ') }} <span x-text="sel.toLocaleString('fa-IR')"></span> {{ __('در جست‌وجو ←') }}
                     </a>
                 </p>
             </div>

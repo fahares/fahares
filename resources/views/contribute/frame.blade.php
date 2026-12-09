@@ -32,7 +32,7 @@
                 <label class="space-y-1">
                     <span class="block text-[11px] text-muted">{{ $filter['label'] }}</span>
                     <select name="{{ $name }}" class="{{ $select }}">
-                        <option value="">همه</option>
+                        <option value="">{{ __('همه') }}</option>
                         @foreach($filter['options'] as $value => $label)
                             <option value="{{ $value }}" @selected(($filters[$name] ?? null) === (string) $value)>{{ $label }}</option>
                         @endforeach
@@ -40,8 +40,8 @@
                 </label>
             @endforeach
             <div class="flex gap-2">
-                <x-ui.btn type="submit" variant="primary" class="flex-1">نمایش</x-ui.btn>
-                @if($filters)<x-ui.btn :href="route('contribute.next', $queue->key())" variant="ghost">همه</x-ui.btn>@endif
+                <x-ui.btn type="submit" variant="primary" class="flex-1">{{ __('نمایش') }}</x-ui.btn>
+                @if($filters)<x-ui.btn :href="route('contribute.next', $queue->key())" variant="ghost">{{ __('همه') }}</x-ui.btn>@endif
             </div>
         </form>
     </details>

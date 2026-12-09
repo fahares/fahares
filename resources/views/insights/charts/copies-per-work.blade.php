@@ -4,7 +4,7 @@
 @endphp
 {{-- 3b. Copies per work, and the works of each century (backlog item 146) --}}
 @php $pw = $data['copies_per_work']; $cw = $data['century_works']; @endphp
-<x-ui.section title="هر اثر چند نسخه دارد" id="copies-per-work">
+<x-ui.section title="{{ __('هر اثر چند نسخه دارد') }}" id="copies-per-work">
     <x-ui.card>
         @if($pw['works'] < $min)
             @include('insights.thin', ['n' => $pw['works'], 'what' => 'اثر'])
@@ -38,7 +38,7 @@
                 @endforeach
             </ul>
             <p class="mt-4 text-xs text-muted leading-relaxed">
-                <span class="inline-block w-2.5 h-2.5 bg-cinnabar/70 rounded-full align-middle" aria-hidden="true"></span> آثار
+                <span class="inline-block w-2.5 h-2.5 bg-cinnabar/70 rounded-full align-middle" aria-hidden="true"></span> {{ __('آثار') }}
                 <span class="inline-block w-2.5 h-2.5 bg-gold/80 rounded-full align-middle ms-2" aria-hidden="true"></span> نسخه‌ها ·
                 از {{ Num::num($pw['works']) }} اثرِ نسخه‌دار، {{ Num::num($pw['single']) }} اثر ({{ $pct(round($pw['single'] * 100 / max(1, $pw['works']), 1)) }}) تنها یک نسخه دارند.
                 @if($pw['works'] >= 100)

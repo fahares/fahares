@@ -4,7 +4,7 @@
 @endphp
 {{-- 2g. Languages and scripts across the centuries --}}
 @php $ls = $data['language_scripts']; @endphp
-<x-ui.section title="زبان‌ها و خطوط در گذر سده‌ها" id="language-scripts">
+<x-ui.section title="{{ __('زبان‌ها و خطوط در گذر سده‌ها') }}" id="language-scripts">
     <x-ui.card>
         @if($ls['languages']['counted'] < $min && $ls['scripts']['counted'] < $min)
             @include('insights.thin', ['n' => max($ls['languages']['counted'], $ls['scripts']['counted']), 'what' => 'نسخۀ تاریخ‌دار با زبان یا خط'])
@@ -18,12 +18,12 @@
                 @endforeach
             </div>
             <div x-show="by === 'languages'" @if(! ($ls['languages']['counted'] >= $min && count($ls['languages']['rows']) > 1)) x-cloak @endif>
-                <p class="text-xs text-muted mb-3">نسخه‌های هر زبان در هر سده؛ زبان نسخه، زبان اثر آن است و اثر چندزبانه در هر زبانش شمرده شده است.</p>
+                <p class="text-xs text-muted mb-3">{{ __('نسخه‌های هر زبان در هر سده؛ زبان نسخه، زبان اثر آن است و اثر چندزبانه در هر زبانش شمرده شده است.') }}</p>
                 @include('insights.century-grid', ['grid' => $ls['languages'], 'label' => 'سهم زبان‌ها در نسخه‌های هر سده',
                     'href' => fn ($id, $c) => $search('manuscripts', ['language_id' => $id, 'century' => $c])])
             </div>
             <div x-show="by === 'scripts'" @if($ls['languages']['counted'] >= $min && count($ls['languages']['rows']) > 1) x-cloak @endif>
-                <p class="text-xs text-muted mb-3">نسخه‌های هر خط در هر سده، بر پایۀ خط اصلی هر نسخه.</p>
+                <p class="text-xs text-muted mb-3">{{ __('نسخه‌های هر خط در هر سده، بر پایۀ خط اصلی هر نسخه.') }}</p>
                 @include('insights.century-grid', ['grid' => $ls['scripts'], 'label' => 'سهم خطوط در نسخه‌های هر سده',
                     'href' => fn ($id, $c) => $search('manuscripts', ['script_id' => $id, 'century' => $c])])
             </div>

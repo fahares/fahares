@@ -12,7 +12,7 @@
     $showFacsimiles = $scope->get('facsimile') === null && $fx['count'] >= max(1, $min);
 @endphp
 @if($pt['with_patron'] >= max(1, $min))
-<x-ui.section title="سفارش‌دهندگان" id="patrons">
+<x-ui.section title="{{ __('سفارش‌دهندگان') }}" id="patrons">
     <x-ui.card>
         @if(count($pt['items']))
             <ol class="text-sm">
@@ -29,15 +29,15 @@
                             <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }}</span>
                         @else
                             <a href="{{ $search('manuscripts', ['f' => ['commissioned' => $row['name']]]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar"
-                               title="جست‌وجوی این نام در سفارش‌دهندۀ نسخه‌ها">{{ Num::num($row['count']) }}</a>
+                               title="{{ __('جست‌وجوی این نام در سفارش‌دهندۀ نسخه‌ها') }}">{{ Num::num($row['count']) }}</a>
                         @endif
                     </li>
                 @endforeach
             </ol>
         @endif
         @if(count($ptCols) > 2)
-            <p class="mt-5 mb-2 text-xs font-semibold text-ink">سهم نسخه‌های دارای سفارش‌دهنده در هر سده</p>
-            <div class="flex items-end gap-1 sm:gap-2 h-28 border-b border-line-strong" role="list" aria-label="سهم نسخه‌های دارای سفارش‌دهنده در هر سده">
+            <p class="mt-5 mb-2 text-xs font-semibold text-ink">{{ __('سهم نسخه‌های دارای سفارش‌دهنده در هر سده') }}</p>
+            <div class="flex items-end gap-1 sm:gap-2 h-28 border-b border-line-strong" role="list" aria-label="{{ __('سهم نسخه‌های دارای سفارش‌دهنده در هر سده') }}">
                 @foreach($ptCols as $col)
                     @php $tip = 'سدۀ ' . Num::digits($col['century']) . ': ' . Num::num($col['count']) . ' از ' . Num::num($col['copies']) . ' نسخه (' . $pct($col['share']) . ')'; @endphp
                     <span role="listitem" class="flex-1 h-full flex flex-col justify-end items-center gap-1 min-w-0" data-tip="{{ $tip }}" aria-label="{{ $tip }}">
@@ -54,7 +54,7 @@
         @endif
         @if(count($pt['courts']) > 1)
             @php $maxCourt = max([1, ...array_column($pt['courts'], 'count')]); @endphp
-            <p class="mt-5 mb-2 text-xs font-semibold text-ink">نسخه‌های سفارشی به تفکیک دربار</p>
+            <p class="mt-5 mb-2 text-xs font-semibold text-ink">{{ __('نسخه‌های سفارشی به تفکیک دربار') }}</p>
             <ul class="space-y-2 text-sm" data-insights-courts>
                 @foreach($pt['courts'] as $row)
                     <li>
@@ -70,7 +70,7 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="mt-2 text-[11px] text-muted">تنها سفارش‌دهندگانی که به رکورد شخص پیوند خورده‌اند و دربارشان شناخته است.</p>
+            <p class="mt-2 text-[11px] text-muted">{{ __('تنها سفارش‌دهندگانی که به رکورد شخص پیوند خورده‌اند و دربارشان شناخته است.') }}</p>
         @endif
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">

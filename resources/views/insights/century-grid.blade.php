@@ -16,7 +16,7 @@
 @endphp
 <div x-data="{ mode: 'count' }">
     <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-        <span class="text-muted me-1">رنگ و عدد هر خانه:</span>
+        <span class="text-muted me-1">{{ __('رنگ و عدد هر خانه:') }}</span>
         @foreach(['count' => 'شمار نسخه‌ها', 'share' => 'سهم از نسخه‌های آن سده'] as $key => $name)
             <button type="button" @click="mode = '{{ $key }}'" :aria-pressed="(mode === '{{ $key }}').toString()"
                     :class="mode === '{{ $key }}' ? 'bg-ink text-paper border-ink' : 'bg-surface text-ink border-line hover:border-ink'"
@@ -28,13 +28,13 @@
             <caption class="sr-only">{{ $label }}</caption>
             <thead>
                 <tr class="text-muted">
-                    <th scope="col" class="text-right font-semibold pb-0 pe-2">سده</th>
+                    <th scope="col" class="text-right font-semibold pb-0 pe-2">{{ __('سده') }}</th>
                     @foreach($grid['centuries'] as $col)
                         <th scope="col" class="font-semibold tabular-nums pb-0 text-center {{ $col['count'] < $min ? 'opacity-50' : 'text-ink' }}">{{ Num::digits($col['century']) }}</th>
                     @endforeach
                 </tr>
                 <tr class="text-muted">
-                    <th scope="col" class="text-right font-normal text-[10px] pb-1 pe-2">نسخه‌ها</th>
+                    <th scope="col" class="text-right font-normal text-[10px] pb-1 pe-2">{{ __('نسخه‌ها') }}</th>
                     @foreach($grid['centuries'] as $col)
                         <th scope="col" class="font-normal text-[10px] tabular-nums pb-1 text-center" data-tip="سدۀ {{ Num::digits($col['century']) }}: {{ Num::num($col['count']) }} نسخه">{{ Num::approx($col['count']) }}</th>
                     @endforeach
@@ -77,7 +77,7 @@
         </table>
     </div>
     <p class="mt-2 text-[11px] text-muted leading-relaxed">
-        <span x-show="mode === 'count'">هر خانه شمار نسخه‌های آن ردیف در آن سده است؛ پررنگ‌ترین خانۀ هر ردیف سده‌ای است که بیشترین نسخه‌های آن ردیف را دارد.</span>
+        <span x-show="mode === 'count'">{{ __('هر خانه شمار نسخه‌های آن ردیف در آن سده است؛ پررنگ‌ترین خانۀ هر ردیف سده‌ای است که بیشترین نسخه‌های آن ردیف را دارد.') }}</span>
         <span x-show="mode === 'share'" x-cloak>هر خانه سهم ردیف از نسخه‌های آن سده است، به درصد؛ پررنگ‌ترین خانۀ هر ردیف بیشترین سهم آن است. سده‌هایی که کمتر از {{ Num::num($firm) }} نسخه دارند رنگ نگرفته‌اند، چون سهمِ چند نسخه گواه چیزی نیست.</span>
         سده‌هایی که کمتر از {{ Num::digits($min) }} نسخه دارند خالی مانده‌اند.
     </p>

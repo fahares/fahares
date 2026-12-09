@@ -4,16 +4,16 @@
 {{-- The copies in their author's hand, and the authors who copied the works of others (backlog item 162, step 14.336) --}}
 @php $ag = $data['autographs']; @endphp
 @if(! $scope->get('author') && ! $scope->get('work') && ! $scope->get('scribe') && count($ag['items']) > 1)
-<x-ui.section title="نسخه‌های خط مؤلف و مؤلفان کاتب" id="autographs">
+<x-ui.section title="{{ __('نسخه‌های خط مؤلف و مؤلفان کاتب') }}" id="autographs">
     <div class="grid lg:grid-cols-2 gap-6">
         <x-ui.card class="!p-0 overflow-x-auto" data-autographs="own">
             <table class="w-full text-sm">
-                <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">بیشترین نسخه به خط خود مؤلف</caption>
+                <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">{{ __('بیشترین نسخه به خط خود مؤلف') }}</caption>
                 <thead class="text-xs text-muted border-b border-line">
                     <tr>
-                        <th scope="col" class="px-3 py-2.5 text-right font-semibold">مؤلف</th>
-                        <th scope="col" class="px-3 py-2.5 text-left font-semibold">نسخه</th>
-                        <th scope="col" class="px-3 py-2.5 text-left font-semibold">اثر</th>
+                        <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('مؤلف') }}</th>
+                        <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('نسخه') }}</th>
+                        <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اثر') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -33,12 +33,12 @@
         @if(count($ag['others']) > 1)
             <x-ui.card class="!p-0 overflow-x-auto" data-autographs="others">
                 <table class="w-full text-sm">
-                    <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">مؤلفانی که آثار دیگران را کتابت کرده‌اند</caption>
+                    <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">{{ __('مؤلفانی که آثار دیگران را کتابت کرده‌اند') }}</caption>
                     <thead class="text-xs text-muted border-b border-line">
                         <tr>
-                            <th scope="col" class="px-3 py-2.5 text-right font-semibold">شخص</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">از دیگران</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">از خود</th>
+                            <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('شخص') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('از دیگران') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('از خود') }}</th>
                         </tr>
                     </thead>
                     <tbody>

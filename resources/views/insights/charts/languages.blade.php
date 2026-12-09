@@ -3,7 +3,7 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 4. Scripts and languages --}}
-<x-ui.section title="سهم زبان‌ها" id="languages">
+<x-ui.section title="{{ __('سهم زبان‌ها') }}" id="languages">
     <x-ui.card>
     @if($l['with_language'] < $min)
         @include('insights.thin', ['n' => $l['with_language'], 'what' => 'اثرِ زبان‌دار'])
@@ -13,7 +13,7 @@
         get sum() { return this.rows.reduce((s, r) => s + r[this.by], 0) + this.other[this.by] },
         share(v) { return (Math.round(v * 1000 / Math.max(1, this.sum)) / 10).toLocaleString('fa-IR') + '٪' } }">
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-            <span class="text-muted me-1">بر پایۀ</span>
+            <span class="text-muted me-1">{{ __('بر پایۀ') }}</span>
             @foreach(['works' => 'آثار', 'manuscripts' => 'نسخه‌ها'] as $key => $label)
                 <button type="button" @click="by = '{{ $key }}'" :aria-pressed="(by === '{{ $key }}').toString()"
                         :class="by === '{{ $key }}' ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"

@@ -7,13 +7,13 @@
     $times = fn ($v) => Num::digits(str_replace('.', '٫', (string) $v));
 @endphp
 @if(! $scope->get('library') && ! $scope->get('subject') && ! $scope->get('work') && count($ls['items']) > 1)
-<x-ui.section title="موضوع‌های پررنگ هر کتابخانه" id="library-subjects">
+<x-ui.section title="{{ __('موضوع‌های پررنگ هر کتابخانه') }}" id="library-subjects">
     <x-ui.card class="!p-0 overflow-x-auto">
         <table class="w-full text-sm" data-library-subjects>
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">کتابخانه</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">موضوع‌هایی که بیش از دیگران دارد</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('کتابخانه') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('موضوع‌هایی که بیش از دیگران دارد') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -42,7 +42,7 @@
     </x-ui.card>
     @if(count($ls['subjects']) > 1)
         <x-ui.card class="mt-6">
-            <p class="text-xs text-muted mb-3">کتابخانه‌ای که هر موضوع بیشترین سهم را در نسخه‌هایش دارد.</p>
+            <p class="text-xs text-muted mb-3">{{ __('کتابخانه‌ای که هر موضوع بیشترین سهم را در نسخه‌هایش دارد.') }}</p>
             <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm" data-subject-libraries>
                 @foreach($ls['subjects'] as $s)
                     <li class="flex items-baseline gap-2" data-tip="{{ $s['name'] }} در {{ $s['library']['name'] }}: {{ Num::num($s['count']) }} نسخه، {{ $pct($s['share']) }}؛ سهم در همۀ کتابخانه‌ها {{ $pct($s['overall']) }}">

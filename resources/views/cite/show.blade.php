@@ -31,14 +31,14 @@
      first, as research cites the book the text is in; then the page on Fahares, the in-text, APA and Chicago forms, the
      permanent address and the downloads. Each form copies with one button. --}}
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6" x-data="{ copied: null, copy(key, text) { navigator.clipboard.writeText(text); this.copied = key; setTimeout(() => { if (this.copied === key) this.copied = null }, 2500) } }">
-    <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="مسیر">
-        <a href="{{ route('home') }}" class="hover:text-cinnabar">فهارس</a>
+    <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="{{ __('مسیر') }}">
+        <a href="{{ route('home') }}" class="hover:text-cinnabar">{{ __('فهارس') }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('sources.index') }}" class="hover:text-cinnabar">منابع</a>
+        <a href="{{ route('sources.index') }}" class="hover:text-cinnabar">{{ __('منابع') }}</a>
         <span aria-hidden="true">/</span>
         <a href="{{ route('sources.show', $source->code) }}" class="hover:text-cinnabar">{{ $sourceName }}</a>
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">ارجاع</span>
+        <span class="text-ink font-semibold">{{ __('ارجاع') }}</span>
     </nav>
 
     <header class="space-y-2">
@@ -58,12 +58,12 @@
         <p class="font-lotus text-[1.1rem] leading-9 text-ink select-all" data-cite-text>{{ $reference->printed() }}</p>
         @if($missing)
             <p class="text-xs text-muted leading-6" data-cite-missing>
-                {{ implode('، ', array_slice($missing, 0, -1)) . (count($missing) > 1 ? ' و ' : '') . end($missing) }} این منبع در فهارس ثبت نشده است. اگر کتاب در دسترستان است، آن را در ارجاع خود بیفزایید، یا در <a href="{{ route('sources.show', $source->code) }}" class="text-cinnabar hover:underline">صفحۀ منبع</a> با «پیشنهاد اصلاح» به ما بگویید.
+                {{ implode('، ', array_slice($missing, 0, -1)) . (count($missing) > 1 ? ' و ' : '') . end($missing) }} این منبع در فهارس ثبت نشده است. اگر کتاب در دسترستان است، آن را در ارجاع خود بیفزایید، یا در <a href="{{ route('sources.show', $source->code) }}" class="text-cinnabar hover:underline">{{ __('صفحۀ منبع') }}</a> {{ __('با «پیشنهاد اصلاح» به ما بگویید.') }}
             </p>
         @endif
         <x-ui.btn size="sm" x-on:click="copy('printed', {{ \Illuminate\Support\Js::from($reference->printed()) }})">
-            <span x-show="copied !== 'printed'">رونوشت</span>
-            <span x-show="copied === 'printed'" x-cloak class="text-emerald-600">رونوشت شد</span>
+            <span x-show="copied !== 'printed'">{{ __('رونوشت') }}</span>
+            <span x-show="copied === 'printed'" x-cloak class="text-emerald-600">{{ __('رونوشت شد') }}</span>
         </x-ui.btn>
     </section>
 
@@ -74,8 +74,8 @@
             {{-- the address in a Persian sentence keeps its own direction --}}
             <p class="font-lotus text-[1.05rem] leading-8 text-ink select-all [overflow-wrap:anywhere]" data-cite-text>{!! str_replace(e($reference->url()), '<bdi dir="ltr" class="font-sans text-[0.8em]">' . e($reference->url()) . '</bdi>', e($text)) !!}</p>
             <x-ui.btn size="sm" x-on:click="copy('{{ $key }}', {{ \Illuminate\Support\Js::from($text) }})">
-                <span x-show="copied !== '{{ $key }}'">رونوشت</span>
-                <span x-show="copied === '{{ $key }}'" x-cloak class="text-emerald-600">رونوشت شد</span>
+                <span x-show="copied !== '{{ $key }}'">{{ __('رونوشت') }}</span>
+                <span x-show="copied === '{{ $key }}'" x-cloak class="text-emerald-600">{{ __('رونوشت شد') }}</span>
             </x-ui.btn>
         </section>
     @endforeach
@@ -94,33 +94,33 @@
         }" x-init="draw()">
         <div class="flex flex-col-reverse sm:flex-row sm:items-start gap-4">
             <div class="flex-1 min-w-0 space-y-3">
-                <h2 class="text-sm font-bold text-ink">نشانی پایدار</h2>
+                <h2 class="text-sm font-bold text-ink">{{ __('نشانی پایدار') }}</h2>
                 <p class="text-xs text-muted leading-6">این نشانی همیشه به همین {{ $reference->item ? 'مدخل' : ($reference->page && $reference->url() !== route('sources.show', $source->code) ? 'صفحه' : 'منبع') }} در فهارس می‌رسد. رمزینۀ QR آن را در نسخۀ چاپی بگذارید تا خواننده با تلفن همراه به همین‌جا برسد.</p>
                 <p class="text-sm text-ink [overflow-wrap:anywhere]" dir="ltr" data-cite-text>{{ $reference->url() }}</p>
                 <div class="flex flex-wrap gap-2">
                     <x-ui.btn size="sm" x-on:click="copy('permalink', {{ \Illuminate\Support\Js::from($reference->url()) }})">
-                        <span x-show="copied !== 'permalink'">رونوشت</span>
-                        <span x-show="copied === 'permalink'" x-cloak class="text-emerald-600">رونوشت شد</span>
+                        <span x-show="copied !== 'permalink'">{{ __('رونوشت') }}</span>
+                        <span x-show="copied === 'permalink'" x-cloak class="text-emerald-600">{{ __('رونوشت شد') }}</span>
                     </x-ui.btn>
-                    <x-ui.btn size="sm" x-on:click="png()" data-cite-qr-png>دریافت QR (PNG)</x-ui.btn>
-                    <x-ui.btn size="sm" x-on:click="svg()" data-cite-qr-svg>دریافت QR (SVG، برای چاپ)</x-ui.btn>
+                    <x-ui.btn size="sm" x-on:click="png()" data-cite-qr-png>{{ __('دریافت QR (PNG)') }}</x-ui.btn>
+                    <x-ui.btn size="sm" x-on:click="svg()" data-cite-qr-svg>{{ __('دریافت QR (SVG، برای چاپ)') }}</x-ui.btn>
                 </div>
             </div>
-            <canvas x-ref="qr" width="132" height="132" class="self-center sm:self-start border border-line bg-white shrink-0" role="img" aria-label="رمزینۀ QR نشانی پایدار" data-cite-qr></canvas>
+            <canvas x-ref="qr" width="132" height="132" class="self-center sm:self-start border border-line bg-white shrink-0" role="img" aria-label="{{ __('رمزینۀ QR نشانی پایدار') }}" data-cite-qr></canvas>
         </div>
     </section>
 
     <p class="flex flex-wrap items-center gap-2 text-sm text-muted" data-cite-downloads>
-        <span>دریافت برای نرم‌افزارهای مدیریت منابع (Zotero، EndNote، Mendeley):</span>
+        <span>{{ __('دریافت برای نرم‌افزارهای مدیریت منابع (Zotero، EndNote، Mendeley):') }}</span>
         <x-ui.btn size="sm" :href="route('cite.show', $query + ['format' => 'bib'])" rel="nofollow">BibTeX</x-ui.btn>
         <x-ui.btn size="sm" :href="route('cite.show', $query + ['format' => 'ris'])" rel="nofollow">RIS</x-ui.btn>
     </p>
 
     @if($reference->volume)
         <p class="text-xs text-muted">
-            ارجاع به <a href="{{ route('cite.show', ['source' => $source->code]) }}" class="text-cinnabar hover:underline">{{ $journal ? 'کل نشریه' : 'کل کتاب' }}</a>
+            {{ __('ارجاع به') }} <a href="{{ route('cite.show', ['source' => $source->code]) }}" class="text-cinnabar hover:underline">{{ $journal ? 'کل نشریه' : 'کل کتاب' }}</a>
             @if($reference->item && $reference->item->page_start)
-                · <a href="{{ route('cite.show', ['source' => $source->code, 'volume' => $reference->volume->volume_number, 'page' => $reference->item->page_start]) }}" class="text-cinnabar hover:underline">صفحۀ این مدخل</a>
+                · <a href="{{ route('cite.show', ['source' => $source->code, 'volume' => $reference->volume->volume_number, 'page' => $reference->item->page_start]) }}" class="text-cinnabar hover:underline">{{ __('صفحۀ این مدخل') }}</a>
             @endif
         </p>
     @endif

@@ -10,13 +10,13 @@
     $people = fn (array $params) => route('search', ['type' => 'authors'] + $params);
 @endphp
 @if(count($lc['cities']) > 1)
-<x-ui.section title="شهرهای زندگی دانشوران" id="life-cities">
+<x-ui.section title="{{ __('شهرهای زندگی دانشوران') }}" id="life-cities">
     <x-ui.card class="!p-0 overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">شهر</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">اشخاص</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('شهر') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اشخاص') }}</th>
                     @foreach($kinds as $kind => $label)
                         <th scope="col" class="px-3 py-2.5 text-left font-semibold whitespace-nowrap">
                             @if($scope->isEmpty() && $lc['kinds'][$kind] > 0)<a href="{{ $people(['life_kind' => $kind]) }}" class="hover:text-cinnabar">{{ $label }}</a>@else{{ $label }}@endif

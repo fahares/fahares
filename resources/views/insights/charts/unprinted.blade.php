@@ -5,15 +5,15 @@
 {{-- 3c. Much-copied works with no note of a printing (backlog item 146) --}}
 @php $up = $data['unprinted']; @endphp
 @if(count($up['items']) > 1)
-<x-ui.section title="آثار پرنسخۀ بی نشانی چاپ" :count="count($up['items'])" id="unprinted">
+<x-ui.section title="{{ __('آثار پرنسخۀ بی نشانی چاپ') }}" :count="count($up['items'])" id="unprinted">
     <x-ui.card class="!p-0 overflow-x-auto">
         @php $maxUnprinted = max(1, $up['items'][0]['count']); @endphp
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
                     <th scope="col" class="px-3 sm:px-4 py-2.5 text-right font-semibold w-10">#</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">اثر</th>
-                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">نسخه</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('اثر') }}</th>
+                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('نسخه') }}</th>
                 </tr>
             </thead>
             <tbody>

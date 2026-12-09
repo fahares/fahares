@@ -3,7 +3,7 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 1c. Years from the author's death to the copy --}}
-<x-ui.section title="فاصلۀ کتابت تا وفات مؤلف" id="copy-gap">
+<x-ui.section title="{{ __('فاصلۀ کتابت تا وفات مؤلف') }}" id="copy-gap">
     <x-ui.card>
         @if($g['placed'] < $min)
             @include('insights.thin', ['n' => $g['placed'], 'what' => 'نسخه با تاریخ کتابت و وفات مؤلف'])

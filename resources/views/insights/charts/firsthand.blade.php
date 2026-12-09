@@ -4,15 +4,15 @@
 @endphp
 {{-- 5a. How far the copies stand on their libraries' own printed catalogues (step 14.256) --}}
 @if($coverage ?? null)
-<x-ui.section title="نسخه‌هایی که بر فهرست چاپی کتابخانه استوارند" id="firsthand">
+<x-ui.section title="{{ __('نسخه‌هایی که بر فهرست چاپی کتابخانه استوارند') }}" id="firsthand">
     <x-ui.card>
         <p class="text-sm text-ink leading-loose" data-firsthand-total>
-            شناسه‌های اصلی <span class="font-bold tabular-nums">{{ Num::num($coverage['complete']) }}</span> نسخه
+            {{ __('شناسه‌های اصلی') }} <span class="font-bold tabular-nums">{{ Num::num($coverage['complete']) }}</span> نسخه
             ({{ $pct(\App\Support\FirsthandCoverage::share($coverage['complete'], $coverage['copies'])) }} همۀ نسخه‌های فهارس)
             با فهرست چاپی کتابخانۀ خودشان سنجیده و تأیید شده است.
             تاکنون {{ Num::num($coverage['read']) }} نسخه با فهرست چاپی کتابخانه‌شان سنجیده شده است.
         </p>
-        <p class="text-xs text-muted mt-4 mb-3">سهم این نسخه‌ها از همۀ نسخه‌های هر کتابخانه:</p>
+        <p class="text-xs text-muted mt-4 mb-3">{{ __('سهم این نسخه‌ها از همۀ نسخه‌های هر کتابخانه:') }}</p>
         <ul class="space-y-2.5 text-sm">
             @foreach($coverage['libraries'] as $row)
                 <li data-firsthand-library="{{ $row['id'] }}">

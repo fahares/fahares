@@ -40,7 +40,7 @@
             </table>
         </div>
         <button type="button" onclick="insightsCsv(this)" data-file="fahares-{{ $table['file'] }}{{ $csvSuffix ?? '' }}.csv"
-                class="mt-2 px-2.5 py-1 border border-line-strong bg-surface text-ink hover:border-cinnabar hover:text-cinnabar transition cursor-pointer">دریافت CSV</button>
+                class="mt-2 px-2.5 py-1 border border-line-strong bg-surface text-ink hover:border-cinnabar hover:text-cinnabar transition cursor-pointer">{{ __('دریافت CSV') }}</button>
     </details>
 @endforeach
 @once

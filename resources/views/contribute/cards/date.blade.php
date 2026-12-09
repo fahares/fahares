@@ -1,7 +1,7 @@
 {{-- Two recorded dates that cannot both be right (DateConflictQueue::card, step 14.212): the later one first. --}}
 @use('App\Support\Num')
 <div class="space-y-1">
-    <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">کدام نادرست است؟</h2>
+    <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">{{ __('کدام نادرست است؟') }}</h2>
     <p class="text-sm text-ink leading-7 m-0">
         <b class="text-cinnabar">{{ $conflict->label }}</b>
         <span class="text-muted">· فاصله {{ Num::num($conflict->gap) }} سال</span>
@@ -27,7 +27,7 @@
                     <p class="m-0 text-xs text-muted break-words">متن تاریخ در فهرست: «{{ Num::digits(\Illuminate\Support\Str::limit($side['raw'], 120)) }}»</p>
                 @endif
             @else
-                <p class="m-0 text-xs text-muted">این رکورد دیگر وجود ندارد.</p>
+                <p class="m-0 text-xs text-muted">{{ __('این رکورد دیگر وجود ندارد.') }}</p>
             @endif
         </section>
     @endforeach

@@ -10,13 +10,13 @@
         ['title' => 'پرکارترین فهرست‌نگاران', 'head' => 'فهرست‌نگار', 'rows' => $cp['catalogers'], 'route' => 'catalogers.show'],
     ], fn ($g) => count($g['rows']) > 1);
 @endphp
-<x-ui.section title="فهرست‌ها از هر نسخه چه نوشته‌اند" id="completeness">
+<x-ui.section title="{{ __('فهرست‌ها از هر نسخه چه نوشته‌اند') }}" id="completeness">
     <x-ui.card>
         @if($cp['copies'] < $min)
             @include('insights.thin', ['n' => $cp['copies'], 'what' => 'نسخه'])
         @else
             @include('insights.small', ['n' => $cp['copies'], 'what' => 'نسخه'])
-            <p class="text-xs text-muted mb-4">سهم نسخه‌هایی که فهرست برایشان هر یک از این داده‌ها را نوشته است.</p>
+            <p class="text-xs text-muted mb-4">{{ __('سهم نسخه‌هایی که فهرست برایشان هر یک از این داده‌ها را نوشته است.') }}</p>
             <ul class="space-y-2.5 text-sm" data-completeness>
                 @foreach($cp['fields'] as $f)
                     @php
@@ -52,11 +52,11 @@
                         <thead>
                             <tr class="text-muted">
                                 <th scope="col" class="text-right font-semibold pb-1 pe-2">{{ $grid['head'] }}</th>
-                                <th scope="col" class="font-semibold pb-1 text-left pe-2">نسخه</th>
+                                <th scope="col" class="font-semibold pb-1 text-left pe-2">{{ __('نسخه') }}</th>
                                 @foreach($cp['fields'] as $f)
                                     <th scope="col" class="font-semibold pb-1 text-center">{{ $f['name'] }}</th>
                                 @endforeach
-                                <th scope="col" class="font-semibold pb-1 text-center">میانگین</th>
+                                <th scope="col" class="font-semibold pb-1 text-center">{{ __('میانگین') }}</th>
                             </tr>
                         </thead>
                         <tbody>

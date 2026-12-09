@@ -7,17 +7,17 @@
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <header class="text-center grid justify-items-center gap-2 pb-2">
-        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">جریده</h1>
-        <p class="text-sm text-muted max-w-2xl leading-relaxed">گزارش نشست‌های علمی، معرفی نسخه‌ها و نوشته‌های دیگر.</p>
+        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ __('جریده') }}</h1>
+        <p class="text-sm text-muted max-w-2xl leading-relaxed">{{ __('گزارش نشست‌های علمی، معرفی نسخه‌ها و نوشته‌های دیگر.') }}</p>
         @if($telegramUrl = \App\Support\AnnouncementTelegram::channelUrl())
-            <p class="text-[13px] text-muted" data-telegram-channel>گزارش‌ها و اطلاعیه‌های تازه را در <a href="{{ $telegramUrl }}" target="_blank" rel="noopener" class="text-cinnabar hover:underline">کانال تلگرام فهارس</a> هم می‌فرستیم.</p>
+            <p class="text-[13px] text-muted" data-telegram-channel>{{ __('گزارش‌ها و اطلاعیه‌های تازه را در') }} <a href="{{ $telegramUrl }}" target="_blank" rel="noopener" class="text-cinnabar hover:underline">{{ __('کانال تلگرام فهارس') }}</a> {{ __('هم می‌فرستیم.') }}</p>
         @endif
     </header>
 
     <div class="jadval" aria-hidden="true"></div>
 
     @if($posts->isEmpty())
-        <p class="py-12 text-center text-muted">هنوز یادداشتی منتشر نشده است.</p>
+        <p class="py-12 text-center text-muted">{{ __('هنوز یادداشتی منتشر نشده است.') }}</p>
     @else
         <ul class="divide-y divide-line">
             @foreach($posts as $post)

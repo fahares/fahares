@@ -50,8 +50,8 @@
         <span class="flex-1 text-center text-xs text-ink tabular-nums">{{ Num::digits($row['century']) }}</span>
     @endforeach
 </div>
-<p class="text-center text-[11px] text-muted mt-0.5">سدۀ هجری</p>
-<ul class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="راهنمای نمودار">
+<p class="text-center text-[11px] text-muted mt-0.5">{{ __('سدۀ هجری') }}</p>
+<ul class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="{{ __('راهنمای نمودار') }}">
     @foreach($layers as $key => [$name, $class])
         @if(array_sum(array_column($rows, $key)) > 0)
             <li class="flex items-center gap-1.5"><span class="inline-block size-2.5 rounded-sm {{ $class }}" @if($key === 'estimated') style="{{ $hatch }}" @endif aria-hidden="true"></span>{{ $name }}</li>

@@ -56,7 +56,7 @@
 
     {{-- Thanks: the researchers shown by name --}}
     @if($researchers->isNotEmpty())
-        <x-ui.section title="با سپاس از">
+        <x-ui.section title="{{ __('با سپاس از') }}">
             <ul class="flex flex-wrap gap-2 m-0 p-0 list-none">
                 @foreach($researchers as $r)
                     <li>
@@ -75,9 +75,9 @@
     <form method="GET" action="{{ $route }}" class="grid grid-cols-2 {{ $researcher ? 'sm:grid-cols-4' : 'sm:grid-cols-5' }} gap-2 items-end p-3 rounded-sm bg-surface border border-line">
         @unless($researcher)
             <label class="col-span-2 sm:col-span-1 space-y-1">
-                <span class="block text-[11px] text-muted">پژوهشگر</span>
+                <span class="block text-[11px] text-muted">{{ __('پژوهشگر') }}</span>
                 <select name="researcher" class="{{ $select }}">
-                    <option value="">همه</option>
+                    <option value="">{{ __('همه') }}</option>
                     @foreach($researchers as $r)
                         <option value="{{ $r['user']->id }}" @selected($filters['researcher'] === $r['user']->id)>{{ $r['name'] }}</option>
                     @endforeach
@@ -85,36 +85,36 @@
             </label>
         @endunless
         <label class="space-y-1">
-            <span class="block text-[11px] text-muted">نوع رکورد</span>
+            <span class="block text-[11px] text-muted">{{ __('نوع رکورد') }}</span>
             <select name="type" class="{{ $select }}">
-                <option value="">همه</option>
+                <option value="">{{ __('همه') }}</option>
                 @foreach(array_keys(\App\Suggestions\SuggestionRegistry::TYPES) as $type)
                     <option value="{{ $type }}" @selected($filters['type'] === $type)>{{ \App\Suggestions\SuggestionRegistry::typeLabel($type) }}</option>
                 @endforeach
             </select>
         </label>
         <label class="space-y-1">
-            <span class="block text-[11px] text-muted">نوع اصلاح</span>
+            <span class="block text-[11px] text-muted">{{ __('نوع اصلاح') }}</span>
             <select name="kind" class="{{ $select }}">
-                <option value="">همه</option>
+                <option value="">{{ __('همه') }}</option>
                 @foreach(\App\Suggestions\Contributions::KINDS as $kind => $label)
                     <option value="{{ $kind }}" @selected($filters['kind'] === $kind)>{{ $label }}</option>
                 @endforeach
             </select>
         </label>
         <label class="space-y-1">
-            <span class="block text-[11px] text-muted">بازه</span>
+            <span class="block text-[11px] text-muted">{{ __('بازه') }}</span>
             <select name="period" class="{{ $select }}">
-                <option value="">همه</option>
+                <option value="">{{ __('همه') }}</option>
                 @foreach(\App\Http\Controllers\ContributionsController::PERIODS as $days => $label)
                     <option value="{{ $days }}" @selected($filters['period'] === (string) $days)>{{ $label }}</option>
                 @endforeach
             </select>
         </label>
         <div class="flex gap-2">
-            <x-ui.btn type="submit" variant="primary" class="flex-1">نمایش</x-ui.btn>
+            <x-ui.btn type="submit" variant="primary" class="flex-1">{{ __('نمایش') }}</x-ui.btn>
             @if($filtering)
-                <x-ui.btn :href="$route" variant="ghost">همه</x-ui.btn>
+                <x-ui.btn :href="$route" variant="ghost">{{ __('همه') }}</x-ui.btn>
             @endif
         </div>
     </form>
@@ -149,7 +149,7 @@
                     <x-ui.chip>{{ $item['type'] }}</x-ui.chip>
                     <x-ui.chip tone="accent">{{ $item['action'] }}</x-ui.chip>
                     @if($s->kind === 'field' && $s->standing === 'adopted')
-                        <span class="inline-block size-2.5 rounded-full bg-emerald-500 shrink-0 self-center" title="مقدار منتخب" aria-label="مقدار منتخب" role="img"></span>
+                        <span class="inline-block size-2.5 rounded-full bg-emerald-500 shrink-0 self-center" title="{{ __('مقدار منتخب') }}" aria-label="{{ __('مقدار منتخب') }}" role="img"></span>
                     @elseif($item['standing'])
                         <x-ui.chip>{{ $item['standing'] }}</x-ui.chip>
                     @endif

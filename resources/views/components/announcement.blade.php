@@ -44,9 +44,9 @@
                 <div class="flex items-center justify-between gap-3 bg-paper border-b border-gold dark:border-gold/35" :class="item.style === 'modal' ? 'px-6 py-2' : 'px-4 py-1.5'">
                     <span class="flex items-center gap-2 text-xs font-bold text-ink/70">
                         <span class="size-1.5 rotate-45 bg-cinnabar" aria-hidden="true"></span>
-                        تازه‌های فهارس
+                        {{ __('تازه‌های فهارس') }}
                     </span>
-                    <button type="button" x-ref="close" @click="close()" aria-label="بستن اعلان"
+                    <button type="button" x-ref="close" @click="close()" aria-label="{{ __('بستن اعلان') }}"
                             class="shrink-0 -me-1.5 p-1.5 rounded-full text-muted hover:text-cinnabar hover:bg-surface transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
@@ -69,7 +69,7 @@
                                 <span aria-hidden="true">←</span>
                             </a>
                         </template>
-                        <button type="button" x-show="item.style === 'modal'" @click="close()" class="text-xs font-semibold text-muted hover:text-cinnabar cursor-pointer">بستن</button>
+                        <button type="button" x-show="item.style === 'modal'" @click="close()" class="text-xs font-semibold text-muted hover:text-cinnabar cursor-pointer">{{ __('بستن') }}</button>
                     </div>
                 </div>
             </section>

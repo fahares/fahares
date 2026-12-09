@@ -3,14 +3,14 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 1b. Authors by death and works by composition --}}
-<x-ui.section title="پدیدآورندگان و آثار در گذر سده‌ها" id="authors">
+<x-ui.section title="{{ __('پدیدآورندگان و آثار در گذر سده‌ها') }}" id="authors">
     <x-ui.card>
         @if($a['counted'] < $min && $w['counted'] < $min)
             @include('insights.thin', ['n' => max($a['counted'], $w['counted']), 'what' => 'مؤلف یا اثرِ تاریخ‌دار'])
         @else
         <div x-data="{ by: '{{ $a['counted'] >= $min ? 'authors' : 'works' }}' }">
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-4">
-            <span class="text-muted me-1">بر پایۀ</span>
+            <span class="text-muted me-1">{{ __('بر پایۀ') }}</span>
             @foreach(['authors' => 'سال وفات مؤلفان', 'works' => 'سال تألیف آثار'] as $key => $name)
                 <button type="button" @click="by = '{{ $key }}'" :aria-pressed="(by === '{{ $key }}').toString()"
                         :class="by === '{{ $key }}' ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"
@@ -20,7 +20,7 @@
 
         <div x-show="by === 'authors'" @if($a['counted'] < $min) x-cloak @endif>
             @include('insights.small', ['n' => $a['counted'], 'what' => 'مؤلفِ تاریخ‌دار'])
-            <p class="text-xs text-muted mb-4">شمار مؤلفان (کسانی که اثری از آنان در فهارس هست) در هر سدۀ هجری بر پایۀ سال وفات. وفاتی که تنها سده‌اش ثبت شده («ق۱۳»)، لایۀ خود را دارد.</p>
+            <p class="text-xs text-muted mb-4">{{ __('شمار مؤلفان (کسانی که اثری از آنان در فهارس هست) در هر سدۀ هجری بر پایۀ سال وفات. وفاتی که تنها سده‌اش ثبت شده («ق۱۳»)، لایۀ خود را دارد.') }}</p>
             @include('insights.century-bars', ['rows' => $a['centuries'], 'unit' => 'مؤلف', 'label' => 'شمار مؤلفان در هر سده',
                 'href' => fn ($c) => $search('authors', ['role' => 'author', 'death_century' => $c])])
             <p class="mt-5 text-xs text-muted leading-relaxed">

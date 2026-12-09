@@ -7,9 +7,9 @@
 @php $centuryCols = array_values(array_filter($cw['centuries'], fn ($c) => count($c['items']) > 0 && $c['count'] >= config('insights.min_sample'))); @endphp
 {{-- One work a century, as in the scope of a single work, says no more than the timeline --}}
 @if($centuryCols && max(array_map(fn ($c) => count($c['items']), $centuryCols)) > 1)
-<x-ui.section title="پرنسخه‌ترین آثار هر سده" id="century-works">
+<x-ui.section title="{{ __('پرنسخه‌ترین آثار هر سده') }}" id="century-works">
     <x-ui.card>
-        <p class="text-xs text-muted mb-4">در هر سده از کدام آثار بیشتر نسخه برداشته‌اند. عدد کنار هر اثر شمار نسخه‌های آن است که در همان سده کتابت شده‌اند.</p>
+        <p class="text-xs text-muted mb-4">{{ __('در هر سده از کدام آثار بیشتر نسخه برداشته‌اند. عدد کنار هر اثر شمار نسخه‌های آن است که در همان سده کتابت شده‌اند.') }}</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
             @foreach($centuryCols as $col)
                 <div class="min-w-0">

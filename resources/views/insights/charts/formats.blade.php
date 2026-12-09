@@ -11,7 +11,7 @@
         default => 'بیش از ' . Num::digits($band['above']) . ' تا ' . Num::digits($band['upto']),
     };
 @endphp
-<x-ui.section title="قطع نسخه‌ها" id="formats">
+<x-ui.section title="{{ __('قطع نسخه‌ها') }}" id="formats">
     <x-ui.card>
         @if($fm['with_size'] < $min)
             @include('insights.thin', ['n' => $fm['with_size'], 'what' => 'نسخه با ابعاد'])
@@ -41,7 +41,7 @@
                         @endforeach
                     </ul>
                     @if($fm['common'])
-                        <p class="text-xs text-muted mt-6 mb-2">پرشمارترین اندازه‌ها (پهنا × بلندی، سانتی‌متر)</p>
+                        <p class="text-xs text-muted mt-6 mb-2">{{ __('پرشمارترین اندازه‌ها (پهنا × بلندی، سانتی‌متر)') }}</p>
                         <ul class="flex flex-wrap gap-1.5 text-xs" data-format-common>
                             @foreach($fm['common'] as $size)
                                 <li class="border border-line bg-paper px-2 py-1 tabular-nums"><span class="text-ink" dir="ltr">{{ $cm($size['width']) }}×{{ $cm($size['height']) }}</span> <span class="text-muted">· {{ Num::num($size['count']) }}</span></li>
@@ -50,8 +50,8 @@
                     @endif
                 </div>
                 <div>
-                    <p class="text-xs text-muted mb-3">میانگین بلندی صفحۀ نسخه‌های هر سده، و زیر آن میانگین پهنا.</p>
-                    <div class="flex items-end gap-1 h-36 border-b border-line-strong" role="list" aria-label="میانگین بلندی صفحه در هر سده">
+                    <p class="text-xs text-muted mb-3">{{ __('میانگین بلندی صفحۀ نسخه‌های هر سده، و زیر آن میانگین پهنا.') }}</p>
+                    <div class="flex items-end gap-1 h-36 border-b border-line-strong" role="list" aria-label="{{ __('میانگین بلندی صفحه در هر سده') }}">
                         @foreach($fm['centuries'] as $col)
                             @php $shown = $col['count'] >= config('insights.min_sample'); @endphp
                             <div role="listitem" class="flex-1 h-full flex flex-col justify-end items-center gap-0.5 min-w-0"
@@ -68,16 +68,16 @@
                             <span class="flex-1 text-center text-[10px] text-ink tabular-nums">{{ Num::digits($col['century']) }}</span>
                         @endforeach
                     </div>
-                    <div class="flex gap-1 mt-0.5" aria-label="میانگین پهنای صفحه در هر سده">
+                    <div class="flex gap-1 mt-0.5" aria-label="{{ __('میانگین پهنای صفحه در هر سده') }}">
                         @foreach($fm['centuries'] as $col)
                             <span class="flex-1 text-center text-[10px] text-muted tabular-nums" data-tip="میانگین پهنا در سدۀ {{ Num::digits($col['century']) }}">{{ $col['count'] >= config('insights.min_sample') ? $cm($col['width']) : '·' }}</span>
                         @endforeach
                     </div>
-                    <p class="text-center text-[11px] text-muted mt-0.5">سدۀ هجری · پهنا به سانتی‌متر</p>
+                    <p class="text-center text-[11px] text-muted mt-0.5">{{ __('سدۀ هجری · پهنا به سانتی‌متر') }}</p>
                 </div>
             </div>
             @if(count($fm['subjects']) > 1)
-                <p class="text-xs text-muted mt-8 mb-3">میانگین بلندی صفحه در نسخه‌های هر موضوع، از بلندترین.</p>
+                <p class="text-xs text-muted mt-8 mb-3">{{ __('میانگین بلندی صفحه در نسخه‌های هر موضوع، از بلندترین.') }}</p>
                 <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm" data-format-subjects>
                     @foreach($fm['subjects'] as $row)
                         <li data-tip="{{ $row['name'] }}: میانگین {{ $cm($row['width']) }} در {{ $cm($row['height']) }} سانتی‌متر از {{ Num::num($row['count']) }} نسخه">

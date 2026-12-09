@@ -2,7 +2,7 @@
      The boxes join the answer form for «برخی یک نفرند». --}}
 @use('App\Support\Num')
 <div class="space-y-1">
-    <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">آیا این‌ها یک نفرند؟</h2>
+    <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">{{ __('آیا این‌ها یک نفرند؟') }}</h2>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">
         {{ Num::num(count($people)) }} رکورد با نام یکسان یا نزدیک. تاریخ‌ها، آثار و نسخه‌ها را بسنجید و اگر لازم شد صفحۀ هر شخص را باز کنید.
         @if($reason) {{ $reason }} @endif

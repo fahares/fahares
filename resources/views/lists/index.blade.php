@@ -10,8 +10,8 @@
 @endphp
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6" data-lists>
     <header class="space-y-1">
-        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">فهرست‌های پژوهشگران</h1>
-        <p class="text-xs text-muted">فهرست‌هایی از نسخه‌ها، آثار و منابع که پژوهشگران در «میز کار» خود گرد آورده و منتشر کرده‌اند. هر پروژۀ میز کار را می‌توان از صفحۀ خودش منتشر کرد.</p>
+        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">{{ __('فهرست‌های پژوهشگران') }}</h1>
+        <p class="text-xs text-muted">{{ __('فهرست‌هایی از نسخه‌ها، آثار و منابع که پژوهشگران در «میز کار» خود گرد آورده و منتشر کرده‌اند. هر پروژۀ میز کار را می‌توان از صفحۀ خودش منتشر کرد.') }}</p>
     </header>
     @if($lists->isNotEmpty())
         <ul class="bg-surface rounded-sm border border-line divide-y divide-line">
@@ -27,7 +27,7 @@
         </ul>
         {{ $lists->links() }}
     @else
-        <p class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">هنوز فهرستی منتشر نشده است.</p>
+        <p class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">{{ __('هنوز فهرستی منتشر نشده است.') }}</p>
     @endif
 </div>
 @endsection

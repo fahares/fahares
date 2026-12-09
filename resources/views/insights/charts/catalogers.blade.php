@@ -4,16 +4,16 @@
 {{-- The cataloguers who described the most copies (backlog item 162, step 14.344) --}}
 @php $cg = $data['catalogers']; @endphp
 @if(count($cg['items']) > 1)
-<x-ui.section title="فهرست‌نگاران پرکار" id="catalogers">
+<x-ui.section title="{{ __('فهرست‌نگاران پرکار') }}" id="catalogers">
     <x-ui.card class="!p-0 overflow-x-auto">
         @php $maxCataloger = max(1, $cg['items'][0]['count']); @endphp
         <table class="w-full text-sm" data-catalogers>
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">فهرست‌نگار</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold w-28 sm:w-56">نسخه</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">کتابخانه</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">جلد</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('فهرست‌نگار') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('نسخه') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('کتابخانه') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('جلد') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,7 +36,7 @@
     <p class="mt-3 text-xs text-muted leading-relaxed">
         فهرست‌نگار {{ Num::num($cg['counted']) }} نسخه ({{ $pct($cg['coverage']) }}) معلوم است، از {{ Num::num($cg['catalogers']) }} فهرست‌نگار.
         هر نسخه به نام یک فهرست‌نگار شمرده شده است. «کتابخانه» و «جلد»، شمار کتابخانه‌ها و جلدهای فهرستی است که نسخه‌های او در این دامنه در آن‌ها آمده‌اند.
-        <a href="{{ route('catalogers.index') }}" class="text-cinnabar hover:underline">همۀ فهرست‌نگاران</a>
+        <a href="{{ route('catalogers.index') }}" class="text-cinnabar hover:underline">{{ __('همۀ فهرست‌نگاران') }}</a>
     </p>
     @include('insights.explain', ['note' => $notes['catalogers'], 'tables' => $tables['catalogers']])
 </x-ui.section>

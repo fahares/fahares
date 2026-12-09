@@ -2,7 +2,7 @@
      catalogue on the other, and the question between them. --}}
 @use('App\Support\Num')
 <div class="space-y-1">
-    <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">آیا این نسخه همان است که در این برگۀ فهرست وصف شده؟</h2>
+    <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">{{ __('آیا این نسخه همان است که در این برگۀ فهرست وصف شده؟') }}</h2>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">
         @if(! empty($facts['شمارۀ نسخه']))
             در برگه دنبال شمارۀ <b class="text-ink">{{ $facts['شمارۀ نسخه'] }}</b> بگردید و عنوان، آغاز و انجام، کاتب و تاریخ را با این نسخه بسنجید.
@@ -14,7 +14,7 @@
 
 <div class="grid gap-4 sm:grid-cols-2">
     <section class="space-y-2 min-w-0">
-        <h3 class="text-[11px] font-bold text-muted m-0">نسخه در فهارس</h3>
+        <h3 class="text-[11px] font-bold text-muted m-0">{{ __('نسخه در فهارس') }}</h3>
         <p class="m-0 font-bold text-ink leading-7 break-words">
             @if($copy)
                 <a href="{{ route('manuscripts.show', $copy) }}" target="_blank" class="hover:text-cinnabar">{{ $work?->primary_title ?? 'نسخه' }}</a>
@@ -45,17 +45,17 @@
                     <img src="{{ $image }}" alt="برگۀ {{ $place }} از {{ $catalog }}" class="w-full h-full object-cover object-top group-hover:opacity-90 transition"
                          onerror="this.closest('button').outerHTML = '<p class=&quot;text-xs text-muted&quot;>تصویر این برگه در دسترس نیست.</p>'">
                 </span>
-                <span class="block mt-1.5 text-xs font-semibold text-cinnabar">بزرگ‌نمایی برگه</span>
+                <span class="block mt-1.5 text-xs font-semibold text-cinnabar">{{ __('بزرگ‌نمایی برگه') }}</span>
             </button>
         @else
-            <p class="text-xs text-muted m-0">تصویر این برگه در دسترس نیست.</p>
+            <p class="text-xs text-muted m-0">{{ __('تصویر این برگه در دسترس نیست.') }}</p>
         @endif
     </section>
 </div>
 
 @if($text)
     <details class="bg-paper border border-line rounded-sm">
-        <summary class="cursor-pointer px-3 py-2 text-xs font-semibold text-ink">متن این برگه (خوانده‌شده با ماشین)</summary>
+        <summary class="cursor-pointer px-3 py-2 text-xs font-semibold text-ink">{{ __('متن این برگه (خوانده‌شده با ماشین)') }}</summary>
         <div class="px-3 pb-3 text-sm text-ink/90 leading-8 whitespace-pre-line break-words">{{ \Illuminate\Support\Str::limit($text, 2500) }}</div>
     </details>
 @endif

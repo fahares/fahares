@@ -8,7 +8,7 @@
     into view, with the layers, the slider of years, the territories and the panel of the chosen city. The counts of
     the cities by decade are not in the page: the script asks for them then (insights.map, step 14.377).
 --}}
-<x-ui.section title="کانون‌های تاریخی استنساخ و تألیف" id="places">
+<x-ui.section title="{{ __('کانون‌های تاریخی استنساخ و تألیف') }}" id="places">
     <x-ui.card>
         @if($p['mapped'] < $min && $cp['mapped'] < $min)
             @include('insights.thin', ['n' => max($p['mapped'], $cp['mapped']), 'what' => 'نسخه یا اثر با محل شناخته'])
@@ -38,7 +38,7 @@
         @endphp
         <div x-data="insightsMap(@js($mapData))" data-insights-map>
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-            <span class="text-muted me-1">لایه:</span>
+            <span class="text-muted me-1">{{ __('لایه:') }}</span>
             @foreach($layerNames as $key => $name)
                 <button type="button" @click="layer = '{{ $key }}'" :aria-pressed="(layer === '{{ $key }}').toString()"
                         :class="{{ $chip("layer === '{$key}'") }}"
@@ -47,7 +47,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs mb-4">
             <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-muted me-1">زمان:</span>
+                <span class="text-muted me-1">{{ __('زمان:') }}</span>
                 @foreach(['all' => 'همۀ سال‌ها', 'until' => 'تا این سال', 'century' => 'صد سال پیش از آن'] as $key => $name)
                     <button type="button" @click="mode = '{{ $key }}'" :aria-pressed="(mode === '{{ $key }}').toString()"
                             :class="{{ $chip("mode === '{$key}'") }}"
@@ -58,7 +58,7 @@
                 <button type="button" @click="play()" :aria-pressed="playing.toString()" :aria-label="playing ? 'ایست' : 'پخش سال‌ها'"
                         class="size-7 shrink-0 rounded-full border border-line-strong bg-surface text-ink hover:border-cinnabar transition cursor-pointer" x-text="playing ? '❚❚' : '▶'">▶</button>
                 <input type="range" min="{{ $mapData['years'][0] }}" max="{{ $mapData['years'][1] }}" step="10" x-model.number="year" @input="if (mode === 'all') { mode = 'until' }"
-                       aria-label="سال هجری قمری" class="grow accent-cinnabar cursor-pointer">
+                       aria-label="{{ __('سال هجری قمری') }}" class="grow accent-cinnabar cursor-pointer">
                 <output class="w-16 shrink-0 text-ink font-semibold tabular-nums text-center" x-text="mode === 'all' ? '—' : fa(year, false) + ' ق'">—</output>
             </div>
         </div>
@@ -66,10 +66,10 @@
         <div class="grid lg:grid-cols-[1fr_16rem] gap-6">
             <div class="relative min-w-0">
                 <div x-ref="map" class="w-full h-72 sm:h-[32rem] bg-paper border border-line" x-show="ready" x-cloak role="img"
-                     aria-label="نقشۀ کانون‌های استنساخ و تألیف؛ اندازۀ هر دایره شمار نسخه‌ها، آثار، کاتبان یا مؤلفان آن شهر است. همین ارقام در جدول زیر نمودار آمده است."></div>
+                     aria-label="{{ __('نقشۀ کانون‌های استنساخ و تألیف؛ اندازۀ هر دایره شمار نسخه‌ها، آثار، کاتبان یا مؤلفان آن شهر است. همین ارقام در جدول زیر نمودار آمده است.') }}"></div>
                 {{-- The still map of the copies, until the other one is ready and where there is no script --}}
                 <svg x-show="! ready" viewBox="0 0 {{ $map['width'] }} {{ $map['height'] }}" class="w-full h-auto bg-paper border border-line" role="img"
-                     aria-label="نقشۀ کانون‌های استنساخ؛ اندازۀ هر دایره شمار نسخه‌های کتابت‌شده در آن شهر است">
+                     aria-label="{{ __('نقشۀ کانون‌های استنساخ؛ اندازۀ هر دایره شمار نسخه‌های کتابت‌شده در آن شهر است') }}">
                     @include('insights.map-base')
                     @foreach($p['cities'] as $city)
                         @if($city['count'] > 0)
@@ -93,18 +93,18 @@
                     @endforeach
                 </div>
                 <p x-show="ready && focus" x-cloak class="mt-2 text-xs text-ink" data-insights-map-focus>
-                    نقشه روی دهۀ میانۀ حکومت <strong x-text="focus"></strong> باز شده است؛ قلمرو آن در همین دهه کشیده شده است.
-                    <button type="button" @click="focus = null; mode = 'all'; reset()" class="text-cinnabar hover:underline cursor-pointer">همۀ سال‌ها</button>
+                    {{ __('نقشه روی دهۀ میانۀ حکومت') }} <strong x-text="focus"></strong> {{ __('باز شده است؛ قلمرو آن در همین دهه کشیده شده است.') }}
+                    <button type="button" @click="focus = null; mode = 'all'; reset()" class="text-cinnabar hover:underline cursor-pointer">{{ __('همۀ سال‌ها') }}</button>
                 </p>
-                <p x-show="failed" x-cloak class="mt-2 text-xs text-muted">نقشۀ تعاملی بار نشد؛ نقشۀ ثابتِ محل کتابت نسخه‌ها نشان داده شده است.</p>
-                <ul x-show="ready && mode !== 'all'" x-cloak class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="رنگ قلمروها به تفکیک منطقه">
+                <p x-show="failed" x-cloak class="mt-2 text-xs text-muted">{{ __('نقشۀ تعاملی بار نشد؛ نقشۀ ثابتِ محل کتابت نسخه‌ها نشان داده شده است.') }}</p>
+                <ul x-show="ready && mode !== 'all'" x-cloak class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="{{ __('رنگ قلمروها به تفکیک منطقه') }}">
                     <template x-for="region in regions" :key="region">
                         <li class="flex items-center gap-1.5"><span class="inline-block size-2.5 rounded-sm opacity-60" :style="`background: ${regionColor(region)}`" aria-hidden="true"></span><span x-text="region"></span></li>
                     </template>
-                    <li class="flex items-center gap-1.5"><span class="inline-block size-2 border-[1.5px] border-ink bg-surface" aria-hidden="true"></span>پایتخت</li>
+                    <li class="flex items-center gap-1.5"><span class="inline-block size-2 border-[1.5px] border-ink bg-surface" aria-hidden="true"></span>{{ __('پایتخت') }}</li>
                 </ul>
                 <p x-show="ready" x-cloak class="mt-2 text-[11px] text-muted">
-                    با چرخ موس یا دو انگشت بزرگ و کوچک کنید و نقشه را بکشید. روی هر شهر بزنید تا ارقامش کنار نقشه بیاید.
+                    {{ __('با چرخ موس یا دو انگشت بزرگ و کوچک کنید و نقشه را بکشید. روی هر شهر بزنید تا ارقامش کنار نقشه بیاید.') }}
                 </p>
             </div>
 
@@ -113,10 +113,10 @@
                 <div x-show="selected" x-cloak class="mb-4 border border-line-strong bg-paper p-3" data-insights-city>
                     <div class="flex items-baseline justify-between gap-2">
                         <strong class="font-naskh text-lg text-ink" x-text="selected?.n"></strong>
-                        <button type="button" @click="select(null)" class="text-muted hover:text-cinnabar cursor-pointer px-1" aria-label="بستن">×</button>
+                        <button type="button" @click="select(null)" class="text-muted hover:text-cinnabar cursor-pointer px-1" aria-label="{{ __('بستن') }}">×</button>
                     </div>
                     <p class="text-[11px] text-muted" x-text="span"></p>
-                    <p x-show="ruler" class="text-xs text-ink mt-1">در قلمرو <span class="font-semibold" x-text="ruler?.name"></span> <span class="text-muted" x-text="ruler ? '(' + ruler.span + ')' : ''"></span></p>
+                    <p x-show="ruler" class="text-xs text-ink mt-1">{{ __('در قلمرو') }} <span class="font-semibold" x-text="ruler?.name"></span> <span class="text-muted" x-text="ruler ? '(' + ruler.span + ')' : ''"></span></p>
                     <ul class="mt-2 text-sm">
                         <template x-for="row in figures" :key="row.key">
                             <li class="flex items-baseline gap-2 py-0.5">
@@ -157,8 +157,8 @@
                         </li>
                     @endforeach
                 </ol>
-                <p x-show="loaded && ranked.length === 0" x-cloak class="text-xs text-muted py-4">برای این لایه و این سال‌ها محلی ثبت نشده است.</p>
-                <p x-show="ranked.length" x-cloak class="mt-2 text-[11px] text-muted">روی هم <span class="tabular-nums" x-text="fa(total)"></span> <span x-text="unit"></span> در شهرهای نقشه<span x-show="layer === 'scribes' || layer === 'authors'">؛ کسی که در دو شهر کار کرده در هر دو شمرده شده است</span><span x-show="layer === 'origin'" x-cloak>؛ کسی که دو نسبت دارد در هر دو شهر شمرده شده است</span>.</p>
+                <p x-show="loaded && ranked.length === 0" x-cloak class="text-xs text-muted py-4">{{ __('برای این لایه و این سال‌ها محلی ثبت نشده است.') }}</p>
+                <p x-show="ranked.length" x-cloak class="mt-2 text-[11px] text-muted">{{ __('روی هم') }} <span class="tabular-nums" x-text="fa(total)"></span> <span x-text="unit"></span> {{ __('در شهرهای نقشه') }}<span x-show="layer === 'scribes' || layer === 'authors'">{{ __('؛ کسی که در دو شهر کار کرده در هر دو شمرده شده است') }}</span><span x-show="layer === 'origin'" x-cloak>{{ __('؛ کسی که دو نسبت دارد در هر دو شهر شمرده شده است') }}</span>.</p>
             </div>
         </div>
 

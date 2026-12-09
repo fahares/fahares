@@ -4,7 +4,7 @@
 @endphp
 {{-- 3d. Bound volumes (backlog item 146) --}}
 @php $col = $data['collections']; @endphp
-<x-ui.section title="مجموعه‌ها: رساله‌های هم‌مجلد" id="collections">
+<x-ui.section title="{{ __('مجموعه‌ها: رساله‌های هم‌مجلد') }}" id="collections">
     <x-ui.card>
         @if($col['volumes'] < $min)
             @include('insights.thin', ['n' => $col['volumes'], 'what' => 'مجموعه'])
@@ -37,13 +37,13 @@
                 </div>
                 <div>
                     @if($col['pairs'])
-                        <p class="text-xs text-muted mb-3">آثاری که بیشتر با هم در یک مجلد آمده‌اند، با شمار مجموعه‌هایی که هر دو را دارند.</p>
+                        <p class="text-xs text-muted mb-3">{{ __('آثاری که بیشتر با هم در یک مجلد آمده‌اند، با شمار مجموعه‌هایی که هر دو را دارند.') }}</p>
                         <ol class="space-y-2 text-sm">
                             @foreach($col['pairs'] as $pair)
                                 <li class="flex items-baseline gap-2">
                                     <span class="min-w-0">
                                         @foreach($pair['works'] as $work)
-                                            <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar transition" title="{{ $work['author'] }}">{{ $work['title'] }}</a>@if(! $loop->last) <span class="text-muted">و</span> @endif
+                                            <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar transition" title="{{ $work['author'] }}">{{ $work['title'] }}</a>@if(! $loop->last) <span class="text-muted">{{ __('و') }}</span> @endif
                                         @endforeach
                                     </span>
                                     <span class="leader" aria-hidden="true"></span>
@@ -52,7 +52,7 @@
                             @endforeach
                         </ol>
                     @else
-                        <p class="text-sm text-muted">در این دامنه دو اثری نیست که در بیش از یک مجموعه با هم آمده باشند.</p>
+                        <p class="text-sm text-muted">{{ __('در این دامنه دو اثری نیست که در بیش از یک مجموعه با هم آمده باشند.') }}</p>
                     @endif
                 </div>
             </div>

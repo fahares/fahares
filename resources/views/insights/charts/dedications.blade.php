@@ -16,9 +16,9 @@
     $ddCenturies = fn (?array $c) => $c === null ? '' : ($c[0] === $c[1] ? 'سدۀ ' . Num::digits($c[0]) : 'سده‌های ' . Num::digits($c[0]) . ' تا ' . Num::digits($c[1]));
 @endphp
 @if($dd && $dd['works'] >= max(1, $min))
-<x-ui.section title="تقدیم و سفارش تألیف" id="dedications">
+<x-ui.section title="{{ __('تقدیم و سفارش تألیف') }}" id="dedications">
     <x-ui.card>
-        <p class="text-sm text-ink mb-3">کسانی که اثری به نامشان یا به درخواستشان نوشته شده است.</p>
+        <p class="text-sm text-ink mb-3">{{ __('کسانی که اثری به نامشان یا به درخواستشان نوشته شده است.') }}</p>
         @if(count($dd['items']))
             <ol class="text-sm lg:columns-2 lg:gap-8">
                 @foreach($dd['items'] as $row)
@@ -30,12 +30,12 @@
                         @endif
                         @if($row['centuries'])<span class="text-[11px] text-muted whitespace-nowrap">{{ $ddCenturies($row['centuries']) }}</span>@endif
                         <span class="leader" aria-hidden="true"></span>
-                        @if($row['asked'])<span class="text-[11px] text-muted tabular-nums" data-tip="آثاری که به درخواست او نوشته شده">{{ Num::num($row['asked']) }} به درخواست</span>@endif
+                        @if($row['asked'])<span class="text-[11px] text-muted tabular-nums" data-tip="{{ __('آثاری که به درخواست او نوشته شده') }}">{{ Num::num($row['asked']) }} به درخواست</span>@endif
                         @if($row['person'])
                             <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }}</span>
                         @else
                             <a href="{{ $search('works', ['f' => ['people' => $row['name']]]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar"
-                               title="جست‌وجوی این نام در کسان مرتبط با آثار">{{ Num::num($row['count']) }}</a>
+                               title="{{ __('جست‌وجوی این نام در کسان مرتبط با آثار') }}">{{ Num::num($row['count']) }}</a>
                         @endif
                     </li>
                 @endforeach
@@ -44,7 +44,7 @@
         @if(count($ddCols) > 2)
             @php $ddSwitch = $ddEstimated && count($ddWithCols) > 2; @endphp
             <div x-data="{ estimates: {{ $ddSwitch ? 'true' : 'false' }} }" data-insights-dedication-centuries>
-            <p class="mt-5 mb-2 text-xs font-semibold text-ink">سهم آثار تقدیم‌شده یا سفارشی در هر سدۀ تألیف</p>
+            <p class="mt-5 mb-2 text-xs font-semibold text-ink">{{ __('سهم آثار تقدیم‌شده یا سفارشی در هر سدۀ تألیف') }}</p>
             @if($ddSwitch)
                 <label class="inline-flex items-center gap-2 text-xs text-ink mb-3 cursor-pointer">
                     <input type="checkbox" x-model="estimates" class="accent-cinnabar" data-insights-dedication-estimates>
@@ -76,7 +76,7 @@
         @endif
         @if(count($dd['courts']) > 1)
             @php $maxCourt = max([1, ...array_column($dd['courts'], 'count')]); @endphp
-            <p class="mt-5 mb-2 text-xs font-semibold text-ink">آثار تقدیم‌شده یا سفارشی به تفکیک دربار</p>
+            <p class="mt-5 mb-2 text-xs font-semibold text-ink">{{ __('آثار تقدیم‌شده یا سفارشی به تفکیک دربار') }}</p>
             <ul class="space-y-2 text-sm" data-insights-courts>
                 @foreach($dd['courts'] as $row)
                     <li>
@@ -92,7 +92,7 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="mt-2 text-[11px] text-muted">تنها پادشاهان، وزیران و عالمانِ دربار که نامشان به رکورد شخص پیوند خورده و دربارشان شناخته است؛ پس این شمار بخشی از تقدیم‌هاست.</p>
+            <p class="mt-2 text-[11px] text-muted">{{ __('تنها پادشاهان، وزیران و عالمانِ دربار که نامشان به رکورد شخص پیوند خورده و دربارشان شناخته است؛ پس این شمار بخشی از تقدیم‌هاست.') }}</p>
         @endif
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">

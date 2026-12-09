@@ -3,13 +3,13 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 4. Scripts and languages --}}
-<x-ui.section title="سهم خطوط" id="scripts">
+<x-ui.section title="{{ __('سهم خطوط') }}" id="scripts">
     <x-ui.card>
         @if($s['counted'] < $min)
             @include('insights.thin', ['n' => $s['counted'], 'what' => 'نسخۀ خط‌دار'])
         @else
         @include('insights.small', ['n' => $s['counted'], 'what' => 'نسخۀ خط‌دار'])
-        <p class="text-xs text-muted mb-3">خط اصلی هر نسخه. روی هر خط بزنید تا نسخه‌های آن خط را ببینید.</p>
+        <p class="text-xs text-muted mb-3">{{ __('خط اصلی هر نسخه. روی هر خط بزنید تا نسخه‌های آن خط را ببینید.') }}</p>
         <ul class="space-y-2.5 text-sm">
             @foreach($s['items'] as $row)
                 <li>

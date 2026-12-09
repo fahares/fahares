@@ -12,7 +12,7 @@
         : ($row['centuries'] ? ($row['centuries'][0] === $row['centuries'][1] ? 'سدۀ ' . Num::digits($row['centuries'][0]) : 'سده‌های ' . Num::digits($row['centuries'][0]) . ' تا ' . Num::digits($row['centuries'][1])) : '');
 @endphp
 @if(! $scope->get('library') && count($lb['largest']) > 1)
-<x-ui.section title="کتابخانه‌ها" id="libraries">
+<x-ui.section title="{{ __('کتابخانه‌ها') }}" id="libraries">
     <x-ui.card>
         <div x-data="{ by: 'largest' }">
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
@@ -38,7 +38,7 @@
                             @else
                                 <a href="{{ $search('manuscripts', ['library_id' => $row['id']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Num::num($row['count']) }}</a>
                             @endif
-                            <a href="{{ route('insights', ['library' => $row['id']] + $scope->query()) }}" class="text-[11px] text-cinnabar hover:underline" title="آمار نسخه‌های این کتابخانه{{ $scope->isEmpty() ? '' : ' در همین دامنه' }}">آمار</a>
+                            <a href="{{ route('insights', ['library' => $row['id']] + $scope->query()) }}" class="text-[11px] text-cinnabar hover:underline" title="آمار نسخه‌های این کتابخانه{{ $scope->isEmpty() ? '' : ' در همین دامنه' }}">{{ __('آمار') }}</a>
                         </span>
                         @if($list === 'largest')
                             <span class="mt-1 block h-1 bg-line rounded-full overflow-hidden" aria-hidden="true">

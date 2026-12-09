@@ -6,8 +6,8 @@
 @section('content')
 <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
-    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
-        <a href="{{ route('home') }}" class="hover:text-cinnabar">فهارس</a>
+    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="{{ __('مسیر') }}">
+        <a href="{{ route('home') }}" class="hover:text-cinnabar">{{ __('فهارس') }}</a>
         <span aria-hidden="true">/</span>
         <span class="text-ink font-semibold truncate">{{ $page->title }}</span>
     </nav>
@@ -25,13 +25,13 @@
     @if($page->slug === 'about')
         {{-- step 14.499 --}}
         <p class="pt-4 border-t border-line text-sm text-muted">
-            از کسانی که به فهارس یاری رسانده‌اند، در صفحۀ <a href="{{ route('thanks') }}" class="text-cinnabar hover:underline">سپاس‌گزاری</a> یاد شده است.
+            {{ __('از کسانی که به فهارس یاری رسانده‌اند، در صفحۀ') }} <a href="{{ route('thanks') }}" class="text-cinnabar hover:underline">{{ __('سپاس‌گزاری') }}</a> {{ __('یاد شده است.') }}
         </p>
     @endif
 
     @if(auth()->user()?->can('pages.manage'))
         <p class="pt-6 border-t border-line text-xs">
-            <a href="{{ route('admin.pages.edit', $page) }}" class="text-cinnabar hover:underline font-bold">ویرایش این صفحه در پنل</a>
+            <a href="{{ route('admin.pages.edit', $page) }}" class="text-cinnabar hover:underline font-bold">{{ __('ویرایش این صفحه در پنل') }}</a>
         </p>
     @endif
 </article>
