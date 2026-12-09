@@ -67,4 +67,28 @@ class DhariaLibraryCatalogueTest extends TestCase
         preg_match_all('/&quot;volume&quot;:(\d+),&quot;page&quot;:(\d+)/', $html, $pages);
         $this->assertSame(['601', '692'], $pages[2]);
     }
+
+    /**
+     * Step 14.586: the Motahhari school's catalogue writes the old Sepahsalar catalogue's volume and page either way,
+     * «سپه 2: 452», «سپه 583: 1»; each is read in the one order that is a page, and a pair that is a page both ways is not.
+     */
+    public function test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways()
+    {
+        $motahhari = Source::create(['code' => 'motahhari-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مطهری']);
+        $old = Source::create(['code' => 'catalogue-sepahsalar-old', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست سپهسالار', 'volumes_count' => 5]);
+        foreach ([1 => 700, 2 => 795, 3 => 546] as $volume => $last) {
+            SourceVolume::create(['source_id' => $old->id, 'volume_number' => $volume, 'facsimile_code' => 'sepahsalar', 'page_first' => 1, 'page_last' => $last]);
+        }
+        SourceCitationForm::create(['cited_source_id' => $old->id, 'citing_source_id' => $motahhari->id, 'context' => 'page_text',
+            'names' => ['سپه', 'فهرست سپهسالار'], 'options' => ['volumes' => 5, 'pairs_by_fit' => true]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'motahhari-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([[2, 452]], $cites('(سپه 2: 452)'));
+        $this->assertSame([[1, 583]], $cites('سپه 583: 1- فهرست دانشگاه 961'));
+        $this->assertSame([[1, 187]], $cites('در فهرست سپهسالار 1: 187 بنام رساله در قرائت'));
+        $this->assertSame([], $cites('سپه 3: 2'));
+    }
 }

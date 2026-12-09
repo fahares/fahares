@@ -17692,3 +17692,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - در `x-data` فرم `admin/announcements/edit`، تابع `rich(s)` متن را با `textContent` و `innerHTML` یک `div` می‌گریزاند، سپس همان الگوی `AnnouncementText::LINK` را به `<a>` با `target="_blank"` و کلاس `underline text-cinnabar` بدل می‌کند.
 - پیش‌نمایش پست کانال برای متن تلگرام و متن اعلان، `x-html="rich(…)"` را به‌جای `x-text="plain(…)"` به کار می‌برد. `plain()` فقط برای شمار نویسه می‌ماند.
 
+### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
+- **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
+- **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
