@@ -17606,21 +17606,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `AnnouncementNotice::$text` اکنون `plain(body)` است.
   - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
 
-### گام ۱۴.۵۸۴: رشته‌های جستجو، صفحۀ نخست، شخص و کتابخانه
-
-- **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
-- **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
-- **`i18n-wrap`:** متنی که حرف ندارد (فقط نشانه) و متن درون `<code>` دیگر پیچیده نمی‌شود؛ دومی با «example in <code>, left as data» گزارش می‌شود.
-- **دانسته دست‌نخورده:** مقایسه با داده (`!== 'ایران'`، `str_starts_with(…, 'کتابخانه')`)، «ج …» و «ص …» که به پرس‌وجوی جستجو می‌رود، regexهای یکسان‌سازی حروف در `combobox`، و `"\x01ال\x02"`.
-- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
-- **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
-- **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
-- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
-  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
-  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
-  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
-  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
-
 ### گام ۱۴.۵۷۸: شکل‌های ارجاع فهرست گلپایگانی
 - **داده:** [citation_forms_golpaygani_step14_578.php](../database/data/citation_forms_golpaygani_step14_578.php) ۴ شکل `page_text` با `{volumes}` می‌سازد.
   - هر شکل نام‌ها و `regex` شکل عمومی همان منبع (`citing_source_id` تهی) را با نام‌های تازه یکی می‌کند، چون `CitationForms::sources` تنها خاص‌ترین شکل هر منبع را نگه می‌دارد.
@@ -17688,16 +17673,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
 - **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
 
-### گام ۱۴.۵۹۴: رشته‌های آمار، منابع، موضوع، جریده و مشارکت
-
-- **قالب‌ها:** همۀ `insights/*` (صفحه، فرم فیلتر، ۳۴ نمودار)، `sources/*`، `source-pages/show`، `source-items/show`، `catalogers/*`، `subjects/*`، `cite/show`، `posts/*`، `pages/*`، `lists/*`، `records/removed`، `contribute/*`، `contributions/*` و جزءهای `catalog-viewer`، `quick-note`، `announcement`، `maintenance-notice`، `source/cite-link`، `source/cite-quote`، `source/toc`، `ui/machine-review-toast`.
-- **صورت جمع روی کلید `__()`:** `__()` مقدار «{0} …|{1} …» را همان‌طور چاپ می‌کند؛ تنها `trans_choice` یکی را برمی‌گزیند. `test_plural_forms_are_only_on_counted_keys` این را می‌گیرد. شش کلید گام ۱۴.۵۸۴ چنین بودند.
-- **کلید دوشاخه:** `__($many ? 'جلدهای :numbers' : 'جلد :numbers', […])` به جای چسباندن یک واژۀ متغیر در جمله («یک/ده درصد»، «زیرموضوع/موضوع»). الگوی `CHOICE` در `i18n-keys` و آزمون هر دو شاخه را کلید می‌شمارد؛ شرط نباید «}» یا سطر تازه داشته باشد.
-- **کلید پویا از ثابت PHP:** `RecordRelations::WORK_TYPES/MANUSCRIPT_TYPES/CROSS_TYPES`، `Insights::DERIVED`، `SourceReference::PARTS` و «پدیدآور متن اصلی». `i18n-keys --missing` این‌ها را نمی‌بیند؛ آزمون می‌بیند.
-- **اسمی که به جمله داده می‌شود:** سه یادداشت آمار (`thin`، `small`، `doubtful-note`) شمار و یک اسم (`:what`، `:unit`) می‌گیرند که فراخواننده با `__()` می‌دهد. در عربی اسم پس از عدد صرف می‌شود، پس ترجمه اسم را در پرانتز آورده است («:n فقط (:what)»). اگر بازبین عربی‌زبان نپسندد، باید هر فراخوانی جملۀ خودش را بگیرد.
-- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** نام و عنوان و شرح موضوع‌های آمار (`config/insights.php`)، برچسب‌های دامنه (`InsightsScope::labels`)، پیش‌تنظیم‌ها، عنوان و ستون‌های جدول داده (`InsightsTables`)، `Source::KIND_LABELS`، `placeLabel()`، `Person::centuriesText`، `PersonPeriod::KINDS`، `Dynasties::regions`، عنوان صف‌های مشارکت (`config/contributions.php`) و `$queue->describe()`.
-- **مقایسۀ HTML فارسی:** دو عکس ۶۹ صفحه‌ای پشت سر هم روی کپی محلی. با یکسان گرفتن رقم‌ها و فاصله‌ها ۵۴ صفحه برابر بود؛ در ۱۵ صفحۀ دیگر تفاوت‌ها یا داده بود (نشست دیگری کتابخانۀ تازه‌ای وارد می‌کرد، نمونه‌جستجوهای تصادفی صفحۀ نخست) یا جمله‌های JS که از چسباندن به `.replace` رفته‌اند (برچسب نمایشگر برگه، راهنمای ستون‌های خط زمانی، «؛ بیشتر در …»، دو جملۀ نقشه). **پوشش ناقص:** صفحۀ برگۀ چاپی، صفحۀ مدخل و `/lists` در کپی محلی خطای ۵۰۰ می‌دهند (جدول‌های `note_links` و فهرست‌ها در کپی نیست)، پس مقایسه نشدند و تنها آزمون‌ها آن‌ها را می‌سنجند.
-- **مانده:** `compare`، `messages/*`، `my/*`، `auth/*`، `components/bookmark`، `text-notes`، `project-picker`، `components/feedback*` و رشته‌های `app/`.
+### گام ۱۴.۵۸۴: رشته‌های جستجو، صفحۀ نخست، شخص و کتابخانه
 
 - **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
 - **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
@@ -17706,6 +17682,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
 - **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
 - **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
 
 ### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
 - **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
@@ -17754,3 +17735,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `FieldSuggestion` با `kind=note` و `field_name=observation` ساخته می‌شود. `payload.text` عنوان و متن یادداشت است، همراه با نقل تکه. `rationale_citation` عنوان و صفحۀ منبع و نشانی آن است. `credit_name` و `held_credit_name` از یادداشت می‌آیند، و `payload.from_note` شناسۀ یادداشت است.
   - کارت یادداشت در صف، پیشنهادهای ساخته‌شده از آن را نشان می‌دهد.
 - **آزمون‌ها:** دو آزمون تازه در `tests/Feature/PublicTextNotesTest.php`.
+
+### گام ۱۴.۵۹۴: رشته‌های آمار، منابع، موضوع، جریده و مشارکت
+
+- **قالب‌ها:** همۀ `insights/*` (صفحه، فرم فیلتر، ۳۴ نمودار)، `sources/*`، `source-pages/show`، `source-items/show`، `catalogers/*`، `subjects/*`، `cite/show`، `posts/*`، `pages/*`، `lists/*`، `records/removed`، `contribute/*`، `contributions/*` و جزءهای `catalog-viewer`، `quick-note`، `announcement`، `maintenance-notice`، `source/cite-link`، `source/cite-quote`، `source/toc`، `ui/machine-review-toast`.
+- **صورت جمع روی کلید `__()`:** `__()` مقدار «{0} …|{1} …» را همان‌طور چاپ می‌کند؛ تنها `trans_choice` یکی را برمی‌گزیند. `test_plural_forms_are_only_on_counted_keys` این را می‌گیرد. شش کلید گام ۱۴.۵۸۴ چنین بودند.
+- **کلید دوشاخه:** `__($many ? 'جلدهای :numbers' : 'جلد :numbers', […])` به جای چسباندن یک واژۀ متغیر در جمله («یک/ده درصد»، «زیرموضوع/موضوع»). الگوی `CHOICE` در `i18n-keys` و آزمون هر دو شاخه را کلید می‌شمارد؛ شرط نباید «}» یا سطر تازه داشته باشد.
+- **کلید پویا از ثابت PHP:** `RecordRelations::WORK_TYPES/MANUSCRIPT_TYPES/CROSS_TYPES`، `Insights::DERIVED`، `SourceReference::PARTS` و «پدیدآور متن اصلی». `i18n-keys --missing` این‌ها را نمی‌بیند؛ آزمون می‌بیند.
+- **اسمی که به جمله داده می‌شود:** سه یادداشت آمار (`thin`، `small`، `doubtful-note`) شمار و یک اسم (`:what`، `:unit`) می‌گیرند که فراخواننده با `__()` می‌دهد. در عربی اسم پس از عدد صرف می‌شود، پس ترجمه اسم را در پرانتز آورده است («:n فقط (:what)»). اگر بازبین عربی‌زبان نپسندد، باید هر فراخوانی جملۀ خودش را بگیرد.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** نام و عنوان و شرح موضوع‌های آمار (`config/insights.php`)، برچسب‌های دامنه (`InsightsScope::labels`)، پیش‌تنظیم‌ها، عنوان و ستون‌های جدول داده (`InsightsTables`)، `Source::KIND_LABELS`، `placeLabel()`، `Person::centuriesText`، `PersonPeriod::KINDS`، `Dynasties::regions`، عنوان صف‌های مشارکت (`config/contributions.php`) و `$queue->describe()`.
+- **مقایسۀ HTML فارسی:** دو عکس ۶۹ صفحه‌ای پشت سر هم روی کپی محلی. با یکسان گرفتن رقم‌ها و فاصله‌ها ۵۴ صفحه برابر بود؛ در ۱۵ صفحۀ دیگر تفاوت‌ها یا داده بود (نشست دیگری کتابخانۀ تازه‌ای وارد می‌کرد، نمونه‌جستجوهای تصادفی صفحۀ نخست) یا جمله‌های JS که از چسباندن به `.replace` رفته‌اند (برچسب نمایشگر برگه، راهنمای ستون‌های خط زمانی، «؛ بیشتر در …»، دو جملۀ نقشه). **پوشش ناقص:** صفحۀ برگۀ چاپی، صفحۀ مدخل و `/lists` در کپی محلی خطای ۵۰۰ می‌دهند (جدول‌های `note_links` و فهرست‌ها در کپی نیست)، پس مقایسه نشدند و تنها آزمون‌ها آن‌ها را می‌سنجند.
+- **مانده:** `compare`، `messages/*`، `my/*`، `auth/*`، `components/bookmark`، `text-notes`، `project-picker`، `components/feedback*` و رشته‌های `app/`.
+
+- **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
+- **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
+- **`i18n-wrap`:** متنی که حرف ندارد (فقط نشانه) و متن درون `<code>` دیگر پیچیده نمی‌شود؛ دومی با «example in <code>, left as data» گزارش می‌شود.
+- **دانسته دست‌نخورده:** مقایسه با داده (`!== 'ایران'`، `str_starts_with(…, 'کتابخانه')`)، «ج …» و «ص …» که به پرس‌وجوی جستجو می‌رود، regexهای یکسان‌سازی حروف در `combobox`، و `"\x01ال\x02"`.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
+- **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
