@@ -252,6 +252,31 @@ class AnnouncementTest extends TestCase
         $this->assertSame(['is_disabled' => true], $sent[0]['link_preview_options']);
     }
 
+    public function test_words_in_brackets_with_an_address_become_a_link()
+    {
+        $notice = $this->running([
+            'body' => "نسخه‌های [Fihrist](https://www.fihrist.org.uk/search?a=1&b=2) و [<b>بد</b>](javascript:alert(1)) افزوده شد.",
+            'telegram' => true,
+        ]);
+
+        // The site: the words are a link that opens a new tab; everything else stays text
+        $this->assertSame(
+            'نسخه‌های <a href="https://www.fihrist.org.uk/search?a=1&amp;b=2" target="_blank" rel="noopener">Fihrist</a> و [&lt;b&gt;بد&lt;/b&gt;](javascript:alert(1)) افزوده شد.',
+            $notice->payload()['body_html'],
+        );
+
+        // Telegram: the same link, in its own text as well as in the notice's
+        $this->assertStringContainsString('نسخه‌های <a href="https://www.fihrist.org.uk/search?a=1&amp;b=2">Fihrist</a> و', \App\Support\AnnouncementTelegram::for($notice));
+        $notice->telegram_text = '📚 از [Fihrist](https://www.fihrist.org.uk) آمد.';
+        $this->assertStringStartsWith('📚 از <a href="https://www.fihrist.org.uk">Fihrist</a> آمد.', \App\Support\AnnouncementTelegram::for($notice));
+        // Telegram counts the words of a link, not its address
+        $T = \App\Support\AnnouncementTelegram::class;
+        $this->assertSame($T::length($T::compose(null, null, '📚 از Fihrist آمد.', null, null)), $T::length($T::compose(null, null, '📚 از [Fihrist](https://www.fihrist.org.uk) آمد.', null, null)));
+
+        // Mail, the browser's notice and the notifications list keep the words alone
+        $this->assertSame('نسخه‌های Fihrist و [<b>بد</b>](javascript:alert(1)) افزوده شد.', (new \App\Notifications\AnnouncementNotice($notice))->text);
+    }
+
     public function test_first_run_puts_the_notice_into_members_notifications_once()
     {
         $form = ['title' => 'فهرست تازه افزوده شد', 'body' => "هزار نسخه.\nدر جست‌وجو هست.", 'link_url' => '/libraries', 'style' => 'card', 'audience' => 'all', 'days' => 10];

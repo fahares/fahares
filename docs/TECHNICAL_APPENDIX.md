@@ -17424,3 +17424,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
+
+### گام ۱۴.۵۷۷: `App\Support\AnnouncementText`
+- **`AnnouncementText::LINK`:** الگوی ‎`[words](http(s)://address)`‎. برچسب نه `[` و `]` دارد و نه شکستن سطر. نشانی نه فاصله دارد، نه پرانتز، نه `<>` و نه نقل‌قول.
+- **`html($text, $attributes = '')`:** نخست کل متن را با `htmlspecialchars` می‌گریزاند، سپس الگو را روی متن گریزانده جایگزین می‌کند. پس برچسب و نشانی نمی‌توانند نشانه‌گذاری خودشان را بیاورند، و `&` نشانی به `&amp;` درون `href` می‌رود.
+- **`plain($text)`:** هر پیوند را با برچسبش جایگزین می‌کند.
+- **کاربردها:**
+  - `AnnouncementTelegram::compose` برای متن و متن تلگرام. `length()` همچنان متن دیدنی (بی تگ) را می‌شمارد.
+  - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
+  - `AnnouncementNotice::$text` اکنون `plain(body)` است.
+  - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
+
