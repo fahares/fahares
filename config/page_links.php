@@ -89,6 +89,16 @@ return [
     // App\Support\PageLinks\UnionLines and linked to the copy by its library, number and catalogue page or title
     'dena' => [
         'holdings' => ['reader' => 'union_lines'],
+        // its «[ف: ۱ - ۱۱۶]» (step 14.559): the catalogue of the library of the copy line it ends, as the option
+        // line_library of Dena's citation forms names it (citation_forms_dena_libraries_step14_559.php); only right after «[»
+        'contextual' => [
+            'names' => 'ف',
+            'after' => '\\[[\\s\\/]*',
+            'window' => 1200,
+            'line_libraries' => true,
+            // the copy line is often on a line before the one «[ف: …]» ends
+            'across_lines' => true,
+        ],
     ],
     // the Masjid-e A'zam catalogue's «به جلد 2 ص 304 رجوع شود», «به ج 1 ص 219 مراجعه شود», «به جلد 2 ص 286 همین فهرست
     // رجوع شود» (step 14.513): a volume and page of itself, between «به» and «رجوع/مراجعه»; bounded by its own volumes'
