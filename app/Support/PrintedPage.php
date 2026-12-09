@@ -297,10 +297,27 @@ class PrintedPage
         }
     }
 
+    /**
+     * The words of the lines before, for a source whose citations are read by a copy line that may end lines earlier
+     * (config page_links.<code>.contextual.across_lines, Dena's «[ف: …]», step 14.559); null where none is.
+     */
+    private static ?string $carry = null;
+
     private static function lines(string $text, ?array $author): HtmlString
     {
         $stack = [];
         $parts = [];
+        $was = self::$carry;
+        self::$carry = self::$citing && config('page_links.' . self::$citing . '.contextual.across_lines') ? '' : null;
+        try {
+            return self::linesOf($text, $author, $stack, $parts);
+        } finally {
+            self::$carry = $was;
+        }
+    }
+
+    private static function linesOf(string $text, ?array $author, array $stack, array $parts): HtmlString
+    {
         foreach (explode("\n", $text) as $line) {
             if (str_contains($line, "\t")) {
                 if (($parts[array_key_last($parts) ?? -1]['poem'] ?? false) === false) {
@@ -352,7 +369,7 @@ class PrintedPage
         $tokens = preg_split('/(\x{E020}[^\x{E021}]*\x{E021}|\x{E022})/u', $line, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
         // the words of the line before each piece: a citation read by the words before it («… المرعشي … رقم ٤٦٣٨ ، ذكرت في
         // فهرسها ١٢ / ٢٠٦», step 14.532) looks back past a link that parts it from them
-        $before = '';
+        $before = self::$carry ?? '';
         foreach ($tokens as $i => $token) {
             if ($token === "\u{E022}") {
                 if ($stack) {
@@ -369,6 +386,9 @@ class PrintedPage
                 $html .= in_array('latin', $stack, true) ? e($token) : self::prose($token, $before);
                 $before .= $token;
             }
+        }
+        if (self::$carry !== null) {
+            self::$carry = mb_substr($before . "\n", -2000);
         }
 
         return $html . implode('', array_map([self::class, 'closeTag'], array_reverse($stack)));

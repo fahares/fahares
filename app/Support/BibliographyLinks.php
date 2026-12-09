@@ -855,6 +855,23 @@ class BibliographyLinks
                 if (isset($context['clause']) && preg_match_all('/' . $context['clause'] . '/u', $before, $c, PREG_OFFSET_CAPTURE)) {
                     $before = substr($before, end($c[0])[1]);
                 }
+                // Dena's «[ف: ۱ - ۱۱۶]» (step 14.559): the catalogue of the library of its own copy line, «(تهران - ملک ش: …)»
+                if (! empty($context['line_libraries'])) {
+                    [$numberStart] = $original($m['cat'][1], $m['cat'][0]);
+                    $link = self::lineLibraryLink($before, substr($plain, 0, $m[0][1]), $slice($numberStart, $end), $context);
+                    $last = null;
+                    if (! $link) {
+                        continue;
+                    }
+                    $segments = [['text' => $slice($start, $numberStart)], ['text' => $slice($numberStart, $end)] + $link];
+                    if ($start > $from) {
+                        $out[] = ['text' => $slice($from, $start)];
+                    }
+                    array_push($out, ...$segments);
+                    $from = $end;
+
+                    continue;
+                }
                 $name = null;
                 $best = -1;
                 // the libraries the site has a catalogue of come first; any other library («''») named last reads nothing
@@ -907,7 +924,75 @@ class BibliographyLinks
     {
         $config = self::$citing[1] === 'page_text' ? config('page_links.' . self::$citing[0] . '.contextual') : null;
 
-        return $config && ! empty($config['libraries']) ? $config : null;
+        return $config && (! empty($config['libraries']) || ! empty($config['line_libraries'])) ? $config : null;
+    }
+
+    /** @var array<string, array<string, string>> by citing source: «city|library» or «city|library#volume», tight => source code */
+    private static array $lineLibraries = [];
+
+    /**
+     * The link of a citation of «the library's catalogue» on a union catalogue's copy line (Dena, step 14.559): «۶۵۹۹۷.
+     * (تهران - ملک ش: ۲۷۳۹) … / [ف: ۱ - ۱۱۶]» is volume 1, page 116 of the catalogue the citing source's forms give
+     * that library by their option line_library («تهران|ملک», or «تهران|سلطنتی#7» for one volume of a series whose
+     * volumes are separate books). The name must stand right after «[» (context.after), so that «[اهدائی ف: 250]» is not
+     * read; the copy line is the last one before it, with no other copy's number («۶۵۹۹۸.») in between.
+     */
+    private static function lineLibraryLink(string $before, string $plainBefore, string $numbers, array $context): ?array
+    {
+        if (isset($context['after']) && ! preg_match('/(?:' . $context['after'] . ')$/u', $plainBefore)) {
+            return null;
+        }
+        if (! preg_match_all('/\(\s*([^()\-\n]{2,30}?)\s*-\s*([^()\n]{2,60}?)\s+ش\s*:/u', $before, $lines, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+            return null;
+        }
+        $line = end($lines);
+        if (preg_match('/[0-9۰-۹]+\s*\.\s*\(/u', substr($before, $line[0][1] + strlen($line[0][0])))) {
+            return null;
+        }
+        [$city, $library] = [$line[1][0], $line[2][0]];
+        if (preg_match('/^(.+?)\s+-\s+(.+)$/u', $library, $two)) {
+            [$city, $library] = [$two[1], $two[2]];
+        }
+        $digits = fn (string $d) => (int) strtr($d, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']);
+        if (preg_match('/^\s*([0-9۰-۹]{1,3})\s*-\s*([0-9۰-۹]{1,5})\s*$/u', $numbers, $n)) {
+            [$volume, $page] = [$digits($n[1]), $digits($n[2])];
+        } elseif (preg_match('/^\s*([0-9۰-۹]{1,5})\s*$/u', $numbers, $n)) {
+            [$volume, $page] = [null, $digits($n[1])];
+        } else {
+            return null;
+        }
+        $map = self::$lineLibraries[self::$citing[0]] ??= (function () {
+            $map = [];
+            foreach (self::sources() as $code => $src) {
+                foreach ((array) ($src['line_library'] ?? []) as $key) {
+                    $map[self::tightKey($key)] = $code;
+                }
+            }
+
+            return $map;
+        })();
+        $key = self::tightKey($city . '|' . $library);
+        $code = ($volume !== null ? $map["{$key}#{$volume}"] ?? null : null) ?? $map[$key] ?? null;
+        if (! $code) {
+            return null;
+        }
+        // «[ف: ۲۶۵]», a page of a catalogue of one volume
+        if ($volume === null) {
+            if ((self::sources()[$code]['volumes'] ?? 0) !== 1) {
+                return null;
+            }
+            $volume = 1;
+        }
+
+        return self::pageLink($code, $volume, $page);
+    }
+
+    /** A library's key as the reader spells it, without spaces (the OCR parts words: «م جلس»). */
+    private static function tightKey(string $key): string
+    {
+        $key = preg_replace('/[\x{064B}-\x{0652}ـ]/u', '', strtr($key, ['ي' => 'ی', 'ى' => 'ی', 'ك' => 'ک', 'ة' => 'ه', 'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا']));
+
+        return preg_replace('/[\s\x{200C}]+/u', '', $key);
     }
 
     private static function sources(): array
@@ -919,5 +1004,6 @@ class BibliographyLinks
     public static function forget(): void
     {
         self::$proseRegex = [];
+        self::$lineLibraries = [];
     }
 }
