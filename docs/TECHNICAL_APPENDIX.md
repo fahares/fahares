@@ -17585,3 +17585,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
   - `AnnouncementNotice::$text` اکنون `plain(body)` است.
   - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
+
+### گام ۱۴.۵۸۷: `rich()` در فرم اعلان
+- در `x-data` فرم `admin/announcements/edit`، تابع `rich(s)` متن را با `textContent` و `innerHTML` یک `div` می‌گریزاند، سپس همان الگوی `AnnouncementText::LINK` را به `<a>` با `target="_blank"` و کلاس `underline text-cinnabar` بدل می‌کند.
+- پیش‌نمایش پست کانال برای متن تلگرام و متن اعلان، `x-html="rich(…)"` را به‌جای `x-text="plain(…)"` به کار می‌برد. `plain()` فقط برای شمار نویسه می‌ماند.
+
