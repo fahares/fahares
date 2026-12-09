@@ -17139,4 +17139,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نوشتن، شمارۀ دیگر، جابه‌جایی و تأیید تطبیق، صفحۀ نسخه، و بازگرداندن از لاگ.
   - رد شمارۀ گرفته‌شده و «شمارۀ فنخا درست است».
   - کنار ماندن نسخه‌ای که شماره‌اش عوض شده است.
-- **اجرا در پروداکشن، پس از انتشار:** با تأیید کاربر، پشتیبان و سپس `scripts/dev/prod-run item64-shelfmarks -- 'php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`. این فرمان فقط ۲۰۹ سطر `manuscript_reviews` می‌سازد.
+- **اجرا در پروداکشن (۱۸ آذر ۱۴۰۵، ساعت ۲۰:۴۸، پس از انتشار، با تأیید کاربر):**
+  - اجرای آزمایشی همان شمارش رونوشت محلی را داد و هیچ نسخه‌ای کنار نماند.
+  - **پشتیبان:** همۀ ۲٬۶۲۷ ردیف `manuscript_reviews` پیش از اجرا، درون `prod-run`، در `fahares-sources/backups/step13/step14_554_manuscript_reviews_before_20261209.json.gz` (md5 `1a35c8b0…`).
+  - `scripts/dev/prod-run item64-shelfmarks -- 'cd /app && php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`، خروج ۰: «queued: ambiguous 73, high 41, low 33, taken 47, twin 15». ۲۰۹ ردیف با شناسه‌های ۲۶۲۸ تا ۲۸۳۶ ساخته شد.
+  - **بازگرداندن:** ردیف‌های `manuscript_reviews` با `type = printed_shelfmark` حذف شوند.
