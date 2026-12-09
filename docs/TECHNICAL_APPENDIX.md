@@ -17576,6 +17576,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - رکوردهای پیوندهای یادداشت تنها با `share_notes` در فهرست منابع می‌آیند.
 - **آزمون‌ها:** `tests/Feature/DeskSharingTest.php` (۲).
 
+### گام ۱۴.۵۷۷: `App\Support\AnnouncementText`
+- **`AnnouncementText::LINK`:** الگوی ‎`[words](http(s)://address)`‎. برچسب نه `[` و `]` دارد و نه شکستن سطر. نشانی نه فاصله دارد، نه پرانتز، نه `<>` و نه نقل‌قول.
+- **`html($text, $attributes = '')`:** نخست کل متن را با `htmlspecialchars` می‌گریزاند، سپس الگو را روی متن گریزانده جایگزین می‌کند. پس برچسب و نشانی نمی‌توانند نشانه‌گذاری خودشان را بیاورند، و `&` نشانی به `&amp;` درون `href` می‌رود.
+- **`plain($text)`:** هر پیوند را با برچسبش جایگزین می‌کند.
+- **کاربردها:**
+  - `AnnouncementTelegram::compose` برای متن و متن تلگرام. `length()` همچنان متن دیدنی (بی تگ) را می‌شمارد.
+  - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
+  - `AnnouncementNotice::$text` اکنون `plain(body)` است.
+  - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
+
 ### گام ۱۴.۵۸۲: یادداشت عمومی (`notes.public_status`) و `NoteReviewController`
 - **migration ‏`2026_12_10_100001`:**
   - به `notes` این ستون‌ها افزوده شد: `public_status` (تهی، `pending`، `published` یا `rejected`؛ نمایه‌دار)، `credit_name`، `held_credit_name`، `published_at`، `reviewed_by`، `reviewed_at` و `review_note`.
@@ -17595,13 +17605,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نشان یادداشت دیگران `desk-mark--public` است.
   - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
 - **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
-
-### گام ۱۴.۵۷۷: `App\Support\AnnouncementText`
-- **`AnnouncementText::LINK`:** الگوی ‎`[words](http(s)://address)`‎. برچسب نه `[` و `]` دارد و نه شکستن سطر. نشانی نه فاصله دارد، نه پرانتز، نه `<>` و نه نقل‌قول.
-- **`html($text, $attributes = '')`:** نخست کل متن را با `htmlspecialchars` می‌گریزاند، سپس الگو را روی متن گریزانده جایگزین می‌کند. پس برچسب و نشانی نمی‌توانند نشانه‌گذاری خودشان را بیاورند، و `&` نشانی به `&amp;` درون `href` می‌رود.
-- **`plain($text)`:** هر پیوند را با برچسبش جایگزین می‌کند.
-- **کاربردها:**
-  - `AnnouncementTelegram::compose` برای متن و متن تلگرام. `length()` همچنان متن دیدنی (بی تگ) را می‌شمارد.
-  - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
-  - `AnnouncementNotice::$text` اکنون `plain(body)` است.
-  - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
