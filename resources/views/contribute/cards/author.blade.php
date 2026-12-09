@@ -1,5 +1,5 @@
 {{-- A work whose author is a name only, and the one person of that name (AuthorLinkQueue::card). --}}
-@use('App\Support\Fa')
+@use('App\Support\Num')
 <div class="space-y-1">
     <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">آیا پدیدآور این اثر همین شخص است؟</h2>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">
@@ -16,8 +16,8 @@
             @if($translit)<p class="m-0 text-xs text-muted" dir="ltr">{{ $translit }}</p>@endif
             <p class="m-0 text-[11px] text-muted">
                 {{ implode(' · ', array_filter([
-                    $copies ? Fa::num($copies) . ' نسخه' : null,
-                    $earliest ? 'کهن‌ترین کتابت ' . Fa::digits((string) $earliest) . ' ق' : null,
+                    $copies ? Num::num($copies) . ' نسخه' : null,
+                    $earliest ? 'کهن‌ترین کتابت ' . Num::digits((string) $earliest) . ' ق' : null,
                 ])) }}
             </p>
         @endif
@@ -29,15 +29,15 @@
             <a href="{{ route('people.show', $person) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar break-words leading-7">{{ $person->name }}</a>
             <p class="m-0 text-[11px] text-muted">
                 {{ implode(' · ', array_filter([
-                    $person->death_year_hijri ? 'درگذشت ' . Fa::digits((string) $person->death_year_hijri) . ' ق' : $person->centuriesText('سدۀ', ''),
-                    $person->life_dates_raw ? '«' . Fa::digits($person->life_dates_raw) . '»' : null,
-                    $person->manuscripts_count ? Fa::num($person->manuscripts_count) . ' نسخه' : null,
+                    $person->death_year_hijri ? 'درگذشت ' . Num::digits((string) $person->death_year_hijri) . ' ق' : $person->centuriesText('سدۀ', ''),
+                    $person->life_dates_raw ? '«' . Num::digits($person->life_dates_raw) . '»' : null,
+                    $person->manuscripts_count ? Num::num($person->manuscripts_count) . ' نسخه' : null,
                 ])) }}
             </p>
             @if($profile && ($profile['works']->isNotEmpty() || $profile['copies']->isNotEmpty()))
                 <ul class="m-0 ps-4 text-xs text-ink/85 leading-6 list-disc">
                     @foreach($profile['works'] as $w)<li>تألیف: {{ $w->title }}</li>@endforeach
-                    @foreach($profile['copies'] as $c)<li>کتابت: {{ $c->title }} <span class="text-muted">({{ implode('، ', array_filter([$c->city, $c->year ? Fa::digits((string) $c->year) . ' ق' : null])) }})</span></li>@endforeach
+                    @foreach($profile['copies'] as $c)<li>کتابت: {{ $c->title }} <span class="text-muted">({{ implode('، ', array_filter([$c->city, $c->year ? Num::digits((string) $c->year) . ' ق' : null])) }})</span></li>@endforeach
                 </ul>
             @else
                 <p class="m-0 text-xs text-muted">اثر یا نسخۀ دیگری از او در سایت نیست.</p>

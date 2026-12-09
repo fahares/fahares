@@ -38,12 +38,12 @@
             // the field that adds another title has no value now
             // ...nor has the one that adds another name (step 14.299); the value's label, or false
             'adds' => match (true) {
-                ($def['alt_title'] ?? null) === 'new' => 'عنوان دیگر:',
-                ($def['alias'] ?? null) === 'new' => 'نام دیگر:',
+                ($def['alt_title'] ?? null) === 'new' => __('عنوان دیگر:'),
+                ($def['alias'] ?? null) === 'new' => __('نام دیگر:'),
                 // ...nor has a note to add to a copy (step 14.318)
-                isset($def['new_note_type']) => 'متن یادداشت:',
+                isset($def['new_note_type']) => __('متن یادداشت:'),
                 // ...nor one more incipit or explicit of a copy (step 14.419)
-                ($def['quote_item'] ?? null) === 'new' => 'متن:',
+                ($def['quote_item'] ?? null) === 'new' => __('متن:'),
                 default => false,
             },
             'options' => $def['options'] ?? [],
@@ -103,12 +103,12 @@
     $config['newNotes'] = (bool) $newNotes;
     // The grounds a suggestion may stand on, instead of a required free text (step 14.156); `detail`: the note under it
     $typeKey = SuggestionRegistry::typeKey($type) ?? $type;
-    $seen = ['manuscript' => 'نسخه را خودم دیده‌ام', 'work' => 'نسخه یا چاپ اثر را خودم دیده‌ام', 'library' => 'از خود کتابخانه می‌دانم'][$typeKey] ?? null;
+    $seen = ['manuscript' => __('نسخه را خودم دیده‌ام'), 'work' => __('نسخه یا چاپ اثر را خودم دیده‌ام'), 'library' => __('از خود کتابخانه می‌دانم')][$typeKey] ?? null;
     $config['basis'] = array_values(array_filter([
-        ['key' => 'typo', 'label' => 'غلط تایپی یا املایی است', 'fieldOnly' => true, 'detail' => 'optional', 'placeholder' => 'اگر توضیحی لازم است'],
-        $seen ? ['key' => 'seen', 'label' => $seen, 'detail' => 'optional', 'placeholder' => 'مثلاً: ترقیمۀ برگ آخر، یا مهر برگ نخست'] : null,
-        ['key' => 'catalog', 'label' => 'در فهرست یا منبع چاپی چنین آمده', 'detail' => 'optional', 'placeholder' => 'نام منبع، جلد و صفحه (اگر در دست دارید)'],
-        ['key' => 'other', 'label' => 'دلیل یا منبع دیگر', 'detail' => 'required', 'placeholder' => 'در یک جمله بنویسید'],
+        ['key' => 'typo', 'label' => __('غلط تایپی یا املایی است'), 'fieldOnly' => true, 'detail' => 'optional', 'placeholder' => __('اگر توضیحی لازم است')],
+        $seen ? ['key' => 'seen', 'label' => $seen, 'detail' => 'optional', 'placeholder' => __('مثلاً: ترقیمۀ برگ آخر، یا مهر برگ نخست')] : null,
+        ['key' => 'catalog', 'label' => __('در فهرست یا منبع چاپی چنین آمده'), 'detail' => 'optional', 'placeholder' => __('نام منبع، جلد و صفحه (اگر در دست دارید)')],
+        ['key' => 'other', 'label' => __('دلیل یا منبع دیگر'), 'detail' => 'required', 'placeholder' => __('در یک جمله بنویسید')],
     ]));
     // Opened from «پیشنهادهای من» to edit one of the user's own suggestions about this record (backlog item 33)
     $config['editing'] = \App\Suggestions\SuggestionEditForm::state(request()->query('edit_suggestion'), $record, $config);
@@ -122,15 +122,15 @@
     <div x-show="$store.edit.on" x-cloak x-transition data-edit-banner
         class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 max-w-xl mx-auto p-3 sm:px-4 rounded-sm bg-[#10241C] text-[#E3F2EA] border border-emerald-500/60 shadow-2xl flex items-center gap-3 text-[13px]">
         <div class="flex-1 leading-relaxed">
-            <strong class="text-emerald-300">حالت ویرایش.</strong>
-            روی <span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-emerald-600 text-white align-middle">✎</span> کنار هر فیلد بزنید؛ ویرایش بی‌درنگ اعمال و در لاگ ممیزی ثبت می‌شود.
+            <strong class="text-emerald-300">{{ __('حالت ویرایش.') }}</strong>
+            {{ __('روی') }} <span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-emerald-600 text-white align-middle">✎</span> {{ __('کنار هر فیلد بزنید؛ ویرایش بی‌درنگ اعمال و در لاگ ممیزی ثبت می‌شود.') }}
         </div>
-        <button type="button" @click="$store.edit.toggle()" class="shrink-0 px-4 py-2 rounded-sm border border-emerald-100/40 hover:bg-white/10 font-bold cursor-pointer">پایان</button>
+        <button type="button" @click="$store.edit.toggle()" class="shrink-0 px-4 py-2 rounded-sm border border-emerald-100/40 hover:bg-white/10 font-bold cursor-pointer">{{ __('پایان') }}</button>
     </div>
 
     <!-- The edit mode's editor in place: under the ✎ of its field -->
     <template x-teleport="body">
-        <div x-show="inline" x-cloak x-transition.opacity data-inline-editor role="dialog" :aria-label="'ویرایش ' + field.label"
+        <div x-show="inline" x-cloak x-transition.opacity data-inline-editor role="dialog" :aria-label="'{{ __('ویرایش') }} ' + field.label"
             @click.outside="if (!submitting && !$event.target.closest('[data-suggest-field]')) inline = false"
             @keydown.ctrl.enter.prevent="submitDirect()" @keydown.meta.enter.prevent="submitDirect()"
             @scroll.window.passive="inline && placeInline()" @resize.window="inline && placeInline()"
@@ -138,11 +138,11 @@
             class="z-50 max-h-[80vh] overflow-y-auto p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-right text-sm space-y-2">
             <div class="flex items-baseline justify-between gap-2">
                 <span class="font-bold text-ink" x-text="field.label"></span>
-                <span class="text-[11px] text-muted">ذخیره: <kbd dir="ltr">Ctrl+Enter</kbd> · انصراف: <kbd dir="ltr">Esc</kbd></span>
+                <span class="text-[11px] text-muted">{{ __('ذخیره:') }} <kbd dir="ltr">Ctrl+Enter</kbd> {{ __('· انصراف:') }} <kbd dir="ltr">Esc</kbd></span>
             </div>
             <div x-ref="inlineInput" class="space-y-2">
                 <template x-if="['textarea', 'quote', 'list'].includes(field.input)">
-                    <textarea x-model="value" rows="5" class="{{ $inputClass }}" :placeholder="field.input === 'list' ? 'هر مورد در یک سطر' : ''"></textarea>
+                    <textarea x-model="value" rows="5" class="{{ $inputClass }}" :placeholder="field.input === 'list' ? '{{ __('هر مورد در یک سطر') }}' : ''"></textarea>
                 </template>
                 <template x-if="['text', 'hijri_date'].includes(field.input)">
                     <input type="text" x-model="value" @keydown.enter.prevent="submitDirect()" class="{{ $inputClass }}">
@@ -152,7 +152,7 @@
                 </template>
                 <template x-if="field.input === 'choice'">
                     <select x-model="value" class="{{ $inputClass }} w-56">
-                        <option value="" disabled :selected="value === ''">— برگزینید —</option>
+                        <option value="" disabled :selected="value === ''">{{ __('— برگزینید —') }}</option>
                         <template x-for="option in field.options" :key="option">
                             <option :value="option" x-text="option || '—'" :selected="option === value"></option>
                         </template>
@@ -160,22 +160,22 @@
                 </template>
                 <template x-if="field.input === 'boolean'">
                     <div class="flex gap-5 pt-1">
-                        <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="بله" x-model="value" class="text-emerald-600"> بله</label>
-                        <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="خیر" x-model="value" class="text-emerald-600"> خیر</label>
+                        <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="بله" x-model="value" class="text-emerald-600"> {{ __('بله') }}</label>
+                        <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="خیر" x-model="value" class="text-emerald-600"> {{ __('خیر') }}</label>
                     </div>
                 </template>
                 <template x-if="field.input === 'person'">
                     <div class="relative">
-                        <input type="text" x-model="value" @input="searchPeople()" autocomplete="off" class="{{ $inputClass }}" placeholder="نام را بنویسید و از فهرست اشخاص انتخاب کنید">
+                        <input type="text" x-model="value" @input="searchPeople()" autocomplete="off" class="{{ $inputClass }}" placeholder="{{ __('نام را بنویسید و از فهرست اشخاص انتخاب کنید') }}">
                         <ul x-show="personResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
                             <template x-for="p in personResults" :key="p.id">
                                 <li><button type="button" @click="pickPerson(p)" class="w-full text-right px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 flex justify-between gap-2">
                                     <span class="font-bold text-ink" x-text="p.name"></span>
-                                    <span class="text-muted shrink-0" x-text="[p.years, p.manuscripts_count + ' نسخه'].filter(Boolean).join(' · ')"></span>
+                                    <span class="text-muted shrink-0" x-text="[p.years, p.manuscripts_count + ' {{ __('نسخه') }}'].filter(Boolean).join(' · ')"></span>
                                 </button></li>
                             </template>
                         </ul>
-                        <p class="mt-1 text-xs" :class="personId ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted'" x-text="personId ? '✓ به شخص ثبت‌شده پیوند می‌خورد.' : 'بی انتخاب از فهرست، فقط متن نام عوض می‌شود و پیوند می‌ماند.'"></p>
+                        <p class="mt-1 text-xs" :class="personId ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted'" x-text="personId ? '✓ {{ __('به شخص ثبت‌شده پیوند می‌خورد.') }}' : '{{ __('بی انتخاب از فهرست، فقط متن نام عوض می‌شود و پیوند می‌ماند.') }}'"></p>
                     </div>
                 </template>
                 <template x-if="field.pair">
@@ -188,20 +188,20 @@
                 <div class="space-y-2 pt-1 border-t border-line">
                     <label class="flex items-center gap-2 pt-2 text-[13px] cursor-pointer">
                         <input type="checkbox" x-model="documented" data-inline-documented class="rounded text-emerald-600">
-                        <span><strong>این اصلاح محتوایی است:</strong> با مأخذش قرائت منتخب شود و در اصلاحات عمومی صفحه بیاید.</span>
+                        <span><strong>{{ __('این اصلاح محتوایی است:') }}</strong> {{ __('با مأخذش قرائت منتخب شود و در اصلاحات عمومی صفحه بیاید.') }}</span>
                     </label>
                     <div x-show="documented" class="space-y-2">
-                        <label class="grid gap-1"><span class="text-xs font-bold text-ink">مأخذ:</span>
-                            <input type="text" x-model="rationale" data-inline-citation class="{{ $inputClass }}" placeholder="مثلاً: ترقیمۀ نسخه، برگ ۲۱۰ب؛ یا الذریعه، ج ۴، ص ۱۲"></label>
+                        <label class="grid gap-1"><span class="text-xs font-bold text-ink">{{ __('مأخذ:') }}</span>
+                            <input type="text" x-model="rationale" data-inline-citation class="{{ $inputClass }}" placeholder="{{ __('مثلاً: ترقیمۀ نسخه، برگ ۲۱۰ب؛ یا الذریعه، ج ۴، ص ۱۲') }}"></label>
                         <p x-show="errors.rationale_citation" x-text="errors.rationale_citation" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                         <template x-if="field.adopted">
                             <div class="space-y-2 p-2 rounded-sm bg-paper">
-                                <p class="text-xs text-muted">این فیلد قرائت منتخب پیشینی دارد. آن قرائت:</p>
+                                <p class="text-xs text-muted">{{ __('این فیلد قرائت منتخب پیشینی دارد. آن قرائت:') }}</p>
                                 <div class="flex gap-4 text-xs">
-                                    <label class="inline-flex items-center gap-1.5"><input type="radio" value="superseded" x-model="previousStanding" class="text-emerald-600"> منسوخ شود</label>
-                                    <label class="inline-flex items-center gap-1.5"><input type="radio" value="alternative" x-model="previousStanding" class="text-emerald-600"> «قول دیگر» بماند</label>
+                                    <label class="inline-flex items-center gap-1.5"><input type="radio" value="superseded" x-model="previousStanding" class="text-emerald-600"> {{ __('منسوخ شود') }}</label>
+                                    <label class="inline-flex items-center gap-1.5"><input type="radio" value="alternative" x-model="previousStanding" class="text-emerald-600"> {{ __('«قول دیگر» بماند') }}</label>
                                 </div>
-                                <label class="grid gap-1"><span class="text-xs font-bold text-ink">یادداشت عمومی: چرا این قول ترجیح دارد؟</span>
+                                <label class="grid gap-1"><span class="text-xs font-bold text-ink">{{ __('یادداشت عمومی: چرا این قول ترجیح دارد؟') }}</span>
                                     <textarea x-model="publicNote" rows="2" data-inline-public-note class="{{ $inputClass }}"></textarea></label>
                                 <p x-show="errors.public_note || errors.previous_standing" x-text="errors.public_note || errors.previous_standing" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                             </div>
@@ -213,9 +213,9 @@
             <div class="flex items-center gap-2">
                 <button type="button" @click="submitDirect()" :disabled="submitting" data-inline-save
                     class="px-4 py-1.5 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white font-bold cursor-pointer disabled:opacity-50"
-                    x-text="submitting ? 'در حال ذخیره…' : 'ذخیره'"></button>
-                <button type="button" @click="inline = false" class="px-3 py-1.5 rounded-sm border border-line-strong font-bold cursor-pointer">انصراف</button>
-                <button type="button" @click="inlineToForm()" class="ms-auto text-xs text-cinnabar hover:underline cursor-pointer" title="همین فیلد در فرم پیشنهاد، برای پیشنهاد مستند یا قرائت">فرم کامل</button>
+                    x-text="submitting ? '{{ __('در حال ذخیره…') }}' : '{{ __('ذخیره') }}'"></button>
+                <button type="button" @click="inline = false" class="px-3 py-1.5 rounded-sm border border-line-strong font-bold cursor-pointer">{{ __('انصراف') }}</button>
+                <button type="button" @click="inlineToForm()" class="ms-auto text-xs text-cinnabar hover:underline cursor-pointer" title="{{ __('همین فیلد در فرم پیشنهاد، برای پیشنهاد مستند یا قرائت') }}">{{ __('فرم کامل') }}</button>
             </div>
         </div>
     </template>
@@ -223,20 +223,20 @@
     <!-- After an edit in place: what was saved, and «بازگردانی» for a while -->
     <div x-show="undo" x-cloak x-transition.opacity data-edit-undo role="status"
         class="fixed bottom-24 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 max-w-md mx-auto px-4 py-2.5 rounded-sm bg-surface border border-emerald-600 shadow-xl flex items-center gap-3 text-[13px]">
-        <span class="flex-1 text-ink" x-text="undo ? (undo.error || (undo.undone ? '«' + undo.label + '» بازگردانده شد.' : (undo.id ? '«' + undo.label + '» ذخیره شد.' : 'تغییری در «' + undo.label + '» نبود.'))) : ''"></span>
+        <span class="flex-1 text-ink" x-text="undo ? (undo.error || (undo.undone ? '«' + undo.label + '» {{ __('بازگردانده شد.') }}' : (undo.id ? '«' + undo.label + '» {{ __('ذخیره شد.') }}' : '{{ __('تغییری در') }} «' + undo.label + '» {{ __('نبود.') }}'))) : ''"></span>
         <button type="button" x-show="undo && undo.id && !undo.error" @click="takeBack()" :disabled="undoBusy" data-edit-undo-button
-            class="shrink-0 px-3 py-1 rounded-sm border border-line-strong font-bold text-cinnabar hover:border-cinnabar cursor-pointer disabled:opacity-50">بازگردانی</button>
+            class="shrink-0 px-3 py-1 rounded-sm border border-line-strong font-bold text-cinnabar hover:border-cinnabar cursor-pointer disabled:opacity-50">{{ __('بازگردانی') }}</button>
     </div>
 
     <!-- Suggestion-mode banner -->
     <div x-show="$store.suggest.on && !$store.edit.on" x-cloak x-transition
         class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 max-w-xl mx-auto p-3 sm:px-4 rounded-sm bg-[#221C17] text-[#F3EAD6] border border-gold/50 shadow-2xl flex items-center gap-3 text-[13px]">
         <div class="flex-1 leading-relaxed">
-            <strong class="text-amber-200">اصلاح فیلدها.</strong>
-            روی <span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-amber-50 text-cinnabar align-middle">✎</span> کنار هر فیلد بزنید. فیلدهای خالی این صفحه هم اکنون دیده می‌شوند.
+            <strong class="text-amber-200">{{ __('اصلاح فیلدها.') }}</strong>
+            {{ __('روی') }} <span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-amber-50 text-cinnabar align-middle">✎</span> {{ __('کنار هر فیلد بزنید. فیلدهای خالی این صفحه هم اکنون دیده می‌شوند.') }}
         </div>
         <div class="flex gap-2 shrink-0">
-            <button type="button" @click="$store.suggest.toggle()" class="px-4 py-2 rounded-sm border border-amber-100/40 hover:bg-white/10 font-bold cursor-pointer">پایان</button>
+            <button type="button" @click="$store.suggest.toggle()" class="px-4 py-2 rounded-sm border border-amber-100/40 hover:bg-white/10 font-bold cursor-pointer">{{ __('پایان') }}</button>
         </div>
     </div>
 
@@ -247,8 +247,8 @@
             class="bg-surface w-full max-w-xl rounded-sm border border-gold shadow-2xl text-right max-h-[92vh] overflow-y-auto text-sm text-ink">
 
             <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 sm:px-7 pt-5 pb-3 bg-surface border-b border-line">
-                <p id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? 'ویرایش پیشنهاد #' + (editing ? editing.id : editedId) : title) : ''"></p>
-                <button type="button" @click="close()" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-sm text-muted hover:text-ink hover:bg-paper text-lg cursor-pointer" aria-label="بستن">✕</button>
+                <p id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? '{{ __('ویرایش پیشنهاد') }} #' + (editing ? editing.id : editedId) : title) : ''"></p>
+                <button type="button" @click="close()" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-sm text-muted hover:text-ink hover:bg-paper text-lg cursor-pointer" aria-label="{{ __('بستن') }}">✕</button>
             </div>
             <div class="px-5 sm:px-7 py-5">
 
@@ -257,15 +257,15 @@
                 <div class="space-y-4">
                     <div class="p-4 rounded-sm bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 font-bold leading-relaxed" x-text="done"></div>
                     <p class="text-[13px] text-muted leading-relaxed" x-show="editedId">
-                        <a :href="config.myUrl" class="font-bold text-cinnabar hover:underline" data-edit-back>بازگشت به «پیشنهادهای من»</a>
+                        <a :href="config.myUrl" class="font-bold text-cinnabar hover:underline" data-edit-back>{{ __('بازگشت به «پیشنهادهای من»') }}</a>
                     </p>
                     <p class="text-[13px] text-muted leading-relaxed" x-show="!editedId">
-                        نتیجۀ بررسی به شما خبر داده می‌شود. وضعیت همۀ پیشنهادهایتان در
-                        <a href="{{ route('my.suggestions') }}" class="font-bold text-cinnabar hover:underline">«پیشنهادهای من»</a> هست.
+                        {{ __('نتیجۀ بررسی به شما خبر داده می‌شود. وضعیت همۀ پیشنهادهایتان در') }}
+                        <a href="{{ route('my.suggestions') }}" class="font-bold text-cinnabar hover:underline">{{ __('«پیشنهادهای من»') }}</a> {{ __('هست.') }}
                     </p>
                     @auth<x-web-push context="suggest" />@endauth
                     <div class="flex justify-end">
-                        <button type="button" @click="close()" class="px-5 py-2.5 bg-cinnabar hover:opacity-90 text-on-cinnabar rounded-sm font-bold cursor-pointer">بستن</button>
+                        <button type="button" @click="close()" class="px-5 py-2.5 bg-cinnabar hover:opacity-90 text-on-cinnabar rounded-sm font-bold cursor-pointer">{{ __('بستن') }}</button>
                     </div>
                 </div>
             </template>
@@ -276,11 +276,11 @@
                     <!-- Editing one of the user's own suggestions (backlog item 33) -->
                     <template x-if="editing">
                         <div class="p-3 rounded-sm bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 text-[13px] text-sky-900 dark:text-sky-200 leading-relaxed space-y-1.5" data-editing-banner>
-                            <p x-show="editing.status === 'pending' && !editing.awaiting">این پیشنهاد هنوز در انتظار داوری است؛ داور نسخۀ ویرایش‌شده را می‌بیند.</p>
-                            <p x-show="editing.status === 'pending' && editing.awaiting">داور پرسشی دربارۀ این پیشنهاد کرده است؛ ویرایش آن پاسخ شما به‌شمار می‌آید و پیشنهاد به صف داوری برمی‌گردد.</p>
-                            <p x-show="editing.status === 'rejected'">این پیشنهاد رد شده بود. با ذخیرۀ تغییرات، دوباره به صف داوری می‌رود.</p>
-                            <p x-show="editing.status === 'retracted'">این پیشنهاد را پس گرفته بودید. با ذخیره، دوباره به صف داوری می‌رود.</p>
-                            <p x-show="editing.publicNote" class="whitespace-pre-line"><span class="font-bold">یادداشت داور:</span> <span x-text="editing.publicNote"></span></p>
+                            <p x-show="editing.status === 'pending' && !editing.awaiting">{{ __('این پیشنهاد هنوز در انتظار داوری است؛ داور نسخۀ ویرایش‌شده را می‌بیند.') }}</p>
+                            <p x-show="editing.status === 'pending' && editing.awaiting">{{ __('داور پرسشی دربارۀ این پیشنهاد کرده است؛ ویرایش آن پاسخ شما به‌شمار می‌آید و پیشنهاد به صف داوری برمی‌گردد.') }}</p>
+                            <p x-show="editing.status === 'rejected'">{{ __('این پیشنهاد رد شده بود. با ذخیرۀ تغییرات، دوباره به صف داوری می‌رود.') }}</p>
+                            <p x-show="editing.status === 'retracted'">{{ __('این پیشنهاد را پس گرفته بودید. با ذخیره، دوباره به صف داوری می‌رود.') }}</p>
+                            <p x-show="editing.publicNote" class="whitespace-pre-line"><span class="font-bold">{{ __('یادداشت داور:') }}</span> <span x-text="editing.publicNote"></span></p>
                         </div>
                     </template>
 
@@ -288,23 +288,23 @@
                         <div class="space-y-3">
                             <template x-if="config.relations.length">
                                 <div class="space-y-1.5">
-                                    <span class="block text-[13px] font-bold text-ink">نوع پیشنهاد:</span>
-                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" value="" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> توضیح آزاد</label>
+                                    <span class="block text-[13px] font-bold text-ink">{{ __('نوع پیشنهاد:') }}</span>
+                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" value="" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> {{ __('توضیح آزاد') }}</label>
                                     <template x-for="r in config.relations" :key="r.key">
                                         <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="r.key" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> <span x-text="r.label"></span></label>
                                     </template>
                                 </div>
                             </template>
                             <p x-show="!relationKey" class="text-xs text-muted leading-relaxed">
-                                هر نکته‌ای که در فیلدهای این صفحه نمی‌گنجد اینجا بنویسید. مثلاً: «این کاتب همان کسی است که در صفحۀ فلان آمده» یا «این دو کتابخانه یکی‌اند».
+                                {{ __('هر نکته‌ای که در فیلدهای این صفحه نمی‌گنجد اینجا بنویسید. مثلاً: «این کاتب همان کسی است که در صفحۀ فلان آمده» یا «این دو کتابخانه یکی‌اند».') }}
                             </p>
 
                             <!-- A person connected with the copy: role, then a person from the list or a name -->
                             <template x-if="relation && relation.options">
                                 <div class="space-y-1">
-                                    <label class="block text-[13px] font-bold text-ink" x-text="['person_role', 'volume_cataloger'].includes(relation.apply) ? 'نقش:' : (relation.apply === 'person_period' ? 'نوع دوره:' : 'نوع رابطه:')"></label>
+                                    <label class="block text-[13px] font-bold text-ink" x-text="['person_role', 'volume_cataloger'].includes(relation.apply) ? '{{ __('نقش:') }}' : (relation.apply === 'person_period' ? '{{ __('نوع دوره:') }}' : '{{ __('نوع رابطه:') }}')"></label>
                                     <select x-model="roleKey" class="{{ $inputClass }}">
-                                        <option value="">انتخاب کنید…</option>
+                                        <option value="">{{ __('انتخاب کنید…') }}</option>
                                         <template x-for="(label, key) in relation.options" :key="key"><option :value="key" x-text="relationLabel(label)"></option></template>
                                     </select>
                                     <p x-show="errors.role" x-text="errors.role" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
@@ -315,9 +315,9 @@
                             <template x-if="relation && relation.target">
                                 <div class="space-y-1 relative">
                                     <label class="block text-[13px] font-bold text-ink"
-                                        x-text="relation.target === 'cataloger' ? 'فهرست‌نگار (اگر در فهارس ثبت شده است):' : relation.apply === 'relocate' ? 'کتابخانۀ تازه (اگر کتابخانه عوض شده است):' : relation.target === 'library' ? 'کتابخانۀ مقصد:' : (relation.target_optional ? 'شخص (اگر در فهارس ثبت شده است):' : (relation.target === 'work' ? 'اثر مقصد:' : (relation.target === 'person' ? 'شخص مقصد:' : 'نسخۀ مقصد:')))"></label>
+                                        x-text="relation.target === 'cataloger' ? '{{ __('فهرست‌نگار (اگر در فهارس ثبت شده است):') }}' : relation.apply === 'relocate' ? '{{ __('کتابخانۀ تازه (اگر کتابخانه عوض شده است):') }}' : relation.target === 'library' ? '{{ __('کتابخانۀ مقصد:') }}' : (relation.target_optional ? '{{ __('شخص (اگر در فهارس ثبت شده است):') }}' : (relation.target === 'work' ? '{{ __('اثر مقصد:') }}' : (relation.target === 'person' ? '{{ __('شخص مقصد:') }}' : '{{ __('نسخۀ مقصد:') }}')))"></label>
                                     <input type="text" x-model="targetQuery" @input="searchTargets()" autocomplete="off" class="{{ $inputClass }}"
-                                        :placeholder="relation.target === 'cataloger' ? 'نام فهرست‌نگار را بنویسید یا پیوند صفحه‌اش در فهارس را بچسبانید' : relation.target === 'manuscript' ? 'پیوند یا شناسۀ نسخه در فهارس، مثلاً fahares.net/m/1234' : (relation.target === 'library' ? 'نام کتابخانه یا شهر را بنویسید' : 'عنوان یا نام را بنویسید، یا پیوند فهارس را بچسبانید')">
+                                        :placeholder="relation.target === 'cataloger' ? '{{ __('نام فهرست‌نگار را بنویسید یا پیوند صفحه‌اش در فهارس را بچسبانید') }}' : relation.target === 'manuscript' ? '{{ __('پیوند یا شناسۀ نسخه در فهارس، مثلاً fahares.net/m/1234') }}' : (relation.target === 'library' ? '{{ __('نام کتابخانه یا شهر را بنویسید') }}' : '{{ __('عنوان یا نام را بنویسید، یا پیوند فهارس را بچسبانید') }}')">
                                     <ul x-show="targetResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
                                         <template x-for="r in targetResults" :key="r.id">
                                             <li>
@@ -337,8 +337,8 @@
                                     <p x-show="errors.target_id" x-text="errors.target_id" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                                     <template x-if="['person_role', 'volume_cataloger'].includes(relation.apply) && !target">
                                         <div class="space-y-1 pt-1">
-                                            <label class="block text-[13px] font-bold text-ink" x-text="relation.apply === 'volume_cataloger' ? 'یا نام او، همان‌گونه که در صفحۀ عنوان یا دیباچۀ فهرست آمده:' : config.type === 'work' ? 'یا نام او، همان‌گونه که در فهرست یا دیباچه آمده:' : 'یا نام او، همان‌گونه که در نسخه آمده:'"></label>
-                                            <input type="text" x-model="roleName" class="{{ $inputClass }}" placeholder="مثلاً محمدحسین بن علی تبریزی">
+                                            <label class="block text-[13px] font-bold text-ink" x-text="relation.apply === 'volume_cataloger' ? '{{ __('یا نام او، همان‌گونه که در صفحۀ عنوان یا دیباچۀ فهرست آمده:') }}' : config.type === 'work' ? '{{ __('یا نام او، همان‌گونه که در فهرست یا دیباچه آمده:') }}' : '{{ __('یا نام او، همان‌گونه که در نسخه آمده:') }}'"></label>
+                                            <input type="text" x-model="roleName" class="{{ $inputClass }}" placeholder="{{ __('مثلاً محمدحسین بن علی تبریزی') }}">
                                             <p x-show="errors.role_name" x-text="errors.role_name" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                                         </div>
                                     </template>
@@ -348,14 +348,14 @@
                             <!-- A cataloger of the source: one volume or all, with the people each has now (step 14.58) -->
                             <template x-if="relation && relation.apply === 'volume_cataloger'">
                                 <div class="space-y-1">
-                                    <label class="block text-[13px] font-bold text-ink">کدام جلد:</label>
+                                    <label class="block text-[13px] font-bold text-ink">{{ __('کدام جلد:') }}</label>
                                     <select x-model="volumeId" class="{{ $inputClass }}">
-                                        <option value="">همۀ جلدها</option>
+                                        <option value="">{{ __('همۀ جلدها') }}</option>
                                         <template x-for="v in config.volumes" :key="v.id">
-                                            <option :value="String(v.id)" x-text="v.label + (v.people ? ' — اکنون: ' + v.people : ' — فهرست‌نگار ثبت نشده')"></option>
+                                            <option :value="String(v.id)" x-text="v.label + (v.people ? ' — {{ __('اکنون:') }} ' + v.people : ' — {{ __('فهرست‌نگار ثبت نشده') }}')"></option>
                                         </template>
                                     </select>
-                                    <p class="text-xs text-muted leading-relaxed" x-text="relation.replace ? 'شخص انتخاب‌شده جای فهرست‌نگار کنونیِ همان نقش را در جلد می‌گیرد.' : 'شخص انتخاب‌شده کنار فهرست‌نگاران کنونی جلد می‌آید.'"></p>
+                                    <p class="text-xs text-muted leading-relaxed" x-text="relation.replace ? '{{ __('شخص انتخاب‌شده جای فهرست‌نگار کنونیِ همان نقش را در جلد می‌گیرد.') }}' : '{{ __('شخص انتخاب‌شده کنار فهرست‌نگاران کنونی جلد می‌آید.') }}'"></p>
                                     <p x-show="errors.volume_id" x-text="errors.volume_id" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                                 </div>
                             </template>
@@ -363,9 +363,9 @@
                             <!-- The copy moved or was renumbered: the new shelfmark (the library is picked above) -->
                             <template x-if="relation && relation.apply === 'relocate'">
                                 <div class="space-y-1">
-                                    <label class="block text-[13px] font-bold text-ink">شمارۀ تازۀ نسخه (اگر شماره عوض شده است):</label>
-                                    <input type="text" x-model="newShelfmark" class="{{ $inputClass }}" :placeholder="'شمارۀ کنونی: ' + (config.shelfmark ?? 'بی‌شماره')">
-                                    <p class="text-xs text-muted leading-relaxed">اگر کتابخانۀ تازه در فهرست نیست، نام و شهرش را در توضیح بنویسید. نشانی پیشین نسخه در شناسنامه‌اش می‌ماند.</p>
+                                    <label class="block text-[13px] font-bold text-ink">{{ __('شمارۀ تازۀ نسخه (اگر شماره عوض شده است):') }}</label>
+                                    <input type="text" x-model="newShelfmark" class="{{ $inputClass }}" :placeholder="'{{ __('شمارۀ کنونی:') }} ' + (config.shelfmark ?? '{{ __('بی‌شماره') }}')">
+                                    <p class="text-xs text-muted leading-relaxed">{{ __('اگر کتابخانۀ تازه در فهرست نیست، نام و شهرش را در توضیح بنویسید. نشانی پیشین نسخه در شناسنامه‌اش می‌ماند.') }}</p>
                                     <p x-show="errors.shelfmark" x-text="errors.shelfmark" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                                 </div>
                             </template>
@@ -377,9 +377,9 @@
                             {{-- a note to add to the copy: its type first, which is the field (step 14.318) --}}
                             <template x-if="picking">
                                 <div class="space-y-1">
-                                    <label for="suggest-new-note-type" class="{{ $labelClass }}">نوع یادداشت:</label>
+                                    <label for="suggest-new-note-type" class="{{ $labelClass }}">{{ __('نوع یادداشت:') }}</label>
                                     <select id="suggest-new-note-type" x-model="newNoteName" @change="chooseNewNote()" required data-new-note-type class="{{ $inputClass }} sm:w-72">
-                                        <option value="">انتخاب کنید…</option>
+                                        <option value="">{{ __('انتخاب کنید…') }}</option>
                                         @foreach($newNotes as $groupTitle => $groupTypes)
                                             <optgroup label="{{ $groupTitle }}">
                                                 @foreach($groupTypes as $fieldName => $typeLabel)
@@ -392,15 +392,15 @@
                                 </div>
                             </template>
                             <div class="space-y-1" x-show="!field.adds && !picking">
-                                <span class="block text-xs font-bold text-muted">اکنون در فهارس:</span>
+                                <span class="block text-xs font-bold text-muted">{{ __('اکنون در فهارس:') }}</span>
                                 <div class="px-3 py-2 border-s-2 border-line-strong text-ink/80 whitespace-pre-line max-h-32 overflow-y-auto leading-relaxed">
-                                    <span x-text="field.current ?? 'ثبت نشده'"></span>
+                                    <span x-text="field.current ?? '{{ __('ثبت نشده') }}'"></span>
                                     <template x-if="field.pair && field.pair.current"><span class="block text-xs text-muted" dir="ltr" x-text="field.pair.current"></span></template>
                                 </div>
                             </div>
                             <template x-if="field.pending > 0">
                                 <p class="p-2.5 rounded-sm bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-[13px] text-amber-800 dark:text-amber-300 leading-relaxed">
-                                    برای این فیلد <strong x-text="field.pending"></strong> پیشنهاد دیگر در انتظار بررسی است.
+                                    {{ __('برای این فیلد') }} <strong x-text="field.pending"></strong> {{ __('پیشنهاد دیگر در انتظار بررسی است.') }}
                                 </p>
                             </template>
                         </div>
@@ -410,7 +410,7 @@
                     <template x-if="mode === 'note'">
                         <div class="space-y-3">
                             <div class="space-y-1.5">
-                                <span class="block text-[13px] font-bold text-ink">نوع یادداشت:</span>
+                                <span class="block text-[13px] font-bold text-ink">{{ __('نوع یادداشت:') }}</span>
                                 <template x-for="t in Object.values(config.noteTypes)" :key="t.key">
                                     <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="t.key" x-model="noteType" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> <span x-text="t.label"></span></label>
                                 </template>
@@ -432,26 +432,26 @@
                             </template>
                             <template x-if="noteDef.files">
                                 <div class="space-y-1.5 p-3 rounded-sm bg-paper border border-line">
-                                    <span class="block text-[13px] font-bold text-ink">بارگذاری تصویر (اختیاری؛ حداکثر <span x-text="config.maxFiles"></span> تصویر):</span>
+                                    <span class="block text-[13px] font-bold text-ink">{{ __('بارگذاری تصویر (اختیاری؛ حداکثر') }} <span x-text="config.maxFiles"></span> {{ __('تصویر):') }}</span>
                                         <template x-if="keptFiles.length">
                                             <div class="flex flex-wrap gap-3" data-kept-files>
                                                 <template x-for="f in keptFiles" :key="f.index">
                                                     <label class="flex flex-col items-center gap-1 text-xs cursor-pointer">
                                                         <img :src="f.url" alt="" class="w-20 h-20 object-cover rounded-sm border border-line" :class="f.keep ? '' : 'opacity-30'">
-                                                        <span class="flex items-center gap-1"><input type="checkbox" x-model="f.keep" class="rounded text-cinnabar"> بماند</span>
+                                                        <span class="flex items-center gap-1"><input type="checkbox" x-model="f.keep" class="rounded text-cinnabar"> {{ __('بماند') }}</span>
                                                     </label>
                                                 </template>
                                             </div>
                                         </template>
                                         <div class="space-y-1.5">
                                             <input type="file" accept="image/jpeg,image/png,image/webp" multiple @change="pickFiles($event)" class="block w-full text-ink/80">
-                                            <p class="text-xs text-muted">تصویرهای بزرگ پیش از ارسال کوچک می‌شوند.</p>
+                                            <p class="text-xs text-muted">{{ __('تصویرهای بزرگ پیش از ارسال کوچک می‌شوند.') }}</p>
                                             <template x-if="noteFiles.length">
-                                                <p class="text-emerald-700 dark:text-emerald-400" x-text="noteFiles.length + ' تصویر آمادۀ ارسال'"></p>
+                                                <p class="text-emerald-700 dark:text-emerald-400" x-text="noteFiles.length + ' {{ __('تصویر آمادۀ ارسال') }}'"></p>
                                             </template>
                                             <label x-show="noteFiles.length" class="flex items-start gap-2 cursor-pointer">
                                                 <input type="checkbox" x-model="rightsOk" class="mt-0.5 rounded border-stone-300 text-cinnabar">
-                                                <span>این تصویر را خودم تهیه کرده‌ام یا اجازۀ انتشار آن را دارم.</span>
+                                                <span>{{ __('این تصویر را خودم تهیه کرده‌ام یا اجازۀ انتشار آن را دارم.') }}</span>
                                             </label>
                                             <p x-show="errors.files || errors.rights_confirmed" x-text="errors.files || errors.rights_confirmed" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                                         </div>
@@ -465,11 +465,11 @@
                     <!-- Suggested value, by input type -->
                     <div class="space-y-1" x-show="!picking || field.name">
                         <label class="block text-[13px] font-bold text-ink"
-                            x-text="mode === 'general' ? (relation && relation.needs_text ? (relation.apply === 'rename_library' ? 'نام تازۀ کتابخانه:' : (relation.apply === 'split' ? 'کدام نسخه‌ها یا آثار از رکورد دیگری‌اند، و آن رکورد چیست؟' : (relation.apply === 'person_period' ? 'کجا، از کی تا کی، و به استناد کدام مأخذ؟' : (relation.apply === 'text_relation' ? 'عنوان و پدیدآور آن اثر (مثلاً «شرح الکافیة؛ قمولی، احمد بن محمد»):' : 'نام دیگر:')))) : (relation && relation.apply === 'person_role' ? 'توضیح (اختیاری؛ مثلاً «مهر بیضی به تاریخ ۱۲۴۰ق در برگ نخست»):' : (relationKey ? 'توضیح (اختیاری):' : 'شرح پیشنهاد:'))) : (field.adds ? field.adds : 'مقدار درست:')"></label>
+                            x-text="mode === 'general' ? (relation && relation.needs_text ? (relation.apply === 'rename_library' ? '{{ __('نام تازۀ کتابخانه:') }}' : (relation.apply === 'split' ? '{{ __('کدام نسخه‌ها یا آثار از رکورد دیگری‌اند، و آن رکورد چیست؟') }}' : (relation.apply === 'person_period' ? '{{ __('کجا، از کی تا کی، و به استناد کدام مأخذ؟') }}' : (relation.apply === 'text_relation' ? '{{ __('عنوان و پدیدآور آن اثر (مثلاً «شرح الکافیة؛ قمولی، احمد بن محمد»):') }}' : '{{ __('نام دیگر:') }}')))) : (relation && relation.apply === 'person_role' ? '{{ __('توضیح (اختیاری؛ مثلاً «مهر بیضی به تاریخ ۱۲۴۰ق در برگ نخست»):') }}' : (relationKey ? '{{ __('توضیح (اختیاری):') }}' : '{{ __('شرح پیشنهاد:') }}'))) : (field.adds ? field.adds : '{{ __('مقدار درست:') }}')"></label>
 
                         <template x-if="mode === 'general' || ['textarea', 'quote', 'list'].includes(field.input)">
                             <textarea x-model="value" :rows="relationKey ? 2 : 5" :required="!relationKey || Boolean(relation && relation.needs_text)" class="{{ $inputClass }}"
-                                :placeholder="mode === 'field' && field.input === 'list' ? 'هر مورد در یک سطر' : ''"></textarea>
+                                :placeholder="mode === 'field' && field.input === 'list' ? '{{ __('هر مورد در یک سطر') }}' : ''"></textarea>
                         </template>
 
                         <template x-if="mode === 'field' && ['text', 'hijri_date'].includes(field.input)">
@@ -479,9 +479,9 @@
                         <!-- The transliteration that goes with a title (step 14.286) -->
                         <template x-if="mode === 'field' && field.pair">
                             <div class="space-y-1 pt-2">
-                                <label class="block text-[13px] font-bold text-ink" x-text="field.pair.label + ' (اختیاری):'"></label>
+                                <label class="block text-[13px] font-bold text-ink" x-text="field.pair.label + ' {{ __('(اختیاری):') }}'"></label>
                                 <input type="text" x-model="pairValue" dir="ltr" data-pair-value class="{{ $inputClass }} text-left">
-                                <p class="text-xs text-muted" x-show="!field.adds">اگر این را عوض می‌کنید، آوانگاری‌اش را هم درست کنید.</p>
+                                <p class="text-xs text-muted" x-show="!field.adds">{{ __('اگر این را عوض می‌کنید، آوانگاری‌اش را هم درست کنید.') }}</p>
                             </div>
                         </template>
 
@@ -499,26 +499,26 @@
                                 x-init="vol = read(value, 'ج'); pg = read(value, '(?:ص|ستون)'); row = read(value, 'ردیف'); absent = value === 'نیست'; compose()"
                                 class="space-y-2">
                                 <div class="flex flex-wrap items-end gap-3" :class="absent && 'opacity-40'">
-                                    <label class="grid gap-1"><span class="text-muted">جلد</span>
+                                    <label class="grid gap-1"><span class="text-muted">{{ __('جلد') }}</span>
                                         <input type="text" inputmode="numeric" x-model="vol" @input="compose()" :disabled="absent" :required="!absent" class="{{ $inputClass }} font-mono w-24"></label>
-                                    <label class="grid gap-1"><span class="text-muted" x-text="field.unit === 'ستون' ? 'ستون' : 'صفحه'"></span>
+                                    <label class="grid gap-1"><span class="text-muted" x-text="field.unit === 'ستون' ? '{{ __('ستون') }}' : '{{ __('صفحه') }}'"></span>
                                         <input type="text" inputmode="numeric" x-model="pg" @input="compose()" :disabled="absent" :required="!absent" class="{{ $inputClass }} font-mono w-24"></label>
                                     <template x-if="field.withRow">
-                                        <label class="grid gap-1"><span class="text-muted">ردیف</span>
+                                        <label class="grid gap-1"><span class="text-muted">{{ __('ردیف') }}</span>
                                             <input type="text" inputmode="numeric" x-model="row" @input="compose()" :disabled="absent" class="{{ $inputClass }} font-mono w-24"></label>
                                     </template>
                                 </div>
                                 <template x-if="field.canBeAbsent">
-                                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="absent" @change="compose()" class="text-cinnabar"> این نسخه در این فهرست نیامده است</label>
+                                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="absent" @change="compose()" class="text-cinnabar"> {{ __('این نسخه در این فهرست نیامده است') }}</label>
                                 </template>
-                                <p class="text-xs text-muted">صفحه‌ای را بنویسید که مدخل از آن آغاز می‌شود.</p>
+                                <p class="text-xs text-muted">{{ __('صفحه‌ای را بنویسید که مدخل از آن آغاز می‌شود.') }}</p>
                             </div>
                         </template>
 
                         <!-- One of a few values, by its label: the type of a copy's note (step 14.269) -->
                         <template x-if="mode === 'field' && field.input === 'choice'">
                             <select x-model="value" :required="field.required" class="{{ $inputClass }} w-56">
-                                <option value="" disabled :selected="value === ''">— برگزینید —</option>
+                                <option value="" disabled :selected="value === ''">{{ __('— برگزینید —') }}</option>
                                 <template x-for="option in field.options" :key="option">
                                     <option :value="option" x-text="option || '—'" :selected="option === value"></option>
                                 </template>
@@ -527,32 +527,32 @@
 
                         <template x-if="mode === 'field' && field.input === 'boolean'">
                             <div class="flex gap-5 pt-1">
-                                <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="بله" x-model="value" class="text-cinnabar"> بله</label>
-                                <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="خیر" x-model="value" class="text-cinnabar"> خیر</label>
+                                <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="بله" x-model="value" class="text-cinnabar"> {{ __('بله') }}</label>
+                                <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="خیر" x-model="value" class="text-cinnabar"> {{ __('خیر') }}</label>
                             </div>
                         </template>
 
                         <template x-if="mode === 'field' && field.input === 'person'">
                             <div class="relative">
                                 <input type="text" x-model="value" @input="searchPeople()" required autocomplete="off" class="{{ $inputClass }}"
-                                    placeholder="نام را بنویسید و اگر در فهرست اشخاص هست، انتخاب کنید">
+                                    placeholder="{{ __('نام را بنویسید و اگر در فهرست اشخاص هست، انتخاب کنید') }}">
                                 <ul x-show="personResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
                                     <template x-for="p in personResults" :key="p.id">
                                         <li>
                                             <button type="button" @click="pickPerson(p)" class="w-full text-right px-3 py-2 hover:bg-amber-50 dark:hover:bg-amber-950/40 flex justify-between gap-2">
                                                 <span class="font-bold text-ink" x-text="p.name"></span>
-                                                <span class="text-muted shrink-0" x-text="[p.years, p.manuscripts_count + ' نسخه'].filter(Boolean).join(' · ')"></span>
+                                                <span class="text-muted shrink-0" x-text="[p.years, p.manuscripts_count + ' {{ __('نسخه') }}'].filter(Boolean).join(' · ')"></span>
                                             </button>
                                         </li>
                                     </template>
                                 </ul>
-                                <p class="mt-1 text-xs text-emerald-700 dark:text-emerald-400" x-show="personId">✓ به شخص ثبت‌شده در فهارس پیوند می‌خورد.</p>
-                                <p class="mt-1 text-xs text-muted" x-show="!personId">اگر شخص در فهرست نیامد، نام کامل را همان‌گونه که در نسخه آمده بنویسید.</p>
+                                <p class="mt-1 text-xs text-emerald-700 dark:text-emerald-400" x-show="personId">{{ __('✓ به شخص ثبت‌شده در فهارس پیوند می‌خورد.') }}</p>
+                                <p class="mt-1 text-xs text-muted" x-show="!personId">{{ __('اگر شخص در فهرست نیامد، نام کامل را همان‌گونه که در نسخه آمده بنویسید.') }}</p>
                             </div>
                         </template>
 
                         <template x-if="mode === 'field' && field.input === 'hijri_date'">
-                            <p class="text-xs text-muted">تاریخ را همان‌گونه که در ترقیمه آمده بنویسید، مثلاً «یک‌شنبه ۲۳ ربیع‌الاول ۱۲۳۶ق». برای تاریخ شمسی یا میلادی، «ش» یا «م» را بیاورید.</p>
+                            <p class="text-xs text-muted">{{ __('تاریخ را همان‌گونه که در ترقیمه آمده بنویسید، مثلاً «یک‌شنبه ۲۳ ربیع‌الاول ۱۲۳۶ق». برای تاریخ شمسی یا میلادی، «ش» یا «م» را بیاورید.') }}</p>
                         </template>
 
                         <p x-show="errors.suggested_value" x-text="errors.suggested_value" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
@@ -560,7 +560,7 @@
 
                     <template x-if="basisOptions.length">
                         <fieldset class="space-y-2">
-                            <legend class="{{ $labelClass }} mb-1.5">این را از کجا می‌دانید؟</legend>
+                            <legend class="{{ $labelClass }} mb-1.5">{{ __('این را از کجا می‌دانید؟') }}</legend>
                             <div class="grid sm:grid-cols-2 gap-2">
                                 <template x-for="b in basisOptions" :key="b.key">
                                     <label class="flex items-center gap-2 px-3 py-2 rounded-sm border cursor-pointer transition"
@@ -571,7 +571,7 @@
                                 </template>
                             </div>
                             <div x-show="basis" x-cloak class="space-y-1 pt-1">
-                                <label class="{{ $labelClass }}" x-text="basis && basis.detail === 'required' ? 'دلیل یا منبع:' : 'توضیح یا نشانی منبع (اختیاری):'"></label>
+                                <label class="{{ $labelClass }}" x-text="basis && basis.detail === 'required' ? '{{ __('دلیل یا منبع:') }}' : '{{ __('توضیح یا نشانی منبع (اختیاری):') }}'"></label>
                                 <textarea x-model="rationale" rows="2" class="{{ $inputClass }}" :placeholder="basis ? basis.placeholder : ''"></textarea>
                             </div>
                             <p x-show="errors.rationale_citation" x-text="errors.rationale_citation" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
@@ -579,9 +579,9 @@
                     </template>
                     <template x-if="!basisOptions.length">
                         <div class="space-y-1">
-                            <label class="{{ $labelClass }}">مستند یا منبع (اختیاری):</label>
+                            <label class="{{ $labelClass }}">{{ __('مستند یا منبع (اختیاری):') }}</label>
                             <textarea x-model="rationale" rows="2" class="{{ $inputClass }}"
-                                placeholder="مثال: ترقیمۀ برگ آخر نسخه، یا فهرست کتابخانۀ ملی، ج ۴، ص ۱۲"></textarea>
+                                placeholder="{{ __('مثال: ترقیمۀ برگ آخر نسخه، یا فهرست کتابخانۀ ملی، ج ۴، ص ۱۲') }}"></textarea>
                             <p x-show="errors.rationale_citation" x-text="errors.rationale_citation" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
                         </div>
                     </template>
@@ -592,13 +592,13 @@
                     <div class="space-y-2 pt-4 border-t border-line">
                         <label class="flex items-start gap-2 cursor-pointer text-ink">
                             <input type="checkbox" x-model="creditOn" @change="toggleCredit()" class="mt-0.5 rounded border-stone-300 dark:border-stone-600 text-cinnabar focus:ring-cinnabar">
-                            <span x-text="mode === 'note' ? 'مایلم در صورت تأیید، نامم در کنار این یادداشت در سایت درج شود.' : 'مایلم در صورت تأیید، نامم در کنار این اصلاح در سایت درج شود.'"></span>
+                            <span x-text="mode === 'note' ? '{{ __('مایلم در صورت تأیید، نامم در کنار این یادداشت در سایت درج شود.') }}' : '{{ __('مایلم در صورت تأیید، نامم در کنار این اصلاح در سایت درج شود.') }}'"></span>
                         </label>
                         <div x-show="creditOn" x-cloak class="space-y-1">
-                            <label class="block text-[13px] font-bold text-ink">نام به این صورت درج شود:</label>
-                            <input type="text" x-model="creditName" maxlength="150" :required="creditOn" class="{{ $inputClass }}" placeholder="مثلاً: دکتر … ، پژوهشگر نسخ خطی">
+                            <label class="block text-[13px] font-bold text-ink">{{ __('نام به این صورت درج شود:') }}</label>
+                            <input type="text" x-model="creditName" maxlength="150" :required="creditOn" class="{{ $inputClass }}" placeholder="{{ __('مثلاً: دکتر … ، پژوهشگر نسخ خطی') }}">
                             <p x-show="errors.credit_name" x-text="errors.credit_name" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
-                            <p x-show="config.signedIn && !config.verified" class="text-xs text-muted leading-relaxed">نام شما پس از <a href="{{ route('verification.notice') }}" target="_blank" class="text-cinnabar hover:underline font-bold">تأیید ایمیل</a> منتشر می‌شود؛ پیشنهاد همین حالا ثبت می‌شود.</p>
+                            <p x-show="config.signedIn && !config.verified" class="text-xs text-muted leading-relaxed">{{ __('نام شما پس از') }} <a href="{{ route('verification.notice') }}" target="_blank" class="text-cinnabar hover:underline font-bold">{{ __('تأیید ایمیل') }}</a> {{ __('منتشر می‌شود؛ پیشنهاد همین حالا ثبت می‌شود.') }}</p>
                         </div>
                     </div>
 
@@ -606,28 +606,28 @@
                         x-text="errors.form || errors.field_name || errors.id"
                         class="p-2.5 rounded-sm bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 font-bold"></p>
 
-                    <p x-show="!config.signedIn" class="text-xs text-muted leading-relaxed">در گام بعد، برای ثبت پیشنهاد یک ایمیل و گذرواژه (یا حساب گوگل) می‌خواهیم؛ آنچه نوشته‌اید نگه داشته می‌شود.</p>
+                    <p x-show="!config.signedIn" class="text-xs text-muted leading-relaxed">{{ __('در گام بعد، برای ثبت پیشنهاد یک ایمیل و گذرواژه (یا حساب گوگل) می‌خواهیم؛ آنچه نوشته‌اید نگه داشته می‌شود.') }}</p>
 
                     <div class="pt-4 flex flex-wrap items-center justify-end gap-3 border-t border-line">
-                        <button type="button" @click="cancel()" class="px-4 py-2.5 rounded-sm text-muted hover:bg-paper font-semibold cursor-pointer">انصراف</button>
+                        <button type="button" @click="cancel()" class="px-4 py-2.5 rounded-sm text-muted hover:bg-paper font-semibold cursor-pointer">{{ __('انصراف') }}</button>
                         <template x-if="!editing && config.structureUrl && mode === 'general' && relationKey">
                             <button type="button" @click="openStructure()"
-                                title="بی‌آنکه پیشنهادی ثبت شود: در پنل، اثر تغییر را می‌بینید و پس از تأیید اجرا می‌شود"
+                                title="{{ __('بی‌آنکه پیشنهادی ثبت شود: در پنل، اثر تغییر را می‌بینید و پس از تأیید اجرا می‌شود') }}"
                                 class="px-4 py-2.5 rounded-sm border border-gold text-cinnabar hover:bg-amber-50 dark:hover:bg-amber-950/30 font-bold transition">
-                                اعمال مستقیم (با پیش‌نمایش)
+                                {{ __('اعمال مستقیم (با پیش‌نمایش)') }}
                             </button>
                         </template>
                         <template x-if="!editing && config.directUrl && mode === 'field'">
                             {{-- adding a title is no typo fix: the same action under its own name (step 14.286) --}}
                             <button type="button" @click="submitDirect()" :disabled="submitting" data-direct-edit
-                                :title="field.adds || picking ? 'بی‌درنگ افزوده می‌شود، مستند نمی‌خواهد و پیشنهاد یا قول به‌شمار نمی‌آید' : 'فقط برای غلط تایپی و خطای آشکار: بی‌درنگ اعمال می‌شود، مستند نمی‌خواهد و قول به‌شمار نمی‌آید'"
+                                :title="field.adds || picking ? '{{ __('بی‌درنگ افزوده می‌شود، مستند نمی‌خواهد و پیشنهاد یا قول به‌شمار نمی‌آید') }}' : '{{ __('فقط برای غلط تایپی و خطای آشکار: بی‌درنگ اعمال می‌شود، مستند نمی‌خواهد و قول به‌شمار نمی‌آید') }}'"
                                 class="px-4 py-2.5 rounded-sm border border-gold text-cinnabar hover:bg-amber-50 dark:hover:bg-amber-950/30 disabled:opacity-60 font-bold transition"
-                                x-text="field.adds || picking ? 'افزودن مستقیم' : 'ویرایش مستقیم (غلط تایپی)'">
-                                ویرایش مستقیم (غلط تایپی)
+                                x-text="field.adds || picking ? '{{ __('افزودن مستقیم') }}' : '{{ __('ویرایش مستقیم (غلط تایپی)') }}'">
+                                {{ __('ویرایش مستقیم (غلط تایپی)') }}
                             </button>
                         </template>
                         <button type="submit" :disabled="submitting" class="px-6 py-2.5 bg-cinnabar hover:opacity-90 disabled:opacity-60 text-on-cinnabar rounded-sm font-bold transition cursor-pointer">
-                            <span x-text="submitting ? 'در حال ارسال…' : (editing ? (editing.status === 'pending' ? 'ذخیرۀ ویرایش' : 'ذخیره و ارسال دوباره') : (config.signedIn ? 'ارسال پیشنهاد' : 'ادامه'))"></span>
+                            <span x-text="submitting ? '{{ __('در حال ارسال…') }}' : (editing ? (editing.status === 'pending' ? '{{ __('ذخیرۀ ویرایش') }}' : '{{ __('ذخیره و ارسال دوباره') }}') : (config.signedIn ? '{{ __('ارسال پیشنهاد') }}' : '{{ __('ادامه') }}'))"></span>
                         </button>
                     </div>
                 </form>
@@ -641,23 +641,23 @@
         <div @click.outside="close()" role="dialog" aria-modal="true" aria-labelledby="suggest-gate-title"
             class="bg-surface w-full max-w-md rounded-sm p-6 sm:p-8 border border-gold shadow-2xl space-y-5 text-right max-h-[90vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-3">
-                <p id="suggest-gate-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="pendingSend ? 'یک گام تا ارسال' : 'ورود به فهارس'">ورود به فهارس</p>
-                <button type="button" @click="close()" class="text-muted hover:text-ink text-lg cursor-pointer" aria-label="بازگشت به فرم">✕</button>
+                <p id="suggest-gate-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="pendingSend ? '{{ __('یک گام تا ارسال') }}' : '{{ __('ورود به فهارس') }}'">{{ __('ورود به فهارس') }}</p>
+                <button type="button" @click="close()" class="text-muted hover:text-ink text-lg cursor-pointer" aria-label="{{ __('بازگشت به فرم') }}">✕</button>
             </div>
-            <p class="text-sm text-ink leading-7">پیشنهاد شما آماده است. برای ثبت آن یک ایمیل و گذرواژه بگذارید، یا با حساب گوگل وارد شوید. با همین حساب نتیجۀ بررسی را هم می‌بینید.</p>
+            <p class="text-sm text-ink leading-7">{{ __('پیشنهاد شما آماده است. برای ثبت آن یک ایمیل و گذرواژه بگذارید، یا با حساب گوگل وارد شوید. با همین حساب نتیجۀ بررسی را هم می‌بینید.') }}</p>
 
-            @include('auth.partials.google-button', ['label' => 'ورود با حساب گوگل', 'hrefExpr' => 'authUrl(config.googleUrl)'])
+            @include('auth.partials.google-button', ['label' => __('ورود با حساب گوگل'), 'hrefExpr' => 'authUrl(config.googleUrl)'])
 
             @guest
                 @php $gateField = 'w-full px-3 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none'; @endphp
                 <form @submit.prevent="register($el)" class="space-y-3">
                     <div class="space-y-1">
-                        <label for="gate-email" class="block text-xs font-bold text-ink">ایمیل:</label>
+                        <label for="gate-email" class="block text-xs font-bold text-ink">{{ __('ایمیل:') }}</label>
                         <input type="email" id="gate-email" name="email" required dir="ltr" autocomplete="email" maxlength="255" class="{{ $gateField }} text-left">
                         <p x-show="gateErrors.email" x-text="gateErrors.email" class="text-[11px] text-red-500 font-medium"></p>
                     </div>
                     <div class="space-y-1">
-                        <label for="gate-password" class="block text-xs font-bold text-ink">گذرواژه (دست‌کم ۸ نویسه):</label>
+                        <label for="gate-password" class="block text-xs font-bold text-ink">{{ __('گذرواژه (دست‌کم ۸ نویسه):') }}</label>
                         <div class="relative" x-data="{ show: false }">
                             <input type="password" :type="show ? 'text' : 'password'" id="gate-password" name="password" required minlength="8" dir="ltr" autocomplete="new-password" class="{{ $gateField }} text-left pl-11">
                             <x-password-toggle />
@@ -666,13 +666,13 @@
                     </div>
                     <p x-show="gateErrors.form" x-text="gateErrors.form" class="p-2.5 rounded-sm bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300 font-bold"></p>
                     <button type="submit" :disabled="gateBusy" class="w-full py-2.5 px-4 rounded-sm bg-cinnabar text-on-cinnabar font-bold text-sm hover:opacity-90 disabled:opacity-60 transition">
-                        <span x-text="gateBusy ? 'در حال ارسال…' : 'ساخت حساب و ارسال پیشنهاد'"></span>
+                        <span x-text="gateBusy ? '{{ __('در حال ارسال…') }}' : '{{ __('ساخت حساب و ارسال پیشنهاد') }}'"></span>
                     </button>
                 </form>
             @endguest
 
             <p class="pt-3 border-t border-line text-center text-xs text-muted">
-                حساب دارید؟ <a :href="authUrl(config.loginUrl)" class="font-bold text-cinnabar hover:underline">ورود</a>
+                {{ __('حساب دارید؟') }} <a :href="authUrl(config.loginUrl)" class="font-bold text-cinnabar hover:underline">{{ __('ورود') }}</a>
             </p>
         </div>
     </div>

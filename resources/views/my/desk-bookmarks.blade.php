@@ -57,7 +57,7 @@
                         <p class="text-[11px] text-muted">
                             <span class="font-bold text-cinnabar">{{ $types[$b->type()][1] }}</span>
                             <template x-if="status"><span> · <span class="text-ink font-bold" x-text="@js($statuses)[status]"></span></span></template>
-                            <span> · {{ \App\Support\Jalali::format($b->created_at, 'long') }}</span>
+                            <span> · {{ \App\Support\LocalDate::format($b->created_at, 'long') }}</span>
                         </p>
                         @if($row)
                             <a href="{{ $row['url'] }}" class="block font-naskh text-lg font-bold text-ink hover:text-cinnabar leading-relaxed">{{ $row['title'] }}</a>

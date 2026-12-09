@@ -1,6 +1,6 @@
 {{-- Around every card of «تصحیح جمعی» (backlog item 80): where the researcher is, how much is left, their share, and
      the narrowing to their field. The section's title comes from config/contributions.php. --}}
-@use('App\Support\Fa')
+@use('App\Support\Num')
 @php
     $select = 'w-full p-2 rounded-sm border border-line-strong bg-paper text-ink text-xs sm:text-sm';
 @endphp
@@ -13,9 +13,9 @@
     <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <h1 class="font-naskh text-xl sm:text-2xl font-bold text-ink leading-relaxed m-0">{{ $queue->title() }}</h1>
         <p class="text-xs text-muted m-0 tabular-nums">
-            <b class="text-cinnabar">{{ Fa::num($waiting) }}</b> مورد مانده
+            <b class="text-cinnabar">{{ Num::num($waiting) }}</b> مورد مانده
             @if($mine)
-                · پاسخ‌های شما: <b class="text-ink">{{ Fa::num($mine['answers']) }}</b>@if($mine['approved']) ({{ Fa::num($mine['approved']) }} پذیرفته)@endif
+                · پاسخ‌های شما: <b class="text-ink">{{ Num::num($mine['answers']) }}</b>@if($mine['approved']) ({{ Num::num($mine['approved']) }} پذیرفته)@endif
             @endif
         </p>
     </div>
@@ -24,7 +24,7 @@
 @if($filterOptions)
     <details class="group bg-surface border border-line rounded-sm" @if($filters) open @endif>
         <summary class="cursor-pointer list-none px-3 py-2 text-xs sm:text-sm text-ink flex items-center justify-between gap-2">
-            <span>حوزۀ خود را برگزینید @if($filters)<span class="text-cinnabar">({{ Fa::num(count($filters)) }} فیلتر)</span>@endif</span>
+            <span>حوزۀ خود را برگزینید @if($filters)<span class="text-cinnabar">({{ Num::num(count($filters)) }} فیلتر)</span>@endif</span>
             <svg class="w-4 h-4 text-muted group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
         <form method="GET" action="{{ route('contribute.next', $queue->key()) }}" class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-end px-3 pb-3">

@@ -17192,6 +17192,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
 
+### گام ۱۴.۵۵۷: `Num` و `LocalDate`
+
+- **پرونده‌ها:** `app/Support/Num.php`، `app/Support/LocalDate.php`، `config/locales.php` (کلیدهای `digits`، `thousands`، `calendar`)، `lang/fa/num.php` و `lang/ar/num.php` (نخستین پرونده‌های رشته با کلید معنایی)، `tests/Feature/LocaleFormatsTest.php`.
+- **`Num::digits($text, $locale = null)`:** هر رقم متن را، در هر یک از سه شکل (فارسی، هندی‌عربی، لاتین)، به شکل زبان می‌برد. در فارسی همان خروجی `Fa::digits` است. `Num::num` جداکنندۀ `thousands` زبان را می‌گذارد و `Num::approx` واژۀ «هزار» را از `num.thousands` می‌گیرد («٧١ ألف» در عربی؛ صورت درست معدود با بازبین عرب‌زبان است).
+- **`LocalDate::format($date, $format, $locale = null)`:** اگر `calendar` زبان `persian` باشد همان `Jalali::format` است؛ وگرنه `IntlDateFormatter` همان زبان با تقویم میلادی، همان الگوهای `Jalali::FORMATS` و ساعت تهران، و سپس `Num::digits`. نمونه در عربی: «٢٠٢٦/١٢/٠٩» و «٩ ديسمبر ٢٠٢٦». `LocalDate::ago` با Carbon به زبان صفحه است.
+- **قاعده:** `Num` و `LocalDate` فقط برای آنچه خواننده می‌بیند. کلید، فیلد نمایه، دادۀ ذخیره‌شده و خروجی فرمان‌ها با `Fa` (نمونه: `ManuscriptCreator.php:70` که کلید شمارۀ نسخه را با `Fa::digits` می‌جوید). آزمون `test_public_templates_do_not_use_fa_or_jalali` قالب عمومی‌ای را که `Fa::` یا `Jalali::` داشته باشد می‌گیرد؛ قالب‌های `admin/`، `components/admin/`، `vendor/` و `layouts/admin` معاف‌اند.
+- **انتقال قالب‌ها:** جایگزینی مکانیکی `Fa::(digits|num|approx)(` → `Num::…` و `Jalali::(format|ago)(` → `LocalDate::…` در ۹۰ قالب (۷۱۸ جا) و پنج جای تازه که ادغام `main` آورد، با `use` و `@use` همان پرونده‌ها. جاهایی که `Num` درون صفت HTML است بازبینی شد: همه `title` و `data-tip` (متن راهنما) بودند، نه نشانی، مقدار فرم یا دادۀ اسکریپت.
+- **دام قالب کامپایل‌شده:** تغییر یک directive (`@jdate`) قالب‌های از پیش کامپایل‌شده را باطل نمی‌کند. در checkout محلی، قالب کهنه تا `php artisan view:clear` همان `Jalali::format` را صدا می‌زند (در فارسی بی اثر). در پروداکشن هر استقرار کانتینر تازه است.
+- **مانده برای گام‌های بعد:** ۱۸۳ فراخوانی `Fa` در `app/` (مدل‌ها و کنترلرهایی که جملۀ فارسی می‌سازند)، `toLocaleString('fa-IR')` در JS، و «سده/قرن» که با رشته‌ها می‌آید.
+
 ### گام ۱۴.۵۵۸: پروژۀ شرح‌های عربی فصول بقراط (`fihrist-hip-*.json`)، و `reuse_key`
 - **پرونده‌ها:**
   - `../fahares-sources/fihrist/hippocrates/` (۶۶ XML).
@@ -17346,3 +17356,28 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برای تولید:**
   1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
+### گام ۱۴.۵۶۳: رشته‌های صفحۀ اثر و قالب اصلی، `lang/ar.json`
+
+- **پرونده‌ها:** `resources/views/works/show.blade.php`، `resources/views/layouts/app.blade.php`، `app/Support/Seo.php` (فقط `workTitle`، `workDescription`، `breadcrumbs`)، `lang/ar.json`، `scripts/dev/i18n-wrap`، `scripts/dev/i18n-keys`، `tests/Feature/TranslationsTest.php`، `docs/plans/i18n-glossary.md`.
+- **روش:** متن فارسی کلید است (`__('آغاز')`). فارسی پرونده ندارد و کلید بی ترجمه خودش برمی‌گردد، پس خروجی فارسی همان است. جمله با جای‌نگهدار: `__('دیدن برگه در :source', [...])`. عدد و معدود: `trans_choice(':count نسخۀ خطی', $n, ['count' => Num::num($n)])`؛ `count` داده‌شده جای عدد خام را می‌گیرد، پس رقم‌ها به شکل زبان‌اند. آن‌جا که عدد درون `<span>` پررنگ است، `{!! trans_choice(...) !!}` با `count` دارای همان `<span>`.
+- **صورت‌های جمع عربی:** `{0} …|{1} …|{2} …|[3,10] :count …|[11,*] :count …`. صورت‌های ۱ و ۲ عدد را نمی‌نویسند («نسخة خطية واحدة»، «نسختان خطيتان»).
+- **رشته در اسکریپت Alpine:** `x-text="n + ' {{ __('مورد') }}'"`. برای همین ترجمه‌ها نباید `'`، `"`، `<`، `>`، `&` یا `\` داشته باشند (آزمون `test_a_translation_keeps_the_placeholders_and_breaks_no_markup`). شمارهای ساخته‌شده در مرورگر صورت جمع عربی ندارند («٣ نسخة»)؛ کار بستۀ JS است.
+- **`scripts/dev/i18n-wrap [--dry] <قالب>…`:** قالب را به تکه‌های comment، php، echo، directive، script، tag و text می‌شکند. خودکار فقط دو چیز را می‌پیچد: متنی که همۀ محتوای میان دو تگ است، و صفت ساده‌ای که خواننده می‌بیند (`title`، `alt`، `placeholder`، `aria-label`، `label`، `data-tip`، و هر صفت سادۀ جزء `<x-…>`). متنِ کنار `{{ }}`، متن چندسطری، متن دارای `& ' "`، و فارسی درون PHP و Alpine و script را با شمارۀ نوع فهرست می‌کند. در این گام: ۱۵۸ جا خودکار و ۸۳ جا دستی.
+- **آزمون‌ها (`TranslationsTest`):** هر کلید `__()`/`trans_choice()`/`@lang()` کد در `lang/<زبان>.json` هر زبان غیرپیش‌فرض هست؛ جای‌نگهدارها حفظ شده‌اند؛ عربی حرف ویژۀ فارسی (پ چ ژ گ ی ک ۀ)، رقم فارسی و نیم‌فاصله ندارد؛ صورت‌های جمع برای ۰، ۱، ۲، ۳، ۱۰، ۱۱، ۱۰۰ و ۱۲۳۴؛ و صفحۀ اثر در `/ar/` عربی و در نشانی فارسی مانند پیش است. سه کلید در کد ساخته می‌شوند و در `DYNAMIC` آزمون آمده‌اند: «ص»، «ستون»، «فهارس».
+- **سنجش صفحۀ عربی روی کپی محلی** (`/ar/works/7206-…`): از ۲۱۹ تکه‌متن دیدنی عربی‌خط، ۱۳۰ تکه عربی است. ۸۹ تکۀ فارسی مانده از این‌هاست: جزءهای مشترک (`suggest.*`، `date-estimate`، `catalog-viewer`، `record-relations`، فرم بازخورد)، واژگان پایه («عربی»، نام موضوع)، و خود داده (نام کتابخانه، متن مأخذ).
+- **مقایسۀ HTML فارسی:** ۵۸ پرونده. با یکسان گرفتن رقم‌ها ۵۴ پرونده یکی بود؛ چهار تفاوت دیگر از دادۀ کپی محلی بود که نشست دیگری هم‌زمان تغییر می‌داد (کتابخانه‌ای تازه در فیلتر صفحۀ یک اثر، نمونه‌جستجوی تصادفی صفحۀ نخست، و یک درصد در آمار). مقایسۀ بایت‌به‌بایت در این اجرا به‌سبب همان تغییر داده‌ها ممکن نبود.
+- **مانده:** بقیۀ قالب‌ها و جزءها (گام ۳ طرح)، ۱۸۳ فراخوانی `Fa` در `app/`، واژگان پایه (گام ۴)، برچسب «النص بالفارسية» کنار متن‌های فارسی، و فونت رابط عربی.
+
+### گام ۱۴.۵۶۸: رشته‌های صفحۀ نسخه و جزءهای مشترک
+
+- **قالب‌ها:** `manuscripts/show`، `works/partials/copy-filters`، `list-stats/panel` و جزءهای `suggest/*`، `source/*`، `manuscript-*`، `work-*`، `record-relations`، `record-history`، `contributors`، `date-conflict-note`، `bookmark`، `web-push`، `visit-count`، `library-logo`، `search/list-tools`، `ui/machine-badge`، `ui/source-text`، `edit/pencil`، `password-toggle`.
+- **`scripts/dev/i18n-left <قالب>…`:** هر سطری که پس از کنار گذاشتن `__('…')`، `trans_choice('…')`، comment و «،» هنوز حرف فارسی دارد. آنچه می‌ماند باید یکی از این‌ها باشد: مقایسه با داده، regex، مقدار فرستاده به سرور.
+- **آنچه دانسته پیچیده نشد:**
+  - `suggest/desk`: واحد «ص/ستون» و سازندۀ «ج … ص … ردیف …» (سطرهای ۳۵ و ۴۹۶ تا ۴۹۹) مقدار ذخیره‌شدنی می‌سازند و می‌خوانند؛ `value="بله"`/`"خیر"` به سرور می‌رود.
+  - `record-relations`: «پدیدآور متن اصلی» کلید گروه است.
+  - `manuscripts/show`: `$sealKind` از روی متن داده تعیین می‌شود؛ فقط نمایشش `__($sealKind)` شد (کلیدهای پویا: «مهر»، «وقف»، «تملک» در `DYNAMIC` آزمون).
+- **جمله‌های چندپاره:** جایی که میان جمله تگ HTML یا مقدار Alpine است (پیوند، `<strong x-text>`)، پاره‌ها جدا کلید شده‌اند تا خروجی فارسی بایت‌به‌بایت بماند، مثل «این نسخه عکسی یا میکروفیلمِ» + پیوند + «است.». در عربی پارۀ پایانی «.» ترجمه شده است. این‌ها برای زبان چپ‌به‌راست باید یک کلید با جای‌نگهدار HTML شوند.
+- **دو تغییر جز پیچیدن:** پیش‌فرض prop در `work-inherited` (`label`) و پارامتر `$label` در `suggest/notes` از متن فارسی به `null` رفت و متن در جای نمایش با `?? __('…')` می‌آید، چون پیش‌فرض نمی‌تواند `__()` را صدا بزند.
+- **رشته‌هایی که هنوز از PHP می‌آیند و فارسی می‌مانند:** برچسب رابطه‌ها (`RecordRelations`)، `Source::legend`، `textTitle()`، `machineNote()`، `cardLabel()`، `rangeLabel()`، متن تخمین تاریخ، برچسب فیلدهای میز پیشنهاد (`SuggestionFields`). کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** ۵۶ از ۵۸ پرونده بایت‌به‌بایت یکی؛ دو تفاوت از نمونه‌جستجوی تصادفی صفحۀ نخست و ترتیب دو شهر هم‌شمار در یک فیلتر.
+- **سنجش صفحۀ عربی اثر نمونه:** تکه‌متن‌های فارسی از ۸۹ به ۴۱ رسید (از ۲۱۹). مانده: داده، نمایشگر برگه (`catalog-viewer`)، فرم بازخورد و متن‌های ساختۀ PHP.

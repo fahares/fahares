@@ -4,7 +4,7 @@
 @section('meta_description', 'شناسنامه و کارنامه پژوهشی فهرست‌نگاران برجسته و استادان کتاب‌شناسی نسخه‌های خطی همراه با مجلدات فهارس و نسخه‌های توصیف‌شده')
 
 @section('content')
-@php use App\Support\Fa; @endphp
+@php use App\Support\Num; @endphp
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <header class="text-center grid justify-items-center gap-2 pb-2">
@@ -12,9 +12,9 @@
         <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">فهرست‌نگاران و کتاب‌شناسان</h1>
         <p class="text-sm text-muted max-w-2xl leading-relaxed">
             استادان و پژوهشگرانی که نسخه‌های خطی را در فهرست‌های چاپی شناسانده‌اند:
-            <span class="text-ink font-semibold tabular-nums">{{ Fa::num($stats['total_catalogers']) }}</span> فهرست‌نگار،
-            <span class="text-ink font-semibold tabular-nums">{{ Fa::num($stats['total_volumes']) }}</span> مجلد فهرست و
-            <span class="text-ink font-semibold tabular-nums">{{ Fa::num($stats['total_manuscripts']) }}</span> نسخه.
+            <span class="text-ink font-semibold tabular-nums">{{ Num::num($stats['total_catalogers']) }}</span> فهرست‌نگار،
+            <span class="text-ink font-semibold tabular-nums">{{ Num::num($stats['total_volumes']) }}</span> مجلد فهرست و
+            <span class="text-ink font-semibold tabular-nums">{{ Num::num($stats['total_manuscripts']) }}</span> نسخه.
         </p>
         <form action="{{ route('catalogers.index') }}" method="GET" class="w-full max-w-2xl mt-3 flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
@@ -52,8 +52,8 @@
                         </div>
                     </div>
                     <span class="text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition">{{ $cat->display_name }}</span>
-                    @if($cat->life_years_text)<span class="text-[11px] text-muted leading-tight">{{ Fa::digits($cat->life_years_text) }}</span>@endif
-                    <span class="text-[11px] text-muted tabular-nums">{{ Fa::num($cat->manuscripts_count) }} نسخه · {{ Fa::num($cat->volumes_count) }} مجلد</span>
+                    @if($cat->life_years_text)<span class="text-[11px] text-muted leading-tight">{{ Num::digits($cat->life_years_text) }}</span>@endif
+                    <span class="text-[11px] text-muted tabular-nums">{{ Num::num($cat->manuscripts_count) }} نسخه · {{ Num::num($cat->volumes_count) }} مجلد</span>
                 </a>
             @endforeach
         </div>

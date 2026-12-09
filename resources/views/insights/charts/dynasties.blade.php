@@ -1,5 +1,5 @@
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
 @endphp
 {{--
     1a. The copies made under each dynasty (backlog item 154; steps 14.265, 14.278, 14.281): the dynasties as rows by
@@ -15,7 +15,7 @@
         @else
             @include('insights.small', ['n' => $dy['ruled'], 'what' => 'نسخه با سال و محل کتابت'])
             @php
-                $dec = fn ($v) => Fa::digits(str_replace('.', '٫', (string) $v));
+                $dec = fn ($v) => Num::digits(str_replace('.', '٫', (string) $v));
                 $shown = (int) config('insights.dynasties_shown');
                 // A density or a share of a handful of copies says little: those readings list the dynasties with enough
                 $floor = (int) config('insights.min_sample');
@@ -100,15 +100,15 @@
                         data-insights-dynasties="{{ $kind === 'copies' ? $key : $kind . '-' . $key }}">
                         @foreach($rows as $row)
                             @php
-                                $figures = ['density' => $dec($row['density']) . ' در هر ده سال', 'count' => Fa::num($row['count']) . ' ' . $unit,
+                                $figures = ['density' => $dec($row['density']) . ' در هر ده سال', 'count' => Num::num($row['count']) . ' ' . $unit,
                                     'share' => $pct($row['share']) . ' ' . ($kind === 'copies' ? 'نسخه‌های' : 'آثار') . ' همان سال‌ها'];
-                                $tip = $row['name'] . ': ' . Fa::num($row['count']) . ' ' . $unit . ' در ' . Fa::num($row['years']) . ' سال حکومت · ' . $dec($row['density']) . ' ' . $unit . ' در هر ده سال · '
+                                $tip = $row['name'] . ': ' . Num::num($row['count']) . ' ' . $unit . ' در ' . Num::num($row['years']) . ' سال حکومت · ' . $dec($row['density']) . ' ' . $unit . ' در هر ده سال · '
                                     . $pct($row['share']) . ' ' . ($kind === 'copies' ? 'نسخه‌های سال‌دارِ' : 'آثار سال‌دارِ') . ' همان سال‌ها';
                             @endphp
                             <li>
                                 <span class="flex flex-wrap items-baseline gap-x-2" data-tip="{{ $tip }}">
                                     <span class="text-ink font-semibold">{{ $row['name'] }}</span>
-                                    <span class="text-[11px] text-muted tabular-nums">{{ Fa::digits($row['rule_from']) }} تا {{ Fa::digits($row['rule_to']) }}</span>
+                                    <span class="text-[11px] text-muted tabular-nums">{{ Num::digits($row['rule_from']) }} تا {{ Num::digits($row['rule_to']) }}</span>
                                     <span class="leader" aria-hidden="true"></span>
                                     <span class="text-xs text-muted tabular-nums"><span class="text-ink">{{ $figures[$key] }}</span>@foreach(array_diff_key($figures, [$key => 1]) as $other) · {{ $other }}@endforeach</span>
                                 </span>
@@ -122,9 +122,9 @@
                                         @else
                                             {{ $city['name'] }}
                                         @endif
-                                        <span class="tabular-nums">{{ Fa::num($city['count']) }}</span>{{ $loop->last ? '' : '،' }}
+                                        <span class="tabular-nums">{{ Num::num($city['count']) }}</span>{{ $loop->last ? '' : '،' }}
                                     @endforeach
-                                    @if($row['city_kinds'] > count($row['cities'])) و {{ Fa::num($row['city_kinds'] - count($row['cities'])) }} شهر دیگر @endif
+                                    @if($row['city_kinds'] > count($row['cities'])) و {{ Num::num($row['city_kinds'] - count($row['cities'])) }} شهر دیگر @endif
                                     @if($row['cities']) · @endif
                                     <a href="{{ $mapLink($row) }}" class="text-cinnabar hover:underline whitespace-nowrap">روی نقشه</a>
                                 </span>
@@ -136,19 +136,19 @@
                 @isset($kinds['works'])
                     <p x-show="kind === 'works'" x-cloak class="mt-4 inline-flex items-start gap-1.5 bg-gold/15 border border-gold/40 px-2.5 py-1 text-xs text-ink leading-relaxed">
                         <span aria-hidden="true">⚠</span>
-                        <span>نمونۀ کوچک: تنها {{ Fa::num($dy['works']['ruled']) }} اثر ({{ $pct($dy['works']['coverage']) }} آثار) هم سال تألیف معین دارند و هم شهر تألیفشان روی نقشه است. فهرست‌نگاران این دو را بیشتر برای آثار متأخر ثبت کرده‌اند، پس این چینش را با احتیاط بخوانید. نمودار ردیفی بالا تنها نسخه‌ها را نشان می‌دهد.</span>
+                        <span>نمونۀ کوچک: تنها {{ Num::num($dy['works']['ruled']) }} اثر ({{ $pct($dy['works']['coverage']) }} آثار) هم سال تألیف معین دارند و هم شهر تألیفشان روی نقشه است. فهرست‌نگاران این دو را بیشتر برای آثار متأخر ثبت کرده‌اند، پس این چینش را با احتیاط بخوانید. نمودار ردیفی بالا تنها نسخه‌ها را نشان می‌دهد.</span>
                     </p>
                 @endisset
             </div>
 
             <p class="mt-5 text-xs text-muted leading-relaxed">
-                بر پایۀ {{ Fa::num($dy['ruled']) }} نسخه، یعنی تنها {{ $pct($dy['coverage']) }} نسخه‌ها: نسخه‌هایی که هم سال کتابت معین دارند و هم شهر کتابتشان روی نقشه است.
-                @if($dy['counted'] > $dy['ruled']){{ Fa::num($dy['counted'] - $dy['ruled']) }} نسخۀ دیگر با همین دو آگاهی در دهه‌ای کتابت شده‌اند که برای شهرشان حکومتی شناخته نیست.@endif
-                @if($dy['kinds'] > $shown)در هر چینش {{ Fa::num($shown) }} سلسله از {{ Fa::num($dy['kinds']) }} آمده است؛ جدول داده‌ها همه را دارد.@endif
+                بر پایۀ {{ Num::num($dy['ruled']) }} نسخه، یعنی تنها {{ $pct($dy['coverage']) }} نسخه‌ها: نسخه‌هایی که هم سال کتابت معین دارند و هم شهر کتابتشان روی نقشه است.
+                @if($dy['counted'] > $dy['ruled']){{ Num::num($dy['counted'] - $dy['ruled']) }} نسخۀ دیگر با همین دو آگاهی در دهه‌ای کتابت شده‌اند که برای شهرشان حکومتی شناخته نیست.@endif
+                @if($dy['kinds'] > $shown)در هر چینش {{ Num::num($shown) }} سلسله از {{ Num::num($dy['kinds']) }} آمده است؛ جدول داده‌ها همه را دارد.@endif
             </p>
             <p class="mt-2 text-xs text-muted leading-relaxed">
                 «نسخه در هر ده سال»: شمار نسخه‌ها بخش بر سال‌های حکومت سلسله، از آغاز تا پایانش. «سهم از نسخه‌های همان سال‌ها»: از همۀ نسخه‌های سال‌دار و شهردار که در سال‌های حکومت این سلسله در هر جا کتابت شده‌اند، چه بخشی در قلمرو آن بوده است؛ این سنجه افزون بر درازای حکومت، بیشتر ماندنِ نسخه‌های سده‌های نزدیک‌تر را هم کنار می‌گذارد.
-                در این دو چینش، سلسله‌ای که کمتر از {{ Fa::num($floor) }} نسخه دارد نیامده است. هیچ‌یک از این سنجه‌ها وسعت قلمرو را به حساب نمی‌آورد: سلسله‌ای که شهرهای بیشتری داشته، نسخۀ بیشتری دارد.
+                در این دو چینش، سلسله‌ای که کمتر از {{ Num::num($floor) }} نسخه دارد نیامده است. هیچ‌یک از این سنجه‌ها وسعت قلمرو را به حساب نمی‌آورد: سلسله‌ای که شهرهای بیشتری داشته، نسخۀ بیشتری دارد.
                 قلمرو هر حکومت از نقشه‌های تاریخی آمار دواوین است (مرزها: Cliopatria، بانک دادۀ Seshat)، به دقت دهه؛ مرز حکومت‌های پیشامدرن تقریبی است و چند سلسلۀ محلی هنوز مرز ندارند.
             </p>
             @include('insights.explain', ['note' => $notes['dynasties'], 'tables' => $tables['dynasties']])

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@use('App\Support\Fa')
-@use('App\Support\Jalali')
+@use('App\Support\Num')
+@use('App\Support\LocalDate')
 @php
     $title = $researcher ? 'اصلاحات ' . $researcher['name'] : config('contributions.title');
     $route = $researcher ? route('contributors.show', $researcher['user']) : route('contributions.index');
@@ -26,8 +26,8 @@
                     <p class="text-xs text-muted"><a href="{{ route('contributions.index') }}" class="hover:text-cinnabar">{{ config('contributions.title') }}</a></p>
                     <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed break-words">{{ $researcher['name'] }}</h1>
                     <p class="text-xs sm:text-sm text-muted">
-                        {{ Fa::num($researcher['count']) }} اصلاح تأییدشده در {{ Fa::num($researcher['records']) }} رکورد
-                        @if($researcher['first']) · نخستین اصلاح: {{ Jalali::format(\Illuminate\Support\Carbon::parse($researcher['first']), 'long') }}@endif
+                        {{ Num::num($researcher['count']) }} اصلاح تأییدشده در {{ Num::num($researcher['records']) }} رکورد
+                        @if($researcher['first']) · نخستین اصلاح: {{ LocalDate::format(\Illuminate\Support\Carbon::parse($researcher['first']), 'long') }}@endif
                     </p>
                 </div>
             </div>
@@ -42,7 +42,7 @@
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center m-0">
                 @foreach([['total', 'اصلاح تأییدشده'], ['contributors', 'مشارکت‌کننده'], ['records', 'رکورد اصلاح‌شده'], ['recent', 'در ۳۰ روز اخیر']] as [$key, $label])
                     <div class="p-3 rounded-sm bg-paper border border-line">
-                        <dd class="m-0 text-xl font-bold text-cinnabar tabular-nums">{{ Fa::num($stats[$key]) }}</dd>
+                        <dd class="m-0 text-xl font-bold text-cinnabar tabular-nums">{{ Num::num($stats[$key]) }}</dd>
                         <dt class="text-[11px] text-muted">{{ $label }}</dt>
                     </div>
                 @endforeach
@@ -63,7 +63,7 @@
                         <a href="{{ route('contributors.show', $r['user']) }}" class="inline-flex items-center gap-2 ps-1 pe-3 py-1 rounded-full border border-line bg-surface hover:border-cinnabar hover:text-cinnabar transition text-xs sm:text-sm text-ink">
                             <x-ui.avatar :user="$r['user']" :name="$r['name']" size="md" />
                             <span class="font-bold">{{ $r['name'] }}</span>
-                            <span class="text-muted tabular-nums">{{ Fa::num($r['count']) }}</span>
+                            <span class="text-muted tabular-nums">{{ Num::num($r['count']) }}</span>
                         </a>
                     </li>
                 @endforeach
@@ -126,7 +126,7 @@
             @php
                 $s = $item['suggestion'];
                 $c = $item['contributor'];
-                $thisMonth = Jalali::format($item['date'], 'MMMM y');
+                $thisMonth = LocalDate::format($item['date'], 'MMMM y');
             @endphp
             @if($thisMonth !== $month)
                 @php $month = $thisMonth; @endphp
@@ -142,7 +142,7 @@
                             <span class="font-bold {{ $c['kind'] === 'credited' ? 'text-ink' : 'text-muted' }} truncate">{{ $c['name'] }}</span>
                         @endif
                     </div>
-                    <time datetime="{{ $item['date']?->toIso8601String() }}" class="text-[11px] text-muted shrink-0">{{ Jalali::format($item['date'], 'long') }}</time>
+                    <time datetime="{{ $item['date']?->toIso8601String() }}" class="text-[11px] text-muted shrink-0">{{ LocalDate::format($item['date'], 'long') }}</time>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5">

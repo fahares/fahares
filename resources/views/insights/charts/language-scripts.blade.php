@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 2g. Languages and scripts across the centuries --}}
 @php $ls = $data['language_scripts']; @endphp
@@ -28,7 +28,7 @@
                     'href' => fn ($id, $c) => $search('manuscripts', ['script_id' => $id, 'century' => $c])])
             </div>
             <p class="mt-4 text-xs text-muted leading-relaxed">
-                بر پایۀ نسخه‌هایی که تاریخ کتابتشان در یک سده است: {{ Fa::num($ls['languages']['counted']) }} نسخه با زبان و {{ Fa::num($ls['scripts']['counted']) }} نسخه با خط.
+                بر پایۀ نسخه‌هایی که تاریخ کتابتشان در یک سده است: {{ Num::num($ls['languages']['counted']) }} نسخه با زبان و {{ Num::num($ls['scripts']['counted']) }} نسخه با خط.
             </p>
             @include('insights.explain', ['note' => $notes['languageScripts'], 'tables' => $tables['languageScripts']])
         </div>
