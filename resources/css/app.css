@@ -595,6 +595,17 @@ body {
     justify-content: center;
     gap: 0.375rem;
 }
+/* the turns, the page field and «برو» share one height, corner and type, so the row reads as one */
+.book-nav .book-turn,
+.book-nav__go input,
+.book-nav__go button {
+    box-sizing: border-box;
+    height: 2.25rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+.book-nav__go button { padding: 0 0.9rem; }
 .book-tools {
     display: flex;
     flex-wrap: wrap;
@@ -605,7 +616,8 @@ body {
     border-top: 1px solid var(--line);
 }
 @media (max-width: 479px) {
-    .book-nav .book-turn { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
+    .book-nav .book-turn { padding: 0 0.6rem; font-size: 0.75rem; }
+    .book-nav__go button { padding: 0 0.6rem; font-size: 0.75rem; }
 }
 
 /* a desk note's link to a record whose address its text holds (step 14.561): the record's title as a small chip */
