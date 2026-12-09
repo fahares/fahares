@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'میز کار | فهارس')
-@section('meta_description', 'یادداشت‌ها، نشان‌ها و بازدیدهای اخیر شما در فهارس')
+@section('meta_description', 'یادداشت‌ها، نشان‌ها، پروژه‌ها، دنبال‌شده‌ها و بازدیدهای اخیر شما در فهارس')
 
 @section('content')
 @php
@@ -9,6 +9,8 @@
     $tabs = [
         'notes' => ['یادداشت‌ها', $noteTotal],
         'bookmarks' => ['نشان‌ها', $total],
+        'projects' => ['پروژه‌ها', $projectTotal],
+        'follows' => ['دنبال‌شده‌ها', $followTotal],
         'recent' => ['بازدیدهای اخیر', $recentTotal],
     ];
 @endphp
@@ -28,7 +30,7 @@
             <a href="{{ route('profile') }}" title="تصویر کاربر"><x-ui.avatar :user="auth()->user()" size="lg" /></a>
             <div class="min-w-0">
                 <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">میز کار</h1>
-                <p class="mt-1 text-xs text-muted">یادداشت‌ها، نشان‌ها و صفحه‌هایی که اخیراً دیده‌اید؛ همه فقط برای خودتان. در هر صفحه، دکمۀ گرد پایین صفحه یا کلید <kbd class="px-1 rounded border border-line-strong">n</kbd> یادداشت سریع را باز می‌کند.</p>
+                <p class="mt-1 text-xs text-muted">یادداشت‌ها، نشان‌ها، پروژه‌ها، جست‌وجوها و رکوردهایی که دنبال می‌کنید و صفحه‌هایی که اخیراً دیده‌اید؛ همه فقط برای خودتان. در هر صفحه، دکمۀ گرد پایین صفحه یا کلید <kbd class="px-1 rounded border border-line-strong">n</kbd> یادداشت سریع را باز می‌کند.</p>
             </div>
         </div>
         <dl class="grid grid-cols-3 gap-3 text-center" data-desk-summary>
@@ -41,7 +43,7 @@
         </dl>
     </div>
 
-    <nav class="flex border-b border-line text-sm" aria-label="بخش‌های میز کار" data-desk-tabs>
+    <nav class="flex overflow-x-auto border-b border-line text-sm whitespace-nowrap" aria-label="بخش‌های میز کار" data-desk-tabs>
         @foreach($tabs as $key => [$label, $n])
             <a href="{{ route('desk', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif
                class="px-4 py-2 -mb-px border-b-2 transition {{ $tab === $key ? 'border-cinnabar text-cinnabar font-bold' : 'border-transparent text-muted hover:text-ink' }}">

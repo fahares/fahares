@@ -7491,6 +7491,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا:** با `prod-run`. خروجی `marked 613` و `added 19` بود و اجرای بعدی `marked 0` و `add_skipped 19` داد.
   - **وارسی:** `/works/92` نشانه‌ی «(؟)» را با `title` نشان می‌دهد.
 - **آزمون:** `MarkHedgedAuthorsCommandTest`.
+
 ### گام ۱۴.۳۹: `MergeComparison::READING`
 - **`rows`:** فیلدهای `value` و `contributor` که هر دو رکورد دارند و فرق می‌کنند، اگر فیلد ثبت‌شده در `SuggestionRegistry` باشد (یعنی صفحه قولش را نشان می‌دهد)، گزینه‌ی `READING` را به‌عنوان پیش‌فرض می‌گیرند. فیلدهای `text` پیش‌فرض `BOTH` دارند.
 - **`apply`:** برای هر `READING` یک `FieldSuggestion` تأییدشده روی رکورد ماندنی می‌سازد:
@@ -9027,6 +9028,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`components/search-help.blade.php`:** راهنمای پیشین `search.blade.php`، با `popover` (پیش‌فرض true: پنجره‌ی شناور صفحه‌ی نتایج؛ false: پنلِ دوستونیِ زیر نمونه‌های خانه). مورد «با هم» افزوده شد.
 - **`SearchController::phraseQuotes()`:** پس از `TextNormalizer::normalize` روی عبارت جست‌وجو، `«`، `»`، `“` و `”` را `"` می‌کند. پیش از این `«شرح لمعه»` ۱۳۶ نتیجه داشت، برابر بی‌گیومه. متن نمایه‌شده دست نمی‌خورد و `DirectAnswer` همچنان عبارت خام را می‌گیرد.
 - **آزمون‌ها:** `HomePageTest` (ترتیب تازه، راهنما و نمونه‌های ثابت)، `SearchSortTest::test_persian_quotes_are_an_exact_phrase`.
+
 ### گام ۱۴.۱۰۹: داوری مدل برای منزوی، و تصمیم مدل برای «مبهم» در `sources:link-items` (مورد ۸۶)
 - **کد:** تصمیم `--decisions` تا امروز فقط به جای بی‌تطبیق می‌رسید. اکنون به جای `ambiguous` هم می‌رسد، یعنی وقتی چند مدخل هم‌عنوان روی صفحه است و `ItemMatcher` فقط حدس زده است. اگر شاهد در مدخل نباشد یا مدل «نیست» بگوید، همان حدس `ambiguous` (اطمینان ۳۰) برای داور می‌ماند. آزمون: `IstanbulSourcesTest::test_a_model_decision_chooses_among_entries_of_one_title`.
 - **وضع پیش از کار (پروداکشن، `link-items --near --dry-run`):** ۷٬۰۸۸ جای ارجاع. ۳۷۰ جا بی‌تطبیق بود، ۴۷۱ مبهم و ۲۹ بی‌مدخل روی صفحه. شمارهای ۳۷۵ و ۵۳۴ گام ۱۳.۶۹ پس از تغییر رشته‌های کتاب‌شناسی کهنه شده بود.
@@ -9421,6 +9423,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **علت:** در regex متن صفحه‌ها، `$number` فقط `$volumePage` («ج N ص N») را با `[و،,]` زنجیر می‌کرد. شکل `N/N` یا `N:N` تنها بود، پس تطبیق «الذریعة 105/19 و 183/17 و 967/9» در `105/19` تمام می‌شد. دو جفت بعدی در شاخه‌ی `other` (کتابی که سایت ندارد) می‌افتادند.
 - **تغییر:** پس از نخستین عدد، هر شمار از `\s*[و،,]\s*(?:$volumePage|$pair)` پذیرفته می‌شود (`$pair` = `N\s*[\/:]\s*N`). عدد تنها در زنجیره نیست، تا «و 3 نسخه» صفحه خوانده نشود. بُرش تطبیق‌شده به `segments()` می‌رود که فاصله‌ی «و» یا «،» را با `sourceAfter` همان منبع نگه می‌دارد. اگر جفتی پیوند نگیرد، متن ساده می‌ماند.
 - **آزمون:** `BibliographyLinksTest::test_a_volume_and_page_after_a_name_in_a_page_text`، با همان تکه‌ی صفحه‌ی ۹۴، «(ذریعه 90/25، 107/8)» و «الذریعة 69/13 و مشترک 46/7».
+
 ### گام ۱۴.۱۲۶: نامزدهای «ترتیب دیگر» و داوری Opus
 - **نامزدها (اسکریپت یک‌باره روی `fahares_prod` پس از ادغام‌های ۱۴.۱۲۳):**
   - **پاک‌سازی نام:** نرمال‌سازی و حذف پرانتز. «X، Y» برگردانده می‌شود. `TITLES` و «سید» و «میر» حذف می‌شوند و «ابن» به «بن» تبدیل می‌شود.
@@ -9553,12 +9556,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `scripts/dev/prod-run copy-merge-gaps -- 'cd /app && php artisan fahares:fill-copy-merge-gaps /tmp/step14.16-link-copy-references-20261105_041431.json --apply --backup=/tmp/step14_131_backup.json …'`: «Written: 11 incipits and 7 explicits «برابر», 1 copies get their script links, 1 readings removed.» اجرای دوم: «0 … 0 … 0 … 0».
   - پشتیبان: `step14_131_fill_copy_merge_gaps_backup.json` (۱۲ نسخه، sha256 `ddb86abe6e26943c…`). بازگردانی: همان دستور با `--revert=` این فایل.
   - پس از اجرا: `manuscript_script` برای 75533 یک ردیف دارد و قول #65 دیگر نیست.
+
 ### گام ۱۴.۱۳۲: `<x-suggest.contribute>` و `<x-suggest.contribute-item>`
 - `components/suggest/contribute-item.blade.php` ردیف یک بخش خالی را با `@push('contribute')` به پشته می‌فرستد. ورودی‌هایش `title`، `hint`، `label` و `payload` است. `payload` همان جزئیات رویداد `suggest-field` است که دکمه‌ی بخش پر می‌فرستد.
 - `components/suggest/contribute.blade.php` پشته را با `$__env->yieldPushContent('contribute')` می‌خواند و اگر خالی نبود، جعبه‌ی `#contribute` را می‌سازد. پشته هنگام رسیدن به این کامپوننت خوانده می‌شود، پس جعبه باید پس از همه‌ی بخش‌ها بیاید: پس از `<x-suggest.notes>` در `works`، `manuscripts`، `people`، `libraries` و `sources/show`.
 - `record-relations`، `work-people`، `manuscript-people` و `suggest/notes` وقتی خالی‌اند، به جای `<x-ui.section>` یک `contribute-item` می‌گذارند. جمله‌ی «پس از بررسی، با نام شما…» از هر دعوت به سرِ جعبه رفت.
 - این چهار کامپوننت جای دیگری به کار نرفته‌اند، پس پشته‌ی بی‌جعبه پیش نمی‌آید.
 - آزمون: `SuggestionWorkflowTest::test_relations_between_works_and_between_manuscripts` با `assertSeeInOrder` می‌سنجد که پیش از رابطه، عنوان بخش پس از `id="contribute"` است و پس از آن، پیش از جعبه.
+
 ### گام ۱۴.۱۳۳: `fahares:link-named-mothers`
 - **نامزدها (fahares_prod):**
   - عکسی‌هایی که هیچ رابطه‌ی `facsimile_of`، `possibly_same` یا `same_copy` ندارند: ۱۵٬۱۰۸.
@@ -9764,6 +9769,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `gaps` جاهای خالی میان `segments` است. `gapsLabel` فقط جاهای خالی دست‌کم `LONG_GAP` (۳) صفحه را دارد و زیر کادر پرش و در پیام می‌آید. جلدی که فقط صفحه‌های سفید پراکنده دارد سطری نمی‌گیرد. `inShortGap` پیام «شاید در اصل منبع سفید بوده است» را برمی‌گزیند.
 - **آزمون:** `PageImagesTest` (جلد پیوسته بی‌`segments`، جلد با جای خالی، و `segments()`). منطق `step`/`absent` با node روی دامنه‌ی ج ۱۰ وارسی شد: ۵۵۵→۱۰۸۱، ۱۰۸۱→۵۵۵، ۱۶۷۵→۱۶۷۷، از ۷۰۰ به ۵۵۵ و ۱۰۸۱، و ۲ و ۲۲۳۰ در دو سر.
 - **پس از استقرار:** فرمان داده‌ای لازم نیست.
+
 ### گام ۱۴.۱۴۱: پارسر v2.1.0
 - **پیکره `9af818c`:** `scripts/fankha_parser_v2.py` و `scripts/fankha_v2_db_compare.py`. `PARSER_VERSION = '2.1.0'`. `json/fankha_v2` دوباره ساخته شد.
 - **`ORIG_IN`:**
@@ -17325,6 +17331,65 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مقایسۀ HTML فارسی:** ۵۸ پرونده. با یکسان گرفتن رقم‌ها ۵۴ پرونده یکی بود؛ چهار تفاوت دیگر از دادۀ کپی محلی بود که نشست دیگری هم‌زمان تغییر می‌داد (کتابخانه‌ای تازه در فیلتر صفحۀ یک اثر، نمونه‌جستجوی تصادفی صفحۀ نخست، و یک درصد در آمار). مقایسۀ بایت‌به‌بایت در این اجرا به‌سبب همان تغییر داده‌ها ممکن نبود.
 - **مانده:** بقیۀ قالب‌ها و جزءها (گام ۳ طرح)، ۱۸۳ فراخوانی `Fa` در `app/`، واژگان پایه (گام ۴)، برچسب «النص بالفارسية» کنار متن‌های فارسی، و فونت رابط عربی.
 
+### گام ۱۴.۵۶۴: `projects`، `project_items`، `bookmarks.status`، `ProjectsController` و `DeskCitation`
+- **migration ‏`2026_12_09_300001`:**
+  - `projects`: `user_id`، `title` (۱۲۰؛ یکتا برای هر کاربر)، `description`.
+  - `project_items`: `project_id`، `itemable_type`/`itemable_id` (`Bookmark` یا `Note`)، `position`. کلید یکتا روی (پروژه، نوع، شناسه).
+  - `bookmarks.status`: یکی از کلیدهای `Bookmark::STATUSES` (`to-see`، `seen`، `image-requested`، `image-have`)، یا خالی.
+  - برای هر (کاربر، پوشه) یک پروژه ساخته می‌شود و نشان‌های آن پوشه به ترتیب شناسه در آن می‌آیند. سپس `bookmarks.folder` و نمایه‌اش برداشته می‌شوند. `down()` پوشه‌ها را از پروژه‌ها بازنمی‌سازد.
+- **مدل‌ها:**
+  - `Project::add()` مورد را در پایان پروژه می‌گذارد. `Project::forItems($class, $ids)` پروژه‌های فهرستی از نشان‌ها یا یادداشت‌ها را با یک پرس‌وجو برمی‌گرداند.
+  - با پاک شدن `Bookmark` یا `Note`، ردیف‌های `project_items` آن هم پاک می‌شوند (رخداد `deleted`).
+  - در ادغام، نشانِ ماندنی پروژه‌های نشانِ ادغام‌شده را هم می‌گیرد، و وضعیت آن را اگر خودش وضعیتی نداشته باشد.
+  - یادداشت پروژه‌هایش را در ویژگی سادۀ `projectList` نگه می‌دارد، نه در attribute مدل، تا ذخیره نشود.
+- **مسیرها (با `auth`، زیر `/my/desk/projects`):**
+  - `GET choices?type=bookmark|note&id=`: همۀ پروژه‌های کاربر، و اینکه آن مورد در هر یک هست یا نه.
+  - `POST /`: پروژه را می‌سازد، یا اگر پروژه‌ای با همان عنوان باشد همان را برمی‌گرداند، و مورد داده‌شده را در آن می‌گذارد.
+  - `GET`، `PATCH` و `DELETE {project}`.
+  - `POST` و `DELETE {project}/items`.
+  - `POST {project}/order` با `items` (شناسه‌های `project_items`؛ شناسۀ بیگانه نادیده گرفته می‌شود).
+  - `GET {project}/bibliography.{txt|bib|ris}`.
+  - مسیر `desk.folders` برداشته شد. `PATCH /my/desk/bookmarks/{id}` اکنون `status` می‌گیرد.
+- **`<x-project-picker kind= id-expr=>`:** درون یک `x-if` می‌آید تا فهرستش تنها با باز شدن گرفته شود. پس از هر تغییر، رخداد `projects-changed` را با پروژه‌های آن مورد می‌فرستد. `<x-bookmark>`، ردیف‌های زبانۀ نشان‌ها و یادداشت‌ها آن را به کار می‌برند.
+- **`App\Support\DeskCitation::for($record, $page)`:**
+  - صفحۀ منبع (`SourceVolume` با page) و `SourceItem` به `SourceReference` سپرده می‌شوند: متن با `chicago()` و نشانی، و `bibtex()` و `ris()` خودش.
+  - نسخه (`MANSCPT`)، اثر، شخص و کتابخانه (`GEN`) با پدیدآور، عنوان، کتابخانه، شهر، شمارۀ نسخه و نشانی کوتاه (`/works/12`) آورده می‌شوند. ورودی BibTeX آن‌ها `@misc` است.
+  - `SourceReference::latin()` عمومی شد.
+  - رکوردهای پروژه به ترتیب پروژه گرد می‌آیند، از نشان‌ها و از پیوندهای یادداشت‌ها، و هر رکورد یک بار.
+- **بار صفحه‌ها:**
+  - صفحۀ رکورد پرس‌وجوی تازه‌ای ندارد، چون وضعیت در همان پرس‌وجوی نشان خوانده می‌شود.
+  - زبانۀ نشان‌ها دو پرس‌وجو افزود: پروژه‌های کاربر، و `forItems`.
+  - صفحۀ پروژه موارد را با `morphWith` تودرتو بار می‌کند.
+- **آزمون‌ها:** `tests/Feature/DeskProjectsTest.php` (۴). `BookmarksTest` برای وضعیت و پروژه به‌روز شد. تبدیل پوشه به پروژه روی `fahares_prod` با سه نشان آزمایشی در دو پوشه آزموده شد و سپس همه برداشته شد.
+
+### گام ۱۴.۵۶۵: مشترک پاکستان ج ۵ از noorlib
+
+- **دریافت:** noorlib.ir کتاب 31661 تنها چند صفحۀ رایگان را در نمایشگر می‌دهد (`/api/book/getBookPageContent` برای باقی: «امکان واکشی محتوای صفحه وجود ندارد»، حتی با حساب واردشده). کاربر از پنجرۀ «دانلود کتاب» کل کتاب (۹۴۵ صفحه، از اعتبار بستۀ طلایی) را خواست. صفحۀ «دانلودها» پروفایل دکمۀ دانلود دارد که به `/file/book/download/<guid>` می‌رود. پنل مرورگر داخلی دانلود را قطع می‌کند (`ERR_ABORTED`)، ولی همان نشانی با `curl` بی کوکی PDF را داد.
+- **پرونده:** `../fahares-sources/mushtarak-pakistan/noorlib/noorlib-31661-v05.pdf` (۹۴۷ برگ، ۶۷۲×۹۸۶، md5 `8abd739035c0188c8448375ad28e1c6e`، در `MD5SUMS`). برگ ۳ تا ۲۶ پیشگفتار است با صفحه‌شماری جدا (۱ تا ۲۴).
+- **نقشه:** `v05.map.json`: برگ = صفحه + ۲۶، جز ص ۶۰۷ تا ۷۵۲ که برگ = ۱۳۸۵ − صفحه. سرصفحۀ برگ‌های ۶۳۲ (۶۰۶)، ۶۳۳ (۷۵۲)، ۷۷۶ (۶۰۹)، ۷۷۸ (۶۰۷)، ۷۷۹ (۷۵۳)، ۸۰۰ (۷۷۴) و ۹۴۷ (۹۲۱) دیده شد. ص ۳۰ «بدایع الانشاء» و ص ۸۵۸ (نامه به خواجه نصیر) با ارجاع فنخا می‌خوانند.
+- **برگه‌ها:** `extract_edition_pages.py --code mushtarak-pakistan --volume 5 --map v05.map.json --width 672 --mupdf`، ۹۲۱ پرونده، ۷۴ مگابایت، در `storage/app/public/catalogs/mushtarak-pakistan/v05` نسخۀ اصلی.
+- **کد:** `config/bibliography.php`: `last_pages` مشترک پاکستان `[3 => 2133, 5 => 921]`. `BibliographyLinksTest`: «مشترک پاکستان 609/5» به برگه می‌رود، 3466/5 نه، و «39/5» در آزمون صفحۀ ۹۴ فنخا اکنون پیوند دارد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 1»، اجرای دوم بی آن. صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ پاسخ ۲۰۰ و برگۀ مشترک پاکستان دارند.
+- **فرهنگ سخنوران:** چاپ طلایه (زمستان ۱۳۶۸، دو جلد با صفحه‌شماری پیوسته، fanuus) در `../fahares-sources/sokhanvaran/` نگه داشته شد. ص ۲۳۲ آن «جنون» و ص ۴۳۶ «سایل» است، ولی فنخا «راقم مشهدی» را در ۲۳۲ و «ضیاء اصفهانی» را در ۴۳۶ می‌آورد؛ پس چاپ دیگری است.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
+
+### گام ۱۴.۵۶۷: گزینۀ `volume_map` شکل ارجاع
+- **[BibliographyLinks::link](../app/Support/BibliographyLinks.php):** اگر شکل ارجاع `volume_map` داشته باشد (`{"12": [9], "13": [10, 11, 12]}`)، عدد ارجاع شده کلید این جدول است. این عدد در ترتیب پیش‌فرض عدد دوم است، و با `volume_first` عدد اول.
+  - از جلدهای آن کلید، تنها جلدی پذیرفته می‌شود که صفحه را دارد. مرز صفحه‌ها از `viewer`، `text` یا `plain` منبع می‌آید.
+  - اگر هیچ جلدی یا بیش از یک جلد صفحه را داشته باشد، چیزی خوانده نمی‌شود.
+  - شمارۀ جلد خود منبع در این حالت به کار نمی‌رود.
+  - «همان‌جا» پس از آن هم همین‌گونه خوانده می‌شود.
+- **[CitationForms::READING](../app/Sources/CitationForms.php):** `volume_map` افزوده شد.
+- **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
+- **آزمون:** `CitationVolumeMapTest`.
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، به تأیید کاربر «بله، بفرست و اجرا کن»):**
+  - **برگه‌ها:** ۲۲:۰۵، پیش از انتشار. ۹۲۱ پرونده رفت و دور دوم «missing 0 of 1841» داد.
+  - **پشتیبان:** پس از استقرار `2cf27f3d`، ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_565_sources_volumes_before.json` (md5 `82bfff6acfd5b8e9e3c00837822e7ad7`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 1» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ برگۀ مشترک پاکستان دارند، و `mushtarak-pakistan/v05/p0609.webp` پاسخ ۲۰۰ داد.
+
 ### گام ۱۴.۵۶۸: رشته‌های صفحۀ نسخه و جزءهای مشترک
 
 - **قالب‌ها:** `manuscripts/show`، `works/partials/copy-filters`، `list-stats/panel` و جزءهای `suggest/*`، `source/*`، `manuscript-*`، `work-*`، `record-relations`، `record-history`، `contributors`، `date-conflict-note`، `bookmark`، `web-push`، `visit-count`، `library-logo`، `search/list-tools`، `ui/machine-badge`، `ui/source-text`، `edit/pencil`، `password-toggle`.
@@ -17338,3 +17403,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **رشته‌هایی که هنوز از PHP می‌آیند و فارسی می‌مانند:** برچسب رابطه‌ها (`RecordRelations`)، `Source::legend`، `textTitle()`، `machineNote()`، `cardLabel()`، `rangeLabel()`، متن تخمین تاریخ، برچسب فیلدهای میز پیشنهاد (`SuggestionFields`). کار بستۀ `app/` است.
 - **مقایسۀ HTML فارسی:** ۵۶ از ۵۸ پرونده بایت‌به‌بایت یکی؛ دو تفاوت از نمونه‌جستجوی تصادفی صفحۀ نخست و ترتیب دو شهر هم‌شمار در یک فیلتر.
 - **سنجش صفحۀ عربی اثر نمونه:** تکه‌متن‌های فارسی از ۸۹ به ۴۱ رسید (از ۲۱۹). مانده: داده، نمایشگر برگه (`catalog-viewer`)، فرم بازخورد و متن‌های ساختۀ PHP.
+
+### گام ۱۴.۵۶۹: `saved_searches`، `follows`، `desk:check-follows` و `FollowsController`
+- **migration ‏`2026_12_09_400001`:**
+  - `saved_searches`: `user_id`، `title`، `type` (زبانۀ جست‌وجو)، `params` (json)، `notify`، `checked_at`، `new_ids` (json؛ حداکثر ۲۰۰ شناسۀ تازه‌تر نخست)، `new_count`.
+  - `follows`: `user_id`، `followable_type`/`followable_id` (`Work`، `Person` یا `Library`)، `checked_at`، `news` (json: `since` و شمار `manuscripts`، `works` و `edits`). کلید یکتا روی (کاربر، نوع، شناسه).
+- **پارامترهای جست‌وجو:** همان پارامترهای `/search` نگه داشته می‌شوند، بی `page`، `per_page`، `format`، `total`، `_token` و مقدارهای خالی، با کلیدهای مرتب. دو جست‌وجو با پارامترهای برابر یکی شمرده می‌شوند.
+- **`desk:check-follows` ‏(`--user=`، `--quiet-notice`):** در `routes/console.php` هر روز ساعت ۰۶:۳۰ به وقت تهران زمان‌بندی شده است.
+  - **جست‌وجو:** `SearchController::exportIds()` با `Request::create` اجرا می‌شود، همان راهی که `ExportSearchResults` در صف می‌رود، و ۵٬۰۰۰ نتیجۀ نخست را می‌خواند. از میان آن‌ها، رکوردهایی که `created_at`شان پس از `checked_at` است تازه شمرده می‌شوند. ترتیب جست‌وجو بر پایۀ تاریخ ساخت نیست، پس نتیجۀ تازه‌ای که بیرون از این ۵٬۰۰۰ بیفتد دیده نمی‌شود.
+  - **دنبال کردن:**
+    - نسخه‌های تازه با `manuscripts.work_id` یا `library_id` شمرده می‌شوند، و برای شخص با `manuscript_people.person_id`، که کاتب را هم دارد.
+    - آثار تازۀ شخص با `works.author_id` شمرده می‌شوند.
+    - ویرایش‌ها ردیف‌های `audit_logs` رکوردند، جز `create` و جز ویرایش‌های خود کاربر.
+  - **اعلان:** `Notice('desk.follows', …)` برای هر کاربر، با حداکثر ده سطر. گونۀ `desk.follows` در `config/notifications.php` برای همۀ کاربران است. پیش‌فرض‌هایش: database روشن، و mail، webpush و telegram خاموش.
+- **مسیرها (با `auth`):**
+  - `POST /my/desk/searches`؛ `PATCH`، `DELETE` و `POST …/seen` برای `/my/desk/searches/{search}`.
+  - `POST /my/desk/follows` (دنبال کردن یا برداشتنش با `type` و `id`)؛ `DELETE` و `POST …/seen` برای `/my/desk/follows/{follow}`.
+  - رکوردِ کاربر دیگر ۴۰۴ می‌دهد.
+- **`<x-bookmark>`:** برای اثر، شخص و کتابخانه دکمۀ «دنبال کن» را دارد. یک پرس‌وجوی تازه می‌افزاید، و اگر `news` پر باشد آن را پاک می‌کند.
+- **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
+- **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
+- **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.

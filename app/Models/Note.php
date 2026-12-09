@@ -22,6 +22,9 @@ class Note extends Model
 
     protected $guarded = ['id'];
 
+    /** The projects the note is in, as `Project::forItems()` gives them; set by the desk's loader, never saved. */
+    public array $projectList = [];
+
     protected function casts(): array
     {
         return ['pinned' => 'boolean'];
@@ -30,6 +33,12 @@ class Note extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    protected static function booted(): void
+    {
+        // a note deleted leaves its projects (step 14.564)
+        static::deleted(fn (self $note) => ProjectItem::where('itemable_type', self::class)->where('itemable_id', $note->id)->delete());
     }
 
     public function links(): HasMany
@@ -122,6 +131,7 @@ class Note extends Model
             'heading' => $this->heading(),
             'pinned' => $this->pinned,
             'updated' => \App\Support\Jalali::format($this->updated_at, 'long_time'),
+            'projects' => $this->projectList,
             'links' => $this->links->map(fn (NoteLink $l) => [
                 'id' => $l->id, 'title' => $l->title, 'url' => $l->row['url'] ?? null, 'origin' => $l->origin,
                 'type' => Bookmark::TYPES[$l->type()][1] ?? '',

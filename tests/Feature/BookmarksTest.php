@@ -57,20 +57,24 @@ class BookmarksTest extends TestCase
 
         $this->get(route('works.show', $work))->assertSee('نشان‌شده</span>', false);
 
-        $this->patchJson(route('desk.bookmarks.update', $id), ['folder' => '  رساله   دکتری '])
-            ->assertOk()->assertJson(['folder' => 'رساله دکتری']);
-        $this->getJson(route('desk.folders'))->assertExactJson(['رساله دکتری']);
+        $this->patchJson(route('desk.bookmarks.update', $id), ['status' => 'nope'])->assertStatus(422);
+        $this->patchJson(route('desk.bookmarks.update', $id), ['status' => 'to-see'])->assertOk()->assertJson(['status' => 'to-see']);
+        $project = $this->postJson(route('desk.projects.store'), ['title' => '  رساله   دکتری ', 'type' => 'bookmark', 'id' => $id])
+            ->assertOk()->assertJson(['title' => 'رساله دکتری'])->json('id');
 
         $this->get(route('desk', ['tab' => 'bookmarks']))->assertOk()->assertSee('اثر آزمایشی نشان')->assertSee('مؤلف آزمایشی نشان');
         $this->get(route('desk', ['tab' => 'bookmarks', 'q' => 'آزمایشی']))->assertSee('اثر آزمایشی نشان');
         $this->get(route('desk', ['tab' => 'bookmarks', 'q' => 'ناموجود']))->assertDontSee('اثر آزمایشی نشان');
         $this->get(route('desk', ['type' => 'person']))->assertDontSee('اثر آزمایشی نشان');
-        $this->get(route('desk', ['folder' => 'رساله دکتری']))->assertSee('اثر آزمایشی نشان');
-        $this->get(route('desk', ['folder' => '-']))->assertDontSee('اثر آزمایشی نشان');
+        $this->get(route('desk', ['project' => $project]))->assertSee('اثر آزمایشی نشان');
+        $this->get(route('desk', ['project' => '-']))->assertDontSee('اثر آزمایشی نشان');
+        $this->get(route('desk', ['status' => 'to-see']))->assertSee('اثر آزمایشی نشان');
+        $this->get(route('desk', ['status' => 'seen']))->assertDontSee('اثر آزمایشی نشان');
 
         $csv = $this->get(route('desk.export'))->assertOk()->streamedContent();
         $this->assertStringContainsString('اثر آزمایشی نشان', $csv);
         $this->assertStringContainsString('رساله دکتری', $csv);
+        $this->assertStringContainsString('باید دید', $csv);
 
         $this->deleteJson(route('desk.bookmarks.destroy', $id))->assertOk()->assertJson(['on' => false]);
         $this->assertSame(0, Bookmark::where('user_id', $user->id)->count());
@@ -83,7 +87,7 @@ class BookmarksTest extends TestCase
         $id = $this->actingAs($owner)->postJson(route('desk.bookmarks.store'), ['type' => 'work', 'id' => $work->id])->json('id');
 
         $other = $this->user();
-        $this->actingAs($other)->patchJson(route('desk.bookmarks.update', $id), ['folder' => 'x'])->assertNotFound();
+        $this->actingAs($other)->patchJson(route('desk.bookmarks.update', $id), ['status' => 'seen'])->assertNotFound();
         $this->deleteJson(route('desk.bookmarks.destroy', $id))->assertNotFound();
         $this->get(route('desk', ['tab' => 'bookmarks']))->assertOk()->assertDontSee('اثر آزمایشی نشان');
         $this->assertTrue(Bookmark::whereKey($id)->exists());
@@ -112,7 +116,9 @@ class BookmarksTest extends TestCase
         $one = $this->user();
         $two = $this->user();
         Bookmark::create(['user_id' => $one->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $a->id]);
-        Bookmark::create(['user_id' => $two->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $a->id, 'folder' => 'پوشه']);
+        $merged = Bookmark::create(['user_id' => $two->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $a->id, 'status' => 'seen']);
+        $project = \App\Models\Project::create(['user_id' => $two->id, 'title' => 'پروژه']);
+        $project->add($merged);
         Bookmark::create(['user_id' => $two->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $b->id]);
 
         EntityRedirect::recordRedirect('works', $a->id, $b->id);
@@ -120,7 +126,8 @@ class BookmarksTest extends TestCase
         $this->assertSame([$b->id], Bookmark::where('user_id', $one->id)->pluck('bookmarkable_id')->all());
         $kept = Bookmark::where('user_id', $two->id)->sole();
         $this->assertSame($b->id, $kept->bookmarkable_id);
-        $this->assertSame('پوشه', $kept->folder);
+        $this->assertSame('seen', $kept->status);
+        $this->assertSame([$kept->id], $project->items()->pluck('itemable_id')->all());
     }
 
     public function test_a_gone_record_stays_on_the_desk_by_its_title(): void
