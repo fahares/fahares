@@ -219,10 +219,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "خلاصه‌ احوال بانوبیگم مخاطب به ممتاز محل",
-    "language": "فارسی",
-    "transliteration": "xolāse-ye ahvāl-e bānū baygom moxātab be-momtāz mahall",
-    "method": "no_match"
+    "slug": "خلاصه-احوال-بانو-بیکم-مخاطب-بممتاز-محل-72942",
+    "method": "override",
+    "via_record": "manuscript_8905"
    }
   },
   {
@@ -697,12 +696,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Julia Tomasson (Introduction to Arabic Manuscript Studies)"
    },
    "work": {
-    "title": "تقویم البلدین",
-    "author_name": "عماد الدین اسماعیل بن الافضل علی الایوبی الشهیر بصاحب حماة",
-    "language": "عربی",
-    "transliteration": "taqwīm-ul buldān",
-    "key": "vhmml:3960",
-    "method": "no_match"
+    "slug": "taqwim-ul-buldan-v9-159",
+    "method": "override"
    }
   },
   {
@@ -956,12 +951,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "مثنوی بو علی قلندر",
-    "author_name": "بو علی قلندر",
-    "language": "فارسی",
-    "transliteration": "mas̲navī-ye bū ‘alī qalandar",
-    "key": "vhmml:8336",
-    "method": "no_match"
+    "slug": "مثنوی-قلندر-75427",
+    "method": "override",
+    "via_record": "manuscript_7119"
    }
   },
   {
@@ -1008,11 +1000,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "قصه چهار درویش",
-    "language": "فارسی",
-    "transliteration": "qesse-ye čahār darvīš",
-    "key": "vhmml:5561",
-    "method": "override"
+    "slug": "قصۀ-چهار-درویش-72255",
+    "method": "override",
+    "via_record": "manuscript_15567"
    }
   },
   {
@@ -1240,11 +1230,7 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "خورشید نامه",
-    "author_name": "خیال، میر محمد تقی",
-    "language": "فارسی",
-    "transliteration": "būstān-e xayāl. part 14",
-    "key": "vhmml:8516",
+    "slug": "bustan-e-xiyal-v6-285",
     "method": "override"
    }
   },
@@ -1313,12 +1299,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "ترجمهٔ قطب شاهی",
-    "author_name": "العاملی، بهاء الدین محمد بن حسین",
-    "language": "عربی و فارسی",
-    "transliteration": "tarjome-’e qotb-e šāhī",
-    "key": "vhmml:5566",
-    "method": "no_match"
+    "slug": "ترجمۀ-قطب-شاهی-ترجمۀ-اربعین-بهایی-71992",
+    "method": "override",
+    "via_record": "manuscript_13125"
    }
   },
   {
@@ -1373,12 +1356,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "جلد پنجم خورشید نامه",
-    "author_name": "خیال، میر محمد تقی",
-    "language": "فارسی",
-    "transliteration": "būstān-e xayāl",
-    "key": "vhmml:8516",
-    "method": "no_match"
+    "slug": "bustan-e-xiyal-v6-285",
+    "method": "override"
    }
   },
   {
@@ -1828,12 +1807,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "دیوان",
-    "author_name": "منوچهری دامغانی، ابو نجم احمد بن قوص",
-    "language": "فارسی",
-    "transliteration": "dīvān",
-    "key": "vhmml:8521",
-    "method": "no_title"
+    "slug": "d-e-manucehri-damqani-v15-1864",
+    "method": "override"
    }
   },
   {
@@ -2442,12 +2417,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "دیوان",
-    "author_name": "کلیم",
-    "language": "فارسی",
-    "transliteration": "dīvān",
-    "key": "vhmml:2965",
-    "method": "no_title"
+    "slug": "d-e-kalim-e-kasani-v15-1505",
+    "method": "override"
    }
   },
   {
@@ -2561,13 +2532,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "دیوان",
-    "author_name": "هلالی",
-    "author_slug": "helali-joqatayi-badr-od-din-14072",
-    "language": "فارسی",
-    "transliteration": "dīvān",
-    "key": "vhmml:2995",
-    "method": "no_title"
+    "slug": "d-e-helali-ye-joqatayi-v15-2202",
+    "method": "override"
    }
   },
   {
@@ -3044,13 +3010,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مرأة العارفین فی ملتمس زین العابدین",
-    "author_name": "صدر الدین القونوی، محمد بن إسحاق",
-    "author_slug": "sadr-od-din-quniyavi-mohammad-ebn-e-eshaq-411",
-    "language": "عربی",
-    "transliteration": "mir’āt-ul ‘ārifīn fī multamas zayn-il ‘ābidīn",
-    "key": "vhmml:8176",
-    "method": "no_match"
+    "slug": "mirat-ul-arifin-wa-muzhir-ul-kamilin-wa-moltames-u-zayn-ul-abidin-v28-1796",
+    "method": "override"
    }
   },
   {
@@ -3326,12 +3287,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "العضدیة",
-    "author_name": "عضد",
-    "language": "عربی",
-    "transliteration": "ādāb-ul baḥṯ",
-    "key": "vhmml:1620",
-    "method": "no_match"
+    "slug": "العضودیة-73402",
+    "method": "override",
+    "via_record": "manuscript_8766"
    }
   },
   {
@@ -3619,13 +3577,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الاول من تاریخ الوصاف",
-    "author_name": "الوصاف",
-    "author_slug": "vassaf-ol-hazra-abd-ol-lah-ebn-e-fazl-ol-lah-13404",
-    "language": "فارسی",
-    "transliteration": "tajzeyat-ol amsār va tazjeyat-ol a‘sār. part 1",
-    "key": "vhmml:4159",
-    "method": "no_match"
+    "slug": "tajziyat-ol-amsar-va-tazjiyat-ol-asar-v6-2369",
+    "method": "override"
    }
   },
   {
@@ -4400,13 +4353,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "نزهة اثنا عشریه",
-    "author_name": "کشمیری دهلوی، محمد بن عنایت احمد",
-    "author_slug": "kesmiri-dehlavimohammad-ebn-e-enayat-ahmad-71152",
-    "language": "فارسی",
-    "transliteration": "nozʹhe-’e es̲nā ‘ašarīye",
-    "key": "vhmml:8536",
-    "method": "no_match"
+    "slug": "نزهۀ-اثنا-عشریه-84661",
+    "method": "override",
+    "via_record": "manuscript_5013"
    }
   },
   {
@@ -4458,12 +4407,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مناقب مرتضی",
-    "author_name": "کشفی ترمذی، محمد صالح بن عبد الله",
-    "language": "فارسی",
-    "transliteration": "manāqeb-e mortazavī",
-    "key": "vhmml:8538",
-    "method": "no_match"
+    "slug": "manaqeb-e-mortazavi-v31-1836",
+    "method": "override"
    }
   },
   {
@@ -5004,12 +4949,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "کتاب التوحید وهو المجلد الثانی من کتاب بحار الانوار",
-    "author_name": "محمد المدعو بباقر ابن محمد الملقب بالتقی",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 2",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "override"
    }
   },
   {
@@ -6451,13 +6392,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "کشکول",
-    "author_name": "شیخ بهائی",
-    "author_slug": "seyx-e-bahai-moammad-ebn-e-oseyn-1750",
-    "language": "عربی و فارسی",
-    "transliteration": "al-kaškūl",
-    "key": "vhmml:3026",
-    "method": "no_title"
+    "slug": "kaskul-v26-671",
+    "method": "override"
    }
   },
   {
@@ -6794,12 +6730,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مودة القربی",
-    "author_name": "سید علی بن شهاب الدین بن محمد الهمذانی",
-    "language": "عربی",
-    "transliteration": "mawaddat-ul qurbá",
-    "key": "vhmml:8559",
-    "method": "no_match"
+    "slug": "al-mawadda-fi-l-qurba-v32-860",
+    "method": "override"
    }
   },
   {
@@ -7676,12 +7608,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "منتخب اللغات شاه جهانی",
-    "author_name": "عبد الرشید الحسینی المدنی",
-    "language": "عربی و فارسی",
-    "transliteration": "montaxab-ol loqāt",
-    "key": "vhmml:8580",
-    "method": "no_match"
+    "slug": "mn-ul-lugat-i-sahjahani-v31-2198",
+    "method": "override"
    }
   },
   {
@@ -8606,12 +8534,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "شارع النجاه فی ابواب العباد",
-    "author_name": "محمد باقر الداماد الحسینی",
-    "language": "فارسی",
-    "transliteration": "šāre‘-on najāt",
-    "key": "vhmml:8595",
-    "method": "no_match"
+    "slug": "sare-on-najat-fi-abvab-el-ebadat-v18-1889",
+    "method": "override"
    }
   },
   {
@@ -9248,13 +9172,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مهج الدعوات ومنهج العنایات",
-    "author_name": "ابو القسم علی بن موسی بن جعفر بن محمد الطاووس العلوی الفاطمی",
-    "author_slug": "ebn-e-tavus-ali-ebn-e-musa-7271",
-    "language": "عربی",
-    "transliteration": "muhaj-ud da‘awāt wa manhaj-ul ‘ibādāt",
-    "key": "vhmml:8512",
-    "method": "no_match"
+    "slug": "muhaj-ud-daawat-wa-manhaj-ul-ibadat-inayat-v32-1078",
+    "method": "override"
    }
   },
   {
@@ -9478,13 +9397,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "طوفان البکا",
-    "author_name": "جوهری، محمد ابراهیم بن محمد باقر",
-    "author_slug": "jowhari-mohammad-ebrahim-ebn-e-mohammad-baqer-12404",
-    "language": "فارسی",
-    "transliteration": "tūfān-ol bokā’",
-    "key": "vhmml:8602",
-    "method": "no_match"
+    "slug": "طوفان-البکاء-80870",
+    "method": "override",
+    "via_record": "manuscript_5409"
    }
   },
   {
@@ -9654,12 +9569,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "جامع الاسرار ومنبع الانوار",
-    "author_name": "الآملی، حیدر بن علی",
-    "language": "عربی",
-    "transliteration": "jāmi‘-ul asrār wa manba‘-ul anwār",
-    "key": "vhmml:8514",
-    "method": "no_match"
+    "slug": "jami-ul-asrar-wa-manba-ul-anwar-v9-1407",
+    "method": "override"
    }
   },
   {
@@ -9953,12 +9864,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "منتخب اللغات شاه جهانی",
-    "author_name": "عبد الرشید الحسینی المدنی التتوی",
-    "language": "عربی و فارسی",
-    "transliteration": "montaxab-ol loqāt",
-    "key": "vhmml:8580",
-    "method": "no_match"
+    "slug": "mn-ul-lugat-i-sahjahani-v31-2198",
+    "method": "override"
    }
   },
   {
@@ -10608,12 +10515,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "ترجمه قطبشاهی",
-    "author_name": "محمد العاملی",
-    "language": "عربی و فارسی",
-    "transliteration": "tarjome-’e qotb šāhī",
-    "key": "vhmml:5566",
-    "method": "no_match"
+    "slug": "ترجمۀ-قطب-شاهی-ترجمۀ-اربعین-بهایی-71992",
+    "method": "override",
+    "via_record": "manuscript_13125"
    }
   },
   {
@@ -10788,12 +10692,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "جلد سیوم خورشید نامه",
-    "author_name": "محمد تقی حسینی",
-    "language": "فارسی",
-    "transliteration": "būstān-e xayāl",
-    "key": "vhmml:8516",
-    "method": "no_match"
+    "slug": "bustan-e-xiyal-v6-285",
+    "method": "override"
    }
   },
   {
@@ -11127,12 +11027,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "بوستان خیال معز الدین نامه",
-    "author_name": "محمد تقی حسینی",
-    "language": "فارسی",
-    "transliteration": "būstān-e xayāl",
-    "key": "vhmml:8516",
-    "method": "no_match"
+    "slug": "bustan-e-xiyal-v6-285",
+    "method": "override"
    }
   },
   {
@@ -11570,13 +11466,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مطالب السؤال فی مناقب ال الرسول",
-    "author_name": "أبو سالم النصیبی، محمد بن طلحة",
-    "author_slug": "nasibi-mohammad-ebn-e-talhe-30775",
-    "language": "عربی",
-    "transliteration": "maṭālib-us su’ūl fī manāqib āl-ir rasūl",
-    "key": "vhmml:8332",
-    "method": "no_match"
+    "slug": "matalib-is-suul-fi-manaqib-i-al-ir-rasul-v29-1745",
+    "method": "override"
    }
   },
   {
@@ -12439,7 +12330,7 @@
     "language": "فارسی",
     "transliteration": "hay’at",
     "key": "vhmml:3685",
-    "method": "no_match"
+    "method": "author_differs"
    }
   },
   {
@@ -12879,13 +12770,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "الجوهر النضید فی شرح کتاب التجرید",
-    "author_name": "ابن المطهر الحلی، الحسن بن یوسف",
-    "author_slug": "allame-ye-helli-asan-e-bn-e-yusof-250",
-    "language": "عربی",
-    "transliteration": "al-jawhar-un naḍīd fī šarḥ kitāb-it tajrīd",
-    "key": "vhmml:4164",
-    "method": "no_match"
+    "slug": "al-jawhar-un-naid-fi-s-i-mantiq-it-tajrid-v11-242",
+    "method": "override"
    }
   },
   {
@@ -13932,13 +13818,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "ابصار الناظرین المستبصرین",
-    "author_name": "شیرازی دبیلی، عبد الوهاب بن عبد الرحمن",
-    "author_slug": "jazayeri-sirazi-mohammad-momen-ebn-e-mohammad-qasem-30917",
-    "language": "فارسی",
-    "transliteration": "ebsār-ol mostabserīn",
-    "key": "vhmml:12196",
-    "method": "no_match"
+    "slug": "absar-ol-mostabserin-v1-841",
+    "method": "override"
    }
   },
   {
@@ -14532,12 +14413,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "مصطلحات الشعرا",
-    "author_name": "سیالکوتی مَل وارستة لاهوری",
-    "language": "فارسی",
-    "transliteration": "mostalahāt-oš šo‘arā’",
-    "key": "vhmml:11448",
-    "method": "no_match"
+    "slug": "mostalahat-os-soara-v29-1642",
+    "method": "override"
    }
   },
   {
@@ -14587,13 +14464,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "الفین الفارق بین الصدق والمین",
-    "author_name": "ابن المطهر الحلی، الحسن بن یوسف",
-    "author_slug": "allame-ye-helli-asan-e-bn-e-yusof-250",
-    "language": "عربی",
-    "transliteration": "al-alfayn-ul fāriq bayn-iṣ ṣidq wa al-mayn",
-    "key": "vhmml:12142",
-    "method": "no_match"
+    "slug": "al-alfayn-al-fariq-bayn-as-sidq-wa-l-mayn-v4-1789",
+    "method": "override"
    }
   },
   {
@@ -14973,11 +14845,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "هدایة الفرقان ودرایة القران",
-    "language": "عربی",
-    "transliteration": "hidāyat-ul furqān wa dirāyat-ul qur’ān",
-    "key": "vhmml:12199",
-    "method": "no_match"
+    "slug": "hedayat-ol-furqan-wa-dirayat-ul-quran-v34-1631",
+    "method": "override"
    }
   },
   {
@@ -15095,12 +14964,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مقاله چهارم از کتاب سفینة النجاة",
-    "author_name": "قزوینی، علی اصغر بن محمد یوسف",
-    "language": "عربی و فارسی",
-    "transliteration": "safīnat-on najāt. part 4",
-    "key": "vhmml:12200",
-    "method": "no_match"
+    "slug": "safinat-on-najat-v18-756",
+    "method": "override"
    }
   },
   {
@@ -15959,12 +15824,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "سفینه النجات",
-    "author_name": "قزوینی، علی اصغر بن محمد یوسف",
-    "language": "عربی و فارسی",
-    "transliteration": "safīnat-on najāt. part 5",
-    "key": "vhmml:12200",
-    "method": "author_differs"
+    "slug": "safinat-on-najat-v18-756",
+    "method": "override"
    }
   },
   {
@@ -17020,13 +16881,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "کتاب الروضة من کتاب الکافی",
-    "author_name": "محمد ابن یعقوب الکلینی",
-    "author_slug": "koleyni-moammad-ebn-e-yaqub-3023",
-    "language": "عربی",
-    "transliteration": "kitāb-ul kāfī. kitāb-ir rawḍa",
-    "key": "vhmml:11235",
-    "method": "no_match"
+    "slug": "al-kafi-v25-1475",
+    "method": "override"
    }
   },
   {
@@ -17471,13 +17327,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "نزهه اثنا عشریه",
-    "author_name": "کشمیری دهلوی، محمد بن عنایت احمد",
-    "author_slug": "kesmiri-dehlavimohammad-ebn-e-enayat-ahmad-71152",
-    "language": "فارسی",
-    "transliteration": "nozʹhe-’e es̲nā ‘ašarīye",
-    "key": "vhmml:8536",
-    "method": "no_match"
+    "slug": "نزهۀ-اثنا-عشریه-84661",
+    "method": "override",
+    "via_record": "manuscript_5013"
    }
   },
   {
@@ -17784,13 +17636,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "نزهه اثنا عشریه",
-    "author_name": "کشمیری دهلوی، محمد بن عنایت احمد",
-    "author_slug": "kesmiri-dehlavimohammad-ebn-e-enayat-ahmad-71152",
-    "language": "فارسی",
-    "transliteration": "nozʹhe-’e es̲nā ‘ašarīye",
-    "key": "vhmml:8536",
-    "method": "no_match"
+    "slug": "نزهۀ-اثنا-عشریه-84661",
+    "method": "override",
+    "via_record": "manuscript_5013"
    }
   },
   {
@@ -18048,13 +17896,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "نزهه اثنا عشریه",
-    "author_name": "کشمیری دهلوی، محمد بن عنایت احمد",
-    "author_slug": "kesmiri-dehlavimohammad-ebn-e-enayat-ahmad-71152",
-    "language": "فارسی",
-    "transliteration": "nozʹhe-’e es̲nā ‘ašarīye",
-    "key": "vhmml:8536",
-    "method": "no_match"
+    "slug": "نزهۀ-اثنا-عشریه-84661",
+    "method": "override",
+    "via_record": "manuscript_5013"
    }
   },
   {
@@ -18442,13 +18286,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "دیوان",
-    "author_name": "حزین، محمد علی",
-    "author_slug": "hazin-mohammad-ali-ebn-e-abi-taleb-362",
-    "language": "فارسی",
-    "transliteration": "dīvān",
-    "key": "vhmml:11114",
-    "method": "no_title"
+    "slug": "d-e-hazin-e-lahiji-v15-284",
+    "method": "override"
    }
   },
   {
@@ -19217,13 +19056,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "نزهه اثنا عشریه",
-    "author_name": "کشمیری دهلوی، محمد بن عنایت احمد",
-    "author_slug": "kesmiri-dehlavimohammad-ebn-e-enayat-ahmad-71152",
-    "language": "فارسی",
-    "transliteration": "nozʹhe-’e es̲nā ‘ašarīye",
-    "key": "vhmml:8536",
-    "method": "no_match"
+    "slug": "نزهۀ-اثنا-عشریه-84661",
+    "method": "override",
+    "via_record": "manuscript_5013"
    }
   },
   {
@@ -21455,12 +21290,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "قانونچه فی الطب",
-    "author_name": "الجغمینی، محمود بن محمد",
-    "language": "عربی و فارسی",
-    "transliteration": "qānūnče fī-t tebb",
-    "key": "vhmml:4083",
-    "method": "no_match"
+    "slug": "al-qanunca-v24-1798",
+    "method": "override"
    }
   },
   {
@@ -21667,11 +21498,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "زائچه",
-    "author_name": "رامپوری، هدایت الله خان بن رفیع الله",
-    "language": "فارسی",
-    "transliteration": "horoscope for mohammad amīr hasan xān",
-    "method": "author_differs"
+    "slug": "zayece-ye-mohammad-amir-hasanxan-raje-e-mahmud-abad-v17-573",
+    "method": "override"
    }
   },
   {
@@ -21988,12 +21816,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "دیوان حافظ",
-    "author_name": "حافظ",
-    "language": "فارسی",
-    "transliteration": "dīvān-e hāfez",
-    "key": "vhmml:2861",
-    "method": "no_match"
+    "slug": "d-e-hafez-e-sirazi-v15-267",
+    "method": "override"
    }
   },
   {
@@ -23121,11 +22945,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "سورة الجن",
-    "language": "عربی",
-    "transliteration": "qur’an,-ul jinn 72",
-    "key": "vhmml:103",
-    "method": "no_match"
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "override"
    }
   },
   {
@@ -23252,13 +23073,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "شرح قطر الندی وبل الصدی",
-    "author_name": "ابن هشام، عبد الله بن یوسف",
-    "author_slug": "ebn-e-hesam-abd-ol-lah-ebn-e-yusof-9061",
-    "language": "عربی",
-    "transliteration": "šarḥ qaṭr-un nadá wa ball-uṣ ṣadá",
-    "key": "vhmml:2243",
-    "method": "no_match"
+    "slug": "s-u-qatr-in-nada-wa-ball-is-sada-v20-810",
+    "method": "override"
    }
   },
   {
@@ -24002,13 +23818,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "روضه الشهدا",
-    "author_name": "حسین الواعظ الکاشفی",
-    "author_slug": "kasefi-hoseyn-ebn-e-ali-931",
-    "language": "فارسی",
-    "transliteration": "ravzat-oš šohadā’",
-    "key": "vhmml:3548",
-    "method": "no_match"
+    "slug": "ravzat-os-sohada-v17-88",
+    "method": "override"
    }
   },
   {
@@ -24250,12 +24061,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "جلد اول از خورشید نامه",
-    "author_name": "خیال، میر محمد تقی",
-    "language": "فارسی",
-    "transliteration": "būstān-e xayāl",
-    "key": "vhmml:8516",
-    "method": "no_match"
+    "slug": "bustan-e-xiyal-v6-285",
+    "method": "override"
    }
   },
   {
@@ -24713,13 +24520,8 @@
     "acknowledgments": "Cataloged by Riwa Roukoz (Introduction to Arabic Manuscript Studies)"
    },
    "work": {
-    "title": "الکتاب الثالث من القانون",
-    "author_name": "بو علی سینا",
-    "author_slug": "ebn-e-sina-hoseyn-ebn-e-abd-ol-lah-821",
-    "language": "عربی",
-    "transliteration": "al-qānūn fī-ṭ ṭibb. part 3",
-    "key": "vhmml:1137",
-    "method": "no_match"
+    "slug": "al-qanun-fi-t-tibb-v24-1825",
+    "method": "override"
    }
   },
   {
@@ -24876,13 +24678,9 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "انس المرید و شمس المجالس",
-    "author_name": "الأنصاری الهروی، عبد الله بن محمد",
-    "author_slug": "ansari-abd-ol-lah-ebn-e-mohammad-3028",
-    "language": "فارسی",
-    "transliteration": "ons-ol morīd va šams-ol majāles",
-    "key": "vhmml:12222",
-    "method": "no_match"
+    "slug": "انیس-المریدین-وشمس-المجالس-76740",
+    "method": "override",
+    "via_record": "manuscript_541"
    }
   },
   {
@@ -25481,13 +25279,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "میزان طب",
-    "author_name": "محمد ارزانی المسمی بمحمد اکبر",
-    "author_slug": "sah-arzani-mohammad-akbar-ebn-e-mohammad-29021",
-    "language": "فارسی",
-    "transliteration": "mīzān-ot tebb",
-    "key": "vhmml:11652",
-    "method": "no_match"
+    "slug": "mizan-ot-tebb-v32-1263",
+    "method": "override"
    }
   },
   {
@@ -26000,13 +25793,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "التفسیر",
-    "author_name": "چرخی، یعقوب",
-    "author_slug": "carxi-yaqub-ebn-e-osman-10440",
-    "language": "عربی و فارسی",
-    "transliteration": "tafsīr. joz’ 30",
-    "key": "vhmml:11083",
-    "method": "author_differs"
+    "slug": "tafsir-e-carxi-v8-1727",
+    "method": "override"
    }
   },
   {
@@ -26111,12 +25899,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "الاثنا عشریة فی المواعظ العددیة",
-    "author_name": "العیناثی، محمد بن محمد",
-    "language": "عربی",
-    "transliteration": "al-iṯnā ‘ašarīya fī-l mawā‘iẓ-ul ‘adadīya",
-    "key": "vhmml:8490",
-    "method": "no_match"
+    "slug": "al-itna-asariyya-fi-l-mawaiz-il-adadiyya-v1-1276",
+    "method": "override"
    }
   },
   {
@@ -27271,12 +27055,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "النهایه فی غریب الحدیث والاثر",
-    "author_name": "مجد الدین ابو السعادات المبارک بن محمد بن عبد الکریم المعروف ببن الاثیر",
-    "language": "عربی",
-    "transliteration": "an-nihāya fī ġarīb-ul ḥadīṯ wa al-aṯar. part 1",
-    "key": "vhmml:2437",
-    "method": "no_match"
+    "slug": "an-nihaya-fi-garib-il-adi-wa-l-aar-v33-2156",
+    "method": "override"
    }
   },
   {
@@ -27330,13 +27110,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الثانی من النهایة",
-    "author_name": "ابن الاثیر",
-    "author_slug": "ebn-e-asir-mobarak-ebn-e-mohammad-22179",
-    "language": "عربی",
-    "transliteration": "an-nihāya fī ġarīb-ul ḥadīṯ wa al-aṯar. part 2",
-    "key": "vhmml:2437",
-    "method": "no_match"
+    "slug": "an-nihaya-fi-garib-il-adi-wa-l-aar-v33-2156",
+    "method": "override"
    }
   },
   {
@@ -27575,13 +27350,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "ذخیره خوارزم شاهی",
-    "author_name": "الجرجانی، إسماعیل بن حسن",
-    "author_slug": "jorjani-esmail-ebn-e-hasan-9193",
-    "language": "فارسی",
-    "transliteration": "z̲axīre-’e xvārazmšāhī",
-    "key": "vhmml:12260",
-    "method": "no_match"
+    "slug": "zaxire-ye-xarazmsahi-v16-78",
+    "method": "override"
    }
   },
   {
@@ -27916,13 +27686,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "الاسباب والعلامات",
-    "author_name": "نجیب الدین السمرقندی، محمد بن علی",
-    "author_slug": "samarqandi-mohammad-ebn-e-ali-4940",
-    "language": "عربی",
-    "transliteration": "al-asbāb wa al-‘alāmāt",
-    "key": "vhmml:12234",
-    "method": "no_match"
+    "slug": "al-asbab-wa-l-alamat-v3-450",
+    "method": "override"
    }
   },
   {
@@ -28327,13 +28092,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "الملل والنحل",
-    "author_name": "الشهرستانی، محمد بن عبد الکریم",
-    "author_slug": "sahrestanimohammad-ebn-e-abd-ol-karim-61028",
-    "language": "عربی",
-    "transliteration": "al-milal wa an-niḥal",
-    "key": "vhmml:3528",
-    "method": "no_match"
+    "slug": "al-milal-wa-n-nial-v31-1219",
+    "method": "override"
    }
   },
   {
@@ -28554,12 +28314,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "تجزیه الامصار تزجیه الآعصار المشتهر بتاریخ الوصاف",
-    "author_name": "عبد الله بن فضل الله",
-    "language": "فارسی",
-    "transliteration": "tajzeyat-ol amsār va tazjeyat-ol a‘sār. part 3",
-    "key": "vhmml:4159",
-    "method": "no_match"
+    "slug": "tajziyat-ol-amsar-va-tazjiyat-ol-asar-v6-2369",
+    "method": "override"
    }
   },
   {
@@ -29600,11 +29356,7 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "خلاصة الحکمه",
-    "author_name": "عقیلی علوی شیرازی، محمد حسین بن محمد هادی",
-    "language": "فارسی",
-    "transliteration": "xolāsat-ol hekme",
-    "key": "vhmml:12282",
+    "slug": "xolasat-ol-hekma-v13-2033",
     "method": "override"
    }
   },
@@ -29649,12 +29401,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "معرفت المذاهب",
-    "author_name": "غزالی، محمود طاهر، نظام",
-    "language": "فارسی",
-    "transliteration": "me‘refat-ol maz̲āheb",
-    "key": "vhmml:12283",
-    "method": "no_match"
+    "slug": "marefat-ol-mazaheb-v30-971",
+    "method": "override"
    }
   },
   {
@@ -29973,12 +29721,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "ذو الفقار",
-    "author_name": "السید دلدار علی",
-    "language": "فارسی",
-    "transliteration": "z̲ū-l feqār",
-    "key": "vhmml:11351",
-    "method": "no_match"
+    "slug": "zo-l-faqar-v16-302",
+    "method": "override"
    }
   },
   {
@@ -30302,13 +30046,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "دستور شکرف",
-    "author_name": "بیغم، بهوپت رای",
-    "author_slug": "biqam-behupat-ray-10467",
-    "language": "فارسی",
-    "transliteration": "dastūr-e šegarf",
-    "key": "vhmml:12288",
-    "method": "no_match"
+    "slug": "dastur-e-segerf-v14-1557",
+    "method": "override"
    }
   },
   {
@@ -30360,13 +30099,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الثانی من الوصاف",
-    "author_name": "وصاف",
-    "author_slug": "vassaf-ol-hazra-abd-ol-lah-ebn-e-fazl-ol-lah-13404",
-    "language": "فارسی",
-    "transliteration": "tajzeyat-ol amsār va tazjeyat-ol a‘sār. part 2",
-    "key": "vhmml:4159",
-    "method": "no_match"
+    "slug": "tajziyat-ol-amsar-va-tazjiyat-ol-asar-v6-2369",
+    "method": "override"
    }
   },
   {
@@ -30492,12 +30226,9 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "تاریخ دلگشای شمشیر خانی",
-    "author_name": "توکل بیک ولد تولک بیک شاهزاده",
-    "language": "فارسی",
-    "transliteration": "tārīx-e del-gošā-ye šamšīr xānī",
-    "key": "vhmml:11084",
-    "method": "no_match"
+    "slug": "تاریخ-دلکشای-شمشیر-خانی-75799",
+    "method": "override",
+    "via_record": "manuscript_316"
    }
   },
   {
@@ -30618,12 +30349,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "رسالة المکاتیب فی رویة الثعالب و الغرابیب",
-    "author_name": "مولانا مولوی حیدر علی",
-    "language": "فارسی",
-    "transliteration": "ravīyat-os s̲e‘āleb va-l qarābīb fī enšā’-ol makātīb",
-    "key": "vhmml:8557",
-    "method": "no_match"
+    "slug": "r-ol-makatib-fi-royat-es-saaleb-va-l-qarbyb-v16-1602",
+    "method": "override"
    }
   },
   {
@@ -31872,13 +31599,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "الکتاب الرابع من القانون",
-    "author_name": "ابن سینا",
-    "author_slug": "ebn-e-sina-hoseyn-ebn-e-abd-ol-lah-821",
-    "language": "عربی",
-    "transliteration": "al-qānūn fī-ṭ ṭibb. part 4",
-    "key": "vhmml:1137",
-    "method": "no_match"
+    "slug": "al-qanun-fi-t-tibb-v24-1825",
+    "method": "override"
    }
   },
   {
@@ -33846,12 +33568,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "قابوس نامه",
-    "author_name": "عنصر المعالی کیکاوس بن اسکندر بن قابوس بن وشمکیر",
-    "language": "فارسی",
-    "transliteration": "qābūsnāme",
-    "key": "vhmml:3296",
-    "method": "no_match"
+    "slug": "qabus-name-v24-1624",
+    "method": "override"
    }
   },
   {
@@ -34007,12 +33725,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مشکواة الانوار",
-    "author_name": "مجلسی، محمد باقر بن محمد تقی",
-    "language": "فارسی",
-    "transliteration": "meškāt-ol anvār",
-    "key": "vhmml:12332",
-    "method": "no_match"
+    "slug": "meskat-ol-anvar-v29-1160",
+    "method": "override"
    }
   },
   {
@@ -35089,12 +34803,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "اشکال تاسیس فی العلم الهندسه",
-    "author_name": "مولی السید شمس الدین سمرقندی",
-    "language": "عربی",
-    "transliteration": "aškāl-ut ta’sīs",
-    "key": "vhmml:8416",
-    "method": "no_match"
+    "slug": "askal-ut-tasis-v3-1638",
+    "method": "override"
    }
   },
   {
