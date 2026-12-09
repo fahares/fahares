@@ -20,11 +20,11 @@ until it is whole.
 - In a public template, show numbers with `Num::digits` / `Num::num` and the site's own dates with `@jdate` or
   `LocalDate::format`, not `Fa::` or `Jalali::`: a test fails on those. `Fa` and `Jalali` stay for keys, index fields,
   stored data, commands and the panel.
-- In a template whose text is already wrapped (`works/show`, `layouts/app`; the list grows), write new interface text as
+- In a template whose text is already wrapped (`works/show`, `manuscripts/show`, `layouts/app` and the components they include; the list grows), write new interface text as
   `{{ __('متن فارسی') }}`, a sentence with a name or number in it as `__('… :name …', [...])` or
   `trans_choice(':count …', $n, ['count' => Num::num($n)])`, and add its Arabic to `lang/ar.json`.
   `scripts/dev/i18n-keys --missing` lists what has no Arabic yet, and `TranslationsTest` fails on it. The terms are in
-  `docs/plans/i18n-glossary.md`.
+  `docs/plans/i18n-glossary.md`. `scripts/dev/i18n-left <template>` lists the lines of a template that still hold bare Persian text.
 - Data (titles, names, a cataloguer's text, source text) is never wrapped or translated.
 
 ## Jalali dates

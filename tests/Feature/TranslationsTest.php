@@ -6,13 +6,13 @@ use App\Models\Work;
 use Tests\TestCase;
 
 /**
- * Step 14.563: the interface strings (backlog item 138). The Persian text is the key, so Persian needs no file; every
+ * Steps 14.563 and 14.568: the interface strings (backlog item 138). The Persian text is the key, so Persian needs no file; every
  * other language's lang/<code>.json must have each key the code asks for.
  */
 class TranslationsTest extends TestCase
 {
     /** Keys the code builds at run time, which the scan below cannot see */
-    private const DYNAMIC = ['ص', 'ستون', 'فهارس'];
+    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک'];
 
     /** @return array<int, string> the Persian-text keys of __('…'), trans_choice('…') and @lang('…') in the code */
     private function keys(): array
@@ -120,5 +120,24 @@ class TranslationsTest extends TestCase
         // the data is not translated
         $ar->assertSee('کتاب ترجمه آزمایشی')->assertSee('الحمد لله');
         $ar->assertSee('<title>کتاب ترجمه آزمایشی | فهارس</title>', false);
+    }
+
+    public function test_the_manuscript_page_is_arabic_under_the_prefix(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        $work = Work::create(['primary_title' => 'کتاب ترجمه آزمایشی', 'clean_title' => 'کتاب ترجمه آزمایشی', 'slug' => 'tr-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1]);
+        $manuscript = \App\Models\Manuscript::create(['work_id' => $work->id, 'library' => 'کتابخانۀ آزمایشی', 'city' => 'قم',
+            'shelfmark' => '1234', 'copy_date_text' => '1100', 'copy_date_year' => 1100, 'scribe_name' => 'محمد بن علی', 'folio_count' => 120]);
+        $key = rawurlencode($manuscript->getRouteKey());
+
+        $fa = $this->get('/manuscripts/' . $key)->assertOk();
+        $fa->assertSee('شناسنامۀ نسخۀ خطی')->assertSee('تاریخ کتابت')->assertDontSee('بطاقة النسخة الخطية');
+
+        $ar = $this->get('/ar/manuscripts/' . $key)->assertOk();
+        $ar->assertSee('بطاقة النسخة الخطية')->assertSee('تاريخ النسخ')->assertSee('الناسخ');
+        $ar->assertDontSee('شناسنامۀ نسخۀ خطی')->assertDontSee('مشارکت در این صفحه');
+        // the data is not translated
+        $ar->assertSee('کتابخانۀ آزمایشی')->assertSee('محمد بن علی');
     }
 }

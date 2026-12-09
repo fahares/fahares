@@ -11,5 +11,5 @@
             @if($reason['url'])<a href="{{ $reason['url'] }}" class="underline hover:text-cinnabar">{{ Num::digits($reason['title']) }}</a>@endif
         </div>
     @endforeach
-    <div>این تاریخ در فهرست‌ها نیامده و از روی تاریخ‌های ثبت‌شدۀ آثار، اشخاص و نسخه‌های مرتبط حساب شده است.</div>
+    <div>{{ __('این تاریخ در فهرست‌ها نیامده و از روی تاریخ‌های ثبت‌شدۀ آثار، اشخاص و نسخه‌های مرتبط حساب شده است.') }}</div>
 </div>

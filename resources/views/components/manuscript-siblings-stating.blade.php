@@ -11,17 +11,17 @@
     $names = function ($same) use ($link) {
         $links = $same->take(6)->map($link)->all();
         if ($same->count() > 6) {
-            return implode('، ', $links) . ' و ' . Num::num($same->count() - 6) . ' رسالۀ دیگر';
+            return trans_choice(':list و :count رسالۀ دیگر', $same->count() - 6, ['list' => implode('، ', $links), 'count' => Num::num($same->count() - 6)]);
         }
         $last = array_pop($links);
 
-        return $links ? implode('، ', $links) . ' و ' . $last : $last;
+        return $links ? __(':list و :last', ['list' => implode('، ', $links), 'last' => $last]) : $last;
     };
     $parts = $groups->take(4)->map(fn ($same) => '<span class="text-ink">' . e(Num::digits($same->first()->{$field})) . '</span> (' . $names($same) . ')')->implode('؛ ');
 @endphp
 @if($groups->isNotEmpty())
     <span class="block text-[12px] text-muted mt-0.5" data-siblings-stating="{{ $field }}">
-        {{ $what }} رساله‌های دیگر این مجموعه: {!! $parts !!}
-        @if($groups->count() > 4)<a href="#collection" class="text-cinnabar hover:underline">و {{ Num::num($groups->count() - 4) }} {{ $field === 'copy_place' ? 'محل' : 'تاریخ' }} دیگر</a>@endif
+        {!! __(':what رساله‌های دیگر این مجموعه: :parts', ['what' => e($what), 'parts' => $parts]) !!}
+        @if($groups->count() > 4)<a href="#collection" class="text-cinnabar hover:underline">{{ __('و :n :what دیگر', ['n' => Num::num($groups->count() - 4), 'what' => $field === 'copy_place' ? __('محل') : __('تاریخ')]) }}</a>@endif
     </span>
 @endif

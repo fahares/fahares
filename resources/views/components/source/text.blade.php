@@ -15,11 +15,11 @@
     $long = ! $workText && mb_strlen((string) $entryText . $copyText) > 700;
     $field = $entry->suggestionField();
     // the copy's row in the Fankha entry its record was made from
-    $address = $entry->placeLabel() . ($entry->is_primary && $record instanceof \App\Models\Manuscript && $entry->entry_number ? Num::digits('، ردیف ' . $entry->entry_number) : '')
+    $address = $entry->placeLabel() . ($entry->is_primary && $record instanceof \App\Models\Manuscript && $entry->entry_number ? Num::digits('، ' . __('ردیف') . ' ' . $entry->entry_number) : '')
         . ($entry->itemLabel() ? '، ' . $entry->itemLabel() : '');
     // a printed catalogue's or bibliography's text in Persian digits; Fankha's as the corpus has it
     // the edit mode fixes the digitisation of this text in place (backlog items 62 and 67, phase 3): the columns it has
-    $textEditor = \App\Support\EditMode::editor('source_entry', $entry, array_values(array_filter(['entry_text', 'copy_text'], fn ($c) => filled($entry->{$c}))) ?: ['entry_text'], 'متن مأخذ: ' . $entry->textTitle());
+    $textEditor = \App\Support\EditMode::editor('source_entry', $entry, array_values(array_filter(['entry_text', 'copy_text'], fn ($c) => filled($entry->{$c}))) ?: ['entry_text'], __('متن مأخذ:') . ' ' . $entry->textTitle());
     $digits = fn (?string $t) => in_array($entry->source?->kind, [\App\Models\Source::KIND_LIBRARY_CATALOGUE, \App\Models\Source::KIND_BIBLIOGRAPHY], true) ? Num::digits($t) : $t;
 @endphp
 <x-ui.source-text data-source-text data-edit-block data-machine-item="{{ $entry->reviewKey() }}" :title="$entry->textTitle()" :address="$address"
@@ -28,14 +28,14 @@
     @if($entry->isAwaitingReview() && ($field || $entry->source_item_id))
         <x-slot:badge>
             <x-ui.machine-badge
-                :text="$entry->source_item_id ? $entry->machineNote() : 'این متن را هوشواره با تطبیق شمارۀ نسخه از چاپ فهرست برداشته و هنوز به دست انسان بازبینی نشده است.'"
-                report-label="گزارش نشانی نادرست"
+                :text="$entry->source_item_id ? $entry->machineNote() : __('این متن را هوشواره با تطبیق شمارۀ نسخه از چاپ فهرست برداشته و هنوز به دست انسان بازبینی نشده است.')"
+                report-label="{{ __('گزارش نشانی نادرست') }}"
                 :report="$field ? ['field' => $field] : null" :review="$entry->badgeReview()" />
         </x-slot:badge>
     @endif
     @if($textEditor)
         <div x-show="$store.edit.on" x-cloak class="flex items-center justify-end gap-1.5 mb-2 text-xs text-muted" data-source-text-edit>
-            خطای دیجیتال‌سازی را همین‌جا اصلاح کنید <x-edit.pencil :editor="$textEditor" />
+            {{ __('خطای دیجیتال‌سازی را همین‌جا اصلاح کنید') }} <x-edit.pencil :editor="$textEditor" />
         </div>
     @endif
     <x-source.stale-text :entry="$entry" />
@@ -43,7 +43,7 @@
         <div x-data="{ more: false }" class="relative" data-fankha-work-text>
             <div :class="more ? '' : 'max-h-48 overflow-hidden'" class="whitespace-pre-line" data-copy>{{ $digits($workText) }}</div>
             <div x-show="! more" class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent flex items-end justify-center">
-                <button type="button" @click="more = true" class="text-xs font-semibold text-cinnabar hover:underline cursor-pointer">نمایش کامل متن کتاب‌شناسی</button>
+                <button type="button" @click="more = true" class="text-xs font-semibold text-cinnabar hover:underline cursor-pointer">{{ __('نمایش کامل متن کتاب‌شناسی') }}</button>
             </div>
         </div>
         @if(($entry->entry_number ?? 1) > 1)

@@ -13,9 +13,9 @@
 @if($type && ! $user)
     <a href="{{ route('desk.add', ['type' => $type, 'id' => $record->getKey(), 'page' => $page ?: null]) }}" rel="nofollow"
        {{ $attributes->merge(['class' => 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition']) }}
-       title="برای نشان‌گذاری وارد شوید" data-bookmark>
+       title="{{ __('برای نشان‌گذاری وارد شوید') }}" data-bookmark>
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/></svg>
-        <span>نشان بگذار</span>
+        <span>{{ __('نشان بگذار') }}</span>
     </a>
 @elseif($type)
     <div {{ $attributes->merge(['class' => 'relative inline-flex items-center gap-1']) }} data-bookmark
@@ -45,7 +45,7 @@
                         const b = await this.send(@js(route('desk.bookmarks.store')), 'POST', { type: @js($type), id: @js($record->getKey()), page: @js($page ?: null) });
                         Object.assign(this, { on: true, id: b.id, note: b.note ?? '', folder: b.folder ?? '' });
                     }
-                } catch (e) { alert('نشان ذخیره نشد؛ دوباره بکوشید.'); }
+                } catch (e) { alert('{{ __('نشان ذخیره نشد؛ دوباره بکوشید.') }}'); }
                 this.busy = false;
             },
             async details() {
@@ -61,35 +61,35 @@
                     this.note = b.note ?? ''; this.folder = b.folder ?? '';
                     if (this.folder && ! this.folders.includes(this.folder)) this.folders.push(this.folder);
                     this.saved = true; setTimeout(() => { this.saved = false; this.open = false }, 900);
-                } catch (e) { alert('یادداشت ذخیره نشد؛ دوباره بکوشید.'); }
+                } catch (e) { alert('{{ __('یادداشت ذخیره نشد؛ دوباره بکوشید.') }}'); }
                 this.busy = false;
             },
          }">
         <button type="button" @click="toggle()" :disabled="busy" :aria-pressed="on.toString()"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs transition disabled:opacity-60"
                 :class="on ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:border-gold hover:text-cinnabar'"
-                :title="on ? 'برداشتن نشان از میز کار' : 'افزودن به میز کار'">
+                :title="on ? '{{ __('برداشتن نشان از میز کار') }}' : '{{ __('افزودن به میز کار') }}'">
             <svg class="w-3.5 h-3.5" :fill="on ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/></svg>
-            <span x-text="on ? 'نشان‌شده' : 'نشان بگذار'">{{ $mark ? 'نشان‌شده' : 'نشان بگذار' }}</span>
+            <span x-text="on ? '{{ __('نشان‌شده') }}' : '{{ __('نشان بگذار') }}'">{{ $mark ? __('نشان‌شده') : __('نشان بگذار') }}</span>
         </button>
         <button type="button" x-show="on" x-cloak @click="details()" class="px-2 py-1 rounded-full text-[11px] text-muted hover:text-cinnabar transition"
-                :class="(note || folder) && 'text-ink'" title="یادداشت و پوشۀ این نشان">
-            <span x-text="folder ? '📁 ' + folder : (note ? 'یادداشت' : 'یادداشت و پوشه')"></span>
+                :class="(note || folder) && 'text-ink'" title="{{ __('یادداشت و پوشۀ این نشان') }}">
+            <span x-text="folder ? '📁 ' + folder : (note ? '{{ __('یادداشت') }}' : '{{ __('یادداشت و پوشه') }}')"></span>
         </button>
         <div x-show="open" x-cloak x-transition @click.outside="open = false" @keydown.escape.window="open = false"
              class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-72 p-3 rounded-xl border border-line-strong bg-surface shadow-xl text-right space-y-2">
-            <label class="block text-[11px] text-muted">پوشه
-                <input type="text" x-model="folder" maxlength="80" list="bookmark-folders" placeholder="بی پوشه"
+            <label class="block text-[11px] text-muted">{{ __('پوشه') }}
+                <input type="text" x-model="folder" maxlength="80" list="bookmark-folders" placeholder="{{ __('بی پوشه') }}"
                        class="mt-1 w-full rounded-lg border border-line-strong bg-paper px-2 py-1.5 text-sm text-ink">
             </label>
             <datalist id="bookmark-folders"><template x-for="f in folders || []" :key="f"><option :value="f"></option></template></datalist>
-            <label class="block text-[11px] text-muted">یادداشت خصوصی
+            <label class="block text-[11px] text-muted">{{ __('یادداشت خصوصی') }}
                 <textarea x-model="note" maxlength="2000" rows="3" class="mt-1 w-full rounded-lg border border-line-strong bg-paper px-2 py-1.5 text-sm text-ink leading-relaxed"></textarea>
             </label>
             <div class="flex items-center justify-between gap-2">
-                <a href="{{ route('desk') }}" class="text-[11px] text-muted hover:text-cinnabar">میز کار ←</a>
+                <a href="{{ route('desk') }}" class="text-[11px] text-muted hover:text-cinnabar">{{ __('میز کار ←') }}</a>
                 <button type="button" @click="save()" :disabled="busy" class="px-3 py-1 rounded-full bg-cinnabar text-white text-xs font-bold disabled:opacity-60">
-                    <span x-text="saved ? 'ذخیره شد' : 'ذخیره'">ذخیره</span>
+                    <span x-text="saved ? '{{ __('ذخیره شد') }}' : '{{ __('ذخیره') }}'">{{ __('ذخیره') }}</span>
                 </button>
             </div>
         </div>

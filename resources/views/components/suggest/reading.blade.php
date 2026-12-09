@@ -12,19 +12,19 @@
 <div x-data="{ open: true }" class="space-y-1.5">
     <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         @if($chosen)
-            <span class="inline-block size-2.5 rounded-full bg-emerald-500 shrink-0 self-center" title="مقدار منتخب" aria-label="مقدار منتخب" role="img"></span>
+            <span class="inline-block size-2.5 rounded-full bg-emerald-500 shrink-0 self-center" title="{{ __('مقدار منتخب') }}" aria-label="{{ __('مقدار منتخب') }}" role="img"></span>
         @else
             <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold {{ $tones[$tone] }}">{{ $tag }}</span>
         @endif
         <span class="font-bold text-ink whitespace-pre-line">{{ $value ?? $s->display_value }}</span>
     </div>
     <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[11px] text-muted">
-        <span>{{ $s->standing === 'edit' ? 'ویرایش به پیشنهاد' : 'قائل:' }} <strong class="text-ink">{{ $s->credit_name ?: 'یکی از پژوهشگران' }}</strong></span>
+        <span>{{ $s->standing === 'edit' ? __('ویرایش به پیشنهاد') : __('قائل:') }} <strong class="text-ink">{{ $s->credit_name ?: __('یکی از پژوهشگران') }}</strong></span>
         @if($s->reviewed_at)
             <span>· @jdate($s->reviewed_at, 'long')</span>
         @endif
         @if($s->rationale_citation)
-            <button type="button" @click="open = !open" class="font-bold text-cinnabar hover:underline cursor-pointer" x-text="open ? 'بستن مستند' : 'مستند'">بستن مستند</button>
+            <button type="button" @click="open = !open" class="font-bold text-cinnabar hover:underline cursor-pointer" x-text="open ? '{{ __('بستن مستند') }}' : '{{ __('مستند') }}'">{{ __('بستن مستند') }}</button>
         @endif
     </div>
     @if($s->rationale_citation)
@@ -32,12 +32,12 @@
     @endif
     {{-- An edit is the value the record shows now, so its line in the history says what it replaced (step 14.422) --}}
     @if($s->standing === 'edit' && filled($s->current_value) && trim((string) $s->current_value) !== trim((string) $s->display_value))
-        <p class="text-xs text-ink/80 leading-relaxed whitespace-pre-line break-words" data-before-edit><span class="font-bold text-muted">پیش از ویرایش:</span> {{ $s->current_value }}</p>
+        <p class="text-xs text-ink/80 leading-relaxed whitespace-pre-line break-words" data-before-edit><span class="font-bold text-muted">{{ __('پیش از ویرایش:') }}</span> {{ $s->current_value }}</p>
     @endif
     @if($s->standing === 'superseded' && $s->supersededBy)
-        <p class="text-[11px] text-muted">جای خود را به قول «{{ \Illuminate\Support\Str::limit($s->supersededBy->display_value, 80) }}» داد.</p>
+        <p class="text-[11px] text-muted">{{ __('جای خود را به قول «:value» داد.', ['value' => \Illuminate\Support\Str::limit($s->supersededBy->display_value, 80)]) }}</p>
     @endif
     @if($s->public_note)
-        <p class="text-xs text-ink/80 leading-relaxed whitespace-pre-line break-words"><span class="font-bold text-muted">یادداشت داور:</span> {!! $linkify($s->public_note) !!}</p>
+        <p class="text-xs text-ink/80 leading-relaxed whitespace-pre-line break-words"><span class="font-bold text-muted">{{ __('یادداشت داور:') }}</span> {!! $linkify($s->public_note) !!}</p>
     @endif
 </div>

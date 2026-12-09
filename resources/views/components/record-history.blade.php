@@ -6,7 +6,7 @@
 @endphp
 @if($history->isNotEmpty())
 {{-- data-edit-refresh: the edit mode puts it back in place after an edit, the placeholder below when empty (step 14.466) --}}
-<x-ui.section id="correction-history" title="تاریخچۀ اصلاحات" :count="$history->count()" x-data="{ all: false }" data-edit-refresh="history">
+<x-ui.section id="correction-history" title="{{ __('تاریخچۀ اصلاحات') }}" :count="$history->count()" x-data="{ all: false }" data-edit-refresh="history">
     <ol class="space-y-2.5 text-sm leading-7">
         @foreach($history as $i => $item)
             @php $c = $item['contributor']; @endphp
@@ -20,7 +20,7 @@
                         ? '<a href="' . e($url) . '" class="' . $class . '">' . e($label) . '</a>'
                         : '<span class="' . $class . '">' . e($label) . '</span>';
                     // a reading a merge kept has no submitter: the sentence names the catalogue itself (step 14.74)
-                    $sentence = ($machine ? '' : e($c['kind'] === 'staff' ? 'به دست ' : 'به پیشنهاد ')
+                    $sentence = ($machine ? '' : e($c['kind'] === 'staff' ? __('به دست') . ' ' : __('به پیشنهاد') . ' ')
                         . $link($c['name'], $c['url'], $c['url'] ? 'font-bold text-ink hover:text-cinnabar' : ($c['kind'] === 'credited' ? 'font-bold text-ink' : 'font-bold text-muted')) . '، ')
                         . collect($item['line'])->map(fn ($part) => is_array($part)
                             ? $link($part['label'], $part['url'], $part['url'] ? 'font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition' : 'font-semibold')
@@ -43,7 +43,7 @@
     </ol>
     @if($history->count() > $shown)
         <button type="button" x-show="! all" @click="all = true" class="mt-3 text-xs font-bold text-cinnabar hover:underline cursor-pointer">
-            نمایش همه ({{ \App\Support\Num::num($history->count()) }})
+            {{ __('نمایش همه (:n)', ['n' => \App\Support\Num::num($history->count())]) }}
         </button>
     @endif
 </x-ui.section>

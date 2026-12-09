@@ -13,7 +13,7 @@
                         <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                             <a href="{{ $row['url'] }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ $mentions->count() > 1 ? '' : $source . '، ' }}{{ $row['place'] }}</a>
                             @if($row['entry'])
-                                <span class="text-xs text-muted">مدخل <a href="{{ $row['entry']->url() }}" class="font-naskh text-ink hover:text-cinnabar">{{ $row['entry']->title }}</a></span>
+                                <span class="text-xs text-muted">{{ __('مدخل') }} <a href="{{ $row['entry']->url() }}" class="font-naskh text-ink hover:text-cinnabar">{{ $row['entry']->title }}</a></span>
                             @endif
                         </div>
                         <p class="mt-1 font-naskh text-[15px] leading-loose text-muted">…{{ \App\Support\Num::digits($row['before']) }} <mark class="bg-transparent text-ink font-bold">{{ \App\Support\Num::digits($row['name']) }}</mark> {{ \App\Support\Num::digits($row['after']) }}…</p>
