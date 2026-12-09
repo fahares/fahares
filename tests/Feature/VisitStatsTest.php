@@ -90,6 +90,9 @@ class VisitStatsTest extends TestCase
 
     public function test_a_tag_sent_again_counts_once_and_an_old_tag_not_at_all(): void
     {
+        // The test travels past TAG_LIFETIME; from noon the day does not change on the way (it failed between 23:29 and
+        // midnight Tehran time, when the nonce file of «today» was written the day before)
+        $this->travelTo(now(PageViews::TIMEZONE)->setTime(12, 0));
         $library = $this->library();
         $page = route('libraries.show', $library);
         $open = fn () => $this->tag($this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders(self::BROWSER)->get($page));

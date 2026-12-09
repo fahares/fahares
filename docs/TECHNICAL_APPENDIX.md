@@ -17464,6 +17464,34 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
 
+### گام ۱۴.۵۷۰: لنگر متن (`TextAnchor`)، `reading_items`، `ReadingController` و `CompareController`
+- **migration ‏`2026_12_09_500001`:**
+  - به `note_links` این ستون‌ها افزوده شد: `quote` (۱۰۰۰)، `prefix` و `suffix` (۶۴؛ حداکثر ۳۲ نویسۀ تاشده پیش و پس از تکه)، و `lost`.
+  - `reading_items`: `user_id`، `readable_type`/`readable_id` (`SourceVolume` با `page`، یا `SourceItem`)، `title`، `position`، `read_at`. کلید یکتا روی (کاربر، رکورد، صفحه).
+- **تا کردن متن:**
+  - `App\Support\TextAnchor::fold()` و `foldChar()` در `resources/js/text-anchor.js` باید یکسان بمانند.
+  - تنها حرف و رقم می‌ماند: `ي ى`←`ی`، `ك`←`ک`، `أ إ آ ٱ`←`ا`، `ة ۀ`←`ه`، و رقم‌های فارسی و عربی←لاتین.
+  - اعراب، کشیده (`\p{Lm}`)، فاصله، نیم‌فاصله و نشانه‌گذاری کنار می‌روند.
+- **پیدا کردن جای تکه در مرورگر:**
+  - متن تاشدۀ ریشه با جدول «گره متنی و جای نویسه» ساخته می‌شود. ریشه در صفحۀ منبع `[data-printed-page] .book-sheet__body` است، و در مدخل پدر `[data-copy]`.
+  - از میان جاهایی که نقل در آن آمده، جایی برگزیده می‌شود که بیشترین پیشوند و پسوند مشترک را با `prefix` و `suffix` دارد. سپس هر گره متنی درون بازه در یک `<mark class="desk-mark">` پیچیده می‌شود.
+  - تکه‌ای که پیدا نشود در فهرست «پیدا نشد» می‌آید.
+  - `#note-{id}` در نشانی، تکۀ آن یادداشت را به میان صفحه می‌آورد.
+- **`<x-text-notes>`:** `<x-bookmark>` آن را برای `source-page` و `source-item` می‌گذارد. یک پرس‌وجو دارد. یادداشت با `POST desk.notes.store` و `anchor: {quote, prefix, suffix}` ساخته می‌شود. لنگر تنها برای منبع پذیرفته است، و نقلِ بی‌حرف ۴۲۲ می‌دهد.
+- **`desk:check-anchors`** (هر روز ۰۵:۴۰): متن هر صفحه را از `source_pages.text` می‌گیرد، یا اگر نباشد از متن مدخل‌هایی که صفحه را می‌پوشانند، و برای مدخل از `source_items.text`. سپس `lost` را روشن یا خاموش می‌کند و جایی را جابه‌جا نمی‌کند.
+- **صف خواندن، با `auth`، زیر `/my/desk/reading`:**
+  - `POST /`: افزودن یا برداشتن.
+  - `POST following` با `id`، `page` و `count` (حداکثر ۵۰). صفحه‌های بعدی جلد را از `source_pages`، یا اگر نباشد از گسترۀ `page_end` مدخل‌ها، می‌افزاید.
+  - `POST {item}/read`: `next`، نشانیِ نخستین خوانده‌نشده پس از آن، را برمی‌گرداند.
+  - `POST {item}/unread`، `DELETE {item}`، `POST order`، `DELETE read`.
+  - هر کاربر حداکثر ۱٬۰۰۰ مورد در صف دارد.
+- **`GET /compare?ms=1,2,3`** (`CompareController`، عمومی، `noindex`):
+  - حداکثر ۵ نسخه را می‌پذیرد. ردیف‌ها در `CompareController::rows()` تعریف شده‌اند، و ردیفی که همۀ خانه‌هایش خالی باشد نمی‌آید.
+  - `differs` یعنی خانه‌های ردیف با هم برابر نیستند.
+  - آغاز و انجام در مرورگر با زیرترتیب مشترکِ بیشینۀ واژه‌ها با ستون نخست سنجیده می‌شوند (حداکثر ۴۰۰ واژه).
+  - فهرست افزودن، تا ۳۰۰ نسخۀ دیگرِ اثرِ ستون نخست را دارد.
+- **آزمون‌ها:** `tests/Feature/DeskToolsTest.php` (۴).
+
 ### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
 - **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
   - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
@@ -17486,3 +17514,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دانسته دست‌نخورده:** برچسب و مقدار («شمارۀ دیگر: …»)، دو جملۀ جدا کنار هم، و جملۀ بازخوانی تاریخ کتابت که هر پاره‌اش یک بند کامل است.
 - **مقایسۀ HTML فارسی:** جز صفحۀ نخست (نمونۀ تصادفی)، تنها دو تفاوت در همۀ صفحه‌های دارای میز پیشنهاد: `.replace` در JS، و سطرشکنی پیش از پیوند «پیشنهادهای من» که یک فاصله شد.
 - **مانده:** `components/bookmark` و `my/desk-*` در انتشارهای ۴۱۹ و ۴۲۰ از سمت `main` آمدند و متنشان در `__()` نیست. نشست میز کار هنوز این پرونده‌ها را عوض می‌کند (مرحلۀ «د» در صف)، پس پیچیدنشان به پایان آن مرحله‌ها می‌ماند.
+### گام ۱۴.۵۷۲: فهرست کتب مشایخ ج ۱ و استوری ج ۲ (طب)
+
+- **فهرست کتب مشایخ ج ۱ (`shaykhi`):** `../fahares-sources/shaykhi/v01-02.pdf`، برگ ۱۸ تا ۱۵۲. صفحۀ راست برگ L برابر 2L − ۳۴ است. سرصفحۀ برگ‌های ۱۸، ۲۰، ۴۰، ۸۰، ۱۲۰، ۱۵۱ و ۱۵۲ دیده شد و برگ تکراری ندارد (برخلاف ج ۲). نقشه `shaykhi/v01.map.json`، ص ۲ تا ۲۷۰. ص ۵۶–۵۷ شرح آثار حاج محمدکریم‌خان است، که ارجاع‌های «الکتاب المبین»، «مصباح السالکین»، «مجالس» و «توحید» به آن است. برگه‌ها با `--keep-foot --mupdf --width 1611` ساخته شدند (۲۶۹ پرونده).
+- **استوری ج ۲، بخش ۲، E. Medicine (۱۹۷۱):** archive.org `StoreyPersianLiteratureMedicine`، در `../fahares-sources/storey/medicine/` (`v02-medicine.pdf` md5 `631ebb5b96442e18b915cb42b8337a5f`، و `text.pdf` با لایۀ متن). هر برگ یک دوصفحه‌ای است: چپ = 2L + ۱۸۴، راست = 2L + ۱۸۵، ص ۱۹۳ (برگ ۴) تا ۳۴۷ (برگ ۸۱). این از شمارۀ صفحه‌های لایۀ متن هر ۸۱ برگ سنجیده شد. ص ۲۱۹ «Mufarrih al-qulub» و ص ۲۹۴ «Asbab al-tadwiyah» را دارند. نقشه `storey/medicine/v02.map.json`، ۱۵۵ برگه.
+- **کد:** `config/bibliography.php`: `shaykhi` با `first_pages` `[1 => 2, 2 => 2]` و `last_pages` `[1 => 270, 2 => 465]`. `storey` با `first_pages` `[2 => 193]` و `last_pages` `[1 => 780, 2 => 347]`. `BibliographyLinksTest` هر دو را می‌سنجد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 2»، اجرای دوم بی آن. اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. ۳۲۰۲۵ (424/1) و ۳۴۰۳۹ (359/2) بی‌پیوند ماندند.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».

@@ -612,3 +612,13 @@ body {
     text-decoration: none;
 }
 .desk-chip:hover { color: var(--color-cinnabar, #b33); border-color: var(--color-cinnabar, #b33); }
+
+/* A reader's private note on a piece of a source's text (step 14.570) */
+.desk-mark {
+    background: color-mix(in srgb, var(--color-gold, #c9a24a) 28%, transparent);
+    color: inherit;
+    border-bottom: 2px solid var(--color-gold, #c9a24a);
+    cursor: pointer;
+    border-radius: 2px;
+}
+.desk-mark:hover, .desk-mark--on { background: color-mix(in srgb, var(--color-gold, #c9a24a) 50%, transparent); }
