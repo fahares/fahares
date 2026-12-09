@@ -17750,4 +17750,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`Bookmark::moveToTarget`:** `text_links.target_id` رکورد ادغام‌شده را هم جابه‌جا می‌کند.
 - **مجوزها:** برچسب‌ها و شرح `notes.publish` و `notes.review` پیوندها را هم در بر گرفتند. برچسب دو نوع اعلان هم همین‌طور.
 - **آزمون‌ها:** `tests/Feature/TextLinksTest.php` (۲).
-
