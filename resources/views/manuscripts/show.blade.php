@@ -136,6 +136,7 @@
             @if($fankha?->role === \App\Models\SourceEntry::ROLE_ADDENDUM)<x-ui.chip tone="accent" title="این نسخه در بخش استدراک مأخذ معرفی شده است">استدراک</x-ui.chip>@endif
             @if($manuscript->is_facsimile)<x-ui.chip title="نسخۀ عکسی یا میکروفیلم">عکسی</x-ui.chip>@endif
         </div>
+        <x-bookmark :record="$manuscript" class="mt-2" />
     </header>
 
     {{-- A photograph and its mother, or a description possibly of another copy (step 14.16) --}}
@@ -230,6 +231,10 @@
                     <div class="text-xs text-muted">شمارۀ نسخه</div>
                     <span class="font-naskh text-2xl font-bold text-cinnabar">@if($manuscript->shelfmark)<span dir="ltr">{{ Fa::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else بی‌شماره @endif</span>
                     <x-suggest.field name="shelfmark" class="ms-1" />
+                    {{-- the number Fankha gave, where the printed catalogue gives another (step 14.554, backlog item 64) --}}
+                    @foreach((array) ($manuscript->metadata['other_shelfmarks'] ?? []) as $other)
+                        <div class="text-xs text-muted">شمارۀ دیگر: <span class="text-ink font-semibold" dir="ltr">{{ Fa::digits($other['shelfmark'] ?? '') }}</span>@if(($other['in'] ?? null) === 'fankha') (در فنخا)@endif</div>
+                    @endforeach
                 </div>
                 @if($formerLocations)
                     <!-- Where the copy was before it moved or was renumbered (older catalogs cite these) -->
@@ -287,11 +292,23 @@
                     <div class="space-y-1 pb-4 border-b border-line last:border-b-0 last:pb-0" data-provenance="{{ $provenance['kind'] }}">
                         <div class="text-xs text-muted">منبع اطلاع</div>
                         <p class="text-sm font-bold text-ink leading-6">{{ Fa::digits($provenance['label']) }}</p>
-                        {{-- the online catalogue's own romanization of the title and author (Fihrist, step 14.498) --}}
-                        @if($romanized = array_filter([$manuscript->metadata['fihrist']['title'] ?? null, $manuscript->metadata['fihrist']['author'] ?? null]))
+                        {{-- the online catalogue's own romanization of the title and author (Fihrist, step 14.498; vHMML, step 14.545) --}}
+                        @php
+                            $online = $manuscript->onlineRecord();
+                        @endphp
+                        @if($online && $online['romanized'])
                             <div class="text-xs text-muted leading-6" data-provenance-romanized>
-                                <div>آوانویسی در Fihrist:</div>
-                                <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $romanized) }}</div>
+                                <div>آوانویسی در {{ $online['name'] }}:</div>
+                                <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $online['romanized']) }}</div>
+                            </div>
+                        @endif
+                        {{-- the credit and licence the catalogue's metadata comes under (vHMML: CC BY 4.0), and its cataloguer --}}
+                        @if($online && $online['licence'])
+                            <div class="text-xs text-muted leading-6" data-provenance-licence>
+                                {{ $online['licence']['credit'] }} <a href="{{ $online['licence']['url'] }}" target="_blank" rel="license noopener" class="hover:text-cinnabar hover:underline" dir="ltr">{{ $online['licence']['label'] }}</a>.
+                                @if($online['acknowledgments'])
+                                    <div dir="ltr" lang="en" class="text-left">{{ $online['acknowledgments'] }}</div>
+                                @endif
                             </div>
                         @endif
                         {{-- the link once: not again when a card above already opens that record (step 14.498) --}}
@@ -530,8 +547,8 @@
                                     if (! $itemLabel && count($list) > 1) {
                                         $itemLabel = $kind . ' ' . Fa::digits($idx + 1);
                                     }
-                                    // the item as the copy holds it; a pointer at the work's excerpt shows another text and has no button
-                                    $itemField = $several ? \App\Suggestions\SuggestionRegistry::quoteItemName($field, (string) ($item['text'] ?? '')) : null;
+                                    // the item's own field, by its row (step 14.544); a pointer at the work's excerpt shows another text and has no button
+                                    $itemField = $several && empty($item['is_work_match']) ? \App\Suggestions\SuggestionRegistry::quoteItemNameOf($field, ['id' => $item['excerpt_id'] ?? null, 'text' => $item['text'] ?? '']) : null;
                                     $itemField = $itemField && \App\Suggestions\SuggestionRegistry::quoteItem($manuscript, ['quote_of' => $field, 'quote_item' => $itemField]) ? $itemField : null;
                                 @endphp
                                 @if(! empty($item['is_placeholder']))

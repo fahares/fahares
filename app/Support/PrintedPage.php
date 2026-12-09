@@ -325,11 +325,9 @@ class PrintedPage
                     while ($parts && end($parts)['html'] === '' && ! end($parts)['poem']) {
                         array_pop($parts);
                     }
-                    $parts[] = ['poem' => true, 'html' => ''];
+                    $parts[] = ['poem' => true, 'html' => '', 'verses' => []];
                 }
-                foreach (explode("\t", $line) as $h) {
-                    $parts[array_key_last($parts)]['html'] .= '<span class="book-poem__h">' . self::inline(trim($h), $stack, $author) . '</span>';
-                }
+                $parts[array_key_last($parts)]['verses'][] = array_map(fn ($h) => self::inline(trim($h), $stack, $author), explode("\t", $line));
                 continue;
             }
             $plain = PageMarks::strip($line);
@@ -350,13 +348,34 @@ class PrintedPage
         $html = '';
         foreach ($parts as $i => $part) {
             if ($part['poem']) {
-                $html .= '<span class="book-poem" data-poem>' . $part['html'] . '</span>';
+                $html .= self::poem($part['verses']);
                 continue;
             }
             $html .= ($i > 0 && ! $parts[$i - 1]['poem'] ? "\n" : '') . $part['html'];
         }
 
         return new HtmlString($html);
+    }
+
+    /**
+     * A poem as the pages set it: its verses, each a list of hemistichs already as HTML, in one grid of two columns,
+     * centred, each hemistich as wide as the longest (.book-poem in app.css), stepped by resources/js/poem-fit.js when
+     * too wide. A lone hemistich (a verse's other half cut off, a mesra' ending a stanza) keeps a cell of its own, so the
+     * verses after it stay in their columns. The page texts (lines()) and the verses of the records' fields
+     * (App\Support\Verses, backlog item 120) both use it.
+     *
+     * @param  array<int, array<int, string>>  $verses
+     */
+    public static function poem(array $verses): string
+    {
+        $html = '';
+        foreach ($verses as $verse) {
+            foreach ($verse as $h) {
+                $html .= '<span class="book-poem__h">' . $h . '</span>';
+            }
+        }
+
+        return '<span class="book-poem" data-poem>' . $html . '</span>';
     }
 
     /**
