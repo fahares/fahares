@@ -17511,3 +17511,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برای تولید:**
   1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
