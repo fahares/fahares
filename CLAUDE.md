@@ -27,6 +27,13 @@ until it is whole.
   `scripts/dev/i18n-keys --missing` lists what has no Arabic yet, and `TranslationsTest` fails on it. The terms are in
   `docs/plans/i18n-glossary.md`. `scripts/dev/i18n-left <template>` lists the lines of a template that still hold
   bare Persian text.
+- One sentence is one key, even with a link, a tag or a live value in the middle: pass that piece as a placeholder and
+  print the sentence raw, with every value escaped by hand:
+  `{!! __('نام شما پس از :link منتشر می‌شود.', ['link' => '<a href="' . e($url) . '">' . e(__('تأیید ایمیل')) . '</a>']) !!}`;
+  an Alpine value goes in as its element (`'<strong x-text="n"></strong>'`), and a sentence built in JavaScript as
+  `'{{ __('«:label» ذخیره شد.') }}'.replace(':label', label)`. Never cut a sentence into keys around the tag («نام شما
+  پس از» + link + «منتشر می‌شود»): another language cannot reorder the pieces. Do not write `@endphp` right before
+  `{!!`: Blade leaves both uncompiled.
 - Data (titles, names, a cataloguer's text, source text) is never wrapped or translated.
 
 ## Jalali dates
