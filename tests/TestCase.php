@@ -17,6 +17,15 @@ abstract class TestCase extends BaseTestCase
 
         // Pages render without a frontend build (public/build/manifest.json)
         $this->withoutVite();
+
+        // In a parallel run (scripts/dev/test-suite, ParaTest) every process has its own buffers of page views and site
+        // metrics, as it has its own database: no process reads or clears the files another one writes.
+        if ($token = \Illuminate\Support\Facades\ParallelTesting::token()) {
+            config([
+                'visits.buffer' => config('visits.buffer') . '-' . $token,
+                'visits.metrics_buffer' => config('visits.metrics_buffer') . '-' . $token,
+            ]);
+        }
     }
 
     /**
@@ -78,6 +87,7 @@ abstract class TestCase extends BaseTestCase
      * RefreshDatabase drops every table, so refuse to run unless the connection
      * really points at a dedicated test database (e.g. a cached config or a
      * missing force="true" in phpunit.xml would otherwise hit fahares_db).
+     * A parallel run's process uses fahares_test_test_N (Laravel's TestDatabases).
      */
     /**
      * A work with its two texts of related works, «related_work» and «commentaries_and_glosses», which are rows of
@@ -109,7 +119,7 @@ abstract class TestCase extends BaseTestCase
     {
         $database = DB::connection()->getDatabaseName();
 
-        if (! str_ends_with($database, '_test')) {
+        if (! preg_match('/_test(_test_\d+)?$/', $database)) {
             throw new RuntimeException("Refusing to run tests against non-test database [{$database}].");
         }
     }
