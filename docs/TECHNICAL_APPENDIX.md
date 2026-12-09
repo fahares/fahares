@@ -17605,11 +17605,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
   - `AnnouncementNotice::$text` اکنون `plain(body)` است.
   - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
-- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
-  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
-  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
-  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
-  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
 
 ### گام ۱۴.۵۷۸: شکل‌های ارجاع فهرست گلپایگانی
 - **داده:** [citation_forms_golpaygani_step14_578.php](../database/data/citation_forms_golpaygani_step14_578.php) ۴ شکل `page_text` با `{volumes}` می‌سازد.
@@ -17714,6 +17709,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کارت یادداشت در صف، پیشنهادهای ساخته‌شده از آن را نشان می‌دهد.
 - **آزمون‌ها:** دو آزمون تازه در `tests/Feature/PublicTextNotesTest.php`.
 
+### گام ۱۴.۵۸۸: vHMML، کتابخانۀ خالدیۀ قدس
+- **کتابخانه:** repository 575، `ps-jerusalem-khalidi-library` (تازه؛ نام «کتابخانۀ خالدیه»، شهر قدس، کشور فلسطین). ۱٬۶۷۹ رکورد با ۱٬۸۸۳ قلم. شمارۀ قلم‌ها مانند «MS 947 (AKDI 00292 0947)» است: شمارۀ کتابخانه با شمارۀ پروژۀ عکس‌برداری.
+- **`build.sh`:** `khalidi` در `order` پس از وین آمد، و در `later_titles`.
+- **`latin-titles-khalidi-fa.tsv`:** ۲۵۴ ردیف، ۱۳۰ عنوان اثر و ۱۲۴ توصیف در کروشه (نسخۀ نخست از زیرعاملی با مدل Sonnet).
+- **تطبیق:** ۷۶۰ موجود: ۳۹۱ کلید vHMML، ۱۶۴ عنوان و مؤلف، ۹۶ دستی، ۷۰ واژه‌ها، ۲۰ فقط عنوان، ۱۱ اثر بی‌مؤلف سایت و ۸ چندنامزدی. ۱٬۱۲۳ تازه: ۸۶۶ بی‌همتا، ۱۳۷ بی‌عنوان عربی، ۸۱ مؤلف دیگر، ۳۰ چندنامزدی و ۹ دستی.
+- **`overrides-khalidi.tsv` (۱۰۵ تصمیم):** بازبینی نخست با دو زیرعامل Sonnet انجام شد.
+  - کلید و قاعده: ۱۶ تصمیم. «المسائل فی علم النجوم» سهل بن بشر که هدفش حدسی بود، «تازه» شد.
+  - عنوان‌های نزدیک و «مؤلف دیگر»: ۸۸ تصمیم از ۸۹ پیشنهاد. «رساله رومی افندی» رد شد، چون دو مؤلف دو نفرند.
+  - از ۲۰ تطبیقی که عنوان‌های آوانویسی‌شده ساختند، تنها «المنظومة فی الفرائض» ابن الشحنه نادرست بود (به «التحفة القدسیة» ابن هائم رفته بود).
+  - نُه تصمیم به اثرِ ساختۀ vHMML می‌برند و به‌صورت `vhmml:<record>` یا `copy:` نوشته شدند.
+- **تمرین روی کپی محلی (پس از وین):**
+  - خشک: «create: 1883 copies (760 under existing works, 1123 under new works, 1055 works)».
+  - اجرا در ۳ دقیقه و ۵۸ ثانیه. اجرای دوم: «0 copies made, 1883 unchanged».
+  - `--undo`: «undo: 1883 copies»، «undo: library removed». آثار از ۸۹٬۰۹۴ به ۸۸٬۰۳۹ و کتابخانه‌ها از ۴۲۴ به ۴۲۳ برگشتند، و ورود دوباره یکسان بود.
+  - ۲۰ نسخه، آثار آن‌ها، صفحۀ کتابخانه و منبع: ۴۲ پاسخ ۲۰۰.
+- تولید: پس از وین، `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-khalidi.json`.
 - **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
   - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
   - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
