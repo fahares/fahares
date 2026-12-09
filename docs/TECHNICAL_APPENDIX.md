@@ -16967,3 +16967,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زمان صفحه:** صفحۀ رضوی روی کپی محلی ۹ تا ۱۴ ثانیه بود، با بخش تازه یا بی آن (دستگاه زیر بار جلسه‌های دیگر). بخش تازه حدود ۰٫۲ ثانیه است.
 - **وابستگی مورد ۱۱۰:** وقتی `sources:link-page-refs` برچسبی را به نسخه پیوند می‌دهد، پیوند کتابخانه هم می‌ماند (`LinkPageRefsTest`). پس یادکرد در صفحۀ کتابخانه هم می‌آید و نیازی به تصمیم جدا نیست.
 - **آزمون‌ها:** `tests/Unit/VersesTest.php` (۵) و `tests/Feature/RecordMentionsPagesTest.php` (۲).
+### گام ۱۴.۵۵۱: `bookmarks`، `DeskController` و `<x-bookmark>`
+- **جدول `bookmarks`** (`2026_12_09_100001`): `user_id`، `bookmarkable_type`/`bookmarkable_id`، `page` (صفحۀ چاپی برای صفحۀ منبع، و ۰ برای رکورد)، `title` (عنوانی که آخرین بار دیده شد، برای جستجو و مرتب‌سازی و برای رکورد حذف‌شده)، `folder` (حداکثر ۸۰ نویسه)، `note`. کلید یکتا روی (کاربر، نوع، شناسه، صفحه) است.
+- **انواع (`Bookmark::TYPES`):** `manuscript`، `work`، `person`، `library`، `source-item` (`SourceItem`) و `source-page` (`SourceVolume` با `page` > ۰).
+- **مسیرها (همه با `auth`):** `GET /my/desk`، `GET /my/desk/export.csv`، `GET /my/desk/folders`، `POST /my/desk/bookmarks`، `PATCH` و `DELETE /my/desk/bookmarks/{id}`. نشان کاربر دیگر پاسخ ۴۰۴ می‌گیرد. دکمۀ مهمان به `GET /my/desk/add?type=&id=&page=` می‌رود. میان‌افزار `auth` آن را نشانی مقصد می‌کند، و پس از ورود به `{record url}#bookmark` بازمی‌گرداند. دکمه با دیدن این hash نشان را می‌گذارد. خود GET چیزی نمی‌نویسد.
+- **بار صفحه‌های رکورد:** برای کاربر واردشده یک پرس‌وجو روی کلید یکتا انجام می‌شود و برای مهمان هیچ. فهرست پوشه‌ها تنها با باز شدن پنجرۀ یادداشت گرفته می‌شود. میز کار رکوردها را با `morphWith` و برای هر نوع با یک پرس‌وجو بار می‌کند.
+- **ادغام:** `EntityRedirect::recordRedirect` اکنون `Bookmark::moveToTarget` را صدا می‌زند، که برای نسخه، اثر، شخص و کتابخانه کار می‌کند. اگر کاربر هر دو رکورد را نشان گذاشته باشد، یک نشان با هر دو یادداشت می‌ماند. بازگرداندن ادغام، نشان را برنمی‌گرداند.
+- **آزمون:** `tests/Feature/BookmarksTest.php` (۷ آزمون). پیش‌نمایش روی `fahares_prod` با کاربر آزمایشی انجام شد. جدول و کاربر سپس از کپی برداشته شدند.

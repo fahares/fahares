@@ -196,6 +196,14 @@ Route::get('/notes/{suggestion}/files/{index}', [NoteFileController::class, 'sho
 // A signed-in user's own suggestions
 Route::middleware('auth')->group(function () {
     Route::get('/my/suggestions', [MySuggestionsController::class, 'index'])->name('my.suggestions');
+    // The user's «میز کار»: their bookmarks with a note and a folder (step 14.551, backlog item 101)
+    Route::get('/my/desk', [\App\Http\Controllers\DeskController::class, 'index'])->name('desk');
+    Route::get('/my/desk/export.csv', [\App\Http\Controllers\DeskController::class, 'export'])->middleware('throttle:10,1')->name('desk.export');
+    Route::get('/my/desk/add', [\App\Http\Controllers\DeskController::class, 'add'])->name('desk.add');
+    Route::get('/my/desk/folders', [\App\Http\Controllers\DeskController::class, 'folders'])->name('desk.folders');
+    Route::post('/my/desk/bookmarks', [\App\Http\Controllers\DeskController::class, 'store'])->middleware('throttle:120,1')->name('desk.bookmarks.store');
+    Route::patch('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'update'])->middleware('throttle:120,1')->name('desk.bookmarks.update');
+    Route::delete('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'destroy'])->middleware('throttle:120,1')->name('desk.bookmarks.destroy');
     Route::get('/settings/profile', [ProfileController::class, 'show'])->name('profile');
     Route::post('/settings/profile', [ProfileController::class, 'update'])->middleware('throttle:20,60')->name('profile.update');
     Route::post('/settings/search-history', [ProfileController::class, 'searchHistory'])->name('profile.search-history');
