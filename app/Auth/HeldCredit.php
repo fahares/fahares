@@ -28,9 +28,10 @@ class HeldCredit
             return 0;
         }
 
-        return FieldSuggestion::where('user_id', $user->id)->whereNotNull('held_credit_name')
-            ->get()
-            ->each(fn (FieldSuggestion $s) => $s->update(['credit_name' => $s->credit_name ?: $s->held_credit_name, 'held_credit_name' => null]))
-            ->count();
+        $released = fn ($rows) => $rows->each(fn ($s) => $s->update(['credit_name' => $s->credit_name ?: $s->held_credit_name, 'held_credit_name' => null]))->count();
+
+        // the public notes on the sources' text, too (step 14.582)
+        return $released(FieldSuggestion::where('user_id', $user->id)->whereNotNull('held_credit_name')->get())
+            + $released(\App\Models\Note::where('user_id', $user->id)->whereNotNull('held_credit_name')->get());
     }
 }

@@ -116,9 +116,16 @@ export function unwrap(marks) {
     }
 }
 
-// The Alpine component of <x-text-notes>: the selection's button, the writing box, the marks and the note shown
+// Where a guest's selection waits while they sign in (step 14.582)
+const PENDING = 'fahares-text-note';
+
+// The Alpine component of <x-text-notes>: the selection's button, the writing box, the marks and the note shown.
+// A note is the reader's own (`mine`), private or public, or another's published note, marked in another colour.
 export default (config) => ({
+    config,
     root: null,
+    pub: false,
+    credit: config.creditName,
     notes: config.notes,
     lost: [],
     marks: {},
@@ -144,15 +151,38 @@ export default (config) => ({
             this.marks[target[1]][0].scrollIntoView({ block: 'center' });
             this.marks[target[1]].forEach((m) => m.classList.add('desk-mark--on'));
         }
+        this.resume();
+    },
+
+    get publicCount() {
+        return this.notes.filter((n) => n.public === 'published' && this.marks[n.id]).length;
+    },
+
+    // Back from the sign-in: the selection the guest made opens in the writing box
+    resume() {
+        let pending = null;
+        try { pending = JSON.parse(sessionStorage.getItem(PENDING) || 'null'); } catch (e) { /* none */ }
+        if (!pending || pending.path !== location.pathname || config.guest) return;
+        sessionStorage.removeItem(PENDING);
+        const range = locate(this.root, [pending.anchor])[0];
+        if (!range) return;
+        range.startContainer.parentElement?.scrollIntoView({ block: 'center' });
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        this.anchor = pending.anchor;
+        this.writing = true;
+        this.body = '';
+        this.$nextTick(() => this.$refs.body?.focus());
     },
 
     draw(notes) {
         const ranges = locate(this.root, notes);
         notes.forEach((note, i) => {
-            if (!ranges[i]) { this.lost.push(note); return; }
+            if (!ranges[i]) { if (note.mine !== false) this.lost.push(note); return; }
             this.marks[note.id] = wrap(ranges[i], () => {
                 const mark = document.createElement('mark');
-                mark.className = 'desk-mark';
+                mark.className = note.mine === false ? 'desk-mark desk-mark--public' : 'desk-mark';
                 mark.dataset.deskNote = note.id;
                 mark.addEventListener('click', (e) => this.open(note, e));
                 return mark;
@@ -180,6 +210,11 @@ export default (config) => ({
         if (!sel.rangeCount) return;
         this.anchor = capture(this.root, sel.getRangeAt(0));
         if (!this.anchor) return;
+        if (config.guest) {
+            sessionStorage.setItem(PENDING, JSON.stringify({ path: location.pathname, anchor: this.anchor }));
+            location.href = config.login + '?intended=' + encodeURIComponent(location.pathname + location.search);
+            return;
+        }
         this.button = false;
         this.shown = null;
         this.writing = true;
@@ -194,11 +229,17 @@ export default (config) => ({
             const res = await fetch(config.store, {
                 method: 'POST',
                 headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
-                body: JSON.stringify({ body: this.body, link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor }),
+                body: JSON.stringify({
+                    body: this.body, link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor,
+                    public: this.pub, credit_name: this.credit,
+                }),
             });
             if (!res.ok) throw new Error(res.status);
             const saved = await res.json();
-            const note = { id: saved.id, html: saved.html, quote: this.anchor.quote, prefix: this.anchor.prefix, suffix: this.anchor.suffix };
+            const note = {
+                id: saved.id, html: saved.html, quote: this.anchor.quote, prefix: this.anchor.prefix, suffix: this.anchor.suffix,
+                mine: true, public: saved.public, credit: saved.credit_name, review_note: null,
+            };
             this.notes.push(note);
             this.draw([note]);
             window.getSelection().removeAllRanges();
@@ -218,6 +259,31 @@ export default (config) => ({
         this.py = rect.bottom;
         this.shown = note;
         Object.values(this.marks).flat().forEach((m) => m.classList.toggle('desk-mark--on', m.dataset.deskNote === String(note.id)));
+    },
+
+    // Opens a public note from the list under the text: its piece comes into sight
+    reveal(note, e) {
+        const mark = this.marks[note.id]?.[0];
+        if (!mark) return;
+        mark.scrollIntoView({ block: 'center' });
+        setTimeout(() => this.open(note, { target: mark }), 300);
+        e.stopPropagation();
+    },
+
+    async setPublic(note, on) {
+        const res = await fetch(config.notesUrl + '/' + note.id + '/public', {
+            method: 'PATCH',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+            body: JSON.stringify({ public: on, credit_name: note.credit || this.credit }),
+        });
+        if (!res.ok) { alert('ذخیره نشد؛ دوباره بکوشید.'); return; }
+        const saved = await res.json();
+        note.public = saved.public;
+        note.credit = saved.credit_name;
+        note.review_note = saved.review_note;
+        this.shown = { ...note };
+        const i = this.notes.findIndex((n) => n.id === note.id);
+        if (i >= 0) this.notes[i] = note;
     },
 
     close() {
