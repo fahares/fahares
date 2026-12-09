@@ -17609,6 +17609,25 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - با اجرای دوباره چیزی تغییر نمی‌کند.
 - **سنجش الذریعة:** `sources:fit-citation-form dharia <catalogue> --name=…` برای «المجلس»، «سپهسالار»، «الرضویة» و «إلهیات». هیچ‌کدام ترتیبی با برتری روشن نشان نداد.
 
+### گام ۱۴.۵۷۹: vHMML، کتابخانۀ ملی اتریش (وین)
+- **کتابخانه:** repository 220، `at-vienna-onb`. این کتابخانه در سایت بود (یک نسخۀ Fihrist، «Mxt. 1408»). vHMML همان را «Cod. Mixt. 1408» با دو قلم دارد. نسخۀ Fihrist دست نخورد، و دو قلم vHMML جدا ساخته شدند.
+  - ۳٬۲۶۲ رکورد با ۴٬۲۱۹ قلم.
+- **`parse.py`:** قلمی کنار می‌رود که زبان‌هایش آمده، هیچ‌کدام به خط عربی نیست (عربی‌یهودی هم به خط عبری است، مانند Cod. Hebr. 84) و عنوان عربی ندارد. شمارۀ قلم‌های دیگر تغییر نمی‌کند. پرونده‌های چهار کتابخانۀ پیشین با این تغییر یکسان ماندند.
+- **`tools/set_titles.py` (تازه):** عنوان‌های بی‌کروشۀ `latin-titles-<name>-fa.tsv` را پیش از تطبیق در قلم می‌گذارد، و مؤلفِ ستون سوم را اگر قلم مؤلف ندارد. `build.sh` آن را برای کتابخانه‌های `later_titles` اجرا می‌کند (اکنون فقط `vienna`).
+  - ردیفی برای قلمی که عنوان دارد، عنوان را جایگزین می‌کند. با این، «ک» به‌جای «گ» درست شد (۱۲ ردیف، مانند «کل وبلبل» که اکنون زیر «گل و بلبل» قره فضلی است).
+  - `latin-titles-vienna-fa.tsv`: ۴۴۹ ردیف، ۵۴ عنوان اثر و ۳۸۳ توصیف در کروشه (نسخۀ نخست از زیرعاملی با مدل Sonnet).
+- **`tools/resolve_overrides.py`:** تصمیم می‌تواند اثرِ ساختۀ vHMML را با یکی از نسخه‌هایش نام ببرد: `copy:<library slug>|<shelfmark>`. این برای اثری است که هر رکوردش چند اثر دارد (هشت تصمیم، مانند «حلیه» خاقانی از رکورد توبینگن Ma VII 32).
+- **`build_import.py`:** `LIBRARIES['vienna']` (همان شناسۀ موجود)، زبان‌های آلمانی، یونانی، عبری، عربی‌یهودی، لادینو، ارمنی، قبطی، لاتین، ایتالیایی و مجاری، و خط‌های رقعه، دیوانی، حجازی، سیاقه، محقق و چند خط غیرعربی.
+- **تطبیق:** ۱٬۵۵۰ موجود: ۵۶۹ کلید vHMML، ۳۹۲ عنوان و مؤلف، ۳۴۹ دستی، ۱۱۴ واژه‌ها، ۶۰ فقط عنوان، ۴۳ اثر بی‌مؤلف سایت و ۲۳ چندنامزدی. ۲٬۶۶۹ تازه: ۱٬۷۱۱ بی‌همتا، ۵۲۵ بی‌عنوان عربی، ۲۹۴ مؤلف دیگر، ۹۳ چندنامزدی و ۴۶ دستی.
+- **`overrides-vienna.tsv` (۴۰۰ تصمیم):** نخستین بازبینی با سه زیرعامل Sonnet بود، و پیشنهادها یکی‌یکی سنجیده شدند.
+  - کلید و قاعده: ۶۲ تصمیم. پنج حدس به اثر بی‌مؤلف به «تازه» برگشت، و سه «منشآت» مؤلف‌دار از «منشآت» بی‌مؤلف ۴۱۰ نسخه‌ای جدا شدند.
+  - عنوان‌های نزدیک (`near.py`): ۳۰۶ از ۷۳۷. ۲۸ «دیوان» که مؤلفش فقط تخلص بود و به شاعری هم‌تخلص می‌رسید، رد شدند (مانند «عبد الباقی» به طبیب اصفهانی).
+  - «مؤلف دیگر»: ۳۸ از ۴۹۱. شش انتساب نامطمئن رد شدند.
+- **تمرین روی کپی محلی (پس از چهار کتابخانۀ پیشین):**
+  - خشک و اجرا: «4219 copies made (2669 under new works, 2316 works)». اجرای دوم: «0 copies made, 4219 unchanged».
+  - `--undo`: «undo: 4219 copies». نسخه‌های کتابخانه از ۴٬۲۲۰ به ۱ رسید (نسخۀ Fihrist)، و آثار از ۸۸٬۰۳۹ به ۸۵٬۷۲۳ (همان ۲٬۳۱۶).
+- تولید: پس از بوسنی، `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-vienna.json`.
+
 ### گام ۱۴.۵۸۰: ارجاع‌های الذریعه به فهرست‌های مجلس و سپهسالار
 - **داده:** [citation_forms_dharia_step14_580.php](../database/data/citation_forms_dharia_step14_580.php) شکل‌ها را با گزینه‌های `{volumes, pairs_by_fit, shelfmarks}` می‌سازد.
 - **`CitationForms::READING`:** `shelfmarks` افزوده شد.
@@ -17647,3 +17666,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
 
+### گام ۱۴.۵۸۲: یادداشت عمومی (`notes.public_status`) و `NoteReviewController`
+- **migration ‏`2026_12_10_100001`:**
+  - به `notes` این ستون‌ها افزوده شد: `public_status` (تهی، `pending`، `published` یا `rejected`؛ نمایه‌دار)، `credit_name`، `held_credit_name`، `published_at`، `reviewed_by`، `reviewed_at` و `review_note`.
+  - `notes.publish` و `notes.review` به نقش `editor` داده می‌شوند، اگر آن نقش در `role_permissions` سطری داشته باشد. سپس `Permissions::flush()`.
+- **`Note::makePublic($user, $name)`:**
+  - نام را با `HeldCredit::columns` می‌گذارد.
+  - با `notes.publish` وضعیت `published` می‌شود، وگرنه `pending`، و به دارندگان `notes.review` اعلان `notes.pending` می‌رود.
+  - پس از ویرایش متن یا عنوان یادداشت عمومی هم صدا زده می‌شود.
+  - `HeldCredit::release` نام‌های نگه‌داشتۀ یادداشت‌ها را هم آزاد می‌کند.
+- **مسیرها:**
+  - `PATCH /my/desk/notes/{note}/public` (`NotesController::publicity`): یادداشت بی تکۀ متن ۴۲۲ می‌دهد. برداشتن آخرین پیوند تکه‌دار، یادداشت را خصوصی می‌کند.
+  - `POST /my/desk/notes` حالا `public` و `credit_name` هم می‌گیرد.
+  - پنل: `GET /admin/notes` و `POST /admin/notes/{note}/review` (`decision`: `publish` یا `reject`، و `review_note`)، با `can:notes.review`. اعلان `notes.reviewed` به نویسنده می‌رود.
+- **`<x-text-notes>`:**
+  - برای مهمان هم رندر می‌شود.
+  - یادداشت‌های خود خواننده را با وضعیتشان می‌آورد، و تا ۲۰۰ یادداشت منتشرشدۀ دیگران را که `lost` نیستند.
+  - نشان یادداشت دیگران `desk-mark--public` است.
+  - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
+- **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
