@@ -35,6 +35,11 @@ use Illuminate\Support\Facades\File;
  * entry is made, and each copy's provenance is the online catalogue (source_kind «online») with the address of its
  * record there, which the copy's page links. A new work may carry the catalogue's own key of the work (work.key): the
  * copies with one key go under the one work the first of them made.
+ *
+ * The catalogue on the web names itself in the data (catalogue: «fihrist», the default, or «vhmml», step 14.545): each
+ * copy's record in that catalogue's own words is under that key in the copy and in its metadata, and a work an earlier
+ * import made is named by a record of one of its copies (via_record: «manuscript_11952» in Fihrist, or
+ * «vhmml:600817»).
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -47,6 +52,9 @@ class ImportCatalogueCopiesCommand extends Command
 
     private const VOLUME_COLUMNS = ['title', 'volume_number', 'facsimile_code', 'page_first', 'page_last', 'pages_count', 'publisher',
         'publication_year', 'manuscripts_range', 'edition_label'];
+
+    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545). */
+    public const CATALOGUES = ['fihrist', 'vhmml'];
 
     /** @var array<string, int> the work of each catalogue record the data names in via_record */
     private array $byRecord = [];
@@ -61,6 +69,12 @@ class ImportCatalogueCopiesCommand extends Command
             return self::FAILURE;
         }
         $data = json_decode(File::get($path), true, 512, JSON_THROW_ON_ERROR);
+        $data['catalogue'] ??= 'fihrist';
+        if (! in_array($data['catalogue'], self::CATALOGUES, true)) {
+            $this->error("Unknown catalogue: {$data['catalogue']}");
+
+            return self::FAILURE;
+        }
         $dry = (bool) $this->option('dry-run');
         if ($this->option('undo')) {
             return $this->undo($data, $creator, $dry);
@@ -153,12 +167,13 @@ class ImportCatalogueCopiesCommand extends Command
                     continue;
                 }
                 // the copy, its record and its entries together, in a transaction of its own
-                DB::transaction(function () use ($copy, $library, $key, $isNew, $online, $source, $volume, $creator, $records, &$made) {
+                DB::transaction(function () use ($copy, $data, $library, $key, $isNew, $online, $source, $volume, $creator, $records, &$made) {
                     $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
-                    // the record in the online catalogue's own words (Fihrist's LC romanization and English prose), kept
-                    // beside the provenance for an English site and for search; the page shows its romanized title
-                    if (! empty($copy['fihrist'])) {
-                        $manuscript->update(['metadata' => ['fihrist' => $copy['fihrist']] + ($manuscript->metadata ?? [])]);
+                    // the record in the online catalogue's own words (Fihrist's or vHMML's LC romanization and English
+                    // prose), kept beside the provenance for an English site and for search; the page shows its romanized title
+                    $catalogue = $data['catalogue'];
+                    if (! empty($copy[$catalogue])) {
+                        $manuscript->update(['metadata' => [$catalogue => $copy[$catalogue]] + ($manuscript->metadata ?? [])]);
                     }
                     if ($isNew) {
                         $this->describeWork($manuscript, $copy, $records);
@@ -401,14 +416,30 @@ class ImportCatalogueCopiesCommand extends Command
     private function worksByRecord(array $copies): array
     {
         $records = collect($copies)->pluck('work.via_record')->filter()->unique()->values();
-        if ($records->isEmpty()) {
-            return [];
+        $works = [];
+        // «vhmml:600817» is a vHMML record; a record with no catalogue named is Fihrist's (step 14.545)
+        foreach ($records->groupBy(fn ($r) => self::recordOf($r)[0]) as $catalogue => $named) {
+            $ids = $named->map(fn ($r) => self::recordOf($r)[1])->all();
+            $found = Manuscript::query()
+                ->whereIn(DB::raw("json_value(metadata, '$.{$catalogue}.record')"), $ids)
+                ->get(['work_id', DB::raw("json_value(metadata, '$.{$catalogue}.record') as record")])
+                ->pluck('work_id', 'record');
+            foreach ($named as $r) {
+                if (isset($found[self::recordOf($r)[1]])) {
+                    $works[$r] = $found[self::recordOf($r)[1]];
+                }
+            }
         }
 
-        return Manuscript::query()
-            ->whereIn(DB::raw("json_value(metadata, '$.fihrist.record')"), $records->all())
-            ->get(['work_id', DB::raw("json_value(metadata, '$.fihrist.record') as record")])
-            ->pluck('work_id', 'record')->all();
+        return $works;
+    }
+
+    /** @return array{0: string, 1: string} the catalogue and record a via_record names: «vhmml:600817», «manuscript_11952» */
+    private static function recordOf(string $via): array
+    {
+        [$catalogue, $record] = str_contains($via, ':') ? explode(':', $via, 2) : ['fihrist', $via];
+
+        return in_array($catalogue, self::CATALOGUES, true) ? [$catalogue, $record] : ['fihrist', $via];
     }
 
     /** @return string[] the work and person slugs the data names that the site does not have */

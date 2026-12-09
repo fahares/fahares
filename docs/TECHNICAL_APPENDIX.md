@@ -17052,3 +17052,42 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (کپی محلی، با بریتیش لایبرری):** خشک «create: 7110 copies (3002 under existing works, 4108 under new works, 3780 works)». اجرا «7110 copies made». خشک دوم «7110 unchanged». آکسفورد در کپی ماند.
 - **لوگو:** `../fahares-sources/library-logos/oxford.png` از `https://www.bodleian.ox.ac.uk/sites/default/files/bodreader/site-logo/bod-logo-website.png`. لوگو سفید بود، پس رنگ‌هایش وارونه شد (`-channel RGB -negate`). PNG ۳۲۱×۱۱۵ با زمینۀ شفاف، و بریده ۳۱۴×۸۸ (اصل در `originals/oxford-dl/`).
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run --wait` در پس‌زمینه: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-oxford.json --dry-run < /dev/null` و بی آن. این اجرا حدود یک ساعت در کانتینر طول می‌کشد.
+### گام ۱۴.۵۴۵: vHMML، کتابخانۀ راجۀ محمودآباد (`vhmml-mahmudabad.json`)
+- **پرونده‌ها:** `../fahares-sources/vhmml/` با `MD5SUMS` و `README.md`.
+  - `raw/vhmml_rr_fulldata.zip` (۵۱٬۰۴۹٬۴۱۳ بایت، به‌روز ۶ دسامبر ۲۰۲۶، از `https://www.vhmml.org/datasets/`). `data/vhmml_rr_fulldata.json` بازشدۀ آن است (۷۶۱ MB): آرایۀ JSON با یک رکورد در هر سطر، که `tools/vh.py` سطربه‌سطر می‌خواند.
+  - سنجش کل با `tools/measure.py` (`measure.txt`) و `tools/entries.py` انجام شد، و تطبیق همه با `../fihrist/match_works.py` (`nonmali-matches.tsv` و `mali-matches.tsv`).
+- **ساختن:** `sh build.sh <checkout>`:
+  1. `tools/parse.py 1118`: یک سطر برای هر قلم (`contents`) در همۀ `parts` یک رکورد. همۀ زبان‌ها وارد می‌شوند، مانند Fihrist از گام ۱۴.۵۱۲.
+  2. `tools/norm_entries.py`: حرف‌های اردو را برای تطبیق یکسان می‌کند (`tools/letters.py`: ہ ← ه، ۂ ← ۀ، ے ← ی، ھ ← ه). متنی که تنها اردو است حرف‌هایش را نگه می‌دارد و فقط ي/ك آن عوض می‌شود.
+  3. `../fihrist/match_works.py` با `works.tsv` و `overrides-mahmudabad.tsv`.
+  4. `tools/build_import.py` با `../fihrist/people.tsv`، `latin-titles-fa.tsv` و `site-fihrist-records.tsv`.
+- **`site-fihrist-records.tsv`:** رکوردهای Fihrist سایت، خوانده‌شده از کپی محلی (پرسش در `build.sh`)، چون `../fihrist/site-copies.tsv` هنگام کار در دست نشست دیگری بازنویسی می‌شد و تهی بود. نُه نسخه اثری را که ورودهای Fihrist ساخته‌اند با `via_record` نام می‌برند («لیلاوتی»، «قصائد» عرفی، «اشعة اللمعات» دهلوی).
+- **شماره:**
+  - ۵۹ «MS N» میان ۱۲۶ رکورد مشترک است. این رکوردها `«MS N (MBAD 00409)»` می‌گیرند، با `hmmlProjectNumber`.
+  - «/» شماره «-» می‌شود (`MS 572-7`، `MS 465-488`). قلم‌های رکوردِ چندقلمی «/n» می‌گیرند، به شمار همۀ `parts`.
+- **داده:**
+  - **جای نسخه:** «pages 5-11» ← «5–11» و «fol. 1v-211v» ← «1پ تا 211پ». شکل‌های دیگر (چند بازه، حاشیه، کروشه) کنار گذاشته شدند، چون `CopyExtent::parseRange` تنها یک بازه را می‌پذیرد.
+  - **شمار سطر:** تنها «N column, M lines» خوانده شد.
+  - **اندازه:** از `supportDimensions*` (۲۱ قلم)، نه از اندازۀ جلد.
+  - **تاریخ:** `nativeDatePrecise` («12 Rajab 1250 AH» ← «12 رجب 1250ق»)، وگرنه `datePreciseYear` («1934م»)، وگرنه سده‌ها («سدۀ 18 و 19م»). سده بازۀ هجری نمی‌گیرد، چون `CopyDateRange` «قرن 19» را هجری می‌خواند.
+  - **مؤلف:** `nameNs` که با عنوان یکی است (MS 305) نام مؤلف شمرده نمی‌شود. سه نام تنها لاتین در `AUTHORS` نام فارسی گرفتند، و یکی شخص سایت را (`qazvini-xalil-ebn-e-qazi-2404`).
+  - **عنوان:** ۳۳ عنوان تنها انگلیسی در `latin-titles-fa.tsv` توضیح در کروشه گرفتند (مانند «[رساله در طب]»). کلید اثر و آوانویسی نمی‌گیرند.
+  - **کلید اثر تازه:** `vhmml:<uniformTitle.id>`.
+  - **فراداده:** کل رکورد به زبان vHMML در `metadata.vhmml` است: آوانویسی LC، عنوان و مؤلف به خط عربی، VIAF و LC مؤلف و عنوان یکنواخت، یادداشت‌ها، ژانر و `acknowledgments`.
+- **تطبیق (۶۵۶):**
+  - **زیر اثر موجود (۲۲۰):** ۱۴۶ عنوان و مؤلف، ۲۶ دستی، ۲۵ واژه‌ها، ۱۲ تنها عنوان، ۸ چندنامزدی و ۳ اثرِ بی‌مؤلفِ سایت.
+  - **زیر اثر تازه (۴۳۶، در ۳۹۳ اثر):** ۳۱۳ بی‌همتا، ۴۴ بی‌عنوان عربی، ۳۹ مؤلف دیگر، ۲۳ عنوان عام و ۱۷ دستی.
+  - **بازبینی:** همۀ تطبیق‌های غیر «عنوان و مؤلف»، همۀ «مؤلف دیگر» و «عنوان عام»، و همۀ «عنوان و مؤلف»هایی که عنوانشان یکی دو واژه است.
+- **کد:**
+  - `ImportCatalogueCopiesCommand::CATALOGUES` (`fihrist`، `vhmml`) و `catalogue` در داده (پیش‌فرض `fihrist`). کاتالوگ ناشناخته اجرا را می‌ایستاند.
+  - `recordOf()` «vhmml:600817» را از «manuscript_11952» (Fihrist) جدا می‌کند.
+  - `Manuscript::ONLINE_CATALOGUES` و `onlineRecord()`.
+  - `manuscripts/show`: «آوانویسی در vHMML»، و `data-provenance-licence` با پیوند `rel="license"` به `creativecommons.org/licenses/by/4.0/deed.fa`. آزمون `test_a_vhmml_copy_keeps_its_record_shows_the_licence_and_names_its_work_by_record`.
+- **منبع:** `vhmml`، `union_catalogue`، «vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی». معرفی مجوز و یکسان‌سازی را می‌گوید.
+- **کتابخانه:** `in-lucknow-raja-of-mahmudabad`، «راجۀ محمودآباد»، لکهنو، هند. لوگو ندارد.
+- **تمرین (کپی محلی):**
+  - خشک «create: 656 copies (220 under existing works, 436 under new works, 393 works)».
+  - اجرا «656 copies made (436 under new works, 393 works)» در ۲ دقیقه و ۱۲ ثانیه. اجرای دوم «656 unchanged».
+  - `--undo`: «library removed»، «source removed»، و صفر نسخه با `metadata.vhmml`. ورود دوباره یکسان بود.
+  - ۴۵ نسخه، ۱۰ اثر، صفحۀ کتابخانه و دو صفحۀ منبع: ۵۸ پاسخ ۲۰۰ (`php -S` روی کپی).
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json --dry-run < /dev/null` و بی آن.

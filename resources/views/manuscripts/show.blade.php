@@ -288,11 +288,23 @@
                     <div class="space-y-1 pb-4 border-b border-line last:border-b-0 last:pb-0" data-provenance="{{ $provenance['kind'] }}">
                         <div class="text-xs text-muted">منبع اطلاع</div>
                         <p class="text-sm font-bold text-ink leading-6">{{ Fa::digits($provenance['label']) }}</p>
-                        {{-- the online catalogue's own romanization of the title and author (Fihrist, step 14.498) --}}
-                        @if($romanized = array_filter([$manuscript->metadata['fihrist']['title'] ?? null, $manuscript->metadata['fihrist']['author'] ?? null]))
+                        {{-- the online catalogue's own romanization of the title and author (Fihrist, step 14.498; vHMML, step 14.545) --}}
+                        @php
+                            $online = $manuscript->onlineRecord();
+                        @endphp
+                        @if($online && $online['romanized'])
                             <div class="text-xs text-muted leading-6" data-provenance-romanized>
-                                <div>آوانویسی در Fihrist:</div>
-                                <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $romanized) }}</div>
+                                <div>آوانویسی در {{ $online['name'] }}:</div>
+                                <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $online['romanized']) }}</div>
+                            </div>
+                        @endif
+                        {{-- the credit and licence the catalogue's metadata comes under (vHMML: CC BY 4.0), and its cataloguer --}}
+                        @if($online && $online['licence'])
+                            <div class="text-xs text-muted leading-6" data-provenance-licence>
+                                {{ $online['licence']['credit'] }} <a href="{{ $online['licence']['url'] }}" target="_blank" rel="license noopener" class="hover:text-cinnabar hover:underline" dir="ltr">{{ $online['licence']['label'] }}</a>.
+                                @if($online['acknowledgments'])
+                                    <div dir="ltr" lang="en" class="text-left">{{ $online['acknowledgments'] }}</div>
+                                @endif
                             </div>
                         @endif
                         {{-- the link once: not again when a card above already opens that record (step 14.498) --}}
