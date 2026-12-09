@@ -1,0 +1,64 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-wigan-archives",
+  "name": "آرشیو ویگان و لی",
+  "city": "ویگان",
+  "country": "بریتانیا",
+  "full_name": "آرشیو شهرداری ویگان و لی"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "1/2825/0",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "1221ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_19948",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_19948",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_19948",
+    "shelfmark": "1/2825/0",
+    "collection": "Oriental Manuscripts",
+    "title": "al-Qurʾān",
+    "language": "Arabic",
+    "summary": "This Qur'ān manuscript (muṣḥāf) bears a dated of completion in Ramaḍān 1221 AH (12 Nov.–10 Dec. 1806 CE), possibly in Ottoman-era Kurdistan. Given the small, pocket-size, lack of lavish decoration, and informal but neat hand, the unidentified scribe likely copied it for personal use. Subsequently damaged then restored, a subsequent owner copied Arabic devotional prayers on the beginning, end, and and in occasional margins in an unrelated comparatively bold hand.",
+    "extent": "190 folios, 2 flyleaves (ff. i + 190 + i). 152 103 117 72",
+    "foliation": "Modern pencilled Arabic numerals on the upper-left corners of the a sides throughout.",
+    "layout": "1 column with seventeen lines per page. Replaced folios 11–12 with 7–13 lines per page. Ruled with a misṭarah hand guide.",
+    "hands": [
+     "Minute clear black naskh script hand, with chapter headings, verse markers, and khums and ‘ashr divisions indicating every fifth and tenth line respectively in red.",
+     "Replaced folios 11–12 and restored text on 148–152 in a comparatively larger but small naskh, Ottoman-style hand."
+    ],
+    "decoration": "Verse divisions marked by small red circles.",
+    "binding": "Probably close to contemporary, early 19th century binding, possibly Ottoman. Abbreviated resewing on three recessed cords. Thin-weight wove endpapers added to the beginning and end, countermarked GB. 25 58 . Edges trimmed and cloth endbands adhered to the head and tail, the former now lost. Boards covered in full, artificially embossed, claret-coloured, straight-grained 'Morocco' sheepskin leather, hollow-backed, with squares along the edges and defined joints, but without a flap (Type III binding per Déroche). Spine panels divided by foliate decorative pallete, with inverse Gothic arches at tail. 157 110 25 Handle binding with caution. In poor condition with the upper headcap broken off, right board hinged with gelatin tape, and extensive abrasion on the board exteriors.",
+    "condition": "Handle text with caution. In poor condition, with stains, tears, and historical repairs throughout.",
+    "origin": "Possibly completed in a province of the Kurdistan, then in the Ottoman Empire Ramaḍān 1221 AH (12 Nov.–10 Dec. 1806 CE)",
+    "provenance": [
+     "While the circumstances under which this volume arrived in Britain remain unclear, Alexander Lindsay, 25th Earl of Crawford and 8th Earl of Balcarres (1812–1880) possibly acquired it from an unidentified source for his Bibliotheca Lindesiana at Haigh Hall, Wigan.",
+     "Probably inherited by James Ludovic Lindsay, 26th Earl of Crawford (1847–1913), who then presented it as a gift to the Wigan Free Public Library in August, 1894."
+    ],
+    "acquisition": "Probably transferred to the Archives: Wigan & Leigh before 2001.",
+    "source": "Bibliographical description by Jake Benson in 2025 with reference to the volumes in hand.",
+    "subjects": [
+     "Qurʼan"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "quran"
+   }
+  }
+ ]
+}

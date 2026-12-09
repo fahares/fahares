@@ -1,0 +1,379 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-cambridge-queens-college",
+  "name": "کالج کوئینز دانشگاه کمبریج",
+  "city": "کمبریج",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کالج کوئینز دانشگاه کمبریج"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Queens' College MS 1",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34146",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34146",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34146",
+    "shelfmark": "Queens' College MS 1",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_22393",
+    "author_key": "person_51096485",
+    "title": "Āʼīnah-yi ḥaqq'namāh",
+    "author": "Javier, Jerónimo, 1549-1617",
+    "author_viaf": "http://viaf.org/viaf/51096485/",
+    "language": "Persian",
+    "summary": "A copy of Āʼīnah-yi ḥaqq'namāh \"The truth revealing mirror\" by Javier.",
+    "bibliography": [
+     "no. 146"
+    ],
+    "origin": "undated",
+    "subjects": [
+     "Apologetics",
+     "Christian literature, Persian"
+    ]
+   },
+   "work": {
+    "title": "آینه حقنامه",
+    "author_name": "Javier, Jerónimo, 1549-1617",
+    "language": "فارسی",
+    "transliteration": "ā’īne-ye haqq’namāh",
+    "key": "fihrist:work_22393",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 2",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34145",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34145",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34145",
+    "shelfmark": "Queens' College MS 2",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_20597",
+    "author_key": "person_90770167",
+    "title": "Anvār-i Suhaylī",
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, d. 1504 or 5",
+    "author_viaf": "http://viaf.org/viaf/90770167/",
+    "language": "Persian",
+    "summary": "1 copy of Anvār-i Suhaylī by Kāshifī, Ḥusayn Vāʻiẓ, d. 1504 or 5",
+    "bibliography": [
+     "no. CCCX",
+     "This work is a version of the Kalīlah wa-Dimnah كليلة ودمنة ."
+    ],
+    "origin": "undated",
+    "subjects": [
+     "Short stories, Persian",
+     "Fables, Persian"
+    ]
+   },
+   "work": {
+    "slug": "anvar-e-soheyli-v5-296",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 3",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34147",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34147",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34147",
+    "shelfmark": "Queens' College MS 3",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_20962",
+    "author_key": "person_100206721",
+    "title": "Gulistān-i Shaykh Saʻdī Shīrāzī",
+    "author": "Saʻdī",
+    "author_viaf": "http://viaf.org/viaf/100206721/",
+    "language": "Persian",
+    "summary": "1 copy of Gulistān-i Shaykh Saʻdī Shīrāzī.",
+    "origin": "undated",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Sufi poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 4",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34148",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34148",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34148",
+    "shelfmark": "Queens' College MS 4",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_20962",
+    "author_key": "person_100206721",
+    "title": "Gulistān-i Shaykh Saʻdī Shīrāzī",
+    "author": "Saʻdī",
+    "author_viaf": "http://viaf.org/viaf/100206721/",
+    "language": "Persian",
+    "summary": "1 copy of Gulistān-i Shaykh Saʻdī Shīrāzī.",
+    "origin": "undated",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Sufi poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 5",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34149",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34149",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34149",
+    "shelfmark": "Queens' College MS 5",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_312",
+    "author_key": "person_12392936",
+    "title": "Akhlāq-i Nāṣirī",
+    "author": "Ṭūsī, Naṣīr al-Dīn Muḥammad ibn Muḥammad, 1201-1274",
+    "author_viaf": "http://viaf.org/viaf/12392936/",
+    "language": "Persian",
+    "summary": "1 copy of Akhlāq-i Nāṣirī by Ṭūsī, Naṣīr al-Dīn Muḥammad ibn Muḥammad, 1201-1274",
+    "origin": "undated",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Religion and politics",
+     "Economics"
+    ]
+   },
+   "work": {
+    "slug": "axlaq-e-naseri-v2-1200",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 6",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34150",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34150",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34150",
+    "shelfmark": "Queens' College MS 6",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_1883",
+    "author_key": "person_19535198",
+    "title": "Jām-i gītī numā",
+    "author": "Qāḍī Mīr, Ḥusayn ibn Muʻīn al-Dīn, d. 1504 or 5",
+    "language": "Persian",
+    "summary": "1 copy of Akhlāq-i Nāṣirī by Ṭūsī, Naṣīr al-Dīn Muḥammad ibn Muḥammad, 1201-1274",
+    "origin": "undated",
+    "subjects": [
+     "Astronomy",
+     "Cosmography",
+     "Science--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "jam-e-giti-nama-v9-1696",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 7",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34151",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34151",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34151",
+    "shelfmark": "Queens' College MS 7",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_219",
+    "author_key": "person_90770167",
+    "title": "Akhlāq-i Muḥsinī",
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, d. 1504 or 5",
+    "author_viaf": "http://viaf.org/viaf/90770167/",
+    "language": "Persian",
+    "summary": "1 copy of Akhlāq-i Muḥsinī by Kāshifī, Ḥusayn Vāʻiẓ, d. 1504 or 5",
+    "origin": "undated",
+    "subjects": [
+     "Islamic ethics--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "axlaq-e-mohseni-v2-1186",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 9",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34152",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34152",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34152",
+    "shelfmark": "Queens' College MS 9",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_20800",
+    "author_key": "person_f407",
+    "title": "Dīwān",
+    "author": "Anonymous",
+    "language": "Persian",
+    "summary": "An anonymous diwan in Persian.",
+    "origin": "undated",
+    "subjects": [
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "دیوان-83202",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11225"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 10",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34153",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34153",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34153",
+    "shelfmark": "Queens' College MS 10",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_22394",
+    "author_key": "person_44716637",
+    "title": "Tazarruʼnâme",
+    "author": "Sinān Paşa, 1440-1486",
+    "author_viaf": "http://viaf.org/viaf/44716637",
+    "language": "Ottoman Turkish",
+    "summary": "A copy of Sinan Pasha's Tadharu’a-nama (prayers and invocations to God), dedicated to Sultan Bayazid II (r.1481-1512), Turkey, Ottoman, circa 1481-1512.",
+    "origin": "undated",
+    "subjects": [
+     "Mysticism--Islam"
+    ]
+   },
+   "work": {
+    "title": "تضرع‌نامه",
+    "author_name": "سنان الدین یوسف بن خضر",
+    "language": "ترکی",
+    "transliteration": "tazarro’nâme",
+    "key": "fihrist:work_22394",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 11",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34154",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34154",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34154",
+    "shelfmark": "Queens' College MS 11",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_8804",
+    "author_key": "person_24509051",
+    "title": "Tuḥfah-’i Shāhidī",
+    "author": "Şâhidî, İbrahim Dede 1470-1550",
+    "language": "Persian",
+    "summary": "A copy of Sinan Pasha's Tadharu’a-nama (prayers and invocations to God), dedicated to Sultan Bayazid II (r.1481-1512), Turkey, Ottoman, circa 1481-1512.",
+    "origin": "undated",
+    "subjects": [
+     "Arabic language--Dictionaries--Persian"
+    ]
+   },
+   "work": {
+    "slug": "tohfe-ye-sahedi-v7-738",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 12",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34155",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34155",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34155",
+    "shelfmark": "Queens' College MS 12",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_1385",
+    "author_key": "person_f407",
+    "title": "Aḥvāl-i Ḳıyāmet",
+    "author": "Anonymous",
+    "language": "Persian",
+    "summary": "An anonymous account on resurrection",
+    "origin": "undated",
+    "subjects": [
+     "Resurrection (Islam)"
+    ]
+   },
+   "work": {
+    "slug": "احوال-قیامة-76709",
+    "method": "fihrist_key",
+    "via_record": "manuscript_387"
+   }
+  },
+  {
+   "shelfmark": "Queens' College MS 13",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34156",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34156",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34156",
+    "shelfmark": "Queens' College MS 13",
+    "collection": "Islamicate Manuscripts",
+    "work_key": "work_9788",
+    "author_key": "person_f407",
+    "title": "ta'bīr",
+    "author": "Anonymous",
+    "language": "Persian",
+    "summary": "An anonymous work on the interpretation of dreams.",
+    "origin": "undated",
+    "subjects": [
+     "Dream interpretation"
+    ]
+   },
+   "work": {
+    "slug": "تعبیر-72524",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2628"
+   }
+  }
+ ]
+}
