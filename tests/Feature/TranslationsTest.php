@@ -182,6 +182,7 @@ class TranslationsTest extends TestCase
     public function test_the_statistics_sources_and_journal_pages_are_arabic_under_the_prefix(): void
     {
         config(['locales.supported.ar.status' => 'public']);
+        config(['app.posts_public' => true]);
         $pages = ['/insights' => ['نسخه‌ها در گذر سده‌ها', 'النسخ عبر القرون'], '/sources' => ['منابع و مراجع', 'المصادر والمراجع'],
             '/subjects' => ['موضوعات و شاخه‌های دانش', 'الموضوعات وفروع العلم'], '/catalogers' => ['فهرست‌نگاران و کتاب‌شناسان', 'المفهرِسون والببليوغرافيون'],
             '/posts' => ['جریده', 'الجريدة']];
