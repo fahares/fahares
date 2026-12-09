@@ -136,6 +136,7 @@
             @if($fankha?->role === \App\Models\SourceEntry::ROLE_ADDENDUM)<x-ui.chip tone="accent" title="این نسخه در بخش استدراک مأخذ معرفی شده است">استدراک</x-ui.chip>@endif
             @if($manuscript->is_facsimile)<x-ui.chip title="نسخۀ عکسی یا میکروفیلم">عکسی</x-ui.chip>@endif
         </div>
+        <x-bookmark :record="$manuscript" class="mt-2" />
     </header>
 
     {{-- A photograph and its mother, or a description possibly of another copy (step 14.16) --}}

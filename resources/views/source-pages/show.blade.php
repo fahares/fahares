@@ -68,6 +68,7 @@
                         <span x-show="copied" x-cloak class="text-emerald-600">رونوشت شد</span>
                     </x-ui.btn>
                     <x-source.cite-link :source="$source->code" :volume="$volumeNumber" :page="$printed->page" />
+                    <x-bookmark :record="$printed->volume" :page="$printed->page" />
                 </div>
                 @if($printed->next)
                     <a href="{{ $pageUrl($printed->next) }}" class="book-turn" rel="next">{{ $pageLabel($printed->next) }} <span aria-hidden="true">←</span></a>
