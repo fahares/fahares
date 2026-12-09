@@ -115,7 +115,7 @@
             </h1>
             @if($manuscript->work->effective_author)
                 <p class="text-sm text-ink">
-                    {{ __('از') }} <a href="{{ route('people.show', $manuscript->work->effective_author) }}" class="font-bold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $manuscript->work->effective_author->name }}</a>
+                    {!! __('از :author', ['author' => '<a href="' . e(route('people.show', $manuscript->work->effective_author)) . '" class="font-bold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">' . e($manuscript->work->effective_author->name) . '</a>']) !!}
                     <x-ui.life :person="$manuscript->work->effective_author" />
                     @if($manuscript->work->inherits('author'))<x-work-inherited :from="$manuscript->work->traitSource('author')" />@endif
                 </p>
@@ -143,12 +143,12 @@
     @if($mother || $manuscript->is_facsimile || $possiblySame)
         <div class="border border-line bg-paper px-4 py-3 text-sm leading-relaxed space-y-1.5" data-copy-link x-data>
             @if($mother)
-                <p>{{ __('این نسخه عکسی یا میکروفیلمِ') }} <a href="{{ route('manuscripts.show', $mother) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar">{{ Num::digits($motherLabel) }}</a>@if($mother->city)<span class="text-muted">، {{ $mother->city }}</span>@endif {{ __('است.') }}
-                    @if($photoChain)<span class="text-muted">{{ __('(از راه عکسیِ') }} <a href="{{ route('manuscripts.show', $photoChain[0]) }}" class="border-b border-line-strong hover:text-cinnabar">{{ Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? ''))) }}</a>)</span>@endif
+                <p>{!! __('این نسخه عکسی یا میکروفیلمِ :copy است.', ['copy' => '<a href="' . e(route('manuscripts.show', $mother)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits($motherLabel)) . '</a>' . ($mother->city ? '<span class="text-muted">، ' . e($mother->city) . '</span>' : '')]) !!}
+                    @if($photoChain)<span class="text-muted">{!! __('(از راه عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
                     {{ __('آنچه این نسخه ندارد و با خط نقطه‌چین آمده، از آن نسخه است.') }}</p>
             @elseif($manuscript->is_facsimile)
                 <p>{{ __('این نسخه عکسی یا میکروفیلم است. نسخۀ مادر:') }} <span class="font-semibold">{{ $motherNote ? Num::digits($motherNote) : __('نامعلوم') }}</span>
-                    @if($photoChain)<span class="text-muted">{{ __('(همان مادرِ عکسیِ') }} <a href="{{ route('manuscripts.show', $photoChain[0]) }}" class="border-b border-line-strong hover:text-cinnabar">{{ Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? ''))) }}</a>)</span>@endif
+                    @if($photoChain)<span class="text-muted">{!! __('(همان مادرِ عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
                 </p>
                 @if($motherNote)
                     <button type="button" @click="$dispatch('suggest-field', { general: true, relation: 'manuscript_relation' })" class="text-[13px] font-bold text-cinnabar hover:underline cursor-pointer">{{ __('این نسخۀ مادر را در سامانه یافته‌اید؟') }}</button>
@@ -157,7 +157,7 @@
                 @endif
             @endif
             @if($possiblySame)
-                <p>{{ __('بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ') }} <a href="{{ route('manuscripts.show', $possiblySame) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar">{{ Num::digits(trim(($possiblySame->libraryRecord?->name ?? $possiblySame->library ?? '') . ' ' . ($possiblySame->shelfmark ?? ''))) }}</a> {{ __('است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.') }}</p>
+                <p>{!! __('بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ :copy است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.', ['copy' => '<a href="' . e(route('manuscripts.show', $possiblySame)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($possiblySame->libraryRecord?->name ?? $possiblySame->library ?? '') . ' ' . ($possiblySame->shelfmark ?? '')))) . '</a>']) !!}</p>
                 {{-- One step for a reader who knows: a suggestion with the other copy already chosen, for the reviewers --}}
                 @php $sameTarget = \App\Suggestions\SuggestionRegistry::describe($possiblySame) + ['id' => $possiblySame->id]; @endphp
                 <div class="flex flex-wrap items-center gap-2 text-[13px]" data-same-answer>
@@ -694,6 +694,8 @@
             <!-- MENTIONS: where the sources' texts cite this copy by its shelfmark, the reverse of their links to it (step 13.155) -->
             <x-source.mentions :mentions="\App\Support\SourceMentions::of($manuscript)" title="{{ __('یادکرد در منابع') }}"
                 note="{{ __('این یادکردها را ماشین از روی کتابخانه، شمارۀ نسخه و عنوان اثر یافته است، و ممکن است خطا داشته باشد.') }}" />
+
+            <x-source.reader-links :record="$manuscript" />
 
             <!-- READINGS: adopted, alternative and superseded readings from researchers -->
             <x-suggest.readings />

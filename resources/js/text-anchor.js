@@ -62,22 +62,65 @@ function common(a, b, fromEnd) {
     return n;
 }
 
+function bigrams(s) {
+    const out = new Map();
+    for (let i = 0; i < s.length - 1; i++) { const g = s.slice(i, i + 2); out.set(g, (out.get(g) || 0) + 1); }
+    return out;
+}
+
+function dice(a, b) {
+    let total = 0;
+    let both = 0;
+    for (const c of a.values()) total += c;
+    for (const c of b.values()) total += c;
+    for (const [g, c] of a) both += Math.min(c, b.get(g) || 0);
+    return total ? (2 * both) / total : 0;
+}
+
+// Where the quote is in the folded text, [start, end), or null: the quote as it was, by its best context; else
+// what lies between the prefix and the suffix; else the stretch most like it (bigram Dice ≥ 0.75). As
+// App\Support\TextAnchor::locate (step 14.589); keep the two alike.
+export function find(text, a) {
+    const q = fold(a.quote || '');
+    if (!q) return null;
+    const pre = a.prefix || '';
+    const suf = a.suffix || '';
+    let best = -1;
+    let score = -1;
+    for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + 1)) {
+        const s = common(text.slice(Math.max(0, i - 32), i), pre, true) + common(text.slice(i + q.length, i + q.length + 32), suf, false);
+        if (s > score) { score = s; best = i; }
+    }
+    if (best >= 0) return [best, best + q.length];
+    if (pre.length >= 8 && suf.length >= 8) {
+        for (let i = text.indexOf(pre); i >= 0; i = text.indexOf(pre, i + 1)) {
+            const from = i + pre.length;
+            const j = text.indexOf(suf, from);
+            if (j >= 0 && j - from >= q.length / 2 && j - from <= q.length * 1.5) return [from, j];
+        }
+    }
+    const n = q.length;
+    if (n < 12 || text.length < n / 2) return null;
+    const want = bigrams(q);
+    const like = (at) => dice(want, bigrams(text.slice(at, at + n)));
+    const step = Math.max(1, Math.floor(n / 10));
+    const last = Math.max(0, text.length - n);
+    let bestAt = 0;
+    let bestLike = -1;
+    for (let at = 0; at <= last; at += step) { const l = like(at); if (l > bestLike) { bestAt = at; bestLike = l; } }
+    for (let at = Math.max(0, bestAt - step); at <= Math.min(last, bestAt + step); at++) { const l = like(at); if (l > bestLike) { bestAt = at; bestLike = l; } }
+    return bestLike >= 0.75 ? [bestAt, Math.min(text.length, bestAt + n)] : null;
+}
+
 // The DOM ranges of the anchors in the root, by the best place of each quote; null for one not found
 export function locate(root, anchors) {
     const { text, at } = index(root);
     return anchors.map((a) => {
-        const q = fold(a.quote || '');
-        if (!q) return null;
-        let best = -1;
-        let score = -1;
-        for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + 1)) {
-            const s = common(text.slice(Math.max(0, i - 32), i), a.prefix || '', true) + common(text.slice(i + q.length, i + q.length + 32), a.suffix || '', false);
-            if (s > score) { score = s; best = i; }
-        }
-        if (best < 0) return null;
+        const span = find(text, a);
+        if (!span || span[1] <= span[0]) return null;
         const range = document.createRange();
-        const [sn, so] = at[best];
-        const [en, eo] = at[best + q.length - 1];
+        const [sn, so] = at[span[0]];
+        const [en, eo] = at[span[1] - 1];
         range.setStart(sn, so);
         range.setEnd(en, eo + 1);
         return range;
@@ -116,9 +159,25 @@ export function unwrap(marks) {
     }
 }
 
-// The Alpine component of <x-text-notes>: the selection's button, the writing box, the marks and the note shown
+// Where a guest's selection waits while they sign in (step 14.582)
+const PENDING = 'fahares-text-note';
+
+// The Alpine component of <x-text-notes>: the selection's button, the writing box, the marks and the note shown.
+// A note is the reader's own (`mine`), private or public, or another's published note, marked in another colour.
 export default (config) => ({
+    config,
     root: null,
+    pub: false,
+    credit: config.creditName,
+    moving: null,
+    links: config.links || [],
+    linkMarks: {},
+    linking: false,
+    target: { type: 'person', id: null, row: null },
+    q: '',
+    found: [],
+    searching: false,
+    shownLink: null,
     notes: config.notes,
     lost: [],
     marks: {},
@@ -139,20 +198,48 @@ export default (config) => ({
             : document.querySelector('[data-copy]')?.parentElement;
         if (!this.root) return;
         this.draw(this.notes);
+        this.drawLinks(this.links);
+        // from a record's «یادکرد در منابع، به پیوند خوانندگان»: the linked piece in sight
+        const linked = /^#link-(\d+)$/.exec(location.hash);
+        if (linked && this.linkMarks['l' + linked[1]]) {
+            this.linkMarks['l' + linked[1]][0].scrollIntoView({ block: 'center' });
+            this.linkMarks['l' + linked[1]].forEach((m) => m.classList.add('desk-link--on'));
+        }
         const target = /^#note-(\d+)$/.exec(location.hash);
         if (target && this.marks[target[1]]) {
             this.marks[target[1]][0].scrollIntoView({ block: 'center' });
             this.marks[target[1]].forEach((m) => m.classList.add('desk-mark--on'));
         }
+        this.resume();
+    },
+
+    get publicCount() {
+        return this.notes.filter((n) => n.public === 'published' && this.marks[n.id]).length;
+    },
+
+    // Back from the sign-in: the selection the guest made opens in the writing box
+    resume() {
+        let pending = null;
+        try { pending = JSON.parse(sessionStorage.getItem(PENDING) || 'null'); } catch (e) { /* none */ }
+        if (!pending || pending.path !== location.pathname || config.guest) return;
+        sessionStorage.removeItem(PENDING);
+        const range = locate(this.root, [pending.anchor])[0];
+        if (!range) return;
+        range.startContainer.parentElement?.scrollIntoView({ block: 'center' });
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        this.anchor = pending.anchor;
+        this.open_(pending.what);
     },
 
     draw(notes) {
         const ranges = locate(this.root, notes);
         notes.forEach((note, i) => {
-            if (!ranges[i]) { this.lost.push(note); return; }
+            if (!ranges[i]) { if (note.mine !== false) this.lost.push(note); return; }
             this.marks[note.id] = wrap(ranges[i], () => {
                 const mark = document.createElement('mark');
-                mark.className = 'desk-mark';
+                mark.className = note.mine === false ? 'desk-mark desk-mark--public' : 'desk-mark';
                 mark.dataset.deskNote = note.id;
                 mark.addEventListener('click', (e) => this.open(note, e));
                 return mark;
@@ -161,7 +248,7 @@ export default (config) => ({
     },
 
     check() {
-        if (this.writing) return;
+        if (this.writing || this.linking) return;
         const sel = window.getSelection();
         const range = sel && !sel.isCollapsed && sel.rangeCount ? sel.getRangeAt(0) : null;
         if (!range || !this.root || !this.root.contains(range.commonAncestorContainer) || !fold(sel.toString())) {
@@ -175,16 +262,109 @@ export default (config) => ({
         this.button = true;
     },
 
-    start() {
+    start(what = 'note') {
         const sel = window.getSelection();
         if (!sel.rangeCount) return;
         this.anchor = capture(this.root, sel.getRangeAt(0));
         if (!this.anchor) return;
+        if (this.moving) { this.move(this.moving, this.anchor); return; }
+        if (config.guest) {
+            sessionStorage.setItem(PENDING, JSON.stringify({ path: location.pathname, anchor: this.anchor, what }));
+            location.href = config.login + '?intended=' + encodeURIComponent(location.pathname + location.search);
+            return;
+        }
+        this.open_(what);
+    },
+
+    // Opens the writing box, or the linking box (step 14.591)
+    open_(what) {
         this.button = false;
         this.shown = null;
+        this.shownLink = null;
+        if (what === 'link') {
+            this.linking = true;
+            this.writing = false;
+            this.target = { type: this.target.type, id: null, row: null };
+            this.q = '';
+            this.found = [];
+            this.$nextTick(() => this.$refs.q?.focus());
+            return;
+        }
         this.writing = true;
+        this.linking = false;
         this.body = '';
         this.$nextTick(() => this.$refs.body?.focus());
+    },
+
+    async search() {
+        this.target.id = null;
+        this.target.row = null;
+        const q = this.q.trim();
+        if (q.length < 1) { this.found = []; return; }
+        this.searching = true;
+        try {
+            const res = await fetch(config.lookup + '?type=' + encodeURIComponent(this.target.type) + '&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } });
+            this.found = res.ok ? await res.json() : [];
+            if (this.found.length === 1) { this.target.id = this.found[0].id; this.target.row = this.found[0]; }
+        } catch (e) { this.found = []; }
+        this.searching = false;
+    },
+
+    async saveLink() {
+        if (!this.target.id || this.saving) return;
+        this.saving = true;
+        try {
+            const res = await fetch(config.linkStore, {
+                method: 'POST',
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+                body: JSON.stringify({
+                    link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor,
+                    target: { type: this.target.type, id: this.target.id }, credit_name: this.credit,
+                }),
+            });
+            const saved = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(saved.message || res.status);
+            if (!this.links.some((l) => l.id === saved.id)) { this.links.push(saved); this.drawLinks([saved]); }
+            window.getSelection().removeAllRanges();
+            this.linking = false;
+        } catch (e) {
+            alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : 'پیوند ذخیره نشد؛ دوباره بکوشید.');
+        }
+        this.saving = false;
+    },
+
+    drawLinks(links) {
+        const ranges = locate(this.root, links);
+        links.forEach((link, i) => {
+            if (!ranges[i]) return;
+            this.linkMarks[link.id] = wrap(ranges[i], () => {
+                const mark = document.createElement('mark');
+                mark.className = 'desk-link' + (link.status === 'published' ? '' : ' desk-link--pending');
+                mark.dataset.textLink = link.link;
+                mark.addEventListener('click', (e) => this.openLink(link, e));
+                return mark;
+            });
+        });
+    },
+
+    openLink(link, e) {
+        if (window.getSelection()?.toString()) return;
+        e.stopPropagation();
+        const rect = e.target.getBoundingClientRect();
+        this.px = rect.left + rect.width / 2;
+        this.py = rect.bottom;
+        this.shown = null;
+        this.shownLink = link;
+    },
+
+    async removeLink(link) {
+        if (!confirm('این پیوند پاک شود؟')) return;
+        const res = await fetch(config.linksUrl + '/' + link.link, { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': config.csrf } });
+        if (!res.ok) { alert('پاک نشد؛ دوباره بکوشید.'); return; }
+        unwrap(this.linkMarks[link.id] || []);
+        delete this.linkMarks[link.id];
+        this.links = this.links.filter((l) => l.id !== link.id);
+        this.shownLink = null;
     },
 
     async save() {
@@ -194,11 +374,17 @@ export default (config) => ({
             const res = await fetch(config.store, {
                 method: 'POST',
                 headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
-                body: JSON.stringify({ body: this.body, link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor }),
+                body: JSON.stringify({
+                    body: this.body, link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor,
+                    public: this.pub, credit_name: this.credit,
+                }),
             });
             if (!res.ok) throw new Error(res.status);
             const saved = await res.json();
-            const note = { id: saved.id, html: saved.html, quote: this.anchor.quote, prefix: this.anchor.prefix, suffix: this.anchor.suffix };
+            const note = {
+                id: saved.id, html: saved.html, quote: this.anchor.quote, prefix: this.anchor.prefix, suffix: this.anchor.suffix,
+                mine: true, public: saved.public, credit: saved.credit_name, review_note: null,
+            };
             this.notes.push(note);
             this.draw([note]);
             window.getSelection().removeAllRanges();
@@ -218,6 +404,48 @@ export default (config) => ({
         this.py = rect.bottom;
         this.shown = note;
         Object.values(this.marks).flat().forEach((m) => m.classList.toggle('desk-mark--on', m.dataset.deskNote === String(note.id)));
+    },
+
+    // A lost note's piece, chosen anew by its writer (step 14.589)
+    async move(note, anchor) {
+        this.button = false;
+        const res = await fetch(config.notesUrl + '/' + note.id + '/links/' + note.link + '/anchor', {
+            method: 'PATCH',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+            body: JSON.stringify({ anchor }),
+        });
+        if (!res.ok) { alert('ذخیره نشد؛ دوباره بکوشید.'); return; }
+        const saved = await res.json();
+        Object.assign(note, anchor, { public: saved.public });
+        this.lost = this.lost.filter((n) => n.id !== note.id);
+        this.moving = null;
+        window.getSelection().removeAllRanges();
+        this.draw([note]);
+    },
+
+    // Opens a public note from the list under the text: its piece comes into sight
+    reveal(note, e) {
+        const mark = this.marks[note.id]?.[0];
+        if (!mark) return;
+        mark.scrollIntoView({ block: 'center' });
+        setTimeout(() => this.open(note, { target: mark }), 300);
+        e.stopPropagation();
+    },
+
+    async setPublic(note, on) {
+        const res = await fetch(config.notesUrl + '/' + note.id + '/public', {
+            method: 'PATCH',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+            body: JSON.stringify({ public: on, credit_name: note.credit || this.credit }),
+        });
+        if (!res.ok) { alert('ذخیره نشد؛ دوباره بکوشید.'); return; }
+        const saved = await res.json();
+        note.public = saved.public;
+        note.credit = saved.credit_name;
+        note.review_note = saved.review_note;
+        this.shown = { ...note };
+        const i = this.notes.findIndex((n) => n.id === note.id);
+        if (i >= 0) this.notes[i] = note;
     },
 
     close() {

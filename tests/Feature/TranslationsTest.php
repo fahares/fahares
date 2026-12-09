@@ -12,7 +12,7 @@ use Tests\TestCase;
 class TranslationsTest extends TestCase
 {
     /** Keys the code builds at run time, which the scan below cannot see */
-    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک'];
+    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک', 'ویرایش به پیشنهاد :name', 'قائل: :name'];
 
     /** @return array<int, string> the Persian-text keys of __('…'), trans_choice('…') and @lang('…') in the code */
     private function keys(): array
@@ -139,5 +139,18 @@ class TranslationsTest extends TestCase
         $ar->assertDontSee('شناسنامۀ نسخۀ خطی')->assertDontSee('مشارکت در این صفحه');
         // the data is not translated
         $ar->assertSee('کتابخانۀ آزمایشی')->assertSee('محمد بن علی');
+    }
+
+    public function test_the_search_home_and_library_pages_are_arabic_under_the_prefix(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+
+        $this->get('/search')->assertOk()->assertSee('دامنۀ جست‌وجو')->assertDontSee('نطاق البحث');
+        $this->get('/ar/search')->assertOk()->assertSee('نطاق البحث')->assertDontSee('دامنۀ جست‌وجو');
+
+        $this->get('/ar')->assertOk()->assertSee('مثال:')->assertDontSee('نمونه:');
+
+        $this->get('/libraries')->assertOk()->assertSee('نام کتابخانه یا مرکز')->assertDontSee('اسم المكتبة أو المركز');
+        $this->get('/ar/libraries')->assertOk()->assertSee('اسم المكتبة أو المركز')->assertDontSee('نام کتابخانه یا مرکز');
     }
 }

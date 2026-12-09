@@ -31,11 +31,11 @@ class AnnouncementTelegram
 
         $parts = [];
         if (trim((string) $own) !== '') {
-            $parts[] = $e($own);
+            $parts[] = AnnouncementText::html($own);
         } else {
             $parts[] = '<b>' . $e($title) . '</b>';
             if (trim((string) $body) !== '') {
-                $parts[] = $e($body);
+                $parts[] = AnnouncementText::html($body);
             }
         }
         if ($linkUrl) {

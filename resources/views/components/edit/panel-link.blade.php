@@ -1,4 +1,4 @@
-@props(['href', 'can', 'label' => 'ویرایش در پنل'])
+@props(['href', 'can', 'label' => __('ویرایش در پنل')])
 {{-- The edit mode's way to a text of the site (the home page, a page, a post): a link to its form in the panel, for whoever
      holds that section's permission (backlog item 67, phase 3); not edited in place --}}
 @can($can)

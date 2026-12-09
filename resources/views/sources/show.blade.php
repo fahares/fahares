@@ -190,6 +190,9 @@
     </x-ui.section>
     @endunless
 
+    {{-- readers' links from the sources' text to this source (step 14.591) --}}
+    <x-source.reader-links :record="$source" />
+
     @if($linked)
         @php
             $labels = ['manuscripts' => 'نسخه‌ها', 'works' => 'آثار'];

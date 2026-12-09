@@ -3894,7 +3894,7 @@
    },
    "work": {
     "slug": "al-alfiya-fi-fiqh-is-salat-il-yawmiya-v4-1773",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -4641,7 +4641,7 @@
    },
    "work": {
     "slug": "mifta-ul-fala-v30-1755",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -4831,7 +4831,7 @@
    },
    "work": {
     "slug": "mifta-ul-fala-v30-1755",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -6475,7 +6475,7 @@
    },
    "work": {
     "slug": "zad-ol-maad-fi-amal-es-sana-v17-512",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -10294,7 +10294,7 @@
    },
    "work": {
     "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
-    "method": "words_author_many"
+    "method": "fihrist_key"
    }
   },
   {
@@ -12595,7 +12595,7 @@
    },
    "work": {
     "slug": "zad-ol-maad-fi-amal-es-sana-v17-512",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -13972,7 +13972,7 @@
    },
    "work": {
     "slug": "zad-ol-maad-fi-amal-es-sana-v17-512",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -15457,7 +15457,7 @@
    },
    "work": {
     "slug": "zad-ol-maad-fi-amal-es-sana-v17-512",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -15570,7 +15570,7 @@
     "language": "فارسی",
     "transliteration": "behār-ol anvār. selecteons",
     "key": "vhmml:2980",
-    "method": "no_match"
+    "method": "override"
    }
   },
   {
@@ -16456,7 +16456,7 @@
    },
    "work": {
     "slug": "zubdat-ul-usul-v17-625",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -20489,7 +20489,7 @@
    },
    "work": {
     "slug": "zubdat-ul-usul-v17-625",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -25040,12 +25040,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الخامس من بحار الانوار",
-    "author_name": "مجلسی، محمد باقر بن محمد تقی",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 5",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -25154,12 +25150,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "النصف الاخیر من المجلد الثامن عشر من البحار من ابواب النوافل الی اخر المجلد",
-    "author_name": "محمد بن محمد المدعو بباقر",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 18",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -25384,12 +25376,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الحادی عشر من کتاب بحار الانوار",
-    "author_name": "محمد المدعو بباقر",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 11",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -26063,12 +26051,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الثالث عشر من کتاب بحار الانوار",
-    "author_name": "محمد باقر بن محمد تقی",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 13",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -26235,12 +26219,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الحادی عشر من کتاب بحار الانوار",
-    "author_name": "محمد المدعو بباقر",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 11",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -27017,12 +26997,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد الحادی عشر من کتاب بحار الانوار",
-    "author_name": "محمد المدعو بباقر",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 11",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -27128,12 +27104,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "المجلد السابع من کتاب بحار الأنوار",
-    "author_name": "محمد بن محمد تقی المدعو بباقر",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 7",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -27189,12 +27161,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مجلد کتاب العشرة من البحار",
-    "author_name": "مجلسی، محمد باقر بن محمد تقی",
-    "language": "عربی",
-    "transliteration": "biḥār-ul anwār. part 16",
-    "key": "vhmml:2980",
-    "method": "no_match"
+    "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
+    "method": "fihrist_key"
    }
   },
   {
@@ -27323,13 +27291,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "مکاتبات",
-    "author_name": "الاستاد ابو بکر الخوارزمی",
-    "author_slug": "xarazmi-mohammad-ebn-e-abbas-33572",
-    "language": "عربی",
-    "transliteration": "correspondence",
-    "key": "vhmml:2247",
-    "method": "author_differs"
+    "slug": "rasael-ul-xarazmi-v16-969",
+    "method": "fihrist_key"
    }
   },
   {
@@ -28382,7 +28345,7 @@
    },
    "work": {
     "slug": "al-alfiya-fi-fiqh-is-salat-il-yawmiya-v4-1773",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {

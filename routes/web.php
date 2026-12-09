@@ -51,6 +51,12 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Search Engine
 Route::get('/search', [SearchController::class, 'index'])->name('search');
+// Desk projects shared by their owners (step 14.575): the public lists, and a project's read-only link
+Route::get('/lists', [\App\Http\Controllers\ListsController::class, 'index'])->name('lists.index');
+Route::get('/lists/{project}', [\App\Http\Controllers\ListsController::class, 'show'])->whereNumber('project')->name('lists.show');
+Route::get('/lists/{project}/bibliography.{format}', [\App\Http\Controllers\ListsController::class, 'bibliography'])->whereNumber('project')->whereIn('format', ['txt', 'bib', 'ris'])->middleware('throttle:30,1')->name('lists.bibliography');
+Route::get('/shared/{token}', [\App\Http\Controllers\ListsController::class, 'shared'])->middleware('throttle:60,1')->name('shared.show');
+Route::get('/shared/{token}/bibliography.{format}', [\App\Http\Controllers\ListsController::class, 'sharedBibliography'])->whereIn('format', ['txt', 'bib', 'ris'])->middleware('throttle:30,1')->name('shared.bibliography');
 // Two to five manuscripts side by side (step 14.570)
 Route::get('/compare', [\App\Http\Controllers\CompareController::class, 'show'])->middleware('throttle:60,1')->name('compare');
 Route::get('/api/search', [SearchController::class, 'api'])->middleware('throttle:120,1')->name('search.api');
@@ -230,6 +236,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/my/desk/projects/{project}', [\App\Http\Controllers\ProjectsController::class, 'destroy'])->middleware('throttle:30,1')->name('desk.projects.destroy');
     Route::post('/my/desk/projects/{project}/items', [\App\Http\Controllers\ProjectsController::class, 'addItem'])->middleware('throttle:120,1')->name('desk.projects.add');
     Route::delete('/my/desk/projects/{project}/items', [\App\Http\Controllers\ProjectsController::class, 'removeItem'])->middleware('throttle:120,1')->name('desk.projects.remove');
+    Route::patch('/my/desk/projects/{project}/share', [\App\Http\Controllers\ProjectsController::class, 'share'])->middleware('throttle:30,1')->name('desk.projects.share');
     Route::post('/my/desk/projects/{project}/order', [\App\Http\Controllers\ProjectsController::class, 'order'])->middleware('throttle:60,1')->name('desk.projects.order');
     Route::get('/my/desk/projects/{project}/bibliography.{format}', [\App\Http\Controllers\ProjectsController::class, 'bibliography'])->whereIn('format', ['txt', 'bib', 'ris'])->middleware('throttle:20,1')->name('desk.projects.bibliography');
     Route::delete('/my/desk/recent', [\App\Http\Controllers\DeskController::class, 'clearRecent'])->name('desk.recent.clear');
@@ -239,7 +246,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/my/desk/notes', [\App\Http\Controllers\NotesController::class, 'store'])->middleware('throttle:60,1')->name('desk.notes.store');
     Route::patch('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'update'])->middleware('throttle:120,1')->name('desk.notes.update');
     Route::delete('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'destroy'])->middleware('throttle:60,1')->name('desk.notes.destroy');
+    Route::patch('/my/desk/notes/{note}/public', [\App\Http\Controllers\NotesController::class, 'publicity'])->middleware('throttle:30,1')->name('desk.notes.public');
     Route::post('/my/desk/notes/{note}/links', [\App\Http\Controllers\NotesController::class, 'link'])->middleware('throttle:60,1')->name('desk.notes.link');
+    // a reader's links from pieces of a source's text to records (step 14.591, backlog item 119)
+    Route::post('/my/text-links', [\App\Http\Controllers\TextLinksController::class, 'store'])->middleware('throttle:30,1')->name('text-links.store');
+    Route::delete('/my/text-links/{link}', [\App\Http\Controllers\TextLinksController::class, 'destroy'])->middleware('throttle:60,1')->name('text-links.destroy');
+    Route::patch('/my/desk/notes/{note}/links/{link}/anchor', [\App\Http\Controllers\NotesController::class, 'reanchor'])->middleware('throttle:60,1')->name('desk.notes.reanchor');
     Route::delete('/my/desk/notes/{note}/links/{link}', [\App\Http\Controllers\NotesController::class, 'unlink'])->middleware('throttle:60,1')->name('desk.notes.unlink');
     Route::get('/settings/profile', [ProfileController::class, 'show'])->name('profile');
     Route::post('/settings/profile', [ProfileController::class, 'update'])->middleware('throttle:20,60')->name('profile.update');
@@ -455,6 +467,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/date-conflicts', [\App\Http\Controllers\Admin\DateConflictController::class, 'index'])->name('date-conflicts.index');
         Route::post('/date-conflicts/{conflict}/dismiss', [\App\Http\Controllers\Admin\DateConflictController::class, 'dismiss'])->name('date-conflicts.dismiss');
         Route::post('/date-conflicts/{conflict}/reopen', [\App\Http\Controllers\Admin\DateConflictController::class, 'reopen'])->name('date-conflicts.reopen');
+    });
+    // readers' public notes on the sources' text (step 14.582, backlog item 118)
+    Route::middleware('can:notes.review')->group(function () {
+        Route::get('/notes', [\App\Http\Controllers\Admin\NoteReviewController::class, 'index'])->name('notes.index');
+        Route::post('/notes/{note}/review', [\App\Http\Controllers\Admin\NoteReviewController::class, 'review'])->name('notes.review');
+        Route::get('/text-links', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'index'])->name('text-links.index');
+        Route::post('/text-links/{link}/review', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'review'])->name('text-links.review');
+        Route::post('/notes/{note}/suggest', [\App\Http\Controllers\Admin\NoteReviewController::class, 'suggest'])->name('notes.suggest');
     });
 
     // A work's author named only by the catalogue, and the one person it may be (step 14.17)

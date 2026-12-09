@@ -153,7 +153,9 @@ html[data-edit-mode] .suggest-btn.is-on {
     /* a printed book's leaf (the source page text): whiter than the surface, its shade warm */
     --sheet: #FFFDF8;
     --sheet-shade: 74, 52, 24;
-    --bg-page: #F4EFE4;
+    /* the page itself: a recycled-paper tile (scripts/dev/paper-texture, step 14.581) on a lighter ground */
+    --bg-page: #FAF7F0;
+    --paper-texture: url('/images/paper/recycled.webp');
     --text-primary: #1F2238;
     --text-secondary: #575C7A;
     --card-bg: #FFFFFF;
@@ -175,6 +177,7 @@ html[data-edit-mode] .suggest-btn.is-on {
     --sheet: #24201B;
     --sheet-shade: 0, 0, 0;
     --bg-page: #171411;
+    --paper-texture: url('/images/paper/recycled-night.webp');
     --text-primary: #EDE6D8;
     --text-secondary: #A89E8E;
     --card-bg: #211C18;
@@ -200,11 +203,11 @@ body {
     box-shadow: 0 0 20px rgba(223, 191, 136, 0.15);
 }
 
-/* Subtle Parchment texture simulation */
+/* The public pages' ground: a sheet of recycled paper (the texture's 30% strength is baked into the tile) */
 .bg-parchment-pattern {
     background-color: var(--bg-page);
-    background-image: radial-gradient(rgba(179, 138, 80, 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image: var(--paper-texture);
+    background-repeat: repeat;
 }
 
 /* Incipit & Explicit manuscript quote box */
@@ -576,24 +579,48 @@ body {
     transition: border-color 0.15s, color 0.15s;
 }
 .book-turn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
-/* the bar over the sheet: back on the right, on to the left, and between them the page to go to and the tools; on a
-   phone the two turns share a row and the middle goes under them */
-.book-nav {
+/* the bar over the sheet (step 14.576): a row to turn the page, back on the right, on to the left and the page to go to
+   between them, which never wraps, so «on» keeps its place; under it a row of the page's tools, which may wrap */
+.book-bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    flex-direction: column;
+    gap: 0.6rem;
 }
-.book-nav__middle {
+.book-nav {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+}
+.book-nav__go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+}
+/* the turns, the page field and «برو» share one height, corner and type, so the row reads as one */
+.book-nav .book-turn,
+.book-nav__go input,
+.book-nav__go button {
+    box-sizing: border-box;
+    height: 2.25rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+.book-nav__go button { padding: 0 0.9rem; }
+.book-tools {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
 }
-@media (max-width: 639px) {
-    .book-nav__middle { order: 3; width: 100%; }
+@media (max-width: 479px) {
+    .book-nav .book-turn { padding: 0 0.6rem; font-size: 0.75rem; }
+    .book-nav__go button { padding: 0 0.6rem; font-size: 0.75rem; }
 }
 
 /* a desk note's link to a record whose address its text holds (step 14.561): the record's title as a small chip */
@@ -622,3 +649,10 @@ body {
     border-radius: 2px;
 }
 .desk-mark:hover, .desk-mark--on { background: color-mix(in srgb, var(--color-gold, #c9a24a) 50%, transparent); }
+/* a link from a piece of the text to a record (step 14.591) */
+.desk-link { background: transparent; color: inherit; border-bottom: 2px solid #3a6ea5; cursor: pointer; }
+.desk-link:hover, .desk-link--on { background: color-mix(in srgb, #3a6ea5 14%, transparent); }
+.desk-link--pending { border-bottom-style: dashed; }
+/* another reader's published note on the text (step 14.582) */
+.desk-mark--public { background: color-mix(in srgb, #3f8f8a 14%, transparent); border-bottom: 2px dotted #3f8f8a; }
+.desk-mark--public:hover, .desk-mark--public.desk-mark--on { background: color-mix(in srgb, #3f8f8a 30%, transparent); }

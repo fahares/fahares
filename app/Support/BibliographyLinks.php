@@ -324,9 +324,9 @@ class BibliographyLinks
         $cursor = 0;
         $volume = null; // the volume of the citation just linked, while a bare «و page» may still continue it
 
-        // «ج 1، ص 185» / «ج 2 ستون 1511» / «ج1، صص 1235»; «1-93» (volume-column); «page/volume» or «volume: column»; a bare number
+        // «ج 1، ص 185» / «ج 2 ستون 1511» / «ج1، صص 1235» / al-Dhari'a's «ج 2 - ص 415» (step 14.580); «1-93» (volume-column); «page/volume» or «volume: column»; a bare number
         preg_match_all(
-            '/ج\s*(?<jv>[0-9۰-۹٠-٩]+)\s*[،,:]?\s*(?:صص|ص|ستون|-)\s*(?:ستون\s*)?(?<jp>[0-9۰-۹٠-٩]+)'
+            '/ج\s*(?<jv>[0-9۰-۹٠-٩]+)\s*[،,:]?\s*(?:-\s*(?=ص|ستون))?(?:صص|ص|ستون|-)\s*(?:ستون\s*)?(?<jp>[0-9۰-۹٠-٩]+)'
             . '|(?<da>[0-9۰-۹٠-٩]+)\s*-\s*(?<db>[0-9۰-۹٠-٩]+)(?!\s*[\/:0-9۰-۹٠-٩])'
             . '|(?<a>[0-9۰-۹٠-٩]+)(?:\s*(?<sep>[\/:])\s*(?<b>[0-9۰-۹٠-٩]+))?/u',
             $entry, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE | PREG_UNMATCHED_AS_NULL
@@ -336,6 +336,9 @@ class BibliographyLinks
             [$whole, $offset] = $m[0];
             $gap = substr($entry, $cursor, $offset - $cursor);
             $named = self::namedRightBefore($gap); // the source whose name the number directly follows
+            // or a pair in a parenthesis opened after the name, al-Dhari'a's «سپهسالار (645:2)» (step 14.580); not a bare
+            // number, «کشف الظنون (100.1 چاپ مصر)»
+            $pairNamed = $named ?? self::namedRightBefore(preg_replace('/[\s:،,]*\(\s*$/u', '', $gap));
             $joined = $source && preg_match('/^\s*و\s*$/u', $gap); // «و» right after a linked citation
             // «الذریعه 18: 311 و 6: 60»، «… 3-432، 10-368»: a pair right after a linked one of a pairs_by_fit source
             $chained = $volume && $source && ! empty(self::sources()[$source]['pairs_by_fit']) && preg_match('/^\s*[و،,]\s*$/u', $gap);
@@ -346,7 +349,7 @@ class BibliographyLinks
             } elseif (isset($m['db'][0])) {
                 // «کشف الظنون 1-93»: in the two-volume column books (and pairs_after_name ones) a dash after the name
                 // joins volume and column
-                $key = $named ?? (($joined || $chained) && $volume ? $source : null);
+                $key = $pairNamed ?? (($joined || $chained) && $volume ? $source : null);
                 if ($key && ! empty(self::sources()[$key]['pairs_by_fit'])) {
                     $link = self::fittingLink($key, self::int($m['da'][0]), self::int($m['db'][0]));
                 } else {
@@ -365,7 +368,7 @@ class BibliographyLinks
             } elseif (isset($m['b'][0]) && $m['sep'][0] === ':') {
                 // «کشف الظنون 1: 127»: a colon joins volume and column only right after the name of a column book
                 // (or of a pairs_after_name one)
-                $key = $named ?? ($chained ? $source : null);
+                $key = $pairNamed ?? ($chained ? $source : null);
                 $link = match (true) {
                     ! $key || ! self::pairsAfterName($key) => null,
                     ! empty(self::sources()[$key]['pairs_by_fit']) => self::fittingLink($key, self::int($m['a'][0]), self::int($m['b'][0])),
@@ -374,7 +377,9 @@ class BibliographyLinks
                 $source = $link ? $key : $source;
             } elseif (isset($m['b'][0])) {
                 $source = self::sourceAfter($gap, $source);
-                $link = $source ? self::link($source, self::int($m['a'][0]), self::int($m['b'][0])) : null;
+                // al-Dhari'a's «(سپهسالار 684/2)», «(المجلس 3705/4)»: a shelfmark, where «645:2» is a page (step 14.580)
+                $link = $source && empty(self::sources()[$source]['shelfmarks'])
+                    ? self::link($source, self::int($m['a'][0]), self::int($m['b'][0])) : null;
             } elseif ($volume && $joined) {
                 // «130/24 و 131»: a bare page joined by «و» to the citation before it is in that citation's volume;
                 // not «و 117: نشانی 7», nor «1: 94 و 2», where a column book's bare volume number follows
@@ -549,6 +554,10 @@ class BibliographyLinks
      */
     private static function volumeOfColumn(string $key, int $column): ?int
     {
+        // a book whose bare numbers after its name are shelfmarks, not pages: al-Dhari'a's «(المجلس 1967)» (step 14.580)
+        if (! empty(self::sources()[$key]['shelfmarks'])) {
+            return null;
+        }
         if ($text = self::sources()[$key]['text'] ?? null) {
             // «مشار 591»: a source whose bare columns Fankha took from another printing
             if (($text['bare'] ?? true) === false) {
@@ -572,16 +581,14 @@ class BibliographyLinks
         if ($viewer && self::sources()[$key]['volumes'] === 1) {
             return $column >= ($viewer['first_pages'][1] ?? 1) && $column <= ($viewer['last_pages'][1] ?? 0) ? 1 : null;
         }
-        if (empty($viewer['first_pages'])) {
+        // only when every volume's pages are known and one of them holds the page: of the Pakistan union catalogue, with
+        // two of its fourteen volumes ranged, «مشترک پاکستان 11-747» is not page 11 of volume 5 (step 14.590)
+        if (empty($viewer['first_pages']) || count($viewer['last_pages']) < self::sources()[$key]['volumes']) {
             return null;
         }
-        foreach ($viewer['last_pages'] as $volume => $last) {
-            if ($column >= ($viewer['first_pages'][$volume] ?? 1) && $column <= $last) {
-                return $volume;
-            }
-        }
+        $holding = array_keys(array_filter($viewer['last_pages'], fn ($last, $v) => $column >= ($viewer['first_pages'][$v] ?? 1) && $column <= $last, ARRAY_FILTER_USE_BOTH));
 
-        return null;
+        return count($holding) === 1 ? $holding[0] : null;
     }
 
     /** The source whose name ends the text before a number, with at most «:»، «،» or «(چاپ استانبول)» between. */
@@ -778,10 +785,53 @@ class BibliographyLinks
         self::$citing = [$citing ?? 'fankha', 'page_text'];
         self::$before = $before;
         try {
-            return self::readProse($text);
+            return self::withLead($text) ?? self::readProse($text);
         } finally {
             [self::$citing, self::$before] = [$was, $wasBefore];
         }
+    }
+
+    /**
+     * The numbers of a piece of a page that a mark parts from the name before them, al-Dhari'a's «(OBالمجلس 530:3)»,
+     * «WBفهرست المجلس 601:3», «(OBالمجلس) كما في WBفهرسها 692:3» (step 14.580): read with the words that end the piece
+     * before on its line, as if no mark came between; what those words hold is left out, and a citation that would run
+     * across them reads nothing more than the piece alone. Null when the piece does not start with a number.
+     */
+    private static function withLead(string $text): ?array
+    {
+        if (self::$before === '' || ! preg_match('/^[\s:،,(]*(?:ج\s*)?[0-9۰-۹٠-٩]/u', $text)) {
+            return null;
+        }
+        $line = preg_replace('/^.*\n/su', '', self::$before);
+        if (! preg_match('/[\p{L})][\s:،,(]*$/u', $line)) {
+            return null;
+        }
+        $lead = mb_substr($line, -60);
+        [$wasBefore, self::$before] = [self::$before, mb_substr(self::$before, 0, -mb_strlen($lead))];
+        try {
+            $segments = self::readProse($lead . $text);
+        } finally {
+            self::$before = $wasBefore;
+        }
+        $skip = mb_strlen($lead);
+        $out = [];
+        foreach ($segments as $seg) {
+            $length = mb_strlen($seg['text']);
+            if ($skip >= $length) {
+                $skip -= $length;
+                continue;
+            }
+            if ($skip > 0) {
+                if (isset($seg['cite'])) {
+                    return null;
+                }
+                $seg['text'] = mb_substr($seg['text'], $skip);
+                $skip = 0;
+            }
+            $out[] = $seg;
+        }
+
+        return array_filter($out, fn ($seg) => isset($seg['cite'])) ? array_values($out) : null;
     }
 
     /** The words before the text inProse() reads, on its line (step 14.532). */
@@ -791,7 +841,7 @@ class BibliographyLinks
     {
         // «ج 4 ص 424» and «… و ج 4 ص 52» after it (step 14.103), or «791/9», «1:28», «ج 9»; and the volume-and-page
         // citations joined to it by «و» or «،» («الذریعة 105/19 و 183/17 و 967/9»), which segments() reads as the same book's
-        $volumePage = 'ج\s*[0-9۰-۹٠-٩]+\s*[،,]?\s*(?:صص|ص|ستون)\s*[0-9۰-۹٠-٩]+';
+        $volumePage = 'ج\s*[0-9۰-۹٠-٩]+\s*[،,]?\s*(?:-\s*)?(?:صص|ص|ستون)\s*[0-9۰-۹٠-٩]+';
         $pair = '[0-9۰-۹٠-٩]+\s*[\/:]\s*[0-9۰-۹٠-٩]+';
         // two numbers joined by a dash, «ذریعه 6-240» (the Masjid-e A'zam catalogue's volume and page) or «مشار عربی
         // 624-625», read by segments() as it reads them in a bibliography: a pair of a pairs_by_fit or pairs_after_name
@@ -804,14 +854,15 @@ class BibliographyLinks
         // Monzavi's «ذریعه (3) 791/9»: the part of a volume printed in parts, whose pages run on through them
         $part = '(?:\(\s*[0-9۰-۹٠-٩]{1,2}\s*\)\s*)?';
         $context = self::contextual();
-        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses. A name may follow a «و» written on it,
+        // Tabaqat's «ذكرناه في (الذريعة) ج 7 ص 284»: the name in parentheses; al-Dhari'a's «فهرس مدرسة سپهسالار (ج 2 - ص
+        // 415)», «(المجلس 365:3»: the numbers in them, a pair or a volume and page (step 14.580). A name may follow a «و» written on it,
         // «ومعجم المؤلّفين ٨ / ٢٩٦»، «والوافي بالوفيات» (step 14.524), when nothing is written on the «و»
         $regex = self::$proseRegex[implode('|', self::$citing)] ??= '/(?:(?<![\p{L}\p{M}])|(?<=(?<![\p{L}\p{M}])و))(?<name>' . implode('|', array_map(fn ($s) => '(?:' . $s['pattern'] . ')', self::sources()))
-            . ')(?![\p{L}\p{M}])\)?[\s:،,]*' . $part . $number
+            . ')(?![\p{L}\p{M}])\)?[\s:،,]*(?:\((?=\s*(?:ج\s*)?[0-9۰-۹٠-٩]+\s*(?:[\/:،,-]|ص))\s*)?' . $part . $number
             . '|(?<![\p{L}\p{M}])(?<ibid>همان ?جا)[\s:،,]*' . $part . '(?<at>' . $number . ')'
             // a name the citing source gives a book by the words before it (config page_links.<code>.contextual, step
             // 14.525): Ahl al-Bayt's «في مكتبة … المرعشي … رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ / ٢٠٦», the library's catalogue
-            . ($context ? '|(?<![\p{L}\p{M}])(?<context>' . $context['names'] . ')(?![\p{L}\p{M}])[\s:،,]*' . $part . '(?<cat>' . $number . ')' : '')
+            . ($context ? '|(?<![\p{L}\p{M}])(?<context>' . $context['names'] . ')(?![\p{L}\p{M}])[\s:،,]*(?:\((?=\s*(?:ج\s*)?[0-9۰-۹٠-٩]+\s*(?:[\/:،,-]|ص))\s*)?' . $part . '(?<cat>' . $number . ')' : '')
             . '|(?<other>[0-9۰-۹٠-٩]+\s*\/\s*[0-9۰-۹٠-٩]+)/u';
 
         // the text as the patterns read it, a character for a character, and where each stands in the text

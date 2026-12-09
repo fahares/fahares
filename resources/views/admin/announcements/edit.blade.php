@@ -71,7 +71,7 @@
     @endif
 
     <form action="{{ $exists ? route('admin.announcements.update', $announcement) : route('admin.announcements.store') }}" method="POST" enctype="multipart/form-data" class="bg-surface border border-line p-4 sm:p-5 space-y-5"
-          x-data="{ ...@js($draft), get count() { return [this.own.trim() || [this.title.trim(), this.body.trim()].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
+          x-data="{ ...@js($draft), plain(s) { return s.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '$1') }, rich(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '<a href=&quot;$2&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;underline text-cinnabar&quot;>$1</a>') }, get count() { return [this.plain(this.own.trim()) || [this.title.trim(), this.plain(this.body.trim())].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
         @csrf
         @if($exists) @method('PUT') @endif
 
@@ -79,7 +79,7 @@
             <input type="text" name="title" id="title" x-model="title" required maxlength="120" class="{{ $input }} text-base font-bold">
         </x-admin.field>
 
-        <x-admin.field label="متن (اختیاری)" for="body" hint="یک تا سه جمله. متن ساده است و شکستن سطر در آن می‌ماند. اگر مطلب بلند است، آن را در «نوشته‌ها» بنویسید و اینجا به آن پیوند بدهید.">
+        <x-admin.field label="متن (اختیاری)" for="body" hint="یک تا سه جمله. متن ساده است و شکستن سطر در آن می‌ماند. برای پیوند دادن یک واژه: ‎[Fihrist](https://www.fihrist.org.uk)‎. اگر مطلب بلند است، آن را در «نوشته‌ها» بنویسید و اینجا به آن پیوند بدهید.">
             <textarea name="body" id="body" rows="3" maxlength="600" x-model="body" class="{{ $input }} leading-7"></textarea>
         </x-admin.field>
 
@@ -145,7 +145,7 @@
             </div>
 
             <div x-show="(telegram || only) && audience === 'all'" x-cloak class="space-y-3">
-                <x-admin.field label="متن تلگرام (اختیاری)" for="telegram_text" error="telegram_text" hint="اگر خالی بماند، عنوان و متن بالا می‌رود. اگر پر شود، همین نوشته به‌جای آن دو می‌رود (برای emoji یا عبارت‌بندی دیگر). پیوند و پانویس در هر دو حال خودکار افزوده می‌شوند.">
+                <x-admin.field label="متن تلگرام (اختیاری)" for="telegram_text" error="telegram_text" hint="اگر خالی بماند، عنوان و متن بالا می‌رود. اگر پر شود، همین نوشته به‌جای آن دو می‌رود (برای emoji یا عبارت‌بندی دیگر). پیوند و پانویس در هر دو حال خودکار افزوده می‌شوند. پیوند درون متن مانند متن بالا: ‎[واژه](https://…)‎.">
                     <textarea name="telegram_text" id="telegram_text" rows="4" maxlength="3500" x-model="own" class="{{ $input }} leading-7"></textarea>
                 </x-admin.field>
 
@@ -154,7 +154,7 @@
                         <span class="font-bold text-ink">پیش‌نمایش پست کانال</span>
                         <span class="text-xs text-muted tabular-nums"><span x-text="count.toLocaleString('fa-IR')"></span> نویسه (حد: ۱٬۰۲۴ با تصویر، ۴٬۰۹۶ بدون تصویر)</span>
                     </div>
-                    <div class="max-w-md bg-paper border border-line rounded-lg px-4 py-3 text-sm leading-7 text-ink whitespace-pre-line break-words" dir="auto"><template x-if="own.trim()"><span x-text="own.trim()"></span></template><template x-if="!own.trim()"><span><b x-text="title.trim()"></b><span x-show="body.trim()" x-text="'\n\n' + body.trim()"></span></span></template><span x-show="link.trim()" x-text="'\n\n🔗 '"></span><span x-show="link.trim()" class="underline text-cinnabar" x-text="label.trim() || more"></span><span x-show="footer" x-text="'\n\n' + footer"></span></div>
+                    <div class="max-w-md bg-paper border border-line rounded-lg px-4 py-3 text-sm leading-7 text-ink whitespace-pre-line break-words" dir="auto"><template x-if="own.trim()"><span x-html="rich(own.trim())"></span></template><template x-if="!own.trim()"><span><b x-text="title.trim()"></b><span x-show="body.trim()" x-html="'\n\n' + rich(body.trim())"></span></span></template><span x-show="link.trim()" x-text="'\n\n🔗 '"></span><span x-show="link.trim()" class="underline text-cinnabar" x-text="label.trim() || more"></span><span x-show="footer" x-text="'\n\n' + footer"></span></div>
                 </div>
             </div>
         </div>

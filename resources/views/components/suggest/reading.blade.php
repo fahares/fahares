@@ -19,7 +19,7 @@
         <span class="font-bold text-ink whitespace-pre-line">{{ $value ?? $s->display_value }}</span>
     </div>
     <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[11px] text-muted">
-        <span>{{ $s->standing === 'edit' ? __('ویرایش به پیشنهاد') : __('قائل:') }} <strong class="text-ink">{{ $s->credit_name ?: __('یکی از پژوهشگران') }}</strong></span>
+        <span>{!! __($s->standing === 'edit' ? 'ویرایش به پیشنهاد :name' : 'قائل: :name', ['name' => '<strong class="text-ink">' . e($s->credit_name ?: __('یکی از پژوهشگران')) . '</strong>']) !!}</span>
         @if($s->reviewed_at)
             <span>· @jdate($s->reviewed_at, 'long')</span>
         @endif

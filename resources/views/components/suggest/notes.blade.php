@@ -59,7 +59,7 @@
                                 @if(! empty($p['text']))<p class="text-xs text-ink/80 leading-relaxed whitespace-pre-line break-words">{{ $p['text'] }}</p>@endif
                         @endswitch
                         <p class="text-[11px] text-muted">
-                            {{ __('افزودۀ') }} <strong class="text-ink">{{ $n->credit_name ?: __('یکی از پژوهشگران') }}</strong>@if($n->reviewed_at) · @jdate($n->reviewed_at, 'long')@endif
+                            {!! __('افزودۀ :name', ['name' => '<strong class="text-ink">' . e($n->credit_name ?: __('یکی از پژوهشگران')) . '</strong>']) !!}@if($n->reviewed_at) · @jdate($n->reviewed_at, 'long')@endif
                         </p>
                         @if($n->public_note)
                             <p class="text-xs text-ink/80 whitespace-pre-line"><span class="font-bold text-muted">{{ __('یادداشت داور:') }}</span> {{ $n->public_note }}</p>

@@ -9,7 +9,7 @@
     $quiet = request()->routeIs('login', 'login.*', 'register', 'register.*', 'password.*', 'verification.*', 'account.complete');
     $items = $preview ? [$preview->payload()] : ($quiet ? [] : \App\Models\Announcement::queueFor(auth()->user()));
     $config = $items ? [
-        'items' => array_map(fn ($item) => \Illuminate\Support\Arr::only($item, ['id', 'title', 'body', 'url', 'label', 'external', 'image', 'style'])
+        'items' => array_map(fn ($item) => \Illuminate\Support\Arr::only($item, ['id', 'title', 'body_html', 'url', 'label', 'external', 'image', 'style'])
             + ['event' => route('announcements.event', $item['id'])], $items),
         'member' => auth()->check(),
         'preview' => (bool) $preview,
@@ -59,7 +59,7 @@
                 <div :class="item.style === 'modal' ? 'p-6 pt-4 space-y-3' : 'p-4 pt-3 space-y-2'">
                     <p id="announcement-title" class="font-bold text-ink leading-8" :class="item.style === 'modal' ? 'text-xl' : 'text-base'" x-text="item.title"></p>
 
-                    <p x-show="item.body" x-text="item.body" class="whitespace-pre-line text-ink/85 leading-7" :class="item.style === 'modal' ? 'text-sm' : 'text-[13px]'"></p>
+                    <p x-show="item.body_html" x-html="item.body_html" class="whitespace-pre-line text-ink/85 leading-7 [&_a]:text-cinnabar [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:opacity-80" :class="item.style === 'modal' ? 'text-sm' : 'text-[13px]'"></p>
 
                     <div class="flex items-center gap-4 pt-1" x-show="item.url || item.style === 'modal'">
                         <template x-if="item.url">

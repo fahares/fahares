@@ -78,6 +78,9 @@
                     <div class="min-w-0 flex-1 space-y-1.5">
                         <p class="text-[11px] text-muted">
                             <span x-show="n.pinned" class="text-cinnabar font-bold">سنجاق‌شده · </span><span x-text="n.updated"></span>
+                            {{-- public on a source's text (step 14.582) --}}
+                            <template x-if="n.public"><span data-note-public> · <b :class="n.public === 'published' ? 'text-emerald-700' : (n.public === 'rejected' ? 'text-red-700' : 'text-gold')"
+                                x-text="'عمومی: ' + @js(\App\Models\Note::PUBLIC_STATUSES)[n.public]"></b><span x-show="n.public === 'rejected' && n.review_note" x-text="' (' + n.review_note + ')'"></span></span></template>
                         </p>
                         <h2 x-show="n.title && editing !== n.id" class="font-bold text-ink" x-text="n.title"></h2>
                         <div x-show="editing !== n.id" class="text-sm text-ink leading-loose break-words cursor-text"
