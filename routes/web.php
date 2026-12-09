@@ -196,14 +196,33 @@ Route::get('/notes/{suggestion}/files/{index}', [NoteFileController::class, 'sho
 // A signed-in user's own suggestions
 Route::middleware('auth')->group(function () {
     Route::get('/my/suggestions', [MySuggestionsController::class, 'index'])->name('my.suggestions');
-    // The user's «میز کار»: their bookmarks with a note and a folder (step 14.551, backlog item 101)
+    // The user's «میز کار»: their bookmarks (step 14.551, backlog item 101)
     Route::get('/my/desk', [\App\Http\Controllers\DeskController::class, 'index'])->name('desk');
     Route::get('/my/desk/export.csv', [\App\Http\Controllers\DeskController::class, 'export'])->middleware('throttle:10,1')->name('desk.export');
     Route::get('/my/desk/add', [\App\Http\Controllers\DeskController::class, 'add'])->name('desk.add');
-    Route::get('/my/desk/folders', [\App\Http\Controllers\DeskController::class, 'folders'])->name('desk.folders');
     Route::post('/my/desk/bookmarks', [\App\Http\Controllers\DeskController::class, 'store'])->middleware('throttle:120,1')->name('desk.bookmarks.store');
     Route::patch('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'update'])->middleware('throttle:120,1')->name('desk.bookmarks.update');
     Route::delete('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'destroy'])->middleware('throttle:120,1')->name('desk.bookmarks.destroy');
+    // the desk's notes and recent views (step 14.561)
+    // the desk's projects (step 14.564)
+    Route::get('/my/desk/projects/choices', [\App\Http\Controllers\ProjectsController::class, 'choices'])->middleware('throttle:120,1')->name('desk.projects.choices');
+    Route::post('/my/desk/projects', [\App\Http\Controllers\ProjectsController::class, 'store'])->middleware('throttle:30,1')->name('desk.projects.store');
+    Route::get('/my/desk/projects/{project}', [\App\Http\Controllers\ProjectsController::class, 'show'])->name('desk.projects.show');
+    Route::patch('/my/desk/projects/{project}', [\App\Http\Controllers\ProjectsController::class, 'update'])->middleware('throttle:60,1')->name('desk.projects.update');
+    Route::delete('/my/desk/projects/{project}', [\App\Http\Controllers\ProjectsController::class, 'destroy'])->middleware('throttle:30,1')->name('desk.projects.destroy');
+    Route::post('/my/desk/projects/{project}/items', [\App\Http\Controllers\ProjectsController::class, 'addItem'])->middleware('throttle:120,1')->name('desk.projects.add');
+    Route::delete('/my/desk/projects/{project}/items', [\App\Http\Controllers\ProjectsController::class, 'removeItem'])->middleware('throttle:120,1')->name('desk.projects.remove');
+    Route::post('/my/desk/projects/{project}/order', [\App\Http\Controllers\ProjectsController::class, 'order'])->middleware('throttle:60,1')->name('desk.projects.order');
+    Route::get('/my/desk/projects/{project}/bibliography.{format}', [\App\Http\Controllers\ProjectsController::class, 'bibliography'])->whereIn('format', ['txt', 'bib', 'ris'])->middleware('throttle:20,1')->name('desk.projects.bibliography');
+    Route::delete('/my/desk/recent', [\App\Http\Controllers\DeskController::class, 'clearRecent'])->name('desk.recent.clear');
+    Route::get('/my/desk/notes/for', [\App\Http\Controllers\NotesController::class, 'forRecord'])->middleware('throttle:120,1')->name('desk.notes.for');
+    Route::get('/my/desk/notes/picker', [\App\Http\Controllers\NotesController::class, 'picker'])->middleware('throttle:120,1')->name('desk.notes.picker');
+    Route::get('/my/desk/notes/export.txt', [\App\Http\Controllers\NotesController::class, 'export'])->middleware('throttle:10,1')->name('desk.notes.export');
+    Route::post('/my/desk/notes', [\App\Http\Controllers\NotesController::class, 'store'])->middleware('throttle:60,1')->name('desk.notes.store');
+    Route::patch('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'update'])->middleware('throttle:120,1')->name('desk.notes.update');
+    Route::delete('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'destroy'])->middleware('throttle:60,1')->name('desk.notes.destroy');
+    Route::post('/my/desk/notes/{note}/links', [\App\Http\Controllers\NotesController::class, 'link'])->middleware('throttle:60,1')->name('desk.notes.link');
+    Route::delete('/my/desk/notes/{note}/links/{link}', [\App\Http\Controllers\NotesController::class, 'unlink'])->middleware('throttle:60,1')->name('desk.notes.unlink');
     Route::get('/settings/profile', [ProfileController::class, 'show'])->name('profile');
     Route::post('/settings/profile', [ProfileController::class, 'update'])->middleware('throttle:20,60')->name('profile.update');
     Route::post('/settings/search-history', [ProfileController::class, 'searchHistory'])->name('profile.search-history');

@@ -595,3 +595,20 @@ body {
 @media (max-width: 639px) {
     .book-nav__middle { order: 3; width: 100%; }
 }
+
+/* a desk note's link to a record whose address its text holds (step 14.561): the record's title as a small chip */
+.desk-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+    margin: 0 0.125rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-gold, #c9a24a);
+    background: color-mix(in srgb, var(--color-gold, #c9a24a) 10%, transparent);
+    color: var(--color-ink, inherit);
+    font-size: 0.85em;
+    line-height: 1.6;
+    text-decoration: none;
+}
+.desk-chip:hover { color: var(--color-cinnabar, #b33); border-color: var(--color-cinnabar, #b33); }

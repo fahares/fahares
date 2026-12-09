@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        // Every public route once more under each language's prefix, e.g. /ar/works/{id} (backlog item 138)
+        then: fn () => \App\Support\Locales::localizeRoutes(app('router')),
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
@@ -22,6 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // search/click only records which rank of an anonymous search was opened (SearchController::click)
         $middleware->validateCsrfTokens(except: ['telegram/webhook', 'search/click', 'messages/inbound']);
         // Visit stats (backlog item 103): the signed tag a counted page carries (step 14.473)
+        // The page's language is that of its address; before the visit is recorded (backlog item 138)
+        $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);
+        // …and before the sign-in check, whose redirect to the sign-in page must be in that language
+        $middleware->prependToPriorityList(\Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class, \App\Http\Middleware\SetLocale::class);
         $middleware->web(append: [\App\Http\Middleware\RecordPageView::class]);
         // Members and the site's health (step 14.535): a member's day of activity; and, for every request, how long it
         // took and a reader's 404, noted after the response is sent

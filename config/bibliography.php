@@ -419,9 +419,11 @@ return [
                 'runs' => [[1, 2, 3]],
             ],
         ],
-        // Monzavi's union catalogue of Persian manuscripts in Pakistan (14 volumes): only volume 3 (mysticism, pp. 1210-2133)
-        // is in hand, as photographs of open spreads (khazaneha 2673; page map ../fahares-sources/mushtarak-pakistan/
-        // make_map.py: pp. 1264-1265 and 1764-1765 were not photographed).
+        // Monzavi's union catalogue of Persian manuscripts in Pakistan (14 volumes): volume 3 (mysticism, pp. 1210-2133)
+        // is in hand as photographs of open spreads (khazaneha 2673; page map ../fahares-sources/mushtarak-pakistan/
+        // make_map.py: pp. 1264-1265 and 1764-1765 were not photographed). Volume 5 (letter writing, pp. 1-921 after a
+        // 24-page preface) is noorlib.ir book 31661 (step 14.565): leaf = page + 26, but leaves 633-778 hold pp. 752 down
+        // to 607 (leaf = 1385 - page); map ../fahares-sources/mushtarak-pakistan/noorlib/v05.map.json.
         'mushtarak-pakistan' => [
             'label' => 'فهرست مشترک نسخه‌های خطی فارسی پاکستان',
             'pattern' => 'مشترک پاکستان',
@@ -433,7 +435,7 @@ return [
                 'catalog' => 'mushtarak-pakistan',
                 'name' => 'مشترک پاکستان',
                 'first_pages' => [3 => 1210],
-                'last_pages' => [3 => 2133],
+                'last_pages' => [3 => 2133, 5 => 921],
                 'missing' => [3 => [1264, 1265, 1764, 1765]],
             ],
         ],

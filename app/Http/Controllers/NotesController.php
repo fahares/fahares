@@ -1,0 +1,194 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Bookmark;
+use App\Models\Note;
+use App\Models\NoteLink;
+use App\Models\RecentView;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+/**
+ * The notes of the user's «میز کار» (step 14.561): written on the desk or in the quick note of any page, which
+ * links the note to the page's record. Private to the user; every answer here is JSON for the pages' scripts,
+ * but the export.
+ */
+class NotesController extends Controller
+{
+    /** The user's notes on one record, for the quick note of its page: the latest ten and their number. */
+    public function forRecord(Request $request): JsonResponse
+    {
+        [$record, $page] = $this->record($request);
+        $query = Note::where('user_id', $request->user()->id)->whereHas('links', fn ($q) => $q
+            ->where('linkable_type', $record::class)->where('linkable_id', $record->getKey())->where('page', $page));
+        $notes = (clone $query)->latest('updated_at')->limit(10)->get();
+        self::loadLinks($notes);
+
+        return response()->json(['count' => $query->count(), 'notes' => $notes->map->toDesk()->values()]);
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        $data = $this->validated($request, true);
+        $note = Note::create(['user_id' => $request->user()->id, 'title' => $data['title'], 'body' => $data['body']]);
+        if ($request->filled('link.type')) {
+            [$record, $page] = $this->record(new Request($request->input('link')));
+            $note->linkTo($record, $page);
+        }
+        $note->syncTextLinks();
+
+        return $this->json($note);
+    }
+
+    public function update(Request $request, Note $note): JsonResponse
+    {
+        $this->own($request, $note);
+        $data = $this->validated($request, false);
+        $note->fill(array_filter($data, fn ($v, $k) => $request->has($k), ARRAY_FILTER_USE_BOTH));
+        if ($request->has('pinned')) {
+            $note->pinned = $request->boolean('pinned');
+        }
+        $textChanged = $note->isDirty('body');
+        $note->save();
+        if ($textChanged) {
+            $note->syncTextLinks();
+        }
+
+        return $this->json($note);
+    }
+
+    public function destroy(Request $request, Note $note): JsonResponse
+    {
+        $this->own($request, $note);
+        $note->delete();
+
+        return response()->json(['deleted' => true]);
+    }
+
+    /** Links the note to one more record, chosen from the picker. */
+    public function link(Request $request, Note $note): JsonResponse
+    {
+        $this->own($request, $note);
+        [$record, $page] = $this->record($request);
+        $note->linkTo($record, $page);
+
+        return $this->json($note);
+    }
+
+    /** Takes a link off; a link of the text comes back as long as its address is in the text. */
+    public function unlink(Request $request, Note $note, NoteLink $link): JsonResponse
+    {
+        $this->own($request, $note);
+        abort_unless($link->note_id === $note->id, 404);
+        $link->delete();
+
+        return $this->json($note);
+    }
+
+    /**
+     * What the note's picker offers: the reader's recent views and bookmarks, from their kept titles, with no
+     * record loaded. `q` narrows them by title.
+     */
+    public function picker(Request $request): JsonResponse
+    {
+        $userId = $request->user()->id;
+        $q = trim((string) $request->query('q'));
+        $like = '%' . addcslashes($q, '%_\\') . '%';
+        $row = fn (string $type, int $id, int $page, string $title, string $from) => [
+            'key' => "$type:$id:$page", 'type' => Bookmark::typeOf(new $type, $page), 'id' => $id, 'page' => $page ?: null,
+            'title' => $title, 'label' => Bookmark::TYPES[Bookmark::typeOf(new $type, $page) ?? 'manuscript'][1], 'from' => $from,
+        ];
+        $recent = RecentView::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => $w->where('title', 'like', $like))
+            ->latest('viewed_at')->limit(15)->get()
+            ->map(fn ($v) => $row($v->viewable_type, $v->viewable_id, $v->page, $v->title, 'اخیر'));
+        $marked = Bookmark::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => $w->where('title', 'like', $like))
+            ->latest('id')->limit(15)->get()
+            ->map(fn ($b) => $row($b->bookmarkable_type, $b->bookmarkable_id, $b->page, $b->title, 'نشان'));
+
+        return response()->json($recent->concat($marked)->unique('key')->values());
+    }
+
+    /** All the user's notes as one text file, the newest first, each with the addresses of its records. */
+    public function export(Request $request): StreamedResponse
+    {
+        $notes = Note::where('user_id', $request->user()->id)->latest('updated_at')->limit(5000)->get();
+        self::loadLinks($notes);
+
+        return response()->streamDownload(function () use ($notes) {
+            foreach ($notes as $note) {
+                echo '## ', $note->heading(), "\n", \App\Support\Jalali::format($note->updated_at, 'long'), "\n\n", $note->body, "\n";
+                foreach ($note->links as $link) {
+                    echo "\n- ", $link->title, isset($link->row['url']) ? ' — ' . $link->row['url'] : '';
+                }
+                echo "\n\n---\n\n";
+            }
+        }, 'fahares-notes.txt', ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
+    /** Loads the notes' links and their records, one query per kind, and keeps each link's title fresh; and their projects. */
+    public static function loadLinks(Collection $notes): void
+    {
+        $notes->load(['links.linkable' => fn (MorphTo $morph) => $morph->morphWith(Bookmark::eagerLoads())]);
+        $projects = \App\Models\Project::forItems(Note::class, $notes->pluck('id'));
+        foreach ($notes as $note) {
+            $note->projectList = $projects[$note->id] ?? [];
+        }
+        foreach ($notes->pluck('links')->flatten() as $link) {
+            $link->row = Bookmark::describe($link->linkable, $link->page);
+            $title = mb_substr($link->row['title'] ?? '', 0, 255);
+            if ($link->row && $title !== $link->title) {
+                NoteLink::whereKey($link->id)->update(['title' => $title]);
+                $link->title = $title;
+            }
+        }
+    }
+
+    /** @return array{0: Model, 1: int} */
+    private function record(Request $request): array
+    {
+        $data = $request->validate([
+            'type' => 'required|string|in:' . implode(',', array_keys(Bookmark::TYPES)),
+            'id' => 'required|integer|min:1',
+            'page' => 'nullable|integer|min:1|max:100000',
+        ]);
+        $page = $data['type'] === 'source-page' ? (int) ($data['page'] ?? 0) : 0;
+        abort_if($data['type'] === 'source-page' && ! $page, 422);
+
+        return [Bookmark::classFor($data['type'])::findOrFail($data['id']), $page];
+    }
+
+    private function validated(Request $request, bool $creating): array
+    {
+        $data = $request->validate([
+            'title' => 'nullable|string|max:200',
+            'body' => ($creating ? 'required' : 'sometimes|required') . '|string|max:' . Note::MAX_BODY,
+            'pinned' => 'sometimes|boolean',
+        ]);
+        $data['title'] = trim((string) ($data['title'] ?? '')) ?: null;
+        if (isset($data['body'])) {
+            $data['body'] = trim(str_replace("\r\n", "\n", $data['body']));
+            abort_if($data['body'] === '', 422);
+        }
+        unset($data['pinned']);
+
+        return $data;
+    }
+
+    private function own(Request $request, Note $note): void
+    {
+        abort_unless($note->user_id === $request->user()->id, 404);
+    }
+
+    private function json(Note $note): JsonResponse
+    {
+        $note->refresh();
+        self::loadLinks(new \Illuminate\Database\Eloquent\Collection([$note]));
+
+        return response()->json($note->toDesk());
+    }
+}

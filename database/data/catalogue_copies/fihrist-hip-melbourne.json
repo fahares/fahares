@@ -1,0 +1,286 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "au-melbourne-university",
+  "name": "دانشگاه ملبورن",
+  "city": "ملبورن",
+  "country": "استرالیا",
+  "full_name": "کتابخانۀ دانشگاه ملبورن"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MUL 160 ABUA",
+   "folios": 261,
+   "lines": 19,
+   "script_names": "مغربی",
+   "copy_date_raw": "1127ق",
+   "incipit_text": "[p. 164a, 2b] بسم الله الرحمن الرحیم وصلی الله علی سیدنا ومولانا محمد وعلی آله وصحبه وسلّم. النصف الثانی من التصریح. هذا باب النعت ویراد به الصفة",
+   "explicit_text": "p. 262b قال مؤلفه عفا الله عنه ونفعنا ببرکته، وافق الفراغ من تألیفه لیلة یوم عرفة من شهور سنة ست وتسعین وثمانمایة. وصلی الله علی سیدنا ومولانا محمد وعلی آله وصحبه وسلّم تسلیماً کثیراً. تم وکمل من نسخه یوم الخمیس ثالث وعشرین من شهر صفر الخیر عام سبعة وعشرین ومائة وألف.",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4050",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4050",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4050",
+    "shelfmark": "MUL 160 ABUA",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7758",
+    "author_key": "person_29521580",
+    "title": "Commentary on the explanation of the clarification",
+    "language": "Arabic",
+    "summary": "This is vol.2 of Šarḥ al-taṣrīḥ ʿalā al-tawḍīḥ by Ḫhālid ibn ʿAbdallāh al-Azharī (d. 1499).",
+    "notes": [
+     "Original manuscript in Melbourne University.",
+     "This is the second part of a commentary by Ḫālid al-Azharī on a book by Jamāl al-Dīn ibn ʿAbdallāh al-Anṣārī entitled Awḍaḥ al-Masālik ilā Alfiyat ibn Mālik (The clearest path to the [understanding of the] Alfiya of ibn Mālik), which is, in turn, an explanation of the renowned rhymed book of Arabic Grammar by Ibn Mālik (d. 1247)."
+    ],
+    "extent": "261 leaves (ff. 2a-262b)",
+    "layout": "One column with 19 lines per page. lemmas are in rubrics.",
+    "hands": [
+     "The text is written in maghribi."
+    ],
+    "origin": "This copy was produced on Thursday 23 Ṣafar 1127 AH [ca. 28 Feb 1715].",
+    "subjects": [
+     "Arabic language--Grammar",
+     "Arabic language--Grammar--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "التصریح-علی-شرح-التوضیح-72284",
+    "method": "fihrist_key",
+    "via_record": "manuscript_13133"
+   }
+  },
+  {
+   "shelfmark": "MUL 50 MAJM/1",
+   "folios": 268,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "624م",
+   "incipit_text": "[p. 1b] بسم الله الرحمن الرحیم. الحمد لله وکفی ... فإنی أردت أن أصحح أسماء البدریین ...قال ...شیخنا الشهیر بمدرنی ...اجمعها من الإصابة فی تمییز الصحابة للشیخ الحافظ ابن حجر",
+   "explicit_text": "[p. 32a,] بجیر بن أبی بجیر رضی الله عنه تمت تمام",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5108",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+    "shelfmark": "MUL 50 MAJM",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7766",
+    "author_key": "person_f2691",
+    "title": "A collection of treatises concerning the names of Aṣḥāb Badr [companions of the Prophet who fought in the battle of Badr], and other treatises",
+    "language": "Arabic",
+    "summary": "5 works by 3 authors on the subjects of Muḥammad, Sufism, and Proverbs",
+    "notes": [
+     "Original manuscript in Melbourne University.",
+     "This section contains the names of the companions of Prophet Muḥammad who fought in the battle of Badr (624 CE)."
+    ],
+    "extent": "268 leaves (ff. 1a-268b)",
+    "foliation": "Modren foliation in pencil",
+    "layout": "Number of lines inconsistent between different works included in this MS.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "binding": "Leather binding. Damaged corners.",
+    "origin": "This copy is undated. Estimated time of composition 18th c.",
+    "subjects": [
+     "Muḥammad, Prophet, -632--Companions",
+     "Sufism",
+     "Proverbs, Arabic"
+    ]
+   },
+   "work": {
+    "title": "رسالة فی أسماء البدریین",
+    "author_name": "مصطفی بن محمد تلمیذ الشیخ المدرنی",
+    "language": "عربی",
+    "transliteration": "a collection of treatises concerning ṯe names of aṣḥāb badr [companions of ṯe prophet who fouġt in ṯe battle of badr], and oṯer treatises",
+    "key": "fihrist:work_7766",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "MUL 50 MAJM/2",
+   "folios": 268,
+   "lines": 17,
+   "script_names": "نسخ",
+   "incipit_text": "[p. 38b] وأما حزبه الموسوم بحزب البحر الذی قد بسطه تعالی فی الأرض",
+   "explicit_text": "[p. 47b,] وهذا الحزب المبارک. افتتاح الحزب [sic] البحر: بسم الله الرحمن الرحیم وبه الحول والقوة رب سهل إلی آخره",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5108",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+    "shelfmark": "MUL 50 MAJM",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7767",
+    "author_key": "person_14635115",
+    "title": "[Fragment from a work on the Supplication known as Ḥizb al-Baḥr]",
+    "language": "Arabic",
+    "summary": "5 works by 3 authors on the subjects of Muḥammad, Sufism, and Proverbs",
+    "extent": "268 leaves (ff. 1a-268b)",
+    "foliation": "Modren foliation in pencil",
+    "layout": "Number of lines inconsistent between different works included in this MS.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "binding": "Leather binding. Damaged corners.",
+    "origin": "This copy is undated. Estimated time of composition 18th c.",
+    "subjects": [
+     "Muḥammad, Prophet, -632--Companions",
+     "Sufism",
+     "Proverbs, Arabic"
+    ]
+   },
+   "work": {
+    "title": "[مقطع عن حزب البحر]",
+    "author_name": "أحمد بن محمد بن عباد الشافعی الشاذلی",
+    "language": "عربی",
+    "transliteration": "[fragment from a work on ṯe supplication known as ḥizb-ul baḥr]",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MUL 50 MAJM/3",
+   "folios": 268,
+   "lines": 17,
+   "script_names": "نسخ",
+   "incipit_text": "[p. 51b-53a] الحمد لله الذی زین عباده بالألفاظ والأقوال … إن أحسن المقال وألذ الکلام الأمثال الصادرة عن العلماء العظام … أردت أن أجمع مجموعة باعتبار المعنی والحال نافعة للمنشئین فی تهذیب الکلام … وسمیتها زبدة الأمثال لوقوعها عمدة الأقوال",
+   "explicit_text": "[p. 47b,] ولو وضعه فی الصمت والسکوت وحفظ اللسان عن العیب والإکثار والفحش والکلام الحق والمدح والذم والغیبة والهجو والعتاب والحساب من الشهر فی محرم الحرام سنة ثمان وسبعمائة [sic]",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5108",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+    "shelfmark": "MUL 50 MAJM",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_274",
+    "author_key": "person_299959730",
+    "title": "Zubdat al-Amṯāl",
+    "language": "Arabic",
+    "summary": "5 works by 3 authors on the subjects of Muḥammad, Sufism, and Proverbs",
+    "notes": [
+     "This work contains a collection of Ḥadīṯ, proverbs and sayings categorized thematically.The colophon mentions the year of composition as 708 but this is obviously not true as the author is known to have died in 1762 or 1763 CE."
+    ],
+    "extent": "268 leaves (ff. 1a-268b)",
+    "foliation": "Modren foliation in pencil",
+    "layout": "Number of lines inconsistent between different works included in this MS.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "binding": "Leather binding. Damaged corners.",
+    "origin": "This copy is undated. Estimated time of composition 18th c.",
+    "subjects": [
+     "Muḥammad, Prophet, -632--Companions",
+     "Sufism",
+     "Proverbs, Arabic"
+    ]
+   },
+   "work": {
+    "slug": "zubdat-ul-amal-v17-638",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MUL 50 MAJM/4",
+   "folios": 268,
+   "lines": 17,
+   "script_names": "نسخ",
+   "incipit_text": "[p. 93b] بسم الله الرحمن الرحیم هذ شرح أصحاب بدر",
+   "explicit_text": "[p. 47b,] زین للناظر تاریخه - تمّ بحول المتعال البیان",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5108",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+    "shelfmark": "MUL 50 MAJM",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7769",
+    "title": "Šarḥ Aṣḥāb Badr",
+    "language": "Persian",
+    "summary": "5 works by 3 authors on the subjects of Muḥammad, Sufism, and Proverbs",
+    "notes": [
+     "This work contains a poem inwhich is a commentary on the first work in this Manuscript on the companions who fought in the battle of Badr."
+    ],
+    "extent": "268 leaves (ff. 1a-268b)",
+    "foliation": "Modren foliation in pencil",
+    "layout": "Number of lines inconsistent between different works included in this MS.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "binding": "Leather binding. Damaged corners.",
+    "origin": "This copy is undated. Estimated time of composition 18th c.",
+    "subjects": [
+     "Muḥammad, Prophet, -632--Companions",
+     "Sufism",
+     "Proverbs, Arabic"
+    ]
+   },
+   "work": {
+    "title": "شرح أصحاب بدر",
+    "language": "فارسی",
+    "transliteration": "šarh ashāb badr",
+    "key": "fihrist:work_7769",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "MUL 50 MAJM/5",
+   "folios": 268,
+   "lines": 17,
+   "script_names": "نسخ",
+   "incipit_text": "[p. 38b] بسم الله الرحمن الرحیم وبه ثقتی … سألنی بعض المحبین المنتسبین لسیدنا الشیخ … أبی الحسن الشاذلی … الراغبین فی طریقته … وسمیته کنز الصوفیة فی أمور الشاذلیة",
+   "explicit_text": "[p. 47b,] وهی عظیمة القدر نافعة جداً وهذه الدائرة المشار إلیها",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5108",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5108",
+    "shelfmark": "MUL 50 MAJM",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7770",
+    "author_key": "person_14635115",
+    "title": "A Selection of Proverbs",
+    "language": "Arabic",
+    "summary": "5 works by 3 authors on the subjects of Muḥammad, Sufism, and Proverbs",
+    "extent": "268 leaves (ff. 1a-268b)",
+    "foliation": "Modren foliation in pencil",
+    "layout": "Number of lines inconsistent between different works included in this MS.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "binding": "Leather binding. Damaged corners.",
+    "origin": "This copy is undated. Estimated time of composition 18th c.",
+    "subjects": [
+     "Muḥammad, Prophet, -632--Companions",
+     "Sufism",
+     "Proverbs, Arabic"
+    ]
+   },
+   "work": {
+    "title": "کنز الصوفیة فی أمور الطریقة الشاذلیة",
+    "author_name": "أحمد بن محمد بن عباد الشافعی الشاذلی",
+    "language": "عربی",
+    "transliteration": "a selection of proverbs",
+    "key": "fihrist:work_7770",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}

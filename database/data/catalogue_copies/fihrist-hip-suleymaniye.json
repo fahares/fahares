@@ -1,0 +1,281 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "tr-istanbul-suleymaniye",
+  "name": "کتابخانۀ سلیمانیه",
+  "city": "استانبول",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ نسخه‌های خطی سلیمانیه"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Hekimoğlu Ali Paşa 574/2",
+   "folios": 31,
+   "lines": 25,
+   "script_names": "نسخ",
+   "copy_date_raw": "669ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4032",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4032",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4032",
+    "shelfmark": "Hekimoğlu Ali Paşa 574/2",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7780",
+    "author_key": "person_f3161",
+    "title": "Epistle Refuting the Objections against the Book of Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Süleymaniye Mosque.",
+     "This is a lemmatically arranged commentary (note that he only commented on a part of the lemmata). The introduction begins on f. 125b; the beginning of each Book is as follows: Bk1: 125b; Bk 2: 136a; Bk 3: 149a; Bk 4: 151a; Bk 5: 154a; Bk 6: 154b; Bk 7: 155a."
+    ],
+    "extent": "31 leaves (ff. 125b–155b)",
+    "layout": "One column with 25 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed by Maʼmūn b. Muḥammad b. Kamāl al-Isṭabānī al-Ījī on Thursday night (i.e. Wednesday) on the 15th (muntaṣaf) of Ṣafar 669AH [1270 CE].",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "رسالة فی رد الاعتراضات علی کتاب الفصول",
+    "author_name": "نجم الدین أحمد بن المنفاخ",
+    "language": "عربی",
+    "transliteration": "epistle refuting ṯe objections against ṯe book of aphorisms",
+    "key": "fihrist:work_7780",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "Yeni Cami 919",
+   "folios": 353,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "730ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4035",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4035",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4035",
+    "shelfmark": "Yeni Cami 919",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20969",
+    "author_key": "person_90068840",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in New Mosque Library.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 1b; Bk2: 55a; Bk3: 129a; Bk4: 163a; Bk5: 192b; Bk6: 274b; Bk7: 318a."
+    ],
+    "bibliography": [
+     "Ṣeṣen, Ramazan, 1984, p. 9"
+    ],
+    "extent": "353 leaves (ff. 1a-353b)",
+    "layout": "One column with 21-31 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "This copy was completed in 730 AH (1329 CE) by an unnamed copyist.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط",
+    "author_name": "ابن القف الکرکی",
+    "language": "عربی",
+    "transliteration": "commentary on hippocratic aphorisms",
+    "key": "fihrist:work_20969",
+    "method": "author_differs",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "1632",
+   "folios": 105,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "725ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4011",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4011",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4011",
+    "shelfmark": "1632",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Süleymaniye Mosque.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 2b; the beginning of each Book is as follows: Bk1: 3b; Bk 2: 18a; Bk 3: 32b; Bk 4: 43a; Bk 5: 63b; Bk 6: 80b; Bk 7: 91a."
+    ],
+    "bibliography": [
+     "Ṣeṣen, Ramazan, 1984, p. 8"
+    ],
+    "extent": "105 leaves (ff. 1a-105b)",
+    "layout": "One column with 21 lines per page. The first hand rubricated the beginning of each lemma and the beginning of each commentary.",
+    "hands": [
+     "The text is written in naskh. Ff. 67b-68a are written by another hand; the paper, ink, pen nib, all change dramatically. Ff. 68b-69a appear to be taken from a different MS, being written on different paper, in a completely different hand (neat, tiny, naskh heavily influenced by nasta’liq). From f. 69b, the first hand returns to copy the text. Then the second hand completed ff. 82-105."
+    ],
+    "origin": "The copy was completed by two unnamed hands. The first hand completed the copy of ff. 1-81; the second hand completed ff. 82-105, and recorded the date of copying as Thursday, 9th of Shawwal, 725 AH / September 1325 CE.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "2045/1",
+   "folios": 55,
+   "lines": 21,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4019",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4019",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4019",
+    "shelfmark": "2045/1",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7759",
+    "author_key": "person_90045536",
+    "title": "ʿUmdat al-fuḥūl fi šarḥ al-Fuṣūl",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Süleymaniye Mosque.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 2b; Bk2: 10a; Bk3: 18b; Bk4: 24b; Bk5: 34a; Bk6: 43a; Bk7: 49b."
+    ],
+    "bibliography": [
+     "Ṣeṣen, Ramazan, 1984, p. 10"
+    ],
+    "extent": "55 leaves (ff. 1a-55b)",
+    "layout": "One column with 21 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "عمدة-الفحول-فی-شرح-الفصول-83119",
+    "method": "title_author",
+    "via_record": "manuscript_1008"
+   }
+  },
+  {
+   "shelfmark": "3527",
+   "folios": 177,
+   "lines": 16,
+   "script_names": "نسخ",
+   "copy_date_raw": "887ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4024",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4024",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4024",
+    "shelfmark": "3527",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Süleymaniye Mosque.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 3b; Bk 2: 35b; Bk 3: 49a; Bk 4: 65a; Bk 5: 96b; Bk 6: 125a; Bk 7: 154a."
+    ],
+    "bibliography": [
+     "Ṣeṣen, Ramazan, 1984, p. 8"
+    ],
+    "extent": "177 leaves (ff. 1a-177b)",
+    "layout": "One column with 16 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "binding": "There is a loose leaf that serves as an “table of contents” written in a different hand, listing the maqala number followed by a brief description of the contents.",
+    "origin": "The copy was completed by Ḥaydar b. Ismā’īl in Tabrīz in 887AH (1482 CE).",
+    "provenance": [
+     "Fol. 2a, contains Waqf and ownership stamps as well as a note by Yusuf, son of Mika’il the Physician (al-Mutaṭabbib) that it came into his possession “one day [ yawma’idhin ]” in Aleppo in the year 1337 AH [ 1918 CE ]."
+    ],
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Ayasofya 3670",
+   "folios": 68,
+   "lines": 23,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4048",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4048",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4048",
+    "shelfmark": "Ayasofya 3670",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7762",
+    "author_key": "person_f5685",
+    "title": "Means to Arrive at the Questions about the Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. The copy is unnamed and undated.",
+    "notes": [
+     "Original manuscript in Süleymaniye Mosque.",
+     "This is a collection of ‘Abd al-Raḥmān al-Ṭabīb ’s glosses (ḥawāshi) on ‘Izz al-Dīn Ibrāhīm al-Kīshī ’s commentary on the Aphorisms entitled “Wasāʼl al-Wuṣūl ilā Masāʼil al-Fuṣūl.” The introduction begins on f. 2a; the beginning of each Book is as follows: 2a Book 1, 11a Book 2, 24b Book 3, 37a Book 4, 48b Book 5, 58b Book 6, 65b Book 7, Since it is a gloss, it is not clear whether it contains all of al-Kīshī ’s text."
+    ],
+    "bibliography": [
+     "Ramazan Şeşen 1984, Fihris maḫṭūṭāt al-ṭibb al-ʾIslāmī bi-l-luġāt al-ʿArabīya wa-l- Turkīya wa-l-Fārisīya fī maktabāt Turkiyā 1937 11"
+    ],
+    "extent": "68 leaves (ff. 1a-68a)",
+    "layout": "One column with 23 lines",
+    "origin": "Unknown date The copy is unnamed and undated.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "wasail-ul-wusul-ila-masail-il-fusul-v34-669",
+    "method": "title_author"
+   }
+  }
+ ]
+}

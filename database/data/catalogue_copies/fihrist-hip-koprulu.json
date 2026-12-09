@@ -1,0 +1,65 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "tr-istanbul-koprulu",
+  "name": "کتابخانۀ کوپرولو",
+  "city": "استانبول",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ کوپرولو"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "885/1",
+   "folios": 95,
+   "lines": 25,
+   "script_names": "نسخ",
+   "copy_date_raw": "766ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4034",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4034",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4034",
+    "shelfmark": "885/1",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20538",
+    "author_key": "person_81975562",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. شرح فصول أبقراط",
+    "notes": [
+     "Original manuscript held in Köprülü-Fazil Ahmet Paşa Library.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 6a; Bk2: 21b; Bk3: 37b; Bk4: 48b; Bk5: 63a; Bk6: 77a; Bk7: 86b."
+    ],
+    "bibliography": [
+     "Şeşen 1984, p.8"
+    ],
+    "extent": "95 leaves (ff. 1a-95b)",
+    "foliation": "Modern foliation in Arabic numerals at the top outer corner of side a of each folio.",
+    "layout": "One column with 25 lines",
+    "hands": [
+     "Naskh hand."
+    ],
+    "origin": "The copy was composed in 766 H 1364CE by an unnamed copyist.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-408",
+    "method": "override"
+   }
+  }
+ ]
+}

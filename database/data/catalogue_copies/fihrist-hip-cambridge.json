@@ -1,0 +1,67 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-cambridge-university-library",
+  "name": "دانشگاه کمبریج",
+  "city": "کمبریج",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ دانشگاه کمبریج"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Dd. 12.1/6",
+   "folios": 68,
+   "lines": 17,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4010",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4010",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4010",
+    "shelfmark": "Dd. 12.1/6",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7772",
+    "author_key": "person_100198249",
+    "title": "taʿālīqī anā ʿAlī ibn Riḍwān li-fawāʾida fī Kitābi l-Fuṣūli bi-tafsīri Ǧālīnūsa",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Cambridge University Library."
+    ],
+    "bibliography": [
+     "Browne, Edward Granville, 1900 A hand-list of the Muḥammadan manuscripts p. 307-308."
+    ],
+    "extent": "68 leaves (ff. 51a–83a)",
+    "layout": "One column with 17 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "This copy is unnamed and undated. Browne estimates the date of copying around the Gregorian 13th or 14th century.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "تعالیقی أنا علی بن رضوان لفوائد فی کتاب الفصول بتفسیر جالینوس",
+    "author_name": "ابن رضوان",
+    "language": "عربی",
+    "transliteration": "ta‘ālīqī anā ‘alī ibn riḍwān li-fawā’ida fī kitābi l-fuṣūli bi-tafsīri ǧālīnūsa",
+    "key": "fihrist:work_7772",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}

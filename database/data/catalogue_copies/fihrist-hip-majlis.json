@@ -1,0 +1,98 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "thran-mgls-4",
+  "name": "مجلس",
+  "city": "تهران",
+  "country": "ایران",
+  "full_name": "کتابخانۀ مجلس شورای اسلامی"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "3763",
+   "folios": 120,
+   "lines": 14,
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4026",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4026",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4026",
+    "shelfmark": "3763",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Majlis-i Shurá-yi Islāmī Library.",
+     "This is a thematically arranged commentary. The introduction begins on f. 1b and the table of contents is in ff. 2b-3a. The beginning of each chapter is as follows: ch. 1: 3b; ch. 2: 10a; ch. 3: 22a; ch. 4: 38b; ch. 5: 44b; ch. 6: 55b (sec 1: 55b; sec 2: 61a; sec. 3: 63b; sec. 4: 67b; sec. 5: 69b; sec. 6: 69b; sec. 7: 70b; sec. 8: 72a; sec. 9: 74b; sec. 10: 76a; sec. 11: 77a; sec. 12: 78a; sec. 13: 84a; sec. 14: 86a; sec. 15: 87a; sec. 16: 90a; sec. 17: 95b; sec. 18: 96b; sec. 19: 101a; sec. 20: 101b; sec. 21: 102b); ch. 7: 105b; ch. 8: 119b; ch. 9: 128a; ch. 10: 130a; ch. 11: 137b; ch. 12: 139b; ch. 13: 142a; ch. 14: 144a; ch. 15: 153a; ch. 16: 160a; ch. 17: 161b; ch. 18: 162b; ch. 19: 164a; ch. 20: 168b."
+    ],
+    "extent": "120 leaves (ff. 1a-120b)",
+    "layout": "One column with 14 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in nastaliq."
+    ],
+    "origin": "The copy is unnamed and undated.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "4791",
+   "folios": 191,
+   "lines": 27,
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4028",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4028",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4028",
+    "shelfmark": "4791",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Persian and Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Majlis-i Shurá-yi Islāmī Library.",
+     "This is a Persian version of Ibn Abī Ṣādiq's commentary (i.e., Arabic lemmata, and Persion translation of the lemmata and Ibn Abī Ṣādiq's commentary). The first few folios are missing; MS starts in the middle of i. 1; the beginning of each Book is as follows: Bk2: 25a; Bk3: 48b; Bk4: 68b; Bk5: 104a; Bk6: 139a; Bk7: 172b; Then it ends at a middle of comm. on vii. 56; last few folios are missing."
+    ],
+    "extent": "191 leaves (ff. 1a-191b)",
+    "layout": "One column with 27 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in nastaliq."
+    ],
+    "origin": "The copy is unnamed and undated.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

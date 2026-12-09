@@ -125,8 +125,9 @@ class ImportCatalogueCopiesCommand extends Command
             }
             // a catalogue on the web as a source of the site: each copy's entry in it is its record there (step 14.498)
             $online = isset($data['source']) && ! $dry ? $this->onlineSource($data['source']) : null;
-            // the works made in this run, by the catalogue's key of the work
-            $made = [];
+            // the works made in this run, by the catalogue's key of the work; and, for a key the rules gave (reuse_key),
+            // the work an earlier run made for it: one text the data of several libraries share (step 14.558)
+            $made = $this->worksByKey($data['copies']);
 
             $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0];
             foreach ($data['copies'] as $copy) {
@@ -410,6 +411,29 @@ class ImportCatalogueCopiesCommand extends Command
         }
 
         return isset($work['slug']) ? Work::where('slug', $work['slug'])->value('id') : null;
+    }
+
+    /**
+     * @return array<string, int> each catalogue key of a new work the data marks reuse_key, with the work of the first copy
+     * the site has under that key (metadata.fihrist.work_key)
+     */
+    private function worksByKey(array $copies): array
+    {
+        $keys = collect($copies)->filter(fn ($c) => ! isset($c['work']['slug']) && ! empty($c['work']['reuse_key']))
+            ->pluck('work.key')->filter(fn ($k) => str_starts_with((string) $k, 'fihrist:'))->unique()->values();
+        if ($keys->isEmpty()) {
+            return [];
+        }
+        $found = Manuscript::query()
+            ->whereIn(DB::raw("json_value(metadata, '$.fihrist.work_key')"), $keys->map(fn ($k) => substr($k, 8))->all())
+            ->orderBy('id')
+            ->get(['work_id', DB::raw("json_value(metadata, '$.fihrist.work_key') as work_key")]);
+        $out = [];
+        foreach ($found as $m) {
+            $out['fihrist:' . $m->work_key] ??= $m->work_id;
+        }
+
+        return $out;
     }
 
     /** @return array<string, int> each via_record of the data with the work its copy is under now */
