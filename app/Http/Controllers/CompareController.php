@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Manuscript;
-use App\Support\Fa;
+use App\Support\Num;
 use Illuminate\Http\Request;
 
 /**
@@ -21,14 +21,14 @@ class CompareController extends Controller
         return [
             'اثر' => fn (Manuscript $m) => $m->work?->primary_title,
             'کتابخانه' => fn (Manuscript $m) => implode('، ', array_filter([$m->libraryRecord?->name ?? (is_string($m->library) ? $m->library : null), $m->city])),
-            'شمارۀ نسخه' => fn (Manuscript $m) => $m->shelfmark ? Fa::digits($m->shelfmark) : null,
+            'شمارۀ نسخه' => fn (Manuscript $m) => $m->shelfmark ? Num::digits($m->shelfmark) : null,
             'کاتب' => fn (Manuscript $m) => $m->scribe?->name ?? $m->scribe_name,
-            'تاریخ کتابت' => fn (Manuscript $m) => $m->copy_date_raw ? Fa::digits($m->copy_date_raw) : ($m->copy_date_hijri_year ? Fa::digits($m->copy_date_hijri_year . ' ق') : null),
+            'تاریخ کتابت' => fn (Manuscript $m) => $m->copy_date_raw ? Num::digits($m->copy_date_raw) : ($m->copy_date_hijri_year ? Num::digits($m->copy_date_hijri_year . ' ق') : null),
             'جای کتابت' => fn (Manuscript $m) => $m->copy_place ?: $m->copy_city,
             'خط' => fn (Manuscript $m) => $m->script_names,
             'اندازه' => fn (Manuscript $m) => $m->extentLabel(),
-            'سطر' => fn (Manuscript $m) => $m->lines ? Fa::digits($m->lines) : null,
-            'قطع' => fn (Manuscript $m) => $m->dimensions ? Fa::digits($m->dimensions) : null,
+            'سطر' => fn (Manuscript $m) => $m->lines ? Num::digits($m->lines) : null,
+            'قطع' => fn (Manuscript $m) => $m->dimensions ? Num::digits($m->dimensions) : null,
             'کاغذ' => fn (Manuscript $m) => $m->paper,
             'جلد' => fn (Manuscript $m) => $m->binding,
             'ویژگی‌ها' => fn (Manuscript $m) => implode('، ', array_keys(array_filter(self::flags($m)))),
@@ -61,8 +61,8 @@ class CompareController extends Controller
             }
         }
         $texts = [
-            'آغاز' => $copies->map(fn ($m) => $m->incipit ? Fa::digits($m->incipit) : null)->all(),
-            'انجام' => $copies->map(fn ($m) => $m->explicit ? Fa::digits($m->explicit) : null)->all(),
+            'آغاز' => $copies->map(fn ($m) => $m->incipit ? Num::digits($m->incipit) : null)->all(),
+            'انجام' => $copies->map(fn ($m) => $m->explicit ? Num::digits($m->explicit) : null)->all(),
         ];
 
         // the other copies of the first one's work, to add

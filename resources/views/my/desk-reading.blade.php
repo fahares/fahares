@@ -1,7 +1,7 @@
 {{-- The desk's reading queue (step 14.570): source pages and entries queued from their pages, read in this order with
      «خواندم، بعدی» there; moved with the arrows or by dragging, and saved without reloading. --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $types = \App\Models\Bookmark::TYPES;
 @endphp
 <div class="space-y-6" data-desk-reading
@@ -70,7 +70,7 @@
     @if($read->isNotEmpty())
         <section class="space-y-2">
             <div class="flex items-center gap-2">
-                <h2 class="text-sm font-bold text-ink">خوانده‌ها <span class="text-muted font-normal">({{ Fa::num($readTotal) }})</span></h2>
+                <h2 class="text-sm font-bold text-ink">خوانده‌ها <span class="text-muted font-normal">({{ Num::num($readTotal) }})</span></h2>
                 <form method="post" action="{{ route('desk.reading.clear') }}" class="ms-auto" onsubmit="return confirm('فهرست خوانده‌ها پاک شود؟')">
                     @csrf @method('DELETE')
                     <button class="text-[11px] text-muted hover:text-red-600">پاک کردن خوانده‌ها</button>
@@ -82,7 +82,7 @@
                         <div class="min-w-[11rem] flex-1">
                             <a href="{{ $item->row['url'] }}" class="block text-sm text-muted hover:text-cinnabar truncate">{{ $item->row['title'] }}@if($item->row['sub'])<span class="text-xs">، {{ $item->row['sub'] }}</span>@endif</a>
                         </div>
-                        <span class="text-[11px] text-muted shrink-0">{{ \App\Support\Jalali::format($item->read_at, 'long') }}</span>
+                        <span class="text-[11px] text-muted shrink-0">{{ \App\Support\LocalDate::format($item->read_at, 'long') }}</span>
                         <button type="button" class="text-[11px] text-muted hover:text-cinnabar shrink-0" @click="unread({{ $item->id }})">به صف برگردد</button>
                     </li>
                 @endforeach

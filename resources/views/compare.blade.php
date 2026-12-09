@@ -8,11 +8,11 @@
      at a click), the incipit and explicit compared word by word with the first column, and the work's other copies
      to add. --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $ids = $copies->pluck('id');
     $with = fn ($id) => route('compare', ['ms' => $ids->concat([$id])->unique()->implode(',')]);
     $without = fn ($id) => route('compare', ['ms' => $ids->reject(fn ($x) => $x === $id)->implode(',')]);
-    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->name ?? (is_string($m->library) ? $m->library : null), $m->shelfmark ? Fa::digits('ش ' . $m->shelfmark) : null]));
+    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->name ?? (is_string($m->library) ? $m->library : null), $m->shelfmark ? Num::digits('ش ' . $m->shelfmark) : null]));
 @endphp
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
      x-data="{
@@ -38,7 +38,7 @@
     <header class="space-y-1">
         <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">مقایسۀ نسخه‌ها</h1>
         <p class="text-xs text-muted">
-            دو تا {{ Fa::num($max) }} نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون نخست نیستند.
+            دو تا {{ Num::num($max) }} نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون نخست نیستند.
         </p>
     </header>
 
@@ -61,7 +61,7 @@
                         <th class="sticky start-0 bg-paper w-28 min-w-[7rem] p-3 text-start text-xs text-muted font-normal"></th>
                         @foreach($copies as $m)
                             <th class="p-3 text-start align-top min-w-[14rem] border-s border-line" data-compare-column="{{ $m->id }}">
-                                <a href="{{ route('manuscripts.show', $m) }}" class="font-bold text-ink hover:text-cinnabar">{{ $label($m) ?: 'نسخۀ ' . Fa::digits($m->id) }}</a>
+                                <a href="{{ route('manuscripts.show', $m) }}" class="font-bold text-ink hover:text-cinnabar">{{ $label($m) ?: 'نسخۀ ' . Num::digits($m->id) }}</a>
                                 @if($copies->count() > 1)
                                     <a href="{{ $without($m->id) }}" class="ms-1 text-xs text-muted hover:text-red-600" title="برداشتن از مقایسه">×</a>
                                 @endif
@@ -108,9 +108,9 @@
                 </div>
                 <ul class="bg-surface rounded-sm border border-line divide-y divide-line max-h-96 overflow-y-auto text-sm">
                     @foreach($others as $m)
-                        @php $line = implode('، ', array_filter([$label($m), $m->city, $m->copy_date_raw ? Fa::digits($m->copy_date_raw) : null])); @endphp
+                        @php $line = implode('، ', array_filter([$label($m), $m->city, $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
                         <li class="flex items-center gap-3 px-4 py-2" x-show="! q || @js($line).includes(q)">
-                            <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: 'نسخۀ ' . Fa::digits($m->id) }}</a>
+                            <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: 'نسخۀ ' . Num::digits($m->id) }}</a>
                             <a href="{{ $with($m->id) }}" class="shrink-0 text-xs font-bold text-cinnabar hover:underline" data-compare-add>+ افزودن</a>
                         </li>
                     @endforeach
