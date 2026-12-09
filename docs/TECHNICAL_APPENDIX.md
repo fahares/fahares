@@ -17480,3 +17480,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - با اجرای دوباره چیزی تغییر نمی‌کند.
 - **سنجش الذریعة:** `sources:fit-citation-form dharia <catalogue> --name=…` برای «المجلس»، «سپهسالار»، «الرضویة» و «إلهیات». هیچ‌کدام ترتیبی با برتری روشن نشان نداد.
 
+### گام ۱۴.۵۸۰: ارجاع‌های الذریعه به فهرست‌های مجلس و سپهسالار
+- **داده:** [citation_forms_dharia_step14_580.php](../database/data/citation_forms_dharia_step14_580.php) شکل‌ها را با گزینه‌های `{volumes, pairs_by_fit, shelfmarks}` می‌سازد.
+- **`CitationForms::READING`:** `shelfmarks` افزوده شد.
+- **`BibliographyLinks`:**
+  - `volumeOfColumn()` برای منبعی که `shelfmarks` دارد null برمی‌گرداند. جفت «/» آن منبع هم در `segments()` پیوند نمی‌گیرد.
+  - `$pairNamed`: نام پیش از پرانتزی باز، فقط برای جفت «:» و «-». عدد تنها، مانند «کشف الظنون (100.1 چاپ مصر)»، همچنان خوانده نمی‌شود.
+  - `withLead()`: تکه‌ای که با عدد آغاز می‌شود، با ۶۰ نویسۀ پایانی `$before` (همان سطر) خوانده می‌شود. سپس بخش آغازین از خروجی برداشته می‌شود. اگر ارجاعی از آن مرز بگذرد، چیزی بیش از خواندن خود تکه به دست نمی‌آید.
+  - `$volumePage` و الگوی `segments()`: «ج ۲ - ص ۴۱۵».
+- **`config/page_links.php`:** `dharia.contextual` با `names` «فهرسها» (با نشانۀ لاتین پیش از آن) و سه الگوی کتابخانه. هر کتابخانۀ دیگر، و هر نامی در پرانتز، به `''` می‌رسد.
+- **آزمون:** `tests/Feature/DhariaLibraryCatalogueTest.php`.
+
