@@ -17144,3 +17144,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** همۀ ۲٬۶۲۷ ردیف `manuscript_reviews` پیش از اجرا، درون `prod-run`، در `fahares-sources/backups/step13/step14_554_manuscript_reviews_before_20261209.json.gz` (md5 `1a35c8b0…`).
   - `scripts/dev/prod-run item64-shelfmarks -- 'cd /app && php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`، خروج ۰: «queued: ambiguous 73, high 41, low 33, taken 47, twin 15». ۲۰۹ ردیف با شناسه‌های ۲۶۲۸ تا ۲۸۳۶ ساخته شد.
   - **بازگرداندن:** ردیف‌های `manuscript_reviews` با `type = printed_shelfmark` حذف شوند.
+- **تأیید گروهی ۴۱ مورد مطمئن در پروداکشن (۱۸ آذر ۱۴۰۵، با درخواست کاربر):**
+  - **روش:** `../fahares-sources/item64-shelfmarks/scripts/bulk_high.php`، همان کار دکمۀ «شمارۀ چاپ» با گزینۀ نخست، برای هر بازبینی باز با `level = high`. هر مورد جدا درون تراکنش است. `decision.bulk` گام را نام می‌برد و `decided_by` تهی است.
+  - **تمرین روی `fahares_prod`** با `DRY=1` (تراکنش بازگردانده‌شده): ۴۱ اصلاح، متن ۴۳ مدخل دوباره برداشته شد، هیچ موردی کنار نماند.
+  - **پشتیبان:** درون `prod-run`، در `fahares-sources/backups/step13/step14_554_high41_before_20261209.json.gz` (md5 `b61813df…`). شامل ۲۰۹ ردیف صف، ۴۱ نسخه و ۹۱ مدخل آن‌ها.
+  - **اجرا:** با `prod-run`، خروج ۰: «fixed 41, retexts 43, skipped 0». گزارش کامل در `../fahares-sources/item64-shelfmarks/bulk_high_prod_20261209.log` است. ۴۱ رخداد `verify` در لاگ ممیزی ثبت شد و هر یک جداگانه بازگرداندنی است. وضع صف: ۴۱ اصلاح‌شده، ۱۶۸ باز.
