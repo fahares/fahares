@@ -140,4 +140,17 @@ class TranslationsTest extends TestCase
         // the data is not translated
         $ar->assertSee('کتابخانۀ آزمایشی')->assertSee('محمد بن علی');
     }
+
+    public function test_the_search_home_and_library_pages_are_arabic_under_the_prefix(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+
+        $this->get('/search')->assertOk()->assertSee('دامنۀ جست‌وجو')->assertDontSee('نطاق البحث');
+        $this->get('/ar/search')->assertOk()->assertSee('نطاق البحث')->assertDontSee('دامنۀ جست‌وجو');
+
+        $this->get('/ar')->assertOk()->assertSee('مثال:')->assertDontSee('نمونه:');
+
+        $this->get('/libraries')->assertOk()->assertSee('نام کتابخانه یا مرکز')->assertDontSee('اسم المكتبة أو المركز');
+        $this->get('/ar/libraries')->assertOk()->assertSee('اسم المكتبة أو المركز')->assertDontSee('نام کتابخانه یا مرکز');
+    }
 }

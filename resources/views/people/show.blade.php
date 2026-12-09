@@ -15,8 +15,8 @@
         ->sortBy(fn ($r) => array_search($r->role, array_keys(\App\Models\WorkPerson::ROLES), true))
         ->groupBy('role');
     $tabs = array_filter([
-        'authored' => $hasAuthored ? 'آثار' : null,
-        'scribed' => $hasScribed ? 'نسخه‌های کتابت‌شده' : null,
+        'authored' => $hasAuthored ? __('آثار') : null,
+        'scribed' => $hasScribed ? __('نسخه‌های کتابت‌شده') : null,
     ]) + $workRoleGroups->mapWithKeys(fn ($rows, $role) => ['role-' . $role => \App\Models\WorkPerson::PERSON_TABS[$role] ?? $role])->all();
     $defaultTab = $hasScribed && (! $hasAuthored || request()->has('manuscripts_page')) ? 'scribed' : ($hasAuthored ? 'authored' : (array_key_first($tabs) ?? 'authored'));
     // A link may name the tab to open on («?tab=role-dedicatee», from the insights page, step 14.119)
@@ -31,14 +31,14 @@
 <div x-data="{ activeTab: '{{ $defaultTab }}' }" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
-        <a href="{{ route('home') }}" class="hover:text-cinnabar">فهارس</a>
+    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="{{ __('مسیر') }}">
+        <a href="{{ route('home') }}" class="hover:text-cinnabar">{{ __('فهارس') }}</a>
         <span aria-hidden="true">/</span>
         {{-- The tab of the search the person is found in (step 14.154) --}}
         @if($person->is_scribe && ! $person->is_author)
-            <a href="{{ route('search', ['type' => 'scribes']) }}" class="hover:text-cinnabar">کاتبان</a>
+            <a href="{{ route('search', ['type' => 'scribes']) }}" class="hover:text-cinnabar">{{ __('کاتبان') }}</a>
         @else
-            <a href="{{ route('search', ['type' => 'authors']) }}" class="hover:text-cinnabar">پدیدآوران</a>
+            <a href="{{ route('search', ['type' => 'authors']) }}" class="hover:text-cinnabar">{{ __('پدیدآوران') }}</a>
         @endif
         <span aria-hidden="true">/</span>
         <span class="text-ink font-semibold">{{ $person->name }}</span>
@@ -46,7 +46,7 @@
 
     <!-- PERSON HEADER -->
     <header class="text-center grid justify-items-center gap-2 pb-6">
-        <p class="text-xs font-bold text-cinnabar">شناسنامۀ شخص</p>
+        <p class="text-xs font-bold text-cinnabar">{{ __('شناسنامۀ شخص') }}</p>
         <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">
             <x-suggest.centered name="name">{{ $person->name }}</x-suggest.centered>
         </h1>
@@ -54,10 +54,10 @@
             <p class="text-base text-muted">{{ $person->life_span }}</p>
         @endif
         <p class="text-xs text-muted" dir="ltr" @unless($person->transliteration) x-show="$store.suggest.on" x-cloak @endunless>
-            <x-suggest.centered name="transliteration">{{ $person->transliteration ?? 'آوانگاری نام: —' }}</x-suggest.centered>
+            <x-suggest.centered name="transliteration">{{ $person->transliteration ?? __('آوانگاری نام: —') }}</x-suggest.centered>
         </p>
         <div class="flex flex-wrap justify-center items-center gap-1.5 mt-1 text-sm" @if(empty($person->aliases)) x-show="$store.suggest.on" x-cloak @endif>
-            <span class="text-muted text-xs">نام‌های دیگر:</span>
+            <span class="text-muted text-xs">{{ __('نام‌های دیگر:') }}</span>
             {{-- Each other name with its transliteration and its own edit button; the last button adds a name (step 14.299) --}}
             @foreach($person->aliasItems() as $alias)
                 <span class="inline-flex items-center gap-1">
@@ -69,13 +69,13 @@
         </div>
         {{-- Misspelt forms (backlog item 90): searchable, named once here, not listed with the other names --}}
         @if(! empty($person->wrong_names))
-            <p class="text-xs text-muted mt-1">در برخی منابع به صورت {{ collect($person->wrong_names)->map(fn ($n) => '«' . $n . '»')->implode('؛ ') }} آمده است.</p>
+            <p class="text-xs text-muted mt-1">{{ __('در برخی منابع به صورت :names آمده است.', ['names' => collect($person->wrong_names)->map(fn ($n) => '«' . $n . '»')->implode('؛ ')]) }}</p>
         @endif
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
-            @if($person->is_author)<x-ui.chip tone="accent">پدیدآور</x-ui.chip>@endif
-            @if($person->is_scribe || $scribedTotal > 0)<x-ui.chip>کاتب</x-ui.chip>@endif
-            @if($person->is_translator)<x-ui.chip>مترجم</x-ui.chip>@endif
-            @if($person->is_donor)<x-ui.chip>واقف</x-ui.chip>@endif
+            @if($person->is_author)<x-ui.chip tone="accent">{{ __('پدیدآور') }}</x-ui.chip>@endif
+            @if($person->is_scribe || $scribedTotal > 0)<x-ui.chip>{{ __('کاتب') }}</x-ui.chip>@endif
+            @if($person->is_translator)<x-ui.chip>{{ __('مترجم') }}</x-ui.chip>@endif
+            @if($person->is_donor)<x-ui.chip>{{ __('واقف') }}</x-ui.chip>@endif
         </div>
         <x-bookmark :record="$person" class="mt-2" />
     </header>
@@ -87,9 +87,9 @@
         <span class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
             {{-- The person's records in the world's authority files: VIAF from Fihrist (step 14.522, backlog item 184) --}}
             @foreach($person->authorityLinks() as $authority)
-                <span>شناسۀ {{ $authority['label'] }}: <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}" @if($authority['title']) title="{{ $authority['title'] }}" @endif>{{ $authority['id'] }}</a></span>
+                <span>{{ __('شناسۀ :label:', ['label' => $authority['label']]) }} <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}" @if($authority['title']) title="{{ $authority['title'] }}" @endif>{{ $authority['id'] }}</a></span>
             @endforeach
-            <span>شناسۀ فهارس: <span class="font-mono text-ink font-bold">#{{ $person->id }}</span></span>
+            <span>{{ __('شناسۀ فهارس:') }} <span class="font-mono text-ink font-bold">#{{ $person->id }}</span></span>
         </span>
     </div>
 
@@ -99,31 +99,31 @@
         <aside class="space-y-4 lg:order-last lg:sticky lg:top-24">
             <x-ui.card :framed="true">
                 <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
-                    <x-ui.meta label="سده" field="century_hijri">{{ $person->centuries_text ?? 'نامشخص' }}</x-ui.meta>
+                    <x-ui.meta label="{{ __('سده') }}" field="century_hijri">{{ $person->centuries_text ?? __('نامشخص') }}</x-ui.meta>
                     {{-- The catalogue's own wording of the life, which the years are read from: shown to be corrected (step 14.293) --}}
                     <div class="contents" x-show="$store.suggest.on" x-cloak>
-                        <x-ui.meta label="تاریخ زندگی در فهرست" field="life_dates_raw" :empty="! $person->life_dates_raw">{{ Num::digits((string) $person->life_dates_raw) }}</x-ui.meta>
+                        <x-ui.meta label="{{ __('تاریخ زندگی در فهرست') }}" field="life_dates_raw" :empty="! $person->life_dates_raw">{{ Num::digits((string) $person->life_dates_raw) }}</x-ui.meta>
                     </div>
-                    <x-ui.meta label="تولد" field="birth_year_hijri" :empty="! $person->birth_year_hijri">{{ Num::digits($person->birth_year_hijri) }} ق</x-ui.meta>
+                    <x-ui.meta label="{{ __('تولد') }}" field="birth_year_hijri" :empty="! $person->birth_year_hijri">{{ Num::digits($person->birth_year_hijri) }} {{ __('ق') }}</x-ui.meta>
                     <x-date-conflict-note type="person" :id="$person->id" field="birth" />
                     {{-- With no death date, the latest year a dated work or copy shows the person alive (step 14.172) --}}
                     @php $alive = $person->death_year_hijri ? null : \App\Support\DateEstimates\EstimateText::aliveIn($person->id); @endphp
-                    <x-ui.meta label="وفات" field="death_year_hijri">
-                        @if($person->death_year_hijri){{ Num::digits($person->death_year_hijri) }} ق@elseif($alive)<x-date-estimate :estimate="$alive" name="alive" />@else<span class="text-muted">نامشخص</span>@endif
+                    <x-ui.meta label="{{ __('وفات') }}" field="death_year_hijri">
+                        @if($person->death_year_hijri){{ Num::digits($person->death_year_hijri) }} {{ __('ق') }}@elseif($alive)<x-date-estimate :estimate="$alive" name="alive" />@else<span class="text-muted">{{ __('نامشخص') }}</span>@endif
                     </x-ui.meta>
                     @if($alive)<x-date-estimate-why :estimate="$alive" name="alive" />@endif
                     <x-date-conflict-note type="person" :id="$person->id" field="death" />
-                    <x-ui.meta label="وفات (میلادی)" field="death_year_gregorian" :empty="! $person->death_year_gregorian">{{ Num::digits($person->death_year_gregorian) }} م</x-ui.meta>
+                    <x-ui.meta label="{{ __('وفات (میلادی)') }}" field="death_year_gregorian" :empty="! $person->death_year_gregorian">{{ Num::digits($person->death_year_gregorian) }} {{ __('م') }}</x-ui.meta>
                 </x-ui.meta-list>
                 @if($worksTotal || $scribedTotal)
                     <div class="mt-4 pt-3 border-t border-line grid grid-cols-2 gap-2 text-center">
                         <div>
                             <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Num::num($worksTotal) }}</div>
-                            <div class="text-xs text-muted">اثر</div>
+                            <div class="text-xs text-muted">{{ __('اثر') }}</div>
                         </div>
                         <div>
                             <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Num::num($scribedTotal) }}</div>
-                            <div class="text-xs text-muted">نسخۀ کتابت‌شده</div>
+                            <div class="text-xs text-muted">{{ __('نسخۀ کتابت‌شده') }}</div>
                         </div>
                     </div>
                 @endif
@@ -132,11 +132,11 @@
 
         <div class="min-w-0 space-y-10">
             <div @unless($person->bio_notes) x-show="$store.suggest.on" x-cloak @endunless>
-            <x-ui.section title="زندگی‌نامۀ کوتاه" field="bio_notes">
+            <x-ui.section title="{{ __('زندگی‌نامۀ کوتاه') }}" field="bio_notes">
                 @if($person->bio_notes)
                     <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line max-w-[72ch]">{{ $person->bio_notes }}</p>
                 @else
-                    <p class="text-sm text-muted">زندگی‌نامه‌ای ثبت نشده است.</p>
+                    <p class="text-sm text-muted">{{ __('زندگی‌نامه‌ای ثبت نشده است.') }}</p>
                 @endif
             </x-ui.section>
             </div>
@@ -145,14 +145,14 @@
             @php $periods = $person->periods; @endphp
             {{-- Empty, and no reviewer: a row of the contribution box, where a member suggests one (step 14.219) --}}
             @if($periods->isEmpty() && ! auth()->user()?->can('people.edit'))
-                <x-suggest.contribute-item title="دوره‌های زندگی" label="افزودن اقامت، تحصیل، تدریس، سفر یا منصب…" :payload="['general' => true, 'relation' => 'period']"
-                    hint="اگر در منبعی دیده‌اید که این شخص از چه سالی تا چه سالی در شهری اقامت، تحصیل یا تدریس داشته، سفری کرده یا منصبی داشته است، با ذکر مأخذ بنویسید." />
+                <x-suggest.contribute-item title="{{ __('دوره‌های زندگی') }}" label="{{ __('افزودن اقامت، تحصیل، تدریس، سفر یا منصب…') }}" :payload="['general' => true, 'relation' => 'period']"
+                    hint="{{ __('اگر در منبعی دیده‌اید که این شخص از چه سالی تا چه سالی در شهری اقامت، تحصیل یا تدریس داشته، سفری کرده یا منصبی داشته است، با ذکر مأخذ بنویسید.') }}" />
             @endif
             @if($periods->isNotEmpty() || auth()->user()?->can('people.edit'))
-                <x-ui.section title="دوره‌های زندگی" :count="$periods->count() ?: null" id="periods">
+                <x-ui.section title="{{ __('دوره‌های زندگی') }}" :count="$periods->count() ?: null" id="periods">
                     <x-slot:actions>
                         <button type="button" @click="$dispatch('suggest-field', { general: true, relation: 'period' })"
-                            class="font-bold text-cinnabar hover:underline cursor-pointer">+ پیشنهاد دوره</button>
+                            class="font-bold text-cinnabar hover:underline cursor-pointer">{{ __('+ پیشنهاد دوره') }}</button>
                     </x-slot:actions>
                     @if($periods->isNotEmpty())
                         <ul class="divide-y divide-line border-y border-line text-sm">
@@ -165,16 +165,16 @@
                                         @if($period->place && $period->place !== $period->place_name)<span class="text-xs text-muted">«{{ $period->place }}»</span>@endif
                                     </div>
                                     @if($period->note || $period->source_text)
-                                        <p class="text-[13px] text-muted mt-0.5">{{ implode(' · ', array_filter([$period->note, $period->source_text ? 'مأخذ: ' . $period->source_text : null])) }}</p>
+                                        <p class="text-[13px] text-muted mt-0.5">{{ implode(' · ', array_filter([$period->note, $period->source_text ? __('مأخذ:') . ' ' . $period->source_text : null])) }}</p>
                                     @endif
                                     @can('people.edit')
                                         <details class="mt-1" @if(old('period_form') === 'p' . $period->id) open @endif>
-                                            <summary class="text-xs text-muted cursor-pointer hover:text-cinnabar">ویرایش</summary>
+                                            <summary class="text-xs text-muted cursor-pointer hover:text-cinnabar">{{ __('ویرایش') }}</summary>
                                             <div class="mt-2 space-y-2">
                                                 @include('people.partials.period-form', ['action' => route('admin.people.periods.update', [$person->id, $period->id]), 'period' => $period])
-                                                <form method="POST" action="{{ route('admin.people.periods.destroy', [$person->id, $period->id]) }}" onsubmit="return confirm('این دوره حذف شود؟')">
+                                                <form method="POST" action="{{ route('admin.people.periods.destroy', [$person->id, $period->id]) }}" onsubmit="return confirm('{{ __('این دوره حذف شود؟') }}')">
                                                     @csrf @method('DELETE')
-                                                    <x-ui.btn type="submit" size="sm" variant="ghost">حذف این دوره</x-ui.btn>
+                                                    <x-ui.btn type="submit" size="sm" variant="ghost">{{ __('حذف این دوره') }}</x-ui.btn>
                                                 </form>
                                             </div>
                                         </details>
@@ -183,26 +183,26 @@
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-sm text-muted">دوره‌ای ثبت نشده است.</p>
+                        <p class="text-sm text-muted">{{ __('دوره‌ای ثبت نشده است.') }}</p>
                     @endif
                     {{-- What the machine read in the biographies of the sources, for a reviewer to approve or reject (step 14.220) --}}
                     @can('people.edit')
                         @php $proposed = $person->proposedPeriods; @endphp
                         @if($proposed->isNotEmpty())
                             <div class="mt-4 border border-dashed border-line-strong p-3 space-y-3">
-                                <p class="text-xs font-bold text-muted">پیشنهادهای هوشواره از زندگی‌نامه‌های منابع ({{ Num::num($proposed->count()) }}): خوانندگان این‌ها را نمی‌بینند. مکان و سال‌ها را با متن بسنجید، درست کنید و ذخیره کنید، یا رد کنید.</p>
+                                <p class="text-xs font-bold text-muted">{{ __('پیشنهادهای هوشواره از زندگی‌نامه‌های منابع (:count): خوانندگان این‌ها را نمی‌بینند. مکان و سال‌ها را با متن بسنجید، درست کنید و ذخیره کنید، یا رد کنید.', ['count' => Num::num($proposed->count())]) }}</p>
                                 @foreach($proposed as $proposal)
                                     <div class="space-y-1.5 text-sm">
                                         <p><span class="text-xs font-bold text-cinnabar">{{ $proposal->kind_label }}</span> <span class="font-semibold">{{ $proposal->place_name }}</span>
                                             @if($proposal->date_text)<span class="tabular-nums">{{ Num::digits($proposal->date_text) }}</span>@endif</p>
                                         <p class="text-[13px] text-muted leading-6">«{{ $proposal->note }}» <span class="text-xs">({{ $proposal->source_text }})</span></p>
                                         <details @if(old('period_form') === 'p' . $proposal->id) open @endif>
-                                            <summary class="text-xs font-bold text-cinnabar cursor-pointer">بازبینی و تأیید</summary>
-                                            <div class="mt-2">@include('people.partials.period-form', ['action' => route('admin.people.periods.update', [$person->id, $proposal->id]), 'period' => $proposal, 'submitLabel' => 'تأیید و ثبت دوره'])</div>
+                                            <summary class="text-xs font-bold text-cinnabar cursor-pointer">{{ __('بازبینی و تأیید') }}</summary>
+                                            <div class="mt-2">@include('people.partials.period-form', ['action' => route('admin.people.periods.update', [$person->id, $proposal->id]), 'period' => $proposal, 'submitLabel' => __('تأیید و ثبت دوره')])</div>
                                         </details>
                                         <form method="POST" action="{{ route('admin.people.periods.reject', [$person->id, $proposal->id]) }}">
                                             @csrf
-                                            <x-ui.btn type="submit" size="sm" variant="ghost">نادرست است، رد شود</x-ui.btn>
+                                            <x-ui.btn type="submit" size="sm" variant="ghost">{{ __('نادرست است، رد شود') }}</x-ui.btn>
                                         </form>
                                     </div>
                                 @endforeach
@@ -211,7 +211,7 @@
                     @endcan
                     @can('people.edit')
                         <details class="mt-3" @if(old('period_form') === 'new') open @endif>
-                            <summary class="text-sm font-semibold text-cinnabar cursor-pointer">افزودن دوره</summary>
+                            <summary class="text-sm font-semibold text-cinnabar cursor-pointer">{{ __('افزودن دوره') }}</summary>
                             <div class="mt-2">@include('people.partials.period-form', ['action' => route('admin.people.periods.store', $person->id), 'period' => null])</div>
                         </details>
                     @endcan
@@ -222,9 +222,9 @@
             @php $nisbaCities = \App\Support\PersonOrigins::fromName($person->name); @endphp
             @if($nisbaCities)
                 <p class="text-sm text-muted" data-person-nisba>
-                    <span class="text-xs font-bold text-cinnabar">نسبت نام</span>
+                    <span class="text-xs font-bold text-cinnabar">{{ __('نسبت نام') }}</span>
                     <span class="text-ink">{{ implode('، ', $nisbaCities) }}</span>
-                    <span class="text-xs">خوانده‌شده از نام، بی بازبینی. نسبت خاستگاه شخص یا خاندان اوست و گاه از پدر یا استاد است؛ زادگاه یا محل زندگی را نمی‌گوید.</span>
+                    <span class="text-xs">{{ __('خوانده‌شده از نام، بی بازبینی. نسبت خاستگاه شخص یا خاندان اوست و گاه از پدر یا استاد است؛ زادگاه یا محل زندگی را نمی‌گوید.') }}</span>
                 </p>
             @endif
 
@@ -232,32 +232,32 @@
             @if($person->isMixedScribe())
                 @php $mixedReview = \App\Models\PersonReview::where('type', 'mixed')->where('key', 'person:' . $person->id)->whereIn('status', ['open', 'deferred'])->value('id'); @endphp
                 <p class="text-sm text-muted" data-person-mixed>
-                    <span class="text-xs font-bold text-amber-800 dark:text-amber-300">چند کاتب هم‌نام؟</span>
-                    <span>تاریخ نسخه‌هایی که به نام این شخص ثبت شده‌اند دست‌کم {{ Num::num($person->scribed_gap) }} سال از هم دور است؛ بیش از عمر یک نفر. شاید چند کاتب هم‌نام در این رکورد آمده‌اند.</span>
-                    @if($mixedReview)<a href="{{ route('contribute.show', ['mixed', $mixedReview]) }}" class="text-cinnabar hover:underline">بگویید کدام نسخه‌ها از کس دیگری است</a>@endif
+                    <span class="text-xs font-bold text-amber-800 dark:text-amber-300">{{ __('چند کاتب هم‌نام؟') }}</span>
+                    <span>{{ __('تاریخ نسخه‌هایی که به نام این شخص ثبت شده‌اند دست‌کم :years سال از هم دور است؛ بیش از عمر یک نفر. شاید چند کاتب هم‌نام در این رکورد آمده‌اند.', ['years' => Num::num($person->scribed_gap)]) }}</span>
+                    @if($mixedReview)<a href="{{ route('contribute.show', ['mixed', $mixedReview]) }}" class="text-cinnabar hover:underline">{{ __('بگویید کدام نسخه‌ها از کس دیگری است') }}</a>@endif
                 </p>
             @endif
 
             {{-- Where the person was and when, read from their dated copies and works that name a place (item 139, step 14.207) --}}
             @php $places = \App\Support\PersonPlaces::for($person); @endphp
             @if($places)
-                <x-ui.section title="حضور در شهرها" :count="count($places)">
-                    <p class="text-xs text-muted mb-3">از محل و سالِ کتابت نسخه‌ها و تألیف آثار این شخص. نوشتۀ خود فهرست، اگر با نام شهر فرق دارد، کنار هر شاهد آمده است.</p>
+                <x-ui.section title="{{ __('حضور در شهرها') }}" :count="count($places)">
+                    <p class="text-xs text-muted mb-3">{{ __('از محل و سالِ کتابت نسخه‌ها و تألیف آثار این شخص. نوشتۀ خود فهرست، اگر با نام شهر فرق دارد، کنار هر شاهد آمده است.') }}</p>
                     <ul class="divide-y divide-line border-y border-line text-sm">
                         @foreach($places as $place)
                             <li>
                                 <details class="group">
                                     <summary class="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 cursor-pointer list-none">
                                         <span class="font-semibold text-ink">{{ $place['place'] }}@if($place['kind']) <span class="text-xs font-normal text-muted">({{ $place['kind'] }})</span>@endif</span>
-                                        <span class="tabular-nums text-ink">{{ Num::digits($place['from'] === $place['to'] ? $place['from'] : $place['from'] . '–' . $place['to']) }} ق</span>
-                                        <span class="text-xs text-muted ms-auto">{{ Num::num($place['count']) }} شاهد <span aria-hidden="true" class="inline-block transition group-open:rotate-180">▾</span></span>
+                                        <span class="tabular-nums text-ink">{{ Num::digits($place['from'] === $place['to'] ? $place['from'] : $place['from'] . '–' . $place['to']) }} {{ __('ق') }}</span>
+                                        <span class="text-xs text-muted ms-auto">{{ trans_choice(':count شاهد', $place['count'], ['count' => Num::num($place['count'])]) }} <span aria-hidden="true" class="inline-block transition group-open:rotate-180">▾</span></span>
                                     </summary>
                                     <ul class="pb-3 ps-3 space-y-1 text-[13px]">
                                         @foreach($place['items'] as $item)
                                             <li><span class="tabular-nums">{{ Num::digits($item['years']) }}</span> · <span class="text-muted">{{ $item['what'] }}:</span> <a href="{{ $item['url'] }}" class="text-cinnabar hover:underline">{{ $item['title'] }}</a>@if($item['text']) <span class="text-muted">(«{{ $item['text'] }}»)</span>@endif</li>
                                         @endforeach
                                         @if($place['count'] > count($place['items']))
-                                            <li class="text-muted">و {{ Num::num($place['count'] - count($place['items'])) }} شاهد دیگر</li>
+                                            <li class="text-muted">{{ trans_choice('و :count شاهد دیگر', $place['count'] - count($place['items']), ['count' => Num::num($place['count'] - count($place['items']))]) }}</li>
                                         @endif
                                     </ul>
                                 </details>
@@ -268,7 +268,7 @@
             @endif
 
             @if(! $tabs)
-                <p class="text-sm text-muted">اثر یا نسخۀ کتابت‌شده‌ای برای این شخص ثبت نشده است.</p>
+                <p class="text-sm text-muted">{{ __('اثر یا نسخۀ کتابت‌شده‌ای برای این شخص ثبت نشده است.') }}</p>
             @endif
 
             @if(count($tabs) > 1)
@@ -285,12 +285,12 @@
 
             <!-- TAB 1: AUTHORED WORKS -->
             @if($hasAuthored)
-                <x-ui.section title="آثار" :count="$authoredWorks->total()" x-show="activeTab === 'authored'" :style="$defaultTab !== 'authored' ? 'display: none' : null">
+                <x-ui.section title="{{ __('آثار') }}" :count="$authoredWorks->total()" x-show="activeTab === 'authored'" :style="$defaultTab !== 'authored' ? 'display: none' : null">
                     {{-- The copies of the person's works, apart from those they wrote (backlog item 106) --}}
                     <x-slot:actions><x-list-stats.button param="author" :id="$person->id" /></x-slot:actions>
                     <x-list-stats.summary param="author" :id="$person->id" />
                     @if($authoredWorks->total() > 1)
-                        <x-search.list-tools :params="['type' => 'works', 'author_id' => $person->id]" placeholder="عنوان در آثار این پدیدآور…" plural="آثار" />
+                        <x-search.list-tools :params="['type' => 'works', 'author_id' => $person->id]" placeholder="{{ __('عنوان در آثار این پدیدآور…') }}" plural="{{ __('آثار') }}" />
                     @endif
                     <ul class="divide-y divide-line border-y border-line">
                         @foreach($authoredWorks as $work)
@@ -298,10 +298,10 @@
                                 <a href="{{ route('works.show', $work) }}" class="flex items-baseline gap-2 group">
                                     <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $work->primary_title }}</span>
                                     <span class="leader" aria-hidden="true"></span>
-                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($work->manuscripts_count) }} نسخه</span>
+                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]) }}</span>
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                                    @if($work->effective_composition_year)<span>تألیف {{ Num::digits($work->effective_composition_year) }} ق</span>@endif
+                                    @if($work->effective_composition_year)<span>{{ __('تألیف :year ق', ['year' => Num::digits($work->effective_composition_year)]) }}</span>@endif
                                     @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                                     @foreach($work->subjects->take(2) as $s)<span>{{ $s->title }}</span>@endforeach
                                 </div>
@@ -309,10 +309,10 @@
                                      not among the person's works nor in their count (step 14.308) --}}
                                 @foreach(\App\Support\WorkParts::inheritors($work, 'author') as $part)
                                     <a href="{{ route('works.show', $part) }}" class="mt-1.5 ps-4 flex items-baseline gap-2 text-sm group" data-inherited-part>
-                                        <span class="text-xs text-muted whitespace-nowrap">↲ بخشی از این اثر:</span>
+                                        <span class="text-xs text-muted whitespace-nowrap">{{ __('↲ بخشی از این اثر:') }}</span>
                                         <span class="font-naskh font-bold text-ink group-hover:text-cinnabar transition">{{ $part->primary_title }}</span>
                                         <span class="leader" aria-hidden="true"></span>
-                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($part->manuscripts_count) }} نسخه</span>
+                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $part->manuscripts_count, ['count' => Num::num($part->manuscripts_count)]) }}</span>
                                     </a>
                                 @endforeach
                             </li>
@@ -326,24 +326,24 @@
 
             <!-- TAB 2: SCRIBED MANUSCRIPTS -->
             @if($hasScribed)
-                <x-ui.section title="نسخه‌های کتابت‌شده" :count="$scribedManuscripts->total()" x-show="activeTab === 'scribed'" :style="$defaultTab !== 'scribed' ? 'display: none' : null">
+                <x-ui.section title="{{ __('نسخه‌های کتابت‌شده') }}" :count="$scribedManuscripts->total()" x-show="activeTab === 'scribed'" :style="$defaultTab !== 'scribed' ? 'display: none' : null">
                     <x-slot:actions><x-list-stats.button param="scribe" :id="$person->id" /></x-slot:actions>
                     <x-list-stats.summary param="scribe" :id="$person->id" />
                     @if($scribedManuscripts->total() > 1)
-                        <x-search.list-tools :params="['type' => 'manuscripts', 'scribe_id' => $person->id]" placeholder="عنوان یا کتابخانه در نسخه‌های این کاتب…" />
+                        <x-search.list-tools :params="['type' => 'manuscripts', 'scribe_id' => $person->id]" placeholder="{{ __('عنوان یا کتابخانه در نسخه‌های این کاتب…') }}" />
                     @endif
                     <ul class="divide-y divide-line border-y border-line">
                         @foreach($scribedManuscripts as $ms)
                             <li class="py-3">
                                 <a href="{{ route('manuscripts.show', $ms) }}" class="flex flex-wrap items-baseline gap-x-2 group">
-                                    <span class="font-naskh text-base font-bold text-ink group-hover:text-cinnabar transition">{{ $ms->work?->primary_title ?? 'نسخۀ بی‌عنوان' }}</span>
+                                    <span class="font-naskh text-base font-bold text-ink group-hover:text-cinnabar transition">{{ $ms->work?->primary_title ?? __('نسخۀ بی‌عنوان') }}</span>
                                     @if($ms->is_autograph)<x-ui.chip tone="good" class="!text-[11px]">{{ $ms->autograph_label }}</x-ui.chip>@endif
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                                    @if($ms->work && $ms->work->author_id !== $person->id && $ms->work->author_label)<span>از {{ $ms->work->author_label }} <x-ui.life :person="$ms->work->effective_author" /></span>@endif
+                                    @if($ms->work && $ms->work->author_id !== $person->id && $ms->work->author_label)<span>{{ __('از :author', ['author' => $ms->work->author_label]) }} <x-ui.life :person="$ms->work->effective_author" /></span>@endif
                                     <span class="text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? $ms->library }}@if($ms->city)، {{ $ms->city }}@endif</span>
-                                    <span>شمارۀ @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span>@else — @endif</span>
-                                    @if($ms->copy_date_raw)<span>کتابت {{ Num::digits($ms->copy_date_raw) }}</span>@endif
+                                    <span>{{ __('شمارۀ') }} @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span>@else — @endif</span>
+                                    @if($ms->copy_date_raw)<span>{{ __('کتابت') }} {{ Num::digits($ms->copy_date_raw) }}</span>@endif
                                 </div>
                             </li>
                         @endforeach
@@ -363,10 +363,10 @@
                                 <a href="{{ route('works.show', $row->work) }}" class="flex items-baseline gap-2 group">
                                     <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $row->work->primary_title }}</span>
                                     <span class="leader" aria-hidden="true"></span>
-                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($row->work->manuscripts_count) }} نسخه</span>
+                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $row->work->manuscripts_count, ['count' => Num::num($row->work->manuscripts_count)]) }}</span>
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                                    @if($row->work->author_label && $row->work->author_id !== $person->id)<span>از {{ $row->work->author_label }}</span>@endif
+                                    @if($row->work->author_label && $row->work->author_id !== $person->id)<span>{{ __('از :author', ['author' => $row->work->author_label]) }}</span>@endif
                                     @if($row->hedge_label)<span>{{ $row->hedge_label }}</span>@endif
                                     @if($row->note)<span>{{ $row->note }}</span>@endif
                                 </div>
@@ -378,13 +378,13 @@
 
             <!-- OTHER ROLES: manuscripts this person owned, endowed, corrected… -->
             @if($roleRows->isNotEmpty())
-                <x-ui.section title="نقش‌های دیگر در نسخه‌ها" :count="$roleRows->count()">
+                <x-ui.section title="{{ __('نقش‌های دیگر در نسخه‌ها') }}" :count="$roleRows->count()">
                     <ul class="divide-y divide-line border-y border-line text-sm">
                         @foreach($roleRows as $row)
                             @continue(! $row->manuscript)
                             <li class="py-2.5 flex flex-wrap items-baseline justify-between gap-2">
                                 <a href="{{ route('manuscripts.show', $row->manuscript) }}" class="font-semibold text-ink hover:text-cinnabar transition">
-                                    {{ $row->manuscript->work?->primary_title ?? 'نسخه' }}
+                                    {{ $row->manuscript->work?->primary_title ?? __('نسخه') }}
                                     <span class="font-normal text-muted">· {{ $row->manuscript->libraryRecord?->short_name ?? $row->manuscript->library }} <span dir="ltr">{{ Num::digits($row->manuscript->shelfmark) }}</span></span>
                                 </a>
                                 <span class="text-xs text-muted">{{ $row->role_label }}@if($row->note) · {{ $row->note }}@endif</span>
@@ -398,8 +398,8 @@
             <x-source.lives :person="$person" />
 
             <!-- MENTIONS: where the sources' texts name this person, the reverse of their links to him (step 13.136) -->
-            <x-source.mentions :mentions="\App\Support\SourceMentions::of($person)" title="یادکرد در منابع"
-                note="این یادکردها را ماشین از روی نام و سال درگذشت یافته است، و ممکن است خطا داشته باشد." />
+            <x-source.mentions :mentions="\App\Support\SourceMentions::of($person)" title="{{ __('یادکرد در منابع') }}"
+                note="{{ __('این یادکردها را ماشین از روی نام و سال درگذشت یافته است، و ممکن است خطا داشته باشد.') }}" />
 
             <x-source.reader-links :record="$person" />
 
