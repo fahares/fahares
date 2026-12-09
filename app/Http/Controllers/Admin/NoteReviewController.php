@@ -2,15 +2,20 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\SuggestionController as AdminSuggestionController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\NotesController;
+use App\Models\FieldSuggestion;
 use App\Models\Note;
+use App\Suggestions\NoteTypes;
+use App\Suggestions\SuggestionRegistry;
 use App\Notifications\Notice;
 use Illuminate\Http\Request;
 
 /**
  * The review of readers' public notes on the sources' text (step 14.582, backlog item 118): a note written without
  * `notes.publish` waits here until it is published or rejected; a published one can be taken off. Its writer is told.
+ * One with `suggestions.review` may make a note a suggestion on a record, in its writer's name (step 14.589).
  */
 class NoteReviewController extends Controller
 {
@@ -21,9 +26,44 @@ class NoteReviewController extends Controller
             ->orderBy($status === 'pending' ? 'updated_at' : 'reviewed_at', $status === 'pending' ? 'asc' : 'desc')
             ->paginate(30)->withQueryString();
         NotesController::loadLinks($notes->getCollection());
+        $made = FieldSuggestion::where('kind', 'note')->whereIn('payload->from_note', $notes->pluck('id'))->get(['id', 'payload'])
+            ->groupBy(fn ($s) => $s->payload['from_note'] ?? 0);
         $counts = Note::whereNotNull('public_status')->selectRaw('public_status, count(*) n')->groupBy('public_status')->pluck('n', 'public_status');
 
-        return view('admin.notes.index', ['notes' => $notes, 'status' => $status, 'counts' => $counts]);
+        return view('admin.notes.index', ['notes' => $notes, 'status' => $status, 'counts' => $counts, 'made' => $made]);
+    }
+
+    /**
+     * Makes the note a research note («مشاهده و نکتۀ پژوهشی») suggested on a manuscript, work, person or source, by
+     * its writer and under the name it is public under; the source's page is its evidence. The suggestion keeps the
+     * note's id in `payload.from_note`, and is reviewed as any other.
+     */
+    public function suggest(Request $request, Note $note)
+    {
+        abort_unless($request->user()->can('suggestions.review') && $note->public_status && $note->user, 403);
+        $data = $request->validate(['type' => ['required', 'in:manuscript,work,person,source'], 'ref' => ['required', 'string', 'max:500']]);
+        $class = SuggestionRegistry::modelClass($data['type']);
+        $record = ($id = AdminSuggestionController::recordId($data['type'], $data['ref'])) ? $class::find($id) : null;
+        if (! $record) {
+            return back()->withErrors(['ref' => 'رکوردی با این پیوند یا شناسه پیدا نشد.'])->withInput();
+        }
+        NotesController::loadLinks(new \Illuminate\Database\Eloquent\Collection([$note]));
+        $link = $note->links->firstWhere(fn ($l) => $l->quote);
+        $where = $link ? trim($link->title . (! empty($link->row['sub']) ? '، ' . $link->row['sub'] : '')) : null;
+        $values = NoteTypes::clean('observation', array_filter([
+            'text' => trim(($note->title ? $note->title . "\n\n" : '') . $note->body . ($link ? "\n\nدربارۀ این تکه از {$where}: «{$link->quote}»" : '')),
+        ]));
+        $suggestion = FieldSuggestion::create([
+            'suggestable_type' => $record::class, 'suggestable_id' => $record->getKey(),
+            'user_id' => $note->user_id, 'guest_name' => $note->user->name, 'guest_email' => $note->user->email, 'status' => 'pending',
+            'kind' => 'note', 'field_name' => 'observation', 'current_value' => null,
+            'suggested_value' => NoteTypes::summary('observation', $values),
+            'rationale_citation' => $link ? trim($where . (isset($link->row['url']) ? ' — ' . $link->row['url'] : '')) : null,
+            'payload' => $values + ['from_note' => $note->id],
+            'credit_name' => $note->credit_name, 'held_credit_name' => $note->held_credit_name,
+        ]);
+
+        return redirect()->route('admin.suggestions.show', $suggestion)->with('success', 'پیشنهاد از روی یادداشت ساخته شد و در صف پیشنهادهاست.');
     }
 
     public function review(Request $request, Note $note)

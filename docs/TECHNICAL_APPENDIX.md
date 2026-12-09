@@ -17696,3 +17696,25 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
 - **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
+### گام ۱۴.۵۸۹: `TextAnchor::locate`، `NotesController::reanchor` و `NoteReviewController::suggest`
+- **`TextAnchor::locate($quote, $text, $prefix, $suffix)`:**
+  - جای تکه را به‌صورت `[start, end)` در متن تاشده برمی‌گرداند. `found()` همین را به کار می‌برد.
+  - سه گام دارد:
+    1. خود تکه، در جایی که پیش و پسش بیشترین هم‌خوانی را با `prefix` و `suffix` دارد؛
+    2. آنچه میان `prefix` و `suffix` است، اگر هر دو دست‌کم ۸ حرف باشند و درازای میانشان میان نیم و یک‌ونیم برابر تکه باشد؛
+    3. پنجره‌ای به درازای تکه که Dice دوحرفی‌اش بیشترین است، دست‌کم `LIKENESS` (۰٫۷۵)، برای تکه‌های دست‌کم ۱۲ حرفی. جست‌وجو نخست با گام یک‌دهم تکه است، سپس حرف‌به‌حرف در پیرامون بهترین جا.
+  - `find()` در `resources/js/text-anchor.js` همین الگوریتم است. `desk:check-anchors` حالا `prefix` و `suffix` را هم می‌دهد.
+- **`PATCH /my/desk/notes/{note}/links/{link}/anchor`** (`desk.notes.reanchor`): لنگر تازه را با همان اعتبارسنجی `anchor` می‌گیرد و `lost` را برمی‌دارد. یادداشت عمومی را با `makePublic` دوباره به داوری می‌فرستد.
+  - در مؤلفه، یادداشت‌های خود خواننده `link` (شناسۀ `note_links`) دارند. حالت `moving` برچسب دکمۀ انتخاب را عوض می‌کند و `start()` را به `move()` می‌برد.
+- **`POST /admin/notes/{note}/suggest`** (`admin.notes.suggest`):
+  - هم `notes.review` لازم است و هم `suggestions.review`.
+  - `type` یکی از `source`، `manuscript`، `work` یا `person` است، و `ref` با `Admin\SuggestionController::recordId` خوانده می‌شود.
+  - `FieldSuggestion` با `kind=note` و `field_name=observation` ساخته می‌شود. `payload.text` عنوان و متن یادداشت است، همراه با نقل تکه. `rationale_citation` عنوان و صفحۀ منبع و نشانی آن است. `credit_name` و `held_credit_name` از یادداشت می‌آیند، و `payload.from_note` شناسۀ یادداشت است.
+  - کارت یادداشت در صف، پیشنهادهای ساخته‌شده از آن را نشان می‌دهد.
+- **آزمون‌ها:** دو آزمون تازه در `tests/Feature/PublicTextNotesTest.php`.
+
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
