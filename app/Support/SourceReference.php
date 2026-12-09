@@ -451,7 +451,7 @@ final class SourceReference
     }
 
     /** Western digits, as the reference managers read years and pages. */
-    private static function latin(string $text): string
+    public static function latin(string $text): string
     {
         return strtr($text, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']);
     }

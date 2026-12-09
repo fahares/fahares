@@ -1,0 +1,121 @@
+@extends('layouts.app')
+
+@section('title', $project->title . ' | میز کار | فهارس')
+
+@section('content')
+{{-- A desk project (step 14.564): its title and description, edited in place; its bookmarks and notes in the user's
+     order, moved by dragging or by the arrows and saved at once; and its records' bibliography. --}}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
+     x-data="{
+        rows: @js($rows), statuses: @js($statuses),
+        title: @js($project->title), description: @js($project->description ?? ''), editing: false, error: '',
+        dragging: null,
+        async request(url, method, body) {
+            const res = await fetch(url, { method, body: body ? JSON.stringify(body) : null,
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': @js(csrf_token()) } });
+            const data = await res.json().catch(() => ({}));
+            if (! res.ok) throw data;
+            return data;
+        },
+        async saveHead() {
+            this.error = '';
+            try {
+                const p = await this.request(@js(route('desk.projects.update', $project)), 'PATCH', { title: this.title, description: this.description });
+                this.title = p.title; this.description = p.description ?? ''; this.editing = false;
+                document.title = p.title + ' | میز کار | فهارس';
+            } catch (e) { this.error = e?.errors?.title?.[0] ?? 'ذخیره نشد؛ دوباره بکوشید.' }
+        },
+        async saveOrder() {
+            try { await this.request(@js(route('desk.projects.order', $project)), 'POST', { items: this.rows.map(r => r.pid) }) }
+            catch (e) { alert('ترتیب ذخیره نشد؛ دوباره بکوشید.') }
+        },
+        move(i, by) {
+            const j = i + by;
+            if (j < 0 || j >= this.rows.length) return;
+            const [row] = this.rows.splice(i, 1); this.rows.splice(j, 0, row); this.saveOrder();
+        },
+        over(i) {
+            if (this.dragging === null || this.dragging === i) return;
+            const [row] = this.rows.splice(this.dragging, 1); this.rows.splice(i, 0, row); this.dragging = i;
+        },
+        async remove(r) {
+            try {
+                await this.request(@js(route('desk.projects.remove', $project)), 'DELETE', { type: r.kind, id: r.id });
+                this.rows = this.rows.filter(x => x.pid !== r.pid);
+            } catch (e) { alert('برداشته نشد؛ دوباره بکوشید.') }
+        },
+     }">
+
+    <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
+        <a href="{{ route('desk') }}" class="hover:text-cinnabar">میز کار</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ route('desk', ['tab' => 'projects']) }}" class="hover:text-cinnabar">پروژه‌ها</a>
+    </nav>
+
+    <header class="bg-surface p-6 rounded-sm border border-line shadow-sm space-y-3">
+        <div x-show="! editing" class="space-y-2">
+            <div class="flex items-start gap-3">
+                <h1 class="flex-1 font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed" x-text="title">{{ $project->title }}</h1>
+                <button type="button" class="text-xs text-muted hover:text-cinnabar mt-2" @click="editing = true">ویرایش</button>
+            </div>
+            <p x-show="description" class="text-sm text-muted whitespace-pre-line leading-relaxed" x-text="description">{{ $project->description }}</p>
+        </div>
+        <form x-show="editing" x-cloak class="space-y-2" @submit.prevent="saveHead()">
+            <input type="text" x-model="title" maxlength="120" required class="w-full rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-lg font-bold text-ink">
+            <textarea x-model="description" rows="3" maxlength="5000" placeholder="شرح (اختیاری)" class="w-full rounded-lg border border-line-strong bg-paper px-3 py-2 text-sm text-ink leading-relaxed"></textarea>
+            <p x-show="error" class="text-xs text-red-600" x-text="error"></p>
+            <div class="flex gap-2 justify-end text-xs">
+                <button type="button" class="px-3 py-1 text-muted hover:text-ink" @click="editing = false">انصراف</button>
+                <button class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold">ذخیره</button>
+            </div>
+        </form>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 border-t border-line text-xs" data-project-bibliography>
+            <span class="text-muted">فهرست منابع:</span>
+            <a href="{{ route('desk.projects.bibliography', [$project, 'txt']) }}" class="text-cinnabar hover:underline">متن</a>
+            <a href="{{ route('desk.projects.bibliography', [$project, 'bib']) }}" class="text-cinnabar hover:underline" title="برای Zotero و JabRef">BibTeX</a>
+            <a href="{{ route('desk.projects.bibliography', [$project, 'ris']) }}" class="text-cinnabar hover:underline" title="برای EndNote، Mendeley و Zotero">RIS</a>
+            <form method="post" action="{{ route('desk.projects.destroy', $project) }}" class="ms-auto"
+                  onsubmit="return confirm('این پروژه پاک شود؟ نشان‌ها و یادداشت‌هایش در میز کار می‌مانند.')">
+                @csrf @method('DELETE')
+                <button class="text-muted hover:text-red-600">پاک کردن پروژه</button>
+            </form>
+        </div>
+    </header>
+
+    <ol class="space-y-2" data-project-items>
+        <template x-for="(r, i) in rows" :key="r.pid">
+            <li class="flex items-stretch gap-2 bg-surface rounded-sm border shadow-sm transition"
+                :class="dragging === i ? 'border-gold opacity-60' : 'border-line'" data-project-row
+                draggable="true" @dragstart="dragging = i; $event.dataTransfer.effectAllowed = 'move'"
+                @dragover.prevent="over(i)" @dragend="dragging = null; saveOrder()">
+                <div class="flex flex-col items-center justify-center gap-0.5 px-1.5 border-e border-line text-muted cursor-grab select-none" title="برای جابه‌جایی بکشید">
+                    <button type="button" class="hover:text-cinnabar leading-none" @click="move(i, -1)" :disabled="i === 0" aria-label="بالاتر">▲</button>
+                    <span class="text-[10px]" x-text="(i + 1).toLocaleString('fa-IR')"></span>
+                    <button type="button" class="hover:text-cinnabar leading-none" @click="move(i, 1)" :disabled="i === rows.length - 1" aria-label="پایین‌تر">▼</button>
+                </div>
+                <div class="min-w-0 flex-1 py-3 space-y-1">
+                    <template x-if="r.kind === 'bookmark'">
+                        <div class="space-y-0.5">
+                            <p class="text-[11px] text-muted"><span class="font-bold text-cinnabar" x-text="r.type"></span><template x-if="r.status"><span> · <b class="text-ink" x-text="statuses[r.status]"></b></span></template></p>
+                            <template x-if="r.url"><a :href="r.url" class="block font-naskh text-lg font-bold text-ink hover:text-cinnabar leading-relaxed" x-text="r.title"></a></template>
+                            <template x-if="! r.url"><p class="font-naskh text-lg font-bold text-muted" x-text="r.title"></p></template>
+                            <p x-show="r.sub" class="text-sm text-muted" x-text="r.sub"></p>
+                        </div>
+                    </template>
+                    <template x-if="r.kind === 'note'">
+                        <div class="space-y-1">
+                            <p class="text-[11px] text-muted"><span class="font-bold text-cinnabar">یادداشت</span> · <span x-text="r.note.updated"></span></p>
+                            <h2 x-show="r.note.title" class="font-bold text-ink" x-text="r.note.title"></h2>
+                            <div class="text-sm text-ink leading-loose break-words line-clamp-6" x-html="r.note.html"></div>
+                        </div>
+                    </template>
+                </div>
+                <button type="button" class="px-3 text-[11px] text-muted hover:text-red-600 shrink-0" @click="remove(r)" title="برداشتن از پروژه؛ در میز کار می‌ماند">برداشتن</button>
+            </li>
+        </template>
+        <li x-show="! rows.length" class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">
+            این پروژه هنوز خالی است. در زبانۀ نشان‌ها یا یادداشت‌های میز کار، یا از دکمۀ «وضعیت و پروژه» در صفحۀ هر رکورد، مواردی به آن بیفزایید.
+        </li>
+    </ol>
+</div>
+@endsection

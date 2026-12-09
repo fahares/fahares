@@ -1,5 +1,5 @@
-{{-- The desk's bookmarks tab (steps 14.551 and 14.561): filters, the rows with their folder, and how many notes each
-     record has. Inside the desk's x-data, whose `send` saves a row. --}}
+{{-- The desk's bookmarks tab (steps 14.551, 14.561 and 14.564): filters, the rows with their status and projects,
+     and how many notes each record has. Inside the desk's x-data, whose `send` saves a row. --}}
 @php
     use App\Support\Fa;
     $types = \App\Models\Bookmark::TYPES;
@@ -17,14 +17,20 @@
         </nav>
         <form method="get" action="{{ route('desk') }}" class="flex flex-wrap items-center gap-2 text-xs">
             @if($filters['type'])<input type="hidden" name="type" value="{{ $filters['type'] }}">@endif
+            @if($filters['project'])<input type="hidden" name="project" value="{{ $filters['project'] }}">@endif
             <input type="hidden" name="tab" value="bookmarks">
             <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="جستجو در عنوان"
                    class="flex-1 min-w-[12rem] rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">
-            @if($folders)
-                <select name="folder" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()">
-                    <option value="">همۀ پوشه‌ها</option>
-                    @foreach($folders as $f)<option value="{{ $f }}" @selected($filters['folder'] === $f)>{{ $f }}</option>@endforeach
-                    <option value="-" @selected($filters['folder'] === '-')>بی پوشه</option>
+            <select name="status" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()" aria-label="وضعیت">
+                <option value="">همۀ وضعیت‌ها</option>
+                @foreach($statuses as $key => $label)<option value="{{ $key }}" @selected($filters['status'] === $key)>{{ $label }}</option>@endforeach
+                <option value="-" @selected($filters['status'] === '-')>بی وضعیت</option>
+            </select>
+            @if($projects->isNotEmpty())
+                <select name="project" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()" aria-label="پروژه">
+                    <option value="">همۀ پروژه‌ها</option>
+                    @foreach($projects as $p)<option value="{{ $p->id }}" @selected((string) $filters['project'] === (string) $p->id)>{{ $p->title }}</option>@endforeach
+                    <option value="-" @selected($filters['project'] === '-')>بیرون از پروژه‌ها</option>
                 </select>
             @endif
             <select name="sort" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()">
@@ -42,15 +48,15 @@
         @forelse($bookmarks as $b)
             @php $row = $b->row; @endphp
             <li class="bg-surface p-4 rounded-sm border border-line shadow-sm" data-bookmark-row
-                x-data="{ gone: false, editing: false, folder: @js($b->folder ?? ''),
-                    async remove() { await this.send({{ $b->id }}, 'DELETE'); this.gone = true },
-                    async save() { const r = await this.send({{ $b->id }}, 'PATCH', { folder: this.folder }); this.folder = r.folder ?? ''; this.editing = false },
-                }" x-show="! gone" x-transition>
+                x-data="{ gone: false, editing: false, id: {{ $b->id }}, status: @js($b->status ?? ''), inProjects: @js($inProjects[$b->id] ?? []),
+                    async remove() { await this.send(this.id, 'DELETE'); this.gone = true },
+                    async setStatus(value) { const r = await this.send(this.id, 'PATCH', { status: value || null }); this.status = r.status ?? '' },
+                }" x-show="! gone" x-transition @projects-changed="inProjects = $event.detail">
                 <div class="flex items-start gap-3">
                     <div class="min-w-0 flex-1 space-y-1">
                         <p class="text-[11px] text-muted">
                             <span class="font-bold text-cinnabar">{{ $types[$b->type()][1] }}</span>
-                            <template x-if="folder"><span> · 📁 <a :href="@js(route('desk') . '?tab=bookmarks&folder=') + encodeURIComponent(folder)" class="hover:text-cinnabar" x-text="folder"></a></span></template>
+                            <template x-if="status"><span> · <span class="text-ink font-bold" x-text="@js($statuses)[status]"></span></span></template>
                             <span> · {{ \App\Support\Jalali::format($b->created_at, 'long') }}</span>
                         </p>
                         @if($row)
@@ -60,20 +66,29 @@
                             <p class="font-naskh text-lg font-bold text-muted leading-relaxed">{{ $b->title ?: 'رکورد' }}</p>
                             <p class="text-xs text-muted">این رکورد دیگر در فهارس نیست.</p>
                         @endif
+                        <div x-show="inProjects.length" class="flex flex-wrap gap-1 pt-0.5">
+                            <template x-for="p in inProjects" :key="p.id">
+                                <a :href="@js(url('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="p.title"></a>
+                            </template>
+                        </div>
                         @if($n = $noteCounts[$b->bookmarkable_type . ':' . $b->bookmarkable_id . ':' . $b->page] ?? 0)
                             <a href="{{ route('desk', ['tab' => 'notes', 'q' => $b->title]) }}" class="inline-block text-xs text-cinnabar hover:underline">{{ Fa::num($n) }} یادداشت</a>
                         @endif
                     </div>
                     <div class="flex flex-col items-end gap-1 text-[11px] shrink-0">
-                        <button type="button" class="text-muted hover:text-cinnabar" @click="editing = ! editing">پوشه</button>
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="editing = ! editing">وضعیت و پروژه</button>
                         <button type="button" class="text-muted hover:text-red-600" @click="remove()">برداشتن</button>
                     </div>
                 </div>
-                <form x-show="editing" x-cloak class="mt-3 flex flex-wrap gap-2 items-start"
-                      @submit.prevent="save()">
-                    <input type="text" x-model="folder" maxlength="80" list="desk-folders" placeholder="پوشه" class="rounded-lg border border-line-strong bg-paper px-2 py-1.5 text-sm text-ink">
-                    <button class="px-3 py-1.5 rounded-full bg-cinnabar text-white text-xs font-bold">ذخیره</button>
-                </form>
+                <div x-show="editing" x-cloak class="mt-3 grid gap-3 sm:grid-cols-2 rounded-lg border border-line bg-paper p-3">
+                    <label class="block text-[11px] text-muted">وضعیت
+                        <select class="mt-1 w-full rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm text-ink" :value="status" @change="setStatus($event.target.value)">
+                            <option value="">بی وضعیت</option>
+                            @foreach($statuses as $key => $label)<option value="{{ $key }}">{{ $label }}</option>@endforeach
+                        </select>
+                    </label>
+                    <template x-if="editing"><x-project-picker kind="bookmark" id-expr="id" /></template>
+                </div>
             </li>
         @empty
             <li class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">
@@ -85,6 +100,5 @@
             </li>
         @endforelse
     </ul>
-    <datalist id="desk-folders">@foreach($folders as $f)<option value="{{ $f }}"></option>@endforeach</datalist>
 
     {{ $bookmarks->links() }}
