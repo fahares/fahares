@@ -47,12 +47,18 @@ class Note extends Model
     }
 
     /** Links the note to a record chosen by hand; nothing when it already is. */
-    public function linkTo(Model $record, int $page = 0): NoteLink
+    /** @param  array{quote: string, prefix: ?string, suffix: ?string}|null  $anchor  the piece of a source's text it is on */
+    public function linkTo(Model $record, int $page = 0, ?array $anchor = null): NoteLink
     {
-        return NoteLink::firstOrCreate(
+        $link = NoteLink::firstOrCreate(
             ['note_id' => $this->id, 'linkable_type' => $record::class, 'linkable_id' => $record->getKey(), 'page' => $page],
             ['user_id' => $this->user_id, 'origin' => 'manual', 'title' => mb_substr(Bookmark::describe($record, $page)['title'] ?? '', 0, 255)],
         );
+        if ($anchor) {
+            $link->update($anchor + ['lost' => false, 'origin' => 'manual']);
+        }
+
+        return $link;
     }
 
     /** Reads the site's addresses in the text again: the links they make replace the earlier ones of the text. */
@@ -135,6 +141,7 @@ class Note extends Model
             'links' => $this->links->map(fn (NoteLink $l) => [
                 'id' => $l->id, 'title' => $l->title, 'url' => $l->row['url'] ?? null, 'origin' => $l->origin,
                 'type' => Bookmark::TYPES[$l->type()][1] ?? '',
+                'quote' => $l->quote, 'lost' => (bool) $l->lost,
             ])->values()->all(),
         ];
     }

@@ -13,7 +13,7 @@ class NoteLink extends Model
 
     protected function casts(): array
     {
-        return ['linkable_id' => 'integer', 'page' => 'integer'];
+        return ['linkable_id' => 'integer', 'page' => 'integer', 'lost' => 'boolean'];
     }
 
     public function note(): BelongsTo

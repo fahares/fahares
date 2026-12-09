@@ -93,6 +93,13 @@
                                 <button class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold">ذخیره</button>
                             </div>
                         </form>
+                        {{-- the piece of a source's text the note is on (step 14.570) --}}
+                        <template x-for="l in n.links.filter(l => l.quote)" :key="'q' + l.id">
+                            <blockquote class="border-s-2 ps-2 text-xs font-lotus leading-6" :class="l.lost ? 'border-line-strong text-muted' : 'border-gold text-ink'" data-note-quote>
+                                <a :href="l.url ? l.url + '#note-' + n.id : null" class="hover:text-cinnabar" x-text="'«' + (l.quote.length > 220 ? l.quote.slice(0, 220) + '…' : l.quote) + '»'"></a>
+                                <span x-show="l.lost" class="block text-[11px] text-red-700">این تکه در متن تازۀ صفحه پیدا نشد.</span>
+                            </blockquote>
+                        </template>
                         <div x-show="n.projects.length" class="flex flex-wrap gap-1 pt-1">
                             <template x-for="p in n.projects" :key="p.id">
                                 <a :href="@js(url('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="'پروژه: ' + p.title"></a>

@@ -17354,3 +17354,31 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
+
+### گام ۱۴.۵۷۰: لنگر متن (`TextAnchor`)، `reading_items`، `ReadingController` و `CompareController`
+- **migration ‏`2026_12_09_500001`:**
+  - به `note_links` این ستون‌ها افزوده شد: `quote` (۱۰۰۰)، `prefix` و `suffix` (۶۴؛ حداکثر ۳۲ نویسۀ تاشده پیش و پس از تکه)، و `lost`.
+  - `reading_items`: `user_id`، `readable_type`/`readable_id` (`SourceVolume` با `page`، یا `SourceItem`)، `title`، `position`، `read_at`. کلید یکتا روی (کاربر، رکورد، صفحه).
+- **تا کردن متن:**
+  - `App\Support\TextAnchor::fold()` و `foldChar()` در `resources/js/text-anchor.js` باید یکسان بمانند.
+  - تنها حرف و رقم می‌ماند: `ي ى`←`ی`، `ك`←`ک`، `أ إ آ ٱ`←`ا`، `ة ۀ`←`ه`، و رقم‌های فارسی و عربی←لاتین.
+  - اعراب، کشیده (`\p{Lm}`)، فاصله، نیم‌فاصله و نشانه‌گذاری کنار می‌روند.
+- **پیدا کردن جای تکه در مرورگر:**
+  - متن تاشدۀ ریشه با جدول «گره متنی و جای نویسه» ساخته می‌شود. ریشه در صفحۀ منبع `[data-printed-page] .book-sheet__body` است، و در مدخل پدر `[data-copy]`.
+  - از میان جاهایی که نقل در آن آمده، جایی برگزیده می‌شود که بیشترین پیشوند و پسوند مشترک را با `prefix` و `suffix` دارد. سپس هر گره متنی درون بازه در یک `<mark class="desk-mark">` پیچیده می‌شود.
+  - تکه‌ای که پیدا نشود در فهرست «پیدا نشد» می‌آید.
+  - `#note-{id}` در نشانی، تکۀ آن یادداشت را به میان صفحه می‌آورد.
+- **`<x-text-notes>`:** `<x-bookmark>` آن را برای `source-page` و `source-item` می‌گذارد. یک پرس‌وجو دارد. یادداشت با `POST desk.notes.store` و `anchor: {quote, prefix, suffix}` ساخته می‌شود. لنگر تنها برای منبع پذیرفته است، و نقلِ بی‌حرف ۴۲۲ می‌دهد.
+- **`desk:check-anchors`** (هر روز ۰۵:۴۰): متن هر صفحه را از `source_pages.text` می‌گیرد، یا اگر نباشد از متن مدخل‌هایی که صفحه را می‌پوشانند، و برای مدخل از `source_items.text`. سپس `lost` را روشن یا خاموش می‌کند و جایی را جابه‌جا نمی‌کند.
+- **صف خواندن، با `auth`، زیر `/my/desk/reading`:**
+  - `POST /`: افزودن یا برداشتن.
+  - `POST following` با `id`، `page` و `count` (حداکثر ۵۰). صفحه‌های بعدی جلد را از `source_pages`، یا اگر نباشد از گسترۀ `page_end` مدخل‌ها، می‌افزاید.
+  - `POST {item}/read`: `next`، نشانیِ نخستین خوانده‌نشده پس از آن، را برمی‌گرداند.
+  - `POST {item}/unread`، `DELETE {item}`، `POST order`، `DELETE read`.
+  - هر کاربر حداکثر ۱٬۰۰۰ مورد در صف دارد.
+- **`GET /compare?ms=1,2,3`** (`CompareController`، عمومی، `noindex`):
+  - حداکثر ۵ نسخه را می‌پذیرد. ردیف‌ها در `CompareController::rows()` تعریف شده‌اند، و ردیفی که همۀ خانه‌هایش خالی باشد نمی‌آید.
+  - `differs` یعنی خانه‌های ردیف با هم برابر نیستند.
+  - آغاز و انجام در مرورگر با زیرترتیب مشترکِ بیشینۀ واژه‌ها با ستون نخست سنجیده می‌شوند (حداکثر ۴۰۰ واژه).
+  - فهرست افزودن، تا ۳۰۰ نسخۀ دیگرِ اثرِ ستون نخست را دارد.
+- **آزمون‌ها:** `tests/Feature/DeskToolsTest.php` (۴).
