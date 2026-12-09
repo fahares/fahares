@@ -10,6 +10,12 @@
         rows: @js($rows), statuses: @js($statuses),
         title: @js($project->title), description: @js($project->description ?? ''), editing: false, error: '',
         dragging: null,
+        share: @js($sharing), shareName: @js($sharing['public_name'] ?? auth()->user()->name), copied: '',
+        async setShare(body) {
+            try { this.share = await this.request(@js(route('desk.projects.share', $project)), 'PATCH', body); this.shareName = this.share.public_name ?? this.shareName }
+            catch (e) { alert('ذخیره نشد؛ دوباره بکوشید.') }
+        },
+        copy(url, what) { navigator.clipboard.writeText(url); this.copied = what; setTimeout(() => this.copied = '', 2000) },
         async request(url, method, body) {
             const res = await fetch(url, { method, body: body ? JSON.stringify(body) : null,
                 headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': @js(csrf_token()) } });
@@ -81,6 +87,30 @@
             </form>
         </div>
     </header>
+
+    {{-- sharing (step 14.575): a read-only link, a public list, and whether its notes are shown --}}
+    <section class="bg-surface p-4 rounded-sm border border-line space-y-3 text-sm" data-project-sharing>
+        <h2 class="text-xs font-bold text-ink">اشتراک</h2>
+        <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="!! share.link" @change="setShare({ link: $event.target.checked })" data-share-link> پیوند فقط‌خواندنی</label>
+            <template x-if="share.link">
+                <span class="flex items-center gap-2 min-w-0">
+                    <input :value="share.link" readonly class="w-72 max-w-full text-xs border border-line-strong rounded-sm px-2 py-1 bg-paper text-muted" dir="ltr" @focus="$event.target.select()">
+                    <button type="button" class="text-xs text-cinnabar hover:underline" @click="copy(share.link, 'link')" x-text="copied === 'link' ? 'رونوشت شد' : 'رونوشت'"></button>
+                </span>
+            </template>
+        </div>
+        <p class="text-[11px] text-muted -mt-2">هر کس این پیوند را داشته باشد پروژه را می‌بیند؛ در جست‌وجوگرها نمی‌آید. با برداشتن و دوباره زدن، پیوند تازه‌ای ساخته می‌شود و پیوند پیشین از کار می‌افتد.</p>
+        <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="!! share.public" @change="setShare({ public: $event.target.checked, public_name: shareName })" data-share-public> انتشار در «فهرست‌های پژوهشگران»</label>
+            <span class="inline-flex items-center gap-1 text-xs text-muted">با نام
+                <input x-model="shareName" maxlength="150" class="w-44 text-xs border border-line-strong rounded-sm px-2 py-1 bg-paper text-ink" @change="share.public && setShare({ public_name: shareName })" data-share-name>
+            </span>
+            <template x-if="share.public"><a :href="share.public" class="text-xs text-cinnabar hover:underline">دیدن فهرست عمومی ←</a></template>
+        </div>
+        <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="share.notes" @change="setShare({ notes: $event.target.checked })" data-share-notes> یادداشت‌های پروژه هم دیده شوند</label>
+        <p class="text-[11px] text-muted -mt-2">وضعیت نشان‌ها («باید دید»، «تصویر دارم» و…) هیچ‌گاه دیده نمی‌شود. یادداشت‌هایی که در پروژه نیستند هم دیده نمی‌شوند.</p>
+    </section>
 
     <ol class="space-y-2" data-project-items>
         <template x-for="(r, i) in rows" :key="r.pid">

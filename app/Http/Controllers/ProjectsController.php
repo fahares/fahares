@@ -28,8 +28,9 @@ class ProjectsController extends Controller
 
         return view('my.project', [
             'project' => $project,
-            'rows' => $this->rows($project),
+            'rows' => self::rows($project),
             'statuses' => Bookmark::STATUSES,
+            'sharing' => self::sharing($project),
         ]);
     }
 
@@ -126,13 +127,20 @@ class ProjectsController extends Controller
     public function bibliography(Request $request, Project $project, string $format)
     {
         $this->own($request, $project);
-        $citations = collect($this->records($project))->map(fn ($r) => DeskCitation::for($r[0], $r[1]))->filter()->values();
+
+        return self::bibliographyFile($project, $format);
+    }
+
+    /** The bibliography file of a project, its own or shared (step 14.575): notes' links only where its notes are shown. */
+    public static function bibliographyFile(Project $project, string $format, bool $shared = false)
+    {
+        $citations = collect(self::records($project, $shared && ! $project->share_notes))->map(fn ($r) => DeskCitation::for($r[0], $r[1]))->filter()->values();
         $name = 'fahares-project-' . $project->id;
 
         return match ($format) {
-            'bib' => $this->download($citations->map->bibtex()->implode("\n"), $name . '.bib', 'application/x-bibtex'),
-            'ris' => $this->download($citations->map->ris()->implode(''), $name . '.ris', 'application/x-research-info-systems'),
-            default => $this->download($project->title . "\n\n" . $citations->map->text()->implode("\n") . "\n", $name . '.txt', 'text/plain'),
+            'bib' => self::download($citations->map->bibtex()->implode("\n"), $name . '.bib', 'application/x-bibtex'),
+            'ris' => self::download($citations->map->ris()->implode(''), $name . '.ris', 'application/x-research-info-systems'),
+            default => self::download($project->title . "\n\n" . $citations->map->text()->implode("\n") . "\n", $name . '.txt', 'text/plain'),
         };
     }
 
@@ -141,7 +149,7 @@ class ProjectsController extends Controller
      *
      * @return list<array<string, mixed>>
      */
-    private function rows(Project $project): array
+    public static function rows(Project $project, bool $shared = false): array
     {
         $items = $project->items()->get();
         $items->load(['itemable' => fn (MorphTo $morph) => $morph->morphWith([
@@ -150,21 +158,30 @@ class ProjectsController extends Controller
         $notes = new Collection($items->pluck('itemable')->filter(fn ($i) => $i instanceof Note)->values()->all());
         NotesController::loadLinks($notes);
 
-        return $items->filter(fn ($i) => $i->itemable)->map(function (ProjectItem $item) {
+        // a shared project shows its notes only when its owner lets it, and without their other projects
+        $keep = fn ($i) => $i->itemable && ! ($shared && $i->itemable instanceof Note && ! $project->share_notes);
+
+        return $items->filter($keep)->map(function (ProjectItem $item) use ($shared) {
             $thing = $item->itemable;
             if ($thing instanceof Note) {
-                return ['pid' => $item->id, 'kind' => 'note', 'id' => $thing->id, 'note' => $thing->toDesk()];
+                $note = $thing->toDesk();
+                if ($shared) {
+                    $note = array_intersect_key($note, array_flip(['id', 'title', 'html', 'heading', 'links']));
+                    $note['links'] = array_map(fn ($l) => array_intersect_key($l, array_flip(['id', 'title', 'url', 'type', 'quote'])), $note['links']);
+                }
+
+                return ['pid' => $item->id, 'kind' => 'note', 'id' => $thing->id, 'note' => $note];
             }
             $row = Bookmark::describe($thing->bookmarkable, $thing->page);
 
             return ['pid' => $item->id, 'kind' => 'bookmark', 'id' => $thing->id, 'type' => Bookmark::TYPES[$thing->type()][1],
                 'title' => $row['title'] ?? ($thing->title ?: 'رکورد'), 'sub' => $row['sub'] ?? null, 'url' => $row['url'] ?? null,
-                'status' => $thing->status];
+                'status' => $shared ? null : $thing->status];
         })->values()->all();
     }
 
     /** @return list<array{0: Model, 1: int}> the records of the project's bookmarks and notes' links, in its order */
-    private function records(Project $project): array
+    private static function records(Project $project, bool $bookmarksOnly = false): array
     {
         $items = $project->items()->get();
         $items->load(['itemable' => fn (MorphTo $morph) => $morph->morphWith([
@@ -175,7 +192,7 @@ class ProjectsController extends Controller
         foreach ($items as $item) {
             $pairs = match (true) {
                 $item->itemable instanceof Bookmark => [[$item->itemable->bookmarkable, $item->itemable->page]],
-                $item->itemable instanceof Note => $item->itemable->links->map(fn ($l) => [$l->linkable, $l->page])->all(),
+                $item->itemable instanceof Note && ! $bookmarksOnly => $item->itemable->links->map(fn ($l) => [$l->linkable, $l->page])->all(),
                 default => [],
             };
             foreach ($pairs as [$record, $page]) {
@@ -186,6 +203,41 @@ class ProjectsController extends Controller
         }
 
         return array_values($records);
+    }
+
+    /**
+     * Shares the project or stops sharing it (step 14.575): `link` makes or drops its read-only link, `public` publishes
+     * it at /lists under `public_name`, and `notes` lets its notes be shown. A new link is a new token, so an old
+     * link stops working.
+     */
+    public function share(Request $request, Project $project): JsonResponse
+    {
+        $this->own($request, $project);
+        $data = $request->validate(['link' => 'sometimes|boolean', 'public' => 'sometimes|boolean', 'notes' => 'sometimes|boolean',
+            'public_name' => 'nullable|string|max:150']);
+        if (array_key_exists('link', $data)) {
+            $project->share_token = $data['link'] ? ($project->share_token ?? \Illuminate\Support\Str::random(32)) : null;
+        }
+        if (array_key_exists('public_name', $data)) {
+            $project->public_name = trim((string) $data['public_name']) ?: null;
+        }
+        if (array_key_exists('public', $data)) {
+            $project->published_at = $data['public'] ? ($project->published_at ?? now()) : null;
+            $project->public_name ??= $request->user()->name;
+        }
+        if (array_key_exists('notes', $data)) {
+            $project->share_notes = (bool) $data['notes'];
+        }
+        $project->save();
+
+        return response()->json(self::sharing($project));
+    }
+
+    /** @return array<string, mixed> the project's sharing, for its page */
+    public static function sharing(Project $project): array
+    {
+        return ['link' => $project->shareUrl(), 'public' => $project->publicUrl(), 'public_name' => $project->public_name,
+            'notes' => $project->share_notes];
     }
 
     /** The user's bookmark or note named by `type` (bookmark, note) and `id`. */
@@ -202,7 +254,7 @@ class ProjectsController extends Controller
         abort_unless($project->user_id === $request->user()->id, 404);
     }
 
-    private function download(string $body, string $name, string $type)
+    private static function download(string $body, string $name, string $type)
     {
         return response($body, 200, [
             'Content-Type' => $type . '; charset=UTF-8',

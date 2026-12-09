@@ -1055,7 +1055,7 @@
    },
    "work": {
     "slug": "leyli-va-majnun-v27-1306",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -1865,7 +1865,7 @@
    },
    "work": {
     "slug": "tohfat-ol-eraqayn-v7-837",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -2031,7 +2031,7 @@
    },
    "work": {
     "slug": "hamle-ye-heydari-v13-1061",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -2329,7 +2329,7 @@
    },
    "work": {
     "slug": "sahname-v18-1953",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -3190,7 +3190,7 @@
     "language": "فارسی",
     "transliteration": "poem on dealectec",
     "key": "vhmml:3176",
-    "method": "no_match"
+    "method": "override"
    }
   },
   {
@@ -4103,7 +4103,7 @@
    },
    "work": {
     "slug": "golzar-e-eram-v27-181",
-    "method": "title_only"
+    "method": "override"
    }
   },
   {
@@ -4240,7 +4240,7 @@
     "language": "عربی و فارسی",
     "transliteration": "tarjome-’e qotb šāhī",
     "key": "vhmml:5566",
-    "method": "no_match"
+    "method": "override"
    }
   },
   {
@@ -4854,12 +4854,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "جلد دوم ابواب الجنان",
-    "author_name": "محمد رفیع قزوینی",
-    "language": "فارسی",
-    "transliteration": "abvāb-ol jenān. part 2",
-    "key": "vhmml:5201",
-    "method": "no_match"
+    "slug": "abvab-ol-jenan-v1-896",
+    "method": "fihrist_key"
    }
   },
   {
@@ -7861,9 +7857,12 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "تشئید-مبانی-الایمان-و-تزئیف-اصول-اهل-العدوان-87279",
-    "method": "title_author",
-    "via_record": "vhmml:878237"
+    "title": "تشئید مبانی الایمان و تزئیف اصول اهل العدوان",
+    "author_name": "سید محمد باقر بن سید احمد بن سید دلدار علی",
+    "language": "فارسی",
+    "transliteration": "tašyīd-e mabānī-l īmān",
+    "key": "vhmml:8584",
+    "method": "no_match"
    }
   },
   {
@@ -11190,12 +11189,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Jonathan Parkes Allen"
    },
    "work": {
-    "title": "قصائد عرفی",
-    "author_name": "عرفی شیرازی، محمد",
-    "language": "فارسی",
-    "transliteration": "dīvān",
-    "key": "vhmml:3003",
-    "method": "no_match"
+    "slug": "d-e-orfi-ye-sirazi-v15-1203",
+    "method": "fihrist_key"
    }
   },
   {
@@ -11514,7 +11509,7 @@
     "language": "فارسی",
     "transliteration": "rojū‘-oš šayx elá sebāho",
     "key": "vhmml:3509",
-    "method": "no_match"
+    "method": "override"
    }
   },
   {
@@ -12573,7 +12568,7 @@
    },
    "work": {
     "slug": "tohfat-ol-eraqayn-v7-837",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -13074,7 +13069,7 @@
     "language": "فارسی",
     "transliteration": "behār-ol anvār. part 10",
     "key": "vhmml:2980",
-    "method": "no_match"
+    "method": "override"
    }
   },
   {
@@ -13125,12 +13120,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "روضة الصفا",
-    "author_name": "میر خواند، محمد بن خاواندشاه",
-    "language": "فارسی",
-    "transliteration": "ravzat-os safā’. selecteons",
-    "key": "vhmml:3103",
-    "method": "no_match"
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "fihrist_key"
    }
   },
   {
@@ -13996,7 +13987,7 @@
    },
    "work": {
     "slug": "abvab-ol-jenan-v1-896",
-    "method": "title_author_many"
+    "method": "fihrist_key"
    }
   },
   {
@@ -17155,7 +17146,7 @@
    },
    "work": {
     "slug": "abvab-ol-jenan-v1-896",
-    "method": "title_author_many"
+    "method": "fihrist_key"
    }
   },
   {
@@ -17255,7 +17246,7 @@
    },
    "work": {
     "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -17477,7 +17468,7 @@
    },
    "work": {
     "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
-    "method": "words_author_many"
+    "method": "fihrist_key"
    }
   },
   {
@@ -18938,7 +18929,7 @@
    },
    "work": {
     "slug": "manazer-ol-ensa-v31-1561",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -18991,7 +18982,7 @@
    },
    "work": {
     "slug": "al-arbaun-a-adia-v2-1705",
-    "method": "title_author_many"
+    "method": "fihrist_key"
    }
   },
   {
@@ -19092,7 +19083,7 @@
    },
    "work": {
     "slug": "axlaq-e-mohseni-v2-1186",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -21073,7 +21064,7 @@
    },
    "work": {
     "slug": "nan-va-halva-v33-4",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -21366,7 +21357,7 @@
    },
    "work": {
     "slug": "hamle-ye-heydari-v13-1061",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -21898,7 +21889,7 @@
    },
    "work": {
     "slug": "masnavi-ye-manavi-v27-1880",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -21950,7 +21941,7 @@
    },
    "work": {
     "slug": "hamle-ye-heydari-v13-1061",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -23993,7 +23984,7 @@
    },
    "work": {
     "slug": "borhan-e-qati-v5-1679",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -24110,7 +24101,7 @@
    },
    "work": {
     "slug": "sahname-v18-1953",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -24226,7 +24217,7 @@
    },
    "work": {
     "slug": "tohfe-ye-hakim-momen-v7-573",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -25659,7 +25650,7 @@
    },
    "work": {
     "slug": "tarix-e-tabari-v6-1688",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -26199,7 +26190,7 @@
    },
    "work": {
     "slug": "axlaq-ol-mohsenin-v2-1187",
-    "method": "title_author"
+    "method": "override"
    }
   },
   {
@@ -26418,7 +26409,7 @@
    },
    "work": {
     "slug": "al-fawaid-u-iyaiya-fi-s-il-kafiya-v24-983",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -27207,12 +27198,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "جلد رابع از روضه صفا",
-    "author_name": "میر خواند، محمد بن خاواندشاه",
-    "language": "فارسی",
-    "transliteration": "ravzat-os safā’. part 4",
-    "key": "vhmml:3103",
-    "method": "no_match"
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "fihrist_key"
    }
   },
   {
@@ -27274,7 +27261,7 @@
    },
    "work": {
     "slug": "tohfe-ye-hakim-momen-v7-573",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -28457,7 +28444,7 @@
    },
    "work": {
     "slug": "axlaq-e-mohseni-v2-1186",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -29099,12 +29086,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "کل کشتی",
-    "author_name": "نجات اصفهانی، عبد العالی بن محمد مؤمن حسینی",
-    "language": "فارسی",
-    "transliteration": "gol-e koštī",
-    "key": "vhmml:12280",
-    "method": "no_match"
+    "slug": "gol-e-kosti-v27-262",
+    "method": "override"
    }
   },
   {
@@ -29434,13 +29417,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "کلستان",
-    "author_name": "سعدی",
-    "author_slug": "sadi-mosleh-ebn-e-abd-ol-lah-13306",
-    "language": "فارسی",
-    "transliteration": "golestān",
-    "key": "vhmml:373",
-    "method": "no_match"
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "override"
    }
   },
   {
@@ -29978,7 +29956,7 @@
    },
    "work": {
     "slug": "manazer-ol-ensa-v31-1561",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -32750,12 +32728,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "کوهر مراد",
-    "author_name": "لاهیجی، عبد الرزاق",
-    "language": "فارسی",
-    "transliteration": "gavhar-e morād",
-    "key": "vhmml:12321",
-    "method": "no_match"
+    "slug": "gowhar-e-morad-v27-382",
+    "method": "override"
    }
   },
   {
@@ -33442,7 +33416,7 @@
    },
    "work": {
     "slug": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103",
-    "method": "words_author_many"
+    "method": "fihrist_key"
    }
   },
   {

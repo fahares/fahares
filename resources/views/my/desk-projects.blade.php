@@ -10,6 +10,7 @@
                   class="sm:col-span-2 rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink leading-relaxed"></textarea>
         @error('title')<p class="sm:col-span-2 text-xs text-red-600">{{ $message }}</p>@enderror
     </form>
+    <p class="text-[11px] text-muted">هر پروژه را می‌توان از صفحۀ خودش با پیوند فقط‌خواندنی به دیگران داد، یا در <a href="{{ route('lists.index') }}" class="text-cinnabar hover:underline">فهرست‌های پژوهشگران</a> منتشر کرد.</p>
 
     @if($projectList->isNotEmpty())
         <ul class="grid gap-3 sm:grid-cols-2">
@@ -18,7 +19,7 @@
                     <a href="{{ route('desk.projects.show', $p) }}" class="block h-full bg-surface p-4 rounded-sm border border-line shadow-sm hover:border-gold transition" data-project-card>
                         <h2 class="font-naskh text-lg font-bold text-ink leading-relaxed">{{ $p->title }}</h2>
                         @if($p->description)<p class="mt-1 text-sm text-muted line-clamp-2">{{ $p->description }}</p>@endif
-                        <p class="mt-2 text-[11px] text-muted">{{ Num::num($p->items_count) }} مورد · {{ \App\Support\LocalDate::format($p->updated_at, 'long') }}</p>
+                        <p class="mt-2 text-[11px] text-muted">{{ Num::num($p->items_count) }} مورد · {{ \App\Support\LocalDate::format($p->updated_at, 'long') }}@if($p->isPublic()) · <span class="text-emerald-700 font-bold">منتشرشده</span>@elseif($p->share_token) · <span class="text-gold font-bold">پیوند فقط‌خواندنی</span>@endif</p>
                     </a>
                 </li>
             @endforeach

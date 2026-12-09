@@ -247,9 +247,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "کلستان-87484",
-    "method": "title_author",
-    "via_record": "vhmml:878955"
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "override"
    }
   },
   {
@@ -307,12 +306,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "فرهنک کلستان",
-    "author_name": "عظیم آبادی، محمد سعد",
-    "language": "فارسی",
-    "transliteration": "šakarestān",
-    "key": "vhmml:5426",
-    "method": "no_match"
+    "slug": "farhang-e-golestan-v23-1901",
+    "method": "override"
    }
   },
   {
@@ -473,7 +468,7 @@
    },
    "work": {
     "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -1222,9 +1217,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "کلستان-87484",
-    "method": "title_author",
-    "via_record": "vhmml:878955"
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "override"
    }
   },
   {
@@ -1280,9 +1274,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "کلستان-87484",
-    "method": "title_author",
-    "via_record": "vhmml:878955"
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "override"
    }
   },
   {
@@ -2745,9 +2738,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "کلستان-87484",
-    "method": "title_author",
-    "via_record": "vhmml:878955"
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "override"
    }
   },
   {
@@ -3510,12 +3502,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "کلشن راز",
-    "author_name": "شیخ محمود شبستری",
-    "language": "فارسی",
-    "transliteration": "golšan-e rāz",
-    "key": "vhmml:2974",
-    "method": "no_match"
+    "slug": "golsan-e-raz-v27-238",
+    "method": "override"
    }
   },
   {
@@ -4102,8 +4090,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "golestan-v27-199",
-    "method": "title_site_no_author"
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "override"
    }
   },
   {
@@ -4614,7 +4602,7 @@
    },
    "work": {
     "slug": "abvab-ol-jenan-v1-896",
-    "method": "title_author_many"
+    "method": "fihrist_key"
    }
   },
   {
@@ -4907,7 +4895,7 @@
    },
    "work": {
     "slug": "zad-ol-maad-fi-amal-es-sana-v17-512",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -5526,12 +5514,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "عین الحیوة",
-    "author_name": "محمد باقر بن محمد تقی",
-    "language": "فارسی",
-    "transliteration": "‘ayn-ol hayāt",
-    "key": "vhmml:5427",
-    "method": "author_differs"
+    "slug": "ayn-ol-hayat-v23-288",
+    "method": "override"
    }
   },
   {
@@ -37812,7 +37796,7 @@
    },
    "work": {
     "slug": "abvab-ol-jenan-v1-896",
-    "method": "title_author_many"
+    "method": "fihrist_key"
    }
   },
   {

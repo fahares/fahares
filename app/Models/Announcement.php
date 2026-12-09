@@ -86,6 +86,7 @@ class Announcement extends Model
             'id' => $this->id,
             'title' => $this->title,
             'body' => $this->body,
+            'body_html' => \App\Support\AnnouncementText::html($this->body, ' target="_blank" rel="noopener"'),
             'url' => $this->link_url,
             'label' => $this->link_url ? ($this->link_label ?: 'بیشتر') : null,
             'external' => $this->linkIsExternal(),
