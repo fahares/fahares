@@ -230,6 +230,10 @@
                     <div class="text-xs text-muted">شمارۀ نسخه</div>
                     <span class="font-naskh text-2xl font-bold text-cinnabar">@if($manuscript->shelfmark)<span dir="ltr">{{ Fa::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else بی‌شماره @endif</span>
                     <x-suggest.field name="shelfmark" class="ms-1" />
+                    {{-- the number Fankha gave, where the printed catalogue gives another (step 14.554, backlog item 64) --}}
+                    @foreach((array) ($manuscript->metadata['other_shelfmarks'] ?? []) as $other)
+                        <div class="text-xs text-muted">شمارۀ دیگر: <span class="text-ink font-semibold" dir="ltr">{{ Fa::digits($other['shelfmark'] ?? '') }}</span>@if(($other['in'] ?? null) === 'fankha') (در فنخا)@endif</div>
+                    @endforeach
                 </div>
                 @if($formerLocations)
                     <!-- Where the copy was before it moved or was renumbered (older catalogs cite these) -->

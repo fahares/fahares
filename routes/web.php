@@ -403,6 +403,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/fankha-ocr', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'index'])->name('fankha-ocr.index');
         Route::post('/fankha-ocr/{review}/fix', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'fix'])->name('fankha-ocr.fix');
         Route::post('/fankha-ocr/{review}/status', [\App\Http\Controllers\Admin\FankhaOcrReviewController::class, 'status'])->name('fankha-ocr.status');
+        // Fankha shelfmarks the printed catalogue gives another way (step 14.554, backlog item 64)
+        Route::get('/printed-shelfmarks', [\App\Http\Controllers\Admin\PrintedShelfmarkReviewController::class, 'index'])->name('printed-shelfmarks.index');
+        Route::post('/printed-shelfmarks/{review}/fix', [\App\Http\Controllers\Admin\PrintedShelfmarkReviewController::class, 'fix'])->name('printed-shelfmarks.fix');
+        Route::post('/printed-shelfmarks/{review}/status', [\App\Http\Controllers\Admin\PrintedShelfmarkReviewController::class, 'status'])->name('printed-shelfmarks.status');
         Route::get('/date-conflicts', [\App\Http\Controllers\Admin\DateConflictController::class, 'index'])->name('date-conflicts.index');
         Route::post('/date-conflicts/{conflict}/dismiss', [\App\Http\Controllers\Admin\DateConflictController::class, 'dismiss'])->name('date-conflicts.dismiss');
         Route::post('/date-conflicts/{conflict}/reopen', [\App\Http\Controllers\Admin\DateConflictController::class, 'reopen'])->name('date-conflicts.reopen');
