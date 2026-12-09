@@ -17385,16 +17385,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
 - **آزمون:** `CitationVolumeMapTest`.
 
-### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
-- **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
-  - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
-  - معجم التراث الکلامی: `{volumes, pairs_after_name, volume_first}`.
-  - با اجرای دوباره چیزی تغییر نمی‌کند. کد تغییری ندارد.
-- **سنجش:**
-  - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
-  - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
-  - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
-
 ### گام ۱۴.۵۶۸: رشته‌های صفحۀ نسخه و جزءهای مشترک
 
 - **قالب‌ها:** `manuscripts/show`، `works/partials/copy-filters`، `list-stats/panel` و جزءهای `suggest/*`، `source/*`، `manuscript-*`، `work-*`، `record-relations`، `record-history`، `contributors`، `date-conflict-note`، `bookmark`، `web-push`، `visit-count`، `library-logo`، `search/list-tools`، `ui/machine-badge`، `ui/source-text`، `edit/pencil`، `password-toggle`.
@@ -17429,3 +17419,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
+
+### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
+- **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
+  - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
+  - معجم التراث الکلامی: `{volumes, pairs_after_name, volume_first}`.
+  - با اجرای دوباره چیزی تغییر نمی‌کند. کد تغییری ندارد.
+- **سنجش:**
+  - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
+  - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
+  - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
