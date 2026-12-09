@@ -39,7 +39,9 @@ use Illuminate\Support\Facades\File;
  * The catalogue on the web names itself in the data (catalogue: «fihrist», the default, or «vhmml», step 14.545): each
  * copy's record in that catalogue's own words is under that key in the copy and in its metadata, and a work an earlier
  * import made is named by a record of one of its copies (via_record: «manuscript_11952» in Fihrist, or
- * «vhmml:600817»).
+ * «vhmml:600817»). A record of several items whose copies are under different works names none of them; such a work
+ * is named by one of its copies instead (via_copy: «library slug|shelfmark», «uk-cambridge-university-library|D. 7/1»;
+ * step 14.566).
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -58,6 +60,9 @@ class ImportCatalogueCopiesCommand extends Command
 
     /** @var array<string, int> the work of each catalogue record the data names in via_record */
     private array $byRecord = [];
+
+    /** @var array<string, int> the work of each copy of the site the data names in via_copy («library slug|shelfmark») */
+    private array $byCopy = [];
 
     public function handle(ManuscriptCreator $creator, RecordCreator $records): int
     {
@@ -83,6 +88,7 @@ class ImportCatalogueCopiesCommand extends Command
         // a work the catalogue's earlier imports made is named by the record of one of its copies (via_record): its slug
         // carries the work's id, which a local rehearsal copy gives otherwise than production (step 14.540)
         $this->byRecord = $this->worksByRecord($data['copies']);
+        $this->byCopy = $this->worksByCopy($data['copies']);
         // works and people named by slug must all be there before anything is made
         $missing = $this->missingSlugs($data['copies']);
         if ($missing) {
@@ -409,6 +415,9 @@ class ImportCatalogueCopiesCommand extends Command
         if (isset($work['via_record'], $this->byRecord[$work['via_record']])) {
             return $this->byRecord[$work['via_record']];
         }
+        if (isset($work['via_copy'], $this->byCopy[$work['via_copy']])) {
+            return $this->byCopy[$work['via_copy']];
+        }
 
         return isset($work['slug']) ? Work::where('slug', $work['slug'])->value('id') : null;
     }
@@ -444,14 +453,34 @@ class ImportCatalogueCopiesCommand extends Command
         // «vhmml:600817» is a vHMML record; a record with no catalogue named is Fihrist's (step 14.545)
         foreach ($records->groupBy(fn ($r) => self::recordOf($r)[0]) as $catalogue => $named) {
             $ids = $named->map(fn ($r) => self::recordOf($r)[1])->all();
+            // a record of several items whose copies are under different works names none of them: it would name any
+            // one (Fihrist's manuscript_16028, Wellcome MS Arabic 385/1–3; step 14.566)
             $found = Manuscript::query()
                 ->whereIn(DB::raw("json_value(metadata, '$.{$catalogue}.record')"), $ids)
                 ->get(['work_id', DB::raw("json_value(metadata, '$.{$catalogue}.record') as record")])
-                ->pluck('work_id', 'record');
+                ->groupBy('record')
+                ->filter(fn ($rows) => $rows->pluck('work_id')->unique()->count() === 1)
+                ->map(fn ($rows) => $rows->first()->work_id);
             foreach ($named as $r) {
                 if (isset($found[self::recordOf($r)[1]])) {
                     $works[$r] = $found[self::recordOf($r)[1]];
                 }
+            }
+        }
+
+        return $works;
+    }
+
+    /** @return array<string, int> each via_copy of the data («library slug|shelfmark») with the work that copy is under */
+    private function worksByCopy(array $copies): array
+    {
+        $works = [];
+        foreach (collect($copies)->pluck('work.via_copy')->filter()->unique() as $via) {
+            [$library, $shelfmark] = explode('|', $via, 2) + [1 => ''];
+            $work = Manuscript::query()->whereHas('library', fn ($q) => $q->where('slug', $library))
+                ->where('shelfmark', $shelfmark)->whereNotNull('work_id')->value('work_id');
+            if ($work) {
+                $works[$via] = $work;
             }
         }
 
@@ -470,7 +499,8 @@ class ImportCatalogueCopiesCommand extends Command
     private function missingSlugs(array $copies): array
     {
         // a work found by its record needs no slug on the site
-        $works = collect($copies)->reject(fn ($c) => isset($c['work']['via_record'], $this->byRecord[$c['work']['via_record']]))
+        $works = collect($copies)->reject(fn ($c) => isset($c['work']['via_record'], $this->byRecord[$c['work']['via_record']])
+            || isset($c['work']['via_copy'], $this->byCopy[$c['work']['via_copy']]))
             ->pluck('work.slug')->filter()->unique();
         $people = collect($copies)->pluck('work.author_slug')->filter()->unique();
         $haveWorks = Work::whereIn('slug', $works)->pluck('slug');

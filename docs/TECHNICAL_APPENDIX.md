@@ -17015,7 +17015,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`strict_near.py`:** ۱۸ نامزد آمد و ۱۵ پذیرفته شد، مانند «تجارب الأمم»، «قمع النفوس» (۲)، «جهان دانش» و «لطائف المنن». سه نامزد رد شد: «غزليات» هلالی، «أنیس الطالبین» و «تاج القصص».
 - **تمرین (کپی محلی، با بریتیش لایبرری):** خشک «create: 7110 copies (3002 under existing works, 4108 under new works, 3780 works)». اجرا «7110 copies made». خشک دوم «7110 unchanged». آکسفورد در کپی ماند.
 - **لوگو:** `../fahares-sources/library-logos/oxford.png` از `https://www.bodleian.ox.ac.uk/sites/default/files/bodreader/site-logo/bod-logo-website.png`. لوگو سفید بود، پس رنگ‌هایش وارونه شد (`-channel RGB -negate`). PNG ۳۲۱×۱۱۵ با زمینۀ شفاف، و بریده ۳۱۴×۸۸ (اصل در `originals/oxford-dl/`).
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run --wait` در پس‌زمینه: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-oxford.json --dry-run < /dev/null` و بی آن. این اجرا حدود یک ساعت در کانتینر طول می‌کشد.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، با انتشار batch416):**
+  - پشتیبان `~/backups/before_step14547_20261209_2047.sql.gz` (۴۵۶٬۶۱۴٬۳۷۰ بایت، «Database: default»، md5 `370b8dfd9f8556dac366abbd54e432ea`).
+  - خشک «create: 7110 copies (3002 under existing works, 4108 under new works, 3780 works)»، برابر تمرین. اجرا از ۲۰:۵۲. ssh زود بسته شد و فرمان تا حدود ۲۲:۱۰ در کانتینر کار کرد. خشک بعدی «7110 unchanged» داد.
+  - کتابخانه #۱۰۶۲. لوگو `1062-oxford.png` همراه لوگوهای گام‌های ۱۴.۵۵۵ و ۱۴.۵۵۸ ثبت شد (۳۱۴×۸۸).
 
 ### گام ۱۴.۵۴۸: `UnionLines` و `UnionLineResolver` (سطرهای نسخۀ دنا)
 - **[UnionLines](../app/Support/PageLinks/UnionLines.php):** متن صفحه را به ترتیب می‌خواند. سرمدخل `•\s*title\s*/` است. سطر نسخه `(city - library ش: shelf)` است، و «(ایران - مشهد - رضوی ش: …)» به `مشهد|رضوی` خوانده می‌شود.
@@ -17173,7 +17176,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تطبیق:** ۹۶ نسخه زیر اثر موجود و ۵۱ نسخه زیر اثر تازه. برای ۱۴۷ نسخه، بازبینی دستیِ تطبیق‌ها انجام نشد.
 - **تمرین (کپی محلی):** هر چهارده «copies made» و سپس «unchanged». مجموعه‌ها در کپی ماندند.
 - **لوگوها:** هنوز گرفته نشده‌اند.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `d0a1bb13`):**
+  - پشتیبان `~/backups/before_step14555_20261209_2220.sql.gz` (۴۷۰٬۱۹۷٬۳۶۰ بایت، «Database: default»، md5 `d8abf13cb89670642a6a6cb68d5a1f98`). همین پشتیبان برای گام‌های ۱۴.۵۵۶ و ۱۴.۵۵۸ هم بود.
+  - خشک هر چهارده پرونده برابر تمرین بود. ورود در یک `prod-run` انجام شد، و ssh پیش از پایان بسته شد. خشک بعدی برای همه «unchanged» داد.
+  - کتابخانه‌ها #۱۰۶۳ تا #۱۰۷۶.
+  - **لوگوها:** یک زیرعامل (Sonnet) آن‌ها را از سایت‌های خود نهادها گرفت (`../fahares-sources/library-logos/new-logos-14555-14558.tsv`، اصل‌ها در `originals/<key>-dl/`) و همه بازبینی شد. `register_14555_14558.php` و `map.tsv` آن‌ها را با `tar | prod-run` و `storeLogo` ثبت کردند، ۲۸ لوگو همراه بادلیان. ترینیتی هال و لستر پشت Cloudflare بودند و گرفته نشدند.
 - **اجرای تولید (۱۸ آذر ۱۴۰۵، پس از انتشار `24c0d4ac`، به تأیید کاربر «پس از انتشار خودت اجرا کن»، با `prod-run`):**
   - اجرای آزمایشی هر دو برابر تمرین بود.
   - **پشتیبان:** همۀ ردیف‌های `sources` (۲۹۳)، `source_volumes` (۱٬۴۹۲) و `catalog_volumes` (۴۷۷)، در `../fahares-sources/backups/step13/step14_549_sources_volumes_before.json` (md5 `6054279168812b77613e6ef0549aa5e7`).
@@ -17196,7 +17203,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `strict_near.py` تنها یک نامزد آورد، «قصيدة» ابن جماعه، که رد شد.
 - **تمرین (کپی محلی):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)». اجرا «243 copies made». خشک دوم «243 unchanged».
 - **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `d0a1bb13`):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)»، و سپس اجرا. خشک بعدی «243 unchanged» داد. کتابخانه #۱۰۷۷. لوگو `wellcome.png` جداگانه با همان اسکریپت ثبت شد (۱۳۳۲×۴۴۰).
 
 ### گام ۱۴.۵۵۷: `Num` و `LocalDate`
 
@@ -17232,7 +17239,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نخستین تمرین، بی `reuse_key`، برای «فصول أبقراط» (`work_7773`) پنج اثر ساخت. پس از بازگردانی و تمرین دوباره، `work_7773` یک اثر و ۵ نسخه دارد، `work_20969` (ابن قف) یک اثر و ۶ نسخه، و `work_20540` (کیلانی) یک اثر و ۲ نسخه.
   - روی هم ۶۹ نسخه ساخته شد. مجلس (۲) و مرعشی (۱) مأخذ گرفتند، و کمبریج Dd. 12.1/6 مأخذ Fihrist را از پیش داشت.
 - **لوگوها:** برای ۲۳ کتابخانۀ تازه هنوز گرفته نشده‌اند.
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-hip-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `d0a1bb13`):**
+  - خشک ۲۸ پرونده بی «Not on the site» بود: `reuse_key` و `via_record` همۀ اثرها را یافتند.
+  - اجرا: ۶۹ نسخه ساخته شد. مجلس (۲) و مرعشی (۱) «given their entry in the source» گرفتند، و کمبریج «unchanged» ماند.
+  - کتابخانه‌های تازه #۱۰۷۷ به بعد.
+  - **لوگو:** شانزده کتابخانه. گرفته نشد: سلیمانیه، کوپرولو، بایزید و دارالکتب (TLS از این ماشین)، دانشگاه استانبول (دیوار آتش)، ملبورن (Cloudflare)، و سالم و مراغه (بی لوگوی رسمی). برای گوتا لوگوی دانشگاه ارفورت، برای بینکی «Yale Library»، و برای معهد التراث لوگوی دانشگاه حلب آمد.
+  - صفحۀ `/sources/fihrist`: ۵۰ کتابخانه و ۲۲٬۹۸۶ نسخه.
 - **اجرا در پروداکشن (۱۸ آذر ۱۴۰۵، ساعت ۲۰:۴۸، پس از انتشار، با تأیید کاربر):**
   - اجرای آزمایشی همان شمارش رونوشت محلی را داد و هیچ نسخه‌ای کنار نماند.
   - **پشتیبان:** همۀ ۲٬۶۲۷ ردیف `manuscript_reviews` پیش از اجرا، درون `prod-run`، در `fahares-sources/backups/step13/step14_554_manuscript_reviews_before_20261209.json.gz` (md5 `1a35c8b0…`).
@@ -17375,6 +17387,33 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
 
+### گام ۱۴.۵۶۶: vHMML، توبینگن (`vhmml-tuebingen.json`)، و نام بردن اثر با نسخه (`via_copy`)
+- **توبینگن (repository 1053، `de-tuebingen-university-library`):**
+  - ۵۴۵ رکورد با ۷۰۹ قلم. `tools/parse.py` رکوردی را نگه می‌دارد که دست‌کم یک قلمش به زبانی با خط عربی است (`ARABIC_SCRIPT`)، یا عنوانش به خط عربی آمده است. رکوردهای حبشی (گعز) کنار ماندند. پرونده‌های محمودآباد و ممتاز العلماء با این قاعده یکسان ماندند (cmp).
+  - `build_import.py`: `LIBRARIES['tuebingen']` و `STEPS`. زبان‌های کردی، آذری، جاوه‌ای، مالایی، روسی، فرانسوی و جغتایی، و خط‌های رقعه، دیوانی و حجازی افزوده شد. نام لاتین «La Roche, Benedikt» (Ma IIIb 2) در `AUTHORS` آمد.
+  - **تطبیق:** ۲۹۰ موجود: ۸۵ عنوان و مؤلف، ۸۱ دستی، ۶۹ کلید vHMML، ۳۷ واژه‌ها، ۸ تنها عنوان، ۶ چندنامزدی و ۴ اثرِ بی‌مؤلف سایت. ۴۱۹ تازه: ۲۸۸ بی‌همتا، ۷۰ بی‌عنوان عربی، ۴۴ مؤلف دیگر، ۱۰ چندنامزدیِ بی‌مؤلف و ۷ دستی. این‌ها زیر ۳۸۸ اثر تازه رفتند.
+  - **`overrides-tuebingen.tsv` (۸۸):** ۶۶ از `near.py`، و ۲۲ از بازبینی کلیدها، «مؤلف دیگر» و «عنوان و مؤلف»های تک‌واژه‌ای. نمونه‌ها: «الکافیة» ابن حاجب، «العوامل» جرجانی و قزوینی، «تهذیب المنطق»، و دیوان جامی، که کلید آن را به رساله‌ای از جامی برده بود. ۱۲ نسخه که عنوانشان به اثری دیگر می‌رسید (مانند «رسائل» خوارزمی و «علم حال»)، «new» شدند.
+  - ۵۲ عنوانِ تنها انگلیسی در `latin-titles-tuebingen-fa.tsv` توضیح فارسی گرفتند.
+- **کلید عنوان یکنواخت (`tools/vhmml_keys.py <records> <slug> <works.tsv>`):** کلیدی که به چند اثر برسد کنار می‌ماند. کلیدی هم که به اثرِ ساختۀ vHMML برسد کنار می‌ماند، یعنی اثری که `manuscripts_count` آن از شمار نسخه‌های vHMML آن بیشتر نیست. چنین کلیدی خطای تطبیقِ یک کتابخانه را به کتابخانۀ بعدی می‌برد. `without_own.py` نیز با همین مقایسه کار می‌کند.
+- **`via_record` ناروشن:**
+  - `manuscript_16028` در Fihrist سه قلم دارد (Wellcome MS Arabic 385/1–3) که زیر سه اثرند.
+  - `worksByRecord` فرمان ورود هر کدام را برمی‌داشت. اکنون فقط رکوردی را می‌پذیرد که همۀ نسخه‌هایش زیر یک اثرند.
+  - `build_import.py` چنین رکوردی را نمی‌نویسد. به‌جایش اثر را با یکی از نسخه‌هایش نام می‌برد: `via_copy: "<library slug>|<shelfmark>"`، که فرمان ورود با `worksByCopy` می‌خواند.
+  - رکوردهای خود کتابخانه‌ای که بازسازی می‌شود، برای نام بردن به کار نمی‌روند.
+  - `resolve_overrides.py` تصمیمی را که به رکوردی با چند اثر اشاره کند، رد می‌کند.
+  - هشت نسخه `via_copy` گرفتند: سه در محمودآباد، یکی در ممتاز العلماء و چهار در توبینگن. همۀ نسخه‌هایی که نام می‌برند در تولید هستند و به همان آثار رسیدند (tinker فقط‌خواندنی).
+  - آزمون: `test_a_record_whose_items_are_under_different_works_names_no_work`.
+- **محمودآباد و ممتاز العلماء:** MS 321-1 محمودآباد به «تذکرة الفقهاء» علامۀ حلی رفت. MS 337 ممتاز العلماء به `vhmml:600935` رفت، که `resolve_overrides.py` آن را به نشانی کنونی اثر برمی‌گرداند. برای هر دو کتابخانه، خشک پس از بازسازی «unchanged» داد.
+- **تمرین توبینگن (کپی محلی):**
+  - خشک: «create: 709 copies (290 under existing works, 419 under new works, 388 works)».
+  - اجرا در ۱ دقیقه و ۲۲ ثانیه. اجرای دوم «709 unchanged» داد.
+  - `--undo` با پروندۀ پیشین «library removed» داد و منبع با دو کتابخانۀ دیگر ماند. ورود دوباره با پروندۀ نهایی یکسان بود.
+  - ۴۰ نسخه، ۱۰ اثر، صفحۀ کتابخانه و منبع، و سه نسخۀ ویژه: ۵۴ پاسخ ۲۰۰.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run` و یکی‌یکی (`--dry-run` نخست، و `< /dev/null`):
+  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json`
+  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mumtaz.json`
+  - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-tuebingen.json`
+
 ### گام ۱۴.۵۶۷: گزینۀ `volume_map` شکل ارجاع
 - **[BibliographyLinks::link](../app/Support/BibliographyLinks.php):** اگر شکل ارجاع `volume_map` داشته باشد (`{"12": [9], "13": [10, 11, 12]}`)، عدد ارجاع شده کلید این جدول است. این عدد در ترتیب پیش‌فرض عدد دوم است، و با `volume_first` عدد اول.
   - از جلدهای آن کلید، تنها جلدی پذیرفته می‌شود که صفحه را دارد. مرز صفحه‌ها از `viewer`، `text` یا `plain` منبع می‌آید.
@@ -17384,6 +17423,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **[CitationForms::READING](../app/Sources/CitationForms.php):** `volume_map` افزوده شد.
 - **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
 - **آزمون:** `CitationVolumeMapTest`.
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، به تأیید کاربر «بله، بفرست و اجرا کن»):**
+  - **برگه‌ها:** ۲۲:۰۵، پیش از انتشار. ۹۲۱ پرونده رفت و دور دوم «missing 0 of 1841» داد.
+  - **پشتیبان:** پس از استقرار `2cf27f3d`، ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_565_sources_volumes_before.json` (md5 `82bfff6acfd5b8e9e3c00837822e7ad7`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 1» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ برگۀ مشترک پاکستان دارند، و `mushtarak-pakistan/v05/p0609.webp` پاسخ ۲۰۰ داد.
 
 ### گام ۱۴.۵۶۸: رشته‌های صفحۀ نسخه و جزءهای مشترک
 

@@ -304,6 +304,42 @@ class ImportCatalogueCopiesTest extends TestCase
     }
 
     /**
+     * A record of several items whose copies went under different works names none of them (step 14.566: Fihrist's
+     * manuscript_16028 is Wellcome MS Arabic 385/1–3, three works): the slug decides, and a slug the site lacks stops
+     * the run instead of putting the copy under any one of them; the copy itself (via_copy) names the work.
+     */
+    public function test_a_record_whose_items_are_under_different_works_names_no_work()
+    {
+        $first = 'icc-amb-a-' . uniqid();
+        $library = fn (string $slug) => ['slug' => $slug, 'name' => 'کتابخانۀ آزمون ' . $slug, 'city' => 'لندن', 'country' => 'بریتانیا', 'full_name' => 'کتابخانۀ آزمون'];
+        $copy = fn (string $shelfmark, string $record, array $work) => ['shelfmark' => $shelfmark, 'source_kind' => 'online',
+            'source_url' => "https://www.fihrist.org.uk/catalog/{$record}", 'source_text' => 'Fihrist', 'work' => $work,
+            'fihrist' => ['record' => $record]];
+        $record = 'manuscript_' . random_int(900000, 999999);
+        File::put($this->file, json_encode(['library' => $library($first), 'copies' => [
+            $copy('MS Arabic 385/1', $record, ['title' => 'رسالة فی المنطق الاولی', 'language' => 'عربی', 'key' => 'fihrist:work_a']),
+            $copy('MS Arabic 385/2', $record, ['title' => 'رسالة فی المنطق الثانیة', 'language' => 'عربی', 'key' => 'fihrist:work_b']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+
+        File::put($this->file, json_encode(['library' => $library($first . '-b'), 'copies' => [
+            $copy('Ma VI 112/2', 'manuscript_1', ['slug' => 'رسالة-فی-المنطق-99999999', 'via_record' => $record, 'method' => 'title_author']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertFailed()
+            ->expectsOutputToContain('Not on the site: رسالة-فی-المنطق-99999999');
+        $this->assertNull(Library::where('slug', $first . '-b')->first());
+
+        // the copy itself names the work: «library slug|shelfmark»
+        $second = Manuscript::where('library_id', Library::where('slug', $first)->value('id'))->where('shelfmark', 'MS Arabic 385/2')->firstOrFail()->work_id;
+        File::put($this->file, json_encode(['library' => $library($first . '-b'), 'copies' => [
+            $copy('Ma VI 112/2', 'manuscript_1', ['slug' => 'رسالة-فی-المنطق-99999999', 'via_record' => $record,
+                'via_copy' => "{$first}|MS Arabic 385/2", 'method' => 'title_author']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->assertSame($second, Manuscript::where('library_id', Library::where('slug', $first . '-b')->value('id'))->firstOrFail()->work_id);
+    }
+
+    /**
      * A second catalogue on the web (vHMML, step 14.545): the record in its own words is kept under its code, the copy's
      * page names it and shows its licence (CC BY 4.0) and cataloguer, and a later import finds a work by a vHMML record
      * («vhmml:600817») as by a Fihrist one.
