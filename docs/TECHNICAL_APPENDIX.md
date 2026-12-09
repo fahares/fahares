@@ -17500,3 +17500,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - آغاز و انجام در مرورگر با زیرترتیب مشترکِ بیشینۀ واژه‌ها با ستون نخست سنجیده می‌شوند (حداکثر ۴۰۰ واژه).
   - فهرست افزودن، تا ۳۰۰ نسخۀ دیگرِ اثرِ ستون نخست را دارد.
 - **آزمون‌ها:** `tests/Feature/DeskToolsTest.php` (۴).
+### گام ۱۴.۵۷۲: فهرست کتب مشایخ ج ۱ و استوری ج ۲ (طب)
+
+- **فهرست کتب مشایخ ج ۱ (`shaykhi`):** `../fahares-sources/shaykhi/v01-02.pdf`، برگ ۱۸ تا ۱۵۲. صفحۀ راست برگ L برابر 2L − ۳۴ است. سرصفحۀ برگ‌های ۱۸، ۲۰، ۴۰، ۸۰، ۱۲۰، ۱۵۱ و ۱۵۲ دیده شد و برگ تکراری ندارد (برخلاف ج ۲). نقشه `shaykhi/v01.map.json`، ص ۲ تا ۲۷۰. ص ۵۶–۵۷ شرح آثار حاج محمدکریم‌خان است، که ارجاع‌های «الکتاب المبین»، «مصباح السالکین»، «مجالس» و «توحید» به آن است. برگه‌ها با `--keep-foot --mupdf --width 1611` ساخته شدند (۲۶۹ پرونده).
+- **استوری ج ۲، بخش ۲، E. Medicine (۱۹۷۱):** archive.org `StoreyPersianLiteratureMedicine`، در `../fahares-sources/storey/medicine/` (`v02-medicine.pdf` md5 `631ebb5b96442e18b915cb42b8337a5f`، و `text.pdf` با لایۀ متن). هر برگ یک دوصفحه‌ای است: چپ = 2L + ۱۸۴، راست = 2L + ۱۸۵، ص ۱۹۳ (برگ ۴) تا ۳۴۷ (برگ ۸۱). این از شمارۀ صفحه‌های لایۀ متن هر ۸۱ برگ سنجیده شد. ص ۲۱۹ «Mufarrih al-qulub» و ص ۲۹۴ «Asbab al-tadwiyah» را دارند. نقشه `storey/medicine/v02.map.json`، ۱۵۵ برگه.
+- **کد:** `config/bibliography.php`: `shaykhi` با `first_pages` `[1 => 2, 2 => 2]` و `last_pages` `[1 => 270, 2 => 465]`. `storey` با `first_pages` `[2 => 193]` و `last_pages` `[1 => 780, 2 => 347]`. `BibliographyLinksTest` هر دو را می‌سنجد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 2»، اجرای دوم بی آن. اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. ۳۲۰۲۵ (424/1) و ۳۴۰۳۹ (359/2) بی‌پیوند ماندند.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».
