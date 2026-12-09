@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\SourceItem;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -21,18 +22,25 @@ class SourceMentions
      *
      * @return Collection<string, Collection<int, array{place: string, url: string, entry: ?SourceItem, before: string, name: string, after: string}>>
      */
-    public static function of(Model $record, int $limit = 200): Collection
+    public static function of(Model $record, int $limit = 200, int $offset = 0): Collection
     {
+        // the links of the page first, by their order alone; the pages' texts only for those (a library has 1,439)
+        $ids = self::links($record)
+            ->join('source_pages as p', 'p.id', '=', 'l.source_page_id')
+            ->join('source_volumes as v', 'v.id', '=', 'p.source_volume_id')
+            ->join('sources as s', 's.id', '=', 'v.source_id')
+            ->orderBy('s.rank')->orderBy('v.volume_number')->orderBy('p.page')->orderBy('l.ordinal')->orderBy('l.id')
+            ->offset($offset)->limit($limit)->pluck('l.id');
+        if ($ids->isEmpty()) {
+            return collect();
+        }
         $rows = DB::table('source_page_links as l')
             ->join('source_pages as p', 'p.id', '=', 'l.source_page_id')
             ->join('source_volumes as v', 'v.id', '=', 'p.source_volume_id')
             ->join('sources as s', 's.id', '=', 'v.source_id')
-            ->where('l.target_type', $record::class)->where('l.target_id', $record->getKey())->whereNull('l.rejected_at')
-            ->orderBy('s.rank')->orderBy('v.volume_number')->orderBy('p.page')->orderBy('l.ordinal')->limit($limit)
+            ->whereIn('l.id', $ids)
+            ->orderBy('s.rank')->orderBy('v.volume_number')->orderBy('p.page')->orderBy('l.ordinal')->orderBy('l.id')
             ->get(['l.ordinal', ...(self::hasSpans() ? ['l.offset', 'l.span'] : []), 'p.page', 'p.text', 'v.id as volume_id', 'v.volume_number', 's.id as source_id', 's.code', 's.title', 's.short_name', 's.unit']);
-        if ($rows->isEmpty()) {
-            return collect();
-        }
 
         // the entries the pages are part of, their texts without the marks
         $entries = SourceItem::with('source')->whereIn('source_volume_id', $rows->pluck('volume_id')->unique())
@@ -73,6 +81,31 @@ class SourceMentions
                     : ['name' => $mark['text'] ?? '', 'after' => self::words($mark['after'] ?? '', 60)]),
             ];
         })->groupBy('source');
+    }
+
+    /**
+     * One page of a record's mentions, for a record named in many places (a library or a subject in al-Dhari'a's
+     * text: Razavi 1,439, backlog item 113): the mentions as of() gives them, and the paginator of the links, under
+     * its own query name so that the page's other lists keep theirs, its links leading back to the section.
+     *
+     * @return array{0: Collection, 1: LengthAwarePaginator}
+     */
+    public static function paginate(Model $record, int $perPage = 20, string $pageName = 'mentions', string $fragment = 'mentions'): array
+    {
+        $total = self::links($record)->count();
+        $page = min(max(1, (int) request()->query($pageName, 1)), max(1, (int) ceil($total / $perPage)));
+        $mentions = $total ? self::of($record, $perPage, ($page - 1) * $perPage) : collect();
+        $paginator = (new LengthAwarePaginator([], $total, $perPage, $page, ['path' => request()->url(), 'pageName' => $pageName]))
+            ->appends(request()->except($pageName))->fragment($fragment);
+
+        return [$mentions, $paginator];
+    }
+
+    /** The record's links that stand */
+    private static function links(Model $record): \Illuminate\Database\Query\Builder
+    {
+        return DB::table('source_page_links as l')
+            ->where('l.target_type', $record::class)->where('l.target_id', $record->getKey())->whereNull('l.rejected_at');
     }
 
     /**

@@ -172,6 +172,11 @@
             </div>
         </x-ui.section>
 
+        <!-- MENTIONS: al-Dhari'a's library tags linked to it (step 13.145), a page at a time (backlog item 113) -->
+        @php([$mentions, $mentionsPages] = \App\Support\SourceMentions::paginate($library))
+        <x-source.mentions id="mentions" :mentions="$mentions" :paginator="$mentionsPages" title="یادکرد در الذریعة"
+            note="این یادکردها برچسب‌های کتابخانۀ نگهدارنده در متن الذریعة‌اند که ماشین به این کتابخانه پیوند داده است، و ممکن است خطا داشته باشند." />
+
         <!-- READINGS: adopted, alternative and superseded readings from researchers -->
         <x-suggest.readings />
 
