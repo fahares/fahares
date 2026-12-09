@@ -17112,3 +17112,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:** `scripts/dev/prod-run <session> -- 'cd /var/www/html && php artisan sources:link-page-refs dena --only=holdings'`.
 - **شکل‌های ارجاع ([citation_forms_dena_step14_548.php](../database/data/citation_forms_dena_step14_548.php)):** شش شکل با `citing = dena`، `context = page_text` و `pairs_after_name` و `volume_first`. سنجش ترتیب با `storage/app/dena183/order.php`: سطرهای پیوندخورده در برابر `source_entries` همان نسخه در فهرست نام‌برده. نتیجه برای volume_first در برابر page_first: نشریه 7029/0، فیلم ها ف 6836/1، سنا ف 1884/0، نسخه پژوهی 1291/0، محدث ارموی مخ 1132/0، محدث مخ 337/0. `sources:link-coverage dena`: «28626 citations read» (پیش‌تر 238)، که همه plain‌اند، چون این فهرست‌ها viewer ندارند.
 - **تولید (دوم):** `php artisan tinker database/data/citation_forms_dena_step14_548.php < /dev/null`، با انتظار «6 forms».
+### گام ۱۴.۵۵۴: صف `printed_shelfmark` (مورد ۶۴)
+- **داده:** `database/data/printed_shelfmarks_step14_546.json`، ۲۰۹ نسخه، از `../fahares-sources/item64-shelfmarks/scripts/report.py`. هر سطر: `manuscript_id`، شمارۀ کنونی، `source` (کد منبع)، `group`، `level`، `cited`، و `options` با شماره، جلد، `page` (آغاز مدخل)، `shelf_page`، امتیاز عنوان و مؤلف، `held_by`، `same_work`، سرعنوان و سطر نسخه.
+- **`reviews:queue-printed-shelfmarks [--apply] [--file=]`:** برای هر نسخه یک `ManuscriptReview` با نوع `printed_shelfmark` و کلید `manuscript:{id}` می‌سازد. نسخۀ حذف‌شده یا نسخه‌ای که شماره‌اش از زمان فهرست عوض شده کنار می‌ماند. اجرای دوباره چیزی نمی‌افزاید. شناسه و شمارۀ نسخه‌ها در رونوشت محلی و پروداکشن یکی است (برای ۴۱ نسخۀ مطمئن وارسی شد). فرمان آن را برای همه دوباره می‌سنجد.
+- **`PrintedShelfmarkFix::write`:**
+  - شماره را مانند پیشنهاد تأییدشده با `SuggestionApplier` می‌نویسد، پس `shelfmark_key` و کلیدهای مرتب‌سازی هم می‌آیند. شماره‌ای که نسخۀ دیگری از کتابخانه دارد رد می‌شود (`FankhaOcrFix::shelfmarkHolder`).
+  - شمارۀ پیشین در `metadata.other_shelfmarks` می‌ماند: `{shelfmark, in: fankha, review}`. صفحۀ نسخه آن را زیر شمارۀ نسخه نشان می‌دهد: «شمارۀ دیگر: … (در فنخا)».
+  - مدخل‌های نسخه در همان فهرست، با `Extractors::extract` در `shelf_page` مدخل برگزیده، و اگر نشد با `TextRefresh::find`، متن تازه می‌گیرند. تطبیقی (`origin = match`) که در جلد دیگری است به جلد مدخل برگزیده می‌رود، و `status = verified` و `match_method = printed_shelfmark` می‌گیرد. نسخۀ گروه «بی‌تطبیق» مدخلی ندارد و یکی با همین ویژگی‌ها می‌گیرد.
+  - یک `AuditLog` با `action = verify`: `old_values` شامل شماره و کلیدها، `metadata` و `retexts` است (ستون‌های متن، جلد و وضع)، و `new_values` شامل `added_source_entry` است. `AuditLogController::rollbackVerify` اکنون مدخل افزوده را هم حذف می‌کند.
+- **پنل:** `admin.printed-shelfmarks.index` (`PrintedShelfmarkReviewController`، دسترسی `suggestions.review`). زبانه‌ها: در انتظار، بعداً، تصمیم‌گرفته. صافی بر پایۀ `level` است و «مطمئن» اول می‌آید. در `ReviewQueues` صف «نرم» است، پس به شمار منو افزوده نمی‌شود.
+- **تمرین (`fahares_prod`):** «queued: ambiguous 73, high 41, low 33, taken 47, twin 15»؛ اجرای دوم «already queued: 209». `write` و سپس `undo` درون تراکنش برای شش نسخه آزموده شد:
+  - گلپایگانی 1/87-82/1 ← 1/87-87/1 و 5459/4-27/165 ← 5495/4-27/165: متن همان ماند.
+  - مسجد اعظم 3629 ← 3429: تطبیق از ج ۱ ص ۳۶۰ به ج ۲ ص ۱۴۳ رفت.
+  - مسجد اعظم بی‌تطبیق 3237/2 ← 3231/2: مدخل تازه در ج ۳ ص ۵۴۰.
+  - سپهسالار 641/6 ← 6411/6: مدخل تازه در ج ۴ ص ۲۵۸.
+  - سپهسالار 6296/2 ← 6295/2: ص ۳۲۵ به ص ۲۷.
+  - بازگرداندن هر شش را به حال پیش برد و مدخل‌های تازه را پاک کرد. صف ۲۰۹ موردی در رونوشت محلی ماند.
+- **آزمون:** `PrintedShelfmarkReviewTest`، سه آزمون:
+  - نوشتن، شمارۀ دیگر، جابه‌جایی و تأیید تطبیق، صفحۀ نسخه، و بازگرداندن از لاگ.
+  - رد شمارۀ گرفته‌شده و «شمارۀ فنخا درست است».
+  - کنار ماندن نسخه‌ای که شماره‌اش عوض شده است.
+- **اجرا در پروداکشن، پس از انتشار:** با تأیید کاربر، پشتیبان و سپس `scripts/dev/prod-run item64-shelfmarks -- 'php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`. این فرمان فقط ۲۰۹ سطر `manuscript_reviews` می‌سازد.

@@ -457,6 +457,10 @@ class AuditLogController extends Controller
             \App\Models\SourceEntry::find($retext['id'])?->forceFill(array_diff_key($retext, ['id' => 0]))->save();
         }
         unset($old['retexts']);
+        // an entry made in a printed catalogue when its shelfmark was taken from it (step 14.554) goes
+        if ($addedEntry = $log->new_values['added_source_entry'] ?? null) {
+            \App\Models\SourceEntry::whereKey($addedEntry)->delete();
+        }
         // A corrected entry in another source (step 13.3) is a row of its own: its earlier columns go back there
         if ($entry = $old['source_entry'] ?? null) {
             unset($old['source_entry']);
