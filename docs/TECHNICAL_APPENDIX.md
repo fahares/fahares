@@ -17464,15 +17464,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
 
-### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
-- **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
-  - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
-  - معجم التراث الکلامی: `{volumes, pairs_after_name, volume_first}`.
-  - با اجرای دوباره چیزی تغییر نمی‌کند. کد تغییری ندارد.
-- **سنجش:**
-  - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
-  - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
-  - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
 ### گام ۱۴.۵۷۰: لنگر متن (`TextAnchor`)، `reading_items`، `ReadingController` و `CompareController`
 - **migration ‏`2026_12_09_500001`:**
   - به `note_links` این ستون‌ها افزوده شد: `quote` (۱۰۰۰)، `prefix` و `suffix` (۶۴؛ حداکثر ۳۲ نویسۀ تاشده پیش و پس از تکه)، و `lost`.
@@ -17500,6 +17491,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - آغاز و انجام در مرورگر با زیرترتیب مشترکِ بیشینۀ واژه‌ها با ستون نخست سنجیده می‌شوند (حداکثر ۴۰۰ واژه).
   - فهرست افزودن، تا ۳۰۰ نسخۀ دیگرِ اثرِ ستون نخست را دارد.
 - **آزمون‌ها:** `tests/Feature/DeskToolsTest.php` (۴).
+
+### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
+- **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
+  - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
+  - معجم التراث الکلامی: `{volumes, pairs_after_name, volume_first}`.
+  - با اجرای دوباره چیزی تغییر نمی‌کند. کد تغییری ندارد.
+- **سنجش:**
+  - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
+  - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
+  - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
+
 ### گام ۱۴.۵۷۲: فهرست کتب مشایخ ج ۱ و استوری ج ۲ (طب)
 
 - **فهرست کتب مشایخ ج ۱ (`shaykhi`):** `../fahares-sources/shaykhi/v01-02.pdf`، برگ ۱۸ تا ۱۵۲. صفحۀ راست برگ L برابر 2L − ۳۴ است. سرصفحۀ برگ‌های ۱۸، ۲۰، ۴۰، ۸۰، ۱۲۰، ۱۵۱ و ۱۵۲ دیده شد و برگ تکراری ندارد (برخلاف ج ۲). نقشه `shaykhi/v01.map.json`، ص ۲ تا ۲۷۰. ص ۵۶–۵۷ شرح آثار حاج محمدکریم‌خان است، که ارجاع‌های «الکتاب المبین»، «مصباح السالکین»، «مجالس» و «توحید» به آن است. برگه‌ها با `--keep-foot --mupdf --width 1611` ساخته شدند (۲۶۹ پرونده).
