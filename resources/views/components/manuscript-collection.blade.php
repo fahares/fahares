@@ -27,7 +27,7 @@
                 @if($volumes)
                     {{ __('مجلدهای همین اثر در همین کتابخانه که زیر شمارۀ :n آمده‌اند.', ['n' => $number]) }}
                 @else
-                    {{ __('این نسخه در مجموعۀ شمارۀ') }} <span dir="ltr">{{ \App\Support\Num::digits($number) }}</span>{{ $manuscript->rangeLabel() ? '، ' . $manuscript->rangeLabel() : '' }}{{ __('، همراه با این رساله‌ها') }}{{ $siblings->contains(fn ($m) => $m->range_from) ? ' ' . __('(به ترتیب برگ)') : '' }} {{ __('صحافی شده است.') }}
+                    {!! __('این نسخه در مجموعۀ شمارۀ :number:range، همراه با این رساله‌ها:order صحافی شده است.', ['number' => '<span dir="ltr">' . e(\App\Support\Num::digits($number)) . '</span>', 'range' => e($manuscript->rangeLabel() ? '، ' . $manuscript->rangeLabel() : ''), 'order' => $siblings->contains(fn ($m) => $m->range_from) ? ' ' . e(__('(به ترتیب برگ)')) : '']) !!}
                     @if(\App\Models\Manuscript::isRunKey($number))
                         {{ __('کتابخانه به هر رسالۀ این مجلد شماره‌ای جداگانه داده است؛ پیوستگی برگ‌ها و اندازۀ یکسانشان نشان می‌دهد که با هم صحافی شده‌اند.') }}
                     @elseif(! \App\Models\Manuscript::collectionKey($manuscript->shelfmark) && ! $manuscript->provenance())
