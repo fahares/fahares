@@ -17740,3 +17740,39 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۵۹۲: شکل‌های ارجاع «دانشگاه» در الذریعه و فهرست مطهری
 - **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۹۱: جدول `text_links`، `TextLinksController` و `TextLinkReviewController`
+- **migration ‏`2026_12_10_200001`:** جدول `text_links` با این ستون‌ها:
+  - `user_id`؛
+  - `linkable_type`/`linkable_id`/`page`، که جلد با صفحه یا مدخل است؛
+  - `quote`، `prefix`، `suffix` و `lost`؛
+  - `target_type`/`target_id`؛
+  - `status` (`pending`، `published` یا `rejected`)، `credit_name`، `held_credit_name`، `reviewed_by`، `reviewed_at` و `review_note`.
+- **`App\Models\TextLink`:**
+  - `TARGETS` نوع‌ها را به کلاس‌ها می‌برد: person، work، manuscript، library و source.
+  - `submit()` با `notes.publish` پیوند را منتشر می‌کند، وگرنه آن را در انتظار می‌گذارد و `notes.pending` را می‌فرستد.
+  - `targetRow()` از `SuggestionRegistry::describe` ساخته می‌شود.
+- **مسیرها:**
+  - `POST /my/text-links`: `link`، `anchor`، `target.type` و `target.id`، و `credit_name`. `NotesController::record` و `anchor` برای همین public شدند. پیوند یکسان دوباره ساخته نمی‌شود. بیشتر از ۱۰۰ پیوند در انتظار برای یک کاربر، ۴۲۹ می‌دهد.
+  - `DELETE /my/text-links/{link}`: تنها برای سازندۀ پیوند.
+  - پنل: `GET /admin/text-links` و `POST /admin/text-links/{link}/review`، با `can:notes.review`. اعلان `notes.reviewed` به سازنده می‌رود.
+- **`<x-text-notes>`:**
+  - پیوندهای منتشرشده‌ای که `lost` نیستند، و همۀ پیوندهای خود خواننده را می‌آورد، تا ۳۰۰.
+  - دکمۀ دوم «پیوند به رکورد» در جعبۀ انتخاب آمد. جعبۀ پیوند `/api/suggestions/lookup` را به کار می‌برد.
+  - نشان پیوندها `desk-link` است، و برای پیوند در انتظار `desk-link--pending`.
+  - `#link-{id}` در نشانی، تکه را نشان می‌دهد و برجسته می‌کند.
+  - `sessionStorage` مهمان حالا `what` (`note` یا `link`) را هم نگه می‌دارد.
+  - هر سه `:style` به شیء تبدیل شدند. بستن به رشته، `display: none` حاصل از `x-show` را پاک می‌کرد، اگر جا هنگام بسته بودن عوض می‌شد.
+- **`<x-source.reader-links :record>`:**
+  - در صفحه‌های شخص، اثر، نسخه، کتابخانه و منبع آمد.
+  - تا ۱۰۰ پیوند منتشرشده را نشان می‌دهد، هر کدام با جای خود در منبع.
+  - متن‌هایش با `__()` نوشته شده‌اند و عربی‌شان در `lang/ar.json` است.
+- **`desk:check-anchors`:** `text_links` را هم وارسی می‌کند.
+- **`Bookmark::moveToTarget`:** `text_links.target_id` رکورد ادغام‌شده را هم جابه‌جا می‌کند.
+- **مجوزها:** برچسب‌ها و شرح `notes.publish` و `notes.review` پیوندها را هم در بر گرفتند. برچسب دو نوع اعلان هم همین‌طور.
+- **آزمون‌ها:** `tests/Feature/TextLinksTest.php` (۲).

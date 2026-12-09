@@ -448,6 +448,9 @@
             <!-- Relations with other works (commentary on, translation of…) -->
             <x-record-relations :record="$work" />
 
+            <!-- readers' links from the sources' text to this work (step 14.591) -->
+            <x-source.reader-links :record="$work" />
+
             <x-suggest.readings />
 
             <!-- RESEARCH NOTES: published notes and the invitation to add one -->
