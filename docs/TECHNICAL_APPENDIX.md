@@ -17815,22 +17815,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
   - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
 
-### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
-- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
-- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
-- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
-### گام ۱۴.۵۹۶: `App\Support\Tags`، `SourceReference::csl` و جست‌وجو به‌عنوان قلم پروژه
-- **migration ‏`2026_12_10_300001`:** ستون JSON ‏`tags` در `bookmarks` و `notes`، با cast ‏`array` در هر دو مدل.
-- **`App\Support\Tags`:**
-  - `clean()` فهرست نوشته‌شده یا آرایه را می‌پالاید: جداکننده‌های «،» «,» «;» و سطر، «#» آغاز را می‌اندازد، هر برچسب یک بار، تا `MAX` ۱۰ و هر کدام تا `LENGTH` ۳۰ نویسه. فهرست تهی null می‌شود.
-  - `forUser()` شمار هر برچسب در نشان‌ها و یادداشت‌های کاربر است.
-- **مسیرها:** `PATCH /my/desk/bookmarks/{bookmark}` و `PATCH /my/desk/notes/{note}` کلید `tags` را می‌پذیرند. فرستادن برچسب تنها، وضعیت نشان را دست نمی‌زند. `?tag=` در زبانه‌ها با `whereJsonContains` فیلتر می‌کند. فیلتر برچسب در `<x-desk-tags>` است.
-- **CSL-JSON:** `SourceReference::csl()` برای منبع و `DeskCitation::csl()` برای رکورد. نام پدیدآور و سال `literal` می‌مانند، چون نام به نام و نام خانوادگی شکسته نمی‌شود و سال ممکن است قمری باشد. قالب `json` در `desk.projects.bibliography`، `lists.bibliography` و `shared.bibliography` آمد، با نوع `application/vnd.citationstyles.csl+json`.
-- **جست‌وجو در پروژه:** `ProjectsController::item()` نوع `search` را هم می‌پذیرد، که `SavedSearch` کاربر است. `rows()` برای آن سطری با `kind` ‏`search` می‌سازد که مانند نشان کشیده می‌شود. قلاب `deleted` ‏`SavedSearch` قلم‌های پروژه را پاک می‌کند. شمار «مورد» در `/lists` همه جز یادداشت‌ها را می‌شمارد.
-- **sitemap:** `SitemapController::getStaticUrls` ‏`lists.index` و `lists.show` هر پروژۀ منتشرشده را می‌افزاید، تا ۵۰۰۰.
-- **مقایسه:** در `compare.blade.php` ‏`base` و `cell(cells, i)` آمدند. هر ردیف آغاز و انجام سلول‌هایش را در `x-data` دارد.
-- **آزمون‌ها:** `tests/Feature/DeskLeftoversTest.php` (۵)، و یک بند در `DeskToolsTest`.
 ### گام ۱۴.۵۹۴: رشته‌های آمار، منابع، موضوع، جریده و مشارکت
 
 - **قالب‌ها:** همۀ `insights/*` (صفحه، فرم فیلتر، ۳۴ نمودار)، `sources/*`، `source-pages/show`، `source-items/show`، `catalogers/*`، `subjects/*`، `cite/show`، `posts/*`، `pages/*`، `lists/*`، `records/removed`، `contribute/*`، `contributions/*` و جزءهای `catalog-viewer`، `quick-note`، `announcement`، `maintenance-notice`، `source/cite-link`، `source/cite-quote`، `source/toc`، `ui/machine-review-toast`.
@@ -17849,3 +17833,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
 - **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
 - **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
+
+### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
+- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
+- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
+- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
+
+### گام ۱۴.۵۹۶: `App\Support\Tags`، `SourceReference::csl` و جست‌وجو به‌عنوان قلم پروژه
+- **migration ‏`2026_12_10_300001`:** ستون JSON ‏`tags` در `bookmarks` و `notes`، با cast ‏`array` در هر دو مدل.
+- **`App\Support\Tags`:**
+  - `clean()` فهرست نوشته‌شده یا آرایه را می‌پالاید: جداکننده‌های «،» «,» «;» و سطر، «#» آغاز را می‌اندازد، هر برچسب یک بار، تا `MAX` ۱۰ و هر کدام تا `LENGTH` ۳۰ نویسه. فهرست تهی null می‌شود.
+  - `forUser()` شمار هر برچسب در نشان‌ها و یادداشت‌های کاربر است.
+- **مسیرها:** `PATCH /my/desk/bookmarks/{bookmark}` و `PATCH /my/desk/notes/{note}` کلید `tags` را می‌پذیرند. فرستادن برچسب تنها، وضعیت نشان را دست نمی‌زند. `?tag=` در زبانه‌ها با `whereJsonContains` فیلتر می‌کند. فیلتر برچسب در `<x-desk-tags>` است.
+- **CSL-JSON:** `SourceReference::csl()` برای منبع و `DeskCitation::csl()` برای رکورد. نام پدیدآور و سال `literal` می‌مانند، چون نام به نام و نام خانوادگی شکسته نمی‌شود و سال ممکن است قمری باشد. قالب `json` در `desk.projects.bibliography`، `lists.bibliography` و `shared.bibliography` آمد، با نوع `application/vnd.citationstyles.csl+json`.
+- **جست‌وجو در پروژه:** `ProjectsController::item()` نوع `search` را هم می‌پذیرد، که `SavedSearch` کاربر است. `rows()` برای آن سطری با `kind` ‏`search` می‌سازد که مانند نشان کشیده می‌شود. قلاب `deleted` ‏`SavedSearch` قلم‌های پروژه را پاک می‌کند. شمار «مورد» در `/lists` همه جز یادداشت‌ها را می‌شمارد.
+- **sitemap:** `SitemapController::getStaticUrls` ‏`lists.index` و `lists.show` هر پروژۀ منتشرشده را می‌افزاید، تا ۵۰۰۰.
+- **مقایسه:** در `compare.blade.php` ‏`base` و `cell(cells, i)` آمدند. هر ردیف آغاز و انجام سلول‌هایش را در `x-data` دارد.
+- **آزمون‌ها:** `tests/Feature/DeskLeftoversTest.php` (۵)، و یک بند در `DeskToolsTest`.
