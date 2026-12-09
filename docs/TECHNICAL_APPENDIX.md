@@ -17511,32 +17511,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برای تولید:**
   1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».
-### گام ۱۴.۵۷۷: `App\Support\AnnouncementText`
-- **`AnnouncementText::LINK`:** الگوی ‎`[words](http(s)://address)`‎. برچسب نه `[` و `]` دارد و نه شکستن سطر. نشانی نه فاصله دارد، نه پرانتز، نه `<>` و نه نقل‌قول.
-- **`html($text, $attributes = '')`:** نخست کل متن را با `htmlspecialchars` می‌گریزاند، سپس الگو را روی متن گریزانده جایگزین می‌کند. پس برچسب و نشانی نمی‌توانند نشانه‌گذاری خودشان را بیاورند، و `&` نشانی به `&amp;` درون `href` می‌رود.
-- **`plain($text)`:** هر پیوند را با برچسبش جایگزین می‌کند.
-- **کاربردها:**
-  - `AnnouncementTelegram::compose` برای متن و متن تلگرام. `length()` همچنان متن دیدنی (بی تگ) را می‌شمارد.
-  - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
-  - `AnnouncementNotice::$text` اکنون `plain(body)` است.
-  - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
-### گام ۱۴.۵۷۵: اشتراک پروژه (`share_token`، `published_at`) و `ListsController`
-- **migration ‏`2026_12_09_600001`:** به `projects` این ستون‌ها افزوده شد: `share_token` (۴۰، یکتا)، `published_at` (نمایه‌دار)، `public_name` (۱۵۰) و `share_notes`.
-- **`PATCH /my/desk/projects/{project}/share`** (`ProjectsController::share`):
-  - `link`: نشانه‌ای ۳۲ نویسه‌ای با `Str::random` می‌سازد یا برمی‌دارد.
-  - `public`: `published_at` را می‌گذارد یا برمی‌دارد. اگر `public_name` تهی باشد، نام حساب جایش می‌نشیند.
-  - `notes` و `public_name` را هم می‌گیرد.
-  - پروژۀ دیگری ۴۰۴ می‌دهد.
-- **مسیرهای عمومی:**
-  - `GET /lists`: فهرست‌های منتشرشده، تازه‌تر نخست. شمار موردها، اگر یادداشت‌ها پنهان باشند، تنها نشان‌ها را می‌شمارد.
-  - `GET /lists/{project}`: تنها اگر منتشر شده باشد.
-  - `GET /shared/{token}`: `noindex, nofollow`. نشانه‌ای کوتاه‌تر از ۲۰ نویسه ۴۰۴ می‌دهد.
-  - فهرست منابع هر دو: `…/bibliography.{txt|bib|ris}`.
-- **`ProjectsController::rows($project, shared: true)` و `bibliographyFile(…, shared: true)`:**
-  - یادداشت‌ها را تنها با `share_notes` می‌آورند، و بی پروژه‌های دیگرشان، تاریخ ویرایش و سنجاق.
-  - `status` نشان را تهی می‌کنند.
-  - رکوردهای پیوندهای یادداشت تنها با `share_notes` در فهرست منابع می‌آیند.
-- **آزمون‌ها:** `tests/Feature/DeskSharingTest.php` (۲).
+
 ### گام ۱۴.۵۷۳: vHMML، ترتیب ساخت پرونده‌ها، و کتابخانۀ ملی بوسنی
 - **خطای تولید:** `catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json --dry-run` در تولید (فقط‌خواندنی) «Not on the site: تشئید-مبانی-الایمان-و-تزئیف-اصول-اهل-العدوان-87279» داد. هیچ داده‌ای نوشته نشد.
 - **علت:** `without_own.py` فقط آثاری را کنار می‌گذاشت که همۀ نسخه‌هایشان از خود کتابخانه بود. اثر 87279 پس از ورود ممتاز العلماء یک نسخۀ دیگر هم داشت (MS 337)، پس ماند. محمودآباد هم MS 930 را با همان اثرِ ساختۀ خودش تطبیق داد.
@@ -17569,6 +17544,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - `--undo` و ورود دوباره یکسان بود.
     - ۴۰ نسخه، ۱۰ اثر، صفحۀ کتابخانه و منبع، و سه نسخۀ ویژه: ۵۵ پاسخ ۲۰۰.
   - تولید: پس از توبینگن، `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-bosnia.json`.
+
 ### گام ۱۴.۵۷۴: جملۀ کامل، یک کلید
 
 - **الگو:** `{!! __('این نسخه عکسی یا میکروفیلمِ :copy است.', ['copy' => '<a href="' . e(route(…)) . '" class="…">' . e($label) . '</a>']) !!}`. خروجی فارسی همان بایت‌های پیشین است، چون پیش‌تر هم `{{ }}` فقط مقدار را escape می‌کرد و متن فارسی کلید نویسه‌ای برای escape ندارد.
@@ -17581,3 +17557,31 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دانسته دست‌نخورده:** برچسب و مقدار («شمارۀ دیگر: …»)، دو جملۀ جدا کنار هم، و جملۀ بازخوانی تاریخ کتابت که هر پاره‌اش یک بند کامل است.
 - **مقایسۀ HTML فارسی:** جز صفحۀ نخست (نمونۀ تصادفی)، تنها دو تفاوت در همۀ صفحه‌های دارای میز پیشنهاد: `.replace` در JS، و سطرشکنی پیش از پیوند «پیشنهادهای من» که یک فاصله شد.
 - **مانده:** `components/bookmark` و `my/desk-*` در انتشارهای ۴۱۹ و ۴۲۰ از سمت `main` آمدند و متنشان در `__()` نیست. نشست میز کار هنوز این پرونده‌ها را عوض می‌کند (مرحلۀ «د» در صف)، پس پیچیدنشان به پایان آن مرحله‌ها می‌ماند.
+
+### گام ۱۴.۵۷۵: اشتراک پروژه (`share_token`، `published_at`) و `ListsController`
+- **migration ‏`2026_12_09_600001`:** به `projects` این ستون‌ها افزوده شد: `share_token` (۴۰، یکتا)، `published_at` (نمایه‌دار)، `public_name` (۱۵۰) و `share_notes`.
+- **`PATCH /my/desk/projects/{project}/share`** (`ProjectsController::share`):
+  - `link`: نشانه‌ای ۳۲ نویسه‌ای با `Str::random` می‌سازد یا برمی‌دارد.
+  - `public`: `published_at` را می‌گذارد یا برمی‌دارد. اگر `public_name` تهی باشد، نام حساب جایش می‌نشیند.
+  - `notes` و `public_name` را هم می‌گیرد.
+  - پروژۀ دیگری ۴۰۴ می‌دهد.
+- **مسیرهای عمومی:**
+  - `GET /lists`: فهرست‌های منتشرشده، تازه‌تر نخست. شمار موردها، اگر یادداشت‌ها پنهان باشند، تنها نشان‌ها را می‌شمارد.
+  - `GET /lists/{project}`: تنها اگر منتشر شده باشد.
+  - `GET /shared/{token}`: `noindex, nofollow`. نشانه‌ای کوتاه‌تر از ۲۰ نویسه ۴۰۴ می‌دهد.
+  - فهرست منابع هر دو: `…/bibliography.{txt|bib|ris}`.
+- **`ProjectsController::rows($project, shared: true)` و `bibliographyFile(…, shared: true)`:**
+  - یادداشت‌ها را تنها با `share_notes` می‌آورند، و بی پروژه‌های دیگرشان، تاریخ ویرایش و سنجاق.
+  - `status` نشان را تهی می‌کنند.
+  - رکوردهای پیوندهای یادداشت تنها با `share_notes` در فهرست منابع می‌آیند.
+- **آزمون‌ها:** `tests/Feature/DeskSharingTest.php` (۲).
+
+### گام ۱۴.۵۷۷: `App\Support\AnnouncementText`
+- **`AnnouncementText::LINK`:** الگوی ‎`[words](http(s)://address)`‎. برچسب نه `[` و `]` دارد و نه شکستن سطر. نشانی نه فاصله دارد، نه پرانتز، نه `<>` و نه نقل‌قول.
+- **`html($text, $attributes = '')`:** نخست کل متن را با `htmlspecialchars` می‌گریزاند، سپس الگو را روی متن گریزانده جایگزین می‌کند. پس برچسب و نشانی نمی‌توانند نشانه‌گذاری خودشان را بیاورند، و `&` نشانی به `&amp;` درون `href` می‌رود.
+- **`plain($text)`:** هر پیوند را با برچسبش جایگزین می‌کند.
+- **کاربردها:**
+  - `AnnouncementTelegram::compose` برای متن و متن تلگرام. `length()` همچنان متن دیدنی (بی تگ) را می‌شمارد.
+  - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
+  - `AnnouncementNotice::$text` اکنون `plain(body)` است.
+  - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
