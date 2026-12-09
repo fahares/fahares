@@ -16797,3 +16797,26 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش حجم:** صفحۀ اثر ۳۴۹۹ خام ۴۵۴ کیلوبایت: کلاس‌ها ۱۰۴، فاصله‌ها ۹۵، ویژگی‌های Alpine ۹۶، SVG ۲۰ (۷۹ عدد). روی سیم با gzip ۶۱٬۸۲۷ بایت.
 - **آزمون:** `tests/Feature/SeoTagsTest.php`: عنوان و توضیح هر نوع صفحه، بلوک‌های JSON-LD و breadcrumb، نبودِ سرتیتر خالی یا پنهان، و عنوانی با `</script>` که JSON را نمی‌شکند.
 - **رندر روی `fahares_prod`:** آثار ۳۴۹۹ و ۳۷۴۲۴، نسخۀ ۹۲۸۷۶، اشخاص ۳۴۸ و ۸۰۶، کتابخانۀ ۴ و صفحۀ اصلی، همه ۲۰۰ با JSON معتبر، یک h1 و بی‌سرتیتر خالی.
+
+### گام ۱۴.۵۴۰: منچستر (`fihrist-manchester.json`)، و `via_record`
+- **`via_record`:**
+  - `build_import.py` آرگومان پنجم `site-copies.tsv` را می‌گیرد. برای اثری که slug آن شکل «…-vNN-NNN» ندارد (اثرِ ساختۀ یک ورود) و نسخه‌ای از Fihrist در سایت دارد، `work.via_record` را می‌نویسد، یعنی رکورد آن نسخه.
+  - `ImportCatalogueCopiesCommand::worksByRecord()` این رکوردها را با `json_value(metadata, '$.fihrist.record')` به اثرِ کنونی نسخه‌شان می‌برد. `workId()` نخست همین را به کار می‌برد و اگر نبود slug را. `missingSlugs()` اثری را که با رکورد یافته شده نمی‌شمارد.
+  - اثر ادغام‌شده هم درست یافته می‌شود، چون نسخه به اثر ماندنی رفته است.
+  - آزمون: `test_a_work_named_by_the_record_of_one_of_its_copies_needs_no_slug_of_the_site`.
+- **پرونده‌ها:**
+  - `../fahares-sources/fihrist/manchester/` (۱٬۳۹۰ XML)، `manchester-latin-titles.tsv` و `-fa.tsv`، و `overrides-manchester.tsv` (۹۶ سطر: ۳۲ تصمیم و ۶۴ `skip`).
+  - کتابخانه: `uk-manchester-john-rylands`، «دانشگاه منچستر»، منچستر، «کتابخانۀ جان رایلندز دانشگاه منچستر».
+- **`parse_tei.py`:** با `--parents` و `--without="Indian Drawings"`. گزینۀ تازۀ `--without=<collection>` رکوردهای آن مجموعه را کنار می‌گذارد. ۳٬۹۰۲ قلم به ۱٬۶۸۲ رسید. پس از `skip` قلم‌های «خلاصة الاشعار» (Persian MS 55/2 تا 50، با ۵۵/۱ ← `xolasat-ol-asar-va-zobdat-ol-afkar-v13-1923`) و «حدیقه» (Persian MS 843/2 تا 16، با ۸۴۳/۱ ← `hadiqat-ol-haqiqat-va-sariat-ot-tariqa-v12-1477`)، ۱٬۶۱۸ ماند.
+- **تطبیق:**
+  - **زیر اثر موجود (۸۷۸):** ۶۸۵ کلید، ۱۲۱ عنوان و مؤلف، ۲۴ واژه‌ها، ۱۵ تنها عنوان، ۷ دیگر و ۲۶ دستی.
+  - **زیر اثر تازه (۷۴۰، در ۷۰۰ اثر):** ۳۷۷ بی‌همتا، ۲۵۳ توضیح، ۵۴ مؤلف دیگر، ۲۸ چندنامزدی، ۲۲ عنوانِ عام و ۶ دستی (`new`).
+- **تصمیم‌های دستی:**
+  - **کلید نادرست:** Arabic MS 251 ← حاشیۀ لاری، Arabic MS 259 ← «الاربعین» غزالی، Gaster MS Misc 1519 ← «صور الکواکب» صوفی.
+  - **`new`:** Persian MS 489، 500/9، 500/31، 500/39 و 770، و Arabic MS 2، یعنی «کلیلة ودمنة» عربی ابن مقفع، که قاعدۀ واژه‌ها به نسخۀ منظوم داده بود.
+  - **`strict_near.py` (به خواست کاربر برای مصرف کمتر):** از عنوان‌های نزدیک تنها آن‌هایی پذیرفته شد که عنوانشان، بی املا، یکی است و یک واژۀ نام مؤلف مشترک دارند. ۲۴ نامزد آمد و ۲۱ پذیرفته شد، از جمله «وفيات الاعيان» (۴)، «مروج الذهب»، «فرهاد و شیرین» (۲)، «گوی و چوگان» (۲) و «شیرازنامه». سه نامزد رد شد: «غزلیات» خاقانی، «راحة القلوب» و «جامع اللغات».
+  - بازبینی کامل ۱۷۵ عنوان نزدیکِ دیگر انجام نشد.
+- **کپی محلی:** `fahares-db-20261205-205536`. ترینیتی و سنت اندروز روی آن وارد شدند و `works.tsv`، `people.tsv` و `site-copies.tsv` (۴٬۰۸۸) از آن گرفته شدند.
+- **تمرین:** خشک «create: 1618 copies (878 under existing works, 740 under new works, 700 works)». اجرا «1618 copies made». خشک دوم «1618 unchanged». `--undo`: «library removed».
+- **لوگو:** `../fahares-sources/library-logos/manchester.png` از `https://assets.manchester.ac.uk/corporate/images/design/logo-university-of-manchester.png`. PNG ۲۰۶×۸۶ و بزرگ‌ترش در سایت نیست (اصل در `originals/manchester-dl/`).
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-manchester.json --dry-run < /dev/null` و بی آن.
