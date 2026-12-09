@@ -1,0 +1,245 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "de-gotha-research-library",
+  "name": "کتابخانۀ پژوهشی گوتا",
+  "city": "گوتا",
+  "country": "آلمان",
+  "full_name": "کتابخانۀ دانشگاهی و پژوهشی ارفورت/گوتا"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "1894",
+   "folios": 311,
+   "lines": 23,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4012",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4012",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4012",
+    "shelfmark": "1894",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20969",
+    "author_key": "person_90068840",
+    "title": "Ibn al-Quff's commentary on the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the University and Research Library of Gotha.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 2b; the beginning of each Book is as follows: Bk1: 2b; Bk2: 95b; Bk3: 224b. Bk4-7 are in MS 1895."
+    ],
+    "bibliography": [
+     "Pertsch, Wilhelm, 1859, iii, p. 443–4"
+    ],
+    "extent": "311 leaves (ff. 1a-311b)",
+    "layout": "One column with 23 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated. Originally, it was bound with MS 1895.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط لابن القف الکرکی",
+    "author_name": "ابن القف الکرکی",
+    "language": "عربی",
+    "transliteration": "ibn-ul quff’s commentary on ṯe hippocratic aphorisms",
+    "key": "fihrist:work_20969",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "1895",
+   "folios": 323,
+   "lines": 23,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4013",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4013",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4013",
+    "shelfmark": "1895",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20969",
+    "author_key": "person_90068840",
+    "title": "Ibn al-Quff's commentary on the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the University and Research Library of Gotha.",
+     "This is a lemmatically arranged commentary. It contains Bk4-7; the beginning of each Book is as follows: Bk4: 1b; Bk5: 118b; Bk6: 223a; Bk7: 280b."
+    ],
+    "bibliography": [
+     "Pertsch, Wilhelm, 1859, iii, p. 443–4"
+    ],
+    "extent": "323 leaves (ff. 1a-323b)",
+    "layout": "One column with 23 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated. Originally, it was bound with MS 1894.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط لابن القف الکرکی",
+    "author_name": "ابن القف الکرکی",
+    "language": "عربی",
+    "transliteration": "ibn-ul quff’s commentary on ṯe hippocratic aphorisms",
+    "key": "fihrist:work_20969",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "1896",
+   "folios": 59,
+   "lines": 18,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4014",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4014",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4014",
+    "shelfmark": "1896",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20969",
+    "author_key": "person_90068840",
+    "title": "Ibn al-Quff's commentary on the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the University and Research Library of Gotha.",
+     "This is a lemmatically arranged commentary. It contains only a part of Book 1."
+    ],
+    "bibliography": [
+     "Pertsch, Wilhelm, 1859, iii, p. 443–4"
+    ],
+    "extent": "59 leaves (ff. 1a-59b)",
+    "layout": "One column with 18 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط لابن القف الکرکی",
+    "author_name": "ابن القف الکرکی",
+    "language": "عربی",
+    "transliteration": "ibn-ul quff’s commentary on ṯe hippocratic aphorisms",
+    "key": "fihrist:work_20969",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "1897",
+   "folios": 110,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "700ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4015",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4015",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4015",
+    "shelfmark": "1897",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20966",
+    "author_key": "person_17316331",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the University and Research Library of Gotha.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 1b; Bk2: 17a; Bk3: 31b; Bk4: 46b; Bk5: 66a; Bk6: 85a; Bk7: 98a."
+    ],
+    "bibliography": [
+     "Pertsch, Wilhelm, 1859-93, iii, p. 444–5"
+    ],
+    "extent": "110 leaves (ff. 1a-110b)",
+    "layout": "One column with 17-21 lines",
+    "hands": [
+     "The text is written in naskh. Two hands are involved in this codex. The first hand has copied ff.1-15 (21 lines per page), the second has copied ff. 16-104 (19 lines per page), and the first hand has copied the rest of it (17 lines per page)."
+    ],
+    "origin": "The first hand has put the date of copying as 700 H (1300CE).",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "شرح-الفصول-لإبقراط-83090",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11162"
+   }
+  },
+  {
+   "shelfmark": "1898",
+   "folios": 184,
+   "lines": 13,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4016",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4016",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4016",
+    "shelfmark": "1898",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20966",
+    "author_key": "person_17316331",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the University and Research Library of Gotha.",
+     "MS is entitled kitāb minhāj al-bayān fī ʼilm al-ḥikmah ʼalā al-tamām. This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 1b; Bk2: 31b; Bk3: 54a; Bk4: 77a; Bk5: 110b; Bk6: 142a; Bk7: 166a."
+    ],
+    "bibliography": [
+     "Pertsch, Wilhelm 1859–93 Die orientalischen handschriften der Herzoglichen bibliothek zu Gotha, iii, p.445."
+    ],
+    "extent": "184 leaves (ff. 1a-184b)",
+    "layout": "One column with 13 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated. It has the title: kitāb minhāj al-bayān fī ʼilm al-ḥikmah ʼalā al-tamām.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "شرح-الفصول-لإبقراط-83090",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11162"
+   }
+  }
+ ]
+}

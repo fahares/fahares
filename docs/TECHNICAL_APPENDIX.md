@@ -17243,3 +17243,46 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار و پس از ورود بادلیان (۱۴.۵۴۷):** با تأیید کاربر، پشتیبان کامل، سپس با `prod-run` و یکی‌یکی (`--dry-run` نخست، و `< /dev/null`):
   - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json`
   - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mumtaz.json`
+### گام ۱۴.۵۵۶: مجموعۀ ولکام (`fihrist-wellcome.json`)
+- **پرونده‌ها و کتابخانه:**
+  - `../fahares-sources/fihrist/wellcome/` (۲۴۲ XML از `collections/wellcome trust/`)، `wellcome-latin-titles-fa.tsv` (۶۱، همه را خودم نوشتم) و `overrides-wellcome.tsv` (۳).
+  - کتابخانه: `uk-london-wellcome-collection`، «مجموعۀ ولکام»، لندن، «کتابخانۀ مجموعۀ ولکام».
+- **`--parents`:** از ۱۱٬۲۱۱ قلمِ برگ، ۲۴۳ نسخه ماند. مثلاً MS Arabic 653، مجموعۀ نامه‌های مهدی سودانی، ۱۲ قلم دارد.
+- **`build.sh`:** چهارده مجموعۀ کوچک پیش از ولکام ساخته می‌شوند، و نقشۀ کلید همان آکسفورد را دارد.
+- **تطبیق:**
+  - **زیر اثر موجود (۸۶):** ۷۹ کلید، ۶ عنوان و مؤلف، ۲ واژه‌ها و ۲ دیگر.
+  - **زیر اثر تازه (۱۵۷، در ۱۵۵ اثر):** ۸۸ بی‌همتا، ۶۰ توضیح، ۴ مؤلف دیگر، ۲ چندنامزدی و ۳ دستی.
+  - **`new`:**
+    - MS Arabic 6: «الطب الجديد الكيميائي»، که کلیدش به «[دعا]» رفته بود.
+    - MS Arabic 15: «المغني» کازرونی، که به «موجز القانون» رفته بود. همین تصمیم در بیرمنگام، Islamic Arabic 672، گرفته شد.
+    - MS Arabic 598/1: «التيسير» دانی، که به «رسالة فی الوفق» رفته بود.
+  - `strict_near.py` تنها یک نامزد آورد، «قصيدة» ابن جماعه، که رد شد.
+- **تمرین (کپی محلی):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)». اجرا «243 copies made». خشک دوم «243 unchanged».
+- **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
+
+### گام ۱۴.۵۵۸: پروژۀ شرح‌های عربی فصول بقراط (`fihrist-hip-*.json`)، و `reuse_key`
+- **پرونده‌ها:**
+  - `../fahares-sources/fihrist/hippocrates/` (۶۶ XML).
+  - `hippocrates-libraries.tsv`: پرونده، idno، کلید کتابخانه و شماره در آن. از جملۀ «Original manuscript in …» هر رکورد ساخته شد. MS 303 (UCLA)، MS R126 (کتابخانۀ کنگره)، Mxt. 1408 (کتابخانۀ ملی اتریش) و MS 885/1 (کوپرولو) با خواندن متن پیدا شدند.
+  - `hippocrates_build.py`: برای هر کتابخانه پروندۀ ورودی، تطبیق و `fihrist-hip-<key>.json` می‌سازد.
+  - `overrides-hippocrates.tsv`.
+- **کتابخانه‌ها (`LIBRARIES`، کلیدهای `hip-*`):**
+  - **۲۳ کتابخانۀ تازه:** `fr-paris-bnf`، `es-escorial-library`، `tr-istanbul-suleymaniye`، `de-gotha-research-library`، `eg-cairo-dar-al-kutub`، `tr-istanbul-beyazit` (مجموعۀ ولی‌الدین افندی)، `de-berlin-staatsbibliothek`، `sy-aleppo-salem-foundation`، `ie-dublin-chester-beatty`، `au-melbourne-university`، `us-new-haven-beinecke`، `lb-beirut-usj`، `us-los-angeles-ucla`، `ir-maragheh-public-library`، `sy-aleppo-mahad-al-turath`، `tr-istanbul-university`، `us-cambridge-houghton`، `ca-montreal-mcgill`، `va-vatican-library`، `nl-leiden-university`، `tr-istanbul-koprulu`، `us-washington-loc` و `at-vienna-onb`.
+  - **کتابخانه‌های موجود، با slug و نام خودشان:** `thran-mgls-4` (مجلس)، `km-mraashy-2` (مرعشی)، `uk-london-british-library`، `uk-cambridge-university-library` و `uk-london-wellcome-collection`.
+- **شماره‌ها:** «MS» از آغاز برداشته شد. همچنین «Arabe 2837» (به‌جای «2837 (fonds arabe)»)، «Tibb Taymur 119»، «Hekimoğlu Ali Paşa 574/2»، «Yeni Cami 919» (سلیمانیه)، «Or 1348» (به شیوۀ بریتیش لایبرری)، «Dd. 12.1/6» و «6617» برای مرعشی، که قلم نخستش «6617/1» است.
+- **رکورد دوتایی:** `MS_2508_Veliyeddin_Efendi.xml` و `MS_Veliyeddin_Efendi_2508.xml` یک نسخه‌اند (همان برگ‌ها و تاریخ ۴۶۰ق)، و اولی کنار ماند (`DROP`).
+- **مؤلف:** Fihrist نام را لاتین و سپس عربی آورده است («Ibn Abī Ṣādiq‏ابن أبي صادق»). `arabic_part()` بخش عربی را نگه می‌دارد.
+- **`overrides-hippocrates.tsv`:**
+  - شرح جالینوس به ترجمۀ حنین (Arabic MSS suppl. 87، Arabe 2835 تا 2837، Árabe 789 تا 791 و 818، ebr. 426) ← `s-u-fusul-i-buqrat-v20-403`.
+  - شرح عبداللطیف بغدادی (Or. quart. 881، Ar 5458/1 و 2، 885/1، 6617/1) ← `s-ul-fusul-i-buqrat-v20-408`.
+  - 6617/2 تا 4 `skip`: سایت قلم‌های دیگر مرعشی ۶۶۱۷ را به ترتیبی دیگر دارد.
+- **`reuse_key`:**
+  - `build_import.py` آن را برای اثر تازه‌ای می‌نویسد که کلیدش را قاعده‌ها داده‌اند. تصمیم دستی (`override`)، `new:` و عنوان کروشه‌دار آن را نمی‌گیرند.
+  - `ImportCatalogueCopiesCommand::worksByKey()` برای چنین کلیدی، اثرِ نخستین نسخه‌ای را که سایت با همان `metadata.fihrist.work_key` دارد در `$made` می‌گذارد.
+  - آزمون: `test_a_key_the_rules_gave_takes_the_work_an_earlier_run_made_for_it`.
+- **تمرین (کپی محلی):**
+  - نخستین تمرین، بی `reuse_key`، برای «فصول أبقراط» (`work_7773`) پنج اثر ساخت. پس از بازگردانی و تمرین دوباره، `work_7773` یک اثر و ۵ نسخه دارد، `work_20969` (ابن قف) یک اثر و ۶ نسخه، و `work_20540` (کیلانی) یک اثر و ۲ نسخه.
+  - روی هم ۶۹ نسخه ساخته شد. مجلس (۲) و مرعشی (۱) مأخذ گرفتند، و کمبریج Dd. 12.1/6 مأخذ Fihrist را از پیش داشت.
+- **لوگوها:** برای ۲۳ کتابخانۀ تازه هنوز گرفته نشده‌اند.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-hip-<key>.json --dry-run < /dev/null` و بی آن.

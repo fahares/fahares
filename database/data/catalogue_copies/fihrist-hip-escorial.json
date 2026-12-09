@@ -1,0 +1,317 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "es-escorial-library",
+  "name": "کتابخانۀ اسکوریال",
+  "city": "اسکوریال",
+  "country": "اسپانیا",
+  "full_name": "کتابخانۀ صومعۀ سلطنتی اسکوریال"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Árabe 789",
+   "folios": 166,
+   "lines": 28,
+   "script_names": "مغربی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4067",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4067",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4067",
+    "shelfmark": "Árabe 789",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20967",
+    "author_key": "person_19690624",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in El Escorial.",
+     "This is Ḥunayn ibn Ishaq's Translation of Galen's commentary on the Hippocratic Aphorisms."
+    ],
+    "bibliography": [
+     "Derenbourg-Renaud, 1941, pp. 1-2."
+    ],
+    "extent": "1 initial flyleaf, 166 leaves, 2 final flyleaves (fols. i, 1a-166b, ii-iii) 250mm 160mm",
+    "layout": "One column with 28 lines for the first hand",
+    "hands": [
+     "The text is written in maghribi. Two hands are involved in the copy. They are different in type of ink, colour of rubrics, and text area. The portion by the first hand is fols.1b-88b (henceforth called the first part), which contains book 4 to book 7, and fols. 161a-166b (henceforce called the third part), which starts from a middle of book 3 Aph. 23 to the end of book 3. The rest of it, i.e., fols. 89a-160b (henceforth called the second part), which starts from a middle of book 1 Aph. 12 to a middle of book 3 Aph. 18, is by another hand."
+    ],
+    "origin": "The copy is unnamed and undated. Derenbourg-Renaud estimates the date of the first hand around 13CE and the date of the second hand around the 15th century.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-u-fusul-i-buqrat-v20-403",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Árabe 790",
+   "folios": 159,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "605ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4068",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4068",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4068",
+    "shelfmark": "Árabe 790",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20967",
+    "author_key": "person_19690624",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in El Escorial.",
+     "This is Ḥunayn ibn Ishaq's Translation of Galen's commentary on the Hippocratic Aphorisms. It is misbounded: the portion of fols. 1a-90b starts from a middle of book 4 Aph. 70 to a middle of book 7 Aph. 70, and fol. 159 has the rest of book 7; and the portion of fols. 91a-150b starts from a middle of book 1 Aph. 1 to a middle of book 3 Aph. 8; and the portion of fols. 151a-158b starts from a middle of book 4 Aph. 47 to book 4 Aph. 66.; moreover, the part starting from a middle of book 3 Aph. 8 to a middle of book 4 Aph. 39 is bounded as E11: Madrid, Escurial, MS árabe 818, fols. 88a-127b. The beginning of each Book is as follows: Bk1: 91a (it lacks the first folios, so it begins in the middle of comm on lemma i. 1); Bk2: 116a; Bk3: 146a; [the major part of Bk 3 and Bk 4 is in E11]; Bk5: 8b; Bk6: 38b; Bk7: 67b.",
+     "The copy is unnamed."
+    ],
+    "bibliography": [
+     "Derenbourg-Renaud, 1941 ii, p. 2."
+    ],
+    "extent": "1 initial flyleaf, 159 leaves (fols. i, 1a-159b) 230mm 160mm",
+    "layout": "One column with 21 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "1209 CE. Produced on 20th Šaʿbān 605H.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-u-fusul-i-buqrat-v20-403",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Árabe 791",
+   "folios": 162,
+   "lines": 19,
+   "script_names": "مغربی",
+   "copy_date_raw": "605ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4069",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4069",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4069",
+    "shelfmark": "Árabe 791",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20967",
+    "author_key": "person_19690624",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in El Escorial.",
+     "This is Ḥunayn ibn Ishaq's Translation of Galen's commentary on the Hippocratic Aphorisms. It lacks the whole of book 1 and the first few folios of book 2; it starts from a middle of comm. on lemma ii. 1. The beginning of each Book is as follows: Bk3: 28a; Bk4: 51a; Bk5: 85a; Bk6: 111a; Bk7: 138b.",
+     "The copy is unnamed."
+    ],
+    "bibliography": [
+     "Derenbourg-Renaud, 1941 ii, pp. 2-3."
+    ],
+    "extent": "One initial flyleaf, 162 leaves, one final flyleaf (fols. i, 1a-162b, ii) 250mm 180mm",
+    "layout": "One column with 19 lines",
+    "hands": [
+     "The text is written in maghribi."
+    ],
+    "origin": "1101 CE. Produced in Ramaḍān 605 A.H.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-u-fusul-i-buqrat-v20-403",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Árabe 792",
+   "folios": 110,
+   "lines": 27,
+   "script_names": "نسخ",
+   "copy_date_raw": "747ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4070",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4070",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4070",
+    "shelfmark": "Árabe 792",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20966",
+    "author_key": "person_17316331",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in El Escorial.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 1b; Bk2: 22a; Bk3: 37b; Bk4: 53a; Bk5: 73a; Bk6: 92a; Bk7: 102b."
+    ],
+    "bibliography": [
+     "Derenbourg-Renaud, 1941 ii, p. 3."
+    ],
+    "extent": "110 leaves (ff. 1a-110b)",
+    "layout": "One column with 27 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed in 747 H (1347CE) by an unnamed copyist.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "شرح-الفصول-لإبقراط-83090",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11162"
+   }
+  },
+  {
+   "shelfmark": "Árabe 818",
+   "folios": 50,
+   "script_names": "نسخ",
+   "copy_date_raw": "605ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4071",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4071",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4071",
+    "shelfmark": "Árabe 818",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20967",
+    "author_key": "person_19690624",
+    "title": "Galen's commentary on the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in El Escorial.",
+     "The copy originally belonged to Madrid, Escurial, MS árabe 790, comprising Hunayn's translation of Galen's commentary on the Hippocratic Aphorisms iii. 3–iv. 39."
+    ],
+    "bibliography": [
+     "Derenbourg-Renaud, 1941 ii, 2 p. 29."
+    ],
+    "extent": "50 leaves (ff. 88a-127b)",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "1209 CE. Produced on 20th Šaʿbān 605H.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-u-fusul-i-buqrat-v20-403",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Árabe 877",
+   "folios": 123,
+   "lines": 15,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4072",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4072",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4072",
+    "shelfmark": "Árabe 877",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in El Escorial.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 2b; the beginning of each Book is as follows: Bk1: 3b; Bk2: 25b; Bk3: 46b; Bk4: 62a; Bk5: 90a; Bk6: 115a. On f. 120b, it ends in the middle of vi. 14; the last three folios (ff. 121-123) written by another hand do not contain Ibn Abī Ṣādiq‏'s commentary."
+    ],
+    "bibliography": [
+     "Derenbourg-Renaud, 1941, ii p. 89."
+    ],
+    "extent": "123 leaves (ff. 1a-123b)",
+    "layout": "One column with 15 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated. Derenbourg-Renaud estimate the date of copying as 12th century.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Árabe 878",
+   "folios": 128,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "893ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4073",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4073",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4073",
+    "shelfmark": "Árabe 878",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7777",
+    "author_key": "person_f4517",
+    "title": "Taḥqīq al-wuṣūl ʾilā šarḥ al-Fuṣūl",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in El Escorial.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 3b; Bk2: 26a; Bk3: 51b; Bk4: 67b; Bk5: 88b; Bk6: 107b; Bk7: 119a."
+    ],
+    "bibliography": [
+     "Derenbourg-Renaud, 1941, ii p. 90."
+    ],
+    "extent": "128 leaves (ff. 1a-128b)",
+    "layout": "One column with 19 lines per page. The beginning and text of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed in 893 AH (1488 CE) by Muḥammād ibn ʾIsmāʿīl ibn Aḥmād al-Buḥayri.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "تحقیق الوصول إلی شرح الفصول",
+    "author_name": "المناوی",
+    "language": "عربی",
+    "transliteration": "taḥqīq-ul wuṣūl ’ilā šarḥ-il fuṣūl",
+    "key": "fihrist:work_7777",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "de-berlin-staatsbibliothek",
+  "name": "کتابخانۀ دولتی برلین",
+  "city": "برلین",
+  "country": "آلمان",
+  "full_name": "کتابخانۀ دولتی برلین"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Or. quart. 881",
+   "folios": 247,
+   "lines": 19,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4057",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4057",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4057",
+    "shelfmark": "Or. quart. 881",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20538",
+    "author_key": "person_81975562",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. شرح فصول أبقراط The manuscript contains the following works: 1) Introduction of Abd Latif Baghdadi's commentary on the Aphorisims in ff. 1-2, 247; 2) a part of Ibn Abi Ṣadiq's commentary on the Aphorisms in ff. 3-31; 3) Hunayn's Question on Medicine with Ibn Abi Ṣadiq's commentary in ff. 31-246.",
+    "notes": [
+     "Original manuscript in Berlin State Library.",
+     "The copy is unnamed and undated."
+    ],
+    "extent": "247 leaves (ff. 1a-247b)",
+    "foliation": "Modern pencil foliation in Arabic numerals at the top outer corner of side a of each folio.",
+    "layout": "One column with 19 lines, ff.1-2 and 247 One column with 23 lines, ff 3–246",
+    "hands": [
+     "Large naskh hand. Two hands are involved in this codex. The first hand has copied ff.1-2 and 247 (19 lines per page), and the second has copied the rest (23 lines per page),"
+    ],
+    "condition": "Water damage.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-408",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Petermann II 233",
+   "folios": 149,
+   "lines": 17,
+   "script_names": "تعلیق",
+   "copy_date_raw": "1100ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4058",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4058",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4058",
+    "shelfmark": "Petermann II 233",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains a commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Berlin State Library.",
+     "This is a thematically arranged commentary (see Pormann, Joosse 2012, pp. 221-222). The introduction begins on f. 1b and the table of contents is in ff. 2b-3a. The beginning of each bāb is as follows: Bab 1: f. 3a; Bab 2: f. 8b; Bab 3: f. 18a; Bab 4: f. 32a; Bab 5: f. 37a; Bab 6: f. 46b; Bab 7: f. 90a (“On diseases afflicting women”); Bab 8: f. 101b; Bab 9: f. 109b; Bab 10: f. 111a; Bab 11: f. 117a; Bab 12: f. 118b; Bab 13: f. 120b; Bab 14: f. 122b (\"On crises and their days, and the purges that happen in them and the symptoms that occur during [the crisis]\"); Bab 15: f. 130a; Bab 16: f. 136a; Bab 17: f. 137a; Bab 18: f. 138a (On drink); Bab 19: f. 139b; Bab 20: f. 143b. And conclusion (khātima) is on f. 148b. The copy is complete."
+    ],
+    "bibliography": [
+     "Ahlwardt, Wilhelm, vil.5, pp. 495-6"
+    ],
+    "extent": "149 leaves (ff. 1a-149b) 220 mm 133 mm 150 mm 77.5 mm",
+    "layout": "One column with 17 lines",
+    "hands": [
+     "The text is written in taʿlīq."
+    ],
+    "origin": "This copy is unnamed and undated. Ahlwardt estimates the date of copying as 1100 H/1688 CE.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Wetzstein II 1183",
+   "folios": 101,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "1235ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4062",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4062",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4062",
+    "shelfmark": "Wetzstein II 1183",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20966",
+    "author_key": "person_17316331",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Berlin State Library.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 1b; Bk2: 23b; Bk3: 39b; Bk4: 55b; Bk5: 78b; Bk6: 99b; Bk7: 114a."
+    ],
+    "bibliography": [
+     "Ahlwardt 1975 Die Handschriften-Verzeichnisse der königliche Bibliotheken zu Berlin. Verzeichniss der arabischen Handschriften pp. 496-7, no.5. Berlin A. Ashner 1887-99"
+    ],
+    "extent": "101 leaves (ff. 1a-101b)",
+    "layout": "One column with 17 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed in 19 Rabīʿ ath-Thānī, 1235 A.H. 4 February 1820 CE byAnṭūn Walad Yūsuf Jawhar Ṭabīb.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "شرح-الفصول-لإبقراط-83090",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11162"
+   }
+  }
+ ]
+}

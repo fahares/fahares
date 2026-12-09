@@ -1,0 +1,65 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "us-new-haven-beinecke",
+  "name": "کتابخانۀ بینکی دانشگاه ییل",
+  "city": "نیوهیون",
+  "country": "آمریکا",
+  "full_name": "کتابخانۀ کتاب‌های نادر و نسخه‌های خطی بینکی، دانشگاه ییل"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Arabic MSS suppl. 87",
+   "folios": 196,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "1163ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_3162",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_3162",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_3162",
+    "shelfmark": "Arabic MSS suppl. 87",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20967",
+    "author_key": "person_19690624",
+    "title": "Galen's commentary on the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the Beinecke Rare Book and Manuscript Library.",
+     "This is Ḥunayn ibn Isḥāq's Translation of Galen's commentary on the Hippocratic Aphorisms. The first several folios are missing, so it begins in the middle of comm. on lemma i. 15. The beginning of each Book is as follows: Bk2: 13a; Bk3: 44b; Bk4: 72b; Bk5: 111a; Bk6: 144a; Bk7: 161a.",
+     "The copy is unnamed."
+    ],
+    "bibliography": [
+     "de Slane, 1883-95, p. 511."
+    ],
+    "extent": "196 leaves",
+    "layout": "One column with 19 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed in 1163 H (1691 AD) by Muhammad al-Ghafiri. 1691 AD.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-u-fusul-i-buqrat-v20-403",
+    "method": "override"
+   }
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "at-vienna-onb",
+  "name": "کتابخانۀ ملی اتریش",
+  "city": "وین",
+  "country": "اتریش",
+  "full_name": "کتابخانۀ ملی اتریش"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Mxt. 1408",
+   "folios": 9,
+   "lines": 17,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5113",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5113",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5113",
+    "shelfmark": "Mxt. 1408",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7762",
+    "author_key": "person_f5685",
+    "title": "Means to Arrive at the Questions about the Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript held at Austrian National Library, Österreichische Nationalbibliothek.",
+     "This MS claims to be Kīshī ’s commentary rather than a gloss by ‘Abd al-Raḥmān al-Ṭabīb. Based on a survey of Vi1, it appears that Kīshī’s work is not a commentary (sharḥ) as much as a paraphrase of each aphorism. The introduction begins on f. 57b. The beginning of each Book is as follows: Bk1: 57b; Bk2: 58b; Bk3: 59b; Bk4: 61a; Bk5: 62b; Bk6: 64b; Bk7: 65a. Since it is a gloss, it is not clear whether it contains all of al-Kīshī’s text. The aphorisms are not cited verbatim, and commentaries on several aphorisms are omitted."
+    ],
+    "bibliography": [
+     "Helene Loebenstein 1970, Katalog der arabischen Handschriften der Österreichischen Nationalbibliothek: Neuerwerbungen 1868-1968 1: Codices mixti ab Nr 74 189, 283 http://www.manuscripta-mediaevalia.de/hs/katalogseiten/HSK0786_b0189_jpg.htm"
+    ],
+    "extent": "9 leaves (ff. 57b-65b)",
+    "layout": "One column with 17 lines",
+    "origin": "The copy is unnamed and undated. Loebenstein estimates the date of copying around 15th century CE.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "wasail-ul-wusul-ila-masail-il-fusul-v34-669",
+    "method": "title_author"
+   }
+  }
+ ]
+}
