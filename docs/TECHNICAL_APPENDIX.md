@@ -17687,3 +17687,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
 - **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
 - **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
+
+### گام ۱۴.۵۸۷: `rich()` در فرم اعلان
+- در `x-data` فرم `admin/announcements/edit`، تابع `rich(s)` متن را با `textContent` و `innerHTML` یک `div` می‌گریزاند، سپس همان الگوی `AnnouncementText::LINK` را به `<a>` با `target="_blank"` و کلاس `underline text-cinnabar` بدل می‌کند.
+- پیش‌نمایش پست کانال برای متن تلگرام و متن اعلان، `x-html="rich(…)"` را به‌جای `x-text="plain(…)"` به کار می‌برد. `plain()` فقط برای شمار نویسه می‌ماند.
+

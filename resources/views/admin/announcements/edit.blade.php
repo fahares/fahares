@@ -71,7 +71,7 @@
     @endif
 
     <form action="{{ $exists ? route('admin.announcements.update', $announcement) : route('admin.announcements.store') }}" method="POST" enctype="multipart/form-data" class="bg-surface border border-line p-4 sm:p-5 space-y-5"
-          x-data="{ ...@js($draft), plain(s) { return s.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '$1') }, get count() { return [this.plain(this.own.trim()) || [this.title.trim(), this.plain(this.body.trim())].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
+          x-data="{ ...@js($draft), plain(s) { return s.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '$1') }, rich(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '<a href=&quot;$2&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;underline text-cinnabar&quot;>$1</a>') }, get count() { return [this.plain(this.own.trim()) || [this.title.trim(), this.plain(this.body.trim())].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
         @csrf
         @if($exists) @method('PUT') @endif
 
@@ -154,7 +154,7 @@
                         <span class="font-bold text-ink">پیش‌نمایش پست کانال</span>
                         <span class="text-xs text-muted tabular-nums"><span x-text="count.toLocaleString('fa-IR')"></span> نویسه (حد: ۱٬۰۲۴ با تصویر، ۴٬۰۹۶ بدون تصویر)</span>
                     </div>
-                    <div class="max-w-md bg-paper border border-line rounded-lg px-4 py-3 text-sm leading-7 text-ink whitespace-pre-line break-words" dir="auto"><template x-if="own.trim()"><span x-text="plain(own.trim())"></span></template><template x-if="!own.trim()"><span><b x-text="title.trim()"></b><span x-show="body.trim()" x-text="'\n\n' + plain(body.trim())"></span></span></template><span x-show="link.trim()" x-text="'\n\n🔗 '"></span><span x-show="link.trim()" class="underline text-cinnabar" x-text="label.trim() || more"></span><span x-show="footer" x-text="'\n\n' + footer"></span></div>
+                    <div class="max-w-md bg-paper border border-line rounded-lg px-4 py-3 text-sm leading-7 text-ink whitespace-pre-line break-words" dir="auto"><template x-if="own.trim()"><span x-html="rich(own.trim())"></span></template><template x-if="!own.trim()"><span><b x-text="title.trim()"></b><span x-show="body.trim()" x-html="'\n\n' + rich(body.trim())"></span></span></template><span x-show="link.trim()" x-text="'\n\n🔗 '"></span><span x-show="link.trim()" class="underline text-cinnabar" x-text="label.trim() || more"></span><span x-show="footer" x-text="'\n\n' + footer"></span></div>
                 </div>
             </div>
         </div>
