@@ -248,6 +248,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'destroy'])->middleware('throttle:60,1')->name('desk.notes.destroy');
     Route::patch('/my/desk/notes/{note}/public', [\App\Http\Controllers\NotesController::class, 'publicity'])->middleware('throttle:30,1')->name('desk.notes.public');
     Route::post('/my/desk/notes/{note}/links', [\App\Http\Controllers\NotesController::class, 'link'])->middleware('throttle:60,1')->name('desk.notes.link');
+    Route::patch('/my/desk/notes/{note}/links/{link}/anchor', [\App\Http\Controllers\NotesController::class, 'reanchor'])->middleware('throttle:60,1')->name('desk.notes.reanchor');
     Route::delete('/my/desk/notes/{note}/links/{link}', [\App\Http\Controllers\NotesController::class, 'unlink'])->middleware('throttle:60,1')->name('desk.notes.unlink');
     Route::get('/settings/profile', [ProfileController::class, 'show'])->name('profile');
     Route::post('/settings/profile', [ProfileController::class, 'update'])->middleware('throttle:20,60')->name('profile.update');
@@ -468,6 +469,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::middleware('can:notes.review')->group(function () {
         Route::get('/notes', [\App\Http\Controllers\Admin\NoteReviewController::class, 'index'])->name('notes.index');
         Route::post('/notes/{note}/review', [\App\Http\Controllers\Admin\NoteReviewController::class, 'review'])->name('notes.review');
+        Route::post('/notes/{note}/suggest', [\App\Http\Controllers\Admin\NoteReviewController::class, 'suggest'])->name('notes.suggest');
     });
 
     // A work's author named only by the catalogue, and the one person it may be (step 14.17)

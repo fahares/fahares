@@ -35,6 +35,29 @@
                 @if($status !== 'published')<button name="decision" value="publish" class="px-3 py-1.5 bg-cinnabar text-white text-xs font-bold">انتشار</button>@endif
                 @if($status !== 'rejected')<button name="decision" value="reject" class="px-3 py-1.5 border border-line text-xs">{{ $status === 'published' ? 'برداشتن از نمایش' : 'رد' }}</button>@endif
             </form>
+            {{-- a suggestion on a record, from the note (step 14.589) --}}
+            @can('suggestions.review')
+                @foreach($made[$note->id] ?? [] as $s)
+                    <p class="text-xs">از این یادداشت <a href="{{ route('admin.suggestions.show', $s->id) }}" class="text-cinnabar hover:underline">پیشنهاد {{ \App\Support\Fa::digits($s->id) }}</a> ساخته شده است.</p>
+                @endforeach
+                <details class="text-xs" data-note-suggest>
+                    <summary class="cursor-pointer text-muted hover:text-cinnabar">ساختن پیشنهاد «مشاهده و نکتۀ پژوهشی» از روی این یادداشت</summary>
+                    <form method="POST" action="{{ route('admin.notes.suggest', $note) }}" class="flex flex-wrap items-center gap-2 mt-2">@csrf
+                        <select name="type" class="border border-line px-2 py-1">
+                            <option value="source">منبع همین صفحه</option>
+                            <option value="manuscript">نسخه</option>
+                            <option value="work">اثر</option>
+                            <option value="person">شخص</option>
+                        </select>
+                        <input name="ref" required maxlength="500" placeholder="پیوند یا شناسۀ رکورد" dir="ltr"
+                               value="{{ $link?->linkable?->source?->code ?? '' }}"
+                               class="flex-1 min-w-[14rem] border border-line px-2 py-1">
+                        <button class="px-3 py-1.5 border border-line">ساختن پیشنهاد</button>
+                    </form>
+                    <p class="mt-1 text-muted">پیشنهاد به نام نویسندۀ یادداشت، با همان نامی که یادداشت با آن عمومی است، ساخته می‌شود و مانند هر پیشنهاد دیگری داوری می‌شود.</p>
+                </details>
+            @endcan
+            @error('ref')<p class="text-xs text-red-600">{{ $message }}</p>@enderror
         </article>
     @empty
         <p class="bg-surface border border-line p-8 text-center text-muted">یادداشتی در این فهرست نیست.</p>

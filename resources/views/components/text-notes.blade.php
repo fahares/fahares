@@ -9,7 +9,7 @@
     $on = fn () => \App\Models\NoteLink::with('note.links')->where('linkable_type', $record::class)
         ->where('linkable_id', $record->getKey())->where('page', (int) $page)->whereNotNull('quote');
     $mine = $user ? $on()->where('user_id', $user->id)->get()->filter(fn ($l) => $l->note)
-        ->map(fn ($l) => ['id' => $l->note_id, 'html' => (string) $l->note->html(), 'quote' => $l->quote, 'prefix' => $l->prefix,
+        ->map(fn ($l) => ['id' => $l->note_id, 'link' => $l->id, 'html' => (string) $l->note->html(), 'quote' => $l->quote, 'prefix' => $l->prefix,
             'suffix' => $l->suffix, 'mine' => true, 'public' => $l->note->public_status, 'credit' => $l->note->credit_name ?? $l->note->held_credit_name,
             'review_note' => $l->note->review_note])
         ->values() : collect();
@@ -34,7 +34,7 @@
                     :style="`left: ${x}px; top: ${y}px`"
                     class="fixed z-40 -translate-x-1/2 mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border border-gold bg-surface text-ink text-xs font-semibold shadow-md cursor-pointer whitespace-nowrap hover:text-cinnabar">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
-                یادداشت روی این تکه
+                <span x-text="moving ? 'جای تازۀ یادداشت همین است' : 'یادداشت روی این تکه'">یادداشت روی این تکه</span>
             </button>
 
             <div x-show="writing" x-cloak x-transition.opacity @keydown.escape.window="writing = false"
@@ -109,7 +109,12 @@
                 <div class="mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1">
                     <p class="font-lotus text-muted" x-text="'«' + n.quote + '»'"></p>
                     <div x-html="n.html"></div>
-                    <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">حذف</button>
+                    <div class="flex gap-3">
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="moving = (moving?.id === n.id ? null : n)" data-text-note-move
+                                x-text="moving?.id === n.id ? 'انصراف از جابه‌جایی' : 'جای تازه‌اش را در متن برگزینید'"></button>
+                        <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">حذف</button>
+                    </div>
+                    <p x-show="moving?.id === n.id" class="text-ink">تکۀ تازه را در متن انتخاب کنید و دکمۀ زیر آن را بزنید.</p>
                 </div>
             </template>
         </details>
