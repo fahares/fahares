@@ -17511,3 +17511,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برای تولید:**
   1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».
+
+### گام ۱۴.۵۸۵: اجرای موازی آزمون‌ها با ParaTest
+
+- **وابستگی:** `brianium/paratest` ^7.20 در `require-dev` (v7.20.0، همراه `fidry/cpu-core-counter` و `jean85/pretty-package-versions`). هر checkout تا `composer install` نکرده ParaTest ندارد و `test-suite` آن را سریالی اجرا می‌کند و پیام می‌دهد. پس از انتشار، در checkout اصلی: `docker exec -w /var/www/html fahares_app composer install`.
+- **`scripts/dev/test-suite`:**
+  - بی `--filter`: `php artisan test --parallel --processes=$FAHARES_TEST_PROCESSES` (پیش‌فرض ۳). `--serial` (یا `--processes=1`) یک پردازه است و `--processes=N` شمار را تعیین می‌کند. این دو گزینه به artisan نمی‌روند.
+  - با `--filter`: سریالی، مگر آنکه `--processes` داده شود.
+  - Laravel (`TestDatabases`) پایگاه‌دادۀ پردازۀ k را `fahares_test_test_k` می‌نامد. کاربر برنامه اجازۀ `CREATE DATABASE` ندارد، پس اسکریپت پیش از اجرا آن‌ها را با root در `fahares_mariadb` می‌سازد (`CREATE DATABASE IF NOT EXISTS` و `GRANT` بر همان نام). `RefreshDatabase` هر کدام را در آغاز پردازه `migrate:fresh` می‌کند (حدود ۱۱ ثانیه).
+  - همان قفل `~/.fahares/test.lock` همۀ این پایگاه‌داده‌ها را هم در بر می‌گیرد. انتظار برای phpunit بی‌قفل اکنون `paratest` را هم می‌شناسد.
+  - «اجرای کامل» یعنی هیچ گزینه‌ای جز `--serial` و `--processes` نباشد، و ثبت در `tested.tsv` مثل قبل است. ستون ششم `test-runs.log` حالت اجراست: `serial` یا `pN`.
+- **آزمون‌ها:**
+  - `tests/TestCase.php`: محافظ `beforeRefreshingDatabase` نام‌های `…_test` و `…_test_test_N` را می‌پذیرد. در اجرای موازی (`ParallelTesting::token()`) `visits.buffer` و `visits.metrics_buffer` پسوند `-N` می‌گیرند.
+  - `phpunit.xml`: `SITE_METRICS_BUFFER=/tmp/fahares-site-metrics-test`. پیش از این، ۴۰۴ها و زمان‌های مسیرِ آزمون‌ها در `storage/framework/site-metrics` خود checkout نوشته می‌شد.
+  - بررسی مسیرهای ثابت در `tests/`: هر فایل با نام ثابت (`testing-lives.json`، `testing-period-decisions*.json`، `app/coverage/masjid-test.tsv`) فقط در یک کلاس است. ParaTest کلاس را تقسیم نمی‌کند، پس دو پردازه به یک فایل نمی‌رسند. `Storage::fake` در Laravel خودش پسوند پردازه می‌گیرد.
+- **سنجش:** همۀ اجراها زیر همان قفل، ۱۹ آذر ۱۴۰۵ از ساعت ۱:۱۳ تا ۲:۵۷. «همسایه‌ها» اجراهای کامل سریالیِ نشست‌های دیگر درست پیش و پس از آن‌اند. حافظه‌ها اوجِ `memory.current` در cgroup کانتینرهاست و «آزاد» کمترین `MemAvailable` دستگاه. CPU کانتینر برنامه فرمان‌های نشست‌های دیگر را هم دارد و برای مقایسه به کار نرفت. دستگاه i5-1135G7 است (۴ هسته، ۸ رشته) با ۷٫۵ گیگابایت رم.
+
+| اجرا | زمان | همسایه‌ها | بیشترین بار | کانتینر برنامه | MariaDB | فرایندهای آزمون | آزاد |
+|---|---|---|---|---|---|---|---|
+| سریالی ۱ | ۲۸۰ ث | ۲۴۷، ۲۵۳ | ۳٫۹ | ۵۰۹ م | ۲۴۰ م | — | ۱۰۳۰ م |
+| سریالی ۲ | ۲۳۴ ث | ۲۲۶ | ۲٫۴ | ۷۷۵ م | ۴۴۸ م | ۴۳۴ م | ۱۶۴۸ م |
+| N=2 الف | ۲۳۳ ث | ۲۴۵، ۲۷۹ | ۷٫۰ | ۱۰۳۱ م | ۲۶۸ م | — | ۸۴۲ م |
+| N=2 ب | ۲۱۳ ث | ۳۹۷ | ۶٫۴ | ۸۲۳ م | ۴۳۸ م | ۷۱۷ م | ۱۱۹۱ م |
+| N=3 الف | ۱۶۵ ث | ۲۰۹، ۲۶۲ | ۶٫۹ | ۸۴۰ م | ۲۹۰ م | — | ۱۰۲۰ م |
+| N=3 ب | ۲۶۸ ث | ۴۰۳، ۳۹۲ | ۹٫۹ | ۱۲۵۴ م | ۴۱۰ م | ۸۹۷ م | ۱۱۵۹ م |
+| N=3 ج | ۲۵۲ ث | ۴۰۵ | ۹٫۶ | ۸۴۹ م | ۳۴۹ م | ۷۱۰ م | ۱۲۶۲ م |
+| N=4 الف | ۱۷۹ ث | ۲۶۲، ۴۰۳ | ۷٫۹ | ۱۱۰۶ م | ۲۸۹ م | — | ۱۱۱۷ م |
+| N=4 ب | ۲۰۸ ث | ۳۹۲، ۳۷۶ | ۷٫۹ | ۱۰۱۱ م | ۴۸۹ م | ۸۴۶ م | ۱۲۳۸ م |
+
+  - نسبت به همسایه‌ها: سریالی حدود ۱٫۰ تا ۱٫۱، N=2 حدود ۰٫۵ تا ۰٫۹، N=3 حدود ۰٫۶ تا ۰٫۷، N=4 حدود ۰٫۵۵.
+  - همۀ اجراها ۱۳۷۴ آزمون و ۲۷٬۰۶۱ assertion سبز داشتند.
+  - مجموع زمان آزمون‌ها حدود ۲۳۲ ثانیه است و بزرگ‌ترین کلاس (`SuggestionWorkflowTest`) ۲۲ ثانیه، پس تقسیم کار گلوگاه نیست. گلوگاه پردازنده است: ۴ هستۀ واقعی میان پردازه‌های آزمون، MariaDB و کار نشست‌های دیگر (تبدیل PDF، ساخت snapshot در همان کانتینر).
+  - N=4 در این دو اجرا اندکی بهتر از N=3 بود، ولی یک پردازۀ ۲۰۰ تا ۲۷۰ مگابایتی دیگر می‌خواهد و هر ۴ هستۀ واقعی را می‌گیرد. با بار ۳۲ که پیش‌تر دیده شده، ۳ پیش‌فرض امن‌تر است. `FAHARES_TEST_PROCESSES=4` در دسترس است.
