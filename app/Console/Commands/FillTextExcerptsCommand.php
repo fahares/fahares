@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\File;
  * Fills text_excerpts (backlog item 98) from a decision file of the corpus script fankha_v2_excerpts_export.py: a
  * work's numbered incipits and explicits («آغاز 1: …»، «آغاز 2: …») and those of its parts («جلد دوم»), found on the
  * site by title and page (FankhaWorkLocator). Then each copy of those works whose incipit or explicit on the site is a
- * pointer («برابر 2», «برابر جلد دوم», «برابر دیباچه») gets a row pointing at the excerpt it names; the copy's own
+ * pointer («برابر 2», «برابر جلد دوم», «برابر دیباچه») is linked to the excerpt it names (linkCopy); the copy's own
  * text is not touched. Rows are keyed by work, kind, number and label, so a run can be repeated.
  */
 class FillTextExcerptsCommand extends Command
@@ -153,22 +153,44 @@ class FillTextExcerptsCommand extends Command
     }
 
     /**
-     * Gives a copy a pointer row for each of its incipit and explicit that names one of the work's excerpts; its own
-     * text is not touched. With $prune (a copy the corpus commands rebuilt) a row whose text no longer names one is
-     * removed. The one write path of the filler, the corpus apply commands and fahares:refresh-derived.
+     * Links each incipit and explicit of a copy that names one of the work's excerpts to it: on the copy's row of that
+     * text (backlog item 177, step 14.544), or for a copy without rows yet on a pointer row of the kind, read from its
+     * column. The text is not touched. With $prune (a copy the corpus commands rebuilt) a link whose text no longer
+     * names one goes. The one write path of the filler, the corpus apply commands and fahares:refresh-derived.
      *
      * @return array<string, array{0: string, 1: string}> kind => what happened (linked, unmatched, removed) and the text
      */
     public static function linkCopy(object $copy, array $excerpts, bool $apply, bool $prune = false): array
     {
         $out = [];
+        $rows = TextExcerpt::where('owner_type', Manuscript::class)->where('owner_id', $copy->id)->orderBy('position')->orderBy('id')->get();
         foreach (['incipit' => $copy->incipit_text, 'explicit' => $copy->explicit_text] as $kind => $text) {
+            $textRows = $rows->where('kind', $kind)->whereNotNull('text');
+            if ($textRows->isNotEmpty()) {
+                foreach ($textRows as $row) {
+                    $own = trim((string) $row->text);
+                    $pointer = self::pointer($own, $excerpts[$kind]);
+                    if ($pointer && $pointer['found']) {
+                        $out[$kind] ??= ['linked', $own];
+                        $apply && $row->update(['same_as_excerpt_id' => $pointer['target']?->id, 'same_as_raw' => mb_substr($own, 0, 120)]);
+                        continue;
+                    }
+                    if ($pointer) {
+                        $out[$kind] ??= ['unmatched', $own];
+                    }
+                    if ($prune && $apply && ($row->same_as_excerpt_id !== null || $row->same_as_raw !== null)) {
+                        $row->update(['same_as_excerpt_id' => null, 'same_as_raw' => null]);
+                        $out[$kind] = ['removed', $own];
+                    }
+                }
+                continue;
+            }
             $text = trim((string) $text);
             $pointer = self::pointer($text, $excerpts[$kind]);
             if ($pointer && $pointer['found']) {
                 $out[$kind] = ['linked', $text];
                 if ($apply) {
-                    TextExcerpt::updateOrCreate(['owner_type' => Manuscript::class, 'owner_id' => $copy->id, 'kind' => $kind],
+                    TextExcerpt::updateOrCreate(['owner_type' => Manuscript::class, 'owner_id' => $copy->id, 'kind' => $kind, 'text' => null],
                         ['same_as_excerpt_id' => $pointer['target']?->id, 'same_as_raw' => mb_substr($text, 0, 120)]);
                 }
                 continue;
@@ -176,7 +198,7 @@ class FillTextExcerptsCommand extends Command
             if ($pointer) {
                 $out[$kind] = ['unmatched', $text];
             }
-            if ($prune && $apply && TextExcerpt::where('owner_type', Manuscript::class)->where('owner_id', $copy->id)->where('kind', $kind)->delete()) {
+            if ($prune && $apply && TextExcerpt::where('owner_type', Manuscript::class)->where('owner_id', $copy->id)->where('kind', $kind)->whereNull('text')->delete()) {
                 $out[$kind] = ['removed', $text];
             }
         }

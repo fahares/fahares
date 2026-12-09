@@ -544,12 +544,18 @@ class AuditLogController extends Controller
         $previousLibrary = $target instanceof Manuscript ? $target->library_id : null;
         // the record's place in Fankha goes back in its Fankha entry, which its columns follow (step 14.396)
         $old = \App\Sources\RecordEntries::restore($target, $old);
+        // a copy's incipits and explicits are rows (step 14.544): they go back there, and the columns follow them
+        $old = $this->restoreExcerpts($target, $old, $log);
         // The metadata goes back list by list: only what this change wrote, so a later change of another list of the
         // same column (the explicit after the incipit) stays (step 14.423)
         if (array_key_exists('metadata', $old)) {
             $before = is_string($old['metadata']) ? (json_decode($old['metadata'], true) ?: []) : (array) ($old['metadata'] ?? []);
             $now = (array) ($target->metadata ?? []);
             foreach (AuditLog::changedMetadata($log->old_values['metadata'] ?? null, $log->new_values['metadata'] ?? null) as $key) {
+                // the lists of before step 14.544 went back to the rows above
+                if ($target instanceof Manuscript && in_array($key, \App\Support\CopyExcerpts::META, true)) {
+                    continue;
+                }
                 if (array_key_exists($key, $before)) {
                     $now[$key] = $before[$key];
                 } else {
@@ -560,6 +566,9 @@ class AuditLogController extends Controller
         }
         if ($old) {
             $target->forceFill($old)->save();
+        }
+        if ($target instanceof Manuscript) {
+            $target->excerptRowsWritten = false;
         }
         if (is_array($scriptLinks) && $target instanceof Manuscript) {
             \App\Support\CopyScripts::restore($target->id, $scriptLinks);
@@ -731,6 +740,45 @@ class AuditLogController extends Controller
         ]);
     }
 
+    /**
+     * A copy's incipits and explicits (backlog item 177, step 14.544): rows a change wrote (its «excerpts») go back one
+     * by one, and a list a change of before the rows wrote in the metadata goes back whole as the rows of its kind.
+     * The columns of the log then take the rows' text, and the save leaves the rows as they are.
+     */
+    private function restoreExcerpts(\Illuminate\Database\Eloquent\Model $target, array $old, AuditLog $log): array
+    {
+        if (! $target instanceof Manuscript) {
+            return $old;
+        }
+        $kinds = [];
+        if (array_key_exists('excerpts', $old)) {
+            \App\Support\CopyExcerpts::restore($target, (array) $old['excerpts'], (array) ($log->new_values['excerpts'] ?? []));
+            foreach (array_merge((array) $old['excerpts'], (array) ($log->new_values['excerpts'] ?? [])) as $row) {
+                isset($row['kind']) && $kinds[$row['kind']] = true;
+            }
+            unset($old['excerpts']);
+        }
+        if (array_key_exists('metadata', $old)) {
+            $before = is_string($old['metadata']) ? (json_decode($old['metadata'], true) ?: []) : (array) ($old['metadata'] ?? []);
+            foreach (AuditLog::changedMetadata($log->old_values['metadata'] ?? null, $log->new_values['metadata'] ?? null) as $key) {
+                if ($kind = array_search($key, \App\Support\CopyExcerpts::META, true)) {
+                    \App\Support\CopyExcerpts::restoreList($target, $kind, $before[$key] ?? []);
+                    $kinds[$kind] = true;
+                }
+            }
+        }
+        foreach (\App\Support\CopyExcerpts::COLUMNS as $kind => $column) {
+            if (isset($kinds[$kind]) || array_key_exists($column, $old)) {
+                $kinds && $old[$column] = \App\Support\CopyExcerpts::joined($target, $kind);
+            }
+        }
+        if ($kinds) {
+            $target->excerptRowsWritten = true;
+        }
+
+        return $old;
+    }
+
     protected function rollbackUpdate(AuditLog $log, Request $request): void
     {
         $modelClass = $log->auditable_type;
@@ -746,7 +794,16 @@ class AuditLogController extends Controller
             $target->syncCatalogers((array) $old['catalogers']);
             unset($old['catalogers']);
         }
+        // a copy's incipits and explicits are rows (step 14.544); the whole metadata of the log keeps no list of them
+        $old = $this->restoreExcerpts($target, $old, $log);
+        if ($target instanceof Manuscript && isset($old['metadata'])) {
+            $metadata = is_string($old['metadata']) ? (json_decode($old['metadata'], true) ?: []) : (array) $old['metadata'];
+            $old['metadata'] = array_diff_key($metadata, array_flip(\App\Support\CopyExcerpts::META));
+        }
         $target->forceFill(\App\Sources\RecordEntries::restore($target, $old))->save();
+        if ($target instanceof Manuscript) {
+            $target->excerptRowsWritten = false;
+        }
         if ($target instanceof \App\Models\Library) {
             $target->syncManuscriptCopies();
         }
