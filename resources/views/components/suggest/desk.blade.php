@@ -123,7 +123,7 @@
         class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 max-w-xl mx-auto p-3 sm:px-4 rounded-sm bg-[#10241C] text-[#E3F2EA] border border-emerald-500/60 shadow-2xl flex items-center gap-3 text-[13px]">
         <div class="flex-1 leading-relaxed">
             <strong class="text-emerald-300">{{ __('حالت ویرایش.') }}</strong>
-            {{ __('روی') }} <span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-emerald-600 text-white align-middle">✎</span> {{ __('کنار هر فیلد بزنید؛ ویرایش بی‌درنگ اعمال و در لاگ ممیزی ثبت می‌شود.') }}
+            {!! __('روی :pencil کنار هر فیلد بزنید؛ ویرایش بی‌درنگ اعمال و در لاگ ممیزی ثبت می‌شود.', ['pencil' => '<span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-emerald-600 text-white align-middle">✎</span>']) !!}
         </div>
         <button type="button" @click="$store.edit.toggle()" class="shrink-0 px-4 py-2 rounded-sm border border-emerald-100/40 hover:bg-white/10 font-bold cursor-pointer">{{ __('پایان') }}</button>
     </div>
@@ -138,7 +138,7 @@
             class="z-50 max-h-[80vh] overflow-y-auto p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-right text-sm space-y-2">
             <div class="flex items-baseline justify-between gap-2">
                 <span class="font-bold text-ink" x-text="field.label"></span>
-                <span class="text-[11px] text-muted">{{ __('ذخیره:') }} <kbd dir="ltr">Ctrl+Enter</kbd> {{ __('· انصراف:') }} <kbd dir="ltr">Esc</kbd></span>
+                <span class="text-[11px] text-muted">{!! __('ذخیره: :save · انصراف: :cancel', ['save' => '<kbd dir="ltr">Ctrl+Enter</kbd>', 'cancel' => '<kbd dir="ltr">Esc</kbd>']) !!}</span>
             </div>
             <div x-ref="inlineInput" class="space-y-2">
                 <template x-if="['textarea', 'quote', 'list'].includes(field.input)">
@@ -223,7 +223,7 @@
     <!-- After an edit in place: what was saved, and «بازگردانی» for a while -->
     <div x-show="undo" x-cloak x-transition.opacity data-edit-undo role="status"
         class="fixed bottom-24 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 max-w-md mx-auto px-4 py-2.5 rounded-sm bg-surface border border-emerald-600 shadow-xl flex items-center gap-3 text-[13px]">
-        <span class="flex-1 text-ink" x-text="undo ? (undo.error || (undo.undone ? '«' + undo.label + '» {{ __('بازگردانده شد.') }}' : (undo.id ? '«' + undo.label + '» {{ __('ذخیره شد.') }}' : '{{ __('تغییری در') }} «' + undo.label + '» {{ __('نبود.') }}'))) : ''"></span>
+        <span class="flex-1 text-ink" x-text="undo ? (undo.error || (undo.undone ? '{{ __('«:label» بازگردانده شد.') }}'.replace(':label', undo.label) : (undo.id ? '{{ __('«:label» ذخیره شد.') }}'.replace(':label', undo.label) : '{{ __('تغییری در «:label» نبود.') }}'.replace(':label', undo.label)))) : ''"></span>
         <button type="button" x-show="undo && undo.id && !undo.error" @click="takeBack()" :disabled="undoBusy" data-edit-undo-button
             class="shrink-0 px-3 py-1 rounded-sm border border-line-strong font-bold text-cinnabar hover:border-cinnabar cursor-pointer disabled:opacity-50">{{ __('بازگردانی') }}</button>
     </div>
@@ -233,7 +233,7 @@
         class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 max-w-xl mx-auto p-3 sm:px-4 rounded-sm bg-[#221C17] text-[#F3EAD6] border border-gold/50 shadow-2xl flex items-center gap-3 text-[13px]">
         <div class="flex-1 leading-relaxed">
             <strong class="text-amber-200">{{ __('اصلاح فیلدها.') }}</strong>
-            {{ __('روی') }} <span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-amber-50 text-cinnabar align-middle">✎</span> {{ __('کنار هر فیلد بزنید. فیلدهای خالی این صفحه هم اکنون دیده می‌شوند.') }}
+            {!! __('روی :pencil کنار هر فیلد بزنید. فیلدهای خالی این صفحه هم اکنون دیده می‌شوند.', ['pencil' => '<span class="inline-flex w-5 h-5 items-center justify-center rounded-md bg-amber-50 text-cinnabar align-middle">✎</span>']) !!}
         </div>
         <div class="flex gap-2 shrink-0">
             <button type="button" @click="$store.suggest.toggle()" class="px-4 py-2 rounded-sm border border-amber-100/40 hover:bg-white/10 font-bold cursor-pointer">{{ __('پایان') }}</button>
@@ -260,8 +260,7 @@
                         <a :href="config.myUrl" class="font-bold text-cinnabar hover:underline" data-edit-back>{{ __('بازگشت به «پیشنهادهای من»') }}</a>
                     </p>
                     <p class="text-[13px] text-muted leading-relaxed" x-show="!editedId">
-                        {{ __('نتیجۀ بررسی به شما خبر داده می‌شود. وضعیت همۀ پیشنهادهایتان در') }}
-                        <a href="{{ route('my.suggestions') }}" class="font-bold text-cinnabar hover:underline">{{ __('«پیشنهادهای من»') }}</a> {{ __('هست.') }}
+                        {!! __('نتیجۀ بررسی به شما خبر داده می‌شود. وضعیت همۀ پیشنهادهایتان در :link هست.', ['link' => '<a href="' . e(route('my.suggestions')) . '" class="font-bold text-cinnabar hover:underline">' . e(__('«پیشنهادهای من»')) . '</a>']) !!}
                     </p>
                     @auth<x-web-push context="suggest" />@endauth
                     <div class="flex justify-end">
@@ -400,7 +399,7 @@
                             </div>
                             <template x-if="field.pending > 0">
                                 <p class="p-2.5 rounded-sm bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-[13px] text-amber-800 dark:text-amber-300 leading-relaxed">
-                                    {{ __('برای این فیلد') }} <strong x-text="field.pending"></strong> {{ __('پیشنهاد دیگر در انتظار بررسی است.') }}
+                                    {!! __('برای این فیلد :n پیشنهاد دیگر در انتظار بررسی است.', ['n' => '<strong x-text="field.pending"></strong>']) !!}
                                 </p>
                             </template>
                         </div>
@@ -432,7 +431,7 @@
                             </template>
                             <template x-if="noteDef.files">
                                 <div class="space-y-1.5 p-3 rounded-sm bg-paper border border-line">
-                                    <span class="block text-[13px] font-bold text-ink">{{ __('بارگذاری تصویر (اختیاری؛ حداکثر') }} <span x-text="config.maxFiles"></span> {{ __('تصویر):') }}</span>
+                                    <span class="block text-[13px] font-bold text-ink">{!! __('بارگذاری تصویر (اختیاری؛ حداکثر :n تصویر):', ['n' => '<span x-text="config.maxFiles"></span>']) !!}</span>
                                         <template x-if="keptFiles.length">
                                             <div class="flex flex-wrap gap-3" data-kept-files>
                                                 <template x-for="f in keptFiles" :key="f.index">
@@ -598,7 +597,7 @@
                             <label class="block text-[13px] font-bold text-ink">{{ __('نام به این صورت درج شود:') }}</label>
                             <input type="text" x-model="creditName" maxlength="150" :required="creditOn" class="{{ $inputClass }}" placeholder="{{ __('مثلاً: دکتر … ، پژوهشگر نسخ خطی') }}">
                             <p x-show="errors.credit_name" x-text="errors.credit_name" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
-                            <p x-show="config.signedIn && !config.verified" class="text-xs text-muted leading-relaxed">{{ __('نام شما پس از') }} <a href="{{ route('verification.notice') }}" target="_blank" class="text-cinnabar hover:underline font-bold">{{ __('تأیید ایمیل') }}</a> {{ __('منتشر می‌شود؛ پیشنهاد همین حالا ثبت می‌شود.') }}</p>
+                            <p x-show="config.signedIn && !config.verified" class="text-xs text-muted leading-relaxed">{!! __('نام شما پس از :link منتشر می‌شود؛ پیشنهاد همین حالا ثبت می‌شود.', ['link' => '<a href="' . e(route('verification.notice')) . '" target="_blank" class="text-cinnabar hover:underline font-bold">' . e(__('تأیید ایمیل')) . '</a>']) !!}</p>
                         </div>
                     </div>
 
