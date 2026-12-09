@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Schema;
 class CitationForms
 {
     /** The reading rules a form may hold; the rest of a config entry is how a citation is shown. */
-    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'volume_first', 'other_edition', 'unit', 'volumes_in', 'line_library', 'volume_map'];
+    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'volume_first', 'other_edition', 'unit', 'volumes_in', 'line_library', 'volume_map', 'shelfmarks'];
 
     private const CACHE_KEY = 'citation-forms:v2';
 
