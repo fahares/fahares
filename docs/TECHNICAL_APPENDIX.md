@@ -16928,7 +16928,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۵۰ صفحۀ اثر (۷ ثابت و ۴۳ تصادفی) پاسخ ۲۰۰ دادند. `/works/42277` برگۀ سزگین، ۲۱۵۳۰ برگۀ موصل و ۱۱۹۹۲ برگۀ استوری را دارند.
 - **آزمون:** `BibliographyLinksTest` (استوری ۲۰۰/۱ و ۸۰۶/۱، سزگین ۳۵۰/۳ و ۴۴/۷) و `SezginPagesTest::test_the_registry_gives_the_volumes_in_hand_their_images` (ج ۳ با برگه).
 - **تولید (پس از انتشار، با تأیید کاربر و `prod-run`):**
-  1. **فرستادن برگه‌ها:** `catalogs/mosul-awqaf/v03` (۳۵۶ پرونده)، `catalogs/storey/v01` (۳۷۱ پروندۀ تازۀ ص ۶۱ تا ۴۳۲) و `catalogs/sezgin/v03` (۸۴۴ پرونده). فرمان: `C=mosul-awqaf ../fahares-sources/sezgin/send.sh`، سپس همین با `C=storey` و `C=sezgin`. این اسکریپت گام ۱۴.۵۲۷ تنها پرونده‌هایی را می‌فرستد که در سرور نیستند یا اندازه‌شان فرق دارد. اجرای دوباره باید «missing 0» بدهد.
+  1. **فرستادن برگه‌ها:** `catalogs/mosul-awqaf/v03` (۳۵۶ پرونده)، `catalogs/storey/v01` (۳۷۱ پروندۀ تازۀ ص ۶۱ تا ۴۳۲) و `catalogs/sezgin/v03` (۸۴۴ پرونده). فرمان: `C=mosul-awqaf ../fahares-sources/sezgin/send.sh`، سپس همین با `C=storey` و `C=sezgin`. این اسکریپت گام ۱۴.۵۲۷ تنها پرونده‌هایی را می‌فرستد که در سرور نیستند یا اندازه‌شان فرق دارد. اجرای دوباره باید «missing 0» بدهد. **انجام شد (۱۸ آذر ۱۴۰۵، ۱۹:۴۷، به تأیید کاربر، پس از آزاد شدن قفل استقرار batch414):** موصل ۳۵۶، استوری ۳۷۱ و سزگین ۸۴۴ پرونده رفت. دور دوم برای هر سه «missing 0» داد (۱٬۶۴۱، ۷۷۷ و ۴٬۲۵۲ پرونده).
   2. `php artisan sources:backfill --only=registry`، با انتظار «volumes given pages 2».
   3. `php artisan catalogs:set-facsimiles`: نخست `--dry-run`، با انتظار «0 created, 1 updated».
 ### گام ۱۴.۵۵۳: `App\Support\Verses` و `SourceMentions::paginate()`
