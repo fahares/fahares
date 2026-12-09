@@ -579,7 +579,7 @@
    },
    "work": {
     "slug": "hadiqat-ol-mottaqin-fi-marefat-e-ahkam-ed-din-le-erteqa-e-maarej-el-yaqin-v12-1517",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -1919,7 +1919,7 @@
    "work": {
     "slug": "قصائد-73187",
     "method": "override",
-    "via_record": "manuscript_8488"
+    "via_copy": "uk-london-soas|MS 44538/1"
    }
   },
   {
@@ -2213,7 +2213,7 @@
    "work": {
     "slug": "رسالۀ-رجعت-73182",
     "method": "title_author",
-    "via_record": "manuscript_8483"
+    "via_copy": "uk-london-soas|MS 44533/2"
    }
   },
   {
@@ -4635,7 +4635,7 @@
    },
    "work": {
     "slug": "jame-e-abbasi-v9-1552",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -5672,13 +5672,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "فهرست مفاتیح الشرایع",
-    "author_name": "الفیض الکاشی، محمد بن مرتضی",
-    "author_slug": "feyz-e-kasani-mohammad-ebn-e-sah-morteza-14",
-    "language": "عربی",
-    "transliteration": "mafātīḥ-uš šarā’i‘. table of contents",
-    "key": "vhmml:8500",
-    "method": "no_match"
+    "slug": "mafati-us-sarayi-v30-1500",
+    "method": "fihrist_key"
    }
   },
   {
@@ -5791,7 +5786,7 @@
    },
    "work": {
     "slug": "extiyarat-v2-1018",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -5905,7 +5900,7 @@
    },
    "work": {
     "slug": "al-alfiya-fi-fiqh-is-salat-il-yawmiya-v4-1773",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -6147,12 +6142,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "رساله الفیه",
-    "author_name": "شیخ شهید اول",
-    "language": "عربی",
-    "transliteration": "al-alfīya fī fiqh-uṣ ṣalāh-il yawmīya",
-    "key": "vhmml:8501",
-    "method": "no_match"
+    "slug": "al-alfiya-fi-fiqh-is-salat-il-yawmiya-v4-1773",
+    "method": "fihrist_key"
    }
   },
   {
@@ -7009,7 +7000,7 @@
    "work": {
     "slug": "رسالۀ-رجعت-73182",
     "method": "title_author",
-    "via_record": "manuscript_8483"
+    "via_copy": "uk-london-soas|MS 44533/2"
    }
   },
   {
@@ -7670,7 +7661,7 @@
    },
    "work": {
     "slug": "samsam-ol-qate-v21-1489",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -7870,12 +7861,9 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "تشئید مبانی الایمان و تزئیف اصول اهل العدوان",
-    "author_name": "سید محمد باقر بن سید احمد بن سید دلدار علی",
-    "language": "فارسی",
-    "transliteration": "tašyīd-e mabānī-l īmān",
-    "key": "vhmml:8584",
-    "method": "no_match"
+    "slug": "تشئید-مبانی-الایمان-و-تزئیف-اصول-اهل-العدوان-87279",
+    "method": "title_author",
+    "via_record": "vhmml:878237"
    }
   },
   {
@@ -8248,12 +8236,8 @@
     "acknowledgments": "Digitized in collaboration with the Roshan Institute for Persian Studies at the University of Maryland, College Park and the Raja of Mahmudabad family. Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "ذخیرة العباد فی تعریب زاد المعاد",
-    "author_name": "مجلسی، محمد باقر بن محمد تقی",
-    "language": "عربی",
-    "transliteration": "ḏaxīrat-ul ‘ibād fī ta‘rīb zād-il ma‘ād",
-    "key": "vhmml:5422",
-    "method": "no_match"
+    "slug": "zad-ol-maad-fi-amal-es-sana-v17-512",
+    "method": "fihrist_key"
    }
   },
   {
@@ -11637,7 +11621,7 @@
    },
    "work": {
     "slug": "gayat-ul-mamul-fi-s-i-zubdat-ul-usul-v23-482",
-    "method": "title_only"
+    "method": "fihrist_key"
    }
   },
   {
@@ -11689,7 +11673,7 @@
    },
    "work": {
     "slug": "at-tanbihat-ul-illiya-ala-wazaif-is-salat-il-qalbiya-v9-552",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -12935,7 +12919,7 @@
    },
    "work": {
     "slug": "mota-v27-1728",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -14369,7 +14353,7 @@
    },
    "work": {
     "slug": "tohfat-ol-abrar-al-multaqat-men-asar-el-aemmat-el-athar-v7-362",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -15242,7 +15226,7 @@
    },
    "work": {
     "slug": "efadat-ul-usayniyya-fi-sifat-i-rabb-il-barryi-v4-1284",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -15571,7 +15555,7 @@
    },
    "work": {
     "slug": "hadiqat-ol-mottaqin-fi-marefat-e-ahkam-ed-din-le-erteqa-e-maarej-el-yaqin-v12-1517",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -16249,7 +16233,7 @@
    },
    "work": {
     "slug": "tufat-uz-zair-v7-670",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -19652,7 +19636,7 @@
    },
    "work": {
     "slug": "masar-us-sia-fi-t-tawarix-is-sariyya-an-il-aimma-til-mahdiyya-v29-687",
-    "method": "words_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -20032,7 +20016,7 @@
    },
    "work": {
     "slug": "elyat-ol-mottaqin-v13-1024",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -22222,7 +22206,7 @@
    },
    "work": {
     "slug": "as-saifat-ul-kamilat-us-sajjadiya-v21-874",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -22328,7 +22312,7 @@
    },
    "work": {
     "slug": "as-saifat-ul-kamilat-us-sajjadiya-v21-874",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -23235,7 +23219,7 @@
    },
    "work": {
     "slug": "siyaq-ol-oqud-va-n-nekah-v21-1917",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -24680,7 +24664,7 @@
    "work": {
     "slug": "انیس-المریدین-وشمس-المجالس-76740",
     "method": "override",
-    "via_record": "manuscript_541"
+    "via_copy": "uk-cambridge-university-library|D. 7/1"
    }
   },
   {
@@ -25616,7 +25600,7 @@
    },
    "work": {
     "slug": "zad-ol-maad-fi-amal-es-sana-v17-512",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -26001,13 +25985,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "title": "تذکرة الفقهآ",
-    "author_name": "ابن المطهر الحلی، الحسن بن یوسف",
-    "author_slug": "allame-ye-helli-asan-e-bn-e-yusof-250",
-    "language": "عربی",
-    "transliteration": "taḏkirat-ul fuqahā’. part 1",
-    "key": "vhmml:11956",
-    "method": "no_match"
+    "slug": "tadzkirat-ul-fuqaha-fi-talxis-i-fatawi-l-ulama-v7-1793",
+    "method": "override"
    }
   },
   {
@@ -31490,7 +31469,7 @@
    },
    "work": {
     "slug": "ehya-os-sonna-safar-e-rabe-e-maad-v2-800",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
@@ -33955,7 +33934,7 @@
    },
    "work": {
     "slug": "وقوف-80520",
-    "method": "title_author",
+    "method": "fihrist_key",
     "via_record": "manuscript_6386"
    }
   },
@@ -34578,7 +34557,7 @@
    },
    "work": {
     "slug": "jame-e-abbasi-v9-1552",
-    "method": "title_author"
+    "method": "fihrist_key"
    }
   },
   {
