@@ -50,6 +50,21 @@ return [
             'title_before' => '(?:بعنوان|راجع\s*:?)\s+(?<title>[^().\d؛\n]{2,60}?)\s*(?:في)?\s*$',
             'title_after' => '^\s*\)?\s*،?\s*(?:و\s*)?بعنوان\s+(?<title>[^().\d؛،\n]{2,60}?)\s*(?:[.،؛(]|\sو\s*(?:في|\()|\sكما|\sيأتي|\sمر|$)',
         ],
+        // «في مكتبة المجلس كما في فهرسها ج 3 ص 7», «(OBالمجلس) كما في WBفهرسها 692:3», «OBمكتبة (سپهسالار) كما في
+        // WBفهرسها (ج 2 - ص 25)» (step 14.580): the catalogue of the library named last before «فهرسها», read as al-Dhari'a's
+        // citation forms of the Majlis and Sepahsalar catalogues read their names (citation_forms_dharia_step14_580.php).
+        // The patterns are in the reader's spelling (ی، ک، ه for ة، ا for آ/أ/إ); no letter of the Arabic script may come
+        // before a library, though a Latin mark may («OBمكتبة»، «WBفهرسها»). Any other library, and any other name in
+        // parentheses, maps to '' and reads nothing; the old Sepahsalar school is not the one the site has the catalogue of.
+        'contextual' => [
+            'names' => '(?:[A-Z]{2})?(?:فهرسها|فهرسهما)',
+            'window' => 250,
+            'libraries' => [
+                '\\(\\s*(?:مکتبه\\s+)?المجلس(?![\\p{L}\\p{M}])|(?<![\\x{0600}-\\x{06FF}])(?:مکتبه|خزانه)\\s+(?:مجلس\\s+الشوری\\s+|مجلس\\s+)?المجلس|(?<![\\x{0600}-\\x{06FF}])مکتبه\\s+مجلس\\s+الشوری|(?<![\\x{0600}-\\x{06FF}])بالمجلس(?![\\p{L}\\p{M}])' => 'المجلس',
+                '(?:(?<![\\x{0600}-\\x{06FF}])(?:(?:مکتبه|خزانه)\\s+)?(?:(?:ال)?مدرسه\\s+(?:العالیه\\s+)?)?\\(?\\s*)?(?<![\\x{0600}-\\x{06FF}])سپهسالار(?!\\s*\\)?\\s*(?:ال)?قدیم)' => 'سپهسالار',
+                '(?<![\\x{0600}-\\x{06FF}])(?:المکتبه|مکتبه|خزانه|دار\\s+الکتب|کلیه|جامعه|المدرسه|مدرسه|معهد|المتحف|متحف|بریتش|عند)(?![\\p{L}\\p{M}])|\\((?=\\s*[\\x{0600}-\\x{06FF}]{2})(?!\\s*(?:مکتبه\\s+)?(?:المجلس|سپهسالار))' => '',
+            ],
+        ],
     ],
     'monzavi' => [
         'holdings' => [

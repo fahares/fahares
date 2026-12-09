@@ -17576,6 +17576,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - رکوردهای پیوندهای یادداشت تنها با `share_notes` در فهرست منابع می‌آیند.
 - **آزمون‌ها:** `tests/Feature/DeskSharingTest.php` (۲).
 
+### گام ۱۴.۵۷۶: نوار صفحۀ متن منبع در دو سطر
+- **قالب:** در [source-pages/show.blade.php](../resources/views/source-pages/show.blade.php)، `.book-bar` دو بخش دارد:
+  - `nav.book-nav[data-page-nav]`: «پیش»، فرم `.book-nav__go` و «پس».
+  - `div.book-tools[data-page-tools][role=toolbar]`: «دیدن برگه»، «رونوشت متن»، `x-source.cite-link` و `x-bookmark`.
+  - `.book-nav__middle` حذف شد.
+- **CSS** ([app.css](../resources/css/app.css)):
+  - `.book-nav` یک `grid` با `auto minmax(0, 1fr) auto` است و نمی‌شکند.
+  - `.book-nav .book-turn` و ورودی و دکمۀ `.book-nav__go` ارتفاع `2.25rem`، `border-radius: 2px` و قلم `0.8rem` دارند.
+  - `.book-tools` یک `flex-wrap` با خط جداکنندۀ بالایی است.
+  - زیر ۴۸۰ پیکسل، `.book-turn` کوچک‌تر می‌شود. زیر ۴۲۰ پیکسل، برچسب «صفحه» `sr-only` می‌شود.
+- **آزمون:** `SourcesShelfTest::test_the_page_text_turns_and_goes_to_a_page_from_a_bar_over_the_sheet` بررسی می‌کند که «پس» در `data-page-nav` باشد، «ارجاع» نباشد، و نوار ابزار پیش از برگه بیاید.
+
 ### گام ۱۴.۵۷۷: `App\Support\AnnouncementText`
 - **`AnnouncementText::LINK`:** الگوی ‎`[words](http(s)://address)`‎. برچسب نه `[` و `]` دارد و نه شکستن سطر. نشانی نه فاصله دارد، نه پرانتز، نه `<>` و نه نقل‌قول.
 - **`html($text, $attributes = '')`:** نخست کل متن را با `htmlspecialchars` می‌گریزاند، سپس الگو را روی متن گریزانده جایگزین می‌کند. پس برچسب و نشانی نمی‌توانند نشانه‌گذاری خودشان را بیاورند، و `&` نشانی به `&amp;` درون `href` می‌رود.
@@ -17623,3 +17635,36 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کارت یادداشت در صف، پیشنهادهای ساخته‌شده از آن را نشان می‌دهد.
 - **آزمون‌ها:** دو آزمون تازه در `tests/Feature/PublicTextNotesTest.php`.
 
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۷۸: شکل‌های ارجاع فهرست گلپایگانی
+- **داده:** [citation_forms_golpaygani_step14_578.php](../database/data/citation_forms_golpaygani_step14_578.php) ۴ شکل `page_text` با `{volumes}` می‌سازد.
+  - هر شکل نام‌ها و `regex` شکل عمومی همان منبع (`citing_source_id` تهی) را با نام‌های تازه یکی می‌کند، چون `CitationForms::sources` تنها خاص‌ترین شکل هر منبع را نگه می‌دارد.
+  - با اجرای دوباره چیزی تغییر نمی‌کند.
+- **سنجش الذریعة:** `sources:fit-citation-form dharia <catalogue> --name=…` برای «المجلس»، «سپهسالار»، «الرضویة» و «إلهیات». هیچ‌کدام ترتیبی با برتری روشن نشان نداد.
+
+### گام ۱۴.۵۸۰: ارجاع‌های الذریعه به فهرست‌های مجلس و سپهسالار
+- **داده:** [citation_forms_dharia_step14_580.php](../database/data/citation_forms_dharia_step14_580.php) شکل‌ها را با گزینه‌های `{volumes, pairs_by_fit, shelfmarks}` می‌سازد.
+- **`CitationForms::READING`:** `shelfmarks` افزوده شد.
+- **`BibliographyLinks`:**
+  - `volumeOfColumn()` برای منبعی که `shelfmarks` دارد null برمی‌گرداند. جفت «/» آن منبع هم در `segments()` پیوند نمی‌گیرد.
+  - `$pairNamed`: نام پیش از پرانتزی باز، فقط برای جفت «:» و «-». عدد تنها، مانند «کشف الظنون (100.1 چاپ مصر)»، همچنان خوانده نمی‌شود.
+  - `withLead()`: تکه‌ای که با عدد آغاز می‌شود، با ۶۰ نویسۀ پایانی `$before` (همان سطر) خوانده می‌شود. سپس بخش آغازین از خروجی برداشته می‌شود. اگر ارجاعی از آن مرز بگذرد، چیزی بیش از خواندن خود تکه به دست نمی‌آید.
+  - `$volumePage` و الگوی `segments()`: «ج ۲ - ص ۴۱۵».
+- **`config/page_links.php`:** `dharia.contextual` با `names` «فهرسها» (با نشانۀ لاتین پیش از آن) و سه الگوی کتابخانه. هر کتابخانۀ دیگر، و هر نامی در پرانتز، به `''` می‌رسد.
+- **آزمون:** `tests/Feature/DhariaLibraryCatalogueTest.php`.
+
+### گام ۱۴.۵۸۱: زمینۀ کاغذی
+- **کاشی‌ها:** [scripts/dev/paper-texture](../scripts/dev/paper-texture) با numpy و Pillow کاشی‌ها را در `public/images/paper/` می‌سازد: `recycled.webp` و `recycled-night.webp`.
+  - نویزها با FFT ساخته می‌شوند، پس خودبه‌خود تکرارپذیرند. الیاف و ذره‌ها هر کدام در ۹ جای جابه‌جا کشیده می‌شوند تا از لبۀ کاشی بگذرند.
+  - همه‌چیز در ۳ برابر اندازه کشیده و سپس کوچک می‌شود. بذرها ثابت‌اند، پس اجرای دوباره همان کاشی را می‌سازد.
+  - `--opacity` شدت را در آلفا می‌گذارد (پیش‌فرض ۰٫۳). `--all` گونۀ الیاف‌دار صفحۀ نمونه را هم می‌سازد. ساخت هر کاشی حدود یک دقیقه است.
+- **CSS:** در [app.css](../resources/css/app.css):
+  - `--bg-page` در روز ‎#FAF7F0‎ شد.
+  - متغیر تازۀ `--paper-texture` برای روز و شب کاشی خودش را دارد.
+  - `.bg-parchment-pattern`، کلاس `<body>` در `layouts/app`، به‌جای نقطه‌های شعاعی پیشین این کاشی را تکرار می‌کند.
+  - `--paper` (کلاس `bg-paper`) دست نخورد.
