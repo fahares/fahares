@@ -17600,3 +17600,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - متغیر تازۀ `--paper-texture` برای روز و شب کاشی خودش را دارد.
   - `.bg-parchment-pattern`، کلاس `<body>` در `layouts/app`، به‌جای نقطه‌های شعاعی پیشین این کاشی را تکرار می‌کند.
   - `--paper` (کلاس `bg-paper`) دست نخورد.
+### گام ۱۴.۵۷۶: نوار صفحۀ متن منبع در دو سطر
+- **قالب:** در [source-pages/show.blade.php](../resources/views/source-pages/show.blade.php)، `.book-bar` دو بخش دارد:
+  - `nav.book-nav[data-page-nav]`: «پیش»، فرم `.book-nav__go` و «پس».
+  - `div.book-tools[data-page-tools][role=toolbar]`: «دیدن برگه»، «رونوشت متن»، `x-source.cite-link` و `x-bookmark`.
+  - `.book-nav__middle` حذف شد.
+- **CSS** ([app.css](../resources/css/app.css)):
+  - `.book-nav` یک `grid` با `auto minmax(0, 1fr) auto` است و نمی‌شکند.
+  - `.book-nav .book-turn` و ورودی و دکمۀ `.book-nav__go` ارتفاع `2.25rem`، `border-radius: 2px` و قلم `0.8rem` دارند.
+  - `.book-tools` یک `flex-wrap` با خط جداکنندۀ بالایی است.
+  - زیر ۴۸۰ پیکسل، `.book-turn` کوچک‌تر می‌شود. زیر ۴۲۰ پیکسل، برچسب «صفحه» `sr-only` می‌شود.
+- **آزمون:** `SourcesShelfTest::test_the_page_text_turns_and_goes_to_a_page_from_a_bar_over_the_sheet` بررسی می‌کند که «پس» در `data-page-nav` باشد، «ارجاع» نباشد، و نوار ابزار پیش از برگه بیاید.
