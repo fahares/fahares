@@ -17688,23 +17688,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
 - **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
 
-### گام ۱۴.۵۹۰: شکل‌های ارجاع فهرست مسجد اعظم؛ `volumeOfColumn`
-- **داده:** [citation_forms_masjid_azam_step14_590.php](../database/data/citation_forms_masjid_azam_step14_590.php) دو شکل `page_text` می‌سازد، برای `monzavi-nuskhe` و `catalogue-0305e021af80`. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **`BibliographyLinks::volumeOfColumn()`، شاخۀ `viewer`:**
-  - اگر شمار جلدهای بازه‌دار کمتر از `volumes` باشد، null برمی‌گرداند.
-  - در غیر این صورت جلد را تنها وقتی برمی‌گرداند که فقط یک جلد صفحه را در بر بگیرد.
-- **آزمون:** `DhariaLibraryCatalogueTest::test_a_bare_page_needs_every_volume_ranged`.
-
-### گام ۱۴.۵۹۲: شکل‌های ارجاع «دانشگاه» در الذریعه و فهرست مطهری
-- **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
-
-### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
-- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
-- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
-- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
-
 ### گام ۱۴.۵۸۷: `rich()` در فرم اعلان
 - در `x-data` فرم `admin/announcements/edit`، تابع `rich(s)` متن را با `textContent` و `innerHTML` یک `div` می‌گریزاند، سپس همان الگوی `AnnouncementText::LINK` را به `<a>` با `target="_blank"` و کلاس `underline text-cinnabar` بدل می‌کند.
 - پیش‌نمایش پست کانال برای متن تلگرام و متن اعلان، `x-html="rich(…)"` را به‌جای `x-text="plain(…)"` به کار می‌برد. `plain()` فقط برای شمار نویسه می‌ماند.
@@ -17747,3 +17730,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `FieldSuggestion` با `kind=note` و `field_name=observation` ساخته می‌شود. `payload.text` عنوان و متن یادداشت است، همراه با نقل تکه. `rationale_citation` عنوان و صفحۀ منبع و نشانی آن است. `credit_name` و `held_credit_name` از یادداشت می‌آیند، و `payload.from_note` شناسۀ یادداشت است.
   - کارت یادداشت در صف، پیشنهادهای ساخته‌شده از آن را نشان می‌دهد.
 - **آزمون‌ها:** دو آزمون تازه در `tests/Feature/PublicTextNotesTest.php`.
+
+### گام ۱۴.۵۹۰: شکل‌های ارجاع فهرست مسجد اعظم؛ `volumeOfColumn`
+- **داده:** [citation_forms_masjid_azam_step14_590.php](../database/data/citation_forms_masjid_azam_step14_590.php) دو شکل `page_text` می‌سازد، برای `monzavi-nuskhe` و `catalogue-0305e021af80`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **`BibliographyLinks::volumeOfColumn()`، شاخۀ `viewer`:**
+  - اگر شمار جلدهای بازه‌دار کمتر از `volumes` باشد، null برمی‌گرداند.
+  - در غیر این صورت جلد را تنها وقتی برمی‌گرداند که فقط یک جلد صفحه را در بر بگیرد.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_a_bare_page_needs_every_volume_ranged`.
+
+### گام ۱۴.۵۹۲: شکل‌های ارجاع «دانشگاه» در الذریعه و فهرست مطهری
+- **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
+
+### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
+- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
+- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
+- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
