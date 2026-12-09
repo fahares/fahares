@@ -17151,3 +17151,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (کپی محلی):** هر چهارده «copies made» و سپس «unchanged». مجموعه‌ها در کپی ماندند.
 - **لوگوها:** هنوز گرفته نشده‌اند.
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، پس از انتشار `24c0d4ac`، به تأیید کاربر «پس از انتشار خودت اجرا کن»، با `prod-run`):**
+  - اجرای آزمایشی هر دو برابر تمرین بود.
+  - **پشتیبان:** همۀ ردیف‌های `sources` (۲۹۳)، `source_volumes` (۱٬۴۹۲) و `catalog_volumes` (۴۷۷)، در `../fahares-sources/backups/step13/step14_549_sources_volumes_before.json` (md5 `6054279168812b77613e6ef0549aa5e7`).
+  - **اجرا:** `sources:backfill --only=registry` «volumes given pages 2». `catalogs:set-facsimiles` «0 created, 1 updated, 284 unchanged». اجرای آزمایشی دوم بی سطر «given» بود و «285 unchanged» داد.
+  - **وارسی در fahares.net:** `/works/42277` و ۵۲۸۸۰ برگۀ سزگین، ۲۱۵۳۰ برگۀ موصل، و ۱۱۹۹۲ و ۳۱۵۸۴ برگۀ استوری را دارند. تصویرهای `sezgin/v03/p0554`، `mosul-awqaf/v03/p0167` و `storey/v01/p0082` پاسخ ۲۰۰ دادند.
