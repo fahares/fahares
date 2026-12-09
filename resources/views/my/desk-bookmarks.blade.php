@@ -1,17 +1,17 @@
 {{-- The desk's bookmarks tab (steps 14.551, 14.561 and 14.564): filters, the rows with their status and projects,
      and how many notes each record has. Inside the desk's x-data, whose `send` saves a row. --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $types = \App\Models\Bookmark::TYPES;
     $here = fn (array $change) => route('desk', array_filter(array_merge($filters, ['tab' => 'bookmarks', 'page' => null], $change), fn ($v) => $v !== null && $v !== '' && $v !== 'new'));
     $tab = 'px-3 py-1 rounded-full border text-xs transition';
 @endphp
     <div class="space-y-3">
         <nav class="flex flex-wrap items-center gap-1.5" aria-label="نوع نشان‌ها">
-            <a href="{{ $here(['type' => null]) }}" class="{{ $tab }} {{ ! $filters['type'] ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">همه {{ Fa::num($total) }}</a>
+            <a href="{{ $here(['type' => null]) }}" class="{{ $tab }} {{ ! $filters['type'] ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">همه {{ Num::num($total) }}</a>
             @foreach($types as $key => [, $label])
                 @if($counts[$key] ?? 0)
-                    <a href="{{ $here(['type' => $key]) }}" class="{{ $tab }} {{ $filters['type'] === $key ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">{{ $label }} {{ Fa::num($counts[$key]) }}</a>
+                    <a href="{{ $here(['type' => $key]) }}" class="{{ $tab }} {{ $filters['type'] === $key ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">{{ $label }} {{ Num::num($counts[$key]) }}</a>
                 @endif
             @endforeach
         </nav>
@@ -72,7 +72,7 @@
                             </template>
                         </div>
                         @if($n = $noteCounts[$b->bookmarkable_type . ':' . $b->bookmarkable_id . ':' . $b->page] ?? 0)
-                            <a href="{{ route('desk', ['tab' => 'notes', 'q' => $b->title]) }}" class="inline-block text-xs text-cinnabar hover:underline">{{ Fa::num($n) }} یادداشت</a>
+                            <a href="{{ route('desk', ['tab' => 'notes', 'q' => $b->title]) }}" class="inline-block text-xs text-cinnabar hover:underline">{{ Num::num($n) }} یادداشت</a>
                         @endif
                     </div>
                     <div class="flex flex-col items-end gap-1 text-[11px] shrink-0">
