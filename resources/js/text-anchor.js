@@ -62,22 +62,65 @@ function common(a, b, fromEnd) {
     return n;
 }
 
+function bigrams(s) {
+    const out = new Map();
+    for (let i = 0; i < s.length - 1; i++) { const g = s.slice(i, i + 2); out.set(g, (out.get(g) || 0) + 1); }
+    return out;
+}
+
+function dice(a, b) {
+    let total = 0;
+    let both = 0;
+    for (const c of a.values()) total += c;
+    for (const c of b.values()) total += c;
+    for (const [g, c] of a) both += Math.min(c, b.get(g) || 0);
+    return total ? (2 * both) / total : 0;
+}
+
+// Where the quote is in the folded text, [start, end), or null: the quote as it was, by its best context; else
+// what lies between the prefix and the suffix; else the stretch most like it (bigram Dice ≥ 0.75). As
+// App\Support\TextAnchor::locate (step 14.589); keep the two alike.
+export function find(text, a) {
+    const q = fold(a.quote || '');
+    if (!q) return null;
+    const pre = a.prefix || '';
+    const suf = a.suffix || '';
+    let best = -1;
+    let score = -1;
+    for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + 1)) {
+        const s = common(text.slice(Math.max(0, i - 32), i), pre, true) + common(text.slice(i + q.length, i + q.length + 32), suf, false);
+        if (s > score) { score = s; best = i; }
+    }
+    if (best >= 0) return [best, best + q.length];
+    if (pre.length >= 8 && suf.length >= 8) {
+        for (let i = text.indexOf(pre); i >= 0; i = text.indexOf(pre, i + 1)) {
+            const from = i + pre.length;
+            const j = text.indexOf(suf, from);
+            if (j >= 0 && j - from >= q.length / 2 && j - from <= q.length * 1.5) return [from, j];
+        }
+    }
+    const n = q.length;
+    if (n < 12 || text.length < n / 2) return null;
+    const want = bigrams(q);
+    const like = (at) => dice(want, bigrams(text.slice(at, at + n)));
+    const step = Math.max(1, Math.floor(n / 10));
+    const last = Math.max(0, text.length - n);
+    let bestAt = 0;
+    let bestLike = -1;
+    for (let at = 0; at <= last; at += step) { const l = like(at); if (l > bestLike) { bestAt = at; bestLike = l; } }
+    for (let at = Math.max(0, bestAt - step); at <= Math.min(last, bestAt + step); at++) { const l = like(at); if (l > bestLike) { bestAt = at; bestLike = l; } }
+    return bestLike >= 0.75 ? [bestAt, Math.min(text.length, bestAt + n)] : null;
+}
+
 // The DOM ranges of the anchors in the root, by the best place of each quote; null for one not found
 export function locate(root, anchors) {
     const { text, at } = index(root);
     return anchors.map((a) => {
-        const q = fold(a.quote || '');
-        if (!q) return null;
-        let best = -1;
-        let score = -1;
-        for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + 1)) {
-            const s = common(text.slice(Math.max(0, i - 32), i), a.prefix || '', true) + common(text.slice(i + q.length, i + q.length + 32), a.suffix || '', false);
-            if (s > score) { score = s; best = i; }
-        }
-        if (best < 0) return null;
+        const span = find(text, a);
+        if (!span || span[1] <= span[0]) return null;
         const range = document.createRange();
-        const [sn, so] = at[best];
-        const [en, eo] = at[best + q.length - 1];
+        const [sn, so] = at[span[0]];
+        const [en, eo] = at[span[1] - 1];
         range.setStart(sn, so);
         range.setEnd(en, eo + 1);
         return range;
@@ -126,6 +169,7 @@ export default (config) => ({
     root: null,
     pub: false,
     credit: config.creditName,
+    moving: null,
     notes: config.notes,
     lost: [],
     marks: {},
@@ -210,6 +254,7 @@ export default (config) => ({
         if (!sel.rangeCount) return;
         this.anchor = capture(this.root, sel.getRangeAt(0));
         if (!this.anchor) return;
+        if (this.moving) { this.move(this.moving, this.anchor); return; }
         if (config.guest) {
             sessionStorage.setItem(PENDING, JSON.stringify({ path: location.pathname, anchor: this.anchor }));
             location.href = config.login + '?intended=' + encodeURIComponent(location.pathname + location.search);
@@ -259,6 +304,23 @@ export default (config) => ({
         this.py = rect.bottom;
         this.shown = note;
         Object.values(this.marks).flat().forEach((m) => m.classList.toggle('desk-mark--on', m.dataset.deskNote === String(note.id)));
+    },
+
+    // A lost note's piece, chosen anew by its writer (step 14.589)
+    async move(note, anchor) {
+        this.button = false;
+        const res = await fetch(config.notesUrl + '/' + note.id + '/links/' + note.link + '/anchor', {
+            method: 'PATCH',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+            body: JSON.stringify({ anchor }),
+        });
+        if (!res.ok) { alert('ذخیره نشد؛ دوباره بکوشید.'); return; }
+        const saved = await res.json();
+        Object.assign(note, anchor, { public: saved.public });
+        this.lost = this.lost.filter((n) => n.id !== note.id);
+        this.moving = null;
+        window.getSelection().removeAllRanges();
+        this.draw([note]);
     },
 
     // Opens a public note from the list under the text: its piece comes into sight

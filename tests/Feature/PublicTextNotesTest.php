@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Auth\HeldCredit;
+use App\Models\FieldSuggestion;
 use App\Models\Note;
+use App\Models\NoteLink;
 use App\Models\Source;
 use App\Models\SourceVolume;
 use App\Models\User;
+use App\Support\TextAnchor;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -103,5 +106,54 @@ class PublicTextNotesTest extends TestCase
         $unverified->forceFill(['email_verified_at' => now()])->save();
         HeldCredit::release($unverified);
         $this->assertSame('نام نگه‌داشته', $note->fresh()->credit_name);
+    }
+
+    public function test_a_quote_a_little_changed_is_found_and_a_lost_one_takes_a_new_place(): void
+    {
+        $text = 'کشف الغطاء عن مبهمات الشریعة الغراء، نسخة بخط المؤلف فی سنة ۱۲۰۷ و علیها حواش کثیرة';
+        // a letter changed in the quote's words, as a new reading of the print would
+        $this->assertSame(true, TextAnchor::found('نسخه بخط مؤلفه فی سنة ۱۲۰۷', $text));
+        // what lies between its context, though the words changed more
+        $this->assertTrue(TextAnchor::found('نسخة بقلم کاتب مجهول', $text, TextAnchor::fold('عن مبهمات الشریعة الغراء'), TextAnchor::fold('و علیها حواش کثیرة')));
+        $this->assertFalse(TextAnchor::found('رسالة فی علم الکلام للمحقق', $text));
+        $this->assertFalse(TextAnchor::found('نسخة', 'متن دیگری بی آن کلمه'));
+
+        [$url, $link] = $this->page();
+        $writer = $this->user();
+        $this->actingAs($writer);
+        $note = $this->write($link, true);
+        $noteLink = NoteLink::where('note_id', $note['id'])->sole();
+        DB::table('source_pages')->where('source_volume_id', $link['id'])->update(['text' => 'متن تازه‌ای که آن تکه را ندارد، ولی جملۀ دیگری دارد']);
+        $this->artisan('desk:check-anchors')->assertSuccessful();
+        $this->assertTrue($noteLink->fresh()->lost);
+
+        // the writer chooses the new place; a public note waits for review again
+        $this->patchJson(route('desk.notes.reanchor', [$note['id'], $noteLink->id]), ['anchor' => ['quote' => 'جملۀ دیگری دارد', 'prefix' => 'ولی', 'suffix' => '']])
+            ->assertOk()->assertJson(['public' => 'pending']);
+        $this->assertSame(['جملۀ دیگری دارد', false], [$noteLink->fresh()->quote, $noteLink->fresh()->lost]);
+        $this->actingAs($this->user())->patchJson(route('desk.notes.reanchor', [$note['id'], $noteLink->id]), ['anchor' => ['quote' => 'متن']])->assertNotFound();
+    }
+
+    public function test_a_reviewer_makes_a_public_note_a_suggestion_in_its_writers_name(): void
+    {
+        [$url, $link] = $this->page();
+        $writer = $this->user();
+        $note = $this->actingAs($writer)->write($link, true);
+        $code = \App\Models\SourceVolume::find($link['id'])->source->code;
+
+        $reviewer = $this->user('admin');
+        $this->actingAs($reviewer)->get(route('admin.notes.index'))->assertSee('data-note-suggest', false)->assertSee('value="' . $code . '"', false);
+        $this->post(route('admin.notes.suggest', $note['id']), ['type' => 'manuscript', 'ref' => '/manuscripts/999999999'])->assertSessionHasErrors('ref');
+        $this->post(route('admin.notes.suggest', $note['id']), ['type' => 'source', 'ref' => $code])->assertRedirect();
+
+        $suggestion = FieldSuggestion::where('payload->from_note', $note['id'])->sole();
+        $this->assertSame([\App\Models\Source::class, $writer->id, 'note', 'observation', 'pending', 'ع. پژوهشگر'],
+            [$suggestion->suggestable_type, $suggestion->user_id, $suggestion->kind, $suggestion->field_name, $suggestion->status, $suggestion->credit_name]);
+        $this->assertStringContainsString('نسخة بخط المؤلف', $suggestion->payload['text']);
+        $this->assertStringContainsString('ص ۴۱', (string) $suggestion->rationale_citation);
+        $this->get(route('admin.notes.index'))->assertSee(route('admin.suggestions.show', $suggestion->id), false);
+
+        // one who may review notes but not suggestions cannot
+        $this->actingAs($writer)->post(route('admin.notes.suggest', $note['id']), ['type' => 'source', 'ref' => $code])->assertForbidden();
     }
 }

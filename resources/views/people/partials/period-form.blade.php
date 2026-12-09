@@ -13,17 +13,17 @@
     @csrf
     @if($period) @method('PUT') @endif
     <input type="hidden" name="period_form" value="{{ $key }}">
-    <label class="grid gap-1"><span class="text-xs text-muted">نوع دوره</span>
+    <label class="grid gap-1"><span class="text-xs text-muted">{{ __('نوع دوره') }}</span>
         <select name="kind" class="admin-field w-full">
             @foreach(PersonPeriod::KINDS as $kind => $label)
                 <option value="{{ $kind }}" @selected($val('kind', $period?->kind ?? ($defaults['kind'] ?? null)) === $kind)>{{ $label }}</option>
             @endforeach
         </select>
     </label>
-    <label class="grid gap-1"><span class="text-xs text-muted">مکان (به همان عبارت مأخذ)</span>
+    <label class="grid gap-1"><span class="text-xs text-muted">{{ __('مکان (به همان عبارت مأخذ)') }}</span>
         <input type="text" name="place" maxlength="150" value="{{ $val('place', $period?->place) }}" class="admin-field w-full">
     </label>
-    <label class="grid gap-1 sm:col-span-2"><span class="text-xs text-muted">تاریخ</span>
+    <label class="grid gap-1 sm:col-span-2"><span class="text-xs text-muted">{{ __('تاریخ') }}</span>
         <select name="mode" x-model="mode" class="admin-field w-full sm:w-72">
             @foreach(PersonPeriod::MODES as $mode => $label)
                 <option value="{{ $mode }}">{{ $label }}</option>
@@ -31,31 +31,31 @@
         </select>
     </label>
     <div class="sm:col-span-2 flex flex-wrap items-end gap-x-4 gap-y-2">
-        <label class="grid gap-1"><span class="text-xs text-muted" x-text="mode === 'point' ? 'سال (ق)' : (mode === 'between' ? 'از سال (ق)' : 'آغاز (ق)')">آغاز (ق)</span>
+        <label class="grid gap-1"><span class="text-xs text-muted" x-text="mode === 'point' ? '{{ __('سال (ق)') }}' : (mode === 'between' ? '{{ __('از سال (ق)') }}' : '{{ __('آغاز (ق)') }}')">{{ __('آغاز (ق)') }}</span>
             <input type="number" name="start" min="1" max="1500" value="{{ $val('start', $input['start']) }}" class="admin-field w-28 tabular-nums" dir="ltr">
         </label>
-        <label class="grid gap-1" x-show="mode === 'span'"><span class="text-xs text-muted">یا تا این سال (آغاز نامطمئن)</span>
+        <label class="grid gap-1" x-show="mode === 'span'"><span class="text-xs text-muted">{{ __('یا تا این سال (آغاز نامطمئن)') }}</span>
             <input type="number" name="start_to" min="1" max="1500" value="{{ $val('start_to', $input['start_to']) }}" class="admin-field w-28 tabular-nums" dir="ltr" :disabled="mode !== 'span'">
         </label>
-        <label class="grid gap-1" x-show="mode !== 'point'"><span class="text-xs text-muted" x-text="mode === 'between' ? 'تا سال (ق)' : 'پایان (ق)'">پایان (ق)</span>
+        <label class="grid gap-1" x-show="mode !== 'point'"><span class="text-xs text-muted" x-text="mode === 'between' ? '{{ __('تا سال (ق)') }}' : '{{ __('پایان (ق)') }}'">{{ __('پایان (ق)') }}</span>
             <input type="number" name="end" min="1" max="1500" value="{{ $val('end', $input['end']) }}" class="admin-field w-28 tabular-nums" dir="ltr" :disabled="mode === 'point'">
         </label>
-        <label class="grid gap-1" x-show="mode === 'span'"><span class="text-xs text-muted">یا تا این سال (پایان نامطمئن)</span>
+        <label class="grid gap-1" x-show="mode === 'span'"><span class="text-xs text-muted">{{ __('یا تا این سال (پایان نامطمئن)') }}</span>
             <input type="number" name="end_to" min="1" max="1500" value="{{ $val('end_to', $input['end_to']) }}" class="admin-field w-28 tabular-nums" dir="ltr" :disabled="mode !== 'span'">
         </label>
-        <label class="grid gap-1"><span class="text-xs text-muted">قطعیت</span>
+        <label class="grid gap-1"><span class="text-xs text-muted">{{ __('قطعیت') }}</span>
             <select name="certainty" class="admin-field w-32">
-                <option value="">قطعی</option>
+                <option value="">{{ __('قطعی') }}</option>
                 @foreach(PersonPeriod::CERTAINTIES as $certainty => $label)
                     <option value="{{ $certainty }}" @selected($val('certainty', $period?->period_certainty) === $certainty)>{{ $label }}</option>
                 @endforeach
             </select>
         </label>
     </div>
-    <label class="grid gap-1"><span class="text-xs text-muted">توضیح (مثلاً «قاضی»، «نزد شیخ بهایی»)</span>
+    <label class="grid gap-1"><span class="text-xs text-muted">{{ __('توضیح (مثلاً «قاضی»، «نزد شیخ بهایی»)') }}</span>
         <input type="text" name="note" maxlength="500" value="{{ $val('note', $period?->note ?? ($defaults['note'] ?? null)) }}" class="admin-field w-full">
     </label>
-    <label class="grid gap-1"><span class="text-xs text-muted">مأخذ</span>
+    <label class="grid gap-1"><span class="text-xs text-muted">{{ __('مأخذ') }}</span>
         <input type="text" name="source_text" maxlength="500" value="{{ $val('source_text', $period?->source_text ?? ($defaults['source_text'] ?? null)) }}" class="admin-field w-full">
     </label>
     @if($mine && $errors->any())
@@ -63,6 +63,6 @@
     @endif
     {{ $extra ?? '' }}
     <div class="sm:col-span-2 flex gap-2">
-        <x-ui.btn type="submit" variant="primary" size="sm">{{ $submitLabel ?? ($period ? 'ذخیره' : 'افزودن دوره') }}</x-ui.btn>
+        <x-ui.btn type="submit" variant="primary" size="sm">{{ $submitLabel ?? ($period ? __('ذخیره') : __('افزودن دوره')) }}</x-ui.btn>
     </div>
 </form>
