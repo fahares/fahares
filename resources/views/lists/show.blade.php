@@ -34,6 +34,7 @@
             <a href="{{ $bibliography('txt') }}" class="text-cinnabar hover:underline" rel="nofollow">متن</a>
             <a href="{{ $bibliography('bib') }}" class="text-cinnabar hover:underline" rel="nofollow">BibTeX</a>
             <a href="{{ $bibliography('ris') }}" class="text-cinnabar hover:underline" rel="nofollow">RIS</a>
+            <a href="{{ $bibliography('json') }}" class="text-cinnabar hover:underline" rel="nofollow">CSL-JSON</a>
             @if($mine)<a href="{{ route('desk.projects.show', $project) }}" class="ms-auto text-muted hover:text-cinnabar">ویرایش در میز کار ←</a>@endif
         </div>
     </header>
@@ -43,7 +44,7 @@
             <li class="flex items-stretch gap-3 bg-surface rounded-sm border border-line shadow-sm" data-shared-row>
                 <span class="flex items-center px-3 border-e border-line text-[11px] text-muted">{{ Num::num($i + 1) }}</span>
                 <div class="min-w-0 flex-1 py-3 pe-3 space-y-1">
-                    @if($r['kind'] === 'bookmark')
+                    @if($r['kind'] !== 'note')
                         <p class="text-[11px] font-bold text-cinnabar">{{ $r['type'] }}</p>
                         @if($r['url'])
                             <a href="{{ $r['url'] }}" class="block font-naskh text-lg font-bold text-ink hover:text-cinnabar leading-relaxed">{{ $r['title'] }}</a>

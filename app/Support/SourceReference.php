@@ -372,6 +372,34 @@ final class SourceReference
             ->map(fn ($t) => $t[0] . '  - ' . self::latin((string) $t[1]))->implode("\r\n") . "\r\n";
     }
 
+    /**
+     * The reference as a CSL-JSON item (step 14.596), for Zotero, Mendeley and the citation processors. Authors and
+     * the year stay literal: a name is not split into given and family, and the year may be of the Hijri calendar.
+     */
+    public function csl(?CarbonInterface $seen = null): array
+    {
+        [$from, $to] = $this->pageRange();
+        $authors = array_map(fn ($a) => ['literal' => $a], preg_split('/\s+و\s+|،\s*/u', (string) $this->authors(), -1, PREG_SPLIT_NO_EMPTY));
+        $item = ['id' => $this->key(), 'type' => 'book', 'title' => $this->title(), 'author' => $authors ?: null,
+            'edition' => $this->edition(), 'volume' => $this->volume?->volume_number, 'publisher' => $this->publisher(), 'publisher-place' => $this->place()];
+        if ($this->source->isPeriodical()) {
+            [$year, $number] = $this->issueParts();
+            $article = $this->article();
+            [$from, $to] = $article ? [$article['from'], $article['to']] : [$from, $to];
+            $item = ['id' => $this->key(), 'type' => 'article-journal', 'title' => $article['title'] ?? $this->title(),
+                'container-title' => $this->title(), 'author' => $authors ?: null, 'volume' => $year, 'issue' => $number];
+        }
+
+        return array_filter($item + [
+            'page' => $from ? $from . ($to && $to !== $from ? '-' . $to : '') : null,
+            'number' => $this->item?->entry_number,
+            'issued' => $this->year() ? ['literal' => $this->year()] : null,
+            'URL' => $this->url(),
+            'accessed' => ['date-parts' => [array_map('intval', explode('-', ($seen ?? now())->toDateString()))]],
+            'source' => 'فهارس',
+        ], fn ($v) => $v !== null && $v !== '' && $v !== []);
+    }
+
     /** The file name of the downloads: «fahares-monzavi-5-3366». */
     public function key(): string
     {

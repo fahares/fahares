@@ -17,9 +17,16 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
      x-data="{
         differing: false,
+        // the column the incipit and explicit of the others are measured against, chosen in its heading (step 14.596)
+        base: 0,
+        esc(s) { return s.replace(/[&amp;<>]/g, c => ({ '&amp;': '&amp;amp;', '<': '&amp;lt;', '>': '&amp;gt;' })[c]) },
+        cell(cells, i) {
+            if (cells[i] === null) return '—';
+            return i === this.base || cells[this.base] === null ? this.esc(cells[i]) : this.diff(cells[this.base], cells[i]);
+        },
         // the words of $b, marked where they are not in $a in order (a longest common subsequence of words)
         diff(a, b) {
-            const esc = s => s.replace(/[&amp;<>]/g, c => ({ '&amp;': '&amp;amp;', '<': '&amp;lt;', '>': '&amp;gt;' })[c]);
+            const esc = s => this.esc(s);
             const fold = w => w.replace(/[ً-ْٰـ]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[^\p{L}\p{N}]/gu, '');
             const x = a.split(/\s+/).filter(Boolean).slice(0, 400), y = b.split(/\s+/).filter(Boolean).slice(0, 400);
             const fx = x.map(fold), fy = y.map(fold);
@@ -38,7 +45,7 @@
     <header class="space-y-1">
         <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">مقایسۀ نسخه‌ها</h1>
         <p class="text-xs text-muted">
-            دو تا {{ Num::num($max) }} نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون نخست نیستند.
+            دو تا {{ Num::num($max) }} نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون پایه نیستند. ستون نخست پایه است؛ پایه را از سر هر ستون می‌توان دیگر کرد.
         </p>
     </header>
 
@@ -60,10 +67,13 @@
                     <tr class="bg-paper">
                         <th class="sticky start-0 bg-paper w-28 min-w-[7rem] p-3 text-start text-xs text-muted font-normal"></th>
                         @foreach($copies as $m)
-                            <th class="p-3 text-start align-top min-w-[14rem] border-s border-line" data-compare-column="{{ $m->id }}">
+                            <th class="p-3 text-start align-top min-w-[14rem] border-s border-line" data-compare-column="{{ $m->id }}" :class="base === {{ $loop->index }} &amp;&amp; 'bg-gold/10'">
                                 <a href="{{ route('manuscripts.show', $m) }}" class="font-bold text-ink hover:text-cinnabar">{{ $label($m) ?: 'نسخۀ ' . Num::digits($m->id) }}</a>
                                 @if($copies->count() > 1)
                                     <a href="{{ $without($m->id) }}" class="ms-1 text-xs text-muted hover:text-red-600" title="برداشتن از مقایسه">×</a>
+                                    <label class="mt-1 flex items-center gap-1 text-[11px] font-normal text-muted cursor-pointer" title="آغاز و انجام نسخه‌های دیگر با این ستون سنجیده شود">
+                                        <input type="radio" name="compare-base" value="{{ $loop->index }}" :checked="base === {{ $loop->index }}" @change="base = {{ $loop->index }}" data-compare-base> پایۀ سنجش
+                                    </label>
                                 @endif
                             </th>
                         @endforeach
@@ -80,17 +90,11 @@
                     @endforeach
                     @foreach($texts as $name => $cells)
                         @if(array_filter($cells))
-                            <tr class="border-t border-line" data-compare-text>
+                            <tr class="border-t border-line" data-compare-text x-data="{ cells: @js(array_values($cells)) }">
                                 <th class="sticky start-0 bg-surface p-3 text-start text-xs font-bold text-cinnabar align-top">{{ $name }}</th>
                                 @foreach($cells as $i => $cell)
                                     <td class="p-3 align-top border-s border-line font-lotus text-[1.05rem] leading-8">
-                                        @if($cell === null)
-                                            —
-                                        @elseif($i === 0 || $cells[0] === null)
-                                            {{ $cell }}
-                                        @else
-                                            <span x-html="diff(@js($cells[0]), @js($cell))">{{ $cell }}</span>
-                                        @endif
+                                        <span x-html="cell(cells, {{ $loop->index }})">{{ $cell ?? '—' }}</span>
                                     </td>
                                 @endforeach
                             </tr>

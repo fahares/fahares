@@ -56,6 +56,9 @@ class NotesController extends Controller
         if ($request->has('pinned')) {
             $note->pinned = $request->boolean('pinned');
         }
+        if ($request->has('tags')) {
+            $note->tags = \App\Support\Tags::clean($request->input('tags'));
+        }
         $textChanged = $note->isDirty('body');
         $edited = $note->isDirty(['body', 'title']);
         $note->save();

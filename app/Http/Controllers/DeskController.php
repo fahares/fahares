@@ -52,7 +52,8 @@ class DeskController extends Controller
             'readingTotal' => ReadingItem::where('user_id', $user->id)->whereNull('read_at')->count(),
             'followTotal' => SavedSearch::where('user_id', $user->id)->count() + Follow::where('user_id', $user->id)->count(),
             'filters' => ['type' => $request->query('type'), 'project' => $request->query('project'), 'status' => $request->query('status'),
-                'q' => $request->query('q'), 'sort' => $request->query('sort') === 'title' ? 'title' : 'new'],
+                'q' => $request->query('q'), 'sort' => $request->query('sort') === 'title' ? 'title' : 'new', 'tag' => $request->query('tag')],
+            'tagList' => \App\Support\Tags::forUser($user->id),
             'summary' => [
                 'pending' => FieldSuggestion::where('user_id', $user->id)->where('status', 'pending')->count(),
                 'messages' => MessageThread::where('user_id', $user->id)->unreadByUser()->count(),
@@ -77,6 +78,9 @@ class DeskController extends Controller
             $like = '%' . addcslashes($q, '%_\\') . '%';
             $query->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('body', 'like', $like)
                 ->orWhereHas('links', fn ($l) => $l->where('title', 'like', $like)));
+        }
+        if (($tag = trim((string) $request->query('tag'))) !== '') {
+            $query->whereJsonContains('tags', $tag);
         }
         $notes = $query->orderByDesc('pinned')->latest('updated_at')->latest('id')->paginate(30)->withQueryString();
         NotesController::loadLinks($notes->getCollection());
@@ -223,8 +227,14 @@ class DeskController extends Controller
     public function update(Request $request, Bookmark $bookmark): JsonResponse
     {
         abort_unless($bookmark->user_id === $request->user()->id, 404);
-        $data = $request->validate(['status' => 'nullable|string|in:' . implode(',', array_keys(Bookmark::STATUSES))]);
-        $bookmark->update(['status' => $data['status'] ?? null]);
+        $data = $request->validate([
+            'status' => 'nullable|string|in:' . implode(',', array_keys(Bookmark::STATUSES)),
+            'tags' => 'nullable', // a typed list or an array (step 14.596)
+        ]);
+        $bookmark->update(array_merge(
+            $request->has('status') || ! $request->has('tags') ? ['status' => $data['status'] ?? null] : [],
+            $request->has('tags') ? ['tags' => \App\Support\Tags::clean($request->input('tags'))] : [],
+        ));
 
         return $this->json($bookmark);
     }
@@ -272,6 +282,9 @@ class DeskController extends Controller
             $like = '%' . addcslashes($q, '%_\\') . '%';
             $query->where('title', 'like', $like);
         }
+        if (($tag = trim((string) $request->query('tag'))) !== '') {
+            $query->whereJsonContains('tags', $tag);
+        }
 
         return $query;
     }
@@ -295,6 +308,7 @@ class DeskController extends Controller
             'on' => true,
             'id' => $bookmark->id,
             'status' => $bookmark->status,
+            'tags' => $bookmark->tags ?? [],
             'update' => route('desk.bookmarks.update', $bookmark),
         ]);
     }

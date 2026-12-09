@@ -12,7 +12,7 @@
         </div>
         @forelse($searches as $s)
             <article class="bg-surface rounded-sm border border-line px-4 py-3 space-y-2" data-saved-search="{{ $s->id }}"
-                     x-data="{ id: {{ $s->id }}, title: @js($s->title), notify: @js($s->notify), count: {{ $s->new_count }}, editing: false, gone: false }"
+                     x-data="{ id: {{ $s->id }}, title: @js($s->title), notify: @js($s->notify), count: {{ $s->new_count }}, editing: false, gone: false, filing: false }"
                      x-show="! gone">
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span class="text-[11px] text-cinnabar font-bold w-16 shrink-0">{{ $s->typeLabel() }}</span>
@@ -30,9 +30,12 @@
                         <input type="checkbox" x-model="notify" @change="request(@js(url('/my/desk/searches')) + '/' + id, 'PATCH', { notify })"> خبرم کن
                     </label>
                     <button type="button" @click="editing = ! editing" class="text-[11px] text-muted hover:text-cinnabar shrink-0">نام</button>
+                    <button type="button" @click="filing = ! filing" class="text-[11px] text-muted hover:text-cinnabar shrink-0" data-search-to-project>پروژه</button>
                     <button type="button" @click="confirm('این جست‌وجو از میز کار برداشته شود؟') && request(@js(url('/my/desk/searches')) + '/' + id, 'DELETE').then(() => gone = true)"
                             class="text-[11px] text-muted hover:text-red-600 shrink-0">حذف</button>
                 </div>
+                {{-- a saved search may stand in a project, beside its bookmarks and notes (step 14.596) --}}
+                <div x-show="filing" x-cloak class="sm:ps-[4.75rem] max-w-md"><template x-if="filing"><x-project-picker kind="search" id-expr="id" /></template></div>
                 @if($s->newRows->isNotEmpty())
                     <ul x-show="count" class="sm:ps-[4.75rem] space-y-0.5 text-xs" data-new-results>
                         @foreach($s->newRows as $row)

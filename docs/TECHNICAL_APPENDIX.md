@@ -17783,3 +17783,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
 - **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
+### گام ۱۴.۵۹۶: `App\Support\Tags`، `SourceReference::csl` و جست‌وجو به‌عنوان قلم پروژه
+- **migration ‏`2026_12_10_300001`:** ستون JSON ‏`tags` در `bookmarks` و `notes`، با cast ‏`array` در هر دو مدل.
+- **`App\Support\Tags`:**
+  - `clean()` فهرست نوشته‌شده یا آرایه را می‌پالاید: جداکننده‌های «،» «,» «;» و سطر، «#» آغاز را می‌اندازد، هر برچسب یک بار، تا `MAX` ۱۰ و هر کدام تا `LENGTH` ۳۰ نویسه. فهرست تهی null می‌شود.
+  - `forUser()` شمار هر برچسب در نشان‌ها و یادداشت‌های کاربر است.
+- **مسیرها:** `PATCH /my/desk/bookmarks/{bookmark}` و `PATCH /my/desk/notes/{note}` کلید `tags` را می‌پذیرند. فرستادن برچسب تنها، وضعیت نشان را دست نمی‌زند. `?tag=` در زبانه‌ها با `whereJsonContains` فیلتر می‌کند. فیلتر برچسب در `<x-desk-tags>` است.
+- **CSL-JSON:** `SourceReference::csl()` برای منبع و `DeskCitation::csl()` برای رکورد. نام پدیدآور و سال `literal` می‌مانند، چون نام به نام و نام خانوادگی شکسته نمی‌شود و سال ممکن است قمری باشد. قالب `json` در `desk.projects.bibliography`، `lists.bibliography` و `shared.bibliography` آمد، با نوع `application/vnd.citationstyles.csl+json`.
+- **جست‌وجو در پروژه:** `ProjectsController::item()` نوع `search` را هم می‌پذیرد، که `SavedSearch` کاربر است. `rows()` برای آن سطری با `kind` ‏`search` می‌سازد که مانند نشان کشیده می‌شود. قلاب `deleted` ‏`SavedSearch` قلم‌های پروژه را پاک می‌کند. شمار «مورد» در `/lists` همه جز یادداشت‌ها را می‌شمارد.
+- **sitemap:** `SitemapController::getStaticUrls` ‏`lists.index` و `lists.show` هر پروژۀ منتشرشده را می‌افزاید، تا ۵۰۰۰.
+- **مقایسه:** در `compare.blade.php` ‏`base` و `cell(cells, i)` آمدند. هر ردیف آغاز و انجام سلول‌هایش را در `x-data` دارد.
+- **آزمون‌ها:** `tests/Feature/DeskLeftoversTest.php` (۵)، و یک بند در `DeskToolsTest`.
