@@ -178,4 +178,16 @@ class TranslationsTest extends TestCase
         $this->get('/libraries')->assertOk()->assertSee('نام کتابخانه یا مرکز')->assertDontSee('اسم المكتبة أو المركز');
         $this->get('/ar/libraries')->assertOk()->assertSee('اسم المكتبة أو المركز')->assertDontSee('نام کتابخانه یا مرکز');
     }
+
+    public function test_the_statistics_sources_and_journal_pages_are_arabic_under_the_prefix(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        $pages = ['/insights' => ['نسخه‌ها در گذر سده‌ها', 'النسخ عبر القرون'], '/sources' => ['منابع و مراجع', 'المصادر والمراجع'],
+            '/subjects' => ['موضوعات و شاخه‌های دانش', 'الموضوعات وفروع العلم'], '/catalogers' => ['فهرست‌نگاران و کتاب‌شناسان', 'المفهرِسون والببليوغرافيون'],
+            '/posts' => ['جریده', 'الجريدة']];
+        foreach ($pages as $path => [$persian, $arabic]) {
+            $this->get($path)->assertOk()->assertSee('>' . $persian . '</h1>', false)->assertDontSee('>' . $arabic . '</h1>', false);
+            $this->get('/ar' . $path)->assertOk()->assertSee('>' . $arabic . '</h1>', false)->assertDontSee('>' . $persian . '</h1>', false);
+        }
+    }
 }
