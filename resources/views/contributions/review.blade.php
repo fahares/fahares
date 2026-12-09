@@ -5,13 +5,13 @@
     <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="rubric text-lg m-0">{{ config('contributions.review_title') }}</h2>
         @if($review['mine'] && $review['mine']['answers'])
-            <p class="text-xs text-muted m-0">{{ __('پاسخ‌های شما:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['answers']) }}</b>@if($review['mine']['approved']) · پذیرفته: <b class="text-ink tabular-nums">{{ Num::num($review['mine']['approved']) }}</b>@endif
-                @if(($review['mine']['weight'] ?? 1) > 1) · وزن نظر شما: <b class="text-ink tabular-nums">{{ Num::num($review['mine']['weight']) }}</b> @endif</p>
+            <p class="text-xs text-muted m-0">{{ __('پاسخ‌های شما:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['answers']) }}</b>@if($review['mine']['approved']) · {{ __('پذیرفته:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['approved']) }}</b>@endif
+                @if(($review['mine']['weight'] ?? 1) > 1) · {{ __('وزن نظر شما:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['weight']) }}</b> @endif</p>
         @endif
     </div>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">
-        بخشی از داده‌ها را ماشین ساخته و هنوز چشم انسانی آن را ندیده است. با دیدن شواهد به چند پرسش ساده پاسخ دهید؛
-        پاسخ شما مستقیم چیزی را تغییر نمی‌دهد، کنار پاسخ دیگران به داوران می‌رسد و اگر پذیرفته شد، به نام شما ثبت می‌شود.
+        {{ __('بخشی از داده‌ها را ماشین ساخته و هنوز چشم انسانی آن را ندیده است. با دیدن شواهد به چند پرسش ساده پاسخ دهید؛') }}
+        {{ __('پاسخ شما مستقیم چیزی را تغییر نمی‌دهد، کنار پاسخ دیگران به داوران می‌رسد و اگر پذیرفته شد، به نام شما ثبت می‌شود.') }}
     </p>
     <div class="grid gap-3 sm:grid-cols-2">
         @foreach($review['queues'] as $key => $q)

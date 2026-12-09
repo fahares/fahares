@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', $project->title . ' | فهرست‌های پژوهشگران | فهارس')
+@section('title', $project->title . ' | ' . __('فهرست‌های پژوهشگران | فهارس'))
 @if($byLink)
     @section('robots', 'noindex, nofollow')
 @endif
-@section('meta_description', \Illuminate\Support\Str::limit($project->description ?: 'فهرستی از نسخه‌ها، آثار و منابع، گردآوردۀ ' . ($project->public_name ?: 'یکی از پژوهشگران') . ' در فهارس', 160))
+@section('meta_description', \Illuminate\Support\Str::limit($project->description ?: __('فهرستی از نسخه‌ها، آثار و منابع، گردآوردۀ :name در فهارس', ['name' => $project->public_name ?: __('یکی از پژوهشگران')]), 160))
 
 @section('content')
 {{-- A desk project as others see it (step 14.575): read only, in its owner's order; notes only where the owner lets
@@ -24,8 +24,8 @@
     <header class="bg-surface p-6 rounded-sm border border-line shadow-sm space-y-3">
         <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ $project->title }}</h1>
         <p class="text-xs text-muted">
-            @if($project->public_name && ! $byLink)گردآوردۀ <b class="text-ink">{{ $project->public_name }}</b> · @endif
-            {{ Num::num(count($rows)) }} مورد
+            @if($project->public_name && ! $byLink){!! __('گردآوردۀ :name', ['name' => '<b class="text-ink">' . e($project->public_name) . '</b>']) !!} · @endif
+            {{ trans_choice(':count مورد', count($rows), ['count' => Num::num(count($rows))]) }}
             @if($project->isPublic() && ! $byLink) · {{ \App\Support\LocalDate::format($project->published_at, 'long') }}@endif
         </p>
         @if($project->description)<p class="text-sm text-muted whitespace-pre-line leading-relaxed">{{ $project->description }}</p>@endif

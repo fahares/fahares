@@ -6,7 +6,7 @@
     $sourceName = $source->short_name ?: $source->title;
     $volumeNumber = $printed->volume->volume_number;
     $pageUrl = fn (?array $p) => $p ? route('source-pages.show', [$source->code, $p['volume'], $p['page']]) : null;
-    $pageLabel = fn (array $p) => Num::digits(($p['volume'] !== $volumeNumber ? "ج {$p['volume']}، " : '') . $printed->unit() . ' ' . $p['page']);
+    $pageLabel = fn (array $p) => Num::digits(($p['volume'] !== $volumeNumber ? __('ج') . " {$p['volume']}، " : '') . __($printed->unit()) . ' ' . $p['page']);
     $viewer = $printed->viewer();
     // a book's odd page lies left of the spine in a right-to-left book: its gutter is on the right, its number on the left
     $odd = $printed->page % 2 === 1;
@@ -14,7 +14,7 @@
     $snippet = mb_substr(preg_replace('/\s+/u', ' ', \App\Support\PageMarks::strip(collect($printed->blocks)->pluck('text')->implode(' '))), 0, 150);
 @endphp
 
-@section('title', $source->title . '، ' . $printed->placeLabel() . ' | فهارس')
+@section('title', __(':title، :place | فهارس', ['title' => $source->title, 'place' => $printed->placeLabel()]))
 @section('meta_description', $sourceName . '، ' . $printed->placeLabel() . ($snippet !== '' ? ': ' . $snippet : ''))
 {{-- every entry's text has its own page; this one is for reading on, not for the index --}}
 @section('robots', 'noindex, follow')
@@ -34,7 +34,7 @@
         <span aria-hidden="true">/</span>
         <a href="{{ route('sources.show', $source->code) }}" class="hover:text-cinnabar">{{ $sourceName }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('sources.show', $source->code) }}#v{{ $volumeNumber }}" class="hover:text-cinnabar">{{ Num::digits('ج ' . $volumeNumber) }}</a>
+        <a href="{{ route('sources.show', $source->code) }}#v{{ $volumeNumber }}" class="hover:text-cinnabar">{{ Num::digits(__('ج') . ' ' . $volumeNumber) }}</a>
         @if($printed->frontMatter)
             <span aria-hidden="true">/</span>
             <span>{{ __('پیش‌گفتار') }}</span>
@@ -57,7 +57,7 @@
                     @else<span class="book-turn invisible" aria-hidden="true">→</span>@endif
                     <form class="book-nav__go" x-data="{ n: '' }"
                           @submit.prevent="const p = String(n).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim(); if (/^\d+$/.test(p)) go(@js(route('source-pages.show', [$source->code, $volumeNumber, 0])).replace(/0$/, p))">
-                        <label for="go-to-page" class="text-xs text-muted whitespace-nowrap max-[420px]:sr-only">{{ $printed->unit() === 'ستون' ? 'ستون' : 'صفحه' }}</label>
+                        <label for="go-to-page" class="text-xs text-muted whitespace-nowrap max-[420px]:sr-only">{{ $printed->unit() === 'ستون' ? __('ستون') : __('صفحه') }}</label>
                         <input id="go-to-page" x-model="n" inputmode="numeric" autocomplete="off" class="w-14 sm:w-16 px-2 py-1 text-sm text-center bg-paper border border-line-strong text-ink focus:border-cinnabar focus:outline-none" placeholder="{{ Num::digits($printed->page) }}" aria-label="{{ __('رفتن به صفحه') }}">
                         <x-ui.btn size="sm" type="submit">{{ __('برو') }}</x-ui.btn>
                     </form>
@@ -82,11 +82,11 @@
                 <header class="book-sheet__head">
                     <span @class(['book-sheet__folio', 'order-last' => $odd])>{{ Num::digits($printed->page) }}</span>
                     <span class="book-sheet__title">{{ $source->title }}</span>
-                    <span @class(['book-sheet__volume', 'order-first' => $odd])>{{ Num::digits('ج ' . $volumeNumber) }}</span>
+                    <span @class(['book-sheet__volume', 'order-first' => $odd])>{{ Num::digits(__('ج') . ' ' . $volumeNumber) }}</span>
                 </header>
 
                 @if($printed->frontMatter)
-                    <p class="book-sheet__label">پیش‌گفتار جلد {{ Num::digits($volumeNumber) }}</p>
+                    <p class="book-sheet__label">{{ __('پیش‌گفتار جلد :n', ['n' => Num::digits($volumeNumber)]) }}</p>
                 @endif
 
                 <div class="book-sheet__body" x-ref="sheet">
@@ -118,7 +118,7 @@
                         <section class="book-sheet__entry" @if($item) data-entry="{{ $item->item_key }}" @endif>
                             @if($block['continued'])
                                 @if($item)
-                                    <a href="{{ $item->pageUrl() }}" class="book-sheet__cont" data-entry-continued>ادامۀ «{{ $item->title ?: 'پیش‌گفتار' }}» از {{ Num::digits($printed->unit() . ' ' . $item->page_start) }}</a>
+                                    <a href="{{ $item->pageUrl() }}" class="book-sheet__cont" data-entry-continued>{{ __('ادامۀ «:title» از :place', ['title' => $item->title ?: __('پیش‌گفتار'), 'place' => Num::digits(__($printed->unit()) . ' ' . $item->page_start)]) }}</a>
                                 @endif
                                 @if(! empty($block['marks']))
                                     {{-- a catalogue's page: its works' headings and its copies' lines link their records --}}
@@ -191,7 +191,7 @@
                         </a>
                     @endforeach
                     @php $copies = collect($printed->records)->where('kind', 'manuscript')->count(); @endphp
-                    @if($copies)<p class="text-xs text-muted">{{ Num::digits($copies . ' نسخه، با پیوند در متن') }}</p>@endif
+                    @if($copies)<p class="text-xs text-muted">{{ Num::digits(__(':count نسخه، با پیوند در متن', ['count' => $copies])) }}</p>@endif
                 </x-ui.card>
             @else
             <x-ui.card class="space-y-3">
@@ -199,8 +199,8 @@
                 @forelse($printed->items as $item)
                     <a href="{{ $item->url() }}" class="flex items-baseline gap-1.5 text-sm text-ink hover:text-cinnabar" data-page-entry>
                         <span class="w-1.5 h-1.5 shrink-0 rotate-45 bg-gold translate-y-[-2px]" aria-hidden="true"></span>
-                        <span class="min-w-0">{{ $item->title ?: 'پیش از نخستین مدخل' }}@if($item->entry_number)<span class="text-xs text-muted"> {{ Num::digits('(ش ' . $item->entry_number . ')') }}</span>@endif
-                            @if($item->page_start < $printed->page)<span class="block text-[11px] text-muted">{{ Num::digits('از ' . $printed->unit() . ' ' . $item->page_start) }}</span>@endif
+                        <span class="min-w-0">{{ $item->title ?: __('پیش از نخستین مدخل') }}@if($item->entry_number)<span class="text-xs text-muted"> {{ Num::digits('(' . __('ش') . ' ' . $item->entry_number . ')') }}</span>@endif
+                            @if($item->page_start < $printed->page)<span class="block text-[11px] text-muted">{{ Num::digits(__('از :place', ['place' => __($printed->unit()) . ' ' . $item->page_start])) }}</span>@endif
                         </span>
                     </a>
                 @empty
@@ -229,9 +229,9 @@
             @if($viewer)
                 <x-ui.card data-viewer-card>
                     <div class="text-xs text-muted mb-3">{{ __('برگۀ چاپی') }}</div>
-                    <button type="button" @click="$dispatch('open-catalog-viewer', @js($viewer))" class="block w-full group cursor-pointer" title="دیدن برگه در {{ $sourceName }}">
+                    <button type="button" @click="$dispatch('open-catalog-viewer', @js($viewer))" class="block w-full group cursor-pointer" title="{{ __('دیدن برگه در :source', ['source' => $sourceName]) }}">
                         <div class="aspect-[3/4] overflow-hidden border border-line bg-white">
-                            <img src="{{ $printed->thumbUrl() }}" alt="{{ 'برگۀ ' . $printed->placeLabel() }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('[data-viewer-card]').remove()">
+                            <img src="{{ $printed->thumbUrl() }}" alt="{{ __('برگۀ :place', ['place' => $printed->placeLabel()]) }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('[data-viewer-card]').remove()">
                         </div>
                         <span class="block mt-1.5 text-xs font-semibold text-cinnabar">{{ __('دیدن برگه') }}</span>
                     </button>

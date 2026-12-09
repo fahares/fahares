@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $page->title . ' | فهارس')
+@section('title', $page->title . ' | ' . __('فهارس'))
 @section('meta_description', $page->excerpt)
 
 @section('content')

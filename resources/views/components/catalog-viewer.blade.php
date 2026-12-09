@@ -12,7 +12,7 @@
     style="display: none;"
     role="dialog"
     aria-modal="true"
-    :aria-label="'برگۀ ' + catalogName + '، ' + pageLabel">
+    :aria-label="'{{ __('برگۀ') }} ' + catalogName + '، ' + pageLabel">
 
     <!-- The stage: the image moves inside it; the bars float over it -->
     <main
@@ -46,15 +46,15 @@
             <div class="space-y-1">
                 <p class="text-sm font-bold text-ink">{{ __('تصویر این صفحه در دسترس نیست') }}</p>
                 <p x-show="!absent" class="text-xs text-muted max-w-sm">
-                    {{ __('تصویر صفحۀ') }} <span x-text="fa(page)" class="font-bold text-cinnabar"></span> {{ __('از جلد') }} <span x-text="fa(volume)" class="font-bold text-cinnabar"></span> <span x-text="catalogName" class="font-bold"></span> {{ __('یافت نشد.') }}
+                    {!! __('تصویر صفحۀ :page از جلد :volume :catalog یافت نشد.', ['page' => '<span x-text="fa(page)" class="font-bold text-cinnabar"></span>', 'volume' => '<span x-text="fa(volume)" class="font-bold text-cinnabar"></span>', 'catalog' => '<span x-text="catalogName" class="font-bold"></span>']) !!}
                 </p>
                 {{-- A page the volume's images do not have: retrying will not help. A short gap is most likely a page
                      left blank in the book; a long one a part the site lacks (e.g. Majlis vol. 10 part 2) --}}
                 <p x-show="absent && inShortGap" class="text-xs text-muted max-w-sm">
-                    {{ __('برگۀ صفحۀ') }} <span x-text="fa(page)" class="font-bold text-cinnabar"></span> {{ __('در دسترس نیست؛ شاید در اصل منبع سفید بوده است.') }}
+                    {!! __('برگۀ صفحۀ :page در دسترس نیست؛ شاید در اصل منبع سفید بوده است.', ['page' => '<span x-text="fa(page)" class="font-bold text-cinnabar"></span>']) !!}
                 </p>
                 <p x-show="absent && !inShortGap" class="text-xs text-muted max-w-sm">
-                    {{ __('برگۀ صفحۀ') }} <span x-text="fa(page)" class="font-bold text-cinnabar"></span> {{ __('از جلد') }} <span x-text="fa(volume)" class="font-bold text-cinnabar"></span> <span x-text="catalogName" class="font-bold"></span> {{ __('در سایت نیست.') }}
+                    {!! __('برگۀ صفحۀ :page از جلد :volume :catalog در سایت نیست.', ['page' => '<span x-text="fa(page)" class="font-bold text-cinnabar"></span>', 'volume' => '<span x-text="fa(volume)" class="font-bold text-cinnabar"></span>', 'catalog' => '<span x-text="catalogName" class="font-bold"></span>']) !!}
                     <span x-show="gapsLabel">{{ __('نیست: ص') }} <span x-text="gapsLabel" class="font-bold"></span></span>
                 </p>
             </div>
@@ -125,9 +125,9 @@
                     </button>
                 </div>
 
-                <button type="button" @click="toggleMode()" :aria-label="mode === 'fit' ? 'نمایش هم‌عرض' : 'نمایش کامل صفحه'" :title="mode === 'fit' ? 'هم‌عرض کردن صفحه' : 'جا دادن کامل صفحه'"
+                <button type="button" @click="toggleMode()" :aria-label="mode === 'fit' ? '{{ __('نمایش هم‌عرض') }}' : '{{ __('نمایش کامل صفحه') }}'" :title="mode === 'fit' ? '{{ __('هم‌عرض کردن صفحه') }}' : '{{ __('جا دادن کامل صفحه') }}'"
                     class="{{ $tool }} px-3 py-1.5 bg-stone-100 dark:bg-stone-800 border border-line-strong rounded-2xl">
-                    <span x-text="mode === 'fit' ? 'هم‌عرض' : 'جا شدن'"></span>
+                    <span x-text="mode === 'fit' ? '{{ __('هم‌عرض') }}' : '{{ __('جا شدن') }}'"></span>
                 </button>
             </div>
 
@@ -163,8 +163,8 @@
                 <span class="rtl:rotate-180 text-base" aria-hidden="true">←</span><span>{{ __('قبلی') }}</span>
             </button>
             <div class="flex-1 text-center text-xs font-bold text-ink whitespace-nowrap" x-text="countLabel" aria-live="polite"></div>
-            <button type="button" @click="toggleMode()" :aria-label="mode === 'fit' ? 'نمایش هم‌عرض' : 'نمایش کامل صفحه'" class="{{ $tool }} h-11 px-3 text-amber-800 dark:text-amber-300">
-                <span x-text="mode === 'fit' ? 'هم‌عرض' : 'جا شدن'"></span>
+            <button type="button" @click="toggleMode()" :aria-label="mode === 'fit' ? '{{ __('نمایش هم‌عرض') }}' : '{{ __('نمایش کامل صفحه') }}'" class="{{ $tool }} h-11 px-3 text-amber-800 dark:text-amber-300">
+                <span x-text="mode === 'fit' ? '{{ __('هم‌عرض') }}' : '{{ __('جا شدن') }}'"></span>
             </button>
             <button type="button" @click="nextPage()" :disabled="!canNext" aria-label="{{ __('صفحۀ بعدی') }}" class="{{ $tool }} min-w-11 h-11 px-3 text-sm bg-stone-100 dark:bg-stone-800 border border-line-strong">
                 <span>{{ __('بعدی') }}</span><span class="rtl:rotate-180 text-base" aria-hidden="true">→</span>

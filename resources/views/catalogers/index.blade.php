@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'فهرست‌نگاران و میراث‌پژوهان نسخه‌های خطی | فهارس')
-@section('meta_description', 'شناسنامه و کارنامه پژوهشی فهرست‌نگاران برجسته و استادان کتاب‌شناسی نسخه‌های خطی همراه با مجلدات فهارس و نسخه‌های توصیف‌شده')
+@section('title', __('فهرست‌نگاران و میراث‌پژوهان نسخه‌های خطی | فهارس'))
+@section('meta_description', __('شناسنامه و کارنامه پژوهشی فهرست‌نگاران برجسته و استادان کتاب‌شناسی نسخه‌های خطی همراه با مجلدات فهارس و نسخه‌های توصیف‌شده'))
 
 @section('content')
 @php use App\Support\Num; @endphp
@@ -53,7 +53,7 @@
                     </div>
                     <span class="text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition">{{ $cat->display_name }}</span>
                     @if($cat->life_years_text)<span class="text-[11px] text-muted leading-tight">{{ Num::digits($cat->life_years_text) }}</span>@endif
-                    <span class="text-[11px] text-muted tabular-nums">{{ Num::num($cat->manuscripts_count) }} نسخه · {{ Num::num($cat->volumes_count) }} مجلد</span>
+                    <span class="text-[11px] text-muted tabular-nums">{{ Num::num($cat->manuscripts_count) }} {{ __('نسخه') }} · {{ Num::num($cat->volumes_count) }} {{ __('مجلد') }}</span>
                 </a>
             @endforeach
         </div>

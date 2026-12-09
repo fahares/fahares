@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 {{-- «تماس با ما» (backlog item 173): the ways to reach the site's team and a form whose messages go to the panel's feedback queue (ContactController) --}}
-@section('title', 'تماس با ما | فهارس')
-@section('meta_description', 'راه‌های تماس با گروه فهارس: ایمیل، تلفن، واتساپ، تلگرام، ایتا و فرم پیام.')
+@section('title', __('تماس با ما | فهارس'))
+@section('meta_description', __('راه‌های تماس با گروه فهارس: ایمیل، تلفن، واتساپ، تلگرام، ایتا و فرم پیام.'))
 
 @php
     $inputClass = 'w-full p-2.5 rounded-xl border border-line-strong bg-paper text-ink focus:border-gold';
@@ -38,7 +38,7 @@
 
         @foreach ($phones as $phone)
             <div class="p-5 rounded-2xl border border-line bg-surface space-y-3" data-contact="phone">
-                <h2 class="font-bold text-ink text-sm">تلفن {{ $phone['label'] }}</h2>
+                <h2 class="font-bold text-ink text-sm">{{ __('تلفن :label', ['label' => $phone['label']]) }}</h2>
                 <a href="tel:{{ $phone['number'] }}" dir="ltr" class="inline-block text-ink font-bold tracking-wide hover:text-cinnabar">{{ $phone['number'] }}</a>
                 <div class="flex flex-wrap gap-2">
                     @if ($phone['whatsapp_url'])
@@ -88,7 +88,7 @@
                     </div>
                 </div>
             @else
-                <p class="text-muted leading-relaxed">پیام به نام {{ auth()->user()->name }} فرستاده می‌شود و پاسخ آن در اعلان‌های حساب شما می‌آید.</p>
+                <p class="text-muted leading-relaxed">{{ __('پیام به نام :name فرستاده می‌شود و پاسخ آن در اعلان‌های حساب شما می‌آید.', ['name' => auth()->user()->name]) }}</p>
             @endguest
             <div class="space-y-1">
                 <label for="contact-subject" class="block font-semibold text-ink">{{ __('موضوع (اختیاری):') }}</label>

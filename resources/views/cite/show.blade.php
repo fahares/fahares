@@ -6,24 +6,24 @@
     $sourceName = $source->short_name ?: $source->title;
     $journal = $source->isPeriodical();
     $what = match (true) {
-        $reference->item !== null => 'این مدخل',
-        $reference->page !== null => 'این صفحه',
-        $reference->volume !== null => $journal ? 'این شماره' : 'این جلد',
-        default => $journal ? 'این نشریه' : 'این کتاب',
+        $reference->item !== null => __('این مدخل'),
+        $reference->page !== null => __('این صفحه'),
+        $reference->volume !== null => $journal ? __('این شماره') : __('این جلد'),
+        default => $journal ? __('این نشریه') : __('این کتاب'),
     };
     $missing = $reference->missing();
     $query = array_filter(['source' => $source->code, 'volume' => $reference->volume?->volume_number,
         'page' => $reference->item ? null : $reference->page, 'entry' => $reference->item?->urlKey()]);
     $forms = [
-        'fahares' => ['ارجاع به فهارس', 'به صفحه‌ای از فهارس که متن یا تصویر منبع را در آن دیده‌اید.', $reference->fahares()],
-        'in-text' => ['ارجاع درون‌متنی', null, $reference->inText()],
+        'fahares' => [__('ارجاع به فهارس'), __('به صفحه‌ای از فهارس که متن یا تصویر منبع را در آن دیده‌اید.'), $reference->fahares()],
+        'in-text' => [__('ارجاع درون‌متنی'), null, $reference->inText()],
         'apa' => ['APA', null, $reference->apa()],
-        'chicago' => ['شیکاگو', null, $reference->chicago()],
+        'chicago' => [__('شیکاگو'), null, $reference->chicago()],
     ];
 @endphp
 
-@section('title', 'ارجاع به ' . $reference->label() . ' | فهارس')
-@section('meta_description', 'ارجاع آماده به ' . $reference->label() . '، با قالب‌های APA و شیکاگو و دریافت BibTeX و RIS.')
+@section('title', __('ارجاع به :label | فهارس', ['label' => $reference->label()]))
+@section('meta_description', __('ارجاع آماده به :label، با قالب‌های APA و شیکاگو و دریافت BibTeX و RIS.', ['label' => $reference->label()]))
 @section('robots', 'noindex, follow')
 
 @section('content')
@@ -42,23 +42,23 @@
     </nav>
 
     <header class="space-y-2">
-        <h1 class="text-2xl font-bold text-ink">ارجاع به {{ $what }}</h1>
+        <h1 class="text-2xl font-bold text-ink">{{ __('ارجاع به :what', ['what' => $what]) }}</h1>
         <p class="text-sm text-muted leading-7" data-cite-label>
             <a href="{{ $reference->url() }}" class="text-cinnabar hover:underline">{{ $reference->label() }}</a>
             @if($reference->item && filled($reference->item->title))
-                <span>، مدخل «{{ $reference->item->title }}»</span>
+                <span>، {{ __('مدخل «:title»', ['title' => $reference->item->title]) }}</span>
             @endif
         </p>
     </header>
 
     {{-- the printed book: what to cite in research --}}
     <section class="border border-line-strong bg-surface p-4 sm:p-5 space-y-3" data-cite-form="printed">
-        <h2 class="text-sm font-bold text-ink">{{ $journal ? 'ارجاع به مقالۀ نشریه' : 'ارجاع به چاپ منبع' }}</h2>
-        <p class="text-xs text-muted leading-6">{{ $journal ? 'در پژوهش، به مقاله‌ای از نشریۀ چاپی که متن از آن است ارجاع دهید.' : 'در پژوهش، به کتاب چاپی که متن از آن است ارجاع دهید.' }}</p>
+        <h2 class="text-sm font-bold text-ink">{{ $journal ? __('ارجاع به مقالۀ نشریه') : __('ارجاع به چاپ منبع') }}</h2>
+        <p class="text-xs text-muted leading-6">{{ $journal ? __('در پژوهش، به مقاله‌ای از نشریۀ چاپی که متن از آن است ارجاع دهید.') : __('در پژوهش، به کتاب چاپی که متن از آن است ارجاع دهید.') }}</p>
         <p class="font-lotus text-[1.1rem] leading-9 text-ink select-all" data-cite-text>{{ $reference->printed() }}</p>
         @if($missing)
             <p class="text-xs text-muted leading-6" data-cite-missing>
-                {{ implode('، ', array_slice($missing, 0, -1)) . (count($missing) > 1 ? ' و ' : '') . end($missing) }} این منبع در فهارس ثبت نشده است. اگر کتاب در دسترستان است، آن را در ارجاع خود بیفزایید، یا در <a href="{{ route('sources.show', $source->code) }}" class="text-cinnabar hover:underline">{{ __('صفحۀ منبع') }}</a> {{ __('با «پیشنهاد اصلاح» به ما بگویید.') }}
+                {!! __(':missing این منبع در فهارس ثبت نشده است. اگر کتاب در دسترستان است، آن را در ارجاع خود بیفزایید، یا در :link با «پیشنهاد اصلاح» به ما بگویید.', ['missing' => e(implode('، ', array_slice(array_map(fn ($m) => __($m), $missing), 0, -1)) . (count($missing) > 1 ? ' ' . __('و') . ' ' : '') . __(end($missing))), 'link' => '<a href="' . e(route('sources.show', $source->code)) . '" class="text-cinnabar hover:underline">' . e(__('صفحۀ منبع')) . '</a>']) !!}
             </p>
         @endif
         <x-ui.btn size="sm" x-on:click="copy('printed', {{ \Illuminate\Support\Js::from($reference->printed()) }})">
@@ -95,7 +95,7 @@
         <div class="flex flex-col-reverse sm:flex-row sm:items-start gap-4">
             <div class="flex-1 min-w-0 space-y-3">
                 <h2 class="text-sm font-bold text-ink">{{ __('نشانی پایدار') }}</h2>
-                <p class="text-xs text-muted leading-6">این نشانی همیشه به همین {{ $reference->item ? 'مدخل' : ($reference->page && $reference->url() !== route('sources.show', $source->code) ? 'صفحه' : 'منبع') }} در فهارس می‌رسد. رمزینۀ QR آن را در نسخۀ چاپی بگذارید تا خواننده با تلفن همراه به همین‌جا برسد.</p>
+                <p class="text-xs text-muted leading-6">{{ __('این نشانی همیشه به همین :kind در فهارس می‌رسد. رمزینۀ QR آن را در نسخۀ چاپی بگذارید تا خواننده با تلفن همراه به همین‌جا برسد.', ['kind' => $reference->item ? __('مدخل') : ($reference->page && $reference->url() !== route('sources.show', $source->code) ? __('صفحه') : __('منبع'))]) }}</p>
                 <p class="text-sm text-ink [overflow-wrap:anywhere]" dir="ltr" data-cite-text>{{ $reference->url() }}</p>
                 <div class="flex flex-wrap gap-2">
                     <x-ui.btn size="sm" x-on:click="copy('permalink', {{ \Illuminate\Support\Js::from($reference->url()) }})">
@@ -118,7 +118,7 @@
 
     @if($reference->volume)
         <p class="text-xs text-muted">
-            {{ __('ارجاع به') }} <a href="{{ route('cite.show', ['source' => $source->code]) }}" class="text-cinnabar hover:underline">{{ $journal ? 'کل نشریه' : 'کل کتاب' }}</a>
+            {{ __('ارجاع به') }} <a href="{{ route('cite.show', ['source' => $source->code]) }}" class="text-cinnabar hover:underline">{{ $journal ? __('کل نشریه') : __('کل کتاب') }}</a>
             @if($reference->item && $reference->item->page_start)
                 · <a href="{{ route('cite.show', ['source' => $source->code, 'volume' => $reference->volume->volume_number, 'page' => $reference->item->page_start]) }}" class="text-cinnabar hover:underline">{{ __('صفحۀ این مدخل') }}</a>
             @endif

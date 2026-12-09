@@ -6,9 +6,9 @@
 <x-ui.section title="{{ __('سهم خطوط') }}" id="scripts">
     <x-ui.card>
         @if($s['counted'] < $min)
-            @include('insights.thin', ['n' => $s['counted'], 'what' => 'نسخۀ خط‌دار'])
+            @include('insights.thin', ['n' => $s['counted'], 'what' => __('نسخۀ خط‌دار')])
         @else
-        @include('insights.small', ['n' => $s['counted'], 'what' => 'نسخۀ خط‌دار'])
+        @include('insights.small', ['n' => $s['counted'], 'what' => __('نسخۀ خط‌دار')])
         <p class="text-xs text-muted mb-3">{{ __('خط اصلی هر نسخه. روی هر خط بزنید تا نسخه‌های آن خط را ببینید.') }}</p>
         <ul class="space-y-2.5 text-sm">
             @foreach($s['items'] as $row)
@@ -28,7 +28,7 @@
             @if($s['other'] > 0)
                 <li class="text-muted">
                     <span class="flex items-baseline gap-2">
-                        <span>سایر ({{ Num::num($s['other_kinds']) }} گونه)</span>
+                        <span>{{ __('سایر (:n گونه)', ['n' => Num::num($s['other_kinds'])]) }}</span>
                         <span class="leader" aria-hidden="true"></span>
                         <span class="text-xs tabular-nums">{{ Num::num($s['other']) }} · {{ $pct(round($s['other'] * 100 / max(1, $s['counted']), 1)) }}</span>
                     </span>
@@ -38,7 +38,7 @@
                 </li>
             @endif
         </ul>
-        <p class="mt-4 text-xs text-muted">بر پایۀ {{ Num::num($s['counted']) }} نسخه، یعنی {{ $pct($s['coverage']) }} نسخه‌ها، که خطشان ثبت شده است.</p>
+        <p class="mt-4 text-xs text-muted">{{ __('بر پایۀ :n نسخه، یعنی :pct نسخه‌ها، که خطشان ثبت شده است.', ['n' => Num::num($s['counted']), 'pct' => $pct($s['coverage'])]) }}</p>
         @include('insights.explain', ['note' => $notes['scripts'], 'tables' => $tables['scripts']])
         @endif
     </x-ui.card>

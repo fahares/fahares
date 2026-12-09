@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $cataloger->display_name . ' | کارنامه فهرست‌نگاری نسخ خطی')
-@section('meta_description', 'شناسنامه، بیوگرافی و کارنامه فهرست‌نگاری ' . $cataloger->display_name . ' مشتمل بر مجلدات فهارس و ' . \App\Support\Num::num($cataloger->manuscripts_count) . ' نسخه خطی توصیف‌شده در پایگاه فهارس')
+@section('title', __(':name | کارنامه فهرست‌نگاری نسخ خطی', ['name' => $cataloger->display_name]))
+@section('meta_description', __('شناسنامه، بیوگرافی و کارنامه فهرست‌نگاری :name مشتمل بر مجلدات فهارس و :count نسخه خطی توصیف‌شده در پایگاه فهارس', ['name' => $cataloger->display_name, 'count' => \App\Support\Num::num($cataloger->manuscripts_count)]))
 
 @section('content')
 @php
@@ -37,8 +37,8 @@
             $edit = fn (array $columns, ?string $label = null) => \App\Support\EditMode::editor('cataloger', $cataloger, $columns, $label);
         @endphp
         <p class="text-base text-muted" @unless($cataloger->life_years_text) x-show="$store.edit.on" x-cloak @endunless data-cataloger-years>
-            {{ $cataloger->life_years_text ? Num::digits($cataloger->life_years_text) : 'سال‌های زندگی: ثبت نشده' }}
-            <x-edit.pencil :editor="$edit(['birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri'], 'سال‌های زندگی')" />
+            {{ $cataloger->life_years_text ? Num::digits($cataloger->life_years_text) : __('سال‌های زندگی: ثبت نشده') }}
+            <x-edit.pencil :editor="$edit(['birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri'], __('سال‌های زندگی'))" />
         </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
             @if(! empty($cataloger->metadata['specialty']))
@@ -49,7 +49,7 @@
             @if($cataloger->person)<x-ui.chip :href="route('people.show', $cataloger->person)" tone="accent">{{ __('مدخل در اشخاص فهارس') }}</x-ui.chip>@endif
         </div>
         {{-- a personal website and other links (step 14.482, backlog item 180) --}}
-        <x-external-links :record="$cataloger" :editor="$edit(['links'], 'پیوندهای فهرست‌نگار')" />
+        <x-external-links :record="$cataloger" :editor="$edit(['links'], __('پیوندهای فهرست‌نگار'))" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>
@@ -76,7 +76,7 @@
                 </div>
                 @php
                     $hasPlaces = ! empty($cataloger->metadata['birth_place']) || ! empty($cataloger->metadata['resting_place']) || ! empty($cataloger->metadata['death_place']);
-                    $placesEditor = $edit(['meta__birth_place', 'meta__death_place', 'meta__resting_place'], 'زادگاه، محل درگذشت و آرامگاه');
+                    $placesEditor = $edit(['meta__birth_place', 'meta__death_place', 'meta__resting_place'], __('زادگاه، محل درگذشت و آرامگاه'));
                 @endphp
                 @if($placesEditor)
                     {{-- the edit mode's ✎ of the places, with the block it puts back --}}
@@ -115,7 +115,7 @@
                 <x-ui.section title="{{ __('زندگی‌نامه و کارنامه') }}" data-edit-block>
                     <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]">{{ $cataloger->bio }} <x-edit.pencil :editor="$bioEditor" class="ms-1" /></p>
                     @if(! empty($cataloger->metadata['sources']))
-                        <p class="mt-3 text-xs text-muted leading-loose">منابع:
+                        <p class="mt-3 text-xs text-muted leading-loose">{{ __('منابع:') }}
                             @foreach($cataloger->metadata['sources'] as $source)
                                 {{-- a source without a link is its text alone («رکورد MTIF مجموعه: …») --}}
                                 @if(is_string($source)){{ $source }}@else<a href="{{ $source['url'] }}" target="_blank" rel="noopener" class="underline decoration-line-strong underline-offset-4 hover:text-ink">{{ $source['title'] }}</a>@endif{{ $loop->last ? '' : '، ' }}
@@ -181,7 +181,7 @@
                                     <span class="text-[11px] text-muted leading-5">
                                         @if($first->library){{ $first->library->display_name }}@endif
                                         {{-- a book in one volume says none --}}
-                                @if($numbers->isNotEmpty() && ! ($numbers->count() === 1 && in_array($numbers[0], ['1', 'اول'], true) && ($source->volumes_count ?? 1) <= 1))· {{ $numbers->count() > 1 ? 'جلدهای ' : 'جلد ' }}{{ Num::digits($numbers->implode('، ')) }}@endif
+                                @if($numbers->isNotEmpty() && ! ($numbers->count() === 1 && in_array($numbers[0], ['1', 'اول'], true) && ($source->volumes_count ?? 1) <= 1))· {{ ($numbers->count() > 1 ? __('جلدهای') : __('جلد')) . ' ' }}{{ Num::digits($numbers->implode('، ')) }}@endif
                                         @if($years->isNotEmpty())· {{ Num::digits($years->implode('، ')) }}@endif
                                     </span>
                                 @if($cat['linked'])</a>@else</div>@endif
@@ -195,7 +195,7 @@
                                 @foreach($parts as $part)
                                     <li class="py-2.5 text-sm" data-cataloger-part>
                                         <span class="font-bold text-ink">{{ Num::digits($part->title) }}</span>
-                                        <span class="text-xs text-muted">· {{ Num::digits($part->volume->title) }}@if($part->pages_text) · {{ Num::digits($part->pages_text) }}@endif @if($part->manuscripts_count) · {{ Num::num($part->manuscripts_count) }} نسخه @endif</span>
+                                        <span class="text-xs text-muted">· {{ Num::digits($part->volume->title) }}@if($part->pages_text) · {{ Num::digits($part->pages_text) }}@endif @if($part->manuscripts_count) · {{ Num::num($part->manuscripts_count) }} {{ __('نسخه') }} @endif</span>
                                     </li>
                                 @endforeach
                             </ul>
@@ -212,8 +212,8 @@
                                         <x-source.cover :source="$source" :title="$source->title" class="w-full group-hover:-translate-y-1 transition duration-300 motion-reduce:transition-none" />
                                         <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $source->title }}</span>
                                         <span class="text-[11px] text-muted leading-5">
-                                            {{ \App\Models\Source::KIND_LABELS[$source->kind] ?? 'منبع' }}
-                                            @if(($source->volumes_count ?? 1) > 1)· {{ Num::num($source->volumes_count) }} جلد@endif
+                                            {{ \App\Models\Source::KIND_LABELS[$source->kind] ?? __('منبع') }}
+                                            @if(($source->volumes_count ?? 1) > 1)· {{ Num::num($source->volumes_count) }} {{ __('جلد') }}@endif
                                         </span>
                                     </a>
                                 </li>
@@ -233,9 +233,9 @@
                             @php $place = (new \App\Support\RecordSources($m->sourceEntries))->cards()->first(); @endphp
                             <li class="py-3 flex items-start gap-3">
                                 <div class="min-w-0 flex-1">
-                                    <a href="{{ route('manuscripts.show', $m) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar transition">{{ $m->work?->clean_title ?: ($m->work?->primary_title ?: 'نسخۀ خطی') }}</a>
+                                    <a href="{{ route('manuscripts.show', $m) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar transition">{{ $m->work?->clean_title ?: ($m->work?->primary_title ?: __('نسخۀ خطی')) }}</a>
                                     <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted mt-0.5">
-                                        <span>از {{ $m->work?->effective_author?->name ?? 'ناشناخته' }}</span>
+                                        <span>{{ __('از :author', ['author' => $m->work?->effective_author?->name ?? __('ناشناخته')]) }}</span>
                                         <span class="text-ink" title="{{ $m->libraryRecord?->display_name }}">{{ $m->libraryRecord?->short_name ?? $m->library }}</span>
                                         @if($m->shelfmark)<span>{{ __('شمارۀ') }} <span dir="ltr">{{ Num::digits($m->shelfmark) }}</span></span>@endif
                                         @if($place)<span>{{ $place->cardLabel($m) }}</span>@endif

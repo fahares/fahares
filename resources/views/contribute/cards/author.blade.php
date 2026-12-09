@@ -16,8 +16,8 @@
             @if($translit)<p class="m-0 text-xs text-muted" dir="ltr">{{ $translit }}</p>@endif
             <p class="m-0 text-[11px] text-muted">
                 {{ implode(' · ', array_filter([
-                    $copies ? Num::num($copies) . ' نسخه' : null,
-                    $earliest ? 'کهن‌ترین کتابت ' . Num::digits((string) $earliest) . ' ق' : null,
+                    $copies ? trans_choice(':count نسخه', $copies, ['count' => Num::num($copies)]) : null,
+                    $earliest ? __('کهن‌ترین کتابت :year ق', ['year' => Num::digits((string) $earliest)]) : null,
                 ])) }}
             </p>
         @endif
@@ -29,15 +29,15 @@
             <a href="{{ route('people.show', $person) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar break-words leading-7">{{ $person->name }}</a>
             <p class="m-0 text-[11px] text-muted">
                 {{ implode(' · ', array_filter([
-                    $person->death_year_hijri ? 'درگذشت ' . Num::digits((string) $person->death_year_hijri) . ' ق' : $person->centuriesText('سدۀ', ''),
+                    $person->death_year_hijri ? __('درگذشت :year ق', ['year' => Num::digits((string) $person->death_year_hijri)]) : $person->centuriesText(__('سدۀ'), ''),
                     $person->life_dates_raw ? '«' . Num::digits($person->life_dates_raw) . '»' : null,
-                    $person->manuscripts_count ? Num::num($person->manuscripts_count) . ' نسخه' : null,
+                    $person->manuscripts_count ? trans_choice(':count نسخه', $person->manuscripts_count, ['count' => Num::num($person->manuscripts_count)]) : null,
                 ])) }}
             </p>
             @if($profile && ($profile['works']->isNotEmpty() || $profile['copies']->isNotEmpty()))
                 <ul class="m-0 ps-4 text-xs text-ink/85 leading-6 list-disc">
-                    @foreach($profile['works'] as $w)<li>تألیف: {{ $w->title }}</li>@endforeach
-                    @foreach($profile['copies'] as $c)<li>کتابت: {{ $c->title }} <span class="text-muted">({{ implode('، ', array_filter([$c->city, $c->year ? Num::digits((string) $c->year) . ' ق' : null])) }})</span></li>@endforeach
+                    @foreach($profile['works'] as $w)<li>{{ __('تألیف:') }} {{ $w->title }}</li>@endforeach
+                    @foreach($profile['copies'] as $c)<li>{{ __('کتابت:') }} {{ $c->title }} <span class="text-muted">({{ implode('، ', array_filter([$c->city, $c->year ? Num::digits((string) $c->year) . ' ' . __('ق') : null])) }})</span></li>@endforeach
                 </ul>
             @else
                 <p class="m-0 text-xs text-muted">{{ __('اثر یا نسخۀ دیگری از او در سایت نیست.') }}</p>

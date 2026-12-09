@@ -45,9 +45,11 @@
         </table>
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        {{ Num::num($lc['periods']) }} دورۀ تأییدشده از زندگی {{ Num::num($lc['people']) }} تن{{ $scope->isEmpty() ? '' : ' از مؤلفان و کاتبان این دامنه' }} در {{ Num::num($lc['all_cities']) }} شهر؛
-        {{ Num::num(count($lc['cities'])) }} شهرِ پرشمارتر آمده است. هر کس برای هر شهر و هر نوع دوره یک بار شمرده می‌شود، پس جمع یک ردیف از ستون «اشخاص» بیشتر می‌شود.
-        @if($scope->isEmpty())پیوندها به زبانۀ «مؤلفان» می‌روند؛ کسی که تنها کاتب است در زبانۀ «کاتبان» با همین فیلتر پیدا می‌شود.@endif
+        {{ $scope->isEmpty()
+            ? __(':periods دورۀ تأییدشده از زندگی :people تن در :cities شهر؛', ['periods' => Num::num($lc['periods']), 'people' => Num::num($lc['people']), 'cities' => Num::num($lc['all_cities'])])
+            : __(':periods دورۀ تأییدشده از زندگی :people تن از مؤلفان و کاتبان این دامنه در :cities شهر؛', ['periods' => Num::num($lc['periods']), 'people' => Num::num($lc['people']), 'cities' => Num::num($lc['all_cities'])]) }}
+        {{ __(':n شهرِ پرشمارتر آمده است.', ['n' => Num::num(count($lc['cities']))]) }} {{ __('هر کس برای هر شهر و هر نوع دوره یک بار شمرده می‌شود، پس جمع یک ردیف از ستون «اشخاص» بیشتر می‌شود.') }}
+        @if($scope->isEmpty()){{ __('پیوندها به زبانۀ «مؤلفان» می‌روند؛ کسی که تنها کاتب است در زبانۀ «کاتبان» با همین فیلتر پیدا می‌شود.') }}@endif
     </p>
     @include('insights.explain', ['note' => $notes['lifeCities'], 'tables' => $tables['lifeCities']])
 </x-ui.section>

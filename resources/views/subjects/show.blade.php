@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'موضوع ' . $subject->name . ' | آثار و نسخه‌های خطی فهارس')
-@section('meta_description', 'شناسنامه و فهرست کامل آثار و نسخه‌های خطی کهن در موضوع ' . $subject->name . ' مشتمل بر ' . \App\Support\Num::num($subject->works_count) . ' اثر شناسایی‌شده.')
+@section('title', __('موضوع :name | آثار و نسخه‌های خطی فهارس', ['name' => $subject->name]))
+@section('meta_description', __('شناسنامه و فهرست کامل آثار و نسخه‌های خطی کهن در موضوع :name مشتمل بر :count اثر شناسایی‌شده.', ['name' => $subject->name, 'count' => \App\Support\Num::num($subject->works_count)]))
 
 @section('content')
 @php use App\Support\Num; @endphp
@@ -22,24 +22,24 @@
     <header class="text-center grid justify-items-center gap-2 pb-6">
         <p class="text-xs font-bold text-cinnabar">
             @if($subject->parent)
-                زیرشاخۀ <a href="{{ route('subjects.show', $subject->parent) }}" class="underline decoration-cinnabar/40 hover:decoration-cinnabar">{{ $subject->parent->name }}</a>
+                {!! __('زیرشاخۀ :parent', ['parent' => '<a href="' . e(route('subjects.show', $subject->parent)) . '" class="underline decoration-cinnabar/40 hover:decoration-cinnabar">' . e($subject->parent->name) . '</a>']) !!}
             @else
-                ردۀ اصلی
+                {{ __('ردۀ اصلی') }}
             @endif
         </p>
         {{-- the edit mode's ✎ of the name (backlog item 67, phase 3) --}}
         <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></h1>
         <p class="text-sm text-muted">
-            <span class="text-ink font-semibold tabular-nums">{{ Num::num($subject->works_count) }}</span> اثر
-            · <span class="text-ink font-semibold tabular-nums">{{ Num::num($totalManuscripts) }}</span> نسخه
-            @if($hasChildren) · {{ Num::num($subject->children->count()) }} زیرشاخه @endif
+            {!! trans_choice(':count اثر', $subject->works_count, ['count' => '<span class="text-ink font-semibold tabular-nums">' . Num::num($subject->works_count) . '</span>']) !!}
+            · {!! trans_choice(':count نسخه', $totalManuscripts, ['count' => '<span class="text-ink font-semibold tabular-nums">' . Num::num($totalManuscripts) . '</span>']) !!}
+            @if($hasChildren) · {{ trans_choice(':count زیرشاخه', $subject->children->count(), ['count' => Num::num($subject->children->count())]) }} @endif
         </p>
         {{-- the subject's description, written in the panel or in the edit mode (step 14.462) --}}
         @php
             $descriptionEditor = \App\Support\EditMode::editor('subject', $subject, ['description']);
         @endphp
         @if($subject->description || $descriptionEditor)
-            <p class="max-w-3xl mt-1 text-sm leading-loose whitespace-pre-line {{ $subject->description ? 'text-ink' : 'text-muted' }}" @unless($subject->description) x-show="$store.edit.on" x-cloak @endunless data-subject-description>{{ $subject->description ? Num::digits($subject->description) : 'توضیحی ثبت نشده است.' }} <x-edit.pencil :editor="$descriptionEditor" /></p>
+            <p class="max-w-3xl mt-1 text-sm leading-loose whitespace-pre-line {{ $subject->description ? 'text-ink' : 'text-muted' }}" @unless($subject->description) x-show="$store.edit.on" x-cloak @endunless data-subject-description>{{ $subject->description ? Num::digits($subject->description) : __('توضیحی ثبت نشده است.') }} <x-edit.pencil :editor="$descriptionEditor" /></p>
         @endif
         @if($topLanguages->isNotEmpty())
             <div class="flex flex-wrap justify-center gap-1.5 mt-1">
@@ -112,7 +112,7 @@
                         <div class="flex items-baseline gap-2">
                             <a href="{{ route('works.show', $work) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">{{ $work->primary_title }}</a>
                             <span class="leader hidden sm:block" aria-hidden="true"></span>
-                            <span class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($work->manuscripts_count) }} نسخه</span>
+                            <span class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]) }}</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                             @if($work->effective_author)
@@ -122,7 +122,7 @@
                             @else
                                 <span class="text-muted">{{ __('پدیدآور ناشناخته') }}</span>
                             @endif
-                            @if($work->effective_composition_year)<span>تألیف {{ Num::digits($work->effective_composition_year) }} ق</span>@endif
+                            @if($work->effective_composition_year)<span>{{ __('تألیف :year ق', ['year' => Num::digits($work->effective_composition_year)]) }}</span>@endif
                             @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                             @if($work->has_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">{{ __('دستخط مؤلف') }}</x-ui.chip>@endif
                         </div>

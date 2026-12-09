@@ -5,9 +5,9 @@
     <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">{{ __('آیا این نسخه همان است که در این برگۀ فهرست وصف شده؟') }}</h2>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">
         @if(! empty($facts['شمارۀ نسخه']))
-            در برگه دنبال شمارۀ <b class="text-ink">{{ $facts['شمارۀ نسخه'] }}</b> بگردید و عنوان، آغاز و انجام، کاتب و تاریخ را با این نسخه بسنجید.
+            {!! __('در برگه دنبال شمارۀ :number بگردید و عنوان، آغاز و انجام، کاتب و تاریخ را با این نسخه بسنجید.', ['number' => '<b class="text-ink">' . e($facts['شمارۀ نسخه']) . '</b>']) !!}
         @else
-            برگه را بخوانید و عنوان، آغاز و انجام، کاتب و تاریخ را با این نسخه بسنجید.
+            {{ __('برگه را بخوانید و عنوان، آغاز و انجام، کاتب و تاریخ را با این نسخه بسنجید.') }}
         @endif
     </p>
 </div>
@@ -17,7 +17,7 @@
         <h3 class="text-[11px] font-bold text-muted m-0">{{ __('نسخه در فهارس') }}</h3>
         <p class="m-0 font-bold text-ink leading-7 break-words">
             @if($copy)
-                <a href="{{ route('manuscripts.show', $copy) }}" target="_blank" class="hover:text-cinnabar">{{ $work?->primary_title ?? 'نسخه' }}</a>
+                <a href="{{ route('manuscripts.show', $copy) }}" target="_blank" class="hover:text-cinnabar">{{ $work?->primary_title ?? __('نسخه') }}</a>
             @endif
         </p>
         @if($work?->author_name)
@@ -42,8 +42,8 @@
         @if($viewer && $image)
             <button type="button" @click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($viewer) }})" class="block w-full group cursor-pointer text-right">
                 <span class="block aspect-[3/4] max-h-[60vh] overflow-hidden border border-line bg-white">
-                    <img src="{{ $image }}" alt="برگۀ {{ $place }} از {{ $catalog }}" class="w-full h-full object-cover object-top group-hover:opacity-90 transition"
-                         onerror="this.closest('button').outerHTML = '<p class=&quot;text-xs text-muted&quot;>تصویر این برگه در دسترس نیست.</p>'">
+                    <img src="{{ $image }}" alt="{{ __('برگۀ :place از :catalog', ['place' => $place, 'catalog' => $catalog]) }}" class="w-full h-full object-cover object-top group-hover:opacity-90 transition"
+                         onerror="this.closest('button').outerHTML = '<p class=&quot;text-xs text-muted&quot;>{{ __('تصویر این برگه در دسترس نیست.') }}</p>'">
                 </span>
                 <span class="block mt-1.5 text-xs font-semibold text-cinnabar">{{ __('بزرگ‌نمایی برگه') }}</span>
             </button>

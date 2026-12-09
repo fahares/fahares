@@ -6,15 +6,15 @@
 <x-ui.section title="{{ __('سهم زبان‌ها') }}" id="languages">
     <x-ui.card>
     @if($l['with_language'] < $min)
-        @include('insights.thin', ['n' => $l['with_language'], 'what' => 'اثرِ زبان‌دار'])
+        @include('insights.thin', ['n' => $l['with_language'], 'what' => __('اثرِ زبان‌دار')])
     @else
-    @include('insights.small', ['n' => $l['with_language'], 'what' => 'اثرِ زبان‌دار'])
+    @include('insights.small', ['n' => $l['with_language'], 'what' => __('اثرِ زبان‌دار')])
     <div x-data="{ by: 'works', rows: @js($l['items']), other: @js($l['other']),
         get sum() { return this.rows.reduce((s, r) => s + r[this.by], 0) + this.other[this.by] },
         share(v) { return (Math.round(v * 1000 / Math.max(1, this.sum)) / 10).toLocaleString('fa-IR') + '٪' } }">
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
             <span class="text-muted me-1">{{ __('بر پایۀ') }}</span>
-            @foreach(['works' => 'آثار', 'manuscripts' => 'نسخه‌ها'] as $key => $label)
+            @foreach(['works' => __('آثار'), 'manuscripts' => __('نسخه‌ها')] as $key => $label)
                 <button type="button" @click="by = '{{ $key }}'" :aria-pressed="(by === '{{ $key }}').toString()"
                         :class="by === '{{ $key }}' ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"
                         class="px-2.5 py-0.5 rounded-full border transition cursor-pointer">{{ $label }}</button>
@@ -41,7 +41,7 @@
             @if($l['other']['works'] > 0)
                 <li class="text-muted">
                     <span class="flex items-baseline gap-2">
-                        <span>سایر ({{ Num::num($l['other']['kinds']) }} زبان)</span>
+                        <span>{{ __('سایر (:n زبان)', ['n' => Num::num($l['other']['kinds'])]) }}</span>
                         <span class="leader" aria-hidden="true"></span>
                         <span class="text-xs tabular-nums" x-text="`${other[by].toLocaleString('fa-IR')} · ${share(other[by])}`">{{ Num::num($l['other']['works']) }}</span>
                     </span>
@@ -49,9 +49,9 @@
             @endif
         </ul>
         <p class="mt-4 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Num::num($l['with_language']) }} اثر، یعنی {{ $pct($l['coverage']) }} آثار، که زبانشان ثبت شده است.
-            {{ Num::num($l['multilingual']) }} اثرِ چندزبانه در هر زبانِ خود شمرده شده‌اند، پس جمع سهم‌ها کمی بیش از شمار آثار است.
-            در شمارش «نسخه‌ها» نسخه‌های هر اثر به زبان آن اثر نسبت داده شده است.
+            {{ __('بر پایۀ :n اثر، یعنی :pct آثار، که زبانشان ثبت شده است.', ['n' => Num::num($l['with_language']), 'pct' => $pct($l['coverage'])]) }}
+            {{ __(':n اثرِ چندزبانه در هر زبانِ خود شمرده شده‌اند، پس جمع سهم‌ها کمی بیش از شمار آثار است.', ['n' => Num::num($l['multilingual'])]) }}
+            {{ __('در شمارش «نسخه‌ها» نسخه‌های هر اثر به زبان آن اثر نسبت داده شده است.') }}
         </p>
         @include('insights.explain', ['note' => $notes['languages'], 'tables' => $tables['languages']])
     </div>

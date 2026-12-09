@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'موضوعات و شاخه‌های دانشی نسخ خطی | فهارس')
-@section('meta_description', 'درختواره جامع موضوعات و رده‌بندی‌های دانشی متون و نسخه‌های کهن خطی ایران و جهان اسلام، شامل بیش از ' . \App\Support\Num::approx(\App\Support\SiteStats::all()['works']) . ' اثر.')
+@section('title', __('موضوعات و شاخه‌های دانشی نسخ خطی | فهارس'))
+@section('meta_description', __('درختواره جامع موضوعات و رده‌بندی‌های دانشی متون و نسخه‌های کهن خطی ایران و جهان اسلام، شامل بیش از :count اثر.', ['count' => \App\Support\Num::approx(\App\Support\SiteStats::all()['works'])]))
 
 @section('content')
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6" 
@@ -23,7 +23,7 @@
         <p class="text-xs font-bold text-cinnabar">{{ __('طبقه‌بندی موضوعی') }}</p>
         <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ __('موضوعات و شاخه‌های دانش') }}</h1>
         <p class="text-sm text-muted max-w-2xl leading-relaxed">
-            {{ Num::num($totalRootSubjects) }} ردۀ اصلی و {{ Num::num($totalSubSubjects) }} زیرشاخه، دربرگیرندۀ {{ Num::num($totalWorks) }} اثر. هر موضوع شناسنامه‌ای با زیرشاخه‌ها و آثار خود دارد.
+            {{ __(':roots ردۀ اصلی و :subs زیرشاخه، دربرگیرندۀ :works اثر. هر موضوع شناسنامه‌ای با زیرشاخه‌ها و آثار خود دارد.', ['roots' => Num::num($totalRootSubjects), 'subs' => Num::num($totalSubSubjects), 'works' => Num::num($totalWorks)]) }}
         </p>
         <div class="relative w-full max-w-xl mt-3">
             <label for="subject-filter" class="sr-only">{{ __('پالایش موضوعات') }}</label>
@@ -47,7 +47,7 @@
                 <a href="{{ route('subjects.show', $root) }}" class="flex items-baseline gap-2 group">
                     <h2 class="rubric text-lg group-hover:underline">{{ $root->name }}</h2>
                     <span class="leader" aria-hidden="true"></span>
-                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($root->works_count) }} اثر</span>
+                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($root->works_count) }} {{ __('اثر') }}</span>
                 </a>
                 @if($root->children->isNotEmpty())
                     <ul class="mt-2 ps-5 space-y-0.5 text-sm">

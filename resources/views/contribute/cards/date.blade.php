@@ -4,11 +4,11 @@
     <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">{{ __('کدام نادرست است؟') }}</h2>
     <p class="text-sm text-ink leading-7 m-0">
         <b class="text-cinnabar">{{ $conflict->label }}</b>
-        <span class="text-muted">· فاصله {{ Num::num($conflict->gap) }} سال</span>
+        <span class="text-muted">· {{ __('فاصله :n سال', ['n' => Num::num($conflict->gap)]) }}</span>
     </p>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">
-        این دو تاریخ با هم نمی‌خوانند، پس دست‌کم یکی نادرست است: یکی از دو تاریخ، یا پیوند این دو رکورد با هم. هر رکورد را باز کنید و با مأخذش بسنجید.
-        اگر تاریخ درست را می‌دانید، در توضیح بنویسید.
+        {{ __('این دو تاریخ با هم نمی‌خوانند، پس دست‌کم یکی نادرست است: یکی از دو تاریخ، یا پیوند این دو رکورد با هم. هر رکورد را باز کنید و با مأخذش بسنجید.') }}
+        {{ __('اگر تاریخ درست را می‌دانید، در توضیح بنویسید.') }}
     </p>
 </div>
 
@@ -21,10 +21,10 @@
                 @if($side['detail'])<p class="m-0 text-xs text-muted break-words">{{ Num::digits($side['detail']) }}</p>@endif
                 <p class="m-0 text-sm text-ink">
                     {{ $side['field'] }}:
-                    <b class="tabular-nums">{{ $side['date'] !== null ? Num::digits($side['date']) . ' ق' : '—' }}</b>
+                    <b class="tabular-nums">{{ $side['date'] !== null ? Num::digits($side['date']) . ' ' . __('ق') : '—' }}</b>
                 </p>
                 @if($side['raw'])
-                    <p class="m-0 text-xs text-muted break-words">متن تاریخ در فهرست: «{{ Num::digits(\Illuminate\Support\Str::limit($side['raw'], 120)) }}»</p>
+                    <p class="m-0 text-xs text-muted break-words">{{ __('متن تاریخ در فهرست: «:text»', ['text' => Num::digits(\Illuminate\Support\Str::limit($side['raw'], 120))]) }}</p>
                 @endif
             @else
                 <p class="m-0 text-xs text-muted">{{ __('این رکورد دیگر وجود ندارد.') }}</p>

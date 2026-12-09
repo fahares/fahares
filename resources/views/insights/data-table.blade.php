@@ -18,8 +18,8 @@
 @foreach($tables as $table)
     <details class="mt-4 text-xs group" data-insights-table="{{ $table['file'] }}">
         <summary class="cursor-pointer select-none text-cinnabar font-semibold hover:underline">
-            جدول داده‌ها{{ count($tables) > 1 ? ': ' . $table['title'] : '' }}
-            <span class="text-muted font-normal tabular-nums">({{ Num::num(count($table['rows'])) }} ردیف)</span>
+            {{ __('جدول داده‌ها') }}{{ count($tables) > 1 ? ': ' . $table['title'] : '' }}
+            <span class="text-muted font-normal tabular-nums">({{ trans_choice(':count ردیف', count($table['rows']), ['count' => Num::num(count($table['rows']))]) }})</span>
         </summary>
         <div class="mt-2 max-h-96 overflow-auto border border-line bg-surface">
             <table class="w-full text-xs tabular-nums">

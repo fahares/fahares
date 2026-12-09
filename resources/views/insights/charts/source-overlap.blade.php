@@ -7,13 +7,13 @@
 @if($ov['described'] >= max(1, $min))
 <x-ui.section title="{{ __('هر نسخه در چند فهرست وصف شده') }}" id="source-overlap">
     <x-ui.card>
-        @include('insights.small', ['n' => $ov['described'], 'what' => 'نسخه با فهرست کتابخانه'])
+        @include('insights.small', ['n' => $ov['described'], 'what' => __('نسخه با فهرست کتابخانه')])
         @php $maxOverlap = max([1, ...$ov['counts']]); @endphp
         <div class="grid lg:grid-cols-2 gap-8">
             <div>
                 <p class="text-xs text-muted mb-3">{{ __('شمار فهرست‌های چاپی کتابخانه‌ای که هر نسخه را وصف کرده‌اند.') }}</p>
                 <ul class="space-y-2.5 text-sm">
-                    @foreach(['هنوز بی فهرست کتابخانه', 'یک فهرست', 'دو فهرست', 'سه فهرست و بیشتر'] as $k => $name)
+                    @foreach([__('هنوز بی فهرست کتابخانه'), __('یک فهرست'), __('دو فهرست'), __('سه فهرست و بیشتر')] as $k => $name)
                         @continue($ov['counts'][$k] === 0)
                         <li>
                             <span class="flex items-baseline gap-2">
@@ -50,8 +50,8 @@
             </div>
         </div>
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            {{ Num::num($ov['several']) }} نسخه در بیش از یک فهرست کتابخانه وصف شده‌اند: بیشتر، فهرست کهنه و فهرست تازۀ یک کتابخانه، یا فهرست نسخه‌های اصل و فهرست عکس‌ها و میکروفیلم‌هایشان.
-            فهرستی که هنوز به فهارس افزوده نشده در این شمارش نیست.
+            {{ __(':n نسخه در بیش از یک فهرست کتابخانه وصف شده‌اند: بیشتر، فهرست کهنه و فهرست تازۀ یک کتابخانه، یا فهرست نسخه‌های اصل و فهرست عکس‌ها و میکروفیلم‌هایشان.', ['n' => Num::num($ov['several'])]) }}
+            {{ __('فهرستی که هنوز به فهارس افزوده نشده در این شمارش نیست.') }}
         </p>
         @include('insights.explain', ['note' => $notes['sourceOverlap'], 'tables' => $tables['sourceOverlap']])
     </x-ui.card>

@@ -3,10 +3,10 @@
 @php $scopeLabels = array_column($scope->labels(), 1); @endphp
 @php
     $page = $topic ? $topics[$topic] : null;
-    $pageName = $page ? 'آمار ' . $page['name'] . ': ' . $page['title'] : 'آمار: نسخه‌های خطی در گذر سده‌ها';
+    $pageName = $page ? __('آمار :name: :title', ['name' => $page['name'], 'title' => $page['title']]) : __('آمار: نسخه‌های خطی در گذر سده‌ها');
 @endphp
-@section('title', ($scope->isEmpty() ? $pageName : ($page ? 'آمار ' . $page['name'] . '، ' : 'آمار ') . 'نسخه‌های ' . implode('، ', $scopeLabels)) . ' | فهارس')
-@section('meta_description', $page ? $page['lead'] : 'خط زمانی کتابت نسخه‌های خطی از سدۀ چهارم تا چهاردهم هجری، کانون‌های تاریخی استنساخ و تألیف، جابه‌جایی نسخه‌ها، موضوع‌ها و ویژگی‌های نسخه در گذر سده‌ها، آثار پرنسخه و سهم خطوط و زبان‌ها در فهارس')
+@section('title', ($scope->isEmpty() ? $pageName : $page ? __('آمار :name، نسخه‌های :scope', ['name' => $page['name'], 'scope' => implode('، ', $scopeLabels)]) : __('آمار نسخه‌های :scope', ['scope' => implode('، ', $scopeLabels)])) . ' | ' . __('فهارس'))
+@section('meta_description', $page ? $page['lead'] : __('خط زمانی کتابت نسخه‌های خطی از سدۀ چهارم تا چهاردهم هجری، کانون‌های تاریخی استنساخ و تألیف، جابه‌جایی نسخه‌ها، موضوع‌ها و ویژگی‌های نسخه در گذر سده‌ها، آثار پرنسخه و سهم خطوط و زبان‌ها در فهارس'))
 {{-- A scope is one of countless filter combinations: linked to, not indexed --}}
 @unless($scope->isEmpty())
     @section('robots', 'noindex, follow')
@@ -68,26 +68,26 @@
         @endif
         <p class="text-xs font-bold text-cinnabar">{{ __('آمار') }}</p>
         @if($scope->isEmpty())
-            <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $page ? $page['title'] : 'نسخه‌ها در گذر سده‌ها' }}</h1>
+            <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $page ? $page['title'] : __('نسخه‌ها در گذر سده‌ها') }}</h1>
             @if($page)
                 <p class="text-sm text-muted max-w-2xl leading-relaxed">{{ $page['lead'] }}</p>
             @else
             <p class="text-sm text-muted max-w-2xl leading-relaxed">
-                آنچه {{ Num::approx($data['totals']['manuscripts']) }} نسخۀ خطی و {{ Num::approx($data['totals']['works']) }} اثرِ ثبت‌شده در فهارس دربارۀ زمان و محل کتابت، آثار پرنسخه و خطوط و زبان‌ها می‌گوید.
-                هر نمودار تنها بر بخشی از نسخه‌ها تکیه دارد که آن آگاهی را دارند؛ سهم هر یک زیر نمودار آمده است.
+                {{ __('آنچه :ms نسخۀ خطی و :ws اثرِ ثبت‌شده در فهارس دربارۀ زمان و محل کتابت، آثار پرنسخه و خطوط و زبان‌ها می‌گوید.', ['ms' => Num::approx($data['totals']['manuscripts']), 'ws' => Num::approx($data['totals']['works'])]) }}
+                {{ __('هر نمودار تنها بر بخشی از نسخه‌ها تکیه دارد که آن آگاهی را دارند؛ سهم هر یک زیر نمودار آمده است.') }}
             </p>
             @endif
         @else
-            <h1 class="font-naskh text-[24px] sm:text-[32px] font-bold leading-[1.6] text-ink text-balance">{{ $page ? $page['title'] . ' در ' : 'آمار ' }}نسخه‌های {{ implode('، ', $scopeLabels) }}</h1>
+            <h1 class="font-naskh text-[24px] sm:text-[32px] font-bold leading-[1.6] text-ink text-balance">{{ $page ? __(':title در نسخه‌های :scope', ['title' => $page['title'], 'scope' => implode('، ', $scopeLabels)]) : __('آمار نسخه‌های :scope', ['scope' => implode('، ', $scopeLabels)]) }}</h1>
             <p class="text-sm text-muted">
-                {{ Num::num($data['totals']['manuscripts']) }} نسخه از {{ Num::num($data['totals']['works']) }} اثر
+                {{ __(':ms نسخه از :ws اثر', ['ms' => Num::num($data['totals']['manuscripts']), 'ws' => Num::num($data['totals']['works'])]) }}
                 · <a href="{{ $here([]) }}" class="text-cinnabar font-semibold hover:underline">{{ __('بازگشت به آمار کل') }}</a>
             </p>
             <ul class="flex flex-wrap justify-center gap-2 text-xs" aria-label="{{ __('فیلترهای این آمار') }}">
                 @foreach($scope->labels() as [$param, $label, $link])
                     <li class="inline-flex items-center gap-1 border border-line-strong bg-surface ps-2.5 rounded-full">
                         @if($link)<a href="{{ $link }}" class="text-ink hover:text-cinnabar">{{ $label }}</a>@else<span class="text-ink">{{ $label }}</span>@endif
-                        <a href="{{ $here($scope->without($param)) }}" class="px-2 py-0.5 text-muted hover:text-cinnabar" aria-label="برداشتن فیلتر {{ $label }}" title="{{ __('برداشتن این فیلتر') }}">×</a>
+                        <a href="{{ $here($scope->without($param)) }}" class="px-2 py-0.5 text-muted hover:text-cinnabar" aria-label="{{ __('برداشتن فیلتر :label', ['label' => $label]) }}" title="{{ __('برداشتن این فیلتر') }}">×</a>
                     </li>
                 @endforeach
             </ul>
@@ -95,7 +95,7 @@
     </header>
 
     <nav class="flex flex-wrap justify-center gap-1.5 text-sm" aria-label="{{ __('صفحه‌های آمار') }}" data-insights-tabs>
-        @foreach([null => ['name' => 'همه']] + $topics as $slug => $tab)
+        @foreach([null => ['name' => __('همه')]] + $topics as $slug => $tab)
             @php $slug = $slug === '' ? null : $slug; @endphp
             <a href="{{ $pageUrl($slug, $scope->query()) }}" @if($slug === $topic) aria-current="page" @endif
                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border transition {{ $slug === $topic ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar' }}">@if($slug)<span class="{{ $slug === $topic ? '' : 'text-cinnabar/80' }}">@include('insights.topic-icon', ['slug' => $slug, 'class' => 'size-4'])</span>@endif{{ $tab['name'] }}</a>
@@ -105,7 +105,7 @@
     @include('insights.filter-form')
 
     @if($data['totals']['manuscripts'] === 0 && $data['totals']['works'] === 0)
-        <x-ui.card><p class="text-sm text-muted text-center py-6">{{ __('در این دامنه نسخه یا اثری نیست. فیلترها را کمتر کنید یا') }} <a href="{{ $here([]) }}" class="text-cinnabar hover:underline">{{ __('به آمار کل') }}</a> {{ __('برگردید.') }}</p></x-ui.card>
+        <x-ui.card><p class="text-sm text-muted text-center py-6">{!! __('در این دامنه نسخه یا اثری نیست. فیلترها را کمتر کنید یا :link برگردید.', ['link' => '<a href="' . e($here([])) . '" class="text-cinnabar hover:underline">' . e(__('به آمار کل')) . '</a>']) !!}</p></x-ui.card>
     @else
 
     @php $notes = \App\Support\InsightsNotes::for($data); @endphp
@@ -117,10 +117,10 @@
     @if(! $topic)
     <dl class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
         @foreach([
-            ['نسخۀ خطی', Num::num($data['totals']['manuscripts']), 'متعلق به ' . Num::num($data['totals']['works']) . ' اثر'],
-            ['نسخۀ تاریخ‌دار', Num::num($t['shown']), $pct($t['coverage']) . ' نسخه‌ها، با سده‌ای‌ها'],
-            ['اوج کتابت', $peak['count'] ? 'سدۀ ' . Num::digits($peak['century']) : '—', Num::num($peak['count']) . ' نسخه'],
-            ['کانون استنساخ', Num::num($p['copy_cities']) . ' شهر', 'از ' . Num::num($p['mapped']) . ' نسخۀ دارای محل کتابت'],
+            [__('نسخۀ خطی'), Num::num($data['totals']['manuscripts']), __('متعلق به :n اثر', ['n' => Num::num($data['totals']['works'])])],
+            [__('نسخۀ تاریخ‌دار'), Num::num($t['shown']), __(':pct نسخه‌ها، با سده‌ای‌ها', ['pct' => $pct($t['coverage'])])],
+            [__('اوج کتابت'), $peak['count'] ? __('سدۀ :n', ['n' => Num::digits($peak['century'])]) : '—', trans_choice(':count نسخه', $peak['count'], ['count' => Num::num($peak['count'])])],
+            [__('کانون استنساخ'), trans_choice(':count شهر', $p['copy_cities'], ['count' => Num::num($p['copy_cities'])]), __('از :n نسخۀ دارای محل کتابت', ['n' => Num::num($p['mapped'])])],
         ] as [$label, $value, $note])
             <div class="bg-surface p-4 grid gap-0.5">
                 <dt class="text-xs text-muted">{{ $label }}</dt>
@@ -134,12 +134,12 @@
     @php
         $pw = $data['copies_per_work'];
         $figures = [
-            'time' => [Num::num($t['shown']) . ' نسخۀ تاریخ‌دار', $peak['count'] ? 'اوج کتابت در سدۀ ' . Num::digits($peak['century']) : null],
-            'places' => [Num::num($p['copy_cities']) . ' شهر', Num::num($p['mapped']) . ' نسخه با محل کتابت'],
-            'works' => [Num::num($pw['works']) . ' اثر', $pw['works'] ? $pct(round($pw['single'] * 100 / $pw['works'], 1)) . ' تک‌نسخه' : null],
-            'copies' => [Num::num($data['collections']['volumes']) . ' مجموعه', Num::num($data['facsimiles']['count']) . ' نسخۀ عکسی'],
-            'people' => [Num::num($data['scribes']['scribes']) . ' کاتب', Num::num($data['dedications']['names']) . ' نام در تقدیم‌ها'],
-            'libraries' => [Num::num($data['libraries']['count']) . ' کتابخانه', Num::num($data['sources']['volumes']) . ' جلد فهرست'],
+            'time' => [trans_choice(':count نسخۀ تاریخ‌دار', $t['shown'], ['count' => Num::num($t['shown'])]), $peak['count'] ? __('اوج کتابت در سدۀ :n', ['n' => Num::digits($peak['century'])]) : null],
+            'places' => [trans_choice(':count شهر', $p['copy_cities'], ['count' => Num::num($p['copy_cities'])]), trans_choice(':count نسخه با محل کتابت', $p['mapped'], ['count' => Num::num($p['mapped'])])],
+            'works' => [trans_choice(':count اثر', $pw['works'], ['count' => Num::num($pw['works'])]), $pw['works'] ? __(':pct تک‌نسخه', ['pct' => $pct(round($pw['single'] * 100 / $pw['works'], 1))]) : null],
+            'copies' => [trans_choice(':count مجموعه', $data['collections']['volumes'], ['count' => Num::num($data['collections']['volumes'])]), trans_choice(':count نسخۀ عکسی', $data['facsimiles']['count'], ['count' => Num::num($data['facsimiles']['count'])])],
+            'people' => [trans_choice(':count کاتب', $data['scribes']['scribes'], ['count' => Num::num($data['scribes']['scribes'])]), trans_choice(':count نام در تقدیم‌ها', $data['dedications']['names'], ['count' => Num::num($data['dedications']['names'])])],
+            'libraries' => [trans_choice(':count کتابخانه', $data['libraries']['count'], ['count' => Num::num($data['libraries']['count'])]), trans_choice(':count جلد فهرست', $data['sources']['volumes'], ['count' => Num::num($data['sources']['volumes'])])],
         ];
     @endphp
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-insights-cards>
@@ -203,9 +203,9 @@
 
     <p class="text-xs text-muted text-center">
         @if($scope->isEmpty())
-            این آمار هر شب از روی داده‌های فهارس از نو ساخته می‌شود؛ آخرین بار {{ LocalDate::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long') }}.
+            {{ __('این آمار هر شب از روی داده‌های فهارس از نو ساخته می‌شود؛ آخرین بار :date.', ['date' => LocalDate::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long')]) }}
         @else
-            آمار این دامنه هنگام درخواست ساخته شد ({{ LocalDate::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long') }}) و تا یک روز همان می‌ماند.
+            {{ __('آمار این دامنه هنگام درخواست ساخته شد (:date) و تا یک روز همان می‌ماند.', ['date' => LocalDate::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long')]) }}
         @endif
     </p>
 </div>

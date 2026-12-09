@@ -14,8 +14,8 @@
             @foreach($centuryCols as $col)
                 <div class="min-w-0">
                     <h3 class="flex items-baseline gap-2 border-b border-line-strong pb-1 mb-2">
-                        <span class="font-naskh font-bold text-ink">سدۀ {{ Num::digits($col['century']) }}</span>
-                        <span class="text-[11px] text-muted tabular-nums">{{ Num::num($col['count']) }} نسخه</span>
+                        <span class="font-naskh font-bold text-ink">{{ __('سدۀ :n', ['n' => Num::digits($col['century'])]) }}</span>
+                        <span class="text-[11px] text-muted tabular-nums">{{ trans_choice(':count نسخه', $col['count'], ['count' => Num::num($col['count'])]) }}</span>
                     </h3>
                     <ol class="space-y-1.5 text-sm">
                         @foreach($col['items'] as $work)
@@ -30,7 +30,7 @@
             @endforeach
         </div>
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Num::num($cw['counted']) }} نسخه که تاریخ کتابتشان در یک سده است. رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است («اشعار»، «جنگ») نیامده‌اند.
+            {{ __('بر پایۀ :n نسخه که تاریخ کتابتشان در یک سده است.', ['n' => Num::num($cw['counted'])]) }} {{ __('رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است («اشعار»، «جنگ») نیامده‌اند.') }}
         </p>
         @include('insights.explain', ['note' => $notes['centuryWorks'], 'tables' => $tables['centuryWorks']])
     </x-ui.card>

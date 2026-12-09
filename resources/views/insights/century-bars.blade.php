@@ -14,16 +14,16 @@
     $max = max(array_column($rows, 'count')) ?: 1;
     $hatch = 'background-color: color-mix(in srgb, var(--color-cinnabar) 12%, transparent); background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-cinnabar) 55%, transparent) 0 1.5px, transparent 1.5px 5px)';
     $layers = [
-        'exact' => ['سال معین', 'bg-cinnabar/75'],
-        'exact_doubtful' => ['سال معین، مردد', 'bg-cinnabar/30'],
-        'range' => ['تنها سده یا بخشی از آن', 'bg-gold/80'],
-        'range_doubtful' => ['تنها سده، مردد', 'bg-gold/35'],
-    ] + ($estimated ? ['estimated' => ['تخمینی', '']] : []);
+        'exact' => [__('سال معین'), 'bg-cinnabar/75'],
+        'exact_doubtful' => [__('سال معین، مردد'), 'bg-cinnabar/30'],
+        'range' => [__('تنها سده یا بخشی از آن'), 'bg-gold/80'],
+        'range_doubtful' => [__('تنها سده، مردد'), 'bg-gold/35'],
+    ] + ($estimated ? ['estimated' => [__('تخمینی'), '']] : []);
 @endphp
 <div class="flex items-end gap-1 sm:gap-2 h-56 border-b border-line-strong" role="list" aria-label="{{ $label }}">
     @foreach($rows as $row)
         @php
-            $tip = 'سدۀ ' . Num::digits($row['century']) . ': ' . Num::num($row['count']) . ' ' . $unit;
+            $tip = __('سدۀ :n', ['n' => Num::digits($row['century'])]) . ': ' . Num::num($row['count']) . ' ' . $unit;
             foreach ($layers as $key => [$name]) {
                 if ($row[$key] > 0) {
                     $tip .= ' · ' . $name . ' ' . Num::num($row[$key]);

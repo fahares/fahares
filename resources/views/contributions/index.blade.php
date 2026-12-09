@@ -3,16 +3,16 @@
 @use('App\Support\Num')
 @use('App\Support\LocalDate')
 @php
-    $title = $researcher ? 'اصلاحات ' . $researcher['name'] : config('contributions.title');
+    $title = $researcher ? __('اصلاحات :name', ['name' => $researcher['name']]) : config('contributions.title');
     $route = $researcher ? route('contributors.show', $researcher['user']) : route('contributions.index');
     $filtering = array_filter($filters);
     $select = 'w-full p-2 rounded-sm border border-line-strong bg-paper text-ink text-xs sm:text-sm';
 @endphp
 
-@section('title', $title . ' | فهارس')
+@section('title', $title . ' | ' . __('فهارس'))
 @section('meta_description', $researcher
-    ? 'اصلاحات تأییدشدۀ ' . $researcher['name'] . ' در داده‌های فهارس نسخه‌های خطی'
-    : 'گزارش اصلاحاتی که پژوهشگران در داده‌های فهارس نسخه‌های خطی پیشنهاد کرده‌اند و داوران تأیید کرده‌اند')
+    ? __('اصلاحات تأییدشدۀ :name در داده‌های فهارس نسخه‌های خطی', ['name' => $researcher['name']])
+    : __('گزارش اصلاحاتی که پژوهشگران در داده‌های فهارس نسخه‌های خطی پیشنهاد کرده‌اند و داوران تأیید کرده‌اند'))
 
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -26,8 +26,8 @@
                     <p class="text-xs text-muted"><a href="{{ route('contributions.index') }}" class="hover:text-cinnabar">{{ config('contributions.title') }}</a></p>
                     <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed break-words">{{ $researcher['name'] }}</h1>
                     <p class="text-xs sm:text-sm text-muted">
-                        {{ Num::num($researcher['count']) }} اصلاح تأییدشده در {{ Num::num($researcher['records']) }} رکورد
-                        @if($researcher['first']) · نخستین اصلاح: {{ LocalDate::format(\Illuminate\Support\Carbon::parse($researcher['first']), 'long') }}@endif
+                        {{ __(':count اصلاح تأییدشده در :records رکورد', ['count' => Num::num($researcher['count']), 'records' => Num::num($researcher['records'])]) }}
+                        @if($researcher['first']) · {{ __('نخستین اصلاح:') }} {{ LocalDate::format(\Illuminate\Support\Carbon::parse($researcher['first']), 'long') }}@endif
                     </p>
                 </div>
             </div>
@@ -35,12 +35,12 @@
             <div>
                 <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ config('contributions.title') }}</h1>
                 <p class="mt-1 text-xs sm:text-sm text-muted leading-6">
-                    اصلاحاتی که پژوهشگران در داده‌های فهارس پیشنهاد کرده‌اند و داوران پس از بررسی پذیرفته‌اند، تازه‌ترین در بالا.
-                    نام هر پژوهشگر فقط با اجازۀ خود او آمده است. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا منبع می‌توانید با «پیشنهاد اصلاح» در این کار سهیم شوید.
+                    {{ __('اصلاحاتی که پژوهشگران در داده‌های فهارس پیشنهاد کرده‌اند و داوران پس از بررسی پذیرفته‌اند، تازه‌ترین در بالا.') }}
+                    {{ __('نام هر پژوهشگر فقط با اجازۀ خود او آمده است. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا منبع می‌توانید با «پیشنهاد اصلاح» در این کار سهیم شوید.') }}
                 </p>
             </div>
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center m-0">
-                @foreach([['total', 'اصلاح تأییدشده'], ['contributors', 'مشارکت‌کننده'], ['records', 'رکورد اصلاح‌شده'], ['recent', 'در ۳۰ روز اخیر']] as [$key, $label])
+                @foreach([['total', __('اصلاح تأییدشده')], ['contributors', __('مشارکت‌کننده')], ['records', __('رکورد اصلاح‌شده')], ['recent', __('در ۳۰ روز اخیر')]] as [$key, $label])
                     <div class="p-3 rounded-sm bg-paper border border-line">
                         <dd class="m-0 text-xl font-bold text-cinnabar tabular-nums">{{ Num::num($stats[$key]) }}</dd>
                         <dt class="text-[11px] text-muted">{{ $label }}</dt>
@@ -171,7 +171,7 @@
 
                 @if($item['before'] || $item['after'])
                     <div class="grid gap-1.5 {{ $item['before'] && $item['after'] ? 'sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center' : '' }}">
-                        @foreach(['before' => 'پیشین', 'after' => 'تازه'] as $key => $label)
+                        @foreach(['before' => __('پیشین'), 'after' => __('تازه')] as $key => $label)
                             @if($item[$key])
                                 <div class="p-2.5 rounded-sm border leading-7 break-words {{ $key === 'before' ? 'bg-paper border-line text-muted' : 'bg-emerald-600/5 border-emerald-600/25 text-ink' }}">
                                     <span class="block text-[10px] font-bold {{ $key === 'before' ? 'text-muted' : 'text-emerald-700 dark:text-emerald-300' }}">{{ $label }}</span>
@@ -192,14 +192,14 @@
                 {{-- The researcher's evidence for a field's reading, a note or a relation (steps 14.409 and 14.410) --}}
                 @if($item['evidence'])
                     <div class="p-3 rounded-sm bg-paper text-xs text-ink/80 leading-loose break-words" data-contribution-evidence>
-                        <span class="block text-[10px] font-bold text-muted">{{ $s->kind === 'note' ? 'توضیح پژوهشگر' : 'مستند' }}</span>
+                        <span class="block text-[10px] font-bold text-muted">{{ $s->kind === 'note' ? __('توضیح پژوهشگر') : __('مستند') }}</span>
                         <p class="m-0 whitespace-pre-line">{!! preg_replace('~https?://[^\s<]+~u', '<a href="$0" target="_blank" rel="nofollow noopener" class="text-cinnabar hover:underline break-all" dir="ltr">$0</a>', e($item['evidence'])) !!}</p>
                     </div>
                 @endif
             </article>
         @empty
             <div class="p-8 rounded-sm bg-surface border border-line text-center text-sm text-muted">
-                {{ $filtering ? 'با این فیلترها اصلاحی پیدا نشد.' : 'هنوز اصلاح تأییدشده‌ای ثبت نشده است.' }}
+                {{ $filtering ? __('با این فیلترها اصلاحی پیدا نشد.') : __('هنوز اصلاح تأییدشده‌ای ثبت نشده است.') }}
             </div>
         @endforelse
     </div>

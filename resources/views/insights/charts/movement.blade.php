@@ -6,9 +6,9 @@
 <x-ui.section title="{{ __('از محل کتابت تا کتابخانۀ امروز') }}" id="movement">
     <x-ui.card>
         @if($mv['mapped'] < $min)
-            @include('insights.thin', ['n' => $mv['mapped'], 'what' => 'نسخه با محل کتابت شناخته'])
+            @include('insights.thin', ['n' => $mv['mapped'], 'what' => __('نسخه با محل کتابت شناخته')])
         @else
-        @include('insights.small', ['n' => $mv['mapped'], 'what' => 'نسخه با محل کتابت شناخته'])
+        @include('insights.small', ['n' => $mv['mapped'], 'what' => __('نسخه با محل کتابت شناخته')])
         <div x-data="{
             {{-- A scope of one library or city has one city of today: where its copies came from is the question --}}
             dir: '{{ $scope->get('library') || $scope->get('city') ? 'to' : 'from' }}', sel: 0,
@@ -23,7 +23,7 @@
         }">
         <p class="text-xs text-muted mb-3">{{ __('نسخه‌هایی که در یک شهر کتابت شده‌اند امروز در کتابخانه‌های کدام شهرها هستند، یا نسخه‌های کتابخانه‌های یک شهر از کجا آمده‌اند.') }}</p>
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-            @foreach(['from' => 'از محل کتابت', 'to' => 'به شهر امروز'] as $key => $name)
+            @foreach(['from' => __('از محل کتابت'), 'to' => __('به شهر امروز')] as $key => $name)
                 <button type="button" @click="dir = '{{ $key }}'; sel = 0" :aria-pressed="(dir === '{{ $key }}').toString()"
                         :class="dir === '{{ $key }}' ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"
                         class="px-2.5 py-0.5 rounded-full border transition cursor-pointer">{{ $name }}</button>
@@ -40,7 +40,7 @@
         </div>
         <div x-show="city" x-cloak>
             <p class="text-sm text-ink mb-2">
-                <span x-text="dir === 'from' ? `${city.total.toLocaleString('fa-IR')} نسخۀ کتابت‌شده در ${city.name}، امروز در این شهرها:` : `${city.total.toLocaleString('fa-IR')} نسخۀ دارای محل کتابت در کتابخانه‌های ${city.name}، کتابت‌شده در این شهرها:`"></span>
+                <span x-text="dir === 'from' ? '{{ __(':n نسخۀ کتابت‌شده در :city، امروز در این شهرها:') }}'.replace(':n', city.total.toLocaleString('fa-IR')).replace(':city', city.name) : '{{ __(':n نسخۀ دارای محل کتابت در کتابخانه‌های :city، کتابت‌شده در این شهرها:') }}'.replace(':n', city.total.toLocaleString('fa-IR')).replace(':city', city.name)"></span>
             </p>
             <ul class="space-y-2 text-sm">
                 <template x-for="row in city.items" :key="row.name">
@@ -48,7 +48,7 @@
                         <a :href="href(row)" class="group block">
                             <span class="flex items-baseline gap-2">
                                 <span class="text-ink group-hover:text-cinnabar transition" x-text="row.name"></span>
-                                <span x-show="row.name === city.name" class="text-[11px] text-gold" x-text="dir === 'from' ? '(در همان شهر مانده)' : '(کتابت‌شده در همین شهر)'"></span>
+                                <span x-show="row.name === city.name" class="text-[11px] text-gold" x-text="dir === 'from' ? '{{ __('(در همان شهر مانده)') }}' : '{{ __('(کتابت‌شده در همین شهر)') }}'"></span>
                                 <span class="leader" aria-hidden="true"></span>
                                 <span class="text-xs text-muted tabular-nums" x-text="`${row.count.toLocaleString('fa-IR')} · ${share(row.count)}`"></span>
                             </span>
@@ -59,16 +59,16 @@
                     </li>
                 </template>
                 <li x-show="city.other > 0" class="text-muted text-sm flex items-baseline gap-2">
-                    <span x-text="`سایر (${city.other_kinds.toLocaleString('fa-IR')} شهر)`"></span>
+                    <span x-text="'{{ __('سایر (:n شهر)') }}'.replace(':n', city.other_kinds.toLocaleString('fa-IR'))"></span>
                     <span class="leader" aria-hidden="true"></span>
                     <span class="text-xs tabular-nums" x-text="`${city.other.toLocaleString('fa-IR')} · ${share(city.other)}`"></span>
                 </li>
             </ul>
         </div>
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Num::num($mv['mapped']) }} نسخه که محل کتابتشان به یکی از شهرهای نقشه رسید و کتابخانه‌شان شهر دارد.
-            {{ $pct($mv['stayed_share']) }} آن‌ها امروز در همان شهری‌اند که کتابت شده‌اند.
-            شهر امروز، شهر کتابخانۀ دارندۀ نسخه است.
+            {{ __('بر پایۀ :n نسخه که محل کتابتشان به یکی از شهرهای نقشه رسید و کتابخانه‌شان شهر دارد.', ['n' => Num::num($mv['mapped'])]) }}
+            {{ __(':pct آن‌ها امروز در همان شهری‌اند که کتابت شده‌اند.', ['pct' => $pct($mv['stayed_share'])]) }}
+            {{ __('شهر امروز، شهر کتابخانۀ دارندۀ نسخه است.') }}
         </p>
         @include('insights.explain', ['note' => $notes['movement'], 'tables' => $tables['movement']])
         </div>

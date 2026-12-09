@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'منابع و مراجع | فهارس')
-@section('meta_description', 'فهرست‌های چاپی کتابخانه‌ها، کتاب‌شناسی‌ها و تراجمی که فهارس از آن‌ها ساخته شده یا رکوردهایش را به آن‌ها پیوند داده است، و فهرستگانی که از این فهرست‌ها گرد آمده، با متن و برگۀ چاپی آن‌ها')
+@section('title', __('منابع و مراجع | فهارس'))
+@section('meta_description', __('فهرست‌های چاپی کتابخانه‌ها، کتاب‌شناسی‌ها و تراجمی که فهارس از آن‌ها ساخته شده یا رکوردهایش را به آن‌ها پیوند داده است، و فهرستگانی که از این فهرست‌ها گرد آمده، با متن و برگۀ چاپی آن‌ها'))
 
 @php
     use App\Support\Num;
     use App\Models\Source;
     use App\Support\SourceShelf;
     $headings = [
-        Source::KIND_LIBRARY_CATALOGUE => 'فهرست‌های کتابخانه‌ها',
-        Source::KIND_BIBLIOGRAPHY => 'کتاب‌شناسی‌ها',
-        Source::KIND_BIOGRAPHICAL => 'تراجم',
-        Source::KIND_OTHER => 'دیگر منابع',
+        Source::KIND_LIBRARY_CATALOGUE => __('فهرست‌های کتابخانه‌ها'),
+        Source::KIND_BIBLIOGRAPHY => __('کتاب‌شناسی‌ها'),
+        Source::KIND_BIOGRAPHICAL => __('تراجم'),
+        Source::KIND_OTHER => __('دیگر منابع'),
     ];
     // a source's counts with its editions'
     $sum = fn (Source $s, string $key) => collect([$s, ...$s->editions])->sum(fn ($e) => $counts[$e->id][$key] ?? 0);
@@ -24,8 +24,8 @@
         <p class="text-xs font-bold text-cinnabar">{{ __('کتاب‌هایی که فهارس از آن‌ها ساخته شده است') }}</p>
         <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ __('منابع و مراجع') }}</h1>
         <p class="text-sm text-muted max-w-2xl leading-relaxed">
-            فهرست‌های چاپی کتابخانه‌ها که نسخه‌ها از آن‌ها آمده‌اند، کتاب‌شناسی‌ها و تراجمی که آثار و اشخاص به آن‌ها پیوند دارند، و فهرستگانی که از این فهرست‌ها گرد آمده است.
-            هر منبع با جلدهایش، متن صفحه‌ها و برگۀ چاپی‌اش، هرجا که سایت آن را دارد.
+            {{ __('فهرست‌های چاپی کتابخانه‌ها که نسخه‌ها از آن‌ها آمده‌اند، کتاب‌شناسی‌ها و تراجمی که آثار و اشخاص به آن‌ها پیوند دارند، و فهرستگانی که از این فهرست‌ها گرد آمده است.') }}
+            {{ __('هر منبع با جلدهایش، متن صفحه‌ها و برگۀ چاپی‌اش، هرجا که سایت آن را دارد.') }}
         </p>
         <div class="relative w-full max-w-md mt-3">
             <label for="sources-q" class="sr-only">{{ __('نام منبع') }}</label>
@@ -57,10 +57,10 @@
                             <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $card->title }}</span>
                             <span class="text-[11px] text-muted leading-5">
                                 {{ $card->library?->display_name ?? $source->library?->display_name ?? $card->compiler }}
-                                @if($source->editions->isNotEmpty() && ! $printed)· {{ Num::num($source->editions->count() + 1) }} چاپ@endif
-                                @if(($card->volumes_count ?? $card->volumes->count()) > 1)· {{ Num::num($card->volumes_count ?? $card->volumes->count()) }} جلد@endif
-                                @if($n = $count('manuscripts'))· {{ Num::num($n) }} نسخه@endif
-                                @if($n = $count('works'))· {{ Num::num($n) }} اثر@endif
+                                @if($source->editions->isNotEmpty() && ! $printed)· {{ Num::num($source->editions->count() + 1) }} {{ __('چاپ') }}@endif
+                                @if(($card->volumes_count ?? $card->volumes->count()) > 1)· {{ Num::num($card->volumes_count ?? $card->volumes->count()) }} {{ __('جلد') }}@endif
+                                @if($n = $count('manuscripts'))· {{ Num::num($n) }} {{ __('نسخه') }}@endif
+                                @if($n = $count('works'))· {{ Num::num($n) }} {{ __('اثر') }}@endif
                             </span>
                             @if($text || $images)
                                 <span class="flex gap-1.5">

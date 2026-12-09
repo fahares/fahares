@@ -4,7 +4,7 @@
     'volume' => null,
     'page' => null,
     'entry' => null,
-    'label' => 'ارجاع',
+    'label' => __('ارجاع'),
 ])
 {{-- The way to a citation of the source, its page or its entry (step 14.389, backlog item 132): the same button on the
      source text page, the entry page and the source's own page; the page viewer has its own. --}}

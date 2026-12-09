@@ -41,7 +41,7 @@
                 const note = await res.json();
                 this.body = ''; this.title = ''; this.saved = true; setTimeout(() => this.saved = false, 1500);
                 if (this.ctx && this.linkIt) { this.earlier = [note, ...(this.earlier ?? [])]; this.count++; window.dispatchEvent(new CustomEvent('desk-note-count', { detail: this.count })); }
-            } catch (e) { alert('یادداشت ذخیره نشد؛ دوباره بکوشید.'); }
+            } catch (e) { alert('{{ __('یادداشت ذخیره نشد؛ دوباره بکوشید.') }}'); }
             this.busy = false;
         },
      }"
@@ -74,7 +74,7 @@
             <div class="flex items-center gap-2">
                 <span class="text-[10px] text-muted">{{ __('Ctrl+Enter برای ذخیره') }}</span>
                 <button type="submit" :disabled="busy || ! body.trim()" class="ms-auto px-4 py-1.5 rounded-full bg-cinnabar text-white text-xs font-bold disabled:opacity-50">
-                    <span x-text="saved ? 'ذخیره شد ✓' : 'ذخیره'">{{ __('ذخیره') }}</span>
+                    <span x-text="saved ? '{{ __('ذخیره شد ✓') }}' : '{{ __('ذخیره') }}'">{{ __('ذخیره') }}</span>
                 </button>
             </div>
         </form>

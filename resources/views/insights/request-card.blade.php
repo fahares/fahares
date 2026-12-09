@@ -4,7 +4,7 @@
 @php
     $config = ['url' => route('feedback.store'), 'csrf' => csrf_token()];
     $inputClass = 'w-full p-2.5 rounded-sm border border-line-strong bg-paper text-ink focus:border-gold';
-    $examples = ['سهم نسخه‌های مذهّب در هر سده', 'کاتبان پرکار هر شهر', 'شمار نسخه‌های هر کتابخانه به تفکیک سده'];
+    $examples = [__('سهم نسخه‌های مذهّب در هر سده'), __('کاتبان پرکار هر شهر'), __('شمار نسخه‌های هر کتابخانه به تفکیک سده')];
 @endphp
 <div x-data="{
         config: @js($config), message: '', question: '', example: '', section: '', guestName: '', guestEmail: '', notifyOn: false,
@@ -18,7 +18,7 @@
                 const link = document.createElement('button');
                 link.type = 'button';
                 link.className = 'text-xs text-muted hover:text-cinnabar underline decoration-dotted underline-offset-4 cursor-pointer';
-                link.textContent = 'پیشنهاد دربارۀ این نمودار';
+                link.textContent = '{{ __('پیشنهاد دربارۀ این نمودار') }}';
                 link.addEventListener('click', () => this.ask(name));
                 head.parentElement.appendChild(link);
             });
@@ -31,7 +31,7 @@
         },
         async submit() {
             this.errors = {};
-            if (! this.message.trim()) { this.errors = { message: 'درخواست خود را بنویسید.' }; return; }
+            if (! this.message.trim()) { this.errors = { message: '{{ __('درخواست خود را بنویسید.') }}' }; return; }
             this.submitting = true;
             const body = new FormData();
             body.append('category', 'stats');
@@ -49,18 +49,18 @@
                 const res = await fetch(this.config.url, { method: 'POST', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': this.config.csrf }, body });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok) {
-                    this.done = 'درخواست شما ثبت شد و داوران فهارس آن را می‌خوانند. سپاس از همراهی‌تان.';
+                    this.done = '{{ __('درخواست شما ثبت شد و داوران فهارس آن را می‌خوانند. سپاس از همراهی‌تان.') }}';
                     this.message = this.question = this.example = this.section = '';
                     this.$nextTick(() => this.$root.querySelector('section').scrollIntoView({ behavior: 'smooth', block: 'start' }));
                 } else if (res.status === 422) {
                     this.errors = Object.fromEntries(Object.entries(data.errors ?? {}).map(([k, v]) => [k, v[0]]));
                 } else if (res.status === 429) {
-                    this.errors = { form: 'تعداد درخواست‌های ارسالی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.' };
+                    this.errors = { form: '{{ __('تعداد درخواست‌های ارسالی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.') }}' };
                 } else {
-                    this.errors = { form: 'ارسال با خطا روبه‌رو شد. لطفاً به info@fahares.net بنویسید.' };
+                    this.errors = { form: '{{ __('ارسال با خطا روبه‌رو شد. لطفاً به info@fahares.net بنویسید.') }}' };
                 }
             } catch (e) {
-                this.errors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
+                this.errors = { form: '{{ __('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') }}' };
             }
             this.submitting = false;
         },
@@ -131,7 +131,7 @@
             <p x-show="errors.form || errors.category || errors.website" x-text="errors.form || errors.category || errors.website" class="p-2.5 rounded-sm bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 font-bold"></p>
             <div class="flex justify-end">
                 <button type="submit" :disabled="submitting" class="px-5 py-2.5 bg-cinnabar hover:opacity-90 disabled:opacity-60 text-on-cinnabar rounded-sm font-bold transition cursor-pointer">
-                    <span x-text="submitting ? 'در حال ارسال…' : 'فرستادن درخواست'">{{ __('فرستادن درخواست') }}</span>
+                    <span x-text="submitting ? '{{ __('در حال ارسال…') }}' : '{{ __('فرستادن درخواست') }}'">{{ __('فرستادن درخواست') }}</span>
                 </button>
             </div>
         </form>

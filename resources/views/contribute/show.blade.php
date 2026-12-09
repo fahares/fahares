@@ -11,7 +11,7 @@
     $hidden = fn () => collect($filters)->map(fn ($v, $k) => '<input type="hidden" name="filters[' . e($k) . ']" value="' . e($v) . '">')->implode('');
 @endphp
 
-@section('title', $queue->title() . ' | ' . config('contributions.review_title') . ' | فهارس')
+@section('title', $queue->title() . ' | ' . config('contributions.review_title') . ' | ' . __('فهارس'))
 @section('meta_description', $queue->blurb())
 
 @section('content')
@@ -43,7 +43,7 @@
 
                     <div>
                         <button type="button" @click="notes = ! notes" class="text-xs text-cinnabar hover:underline cursor-pointer" :aria-expanded="notes">
-                            <span x-text="notes ? 'بستن توضیح' : 'افزودن مستند یا توضیح (اختیاری)'">{{ __('افزودن مستند یا توضیح (اختیاری)') }}</span>
+                            <span x-text="notes ? '{{ __('بستن توضیح') }}' : '{{ __('افزودن مستند یا توضیح (اختیاری)') }}'">{{ __('افزودن مستند یا توضیح (اختیاری)') }}</span>
                         </button>
                         <textarea name="note" x-show="notes" x-cloak rows="3" maxlength="2000" placeholder="{{ __('مثلاً: شمارۀ نسخه در سطر دوم برگه آمده، ولی عنوان دیگری است.') }}"
                                   class="mt-2 w-full p-2.5 rounded-sm border border-line-strong bg-paper text-ink text-sm leading-7">{{ old('note', $previous?->rationale_citation) }}</textarea>
@@ -77,7 +77,7 @@
                     <label class="flex items-start gap-2 text-xs text-muted cursor-pointer">
                         <input type="hidden" name="credit" value="0">
                         <input type="checkbox" name="credit" value="1" @checked(old('credit', $credit)) class="mt-0.5 rounded border-line-strong text-cinnabar focus:ring-cinnabar">
-                        <span>اگر داوران پاسخم را پذیرفتند، نامم («{{ $creditName }}») در «{{ config('contributions.title') }}» درج شود.</span>
+                        <span>{{ __('اگر داوران پاسخم را پذیرفتند، نامم («:name») در «:title» درج شود.', ['name' => $creditName, 'title' => config('contributions.title')]) }}</span>
                     </label>
                 </form>
             @else
@@ -93,8 +93,8 @@
         </x-ui.card>
 
         <p class="text-[11px] text-muted leading-6 m-0">
-            پاسخ شما چیزی را در داده‌ها تغییر نمی‌دهد: کنار پاسخ دیگران به داوران نشان داده می‌شود و تصمیم با آنان است.
-            نظر پژوهشگران تأییدشده، و نظر کسانی که داوران بیشترِ پاسخ‌های پیشینشان را پذیرفته‌اند، وزن بیشتری دارد. هر وقت خواستید می‌توانید پاسخ خود را به همین مورد عوض کنید.
+            {{ __('پاسخ شما چیزی را در داده‌ها تغییر نمی‌دهد: کنار پاسخ دیگران به داوران نشان داده می‌شود و تصمیم با آنان است.') }}
+            {{ __('نظر پژوهشگران تأییدشده، و نظر کسانی که داوران بیشترِ پاسخ‌های پیشینشان را پذیرفته‌اند، وزن بیشتری دارد. هر وقت خواستید می‌توانید پاسخ خود را به همین مورد عوض کنید.') }}
         </p>
     @endif
 </div>

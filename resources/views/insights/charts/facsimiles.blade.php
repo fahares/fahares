@@ -6,7 +6,7 @@
 @php
     $pt = $data['patrons'];
     $fx = $data['facsimiles'];
-    $centuriesOf = fn (?array $c) => $c === null ? '' : ($c[0] === $c[1] ? 'سدۀ ' . Num::digits($c[0]) : 'سده‌های ' . Num::digits($c[0]) . ' تا ' . Num::digits($c[1]));
+    $centuriesOf = fn (?array $c) => $c === null ? '' : ($c[0] === $c[1] ? __('سدۀ :n', ['n' => Num::digits($c[0])]) : __('سده‌های :from تا :to', ['from' => Num::digits($c[0]), 'to' => Num::digits($c[1])]));
     $ptCols = array_values(array_filter($pt['centuries'], fn ($c) => $c['copies'] >= config('insights.min_sample') * 10));
     $ptMax = max([0.1, ...array_column($ptCols, 'share')]);
     $showFacsimiles = $scope->get('facsimile') === null && $fx['count'] >= max(1, $min);
@@ -15,8 +15,7 @@
 <x-ui.section title="{{ __('نسخه‌های عکسی') }}" id="facsimiles">
     <x-ui.card>
         <p class="text-sm text-ink">
-            <a href="{{ $search('manuscripts', ['facsimile' => '1']) }}" class="font-semibold tabular-nums hover:text-cinnabar">{{ Num::num($fx['count']) }}</a>
-            نسخه، یعنی {{ $pct($fx['share']) }} نسخه‌های این آمار، عکسی‌اند.
+            {!! __(':n نسخه، یعنی :pct نسخه‌های این آمار، عکسی‌اند.', ['n' => '<a href="' . e($search('manuscripts', ['facsimile' => '1'])) . '" class="font-semibold tabular-nums hover:text-cinnabar">' . e(Num::num($fx['count'])) . '</a>', 'pct' => e($pct($fx['share']))]) !!}
         </p>
         @if(count($fx['libraries']) > 1)
             <ol class="mt-3 text-sm">
@@ -37,8 +36,8 @@
         </p>
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        نسخۀ عکسی، عکس نسخه‌ای است که در کتابخانۀ دیگری نگه داشته می‌شود، و تاریخ و محل کتابتش همان نسخۀ اصل است.
-        پس نمودارهای این صفحه آن نسخه را، اگر اصلش هم در فهارس باشد، دو بار می‌شمارند. «آمار بی نسخه‌های عکسی» این دوباره‌شماری را کنار می‌گذارد.
+        {{ __('نسخۀ عکسی، عکس نسخه‌ای است که در کتابخانۀ دیگری نگه داشته می‌شود، و تاریخ و محل کتابتش همان نسخۀ اصل است.') }}
+        {{ __('پس نمودارهای این صفحه آن نسخه را، اگر اصلش هم در فهارس باشد، دو بار می‌شمارند.') }} {{ __('«آمار بی نسخه‌های عکسی» این دوباره‌شماری را کنار می‌گذارد.') }}
     </p>
     @include('insights.explain', ['note' => $notes['facsimiles'], 'tables' => $tables['facsimiles']])
 </x-ui.section>

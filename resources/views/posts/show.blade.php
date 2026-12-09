@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $post->title . ' | فهارس')
+@section('title', $post->title . ' | ' . __('فهارس'))
 @section('meta_description', $post->excerpt)
 @section('og_type', 'article')
 @if($post->cover_url)

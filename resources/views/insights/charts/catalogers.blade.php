@@ -20,7 +20,7 @@
                 @foreach($cg['items'] as $row)
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
                         <td class="px-3 py-2 align-top"><a href="{{ route('catalogers.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a></td>
-                        <td class="px-3 py-2 align-top text-left" data-tip="{{ $row['name'] }}: {{ Num::num($row['count']) }} نسخه، {{ $pct($row['share']) }} نسخه‌هایی که فهرست‌نگارشان معلوم است">
+                        <td class="px-3 py-2 align-top text-left" data-tip="{{ $row['name'] }}: {{ __(':n نسخه، :pct نسخه‌هایی که فهرست‌نگارشان معلوم است', ['n' => Num::num($row['count']), 'pct' => $pct($row['share'])]) }}">
                             <span class="text-xs tabular-nums text-ink">{{ Num::num($row['count']) }}</span>
                             <span class="mt-1 block h-1 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                 <span class="block h-full bg-cinnabar/60 rounded-full" style="width: max(2px, {{ round($row['count'] * 100 / $maxCataloger, 2) }}%)"></span>
@@ -34,8 +34,8 @@
         </table>
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        فهرست‌نگار {{ Num::num($cg['counted']) }} نسخه ({{ $pct($cg['coverage']) }}) معلوم است، از {{ Num::num($cg['catalogers']) }} فهرست‌نگار.
-        هر نسخه به نام یک فهرست‌نگار شمرده شده است. «کتابخانه» و «جلد»، شمار کتابخانه‌ها و جلدهای فهرستی است که نسخه‌های او در این دامنه در آن‌ها آمده‌اند.
+        {{ __('فهرست‌نگار :n نسخه (:pct) معلوم است، از :total فهرست‌نگار.', ['n' => Num::num($cg['counted']), 'pct' => $pct($cg['coverage']), 'total' => Num::num($cg['catalogers'])]) }}
+        {{ __('هر نسخه به نام یک فهرست‌نگار شمرده شده است.') }} {{ __('«کتابخانه» و «جلد»، شمار کتابخانه‌ها و جلدهای فهرستی است که نسخه‌های او در این دامنه در آن‌ها آمده‌اند.') }}
         <a href="{{ route('catalogers.index') }}" class="text-cinnabar hover:underline">{{ __('همۀ فهرست‌نگاران') }}</a>
     </p>
     @include('insights.explain', ['note' => $notes['catalogers'], 'tables' => $tables['catalogers']])

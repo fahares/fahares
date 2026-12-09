@@ -24,7 +24,7 @@
                     @php
                         $parts = [];
                         foreach ($work['types'] as $type => $n) {
-                            $parts[] = Num::num($n) . ' ' . $typeNames[$type];
+                            $parts[] = Num::num($n) . ' ' . __($typeNames[$type]);
                         }
                     @endphp
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
@@ -60,10 +60,10 @@
         <div class="mt-6 grid gap-6 lg:grid-cols-3">
             @foreach($lists as $type => $rows)
                 <x-ui.card>
-                    <p class="text-xs text-muted mb-3">بیشترین {{ $typeNames[$type] }}</p>
+                    <p class="text-xs text-muted mb-3">{{ __('بیشترین :type', ['type' => __($typeNames[$type])]) }}</p>
                     <ol class="space-y-2 text-sm" data-derived-list="{{ $type }}">
                         @foreach($rows as $work)
-                            <li class="flex items-baseline gap-2" data-tip="{{ $work['title'] }}{{ $work['author'] ? '، ' . $work['author'] : '' }}: {{ Num::num($work['count']) }} {{ $typeNames[$type] }}">
+                            <li class="flex items-baseline gap-2" data-tip="{{ $work['title'] }}{{ $work['author'] ? '، ' . $work['author'] : '' }}: {{ Num::num($work['count']) }} {{ __($typeNames[$type]) }}">
                                 <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar truncate">{{ $work['title'] }}</a>
                                 <span class="leader" aria-hidden="true"></span>
                                 <span class="text-xs text-muted tabular-nums">{{ Num::num($work['count']) }}</span>
@@ -75,13 +75,13 @@
         </div>
     @endif
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        {{ Num::num($dv['made']) }} اثر بر پایۀ {{ Num::num($dv['texts']) }} متن:
-        @foreach($dv['types'] as $t){{ Num::num($t['made']) }} {{ $t['name'] }}{{ $loop->last ? '.' : '، ' }}@endforeach
+        {{ __(':n اثر بر پایۀ :texts متن:', ['n' => Num::num($dv['made']), 'texts' => Num::num($dv['texts'])]) }}
+        @foreach($dv['types'] as $t){{ Num::num($t['made']) }} {{ __($t['name']) }}{{ $loop->last ? '.' : '، ' }}@endforeach
         @if(count($dv['languages']) > 1)
-            زبان ترجمه‌ها:
+            {{ __('زبان ترجمه‌ها:') }}
             @foreach(array_slice($dv['languages'], 0, 4) as $l){{ $l['name'] }} ({{ Num::num($l['count']) }}){{ $loop->last ? '.' : '، ' }}@endforeach
         @endif
-        تنها اثری شمرده شده که به متن پایه‌اش پیوند دارد، پس شمار واقعی بیشتر است.
+        {{ __('تنها اثری شمرده شده که به متن پایه‌اش پیوند دارد، پس شمار واقعی بیشتر است.') }}
     </p>
     @include('insights.explain', ['note' => $notes['derived'], 'tables' => $tables['derived']])
 </x-ui.section>
