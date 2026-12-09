@@ -460,7 +460,8 @@ return [
         ],
         // Abu al-Qasim Ibrahimi Kermani's Fihrist-e kotob-e mashayekh-e 'ezam: khazaneha 3213, Tehran University central
         // library's scan of open spreads. Volume 2 (84 of Fankha's 89 citations; ../fahares-sources/shaykhi/make_map.py) is
-        // mapped; five leaves photograph the spread before them again. Volume 1 (leaves 17-152) is not mapped yet.
+        // mapped; five leaves photograph the spread before them again. Volume 1 (pp. 2-270, leaves 18-152, step 14.572): the
+        // right page of leaf L is 2L - 34 throughout (shaykhi/v01.map.json).
         'shaykhi' => [
             'label' => 'فهرست کتب مشایخ عظام',
             'pattern' => 'فهرست کتب مشایخ',
@@ -471,8 +472,8 @@ return [
             'viewer' => [
                 'catalog' => 'shaykhi',
                 'name' => 'فهرست کتب مشایخ',
-                'first_pages' => [2 => 2],
-                'last_pages' => [2 => 465],
+                'first_pages' => [1 => 2, 2 => 2],
+                'last_pages' => [1 => 270, 2 => 465],
             ],
         ],
         // Bregel's Persian Storey (Mo'assese-ye motale'at va tahqiqat-e farhangi): khazaneha 8552 (vol. 1, Quran, pp. 1-424,
@@ -640,7 +641,9 @@ return [
         ],
         // Storey's Persian Literature, vol. 1 (pages numbered on through its sections and fascicles): pp. 1-58 (Section I,
         // 1927, truncated scan), 61-235 (Section II fasc. 1, 1935, DLI 282580), 237-432 (fasc. 2, 1936, DLI 282579; step
-        // 14.549) and 433-780 (fasc. 3, 1939; its p. 781 not scanned) are in hand; pp. 59, 60, 236, Part 2 and vol. 2 not.
+        // 14.549) and 433-780 (fasc. 3, 1939; its p. 781 not scanned) are in hand; pp. 59, 60, 236 and Part 2 not. Of vol. 2
+        // only Part 2, E. Medicine (1971, pp. 193-347, archive.org StoreyPersianLiteratureMedicine, step 14.572) is in hand:
+        // one spread a leaf, the left page of leaf L is 2L + 184 (storey/medicine/v02.map.json).
         'storey' => [
             'label' => 'Persian Literature: A Bio-Bibliographical Survey',
             'pattern' => 'استوری',
@@ -651,7 +654,8 @@ return [
             'viewer' => [
                 'catalog' => 'storey',
                 'name' => 'استوری',
-                'last_pages' => [1 => 780],
+                'first_pages' => [2 => 193],
+                'last_pages' => [1 => 780, 2 => 347],
                 'missing' => [1 => [59, 60, 236]],
             ],
         ],

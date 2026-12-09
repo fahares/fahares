@@ -354,7 +354,7 @@
                 {{-- The account name is published beside corrections; a Latin one may be kept, e.g. by a scholar outside Iran (backlog item 75) --}}
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4" data-persian-name-bar>
                     <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
-                        <span>{{ __('نام حساب شما «') }}<bdi>{{ auth()->user()->name }}</bdi>{{ __('» با حروف لاتین است. این نام کنار اصلاحات شما منتشر می‌شود؛ لطفاً آن را به فارسی بنویسید.') }}</span>
+                        <span>{!! __('نام حساب شما «:name» با حروف لاتین است. این نام کنار اصلاحات شما منتشر می‌شود؛ لطفاً آن را به فارسی بنویسید.', ['name' => '<bdi>' . e(auth()->user()->name) . '</bdi>']) !!}</span>
                         <span class="flex items-center gap-3 shrink-0">
                             <a href="{{ route('profile') }}" class="font-bold text-cinnabar hover:underline">{{ __('ویرایش نام') }}</a>
                             <form action="{{ route('profile.keep-name') }}" method="POST">
@@ -698,7 +698,7 @@
 
                         <!-- State: No Results -->
                         <div x-show="query.trim().length >= 2 && !loading && !hasResults()" class="p-8 text-center text-xs text-muted">
-                            <p class="text-sm font-medium mb-1">{{ __('موردی منطبق با «') }}<span class="text-ink font-semibold" x-text="query"></span>{{ __('» در عناوین اصلی یافت نشد.') }}</p>
+                            <p class="text-sm font-medium mb-1">{!! __('موردی منطبق با «:query» در عناوین اصلی یافت نشد.', ['query' => '<span class="text-ink font-semibold" x-text="query"></span>']) !!}</p>
                             <p class="mb-3 text-[11px] text-stone-400">{{ __('می‌توانید همین عبارت را در کل فیلدها و کالبدشناسی نسخه‌ها جست‌وجو کنید.') }}</p>
                             <button 
                                 type="button" 

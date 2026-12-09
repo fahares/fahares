@@ -30,7 +30,7 @@ class AnnouncementNotice extends SiteNotification
         parent::__construct();
         $this->announcementId = $announcement->id;
         $this->heading = $announcement->title;
-        $this->text = $announcement->body;
+        $this->text = \App\Support\AnnouncementText::plain($announcement->body);
         $this->link = $announcement->link_url ? AnnouncementTelegram::absolute($announcement->link_url) : route('home');
         $this->action = $announcement->link_url ? ($announcement->link_label ?: 'بیشتر') : 'رفتن به فهارس';
     }
