@@ -16936,3 +16936,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** همۀ ردیف‌های `sources` (۲۹۳)، `source_volumes` (۱٬۴۹۲) و `catalog_volumes` (۴۷۷)، در `../fahares-sources/backups/step13/step14_549_sources_volumes_before.json` (md5 `6054279168812b77613e6ef0549aa5e7`).
   - **اجرا:** `sources:backfill --only=registry` «volumes given pages 2». `catalogs:set-facsimiles` «0 created, 1 updated, 284 unchanged». اجرای آزمایشی دوم بی سطر «given» بود و «285 unchanged» داد.
   - **وارسی در fahares.net:** `/works/42277` و ۵۲۸۸۰ برگۀ سزگین، ۲۱۵۳۰ برگۀ موصل، و ۱۱۹۹۲ و ۳۱۵۸۴ برگۀ استوری را دارند. تصویرهای `sezgin/v03/p0554`، `mosul-awqaf/v03/p0167` و `storey/v01/p0082` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۶۵: مشترک پاکستان ج ۵ از noorlib
+
+- **دریافت:** noorlib.ir کتاب 31661 تنها چند صفحۀ رایگان را در نمایشگر می‌دهد (`/api/book/getBookPageContent` برای باقی: «امکان واکشی محتوای صفحه وجود ندارد»، حتی با حساب واردشده). کاربر از پنجرۀ «دانلود کتاب» کل کتاب (۹۴۵ صفحه، از اعتبار بستۀ طلایی) را خواست. صفحۀ «دانلودها» پروفایل دکمۀ دانلود دارد که به `/file/book/download/<guid>` می‌رود. پنل مرورگر داخلی دانلود را قطع می‌کند (`ERR_ABORTED`)، ولی همان نشانی با `curl` بی کوکی PDF را داد.
+- **پرونده:** `../fahares-sources/mushtarak-pakistan/noorlib/noorlib-31661-v05.pdf` (۹۴۷ برگ، ۶۷۲×۹۸۶، md5 `8abd739035c0188c8448375ad28e1c6e`، در `MD5SUMS`). برگ ۳ تا ۲۶ پیشگفتار است با صفحه‌شماری جدا (۱ تا ۲۴).
+- **نقشه:** `v05.map.json`: برگ = صفحه + ۲۶، جز ص ۶۰۷ تا ۷۵۲ که برگ = ۱۳۸۵ − صفحه. سرصفحۀ برگ‌های ۶۳۲ (۶۰۶)، ۶۳۳ (۷۵۲)، ۷۷۶ (۶۰۹)، ۷۷۸ (۶۰۷)، ۷۷۹ (۷۵۳)، ۸۰۰ (۷۷۴) و ۹۴۷ (۹۲۱) دیده شد. ص ۳۰ «بدایع الانشاء» و ص ۸۵۸ (نامه به خواجه نصیر) با ارجاع فنخا می‌خوانند.
+- **برگه‌ها:** `extract_edition_pages.py --code mushtarak-pakistan --volume 5 --map v05.map.json --width 672 --mupdf`، ۹۲۱ پرونده، ۷۴ مگابایت، در `storage/app/public/catalogs/mushtarak-pakistan/v05` نسخۀ اصلی.
+- **کد:** `config/bibliography.php`: `last_pages` مشترک پاکستان `[3 => 2133, 5 => 921]`. `BibliographyLinksTest`: «مشترک پاکستان 609/5» به برگه می‌رود، 3466/5 نه، و «39/5» در آزمون صفحۀ ۹۴ فنخا اکنون پیوند دارد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 1»، اجرای دوم بی آن. صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ پاسخ ۲۰۰ و برگۀ مشترک پاکستان دارند.
+- **فرهنگ سخنوران:** چاپ طلایه (زمستان ۱۳۶۸، دو جلد با صفحه‌شماری پیوسته، fanuus) در `../fahares-sources/sokhanvaran/` نگه داشته شد. ص ۲۳۲ آن «جنون» و ص ۴۳۶ «سایل» است، ولی فنخا «راقم مشهدی» را در ۲۳۲ و «ضیاء اصفهانی» را در ۴۳۶ می‌آورد؛ پس چاپ دیگری است.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
+
