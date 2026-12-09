@@ -113,4 +113,29 @@ class DhariaLibraryCatalogueTest extends TestCase
         $this->assertSame([], $cites('فهرست مشترک پاکستان ۱۱-۷۴۷'));
         $this->assertSame([], $cites('مشترک پاکستان ۳۹-۴۰'));
     }
+
+    /**
+     * Step 14.592: the Tehran University catalogue's volumes 1-7 are another source's (volumes_in); «دانشگاه 240:2» is
+     * read in the order that is a page, and «(دانشگاه 1035/25)» is a shelfmark.
+     */
+    public function test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue()
+    {
+        $citing = Source::create(['code' => 'motahhari-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مطهری']);
+        $university = Source::create(['code' => 'university-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست دانشگاه', 'volumes_count' => 17]);
+        $meshkat = Source::create(['code' => 'meshkat-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مشکوة', 'volumes_count' => 7]);
+        SourceVolume::create(['source_id' => $meshkat->id, 'volume_number' => 2, 'facsimile_code' => 'tehran-univ', 'page_first' => 2, 'page_last' => 898]);
+        SourceVolume::create(['source_id' => $university->id, 'volume_number' => 10, 'facsimile_code' => 'tehran-univ', 'page_first' => 1505, 'page_last' => 2000]);
+        SourceCitationForm::create(['cited_source_id' => $university->id, 'citing_source_id' => $citing->id, 'context' => 'page_text',
+            'names' => ['دانشگاه', 'فهرست دانشگاه'], 'options' => ['volumes' => 17, 'pairs_by_fit' => true, 'shelfmarks' => true,
+                'volumes_in' => ['source' => 'meshkat-test', 'to' => 7]]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'motahhari-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['meshkat-test', 2, 465]], $cites('(سپه 2: 452 و فهرست دانشگاه 2: 465)'));
+        $this->assertSame([['meshkat-test', 2, 240]], $cites('دانشگاه 240:2'));
+        $this->assertSame([['university-test', 10, 1700]], $cites('دانشگاه 10: 1700'));
+        $this->assertSame([], $cites('(دانشگاه 1035/25)'));
+    }
 }
