@@ -85,6 +85,11 @@ return [
             ],
         ],
     ],
+    // Dena's copy lines (step 14.548): «۶۵۹۹۷. (تهران - ملک ش: ۲۷۳۹) … [ف: ۱ - ۱۱۶]» under «• title /», read by
+    // App\Support\PageLinks\UnionLines and linked to the copy by its library, number and catalogue page or title
+    'dena' => [
+        'holdings' => ['reader' => 'union_lines'],
+    ],
     // the Masjid-e A'zam catalogue's «به جلد 2 ص 304 رجوع شود», «به ج 1 ص 219 مراجعه شود», «به جلد 2 ص 286 همین فهرست
     // رجوع شود» (step 14.513): a volume and page of itself, between «به» and «رجوع/مراجعه»; bounded by its own volumes'
     // pages, as it has no entry in config('bibliography.sources')
