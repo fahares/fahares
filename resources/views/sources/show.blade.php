@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     use App\Models\Source;
     use App\Support\SearchFilters;
     $name = $source->short_name ?: $source->title;
@@ -49,12 +49,12 @@
                     <span class="inline-flex items-center gap-1" @unless($value) x-show="$store.suggest.on" x-cloak @endunless>
                         {{-- the maker a cataloger, their page (step 14.478, item 41) --}}
                         @if($value && $field === 'compiler' && $source->catalogers->isNotEmpty())
-                            @if($source->catalogers->count() === 1)<a href="{{ route('catalogers.show', $source->catalogers->first()) }}" class="text-ink hover:text-cinnabar" data-source-cataloger>{{ Fa::digits($value) }}</a>@else{!! $source->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar" data-source-cataloger>' . e($c->display_name ?? $c->name) . '</a>')->implode('، ') !!}@endif
-                        @elseif($value){{ Fa::digits($value) }}@else<span class="text-muted/70">{{ $label }}: ثبت نشده</span>@endif
+                            @if($source->catalogers->count() === 1)<a href="{{ route('catalogers.show', $source->catalogers->first()) }}" class="text-ink hover:text-cinnabar" data-source-cataloger>{{ Num::digits($value) }}</a>@else{!! $source->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar" data-source-cataloger>' . e($c->display_name ?? $c->name) . '</a>')->implode('، ') !!}@endif
+                        @elseif($value){{ Num::digits($value) }}@else<span class="text-muted/70">{{ $label }}: ثبت نشده</span>@endif
                         <x-suggest.field :name="$field" />
                     </span>
                 @endforeach
-                @if($source->edition_label)<span>{{ Fa::digits($source->edition_label) }}</span>@endif
+                @if($source->edition_label)<span>{{ Num::digits($source->edition_label) }}</span>@endif
             </p>
             @if($source->library)
                 <p class="text-sm"><a href="{{ route('libraries.show', $source->library) }}" class="text-cinnabar hover:underline">{{ $source->library->display_name }}</a></p>
@@ -66,10 +66,10 @@
                 <p class="text-xs text-muted">چاپی از <a href="{{ route('sources.show', $source->editionOf->code) }}" class="text-cinnabar hover:underline">{{ $source->editionOf->title }}</a></p>
             @endif
             <div class="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-1 mt-2 text-sm text-muted" data-source-counts>
-                @if($counts['manuscripts'])<span><span class="font-bold text-ink tabular-nums">{{ Fa::num($counts['manuscripts']) }}</span> نسخه</span>@endif
-                @if($counts['works'])<span><span class="font-bold text-ink tabular-nums">{{ Fa::num($counts['works']) }}</span> اثر</span>@endif
-                @if($counts['items'])<span><span class="font-bold text-ink tabular-nums">{{ Fa::num($counts['items']) }}</span> مدخل چاپی</span>@endif
-                @if($counts['pages'])<span><span class="font-bold text-ink tabular-nums">{{ Fa::num($counts['pages']) }}</span> صفحۀ متن</span>@endif
+                @if($counts['manuscripts'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['manuscripts']) }}</span> نسخه</span>@endif
+                @if($counts['works'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['works']) }}</span> اثر</span>@endif
+                @if($counts['items'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['items']) }}</span> مدخل چاپی</span>@endif
+                @if($counts['pages'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['pages']) }}</span> صفحۀ متن</span>@endif
             </div>
             @php $singleParts = $single && $single['volume']->relationLoaded('parts') ? $single['volume']->parts : collect(); @endphp
             @if($single && $singleParts->isNotEmpty() && $single['volume']->catalogers->isNotEmpty())
@@ -92,7 +92,7 @@
                 <x-source.cite-link :source="$source->code" label="ارجاع به این کتاب" />
             </div>
             @if($source->description)
-                <p class="max-w-3xl mt-3 text-sm text-ink leading-loose text-justify">{{ Fa::digits($source->description) }} <x-suggest.field name="description" class="ms-1" /></p>
+                <p class="max-w-3xl mt-3 text-sm text-ink leading-loose text-justify">{{ Num::digits($source->description) }} <x-suggest.field name="description" class="ms-1" /></p>
             @else
                 <p class="mt-3 text-sm text-muted" x-show="$store.suggest.on" x-cloak>معرفی‌ای ثبت نشده است. <x-suggest.field name="description" class="ms-1" /></p>
             @endif
@@ -115,7 +115,7 @@
             @endif
             <ul class="space-y-1 text-sm">
                 @foreach($source->editions as $edition)
-                    <li><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Fa::digits($edition->edition_label) }})</span>@endif</li>
+                    <li><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif</li>
                 @endforeach
             </ul>
         </x-ui.section>
@@ -127,10 +127,10 @@
             <ul class="divide-y divide-line border-y border-line text-xs text-muted" data-volume-parts>
                 @foreach($singleParts as $part)
                     <li class="py-2" data-volume-part>
-                        <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Fa::digits($part->title) }}</a>@else{{ Fa::digits($part->title) }}@endif</span>
-                        @if($part->pages_text)· {{ Fa::digits($part->pages_text) }}@endif
+                        <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
+                        @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif
                         @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }}@endif
-                        @if($part->manuscripts_count)· {{ Fa::num($part->manuscripts_count) }} نسخه@endif
+                        @if($part->manuscripts_count)· {{ Num::num($part->manuscripts_count) }} نسخه@endif
                     </li>
                 @endforeach
             </ul>
@@ -153,12 +153,12 @@
                     $parts = $v->relationLoaded('parts') ? $v->parts : collect();
                 @endphp
                 <li id="v{{ $v->volume_number }}" class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 scroll-mt-24 target:bg-paper" data-volume="{{ $v->volume_number }}">
-                    <span class="w-12 shrink-0 font-naskh text-lg font-bold text-ink">{{ Fa::digits('ج ' . $v->volume_number) }}</span>
+                    <span class="w-12 shrink-0 font-naskh text-lg font-bold text-ink">{{ Num::digits('ج ' . $v->volume_number) }}</span>
                     <span class="flex-1 min-w-40 text-xs text-muted">
-                        @if($v->title && $v->title !== $source->title){{ Fa::digits($v->title) }} · @endif
-                        @if($row['manuscripts'])<a href="{{ route('search', ['type' => 'manuscripts', 'source_volume_id' => $v->id]) }}" class="text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar" data-volume-manuscripts>{{ Fa::num($row['manuscripts']) }} نسخه</a> · @endif
-                        @if($row['pages']){{ Fa::num($row['pages']) }} صفحۀ متن @elseif($row['items']){{ Fa::num($row['items']) }} مدخل @endif
-                        @if($v->publication_year)· {{ Fa::digits($v->publication_year) }}@endif
+                        @if($v->title && $v->title !== $source->title){{ Num::digits($v->title) }} · @endif
+                        @if($row['manuscripts'])<a href="{{ route('search', ['type' => 'manuscripts', 'source_volume_id' => $v->id]) }}" class="text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar" data-volume-manuscripts>{{ Num::num($row['manuscripts']) }} نسخه</a> · @endif
+                        @if($row['pages']){{ Num::num($row['pages']) }} صفحۀ متن @elseif($row['items']){{ Num::num($row['items']) }} مدخل @endif
+                        @if($v->publication_year)· {{ Num::digits($v->publication_year) }}@endif
                         @if($parts->isNotEmpty())
                             {{-- a volume of several libraries' catalogues: its own people are its editors, each part has its own (step 13.150) --}}
                             @if($v->catalogers->isNotEmpty())<span class="block mt-0.5" data-volume-catalogers>زیر نظر {{ $editors($v) }} <x-suggest.cataloger :volume="$v->id" class="ms-1" /></span>@endif
@@ -173,10 +173,10 @@
                         <ul class="basis-full grid gap-1 ps-16 text-xs text-muted" data-volume-parts>
                             @foreach($parts as $part)
                                 <li data-volume-part>
-                                    <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Fa::digits($part->title) }}</a>@else{{ Fa::digits($part->title) }}@endif</span>
-                                    @if($part->pages_text)· {{ Fa::digits($part->pages_text) }}@endif
+                                    <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
+                                    @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif
                                     @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }}@endif
-                                    @if($part->manuscripts_count)· {{ Fa::num($part->manuscripts_count) }} نسخه@endif
+                                    @if($part->manuscripts_count)· {{ Num::num($part->manuscripts_count) }} نسخه@endif
                                 </li>
                             @endforeach
                         </ul>
@@ -202,7 +202,7 @@
                 @if(count($linked['types']) > 1)
                     <span class="flex rounded-sm border border-line-strong overflow-hidden" aria-label="نوع">
                         @foreach($linked['types'] as $t)
-                            <a href="{{ route('sources.show', array_filter([$source->code, 'list' => $t, 'q' => $linked['q'], 'volume' => $linked['volume'], 'library' => $t === 'manuscripts' ? $linked['library'] : null])) }}#linked" @class(['px-3 py-1.5 font-bold', 'bg-cinnabar text-white' => $t === $linked['type'], 'bg-paper text-muted hover:text-ink' => $t !== $linked['type']]) @if($t === $linked['type']) aria-current="true" @endif>{{ $labels[$t] }} <span class="tabular-nums">{{ Fa::num($counts[$t]) }}</span></a>
+                            <a href="{{ route('sources.show', array_filter([$source->code, 'list' => $t, 'q' => $linked['q'], 'volume' => $linked['volume'], 'library' => $t === 'manuscripts' ? $linked['library'] : null])) }}#linked" @class(['px-3 py-1.5 font-bold', 'bg-cinnabar text-white' => $t === $linked['type'], 'bg-paper text-muted hover:text-ink' => $t !== $linked['type']]) @if($t === $linked['type']) aria-current="true" @endif>{{ $labels[$t] }} <span class="tabular-nums">{{ Num::num($counts[$t]) }}</span></a>
                         @endforeach
                     </span>
                 @endif
@@ -213,7 +213,7 @@
                     <select name="volume" aria-label="جلد" class="px-2 py-1.5 rounded-sm border border-line-strong bg-paper text-ink text-xs" onchange="this.form.requestSubmit()">
                         <option value="">همۀ جلدها</option>
                         @foreach($volumes as $row)
-                            <option value="{{ $row['volume']->volume_number }}" @selected($linked['volume'] === $row['volume']->volume_number)>{{ Fa::digits('ج ' . $row['volume']->volume_number) }}</option>
+                            <option value="{{ $row['volume']->volume_number }}" @selected($linked['volume'] === $row['volume']->volume_number)>{{ Num::digits('ج ' . $row['volume']->volume_number) }}</option>
                         @endforeach
                     </select>
                 @endif
@@ -222,7 +222,7 @@
                     <select name="library" aria-label="کتابخانه" class="px-2 py-1.5 rounded-sm border border-line-strong bg-paper text-ink text-xs" onchange="this.form.requestSubmit()" data-linked-library>
                         <option value="">همۀ کتابخانه‌ها</option>
                         @foreach($linked['libraries'] as $id => $lib)
-                            <option value="{{ $id }}" @selected($linked['library'] === $id)>{{ $lib['name'] }} ({{ Fa::num($lib['count']) }})</option>
+                            <option value="{{ $id }}" @selected($linked['library'] === $id)>{{ $lib['name'] }} ({{ Num::num($lib['count']) }})</option>
                         @endforeach
                     </select>
                 @endif
@@ -246,7 +246,7 @@
                             @php
                                 $record = $entry->citable;
                                 $work = $linked['type'] === 'works' ? $record : $record?->work;
-                                $place = $entry->volume_number ? Fa::digits(($volumes->count() > 1 ? 'ج ' . $entry->volume_number . '، ' : '') . 'ص ' . $entry->page_start) : null;
+                                $place = $entry->volume_number ? Num::digits(($volumes->count() > 1 ? 'ج ' . $entry->volume_number . '، ' : '') . 'ص ' . $entry->page_start) : null;
                             @endphp
                             @continue(! $record)
                             <tr class="hover:bg-paper" data-linked-entry="{{ $entry->id }}">
@@ -255,7 +255,7 @@
                                 </td>
                                 <td class="py-2.5 px-3">{{ $work?->effective_author?->name ?? $work?->effective_author_name ?? '—' }}</td>
                                 @if($linked['type'] === 'manuscripts')
-                                    <td class="py-2.5 px-3">{{ $record->libraryRecord?->display_name ?? $record->library ?? '—' }}@if($record->shelfmark)<span class="text-muted"> · <span dir="ltr">{{ Fa::digits($record->shelfmark) }}</span></span>@endif</td>
+                                    <td class="py-2.5 px-3">{{ $record->libraryRecord?->display_name ?? $record->library ?? '—' }}@if($record->shelfmark)<span class="text-muted"> · <span dir="ltr">{{ Num::digits($record->shelfmark) }}</span></span>@endif</td>
                                 @endif
                                 <td class="py-2.5 px-3 whitespace-nowrap">
                                     @if($place && $read->has($entry->volume_number) && $entry->page_start)

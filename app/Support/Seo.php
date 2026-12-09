@@ -25,7 +25,7 @@ class Seo
     {
         $author = $work->author_label;
 
-        return $work->primary_title.($author ? '، اثر '.$author : '').' | '.self::SITE;
+        return ($author ? __(':title، اثر :author', ['title' => $work->primary_title, 'author' => $author]) : $work->primary_title).' | '.__(self::SITE);
     }
 
     /** @param  string|null  $intro  the work's introduction as the page shows it */
@@ -33,21 +33,21 @@ class Seo
     {
         $head = $work->primary_title;
         if ($author = $work->author_label) {
-            $head .= ' اثر '.$author;
+            $head = __(':title اثر :author', ['title' => $head, 'author' => $author]);
         }
         if ($year = $work->effective_composition_year) {
-            $head .= ' (تألیف '.Fa::digits($year).'ق)';
+            $head .= ' '.__('(تألیف :yearق)', ['year' => Num::digits($year)]);
         }
         $facts = [];
         if ($languages = self::names($work->languages)) {
-            $facts[] = 'به زبان '.$languages;
+            $facts[] = __('به زبان :languages', ['languages' => $languages]);
         }
         if ($subjects = self::names($work->subjects)) {
-            $facts[] = 'در '.$subjects;
+            $facts[] = __('در :subjects', ['subjects' => $subjects]);
         }
         $text = $head.($facts ? '، '.implode('، ', $facts) : '').'.';
         if ($work->manuscripts_count > 0) {
-            $text .= ' '.Fa::num($work->manuscripts_count).' نسخۀ خطی در فهارس.';
+            $text .= ' '.trans_choice(':count نسخۀ خطی در فهارس.', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]);
         }
 
         return self::withIntro($text, $intro);
@@ -251,7 +251,7 @@ class Seo
      */
     public static function breadcrumbs(array $trail): array
     {
-        $items = [['فهارس', route('home')], ...$trail];
+        $items = [[__(self::SITE), route('home')], ...$trail];
 
         return [
             '@context' => 'https://schema.org',

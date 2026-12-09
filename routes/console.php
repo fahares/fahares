@@ -46,6 +46,8 @@ Schedule::command('fahares:estimate-dates --apply')->dailyAt('04:40')->withoutOv
 
 // Notifications (backlog item 25): the daily digest in the morning, Tehran time, and the weekly reminder of
 // suggestions left unreviewed on Saturday morning
+// The new results of the desks' saved searches and the news of their followed records (step 14.569), before the digest
+Schedule::command('desk:check-follows')->dailyAt('06:30')->timezone('Asia/Tehran')->withoutOverlapping(60);
 Schedule::command('notifications:digest')->dailyAt('07:30')->timezone('Asia/Tehran')->withoutOverlapping(30);
 Schedule::command('notifications:stale-suggestions')->saturdays()->at('08:00')->timezone('Asia/Tehran');
 // ...and the machine matches still unreviewed (backlog item 82)

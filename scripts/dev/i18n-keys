@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Lists the interface strings the code asks for with __('…'), trans_choice('…') and @lang('…') (backlog item 138).
+
+  scripts/dev/i18n-keys              every Persian-text key, one per line
+  scripts/dev/i18n-keys --missing    those lang/ar.json has no Arabic for yet
+
+The Persian text is the key (docs/plans/i18n-arabic.md, §4.4). Keys like «num.thousands» live in lang/<language>/*.php
+and are not listed here. tests/Feature/TranslationsTest.php fails while --missing prints anything.
+"""
+import glob
+import json
+import re
+import sys
+
+CALL = re.compile(r"(?:__|trans_choice|@lang)\(\s*'((?:[^'\\]|\\.)*)'")
+keys = set()
+for path in glob.glob('resources/views/**/*.blade.php', recursive=True) + glob.glob('app/**/*.php', recursive=True):
+    for key in CALL.findall(open(path, encoding='utf-8').read()):
+        key = key.replace("\\'", "'")
+        if re.search(r'[؀-ۿ]', key):
+            keys.add(key)
+if '--missing' in sys.argv:
+    keys -= set(json.load(open('lang/ar.json', encoding='utf-8')))
+print('\n'.join(sorted(keys)))

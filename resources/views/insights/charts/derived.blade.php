@@ -1,5 +1,5 @@
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     use App\Support\Insights;
 @endphp
 {{-- The texts other works are made on: commentaries, glosses, translations (backlog item 162, step 14.350) --}}
@@ -24,11 +24,11 @@
                     @php
                         $parts = [];
                         foreach ($work['types'] as $type => $n) {
-                            $parts[] = Fa::num($n) . ' ' . $typeNames[$type];
+                            $parts[] = Num::num($n) . ' ' . $typeNames[$type];
                         }
                     @endphp
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
-                        <td class="px-3 sm:px-4 py-2.5 text-muted tabular-nums align-top">{{ Fa::digits($i + 1) }}</td>
+                        <td class="px-3 sm:px-4 py-2.5 text-muted tabular-nums align-top">{{ Num::digits($i + 1) }}</td>
                         <td class="px-3 py-2.5 align-top">
                             <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ $work['title'] }}</a>
                             @if($work['author'])
@@ -47,7 +47,7 @@
                                 <span class="hidden sm:block flex-1 h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                     <span class="block h-full bg-cinnabar/70 rounded-full" style="width: {{ round($work['count'] * 100 / $maxDerived, 1) }}%"></span>
                                 </span>
-                                <span class="text-xs tabular-nums text-ink w-12 text-left">{{ Fa::num($work['count']) }}</span>
+                                <span class="text-xs tabular-nums text-ink w-12 text-left">{{ Num::num($work['count']) }}</span>
                             </div>
                         </td>
                     </tr>
@@ -63,10 +63,10 @@
                     <p class="text-xs text-muted mb-3">بیشترین {{ $typeNames[$type] }}</p>
                     <ol class="space-y-2 text-sm" data-derived-list="{{ $type }}">
                         @foreach($rows as $work)
-                            <li class="flex items-baseline gap-2" data-tip="{{ $work['title'] }}{{ $work['author'] ? '، ' . $work['author'] : '' }}: {{ Fa::num($work['count']) }} {{ $typeNames[$type] }}">
+                            <li class="flex items-baseline gap-2" data-tip="{{ $work['title'] }}{{ $work['author'] ? '، ' . $work['author'] : '' }}: {{ Num::num($work['count']) }} {{ $typeNames[$type] }}">
                                 <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar truncate">{{ $work['title'] }}</a>
                                 <span class="leader" aria-hidden="true"></span>
-                                <span class="text-xs text-muted tabular-nums">{{ Fa::num($work['count']) }}</span>
+                                <span class="text-xs text-muted tabular-nums">{{ Num::num($work['count']) }}</span>
                             </li>
                         @endforeach
                     </ol>
@@ -75,11 +75,11 @@
         </div>
     @endif
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        {{ Fa::num($dv['made']) }} اثر بر پایۀ {{ Fa::num($dv['texts']) }} متن:
-        @foreach($dv['types'] as $t){{ Fa::num($t['made']) }} {{ $t['name'] }}{{ $loop->last ? '.' : '، ' }}@endforeach
+        {{ Num::num($dv['made']) }} اثر بر پایۀ {{ Num::num($dv['texts']) }} متن:
+        @foreach($dv['types'] as $t){{ Num::num($t['made']) }} {{ $t['name'] }}{{ $loop->last ? '.' : '، ' }}@endforeach
         @if(count($dv['languages']) > 1)
             زبان ترجمه‌ها:
-            @foreach(array_slice($dv['languages'], 0, 4) as $l){{ $l['name'] }} ({{ Fa::num($l['count']) }}){{ $loop->last ? '.' : '، ' }}@endforeach
+            @foreach(array_slice($dv['languages'], 0, 4) as $l){{ $l['name'] }} ({{ Num::num($l['count']) }}){{ $loop->last ? '.' : '، ' }}@endforeach
         @endif
         تنها اثری شمرده شده که به متن پایه‌اش پیوند دارد، پس شمار واقعی بیشتر است.
     </p>

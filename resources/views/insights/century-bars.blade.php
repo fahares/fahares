@@ -5,7 +5,7 @@
     date engine, step 14.468) is a hatched layer on top and counts in the height and the figure of each column.
 --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
 
     $estimated = $estimated ?? false;
     if ($estimated) {
@@ -23,17 +23,17 @@
 <div class="flex items-end gap-1 sm:gap-2 h-56 border-b border-line-strong" role="list" aria-label="{{ $label }}">
     @foreach($rows as $row)
         @php
-            $tip = 'سدۀ ' . Fa::digits($row['century']) . ': ' . Fa::num($row['count']) . ' ' . $unit;
+            $tip = 'سدۀ ' . Num::digits($row['century']) . ': ' . Num::num($row['count']) . ' ' . $unit;
             foreach ($layers as $key => [$name]) {
                 if ($row[$key] > 0) {
-                    $tip .= ' · ' . $name . ' ' . Fa::num($row[$key]);
+                    $tip .= ' · ' . $name . ' ' . Num::num($row[$key]);
                 }
             }
         @endphp
         <a role="listitem" href="{{ $href($row['century']) }}"
            class="group flex-1 h-full flex flex-col justify-end items-center gap-1 min-w-0 focus:outline-none"
            data-tip="{{ $tip }}" aria-label="{{ $tip }}">
-            <span class="text-[10px] sm:text-xs text-muted tabular-nums whitespace-nowrap group-hover:text-cinnabar">{{ Fa::approx($row['count']) }}</span>
+            <span class="text-[10px] sm:text-xs text-muted tabular-nums whitespace-nowrap group-hover:text-cinnabar">{{ Num::approx($row['count']) }}</span>
             <span class="w-full max-w-12 flex flex-col-reverse rounded-t-[4px] overflow-hidden group-hover:brightness-90 group-focus-visible:ring-2 group-focus-visible:ring-gold transition"
                   style="height: max({{ $row['count'] ? 2 : 0 }}px, {{ round($row['count'] * 100 / $max, 2) }}%)">
                 @foreach($layers as $key => [, $class])
@@ -47,7 +47,7 @@
 </div>
 <div class="flex gap-1 sm:gap-2 mt-1.5" aria-hidden="true">
     @foreach($rows as $row)
-        <span class="flex-1 text-center text-xs text-ink tabular-nums">{{ Fa::digits($row['century']) }}</span>
+        <span class="flex-1 text-center text-xs text-ink tabular-nums">{{ Num::digits($row['century']) }}</span>
     @endforeach
 </div>
 <p class="text-center text-[11px] text-muted mt-0.5">سدۀ هجری</p>

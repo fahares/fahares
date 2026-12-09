@@ -143,7 +143,7 @@ class Bookmark extends Model
     }
 
     /**
-     * Moves the bookmarks, note links and recent views of a merged record to the record it went into. A user who
+     * Moves the bookmarks, note links, recent views and follows of a merged record to the record it went into. A user who
      * had both bookmarks keeps one, in the projects of both, and the status of the kept one if it has one. Called
      * where the merge records its redirect.
      */
@@ -173,5 +173,6 @@ class Bookmark extends Model
         }
         NoteLink::moveToTarget($class, $sourceId, $targetId);
         RecentView::moveToTarget($class, $sourceId, $targetId);
+        Follow::moveToTarget($class, $sourceId, $targetId);
     }
 }

@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 3. Most-copied works --}}
 @if(count($data['top_works']['items']) > 1)
@@ -18,7 +18,7 @@
             <tbody>
                 @foreach($data['top_works']['items'] as $i => $work)
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
-                        <td class="px-3 sm:px-4 py-2.5 text-muted tabular-nums align-top">{{ Fa::digits($i + 1) }}</td>
+                        <td class="px-3 sm:px-4 py-2.5 text-muted tabular-nums align-top">{{ Num::digits($i + 1) }}</td>
                         <td class="px-3 py-2.5 align-top">
                             <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ $work['title'] }}</a>
                             @if($work['author'])
@@ -36,7 +36,7 @@
                                 <span class="hidden sm:block flex-1 h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                     <span class="block h-full bg-cinnabar/70 rounded-full" style="width: {{ round($work['count'] * 100 / $maxWork, 1) }}%"></span>
                                 </span>
-                                <a href="{{ route('works.show', $work['key']) }}#manuscripts" class="text-xs tabular-nums text-ink hover:text-cinnabar w-12 text-left">{{ Fa::num($work['count']) }}</a>
+                                <a href="{{ route('works.show', $work['key']) }}#manuscripts" class="text-xs tabular-nums text-ink hover:text-cinnabar w-12 text-left">{{ Num::num($work['count']) }}</a>
                             </div>
                         </td>
                     </tr>
@@ -48,7 +48,7 @@
         <p class="mt-3 text-xs text-muted leading-relaxed">
             رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است، نه یک اثر معین، در جدول نیامده‌اند:
             @foreach($data['top_works']['skipped'] as $work)
-                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar underline decoration-line-strong">{{ $work['title'] }}</a> ({{ Fa::num($work['count']) }}){{ $loop->last ? '.' : '،' }}
+                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar underline decoration-line-strong">{{ $work['title'] }}</a> ({{ Num::num($work['count']) }}){{ $loop->last ? '.' : '،' }}
             @endforeach
         </p>
     @endif

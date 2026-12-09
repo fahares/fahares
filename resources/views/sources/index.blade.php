@@ -4,7 +4,7 @@
 @section('meta_description', 'فهرست‌های چاپی کتابخانه‌ها، کتاب‌شناسی‌ها و تراجمی که فهارس از آن‌ها ساخته شده یا رکوردهایش را به آن‌ها پیوند داده است، و فهرستگانی که از این فهرست‌ها گرد آمده، با متن و برگۀ چاپی آن‌ها')
 
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     use App\Models\Source;
     use App\Support\SourceShelf;
     $headings = [
@@ -57,10 +57,10 @@
                             <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $card->title }}</span>
                             <span class="text-[11px] text-muted leading-5">
                                 {{ $card->library?->display_name ?? $source->library?->display_name ?? $card->compiler }}
-                                @if($source->editions->isNotEmpty() && ! $printed)· {{ Fa::num($source->editions->count() + 1) }} چاپ@endif
-                                @if(($card->volumes_count ?? $card->volumes->count()) > 1)· {{ Fa::num($card->volumes_count ?? $card->volumes->count()) }} جلد@endif
-                                @if($n = $count('manuscripts'))· {{ Fa::num($n) }} نسخه@endif
-                                @if($n = $count('works'))· {{ Fa::num($n) }} اثر@endif
+                                @if($source->editions->isNotEmpty() && ! $printed)· {{ Num::num($source->editions->count() + 1) }} چاپ@endif
+                                @if(($card->volumes_count ?? $card->volumes->count()) > 1)· {{ Num::num($card->volumes_count ?? $card->volumes->count()) }} جلد@endif
+                                @if($n = $count('manuscripts'))· {{ Num::num($n) }} نسخه@endif
+                                @if($n = $count('works'))· {{ Num::num($n) }} اثر@endif
                             </span>
                             @if($text || $images)
                                 <span class="flex gap-1.5">

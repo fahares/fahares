@@ -5,6 +5,10 @@
  * a new one is an entry here, its lang/ files and its translations.
  *
  * prefix  the first segment of the language's addresses; null for the default language, whose addresses have none
+ * digits    the digits numbers are shown in: persian ۰۱۲, arabic-indic ٠١٢ or latin 012 (App\Support\Num)
+ * thousands the separator of thousands
+ * calendar  the calendar of the site's own dates (a post's day, «updated on»): persian (solar Hijri) or gregorian
+ *           (App\Support\LocalDate); the dates of the records are data and stay as they are
  * status  off: no address of it exists; beta: only staff and holders of the preview key see it, and it says noindex;
  *         public: open to everyone
  */
@@ -22,6 +26,8 @@ return [
             'hreflang' => 'fa',
             'og_locale' => 'fa_IR',
             'digits' => 'persian',
+            'thousands' => '٬',
+            'calendar' => 'persian',
             'status' => 'public',
         ],
         'ar' => [
@@ -31,6 +37,8 @@ return [
             'hreflang' => 'ar',
             'og_locale' => 'ar_AR',
             'digits' => 'arabic-indic',
+            'thousands' => '٬',
+            'calendar' => 'gregorian',
             'status' => env('LOCALE_AR_STATUS', 'off'),
         ],
     ],

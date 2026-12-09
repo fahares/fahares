@@ -204,6 +204,14 @@ Route::middleware('auth')->group(function () {
     Route::patch('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'update'])->middleware('throttle:120,1')->name('desk.bookmarks.update');
     Route::delete('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'destroy'])->middleware('throttle:120,1')->name('desk.bookmarks.destroy');
     // the desk's notes and recent views (step 14.561)
+    // the desk's saved searches and followed records (step 14.569)
+    Route::post('/my/desk/searches', [\App\Http\Controllers\FollowsController::class, 'storeSearch'])->middleware('throttle:30,1')->name('desk.searches.store');
+    Route::patch('/my/desk/searches/{search}', [\App\Http\Controllers\FollowsController::class, 'updateSearch'])->middleware('throttle:60,1')->name('desk.searches.update');
+    Route::post('/my/desk/searches/{search}/seen', [\App\Http\Controllers\FollowsController::class, 'seenSearch'])->middleware('throttle:60,1')->name('desk.searches.seen');
+    Route::delete('/my/desk/searches/{search}', [\App\Http\Controllers\FollowsController::class, 'destroySearch'])->middleware('throttle:60,1')->name('desk.searches.destroy');
+    Route::post('/my/desk/follows', [\App\Http\Controllers\FollowsController::class, 'toggle'])->middleware('throttle:120,1')->name('desk.follows.toggle');
+    Route::post('/my/desk/follows/{follow}/seen', [\App\Http\Controllers\FollowsController::class, 'seenFollow'])->middleware('throttle:60,1')->name('desk.follows.seen');
+    Route::delete('/my/desk/follows/{follow}', [\App\Http\Controllers\FollowsController::class, 'destroyFollow'])->middleware('throttle:60,1')->name('desk.follows.destroy');
     // the desk's projects (step 14.564)
     Route::get('/my/desk/projects/choices', [\App\Http\Controllers\ProjectsController::class, 'choices'])->middleware('throttle:120,1')->name('desk.projects.choices');
     Route::post('/my/desk/projects', [\App\Http\Controllers\ProjectsController::class, 'store'])->middleware('throttle:30,1')->name('desk.projects.store');

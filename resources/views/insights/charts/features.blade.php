@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 2d. Features of the copies across the centuries --}}
 <x-ui.section title="ویژگی‌های نسخه‌ها در گذر سده‌ها" id="features">
@@ -14,7 +14,7 @@
             @include('insights.century-grid', ['grid' => $fg, 'label' => 'سهم ویژگی‌های نسخه در هر سده',
                 'href' => fn ($flag, $c) => $search('manuscripts', ['flags' => [$flag], 'century' => $c])])
             <p class="mt-4 text-xs text-muted leading-relaxed">
-                بر پایۀ {{ Fa::num($fg['counted']) }} نسخه که تاریخ کتابتشان در یک سده است.
+                بر پایۀ {{ Num::num($fg['counted']) }} نسخه که تاریخ کتابتشان در یک سده است.
                 این ویژگی‌ها همان‌اند که فهرست‌نگار یاد کرده است؛ یاد نشدن یک ویژگی همیشه به معنای نبودن آن نیست، و فهرست‌ها در یاد کردن آن یکسان نیستند.
             </p>
             @include('insights.explain', ['note' => $notes['features'], 'tables' => $tables['features']])

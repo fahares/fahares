@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 2c. Subjects across the centuries --}}
 <x-ui.section title="موضوع‌ها در گذر سده‌ها" id="subjects">
@@ -16,8 +16,8 @@
             @include('insights.century-grid', ['grid' => $sg, 'label' => 'سهم موضوع‌ها در نسخه‌های هر سده',
                 'href' => fn ($id, $c) => $search('manuscripts', ['subject_id' => $id, 'century' => $c])])
             <p class="mt-4 text-xs text-muted leading-relaxed">
-                بر پایۀ {{ Fa::num($sg['counted']) }} نسخه که اثرشان موضوع دارد و تاریخ کتابتشان در یک سده است؛ نسخه‌ای که بازۀ تاریخش دو سده را می‌گیرد در این جدول نیامده است.
-                {{ Fa::num(count($sg['rows'])) }} {{ $sg['children'] ? 'زیرموضوع' : 'موضوع' }} پرنسخه از {{ Fa::num($sg['kinds']) }} آمده است.
+                بر پایۀ {{ Num::num($sg['counted']) }} نسخه که اثرشان موضوع دارد و تاریخ کتابتشان در یک سده است؛ نسخه‌ای که بازۀ تاریخش دو سده را می‌گیرد در این جدول نیامده است.
+                {{ Num::num(count($sg['rows'])) }} {{ $sg['children'] ? 'زیرموضوع' : 'موضوع' }} پرنسخه از {{ Num::num($sg['kinds']) }} آمده است.
                 اثری که چند موضوع دارد در هر موضوعش شمرده شده است، پس جمع یک ستون می‌تواند از ۱۰۰ بیشتر شود.
             </p>
             @include('insights.explain', ['note' => $notes['subjects'], 'tables' => $tables['subjects']])
