@@ -14,7 +14,7 @@ use Tests\TestCase;
  * Step 14.559: Dena's «[ف: ۱ - ۱۱۶]» is a page of the catalogue of the library its copy line names, «(تهران - ملک ش:
  * ۲۷۳۹)», as the option line_library of Dena's citation form for that catalogue lists it (config
  * page_links.dena.contextual). The copy line may end lines before it; «[اهدائی ف: …]» and a line of a library no form
- * lists read nothing.
+ * lists read nothing. Step 14.562: a catalogue the line names by a name of its own, «[عکسی ف: …]», by «series@city|library».
  */
 class DenaLineCatalogueTest extends TestCase
 {
@@ -45,6 +45,17 @@ class DenaLineCatalogueTest extends TestCase
         $this->assertSame([], $cites('۱۴. (کرمان - ملی ش: ۴۰۲) نستعلیق / [ف: ۵ - ۲۲]'));
         $this->assertSame([], $cites('۱۵. (تهران - ملک ش: ۴۰۲) نستعلیق / [اهدائی ف: ۱ - ۲۲]'));
         $this->assertSame([], $cites('۱۶. (تهران - ملک ش: ۴۰۲) نستعلیق / ۱۷. (کرمان - ملی ش: ۳) [ف: ۱ - ۲۲]'));
+
+        // step 14.562: a catalogue the line calls by a name of its own, «[عکسی ف: …]», by the key «series@city|library»
+        $akasi = Source::create(['code' => 'catalogue-marashi-akasi', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست عکسی مرعشی', 'volumes_count' => 3]);
+        $form($akasi, ['عکسیف@قم|مرعشی']);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+        $this->assertSame([['source' => 'catalogue-marashi-akasi', 'volume' => 2, 'page' => 40]],
+            $cites('۱۸. (قم - مرعشی ش: ۲۲۰) نسخ / [عک سی ف: ۲ - ۴۰]'));
+        // not of another library's line, nor «ف» alone of a library the series key alone names
+        $this->assertSame([], $cites('۱۹. (تهران - ملک ش: ۲۲۰) نسخ / [عکسی ف: ۲ - ۴۰]'));
+        $this->assertSame([], $cites('۲۰. (قم - مرعشی ش: ۲۲۰) نسخ / [ف: ۲ - ۴۰]'));
 
         // on the page the copy line ends a line before its «[ف: …]», which opens the viewer at the Malek page
         DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 10, 'text' => implode("\n", [

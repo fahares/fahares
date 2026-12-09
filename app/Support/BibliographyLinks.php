@@ -858,7 +858,7 @@ class BibliographyLinks
                 // Dena's «[ف: ۱ - ۱۱۶]» (step 14.559): the catalogue of the library of its own copy line, «(تهران - ملک ش: …)»
                 if (! empty($context['line_libraries'])) {
                     [$numberStart] = $original($m['cat'][1], $m['cat'][0]);
-                    $link = self::lineLibraryLink($before, substr($plain, 0, $m[0][1]), $slice($numberStart, $end), $context);
+                    $link = self::lineLibraryLink($m['context'][0], $before, substr($plain, 0, $m[0][1]), $slice($numberStart, $end), $context);
                     $last = null;
                     if (! $link) {
                         continue;
@@ -924,7 +924,35 @@ class BibliographyLinks
     {
         $config = self::$citing[1] === 'page_text' ? config('page_links.' . self::$citing[0] . '.contextual') : null;
 
-        return $config && (! empty($config['libraries']) || ! empty($config['line_libraries'])) ? $config : null;
+        if (! $config || (empty($config['libraries']) && empty($config['line_libraries']))) {
+            return null;
+        }
+        // the catalogues a copy line names by a name of their own before «ف» («[عکسی ف: ۱ - ۲]», step 14.562): the names
+        // of the keys «series@city|library» of line_library, a space allowed between any two letters as the OCR parts them
+        if (! empty($config['line_libraries'])) {
+            $series = array_unique(array_filter(array_map(fn ($key) => str_contains($key, '@') ? strstr($key, '@', true) : null,
+                array_keys(self::lineLibraries()))));
+            usort($series, fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));
+            $spaced = array_map(fn ($name) => implode('\\s*', array_map(fn ($c) => preg_quote($c, '/'), mb_str_split($name))), $series);
+            $config['names'] = implode('|', [...$spaced, '(?:' . $config['names'] . ')']);
+        }
+
+        return $config;
+    }
+
+    /** The line_library keys of the citing source's forms, tight («city|library», «…#volume», «series@…») => source code. */
+    private static function lineLibraries(): array
+    {
+        return self::$lineLibraries[self::$citing[0]] ??= (function () {
+            $map = [];
+            foreach (self::sources() as $code => $src) {
+                foreach ((array) ($src['line_library'] ?? []) as $key) {
+                    $map[self::tightKey($key)] = $code;
+                }
+            }
+
+            return $map;
+        })();
     }
 
     /** @var array<string, array<string, string>> by citing source: «city|library» or «city|library#volume», tight => source code */
@@ -937,7 +965,7 @@ class BibliographyLinks
      * volumes are separate books). The name must stand right after «[» (context.after), so that «[اهدائی ف: 250]» is not
      * read; the copy line is the last one before it, with no other copy's number («۶۵۹۹۸.») in between.
      */
-    private static function lineLibraryLink(string $before, string $plainBefore, string $numbers, array $context): ?array
+    private static function lineLibraryLink(string $name, string $before, string $plainBefore, string $numbers, array $context): ?array
     {
         if (isset($context['after']) && ! preg_match('/(?:' . $context['after'] . ')$/u', $plainBefore)) {
             return null;
@@ -961,17 +989,12 @@ class BibliographyLinks
         } else {
             return null;
         }
-        $map = self::$lineLibraries[self::$citing[0]] ??= (function () {
-            $map = [];
-            foreach (self::sources() as $code => $src) {
-                foreach ((array) ($src['line_library'] ?? []) as $key) {
-                    $map[self::tightKey($key)] = $code;
-                }
-            }
-
-            return $map;
-        })();
+        $map = self::lineLibraries();
         $key = self::tightKey($city . '|' . $library);
+        // «[عکسی ف: …]»: the catalogue of that name of the line's library (step 14.562)
+        if (($series = self::tightKey($name)) !== 'ف') {
+            $key = "{$series}@{$key}";
+        }
         $code = ($volume !== null ? $map["{$key}#{$volume}"] ?? null : null) ?? $map[$key] ?? null;
         if (! $code) {
             return null;

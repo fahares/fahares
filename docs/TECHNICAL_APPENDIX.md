@@ -17152,3 +17152,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **[PrintedPage](../app/Support/PrintedPage.php):** با `contextual.across_lines`، متن پیشینِ هر تکه از خط‌های پیشین همان صفحه هم می‌آید (`$carry`، ۲۰۰۰ نویسۀ آخر). بی آن، مثل پیش تنها از همان خط می‌آید.
 - **داده:** [citation_forms_dena_libraries_step14_559.php](../database/data/citation_forms_dena_libraries_step14_559.php) ۸۱ شکل `page_text` دنا می‌سازد: نام‌ها از شکل‌های عمومی همان فهرست، و `{volumes, pairs_after_name, volume_first, line_library}`. فهرست دانشگاه `volumes_in` مشکات را هم دارد. شمار سنجش هر کتابخانه کنار آن یادداشت شده است. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DenaLineCatalogueTest`.
+
+### گام ۱۴.۵۶۲: کلید «series@city|library» در `line_library`
+- **[BibliographyLinks](../app/Support/BibliographyLinks.php):**
+  - `lineLibraries()` کلیدهای `line_library` شکل‌های منبعِ ارجاع‌دهنده را، فشرده با `tightKey`، به کد فهرست نگاه می‌دارد.
+  - `contextual()` نام هر کلیدِ دارای «@» را، از بلند به کوتاه، با `\s*` میان حرف‌ها پیش از `contextual.names` («ف») در الگو می‌گذارد.
+  - `lineLibraryLink()` نام خوانده‌شده را می‌گیرد. اگر آن نام «ف» نباشد، کلید «نام@شهر|کتابخانه» جسته می‌شود. «ف» تنها با کلید بی‌نام خوانده می‌شود.
+- **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
+- **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
+
