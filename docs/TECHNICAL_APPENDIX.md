@@ -16844,3 +16844,27 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (کپی محلی، با منچستر):** خشک «create: 4790 copies (1806 under existing works, 2984 under new works, 2834 works)». اجرا «4790 copies made» در ۴ دقیقه و ۲۲ ثانیه. خشک دوم «4790 unchanged». کمبریج در کپی ماند.
 - **لوگو:** `../fahares-sources/library-logos/cambridge.png` از `https://assets.webplatform.apps.cam.ac.uk/v1-latest/images/logo/ucam-logo-colour-text-black.svg`، با Chrome بی‌سر به PNG شفاف و سپس بریده، ۱۴۰۰×۲۹۱ (اصل در `originals/cambridge-dl/`).
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-cambridge.json --dry-run < /dev/null` و بی آن. این اجرا حدود ۵ دقیقه یا بیشتر طول می‌کشد، پس با `--wait` در پس‌زمینه اجرا شود.
+
+### گام ۱۴.۵۴۳: کتابخانۀ بریتانیا (`fihrist-bl.json`)
+- **پرونده‌ها و کتابخانه:**
+  - `../fahares-sources/fihrist/bl/` (۳٬۱۸۳ XML)، `bl-latin-titles.tsv` و `-fa.tsv`، و `overrides-bl.tsv` (۸۷۸ سطر).
+  - کتابخانه: `uk-london-british-library`، «بریتیش لایبرری»، لندن، «کتابخانۀ بریتانیا (بریتیش لایبرری)».
+  - شماره‌ها همان‌گونه‌اند که هست، مانند «Delhi Persian 119/5»، «IO Islamic 3716» و «Or 4111/4»، و همه یکتا هستند.
+- **`parse_tei.py`:** `hijri()` و تاریخ میلادی اکنون `calendar` را با یا بی «#» می‌پذیرند. سال هجری از ۱۰۶ به ۲٬۴۸۴ رسید، و خروجی کینگز، ایتون و وادهام بی‌تغییر ماند. با `--parents`، ۵٬۵۱۰ قلم آمد.
+- **عنوان لاتین (۱٬۷۸۶):**
+  - **`split_latin.py`:** ۹۸ سطرِ `jpr` (فارسی یهودی به خط عبری) و `en` و دیگر زبان‌ها توضیح ساده گرفتند.
+  - **سه زیرعامل (Sonnet):** ۱٬۶۸۸ سطر را پیش‌نویس کردند.
+  - **`merge_bl.py`:** سطرهایی را که هیچ آگاهی ندارند (۸۱۶) بیرون می‌آورد. در `overrides-bl.tsv`، قلم خالیِ جلدی که دیگر قلم‌هایش وصف شده‌اند `skip` شد (۵۸۸). نخستین قلم جلدی که سراسر خالی است `untitled` شد (۲۲۸)، و قلم‌های دیگرش `skip`.
+- **`build.sh`:** کمبریج به نقشۀ کلید رفت. `site-copies.tsv` از کپی محلی، با کمبریج، ۱۰٬۴۹۶ نسخه دارد.
+- **تطبیق:**
+  - **زیر اثر موجود (۱٬۷۸۳):** ۱٬۲۵۳ کلید، ۲۹۱ عنوان و مؤلف، ۸۷ تنها عنوان، ۴۳ عنوانِ اثرِ بی‌مؤلفِ سایت، ۴۲ واژه‌ها، ۱۵ دیگر و ۵۲ دستی.
+  - **زیر اثر تازه (۳٬۱۳۹، در ۲٬۷۵۷ اثر):** ۱٬۴۷۵ بی‌همتا، ۸۹۵ توضیح، ۲۹۹ مؤلف دیگر، ۲۲۸ بی‌عنوان، ۱۴۹ چندنامزدی، ۸۵ عنوانِ عام و ۸ دستی.
+- **کلید نادرست از مجموعه‌های پیشین:**
+  - **`new`:** Delhi Persian 95A/9 «دعای آدم»، Delhi Persian 498/15 و IO Islamic 4018 «رقعات»، IO Islamic 3735 و 3845، Or 6477 و Or 16218 «تاریخ رشیدی»، و Or 4111/4 «دعا».
+  - IO Islamic 3716 و Or 10948 ← `moxtar-name-v28-1113` «مختارنامۀ» عطار.
+  - RSPA 20 ← `farhang-e-jahangiri-v23-1830`.
+  - این کلیدها با نسخه‌ای از مجموعۀ پیشین به اثری توضیحی رسیده بودند.
+- **`strict_near.py`:** ۷۳ نامزد آمد و ۴۹ پذیرفته شد، از جمله «جلاء العیون» (۲)، «گرشاسب‌نامه» (۲)، «روشنایی‌نامه»، «دیوان ناصرخسرو»، سه مثنوی سلطان ولد، «هیلاج‌نامه» و «ظفرنامۀ شاه‌جهانی». ۲۴ نامزد که تنها پاره‌ای از نام مؤلفشان یکی بود رد شدند، از جمله هفت «دیوان» و «قصائد»، «سراجيّه»، «حکمنامه» (۲)، «شرح قصیدۀ برده» (۲) و «دليل العارفين» (۲).
+- **تمرین (کپی محلی، با کمبریج):** خشک «create: 4922 copies (1783 under existing works, 3139 under new works, 2757 works)». اجرا «4922 copies made». خشک دوم «4922 unchanged». بریتیش لایبرری در کپی ماند.
+- **لوگو:** `../fahares-sources/library-logos/bl.png` از SVG درون صفحۀ نخست bl.uk (`aria-label="British Library Logo"`، اصل در `originals/bl-dl/bl-logo.svg`)، با Chrome بی‌سر به PNG شفاف و سپس بریده، ۱۸۸×۴۹۸.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run --wait` در پس‌زمینه: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-bl.json --dry-run < /dev/null` و بی آن.
