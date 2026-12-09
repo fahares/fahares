@@ -153,7 +153,9 @@ html[data-edit-mode] .suggest-btn.is-on {
     /* a printed book's leaf (the source page text): whiter than the surface, its shade warm */
     --sheet: #FFFDF8;
     --sheet-shade: 74, 52, 24;
-    --bg-page: #F4EFE4;
+    /* the page itself: a recycled-paper tile (scripts/dev/paper-texture, step 14.581) on a lighter ground */
+    --bg-page: #FAF7F0;
+    --paper-texture: url('/images/paper/recycled.webp');
     --text-primary: #1F2238;
     --text-secondary: #575C7A;
     --card-bg: #FFFFFF;
@@ -175,6 +177,7 @@ html[data-edit-mode] .suggest-btn.is-on {
     --sheet: #24201B;
     --sheet-shade: 0, 0, 0;
     --bg-page: #171411;
+    --paper-texture: url('/images/paper/recycled-night.webp');
     --text-primary: #EDE6D8;
     --text-secondary: #A89E8E;
     --card-bg: #211C18;
@@ -200,11 +203,11 @@ body {
     box-shadow: 0 0 20px rgba(223, 191, 136, 0.15);
 }
 
-/* Subtle Parchment texture simulation */
+/* The public pages' ground: a sheet of recycled paper (the texture's 30% strength is baked into the tile) */
 .bg-parchment-pattern {
     background-color: var(--bg-page);
-    background-image: radial-gradient(rgba(179, 138, 80, 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image: var(--paper-texture);
+    background-repeat: repeat;
 }
 
 /* Incipit & Explicit manuscript quote box */

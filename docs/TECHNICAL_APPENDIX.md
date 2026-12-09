@@ -17590,3 +17590,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
   - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
   - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+### گام ۱۴.۵۸۱: زمینۀ کاغذی
+- **کاشی‌ها:** [scripts/dev/paper-texture](../scripts/dev/paper-texture) با numpy و Pillow کاشی‌ها را در `public/images/paper/` می‌سازد: `recycled.webp` و `recycled-night.webp`.
+  - نویزها با FFT ساخته می‌شوند، پس خودبه‌خود تکرارپذیرند. الیاف و ذره‌ها هر کدام در ۹ جای جابه‌جا کشیده می‌شوند تا از لبۀ کاشی بگذرند.
+  - همه‌چیز در ۳ برابر اندازه کشیده و سپس کوچک می‌شود. بذرها ثابت‌اند، پس اجرای دوباره همان کاشی را می‌سازد.
+  - `--opacity` شدت را در آلفا می‌گذارد (پیش‌فرض ۰٫۳). `--all` گونۀ الیاف‌دار صفحۀ نمونه را هم می‌سازد. ساخت هر کاشی حدود یک دقیقه است.
+- **CSS:** در [app.css](../resources/css/app.css):
+  - `--bg-page` در روز ‎#FAF7F0‎ شد.
+  - متغیر تازۀ `--paper-texture` برای روز و شب کاشی خودش را دارد.
+  - `.bg-parchment-pattern`، کلاس `<body>` در `layouts/app`، به‌جای نقطه‌های شعاعی پیشین این کاشی را تکرار می‌کند.
+  - `--paper` (کلاس `bg-paper`) دست نخورد.
