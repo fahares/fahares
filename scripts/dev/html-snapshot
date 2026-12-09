@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# The HTML of a set of the site's pages on the local production copy (fahares_prod), one file per address, to compare
+# before and after a change that must not alter the Persian site (backlog item 138, docs/plans/i18n-arabic.md).
+#
+#   scripts/dev/html-snapshot <out-dir> [paths-file]     this checkout's pages into <out-dir>
+#   diff -r <before-dir> <after-dir>                     nothing printed means the pages are the same
+#
+# Take «before» in a checkout of the base commit and «after» in the changed one; both must be under the main checkout,
+# the only folder the container sees. The default paths are scripts/dev/html-snapshot.paths. Each address is asked in a
+# process of its own, with an array cache and session. It only reads, but for a search with q=, which adds a row to the
+# copy's search log. Other sessions change the copy and the search index meanwhile: take the two snapshots one after
+# the other, and read what differs (a count that moved is theirs; the home page's example searches are random).
+set -euo pipefail
+out="${1:?usage: html-snapshot <out-dir> [paths-file]}"
+top="$(git rev-parse --show-toplevel)"
+paths="${2:-$top/scripts/dev/html-snapshot.paths}"
+main="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
+case "$top/" in
+    "$main"/*) rel="${top#"$main"}" ;;
+    *) echo "this checkout ($top) is not under $main" >&2; exit 2 ;;
+esac
+workdir="/var/www/html$rel"
+mkdir -p "$out"
+n=0
+while IFS= read -r path; do
+    [[ -z "$path" || "$path" == \#* ]] && continue
+    n=$((n + 1))
+    first="$path"
+    file="$(printf '%02d' "$n")$(echo "$path" | tr -c 'A-Za-z0-9\n' '_' | cut -c1-60).html"
+    docker exec -e DB_DATABASE="${SNAPSHOT_DB:-fahares_prod}" -e CACHE_STORE=array -e SESSION_DRIVER=array -e APP_DEBUG=false \
+        "${FAHARES_APP_CONTAINER:-fahares_app}" php "$workdir/scripts/dev/html-snapshot.php" "$workdir" "$path" > "$out/$file" 2>&1 || true
+    # a record's address without its slug moves to the full one: keep the move, and take the page it leads to as well
+    to="$(sed -n '2s/^Location: //p' "$out/$file")"
+    if [[ "$path" == "$first" && "$(head -n 1 "$out/$file")" == "status: 301" && "$to" == http* ]]; then
+        echo "$(head -n 1 "$out/$file")  $path"
+        path="/$(echo "$to" | cut -d/ -f4-)"
+        docker exec -e DB_DATABASE="${SNAPSHOT_DB:-fahares_prod}" -e CACHE_STORE=array -e SESSION_DRIVER=array -e APP_DEBUG=false \
+            "${FAHARES_APP_CONTAINER:-fahares_app}" php "$workdir/scripts/dev/html-snapshot.php" "$workdir" "$path" > "$out/${file%.html}_page.html" 2>&1 || true
+        echo "$(head -n 1 "$out/${file%.html}_page.html")  → $path"
+        continue
+    fi
+    echo "$(head -n 1 "$out/$file")  $path"
+done < "$paths"

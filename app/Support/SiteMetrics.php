@@ -90,7 +90,7 @@ class SiteMetrics
     {
         $lines = [];
         $day = self::today();
-        $route = $request->route()?->getName();
+        $route = Locales::routeName($request->route());
         // from the start of PHP (public/index.php), or else from when the request came
         $start = defined('LARAVEL_START') ? LARAVEL_START : (float) $request->server('REQUEST_TIME_FLOAT', 0);
         if ($route && $start > 0) {
