@@ -17140,3 +17140,30 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - رد شمارۀ گرفته‌شده و «شمارۀ فنخا درست است».
   - کنار ماندن نسخه‌ای که شماره‌اش عوض شده است.
 - **اجرا در پروداکشن، پس از انتشار:** با تأیید کاربر، پشتیبان و سپس `scripts/dev/prod-run item64-shelfmarks -- 'php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`. این فرمان فقط ۲۰۹ سطر `manuscript_reviews` می‌سازد.
+
+### گام ۱۴.۵۶۱: `notes`، `note_links`، `recent_views`، `NotesController` و `<x-quick-note>`
+- **migration ‏`2026_12_09_200001`:**
+  - `notes`: `user_id`، `title` (اختیاری، ۲۰۰)، `body` (متن ساده تا ۲۰٬۰۰۰ نویسه)، `pinned`.
+  - `note_links`: `note_id`، `user_id` (کاربرِ یادداشت، برای یافتن یادداشت‌های خواننده روی یک رکورد)، `linkable_type`/`linkable_id`، `page` (مانند `bookmarks`)، `title`، `origin` (`manual` یا `text`) و `url` (نشانی‌ای که پیوند `text` از آن خوانده شد). کلید یکتا روی (یادداشت، نوع، شناسه، صفحه).
+  - `recent_views`: (`user_id`، `viewable_type`، `viewable_id`، `page`) یکتا، با `title` و `viewed_at`.
+  - هر نشانی که یادداشت داشت به یک `note` با پیوند `manual` به همان رکورد بدل می‌شود. سپس ستون `bookmarks.note` برداشته می‌شود.
+- **`App\Support\RecordUrl`:** نشانی‌های سایت در یک متن را می‌یابد: میزبان `app.url`، میزبانی که صفحه از آن خدمت می‌گیرد، و `fahares.net`. سپس آن‌ها را به رکورد بازمی‌گرداند: `/manuscripts|works|people|libraries/{id}…`، `/sources/{code}/{vol}/page/{n}` (`SourceVolume` با page) و `/sources/{code}/{vol}/{key}` (`SourceItem`).
+- **`Note`:**
+  - `syncTextLinks()`: پس از هر ذخیرۀ متن، پیوندهای `text` را از نو می‌سازد، حداکثر ۳۰ تا. پیوند `manual` دست نمی‌خورد.
+  - `html()`: متن را escape می‌کند و شکست سطرها را نگه می‌دارد. نشانیِ پیوندخورده به برچسب `.desk-chip` با عنوان رکورد بدل می‌شود و نشانی دیگر پیوند `nofollow` می‌شود.
+  - `heading()`: عنوان یادداشت، یا سطر نخست آن با عنوان رکوردها به‌جای نشانی‌ها.
+  - `toDesk()`: آنچه اسکریپت‌های صفحه می‌خوانند.
+- **مسیرها (با `auth`، زیر `/my/desk`):**
+  - `GET notes/for?type=&id=&page=`: ده یادداشت آخر کاربر روی یک رکورد و شمار آن‌ها.
+  - `GET notes/picker?q=`: ۱۵ بازدید اخیر و ۱۵ نشان از روی عنوانِ نگه‌داشته، بی بار کردن رکورد.
+  - `GET notes/export.txt`.
+  - `POST notes` (با `link` اختیاری).
+  - `PATCH` و `DELETE notes/{note}`.
+  - `POST notes/{note}/links` و `DELETE notes/{note}/links/{link}`.
+  - `DELETE recent`.
+  - یادداشت کاربر دیگر پاسخ ۴۰۴ می‌گیرد.
+- **`DeskController::index`** سه زبانه دارد (`?tab=notes|bookmarks|recent`). نشانی‌های پیشین با `type`، `folder` یا `sort` به زبانۀ نشان‌ها می‌روند. پیوندهای ۳۰ یادداشت هر صفحه با `morphWith` بار می‌شوند و عنوان‌هایشان تازه می‌شود. شمار یادداشت‌های رکوردهای نشان‌شده با یک پرس‌وجوی گروهی گرفته می‌شود. «اخیر» ۱۰۰ ردیف را با `morphWith` بار می‌کند.
+- **`<x-bookmark>`:** پنجرۀ کوچکش اکنون فقط پوشه دارد. دکمۀ «یادداشت» رخداد `quick-note` را می‌فرستد. خود مؤلفه `[data-desk-context]` را می‌نویسد و `RecentView::record()` را صدا می‌زند (یک upsert، و در یک بار از هر ۲۰ بار هرس به ۲۰۰ ردیف). بار تازۀ صفحۀ رکورد: یک شمارش روی `note_links_user_record` و یک upsert.
+- **`<x-quick-note>`** در layout برای کاربر واردشده می‌آید. تا باز نشود پرس‌وجویی نمی‌فرستد. کلید آن `KeyN` است، تا با چیدمان فارسی صفحه‌کلید هم کار کند، و در فیلدهای نوشتنی کار نمی‌کند. پیش‌نویس در `localStorage` و برای هر رکورد جدا نگه داشته می‌شود.
+- **ادغام:** `Bookmark::moveToTarget` اکنون `NoteLink::moveToTarget` و `RecentView::moveToTarget` را هم صدا می‌زند. یادداشتی که به هر دو رکورد پیوند داشت یکی را نگه می‌دارد. از دو بازدید، تاریخ دیرتر می‌ماند.
+- **آزمون‌ها:** `tests/Feature/DeskNotesTest.php` (۷). `BookmarksTest` بی یادداشت نشان به‌روز شد. پیش‌نمایش روی `fahares_prod` با کاربر آزمایشی انجام شد. تبدیل یادداشت نشان با rollback و migrate دوباره آزموده شد. جدول‌ها و کاربر سپس از کپی برداشته شدند.

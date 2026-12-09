@@ -834,6 +834,8 @@
 
     {{-- the edit mode's editor of the columns outside the record pages' registry (backlog item 67, phase 3) --}}
     @auth
+        {{-- the desk's quick note, on every page (step 14.561) --}}
+        <x-quick-note />
         @if(\App\Support\EditMode::allowed(auth()->user()))<x-edit.inline-desk />@endif
     @endauth
     @stack('scripts')

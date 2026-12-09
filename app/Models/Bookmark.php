@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * A record or a source page a user keeps on their «میز کار» (step 14.551, backlog item 101). Private to the user.
- * A source page is its volume with `page`; every other kind has `page` 0.
+ * A source page is its volume with `page`; every other kind has `page` 0. The kinds and their rows below serve the
+ * desk's notes and recent views too (step 14.561); a bookmark's note became a linked note then.
  */
 class Bookmark extends Model
 {
@@ -127,8 +128,8 @@ class Bookmark extends Model
     }
 
     /**
-     * Moves the bookmarks of a merged record to the record it went into. A user who had both keeps one, with
-     * both notes. Called where the merge records its redirect.
+     * Moves the bookmarks, note links and recent views of a merged record to the record it went into. A user who
+     * had both bookmarks keeps one, with its folder. Called where the merge records its redirect.
      */
     public static function moveToTarget(string $redirectType, int $sourceId, int $targetId): void
     {
@@ -145,11 +146,12 @@ class Bookmark extends Model
 
                 continue;
             }
-            $kept->update([
-                'note' => implode("\n\n", array_filter([$kept->note, $bookmark->note !== $kept->note ? $bookmark->note : null])) ?: null,
-                'folder' => $kept->folder ?? $bookmark->folder,
-            ]);
+            if (! $kept->folder && $bookmark->folder) {
+                $kept->update(['folder' => $bookmark->folder]);
+            }
             $bookmark->delete();
         }
+        NoteLink::moveToTarget($class, $sourceId, $targetId);
+        RecentView::moveToTarget($class, $sourceId, $targetId);
     }
 }
