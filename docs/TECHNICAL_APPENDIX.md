@@ -17375,6 +17375,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
 
+### گام ۱۴.۵۶۷: گزینۀ `volume_map` شکل ارجاع
+- **[BibliographyLinks::link](../app/Support/BibliographyLinks.php):** اگر شکل ارجاع `volume_map` داشته باشد (`{"12": [9], "13": [10, 11, 12]}`)، عدد ارجاع شده کلید این جدول است. این عدد در ترتیب پیش‌فرض عدد دوم است، و با `volume_first` عدد اول.
+  - از جلدهای آن کلید، تنها جلدی پذیرفته می‌شود که صفحه را دارد. مرز صفحه‌ها از `viewer`، `text` یا `plain` منبع می‌آید.
+  - اگر هیچ جلدی یا بیش از یک جلد صفحه را داشته باشد، چیزی خوانده نمی‌شود.
+  - شمارۀ جلد خود منبع در این حالت به کار نمی‌رود.
+  - «همان‌جا» پس از آن هم همین‌گونه خوانده می‌شود.
+- **[CitationForms::READING](../app/Sources/CitationForms.php):** `volume_map` افزوده شد.
+- **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
+- **آزمون:** `CitationVolumeMapTest`.
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، به تأیید کاربر «بله، بفرست و اجرا کن»):**
+  - **برگه‌ها:** ۲۲:۰۵، پیش از انتشار. ۹۲۱ پرونده رفت و دور دوم «missing 0 of 1841» داد.
+  - **پشتیبان:** پس از استقرار `2cf27f3d`، ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_565_sources_volumes_before.json` (md5 `82bfff6acfd5b8e9e3c00837822e7ad7`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 1» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ برگۀ مشترک پاکستان دارند، و `mushtarak-pakistan/v05/p0609.webp` پاسخ ۲۰۰ داد.
+
 ### گام ۱۴.۵۶۸: رشته‌های صفحۀ نسخه و جزءهای مشترک
 
 - **قالب‌ها:** `manuscripts/show`، `works/partials/copy-filters`، `list-stats/panel` و جزءهای `suggest/*`، `source/*`، `manuscript-*`، `work-*`، `record-relations`، `record-history`، `contributors`، `date-conflict-note`، `bookmark`، `web-push`، `visit-count`، `library-logo`، `search/list-tools`، `ui/machine-badge`، `ui/source-text`، `edit/pencil`، `password-toggle`.
@@ -17409,17 +17424,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
-### گام ۱۴.۵۶۷: گزینۀ `volume_map` شکل ارجاع
-- **[BibliographyLinks::link](../app/Support/BibliographyLinks.php):** اگر شکل ارجاع `volume_map` داشته باشد (`{"12": [9], "13": [10, 11, 12]}`)، عدد ارجاع شده کلید این جدول است. این عدد در ترتیب پیش‌فرض عدد دوم است، و با `volume_first` عدد اول.
-  - از جلدهای آن کلید، تنها جلدی پذیرفته می‌شود که صفحه را دارد. مرز صفحه‌ها از `viewer`، `text` یا `plain` منبع می‌آید.
-  - اگر هیچ جلدی یا بیش از یک جلد صفحه را داشته باشد، چیزی خوانده نمی‌شود.
-  - شمارۀ جلد خود منبع در این حالت به کار نمی‌رود.
-  - «همان‌جا» پس از آن هم همین‌گونه خوانده می‌شود.
-- **[CitationForms::READING](../app/Sources/CitationForms.php):** `volume_map` افزوده شد.
-- **داده:** [citation_forms_monzavi_step14_567.php](../database/data/citation_forms_monzavi_step14_567.php) ۱۲ شکل `page_text` منزوی می‌سازد، با گزینۀ `{volumes}`، یعنی صفحه پیش از جلد. شکل «طبقات» `volume_map` را از `bibliography.sources.tabaqat.earlier.old.centuries` می‌گیرد.
-- **آزمون:** `CitationVolumeMapTest`.
-- **اجرای تولید (۱۸ آذر ۱۴۰۵، به تأیید کاربر «بله، بفرست و اجرا کن»):**
-  - **برگه‌ها:** ۲۲:۰۵، پیش از انتشار. ۹۲۱ پرونده رفت و دور دوم «missing 0 of 1841» داد.
-  - **پشتیبان:** پس از استقرار `2cf27f3d`، ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_565_sources_volumes_before.json` (md5 `82bfff6acfd5b8e9e3c00837822e7ad7`).
-  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 1» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
-  - **وارسی در fahares.net:** صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ برگۀ مشترک پاکستان دارند، و `mushtarak-pakistan/v05/p0609.webp` پاسخ ۲۰۰ داد.
