@@ -17688,14 +17688,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
 - **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
 
-### گام ۱۴.۵۸۷: `rich()` در فرم اعلان
-- در `x-data` فرم `admin/announcements/edit`، تابع `rich(s)` متن را با `textContent` و `innerHTML` یک `div` می‌گریزاند، سپس همان الگوی `AnnouncementText::LINK` را به `<a>` با `target="_blank"` و کلاس `underline text-cinnabar` بدل می‌کند.
-- پیش‌نمایش پست کانال برای متن تلگرام و متن اعلان، `x-html="rich(…)"` را به‌جای `x-text="plain(…)"` به کار می‌برد. `plain()` فقط برای شمار نویسه می‌ماند.
-
 ### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
 - **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
 - **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
+
+### گام ۱۴.۵۸۷: `rich()` در فرم اعلان
+- در `x-data` فرم `admin/announcements/edit`، تابع `rich(s)` متن را با `textContent` و `innerHTML` یک `div` می‌گریزاند، سپس همان الگوی `AnnouncementText::LINK` را به `<a>` با `target="_blank"` و کلاس `underline text-cinnabar` بدل می‌کند.
+- پیش‌نمایش پست کانال برای متن تلگرام و متن اعلان، `x-html="rich(…)"` را به‌جای `x-text="plain(…)"` به کار می‌برد. `plain()` فقط برای شمار نویسه می‌ماند.
+
 ### گام ۱۴.۵۸۹: `TextAnchor::locate`، `NotesController::reanchor` و `NoteReviewController::suggest`
 - **`TextAnchor::locate($quote, $text, $prefix, $suffix)`:**
   - جای تکه را به‌صورت `[start, end)` در متن تاشده برمی‌گرداند. `found()` همین را به کار می‌برد.
