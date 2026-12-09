@@ -17650,22 +17650,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `.bg-parchment-pattern`، کلاس `<body>` در `layouts/app`، به‌جای نقطه‌های شعاعی پیشین این کاشی را تکرار می‌کند.
   - `--paper` (کلاس `bg-paper`) دست نخورد.
 
-### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
-- **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
-- **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
-
-### گام ۱۴.۵۹۰: شکل‌های ارجاع فهرست مسجد اعظم؛ `volumeOfColumn`
-- **داده:** [citation_forms_masjid_azam_step14_590.php](../database/data/citation_forms_masjid_azam_step14_590.php) دو شکل `page_text` می‌سازد، برای `monzavi-nuskhe` و `catalogue-0305e021af80`. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **`BibliographyLinks::volumeOfColumn()`، شاخۀ `viewer`:**
-  - اگر شمار جلدهای بازه‌دار کمتر از `volumes` باشد، null برمی‌گرداند.
-  - در غیر این صورت جلد را تنها وقتی برمی‌گرداند که فقط یک جلد صفحه را در بر بگیرد.
-- **آزمون:** `DhariaLibraryCatalogueTest::test_a_bare_page_needs_every_volume_ranged`.
-
-### گام ۱۴.۵۹۲: شکل‌های ارجاع «دانشگاه» در الذریعه و فهرست مطهری
-- **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
-
 ### گام ۱۴.۵۸۲: یادداشت عمومی (`notes.public_status`) و `NoteReviewController`
 - **migration ‏`2026_12_10_100001`:**
   - به `notes` این ستون‌ها افزوده شد: `public_status` (تهی، `pending`، `published` یا `rejected`؛ نمایه‌دار)، `credit_name`، `held_credit_name`، `published_at`، `reviewed_by`، `reviewed_at` و `review_note`.
@@ -17685,3 +17669,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نشان یادداشت دیگران `desk-mark--public` است.
   - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
 - **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
+
+### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
+- **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
+- **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
+
+### گام ۱۴.۵۹۰: شکل‌های ارجاع فهرست مسجد اعظم؛ `volumeOfColumn`
+- **داده:** [citation_forms_masjid_azam_step14_590.php](../database/data/citation_forms_masjid_azam_step14_590.php) دو شکل `page_text` می‌سازد، برای `monzavi-nuskhe` و `catalogue-0305e021af80`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **`BibliographyLinks::volumeOfColumn()`، شاخۀ `viewer`:**
+  - اگر شمار جلدهای بازه‌دار کمتر از `volumes` باشد، null برمی‌گرداند.
+  - در غیر این صورت جلد را تنها وقتی برمی‌گرداند که فقط یک جلد صفحه را در بر بگیرد.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_a_bare_page_needs_every_volume_ranged`.
+
+### گام ۱۴.۵۹۲: شکل‌های ارجاع «دانشگاه» در الذریعه و فهرست مطهری
+- **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
