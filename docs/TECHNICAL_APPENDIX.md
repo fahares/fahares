@@ -17452,3 +17452,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - آغاز و انجام در مرورگر با زیرترتیب مشترکِ بیشینۀ واژه‌ها با ستون نخست سنجیده می‌شوند (حداکثر ۴۰۰ واژه).
   - فهرست افزودن، تا ۳۰۰ نسخۀ دیگرِ اثرِ ستون نخست را دارد.
 - **آزمون‌ها:** `tests/Feature/DeskToolsTest.php` (۴).
+
+### گام ۱۴.۵۷۵: اشتراک پروژه (`share_token`، `published_at`) و `ListsController`
+- **migration ‏`2026_12_09_600001`:** به `projects` این ستون‌ها افزوده شد: `share_token` (۴۰، یکتا)، `published_at` (نمایه‌دار)، `public_name` (۱۵۰) و `share_notes`.
+- **`PATCH /my/desk/projects/{project}/share`** (`ProjectsController::share`):
+  - `link`: نشانه‌ای ۳۲ نویسه‌ای با `Str::random` می‌سازد یا برمی‌دارد.
+  - `public`: `published_at` را می‌گذارد یا برمی‌دارد. اگر `public_name` تهی باشد، نام حساب جایش می‌نشیند.
+  - `notes` و `public_name` را هم می‌گیرد.
+  - پروژۀ دیگری ۴۰۴ می‌دهد.
+- **مسیرهای عمومی:**
+  - `GET /lists`: فهرست‌های منتشرشده، تازه‌تر نخست. شمار موردها، اگر یادداشت‌ها پنهان باشند، تنها نشان‌ها را می‌شمارد.
+  - `GET /lists/{project}`: تنها اگر منتشر شده باشد.
+  - `GET /shared/{token}`: `noindex, nofollow`. نشانه‌ای کوتاه‌تر از ۲۰ نویسه ۴۰۴ می‌دهد.
+  - فهرست منابع هر دو: `…/bibliography.{txt|bib|ris}`.
+- **`ProjectsController::rows($project, shared: true)` و `bibliographyFile(…, shared: true)`:**
+  - یادداشت‌ها را تنها با `share_notes` می‌آورند، و بی پروژه‌های دیگرشان، تاریخ ویرایش و سنجاق.
+  - `status` نشان را تهی می‌کنند.
+  - رکوردهای پیوندهای یادداشت تنها با `share_notes` در فهرست منابع می‌آیند.
+- **آزمون‌ها:** `tests/Feature/DeskSharingTest.php` (۲).
+
