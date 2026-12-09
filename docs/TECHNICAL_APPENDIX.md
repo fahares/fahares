@@ -17295,6 +17295,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ادغام:** `Bookmark::moveToTarget` اکنون `NoteLink::moveToTarget` و `RecentView::moveToTarget` را هم صدا می‌زند. یادداشتی که به هر دو رکورد پیوند داشت یکی را نگه می‌دارد. از دو بازدید، تاریخ دیرتر می‌ماند.
 - **آزمون‌ها:** `tests/Feature/DeskNotesTest.php` (۷). `BookmarksTest` بی یادداشت نشان به‌روز شد. پیش‌نمایش روی `fahares_prod` با کاربر آزمایشی انجام شد. تبدیل یادداشت نشان با rollback و migrate دوباره آزموده شد. جدول‌ها و کاربر سپس از کپی برداشته شدند.
 
+### گام ۱۴.۵۶۲: کلید «series@city|library» در `line_library`
+- **[BibliographyLinks](../app/Support/BibliographyLinks.php):**
+  - `lineLibraries()` کلیدهای `line_library` شکل‌های منبعِ ارجاع‌دهنده را، فشرده با `tightKey`، به کد فهرست نگاه می‌دارد.
+  - `contextual()` نام هر کلیدِ دارای «@» را، از بلند به کوتاه، با `\s*` میان حرف‌ها پیش از `contextual.names` («ف») در الگو می‌گذارد.
+  - `lineLibraryLink()` نام خوانده‌شده را می‌گیرد. اگر آن نام «ف» نباشد، کلید «نام@شهر|کتابخانه» جسته می‌شود. «ف» تنها با کلید بی‌نام خوانده می‌شود.
+- **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
+- **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
+
 ### گام ۱۴.۵۶۴: `projects`، `project_items`، `bookmarks.status`، `ProjectsController` و `DeskCitation`
 - **migration ‏`2026_12_09_300001`:**
   - `projects`: `user_id`، `title` (۱۲۰؛ یکتا برای هر کاربر)، `description`.
@@ -17346,10 +17354,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
 - **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
 - **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.
-### گام ۱۴.۵۶۲: کلید «series@city|library» در `line_library`
-- **[BibliographyLinks](../app/Support/BibliographyLinks.php):**
-  - `lineLibraries()` کلیدهای `line_library` شکل‌های منبعِ ارجاع‌دهنده را، فشرده با `tightKey`، به کد فهرست نگاه می‌دارد.
-  - `contextual()` نام هر کلیدِ دارای «@» را، از بلند به کوتاه، با `\s*` میان حرف‌ها پیش از `contextual.names` («ف») در الگو می‌گذارد.
-  - `lineLibraryLink()` نام خوانده‌شده را می‌گیرد. اگر آن نام «ف» نباشد، کلید «نام@شهر|کتابخانه» جسته می‌شود. «ف» تنها با کلید بی‌نام خوانده می‌شود.
-- **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
-- **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
