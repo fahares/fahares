@@ -1,0 +1,70 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-london-wellcome-collection",
+  "name": "مجموعۀ ولکام",
+  "city": "لندن",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ مجموعۀ ولکام"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Or. 43",
+   "folios": 78,
+   "lines": 20,
+   "script_names": "نسخ",
+   "copy_date_raw": "1100م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4055",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4055",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4055",
+    "shelfmark": "Or. 43",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7774",
+    "author_key": "person_f4928",
+    "title": "Kitāb Taysīr al-Wuṣūl ʾilā tafsīr al-fuṣūl li-ʾAbuqrāṭ",
+    "author": "ʿAli bin Ṭāhir al-Ṭabīb al-Sinǧārī علي بن طاهر الطبيب السنجاري",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the Wellcome Library.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 5b; the beginning of each Book is as follows: Bk 1: 6a; Bk 2: 13b; Bk 3: 25b; Bk 4 34a; Bk 5: 49b; Bk 6: 61b; Bk 7: 69b."
+    ],
+    "bibliography": [
+     "Iskandar, A. Z, A catalogue of Arabic manuscripts on medicine and science in the Wellcome Historical Medical Library 1967, p.p. 202-03."
+    ],
+    "extent": "78 leaves (ff. 1a-78b; a table of contents is in 1a-4a)",
+    "layout": "One column with 20 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "Produced around 1100.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "کتاب تیسیر الوصول إلی تفسیر الفصول لأبقراط",
+    "author_name": "علی بن طاهر الطبیب السنجاری",
+    "language": "عربی",
+    "transliteration": "kitāb taysīr-ul wuṣūl ’ilā tafsīr-il fuṣūl li-’abuqrāṭ",
+    "key": "fihrist:work_7774",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}

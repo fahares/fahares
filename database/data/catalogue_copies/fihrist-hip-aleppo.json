@@ -1,0 +1,72 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "sy-aleppo-mahad-al-turath",
+  "name": "معهد التراث العلمی العربی",
+  "city": "حلب",
+  "country": "سوریه",
+  "full_name": "معهد التراث العلمی العربی، دانشگاه حلب"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "5",
+   "folios": 27,
+   "lines": 21,
+   "script_names": "مغربی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4029",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4029",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4029",
+    "shelfmark": "5",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7755",
+    "author_key": "person_f3341",
+    "title": "Commentary on the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Maʿhad al-turāṯ alʿilmī al-ʿarābī.",
+     "The front matter attributes the text to Palladius (fl. C. 6th century) although recent scholarship contests that (see Pormann et al, 2018). It contains commentaries on the following aphorisms:: 1, 4, 9, 11, 12, 14, 16 and 17; II: 1 and 2, 9, 15, 19."
+    ],
+    "bibliography": [
+     "t, Hinrich, Palladius on the Hippocratic Aphorisms, The Libraries of the Neoplatonists 2007, pp. 385-397"
+    ],
+    "extent": "27 folios",
+    "layout": "One column with 21 lines per page.",
+    "hands": [
+     "The text is written in Maghribi."
+    ],
+    "origin": "The copy is undated",
+    "provenance": [
+     "The provenance of the manuscript is unknown. Lebanese physician and historian of medicine Sami Haddad purchased it in 1935."
+    ],
+    "source": "Biesterfeldt, Hinrich, Palladius on the Hippocratic Aphorisms, The Libraries of the Neoplatonists 2007,",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط المنسوب إلی فلاذیوس",
+    "author_name": "منسوب إلی فلاذیوس",
+    "language": "عربی",
+    "transliteration": "commentary on ṯe hippocratic aphorisms",
+    "key": "fihrist:work_7755",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}

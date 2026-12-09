@@ -1,0 +1,61 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "km-mraashy-2",
+  "name": "مرعشی",
+  "city": "قم",
+  "country": "ایران",
+  "full_name": "کتابخانۀ آیت‌الله مرعشی نجفی"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "6617/1",
+   "folios": 230,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "1091ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4033",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4033",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4033",
+    "shelfmark": "6617",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20538",
+    "author_key": "person_81975562",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. The manuscript contains four works.",
+    "notes": [
+     "Original manuscript in Grand Ayatollah Mar'aši Nağafī Public Library.",
+     "This item contains Abd al-Latif al-Baghdadi's commentary on the Aphorisms in ff. 1a-132b."
+    ],
+    "bibliography": [
+     "Ḥusaynī Aškiwarī 1994, xvii. 187–8"
+    ],
+    "extent": "230 leaves (ff. 1a-230b)",
+    "layout": "One column with 17 lines",
+    "origin": "The copy was completed in 1091 H (1680 CE) by an unnamed copyist (see colophon in 186b).",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-408",
+    "method": "override"
+   }
+  }
+ ]
+}

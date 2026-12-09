@@ -1,0 +1,109 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "tr-istanbul-beyazit",
+  "name": "کتابخانۀ دولتی بایزید",
+  "city": "استانبول",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ دولتی بایزید (مجموعۀ ولی‌الدین افندی)"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Veliyeddin Efendi 2508",
+   "folios": 91,
+   "lines": 25,
+   "script_names": "نسخ",
+   "copy_date_raw": "460ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4060",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4060",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4060",
+    "shelfmark": "Veliyeddin Efendi 2508",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Veliyeddin Efendi.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 2a; Bk 2: 13b; Bk 3: 25b; Bk 4: 34a; Bk 5: 51a; Bk 6: 65b; Bk 7: 81b.."
+    ],
+    "bibliography": [
+     "Ṣeṣen, Ramazan, 1984-88, p. 8"
+    ],
+    "extent": "91 leaves (ff. 1a-91b)",
+    "layout": "One column with 25 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "This copy was completed in 460 AH, 1067 CE by Aḥmad ibn ʿAbd al-Sayyid, who recorded on f. 92b that this copy was based on the copy written in Ibn Abī Ṣadiq ’s own hand.",
+    "provenance": [
+     "Ownership and waqf stamps are found throughout the copy."
+    ],
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Veliyeddin Efendi 2509/2",
+   "folios": 164,
+   "lines": 21,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4061",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4061",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4061",
+    "shelfmark": "Veliyeddin Efendi 2509/2",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7759",
+    "author_key": "person_90045536",
+    "title": "ʿUmdat al-fuḥūl fi šarḥ al-Fuṣūl",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Veliyeddin Efendi.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 103b; the beginning of each Book is as follows: Bk1: 103b; Bk2: 113b; Bk3: 122b; Bk4: 129b; Bk5: 141b; Bk6: 151a; Bk7: 158b."
+    ],
+    "bibliography": [
+     "Ṣeṣen, Ramazan, 1984, p. 10"
+    ],
+    "extent": "164 leaves (Siwasi's comm. is in ff. 103b-164b; the rest of the folios contain ibn al-Nafīs's commentary.)",
+    "layout": "One column with 21 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated. Ṣeṣen estimates the date of copying around the 10th CH.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "عمدة-الفحول-فی-شرح-الفصول-83119",
+    "method": "title_author",
+    "via_record": "manuscript_1008"
+   }
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "ie-dublin-chester-beatty",
+  "name": "کتابخانۀ چستر بیتی",
+  "city": "دوبلین",
+  "country": "ایرلند",
+  "full_name": "کتابخانۀ چستر بیتی"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Ar 3802",
+   "folios": 228,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "680ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4039",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4039",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4039",
+    "shelfmark": "Ar 3802",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains a commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Chester Beatty Library.",
+     "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. This is a lemmatically arranged commentary. The first several folios are missing, so the beginning of the copy is a middle of comm. on i. 5. The beginning of each of Bk2-7 is as follow: Bk 2: f. 24a; Bk 3: f. 57a; Bk 4: f. 80a; Bk 5: f. 123b; Bk 6: f. 151a; Bk 7: f. 201b. Folios 63 and 66 are missing."
+    ],
+    "bibliography": [
+     "Arberry, A.J, The Chester Beatty Library, A Handlist of the Arabic Manuscripts 1955-64, iv, p. 16"
+    ],
+    "extent": "228 leaves (ff. 1a-228b)",
+    "layout": "One column with 15 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "This copy was completed in Muharram 680 AH, May 1281 CE by an unnamed copyist.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Ar 5458/1",
+   "folios": 191,
+   "lines": 25,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4040",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4040",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4040",
+    "shelfmark": "Ar 5458",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20538",
+    "author_key": "person_81975562",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. The beginning of each Book is as follows: Book 1: 6b, Book 2: 25a, Book 3: 44a, Book 4 57a, Book 5: 74a, Book 6: 90b, Book 7: 101b.",
+    "notes": [
+     "Original manuscript in Chester Beatty Library.",
+     "This item contains the introduction to Abd Latif Baghdadi's commentary on the Aphorisims in ff. 1-2, 247 The copy is unnamed and undated. Arberry estimates the date of copying around 17CE Hijri-qamari."
+    ],
+    "extent": "191 leaves (ff. 1a-191b)",
+    "foliation": "Modern pencil foliation in Arabic numerals at the top outer corner of side a of each folio.",
+    "layout": "One column with 25 lines",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-408",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Ar 5458/2",
+   "folios": 191,
+   "lines": 25,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4040",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4040",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4040",
+    "shelfmark": "Ar 5458",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20538",
+    "author_key": "person_81975562",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. The beginning of each Book is as follows: Book 1: 6b, Book 2: 25a, Book 3: 44a, Book 4 57a, Book 5: 74a, Book 6: 90b, Book 7: 101b.",
+    "notes": [
+     "This item contains part of IAS's commentary on the Aphorisms in ff. 3-31 The copy is unnamed and undated. Arberry estimates the date of copying around 17CE Hijri-qamari."
+    ],
+    "extent": "191 leaves (ff. 1a-191b)",
+    "foliation": "Modern pencil foliation in Arabic numerals at the top outer corner of side a of each folio.",
+    "layout": "One column with 25 lines",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-408",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "Ar 5458/3",
+   "folios": 191,
+   "lines": 25,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4040",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4040",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4040",
+    "shelfmark": "Ar 5458",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_3632",
+    "author_key": "person_19690624",
+    "title": "Question on Medicine",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. The beginning of each Book is as follows: Book 1: 6b, Book 2: 25a, Book 3: 44a, Book 4 57a, Book 5: 74a, Book 6: 90b, Book 7: 101b.",
+    "notes": [
+     "This item contains Hunayn's Question on Medicine with Ibn Abī Sādiq's commentary in ff. 31-246. The copy is unnamed and undated. Arberry estimates the date of copying around 17CE Hijri-qamari."
+    ],
+    "extent": "191 leaves (ff. 1a-191b)",
+    "foliation": "Modern pencil foliation in Arabic numerals at the top outer corner of side a of each folio.",
+    "layout": "One column with 25 lines",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "رسالۀ-بهداشت-80184",
+    "method": "fihrist_key",
+    "via_record": "manuscript_6030"
+   }
+  }
+ ]
+}

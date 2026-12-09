@@ -1,0 +1,63 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "us-cambridge-houghton",
+  "name": "کتابخانۀ هوتون دانشگاه هاروارد",
+  "city": "کمبریج (ماساچوست)",
+  "country": "آمریکا",
+  "full_name": "کتابخانۀ هوتون دانشگاه هاروارد"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Arab. SM 4272",
+   "folios": 108,
+   "lines": 25,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4043",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4043",
+    "shelfmark": "Arab. SM 4272",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains a commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Houghton Library, Harvard University.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 4b; Bk2: 22b; Bk3: 41b; Bk4: 55a; Bk5: 79a; Bk6: 101b; Bk7: 118b."
+    ],
+    "extent": "108 leaves (ff. 1a-108b)",
+    "layout": "One column with 25 lines.The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed by Darwīsh Muḥammad ibn Shaykh Bahāʼ al-Dīn; it has a date, but has been cut off and obscured by irresponsible correction to the folio.",
+    "provenance": [
+     "Ownership or waqf stamp is obliterated on f. 1a."
+    ],
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

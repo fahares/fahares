@@ -1,0 +1,58 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "va-vatican-library",
+  "name": "کتابخانۀ واتیکان",
+  "city": "واتیکان",
+  "country": "واتیکان",
+  "full_name": "کتابخانۀ حواری واتیکان"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "ebr. 426",
+   "folios": 101,
+   "lines": 30,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4066",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4066",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4066",
+    "shelfmark": "ebr. 426",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20967",
+    "author_key": "person_19690624",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the Vatican Library.",
+     "This is a Judaeo-Arabic MS of Ḥunayn ibn Ishaq's Translation of Galen's commentary on the Hippocratic Aphorisms. The beginning of each Book is as follows: Bk1: 8a; Bk2: 25b; Bk3: 44a; Bk4: 59a; Bk5: 81b; Bk6: 99b. It is incomplete, ending in the middle of comm. on lemma vi. 5."
+    ],
+    "bibliography": [
+     "Beit-Arié, Malachi, 2008, pp. 365-366."
+    ],
+    "extent": "101 leaves (ff. 1a-101b)",
+    "layout": "One column with 30 lines",
+    "origin": "The copy is unnamed and undated. Beit-Arié estimates the date of copying around the late 14th century.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-u-fusul-i-buqrat-v20-403",
+    "method": "override"
+   }
+  }
+ ]
+}

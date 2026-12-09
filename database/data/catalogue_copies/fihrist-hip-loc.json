@@ -1,0 +1,66 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "us-washington-loc",
+  "name": "کتابخانۀ کنگرۀ آمریکا",
+  "city": "واشنگتن",
+  "country": "آمریکا",
+  "full_name": "کتابخانۀ کنگرۀ آمریکا"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "R126",
+   "folios": 120,
+   "lines": 21,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4059",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4059",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4059",
+    "shelfmark": "R126",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript African and Middle East Division, Library of Congress.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1a; the beginning of each Book is as follows: Bk1: 2b; Bk2: 18a; Bk3: 34b; Bk4: 46a; Bk5: 68a; Bk6: 87b; Bk7: 108b."
+    ],
+    "bibliography": [
+     "The MS can be accessed here https://lccn.loc.gov/2008427062"
+    ],
+    "extent": "120 leaves (ff. 1a-120b)",
+    "layout": "One column with 21 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated.",
+    "provenance": [
+     "One of the owener's sign is dated 890H 1485."
+    ],
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

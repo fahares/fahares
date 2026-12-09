@@ -348,6 +348,29 @@ class ImportCatalogueCopiesTest extends TestCase
     }
 
     /**
+     * One text in the data of several libraries (step 14.558): a key the rules gave (reuse_key) takes the work an earlier
+     * run made for it; a key a hand decision broke from (no reuse_key) makes a work of its own.
+     */
+    public function test_a_key_the_rules_gave_takes_the_work_an_earlier_run_made_for_it()
+    {
+        $key = 'work_' . random_int(900000, 999999);
+        $run = function (string $library, string $shelfmark, string $record, bool $reuse) use ($key) {
+            File::put($this->file, json_encode(['library' => ['slug' => $library, 'name' => 'آزمون ' . $library, 'city' => 'پاریس',
+                'country' => 'فرانسه', 'full_name' => 'آزمون ' . $library], 'copies' => [['shelfmark' => $shelfmark,
+                'source_kind' => 'online', 'source_url' => "https://www.fihrist.org.uk/catalog/{$record}", 'source_text' => 'Fihrist',
+                'work' => ['title' => 'فصول أبقراط', 'key' => 'fihrist:' . $key] + ($reuse ? ['reuse_key' => true] : []),
+                'fihrist' => ['record' => $record, 'work_key' => $key]]]], JSON_UNESCAPED_UNICODE));
+            $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+
+            return Manuscript::where('library_id', Library::where('slug', $library)->value('id'))->firstOrFail()->work_id;
+        };
+        $first = $run('icc-key-a-' . uniqid(), 'Arabe 1', 'manuscript_991', true);
+        $this->assertSame($first, $run('icc-key-b-' . uniqid(), 'Add MS 1', 'manuscript_992', true));
+        $this->assertNotSame($first, $run('icc-key-c-' . uniqid(), 'Or 1', 'manuscript_993', false));
+        $this->assertSame(2, Work::find($first)->manuscripts_count);
+    }
+
+    /**
      * A catalogue on the web of several libraries (Fihrist, step 14.512): its page lists the copies of all of them,
      * thirty a page in the order they came, and narrows the list to one library (?library=).
      */
