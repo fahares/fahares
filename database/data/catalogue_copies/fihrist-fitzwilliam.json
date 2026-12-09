@@ -1,0 +1,1797 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-cambridge-fitzwilliam-museum",
+  "name": "موزۀ فیتزویلیام",
+  "city": "کمبریج",
+  "country": "بریتانیا",
+  "full_name": "موزۀ فیتزویلیام دانشگاه کمبریج"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 1-1969",
+   "folios": 466,
+   "lines": 19,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1465م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34185",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34185",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34185",
+    "shelfmark": "MS 1-1969",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_20054",
+    "author_key": "person_2474895",
+    "title": "Khamsah-i Niẓāmī",
+    "author_viaf": "http://viaf.org/viaf/2474895/",
+    "language": "Persian",
+    "summary": "A Khamsah-i Niẓāmī by Niẓāmī Ganjavī, 1140 or 41-1202 or 3",
+    "bibliography": [
+     "MS 01-1969"
+    ],
+    "extent": "466 ff. 217 142 167 103",
+    "layout": "Each page is set within five rules of blue, black and gold. The text is dived into 4 columns, 19 lines.",
+    "decoration": "The title-page is fully illuminated, in blue and gold, polychrome sprays of flowers, and interlaced ornaments in vermilion. Headings of formal ornament occur at the beginning of every chapter of the Khamsah. There are 42 paintings in different hands.",
+    "origin": "c. 1465-1475",
+    "provenance": [
+     "Given by Mrs Reynolds, daughter of J.H. Middleton, as is bequeathed by her father, January 1969."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "xamse-ye-nezami-ye-ganjavi-v14-116",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 13-1951",
+   "folios": 14,
+   "lines": 9,
+   "script_names": "کوفی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34184",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34184",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34184",
+    "shelfmark": "MS 13-1951",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "the Qurʼān",
+    "language": "Arabic",
+    "summary": "Folios from the Qurʼān.",
+    "bibliography": [
+     "MS 13-1951"
+    ],
+    "extent": "14 ff. 410 290 290 200",
+    "decoration": "Verse numbers and marginal decorations in gold.",
+    "origin": "11th-12th century",
+    "acquisition": "Bequeathed by Arthur Cecil Edwards in 1951.",
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 18-1948",
+   "folios": 203,
+   "lines": 12,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34174",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34174",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34174",
+    "shelfmark": "MS 18-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_4361",
+    "author_key": "person_2474895",
+    "title": "Haft paykar",
+    "author_viaf": "http://viaf.org/viaf/2474895/",
+    "language": "Persian",
+    "summary": "Haft paykar by Niẓāmī Ganjavī, 1140 or 41-1202 or 3",
+    "bibliography": [
+     "MS 18-1948"
+    ],
+    "extent": "203 ff. 260 170 160 97",
+    "layout": "The text is written in double columns, ruled in blue, gold, red, 12 lines per page.",
+    "hands": [
+     "Babashah al-Isfahani"
+    ],
+    "decoration": "There are 10 paintings, and four additiona ones, in two different hands, have been added at the beginning and at the end of the manuscript.",
+    "origin": "979",
+    "provenance": [
+     "A pencil note refers the MS was part of a collection in Brussels. It was lot. 27 at Sotheby's on 19 July 1938. Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry",
+     "Love poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "haft-peykar-v34-1851",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 19-1948/1",
+   "folios": 96,
+   "lines": 12,
+   "copy_date_raw": "1530م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34175",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+    "shelfmark": "MS 19-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_20018",
+    "author_key": "person_50025161",
+    "title": "Ghazals",
+    "author": "‘Ubayd-i Zākānī",
+    "language": "Persian",
+    "summary": "A Collection of Selected works by ‘Ubayd-i Zākānī",
+    "extent": "96 ff. 220 120 160 85",
+    "layout": "The text is written in 2 columns, ruled by gold and red, 12 lines.",
+    "decoration": "Every collected work presents a decorative heading in blue, gold and polychrome floral scrolls. There are 13 paitings.",
+    "origin": "c. 1530 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "غزلیات-80799",
+    "method": "fihrist_key",
+    "via_record": "manuscript_5309"
+   }
+  },
+  {
+   "shelfmark": "MS 19-1948/2",
+   "folios": 96,
+   "lines": 12,
+   "copy_date_raw": "1530م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34175",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+    "shelfmark": "MS 19-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_23515",
+    "author_key": "person_50025161",
+    "title": "Kitab Tarji’at",
+    "author": "‘Ubayd-i Zākānī",
+    "language": "Persian",
+    "summary": "A Collection of Selected works by ‘Ubayd-i Zākānī",
+    "extent": "96 ff. 220 120 160 85",
+    "layout": "The text is written in 2 columns, ruled by gold and red, 12 lines.",
+    "decoration": "Every collected work presents a decorative heading in blue, gold and polychrome floral scrolls. There are 13 paitings.",
+    "origin": "c. 1530 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "title": "ترجیعات عبید زاکانی",
+    "author_name": "عبید زاکانی",
+    "language": "فارسی",
+    "transliteration": "ketab tarje’at",
+    "key": "fihrist:work_23515",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 19-1948/3",
+   "folios": 96,
+   "lines": 12,
+   "copy_date_raw": "1530م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34175",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+    "shelfmark": "MS 19-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_23516",
+    "author_key": "person_50025161",
+    "title": "Kitab Muqata’at",
+    "author": "‘Ubayd-i Zākānī",
+    "language": "Persian",
+    "summary": "A Collection of Selected works by ‘Ubayd-i Zākānī",
+    "extent": "96 ff. 220 120 160 85",
+    "layout": "The text is written in 2 columns, ruled by gold and red, 12 lines.",
+    "decoration": "Every collected work presents a decorative heading in blue, gold and polychrome floral scrolls. There are 13 paitings.",
+    "origin": "c. 1530 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "title": "مقطعات عبید زاکانی",
+    "author_name": "عبید زاکانی",
+    "language": "فارسی",
+    "transliteration": "ketab moqate’at",
+    "key": "fihrist:work_23516",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 19-1948/4",
+   "folios": 96,
+   "lines": 12,
+   "copy_date_raw": "1530م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34175",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+    "shelfmark": "MS 19-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_23517",
+    "author_key": "person_50025161",
+    "title": "Rubā‘īyāt",
+    "author": "‘Ubayd-i Zākānī",
+    "language": "Persian",
+    "summary": "A Collection of Selected works by ‘Ubayd-i Zākānī",
+    "extent": "96 ff. 220 120 160 85",
+    "layout": "The text is written in 2 columns, ruled by gold and red, 12 lines.",
+    "decoration": "Every collected work presents a decorative heading in blue, gold and polychrome floral scrolls. There are 13 paitings.",
+    "origin": "c. 1530 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "title": "رباعیات عبید زاکانی",
+    "author_name": "عبید زاکانی",
+    "language": "فارسی",
+    "transliteration": "robā‘īyāt",
+    "key": "fihrist:work_23517",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 19-1948/5",
+   "folios": 96,
+   "lines": 12,
+   "copy_date_raw": "1530م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34175",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34175",
+    "shelfmark": "MS 19-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_21028",
+    "author_key": "person_50025161",
+    "title": "‘Ushshāqnāmah",
+    "author": "‘Ubayd-i Zākānī",
+    "language": "Persian",
+    "summary": "A Collection of Selected works by ‘Ubayd-i Zākānī",
+    "bibliography": [
+     "MS 19-1948"
+    ],
+    "extent": "96 ff. 220 120 160 85",
+    "layout": "The text is written in 2 columns, ruled by gold and red, 12 lines.",
+    "decoration": "Every collected work presents a decorative heading in blue, gold and polychrome floral scrolls. There are 13 paitings.",
+    "origin": "c. 1530 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "ossaq-name-v22-1551",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 20-1948",
+   "folios": 1,
+   "copy_date_raw": "1550م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34176",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34176",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34176",
+    "shelfmark": "MS 20-1948",
+    "collection": "The Fitzwilliam Museum",
+    "language": "Persian",
+    "summary": "A folio from a Persian manuscript (Shahnamah?)",
+    "bibliography": [
+     "MS 20-1948"
+    ],
+    "extent": "1 f. 310 197",
+    "layout": "On the verso of the folio there is a damaged illuminated title page with the text written in white on golden medallion.",
+    "decoration": "The recto of the folio presents a full page painting of Bilquis enthroned, the verso presents a golden medallion on a wider background with bands of blue and polichrome scrolls of flowers and vegetations.",
+    "origin": "c. 1550-60 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "title": "[برگی از نسخه‌ای فارسی، شاید شاهنامه]",
+    "language": "فارسی",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 21-1948",
+   "folios": 2,
+   "lines": 25,
+   "copy_date_raw": "1540م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34177",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34177",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34177",
+    "shelfmark": "MS 21-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_2149",
+    "author_key": "person_101359236",
+    "title": "Shāhnāmah",
+    "author": "Firdawsī",
+    "language": "Persian",
+    "summary": "2 leaves from Shāhnāmah by Firdawsī",
+    "bibliography": [
+     "MS 21-1948"
+    ],
+    "extent": "2 ff. 360 210",
+    "layout": "The text is written in 24 columns, 25 lines to a page.",
+    "decoration": "Double-page painted opening showing a scene from the enthronement of Luhrasp, and the start of the chapter on his reign.",
+    "origin": "c. 1540",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry",
+     "Epic poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "شاهنامۀ-فردوسی-72111",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11997"
+   }
+  },
+  {
+   "shelfmark": "MS 22-1948",
+   "folios": 34,
+   "lines": 23,
+   "copy_date_raw": "1435م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34178",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34178",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34178",
+    "shelfmark": "MS 22-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_2149",
+    "author_key": "person_101359236",
+    "title": "Shāhnāmah",
+    "author": "Firdawsī",
+    "language": "Persian",
+    "summary": "A fragmentary copy of Shāhnāmah by Firdawsī",
+    "bibliography": [
+     "MS 22-1948"
+    ],
+    "extent": "34 ff. 250 180 175 120",
+    "layout": "The text is written in 4 columns, 23 lines.",
+    "decoration": "The text is fragmentary, framed in gold. Double-page paintings are present along with decorative headings in gold and blue. There are 25 paintings in different hands.",
+    "origin": "1435-1440 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry",
+     "Epic poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "شاهنامۀ-فردوسی-72111",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11997"
+   }
+  },
+  {
+   "shelfmark": "MS 23-1948",
+   "folios": 15,
+   "copy_date_raw": "931م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34179",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34179",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34179",
+    "shelfmark": "MS 23-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_4613",
+    "author_key": "person_34436377",
+    "title": "Miʾah kalimah; Ṣad kalimah",
+    "author": "ʻAlī ibn Abī Ṭālib, Caliph",
+    "language": "Persian and Arabic",
+    "summary": "Miʾah kalimah; Ṣad kalimah by ʻAlī ibn Abī Ṭālib, Caliph, ca. 600-661",
+    "bibliography": [
+     "MS 23-2948"
+    ],
+    "extent": "15 ff. 212 140 158 82",
+    "layout": "The text presents the Arabic verses on a light blue background, and the Persian translation in obliques, which, at the beginning and end of the page, it is written into two columns on a gilded background.",
+    "hands": [
+     "Shāh Maḥmūd Nishapūrī"
+    ],
+    "decoration": "The space around the verses is highly decorated, in gold, polychrome scrolls and flowers.",
+    "origin": "931 AH / 1524-25 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "ʻAlī ibn Abī Ṭālib, Caliph, approximately 600-661--In the Qurʼan",
+     "Arabic poetry"
+    ]
+   },
+   "work": {
+    "slug": "دیوان-علی-انوار-العقول-من-اشعار-وصی-الرسول-75005",
+    "method": "fihrist_key",
+    "via_record": "manuscript_13707"
+   }
+  },
+  {
+   "shelfmark": "MS 24-1948",
+   "folios": 176,
+   "lines": 12,
+   "copy_date_raw": "944م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34180",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34180",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34180",
+    "shelfmark": "MS 24-1948",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_20147",
+    "author_key": "person_90042997",
+    "title": "Yūsuf va Zulaykhā-yi Jāmī",
+    "author": "Jāmī",
+    "language": "Persian",
+    "summary": "Yūsuf va Zulaykhā-yi Jāmī by Jāmī, 1414-1492",
+    "bibliography": [
+     "MS 24-2948"
+    ],
+    "extent": "176 ff. 245 150 150 80",
+    "layout": "The text is written in 2 columns, 12 lines.",
+    "hands": [
+     "Ayshi al-Katib"
+    ],
+    "decoration": "Every page presents the text framed in ruled lines in blue and gold. The textblock is inset into wider borders decorated with gilded flower scrolls. The headings are written in golden ink. Two paintings and two calligraphic specimens have been inserted at the beginning and at the end of the manuscript.",
+    "origin": "944 AH / 1537-38 CE",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "yusof-va-zolayxa-v34-2251",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 81-1972",
+   "folios": 343,
+   "lines": 12,
+   "copy_date_raw": "773م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34186",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34186",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34186",
+    "shelfmark": "MS 81-1972",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A complete copy of the Qurʼān.",
+    "bibliography": [
+     "MS 81-1972"
+    ],
+    "extent": "343 ff. 495 370 330 205",
+    "decoration": "The frontispiece has a double page decoration, richly ornamented, in gold, blue and colours. There are decorative headings, tail-pieces and rosettes throughout the book.",
+    "origin": "773 AH / 1372 CE with 16th century decoration.",
+    "acquisition": "Owned by Professor F.C. Burkitt, who deposited on loan to the Fitzwilliam Museum in 1911.The loan was renewed by his son, Miles Crawford Burkitt, F.S.A., in 1949, and then it was bequeathed by him in 1972. Bequeathed by Arthur Cecil Edwards in 1951.",
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 231",
+   "folios": 908,
+   "lines": 14,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34157",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34157",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34157",
+    "shelfmark": "MS 231",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic with interlinear Persian paraphrase",
+    "summary": "A complete copy of the Qurʼān in two volumes.",
+    "bibliography": [
+     "MS 231"
+    ],
+    "extent": "908 ff. total of 2 volumes 257 153",
+    "layout": "7 in Arabic and 7 in Persian",
+    "decoration": "Golden circles mark the end of each verse, and outside the ruled margins the letter 'ayn is written in alternating gold or in red ink. The text block is ruled in blue and gold, and the whole folios are framed in gold. The opening of each volume is highly decorated with gilded frames and unwans in gold and light blue, and with a large number of polychrome floral scrolls. Folios 2v and 3r of volume one are also highly illuminated with gilded floral scrolls on the borders of the text, and a gilded and light blue unwan at the beginning of the text. Volume two on folios 2v and 3r similarly present gilded floral scrolls on the borders, but no unwan.",
+    "origin": "18th century",
+    "acquisition": "Given by Col. Richard Burney, M.A., Christ's College in 1840.",
+    "source": "Manuscript description based on Montague Rhodes James \"A Descriptive Catalogue of the Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1895; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 232",
+   "folios": 172,
+   "lines": 15,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34158",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34158",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34158",
+    "shelfmark": "MS 232",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_20414",
+    "author_key": "person_82895970",
+    "title": "Dīvān",
+    "author": "Kamāl al-Dīn Ismāʻīl Iṣfahānī",
+    "language": "Persian",
+    "summary": "A copy of Dīvān-i by Kamāl al-Dīn Ismāʻīl Iṣfahānī",
+    "bibliography": [
+     "MS 232"
+    ],
+    "extent": "172 + 62 ff. 92 52 75 38",
+    "layout": "The text of the poems is written in 2 columns, 15 lines per page.",
+    "origin": "13th century (?)",
+    "provenance": [
+     "Given by the Rev. John Orman, M.A., Trinity College, Chaplain to the Cambridge Union, 1826."
+    ],
+    "source": "Manuscript description based on Montague Rhodes James \"A Descriptive Catalogue of the Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1895; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian literature"
+    ]
+   },
+   "work": {
+    "slug": "d-e-kamal-e-esfahani-v15-1508",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 233",
+   "dimensions": "9.0×33.5سم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34159",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34159",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34159",
+    "shelfmark": "MS 233",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A complete copy of the Qurʼān.",
+    "bibliography": [
+     "MS 233"
+    ],
+    "extent": "1 roll 33.5 9.0 15.24 7.62",
+    "origin": "unknown",
+    "acquisition": "Given by Miss J.C. Burney, sister of Col. Richard Burney in 1861.",
+    "source": "Manuscript description based on Montague Rhodes James \"A Descriptive Catalogue of the Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1895; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 234",
+   "dimensions": "9.0×42.6سم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34168",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34168",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34168",
+    "shelfmark": "MS 234",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A copy of al-Qurʼān",
+    "bibliography": [
+     "MS 234"
+    ],
+    "extent": "1 roll 42.6 9.0 15.24 7.62",
+    "layout": "Text arranged as micrography of floral motifs and calligraphic panels forming the asma al-husna, the holy names of God.",
+    "origin": "18th-19th century",
+    "provenance": [
+     "Given by the Rev. Dr Harvey Goodwin, Gonville and Caius College, late Bishop of Carlisle in 1849."
+    ],
+    "source": "Manuscript description based on M.R. James \"A Descriptive Catalogue of the Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1895; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 261-1949",
+   "folios": 133,
+   "lines": 12,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34181",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34181",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34181",
+    "shelfmark": "MS 261-1949",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_240",
+    "author_key": "person_100206721",
+    "title": "Būstān",
+    "author": "Saʿdī Shīrāzī, Muṣliḥ al-Dīn bin ʿAbd Allāh, -1292",
+    "language": "Persian",
+    "summary": "A copy of the Būstān by Saʻdī",
+    "bibliography": [
+     "MS 261-1949"
+    ],
+    "extent": "133 ff. 265 160 132 77",
+    "layout": "The text is written in 2 columns, 12 lines to a page.",
+    "decoration": "Each text block is tinted red , and is set within rules of blue, gold and green. There are 17 paintings, all with borders of landscapes and figures drawn in gold and added in the 16th century.",
+    "origin": "911",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 262-1949",
+   "folios": 126,
+   "lines": 15,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34182",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34182",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34182",
+    "shelfmark": "MS 262-1949",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_240",
+    "author_key": "person_100206721",
+    "title": "Būstān",
+    "author": "Saʿdī Shīrāzī, Muṣliḥ al-Dīn bin ʿAbd Allāh, -1292",
+    "language": "Persian",
+    "summary": "A selection from the Būstān of Saʻdī",
+    "bibliography": [
+     "MS 262-1949"
+    ],
+    "extent": "126 ff. 250 165",
+    "layout": "Written dimension variable, approx. 150 x 70 mm. The text is inlaid throughout with tinted paper margins and is written in two columns, 15 lines per page.",
+    "decoration": "A decorated medallion in blue and gold act as frontispiece, followed by a fully illuminated double-folio title page in blue, gold and polychrome decoration. The poetic text is inlaid in broader paper margings tinted throughout in shades of yello, blue, red and cream, and neraly every page has decorated margins in gold flower scrolls or is flecked in gold and silver. Two paintings have been removed form the manuscript and are now PD 158-1984 and PD 202-1948.",
+    "origin": "mid. 16th century",
+    "provenance": [
+     "Bequeathed to the Fitzwilliam Museum by P.C. Manuk and Miss G.M. Coles, through the National Art Collections Fund,1948."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 265",
+   "lines": 11,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34167",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34167",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34167",
+    "shelfmark": "MS 265",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A complete copy of the Qurʼān.",
+    "bibliography": [
+     "MS 265"
+    ],
+    "extent": "393 + 4 190 130 120 75",
+    "origin": "unknown",
+    "acquisition": "Acquired in Anatolia by Captain Mark Sykes. He gave it to Dr M.R. James who presented it to the Fitzwilliam Museum in 1902.",
+    "source": "Manuscript description based on Montague Rhodes James \"A Descriptive Catalogue of the Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1895; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 309",
+   "folios": 373,
+   "lines": 19,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34161",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34161",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34161",
+    "shelfmark": "MS 309",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_21033",
+    "author_key": "person_74086465",
+    "title": "ʻAjāʼib al-makhlūqāt",
+    "author": "Qazwīnī, Zakarīyā ibn Muḥammad, ca. 1203-1283",
+    "language": "Persian",
+    "summary": "A copy of ʻAjāʼib al-makhlūqāt by Qazwīnī, Zakarīyā ibn Muḥammad, ca. 1203-1283",
+    "bibliography": [
+     "MS 309"
+    ],
+    "extent": "373 ff. 255 150 210 105",
+    "layout": "The prose is framed by blue and red rulelines, 19 lines per page.",
+    "decoration": "The text is accompanied by numerous paintings and illustrations.",
+    "origin": "1217(the date is slightly smudged)",
+    "provenance": [
+     "Purchased from Dorothy Melenusky in 1921. Given by the Friends of the Fitzwilliam in 1921."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Cosmography--Early works to 1800",
+     "Geography, Arab"
+    ]
+   },
+   "work": {
+    "slug": "ajayib-ul-maxluqat-wa-garayib-ul-mawjudat-v22-1084",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 311",
+   "folios": 440,
+   "lines": 29,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34162",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34162",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34162",
+    "shelfmark": "MS 311",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_2149",
+    "author_key": "person_101359236",
+    "title": "Shāhnāmah",
+    "author": "Firdawsī",
+    "language": "Persian",
+    "summary": "A copy of Shāhnāmah by Firdawsī",
+    "bibliography": [
+     "MS 311"
+    ],
+    "extent": "440 ff. 370 245 250 150",
+    "layout": "Each page of text is set within rules of blue, red, gold, green and red, 29 lines to a page.",
+    "decoration": "The title-page and preface heading and higly decorated. There are 68 paintings.",
+    "origin": "1030",
+    "provenance": [
+     "Owned by William Morris.Owned in 1900 by Wilfrid Scawen Blunt.Bequeathed by him to the Fitzwilliam Museum in 1922."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry",
+     "Epic poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "شاهنامۀ-فردوسی-72111",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11997"
+   }
+  },
+  {
+   "shelfmark": "MS 323",
+   "folios": 232,
+   "lines": 12,
+   "copy_date_raw": "1540م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34163",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34163",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34163",
+    "shelfmark": "MS 323",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_20666",
+    "author_key": "person_56731778",
+    "title": "Dīvān-i Ḥāfiẓ",
+    "author": "Ḥāfiẓ",
+    "language": "Persian",
+    "summary": "A copy of Dīvān-i Ḥāfiẓ by Ḥāfiẓ, 14th cent.",
+    "bibliography": [
+     "MS 323"
+    ],
+    "extent": "232 ff. 205 128 135 77",
+    "layout": "Each page of text is set within rules of blue, pink, gold, green and vermillion. The poetic text is then divided into two columns, 12 lines to a page.",
+    "decoration": "The double-page frontespiece presents two central medallions and an elaborate gold and blue frame with plychrome floral scrolls. At the beginning of the poetical text on ff. 8v-9r, there is a gold and blue decorative heading with fully decorated borders with gilded flowers. There are 6 paintings.",
+    "origin": "c. 1540-1560",
+    "provenance": [
+     "Purchased in 1928 from a fund bequeathed by Wilfrid Scawen Blunt in 1922."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "d-e-hafez-e-sirazi-v15-267",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 342",
+   "folios": 314,
+   "lines": 2,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34164",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34164",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34164",
+    "shelfmark": "MS 342",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A complete copy of the Qurʼān.",
+    "bibliography": [
+     "MS 342"
+    ],
+    "extent": "314 folios 100 100 70 60",
+    "layout": "two ruled lines",
+    "origin": "18th-19th century",
+    "acquisition": "Bought in Fez, Morocco, by Alfred A. de Pass, in December 1922. Given by him to the Fitzwilliam Museum in 1933.",
+    "source": "Manuscript description based on Montague Rhodes James \"A Descriptive Catalogue of the Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1895; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 343",
+   "folios": 102,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34165",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34165",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34165",
+    "shelfmark": "MS 343",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_268",
+    "author_key": "person_60346321",
+    "title": "Dalāʼil al-khayrāt wa-shawāriq al-anwār fī dhikr al-ṣalāt ʻalá al-nabī al-mukhtār",
+    "author": "Jazūlī, Muḥammad ibn Sulaymān",
+    "language": "Arabic",
+    "summary": "A copy of Dalāʼil al-khayrāt wa-shawāriq al-anwār fī dhikr al-ṣalāt ʻalá al-nabī al-mukhtār by Jazūlī, Muḥammad ibn Sulaymān, d. 1465",
+    "bibliography": [
+     "MS 343"
+    ],
+    "extent": "102 ff. + 4 flyleaves 155 102 100 60",
+    "layout": "The text is enclosed in rulings of red black and a larger frame of gold.",
+    "hands": [
+     "Mustafa al-Shukri"
+    ],
+    "decoration": "There are decorative headings and border markers around the texts of polychrome flowers and gold. The end of the verses are marked by golden rosettes. There is a double-page painting of Mecca and Medina on golden background.",
+    "origin": "1160",
+    "provenance": [
+     "Given by Alfred A. de Pass in 1933."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Islam--Prayers and devotions"
+    ]
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 344",
+   "folios": 105,
+   "lines": 14,
+   "copy_date_raw": "1571م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34160",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34160",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34160",
+    "shelfmark": "MS 344",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_20675",
+    "author_key": "person_65608155",
+    "title": "Dīvān",
+    "author": "Naẓīrī Nīshāpūrī",
+    "language": "Persian",
+    "summary": "A copy of the Dīvān-i Naẓīrī Nīshāpūrī",
+    "bibliography": [
+     "MS 344"
+    ],
+    "extent": "105 ff. 230 140 159 75",
+    "layout": "The poems are arranged into two columns, 14 lines.",
+    "decoration": "The text is framed with ruling lines in blue, gold, red, and green. The division of the text into columns is done with a golden line and two orange ones. The text is sometimes decorated with gilded floral scrolls.",
+    "origin": "Dated 1571, paintings are later, probably late 19th or early 20th century.",
+    "provenance": [
+     "Given by Alfred A. de Pass in 1933."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "d-e-naziri-ye-neysaburi-v15-2060",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 373",
+   "folios": 323,
+   "lines": 22,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34169",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34169",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34169",
+    "shelfmark": "MS 373",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_20054",
+    "author_key": "person_2474895",
+    "title": "Khamsah-i Niẓāmī",
+    "author": "Niẓāmī Ganjavī, 1140 or 41-1202 or 3 نظامى گنجوى",
+    "language": "Persian",
+    "summary": "A copy of Khamsah-i Niẓāmī by Niẓāmī Ganjavī, 1140 or 41-1202 or 3",
+    "bibliography": [
+     "MS 373"
+    ],
+    "extent": "323 ff. 370 265 240 150",
+    "layout": "The poetic text is written in four columns, 22 lines to a page.",
+    "hands": [
+     "Muhammad Muhsin Tabrizi"
+    ],
+    "decoration": "Every page is set in a broad paper margin tinted with safflower. The text is framed by narrow fillets of gold, with a broader band of blue, and rules of red, white and blue. The manuscript opens with a fully-illuminated double-page in gold, blue and polychrome floral scrolls, with decorated title-pages for every book of the Quintet, and two separate ones for the Sharafnameh and the Iqbalnameh. It contains 17 paintings.",
+    "origin": "949",
+    "provenance": [
+     "The manuscript was sold as Lot. 26 at Sotheby's on 19th July 1935. Given by the Friends of the Fitzwilliam in 1935."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "xamse-ye-nezami-ye-ganjavi-v14-116",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 374**",
+   "folios": 309,
+   "lines": 15,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34171",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34171",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34171",
+    "shelfmark": "MS 374**",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A copy of al-Qurʼān",
+    "bibliography": [
+     "MS 374**"
+    ],
+    "extent": "309 ff. 170 120 120 75",
+    "layout": "15 lines to a page.",
+    "decoration": "Every page of text is framed in fillets of gold. The double-page opening is highly gilded and has polychrome floral scrolls on gilded frames. It also presents decorative headings and marginal rosettes.",
+    "origin": "16th century",
+    "provenance": [
+     "Bequeathed by T.H. Riches in 1935."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 374",
+   "folios": 70,
+   "lines": 6,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34170",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34170",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34170",
+    "shelfmark": "MS 374",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "Fragments of the Qurʼān.",
+    "bibliography": [
+     "MS 374"
+    ],
+    "extent": "70 ff. 268 180 175 110",
+    "layout": "The text is written in Thuluth and presents no rulings or borders, 6 lines to a page.",
+    "decoration": "Ornamental chapter headings of the two main surahs, marginal and interlinear rosettes in gold, \"waqf\" markings on numerous folios.",
+    "origin": "14th century",
+    "provenance": [
+     "It was Lot. 50 at Sotheby's. Owned by F. Harding Smith. Given by the Friends of the Fitzwilliam in 1935."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 378*",
+   "folios": 2,
+   "lines": 14,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34172",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34172",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34172",
+    "shelfmark": "MS 378*",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_4500",
+    "author_key": "person_31429847",
+    "title": "Sūz u Gudāz",
+    "author": "Nawʻī Khabūshānī, Muḥammad Riz̤ā",
+    "language": "Persian",
+    "summary": "Fragment of Nawʻī Khabūshānī's Sūz u Gudāz",
+    "bibliography": [
+     "MS 378*"
+    ],
+    "extent": "2 ff. 165 90 115 50",
+    "layout": "The text is written in 2 columns, 14 lines to a page.",
+    "decoration": "The text is framed by rules line in blue and a thicker one in gold. It presents a decorated heading in blue, red and gold.",
+    "origin": "17th century",
+    "provenance": [
+     "Given by E. Evelyn Barron, M.A., L.L.B., Peterhouse in 1938."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "suz-va-godaz-v18-1474",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 380",
+   "folios": 100,
+   "copy_date_raw": "1786م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34173",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34173",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34173",
+    "shelfmark": "MS 380",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_23518",
+    "title": "Collection of Indian Songs",
+    "language": "Persian and Urdu",
+    "summary": "A Collection of 77 Songs",
+    "bibliography": [
+     "MS 380"
+    ],
+    "extent": "100 ff. + 39 loose sheets 260 330",
+    "layout": "The layout of the text varies depending on the song, usually written in multiple columns, if it is music text it is 10 staves of music to a page.",
+    "decoration": "Each page of music is framed in coloured rules. Sheets with the musical text often present decorative borders in a variety of colours on gold or silver, with figurative drawings.",
+    "origin": "1786Lucknow.",
+    "provenance": [
+     "The book was compiled and its contents collected by Elizabeth Sophia Plowden, in Lucknow. The book was then given to Lady Colville. Given to the Fitzwilliam Museum by Miss Strachey and Miss Philippa Strachey in 1942."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti. The MS has been published as cat. n. 36-37, in Marcus Fraser \"From Kabul to Kolkata: Highlights of Indian Paintings in The Fitzwilliam Museum\", The Fitzwilliam Museum, Cambridge, 2017, pp. 84-85.",
+    "subjects": [
+     "Songs, Persian"
+    ]
+   },
+   "work": {
+    "title": "[مجموعۀ ۷۷ ترانۀ هندی]",
+    "language": "فارسی",
+    "transliteration": "collecteon of endean songs",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS Marlay 11",
+   "folios": 122,
+   "lines": 12,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34166",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34166",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34166",
+    "shelfmark": "MS Marlay 11",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_240",
+    "author_key": "person_100206721",
+    "title": "Būstān",
+    "author": "Saʿdī Shīrāzī, Muṣliḥ al-Dīn bin ʿAbd Allāh, -1292",
+    "language": "Persian",
+    "summary": "A copy of the Būstān by Saʻdī",
+    "bibliography": [
+     "MS Marlay 11"
+    ],
+    "extent": "122 ff. 292 190 225 120",
+    "layout": "The text is written diagonally in three columns, the bayts are written in couples closely to one another, 12 lines per page.",
+    "decoration": "There is a decorative heading of the book, where the title of the book is cited. Each text is framed by ruling lines in blue, gold, green and red.",
+    "origin": "1283",
+    "provenance": [
+     "Bequeathed by Charles Brinsley Marlay in 1912."
+    ],
+    "source": "Manuscript description based on Francis Wormald and Phyllis M. Giles \"A Descriptive Catalogue of the Additional Illuminated Manuscripts in the Fitzwilliam Museum acquired between 1895 and 1979 (excluding the McClean Collection)\", Cambridge University Press, 1982; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 188 A",
+   "folios": 94,
+   "lines": 5,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34187",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34187",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34187",
+    "shelfmark": "MS McClean 188 A",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "Qurʼān",
+    "language": "Arabic",
+    "summary": "A fragment of the Qurʼān.",
+    "bibliography": [
+     "MS McClean 188"
+    ],
+    "extent": "94 ff. 140 94 90 55",
+    "layout": "No rules, 5 lines to a page.",
+    "decoration": "Coloured and decorated surah headings, with vowel points in red and puctuation in yellow.",
+    "origin": "11th-12th century",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 188 B",
+   "folios": 73,
+   "lines": 5,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34188",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34188",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34188",
+    "shelfmark": "MS McClean 188 B",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "Qurʼān",
+    "language": "Arabic",
+    "summary": "A Fragment of the Qurʼān.",
+    "bibliography": [
+     "MS McClean 188"
+    ],
+    "extent": "73 ff. 150 100 100 55",
+    "layout": "No rules, 5 lines to a page.",
+    "decoration": "Coloured and decorated surah headings, with vowel points in red and puctuation in yellow.",
+    "origin": "11th-12th century",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 189",
+   "folios": 78,
+   "lines": 7,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34189",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34189",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34189",
+    "shelfmark": "MS McClean 189",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_113",
+    "author_key": "person_88466585",
+    "title": "Kitab al-Qala'id wa al-Fawa'id",
+    "author": "al-Ahwazi, Abu 'Ali al-Hasan b. 'Ali b. Ibrahim b. Yazdad b. Hormuz",
+    "language": "Arabic",
+    "summary": "A copy of Kitab al-Qala'id wa al-Fawa'id by (Abu 'Ali al-Hasan b. 'Ali b. Ibrahim b. Yazdad b. Hormuz) al-Ahwazi",
+    "bibliography": [
+     "MS McClean 189"
+    ],
+    "extent": "78 ff. 170 122 104 60",
+    "layout": "The text is vocalised, and set within gold borders, 7 lines to a page.",
+    "hands": [
+     "Husayn b. Bahram"
+    ],
+    "decoration": "There is a decorated frontispiece in gold, blue and polichrome scrolls. A decorative heading is found at the beginning of the text.",
+    "origin": "16th century",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti."
+   },
+   "work": {
+    "slug": "کتاب-الفرائد-والقلائد-78495",
+    "method": "fihrist_key",
+    "via_record": "manuscript_3114"
+   }
+  },
+  {
+   "shelfmark": "MS McClean_190",
+   "folios": 120,
+   "lines": 21,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34190",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34190",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34190",
+    "shelfmark": "MS_McClean_190",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_1068",
+    "author_key": "person_49581395",
+    "title": "Qalāʼid al-ʻiqyān fī maḥāsin al-aʻyān",
+    "author": "Ibn Khāqān, al-Fatḥ ibn Muḥammad",
+    "language": "Arabic",
+    "summary": "A copy of Qalāʼid al-ʻiqyān fī maḥāsin al-aʻyān by Ibn Khāqān, al-Fatḥ ibn Muḥammad, d. 1134?",
+    "bibliography": [
+     "MS McClean 190"
+    ],
+    "extent": "120 ff. 188 135 145 99",
+    "layout": "The textblock is framed by double rules in red, 21 lines to a page.",
+    "decoration": "The text starts with a double headings opening page in red, yellow and back with a triangular design.",
+    "origin": "1029",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Arabic literature"
+    ]
+   },
+   "work": {
+    "slug": "قلائد-العقیان-ومحاسن-الاعیان-75021",
+    "method": "fihrist_key",
+    "via_record": "manuscript_13758"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 191",
+   "folios": 377,
+   "lines": 19,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34191",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34191",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34191",
+    "shelfmark": "MS McClean 191",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_993",
+    "author_key": "person_19911704",
+    "title": "Mughnī al-labīb ʻan kutub al-aʻārīb",
+    "author": "Ibn Hishām, ʻAbd Allāh ibn Yūsuf, 1309-1360",
+    "language": "Arabic",
+    "summary": "A copy of Mughnī al-labīb ʻan kutub al-aʻārīb by Ibn Hishām, ʻAbd Allāh ibn Yūsuf, 1309-1360",
+    "bibliography": [
+     "MS McClean 191"
+    ],
+    "extent": "377 ff. 198 143 150 95",
+    "layout": "The textblock is framed by two rules in red, 19 lines to a page.",
+    "hands": [
+     "Muhammad b. Ahmad b. Muhammad b. Najmu' al-Din al-'Iraqi"
+    ],
+    "origin": "1078",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Arabic language"
+    ]
+   },
+   "work": {
+    "slug": "mugn-il-labib-an-kutub-il-aarib-v30-1449",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 192",
+   "folios": 177,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34192",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34192",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34192",
+    "shelfmark": "MS McClean 192",
+    "collection": "The Fitzwilliam Museum",
+    "author_key": "person_f8695",
+    "title": "al-kawakib al-durri",
+    "author": "Al-Iqlishi",
+    "language": "Arabic",
+    "summary": "A collection of Hadith, including al-kawakib al-durri",
+    "bibliography": [
+     "MS McClean 192"
+    ],
+    "extent": "177 ff. 254 170",
+    "layout": "Variable",
+    "hands": [
+     "More than one hand"
+    ],
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Hadith"
+    ]
+   },
+   "work": {
+    "title": "در حدیث کوکب الدری",
+    "author_name": "Al-Iqlishi",
+    "language": "عربی",
+    "transliteration": "al-kawakib-ud durri",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 193/1",
+   "folios": 139,
+   "lines": 21,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34193",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34193",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34193",
+    "shelfmark": "MS McClean 193",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_23519",
+    "author_key": "person_54946644",
+    "title": "Kitab al-i‘jaz fi ’l-Qur’an al-'adhim",
+    "author": "Bāqillānī, Muḥammad ibn al-Ṭayyib, -1013",
+    "language": "Arabic",
+    "summary": "A copy of 2 works Kitab al-i‘jaz fi ’l-Qur’an al-'adhim by Al-Baqilani, and 'Inayat al-ijaz fi dirayat al-i‘jaz by al-Razi",
+    "bibliography": [
+     "MS McClean 193"
+    ],
+    "extent": "139 ff. 256 190 205 132",
+    "layout": "The texblock is unframed, 21 lines to a page.",
+    "origin": "681.",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti."
+   },
+   "work": {
+    "title": "کتاب الاعجاز فی القرآن العظیم",
+    "author_name": "الباقلانی، محمد بن الطیب، 338-403 هـ",
+    "author_slug": "baqellani-mohammad-ebn-e-tayyeb-10025",
+    "language": "عربی",
+    "transliteration": "kitab-ul i‘jaz fi ’l-qur’an-il ’aḏim",
+    "key": "fihrist:work_23519",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 193/2",
+   "folios": 139,
+   "lines": 21,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34193",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34193",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34193",
+    "shelfmark": "MS McClean 193",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_23520",
+    "author_key": "person_90042555",
+    "title": "Nihāyat ʼal-ʼījāz fī dirāyat ʼal-ʼiʻjāz",
+    "author": "Rāzī, Fakhr al-Dīn Muḥammad ibn ʻUmar, 1149 or 50-1210",
+    "language": "Arabic",
+    "summary": "A copy of 2 works Kitab al-i‘jaz fi ’l-Qur’an al-'adhim by Al-Baqilani, and 'Inayat al-ijaz fi dirayat al-i‘jaz by al-Razi",
+    "bibliography": [
+     "MS McClean 193"
+    ],
+    "extent": "139 ff. 256 190 205 132",
+    "layout": "The texblock is unframed, 21 lines to a page.",
+    "origin": "681.",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti."
+   },
+   "work": {
+    "slug": "nihayat-ul-ijaz-fi-dirayat-il-ijaz-v33-2120",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 194",
+   "folios": 30,
+   "lines": 42,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34194",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34194",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34194",
+    "shelfmark": "MS McClean 194",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "Al-Qurʼān",
+    "bibliography": [
+     "MS McClean 194"
+    ],
+    "extent": "30 ff. 310 186 238 131",
+    "layout": "The text is framed by coloured rules, 42 lines to a page.",
+    "decoration": "The text block is is decorated with golden rosettes throughout and is framed by rules in blue, gold and green. Illuminated margins with gold and polychrome motifs. Fully illuminated opening and closing double-folios in light-blue, gold and pink.",
+    "origin": "early 19th century",
+    "provenance": [
+     "Purchased in May 1892 at the E.H. Lawrence sale, lot. 358. Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 198",
+   "folios": 98,
+   "lines": 21,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34195",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34195",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34195",
+    "shelfmark": "MS McClean 198",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_185",
+    "author_key": "person_306097087",
+    "title": "Mavāhib-ilāhī",
+    "author": "Muʻīn al-Dīn Yazdī, d. 1387",
+    "language": "Persian",
+    "summary": "The Mavāhib-ilāhī by Muʻīn al-Dīn Yazdī, d. 1387",
+    "bibliography": [
+     "MS McClean 198"
+    ],
+    "extent": "98 ff. 240 150 170 100",
+    "layout": "No borders around the textblock, 21 lines.",
+    "hands": [
+     "No decorations but a large number of comments on the margins."
+    ],
+    "origin": "778.",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Muzaffarids",
+     "Iran--History"
+    ]
+   },
+   "work": {
+    "slug": "mavaheb-e-elahi-v32-778",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 199",
+   "folios": 222,
+   "lines": 17,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34196",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34196",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34196",
+    "shelfmark": "MS McClean 199",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_21274",
+    "author_key": "person_76503034",
+    "title": "Baqīyah-ʼi naqīyah",
+    "author": "Amīr Khusraw Dihlavī, ca. 1253-1325",
+    "language": "Persian",
+    "summary": "The Baqīyah-ʼi naqīyah by Amīr Khusraw Dihlavī",
+    "bibliography": [
+     "MS McClean 199"
+    ],
+    "extent": "222 ff. 250 165 165 98",
+    "layout": "The poetic text is divided into two columns, and has oblique rubrications on the margins, 17 lines to a page.",
+    "hands": [
+     "Fasihuddin ibn Mohammad Aimin"
+    ],
+    "decoration": "The textblock is frames into double rules in black.",
+    "origin": "800",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "baqiyye-ye-naqiyye-v6-168",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 200",
+   "folios": 272,
+   "lines": 15,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34197",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34197",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34197",
+    "shelfmark": "MS McClean 200",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "Al-Qurʼān",
+    "bibliography": [
+     "MS McClean 200"
+    ],
+    "extent": "272 ff. 181 110 130 75",
+    "layout": "15 lines to a page.",
+    "decoration": "The textblock is framed by a blue rule and double red rules.",
+    "origin": "1074",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 201.1",
+   "folios": 2,
+   "lines": 14,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34199",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34199",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34199",
+    "shelfmark": "MS McClean 201.1",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "2 folios from al-Qur'an",
+    "bibliography": [
+     "MS McClean 201.1"
+    ],
+    "extent": "2 ff. - bifolio 405 320 320 240",
+    "layout": "14 lines to a page.",
+    "origin": "9th century",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS McClean 201.2",
+   "folios": 2,
+   "lines": 13,
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_34200",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_34200",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_34200",
+    "shelfmark": "MS McClean 201.2",
+    "collection": "The Fitzwilliam Museum",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "Fragments from al-Qur'an",
+    "bibliography": [
+     "MS McClean 201.2"
+    ],
+    "extent": "2 ff. - bifolio 590 360 460 275",
+    "layout": "13 lines to a page",
+    "origin": "11th century",
+    "provenance": [
+     "Bequeathed by Mr Frank McClean in 1904."
+    ],
+    "source": "Manuscript description based on James Montague Rhodes \"A Descriptive Catalogue of the McClean Collection of Manuscripts in the Fitzwilliam Museum\", Cambridge University Press, 1912; with corrections and additions supplied by Marcus Fraser and Giorgia M. Maffioli Brigatti.",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

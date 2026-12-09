@@ -1,0 +1,318 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-oxford-trinity-college",
+  "name": "کالج ترینیتی دانشگاه آکسفورد",
+  "city": "آکسفورد",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کالج ترینیتی دانشگاه آکسفورد"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Trinity College MS. 106",
+   "folios": 302,
+   "lines": 15,
+   "script_names": "نسخ",
+   "scribe_name": "ʻAlī al-Naqshī",
+   "copy_date_raw": "1281ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33233",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33233",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33233",
+    "shelfmark": "Trinity College MS. 106",
+    "collection": "Danson Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "scribe": "ʻAlī al-Naqshī",
+    "language": "Arabic",
+    "summary": "A copy of the Qurʼān copied in Egypt in 1281 AH/1864 CE.",
+    "notes": [
+     "A complete copy. Unusually, as it is often spoken but rarely written, the word آمين 'Amen' has been added at the end of Sūrat al-Fātiḥah.",
+     "Inserted card headed 'Blanchard's Egyptian Museum, Sharia Kamel, Cairo, Egypt', containing a rough transliteration of the colophon."
+    ],
+    "extent": "ff. i + 302 + i ; first folio blank and last folio recto with an empty gold-bordered text box, verso blank. 165 118",
+    "layout": "One column throughout. Fols. 2b and 3a have seven lines of text each per page; otherwise fifteen lines per page. 112 70",
+    "hands": [
+     "Script: Small Naskh in black ink. Chapter headings in white. Text is fully pointed. Recitation rules in red ink. Each juzʾ is marked with a different flowerburst and foliate design. Scribe: ʻAlī al-Naqshī"
+    ],
+    "decoration": "Folios 2b and 3a decorated in gold and other colours with floral and foliate designs in blue, green, gold, red, and pink. Verse endings are marked with gold roundels. Text boxes are in gold with red outlines.",
+    "binding": "Eastern binding in reddish-brown leather over boards with gold borders and a central floral spray. Doublures have blue pastedowns. Envelope flap.",
+    "origin": "Egypt. Rabīʻ II 1281 September-October 1864",
+    "provenance": [
+     "Bookplate of John Raymond Danson."
+    ],
+    "acquisition": "The Trinity College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Trinity College's Handlist of Manuscripts.",
+    "subjects": [
+     "Qurʼan--Manuscripts"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Trinity College MS. 107",
+   "folios": 171,
+   "lines": 15,
+   "dimensions": "14.5×23.0سم",
+   "script_names": "نستعلیق",
+   "scribe_name": "Mīrzā Bāqir \"Tishnah\" Shīrāzī",
+   "copy_date_raw": "1264ق",
+   "incipit_text": "بنامت نامه را سر بر گشایم ‖ که اندر کوی عشقت میسرایم",
+   "explicit_text": "گر تا چون بندگان آیند در راه ‖ که نبرد ره برد در نزد شاه",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33235",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33235",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33235",
+    "shelfmark": "Trinity College MS. 107",
+    "collection": "Danson Oriental Manuscripts",
+    "work_key": "work_2098",
+    "author_key": "person_68058549",
+    "title": "Kashf al-arwāḥ",
+    "author": "Jamālī, 1413 or 14-1474 or 5",
+    "scribe": "Mīrzā Bāqir \"Tishnah\" Shīrāzī",
+    "language": "Persian",
+    "summary": "A Qājār-era illustrated copy of the mathnawī Yūsuf va Zulaykhā of Pīr Jamāl Ardistānī (d. 1474-75). Usually entitled Kashf al-arwāḥ, it is a long poem on the history of Joseph son of Jacob and Potiphar's wife (Zulaykhā).",
+    "notes": [
+     "In title cartouche on fol. 1b, author given erroneously as Jāmī, 1414-1492 'هذا كتاب يوسف وزليخا من كلام جامي عليه الرحمة. Perhaps an error for 'Jamālī.'"
+    ],
+    "bibliography": [
+     "For other copies, see: Dirāyatī, Muṣṭafá, and Mūzih va Markaz-i Asnād Iran. Majlis-i Shūrā-yi Islāmī. Kitābkhānah. Fihristvārah-i dastnivishtʹhā-yi Īrān (Dinā). Chāp-i 1., Kitābkhānah, Mūzih va Markaz-i Asnād-i Majlis-i Shūrā-yi Islāmī, 2010, vol. 8, p. 606."
+    ],
+    "extent": "ff. 171 + i. Folio 171 is blank save for text boxes. 23.5 15.1 2.6 14.5 23.0 8.8 16.5",
+    "layout": "Two columns, except for Qurʾānic quotations. 15 lines per page.",
+    "hands": [
+     "Script: Nastaʿlīq in black ink. Qurʾānic quotations in red ink.Scribe: Mīrzā Bāqir \"Tishnah\" Shīrāzī"
+    ],
+    "decoration": "Opening two pages richly decorated in typical Qājār-era style. Inner text borders in black, blue, red, and gold. Outer border similar. There are 34 paintings on fols. 6b, 7b, 10b, 11b, 14b, 17b, 20a, 27a, 31b, 35b, 43b, 45a, 50b, 53a, 60b, 62b, 66a, 68b, 71a, 74b, 93b, 95a, 100b, 103b, 109a, 112a, 117b, 124a, 127b, 134b, 139b, 146a, 154b, and 164b.",
+    "binding": "Contemporaneous Qājār-era lacquer binding with floral border and depictions of court and hunting scenes on the outer and inner covers.",
+    "origin": "Herāt (?) Rūz-i yakshanbih, 12th Jumādā I (1264?). The year is not mentioned, but the colophon states that the book was copied at the time of Yār Muḥammad Khān, presumeably the ruler of Herāt from 1842-1851. The only year during his reign in which 12th Jumādā I fell on a Sunday was AH 1264. Sunday 16th April 1848(?)",
+    "provenance": [
+     "Owner's note of Mīr Yār Muḥammad Khān. این کتاب ملکیة مير يار محمد خان ... فقير داده شود بقلم صاحب بهادر",
+     "The collection of John Raymond Danson."
+    ],
+    "acquisition": "The Trinity College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Trinity College's Handlist of Manuscripts.",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Sufi poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "kasf-ol-arvah-v26-333",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Trinity College MS. 108/1",
+   "folios": 317,
+   "lines": 11,
+   "dimensions": "19.0×32.2سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1850م",
+   "incipit_text": "افتتاح ابواب سخن بنام مبدع حقیقی هنر است . . . اما بعد بر رای حداقت برای طالبان این مذاق و تالیان این اوراق مخفی و محتجب نمانده",
+   "explicit_text": "که تمام سیر شکاری و اوستادی در تشخیصات مرض و مراح دانی جانور است والله اعلم بالصواب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33236",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33236",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33236",
+    "shelfmark": "Trinity College MS. 108",
+    "collection": "Danson Oriental Manuscripts",
+    "title": "Bāznāmah",
+    "author": "Dīn Muḥammad, fl. c. 1850",
+    "language": "Persian",
+    "summary": "Two illustrated treatises on hunting compiled, apparently at the command of Maharaja Dalip Singh, by one Dīn Muḥammad in around 1850. The first is on birds of prey and their care and use. The second is on hunting with cheetahs and lynxes.",
+    "extent": "ff. i + 317 + ii 33.3 21.9 3.8 19.0 32.2 12.5 23.0",
+    "layout": "Single column of 11 lines per page.",
+    "hands": [
+     "Script: Clear Nastaʿlīq in black ink with rubrication."
+    ],
+    "decoration": "Fols. 1b-2a with decorated headpiece in gold, red, blue, green, and pink, and floral margins. Every folio has an inner text-box border in blue, red, black, and gold. Outer border in gold. Text written within gold cloud bands throughout. Many paintings.",
+    "binding": "Half-bound in dark-brown leather and brown cloth. Gold borders on leather. Spine has 5 bands as well as gold decoration. Title \"Indian System of Hawking\" given on spine.",
+    "origin": "Punjab(?) Undated, but c. 1850.",
+    "provenance": [
+     "Commissioned by and possibly made for Duleep Singh, Maharajah, 1838-1893",
+     "The collection of John Raymond Danson."
+    ],
+    "acquisition": "The Trinity College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Trinity College's Handlist of Manuscripts.",
+    "subjects": [
+     "Beneficial birds",
+     "Falconry",
+     "Avian medicine",
+     "Hunting"
+    ]
+   },
+   "work": {
+    "title": "بازنامه",
+    "author_name": "دین محمد",
+    "language": "فارسی",
+    "transliteration": "bāznāme",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "Trinity College MS. 108/2",
+   "folios": 317,
+   "lines": 11,
+   "dimensions": "19.0×32.2سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1850م",
+   "incipit_text": "متضمن بر نوزده باب باب اول در معرفت یوز وسیاه گوش مشتمل بر دو فصل است",
+   "explicit_text": "وقتیکه شکار تماشای موی مشغول شود برق انداز یا برنه شده از عقب صید آمده تیر تیک زند مجرب است والله اعلم یالصواب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33236",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33236",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33236",
+    "shelfmark": "Trinity College MS. 108",
+    "collection": "Danson Oriental Manuscripts",
+    "title": "Maqālah-'i thānavī dar tiyār (ṭiyār) kardan-i yūz va siyāh gūsh",
+    "author": "Dīn Muḥammad, fl. c. 1850",
+    "language": "Persian",
+    "summary": "Two illustrated treatises on hunting compiled, apparently at the command of Maharaja Dalip Singh, by one Dīn Muḥammad in around 1850. The first is on birds of prey and their care and use. The second is on hunting with cheetahs and lynxes.",
+    "extent": "ff. i + 317 + ii 33.3 21.9 3.8 19.0 32.2 12.5 23.0",
+    "layout": "Single column of 11 lines per page.",
+    "hands": [
+     "Script: Clear Nastaʿlīq in black ink with rubrication."
+    ],
+    "decoration": "Fols. 1b-2a with decorated headpiece in gold, red, blue, green, and pink, and floral margins. Every folio has an inner text-box border in blue, red, black, and gold. Outer border in gold. Text written within gold cloud bands throughout. Many paintings.",
+    "binding": "Half-bound in dark-brown leather and brown cloth. Gold borders on leather. Spine has 5 bands as well as gold decoration. Title \"Indian System of Hawking\" given on spine.",
+    "origin": "Punjab(?) Undated, but c. 1850.",
+    "provenance": [
+     "Commissioned by and possibly made for Duleep Singh, Maharajah, 1838-1893",
+     "The collection of John Raymond Danson."
+    ],
+    "acquisition": "The Trinity College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Trinity College's Handlist of Manuscripts.",
+    "subjects": [
+     "Beneficial birds",
+     "Falconry",
+     "Avian medicine",
+     "Hunting"
+    ]
+   },
+   "work": {
+    "title": "مقاله ثانوی در تیار (طیار) کردن یوز و سیاه گوش",
+    "author_name": "دین محمد",
+    "language": "فارسی",
+    "transliteration": "maqāle-’e sānavī dar teyār kardan-e yūz va seyāh gūš",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Trinity College MS. 109",
+   "folios": 285,
+   "lines": 16,
+   "script_names": "نسخ",
+   "copy_date_raw": "1235ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33237",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33237",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33237",
+    "shelfmark": "Trinity College MS. 109",
+    "collection": "Danson Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A copy of the Qurʼān copied in 1235 AH/1819-20 CE, possibly in Istanbul",
+    "notes": [
+     "A complete copy."
+    ],
+    "extent": "ff. i + 285 + i; folio 285 is blank. 180 100",
+    "layout": "One column throughout. Fols. 2b and 3a have six lines of text each per page; otherwise sixteen lines per page. There are visible impressions of the misṭarah. 122 68",
+    "hands": [
+     "Script: Small Naskh in black ink. Chapter headings in red. Text is fully pointed. Recitation rules in red ink."
+    ],
+    "decoration": "Folios 1b and 2a decorated in gold and other colours with floral and foliate designs in blue, green, gold, red, and pink. Text boxes are in gold and black. Outer border in red ink.",
+    "binding": "Lacquer binding with flowers.",
+    "origin": "Turkey (?) 1235 1819-20",
+    "provenance": [
+     "The collections of John Raymond Danson."
+    ],
+    "acquisition": "The Trinity College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Trinity College's Handlist of Manuscripts.",
+    "subjects": [
+     "Qurʼan--Manuscripts"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Trinity College MS. 110",
+   "folios": 60,
+   "lines": 15,
+   "script_names": "نسخ",
+   "incipit_text": "بسم الله الرحمن الرحیم صلی الله علی سیدنا محمد وعلی آله وصحبه وسلم الحمد لله الذی هدانا للایمان والاسلام ... وبعد هذا فالغرض فی هذا الکتاب ذکر الصلوة علی النبی صلی الله علیه وسلم وفضائلها",
+   "explicit_text": "وصلی الله علی سیدنا محمد خاتم النبیین وإمام المرسلین وعلی آله وصحبه وسلم تسلیماً",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33238",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33238",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33238",
+    "shelfmark": "Trinity College MS. 110",
+    "collection": "Danson Oriental Manuscripts",
+    "work_key": "work_268",
+    "author_key": "person_60346321",
+    "title": "Dalāʼil al-khayrāt wa-shawāriq al-anwār fī dhikr al-ṣalāt ʻalá al-nabī al-mukhtār",
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, ?-1465",
+    "author_viaf": "http://viaf.org/viaf/60346321",
+    "language": "Arabic",
+    "summary": "A fine copy of al-Jazūlī's Dalāʼil al-khayrāt, the famous manual of prayers for the Prophet.",
+    "notes": [
+     "Followed by the duʿāʾ (supplication) of completion."
+    ],
+    "bibliography": [
+     "GAL II 252"
+    ],
+    "extent": "ff. i + 60 + i 182 119 14 179 115 114 60",
+    "layout": "Single column of fifteen lines per page.",
+    "hands": [
+     "Script: Fine Naskh in black ink with rubrications. Text is fully vocalised. Alternative readings marked 'nuskhah' given in margins in red ink."
+    ],
+    "decoration": "Opening ʿunwān headpiece in gold, red, and blue. Text boxes in gold, red, and black. Chapter divisions in gold and various colours. Gold roundels for punctuation. Two full-page gilded illustrations of the sacred precincts of Mecca and Medinah on fols. 10b-11a.",
+    "binding": "Ottoman Turkish (?) binding of brown leather over pasteboards. Gold-tooling of lozenges in centre and pattern round edge. Pastedowns of yellow paper.",
+    "origin": "Ottoman Turkey (?) Undated, but 12th/18th century (?)",
+    "provenance": [
+     "Note of Nardbānī-zādah Shaykh ʻAbd Allāh Pāshā, dated Dhū al-Ḥijjah 1194/November-December 1780, apparently asking for a copy to be made from this manuscript in the Holy city of Mecca.",
+     "Ex libris of Robert Brown of Campster, 1842-1895",
+     "Bookplate of John Raymond Danson."
+    ],
+    "acquisition": "The Trinity College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Trinity College's Handlist of Manuscripts.",
+    "subjects": [
+     "Islam--Prayers and devotions"
+    ]
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1336 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-cambridge-jesus-college",
+  "name": "کالج جیزس دانشگاه کمبریج",
+  "city": "کمبریج",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کالج جیزس دانشگاه کمبریج"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Z. 1",
+   "folios": 113,
+   "script_names": "تعلیق",
+   "explicit_text": "f. 113v: The manuscript ends with the following sentence: که همه سلطنت آسمان وزمین بمن واود شد اکنون",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7913",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7913",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7913",
+    "shelfmark": "Z. 1",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_1635",
+    "author_key": "person_316749278",
+    "title": "Injīl",
+    "author": "Matthew, the Apostle, Saint",
+    "author_viaf": "http://viaf.org/viaf/316749278/",
+    "language": "Persian",
+    "summary": "1 copy of Injīl by Matthew, the Apostle, Saint",
+    "bibliography": [
+     "no. 93"
+    ],
+    "extent": "113 ff. 23,5 13 16,5 7,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Cardboard and brown leather binding Both covers decorated with a carved frame and three central lobes",
+    "condition": "Poor condition; the quires are dettached from the spine and some pages are worm-holed",
+    "origin": "undated",
+    "subjects": [
+     "Bible. N.T.",
+     "Christian literature, Persian"
+    ]
+   },
+   "work": {
+    "slug": "انجیل-77420",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2410"
+   }
+  },
+  {
+   "shelfmark": "Z. 2/1",
+   "folios": 113,
+   "range": "1پ تا 46پ",
+   "script_names": "تعلیق",
+   "explicit_text": "f. 2r Begining of the treatise: اما بعد چون انسانرا حسن وخوبی ،کمال ومحبوبی در ظهور اخلاق حمیده وصفات پندیده است",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7923",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7923",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7923",
+    "shelfmark": "Z. 2",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10007",
+    "title": "Tuḥfat al-aḥbāb",
+    "language": "Persian",
+    "summary": "3 works by anonymous authors on the subjects of Islamic ethics and Persian poetry",
+    "bibliography": [
+     "no. 266"
+    ],
+    "extent": "113 ff. 13,4 8,5",
+    "foliation": "Foliation supplied by the cataloguer (previous foliation in pencil starting from the end of the book); there are marks of an original pagination, but the margins have been trimmed",
+    "layout": "7 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Border surrounding the writing surface in gold, red and blue ink Margins decorated with gilded floral motifs Decorated friezes in f. 1v and f. 77v",
+    "binding": "Modern binding",
+    "condition": "Fair condition, although some margins have worm holes",
+    "origin": "undated",
+    "subjects": [
+     "Islamic ethics",
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "تحفة-الاحباب-73166",
+    "method": "fihrist_key",
+    "via_record": "manuscript_8423"
+   }
+  },
+  {
+   "shelfmark": "Z. 2/2",
+   "folios": 113,
+   "range": "47ر تا 75پ",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7923",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7923",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7923",
+    "shelfmark": "Z. 2",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_1192",
+    "title": "Collection of poems",
+    "language": "Persian",
+    "summary": "3 works by anonymous authors on the subjects of Islamic ethics and Persian poetry",
+    "extent": "113 ff. 13,4 8,5",
+    "foliation": "Foliation supplied by the cataloguer (previous foliation in pencil starting from the end of the book); there are marks of an original pagination, but the margins have been trimmed",
+    "layout": "7 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Border surrounding the writing surface in gold, red and blue ink Margins decorated with gilded floral motifs Decorated friezes in f. 1v and f. 77v",
+    "binding": "Modern binding",
+    "condition": "Fair condition, although some margins have worm holes",
+    "origin": "undated",
+    "subjects": [
+     "Islamic ethics",
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "title": "[مجموعۀ اشعار فارسی]",
+    "language": "فارسی",
+    "transliteration": "collecteon of poems",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Z. 2/3",
+   "folios": 113,
+   "range": "77پ تا 90پ",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7923",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7923",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7923",
+    "shelfmark": "Z. 2",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_1192",
+    "title": "Collection of poems",
+    "language": "Persian",
+    "summary": "3 works by anonymous authors on the subjects of Islamic ethics and Persian poetry",
+    "extent": "113 ff. 13,4 8,5",
+    "foliation": "Foliation supplied by the cataloguer (previous foliation in pencil starting from the end of the book); there are marks of an original pagination, but the margins have been trimmed",
+    "layout": "7 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Border surrounding the writing surface in gold, red and blue ink Margins decorated with gilded floral motifs Decorated friezes in f. 1v and f. 77v",
+    "binding": "Modern binding",
+    "condition": "Fair condition, although some margins have worm holes",
+    "origin": "undated",
+    "subjects": [
+     "Islamic ethics",
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "title": "[مجموعۀ اشعار فارسی]",
+    "language": "فارسی",
+    "transliteration": "collecteon of poems",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Z. 3",
+   "folios": 202,
+   "dimensions": "12×22سم",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7924",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7924",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7924",
+    "shelfmark": "Z. 3",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_1167",
+    "author_key": "person_27052262",
+    "title": "Kitāb-i Jāmiʿ-i ʿAbbāsī tamām mashhab-i muslimāʾī va dīn ast",
+    "author": "ʻĀmilī, Bahāʾ al-Dīn Muḥammad ibn Ḥusayn, 1547-1621",
+    "author_viaf": "http://viaf.org/viaf/27052262/",
+    "language": "Persian",
+    "summary": "1 copy of Kitāb-i Jāmiʿ-i ʿAbbāsī tamām mashhab-i muslimāʾī va dīn ast by ʻĀmilī, Bahāʾ al-Dīn Muḥammad ibn Ḥusayn, 1547-1621",
+    "bibliography": [
+     "no. 352"
+    ],
+    "extent": "202 ff. 22 12 17,8 8,8",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "binding": "Brown leather binding Both covers decorated with a carved frame and three central lobes",
+    "condition": "Fair condition",
+    "origin": "undated",
+    "subjects": [
+     "Islamic law--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "jame-e-abbasi-v9-1552",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 4",
+   "folios": 75,
+   "script_names": "تعلیق",
+   "copy_date_raw": "1049ق",
+   "incipit_text": "خلایق پس وپس یویان ملایک حق کویان",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7925",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7925",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7925",
+    "shelfmark": "Z. 4",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20635",
+    "author_key": "person_21923062",
+    "title": "Dīvān",
+    "author": "Badr-i Chāch, d. 1346",
+    "author_viaf": "http://viaf.org/viaf/21923062/",
+    "language": "Persian",
+    "summary": "Dīvān by Badr-i Chāch, d. 1346",
+    "notes": [
+     "First page bears the title Miʿrāj'nāmah معراج نامه"
+    ],
+    "bibliography": [
+     "no. 516"
+    ],
+    "extent": "75 ff. 26,3 17,5 19,5 10,5",
+    "layout": "16/17 lines per page",
+    "hands": [
+     "Taʿlīq, black ink Muḥammad ʿAlī Ṣāfī محمد علی صافی"
+    ],
+    "binding": "Modern binding",
+    "condition": "Good condition; some pages restored",
+    "origin": "1049 1639",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Laudatory poetry, Persian",
+     "Delhi (Sultanate)--History"
+    ]
+   },
+   "work": {
+    "slug": "d-e-badr-e-caci-v15-48",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 5",
+   "folios": 252,
+   "dimensions": "12×23سم",
+   "script_names": "تعلیق",
+   "copy_date_raw": "1099ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7926",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7926",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7926",
+    "shelfmark": "Z. 5",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20666",
+    "author_key": "person_56731778",
+    "title": "Dīvān",
+    "author": "Ḥāfiẓ, 14th cent.",
+    "author_viaf": "http://viaf.org/viaf/56731778/",
+    "language": "Persian",
+    "summary": "Dīvān by Ḥāfiẓ, 14th cent.",
+    "bibliography": [
+     "no. 533"
+    ],
+    "extent": "252 ff. 23 12 12 5,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "binding": "Brown leather binding Both covers decorated with a carved frame and three central lobes",
+    "condition": "Fair condition, but some pages are detached",
+    "origin": "1099 1688",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "d-e-hafez-e-sirazi-v15-267",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 6",
+   "folios": 447,
+   "script_names": "نستعلیق",
+   "incipit_text": "f. 1v بسم الله الرحمن الرحیم",
+   "explicit_text": "First verse: f. 1v دل من پیر تعلیمست و من طفل زبان دانش دم تسلیم سر عشر وسر زانو دبستانش",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7927",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7927",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7927",
+    "shelfmark": "Z. 6",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20628",
+    "author_key": "person_5823159248553004870007",
+    "title": "Dīvān",
+    "author": "Khāqānī, Afz̤al al-Dīn Shirvānī, ca. 1126-1198 or 9",
+    "author_viaf": "http://viaf.org/viaf/5823159248553004870007/",
+    "language": "Persian",
+    "summary": "Dīvān by Khāqānī, Afz̤al al-Dīn Shirvānī, ca. 1126-1198 or 9",
+    "bibliography": [
+     "no. 1062"
+    ],
+    "extent": "447 ff. 16,3 8,4 10",
+    "foliation": "Original foliation in Arabic numbers",
+    "layout": "19 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Border of the writting surface in red and black ink",
+    "binding": "Brown leather binding with flap Both boards decorated with gilded frame and three central lobes; flap decorated with gold",
+    "condition": "Good condition",
+    "origin": "1800 ca.",
+    "provenance": [
+     "The manuscript belonged to Captain Edward Thurlow Hihgame, who gave it to his cousin Edward Hihgame"
+    ],
+    "acquisition": "Presented by Edward Hihgame, fellow of Jesus College",
+    "subjects": [
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "d-e-xaqani-ye-sirvani-v15-388",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 7",
+   "folios": 186,
+   "script_names": "تعلیق",
+   "copy_date_raw": "1096ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7928",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7928",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7928",
+    "shelfmark": "Z. 7",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20962",
+    "author_key": "person_100206721",
+    "title": "Gulistān",
+    "author": "Saʿdī",
+    "author_viaf": "http://viaf.org/viaf/100206721/",
+    "language": "Persian",
+    "summary": "1 copy of Gulistān by Saʿdī",
+    "bibliography": [
+     "no. 1094"
+    ],
+    "extent": "186 ff. 18,4 11,8 12",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "11 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Binding in cardboard and leather with carved decoration",
+    "condition": "Good condition",
+    "origin": "1096 1685",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Sufi poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 8",
+   "folios": 115,
+   "script_names": "نستعلیق",
+   "incipit_text": "حمدو سپاس‌ بیقیاس‌ مر حضرت‌ شاهی‌ را که‌ از جمله‌ بندگان‌ خویش‌ بشر مراتب اعلی داد",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7929",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7929",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7929",
+    "shelfmark": "Z. 8",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_151",
+    "author_key": "person_317199908",
+    "title": "Mufarriḥ al-qulūb",
+    "author": "Tāj al-Dīn ibn Muʿīn Malikī",
+    "language": "Persian",
+    "summary": "1 copy of Mufarriḥ al-qulūb by Tāj al-Dīn ibn Muʿīn Malikī",
+    "bibliography": [
+     "no. 1230",
+     "Persian version of the Hitopadeśa हितोपदश , a collection of Indian fables written by Viṣṇuśarman"
+    ],
+    "extent": "115 ff. 24,5 15,5 19,5 10,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Binding in brown leather Both covers decorated with central carved lobe",
+    "condition": "Good condition",
+    "origin": "undated",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Fables, Sanskrit",
+     "Fables, Persian",
+     "Persian poetry"
+    ]
+   },
+   "work": {
+    "slug": "mofarreh-ol-qolub-v30-1872",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 9/1",
+   "folios": 156,
+   "range": "4پ تا 5ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1118ق",
+   "incipit_text": "The first hemistich in f. 4v reads: در طریق عاشقی آز رزمی باید کشید",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7930",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+    "shelfmark": "Z. 9",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21045",
+    "author_key": "person_51467595",
+    "title": "Poem",
+    "author": "Kātibī Turshī̄zī, Muḥammad ibn ʻAbd Allāh, d. ca. 1434",
+    "author_viaf": " http://viaf.org/viaf/51467595",
+    "language": "Persian",
+    "summary": "Miscellaneous manuscript bearing the English title: Miscellaneous Persian Poetry ＆Prose, Extracts from Poems ＆Forms of Commissions, Deeds, etc.",
+    "bibliography": [
+     "no. 1546"
+    ],
+    "extent": "156 ff. [57 of them blank] 23,8",
+    "foliation": "Foliation supplied by the cataloguer",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "binding": "Modern binding in red leather with flap",
+    "condition": "Good condition",
+    "origin": "1118 ca. 1707 ca.",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Firmans",
+     "Mogul Empire--History"
+    ]
+   },
+   "work": {
+    "title": "[منظومه‌ای از کاتبی ترشیزی]",
+    "author_name": "محمد بن عبد الله کاتبی ترشیزی نیشابوری",
+    "language": "فارسی",
+    "transliteration": "poem",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Z. 9/2",
+   "folios": 156,
+   "range": "6پ تا 35ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1118ق",
+   "incipit_text": "The first verse in f. 6v reads: ثنا میکنم ایزد پاک را ثریا ده طارم تاک را",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7930",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+    "shelfmark": "Z. 9",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20083",
+    "author_key": "person_30145911203827062840",
+    "title": "Sāqī'nāmah",
+    "author": "Ẓuhūrī, Nūr al-Dīn Muḥammad, 1537 or 8-1616 or 17",
+    "author_viaf": "http://viaf.org/viaf/30145911203827062840",
+    "language": "Persian",
+    "summary": "Miscellaneous manuscript bearing the English title: Miscellaneous Persian Poetry ＆Prose, Extracts from Poems ＆Forms of Commissions, Deeds, etc.",
+    "bibliography": [
+     "no. 1546"
+    ],
+    "extent": "156 ff. [57 of them blank] 23,8",
+    "foliation": "Foliation supplied by the cataloguer",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "binding": "Modern binding in red leather with flap",
+    "condition": "Good condition",
+    "origin": "1118 ca. 1707 ca.",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Firmans",
+     "Mogul Empire--History"
+    ]
+   },
+   "work": {
+    "slug": "saqi-name-v17-1302",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 9/3",
+   "folios": 156,
+   "range": "45ر تا 88ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1118ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7930",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+    "shelfmark": "Z. 9",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10002",
+    "title": "Collection of copies of fermans",
+    "language": "Persian",
+    "summary": "Miscellaneous manuscript bearing the English title: Miscellaneous Persian Poetry ＆Prose, Extracts from Poems ＆Forms of Commissions, Deeds, etc.",
+    "bibliography": [
+     "no. 1546"
+    ],
+    "extent": "156 ff. [57 of them blank] 23,8",
+    "foliation": "Foliation supplied by the cataloguer",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "binding": "Modern binding in red leather with flap",
+    "condition": "Good condition",
+    "origin": "1118 ca. 1707 ca.",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Firmans",
+     "Mogul Empire--History"
+    ]
+   },
+   "work": {
+    "title": "[رونوشت فرمان‌ها]",
+    "language": "فارسی",
+    "transliteration": "collecteon of copees of fermans",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Z. 9/4",
+   "folios": 156,
+   "range": "98پ تا 99پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1118ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7930",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7930",
+    "shelfmark": "Z. 9",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10003",
+    "language": "Persian",
+    "summary": "Miscellaneous manuscript bearing the English title: Miscellaneous Persian Poetry ＆Prose, Extracts from Poems ＆Forms of Commissions, Deeds, etc.",
+    "bibliography": [
+     "no. 1546"
+    ],
+    "extent": "156 ff. [57 of them blank] 23,8",
+    "foliation": "Foliation supplied by the cataloguer",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "binding": "Modern binding in red leather with flap",
+    "condition": "Good condition",
+    "origin": "1118 ca. 1707 ca.",
+    "provenance": [
+     "The manuscript was the property of George Lewis, d. 1729, as stated in a seal bearing his name in Arabic characters and the date 1707"
+    ],
+    "acquisition": "Presented by George Lewis, d. 1729",
+    "subjects": [
+     "Persian poetry--747-1500",
+     "Firmans",
+     "Mogul Empire--History"
+    ]
+   },
+   "work": {
+    "title": "Document issued by the chancellery of Aurangzeb, Emperor of Hindustan (1618-1707) محمد اورنگزیب",
+    "language": "فارسی",
+    "key": "fihrist:work_10003",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Z. 10",
+   "folios": 42,
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7914",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7914",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7914",
+    "shelfmark": "Z. 10",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10014",
+    "author_key": "person_f407",
+    "title": "Persian Grammar for Natives of Hindustan",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "Collection of Persian verbs with their conjugations in four columns and the corresponding Urdu translation; f. 29, somehow bound together with the list of verbs, contains some verses in Persian",
+    "bibliography": [
+     "no. 1509"
+    ],
+    "extent": "42 ff. 20 15,2 16,5 11,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "4 columns, 14 lines per page",
+    "hands": [
+     "Taʿlīq, black ink for the Persian and red for the Hindustani"
+    ],
+    "binding": "Binding in cardboard and leather with carved decoration",
+    "condition": "Good condition",
+    "origin": "undated",
+    "subjects": [
+     "Persian language--Glossaries, vocabularies, etc.",
+     "Persian language--Grammar",
+     "Hindustani language--Grammar"
+    ]
+   },
+   "work": {
+    "title": "[دستور زبان فارسی برای هندیان]",
+    "language": "فارسی",
+    "transliteration": "persean grammar for nateves of hendostan",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Z. 11",
+   "folios": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "1048ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7915",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7915",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7915",
+    "shelfmark": "Z. 11",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10001",
+    "title": "al-Juzʾ al-sābiʿ wa-al-ʿishrūn min kitāb Allāh al-ʿazīz",
+    "language": "Arabic",
+    "summary": "1 copy of al-Juzʾ al-sābiʿ wa-al-ʿishrūn min kitāb Allāh al-ʿazīz",
+    "bibliography": [
+     "no. 943"
+    ],
+    "extent": "15 ff. 26 14,5 15 9,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "13 lines per page",
+    "hands": [
+     "Naskh, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Bound with a paper cover",
+    "condition": "Good condition",
+    "origin": "1048 ca. 1638 ca.",
+    "provenance": [
+     "The manuscript was a pious endowment made by the Shaykh Abū Bakr ibn ʿAbd Allāh al-Khawlānī in 1638. According to the donation statament in f. 1r, the endowment consisted in a copy of the entire Qurʾān divided in ajzāʾ."
+    ],
+    "subjects": [
+     "Koran",
+     "Koran--Recitation"
+    ]
+   },
+   "work": {
+    "title": "الجزء السابع والعسرون من کتاب الله العزیز",
+    "language": "عربی",
+    "transliteration": "al-juz’-us sābi‘ wa al-‘išrūn min kitāb allāh-ul ‘azīz",
+    "key": "fihrist:work_10001",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Z. 12/1",
+   "folios": 176,
+   "range": "1پ تا 16ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "1270ق",
+   "incipit_text": "f. 1v بسم الله الرحمن الرحیم وبه نستعین الحمد لله علی الانعام وشکر له علی الالهام والصلاة والسلام علی خیر الانام وعلی اهله وصحبه الاعلام",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7916",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7916",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7916",
+    "shelfmark": "Z. 12",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_6590",
+    "author_key": "person_46986778",
+    "title": "al-Kāfī fī ʿilmay al-ʿarūḍ wa-al-qawāfī",
+    "author": "Khawwāṣ, Aḥmad ibn ʻAbbād, 1378?-1454",
+    "author_viaf": "http://viaf.org/viaf/46986778/",
+    "language": "Arabic",
+    "summary": "2 works by 2 authors on the subject of Arabic language",
+    "bibliography": [
+     "no. 1001"
+    ],
+    "extent": "176 ff. 22,5 17,5 15 11",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "23 lines per page",
+    "hands": [
+     "Cursive naskh, black ink Yūsuf al-Asīr يوسف الاسير"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Modern binding in cardboard",
+    "condition": "Good condition",
+    "origin": "1270 1853",
+    "provenance": [
+     "The manuscript belonged to Samuel Lyde; the ownership statement of the title page is dated in 1858"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Arabic language--Inflection--Early works to 1800",
+     "Arabic language--Grammar--Early works to 1800",
+     "Arabic language--Versification"
+    ]
+   },
+   "work": {
+    "slug": "al-kafi-fi-ilmay-il-aru-wa-l-qawafi-v25-1503",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 12/2",
+   "folios": 176,
+   "range": "17پ تا 174پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "1270ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7916",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7916",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7916",
+    "shelfmark": "Z. 12",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9998",
+    "author_key": "person_f4421",
+    "title": "al-Ṣāfīyah",
+    "author": "Yūsuf ibn ʿAbd al-Malik al-ʿAqūr",
+    "language": "Arabic",
+    "summary": "2 works by 2 authors on the subject of Arabic language",
+    "bibliography": [
+     "no. 824",
+     "Commentary on the grammatical treatise entitled al-Shāfīyah الشافية by Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249 ابن الحاجب، عثمان ابن عمر"
+    ],
+    "extent": "176 ff. 22,5 17,5 15 11",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "23 lines per page",
+    "hands": [
+     "Cursive naskh, black ink Yūsuf al-Asīr يوسف الاسير"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Modern binding in cardboard",
+    "condition": "Good condition",
+    "origin": "1270 1853",
+    "provenance": [
+     "The manuscript belonged to Samuel Lyde; the ownership statement of the title page is dated in 1858"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Arabic language--Inflection--Early works to 1800",
+     "Arabic language--Grammar--Early works to 1800",
+     "Arabic language--Versification"
+    ]
+   },
+   "work": {
+    "title": "الصافیة",
+    "author_name": "یوسف ابن عبد الملک العقور",
+    "language": "عربی",
+    "transliteration": "aṣ-ṣāfīya",
+    "key": "fihrist:work_9998",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Z. 13/1",
+   "folios": 108,
+   "range": "1پ تا 20ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "1269ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7917",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7917",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7917",
+    "shelfmark": "Z. 13",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10012",
+    "author_key": "person_29665940",
+    "title": "Kitāb al-shāfīyah fī al-taṣrīf",
+    "author": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+    "author_viaf": "http://viaf.org/viaf/29665940/",
+    "language": "Arabic",
+    "summary": "2 works by 2 authors on the subject of Arabic language",
+    "bibliography": [
+     "no. 780"
+    ],
+    "extent": "108 ff. 19,5 13,8 15 7,8",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "23 lines per page Catchwords in each verso",
+    "hands": [
+     "Naskh, black ink Abū Ḥasan al-Kustī al-Shāfiʿī al-Bayrūtī ابو حسن الكستي الشافعي البيروتي"
+    ],
+    "binding": "Modern binding in cardboard",
+    "condition": "Good condition",
+    "origin": "1269 1852",
+    "provenance": [
+     "The manuscript belonged to Samuel Lyde; the ownership statement of the title page is dated in 1858"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Arabic language--Inflection--Early works to 1800",
+     "Arabic language--Grammar--Early works to 1800",
+     "Arabic language--Lexicography"
+    ]
+   },
+   "work": {
+    "title": "کتاب الشافیة فی التصریف",
+    "author_name": "ابن الحاجب، عثمان بن عمر",
+    "author_slug": "ebn-e-ajeb-osman-ebn-e-omar-10030",
+    "language": "عربی",
+    "transliteration": "kitāb-uš šāfīya fī-t taṣrīf",
+    "key": "fihrist:work_10012",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Z. 13/2",
+   "folios": 108,
+   "range": "21پ تا 103ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "1269ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7917",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7917",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7917",
+    "shelfmark": "Z. 13",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_697",
+    "author_key": "person_302752415",
+    "title": "Fiqh al-lughah",
+    "author": "Thaʻālibī, ʻAbd al-Malik ibn Muḥammad, 961 or 2-1037 or 8",
+    "author_viaf": "http://viaf.org/viaf/302752415/",
+    "language": "Arabic",
+    "summary": "2 works by 2 authors on the subject of Arabic language",
+    "bibliography": [
+     "no. 902"
+    ],
+    "extent": "108 ff. 19,5 13,8 15 7,8",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "23 lines per page Catchwords in each verso",
+    "hands": [
+     "Naskh, black ink Abū Ḥasan al-Kustī al-Shāfiʿī al-Bayrūtī ابو حسن الكستي الشافعي البيروتي"
+    ],
+    "binding": "Modern binding in cardboard",
+    "condition": "Good condition",
+    "origin": "1269 1852",
+    "provenance": [
+     "The manuscript belonged to Samuel Lyde; the ownership statement of the title page is dated in 1858"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Arabic language--Inflection--Early works to 1800",
+     "Arabic language--Grammar--Early works to 1800",
+     "Arabic language--Lexicography"
+    ]
+   },
+   "work": {
+    "slug": "sirr-ul-adab-fi-majari-kalam-il-arab-v18-3",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 14",
+   "script_names": "نسخ",
+   "copy_date_raw": "1271ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7918",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7918",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7918",
+    "shelfmark": "Z. 14",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10004",
+    "author_key": "person_f407",
+    "title": "M.S. on Rhetoric (Arabic) Copied by Student in the American Seminary Abeiyh Lebanon",
+    "author": "anonymous",
+    "language": "Arabic",
+    "summary": "1 copy of M.S. on Rhetoric (Arabic) Copied by Student in the American Seminary Abeiyh Lebanon",
+    "notes": [
+     "Incomplete at the end"
+    ],
+    "bibliography": [
+     "no. 1482"
+    ],
+    "extent": "63 pp. 20,8 15 15,5 10,5",
+    "foliation": "Original pagination",
+    "layout": "15 lines per page",
+    "hands": [
+     "Naskh, black ink Asʿad ibn Jirjis Hāshim اسعد بن جرجس هاشم"
+    ],
+    "binding": "Bound with a cardboard cover",
+    "condition": "Good condition",
+    "origin": "1271 1855 Abey عبيه",
+    "provenance": [
+     "The manuscript was written for Samuel Lyde, as stated in the colophon and in the ownership statement of the title page dated in 1858"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Arabic language--Rhetoric"
+    ]
+   },
+   "work": {
+    "title": "[رساله‌ای عربی در بلاغت]",
+    "language": "عربی",
+    "transliteration": "m.s. on rhetoric copied by student in ṯe american seminary abeiyh lebanon",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Z. 15",
+   "folios": 43,
+   "script_names": "نسخ",
+   "copy_date_raw": "1274ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7919",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7919",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7919",
+    "shelfmark": "Z. 15",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10005",
+    "author_key": "person_35591705",
+    "title": "al-Īsāghūjī aw al-madkhal ilà al-manṭiq",
+    "author": "Tūlāwī, Buṭrus ibn Isḥaq, 1657-1746",
+    "author_viaf": "http://viaf.org/viaf/35591705/",
+    "language": "Arabic",
+    "summary": "1 copy of al-Īsāghūjī aw al-madkhal ilà al-manṭiq by Tūlāwī, Buṭrus ibn Isḥaq, 1657-1746",
+    "bibliography": [
+     "no. 140",
+     "Cf. Rieu, Arabic Supplement, sub n. 44."
+    ],
+    "extent": "43 ff. 20,6 15 15 11",
+    "foliation": "Original pagination",
+    "layout": "15 lines per page",
+    "hands": [
+     "Naskh, black ink Asʿad ibn Jirjis Hāshim اسعد بن جرجس هاشم"
+    ],
+    "binding": "Modern binding in cardboard",
+    "condition": "Good condition",
+    "origin": "1274 ca. 1858 ca.",
+    "provenance": [
+     "The manuscript was written for Samuel Lyde, as stated in the colophon and in the ownership statement of the title page dated in 1858"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Arab logic"
+    ]
+   },
+   "work": {
+    "title": "الایساغوجی او المدخل إلی المنطق",
+    "author_name": "بطرس بن إسحق التولاوی",
+    "language": "عربی",
+    "transliteration": "al-īsāġūjī aw-ul madxal ilà-il manṭiq",
+    "key": "fihrist:work_10005",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Z. 16",
+   "folios": 62,
+   "script_names": "نسخ",
+   "copy_date_raw": "1853م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7920",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7920",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7920",
+    "shelfmark": "Z. 16",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9999",
+    "author_key": "person_61393589",
+    "title": "Fawāʾid fī al-ʿulūm al-ʿarabīyah wa-baʿḍ ashʿār wa-amthāl",
+    "author": "Ibn al-Asīr, Yūsuf ibn ʻAbd al-Qādir, 1816 or 17-1889 or 90",
+    "author_viaf": "http://viaf.org/viaf/61393589/",
+    "language": "Arabic",
+    "summary": "1 copy of Fawāʾid fī al-ʿulūm al-ʿarabīyah wa-baʿḍ ashʿār wa-amthāl by Ibn al-Asīr, Yūsuf ibn ʻAbd al-Qādir, 1816 or 17-1889 or 90",
+    "bibliography": [
+     "no. 1594"
+    ],
+    "extent": "62 ff. 19 13,5 16 10,5",
+    "foliation": "Foliated by the cataloguer",
+    "layout": "16/17 lines per page",
+    "hands": [
+     "Naskh, black and red ink Yūsuf al-Asīr يوسف الاسير"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Bound with a cardboard cover",
+    "condition": "Good condition",
+    "origin": "1853",
+    "provenance": [
+     "The manuscript was written for Samuel Lyde, as stated in the colophon and in the ownership statement of the title page dated in 1858"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Koran",
+     "Koran--Recitation"
+    ]
+   },
+   "work": {
+    "title": "فوائد فی العلوم العربیة وبعض اشعار وامثال",
+    "author_name": "یوسف الاسیر الصیداوی",
+    "language": "عربی",
+    "transliteration": "fawā’id fī-l ‘ulūm-ul ‘arabīya wa ba‘ḍ aš‘ār wa amṯāl",
+    "key": "fihrist:work_9999",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Z. 17",
+   "folios": 108,
+   "script_names": "نسخ",
+   "copy_date_raw": "1239ق",
+   "incipit_text": "بسم الله الرحمن الرحیم وقوله وتعالی انه قال مولانا امیر المؤمنین ان الله سبحانه قد وصفنی فی کتابه العزیز فقال وهو الله الذی لا اله الا هوی عالم الغیب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7921",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7921",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7921",
+    "shelfmark": "Z. 17",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10006",
+    "author_key": "person_f407",
+    "title": "Manual of Nuṣayrī Shaykhs",
+    "author": "anonymous",
+    "language": "Arabic",
+    "summary": "1 copy of Manual of Nuṣayrī Shaykhs",
+    "notes": [
+     "Table of contents composed by Samuel Lyde"
+    ],
+    "bibliography": [
+     "no. 1422",
+     "Samuel Lyde, The Asian Mystery, ch. 9"
+    ],
+    "extent": "108 ff. 15,3 10,7 12",
+    "foliation": "Original foliation in Arabic numbers until the end of the Arabic text",
+    "layout": "11/12 lines per page",
+    "hands": [
+     "Naskh, black ink"
+    ],
+    "binding": "Cardboard and brown leather binding with flap Both boards decorated engravements",
+    "condition": "Good condition",
+    "origin": "1239 1824",
+    "provenance": [
+     "The manuscript was purchased for £10 in September 1859, from a merchant at Latakia, into whose hands it fell in the time of Ibrāḥīm Pasha"
+    ],
+    "acquisition": "Bequeathed by Samuel Lyde to Jesus College",
+    "subjects": [
+     "Nosairians",
+     "Islamic sects"
+    ]
+   },
+   "work": {
+    "title": "[دستنامۀ شیخ‌های نصیری]",
+    "language": "عربی",
+    "transliteration": "manual of nuṣayrī šayxs",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Z. 18/1",
+   "folios": 252,
+   "dimensions": "20×31سم",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7922",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+    "shelfmark": "Z. 18",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_1635",
+    "author_key": "person_316749278",
+    "title": "Injīl",
+    "author": "Matthew, the Apostle, Saint",
+    "author_viaf": "http://viaf.org/viaf/316749278/",
+    "language": "Persian",
+    "summary": "5 works by 4 authors on the subjects of Bible. N.T. and Christian literature",
+    "extent": "252 ff. 31 20 22 12,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Binding in cardboard and leather with carved decoration",
+    "condition": "Good condition",
+    "origin": "undated",
+    "subjects": [
+     "Bible. N.T.",
+     "Christian literature, Persian"
+    ]
+   },
+   "work": {
+    "slug": "انجیل-77420",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2410"
+   }
+  },
+  {
+   "shelfmark": "Z. 18/2",
+   "folios": 252,
+   "dimensions": "20×31سم",
+   "range": "2پ تا 78ر",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7922",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+    "shelfmark": "Z. 18",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_702",
+    "summary": "5 works by 4 authors on the subjects of Bible. N.T. and Christian literature",
+    "extent": "252 ff. 31 20 22 12,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Binding in cardboard and leather with carved decoration",
+    "condition": "Good condition",
+    "origin": "undated",
+    "subjects": [
+     "Bible. N.T.",
+     "Christian literature, Persian"
+    ]
+   },
+   "work": {
+    "slug": "enjil-e-matta-v4-2326",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 18/3",
+   "folios": 252,
+   "dimensions": "20×31سم",
+   "range": "79پ تا 124ر",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7922",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+    "shelfmark": "Z. 18",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_703",
+    "summary": "5 works by 4 authors on the subjects of Bible. N.T. and Christian literature",
+    "extent": "252 ff. 31 20 22 12,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Binding in cardboard and leather with carved decoration",
+    "condition": "Good condition",
+    "origin": "undated",
+    "subjects": [
+     "Bible. N.T.",
+     "Christian literature, Persian"
+    ]
+   },
+   "work": {
+    "slug": "injil-u-marqas-t-v4-2327",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Z. 18/4",
+   "folios": 252,
+   "dimensions": "20×31سم",
+   "range": "125پ تا 195پ",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7922",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+    "shelfmark": "Z. 18",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10010",
+    "summary": "5 works by 4 authors on the subjects of Bible. N.T. and Christian literature",
+    "extent": "252 ff. 31 20 22 12,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Binding in cardboard and leather with carved decoration",
+    "condition": "Good condition",
+    "origin": "undated",
+    "subjects": [
+     "Bible. N.T.",
+     "Christian literature, Persian"
+    ]
+   },
+   "work": {
+    "title": "Luke (لوقا)",
+    "key": "fihrist:work_10010",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Z. 18/5",
+   "folios": 252,
+   "dimensions": "20×31سم",
+   "range": "197پ تا 250ر",
+   "script_names": "تعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_7922",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_7922",
+    "shelfmark": "Z. 18",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_704",
+    "summary": "5 works by 4 authors on the subjects of Bible. N.T. and Christian literature",
+    "extent": "252 ff. 31 20 22 12,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Taʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink",
+    "binding": "Binding in cardboard and leather with carved decoration",
+    "condition": "Good condition",
+    "origin": "undated",
+    "subjects": [
+     "Bible. N.T.",
+     "Christian literature, Persian"
+    ]
+   },
+   "work": {
+    "slug": "انجیل-یوحنا-75737",
+    "method": "fihrist_key",
+    "via_record": "manuscript_73"
+   }
+  }
+ ]
+}
