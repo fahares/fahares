@@ -548,12 +548,15 @@ class BibliographyLinksTest extends TestCase
         // a page the scan lacks keeps no viewer link
         $this->assertSame([], $viewer('برگل 600/2'));
         $this->assertSame([['bregel', 2, 733]], $viewer('برگل 733/2'));
-        // step 14.529: DENA, its vol. 5 lacking pp. 1137-1192; Storey's vol. 1 in hand only to p. 58 and from p. 433
+        // step 14.529: DENA, its vol. 5 lacking pp. 1137-1192; Storey's vol. 1, which lacks pp. 59, 60 and 236 since
+        // step 14.549 (Section II fascicles 1 and 2) and has nothing past p. 780
         $this->assertSame([['dena', 2, 1097]], $viewer('دنا 1097/2'));
         $this->assertSame([], $viewer('دنا 1150/5'));
         $this->assertSame([['dena', 5, 1200]], $viewer('دنا 1200/5'));
-        $this->assertSame([], $viewer('استوری 200/1'));
+        $this->assertSame([['storey', 1, 200]], $viewer('استوری 200/1'));
+        $this->assertSame([], $viewer('استوری 236/1'));
         $this->assertSame([['storey', 1, 454]], $viewer('استوری 454/1'));
+        $this->assertSame([], $viewer('استوری 806/1'));
     }
 
     public function test_sezgin_citations_open_the_arabic_page_their_german_page_is_on()
@@ -571,7 +574,9 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([['sezgin-p2', 2, 210]], $viewer('سزگین 229/2'));
         // a page the map does not place has no viewer link: a work that is on neither page, a volume not in hand
         $this->assertSame([], $viewer('سزگین 289/2'));
-        $this->assertSame([], $viewer('سزگین 39/3'));
         $this->assertSame([], $viewer('سزگین 1334/2'));
+        $this->assertSame([], $viewer('سزگین 44/7'));
+        // vol. 3 (medicine, step 14.549): «كتاب الحيوان», German III 350, Arabic 554
+        $this->assertSame([['sezgin', 3, 554]], $viewer('سزگین 350/3'));
     }
 }
