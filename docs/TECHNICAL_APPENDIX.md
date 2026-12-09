@@ -17492,6 +17492,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - فهرست افزودن، تا ۳۰۰ نسخۀ دیگرِ اثرِ ستون نخست را دارد.
 - **آزمون‌ها:** `tests/Feature/DeskToolsTest.php` (۴).
 
+### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
+- **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
+  - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
+  - معجم التراث الکلامی: `{volumes, pairs_after_name, volume_first}`.
+  - با اجرای دوباره چیزی تغییر نمی‌کند. کد تغییری ندارد.
+- **سنجش:**
+  - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
+  - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
+  - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
+
 ### گام ۱۴.۵۷۵: اشتراک پروژه (`share_token`، `published_at`) و `ListsController`
 - **migration ‏`2026_12_09_600001`:** به `projects` این ستون‌ها افزوده شد: `share_token` (۴۰، یکتا)، `published_at` (نمایه‌دار)، `public_name` (۱۵۰) و `share_notes`.
 - **`PATCH /my/desk/projects/{project}/share`** (`ProjectsController::share`):
@@ -17509,13 +17519,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `status` نشان را تهی می‌کنند.
   - رکوردهای پیوندهای یادداشت تنها با `share_notes` در فهرست منابع می‌آیند.
 - **آزمون‌ها:** `tests/Feature/DeskSharingTest.php` (۲).
-
-### گام ۱۴.۵۷۱: شکل‌های ارجاع فهرستگان حدیث و معجم التراث الکلامی
-- **داده:** [citation_forms_hadith_kalam_step14_571.php](../database/data/citation_forms_hadith_kalam_step14_571.php) ۱۶ شکل `page_text` می‌سازد.
-  - فهرستگان حدیث: `{volumes}`، یعنی صفحه پیش از جلد.
-  - معجم التراث الکلامی: `{volumes, pairs_after_name, volume_first}`.
-  - با اجرای دوباره چیزی تغییر نمی‌کند. کد تغییری ندارد.
-- **سنجش:**
-  - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
-  - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
-  - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
