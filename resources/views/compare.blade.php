@@ -1,0 +1,122 @@
+@extends('layouts.app')
+
+@section('title', 'مقایسۀ نسخه‌ها' . ($copies->first()?->work ? ': ' . $copies->first()->work->primary_title : '') . ' | فهارس')
+@section('robots', 'noindex, follow')
+
+@section('content')
+{{-- Two to five manuscripts side by side (step 14.570): the features in rows, the differing rows marked (and alone
+     at a click), the incipit and explicit compared word by word with the first column, and the work's other copies
+     to add. --}}
+@php
+    use App\Support\Num;
+    $ids = $copies->pluck('id');
+    $with = fn ($id) => route('compare', ['ms' => $ids->concat([$id])->unique()->implode(',')]);
+    $without = fn ($id) => route('compare', ['ms' => $ids->reject(fn ($x) => $x === $id)->implode(',')]);
+    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->name ?? (is_string($m->library) ? $m->library : null), $m->shelfmark ? Num::digits('ش ' . $m->shelfmark) : null]));
+@endphp
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
+     x-data="{
+        differing: false,
+        // the words of $b, marked where they are not in $a in order (a longest common subsequence of words)
+        diff(a, b) {
+            const esc = s => s.replace(/[&amp;<>]/g, c => ({ '&amp;': '&amp;amp;', '<': '&amp;lt;', '>': '&amp;gt;' })[c]);
+            const fold = w => w.replace(/[ً-ْٰـ]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[^\p{L}\p{N}]/gu, '');
+            const x = a.split(/\s+/).filter(Boolean).slice(0, 400), y = b.split(/\s+/).filter(Boolean).slice(0, 400);
+            const fx = x.map(fold), fy = y.map(fold);
+            const L = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+            for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--)
+                L[i][j] = fx[i] === fy[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+            let i = 0, j = 0, out = [];
+            while (j < y.length) {
+                if (i < x.length && fx[i] === fy[j]) { out.push(esc(y[j])); i++; j++; }
+                else if (i < x.length && L[i + 1][j] >= L[i][j + 1]) i++;
+                else { out.push('<mark class=\'desk-mark cursor-text\'>' + esc(y[j]) + '</mark>'); j++; }
+            }
+            return out.join(' ');
+        },
+     }">
+    <header class="space-y-1">
+        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">مقایسۀ نسخه‌ها</h1>
+        <p class="text-xs text-muted">
+            دو تا {{ Num::num($max) }} نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون نخست نیستند.
+        </p>
+    </header>
+
+    @if($copies->isEmpty())
+        <p class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">
+            نسخه‌ای برای مقایسه برگزیده نشده است. در صفحۀ هر نسخه، دکمۀ «مقایسه» را بزنید.
+        </p>
+    @else
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 text-muted"><input type="checkbox" x-model="differing"> فقط ردیف‌هایی که فرق دارند</label>
+            @if($copies->count() < 2)
+                <span class="text-cinnabar">نسخۀ دیگری از فهرست پایین بیفزایید.</span>
+            @endif
+        </div>
+
+        <div class="overflow-x-auto bg-surface border border-line rounded-sm" data-compare>
+            <table class="w-full text-sm border-collapse">
+                <thead>
+                    <tr class="bg-paper">
+                        <th class="sticky start-0 bg-paper w-28 min-w-[7rem] p-3 text-start text-xs text-muted font-normal"></th>
+                        @foreach($copies as $m)
+                            <th class="p-3 text-start align-top min-w-[14rem] border-s border-line" data-compare-column="{{ $m->id }}">
+                                <a href="{{ route('manuscripts.show', $m) }}" class="font-bold text-ink hover:text-cinnabar">{{ $label($m) ?: 'نسخۀ ' . Num::digits($m->id) }}</a>
+                                @if($copies->count() > 1)
+                                    <a href="{{ $without($m->id) }}" class="ms-1 text-xs text-muted hover:text-red-600" title="برداشتن از مقایسه">×</a>
+                                @endif
+                            </th>
+                        @endforeach
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($table as $row)
+                        <tr class="border-t border-line {{ $row['differs'] ? '' : 'text-muted' }}" @if(! $row['differs']) x-show="! differing" @endif data-compare-row @if($row['differs']) data-differs @endif>
+                            <th class="sticky start-0 bg-surface p-3 text-start text-xs font-bold align-top {{ $row['differs'] ? 'text-cinnabar' : 'text-muted' }}">{{ $row['label'] }}</th>
+                            @foreach($row['cells'] as $cell)
+                                <td class="p-3 align-top border-s border-line">{{ $cell ?? '—' }}</td>
+                            @endforeach
+                        </tr>
+                    @endforeach
+                    @foreach($texts as $name => $cells)
+                        @if(array_filter($cells))
+                            <tr class="border-t border-line" data-compare-text>
+                                <th class="sticky start-0 bg-surface p-3 text-start text-xs font-bold text-cinnabar align-top">{{ $name }}</th>
+                                @foreach($cells as $i => $cell)
+                                    <td class="p-3 align-top border-s border-line font-lotus text-[1.05rem] leading-8">
+                                        @if($cell === null)
+                                            —
+                                        @elseif($i === 0 || $cells[0] === null)
+                                            {{ $cell }}
+                                        @else
+                                            <span x-html="diff(@js($cells[0]), @js($cell))">{{ $cell }}</span>
+                                        @endif
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endif
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        @if($others->isNotEmpty())
+            <section class="space-y-2" x-data="{ q: '' }" data-compare-others>
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-sm font-bold text-ink">نسخه‌های دیگر «{{ $copies->first()->work?->primary_title }}»</h2>
+                    <input x-model="q" placeholder="پالایش با کتابخانه، شماره یا تاریخ…" class="ms-auto w-64 max-w-full text-xs border border-line-strong rounded-sm px-2 py-1 bg-paper">
+                </div>
+                <ul class="bg-surface rounded-sm border border-line divide-y divide-line max-h-96 overflow-y-auto text-sm">
+                    @foreach($others as $m)
+                        @php $line = implode('، ', array_filter([$label($m), $m->city, $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
+                        <li class="flex items-center gap-3 px-4 py-2" x-show="! q || @js($line).includes(q)">
+                            <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: 'نسخۀ ' . Num::digits($m->id) }}</a>
+                            <a href="{{ $with($m->id) }}" class="shrink-0 text-xs font-bold text-cinnabar hover:underline" data-compare-add>+ افزودن</a>
+                        </li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+    @endif
+</div>
+@endsection

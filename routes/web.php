@@ -51,6 +51,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Search Engine
 Route::get('/search', [SearchController::class, 'index'])->name('search');
+// Desk projects shared by their owners (step 14.575): the public lists, and a project's read-only link
+Route::get('/lists', [\App\Http\Controllers\ListsController::class, 'index'])->name('lists.index');
+Route::get('/lists/{project}', [\App\Http\Controllers\ListsController::class, 'show'])->whereNumber('project')->name('lists.show');
+Route::get('/lists/{project}/bibliography.{format}', [\App\Http\Controllers\ListsController::class, 'bibliography'])->whereNumber('project')->whereIn('format', ['txt', 'bib', 'ris'])->middleware('throttle:30,1')->name('lists.bibliography');
+Route::get('/shared/{token}', [\App\Http\Controllers\ListsController::class, 'shared'])->middleware('throttle:60,1')->name('shared.show');
+Route::get('/shared/{token}/bibliography.{format}', [\App\Http\Controllers\ListsController::class, 'sharedBibliography'])->whereIn('format', ['txt', 'bib', 'ris'])->middleware('throttle:30,1')->name('shared.bibliography');
+// Two to five manuscripts side by side (step 14.570)
+Route::get('/compare', [\App\Http\Controllers\CompareController::class, 'show'])->middleware('throttle:60,1')->name('compare');
 Route::get('/api/search', [SearchController::class, 'api'])->middleware('throttle:120,1')->name('search.api');
 // The result opened from a search page, for the admin's search stats (backlog item 83)
 // The results as a file (backlog item 83); limited, as a bulk download is the costliest request of the site
@@ -204,6 +212,14 @@ Route::middleware('auth')->group(function () {
     Route::patch('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'update'])->middleware('throttle:120,1')->name('desk.bookmarks.update');
     Route::delete('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'destroy'])->middleware('throttle:120,1')->name('desk.bookmarks.destroy');
     // the desk's notes and recent views (step 14.561)
+    // the desk's reading queue (step 14.570)
+    Route::post('/my/desk/reading', [\App\Http\Controllers\ReadingController::class, 'toggle'])->middleware('throttle:120,1')->name('desk.reading.toggle');
+    Route::post('/my/desk/reading/following', [\App\Http\Controllers\ReadingController::class, 'following'])->middleware('throttle:30,1')->name('desk.reading.following');
+    Route::post('/my/desk/reading/order', [\App\Http\Controllers\ReadingController::class, 'order'])->middleware('throttle:60,1')->name('desk.reading.order');
+    Route::delete('/my/desk/reading/read', [\App\Http\Controllers\ReadingController::class, 'clearRead'])->name('desk.reading.clear');
+    Route::post('/my/desk/reading/{item}/read', [\App\Http\Controllers\ReadingController::class, 'read'])->middleware('throttle:120,1')->name('desk.reading.read');
+    Route::post('/my/desk/reading/{item}/unread', [\App\Http\Controllers\ReadingController::class, 'unreadItem'])->middleware('throttle:60,1')->name('desk.reading.unread');
+    Route::delete('/my/desk/reading/{item}', [\App\Http\Controllers\ReadingController::class, 'destroy'])->middleware('throttle:120,1')->name('desk.reading.destroy');
     // the desk's saved searches and followed records (step 14.569)
     Route::post('/my/desk/searches', [\App\Http\Controllers\FollowsController::class, 'storeSearch'])->middleware('throttle:30,1')->name('desk.searches.store');
     Route::patch('/my/desk/searches/{search}', [\App\Http\Controllers\FollowsController::class, 'updateSearch'])->middleware('throttle:60,1')->name('desk.searches.update');
@@ -220,6 +236,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/my/desk/projects/{project}', [\App\Http\Controllers\ProjectsController::class, 'destroy'])->middleware('throttle:30,1')->name('desk.projects.destroy');
     Route::post('/my/desk/projects/{project}/items', [\App\Http\Controllers\ProjectsController::class, 'addItem'])->middleware('throttle:120,1')->name('desk.projects.add');
     Route::delete('/my/desk/projects/{project}/items', [\App\Http\Controllers\ProjectsController::class, 'removeItem'])->middleware('throttle:120,1')->name('desk.projects.remove');
+    Route::patch('/my/desk/projects/{project}/share', [\App\Http\Controllers\ProjectsController::class, 'share'])->middleware('throttle:30,1')->name('desk.projects.share');
     Route::post('/my/desk/projects/{project}/order', [\App\Http\Controllers\ProjectsController::class, 'order'])->middleware('throttle:60,1')->name('desk.projects.order');
     Route::get('/my/desk/projects/{project}/bibliography.{format}', [\App\Http\Controllers\ProjectsController::class, 'bibliography'])->whereIn('format', ['txt', 'bib', 'ris'])->middleware('throttle:20,1')->name('desk.projects.bibliography');
     Route::delete('/my/desk/recent', [\App\Http\Controllers\DeskController::class, 'clearRecent'])->name('desk.recent.clear');

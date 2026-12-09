@@ -4,7 +4,9 @@
      (step 14.564); beside it the
      «یادداشت» button opens the quick note (`x-quick-note`) on this record, with the number of the reader's notes on
      it, and the page counts as a recent view (step 14.561). A work, person or library can be followed, and opening
-     its page clears the follow's news (step 14.569). Four small queries. A guest's click goes through the
+     its page clears the follow's news (step 14.569). On a source page or entry the reader may note a piece of the
+     text (`x-text-notes`) and queue it for reading; a manuscript opens the comparison of its work's copies
+     (step 14.570). Up to five small queries. A guest's click goes through the
      sign-in and comes back with `#bookmark`, which adds it. --}}
 @php
     $page = (int) $page;
@@ -25,6 +27,9 @@
     if ($follow?->news) {
         $follow->update(['news' => null]);
     }
+    $readable = $row && in_array($type, \App\Models\ReadingItem::TYPES, true);
+    $reading = $readable ? \App\Models\ReadingItem::where('user_id', $user->id)->where('readable_type', $record::class)
+        ->where('readable_id', $record->getKey())->where('page', $page)->first(['id', 'read_at']) : null;
     $icon = 'M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z';
 @endphp
 @if($type && ! $user)
@@ -39,7 +44,7 @@
     <div {{ $attributes->merge(['class' => 'relative inline-flex items-center gap-1']) }} data-bookmark
          x-data="{
             on: @js((bool) $mark), busy: false, open: false,
-            following: @js((bool) $follow), id: @js($mark?->id), status: @js($mark?->status ?? ''), statuses: @js($statuses), notes: @js($noteCount),
+            following: @js((bool) $follow), queued: @js($reading && ! $reading->read_at), queueId: @js($reading?->id), queueOpen: false, queueNote: '', id: @js($mark?->id), status: @js($mark?->status ?? ''), statuses: @js($statuses), notes: @js($noteCount),
             csrf: @js(csrf_token()),
             init() {
                 if (location.hash === '#bookmark') {
@@ -70,6 +75,21 @@
                 const f = await this.send(@js(route('desk.follows.toggle')), 'POST', { type: @js($followType), id: @js($record->getKey()) }).catch(() => null);
                 if (f) this.following = f.on; else alert('ذخیره نشد؛ دوباره بکوشید.');
             },
+            async queue() {
+                const r = await this.send(@js(route('desk.reading.toggle')), 'POST', { type: @js($type), id: @js($record->getKey()), page: @js($page ?: null) }).catch(() => null);
+                if (! r) return alert('ذخیره نشد؛ دوباره بکوشید.');
+                Object.assign(this, { queued: r.queued, queueId: r.id ?? null, queueNote: r.queued ? 'به صف خواندن افزوده شد.' : 'از صف خواندن برداشته شد.' });
+            },
+            async queueFollowing() {
+                const r = await this.send(@js(route('desk.reading.following')), 'POST', { id: @js($record->getKey()), page: @js($page ?: null), count: 10 }).catch(() => null);
+                if (r) this.queueNote = r.added ? r.added.toLocaleString('fa-IR') + ' صفحۀ بعد به صف افزوده شد.' : 'صفحۀ دیگری در این جلد نیست.';
+            },
+            async readNext() {
+                const r = await this.send(@js(url('/my/desk/reading')) + '/' + this.queueId + '/read', 'POST').catch(() => null);
+                if (! r) return alert('ذخیره نشد؛ دوباره بکوشید.');
+                this.queued = false;
+                if (r.next) location.href = r.next; else { this.queueNote = 'صف خواندن تمام شد.'; this.queueOpen = true; }
+            },
             async setStatus(value) {
                 const b = await this.send(@js(url('/my/desk/bookmarks')) + '/' + this.id, 'PATCH', { status: value === this.status ? null : value }).catch(() => null);
                 if (b) this.status = b.status ?? '';
@@ -92,6 +112,36 @@
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
             <span>یادداشت<template x-if="notes"><span x-text="' ' + notes.toLocaleString('fa-IR')"></span></template></span>
         </button>
+        @if($readable)
+            <span class="relative inline-flex items-center gap-1" @click.outside="queueOpen = false" data-reading>
+                <button type="button" x-show="queued" x-cloak @click="readNext()" data-reading-next
+                        class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-gold bg-gold/10 text-xs font-bold text-cinnabar hover:bg-gold/20 transition"
+                        title="این را خوانده‌ام؛ برو به بعدی در صف خواندن">خواندم، بعدی ←</button>
+                <button type="button" @click="queueOpen = ! queueOpen; queueNote = ''" data-reading-menu
+                        class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition"
+                        :class="queued && 'text-ink'" title="صف خواندن صفحه‌ها و مدخل‌های منابع">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h7m9-3l-3 3-2-2"/></svg>
+                    <span>صف خواندن</span>
+                </button>
+                <div x-show="queueOpen" x-cloak x-transition class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-60 p-2 rounded-xl border border-line-strong bg-surface shadow-xl text-right text-xs space-y-1">
+                    <button type="button" @click="queue()" class="block w-full text-right px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar"
+                            x-text="queued ? 'برداشتن از صف خواندن' : 'افزودن به صف خواندن'"></button>
+                    @if($type === 'source-page')
+                        <button type="button" @click="queueFollowing()" class="block w-full text-right px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar">افزودن ۱۰ صفحۀ بعد این جلد</button>
+                    @endif
+                    <p x-show="queueNote" x-text="queueNote" class="px-2 py-1 text-emerald-700"></p>
+                    <a href="{{ route('desk', ['tab' => 'reading']) }}" class="block px-2 py-1.5 rounded text-muted hover:bg-paper hover:text-cinnabar">صف خواندن در میز کار ←</a>
+                </div>
+            </span>
+        @endif
+        @if($type === 'manuscript')
+            <a href="{{ route('compare', ['ms' => $record->getKey()]) }}" data-compare-button
+               class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition"
+               title="مقایسۀ این نسخه با نسخه‌های دیگر همین اثر، در ستون‌ها">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 4v16M15 4v16M4 4h16v16H4z"/></svg>
+                <span>مقایسه</span>
+            </a>
+        @endif
         @if($followType)
             <button type="button" @click="follow()" :aria-pressed="following.toString()" data-follow-button
                     class="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-xs transition"
@@ -115,4 +165,7 @@
             <a href="{{ route('desk', ['tab' => 'projects']) }}" class="block text-[11px] text-muted hover:text-cinnabar">پروژه‌ها در میز کار ←</a>
         </div>
     </div>
+    @if($readable)
+        <x-text-notes :record="$record" :page="$page" :type="$type" :count="$noteCount" />
+    @endif
 @endif

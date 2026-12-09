@@ -10,6 +10,7 @@ import referenceReview from './reference-queue';
 import webPush from './web-push';
 import catalogViewer from './catalog-viewer';
 import citeQuote from './cite-quote';
+import textNotes from './text-anchor';
 import sendOnce from './send-once';
 import insightsCombo from './insights-filter';
 import announcement from './announcement';
@@ -96,6 +97,8 @@ Alpine.data('referenceReview', referenceReview);
 Alpine.data('webPush', webPush);
 Alpine.data('catalogViewer', catalogViewer);
 Alpine.data('citeQuote', citeQuote);
+// a reader's private notes on pieces of a source's text (step 14.570)
+Alpine.data('textNotes', textNotes);
 Alpine.data('insightsCombo', insightsCombo);
 Alpine.data('insightsMap', insightsMap);
 Alpine.data('insightsDynasties', insightsDynasties);
