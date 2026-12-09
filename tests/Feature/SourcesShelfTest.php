@@ -177,7 +177,8 @@ class SourcesShelfTest extends TestCase
         $this->assertLessThan(strpos($html, 'data-printed-page'), strpos($html, 'id="go-to-page"'));
         // the page's tools have a row of their own after the turns (step 14.576), so a new tool never pushes «on» away
         $nav = substr($html, strpos($html, 'data-page-nav'), strpos($html, 'data-page-tools') - strpos($html, 'data-page-nav'));
-        $this->assertStringContainsString('rel="next"', $nav);
+        // back and on (or the place each keeps when there is none) both sit in the row that turns the page
+        $this->assertSame(2, substr_count($nav, 'class="book-turn'));
         $this->assertStringNotContainsString('data-cite-link', $nav);
         $this->assertLessThan(strpos($html, 'data-printed-page'), strpos($html, 'data-page-tools'));
     }
