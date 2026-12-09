@@ -1,0 +1,124 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Work;
+use Tests\TestCase;
+
+/**
+ * Step 14.563: the interface strings (backlog item 138). The Persian text is the key, so Persian needs no file; every
+ * other language's lang/<code>.json must have each key the code asks for.
+ */
+class TranslationsTest extends TestCase
+{
+    /** Keys the code builds at run time, which the scan below cannot see */
+    private const DYNAMIC = ['ص', 'ستون', 'فهارس'];
+
+    /** @return array<int, string> the Persian-text keys of __('…'), trans_choice('…') and @lang('…') in the code */
+    private function keys(): array
+    {
+        $keys = self::DYNAMIC;
+        foreach ([resource_path('views'), app_path()] as $root) {
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
+                if (! str_ends_with((string) $file, '.php')) {
+                    continue;
+                }
+                preg_match_all("/(?:__|trans_choice|@lang)\(\s*'((?:[^'\\\\]|\\\\.)*)'/u", file_get_contents((string) $file), $m);
+                foreach ($m[1] as $key) {
+                    if (preg_match('/[\x{0600}-\x{06FF}]/u', $key)) {
+                        $keys[] = str_replace("\\'", "'", $key);
+                    }
+                }
+            }
+        }
+
+        return array_values(array_unique($keys));
+    }
+
+    /** @return array<string, array<string, string>> lang/<code>.json of every language but the default */
+    private function files(): array
+    {
+        $files = [];
+        foreach (array_keys(config('locales.supported')) as $code) {
+            if ($code !== config('locales.default')) {
+                $files[$code] = json_decode(file_get_contents(lang_path($code . '.json')), true, flags: JSON_THROW_ON_ERROR);
+            }
+        }
+
+        return $files;
+    }
+
+    public function test_every_string_of_the_code_is_translated(): void
+    {
+        $keys = $this->keys();
+        $this->assertGreaterThan(150, count($keys));
+        foreach ($this->files() as $code => $strings) {
+            $this->assertSame([], array_values(array_diff($keys, array_keys($strings))), "missing in lang/{$code}.json (scripts/dev/i18n-keys --missing)");
+        }
+    }
+
+    public function test_a_translation_keeps_the_placeholders_and_breaks_no_markup(): void
+    {
+        foreach ($this->files() as $code => $strings) {
+            foreach ($strings as $key => $value) {
+                preg_match_all('/:[a-z_]+/', $key, $m);
+                foreach (array_unique($m[0]) as $placeholder) {
+                    // «:count» may be spelled out in a plural form («نسختان»)
+                    if ($placeholder !== ':count') {
+                        $this->assertStringContainsString($placeholder, $value, "{$code}: {$key}");
+                    }
+                }
+                // a string may sit inside a quoted attribute or a script's quoted text
+                $this->assertDoesNotMatchRegularExpression('/[\'"<>&\\\\]/', $value, "{$code}: {$key}");
+                $this->assertNotSame('', trim($value), "{$code}: {$key}");
+            }
+        }
+    }
+
+    public function test_arabic_is_written_in_arabic_letters(): void
+    {
+        foreach ($this->files()['ar'] as $key => $value) {
+            // Persian-only letters, the Persian yeh and kaf, and Persian digits
+            $this->assertDoesNotMatchRegularExpression('/[پچژگیکۀ۰-۹\x{200C}]/u', $value, $key);
+        }
+    }
+
+    public function test_counts_take_the_arabic_plural_forms(): void
+    {
+        app()->setLocale('ar');
+        $forms = [];
+        foreach ([0, 1, 2, 3, 10, 11, 99, 100, 101, 1234] as $n) {
+            $forms[$n] = trans_choice(':count نسخۀ خطی', $n, ['count' => \App\Support\Num::num($n)]);
+        }
+        $this->assertSame('لا نسخ خطية', $forms[0]);
+        $this->assertSame('نسخة خطية واحدة', $forms[1]);
+        $this->assertSame('نسختان خطيتان', $forms[2]);
+        $this->assertSame('٣ نسخ خطية', $forms[3]);
+        $this->assertSame('١٠ نسخ خطية', $forms[10]);
+        $this->assertSame('١١ نسخة خطية', $forms[11]);
+        $this->assertSame('١٠٠ نسخة خطية', $forms[100]);
+        $this->assertSame('١٬٢٣٤ نسخة خطية', $forms[1234]);
+        // and Persian has the one form
+        $this->assertSame('۲ نسخۀ خطی', trans_choice(':count نسخۀ خطی', 2, ['count' => \App\Support\Num::num(2, 'fa')], 'fa'));
+    }
+
+    public function test_the_work_page_is_arabic_under_the_prefix_and_persian_as_before(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        $work = Work::create(['primary_title' => 'کتاب ترجمه آزمایشی', 'clean_title' => 'کتاب ترجمه آزمایشی', 'slug' => 'tr-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'composition_year_hijri' => 770, 'incipit_text' => 'الحمد لله']);
+        $key = rawurlencode($work->getRouteKey());
+
+        $fa = $this->get('/works/' . $key)->assertOk();
+        $fa->assertSee('شناسنامۀ اثر')->assertSee('تاریخ تألیف')->assertSee('فهرست نسخه‌ها')->assertSee('هیچ نسخه‌ای برای این اثر ثبت نشده است.');
+        $fa->assertDontSee('بطاقة الأثر')->assertDontSee('تاريخ التأليف');
+
+        $ar = $this->get('/ar/works/' . $key)->assertOk();
+        $ar->assertSee('بطاقة الأثر')->assertSee('تاريخ التأليف')->assertSee('قائمة النسخ')->assertSee('لم تُسجَّل أي نسخة لهذا الأثر.');
+        $ar->assertSee('الصفحة الرئيسية')->assertSee('تسجيل الدخول');
+        $ar->assertDontSee('شناسنامۀ اثر')->assertDontSee('فهرست نسخه‌ها');
+        // the data is not translated
+        $ar->assertSee('کتاب ترجمه آزمایشی')->assertSee('الحمد لله');
+        $ar->assertSee('<title>کتاب ترجمه آزمایشی | فهارس</title>', false);
+    }
+}
