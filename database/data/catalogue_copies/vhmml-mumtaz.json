@@ -9286,7 +9286,7 @@
    "work": {
     "slug": "قصص-الانبیا-84604",
     "method": "title_site_no_author",
-    "via_record": "manuscript_1663"
+    "via_copy": "uk-oxford-bodleian-library|MS Rawlinson Or. 8/1"
    }
   },
   {
@@ -15511,9 +15511,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "تذکرة-الفقهآ-86694",
-    "method": "fihrist_key",
-    "via_record": "vhmml:878154"
+    "slug": "tadzkirat-ul-fuqaha-fi-talxis-i-fatawi-l-ulama-v7-1793",
+    "method": "fihrist_key"
    }
   },
   {
@@ -23855,8 +23854,8 @@
     "acknowledgments": "Cataloged by Josh Mugler"
    },
    "work": {
-    "slug": "تشئید-مبانی-الایمان-و-تزئیف-اصول-اهل-العدوان-86515",
-    "method": "fihrist_key",
+    "slug": "تشئید-مبانی-الایمان-و-تزئیف-اصول-اهل-العدوان-87279",
+    "method": "override",
     "via_record": "vhmml:600935"
    }
   },
@@ -26357,6 +26356,7 @@
    "pages": 210,
    "range": "7–202",
    "dimensions": "16×22سم",
+   "script_names": "رقعه",
    "copy_date_raw": "سدۀ 19م",
    "incipit_text": "الحمد لله رب العالمین والصلوة والسلام علی محمد واله الطیبین الطاهرین",
    "source_kind": "online",
@@ -28637,7 +28637,7 @@
    "work": {
     "slug": "من-لا-یحضره-الفقیه-72286",
     "method": "title_author",
-    "via_record": "manuscript_7846"
+    "via_record": "manuscript_8747"
    }
   },
   {
@@ -28693,7 +28693,7 @@
    "work": {
     "slug": "من-لا-یحضره-الفقیه-72286",
     "method": "title_author",
-    "via_record": "manuscript_7846"
+    "via_record": "manuscript_8747"
    }
   },
   {
