@@ -42,7 +42,7 @@ class BookmarksTest extends TestCase
         $this->actingAs($this->user())->get($add)->assertRedirect(route('works.show', $work) . '#bookmark');
     }
 
-    public function test_a_user_bookmarks_a_work_notes_it_and_finds_it_on_the_desk(): void
+    public function test_a_user_bookmarks_a_work_files_it_and_finds_it_on_the_desk(): void
     {
         $user = $this->user();
         $work = $this->work();
@@ -57,13 +57,13 @@ class BookmarksTest extends TestCase
 
         $this->get(route('works.show', $work))->assertSee('نشان‌شده</span>', false);
 
-        $this->patchJson(route('desk.bookmarks.update', $id), ['note' => ' برای فصل دوم ', 'folder' => '  رساله   دکتری '])
-            ->assertOk()->assertJson(['note' => 'برای فصل دوم', 'folder' => 'رساله دکتری']);
+        $this->patchJson(route('desk.bookmarks.update', $id), ['folder' => '  رساله   دکتری '])
+            ->assertOk()->assertJson(['folder' => 'رساله دکتری']);
         $this->getJson(route('desk.folders'))->assertExactJson(['رساله دکتری']);
 
-        $this->get(route('desk'))->assertOk()->assertSee('اثر آزمایشی نشان')->assertSee('مؤلف آزمایشی نشان')->assertSee('برای فصل دوم');
-        $this->get(route('desk', ['q' => 'فصل دوم']))->assertSee('اثر آزمایشی نشان');
-        $this->get(route('desk', ['q' => 'ناموجود']))->assertDontSee('اثر آزمایشی نشان');
+        $this->get(route('desk', ['tab' => 'bookmarks']))->assertOk()->assertSee('اثر آزمایشی نشان')->assertSee('مؤلف آزمایشی نشان');
+        $this->get(route('desk', ['tab' => 'bookmarks', 'q' => 'آزمایشی']))->assertSee('اثر آزمایشی نشان');
+        $this->get(route('desk', ['tab' => 'bookmarks', 'q' => 'ناموجود']))->assertDontSee('اثر آزمایشی نشان');
         $this->get(route('desk', ['type' => 'person']))->assertDontSee('اثر آزمایشی نشان');
         $this->get(route('desk', ['folder' => 'رساله دکتری']))->assertSee('اثر آزمایشی نشان');
         $this->get(route('desk', ['folder' => '-']))->assertDontSee('اثر آزمایشی نشان');
@@ -83,9 +83,9 @@ class BookmarksTest extends TestCase
         $id = $this->actingAs($owner)->postJson(route('desk.bookmarks.store'), ['type' => 'work', 'id' => $work->id])->json('id');
 
         $other = $this->user();
-        $this->actingAs($other)->patchJson(route('desk.bookmarks.update', $id), ['note' => 'x'])->assertNotFound();
+        $this->actingAs($other)->patchJson(route('desk.bookmarks.update', $id), ['folder' => 'x'])->assertNotFound();
         $this->deleteJson(route('desk.bookmarks.destroy', $id))->assertNotFound();
-        $this->get(route('desk'))->assertOk()->assertDontSee('اثر آزمایشی نشان');
+        $this->get(route('desk', ['tab' => 'bookmarks']))->assertOk()->assertDontSee('اثر آزمایشی نشان');
         $this->assertTrue(Bookmark::whereKey($id)->exists());
     }
 
@@ -111,16 +111,15 @@ class BookmarksTest extends TestCase
         [$a, $b] = [$this->work('اثر ادغام‌شده'), $this->work('اثر مقصد')];
         $one = $this->user();
         $two = $this->user();
-        Bookmark::create(['user_id' => $one->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $a->id, 'note' => 'یادداشت نخست']);
-        Bookmark::create(['user_id' => $two->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $a->id, 'note' => 'از ادغام‌شده', 'folder' => 'پوشه']);
-        Bookmark::create(['user_id' => $two->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $b->id, 'note' => 'از مقصد']);
+        Bookmark::create(['user_id' => $one->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $a->id]);
+        Bookmark::create(['user_id' => $two->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $a->id, 'folder' => 'پوشه']);
+        Bookmark::create(['user_id' => $two->id, 'bookmarkable_type' => Work::class, 'bookmarkable_id' => $b->id]);
 
         EntityRedirect::recordRedirect('works', $a->id, $b->id);
 
         $this->assertSame([$b->id], Bookmark::where('user_id', $one->id)->pluck('bookmarkable_id')->all());
         $kept = Bookmark::where('user_id', $two->id)->sole();
         $this->assertSame($b->id, $kept->bookmarkable_id);
-        $this->assertSame("از مقصد\n\nاز ادغام‌شده", $kept->note);
         $this->assertSame('پوشه', $kept->folder);
     }
 
@@ -131,12 +130,12 @@ class BookmarksTest extends TestCase
         $this->actingAs($user)->postJson(route('desk.bookmarks.store'), ['type' => 'work', 'id' => $work->id])->assertOk();
         DB::table('works')->where('id', $work->id)->delete();
 
-        $this->get(route('desk'))->assertOk()->assertSee('اثر حذف‌شده')->assertSee('این رکورد دیگر در فهارس نیست');
+        $this->get(route('desk', ['tab' => 'bookmarks']))->assertOk()->assertSee('اثر حذف‌شده')->assertSee('این رکورد دیگر در فهارس نیست');
     }
 
     public function test_the_menu_has_the_desk(): void
     {
-        $this->actingAs($this->user())->get(route('desk'))->assertOk()->assertSee('هنوز نشانی نگذاشته‌اید')
+        $this->actingAs($this->user())->get(route('desk', ['tab' => 'bookmarks']))->assertOk()->assertSee('هنوز نشانی نگذاشته‌اید')
             ->assertSee('href="' . route('desk') . '"', false);
     }
 }

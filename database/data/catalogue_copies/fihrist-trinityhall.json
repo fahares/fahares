@@ -1,0 +1,619 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-cambridge-trinity-hall",
+  "name": "کالج ترینیتی هال دانشگاه کمبریج",
+  "city": "کمبریج",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کالج ترینیتی هال دانشگاه کمبریج"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 33/1",
+   "folios": 174,
+   "range": "9پ تا 45پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "incipit_text": "F. 9b: بسم الله الرحمن الرحیم",
+   "explicit_text": "F. 9b: حمد مر خالق ذو الجلال است که بر دانش بر وجود",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6841",
+    "author_key": "person_f407",
+    "title": "Selection of verses by Niẓāmī and Hātifī, collected to illustrate a number of ethical principles",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Collection of verses from the Khamsah خمسه and the Makhzan al-asrār مخزن الاسرار of Niẓāmī Ganjavī, 1140 or 41-1202 or 3 نظامى گنجوى ; and the Khamsah خمسه of Hātifī, d. 1520 or 21 هاتفى .",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "[گزیدۀ ابیات نظامی و هاتفی]",
+    "language": "فارسی",
+    "transliteration": "selecteon of verses by nezāmī and hātefī, collected to ellostrate a nomber of esecal prenceples",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 33/2",
+   "folios": 174,
+   "range": "45پ تا 58ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "explicit_text": "F. 45b, first verse: کریما بخشای بر حال ما که هستیم اسیر کمند هوا",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_20151",
+    "author_key": "person_100206721",
+    "title": "Pand'nāmah",
+    "author": "Saʿdī",
+    "author_viaf": "http://viaf.org/viaf/100206721",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "پند-نامه-75169",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7025"
+   }
+  },
+  {
+   "shelfmark": "MS 33/3",
+   "folios": 174,
+   "range": "58پ تا 61ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "explicit_text": "F. 58b, first verse: ای مجوزک طبع مزو با قصه موش وگربه برخوانا",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6427",
+    "author_key": "person_50025161",
+    "title": "Qiṣṣah-ʾi mūsh va gurbah",
+    "author": "ʻUbayd Zākānī, Niẓām al-Dīn, d. ca. 1370",
+    "author_viaf": "http://viaf.org/viaf/50025161/",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "mus-va-gorbe-v32-916",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 33/4",
+   "folios": 174,
+   "range": "61ر تا 109ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "explicit_text": "Beginning of the tract in f. 61a: علماء سیر رحمهم الله اورده اند که جون ابو بکر به سقیفه بنی ساعده",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6843",
+    "author_key": "person_f407",
+    "title": "Tract on ethics",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "[رساله‌ای در اخلاق]",
+    "language": "فارسی",
+    "transliteration": "tract on esecs",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 33/5",
+   "folios": 174,
+   "range": "113ر تا 126ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "explicit_text": "Beginning of the tract in f. 113a: عبد الله عباس روایت میکند که در بنی اسرائل مردی بود شریف",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6843",
+    "author_key": "person_f407",
+    "title": "Tract on ethics",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "[رساله‌ای در اخلاق]",
+    "language": "فارسی",
+    "transliteration": "tract on esecs",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 33/6",
+   "folios": 174,
+   "range": "127ر تا 130پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "explicit_text": "First verse in f. 127a: ناگهان روزی تقدیر خدا کار ساز و صانع ارض و سما",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_2067",
+    "author_key": "person_27052262",
+    "title": "Nān va ḥalvā",
+    "author": "ʻĀmilī, Bahāʾ al-Dīn Muḥammad ibn Ḥusayn, 1547-1621",
+    "author_viaf": "http://viaf.org/viaf/27052262/",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "slug": "نان-وحلوا-72602",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2851"
+   }
+  },
+  {
+   "shelfmark": "MS 33/7",
+   "folios": 174,
+   "range": "130پ تا 135پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "explicit_text": "First verse in f. 130b: ابتدا کروم بنام قادر پرور وکاد صانع ارض وسما وجاعل لیل ونهار",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6844",
+    "author_key": "person_f407",
+    "title": "Religious poem",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "[منظومه‌ای دینی]",
+    "language": "فارسی",
+    "transliteration": "relegeoos poem",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 33/8",
+   "folios": 174,
+   "range": "136ر تا 140پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "explicit_text": "First verse in f. 136a: ای مزین بکوکب افلاک وی مشرف بخلعت ادراک",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6845",
+    "author_key": "person_f407",
+    "title": "Religious qaṣīdah",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "[قصیده‌ای دینی]",
+    "language": "فارسی",
+    "transliteration": "relegeoos qasīde",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 33/9",
+   "folios": 174,
+   "range": "143ر تا 151پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6846",
+    "author_key": "person_f407",
+    "title": "Bāb davyam dar bayān-i faḍīlat-i muhtar-i Ibrāhīm",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "باب دویم در بیان فضیلت وسخاوت مهتر ابراهیم",
+    "language": "فارسی",
+    "transliteration": "bāb davyam dar bayān-e fazīlat-e mohtar-e ebrāhīm",
+    "key": "fihrist:work_6846",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 33/10",
+   "folios": 174,
+   "range": "151پ تا 158پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6847",
+    "author_key": "person_f407",
+    "title": "Tract on courtly etiquette",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "[رساله‌ای در آداب درباری]",
+    "language": "فارسی",
+    "transliteration": "tract on coortly eteqoette",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 33/11",
+   "folios": 174,
+   "range": "159ر تا 166پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1067ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5109",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5109",
+    "shelfmark": "Ms. 33",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_6848",
+    "author_key": "person_f407",
+    "title": "Short tract on companionship",
+    "author": "anonymous",
+    "language": "Persian",
+    "summary": "11 works by 4 authors on the subjects of Islamic ethics, Persian poetry, Masnavis, and Religious poetry",
+    "bibliography": [
+     "Manuscript mentioned in Haenel (1830), sub n. 30",
+     "Images from Ms. 33"
+    ],
+    "extent": "174 ff. Ff. 1a-9a, ff. 109b-112b, and ff. 140a-142b are blank 26,2 15 17,3 8,5",
+    "foliation": "Foliation supplied by the cataloguer",
+    "layout": "12 lines per page",
+    "hands": [
+     "Nastaʿlīq, black ink"
+    ],
+    "decoration": "Rubrications in red ink Title page (f. 9v) carpet page illumination. Border of silver flowers with black penwork on a pink ground. Central panel on a light blue ground, divided into three decorative panels, above a panel with text in clouds on a gold ground. 1. Flower design in blue, with ochre stems and leaves against a pink ground, and a blue half lozenge decorated with ochre, red, white and gold flowers; 2. Green leaves against a gold ground, with red and blue flowers, red corner decorations; 3. Gold lozenge outlined in red, on a blue ground with gold flowers, containing the initial word in a cloud.",
+    "binding": "Original, red leather painted black with red leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap on the front cover central panels on front, back and envelope flap, decorated with multicoloured flowers and birds outlined in gold, border of stylised multicoloured flowers outlined in gold",
+    "condition": "Good condition",
+    "origin": "1067 1656",
+    "subjects": [
+     "Islamic ethics--Early works to 1800",
+     "Persian poetry--747-1500",
+     "Persian poetry--1500-1796",
+     "Masnavis, Persian",
+     "Religious poetry, Persian"
+    ]
+   },
+   "work": {
+    "title": "[رساله‌ای کوتاه در آداب همنشینی]",
+    "language": "فارسی",
+    "transliteration": "šort tract on companeonšep",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "MS 88",
+   "folios": 158,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1023ق",
+   "incipit_text": "F. 9b: بسم الله الرحمن الرحیم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5110",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5110",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5110",
+    "shelfmark": "Ms. 88",
+    "collection": "Persian Manuscripts",
+    "work_key": "work_20147",
+    "author_key": "person_90042997",
+    "title": "Yūsuf va Zulaykhā",
+    "author": "Jāmī, 1414-1492",
+    "author_viaf": "http://viaf.org/viaf/90042997/",
+    "language": "Persian",
+    "summary": "1 copy of Yūsuf va Zulaykhā by Jāmī, 1414-1492",
+    "bibliography": [
+     "Images from Ms. 88",
+     "Conservation report (March 1999)."
+    ],
+    "extent": "158 ff. Four flyleaves at the beginning and end of the manuscript respectively 18,6 10,3 13,4 7,2",
+    "foliation": "Foliation supplied by the cataloguers",
+    "layout": "15 lines per page in 2 columns",
+    "hands": [
+     "Nastaʿlīq, black ink Miskīn ʿAbbās مسكين عباس"
+    ],
+    "decoration": "Decorated headpiece in f. 1b with a rectangular panel surmounted by spade-shaped ornamentation; the inner ornamentation contains yellow and pink flowers with white stems on gold ground, the outer ornamentation red flowers with white stems in blue ground Section headings written in white ink within a small rectangular gilded panel Rubrications in red ink Page borders ruled in red and gold; frame decorated with white, red and gold flowers Illustrations in f. Seal with the legend: از تقاضای حکمت ازلی میر جهان مراد علی بسنت ۱۲۳۰; dated in 1230 / 1814.",
+    "binding": "Restored by the Cambridge Conservation Consortium in 1999. Dark red goatskin with grey leather doublures over paste boards in an Islamic-style binding incorporating an envelope flap, Islamic-style headband in red and green silk thread. The conservation report can be consulted online. Previous19th c. binding kept in a separate envelope: half bound in brown leather and marbled paper over paste boards.",
+    "condition": "Good condition",
+    "origin": "1023 1614 Mirpur Khas",
+    "provenance": [
+     "The manuscript belonged to the library of Ali Murad Talpur, the second ruler of the Mankani Talpurs state of Mirpur Khas; as seen in the seal dated in 1230 / 1814."
+    ],
+    "acquisition": "Presented to Trinity Hall by Geraldine Essayan in memory of her uncle, Lawrence Strangman, in 1996",
+    "subjects": [
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "yusof-va-zolayxa-v34-2251",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

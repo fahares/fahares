@@ -1,0 +1,74 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-oxford-new-college",
+  "name": "نیو کالج دانشگاه آکسفورد",
+  "city": "آکسفورد",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ نیو کالج دانشگاه آکسفورد"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS296",
+   "lines": 33,
+   "dimensions": "15.7×23.8سم",
+   "script_names": "نسخ",
+   "incipit_text": "بسم الله الرحمن الرحیم والاعتضاد بکرمه العمیم هذه غرر الفرائد ودرر الفوائد وزواهر الجواهر المرزیة لقلائد الخرائد جمعها شیخی وأستاذی والدی . . . بسم الله الرحمن الرحیم الهمنا اللهم رشدنا الحمد لله الذی اعلا معالم الاسلام وبین لطرق المعاش والمعاد قوانین الشرع والاحکام . . . قال اقول لما وجب علی الخایض فی کل علم ان یتصوره لیمکن له التوجه الیه ٯدم یعریف اصول الفقه",
+   "explicit_text": "واذا جاز له جاز لغیره اجماعا فجاز الاستثناء فی اصول الدین لکل واحد سواء کان مجتهداّ اولا ،،، والله اعلم بالصواب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_5107",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_5107",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_5107",
+    "shelfmark": "MS296",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_9839",
+    "author_key": "person_41620228",
+    "title": "Kitāb Ghurar al-farāʼid wa-durar al-fawāʼid wa-zawāhir al-jawāhir al-marzīyah li-qalāʼid al-kharāʼid sharḥ Minhāj al-wuṣūl ilá ʻilm al-uṣūl",
+    "author": "ʻIbrī, ʻUbayd Allāh ibn Muḥammad, -1342 or 1343",
+    "author_viaf": "http://viaf.org/viaf/41620228",
+    "language": "Arabic",
+    "summary": "1 work on the subject of Islamic law",
+    "notes": [
+     "Islamic Law",
+     "A commentary on Minhāj al-wuṣūl ilá ʻilm al-uṣūl of Bayḍāwī, ʻAbd Allāh ibn ʻUmar, d. 1286?"
+    ],
+    "bibliography": [
+     "GAL I 418, II 198."
+    ],
+    "extent": "23.8 15.7 18.5 10.6",
+    "foliation": "The manuscript is foliated in pencil.",
+    "layout": "Single column with 33 lines of text per page.",
+    "hands": [
+     "Unpolished and casual naskh bookhand of 14th or 15th century? with many elongations of letters such as lām and nūn. Inconsistently dotted throughout. Replacement folio is in a finer and more polished hand perhaps of the 16th or 17th century"
+    ],
+    "binding": "The volume is bound in brown leather over pasteboards. The leather has a tooled floral and foliate design at the four corners of a rectangular panel in the centre and a panel at the perimiter of the binding on both front and back. The spine has six spine bands. Probably a 19th-century binding. The binding is quite worn.",
+    "condition": "The binding is quite worn.",
+    "origin": "Gregorian",
+    "subjects": [
+     "Islamic law--Interpretation and construction"
+    ]
+   },
+   "work": {
+    "title": "کتاب غرر الفرائد ودرر الفوائد وزواهر الجواهر المرزیة لقلائد الخرائد شرح منهاج الوصول إلی علم الأصول",
+    "author_name": "العبری، عبد الله بن محمد، ت. 743 هـ",
+    "author_slug": "ebri-obeyd-ol-lah-ebn-e-mohammad-11802",
+    "language": "عربی",
+    "transliteration": "kitāb ġurar-ul farā’id wa durar-ul fawā’id wa zawāhir-ul jawāhir-il marzīya li-qalā’id-il xarā’id šarḥ minhāj-il wuṣūl ilá ‘ilm-il uṣūl",
+    "key": "fihrist:work_9839",
+    "method": "no_match"
+   }
+  }
+ ]
+}

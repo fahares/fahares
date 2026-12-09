@@ -1,0 +1,140 @@
+{{-- The desk's notes tab (step 14.561): a box to write a note, then the notes, pinned first, each with the records it
+     links to. Written, edited, pinned, linked and deleted without reloading, through the desk's `request`. The list
+     is the page's notes as `Note::toDesk()` gives them. --}}
+@php
+    use App\Support\Num;
+    $notesUrl = url('/my/desk/notes');
+@endphp
+<div class="space-y-4" data-desk-notes
+     x-data="{
+        notes: @js($notes->getCollection()->map->toDesk()->values()),
+        draft: { title: '', body: '' }, busy: false,
+        editing: null, edit: { title: '', body: '' }, open: {},
+        picking: null, pickQ: '', picks: [], pickTimer: null,
+        url(n, tail = '') { return @js($notesUrl) + '/' + n.id + tail },
+        put(note) {
+            const i = this.notes.findIndex(x => x.id === note.id);
+            i < 0 ? this.notes.unshift(note) : this.notes.splice(i, 1, note);
+            this.notes.sort((a, b) => (b.pinned - a.pinned));
+        },
+        async create() {
+            if (this.busy || ! this.draft.body.trim()) return;
+            this.busy = true;
+            try { this.put(await this.request(@js(route('desk.notes.store')), 'POST', this.draft)); this.draft = { title: '', body: '' } } catch (e) {}
+            this.busy = false;
+        },
+        startEdit(n) { this.editing = n.id; this.edit = { title: n.title ?? '', body: n.body } },
+        async save(n) {
+            if (! this.edit.body.trim()) return;
+            try { this.put(await this.request(this.url(n), 'PATCH', this.edit)); this.editing = null } catch (e) {}
+        },
+        async pin(n) { try { this.put(await this.request(this.url(n), 'PATCH', { pinned: ! n.pinned })) } catch (e) {} },
+        async remove(n) {
+            if (! confirm('این یادداشت پاک شود؟')) return;
+            try { await this.request(this.url(n), 'DELETE'); this.notes = this.notes.filter(x => x.id !== n.id) } catch (e) {}
+        },
+        async unlink(n, l) { try { this.put(await this.request(this.url(n, '/links/' + l.id), 'DELETE')) } catch (e) {} },
+        async startPick(n) {
+            this.picking = this.picking === n.id ? null : n.id; this.pickQ = '';
+            if (this.picking) await this.loadPicks();
+        },
+        loadPicksSoon() { clearTimeout(this.pickTimer); this.pickTimer = setTimeout(() => this.loadPicks(), 250) },
+        async loadPicks() {
+            const q = new URLSearchParams({ q: this.pickQ });
+            this.picks = await fetch(@js(route('desk.notes.picker')) + '?' + q, { headers: { Accept: 'application/json' } }).then(r => r.json()).catch(() => []);
+        },
+        async link(n, p) {
+            try { this.put(await this.request(this.url(n, '/links'), 'POST', { type: p.type, id: p.id, page: p.page })); this.picking = null } catch (e) {}
+        },
+     }">
+
+    <form class="bg-surface p-4 rounded-sm border border-line shadow-sm space-y-2" @submit.prevent="create()" data-desk-compose>
+        <input type="text" x-model="draft.title" maxlength="200" placeholder="عنوان (اختیاری)"
+               class="w-full rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink">
+        <textarea x-model="draft.body" rows="3" maxlength="20000" @keydown.ctrl.enter.prevent="create()" @keydown.meta.enter.prevent="create()"
+                  placeholder="یادداشت تازه… نشانی هر صفحۀ فهارس که اینجا بچسبانید، به آن رکورد پیوند می‌خورد."
+                  class="w-full rounded-lg border border-line-strong bg-paper px-3 py-2 text-sm text-ink leading-relaxed"></textarea>
+        <div class="flex items-center gap-2">
+            <span class="text-[10px] text-muted">Ctrl+Enter برای ذخیره</span>
+            <button type="submit" :disabled="busy || ! draft.body.trim()" class="ms-auto px-4 py-1.5 rounded-full bg-cinnabar text-white text-xs font-bold disabled:opacity-50">ذخیرۀ یادداشت</button>
+        </div>
+    </form>
+
+    @if($noteTotal)
+        <form method="get" action="{{ route('desk') }}" class="flex flex-wrap items-center gap-2 text-xs">
+            <input type="hidden" name="tab" value="notes">
+            <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="جستجو در یادداشت‌ها و رکوردهای آن‌ها"
+                   class="flex-1 min-w-[12rem] rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">
+            <button class="px-3 py-1.5 rounded-full bg-cinnabar text-white font-bold">جستجو</button>
+            <a href="{{ route('desk.notes.export') }}" class="ms-auto text-muted hover:text-cinnabar" title="همۀ یادداشت‌ها در یک پروندۀ متنی">خروجی متنی</a>
+        </form>
+    @endif
+
+    <ul class="space-y-3" data-desk-note-list>
+        <template x-for="n in notes" :key="n.id">
+            <li class="bg-surface p-4 rounded-sm border shadow-sm" :class="n.pinned ? 'border-gold' : 'border-line'" data-note-row>
+                <div class="flex items-start gap-3">
+                    <div class="min-w-0 flex-1 space-y-1.5">
+                        <p class="text-[11px] text-muted">
+                            <span x-show="n.pinned" class="text-cinnabar font-bold">سنجاق‌شده · </span><span x-text="n.updated"></span>
+                        </p>
+                        <h2 x-show="n.title && editing !== n.id" class="font-bold text-ink" x-text="n.title"></h2>
+                        <div x-show="editing !== n.id" class="text-sm text-ink leading-loose break-words cursor-text"
+                             :class="open[n.id] ? '' : 'line-clamp-6'" x-html="n.html" @dblclick="startEdit(n)"></div>
+                        <button type="button" x-show="editing !== n.id && n.body.length > 400" class="text-[11px] text-muted hover:text-cinnabar"
+                                @click="open[n.id] = ! open[n.id]" x-text="open[n.id] ? 'کوتاه‌تر' : 'بیشتر'"></button>
+                        <form x-show="editing === n.id" x-cloak class="space-y-2" @submit.prevent="save(n)">
+                            <input type="text" x-model="edit.title" maxlength="200" placeholder="عنوان (اختیاری)" class="w-full rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink">
+                            <textarea x-model="edit.body" rows="6" maxlength="20000" @keydown.ctrl.enter.prevent="save(n)" @keydown.meta.enter.prevent="save(n)" @keydown.escape.stop="editing = null"
+                                      class="w-full rounded-lg border border-line-strong bg-paper px-3 py-2 text-sm text-ink leading-relaxed"></textarea>
+                            <div class="flex gap-2 justify-end text-xs">
+                                <button type="button" class="px-3 py-1 text-muted hover:text-ink" @click="editing = null">انصراف</button>
+                                <button class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold">ذخیره</button>
+                            </div>
+                        </form>
+                        <div x-show="n.links.length" class="flex flex-wrap items-center gap-1.5 pt-1">
+                            <template x-for="l in n.links" :key="l.id">
+                                <span class="inline-flex items-center gap-1 rounded-full border border-line-strong bg-paper ps-2.5 pe-1 py-0.5 text-[11px]">
+                                    <span class="text-muted" x-text="l.type"></span>
+                                    <template x-if="l.url"><a :href="l.url" class="text-ink hover:text-cinnabar font-bold" x-text="l.title"></a></template>
+                                    <template x-if="! l.url"><span class="text-muted line-through" x-text="l.title || 'رکورد'" title="این رکورد دیگر در فهارس نیست"></span></template>
+                                    <button type="button" class="w-4 h-4 rounded-full text-muted hover:text-red-600 leading-none" @click="unlink(n, l)"
+                                            :title="l.origin === 'text' ? 'برداشتن پیوند (تا نشانی در متن است، برمی‌گردد)' : 'برداشتن پیوند'">×</button>
+                                </span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1 text-[11px] shrink-0">
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="pin(n)" x-text="n.pinned ? 'برداشتن سنجاق' : 'سنجاق'"></button>
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="startEdit(n)">ویرایش</button>
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="startPick(n)">پیوند به…</button>
+                        <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">پاک کردن</button>
+                    </div>
+                </div>
+                <div x-show="picking === n.id" x-cloak class="mt-3 rounded-lg border border-line bg-paper p-3 space-y-2" data-note-picker>
+                    <input type="search" x-model="pickQ" @input="loadPicksSoon()" placeholder="از بازدیدهای اخیر و نشان‌ها"
+                           class="w-full rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">
+                    <ul class="max-h-56 overflow-y-auto divide-y divide-line text-sm">
+                        <template x-for="p in picks" :key="p.key">
+                            <li><button type="button" class="w-full text-right flex items-center gap-2 px-1 py-1.5 hover:text-cinnabar" @click="link(n, p)">
+                                <span class="text-[10px] text-muted shrink-0 w-16" x-text="p.label"></span>
+                                <span class="truncate" x-text="p.title"></span>
+                                <span class="ms-auto text-[10px] text-muted shrink-0" x-text="p.from"></span>
+                            </button></li>
+                        </template>
+                        <li x-show="! picks.length" class="py-2 text-xs text-muted">چیزی نیافتم. صفحۀ رکورد را ببینید یا نشانی‌اش را در متن یادداشت بچسبانید.</li>
+                    </ul>
+                </div>
+            </li>
+        </template>
+        <li x-show="! notes.length" class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">
+            @if($filters['q'])
+                یادداشتی با این جستجو یافت نشد. <a href="{{ route('desk') }}" class="text-cinnabar hover:underline">همۀ یادداشت‌ها</a>
+            @else
+                هنوز یادداشتی ننوشته‌اید. همین بالا بنویسید، یا در صفحۀ هر رکورد دکمۀ «یادداشت» را بزنید.
+            @endif
+        </li>
+    </ul>
+
+    {{ $notes->links() }}
+</div>

@@ -1,0 +1,75 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-oxford-st-antonys-college",
+  "name": "کالج سنت آنتونی دانشگاه آکسفورد",
+  "city": "آکسفورد",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کالج سنت آنتونی دانشگاه آکسفورد"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS Ingrams 10",
+   "folios": 64,
+   "lines": 15,
+   "dimensions": "11.3×19.3سم",
+   "script_names": "نسخ",
+   "incipit_text": "هذا اسناد درود دلائل الخیرات بسم الله الرحمن الرحیم صلی الله علی سیدنا ومولانا محمد وعلی آله وصحبه وسلم الحمد لله الذی هدانا للایمان والاسلام ... وبعد هذا فالغرض من هذا الکتاب ذکر الصلوة علی النبی صلی الله علیه وسلم وفضائلها",
+   "explicit_text": "وصلی الله علی سیدنا ونبینا ومولانا محمد خاتم النبیین وامام المرسلین وعلی آله وصحبه وسلم تسلیماً والحمد لله رب العلمین وهو حسبنا الله ونعم الوکیل اللهم اغفر لمؤلفه ولقاریه ولکاتبه ولمن نظر الیه وارحمهم واجعلهم من المحشورین فی زمرة النبیین والصدیقین یوم القیامة بفضلک یا رحمن",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4583",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4583",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4583",
+    "shelfmark": "MS. Ingrams 10",
+    "collection": "Oriental Manuscripts Ingrams Collection",
+    "work_key": "work_268",
+    "author_key": "person_60346321",
+    "title": "Dalāʼil al-khayrāt wa-shawāriq al-anwār fī dhikr al-ṣalāt ʻalá al-nabī al-mukhtār",
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, ?-1465",
+    "author_viaf": "http://viaf.org/viaf/60346321",
+    "language": "Arabic",
+    "summary": "1 copy of Dalāʼil al-khayrāt wa-shawāriq al-anwār fī dhikr al-ṣalāt ʻalá al-nabī al-mukhtār by Jazūlī, Muḥammad ibn Sulaymān, ?-1465",
+    "notes": [
+     "A note on the flyleaf gives a prescription for dispelling plague attributed to al-Shaykh ʻAbd al-Qādir Jīlānī",
+     "A shamsah on folio 1a contains the words الهى عاقبة محمود كردان in the centre of an illuminated panel.",
+     "On folio 64b there are two magical? grids and a note. There is also an insert describing in Persian some of the khawāṣṣ of Ayat-i Kursī.",
+     "On the rear flyleaf is another magic square and notes in Persian about the days of the week."
+    ],
+    "bibliography": [
+     "GAL II 252"
+    ],
+    "extent": "ff. 64 19.3 11.3 13.2 7.4",
+    "layout": "0.8",
+    "hands": [
+     "Fine Naskh in black ink with some rubrication."
+    ],
+    "binding": "Qājār period floral lacquer binding possibly added later. Original folios may have been cut as some marginalia eg. folios 5b, 6b may be truncated.",
+    "origin": "Iran Undated. Probably 13th century. Undated. Probably 19th century.",
+    "provenance": [
+     "Belonged to Harold and Doreen Ingrams, [Kent, UK]."
+    ],
+    "acquisition": "Bequeathed to MEC Library by Miss Leila Ingrams, 9th September 2015.",
+    "source": "Born Digital.",
+    "subjects": [
+     "Islam--Prayers and devotions"
+    ]
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

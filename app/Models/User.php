@@ -93,6 +93,12 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Bookmark::class);
     }
 
+    /** The notes of the user's «میز کار» (step 14.561). */
+    public function notes(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Note::class);
+    }
+
     public function suggestions()
     {
         return $this->hasMany(FieldSuggestion::class);

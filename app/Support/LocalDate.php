@@ -14,6 +14,9 @@ use IntlDateFormatter;
  */
 class LocalDate
 {
+    /** The zone the site shows its own times in */
+    public const TIMEZONE = Jalali::TIMEZONE;
+
     /** @var array<string, IntlDateFormatter> */
     private static array $formatters = [];
 

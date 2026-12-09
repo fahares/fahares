@@ -27,6 +27,7 @@ fahares.code-workspace
 /storage/framework/views/*
 !/storage/framework/views/.gitignore
 /storage/framework/testing-*.json
+/storage/framework/site-metrics/
 .phpunit.result.cache
 .phpunit.cache
 
