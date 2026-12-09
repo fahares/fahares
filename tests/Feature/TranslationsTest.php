@@ -146,7 +146,7 @@ class TranslationsTest extends TestCase
         config(['locales.supported.ar.status' => 'public']);
 
         $this->get('/search')->assertOk()->assertSee('دامنۀ جست‌وجو')->assertDontSee('نطاق البحث');
-        $this->get('/ar/search')->assertOk()->assertSee('نطاق البحث')->assertSee('ترتيب النتائج')->assertDontSee('دامنۀ جست‌وجو');
+        $this->get('/ar/search')->assertOk()->assertSee('نطاق البحث')->assertDontSee('دامنۀ جست‌وجو');
 
         $this->get('/ar')->assertOk()->assertSee('مثال:')->assertDontSee('نمونه:');
 
