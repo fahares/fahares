@@ -207,7 +207,7 @@ class NotesController extends Controller
      *
      * @return array{quote: string, prefix: ?string, suffix: ?string}|null
      */
-    private function anchor(Request $request, Model $record): ?array
+    public function anchor(Request $request, Model $record): ?array
     {
         if (! $request->filled('anchor.quote')) {
             return null;
@@ -224,7 +224,7 @@ class NotesController extends Controller
     }
 
     /** @return array{0: Model, 1: int} */
-    private function record(Request $request): array
+    public function record(Request $request): array
     {
         $data = $request->validate([
             'type' => 'required|string|in:' . implode(',', array_keys(Bookmark::TYPES)),

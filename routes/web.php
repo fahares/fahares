@@ -248,6 +248,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'destroy'])->middleware('throttle:60,1')->name('desk.notes.destroy');
     Route::patch('/my/desk/notes/{note}/public', [\App\Http\Controllers\NotesController::class, 'publicity'])->middleware('throttle:30,1')->name('desk.notes.public');
     Route::post('/my/desk/notes/{note}/links', [\App\Http\Controllers\NotesController::class, 'link'])->middleware('throttle:60,1')->name('desk.notes.link');
+    // a reader's links from pieces of a source's text to records (step 14.591, backlog item 119)
+    Route::post('/my/text-links', [\App\Http\Controllers\TextLinksController::class, 'store'])->middleware('throttle:30,1')->name('text-links.store');
+    Route::delete('/my/text-links/{link}', [\App\Http\Controllers\TextLinksController::class, 'destroy'])->middleware('throttle:60,1')->name('text-links.destroy');
     Route::patch('/my/desk/notes/{note}/links/{link}/anchor', [\App\Http\Controllers\NotesController::class, 'reanchor'])->middleware('throttle:60,1')->name('desk.notes.reanchor');
     Route::delete('/my/desk/notes/{note}/links/{link}', [\App\Http\Controllers\NotesController::class, 'unlink'])->middleware('throttle:60,1')->name('desk.notes.unlink');
     Route::get('/settings/profile', [ProfileController::class, 'show'])->name('profile');
@@ -469,6 +472,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::middleware('can:notes.review')->group(function () {
         Route::get('/notes', [\App\Http\Controllers\Admin\NoteReviewController::class, 'index'])->name('notes.index');
         Route::post('/notes/{note}/review', [\App\Http\Controllers\Admin\NoteReviewController::class, 'review'])->name('notes.review');
+        Route::get('/text-links', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'index'])->name('text-links.index');
+        Route::post('/text-links/{link}/review', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'review'])->name('text-links.review');
         Route::post('/notes/{note}/suggest', [\App\Http\Controllers\Admin\NoteReviewController::class, 'suggest'])->name('notes.suggest');
     });
 

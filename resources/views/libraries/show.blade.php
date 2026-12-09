@@ -178,6 +178,8 @@
         <x-source.mentions id="mentions" :mentions="$mentions" :paginator="$mentionsPages" title="یادکرد در الذریعة"
             note="این یادکردها برچسب‌های کتابخانۀ نگهدارنده در متن الذریعة‌اند که ماشین به این کتابخانه پیوند داده است، و ممکن است خطا داشته باشند." />
 
+        <x-source.reader-links :record="$library" />
+
         <!-- READINGS: adopted, alternative and superseded readings from researchers -->
         <x-suggest.readings />
 

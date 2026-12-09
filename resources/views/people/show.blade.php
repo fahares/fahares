@@ -401,6 +401,8 @@
             <x-source.mentions :mentions="\App\Support\SourceMentions::of($person)" title="یادکرد در منابع"
                 note="این یادکردها را ماشین از روی نام و سال درگذشت یافته است، و ممکن است خطا داشته باشد." />
 
+            <x-source.reader-links :record="$person" />
+
             <!-- READINGS: adopted, alternative and superseded readings from researchers -->
             <x-suggest.readings />
 
