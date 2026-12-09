@@ -5,7 +5,7 @@
     $page = $topic ? $topics[$topic] : null;
     $pageName = $page ? __('آمار :name: :title', ['name' => $page['name'], 'title' => $page['title']]) : __('آمار: نسخه‌های خطی در گذر سده‌ها');
 @endphp
-@section('title', ($scope->isEmpty() ? $pageName : $page ? __('آمار :name، نسخه‌های :scope', ['name' => $page['name'], 'scope' => implode('، ', $scopeLabels)]) : __('آمار نسخه‌های :scope', ['scope' => implode('، ', $scopeLabels)])) . ' | ' . __('فهارس'))
+@section('title', ($scope->isEmpty() ? $pageName : ($page ? __('آمار :name، نسخه‌های :scope', ['name' => $page['name'], 'scope' => implode('، ', $scopeLabels)]) : __('آمار نسخه‌های :scope', ['scope' => implode('، ', $scopeLabels)]))) . ' | ' . __('فهارس'))
 @section('meta_description', $page ? $page['lead'] : __('خط زمانی کتابت نسخه‌های خطی از سدۀ چهارم تا چهاردهم هجری، کانون‌های تاریخی استنساخ و تألیف، جابه‌جایی نسخه‌ها، موضوع‌ها و ویژگی‌های نسخه در گذر سده‌ها، آثار پرنسخه و سهم خطوط و زبان‌ها در فهارس'))
 {{-- A scope is one of countless filter combinations: linked to, not indexed --}}
 @unless($scope->isEmpty())

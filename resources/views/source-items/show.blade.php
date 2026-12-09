@@ -32,7 +32,7 @@
         <x-source.cite-link :source="$item->source->code" :volume="$item->volume_number" :entry="$item->urlKey()" label="{{ __('ارجاع به این مدخل') }}" />
         <x-bookmark :record="$item" />
         @if($item->parent)
-            <p class="text-xs text-muted">{{ __('ذیل') }} <a href="{{ $item->parent->url() }}" class="text-cinnabar hover:underline">«{{ $item->parent->title }}»{{ $item->parent->entry_number ? Num::digits(' (' . __('ش') . ' ' . $item->parent->entry_number . ')') : '' }}</a></p>
+            <p class="text-xs text-muted">{!! __('ذیل :entry', ['entry' => '<a href="' . e($item->parent->url()) . '" class="text-cinnabar hover:underline">«' . e($item->parent->title) . '»' . e($item->parent->entry_number ? Num::digits(' (' . __('ش') . ' ' . $item->parent->entry_number . ')') : '') . '</a>']) !!}</p>
         @endif
     </header>
 

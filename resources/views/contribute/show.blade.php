@@ -35,7 +35,7 @@
                     {!! $hidden() !!}
 
                     @if($previous)
-                        <p class="m-0 text-xs text-muted">{{ __('پاسخ پیشین شما:') }} <b class="text-ink">{{ $queue->describe($previous) }}</b>{{ __('. اگر نظرتان عوض شده، پاسخ تازه را بزنید.') }}</p>
+                        <p class="m-0 text-xs text-muted">{!! __('پاسخ پیشین شما: :answer. اگر نظرتان عوض شده، پاسخ تازه را بزنید.', ['answer' => '<b class="text-ink">' . e($queue->describe($previous)) . '</b>']) !!}</p>
                     @endif
                     @if($errors->any())
                         <p class="m-0 text-xs font-bold text-cinnabar">{{ $errors->first() }}</p>

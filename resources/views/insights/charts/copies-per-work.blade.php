@@ -43,7 +43,7 @@
                 {{ __('از :works اثرِ نسخه‌دار، :single اثر (:pct) تنها یک نسخه دارند.', ['works' => Num::num($pw['works']), 'single' => Num::num($pw['single']), 'pct' => $pct(round($pw['single'] * 100 / max(1, $pw['works']), 1))]) }}
                 @if($pw['works'] >= 100)
                     @foreach($pw['top'] as $top)
-                        {{ __('پرنسخه‌ترین :p درصدِ آثار (:n اثر) :share نسخه‌ها را دارند', ['p' => $top['percent'] === 1 ? __('یک') : __('ده'), 'n' => Num::num($top['works']), 'share' => $pct($top['share'])]) }}{{ $loop->last ? '.' : '؛' }}
+                        {{ __($top['percent'] === 1 ? 'پرنسخه‌ترین یک درصدِ آثار (:n اثر) :share نسخه‌ها را دارند' : 'پرنسخه‌ترین ده درصدِ آثار (:n اثر) :share نسخه‌ها را دارند', ['n' => Num::num($top['works']), 'share' => $pct($top['share'])]) }}{{ $loop->last ? '.' : '؛' }}
                     @endforeach
                 @endif
             </p>

@@ -63,7 +63,7 @@
             @if($source->editionOf?->isUnpublished())
                 <p class="text-xs text-muted" data-source-unprinted>{{ __('فهرست چاپی این کتابخانه. شمارۀ جلد و صفحۀ آن با فهرست چاپ‌نشده یکی نیست:') }} <a href="{{ route('sources.show', $source->editionOf->code) }}" class="text-cinnabar hover:underline">{{ $source->editionOf->title }}</a></p>
             @elseif($source->editionOf)
-                <p class="text-xs text-muted">{{ __('چاپی از') }} <a href="{{ route('sources.show', $source->editionOf->code) }}" class="text-cinnabar hover:underline">{{ $source->editionOf->title }}</a></p>
+                <p class="text-xs text-muted">{!! __('چاپی از :source', ['source' => '<a href="' . e(route('sources.show', $source->editionOf->code)) . '" class="text-cinnabar hover:underline">' . e($source->editionOf->title) . '</a>']) !!}</p>
             @endif
             <div class="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-1 mt-2 text-sm text-muted" data-source-counts>
                 @if($counts['manuscripts'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['manuscripts']) }}</span> {{ __('نسخه') }}</span>@endif

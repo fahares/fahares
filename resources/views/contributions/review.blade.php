@@ -18,7 +18,7 @@
             <a href="{{ route('contribute.next', $key) }}" class="group block bg-surface border border-line hover:border-cinnabar transition p-4 space-y-1.5" data-review-queue="{{ $key }}">
                 <span class="flex items-baseline justify-between gap-2">
                     <span class="font-bold text-ink group-hover:text-cinnabar">{{ $q['queue']->title() }}</span>
-                    <span class="text-xs text-muted tabular-nums shrink-0"><b class="text-cinnabar">{{ Num::num($q['waiting']) }}</b> {{ __('مورد مانده') }}</span>
+                    <span class="text-xs text-muted tabular-nums shrink-0">{!! trans_choice(':count مورد مانده', $q['waiting'], ['count' => '<b class="text-cinnabar">' . e(Num::num($q['waiting'])) . '</b>']) !!}</span>
                 </span>
                 <span class="block text-xs text-muted leading-6">{{ $q['queue']->blurb() }}</span>
                 <span class="inline-block text-xs font-semibold text-cinnabar">{{ __('شروع ←') }}</span>

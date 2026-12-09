@@ -181,7 +181,7 @@
                                     <span class="text-[11px] text-muted leading-5">
                                         @if($first->library){{ $first->library->display_name }}@endif
                                         {{-- a book in one volume says none --}}
-                                @if($numbers->isNotEmpty() && ! ($numbers->count() === 1 && in_array($numbers[0], ['1', 'اول'], true) && ($source->volumes_count ?? 1) <= 1))· {{ ($numbers->count() > 1 ? __('جلدهای') : __('جلد')) . ' ' }}{{ Num::digits($numbers->implode('، ')) }}@endif
+                                @if($numbers->isNotEmpty() && ! ($numbers->count() === 1 && in_array($numbers[0], ['1', 'اول'], true) && ($source->volumes_count ?? 1) <= 1))· {{ __($numbers->count() > 1 ? 'جلدهای :numbers' : 'جلد :numbers', ['numbers' => Num::digits($numbers->implode('، '))]) }}@endif
                                         @if($years->isNotEmpty())· {{ Num::digits($years->implode('، ')) }}@endif
                                     </span>
                                 @if($cat['linked'])</a>@else</div>@endif

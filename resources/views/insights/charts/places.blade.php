@@ -116,7 +116,7 @@
                         <button type="button" @click="select(null)" class="text-muted hover:text-cinnabar cursor-pointer px-1" aria-label="{{ __('بستن') }}">×</button>
                     </div>
                     <p class="text-[11px] text-muted" x-text="span"></p>
-                    <p x-show="ruler" class="text-xs text-ink mt-1">{{ __('در قلمرو') }} <span class="font-semibold" x-text="ruler?.name"></span> <span class="text-muted" x-text="ruler ? '(' + ruler.span + ')' : ''"></span></p>
+                    <p x-show="ruler" class="text-xs text-ink mt-1">{!! __('در قلمرو :ruler', ['ruler' => '<span class="font-semibold" x-text="ruler?.name"></span>']) !!} <span class="text-muted" x-text="ruler ? '(' + ruler.span + ')' : ''"></span></p>
                     <ul class="mt-2 text-sm">
                         <template x-for="row in figures" :key="row.key">
                             <li class="flex items-baseline gap-2 py-0.5">

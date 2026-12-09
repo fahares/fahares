@@ -12,7 +12,7 @@
     style="display: none;"
     role="dialog"
     aria-modal="true"
-    :aria-label="'{{ __('برگۀ') }} ' + catalogName + '، ' + pageLabel">
+    :aria-label="'{{ __('برگۀ :catalog، :page') }}'.replace(':catalog', catalogName).replace(':page', pageLabel)">
 
     <!-- The stage: the image moves inside it; the bars float over it -->
     <main

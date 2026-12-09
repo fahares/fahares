@@ -63,7 +63,7 @@
             <template x-if="ctx">
                 <label class="flex items-start gap-2 text-[11px] text-muted">
                     <input type="checkbox" x-model="linkIt" class="mt-0.5 accent-[var(--cinnabar)]">
-                    <span>{{ __('پیوند به') }} <b class="text-ink" x-text="ctx.title"></b></span>
+                    <span>{!! __('پیوند به :title', ['title' => '<b class="text-ink" x-text="ctx.title"></b>']) !!}</span>
                 </label>
             </template>
             <input type="text" x-model="title" maxlength="200" placeholder="{{ __('عنوان (اختیاری)') }}"

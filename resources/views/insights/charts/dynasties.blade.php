@@ -65,7 +65,7 @@
                     <template x-if="selected">
                         <span>
                             <strong x-text="selected.n"></strong> <span class="text-muted" x-text="years(selected) + ' · ' + selected.r"></span>:
-                            <span x-text="figures(selected)"></span><span x-show="selected.cities.length" x-text="'{{ __('؛ بیشتر در ') }}' + selected.cities.map(([name, n]) => name + ' (' + fa(n) + ')').join('، ')"></span>.
+                            <span x-text="figures(selected)"></span><span x-show="selected.cities.length" x-text="'{{ __('؛ بیشتر در :cities') }}'.replace(':cities', selected.cities.map(([name, n]) => name + ' (' + fa(n) + ')').join('، '))"></span>.
                             <a :href="mapLink(selected)" class="text-cinnabar hover:underline whitespace-nowrap" data-insights-dynasty-map>{{ __('روی نقشه ←') }}</a>
                         </span>
                     </template>

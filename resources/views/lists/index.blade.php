@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', __(__('فهرست‌های پژوهشگران | فهارس')))
-@section('meta_description', __(__('فهرست‌هایی از نسخه‌ها، آثار و منابع که پژوهشگران در میز کار فهارس گرد آورده و منتشر کرده‌اند')))
+@section('title', __('فهرست‌های پژوهشگران | فهارس'))
+@section('meta_description', __('فهرست‌هایی از نسخه‌ها، آثار و منابع که پژوهشگران در میز کار فهارس گرد آورده و منتشر کرده‌اند'))
 
 @section('content')
 {{-- The desk projects their owners published (step 14.575), the latest first. --}}

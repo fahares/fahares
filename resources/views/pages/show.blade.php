@@ -25,7 +25,7 @@
     @if($page->slug === 'about')
         {{-- step 14.499 --}}
         <p class="pt-4 border-t border-line text-sm text-muted">
-            {{ __('از کسانی که به فهارس یاری رسانده‌اند، در صفحۀ') }} <a href="{{ route('thanks') }}" class="text-cinnabar hover:underline">{{ __('سپاس‌گزاری') }}</a> {{ __('یاد شده است.') }}
+            {!! __('از کسانی که به فهارس یاری رسانده‌اند، در صفحۀ :link یاد شده است.', ['link' => '<a href="' . e(route('thanks')) . '" class="text-cinnabar hover:underline">' . e(__('سپاس‌گزاری')) . '</a>']) !!}
         </p>
     @endif
 

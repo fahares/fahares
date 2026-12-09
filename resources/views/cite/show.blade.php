@@ -118,7 +118,7 @@
 
     @if($reference->volume)
         <p class="text-xs text-muted">
-            {{ __('ارجاع به') }} <a href="{{ route('cite.show', ['source' => $source->code]) }}" class="text-cinnabar hover:underline">{{ $journal ? __('کل نشریه') : __('کل کتاب') }}</a>
+            {!! __('ارجاع به :link', ['link' => '<a href="' . e(route('cite.show', ['source' => $source->code])) . '" class="text-cinnabar hover:underline">' . e($journal ? __('کل نشریه') : __('کل کتاب')) . '</a>']) !!}
             @if($reference->item && $reference->item->page_start)
                 · <a href="{{ route('cite.show', ['source' => $source->code, 'volume' => $reference->volume->volume_number, 'page' => $reference->item->page_start]) }}" class="text-cinnabar hover:underline">{{ __('صفحۀ این مدخل') }}</a>
             @endif

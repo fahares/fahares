@@ -11,10 +11,8 @@
         <p class="text-xs font-bold text-cinnabar">{{ __('پاسداران فهرست') }}</p>
         <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ __('فهرست‌نگاران و کتاب‌شناسان') }}</h1>
         <p class="text-sm text-muted max-w-2xl leading-relaxed">
-            {{ __('استادان و پژوهشگرانی که نسخه‌های خطی را در فهرست‌های چاپی شناسانده‌اند:') }}
-            <span class="text-ink font-semibold tabular-nums">{{ Num::num($stats['total_catalogers']) }}</span> {{ __('فهرست‌نگار،') }}
-            <span class="text-ink font-semibold tabular-nums">{{ Num::num($stats['total_volumes']) }}</span> {{ __('مجلد فهرست و') }}
-            <span class="text-ink font-semibold tabular-nums">{{ Num::num($stats['total_manuscripts']) }}</span> {{ __('نسخه.') }}
+            @php $figure = fn ($n) => '<span class="text-ink font-semibold tabular-nums">' . e(Num::num($n)) . '</span>'; @endphp
+            {!! __('استادان و پژوهشگرانی که نسخه‌های خطی را در فهرست‌های چاپی شناسانده‌اند: :catalogers فهرست‌نگار، :volumes مجلد فهرست و :copies نسخه.', ['catalogers' => $figure($stats['total_catalogers']), 'volumes' => $figure($stats['total_volumes']), 'copies' => $figure($stats['total_manuscripts'])]) !!}
         </p>
         <form action="{{ route('catalogers.index') }}" method="GET" class="w-full max-w-2xl mt-3 flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">

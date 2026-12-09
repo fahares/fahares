@@ -1,8 +1,8 @@
 {{-- The former address of a record deleted as redundant (see RecordRemover); served with status 410 --}}
 @extends('layouts.app')
 
-@section('title', __(__('رکورد حذف شده است | فهارس')))
-@section('meta_description', __(__('این رکورد پس از بررسی هیئت علمی فهارس زائد شناخته و حذف شده است.')))
+@section('title', __('رکورد حذف شده است | فهارس'))
+@section('meta_description', __('این رکورد پس از بررسی هیئت علمی فهارس زائد شناخته و حذف شده است.'))
 
 @section('content')
 <div class="max-w-2xl mx-auto px-4 sm:px-6 py-16">
