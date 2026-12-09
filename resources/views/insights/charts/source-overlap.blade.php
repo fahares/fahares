@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 5b. The catalogues that describe one copy (backlog item 146) --}}
 @php $ov = $data['source_overlap']; @endphp
@@ -19,7 +19,7 @@
                             <span class="flex items-baseline gap-2">
                                 <span class="text-ink">{{ $name }}</span>
                                 <span class="leader" aria-hidden="true"></span>
-                                <span class="text-xs text-muted tabular-nums">{{ Fa::num($ov['counts'][$k]) }} · {{ $pct(round($ov['counts'][$k] * 100 / max(1, $data['totals']['manuscripts']), 1)) }}</span>
+                                <span class="text-xs text-muted tabular-nums">{{ Num::num($ov['counts'][$k]) }} · {{ $pct(round($ov['counts'][$k] * 100 / max(1, $data['totals']['manuscripts']), 1)) }}</span>
                             </span>
                             <span class="mt-1 block h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                 <span class="block h-full {{ $k === 0 ? 'bg-muted/60' : 'bg-gold/80' }} rounded-full" style="width: max(2px, {{ round($ov['counts'][$k] * 100 / $maxOverlap, 2) }}%)"></span>
@@ -40,7 +40,7 @@
                                     @endforeach
                                 </span>
                                 <span class="leader" aria-hidden="true"></span>
-                                <span class="text-xs text-muted tabular-nums">{{ Fa::num($pair['count']) }}</span>
+                                <span class="text-xs text-muted tabular-nums">{{ Num::num($pair['count']) }}</span>
                             </li>
                         @endforeach
                     </ol>
@@ -50,7 +50,7 @@
             </div>
         </div>
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            {{ Fa::num($ov['several']) }} نسخه در بیش از یک فهرست کتابخانه وصف شده‌اند: بیشتر، فهرست کهنه و فهرست تازۀ یک کتابخانه، یا فهرست نسخه‌های اصل و فهرست عکس‌ها و میکروفیلم‌هایشان.
+            {{ Num::num($ov['several']) }} نسخه در بیش از یک فهرست کتابخانه وصف شده‌اند: بیشتر، فهرست کهنه و فهرست تازۀ یک کتابخانه، یا فهرست نسخه‌های اصل و فهرست عکس‌ها و میکروفیلم‌هایشان.
             فهرستی که هنوز به فهارس افزوده نشده در این شمارش نیست.
         </p>
         @include('insights.explain', ['note' => $notes['sourceOverlap'], 'tables' => $tables['sourceOverlap']])

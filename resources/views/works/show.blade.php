@@ -54,7 +54,7 @@
 }" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     @php
-        use App\Support\Fa;
+        use App\Support\Num;
         // the record's sources (steps 13.2 and 13.4), all alike in the order of their rank; its Fankha entry gives the
         // addendum chip
         $sources = $work->sources();
@@ -141,12 +141,12 @@
             @if($languageFrom->language_summary)<x-ui.chip>{{ $languageFrom->language_summary }}</x-ui.chip>@endif
             @if($work->work_form)<x-ui.chip>{{ $work->work_form_label }}</x-ui.chip>@endif
             @if($dateFrom->composition_year_hijri)
-                <x-ui.chip>تألیف {{ Fa::digits($dateFrom->composition_year_hijri) }} ق</x-ui.chip>
+                <x-ui.chip>تألیف {{ Num::digits($dateFrom->composition_year_hijri) }} ق</x-ui.chip>
             @endif
             @foreach($subjectFrom->subjects ?? [] as $subj)
                 <x-ui.chip :href="route('subjects.show', $subj)">{{ $subj->title }}</x-ui.chip>
             @endforeach
-            @if($partCount)<x-ui.chip href="#relations" data-part-count>{{ Fa::num($partCount) }} بخش جدا</x-ui.chip>@endif
+            @if($partCount)<x-ui.chip href="#relations" data-part-count>{{ Num::num($partCount) }} بخش جدا</x-ui.chip>@endif
             @if($status = \App\Models\Work::ENTRY_STATUSES[$work->entry_status] ?? null)<x-ui.chip tone="accent" :title="$status[1]">{{ $status[0] }}</x-ui.chip>@endif
             @if($work->has_autograph)<x-ui.chip tone="good">نسخۀ اصل (دستخط مؤلف)</x-ui.chip>@endif
             @if($fankha?->role === \App\Models\SourceEntry::ROLE_ADDENDUM)<x-ui.chip tone="accent" title="این اثر در بخش استدراک مأخذ معرفی شده است">استدراک</x-ui.chip>@endif
@@ -181,18 +181,18 @@
         <!-- Summary column: first on phones, beside the details on wide screens -->
         <aside class="space-y-4 lg:order-last">
             <x-ui.card :framed="true" class="text-center sm:text-right">
-                <div class="font-naskh text-4xl font-bold text-cinnabar leading-tight tabular-nums">{{ Fa::num($work->manuscripts_count) }}</div>
+                <div class="font-naskh text-4xl font-bold text-cinnabar leading-tight tabular-nums">{{ Num::num($work->manuscripts_count) }}</div>
                 <div class="text-sm text-ink">نسخۀ ثبت‌شده</div>
                 @if(! empty($work->copy_century_text))
-                    <div class="text-xs text-muted mt-0.5">{{ Fa::digits($work->copy_century_text) }}</div>
+                    <div class="text-xs text-muted mt-0.5">{{ Num::digits($work->copy_century_text) }}</div>
                 @endif
                 @if($earliest)
                     <a href="{{ route('manuscripts.show', $earliest) }}" class="block mt-3 pt-3 border-t border-line text-xs text-right group">
                         <span class="block text-muted">کهن‌ترین نسخۀ تاریخ‌دار</span>
                         <span class="block font-bold text-ink group-hover:text-cinnabar transition" title="{{ $earliest->libraryRecord?->display_name }}">
-                            {{ $earliest->libraryRecord?->short_name ?? $earliest->library ?? 'کتابخانۀ نامشخص' }}@if($earliest->shelfmark)، <span dir="ltr">{{ Fa::digits($earliest->shelfmark) }}</span>@endif
+                            {{ $earliest->libraryRecord?->short_name ?? $earliest->library ?? 'کتابخانۀ نامشخص' }}@if($earliest->shelfmark)، <span dir="ltr">{{ Num::digits($earliest->shelfmark) }}</span>@endif
                         </span>
-                        <span class="block text-muted">{{ Fa::digits($earliest->copy_date_raw ?: $earliest->copy_date_hijri_year . ' ق') }}</span>
+                        <span class="block text-muted">{{ Num::digits($earliest->copy_date_raw ?: $earliest->copy_date_hijri_year . ' ق') }}</span>
                     </a>
                 @endif
                 <x-ui.btn href="#manuscripts" variant="primary" class="w-full mt-4">فهرست نسخه‌ها</x-ui.btn>
@@ -217,7 +217,7 @@
                 @foreach($viewerPages as $vp)
                     @php
                         // a page a page map placed (Sezgin's German pages, step 14.527): the cited page, and the image's beside it
-                        $vpRef = Fa::digits("ج {$vp['volume']}، " . config("bibliography.sources.{$vp['catalog']}.unit", 'ص') . ' ' . ($vp['cited'] ?? $vp['page'])
+                        $vpRef = Num::digits("ج {$vp['volume']}، " . config("bibliography.sources.{$vp['catalog']}.unit", 'ص') . ' ' . ($vp['cited'] ?? $vp['page'])
                             . (isset($vp['printed']) ? " ({$vp['printed']})" : ''));
                         $vpField = \App\Suggestions\SuggestionRegistry::bibliographyPageName($vp);
                         $vpThumb = asset('storage/catalogs/' . $vp['catalog'] . '/v' . str_pad($vp['volume'], 2, '0', STR_PAD_LEFT) . '/p' . str_pad($vp['page'], 4, '0', STR_PAD_LEFT) . '.webp');
@@ -248,7 +248,7 @@
                         <summary class="flex items-center gap-1 cursor-pointer select-none text-xs text-muted hover:text-cinnabar transition list-none [&::-webkit-details-marker]:hidden">
                             <svg class="w-3 h-3 transition-transform group-open:rotate-90 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                             <span class="font-semibold">فهرست‌های دیگر</span>
-                            <span class="text-[11px]">({{ Fa::num($workCatalogues->count() - 3) }} فهرست)</span>
+                            <span class="text-[11px]">({{ Num::num($workCatalogues->count() - 3) }} فهرست)</span>
                         </summary>
                         <div class="mt-3 space-y-4">
                             @foreach($workCatalogues->slice(3) as $group)
@@ -279,7 +279,7 @@
                     @endphp
                     <x-ui.meta label="تاریخ تألیف" field="composition_date_raw" :empty="! $composed && ! $compositionEstimate">
                         @if($composed)
-                            {{ Fa::digits($dateFrom->composition_date_raw ?: $dateFrom->composition_year_hijri . ' ق') }}
+                            {{ Num::digits($dateFrom->composition_date_raw ?: $dateFrom->composition_year_hijri . ' ق') }}
                             @if($work->inherits('composition'))<x-work-inherited :from="$dateFrom" />@endif
                         @elseif($compositionEstimate)
                             <x-date-estimate :estimate="$compositionEstimate" name="composition" />
@@ -289,7 +289,7 @@
                     <x-date-conflict-note type="work" :id="$work->id" field="composition" />
                     @if($datedWhole)
                         <x-ui.meta label="تاریخ تألیف اصل">
-                            {{ Fa::digits($datedWhole->composition_date_raw ?: $datedWhole->composition_year_hijri . ' ق') }}
+                            {{ Num::digits($datedWhole->composition_date_raw ?: $datedWhole->composition_year_hijri . ' ق') }}
                             <x-work-inherited :from="$datedWhole" label="اثر اصل" />
                         </x-ui.meta>
                     @endif
@@ -374,7 +374,7 @@
 
             @if(! empty($work->print_info))
                 <x-ui.section title="چاپ‌ها و سوابق" field="print_info">
-                    <div class="text-sm leading-loose text-ink whitespace-pre-line max-w-[72ch]">{{ Fa::digits($work->print_info) }}</div>
+                    <div class="text-sm leading-loose text-ink whitespace-pre-line max-w-[72ch]">{{ Num::digits($work->print_info) }}</div>
                 </x-ui.section>
             @endif
 
@@ -396,10 +396,10 @@
                             {{-- named inside another work's entry: one line, never that entry's text (plan dharia-text) --}}
                             <li class="flex gap-2.5 leading-relaxed" data-machine-item="{{ $entry->reviewKey() }}" data-source-mention>
                                 <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
-                                <span class="text-ink">یاد شده در {{ $entry->sourceName() }}، {{ \App\Support\Fa::digits('ج ' . $entry->volumeNumber() . '، ' . ($entry->source?->unit === 'ستون' ? 'ستون ' : 'ص ') . $entry->sourceItem->page_start) }}، ذیل
+                                <span class="text-ink">یاد شده در {{ $entry->sourceName() }}، {{ \App\Support\Num::digits('ج ' . $entry->volumeNumber() . '، ' . ($entry->source?->unit === 'ستون' ? 'ستون ' : 'ص ') . $entry->sourceItem->page_start) }}، ذیل
                                     <a href="{{ $entry->sourceItem->url() }}" class="text-cinnabar border-b border-cinnabar/40 hover:border-cinnabar transition">«{{ $entry->sourceItem->title }}»</a>@if($entry->sourceItem->entry_number) ({{ $entry->itemLabel() }})@endif
                                     @if($entry->isAwaitingReview())<x-ui.machine-badge class="ms-0.5" :text="$entry->machineNote()" :review="$entry->badgeReview()" />@endif
-                                    @foreach($sources->notesFor($entry) as $note)<span class="block text-xs text-muted mt-0.5" data-citation-note>یادداشت: {{ \App\Support\Fa::digits($note) }}</span>@endforeach
+                                    @foreach($sources->notesFor($entry) as $note)<span class="block text-xs text-muted mt-0.5" data-citation-note>یادداشت: {{ \App\Support\Num::digits($note) }}</span>@endforeach
                                 </span>
                             </li>
                             @continue
@@ -415,7 +415,7 @@
                                 @if($entry->sourceItem)، <a href="{{ $entry->sourceItem->url() }}" class="text-cinnabar border-b border-cinnabar/40 hover:border-cinnabar transition">{{ $entry->itemLabel() }}</a>
                                     @if($entry->isAwaitingReview())<x-ui.machine-badge class="ms-0.5" :text="$entry->machineNote()" :review="$entry->badgeReview()" />@endif
                                 @endif
-                                @foreach($sources->notesFor($entry) as $note)<span class="block text-xs text-muted mt-0.5" data-citation-note>یادداشت: {{ \App\Support\Fa::digits($note) }}</span>@endforeach</span>
+                                @foreach($sources->notesFor($entry) as $note)<span class="block text-xs text-muted mt-0.5" data-citation-note>یادداشت: {{ \App\Support\Num::digits($note) }}</span>@endforeach</span>
                         </li>
                     @endforeach
                 </ul>
@@ -490,10 +490,10 @@
         {{-- The handwritten copies apart from the photographs and the descriptions possibly of a copy already listed (step 14.16) --}}
         @if(($copyCounts['photos_linked'] ?? 0) + ($copyCounts['photos_other'] ?? 0) + ($copyCounts['possibly_same'] ?? 0) > 0)
             <p class="mb-2 text-[13px] text-muted" data-copy-counts>
-                <span class="font-bold text-ink">{{ Fa::num($copyCounts['copies']) }}</span> نسخۀ خطی
-                @if($copyCounts['photos_linked']) · <span class="font-bold text-ink">{{ Fa::num($copyCounts['photos_linked']) }}</span> عکسی از همین نسخه‌ها@endif
-                @if($copyCounts['photos_other']) · <span class="font-bold text-ink">{{ Fa::num($copyCounts['photos_other']) }}</span> عکسیِ دیگر@endif
-                @if($copyCounts['possibly_same']) · <span class="font-bold text-ink">{{ Fa::num($copyCounts['possibly_same']) }}</span> معرفیِ احتمالاً تکراری@endif
+                <span class="font-bold text-ink">{{ Num::num($copyCounts['copies']) }}</span> نسخۀ خطی
+                @if($copyCounts['photos_linked']) · <span class="font-bold text-ink">{{ Num::num($copyCounts['photos_linked']) }}</span> عکسی از همین نسخه‌ها@endif
+                @if($copyCounts['photos_other']) · <span class="font-bold text-ink">{{ Num::num($copyCounts['photos_other']) }}</span> عکسیِ دیگر@endif
+                @if($copyCounts['possibly_same']) · <span class="font-bold text-ink">{{ Num::num($copyCounts['possibly_same']) }}</span> معرفیِ احتمالاً تکراری@endif
             </p>
         @endif
         @if($showCopyFilters ?? false)
@@ -538,15 +538,15 @@
                             <tr onclick="if (!window.getSelection().toString()) { if (event.ctrlKey || event.metaKey) { window.open('{{ route('manuscripts.show', $ms) }}', '_blank'); } else { window.location.href = '{{ route('manuscripts.show', $ms) }}'; } }"
                                 onauxclick="if (event.button === 1) { window.open('{{ route('manuscripts.show', $ms) }}', '_blank'); }"
                                 class="hover:bg-paper cursor-pointer transition">
-                                <td class="py-2.5 px-3 text-center text-muted">{{ Fa::num($manuscripts->firstItem() + $index) }}</td>
+                                <td class="py-2.5 px-3 text-center text-muted">{{ Num::num($manuscripts->firstItem() + $index) }}</td>
                                 <td class="py-2.5 px-3">
                                     <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" title="{{ $ms->libraryRecord?->display_name }}" onclick="event.stopPropagation()">{{ $ms->libraryRecord?->short_name ?? $ms->library ?? 'نامشخص' }}</a>
                                     @if($ms->is_facsimile)<span class="ms-1 px-1.5 rounded-sm bg-paper border border-line text-[10px] font-semibold text-muted">عکسی</span>@endif
                                     @if($ms->city)<span class="block text-[11px] text-muted">{{ $ms->city }}</span>@endif
-                                    @if($ms->is_facsimile)<span class="block text-[11px] text-amber-800 dark:text-amber-300">مادر: {{ $ms->original_note ? Fa::digits($ms->original_note) : 'نامعلوم' }}</span>@endif
+                                    @if($ms->is_facsimile)<span class="block text-[11px] text-amber-800 dark:text-amber-300">مادر: {{ $ms->original_note ? Num::digits($ms->original_note) : 'نامعلوم' }}</span>@endif
                                 </td>
                                 <td class="py-2.5 px-3 font-semibold">
-                                    @if($ms->shelfmark)<span dir="ltr">{{ Fa::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else بی‌شماره @endif
+                                    @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else بی‌شماره @endif
                                     @if($ms->is_addendum_entry)
                                         <span class="block text-[10px] font-semibold text-muted" title="معرفی‌شده در بخش استدراک، ج {{ $ms->fankhaEntry?->volume_number }} ص {{ $ms->fankhaEntry?->page_start }}">استدراک</span>
                                     @endif
@@ -567,13 +567,13 @@
                                 </td>
                                 <td class="py-2.5 px-3">
                                     @if($ms->copy_date_raw)
-                                        {{ Fa::digits($ms->copy_date_raw) }}
+                                        {{ Num::digits($ms->copy_date_raw) }}
                                     @else
                                         <span class="text-muted">نامشخص</span>
                                     @endif
                                 </td>
                                 <td class="py-2.5 px-3">{{ $ms->script_names ?? '—' }}</td>
-                                <td class="py-2.5 px-3">{{ $ms->folios ? Fa::digits($ms->folios) : ($ms->pages ? Fa::digits($ms->pages) . ' ص' : '—') }}</td>
+                                <td class="py-2.5 px-3">{{ $ms->folios ? Num::digits($ms->folios) : ($ms->pages ? Num::digits($ms->pages) . ' ص' : '—') }}</td>
                             </tr>
                             @foreach($linkedCopies->get($ms->id, collect()) as $child)
                                 @php $link = $copyLinks->links[$child->id]; $isPhoto = $child->is_facsimile || $link['type'] === 'facsimile_of'; @endphp
@@ -583,8 +583,8 @@
                                         <span aria-hidden="true">↲</span>
                                         <span class="px-1.5 rounded-sm border border-line text-[10px] font-semibold">{{ $isPhoto ? 'عکسی' : 'احتمالاً همان نسخه' }}</span>
                                         <a href="{{ route('manuscripts.show', $child) }}" class="font-semibold text-ink hover:text-cinnabar">{{ $child->libraryRecord?->short_name ?? $child->library ?? 'نامشخص' }}@if($child->city)، {{ $child->city }}@endif</a>
-                                        · شمارۀ @if($child->shelfmark)<span dir="ltr">{{ Fa::digits($child->shelfmark) }}</span>@else — @endif
-                                        @if($child->catalog_citation) · {{ Fa::digits(trim($child->catalog_citation, '[] ')) }}@endif
+                                        · شمارۀ @if($child->shelfmark)<span dir="ltr">{{ Num::digits($child->shelfmark) }}</span>@else — @endif
+                                        @if($child->catalog_citation) · {{ Num::digits(trim($child->catalog_citation, '[] ')) }}@endif
                                         @if($link['note'])<span class="block text-[11px]">{{ $link['note'] }}</span>@endif
                                     </td>
                                 </tr>

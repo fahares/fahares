@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @section('title', 'موضوع ' . $subject->name . ' | آثار و نسخه‌های خطی فهارس')
-@section('meta_description', 'شناسنامه و فهرست کامل آثار و نسخه‌های خطی کهن در موضوع ' . $subject->name . ' مشتمل بر ' . \App\Support\Fa::num($subject->works_count) . ' اثر شناسایی‌شده.')
+@section('meta_description', 'شناسنامه و فهرست کامل آثار و نسخه‌های خطی کهن در موضوع ' . $subject->name . ' مشتمل بر ' . \App\Support\Num::num($subject->works_count) . ' اثر شناسایی‌شده.')
 
 @section('content')
-@php use App\Support\Fa; @endphp
+@php use App\Support\Num; @endphp
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
@@ -30,21 +30,21 @@
         {{-- the edit mode's ✎ of the name (backlog item 67, phase 3) --}}
         <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></h1>
         <p class="text-sm text-muted">
-            <span class="text-ink font-semibold tabular-nums">{{ Fa::num($subject->works_count) }}</span> اثر
-            · <span class="text-ink font-semibold tabular-nums">{{ Fa::num($totalManuscripts) }}</span> نسخه
-            @if($hasChildren) · {{ Fa::num($subject->children->count()) }} زیرشاخه @endif
+            <span class="text-ink font-semibold tabular-nums">{{ Num::num($subject->works_count) }}</span> اثر
+            · <span class="text-ink font-semibold tabular-nums">{{ Num::num($totalManuscripts) }}</span> نسخه
+            @if($hasChildren) · {{ Num::num($subject->children->count()) }} زیرشاخه @endif
         </p>
         {{-- the subject's description, written in the panel or in the edit mode (step 14.462) --}}
         @php
             $descriptionEditor = \App\Support\EditMode::editor('subject', $subject, ['description']);
         @endphp
         @if($subject->description || $descriptionEditor)
-            <p class="max-w-3xl mt-1 text-sm leading-loose whitespace-pre-line {{ $subject->description ? 'text-ink' : 'text-muted' }}" @unless($subject->description) x-show="$store.edit.on" x-cloak @endunless data-subject-description>{{ $subject->description ? Fa::digits($subject->description) : 'توضیحی ثبت نشده است.' }} <x-edit.pencil :editor="$descriptionEditor" /></p>
+            <p class="max-w-3xl mt-1 text-sm leading-loose whitespace-pre-line {{ $subject->description ? 'text-ink' : 'text-muted' }}" @unless($subject->description) x-show="$store.edit.on" x-cloak @endunless data-subject-description>{{ $subject->description ? Num::digits($subject->description) : 'توضیحی ثبت نشده است.' }} <x-edit.pencil :editor="$descriptionEditor" /></p>
         @endif
         @if($topLanguages->isNotEmpty())
             <div class="flex flex-wrap justify-center gap-1.5 mt-1">
                 @foreach($topLanguages as $lang)
-                    <x-ui.chip>{{ $lang->name }} <span class="text-muted tabular-nums">{{ Fa::num($lang->count) }}</span></x-ui.chip>
+                    <x-ui.chip>{{ $lang->name }} <span class="text-muted tabular-nums">{{ Num::num($lang->count) }}</span></x-ui.chip>
                 @endforeach
             </div>
         @endif
@@ -60,7 +60,7 @@
                         <a href="{{ route('subjects.show', $child) }}" class="flex items-baseline gap-2 py-1.5 group">
                             <span class="text-ink group-hover:text-cinnabar transition">{{ $child->name }}</span>
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums">{{ Fa::num($child->works_count) }}</span>
+                            <span class="text-xs text-muted tabular-nums">{{ Num::num($child->works_count) }}</span>
                         </a>
                     </li>
                 @endforeach
@@ -112,7 +112,7 @@
                         <div class="flex items-baseline gap-2">
                             <a href="{{ route('works.show', $work) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">{{ $work->primary_title }}</a>
                             <span class="leader hidden sm:block" aria-hidden="true"></span>
-                            <span class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap">{{ Fa::num($work->manuscripts_count) }} نسخه</span>
+                            <span class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($work->manuscripts_count) }} نسخه</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                             @if($work->effective_author)
@@ -122,7 +122,7 @@
                             @else
                                 <span class="text-muted">پدیدآور ناشناخته</span>
                             @endif
-                            @if($work->effective_composition_year)<span>تألیف {{ Fa::digits($work->effective_composition_year) }} ق</span>@endif
+                            @if($work->effective_composition_year)<span>تألیف {{ Num::digits($work->effective_composition_year) }} ق</span>@endif
                             @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                             @if($work->has_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">دستخط مؤلف</x-ui.chip>@endif
                         </div>

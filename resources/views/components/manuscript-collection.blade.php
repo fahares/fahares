@@ -14,20 +14,20 @@
         $basis = $volume?->basis ?? [];
         $folded = fn ($text) => \App\Support\CollectionValues::folded($text);
         $own = [
-            'dimensions' => ['اندازه (سانتی‌متر)', fn ($v) => \App\Support\Fa::digits($v)],
+            'dimensions' => ['اندازه (سانتی‌متر)', fn ($v) => \App\Support\Num::digits($v)],
             'paper' => ['کاغذ', fn ($v) => $v],
             'binding' => ['جلد', fn ($v) => $v],
         ];
         $volumeNotes = $volume ? $manuscript->collectionNotes() : collect();
     @endphp
     <x-ui.section id="collection" x-data="{ all: false }" data-collection="{{ $volume?->id }}"
-        :title="$volumes ? 'مجلدهای این دوره' : ($volume ? 'مجموعۀ ' . \App\Support\Fa::digits($number) : 'رساله‌های این مجموعه')" :count="$siblings->count()">
+        :title="$volumes ? 'مجلدهای این دوره' : ($volume ? 'مجموعۀ ' . \App\Support\Num::digits($number) : 'رساله‌های این مجموعه')" :count="$siblings->count()">
         <div class="mb-2">
             <p class="text-xs text-muted">
                 @if($volumes)
                     مجلدهای همین اثر در همین کتابخانه که زیر شمارۀ {{ $number }} آمده‌اند.
                 @else
-                    این نسخه در مجموعۀ شمارۀ <span dir="ltr">{{ \App\Support\Fa::digits($number) }}</span>{{ $manuscript->rangeLabel() ? '، ' . $manuscript->rangeLabel() : '' }}، همراه با این رساله‌ها{{ $siblings->contains(fn ($m) => $m->range_from) ? ' (به ترتیب برگ)' : '' }} صحافی شده است.
+                    این نسخه در مجموعۀ شمارۀ <span dir="ltr">{{ \App\Support\Num::digits($number) }}</span>{{ $manuscript->rangeLabel() ? '، ' . $manuscript->rangeLabel() : '' }}، همراه با این رساله‌ها{{ $siblings->contains(fn ($m) => $m->range_from) ? ' (به ترتیب برگ)' : '' }} صحافی شده است.
                     @if(\App\Models\Manuscript::isRunKey($number))
                         کتابخانه به هر رسالۀ این مجلد شماره‌ای جداگانه داده است؛ پیوستگی برگ‌ها و اندازۀ یکسانشان نشان می‌دهد که با هم صحافی شده‌اند.
                     @elseif(! \App\Models\Manuscript::collectionKey($manuscript->shelfmark) && ! $manuscript->provenance())
@@ -54,7 +54,7 @@
                         @if(filled($value))
                             {{ $show($value) }}
                             @if(($basis[$field] ?? null) === 'editor')<span class="block text-[12px] text-muted" data-collection-basis="editor">به تصحیح ویراستار، برای همۀ مجموعه.</span>@endif
-                            @if($only)<span class="block text-[12px] text-muted">تنها در مدخل {{ $only->is($manuscript) ? 'همین رساله' : 'رسالۀ ' . \App\Support\Fa::digits($only->shelfmark) }} آمده است.</span>@endif
+                            @if($only)<span class="block text-[12px] text-muted">تنها در مدخل {{ $only->is($manuscript) ? 'همین رساله' : 'رسالۀ ' . \App\Support\Num::digits($only->shelfmark) }} آمده است.</span>@endif
                             @if($differs)<span class="block text-[12px] text-muted" data-own-entry="{{ $field }}">در مدخل این رساله: {{ $show($mine) }}</span>@endif
                         @else
                             {{ $show($mine) }}
@@ -64,10 +64,10 @@
                 @endforeach
                 {{-- the leaves of the whole volume: no treatise's entry gives them, a library's catalogue or an editor does (step 14.331) --}}
                 <x-ui.meta label="شمار برگ کل" :field="\App\Suggestions\SuggestionRegistry::COLLECTION_PREFIX . 'folios'" :empty="! $volume->folios">
-                    {{ \App\Support\Fa::num((int) $volume->folios) }} برگ
+                    {{ \App\Support\Num::num((int) $volume->folios) }} برگ
                 </x-ui.meta>
                 @if($volume->copy_date_raw)
-                    <x-ui.meta label="تاریخ کتابت مشترک">{{ \App\Support\Fa::digits($volume->copy_date_raw) }} <span class="text-[12px] text-muted">(در مدخل همۀ رساله‌ها)</span></x-ui.meta>
+                    <x-ui.meta label="تاریخ کتابت مشترک">{{ \App\Support\Num::digits($volume->copy_date_raw) }} <span class="text-[12px] text-muted">(در مدخل همۀ رساله‌ها)</span></x-ui.meta>
                 @endif
                 @if($volume->copy_place)
                     <x-ui.meta label="محل کتابت مشترک">{{ $volume->copy_place }} <span class="text-[12px] text-muted">(در مدخل همۀ رساله‌ها)</span></x-ui.meta>
@@ -80,8 +80,8 @@
                         @foreach($volumeNotes as $row)
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border border-line text-muted">{{ \App\Models\ManuscriptNote::TYPES[$row['note']->type] ?? $row['note']->type }}</span>
-                                <span class="text-ink whitespace-pre-line">{{ \App\Support\Fa::digits($row['note']->text) }}
-                                    <span class="block text-[11px] text-muted">از مدخل @foreach($row['copies'] as $m)<a href="{{ route('manuscripts.show', $m) }}" class="hover:text-cinnabar" dir="ltr">{{ \App\Support\Fa::digits($m->shelfmark) }}</a>@if(! $loop->last)، @endif @endforeach</span>
+                                <span class="text-ink whitespace-pre-line">{{ \App\Support\Num::digits($row['note']->text) }}
+                                    <span class="block text-[11px] text-muted">از مدخل @foreach($row['copies'] as $m)<a href="{{ route('manuscripts.show', $m) }}" class="hover:text-cinnabar" dir="ltr">{{ \App\Support\Num::digits($m->shelfmark) }}</a>@if(! $loop->last)، @endif @endforeach</span>
                                 </span>
                             </li>
                         @endforeach
@@ -97,7 +97,7 @@
             @foreach($siblings as $i => $m)
                 @php $current = $m->is($manuscript); @endphp
                 <li @if($i >= 12) x-show="all" x-cloak @endif class="py-2 flex items-baseline gap-3 {{ $current ? 'font-bold' : '' }}">
-                    <span class="shrink-0 {{ $shelfCol }} whitespace-nowrap text-muted tabular-nums"><span dir="ltr">{{ \App\Support\Fa::digits($m->shelfmark) }}</span><x-series-mark :manuscript="$m" /></span>
+                    <span class="shrink-0 {{ $shelfCol }} whitespace-nowrap text-muted tabular-nums"><span dir="ltr">{{ \App\Support\Num::digits($m->shelfmark) }}</span><x-series-mark :manuscript="$m" /></span>
                     <span class="flex-1 min-w-0">
                         @if($current)
                             <span class="text-ink">{{ $m->work?->primary_title ?? 'نسخه' }}</span>
@@ -109,7 +109,7 @@
                         @if($m->inMargin())<span class="text-[10px] text-cinnabar" title="به گفتۀ فهرست، در هامش رساله‌ای دیگر نوشته شده است">(در حاشیه)</span>@endif
                         @if($m->work?->author_label)<span class="text-[11px] text-muted"> · {{ $m->work->author_label }}</span>@endif
                         {{-- the scribe, the date and the place of copying of each treatise (step 14.324, the user's wish) --}}
-                        @php $copied = array_filter([$m->scribe_name ? 'کاتب: ' . $m->scribe_name : null, $m->copy_date_raw ? \App\Support\Fa::digits($m->copy_date_raw) : null, $m->copy_place]); @endphp
+                        @php $copied = array_filter([$m->scribe_name ? 'کاتب: ' . $m->scribe_name : null, $m->copy_date_raw ? \App\Support\Num::digits($m->copy_date_raw) : null, $m->copy_place]); @endphp
                         @if($copied)<span class="block text-[11px] text-muted font-normal" data-copied>{{ implode(' · ', $copied) }}</span>@endif
                     </span>
                     @if($m->extentLabel())<span class="shrink-0 text-[11px] text-muted">{{ $m->extentLabel() }}</span>@endif
@@ -117,7 +117,7 @@
             @endforeach
         </ol>
         @if($siblings->count() > 12)
-            <button type="button" x-show="!all" @click="all = true" class="text-[11px] font-bold text-cinnabar hover:underline cursor-pointer">نمایش همۀ {{ \App\Support\Fa::num($siblings->count()) }} {{ $volumes ? 'مجلد' : 'رساله' }}</button>
+            <button type="button" x-show="!all" @click="all = true" class="text-[11px] font-bold text-cinnabar hover:underline cursor-pointer">نمایش همۀ {{ \App\Support\Num::num($siblings->count()) }} {{ $volumes ? 'مجلد' : 'رساله' }}</button>
         @endif
     </x-ui.section>
 @endif

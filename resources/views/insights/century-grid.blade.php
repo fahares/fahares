@@ -7,11 +7,11 @@
     $href: (row key, century) → search link.
 --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
 
     $min = config('insights.min_sample');
     $firm = config('insights.grid_min_copies');
-    $pct = fn ($v) => Fa::digits(str_replace('.', '٫', (string) $v)) . '٪';
+    $pct = fn ($v) => Num::digits(str_replace('.', '٫', (string) $v)) . '٪';
     $firmCols = array_column(array_filter($grid['centuries'], fn ($c) => $c['count'] >= $firm), 'century');
 @endphp
 <div x-data="{ mode: 'count' }">
@@ -30,13 +30,13 @@
                 <tr class="text-muted">
                     <th scope="col" class="text-right font-semibold pb-0 pe-2">سده</th>
                     @foreach($grid['centuries'] as $col)
-                        <th scope="col" class="font-semibold tabular-nums pb-0 text-center {{ $col['count'] < $min ? 'opacity-50' : 'text-ink' }}">{{ Fa::digits($col['century']) }}</th>
+                        <th scope="col" class="font-semibold tabular-nums pb-0 text-center {{ $col['count'] < $min ? 'opacity-50' : 'text-ink' }}">{{ Num::digits($col['century']) }}</th>
                     @endforeach
                 </tr>
                 <tr class="text-muted">
                     <th scope="col" class="text-right font-normal text-[10px] pb-1 pe-2">نسخه‌ها</th>
                     @foreach($grid['centuries'] as $col)
-                        <th scope="col" class="font-normal text-[10px] tabular-nums pb-1 text-center" data-tip="سدۀ {{ Fa::digits($col['century']) }}: {{ Fa::num($col['count']) }} نسخه">{{ Fa::approx($col['count']) }}</th>
+                        <th scope="col" class="font-normal text-[10px] tabular-nums pb-1 text-center" data-tip="سدۀ {{ Num::digits($col['century']) }}: {{ Num::num($col['count']) }} نسخه">{{ Num::approx($col['count']) }}</th>
                     @endforeach
                 </tr>
             </thead>
@@ -47,11 +47,11 @@
                         $topShare = max([0.1, ...array_map(fn ($c) => $row['cells'][$c]['share'], $firmCols)]);
                     @endphp
                     <tr>
-                        <th scope="row" class="text-right font-normal text-ink pe-2 py-0.5 whitespace-nowrap max-w-40 truncate" data-tip="{{ $row['name'] }}: {{ Fa::num($row['total']) }} نسخه">{{ $row['name'] }}</th>
+                        <th scope="row" class="text-right font-normal text-ink pe-2 py-0.5 whitespace-nowrap max-w-40 truncate" data-tip="{{ $row['name'] }}: {{ Num::num($row['total']) }} نسخه">{{ $row['name'] }}</th>
                         @foreach($grid['centuries'] as $col)
                             @php
                                 $cell = $row['cells'][$col['century']];
-                                $tip = $row['name'] . '، سدۀ ' . Fa::digits($col['century']) . ': ' . Fa::num($cell['count']) . ' از ' . Fa::num($col['count']) . ' نسخه (' . $pct($cell['share']) . ')'
+                                $tip = $row['name'] . '، سدۀ ' . Num::digits($col['century']) . ': ' . Num::num($cell['count']) . ' از ' . Num::num($col['count']) . ' نسخه (' . $pct($cell['share']) . ')'
                                     . ($col['count'] < $firm ? '؛ سدۀ کم‌نسخه' : '');
                                 $toneCount = $cell['count'] ? round(8 + 72 * $cell['count'] / $topCount) : 0;
                                 $toneShare = $cell['count'] && $col['count'] >= $firm ? round(8 + 72 * $cell['share'] / $topShare) : 0;
@@ -65,8 +65,8 @@
                                        style="background: color-mix(in srgb, var(--cinnabar) {{ $toneCount }}%, transparent)"
                                        :style="`background: color-mix(in srgb, var(--cinnabar) ${mode === 'count' ? {{ $toneCount }} : {{ $toneShare }}}%, transparent)`"
                                        :class="(mode === 'count' ? {{ $toneCount }} : {{ $toneShare }}) > 50 ? 'text-on-cinnabar' : '{{ $col['count'] < $firm ? 'text-muted' : 'text-ink' }}'">
-                                        <span x-show="mode === 'count'">{{ $cell['count'] ? Fa::num($cell['count']) : '' }}</span>
-                                        <span x-show="mode === 'share'" x-cloak>{{ $cell['count'] ? Fa::digits(round($cell['share'])) : '' }}</span>
+                                        <span x-show="mode === 'count'">{{ $cell['count'] ? Num::num($cell['count']) : '' }}</span>
+                                        <span x-show="mode === 'share'" x-cloak>{{ $cell['count'] ? Num::digits(round($cell['share'])) : '' }}</span>
                                     </a>
                                 @endif
                             </td>
@@ -78,7 +78,7 @@
     </div>
     <p class="mt-2 text-[11px] text-muted leading-relaxed">
         <span x-show="mode === 'count'">هر خانه شمار نسخه‌های آن ردیف در آن سده است؛ پررنگ‌ترین خانۀ هر ردیف سده‌ای است که بیشترین نسخه‌های آن ردیف را دارد.</span>
-        <span x-show="mode === 'share'" x-cloak>هر خانه سهم ردیف از نسخه‌های آن سده است، به درصد؛ پررنگ‌ترین خانۀ هر ردیف بیشترین سهم آن است. سده‌هایی که کمتر از {{ Fa::num($firm) }} نسخه دارند رنگ نگرفته‌اند، چون سهمِ چند نسخه گواه چیزی نیست.</span>
-        سده‌هایی که کمتر از {{ Fa::digits($min) }} نسخه دارند خالی مانده‌اند.
+        <span x-show="mode === 'share'" x-cloak>هر خانه سهم ردیف از نسخه‌های آن سده است، به درصد؛ پررنگ‌ترین خانۀ هر ردیف بیشترین سهم آن است. سده‌هایی که کمتر از {{ Num::num($firm) }} نسخه دارند رنگ نگرفته‌اند، چون سهمِ چند نسخه گواه چیزی نیست.</span>
+        سده‌هایی که کمتر از {{ Num::digits($min) }} نسخه دارند خالی مانده‌اند.
     </p>
 </div>

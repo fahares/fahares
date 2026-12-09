@@ -55,7 +55,7 @@
 }" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     @php
-        use App\Support\Fa;
+        use App\Support\Num;
         // the record's sources (steps 13.2 and 13.4), all alike in the order of their rank; its Fankha entry gives the
         // addendum chip
         $sources = $manuscript->sources();
@@ -70,7 +70,7 @@
         // The «مجموعه» the copy reads from: treatises bound together, two or more (backlog item 163, step 14.324)
         $volume = $manuscript->boundCollection();
         $fromMother = fn (?string $value) => $value !== null && $value !== ''
-            ? '<span class="border-b border-dotted border-line-strong">' . e(Fa::digits($value)) . '</span> <span class="text-[11px] text-muted">از نسخۀ مادر</span>'
+            ? '<span class="border-b border-dotted border-line-strong">' . e(Num::digits($value)) . '</span> <span class="text-[11px] text-muted">از نسخۀ مادر</span>'
             : null;
         $imageNote = ($researchNotes ?? collect())->firstWhere('field_name', 'image');
         // The parsed year adds nothing when the catalog text already shows it in digits
@@ -103,7 +103,7 @@
             <a href="{{ route('works.show', $manuscript->work) }}" class="hover:text-cinnabar truncate max-w-xs">{{ $manuscript->work->primary_title }}</a>
             <span aria-hidden="true">/</span>
         @endif
-        <span class="text-ink font-semibold">@if($manuscript->shelfmark)<span dir="ltr">{{ Fa::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else شناسنامۀ نسخه @endif</span>
+        <span class="text-ink font-semibold">@if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else شناسنامۀ نسخه @endif</span>
     </nav>
 
     <!-- MANUSCRIPT HEADER -->
@@ -124,10 +124,10 @@
         <p class="mt-1 text-base sm:text-lg text-ink">
             <span class="font-bold">{{ $libraryName }}</span>@if($manuscript->city)<span class="text-muted">، {{ $manuscript->city }}</span>@endif
             <span class="text-muted">·</span>
-            <span class="font-bold text-cinnabar">شمارۀ @if($manuscript->shelfmark)<span dir="ltr">{{ Fa::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else — @endif</span>
+            <span class="font-bold text-cinnabar">شمارۀ @if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else — @endif</span>
         </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-2">
-            @if($manuscript->copy_date_raw)<x-ui.chip>کتابت {{ Fa::digits($manuscript->copy_date_raw) }}</x-ui.chip>@endif
+            @if($manuscript->copy_date_raw)<x-ui.chip>کتابت {{ Num::digits($manuscript->copy_date_raw) }}</x-ui.chip>@endif
             @if($manuscript->script_names)<x-ui.chip>{{ $manuscript->script_names }}</x-ui.chip>@endif
             @if($manuscript->is_autograph)<x-ui.chip tone="good">{{ $manuscript->autograph_label }}</x-ui.chip>@endif
             @if($manuscript->is_illuminated)<x-ui.chip tone="accent">مذهّب</x-ui.chip>@endif
@@ -142,12 +142,12 @@
     @if($mother || $manuscript->is_facsimile || $possiblySame)
         <div class="border border-line bg-paper px-4 py-3 text-sm leading-relaxed space-y-1.5" data-copy-link x-data>
             @if($mother)
-                <p>این نسخه عکسی یا میکروفیلمِ <a href="{{ route('manuscripts.show', $mother) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar">{{ Fa::digits($motherLabel) }}</a>@if($mother->city)<span class="text-muted">، {{ $mother->city }}</span>@endif است.
-                    @if($photoChain)<span class="text-muted">(از راه عکسیِ <a href="{{ route('manuscripts.show', $photoChain[0]) }}" class="border-b border-line-strong hover:text-cinnabar">{{ Fa::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? ''))) }}</a>)</span>@endif
+                <p>این نسخه عکسی یا میکروفیلمِ <a href="{{ route('manuscripts.show', $mother) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar">{{ Num::digits($motherLabel) }}</a>@if($mother->city)<span class="text-muted">، {{ $mother->city }}</span>@endif است.
+                    @if($photoChain)<span class="text-muted">(از راه عکسیِ <a href="{{ route('manuscripts.show', $photoChain[0]) }}" class="border-b border-line-strong hover:text-cinnabar">{{ Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? ''))) }}</a>)</span>@endif
                     آنچه این نسخه ندارد و با خط نقطه‌چین آمده، از آن نسخه است.</p>
             @elseif($manuscript->is_facsimile)
-                <p>این نسخه عکسی یا میکروفیلم است. نسخۀ مادر: <span class="font-semibold">{{ $motherNote ? Fa::digits($motherNote) : 'نامعلوم' }}</span>
-                    @if($photoChain)<span class="text-muted">(همان مادرِ عکسیِ <a href="{{ route('manuscripts.show', $photoChain[0]) }}" class="border-b border-line-strong hover:text-cinnabar">{{ Fa::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? ''))) }}</a>)</span>@endif
+                <p>این نسخه عکسی یا میکروفیلم است. نسخۀ مادر: <span class="font-semibold">{{ $motherNote ? Num::digits($motherNote) : 'نامعلوم' }}</span>
+                    @if($photoChain)<span class="text-muted">(همان مادرِ عکسیِ <a href="{{ route('manuscripts.show', $photoChain[0]) }}" class="border-b border-line-strong hover:text-cinnabar">{{ Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? ''))) }}</a>)</span>@endif
                 </p>
                 @if($motherNote)
                     <button type="button" @click="$dispatch('suggest-field', { general: true, relation: 'manuscript_relation' })" class="text-[13px] font-bold text-cinnabar hover:underline cursor-pointer">این نسخۀ مادر را در سامانه یافته‌اید؟</button>
@@ -156,7 +156,7 @@
                 @endif
             @endif
             @if($possiblySame)
-                <p>بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ <a href="{{ route('manuscripts.show', $possiblySame) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar">{{ Fa::digits(trim(($possiblySame->libraryRecord?->name ?? $possiblySame->library ?? '') . ' ' . ($possiblySame->shelfmark ?? ''))) }}</a> است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.</p>
+                <p>بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ <a href="{{ route('manuscripts.show', $possiblySame) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar">{{ Num::digits(trim(($possiblySame->libraryRecord?->name ?? $possiblySame->library ?? '') . ' ' . ($possiblySame->shelfmark ?? ''))) }}</a> است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.</p>
                 {{-- One step for a reader who knows: a suggestion with the other copy already chosen, for the reviewers --}}
                 @php $sameTarget = \App\Suggestions\SuggestionRegistry::describe($possiblySame) + ['id' => $possiblySame->id]; @endphp
                 <div class="flex flex-wrap items-center gap-2 text-[13px]" data-same-answer>
@@ -228,21 +228,21 @@
                 </div>
                 <div>
                     <div class="text-xs text-muted">شمارۀ نسخه</div>
-                    <span class="font-naskh text-2xl font-bold text-cinnabar">@if($manuscript->shelfmark)<span dir="ltr">{{ Fa::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else بی‌شماره @endif</span>
+                    <span class="font-naskh text-2xl font-bold text-cinnabar">@if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else بی‌شماره @endif</span>
                     <x-suggest.field name="shelfmark" class="ms-1" />
                 </div>
                 @if($formerLocations)
                     <!-- Where the copy was before it moved or was renumbered (older catalogs cite these) -->
                     <div class="pt-3 border-t border-line text-xs text-muted space-y-0.5">
                         @foreach($formerLocations as $former)
-                            <div>نشانی پیشین: <span class="text-ink font-semibold">{{ implode('، ', array_filter([$former['library'] ?? null, $former['city'] ?? null])) ?: '—' }}، شمارۀ @if(isset($former['shelfmark']))<span dir="ltr">{{ Fa::digits($former['shelfmark']) }}</span>@else بی‌شماره @endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> (در {{ Fa::digits($former['catalog']) }})</span>@endif</div>
+                            <div>نشانی پیشین: <span class="text-ink font-semibold">{{ implode('، ', array_filter([$former['library'] ?? null, $former['city'] ?? null])) ?: '—' }}، شمارۀ @if(isset($former['shelfmark']))<span dir="ltr">{{ Num::digits($former['shelfmark']) }}</span>@else بی‌شماره @endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> (در {{ Num::digits($former['catalog']) }})</span>@endif</div>
                         @endforeach
                     </div>
                 @endif
                 @if($manuscript->work)
                     <x-ui.btn :href="route('works.show', $manuscript->work)" class="w-full">
                         نسخه‌های دیگر این اثر
-                        @if($manuscript->work->manuscripts_count)<span class="text-muted font-normal">({{ Fa::num($manuscript->work->manuscripts_count) }})</span>@endif
+                        @if($manuscript->work->manuscripts_count)<span class="text-muted font-normal">({{ Num::num($manuscript->work->manuscripts_count) }})</span>@endif
                     </x-ui.btn>
                 @endif
             </x-ui.card>
@@ -286,7 +286,7 @@
                 @if($provenance = $manuscript->provenance())
                     <div class="space-y-1 pb-4 border-b border-line last:border-b-0 last:pb-0" data-provenance="{{ $provenance['kind'] }}">
                         <div class="text-xs text-muted">منبع اطلاع</div>
-                        <p class="text-sm font-bold text-ink leading-6">{{ Fa::digits($provenance['label']) }}</p>
+                        <p class="text-sm font-bold text-ink leading-6">{{ Num::digits($provenance['label']) }}</p>
                         {{-- the online catalogue's own romanization of the title and author (Fihrist, step 14.498) --}}
                         @if($romanized = array_filter([$manuscript->metadata['fihrist']['title'] ?? null, $manuscript->metadata['fihrist']['author'] ?? null]))
                             <div class="text-xs text-muted leading-6" data-provenance-romanized>
@@ -300,7 +300,7 @@
                         @endif
                         @if($provenance['suggestion_id'])
                             @can('suggestions.review')
-                                <a href="{{ route('admin.suggestions.show', $provenance['suggestion_id']) }}" class="text-[11px] text-muted hover:text-cinnabar" data-provenance-suggestion>پیشنهاد #{{ Fa::digits($provenance['suggestion_id']) }}</a>
+                                <a href="{{ route('admin.suggestions.show', $provenance['suggestion_id']) }}" class="text-[11px] text-muted hover:text-cinnabar" data-provenance-suggestion>پیشنهاد #{{ Num::digits($provenance['suggestion_id']) }}</a>
                             @endcan
                         @endif
                     </div>
@@ -335,13 +335,13 @@
                             <span class="block text-xs text-muted">فهرست‌نگار</span>
                             <span class="block text-sm font-bold text-ink group-hover:text-cinnabar transition">{{ $cataloger->display_name }}</span>
                             @if($cataloger->life_years_text)
-                                <span class="block text-[11px] text-muted">{{ Fa::digits($cataloger->life_years_text) }}</span>
+                                <span class="block text-[11px] text-muted">{{ Num::digits($cataloger->life_years_text) }}</span>
                             @endif
                             @if($part)
                                 @if($coauthors->isNotEmpty())<span class="block text-[11px] text-muted" data-cataloger-coauthors>با {{ $coauthors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ') }}</span>@endif
-                                <span class="block text-[11px] text-muted" data-cataloger-part>در «{{ Fa::digits($catalogVolume->title) }}»، بخش «{{ Fa::digits($part->title) }}»{{ $part->pages_text ? ' (' . Fa::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، زیر نظر ' . $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ') : '' }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-part>در «{{ Num::digits($catalogVolume->title) }}»، بخش «{{ Num::digits($part->title) }}»{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، زیر نظر ' . $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ') : '' }}</span>
                             @elseif($supervisors?->isNotEmpty())
-                                <span class="block text-[11px] text-muted" data-cataloger-volume>در «{{ Fa::digits($catalogVolume->title) }}»، زیر نظر {{ $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ') }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-volume>در «{{ Num::digits($catalogVolume->title) }}»، زیر نظر {{ $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ') }}</span>
                             @endif
                         </span>
                     </a>
@@ -386,13 +386,13 @@
                     </x-ui.meta>
                     <x-ui.meta label="تاریخ کتابت" field="copy_date_raw">
                         @if($manuscript->copy_date_raw)
-                            {{ Fa::digits($manuscript->copy_date_raw) }}
-                            @if($showParsedYear)<span class="text-muted">({{ Fa::digits($manuscript->copy_date_hijri_year) }} ق)</span>@endif
+                            {{ Num::digits($manuscript->copy_date_raw) }}
+                            @if($showParsedYear)<span class="text-muted">({{ Num::digits($manuscript->copy_date_hijri_year) }} ق)</span>@endif
                             {{-- A note on the date the parser split off it («در حیات مؤلف»), backlog item 96 --}}
                             @if($manuscript->copy_date_note)<span class="block text-[12px] text-muted">{{ $manuscript->copy_date_note }}</span>@endif
                             {{-- A three-digit year far before the work, read again as a year that lost a digit (item 128) --}}
                             @if($rereadYear = \App\Support\CopyDateRange::rereadYear($manuscript->copy_date_hedge_raw))
-                                <span class="block text-[12px] text-muted">سال {{ Fa::digits($rereadYear) }} {{ $rereadYear < \App\Support\CopyDateRange::EARLIEST ? 'برای تاریخ کتابت بسیار کهن است' : 'از زمان این اثر بسیار پیش‌تر است' }}. {{ str_starts_with($manuscript->copy_date_hedge_raw, \App\Support\CopyDateRange::SWAP) ? 'با فرض جابه‌جا شدن رقم‌ها، چنان‌که رسالۀ دیگری از همین مجلد دارد،' : 'با فرض افتادن یک رقم،' }} {{ Fa::digits($manuscript->copy_date_from === $manuscript->copy_date_to ? $manuscript->copy_date_from : $manuscript->copy_date_from . ' تا ' . $manuscript->copy_date_to) }} ق خوانده شد.</span>
+                                <span class="block text-[12px] text-muted">سال {{ Num::digits($rereadYear) }} {{ $rereadYear < \App\Support\CopyDateRange::EARLIEST ? 'برای تاریخ کتابت بسیار کهن است' : 'از زمان این اثر بسیار پیش‌تر است' }}. {{ str_starts_with($manuscript->copy_date_hedge_raw, \App\Support\CopyDateRange::SWAP) ? 'با فرض جابه‌جا شدن رقم‌ها، چنان‌که رسالۀ دیگری از همین مجلد دارد،' : 'با فرض افتادن یک رقم،' }} {{ Num::digits($manuscript->copy_date_from === $manuscript->copy_date_to ? $manuscript->copy_date_from : $manuscript->copy_date_from . ' تا ' . $manuscript->copy_date_to) }} ق خوانده شد.</span>
                             @elseif($manuscript->copy_date_hedge_raw === \App\Support\CopyDateRange::UNREAD)
                                 {{-- years before 200 that no reading fits: the date has no range (item 128, step 14.432) --}}
                                 <span class="block text-[12px] text-muted">سال این تاریخ برای کتابت بسیار کهن است و با فرض افتادن یک رقم هم با زمان اثر نمی‌خواند؛ سال کتابت نامعلوم گرفته شد.</span>
@@ -447,7 +447,7 @@
                         <dt class="text-muted text-[13px] sm:pt-px">{{ $pagesOnly ? 'شمار برگ' : 'شمار صفحه' }}</dt>
                         <dd class="m-0 mb-2 sm:mb-0 text-ink min-w-0 leading-relaxed">
                             @php $otherCount = $pagesOnly ? $manuscript->folios : $manuscript->pages; @endphp
-                            @if($otherCount){{ Fa::digits($otherCount) }}@else<span class="text-muted">ثبت نشده</span>@endif
+                            @if($otherCount){{ Num::digits($otherCount) }}@else<span class="text-muted">ثبت نشده</span>@endif
                             <x-suggest.field :name="$pagesOnly ? 'folios' : 'pages'" class="ms-1" />
                         </dd>
                         <dt class="text-muted text-[13px] sm:pt-px">جای نسخه در مجموعه</dt>
@@ -457,14 +457,14 @@
                         </dd>
                     </div>
                     <x-ui.meta label="شمار سطر" field="lines" :empty="! $manuscript->lines_raw && ! $manuscript->lines && ! $manuscript->inheritsFromCollection('lines')">
-                        @if($manuscript->inheritsFromCollection('lines')){{ Fa::digits($volume->lines_raw ?: $volume->lines . ' سطر') }} <x-manuscript-inherited :manuscript="$manuscript" field="lines" /><x-suggest.field name="collection_lines" title="پیشنهاد اصلاح شمار سطر همۀ مجموعه" aria-label="پیشنهاد اصلاح شمار سطر همۀ مجموعه" />@elseif($manuscript->lines_raw){{-- the catalogue's wording keeps every layout: «18 و 21 سطر» (step 13.156) --}}{{ Fa::digits($manuscript->lines_raw) }}@elseif($manuscript->lines){{ Fa::digits($manuscript->lines) }} سطر@else<span class="text-muted">—</span>@endif
+                        @if($manuscript->inheritsFromCollection('lines')){{ Num::digits($volume->lines_raw ?: $volume->lines . ' سطر') }} <x-manuscript-inherited :manuscript="$manuscript" field="lines" /><x-suggest.field name="collection_lines" title="پیشنهاد اصلاح شمار سطر همۀ مجموعه" aria-label="پیشنهاد اصلاح شمار سطر همۀ مجموعه" />@elseif($manuscript->lines_raw){{-- the catalogue's wording keeps every layout: «18 و 21 سطر» (step 13.156) --}}{{ Num::digits($manuscript->lines_raw) }}@elseif($manuscript->lines){{ Num::digits($manuscript->lines) }} سطر@else<span class="text-muted">—</span>@endif
                     </x-ui.meta>
                     {{-- The size, the paper and the binding of a treatise in a «مجموعه» are the volume's: they stand in its
                          section below (x-manuscript-collection; backlog item 163, step 14.324) --}}
                     @unless($volume)
                     {{-- a catalogue may give the book's format by name («وزیری»، «رحلی کوچک») instead of its measures (step 14.447) --}}
                     <x-ui.meta :label="$manuscript->dimensions && ! preg_match('/[0-9۰-۹]/u', $manuscript->dimensions) ? 'قطع' : 'اندازه (سانتی‌متر)'" field="dimensions" :empty="! $manuscript->dimensions">
-                        @if($manuscript->dimensions){{ Fa::digits($manuscript->dimensions) }}@else<span class="text-muted">—</span>@endif
+                        @if($manuscript->dimensions){{ Num::digits($manuscript->dimensions) }}@else<span class="text-muted">—</span>@endif
                     </x-ui.meta>
                     <x-ui.meta label="کاغذ" field="paper" :empty="! $manuscript->paper">
                         @if($manuscript->paper){{ $manuscript->paper }}@else<span class="text-muted">—</span>@endif
@@ -528,7 +528,7 @@
                                 @php
                                     $itemLabel = $item['label'] ?? null;
                                     if (! $itemLabel && count($list) > 1) {
-                                        $itemLabel = $kind . ' ' . Fa::digits($idx + 1);
+                                        $itemLabel = $kind . ' ' . Num::digits($idx + 1);
                                     }
                                     // the item as the copy holds it; a pointer at the work's excerpt shows another text and has no button
                                     $itemField = $several ? \App\Suggestions\SuggestionRegistry::quoteItemName($field, (string) ($item['text'] ?? '')) : null;
@@ -602,7 +602,7 @@
                         @foreach($groupNotes as $note)
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border {{ $note->type === 'seal' ? 'border-cinnabar/40 text-cinnabar' : ($note->type === 'endowment' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ \App\Models\ManuscriptNote::TYPES[$note->type] ?? $note->type }}</span>
-                                <span class="text-ink whitespace-pre-line">{{ Fa::digits($note->text) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}از مؤلف</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="پیشنهاد تغییر نوع این یادداشت" aria-label="پیشنهاد تغییر نوع این یادداشت" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                <span class="text-ink whitespace-pre-line">{{ Num::digits($note->text) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}از مؤلف</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="پیشنهاد تغییر نوع این یادداشت" aria-label="پیشنهاد تغییر نوع این یادداشت" class="!border-line-strong !bg-surface !text-muted" /></span>
                             </li>
                         @endforeach
                     </ul>
@@ -625,7 +625,7 @@
                             @endphp
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-11 text-center text-[11px] font-bold py-0.5 border {{ $sealKind === 'مهر' ? 'border-cinnabar/40 text-cinnabar' : ($sealKind === 'وقف' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ $sealKind }}</span>
-                                <span class="text-ink">{{ Fa::digits($seal) }}</span>
+                                <span class="text-ink">{{ Num::digits($seal) }}</span>
                             </li>
                         @endforeach
                     </ul>
@@ -634,7 +634,7 @@
 
             @if($oldNotes && $manuscript->residual_notes_text)
                 <x-ui.section title="فوائد و رسائل مندرج در نسخه">
-                    <div class="text-sm text-ink leading-loose whitespace-pre-line max-w-[72ch]">{{ Fa::digits($manuscript->residual_notes_text) }}</div>
+                    <div class="text-sm text-ink leading-loose whitespace-pre-line max-w-[72ch]">{{ Num::digits($manuscript->residual_notes_text) }}</div>
                 </x-ui.section>
             @endif
 
@@ -644,7 +644,7 @@
                         @foreach($manuscript->editorial_notes_list as $editNote)
                             <li class="flex gap-2.5 leading-relaxed">
                                 <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
-                                <span class="text-ink">{{ Fa::digits($editNote) }}</span>
+                                <span class="text-ink">{{ Num::digits($editNote) }}</span>
                             </li>
                         @endforeach
                     </ul>

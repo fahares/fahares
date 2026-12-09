@@ -1,4 +1,4 @@
-@use('App\Support\Fa')
+@use('App\Support\Num')
 {{-- The conflicts of one date (step 14.169), as a row of its own under the date's row in x-ui.meta-list: it takes the
      list's full width, since a sidebar's value column is too narrow for it (step 14.176) --}}
 <div class="col-span-full space-y-1.5 mb-1 sm:-mt-1.5 text-[12px] leading-6" data-date-conflicts>
@@ -9,8 +9,8 @@
                 <span class="text-ink">{{ $note['label'] }}</span>
             </div>
             <div class="text-muted">
-                {{ $note['otherField'] }}@if($note['other']) <a href="{{ $note['other']['url'] }}" class="underline hover:text-cinnabar">{{ $note['other']['title'] }}</a>@endif{{ $note['otherDate'] !== null ? '، ' . Fa::digits($note['otherDate']) . ' ق' : '' }}
-                · فاصله {{ Fa::num($note['gap']) }} سال
+                {{ $note['otherField'] }}@if($note['other']) <a href="{{ $note['other']['url'] }}" class="underline hover:text-cinnabar">{{ $note['other']['title'] }}</a>@endif{{ $note['otherDate'] !== null ? '، ' . Num::digits($note['otherDate']) . ' ق' : '' }}
+                · فاصله {{ Num::num($note['gap']) }} سال
             </div>
             <button type="button" class="font-bold text-cinnabar hover:underline cursor-pointer" @click="open = ! open" :aria-expanded="open ? 'true' : 'false'">کدام نادرست است؟</button>
             <div class="mt-1.5 flex flex-wrap gap-1.5" x-show="open" x-cloak>
@@ -27,6 +27,6 @@
         </div>
     @endforeach
     @if($more)
-        <div class="text-muted">و {{ Fa::num($more) }} ناسازگاری دیگر</div>
+        <div class="text-muted">و {{ Num::num($more) }} ناسازگاری دیگر</div>
     @endif
 </div>

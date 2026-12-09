@@ -9,7 +9,7 @@
         <summary class="inline-flex items-center gap-1 cursor-pointer select-none text-muted hover:text-cinnabar transition list-none [&::-webkit-details-marker]:hidden">
             <svg class="w-3 h-3 transition-transform group-open:rotate-90 rtl:-scale-x-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             <span class="font-semibold">راهنمای نشانه‌ها{{ $text !== null ? 'ی این متن' : '' }}</span>
-            <span>({{ \App\Support\Fa::digits(count($legend['items'])) }})</span>
+            <span>({{ \App\Support\Num::digits(count($legend['items'])) }})</span>
         </summary>
         <dl class="mt-2 px-4 py-3 border border-line bg-surface grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 leading-relaxed">
             @foreach($legend['items'] as $item)

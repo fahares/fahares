@@ -1,12 +1,12 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 2e2. Patrons and facsimile copies (step 14.117) --}}
 @php
     $pt = $data['patrons'];
     $fx = $data['facsimiles'];
-    $centuriesOf = fn (?array $c) => $c === null ? '' : ($c[0] === $c[1] ? 'سدۀ ' . Fa::digits($c[0]) : 'سده‌های ' . Fa::digits($c[0]) . ' تا ' . Fa::digits($c[1]));
+    $centuriesOf = fn (?array $c) => $c === null ? '' : ($c[0] === $c[1] ? 'سدۀ ' . Num::digits($c[0]) : 'سده‌های ' . Num::digits($c[0]) . ' تا ' . Num::digits($c[1]));
     $ptCols = array_values(array_filter($pt['centuries'], fn ($c) => $c['copies'] >= config('insights.min_sample') * 10));
     $ptMax = max([0.1, ...array_column($ptCols, 'share')]);
     $showFacsimiles = $scope->get('facsimile') === null && $fx['count'] >= max(1, $min);
@@ -15,7 +15,7 @@
 <x-ui.section title="نسخه‌های عکسی" id="facsimiles">
     <x-ui.card>
         <p class="text-sm text-ink">
-            <a href="{{ $search('manuscripts', ['facsimile' => '1']) }}" class="font-semibold tabular-nums hover:text-cinnabar">{{ Fa::num($fx['count']) }}</a>
+            <a href="{{ $search('manuscripts', ['facsimile' => '1']) }}" class="font-semibold tabular-nums hover:text-cinnabar">{{ Num::num($fx['count']) }}</a>
             نسخه، یعنی {{ $pct($fx['share']) }} نسخه‌های این آمار، عکسی‌اند.
         </p>
         @if(count($fx['libraries']) > 1)
@@ -26,7 +26,7 @@
                         <span class="text-xs text-muted">{{ $row['city'] }}</span>
                         <span class="leader" aria-hidden="true"></span>
                         <span class="text-[11px] text-muted tabular-nums" data-tip="سهم عکسی‌ها در نسخه‌های این کتابخانه">{{ $pct($row['share']) }}</span>
-                        <a href="{{ $search('manuscripts', ['facsimile' => '1', 'library_id' => $row['id']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Fa::num($row['count']) }}</a>
+                        <a href="{{ $search('manuscripts', ['facsimile' => '1', 'library_id' => $row['id']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Num::num($row['count']) }}</a>
                     </li>
                 @endforeach
             </ol>

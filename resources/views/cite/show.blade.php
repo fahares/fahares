@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $source = $reference->source;
     $sourceName = $source->short_name ?: $source->title;
     $journal = $source->isPeriodical();

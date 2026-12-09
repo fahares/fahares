@@ -8,7 +8,7 @@
         <h2 class="rubric text-lg">
             <span>{{ $title }}</span>
             @if(! is_null($count))
-                <span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ \App\Support\Fa::num($count) }}</span>
+                <span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ \App\Support\Num::num($count) }}</span>
             @endif
             @if($field)
                 <x-suggest.field :name="$field" />

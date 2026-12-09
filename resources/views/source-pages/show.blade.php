@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $source = $printed->source;
     $sourceName = $source->short_name ?: $source->title;
     $volumeNumber = $printed->volume->volume_number;
     $pageUrl = fn (?array $p) => $p ? route('source-pages.show', [$source->code, $p['volume'], $p['page']]) : null;
-    $pageLabel = fn (array $p) => Fa::digits(($p['volume'] !== $volumeNumber ? "ج {$p['volume']}، " : '') . $printed->unit() . ' ' . $p['page']);
+    $pageLabel = fn (array $p) => Num::digits(($p['volume'] !== $volumeNumber ? "ج {$p['volume']}، " : '') . $printed->unit() . ' ' . $p['page']);
     $viewer = $printed->viewer();
     // a book's odd page lies left of the spine in a right-to-left book: its gutter is on the right, its number on the left
     $odd = $printed->page % 2 === 1;
@@ -34,13 +34,13 @@
         <span aria-hidden="true">/</span>
         <a href="{{ route('sources.show', $source->code) }}" class="hover:text-cinnabar">{{ $sourceName }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('sources.show', $source->code) }}#v{{ $volumeNumber }}" class="hover:text-cinnabar">{{ Fa::digits('ج ' . $volumeNumber) }}</a>
+        <a href="{{ route('sources.show', $source->code) }}#v{{ $volumeNumber }}" class="hover:text-cinnabar">{{ Num::digits('ج ' . $volumeNumber) }}</a>
         @if($printed->frontMatter)
             <span aria-hidden="true">/</span>
             <span>پیش‌گفتار</span>
         @endif
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">{{ Fa::digits($printed->unit() . ' ' . $printed->page) }}</span>
+        <span class="text-ink font-semibold">{{ Num::digits($printed->unit() . ' ' . $printed->page) }}</span>
     </nav>
 
     <h1 class="sr-only">{{ $source->title }}، {{ $printed->placeLabel() }}</h1>
@@ -57,7 +57,7 @@
                     <form class="flex items-center gap-1.5" x-data="{ n: '' }"
                           @submit.prevent="const p = String(n).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim(); if (/^\d+$/.test(p)) go(@js(route('source-pages.show', [$source->code, $volumeNumber, 0])).replace(/0$/, p))">
                         <label for="go-to-page" class="text-xs text-muted whitespace-nowrap">{{ $printed->unit() === 'ستون' ? 'ستون' : 'صفحه' }}</label>
-                        <input id="go-to-page" x-model="n" inputmode="numeric" autocomplete="off" class="w-16 px-2 py-1 text-sm text-center bg-paper border border-line-strong text-ink focus:border-cinnabar focus:outline-none" placeholder="{{ Fa::digits($printed->page) }}" aria-label="رفتن به صفحه">
+                        <input id="go-to-page" x-model="n" inputmode="numeric" autocomplete="off" class="w-16 px-2 py-1 text-sm text-center bg-paper border border-line-strong text-ink focus:border-cinnabar focus:outline-none" placeholder="{{ Num::digits($printed->page) }}" aria-label="رفتن به صفحه">
                         <x-ui.btn size="sm" type="submit">برو</x-ui.btn>
                     </form>
                     @if($viewer)
@@ -76,13 +76,13 @@
 
             <article @class(['book-sheet mx-auto', $width, 'book-sheet--columns' => $printed->columns() > 1, 'book-sheet--odd' => $odd]) data-printed-page>
                 <header class="book-sheet__head">
-                    <span @class(['book-sheet__folio', 'order-last' => $odd])>{{ Fa::digits($printed->page) }}</span>
+                    <span @class(['book-sheet__folio', 'order-last' => $odd])>{{ Num::digits($printed->page) }}</span>
                     <span class="book-sheet__title">{{ $source->title }}</span>
-                    <span @class(['book-sheet__volume', 'order-first' => $odd])>{{ Fa::digits('ج ' . $volumeNumber) }}</span>
+                    <span @class(['book-sheet__volume', 'order-first' => $odd])>{{ Num::digits('ج ' . $volumeNumber) }}</span>
                 </header>
 
                 @if($printed->frontMatter)
-                    <p class="book-sheet__label">پیش‌گفتار جلد {{ Fa::digits($volumeNumber) }}</p>
+                    <p class="book-sheet__label">پیش‌گفتار جلد {{ Num::digits($volumeNumber) }}</p>
                 @endif
 
                 <div class="book-sheet__body" x-ref="sheet">
@@ -114,15 +114,15 @@
                         <section class="book-sheet__entry" @if($item) data-entry="{{ $item->item_key }}" @endif>
                             @if($block['continued'])
                                 @if($item)
-                                    <a href="{{ $item->pageUrl() }}" class="book-sheet__cont" data-entry-continued>ادامۀ «{{ $item->title ?: 'پیش‌گفتار' }}» از {{ Fa::digits($printed->unit() . ' ' . $item->page_start) }}</a>
+                                    <a href="{{ $item->pageUrl() }}" class="book-sheet__cont" data-entry-continued>ادامۀ «{{ $item->title ?: 'پیش‌گفتار' }}» از {{ Num::digits($printed->unit() . ' ' . $item->page_start) }}</a>
                                 @endif
                                 @if(! empty($block['marks']))
                                     {{-- a catalogue's page: its works' headings and its copies' lines link their records --}}
                                     <div class="whitespace-pre-line">{!! collect(\App\Support\PrintedPage::pieces($block))->map(fn ($p) => match (true) {
                                         ($p['kind'] ?? null) === 'catalogue' => '<a href="' . e($p['url']) . '" class="book-sheet__cite" title="' . e($p['title']) . '" data-cite="catalogue"'
                                             . ($p['viewer'] ? ' onclick="event.preventDefault(); window.dispatchEvent(new CustomEvent(\'open-catalog-viewer\', { detail: ' . e(json_encode($p['viewer'], JSON_UNESCAPED_UNICODE)) . ' }))"' : '')
-                                            . '>' . e(Fa::digits($p['text'])) . '</a>',
-                                        isset($p['url']) => '<a href="' . e($p['url']) . '" class="book-sheet__mark book-sheet__mark--' . $p['kind'] . '" title="' . e($p['title']) . '" data-record-link="' . $p['kind'] . '">' . e(Fa::digits($p['text'])) . '</a>',
+                                            . '>' . e(Num::digits($p['text'])) . '</a>',
+                                        isset($p['url']) => '<a href="' . e($p['url']) . '" class="book-sheet__mark book-sheet__mark--' . $p['kind'] . '" title="' . e($p['title']) . '" data-record-link="' . $p['kind'] . '">' . e(Num::digits($p['text'])) . '</a>',
                                         default => (string) \App\Support\PrintedPage::text($p['text'], null, $p['work'] ?? null),
                                     })->implode('') !!}</div>
                                 @else
@@ -137,7 +137,7 @@
                                     @endif
                                     @if($work)
                                         @if($work->isAwaitingReview())<x-ui.machine-badge class="ms-1 align-middle" :text="$work->machineNote()" :review="$work->badgeReview()" />@endif
-                                        @if($tied->count() > 1)<a href="#page-works" class="ms-1 font-sans text-xs text-muted hover:text-cinnabar" title="آثار دیگر این مدخل">{{ Fa::digits('+' . ($tied->count() - 1)) }}</a>@endif
+                                        @if($tied->count() > 1)<a href="#page-works" class="ms-1 font-sans text-xs text-muted hover:text-cinnabar" title="آثار دیگر این مدخل">{{ Num::digits('+' . ($tied->count() - 1)) }}</a>@endif
                                     @endif
                                     @if($rest !== '')<span class="book-sheet__rest">{{ \App\Support\PrintedPage::text($rest, $author) }}</span>@endif
                                 </div>
@@ -162,7 +162,7 @@
                     </aside>
                 @endif
 
-                <footer class="book-sheet__foot" aria-hidden="true">{{ Fa::digits($printed->page) }}</footer>
+                <footer class="book-sheet__foot" aria-hidden="true">{{ Num::digits($printed->page) }}</footer>
             </article>
 
             <nav class="flex justify-between gap-4 text-sm {{ $width }} mx-auto" aria-label="صفحه‌های پیش و پس، زیر برگه">
@@ -187,7 +187,7 @@
                         </a>
                     @endforeach
                     @php $copies = collect($printed->records)->where('kind', 'manuscript')->count(); @endphp
-                    @if($copies)<p class="text-xs text-muted">{{ Fa::digits($copies . ' نسخه، با پیوند در متن') }}</p>@endif
+                    @if($copies)<p class="text-xs text-muted">{{ Num::digits($copies . ' نسخه، با پیوند در متن') }}</p>@endif
                 </x-ui.card>
             @else
             <x-ui.card class="space-y-3">
@@ -195,8 +195,8 @@
                 @forelse($printed->items as $item)
                     <a href="{{ $item->url() }}" class="flex items-baseline gap-1.5 text-sm text-ink hover:text-cinnabar" data-page-entry>
                         <span class="w-1.5 h-1.5 shrink-0 rotate-45 bg-gold translate-y-[-2px]" aria-hidden="true"></span>
-                        <span class="min-w-0">{{ $item->title ?: 'پیش از نخستین مدخل' }}@if($item->entry_number)<span class="text-xs text-muted"> {{ Fa::digits('(ش ' . $item->entry_number . ')') }}</span>@endif
-                            @if($item->page_start < $printed->page)<span class="block text-[11px] text-muted">{{ Fa::digits('از ' . $printed->unit() . ' ' . $item->page_start) }}</span>@endif
+                        <span class="min-w-0">{{ $item->title ?: 'پیش از نخستین مدخل' }}@if($item->entry_number)<span class="text-xs text-muted"> {{ Num::digits('(ش ' . $item->entry_number . ')') }}</span>@endif
+                            @if($item->page_start < $printed->page)<span class="block text-[11px] text-muted">{{ Num::digits('از ' . $printed->unit() . ' ' . $item->page_start) }}</span>@endif
                         </span>
                     </a>
                 @empty

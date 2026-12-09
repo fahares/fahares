@@ -3,10 +3,10 @@
 {{-- The work in a printed catalogue of its copies that introduces it (step 14.378, App\Support\WorkCatalogues): the page
      of its first entry there, and the other pages its copies are on, each opening the catalogue viewer. --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $entry = $group['entry'];
     $vp = $entry->viewer();
-    $place = fn ($e) => Fa::digits(($e->sourceVolume?->volume_number ? 'ج ' . $e->sourceVolume->volume_number . '، ' : '') . 'ص ' . $e->page_start);
+    $place = fn ($e) => Num::digits(($e->sourceVolume?->volume_number ? 'ج ' . $e->sourceVolume->volume_number . '، ' : '') . 'ص ' . $e->page_start);
     $shown = 12;
 @endphp
 <div class="space-y-2 pb-4 border-b border-line" data-viewer-card data-work-catalogue="{{ $entry->source?->code }}">
@@ -21,7 +21,7 @@
         <a href="{{ $text }}" class="inline-block text-xs text-muted hover:text-cinnabar" data-page-text>متن صفحه ←</a>
     @endif
     <div class="text-xs text-muted leading-6">
-        {{ Fa::num($group['copies']) }} نسخه از این اثر در این فهرست
+        {{ Num::num($group['copies']) }} نسخه از این اثر در این فهرست
         @if($group['others']->isNotEmpty())
             <span class="block" data-work-catalogue-pages>
                 صفحه‌های دیگر:
@@ -29,7 +29,7 @@
                     <button type="button" @click="$dispatch('open-catalog-viewer', @js($other->viewer()))" class="hover:text-cinnabar underline decoration-dotted underline-offset-4">{{ $place($other) }}</button>@if(! $loop->last)، @endif
                 @endforeach
                 @if($group['others']->count() > $shown)
-                    و {{ Fa::num($group['others']->count() - $shown) }} صفحۀ دیگر
+                    و {{ Num::num($group['others']->count() - $shown) }} صفحۀ دیگر
                 @endif
             </span>
         @endif

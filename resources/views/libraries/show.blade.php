@@ -5,7 +5,7 @@
 @if($library->logo_url)@section('og_image', $library->logo_url)@endif
 
 @section('content')
-@php use App\Support\Fa; @endphp
+@php use App\Support\Num; @endphp
 <div x-data class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <!-- Breadcrumb -->
@@ -34,12 +34,12 @@
             <x-suggest.centered name="country">{{ $library->city ?? 'ایران' }}@if($library->country && $library->country !== 'ایران')، {{ $library->country }}@endif</x-suggest.centered>
         </p>
         <a href="#manuscripts" class="text-sm text-muted hover:text-cinnabar transition">
-            <span class="font-bold text-cinnabar tabular-nums">{{ Fa::num($library->manuscripts_count) }}</span> نسخۀ ثبت‌شده
+            <span class="font-bold text-cinnabar tabular-nums">{{ Num::num($library->manuscripts_count) }}</span> نسخۀ ثبت‌شده
         </a>
         @if($coverage ?? null)
             <p class="text-xs text-muted max-w-[60ch] leading-relaxed" data-library-firsthand>
-                شناسه‌های اصلی <span class="font-bold text-ink tabular-nums">{{ Fa::num($coverage['complete']) }}</span> نسخه
-                ({{ Fa::digits(str_replace('.', '٫', (string) $coverage['share'])) }}٪ نسخه‌ها) با فهرست چاپی کتابخانه سنجیده و تأیید شده است.
+                شناسه‌های اصلی <span class="font-bold text-ink tabular-nums">{{ Num::num($coverage['complete']) }}</span> نسخه
+                ({{ Num::digits(str_replace('.', '٫', (string) $coverage['share'])) }}٪ نسخه‌ها) با فهرست چاپی کتابخانه سنجیده و تأیید شده است.
                 <a href="{{ route('insights.topic', 'libraries') }}#firsthand" class="text-cinnabar hover:underline">دربارۀ این رقم</a>
             </p>
         @endif
@@ -84,11 +84,11 @@
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
                             @if($catalogue->isUnpublished() && $catalogue->editions->isNotEmpty())
                                 {{-- an unprinted catalogue comes after the printed one of the library (step 14.240) --}}
-                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Fa::digits($edition->edition_label) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>فهرست چاپ‌نشده</a>
+                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>فهرست چاپ‌نشده</a>
                                 </span>
                             @else
                             <span><a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline">{{ $catalogue->title }}</a>
-                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Fa::digits($edition->edition_label ?: $edition->title) }}</a>@endforeach
+                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->title) }}</a>@endforeach
                             </span>
                             @endif
                         </li>
@@ -98,9 +98,9 @@
                         @php($volume = $part->sourceVolume)
                         <li class="flex gap-2.5 leading-relaxed" data-library-part>
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
-                            <span><a href="{{ route('sources.show', $volume->source->code) }}" class="text-cinnabar hover:underline">{{ $volume->source->title }}</a>@if($volume->volume_number)<span class="text-muted">، جلد {{ Fa::num($volume->volume_number) }}</span>@endif
-                                <span class="text-muted">— {{ collect(['بخش «' . $part->title . '»', $part->page_first ? Fa::digits($part->pages_text) : null,
-                                    $part->catalogers->pluck('name')->implode('، ') ?: null, $part->manuscripts_count ? Fa::num($part->manuscripts_count) . ' نسخه' : null])->filter()->implode('، ') }}</span>
+                            <span><a href="{{ route('sources.show', $volume->source->code) }}" class="text-cinnabar hover:underline">{{ $volume->source->title }}</a>@if($volume->volume_number)<span class="text-muted">، جلد {{ Num::num($volume->volume_number) }}</span>@endif
+                                <span class="text-muted">— {{ collect(['بخش «' . $part->title . '»', $part->page_first ? Num::digits($part->pages_text) : null,
+                                    $part->catalogers->pluck('name')->implode('، ') ?: null, $part->manuscripts_count ? Num::num($part->manuscripts_count) . ' نسخه' : null])->filter()->implode('، ') }}</span>
                             </span>
                         </li>
                     @endforeach
@@ -147,7 +147,7 @@
                                         <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" onclick="event.stopPropagation()">{{ $ms->work?->primary_title ?? 'نسخۀ بی‌عنوان' }}</a>
                                     </td>
                                     <td class="py-2.5 px-3">{{ $ms->work?->effective_author?->name ?? $ms->work?->effective_author_name ?? '—' }}</td>
-                                    <td class="py-2.5 px-3 font-semibold">@if($ms->shelfmark)<span dir="ltr">{{ Fa::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else بی‌شماره @endif</td>
+                                    <td class="py-2.5 px-3 font-semibold">@if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else بی‌شماره @endif</td>
                                     <td class="py-2.5 px-3">
                                         @if($ms->scribe_name)
                                             {{ $ms->scribe_name }}
@@ -157,7 +157,7 @@
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
-                                    <td class="py-2.5 px-3">{{ $ms->copy_date_raw ? Fa::digits($ms->copy_date_raw) : '—' }}</td>
+                                    <td class="py-2.5 px-3">{{ $ms->copy_date_raw ? Num::digits($ms->copy_date_raw) : '—' }}</td>
                                     <td class="py-2.5 px-3">{{ $ms->script_names ?? '—' }}</td>
                                 </tr>
                             @empty

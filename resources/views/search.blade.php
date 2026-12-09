@@ -7,7 +7,7 @@
 @endif
 
 @section('content')
-@php use App\Support\Fa; @endphp
+@php use App\Support\Num; @endphp
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
     <!-- Search Header & Mode Bar -->
@@ -66,29 +66,29 @@
                     <span class="text-xs text-muted font-medium">دامنه:</span>
                     <button type="submit" onclick="document.getElementById('search-type-input').value='works'" 
                         class="px-3 py-1 rounded-sm font-medium transition {{ $type === 'works' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
-                        آثار و عناوین@isset($tabCounts['works']) <span class="text-[10px] opacity-75">({{ Fa::num($tabCounts['works']) }})</span>@endisset
+                        آثار و عناوین@isset($tabCounts['works']) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts['works']) }})</span>@endisset
                     </button>
                     <button type="submit" onclick="document.getElementById('search-type-input').value='manuscripts'" 
                         class="px-3 py-1 rounded-sm font-medium transition {{ $type === 'manuscripts' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
-                        نسخه‌های خطی@isset($tabCounts['manuscripts']) <span class="text-[10px] opacity-75">({{ Fa::num($tabCounts['manuscripts']) }})</span>@endisset
+                        نسخه‌های خطی@isset($tabCounts['manuscripts']) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts['manuscripts']) }})</span>@endisset
                     </button>
                     {{-- The people in two tabs (step 14.154); someone who is both is in both --}}
                     @foreach(['authors' => 'پدیدآوران', 'scribes' => 'کاتبان'] as $peopleTab => $peopleLabel)
                         <button type="submit" onclick="document.getElementById('search-type-input').value='{{ $peopleTab }}'"
                             class="px-3 py-1 rounded-sm font-medium transition {{ $type === $peopleTab ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
-                            {{ $peopleLabel }}@isset($tabCounts[$peopleTab]) <span class="text-[10px] opacity-75">({{ Fa::num($tabCounts[$peopleTab]) }})</span>@endisset
+                            {{ $peopleLabel }}@isset($tabCounts[$peopleTab]) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts[$peopleTab]) }})</span>@endisset
                         </button>
                     @endforeach
                     {{-- The printed entries of the sources: al-Dhari'a… (backlog item 83, phase 7) --}}
                     <button type="submit" onclick="document.getElementById('search-type-input').value='sources'"
                         class="px-3 py-1 rounded-sm font-medium transition {{ $type === 'sources' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
-                        در منابع@isset($tabCounts['sources']) <span class="text-[10px] opacity-75">({{ Fa::num($tabCounts['sources']) }})</span>@endisset
+                        در منابع@isset($tabCounts['sources']) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts['sources']) }})</span>@endisset
                     </button>
                 </div>
 
                 @if($results)
                     <div class="text-xs text-muted font-medium">
-                        {{ Fa::num($results->total()) }} نتیجه
+                        {{ Num::num($results->total()) }} نتیجه
                     </div>
                 @endif
             </div>
@@ -113,7 +113,7 @@
                     </div>
                 </details>
                 @foreach($filters->broadFields() as $broadLabel)
-                    <p class="text-xs text-amber-700 dark:text-amber-300">عبارت «{{ $broadLabel }}» بیش از {{ Fa::num(\App\Support\FieldTerms::CAP) }} نتیجه دارد و فقط {{ Fa::num(\App\Support\FieldTerms::CAP) }} نتیجۀ نخستش به کار رفت؛ عبارت دقیق‌تری بنویسید.</p>
+                    <p class="text-xs text-amber-700 dark:text-amber-300">عبارت «{{ $broadLabel }}» بیش از {{ Num::num(\App\Support\FieldTerms::CAP) }} نتیجه دارد و فقط {{ Num::num(\App\Support\FieldTerms::CAP) }} نتیجۀ نخستش به کار رفت؛ عبارت دقیق‌تری بنویسید.</p>
                 @endforeach
             @endif
 
@@ -173,7 +173,7 @@
                          }
                      }">
                     <h2 class="rubric text-lg">
-                        <span><span class="tabular-nums">{{ Fa::num($results->total()) }}</span> {{ \App\Http\Controllers\SearchController::LABELS[$type][1] ?? 'نتیجه' }}</span>
+                        <span><span class="tabular-nums">{{ Num::num($results->total()) }}</span> {{ \App\Http\Controllers\SearchController::LABELS[$type][1] ?? 'نتیجه' }}</span>
                         @if($query)<span class="font-sans text-sm font-normal text-muted">برای «<span class="text-ink font-semibold">{{ $query }}</span>»</span>@endif
                     </h2>
                     {{-- Order and page size (backlog item 83, phase 3); the other parameters of the search are kept --}}
@@ -191,7 +191,7 @@
                         </select>
                         <select name="per_page" aria-label="شمار در هر صفحه" onchange="this.form.submit()" class="py-1 ps-2 pe-7 rounded-sm border border-line-strong bg-paper text-ink text-xs">
                             @foreach(\App\Http\Controllers\SearchController::PER_PAGE as $n)
-                                <option value="{{ $n }}" @selected($perPage === $n)>{{ Fa::num($n) }} در صفحه</option>
+                                <option value="{{ $n }}" @selected($perPage === $n)>{{ Num::num($n) }} در صفحه</option>
                             @endforeach
                         </select>
                     </form>
@@ -211,8 +211,8 @@
                             <a href="{{ $exportUrl('xlsx') }}" rel="nofollow" class="block px-2 py-1.5 hover:bg-paper hover:text-cinnabar">اکسل (xlsx)</a>
                             <a href="{{ $exportUrl('csv') }}" rel="nofollow" class="block px-2 py-1.5 hover:bg-paper hover:text-cinnabar">CSV</a>
                             <p class="px-2 pt-1 border-t border-line text-muted leading-5">
-                                {{ Fa::num(min($exportLimit, $results->total())) }} نتیجۀ نخست، با همین فیلترها و ترتیب.
-                                @guest <a href="{{ route('login') }}" class="text-cinnabar hover:underline">با ورود</a> تا {{ Fa::num(\App\Support\SearchExport::MEMBER_LIMIT) }} نتیجه. @endguest
+                                {{ Num::num(min($exportLimit, $results->total())) }} نتیجۀ نخست، با همین فیلترها و ترتیب.
+                                @guest <a href="{{ route('login') }}" class="text-cinnabar hover:underline">با ورود</a> تا {{ Num::num(\App\Support\SearchExport::MEMBER_LIMIT) }} نتیجه. @endguest
                             </p>
                             {{-- More than a file built here can hold: the whole list, built in the queue (backlog item 83) --}}
                             @auth
@@ -220,7 +220,7 @@
                                     <form method="POST" action="{{ route('search.export.queue', request()->except(['page', 'per_page'])) }}" class="px-2 pt-2 border-t border-line space-y-1.5">
                                         @csrf
                                         <input type="hidden" name="total" value="{{ $results->total() }}">
-                                        <p class="text-muted leading-5">همۀ {{ Fa::num(min($results->total(), \App\Support\SearchExport::QUEUED_LIMIT)) }} نتیجه در پس‌زمینه ساخته و پیوندش برایتان فرستاده می‌شود:</p>
+                                        <p class="text-muted leading-5">همۀ {{ Num::num(min($results->total(), \App\Support\SearchExport::QUEUED_LIMIT)) }} نتیجه در پس‌زمینه ساخته و پیوندش برایتان فرستاده می‌شود:</p>
                                         <div class="flex gap-1.5">
                                             <x-ui.btn type="submit" size="sm" name="format" value="xlsx">اکسل کامل</x-ui.btn>
                                             <x-ui.btn type="submit" size="sm" name="format" value="csv">CSV کامل</x-ui.btn>
@@ -252,7 +252,7 @@
                             <p class="flex flex-wrap gap-x-3 gap-y-1 text-xs">
                                 <span class="text-muted">همۀ واژه‌ها در زبانه‌های دیگر:</span>
                                 @foreach($fullElsewhere as $tab => $count)
-                                    <a href="{{ route('search', ['q' => $query, 'type' => $tab, 'scope' => $scope]) }}" class="text-cinnabar hover:underline">{{ Fa::num($count) }} {{ $tabNames[$tab] }} ←</a>
+                                    <a href="{{ route('search', ['q' => $query, 'type' => $tab, 'scope' => $scope]) }}" class="text-cinnabar hover:underline">{{ Num::num($count) }} {{ $tabNames[$tab] }} ←</a>
                                 @endforeach
                             </p>
                         @endif
@@ -270,7 +270,7 @@
                                 <div class="flex items-baseline gap-2">
                                     <a href="{{ route('works.show', $work) }}" class="font-naskh text-lg sm:text-xl font-bold text-ink hover:text-cinnabar transition leading-relaxed">@highlight($work->primary_title, $query)</a>
                                     <span class="leader hidden sm:block" aria-hidden="true"></span>
-                                    <a href="{{ route('works.show', $work) }}#manuscripts" class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap hover:text-cinnabar">{{ Fa::num($work->manuscripts_count) }} نسخه</a>
+                                    <a href="{{ route('works.show', $work) }}#manuscripts" class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap hover:text-cinnabar">{{ Num::num($work->manuscripts_count) }} نسخه</a>
                                 </div>
                                 @if(($work->clean_title && $work->clean_title !== $work->primary_title) || ($work->match_reason ?? null))
                                     <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
@@ -286,11 +286,11 @@
                                     @else
                                         <span class="text-muted">پدیدآور ناشناخته</span>
                                     @endif
-                                    @if($work->effective_composition_year)<span>تألیف {{ Fa::digits($work->effective_composition_year) }} ق</span>
-                                    @elseif($filters->get('estimates') && ($estimate = \App\Support\DateEstimates\EstimateText::for('work', $work->id, 'composition')))<span class="text-muted">تألیف {{ Fa::digits($estimate['text']) }} (تخمینی)</span>@endif
+                                    @if($work->effective_composition_year)<span>تألیف {{ Num::digits($work->effective_composition_year) }} ق</span>
+                                    @elseif($filters->get('estimates') && ($estimate = \App\Support\DateEstimates\EstimateText::for('work', $work->id, 'composition')))<span class="text-muted">تألیف {{ Num::digits($estimate['text']) }} (تخمینی)</span>@endif
                                     @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                                     @if($work->composition_place)<span>{{ $work->composition_place }}</span>@endif
-                                    @if(! empty($work->copy_century_text))<span class="text-muted">نسخه‌ها {{ Fa::digits($work->copy_century_text) }}</span>@endif
+                                    @if(! empty($work->copy_century_text))<span class="text-muted">نسخه‌ها {{ Num::digits($work->copy_century_text) }}</span>@endif
                                     @if($work->has_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">دستخط مؤلف</x-ui.chip>@endif
                                 </div>
                                 @if($work->subjects->isNotEmpty() || $work->languages->isNotEmpty())
@@ -309,7 +309,7 @@
                                 <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                                     <a href="{{ route('manuscripts.show', $ms) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">@highlight($ms->work?->primary_title ?? 'نسخۀ بی‌عنوان', $query)</a>
                                     @if($ms->is_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">{{ $ms->autograph_label }}</x-ui.chip>@endif
-                                    @if($ms->century_text)<span class="ms-auto text-xs text-muted whitespace-nowrap">{{ Fa::digits($ms->century_text) }}</span>@endif
+                                    @if($ms->century_text)<span class="ms-auto text-xs text-muted whitespace-nowrap">{{ Num::digits($ms->century_text) }}</span>@endif
                                 </div>
                                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                                     @if($ms->work?->effective_author)
@@ -325,7 +325,7 @@
                                         <span>کاتب: <span class="text-emerald-700 dark:text-emerald-300">مؤلف{{ $ms->autograph_hedge ? " ({$ms->autograph_hedge})" : "" }}</span></span>
                                     @endif
                                     @if($ms->copy_date_raw)
-                                        <span>کتابت {{ Fa::digits($ms->copy_date_raw) }}</span>
+                                        <span>کتابت {{ Num::digits($ms->copy_date_raw) }}</span>
                                     @endif
                                     @if($ms->commissioned_by)<span>به سفارش {{ $ms->commissioned_by }}</span>@endif
                                     @if($ms->catalog_citation)<span class="text-muted" title="شماره و ارجاع در فهرست اصلی کتابخانه">{{ $ms->catalog_citation }}</span>@endif
@@ -348,7 +348,7 @@
                                         $ms->extentLabel(false),
                                         $ms->has_author_marginalia ? 'حواشی مؤلف' : null,
                                         $ms->corrected_by_author ? 'تصحیح مؤلف' : ($ms->collated_with_author_copy ? 'مقابله با نسخۀ مؤلف' : ($ms->copied_from_author_copy ? 'از روی نسخۀ مؤلف' : null)),
-                                        $ms->provenanceCount() ? 'مهر و تملک (' . Fa::digits($ms->provenanceCount()) . ')' : null,
+                                        $ms->provenanceCount() ? 'مهر و تملک (' . Num::digits($ms->provenanceCount()) . ')' : null,
                                         $ms->is_illuminated ? 'مذهّب' : null,
                                         $ms->is_illustrated ? 'مصوّر' : null,
                                         $ms->is_corrected ? 'مصحَّح' : null,
@@ -370,15 +370,15 @@
                                     <span class="min-w-0">
                                         <span class="font-naskh text-lg font-bold text-ink group-hover:text-cinnabar transition">@highlight($person->name, $query)</span>
                                         <x-ui.life :person="$person" />
-                                        @if($type === 'authors' && $filters->get('estimates') && ! $person->death_year_hijri && ($alive = \App\Support\DateEstimates\EstimateText::aliveIn($person->id)))<span class="text-xs text-muted">{{ Fa::digits($alive['text']) }} (تخمینی)</span>@endif
+                                        @if($type === 'authors' && $filters->get('estimates') && ! $person->death_year_hijri && ($alive = \App\Support\DateEstimates\EstimateText::aliveIn($person->id)))<span class="text-xs text-muted">{{ Num::digits($alive['text']) }} (تخمینی)</span>@endif
                                         @if($person->transliteration)<span class="block text-[11px] text-muted" dir="ltr">{{ $person->transliteration }}</span>@endif
                                     </span>
                                     <span class="leader" aria-hidden="true"></span>
                                     {{-- An author by the works; a scribe by the copies and when they were made (step 14.155) --}}
                                     @if($type === 'scribes')
-                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">@if($person->isMixedScribe())<span class="text-amber-800 dark:text-amber-300" title="تاریخ نسخه‌های این رکورد بیش از یک عمر از هم دور است؛ شاید چند کاتب هم‌نام در آن آمده‌اند.">چند کاتب هم‌نام؟</span> · @elseif($person->scribed_span){{ $person->scribed_span }} · @endif{{ Fa::num($person->manuscripts_count) }} نسخه@if($person->is_author) · {{ Fa::num($person->works_count) }} اثر@endif</span>
+                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">@if($person->isMixedScribe())<span class="text-amber-800 dark:text-amber-300" title="تاریخ نسخه‌های این رکورد بیش از یک عمر از هم دور است؛ شاید چند کاتب هم‌نام در آن آمده‌اند.">چند کاتب هم‌نام؟</span> · @elseif($person->scribed_span){{ $person->scribed_span }} · @endif{{ Num::num($person->manuscripts_count) }} نسخه@if($person->is_author) · {{ Num::num($person->works_count) }} اثر@endif</span>
                                     @elseif($person->works_count || ! $person->manuscripts_count)
-                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Fa::num($person->works_count) }} اثر</span>
+                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($person->works_count) }} اثر</span>
                                     @endif
                                 </a>
                             </li>
@@ -463,7 +463,7 @@
                     @if($elsewhere->isNotEmpty())
                         <div class="flex flex-wrap justify-center gap-2 text-sm">
                             @foreach($elsewhere as $tab => $count)
-                                <x-ui.btn :href="route('search', ['q' => $query, 'type' => $tab, 'scope' => $scope])">{{ Fa::num($count) }} {{ $tabLabels[$tab] }} با این عبارت پیدا شد ←</x-ui.btn>
+                                <x-ui.btn :href="route('search', ['q' => $query, 'type' => $tab, 'scope' => $scope])">{{ Num::num($count) }} {{ $tabLabels[$tab] }} با این عبارت پیدا شد ←</x-ui.btn>
                             @endforeach
                         </div>
                     @endif

@@ -1,5 +1,5 @@
 @props(['record'])
-@use('App\Support\Fa')
+@use('App\Support\Num')
 {{-- Relations with other works or manuscripts in both directions, grouped by the label for this page (see RecordRelations) --}}
 @php
     $groups = \App\Suggestions\RecordRelations::for($record);
@@ -58,7 +58,7 @@
             @foreach($groups as $label => $items)
                 {{-- a long list (the commentaries of a much-read text) opens on its first twelve --}}
                 <div class="space-y-1" x-data="{ all: false }">
-                    <dt class="text-[13px] text-muted">{{ $label }}:@if($items->count() > 12) <span class="tabular-nums">({{ Fa::num($items->count()) }})</span>@endif</dt>
+                    <dt class="text-[13px] text-muted">{{ $label }}:@if($items->count() > 12) <span class="tabular-nums">({{ Num::num($items->count()) }})</span>@endif</dt>
                     <dd class="space-y-1">
                         @foreach($items as $item)
                             <div @if($loop->index >= 12) x-show="all" x-cloak @endif>
@@ -67,21 +67,21 @@
                                     <a href="{{ $info['url'] }}" class="font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $info['label'] }}</a>
                                     @if($info['sub'])<span class="text-[11px] text-muted"> · {{ $info['sub'] }}</span>@endif
                                     @if($item['note'])<span class="text-[11px] text-muted"> ({{ $item['note'] }})</span>@endif
-                                    @if($words = $printed[$item['record']->id] ?? null)<span class="block text-[11px] text-muted">در فهرست: {{ Fa::digits($words) }}</span>@endif
+                                    @if($words = $printed[$item['record']->id] ?? null)<span class="block text-[11px] text-muted">در فهرست: {{ Num::digits($words) }}</span>@endif
                                     @if($item['credit'] ?? null)<span class="block text-[10px] text-muted">به پیشنهاد {{ $item['credit'] }}</span>@endif
                                 @elseif(array_key_exists('person', $item))
                                     @if($item['person'])
-                                        <a href="{{ route('people.show', $item['person']) }}" class="font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ Fa::digits($item['text']) }}</a>
+                                        <a href="{{ route('people.show', $item['person']) }}" class="font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ Num::digits($item['text']) }}</a>
                                     @else
-                                        <span class="text-ink">{{ Fa::digits($item['text']) }}</span>
+                                        <span class="text-ink">{{ Num::digits($item['text']) }}</span>
                                     @endif
                                 @elseif(isset($item['search']))
                                     {{-- an entry that stands for several works (step 14.345): no one work's, so a search of its title --}}
-                                    <span class="text-ink">{{ Fa::digits($item['text']) }}</span>
+                                    <span class="text-ink">{{ Num::digits($item['text']) }}</span>
                                     <a href="{{ route('search', ['type' => 'works', 'scope' => 'titles', 'q' => $item['search']]) }}" class="text-[11px] text-cinnabar hover:underline whitespace-nowrap"> · جستجوی این عنوان</a>
                                 @else
                                     {{-- a work with no record on the site: an entry of the catalogue tied to no work, or a relation added by hand --}}
-                                    <span class="text-ink">{{ Fa::digits($item['text']) }}</span>
+                                    <span class="text-ink">{{ Num::digits($item['text']) }}</span>
                                     @if($item['note'] ?? null)<span class="text-[11px] text-muted"> ({{ $item['note'] }})</span>@endif
                                     <span class="text-[11px] text-muted whitespace-nowrap"> · بی پیوند به رکورد اثر</span>
                                     @if($item['manual'] ?? false)
@@ -97,7 +97,7 @@
                             </div>
                         @endforeach
                         @if($items->count() > 12)
-                            <button type="button" x-show="! all" @click="all = true" class="text-xs font-semibold text-cinnabar hover:underline cursor-pointer">نمایش همۀ {{ Fa::num($items->count()) }} مورد</button>
+                            <button type="button" x-show="! all" @click="all = true" class="text-xs font-semibold text-cinnabar hover:underline cursor-pointer">نمایش همۀ {{ Num::num($items->count()) }} مورد</button>
                         @endif
                     </dd>
                 </div>
@@ -105,7 +105,7 @@
         </dl>
         {{-- what the catalogue says after the works it names («وابسته به» of several entries) --}}
         @foreach($notes as $note)
-            <p class="mt-3 text-[13px] text-muted leading-relaxed max-w-[72ch]">یادداشت فهرست: {{ Fa::digits($note) }}</p>
+            <p class="mt-3 text-[13px] text-muted leading-relaxed max-w-[72ch]">یادداشت فهرست: {{ Num::digits($note) }}</p>
         @endforeach
 </x-ui.section>
 @endif

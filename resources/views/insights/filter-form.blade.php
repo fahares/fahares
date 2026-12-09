@@ -3,7 +3,7 @@
     centuries, sent as the query string (`/insights?author=1110&century=5-8`) so a scope can be linked to. $scope.
 --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
 
     $fields = [
         'author' => ['مؤلف', 'نام مؤلف'],
@@ -78,7 +78,7 @@
                         <select x-model="{{ $end }}" aria-label="{{ $endName }}" class="flex-1 bg-paper border border-line-strong px-2 py-1.5 text-sm text-ink focus:outline-none focus:border-cinnabar">
                             <option value="">{{ $endName }}</option>
                             @foreach(range(1, 15) as $c)
-                                <option value="{{ $c }}" @selected(($end === 'from' ? $c0 : $c1) === $c)>{{ Fa::digits($c) }}</option>
+                                <option value="{{ $c }}" @selected(($end === 'from' ? $c0 : $c1) === $c)>{{ Num::digits($c) }}</option>
                             @endforeach
                         </select>
                     @endforeach

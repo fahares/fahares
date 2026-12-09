@@ -9,12 +9,12 @@
          @if($active) open @endif
          x-data x-init="$el.open = $el.open || window.matchMedia('(min-width: 640px)').matches; window.addEventListener('pageshow', () => $el.querySelectorAll('select').forEach(s => s.disabled = false))">
     <summary class="flex items-center justify-between gap-2 px-3 py-2 cursor-pointer select-none text-ink">
-        <span class="inline-flex items-center gap-1 font-semibold"><svg class="w-3.5 h-3.5 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>فیلتر نسخه‌ها @if($active)<span class="text-cinnabar">({{ \App\Support\Fa::num(count($copyFilters->values)) }})</span>@endif</span>
+        <span class="inline-flex items-center gap-1 font-semibold"><svg class="w-3.5 h-3.5 shrink-0 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>فیلتر نسخه‌ها @if($active)<span class="text-cinnabar">({{ \App\Support\Num::num(count($copyFilters->values)) }})</span>@endif</span>
         <span class="text-muted" data-copy-filter-count>
             @if($active)
-                <span class="font-bold text-ink">{{ \App\Support\Fa::num($manuscripts->total()) }}</span> از {{ \App\Support\Fa::num($copyTotal) }} نسخه
+                <span class="font-bold text-ink">{{ \App\Support\Num::num($manuscripts->total()) }}</span> از {{ \App\Support\Num::num($copyTotal) }} نسخه
             @else
-                {{ \App\Support\Fa::num($copyTotal) }} نسخه
+                {{ \App\Support\Num::num($copyTotal) }} نسخه
             @endif
         </span>
     </summary>
@@ -32,7 +32,7 @@
                             class="w-full px-2 py-1.5 rounded-sm border border-line-strong bg-paper text-ink text-xs focus:border-cinnabar outline-none">
                         <option value="">همه</option>
                         @foreach($copyFilterOptions[$param] as [$value, $label, $n])
-                            <option value="{{ $value }}" @selected((string) ($copyFilters->values[$param] ?? '') === (string) $value)>{{ $label }} ({{ \App\Support\Fa::num($n) }})</option>
+                            <option value="{{ $value }}" @selected((string) ($copyFilters->values[$param] ?? '') === (string) $value)>{{ $label }} ({{ \App\Support\Num::num($n) }})</option>
                         @endforeach
                     </select>
                 </label>
@@ -47,7 +47,7 @@
                             class="w-full px-2 py-1.5 rounded-sm border border-line-strong bg-paper text-ink text-xs focus:border-cinnabar outline-none">
                         <option value="">همه</option>
                         @foreach($copyFilterOptions[$param] as [$value, $label, $n])
-                            <option value="{{ $value }}" @selected(($copyFilters->values[$param] ?? '') === $value)>{{ $label }} ({{ \App\Support\Fa::num($n) }})</option>
+                            <option value="{{ $value }}" @selected(($copyFilters->values[$param] ?? '') === $value)>{{ $label }} ({{ \App\Support\Num::num($n) }})</option>
                         @endforeach
                     </select>
                 </label>

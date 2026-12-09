@@ -5,7 +5,7 @@
 
 @section('content')
 @php
-    $date = fn ($d) => \App\Support\Jalali::format($d, 'long');
+    $date = fn ($d) => \App\Support\LocalDate::format($d, 'long');
     $pill = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold border';
     $pills = [
         'awaiting' => ['منتظر پاسخ شما', 'bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800'],
@@ -36,7 +36,7 @@
         <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             @foreach([['total', 'همۀ پیشنهادها'], ['approved', 'تأییدشده'], ['adopted', 'مقدار منتخب'], ['pending', 'در انتظار داوری']] as [$key, $label])
                 <div class="p-3 rounded-sm bg-paper border border-line">
-                    <dd class="text-xl font-bold text-cinnabar">{{ \App\Support\Fa::num($stats[$key]) }}</dd>
+                    <dd class="text-xl font-bold text-cinnabar">{{ \App\Support\Num::num($stats[$key]) }}</dd>
                     <dt class="text-[11px] text-muted">{{ $label }}</dt>
                 </div>
             @endforeach

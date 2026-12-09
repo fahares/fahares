@@ -6,7 +6,7 @@
     filters of item 79); elsewhere they lead to the insights page.
 --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     use App\Support\ListStats;
 
     $param = $stats['param'];
@@ -48,13 +48,13 @@
                     <li class="flex items-baseline gap-2">
                         <a href="{{ $url(['copy_city' => $row['city']]) }}" rel="nofollow" class="text-ink hover:text-cinnabar transition">{{ $row['city'] }}</a>
                         <span class="leader" aria-hidden="true"></span>
-                        <span class="text-xs text-muted tabular-nums">{{ Fa::num($row['count']) }}</span>
+                        <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }}</span>
                     </li>
                 @endforeach
             </ol>
-            <p class="mt-1 text-[11px] text-muted" data-list-stats-placed>{{ Fa::num($stats['placed']) }} از {{ Fa::num($total) }} {{ $what }} محل کتابت دارند</p>
+            <p class="mt-1 text-[11px] text-muted" data-list-stats-placed>{{ Num::num($stats['placed']) }} از {{ Num::num($total) }} {{ $what }} محل کتابت دارند</p>
         @else
-            <p class="text-xs text-muted">هیچ‌یک از {{ Fa::num($total) }} {{ $what }} محل کتابتِ شناخته‌شده ندارد.</p>
+            <p class="text-xs text-muted">هیچ‌یک از {{ Num::num($total) }} {{ $what }} محل کتابتِ شناخته‌شده ندارد.</p>
         @endif
     </div>
 
@@ -68,8 +68,8 @@
                 @foreach($workCenturies as $c => [$known, $estimated])
                     @php $n = $known + $estimated; @endphp
                     <div role="listitem" class="flex-1 min-w-[6px] max-w-[28px] h-full flex flex-col justify-end" data-century="{{ $c }}"
-                         title="سدۀ {{ Fa::num($c) }}: {{ Fa::num($known) }} نسخه با تاریخ تألیف ثبت‌شده، {{ Fa::num($estimated) }} با تخمین"
-                         aria-label="سدۀ {{ Fa::num($c) }}: {{ Fa::num($known) }} نسخه با تاریخ تألیف ثبت‌شده، {{ Fa::num($estimated) }} با تخمین">
+                         title="سدۀ {{ Num::num($c) }}: {{ Num::num($known) }} نسخه با تاریخ تألیف ثبت‌شده، {{ Num::num($estimated) }} با تخمین"
+                         aria-label="سدۀ {{ Num::num($c) }}: {{ Num::num($known) }} نسخه با تاریخ تألیف ثبت‌شده، {{ Num::num($estimated) }} با تخمین">
                         @if($n)
                             <span class="flex flex-col justify-end w-full" style="height: {{ max(6, round(100 * $n / $workPeak)) }}%">
                                 @if($estimated)<span class="block w-full bg-cinnabar/35" style="height: {{ round(100 * $estimated / $n, 1) }}%" data-estimated></span>@endif
@@ -82,12 +82,12 @@
                 @endforeach
             </div>
             <div class="flex justify-between text-[11px] text-muted tabular-nums mt-0.5" style="max-width: {{ count($workCenturies) * 30 }}px">
-                <span>سدۀ {{ Fa::num(array_key_first($workCenturies)) }}</span>
-                @if(count($workCenturies) > 1)<span>{{ Fa::num(array_key_last($workCenturies)) }}</span>@endif
+                <span>سدۀ {{ Num::num(array_key_first($workCenturies)) }}</span>
+                @if(count($workCenturies) > 1)<span>{{ Num::num(array_key_last($workCenturies)) }}</span>@endif
             </div>
-            <p class="mt-1 text-[11px] text-muted" data-list-stats-works-dated>{{ Fa::num($stats['works_dated']) }} از {{ Fa::num($total) }} {{ $what }} تاریخ تألیف اثرشان یا تخمین آن را دارند@if($estimatedTotal) ({{ Fa::num($estimatedTotal) }} با تخمین)@endif</p>
+            <p class="mt-1 text-[11px] text-muted" data-list-stats-works-dated>{{ Num::num($stats['works_dated']) }} از {{ Num::num($total) }} {{ $what }} تاریخ تألیف اثرشان یا تخمین آن را دارند@if($estimatedTotal) ({{ Num::num($estimatedTotal) }} با تخمین)@endif</p>
         @else
-            <p class="text-xs text-muted">برای آثار این {{ Fa::num($total) }} {{ $what }} تاریخ تألیف یا تخمینی از آن در دست نیست.</p>
+            <p class="text-xs text-muted">برای آثار این {{ Num::num($total) }} {{ $what }} تاریخ تألیف یا تخمینی از آن در دست نیست.</p>
         @endif
     </div>
     @else
@@ -97,19 +97,19 @@
         @if($centuries)
             <div class="flex items-end gap-0.5 h-12" role="list" aria-label="شمار نسخه‌ها در هر سدۀ کتابت">
                 @foreach($centuries as $c => $n)
-                    <a href="{{ $filter(['century' => $c]) }}" rel="nofollow" role="listitem" title="سدۀ {{ Fa::num($c) }}: {{ Fa::num($n) }} {{ $what }}" aria-label="سدۀ {{ Fa::num($c) }}: {{ Fa::num($n) }} {{ $what }}"
+                    <a href="{{ $filter(['century' => $c]) }}" rel="nofollow" role="listitem" title="سدۀ {{ Num::num($c) }}: {{ Num::num($n) }} {{ $what }}" aria-label="سدۀ {{ Num::num($c) }}: {{ Num::num($n) }} {{ $what }}"
                        class="group flex-1 min-w-[6px] max-w-[28px] h-full flex items-end" data-century="{{ $c }}">
                         <span class="block w-full {{ $n ? 'bg-cinnabar/70 group-hover:bg-cinnabar' : 'bg-line' }} transition" style="height: {{ $n ? max(6, round(100 * $n / $peak)) : 2 }}%"></span>
                     </a>
                 @endforeach
             </div>
             <div class="flex justify-between text-[11px] text-muted tabular-nums mt-0.5" style="max-width: {{ count($centuries) * 30 }}px">
-                <span>سدۀ {{ Fa::num(array_key_first($centuries)) }}</span>
-                @if(count($centuries) > 1)<span>{{ Fa::num(array_key_last($centuries)) }}</span>@endif
+                <span>سدۀ {{ Num::num(array_key_first($centuries)) }}</span>
+                @if(count($centuries) > 1)<span>{{ Num::num(array_key_last($centuries)) }}</span>@endif
             </div>
-            <p class="mt-1 text-[11px] text-muted" data-list-stats-dated>{{ Fa::num($stats['dated']) }} از {{ Fa::num($total) }} {{ $what }} سدۀ کتابتشان روشن است</p>
+            <p class="mt-1 text-[11px] text-muted" data-list-stats-dated>{{ Num::num($stats['dated']) }} از {{ Num::num($total) }} {{ $what }} سدۀ کتابتشان روشن است</p>
         @else
-            <p class="text-xs text-muted">هیچ‌یک از {{ Fa::num($total) }} {{ $what }} تاریخی در یک سده ندارد.</p>
+            <p class="text-xs text-muted">هیچ‌یک از {{ Num::num($total) }} {{ $what }} تاریخی در یک سده ندارد.</p>
         @endif
     </div>
     @endif
@@ -127,9 +127,9 @@
                 <dt class="text-ink">سال کتابت</dt>
                 <dd class="text-xs text-muted tabular-nums" data-list-stats-years>
                     @if($stats['years'])
-                        {{ Fa::digits($stats['years']['from'] === $stats['years']['to'] ? $stats['years']['from'] : $stats['years']['from'] . ' تا ' . $stats['years']['to']) }} ق <span>({{ Fa::num($stats['years']['count']) }} نسخۀ تاریخ‌دار)</span>
+                        {{ Num::digits($stats['years']['from'] === $stats['years']['to'] ? $stats['years']['from'] : $stats['years']['from'] . ' تا ' . $stats['years']['to']) }} ق <span>({{ Num::num($stats['years']['count']) }} نسخۀ تاریخ‌دار)</span>
                     @elseif($stats['centuries'])
-                        {{ collect($stats['centuries'])->map(fn ($n, $c) => 'سدۀ ' . Fa::num($c) . ' (' . Fa::num($n) . ')')->implode('، ') }}
+                        {{ collect($stats['centuries'])->map(fn ($n, $c) => 'سدۀ ' . Num::num($c) . ' (' . Num::num($n) . ')')->implode('، ') }}
                     @else
                         —
                     @endif
@@ -137,11 +137,11 @@
             @endif
             @if($stats['autograph'])
             <dt>@if($local)<a href="{{ $local(['autograph' => 1]) }}" rel="nofollow" class="text-ink hover:text-cinnabar transition">خط مؤلف</a>@else<span class="text-ink">خط مؤلف</span>@endif</dt>
-            <dd class="text-xs text-muted tabular-nums" data-list-stats-autograph>{{ ListStats::percent($stats['autograph'], $total) }}٪ <span>({{ Fa::num($stats['autograph']) }})</span></dd>
+            <dd class="text-xs text-muted tabular-nums" data-list-stats-autograph>{{ ListStats::percent($stats['autograph'], $total) }}٪ <span>({{ Num::num($stats['autograph']) }})</span></dd>
             @endif
             @if($stats['illuminated'])
             <dt class="text-ink">مذهّب</dt>
-            <dd class="text-xs text-muted tabular-nums" data-list-stats-illuminated>{{ ListStats::percent($stats['illuminated'], $total) }}٪ <span>({{ Fa::num($stats['illuminated']) }})</span></dd>
+            <dd class="text-xs text-muted tabular-nums" data-list-stats-illuminated>{{ ListStats::percent($stats['illuminated'], $total) }}٪ <span>({{ Num::num($stats['illuminated']) }})</span></dd>
             @endif
         </dl>
         @endif

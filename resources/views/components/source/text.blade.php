@@ -4,7 +4,7 @@
      alike in x-ui.source-text, in the order of the sources' rank. A copy's own line in Fankha follows the work's part of
      the entry it stands in (clipped, as it can be long), with «...» for the copies before it. --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     use App\Models\SourceEntry;
     $viewer = $entry->viewer();
     $entryText = SourceEntry::cleanText($entry->entry_text);
@@ -15,12 +15,12 @@
     $long = ! $workText && mb_strlen((string) $entryText . $copyText) > 700;
     $field = $entry->suggestionField();
     // the copy's row in the Fankha entry its record was made from
-    $address = $entry->placeLabel() . ($entry->is_primary && $record instanceof \App\Models\Manuscript && $entry->entry_number ? Fa::digits('، ردیف ' . $entry->entry_number) : '')
+    $address = $entry->placeLabel() . ($entry->is_primary && $record instanceof \App\Models\Manuscript && $entry->entry_number ? Num::digits('، ردیف ' . $entry->entry_number) : '')
         . ($entry->itemLabel() ? '، ' . $entry->itemLabel() : '');
     // a printed catalogue's or bibliography's text in Persian digits; Fankha's as the corpus has it
     // the edit mode fixes the digitisation of this text in place (backlog items 62 and 67, phase 3): the columns it has
     $textEditor = \App\Support\EditMode::editor('source_entry', $entry, array_values(array_filter(['entry_text', 'copy_text'], fn ($c) => filled($entry->{$c}))) ?: ['entry_text'], 'متن مأخذ: ' . $entry->textTitle());
-    $digits = fn (?string $t) => in_array($entry->source?->kind, [\App\Models\Source::KIND_LIBRARY_CATALOGUE, \App\Models\Source::KIND_BIBLIOGRAPHY], true) ? Fa::digits($t) : $t;
+    $digits = fn (?string $t) => in_array($entry->source?->kind, [\App\Models\Source::KIND_LIBRARY_CATALOGUE, \App\Models\Source::KIND_BIBLIOGRAPHY], true) ? Num::digits($t) : $t;
 @endphp
 <x-ui.source-text data-source-text data-edit-block data-machine-item="{{ $entry->reviewKey() }}" :title="$entry->textTitle()" :address="$address"
     :viewer="$viewer ? '$dispatch(\'open-catalog-viewer\', ' . \Illuminate\Support\Js::from($viewer) . ')' : null" :collapsible="$long"

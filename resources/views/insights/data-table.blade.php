@@ -4,14 +4,14 @@
     file has Latin digits a spreadsheet can count with.
 --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
 
     $show = fn ($value, string $type) => match (true) {
         $value === null || $value === '' => '',
-        $type === 'num' => Fa::num($value),
-        $type === 'year' => Fa::digits($value),
-        $type === 'dec' => Fa::digits(str_replace('.', '٫', (string) $value)),
-        $type === 'pct' => Fa::digits(str_replace('.', '٫', (string) $value)) . '٪',
+        $type === 'num' => Num::num($value),
+        $type === 'year' => Num::digits($value),
+        $type === 'dec' => Num::digits(str_replace('.', '٫', (string) $value)),
+        $type === 'pct' => Num::digits(str_replace('.', '٫', (string) $value)) . '٪',
         default => $value,
     };
 @endphp
@@ -19,7 +19,7 @@
     <details class="mt-4 text-xs group" data-insights-table="{{ $table['file'] }}">
         <summary class="cursor-pointer select-none text-cinnabar font-semibold hover:underline">
             جدول داده‌ها{{ count($tables) > 1 ? ': ' . $table['title'] : '' }}
-            <span class="text-muted font-normal tabular-nums">({{ Fa::num(count($table['rows'])) }} ردیف)</span>
+            <span class="text-muted font-normal tabular-nums">({{ Num::num(count($table['rows'])) }} ردیف)</span>
         </summary>
         <div class="mt-2 max-h-96 overflow-auto border border-line bg-surface">
             <table class="w-full text-xs tabular-nums">

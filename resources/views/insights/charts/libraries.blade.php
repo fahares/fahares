@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 2e. Scribes and libraries --}}
 @php
@@ -8,8 +8,8 @@
     $lb = $data['libraries'];
     // Known years, or else the centuries of the copies dated by their century alone
     $years = fn (array $row) => $row['from'] !== null
-        ? ($row['from'] === $row['to'] ? Fa::digits($row['from']) : Fa::digits($row['from']) . ' تا ' . Fa::digits($row['to']))
-        : ($row['centuries'] ? ($row['centuries'][0] === $row['centuries'][1] ? 'سدۀ ' . Fa::digits($row['centuries'][0]) : 'سده‌های ' . Fa::digits($row['centuries'][0]) . ' تا ' . Fa::digits($row['centuries'][1])) : '');
+        ? ($row['from'] === $row['to'] ? Num::digits($row['from']) : Num::digits($row['from']) . ' تا ' . Num::digits($row['to']))
+        : ($row['centuries'] ? ($row['centuries'][0] === $row['centuries'][1] ? 'سدۀ ' . Num::digits($row['centuries'][0]) : 'سده‌های ' . Num::digits($row['centuries'][0]) . ' تا ' . Num::digits($row['centuries'][1])) : '');
 @endphp
 @if(! $scope->get('library') && count($lb['largest']) > 1)
 <x-ui.section title="کتابخانه‌ها" id="libraries">
@@ -34,9 +34,9 @@
                             <span class="text-xs text-muted">{{ $row['city'] }}</span>
                             <span class="leader" aria-hidden="true"></span>
                             @if($list === 'oldest')
-                                <span class="text-xs text-muted tabular-nums" data-tip="میانگین سال کتابت {{ Fa::num($row['dated']) }} نسخۀ تاریخ‌دار{{ $row['century_only'] ? '، از جمله ' . Fa::num($row['century_only']) . ' نسخه که تنها سده یا بخشی از سده دارند' : '' }}">میانگین {{ Fa::digits($row['mean']) }}ق</span>
+                                <span class="text-xs text-muted tabular-nums" data-tip="میانگین سال کتابت {{ Num::num($row['dated']) }} نسخۀ تاریخ‌دار{{ $row['century_only'] ? '، از جمله ' . Num::num($row['century_only']) . ' نسخه که تنها سده یا بخشی از سده دارند' : '' }}">میانگین {{ Num::digits($row['mean']) }}ق</span>
                             @else
-                                <a href="{{ $search('manuscripts', ['library_id' => $row['id']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Fa::num($row['count']) }}</a>
+                                <a href="{{ $search('manuscripts', ['library_id' => $row['id']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Num::num($row['count']) }}</a>
                             @endif
                             <a href="{{ route('insights', ['library' => $row['id']] + $scope->query()) }}" class="text-[11px] text-cinnabar hover:underline" title="آمار نسخه‌های این کتابخانه{{ $scope->isEmpty() ? '' : ' در همین دامنه' }}">آمار</a>
                         </span>
@@ -50,8 +50,8 @@
             </ol>
         @endforeach
         <p class="mt-4 text-xs text-muted leading-relaxed">
-            {{ Fa::num($lb['count']) }} کتابخانه در این آمار نسخه دارند.
-            «کهن‌ترین» بر پایۀ میانگین سال کتابت نسخه‌های تاریخ‌دار هر کتابخانه است و تنها کتابخانه‌هایی که دست‌کم {{ Fa::num($lb['min_dated']) }} نسخۀ تاریخ‌دار دارند در آن آمده‌اند.
+            {{ Num::num($lb['count']) }} کتابخانه در این آمار نسخه دارند.
+            «کهن‌ترین» بر پایۀ میانگین سال کتابت نسخه‌های تاریخ‌دار هر کتابخانه است و تنها کتابخانه‌هایی که دست‌کم {{ Num::num($lb['min_dated']) }} نسخۀ تاریخ‌دار دارند در آن آمده‌اند.
             نسخه‌ای که تاریخش تا یک سده دامنه دارد («قرن ۱۱») با میانۀ بازه‌اش (۱۰۵۰) شمرده می‌شود. بازه‌های بازتر و تاریخ‌های باز («پیش از ۱۱۰۰») کنار می‌مانند.
         </p>
         @include('insights.explain', ['note' => $notes['libraries'], 'tables' => $tables['libraries']])

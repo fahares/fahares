@@ -36,14 +36,14 @@
                             @endforeach
                         </ul>
                     @endif
-                    @if($item['date'])<time datetime="{{ $item['date']->toIso8601String() }}" class="block text-[11px] text-muted">{{ \App\Support\Jalali::format($item['date'], 'long') }}</time>@endif
+                    @if($item['date'])<time datetime="{{ $item['date']->toIso8601String() }}" class="block text-[11px] text-muted">{{ \App\Support\LocalDate::format($item['date'], 'long') }}</time>@endif
                 </div>
             </li>
         @endforeach
     </ol>
     @if($history->count() > $shown)
         <button type="button" x-show="! all" @click="all = true" class="mt-3 text-xs font-bold text-cinnabar hover:underline cursor-pointer">
-            نمایش همه ({{ \App\Support\Fa::num($history->count()) }})
+            نمایش همه ({{ \App\Support\Num::num($history->count()) }})
         </button>
     @endif
 </x-ui.section>

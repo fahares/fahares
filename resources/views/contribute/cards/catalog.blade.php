@@ -1,6 +1,6 @@
 {{-- One machine-matched catalogue page (CatalogMatchQueue::card): the copy on one side, the page of the printed
      catalogue on the other, and the question between them. --}}
-@use('App\Support\Fa')
+@use('App\Support\Num')
 <div class="space-y-1">
     <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">آیا این نسخه همان است که در این برگۀ فهرست وصف شده؟</h2>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">

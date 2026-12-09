@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{--
     2. Centres of copying and of composition: the map (backlog item 137, step 14.275). The page is sent with a still
@@ -75,7 +75,7 @@
                         @if($city['count'] > 0)
                             {{-- Its figure in the shared box (chart-tip.js, backlog item 156), as the marks of the other charts --}}
                             <circle cx="{{ $city['x'] }}" cy="{{ $city['y'] }}" r="{{ max(3, round(34 * sqrt($city['count'] / $maxPlace), 1)) }}" class="fill-cinnabar/55 stroke-surface" stroke-width="2"
-                                    data-tip="{{ $city['name'] }}: {{ Fa::num($city['count']) }} نسخه"/>
+                                    data-tip="{{ $city['name'] }}: {{ Num::num($city['count']) }} نسخه"/>
                         @endif
                     @endforeach
                     <g class="hidden sm:inline" font-size="19" font-weight="600">
@@ -153,7 +153,7 @@
                                 <span class="text-ink">{{ $city['name'] }}</span>
                             @endif
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums">{{ Fa::num($city[$stillField]) }}</span>
+                            <span class="text-xs text-muted tabular-nums">{{ Num::num($city[$stillField]) }}</span>
                         </li>
                     @endforeach
                 </ol>
@@ -163,34 +163,34 @@
         </div>
 
         <p x-show="layer === 'copy' || layer === 'scribes'" class="mt-5 text-xs text-muted leading-relaxed">
-            محل کتابت: بر پایۀ {{ Fa::num($p['mapped']) }} نسخه، یعنی تنها {{ $pct($p['coverage']) }} نسخه‌ها.
-            محل کتابت برای {{ Fa::num($p['with_place']) }} نسخه ({{ $pct($p['place_coverage']) }}) ثبت شده و {{ $pct($p['mapped_share']) }} آن‌ها به یکی از {{ Fa::num(count(config('insights.copy_places'))) }} شهر شناخته‌شده رسید؛
+            محل کتابت: بر پایۀ {{ Num::num($p['mapped']) }} نسخه، یعنی تنها {{ $pct($p['coverage']) }} نسخه‌ها.
+            محل کتابت برای {{ Num::num($p['with_place']) }} نسخه ({{ $pct($p['place_coverage']) }}) ثبت شده و {{ $pct($p['mapped_share']) }} آن‌ها به یکی از {{ Num::num(count(config('insights.copy_places'))) }} شهر شناخته‌شده رسید؛
             نام‌های کهن و گونه‌گون یک شهر (طهران، سپاهان، توس، قسطنطنیه …) یکی شمرده شده‌اند و نام‌هایی چون «ایران» یا «هندوستان» که شهر نیستند، روی نقشه نیامده‌اند.
         </p>
         <p x-show="layer === 'composition' || layer === 'authors'" x-cloak class="mt-5 text-xs text-muted leading-relaxed">
-            محل تألیف: تنها {{ Fa::num($cp['with_place']) }} اثر، یعنی {{ $pct($cp['place_coverage']) }} آثار، محل تألیف دارند و {{ Fa::num($cp['mapped']) }} اثر از آن‌ها ({{ $pct($cp['mapped_share']) }}) به یکی از همین شهرها رسید.
+            محل تألیف: تنها {{ Num::num($cp['with_place']) }} اثر، یعنی {{ $pct($cp['place_coverage']) }} آثار، محل تألیف دارند و {{ Num::num($cp['mapped']) }} اثر از آن‌ها ({{ $pct($cp['mapped_share']) }}) به یکی از همین شهرها رسید.
             پس این لایه بر بخش بسیار کوچکی از آثار تکیه دارد. گونه‌های نام یک شهر («مشهد رضوی»، «مشهد مقدس») یکی شمرده شده‌اند.
             جست‌وجو فیلتر محل تألیف ندارد، پس ارقام این لایه پیوند ندارند.
         </p>
         <p x-show="layer === 'scribes'" x-cloak class="mt-3 text-xs text-muted leading-relaxed">
-            کاتبان: {{ Fa::num($p['scribes_mapped']) }} کاتبِ شناخته که دست‌کم یک نسخه‌شان محل کتابت روی نقشه دارد. محل هر کاتب، شهر کتابت نسخه‌های اوست، نه زادگاه یا محل زندگی‌اش؛ این آگاهی‌ها هنوز در فهارس ثبت نشده است.
+            کاتبان: {{ Num::num($p['scribes_mapped']) }} کاتبِ شناخته که دست‌کم یک نسخه‌شان محل کتابت روی نقشه دارد. محل هر کاتب، شهر کتابت نسخه‌های اوست، نه زادگاه یا محل زندگی‌اش؛ این آگاهی‌ها هنوز در فهارس ثبت نشده است.
         </p>
         <p x-show="layer === 'authors'" x-cloak class="mt-3 text-xs text-muted leading-relaxed">
-            مؤلفان: {{ Fa::num($p['authors_mapped']) }} مؤلف که دست‌کم یک اثرشان محل تألیف روی نقشه دارد. محل هر مؤلف، شهر تألیف آثار اوست، نه زادگاه یا محل زندگی‌اش.
+            مؤلفان: {{ Num::num($p['authors_mapped']) }} مؤلف که دست‌کم یک اثرشان محل تألیف روی نقشه دارد. محل هر مؤلف، شهر تألیف آثار اوست، نه زادگاه یا محل زندگی‌اش.
         </p>
         <p x-show="layer === 'origin'" x-cloak class="mt-5 text-xs text-muted leading-relaxed">
-            خاستگاه: {{ Fa::num($p['origins_mapped']) }} مؤلف و کاتب که در نامشان نسبتِ یکی از شهرهای نقشه هست («اصفهانی»، «حلّی»، «هروی»).
+            خاستگاه: {{ Num::num($p['origins_mapped']) }} مؤلف و کاتب که در نامشان نسبتِ یکی از شهرهای نقشه هست («اصفهانی»، «حلّی»، «هروی»).
             نسبت می‌گوید شخص یا خاندانش از کجا بوده‌اند، نه اینکه کجا زاده شده یا زیسته است؛ نسبتِ پدر یا استاد هم گاه در نام می‌آید. این لایه را قاعده‌ای خودکار ساخته و کسی بازبینی‌اش نکرده است.
             «مشهدی» و «کربلایی» که بیشتر لقب زائرند شمرده نشده‌اند.
         </p>
         <p x-show="layer === 'birth' || layer === 'death'" x-cloak class="mt-5 text-xs text-muted leading-relaxed">
-            زادگاه و محل وفات: از متن زندگی‌نامۀ {{ Fa::num($p['lives_read']) }} شخص در کتاب‌های تراجم (طبقات اعلام الشیعه، اعیان الشیعه، الاعلام و مانند آن) خوانده شده است.
-            زادگاه {{ Fa::num($p['births_mapped']) }} نفر و محل وفات {{ Fa::num($p['deaths_mapped']) }} نفر یکی از شهرهای نقشه بود.
+            زادگاه و محل وفات: از متن زندگی‌نامۀ {{ Num::num($p['lives_read']) }} شخص در کتاب‌های تراجم (طبقات اعلام الشیعه، اعیان الشیعه، الاعلام و مانند آن) خوانده شده است.
+            زادگاه {{ Num::num($p['births_mapped']) }} نفر و محل وفات {{ Num::num($p['deaths_mapped']) }} نفر یکی از شهرهای نقشه بود.
             تنها عبارتی گرفته شده که شهر را درست پس از «ولد»، «توفی»، «متولد» یا «درگذشت» می‌آورد؛ پس این لایه بخش کوچکی از اشخاص را دارد.
             قاعده‌ای خودکار آن را خوانده و پیوند زندگی‌نامه‌ها به اشخاص هم هنوز بازبینی نشده است؛ آنچه بازبینان در صفحۀ شخص رد کرده‌اند شمرده نمی‌شود و آنچه خود ثبت کرده‌اند شمرده می‌شود.
         </p>
         <p x-show="layer === 'residence'" x-cloak class="mt-5 text-xs text-muted leading-relaxed">
-            اقامت: {{ Fa::num($p['residences_mapped']) }} مؤلف و کاتب که زندگی‌نامه‌شان اقامت در یکی از شهرهای نقشه را می‌گوید («سکن»، «نزل»، «أقام» …)، از «دوره‌های زندگی» صفحۀ اشخاص.
+            اقامت: {{ Num::num($p['residences_mapped']) }} مؤلف و کاتب که زندگی‌نامه‌شان اقامت در یکی از شهرهای نقشه را می‌گوید («سکن»، «نزل»، «أقام» …)، از «دوره‌های زندگی» صفحۀ اشخاص.
             بیشتر این دوره‌ها هنوز پیشنهاد خودکارند و بازبینی نشده‌اند؛ آنچه بازبینان رد کرده‌اند شمرده نمی‌شود. هر شخص در دهۀ وفاتش شمرده می‌شود، نه در سال‌های اقامت.
         </p>
         <p class="mt-3 text-xs text-muted leading-relaxed">

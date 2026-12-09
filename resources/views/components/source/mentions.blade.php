@@ -15,7 +15,7 @@
                                 <span class="text-xs text-muted">مدخل <a href="{{ $row['entry']->url() }}" class="font-naskh text-ink hover:text-cinnabar">{{ $row['entry']->title }}</a></span>
                             @endif
                         </div>
-                        <p class="mt-1 font-naskh text-[15px] leading-loose text-muted">…{{ \App\Support\Fa::digits($row['before']) }} <mark class="bg-transparent text-ink font-bold">{{ \App\Support\Fa::digits($row['name']) }}</mark> {{ \App\Support\Fa::digits($row['after']) }}…</p>
+                        <p class="mt-1 font-naskh text-[15px] leading-loose text-muted">…{{ \App\Support\Num::digits($row['before']) }} <mark class="bg-transparent text-ink font-bold">{{ \App\Support\Num::digits($row['name']) }}</mark> {{ \App\Support\Num::digits($row['after']) }}…</p>
                     </li>
                 @endforeach
             </ul>

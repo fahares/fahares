@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'موضوعات و شاخه‌های دانشی نسخ خطی | فهارس')
-@section('meta_description', 'درختواره جامع موضوعات و رده‌بندی‌های دانشی متون و نسخه‌های کهن خطی ایران و جهان اسلام، شامل بیش از ' . \App\Support\Fa::approx(\App\Support\SiteStats::all()['works']) . ' اثر.')
+@section('meta_description', 'درختواره جامع موضوعات و رده‌بندی‌های دانشی متون و نسخه‌های کهن خطی ایران و جهان اسلام، شامل بیش از ' . \App\Support\Num::approx(\App\Support\SiteStats::all()['works']) . ' اثر.')
 
 @section('content')
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6" 
@@ -16,14 +16,14 @@
         }
      }">
 
-    @php use App\Support\Fa; @endphp
+    @php use App\Support\Num; @endphp
 
     <!-- Header -->
     <header class="text-center grid justify-items-center gap-2 pb-2">
         <p class="text-xs font-bold text-cinnabar">طبقه‌بندی موضوعی</p>
         <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">موضوعات و شاخه‌های دانش</h1>
         <p class="text-sm text-muted max-w-2xl leading-relaxed">
-            {{ Fa::num($totalRootSubjects) }} ردۀ اصلی و {{ Fa::num($totalSubSubjects) }} زیرشاخه، دربرگیرندۀ {{ Fa::num($totalWorks) }} اثر. هر موضوع شناسنامه‌ای با زیرشاخه‌ها و آثار خود دارد.
+            {{ Num::num($totalRootSubjects) }} ردۀ اصلی و {{ Num::num($totalSubSubjects) }} زیرشاخه، دربرگیرندۀ {{ Num::num($totalWorks) }} اثر. هر موضوع شناسنامه‌ای با زیرشاخه‌ها و آثار خود دارد.
         </p>
         <div class="relative w-full max-w-xl mt-3">
             <label for="subject-filter" class="sr-only">پالایش موضوعات</label>
@@ -47,7 +47,7 @@
                 <a href="{{ route('subjects.show', $root) }}" class="flex items-baseline gap-2 group">
                     <h2 class="rubric text-lg group-hover:underline">{{ $root->name }}</h2>
                     <span class="leader" aria-hidden="true"></span>
-                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Fa::num($root->works_count) }} اثر</span>
+                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($root->works_count) }} اثر</span>
                 </a>
                 @if($root->children->isNotEmpty())
                     <ul class="mt-2 ps-5 space-y-0.5 text-sm">
@@ -56,7 +56,7 @@
                                 <a href="{{ route('subjects.show', $child) }}" class="flex items-baseline gap-2 py-0.5 group/c">
                                     <span class="text-ink group-hover/c:text-cinnabar transition">{{ $child->name }}</span>
                                     <span class="leader" aria-hidden="true"></span>
-                                    <span class="text-xs text-muted tabular-nums">{{ Fa::num($child->works_count) }}</span>
+                                    <span class="text-xs text-muted tabular-nums">{{ Num::num($child->works_count) }}</span>
                                 </a>
                             </li>
                         @endforeach
