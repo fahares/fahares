@@ -252,6 +252,12 @@ class SitemapController extends Controller
         foreach (array_keys(config('insights.topics')) as $topic) {
             $urls[] = ['loc' => route('insights.topic', $topic), 'lastmod' => $defaultDate, 'changefreq' => 'daily', 'priority' => '0.6'];
         }
+        // the researchers' published lists (step 14.596); a list opened by its private link stays out (noindex)
+        $urls[] = ['loc' => route('lists.index'), 'lastmod' => $defaultDate, 'changefreq' => 'weekly', 'priority' => '0.5'];
+        foreach (\App\Models\Project::whereNotNull('published_at')->latest('published_at')->limit(5000)->get(['id', 'updated_at', 'published_at']) as $list) {
+            $urls[] = ['loc' => route('lists.show', $list->id), 'lastmod' => ($list->updated_at ?? $list->published_at)?->toIso8601String() ?? $defaultDate,
+                'changefreq' => 'monthly', 'priority' => '0.4'];
+        }
         // each source the site has something of (step 13.80); its page texts stay out (noindex)
         $shelf = \App\Support\SourceShelf::counts();
         foreach (\App\Models\Source::orderBy('id')->get(['id', 'code', 'updated_at']) as $source) {

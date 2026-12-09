@@ -140,6 +140,7 @@ class ProjectsController extends Controller
         return match ($format) {
             'bib' => self::download($citations->map->bibtex()->implode("\n"), $name . '.bib', 'application/x-bibtex'),
             'ris' => self::download($citations->map->ris()->implode(''), $name . '.ris', 'application/x-research-info-systems'),
+            'json' => self::download(json_encode($citations->map->csl()->values(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n", $name . '.json', 'application/vnd.citationstyles.csl+json'),
             default => self::download($project->title . "\n\n" . $citations->map->text()->implode("\n") . "\n", $name . '.txt', 'text/plain'),
         };
     }
@@ -163,6 +164,11 @@ class ProjectsController extends Controller
 
         return $items->filter($keep)->map(function (ProjectItem $item) use ($shared) {
             $thing = $item->itemable;
+            // a saved search: its results are the site's, so a shared project shows it too (step 14.596)
+            if ($thing instanceof \App\Models\SavedSearch) {
+                return ['pid' => $item->id, 'kind' => 'search', 'id' => $thing->id, 'type' => 'جست‌وجو در ' . $thing->typeLabel(),
+                    'title' => $thing->title, 'sub' => null, 'url' => $thing->url(), 'status' => null];
+            }
             if ($thing instanceof Note) {
                 $note = $thing->toDesk();
                 if ($shared) {
@@ -240,11 +246,11 @@ class ProjectsController extends Controller
             'notes' => $project->share_notes];
     }
 
-    /** The user's bookmark or note named by `type` (bookmark, note) and `id`. */
+    /** The user's bookmark, note or saved search (step 14.596) named by `type` (bookmark, note, search) and `id`. */
     private function item(Request $request): Model
     {
-        $data = $request->validate(['type' => 'required|in:bookmark,note', 'id' => 'required|integer']);
-        $class = $data['type'] === 'note' ? Note::class : Bookmark::class;
+        $data = $request->validate(['type' => 'required|in:bookmark,note,search', 'id' => 'required|integer']);
+        $class = ['note' => Note::class, 'search' => \App\Models\SavedSearch::class][$data['type']] ?? Bookmark::class;
 
         return $class::where('user_id', $request->user()->id)->findOrFail($data['id']);
     }

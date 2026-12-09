@@ -46,7 +46,7 @@ class Bookmark extends Model
 
     protected function casts(): array
     {
-        return ['bookmarkable_id' => 'integer', 'page' => 'integer'];
+        return ['bookmarkable_id' => 'integer', 'page' => 'integer', 'tags' => 'array'];
     }
 
     protected static function booted(): void
