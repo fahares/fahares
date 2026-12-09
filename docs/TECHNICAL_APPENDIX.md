@@ -17151,3 +17151,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - رد شمارۀ گرفته‌شده و «شمارۀ فنخا درست است».
   - کنار ماندن نسخه‌ای که شماره‌اش عوض شده است.
 - **اجرا در پروداکشن، پس از انتشار:** با تأیید کاربر، پشتیبان و سپس `scripts/dev/prod-run item64-shelfmarks -- 'php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`. این فرمان فقط ۲۰۹ سطر `manuscript_reviews` می‌سازد.
+
+### گام ۱۴.۵۵۶: مجموعۀ ولکام (`fihrist-wellcome.json`)
+- **پرونده‌ها و کتابخانه:**
+  - `../fahares-sources/fihrist/wellcome/` (۲۴۲ XML از `collections/wellcome trust/`)، `wellcome-latin-titles-fa.tsv` (۶۱، همه را خودم نوشتم) و `overrides-wellcome.tsv` (۳).
+  - کتابخانه: `uk-london-wellcome-collection`، «مجموعۀ ولکام»، لندن، «کتابخانۀ مجموعۀ ولکام».
+- **`--parents`:** از ۱۱٬۲۱۱ قلمِ برگ، ۲۴۳ نسخه ماند. مثلاً MS Arabic 653، مجموعۀ نامه‌های مهدی سودانی، ۱۲ قلم دارد.
+- **`build.sh`:** چهارده مجموعۀ کوچک پیش از ولکام ساخته می‌شوند، و نقشۀ کلید همان آکسفورد را دارد.
+- **تطبیق:**
+  - **زیر اثر موجود (۸۶):** ۷۹ کلید، ۶ عنوان و مؤلف، ۲ واژه‌ها و ۲ دیگر.
+  - **زیر اثر تازه (۱۵۷، در ۱۵۵ اثر):** ۸۸ بی‌همتا، ۶۰ توضیح، ۴ مؤلف دیگر، ۲ چندنامزدی و ۳ دستی.
+  - **`new`:**
+    - MS Arabic 6: «الطب الجديد الكيميائي»، که کلیدش به «[دعا]» رفته بود.
+    - MS Arabic 15: «المغني» کازرونی، که به «موجز القانون» رفته بود. همین تصمیم در بیرمنگام، Islamic Arabic 672، گرفته شد.
+    - MS Arabic 598/1: «التيسير» دانی، که به «رسالة فی الوفق» رفته بود.
+  - `strict_near.py` تنها یک نامزد آورد، «قصيدة» ابن جماعه، که رد شد.
+- **تمرین (کپی محلی):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)». اجرا «243 copies made». خشک دوم «243 unchanged».
+- **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
