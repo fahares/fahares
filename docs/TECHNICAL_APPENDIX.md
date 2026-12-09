@@ -16931,3 +16931,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. **فرستادن برگه‌ها:** `catalogs/mosul-awqaf/v03` (۳۵۶ پرونده)، `catalogs/storey/v01` (۳۷۱ پروندۀ تازۀ ص ۶۱ تا ۴۳۲) و `catalogs/sezgin/v03` (۸۴۴ پرونده). فرمان: `C=mosul-awqaf ../fahares-sources/sezgin/send.sh`، سپس همین با `C=storey` و `C=sezgin`. این اسکریپت گام ۱۴.۵۲۷ تنها پرونده‌هایی را می‌فرستد که در سرور نیستند یا اندازه‌شان فرق دارد. اجرای دوباره باید «missing 0» بدهد. **انجام شد (۱۸ آذر ۱۴۰۵، ۱۹:۴۷، به تأیید کاربر، پس از آزاد شدن قفل استقرار batch414):** موصل ۳۵۶، استوری ۳۷۱ و سزگین ۸۴۴ پرونده رفت. دور دوم برای هر سه «missing 0» داد (۱٬۶۴۱، ۷۷۷ و ۴٬۲۵۲ پرونده).
   2. `php artisan sources:backfill --only=registry`، با انتظار «volumes given pages 2».
   3. `php artisan catalogs:set-facsimiles`: نخست `--dry-run`، با انتظار «0 created, 1 updated».
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، پس از انتشار `24c0d4ac`، به تأیید کاربر «پس از انتشار خودت اجرا کن»، با `prod-run`):**
+  - اجرای آزمایشی هر دو برابر تمرین بود.
+  - **پشتیبان:** همۀ ردیف‌های `sources` (۲۹۳)، `source_volumes` (۱٬۴۹۲) و `catalog_volumes` (۴۷۷)، در `../fahares-sources/backups/step13/step14_549_sources_volumes_before.json` (md5 `6054279168812b77613e6ef0549aa5e7`).
+  - **اجرا:** `sources:backfill --only=registry` «volumes given pages 2». `catalogs:set-facsimiles` «0 created, 1 updated, 284 unchanged». اجرای آزمایشی دوم بی سطر «given» بود و «285 unchanged» داد.
+  - **وارسی در fahares.net:** `/works/42277` و ۵۲۸۸۰ برگۀ سزگین، ۲۱۵۳۰ برگۀ موصل، و ۱۱۹۹۲ و ۳۱۵۸۴ برگۀ استوری را دارند. تصویرهای `sezgin/v03/p0554`، `mosul-awqaf/v03/p0167` و `storey/v01/p0082` پاسخ ۲۰۰ دادند.
