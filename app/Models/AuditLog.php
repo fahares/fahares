@@ -141,7 +141,8 @@ class AuditLog extends Model
      */
     public function changedKeys(): array
     {
-        $keys = array_keys(array_diff_key($this->old_values ?? [], ['metadata' => 0]));
+        // a copy's rows of incipits or explicits (step 14.544) go with their column, which the log holds beside them
+        $keys = array_keys(array_diff_key($this->old_values ?? [], ['metadata' => 0, 'excerpts' => 0]));
         foreach (self::changedMetadata($this->old_values['metadata'] ?? null, $this->new_values['metadata'] ?? null) as $key) {
             $keys[] = 'metadata.' . $key;
         }

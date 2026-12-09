@@ -146,5 +146,10 @@
         @endif
     </x-ui.section>
 
+    <!-- MENTIONS: al-Dhari'a's subject tags linked to it (step 13.145), a page at a time (backlog item 113) -->
+    @php([$mentions, $mentionsPages] = \App\Support\SourceMentions::paginate($subject))
+    <x-source.mentions id="mentions" :mentions="$mentions" :paginator="$mentionsPages" title="یادکرد در الذریعة"
+        note="این یادکردها برچسب‌های موضوع در متن الذریعة‌اند که ماشین به این موضوع پیوند داده است، و ممکن است خطا داشته باشند." />
+
 </div>
 @endsection

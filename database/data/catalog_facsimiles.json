@@ -5525,6 +5525,23 @@
   },
   {
    "library_slug": null,
+   "volume_number": 3,
+   "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 3",
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 356,
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v03.pdf"
+     ],
+     "note": "archive.org waq44213 (03_44215)؛ برگ = صفحه؛ ص ۱۳۷، ۱۴۳، ۱۶۷، ۱۶۸، ۱۸۲ و ۱۹۹ ارجاع‌های فنخا را دارند",
+     "step": "14.549"
+    }
+   }
+  },
+  {
+   "library_slug": null,
    "volume_number": 4,
    "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 4",
    "facsimile_code": "mosul-awqaf",

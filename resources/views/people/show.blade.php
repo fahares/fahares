@@ -77,6 +77,7 @@
             @if($person->is_translator)<x-ui.chip>مترجم</x-ui.chip>@endif
             @if($person->is_donor)<x-ui.chip>واقف</x-ui.chip>@endif
         </div>
+        <x-bookmark :record="$person" class="mt-2" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>

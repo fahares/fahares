@@ -49,7 +49,8 @@ class LinkPageRefsCommand extends Command
         'references' => ['title', 'context', 'page', 'page-titled', 'number'],
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
-        'holdings' => ['related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        // step 14.548: Dena's copy lines (UnionLineResolver), the four methods 50 of 50 right in a hand check
+        'holdings' => ['line:exact+page', 'line:exact+title', 'line:base+page+title', 'line:base+title', 'related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
         // step 14.523: the life of the citing entry's subject in the part of the earlier printing
         'earlier' => ['name'],
     ];
@@ -185,6 +186,9 @@ class LinkPageRefsCommand extends Command
 
     private function holdings(Source $source, array $config): array
     {
+        if (($config['reader'] ?? null) === 'union_lines') {
+            return $this->unionLines($source);
+        }
         $resolver = new HoldingResolver($config['libraries']);
         $forms = $resolver->forms();
         $links = [];
@@ -199,6 +203,42 @@ class LinkPageRefsCommand extends Command
                 if ($copy) {
                     $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_HOLDING, 'text' => $holding['span'],
                         'offset' => $holding['offset'], 'span' => $holding['span'], 'target' => $copy, 'method' => $method, 'holder' => $holder];
+                }
+            }
+        });
+
+        return [$links, $count];
+    }
+
+    /**
+     * A union catalogue's copy lines in Fankha's style (Dena, step 14.548, UnionLines): each «(city - library ش: number)»
+     * links its copy (UnionLineResolver), under the last entry heading before it, on this page or an earlier one of the
+     * volume (the pages are read in order).
+     */
+    private function unionLines(Source $source): array
+    {
+        $resolver = new \App\Support\PageLinks\UnionLineResolver;
+        $links = [];
+        $count = [];
+        [$volume, $heading] = [null, null];
+        $this->pages($source, function (PageText $text) use ($resolver, &$links, &$count, &$volume, &$heading) {
+            if ($volume !== $text->page->volume_number) {
+                [$volume, $heading] = [$text->page->volume_number, null];
+            }
+            foreach (\App\Support\PageLinks\UnionLines::in((string) $text->page->text) as $line) {
+                if ($line['type'] === 'heading') {
+                    $heading = $line['title'];
+
+                    continue;
+                }
+                [$id, $method] = $resolver->resolve($line, $heading);
+                $method = "line:{$method}";
+                $count[$method] = ($count[$method] ?? 0) + 1;
+                if ($id) {
+                    // the copy by class and id: a quarter of a million models would not fit
+                    $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_HOLDING, 'text' => $line['span'],
+                        'offset' => $line['offset'], 'span' => $line['span'], 'target' => [Manuscript::class, $id], 'method' => $method,
+                        'holder' => (object) ['title' => $heading]];
                 }
             }
         });
@@ -276,7 +316,7 @@ class LinkPageRefsCommand extends Command
                 $at = $l['offset'] ?? 0;
                 $context = $one(mb_substr($p->text, max(0, $at - 90), min(90, $at))) . ' [[' . $l['span'] . ']] ' . $one(mb_substr($p->text, $at + mb_strlen((string) $l['span']), 60));
                 if ($part !== 'references' && $part !== 'earlier') {
-                    $m = $l['target'];
+                    $m = is_array($l['target']) ? Manuscript::with(['work', 'libraryRecord'])->find($l['target'][1]) : $l['target'];
                     $target = "#{$m->id} {$m->libraryRecord?->name} {$m->shelfmark} «" . ($m->work?->title ?? '') . '»';
                     $context = $part === 'holdings' ? $context : '«' . $l['text'] . '» ' . ($l['offset'] === null ? '' : $context);
                 } else {

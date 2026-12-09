@@ -151,6 +151,7 @@
             @if($work->has_autograph)<x-ui.chip tone="good">نسخۀ اصل (دستخط مؤلف)</x-ui.chip>@endif
             @if($fankha?->role === \App\Models\SourceEntry::ROLE_ADDENDUM)<x-ui.chip tone="accent" title="این اثر در بخش استدراک مأخذ معرفی شده است">استدراک</x-ui.chip>@endif
         </div>
+        <x-bookmark :record="$work" class="mt-2" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>
@@ -327,7 +328,7 @@
 
             @if(! empty($work->description))
                 <x-ui.section title="معرفی اثر" field="description">
-                    <div class="text-ink text-sm sm:text-[15px] leading-loose text-justify whitespace-pre-line max-w-[72ch]">{{ $work->description }}</div>
+                    <div class="text-ink text-sm sm:text-[15px] leading-loose text-justify whitespace-pre-line max-w-[72ch]">{{ \App\Support\Verses::html($work->description) }}</div>
                 </x-ui.section>
             @endif
 

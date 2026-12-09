@@ -30,6 +30,7 @@
         <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $heading }}</h1>
         <p class="text-sm text-muted" data-item-place>{{ $item->placeLabel() }}</p>
         <x-source.cite-link :source="$item->source->code" :volume="$item->volume_number" :entry="$item->urlKey()" label="ارجاع به این مدخل" />
+        <x-bookmark :record="$item" />
         @if($item->parent)
             <p class="text-xs text-muted">ذیل <a href="{{ $item->parent->url() }}" class="text-cinnabar hover:underline">«{{ $item->parent->title }}»{{ $item->parent->entry_number ? Num::digits(' (ش ' . $item->parent->entry_number . ')') : '' }}</a></p>
         @endif

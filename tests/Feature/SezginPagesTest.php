@@ -19,7 +19,7 @@ class SezginPagesTest extends TestCase
         $this->assertTrue($source->hasPageImages());
         $volumes = $source->volumes()->get()->keyBy('volume_number');
         $this->assertSame(['sezgin', 1, 601], [$volumes[4]->facsimile_code, $volumes[4]->page_first, $volumes[4]->page_last]);
-        $this->assertNull($volumes[3]->facsimile_code, 'vol. 3 (medicine) is not in hand');
+        $this->assertSame(['sezgin', 1, 844], [$volumes[3]->facsimile_code, $volumes[3]->page_first, $volumes[3]->page_last], 'vol. 3 (medicine), step 14.549');
         $this->assertNull($volumes[7]->facsimile_code);
     }
 

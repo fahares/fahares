@@ -494,7 +494,8 @@ return [
         ],
         // Fuat Sezgin's Tarikh al-turath al-'arabi, the Arabic translation of GAS (khazaneha 121, ../fahares-sources/sezgin/):
         // vols. 1 and 2 (Imam University 1991, in four and five parts each paged from 1: catalogs sezgin, sezgin-p2 …),
-        // 4, 5, 6 (King Saud University 1986-2008) and 8 (Imam University 1988); vols. 3, 7, 9 and 10 are not in hand.
+        // 4, 5, 6 (King Saud University 1986-2008) and 8 (Imam University 1988); vol. 3 from khazaneha 1799 (step 14.549, a
+        // scan without its title page); vols. 7, 9 and 10 are not in hand.
         // Fankha cites the volume of GAS and nearly always the German page, which the Arabic edition prints in its
         // margin, so a citation opens the Arabic page the map gives (database/data/sezgin_pages.json, made by
         // scripts/sources/sezgin_page_map.py from the margins read in step 14.527); last_pages bound the cited pages.
@@ -508,7 +509,7 @@ return [
             'viewer' => [
                 'catalog' => 'sezgin',
                 'name' => 'سزگین',
-                'last_pages' => [1 => 676, 2 => 705, 4 => 601, 5 => 618, 6 => 778, 8 => 728],
+                'last_pages' => [1 => 676, 2 => 705, 3 => 844, 4 => 601, 5 => 618, 6 => 778, 8 => 728],
                 'map' => 'sezgin_pages.json',
                 'parted' => [1, 2],
             ],
@@ -541,8 +542,9 @@ return [
         ],
         // Downloaded from archive.org in step 14.529 and read on the cited pages (maps in ../fahares-sources/{code}/
         // and ../fahares-sources/_maps_step14_529*.py); only the volumes whose cited pages hold the cited works.
-        // The Mosul Awqaf catalogue (Salim Abd al-Razzaq, Baghdad 1982, waq44213): vols. 2, 4 and 5. Its vol. 1 in this
-        // printing is an index, and Fankha's vol. 1 and 7 citations are not on these pages; vol. 3 two of three not.
+        // The Mosul Awqaf catalogue (Salim Abd al-Razzaq, Baghdad 1982, waq44213): vols. 2, 3 (step 14.549), 4 and 5. Its
+        // vol. 1 in this printing ends with its index on p. 386, and Fankha's vol. 1 (pp. 384-405) and 7 citations are not
+        // on these pages.
         'mosul-awqaf' => [
             'label' => 'فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل',
             'pattern' => 'الاوقاف العامه موصل',
@@ -553,7 +555,7 @@ return [
             'viewer' => [
                 'catalog' => 'mosul-awqaf',
                 'name' => 'الاوقاف العامة موصل',
-                'last_pages' => [2 => 487, 4 => 352, 5 => 452],
+                'last_pages' => [2 => 487, 3 => 356, 4 => 352, 5 => 452],
                 'missing' => [5 => [381, 382, 383, 384, 385, 386]],
             ],
         ],
@@ -634,8 +636,9 @@ return [
                 'last_pages' => [1 => 975, 2 => 1047, 3 => 1329],
             ],
         ],
-        // Storey's Persian Literature, vol. 1 (pages numbered on through its sections and fascicles): only pp. 1-58
-        // (Section I, 1927, truncated scan) and 433-780 (Section II, 1939; its p. 781 not scanned) are in hand; vol. 2 not.
+        // Storey's Persian Literature, vol. 1 (pages numbered on through its sections and fascicles): pp. 1-58 (Section I,
+        // 1927, truncated scan), 61-235 (Section II fasc. 1, 1935, DLI 282580), 237-432 (fasc. 2, 1936, DLI 282579; step
+        // 14.549) and 433-780 (fasc. 3, 1939; its p. 781 not scanned) are in hand; pp. 59, 60, 236, Part 2 and vol. 2 not.
         'storey' => [
             'label' => 'Persian Literature: A Bio-Bibliographical Survey',
             'pattern' => 'استوری',
@@ -647,7 +650,7 @@ return [
                 'catalog' => 'storey',
                 'name' => 'استوری',
                 'last_pages' => [1 => 780],
-                'missing' => [1 => range(59, 432)],
+                'missing' => [1 => [59, 60, 236]],
             ],
         ],
         // Abd al-Aziz Tabataba'i's Maktabat al-Allama al-Hilli (Mu'assasat Al al-Bayt, Qom, published after his death):

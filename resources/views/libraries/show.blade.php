@@ -56,6 +56,7 @@
         @endif
         {{-- the website and the portal of digital copies (step 14.482, backlog items 180 and 7) --}}
         <x-external-links :record="$library" :editor="$editLibrary(['links'], 'پیوندهای کتابخانه')" class="mt-1" />
+        <x-bookmark :record="$library" class="mt-2" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>
@@ -171,6 +172,11 @@
                 @endif
             </div>
         </x-ui.section>
+
+        <!-- MENTIONS: al-Dhari'a's library tags linked to it (step 13.145), a page at a time (backlog item 113) -->
+        @php([$mentions, $mentionsPages] = \App\Support\SourceMentions::paginate($library))
+        <x-source.mentions id="mentions" :mentions="$mentions" :paginator="$mentionsPages" title="یادکرد در الذریعة"
+            note="این یادکردها برچسب‌های کتابخانۀ نگهدارنده در متن الذریعة‌اند که ماشین به این کتابخانه پیوند داده است، و ممکن است خطا داشته باشند." />
 
         <!-- READINGS: adopted, alternative and superseded readings from researchers -->
         <x-suggest.readings />

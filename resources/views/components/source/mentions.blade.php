@@ -1,9 +1,10 @@
-@props(['mentions', 'title', 'note'])
+@props(['mentions', 'title', 'note', 'paginator' => null])
 
 {{-- Where the sources' page texts name a record, the reverse of their links to it (App\Support\SourceMentions, steps
-     13.136 and 13.140): each with its page, linking the mark there, the entry it is in, and the words around it. --}}
+     13.136 and 13.140): each with its page, linking the mark there, the entry it is in, and the words around it. A record
+     named in many places gives one page of them and the $paginator of all (SourceMentions::paginate(), item 113). --}}
 @if($mentions->isNotEmpty())
-    <x-ui.section :title="$title" :count="$mentions->flatten(1)->count()">
+    <x-ui.section {{ $attributes }} :title="$title" :count="$paginator ? $paginator->total() : $mentions->flatten(1)->count()">
         @foreach($mentions as $source => $rows)
             @if($mentions->count() > 1)<h3 class="text-sm font-bold text-ink mb-2">{{ $source }}</h3>@endif
             <ul class="divide-y divide-line border-y border-line text-sm" data-mentions>
@@ -20,6 +21,9 @@
                 @endforeach
             </ul>
         @endforeach
+        @if($paginator?->hasPages())
+            <div class="pt-4">{{ $paginator->links() }}</div>
+        @endif
         <p class="mt-2 text-xs text-muted">{{ $note }}</p>
     </x-ui.section>
 @endif

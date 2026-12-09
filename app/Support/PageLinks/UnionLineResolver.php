@@ -1,0 +1,165 @@
+<?php
+
+namespace App\Support\PageLinks;
+
+use App\Models\Manuscript;
+use App\Models\SourceEntry;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * The copy a union catalogue's copy line names (Dena, step 14.548, UnionLines): of the copies of the line's library
+ * whose number is the line's, the one its catalogue page confirms (the copy's Fankha citation, source_entries of origin
+ * fankha_citation, at the line's volume and page) or whose work's title is the entry heading's.
+ *
+ * Methods, the first that names one copy:
+ *  - exact+page / exact+title: the number as the site writes it («5109/3») and the page or the title;
+ *  - base+page+title, base+page, base+title: copies filed under the number's main part («5109»), by page and title;
+ *  - exact-alone: one copy of that exact number, neither page nor title agreeing.
+ * A hand check of 50 of each (step 14.548) found the first four right (the heading a line is read under is sometimes an
+ * earlier entry's, so a disagreeing title alone is no error of exact+page); exact-alone and base+page mostly another work.
+ * Else «exact:several», «number:none», «no-library» or «unresolved». Every index is loaded once a run: two plain
+ * queries over manuscripts and source_entries, as in HoldingResolver.
+ */
+class UnionLineResolver
+{
+    /** @var array<string, list<int>> library ids by «city|name» without spaces */
+    private array $libraries = [];
+
+    /** @var array<string, list<int>> copy ids by «library|number as the site writes it» */
+    private array $exact = [];
+
+    /** @var array<string, list<int>> copy ids by «library|main number» */
+    private array $byMain = [];
+
+    /** @var array<int, int> work id by copy id */
+    private array $workOf = [];
+
+    /** @var array<int, list<array{0: int, 1: int, 2: int}>> by copy: Fankha citation's volume, first and last page */
+    private array $cited = [];
+
+    /** @var array<int, list<string>> the titles of each work looked at */
+    private array $titles = [];
+
+    public function __construct()
+    {
+        // the indexes of every copy take about a gigabyte
+        \App\Support\MemoryLimit::raiseTo('2048M');
+        foreach (DB::table('libraries')->get(['id', 'city', 'name']) as $l) {
+            $this->libraries[self::tight($l->city) . '|' . self::tight($l->name)][] = (int) $l->id;
+        }
+        DB::table('manuscripts')->select('id', 'library_id', 'shelfmark', 'work_id')->orderBy('id')->chunk(50000, function ($rows) {
+            foreach ($rows as $r) {
+                $this->workOf[$r->id] = (int) $r->work_id;
+                $shelf = preg_replace('/\s+/u', '', Holdings::ascii((string) $r->shelfmark));
+                $this->exact[$r->library_id . '|' . $shelf][] = (int) $r->id;
+                if (($main = UnionLines::main($shelf)) !== null) {
+                    $this->byMain[$r->library_id . '|' . $main][] = (int) $r->id;
+                }
+            }
+        });
+        DB::table('source_entries')->where('citable_type', Manuscript::class)->where('origin', SourceEntry::ORIGIN_FANKHA_CITATION)
+            ->where('status', '!=', SourceEntry::STATUS_REJECTED)->whereNotNull('page_start')
+            ->select('id', 'citable_id', 'volume_number', 'page_start', 'page_end')->orderBy('id')
+            ->chunk(50000, function ($rows) {
+                foreach ($rows as $r) {
+                    $this->cited[$r->citable_id][] = [(int) $r->volume_number, (int) $r->page_start, (int) ($r->page_end ?? $r->page_start)];
+                }
+            });
+    }
+
+    /**
+     * @param  array{city: string, library: string, shelfmark: string, series: ?string, volume: ?int, page: ?int}  $line
+     * @return array{0: ?int, 1: string}  the copy's id and how, or null and why not
+     */
+    public function resolve(array $line, ?string $heading): array
+    {
+        $key = self::tight($line['city']) . '|' . self::tight($line['library']);
+        // «(تهران - مجلس ش: 1198) … [سنا ف: 2 - 166]»: the Senate's library, which Dena names «مجلس»
+        if ($key === 'تهران|مجلس' && $line['series'] !== null && str_starts_with(self::tight($line['series']), 'سنا')) {
+            $key = 'تهران|مجلسسنا';
+        }
+        $libraries = $this->libraries[$key] ?? [];
+        if (! $libraries) {
+            return [null, 'no-library'];
+        }
+        $shelf = UnionLines::shelfmark($line['shelfmark']);
+        $main = UnionLines::main($line['shelfmark']);
+        $exact = $base = [];
+        foreach ($libraries as $l) {
+            array_push($exact, ...($this->exact["{$l}|{$shelf}"] ?? []));
+            if ($main !== null) {
+                array_push($base, ...($this->byMain["{$l}|{$main}"] ?? []));
+            }
+        }
+        $base = array_values(array_unique($base));
+        if (! $base && ! $exact) {
+            return [null, 'number:none'];
+        }
+        $onPage = fn (array $ids) => $line['page'] === null ? [] : array_values(array_filter($ids, function ($id) use ($line) {
+            foreach ($this->cited[$id] ?? [] as [$v, $a, $b]) {
+                if (($line['volume'] === null || $v === $line['volume']) && $line['page'] >= $a && $line['page'] <= $b) {
+                    return true;
+                }
+            }
+
+            return false;
+        }));
+        $titled = fn (array $ids) => $heading === null ? [] : array_values(array_filter($ids, fn ($id) => $this->agrees($this->workOf[$id] ?? 0, $heading)));
+
+        if (count($exact) === 1) {
+            if (count($onPage($exact)) === 1) {
+                return [$exact[0], 'exact+page'];
+            }
+            if (count($titled($exact)) === 1) {
+                return [$exact[0], 'exact+title'];
+            }
+        }
+        $paged = $onPage($base);
+        if (count($paged) === 1) {
+            return [$paged[0], count($titled($paged)) === 1 ? 'base+page+title' : 'base+page'];
+        }
+        // a title alone does not tell a copy of no number («بدون شماره / ۱») from the library's other such ones
+        $named = $titled($base);
+        if (count($named) === 1) {
+            return [$named[0], str_contains($line['shelfmark'], 'بدون') ? 'base+title:no-number' : 'base+title'];
+        }
+
+        return match (true) {
+            count($exact) === 1 => [$exact[0], 'exact-alone'],
+            count($exact) > 1 => [null, 'exact:several'],
+            default => [null, 'unresolved'],
+        };
+    }
+
+    /** Whether one of the work's titles is the heading's, or one of its names around «=» («آتشکده = فرهنگ ادویه»). */
+    private function agrees(int $work, string $heading): bool
+    {
+        if (! $work) {
+            return false;
+        }
+        $this->titles[$work] ??= (function () use ($work) {
+            $w = DB::table('works')->where('id', $work)->first(['primary_title', 'clean_title', 'alternative_titles']);
+            $titles = $w ? [$w->primary_title, $w->clean_title] : [];
+            foreach ((array) json_decode((string) ($w->alternative_titles ?? ''), true) as $alt) {
+                $titles[] = is_array($alt) ? ($alt['title'] ?? null) : $alt;
+            }
+
+            return array_values(array_unique(array_filter($titles, fn ($t) => is_string($t) && trim($t) !== '')));
+        })();
+        foreach (preg_split('/\s+=\s+/u', $heading) as $name) {
+            foreach ($this->titles[$work] as $title) {
+                if (Titles::agree($title, $name)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /** Letters made one and no spaces, as the OCR splits words («م جلس»، «مسجداعظم»). */
+    private static function tight(string $s): string
+    {
+        return preg_replace('/[\s\x{200C}]+/u', '', strtr($s, ['ي' => 'ی', 'ك' => 'ک']));
+    }
+}
