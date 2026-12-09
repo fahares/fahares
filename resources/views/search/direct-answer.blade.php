@@ -1,7 +1,7 @@
 {{-- The direct answer to a search that names a shelfmark, a bare number or a catalogue page (backlog item 83, phase 2) --}}
 @php
     use App\Support\DirectAnswer;
-    use App\Support\Fa;
+    use App\Support\Num;
 
     $lib = $direct->library;
     $libName = $lib ? (str_starts_with($lib->display_name, 'کتابخانه') ? $lib->display_name : 'کتابخانۀ ' . $lib->display_name) : null;
@@ -10,31 +10,31 @@
 @endphp
 <x-ui.card framed class="space-y-3" x-data="{ more: false }">
     @if($direct->kind === DirectAnswer::NUMBER)
-        <h2 class="rubric text-base">نسخه‌ای با شمارۀ <span dir="ltr">{{ Fa::digits($direct->number) }}</span> می‌جویید؟</h2>
-        <p class="text-xs text-muted">این شماره در {{ Fa::num($direct->libraryCounts->count()) }} کتابخانه هست. کتابخانه را برگزینید:</p>
+        <h2 class="rubric text-base">نسخه‌ای با شمارۀ <span dir="ltr">{{ Num::digits($direct->number) }}</span> می‌جویید؟</h2>
+        <p class="text-xs text-muted">این شماره در {{ Num::num($direct->libraryCounts->count()) }} کتابخانه هست. کتابخانه را برگزینید:</p>
         <div class="flex flex-wrap gap-1.5 text-xs">
             @foreach($direct->libraryCounts->values() as $i => $row)
                 <a href="{{ route('search', ['q' => $place($row['library']) . ' ' . $direct->number, 'type' => 'manuscripts']) }}" title="{{ $row['library']->display_name }}"
                    @if($i >= $shown) x-show="more" x-cloak @endif
                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-line bg-paper hover:border-cinnabar hover:text-cinnabar transition">
                     {{ $row['library']->short_name }}@if($row['library']->city)<span class="text-muted">، {{ $row['library']->city }}</span>@endif
-                    <span class="tabular-nums text-muted">{{ Fa::num($row['count']) }}</span>
+                    <span class="tabular-nums text-muted">{{ Num::num($row['count']) }}</span>
                 </a>
             @endforeach
             @if($direct->libraryCounts->count() > $shown)
-                <button type="button" x-show="!more" @click="more = true" class="px-2.5 py-1 text-cinnabar hover:underline">و {{ Fa::num($direct->libraryCounts->count() - $shown) }} کتابخانۀ دیگر</button>
+                <button type="button" x-show="!more" @click="more = true" class="px-2.5 py-1 text-cinnabar hover:underline">و {{ Num::num($direct->libraryCounts->count() - $shown) }} کتابخانۀ دیگر</button>
             @endif
         </div>
     @else
         <h2 class="rubric text-base">
             @if($direct->kind === DirectAnswer::SHELFMARK)
-                شمارۀ <span dir="ltr">{{ Fa::digits($direct->number) }}</span> در {{ $libName }}
+                شمارۀ <span dir="ltr">{{ Num::digits($direct->number) }}</span> در {{ $libName }}
             @else
                 {{-- A source whose pages the site holds links the page itself (step 14.533) --}}
-                @if($pageUrl = $direct->pageUrl())<a href="{{ $pageUrl }}" class="hover:underline">@endif{{ $direct->source ? ($direct->source->short_name ?: $direct->source->title) : ($direct->fankha ? 'فنخا' : 'فهرست‌های ' . $libName) }}@if($direct->volume)، ج {{ Fa::digits($direct->volume) }}@endif، ص {{ Fa::digits($direct->page) }}@if($pageUrl)</a>@endif
+                @if($pageUrl = $direct->pageUrl())<a href="{{ $pageUrl }}" class="hover:underline">@endif{{ $direct->source ? ($direct->source->short_name ?: $direct->source->title) : ($direct->fankha ? 'فنخا' : 'فهرست‌های ' . $libName) }}@if($direct->volume)، ج {{ Num::digits($direct->volume) }}@endif، ص {{ Num::digits($direct->page) }}@if($pageUrl)</a>@endif
             @endif
-            @if($direct->manuscripts->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ Fa::num($direct->manuscripts->count()) }} نسخه</span>@endif
-            @if($direct->items->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ Fa::num($direct->items->count()) }} مدخل</span>@endif
+            @if($direct->manuscripts->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ Num::num($direct->manuscripts->count()) }} نسخه</span>@endif
+            @if($direct->items->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ Num::num($direct->items->count()) }} مدخل</span>@endif
         </h2>
 
         @if($direct->isEmpty())
@@ -58,7 +58,7 @@
                 @endforeach
             </ul>
             @if($direct->items->count() > $shown)
-                <button type="button" x-show="!more" @click="more = true" class="text-xs text-cinnabar hover:underline">و {{ Fa::num($direct->items->count() - $shown) }} مدخل دیگر</button>
+                <button type="button" x-show="!more" @click="more = true" class="text-xs text-cinnabar hover:underline">و {{ Num::num($direct->items->count() - $shown) }} مدخل دیگر</button>
             @endif
         @endif
 
@@ -79,7 +79,7 @@
                     @endforeach
                 </ul>
                 @if($direct->$list->count() > $shown)
-                    <button type="button" x-show="!more" @click="more = true" class="text-xs text-cinnabar hover:underline">و {{ Fa::num($direct->$list->count() - $shown) }} مورد دیگر</button>
+                    <button type="button" x-show="!more" @click="more = true" class="text-xs text-cinnabar hover:underline">و {{ Num::num($direct->$list->count() - $shown) }} مورد دیگر</button>
                 @endif
             @endif
         @endforeach

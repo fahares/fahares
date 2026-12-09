@@ -1,23 +1,23 @@
 {{-- The desk's recent views (step 14.561): the last hundred records and source pages the reader opened, by day. --}}
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
     $types = \App\Models\Bookmark::TYPES;
     $day = function ($at) {
-        $at = $at->copy()->timezone(Jalali::TIMEZONE);
-        $today = now(Jalali::TIMEZONE)->startOfDay();
+        $at = $at->copy()->timezone(LocalDate::TIMEZONE);
+        $today = now(LocalDate::TIMEZONE)->startOfDay();
 
         return match (true) {
             $at >= $today => 'امروز',
             $at >= $today->copy()->subDay() => 'دیروز',
-            default => Jalali::format($at, 'long'),
+            default => LocalDate::format($at, 'long'),
         };
     };
 @endphp
 <div class="space-y-4" data-desk-recent>
     @if($views->isNotEmpty())
         <div class="flex items-center gap-2 text-xs text-muted">
-            <p>صفحه‌های نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و منابع که دیده‌اید؛ {{ Fa::num(\App\Models\RecentView::KEEP) }} بازدید آخر نگه داشته می‌شود.</p>
+            <p>صفحه‌های نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و منابع که دیده‌اید؛ {{ Num::num(\App\Models\RecentView::KEEP) }} بازدید آخر نگه داشته می‌شود.</p>
             <form method="post" action="{{ route('desk.recent.clear') }}" class="ms-auto" onsubmit="return confirm('تاریخچۀ بازدیدها پاک شود؟')">
                 @csrf @method('DELETE')
                 <button class="hover:text-red-600 whitespace-nowrap">پاک کردن تاریخچه</button>
@@ -34,7 +34,7 @@
                                 <a href="{{ $v->row['url'] }}" class="block text-sm font-bold text-ink hover:text-cinnabar truncate">{{ $v->row['title'] }}</a>
                                 @if($v->row['sub'])<p class="text-xs text-muted truncate">{{ $v->row['sub'] }}</p>@endif
                             </div>
-                            <span class="text-[11px] text-muted shrink-0">{{ Fa::digits($v->viewed_at->copy()->timezone(Jalali::TIMEZONE)->format('H:i')) }}</span>
+                            <span class="text-[11px] text-muted shrink-0">{{ Num::digits($v->viewed_at->copy()->timezone(LocalDate::TIMEZONE)->format('H:i')) }}</span>
                         </li>
                     @endforeach
                 </ul>

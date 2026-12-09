@@ -1,5 +1,5 @@
 {{-- The desk's projects tab (step 14.564): a box to make a project, then the projects, the latest changed first. --}}
-@php use App\Support\Fa; @endphp
+@php use App\Support\Num; @endphp
 <div class="space-y-4" data-desk-projects>
     <form method="post" action="{{ route('desk.projects.store') }}" class="bg-surface p-4 rounded-sm border border-line shadow-sm grid gap-2 sm:grid-cols-[1fr_auto]">
         @csrf
@@ -18,7 +18,7 @@
                     <a href="{{ route('desk.projects.show', $p) }}" class="block h-full bg-surface p-4 rounded-sm border border-line shadow-sm hover:border-gold transition" data-project-card>
                         <h2 class="font-naskh text-lg font-bold text-ink leading-relaxed">{{ $p->title }}</h2>
                         @if($p->description)<p class="mt-1 text-sm text-muted line-clamp-2">{{ $p->description }}</p>@endif
-                        <p class="mt-2 text-[11px] text-muted">{{ Fa::num($p->items_count) }} مورد · {{ \App\Support\Jalali::format($p->updated_at, 'long') }}</p>
+                        <p class="mt-2 text-[11px] text-muted">{{ Num::num($p->items_count) }} مورد · {{ \App\Support\LocalDate::format($p->updated_at, 'long') }}</p>
                     </a>
                 </li>
             @endforeach

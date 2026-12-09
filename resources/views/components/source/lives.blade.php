@@ -17,7 +17,7 @@
             @foreach($lives as $life)
                 <li class="py-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-1" data-machine-item="{{ $life->reviewKey() }}">
                     <a href="{{ $life->sourceItem->url() }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ $life->source->short_name ?: $life->source->title }}، {{ $life->sourceItem->placeLabel() }}</a>
-                    <span class="font-naskh text-[15px] text-muted">{{ \App\Support\Fa::digits($life->sourceItem->title) }}</span>
+                    <span class="font-naskh text-[15px] text-muted">{{ \App\Support\Num::digits($life->sourceItem->title) }}</span>
                     @if($life->status !== \App\Models\SourceEntry::STATUS_VERIFIED)
                         <x-ui.machine-badge :text="$life->machineNote()" :review="$life->isAwaitingReview() ? $life->badgeReview() : null" />
                     @endif

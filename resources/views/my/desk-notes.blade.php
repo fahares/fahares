@@ -2,7 +2,7 @@
      links to and the projects it is in (step 14.564). Written, edited, pinned, linked and deleted without reloading, through the desk's `request`. The list
      is the page's notes as `Note::toDesk()` gives them. --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     $notesUrl = url('/my/desk/notes');
 @endphp
 <div class="space-y-4" data-desk-notes

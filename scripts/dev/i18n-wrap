@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Wraps the plain Persian interface text of Blade templates in __() (backlog item 138, docs/plans/i18n-arabic.md).
+
+  scripts/dev/i18n-wrap [--dry] <template>...
+
+Only what cannot change the Persian page is done by itself:
+  - a text that is the whole content between two tags:  <dt>آغاز</dt>      → <dt>{{ __('آغاز') }}</dt>
+  - a plain attribute a reader sees:                    title="بستن"       → title="{{ __('بستن') }}"
+    (title, alt, placeholder, aria-label, label, data-tip on any tag; any plain attribute of an <x-…> component)
+The key is the Persian text itself, so Persian needs no file and its output is the same byte for byte; the Arabic is
+in lang/ar.json. Left alone, and listed with their line numbers for a person to do: a text next to {{ … }} (a sentence
+with a number or a name in it: it needs a key with a placeholder, or trans_choice), a text over several lines, a text
+with & ' " (e() would rewrite them), and Persian inside PHP, Alpine expressions and scripts.
+"""
+import re
+import sys
+
+PERSIAN = re.compile(r'[؀-ۿ]')
+READER_ATTRS = {'title', 'alt', 'placeholder', 'aria-label', 'label', 'data-tip'}
+SKIP_COMPONENT_ATTRS = {'class', 'id', 'name', 'type', 'href', 'value', 'for', 'style', 'dir', 'lang'}
+
+
+def tokens(src):
+    """(kind, text) pieces: comment, php, echo, directive, script, tag, text."""
+    out, i, n, text = [], 0, len(src), []
+
+    def flush():
+        if text:
+            out.append(('text', ''.join(text)))
+            text.clear()
+
+    def take(kind, end):
+        nonlocal i
+        flush()
+        out.append((kind, src[i:end]))
+        i = end
+
+    while i < n:
+        if src.startswith('{{--', i):
+            j = src.find('--}}', i)
+            take('comment', n if j < 0 else j + 4)
+        elif src.startswith('{{', i):
+            j = src.find('}}', i)
+            take('echo', n if j < 0 else j + 2)
+        elif src.startswith('{!!', i):
+            j = src.find('!!}', i)
+            take('echo', n if j < 0 else j + 3)
+        elif src.startswith('<?php', i):
+            j = src.find('?>', i)
+            take('php', n if j < 0 else j + 2)
+        elif src.startswith('@php', i) and not src[i + 4:i + 5].isalnum() and src[i + 4:i + 5] != '(':
+            j = src.find('@endphp', i)
+            take('php', n if j < 0 else j + 7)
+        elif src.startswith('<!--', i):
+            j = src.find('-->', i)
+            take('comment', n if j < 0 else j + 3)
+        elif re.match(r'<script\b', src[i:i + 8]):
+            j = src.find('</script>', i)
+            take('script', n if j < 0 else j + 9)
+        elif re.match(r'<style\b', src[i:i + 7]):
+            j = src.find('</style>', i)
+            take('script', n if j < 0 else j + 8)
+        elif src[i] == '@' and re.match(r'@[a-zA-Z]+', src[i:i + 30]) and (i == 0 or not src[i - 1].isalnum()):
+            m = re.match(r'@[a-zA-Z]+', src[i:])
+            j = i + m.end()
+            k = j
+            while k < n and src[k] == ' ':
+                k += 1
+            if k < n and src[k] == '(':
+                depth, q = 0, None
+                while k < n:
+                    c = src[k]
+                    if q:
+                        if c == '\\':
+                            k += 1
+                        elif c == q:
+                            q = None
+                    elif c in '\'"':
+                        q = c
+                    elif c == '(':
+                        depth += 1
+                    elif c == ')':
+                        depth -= 1
+                        if depth == 0:
+                            k += 1
+                            break
+                    k += 1
+                j = k
+            take('directive', j)
+        elif src[i] == '<' and re.match(r'</?[a-zA-Z]', src[i:i + 3]):
+            k, q = i + 1, None
+            while k < n:
+                c = src[k]
+                if q:
+                    if c == q:
+                        q = None
+                elif c in '\'"':
+                    q = c
+                elif c == '>':
+                    k += 1
+                    break
+                k += 1
+            take('tag', k)
+        else:
+            text.append(src[i])
+            i += 1
+    flush()
+    return out
+
+
+def wrap_text(t):
+    lead = re.match(r'\s*', t).group(0)
+    core = t[len(lead):].rstrip()
+    trail = t[len(lead) + len(core):]
+    return lead + "{{ __('" + core + "') }}" + trail, core
+
+
+def simple(core):
+    return '\n' not in core and not re.search(r'[&\'"<>\\{}@$]', core)
+
+
+ATTR = re.compile(r'(\s)([:@]?[a-zA-Z][\w:.\-]*)="([^"]*)"')
+
+
+def wrap_tag(tag, keys, left):
+    component = re.match(r'<x-', tag) is not None
+
+    def fix(m):
+        space, name, value = m.groups()
+        if not PERSIAN.search(value):
+            return m.group(0)
+        plain = not name.startswith((':', '@', 'x-'))
+        wanted = name in READER_ATTRS or (component and name not in SKIP_COMPONENT_ATTRS)
+        if plain and wanted and simple(value) and value == value.strip():
+            keys.append(value)
+            return f'{space}{name}="{{{{ __(\'{value}\') }}}}"'
+        left.append(f'attribute {name}="{value[:60]}"')
+        return m.group(0)
+
+    return ATTR.sub(fix, tag)
+
+
+def process(src):
+    toks, out, keys, left = tokens(src), [], [], []
+    for idx, (kind, t) in enumerate(toks):
+        if kind == 'text' and PERSIAN.search(t):
+            prev = toks[idx - 1][0] if idx else 'tag'
+            nxt = toks[idx + 1][0] if idx + 1 < len(toks) else 'tag'
+            core = t.strip()
+            if prev in ('tag', 'comment') and nxt in ('tag', 'comment') and simple(core):
+                wrapped, key = wrap_text(t)
+                keys.append(key)
+                out.append(wrapped)
+                continue
+            left.append('text ' + ' '.join(core.split())[:70])
+        elif kind == 'tag' and PERSIAN.search(t):
+            t = wrap_tag(t, keys, left)
+        elif kind in ('php', 'echo', 'directive', 'script') and PERSIAN.search(t):
+            if not (kind in ('echo', 'directive') and re.search(r"(__|trans_choice)\(", t) and not PERSIAN.search(re.sub(r"(__|trans_choice)\((['\"]).*?\2", '', t))):
+                left.append(f'{kind} ' + ' '.join(t.split())[:70])
+        out.append(t)
+    return ''.join(out), keys, left
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != '--dry']
+    dry = '--dry' in sys.argv
+    if not args:
+        sys.exit(__doc__)
+    for path in args:
+        src = open(path, encoding='utf-8').read()
+        new, keys, left = process(src)
+        if not dry and new != src:
+            open(path, 'w', encoding='utf-8').write(new)
+        print(f'{path}: {len(keys)} wrapped ({len(set(keys))} keys), {len(left)} left')
+        for item in left:
+            print('   left: ' + item)
+
+
+main()

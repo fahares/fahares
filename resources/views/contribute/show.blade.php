@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@use('App\Support\Fa')
+@use('App\Support\Num')
 @php
     // a queue whose answers name the item's own records gives them with the card (the date conflicts, step 14.212)
     $answerLabels = $card['answers'] ?? $queue->answers();

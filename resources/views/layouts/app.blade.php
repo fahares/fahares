@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب')</title>
-    <meta name="description" content="@yield('meta_description', 'سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب بر پایۀ فهرست‌های چاپی کتابخانه‌ها و مراجع معتبر')">
+    <title>@yield('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))</title>
+    <meta name="description" content="@yield('meta_description', __('سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب بر پایۀ فهرست‌های چاپی کتابخانه‌ها و مراجع معتبر'))">
     @hasSection('robots')<meta name="robots" content="@yield('robots')">@endif
     {{-- One address per page for search engines (backlog item 72): none on a page that is not indexed --}}
     @unless(str_contains($__env->yieldContent('robots'), 'noindex'))<link rel="canonical" href="@yield('canonical', \App\Support\Indexing::canonical())">@endunless
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:site_name" content="فهارس | پایگاه جامع نسخه‌های خطی">
-    <meta property="og:title" content="@yield('title', 'فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب')">
-    <meta property="og:description" content="@yield('meta_description', 'سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب بر پایۀ فهرست‌های چاپی کتابخانه‌ها و مراجع معتبر')">
+    <meta property="og:site_name" content="{{ __('فهارس | پایگاه جامع نسخه‌های خطی') }}">
+    <meta property="og:title" content="@yield('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))">
+    <meta property="og:description" content="@yield('meta_description', __('سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب بر پایۀ فهرست‌های چاپی کتابخانه‌ها و مراجع معتبر'))">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:image" content="@yield('og_image', \App\Support\VersionedAsset::url('images/brand/og-image.jpg'))">
@@ -24,8 +24,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="{{ $__env->hasSection('og_image') ? 'summary' : 'summary_large_image' }}">
-    <meta name="twitter:title" content="@yield('title', 'فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب')">
-    <meta name="twitter:description" content="@yield('meta_description', 'سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب')">
+    <meta name="twitter:title" content="@yield('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))">
+    <meta name="twitter:description" content="@yield('meta_description', __('سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب'))">
     <meta name="twitter:image" content="@yield('og_image', \App\Support\VersionedAsset::url('images/brand/og-image.jpg'))">
 
     @stack('structured_data')
@@ -76,13 +76,13 @@
                 <!-- Logo & Brand -->
                 <div class="flex items-center gap-4">
                     {{-- The way home on wide screens, where the nav has no «صفحه نخست» link --}}
-                    <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0" title="صفحه نخست" aria-label="فهارس، صفحه نخست">
+                    <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0" title="{{ __('صفحه نخست') }}" aria-label="{{ __('فهارس، صفحه نخست') }}">
                         <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-180.png') }}" alt="" width="48" height="48" class="h-12 w-12">
                         <div class="flex flex-col">
                             <div class="flex items-center gap-2">
-                                <span class="font-naskh text-[28px] font-bold text-ink leading-none group-hover:text-cinnabar transition-colors">فهارس</span>
+                                <span class="font-naskh text-[28px] font-bold text-ink leading-none group-hover:text-cinnabar transition-colors">{{ __('فهارس') }}</span>
                             </div>
-                            <span class="text-[11px] text-muted font-medium mt-1">پایگاه جامع نسخه‌های خطی</span>
+                            <span class="text-[11px] text-muted font-medium mt-1">{{ __('پایگاه جامع نسخه‌های خطی') }}</span>
                         </div>
                     </a>
                 </div>
@@ -90,33 +90,33 @@
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-ink">
                     <a href="{{ route('search') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('search') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        جست‌وجو
+                        {{ __('جست‌وجو') }}
                     </a>
                     <a href="{{ route('subjects.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('subjects.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        موضوعات
+                        {{ __('موضوعات') }}
                     </a>
                     <a href="{{ route('libraries.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('libraries.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        کتابخانه‌ها و مراکز
+                        {{ __('کتابخانه‌ها و مراکز') }}
                     </a>
                     <a href="{{ route('catalogers.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('catalogers.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        فهرست‌نگاران
+                        {{ __('فهرست‌نگاران') }}
                     </a>
                     <a href="{{ route('sources.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('sources.*', 'source-pages.*', 'source-items.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        منابع
+                        {{ __('منابع') }}
                     </a>
                     @if (config('app.posts_public'))
                     <a href="{{ route('posts.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('posts.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        جریده
+                        {{ __('جریده') }}
                     </a>
                     @endif
                     <a href="{{ route('contributions.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('contributions.*', 'contributors.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ config('contributions.title') }}
                     </a>
                     <a href="{{ route('insights') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('insights', 'insights.topic') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        آمار
+                        {{ __('آمار') }}
                     </a>
                     <a href="{{ route('about') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('about') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        درباره ما
+                        {{ __('درباره ما') }}
                     </a>
                 </nav>
 
@@ -127,7 +127,7 @@
                     {{-- Below lg the nav folds into the menu; the search page stays one tap away --}}
                     <a href="{{ route('search') }}"
                        class="lg:hidden inline-flex p-2 rounded-full border border-line-strong bg-paper text-ink/80 hover:border-gold hover:text-cinnabar transition shadow-sm {{ request()->routeIs('search') ? 'text-cinnabar border-gold' : '' }}"
-                       title="جست‌وجو" aria-label="جست‌وجو">
+                       title="{{ __('جست‌وجو') }}" aria-label="{{ __('جست‌وجو') }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </a>
 
@@ -136,7 +136,7 @@
                         type="button" 
                         @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', darkMode)" 
                         class="hidden sm:inline-flex p-2 rounded-full border border-line-strong bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-amber-300 hover:text-cinnabar transition shadow-sm cursor-pointer"
-                        title="تغییر حالت شب/روز">
+                        title="{{ __('تغییر حالت شب/روز') }}">
                         <!-- Sun Icon (Dark Mode active) -->
                         <svg x-show="darkMode" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="4"/>
@@ -155,12 +155,12 @@
                             $unreadMessages = \App\Models\MessageThread::where('user_id', auth()->id())->unreadByUser()->count();
                         @endphp
                         <div x-data="{ userMenuOpen: false }" class="relative">
-                            <button @click="userMenuOpen = !userMenuOpen" aria-label="حساب کاربری: {{ auth()->user()->name }}"
+                            <button @click="userMenuOpen = !userMenuOpen" aria-label="{{ __('حساب کاربری: :name', ['name' => auth()->user()->name]) }}"
                                     class="relative flex items-center gap-2 p-1 sm:ps-1 sm:pe-3 lg:p-1 xl:ps-1 xl:pe-3 rounded-full border border-gold/40 bg-cinnabar/10 text-ink text-xs font-bold hover:border-gold transition cursor-pointer">
                                 <x-ui.avatar :user="auth()->user()" size="sm" class="!w-7 !h-7" />
                                 <span class="hidden sm:inline lg:hidden xl:inline max-w-[120px] truncate">{{ auth()->user()->name }}</span>
                                 @if($unreadNotifications)
-                                    <span class="absolute -top-1 -left-1 sm:static lg:absolute xl:static px-1.5 min-w-[1.25rem] text-center rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold" title="اعلان خوانده‌نشده">{{ $unreadNotifications }}</span>
+                                    <span class="absolute -top-1 -left-1 sm:static lg:absolute xl:static px-1.5 min-w-[1.25rem] text-center rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold" title="{{ __('اعلان خوانده‌نشده') }}">{{ $unreadNotifications }}</span>
                                 @endif
                                 <svg class="hidden sm:block lg:hidden xl:block w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -169,7 +169,7 @@
 
                             <div x-show="userMenuOpen" @click.away="userMenuOpen = false" x-cloak x-transition
                                  class="absolute left-0 mt-2 w-52 bg-surface rounded-2xl shadow-xl border border-line-strong py-2 z-50 text-xs divide-y divide-line">
-                                <a href="{{ route('profile') }}" class="flex items-center gap-2.5 px-4 py-2 hover:bg-paper transition" title="حساب من و تصویر کاربر">
+                                <a href="{{ route('profile') }}" class="flex items-center gap-2.5 px-4 py-2 hover:bg-paper transition" title="{{ __('حساب من و تصویر کاربر') }}">
                                     <x-ui.avatar :user="auth()->user()" size="md" />
                                     <span class="min-w-0">
                                         <span class="block font-bold text-ink truncate">{{ auth()->user()->name }}</span>
@@ -181,19 +181,19 @@
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z"/>
                                         </svg>
-                                        <span>میز کار</span>
+                                        <span>{{ __('میز کار') }}</span>
                                     </a>
                                     <a href="{{ route('my.suggestions') }}" class="flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                                         </svg>
-                                        <span>پیشنهادهای من</span>
+                                        <span>{{ __('پیشنهادهای من') }}</span>
                                     </a>
                                     <a href="{{ route('my.messages') }}" class="flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                         </svg>
-                                        <span>پیام‌ها</span>
+                                        <span>{{ __('پیام‌ها') }}</span>
                                         @if($unreadMessages)
                                             <span class="ms-auto px-1.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold">{{ $unreadMessages }}</span>
                                         @endif
@@ -208,7 +208,7 @@
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                                         </svg>
-                                        <span>اعلان‌ها</span>
+                                        <span>{{ __('اعلان‌ها') }}</span>
                                         @if($unreadNotifications)
                                             <span class="ms-auto px-1.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold">{{ $unreadNotifications }}</span>
                                         @endif
@@ -217,13 +217,13 @@
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
                                         </svg>
-                                        <span>تنظیمات اعلان</span>
+                                        <span>{{ __('تنظیمات اعلان') }}</span>
                                     </a>
                                     <button type="button" @click="userMenuOpen = false; $dispatch('open-feedback')" class="w-full text-right flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition cursor-pointer">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                                         </svg>
-                                        <span>گزارش اشکال یا پیشنهاد</span>
+                                        <span>{{ __('گزارش اشکال یا پیشنهاد') }}</span>
                                     </button>
                                 </div>
                                 @if(auth()->user()->canAccessAdmin())
@@ -232,7 +232,7 @@
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                                             </svg>
-                                            <span>پنل مدیریت و داوری</span>
+                                            <span>{{ __('پنل مدیریت و داوری') }}</span>
                                         </a>
                                         @if(\App\Support\EditMode::allowed(auth()->user()))
                                             <button type="button" @click="userMenuOpen = false; $store.edit.toggle()" data-edit-mode-toggle role="menuitemcheckbox" :aria-checked="$store.edit.on"
@@ -240,8 +240,8 @@
                                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                                 </svg>
-                                                <span>حالت ویرایش</span>
-                                                <span class="ms-auto px-1.5 rounded-full text-[10px] font-bold" :class="$store.edit.on ? 'bg-emerald-600 text-white' : 'bg-paper text-muted border border-line-strong'" x-text="$store.edit.on ? 'روشن' : 'خاموش'">خاموش</span>
+                                                <span>{{ __('حالت ویرایش') }}</span>
+                                                <span class="ms-auto px-1.5 rounded-full text-[10px] font-bold" :class="$store.edit.on ? 'bg-emerald-600 text-white' : 'bg-paper text-muted border border-line-strong'" x-text="$store.edit.on ? '{{ __('روشن') }}' : '{{ __('خاموش') }}'">{{ __('خاموش') }}</span>
                                             </button>
                                         @endif
                                     </div>
@@ -253,19 +253,19 @@
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                                             </svg>
-                                            <span>خروج از حساب</span>
+                                            <span>{{ __('خروج از حساب') }}</span>
                                         </button>
                                     </form>
                                 </div>
                             </div>
                         </div>
                     @else
-                        <a href="{{ route('register') }}" class="sm:hidden inline-flex items-center px-3.5 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white text-xs font-bold whitespace-nowrap shadow-sm transition">عضویت</a>
-                        <a href="{{ route('login') }}" title="ورود / عضویت" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap rounded-full border border-line-strong bg-paper text-xs font-bold text-ink hover:border-gold hover:text-cinnabar transition shadow-sm">
+                        <a href="{{ route('register') }}" class="sm:hidden inline-flex items-center px-3.5 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white text-xs font-bold whitespace-nowrap shadow-sm transition">{{ __('عضویت') }}</a>
+                        <a href="{{ route('login') }}" title="{{ __('ورود / عضویت') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap rounded-full border border-line-strong bg-paper text-xs font-bold text-ink hover:border-gold hover:text-cinnabar transition shadow-sm">
                             <svg class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                             </svg>
-                            <span class="lg:hidden xl:inline">ورود / عضویت</span>
+                            <span class="lg:hidden xl:inline">{{ __('ورود / عضویت') }}</span>
                         </a>
                     @endauth
 
@@ -275,28 +275,28 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                         </button>
                         <div x-show="open" @click.away="open = false" x-transition class="absolute left-0 mt-2 w-48 bg-surface rounded-xl shadow-xl border border-line-strong py-2 z-50 text-sm">
-                            <a href="{{ route('home') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('home') ? 'text-cinnabar font-bold' : '' }}">صفحه نخست</a>
-                            <a href="{{ route('search') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('search') ? 'text-cinnabar font-bold' : '' }}">جست‌وجو</a>
-                            <a href="{{ route('subjects.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('subjects.*') ? 'text-cinnabar font-bold' : '' }}">موضوعات</a>
-                            <a href="{{ route('libraries.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('libraries.*') ? 'text-cinnabar font-bold' : '' }}">کتابخانه‌ها و مراکز</a>
-                            <a href="{{ route('catalogers.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('catalogers.*') ? 'text-cinnabar font-bold' : '' }}">فهرست‌نگاران</a>
-                            <a href="{{ route('sources.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('sources.*', 'source-pages.*', 'source-items.*') ? 'text-cinnabar font-bold' : '' }}">منابع</a>
+                            <a href="{{ route('home') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('home') ? 'text-cinnabar font-bold' : '' }}">{{ __('صفحه نخست') }}</a>
+                            <a href="{{ route('search') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('search') ? 'text-cinnabar font-bold' : '' }}">{{ __('جست‌وجو') }}</a>
+                            <a href="{{ route('subjects.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('subjects.*') ? 'text-cinnabar font-bold' : '' }}">{{ __('موضوعات') }}</a>
+                            <a href="{{ route('libraries.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('libraries.*') ? 'text-cinnabar font-bold' : '' }}">{{ __('کتابخانه‌ها و مراکز') }}</a>
+                            <a href="{{ route('catalogers.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('catalogers.*') ? 'text-cinnabar font-bold' : '' }}">{{ __('فهرست‌نگاران') }}</a>
+                            <a href="{{ route('sources.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('sources.*', 'source-pages.*', 'source-items.*') ? 'text-cinnabar font-bold' : '' }}">{{ __('منابع') }}</a>
                             @if (config('app.posts_public'))
-                            <a href="{{ route('posts.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('posts.*') ? 'text-cinnabar font-bold' : '' }}">جریده</a>
+                            <a href="{{ route('posts.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('posts.*') ? 'text-cinnabar font-bold' : '' }}">{{ __('جریده') }}</a>
                             @endif
                             <a href="{{ route('contributions.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('contributions.*', 'contributors.*') ? 'text-cinnabar font-bold' : '' }}">{{ config('contributions.title') }}</a>
-                            <a href="{{ route('insights') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('insights', 'insights.topic') ? 'text-cinnabar font-bold' : '' }}">آمار</a>
-                            <a href="{{ route('about') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('about') ? 'text-cinnabar font-bold' : '' }}">درباره ما</a>
-                            <a href="{{ route('contact') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('contact') ? 'text-cinnabar font-bold' : '' }}">تماس با ما</a>
+                            <a href="{{ route('insights') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('insights', 'insights.topic') ? 'text-cinnabar font-bold' : '' }}">{{ __('آمار') }}</a>
+                            <a href="{{ route('about') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('about') ? 'text-cinnabar font-bold' : '' }}">{{ __('درباره ما') }}</a>
+                            <a href="{{ route('contact') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('contact') ? 'text-cinnabar font-bold' : '' }}">{{ __('تماس با ما') }}</a>
                             <div class="my-1 border-t border-line-strong sm:hidden"></div>
                             <button type="button" @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', darkMode)" class="sm:hidden w-full text-right px-4 py-2 hover:bg-paper">
-                                <span x-show="darkMode" x-cloak>حالت روز</span>
-                                <span x-show="!darkMode" x-cloak>حالت شب</span>
+                                <span x-show="darkMode" x-cloak>{{ __('حالت روز') }}</span>
+                                <span x-show="!darkMode" x-cloak>{{ __('حالت شب') }}</span>
                             </button>
                             @guest
                                 <div class="my-1 border-t border-line-strong"></div>
-                                <a href="{{ route('login') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('login') ? 'text-cinnabar font-bold' : '' }}">ورود</a>
-                                <a href="{{ route('register') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('register') ? 'text-cinnabar font-bold' : '' }}">عضویت</a>
+                                <a href="{{ route('login') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('login') ? 'text-cinnabar font-bold' : '' }}">{{ __('ورود') }}</a>
+                                <a href="{{ route('register') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('register') ? 'text-cinnabar font-bold' : '' }}">{{ __('عضویت') }}</a>
                             @endguest
                         </div>
                     </div>
@@ -313,10 +313,10 @@
                  x-show="show" x-cloak @announcement-shown.window="show = false"
                  class="md:hidden bg-cinnabar/10 dark:bg-cinnabar/15 border-b border-gold/30">
                 <div class="px-4 py-2.5 flex items-center gap-3 text-xs">
-                    <p class="flex-1 leading-5 text-ink">برای ثبت پیشنهاد، یادداشت و اصلاح فهرست‌ها عضو شوید.</p>
-                    <a href="{{ route('register') }}" class="shrink-0 px-3 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white font-bold">عضویت</a>
-                    <a href="{{ route('login') }}" class="shrink-0 font-bold text-cinnabar ">ورود</a>
-                    <button type="button" aria-label="بستن"
+                    <p class="flex-1 leading-5 text-ink">{{ __('برای ثبت پیشنهاد، یادداشت و اصلاح فهرست‌ها عضو شوید.') }}</p>
+                    <a href="{{ route('register') }}" class="shrink-0 px-3 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white font-bold">{{ __('عضویت') }}</a>
+                    <a href="{{ route('login') }}" class="shrink-0 font-bold text-cinnabar ">{{ __('ورود') }}</a>
+                    <button type="button" aria-label="{{ __('بستن') }}"
                             @click="show = false; try { localStorage.setItem('join-bar-dismissed', '1') } catch (e) {}"
                             class="shrink-0 p-1 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -345,8 +345,8 @@
                 {{-- Suggestions do not wait for it, but the name beside them is published only after it (backlog item 76) --}}
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
                     <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
-                        <span>ایمیل حساب شما هنوز تأیید نشده است. پیشنهادهای شما ثبت می‌شوند، ولی نامتان پس از تأیید ایمیل کنار آن‌ها منتشر می‌شود.</span>
-                        <a href="{{ route('verification.notice') }}" class="font-bold text-cinnabar hover:underline shrink-0">تأیید ایمیل</a>
+                        <span>{{ __('ایمیل حساب شما هنوز تأیید نشده است. پیشنهادهای شما ثبت می‌شوند، ولی نامتان پس از تأیید ایمیل کنار آن‌ها منتشر می‌شود.') }}</span>
+                        <a href="{{ route('verification.notice') }}" class="font-bold text-cinnabar hover:underline shrink-0">{{ __('تأیید ایمیل') }}</a>
                     </div>
                 </div>
             @endunless
@@ -354,12 +354,12 @@
                 {{-- The account name is published beside corrections; a Latin one may be kept, e.g. by a scholar outside Iran (backlog item 75) --}}
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4" data-persian-name-bar>
                     <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
-                        <span>نام حساب شما «<bdi>{{ auth()->user()->name }}</bdi>» با حروف لاتین است. این نام کنار اصلاحات شما منتشر می‌شود؛ لطفاً آن را به فارسی بنویسید.</span>
+                        <span>{{ __('نام حساب شما «') }}<bdi>{{ auth()->user()->name }}</bdi>{{ __('» با حروف لاتین است. این نام کنار اصلاحات شما منتشر می‌شود؛ لطفاً آن را به فارسی بنویسید.') }}</span>
                         <span class="flex items-center gap-3 shrink-0">
-                            <a href="{{ route('profile') }}" class="font-bold text-cinnabar hover:underline">ویرایش نام</a>
+                            <a href="{{ route('profile') }}" class="font-bold text-cinnabar hover:underline">{{ __('ویرایش نام') }}</a>
                             <form action="{{ route('profile.keep-name') }}" method="POST">
                                 @csrf
-                                <button type="submit" class="text-muted hover:text-ink hover:underline cursor-pointer">نامم همین بماند</button>
+                                <button type="submit" class="text-muted hover:text-ink hover:underline cursor-pointer">{{ __('نامم همین بماند') }}</button>
                             </form>
                         </span>
                     </div>
@@ -377,10 +377,10 @@
             <div class="bg-black/20 border border-gold/30 rounded-2xl p-5 sm:p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-5 shadow-inner">
                 <div class="space-y-2 text-justify md:text-right">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h4 class="text-sm font-bold text-amber-100">فراخوان همیاری علمی پژوهشگران و نسخه‌شناسان</h4>
+                        <h4 class="text-sm font-bold text-amber-100">{{ __('فراخوان همیاری علمی پژوهشگران و نسخه‌شناسان') }}</h4>
                     </div>
                     <p class="text-xs text-stone-300/90 leading-relaxed max-w-4xl">
-                        از آنجا که پردازش و ساختاردهی صدها هزار رکورد نسخه‌شناسی و کتاب‌شناسی همواره با خطاهای ناگزیر چاپی، پردازشی یا داده‌ای همراه است، از عموم استادان، نسخه‌پژوهان و محققان ارجمند صمیمانه تقاضا داریم با بازبینی داده‌ها و گزارش نارسایی‌های محتوایی یا فنی، ما را در ارتقای دقت و غنای این مرجع علمی یاری فرمایند.
+                        {{ __('از آنجا که پردازش و ساختاردهی صدها هزار رکورد نسخه‌شناسی و کتاب‌شناسی همواره با خطاهای ناگزیر چاپی، پردازشی یا داده‌ای همراه است، از عموم استادان، نسخه‌پژوهان و محققان ارجمند صمیمانه تقاضا داریم با بازبینی داده‌ها و گزارش نارسایی‌های محتوایی یا فنی، ما را در ارتقای دقت و غنای این مرجع علمی یاری فرمایند.') }}
                     </p>
                 </div>
                 <div class="shrink-0 flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto">
@@ -388,14 +388,14 @@
                         <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
-                        <span>مکاتبه: info@fahares.net</span>
+                        <span>{{ __('مکاتبه:') }} info@fahares.net</span>
                     </a>
                     @guest
                         <a href="{{ route('register') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gold/60 hover:bg-cinnabar/15 text-amber-200 font-bold text-xs transition duration-150 whitespace-nowrap">
                             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                             </svg>
-                            <span>ثبت‌نام پژوهشگران</span>
+                            <span>{{ __('ثبت‌نام پژوهشگران') }}</span>
                         </a>
                     @endguest
                 </div>
@@ -407,10 +407,10 @@
                 <div class="md:col-span-2 space-y-4">
                     <div class="flex items-center gap-3">
                         <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-64.png') }}" alt="" width="40" height="40" class="h-10 w-10">
-                        <span class="font-naskh text-3xl font-bold text-amber-100">فهارس</span>
+                        <span class="font-naskh text-3xl font-bold text-amber-100">{{ __('فهارس') }}</span>
                     </div>
                     <p class="text-stone-400 text-sm leading-relaxed text-justify">
-                        سامانۀ جامع کاوش در میراث مکتوب ایران و جهان اسلام، بر پایۀ فهرست‌های معتبر نسخه‌های خطی. داده‌های آثار، نسخه‌ها، پدیدآوران، کاتبان و کتابخانه‌ها از این فهرست‌ها گرد آمده و هر داده به مأخذ خود ارجاع دارد. منابع تازه به‌تدریج افزوده می‌شوند.
+                        {{ __('سامانۀ جامع کاوش در میراث مکتوب ایران و جهان اسلام، بر پایۀ فهرست‌های معتبر نسخه‌های خطی. داده‌های آثار، نسخه‌ها، پدیدآوران، کاتبان و کتابخانه‌ها از این فهرست‌ها گرد آمده و هر داده به مأخذ خود ارجاع دارد. منابع تازه به‌تدریج افزوده می‌شوند.') }}
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2 text-xs text-amber-200/80">
                         <a href="mailto:info@fahares.net" class="hover:text-amber-300 flex items-center gap-1.5 text-amber-300 font-sans font-medium">
@@ -423,24 +423,24 @@
                             <span>•</span>
                             <a href="{{ $telegramUrl }}" target="_blank" rel="noopener" class="hover:text-amber-300 underline flex items-center gap-1.5" data-telegram-channel>
                                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3a1.2 1.2 0 0 0-1.62-1.1L2.9 10.02c-1.17.47-1.15 1.13-.2 1.42l4.47 1.4 1.72 5.35c.21.58.4.8.82.8.4 0 .58-.18.8-.4l2.15-2.08 4.47 3.3c.82.45 1.41.22 1.62-.76l2.95-13.9a1.4 1.4 0 0 0 .24-.85ZM17.6 7.36l-8.04 7.27-.31 3.35-1.6-4.98 9.4-5.93c.43-.27.83-.12.55.29Z"/></svg>
-                                <span>کانال تلگرام</span>
+                                <span>{{ __('کانال تلگرام') }}</span>
                             </a>
                         @endif
                     </div>
 
                     <!-- Scientific sponsor and project director -->
                     <div class="pt-6 flex items-end gap-3" data-footer-sponsor>
-                        <a href="https://mtif.org" target="_blank" rel="noopener" class="shrink-0 opacity-90 hover:opacity-100 transition" title="بنیاد محقق طباطبائی">
+                        <a href="https://mtif.org" target="_blank" rel="noopener" class="shrink-0 opacity-90 hover:opacity-100 transition" title="{{ __('بنیاد محقق طباطبائی') }}">
                             <img src="{{ \App\Support\VersionedAsset::url('images/partners/mtif-160.png') }}"
                                  srcset="{{ \App\Support\VersionedAsset::url('images/partners/mtif-320.png') }} 2x"
-                                 alt="بنیاد محقق طباطبائی" width="68" height="120" loading="lazy" class="h-[120px] w-auto">
+                                 alt="{{ __('بنیاد محقق طباطبائی') }}" width="68" height="120" loading="lazy" class="h-[120px] w-auto">
                         </a>
                         {{-- mb-[8px]: the last line's baseline sits on the bottom of the logo's square, 14px above the image's foot --}}
                         <div class="mb-[8px] text-[13px] leading-5 text-stone-400">
-                            <p>مدیر و مجری پروژه: سید محسن حائری</p>
+                            <p>{{ __('مدیر و مجری پروژه: سید محسن حائری') }}</p>
                             <p>
-                                با حمایت علمی
-                                <a href="https://mtif.org" target="_blank" rel="noopener" class="hover:text-amber-300 transition">بنیاد محقق طباطبائی</a>
+                                {{ __('با حمایت علمی') }}
+                                <a href="https://mtif.org" target="_blank" rel="noopener" class="hover:text-amber-300 transition">{{ __('بنیاد محقق طباطبائی') }}</a>
                             </p>
                         </div>
                     </div>
@@ -448,35 +448,35 @@
 
                 <!-- Col 2: Quick Links -->
                 <div>
-                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">دسترسی سریع</p>
+                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">{{ __('دسترسی سریع') }}</p>
                     <ul class="space-y-2 text-sm text-stone-400">
-                        <li><a href="{{ route('search', ['type' => 'works']) }}" class="hover:text-amber-100 transition">فهرست آثار و عناوین</a></li>
-                        <li><a href="{{ route('subjects.index') }}" class="hover:text-amber-100 transition">درختواره موضوعات و علوم</a></li>
-                        <li><a href="{{ route('search', ['type' => 'manuscripts']) }}" class="hover:text-amber-100 transition">کاوش نسخه‌های کهن خطی</a></li>
-                        <li><a href="{{ route('search', ['type' => 'authors']) }}" class="hover:text-amber-100 transition">پدیدآوران و شارحان</a></li>
-                        <li><a href="{{ route('search', ['type' => 'scribes']) }}" class="hover:text-amber-100 transition">کاتبان نسخه‌ها</a></li>
-                        <li><a href="{{ route('libraries.index') }}" class="hover:text-amber-100 transition">مراکز نگهداری و کتابخانه‌ها</a></li>
-                        <li><a href="{{ route('sources.index') }}" class="hover:text-amber-100 transition">منابع و مراجع: فهرست‌ها و کتاب‌شناسی‌ها</a></li>
+                        <li><a href="{{ route('search', ['type' => 'works']) }}" class="hover:text-amber-100 transition">{{ __('فهرست آثار و عناوین') }}</a></li>
+                        <li><a href="{{ route('subjects.index') }}" class="hover:text-amber-100 transition">{{ __('درختواره موضوعات و علوم') }}</a></li>
+                        <li><a href="{{ route('search', ['type' => 'manuscripts']) }}" class="hover:text-amber-100 transition">{{ __('کاوش نسخه‌های کهن خطی') }}</a></li>
+                        <li><a href="{{ route('search', ['type' => 'authors']) }}" class="hover:text-amber-100 transition">{{ __('پدیدآوران و شارحان') }}</a></li>
+                        <li><a href="{{ route('search', ['type' => 'scribes']) }}" class="hover:text-amber-100 transition">{{ __('کاتبان نسخه‌ها') }}</a></li>
+                        <li><a href="{{ route('libraries.index') }}" class="hover:text-amber-100 transition">{{ __('مراکز نگهداری و کتابخانه‌ها') }}</a></li>
+                        <li><a href="{{ route('sources.index') }}" class="hover:text-amber-100 transition">{{ __('منابع و مراجع: فهرست‌ها و کتاب‌شناسی‌ها') }}</a></li>
                         @if (config('app.posts_public'))
-                        <li><a href="{{ route('posts.index') }}" class="hover:text-amber-100 transition">جریده: گزارش‌ها و یادداشت‌ها</a></li>
+                        <li><a href="{{ route('posts.index') }}" class="hover:text-amber-100 transition">{{ __('جریده: گزارش‌ها و یادداشت‌ها') }}</a></li>
                         @endif
-                        <li><a href="{{ route('insights') }}" class="hover:text-amber-100 transition">آمار: نسخه‌ها در گذر سده‌ها</a></li>
+                        <li><a href="{{ route('insights') }}" class="hover:text-amber-100 transition">{{ __('آمار: نسخه‌ها در گذر سده‌ها') }}</a></li>
                         <li><a href="{{ route('contributions.index') }}" class="hover:text-amber-100 transition">{{ config('contributions.title') }}</a></li>
-                        <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">درباره فهارس</a></li>
-                        <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">سپاس‌گزاری</a></li>
-                        <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">تماس با ما</a></li>
-                        <li x-data><button type="button" @click="$dispatch('open-feedback')" class="hover:text-amber-100 transition cursor-pointer text-right">گزارش اشکال یا پیشنهاد</button></li>
+                        <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">{{ __('درباره فهارس') }}</a></li>
+                        <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">{{ __('سپاس‌گزاری') }}</a></li>
+                        <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">{{ __('تماس با ما') }}</a></li>
+                        <li x-data><button type="button" @click="$dispatch('open-feedback')" class="hover:text-amber-100 transition cursor-pointer text-right">{{ __('گزارش اشکال یا پیشنهاد') }}</button></li>
                     </ul>
                 </div>
 
                 <!-- Col 3: Research & Features -->
                 <div>
-                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">امکانات پژوهشی</p>
+                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">{{ __('امکانات پژوهشی') }}</p>
                     <ul class="space-y-2 text-sm text-stone-400">
-                        <li>جست‌وجوی بلادرنگ با Meilisearch</li>
-                        <li>فیلترهای کالبدشناسی (تذهیب، خط، سده)</li>
-                        <li>سیستم مشارکت و ثبت تصحیحات پژوهشگران</li>
-                        <li>داده‌های ساختاریافته و دسترسی باز</li>
+                        <li>{{ __('جست‌وجوی بلادرنگ با Meilisearch') }}</li>
+                        <li>{{ __('فیلترهای کالبدشناسی (تذهیب، خط، سده)') }}</li>
+                        <li>{{ __('سیستم مشارکت و ثبت تصحیحات پژوهشگران') }}</li>
+                        <li>{{ __('داده‌های ساختاریافته و دسترسی باز') }}</li>
                     </ul>
                 </div>
 
@@ -484,7 +484,7 @@
 
             <!-- Bottom Copyright -->
             <div class="border-t border-stone-700/60 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-3">
-                <p>© @jdate(now(), 'year') فهارس (fahares.net) • سامانه جامع کتاب‌شناسی و مراجع نسخه‌شناسی</p>
+                <p>© @jdate(now(), 'year') {{ __('فهارس (fahares.net) • سامانه جامع کتاب‌شناسی و مراجع نسخه‌شناسی') }}</p>
                 <p class="text-stone-400">Laravel 13 & Meilisearch</p>
             </div>
         </div>
@@ -656,7 +656,7 @@
                             @keydown.down.prevent="nextItem()"
                             @keydown.up.prevent="prevItem()"
                             @keydown.enter.prevent="selectCurrentItem()"
-                            placeholder="کاوش سریع اثر، مؤلف، کاتب یا نسخه... (با ↑ و ↓ انتخاب کنید، Enter برای رفتن)"
+                            placeholder="{{ __('کاوش سریع اثر، مؤلف، کاتب یا نسخه... (با ↑ و ↓ انتخاب کنید، Enter برای رفتن)') }}"
                             class="w-full bg-transparent pr-3 pl-16 text-sm text-ink placeholder-stone-400 focus:outline-none border-none focus:ring-0">
                         
                         <!-- Actions inside search bar -->
@@ -666,14 +666,14 @@
                                 x-show="query.length > 0" 
                                 @click="clearQuery()" 
                                 class="p-1 rounded-md text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition cursor-pointer"
-                                title="پاک کردن متن">
+                                title="{{ __('پاک کردن متن') }}">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </button>
                             <button 
                                 type="button" 
                                 @click="closeModal()" 
                                 class="px-1.5 py-0.5 text-[10px] font-mono bg-stone-200 dark:bg-line text-ink/80 rounded hover:bg-stone-300 dark:hover:bg-stone-600 transition cursor-pointer"
-                                title="بستن پنجره">
+                                title="{{ __('بستن پنجره') }}">
                                 Esc
                             </button>
                         </div>
@@ -692,19 +692,19 @@
                             <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-500/10 text-cinnabar mb-3">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                             </div>
-                            <p class="font-medium text-ink/80 text-sm mb-1">جست‌وجوی بلادرنگ در آثار، اشخاص و نسخه‌ها</p>
-                            <p>دست‌کم ۲ حرف تایپ کنید؛ سپس با کلیدهای ↑ و ↓ میان گزینه‌ها حرکت کرده و با Enter وارد شوید.</p>
+                            <p class="font-medium text-ink/80 text-sm mb-1">{{ __('جست‌وجوی بلادرنگ در آثار، اشخاص و نسخه‌ها') }}</p>
+                            <p>{{ __('دست‌کم ۲ حرف تایپ کنید؛ سپس با کلیدهای ↑ و ↓ میان گزینه‌ها حرکت کرده و با Enter وارد شوید.') }}</p>
                         </div>
 
                         <!-- State: No Results -->
                         <div x-show="query.trim().length >= 2 && !loading && !hasResults()" class="p-8 text-center text-xs text-muted">
-                            <p class="text-sm font-medium mb-1">موردی منطبق با «<span class="text-ink font-semibold" x-text="query"></span>» در عناوین اصلی یافت نشد.</p>
-                            <p class="mb-3 text-[11px] text-stone-400">می‌توانید همین عبارت را در کل فیلدها و کالبدشناسی نسخه‌ها جست‌وجو کنید.</p>
+                            <p class="text-sm font-medium mb-1">{{ __('موردی منطبق با «') }}<span class="text-ink font-semibold" x-text="query"></span>{{ __('» در عناوین اصلی یافت نشد.') }}</p>
+                            <p class="mb-3 text-[11px] text-stone-400">{{ __('می‌توانید همین عبارت را در کل فیلدها و کالبدشناسی نسخه‌ها جست‌وجو کنید.') }}</p>
                             <button 
                                 type="button" 
                                 @click="goToFullSearch()" 
                                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cinnabar hover:opacity-90 text-on-cinnabar text-xs font-semibold transition cursor-pointer shadow-sm">
-                                <span>جست‌وجوی پیشرفته در کل پایگاه (Enter)</span>
+                                <span>{{ __('جست‌وجوی پیشرفته در کل پایگاه (Enter)') }}</span>
                                 <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </button>
                         </div>
@@ -713,8 +713,8 @@
                         <template x-if="results.works && results.works.length > 0">
                             <div class="py-2">
                                 <div class="flex items-center justify-between px-3 py-1.5 text-[11px] font-bold text-cinnabar uppercase tracking-wider">
-                                    <span>آثار و عناوین</span>
-                                    <span class="text-[10px] text-stone-400 font-normal" x-text="results.works.length + ' مورد'"></span>
+                                    <span>{{ __('آثار و عناوین') }}</span>
+                                    <span class="text-[10px] text-stone-400 font-normal" x-text="results.works.length + ' {{ __('مورد') }}'"></span>
                                 </div>
                                 <template x-for="(item, index) in results.works" :key="'w-' + item.id">
                                     <a :href="item.url" 
@@ -727,7 +727,7 @@
                                             <div class="text-xs text-muted truncate mt-0.5" x-text="item.author"></div>
                                         </div>
                                         <div class="shrink-0 flex items-center gap-2 mr-3">
-                                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-cinnabar dark:text-amber-300 font-semibold border border-amber-200/50 dark:border-amber-800/50" x-text="item.manuscripts_count + ' نسخه'"></span>
+                                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-cinnabar dark:text-amber-300 font-semibold border border-amber-200/50 dark:border-amber-800/50" x-text="item.manuscripts_count + ' {{ __('نسخه') }}'"></span>
                                             <span :class="selectedIndex === index ? 'text-cinnabar font-bold translate-x-[-2px]' : 'text-stone-400 group-hover:text-cinnabar'" class="text-sm rtl:rotate-180 transition-transform">←</span>
                                         </div>
                                     </a>
@@ -739,8 +739,8 @@
                         <template x-if="results.people && results.people.length > 0">
                             <div class="py-2">
                                 <div class="flex items-center justify-between px-3 py-1.5 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                                    <span>پدیدآوران و کاتبان</span>
-                                    <span class="text-[10px] text-stone-400 font-normal" x-text="results.people.length + ' مورد'"></span>
+                                    <span>{{ __('پدیدآوران و کاتبان') }}</span>
+                                    <span class="text-[10px] text-stone-400 font-normal" x-text="results.people.length + ' {{ __('مورد') }}'"></span>
                                 </div>
                                 <template x-for="(item, index) in results.people" :key="'p-' + item.id">
                                     <a :href="item.url" 
@@ -753,7 +753,7 @@
                                             <div class="text-xs text-muted truncate mt-0.5" x-show="item.death_hijri" x-text="item.death_hijri"></div>
                                         </div>
                                         <div class="shrink-0 flex items-center gap-2 mr-3">
-                                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold border border-indigo-200 dark:border-indigo-800/60" x-show="item.works_count" x-text="item.works_count + ' اثر'"></span>
+                                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold border border-indigo-200 dark:border-indigo-800/60" x-show="item.works_count" x-text="item.works_count + ' {{ __('اثر') }}'"></span>
                                             <span :class="selectedIndex === ((results.works?.length || 0) + index) ? 'text-indigo-600 dark:text-indigo-400 font-bold translate-x-[-2px]' : 'text-stone-400 group-hover:text-indigo-500'" class="text-sm rtl:rotate-180 transition-transform">←</span>
                                         </div>
                                     </a>
@@ -765,8 +765,8 @@
                         <template x-if="results.manuscripts && results.manuscripts.length > 0">
                             <div class="py-2">
                                 <div class="flex items-center justify-between px-3 py-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                                    <span>نسخه‌های خطی</span>
-                                    <span class="text-[10px] text-stone-400 font-normal" x-text="results.manuscripts.length + ' مورد'"></span>
+                                    <span>{{ __('نسخه‌های خطی') }}</span>
+                                    <span class="text-[10px] text-stone-400 font-normal" x-text="results.manuscripts.length + ' {{ __('مورد') }}'"></span>
                                 </div>
                                 <template x-for="(item, index) in results.manuscripts" :key="'m-' + item.id">
                                     <a :href="item.url" 
@@ -777,12 +777,12 @@
                                         <div class="min-w-0 pr-1">
                                             <div class="text-sm font-bold text-ink group-hover:text-emerald-600 dark:group-hover:text-emerald-400 flex items-center gap-1.5 flex-wrap truncate">
                                                 <span class="truncate" x-text="item.work_title"></span>
-                                                <span x-show="item.author_name" class="text-xs font-normal text-muted" x-text="'(پدیدآور: ' + item.author_name + ')'"></span>
+                                                <span x-show="item.author_name" class="text-xs font-normal text-muted" x-text="'({{ __('پدیدآور:') }} ' + item.author_name + ')'"></span>
                                             </div>
-                                            <div class="text-xs text-muted truncate mt-0.5" x-text="item.library + (item.shelfmark || item.accession_number ? ' • بازیابی: ' + (item.shelfmark || item.accession_number) : '')"></div>
+                                            <div class="text-xs text-muted truncate mt-0.5" x-text="item.library + (item.shelfmark || item.accession_number ? ' • {{ __('بازیابی:') }} ' + (item.shelfmark || item.accession_number) : '')"></div>
                                         </div>
                                         <div class="shrink-0 flex items-center gap-2 mr-3">
-                                            <span class="text-xs text-stone-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 font-medium">مشاهده نسخه</span>
+                                            <span class="text-xs text-stone-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 font-medium">{{ __('مشاهده نسخه') }}</span>
                                             <span :class="selectedIndex === ((results.works?.length || 0) + (results.people?.length || 0) + index) ? 'text-emerald-600 dark:text-emerald-400 font-bold translate-x-[-2px]' : 'text-stone-400 group-hover:text-emerald-600'" class="text-sm rtl:rotate-180 transition-transform">←</span>
                                         </div>
                                     </a>
@@ -798,15 +798,15 @@
                             <span class="flex items-center gap-1">
                                 <kbd class="px-1.5 py-0.5 bg-white dark:bg-stone-800 border border-line-strong rounded text-[10px] font-mono">↑</kbd>
                                 <kbd class="px-1.5 py-0.5 bg-white dark:bg-stone-800 border border-line-strong rounded text-[10px] font-mono">↓</kbd>
-                                <span>ناوبری</span>
+                                <span>{{ __('ناوبری') }}</span>
                             </span>
                             <span class="flex items-center gap-1">
                                 <kbd class="px-1.5 py-0.5 bg-white dark:bg-stone-800 border border-line-strong rounded text-[10px] font-mono">↵ Enter</kbd>
-                                <span>انتخاب</span>
+                                <span>{{ __('انتخاب') }}</span>
                             </span>
                             <span class="flex items-center gap-1">
                                 <kbd class="px-1.5 py-0.5 bg-white dark:bg-stone-800 border border-line-strong rounded text-[10px] font-mono">Esc</kbd>
-                                <span>بستن</span>
+                                <span>{{ __('بستن') }}</span>
                             </span>
                         </div>
                         
@@ -815,7 +815,7 @@
                             x-show="query.trim().length > 0" 
                             @click="goToFullSearch()" 
                             class="text-cinnabar hover:underline font-medium inline-flex items-center gap-1 cursor-pointer">
-                            <span>کاوش جامع در کل پایگاه</span>
+                            <span>{{ __('کاوش جامع در کل پایگاه') }}</span>
                             <span class="rtl:rotate-180">←</span>
                         </button>
                     </div>

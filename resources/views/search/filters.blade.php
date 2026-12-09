@@ -1,11 +1,11 @@
 {{-- The filters of the search tab (backlog item 83, phase 5): the choices and counts come from
      SearchController::filterOptions, the meaning of each from App\Support\SearchFilters --}}
 @php
-    use App\Support\Fa;
+    use App\Support\Num;
     use App\Support\SearchFilters;
 
     $v = fn ($param) => $filters->get($param);
-    $n = fn ($count) => $count !== null ? ' (' . Fa::num($count) . ')' : '';
+    $n = fn ($count) => $count !== null ? ' (' . Num::num($count) . ')' : '';
     $field = 'w-full text-xs p-2.5 rounded-sm border border-line-strong bg-paper text-ink';
     $label = 'block text-xs font-bold text-ink/80';
     // A choice that would find nothing is left out, unless it is the one chosen (step 14.158); a count of null means
@@ -57,7 +57,7 @@
                 <select id="f-volume" name="volume" class="{{ $field }}">
                     <option value="">همۀ جلدها</option>
                     @foreach($options['volumes'] as $vol => $count)
-                        <option value="{{ $vol }}" @selected($v('volume') === $vol)>جلد {{ Fa::digits($vol) }}{{ $n($count) }}</option>
+                        <option value="{{ $vol }}" @selected($v('volume') === $vol)>جلد {{ Num::digits($vol) }}{{ $n($count) }}</option>
                     @endforeach
                 </select>
             </div>
@@ -79,7 +79,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">همۀ سده‌ها</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Fa::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -119,7 +119,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">همۀ سده‌ها</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Fa::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -161,7 +161,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">همۀ سده‌ها</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Fa::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -193,7 +193,7 @@
                 <input type="checkbox" name="has_autograph" value="1" @checked($v('has_autograph')) class="w-4 h-4 rounded text-cinnabar focus:ring-cinnabar border-line-strong">
                 دارای نسخۀ دستخط مؤلف
             </span>
-            @if($options['autographs'] !== null)<span class="text-[10px] text-muted">{{ Fa::num($options['autographs']) }}</span>@endif
+            @if($options['autographs'] !== null)<span class="text-[10px] text-muted">{{ Num::num($options['autographs']) }}</span>@endif
         </label>
     @endif
 
@@ -209,7 +209,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">همۀ سده‌ها</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Fa::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
             <div class="flex items-center gap-2 text-xs text-muted">
@@ -237,7 +237,7 @@
                         <input type="checkbox" name="flags[]" value="{{ $flag }}" @checked(in_array($flag, $v('flags') ?? [], true)) class="w-4 h-4 rounded text-cinnabar focus:ring-cinnabar border-line-strong">
                         {{ $flagLabel }}
                     </span>
-                    @if($count)<span class="text-[10px] text-muted tabular-nums">{{ Fa::num($count) }}</span>@endif
+                    @if($count)<span class="text-[10px] text-muted tabular-nums">{{ Num::num($count) }}</span>@endif
                 </label>
             @endforeach
         </fieldset>
@@ -255,7 +255,7 @@
                             <input type="checkbox" name="note_types[]" value="{{ $noteType }}" @checked(in_array($noteType, $v('note_types') ?? [], true)) class="w-4 h-4 rounded text-cinnabar focus:ring-cinnabar border-line-strong">
                             {{ $noteLabel }}
                         </span>
-                        @if($count)<span class="text-[10px] text-muted tabular-nums">{{ Fa::num($count) }}</span>@endif
+                        @if($count)<span class="text-[10px] text-muted tabular-nums">{{ Num::num($count) }}</span>@endif
                     </label>
                 @endforeach
             </fieldset>

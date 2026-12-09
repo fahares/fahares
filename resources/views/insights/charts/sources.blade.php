@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 5. The catalogues the figures rest on --}}
 @php $src = $data['sources']; @endphp
@@ -14,9 +14,9 @@
                 <li>
                     <span class="flex items-baseline gap-2">
                         {{-- The volume, unless the title already names it («جلد شانزدهم») --}}
-                        <span class="text-ink truncate min-w-0" data-tip="{{ $row['title'] }}">{{ $row['title'] }}@if($row['volume'] && ! str_contains($row['title'], 'جلد')) <span class="text-muted">ج {{ Fa::digits($row['volume']) }}</span>@endif</span>
+                        <span class="text-ink truncate min-w-0" data-tip="{{ $row['title'] }}">{{ $row['title'] }}@if($row['volume'] && ! str_contains($row['title'], 'جلد')) <span class="text-muted">ج {{ Num::digits($row['volume']) }}</span>@endif</span>
                         <span class="leader" aria-hidden="true"></span>
-                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Fa::num($row['count']) }} · {{ $pct(round($row['count'] * 100 / max(1, $data['totals']['manuscripts']), 1)) }}</span>
+                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($row['count']) }} · {{ $pct(round($row['count'] * 100 / max(1, $data['totals']['manuscripts']), 1)) }}</span>
                         <a href="{{ route('insights', ['catalog' => $row['id']] + $scope->query()) }}" class="text-[11px] text-cinnabar hover:underline">آمار</a>
                     </span>
                     <span class="mt-1 block h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
@@ -26,15 +26,15 @@
             @endforeach
             @if($src['other'] > 0)
                 <li class="text-muted flex items-baseline gap-2">
-                    <span>سایر ({{ Fa::num($src['other_kinds']) }} جلد فهرست)</span>
+                    <span>سایر ({{ Num::num($src['other_kinds']) }} جلد فهرست)</span>
                     <span class="leader" aria-hidden="true"></span>
-                    <span class="text-xs tabular-nums">{{ Fa::num($src['other']) }} · {{ $pct(round($src['other'] * 100 / max(1, $data['totals']['manuscripts']), 1)) }}</span>
+                    <span class="text-xs tabular-nums">{{ Num::num($src['other']) }} · {{ $pct(round($src['other'] * 100 / max(1, $data['totals']['manuscripts']), 1)) }}</span>
                 </li>
             @endif
         </ul>
         <p class="mt-4 text-xs text-muted leading-relaxed">
             نشانی هر نسخه در فهرست چاپی کتابخانه‌اش آمده است.
-            {{ Fa::num($src['counted']) }} نسخه ({{ $pct($src['coverage']) }}) به یکی از {{ Fa::num($src['volumes']) }} جلد فهرست پیوند دارند@if($src['unknown'] > 0) و جلد فهرست {{ Fa::num($src['unknown']) }} نسخۀ دیگر هنوز شناخته نیست@endif.
+            {{ Num::num($src['counted']) }} نسخه ({{ $pct($src['coverage']) }}) به یکی از {{ Num::num($src['volumes']) }} جلد فهرست پیوند دارند@if($src['unknown'] > 0) و جلد فهرست {{ Num::num($src['unknown']) }} نسخۀ دیگر هنوز شناخته نیست@endif.
         </p>
         @include('insights.explain', ['note' => $notes['sources'], 'tables' => $tables['sources']])
     </x-ui.card>

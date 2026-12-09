@@ -3,7 +3,8 @@
      reader: a click adds or removes the bookmark without reloading, and a bookmark gets a status and projects here
      (step 14.564); beside it the
      «یادداشت» button opens the quick note (`x-quick-note`) on this record, with the number of the reader's notes on
-     it, and the page counts as a recent view (step 14.561). Three small queries. A guest's click goes through the
+     it, and the page counts as a recent view (step 14.561). A work, person or library can be followed, and opening
+     its page clears the follow's news (step 14.569). Four small queries. A guest's click goes through the
      sign-in and comes back with `#bookmark`, which adds it. --}}
 @php
     $page = (int) $page;
@@ -17,6 +18,12 @@
         ->where('linkable_id', $record->getKey())->where('page', $page)->count() : 0;
     if ($row) {
         \App\Models\RecentView::record($user, $record, $page, $row['title']);
+    }
+    $followType = $row && isset(\App\Models\Follow::TYPES[$type]) ? $type : null;
+    $follow = $followType ? \App\Models\Follow::where('user_id', $user->id)->where('followable_type', $record::class)
+        ->where('followable_id', $record->getKey())->first(['id', 'news']) : null;
+    if ($follow?->news) {
+        $follow->update(['news' => null]);
     }
     $icon = 'M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z';
 @endphp
@@ -32,7 +39,7 @@
     <div {{ $attributes->merge(['class' => 'relative inline-flex items-center gap-1']) }} data-bookmark
          x-data="{
             on: @js((bool) $mark), busy: false, open: false,
-            id: @js($mark?->id), status: @js($mark?->status ?? ''), statuses: @js($statuses), notes: @js($noteCount),
+            following: @js((bool) $follow), id: @js($mark?->id), status: @js($mark?->status ?? ''), statuses: @js($statuses), notes: @js($noteCount),
             csrf: @js(csrf_token()),
             init() {
                 if (location.hash === '#bookmark') {
@@ -59,6 +66,10 @@
                 } catch (e) { alert('نشان ذخیره نشد؛ دوباره بکوشید.'); }
                 this.busy = false;
             },
+            async follow() {
+                const f = await this.send(@js(route('desk.follows.toggle')), 'POST', { type: @js($followType), id: @js($record->getKey()) }).catch(() => null);
+                if (f) this.following = f.on; else alert('ذخیره نشد؛ دوباره بکوشید.');
+            },
             async setStatus(value) {
                 const b = await this.send(@js(url('/my/desk/bookmarks')) + '/' + this.id, 'PATCH', { status: value === this.status ? null : value }).catch(() => null);
                 if (b) this.status = b.status ?? '';
@@ -81,6 +92,15 @@
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
             <span>یادداشت<template x-if="notes"><span x-text="' ' + notes.toLocaleString('fa-IR')"></span></template></span>
         </button>
+        @if($followType)
+            <button type="button" @click="follow()" :aria-pressed="following.toString()" data-follow-button
+                    class="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-xs transition"
+                    :class="following ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:border-gold hover:text-cinnabar'"
+                    :title="following ? 'دنبال نکردن' : 'نسخه‌ها و آثار تازه و ویرایش‌هایش را خبرم کن'">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span x-text="following ? 'دنبال می‌کنید' : 'دنبال کن'">{{ $follow ? 'دنبال می‌کنید' : 'دنبال کن' }}</span>
+            </button>
+        @endif
         <div x-show="open" x-cloak x-transition @click.outside="open = false" @keydown.escape.window="open = false"
              class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-72 p-3 rounded-xl border border-line-strong bg-surface shadow-xl text-right space-y-2">
             <p class="text-[11px] text-muted">وضعیت</p>
