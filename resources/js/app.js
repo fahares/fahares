@@ -15,6 +15,7 @@ import insightsCombo from './insights-filter';
 import announcement from './announcement';
 import chartTip from './chart-tip';
 import pageView from './page-view';
+import poemFit from './poem-fit';
 import insightsMap from './insights-map';
 import insightsDynasties from './insights-dynasties';
 
@@ -103,4 +104,5 @@ Alpine.data('announcement', announcement);
 sendOnce();
 chartTip();
 pageView();
+poemFit();
 Alpine.start();

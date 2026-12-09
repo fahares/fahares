@@ -304,6 +304,50 @@ class ImportCatalogueCopiesTest extends TestCase
     }
 
     /**
+     * A second catalogue on the web (vHMML, step 14.545): the record in its own words is kept under its code, the copy's
+     * page names it and shows its licence (CC BY 4.0) and cataloguer, and a later import finds a work by a vHMML record
+     * («vhmml:600817») as by a Fihrist one.
+     */
+    public function test_a_vhmml_copy_keeps_its_record_shows_the_licence_and_names_its_work_by_record()
+    {
+        $slug = 'icc-mbad-' . uniqid();
+        $record = random_int(900000, 999999);
+        $copy = fn (string $shelfmark, int $record, array $work) => ['shelfmark' => $shelfmark, 'pages' => 74, 'range' => '4–71',
+            'copy_date_raw' => 'سدۀ 19م', 'source_kind' => 'online', 'source_url' => "https://w3id.org/vhmml/readingRoom/view/{$record}",
+            'source_text' => 'vHMML Reading Room', 'work' => $work, 'vhmml' => ['record' => $record, 'title' => 'Kashf al-astār',
+                'author' => 'Ilāhʹābādī, Muḥammad Afz̤al, 1628-1713', 'acknowledgments' => 'Cataloged by Jonathan Parkes Allen']];
+        $library = fn (string $s) => ['slug' => $s, 'name' => 'راجۀ محمودآباد آزمون ' . $s, 'city' => 'لکهنو', 'country' => 'هند', 'full_name' => 'کتابخانۀ آزمون'];
+        $source = ['code' => $slug . '-vhmml', 'kind' => 'union_catalogue', 'visibility' => 'always', 'short_name' => 'vHMML', 'title' => 'vHMML Reading Room'];
+        File::put($this->file, json_encode(['catalogue' => 'vhmml', 'library' => $library($slug), 'source' => $source, 'copies' => [
+            $copy('MS 305', $record, ['title' => 'کشف الاستار', 'language' => 'فارسی', 'key' => 'vhmml:7918']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
+            ->expectsOutputToContain('1 copies made (1 under new works), 0 unchanged.');
+
+        $one = Manuscript::where('library_id', Library::where('slug', $slug)->value('id'))->firstOrFail();
+        $this->assertSame([$record, 'Kashf al-astār'], [$one->metadata['vhmml']['record'], $one->metadata['vhmml']['title']]);
+        $this->assertNull($one->metadata['fihrist'] ?? null);
+        // a century alone is shown, with no Hijri range read into it
+        $this->assertNull($one->copy_date_hijri_year);
+        $this->followingRedirects()->get(route('manuscripts.show', $one->id))->assertOk()
+            ->assertSee('دیدن رکورد در vHMML')->assertSee('آوانویسی در vHMML')
+            ->assertSee('Kashf al-astār — Ilāhʹābādī, Muḥammad Afz̤al, 1628-1713')
+            ->assertSee('data-provenance-licence', false)->assertSee('CC BY 4.0')->assertSee('creativecommons.org/licenses/by/4.0/', false)
+            ->assertSee('Cataloged by Jonathan Parkes Allen');
+
+        // the next import finds that work by the vHMML record of its copy, whatever the slug says
+        File::put($this->file, json_encode(['catalogue' => 'vhmml', 'library' => $library($slug . '-b'), 'copies' => [
+            $copy('MS 1', $record + 1, ['slug' => 'کشف-الاستار-99999999', 'via_record' => "vhmml:{$record}", 'method' => 'vhmml_key']),
+        ]], JSON_UNESCAPED_UNICODE));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->assertSame($one->work_id, Manuscript::where('library_id', Library::where('slug', $slug . '-b')->value('id'))->firstOrFail()->work_id);
+
+        // a catalogue the command does not know stops the run
+        File::put($this->file, json_encode(['catalogue' => 'other', 'library' => $library($slug . '-c'), 'copies' => []]));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertFailed()->expectsOutputToContain('Unknown catalogue: other');
+    }
+
+    /**
      * A catalogue on the web of several libraries (Fihrist, step 14.512): its page lists the copies of all of them,
      * thirty a page in the order they came, and narrows the list to one library (?library=).
      */
