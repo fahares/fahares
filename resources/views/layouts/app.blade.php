@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" x-data="{ darkMode: document.documentElement.classList.contains('dark') }" :class="{ 'dark': darkMode }">
+<html lang="{{ app()->getLocale() }}" dir="{{ \App\Support\Locales::get()['dir'] }}" x-data="{ darkMode: document.documentElement.classList.contains('dark') }" :class="{ 'dark': darkMode }">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,7 +20,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     @endif
-    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale" content="{{ \App\Support\Locales::get()['og_locale'] }}">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="{{ $__env->hasSection('og_image') ? 'summary' : 'summary_large_image' }}">
