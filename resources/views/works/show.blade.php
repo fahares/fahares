@@ -327,7 +327,7 @@
 
             @if(! empty($work->description))
                 <x-ui.section title="معرفی اثر" field="description">
-                    <div class="text-ink text-sm sm:text-[15px] leading-loose text-justify whitespace-pre-line max-w-[72ch]">{{ $work->description }}</div>
+                    <div class="text-ink text-sm sm:text-[15px] leading-loose text-justify whitespace-pre-line max-w-[72ch]">{{ \App\Support\Verses::html($work->description) }}</div>
                 </x-ui.section>
             @endif
 
