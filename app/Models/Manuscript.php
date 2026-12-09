@@ -71,6 +71,33 @@ class Manuscript extends Model
         return ['kind' => $p['kind'], 'text' => $text, 'url' => $url, 'suggestion_id' => isset($p['suggestion_id']) ? (int) $p['suggestion_id'] : null, 'label' => $label, 'chip' => $chip];
     }
 
+    /** The catalogues on the web a copy may be imported from: their name, and the licence their metadata comes under. */
+    public const ONLINE_CATALOGUES = [
+        'fihrist' => ['name' => 'Fihrist', 'licence' => null],
+        // HMML's metadata is CC BY 4.0: the credit names HMML and the licence (step 14.545)
+        'vhmml' => ['name' => 'vHMML', 'licence' => ['label' => 'CC BY 4.0', 'url' => 'https://creativecommons.org/licenses/by/4.0/deed.fa',
+            'credit' => 'فرادادۀ این نسخه از vHMML، با مجوز']],
+    ];
+
+    /**
+     * The copy's record in the online catalogue it was imported from (Fihrist, vHMML): the catalogue's name, the title
+     * and author in its romanization, its credit and licence, and its cataloguer's acknowledgment; null for another copy.
+     *
+     * @return ?array{name: string, romanized: string[], licence: ?array, acknowledgments: ?string}
+     */
+    public function onlineRecord(): ?array
+    {
+        foreach (self::ONLINE_CATALOGUES as $code => $catalogue) {
+            $record = $this->metadata[$code] ?? null;
+            if (is_array($record)) {
+                return ['name' => $catalogue['name'], 'romanized' => array_values(array_filter([$record['title'] ?? null, $record['author'] ?? null], 'is_string')),
+                    'licence' => $catalogue['licence'], 'acknowledgments' => is_string($record['acknowledgments'] ?? null) ? $record['acknowledgments'] : null];
+            }
+        }
+
+        return null;
+    }
+
     /**
      * The copy's extent as a reader sees it: «۱۰ برگ (۳۴پ–۴۳ر)», «۲۸ صفحه (۱–۲۸)», «۸۶ برگ، ۱۷۰ صفحه» (backlog item 97).
      * The range is the leaves or pages the copy takes in its volume.
