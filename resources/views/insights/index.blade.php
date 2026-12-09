@@ -14,10 +14,10 @@
 
 @section('content')
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 
-    $pct = fn ($v) => Fa::digits(str_replace('.', '٫', (string) $v)) . '٪';
+    $pct = fn ($v) => Num::digits(str_replace('.', '٫', (string) $v)) . '٪';
     $t = $data['timeline'];
     $p = $data['places'];
     $s = $data['scripts'];
@@ -73,14 +73,14 @@
                 <p class="text-sm text-muted max-w-2xl leading-relaxed">{{ $page['lead'] }}</p>
             @else
             <p class="text-sm text-muted max-w-2xl leading-relaxed">
-                آنچه {{ Fa::approx($data['totals']['manuscripts']) }} نسخۀ خطی و {{ Fa::approx($data['totals']['works']) }} اثرِ ثبت‌شده در فهارس دربارۀ زمان و محل کتابت، آثار پرنسخه و خطوط و زبان‌ها می‌گوید.
+                آنچه {{ Num::approx($data['totals']['manuscripts']) }} نسخۀ خطی و {{ Num::approx($data['totals']['works']) }} اثرِ ثبت‌شده در فهارس دربارۀ زمان و محل کتابت، آثار پرنسخه و خطوط و زبان‌ها می‌گوید.
                 هر نمودار تنها بر بخشی از نسخه‌ها تکیه دارد که آن آگاهی را دارند؛ سهم هر یک زیر نمودار آمده است.
             </p>
             @endif
         @else
             <h1 class="font-naskh text-[24px] sm:text-[32px] font-bold leading-[1.6] text-ink text-balance">{{ $page ? $page['title'] . ' در ' : 'آمار ' }}نسخه‌های {{ implode('، ', $scopeLabels) }}</h1>
             <p class="text-sm text-muted">
-                {{ Fa::num($data['totals']['manuscripts']) }} نسخه از {{ Fa::num($data['totals']['works']) }} اثر
+                {{ Num::num($data['totals']['manuscripts']) }} نسخه از {{ Num::num($data['totals']['works']) }} اثر
                 · <a href="{{ $here([]) }}" class="text-cinnabar font-semibold hover:underline">بازگشت به آمار کل</a>
             </p>
             <ul class="flex flex-wrap justify-center gap-2 text-xs" aria-label="فیلترهای این آمار">
@@ -117,10 +117,10 @@
     @if(! $topic)
     <dl class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
         @foreach([
-            ['نسخۀ خطی', Fa::num($data['totals']['manuscripts']), 'متعلق به ' . Fa::num($data['totals']['works']) . ' اثر'],
-            ['نسخۀ تاریخ‌دار', Fa::num($t['shown']), $pct($t['coverage']) . ' نسخه‌ها، با سده‌ای‌ها'],
-            ['اوج کتابت', $peak['count'] ? 'سدۀ ' . Fa::digits($peak['century']) : '—', Fa::num($peak['count']) . ' نسخه'],
-            ['کانون استنساخ', Fa::num($p['copy_cities']) . ' شهر', 'از ' . Fa::num($p['mapped']) . ' نسخۀ دارای محل کتابت'],
+            ['نسخۀ خطی', Num::num($data['totals']['manuscripts']), 'متعلق به ' . Num::num($data['totals']['works']) . ' اثر'],
+            ['نسخۀ تاریخ‌دار', Num::num($t['shown']), $pct($t['coverage']) . ' نسخه‌ها، با سده‌ای‌ها'],
+            ['اوج کتابت', $peak['count'] ? 'سدۀ ' . Num::digits($peak['century']) : '—', Num::num($peak['count']) . ' نسخه'],
+            ['کانون استنساخ', Num::num($p['copy_cities']) . ' شهر', 'از ' . Num::num($p['mapped']) . ' نسخۀ دارای محل کتابت'],
         ] as [$label, $value, $note])
             <div class="bg-surface p-4 grid gap-0.5">
                 <dt class="text-xs text-muted">{{ $label }}</dt>
@@ -134,12 +134,12 @@
     @php
         $pw = $data['copies_per_work'];
         $figures = [
-            'time' => [Fa::num($t['shown']) . ' نسخۀ تاریخ‌دار', $peak['count'] ? 'اوج کتابت در سدۀ ' . Fa::digits($peak['century']) : null],
-            'places' => [Fa::num($p['copy_cities']) . ' شهر', Fa::num($p['mapped']) . ' نسخه با محل کتابت'],
-            'works' => [Fa::num($pw['works']) . ' اثر', $pw['works'] ? $pct(round($pw['single'] * 100 / $pw['works'], 1)) . ' تک‌نسخه' : null],
-            'copies' => [Fa::num($data['collections']['volumes']) . ' مجموعه', Fa::num($data['facsimiles']['count']) . ' نسخۀ عکسی'],
-            'people' => [Fa::num($data['scribes']['scribes']) . ' کاتب', Fa::num($data['dedications']['names']) . ' نام در تقدیم‌ها'],
-            'libraries' => [Fa::num($data['libraries']['count']) . ' کتابخانه', Fa::num($data['sources']['volumes']) . ' جلد فهرست'],
+            'time' => [Num::num($t['shown']) . ' نسخۀ تاریخ‌دار', $peak['count'] ? 'اوج کتابت در سدۀ ' . Num::digits($peak['century']) : null],
+            'places' => [Num::num($p['copy_cities']) . ' شهر', Num::num($p['mapped']) . ' نسخه با محل کتابت'],
+            'works' => [Num::num($pw['works']) . ' اثر', $pw['works'] ? $pct(round($pw['single'] * 100 / $pw['works'], 1)) . ' تک‌نسخه' : null],
+            'copies' => [Num::num($data['collections']['volumes']) . ' مجموعه', Num::num($data['facsimiles']['count']) . ' نسخۀ عکسی'],
+            'people' => [Num::num($data['scribes']['scribes']) . ' کاتب', Num::num($data['dedications']['names']) . ' نام در تقدیم‌ها'],
+            'libraries' => [Num::num($data['libraries']['count']) . ' کتابخانه', Num::num($data['sources']['volumes']) . ' جلد فهرست'],
         ];
     @endphp
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-insights-cards>
@@ -203,9 +203,9 @@
 
     <p class="text-xs text-muted text-center">
         @if($scope->isEmpty())
-            این آمار هر شب از روی داده‌های فهارس از نو ساخته می‌شود؛ آخرین بار {{ Jalali::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long') }}.
+            این آمار هر شب از روی داده‌های فهارس از نو ساخته می‌شود؛ آخرین بار {{ LocalDate::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long') }}.
         @else
-            آمار این دامنه هنگام درخواست ساخته شد ({{ Jalali::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long') }}) و تا یک روز همان می‌ماند.
+            آمار این دامنه هنگام درخواست ساخته شد ({{ LocalDate::format(\Illuminate\Support\Carbon::parse($data['built_at']), 'long') }}) و تا یک روز همان می‌ماند.
         @endif
     </p>
 </div>

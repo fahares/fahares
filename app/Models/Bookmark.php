@@ -10,7 +10,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * A record or a source page a user keeps on their «میز کار» (step 14.551, backlog item 101). Private to the user.
- * A source page is its volume with `page`; every other kind has `page` 0.
+ * A source page is its volume with `page`; every other kind has `page` 0. The kinds and their rows below serve the
+ * desk's notes and recent views too (step 14.561); a bookmark's note became a linked note then, and its folder a
+ * project (step 14.564).
  */
 class Bookmark extends Model
 {
@@ -26,6 +28,14 @@ class Bookmark extends Model
         'source-page' => [SourceVolume::class, 'صفحۀ منبع'],
     ];
 
+    /** The user's own status of a bookmarked record (step 14.564): key => label. */
+    public const STATUSES = [
+        'to-see' => 'باید دید',
+        'seen' => 'دیده‌ام',
+        'image-requested' => 'تصویر خواسته‌ام',
+        'image-have' => 'تصویر دارم',
+    ];
+
     /** A merged record's redirect kind (`entity_redirects.entity_type`) => its class. */
     public const REDIRECT_TYPES = [
         'manuscripts' => Manuscript::class,
@@ -37,6 +47,12 @@ class Bookmark extends Model
     protected function casts(): array
     {
         return ['bookmarkable_id' => 'integer', 'page' => 'integer'];
+    }
+
+    protected static function booted(): void
+    {
+        // a bookmark taken off leaves its projects (step 14.564)
+        static::deleted(fn (self $bookmark) => ProjectItem::where('itemable_type', self::class)->where('itemable_id', $bookmark->id)->delete());
     }
 
     public function user(): BelongsTo
@@ -81,7 +97,7 @@ class Bookmark extends Model
     public static function eagerLoads(): array
     {
         return [
-            Manuscript::class => ['work', 'libraryRecord'],
+            Manuscript::class => ['work.author', 'libraryRecord'],
             Work::class => ['author'],
             SourceItem::class => ['source'],
             SourceVolume::class => ['source'],
@@ -127,8 +143,9 @@ class Bookmark extends Model
     }
 
     /**
-     * Moves the bookmarks of a merged record to the record it went into. A user who had both keeps one, with
-     * both notes. Called where the merge records its redirect.
+     * Moves the bookmarks, note links, recent views and follows of a merged record to the record it went into. A user who
+     * had both bookmarks keeps one, in the projects of both, and the status of the kept one if it has one. Called
+     * where the merge records its redirect.
      */
     public static function moveToTarget(string $redirectType, int $sourceId, int $targetId): void
     {
@@ -145,11 +162,17 @@ class Bookmark extends Model
 
                 continue;
             }
-            $kept->update([
-                'note' => implode("\n\n", array_filter([$kept->note, $bookmark->note !== $kept->note ? $bookmark->note : null])) ?: null,
-                'folder' => $kept->folder ?? $bookmark->folder,
-            ]);
+            if (! $kept->status && $bookmark->status) {
+                $kept->update(['status' => $bookmark->status]);
+            }
+            foreach (ProjectItem::where('itemable_type', self::class)->where('itemable_id', $bookmark->id)->get() as $item) {
+                $taken = ProjectItem::where('project_id', $item->project_id)->where('itemable_type', self::class)->where('itemable_id', $kept->id)->exists();
+                $taken ? $item->delete() : $item->update(['itemable_id' => $kept->id]);
+            }
             $bookmark->delete();
         }
+        NoteLink::moveToTarget($class, $sourceId, $targetId);
+        RecentView::moveToTarget($class, $sourceId, $targetId);
+        Follow::moveToTarget($class, $sourceId, $targetId);
     }
 }

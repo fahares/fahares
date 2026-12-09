@@ -1,0 +1,69 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "lb-beirut-usj",
+  "name": "کتابخانۀ شرقی دانشگاه سن ژوزف",
+  "city": "بیروت",
+  "country": "لبنان",
+  "full_name": "کتابخانۀ شرقی دانشگاه سن ژوزف"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "280",
+   "folios": 381,
+   "lines": 27,
+   "script_names": "نسخ",
+   "copy_date_raw": "1196ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4021",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4021",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4021",
+    "shelfmark": "280",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20969",
+    "author_key": "person_90068840",
+    "title": "Ibn al-Quff's commentary on the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Bibl. Or. de l'Université Saint-Joseph.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 6b; the beginning of each Book is as follows: Bk1: 6b; Bk2: 59a; Bk3: 134a; Bk4: 182b; Bk5: 256b; Bk6: 314b; Bk7: 347b."
+    ],
+    "bibliography": [
+     "Hamarneh, 1974, p. 153 Cheïkho, Louis, 1922, p. 403-4"
+    ],
+    "extent": "381 leaves (ff. 1a-381b)",
+    "layout": "One column with 27 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "This copy was completed in 1196 AH (1782 CE) by an unnamed copyist, see f. 372a.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط لابن القف الکرکی",
+    "author_name": "ابن القف الکرکی",
+    "language": "عربی",
+    "transliteration": "ibn-ul quff’s commentary on ṯe hippocratic aphorisms",
+    "key": "fihrist:work_20969",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}

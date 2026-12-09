@@ -68,6 +68,12 @@ return [
             'roles' => ['*'],
             'channels' => ['database' => true, 'mail' => true, 'webpush' => false, 'telegram' => false],
         ],
+        // The new results of the desk's saved searches and the news of its followed records (step 14.569)
+        'desk.follows' => [
+            'label' => 'تازه‌های جست‌وجوهای ذخیره‌شده و رکوردهایی که دنبال می‌کنم',
+            'roles' => ['*'],
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
+        ],
         // Letters between the staff and a user (backlog item 91)
         'suggestion.question' => [
             'label' => 'پرسش و پیام داور دربارۀ پیشنهادهای من',

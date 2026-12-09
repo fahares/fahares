@@ -1,0 +1,68 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-cambridge-ancient-india-iran-trust",
+  "name": "تراست هند و ایران باستان",
+  "city": "کمبریج",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ تراست هند و ایران باستان"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "AIIT Pers. 1.01",
+   "folios": 930,
+   "lines": 25,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1100ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_11855",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_11855",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_11855",
+    "shelfmark": "AIIT Pers. 1.01",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_273",
+    "author_key": "person_175393012",
+    "title": "Rawz̤at al-Ṣafāʼ",
+    "author": "Muḥammad ibn Khāvandshāh Mīr Khvānd, 1433–1498",
+    "language": "Persian",
+    "summary": "Volumes (daftars (دفتر)) 4-7 and the epilogue (khāṭimah), also known as the eighth volume of the Rawz̤at al-Ṣafāʼ, a general history from the creation of the world to the time of the author, by Muḥammad ibn Khāvandshāh (1433–1498), known as Mīr Khvānd. Daftar 7 and the epilogue were completed by his grandson, Khvānd Amīr.",
+    "notes": [
+     "The colophons are dated between 1689 and 1691 but were not completed in chronological order, reflecting the fact that they were formerly separate fascicles, perhaps of multiple copies, which are now bound together."
+    ],
+    "extent": "ff. i+930+i 319 193 215 112",
+    "foliation": "Every 10th leaf foliated in pencil. Each daftar is foliated separately in Persian: pp. 505, 383, 636 (with a gap between pp. 264 to 267), 247, and the khātimah is foliated separately in pencil: ff. 40.",
+    "layout": "25 lines per page.",
+    "hands": [
+     "Nastaʻlīq; copied in black ink, with headings in red."
+    ],
+    "binding": "Detached half-leather marbled board binding dating from the 19th century.",
+    "origin": "Copied between 1100 and 1103 AH (1689-1691) Thatta, Pakistan",
+    "provenance": [
+     "Belonged to Mutavassil Khān Bahādur in the 18th century. Acquired by Thomas Robinson, Archdeacon of Madras and presented by him to St. Augustine's College Canterbury."
+    ],
+    "acquisition": "Purchased by Sir Harold Walter Bailey (1899-1996).",
+    "source": "Based on Maria Szuppe's draft catalogue descriptions with modifications by Ursula Sims-Williams.",
+    "subjects": [
+     "Islamic Empire--History",
+     "World history--Early works to 1800"
+    ]
+   },
+   "work": {
+    "slug": "rawzat-os-safa-fi-sirat-el-anbiya-va-l-moluk-va-l-xolafa-v17-101",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

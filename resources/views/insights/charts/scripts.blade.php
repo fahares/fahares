@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 4. Scripts and languages --}}
 <x-ui.section title="سهم خطوط" id="scripts">
@@ -17,7 +17,7 @@
                         <span class="flex items-baseline gap-2">
                             <span class="text-ink group-hover:text-cinnabar transition">{{ $row['name'] }}</span>
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums">{{ Fa::num($row['count']) }} · {{ $pct(round($row['count'] * 100 / max(1, $s['counted']), 1)) }}</span>
+                            <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }} · {{ $pct(round($row['count'] * 100 / max(1, $s['counted']), 1)) }}</span>
                         </span>
                         <span class="mt-1 block h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                             <span class="block h-full bg-cinnabar/70 group-hover:bg-cinnabar rounded-full" style="width: max(2px, {{ round($row['count'] * 100 / max(1, $s['counted']), 2) }}%)"></span>
@@ -28,9 +28,9 @@
             @if($s['other'] > 0)
                 <li class="text-muted">
                     <span class="flex items-baseline gap-2">
-                        <span>سایر ({{ Fa::num($s['other_kinds']) }} گونه)</span>
+                        <span>سایر ({{ Num::num($s['other_kinds']) }} گونه)</span>
                         <span class="leader" aria-hidden="true"></span>
-                        <span class="text-xs tabular-nums">{{ Fa::num($s['other']) }} · {{ $pct(round($s['other'] * 100 / max(1, $s['counted']), 1)) }}</span>
+                        <span class="text-xs tabular-nums">{{ Num::num($s['other']) }} · {{ $pct(round($s['other'] * 100 / max(1, $s['counted']), 1)) }}</span>
                     </span>
                     <span class="mt-1 block h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                         <span class="block h-full bg-muted/60 rounded-full" style="width: max(2px, {{ round($s['other'] * 100 / max(1, $s['counted']), 2) }}%)"></span>
@@ -38,7 +38,7 @@
                 </li>
             @endif
         </ul>
-        <p class="mt-4 text-xs text-muted">بر پایۀ {{ Fa::num($s['counted']) }} نسخه، یعنی {{ $pct($s['coverage']) }} نسخه‌ها، که خطشان ثبت شده است.</p>
+        <p class="mt-4 text-xs text-muted">بر پایۀ {{ Num::num($s['counted']) }} نسخه، یعنی {{ $pct($s['coverage']) }} نسخه‌ها، که خطشان ثبت شده است.</p>
         @include('insights.explain', ['note' => $notes['scripts'], 'tables' => $tables['scripts']])
         @endif
     </x-ui.card>

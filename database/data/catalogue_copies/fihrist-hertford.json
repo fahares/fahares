@@ -1,0 +1,500 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-oxford-hertford-college",
+  "name": "کالج هرتفورد دانشگاه آکسفورد",
+  "city": "آکسفورد",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کالج هرتفورد دانشگاه آکسفورد"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS Hertford 30",
+   "folios": 308,
+   "lines": 15,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23020",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23020",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23020",
+    "shelfmark": "MS. Hertford 30",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A copy of the Qurʼān.",
+    "notes": [
+     "A complete copy."
+    ],
+    "extent": "ff. 308; first two and last two folios are blank. 186 110",
+    "layout": "One column throughout. Fols. 3b and 4a have seven lines of text each per page; otherwise fifteen lines per page; text box has been frame-ruled. 120 67",
+    "hands": [
+     "Script: Small Naskh in black ink. Chapter headings in white. Text is fully pointed. Recitation rules in red ink. Ten-verse markers are indicated by the word عشر in red ink, ḥizbs and half ḥizbs with نصفح and حزب in red, and each juzʾ with a different flowerburst and foliate design."
+    ],
+    "decoration": "Folios 3b and 4a decorated in gold and other colours with floral and foliate designs in blue, red, and pink. Verse endings are marked with gold roundels. Text boxes are in gold with red outlines.",
+    "binding": "Eastern binding in red leather over boards stamped with floral and foliate lozenge and corner pieces.",
+    "origin": "Undated.",
+    "provenance": [
+     "Fol. 308b contains a Latin (with a line in Greek) inscription written by J. W. Burgon, Dean of Chichester (d. 1888) and dated 3rd March 1869 when he donated this book to then Laudian Professor of Arabic at Oxford, Robert Gandell",
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Hertford College's Handlist of Manuscripts.",
+    "subjects": [
+     "Qurʼan--Manuscripts"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 31",
+   "folios": 199,
+   "lines": 14,
+   "incipit_text": "اجمعین اما بعد دعا گوی مسلمنان اضعف...",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23021",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23021",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23021",
+    "shelfmark": "MS. Hertford 31",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_7369",
+    "author_key": "person_118094804",
+    "title": "Majmūʻah-ʼi Khānī fī ghurrat al-maʻānī",
+    "author": "Kamāl Karīm Nāgūrī",
+    "language": "Persian, Arabic",
+    "summary": "A copy of Majmūʻah-ʼi Khānī fī ghurrat al-maʻānī [a sunnite legal work in Persian].",
+    "notes": [
+     "Incomplete at begining and end. Contains 50 chapters. The author quotes Ibn Kathīr's al-Bidāyah wa-al-nihāyah, and Abū Layth al-Samarqandī's Khizānat al-fiqh."
+    ],
+    "bibliography": [
+     "Ethé 2376"
+    ],
+    "extent": "ff. 199 [first two and last two leaves are flyleaves]. 198 120",
+    "layout": "One column throughout. 14 lines per page. 150 78",
+    "hands": [
+     "Script: Nastaʿlīq in black ink at beginning, changing to Shikastah towards the middle and end. Some rubrication of chapter headings and underlining in red ink."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 5 bands.",
+    "origin": "Undated.",
+    "provenance": [
+     "Stamp of Claud Martin.",
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Islamic law"
+    ]
+   },
+   "work": {
+    "slug": "مجموعه-خانی-75188",
+    "method": "fihrist_key",
+    "via_record": "manuscript_6607"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 32",
+   "folios": 115,
+   "lines": 12,
+   "script_names": "نستعلیق",
+   "incipit_text": "هزار شکر که بعد از طواف بیت الله // بنور روضۀ پیغمبرم فتاد نگاه",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23030",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23030",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23030",
+    "shelfmark": "MS. Hertford 32",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21479",
+    "author_key": "person_f6887",
+    "title": "Dīvān-i Nāṣiḥ",
+    "author": "Nāṣiḥ",
+    "language": "Persian",
+    "summary": "A copy of the Dīvān of Nāṣiḥ.",
+    "bibliography": [
+     "Ethé 2363"
+    ],
+    "extent": "ff. 115 229 130",
+    "layout": "Two columns. 12 lines per page. 135 70",
+    "hands": [
+     "Script: Small Nastaʿlīq."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 7 bands.",
+    "origin": "Undated.",
+    "provenance": [
+     "Seal of Ṣadr-i Jahān, A.H. 1167 = 1753-54.",
+     "Stamp of Claud Martin, d. 1800.",
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Persian poetry--1500-1796"
+    ]
+   },
+   "work": {
+    "title": "دیوان ناصح",
+    "author_name": "ناصح",
+    "language": "فارسی",
+    "transliteration": "dīvān-e nāseh",
+    "key": "fihrist:work_21479",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 33",
+   "folios": 52,
+   "lines": 11,
+   "script_names": "نستعلیق",
+   "incipit_text": "بعد از تقدیم حمد و ثنای فرد پادشاهی که پادشاهانرا پادشاهی بمحض قدرت اوست",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23031",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23031",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23031",
+    "shelfmark": "MS. Hertford 33",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21483",
+    "author_key": "person_f6899",
+    "title": "Kitāb-i Vaqāʼiʻ-i jang-i Aḥmad Shāh Abdālī bā Wiswās Rāw pesar-i Bālājī Rāw Bājīrāw va-Sidāshīvrāy ʻarf Bhaw kih dar sanah-ʼi yakhazār va yakṣad va haftād va chahār-i hijrī dar Hindūstān shudah dar haft juzʼ tamām ast",
+    "author": "Munshī Muḥammad Muḥsin al-Dīn",
+    "language": "Persian",
+    "summary": "An account of the war of Aḥmad Shāh Abdālī of the Durrānī Afghāns with Wiswās Rāw and other Marattah chiefs in A.H. 1174/1760-61.",
+    "notes": [
+     "An extract from the Aḥvāl-i jang-i Marhattah of ʻAlī Ibrāhīm Khān with additions by the compiler, who prepared the work for Governor-General of Banāras Charles Earl Cornwallis."
+    ],
+    "bibliography": [
+     "Ethé 2355"
+    ],
+    "extent": "ff. 52 244 146",
+    "layout": "One column; 11 lines per page. 175 95",
+    "hands": [
+     "Script: Nastaʿlīq."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 7 bands.",
+    "origin": "Undated.",
+    "provenance": [
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Maratha (Indic people)--History",
+     "India--History--18th century"
+    ]
+   },
+   "work": {
+    "title": "کتاب وقائع جنگ احمد شاه ابدالی با وسواس راو پسر بالاجی راو باجیراو و سداشیورای عرف بهاو که در سنۀ یکهزار و یکصد و هفتاد و چهار در هندوستان شده در هفت جزو تمام است",
+    "author_name": "منشی محمد محسن الدین",
+    "language": "فارسی",
+    "transliteration": "ketāb-e vaqā’e‘-e jang-e ahmad šāh abdālī bā vesvās rāv pesar-e bālājī rāv bājīrāv va-sedāšīvrāy ‘arf bhav keh dar sane-’e yaxazār va yaksad va haftād va čahār-e hejrī dar hendūstān šode dar haft joz’ tamām ast",
+    "key": "fihrist:work_21483",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 34",
+   "folios": 87,
+   "lines": 15,
+   "script_names": "نستعلیق",
+   "incipit_text": "بسم الله الرحمن الرجیم || فاتحه آرای کلام قدیم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23032",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23032",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23032",
+    "shelfmark": "MS. Hertford 34",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_10640",
+    "author_key": "person_f2983",
+    "title": "Maẓhar al-āthār",
+    "author": "Mīr Hāshimī Kirmānī",
+    "language": "Persian",
+    "summary": "A copy of Mīr Hāshimī Kirmānī's Maẓhar al-āthār.",
+    "bibliography": [
+     "Ethé 2367"
+    ],
+    "extent": "ff. 87 190 105",
+    "layout": "Two columns; 15 lines per page. 160 70",
+    "hands": [
+     "Script: Nastaʿlīq."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 7 bands.",
+    "origin": "Undated.",
+    "provenance": [
+     "Stamp of Claud Martin, d. 1800.",
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Persian poetry--1500-1796"
+    ]
+   },
+   "work": {
+    "slug": "mazhar-ol-asar-v30-81",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 35",
+   "folios": 148,
+   "lines": 15,
+   "script_names": "نستعلیق",
+   "incipit_text": "قل هو الله لامرء قد قال || من له الحمد دائما متوال",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23033",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23033",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23033",
+    "shelfmark": "MS. Hertford 35",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20075",
+    "author_key": "person_256108725",
+    "title": "Jām-i jam",
+    "author": "Awḥadī, Rukn al-Dīn, 1271 or 2-1337 or 8",
+    "language": "Persian",
+    "summary": "A copy of Awḥadī's Jām-i jam.",
+    "bibliography": [
+     "Ethé 2359"
+    ],
+    "extent": "ff. 148 197 108",
+    "layout": "Two columns; 15 lines per page. 160 70",
+    "hands": [
+     "Script: Nastaʿlīq."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 7 bands.",
+    "origin": "Undated.",
+    "provenance": [
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "jam-e-jam-v9-1334",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 36",
+   "folios": 61,
+   "lines": 17,
+   "incipit_text": "خداوندا غم خود ده دلم را || زعشق آسان نما هر مشکلم را",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23034",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23034",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23034",
+    "shelfmark": "MS. Hertford 36",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20471",
+    "author_key": "person_56260243",
+    "title": "Mihr u Māh",
+    "author": "ʻAqīl Khān-i Rāzī, d. 1696",
+    "language": "Persian",
+    "summary": "A copy of ʻAqīl Khān Rāzī's Mihr u Māh.",
+    "bibliography": [
+     "Ethé 2364"
+    ],
+    "extent": "ff. 61 219 117",
+    "layout": "Two columns; 17 lines per page. 160 70",
+    "hands": [
+     "Script: Nastaʿlīq and shikastah."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 7 bands.",
+    "origin": "Undated.",
+    "provenance": [
+     "Stamp of Claud Martin, d. 1800.",
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Persian poetry--1500-1796"
+    ]
+   },
+   "work": {
+    "slug": "قصة-منوهر-72198",
+    "method": "fihrist_key",
+    "via_record": "manuscript_15449"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 37",
+   "folios": 64,
+   "lines": 15,
+   "script_names": "نستعلیق",
+   "incipit_text": "بشنو از نی چون حکابت میکند",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23035",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23035",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23035",
+    "shelfmark": "MS. Hertford 37",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21482",
+    "author_key": "person_f6898",
+    "title": "Jawāhir al-laʼālī",
+    "author": "Abū Bakr Shāshī",
+    "language": "Persian",
+    "summary": "A copy of Abū Bakr Shāshī's Jawāhir al-laʼālī i.e. selections from Rūmī's Mathnawī.",
+    "notes": [
+     "Extracts from the Mathnawī of Rūmī."
+    ],
+    "bibliography": [
+     "Ethé 2358"
+    ],
+    "extent": "ff. 64 210 105",
+    "layout": "Two columns; 15 lines per page. 160 70",
+    "hands": [
+     "Script: Nastaʿlīq."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 7 bands.",
+    "origin": "Undated.",
+    "provenance": [
+     "Stamp of Claud Martin, d. 1800.",
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Persian poetry--747-1500"
+    ]
+   },
+   "work": {
+    "slug": "javaher-ol-laali-v11-153",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 38",
+   "folios": 52,
+   "lines": 11,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1212ق",
+   "incipit_text": "اخبار چبوتره مرقوم چهارم وپنجم محرم سنۀ ۱۲۱۲ هجری دیروز خبر رسید الخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23036",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23036",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23036",
+    "shelfmark": "MS. Hertford 38",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21481",
+    "author_key": "person_f6897",
+    "title": "Akhbār",
+    "author": "Laʻl Muḥammad Khān",
+    "language": "Persian",
+    "summary": "A collection of news reports from the prefecture of the town of Lucknow, A.H. 1212/1797-98.",
+    "bibliography": [
+     "Ethé 2356"
+    ],
+    "extent": "ff. 52 244 146",
+    "layout": "One column; 11 lines per page. 185 90",
+    "hands": [
+     "Script: Large Nastaʿlīq."
+    ],
+    "decoration": "No decoration.",
+    "binding": "19th-century Library binding of tan leather over boards. Spine has 7 bands.",
+    "origin": "Lucknow1212 1797-98",
+    "provenance": [
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Manuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953",
+    "subjects": [
+     "Persian letters"
+    ]
+   },
+   "work": {
+    "title": "اخبار",
+    "author_name": "لعل محمد خان",
+    "language": "فارسی",
+    "transliteration": "axbār",
+    "key": "fihrist:work_21481",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS Hertford 40",
+   "folios": 347,
+   "lines": 25,
+   "script_names": "نستعلیق",
+   "incipit_text": "ای همه در پرده نهان راز تو || بیخبر انجام زآغاز تو",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23037",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23037",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23037",
+    "shelfmark": "MS. Hertford 40",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_20880",
+    "author_key": "person_5150639",
+    "title": "Āʼīn-i Akbarī",
+    "author": "Abū al-Faz̤l ibn Mubārak, 1551-1602",
+    "language": "Persian",
+    "summary": "A copy of Āʼīn-i Akbarī by Abū al-Faz̤l ibn Mubārak, 1551-1602",
+    "extent": "ff. 347 390 258",
+    "layout": "One column; 25 lines per page. Text box ruled in red ink. 290 165",
+    "hands": [
+     "Script: Nastaʿlīq."
+    ],
+    "decoration": "No decoration.",
+    "binding": "Eastern binding of red leather over boards, stamped with floral mandorlas and lozenges as centre, corner, and edge pieces and gold borders.",
+    "origin": "Undated",
+    "provenance": [
+     "Library of Magdalene Hall, Oxford. [Fletcher Hayes, Interpreter].",
+     "Ex libris Colleg. Hertf. apud Oxon."
+    ],
+    "acquisition": "The Hertford College Manuscripts are on long-term deposit with the Bodleian Library.",
+    "source": "Born digital, with reference to Hertford College's Handlist of Manuscripts.",
+    "subjects": [
+     "Akbar Shah",
+     "India--History--1526-1765",
+     "Mogul Empire--Kings and rulers--Biography",
+     "Mogul Empire--History"
+    ]
+   },
+   "work": {
+    "slug": "tarix-e-akbari-v6-1281",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

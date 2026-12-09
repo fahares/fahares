@@ -4,7 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Bookmark;
 use App\Models\FieldSuggestion;
+use App\Models\Follow;
 use App\Models\MessageThread;
+use App\Models\Note;
+use App\Models\NoteLink;
+use App\Models\Project;
+use App\Models\RecentView;
+use App\Models\SavedSearch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -14,37 +20,145 @@ use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * The user's «میز کار» (step 14.551, backlog item 101): the records and source pages they bookmarked, with a private
- * note and a folder, and a summary of their suggestions, letters and notifications. The record pages' button
- * (`x-bookmark`) adds and removes a bookmark here without reloading the page.
+ * The user's «میز کار» (step 14.551, backlog item 101): four tabs, their notes (step 14.561, `NotesController`), the
+ * records and source pages they bookmarked, with a status, their projects (step 14.564, `ProjectsController`) and the
+ * records they opened lately; above them a summary of
+ * their suggestions, letters and notifications. The record pages' button (`x-bookmark`) adds and removes a bookmark
+ * here without reloading the page.
  */
 class DeskController extends Controller
 {
     public function index(Request $request)
     {
         $user = $request->user();
-        $query = $this->filtered($request);
-        $sort = $request->query('sort') === 'title' ? 'title' : 'new';
-        $bookmarks = ($sort === 'title' ? $query->orderBy('title') : $query->latest('id'))->paginate(50)->withQueryString();
-        $this->loadRecords($bookmarks->getCollection());
+        $tab = $request->query('tab');
+        if (! in_array($tab, ['notes', 'bookmarks', 'projects', 'follows', 'recent'], true)) {
+            $tab = $request->hasAny(['type', 'project', 'status', 'sort']) ? 'bookmarks' : 'notes';
+        }
 
         $counts = Bookmark::where('user_id', $user->id)
             ->select('bookmarkable_type', DB::raw('page > 0 as paged'), DB::raw('count(*) as n'))
             ->groupBy('bookmarkable_type', DB::raw('page > 0'))->get()
             ->mapWithKeys(fn ($row) => [Bookmark::typeOf(new $row->bookmarkable_type, $row->paged ? 1 : 0) => (int) $row->n]);
 
-        return view('my.desk', [
-            'bookmarks' => $bookmarks,
+        $view = [
+            'tab' => $tab,
             'counts' => $counts,
             'total' => $counts->sum(),
-            'folders' => $this->folderNames($user->id),
-            'filters' => ['type' => $request->query('type'), 'folder' => $request->query('folder'), 'q' => $request->query('q'), 'sort' => $sort],
+            'noteTotal' => Note::where('user_id', $user->id)->count(),
+            'recentTotal' => RecentView::where('user_id', $user->id)->count(),
+            'projectTotal' => Project::where('user_id', $user->id)->count(),
+            'followTotal' => SavedSearch::where('user_id', $user->id)->count() + Follow::where('user_id', $user->id)->count(),
+            'filters' => ['type' => $request->query('type'), 'project' => $request->query('project'), 'status' => $request->query('status'),
+                'q' => $request->query('q'), 'sort' => $request->query('sort') === 'title' ? 'title' : 'new'],
             'summary' => [
                 'pending' => FieldSuggestion::where('user_id', $user->id)->where('status', 'pending')->count(),
                 'messages' => MessageThread::where('user_id', $user->id)->unreadByUser()->count(),
                 'notifications' => $user->unreadNotifications()->count(),
             ],
-        ]);
+        ];
+
+        return view('my.desk', $view + match ($tab) {
+            'notes' => $this->notesTab($request),
+            'bookmarks' => $this->bookmarksTab($request),
+            'projects' => $this->projectsTab($request),
+            'follows' => $this->followsTab($request),
+            'recent' => $this->recentTab($request),
+        });
+    }
+
+    private function notesTab(Request $request): array
+    {
+        $query = Note::where('user_id', $request->user()->id);
+        if (($q = trim((string) $request->query('q'))) !== '') {
+            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $query->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('body', 'like', $like)
+                ->orWhereHas('links', fn ($l) => $l->where('title', 'like', $like)));
+        }
+        $notes = $query->orderByDesc('pinned')->latest('updated_at')->latest('id')->paginate(30)->withQueryString();
+        NotesController::loadLinks($notes->getCollection());
+
+        return ['notes' => $notes];
+    }
+
+    private function bookmarksTab(Request $request): array
+    {
+        $user = $request->user();
+        $query = $this->filtered($request);
+        $bookmarks = ($request->query('sort') === 'title' ? $query->orderBy('title') : $query->latest('id'))->paginate(50)->withQueryString();
+        $this->loadRecords($bookmarks->getCollection());
+
+        // how many of the user's notes each bookmarked record has, in one query
+        $noteCounts = $bookmarks->isEmpty() ? collect() : NoteLink::where('user_id', $user->id)
+            ->whereIn('linkable_id', $bookmarks->pluck('bookmarkable_id')->unique())
+            ->select('linkable_type', 'linkable_id', 'page', DB::raw('count(*) as n'))
+            ->groupBy('linkable_type', 'linkable_id', 'page')->get()
+            ->mapWithKeys(fn ($r) => [$r->linkable_type . ':' . $r->linkable_id . ':' . $r->page => (int) $r->n]);
+
+        return [
+            'bookmarks' => $bookmarks,
+            'projects' => Project::where('user_id', $user->id)->orderBy('title')->get(['id', 'title']),
+            'inProjects' => Project::forItems(Bookmark::class, $bookmarks->pluck('id')),
+            'noteCounts' => $noteCounts,
+            'statuses' => Bookmark::STATUSES,
+        ];
+    }
+
+    private function projectsTab(Request $request): array
+    {
+        $projects = Project::where('user_id', $request->user()->id)->withCount('items')->latest('updated_at')->get();
+
+        return ['projectList' => $projects];
+    }
+
+    /**
+     * The saved searches, each with the first of its new results, and the followed records with their news
+     * (step 14.569). The new results of all searches are loaded with one query per kind of record.
+     */
+    private function followsTab(Request $request): array
+    {
+        $user = $request->user();
+        $searches = SavedSearch::where('user_id', $user->id)->latest('id')->get();
+        $wanted = [];
+        foreach ($searches as $search) {
+            $search->shownIds = array_slice($search->new_ids ?? [], 0, 10);
+            $wanted[$search->model()] = array_merge($wanted[$search->model()] ?? [], $search->shownIds);
+        }
+        $records = [];
+        $loads = Bookmark::eagerLoads();
+        foreach ($wanted as $class => $ids) {
+            $records[$class] = $ids ? $class::with($loads[$class] ?? [])->whereIn('id', array_unique($ids))->get()->keyBy('id') : collect();
+        }
+        foreach ($searches as $search) {
+            $search->newRows = collect($search->shownIds)->map(fn ($id) => Bookmark::describe($records[$search->model()][$id] ?? null))->filter()->values();
+        }
+
+        $follows = Follow::where('user_id', $user->id)->latest('id')->get();
+        $follows->load(['followable' => fn (MorphTo $morph) => $morph->morphWith(Bookmark::eagerLoads())]);
+        foreach ($follows as $follow) {
+            $follow->row = Bookmark::describe($follow->followable);
+        }
+
+        return ['searches' => $searches, 'follows' => $follows->filter(fn ($f) => $f->row)->sortByDesc(fn ($f) => (bool) $f->news)->values()];
+    }
+
+    private function recentTab(Request $request): array
+    {
+        $views = RecentView::where('user_id', $request->user()->id)->latest('viewed_at')->latest('id')->limit(100)->get();
+        $views->load(['viewable' => fn (MorphTo $morph) => $morph->morphWith(Bookmark::eagerLoads())]);
+        foreach ($views as $view) {
+            $view->row = Bookmark::describe($view->viewable, $view->page);
+        }
+
+        return ['views' => $views->filter(fn ($v) => $v->row)->values()];
+    }
+
+    /** Forgets the user's recent views. */
+    public function clearRecent(Request $request)
+    {
+        RecentView::where('user_id', $request->user()->id)->delete();
+
+        return redirect()->route('desk', ['tab' => 'recent']);
     }
 
     /** The desk's list as a CSV, with the filters the page has. */
@@ -52,14 +166,16 @@ class DeskController extends Controller
     {
         $bookmarks = $this->filtered($request)->latest('id')->limit(5000)->get();
         $this->loadRecords($bookmarks);
+        $projects = Project::forItems(Bookmark::class, $bookmarks->pluck('id'));
 
-        return response()->streamDownload(function () use ($bookmarks) {
+        return response()->streamDownload(function () use ($bookmarks, $projects) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['نوع', 'عنوان', 'شناسایی', 'نشانی', 'پوشه', 'یادداشت', 'تاریخ نشان']);
+            fputcsv($out, ['نوع', 'عنوان', 'شناسایی', 'نشانی', 'وضعیت', 'پروژه‌ها', 'تاریخ نشان']);
             foreach ($bookmarks as $b) {
                 fputcsv($out, [Bookmark::TYPES[$b->type()][1], $b->row['title'] ?? $b->title, $b->row['sub'] ?? '', $b->row['url'] ?? '',
-                    $b->folder, $b->note, \App\Support\Jalali::format($b->created_at, 'long')]);
+                    Bookmark::STATUSES[$b->status] ?? '', implode('، ', array_column($projects[$b->id] ?? [], 'title')),
+                    \App\Support\Jalali::format($b->created_at, 'long')]);
             }
             fclose($out);
         }, 'fahares-desk.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
@@ -88,11 +204,8 @@ class DeskController extends Controller
     public function update(Request $request, Bookmark $bookmark): JsonResponse
     {
         abort_unless($bookmark->user_id === $request->user()->id, 404);
-        $data = $request->validate(['note' => 'nullable|string|max:2000', 'folder' => 'nullable|string|max:80']);
-        $bookmark->update([
-            'note' => trim((string) ($data['note'] ?? '')) ?: null,
-            'folder' => trim(preg_replace('/\s+/u', ' ', (string) ($data['folder'] ?? ''))) ?: null,
-        ]);
+        $data = $request->validate(['status' => 'nullable|string|in:' . implode(',', array_keys(Bookmark::STATUSES))]);
+        $bookmark->update(['status' => $data['status'] ?? null]);
 
         return $this->json($bookmark);
     }
@@ -103,12 +216,6 @@ class DeskController extends Controller
         $bookmark->delete();
 
         return response()->json(['on' => false]);
-    }
-
-    /** The user's folder names, for the button's folder field. */
-    public function folders(Request $request): JsonResponse
-    {
-        return response()->json($this->folderNames($request->user()->id));
     }
 
     /**
@@ -132,12 +239,19 @@ class DeskController extends Controller
         if (isset(Bookmark::TYPES[$type = (string) $request->query('type')])) {
             $query->ofType($type);
         }
-        if (($folder = (string) $request->query('folder')) !== '') {
-            $folder === '-' ? $query->whereNull('folder') : $query->where('folder', $folder);
+        if (($project = (string) $request->query('project')) !== '') {
+            $inSome = fn ($q) => $q->select('itemable_id')->from('project_items')->where('itemable_type', Bookmark::class)
+                ->when($project !== '-', fn ($w) => $w->where('project_id', (int) $project));
+            $project === '-' ? $query->whereNotIn('id', $inSome) : $query->whereIn('id', $inSome);
+        }
+        if (isset(Bookmark::STATUSES[$status = (string) $request->query('status')])) {
+            $query->where('status', $status);
+        } elseif ($status === '-') {
+            $query->whereNull('status');
         }
         if (($q = trim((string) $request->query('q'))) !== '') {
             $like = '%' . addcslashes($q, '%_\\') . '%';
-            $query->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('note', 'like', $like));
+            $query->where('title', 'like', $like);
         }
 
         return $query;
@@ -156,18 +270,12 @@ class DeskController extends Controller
         }
     }
 
-    private function folderNames(int $userId): array
-    {
-        return Bookmark::where('user_id', $userId)->whereNotNull('folder')->distinct()->orderBy('folder')->pluck('folder')->all();
-    }
-
     private function json(Bookmark $bookmark): JsonResponse
     {
         return response()->json([
             'on' => true,
             'id' => $bookmark->id,
-            'note' => $bookmark->note,
-            'folder' => $bookmark->folder,
+            'status' => $bookmark->status,
             'update' => route('desk.bookmarks.update', $bookmark),
         ]);
     }

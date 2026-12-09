@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('title', $cataloger->display_name . ' | کارنامه فهرست‌نگاری نسخ خطی')
-@section('meta_description', 'شناسنامه، بیوگرافی و کارنامه فهرست‌نگاری ' . $cataloger->display_name . ' مشتمل بر مجلدات فهارس و ' . \App\Support\Fa::num($cataloger->manuscripts_count) . ' نسخه خطی توصیف‌شده در پایگاه فهارس')
+@section('meta_description', 'شناسنامه، بیوگرافی و کارنامه فهرست‌نگاری ' . $cataloger->display_name . ' مشتمل بر مجلدات فهارس و ' . \App\Support\Num::num($cataloger->manuscripts_count) . ' نسخه خطی توصیف‌شده در پایگاه فهارس')
 
 @section('content')
 @php
     // Volumes first; manuscripts when there are no volumes or the reader is paging through manuscripts
     $defaultTab = (($volumes->isEmpty() && $references->isEmpty()) || request()->filled('manuscripts_page')) ? 'manuscripts' : 'volumes';
 @endphp
-@php use App\Support\Fa; @endphp
+@php use App\Support\Num; @endphp
 <div x-data="{ activeTab: '{{ $defaultTab }}' }" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <nav class="flex items-center gap-2 text-xs text-muted" aria-label="مسیر">
@@ -37,7 +37,7 @@
             $edit = fn (array $columns, ?string $label = null) => \App\Support\EditMode::editor('cataloger', $cataloger, $columns, $label);
         @endphp
         <p class="text-base text-muted" @unless($cataloger->life_years_text) x-show="$store.edit.on" x-cloak @endunless data-cataloger-years>
-            {{ $cataloger->life_years_text ? Fa::digits($cataloger->life_years_text) : 'سال‌های زندگی: ثبت نشده' }}
+            {{ $cataloger->life_years_text ? Num::digits($cataloger->life_years_text) : 'سال‌های زندگی: ثبت نشده' }}
             <x-edit.pencil :editor="$edit(['birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri'], 'سال‌های زندگی')" />
         </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
@@ -59,17 +59,17 @@
             <x-ui.card :framed="true">
                 <div class="grid {{ $cataloger->supervised_count ? 'grid-cols-3' : 'grid-cols-2' }} gap-2 text-center">
                     <div>
-                        <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Fa::num($cataloger->manuscripts_count) }}</div>
+                        <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Num::num($cataloger->manuscripts_count) }}</div>
                         <div class="text-xs text-muted">نسخۀ فهرست‌شده</div>
                     </div>
                     <div>
-                        <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Fa::num($cataloger->volumes_count) }}</div>
+                        <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Num::num($cataloger->volumes_count) }}</div>
                         <div class="text-xs text-muted">مجلد فهرست</div>
                     </div>
                     {{-- the copies of the volumes with parts they edited, apart from those they catalogued (step 13.150) --}}
                     @if($cataloger->supervised_count)
                         <div data-cataloger-supervised>
-                            <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Fa::num($cataloger->supervised_count) }}</div>
+                            <div class="font-naskh text-2xl font-bold text-cinnabar tabular-nums">{{ Num::num($cataloger->supervised_count) }}</div>
                             <div class="text-xs text-muted">نسخه زیر نظر</div>
                         </div>
                     @endif
@@ -151,11 +151,11 @@
             <div class="inline-flex border border-line-strong rounded-sm overflow-hidden text-sm" role="tablist">
                 <button type="button" role="tab" @click="activeTab = 'volumes'" :aria-selected="activeTab === 'volumes'"
                     :class="activeTab === 'volumes' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'" class="px-4 py-1.5 transition cursor-pointer">
-                    فهرست‌ها <span class="tabular-nums">{{ Fa::num($catalogues->count() + $references->count()) }}</span>
+                    فهرست‌ها <span class="tabular-nums">{{ Num::num($catalogues->count() + $references->count()) }}</span>
                 </button>
                 <button type="button" role="tab" @click="activeTab = 'manuscripts'" :aria-selected="activeTab === 'manuscripts'"
                     :class="activeTab === 'manuscripts' ? 'bg-ink text-paper' : 'text-muted hover:text-ink'" class="px-4 py-1.5 transition cursor-pointer border-s border-line-strong">
-                    نسخه‌های فهرست‌شده <span class="tabular-nums">{{ Fa::num($manuscripts->total()) }}</span>
+                    نسخه‌های فهرست‌شده <span class="tabular-nums">{{ Num::num($manuscripts->total()) }}</span>
                 </button>
             </div>
 
@@ -181,8 +181,8 @@
                                     <span class="text-[11px] text-muted leading-5">
                                         @if($first->library){{ $first->library->display_name }}@endif
                                         {{-- a book in one volume says none --}}
-                                @if($numbers->isNotEmpty() && ! ($numbers->count() === 1 && in_array($numbers[0], ['1', 'اول'], true) && ($source->volumes_count ?? 1) <= 1))· {{ $numbers->count() > 1 ? 'جلدهای ' : 'جلد ' }}{{ Fa::digits($numbers->implode('، ')) }}@endif
-                                        @if($years->isNotEmpty())· {{ Fa::digits($years->implode('، ')) }}@endif
+                                @if($numbers->isNotEmpty() && ! ($numbers->count() === 1 && in_array($numbers[0], ['1', 'اول'], true) && ($source->volumes_count ?? 1) <= 1))· {{ $numbers->count() > 1 ? 'جلدهای ' : 'جلد ' }}{{ Num::digits($numbers->implode('، ')) }}@endif
+                                        @if($years->isNotEmpty())· {{ Num::digits($years->implode('، ')) }}@endif
                                     </span>
                                 @if($cat['linked'])</a>@else</div>@endif
                             </li>
@@ -194,8 +194,8 @@
                             <ul class="divide-y divide-line border-y border-line" data-cataloger-parts>
                                 @foreach($parts as $part)
                                     <li class="py-2.5 text-sm" data-cataloger-part>
-                                        <span class="font-bold text-ink">{{ Fa::digits($part->title) }}</span>
-                                        <span class="text-xs text-muted">· {{ Fa::digits($part->volume->title) }}@if($part->pages_text) · {{ Fa::digits($part->pages_text) }}@endif @if($part->manuscripts_count) · {{ Fa::num($part->manuscripts_count) }} نسخه @endif</span>
+                                        <span class="font-bold text-ink">{{ Num::digits($part->title) }}</span>
+                                        <span class="text-xs text-muted">· {{ Num::digits($part->volume->title) }}@if($part->pages_text) · {{ Num::digits($part->pages_text) }}@endif @if($part->manuscripts_count) · {{ Num::num($part->manuscripts_count) }} نسخه @endif</span>
                                     </li>
                                 @endforeach
                             </ul>
@@ -213,7 +213,7 @@
                                         <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $source->title }}</span>
                                         <span class="text-[11px] text-muted leading-5">
                                             {{ \App\Models\Source::KIND_LABELS[$source->kind] ?? 'منبع' }}
-                                            @if(($source->volumes_count ?? 1) > 1)· {{ Fa::num($source->volumes_count) }} جلد@endif
+                                            @if(($source->volumes_count ?? 1) > 1)· {{ Num::num($source->volumes_count) }} جلد@endif
                                         </span>
                                     </a>
                                 </li>
@@ -237,7 +237,7 @@
                                     <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted mt-0.5">
                                         <span>از {{ $m->work?->effective_author?->name ?? 'ناشناخته' }}</span>
                                         <span class="text-ink" title="{{ $m->libraryRecord?->display_name }}">{{ $m->libraryRecord?->short_name ?? $m->library }}</span>
-                                        @if($m->shelfmark)<span>شمارۀ <span dir="ltr">{{ Fa::digits($m->shelfmark) }}</span></span>@endif
+                                        @if($m->shelfmark)<span>شمارۀ <span dir="ltr">{{ Num::digits($m->shelfmark) }}</span></span>@endif
                                         @if($place)<span>{{ $place->cardLabel($m) }}</span>@endif
                                     </div>
                                 </div>

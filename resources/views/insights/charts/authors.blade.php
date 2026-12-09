@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 1b. Authors by death and works by composition --}}
 <x-ui.section title="پدیدآورندگان و آثار در گذر سده‌ها" id="authors">
@@ -24,8 +24,8 @@
             @include('insights.century-bars', ['rows' => $a['centuries'], 'unit' => 'مؤلف', 'label' => 'شمار مؤلفان در هر سده',
                 'href' => fn ($c) => $search('authors', ['role' => 'author', 'death_century' => $c])])
             <p class="mt-5 text-xs text-muted leading-relaxed">
-                بر پایۀ {{ Fa::num($a['counted']) }} مؤلف، یعنی {{ $pct($a['coverage']) }} از {{ Fa::num($a['total']) }} مؤلف، که تاریخ وفاتشان ثبت شده است:
-                {{ Fa::num($a['exact']) }} با سال معین و {{ Fa::num($a['range']) }} تنها با سده.
+                بر پایۀ {{ Num::num($a['counted']) }} مؤلف، یعنی {{ $pct($a['coverage']) }} از {{ Num::num($a['total']) }} مؤلف، که تاریخ وفاتشان ثبت شده است:
+                {{ Num::num($a['exact']) }} با سال معین و {{ Num::num($a['range']) }} تنها با سده.
                 @include('insights.doubtful-note', ['layers' => $a, 'unit' => 'مؤلف', 'what' => 'سال وفاتشان'])
             </p>
             @include('insights.explain', ['note' => $notes['authors'], 'tables' => $tables['authors']])
@@ -38,7 +38,7 @@
             @if($w['estimated_shown'] > 0)
                 <label class="inline-flex items-center gap-2 text-xs text-ink mb-4 cursor-pointer">
                     <input type="checkbox" x-model="estimates" class="accent-cinnabar" data-insights-estimates-switch>
-                    <span>با تاریخ‌های تخمینی ({{ Fa::num($w['estimated']) }} اثر)</span>
+                    <span>با تاریخ‌های تخمینی ({{ Num::num($w['estimated']) }} اثر)</span>
                 </label>
                 <div x-show="estimates">
                     @include('insights.century-bars', ['rows' => $w['centuries'], 'unit' => 'اثر', 'label' => 'شمار آثار در هر سده، با تاریخ‌های تخمینی', 'estimated' => true,
@@ -50,12 +50,12 @@
                     'href' => fn ($c) => $search('works', ['century' => $c])])
             </div>
             <p class="mt-5 text-xs text-muted leading-relaxed">
-                بر پایۀ {{ Fa::num($w['counted']) }} اثر، یعنی تنها {{ $pct($w['coverage']) }} آثار، که تاریخ تألیفشان ثبت شده است.
+                بر پایۀ {{ Num::num($w['counted']) }} اثر، یعنی تنها {{ $pct($w['coverage']) }} آثار، که تاریخ تألیفشان ثبت شده است.
                 @if($w['estimated_shown'] > 0)
-                    لایۀ هاشورخوردۀ «تخمینی» {{ Fa::num($w['estimated']) }} اثر بی تاریخ را می‌افزاید که سامانۀ تخمین تاریخ آن‌ها را در بازه‌ای تا {{ Fa::digits(\App\Support\DateEstimates\EstimateText::MAX_SPAN) }} سال جا داده است؛ با آن‌ها نمودار {{ $pct($w['with_estimates_coverage']) }} آثار را دربر دارد. اثری که بازۀ تخمینش دو سده را می‌پوشاند، به نسبت سال‌ها میان آن دو پخش شده است.
+                    لایۀ هاشورخوردۀ «تخمینی» {{ Num::num($w['estimated']) }} اثر بی تاریخ را می‌افزاید که سامانۀ تخمین تاریخ آن‌ها را در بازه‌ای تا {{ Num::digits(\App\Support\DateEstimates\EstimateText::MAX_SPAN) }} سال جا داده است؛ با آن‌ها نمودار {{ $pct($w['with_estimates_coverage']) }} آثار را دربر دارد. اثری که بازۀ تخمینش دو سده را می‌پوشاند، به نسبت سال‌ها میان آن دو پخش شده است.
                 @endif
                 @include('insights.doubtful-note', ['layers' => $w, 'unit' => 'اثر', 'what' => 'تاریخ تألیفشان'])
-                @if($w['open'] > 0){{ Fa::num($w['open']) }} اثر با بازۀ باز («پیش از …») جدا شمرده شده است.@endif
+                @if($w['open'] > 0){{ Num::num($w['open']) }} اثر با بازۀ باز («پیش از …») جدا شمرده شده است.@endif
                 جست‌وجوی هر سده، آثاری را هم که تاریخ تألیف ندارند به سدۀ وفات مؤلفشان می‌آورد.
             </p>
             @include('insights.explain', ['note' => $notes['works'], 'tables' => $tables['works']])

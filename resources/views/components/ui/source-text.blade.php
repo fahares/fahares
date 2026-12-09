@@ -32,19 +32,19 @@
                  site, which is the entry's own page where the source has entries and the whole page's text otherwise --}}
             @if($viewer)
                 @if($image)
-                    <x-ui.btn size="sm" x-on:click="leaf = ! leaf" x-bind:aria-expanded="leaf" x-bind:class="leaf && 'border-cinnabar text-cinnabar'" data-leaf-toggle>تصویر برگه</x-ui.btn>
+                    <x-ui.btn size="sm" x-on:click="leaf = ! leaf" x-bind:aria-expanded="leaf" x-bind:class="leaf && 'border-cinnabar text-cinnabar'" data-leaf-toggle>{{ __('تصویر برگه') }}</x-ui.btn>
                 @else
-                    <x-ui.btn size="sm" x-on:click="{{ $viewer }}">تصویر برگه</x-ui.btn>
+                    <x-ui.btn size="sm" x-on:click="{{ $viewer }}">{{ __('تصویر برگه') }}</x-ui.btn>
                 @endif
             @endif
             @if($link)
-                <x-ui.btn size="sm" href="{{ $link }}" title="صفحۀ همین مدخل در منبع">متن در منبع</x-ui.btn>
+                <x-ui.btn size="sm" href="{{ $link }}" title="{{ __('صفحۀ همین مدخل در منبع') }}">{{ __('متن در منبع') }}</x-ui.btn>
             @elseif($page)
-                <x-ui.btn size="sm" href="{{ $page }}" data-page-text title="متن کامل همین صفحۀ منبع">متن در منبع</x-ui.btn>
+                <x-ui.btn size="sm" href="{{ $page }}" data-page-text title="{{ __('متن کامل همین صفحۀ منبع') }}">{{ __('متن در منبع') }}</x-ui.btn>
             @endif
-            <x-ui.btn size="sm" title="رونوشت متن" aria-label="رونوشت متن" x-on:click="navigator.clipboard.writeText([...$refs.text.querySelectorAll('[data-copy]')].map(e => e.innerText.trim()).join('\n\n') || $refs.text.innerText.trim()); copied = true; setTimeout(() => copied = false, 2500)">
+            <x-ui.btn size="sm" title="{{ __('رونوشت متن') }}" aria-label="{{ __('رونوشت متن') }}" x-on:click="navigator.clipboard.writeText([...$refs.text.querySelectorAll('[data-copy]')].map(e => e.innerText.trim()).join('\n\n') || $refs.text.innerText.trim()); copied = true; setTimeout(() => copied = false, 2500)">
                 <svg x-show="!copied" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                <span x-show="copied" x-cloak class="text-emerald-600">رونوشت شد</span>
+                <span x-show="copied" x-cloak class="text-emerald-600">{{ __('رونوشت شد') }}</span>
             </x-ui.btn>
         </div>
     </div>
@@ -52,12 +52,12 @@
         {{-- The printed leaf over its text (step 14.157): loaded when first opened; the viewer turns the pages --}}
         <template x-if="leaf">
             <figure class="m-0 mb-3 border border-line bg-white" data-leaf>
-                <img src="{{ $image }}" alt="تصویر برگۀ {{ $title }}@if($address)، {{ $address }}@endif" class="block w-full h-auto cursor-zoom-in" x-on:click="{{ $viewer }}">
+                <img src="{{ $image }}" alt="{{ __('تصویر برگۀ :title', ['title' => $title]) }}@if($address)، {{ $address }}@endif" class="block w-full h-auto cursor-zoom-in" x-on:click="{{ $viewer }}">
                 <figcaption class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-t border-line bg-surface text-xs text-muted">
                     <span>{{ $title }}@if($address)، {{ $address }}@endif</span>
                     <span class="flex gap-2">
-                        <x-ui.btn size="sm" x-on:click="{{ $viewer }}">بزرگ‌نمایی و ورق‌زدن</x-ui.btn>
-                        <x-ui.btn size="sm" variant="ghost" x-on:click="leaf = false">بستن تصویر</x-ui.btn>
+                        <x-ui.btn size="sm" x-on:click="{{ $viewer }}">{{ __('بزرگ‌نمایی و ورق‌زدن') }}</x-ui.btn>
+                        <x-ui.btn size="sm" variant="ghost" x-on:click="leaf = false">{{ __('بستن تصویر') }}</x-ui.btn>
                     </span>
                 </figcaption>
             </figure>
@@ -68,7 +68,7 @@
              class="p-4 sm:p-5 bg-surface border border-line text-[13px] sm:text-sm text-ink leading-loose text-right">{{ $slot }}</div>
         @if($collapsible)
             <div x-show="! open" class="absolute inset-x-px bottom-px h-20 bg-gradient-to-t from-surface to-transparent flex items-end justify-center pb-2">
-                <button type="button" @click="open = true" class="text-xs font-semibold text-cinnabar hover:underline cursor-pointer">نمایش کامل متن</button>
+                <button type="button" @click="open = true" class="text-xs font-semibold text-cinnabar hover:underline cursor-pointer">{{ __('نمایش کامل متن') }}</button>
             </div>
         @endif
     </div>

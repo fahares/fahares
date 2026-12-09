@@ -1,0 +1,63 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "ca-montreal-mcgill",
+  "name": "دانشگاه مک‌گیل",
+  "city": "مونترال",
+  "country": "کانادا",
+  "full_name": "کتابخانۀ دانشگاه مک‌گیل"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "OL 7785/66",
+   "folios": 126,
+   "lines": 21,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4051",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4051",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4051",
+    "shelfmark": "OL 7785/66",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in McGill University.",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1a; the beginning of each Book is as follows: Bk1: 2a; Bk 2: 18b; Bk 3: 37a; Bk 4: 50a; Bk 5: 73a; Bk 6: 93a; Bk 7: 114a."
+    ],
+    "bibliography": [
+     "Arabic manuscripts in the libraries of McGill University: Union catalogue Arabic manuscripts in the libraries of McGill University, Adam Gacek, Montreal: McGill University Libraries. 1991. Entry no. 207, p. 184."
+    ],
+    "extent": "126 leaves (ff. 1a-126b)",
+    "layout": "One column with 21 lines per page. The beginning of each lemma and the beginning of each commentary are in rubric.",
+    "hands": [
+     "The text is written in naskh (“an old Syrian hand”)."
+    ],
+    "origin": "The copy is unnamed and undated. Gacek estimates the date of copying as 13 CE.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

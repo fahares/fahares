@@ -1,0 +1,65 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "tr-istanbul-university",
+  "name": "کتابخانۀ دانشگاه استانبول",
+  "city": "استانبول",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ نسخه‌های نادر دانشگاه استانبول"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "A4723",
+   "folios": 30,
+   "lines": 17,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4037",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4037",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4037",
+    "shelfmark": "A4723",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7773",
+    "author_key": "person_19690624",
+    "title": "Arabic Translation of the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains a translation of the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Istanbul University.",
+     "The introduction begins on p. 2. The beginning of each Book is as follows: Bk 1: 1b; Bk 2: 5a; Bk 3: 8b; Bk 4: 12a; Bk 5: 18a; Bk 6: 23b; Bk 7: 27b.",
+     "The copy is unnamed and undated."
+    ],
+    "extent": "30 leaves (ff. 1a-30b)",
+    "layout": "One column with 17 lines",
+    "hands": [
+     "The text is written in naskh.The beginning of each lemma is in rubric."
+    ],
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "فصول أبقراط",
+    "author_name": "حنین بن إسحق",
+    "language": "عربی",
+    "transliteration": "arabic translation of ṯe hippocratic aphorisms",
+    "key": "fihrist:work_7773",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  }
+ ]
+}

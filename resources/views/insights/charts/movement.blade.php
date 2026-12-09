@@ -1,6 +1,6 @@
 @php
-    use App\Support\Fa;
-    use App\Support\Jalali;
+    use App\Support\Num;
+    use App\Support\LocalDate;
 @endphp
 {{-- 2b. From the place of copying to the present library --}}
 <x-ui.section title="از محل کتابت تا کتابخانۀ امروز" id="movement">
@@ -66,7 +66,7 @@
             </ul>
         </div>
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Fa::num($mv['mapped']) }} نسخه که محل کتابتشان به یکی از شهرهای نقشه رسید و کتابخانه‌شان شهر دارد.
+            بر پایۀ {{ Num::num($mv['mapped']) }} نسخه که محل کتابتشان به یکی از شهرهای نقشه رسید و کتابخانه‌شان شهر دارد.
             {{ $pct($mv['stayed_share']) }} آن‌ها امروز در همان شهری‌اند که کتابت شده‌اند.
             شهر امروز، شهر کتابخانۀ دارندۀ نسخه است.
         </p>

@@ -465,8 +465,8 @@ class BibliographyLinksTest extends TestCase
         $cites = fn (string $text) => array_map(fn ($s) => [$s['text'], $s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
             array_values(array_filter(BibliographyLinks::inProse($text, 'fankha'), fn ($s) => isset($s['cite']))));
 
-        // Fankha vol. 1 p. 94: the books the site lacks around it stay plain
-        $this->assertSame([['1902/3', 'monzavi-nuskhe', 3, 1902]],
+        // Fankha vol. 1 p. 94: the books the site lacks around it stay plain (Mushtarak Pakistan vol. 5 has page images since step 14.565)
+        $this->assertSame([['39/5', 'mushtarak-pakistan', 5, 39], ['1902/3', 'monzavi-nuskhe', 3, 1902]],
             $cites('[فهرست مشترک پاکستان 39/5 و 14/14؛ نسخه‌های فارسی منزوی 1902/3؛ فرهنگ سخنوران 513]'));
         // a bare page after «و» that ends the citation is in the volume before it, as in a bibliography line; a count is not
         $this->assertSame([['4090/6', 'monzavi-nuskhe', 6, 4090], ['4215', 'monzavi-nuskhe', 6, 4215]], $cites('(نسخه‌های منزوی 4090/6 و 4215)'));
@@ -557,6 +557,9 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([], $viewer('استوری 236/1'));
         $this->assertSame([['storey', 1, 454]], $viewer('استوری 454/1'));
         $this->assertSame([], $viewer('استوری 806/1'));
+        // step 14.565: Mushtarak Pakistan vol. 5, pp. 1-921
+        $this->assertSame([['mushtarak-pakistan', 5, 609]], $viewer('مشترک پاکستان 609/5'));
+        $this->assertSame([], $viewer('مشترک پاکستان 3466/5'));
     }
 
     public function test_sezgin_citations_open_the_arabic_page_their_german_page_is_on()

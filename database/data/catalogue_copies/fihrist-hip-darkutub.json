@@ -1,0 +1,223 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "eg-cairo-dar-al-kutub",
+  "name": "دارالکتب المصریة",
+  "city": "قاهره",
+  "country": "مصر",
+  "full_name": "دارالکتب و الوثائق القومیة"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Tibb Taymur 119",
+   "folios": 17,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "1111ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4009",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4009",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4009",
+    "shelfmark": "Tibb Taymur 119",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7773",
+    "author_key": "person_19690624",
+    "title": "Arabic Translation of the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains a translation of the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Egyptian National Library.",
+     "This is a collection of the Hippocratic lemmata of Ḥunayn's version thematically arranged based on Ibn Abī Ṣādiq's thematic commentary. The introduction begins on p. 2. The beginning of each chapter is as follows: ch. 1: 2; ch. 2: 3; ch. 3: 5; ch. 4: 8; ch. 5: 9; ch. 6: 12; ch. 7: 20; (ch. 8 is missing); ch. 9: 24; (ch. 10 is missing); ch. 11: 26; ch. 12: 26; ch. 13: 144a; ch. 14: 27; ch. 15: 29; ch. 16: 31; (chs. 17-20 are missing)."
+    ],
+    "extent": "17 leaves (pp. 2-34)",
+    "layout": "One column with 21 lines",
+    "origin": "The copy was completed in 1111 H (1699 CE) by an unnamed copyist (see colophon on 186b).",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "فصول أبقراط",
+    "author_name": "حنین بن إسحق",
+    "language": "عربی",
+    "transliteration": "arabic translation of ṯe hippocratic aphorisms",
+    "key": "fihrist:work_7773",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "Tibb 565",
+   "folios": 214,
+   "lines": 17,
+   "script_names": "مغربی",
+   "copy_date_raw": "735ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4030",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4030",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4030",
+    "shelfmark": "Tibb 565",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20966",
+    "author_key": "person_17316331",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Egyptian National Library.",
+     "This is a lemmatically arranged commentary. The first few folios are missing, so the copy begins with a middle of comm. on, lemma i. 1; the beginning of each Book is as follows: Bk2: 41b; Bk3: 65a; Bk4: 90b; Bk5: 139b; Bk6: 176a; Bk7: 196b. It is an incomplete copy."
+    ],
+    "bibliography": [
+     "Zaidān, Yūsuf Gregorian ed. intro., pp. 72."
+    ],
+    "extent": "214 leaves (ff. 1a-214b)",
+    "layout": "One column with 17 lines",
+    "hands": [
+     "The text is written in maghribi."
+    ],
+    "origin": "The copy was completed in 735 A.H. 1335 CE by Aḥmad ibn 'Abd al-Rahman ibn 'Umar.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "شرح-الفصول-لإبقراط-83090",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11162"
+   }
+  },
+  {
+   "shelfmark": "Tibb 1072",
+   "folios": 38,
+   "lines": 21,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4008",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4008",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4008",
+    "shelfmark": "Tibb 1072",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7762",
+    "author_key": "person_f5685",
+    "title": "Means to Arrive at the Questions about the Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in Egyptian National Library.",
+     "This is a collection of ‘Abd al-Raḥmān al-Ṭabīb ’s glosses (ḥawāshi) on ‘Izz al-Dīn Ibrāhīm al-Kīshī ’s commentary on the Hippocratic Aphorisms. The introduction begins on f. 151b; the beginning of each Book is as follows: Bk1: 151b; Bk2: 156b; Bk3: 163a; Bk4: 170b; Bk5: 177b; Bk6: 183a; Bk7: 187a. Since it is a gloss, it is not clear whether it contains all of al-Kīshī’s text."
+    ],
+    "extent": "38 leaves (ff. 151b-188b)",
+    "layout": "One column with 21 lines",
+    "origin": "The copy is unnamed and undated.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "wasail-ul-wusul-ila-masail-il-fusul-v34-669",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "Tibb 4751/1",
+   "folios": 82,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "1942م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4027",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4027",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4027",
+    "shelfmark": "Tibb 4751",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7765",
+    "author_key": "person_81975562",
+    "title": "Hippocrates' Prognostics and Abd Latif Baghdadi's Commentary on it.",
+    "language": "Arabic",
+    "summary": "Dār al-Kutub, MS 4751 tibb is a modern copy (1942) of Damascus, Maktabat al-Asad 3152. This codex consists of two parts.",
+    "notes": [
+     "Original manuscript in Egyptian National Library.",
+     "This is a copy of Hippocrates' Prognostics and ʿAbd al-Laṭīf al-Baǧdādī's Commentary on it."
+    ],
+    "extent": "Part one: 82 leaves (pp. 1-164) Part two: 84 leaves (pp. 1-168)",
+    "layout": "One column with 21 lines.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed in 1942 CE by Mahmud Sidqi, copyist at Dār al-Kutub al-Miṣriyya.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "کتاب تقدمة المعرفة لبقراط وتفسیره للشیخ الإمام الفاضل أبی الفضل عبد اللطیف بن یوسف بن محمد البغدادی",
+    "author_name": "عبد اللطیف البغدادی",
+    "language": "عربی",
+    "transliteration": "hippocrates’ prognostics and abd latif baġdadi’s commentary on it",
+    "key": "fihrist:work_7765",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "Tibb 4751/2",
+   "folios": 82,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "1942م",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4027",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4027",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4027",
+    "shelfmark": "Tibb 4751",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "Dār al-Kutub, MS 4751 tibb is a modern copy (1942) of Damascus, Maktabat al-Asad 3152. This codex consists of two parts.",
+    "notes": [
+     "This is a lemmatically arranged commentary. The introduction begins on p. 2; the beginning of each Book is as follows: Bk1: p. 4; Bk2: p. 34; Bk3: p. 84; Bk4: p. 119 (in p. 145, line 14, iv. 14 ends). Afterwards, the copy is missing several pages: p. 145, line 14: middle of i.4-16 p. 154: vii. 44 p. 155: vi. 35 p. 159: vii. 50-end. It is a copy of Ibn ʾAbī Ṣādiq's commentary although on the front page, this copy is entitled \"The second part of Hippocrates' Prognostics and ʿAbd al-Laṭīf al-Baǧdādī's Commentary on it\"."
+    ],
+    "extent": "Part one: 82 leaves (pp. 1-164) Part two: 84 leaves (pp. 1-168)",
+    "layout": "One column with 21 lines.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed in 1942 CE by Mahmud Sidqi, copyist at Dār al-Kutub al-Miṣriyya.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

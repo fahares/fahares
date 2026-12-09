@@ -21,7 +21,8 @@ class Indexing
 
     public static function isPrivate(Request $request): bool
     {
-        return $request->is(...self::PRIVATE_PATHS);
+        // the same paths under a language prefix (/ar/login) are as private
+        return \Illuminate\Support\Str::is(self::PRIVATE_PATHS, Locales::path($request));
     }
 
     /**

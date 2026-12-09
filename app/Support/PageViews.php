@@ -166,7 +166,8 @@ final class PageViews
     public static function subject(Request $request): ?array
     {
         $route = $request->route();
-        $name = $route?->getName();
+        // a page under a language prefix counts as the page itself
+        $name = Locales::routeName($route);
         if (! $name) {
             return null;
         }

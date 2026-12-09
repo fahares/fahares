@@ -34,6 +34,9 @@
         <env name="MAIL_MAILER" value="array" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync" force="true"/>
         <env name="SESSION_DRIVER" value="array" force="true"/>
+        <!-- Arabic addresses exist in every test, as a beta language (backlog item 138, tests/Feature/LocaleRoutesTest.php) -->
+        <env name="LOCALE_AR_STATUS" value="beta" force="true"/>
+        <env name="LOCALE_PREVIEW_KEY" value="test-preview-key" force="true"/>
         <env name="PAGE_VIEWS_BUFFER" value="/tmp/fahares-page-views-test" force="true"/>
         <env name="PULSE_ENABLED" value="false" force="true"/>
         <env name="TELESCOPE_ENABLED" value="false" force="true"/>

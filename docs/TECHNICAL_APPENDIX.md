@@ -16926,9 +16926,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - وارسی: ستونِ هیچ نسخه‌ای با ردیف‌هایش ناهم‌خوان نیست (۰ و ۰).
   - `refresh-derived` ۱۵ اشارۀ تازه نشان داد: «برابر ۱» در ردیفی جز ردیف نخست، که ستون یک‌جا نمی‌توانست به آن اشاره کند. پس از `fahares:fill-text-excerpts --apply` این عدد ۰ شد.
 - **آزمون‌ها:** `CopyExcerptsTest` (۴ آزمون)، و `SuggestionWorkflowTest` (14.419 و 14.423)، `TextExcerptsTest` و `RebuildCopiesCommandTest` به ردیف‌ها برگردانده شدند. اجرای کامل ۱٬۳۰۷ آزمون موفق بود.
-- **اجرا در تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`، یکی‌یکی):**
-  1. `php artisan fahares:copy-excerpts --apply < /dev/null`، حدود ۲ تا ۳ دقیقه.
-  2. `php artisan fahares:fill-text-excerpts --apply < /dev/null`
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، پس از انتشار با بستۀ ۴۱۶، با تأیید کاربر):**
+  - پشتیبان `~/backups/before_step14544_20261209_2059.sql.gz` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`) گرفته شد: ۵۷۰٬۱۲۵٬۹۵۲ بایت، «Database: default»، «Dump completed»، md5 `d370faed7e1890c40f0fbc5a1b255308`.
+  - `prod-run`: `fahares:copy-excerpts --apply`. اعداد برابر تمرین بود. ۶۱۹ آغاز و ۳۳۶ انجام پیش از اجرا، پس از انتشار، ردیف شده بودند (`already_rows`). ستون ۳۲ نسخه تغییر کرد، ۳۲۳٬۲۳۳ `metadata` بی فهرست شد و ۶ ردیف از نسخه‌های حذف‌شده پاک شد.
+  - `prod-run`: `fahares:fill-text-excerpts --apply`. نتیجه «refs: incipit_linked 4124، explicit_linked 1192»، برابر تمرین.
+  - وارسی: ۲۲۹٬۱۶۹ ردیف متن‌دار، ۰ ردیف بی متن، ۵٬۳۱۷ پیوند «برابر» و ۰ نسخه با فهرست در `metadata`. نسخۀ #13367 متن اصلاح‌شده («بقصاص») را نشان می‌دهد و #10494 «منطبق بر آغاز ۲ اثر» را.
 
 ### گام ۱۴.۵۴۵: vHMML، کتابخانۀ راجۀ محمودآباد (`vhmml-mahmudabad.json`)
 - **پرونده‌ها:** `../fahares-sources/vhmml/` با `MD5SUMS` و `README.md`.
@@ -16969,6 +16971,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo`: «library removed»، «source removed»، و صفر نسخه با `metadata.vhmml`. ورود دوباره یکسان بود.
   - ۴۵ نسخه، ۱۰ اثر، صفحۀ کتابخانه و دو صفحۀ منبع: ۵۸ پاسخ ۲۰۰ (`php -S` روی کپی).
 - **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json --dry-run < /dev/null` و بی آن.
+
 ### گام ۱۴.۵۴۶: مورد ۶۴، شمارش پیشنهادهای شماره از روی فهرست چاپی
 - **داده:** رونوشت محلی `fahares_prod` (پشتیبان ۵ آذر). صفحه‌های متن همان پروداکشن‌اند: ۲۴۲ جلد در `source_pages` در هر دو. کار بیرون از کد سایت است: اسکریپت‌ها و خروجی‌ها در `../fahares-sources/item64-shelfmarks/` (`scripts/stage1.py`، `verify.php`، `stage3.py`، `report.py`، `build_page.py`؛ `decided.json` یک سطر برای هر نسخه).
 - **گروه‌های مشکوک (نسخه، نه ارجاع):**
@@ -17081,6 +17084,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ادغام:** `EntityRedirect::recordRedirect` اکنون `Bookmark::moveToTarget` را صدا می‌زند، که برای نسخه، اثر، شخص و کتابخانه کار می‌کند. اگر کاربر هر دو رکورد را نشان گذاشته باشد، یک نشان با هر دو یادداشت می‌ماند. بازگرداندن ادغام، نشان را برنمی‌گرداند.
 - **آزمون:** `tests/Feature/BookmarksTest.php` (۷ آزمون). پیش‌نمایش روی `fahares_prod` با کاربر آزمایشی انجام شد. جدول و کاربر سپس از کپی برداشته شدند.
 
+### گام ۱۴.۵۵۲: نشانی‌های زبان (`/ar/…`)، راه «ب» طرح چندزبانگی
+
+- **پرونده‌ها:** `config/locales.php`، `app/Support/Locales.php`، `app/Routing/LocalizedRoute.php`، `app/Routing/LocalizedUrlGenerator.php`، `app/Http/Middleware/SetLocale.php`، `tests/Feature/LocaleRoutesTest.php`، `scripts/dev/html-snapshot` (با `.php` و `.paths`).
+- **چرا راه «ب»:** در راه «الف» (برداشتن پیشوند از مسیر درخواست و افزودنش با `URL::formatPathUsing`) درخواست نشانی واقعی خود را نمی‌داند. `UrlGenerator::hasCorrectSignature` مسیر درخواست را با امضا می‌سنجد و صفحه‌بندی از `request()->url()` ساخته می‌شود، پس پیوند امضاشده و صفحۀ دوم فهرست‌ها می‌شکستند. در راه «ب» درخواست `/ar/works/5` واقعاً همین مسیر را دارد.
+- **ساخت رونوشت مسیرها:** `bootstrap/app.php` پس از بار شدن مسیرها (`withRouting(then:)`) `Locales::localizeRoutes` را صدا می‌زند. برای هر زبان فعالِ پیشونددار، از هر مسیری که نام دارد، در گروه `web` است، middleware `signed` ندارد و URIاش با `locales.unlocalized` نمی‌خواند، یک `LocalizedRoute` ساخته می‌شود: URI با پیشوند و نام با پیشوند (`ar.works.show`). `LocalizedRoute::from` همۀ ویژگی‌های مسیر اصلی را رونویسی می‌کند (شرط‌ها، middleware، کنترلر). زبانِ `off` هیچ مسیری نمی‌گیرد.
+- **`route()`:** `LocalizedUrlGenerator` (جانشین `url` در ظرف، `AppServiceProvider::register`) در `toRoute` اگر زبان جاری پیشوند دارد و مسیر `<پیشوند>.<نام>` هست، همان را می‌سازد؛ وگرنه نشانی یگانۀ مسیر. پس `route('admin.dashboard')` و `URL::signedRoute(...)` در صفحۀ عربی هم بی پیشوندند. `Locales::route('ar', 'works.show', $work)` نشانی زبان دیگر را می‌دهد (برای سوئیچ زبان، hreflang و نقشۀ سایت در گام‌های بعد).
+- **`routeIs`:** `LocalizedRoute::named` به نام بی پیشوند هم پاسخ می‌دهد. آن‌جا که خود نام خوانده می‌شود (`PageViews::subject`، `SiteMetrics::noteRequest`) `Locales::routeName` نام بی پیشوند را می‌دهد، پس بازدید `/ar/works/5` بازدید همان اثر شمرده می‌شود. ثبت زبان بازدید کار گام‌های بعد است.
+- **`SetLocale`:** در گروه `web`، و در فهرست اولویت پیش از `AuthenticatesRequests`. بی این اولویت، ریدایرکت مهمان به صفحۀ ورود پیش از تنظیم زبان ساخته می‌شد و `/ar/my/suggestions` به `/login` می‌رفت، نه `/ar/login` (آزمون `test_sign_in_stays_in_the_language`). برای زبان غیرعمومی: ۴۰۴ مگر برای کسی که `canAccessAdmin` دارد یا با `?preview=<LOCALE_PREVIEW_KEY>` آمده (در نشست می‌ماند)، و سربرگ `X-Robots-Tag: noindex, nofollow`.
+- **مسیرهای خصوصی:** `Indexing::isPrivate` مسیر را بی پیشوند می‌سنجد (`Locales::path`)، پس `/ar/login` هم `noindex` است. `robots.txt` هنوز قاعدۀ پیشونددار ندارد؛ آزمون `test_robots_txt_names_the_private_paths_of_every_public_language` روزی که زبانی `public` شود بی آن قاعده‌ها می‌شکند.
+- **پیش‌فرض‌ها:** `config/app.php` اکنون `locale` و `fallback_locale` را `fa` می‌گذارد (پیش‌تر `en`؛ `.env` از قبل `fa` بود). `phpunit.xml` عربی را `beta` می‌کند تا همۀ آزمون‌ها با مسیرهای `/ar` اجرا شوند.
+- **روشن کردن برای آزمایش:** در `.env`: `LOCALE_AR_STATUS=beta` و `LOCALE_PREVIEW_KEY=<کلید>`. متن‌ها هنوز فارسی‌اند؛ فقط `lang="ar"` و نشانی‌ها عوض می‌شوند.
+- **`scripts/dev/html-snapshot <پوشه>`:** هر نشانیِ `html-snapshot.paths` را در فرایندی جدا، روی `fahares_prod`، با کش و نشست آرایه‌ای می‌پرسد؛ توکن CSRF، برچسب بازدید و شناسۀ گزارش جستجو را پاک می‌کند، و نشانی بی‌نامک رکورد را تا صفحۀ مقصد دنبال می‌کند. «پیش» در worktree کامیت پایه و «پس» در شاخه گرفته و با `diff -r` مقایسه می‌شود.
+- **مقایسۀ این گام:** ۵۸ پرونده؛ ۵۱ یکسان. هفت تفاوت: صفحۀ نخست (نمونه‌جستجوهای تصادفی و شمار اثر و نسخه)، `/search` و یک جستجوی نسخه (شمارهایی که ورود هم‌زمان Fihrist در کپی محلی بالا می‌برد)، `/catalogers` (`?v=` از زمان پروندۀ تصویر در هر checkout)، `/contact` (زمان رمزشدۀ فرم)، و دو نقشۀ سایت (`lastmod` اکنون).
+
 ### گام ۱۴.۵۵۳: `App\Support\Verses` و `SourceMentions::paginate()`
 - **شمارش روی `fahares_prod` (۱۸ آذر ۱۴۰۵):**
   - «×» در این فیلدها آمده است: آغاز ۱٬۷۹۳ اثر، انجام ۱٬۴۵۱ اثر، معرفی ۱٬۰۹۱ اثر و اهدای ۲ اثر؛ آغاز ۱۲٬۲۵۷ نسخه و انجام ۱۶٬۳۳۵ نسخه؛ ۱۳۷ ردیف `text_excerpts`. در `metadata` نسخه هم هست: `incipits`/`explicits` (رونوشت همان ستون‌ها)، `residual_notes` (۱٬۸۸۲)، `ownership_and_seals` (۱٬۱۰۵) و `editorial_notes` (۴۴۲). این سه آخری در این گام دست نخوردند.
@@ -17140,6 +17157,99 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - کنار ماندن نسخه‌ای که شماره‌اش عوض شده است.
 - **اجرا در پروداکشن، پس از انتشار:** با تأیید کاربر، پشتیبان و سپس `scripts/dev/prod-run item64-shelfmarks -- 'php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`. این فرمان فقط ۲۰۹ سطر `manuscript_reviews` می‌سازد.
 
+### گام ۱۴.۵۵۵: چهارده مجموعۀ کوچک Fihrist
+- **پرونده‌ها:** `../fahares-sources/fihrist/{fitzwilliam,jesus,queens,hertford,keble,blackburn,trinityox,leicester,trinityhall,tcd,wigan,stantonys,newcollege,aiit}/` (۱۱۵ XML). `small-latin-titles-fa.tsv` (۲۹ عنوان، همه را خودم نوشتم) و `overrides-small.tsv` مشترک‌اند. `build.sh` آن‌ها را در یک حلقه می‌سازد، و هر کدام کتابخانه و پروندۀ دادۀ خود را دارد (`fihrist-<key>.json`).
+- **کتابخانه‌ها (`build_import.py`، `LIBRARIES`):** `uk-cambridge-fitzwilliam-museum`، `uk-cambridge-jesus-college`، `uk-cambridge-queens-college`، `uk-oxford-hertford-college`، `uk-oxford-keble-college`، `uk-blackburn-museum`، `uk-oxford-trinity-college`، `uk-leicester-university`، `uk-cambridge-trinity-hall`، `ie-dublin-trinity-college` (دوبلین، ایرلند)، `uk-wigan-archives`، `uk-oxford-st-antonys-college`، `uk-oxford-new-college` و `uk-cambridge-ancient-india-iran-trust`.
+- **`overrides-small.tsv`:**
+  - Hart 21172/2 تا 51 `skip`: دفتر بلکبرن یک جُنگ است، و Hart 21172/1 «[جنگ اشعار فارسی و ترکی]» تمام آن است.
+  - `skip` برای سه مرقع خوشنویسی: فیتزویلیام MS 263-1949 و MS McClean 200*، و ویگان Acc. 2023/72 (مورد ۱۸۷).
+- **`build.sh`:** آکسفورد به نقشۀ کلید رفت و پرونده‌اش دیگر دوباره ساخته نمی‌شود. `site-copies.tsv` از کپی محلی، با آکسفورد، ۲۲٬۵۲۸ نسخه دارد.
+- **تطبیق:** ۹۶ نسخه زیر اثر موجود و ۵۱ نسخه زیر اثر تازه. برای ۱۴۷ نسخه، بازبینی دستیِ تطبیق‌ها انجام نشد.
+- **تمرین (کپی محلی):** هر چهارده «copies made» و سپس «unchanged». مجموعه‌ها در کپی ماندند.
+- **لوگوها:** هنوز گرفته نشده‌اند.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، پس از انتشار `24c0d4ac`، به تأیید کاربر «پس از انتشار خودت اجرا کن»، با `prod-run`):**
+  - اجرای آزمایشی هر دو برابر تمرین بود.
+  - **پشتیبان:** همۀ ردیف‌های `sources` (۲۹۳)، `source_volumes` (۱٬۴۹۲) و `catalog_volumes` (۴۷۷)، در `../fahares-sources/backups/step13/step14_549_sources_volumes_before.json` (md5 `6054279168812b77613e6ef0549aa5e7`).
+  - **اجرا:** `sources:backfill --only=registry` «volumes given pages 2». `catalogs:set-facsimiles` «0 created, 1 updated, 284 unchanged». اجرای آزمایشی دوم بی سطر «given» بود و «285 unchanged» داد.
+  - **وارسی در fahares.net:** `/works/42277` و ۵۲۸۸۰ برگۀ سزگین، ۲۱۵۳۰ برگۀ موصل، و ۱۱۹۹۲ و ۳۱۵۸۴ برگۀ استوری را دارند. تصویرهای `sezgin/v03/p0554`، `mosul-awqaf/v03/p0167` و `storey/v01/p0082` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۵۶: مجموعۀ ولکام (`fihrist-wellcome.json`)
+- **پرونده‌ها و کتابخانه:**
+  - `../fahares-sources/fihrist/wellcome/` (۲۴۲ XML از `collections/wellcome trust/`)، `wellcome-latin-titles-fa.tsv` (۶۱، همه را خودم نوشتم) و `overrides-wellcome.tsv` (۳).
+  - کتابخانه: `uk-london-wellcome-collection`، «مجموعۀ ولکام»، لندن، «کتابخانۀ مجموعۀ ولکام».
+- **`--parents`:** از ۱۱٬۲۱۱ قلمِ برگ، ۲۴۳ نسخه ماند. مثلاً MS Arabic 653، مجموعۀ نامه‌های مهدی سودانی، ۱۲ قلم دارد.
+- **`build.sh`:** چهارده مجموعۀ کوچک پیش از ولکام ساخته می‌شوند، و نقشۀ کلید همان آکسفورد را دارد.
+- **تطبیق:**
+  - **زیر اثر موجود (۸۶):** ۷۹ کلید، ۶ عنوان و مؤلف، ۲ واژه‌ها و ۲ دیگر.
+  - **زیر اثر تازه (۱۵۷، در ۱۵۵ اثر):** ۸۸ بی‌همتا، ۶۰ توضیح، ۴ مؤلف دیگر، ۲ چندنامزدی و ۳ دستی.
+  - **`new`:**
+    - MS Arabic 6: «الطب الجديد الكيميائي»، که کلیدش به «[دعا]» رفته بود.
+    - MS Arabic 15: «المغني» کازرونی، که به «موجز القانون» رفته بود. همین تصمیم در بیرمنگام، Islamic Arabic 672، گرفته شد.
+    - MS Arabic 598/1: «التيسير» دانی، که به «رسالة فی الوفق» رفته بود.
+  - `strict_near.py` تنها یک نامزد آورد، «قصيدة» ابن جماعه، که رد شد.
+- **تمرین (کپی محلی):** خشک «create: 243 copies (86 under existing works, 157 under new works, 155 works)». اجرا «243 copies made». خشک دوم «243 unchanged».
+- **لوگو:** `../fahares-sources/library-logos/wellcome.png`، از SVG درون صفحۀ نخست wellcomecollection.org (`wellcome-collection-black-title`، اصل در `originals/wellcome-dl/`). `currentColor` سیاه شد و با Chrome بی‌سر به PNG شفاف درآمد، و سپس بریده، ۱۳۳۲×۴۴۰.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-wellcome.json --dry-run < /dev/null` و بی آن.
+
+### گام ۱۴.۵۵۷: `Num` و `LocalDate`
+
+- **پرونده‌ها:** `app/Support/Num.php`، `app/Support/LocalDate.php`، `config/locales.php` (کلیدهای `digits`، `thousands`، `calendar`)، `lang/fa/num.php` و `lang/ar/num.php` (نخستین پرونده‌های رشته با کلید معنایی)، `tests/Feature/LocaleFormatsTest.php`.
+- **`Num::digits($text, $locale = null)`:** هر رقم متن را، در هر یک از سه شکل (فارسی، هندی‌عربی، لاتین)، به شکل زبان می‌برد. در فارسی همان خروجی `Fa::digits` است. `Num::num` جداکنندۀ `thousands` زبان را می‌گذارد و `Num::approx` واژۀ «هزار» را از `num.thousands` می‌گیرد («٧١ ألف» در عربی؛ صورت درست معدود با بازبین عرب‌زبان است).
+- **`LocalDate::format($date, $format, $locale = null)`:** اگر `calendar` زبان `persian` باشد همان `Jalali::format` است؛ وگرنه `IntlDateFormatter` همان زبان با تقویم میلادی، همان الگوهای `Jalali::FORMATS` و ساعت تهران، و سپس `Num::digits`. نمونه در عربی: «٢٠٢٦/١٢/٠٩» و «٩ ديسمبر ٢٠٢٦». `LocalDate::ago` با Carbon به زبان صفحه است.
+- **قاعده:** `Num` و `LocalDate` فقط برای آنچه خواننده می‌بیند. کلید، فیلد نمایه، دادۀ ذخیره‌شده و خروجی فرمان‌ها با `Fa` (نمونه: `ManuscriptCreator.php:70` که کلید شمارۀ نسخه را با `Fa::digits` می‌جوید). آزمون `test_public_templates_do_not_use_fa_or_jalali` قالب عمومی‌ای را که `Fa::` یا `Jalali::` داشته باشد می‌گیرد؛ قالب‌های `admin/`، `components/admin/`، `vendor/` و `layouts/admin` معاف‌اند.
+- **انتقال قالب‌ها:** جایگزینی مکانیکی `Fa::(digits|num|approx)(` → `Num::…` و `Jalali::(format|ago)(` → `LocalDate::…` در ۹۰ قالب (۷۱۸ جا) و پنج جای تازه که ادغام `main` آورد، با `use` و `@use` همان پرونده‌ها. جاهایی که `Num` درون صفت HTML است بازبینی شد: همه `title` و `data-tip` (متن راهنما) بودند، نه نشانی، مقدار فرم یا دادۀ اسکریپت.
+- **دام قالب کامپایل‌شده:** تغییر یک directive (`@jdate`) قالب‌های از پیش کامپایل‌شده را باطل نمی‌کند. در checkout محلی، قالب کهنه تا `php artisan view:clear` همان `Jalali::format` را صدا می‌زند (در فارسی بی اثر). در پروداکشن هر استقرار کانتینر تازه است.
+- **مانده برای گام‌های بعد:** ۱۸۳ فراخوانی `Fa` در `app/` (مدل‌ها و کنترلرهایی که جملۀ فارسی می‌سازند)، `toLocaleString('fa-IR')` در JS، و «سده/قرن» که با رشته‌ها می‌آید.
+
+### گام ۱۴.۵۵۸: پروژۀ شرح‌های عربی فصول بقراط (`fihrist-hip-*.json`)، و `reuse_key`
+- **پرونده‌ها:**
+  - `../fahares-sources/fihrist/hippocrates/` (۶۶ XML).
+  - `hippocrates-libraries.tsv`: پرونده، idno، کلید کتابخانه و شماره در آن. از جملۀ «Original manuscript in …» هر رکورد ساخته شد. MS 303 (UCLA)، MS R126 (کتابخانۀ کنگره)، Mxt. 1408 (کتابخانۀ ملی اتریش) و MS 885/1 (کوپرولو) با خواندن متن پیدا شدند.
+  - `hippocrates_build.py`: برای هر کتابخانه پروندۀ ورودی، تطبیق و `fihrist-hip-<key>.json` می‌سازد.
+  - `overrides-hippocrates.tsv`.
+- **کتابخانه‌ها (`LIBRARIES`، کلیدهای `hip-*`):**
+  - **۲۳ کتابخانۀ تازه:** `fr-paris-bnf`، `es-escorial-library`، `tr-istanbul-suleymaniye`، `de-gotha-research-library`، `eg-cairo-dar-al-kutub`، `tr-istanbul-beyazit` (مجموعۀ ولی‌الدین افندی)، `de-berlin-staatsbibliothek`، `sy-aleppo-salem-foundation`، `ie-dublin-chester-beatty`، `au-melbourne-university`، `us-new-haven-beinecke`، `lb-beirut-usj`، `us-los-angeles-ucla`، `ir-maragheh-public-library`، `sy-aleppo-mahad-al-turath`، `tr-istanbul-university`، `us-cambridge-houghton`، `ca-montreal-mcgill`، `va-vatican-library`، `nl-leiden-university`، `tr-istanbul-koprulu`، `us-washington-loc` و `at-vienna-onb`.
+  - **کتابخانه‌های موجود، با slug و نام خودشان:** `thran-mgls-4` (مجلس)، `km-mraashy-2` (مرعشی)، `uk-london-british-library`، `uk-cambridge-university-library` و `uk-london-wellcome-collection`.
+- **شماره‌ها:** «MS» از آغاز برداشته شد. همچنین «Arabe 2837» (به‌جای «2837 (fonds arabe)»)، «Tibb Taymur 119»، «Hekimoğlu Ali Paşa 574/2»، «Yeni Cami 919» (سلیمانیه)، «Or 1348» (به شیوۀ بریتیش لایبرری)، «Dd. 12.1/6» و «6617» برای مرعشی، که قلم نخستش «6617/1» است.
+- **رکورد دوتایی:** `MS_2508_Veliyeddin_Efendi.xml` و `MS_Veliyeddin_Efendi_2508.xml` یک نسخه‌اند (همان برگ‌ها و تاریخ ۴۶۰ق)، و اولی کنار ماند (`DROP`).
+- **مؤلف:** Fihrist نام را لاتین و سپس عربی آورده است («Ibn Abī Ṣādiq‏ابن أبي صادق»). `arabic_part()` بخش عربی را نگه می‌دارد.
+- **`overrides-hippocrates.tsv`:**
+  - شرح جالینوس به ترجمۀ حنین (Arabic MSS suppl. 87، Arabe 2835 تا 2837، Árabe 789 تا 791 و 818، ebr. 426) ← `s-u-fusul-i-buqrat-v20-403`.
+  - شرح عبداللطیف بغدادی (Or. quart. 881، Ar 5458/1 و 2، 885/1، 6617/1) ← `s-ul-fusul-i-buqrat-v20-408`.
+  - 6617/2 تا 4 `skip`: سایت قلم‌های دیگر مرعشی ۶۶۱۷ را به ترتیبی دیگر دارد.
+- **`reuse_key`:**
+  - `build_import.py` آن را برای اثر تازه‌ای می‌نویسد که کلیدش را قاعده‌ها داده‌اند. تصمیم دستی (`override`)، `new:` و عنوان کروشه‌دار آن را نمی‌گیرند.
+  - `ImportCatalogueCopiesCommand::worksByKey()` برای چنین کلیدی، اثرِ نخستین نسخه‌ای را که سایت با همان `metadata.fihrist.work_key` دارد در `$made` می‌گذارد.
+  - آزمون: `test_a_key_the_rules_gave_takes_the_work_an_earlier_run_made_for_it`.
+- **تمرین (کپی محلی):**
+  - نخستین تمرین، بی `reuse_key`، برای «فصول أبقراط» (`work_7773`) پنج اثر ساخت. پس از بازگردانی و تمرین دوباره، `work_7773` یک اثر و ۵ نسخه دارد، `work_20969` (ابن قف) یک اثر و ۶ نسخه، و `work_20540` (کیلانی) یک اثر و ۲ نسخه.
+  - روی هم ۶۹ نسخه ساخته شد. مجلس (۲) و مرعشی (۱) مأخذ گرفتند، و کمبریج Dd. 12.1/6 مأخذ Fihrist را از پیش داشت.
+- **لوگوها:** برای ۲۳ کتابخانۀ تازه هنوز گرفته نشده‌اند.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-hip-<key>.json --dry-run < /dev/null` و بی آن.
+- **اجرا در پروداکشن (۱۸ آذر ۱۴۰۵، ساعت ۲۰:۴۸، پس از انتشار، با تأیید کاربر):**
+  - اجرای آزمایشی همان شمارش رونوشت محلی را داد و هیچ نسخه‌ای کنار نماند.
+  - **پشتیبان:** همۀ ۲٬۶۲۷ ردیف `manuscript_reviews` پیش از اجرا، درون `prod-run`، در `fahares-sources/backups/step13/step14_554_manuscript_reviews_before_20261209.json.gz` (md5 `1a35c8b0…`).
+  - `scripts/dev/prod-run item64-shelfmarks -- 'cd /app && php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`، خروج ۰: «queued: ambiguous 73, high 41, low 33, taken 47, twin 15». ۲۰۹ ردیف با شناسه‌های ۲۶۲۸ تا ۲۸۳۶ ساخته شد.
+  - **بازگرداندن:** ردیف‌های `manuscript_reviews` با `type = printed_shelfmark` حذف شوند.
+- **تأیید گروهی ۴۱ مورد مطمئن در پروداکشن (۱۸ آذر ۱۴۰۵، با درخواست کاربر):**
+  - **روش:** `../fahares-sources/item64-shelfmarks/scripts/bulk_high.php`، همان کار دکمۀ «شمارۀ چاپ» با گزینۀ نخست، برای هر بازبینی باز با `level = high`. هر مورد جدا درون تراکنش است. `decision.bulk` گام را نام می‌برد و `decided_by` تهی است.
+  - **تمرین روی `fahares_prod`** با `DRY=1` (تراکنش بازگردانده‌شده): ۴۱ اصلاح، متن ۴۳ مدخل دوباره برداشته شد، هیچ موردی کنار نماند.
+  - **پشتیبان:** درون `prod-run`، در `fahares-sources/backups/step13/step14_554_high41_before_20261209.json.gz` (md5 `b61813df…`). شامل ۲۰۹ ردیف صف، ۴۱ نسخه و ۹۱ مدخل آن‌ها.
+  - **اجرا:** با `prod-run`، خروج ۰: «fixed 41, retexts 43, skipped 0». گزارش کامل در `../fahares-sources/item64-shelfmarks/bulk_high_prod_20261209.log` است. ۴۱ رخداد `verify` در لاگ ممیزی ثبت شد و هر یک جداگانه بازگرداندنی است. وضع صف: ۴۱ اصلاح‌شده، ۱۶۸ باز.
+
+### گام ۱۴.۵۵۹: `line_library` و `contextual.line_libraries` («[ف: …]» دنا)
+- **[BibliographyLinks::lineLibraryLink](../app/Support/BibliographyLinks.php):** وقتی پیکربندی منبعِ ارجاع‌دهنده `contextual.line_libraries` دارد، نام `contextual.names` («ف») تنها پس از `contextual.after` (`\[[\s\/]*`) خوانده می‌شود.
+  - آخرین `(city - library ش:` در متن پیشین، سطر نسخه است. اگر پس از آن عددی با «.» و «(» بیاید، یعنی سطر نسخۀ دیگری آغاز شده، و چیزی خوانده نمی‌شود.
+  - «(ایران - مشهد - رضوی ش:» به `مشهد|رضوی` خوانده می‌شود.
+  - کلید کتابخانه بی فاصله و نیم‌فاصله است، و ی/ک/ه/الف یکسان می‌شوند (`tightKey`).
+  - فهرست از گزینۀ `line_library` شکل‌های ارجاعِ منبع (`CitationForms::READING`) می‌آید. کلید `city|library#volume` بر `city|library` مقدم است.
+  - «[ف: صفحه]» تنها برای فهرست یک‌جلدی خوانده می‌شود.
+  - پیوند با `pageLink` ساخته می‌شود، پس `volumes_in` (مشکات) هم کار می‌کند.
+- **[PrintedPage](../app/Support/PrintedPage.php):** با `contextual.across_lines`، متن پیشینِ هر تکه از خط‌های پیشین همان صفحه هم می‌آید (`$carry`، ۲۰۰۰ نویسۀ آخر). بی آن، مثل پیش تنها از همان خط می‌آید.
+- **داده:** [citation_forms_dena_libraries_step14_559.php](../database/data/citation_forms_dena_libraries_step14_559.php) ۸۱ شکل `page_text` دنا می‌سازد: نام‌ها از شکل‌های عمومی همان فهرست، و `{volumes, pairs_after_name, volume_first, line_library}`. فهرست دانشگاه `volumes_in` مشکات را هم دارد. شمار سنجش هر کتابخانه کنار آن یادداشت شده است. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest`.
+
 ### گام ۱۴.۵۶۰: vHMML، ممتاز العلماء (`vhmml-mumtaz.json`)، و بازسازی `vhmml-mahmudabad.json`
 - **پرونده‌ها:** `../fahares-sources/vhmml/`.
   - `tools/export_site.sh` آثار، اشخاص و نسخه‌های دو فهرست برخط را فقط‌خواندنی از `fahares_prod` می‌گیرد: `works.tsv`، `people.tsv`، `site-fihrist-records.tsv` (۲۲٬۹۱۸) و `site-vhmml-records.tsv` (با کلید عنوان یکنواخت). پیش از این، `../fihrist/works.tsv` به کار می‌رفت.
@@ -17194,3 +17304,128 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json`
   - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-mumtaz.json`
   - `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-tuebingen.json`
+### گام ۱۴.۵۶۱: `notes`، `note_links`، `recent_views`، `NotesController` و `<x-quick-note>`
+- **migration ‏`2026_12_09_200001`:**
+  - `notes`: `user_id`، `title` (اختیاری، ۲۰۰)، `body` (متن ساده تا ۲۰٬۰۰۰ نویسه)، `pinned`.
+  - `note_links`: `note_id`، `user_id` (کاربرِ یادداشت، برای یافتن یادداشت‌های خواننده روی یک رکورد)، `linkable_type`/`linkable_id`، `page` (مانند `bookmarks`)، `title`، `origin` (`manual` یا `text`) و `url` (نشانی‌ای که پیوند `text` از آن خوانده شد). کلید یکتا روی (یادداشت، نوع، شناسه، صفحه).
+  - `recent_views`: (`user_id`، `viewable_type`، `viewable_id`، `page`) یکتا، با `title` و `viewed_at`.
+  - هر نشانی که یادداشت داشت به یک `note` با پیوند `manual` به همان رکورد بدل می‌شود. سپس ستون `bookmarks.note` برداشته می‌شود.
+- **`App\Support\RecordUrl`:** نشانی‌های سایت در یک متن را می‌یابد: میزبان `app.url`، میزبانی که صفحه از آن خدمت می‌گیرد، و `fahares.net`. سپس آن‌ها را به رکورد بازمی‌گرداند: `/manuscripts|works|people|libraries/{id}…`، `/sources/{code}/{vol}/page/{n}` (`SourceVolume` با page) و `/sources/{code}/{vol}/{key}` (`SourceItem`).
+- **`Note`:**
+  - `syncTextLinks()`: پس از هر ذخیرۀ متن، پیوندهای `text` را از نو می‌سازد، حداکثر ۳۰ تا. پیوند `manual` دست نمی‌خورد.
+  - `html()`: متن را escape می‌کند و شکست سطرها را نگه می‌دارد. نشانیِ پیوندخورده به برچسب `.desk-chip` با عنوان رکورد بدل می‌شود و نشانی دیگر پیوند `nofollow` می‌شود.
+  - `heading()`: عنوان یادداشت، یا سطر نخست آن با عنوان رکوردها به‌جای نشانی‌ها.
+  - `toDesk()`: آنچه اسکریپت‌های صفحه می‌خوانند.
+- **مسیرها (با `auth`، زیر `/my/desk`):**
+  - `GET notes/for?type=&id=&page=`: ده یادداشت آخر کاربر روی یک رکورد و شمار آن‌ها.
+  - `GET notes/picker?q=`: ۱۵ بازدید اخیر و ۱۵ نشان از روی عنوانِ نگه‌داشته، بی بار کردن رکورد.
+  - `GET notes/export.txt`.
+  - `POST notes` (با `link` اختیاری).
+  - `PATCH` و `DELETE notes/{note}`.
+  - `POST notes/{note}/links` و `DELETE notes/{note}/links/{link}`.
+  - `DELETE recent`.
+  - یادداشت کاربر دیگر پاسخ ۴۰۴ می‌گیرد.
+- **`DeskController::index`** سه زبانه دارد (`?tab=notes|bookmarks|recent`). نشانی‌های پیشین با `type`، `folder` یا `sort` به زبانۀ نشان‌ها می‌روند. پیوندهای ۳۰ یادداشت هر صفحه با `morphWith` بار می‌شوند و عنوان‌هایشان تازه می‌شود. شمار یادداشت‌های رکوردهای نشان‌شده با یک پرس‌وجوی گروهی گرفته می‌شود. «اخیر» ۱۰۰ ردیف را با `morphWith` بار می‌کند.
+- **`<x-bookmark>`:** پنجرۀ کوچکش اکنون فقط پوشه دارد. دکمۀ «یادداشت» رخداد `quick-note` را می‌فرستد. خود مؤلفه `[data-desk-context]` را می‌نویسد و `RecentView::record()` را صدا می‌زند (یک upsert، و در یک بار از هر ۲۰ بار هرس به ۲۰۰ ردیف). بار تازۀ صفحۀ رکورد: یک شمارش روی `note_links_user_record` و یک upsert.
+- **`<x-quick-note>`** در layout برای کاربر واردشده می‌آید. تا باز نشود پرس‌وجویی نمی‌فرستد. کلید آن `KeyN` است، تا با چیدمان فارسی صفحه‌کلید هم کار کند، و در فیلدهای نوشتنی کار نمی‌کند. پیش‌نویس در `localStorage` و برای هر رکورد جدا نگه داشته می‌شود.
+- **ادغام:** `Bookmark::moveToTarget` اکنون `NoteLink::moveToTarget` و `RecentView::moveToTarget` را هم صدا می‌زند. یادداشتی که به هر دو رکورد پیوند داشت یکی را نگه می‌دارد. از دو بازدید، تاریخ دیرتر می‌ماند.
+- **آزمون‌ها:** `tests/Feature/DeskNotesTest.php` (۷). `BookmarksTest` بی یادداشت نشان به‌روز شد. پیش‌نمایش روی `fahares_prod` با کاربر آزمایشی انجام شد. تبدیل یادداشت نشان با rollback و migrate دوباره آزموده شد. جدول‌ها و کاربر سپس از کپی برداشته شدند.
+
+### گام ۱۴.۵۶۲: کلید «series@city|library» در `line_library`
+- **[BibliographyLinks](../app/Support/BibliographyLinks.php):**
+  - `lineLibraries()` کلیدهای `line_library` شکل‌های منبعِ ارجاع‌دهنده را، فشرده با `tightKey`، به کد فهرست نگاه می‌دارد.
+  - `contextual()` نام هر کلیدِ دارای «@» را، از بلند به کوتاه، با `\s*` میان حرف‌ها پیش از `contextual.names` («ف») در الگو می‌گذارد.
+  - `lineLibraryLink()` نام خوانده‌شده را می‌گیرد. اگر آن نام «ف» نباشد، کلید «نام@شهر|کتابخانه» جسته می‌شود. «ف» تنها با کلید بی‌نام خوانده می‌شود.
+- **داده:** [citation_forms_dena_series_step14_562.php](../database/data/citation_forms_dena_series_step14_562.php) کلیدها را به `line_library` شکل `page_text` دنا برای هر فهرست می‌افزاید. اگر دنا برای آن فهرست شکلی نداشته باشد، شکل تازه‌ای با نام‌های شکل‌های عمومی فهرست می‌سازد، و نام‌های تهی `(?!)` می‌شوند. اجرای دوباره چیزی تغییر نمی‌دهد. `$undo = true` کلیدها و شکل‌های تازه را برمی‌دارد.
+- **آزمون:** `DenaLineCatalogueTest` («[عک سی ف: ۲ - ۴۰]» در سطر مرعشی خوانده می‌شود؛ در سطر ملک، و «ف» تنها، خوانده نمی‌شوند).
+
+### گام ۱۴.۵۶۳: رشته‌های صفحۀ اثر و قالب اصلی، `lang/ar.json`
+
+- **پرونده‌ها:** `resources/views/works/show.blade.php`، `resources/views/layouts/app.blade.php`، `app/Support/Seo.php` (فقط `workTitle`، `workDescription`، `breadcrumbs`)، `lang/ar.json`، `scripts/dev/i18n-wrap`، `scripts/dev/i18n-keys`، `tests/Feature/TranslationsTest.php`، `docs/plans/i18n-glossary.md`.
+- **روش:** متن فارسی کلید است (`__('آغاز')`). فارسی پرونده ندارد و کلید بی ترجمه خودش برمی‌گردد، پس خروجی فارسی همان است. جمله با جای‌نگهدار: `__('دیدن برگه در :source', [...])`. عدد و معدود: `trans_choice(':count نسخۀ خطی', $n, ['count' => Num::num($n)])`؛ `count` داده‌شده جای عدد خام را می‌گیرد، پس رقم‌ها به شکل زبان‌اند. آن‌جا که عدد درون `<span>` پررنگ است، `{!! trans_choice(...) !!}` با `count` دارای همان `<span>`.
+- **صورت‌های جمع عربی:** `{0} …|{1} …|{2} …|[3,10] :count …|[11,*] :count …`. صورت‌های ۱ و ۲ عدد را نمی‌نویسند («نسخة خطية واحدة»، «نسختان خطيتان»).
+- **رشته در اسکریپت Alpine:** `x-text="n + ' {{ __('مورد') }}'"`. برای همین ترجمه‌ها نباید `'`، `"`، `<`، `>`، `&` یا `\` داشته باشند (آزمون `test_a_translation_keeps_the_placeholders_and_breaks_no_markup`). شمارهای ساخته‌شده در مرورگر صورت جمع عربی ندارند («٣ نسخة»)؛ کار بستۀ JS است.
+- **`scripts/dev/i18n-wrap [--dry] <قالب>…`:** قالب را به تکه‌های comment، php، echo، directive، script، tag و text می‌شکند. خودکار فقط دو چیز را می‌پیچد: متنی که همۀ محتوای میان دو تگ است، و صفت ساده‌ای که خواننده می‌بیند (`title`، `alt`، `placeholder`، `aria-label`، `label`، `data-tip`، و هر صفت سادۀ جزء `<x-…>`). متنِ کنار `{{ }}`، متن چندسطری، متن دارای `& ' "`، و فارسی درون PHP و Alpine و script را با شمارۀ نوع فهرست می‌کند. در این گام: ۱۵۸ جا خودکار و ۸۳ جا دستی.
+- **آزمون‌ها (`TranslationsTest`):** هر کلید `__()`/`trans_choice()`/`@lang()` کد در `lang/<زبان>.json` هر زبان غیرپیش‌فرض هست؛ جای‌نگهدارها حفظ شده‌اند؛ عربی حرف ویژۀ فارسی (پ چ ژ گ ی ک ۀ)، رقم فارسی و نیم‌فاصله ندارد؛ صورت‌های جمع برای ۰، ۱، ۲، ۳، ۱۰، ۱۱، ۱۰۰ و ۱۲۳۴؛ و صفحۀ اثر در `/ar/` عربی و در نشانی فارسی مانند پیش است. سه کلید در کد ساخته می‌شوند و در `DYNAMIC` آزمون آمده‌اند: «ص»، «ستون»، «فهارس».
+- **سنجش صفحۀ عربی روی کپی محلی** (`/ar/works/7206-…`): از ۲۱۹ تکه‌متن دیدنی عربی‌خط، ۱۳۰ تکه عربی است. ۸۹ تکۀ فارسی مانده از این‌هاست: جزءهای مشترک (`suggest.*`، `date-estimate`، `catalog-viewer`، `record-relations`، فرم بازخورد)، واژگان پایه («عربی»، نام موضوع)، و خود داده (نام کتابخانه، متن مأخذ).
+- **مقایسۀ HTML فارسی:** ۵۸ پرونده. با یکسان گرفتن رقم‌ها ۵۴ پرونده یکی بود؛ چهار تفاوت دیگر از دادۀ کپی محلی بود که نشست دیگری هم‌زمان تغییر می‌داد (کتابخانه‌ای تازه در فیلتر صفحۀ یک اثر، نمونه‌جستجوی تصادفی صفحۀ نخست، و یک درصد در آمار). مقایسۀ بایت‌به‌بایت در این اجرا به‌سبب همان تغییر داده‌ها ممکن نبود.
+- **مانده:** بقیۀ قالب‌ها و جزءها (گام ۳ طرح)، ۱۸۳ فراخوانی `Fa` در `app/`، واژگان پایه (گام ۴)، برچسب «النص بالفارسية» کنار متن‌های فارسی، و فونت رابط عربی.
+
+### گام ۱۴.۵۶۴: `projects`، `project_items`، `bookmarks.status`، `ProjectsController` و `DeskCitation`
+- **migration ‏`2026_12_09_300001`:**
+  - `projects`: `user_id`، `title` (۱۲۰؛ یکتا برای هر کاربر)، `description`.
+  - `project_items`: `project_id`، `itemable_type`/`itemable_id` (`Bookmark` یا `Note`)، `position`. کلید یکتا روی (پروژه، نوع، شناسه).
+  - `bookmarks.status`: یکی از کلیدهای `Bookmark::STATUSES` (`to-see`، `seen`، `image-requested`، `image-have`)، یا خالی.
+  - برای هر (کاربر، پوشه) یک پروژه ساخته می‌شود و نشان‌های آن پوشه به ترتیب شناسه در آن می‌آیند. سپس `bookmarks.folder` و نمایه‌اش برداشته می‌شوند. `down()` پوشه‌ها را از پروژه‌ها بازنمی‌سازد.
+- **مدل‌ها:**
+  - `Project::add()` مورد را در پایان پروژه می‌گذارد. `Project::forItems($class, $ids)` پروژه‌های فهرستی از نشان‌ها یا یادداشت‌ها را با یک پرس‌وجو برمی‌گرداند.
+  - با پاک شدن `Bookmark` یا `Note`، ردیف‌های `project_items` آن هم پاک می‌شوند (رخداد `deleted`).
+  - در ادغام، نشانِ ماندنی پروژه‌های نشانِ ادغام‌شده را هم می‌گیرد، و وضعیت آن را اگر خودش وضعیتی نداشته باشد.
+  - یادداشت پروژه‌هایش را در ویژگی سادۀ `projectList` نگه می‌دارد، نه در attribute مدل، تا ذخیره نشود.
+- **مسیرها (با `auth`، زیر `/my/desk/projects`):**
+  - `GET choices?type=bookmark|note&id=`: همۀ پروژه‌های کاربر، و اینکه آن مورد در هر یک هست یا نه.
+  - `POST /`: پروژه را می‌سازد، یا اگر پروژه‌ای با همان عنوان باشد همان را برمی‌گرداند، و مورد داده‌شده را در آن می‌گذارد.
+  - `GET`، `PATCH` و `DELETE {project}`.
+  - `POST` و `DELETE {project}/items`.
+  - `POST {project}/order` با `items` (شناسه‌های `project_items`؛ شناسۀ بیگانه نادیده گرفته می‌شود).
+  - `GET {project}/bibliography.{txt|bib|ris}`.
+  - مسیر `desk.folders` برداشته شد. `PATCH /my/desk/bookmarks/{id}` اکنون `status` می‌گیرد.
+- **`<x-project-picker kind= id-expr=>`:** درون یک `x-if` می‌آید تا فهرستش تنها با باز شدن گرفته شود. پس از هر تغییر، رخداد `projects-changed` را با پروژه‌های آن مورد می‌فرستد. `<x-bookmark>`، ردیف‌های زبانۀ نشان‌ها و یادداشت‌ها آن را به کار می‌برند.
+- **`App\Support\DeskCitation::for($record, $page)`:**
+  - صفحۀ منبع (`SourceVolume` با page) و `SourceItem` به `SourceReference` سپرده می‌شوند: متن با `chicago()` و نشانی، و `bibtex()` و `ris()` خودش.
+  - نسخه (`MANSCPT`)، اثر، شخص و کتابخانه (`GEN`) با پدیدآور، عنوان، کتابخانه، شهر، شمارۀ نسخه و نشانی کوتاه (`/works/12`) آورده می‌شوند. ورودی BibTeX آن‌ها `@misc` است.
+  - `SourceReference::latin()` عمومی شد.
+  - رکوردهای پروژه به ترتیب پروژه گرد می‌آیند، از نشان‌ها و از پیوندهای یادداشت‌ها، و هر رکورد یک بار.
+- **بار صفحه‌ها:**
+  - صفحۀ رکورد پرس‌وجوی تازه‌ای ندارد، چون وضعیت در همان پرس‌وجوی نشان خوانده می‌شود.
+  - زبانۀ نشان‌ها دو پرس‌وجو افزود: پروژه‌های کاربر، و `forItems`.
+  - صفحۀ پروژه موارد را با `morphWith` تودرتو بار می‌کند.
+- **آزمون‌ها:** `tests/Feature/DeskProjectsTest.php` (۴). `BookmarksTest` برای وضعیت و پروژه به‌روز شد. تبدیل پوشه به پروژه روی `fahares_prod` با سه نشان آزمایشی در دو پوشه آزموده شد و سپس همه برداشته شد.
+
+### گام ۱۴.۵۶۵: مشترک پاکستان ج ۵ از noorlib
+
+- **دریافت:** noorlib.ir کتاب 31661 تنها چند صفحۀ رایگان را در نمایشگر می‌دهد (`/api/book/getBookPageContent` برای باقی: «امکان واکشی محتوای صفحه وجود ندارد»، حتی با حساب واردشده). کاربر از پنجرۀ «دانلود کتاب» کل کتاب (۹۴۵ صفحه، از اعتبار بستۀ طلایی) را خواست. صفحۀ «دانلودها» پروفایل دکمۀ دانلود دارد که به `/file/book/download/<guid>` می‌رود. پنل مرورگر داخلی دانلود را قطع می‌کند (`ERR_ABORTED`)، ولی همان نشانی با `curl` بی کوکی PDF را داد.
+- **پرونده:** `../fahares-sources/mushtarak-pakistan/noorlib/noorlib-31661-v05.pdf` (۹۴۷ برگ، ۶۷۲×۹۸۶، md5 `8abd739035c0188c8448375ad28e1c6e`، در `MD5SUMS`). برگ ۳ تا ۲۶ پیشگفتار است با صفحه‌شماری جدا (۱ تا ۲۴).
+- **نقشه:** `v05.map.json`: برگ = صفحه + ۲۶، جز ص ۶۰۷ تا ۷۵۲ که برگ = ۱۳۸۵ − صفحه. سرصفحۀ برگ‌های ۶۳۲ (۶۰۶)، ۶۳۳ (۷۵۲)، ۷۷۶ (۶۰۹)، ۷۷۸ (۶۰۷)، ۷۷۹ (۷۵۳)، ۸۰۰ (۷۷۴) و ۹۴۷ (۹۲۱) دیده شد. ص ۳۰ «بدایع الانشاء» و ص ۸۵۸ (نامه به خواجه نصیر) با ارجاع فنخا می‌خوانند.
+- **برگه‌ها:** `extract_edition_pages.py --code mushtarak-pakistan --volume 5 --map v05.map.json --width 672 --mupdf`، ۹۲۱ پرونده، ۷۴ مگابایت، در `storage/app/public/catalogs/mushtarak-pakistan/v05` نسخۀ اصلی.
+- **کد:** `config/bibliography.php`: `last_pages` مشترک پاکستان `[3 => 2133, 5 => 921]`. `BibliographyLinksTest`: «مشترک پاکستان 609/5» به برگه می‌رود، 3466/5 نه، و «39/5» در آزمون صفحۀ ۹۴ فنخا اکنون پیوند دارد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 1»، اجرای دوم بی آن. صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ پاسخ ۲۰۰ و برگۀ مشترک پاکستان دارند.
+- **فرهنگ سخنوران:** چاپ طلایه (زمستان ۱۳۶۸، دو جلد با صفحه‌شماری پیوسته، fanuus) در `../fahares-sources/sokhanvaran/` نگه داشته شد. ص ۲۳۲ آن «جنون» و ص ۴۳۶ «سایل» است، ولی فنخا «راقم مشهدی» را در ۲۳۲ و «ضیاء اصفهانی» را در ۴۳۶ می‌آورد؛ پس چاپ دیگری است.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
+
+### گام ۱۴.۵۶۸: رشته‌های صفحۀ نسخه و جزءهای مشترک
+
+- **قالب‌ها:** `manuscripts/show`، `works/partials/copy-filters`، `list-stats/panel` و جزءهای `suggest/*`، `source/*`، `manuscript-*`، `work-*`، `record-relations`، `record-history`، `contributors`، `date-conflict-note`، `bookmark`، `web-push`، `visit-count`، `library-logo`، `search/list-tools`، `ui/machine-badge`، `ui/source-text`، `edit/pencil`، `password-toggle`.
+- **`scripts/dev/i18n-left <قالب>…`:** هر سطری که پس از کنار گذاشتن `__('…')`، `trans_choice('…')`، comment و «،» هنوز حرف فارسی دارد. آنچه می‌ماند باید یکی از این‌ها باشد: مقایسه با داده، regex، مقدار فرستاده به سرور.
+- **آنچه دانسته پیچیده نشد:**
+  - `suggest/desk`: واحد «ص/ستون» و سازندۀ «ج … ص … ردیف …» (سطرهای ۳۵ و ۴۹۶ تا ۴۹۹) مقدار ذخیره‌شدنی می‌سازند و می‌خوانند؛ `value="بله"`/`"خیر"` به سرور می‌رود.
+  - `record-relations`: «پدیدآور متن اصلی» کلید گروه است.
+  - `manuscripts/show`: `$sealKind` از روی متن داده تعیین می‌شود؛ فقط نمایشش `__($sealKind)` شد (کلیدهای پویا: «مهر»، «وقف»، «تملک» در `DYNAMIC` آزمون).
+- **جمله‌های چندپاره:** جایی که میان جمله تگ HTML یا مقدار Alpine است (پیوند، `<strong x-text>`)، پاره‌ها جدا کلید شده‌اند تا خروجی فارسی بایت‌به‌بایت بماند، مثل «این نسخه عکسی یا میکروفیلمِ» + پیوند + «است.». در عربی پارۀ پایانی «.» ترجمه شده است. این‌ها برای زبان چپ‌به‌راست باید یک کلید با جای‌نگهدار HTML شوند.
+- **دو تغییر جز پیچیدن:** پیش‌فرض prop در `work-inherited` (`label`) و پارامتر `$label` در `suggest/notes` از متن فارسی به `null` رفت و متن در جای نمایش با `?? __('…')` می‌آید، چون پیش‌فرض نمی‌تواند `__()` را صدا بزند.
+- **رشته‌هایی که هنوز از PHP می‌آیند و فارسی می‌مانند:** برچسب رابطه‌ها (`RecordRelations`)، `Source::legend`، `textTitle()`، `machineNote()`، `cardLabel()`، `rangeLabel()`، متن تخمین تاریخ، برچسب فیلدهای میز پیشنهاد (`SuggestionFields`). کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** ۵۶ از ۵۸ پرونده بایت‌به‌بایت یکی؛ دو تفاوت از نمونه‌جستجوی تصادفی صفحۀ نخست و ترتیب دو شهر هم‌شمار در یک فیلتر.
+- **سنجش صفحۀ عربی اثر نمونه:** تکه‌متن‌های فارسی از ۸۹ به ۴۱ رسید (از ۲۱۹). مانده: داده، نمایشگر برگه (`catalog-viewer`)، فرم بازخورد و متن‌های ساختۀ PHP.
+
+### گام ۱۴.۵۶۹: `saved_searches`، `follows`، `desk:check-follows` و `FollowsController`
+- **migration ‏`2026_12_09_400001`:**
+  - `saved_searches`: `user_id`، `title`، `type` (زبانۀ جست‌وجو)، `params` (json)، `notify`، `checked_at`، `new_ids` (json؛ حداکثر ۲۰۰ شناسۀ تازه‌تر نخست)، `new_count`.
+  - `follows`: `user_id`، `followable_type`/`followable_id` (`Work`، `Person` یا `Library`)، `checked_at`، `news` (json: `since` و شمار `manuscripts`، `works` و `edits`). کلید یکتا روی (کاربر، نوع، شناسه).
+- **پارامترهای جست‌وجو:** همان پارامترهای `/search` نگه داشته می‌شوند، بی `page`، `per_page`، `format`، `total`، `_token` و مقدارهای خالی، با کلیدهای مرتب. دو جست‌وجو با پارامترهای برابر یکی شمرده می‌شوند.
+- **`desk:check-follows` ‏(`--user=`، `--quiet-notice`):** در `routes/console.php` هر روز ساعت ۰۶:۳۰ به وقت تهران زمان‌بندی شده است.
+  - **جست‌وجو:** `SearchController::exportIds()` با `Request::create` اجرا می‌شود، همان راهی که `ExportSearchResults` در صف می‌رود، و ۵٬۰۰۰ نتیجۀ نخست را می‌خواند. از میان آن‌ها، رکوردهایی که `created_at`شان پس از `checked_at` است تازه شمرده می‌شوند. ترتیب جست‌وجو بر پایۀ تاریخ ساخت نیست، پس نتیجۀ تازه‌ای که بیرون از این ۵٬۰۰۰ بیفتد دیده نمی‌شود.
+  - **دنبال کردن:**
+    - نسخه‌های تازه با `manuscripts.work_id` یا `library_id` شمرده می‌شوند، و برای شخص با `manuscript_people.person_id`، که کاتب را هم دارد.
+    - آثار تازۀ شخص با `works.author_id` شمرده می‌شوند.
+    - ویرایش‌ها ردیف‌های `audit_logs` رکوردند، جز `create` و جز ویرایش‌های خود کاربر.
+  - **اعلان:** `Notice('desk.follows', …)` برای هر کاربر، با حداکثر ده سطر. گونۀ `desk.follows` در `config/notifications.php` برای همۀ کاربران است. پیش‌فرض‌هایش: database روشن، و mail، webpush و telegram خاموش.
+- **مسیرها (با `auth`):**
+  - `POST /my/desk/searches`؛ `PATCH`، `DELETE` و `POST …/seen` برای `/my/desk/searches/{search}`.
+  - `POST /my/desk/follows` (دنبال کردن یا برداشتنش با `type` و `id`)؛ `DELETE` و `POST …/seen` برای `/my/desk/follows/{follow}`.
+  - رکوردِ کاربر دیگر ۴۰۴ می‌دهد.
+- **`<x-bookmark>`:** برای اثر، شخص و کتابخانه دکمۀ «دنبال کن» را دارد. یک پرس‌وجوی تازه می‌افزاید، و اگر `news` پر باشد آن را پاک می‌کند.
+- **زبانۀ `follows` در `DeskController`:** نتیجه‌های تازۀ همۀ جست‌وجوها را با یک پرس‌وجو برای هر مدل بار می‌کند.
+- **ادغام:** `Bookmark::moveToTarget` اکنون `Follow::moveToTarget` را هم صدا می‌زند.
+- **آزمون‌ها:** `tests/Feature/DeskFollowsTest.php` (۴). در آزمون، `created_at` ردیف `audit_logs` باید صریح داده شود، چون پیش‌فرض پایگاه (`useCurrent`) جابه‌جایی زمانِ `travel()` را نمی‌بیند.

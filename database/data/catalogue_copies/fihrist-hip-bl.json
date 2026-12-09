@@ -1,0 +1,289 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-london-british-library",
+  "name": "بریتیش لایبرری",
+  "city": "لندن",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ بریتانیا (بریتیش لایبرری)"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Add MS 6903",
+   "folios": 27,
+   "lines": 13,
+   "script_names": "نستعلیق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_3125",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_3125",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_3125",
+    "shelfmark": "Add MS 6903",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7773",
+    "author_key": "person_19690624",
+    "title": "Arabic Translation of the Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates. This is a collection of the Hippocratic lemmata of Ḥunayn's version.",
+    "notes": [
+     "Original manuscript in the British Library.",
+     "The beginning of each Book is as follows: Bk 1: 1b; Bk 2: 5a; Bk 3: 8b; Bk 4: 11b; Bk 5: 17a; Bk 6: 22a; Bk 7: 24b."
+    ],
+    "bibliography": [
+     "http://www.qdl.qa/en/archive/81055/vdc_100000006416.0x000001"
+    ],
+    "extent": "27 leaves (ff. 1b-27a)",
+    "layout": "One column with 13 lines",
+    "hands": [
+     "The text is written in nastaliq.The beginning of each lemma is in rubric."
+    ],
+    "origin": "The copy was completed in the 18th century by an unnamed copyist.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "فصول أبقراط",
+    "author_name": "حنین بن إسحق",
+    "language": "عربی",
+    "transliteration": "arabic translation of ṯe hippocratic aphorisms",
+    "key": "fihrist:work_7773",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "9452",
+   "folios": 21,
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "690ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4036",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4036",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4036",
+    "shelfmark": "9452",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_7773",
+    "author_key": "person_19690624",
+    "title": "The Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains the book of Aphorisms attributed to Hippocrates. This is a collection of the Hippocratic lemmata of Ḥunayn's version.",
+    "notes": [
+     "Original manuscript in the British Library.",
+     "The introduction begins on p. 2. The beginning of each Book is as follows: Bk 1: 1b; Bk 2: 3a; Bk 3: 6a; Bk 4: 8a; Bk 5: 13b; Bk 6: 16a; Bk 7: 19b."
+    ],
+    "extent": "21 leaves (ff. 1b-21a)",
+    "layout": "One column with 23 lines",
+    "hands": [
+     "The text is written in naskh.The beginning of each lemma is in rubric."
+    ],
+    "origin": "The copy was completed in 690 1291 by an unnamed copyist.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "کتاب فصول أبقراط",
+    "author_name": "حنین بن إسحق",
+    "language": "عربی",
+    "transliteration": "ṯe hippocratic aphorisms",
+    "key": "fihrist:work_7773",
+    "method": "no_match",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "Or 6386",
+   "folios": 127,
+   "lines": 18,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4052",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4052",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4052",
+    "shelfmark": "Or 6386",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20968",
+    "author_key": "person_4405945",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains a commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the British Library",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 2b; the beginning of each Book is as follows: Bk1: 4b; Bk2: 22b; Bk3: 41b; Bk4: 55a; Bk5: 79a; Bk6: 101b; Bk7: 118b. The copy is incomplete; it ends in the middle of the commentary on lemma vii. 58."
+    ],
+    "bibliography": [
+     "Hamarneh, Sami Khalaf 1975 Catalogue of Arabic manuscripts on medicine and pharmacy at the British Library p.3."
+    ],
+    "extent": "127 leaves (ff. 2a-128b)",
+    "layout": "One column with 18 lines.The edges of many of the lines are cut off towards the end of the manuscript, which is missing the final leaves.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy is unnamed and undated. Hamarneh estimates the date of copying as 14th century.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "s-ul-fusul-i-buqrat-v20-404",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Or 1348",
+   "folios": 178,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "787ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4054",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4054",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4054",
+    "shelfmark": "Or 1348",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20969",
+    "author_key": "person_90068840",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the British Library",
+     "This is a lemmatically arranged commentary. The introduction begins on f. 1b; the beginning of each Book is as follows: Bk1: 2b; Bk2: 24a; Bk3: 72a; Bk4: 97a; Bk5: 131a; Bk6: 154a; Bk7: 167b."
+    ],
+    "bibliography": [
+     "Rieu, Charles, 1894, 545-6 no. 804."
+    ],
+    "extent": "178 leaves (ff. 1a-178b)",
+    "layout": "One column with 21-29 lines per page.",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "This copy was completed in 787 AH (1385 CE) by Khalīl ibn 'Abdullah ibn Sulaymān..",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط",
+    "author_name": "ابن القف الکرکی",
+    "language": "عربی",
+    "transliteration": "commentary on hippocratic aphorisms",
+    "key": "fihrist:work_20969",
+    "method": "author_differs",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "Or 5939",
+   "folios": 225,
+   "lines": 14,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4056",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4056",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4056",
+    "shelfmark": "Or 5939",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20540",
+    "author_key": "person_f1421",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the British Library",
+     "This is a thematically arranged commentary. It lacks the first few folios as well as the several folios at the end; it begins in the middle of the introduction, and ends in the middle of comm. on lemma i. 5. It has no chapter numbering. The last few folios are bound in the wrong order. After f.217, the correct order is 218, 224, 225, 223, 219, 220, 221, 222."
+    ],
+    "extent": "225 leaves (ff. 1a-225b)",
+    "foliation": "Modern pencil foliation in Arabic numerals at the top outer corner of side a of each folio.",
+    "layout": "One column with 14 lines per page.",
+    "hands": [
+     "Large naskh hand."
+    ],
+    "condition": "Water damage",
+    "origin": "The copy is unnamed and undated. Hamarneh estimates the date of copying around the 15th century.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "title": "شرح فصول أبقراط",
+    "author_name": "ابن قاسم الکیلانی",
+    "language": "عربی",
+    "transliteration": "commentary on hippocratic aphorisms",
+    "key": "fihrist:work_20540",
+    "method": "author_differs",
+    "reuse_key": true
+   }
+  },
+  {
+   "shelfmark": "Or 6419",
+   "folios": 101,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "724ق",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_4053",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_4053",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_4053",
+    "shelfmark": "Or 6419",
+    "collection": "Arabic Commentaries on the Hippocratic Aphorisms project collection",
+    "work_key": "work_20966",
+    "author_key": "person_17316331",
+    "title": "Commentary on Hippocratic Aphorisms",
+    "scribe": "Aḥmād ibn ʿAbd al-Rahmān ibn ʿUmar",
+    "language": "Arabic",
+    "summary": "This manuscript contains commentary on the book of Aphorisms attributed to Hippocrates.",
+    "notes": [
+     "Original manuscript in the British Library",
+     "This is a lemmatically arranged commentary. The first few folios are missing, so the copy begins with a middle of comm. on, lemma i. 1; the beginning of each Book is as follows: Bk2: 17b; Bk3: 30a; Bk4: 43b; Bk5: 62b; Bk6: 79a; Bk7: 90b."
+    ],
+    "bibliography": [
+     "Hamarneh, Sami Khalaf 1975 Catalogue of Arabic manuscripts on medicine and pharmacy at the British Library p.4, no.5."
+    ],
+    "extent": "101 leaves (ff. 1a-101b)",
+    "layout": "One column with 19 lines",
+    "hands": [
+     "The text is written in naskh."
+    ],
+    "origin": "The copy was completed in 724 A.H. 1324 CE by Aḥmad ibn 'Abd al-Raḥman ibn 'Umar.",
+    "subjects": [
+     "Medicine--Aphorisms",
+     "Medicine, Arab"
+    ]
+   },
+   "work": {
+    "slug": "شرح-الفصول-لإبقراط-83090",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11162"
+   }
+  }
+ ]
+}

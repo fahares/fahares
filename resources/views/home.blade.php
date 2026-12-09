@@ -4,7 +4,7 @@
 
 @php
     use App\Models\SiteSetting;
-    use App\Support\Fa;
+    use App\Support\Num;
     $interval = max(3, (int) SiteSetting::get('home.slide_interval')) * 1000;
 @endphp
 
@@ -87,7 +87,7 @@
                 ] as [$key, $statLabel, $statUrl])
                     <li class="relative px-3 sm:px-4 {{ $loop->first ? '' : "before:content-[''] before:absolute before:right-[-3px] before:top-1/2 before:-mt-[3px] before:w-1.5 before:h-1.5 before:bg-cinnabar before:rotate-45" }}">
                         <a href="{{ $statUrl }}" class="hover:text-ink transition">
-                            <b class="font-bold text-ink text-base sm:text-lg ml-1">{{ Fa::num($stats[$key]) }}</b>{{ $statLabel }}
+                            <b class="font-bold text-ink text-base sm:text-lg ml-1">{{ Num::num($stats[$key]) }}</b>{{ $statLabel }}
                         </a>
                     </li>
                 @endforeach
@@ -101,11 +101,11 @@
             <p class="flex-1 min-w-0 m-0 leading-6 text-muted">
                 <a href="{{ route('contributions.index') }}" class="font-bold text-ink hover:text-cinnabar">{{ config('contributions.title') }}</a>:
                 @if($contributions['total'])
-                    {{ Fa::num($contributions['total']) }} اصلاح تأییدشده از {{ Fa::num($contributions['researchers']) }} پژوهشگر@if($contributions['latest'])<span class="hidden md:inline">؛ تازه‌ترین: {{ $contributions['latest']['action'] }}@if($contributions['latest']['record']) در «{{ \Illuminate\Support\Str::limit($contributions['latest']['record']['label'], 50) }}»@endif</span>@endif.
+                    {{ Num::num($contributions['total']) }} اصلاح تأییدشده از {{ Num::num($contributions['researchers']) }} پژوهشگر@if($contributions['latest'])<span class="hidden md:inline">؛ تازه‌ترین: {{ $contributions['latest']['action'] }}@if($contributions['latest']['record']) در «{{ \Illuminate\Support\Str::limit($contributions['latest']['record']['label'], 50) }}»@endif</span>@endif.
                 @endif
                 <span class="hidden sm:inline">
                     @if($contributions['waiting'])
-                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ Fa::num($contributions['waiting']) }} دادۀ ماشینی در «{{ config('contributions.review_title') }}» منتظر پاسخ شماست.</a>
+                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ Num::num($contributions['waiting']) }} دادۀ ماشینی در «{{ config('contributions.review_title') }}» منتظر پاسخ شماست.</a>
                     @else
                         با پیشنهاد اصلاح در صفحۀ هر نسخه یا اثر، در درستی داده‌ها سهیم شوید.
                     @endif
@@ -136,7 +136,7 @@
                         </div>
                         <span class="text-xs sm:text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition">{{ $c->name }}</span>
                         @if($c->life_years_text)
-                            <span class="text-[11px] text-muted leading-tight">{{ Fa::digits($c->life_years_text) }}</span>
+                            <span class="text-[11px] text-muted leading-tight">{{ Num::digits($c->life_years_text) }}</span>
                         @endif
                     </a>
                 @endforeach
@@ -165,7 +165,7 @@
                         <figure class="absolute inset-0 m-0 transition-opacity duration-700 motion-reduce:transition-none"
                                 :class="i === {{ $loop->index }} ? 'opacity-100 z-10' : 'opacity-0 z-0'"
                                 @if(! $loop->first) x-cloak @endif
-                                aria-roledescription="slide" aria-label="{{ Fa::digits($loop->iteration) }} از {{ Fa::digits($slides->count()) }}"
+                                aria-roledescription="slide" aria-label="{{ Num::digits($loop->iteration) }} از {{ Num::digits($slides->count()) }}"
                                 :aria-hidden="i !== {{ $loop->index }}">
                             @if($slide->link_url)<a href="{{ $slide->link_url }}" class="block w-full h-full" :tabindex="i === {{ $loop->index }} ? 0 : -1">@endif
                                 <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" class="w-full h-full object-cover"
@@ -191,7 +191,7 @@
                         </button>
                         <div class="absolute bottom-2 inset-x-0 z-20 flex justify-center gap-2">
                             @foreach($slides as $slide)
-                                <button type="button" @click="go({{ $loop->index }})" aria-label="تصویر {{ Fa::digits($loop->iteration) }}"
+                                <button type="button" @click="go({{ $loop->index }})" aria-label="تصویر {{ Num::digits($loop->iteration) }}"
                                         class="w-2.5 h-2.5 rotate-45 border border-white/80 transition cursor-pointer"
                                         :class="i === {{ $loop->index }} ? 'bg-white' : 'bg-white/20 hover:bg-white/50'"></button>
                             @endforeach
@@ -238,7 +238,7 @@
                         <a href="{{ route('subjects.show', $subject) }}" class="flex items-baseline gap-2 py-1.5 group">
                             <span class="font-semibold text-ink group-hover:text-cinnabar transition whitespace-nowrap">{{ $subject->title }}</span>
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Fa::num($subject->works_count) }} اثر</span>
+                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($subject->works_count) }} اثر</span>
                         </a>
                     </li>
                 @endforeach
@@ -247,7 +247,7 @@
         <div>
             <div class="flex items-baseline justify-between gap-3 mb-4">
                 <h2 class="rubric text-xl">بزرگ‌ترین گنجینه‌ها</h2>
-                <a href="{{ route('libraries.index') }}" class="text-xs sm:text-sm font-semibold text-cinnabar hover:underline whitespace-nowrap">همۀ {{ Fa::num($stats['libraries']) }} کتابخانه</a>
+                <a href="{{ route('libraries.index') }}" class="text-xs sm:text-sm font-semibold text-cinnabar hover:underline whitespace-nowrap">همۀ {{ Num::num($stats['libraries']) }} کتابخانه</a>
             </div>
             <ul>
                 @foreach($topLibraries as $lib)
@@ -256,7 +256,7 @@
                             <span class="font-semibold text-ink group-hover:text-cinnabar transition min-w-0">{{ $lib->display_name }}</span>
                             @if($lib->city)<span class="text-xs text-muted whitespace-nowrap">{{ $lib->city }}</span>@endif
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Fa::num($lib->manuscripts_count) }} نسخه</span>
+                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($lib->manuscripts_count) }} نسخه</span>
                         </a>
                     </li>
                 @endforeach
