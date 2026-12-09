@@ -16843,7 +16843,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - بازبینی «القرآت» (Add. 1134 تا 1150، زیر قرآن با کلید) و بیشتر عنوان‌های نزدیک برای مصرف کمتر انجام نشد.
 - **تمرین (کپی محلی، با منچستر):** خشک «create: 4790 copies (1806 under existing works, 2984 under new works, 2834 works)». اجرا «4790 copies made» در ۴ دقیقه و ۲۲ ثانیه. خشک دوم «4790 unchanged». کمبریج در کپی ماند.
 - **لوگو:** `../fahares-sources/library-logos/cambridge.png` از `https://assets.webplatform.apps.cam.ac.uk/v1-latest/images/logo/ucam-logo-colour-text-black.svg`، با Chrome بی‌سر به PNG شفاف و سپس بریده، ۱۴۰۰×۲۹۱ (اصل در `originals/cambridge-dl/`).
-- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-cambridge.json --dry-run < /dev/null` و بی آن. این اجرا حدود ۵ دقیقه یا بیشتر طول می‌کشد، پس با `--wait` در پس‌زمینه اجرا شود.
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، انتشار `97f45c99`):**
+  - پشتیبان `~/backups/before_step14541_20261209_1836.sql.gz` (۴۵۳٬۳۱۷٬۶۳۷ بایت، «Database: default»، md5 `88ac0ae1abed04d2567b1c7b6e9d633e`).
+  - خشک «create: 4790 copies (1806 under existing works, 2984 under new works, 2834 works)»، برابر تمرین.
+  - اجرا از ۱۸:۳۹. ssh پس از یک دقیقه بسته شد (خروج ۲۵۵) و فرمان در کانتینر تا حدود ۱۹:۱۵ ادامه یافت. خشک بعدی «4790 unchanged» داد.
+  - کتابخانه #۱۰۶۰، لوگو `libraries/logos/library_1060_1796832566.png` (۱۴۰۰×۲۹۱).
 
 ### گام ۱۴.۵۴۳: کتابخانۀ بریتانیا (`fihrist-bl.json`)
 - **پرونده‌ها و کتابخانه:**
@@ -17030,3 +17034,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`، یکی‌یکی):**
   1. `php artisan fahares:copy-excerpts --apply < /dev/null`، حدود ۲ تا ۳ دقیقه.
   2. `php artisan fahares:fill-text-excerpts --apply < /dev/null`
+### گام ۱۴.۵۴۷: کتابخانۀ بادلیان آکسفورد (`fihrist-oxford.json`)
+- **پرونده‌ها:** `../fahares-sources/fihrist/oxford/` (۴٬۵۰۹ XML از `collections/oxford university/`)، `oxford-latin-titles.tsv` و `-fa.tsv`، و `overrides-oxford.tsv` (۴۷).
+- **کتابخانه:** `uk-oxford-bodleian-library`، «کتابخانۀ بادلیان»، آکسفورد، «کتابخانۀ بادلیان دانشگاه آکسفورد».
+- **`shelfmark()`:** `manuscript_33188` (پروندۀ MS_Ouseley_146.xml که «MS. Elliott 412» دارد) ← «MS Ouseley 146». پس از آن همۀ شماره‌ها یکتا هستند.
+- **`parse_tei.py --parents`:** ۷٬۱۱۰ قلم. برگ ۴٬۴۹۳، سال هجری ۱٬۰۴۴ و سال میلادی ۳٬۶۴۷ (بیشتر تاریخ‌ها در این مجموعه میلادی‌اند).
+- **عنوان لاتین (۳٬۶۹۵):** ۱۰ قلم هیچ آگاهی ندارند و در `overrides-oxford.tsv` `untitled` شدند. ۳٬۶۸۵ قلمِ دیگر به پنج بخش ۷۳۷تایی رفت و پنج زیرعامل (Sonnet) پیش‌نویس کردند: ۱٬۸۷۱ `title`، ۱٬۷۸۲ `description` و ۳۲ `unsure`. بازبینی تنها نمونه‌ای بود.
+- **`build.sh`:** بریتیش لایبرری به نقشۀ کلید رفت. `site-copies.tsv` از کپی محلی، با بریتیش لایبرری، ۱۵٬۴۱۸ نسخه دارد.
+- **تطبیق:**
+  - **زیر اثر موجود (۳٬۰۰۲):** ۲٬۵۱۹ کلید، ۱۷۹ تنها عنوان، ۱۷۱ عنوان و مؤلف، ۶۸ واژه‌ها، ۴۲ دیگر و ۲۳ دستی.
+  - **زیر اثر تازه (۴٬۱۰۸، در ۳٬۷۸۰ اثر):** ۱٬۹۹۳ بی‌همتا، ۱٬۸۱۸ توضیح، ۱۵۸ چندنامزدی، ۱۱۰ مؤلف دیگر، ۱۴ دستی، ۱۰ بی‌عنوان و ۵ عنوانِ عام.
+- **کلید نادرست از مجموعه‌های پیشین:** از ۲۷۴ تطبیقِ مشکوک، تنها آن‌هایی خوانده شد که به اثرِ بی‌مؤلف می‌رسیدند (۳۰).
+  - **`new`:** «كتاب التصريف» (۷ نسخه، به «[رسالۀ فارسی ناشناخته …]» رفته بود)، «آشوب‌نامۀ هندوستان»، «ترجمة التوراة»، رسالۀ طب پاراسلسوس، «تاريخ رشيدی»، «بيطرنامه» و دو «وقائع».
+  - **«المقصود» (۷ نسخه)** ← `al-maqsud-fi-ssarf-v31-685`.
+  - **«بيسرنامه»** ← `bi-sar-name-v6-660`.
+- **`strict_near.py`:** ۱۸ نامزد آمد و ۱۵ پذیرفته شد، مانند «تجارب الأمم»، «قمع النفوس» (۲)، «جهان دانش» و «لطائف المنن». سه نامزد رد شد: «غزليات» هلالی، «أنیس الطالبین» و «تاج القصص».
+- **تمرین (کپی محلی، با بریتیش لایبرری):** خشک «create: 7110 copies (3002 under existing works, 4108 under new works, 3780 works)». اجرا «7110 copies made». خشک دوم «7110 unchanged». آکسفورد در کپی ماند.
+- **لوگو:** `../fahares-sources/library-logos/oxford.png` از `https://www.bodleian.ox.ac.uk/sites/default/files/bodreader/site-logo/bod-logo-website.png`. لوگو سفید بود، پس رنگ‌هایش وارونه شد (`-channel RGB -negate`). PNG ۳۲۱×۱۱۵ با زمینۀ شفاف، و بریده ۳۱۴×۸۸ (اصل در `originals/oxford-dl/`).
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run --wait` در پس‌زمینه: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-oxford.json --dry-run < /dev/null` و بی آن. این اجرا حدود یک ساعت در کانتینر طول می‌کشد.
