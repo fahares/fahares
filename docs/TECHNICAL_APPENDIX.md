@@ -17620,11 +17620,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`config/page_links.php`:** `dharia.contextual` با `names` «فهرسها» (با نشانۀ لاتین پیش از آن) و سه الگوی کتابخانه. هر کتابخانۀ دیگر، و هر نامی در پرانتز، به `''` می‌رسد.
 - **آزمون:** `tests/Feature/DhariaLibraryCatalogueTest.php`.
 
-### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
-- **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
-- **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
-
 ### گام ۱۴.۵۸۱: زمینۀ کاغذی
 - **کاشی‌ها:** [scripts/dev/paper-texture](../scripts/dev/paper-texture) با numpy و Pillow کاشی‌ها را در `public/images/paper/` می‌سازد: `recycled.webp` و `recycled-night.webp`.
   - نویزها با FFT ساخته می‌شوند، پس خودبه‌خود تکرارپذیرند. الیاف و ذره‌ها هر کدام در ۹ جای جابه‌جا کشیده می‌شوند تا از لبۀ کاشی بگذرند.
@@ -17635,3 +17630,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - متغیر تازۀ `--paper-texture` برای روز و شب کاشی خودش را دارد.
   - `.bg-parchment-pattern`، کلاس `<body>` در `layouts/app`، به‌جای نقطه‌های شعاعی پیشین این کاشی را تکرار می‌کند.
   - `--paper` (کلاس `bg-paper`) دست نخورد.
+
+### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
+- **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
+- **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
