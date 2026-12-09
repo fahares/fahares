@@ -17140,3 +17140,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - رد شمارۀ گرفته‌شده و «شمارۀ فنخا درست است».
   - کنار ماندن نسخه‌ای که شماره‌اش عوض شده است.
 - **اجرا در پروداکشن، پس از انتشار:** با تأیید کاربر، پشتیبان و سپس `scripts/dev/prod-run item64-shelfmarks -- 'php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`. این فرمان فقط ۲۰۹ سطر `manuscript_reviews` می‌سازد.
+### گام ۱۴.۵۵۵: چهارده مجموعۀ کوچک Fihrist
+- **پرونده‌ها:** `../fahares-sources/fihrist/{fitzwilliam,jesus,queens,hertford,keble,blackburn,trinityox,leicester,trinityhall,tcd,wigan,stantonys,newcollege,aiit}/` (۱۱۵ XML). `small-latin-titles-fa.tsv` (۲۹ عنوان، همه را خودم نوشتم) و `overrides-small.tsv` مشترک‌اند. `build.sh` آن‌ها را در یک حلقه می‌سازد، و هر کدام کتابخانه و پروندۀ دادۀ خود را دارد (`fihrist-<key>.json`).
+- **کتابخانه‌ها (`build_import.py`، `LIBRARIES`):** `uk-cambridge-fitzwilliam-museum`، `uk-cambridge-jesus-college`، `uk-cambridge-queens-college`، `uk-oxford-hertford-college`، `uk-oxford-keble-college`، `uk-blackburn-museum`، `uk-oxford-trinity-college`، `uk-leicester-university`، `uk-cambridge-trinity-hall`، `ie-dublin-trinity-college` (دوبلین، ایرلند)، `uk-wigan-archives`، `uk-oxford-st-antonys-college`، `uk-oxford-new-college` و `uk-cambridge-ancient-india-iran-trust`.
+- **`overrides-small.tsv`:**
+  - Hart 21172/2 تا 51 `skip`: دفتر بلکبرن یک جُنگ است، و Hart 21172/1 «[جنگ اشعار فارسی و ترکی]» تمام آن است.
+  - `skip` برای سه مرقع خوشنویسی: فیتزویلیام MS 263-1949 و MS McClean 200*، و ویگان Acc. 2023/72 (مورد ۱۸۷).
+- **`build.sh`:** آکسفورد به نقشۀ کلید رفت و پرونده‌اش دیگر دوباره ساخته نمی‌شود. `site-copies.tsv` از کپی محلی، با آکسفورد، ۲۲٬۵۲۸ نسخه دارد.
+- **تطبیق:** ۹۶ نسخه زیر اثر موجود و ۵۱ نسخه زیر اثر تازه. برای ۱۴۷ نسخه، بازبینی دستیِ تطبیق‌ها انجام نشد.
+- **تمرین (کپی محلی):** هر چهارده «copies made» و سپس «unchanged». مجموعه‌ها در کپی ماندند.
+- **لوگوها:** هنوز گرفته نشده‌اند.
+- **اجرا در تولید، پس از انتشار:** با تأیید کاربر، پشتیبان کامل از کانتینری که `MARIADB_DATABASE=default` دارد، سپس با `prod-run`، برای هر کلید: `php artisan catalogs:import-copies database/data/catalogue_copies/fihrist-<key>.json --dry-run < /dev/null` و بی آن.

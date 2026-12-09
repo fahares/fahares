@@ -1,0 +1,151 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-leicester-university",
+  "name": "دانشگاه لستر",
+  "city": "لستر",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ دانشگاه لستر"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 277",
+   "lines": 15,
+   "script_names": "نسخ",
+   "incipit_text": "الحمد لله رب العالمین و العاقبة للمتقین… قال الشیخ الامام الفقیه ابواللیث نصر بن محمد بن ابراهیم السمرقندی",
+   "explicit_text": "أنه قال من عطس ثلاث عطسات متوالیات استقر الایمان فی قلبه",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12643",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_12643",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_12643",
+    "shelfmark": "MS 277",
+    "work_key": "work_1630",
+    "author_key": "person_51676273",
+    "title": "Bustān al-ʿārifīn",
+    "author": "Abū al-Layth Naṣr ibn Muḥammad al-Samarqandī",
+    "language": "Arabic",
+    "summary": "Copy of the Sufi treatise Bustān al-ʿārifīn by the 10th-century Ḥanafī scholar Abū al-Layth al-Samarqandī, on spiritual and moral conduct. Incomplete at the beginning and the end.",
+    "notes": [
+     "Acephalous: the text begins in the middle of the table of contents (sections 24–118, ff. 1r–3r) and breaks off abruptly at the start of chapter 100 (Tasmīt al-ʿāṭis). The title is given as Kitāb al-Bustān in the preface (f. 5r). The colophon survives on the final leaf, which is pasted to the rear board. Folio references count from the first surviving leaf."
+    ],
+    "extent": "Not counted; the leaves are too brittle to handle. 215 133 155 75",
+    "foliation": "No foliation.",
+    "layout": "15 lines per page.",
+    "hands": [
+     "One hand, probably Persian. Naskh in black ink, with headings and overlinings in red."
+    ],
+    "binding": "Dark blue cloth over leather-covered boards, detached; with a cord for tying it shut.",
+    "condition": "Leaves very brittle and browned; slight damp-staining; binding detached.",
+    "origin": "Undated; possibly 18th century Unknown",
+    "provenance": [
+     "Naṣīr Khān (note, f. 4r); Sayyid Raḥīm Muslim (ownership note and iqrār, final leaf). Both notes are in Persian with prices in rupees, so the manuscript was owned in India."
+    ],
+    "acquisition": "Acquired by the University of Leicester Archives and Special Collections in 2014.",
+    "source": "Based on the University of Leicester Library Catalogue, revised and enhanced by Sheida Heydarishovir from examination of the manuscript (November 2026).",
+    "subjects": [
+     "Religious life--Islam",
+     "Sufism--Doctrines--Early works to 1800",
+     "Religious ethics"
+    ]
+   },
+   "work": {
+    "slug": "bustan-ul-arifin-v5-1753",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 284",
+   "folios": 76,
+   "lines": 15,
+   "script_names": "مغربی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12644",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_12644",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_12644",
+    "shelfmark": "MS 284",
+    "work_key": "work_112",
+    "title": "Qurʾān",
+    "scribe": "Bīrān Muḥammad ibn Muḥammad",
+    "language": "Arabic",
+    "summary": "A Qurʾān in Maghribī script, now kept in the collection as three parts: the Qurʾān 71(loose leaves, out of order); Sūrat Yā Sīn (4 leaves, more worn and folded); and a single leaf with poetry and the colophon. The same hand and leaf size suggest they were once a single manuscript, with the colophon leaf probably at the end.",
+    "notes": [
+     "Verses separated by red circles."
+    ],
+    "extent": "76 leaves . 165 115 135 80",
+    "foliation": "No foliation.",
+    "layout": "14–15 lines per page.",
+    "hands": [
+     "Maghribī, in brown ink, with vowels and verse markers in red."
+    ],
+    "decoration": "Marginal roundels marking text divisions; colophon in a cloud-shaped frame in brown and red.",
+    "binding": "Unbound in the Maghribi manner; kept in a goatskin wallet with a long strap for closing it.",
+    "condition": "Loose leaves, out of order; damp-stained.",
+    "origin": "Undated North Africa (Maghrib)",
+    "acquisition": "Acquired by the University of Leicester Archives and Special Collections in 2016. In 2023 two sheets of magical inscriptions were moved from this wallet to MS 289.",
+    "source": "Based on the University of Leicester Library Catalogue, revised and enhanced by Sheida Heydarishovir from examination of the manuscript (November 2026).",
+    "subjects": [
+     "Koran"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 289",
+   "folios": 147,
+   "script_names": "مغربی",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_12645",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_12645",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_12645",
+    "shelfmark": "MS 289",
+    "title": "Miscellany of magical texts",
+    "scribe": "Muḥammad ibn Ramaḍān",
+    "language": "Arabic",
+    "summary": "A miscellany of magical texts in several Maghribī hands, on loose leaves of various sizes, now out of order. It contains magic squares; geomantic tableaux; talismanic designs; a short treatise on the names and figures of angels; instructions for amulets and talismans; small folded sheets, probably once used as amulets; and several astrological tables (the months in their Maghribi forms with their zodiac signs, the lunar mansions marked auspicious, inauspicious or mixed, and the planets). No title, author or date.",
+    "notes": [
+     "Two sheets showing angels with their names (e.g. Gabriel) were added from MS 284 in 2023."
+    ],
+    "extent": "147 leaves (library count; a note kept with the manuscript says 113), plus the 2 sheets added in 2023. Leaves of various sizes, up to 230 × 165 mm.",
+    "hands": [
+     "Several Maghribī hands."
+    ],
+    "decoration": "Designs in black and red ink.",
+    "binding": "Detached Maghribi-style wallet binding of skin, with a leather strap; the leather covering over the cloth is now largely lost.",
+    "condition": "Loose; some leaves brittle and slightly water-stained; some sewn together with thread.",
+    "origin": "19th or early 20th century (Wakefield) North Africa (Maghrib)",
+    "acquisition": "In the University of Leicester Archives and Special Collections by 1998.",
+    "source": "Based on the University of Leicester Library Catalogue, revised and enhanced by Sheida Heydarishovir from examination of the manuscript (November 2026).",
+    "subjects": [
+     "Magic",
+     "Islamic magic",
+     "Africa, North"
+    ]
+   },
+   "work": {
+    "title": "[مجموعۀ رساله‌های سحر و طلسم]",
+    "language": "عربی",
+    "transliteration": "miscellany of magical texts",
+    "method": "description"
+   }
+  }
+ ]
+}

@@ -1,0 +1,633 @@
+{
+ "step": "14.531",
+ "library": {
+  "slug": "uk-oxford-keble-college",
+  "name": "کالج کبل دانشگاه آکسفورد",
+  "city": "آکسفورد",
+  "country": "بریتانیا",
+  "full_name": "کتابخانۀ کالج کبل دانشگاه آکسفورد"
+ },
+ "source": {
+  "code": "fihrist",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "Fihrist",
+  "title": "Fihrist: فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+  "publisher": "Bodleian Libraries and Cambridge University Library",
+  "publication_place": "Oxford",
+  "description": "فهرست برخط نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا، با رکوردهای TEI در GitHub (fihristorg/fihrist-mss)."
+ },
+ "copies": [
+  {
+   "shelfmark": "Keble MS. 24/1",
+   "folios": 67,
+   "lines": 19,
+   "range": "1ر تا 8پ",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23041",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23041",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23041",
+    "shelfmark": "Keble MS. 24",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21493",
+    "author_key": "person_f407",
+    "title": "Various Prophetic traditions about prayer.",
+    "author": "Anonymous",
+    "language": "Persian",
+    "summary": "A Persian explanation of the 12th portion (juzʾ) of the Qurʼan, preceded by traditions about prayer.",
+    "extent": "ff. 67 220 130",
+    "layout": "One column of 19 lines per page. 176 85",
+    "hands": [
+     "Script: Coarse naskh."
+    ],
+    "decoration": "No decoration.",
+    "origin": "Undated.",
+    "acquisition": "Presented to Keble College in 1899 by Rev. R. M. Kirwan, Commoner of the College, 1880, Chaplain to 1st Division, Tirah Expeditionary Force, 1897-8.",
+    "source": "Born digital, with reference to Keble College's Handlist of Manuscripts.",
+    "subjects": [
+     "Koran--Hermeneutics",
+     "Prayer in the hadith"
+    ]
+   },
+   "work": {
+    "title": "[احادیث نبوی دربارۀ نماز]",
+    "language": "فارسی",
+    "transliteration": "vareoos prophetec tradeteons aboot prayer",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 24/2",
+   "folios": 67,
+   "lines": 19,
+   "range": "9ر تا 66پ",
+   "script_names": "نسخ",
+   "incipit_text": "رب یسر بسم الله الرحمن الرحیم وتمم بالخبر وما من دابة ونیست یا هیچ جنبیده فی الارض در زمین",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23041",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23041",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23041",
+    "shelfmark": "Keble MS. 24",
+    "collection": "Oriental Manuscripts",
+    "author_key": "person_f407",
+    "title": "An anonymous exposition in Persian of the 12th juzʾ of the Qurʼān",
+    "author": "Anonymous",
+    "language": "Persian, Arabic",
+    "summary": "A Persian explanation of the 12th portion (juzʾ) of the Qurʼan, preceded by traditions about prayer.",
+    "notes": [
+     "i.e. Q: 11:6 - 12:52."
+    ],
+    "extent": "ff. 67 220 130",
+    "layout": "One column of 19 lines per page. 176 85",
+    "hands": [
+     "Script: Coarse naskh."
+    ],
+    "decoration": "No decoration.",
+    "origin": "Undated.",
+    "acquisition": "Presented to Keble College in 1899 by Rev. R. M. Kirwan, Commoner of the College, 1880, Chaplain to 1st Division, Tirah Expeditionary Force, 1897-8.",
+    "source": "Born digital, with reference to Keble College's Handlist of Manuscripts.",
+    "subjects": [
+     "Koran--Hermeneutics",
+     "Prayer in the hadith"
+    ]
+   },
+   "work": {
+    "title": "[شرح فارسی جزء دوازدهم قرآن]",
+    "language": "فارسی",
+    "transliteration": "an anonymoos exposeteon en persean of se 12s joz’ of se qor’ān",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 73/1",
+   "folios": 123,
+   "lines": 9,
+   "range": "1پ تا 48پ",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23043",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+    "shelfmark": "Keble MS. 73",
+    "collection": "Oriental Manuscripts",
+    "title": "Selections from the Qur'an. Followed by a short prayer.",
+    "language": "Arabic",
+    "notes": [
+     "Contains Q: 6: 1-3; 6: 63-165; 36; 44; 48: 1-29; 55: 1-78; 56; 67; 78; 93; 94; 102-104; 108; 110; 112-114; 1; 2: 1-5."
+    ],
+    "bibliography": [
+     "Parkes, pp. 303-304."
+    ],
+    "extent": "ff. ii + 123 150 100",
+    "layout": "One column of 9 lines per page. text has been frame ruled. 120 55",
+    "hands": [
+     "Script: Decent Naskh."
+    ],
+    "decoration": "Fol. 1b has an illuminated headpiece.",
+    "binding": "Dark green leather binding from Italy (?).",
+    "origin": "Undated.",
+    "acquisition": "Bequeathed to Keble College in 1890 by Henry P. Liddon [bookplate on inner back cover].",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Qur'an",
+     "God (Islam)--Name",
+     "Muslim pilgrims and pilgrimages--Mecca",
+     "Muḥammad, Prophet, d. 632"
+    ]
+   },
+   "work": {
+    "title": "[گزیده‌ای از قرآن با دعایی کوتاه]",
+    "language": "عربی",
+    "transliteration": "selections from ṯe qur’an. followed by a šort prayer",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 73/2",
+   "folios": 123,
+   "lines": 9,
+   "range": "49ر تا 51ر",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23043",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+    "shelfmark": "Keble MS. 73",
+    "collection": "Oriental Manuscripts",
+    "title": "Seven verses from the Qur'an",
+    "language": "Arabic, Ottoman Turkish",
+    "notes": [
+     "Said to have special properties."
+    ],
+    "extent": "ff. ii + 123 150 100",
+    "layout": "One column of 9 lines per page. text has been frame ruled. 120 55",
+    "hands": [
+     "Script: Decent Naskh."
+    ],
+    "decoration": "Fol. 1b has an illuminated headpiece.",
+    "binding": "Dark green leather binding from Italy (?).",
+    "origin": "Undated.",
+    "acquisition": "Bequeathed to Keble College in 1890 by Henry P. Liddon [bookplate on inner back cover].",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Qur'an",
+     "God (Islam)--Name",
+     "Muslim pilgrims and pilgrimages--Mecca",
+     "Muḥammad, Prophet, d. 632"
+    ]
+   },
+   "work": {
+    "title": "[هفت آیه از قرآن]",
+    "language": "عربی",
+    "transliteration": "seven verses from ṯe qur’an",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 73/3",
+   "folios": 123,
+   "lines": 9,
+   "range": "51ر تا 52پ",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23043",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+    "shelfmark": "Keble MS. 73",
+    "collection": "Oriental Manuscripts",
+    "title": "The 99 names of God in Arabic",
+    "language": "Arabic",
+    "extent": "ff. ii + 123 150 100",
+    "layout": "One column of 9 lines per page. text has been frame ruled. 120 55",
+    "hands": [
+     "Script: Decent Naskh."
+    ],
+    "decoration": "Fol. 1b has an illuminated headpiece.",
+    "binding": "Dark green leather binding from Italy (?).",
+    "origin": "Undated.",
+    "acquisition": "Bequeathed to Keble College in 1890 by Henry P. Liddon [bookplate on inner back cover].",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Qur'an",
+     "God (Islam)--Name",
+     "Muslim pilgrims and pilgrimages--Mecca",
+     "Muḥammad, Prophet, d. 632"
+    ]
+   },
+   "work": {
+    "title": "[نودونه نام خداوند]",
+    "language": "عربی",
+    "transliteration": "ṯe 99 names of god in arabic",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 73/4",
+   "folios": 123,
+   "lines": 9,
+   "range": "53پ تا 116ر",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23043",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+    "shelfmark": "Keble MS. 73",
+    "collection": "Oriental Manuscripts",
+    "author_key": "person_f407",
+    "title": "An anonymous work on the Ḥajj Pilgrimage in Turkish",
+    "author": "Anonymous",
+    "language": "Ottoman Turkish",
+    "notes": [
+     "Includes a table of contents on fol. 53b."
+    ],
+    "extent": "ff. ii + 123 150 100",
+    "layout": "One column of 9 lines per page. text has been frame ruled. 120 55",
+    "hands": [
+     "Script: Decent Naskh."
+    ],
+    "decoration": "Fol. 1b has an illuminated headpiece.",
+    "binding": "Dark green leather binding from Italy (?).",
+    "origin": "Undated.",
+    "acquisition": "Bequeathed to Keble College in 1890 by Henry P. Liddon [bookplate on inner back cover].",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Qur'an",
+     "God (Islam)--Name",
+     "Muslim pilgrims and pilgrimages--Mecca",
+     "Muḥammad, Prophet, d. 632"
+    ]
+   },
+   "work": {
+    "title": "[رساله‌ای ترکی دربارۀ حج]",
+    "language": "ترکی",
+    "transliteration": "an anonymoos vork on se hajj pelgremage en torkeš",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 73/5",
+   "folios": 123,
+   "lines": 9,
+   "range": "116پ تا 117پ",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23043",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+    "shelfmark": "Keble MS. 73",
+    "collection": "Oriental Manuscripts",
+    "author_key": "person_f407",
+    "title": "Short note in Turkish on the legal stipulations for the Ḥajj Pilgrimage",
+    "author": "Anonymous",
+    "language": "Ottoman Turkish",
+    "extent": "ff. ii + 123 150 100",
+    "layout": "One column of 9 lines per page. text has been frame ruled. 120 55",
+    "hands": [
+     "Script: Decent Naskh."
+    ],
+    "decoration": "Fol. 1b has an illuminated headpiece.",
+    "binding": "Dark green leather binding from Italy (?).",
+    "origin": "Undated.",
+    "acquisition": "Bequeathed to Keble College in 1890 by Henry P. Liddon [bookplate on inner back cover].",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Qur'an",
+     "God (Islam)--Name",
+     "Muslim pilgrims and pilgrimages--Mecca",
+     "Muḥammad, Prophet, d. 632"
+    ]
+   },
+   "work": {
+    "title": "[یادداشتی ترکی دربارۀ احکام حج]",
+    "language": "ترکی",
+    "transliteration": "šort note en torkeš on se legal stepolateons for se hajj pelgremage",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 73/6",
+   "folios": 123,
+   "lines": 9,
+   "range": "117پ تا 120پ",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23043",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23043",
+    "shelfmark": "Keble MS. 73",
+    "collection": "Oriental Manuscripts",
+    "author_key": "person_f407",
+    "title": "An account of the Prophet Muḥammad's appearance to a certain Shaykh Aḥmad, custodian of the Prophet's tomb [incomplete]",
+    "author": "Anonymous",
+    "language": "Ottoman Turkish",
+    "extent": "ff. ii + 123 150 100",
+    "layout": "One column of 9 lines per page. text has been frame ruled. 120 55",
+    "hands": [
+     "Script: Decent Naskh."
+    ],
+    "decoration": "Fol. 1b has an illuminated headpiece.",
+    "binding": "Dark green leather binding from Italy (?).",
+    "origin": "Undated.",
+    "acquisition": "Bequeathed to Keble College in 1890 by Henry P. Liddon [bookplate on inner back cover].",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Qur'an",
+     "God (Islam)--Name",
+     "Muslim pilgrims and pilgrimages--Mecca",
+     "Muḥammad, Prophet, d. 632"
+    ]
+   },
+   "work": {
+    "title": "[حکایت دیدار پیامبر در خواب، به ترکی]",
+    "language": "ترکی",
+    "transliteration": "an accoont of se prophet mohammad’s appearance to a certaen šayx ahmad, costodean of se prophet’s tomb [encomplete]",
+    "method": "description"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 88",
+   "folios": 21,
+   "lines": 7,
+   "script_names": "نسخ",
+   "incipit_text": "بسم الله الرحمن الرحیم فیقول إن الله تعالی إنما یعطی المملکة من اصطفاه ورآه أهلاً لرعایة عباده",
+   "explicit_text": "فقال أرید أن تخبرنی سیرة الملوک المتقدمین لیحصل له بذلک الإعانة علی تدبیر المملکة والخیر یکون إن شاء الله تعالی وصلی الله علی النبی محمد وآله وصحبه وسلم",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23039",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23039",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23039",
+    "shelfmark": "Keble MS. 88",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_21486",
+    "author_key": "person_f407",
+    "title": "Ādāb al-mulūk",
+    "author": "Anonymous",
+    "language": "Arabic",
+    "summary": "A copy of an anonymous work on the proper conduct of Kings entitled Ādāb al-mulūk.",
+    "notes": [
+     "Apparently not the work of the same title by al-Thaʻālibī, nor that of ʻAlī ibn Razīn al-Kātib."
+    ],
+    "extent": "ff. ii + 21 + i 250 170",
+    "layout": "One column of 7 lines per page. 180 120",
+    "hands": [
+     "Script: Large fine Naskh in black ink."
+    ],
+    "decoration": "Fol. 1a contains a title heading panel and a dedication roundel in blue and gold. Fol. 21a has an end panel in gold. Many sentences throughout are punctuated with small gold, red, and blue florettes.",
+    "binding": "Eastern binding severely damaged with only portions of the original leather remaining and the boards crumbling.",
+    "origin": "Undated, but between 1501-1516.",
+    "provenance": [
+     "Fol. 1a contains a dedication to Mawlānā al-Sulṭān al-Malik al-Ashraf Abū al-Naṣr Qānṣawh al-Ghawrī, penultimate Mameluke ruler of Egypt, d. 1516."
+    ],
+    "acquisition": "Presented to Keble College Library by Rev. Greville J. Chester, May, 1885.",
+    "source": "Born digital, with reference to Keble College's Handlist of Manuscripts.",
+    "subjects": [
+     "Education of Princes"
+    ]
+   },
+   "work": {
+    "title": "آداب الملوک",
+    "language": "عربی",
+    "transliteration": "ādāb-ul mulūk",
+    "key": "fihrist:work_21486",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 89",
+   "folios": 25,
+   "lines": 7,
+   "incipit_text": "بسم الله الرحمن الرحیم وبه ثقتی أوصی أمیر المؤمنین وإمام المتقین علی بن أبی طالب ولده الحسن رضی الله عنهما ... یا بنی أوصیک بتقوی الله",
+   "explicit_text": "استودع الله دینک ودنیاک واسئله خیر القضاء لک فی العاجلة والآجلة والدنیا والآخرة إن شاء الله اللهم صل علی سیدنا محمد وآله",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23040",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23040",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23040",
+    "shelfmark": "Keble MS. 89",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_2167",
+    "author_key": "person_34436377",
+    "title": "Waṣīyat Amīr al-Muʼminīn ʻAlī ibn Abī Ṭālib karrama Allāhu wajhahu li-waladihi al-Ḥasan raḍiya Allāhu ʻanhumā",
+    "author": "ʻAlī ibn Abī Ṭālib",
+    "language": "Arabic",
+    "summary": "A calligraphic work containing the advice of Amīr al-Muʼminīn ʻAlī to his son al-Ḥasan.",
+    "extent": "ff. 25 273 197",
+    "layout": "One column of 7 lines per page. 230 180",
+    "hands": [
+     "Script: Apart from fol. 1b and fol. 25b, there are three lines of fine calligraphic thuluth script interspersed with two groups of two lines of calligraphic naskh script."
+    ],
+    "decoration": "Fol. 1b contains a title heading panel in blue and gold. Sentences throughout are punctuated with small gold, red, and blue florettes. Text box in red, blue and gold lines.",
+    "binding": "Eastern binding with envelope flap severely damaged with only portions of the original leather remaining and the boards crumbling. Rear board has a stamped medallion.",
+    "origin": "Undated.",
+    "acquisition": "Presented to Keble College Library by Rev. Greville J. Chester, May, 1880.",
+    "source": "Born digital, with reference to Keble College's Handlist of Manuscripts.",
+    "subjects": [
+     "Aphorisms and apothegms",
+     "Wills"
+    ]
+   },
+   "work": {
+    "slug": "وصیت-منسوب-به-علی-به-حسین-78049",
+    "method": "fihrist_key",
+    "via_record": "manuscript_5843"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 90",
+   "folios": 176,
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "1270ق",
+   "incipit_text": "بسم الله القوی نبتدی بعون الله وحسن توفیقه بنسخ اجبیه عربی تضمن السبع صلواة اللیالیة والنهاریة بسلام من الرب امین",
+   "explicit_text": "تم یقول ایها الملک السمایی واجیوس والامانة والتحالیل ویختم الصلاه",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_23048",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_23048",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_23048",
+    "shelfmark": "Keble MS. 90",
+    "collection": "Oriental Manuscripts",
+    "title": "An Arabic (Coptic Orthodox, Egyptian?) Christian book of hours containing the seven daily and nightly prayers",
+    "language": "Arabic",
+    "notes": [
+     "An Arabic اجبية (Coptic Agpeya), a book of hours of the Coptic Orthodox Church.",
+     "Lengthy scribal note on fols. 173a-174a."
+    ],
+    "extent": "ff. ii + 176 140 105",
+    "layout": "One column of 10 or 11 lines per page. 110 75",
+    "hands": [
+     "Script: Naskh."
+    ],
+    "decoration": "Folio 1b contains an image of a cross in red and green colours.",
+    "binding": "Eastern binding of red leather over boards with stamped central lozenge and corner pieces. Envelope flap.",
+    "origin": "1270 1853-54",
+    "provenance": [
+     "Ex libris of Rev. Greville J. Chester, Keble College, fol. 176a."
+    ],
+    "acquisition": "Likely to have been donated to Keble College Library by Rev. Chester in 1882.",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Books of Hours",
+     "Coptic church--Liturgy"
+    ]
+   },
+   "work": {
+    "title": "اجبیة مبارکة",
+    "language": "عربی",
+    "transliteration": "an arabic christian book of hours containing ṯe seven daily and niġtly prayers",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 91",
+   "folios": 92,
+   "lines": 27,
+   "script_names": "نسخ",
+   "copy_date_raw": "855ق",
+   "incipit_text": "بسم الله الرحمن الرحیم رب یسر الباب الثالث والثلاثون فی کتمان السر قال الله تعالی اخبارا عن یعقوب علیه السلام حین قال لابنه علیه السلام یا بنی لا تقصص رؤیاک علی اخوتک الی آخر الآیة",
+   "explicit_text": "فان قلت اموات فلست بکاذب وان قلت احیا فلست مفندا فهذا ما اردنا ان نملیه فی هذا الکتاب",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33214",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33214",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33214",
+    "shelfmark": "Keble MS. 91",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_4993",
+    "author_key": "person_7527910",
+    "title": "Sirāj al-mulūk",
+    "author": "Ṭurṭūshī, Muḥammad ibn al-Walīd, 1059 or 60-1126 or 7",
+    "language": "Arabic",
+    "summary": "A copy of the second volume of Abū Bakr al-Ṭurṭūshī's Sirāj al-mulūk, the \"Lantern for Kings\", a book of ethics for rulers.",
+    "notes": [
+     "Part two of the work only."
+    ],
+    "extent": "ff. 92 220 130",
+    "layout": "One column of 27 lines per page. 180 120",
+    "hands": [
+     "Script: Rough Naskh."
+    ],
+    "binding": "Eastern binding of brown leather over boards with central medallion and tooled edges. Envelope flap.",
+    "origin": "30th Rajab 855 (?) 28th August 1451 (?)",
+    "provenance": [
+     "Rev. Greville J. Chester, Keble College."
+    ],
+    "acquisition": "Donated to Keble College Library by Rev. Greville J. Chester in 1882.",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Education of princes",
+     "Kings and rulers--Education"
+    ]
+   },
+   "work": {
+    "slug": "سراج-الملوک-الطرطوشی-77316",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2169"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 92",
+   "lines": 15,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33215",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33215",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33215",
+    "shelfmark": "Keble MS. 92",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "title": "al-Qurʼān",
+    "language": "Arabic",
+    "summary": "A copy of the Holy Qur'an.",
+    "notes": [
+     "Appears to be a complete copy."
+    ],
+    "extent": "170 115",
+    "layout": "One column of 15 lines per page. 115 68",
+    "hands": [
+     "Script: Fine Naskh."
+    ],
+    "decoration": "Text box surrounded in gold rules. Chapter headings in gold, and white thuluth. Opening 'carpet page'.",
+    "binding": "Eastern binding of brown leather over boards with central stamped panel corner pieces and tooled edges. Envelope flap. Doublures of green cloth.",
+    "origin": "Undated.",
+    "provenance": [
+     "Rev. Greville J. Chester, Keble College."
+    ],
+    "acquisition": "Donated to Keble College Library by Rev. Greville J. Chester in 1882.",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Qur'an--Manuscripts"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "Keble MS. 93",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "1173ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله الذی کرّمنا بالعقل القویم حتی وقفنا مواقف توحیده",
+   "source_kind": "online",
+   "source_url": "https://www.fihrist.org.uk/catalog/manuscript_33216",
+   "source_text": "Fihrist، فهرست مشترک نسخه‌های خطی جهان اسلام در کتابخانه‌های بریتانیا",
+   "fihrist": {
+    "record": "manuscript_33216",
+    "url": "https://www.fihrist.org.uk/catalog/manuscript_33216",
+    "shelfmark": "Keble MS. 93",
+    "collection": "Oriental Manuscripts",
+    "work_key": "work_112",
+    "author_key": "person_f8607",
+    "title": "Kitāb Asās al-barāhīn fī bayān ḍarūrīyāt al-dīn",
+    "author": "Khalīl ibn Aḥmad al-Ḥanafī",
+    "language": "Arabic",
+    "summary": "A copy of Asās al-barāhīn by Khalīl ibn Aḥmad al-Ḥanafī on the necessities of the religion.",
+    "extent": "206 160",
+    "layout": "One column of 13 lines per page. 144 85",
+    "hands": [
+     "Script: Fine Naskh."
+    ],
+    "decoration": "Text box surrounded in gold and black rules. Decorated heading on opening page.",
+    "binding": "Eastern binding of brown leather over boards with central stamped and filigree medallion corner pieces and tooled edges. Envelope flap.",
+    "origin": "Jumādā II 1173 February-March 1760",
+    "provenance": [
+     "Rev. Greville J. Chester, Keble College."
+    ],
+    "acquisition": "Donated to Keble College Library by Rev. Greville J. Chester in 1882.",
+    "source": "Description based on Parkes, The Medieval Manuscripts of Keble College, Oxford.",
+    "subjects": [
+     "Islam--Doctrines"
+    ]
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}
