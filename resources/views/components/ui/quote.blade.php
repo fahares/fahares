@@ -8,5 +8,7 @@
             @if($field)<x-suggest.field :name="$field" class="ms-1" />@endif
         </figcaption>
     @endif
-    <blockquote class="m-0 font-naskh text-[15px] sm:text-base leading-[2.1] text-ink whitespace-pre-line">{{ $slot }}</blockquote>
+    {{-- Fankha's verses («××») set as a poem (App\Support\Verses, backlog item 120): the slot is the text escaped once by
+         its {{ }}, so it is read back to plain text first --}}
+    <blockquote class="m-0 font-naskh text-[15px] sm:text-base leading-[2.1] text-ink whitespace-pre-line">{{ \App\Support\Verses::html(htmlspecialchars_decode((string) $slot, ENT_QUOTES)) }}</blockquote>
 </figure>

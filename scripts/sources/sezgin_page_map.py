@@ -7,6 +7,8 @@ sezgin-p2 ... sezgin-p5), as the Majlis catalogue's separately paged parts are (
 
 Input: ../fahares-sources/sezgin/margins/german_margins.json, {file: {german page: [Arabic leaf, how, height on the leaf]}}, read off the
 margins by margins/marks.py, ocr.py, seq.py, align.py and final.py (leaf = Arabic page in every file).
+Vol. 3 (medicine, pharmacy, zoology, veterinary medicine; the scan has no title page) came later, from khazaneha 1799 (step 14.549): margins/final_v03.py
+adds its file, tta0300t, with three numbers fixed on the leaves (103, 251, 271).
 Output: database/data/sezgin_pages.json, {volume: {cited page: [catalog, Arabic page]}}.
 
 Which reading a citation has was told by the cited work's title on both candidate pages, for 113 of the 137 citations
@@ -36,6 +38,7 @@ PARTS = {
     1: [('tta0101', 'sezgin', 507), ('tta0102', 'sezgin-p2', 309), ('tta0103', 'sezgin-p3', 399), ('tta0104', 'sezgin-p4', 584)],
     2: [('tta0201', 'sezgin', 176), ('tta0202', 'sezgin-p2', 373), ('tta0203', 'sezgin-p3', 269), ('tta0204', 'sezgin-p4', 289),
         ('tta0205', 'sezgin-p5', 330)],
+    3: [('tta0300t', 'sezgin', 844)],
     4: [('tta0400', 'sezgin', 601)],
     5: [('tta0500', 'sezgin', 618)],
     6: [('tta0600', 'sezgin', 778)],

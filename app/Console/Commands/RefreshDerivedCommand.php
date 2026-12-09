@@ -199,13 +199,17 @@ class RefreshDerivedCommand extends Command
         return false;
     }
 
-    /** Copies whose pointer rows differ from what their incipit and explicit name among their work's excerpts. */
+    /**
+     * Copies whose links differ from what their incipits and explicits name among their work's excerpts: their rows'
+     * texts (step 14.544), or for a copy without rows yet its column.
+     */
     private function pointers(): void
     {
         $workIds = TextExcerpt::where('owner_type', Work::class)->distinct()->pluck('owner_id')->all();
         $stored = [];
-        foreach (TextExcerpt::where('owner_type', Manuscript::class)->get(['owner_id', 'kind', 'same_as_excerpt_id', 'same_as_raw']) as $row) {
-            $stored[$row->owner_id][$row->kind] = $row;
+        foreach (TextExcerpt::where('owner_type', Manuscript::class)->where(fn ($q) => $q->whereNotNull('same_as_raw')->orWhere('text', 'like', 'برابر%'))
+            ->orderBy('position')->orderBy('id')->get(['owner_id', 'kind', 'text', 'same_as_excerpt_id', 'same_as_raw']) as $row) {
+            $stored[$row->owner_id][$row->kind][] = $row;
         }
         $copies = DB::table('manuscripts')->where(fn ($q) => $q->whereIn('id', array_keys($stored))
             ->orWhere(fn ($q) => $q->whereIn('work_id', $workIds)->where(fn ($q) => $q->where('incipit_text', 'like', '%برابر%')->orWhere('explicit_text', 'like', '%برابر%'))))
@@ -213,14 +217,20 @@ class RefreshDerivedCommand extends Command
         $excerpts = [];
         foreach ($copies as $copy) {
             $excerpts[$copy->work_id] ??= FillTextExcerptsCommand::excerptsOf((int) $copy->work_id);
-            foreach (['incipit' => $copy->incipit_text, 'explicit' => $copy->explicit_text] as $kind => $text) {
-                $text = trim((string) $text);
-                $pointer = FillTextExcerptsCommand::pointer($text, $excerpts[$copy->work_id][$kind]);
-                $want = $pointer && $pointer['found'] ? [$pointer['target']?->id, mb_substr($text, 0, 120)] : null;
-                $row = $stored[$copy->id][$kind] ?? null;
-                $have = $row ? [$row->same_as_excerpt_id, $row->same_as_raw] : null;
+            foreach (['incipit' => $copy->incipit_text, 'explicit' => $copy->explicit_text] as $kind => $column) {
+                $rows = $stored[$copy->id][$kind] ?? [];
+                $texts = array_filter($rows, fn ($row) => $row->text !== null)
+                    ? array_map(fn ($row) => $row->text, array_filter($rows, fn ($row) => $row->text !== null)) : [$column];
+                $want = [];
+                foreach ($texts as $text) {
+                    $text = trim((string) $text);
+                    $pointer = FillTextExcerptsCommand::pointer($text, $excerpts[$copy->work_id][$kind]);
+                    $pointer && $pointer['found'] && $want[] = [$pointer['target']?->id, mb_substr($text, 0, 120)];
+                }
+                $have = array_values(array_map(fn ($row) => [$row->same_as_excerpt_id, $row->same_as_raw], array_filter($rows, fn ($row) => $row->same_as_raw !== null)));
                 if ($want != $have) {
-                    $this->add('excerpt_pointers', $copy->id, "#{$copy->id} {$kind}: " . ($have ? "«{$have[1]}» → #{$have[0]}" : 'none') . ' ≠ ' . ($want ? "«{$want[1]}» → #{$want[0]}" : 'none'));
+                    $show = fn ($list) => $list ? implode('، ', array_map(fn ($p) => "«{$p[1]}» → #{$p[0]}", $list)) : 'none';
+                    $this->add('excerpt_pointers', $copy->id, "#{$copy->id} {$kind}: " . $show($have) . ' ≠ ' . $show($want));
                 }
             }
         }

@@ -228,6 +228,11 @@ class RebuildCopiesCommand extends Command
             if ($field === 'metadata' && (array_key_exists('catalog_citation', (array) $change['to']) || array_key_exists('catalog_citation', (array) $change['from']))) {
                 $current = array_diff_key((array) $current, ['catalog_citation' => 1]) + ['catalog_citation' => $row->catalog_citation];
             }
+            // ...and its incipits and explicits, which the copy's rows hold now (step 14.544); the lists the file writes
+            // become the rows again (DerivedData::syncCopies, CopyExcerpts::follow)
+            if ($field === 'metadata') {
+                $current = $this->withExcerpts((array) $current, (int) $row->id, (array) $change['from'] + (array) $change['to']);
+            }
             if ($this->same($current, $change['to'])) {
                 continue;
             }
@@ -245,6 +250,21 @@ class RebuildCopiesCommand extends Command
         }
 
         return 'write';
+    }
+
+    /** The metadata with the copy's incipits and explicits as lists, for those the export's metadata names. */
+    private function withExcerpts(array $current, int $id, array $named): array
+    {
+        $copy = null;
+        foreach (\App\Support\CopyExcerpts::META as $kind => $key) {
+            if (array_key_exists($key, $named)) {
+                $copy ??= Manuscript::with('excerpts')->find($id);
+                $current[$key] = array_map(fn ($item) => ['label' => $item['label'], 'text' => $item['text']],
+                    \App\Suggestions\SuggestionRegistry::quoteList($copy, \App\Support\CopyExcerpts::COLUMNS[$kind]));
+            }
+        }
+
+        return $current;
     }
 
     private function same(mixed $a, mixed $b): bool
