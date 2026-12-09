@@ -17031,18 +17031,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شکل‌های ارجاع ([citation_forms_dena_step14_548.php](../database/data/citation_forms_dena_step14_548.php)):** شش شکل با `citing = dena`، `context = page_text` و `pairs_after_name` و `volume_first`. سنجش ترتیب با `storage/app/dena183/order.php`: سطرهای پیوندخورده در برابر `source_entries` همان نسخه در فهرست نام‌برده. نتیجه برای volume_first در برابر page_first: نشریه 7029/0، فیلم ها ف 6836/1، سنا ف 1884/0، نسخه پژوهی 1291/0، محدث ارموی مخ 1132/0، محدث مخ 337/0. `sources:link-coverage dena`: «28626 citations read» (پیش‌تر 238)، که همه plain‌اند، چون این فهرست‌ها viewer ندارند.
 - **تولید (دوم):** `php artisan tinker database/data/citation_forms_dena_step14_548.php < /dev/null`، با انتظار «6 forms».
 
-### گام ۱۴.۵۵۹: `line_library` و `contextual.line_libraries` («[ف: …]» دنا)
-- **[BibliographyLinks::lineLibraryLink](../app/Support/BibliographyLinks.php):** وقتی پیکربندی منبعِ ارجاع‌دهنده `contextual.line_libraries` دارد، نام `contextual.names` («ف») تنها پس از `contextual.after` (`\[[\s\/]*`) خوانده می‌شود.
-  - آخرین `(city - library ش:` در متن پیشین، سطر نسخه است. اگر پس از آن عددی با «.» و «(» بیاید، یعنی سطر نسخۀ دیگری آغاز شده، و چیزی خوانده نمی‌شود.
-  - «(ایران - مشهد - رضوی ش:» به `مشهد|رضوی` خوانده می‌شود.
-  - کلید کتابخانه بی فاصله و نیم‌فاصله است، و ی/ک/ه/الف یکسان می‌شوند (`tightKey`).
-  - فهرست از گزینۀ `line_library` شکل‌های ارجاعِ منبع (`CitationForms::READING`) می‌آید. کلید `city|library#volume` بر `city|library` مقدم است.
-  - «[ف: صفحه]» تنها برای فهرست یک‌جلدی خوانده می‌شود.
-  - پیوند با `pageLink` ساخته می‌شود، پس `volumes_in` (مشکات) هم کار می‌کند.
-- **[PrintedPage](../app/Support/PrintedPage.php):** با `contextual.across_lines`، متن پیشینِ هر تکه از خط‌های پیشین همان صفحه هم می‌آید (`$carry`، ۲۰۰۰ نویسۀ آخر). بی آن، مثل پیش تنها از همان خط می‌آید.
-- **داده:** [citation_forms_dena_libraries_step14_559.php](../database/data/citation_forms_dena_libraries_step14_559.php) ۸۱ شکل `page_text` دنا می‌سازد: نام‌ها از شکل‌های عمومی همان فهرست، و `{volumes, pairs_after_name, volume_first, line_library}`. فهرست دانشگاه `volumes_in` مشکات را هم دارد. شمار سنجش هر کتابخانه کنار آن یادداشت شده است. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `DenaLineCatalogueTest`.
-
 ### گام ۱۴.۵۴۹: موصل ج ۳، استوری ص ۶۱ تا ۴۳۲، سزگین ج ۳ (`tta0300t`)
 - **اوقاف موصل ج ۳ (`../fahares-sources/mosul-awqaf/v03.pdf`، archive.org waq44213):**
   - برگ = صفحه در ص ۲۰، ۱۳۷، ۱۴۳، ۱۶۷، ۱۶۸، ۱۸۲، ۱۹۹، ۲۵۰، ۳۵۰ و ۳۵۶.
@@ -17152,3 +17140,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - رد شمارۀ گرفته‌شده و «شمارۀ فنخا درست است».
   - کنار ماندن نسخه‌ای که شماره‌اش عوض شده است.
 - **اجرا در پروداکشن، پس از انتشار:** با تأیید کاربر، پشتیبان و سپس `scripts/dev/prod-run item64-shelfmarks -- 'php artisan reviews:queue-printed-shelfmarks --apply < /dev/null'`. این فرمان فقط ۲۰۹ سطر `manuscript_reviews` می‌سازد.
+
+### گام ۱۴.۵۵۹: `line_library` و `contextual.line_libraries` («[ف: …]» دنا)
+- **[BibliographyLinks::lineLibraryLink](../app/Support/BibliographyLinks.php):** وقتی پیکربندی منبعِ ارجاع‌دهنده `contextual.line_libraries` دارد، نام `contextual.names` («ف») تنها پس از `contextual.after` (`\[[\s\/]*`) خوانده می‌شود.
+  - آخرین `(city - library ش:` در متن پیشین، سطر نسخه است. اگر پس از آن عددی با «.» و «(» بیاید، یعنی سطر نسخۀ دیگری آغاز شده، و چیزی خوانده نمی‌شود.
+  - «(ایران - مشهد - رضوی ش:» به `مشهد|رضوی` خوانده می‌شود.
+  - کلید کتابخانه بی فاصله و نیم‌فاصله است، و ی/ک/ه/الف یکسان می‌شوند (`tightKey`).
+  - فهرست از گزینۀ `line_library` شکل‌های ارجاعِ منبع (`CitationForms::READING`) می‌آید. کلید `city|library#volume` بر `city|library` مقدم است.
+  - «[ف: صفحه]» تنها برای فهرست یک‌جلدی خوانده می‌شود.
+  - پیوند با `pageLink` ساخته می‌شود، پس `volumes_in` (مشکات) هم کار می‌کند.
+- **[PrintedPage](../app/Support/PrintedPage.php):** با `contextual.across_lines`، متن پیشینِ هر تکه از خط‌های پیشین همان صفحه هم می‌آید (`$carry`، ۲۰۰۰ نویسۀ آخر). بی آن، مثل پیش تنها از همان خط می‌آید.
+- **داده:** [citation_forms_dena_libraries_step14_559.php](../database/data/citation_forms_dena_libraries_step14_559.php) ۸۱ شکل `page_text` دنا می‌سازد: نام‌ها از شکل‌های عمومی همان فهرست، و `{volumes, pairs_after_name, volume_first, line_library}`. فهرست دانشگاه `volumes_in` مشکات را هم دارد. شمار سنجش هر کتابخانه کنار آن یادداشت شده است. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest`.
