@@ -48,18 +48,24 @@
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px] items-start">
         <x-source.cite-quote :cite="\App\Support\SourceReference::forPage($printed)->inText()" within=".book-sheet" class="min-w-0">
         <div class="min-w-0 space-y-5" x-data="{ copied: false }">
-            {{-- turning the page: back, the page to go to with the tools, and on; the same bar under the sheet --}}
-            <nav class="book-nav {{ $width }} mx-auto" aria-label="صفحه‌های پیش و پس" data-page-nav>
-                @if($printed->previous)
-                    <a href="{{ $pageUrl($printed->previous) }}" class="book-turn" rel="prev"><span aria-hidden="true">→</span> {{ $pageLabel($printed->previous) }}</a>
-                @else<span class="book-turn invisible" aria-hidden="true">→</span>@endif
-                <div class="book-nav__middle">
-                    <form class="flex items-center gap-1.5" x-data="{ n: '' }"
+            {{-- turning the page: back, the page to go to, and on, always on one row; the same bar under the sheet. The
+                 page's tools follow on a row of their own, so a new tool never pushes «on» under the rest (step 14.576) --}}
+            <div class="book-bar {{ $width }} mx-auto">
+                <nav class="book-nav" aria-label="صفحه‌های پیش و پس" data-page-nav>
+                    @if($printed->previous)
+                        <a href="{{ $pageUrl($printed->previous) }}" class="book-turn" rel="prev"><span aria-hidden="true">→</span> {{ $pageLabel($printed->previous) }}</a>
+                    @else<span class="book-turn invisible" aria-hidden="true">→</span>@endif
+                    <form class="book-nav__go" x-data="{ n: '' }"
                           @submit.prevent="const p = String(n).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim(); if (/^\d+$/.test(p)) go(@js(route('source-pages.show', [$source->code, $volumeNumber, 0])).replace(/0$/, p))">
-                        <label for="go-to-page" class="text-xs text-muted whitespace-nowrap">{{ $printed->unit() === 'ستون' ? 'ستون' : 'صفحه' }}</label>
-                        <input id="go-to-page" x-model="n" inputmode="numeric" autocomplete="off" class="w-16 px-2 py-1 text-sm text-center bg-paper border border-line-strong text-ink focus:border-cinnabar focus:outline-none" placeholder="{{ Num::digits($printed->page) }}" aria-label="رفتن به صفحه">
+                        <label for="go-to-page" class="text-xs text-muted whitespace-nowrap max-[420px]:sr-only">{{ $printed->unit() === 'ستون' ? 'ستون' : 'صفحه' }}</label>
+                        <input id="go-to-page" x-model="n" inputmode="numeric" autocomplete="off" class="w-14 sm:w-16 px-2 py-1 text-sm text-center bg-paper border border-line-strong text-ink focus:border-cinnabar focus:outline-none" placeholder="{{ Num::digits($printed->page) }}" aria-label="رفتن به صفحه">
                         <x-ui.btn size="sm" type="submit">برو</x-ui.btn>
                     </form>
+                    @if($printed->next)
+                        <a href="{{ $pageUrl($printed->next) }}" class="book-turn" rel="next">{{ $pageLabel($printed->next) }} <span aria-hidden="true">←</span></a>
+                    @else<span class="book-turn invisible" aria-hidden="true">←</span>@endif
+                </nav>
+                <div class="book-tools" role="toolbar" aria-label="ابزارهای این صفحه" data-page-tools>
                     @if($viewer)
                         <x-ui.btn size="sm" x-on:click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($viewer) }})">دیدن برگه</x-ui.btn>
                     @endif
@@ -70,10 +76,7 @@
                     <x-source.cite-link :source="$source->code" :volume="$volumeNumber" :page="$printed->page" />
                     <x-bookmark :record="$printed->volume" :page="$printed->page" />
                 </div>
-                @if($printed->next)
-                    <a href="{{ $pageUrl($printed->next) }}" class="book-turn" rel="next">{{ $pageLabel($printed->next) }} <span aria-hidden="true">←</span></a>
-                @else<span class="book-turn invisible" aria-hidden="true">←</span>@endif
-            </nav>
+            </div>
 
             <article @class(['book-sheet mx-auto', $width, 'book-sheet--columns' => $printed->columns() > 1, 'book-sheet--odd' => $odd]) data-printed-page>
                 <header class="book-sheet__head">

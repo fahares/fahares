@@ -17512,6 +17512,97 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».
 
+### گام ۱۴.۵۷۳: vHMML، ترتیب ساخت پرونده‌ها، و کتابخانۀ ملی بوسنی
+- **خطای تولید:** `catalogs:import-copies database/data/catalogue_copies/vhmml-mahmudabad.json --dry-run` در تولید (فقط‌خواندنی) «Not on the site: تشئید-مبانی-الایمان-و-تزئیف-اصول-اهل-العدوان-87279» داد. هیچ داده‌ای نوشته نشد.
+- **علت:** `without_own.py` فقط آثاری را کنار می‌گذاشت که همۀ نسخه‌هایشان از خود کتابخانه بود. اثر 87279 پس از ورود ممتاز العلماء یک نسخۀ دیگر هم داشت (MS 337)، پس ماند. محمودآباد هم MS 930 را با همان اثرِ ساختۀ خودش تطبیق داد.
+- **اصلاح در `../fahares-sources/vhmml/`:**
+  - `build.sh` ترتیب ورود کتابخانه‌ها را دارد (`order`). `from <slug>` آن کتابخانه و کتابخانه‌های پس از آن را می‌دهد.
+  - `without_own.py <works.tsv> <records> <slugs>` آثاری را کنار می‌گذارد که همۀ نسخه‌هایشان از این کتابخانه‌هاست.
+  - `build_import.py` رکوردهای این کتابخانه‌ها را برای `via_record` و `via_copy` به کار نمی‌برد (`later`).
+  - `vhmml_keys.py` کلیدهای همۀ کتابخانه‌ها را به کار می‌برد، جز خود کتابخانه، چون کلید فقط به اثرِ پیش از vHMML می‌برد. نسخه‌هایی از یک کلید که زیر اثرِ ساختۀ vHMML رفته‌اند، دیگر کلید را چنداثری نمی‌کنند.
+- **بازبینی:** ۲۵ نسخه در دو کتابخانۀ نخست تغییر کرد. تصمیم‌های تازه در `overrides-*.tsv` آمد:
+  - محمودآباد، ۱۳ تصمیم: MS 392 گلستان، MS 78/2 و MS 884/1، و MS 420/1، 588، 568/1، 625/2، 845 و 830.
+  - ممتاز العلماء: MS 245.
+  - توبینگن، ۸ تصمیم: پنج «کلستان»، Ma IIIb 4، Ma IIIb 61/2 و Ma IIIb 90.
+- **تمرین:** با `--undo` پرونده‌های منتشرشده (4c61e9ee)، vHMML در کپی محلی خالی شد. سپس ورود به ترتیب:
+  - محمودآباد: «656 copies made (355 under new works, 331 works)»
+  - ممتاز العلماء: «549 copies made (240 under new works, 198 works)»
+  - توبینگن: «709 copies made (416 under new works, 385 works)»
+  - اجرای خشک دوبارۀ هر سه «unchanged» بود. MS 930 و MS 337 زیر یک اثرند، و Ma IIIb 3 زیر «گلستان» سعدی است.
+- **اجرا در تولید، پس از انتشار:** با پشتیبان، با `prod-run` و یکی‌یکی (`--dry-run` نخست): محمودآباد، ممتاز العلماء، توبینگن.
+- **کتابخانۀ ملی و دانشگاهی بوسنی (repository 1374، `ba-sarajevo-national-university-library`):**
+  - ۷۷۹ رکورد با ۱٬۱۹۰ قلم. ۳۵ قلم شمارۀ کتابخانه ندارند. `parse.py` برای آن‌ها شمارۀ پروژه را به کار می‌برد («NUB 00722»)، نه «(NUB 00722)».
+  - `build_import.py`: `LIBRARIES['bosnia']`، زبان‌های بوسنیایی، آلبانیایی و کرواتی، و هفت نام لاتین در `AUTHORS`. «کافی آق حصاری» به شخص سایت پیوند خورد.
+  - **تطبیق:** ۴۵۳ موجود: ۱۸۳ کلید vHMML، ۱۳۱ عنوان و مؤلف، ۸۲ دستی، ۳۸ واژه‌ها و ۱۹ دیگر. ۷۳۷ تازه: ۳۹۴ بی‌همتا، ۲۳۰ بی‌عنوان عربی، ۷۳ مؤلف دیگر، ۲۲ چندنامزدی و ۱۸ دستی.
+  - `overrides-bosnia.tsv` (۱۰۰ تصمیم): ۶۷ از `near.py`، ۲۱ از بازبینی «عنوان و مؤلف» و «واژه‌ها»، و ۱۳ از «مؤلف دیگر».
+    - تصمیم‌هایی که به اثرِ ساختۀ vHMML می‌برند، به‌صورت `vhmml:<record>` نوشته شدند، مانند «در مکنون» احمد بیجان، که توبینگن ساخت.
+    - `title_author` «فتاوی» را با «افندی» به «الفتاوی» عبدالرحیم افندی می‌برد. ده نسخه از آن جدا شدند.
+  - `latin-titles-bosnia-fa.tsv` (۲۳۲ قلم، نسخۀ نخست از زیرعاملی با مدل Sonnet) بازبینی شد. «[علم کلام]» به «[رسالۀ اعتقادی]» تغییر کرد، و نام‌ها و عنوان‌ها در ۵ ردیف درست شدند.
+  - **تمرین:**
+    - خشک: «create: 1190 copies (453 under existing works, 737 under new works, 608 works)».
+    - اجرا در ۲ دقیقه و ۵۶ ثانیه. اجرای دوم «1190 unchanged» داد.
+    - `--undo` و ورود دوباره یکسان بود.
+    - ۴۰ نسخه، ۱۰ اثر، صفحۀ کتابخانه و منبع، و سه نسخۀ ویژه: ۵۵ پاسخ ۲۰۰.
+  - تولید: پس از توبینگن، `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-bosnia.json`.
+
+### گام ۱۴.۵۷۴: جملۀ کامل، یک کلید
+
+- **الگو:** `{!! __('این نسخه عکسی یا میکروفیلمِ :copy است.', ['copy' => '<a href="' . e(route(…)) . '" class="…">' . e($label) . '</a>']) !!}`. خروجی فارسی همان بایت‌های پیشین است، چون پیش‌تر هم `{{ }}` فقط مقدار را escape می‌کرد و متن فارسی کلید نویسه‌ای برای escape ندارد.
+- **ایمنی چاپ خام:** ترجمه خام چاپ می‌شود. آزمون `test_a_translation_keeps_the_placeholders_and_breaks_no_markup` برای همۀ ترجمه‌ها `'`، `"`، `<`، `>`، `&` و `\` را رد می‌کند و بودن هر جای‌نگهدار را می‌سنجد.
+- **عنصر Alpine:** `['n' => '<strong x-text="field.pending"></strong>']`.
+- **جمله در JS:** `'{{ __('«:label» ذخیره شد.') }}'.replace(':label', undo.label)`. این‌جا HTML صفحه عوض می‌شود ولی متن دیده‌شده همان است.
+- **کلید پویا:** در `suggest/reading` کلید با شرط برگزیده می‌شود (`__($edit ? 'ویرایش به پیشنهاد :name' : 'قائل: :name', …)`)؛ هر دو در `DYNAMIC` آزمون‌اند.
+- **ایراد Blade:** `@endphp` چسبیده به `{!!` کامپایل نمی‌شود (جای‌نگهدار بلوک خام برنمی‌گردد و `{!! !!}` هم خام می‌ماند). آزمون `SuggestionWorkflowTest` آن را گرفت.
+- **جملۀ مجموعه:** «این نسخه در مجموعۀ شمارۀ :number:range، همراه با این رساله‌ها:order صحافی شده است.»؛ `:range` و `:order` اختیاری‌اند و نشانه‌گذاری آغازشان را با خود می‌آورند.
+- **دانسته دست‌نخورده:** برچسب و مقدار («شمارۀ دیگر: …»)، دو جملۀ جدا کنار هم، و جملۀ بازخوانی تاریخ کتابت که هر پاره‌اش یک بند کامل است.
+- **مقایسۀ HTML فارسی:** جز صفحۀ نخست (نمونۀ تصادفی)، تنها دو تفاوت در همۀ صفحه‌های دارای میز پیشنهاد: `.replace` در JS، و سطرشکنی پیش از پیوند «پیشنهادهای من» که یک فاصله شد.
+- **مانده:** `components/bookmark` و `my/desk-*` در انتشارهای ۴۱۹ و ۴۲۰ از سمت `main` آمدند و متنشان در `__()` نیست. نشست میز کار هنوز این پرونده‌ها را عوض می‌کند (مرحلۀ «د» در صف)، پس پیچیدنشان به پایان آن مرحله‌ها می‌ماند.
+
+### گام ۱۴.۵۷۵: اشتراک پروژه (`share_token`، `published_at`) و `ListsController`
+- **migration ‏`2026_12_09_600001`:** به `projects` این ستون‌ها افزوده شد: `share_token` (۴۰، یکتا)، `published_at` (نمایه‌دار)، `public_name` (۱۵۰) و `share_notes`.
+- **`PATCH /my/desk/projects/{project}/share`** (`ProjectsController::share`):
+  - `link`: نشانه‌ای ۳۲ نویسه‌ای با `Str::random` می‌سازد یا برمی‌دارد.
+  - `public`: `published_at` را می‌گذارد یا برمی‌دارد. اگر `public_name` تهی باشد، نام حساب جایش می‌نشیند.
+  - `notes` و `public_name` را هم می‌گیرد.
+  - پروژۀ دیگری ۴۰۴ می‌دهد.
+- **مسیرهای عمومی:**
+  - `GET /lists`: فهرست‌های منتشرشده، تازه‌تر نخست. شمار موردها، اگر یادداشت‌ها پنهان باشند، تنها نشان‌ها را می‌شمارد.
+  - `GET /lists/{project}`: تنها اگر منتشر شده باشد.
+  - `GET /shared/{token}`: `noindex, nofollow`. نشانه‌ای کوتاه‌تر از ۲۰ نویسه ۴۰۴ می‌دهد.
+  - فهرست منابع هر دو: `…/bibliography.{txt|bib|ris}`.
+- **`ProjectsController::rows($project, shared: true)` و `bibliographyFile(…, shared: true)`:**
+  - یادداشت‌ها را تنها با `share_notes` می‌آورند، و بی پروژه‌های دیگرشان، تاریخ ویرایش و سنجاق.
+  - `status` نشان را تهی می‌کنند.
+  - رکوردهای پیوندهای یادداشت تنها با `share_notes` در فهرست منابع می‌آیند.
+- **آزمون‌ها:** `tests/Feature/DeskSharingTest.php` (۲).
+
+### گام ۱۴.۵۷۶: نوار صفحۀ متن منبع در دو سطر
+- **قالب:** در [source-pages/show.blade.php](../resources/views/source-pages/show.blade.php)، `.book-bar` دو بخش دارد:
+  - `nav.book-nav[data-page-nav]`: «پیش»، فرم `.book-nav__go` و «پس».
+  - `div.book-tools[data-page-tools][role=toolbar]`: «دیدن برگه»، «رونوشت متن»، `x-source.cite-link` و `x-bookmark`.
+  - `.book-nav__middle` حذف شد.
+- **CSS** ([app.css](../resources/css/app.css)):
+  - `.book-nav` یک `grid` با `auto minmax(0, 1fr) auto` است و نمی‌شکند.
+  - `.book-nav .book-turn` و ورودی و دکمۀ `.book-nav__go` ارتفاع `2.25rem`، `border-radius: 2px` و قلم `0.8rem` دارند.
+  - `.book-tools` یک `flex-wrap` با خط جداکنندۀ بالایی است.
+  - زیر ۴۸۰ پیکسل، `.book-turn` کوچک‌تر می‌شود. زیر ۴۲۰ پیکسل، برچسب «صفحه» `sr-only` می‌شود.
+- **آزمون:** `SourcesShelfTest::test_the_page_text_turns_and_goes_to_a_page_from_a_bar_over_the_sheet` بررسی می‌کند که «پس» در `data-page-nav` باشد، «ارجاع» نباشد، و نوار ابزار پیش از برگه بیاید.
+
+### گام ۱۴.۵۷۷: `App\Support\AnnouncementText`
+- **`AnnouncementText::LINK`:** الگوی ‎`[words](http(s)://address)`‎. برچسب نه `[` و `]` دارد و نه شکستن سطر. نشانی نه فاصله دارد، نه پرانتز، نه `<>` و نه نقل‌قول.
+- **`html($text, $attributes = '')`:** نخست کل متن را با `htmlspecialchars` می‌گریزاند، سپس الگو را روی متن گریزانده جایگزین می‌کند. پس برچسب و نشانی نمی‌توانند نشانه‌گذاری خودشان را بیاورند، و `&` نشانی به `&amp;` درون `href` می‌رود.
+- **`plain($text)`:** هر پیوند را با برچسبش جایگزین می‌کند.
+- **کاربردها:**
+  - `AnnouncementTelegram::compose` برای متن و متن تلگرام. `length()` همچنان متن دیدنی (بی تگ) را می‌شمارد.
+  - `Announcement::payload()` کلید تازۀ `body_html` را با ‎`target="_blank" rel="noopener"`‎ دارد. جزء `announcement` آن را با `x-html` نشان می‌دهد و به‌جای `body` به صفحه می‌فرستد.
+  - `AnnouncementNotice::$text` اکنون `plain(body)` است.
+  - فرم مدیریت، تابع `plain()` در Alpine را برای شمار نویسه و پیش‌نمایش به کار می‌برد.
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+
 ### گام ۱۴.۵۷۸: شکل‌های ارجاع فهرست گلپایگانی
 - **داده:** [citation_forms_golpaygani_step14_578.php](../database/data/citation_forms_golpaygani_step14_578.php) ۴ شکل `page_text` با `{volumes}` می‌سازد.
   - هر شکل نام‌ها و `regex` شکل عمومی همان منبع (`citing_source_id` تهی) را با نام‌های تازه یکی می‌کند، چون `CitationForms::sources` تنها خاص‌ترین شکل هر منبع را نگه می‌دارد.
@@ -17534,3 +17625,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
 - **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
 
+### گام ۱۴.۵۸۱: زمینۀ کاغذی
+- **کاشی‌ها:** [scripts/dev/paper-texture](../scripts/dev/paper-texture) با numpy و Pillow کاشی‌ها را در `public/images/paper/` می‌سازد: `recycled.webp` و `recycled-night.webp`.
+  - نویزها با FFT ساخته می‌شوند، پس خودبه‌خود تکرارپذیرند. الیاف و ذره‌ها هر کدام در ۹ جای جابه‌جا کشیده می‌شوند تا از لبۀ کاشی بگذرند.
+  - همه‌چیز در ۳ برابر اندازه کشیده و سپس کوچک می‌شود. بذرها ثابت‌اند، پس اجرای دوباره همان کاشی را می‌سازد.
+  - `--opacity` شدت را در آلفا می‌گذارد (پیش‌فرض ۰٫۳). `--all` گونۀ الیاف‌دار صفحۀ نمونه را هم می‌سازد. ساخت هر کاشی حدود یک دقیقه است.
+- **CSS:** در [app.css](../resources/css/app.css):
+  - `--bg-page` در روز ‎#FAF7F0‎ شد.
+  - متغیر تازۀ `--paper-texture` برای روز و شب کاشی خودش را دارد.
+  - `.bg-parchment-pattern`، کلاس `<body>` در `layouts/app`، به‌جای نقطه‌های شعاعی پیشین این کاشی را تکرار می‌کند.
+  - `--paper` (کلاس `bg-paper`) دست نخورد.

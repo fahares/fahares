@@ -8,11 +8,34 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * A project on the user's «میز کار» (step 14.564): bookmarks and notes in the user's own order, with a title and a
- * description, and a bibliography of its records. Private to the user. The folders of step 14.551 became projects.
+ * description, and a bibliography of its records. Private to the user unless shared (step 14.575): a read-only link
+ * (`share_token`), or a public list at /lists under `public_name`; its notes are shown only with `share_notes`, and
+ * the bookmarks' statuses never. The folders of step 14.551 became projects.
  */
 class Project extends Model
 {
     protected $guarded = ['id'];
+
+    protected function casts(): array
+    {
+        return ['published_at' => 'datetime', 'share_notes' => 'boolean'];
+    }
+
+    public function isPublic(): bool
+    {
+        return $this->published_at !== null;
+    }
+
+    /** The read-only link, or null when the project has none. */
+    public function shareUrl(): ?string
+    {
+        return $this->share_token ? route('shared.show', $this->share_token) : null;
+    }
+
+    public function publicUrl(): ?string
+    {
+        return $this->isPublic() ? route('lists.show', $this) : null;
+    }
 
     public function user(): BelongsTo
     {

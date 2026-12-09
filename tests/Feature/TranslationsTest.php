@@ -12,7 +12,7 @@ use Tests\TestCase;
 class TranslationsTest extends TestCase
 {
     /** Keys the code builds at run time, which the scan below cannot see */
-    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک'];
+    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک', 'ویرایش به پیشنهاد :name', 'قائل: :name'];
 
     /** @return array<int, string> the Persian-text keys of __('…'), trans_choice('…') and @lang('…') in the code */
     private function keys(): array

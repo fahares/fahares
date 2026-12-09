@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""The site's paper background (step 14.581): tileable recycled-paper overlays, drawn procedurally.
+
+Each tile is a transparent WebP of pulp blotches, grain, short faint fibres and specks, laid over the
+page colour (--bg-page) by the body's background. The texture's strength is baked into the alpha.
+
+usage: scripts/dev/paper-texture [OUTDIR] [--opacity 0.3]
+       (defaults: public/images/paper, 0.3; needs numpy and Pillow; about a minute a tile)
+"""
+import argparse
+import math
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+ap = argparse.ArgumentParser()
+ap.add_argument('out', nargs='?', default='public/images/paper')
+ap.add_argument('--opacity', type=float, default=0.3)
+ap.add_argument('--all', action='store_true', help='also the fibrous variant, tried on the sample page')
+args = ap.parse_args()
+OUT = args.out
+S = 3  # supersampling
+
+
+def pnoise(n, sigma, rng):
+    """Periodic gaussian-filtered noise, zero mean, unit std."""
+    w = rng.standard_normal((n, n))
+    f = np.fft.fftfreq(n)
+    fx, fy = np.meshgrid(f, f)
+    g = np.exp(-(fx ** 2 + fy ** 2) * (2 * math.pi * sigma) ** 2 / 2)
+    r = np.real(np.fft.ifft2(np.fft.fft2(w) * g))
+    return (r - r.mean()) / r.std()
+
+
+def hexrgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def fibres(n, rng, count, length, width, curl, palette, alpha, specks, speck_col, speck_a):
+    N = n * S
+    col = Image.new('RGB', (N, N), (0, 0, 0))
+    msk = Image.new('L', (N, N), 0)
+    dc, dm = ImageDraw.Draw(col), ImageDraw.Draw(msk)
+
+    def stamp(pts, w, c, a):
+        for ox in (-N, 0, N):
+            for oy in (-N, 0, N):
+                p = [(x + ox, y + oy) for x, y in pts]
+                dc.line(p, fill=c, width=w, joint='curve')
+                dm.line(p, fill=a, width=w, joint='curve')
+
+    for _ in range(count):
+        x, y = rng.uniform(0, N), rng.uniform(0, N)
+        ang = rng.uniform(0, 2 * math.pi)
+        L = rng.uniform(*length) * S
+        k = rng.normal(0, curl)
+        steps = max(3, int(L / (2 * S)))
+        pts = [(x, y)]
+        for _ in range(steps):
+            ang += k + rng.normal(0, 0.15)
+            x += math.cos(ang) * L / steps
+            y += math.sin(ang) * L / steps
+            pts.append((x, y))
+        w = rng.uniform(*width) * S
+        c = hexrgb(palette[rng.integers(len(palette))])
+        a = rng.uniform(*alpha)
+        m = len(pts) - 1
+        for i in range(m):
+            t = (i + .5) / m
+            taper = 0.45 + 0.55 * math.sin(math.pi * t)
+            stamp(pts[i:i + 2], max(1, round(w * taper)), c, int(a * (0.6 + 0.4 * taper) * 255))
+
+    for _ in range(specks):
+        x, y = rng.uniform(0, N), rng.uniform(0, N)
+        r = rng.uniform(0.4, 1.1) * S
+        a = int(rng.uniform(*speck_a) * 255)
+        for ox in (-N, 0, N):
+            for oy in (-N, 0, N):
+                box = [x + ox - r, y + oy - r * rng.uniform(.7, 1), x + ox + r, y + oy + r]
+                dc.ellipse(box, fill=speck_col)
+                dm.ellipse(box, fill=a)
+
+    col = np.asarray(col.resize((n, n), Image.LANCZOS), dtype=float) / 255
+    msk = np.asarray(msk.resize((n, n), Image.LANCZOS), dtype=float) / 255
+    return col, msk
+
+
+def build(name, n, seed, grain_a, mottle_a, base_col, fib, pulp_a=0.0, pulp_sigma=2.0, q=50):
+    rng = np.random.default_rng(seed)
+    grain = pnoise(n, 0.6, rng)
+    fine = pnoise(n, 1.6, rng)
+    mottle = pnoise(n, n / 14, rng) * 0.7 + pnoise(n, n / 40, rng) * 0.3
+    pulp = pnoise(n, pulp_sigma, rng)
+    a0 = np.clip(0.5 * grain_a + grain_a * (0.6 * grain + 0.4 * fine) / 2.2, 0, 1)
+    a0 = np.clip(a0 + mottle_a * (0.5 + mottle / 2.5) + pulp_a * np.clip(pulp, 0, None) / 2, 0, 1)
+    c0 = np.ones((n, n, 3)) * np.array(hexrgb(base_col)) / 255
+    cf, af = fibres(n, rng, **fib)
+    af = af[..., None]
+    a0 = a0[..., None]
+    a = af + a0 * (1 - af)
+    c = (cf * af + c0 * a0 * (1 - af)) / np.maximum(a, 1e-6)
+    a = a * args.opacity
+    rgba = np.concatenate([c, a], axis=2)
+    img = Image.fromarray(np.clip(rgba * 255 + .5, 0, 255).astype(np.uint8), 'RGBA')
+    img.save(f'{OUT}/{name}.webp', 'WEBP', quality=q, alpha_quality=60, method=6)
+    return img
+
+
+DAY_FIB = ['#B8A27C', '#A89676', '#9A8A6C', '#8C7B58', '#C9B994', '#D2C4A2', '#7E7452']
+NIGHT_FIB = ['#4A4034', '#54493B', '#3E362C', '#5C5040', '#463E33']
+
+# recycled board: pulp blotches, many faint short fibres, fine specks (references 1 and 3)
+rec = dict(count=1900, length=(3, 10), width=(0.35, 0.7), curl=0.18, alpha=(0.07, 0.26),
+           specks=160, speck_col=(70, 55, 38), speck_a=(0.2, 0.75))
+# fibrous handmade sheet: sparse straight sticks, darker and tapered, on a cleaner ground (reference 2)
+fbr = dict(count=210, length=(5, 20), width=(0.5, 1.3), curl=0.02, alpha=(0.2, 0.8),
+           specks=40, speck_col=(70, 60, 40), speck_a=(0.2, 0.6))
+FBR_PAL = ['#6E6A40', '#7A6E48', '#5E5838', '#8C7B58', '#A89676', '#B8A880']
+
+build('recycled', 640, 7, 0.035, 0.03, '#6B5A3C', dict(rec, palette=DAY_FIB), pulp_a=0.05, pulp_sigma=1.6)
+build('recycled-night', 640, 7, 0.04, 0.03, '#000000',
+      dict(rec, palette=NIGHT_FIB, alpha=(0.15, 0.4), speck_col=(8, 6, 4)), pulp_a=0.05, pulp_sigma=1.6)
+if args.all:
+    build('fibre', 800, 11, 0.022, 0.022, '#6B5A3C', dict(fbr, palette=FBR_PAL), pulp_a=0.02, pulp_sigma=1.4)
+    build('fibre-night', 800, 11, 0.03, 0.03, '#000000',
+          dict(fbr, palette=NIGHT_FIB, speck_col=(8, 6, 4)), pulp_a=0.02, pulp_sigma=1.4)
