@@ -1,4 +1,4 @@
-@props(['name', 'label', 'items', 'selected' => null, 'all' => 'همه', 'placeholder' => 'جست‌وجو…', 'unit' => null, 'multiple' => false])
+@props(['name', 'label', 'items', 'selected' => null, 'all' => __('همه'), 'placeholder' => __('جست‌وجو…'), 'unit' => null, 'multiple' => false])
 
 {{-- A filter of the search page as a dropdown with its own search box, for long lists (subjects, libraries):
      items are [id, name, count, hint]; count may be null when there is nothing to count. «multiple» lets several be
@@ -19,7 +19,7 @@ function filterCombobox(config) {
         get summary() {
             if (!this.multiple) return this.selectedItem ? this.selectedItem.name + (this.selectedItem.count != null ? ' (' + this.fa(this.selectedItem.count) + ')' : '') : null;
             const chosen = this.items.filter(i => this.selectedIds.includes(String(i.id)));
-            return chosen.length === 0 ? null : (chosen.length === 1 ? chosen[0].name : chosen.map(i => i.name).slice(0, 2).join('، ') + (chosen.length > 2 ? ' و ' + this.fa(chosen.length - 2) + ' دیگر' : ''));
+            return chosen.length === 0 ? null : (chosen.length === 1 ? chosen[0].name : chosen.map(i => i.name).slice(0, 2).join('، ') + (chosen.length > 2 ? ' ' + '{{ __('و :n دیگر') }}'.replace(':n', this.fa(chosen.length - 2)) : ''));
         },
         get anyChosen() { return this.multiple ? this.selectedIds.length > 0 : !!this.selectedId; },
         get filtered() {

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $library->display_name . ' | کتابخانه‌ها در فهارس')
+@section('title', __(':name | کتابخانه‌ها در فهارس', ['name' => $library->display_name]))
 @section('meta_description', \App\Support\Seo::libraryDescription($library))
 @if($library->logo_url)@section('og_image', $library->logo_url)@endif
 
@@ -24,26 +24,25 @@
         <div data-edit-block class="inline-flex items-start gap-1.5 mb-2">
             <x-library-logo :library="$library" size="lg" />
             @unless($library->logo_url)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>{{ __('نشان: ثبت نشده') }}</span>@endunless
-            <x-edit.pencil :editor="$editLibrary(['logo', 'logo_on_dark'], 'نشان کتابخانه')" />
+            <x-edit.pencil :editor="$editLibrary(['logo', 'logo_on_dark'], __('نشان کتابخانه'))" />
         </div>
         <p class="text-xs font-bold text-cinnabar">{{ __('کتابخانه و مرکز نگهداری') }}</p>
         <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">
             <x-suggest.centered name="full_name">{{ $library->display_name }}</x-suggest.centered>
         </h1>
         <p class="text-sm text-ink">
-            <x-suggest.centered name="country">{{ $library->city ?? 'ایران' }}@if($library->country && $library->country !== 'ایران')، {{ $library->country }}@endif</x-suggest.centered>
+            <x-suggest.centered name="country">{{ $library->city ?? __('ایران') }}@if($library->country && $library->country !== 'ایران')، {{ $library->country }}@endif</x-suggest.centered>
         </p>
         <a href="#manuscripts" class="text-sm text-muted hover:text-cinnabar transition">
-            <span class="font-bold text-cinnabar tabular-nums">{{ Num::num($library->manuscripts_count) }}</span> {{ __('نسخۀ ثبت‌شده') }}
+            {!! trans_choice(':count نسخۀ ثبت‌شده', $library->manuscripts_count, ['count' => '<span class="font-bold text-cinnabar tabular-nums">' . e(Num::num($library->manuscripts_count)) . '</span>']) !!}
         </a>
         @if($coverage ?? null)
             <p class="text-xs text-muted max-w-[60ch] leading-relaxed" data-library-firsthand>
-                {{ __('شناسه‌های اصلی') }} <span class="font-bold text-ink tabular-nums">{{ Num::num($coverage['complete']) }}</span> نسخه
-                ({{ Num::digits(str_replace('.', '٫', (string) $coverage['share'])) }}٪ نسخه‌ها) با فهرست چاپی کتابخانه سنجیده و تأیید شده است.
+                {!! __('شناسه‌های اصلی :count نسخه (:share٪ نسخه‌ها) با فهرست چاپی کتابخانه سنجیده و تأیید شده است.', ['count' => '<span class="font-bold text-ink tabular-nums">' . e(Num::num($coverage['complete'])) . '</span>', 'share' => e(Num::digits(str_replace('.', '٫', (string) $coverage['share'])))]) !!}
                 <a href="{{ route('insights.topic', 'libraries') }}#firsthand" class="text-cinnabar hover:underline">{{ __('دربارۀ این رقم') }}</a>
             </p>
         @endif
-        @php $namesEditor = $editLibrary(['name', 'aliases'], 'نام کوتاه و نام‌های دیگر'); @endphp
+        @php $namesEditor = $editLibrary(['name', 'aliases'], __('نام کوتاه و نام‌های دیگر')); @endphp
         @if($library->full_name || $library->aliases || $namesEditor)
             <div data-edit-block class="flex flex-wrap justify-center items-center gap-1.5 mt-1" @unless($library->full_name || $library->aliases) x-show="$store.edit.on" x-cloak @endunless>
                 @if($library->full_name)<x-ui.chip title="{{ __('نام کوتاه در فهرست‌ها') }}">{{ $library->short_name }}</x-ui.chip>@endif
@@ -55,7 +54,7 @@
             </div>
         @endif
         {{-- the website and the portal of digital copies (step 14.482, backlog items 180 and 7) --}}
-        <x-external-links :record="$library" :editor="$editLibrary(['links'], 'پیوندهای کتابخانه')" class="mt-1" />
+        <x-external-links :record="$library" :editor="$editLibrary(['links'], __('پیوندهای کتابخانه'))" class="mt-1" />
         <x-bookmark :record="$library" class="mt-2" />
     </header>
 
@@ -85,11 +84,11 @@
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
                             @if($catalogue->isUnpublished() && $catalogue->editions->isNotEmpty())
                                 {{-- an unprinted catalogue comes after the printed one of the library (step 14.240) --}}
-                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">{{ __('،') }} </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>{{ __('فهرست چاپ‌نشده') }}</a>
+                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>{{ __('فهرست چاپ‌نشده') }}</a>
                                 </span>
                             @else
                             <span><a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline">{{ $catalogue->title }}</a>
-                                @foreach($catalogue->editions as $edition)<span class="text-muted">{{ __('،') }} </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->title) }}</a>@endforeach
+                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->title) }}</a>@endforeach
                             </span>
                             @endif
                         </li>
@@ -99,9 +98,9 @@
                         @php($volume = $part->sourceVolume)
                         <li class="flex gap-2.5 leading-relaxed" data-library-part>
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
-                            <span><a href="{{ route('sources.show', $volume->source->code) }}" class="text-cinnabar hover:underline">{{ $volume->source->title }}</a>@if($volume->volume_number)<span class="text-muted">، جلد {{ Num::num($volume->volume_number) }}</span>@endif
-                                <span class="text-muted">— {{ collect(['بخش «' . $part->title . '»', $part->page_first ? Num::digits($part->pages_text) : null,
-                                    $part->catalogers->pluck('name')->implode('، ') ?: null, $part->manuscripts_count ? Num::num($part->manuscripts_count) . ' نسخه' : null])->filter()->implode('، ') }}</span>
+                            <span><a href="{{ route('sources.show', $volume->source->code) }}" class="text-cinnabar hover:underline">{{ $volume->source->title }}</a>@if($volume->volume_number)<span class="text-muted">، {{ __('جلد :volume', ['volume' => Num::num($volume->volume_number)]) }}</span>@endif
+                                <span class="text-muted">— {{ collect([__('بخش «:title»', ['title' => $part->title]), $part->page_first ? Num::digits($part->pages_text) : null,
+                                    $part->catalogers->pluck('name')->implode('، ') ?: null, $part->manuscripts_count ? trans_choice(':count نسخه', $part->manuscripts_count, ['count' => Num::num($part->manuscripts_count)]) : null])->filter()->implode('، ') }}</span>
                             </span>
                         </li>
                     @endforeach
@@ -145,10 +144,10 @@
                                     onauxclick="if (event.button === 1) { window.open('{{ route('manuscripts.show', $ms) }}', '_blank'); }"
                                     class="hover:bg-paper cursor-pointer transition">
                                     <td class="py-2.5 px-3">
-                                        <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" onclick="event.stopPropagation()">{{ $ms->work?->primary_title ?? 'نسخۀ بی‌عنوان' }}</a>
+                                        <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" onclick="event.stopPropagation()">{{ $ms->work?->primary_title ?? __('نسخۀ بی‌عنوان') }}</a>
                                     </td>
                                     <td class="py-2.5 px-3">{{ $ms->work?->effective_author?->name ?? $ms->work?->effective_author_name ?? '—' }}</td>
-                                    <td class="py-2.5 px-3 font-semibold">@if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else بی‌شماره @endif</td>
+                                    <td class="py-2.5 px-3 font-semibold">@if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else {{ __('بی‌شماره') }} @endif</td>
                                     <td class="py-2.5 px-3">
                                         @if($ms->scribe_name)
                                             {{ $ms->scribe_name }}
@@ -199,5 +198,5 @@
 
 @push('structured_data')
 <x-seo.json-ld :data="\App\Support\Seo::librarySchema($library)" />
-<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs([['کتابخانه‌ها', route('libraries.index')], [$library->display_name, null]])" />
+<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs([[__('کتابخانه‌ها'), route('libraries.index')], [$library->display_name, null]])" />
 @endpush

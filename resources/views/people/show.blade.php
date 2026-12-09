@@ -15,8 +15,8 @@
         ->sortBy(fn ($r) => array_search($r->role, array_keys(\App\Models\WorkPerson::ROLES), true))
         ->groupBy('role');
     $tabs = array_filter([
-        'authored' => $hasAuthored ? 'آثار' : null,
-        'scribed' => $hasScribed ? 'نسخه‌های کتابت‌شده' : null,
+        'authored' => $hasAuthored ? __('آثار') : null,
+        'scribed' => $hasScribed ? __('نسخه‌های کتابت‌شده') : null,
     ]) + $workRoleGroups->mapWithKeys(fn ($rows, $role) => ['role-' . $role => \App\Models\WorkPerson::PERSON_TABS[$role] ?? $role])->all();
     $defaultTab = $hasScribed && (! $hasAuthored || request()->has('manuscripts_page')) ? 'scribed' : ($hasAuthored ? 'authored' : (array_key_first($tabs) ?? 'authored'));
     // A link may name the tab to open on («?tab=role-dedicatee», from the insights page, step 14.119)
@@ -54,7 +54,7 @@
             <p class="text-base text-muted">{{ $person->life_span }}</p>
         @endif
         <p class="text-xs text-muted" dir="ltr" @unless($person->transliteration) x-show="$store.suggest.on" x-cloak @endunless>
-            <x-suggest.centered name="transliteration">{{ $person->transliteration ?? 'آوانگاری نام: —' }}</x-suggest.centered>
+            <x-suggest.centered name="transliteration">{{ $person->transliteration ?? __('آوانگاری نام: —') }}</x-suggest.centered>
         </p>
         <div class="flex flex-wrap justify-center items-center gap-1.5 mt-1 text-sm" @if(empty($person->aliases)) x-show="$store.suggest.on" x-cloak @endif>
             <span class="text-muted text-xs">{{ __('نام‌های دیگر:') }}</span>
@@ -69,7 +69,7 @@
         </div>
         {{-- Misspelt forms (backlog item 90): searchable, named once here, not listed with the other names --}}
         @if(! empty($person->wrong_names))
-            <p class="text-xs text-muted mt-1">در برخی منابع به صورت {{ collect($person->wrong_names)->map(fn ($n) => '«' . $n . '»')->implode('؛ ') }} آمده است.</p>
+            <p class="text-xs text-muted mt-1">{{ __('در برخی منابع به صورت :names آمده است.', ['names' => collect($person->wrong_names)->map(fn ($n) => '«' . $n . '»')->implode('؛ ')]) }}</p>
         @endif
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
             @if($person->is_author)<x-ui.chip tone="accent">{{ __('پدیدآور') }}</x-ui.chip>@endif
@@ -87,7 +87,7 @@
         <span class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
             {{-- The person's records in the world's authority files: VIAF from Fihrist (step 14.522, backlog item 184) --}}
             @foreach($person->authorityLinks() as $authority)
-                <span>شناسۀ {{ $authority['label'] }}: <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}" @if($authority['title']) title="{{ $authority['title'] }}" @endif>{{ $authority['id'] }}</a></span>
+                <span>{{ __('شناسۀ :label:', ['label' => $authority['label']]) }} <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}" @if($authority['title']) title="{{ $authority['title'] }}" @endif>{{ $authority['id'] }}</a></span>
             @endforeach
             <span>{{ __('شناسۀ فهارس:') }} <span class="font-mono text-ink font-bold">#{{ $person->id }}</span></span>
         </span>
@@ -99,21 +99,21 @@
         <aside class="space-y-4 lg:order-last lg:sticky lg:top-24">
             <x-ui.card :framed="true">
                 <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
-                    <x-ui.meta label="{{ __('سده') }}" field="century_hijri">{{ $person->centuries_text ?? 'نامشخص' }}</x-ui.meta>
+                    <x-ui.meta label="{{ __('سده') }}" field="century_hijri">{{ $person->centuries_text ?? __('نامشخص') }}</x-ui.meta>
                     {{-- The catalogue's own wording of the life, which the years are read from: shown to be corrected (step 14.293) --}}
                     <div class="contents" x-show="$store.suggest.on" x-cloak>
                         <x-ui.meta label="{{ __('تاریخ زندگی در فهرست') }}" field="life_dates_raw" :empty="! $person->life_dates_raw">{{ Num::digits((string) $person->life_dates_raw) }}</x-ui.meta>
                     </div>
-                    <x-ui.meta label="{{ __('تولد') }}" field="birth_year_hijri" :empty="! $person->birth_year_hijri">{{ Num::digits($person->birth_year_hijri) }} ق</x-ui.meta>
+                    <x-ui.meta label="{{ __('تولد') }}" field="birth_year_hijri" :empty="! $person->birth_year_hijri">{{ Num::digits($person->birth_year_hijri) }} {{ __('ق') }}</x-ui.meta>
                     <x-date-conflict-note type="person" :id="$person->id" field="birth" />
                     {{-- With no death date, the latest year a dated work or copy shows the person alive (step 14.172) --}}
                     @php $alive = $person->death_year_hijri ? null : \App\Support\DateEstimates\EstimateText::aliveIn($person->id); @endphp
                     <x-ui.meta label="{{ __('وفات') }}" field="death_year_hijri">
-                        @if($person->death_year_hijri){{ Num::digits($person->death_year_hijri) }} ق@elseif($alive)<x-date-estimate :estimate="$alive" name="alive" />@else<span class="text-muted">{{ __('نامشخص') }}</span>@endif
+                        @if($person->death_year_hijri){{ Num::digits($person->death_year_hijri) }} {{ __('ق') }}@elseif($alive)<x-date-estimate :estimate="$alive" name="alive" />@else<span class="text-muted">{{ __('نامشخص') }}</span>@endif
                     </x-ui.meta>
                     @if($alive)<x-date-estimate-why :estimate="$alive" name="alive" />@endif
                     <x-date-conflict-note type="person" :id="$person->id" field="death" />
-                    <x-ui.meta label="{{ __('وفات (میلادی)') }}" field="death_year_gregorian" :empty="! $person->death_year_gregorian">{{ Num::digits($person->death_year_gregorian) }} م</x-ui.meta>
+                    <x-ui.meta label="{{ __('وفات (میلادی)') }}" field="death_year_gregorian" :empty="! $person->death_year_gregorian">{{ Num::digits($person->death_year_gregorian) }} {{ __('م') }}</x-ui.meta>
                 </x-ui.meta-list>
                 @if($worksTotal || $scribedTotal)
                     <div class="mt-4 pt-3 border-t border-line grid grid-cols-2 gap-2 text-center">
@@ -165,14 +165,14 @@
                                         @if($period->place && $period->place !== $period->place_name)<span class="text-xs text-muted">«{{ $period->place }}»</span>@endif
                                     </div>
                                     @if($period->note || $period->source_text)
-                                        <p class="text-[13px] text-muted mt-0.5">{{ implode(' · ', array_filter([$period->note, $period->source_text ? 'مأخذ: ' . $period->source_text : null])) }}</p>
+                                        <p class="text-[13px] text-muted mt-0.5">{{ implode(' · ', array_filter([$period->note, $period->source_text ? __('مأخذ:') . ' ' . $period->source_text : null])) }}</p>
                                     @endif
                                     @can('people.edit')
                                         <details class="mt-1" @if(old('period_form') === 'p' . $period->id) open @endif>
                                             <summary class="text-xs text-muted cursor-pointer hover:text-cinnabar">{{ __('ویرایش') }}</summary>
                                             <div class="mt-2 space-y-2">
                                                 @include('people.partials.period-form', ['action' => route('admin.people.periods.update', [$person->id, $period->id]), 'period' => $period])
-                                                <form method="POST" action="{{ route('admin.people.periods.destroy', [$person->id, $period->id]) }}" onsubmit="return confirm('این دوره حذف شود؟')">
+                                                <form method="POST" action="{{ route('admin.people.periods.destroy', [$person->id, $period->id]) }}" onsubmit="return confirm('{{ __('این دوره حذف شود؟') }}')">
                                                     @csrf @method('DELETE')
                                                     <x-ui.btn type="submit" size="sm" variant="ghost">{{ __('حذف این دوره') }}</x-ui.btn>
                                                 </form>
@@ -190,7 +190,7 @@
                         @php $proposed = $person->proposedPeriods; @endphp
                         @if($proposed->isNotEmpty())
                             <div class="mt-4 border border-dashed border-line-strong p-3 space-y-3">
-                                <p class="text-xs font-bold text-muted">پیشنهادهای هوشواره از زندگی‌نامه‌های منابع ({{ Num::num($proposed->count()) }}): خوانندگان این‌ها را نمی‌بینند. مکان و سال‌ها را با متن بسنجید، درست کنید و ذخیره کنید، یا رد کنید.</p>
+                                <p class="text-xs font-bold text-muted">{{ __('پیشنهادهای هوشواره از زندگی‌نامه‌های منابع (:count): خوانندگان این‌ها را نمی‌بینند. مکان و سال‌ها را با متن بسنجید، درست کنید و ذخیره کنید، یا رد کنید.', ['count' => Num::num($proposed->count())]) }}</p>
                                 @foreach($proposed as $proposal)
                                     <div class="space-y-1.5 text-sm">
                                         <p><span class="text-xs font-bold text-cinnabar">{{ $proposal->kind_label }}</span> <span class="font-semibold">{{ $proposal->place_name }}</span>
@@ -198,7 +198,7 @@
                                         <p class="text-[13px] text-muted leading-6">«{{ $proposal->note }}» <span class="text-xs">({{ $proposal->source_text }})</span></p>
                                         <details @if(old('period_form') === 'p' . $proposal->id) open @endif>
                                             <summary class="text-xs font-bold text-cinnabar cursor-pointer">{{ __('بازبینی و تأیید') }}</summary>
-                                            <div class="mt-2">@include('people.partials.period-form', ['action' => route('admin.people.periods.update', [$person->id, $proposal->id]), 'period' => $proposal, 'submitLabel' => 'تأیید و ثبت دوره'])</div>
+                                            <div class="mt-2">@include('people.partials.period-form', ['action' => route('admin.people.periods.update', [$person->id, $proposal->id]), 'period' => $proposal, 'submitLabel' => __('تأیید و ثبت دوره')])</div>
                                         </details>
                                         <form method="POST" action="{{ route('admin.people.periods.reject', [$person->id, $proposal->id]) }}">
                                             @csrf
@@ -233,7 +233,7 @@
                 @php $mixedReview = \App\Models\PersonReview::where('type', 'mixed')->where('key', 'person:' . $person->id)->whereIn('status', ['open', 'deferred'])->value('id'); @endphp
                 <p class="text-sm text-muted" data-person-mixed>
                     <span class="text-xs font-bold text-amber-800 dark:text-amber-300">{{ __('چند کاتب هم‌نام؟') }}</span>
-                    <span>تاریخ نسخه‌هایی که به نام این شخص ثبت شده‌اند دست‌کم {{ Num::num($person->scribed_gap) }} سال از هم دور است؛ بیش از عمر یک نفر. شاید چند کاتب هم‌نام در این رکورد آمده‌اند.</span>
+                    <span>{{ __('تاریخ نسخه‌هایی که به نام این شخص ثبت شده‌اند دست‌کم :years سال از هم دور است؛ بیش از عمر یک نفر. شاید چند کاتب هم‌نام در این رکورد آمده‌اند.', ['years' => Num::num($person->scribed_gap)]) }}</span>
                     @if($mixedReview)<a href="{{ route('contribute.show', ['mixed', $mixedReview]) }}" class="text-cinnabar hover:underline">{{ __('بگویید کدام نسخه‌ها از کس دیگری است') }}</a>@endif
                 </p>
             @endif
@@ -249,15 +249,15 @@
                                 <details class="group">
                                     <summary class="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 cursor-pointer list-none">
                                         <span class="font-semibold text-ink">{{ $place['place'] }}@if($place['kind']) <span class="text-xs font-normal text-muted">({{ $place['kind'] }})</span>@endif</span>
-                                        <span class="tabular-nums text-ink">{{ Num::digits($place['from'] === $place['to'] ? $place['from'] : $place['from'] . '–' . $place['to']) }} ق</span>
-                                        <span class="text-xs text-muted ms-auto">{{ Num::num($place['count']) }} شاهد <span aria-hidden="true" class="inline-block transition group-open:rotate-180">▾</span></span>
+                                        <span class="tabular-nums text-ink">{{ Num::digits($place['from'] === $place['to'] ? $place['from'] : $place['from'] . '–' . $place['to']) }} {{ __('ق') }}</span>
+                                        <span class="text-xs text-muted ms-auto">{{ trans_choice(':count شاهد', $place['count'], ['count' => Num::num($place['count'])]) }} <span aria-hidden="true" class="inline-block transition group-open:rotate-180">▾</span></span>
                                     </summary>
                                     <ul class="pb-3 ps-3 space-y-1 text-[13px]">
                                         @foreach($place['items'] as $item)
                                             <li><span class="tabular-nums">{{ Num::digits($item['years']) }}</span> · <span class="text-muted">{{ $item['what'] }}:</span> <a href="{{ $item['url'] }}" class="text-cinnabar hover:underline">{{ $item['title'] }}</a>@if($item['text']) <span class="text-muted">(«{{ $item['text'] }}»)</span>@endif</li>
                                         @endforeach
                                         @if($place['count'] > count($place['items']))
-                                            <li class="text-muted">و {{ Num::num($place['count'] - count($place['items'])) }} شاهد دیگر</li>
+                                            <li class="text-muted">{{ trans_choice('و :count شاهد دیگر', $place['count'] - count($place['items']), ['count' => Num::num($place['count'] - count($place['items']))]) }}</li>
                                         @endif
                                     </ul>
                                 </details>
@@ -298,10 +298,10 @@
                                 <a href="{{ route('works.show', $work) }}" class="flex items-baseline gap-2 group">
                                     <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $work->primary_title }}</span>
                                     <span class="leader" aria-hidden="true"></span>
-                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($work->manuscripts_count) }} نسخه</span>
+                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]) }}</span>
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                                    @if($work->effective_composition_year)<span>تألیف {{ Num::digits($work->effective_composition_year) }} ق</span>@endif
+                                    @if($work->effective_composition_year)<span>{{ __('تألیف :year ق', ['year' => Num::digits($work->effective_composition_year)]) }}</span>@endif
                                     @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                                     @foreach($work->subjects->take(2) as $s)<span>{{ $s->title }}</span>@endforeach
                                 </div>
@@ -312,7 +312,7 @@
                                         <span class="text-xs text-muted whitespace-nowrap">{{ __('↲ بخشی از این اثر:') }}</span>
                                         <span class="font-naskh font-bold text-ink group-hover:text-cinnabar transition">{{ $part->primary_title }}</span>
                                         <span class="leader" aria-hidden="true"></span>
-                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($part->manuscripts_count) }} نسخه</span>
+                                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $part->manuscripts_count, ['count' => Num::num($part->manuscripts_count)]) }}</span>
                                     </a>
                                 @endforeach
                             </li>
@@ -336,14 +336,14 @@
                         @foreach($scribedManuscripts as $ms)
                             <li class="py-3">
                                 <a href="{{ route('manuscripts.show', $ms) }}" class="flex flex-wrap items-baseline gap-x-2 group">
-                                    <span class="font-naskh text-base font-bold text-ink group-hover:text-cinnabar transition">{{ $ms->work?->primary_title ?? 'نسخۀ بی‌عنوان' }}</span>
+                                    <span class="font-naskh text-base font-bold text-ink group-hover:text-cinnabar transition">{{ $ms->work?->primary_title ?? __('نسخۀ بی‌عنوان') }}</span>
                                     @if($ms->is_autograph)<x-ui.chip tone="good" class="!text-[11px]">{{ $ms->autograph_label }}</x-ui.chip>@endif
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                                    @if($ms->work && $ms->work->author_id !== $person->id && $ms->work->author_label)<span>از {{ $ms->work->author_label }} <x-ui.life :person="$ms->work->effective_author" /></span>@endif
+                                    @if($ms->work && $ms->work->author_id !== $person->id && $ms->work->author_label)<span>{{ __('از :author', ['author' => $ms->work->author_label]) }} <x-ui.life :person="$ms->work->effective_author" /></span>@endif
                                     <span class="text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? $ms->library }}@if($ms->city)، {{ $ms->city }}@endif</span>
-                                    <span>شمارۀ @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span>@else — @endif</span>
-                                    @if($ms->copy_date_raw)<span>کتابت {{ Num::digits($ms->copy_date_raw) }}</span>@endif
+                                    <span>{{ __('شمارۀ') }} @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span>@else — @endif</span>
+                                    @if($ms->copy_date_raw)<span>{{ __('کتابت') }} {{ Num::digits($ms->copy_date_raw) }}</span>@endif
                                 </div>
                             </li>
                         @endforeach
@@ -363,10 +363,10 @@
                                 <a href="{{ route('works.show', $row->work) }}" class="flex items-baseline gap-2 group">
                                     <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $row->work->primary_title }}</span>
                                     <span class="leader" aria-hidden="true"></span>
-                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($row->work->manuscripts_count) }} نسخه</span>
+                                    <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $row->work->manuscripts_count, ['count' => Num::num($row->work->manuscripts_count)]) }}</span>
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                                    @if($row->work->author_label && $row->work->author_id !== $person->id)<span>از {{ $row->work->author_label }}</span>@endif
+                                    @if($row->work->author_label && $row->work->author_id !== $person->id)<span>{{ __('از :author', ['author' => $row->work->author_label]) }}</span>@endif
                                     @if($row->hedge_label)<span>{{ $row->hedge_label }}</span>@endif
                                     @if($row->note)<span>{{ $row->note }}</span>@endif
                                 </div>
@@ -384,7 +384,7 @@
                             @continue(! $row->manuscript)
                             <li class="py-2.5 flex flex-wrap items-baseline justify-between gap-2">
                                 <a href="{{ route('manuscripts.show', $row->manuscript) }}" class="font-semibold text-ink hover:text-cinnabar transition">
-                                    {{ $row->manuscript->work?->primary_title ?? 'نسخه' }}
+                                    {{ $row->manuscript->work?->primary_title ?? __('نسخه') }}
                                     <span class="font-normal text-muted">· {{ $row->manuscript->libraryRecord?->short_name ?? $row->manuscript->library }} <span dir="ltr">{{ Num::digits($row->manuscript->shelfmark) }}</span></span>
                                 </a>
                                 <span class="text-xs text-muted">{{ $row->role_label }}@if($row->note) · {{ $row->note }}@endif</span>

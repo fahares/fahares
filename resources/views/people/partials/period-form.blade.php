@@ -31,13 +31,13 @@
         </select>
     </label>
     <div class="sm:col-span-2 flex flex-wrap items-end gap-x-4 gap-y-2">
-        <label class="grid gap-1"><span class="text-xs text-muted" x-text="mode === 'point' ? 'سال (ق)' : (mode === 'between' ? 'از سال (ق)' : 'آغاز (ق)')">{{ __('آغاز (ق)') }}</span>
+        <label class="grid gap-1"><span class="text-xs text-muted" x-text="mode === 'point' ? '{{ __('سال (ق)') }}' : (mode === 'between' ? '{{ __('از سال (ق)') }}' : '{{ __('آغاز (ق)') }}')">{{ __('آغاز (ق)') }}</span>
             <input type="number" name="start" min="1" max="1500" value="{{ $val('start', $input['start']) }}" class="admin-field w-28 tabular-nums" dir="ltr">
         </label>
         <label class="grid gap-1" x-show="mode === 'span'"><span class="text-xs text-muted">{{ __('یا تا این سال (آغاز نامطمئن)') }}</span>
             <input type="number" name="start_to" min="1" max="1500" value="{{ $val('start_to', $input['start_to']) }}" class="admin-field w-28 tabular-nums" dir="ltr" :disabled="mode !== 'span'">
         </label>
-        <label class="grid gap-1" x-show="mode !== 'point'"><span class="text-xs text-muted" x-text="mode === 'between' ? 'تا سال (ق)' : 'پایان (ق)'">{{ __('پایان (ق)') }}</span>
+        <label class="grid gap-1" x-show="mode !== 'point'"><span class="text-xs text-muted" x-text="mode === 'between' ? '{{ __('تا سال (ق)') }}' : '{{ __('پایان (ق)') }}'">{{ __('پایان (ق)') }}</span>
             <input type="number" name="end" min="1" max="1500" value="{{ $val('end', $input['end']) }}" class="admin-field w-28 tabular-nums" dir="ltr" :disabled="mode === 'point'">
         </label>
         <label class="grid gap-1" x-show="mode === 'span'"><span class="text-xs text-muted">{{ __('یا تا این سال (پایان نامطمئن)') }}</span>
@@ -63,6 +63,6 @@
     @endif
     {{ $extra ?? '' }}
     <div class="sm:col-span-2 flex gap-2">
-        <x-ui.btn type="submit" variant="primary" size="sm">{{ $submitLabel ?? ($period ? 'ذخیره' : 'افزودن دوره') }}</x-ui.btn>
+        <x-ui.btn type="submit" variant="primary" size="sm">{{ $submitLabel ?? ($period ? __('ذخیره') : __('افزودن دوره')) }}</x-ui.btn>
     </div>
 </form>

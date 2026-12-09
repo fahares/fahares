@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'کتابخانه‌ها و گنجینه‌های نسخ خطی ایران و جهان | فهارس')
-@section('meta_description', 'فهرست ' . \App\Support\Num::num(\App\Support\SiteStats::all()['libraries']) . ' کتابخانه، موزه و مرکز اسنادی ایران و جهان، همراه با شمار نسخه‌های خطی هر کدام در فهارس')
+@section('title', __('کتابخانه‌ها و گنجینه‌های نسخ خطی ایران و جهان | فهارس'))
+@section('meta_description', __('فهرست :count کتابخانه، موزه و مرکز اسنادی ایران و جهان، همراه با شمار نسخه‌های خطی هر کدام در فهارس', ['count' => \App\Support\Num::num(\App\Support\SiteStats::all()['libraries'])]))
 
 @section('content')
 @php use App\Support\Num; @endphp
@@ -10,7 +10,7 @@
     <header class="text-center grid justify-items-center gap-2 pb-2">
         <p class="text-xs font-bold text-cinnabar">{{ __('گنجینه‌ها') }}</p>
         <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ __('کتابخانه‌ها و مراکز نگهداری') }}</h1>
-        <p class="text-sm text-muted max-w-2xl leading-relaxed">{{ Num::num(\App\Support\SiteStats::all()['libraries']) }} کتابخانه، موزه و مجموعۀ اسناد در ایران و جهان، به ترتیب شمار نسخه‌ها.</p>
+        <p class="text-sm text-muted max-w-2xl leading-relaxed">{{ __(':count کتابخانه، موزه و مجموعۀ اسناد در ایران و جهان، به ترتیب شمار نسخه‌ها.', ['count' => Num::num(\App\Support\SiteStats::all()['libraries'])]) }}</p>
 
         <form action="{{ route('libraries.index') }}" method="GET" class="w-full max-w-2xl mt-3 flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
@@ -43,11 +43,11 @@
                         <span class="min-w-0">
                             <span class="font-semibold text-ink group-hover:text-cinnabar transition">{{ $lib->display_name }}</span>
                             <span class="block text-xs text-muted">
-                                {{ $lib->city ?? 'ایران' }}{{ $lib->country && $lib->country !== 'ایران' ? '، ' . $lib->country : '' }}{{ $lib->full_name ? ' · ' . $lib->short_name : '' }}
+                                {{ $lib->city ?? __('ایران') }}{{ $lib->country && $lib->country !== 'ایران' ? '، ' . $lib->country : '' }}{{ $lib->full_name ? ' · ' . $lib->short_name : '' }}
                             </span>
                         </span>
                         <span class="leader" aria-hidden="true"></span>
-                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($lib->manuscripts_count) }} نسخه</span>
+                        <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $lib->manuscripts_count, ['count' => Num::num($lib->manuscripts_count)]) }}</span>
                     </a>
                 </li>
             @endforeach

@@ -57,7 +57,7 @@
                 <select id="f-volume" name="volume" class="{{ $field }}">
                     <option value="">{{ __('همۀ جلدها') }}</option>
                     @foreach($options['volumes'] as $vol => $count)
-                        <option value="{{ $vol }}" @selected($v('volume') === $vol)>جلد {{ Num::digits($vol) }}{{ $n($count) }}</option>
+                        <option value="{{ $vol }}" @selected($v('volume') === $vol)>{{ __('جلد :n', ['n' => Num::digits($vol)]) }}{{ $n($count) }}</option>
                     @endforeach
                 </select>
             </div>
@@ -70,7 +70,7 @@
             <select id="f-role" name="role" class="{{ $field }}">
                 <option value="">{{ __('همۀ نقش‌ها') }}</option>
                 @foreach($options['roles'] as $role => [$roleLabel, $count])
-                    <option value="{{ $role }}" @selected($v('role') === $role)>{{ $role === 'scribe' ? 'کاتب هم بوده' : $roleLabel }}{{ $n($count) }}</option>
+                    <option value="{{ $role }}" @selected($v('role') === $role)>{{ $role === 'scribe' ? __('کاتب هم بوده') : $roleLabel }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -79,7 +79,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">{{ __('همۀ سده‌ها') }}</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>{{ __('سدۀ :n', ['n' => Num::digits($c)]) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -119,7 +119,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">{{ __('همۀ سده‌ها') }}</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>{{ __('سدۀ :n', ['n' => Num::digits($c)]) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -138,7 +138,7 @@
                 <select id="f-role" name="role" class="{{ $field }}">
                     <option value="">{{ __('همۀ کاتبان') }}</option>
                     @foreach($options['roles'] as $role => [$roleLabel, $count])
-                        <option value="{{ $role }}" @selected($v('role') === $role)>{{ $roleLabel }} هم هست{{ $n($count) }}</option>
+                        <option value="{{ $role }}" @selected($v('role') === $role)>{{ __(':role هم هست', ['role' => $roleLabel]) }}{{ $n($count) }}</option>
                     @endforeach
                 </select>
             </div>
@@ -161,7 +161,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">{{ __('همۀ سده‌ها') }}</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>{{ __('سدۀ :n', ['n' => Num::digits($c)]) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -209,7 +209,7 @@
             <select id="f-century" name="century" class="{{ $field }}">
                 <option value="">{{ __('همۀ سده‌ها') }}</option>
                 @foreach($options['centuries'] as $c => $count)
-                    <option value="{{ $c }}" @selected($v('century') === $c)>سدۀ {{ Num::digits($c) }}{{ $n($count) }}</option>
+                    <option value="{{ $c }}" @selected($v('century') === $c)>{{ __('سدۀ :n', ['n' => Num::digits($c)]) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
             <div class="flex items-center gap-2 text-xs text-muted">
@@ -289,8 +289,8 @@
                     <label for="f-facsimile" class="{{ $label }}">{{ __('اصل یا عکسی') }}</label>
                     <select id="f-facsimile" name="facsimile" class="{{ $field }}">
                         <option value="">{{ __('هر دو') }}</option>
-                        <option value="0" @selected($v('facsimile') === '0')>فقط نسخۀ اصل{{ $n($options['facsimile']['0']) }}</option>
-                        <option value="1" @selected($v('facsimile') === '1')>فقط عکسی و میکروفیلم{{ $n($options['facsimile']['1']) }}</option>
+                        <option value="0" @selected($v('facsimile') === '0')>{{ __('فقط نسخۀ اصل') }}{{ $n($options['facsimile']['0']) }}</option>
+                        <option value="1" @selected($v('facsimile') === '1')>{{ __('فقط عکسی و میکروفیلم') }}{{ $n($options['facsimile']['1']) }}</option>
                     </select>
                 </div>
                 <div class="space-y-2">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب')
+@section('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))
 
 @php
     use App\Models\SiteSetting;
@@ -43,7 +43,7 @@
 
             <div x-data="{ activeTab: 'works' }" class="max-w-3xl mx-auto text-right pt-1">
                 <div class="flex items-center justify-center gap-1.5 mb-3 text-xs sm:text-sm font-semibold" role="tablist" aria-label="{{ __('دامنۀ جست‌وجو') }}">
-                    @foreach(['works' => 'آثار', 'manuscripts' => 'نسخه‌ها', 'authors' => 'پدیدآوران', 'scribes' => 'کاتبان'] as $tab => $tabLabel)
+                    @foreach(['works' => __('آثار'), 'manuscripts' => __('نسخه‌ها'), 'authors' => __('پدیدآوران'), 'scribes' => __('کاتبان')] as $tab => $tabLabel)
                         <button type="button" role="tab" @click="activeTab = '{{ $tab }}'" :aria-selected="activeTab === '{{ $tab }}'"
                                 :class="activeTab === '{{ $tab }}' ? 'bg-paper text-ink border-line-strong' : 'text-muted border-transparent hover:text-ink'"
                                 class="px-3.5 py-1 rounded-sm border transition cursor-pointer">{{ $tabLabel }}</button>
@@ -79,11 +79,11 @@
 
             <ul class="flex flex-wrap justify-center gap-y-2 pt-3 text-xs sm:text-sm text-muted tabular-nums" aria-label="{{ __('آمار پایگاه') }}">
                 @foreach([
-                    ['works', 'اثر', route('search', ['type' => 'works'])],
-                    ['manuscripts', 'نسخه', route('search', ['type' => 'manuscripts'])],
-                    ['people', 'پدیدآور و کاتب', route('search', ['type' => 'authors'])],
-                    ['libraries', 'کتابخانه', route('libraries.index')],
-                    ['catalogers', 'فهرست‌نگار', route('catalogers.index')],
+                    ['works', __('اثر'), route('search', ['type' => 'works'])],
+                    ['manuscripts', __('نسخه'), route('search', ['type' => 'manuscripts'])],
+                    ['people', __('پدیدآور و کاتب'), route('search', ['type' => 'authors'])],
+                    ['libraries', __('کتابخانه'), route('libraries.index')],
+                    ['catalogers', __('فهرست‌نگار'), route('catalogers.index')],
                 ] as [$key, $statLabel, $statUrl])
                     <li class="relative px-3 sm:px-4 {{ $loop->first ? '' : "before:content-[''] before:absolute before:right-[-3px] before:top-1/2 before:-mt-[3px] before:w-1.5 before:h-1.5 before:bg-cinnabar before:rotate-45" }}">
                         <a href="{{ $statUrl }}" class="hover:text-ink transition">
@@ -101,13 +101,13 @@
             <p class="flex-1 min-w-0 m-0 leading-6 text-muted">
                 <a href="{{ route('contributions.index') }}" class="font-bold text-ink hover:text-cinnabar">{{ config('contributions.title') }}</a>:
                 @if($contributions['total'])
-                    {{ Num::num($contributions['total']) }} اصلاح تأییدشده از {{ Num::num($contributions['researchers']) }} پژوهشگر@if($contributions['latest'])<span class="hidden md:inline">؛ تازه‌ترین: {{ $contributions['latest']['action'] }}@if($contributions['latest']['record']) در «{{ \Illuminate\Support\Str::limit($contributions['latest']['record']['label'], 50) }}»@endif</span>@endif.
+                    {{ __(':count اصلاح تأییدشده از :researchers پژوهشگر', ['count' => Num::num($contributions['total']), 'researchers' => Num::num($contributions['researchers'])]) }}@if($contributions['latest'])<span class="hidden md:inline">؛ {{ __('تازه‌ترین:') }} {{ $contributions['latest']['action'] }}@if($contributions['latest']['record']) {{ __('در «:label»', ['label' => \Illuminate\Support\Str::limit($contributions['latest']['record']['label'], 50)]) }}@endif</span>@endif.
                 @endif
                 <span class="hidden sm:inline">
                     @if($contributions['waiting'])
-                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ Num::num($contributions['waiting']) }} دادۀ ماشینی در «{{ config('contributions.review_title') }}» منتظر پاسخ شماست.</a>
+                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ __(':count دادۀ ماشینی در «:title» منتظر پاسخ شماست.', ['count' => Num::num($contributions['waiting']), 'title' => config('contributions.review_title')]) }}</a>
                     @else
-                        با پیشنهاد اصلاح در صفحۀ هر نسخه یا اثر، در درستی داده‌ها سهیم شوید.
+                        {{ __('با پیشنهاد اصلاح در صفحۀ هر نسخه یا اثر، در درستی داده‌ها سهیم شوید.') }}
                     @endif
                 </span>
             </p>
@@ -165,7 +165,7 @@
                         <figure class="absolute inset-0 m-0 transition-opacity duration-700 motion-reduce:transition-none"
                                 :class="i === {{ $loop->index }} ? 'opacity-100 z-10' : 'opacity-0 z-0'"
                                 @if(! $loop->first) x-cloak @endif
-                                aria-roledescription="slide" aria-label="{{ Num::digits($loop->iteration) }} از {{ Num::digits($slides->count()) }}"
+                                aria-roledescription="slide" aria-label="{{ __(':n از :total', ['n' => Num::digits($loop->iteration), 'total' => Num::digits($slides->count())]) }}"
                                 :aria-hidden="i !== {{ $loop->index }}">
                             @if($slide->link_url)<a href="{{ $slide->link_url }}" class="block w-full h-full" :tabindex="i === {{ $loop->index }} ? 0 : -1">@endif
                                 <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}" class="w-full h-full object-cover"
@@ -191,7 +191,7 @@
                         </button>
                         <div class="absolute bottom-2 inset-x-0 z-20 flex justify-center gap-2">
                             @foreach($slides as $slide)
-                                <button type="button" @click="go({{ $loop->index }})" aria-label="تصویر {{ Num::digits($loop->iteration) }}"
+                                <button type="button" @click="go({{ $loop->index }})" aria-label="{{ __('تصویر :n', ['n' => Num::digits($loop->iteration)]) }}"
                                         class="w-2.5 h-2.5 rotate-45 border border-white/80 transition cursor-pointer"
                                         :class="i === {{ $loop->index }} ? 'bg-white' : 'bg-white/20 hover:bg-white/50'"></button>
                             @endforeach
@@ -238,7 +238,7 @@
                         <a href="{{ route('subjects.show', $subject) }}" class="flex items-baseline gap-2 py-1.5 group">
                             <span class="font-semibold text-ink group-hover:text-cinnabar transition whitespace-nowrap">{{ $subject->title }}</span>
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($subject->works_count) }} اثر</span>
+                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count اثر', $subject->works_count, ['count' => Num::num($subject->works_count)]) }}</span>
                         </a>
                     </li>
                 @endforeach
@@ -247,7 +247,7 @@
         <div>
             <div class="flex items-baseline justify-between gap-3 mb-4">
                 <h2 class="rubric text-xl">{{ __('بزرگ‌ترین گنجینه‌ها') }}</h2>
-                <a href="{{ route('libraries.index') }}" class="text-xs sm:text-sm font-semibold text-cinnabar hover:underline whitespace-nowrap">همۀ {{ Num::num($stats['libraries']) }} کتابخانه</a>
+                <a href="{{ route('libraries.index') }}" class="text-xs sm:text-sm font-semibold text-cinnabar hover:underline whitespace-nowrap">{{ __('همۀ :count کتابخانه', ['count' => Num::num($stats['libraries'])]) }}</a>
             </div>
             <ul>
                 @foreach($topLibraries as $lib)
@@ -256,7 +256,7 @@
                             <span class="font-semibold text-ink group-hover:text-cinnabar transition min-w-0">{{ $lib->display_name }}</span>
                             @if($lib->city)<span class="text-xs text-muted whitespace-nowrap">{{ $lib->city }}</span>@endif
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($lib->manuscripts_count) }} نسخه</span>
+                            <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $lib->manuscripts_count, ['count' => Num::num($lib->manuscripts_count)]) }}</span>
                         </a>
                     </li>
                 @endforeach
