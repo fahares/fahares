@@ -41,6 +41,9 @@ class NotesController extends Controller
             $note->linkTo($record, $page, $this->anchor($request, $record));
         }
         $note->syncTextLinks();
+        if ($request->boolean('public') && $note->anchored()) {
+            $note->makePublic($request->user(), $this->creditName($request));
+        }
 
         return $this->json($note);
     }
@@ -54,9 +57,14 @@ class NotesController extends Controller
             $note->pinned = $request->boolean('pinned');
         }
         $textChanged = $note->isDirty('body');
+        $edited = $note->isDirty(['body', 'title']);
         $note->save();
         if ($textChanged) {
             $note->syncTextLinks();
+        }
+        // a public note edited goes to review again, unless its writer may publish (step 14.582)
+        if ($edited && $note->public_status) {
+            $note->makePublic($request->user(), $note->credit_name ?? $note->held_credit_name);
         }
 
         return $this->json($note);
@@ -68,6 +76,30 @@ class NotesController extends Controller
         $note->delete();
 
         return response()->json(['deleted' => true]);
+    }
+
+    /**
+     * Makes a note on a piece of a source's text public, under the name given, or private again (step 14.582,
+     * backlog item 118). A note on no piece of text cannot be public.
+     */
+    public function publicity(Request $request, Note $note): JsonResponse
+    {
+        $this->own($request, $note);
+        $request->validate(['public' => ['required', 'boolean'], 'credit_name' => ['nullable', 'string', 'max:150']]);
+        if (! $request->boolean('public')) {
+            $note->makePrivate();
+        } elseif (! $note->anchored()) {
+            return response()->json(['message' => 'تنها یادداشتی که روی تکه‌ای از متن منبع است عمومی می‌شود.'], 422);
+        } else {
+            $note->makePublic($request->user(), $this->creditName($request));
+        }
+
+        return $this->json($note->fresh());
+    }
+
+    private function creditName(Request $request): ?string
+    {
+        return mb_substr(trim((string) $request->input('credit_name')), 0, 150) ?: null;
     }
 
     /** Links the note to one more record, chosen from the picker. */
@@ -86,6 +118,9 @@ class NotesController extends Controller
         $this->own($request, $note);
         abort_unless($link->note_id === $note->id, 404);
         $link->delete();
+        if ($note->public_status && ! $note->anchored()) {
+            $note->makePrivate();
+        }
 
         return $this->json($note);
     }

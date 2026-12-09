@@ -246,6 +246,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/my/desk/notes', [\App\Http\Controllers\NotesController::class, 'store'])->middleware('throttle:60,1')->name('desk.notes.store');
     Route::patch('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'update'])->middleware('throttle:120,1')->name('desk.notes.update');
     Route::delete('/my/desk/notes/{note}', [\App\Http\Controllers\NotesController::class, 'destroy'])->middleware('throttle:60,1')->name('desk.notes.destroy');
+    Route::patch('/my/desk/notes/{note}/public', [\App\Http\Controllers\NotesController::class, 'publicity'])->middleware('throttle:30,1')->name('desk.notes.public');
     Route::post('/my/desk/notes/{note}/links', [\App\Http\Controllers\NotesController::class, 'link'])->middleware('throttle:60,1')->name('desk.notes.link');
     Route::delete('/my/desk/notes/{note}/links/{link}', [\App\Http\Controllers\NotesController::class, 'unlink'])->middleware('throttle:60,1')->name('desk.notes.unlink');
     Route::get('/settings/profile', [ProfileController::class, 'show'])->name('profile');
@@ -462,6 +463,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/date-conflicts', [\App\Http\Controllers\Admin\DateConflictController::class, 'index'])->name('date-conflicts.index');
         Route::post('/date-conflicts/{conflict}/dismiss', [\App\Http\Controllers\Admin\DateConflictController::class, 'dismiss'])->name('date-conflicts.dismiss');
         Route::post('/date-conflicts/{conflict}/reopen', [\App\Http\Controllers\Admin\DateConflictController::class, 'reopen'])->name('date-conflicts.reopen');
+    });
+    // readers' public notes on the sources' text (step 14.582, backlog item 118)
+    Route::middleware('can:notes.review')->group(function () {
+        Route::get('/notes', [\App\Http\Controllers\Admin\NoteReviewController::class, 'index'])->name('notes.index');
+        Route::post('/notes/{note}/review', [\App\Http\Controllers\Admin\NoteReviewController::class, 'review'])->name('notes.review');
     });
 
     // A work's author named only by the catalogue, and the one person it may be (step 14.17)

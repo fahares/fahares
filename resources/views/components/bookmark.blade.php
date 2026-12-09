@@ -39,6 +39,9 @@
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/></svg>
         <span>نشان بگذار</span>
     </a>
+    @if(in_array($type, \App\Models\ReadingItem::TYPES, true))
+        <x-text-notes :record="$record" :page="$page" :type="$type" />
+    @endif
 @elseif($type)
     @if($row)<span hidden data-desk-context data-type="{{ $type }}" data-id="{{ $record->getKey() }}" data-page="{{ $page ?: '' }}" data-title="{{ $row['title'] . ($type === 'source-page' ? '، ' . $row['sub'] : '') }}"></span>@endif
     <div {{ $attributes->merge(['class' => 'relative inline-flex items-center gap-1']) }} data-bookmark
