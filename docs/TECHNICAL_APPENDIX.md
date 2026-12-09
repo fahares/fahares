@@ -17346,3 +17346,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برای تولید:**
   1. فرستادن برگه‌ها: `C=mushtarak-pakistan ../fahares-sources/sezgin/send.sh`، تا «missing 0».
   2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 1».
+- **اجرای تولید (۱۸ آذر ۱۴۰۵، به تأیید کاربر «بله، بفرست و اجرا کن»):**
+  - **برگه‌ها:** ۲۲:۰۵، پیش از انتشار. ۹۲۱ پرونده رفت و دور دوم «missing 0 of 1841» داد.
+  - **پشتیبان:** پس از استقرار `2cf27f3d`، ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_565_sources_volumes_before.json` (md5 `82bfff6acfd5b8e9e3c00837822e7ad7`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 1» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** صفحه‌های اثر ۱۳۰۶۹، ۹۷۷۲ و ۶۳۵۰۷ برگۀ مشترک پاکستان دارند، و `mushtarak-pakistan/v05/p0609.webp` پاسخ ۲۰۰ داد.
