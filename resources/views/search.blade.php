@@ -304,9 +304,9 @@
                                 @endif
                                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                                     @if($work->effective_author)
-                                        <span>{{ __('از') }} <a href="{{ route('people.show', $work->effective_author) }}" class="font-semibold text-ink hover:text-cinnabar">@highlight($work->effective_author->name, $query)</a> <x-ui.life :person="$work->author" /></span>
+                                        <span>{!! __('از :author', ['author' => '<a href="' . e(route('people.show', $work->effective_author)) . '" class="font-semibold text-ink hover:text-cinnabar">' . \App\Helpers\SearchHelper::highlight($work->effective_author->name, $query) . '</a>']) !!} <x-ui.life :person="$work->author" /></span>
                                     @elseif($work->effective_author_name)
-                                        <span>{{ __('از') }} <span class="font-semibold text-ink">@highlight($work->effective_author_name, $query)</span></span>
+                                        <span>{!! __('از :author', ['author' => '<span class="font-semibold text-ink">' . \App\Helpers\SearchHelper::highlight($work->effective_author_name, $query) . '</span>']) !!}</span>
                                     @else
                                         <span class="text-muted">{{ __('پدیدآور ناشناخته') }}</span>
                                     @endif
@@ -337,9 +337,9 @@
                                 </div>
                                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                                     @if($ms->work?->effective_author)
-                                        <span>{{ __('از') }} <a href="{{ route('people.show', $ms->work->effective_author) }}" class="font-semibold text-ink hover:text-cinnabar">@highlight($ms->work->effective_author->name, $query)</a> <x-ui.life :person="$ms->work->author" /></span>
+                                        <span>{!! __('از :author', ['author' => '<a href="' . e(route('people.show', $ms->work->effective_author)) . '" class="font-semibold text-ink hover:text-cinnabar">' . \App\Helpers\SearchHelper::highlight($ms->work->effective_author->name, $query) . '</a>']) !!} <x-ui.life :person="$ms->work->author" /></span>
                                     @elseif($ms->work?->effective_author_name)
-                                        <span>{{ __('از') }} <span class="font-semibold text-ink">@highlight($ms->work->effective_author_name, $query)</span></span>
+                                        <span>{!! __('از :author', ['author' => '<span class="font-semibold text-ink">' . \App\Helpers\SearchHelper::highlight($ms->work->effective_author_name, $query) . '</span>']) !!}</span>
                                     @endif
                                     <span><span class="font-semibold text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? $ms->library ?? __('نامشخص') }}</span>@if($ms->city)، {{ $ms->city }}@endif</span>
                                     <span>{{ __('شمارۀ') }} <span dir="ltr" class="font-semibold text-cinnabar">@highlight($ms->shelfmark ?? __('بی‌شماره'), $query)</span></span>
