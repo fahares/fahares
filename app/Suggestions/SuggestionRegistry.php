@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Model;
  *   integer      optional min/max
  *   hijri_date   raw text column plus its numeric year column (year_column)
  *   person       name column plus a link to `people` (id_column), see SuggestionApplier
- *   quote        incipit/explicit: column plus the metadata list the page renders (meta_key)
+ *   quote        incipit/explicit: the copy's rows of text_excerpts, whose texts the column joins (step 14.544)
  *   list         one item per line; stored in a metadata list (meta_key) or in the field's own
  *                JSON column, as strings or as objects keyed by item_key
  *   catalog_page where the record stands in a source, as «ج 2، ص 7» (and «، ردیف 3» with with_row):
@@ -288,7 +288,8 @@ class SuggestionRegistry
             // a note of this very copy, or a new one of a type the copy can take
             || ((isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) && ! array_key_exists($field['name'], self::recordFields($record)))
             // one of the copy's incipits or explicits, or one more of them (step 14.419)
-            || (isset($field['quote_item']) && ! array_key_exists($field['name'], self::recordFields($record)))
+            // (a field named by its text, from before the rows of step 14.544, while the text is the copy's)
+            || (isset($field['quote_item']) && ! array_key_exists($field['name'], self::recordFields($record)) && ! ($field['quote_item'] !== 'new' && ! isset($field['excerpt_id']) && self::quoteItem($record, $field)))
             // a field of the copy's «مجموعه»: the copy is a treatise of one
             || (isset($field['collection']) && ! ($record instanceof Manuscript && $record->boundCollection()))) {
             return null;
@@ -469,8 +470,8 @@ class SuggestionRegistry
             foreach (self::QUOTE_ITEMS as $column => [$prefix, , $word]) {
                 $list = self::quoteList($record, $column);
                 foreach (count($list) > 1 ? $list : [] as $index => $item) {
-                    $name = self::quoteItemName($column, (string) ($item['text'] ?? ''));
-                    $fields[$name] = ['label' => trim((string) ($item['label'] ?? '')) ?: $word . ' ' . \App\Support\Fa::digits((string) ($index + 1))] + self::quoteItemField($name);
+                    $name = self::quoteItemNameOf($column, $item);
+                    $fields[$name] = ['label' => trim((string) ($item['label'] ?? '')) ?: $word . ' ' . \App\Support\Fa::digits((string) ($index + 1))] + self::quoteItemField($name, $item['id'] ? $column : null);
                 }
                 if ($list) {
                     $fields[$prefix . 'new'] = self::quoteItemField($prefix . 'new');
@@ -543,26 +544,46 @@ class SuggestionRegistry
     /** column => [the prefix of its items' field names, the metadata list, the word for one] (step 14.419) */
     public const QUOTE_ITEMS = ['incipit_text' => ['incipit_', 'incipits', 'آغاز'], 'explicit_text' => ['explicit_', 'explicits', 'انجام']];
 
-    /** The copy's incipits or explicits as it holds them: the metadata list, or the column alone as one item. */
+    /**
+     * The copy's incipits or explicits as it holds them: its rows of text_excerpts (backlog item 177, step 14.544), or
+     * before it has them its metadata list and column (CopyExcerpts::items).
+     *
+     * @return list<array{id: ?int, label: ?string, text: string}>
+     */
     public static function quoteList(Model $record, string $column): array
     {
-        $list = array_values(array_filter(self::metaList($record, self::QUOTE_ITEMS[$column][1]), fn ($item) => is_array($item) && trim((string) ($item['text'] ?? '')) !== ''));
+        if (! $record instanceof Manuscript) {
+            return [];
+        }
 
-        return $list ?: (trim((string) $record->{$column}) !== '' ? [['label' => null, 'text' => $record->{$column}]] : []);
+        return array_map(fn ($item) => array_diff_key($item, ['row' => 0]), \App\Support\CopyExcerpts::items($record, \App\Support\CopyExcerpts::kindOf($column)));
     }
 
-    /** «incipit_3f2a9c01de»: one incipit of a copy, named by its text (as altTitleName). */
+    /** «incipit_3f2a9c01de»: one incipit of a copy, named by its text (step 14.419), before the copy had rows. */
     public static function quoteItemName(string $column, string $text): string
     {
         return self::QUOTE_ITEMS[$column][0] . substr(md5(trim($text)), 0, 10);
     }
 
+    /** The field of one item of quoteList: «excerpt_123» by its row (step 14.544), else by its text. */
+    public static function quoteItemNameOf(string $column, array $item): string
+    {
+        return ! empty($item['id']) ? \App\Support\CopyExcerpts::FIELD_PREFIX . $item['id'] : self::quoteItemName($column, (string) ($item['text'] ?? ''));
+    }
+
     /**
      * The field of one incipit or explicit of a copy, or of one to add. Emptied, the item is removed. `quote_item` is
-     * the field's own name, or «new»; `quote_of` is the column the list belongs to.
+     * the field's own name, or «new»; `quote_of` is the column the list belongs to. A row's field («excerpt_123») is
+     * of the kind of its row; $column saves asking for it.
      */
-    public static function quoteItemField(string $name): ?array
+    public static function quoteItemField(string $name, ?string $column = null): ?array
     {
+        if (preg_match('/^' . \App\Support\CopyExcerpts::FIELD_PREFIX . '(\d+)$/', $name, $m)) {
+            $column ??= \App\Support\CopyExcerpts::COLUMNS[\App\Models\TextExcerpt::whereKey((int) $m[1])->where('owner_type', Manuscript::class)
+                ->whereNotNull('text')->value('kind') ?? ''] ?? null;
+
+            return $column ? ['label' => 'یکی از ' . self::QUOTE_ITEMS[$column][2] . 'های نسخه', 'input' => 'textarea', 'quote_item' => $name, 'quote_of' => $column, 'excerpt_id' => (int) $m[1]] : null;
+        }
         foreach (self::QUOTE_ITEMS as $column => [$prefix, , $word]) {
             if ($name === $prefix . 'new') {
                 return ['label' => "افزودن {$word} دیگر", 'input' => 'textarea', 'quote_item' => 'new', 'quote_of' => $column, 'required' => true];
@@ -575,11 +596,12 @@ class SuggestionRegistry
         return null;
     }
 
-    /** The item a field names, with its place in the list; null for the adding field. */
+    /** The item a field names, by its row or (a field from before step 14.544) by its text, with its place in the list; null for the adding field. */
     public static function quoteItem(Model $record, array $field): ?array
     {
         foreach (self::quoteList($record, $field['quote_of']) as $index => $item) {
-            if (self::quoteItemName($field['quote_of'], (string) $item['text']) === ($field['quote_item'] ?? null)) {
+            $name = $field['quote_item'] ?? null;
+            if (self::quoteItemNameOf($field['quote_of'], $item) === $name || self::quoteItemName($field['quote_of'], (string) $item['text']) === $name) {
                 return ['index' => $index] + $item;
             }
         }
@@ -865,7 +887,8 @@ class SuggestionRegistry
 
         $value = match ($field['input']) {
             'boolean' => $record->{$name} ? 'بله' : 'خیر',
-            'quote' => implode("\n\n", array_column(self::metaList($record, $field['meta_key']), 'text')) ?: $record->{$name},
+            // a copy's incipits or explicits are its rows (step 14.544)
+            'quote' => implode("\n\n", array_column(self::quoteList($record, $name), 'text')) ?: $record->{$name},
             'list' => implode("\n", self::listItems($record, $field)),
             'catalog_page' => match (true) {
                 isset($field['entry_id']) => (fn ($e) => $e ? self::formatCatalogPage($e->volumeNumber(), $e->page_start, $e->entry_number, $field['unit'] ?? 'ص', 'ش') : null)(SourceEntry::find($field['entry_id'])),
@@ -934,8 +957,8 @@ class SuggestionRegistry
             'dimensions' => ['label' => 'ابعاد', 'input' => 'text'],
             'paper' => ['label' => 'کاغذ', 'input' => 'textarea'],
             'binding' => ['label' => 'جلد', 'input' => 'textarea'],
-            'incipit_text' => ['label' => 'آغاز نسخه', 'input' => 'quote', 'meta_key' => 'incipits'],
-            'explicit_text' => ['label' => 'انجام نسخه', 'input' => 'quote', 'meta_key' => 'explicits'],
+            'incipit_text' => ['label' => 'آغاز نسخه', 'input' => 'quote'],
+            'explicit_text' => ['label' => 'انجام نسخه', 'input' => 'quote'],
             'ownership_and_seals' => ['label' => 'مهرها، تملک‌ها و وقف‌نامه‌ها', 'input' => 'list', 'meta_key' => 'ownership_and_seals'],
             // Where the copy stands in Fankha; the library catalogues get source_entry_{id} fields
             'fankha_page' => ['label' => 'نشانی در فنخا', 'input' => 'catalog_page', 'columns' => ['volume_number', 'page_start', 'sequence_number'], 'with_row' => true],

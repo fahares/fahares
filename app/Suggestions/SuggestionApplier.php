@@ -130,11 +130,10 @@ class SuggestionApplier
                 $resolution['hijri_year'] = $year;
                 break;
 
+            // the copy's incipits or explicits become this one text (rows of text_excerpts, step 14.544)
             case 'quote':
-                $record->{$name} = $value;
-                $meta = $record->metadata ?? [];
-                $meta[$field['meta_key']] = $value === null ? [] : [['label' => null, 'text' => $value]];
-                $record->metadata = $meta;
+                $first = $record instanceof \App\Models\Manuscript ? (SuggestionRegistry::quoteList($record, $name)[0]['id'] ?? null) : null;
+                $this->writeExcerpts($record, $name, $value === null ? [] : [['id' => $first, 'label' => null, 'text' => $value]]);
                 break;
 
             case 'list':
@@ -212,6 +211,12 @@ class SuggestionApplier
         $record->save();
         $new = $record->getChanges();
         unset($new['updated_at']);
+        // the rows of the copy's incipits or explicits that changed, for the log to put back one by one (step 14.544)
+        if ($this->excerptChange !== null) {
+            $record->excerptRowsWritten = false;
+            [$old['excerpts'], $new['excerpts']] = $this->excerptChange;
+            $this->excerptChange = null;
+        }
 
         // ...and the links are written with it; the log keeps both sets of them for a rollback
         if (! empty($field['terms'])) {
@@ -457,13 +462,14 @@ class SuggestionApplier
      * the title has afterwards, so the suggestion stays with its title.
      */
     /**
-     * One incipit or explicit of a copy that has several, or one more of them (step 14.419): the list in the metadata is
-     * rewritten and the column follows it, an item to a line, as the corpus writes it.
+     * One incipit or explicit of a copy that has several, or one more of them (step 14.419): its row is rewritten,
+     * removed or added (step 14.544) and the column follows the rows. The resolution names the row's field.
      */
     private function quoteItem(Model $record, array $field, ?string $value): array
     {
         $column = $field['quote_of'];
-        [, $metaKey, $word] = SuggestionRegistry::QUOTE_ITEMS[$column];
+        $word = SuggestionRegistry::QUOTE_ITEMS[$column][2];
+        \App\Support\CopyExcerpts::materialize($record);
         $items = SuggestionRegistry::quoteList($record, $column);
         $taken = fn (string $text, ?int $except = null) => (bool) array_filter($items, fn ($item, $index) => $index !== $except && trim((string) $item['text']) === $text, ARRAY_FILTER_USE_BOTH);
 
@@ -472,25 +478,41 @@ class SuggestionApplier
                 throw new InvalidArgumentException("این {$word} هم‌اکنون در رکورد هست.");
             }
             $items[] = ['label' => null, 'text' => $value];
+            $index = count($items) - 1;
         } else {
             $item = SuggestionRegistry::quoteItem($record, $field);
             if (! $item) {
                 throw new InvalidArgumentException("این {$word} اکنون در رکورد نیست؛ شاید پیش‌تر ویرایش یا حذف شده است.");
             }
+            $index = $item['index'];
             if ($value === null) {
-                array_splice($items, $item['index'], 1);
-            } elseif ($taken($value, $item['index'])) {
+                array_splice($items, $index, 1);
+            } elseif ($taken($value, $index)) {
                 throw new InvalidArgumentException("این {$word} هم‌اکنون در رکورد هست.");
             } else {
-                $items[$item['index']]['text'] = $value;
+                $items[$index]['text'] = $value;
             }
         }
-        $meta = $record->metadata ?? [];
-        $meta[$metaKey] = array_values($items);
-        $record->metadata = $meta;
-        $record->{$column} = $items ? implode("\n", array_column($items, 'text')) : null;
+        $this->writeExcerpts($record, $column, $items);
+        $row = $value !== null ? \App\Support\CopyExcerpts::rowsOf($record, \App\Support\CopyExcerpts::kindOf($column))->get($index) : null;
 
-        return $value !== null ? ['field_name' => SuggestionRegistry::quoteItemName($column, $value)] : [];
+        return $row ? ['field_name' => \App\Support\CopyExcerpts::FIELD_PREFIX . $row->id] : [];
+    }
+
+    /** @var array{0: array, 1: array}|null the excerpt rows the change wrote, before and after (writeExcerpts) */
+    private ?array $excerptChange = null;
+
+    /**
+     * Writes a copy's rows of a kind as the items given (CopyExcerpts::write) and sets the column they give, which the
+     * apply's save writes and logs; the rows that changed go into the log beside it.
+     */
+    private function writeExcerpts(Model $record, string $column, array $items): void
+    {
+        $kind = \App\Support\CopyExcerpts::kindOf($column);
+        \App\Support\CopyExcerpts::materialize($record);
+        $this->excerptChange = \App\Support\CopyExcerpts::write($record, $kind, $items);
+        $record->{$column} = \App\Support\CopyExcerpts::joined($record, $kind);
+        $record->excerptRowsWritten = true;
     }
 
     private function altTitle(Model $record, array $field, ?string $value, array $input): array

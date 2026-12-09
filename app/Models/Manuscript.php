@@ -320,6 +320,23 @@ class Manuscript extends Model
             \App\Support\Collections::reindex($left);
         });
 
+        // A copy's incipits and explicits are rows of text_excerpts (backlog item 177, step 14.544): a new copy's are
+        // made from what it was given, and a writer that set a column alone has the rows follow it. A writer of the
+        // rows (CopyExcerpts) sets $excerptRowsWritten, the column being theirs.
+        static::created(fn (Manuscript $manuscript) => \App\Support\CopyExcerpts::materialize($manuscript));
+        static::updated(function (Manuscript $manuscript) {
+            if ($manuscript->excerptRowsWritten) {
+                $manuscript->excerptRowsWritten = false;
+
+                return;
+            }
+            $meta = $manuscript->wasChanged('metadata') && is_array($manuscript->metadata) ? $manuscript->metadata : [];
+            $kinds = array_keys(array_filter(\App\Support\CopyExcerpts::COLUMNS,
+                fn ($column, $kind) => $manuscript->wasChanged($column) || array_key_exists(\App\Support\CopyExcerpts::META[$kind], $meta), ARRAY_FILTER_USE_BOTH));
+            $kinds && \App\Support\CopyExcerpts::follow($manuscript, $kinds);
+        });
+        static::deleted(fn (Manuscript $manuscript) => TextExcerpt::where('owner_type', Manuscript::class)->where('owner_id', $manuscript->id)->delete());
+
         // The scribes' tab of the search holds when and where each scribe copied (step 14.155)
         static::updated(function (Manuscript $manuscript) {
             if ($manuscript->wasChanged(['copy_date_from', 'copy_date_to', 'copy_place'])) {
@@ -497,14 +514,15 @@ class Manuscript extends Model
     /**
      * The work's incipit or explicit a copy's «برابر 2» or «برابر جلد دوم» points at (text_excerpts, backlog item 98),
      * as an item of incipits_list or explicits_list; null when the text is no such pointer or it points at nothing.
+     * The pointer is on the copy's row of that text (step 14.544); a copy without rows yet has it on a row of its own.
      */
-    public function pointedExcerpt(string $kind, string $text): ?array
+    public function pointedExcerpt(string $kind, string $text, ?TextExcerpt $row = null): ?array
     {
-        if (! preg_match('/^برابر\s*\S/u', $text) || in_array($text, ['برابر است', 'برابر؛', 'برابر.'], true)) {
+        if (! \App\Support\CopyExcerpts::isPointer($text)) {
             return null;
         }
-        $this->pointers ??= $this->excerpts()->with('sameAs')->get()->keyBy('kind');
-        $target = $this->pointers->get($kind)?->sameAs;
+        $target = $row ? $row->sameAs
+            : $this->excerpts->first(fn (TextExcerpt $r) => $r->kind === $kind && $r->text === null)?->sameAs;
         if (! $target || blank($target->text)) {
             return null;
         }
@@ -518,84 +536,39 @@ class Manuscript extends Model
         ];
     }
 
-    /** @var \Illuminate\Support\Collection<string, TextExcerpt>|null the copy's pointers by kind, loaded once */
-    private ?\Illuminate\Support\Collection $pointers = null;
+    /** Set by a writer of the copy's excerpt rows whose save carries the columns they give (CopyExcerpts). */
+    public bool $excerptRowsWritten = false;
 
     public function getIncipitsListAttribute(): array
     {
-        $meta = $this->metadata['incipits'] ?? [];
-        $list = [];
-        if (!empty($meta) && is_array($meta)) {
-            $list = $meta;
-        } elseif (!empty($this->incipit_text)) {
-            $list = [['label' => null, 'text' => $this->incipit_text]];
-        }
-
-        $filtered = [];
-        $hasBarabar = false;
-        foreach ($list as $item) {
-            $txt = trim($item['text'] ?? '');
-            // «برابر 2», «برابر جلد دوم»: the work's excerpt the copy points at (backlog item 98)
-            if (($pointed = $this->pointedExcerpt('incipit', $txt)) !== null) {
-                $filtered[] = $pointed;
-                continue;
-            }
-            if (in_array($txt, ['برابر', 'برابر است', 'برابر؛', 'برابر.'])) {
-                $hasBarabar = true;
-            } else {
-                $filtered[] = $item;
-            }
-        }
-
-        if (!empty($filtered)) {
-            return $filtered;
-        }
-
-        if ($hasBarabar || $this->incipit_matches_work) {
-            $workIncipit = !empty($this->work?->incipit_text) ? trim(preg_replace('/<!--\s*page:\s*\d+\s*-->/u', '', $this->work->incipit_text)) : null;
-            if (!empty($workIncipit)) {
-                return [[
-                    'label' => 'منطبق بر آغاز اثر (در مأخذ: «برابر»)',
-                    'text' => $workIncipit,
-                    'is_work_match' => true,
-                    'is_placeholder' => false,
-                ]];
-            } else {
-                return [[
-                    'label' => 'در مأخذ: «برابر»',
-                    'text' => 'آغاز این نسخه در مأخذ فهرست‌نگاری، برابر با آغاز کتاب قید گردیده است.',
-                    'is_work_match' => true,
-                    'is_placeholder' => true,
-                ]];
-            }
-        }
-
-        return [];
+        return $this->excerptsList('incipit');
     }
 
     public function getExplicitsListAttribute(): array
     {
-        $meta = $this->metadata['explicits'] ?? [];
-        $list = [];
-        if (!empty($meta) && is_array($meta)) {
-            $list = $meta;
-        } elseif (!empty($this->explicit_text)) {
-            $list = [['label' => null, 'text' => $this->explicit_text]];
-        }
+        return $this->excerptsList('explicit');
+    }
 
+    /**
+     * The copy's incipits or explicits as its page shows them (CopyExcerpts::items): each with its row's id
+     * (excerpt_id, null before the copy has rows), a pointer as the work's excerpt it names, and a plain «برابر» as the
+     * work's own incipit or explicit.
+     */
+    private function excerptsList(string $kind): array
+    {
         $filtered = [];
         $hasBarabar = false;
-        foreach ($list as $item) {
-            $txt = trim($item['text'] ?? '');
+        foreach (\App\Support\CopyExcerpts::items($this, $kind) as $item) {
+            $txt = trim($item['text']);
             // «برابر 2», «برابر جلد دوم»: the work's excerpt the copy points at (backlog item 98)
-            if (($pointed = $this->pointedExcerpt('explicit', $txt)) !== null) {
-                $filtered[] = $pointed;
+            if (($pointed = $this->pointedExcerpt($kind, $txt, $item['row'])) !== null) {
+                $filtered[] = $pointed + ['excerpt_id' => $item['id']];
                 continue;
             }
             if (in_array($txt, ['برابر', 'برابر است', 'برابر؛', 'برابر.'])) {
                 $hasBarabar = true;
             } else {
-                $filtered[] = $item;
+                $filtered[] = ['label' => $item['label'], 'text' => $item['text'], 'excerpt_id' => $item['id']];
             }
         }
 
@@ -603,23 +576,25 @@ class Manuscript extends Model
             return $filtered;
         }
 
-        if ($hasBarabar || $this->explicit_matches_work) {
-            $workExplicit = !empty($this->work?->explicit_text) ? trim(preg_replace('/<!--\s*page:\s*\d+\s*-->/u', '', $this->work->explicit_text)) : null;
-            if (!empty($workExplicit)) {
+        $word = \App\Support\CopyExcerpts::WORDS[$kind];
+        if ($hasBarabar || ($kind === 'incipit' ? $this->incipit_matches_work : $this->explicit_matches_work)) {
+            $own = $this->work?->{$kind . '_text'};
+            $workText = !empty($own) ? trim(preg_replace('/<!--\s*page:\s*\d+\s*-->/u', '', $own)) : null;
+            if (!empty($workText)) {
                 return [[
-                    'label' => 'منطبق بر انجام اثر (در مأخذ: «برابر»)',
-                    'text' => $workExplicit,
+                    'label' => "منطبق بر {$word} اثر (در مأخذ: «برابر»)",
+                    'text' => $workText,
                     'is_work_match' => true,
                     'is_placeholder' => false,
                 ]];
-            } else {
-                return [[
-                    'label' => 'در مأخذ: «برابر»',
-                    'text' => 'انجام این نسخه در مأخذ فهرست‌نگاری، برابر با انجام کتاب قید گردیده است.',
-                    'is_work_match' => true,
-                    'is_placeholder' => true,
-                ]];
             }
+
+            return [[
+                'label' => 'در مأخذ: «برابر»',
+                'text' => "{$word} این نسخه در مأخذ فهرست‌نگاری، برابر با {$word} کتاب قید گردیده است.",
+                'is_work_match' => true,
+                'is_placeholder' => true,
+            ]];
         }
 
         return [];
@@ -1290,7 +1265,10 @@ class Manuscript extends Model
         return collect($ordered);
     }
 
-    /** The copy's pointers at its work's incipits or explicits («برابر 2», «برابر جلد دوم»; backlog item 98). */
+    /**
+     * The copy's incipits and explicits (backlog item 177, step 14.544; CopyExcerpts), whose «برابر 2» or «برابر جلد
+     * دوم» points at its work's excerpt (backlog item 98).
+     */
     public function excerpts(): \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         return $this->morphMany(TextExcerpt::class, 'owner');

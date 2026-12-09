@@ -530,8 +530,8 @@
                                     if (! $itemLabel && count($list) > 1) {
                                         $itemLabel = $kind . ' ' . Fa::digits($idx + 1);
                                     }
-                                    // the item as the copy holds it; a pointer at the work's excerpt shows another text and has no button
-                                    $itemField = $several ? \App\Suggestions\SuggestionRegistry::quoteItemName($field, (string) ($item['text'] ?? '')) : null;
+                                    // the item's own field, by its row (step 14.544); a pointer at the work's excerpt shows another text and has no button
+                                    $itemField = $several && empty($item['is_work_match']) ? \App\Suggestions\SuggestionRegistry::quoteItemNameOf($field, ['id' => $item['excerpt_id'] ?? null, 'text' => $item['text'] ?? '']) : null;
                                     $itemField = $itemField && \App\Suggestions\SuggestionRegistry::quoteItem($manuscript, ['quote_of' => $field, 'quote_item' => $itemField]) ? $itemField : null;
                                 @endphp
                                 @if(! empty($item['is_placeholder']))
