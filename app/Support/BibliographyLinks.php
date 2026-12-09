@@ -1033,11 +1033,15 @@ class BibliographyLinks
         if (isset($context['after']) && ! preg_match('/(?:' . $context['after'] . ')$/u', $plainBefore)) {
             return null;
         }
-        if (! preg_match_all('/\(\s*([^()\-\n]{2,30}?)\s*-\s*([^()\n]{2,60}?)\s+ش\s*:/u', $before, $lines, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        // the copy line, Dena's «(تهران - ملک ش: ۲۷۳۹)», or as the citing source writes it (contextual.line: Fankha's «تهران؛
+        // ملک؛ شماره نسخه: ۲۷۳۹», step 14.595); its first group the city, its second the library
+        $header = $context['line'] ?? '\(\s*([^()\-\n]{2,30}?)\s*-\s*([^()\n]{2,60}?)\s+ش\s*:';
+        if (! preg_match_all('/' . $header . '/u', $before, $lines, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
             return null;
         }
         $line = end($lines);
-        if (preg_match('/[0-9۰-۹]+\s*\.\s*\(/u', substr($before, $line[0][1] + strlen($line[0][0])))) {
+        // another copy's line begun after it, «۶۵۹۹۸. (», whose library it does not name
+        if (preg_match('/' . ($context['next'] ?? '[0-9۰-۹]+\s*\.\s*\(') . '/u', substr($before, $line[0][1] + strlen($line[0][0])))) {
             return null;
         }
         [$city, $library] = [$line[1][0], $line[2][0]];

@@ -17777,3 +17777,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
   - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
   - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
+- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
+- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
+- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
