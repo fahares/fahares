@@ -4,15 +4,15 @@
 @endphp
 {{-- 3. Most-copied works --}}
 @if(count($data['top_works']['items']) > 1)
-<x-ui.section :title="$scope->isEmpty() ? 'آثار پرنسخه' : 'آثار پرنسخه در این دامنه'" :count="count($data['top_works']['items'])" id="top-works">
+<x-ui.section :title="$scope->isEmpty() ? __('آثار پرنسخه') : __('آثار پرنسخه در این دامنه')" :count="count($data['top_works']['items'])" id="top-works">
     <x-ui.card class="!p-0 overflow-x-auto">
         @php $maxWork = max(1, $data['top_works']['items'][0]['count'] ?? 1); @endphp
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
                     <th scope="col" class="px-3 sm:px-4 py-2.5 text-right font-semibold w-10">#</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">اثر</th>
-                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">نسخه</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('اثر') }}</th>
+                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('نسخه') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,7 +46,7 @@
     </x-ui.card>
     @if(! empty($data['top_works']['skipped']))
         <p class="mt-3 text-xs text-muted leading-relaxed">
-            رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است، نه یک اثر معین، در جدول نیامده‌اند:
+            {{ __('رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است، نه یک اثر معین، در جدول نیامده‌اند:') }}
             @foreach($data['top_works']['skipped'] as $work)
                 <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar underline decoration-line-strong">{{ $work['title'] }}</a> ({{ Num::num($work['count']) }}){{ $loop->last ? '.' : '،' }}
             @endforeach

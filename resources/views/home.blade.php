@@ -101,11 +101,11 @@
             <p class="flex-1 min-w-0 m-0 leading-6 text-muted">
                 <a href="{{ route('contributions.index') }}" class="font-bold text-ink hover:text-cinnabar">{{ config('contributions.title') }}</a>:
                 @if($contributions['total'])
-                    {{ __(':count اصلاح تأییدشده از :researchers پژوهشگر', ['count' => Num::num($contributions['total']), 'researchers' => Num::num($contributions['researchers'])]) }}@if($contributions['latest'])<span class="hidden md:inline">؛ {{ __('تازه‌ترین:') }} {{ $contributions['latest']['action'] }}@if($contributions['latest']['record']) {{ __('در «:label»', ['label' => \Illuminate\Support\Str::limit($contributions['latest']['record']['label'], 50)]) }}@endif</span>@endif.
+                    {{ trans_choice(':count اصلاح تأییدشده از :researchers پژوهشگر', $contributions['total'], ['count' => Num::num($contributions['total']), 'researchers' => Num::num($contributions['researchers'])]) }}@if($contributions['latest'])<span class="hidden md:inline">؛ {{ __('تازه‌ترین:') }} {{ $contributions['latest']['action'] }}@if($contributions['latest']['record']) {{ __('در «:label»', ['label' => \Illuminate\Support\Str::limit($contributions['latest']['record']['label'], 50)]) }}@endif</span>@endif.
                 @endif
                 <span class="hidden sm:inline">
                     @if($contributions['waiting'])
-                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ __(':count دادۀ ماشینی در «:title» منتظر پاسخ شماست.', ['count' => Num::num($contributions['waiting']), 'title' => config('contributions.review_title')]) }}</a>
+                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ trans_choice(':count دادۀ ماشینی در «:title» منتظر پاسخ شماست.', $contributions['waiting'], ['count' => Num::num($contributions['waiting']), 'title' => config('contributions.review_title')]) }}</a>
                     @else
                         {{ __('با پیشنهاد اصلاح در صفحۀ هر نسخه یا اثر، در درستی داده‌ها سهیم شوید.') }}
                     @endif
@@ -247,7 +247,7 @@
         <div>
             <div class="flex items-baseline justify-between gap-3 mb-4">
                 <h2 class="rubric text-xl">{{ __('بزرگ‌ترین گنجینه‌ها') }}</h2>
-                <a href="{{ route('libraries.index') }}" class="text-xs sm:text-sm font-semibold text-cinnabar hover:underline whitespace-nowrap">{{ __('همۀ :count کتابخانه', ['count' => Num::num($stats['libraries'])]) }}</a>
+                <a href="{{ route('libraries.index') }}" class="text-xs sm:text-sm font-semibold text-cinnabar hover:underline whitespace-nowrap">{{ trans_choice('همۀ :count کتابخانه', $stats['libraries'], ['count' => Num::num($stats['libraries'])]) }}</a>
             </div>
             <ul>
                 @foreach($topLibraries as $lib)

@@ -16,8 +16,8 @@
 @endphp
 <div x-data="{ mode: 'count' }">
     <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-        <span class="text-muted me-1">رنگ و عدد هر خانه:</span>
-        @foreach(['count' => 'شمار نسخه‌ها', 'share' => 'سهم از نسخه‌های آن سده'] as $key => $name)
+        <span class="text-muted me-1">{{ __('رنگ و عدد هر خانه:') }}</span>
+        @foreach(['count' => __('شمار نسخه‌ها'), 'share' => __('سهم از نسخه‌های آن سده')] as $key => $name)
             <button type="button" @click="mode = '{{ $key }}'" :aria-pressed="(mode === '{{ $key }}').toString()"
                     :class="mode === '{{ $key }}' ? 'bg-ink text-paper border-ink' : 'bg-surface text-ink border-line hover:border-ink'"
                     class="px-2.5 py-0.5 rounded-full border transition cursor-pointer">{{ $name }}</button>
@@ -28,15 +28,15 @@
             <caption class="sr-only">{{ $label }}</caption>
             <thead>
                 <tr class="text-muted">
-                    <th scope="col" class="text-right font-semibold pb-0 pe-2">سده</th>
+                    <th scope="col" class="text-right font-semibold pb-0 pe-2">{{ __('سده') }}</th>
                     @foreach($grid['centuries'] as $col)
                         <th scope="col" class="font-semibold tabular-nums pb-0 text-center {{ $col['count'] < $min ? 'opacity-50' : 'text-ink' }}">{{ Num::digits($col['century']) }}</th>
                     @endforeach
                 </tr>
                 <tr class="text-muted">
-                    <th scope="col" class="text-right font-normal text-[10px] pb-1 pe-2">نسخه‌ها</th>
+                    <th scope="col" class="text-right font-normal text-[10px] pb-1 pe-2">{{ __('نسخه‌ها') }}</th>
                     @foreach($grid['centuries'] as $col)
-                        <th scope="col" class="font-normal text-[10px] tabular-nums pb-1 text-center" data-tip="سدۀ {{ Num::digits($col['century']) }}: {{ Num::num($col['count']) }} نسخه">{{ Num::approx($col['count']) }}</th>
+                        <th scope="col" class="font-normal text-[10px] tabular-nums pb-1 text-center" data-tip="{{ __('سدۀ :n', ['n' => Num::digits($col['century'])]) }}: {{ trans_choice(':count نسخه', $col['count'], ['count' => Num::num($col['count'])]) }}">{{ Num::approx($col['count']) }}</th>
                     @endforeach
                 </tr>
             </thead>
@@ -47,12 +47,12 @@
                         $topShare = max([0.1, ...array_map(fn ($c) => $row['cells'][$c]['share'], $firmCols)]);
                     @endphp
                     <tr>
-                        <th scope="row" class="text-right font-normal text-ink pe-2 py-0.5 whitespace-nowrap max-w-40 truncate" data-tip="{{ $row['name'] }}: {{ Num::num($row['total']) }} نسخه">{{ $row['name'] }}</th>
+                        <th scope="row" class="text-right font-normal text-ink pe-2 py-0.5 whitespace-nowrap max-w-40 truncate" data-tip="{{ $row['name'] }}: {{ trans_choice(':count نسخه', $row['total'], ['count' => Num::num($row['total'])]) }}">{{ $row['name'] }}</th>
                         @foreach($grid['centuries'] as $col)
                             @php
                                 $cell = $row['cells'][$col['century']];
-                                $tip = $row['name'] . '، سدۀ ' . Num::digits($col['century']) . ': ' . Num::num($cell['count']) . ' از ' . Num::num($col['count']) . ' نسخه (' . $pct($cell['share']) . ')'
-                                    . ($col['count'] < $firm ? '؛ سدۀ کم‌نسخه' : '');
+                                $tip = $row['name'] . '، ' . __('سدۀ :n', ['n' => Num::digits($col['century'])]) . ': ' . __(':n از :total نسخه (:share)', ['n' => Num::num($cell['count']), 'total' => Num::num($col['count']), 'share' => $pct($cell['share'])])
+                                    . ($col['count'] < $firm ? '؛ ' . __('سدۀ کم‌نسخه') : '');
                                 $toneCount = $cell['count'] ? round(8 + 72 * $cell['count'] / $topCount) : 0;
                                 $toneShare = $cell['count'] && $col['count'] >= $firm ? round(8 + 72 * $cell['share'] / $topShare) : 0;
                             @endphp
@@ -77,8 +77,8 @@
         </table>
     </div>
     <p class="mt-2 text-[11px] text-muted leading-relaxed">
-        <span x-show="mode === 'count'">هر خانه شمار نسخه‌های آن ردیف در آن سده است؛ پررنگ‌ترین خانۀ هر ردیف سده‌ای است که بیشترین نسخه‌های آن ردیف را دارد.</span>
-        <span x-show="mode === 'share'" x-cloak>هر خانه سهم ردیف از نسخه‌های آن سده است، به درصد؛ پررنگ‌ترین خانۀ هر ردیف بیشترین سهم آن است. سده‌هایی که کمتر از {{ Num::num($firm) }} نسخه دارند رنگ نگرفته‌اند، چون سهمِ چند نسخه گواه چیزی نیست.</span>
-        سده‌هایی که کمتر از {{ Num::digits($min) }} نسخه دارند خالی مانده‌اند.
+        <span x-show="mode === 'count'">{{ __('هر خانه شمار نسخه‌های آن ردیف در آن سده است؛ پررنگ‌ترین خانۀ هر ردیف سده‌ای است که بیشترین نسخه‌های آن ردیف را دارد.') }}</span>
+        <span x-show="mode === 'share'" x-cloak>{{ __('هر خانه سهم ردیف از نسخه‌های آن سده است، به درصد؛ پررنگ‌ترین خانۀ هر ردیف بیشترین سهم آن است.') }} {{ __('سده‌هایی که کمتر از :n نسخه دارند رنگ نگرفته‌اند، چون سهمِ چند نسخه گواه چیزی نیست.', ['n' => Num::num($firm)]) }}</span>
+        {{ __('سده‌هایی که کمتر از :n نسخه دارند خالی مانده‌اند.', ['n' => Num::digits($min)]) }}
     </p>
 </div>

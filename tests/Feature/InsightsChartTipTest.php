@@ -29,7 +29,7 @@ class InsightsChartTipTest extends TestCase
             ->assertSee('data-tip="سدۀ ۱۱: ۱۲ نسخه · سال معین ۱۲" aria-label="سدۀ ۱۱: ۱۲ نسخه · سال معین ۱۲"', false)
             ->assertDontSee('title="سدۀ ۱۱', false)
             // The decades are drawn in the browser, with their figure bound the same way
-            ->assertSee(':data-tip="`${((sel - 1) * 100', false);
+            ->assertSee(':data-tip="`${\':from تا :to\'.replace(\':from\', ((sel - 1) * 100', false);
         $this->assertSame(1, substr_count($page->getContent(), 'data-chart-tip'));
     }
 

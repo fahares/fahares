@@ -15,7 +15,7 @@
                 {{ $maintenance['note'] }}
             @endif
         </p>
-        <button type="button" class="shrink-0 px-2 text-muted hover:text-ink" aria-label="بستن"
+        <button type="button" class="shrink-0 px-2 text-muted hover:text-ink" aria-label="{{ __('بستن') }}"
                 @click="shown = false; try { localStorage.setItem(key, '1') } catch (e) {}">×</button>
     </div>
 </div>
