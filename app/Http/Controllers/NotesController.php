@@ -38,7 +38,7 @@ class NotesController extends Controller
         $note = Note::create(['user_id' => $request->user()->id, 'title' => $data['title'], 'body' => $data['body']]);
         if ($request->filled('link.type')) {
             [$record, $page] = $this->record(new Request($request->input('link')));
-            $note->linkTo($record, $page);
+            $note->linkTo($record, $page, $this->anchor($request, $record));
         }
         $note->syncTextLinks();
 
@@ -146,6 +146,28 @@ class NotesController extends Controller
                 $link->title = $title;
             }
         }
+    }
+
+    /**
+     * A piece of a source's text the note is on (step 14.570): its quote and a little of the text around it, for a
+     * source page or entry only.
+     *
+     * @return array{quote: string, prefix: ?string, suffix: ?string}|null
+     */
+    private function anchor(Request $request, Model $record): ?array
+    {
+        if (! $request->filled('anchor.quote')) {
+            return null;
+        }
+        abort_unless($record instanceof \App\Models\SourceVolume || $record instanceof \App\Models\SourceItem, 422);
+        $data = $request->validate([
+            'anchor.quote' => 'required|string|max:' . \App\Support\TextAnchor::QUOTE_MAX,
+            'anchor.prefix' => 'nullable|string|max:64',
+            'anchor.suffix' => 'nullable|string|max:64',
+        ])['anchor'];
+        abort_if(\App\Support\TextAnchor::fold($data['quote']) === '', 422);
+
+        return ['quote' => trim($data['quote']), 'prefix' => $data['prefix'] ?? null, 'suffix' => $data['suffix'] ?? null];
     }
 
     /** @return array{0: Model, 1: int} */

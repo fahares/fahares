@@ -560,6 +560,12 @@ class BibliographyLinksTest extends TestCase
         // step 14.565: Mushtarak Pakistan vol. 5, pp. 1-921
         $this->assertSame([['mushtarak-pakistan', 5, 609]], $viewer('مشترک پاکستان 609/5'));
         $this->assertSame([], $viewer('مشترک پاکستان 3466/5'));
+        // step 14.572: Kutub al-Mashayikh vol. 1, pp. 2-270; Storey vol. 2 only its Medicine part, pp. 193-347
+        $this->assertSame([['shaykhi', 1, 56]], $viewer('فهرست کتب مشایخ 56/1'));
+        $this->assertSame([], $viewer('فهرست کتب مشایخ 424/1'));
+        $this->assertSame([['storey', 2, 219]], $viewer('استوری 219/2'));
+        $this->assertSame([], $viewer('استوری 119/2'));
+        $this->assertSame([], $viewer('استوری 359/2'));
     }
 
     public function test_sezgin_citations_open_the_arabic_page_their_german_page_is_on()

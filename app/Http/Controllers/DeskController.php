@@ -9,6 +9,7 @@ use App\Models\MessageThread;
 use App\Models\Note;
 use App\Models\NoteLink;
 use App\Models\Project;
+use App\Models\ReadingItem;
 use App\Models\RecentView;
 use App\Models\SavedSearch;
 use Illuminate\Database\Eloquent\Builder;
@@ -32,7 +33,7 @@ class DeskController extends Controller
     {
         $user = $request->user();
         $tab = $request->query('tab');
-        if (! in_array($tab, ['notes', 'bookmarks', 'projects', 'follows', 'recent'], true)) {
+        if (! in_array($tab, ['notes', 'bookmarks', 'projects', 'reading', 'follows', 'recent'], true)) {
             $tab = $request->hasAny(['type', 'project', 'status', 'sort']) ? 'bookmarks' : 'notes';
         }
 
@@ -48,6 +49,7 @@ class DeskController extends Controller
             'noteTotal' => Note::where('user_id', $user->id)->count(),
             'recentTotal' => RecentView::where('user_id', $user->id)->count(),
             'projectTotal' => Project::where('user_id', $user->id)->count(),
+            'readingTotal' => ReadingItem::where('user_id', $user->id)->whereNull('read_at')->count(),
             'followTotal' => SavedSearch::where('user_id', $user->id)->count() + Follow::where('user_id', $user->id)->count(),
             'filters' => ['type' => $request->query('type'), 'project' => $request->query('project'), 'status' => $request->query('status'),
                 'q' => $request->query('q'), 'sort' => $request->query('sort') === 'title' ? 'title' : 'new'],
@@ -62,6 +64,7 @@ class DeskController extends Controller
             'notes' => $this->notesTab($request),
             'bookmarks' => $this->bookmarksTab($request),
             'projects' => $this->projectsTab($request),
+            'reading' => $this->readingTab($request),
             'follows' => $this->followsTab($request),
             'recent' => $this->recentTab($request),
         });
@@ -109,6 +112,22 @@ class DeskController extends Controller
         $projects = Project::where('user_id', $request->user()->id)->withCount('items')->latest('updated_at')->get();
 
         return ['projectList' => $projects];
+    }
+
+    /** The reading queue: the unread items in order, then the last read ones (step 14.570). */
+    private function readingTab(Request $request): array
+    {
+        $user = $request->user();
+        $unread = ReadingItem::where('user_id', $user->id)->whereNull('read_at')->orderBy('position')->orderBy('id')->get();
+        $read = ReadingItem::where('user_id', $user->id)->whereNotNull('read_at')->latest('read_at')->limit(50)->get();
+        $all = $unread->concat($read);
+        $all->load(['readable' => fn (MorphTo $morph) => $morph->morphWith(Bookmark::eagerLoads())]);
+        foreach ($all as $item) {
+            $item->row = Bookmark::describe($item->readable, $item->page);
+        }
+
+        return ['unread' => $unread->filter(fn ($i) => $i->row)->values(), 'read' => $read->filter(fn ($i) => $i->row)->values(),
+            'readTotal' => ReadingItem::where('user_id', $user->id)->whereNotNull('read_at')->count()];
     }
 
     /**
