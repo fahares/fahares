@@ -17,7 +17,7 @@
                 'href' => fn ($id, $c) => $search('manuscripts', ['subject_id' => $id, 'century' => $c])])
             <p class="mt-4 text-xs text-muted leading-relaxed">
                 {{ __('بر پایۀ :n نسخه که اثرشان موضوع دارد و تاریخ کتابتشان در یک سده است؛ نسخه‌ای که بازۀ تاریخش دو سده را می‌گیرد در این جدول نیامده است.', ['n' => Num::num($sg['counted'])]) }}
-                {{ __(':n :kind پرنسخه از :kinds آمده است.', ['n' => Num::num(count($sg['rows'])), 'kind' => $sg['children'] ? __('زیرموضوع') : __('موضوع'), 'kinds' => Num::num($sg['kinds'])]) }}
+                {{ __($sg['children'] ? ':n زیرموضوع پرنسخه از :kinds آمده است.' : ':n موضوع پرنسخه از :kinds آمده است.', ['n' => Num::num(count($sg['rows'])), 'kinds' => Num::num($sg['kinds'])]) }}
                 {{ __('اثری که چند موضوع دارد در هر موضوعش شمرده شده است، پس جمع یک ستون می‌تواند از ۱۰۰ بیشتر شود.') }}
             </p>
             @include('insights.explain', ['note' => $notes['subjects'], 'tables' => $tables['subjects']])
