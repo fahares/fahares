@@ -1,0 +1,240 @@
+// A reader's private notes on pieces of a source's text (step 14.570, backlog item 118). A piece is kept by its words:
+// the quote and up to 32 folded letters before and after it. Text is folded as App\Support\TextAnchor folds it —
+// only letters and digits, «ي ى»→«ی», «ك»→«ک», «أ إ آ ٱ»→«ا», «ة ۀ»→«ه», Persian and Arabic digits as Latin — so the
+// page's links, digits and spacing do not matter. Keep the two alike.
+
+const MAP = {
+    'ي': 'ی', 'ى': 'ی', 'ك': 'ک', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ة': 'ه', 'ۀ': 'ه',
+};
+'۰۱۲۳۴۵۶۷۸۹'.split('').forEach((d, i) => { MAP[d] = String(i); });
+'٠١٢٣٤٥٦٧٨٩'.split('').forEach((d, i) => { MAP[d] = String(i); });
+const KEEP = /[\p{L}\p{N}]/u;
+const DROP = /\p{Lm}/u;
+
+export function foldChar(c) {
+    const m = MAP[c] ?? c.toLowerCase();
+    return KEEP.test(m) && !DROP.test(m) ? m : '';
+}
+
+export function fold(text) {
+    let out = '';
+    for (const c of text) out += foldChar(c);
+    return out;
+}
+
+// The root's text folded, with the text node and offset of every folded letter
+function index(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => (n.parentElement.closest('[data-anchor-skip], script, style, button') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    let text = '';
+    const at = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const value = node.nodeValue;
+        for (let i = 0; i < value.length; i++) {
+            const f = foldChar(value[i]);
+            if (f) { text += f; at.push([node, i]); }
+        }
+    }
+    return { text, at };
+}
+
+// The anchor of a selection inside the root: { quote, prefix, suffix }, or null
+export function capture(root, range) {
+    const quote = range.toString().replace(/\s+/g, ' ').trim().slice(0, 1000);
+    if (!fold(quote)) return null;
+    const { text, at } = index(root);
+    let start = -1;
+    let end = -1;
+    for (let i = 0; i < at.length; i++) {
+        if (range.isPointInRange(at[i][0], at[i][1])) {
+            if (start < 0) start = i;
+            end = i + 1;
+        } else if (start >= 0) break;
+    }
+    if (start < 0) return { quote, prefix: null, suffix: null };
+    return { quote, prefix: text.slice(Math.max(0, start - 32), start), suffix: text.slice(end, end + 32) };
+}
+
+function common(a, b, fromEnd) {
+    let n = 0;
+    while (n < a.length && n < b.length && (fromEnd ? a[a.length - 1 - n] === b[b.length - 1 - n] : a[n] === b[n])) n++;
+    return n;
+}
+
+// The DOM ranges of the anchors in the root, by the best place of each quote; null for one not found
+export function locate(root, anchors) {
+    const { text, at } = index(root);
+    return anchors.map((a) => {
+        const q = fold(a.quote || '');
+        if (!q) return null;
+        let best = -1;
+        let score = -1;
+        for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + 1)) {
+            const s = common(text.slice(Math.max(0, i - 32), i), a.prefix || '', true) + common(text.slice(i + q.length, i + q.length + 32), a.suffix || '', false);
+            if (s > score) { score = s; best = i; }
+        }
+        if (best < 0) return null;
+        const range = document.createRange();
+        const [sn, so] = at[best];
+        const [en, eo] = at[best + q.length - 1];
+        range.setStart(sn, so);
+        range.setEnd(en, eo + 1);
+        return range;
+    });
+}
+
+// Wraps the text of a range in <mark> elements, one per text node it crosses
+export function wrap(range, make) {
+    const nodes = [];
+    const walker = document.createTreeWalker(range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentNode : range.commonAncestorContainer, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (range.intersectsNode(n)) nodes.push(n);
+    }
+    const marks = [];
+    for (let node of nodes) {
+        let from = node === range.startContainer ? range.startOffset : 0;
+        const to = node === range.endContainer ? range.endOffset : node.nodeValue.length;
+        if (to <= from || !node.nodeValue.slice(from, to).trim()) continue;
+        if (from > 0) { node = node.splitText(from); }
+        if (to - from < node.nodeValue.length) node.splitText(to - from);
+        const mark = make();
+        node.parentNode.insertBefore(mark, node);
+        mark.appendChild(node);
+        marks.push(mark);
+    }
+    return marks;
+}
+
+export function unwrap(marks) {
+    for (const mark of marks) {
+        const parent = mark.parentNode;
+        if (!parent) continue;
+        while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+        parent.removeChild(mark);
+        parent.normalize();
+    }
+}
+
+// The Alpine component of <x-text-notes>: the selection's button, the writing box, the marks and the note shown
+export default (config) => ({
+    root: null,
+    notes: config.notes,
+    lost: [],
+    marks: {},
+    button: false,
+    x: 0,
+    y: 0,
+    anchor: null,
+    writing: false,
+    body: '',
+    saving: false,
+    shown: null,
+    px: 0,
+    py: 0,
+
+    init() {
+        this.root = config.kind === 'source-page'
+            ? document.querySelector('[data-printed-page] .book-sheet__body')
+            : document.querySelector('[data-copy]')?.parentElement;
+        if (!this.root) return;
+        this.draw(this.notes);
+        const target = /^#note-(\d+)$/.exec(location.hash);
+        if (target && this.marks[target[1]]) {
+            this.marks[target[1]][0].scrollIntoView({ block: 'center' });
+            this.marks[target[1]].forEach((m) => m.classList.add('desk-mark--on'));
+        }
+    },
+
+    draw(notes) {
+        const ranges = locate(this.root, notes);
+        notes.forEach((note, i) => {
+            if (!ranges[i]) { this.lost.push(note); return; }
+            this.marks[note.id] = wrap(ranges[i], () => {
+                const mark = document.createElement('mark');
+                mark.className = 'desk-mark';
+                mark.dataset.deskNote = note.id;
+                mark.addEventListener('click', (e) => this.open(note, e));
+                return mark;
+            });
+        });
+    },
+
+    check() {
+        if (this.writing) return;
+        const sel = window.getSelection();
+        const range = sel && !sel.isCollapsed && sel.rangeCount ? sel.getRangeAt(0) : null;
+        if (!range || !this.root || !this.root.contains(range.commonAncestorContainer) || !fold(sel.toString())) {
+            this.button = false;
+            return;
+        }
+        const rect = range.getBoundingClientRect();
+        this.x = rect.left + rect.width / 2;
+        // a long selection may end below the window: the button stays in sight
+        this.y = Math.max(8, Math.min(rect.bottom, window.innerHeight - 48));
+        this.button = true;
+    },
+
+    start() {
+        const sel = window.getSelection();
+        if (!sel.rangeCount) return;
+        this.anchor = capture(this.root, sel.getRangeAt(0));
+        if (!this.anchor) return;
+        this.button = false;
+        this.shown = null;
+        this.writing = true;
+        this.body = '';
+        this.$nextTick(() => this.$refs.body?.focus());
+    },
+
+    async save() {
+        if (!this.body.trim() || this.saving) return;
+        this.saving = true;
+        try {
+            const res = await fetch(config.store, {
+                method: 'POST',
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+                body: JSON.stringify({ body: this.body, link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor }),
+            });
+            if (!res.ok) throw new Error(res.status);
+            const saved = await res.json();
+            const note = { id: saved.id, html: saved.html, quote: this.anchor.quote, prefix: this.anchor.prefix, suffix: this.anchor.suffix };
+            this.notes.push(note);
+            this.draw([note]);
+            window.getSelection().removeAllRanges();
+            this.writing = false;
+            config.count += 1;
+            window.dispatchEvent(new CustomEvent('desk-note-count', { detail: config.count }));
+        } catch (e) {
+            alert('یادداشت ذخیره نشد؛ دوباره بکوشید.');
+        }
+        this.saving = false;
+    },
+
+    open(note, e) {
+        if (window.getSelection()?.toString()) return;
+        const rect = e.target.getBoundingClientRect();
+        this.px = rect.left + rect.width / 2;
+        this.py = rect.bottom;
+        this.shown = note;
+        Object.values(this.marks).flat().forEach((m) => m.classList.toggle('desk-mark--on', m.dataset.deskNote === String(note.id)));
+    },
+
+    close() {
+        this.shown = null;
+        Object.values(this.marks).flat().forEach((m) => m.classList.remove('desk-mark--on'));
+    },
+
+    async remove(note) {
+        if (!confirm('این یادداشت پاک شود؟')) return;
+        const res = await fetch(config.notesUrl + '/' + note.id, { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': config.csrf } });
+        if (!res.ok) { alert('پاک نشد؛ دوباره بکوشید.'); return; }
+        unwrap(this.marks[note.id] || []);
+        delete this.marks[note.id];
+        this.notes = this.notes.filter((n) => n.id !== note.id);
+        this.lost = this.lost.filter((n) => n.id !== note.id);
+        this.shown = null;
+        config.count = Math.max(0, config.count - 1);
+        window.dispatchEvent(new CustomEvent('desk-note-count', { detail: config.count }));
+    },
+});
