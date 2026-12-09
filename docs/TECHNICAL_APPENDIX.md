@@ -16926,9 +16926,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - وارسی: ستونِ هیچ نسخه‌ای با ردیف‌هایش ناهم‌خوان نیست (۰ و ۰).
   - `refresh-derived` ۱۵ اشارۀ تازه نشان داد: «برابر ۱» در ردیفی جز ردیف نخست، که ستون یک‌جا نمی‌توانست به آن اشاره کند. پس از `fahares:fill-text-excerpts --apply` این عدد ۰ شد.
 - **آزمون‌ها:** `CopyExcerptsTest` (۴ آزمون)، و `SuggestionWorkflowTest` (14.419 و 14.423)، `TextExcerptsTest` و `RebuildCopiesCommandTest` به ردیف‌ها برگردانده شدند. اجرای کامل ۱٬۳۰۷ آزمون موفق بود.
-- **اجرا در تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`، یکی‌یکی):**
-  1. `php artisan fahares:copy-excerpts --apply < /dev/null`، حدود ۲ تا ۳ دقیقه.
-  2. `php artisan fahares:fill-text-excerpts --apply < /dev/null`
+- **اجرا در تولید (۱۸ آذر ۱۴۰۵، پس از انتشار با بستۀ ۴۱۶، با تأیید کاربر):**
+  - پشتیبان `~/backups/before_step14544_20261209_2059.sql.gz` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`) گرفته شد: ۵۷۰٬۱۲۵٬۹۵۲ بایت، «Database: default»، «Dump completed»، md5 `d370faed7e1890c40f0fbc5a1b255308`.
+  - `prod-run`: `fahares:copy-excerpts --apply`. اعداد برابر تمرین بود. ۶۱۹ آغاز و ۳۳۶ انجام پیش از اجرا، پس از انتشار، ردیف شده بودند (`already_rows`). ستون ۳۲ نسخه تغییر کرد، ۳۲۳٬۲۳۳ `metadata` بی فهرست شد و ۶ ردیف از نسخه‌های حذف‌شده پاک شد.
+  - `prod-run`: `fahares:fill-text-excerpts --apply`. نتیجه «refs: incipit_linked 4124، explicit_linked 1192»، برابر تمرین.
+  - وارسی: ۲۲۹٬۱۶۹ ردیف متن‌دار، ۰ ردیف بی متن، ۵٬۳۱۷ پیوند «برابر» و ۰ نسخه با فهرست در `metadata`. نسخۀ #13367 متن اصلاح‌شده («بقصاص») را نشان می‌دهد و #10494 «منطبق بر آغاز ۲ اثر» را.
 
 ### گام ۱۴.۵۴۵: vHMML، کتابخانۀ راجۀ محمودآباد (`vhmml-mahmudabad.json`)
 - **پرونده‌ها:** `../fahares-sources/vhmml/` با `MD5SUMS` و `README.md`.
