@@ -17429,3 +17429,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - برای فهرست‌ها: `sources:fit-citation-form <citing> <catalogue> --name=…`.
   - برای «منزوی فارسی»: بازۀ صفحه‌های جلد در `source_volumes`.
   - برای طبقات در طبقات الفقهاء: نام صاحب مدخل («شماره نام») در متن صفحۀ طبقات.
+
+### گام ۱۴.۵۷۸: شکل‌های ارجاع فهرست گلپایگانی
+- **داده:** [citation_forms_golpaygani_step14_578.php](../database/data/citation_forms_golpaygani_step14_578.php) ۴ شکل `page_text` با `{volumes}` می‌سازد.
+  - هر شکل نام‌ها و `regex` شکل عمومی همان منبع (`citing_source_id` تهی) را با نام‌های تازه یکی می‌کند، چون `CitationForms::sources` تنها خاص‌ترین شکل هر منبع را نگه می‌دارد.
+  - با اجرای دوباره چیزی تغییر نمی‌کند.
+- **سنجش الذریعة:** `sources:fit-citation-form dharia <catalogue> --name=…` برای «المجلس»، «سپهسالار»، «الرضویة» و «إلهیات». هیچ‌کدام ترتیبی با برتری روشن نشان نداد.
+
