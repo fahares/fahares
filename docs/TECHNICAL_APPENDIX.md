@@ -17528,3 +17528,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `$volumePage` و الگوی `segments()`: «ج ۲ - ص ۴۱۵».
 - **`config/page_links.php`:** `dharia.contextual` با `names` «فهرسها» (با نشانۀ لاتین پیش از آن) و سه الگوی کتابخانه. هر کتابخانۀ دیگر، و هر نامی در پرانتز، به `''` می‌رسد.
 - **آزمون:** `tests/Feature/DhariaLibraryCatalogueTest.php`.
+
+### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
+- **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
+- **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
+
