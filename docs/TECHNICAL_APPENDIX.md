@@ -17685,3 +17685,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۵۹۲: شکل‌های ارجاع «دانشگاه» در الذریعه و فهرست مطهری
 - **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
+
+### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
+- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
+- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
+- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
+
