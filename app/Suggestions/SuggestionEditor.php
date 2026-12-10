@@ -37,12 +37,12 @@ final class SuggestionEditor
         [$before, $reopened, $previousReviewer] = DB::transaction(function () use ($suggestion, $user, $columns, $extra, $ip) {
             $s = self::locked($suggestion, $user);
             if (($columns['kind'] ?? $s->kind) !== $s->kind || ($columns['field_name'] ?? null) !== $s->field_name) {
-                throw ValidationException::withMessages(['field_name' => 'نوع پیشنهاد و فیلد آن را نمی‌توان عوض کرد؛ برای آن پیشنهاد تازه‌ای بفرستید.']);
+                throw ValidationException::withMessages(['field_name' => __('نوع پیشنهاد و فیلد آن را نمی‌توان عوض کرد؛ برای آن پیشنهاد تازه‌ای بفرستید.')]);
             }
             $text = array_intersect_key($columns, array_flip(['suggested_value', 'rationale_citation', 'payload', 'current_value']));
             // a retracted suggestion may go back as it was; a rejected one needs a change to be reviewed again
             if (! self::changes($s, $text) && $s->status !== FieldSuggestion::RETRACTED) {
-                throw ValidationException::withMessages(['form' => 'تغییری در پیشنهاد نداده‌اید.']);
+                throw ValidationException::withMessages(['form' => __('تغییری در پیشنهاد نداده‌اید.')]);
             }
 
             $before = $s->status;

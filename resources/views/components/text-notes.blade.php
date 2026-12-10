@@ -42,7 +42,7 @@
         'guest' => ! $user, 'login' => route('login'), 'creditName' => $user?->name ?? '',
         'canPublish' => (bool) $user?->can('notes.publish'), 'statuses' => \App\Models\Note::PUBLIC_STATUSES,
         'links' => $links, 'linkStore' => route('text-links.store'), 'linksUrl' => url('/my/text-links'), 'lookup' => route('suggestions.lookup'),
-        'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class) => \App\Suggestions\SuggestionRegistry::typeLabel($class)),
+        'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class) => __(\App\Suggestions\SuggestionRegistry::typeLabel($class))),
         'corrections' => $corrections, 'correctionStore' => route('text-corrections.store'), 'correctionsUrl' => url('/my/text-corrections'),
         'canCorrect' => (bool) $user?->can(\App\Models\TextCorrection::PERMISSION), 'kinds' => \App\Models\TextCorrection::KINDS,
         'fixStatuses' => \App\Models\TextCorrection::STATUSES,
@@ -51,7 +51,7 @@
     <template x-teleport="body">
         <div>
             {{-- under the selection: the copy-with-citation button stands over it --}}
-            <div x-show="button" x-cloak :style="{ left: x + 'px', top: y + 'px' }" x-on:mousedown.prevent
+            <div x-show="button" x-cloak x-ref="bar" :style="{ left: x + 'px', top: y + 'px' }" x-on:mousedown.prevent
                  class="fixed z-40 -translate-x-1/2 mt-2 inline-flex items-stretch rounded-sm border border-gold bg-surface text-ink text-xs font-semibold shadow-md whitespace-nowrap divide-x divide-x-reverse divide-line">
                 <button type="button" x-on:click="start()" data-text-note-button class="inline-flex items-center gap-1 px-2.5 py-1 cursor-pointer hover:text-cinnabar">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
@@ -229,7 +229,7 @@
     {{-- the public notes of the page, as a list under the text --}}
     <template x-if="publicCount">
         <details class="basis-full text-[11px] text-muted" data-text-notes-public>
-            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('fa-IR'))"></summary>
+            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></summary>
             <template x-for="n in notes.filter(n => n.public === 'published' && marks[n.id])" :key="n.id">
                 <button type="button" class="block w-full text-start mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1 hover:border-gold" @click="reveal(n, $event)">
                     <span class="block font-lotus text-muted" x-text="'«' + n.quote.slice(0, 120) + (n.quote.length > 120 ? '…' : '') + '»'"></span>
@@ -241,7 +241,7 @@
     {{-- notes whose piece is no longer in the text, as the text was changed since --}}
     <template x-if="lost.length">
         <details class="basis-full text-[11px] text-muted" data-text-notes-lost>
-            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت که تکۀ متنش در این صفحه پیدا نشد') }}'.replace(':count', lost.length.toLocaleString('fa-IR'))"></summary>
+            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت که تکۀ متنش در این صفحه پیدا نشد') }}'.replace(':count', lost.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></summary>
             <template x-for="n in lost" :key="n.id">
                 <div class="mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1">
                     <p class="font-lotus text-muted" x-text="'«' + n.quote + '»'"></p>

@@ -31,7 +31,7 @@
             <x-suggest.centered name="full_name">{{ $library->display_name }}</x-suggest.centered>
         </h1>
         <p class="text-sm text-ink">
-            <x-suggest.centered name="country">{{ $library->city ?? __('ایران') }}@if($library->country && $library->country !== 'ایران')، {{ $library->country }}@endif</x-suggest.centered>
+            <x-suggest.centered name="country">{{ \App\Support\Vocab::term($library->city) ?? __('ایران') }}@if($library->country && $library->country !== 'ایران')، {{ \App\Support\Vocab::term($library->country) }}@endif</x-suggest.centered>
         </p>
         <a href="#manuscripts" class="text-sm text-muted hover:text-cinnabar transition">
             {!! trans_choice(':count نسخۀ ثبت‌شده', $library->manuscripts_count, ['count' => '<span class="font-bold text-cinnabar tabular-nums">' . e(Num::num($library->manuscripts_count)) . '</span>']) !!}
@@ -158,7 +158,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2.5 px-3">{{ $ms->copy_date_raw ? Num::digits($ms->copy_date_raw) : '—' }}</td>
-                                    <td class="py-2.5 px-3">{{ $ms->script_names ?? '—' }}</td>
+                                    <td class="py-2.5 px-3">{{ \App\Support\Vocab::terms($ms->script_names) ?? '—' }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="6" class="py-8 text-center text-muted">{{ __('نسخه‌ای در این مرکز ثبت نشده است.') }}</td></tr>

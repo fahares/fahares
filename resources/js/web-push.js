@@ -1,5 +1,6 @@
 // Browser notifications (backlog item 25). Permission is asked only from a button the user presses,
 // never on page load: a browser that was refused once cannot ask again.
+import { t } from './i18n';
 const DISMISS_PREFIX = 'fahares.push.dismissed.';
 
 function base64ToBytes(base64) {
@@ -61,7 +62,7 @@ export default (context = 'settings') => ({
         try {
             this.permission = await Notification.requestPermission();
             if (this.permission !== 'granted') {
-                this.message = 'مرورگر اجازۀ اعلان نداد. اگر خواستید، از تنظیمات مرورگر برای این سایت اجازه دهید.';
+                this.message = t('مرورگر اجازۀ اعلان نداد. اگر خواستید، از تنظیمات مرورگر برای این سایت اجازه دهید.');
                 return;
             }
             const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
@@ -76,7 +77,7 @@ export default (context = 'settings') => ({
             // The settings table shows the browser column switched on only after a reload
             if (this.context === 'settings') window.location.reload();
         } catch (e) {
-            this.message = 'فعال‌سازی اعلان مرورگر انجام نشد. دوباره تلاش کنید.';
+            this.message = t('فعال‌سازی اعلان مرورگر انجام نشد. دوباره تلاش کنید.');
         } finally {
             this.busy = false;
         }
@@ -92,9 +93,9 @@ export default (context = 'settings') => ({
                 await subscription.unsubscribe();
             }
             this.subscribed = false;
-            this.message = 'اعلان مرورگر در این مرورگر خاموش شد.';
+            this.message = t('اعلان مرورگر در این مرورگر خاموش شد.');
         } catch (e) {
-            this.message = 'خاموش‌کردن اعلان مرورگر انجام نشد.';
+            this.message = t('خاموش‌کردن اعلان مرورگر انجام نشد.');
         } finally {
             this.busy = false;
         }
@@ -109,7 +110,7 @@ export default (context = 'settings') => ({
             });
             this.message = (await r.json()).message;
         } catch (e) {
-            this.message = 'فرستادن اعلان آزمایشی انجام نشد.';
+            this.message = t('فرستادن اعلان آزمایشی انجام نشد.');
         } finally {
             this.busy = false;
         }

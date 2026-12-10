@@ -2,7 +2,7 @@
 {{-- Published research notes of the record, grouped by note type, with an invitation to add one (shared by the record page, see AppServiceProvider) --}}
 @php
     $notes = $researchNotes ?? collect();
-    $types = \App\Suggestions\NoteTypes::forRecord($type);
+    $types = \App\Suggestions\NoteTypes::forRecord($type, true);
     // What to invite, matched to the note types each record offers (NoteTypes::BY_RECORD)
     $invitation = match ($type) {
         'work' => __('اگر دربارۀ این اثر نکته‌ای می‌دانید که در شناسنامه نیامده، یا چاپ، پژوهش یا نسخه دیگری از آن سراغ دارید.'),
@@ -10,7 +10,7 @@
         'person' => __('اگر دربارۀ این شخص نکته‌ای می‌دانید که در شناسنامه نیامده، یا پژوهش، منبع یا تصویری دربارۀ او سراغ دارید.'),
         'library' => __('اگر دربارۀ این کتابخانه نکته‌ای می‌دانید، یا پیوند مخزن دیجیتال، فهرست برخط یا پژوهشی دربارۀ آن سراغ دارید.'),
         'source' => __('اگر دربارۀ این منبع نکته‌ای می‌دانید، یا نسخۀ برخط، چاپ دیگر یا پژوهشی دربارۀ آن سراغ دارید.'),
-        default => __('اگر دربارۀ این :type نکته‌ای می‌دانید که در شناسنامه نیامده.', ['type' => \App\Suggestions\SuggestionRegistry::typeLabel($type)]),
+        default => __('اگر دربارۀ این :type نکته‌ای می‌دانید که در شناسنامه نیامده.', ['type' => __(\App\Suggestions\SuggestionRegistry::typeLabel($type))]),
     };
     $link = fn (?string $url, ?string $label = null) => $url ? '<a href="' . e($url) . '" target="_blank" rel="nofollow noopener" class="text-cinnabar hover:underline font-bold">' . e($label ?? __('پیوند')) . ' ↗</a>' : '';
 @endphp

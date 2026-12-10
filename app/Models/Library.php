@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Library extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
+    /** The fields shown in the page's language (App\Models\Concerns\HasTranslations). */
+    public const TRANSLATABLE = ['name', 'full_name'];
+
     /** A library is cited by the sources the way a copy, a work or a person is (backlog item 170, step 14.405). */
     use Concerns\HasSourceEntries;
 
@@ -107,13 +112,19 @@ class Library extends Model
     /** Official name, for introductions, titles, metadata and citations; the short name when none is recorded. */
     public function getDisplayNameAttribute(): string
     {
+        return $this->tr('full_name') ?: $this->tr('name');
+    }
+
+    /** The same in Persian whatever the page's language, for exports, citations and comparisons. */
+    public function getRawDisplayNameAttribute(): string
+    {
         return $this->full_name ?: $this->name;
     }
 
     /** Short name, for compact lists (manuscript tables, search results, facets); pair it with display_name as a tooltip. */
     public function getShortNameAttribute(): string
     {
-        return $this->name;
+        return $this->tr('name');
     }
 
     public function getPersianSlugAttribute(): string

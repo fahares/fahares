@@ -63,4 +63,76 @@ class MergeLeftoversTest extends TestCase
         $this->assertCount(1, $mine);
         $this->assertSame(['death_year_hijri', 'empty'], [$mine[0][5], $mine[0][6]]);
     }
+
+    public function test_apply_fills_the_empty_field_records_the_other_value_as_a_reading_and_is_undone_from_the_log(): void
+    {
+        $kept = $this->person('جعفر یزدی', ['life_dates_raw' => 'سدۀ ۱۱']);
+        $gone = $this->person('جعفر یزدی', ['death_year_hijri' => 1120, 'life_dates_raw' => '1050 - 1120 قمری']);
+        app(PersonMerger::class)->merge($gone, $kept, null, null, fields: ['death_year_hijri' => 'target', 'life_dates_raw' => 'target']);
+        $this->assertNull($kept->fresh()->death_year_hijri);
+        $since = now()->subMinute()->format('Y-m-d H:i:s');
+
+        $this->artisan('merges:lost-values', ['--type' => 'person', '--since' => $since, '--apply' => true])->assertSuccessful();
+        $this->assertSame(1120, (int) $kept->fresh()->death_year_hijri);
+        $this->assertSame('سدۀ ۱۱', $kept->fresh()->life_dates_raw);
+        $reading = FieldSuggestion::where('suggestable_type', Person::class)->where('suggestable_id', $kept->id)->where('field_name', 'life_dates_raw')->where('standing', 'alternative')->first();
+        $this->assertSame('1050 - 1120 قمری', $reading?->suggested_value);
+
+        // a second run finds nothing left
+        $csv = storage_path('app/lost-' . uniqid() . '.csv');
+        $this->artisan('merges:lost-values', ['--type' => 'person', '--since' => $since, '--csv' => $csv])->assertSuccessful();
+        $this->assertCount(0, array_filter(array_map('str_getcsv', file($csv, FILE_IGNORE_NEW_LINES)), fn ($r) => ($r[3] ?? null) === (string) $kept->id));
+        unlink($csv);
+
+        // undone from the audit log: the year empties again and the reading goes
+        $log = AuditLog::where('auditable_id', $kept->id)->where('action', 'update')->latest('id')->first();
+        $this->assertSame('merges:lost-values', $log->new_values['reason']);
+        $admin = User::create(['name' => 'مدیر بازگردانی', 'email' => 'merge-undo-' . uniqid() . '@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin)->post(route('admin.audit-logs.rollback', $log))->assertRedirect();
+        $this->assertNull($kept->fresh()->death_year_hijri);
+        $this->assertNull(FieldSuggestion::find($reading->id));
+    }
+
+    public function test_a_merge_of_two_people_is_queued_and_rolled_back_from_the_panel_with_its_later_fill(): void
+    {
+        $kept = $this->person('سنایی، مجدود', ['life_dates_raw' => '1081-1132 قمری', 'death_year_hijri' => 1132]);
+        $gone = $this->person('سنایی، مجدود', ['life_dates_raw' => '473-525 قمری', 'death_year_hijri' => 525]);
+        app(PersonMerger::class)->merge($gone, $kept, null, null, fields: ['death_year_hijri' => 'target', 'life_dates_raw' => 'target']);
+        $since = now()->subMinute()->format('Y-m-d H:i:s');
+
+        $this->artisan('merges:lost-values', ['--type' => 'person', '--since' => $since, '--apply' => true, '--queue' => true])->assertSuccessful();
+        $this->assertTrue(FieldSuggestion::where('suggestable_id', $kept->id)->where('standing', 'alternative')->exists());
+        $review = PersonReview::where('type', 'mixed')->where('person_ids', json_encode([$kept->id]))->firstOrFail();
+        $this->assertStringContainsString('merge:', $review->key);
+        $this->assertStringContainsString('۵۲۵', $review->suggestion['comment']);
+        // a second run queues it once
+        $this->artisan('merges:lost-values', ['--type' => 'person', '--since' => $since, '--queue' => true])->assertSuccessful();
+        $this->assertSame(1, PersonReview::where('key', $review->key)->count());
+        // not a question of copies for the researchers
+        $this->assertFalse(app(\App\Review\MixedRecordQueue::class)->open()->whereKey($review->id)->exists());
+
+        $admin = User::create(['name' => 'مدیر تفکیک', 'email' => 'unmerge-' . uniqid() . '@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin)->get(route('admin.person-reviews.index', ['type' => 'mixed']))->assertOk()->assertSee('data-unmerge', false);
+        $this->post(route('admin.person-reviews.unmerge', $review))->assertRedirect()->assertSessionHas('success');
+
+        $this->assertNotNull(Person::find($gone->id));
+        $this->assertFalse(FieldSuggestion::where('suggestable_id', $kept->id)->where('standing', 'alternative')->exists());
+        $this->assertSame('split', $review->fresh()->status);
+    }
+
+    public function test_the_page_history_tells_what_a_merge_brought(): void
+    {
+        $kept = $this->person('محمد باقر مجلسی', ['death_year_hijri' => 1110]);
+        $gone = $this->person('مجلسی، محمدباقر', ['death_year_hijri' => 1111, 'life_dates_raw' => '1037 - 1111 قمری']);
+        $admin = User::create(['name' => 'مدیر ادغام', 'email' => 'history-' . uniqid() . '@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin);
+        app(PersonMerger::class)->merge($gone, $kept, $admin->id);
+
+        $html = $this->get(route('people.show', $kept->fresh()))->assertOk()->getContent();
+        $this->assertStringContainsString('رکورد تکراری «مجلسی، محمدباقر» در این رکورد ادغام شد.', $html);
+        $this->assertStringContainsString('نام دیگر شد: «مجلسی، محمدباقر»', $html);
+        // the year it kept as another reading stands under the merge, not as a line of its own
+        $this->assertMatchesRegularExpression('/data-history-readings>.*?قول دیگر برای/su', $html);
+        $this->assertStringContainsString('تاریخ زندگی به شیوۀ فهرست از آن آمد: «۱۰۳۷ - ۱۱۱۱ قمری»', $html);
+    }
 }

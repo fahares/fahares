@@ -70,7 +70,7 @@ class TextLink extends Model
 
     public function publicName(): string
     {
-        return $this->credit_name ?: \App\Suggestions\Contributions::ANONYMOUS_LABEL;
+        return $this->credit_name ?: __(\App\Suggestions\Contributions::ANONYMOUS_LABEL);
     }
 
     /** Sends the link to review, or publishes it at once for one with `notes.publish`. */

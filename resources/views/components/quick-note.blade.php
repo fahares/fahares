@@ -79,7 +79,7 @@
             </div>
         </form>
         <div x-show="ctx && count" x-cloak class="border-t border-line px-4 py-3 overflow-y-auto space-y-2" data-quick-note-earlier>
-            <p class="text-[11px] text-muted">{{ __('یادداشت‌های شما روی همین صفحه:') }} <b x-text="count.toLocaleString('fa-IR')"></b></p>
+            <p class="text-[11px] text-muted">{{ __('یادداشت‌های شما روی همین صفحه:') }} <b x-text="count.toLocaleString('{{ \App\Support\JsStrings::locale() }}')"></b></p>
             <template x-for="n in earlier || []" :key="n.id">
                 <article class="rounded-lg bg-paper border border-line px-3 py-2 text-sm">
                     <button type="button" class="w-full text-right flex items-center gap-2" @click="shown = shown === n.id ? null : n.id">

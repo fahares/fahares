@@ -62,13 +62,13 @@
         // the language of the cataloguer's words, for a page of another language (step 14.604)
         $dataLang = $sources->language();
         $fankha = $sources->primary();
-        $libraryName = $manuscript->libraryRecord?->display_name ?? $manuscript->library ?? __('کتابخانۀ نامشخص');
+        $libraryName = $manuscript->libraryRecord?->display_name ?? \App\Support\Vocab::term($manuscript->library) ?? __('کتابخانۀ نامشخص');
         $formerLocations = (array) ($manuscript->metadata['former_locations'] ?? []);
         // A photograph's mother, and what the record does not say that the mother does (step 14.16)
         ['chain' => $photoChain, 'mother' => $mother] = $manuscript->facsimileChain();
         $motherNote = $manuscript->original_note ?? collect($photoChain)->map(fn ($p) => $p->original_note)->filter()->last();
         $possiblySame = $manuscript->possiblySame();
-        $motherLabel = $mother ? trim(($mother->libraryRecord?->name ?? $mother->library ?? '') . ' ' . ($mother->shelfmark ?? '')) : null;
+        $motherLabel = $mother ? trim(($mother->libraryRecord?->tr('name') ?? \App\Support\Vocab::term($mother->library) ?? '') . ' ' . ($mother->shelfmark ?? '')) : null;
         // The «مجموعه» the copy reads from: treatises bound together, two or more (backlog item 163, step 14.324)
         $volume = $manuscript->boundCollection();
         $fromMother = fn (?string $value) => $value !== null && $value !== ''
@@ -124,13 +124,13 @@
             @endif
         @endif
         <p class="mt-1 text-base sm:text-lg text-ink">
-            <span class="font-bold">{{ $libraryName }}</span>@if($manuscript->city)<span class="text-muted">، {{ $manuscript->city }}</span>@endif
+            <span class="font-bold">{{ $libraryName }}</span>@if($manuscript->city)<span class="text-muted">، {{ \App\Support\Vocab::term($manuscript->city) }}</span>@endif
             <span class="text-muted">·</span>
             <span class="font-bold text-cinnabar">{{ __('شمارۀ') }} @if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else — @endif</span>
         </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-2">
             @if($manuscript->copy_date_raw)<x-ui.chip>{{ __('کتابت :date', ['date' => Num::digits($manuscript->copy_date_raw)]) }}</x-ui.chip>@endif
-            @if($manuscript->script_names)<x-ui.chip>{{ $manuscript->script_names }}</x-ui.chip>@endif
+            @if($manuscript->script_names)<x-ui.chip>{{ \App\Support\Vocab::terms($manuscript->script_names) }}</x-ui.chip>@endif
             @if($manuscript->is_autograph)<x-ui.chip tone="good">{{ $manuscript->autograph_label }}</x-ui.chip>@endif
             @if($manuscript->is_illuminated)<x-ui.chip tone="accent">{{ __('مذهّب') }}</x-ui.chip>@endif
             @if($manuscript->is_illustrated)<x-ui.chip tone="accent">{{ __('مصوّر') }}</x-ui.chip>@endif
@@ -145,12 +145,12 @@
     @if($mother || $manuscript->is_facsimile || $possiblySame)
         <div class="border border-line bg-paper px-4 py-3 text-sm leading-relaxed space-y-1.5" data-copy-link x-data>
             @if($mother)
-                <p>{!! __('این نسخه عکسی یا میکروفیلمِ :copy است.', ['copy' => '<a href="' . e(route('manuscripts.show', $mother)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits($motherLabel)) . '</a>' . ($mother->city ? '<span class="text-muted">، ' . e($mother->city) . '</span>' : '')]) !!}
-                    @if($photoChain)<span class="text-muted">{!! __('(از راه عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
+                <p>{!! __('این نسخه عکسی یا میکروفیلمِ :copy است.', ['copy' => '<a href="' . e(route('manuscripts.show', $mother)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits($motherLabel)) . '</a>' . ($mother->city ? '<span class="text-muted">، ' . e(\App\Support\Vocab::term($mother->city)) . '</span>' : '')]) !!}
+                    @if($photoChain)<span class="text-muted">{!! __('(از راه عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(\App\Support\Vocab::term($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
                     {{ __('آنچه این نسخه ندارد و با خط نقطه‌چین آمده، از آن نسخه است.') }}</p>
             @elseif($manuscript->is_facsimile)
                 <p>{{ __('این نسخه عکسی یا میکروفیلم است. نسخۀ مادر:') }} <span class="font-semibold">{{ $motherNote ? Num::digits($motherNote) : __('نامعلوم') }}</span>
-                    @if($photoChain)<span class="text-muted">{!! __('(همان مادرِ عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
+                    @if($photoChain)<span class="text-muted">{!! __('(همان مادرِ عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(\App\Support\Vocab::term($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
                 </p>
                 @if($motherNote)
                     <button type="button" @click="$dispatch('suggest-field', { general: true, relation: 'manuscript_relation' })" class="text-[13px] font-bold text-cinnabar hover:underline cursor-pointer">{{ __('این نسخۀ مادر را در سامانه یافته‌اید؟') }}</button>
@@ -159,7 +159,7 @@
                 @endif
             @endif
             @if($possiblySame)
-                <p>{!! __('بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ :copy است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.', ['copy' => '<a href="' . e(route('manuscripts.show', $possiblySame)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($possiblySame->libraryRecord?->name ?? $possiblySame->library ?? '') . ' ' . ($possiblySame->shelfmark ?? '')))) . '</a>']) !!}</p>
+                <p>{!! __('بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ :copy است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.', ['copy' => '<a href="' . e(route('manuscripts.show', $possiblySame)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($possiblySame->libraryRecord?->tr('name') ?? \App\Support\Vocab::term($possiblySame->library) ?? '') . ' ' . ($possiblySame->shelfmark ?? '')))) . '</a>']) !!}</p>
                 {{-- One step for a reader who knows: a suggestion with the other copy already chosen, for the reviewers --}}
                 @php $sameTarget = \App\Suggestions\SuggestionRegistry::describe($possiblySame) + ['id' => $possiblySame->id]; @endphp
                 <div class="flex flex-wrap items-center gap-2 text-[13px]" data-same-answer>
@@ -219,7 +219,7 @@
                     @else
                         <span class="font-bold text-ink">{{ $libraryName }}</span>
                     @endif
-                    @if($manuscript->city)<span class="block text-xs text-muted">{{ $manuscript->city }}</span>@endif
+                    @if($manuscript->city)<span class="block text-xs text-muted">{{ \App\Support\Vocab::term($manuscript->city) }}</span>@endif
                     {{-- the library's portal of digital copies (step 14.482, backlog item 7) --}}
                     @foreach($manuscript->libraryRecord ? \App\Support\ExternalLinks::of($manuscript->libraryRecord, 'portal') : [] as $portal)
                         <a href="{{ $portal['url'] }}" target="_blank" rel="noopener noreferrer external" title="{{ $portal['host'] }}" data-library-portal
@@ -242,7 +242,7 @@
                     <!-- Where the copy was before it moved or was renumbered (older catalogs cite these) -->
                     <div class="pt-3 border-t border-line text-xs text-muted space-y-0.5">
                         @foreach($formerLocations as $former)
-                            <div>{{ __('نشانی پیشین:') }} <span class="text-ink font-semibold">{{ implode('، ', array_filter([$former['library'] ?? null, $former['city'] ?? null])) ?: '—' }}، {{ __('شمارۀ') }} @if(isset($former['shelfmark']))<span dir="ltr">{{ Num::digits($former['shelfmark']) }}</span>@else {{ __('بی‌شماره') }} @endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> ({{ __('در :catalog', ['catalog' => Num::digits($former['catalog'])]) }})</span>@endif</div>
+                            <div>{{ __('نشانی پیشین:') }} <span class="text-ink font-semibold">{{ implode('، ', array_filter([\App\Support\Vocab::term($former['library'] ?? null), \App\Support\Vocab::term($former['city'] ?? null)])) ?: '—' }}، {{ __('شمارۀ') }} @if(isset($former['shelfmark']))<span dir="ltr">{{ Num::digits($former['shelfmark']) }}</span>@else {{ __('بی‌شماره') }} @endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> ({{ __('در :catalog', ['catalog' => Num::digits($former['catalog'])]) }})</span>@endif</div>
                         @endforeach
                     </div>
                 @endif
@@ -439,7 +439,7 @@
                     {{-- Two fields in one row: each pencil stands by its own value, and the one of an empty «کیفیت خط»
                          comes only in suggestion mode, with its name (a bare second pencil says nothing) --}}
                     <x-ui.meta label="{{ __('خط') }}">
-                        @if($manuscript->script_names){{ $manuscript->script_names }}@elseif($inherited = $fromMother($mother?->script_names)){!! $inherited !!}@elseif($manuscript->inheritsFromCollection('script_names')){{ $volume->script_names }}@if($volume->script_style) <span class="text-muted">({{ $volume->script_style }})</span>@endif <x-manuscript-inherited :manuscript="$manuscript" field="script_names" /><x-suggest.field name="collection_script_names" title="{{ __('پیشنهاد اصلاح خط همۀ مجموعه') }}" aria-label="{{ __('پیشنهاد اصلاح خط همۀ مجموعه') }}" />@else<span class="text-muted">{{ __('ثبت نشده') }}</span>@endif
+                        @if($manuscript->script_names){{ \App\Support\Vocab::terms($manuscript->script_names) }}@elseif($inherited = $fromMother(\App\Support\Vocab::terms($mother?->script_names))){!! $inherited !!}@elseif($manuscript->inheritsFromCollection('script_names')){{ \App\Support\Vocab::terms($volume->script_names) }}@if($volume->script_style) <span class="text-muted">({{ $volume->script_style }})</span>@endif <x-manuscript-inherited :manuscript="$manuscript" field="script_names" /><x-suggest.field name="collection_script_names" title="{{ __('پیشنهاد اصلاح خط همۀ مجموعه') }}" aria-label="{{ __('پیشنهاد اصلاح خط همۀ مجموعه') }}" />@else<span class="text-muted">{{ __('ثبت نشده') }}</span>@endif
                         <x-suggest.field name="script_names" class="ms-1" />
                         @if($manuscript->script_style)
                             <span class="text-muted ms-1">({{ $manuscript->script_style }})</span>
@@ -451,7 +451,7 @@
                         @php $scriptLinks = $manuscript->scripts->sortByDesc('pivot.is_primary'); @endphp
                         @if($scriptLinks->isNotEmpty() && $scriptLinks->pluck('name')->implode('، ') !== $manuscript->script_names)
                             <span class="block text-xs text-muted mt-1">{{ __('در فهرست خطوط:') }}
-                                @foreach($scriptLinks as $sc)<a href="{{ route('search', ['type' => 'manuscripts', 'script_id' => $sc->id]) }}" class="border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $sc->name }}</a>@if(! $loop->last) · @endif @endforeach
+                                @foreach($scriptLinks as $sc)<a href="{{ route('search', ['type' => 'manuscripts', 'script_id' => $sc->id]) }}" class="border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $sc->tr('name') }}</a>@if(! $loop->last) · @endif @endforeach
                             </span>
                         @endif
                     </x-ui.meta>
@@ -629,7 +629,7 @@
                     <div x-show="$store.suggest.on" x-cloak class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
                         @foreach(\App\Models\ManuscriptNote::GROUPS[$groupKey]['types'] as $newType)
                             @continue(! \App\Suggestions\SuggestionRegistry::newNoteLabel($newType))
-                            <span class="inline-flex items-center gap-1.5 font-bold text-ink">{{ \App\Suggestions\SuggestionRegistry::newNoteLabel($newType) }} <x-suggest.field :name="'note_new_' . $newType" /></span>
+                            <span class="inline-flex items-center gap-1.5 font-bold text-ink">{{ \App\Suggestions\SuggestionRegistry::newNoteLabelText($newType) }} <x-suggest.field :name="'note_new_' . $newType" /></span>
                         @endforeach
                     </div>
                 </x-ui.section>
@@ -754,7 +754,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-stone-400">{{ __('کتابخانه:') }}</span>
-                    <span class="font-bold text-ink truncate max-w-[200px]" title="{{ $libraryName }}">{{ $manuscript->libraryRecord?->short_name ?? $manuscript->library }}</span>
+                    <span class="font-bold text-ink truncate max-w-[200px]" title="{{ $libraryName }}">{{ $manuscript->libraryRecord?->short_name ?? \App\Support\Vocab::term($manuscript->library) }}</span>
                 </div>
                 <div class="flex justify-between items-center pt-1.5 border-t border-stone-200/60 dark:border-stone-700/60">
                     <span class="text-stone-400">{{ __('پیوند پایدار:') }}</span>

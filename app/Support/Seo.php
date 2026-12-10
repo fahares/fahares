@@ -81,14 +81,14 @@ class Seo
             $facts[] = __('کتابت :century', ['century' => Num::digits($century)]);
         }
         if ($manuscript->script_names) {
-            $facts[] = __('خط :script', ['script' => Str::limit(trim((string) $manuscript->script_names), 30, '')]);
+            $facts[] = __('خط :script', ['script' => Str::limit(trim((string) Vocab::terms($manuscript->script_names)), 30, '')]);
         }
         if ($manuscript->folios) {
             $facts[] = trans_choice(':count برگ', (int) $manuscript->folios, ['count' => Num::digits($manuscript->folios)]);
         }
         $text .= ($facts ? '، '.implode('، ', $facts) : '').'؛ '.__('در :library', ['library' => self::libraryName($manuscript)]);
         if ($city = $manuscript->libraryRecord?->city ?? $manuscript->city) {
-            $text .= ' ('.$city.')';
+            $text .= ' ('.Vocab::term($city).')';
         }
         if ($manuscript->shelfmark) {
             $text .= '، '.__('شمارۀ :shelfmark', ['shelfmark' => $manuscript->shelfmark]);
@@ -121,7 +121,7 @@ class Seo
 
     public static function libraryDescription(Library $library): string
     {
-        $place = implode('، ', array_filter([$library->city, $library->country]));
+        $place = implode('، ', array_filter([Vocab::term($library->city), Vocab::term($library->country)]));
         $text = ($library->manuscripts_count > 0 ? trans_choice(':count نسخۀ خطی', (int) $library->manuscripts_count, ['count' => Num::num($library->manuscripts_count)]) : __('نسخه‌های خطی'))
             .' '.__('در :library', ['library' => $library->display_name]).($place !== '' ? ' ('.$place.')' : '').'، '.__('در :site', ['site' => __(self::SITE)]).'.';
 
@@ -143,7 +143,7 @@ class Seo
             'alternateName' => self::list($work->alternative_titles),
             'author' => ($author = $work->effective_author) ? self::personRef($author) : null,
             'inLanguage' => count($languages) === 1 ? $languages[0] : ($languages ?: null),
-            'about' => $work->subjects->map(fn ($s) => ['@type' => 'Thing', 'name' => $s->name])->values()->all() ?: null,
+            'about' => $work->subjects->map(fn ($s) => ['@type' => 'Thing', 'name' => $s->tr('name')])->values()->all() ?: null,
             'description' => self::plain($intro, self::DESCRIPTION_LENGTH),
             'url' => route('works.show', $work),
         ]);
@@ -201,11 +201,11 @@ class Seo
             '@context' => 'https://schema.org',
             '@type' => 'Library',
             'name' => $library->display_name,
-            'alternateName' => $library->full_name && $library->full_name !== $library->display_name ? $library->full_name : null,
+            'alternateName' => $library->full_name && $library->full_name !== $library->raw_display_name ? $library->tr('full_name') : null,
             'address' => ($library->city || $library->country) ? self::clean([
                 '@type' => 'PostalAddress',
-                'addressLocality' => $library->city,
-                'addressCountry' => $library->country,
+                'addressLocality' => Vocab::term($library->city),
+                'addressCountry' => Vocab::term($library->country),
             ]) : null,
             'logo' => $library->logo_url,
             'description' => self::plain($library->description, self::DESCRIPTION_LENGTH),
@@ -276,7 +276,7 @@ class Seo
 
     private static function libraryName(Manuscript $manuscript): string
     {
-        return $manuscript->libraryRecord?->display_name ?? (string) $manuscript->library;
+        return $manuscript->libraryRecord?->display_name ?? Vocab::term((string) $manuscript->library);
     }
 
     private static function personRef(Person $person): array
@@ -286,7 +286,7 @@ class Seo
 
     private static function names($models): ?string
     {
-        $names = $models->pluck('name')->filter()->unique()->take(3)->values()->all();
+        $names = $models->map(fn ($m) => $m->tr('name'))->filter()->unique()->take(3)->values()->all();
 
         return $names ? implode(' '.__('و').' ', $names) : null;
     }

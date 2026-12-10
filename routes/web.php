@@ -158,6 +158,8 @@ Route::get('/posts/{id}', [PostController::class, 'show'])
 Route::get('/about', [PageController::class, 'about'])->name('about');
 // «سپاس‌گزاری»: the people and institutions the project thanks (step 14.499)
 Route::get('/thanks', [PageController::class, 'thanks'])->name('thanks');
+// «راهنمای مشارکت»: how to correct, add to and ask about the records, with screenshots (step 14.620)
+Route::view('/guide/contribute', 'guide.contribute')->name('guide.contribute');
 // The «تماس با ما» page and its form (backlog item 173)
 Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:5,60')->name('contact.store');
@@ -451,6 +453,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/person-reviews', [AdminPersonReviewController::class, 'index'])->name('person-reviews.index');
     Route::post('/person-reviews/{review}/merge', [AdminPersonReviewController::class, 'merge'])->name('person-reviews.merge');
     Route::post('/person-reviews/{review}/split', [AdminPersonReviewController::class, 'split'])->name('person-reviews.split');
+    Route::post('/person-reviews/{review}/unmerge', [AdminPersonReviewController::class, 'unmerge'])->name('person-reviews.unmerge');
     Route::post('/person-reviews/{review}/status', [AdminPersonReviewController::class, 'status'])->name('person-reviews.status');
 
     // Documented dates that cannot both be right, found nightly by fahares:estimate-dates (step 14.167)
@@ -609,6 +612,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Libraries & Archives
     Route::resource('libraries', AdminLibraryController::class)->only(['index', 'edit', 'update'])->middleware('can:libraries.edit');
+
+    // The vocabulary's names in the site's other languages (step 14.632)
+    Route::middleware('can:translations.edit')->controller(\App\Http\Controllers\Admin\TranslationController::class)->group(function () {
+        Route::get('/translations', 'index')->name('translations.index');
+        Route::put('/translations', 'update')->name('translations.update');
+    });
 
     // Audit Trail & Activity Logs
     Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])->middleware('can:audit.view')->name('audit-logs.index');

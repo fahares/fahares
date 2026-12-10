@@ -48,7 +48,7 @@ final class DeskCitation
                 'title' => $record->name, 'kind' => 'شناسنامۀ شخص', 'url' => route('people.show', $record->id),
             ]),
             $record instanceof Library => new self('fahares-library-' . $record->id, 'GEN', [
-                'title' => $record->display_name, 'kind' => 'کتابخانه', 'city' => $record->city, 'url' => route('libraries.show', $record->id),
+                'title' => $record->raw_display_name, 'kind' => 'کتابخانه', 'city' => $record->city, 'url' => route('libraries.show', $record->id),
             ]),
             default => null,
         };

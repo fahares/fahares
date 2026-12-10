@@ -30,7 +30,7 @@ class InsightsController extends Controller
         // only on the page that is not narrowed to a scope
         $coverage = $scope->isEmpty() ? FirsthandCoverage::summary() : null;
 
-        return view('insights.index', ['data' => Insights::get($scope), 'map' => Insights::MAP, 'scope' => $scope, 'coverage' => $coverage,
+        return view('insights.index', ['data' => Insights::localized(Insights::get($scope)), 'map' => Insights::MAP, 'scope' => $scope, 'coverage' => $coverage,
             'topic' => $topic, 'topics' => array_map(fn (array $t) => [...$t, 'name' => __($t['name']), 'title' => __($t['title']), 'lead' => __($t['lead'])],
                 config('insights.topics'))]);
     }
@@ -90,20 +90,20 @@ class InsightsController extends Controller
             )->map(fn (Work $w) => ['v' => $w->id, 'label' => $w->primary_title, 'note' => $w->author_name]),
             'library' => Library::when($q !== '', fn ($w) => $w->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('full_name', 'like', $like)->orWhere('city', 'like', $like)))
                 ->orderByDesc('manuscripts_count')->limit(12)->get()
-                ->map(fn (Library $l) => ['v' => $l->id, 'label' => $l->name, 'note' => $l->city]),
+                ->map(fn (Library $l) => ['v' => $l->id, 'label' => $l->tr('name'), 'note' => \App\Support\Vocab::term($l->city)]),
             'city' => collect(Cache::remember('insights.lookup.cities', 86400, fn () => DB::table('manuscripts')->whereNotNull('city')->where('city', '!=', '')
                 ->selectRaw('city, COUNT(*) AS n')->groupBy('city')->orderByDesc('n')->pluck('n', 'city')->all()))
                 ->filter(fn ($n, $city) => $q === '' || str_contains(TextNormalizer::normalize((string) $city), TextNormalizer::normalize($q)))
-                ->take(12)->map(fn ($n, $city) => ['v' => (string) $city, 'label' => (string) $city, 'note' => null])->values(),
+                ->take(12)->map(fn ($n, $city) => ['v' => (string) $city, 'label' => (string) \App\Support\Vocab::term((string) $city), 'note' => null])->values(),
             'copy_city' => collect(CopyPlaces::cities())
                 ->filter(fn ($info, $city) => $q === '' || collect([$city, ...$info['aliases']])->contains(fn ($name) => str_contains(TextNormalizer::normalize($name), TextNormalizer::normalize($q))))
-                ->take(12)->map(fn ($info, $city) => ['v' => $city, 'label' => $city, 'note' => $info['aliases'] ? implode('، ', $info['aliases']) : null])->values(),
+                ->take(12)->map(fn ($info, $city) => ['v' => $city, 'label' => \App\Support\Vocab::term($city), 'note' => $info['aliases'] ? implode('، ', $info['aliases']) : null])->values(),
             'subject' => Subject::with('parent:id,name')->when($q !== '', fn ($w) => $w->where('name', 'like', $like))->orderByDesc('works_count')->limit(12)->get()
-                ->map(fn (Subject $s) => ['v' => $s->id, 'label' => $s->name, 'note' => $s->parent?->name]),
+                ->map(fn (Subject $s) => ['v' => $s->id, 'label' => $s->tr('name'), 'note' => $s->parent?->tr('name')]),
             'language' => Language::when($q !== '', fn ($w) => $w->where('name', 'like', $like))->withCount('works')->orderByDesc('works_count')->limit(12)->get()
-                ->map(fn (Language $l) => ['v' => $l->id, 'label' => $l->name, 'note' => null]),
+                ->map(fn (Language $l) => ['v' => $l->id, 'label' => $l->tr('name'), 'note' => null]),
             'script' => Script::when($q !== '', fn ($w) => $w->where('name', 'like', $like))->withCount('manuscripts')->orderByDesc('manuscripts_count')->limit(12)->get()
-                ->map(fn (Script $s) => ['v' => $s->id, 'label' => $s->name, 'note' => null]),
+                ->map(fn (Script $s) => ['v' => $s->id, 'label' => $s->tr('name'), 'note' => null]),
             'catalog' => CatalogVolume::when($q !== '', fn ($w) => $w->where('title', 'like', $like))->where('manuscripts_count', '>', 0)
                 ->orderByDesc('manuscripts_count')->limit(12)->get(['id', 'title', 'volume_number'])
                 ->map(fn (CatalogVolume $c) => ['v' => $c->id, 'label' => $c->title, 'note' => $c->volume_number ? __('ج :n', ['n' => $c->volume_number]) : null]),

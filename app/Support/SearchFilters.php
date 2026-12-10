@@ -438,12 +438,12 @@ class SearchFilters
                 'work_id' => __('نسخه‌های اثر: :name', ['name' => $this->work->primary_title]),
                 'scribe_id' => __('کتابت :name', ['name' => $this->person->name]),
                 'author_id' => __($this->type === 'manuscripts' ? 'نسخه‌های آثار :name' : 'آثار :name', ['name' => $this->author->name]),
-                'subject_id' => __($this->subject->children->isNotEmpty() ? 'موضوع: :name (با زیرموضوع‌ها)' : 'موضوع: :name', ['name' => $this->subject->title ?: $this->subject->name]),
-                'language_id' => __('زبان: :name', ['name' => $this->language->name]),
+                'subject_id' => __($this->subject->children->isNotEmpty() ? 'موضوع: :name (با زیرموضوع‌ها)' : 'موضوع: :name', ['name' => $this->subject->title ?: $this->subject->tr('name')]),
+                'language_id' => __('زبان: :name', ['name' => $this->language->tr('name')]),
                 'library_id' => null,
-                'city' => __('شهر کتابخانه: :name', ['name' => $value]),
-                'script_id' => __('خط: :name', ['name' => $this->script->name]),
-                'copy_city' => __('محل کتابت: :name', ['name' => $value]),
+                'city' => __('شهر کتابخانه: :name', ['name' => Vocab::term($value)]),
+                'script_id' => __('خط: :name', ['name' => $this->script->tr('name')]),
+                'copy_city' => __('محل کتابت: :name', ['name' => Vocab::term($value)]),
                 'facsimile' => __($value === '1' ? 'فقط عکسی' : 'فقط اصل (بی عکسی)'),
                 'work_form' => __('قالب: :name', ['name' => __(self::WORK_FORMS[$value])]),
                 'source_id' => __($this->type === 'sources' ? 'در :name' : 'یادشده در :name', ['name' => $this->source->short_name ?: $this->source->title]),
@@ -456,7 +456,7 @@ class SearchFilters
                     : __('در فهرست: :name ج :n', ['name' => $this->sourceVolume->source->short_name ?: $this->sourceVolume->source->title, 'n' => $fa($this->sourceVolume->volume_number)]),
                 'role' => __($this->type === 'scribes' || $value === 'scribe' ? 'همچنین :role' : 'نقش: :role', ['role' => __(self::ROLES[$value])]),
                 'death_century' => __('سدۀ :n (وفات)', ['n' => $fa($value)]),
-                'life_city' => __('شهر زندگی: :name', ['name' => $value]),
+                'life_city' => __('شهر زندگی: :name', ['name' => Vocab::term($value)]),
                 'life_kind' => __('نوع دوره: :name', ['name' => __(\App\Models\PersonPeriod::KINDS[$value])]),
                 'century' => __(match ($this->type) { 'works' => 'سدۀ :n (تألیف یا وفات مؤلف)', 'authors' => 'سدۀ :n (زندگی)', default => 'سدۀ :n (کتابت)' }, ['n' => $fa($value)]),
                 default => null,
@@ -466,7 +466,7 @@ class SearchFilters
             }
             if ($param === 'library_id') {
                 foreach ($this->libraries as $lib) {
-                    $chips[] = [__($lib->city ? 'کتابخانه: :name، :city' : 'کتابخانه: :name', ['name' => $lib->short_name, 'city' => $lib->city]), ['library_id' => array_values(array_diff($value, [$lib->id]))]];
+                    $chips[] = [__($lib->city ? 'کتابخانه: :name، :city' : 'کتابخانه: :name', ['name' => $lib->short_name, 'city' => Vocab::term($lib->city)]), ['library_id' => array_values(array_diff($value, [$lib->id]))]];
                 }
             }
             if ($param === 'fields') {

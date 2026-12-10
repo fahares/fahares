@@ -36,7 +36,8 @@
                 <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ __(config('contributions.title')) }}</h1>
                 <p class="mt-1 text-xs sm:text-sm text-muted leading-6">
                     {{ __('اصلاحاتی که پژوهشگران در داده‌های فهارس پیشنهاد کرده‌اند و داوران پس از بررسی پذیرفته‌اند، تازه‌ترین در بالا.') }}
-                    {{ __('نام هر پژوهشگر فقط با اجازۀ خود او آمده است. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا منبع می‌توانید با «پیشنهاد اصلاح» در این کار سهیم شوید.') }}
+                    {{ __('نام هر پژوهشگر فقط با اجازۀ خود او آمده است. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا منبع می‌توانید با «مشارکت در این صفحه» در این کار سهیم شوید.') }}
+                    <a href="{{ route('guide.contribute') }}" class="text-cinnabar hover:underline whitespace-nowrap">{{ __('راهنمای مشارکت') }} ←</a>
                 </p>
             </div>
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center m-0">
@@ -89,7 +90,7 @@
             <select name="type" class="{{ $select }}">
                 <option value="">{{ __('همه') }}</option>
                 @foreach(array_keys(\App\Suggestions\SuggestionRegistry::TYPES) as $type)
-                    <option value="{{ $type }}" @selected($filters['type'] === $type)>{{ \App\Suggestions\SuggestionRegistry::typeLabel($type) }}</option>
+                    <option value="{{ $type }}" @selected($filters['type'] === $type)>{{ __(\App\Suggestions\SuggestionRegistry::typeLabel($type)) }}</option>
                 @endforeach
             </select>
         </label>
@@ -98,7 +99,7 @@
             <select name="kind" class="{{ $select }}">
                 <option value="">{{ __('همه') }}</option>
                 @foreach(\App\Suggestions\Contributions::KINDS as $kind => $label)
-                    <option value="{{ $kind }}" @selected($filters['kind'] === $kind)>{{ $label }}</option>
+                    <option value="{{ $kind }}" @selected($filters['kind'] === $kind)>{{ __($label) }}</option>
                 @endforeach
             </select>
         </label>

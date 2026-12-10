@@ -27,6 +27,7 @@ use Illuminate\Validation\ValidationException;
  */
 class DateConflictQueue extends ReviewQueue
 {
+    // @i18n
     public const ANSWERS = [
         'a' => 'تاریخ نخست نادرست است',
         'b' => 'تاریخ دوم نادرست است',
@@ -47,11 +48,13 @@ class DateConflictQueue extends ReviewQueue
 
     public function title(): string
     {
+        // @i18n
         return 'تناقض تاریخ';
     }
 
     public function blurb(): string
     {
+        // @i18n
         return 'دو تاریخ ثبت‌شده با هم نمی‌خوانند، مثلاً نسخه‌ای که پیش از تألیف اثرش کتابت شده است. بگویید کدام نادرست است.';
     }
 
@@ -63,7 +66,7 @@ class DateConflictQueue extends ReviewQueue
 
     public function filterOptions(): array
     {
-        return ['rule' => ['label' => 'نوع', 'options' => array_intersect_key(DateConflict::RULE_LABELS, DateConflict::LABELS)]];
+        return ['rule' => ['label' => __('نوع'), 'options' => array_map(fn ($label) => __($label), array_intersect_key(DateConflict::RULE_LABELS, DateConflict::LABELS))]];
     }
 
     public function filter(Builder $query, array $filters): Builder
@@ -115,7 +118,7 @@ class DateConflictQueue extends ReviewQueue
     {
         $labels = $this->labels($item, ConflictRecords::load([$item]));
         if (! isset($labels[$answer])) {
-            throw ValidationException::withMessages(['answer' => 'یکی از پاسخ‌ها را برگزینید.']);
+            throw ValidationException::withMessages(['answer' => __('یکی از پاسخ‌ها را برگزینید.')]);
         }
         $record = $this->blamed($item, $answer);
 
@@ -192,6 +195,6 @@ class DateConflictQueue extends ReviewQueue
         };
         [$type, $id] = $this->side($c, $side);
 
-        return self::MODELS[$type]::find($id) ?? throw ValidationException::withMessages(['answer' => 'این رکورد دیگر وجود ندارد.']);
+        return self::MODELS[$type]::find($id) ?? throw ValidationException::withMessages(['answer' => __('این رکورد دیگر وجود ندارد.')]);
     }
 }

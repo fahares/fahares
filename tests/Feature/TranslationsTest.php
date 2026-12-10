@@ -35,6 +35,13 @@ class TranslationsTest extends TestCase
             }
         }
 
+        // the scripts' keys, t('…') in resources/js (step 14.622)
+        foreach (\App\Support\JsStrings::keys() as $key) {
+            if (preg_match('/[\x{0600}-\x{06FF}]/u', $key)) {
+                $keys[] = $key;
+            }
+        }
+
         return array_values(array_unique($keys));
     }
 
@@ -272,6 +279,22 @@ class TranslationsTest extends TestCase
         $this->assertSame('ar', $work->fresh()->sources()->language());
         $this->get('/ar/works/' . $key)->assertOk()->assertDontSee('data-text-language', false)->assertDontSee('max-w-[72ch]" lang=', false);
         $this->get('/works/' . $key)->assertOk()->assertSee('max-w-[72ch]" lang="ar">', false)->assertDontSee('data-text-language', false);
+    }
+
+    /** Step 14.622: the scripts get their text and digits in the page's language; the Persian page gets no table */
+    public function test_the_scripts_get_their_text_in_the_pages_language(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+
+        $keys = \App\Support\JsStrings::keys();
+        $this->assertContains('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.', $keys);
+        $this->assertSame('fa-IR', \App\Support\JsStrings::locale('fa'));
+        $this->assertSame('ar-EG', \App\Support\JsStrings::locale('ar'));
+        $this->assertNull(\App\Support\JsStrings::table());
+
+        $this->get('/libraries')->assertOk()->assertDontSee('faharesI18n', false);
+        $page = $this->get('/ar/libraries')->assertOk()->assertSee('window.faharesI18n = {"locale":"ar-EG","t":{', false);
+        $page->assertSee(json_encode('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.', JSON_UNESCAPED_UNICODE) . ':', false);
     }
 
     public function test_the_statistics_sources_and_journal_pages_are_arabic_under_the_prefix(): void

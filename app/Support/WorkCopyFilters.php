@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\Library;
+use App\Models\Script;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
@@ -138,13 +140,13 @@ class WorkCopyFilters
             ->selectRaw('libraries.id, libraries.name, libraries.city, COUNT(*) AS n')
             ->orderByDesc('n')->orderBy('libraries.name')->get();
         $sameName = $libraries->countBy('name');
-        $options['library'] = $libraries->map(fn ($l) => [(int) $l->id, ($sameName[$l->name] > 1 && $l->city ? __(':name، :city', ['name' => $l->name, 'city' => $l->city]) : $l->name), (int) $l->n])->all();
+        $options['library'] = $libraries->map(fn ($l) => [(int) $l->id, ($sameName[$l->name] > 1 && $l->city ? __(':name، :city', ['name' => self::shown(Library::class, $l->id, $l->name), 'city' => Vocab::term($l->city)]) : self::shown(Library::class, $l->id, $l->name)), (int) $l->n])->all();
 
         $options['city'] = $this->apply($this->base(), 'city')
             ->whereNotNull('manuscripts.city')->where('manuscripts.city', '!=', '')
             ->groupBy('manuscripts.city')->selectRaw('manuscripts.city AS v, COUNT(*) AS n')
             ->orderByDesc('n')->orderBy('v')->get()
-            ->map(fn ($r) => [$r->v, $r->v, (int) $r->n])->all();
+            ->map(fn ($r) => [$r->v, Vocab::term($r->v), (int) $r->n])->all();
 
         $options['century'] = $this->apply($this->base(), 'century')
             ->selectRaw('(' . self::CENTURY . ') AS v, COUNT(*) AS n')
@@ -157,7 +159,7 @@ class WorkCopyFilters
             ->groupBy('scripts.id', 'scripts.name')
             ->selectRaw('scripts.id, scripts.name, COUNT(DISTINCT manuscripts.id) AS n')
             ->orderByDesc('n')->orderBy('scripts.name')->get()
-            ->map(fn ($r) => [(int) $r->id, $r->name, (int) $r->n])->all();
+            ->map(fn ($r) => [(int) $r->id, self::shown(Script::class, $r->id, $r->name), (int) $r->n])->all();
 
         foreach (self::FLAGS as $flag => [, $yes, $no]) {
             $others = $this->apply($this->base(), $flag);
@@ -179,6 +181,17 @@ class WorkCopyFilters
         return $options;
     }
 
+    /** The name of a library or script row read by the query builder, in the page's language (as HasTranslations::tr). */
+    private static function shown(string $class, int|string $id, ?string $name): string
+    {
+        $locale = app()->getLocale();
+        if ($locale === config('locales.default')) {
+            return (string) $name;
+        }
+
+        return (string) (Translations::of($class, $locale)[(int) $id]['name'] ?? Vocab::term($name, $locale));
+    }
+
     private function withValues(array $values): self
     {
         $this->values = $values;
@@ -190,10 +203,10 @@ class WorkCopyFilters
     public function label(string $param, int|string $value): string
     {
         return match ($param) {
-            'library' => (string) (DB::table('libraries')->where('id', $value)->value('name') ?? __('کتابخانۀ #:id', ['id' => $value])),
-            'script' => (string) (DB::table('scripts')->where('id', $value)->value('name') ?? __('خط #:id', ['id' => $value])),
+            'library' => ($name = DB::table('libraries')->where('id', $value)->value('name')) !== null ? self::shown(Library::class, (int) $value, $name) : __('کتابخانۀ #:id', ['id' => $value]),
+            'script' => ($name = DB::table('scripts')->where('id', $value)->value('name')) !== null ? self::shown(Script::class, (int) $value, $name) : __('خط #:id', ['id' => $value]),
             'century' => __('سدۀ :n', ['n' => Num::num((int) $value)]),
-            'city' => (string) $value,
+            'city' => (string) Vocab::term((string) $value),
             default => (string) (isset(self::FLAGS[$param][$value === '1' ? 1 : 2]) ? __(self::FLAGS[$param][$value === '1' ? 1 : 2]) : $value),
         };
     }

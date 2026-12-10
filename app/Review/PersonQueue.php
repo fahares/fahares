@@ -5,7 +5,7 @@ namespace App\Review;
 use App\Models\Person;
 use App\Models\PersonReview;
 use App\Services\PersonReviewQueue;
-use App\Support\Fa;
+use App\Support\Num;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -28,7 +28,8 @@ abstract class PersonQueue extends ReviewQueue
 
     public function filterOptions(): array
     {
-        return Cache::remember("collective-review.{$this->key()}.filters", 600, function () {
+        // the counts are cached; the words around them are the page's language's, so they are put in after the cache
+        $centuries = Cache::remember("collective-review.{$this->key()}.centuries", 600, function () {
             $groups = $this->open()->pluck('person_ids');
             // every century of each person's life (step 14.271)
             $century = Person::whereIn('id', $groups->flatten()->unique()->values())->whereNotNull('century_hijri')->get(['id', 'century_hijri', 'century_from'])
@@ -41,9 +42,11 @@ abstract class PersonQueue extends ReviewQueue
             }
             ksort($centuries);
 
-            return ['century' => ['label' => 'سده', 'options' => collect($centuries)
-                ->mapWithKeys(fn ($n, $c) => [$c => 'سدۀ ' . Fa::digits((string) $c) . ' (' . Fa::num($n) . ')'])->all()]];
+            return $centuries;
         });
+
+        return ['century' => ['label' => __('سده'), 'options' => collect($centuries)
+            ->mapWithKeys(fn ($n, $c) => [$c => __('سدۀ :c (:n)', ['c' => Num::digits((string) $c), 'n' => Num::num($n)])])->all()]];
     }
 
     public function filter(Builder $query, array $filters): Builder
@@ -71,7 +74,7 @@ abstract class PersonQueue extends ReviewQueue
     public function record(Model $item): Model
     {
         return Person::find($item->person_ids[0] ?? 0)
-            ?? throw ValidationException::withMessages(['answer' => 'این شخص دیگر وجود ندارد.']);
+            ?? throw ValidationException::withMessages(['answer' => __('این شخص دیگر وجود ندارد.')]);
     }
 
     public function reviewUrl(int $itemId): ?string
