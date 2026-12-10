@@ -26,6 +26,6 @@ class GuestSuggestionLinker
 
     public static function message(int $linked): ?string
     {
-        return $linked ? "{$linked} پیشنهادی که پیش‌تر با همین ایمیل فرستاده بودید به حساب شما وصل شد و در «پیشنهادهای من» دیده می‌شود." : null;
+        return $linked ? trans_choice(':count پیشنهادی که پیش‌تر با همین ایمیل فرستاده بودید به حساب شما وصل شد و در «پیشنهادهای من» دیده می‌شود.', $linked, ['count' => \App\Support\Num::num($linked)]) : null;
     }
 }

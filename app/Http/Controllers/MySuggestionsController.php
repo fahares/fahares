@@ -42,9 +42,9 @@ class MySuggestionsController extends Controller
         $suggestion->update(HeldCredit::columns($request->user(), $validated['credit_name'] ?? null));
 
         return back()->with('success', match (true) {
-            (bool) $suggestion->credit_name => "نام «{$suggestion->credit_name}» برای این پیشنهاد ثبت شد.",
-            (bool) $suggestion->held_credit_name => "نام «{$suggestion->held_credit_name}» ثبت شد و پس از تأیید ایمیل شما منتشر می‌شود.",
-            default => 'نام شما از کنار این پیشنهاد برداشته شد.',
+            (bool) $suggestion->credit_name => __('نام «:name» برای این پیشنهاد ثبت شد.', ['name' => $suggestion->credit_name]),
+            (bool) $suggestion->held_credit_name => __('نام «:name» ثبت شد و پس از تأیید ایمیل شما منتشر می‌شود.', ['name' => $suggestion->held_credit_name]),
+            default => __('نام شما از کنار این پیشنهاد برداشته شد.'),
         });
     }
 
@@ -56,15 +56,15 @@ class MySuggestionsController extends Controller
     {
         $user = $request->user();
         abort_unless($suggestion->user_id === $user->id, 403);
-        abort_unless($suggestion->editableBy($user), 409, 'این پیشنهاد دیگر ویرایش‌پذیر نیست.');
+        abort_unless($suggestion->editableBy($user), 409, __('این پیشنهاد دیگر ویرایش‌پذیر نیست.'));
 
         $extra = $request->has('credit_name') ? HeldCredit::columns($user, $request->input('credit_name')) : [];
         if ($suggestion->kind === 'feedback') {
-            $validated = $request->validate(['suggested_value' => 'required|string|min:5|max:5000'], ['suggested_value.*' => 'متن گزارش را بنویسید (دست‌کم ۵ نویسه).']);
+            $validated = $request->validate(['suggested_value' => 'required|string|min:5|max:5000'], ['suggested_value.*' => __('متن گزارش را بنویسید (دست‌کم ۵ نویسه).')]);
             $columns = ['kind' => 'feedback', 'field_name' => $suggestion->field_name, 'suggested_value' => trim($validated['suggested_value'])];
         } else {
             $record = $suggestion->suggestable;
-            abort_unless($record, 409, 'رکورد این پیشنهاد دیگر وجود ندارد (شاید ادغام شده است).');
+            abort_unless($record, 409, __('رکورد این پیشنهاد دیگر وجود ندارد (شاید ادغام شده است).'));
             // the suggestion's own record, kind and field, whatever the form sends
             $request->merge([
                 'type' => SuggestionRegistry::typeKey($record::class),
@@ -81,8 +81,8 @@ class MySuggestionsController extends Controller
         $before = SuggestionEditor::edit($suggestion, $user, $columns, $extra, $request->ip());
 
         $message = $before === 'pending'
-            ? 'ویرایش شما ذخیره شد؛ داور نسخۀ تازه را می‌بیند.'
-            : 'پیشنهاد ویرایش شد و دوباره به صف داوری رفت.';
+            ? __('ویرایش شما ذخیره شد؛ داور نسخۀ تازه را می‌بیند.')
+            : __('پیشنهاد ویرایش شد و دوباره به صف داوری رفت.');
 
         return $request->expectsJson()
             ? response()->json(['message' => $message, 'status' => $suggestion->status])
@@ -94,7 +94,7 @@ class MySuggestionsController extends Controller
         abort_unless($suggestion->user_id === $request->user()->id, 403);
         SuggestionEditor::retract($suggestion, $request->user(), $request->ip());
 
-        return back()->with('success', 'پیشنهاد #' . $suggestion->id . ' پس گرفته شد. اگر بخواهید، با ویرایش آن را دوباره می‌فرستید.');
+        return back()->with('success', __('پیشنهاد #:id پس گرفته شد. اگر بخواهید، با ویرایش آن را دوباره می‌فرستید.', ['id' => $suggestion->id]));
     }
 
     /** A note's typed fields, and its images: those kept from before and the new ones (stored here). */
@@ -105,10 +105,10 @@ class MySuggestionsController extends Controller
         $kept = array_values(array_intersect_key($existing, array_flip(array_map('intval', $validated['keep_files'] ?? []))));
         $files = $takesFiles ? $request->file('files', []) : [];
         if (count($kept) + count($files) > NoteTypes::MAX_FILES) {
-            throw ValidationException::withMessages(['files' => 'حداکثر ' . NoteTypes::MAX_FILES . ' تصویر می‌توانید داشته باشید.']);
+            throw ValidationException::withMessages(['files' => __('حداکثر :count تصویر می‌توانید داشته باشید.', ['count' => NoteTypes::MAX_FILES])]);
         }
         if ($files && ! $request->boolean('rights_confirmed')) {
-            throw ValidationException::withMessages(['rights_confirmed' => 'تأیید کنید که تصویر را خودتان تهیه کرده‌اید یا اجازۀ انتشار آن را دارید.']);
+            throw ValidationException::withMessages(['rights_confirmed' => __('تأیید کنید که تصویر را خودتان تهیه کرده‌اید یا اجازۀ انتشار آن را دارید.')]);
         }
 
         $columns = SuggestionInput::noteColumns($record, $validated, (bool) ($kept || $files));

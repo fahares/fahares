@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'ورود به سامانه | فهارس')
+@section('title', __('ورود به سامانه | فهارس'))
 
 @section('content')
 <div class="min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -13,8 +13,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                 </svg>
             </div>
-            <h2 class="font-naskh text-[28px] font-bold text-ink leading-relaxed">ورود به حساب کاربری</h2>
-            <p class="text-xs text-muted">سامانه جامع نسخه‌های خطی و کتاب‌شناسی مکتوب فهارس</p>
+            <h2 class="font-naskh text-[28px] font-bold text-ink leading-relaxed">{{ __('ورود به حساب کاربری') }}</h2>
+            <p class="text-xs text-muted">{{ __('سامانه جامع نسخه‌های خطی و کتاب‌شناسی مکتوب فهارس') }}</p>
         </div>
 
         <!-- Session Flash Alerts -->
@@ -44,7 +44,7 @@
 
             <!-- Email -->
             <div class="space-y-1.5">
-                <label for="email" class="block text-xs font-bold text-ink">نشانی رایانامه (ایمیل):</label>
+                <label for="email" class="block text-xs font-bold text-ink">{{ __('نشانی رایانامه (ایمیل):') }}</label>
                 <div class="relative">
                     <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus dir="ltr"
                            placeholder="your-email@domain.com"
@@ -57,7 +57,7 @@
 
             <!-- Password -->
             <div class="space-y-1.5">
-                <label for="password" class="block text-xs font-bold text-ink">گذرواژه:</label>
+                <label for="password" class="block text-xs font-bold text-ink">{{ __('گذرواژه:') }}</label>
                 <div class="relative" x-data="{ show: false }">
                     <input type="password" :type="show ? 'text' : 'password'" id="password" name="password" required dir="ltr"
                            placeholder="••••••••"
@@ -73,9 +73,9 @@
             <div class="flex items-center justify-between text-xs">
                 <label class="flex items-center gap-2 cursor-pointer select-none text-ink/80">
                     <input type="checkbox" name="remember" value="1" class="rounded border-stone-300 text-cinnabar focus:ring-cinnabar/30 w-4 h-4">
-                    <span>مرا به خاطر بسپار</span>
+                    <span>{{ __('مرا به خاطر بسپار') }}</span>
                 </label>
-                <a href="{{ route('password.request') }}" class="font-bold text-cinnabar hover:underline">گذرواژه را فراموش کرده‌اید؟</a>
+                <a href="{{ route('password.request') }}" class="font-bold text-cinnabar hover:underline">{{ __('گذرواژه را فراموش کرده‌اید؟') }}</a>
             </div>
 
             <!-- Submit Button -->
@@ -84,21 +84,21 @@
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                 </svg>
-                <span>ورود به سامانه</span>
+                <span>{{ __('ورود به سامانه') }}</span>
             </button>
         </form>
 
         <!-- Footer Links -->
         <div class="pt-4 border-t border-line text-center text-xs space-y-2">
             <p class="text-muted">
-                حساب کاربری پژوهشی ندارید؟
+                {{ __('حساب کاربری پژوهشی ندارید؟') }}
                 <a href="{{ route('register') }}" class="font-bold text-cinnabar hover:opacity-80 hover:underline mr-1">
-                    ثبت‌نام سریع پژوهشگران
+                    {{ __('ثبت‌نام سریع پژوهشگران') }}
                 </a>
             </p>
             <p class="text-[11px] text-muted">
                 <a href="{{ route('home') }}" class="hover:text-ink">
-                    بازگشت به صفحه اصلی پایگاه
+                    {{ __('بازگشت به صفحه اصلی پایگاه') }}
                 </a>
             </p>
         </div>

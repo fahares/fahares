@@ -1429,7 +1429,7 @@ class SuggestionWorkflowTest extends TestCase
         $this->get('/my/suggestions')->assertSee('ایمیل حساب شما هنوز تأیید نشده است');
 
         $url = \Illuminate\Support\Facades\URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
-        $this->get($url)->assertRedirect('/my/suggestions')->assertSessionHas('success', fn ($m) => str_contains($m, '1 پیشنهادی'));
+        $this->get($url)->assertRedirect('/my/suggestions')->assertSessionHas('success', fn ($m) => str_contains($m, '۱ پیشنهادی'));
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
         $this->assertSame($user->id, $guest->fresh()->user_id);
         $this->get('/my/suggestions')->assertSee('هرات')->assertDontSee('ایمیل حساب شما هنوز تأیید نشده است');

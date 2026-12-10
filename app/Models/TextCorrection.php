@@ -14,11 +14,13 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class TextCorrection extends Model
 {
+    // @i18n
     public const KINDS = [
         'typo' => 'غلط تایپی یا خطای اسکن (متن با برگۀ چاپی فرق دارد)',
         'print' => 'غلط چاپی در خود منبع',
     ];
 
+    // @i18n
     public const STATUSES = [
         'pending' => 'در انتظار داوری',
         'applied' => 'در متن اصلاح شد',

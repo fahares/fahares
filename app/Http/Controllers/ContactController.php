@@ -49,14 +49,14 @@ class ContactController extends Controller
             'website' => 'nullable|max:0',
             'started' => 'required|string',
         ], [
-            'name.required' => 'نام خود را بنویسید.',
-            'email.required' => 'ایمیل خود را بنویسید تا بتوانیم پاسخ دهیم.',
-            'email.email' => 'نشانی ایمیل درست نیست.',
-            'message.required' => 'متن پیام را بنویسید.',
-            'message.min' => 'متن پیام را کمی کامل‌تر بنویسید.',
-            'message.max' => 'متن پیام حداکثر ۵۰۰۰ نویسه است.',
-            'website.max' => 'ارسال پذیرفته نشد.',
-            'started.required' => 'ارسال پذیرفته نشد. صفحه را دوباره باز کنید.',
+            'name.required' => __('نام خود را بنویسید.'),
+            'email.required' => __('ایمیل خود را بنویسید تا بتوانیم پاسخ دهیم.'),
+            'email.email' => __('نشانی ایمیل درست نیست.'),
+            'message.required' => __('متن پیام را بنویسید.'),
+            'message.min' => __('متن پیام را کمی کامل‌تر بنویسید.'),
+            'message.max' => __('متن پیام حداکثر ۵۰۰۰ نویسه است.'),
+            'website.max' => __('ارسال پذیرفته نشد.'),
+            'started.required' => __('ارسال پذیرفته نشد. صفحه را دوباره باز کنید.'),
         ]);
 
         try {
@@ -65,7 +65,7 @@ class ContactController extends Controller
             $started = 0;
         }
         if (! $started || now()->timestamp - $started < self::MIN_SECONDS) {
-            return back()->withInput()->withErrors(['form' => 'ارسال پذیرفته نشد. چند لحظه بعد دوباره بفرستید.']);
+            return back()->withInput()->withErrors(['form' => __('ارسال پذیرفته نشد. چند لحظه بعد دوباره بفرستید.')]);
         }
 
         $subject = trim($validated['subject'] ?? '') ?: null;
@@ -92,6 +92,6 @@ class ContactController extends Controller
 
         SuggestionNotifier::submitted($suggestion);
 
-        return redirect()->route('contact')->with('contact_sent', 'پیام شما رسید. سپاس از نامه‌تان؛ به‌زودی پاسخ می‌دهیم.');
+        return redirect()->route('contact')->with('contact_sent', __('پیام شما رسید. سپاس از نامه‌تان؛ به‌زودی پاسخ می‌دهیم.'));
     }
 }
