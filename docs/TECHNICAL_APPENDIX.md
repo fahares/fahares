@@ -18028,16 +18028,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
 
-### گام ۱۴.۶۱۴: قالب‌های حساب و میز کار
-
-- **جمله در جاوااسکریپت:** `'{{ __('یادداشت داور: :note') }}'.replace(':note', () => value)`. جایگزین تابعی است تا `$&` در متن کاربر الگو شمرده نشود.
-- **شمار در جاوااسکریپت:** `trans_choice` آن‌جا نیست؛ سه جملۀ شمارشی (`:count صفحۀ بعد به صف افزوده شد.` و دو جملۀ یادداشت) کلید ساده‌اند و عربی‌شان طوری نوشته شده که تطابق عدد و معدود نخواهد.
-- **`my/desk`:** `fmt(n)` رقم را با `toLocaleString` زبان صفحه می‌دهد (`fa-IR` یا `ar-EG`).
-- **`CompareController`:** برچسب سطرها کلید آرایه است و همان‌جا ترجمه می‌شود (`__('اثر') => fn …`)، چون قالب برچسب را همان‌گونه چاپ می‌کند.
-- **`Follow::newsLine()`:** سه `trans_choice` با کلید صریح به جای «عدد + برچسب»؛ آزمون شکل جمع را تنها بر کلیدی می‌پذیرد که کد با `trans_choice` چاپ کند.
-- **`GuestSuggestionLinker::message()`:** `trans_choice` و رقم با `Num::num`.
-- **ادغام ترجمه‌ها:** هر زیرعامل پروندۀ JSON خودش را نوشت؛ هنگام یکی کردن، ده کلیدی که از پیش عربی داشتند مقدار پیشین را نگه داشتند.
-- **`CLAUDE.md`:** فهرست قالب‌های معاف برداشته شد؛ همۀ قالب‌های عمومی بسته‌اند.
 ### گام ۱۴.۶۰۸: جدول `user_permissions` و `User::hasPermission`
 - **migration ‏`2026_12_10_500001`:** جدول `user_permissions`، با ستون‌های `user_id` (حذف آبشاری)، `permission`، `granted` (بولی) و `granted_by`، و یکتا بر `user_id` و `permission`.
 - **`User::hasPermission($key)`:** برای کاربری که مدیر کل نیست، اگر `permissionExceptions()` کلید را داشته باشد همان را برمی‌گرداند. وگرنه `Permissions::allows($role, $key)` را می‌خواند. ‏`permissionExceptions()` یک بار برای هر نمونۀ مدل خوانده می‌شود. ‏`Gate::before` و اعلان‌هایی که با `permission` تعریف شده‌اند از همین راه می‌گذرند.
@@ -18049,3 +18039,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `UserNotices::permissionsChanged()` خبر می‌دهد: `user.role_changed` به مدیران و `account.role` به خود کاربر.
 - **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
 - **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).
+
+### گام ۱۴.۶۱۴: قالب‌های حساب و میز کار
+
+- **جمله در جاوااسکریپت:** `'{{ __('یادداشت داور: :note') }}'.replace(':note', () => value)`. جایگزین تابعی است تا `$&` در متن کاربر الگو شمرده نشود.
+- **شمار در جاوااسکریپت:** `trans_choice` آن‌جا نیست؛ سه جملۀ شمارشی (`:count صفحۀ بعد به صف افزوده شد.` و دو جملۀ یادداشت) کلید ساده‌اند و عربی‌شان طوری نوشته شده که تطابق عدد و معدود نخواهد.
+- **`my/desk`:** `fmt(n)` رقم را با `toLocaleString` زبان صفحه می‌دهد (`fa-IR` یا `ar-EG`).
+- **`CompareController`:** برچسب سطرها کلید آرایه است و همان‌جا ترجمه می‌شود (`__('اثر') => fn …`)، چون قالب برچسب را همان‌گونه چاپ می‌کند.
+- **`Follow::newsLine()`:** سه `trans_choice` با کلید صریح به جای «عدد + برچسب»؛ آزمون شکل جمع را تنها بر کلیدی می‌پذیرد که کد با `trans_choice` چاپ کند.
+- **`GuestSuggestionLinker::message()`:** `trans_choice` و رقم با `Num::num`.
+- **ادغام ترجمه‌ها:** هر زیرعامل پروندۀ JSON خودش را نوشت؛ هنگام یکی کردن، ده کلیدی که از پیش عربی داشتند مقدار پیشین را نگه داشتند.
+- **`CLAUDE.md`:** فهرست قالب‌های معاف برداشته شد؛ همۀ قالب‌های عمومی بسته‌اند.
