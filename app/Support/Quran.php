@@ -21,6 +21,10 @@ class Quran
             return null;
         }
 
-        return Fa::digits('سورۀ ' . self::SURAS[(int) $m[1]] . '، ' . (isset($m[3]) ? "آیه‌های {$m[2]} تا {$m[3]}" : "آیۀ {$m[2]}"));
+        $sura = self::SURAS[(int) $m[1]];
+
+        return Num::digits(isset($m[3])
+            ? __('سورۀ :sura، آیه‌های :from تا :to', ['sura' => $sura, 'from' => $m[2], 'to' => $m[3]])
+            : __('سورۀ :sura، آیۀ :ayah', ['sura' => $sura, 'ayah' => $m[2]]));
     }
 }

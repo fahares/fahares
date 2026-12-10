@@ -11,6 +11,7 @@
  */
 $d = '[\d۰-۹]';
 
+// @i18n meaning, origin
 return [
     'fankha' => [
         'origin' => '«رموز و اختصارات»، ج ۱، ص هشت تا ده',

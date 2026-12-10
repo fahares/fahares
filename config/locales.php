@@ -9,6 +9,8 @@
  * thousands the separator of thousands
  * calendar  the calendar of the site's own dates (a post's day, «updated on»): persian (solar Hijri) or gregorian
  *           (App\Support\LocalDate); the dates of the records are data and stay as they are
+ * font    the interface font of the language, loaded from Google Fonts and put before the site's own (Vazirmatn):
+ *         ['family' => its name, 'google' => its part of the css2 address]; left out, the site's font stays
  * status  off: no address of it exists; beta: only staff and holders of the preview key see it, and it says noindex;
  *         public: open to everyone
  */
@@ -39,6 +41,7 @@ return [
             'digits' => 'arabic-indic',
             'thousands' => '٬',
             'calendar' => 'gregorian',
+            'font' => ['family' => 'Noto Sans Arabic', 'google' => 'Noto+Sans+Arabic:wght@300..900'],
             'status' => env('LOCALE_AR_STATUS', 'off'),
         ],
     ],

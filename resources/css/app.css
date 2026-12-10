@@ -193,6 +193,11 @@ body {
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Persian text on a page of another language keeps the Persian font (config/locales.php gives a language its own) */
+html:not([lang="fa"]) [lang="fa"] {
+    font-family: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Decorative Manuscript borders */
 .border-gold-glow {
     border-color: #B38A50;

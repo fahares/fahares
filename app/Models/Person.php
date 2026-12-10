@@ -331,18 +331,25 @@ class Person extends Model
         return $this->centuriesText();
     }
 
-    /** The same with the list's own word for one century («قرن») and ending («» for none). */
-    public function centuriesText(string $one = 'سدۀ', string $suffix = ' ق'): ?string
+    /**
+     * The same with the list's own word for one century («قرن», null for «سدۀ») and ending (null for « ق», «» for none).
+     * A word the caller gives is the caller's to translate.
+     */
+    public function centuriesText(?string $one = null, ?string $suffix = null): ?string
     {
-        $centuries = $this->lifeCenturies();
-        $text = match (count($centuries)) {
+        $c = array_map(fn ($n) => \App\Support\Num::digits($n), $this->lifeCenturies());
+        $hijri = $suffix === null;
+        $text = match (count($c)) {
             0 => null,
-            1 => "{$one} {$centuries[0]}",
-            2 => "سده‌های {$centuries[0]} و {$centuries[1]}",
-            default => "سده‌های {$centuries[0]} تا " . end($centuries),
+            1 => $one === null
+                ? __($hijri ? 'سدۀ :n ق' : 'سدۀ :n', ['n' => $c[0]])
+                : "{$one} {$c[0]}" . ($suffix ?? ' ق'),
+            2 => __($hijri ? 'سده‌های :a و :b ق' : 'سده‌های :a و :b', ['a' => $c[0], 'b' => $c[1]]),
+            default => __($hijri ? 'سده‌های :a تا :b ق' : 'سده‌های :a تا :b', ['a' => $c[0], 'b' => end($c)]),
         };
 
-        return $text === null ? null : \App\Support\Fa::digits($text . $suffix);
+        // a suffix other than none or the default is the caller's own and goes after the plain sentence
+        return $text !== null && ! $hijri && $suffix !== '' && ($one === null || count($c) > 1) ? $text . $suffix : $text;
     }
 
     /** The year the lists order and filter a person by: the death year, else the middle of the person's century. */
@@ -461,13 +468,13 @@ class Person extends Model
         $death = $this->death_year_hijri;
 
         $text = match (true) {
-            $birth && $death => "{$birth}–{$death} ق",
-            (bool) $death => "د. {$death} ق",
-            (bool) $birth => "ز. {$birth} ق",
+            $birth && $death => __(':birth–:death ق', ['birth' => \App\Support\Num::digits($birth), 'death' => \App\Support\Num::digits($death)]),
+            (bool) $death => __('د. :death ق', ['death' => \App\Support\Num::digits($death)]),
+            (bool) $birth => __('ز. :birth ق', ['birth' => \App\Support\Num::digits($birth)]),
             default => $this->centuriesText(),
         };
 
-        return $text ? \App\Support\Fa::digits($text) : null;
+        return $text ?: null;
     }
 
     public function getPersianSlugAttribute(): string
@@ -630,12 +637,12 @@ class Person extends Model
         }
         [$first, $last] = [intdiv($from - 1, 100) + 1, intdiv($to - 1, 100) + 1];
         $text = match (true) {
-            $from === $to => "کتابت {$from} ق",
-            $first === $last => "کتابت سدۀ {$first} ق",
-            default => "کتابت سده‌های {$first} تا {$last} ق",
+            $from === $to => __('کتابت :year ق', ['year' => \App\Support\Num::digits($from)]),
+            $first === $last => __('کتابت سدۀ :n ق', ['n' => \App\Support\Num::digits($first)]),
+            default => __('کتابت سده‌های :a تا :b ق', ['a' => \App\Support\Num::digits($first), 'b' => \App\Support\Num::digits($last)]),
         };
 
-        return \App\Support\Fa::digits($text);
+        return $text;
     }
 
     /**

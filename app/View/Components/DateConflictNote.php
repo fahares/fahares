@@ -26,12 +26,20 @@ class DateConflictNote extends Component
 
     private const ROUTES = ['person' => 'people.show', 'work' => 'works.show', 'manuscript' => 'manuscripts.show'];
 
+    // @i18n
     private const OF_THIS = ['person' => 'این شخص', 'work' => 'این اثر', 'manuscript' => 'این نسخه'];
 
-    /** Where an answer about the other record leads: its page, named on the answer (step 14.238). */
+    /**
+     * Where an answer about the other record leads: its page, named on the answer (step 14.238).
+     * @i18n
+     */
     private const PAGE_OF = ['person' => 'صفحۀ شخص', 'work' => 'صفحۀ اثر', 'manuscript' => 'صفحۀ نسخه'];
 
-    /** The tie a rule rests on: the record whose page takes the report, and what the report says. */
+    /**
+     * The tie a rule rests on: the record whose page takes the report, and what the report says (the text is also
+     * the prefilled report, so it stays Persian here and the answer's label is translated in note()).
+     * @i18n
+     */
     public const TIES = [
         Loader::RULE_AUTHOR => ['work', 'این اثر از این شخص نیست'],
         Loader::RULE_TRANSLATOR => ['work', 'مترجم این اثر این شخص نیست'],
@@ -97,19 +105,19 @@ class DateConflictNote extends Component
 
         // the answers follow the question «کدام نادرست است؟», so each only names what is wrong
         $choices = [
-            $this->choice(DateConflict::answerLabel($this->field) . ' ' . self::OF_THIS[$this->type], $this->type, $this->id, $c,
+            $this->choice(DateConflict::answerLabel($this->field) . ' ' . __(self::OF_THIS[$this->type]), $this->type, $this->id, $c,
                 ['field' => self::FIELDS[$this->field]]),
             // a period of the life has no field of its own in the form: the answer is a note on the person
-            $this->choice($sameRecord ? "{$answer} " . self::OF_THIS[$type] : "{$answer} «{$short}»", $type, $id, $c,
+            $this->choice($sameRecord ? "{$answer} " . __(self::OF_THIS[$type]) : "{$answer} «{$short}»", $type, $id, $c,
                 isset(self::FIELDS[$field]) ? ['field' => self::FIELDS[$field]] : ['general' => true, 'value' => "{$fieldLabel} نادرست ثبت شده است: "]),
         ];
         if ($tie = self::TIES[$c->rule] ?? null) {
             // the report goes to the work or the copy of the two, since the tie is its field
             $at = $c->a_type === $tie[0] ? 'a' : 'b';
-            $choices[] = $this->choice($tie[1], $c->{"{$at}_type"}, (int) $c->{"{$at}_id"}, $c,
+            $choices[] = $this->choice(__($tie[1]), $c->{"{$at}_type"}, (int) $c->{"{$at}_id"}, $c,
                 ['general' => true, 'value' => $tie[1] . ($sameRecord ? '' : " («{$title}»): ")]);
         }
-        $choices[] = $this->choice('هیچ‌کدام؛ هر دو درست‌اند', $this->type, $this->id, $c, ['general' => true, 'value' => "{$c->label}، ولی هر دو تاریخ درست‌اند: "]);
+        $choices[] = $this->choice(__('هیچ‌کدام؛ هر دو درست‌اند'), $this->type, $this->id, $c, ['general' => true, 'value' => "{$c->label}، ولی هر دو تاریخ درست‌اند: "]);
 
         return [
             'id' => $c->id, 'label' => $c->label, 'gap' => $c->gap,
@@ -131,7 +139,7 @@ class DateConflictNote extends Component
         $query = ['suggest' => isset($detail['field']) ? 'field.' . $detail['field'] : 'general', 'conflict' => $c->id]
             + (isset($detail['value']) ? ['prefill' => $detail['value']] : []);
 
-        return ['label' => $label, 'detail' => null, 'url' => route(self::ROUTES[$type], ['id' => $id] + $query), 'page' => self::PAGE_OF[$type]];
+        return ['label' => $label, 'detail' => null, 'url' => route(self::ROUTES[$type], ['id' => $id] + $query), 'page' => __(self::PAGE_OF[$type])];
     }
 
     public function shouldRender(): bool

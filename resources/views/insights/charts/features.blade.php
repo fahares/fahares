@@ -11,7 +11,7 @@
         @else
             @include('insights.small', ['n' => $fg['counted'], 'what' => __('نسخۀ تاریخ‌دار')])
             <p class="text-xs text-muted mb-4">{{ __('نسخه‌های مذهّب، تصحیح‌شده، مقابله‌شده، حاشیه‌دار و به خط مؤلف در هر سده: شمارشان، یا سهمشان از نسخه‌های آن سده.') }}</p>
-            @include('insights.century-grid', ['grid' => $fg, 'label' => __('سهم ویژگی‌های نسخه در هر سده'),
+            @include('insights.century-grid', ['grid' => array_merge($fg, ['rows' => array_map(fn ($row) => array_merge($row, ['name' => __($row['name'])]), $fg['rows'])]), 'label' => __('سهم ویژگی‌های نسخه در هر سده'),
                 'href' => fn ($flag, $c) => $search('manuscripts', ['flags' => [$flag], 'century' => $c])])
             <p class="mt-4 text-xs text-muted leading-relaxed">
                 {{ __('بر پایۀ :n نسخه که تاریخ کتابتشان در یک سده است.', ['n' => Num::num($fg['counted'])]) }}

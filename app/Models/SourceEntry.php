@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Support\Fa;
+use App\Support\Num;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,6 +27,7 @@ class SourceEntry extends Model
     /** The record is only named inside another work's entry of the source (al-Dhari'a: the poet's divan). */
     public const ROLE_MENTION = 'mention';
 
+    /** @i18n */
     public const ROLE_LABELS = [
         self::ROLE_ENTRY => 'مدخل',
         self::ROLE_ADDENDUM => 'استدراک',
@@ -133,7 +134,7 @@ class SourceEntry extends Model
     /** «استدراک», «اصلاحیه»: the label a copied citation had, or its role's. */
     public function roleLabel(): string
     {
-        return $this->notes && $this->legacy_type === 'source_citation' ? $this->notes : (self::ROLE_LABELS[$this->role] ?? $this->role);
+        return $this->notes && $this->legacy_type === 'source_citation' ? $this->notes : (isset(self::ROLE_LABELS[$this->role]) ? __(self::ROLE_LABELS[$this->role]) : $this->role);
     }
 
     private static ?bool $holdsCatalogue = null;
@@ -434,23 +435,23 @@ class SourceEntry extends Model
     {
         if ($this->citable_type === Person::class) {
             return $this->match_method === 'via_works'
-                ? 'این پیوند را هوشواره از روی آثار این شخص و نام او در سرعنوان زندگی‌نامه یافته است، و هنوز به دست انسان بازبینی نشده است.'
-                : 'هوشواره این زندگی‌نامه را از روی نام و تاریخ‌های این شخص یافته و یک مدل زبانی آن را با متن مدخل سنجیده است. این پیوند هنوز به دست انسان بازبینی نشده است.';
+                ? __('این پیوند را هوشواره از روی آثار این شخص و نام او در سرعنوان زندگی‌نامه یافته است، و هنوز به دست انسان بازبینی نشده است.')
+                : __('هوشواره این زندگی‌نامه را از روی نام و تاریخ‌های این شخص یافته و یک مدل زبانی آن را با متن مدخل سنجیده است. این پیوند هنوز به دست انسان بازبینی نشده است.');
         }
         if ($this->source_item_id && $this->match_method === 'llm') {
-            return 'یک مدل زبانی این پیوند را با خواندن متن مدخل‌های صفحه‌ای که مآخذ اثر نشانی داده‌اند پیشنهاد کرده، و عبارتی که از متن مدخل شاهد آورده وارسی شده است. این پیوند هنوز به دست انسان بازبینی نشده است.';
+            return __('یک مدل زبانی این پیوند را با خواندن متن مدخل‌های صفحه‌ای که مآخذ اثر نشانی داده‌اند پیشنهاد کرده، و عبارتی که از متن مدخل شاهد آورده وارسی شده است. این پیوند هنوز به دست انسان بازبینی نشده است.');
         }
         if ($this->source_item_id) {
             return $this->isMention()
-                ? 'هوشواره این اثر را در متن این مدخل یافته است، با سنجیدن عنوان و مؤلف آن. این پیوند هنوز به دست انسان بازبینی نشده است.'
-                : 'هوشواره این مدخل را با سنجیدن عنوان و مؤلف اثر با مدخل‌های صفحه‌ای که مآخذ اثر نشانی داده‌اند برگزیده است. این پیوند هنوز به دست انسان بازبینی نشده است.';
+                ? __('هوشواره این اثر را در متن این مدخل یافته است، با سنجیدن عنوان و مؤلف آن. این پیوند هنوز به دست انسان بازبینی نشده است.')
+                : __('هوشواره این مدخل را با سنجیدن عنوان و مؤلف اثر با مدخل‌های صفحه‌ای که مآخذ اثر نشانی داده‌اند برگزیده است. این پیوند هنوز به دست انسان بازبینی نشده است.');
         }
 
         if ($this->match_method === 'llm_copy') {
-            return 'یک مدل زبانی این مدخل فهرست را با سنجیدن اثر، مؤلف و تاریخ کتابت نسخه برگزیده است، چون شمارۀ نسخه در این فهرست با شمارۀ کنونی یکی نیست. این پیوند هنوز به دست انسان بازبینی نشده است.';
+            return __('یک مدل زبانی این مدخل فهرست را با سنجیدن اثر، مؤلف و تاریخ کتابت نسخه برگزیده است، چون شمارۀ نسخه در این فهرست با شمارۀ کنونی یکی نیست. این پیوند هنوز به دست انسان بازبینی نشده است.');
         }
 
-        return 'این نشانی را هوشواره با تطبیق شمارۀ نسخه استخراج کرده و هنوز به دست انسان بازبینی نشده است.';
+        return __('این نشانی را هوشواره با تطبیق شمارۀ نسخه استخراج کرده و هنوز به دست انسان بازبینی نشده است.');
     }
 
     /** «ش ۱۴۴۲»: the printed entry's number, or its heading when it has none. */
@@ -461,7 +462,7 @@ class SourceEntry extends Model
             return null;
         }
 
-        return $item->entry_number ? Fa::digits('ش ' . $item->entry_number) : '«' . $item->title . '»';
+        return $item->entry_number ? Num::digits(__('ش :n', ['n' => $item->entry_number])) : '«' . $item->title . '»';
     }
 
     /** An entry of a union catalogue compiled from the printed catalogues (Fankha): a second-hand source (backlog item 147). */
@@ -502,24 +503,27 @@ class SourceEntry extends Model
     {
         $entries = collect($entries);
         $first = $entries->first();
-        $unit = $first->source?->unit === 'ستون' ? 'ستون' : 'ص';
+        $column = $first->source?->unit === 'ستون';
         $pages = $entries->pluck('page_start')->filter()->unique()->values();
 
-        return Fa::digits(implode('، ', array_filter([
+        return Num::digits(implode(__('،') . ' ', array_filter([
             $first->sourceLabel(),
-            $first->volumeNumber() ? 'ج ' . $first->volumeNumber() : null,
-            $pages->isNotEmpty() ? "{$unit} " . $pages->implode(' و ') : null,
+            $first->volumeNumber() ? __('ج :n', ['n' => $first->volumeNumber()]) : null,
+            $pages->isNotEmpty() ? __($column ? 'ستون :pages' : 'ص :pages', ['pages' => $pages->implode(' ' . __('و') . ' ')]) : null,
         ])));
     }
 
     /** «ج 2، ص 414» (or «ستون» in the books numbered by column), with «–415» when the entry runs on. */
     public function placeLabel(bool $range = false): string
     {
-        $unit = $this->source?->unit === 'ستون' ? 'ستون' : 'ص';
+        $column = $this->source?->unit === 'ستون';
+        $span = $range && $this->page_end > $this->page_start;
 
-        return Fa::digits(implode('، ', array_filter([
-            $this->volumeNumber() ? 'ج ' . $this->volumeNumber() : null,
-            $this->page_start ? "{$unit} {$this->page_start}" . ($range && $this->page_end > $this->page_start ? "–{$this->page_end}" : '') : null,
+        return Num::digits(implode(__('،') . ' ', array_filter([
+            $this->volumeNumber() ? __('ج :n', ['n' => $this->volumeNumber()]) : null,
+            $this->page_start ? ($span
+                ? __($column ? 'ستون :a–:b' : 'ص :a–:b', ['a' => $this->page_start, 'b' => $this->page_end])
+                : __($column ? 'ستون :n' : 'ص :n', ['n' => $this->page_start])) : null,
         ])));
     }
 
@@ -528,7 +532,7 @@ class SourceEntry extends Model
     {
         $name = $this->origin === self::ORIGIN_FANKHA_CITATION ? ($this->sourceVolume?->title ?: $this->sourceName()) : $this->sourceName();
 
-        return $this->role === self::ROLE_ENTRY ? $name : "{$name} ({$this->roleLabel()})";
+        return $this->role === self::ROLE_ENTRY ? $name : __(':name (:role)', ['name' => $name, 'role' => $this->roleLabel()]);
     }
 
     /**
@@ -541,14 +545,14 @@ class SourceEntry extends Model
         // another source when no printed entry of the site's says it (step 14.405)
         $row = match (true) {
             ! $this->entry_number => null,
-            $this->is_primary && $record instanceof Manuscript => 'ردیف ' . $this->entry_number,
-            ! $this->is_primary && ! $this->source_item_id => 'ش ' . $this->entry_number,
+            $this->is_primary && $record instanceof Manuscript => __('ردیف :n', ['n' => $this->entry_number]),
+            ! $this->is_primary && ! $this->source_item_id => __('ش :n', ['n' => $this->entry_number]),
             default => null,
         };
 
-        return Fa::digits(implode('، ', array_filter([
+        return Num::digits(implode(__('،') . ' ', array_filter([
             $this->sourceLabel(),
-            $this->origin !== self::ORIGIN_FANKHA_CITATION && $this->editionLabel() ? 'چاپ ' . $this->editionLabel() : null,
+            $this->origin !== self::ORIGIN_FANKHA_CITATION && $this->editionLabel() ? __('چاپ :edition', ['edition' => $this->editionLabel()]) : null,
             $this->placeLabel($record instanceof Work),
             $this->itemLabel(),
             $row,
@@ -580,7 +584,7 @@ class SourceEntry extends Model
             default => $this->sourceName(),
         };
 
-        return $this->role === self::ROLE_ENTRY ? $title : "{$title}، {$this->roleLabel()}";
+        return $this->role === self::ROLE_ENTRY ? $title : __(':title، :role', ['title' => $title, 'role' => $this->roleLabel()]);
     }
 
     /**
@@ -675,10 +679,11 @@ class SourceEntry extends Model
     public function printedTextTitle(): string
     {
         $library = (string) $this->source?->library?->name;
-        $name = $library !== '' ? 'فهرست ' . (str_starts_with($library, 'کتابخانه') ? '' : 'کتابخانه ') . $library : ($this->sourceName() ?: 'فهرست کتابخانه');
-        $year = preg_match('/[0-9۰-۹]{4}/u', (string) $this->sourceVolume?->edition_label, $m) ? '، چاپ ' . $m[0] : '';
+        $name = $library !== ''
+            ? __(str_starts_with($library, 'کتابخانه') ? 'فهرست :library' : 'فهرست کتابخانه :library', ['library' => $library])
+            : ($this->sourceName() ?: __('فهرست کتابخانه'));
 
-        return Fa::digits($name . $year);
+        return Num::digits(preg_match('/[0-9۰-۹]{4}/u', (string) $this->sourceVolume?->edition_label, $m) ? __(':name، چاپ :year', ['name' => $name, 'year' => $m[0]]) : $name);
     }
 
     /** The text as the page shows it: Fankha's page marks out, blank lines and spaces folded. */

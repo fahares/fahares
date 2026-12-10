@@ -99,13 +99,13 @@
     <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-5" data-home-contributions>
         <div class="flex items-center gap-3 px-3 sm:px-4 py-2 bg-surface border border-line border-s-4 border-s-gold text-xs sm:text-sm">
             <p class="flex-1 min-w-0 m-0 leading-6 text-muted">
-                <a href="{{ route('contributions.index') }}" class="font-bold text-ink hover:text-cinnabar">{{ config('contributions.title') }}</a>:
+                <a href="{{ route('contributions.index') }}" class="font-bold text-ink hover:text-cinnabar">{{ __(config('contributions.title')) }}</a>:
                 @if($contributions['total'])
                     {{ trans_choice(':count اصلاح تأییدشده از :researchers پژوهشگر', $contributions['total'], ['count' => Num::num($contributions['total']), 'researchers' => Num::num($contributions['researchers'])]) }}@if($contributions['latest'])<span class="hidden md:inline">؛ {{ __('تازه‌ترین:') }} {{ $contributions['latest']['action'] }}@if($contributions['latest']['record']) {{ __('در «:label»', ['label' => \Illuminate\Support\Str::limit($contributions['latest']['record']['label'], 50)]) }}@endif</span>@endif.
                 @endif
                 <span class="hidden sm:inline">
                     @if($contributions['waiting'])
-                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ trans_choice(':count دادۀ ماشینی در «:title» منتظر پاسخ شماست.', $contributions['waiting'], ['count' => Num::num($contributions['waiting']), 'title' => config('contributions.review_title')]) }}</a>
+                        <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ trans_choice(':count دادۀ ماشینی در «:title» منتظر پاسخ شماست.', $contributions['waiting'], ['count' => Num::num($contributions['waiting']), 'title' => __(config('contributions.review_title'))]) }}</a>
                     @else
                         {{ __('با پیشنهاد اصلاح در صفحۀ هر نسخه یا اثر، در درستی داده‌ها سهیم شوید.') }}
                     @endif

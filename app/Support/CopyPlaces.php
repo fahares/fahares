@@ -52,7 +52,11 @@ class CopyPlaces
     /** «کشور» or «ناحیه», for a region's label. */
     public static function regionKind(?string $region): ?string
     {
-        return ['country' => 'کشور', 'region' => 'ناحیه'][self::regions()[$region]['kind'] ?? ''] ?? null;
+        return match (self::regions()[$region]['kind'] ?? '') {
+            'country' => __('کشور'),
+            'region' => __('ناحیه'),
+            default => null,
+        };
     }
 
     /** The place of a list whose name, or another name of it, comes first in the text as a whole word. */

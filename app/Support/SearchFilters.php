@@ -45,6 +45,7 @@ class SearchFilters
         'sources' => ['source_id', 'volume'],
     ];
 
+    /** Translated where shown (SearchController::filterOptions, chips); keys go to the index @i18n */
     public const WORK_FORMS = [
         'translation' => 'ترجمه',
         'selection' => 'گزیده و تلخیص',
@@ -57,6 +58,7 @@ class SearchFilters
         'lecture_notes' => 'تقریرات',
     ];
 
+    /** @i18n */
     public const FLAGS = [
         'is_autograph' => 'دستخط مؤلف',
         'is_illuminated' => 'مذهّب (تذهیب و سرلوح)',
@@ -70,6 +72,7 @@ class SearchFilters
         'corrected_by_author' => 'مقابله یا تصحیح به دست مؤلف',
     ];
 
+    /** @i18n */
     public const ROLES = [
         'author' => 'پدیدآور',
         'scribe' => 'کاتب',
@@ -228,7 +231,7 @@ class SearchFilters
     /** The labels of the fields whose matches were cut at FieldTerms::CAP */
     public function broadFields(): array
     {
-        return array_map(fn ($f) => \App\Http\Controllers\SearchController::FIELD_SCOPES[$this->type][$f][0], $this->fieldMatches()['broad'] ?? []);
+        return array_map(fn ($f) => __(\App\Http\Controllers\SearchController::FIELD_SCOPES[$this->type][$f][0]), $this->fieldMatches()['broad'] ?? []);
     }
 
     /** The table column of the tab's own id */
@@ -428,33 +431,34 @@ class SearchFilters
      */
     public function active(): array
     {
-        $fa = fn ($v) => Fa::digits($v);
+        $fa = fn ($v) => Num::digits($v);
         $chips = [];
         foreach ($this->values as $param => $value) {
             $label = match ($param) {
-                'work_id' => 'نسخه‌های اثر: ' . $this->work->primary_title,
-                'scribe_id' => 'کتابت ' . $this->person->name,
-                'author_id' => ($this->type === 'manuscripts' ? 'نسخه‌های آثار ' : 'آثار ') . $this->author->name,
-                'subject_id' => 'موضوع: ' . ($this->subject->title ?: $this->subject->name) . ($this->subject->children->isNotEmpty() ? ' (با زیرموضوع‌ها)' : ''),
-                'language_id' => 'زبان: ' . $this->language->name,
+                'work_id' => __('نسخه‌های اثر: :name', ['name' => $this->work->primary_title]),
+                'scribe_id' => __('کتابت :name', ['name' => $this->person->name]),
+                'author_id' => __($this->type === 'manuscripts' ? 'نسخه‌های آثار :name' : 'آثار :name', ['name' => $this->author->name]),
+                'subject_id' => __($this->subject->children->isNotEmpty() ? 'موضوع: :name (با زیرموضوع‌ها)' : 'موضوع: :name', ['name' => $this->subject->title ?: $this->subject->name]),
+                'language_id' => __('زبان: :name', ['name' => $this->language->name]),
                 'library_id' => null,
-                'city' => 'شهر کتابخانه: ' . $value,
-                'script_id' => 'خط: ' . $this->script->name,
-                'copy_city' => 'محل کتابت: ' . $value,
-                'facsimile' => $value === '1' ? 'فقط عکسی' : 'فقط اصل (بی عکسی)',
-                'work_form' => 'قالب: ' . self::WORK_FORMS[$value],
-                'source_id' => ($this->type === 'sources' ? 'در ' : 'یادشده در ') . ($this->source->short_name ?: $this->source->title),
-                'volume' => 'جلد ' . $fa($value),
-                'has_autograph' => 'دارای دستخط مؤلف',
-                'estimates' => $this->type === 'authors' ? 'با سدۀ فعالیت (تخمینی)' : 'با تاریخ‌های تخمینی تألیف',
+                'city' => __('شهر کتابخانه: :name', ['name' => $value]),
+                'script_id' => __('خط: :name', ['name' => $this->script->name]),
+                'copy_city' => __('محل کتابت: :name', ['name' => $value]),
+                'facsimile' => __($value === '1' ? 'فقط عکسی' : 'فقط اصل (بی عکسی)'),
+                'work_form' => __('قالب: :name', ['name' => __(self::WORK_FORMS[$value])]),
+                'source_id' => __($this->type === 'sources' ? 'در :name' : 'یادشده در :name', ['name' => $this->source->short_name ?: $this->source->title]),
+                'volume' => __('جلد :n', ['n' => $fa($value)]),
+                'has_autograph' => __('دارای دستخط مؤلف'),
+                'estimates' => __($this->type === 'authors' ? 'با سدۀ فعالیت (تخمینی)' : 'با تاریخ‌های تخمینی تألیف'),
                 // «فهرست مرعشی ج ۳»; a book in one volume, by its title alone
-                'source_volume_id' => 'در فهرست: ' . ($this->sourceVolume->source->short_name ?: $this->sourceVolume->source->title)
-                    . ($this->sourceVolume->source->volumes_count === 1 ? '' : ' ج ' . $fa($this->sourceVolume->volume_number)),
-                'role' => ($this->type === 'scribes' || $value === 'scribe' ? 'همچنین ' : 'نقش: ') . self::ROLES[$value],
-                'death_century' => 'سدۀ ' . $fa($value) . ' (وفات)',
-                'life_city' => 'شهر زندگی: ' . $value,
-                'life_kind' => 'نوع دوره: ' . \App\Models\PersonPeriod::KINDS[$value],
-                'century' => 'سدۀ ' . $fa($value) . match ($this->type) { 'works' => ' (تألیف یا وفات مؤلف)', 'authors' => ' (زندگی)', default => ' (کتابت)' },
+                'source_volume_id' => $this->sourceVolume->source->volumes_count === 1
+                    ? __('در فهرست: :name', ['name' => $this->sourceVolume->source->short_name ?: $this->sourceVolume->source->title])
+                    : __('در فهرست: :name ج :n', ['name' => $this->sourceVolume->source->short_name ?: $this->sourceVolume->source->title, 'n' => $fa($this->sourceVolume->volume_number)]),
+                'role' => __($this->type === 'scribes' || $value === 'scribe' ? 'همچنین :role' : 'نقش: :role', ['role' => __(self::ROLES[$value])]),
+                'death_century' => __('سدۀ :n (وفات)', ['n' => $fa($value)]),
+                'life_city' => __('شهر زندگی: :name', ['name' => $value]),
+                'life_kind' => __('نوع دوره: :name', ['name' => __(\App\Models\PersonPeriod::KINDS[$value])]),
+                'century' => __(match ($this->type) { 'works' => 'سدۀ :n (تألیف یا وفات مؤلف)', 'authors' => 'سدۀ :n (زندگی)', default => 'سدۀ :n (کتابت)' }, ['n' => $fa($value)]),
                 default => null,
             };
             if ($label) {
@@ -462,31 +466,37 @@ class SearchFilters
             }
             if ($param === 'library_id') {
                 foreach ($this->libraries as $lib) {
-                    $chips[] = ['کتابخانه: ' . $lib->short_name . ($lib->city ? '، ' . $lib->city : ''), ['library_id' => array_values(array_diff($value, [$lib->id]))]];
+                    $chips[] = [__($lib->city ? 'کتابخانه: :name، :city' : 'کتابخانه: :name', ['name' => $lib->short_name, 'city' => $lib->city]), ['library_id' => array_values(array_diff($value, [$lib->id]))]];
                 }
             }
             if ($param === 'fields') {
                 // «کاتب: محمد», each removed alone
                 foreach ($value as $field => $term) {
-                    $chips[] = [\App\Http\Controllers\SearchController::FIELD_SCOPES[$this->type][$field][0] . ': ' . $term, ['f' => array_diff_key($value, [$field => 1])]];
+                    $chips[] = [__(':field: :term', ['field' => __(\App\Http\Controllers\SearchController::FIELD_SCOPES[$this->type][$field][0]), 'term' => $term]), ['f' => array_diff_key($value, [$field => 1])]];
                 }
             }
             if ($param === 'flags') {
                 foreach ($value as $flag) {
-                    $chips[] = [self::FLAGS[$flag], ['flags' => array_values(array_diff($value, [$flag]))]];
+                    $chips[] = [__(self::FLAGS[$flag]), ['flags' => array_values(array_diff($value, [$flag]))]];
                 }
             }
             if ($param === 'note_types') {
                 foreach ($value as $noteType) {
-                    $chips[] = ['یادداشت: ' . ManuscriptNote::TYPES[$noteType], ['note_types' => array_values(array_diff($value, [$noteType]))]];
+                    $chips[] = [__('یادداشت: :name', ['name' => __(ManuscriptNote::TYPES[$noteType])]), ['note_types' => array_values(array_diff($value, [$noteType]))]];
                 }
             }
         }
+        // @i18n
         foreach ([['year_from', 'year_to', 'سال'], ['folios_from', 'folios_to', 'برگ']] as [$fromKey, $toKey, $noun]) {
             $from = $this->get($fromKey);
             $to = $this->get($toKey);
             if ($from !== null || $to !== null) {
-                $chips[] = [$noun . ': ' . ($from !== null ? 'از ' . $fa($from) . ' ' : '') . ($to !== null ? 'تا ' . $fa($to) : ''), [$fromKey, $toKey]];
+                $range = match (true) {
+                    $from !== null && $to !== null => __('از :from تا :to', ['from' => $fa($from), 'to' => $fa($to)]),
+                    $from !== null => __('از :from', ['from' => $fa($from)]),
+                    default => __('تا :to', ['to' => $fa($to)]),
+                };
+                $chips[] = [__(':noun: :range', ['noun' => __($noun), 'range' => $range]), [$fromKey, $toKey]];
             }
         }
 

@@ -69,7 +69,9 @@ return [
     // differs between copies of the data; the other filters take their value as the query string does. `topic` is the
     // page the link opens (the page the reader is on when it is left out). A preset whose records are missing or
     // whose scope holds fewer copies than preset_min_copies is not shown (InsightsPresets).
+    // The label and note are translated where shown (InsightsPresets keeps them Persian in the cache).
     'preset_min_copies' => 50,
+    // @i18n label, note
     'presets' => [
         ['label' => 'هرات در سدۀ ۹', 'topic' => 'time', 'scope' => ['copy_city' => 'هرات', 'century' => '9'],
             'note' => 'کتابت در پایتخت تیموریان: خط زمانی دهه‌ها، اوج و فرود آن را کنار نوار حکومت‌ها نشان می‌دهد.'],
@@ -174,6 +176,8 @@ return [
     // The topic pages of the statistics (backlog item 153, step 14.263): /insights is the hub, /insights/{slug} a
     // topic. `charts` are the files of resources/views/insights/charts in the order shown; two in one array sit
     // side by side. The id of a chart's section is its file name, so an old link /insights#places finds its page.
+    // The name, title and lead are translated where shown.
+    // @i18n name, title, lead
     'topics' => [
         'time' => [
             'name' => 'زمان',
