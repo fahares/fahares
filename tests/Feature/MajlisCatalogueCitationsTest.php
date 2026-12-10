@@ -91,4 +91,29 @@ class MajlisCatalogueCitationsTest extends TestCase
         $this->assertSame([['films-test', 1, 682]], $cites('(ذریعه ۱۸: ۳۳۴ ـ فیلمها ۶۸۲:۱)'));
         $this->assertSame([['films-test', 1, 682]], $cites('(فیلمها ۱: ۶۸۲)'));
     }
+
+    /**
+     * Steps 14.610 and 14.612: Rawdat al-jannat's «ريحانة الادب 79:5» and the Damghan catalogue's «مرعشی٧٦/١», page
+     * before volume.
+     */
+    public function test_rawdat_and_damghan_read_page_before_volume()
+    {
+        $rawdat = Source::create(['code' => 'rawdat-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'روضات']);
+        $damghan = Source::create(['code' => 'damghan-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست دامغان']);
+        $rayhana = Source::firstOrCreate(['code' => 'rayhana'], ['kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'ریحانة الادب', 'volumes_count' => 8]);
+        $marashi = Source::create(['code' => 'marashi-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مرعشی', 'volumes_count' => 38]);
+        SourceVolume::create(['source_id' => $marashi->id, 'volume_number' => 1, 'page_first' => 17, 'page_last' => 431]);
+        SourceCitationForm::create(['cited_source_id' => $rayhana->id, 'citing_source_id' => $rawdat->id, 'context' => 'page_text',
+            'names' => ['ريحانة الادب'], 'options' => ['volumes' => 8, 'pairs_after_name' => true]]);
+        SourceCitationForm::create(['cited_source_id' => $marashi->id, 'citing_source_id' => $damghan->id, 'context' => 'page_text',
+            'names' => ['مرعشی', 'فهرست مرعشی'], 'options' => ['volumes' => 38, 'pairs_after_name' => true, 'pairs_by_fit' => true]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text, string $citing) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, $citing), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['rayhana', 5, 79]], $cites('ريحانة الادب 79:5', 'rawdat-test'));
+        $this->assertSame([['marashi-test', 1, 76]], $cites('[مرعشی٧٦/١؛ التراث العربی١٥١/١]', 'damghan-test'));
+        $this->assertSame([], $cites('[مرعشی٧٦/١]', 'rawdat-test'));
+    }
 }

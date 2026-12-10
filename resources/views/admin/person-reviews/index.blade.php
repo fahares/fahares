@@ -198,6 +198,10 @@
                         <textarea name="note" rows="1" placeholder="یادداشت (اختیاری)" aria-label="یادداشت" class="admin-field w-full"></textarea>
                         <div class="flex flex-wrap gap-2 text-xs">
                             <button type="submit" class="px-3.5 py-2 rounded-sm border border-cinnabar bg-cinnabar text-on-cinnabar font-semibold hover:opacity-90 cursor-pointer">ادغام رکوردهای علامت‌خورده</button>
+                            {{-- the same merge, field by field (backlog item 100) --}}
+                            <button type="button" data-compare-merge="{{ route('admin.people.merge', ['person_review' => $review->id]) }}"
+                                    onclick="const f = this.form, u = new URL(this.dataset.compareMerge); f.querySelectorAll('[name=&quot;merge_ids[]&quot;]:checked').forEach(c => u.searchParams.append('merge_ids[]', c.value)); const t = f.querySelector('[name=&quot;target_id&quot;]:checked'); t && u.searchParams.set('target_id', t.value); location.href = u"
+                                    class="px-3.5 py-2 rounded-sm border border-line-strong bg-surface text-ink font-semibold hover:border-cinnabar hover:text-cinnabar cursor-pointer" title="هر رکورد علامت‌خورده با جدول مقایسۀ فیلدها، یکی‌یکی">مقایسه و ادغام</button>
                             <button type="submit" formaction="{{ route('admin.person-reviews.status', $review) }}" name="status" value="distinct" class="px-3.5 py-2 rounded-sm border border-line-strong bg-surface text-ink font-semibold hover:border-cinnabar hover:text-cinnabar cursor-pointer">چند نفرند، جدا بمانند</button>
                             <button type="submit" formaction="{{ route('admin.person-reviews.status', $review) }}" name="status" value="deferred" class="px-3.5 py-2 rounded-sm text-muted hover:text-cinnabar cursor-pointer">بعداً</button>
                         </div>

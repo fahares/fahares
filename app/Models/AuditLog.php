@@ -24,6 +24,9 @@ class AuditLog extends Model
         'verify' => 'تأیید پیشنهاد',
         'bulk_verify' => 'تأیید گروهی',
         'review' => 'داوری',
+        'approve' => 'تأیید',
+        'reject' => 'رد',
+        'decide' => 'تصمیم داوری',
         'reopen' => 'بازگشایی',
         'suggestion_edit' => 'ویرایش پیشنهاد به دست پیشنهاددهنده',
         'suggestion_retract' => 'پس گرفتن پیشنهاد',
@@ -67,10 +70,74 @@ class AuditLog extends Model
         User::class => 'کاربر',
         MessageTemplate::class => 'قالب پیام',
         Role::class => 'نقش',
+        // The review queues whose decisions are logged (step 14.611)
+        Claim::class => 'ادعای منبع',
+        TextCorrection::class => 'اصلاح متن منبع',
+        Note::class => 'یادداشت عمومی',
+        TextLink::class => 'پیوند خواننده',
+        PersonReview::class => 'بررسی شخص',
+        WorkEntryLink::class => 'پیوند اثر و مدخل',
+        PersonPeriod::class => 'دورۀ زندگی',
         // Operations of the system page, logged without a model
         'System' => 'سامانه',
         'Meilisearch' => 'نمایۀ جست‌وجو',
     ];
+
+    /**
+     * The reviewers' decisions, for «فعالیت کاربران» and the audit log's filter (step 14.611): per kind, its actions,
+     * and the statuses of a catalogue match's `review`, which holds its decision in its values.
+     */
+    public const DECISIONS = [
+        'approved' => [['verify', 'bulk_verify', 'approve'], [SourceEntry::STATUS_VERIFIED]],
+        'rejected' => [['reject'], [SourceEntry::STATUS_REJECTED]],
+        'decided' => [['decide'], null],
+        'reopened' => [['reopen', 'rollback_review', 'rollback_verify', 'rollback_bulk_verify'], []],
+    ];
+
+    /** The Persian names of the kinds of decision */
+    public const DECISION_LABELS = ['approved' => 'تأیید', 'rejected' => 'رد', 'decided' => 'تصمیم دیگر', 'reopened' => 'بازگشایی'];
+
+    /** The work of the command line and of the corpus refreshes, which no user did */
+    public const SYSTEM_ACTIONS = ['corpus_update'];
+
+    /** One kind of decision (a key of DECISIONS), or every decision for 'all'. */
+    public function scopeDecision($query, string $kind)
+    {
+        $kinds = $kind === 'all' ? array_keys(self::DECISIONS) : [$kind];
+
+        return $query->where(function ($q) use ($kinds) {
+            foreach ($kinds as $k) {
+                [$actions, $reviewStatuses] = self::DECISIONS[$k] ?? [[], []];
+                $q->orWhereIn('action', $actions ?: ['']);
+                if ($reviewStatuses === null) {
+                    // a `review` whose status is neither a match's verification nor its rejection (a copy's «kept»)
+                    $q->orWhere(fn ($r) => $r->where('action', 'review')
+                        ->whereNotIn('new_values->status', [SourceEntry::STATUS_VERIFIED, SourceEntry::STATUS_REJECTED]));
+                } elseif ($reviewStatuses) {
+                    $q->orWhere(fn ($r) => $r->where('action', 'review')->whereIn('new_values->status', $reviewStatuses));
+                }
+            }
+        });
+    }
+
+    /** The kind of decision this log is (a key of DECISIONS), or null for a change that is no decision. */
+    public function decisionKind(): ?string
+    {
+        if ($this->action === 'review') {
+            return match ($this->new_values['status'] ?? null) {
+                SourceEntry::STATUS_VERIFIED => 'approved',
+                SourceEntry::STATUS_REJECTED => 'rejected',
+                default => 'decided',
+            };
+        }
+        foreach (self::DECISIONS as $kind => [$actions]) {
+            if (in_array($this->action, $actions, true)) {
+                return $kind;
+            }
+        }
+
+        return null;
+    }
 
     protected function casts(): array
     {
@@ -88,6 +155,19 @@ class AuditLog extends Model
         }
 
         return self::ACTION_LABELS[$this->action] ?? $this->action;
+    }
+
+    /** Where the record of the log is read: a suggestion in the panel, a work, copy, person or library on the site. */
+    public function recordUrl(): ?string
+    {
+        $permalink = [Work::class => 'works.permalink', Manuscript::class => 'manuscripts.permalink',
+            Person::class => 'people.permalink', Library::class => 'libraries.permalink'][$this->auditable_type] ?? null;
+
+        return match (true) {
+            $this->auditable_type === FieldSuggestion::class => route('admin.suggestions.show', $this->auditable_id),
+            $permalink !== null => route($permalink, $this->auditable_id),
+            default => null,
+        };
     }
 
     public function typeLabel(): string

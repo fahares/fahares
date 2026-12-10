@@ -18040,6 +18040,56 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
 - **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).
 
+### گام ۱۴.۶۰۹: vHMML، مرکز اسعاف نشاشیبی قدس
+- **کتابخانه:** repository 185، `nashashibi`، با نام «مرکز اسعاف نشاشیبی» در شهر قدس و کشور فلسطین (`ps-jerusalem-nashashibi-center`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `nashashibi` را هم دارد.
+- **`latin-titles-nashashibi-fa.tsv`:** ۶۴ ردیف، این بار بی زیرعامل نوشته شد. ۸ ردیف عنوان اثرند، از جمله «حاشیة علی شرح الاشمونی» صبان، «شرح الورقات» محلی و «رسالة الانوار» و «کتاب الخلوة» ابن عربی. ۵۶ ردیف توصیف‌اند.
+- **تطبیق:**
+  - ۳۱۱ نسخه موجود: ۱۵۱ با کلید Fihrist، ۶۶ با عنوان و مؤلف، ۳۸ دستی، ۳۰ تنها با عنوان، ۲۰ با واژه‌ها و ۶ با روش‌های دیگر.
+  - ۶۳۴ نسخه تازه: ۵۰۳ بی‌همتا، ۶۱ بی‌عنوان عربی، ۳۷ با مؤلف دیگر، ۲۷ چندنامزدی و ۶ دستی.
+- **`overrides-nashashibi.tsv` (۴۴ تصمیم):**
+  - **کلید و قاعده:** ۳۲ سطر، که این بار خود بازبینی شد. ۶ جداسازی از آن آمد.
+  - **عنوان نزدیک و مؤلف دیگر:** ۲۹۳ و ۶۹ سطر. زیرعامل Sonnet ۳۸ پیشنهاد داد، و همه پذیرفته شدند.
+  - دو اثرِ پذیرفته‌شده را خود ورود آل بدیری ساخته است («مشرقة الانوار» و «اعراب المنظومة» ابن بدیر). این دو با `via_copy` به نسخۀ آل بدیری می‌رسند.
+- **`tools/review.py`:** همان فهرست‌های بازبینی پیشین (`keys`، `authors`) است، که این بار در خود پوشۀ منبع نگه داشته شد. پوشۀ موقت این نشست یک بار پاک شده بود.
+- **تمرین:**
+  - همۀ ۴۴ تصمیم با روش `override` آمدند. نگهبان `build_import.py` هیچ slug محلی نیافت.
+  - `--undo` آثار را از ۹۱٬۲۱۸ به ۹۰٬۵۹۰ و کتابخانه‌ها را از ۴۴۳ به ۴۴۲ برگرداند. ورود دوباره یکسان بود.
+  - ۵۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از آل بدیری: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-nashashibi.json`.
+
+### گام ۱۴.۶۱۰: شکل‌های ارجاع روضات الجنات
+- **داده:** [citation_forms_rawdat_step14_610.php](../database/data/citation_forms_rawdat_step14_610.php) سه شکل `page_text` می‌سازد که روضات ارجاع‌دهنده است، برای rayhana، tadhkirat-huffaz و durar-kamina، با `{volumes, pairs_after_name}`.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_rawdat_and_damghan_read_page_before_volume`.
+
+### گام ۱۴.۶۱۱: `ReviewDecisions` و صفحۀ «فعالیت کاربران»
+- **`App\Observers\ReviewDecisions`:** در `AppServiceProvider` روی هر مدلِ `MODELS` ثبت می‌شود. برای هر مدل ستون وضعیت، ستون داور (`reviewed_by` یا `decided_by`، و برای `PersonPeriod` هیچ) و نقشۀ وضعیت به کنش تعریف شده است. در `updated`، اگر کاربری وارد شده باشد و ستون وضعیت عوض شده باشد، یک ردیف `AuditLog` با `old_values = {status}` و `new_values = {status, یادداشت‌ها}` می‌نویسد. یادداشت‌ها `public_note`، `admin_notes`، `review_note` و `note` هستند، هرکدام که عوض شده باشد.
+  - کنش‌ها `approve`، `reject`، `decide` و `reopen` هستند.
+  - شرط‌ها: تصمیم باید ستون داور را به همان کاربر رسانده باشد. `reopen` از این شرط معاف است.
+  - `FieldSuggestion` فقط `rejected` را ثبت می‌کند، چون تأیید آن `verify` است و بازگشایی‌اش در مسیر خودش ثبت می‌شود. ردی که `resolution.collective` دارد (`CollectiveReview::settle`) ثبت نمی‌شود.
+  - `SourceEntry` همچنان `review`/`rollback_review` خودش را دارد.
+- **`AuditLog`:**
+  - برچسب‌های تازه در `ACTION_LABELS` و `TYPE_LABELS` برای هفت مدل صف.
+  - `DECISIONS` و `DECISION_LABELS` نوع‌های `approved`، `rejected`، `decided` و `reopened` را تعریف می‌کنند، و `review` بر پایۀ `new_values->status` دسته‌بندی می‌شود.
+  - `scopeDecision($kind|'all')`، `decisionKind()`، `SYSTEM_ACTIONS = ['corpus_update']` و `recordUrl()`.
+- **`AuditLogController::index`:** پارامترهای `user` (شناسه، `people` یا `system`)، `period` (روز، از `PERIODS`) و `decision`. `actors()` کاربرانی است که در لاگ ردیف دارند. برگۀ «رد» هم افزوده شد.
+- **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
+- **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
+- **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
+
+### گام ۱۴.۶۱۲: شکل‌های ارجاع فهرست دامغان و نام‌های منزوی در فهرست گلپایگانی
+- **داده:** [citation_forms_damghan_golpaygani_step14_612.php](../database/data/citation_forms_damghan_golpaygani_step14_612.php) این کارها را می‌کند:
+  - دو شکل `page_text` با `pairs_by_fit` برای catalogue-8ebe2ad8f35a، به مرعشی (catalogue-4c7c0fc2e037) و قزوین (catalogue-0305e021af80)؛
+  - چهار نام با ویرگول به شکل monzavi-nuskhe فهرست catalogue-d0b9646d3e36 می‌افزاید.
+- **پیوند:** ارجاع «plain» در `link-coverage` با تصویر جلد در صفحه، پیوند نمایشگر می‌شود (`PrintedPage`، گام ۱۴.۵۰۵).
+- **آزمون:** همان آزمون گام ۱۴.۶۱۰.
+
+### گام ۱۴.۶۱۳: بریدن نشان پیش از ارجاع‌هایش
+- **کد:**
+  - `PrintedPage::pieces` نشان (به‌جز نشان `catalogue`) را در `citationsAt()` می‌بُرد: در «(» یا «[» پیش از نخستین ارجاعی که `BibliographyLinks::inProse` در نوشتۀ نشان می‌خواند، و اگر چنین نشانه‌ای نباشد، در جای خودِ ارجاع.
+  - نشان بریده نمی‌شود اگر نوشته‌ای پیش از بُرش نماند، یا اگر باقی سطر به‌تنهایی ارجاعی نخواند.
+  - تکۀ پس از بُرش `work` همان نشان را می‌گیرد.
+- **آزمون:** `SourcePageViewTest::test_a_marked_line_leaves_its_citations_out_of_the_mark`.
+
 ### گام ۱۴.۶۱۴: قالب‌های حساب و میز کار
 
 - **جمله در جاوااسکریپت:** `'{{ __('یادداشت داور: :note') }}'.replace(':note', () => value)`. جایگزین تابعی است تا `$&` در متن کاربر الگو شمرده نشود.
@@ -18050,3 +18100,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`GuestSuggestionLinker::message()`:** `trans_choice` و رقم با `Num::num`.
 - **ادغام ترجمه‌ها:** هر زیرعامل پروندۀ JSON خودش را نوشت؛ هنگام یکی کردن، ده کلیدی که از پیش عربی داشتند مقدار پیشین را نگه داشتند.
 - **`CLAUDE.md`:** فهرست قالب‌های معاف برداشته شد؛ همۀ قالب‌های عمومی بسته‌اند.
+
+### گام ۱۴.۶۱۵: `person_review` در `admin.people.merge`، و `merges:lost-values`
+- **`PersonController::merge`:**
+  - با `person_review`، `merge_ids[]` و `target_id` (مورد باز `duplicate`)، `reviewMerge()` رکوردهای علامت‌خوردۀ مانده را می‌یابد. در GET، نخستین آن‌ها شخص تکراری است.
+  - در POST، ادغام با `['reason' => 'person review', 'review_id' => …]` و `keepPrintedNames` انجام می‌شود. سپس به رکورد بعدی برمی‌گردد، یا اگر رکوردی نمانده، `PersonReviewController::decide($review, 'merged', …)` را صدا می‌زند. ‏`decide` اکنون public است.
+- **صف هم‌نام‌ها:** دکمۀ `data-compare-merge` نشانی را از تیک‌ها و رکورد اصلی فرم می‌سازد.
+- **`merges:lost-values {--type=} {--since=} {--csv=} {--limit=}`:**
+  - `source_snapshot` لاگ `merge` با `setRawAttributes` به مدل بی‌ذخیره برمی‌گردد. ‏`MergeComparison::rows` آن را با رکورد ماندنی کنونی می‌سنجد.
+  - نام، بله/خیر، فهرست و نقشه کنار گذاشته می‌شوند، و آوانگاری شخص هم، چون با نام می‌رود.
+  - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
+  - ردیف‌ها نوع `empty` یا `conflict` دارند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).

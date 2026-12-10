@@ -440,6 +440,37 @@ class SourcePageViewTest extends TestCase
         $this->assertSame(3, collect(\App\Support\PrintedPage::pieces($block))->last()['work']);
     }
 
+    /**
+     * Step 14.613: a treatise's line in Malek's collections is marked to its end, citations and all; the mark stops at
+     * the «(» before them, and they are linked as the rest of the text is.
+     */
+    public function test_a_marked_line_leaves_its_citations_out_of_the_mark()
+    {
+        $malek = Source::create(['code' => 'malek-marks', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست ملک']);
+        $films = Source::create(['code' => 'films-marks', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست فیلمها', 'volumes_count' => 3]);
+        SourceVolume::create(['source_id' => $films->id, 'volume_number' => 1, 'facsimile_code' => 'films-img', 'page_first' => 1, 'page_last' => 800]);
+        \App\Models\SourceCitationForm::create(['cited_source_id' => $films->id, 'citing_source_id' => $malek->id, 'context' => 'page_text',
+            'names' => ['فیلمها'], 'options' => ['volumes' => 3, 'pairs_after_name' => true, 'pairs_by_fit' => true]]);
+        \App\Sources\CitationForms::forget();
+        BibliographyLinks::forget();
+        \App\Support\PrintedPage::citing('malek-marks');
+        try {
+            $line = '۱ـ لغزالزبدة از شیخ بهائی. ( فیلمها ۶۸۲:۱) .';
+            $block = ['text' => "مجموعه\n{$line}\n۲ـ رساله بی ارجاع", 'work' => 1, 'marks' => [
+                ['at' => 7, 'length' => mb_strlen($line), 'url' => '/w/7', 'kind' => 'work', 'title' => 'لغز الزبدة', 'work' => 7],
+                ['at' => 8 + mb_strlen($line), 'length' => 17, 'url' => '/w/8', 'kind' => 'work', 'title' => 'رساله', 'work' => 8],
+            ]];
+            $pieces = \App\Support\PrintedPage::pieces($block);
+            $this->assertSame(['مجموعه' . "\n", '۱ـ لغزالزبدة از شیخ بهائی. ', '( فیلمها ۶۸۲:۱) .', "\n", '۲ـ رساله بی ارجاع'], array_column($pieces, 'text'));
+            $this->assertSame('/w/7', $pieces[1]['url']);
+            $this->assertSame(7, $pieces[2]['work']);
+            $this->assertArrayNotHasKey('url', $pieces[2]);
+            $this->assertStringContainsString('book-sheet__cite', (string) \App\Support\PrintedPage::text($pieces[2]['text'], null, 7));
+        } finally {
+            \App\Support\PrintedPage::citing(null);
+        }
+    }
+
     public function test_al_dharias_author_mark_links_the_works_author_when_it_names_him()
     {
         $source = Source::create(['code' => 'dharia-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'الذریعة']);

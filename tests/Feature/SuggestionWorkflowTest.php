@@ -1156,7 +1156,10 @@ class SuggestionWorkflowTest extends TestCase
         $this->assertSame('pending', $s->status);
         $this->assertNull($s->public_note);
         $this->assertNull($s->reviewed_at);
-        $this->assertSame('rejected', AuditLog::where('auditable_type', FieldSuggestion::class)->where('auditable_id', $s->id)->sole()->old_values['status']);
+        // the rejection, then its reopen (step 14.611: a rejection is logged too)
+        $logs = AuditLog::where('auditable_type', FieldSuggestion::class)->where('auditable_id', $s->id)->orderBy('id')->get();
+        $this->assertSame(['reject', 'reopen'], $logs->pluck('action')->all());
+        $this->assertSame('rejected', $logs[1]->old_values['status']);
 
         // Reviewed again, now approved
         $this->approve($s, ['applied_value' => 'هرات', 'outcome' => 'adopt'])->assertRedirect('/admin/suggestions');
