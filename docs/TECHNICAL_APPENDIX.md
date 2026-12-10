@@ -18112,3 +18112,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
   - ردیف‌ها نوع `empty` یا `conflict` دارند.
 - **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
+
+### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
+
+- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
+- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
+- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
+- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
+- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
+- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
+- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
+- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
