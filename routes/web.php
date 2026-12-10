@@ -251,6 +251,9 @@ Route::middleware('auth')->group(function () {
     // a reader's links from pieces of a source's text to records (step 14.591, backlog item 119)
     Route::post('/my/text-links', [\App\Http\Controllers\TextLinksController::class, 'store'])->middleware('throttle:30,1')->name('text-links.store');
     Route::delete('/my/text-links/{link}', [\App\Http\Controllers\TextLinksController::class, 'destroy'])->middleware('throttle:60,1')->name('text-links.destroy');
+    // a reader's correction of a source's text (step 14.598, backlog item 131)
+    Route::post('/my/text-corrections', [\App\Http\Controllers\TextCorrectionsController::class, 'store'])->middleware('throttle:30,1')->name('text-corrections.store');
+    Route::delete('/my/text-corrections/{correction}', [\App\Http\Controllers\TextCorrectionsController::class, 'destroy'])->middleware('throttle:60,1')->name('text-corrections.destroy');
     Route::patch('/my/desk/notes/{note}/links/{link}/anchor', [\App\Http\Controllers\NotesController::class, 'reanchor'])->middleware('throttle:60,1')->name('desk.notes.reanchor');
     Route::delete('/my/desk/notes/{note}/links/{link}', [\App\Http\Controllers\NotesController::class, 'unlink'])->middleware('throttle:60,1')->name('desk.notes.unlink');
     Route::get('/settings/profile', [ProfileController::class, 'show'])->name('profile');
@@ -475,6 +478,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/text-links', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'index'])->name('text-links.index');
         Route::post('/text-links/{link}/review', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'review'])->name('text-links.review');
         Route::post('/notes/{note}/suggest', [\App\Http\Controllers\Admin\NoteReviewController::class, 'suggest'])->name('notes.suggest');
+    });
+    // readers' corrections of the sources' text (step 14.598, backlog item 131)
+    Route::middleware('can:source_entries.edit')->group(function () {
+        Route::get('/text-corrections', [\App\Http\Controllers\Admin\TextCorrectionReviewController::class, 'index'])->name('text-corrections.index');
+        Route::post('/text-corrections/{correction}/review', [\App\Http\Controllers\Admin\TextCorrectionReviewController::class, 'review'])->name('text-corrections.review');
+        Route::post('/text-corrections/{correction}/revert', [\App\Http\Controllers\Admin\TextCorrectionReviewController::class, 'revert'])->name('text-corrections.revert');
     });
 
     // A work's author named only by the catalogue, and the one person it may be (step 14.17)
