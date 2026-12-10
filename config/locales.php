@@ -11,6 +11,8 @@
  *           (App\Support\LocalDate); the dates of the records are data and stay as they are
  * font    the interface font of the language, loaded from Google Fonts and put before the site's own (Vazirmatn):
  *         ['family' => its name, 'google' => its part of the css2 address]; left out, the site's font stays
+ * reads   the other languages its readers read without a note: a text in any other language is marked beside its
+ *         heading (App\Support\DataLang)
  * status  off: no address of it exists; beta: only staff and holders of the preview key see it, and it says noindex;
  *         public: open to everyone
  */
@@ -30,6 +32,7 @@ return [
             'digits' => 'persian',
             'thousands' => '٬',
             'calendar' => 'persian',
+            'reads' => ['ar', 'en', 'de', 'fr'],
             'status' => 'public',
         ],
         'ar' => [
@@ -41,6 +44,7 @@ return [
             'digits' => 'arabic-indic',
             'thousands' => '٬',
             'calendar' => 'gregorian',
+            'reads' => ['en', 'de', 'fr'],
             'font' => ['family' => 'Noto Sans Arabic', 'google' => 'Noto+Sans+Arabic:wght@300..900'],
             'status' => env('LOCALE_AR_STATUS', 'off'),
         ],

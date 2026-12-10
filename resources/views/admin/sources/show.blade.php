@@ -84,6 +84,13 @@
                         @endforeach
                     </select>
                 </x-admin.field>
+                <x-admin.field label="زبان منبع" for="language" error="language" hint="متن‌ها و توضیح‌های برگرفته از منبع در صفحۀ زبان دیگر با همین زبان نشان‌دار می‌شوند.">
+                    <select name="language" id="language" class="admin-field w-full">
+                        @foreach(\App\Support\DataLang::LANGUAGES as $key => $label)
+                            <option value="{{ $key }}" @selected(old('language', $source->language ?? 'fa') === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </x-admin.field>
                 <x-admin.field label="رتبه" for="rank" error="rank">
                     <input type="number" name="rank" id="rank" min="0" max="999" value="{{ old('rank', $source->rank) }}" required class="admin-field w-full" dir="ltr">
                 </x-admin.field>

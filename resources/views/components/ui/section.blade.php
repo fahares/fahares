@@ -1,4 +1,8 @@
-@props(['title', 'field' => null, 'count' => null])
+@props(['title', 'field' => null, 'count' => null, 'lang' => null])
+@php
+    // `lang`: the language of the section's data, which its own elements carry with @datalang (step 14.604)
+    $langLabel = \App\Support\DataLang::label($lang);
+@endphp
 
 {{-- A page section with a rubric heading; optional suggestion button and actions on the other side --}}
 {{-- .suggest-section: the heading's ✎ comes forward with the pointer anywhere on the section, not only on its heading --}}
@@ -14,6 +18,10 @@
                 <x-suggest.field :name="$field" />
             @endif
         </h2>
+        @if($langLabel)
+            {{-- the text below is data in another language, not a part left untranslated (step 14.604) --}}
+            <span class="text-[11px] text-muted border border-line px-1.5 py-0.5" data-text-language>{{ $langLabel }}</span>
+        @endif
         @isset($actions)
             <div class="flex flex-wrap items-center gap-2 text-xs">{{ $actions }}</div>
         @endisset

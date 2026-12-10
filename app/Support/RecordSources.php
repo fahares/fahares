@@ -28,6 +28,17 @@ class RecordSources
     }
 
     /**
+     * The language of the record's descriptions (step 14.604): that of the source the record was made from, its Fankha
+     * entry or, for a record of another catalogue, its entry there. A record without either is in the site's language.
+     */
+    public function language(): string
+    {
+        $entry = $this->primary() ?? $this->entries->first(fn (SourceEntry $e) => $e->source_id && $e->role === SourceEntry::ROLE_ENTRY && $e->origin === SourceEntry::ORIGIN_CATALOGUE);
+
+        return $entry?->source?->language ?: config('locales.default');
+    }
+
+    /**
      * The record's places in the sources for the side card, in the order of their sources' rank: every entry of a
      * registered source but the bibliography's, not rejected. No entry stands above another but by its source's rank.
      */

@@ -57,6 +57,7 @@ class AdminNav
                 ['label' => 'پیام به کاربران', 'route' => 'admin.messages.index', 'active' => 'admin.messages.*', 'can' => 'users.message',
                     'count' => fn () => \App\Models\MessageThread::where('kind', 'direct')->unreadByStaff()->count()],
                 ['label' => 'ماتریس دسترسی', 'route' => 'admin.roles.index', 'active' => 'admin.roles.*', 'can' => 'roles.manage'],
+                ['label' => 'فعالیت کاربران', 'route' => 'admin.activity.index', 'active' => 'admin.activity.*', 'can' => 'audit.view'],
                 ['label' => 'لاگ ممیزی', 'route' => 'admin.audit-logs.index', 'active' => 'admin.audit-logs.*', 'can' => 'audit.view'],
                 ['label' => 'آمار جست‌وجو', 'route' => 'admin.search-stats.index', 'active' => 'admin.search-stats.*', 'can' => 'search.stats'],
                 ['label' => 'آمار بازدید', 'route' => 'admin.visit-stats.index', 'active' => 'admin.visit-stats.*', 'can' => 'visits.stats'],
