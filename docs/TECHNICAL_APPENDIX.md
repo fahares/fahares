@@ -18222,3 +18222,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۲٬۱۳۸ به ۹۲٬۰۲۲ و کتابخانه‌ها را از ۴۴۹ به ۴۴۸ برگرداند. ورود دوباره یکسان بود.
   - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از هرر: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-markaz.json`.
+
+### گام ۱۴.۶۳۰: vHMML، سعیدآباد، بیت الحکمه و عیون علی التراث
+- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 2034، `saeedabad`، `pk-saeedabad-maktaba-aliya-ilmiya`: ۸۳ نسخه. ۲ ردیف عنوان و ۹ تصمیم دارد. `--undo` آثار را از ۹۲٬۱۸۲ به ۹۲٬۱۳۸ برگرداند.
+  - repository 1679، `hikmah`، `pk-karachi-bait-al-hikmah`: ۳۴ نسخه. ۲ ردیف عنوان و ۲ تصمیم دارد. `--undo` آثار را از ۹۲٬۲۰۲ به ۹۲٬۱۸۲ برگرداند.
+  - repository 2022، `eyes`، `ps-gaza-eyes-on-heritage`: ۴۲ نسخه. ۲ ردیف عنوان دارد و تصمیمی ندارد (`overrides-eyes.tsv` تنها سرسطر دارد). `--undo` آثار را از ۹۲٬۲۲۹ به ۹۲٬۲۰۲ برگرداند.
+- **ابزار تمرین:** اسکریپت `rehearse.sh <name> <slug>` در scratchpad هر بار همان شش اجرا و وارسی صفحه‌ها را انجام داد.
+- **تولید:** پس از `markaz`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{saeedabad,hikmah,eyes}.json`.
