@@ -17990,3 +17990,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `UserNotices::permissionsChanged()` خبر می‌دهد: `user.role_changed` به مدیران و `account.role` به خود کاربر.
 - **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
 - **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).
+
+### گام ۱۴.۶۱۵: `person_review` در `admin.people.merge`، و `merges:lost-values`
+- **`PersonController::merge`:**
+  - با `person_review`، `merge_ids[]` و `target_id` (مورد باز `duplicate`)، `reviewMerge()` رکوردهای علامت‌خوردۀ مانده را می‌یابد. در GET، نخستین آن‌ها شخص تکراری است.
+  - در POST، ادغام با `['reason' => 'person review', 'review_id' => …]` و `keepPrintedNames` انجام می‌شود. سپس به رکورد بعدی برمی‌گردد، یا اگر رکوردی نمانده، `PersonReviewController::decide($review, 'merged', …)` را صدا می‌زند. ‏`decide` اکنون public است.
+- **صف هم‌نام‌ها:** دکمۀ `data-compare-merge` نشانی را از تیک‌ها و رکورد اصلی فرم می‌سازد.
+- **`merges:lost-values {--type=} {--since=} {--csv=} {--limit=}`:**
+  - `source_snapshot` لاگ `merge` با `setRawAttributes` به مدل بی‌ذخیره برمی‌گردد. ‏`MergeComparison::rows` آن را با رکورد ماندنی کنونی می‌سنجد.
+  - نام، بله/خیر، فهرست و نقشه کنار گذاشته می‌شوند، و آوانگاری شخص هم، چون با نام می‌رود.
+  - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
+  - ردیف‌ها نوع `empty` یا `conflict` دارند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
