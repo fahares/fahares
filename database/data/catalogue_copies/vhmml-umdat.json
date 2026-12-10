@@ -1,0 +1,4049 @@
+{
+ "step": "14.636",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "in-lucknow-umdat-ul-ulama",
+  "name": "کتابخانۀ عمدة العلماء",
+  "city": "لکهنو",
+  "country": "هند",
+  "full_name": "کتابخانۀ عمدة العلماء، لکهنو"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 1",
+   "pages": 306,
+   "range": "3–304",
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله رب العالمین والصلوة والسلام علی سید رسله محمد خیر الاولین والاخرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829732",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829732,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829732",
+    "shelfmark": "MS 1",
+    "project": "UUL 00001",
+    "title": "Taz̲kirat al-ʻulamāʼ al-muḥaqqiqīn fī ās̲ār al-fuqahāʼ va al-muḥaddis̲īn. Part 2",
+    "title_ns": "تذکرة العلمآء المحققین فی اثار الفقهآء و المحدثین",
+    "author": "Ḥusaynī Raz̤avī ʻAẓīmʹābādī, Mahdī ibn Najaf ʻAlī, active 1847",
+    "author_ns": "حسینی رضوی عظیم آبادی، مهدی بن نجف علی",
+    "author_viaf": "https://viaf.org/viaf/296589323",
+    "author_lc": "https://id.loc.gov/authorities/names/no2013014893",
+    "uniform_title": "Ḥusaynī Raz̤avī ʻAẓīmʹābādī, Mahdī ibn Najaf ʻAlī, active 1847. Taz̲kirat al-ʻulamāʼ al-muḥaqqiqīn fī ās̲ār al-fuqahāʼ va al-muḥaddis̲īn",
+    "uniform_title_key": "11149",
+    "uniform_title_viaf": "https://viaf.org/viaf/5664178467160035190008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025139383",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حسینی رضوی عظیم آبادی، مهدی بن نجف علی",
+      "name": "Ḥusaynī Raz̤avī ʻAẓīmʹābādī, Mahdī ibn Najaf ʻAlī, active 1847",
+      "viaf": "https://viaf.org/viaf/296589323",
+      "lc": "https://id.loc.gov/authorities/names/no2013014893"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 3-304",
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Lives of the scholars</p>",
+    "part_notes": "<p>Copied with UUL 00002</p>",
+    "notes": "<p>Notes in Urdu dated 1 January 2001 CE, front cover, front flyleaf</p>",
+    "genres": [
+     "Biographies",
+     "Ṭabaqāt"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tazkerat-ol-olama-el-mohaqqeqin-fi-asar-el-foqaha-va-l-mohaddesin-v7-1777",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 2",
+   "pages": 292,
+   "range": "3–290",
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829733",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829733,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829733",
+    "shelfmark": "MS 2",
+    "project": "UUL 00002",
+    "title": "Taz̲kirat al-ʻulamāʼ al-muḥaqqiqīn fī ās̲ār al-fuqahāʼ va al-muḥaddis̲īn. Part 2",
+    "title_ns": "تذکرة العلماء المحققین",
+    "author": "Ḥusaynī Raz̤avī ʻAẓīmʹābādī, Mahdī ibn Najaf ʻAlī, active 1847",
+    "author_ns": "حسینی رضوی عظیم آبادی، مهدی بن نجف علی",
+    "author_viaf": "https://viaf.org/viaf/296589323",
+    "author_lc": "https://id.loc.gov/authorities/names/no2013014893",
+    "uniform_title": "Ḥusaynī Raz̤avī ʻAẓīmʹābādī, Mahdī ibn Najaf ʻAlī, active 1847. Taz̲kirat al-ʻulamāʼ al-muḥaqqiqīn fī ās̲ār al-fuqahāʼ va al-muḥaddis̲īn",
+    "uniform_title_key": "11149",
+    "uniform_title_viaf": "https://viaf.org/viaf/5664178467160035190008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025139383",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حسینی رضوی عظیم آبادی، مهدی بن نجف علی",
+      "name": "Ḥusaynī Raz̤avī ʻAẓīmʹābādī, Mahdī ibn Najaf ʻAlī, active 1847",
+      "viaf": "https://viaf.org/viaf/296589323",
+      "lc": "https://id.loc.gov/authorities/names/no2013014893"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 3-290",
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Lives of the scholars</p>",
+    "part_notes": "<p>Copied with UUL 00001</p>",
+    "notes": "<p>Notes in Urdu dated 1 January 2001 CE, front cover, front flyleaves</p>",
+    "genres": [
+     "Biographies",
+     "Ṭabaqāt"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tazkerat-ol-olama-el-mohaqqeqin-fi-asar-el-foqaha-va-l-mohaddesin-v7-1777",
+    "method": "words_author_many"
+   }
+  },
+  {
+   "shelfmark": "MS 3",
+   "pages": 116,
+   "range": "1–114",
+   "lines": 19,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "نقش فریادی ہی کس کی شوخئ تحریر کا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829734",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829734,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829734",
+    "shelfmark": "MS 3",
+    "project": "UUL 00003",
+    "title": "Dīvān",
+    "title_ns": "دیوان",
+    "author": "G̲h̲ālib, Mirzā Asadullāh K̲h̲ān̲, 1797-1869",
+    "author_ns": "غالب",
+    "author_viaf": "https://viaf.org/viaf/7429542",
+    "author_lc": "https://id.loc.gov/authorities/names/n80051883",
+    "uniform_title": "Ghalib, Mirza Asadullah Khan, 1797-1869. Poems",
+    "uniform_title_key": "11150",
+    "uniform_title_viaf": "https://viaf.org/viaf/182287670",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n85030547",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "غالب",
+      "name": "G̲h̲ālib, Mirzā Asadullāh K̲h̲ān̲, 1797-1869",
+      "viaf": "https://viaf.org/viaf/7429542",
+      "lc": "https://id.loc.gov/authorities/names/n80051883"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-114",
+    "layout": "2 columns, 19 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Copied by&nbsp;سید رشید احمد نقوی تپش جائسی ابن علامہ سید کلب احمد نقوی مانی جائسی ابن مولانا سید کلب جعفر. Scribe information from front pastedown. Poem of Shaik̲h̲&nbsp;Muḥammad Ibrāhīm Z̲auq, pages 115-116</p>",
+    "notes": "<p>Notes and calligraphy, front and rear pastedowns</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "دیوان-75240",
+    "method": "override",
+    "via_record": "manuscript_6764"
+   }
+  },
+  {
+   "shelfmark": "MS 4",
+   "pages": 322,
+   "range": "15–319",
+   "lines": 18,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "بے حد ہے نشہ بادہ خم غدیر کا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829735",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829735,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829735",
+    "shelfmark": "MS 4",
+    "project": "UUL 00004",
+    "title": "Dīvān",
+    "title_ns": "ديوان",
+    "author": "Jāved Lakhnavī, Bandah Kāz̤im, 1864?-1921",
+    "author_ns": "جاوید لکھنوی، بندہ کاظم",
+    "author_viaf": "https://viaf.org/viaf/70242435",
+    "author_lc": "https://id.loc.gov/authorities/names/n81009236",
+    "uniform_title": "Jāved Lakhnavī, Bandah Kāẓim, 1864?-1921. Poems",
+    "uniform_title_key": "11151",
+    "uniform_title_viaf": "https://viaf.org/viaf/53178467116835190008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025139370",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جاوید لکھنوی، بندہ کاظم",
+      "name": "Jāved Lakhnavī, Bandah Kāz̤im, 1864?-1921",
+      "viaf": "https://viaf.org/viaf/70242435",
+      "lc": "https://id.loc.gov/authorities/names/n81009236"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 15-319",
+    "layout": "2 columns, 18 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>List of the author&#39;s students, pages 15-18. Notes on the author, front cover, front flyleaves</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "جاوید لکهنوی، بنده کاظم",
+    "language": "اردو",
+    "transliteration": "dīvān",
+    "key": "vhmml:11151",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 5",
+   "pages": 108,
+   "range": "1–107",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "سامان عشره محرم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829736",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829736,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829736",
+    "shelfmark": "MS 5",
+    "project": "UUL 00005",
+    "title": "Miscellany",
+    "title_ns": "کشکول",
+    "alternate_titles": [
+     "Kashkol"
+    ],
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "فصاحت جائسی",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 1-107",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "item_notes": "<p>Genealogical table of Dildār ʻAlī Naṣīrʹābādī, page 102; prayers in Arabic and Urdu, pages 103-106. Includes accounting tables concerning ʻĀshūrāʼ and other celebrations; inventory of books. Items dated 1909-1947 CE, 1345-1346 AH</p>",
+    "genres": [
+     "Notebooks",
+     "Commonplace books",
+     "Account books",
+     "Inventories",
+     "Genealogies",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "کشکول",
+    "author_name": "فصاحت جائسی",
+    "language": "عربی و اردو",
+    "transliteration": "miscellany",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 6",
+   "pages": 24,
+   "range": "1–24",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "نصیرآباد کی شزاداری کی جهلک معه اخلاف حزب خلاف",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829737",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829737,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829737",
+    "shelfmark": "MS 6",
+    "project": "UUL 00006",
+    "title": "Miscellany",
+    "title_ns": "کشکول",
+    "alternate_titles": [
+     "Kashkol"
+    ],
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "فصاحت جائسی",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian",
+     "Urdu"
+    ],
+    "location": "pages 1-24",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "item_notes": "<p>Includes notes and excerpts on the history of Awadh</p>",
+    "genres": [
+     "Commonplace books",
+     "Historical works",
+     "Poems",
+     "Biographies"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "کشکول",
+    "author_name": "فصاحت جائسی",
+    "language": "عربی و فارسی و اردو",
+    "transliteration": "mescellany",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 7",
+   "pages": 250,
+   "range": "1–250",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "جو فتح علی و غلام حسن",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829738",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829738,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829738",
+    "shelfmark": "MS 7",
+    "project": "UUL 00007",
+    "title": "Majmaʻ at-tavārīk̲h̲",
+    "title_ns": "مجمع التواریخ",
+    "author": "Mahdī Jāʼisī, Sayyid G̲h̲ulām Mahdī Naqvī, active 1886-1934",
+    "author_ns": "مہدی جائسی، سید غلام مہدی نقوی",
+    "uniform_title": "Mahdī Jāʼisī, Sayyid G̲h̲ulām Mahdī Naqvī, active 1886-1934. Majmaʻ at-tavārīk̲h̲",
+    "uniform_title_key": "11152",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مہدی جائسی، سید غلام مہدی نقوی",
+      "name": "Mahdī Jāʼisī, Sayyid G̲h̲ulām Mahdī Naqvī, active 1886-1934"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-250",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Chronograms. Poems dated 1244-1353&nbsp;AH, 1828-1934&nbsp;CE, 1947-1949 Vikram Saṃvat. Additional poems and notes added later</p>",
+    "part_notes": "<p>Some text copied diagonally or vertically</p>",
+    "notes": "<p>Calculations, rear pastedown</p>",
+    "genres": [
+     "Poems",
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مجمع التواریخ",
+    "author_name": "مهدی جائسی، سید غلام مهدی نقوی",
+    "language": "اردو",
+    "transliteration": "majma‘ at-tavārīk̲h̲",
+    "key": "vhmml:11152",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 8",
+   "pages": 344,
+   "range": "5–339",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "اے مومنو کیا صادق الاقرار تھے شبیر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829739",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829739,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829739",
+    "shelfmark": "MS 8",
+    "project": "UUL 00008",
+    "title": "Marās̲ī-yi asātiz̲ah",
+    "title_ns": "مراثی اساتذہ",
+    "author": "ʻĀṣī Jāʼisī, Sayyid Raʼīs Ḥusain Naqvī, active 20th century",
+    "author_ns": "عاصی جائسی، سید رئیس حسین نقوی",
+    "uniform_title": "ʻĀṣī Jāʼisī, Sayyid Raʼīs Ḥusain Naqvī, active 20th century. Marās̲ī-yi asātiz̲ah",
+    "uniform_title_key": "11153",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عاصی جائسی، سید رئیس حسین نقوی",
+      "name": "ʻĀṣī Jāʼisī, Sayyid Raʼīs Ḥusain Naqvī, active 20th century"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 5-339",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laments. Includes laments by various authors</p>",
+    "part_notes": "<p>Copied by سيد محمد امير. Colophon, page 204. Copying dated 30 Jumād&aacute; al-Thānī. Note dated 1910 CE, page 29. Some text copied diagonally or vertically</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی اساتذہ",
+    "author_name": "عاصی جائسی، سید رئیس حسین نقوی",
+    "language": "اردو",
+    "transliteration": "marās̲ī-yi asātiz̲a",
+    "key": "vhmml:11153",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 9",
+   "pages": 274,
+   "range": "3–272",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "10 ربیع الثانی 1326ق",
+   "incipit_text": "ٹہنڈ ہا ہوا علم لب دریا جو شاہ کا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829740",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829740,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829740",
+    "shelfmark": "MS 9",
+    "project": "UUL 00009",
+    "title": "Laments",
+    "title_ns": "مراثی",
+    "alternate_titles": [
+     "Marās̲ī"
+    ],
+    "author": "Auj Lakhnavī, Mirzā Muḥammad Jaʻfar, 1853-1917",
+    "author_ns": "اوج لکھنوی، مرزا محمد جعفر",
+    "author_viaf": "https://viaf.org/viaf/65451068",
+    "author_lc": "https://id.loc.gov/authorities/names/n85211145",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اوج لکھنوی، مرزا محمد جعفر",
+      "name": "Auj Lakhnavī, Mirzā Muḥammad Jaʻfar, 1853-1917",
+      "viaf": "https://viaf.org/viaf/65451068",
+      "lc": "https://id.loc.gov/authorities/names/n85211145"
+     },
+     {
+      "type": "Author",
+      "name_ns": "جاوید لکھنوی، بندہ کاظم",
+      "name": "Jāved Lakhnavī, Bandah Kāz̤im, 1864?-1921",
+      "viaf": "https://viaf.org/viaf/70242435",
+      "lc": "https://id.loc.gov/authorities/names/n81009236"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-272",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "date": "10 Rabīʻ al-Thānī 1326 AH",
+    "year": 1908,
+    "part_notes": "<p>Portions completed at different dates; colophons, pages 39, 210. Text copied diagonally</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی",
+    "author_name": "اوج لکهنوی، مرزا محمد جعفر",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 10",
+   "pages": 218,
+   "range": "7–216",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "کیا ھے لن ترانے نے قوی دعوی بصیرت کا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829741",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829741,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829741",
+    "shelfmark": "MS 10",
+    "project": "UUL 00010",
+    "title": "Dīvān",
+    "title_ns": "دیوان",
+    "author": "Umīd Ijtihādī, Sayyid Muḥammad Jaʻfar Naqvī, -1876 or 1877",
+    "author_ns": "امید اجتہادی، سید محمد جعفر نقوی",
+    "uniform_title": "Umīd Ijtihādī, Sayyid Muḥammad Jaʻfar Naqvī, -1876 or 1877. Poems",
+    "uniform_title_key": "11154",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "امید اجتہادی، سید محمد جعفر نقوی",
+      "name": "Umīd Ijtihādī, Sayyid Muḥammad Jaʻfar Naqvī, -1876 or 1877"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-216",
+    "layout": "2 columns, 12-13 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>List of the author&#39;s students, page 7</p>",
+    "notes": "<p>Formerly MS 131. Notes and poems dated 1293 AH (1876 CE), 2001-2011 CE, front flyleaves</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "امید اجتهادی، سید محمد جعفر نقوی",
+    "language": "اردو",
+    "transliteration": "dīvān",
+    "key": "vhmml:11154",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 11",
+   "pages": 190,
+   "range": "1–189",
+   "lines": 14,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "کیا ہے لن ترانی نے قوی دعوی بصیرت کا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829742",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829742,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829742",
+    "shelfmark": "MS 11",
+    "project": "UUL 00011",
+    "title": "Dīvān",
+    "title_ns": "دیوان",
+    "alternate_titles": [
+     "G̲h̲azliyāt"
+    ],
+    "author": "Umīd Ijtihādī, Sayyid Muḥammad Jaʻfar Naqvī, -1876 or 1877",
+    "author_ns": "امید اجتہادی، سید محمد جعفر نقوی",
+    "uniform_title": "Umīd Ijtihādī, Sayyid Muḥammad Jaʻfar Naqvī, -1876 or 1877. Poems",
+    "uniform_title_key": "11154",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "امید اجتہادی، سید محمد جعفر نقوی",
+      "name": "Umīd Ijtihādī, Sayyid Muḥammad Jaʻfar Naqvī, -1876 or 1877"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-189",
+    "layout": "2 columns, 14 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>List of the author&#39;s students, page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "امید اجتهادی، سید محمد جعفر نقوی",
+    "language": "اردو",
+    "transliteration": "dīvān",
+    "key": "vhmml:11154",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 12/1",
+   "pages": 110,
+   "range": "11–34",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1886م",
+   "incipit_text": "الحمد لله الذی افاض الارواح من القدم واخراج الموجود من العدم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829743",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829743,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829743",
+    "shelfmark": "MS 12",
+    "project": "UUL 00012",
+    "title": "Maẓhar al-ʻajāʼib",
+    "title_ns": "مظهر العجائب",
+    "author": "Ghulām ʻAbbās ʻAlī ibn Fatḥ ʻAlī",
+    "author_ns": "غلام عباس علی بن فتح علی",
+    "uniform_title": "Ghulām ʻAbbās ʻAlī ibn Fatḥ ʻAlī. Maẓhar al-ʻajāʼib",
+    "uniform_title_key": "11155",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "غلام عباس علی بن فتح علی",
+      "name": "Ghulām ʻAbbās ʻAlī ibn Fatḥ ʻAlī"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 11-34",
+    "layout": "1 column, 10-19 lines per page",
+    "script": "Nasta‘līq",
+    "year": 1886,
+    "item_notes": "<p>Treatise on the prayer Nād ʻAlī. Main text in Persian with significant portions in Arabic</p>",
+    "part_notes": "<p>Copied by سید حیدر حسین. Colophon, page 34. Copying dated Ramaḍān</p>",
+    "notes": "<p>Formerly MS 442. Account tables with printed text and notes in Urdu and English, front and rear flyleaves</p>",
+    "genres": [
+     "Prayers",
+     "Apologetic writings",
+     "Commentaries",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مظهر العجائب",
+    "author_name": "غلام عباس علی بن فتح علی",
+    "language": "عربی و فارسی",
+    "transliteration": "mazhar-ol ‘ajā’eb",
+    "key": "vhmml:11155",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 12/2",
+   "pages": 110,
+   "range": "35–63",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الذی من علینا بمعرفة الانبیآء والایمة المعصومین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829743",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829743,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829743",
+    "shelfmark": "MS 12",
+    "project": "UUL 00012",
+    "title": "Tarjamah-ʼi Risālah-ʼi Ḥusnīyah",
+    "title_ns": "رساله حسنيه",
+    "uniform_title": "Gurgīn, Ibrāhīm ibn Valī Allāh Astarābādī, active 1551. Tarjamah-ʼi Risālah-ʼi Ḥusnīyah",
+    "uniform_title_key": "5461",
+    "uniform_title_viaf": "https://viaf.org/viaf/25164600096337670235",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022023881",
+    "contributors": [
+     {
+      "type": "Translator",
+      "name": "Gurgīn, Ibrāhīm ibn Valī Allāh Astarābādī, active 1551",
+      "viaf": "https://viaf.org/viaf/25164600096337670235",
+      "lc": "https://id.loc.gov/authorities/names/no2022023881"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Ṭahmāsp I, Shah of Iran, 1514-1576",
+      "viaf": "https://viaf.org/viaf/78638870",
+      "lc": "https://id.loc.gov/authorities/names/nr92001776"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 35-63",
+    "layout": "1 column, 14-21 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Debate between Shīʻīs and Sunnīs. Translation from Arabic&nbsp;in Mecca dated 958 AH (1551 CE), page 35</p>",
+    "notes": "<p>Formerly MS 442. Account tables with printed text and notes in Urdu and English, front and rear flyleaves</p>",
+    "genres": [
+     "Prayers",
+     "Apologetic writings",
+     "Commentaries",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "رسالۀ-حسنیه-72429",
+    "method": "title_only",
+    "via_record": "manuscript_434"
+   }
+  },
+  {
+   "shelfmark": "MS 12/3",
+   "pages": 110,
+   "range": "67–106",
+   "lines": 21,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "27 جمادی الثانیه 1288ق",
+   "incipit_text": "قبل اسکی تحفه العوام مین خبروی تی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829743",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829743,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829743",
+    "shelfmark": "MS 12",
+    "project": "UUL 00012",
+    "title": "Bihisht va dūzakh",
+    "title_ns": "طریق الجنه",
+    "alternate_titles": [
+     "T̤arīq al-jannah",
+     "Ṭarīq al-jannah",
+     "Commentary on two hadith"
+    ],
+    "author": "Majlisī, Muḥammad Bāqir ibn Muḥammad Taqī, 1627 or 1628-approximately 1699",
+    "author_ns": "ملا محمد باقر مجلسی",
+    "author_viaf": "https://viaf.org/viaf/90076153",
+    "author_lc": "https://id.loc.gov/authorities/names/n86099931",
+    "uniform_title": "Majlisī, Muḥammad Bāqir ibn Muḥammad Taqī, 1627 or 1628-approximately 1699. Bihisht va dūzakh",
+    "uniform_title_key": "11156",
+    "uniform_title_viaf": "https://viaf.org/viaf/2161178467095135190000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025139324",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ملا محمد باقر مجلسی",
+      "name": "Majlisī, Muḥammad Bāqir ibn Muḥammad Taqī, 1627 or 1628-approximately 1699",
+      "viaf": "https://viaf.org/viaf/90076153",
+      "lc": "https://id.loc.gov/authorities/names/n86099931"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian",
+     "Urdu"
+    ],
+    "location": "pages 67-106",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "date": "27 Jumādá al-Thānī 1288 AH",
+    "year": 1871,
+    "item_notes": "<p>Main text in Persian with hadith in Arabic; introduction in Urdu, pages 67-68</p>",
+    "part_notes": "<p>Copied by مہدی حسن رضوی ولد غلام مرتضی. Colophon, page 106</p>",
+    "notes": "<p>Formerly MS 442. Account tables with printed text and notes in Urdu and English, front and rear flyleaves</p>",
+    "genres": [
+     "Prayers",
+     "Apologetic writings",
+     "Commentaries",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "طریق الجنه",
+    "author_name": "ملا محمد باقر مجلسی",
+    "language": "عربی و فارسی و اردو",
+    "transliteration": "behešt va dūzax",
+    "key": "vhmml:11156",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 13",
+   "pages": 340,
+   "range": "3–338",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "فرمایا جناب امام محمد باقر علیہ السلام نے کہ بو قریبت الی اللہ ملاقات برادر مومن کے نے جانے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829744",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829744,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829744",
+    "shelfmark": "MS 13",
+    "project": "UUL 00013",
+    "title": "Aḥkām. Majālis",
+    "title_ns": "احکام المجالس",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "مولوی سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولوی سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-338",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on assemblies. Table of contents, pages 3-7</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام المجالس",
+    "author_name": "مولوی سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. majālis",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 14",
+   "pages": 158,
+   "range": "1–154",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "قال الله سبحانه تعالی انا نحن نزلنا الذکر وانا له لحافظون ہمنے نازل کیا قران",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829745",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829745,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829745",
+    "shelfmark": "MS 14",
+    "project": "UUL 00014",
+    "title": "Aḥkām. Qurʼān",
+    "title_ns": "احکام قران",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد صاحب نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد صاحب نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "name": "Raẓā Jāʼisī Lakhnavī, Sayyid Raẓā Muḥammad Naqvī, 1874 or 1875-1948 or 1949"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-154",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on the Qurʼan. Introduction by Raẓā, pages 1-3. Table of contents, pages 12-14</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "ahkam-e-qoran-v2-457",
+    "method": "title_site_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 15",
+   "pages": 212,
+   "range": "5–209",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "رجب 1360ق",
+   "incipit_text": "کیف تکفرون بالله وکنتم أمواتا فأحیاکم ثم یمیتکم ثم یحییکم ثم ألیه ترجعون",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829746",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829746,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829746",
+    "shelfmark": "MS 15",
+    "project": "UUL 00015",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 1",
+    "title_ns": "آیات قرآنی قسموار کی یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 5-209",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "Rajab 1360 AH",
+    "year": 1941,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 5-6</p>",
+    "part_notes": "<p>Autograph of&nbsp;سید فدا محمد نقوی. Colophon, page 6</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی قسموار کی یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 1",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 16",
+   "pages": 318,
+   "range": "1–318",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "هو الذی خلق لکم ما فی الأرض جمیعا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829747",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829747,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829747",
+    "shelfmark": "MS 16",
+    "project": "UUL 00016",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 2",
+    "title_ns": "آیات قرآنی قسموار کی یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 1-318",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 315-318</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی قسموار کی یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 2",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 17",
+   "pages": 294,
+   "range": "5–289",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "رجب 1360ق",
+   "incipit_text": "ان الذین کفروا سواء علیهم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829748",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829748,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829748",
+    "shelfmark": "MS 17",
+    "project": "UUL 00017",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 3",
+    "title_ns": "آیات قرآنی کی قسموار یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 5-289",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "Rajab 1360 AH",
+    "year": 1941,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 5-6</p>",
+    "part_notes": "<p>Autograph. Colophon, page 6</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی کی قسموار یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 3",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 21",
+   "pages": 212,
+   "range": "3–211",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "رجب 1366ق",
+   "incipit_text": "ولا تأکلوا أموالکم بینکم بالباطل",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833507",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833507,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833507",
+    "shelfmark": "MS 21",
+    "project": "UUL 00021",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 7",
+    "title_ns": "آیات قرآنی کی قسموار یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-211",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "Rajab 1366 AH",
+    "year": 1947,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 3-6</p>",
+    "part_notes": "<p>Autograph. Colophon, page 3</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی کی قسموار یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 7",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 22",
+   "pages": 236,
+   "range": "3–233",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "شعبان 1366ق",
+   "incipit_text": "الذین یذکرون الله قیاما وقعودا وعلی جنوبهم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833508",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833508,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833508",
+    "shelfmark": "MS 22",
+    "project": "UUL 00022",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 8",
+    "title_ns": "آیات قرآنی قسموار کی یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-233",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "Shaʻbān 1366 AH",
+    "year": 1947,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 3-5</p>",
+    "part_notes": "<p>Autograph of سید فدا محمد. Colophon, page 5</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی قسموار کی یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 8",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 36",
+   "pages": 248,
+   "range": "3–246",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "اخلاق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833509",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833509,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833509",
+    "shelfmark": "MS 36",
+    "project": "UUL 00036",
+    "title": "Aḥkām. Islām o īmān",
+    "title_ns": "احکام اسلام و ایمان",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-246",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on faith. Table of contents, pages 3-7</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام اسلام و ایمان",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. islām o īmān",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 37",
+   "pages": 208,
+   "range": "3–205",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "واما من خاف مقام ربہ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833510",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833510,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833510",
+    "shelfmark": "MS 37",
+    "project": "UUL 00037",
+    "title": "Aḥkām. At̤ʻimat va ashribat va ajillat",
+    "title_ns": "احکام اطعمہ و اشربہ و اجلہ",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-205",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on food and drink. Table of contents, pages 3-8</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام اطعمہ و اشربہ و اجلہ",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. at̤‘imat va ašribat va ajillat",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 38",
+   "pages": 194,
+   "range": "7–189",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "فرمایا امام علی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833511",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833511,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833511",
+    "shelfmark": "MS 38",
+    "project": "UUL 00038",
+    "title": "Aḥkām. Taqvīm",
+    "title_ns": "احکام تقویم",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-189",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on the calendar. Table of contents, pages 7-9</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "ahkam-e-taqvim-v2-297",
+    "method": "title_site_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 39",
+   "pages": 180,
+   "range": "3–180",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "جناب باری عز اسمہ حکیم ہے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833512",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833512,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833512",
+    "shelfmark": "MS 39",
+    "project": "UUL 00039",
+    "title": "Aḥkām. ʻIlāj",
+    "title_ns": "احکام علاج",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-180",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on medicine. Table of contents, pages 3-5</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام علاج",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. ‘ilāj",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 18",
+   "pages": 234,
+   "range": "3–231",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "شعبان 1366ق",
+   "incipit_text": "برا نی مخالفت ارضی و سماوی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871117",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871117,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871117",
+    "shelfmark": "MS 18",
+    "project": "UUL 00018",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 4",
+    "title_ns": "آیات قرآنی کی قسموار یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-231",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "Shaʻbān 1366 AH",
+    "year": 1947,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Tables&nbsp;of contents, pages 3-31</p>",
+    "part_notes": "<p>Autograph of سید فدا محمد نقوی. Colophon, page 27</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی کی قسموار یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 4",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 19",
+   "pages": 224,
+   "range": "3–221",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "رجب 1366ق",
+   "incipit_text": "واتفقوا یوما لا تجزی نفس عن نفس شیئا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871118",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871118,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871118",
+    "shelfmark": "MS 19",
+    "project": "UUL 00019",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 5",
+    "title_ns": "آیات قرآنی کی قسموار یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-221",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "Rajab 1366 AH",
+    "year": 1947,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 3-5</p>",
+    "part_notes": "<p>Autograph. Colophon, page 3</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی کی قسموار یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 5",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 20",
+   "pages": 214,
+   "range": "3–211",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "رجب 1366ق",
+   "incipit_text": "واقیموا الصلوة واتوا الزکوة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871119",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871119,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871119",
+    "shelfmark": "MS 20",
+    "project": "UUL 00020",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 6",
+    "title_ns": "آیات کی قسموار یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-211",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "Rajab 1366 AH",
+    "year": 1947,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 3-6</p>",
+    "part_notes": "<p>Autograph. Colophon, page 3</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات کی قسموار یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 6",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 23",
+   "pages": 212,
+   "range": "3–210",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "3 شعبان 1366ق",
+   "incipit_text": "یا ایها الذین امنوا لا تقولوا راعنا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871120",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871120,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871120",
+    "shelfmark": "MS 23",
+    "project": "UUL 00023",
+    "title": "Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī. Part 9",
+    "title_ns": "آیات قرآنی قسموار کی یکجائی",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Āyāt-i Qurʼānī-yi qism-vār kī yakjāʼī",
+    "uniform_title_key": "11159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     },
+     {
+      "type": "Translator",
+      "name": "Farmān ʻAlī, 1876 or 1877-1916",
+      "viaf": "https://viaf.org/viaf/319178463738035072308",
+      "lc": "https://id.loc.gov/authorities/names/no2025133782"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-210",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "date": "3 Shaʻbān 1366 AH",
+    "year": 1947,
+    "item_notes": "<p>Concordance of the Qurʼan. Includes selections from the Qurʼan in Arabic with Urdu translation by Farmān ʻAlī. Table of contents, pages 3-6</p>",
+    "part_notes": "<p>Autograph of سید فدا محمد. Colophon, page 5</p>",
+    "genres": [
+     "Concordances"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "آیات قرآنی قسموار کی یکجائی",
+    "author_name": "سید فدا محمد نقوی الجائسی",
+    "language": "عربی و اردو",
+    "transliteration": "āyāt-i qur’ānī-yi qism-vār kī yakjā’ī. part 9",
+    "key": "vhmml:11159",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 24",
+   "pages": 296,
+   "range": "16–291",
+   "lines": 18,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "9 ذی الحجه 1301ق",
+   "incipit_text": "الحمد لله علی جزیل نواله والصلوة علی محمد واله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871121",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871121,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871121",
+    "shelfmark": "MS 24",
+    "project": "UUL 00024",
+    "title": "Ḥall al-mug̲h̲laqāt lis-sabʻ al-Muʻallaqāt",
+    "title_ns": "شرح قصائد سبعہ معلقہ",
+    "alternate_titles": [
+     "Sharḥ-i qaṣāʼid-i sabʻah-yi muʻallaqah",
+     "Commentary on the Muʻallaqāt"
+    ],
+    "author": "Kashmīrī Lakhnavī, Abūlḥasan ibn Sayyid Naqī Shāh, 1850-1924",
+    "author_ns": "کشمیری لکھنوی، ابوالحسن بن سید نقی شاہ",
+    "uniform_title": "Kashmīrī Lakhnavī, Abūlḥasan ibn Sayyid Naqī Shāh, 1850-1924. Ḥall al-mug̲h̲laqāt lis-sabʻ al-Muʻallaqāt",
+    "uniform_title_key": "11160",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "کشمیری لکھنوی، ابوالحسن بن سید نقی شاہ",
+      "name": "Kashmīrī Lakhnavī, Abūlḥasan ibn Sayyid Naqī Shāh, 1850-1924"
+     },
+     {
+      "name": "Imruʼ al-Qays, 497-545",
+      "viaf": "https://viaf.org/viaf/2439278",
+      "lc": "https://id.loc.gov/authorities/names/n85290605"
+     },
+     {
+      "name": "Ṭarafah ibn al-ʻAbd, approximately 538-approximately 564",
+      "viaf": "https://viaf.org/viaf/20479780",
+      "lc": "https://id.loc.gov/authorities/names/n84028215"
+     },
+     {
+      "name": "Zuhayr ibn Abī Sulmá, approximately 520-609",
+      "viaf": "https://viaf.org/viaf/310678649",
+      "lc": "https://id.loc.gov/authorities/names/n82164706"
+     },
+     {
+      "name": "Labīd ibn Rabīʻah, approximately 560-approximately 661",
+      "viaf": "https://viaf.org/viaf/12302018",
+      "lc": "https://id.loc.gov/authorities/names/n87152876"
+     },
+     {
+      "name": "ʻAmr ibn Kulthūm, active 6th century",
+      "viaf": "https://viaf.org/viaf/5735572",
+      "lc": "https://id.loc.gov/authorities/names/n89109435"
+     },
+     {
+      "name": "ʻAntarah ibn Shaddād, 525-615",
+      "viaf": "https://viaf.org/viaf/264624082",
+      "lc": "https://id.loc.gov/authorities/names/n81092136"
+     },
+     {
+      "name": "Ḥārith ibn Ḥillizah, active 6th century",
+      "viaf": "https://viaf.org/viaf/52489241",
+      "lc": "https://id.loc.gov/authorities/names/n91057599"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 16-291",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "date": "9 Dhū al-Ḥijjah 1301 AH",
+    "year": 1884,
+    "item_notes": "<p>Commentary in Urdu, core text in Arabic. Notes in praise of the text (<em>taqrīz̤</em>), pages 5-13</p>",
+    "part_notes": "<p>Copied by سید ابوالقاسم عرف سید مولانا ابن سید امیرالدین. Colophon, page 291</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "شرح قصائد سبعه معلقه",
+    "author_name": "کشمیری لکهنوی، ابوالحسن بن سید نقی شاه",
+    "author_slug": "razavi-kesmiri-mohammad-baqer-ebn-e-mohammad-2719",
+    "language": "عربی و اردو",
+    "transliteration": "ḥall-ul mug̲h̲laqāt lis-sab‘-il mu‘allaqāt",
+    "key": "vhmml:11160",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 25",
+   "pages": 202,
+   "range": "7–195",
+   "lines": 13,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1867م",
+   "incipit_text": "می کند یار دکر خامه مقصود طراز",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871122",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871122,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871122",
+    "shelfmark": "MS 25",
+    "project": "UUL 00025",
+    "title": "Srī bhāgvat",
+    "title_ns": "پوتهی بهاگوت",
+    "uniform_title": "Puranas. Bhāgavatapurāṇa",
+    "uniform_title_key": "10871",
+    "uniform_title_viaf": "https://viaf.org/viaf/185492343",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n80121195",
+    "contributors": [
+     {
+      "type": "Translator",
+      "name": "Amānat, Munshī Amānat Rāy, active 1732",
+      "viaf": "https://viaf.org/viaf/344178463197435070494",
+      "lc": "https://id.loc.gov/authorities/names/no2025133727"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 7-195",
+    "layout": "2 columns, 13 lines per page",
+    "script": "Nasta‘līq",
+    "date": "22 Muḥarram 1284 AH; 9 Jyeshṭha 1924 Vikram Saṃvat",
+    "year": 1867,
+    "item_notes": "<p>Invocation of Ganesha in Sanskrit (<em>Śrīgaṇeśāyanam</em>), page 7</p>",
+    "part_notes": "<p>Colophon, page 195. Some text copied diagonally in the margins</p>",
+    "genres": [
+     "Poems",
+     "Purāṇa"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "پوتهی بهاگوت",
+    "language": "فارسی",
+    "transliteration": "srī bhāgvat",
+    "key": "vhmml:10871",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 26",
+   "pages": 106,
+   "range": "2–102",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "روایت ہے کہ مدینہ منورہ مین ایک لکڑ ہارا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871123",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871123,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871123",
+    "shelfmark": "MS 26",
+    "project": "UUL 00026",
+    "title": "Majālis-i ʻazāʼ-i Ḥaẓrat Sayyid ash-Shuhadāʼ",
+    "title_ns": "مجالس عزائ حضرت سید الشہداء",
+    "author": "Naz̤īr Jāʼisī, Sayyid Nāz̤ir Ḥusain Naqvī, active 20th century",
+    "author_ns": "نظیر جائسی، سید ناظر حسین نقوی",
+    "uniform_title": "Naz̤īr Jāʼisī, Sayyid Nāz̤ir Ḥusain Naqvī, active 20th century. Majālis-i ʻazāʼ-i Ḥaẓrat Sayyid ash-Shuhadāʼ",
+    "uniform_title_key": "11162",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نظیر جائسی، سید ناظر حسین نقوی",
+      "name": "Naz̤īr Jāʼisī, Sayyid Nāz̤ir Ḥusain Naqvī, active 20th century"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 2-102",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Sessions of mourning for al-Ḥusayn ibn ʻAlī</p>",
+    "notes": "<p>Notes, rear flyleaf</p>",
+    "genres": [
+     "Hagiographies"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مجالس عزائ حضرت سید الشہداء",
+    "author_name": "نظیر جائسی، سید ناظر حسین نقوی",
+    "language": "اردو",
+    "transliteration": "majālis-i ‘azā’-i ḥaẓrat sayyid aš-šuhadā’",
+    "key": "vhmml:11162",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 27",
+   "pages": 312,
+   "range": "3–310",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "جناب امام جعفر صادق علیہ السلام نے ارشاد فرمایا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871124",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871124,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871124",
+    "shelfmark": "MS 27",
+    "project": "UUL 00027",
+    "title": "Aḥkām. ʻAtabāt-i ʻāliyāt",
+    "title_ns": "احکام عتبات عالیات",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-310",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on pilgrimage. Table of contents, pages 3-5</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام عتبات عالیات",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. ‘atabāt-i ‘āliyāt",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 28",
+   "pages": 106,
+   "range": "5–101",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "واسطے اختیار کرنے دین کے پہلے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871125",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871125,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871125",
+    "shelfmark": "MS 28",
+    "project": "UUL 00028",
+    "title": "Aḥkām. Tauḥīd",
+    "title_ns": "احکام توحید",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 5-101",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on monotheism. Table of contents, page&nbsp;6</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام توحید",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. tauḥīd",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 30",
+   "pages": 186,
+   "range": "3–183",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "جناب رسولخدا صلے اللہ علیہ و الہ و سلم نے فرمایا قیامت",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871126",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871126,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871126",
+    "shelfmark": "MS 30",
+    "project": "UUL 00030",
+    "title": "Aḥkām. Qiyāmat",
+    "title_ns": "احکام قیامت",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-183",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on the resurrection. Table of contents, pages 3-6</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام قیامت",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. qiyāmat",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 32",
+   "pages": 146,
+   "range": "7–142",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "خلافیہ الطاعات",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871127",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871127,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871127",
+    "shelfmark": "MS 32",
+    "project": "UUL 00032",
+    "title": "Aḥkām. Ṣaum",
+    "title_ns": "احکام صوم",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-142",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on fasting. Table of contents, pages 7-9</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام صوم",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. ṣaum",
+    "key": "vhmml:11157",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 33",
+   "pages": 258,
+   "range": "7–253",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "خرائح الجرائح علر بن یزید",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871128",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871128,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871128",
+    "shelfmark": "MS 33",
+    "project": "UUL 00033",
+    "title": "Aḥkām. Mayyat",
+    "title_ns": "احکام میت",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-253",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on death. Table of contents, pages 8-12</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام میت",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. mayyat",
+    "key": "vhmml:11157",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 34",
+   "pages": 132,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1926م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871129",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871129,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871129",
+    "shelfmark": "MS 34",
+    "project": "UUL 00034",
+    "title": "Safar-i ʻatabāt-i ʻāliyāt",
+    "title_ns": "سفر عتبات عالیات",
+    "alternate_titles": [
+     "Ḥālāt-i safar-i ʻIrāq"
+    ],
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی الجایسی",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی الجایسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages [1]-128",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "year": 1926,
+    "item_notes": "<p>Treatise on pilgrimage. Table of contents, pages [1]-4</p>",
+    "part_notes": "<p>Autograph of سید فدا محمد نقوی الجایسی. Colophons, pages 11, 122, 128</p>",
+    "genres": [
+     "Travel literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "سفر عتبات عالیات",
+    "author_name": "سید فدا محمد نقوی الجایسی",
+    "language": "اردو",
+    "transliteration": "safar-i ‘atabāt-i ‘āliyāt",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 35",
+   "pages": 230,
+   "range": "1–225",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "ان من شیعۃ لابراہیم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871130",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871130,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871130",
+    "shelfmark": "MS 35",
+    "project": "UUL 00035",
+    "title": "Aḥkām. Ḥajj o ziyārāt",
+    "title_ns": "احکام حج و زیارات",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-225",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on pilgrimage</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام حج و زیارات",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. ḥajj o ziyārāt",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 40",
+   "pages": 302,
+   "range": "3–299",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "شرکہ یہ سب سے بڑا گناہ ہے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871131",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871131,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871131",
+    "shelfmark": "MS 40",
+    "project": "UUL 00040",
+    "title": "Aḥkām. Ḥasab va nasab va shādī va vilādat",
+    "title_ns": "احکام حسب و نسب و شادی و ولادت",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-299",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on kinship. Table of contents, pages 3-8</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام حسب و نسب و شادی و ولادت",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. ḥasab va nasab va šādī va vilādat",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 41",
+   "pages": 164,
+   "range": "7–157",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "چہل حدیث جناب رسولخدا محمد مصطفا صلے اللہ علیہ و الہ و سلم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871132",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871132,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871132",
+    "shelfmark": "MS 41",
+    "project": "UUL 00041",
+    "title": "Aḥkām. K̲h̲ānah-dārī",
+    "title_ns": "احکام خانہ داری",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-157",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on the household. Table of contents, pages 7-9</p>",
+    "part_notes": "<p>Autograph of&nbsp;سید فدا محمد نقوی. Colophon, page 11</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام خانہ داری",
+    "author_name": "سید فدا محمد نقوی",
+    "language": "اردو",
+    "transliteration": "aḥkām. k̲h̲āna-dārī",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 42",
+   "pages": 238,
+   "range": "3–234",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "قواعد لشکر قلب امیر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871133",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871133,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871133",
+    "shelfmark": "MS 42",
+    "project": "UUL 00042",
+    "title": "Aḥkām. Jihād",
+    "title_ns": "احکام جہاد",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-234",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on jihād. Table of contents, pages 5-8</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام جہاد",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. jihād",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 43",
+   "pages": 370,
+   "range": "1–368",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "کوفہ سے ہبلی منزل کربلای بعلی اسمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871134",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871134,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871134",
+    "shelfmark": "MS 43",
+    "project": "UUL 00043",
+    "title": "Vāqiʻāt-i Karbalā va Kūfah va Shām",
+    "title_ns": "واقعات کربلا و کوفہ و شام",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-368",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on the pilgrimage sites. Table of contents, pages 23-28</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Historical works",
+     "Travel literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "واقعات کربلا و کوفہ و شام",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "vāqi‘āt-i karbalā va kūfa va šām",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 44",
+   "pages": 398,
+   "range": "1–396",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "عہد جناب امام حسن",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871135",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871135,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871135",
+    "shelfmark": "MS 44",
+    "project": "UUL 00044",
+    "title": "Intiz̤ām-i mamālik",
+    "title_ns": "انتظام ممالک",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Intiz̤ām-i mamālik",
+    "uniform_title_key": "11163",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-396",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on commerce. Table of contents, pages 7-14</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "انتظام ممالک",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "intizām-i mamālik",
+    "key": "vhmml:11163",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 45",
+   "pages": 202,
+   "range": "3–202",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "شروع کرتا ہون نام سے خدا کے جو ٹرا مہربان ہے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871136",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871136,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871136",
+    "shelfmark": "MS 45",
+    "project": "UUL 00045",
+    "title": "Aḥkām. Taʻlīm va ʻulamāʼ",
+    "title_ns": "احکام تعلیم و علماء",
+    "alternate_titles": [
+     "Aḥkām. ʻUlūm va ʻulamāʼ"
+    ],
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد صاحب نقوی کربلائی فصاحت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد صاحب نقوی کربلائی فصاحت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-202",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on education. Table of contents, pages 3-7</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام تعلیم و علماء",
+    "author_name": "سید فدا محمد صاحب نقوی کربلائی فصاحت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. ta‘līm va ‘ulamā’",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 46/1",
+   "pages": 48,
+   "range": "5–13",
+   "lines": 18,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1941م",
+   "incipit_text": "یا ایها الذین امنوا اجتنبوا کثیرا من الظن ان بعض الظن اثم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871137",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871137,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871137",
+    "shelfmark": "MS 46",
+    "project": "UUL 00046",
+    "title": "Aḥkām-i g̲h̲ībat",
+    "title_ns": "رسالۃ احکام غیبت من القران و الاحادیث المعتبرہ",
+    "alternate_titles": [
+     "Aḥkām-i g̲h̲ībat min al-Qurʼān va al-aḥādīs̲ al-muʻtabarah"
+    ],
+    "author": "ʻĀbidī, ʻAlī Aḥmad Ṣāḥib, active 1941",
+    "author_ns": "عابدی، علی احمد صاحب",
+    "uniform_title": "ʻĀbidī, ʻAlī Aḥmad Ṣāḥib, active 1941. Aḥkām-i g̲h̲ībat",
+    "uniform_title_key": "11164",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عابدی، علی احمد صاحب",
+      "name": "ʻĀbidī, ʻAlī Aḥmad Ṣāḥib, active 1941"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 5-13",
+    "layout": "1 column, 18 lines per page",
+    "script": "Nasta‘līq",
+    "year": 1941,
+    "item_notes": "<p>Treatise on slander</p>",
+    "part_notes": "<p>Autograph of علی احمد. Colophon, page 5</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "رسالۃ احکام غیبت من القران و الاحادیث المعتبرہ",
+    "author_name": "عابدی، علی احمد صاحب",
+    "language": "اردو",
+    "transliteration": "aḥkām-i g̲h̲ībat",
+    "key": "vhmml:11164",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 46/2",
+   "pages": 48,
+   "range": "15–30",
+   "lines": 18,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1941م",
+   "incipit_text": "کیا فرماتی ہین علمائی دین و مفتیان شرع متین اس مسئلہ مین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871137",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871137,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871137",
+    "shelfmark": "MS 46",
+    "project": "UUL 00046",
+    "title": "Fatwas",
+    "title_ns": "فتاوائی علماء العظام و الفقہاء الفخام",
+    "alternate_titles": [
+     "Fatāvā"
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 15-30",
+    "layout": "1 column, 18 lines per page",
+    "script": "Nasta‘līq",
+    "year": 1941,
+    "item_notes": "<p>Fatwa dated 15 Rabīʻ al-Thānī 1365 AH (1946 CE), page 30</p>",
+    "part_notes": "<p>Autograph of علی احمد. Colophon, page 5</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "فتاوائی علماء العظام و الفقہاء الفخام",
+    "language": "اردو",
+    "transliteration": "fatwas",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 46/3",
+   "pages": 48,
+   "range": "33–41",
+   "lines": 18,
+   "script_names": "نسخ",
+   "copy_date_raw": "19 جمادی الثانیه 1213ق",
+   "incipit_text": "الحمد لله الذی هدی الصراط المستقیم عباده الذین کانوا متحیرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871137",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871137,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871137",
+    "shelfmark": "MS 46",
+    "project": "UUL 00046",
+    "title": "Bayān maʻná al-ḥayāh al-mustaqirrah",
+    "title_ns": "بيان معنى الحيوة المستقرة",
+    "author": "Dīvak′hatavī, ʻAbd al-ʻAlī, 1749-1827",
+    "author_ns": "دیوکهتوی، عبد العلی",
+    "uniform_title": "Dīvak′hatavī, ʻAbd al-ʻAlī, 1749-1827. Bayān maʻná al-ḥayāh al-mustaqirrah",
+    "uniform_title_key": "11165",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "دیوکهتوی، عبد العلی",
+      "name": "Dīvak′hatavī, ʻAbd al-ʻAlī, 1749-1827"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 33-41",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "19 Jumādá al-Thānī 1213 AH",
+    "year": 1798,
+    "item_notes": "<p>Treatise on animal slaughter</p>",
+    "part_notes": "<p>Copied by سيد محمد بن سيد عبد العلى. Colophon, page 41</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "بیان معنی الحیوة المستقرة",
+    "author_name": "دیوکهتوی، عبد العلی",
+    "language": "عربی",
+    "transliteration": "bayān ma‘ná-ul ḥayāh-il mustaqirra",
+    "key": "vhmml:11165",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 47",
+   "pages": 236,
+   "range": "5–231",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "پہولا شفق سی چرخپہ جب لالہ زار صبح",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/871138",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 871138,
+    "url": "https://w3id.org/vhmml/readingRoom/view/871138",
+    "shelfmark": "MS 47",
+    "project": "UUL 00047",
+    "title": "Laments",
+    "title_ns": "مراثی",
+    "alternate_titles": [
+     "Marās̲ī"
+    ],
+    "contributors": [
+     {
+      "name": "Anīs, Mīr Babar ʻAlī, 1802-1874",
+      "viaf": "https://viaf.org/viaf/7607927",
+      "lc": "https://id.loc.gov/authorities/names/n81042731"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 5-231",
+    "layout": "4-5 columns, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes laments of Anīs and others</p>",
+    "part_notes": "<p>Copied by اغا حسن and محمد عباس. Copying dated 1287-1300 AH (1871-1883 CE); colophons, pages 45, 215, 231. Pages 158-129 copied from left to right. Text copied diagonally or vertically</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 29",
+   "pages": 356,
+   "range": "3–354",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "جناب امام محمد باقر علیہ السلام نے فرمایا وہ ہے جسکو خدا نے دنیا کے لوگوں کے ہدایت",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/879447",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 879447,
+    "url": "https://w3id.org/vhmml/readingRoom/view/879447",
+    "shelfmark": "MS 29",
+    "project": "UUL 00029",
+    "title": "Aḥkām. Nubuvvat o imāmat",
+    "title_ns": "احکام نبوت و امامت",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی ابن اعانت جائسی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سید فدا محمد نقوی کربلائی فصاحت جائسی ابن اعانت جائسی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-354",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on prophets and imams. Table of contents, pages 3-9</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام نبوت و امامت",
+    "author_name": "سید فدا محمد نقوی کربلائی فصاحت جائسی ابن اعانت جائسی",
+    "language": "اردو",
+    "transliteration": "aḥkām. nubuvvat o imāmat",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 31",
+   "pages": 354,
+   "range": "7–351",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "مومن کیواسطے غائبانہ دعا کرنا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/879448",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 879448,
+    "url": "https://w3id.org/vhmml/readingRoom/view/879448",
+    "shelfmark": "MS 31",
+    "project": "UUL 00031",
+    "title": "Aḥkām. Ṣalāt",
+    "title_ns": "احکام صلوۃ",
+    "author": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953",
+    "author_ns": "فصاحت جائسی، فدا محمد نقوی",
+    "uniform_title": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953. Aḥkām",
+    "uniform_title_key": "11157",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فصاحت جائسی، فدا محمد نقوی",
+      "name": "Faṣāḥat Jāʼisī, Fidā Muḥammad Naqvī, -1953"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-351",
+    "layout": "1 column, lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laws on prayer. Table of contents, pages 7-13</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احکام صلوۃ",
+    "author_name": "فصاحت جائسی، فدا محمد نقوی",
+    "language": "اردو",
+    "transliteration": "aḥkām. ṣalāt",
+    "key": "vhmml:11157",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 48",
+   "pages": 274,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "خطبة المرتضی اللهم صل وسلم علی محمد واله الطاهرین وزد وبارک علی اخیه وابی بنیه السید المطهر والامام المظفر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880138",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880138,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880138",
+    "shelfmark": "MS 48",
+    "project": "UUL 00048",
+    "title": "Gulshan-i manāqib",
+    "title_ns": "گلشن مناقب",
+    "alternate_titles": [
+     "Riyāḍ al-manāqib"
+    ],
+    "author": "Taqī Jāʼisī, Sayyid Taqī Ḥasan Ṣāḥib Naqvī, active 1901-1921",
+    "author_ns": "تقی جائسی، سید تقی حسن صاحب نقوی",
+    "uniform_title": "Taqī Jāʼisī, Sayyid Taqī Ḥasan Ṣāḥib Naqvī, active 1901-1921. Gulshan-i manāqib",
+    "uniform_title_key": "11236",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تقی جائسی، سید تقی حسن صاحب نقوی",
+      "name": "Taqī Jāʼisī, Sayyid Taqī Ḥasan Ṣāḥib Naqvī, active 1901-1921"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "layout": "1-4 column(s), 13-16 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>Panegyrics. Poems dated 1319-1339&nbsp;AH (1901-1921&nbsp;CE). Poems in Urdu; homily in Arabic, pages 3-4</p>",
+    "part_notes": "<p>Autograph. Some text copied diagonally</p>",
+    "genres": [
+     "Poems",
+     "Sermons"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "گلشن مناقب",
+    "author_name": "تقی جائسی، سید تقی حسن صاحب نقوی",
+    "language": "عربی و اردو",
+    "transliteration": "gulšan-i manāqib",
+    "key": "vhmml:11236",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 49",
+   "pages": 752,
+   "range": "7–746",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19 و 20م",
+   "incipit_text": "دست خدا کا قوت بازو حسین هی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880139",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880139,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880139",
+    "shelfmark": "MS 49",
+    "project": "UUL 00049",
+    "title": "Laments",
+    "title_ns": "مراثی",
+    "alternate_titles": [
+     "Marās̲ī"
+    ],
+    "contributors": [
+     {
+      "name": "ʻUrfī Shīrāzī, Muḥammad, 1555 or 1556-1590 or 1591",
+      "viaf": "https://viaf.org/viaf/50413291",
+      "lc": "https://id.loc.gov/authorities/names/n90674546"
+     },
+     {
+      "name": "Dabīr, Mirzā, 1803-1875",
+      "viaf": "https://viaf.org/viaf/55236025",
+      "lc": "https://id.loc.gov/authorities/names/n82020330"
+     },
+     {
+      "name": "Nānak Lakhnavī, Nānak Cand, approximately 1894-",
+      "viaf": "https://viaf.org/viaf/29168052",
+      "lc": "https://id.loc.gov/authorities/names/no99058495"
+     }
+    ],
+    "languages": [
+     "Persian",
+     "Urdu"
+    ],
+    "location": "pages 7-746",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes laments of Dabīr, ʻUrfī, Nānak,&nbsp;and others. Most poems in Urdu; poem of ʻUrfī in Persian, pages 139-141</p>",
+    "part_notes": "<p>Partially copied by سید افضل حسین and محمد and ثابت علی خان. Copying and printing dated 1255-1395 AH (1839-1975 CE), 1856-1909 CE; colophons, pages 192, 320, 449, 494, 577, 667. Pages 243-289, 313-320, 383-502 printed. Tables of books available at bookstores in Lucknow, pages 450, 494. Most text copied and printed diagonally and vertically</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی",
+    "language": "فارسی و اردو",
+    "transliteration": "laments",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 50",
+   "pages": 220,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "راویان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880140",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880140,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880140",
+    "shelfmark": "MS 50",
+    "project": "UUL 00050",
+    "title": "Laments",
+    "title_ns": "مراثی",
+    "alternate_titles": [
+     "Marās̲ī"
+    ],
+    "contributors": [
+     {
+      "name": "Sajjād Karbalāʼī, ʻAlī K̲h̲ān̲, active 19th century"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes laments of Sajjād and others. Account of the Prophet&#39;s night journey (<em>miʻrāj</em>), pages 143-156</p>",
+    "part_notes": "<p>Partially copied by سید محمد نواب سلیم رضوی لکھنوی. Printing of one portion&nbsp;dated 1312 AH (1894 CE); colophons, pages 59, 93. Pages 13, 27, 93-114, 197-206 printed</p>",
+    "genres": [
+     "Poems",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 52",
+   "pages": 142,
+   "range": "6–136",
+   "lines": 31,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "الحمد لله المحمود لنعمته المعبود لقدرته المطاع لسلطانه المرهوب لجلاله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880141",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880141,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880141",
+    "shelfmark": "MS 52",
+    "project": "UUL 00052",
+    "title": "al-Kāfī. Part 1",
+    "title_ns": "الكافى",
+    "author": "Kulaynī, Muḥammad ibn Yaʻqūb, -941?",
+    "author_ns": "ابو جعفر محمد بن يعقوب الكلينى",
+    "author_viaf": "https://viaf.org/viaf/60393215",
+    "author_lc": "https://id.loc.gov/authorities/names/n80158377",
+    "uniform_title": "Kulaynī, Muḥammad ibn Yaʻqūb, -941? Kāfī",
+    "uniform_title_key": "11235",
+    "uniform_title_viaf": "https://viaf.org/viaf/294473731",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84029255",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابو جعفر محمد بن يعقوب الكلينى",
+      "name": "Kulaynī, Muḥammad ibn Yaʻqūb, -941?",
+      "viaf": "https://viaf.org/viaf/60393215",
+      "lc": "https://id.loc.gov/authorities/names/n80158377"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-136",
+    "layout": "1 column, 31 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-kafi-v25-1475",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 54",
+   "pages": 520,
+   "range": "1–520",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "فاقہ کش بھی تھے نبی فاتح و منصور بھی تھے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880142",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880142,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880142",
+    "shelfmark": "MS 54",
+    "project": "UUL 00054",
+    "title": "Laments",
+    "title_ns": "مجموعہ مراثی",
+    "alternate_titles": [
+     "Majmūʻah-yi marās̲ī"
+    ],
+    "contributors": [
+     {
+      "name": "Jāved Lakhnavī, Bandah Kāẓim, 1864?-1921"
+     },
+     {
+      "name": "Raẓā Jāʼisī Lakhnavī, Sayyid Raẓā Muḥammad Naqvī, 1874 or 1875-1948 or 1949"
+     },
+     {
+      "name": "Aulād Ḥusain Lakhnavī, -1958"
+     },
+     {
+      "name": "Sak̲h̲ī Jāʼisī, Sayyid ʻAlī Naqī Naqvī, active 1923-1926"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-520",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Laments of Aulād&nbsp;Ḥusain, Jāved, Raẓā,&nbsp;and Sak̲h̲ī. Includes poems dated 1334-1335 AH (1916-1917 CE)</p>",
+    "part_notes": "<p>Partially copied by احقر علی نقی النقوی. Copying dated 1341-1344 AH (1923-1926 CE), 1923-1943 CE; colophons, pages 290, 323, 367, 520. Pages 3-44 photocopied. Text copied diagonally and vertically</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مجموعہ مراثی",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 56",
+   "pages": 204,
+   "range": "1–203",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880144",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880144,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880144",
+    "shelfmark": "MS 56",
+    "project": "UUL 00056",
+    "title": "Miscellany",
+    "title_ns": "رجسٹر",
+    "languages": [
+     "English",
+     "Hindi",
+     "Urdu"
+    ],
+    "location": "pages 1-203",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes endowment accounts and documents</p>",
+    "part_notes": "<p>Some pages printed,&nbsp;copied on printed forms, or&nbsp;photocopied. Some text copied vertically</p>",
+    "genres": [
+     "Commonplace books",
+     "Calendars",
+     "Account books",
+     "Correspondence",
+     "Poems",
+     "Historical works",
+     "Legal documents"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "رجسٹر-105448",
+    "method": "title_only",
+    "via_record": "vhmml:878133"
+   }
+  },
+  {
+   "shelfmark": "MS 57",
+   "pages": 94,
+   "range": "1–94",
+   "lines": 15,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1842م",
+   "incipit_text": "سپاس بیقیاس مر داوریرا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880145",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880145,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880145",
+    "shelfmark": "MS 57",
+    "project": "UUL 00057",
+    "title": "Favāʼid al-ṣibyān",
+    "title_ns": "فوائد الصبیان",
+    "alternate_titles": [
+     "Favāʼid al-ṣiyān"
+    ],
+    "author": "Jāʼisī, Sayyid Mihrbān ʻAlī, active 1800",
+    "author_ns": "جائسی، سید مهربان علی",
+    "uniform_title": "Jāʼisī, Sayyid Mihrbān ʻAlī, active 1800. Favāʼid al-ṣibyān",
+    "uniform_title_key": "11238",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جائسی، سید مهربان علی",
+      "name": "Jāʼisī, Sayyid Mihrbān ʻAlī, active 1800"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 1-94",
+    "layout": "1 column, 15 lines per page",
+    "script": "Nasta‘līq",
+    "date": "19 Jumādá al-Thānī 1249 AH Faṣlī; Āṣāḍha 1899 Vikram Saṃvat",
+    "year": 1842,
+    "item_notes": "<p>Correspondence. Composition dated 1215 AH (1800 CE), page 6</p>",
+    "part_notes": "<p>Colophon, page 94</p>",
+    "genres": [
+     "Historical works",
+     "Correspondence"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "favaed-os-sebyan-v24-969",
+    "method": "title_site_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 59",
+   "pages": 88,
+   "range": "1–85",
+   "script_names": "نستعلیق و رقعه",
+   "copy_date_raw": "سدۀ 20 و 21م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880147",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880147,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880147",
+    "shelfmark": "MS 59",
+    "project": "UUL 00059",
+    "title": "Miscellany on genealogy",
+    "languages": [
+     "English",
+     "Hindi",
+     "Urdu"
+    ],
+    "location": "pages 1-85",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq, Ruq‘ah",
+    "part_notes": "<p>Some pages printed or photocopied</p>",
+    "genres": [
+     "Genealogies",
+     "Historical works",
+     "Commonplace books"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[جُنگی در نسب‌شناسی]",
+    "language": "انگلیسی و هندی و اردو",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 61",
+   "pages": 132,
+   "range": "7–124",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الطیف الخبیر السمیع البصیر القیوم القدیر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880149",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880149,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880149",
+    "shelfmark": "MS 61",
+    "project": "UUL 00061",
+    "title": "Asrār ash-Shīʻah",
+    "title_ns": "اسرار الشیعہ",
+    "author": "G̲h̲ulām Jāʼisī, Sayyid G̲h̲ulām Ḥaidar Naqvī",
+    "author_ns": "غلام جائسی، سید غلام حیدر نقوی",
+    "uniform_title": "G̲h̲ulām Jāʼisī, Sayyid G̲h̲ulām Ḥaidar Naqvī. Asrār ash-Shīʻah",
+    "uniform_title_key": "11240",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "غلام جائسی، سید غلام حیدر نقوی",
+      "name": "G̲h̲ulām Jāʼisī, Sayyid G̲h̲ulām Ḥaidar Naqvī"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-124",
+    "layout": "1 column, 11-20 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Apology for Shīʻism. Diagram of two crosses discussing the concept of the Trinity, page 35</p>",
+    "notes": "<p>Notes and excerpts in Urdu, Arabic, and English, rear flyleaves</p>",
+    "genres": [
+     "Apologetic writings"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "اسرار الشیعہ",
+    "author_name": "غلام جائسی، سید غلام حیدر نقوی",
+    "language": "اردو",
+    "transliteration": "asrār aš-šī‘a",
+    "key": "vhmml:11240",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 64/1",
+   "pages": 292,
+   "range": "7–60",
+   "script_names": "نستعلیق",
+   "scribe_name": "مولوی سید فدا محمد نقوی کربلائی فصاحت جائسی",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "واضح رہے کہ شرف سنہ ۴۱ ھ مین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880150",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880150,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880150",
+    "shelfmark": "MS 64",
+    "project": "UUL 00064",
+    "title": "Kashf al-ḥaqāʼiq fī aḥvāl-i Jaʻfar aṣ-Ṣādiq",
+    "title_ns": "کشف الحقایق احوال امام جعفر صادق",
+    "author": "Sahāranpūrī, Sayyid Maz̤har Ḥasan, 1853-1931 or 1932",
+    "author_ns": "سہارنپوری، سید مظہر حسن",
+    "author_viaf": "https://viaf.org/viaf/71078891",
+    "author_lc": "https://id.loc.gov/authorities/names/no2003050054",
+    "uniform_title": "Ḥasan, Sayyid Maẓhar. Kashf al-ḥaqāʼiq fī aḥvāl-i Jaʻfar aṣ-Ṣādiq",
+    "uniform_title_key": "11244",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سہارنپوری، سید مظہر حسن",
+      "name": "Sahāranpūrī, Sayyid Maz̤har Ḥasan, 1853-1931 or 1932",
+      "viaf": "https://viaf.org/viaf/71078891",
+      "lc": "https://id.loc.gov/authorities/names/no2003050054"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-60",
+    "layout": "1-2 column(s), 14-19 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Life of Jaʻfar al-Ṣādiq. Table of contents, pages 7-8; calendar, pages 46-60</p>",
+    "part_notes": "<p>Scribe information from front cover. Notes and excerpts, pages 265-287</p>",
+    "genres": [
+     "Biographies",
+     "Poems",
+     "Calendars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "کشف الحقایق احوال امام جعفر صادق",
+    "author_name": "سهارنپوری، سید مظهر حسن",
+    "language": "اردو",
+    "transliteration": "kašf-ul ḥaqā’iq fī aḥvāl-i ja‘far aṣ-ṣādiq",
+    "key": "vhmml:11244",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 64/2",
+   "pages": 292,
+   "range": "61–260",
+   "script_names": "نستعلیق",
+   "scribe_name": "مولوی سید فدا محمد نقوی کربلائی فصاحت جائسی",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "احمد اللہ جل اکرامہ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880150",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880150,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880150",
+    "shelfmark": "MS 64",
+    "project": "UUL 00064",
+    "title": "Maz̤har al-ʻajāʼib",
+    "title_ns": "مثنوی مظہر العجایب",
+    "author": "Ẓamīr, Mīr Muz̤affar Ḥusain, 1777-1855",
+    "author_ns": "ضمیر، میر مظفر حسین",
+    "uniform_title": "Ẓamīr, Mīr Muz̤affar Ḥusain, 1777-1855. Maz̤har al-ʻajāʼib",
+    "uniform_title_key": "11245",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ضمیر، میر مظفر حسین",
+      "name": "Ẓamīr, Mīr Muz̤affar Ḥusain, 1777-1855"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 61-260",
+    "layout": "1-2 column(s), 14-19 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Lament</p>",
+    "part_notes": "<p>Scribe information from front cover. Notes and excerpts, pages 265-287</p>",
+    "genres": [
+     "Biographies",
+     "Poems",
+     "Calendars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مثنوی مظہر العجایب",
+    "author_name": "ضمیر، میر مظفر حسین",
+    "language": "اردو",
+    "transliteration": "mazhar-ul ‘ajā’ib",
+    "key": "vhmml:11245",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 68",
+   "pages": 70,
+   "range": "1–66",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880151",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880151,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880151",
+    "shelfmark": "MS 68",
+    "project": "UUL 00068",
+    "title": "Biographical miscellany",
+    "title_ns": "کشکول رجال",
+    "alternate_titles": [
+     "Kashkūl-i rijāl"
+    ],
+    "author": "Naqvī, ʻAlī Naqī, 1905-1988",
+    "author_ns": "نقوی، علی نقی",
+    "author_viaf": "https://viaf.org/viaf/171484207",
+    "author_lc": "https://id.loc.gov/authorities/names/n98940498",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نقوی، علی نقی",
+      "name": "Naqvī, ʻAlī Naqī, 1905-1988",
+      "viaf": "https://viaf.org/viaf/171484207",
+      "lc": "https://id.loc.gov/authorities/names/n98940498"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-66",
+    "layout": "1 column, 13-28 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Copying dated 1403-1404 AH (1982-1983 CE); colophons, pages 37, 66</p>",
+    "genres": [
+     "Commonplace books",
+     "Biographies"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "کشکول رجال",
+    "author_name": "نقوی، علی نقی",
+    "language": "اردو",
+    "transliteration": "biographical miscellany",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 51",
+   "pages": 470,
+   "range": "8–463",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "نتہار ہی جو شاہ امم قتلگاہ مین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881116",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881116,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881116",
+    "shelfmark": "MS 51",
+    "project": "UUL 00051",
+    "title": "Laments",
+    "title_ns": "مجموعہ مراثی",
+    "alternate_titles": [
+     "Majmūʻah-yi marās̲ī"
+    ],
+    "contributors": [
+     {
+      "name": "Dabīr, Mirzā, 1803-1875",
+      "viaf": "https://viaf.org/viaf/55236025",
+      "lc": "https://id.loc.gov/authorities/names/n82020330"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 8-463",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes Dabīr&#39;s lament&nbsp;<em>Abvāb al-maṣāʼib</em>&nbsp;and others</p>",
+    "part_notes": "<p>Copied by علی مرزا and سید کمال علی and غلام محمد and سید محمد نواب and ابو القاسم عرفہ عابد حسین. Copying dated 1881 CE, 1255-1309 AH (1839-1891 CE); colophons, pages 40, 44, 106, 112, 139, 311, 326, 333, 355. Some portions copied from left to right. Text diagonal, vertical, and inverted. Some pages printed</p>",
+    "notes": "<p>Death note dated 1984 CE, front flyleaf; drawings of fish, flowers, and birds, page 7; printed homily dated 24 November 1952 CE, pages 257-258</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مجموعہ مراثی",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 53",
+   "pages": 352,
+   "range": "1–349",
+   "lines": 6,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "ہان زبان گرمی بازار محبت دکھلا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881117",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881117,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881117",
+    "shelfmark": "MS 53",
+    "project": "UUL 00053",
+    "title": "Laments",
+    "title_ns": "مجموعہ مراثی",
+    "alternate_titles": [
+     "Majmūʻah-yi marās̲ī"
+    ],
+    "author": "Z̲āk̲h̲ir Ijtihādī, Farzand Ḥusain, Diʻbil-i Hind, -1932",
+    "author_ns": "ذاخر اجتہادی، فرزند حسین، دعبل ہند",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ذاخر اجتہادی، فرزند حسین، دعبل ہند",
+      "name": "Z̲āk̲h̲ir Ijtihādī, Farzand Ḥusain, Diʻbil-i Hind, -1932"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-349",
+    "layout": "4 columns, 6 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Table of contents, rear cover</p>",
+    "part_notes": "<p>Autograph of سید فرزند حسین&nbsp;عرف اچھن صاحب ذاخر لکھنوی الملقب بہ دعبل ہند. Copying dated 1323-1345 AH (1905-1927 CE); colophons, pages 1, 55, 59, 116, 119, 172, 175, 222, 225, 290, 295, 349. Text diagonal</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مجموعہ مراثی",
+    "author_name": "ذاخر اجتهادی، فرزند حسین، دعبل هند",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 62/1",
+   "pages": 72,
+   "range": "1–46",
+   "lines": 15,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "السلام ای سایه ات خورشید رب العالمین آسمان عز و تمکین آفتاب داد و دین السلام بمعنی بی عیب شدن",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881118",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881118,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881118",
+    "shelfmark": "MS 62",
+    "project": "UUL 00062",
+    "title": "Sharḥ-i Haft band",
+    "title_ns": "شرح هفت بند ملا حسن کاشی",
+    "alternate_titles": [
+     "Commentary on Kāshī's poem Haft band"
+    ],
+    "contributors": [
+     {
+      "name": "Kāshī, Ḥasan, active 14th century",
+      "viaf": "https://viaf.org/viaf/11846044",
+      "lc": "https://id.loc.gov/authorities/names/no00019624"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 1-46",
+    "layout": "1 column, 15 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Manuscript prepared for printing by&nbsp;سید غلام مهدی at&nbsp;مطبع حیدری</p>",
+    "notes": "<p>Seals in English of S. A. Rizvi Leather Works, page 48; notes,&nbsp;poems, and legal documents in Persian, Urdu, and English, including documents dated 1911-1912 CE, pages 51-54, rear flyleaves. Table of contents, front cover</p>",
+    "genres": [
+     "Commentaries",
+     "Catechisms"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "شرح هفت بند ملا حسن کاشی",
+    "language": "فارسی",
+    "transliteration": "šarh-e haft band",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 62/2",
+   "pages": 72,
+   "range": "55–68",
+   "lines": 11,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله علی آلآئه و الشکر علی نعمآئه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881118",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881118,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881118",
+    "shelfmark": "MS 62",
+    "project": "UUL 00062",
+    "title": "Catechism",
+    "title_ns": "خلاصه عقائد دینیه",
+    "alternate_titles": [
+     "Khulāṣah-ʼi ʻaqāʼid-i dīnīyah"
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 55-68",
+    "layout": "1 column, 11 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Seals in English of S. A. Rizvi Leather Works, page 48; notes,&nbsp;poems, and legal documents in Persian, Urdu, and English, including documents dated 1911-1912 CE, pages 51-54, rear flyleaves. Table of contents, front cover</p>",
+    "genres": [
+     "Commentaries",
+     "Catechisms"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "خلاصه عقائد دینیه",
+    "language": "فارسی",
+    "transliteration": "catečesm",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 63",
+   "pages": 446,
+   "range": "1–442",
+   "lines": 9,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "اما بعد الحمد له والصلوة علی نبینا وشفیعنا محمد کما اعد له",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881119",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881119,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881119",
+    "shelfmark": "MS 63",
+    "project": "UUL 00063",
+    "title": "Commentary on Mūsá al-Kāẓim's prayer Jawshan ṣaghīr",
+    "title_ns": "جوشن صغیر ترجمہ وتشریح مع اعراب",
+    "author": "Jāʼisī, ʻAlī Ḥasan, Mujtahid al-ʻAṣr, approximately 1846-1914",
+    "author_ns": "جائسی، علی حسن، مجتہد العصر",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جائسی، علی حسن، مجتہد العصر",
+      "name": "Jāʼisī, ʻAlī Ḥasan, Mujtahid al-ʻAṣr, approximately 1846-1914"
+     },
+     {
+      "name": "Mūsá al-Kāẓim ibn Jaʻfar, 745?-799",
+      "viaf": "https://viaf.org/viaf/62993534",
+      "lc": "https://id.loc.gov/authorities/names/n85235881"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 1-442",
+    "layout": "1 column, 9 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>Commentary in Urdu, core text in Arabic</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "جوشن صغیر ترجمه وتشریح مع اعراب",
+    "author_name": "جائسی، علی حسن، مجتهد العصر",
+    "language": "عربی و اردو",
+    "transliteration": "commentary on mūsá-ul kāẓim’s prayer jawšan ṣaġīr",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 65",
+   "pages": 332,
+   "range": "5–325",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله العلی الکبیر علی الحمد له فانه نعم المولی ونعم النصیر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881120",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881120,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881120",
+    "shelfmark": "MS 65",
+    "project": "UUL 00065",
+    "title": "Duwal al-Islām",
+    "title_ns": "تاريخ دول الاسلام",
+    "author": "Dhahabī, Muḥammad ibn Aḥmad, 1274-1348",
+    "author_ns": "محمد بن الذهبى الشافعى",
+    "author_viaf": "https://viaf.org/viaf/90043051",
+    "author_lc": "https://id.loc.gov/authorities/names/n80038012",
+    "uniform_title": "Dhahabī, Muḥammad ibn Aḥmad, 1274-1348. Duwal al-Islām",
+    "uniform_title_key": "5114",
+    "uniform_title_viaf": "https://viaf.org/viaf/178673580",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2001058024",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "محمد بن الذهبى الشافعى",
+      "name": "Dhahabī, Muḥammad ibn Aḥmad, 1274-1348",
+      "viaf": "https://viaf.org/viaf/90043051",
+      "lc": "https://id.loc.gov/authorities/names/n80038012"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-325",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>History of the dynasties of Islam</p>",
+    "part_notes": "<p>Copied from a manuscript&nbsp;dated 27 Ramaḍān 755 AH (1354 CE), page 325</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tarix-u-duwal-il-islam-ala-l-wila-wa-xulafa-il-umma-wa-muluk-i-ha-wa-alam-i-ha-v6-1551",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 67",
+   "pages": 94,
+   "range": "7–88",
+   "lines": 18,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "21 محرم 1261ق",
+   "incipit_text": "شکر تیری جناب پاک کا کہ تونی ہماری تئین اسقدر نعمتین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881121",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881121,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881121",
+    "shelfmark": "MS 67",
+    "project": "UUL 00067",
+    "title": "Taʼīd al-Muʻīn fī taqviyat ad-dīn",
+    "title_ns": "تائید المعین فی تقویۃ الدین",
+    "alternate_titles": [
+     "Support of the Helper"
+    ],
+    "author": "ʻAlavī, Yūsuf ʻAlī Lakhnavī, active 1845",
+    "author_ns": "علوی، یوسف علی لکھنوی",
+    "uniform_title": "ʻAlavī, Yūsuf ʻAlī Lakhnavī, active 1845. Taʼīd al-Muʻīn fī taqviyat ad-dīn",
+    "uniform_title_key": "11648",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "علوی، یوسف علی لکھنوی",
+      "name": "ʻAlavī, Yūsuf ʻAlī Lakhnavī, active 1845"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 7-88",
+    "layout": "1 column, 18 lines per page",
+    "script": "Nasta‘līq",
+    "date": "21 Muḥarram 1261 AH",
+    "year": 1845,
+    "part_notes": "<p>Colophon, page 88</p>",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تائید المعین فی تقویۃ الدین",
+    "author_name": "علوی، یوسف علی لکهنوی",
+    "language": "اردو",
+    "transliteration": "ta’īd-ul mu‘īn fī taqviyat ad-dīn",
+    "key": "vhmml:11648",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 69",
+   "pages": 958,
+   "range": "4–956",
+   "lines": 24,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "انکه بر لوح زبانها حرف اول نام اوست",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881122",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881122,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881122",
+    "shelfmark": "MS 69",
+    "project": "UUL 00069",
+    "title": "Farhang-i Jahāngīrī",
+    "title_ns": "فرهنگ جهانگیری",
+    "author": "Injū Shīrāzī, Ḥusayn ibn Ḥasan, -approximately 1626",
+    "author_ns": "ابن فخر الدین حسین انجو جمال الدین",
+    "author_viaf": "https://viaf.org/viaf/298163969",
+    "author_lc": "https://id.loc.gov/authorities/names/n2020032057",
+    "uniform_title": "Injū Shīrāzī, Ḥusayn ibn Ḥasan, -approximately 1626. Farhang-i Jahāngīrī",
+    "uniform_title_key": "5582",
+    "uniform_title_viaf": "https://viaf.org/viaf/6071164721404502340004",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022029600",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن فخر الدین حسین انجو جمال الدین",
+      "name": "Injū Shīrāzī, Ḥusayn ibn Ḥasan, -approximately 1626",
+      "viaf": "https://viaf.org/viaf/298163969",
+      "lc": "https://id.loc.gov/authorities/names/n2020032057"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Jahāngīr, Emperor of Hindustan, 1569-1627",
+      "viaf": "https://viaf.org/viaf/38320916",
+      "lc": "https://id.loc.gov/authorities/names/n84143316"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 4-956",
+    "layout": "1 column, 24 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Persian dictionary</p>",
+    "part_notes": "<p>Colophon, page 956. Copying dated 12 Shaʻbān, year illegible</p>",
+    "genres": [
+     "Dictionaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "farhang-e-jahangiri-v23-1830",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 70",
+   "pages": 348,
+   "range": "3–340",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881123",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881123,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881123",
+    "shelfmark": "MS 70",
+    "project": "UUL 00070",
+    "title": "Laments",
+    "title_ns": "مراثی",
+    "alternate_titles": [
+     "Marās̲ī"
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-340",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Partially copied by&nbsp;اغا حسن and سید حسین. Colophons, pages 45, 270. Text diagonal and vertical</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 71",
+   "pages": 376,
+   "range": "5–374",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19 و 20م",
+   "incipit_text": "ادم کا داد رس بنی ادم مین کون ہے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881124",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881124,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881124",
+    "shelfmark": "MS 71",
+    "project": "UUL 00071",
+    "title": "Laments",
+    "title_ns": "مراثی",
+    "alternate_titles": [
+     "Marās̲ī"
+    ],
+    "contributors": [
+     {
+      "name": "Anīs, Mīr Babar ʻAlī, 1802-1874",
+      "viaf": "https://viaf.org/viaf/7607927",
+      "lc": "https://id.loc.gov/authorities/names/n81042731"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 5-374",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Composition of one lament dated 7 Dhū al-Qaʻdah 1331 AH, 1913 CE, page 270</p>",
+    "part_notes": "<p>Partially copied by&nbsp;میر واجہ حسین and سید رضا حسین. Partial copying dated 1299-1333&nbsp;AH (1881-1914&nbsp;CE), 1902-1915&nbsp;CE; colophons, pages 41, 217, 270, 374. Text diagonal and vertical</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 72",
+   "pages": 408,
+   "range": "3–404",
+   "script_names": "نستعلیق",
+   "scribe_name": "سید اولاد حسین",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "کس کام کی زبان جو حق آشنا نہ ہو",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881125",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881125,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881125",
+    "shelfmark": "MS 72",
+    "project": "UUL 00072",
+    "title": "Laments",
+    "title_ns": "مراثی اساتذہ",
+    "alternate_titles": [
+     "Marās̲ī-yi asātiz̲ah"
+    ],
+    "contributors": [
+     {
+      "name": "Auj Lakhnavī, Mirzā Muḥammad Jaʻfar, 1853-1917",
+      "viaf": "https://viaf.org/viaf/65451068",
+      "lc": "https://id.loc.gov/authorities/names/n85211145"
+     },
+     {
+      "name": "Dabīr, Mirzā, 1803-1875",
+      "viaf": "https://viaf.org/viaf/55236025",
+      "lc": "https://id.loc.gov/authorities/names/n82020330"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-404",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes laments of Auj, Dabīr, and others. Composition of some laments dated 1286-1318 AH (1878-1900 CE), pages 88, 112</p>",
+    "part_notes": "<p>Partial copying dated 1335-1346 AH (1917-1927 CE), 1917 CE; colophons, pages 33, 66, 88, 112, 145, 368, 404. Text diagonal and vertical</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی اساتذہ",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 73",
+   "pages": 400,
+   "range": "3–397",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "ممکن نجوم ہفت فلک کا شمار ہے",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881126",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881126,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881126",
+    "shelfmark": "MS 73",
+    "project": "UUL 00073",
+    "title": "Laments",
+    "title_ns": "مراثی اساتذہ",
+    "alternate_titles": [
+     "Marās̲ī-yi asātiz̲ah"
+    ],
+    "contributors": [
+     {
+      "name": "Dabīr, Mirzā, 1803-1875",
+      "viaf": "https://viaf.org/viaf/55236025",
+      "lc": "https://id.loc.gov/authorities/names/n82020330"
+     },
+     {
+      "name": "Vaḥīd, Sayyid Muḥammad Hādī, 1832-1886",
+      "viaf": "https://viaf.org/viaf/66015977",
+      "lc": "https://id.loc.gov/authorities/names/no00050074"
+     },
+     {
+      "name": "Anīs, Mīr Babar ʻAlī, 1802-1874",
+      "viaf": "https://viaf.org/viaf/7607927",
+      "lc": "https://id.loc.gov/authorities/names/n81042731"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-397",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes laments of&nbsp;Dabīr, Vaḥīd, Anīs,&nbsp;and others</p>",
+    "part_notes": "<p>Partially copied by سید محمد نواب سلیم رضوی لکہنوی and چہوٹی آغا صاحب and آغا حسن. Colophons, pages 3, 106, 183, 207, 235, 289, 373. Some text diagonal and vertical</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی اساتذہ",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 75",
+   "pages": 396,
+   "range": "3–392",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19 و 20م",
+   "incipit_text": "آیا ہی آفتاب امامت جلال مین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881127",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881127,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881127",
+    "shelfmark": "MS 75",
+    "project": "UUL 00075",
+    "title": "Laments",
+    "title_ns": "مراثی",
+    "alternate_titles": [
+     "Marās̲ī"
+    ],
+    "contributors": [
+     {
+      "name": "Uns Lakhnavī, Mīr Mihr ʻAlī, -1890 or 1891",
+      "viaf": "https://viaf.org/viaf/151158185770520062113",
+      "lc": "https://id.loc.gov/authorities/names/n2020008012"
+     },
+     {
+      "name": "Vaḥīd, Sayyid Muḥammad Hādī, 1832-1886",
+      "viaf": "https://viaf.org/viaf/66015977",
+      "lc": "https://id.loc.gov/authorities/names/no00050074"
+     },
+     {
+      "name": "Anīs, Mīr Babar ʻAlī, 1802-1874",
+      "viaf": "https://viaf.org/viaf/7607927",
+      "lc": "https://id.loc.gov/authorities/names/n81042731"
+     },
+     {
+      "name": "Mūnis Lakhnavī, Mīr, -1875",
+      "viaf": "https://viaf.org/viaf/56157862",
+      "lc": "https://id.loc.gov/authorities/names/no00051734"
+     },
+     {
+      "name": "Nafīs, Mīr K̲h̲vurshīd ʻAlī, 1824-1901",
+      "viaf": "https://viaf.org/viaf/68066351",
+      "lc": "https://id.loc.gov/authorities/names/n89265738"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 3-392",
+    "layout": "Columns and lines variable",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes laments of Uns, Mūnis, Nafīs, Ṣafdar, Vaḥīd, Anīs,&nbsp;and others</p>",
+    "part_notes": "<p>Partially copied by اغا حسن and سید محمد مہدے and محمد کاظم and مرزا حیدر حسین. Partial copying dated 1288-1340&nbsp;AH (1871-1922 CE), 1900-1914 CE; colophons, pages 37, 73, 108, 164, 305, 349, 351, 392. Copied at فراشخانہ. Text diagonal</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مراثی",
+    "language": "اردو",
+    "transliteration": "laments",
+    "method": "title_many_no_author"
+   }
+  }
+ ]
+}

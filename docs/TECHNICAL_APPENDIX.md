@@ -18315,3 +18315,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - repository 1177، `anjuman`، `pk-karachi-anjuman-taraqqi-urdu`: ۲ عنوان و ۳ تصمیم. آثار به ۹۲٬۴۵۸ و کتابخانه‌ها به ۴۵۶ رسید.
 - **ابزار:** `review.sh <name> <slug>` در scratchpad ساخت، کلیدها، مؤلفان دیگر و عنوان‌های نزدیک را یک‌جا چاپ می‌کند.
 - **تولید:** پس از `eyes`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{anvar,itq,faisalabad,anjuman}.json`.
+
+### گام ۱۴.۶۳۶: vHMML، سه کتابخانۀ هند
+- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 1384، `umdat`، `in-lucknow-umdat-ul-ulama`: یک عنوان و یک تصمیم. آثار از ۹۲٬۴۵۸ به ۹۲٬۴۹۹ رسید.
+  - repository 1383، `faarl`، `in-delhi-fakhruddin-ali-ahmed-library`: ۸ عنوان و ۱۰ تصمیم. آثار به ۹۲٬۵۴۵ رسید.
+  - repository 1680، `malaibar`، `in-kaithappoyil-malaibar-foundation`: ۱۷ عنوان، بی تصمیم. آثار به ۹۲٬۵۷۳ و کتابخانه‌ها به ۴۵۹ رسید.
+- **تولید:** پس از `anjuman`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{umdat,faarl,malaibar}.json`.
