@@ -13,9 +13,12 @@ import re
 import sys
 
 CALL = re.compile(r"(?:__|trans_choice|@lang)\(\s*'((?:[^'\\]|\\.)*)'")
+# one of two keys by a condition: __($many ? 'جلدهای :numbers' : 'جلد :numbers', …)
+CHOICE = re.compile(r"(?:__|trans_choice)\(\s*(?!')[^?\n}]*?\?\s*'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'")
 keys = set()
 for path in glob.glob('resources/views/**/*.blade.php', recursive=True) + glob.glob('app/**/*.php', recursive=True):
-    for key in CALL.findall(open(path, encoding='utf-8').read()):
+    text = open(path, encoding='utf-8').read()
+    for key in CALL.findall(text) + [k for pair in CHOICE.findall(text) for k in pair]:
         key = key.replace("\\'", "'")
         if re.search(r'[؀-ۿ]', key):
             keys.add(key)

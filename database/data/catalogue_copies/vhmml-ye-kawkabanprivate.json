@@ -1,0 +1,81 @@
+{
+ "step": "14.593",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ye-kawkaban-private-library",
+  "name": "کتابخانۀ شخصی در کوکبان",
+  "city": "کوکبان",
+  "country": "یمن",
+  "full_name": "کتابخانۀ شخصی در کوکبان"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "ZMT 02120",
+   "pages": 354,
+   "range": "1–354",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "25 رمضان 1340ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/879081",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 879081,
+    "url": "https://w3id.org/vhmml/readingRoom/view/879081",
+    "project": "ZMT 02120",
+    "title": "al-Mawāhib al-sanīyah wa-al-fawākih al-janīyah min aghṣān al-shajarah al-Mahdawīyah wa-al-Mutawakkilīyah. Part 1",
+    "title_ns": "المواهب السنيه مما من الله تعالى من الفواكه الجنيه من اغصان الشجره المتوكليه",
+    "alternate_titles": [
+     "al-Mawāhib al-sanīyah mimmā manna Allāh taʻālá min al-fawākih al-janīyah min aghṣān al-shajarah al-Mutawakkilīyah"
+    ],
+    "author": "Kawkabānī, al-Ḥasan ibn ʻAbd al-Raḥmān, 1765 or 1766-1849",
+    "author_ns": "الحسن بن عبد الرحمن بن احمد",
+    "author_viaf": "https://viaf.org/viaf/10166169338890512258",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022101426",
+    "uniform_title": "Kawkabānī, al-Ḥasan ibn ʻAbd al-Raḥmān, 1765 or 1766-1849. Mawāhib al-sanīyah wa-al-fawākih al-janīyah min aghṣān al-shajarah al-Mahdawīyah wa-al-Mutawakkilīyah",
+    "uniform_title_key": "6770",
+    "uniform_title_viaf": "https://viaf.org/viaf/8166169278990512269",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022101427",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الحسن بن عبد الرحمن بن احمد",
+      "name": "Kawkabānī, al-Ḥasan ibn ʻAbd al-Raḥmān, 1765 or 1766-1849",
+      "viaf": "https://viaf.org/viaf/10166169338890512258",
+      "lc": "https://id.loc.gov/authorities/names/no2022101426"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-354",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "25 Ramaḍān 1340 AH",
+    "year": 1922,
+    "item_notes": "<p>History of the Zaydī imams. Table of contents, rear flyleaf</p>",
+    "part_notes": "<p>Copied by الشريف السيد حسن بن عبد الله. Colophon, page 354</p>",
+    "notes": "<p>Notes, poems, and excerpts, front and rear flyleaves</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Daniel Varisco. Prepared for upload by the “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton, NJ, funding provided by the National Endowment of the Humanities and the Gerard B. Lambert Foundation. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "المواهب-السنیه-مما-من-الله-من-الفواکه-الجنیه-من-أغصان-الشجرة-المتوکلیه-99205",
+    "method": "override",
+    "via_record": "vhmml:142846"
+   }
+  }
+ ]
+}

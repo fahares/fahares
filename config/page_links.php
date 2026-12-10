@@ -115,6 +115,22 @@ return [
             'across_lines' => true,
         ],
     ],
+    // Fankha's own page texts (step 14.595): the «[ف: ۱۲ - ۸۳]», «[نشریه: ۶ - ۶۹۴]» that end a copy's lines are, as Dena's,
+    // pages of the catalogue of the library its line names, «۱۵. تهران؛ مفتاح؛ شماره نسخه: ۲۲/۸», by the option
+    // line_library of Fankha's citation forms (citation_forms_fankha_lines_step14_595.php, a copy of Dena's). The line is in
+    // the reader's spelling (ی، ک، ه for ة); a copy without a number, «تهران؛ ملی؛ شماره نسخه: عکسی بدون شماره», too.
+    'fankha' => [
+        'contextual' => [
+            'names' => 'ف',
+            'after' => '\\[[\\s\\/]*',
+            'window' => 2000,
+            'line_libraries' => true,
+            'across_lines' => true,
+            'line' => '(?:^|\\n)[^\\S\\n]*(?:[0-9۰-۹]+[^\\S\\n]*\\.[^\\S\\n]*)?([^؛\\n:]{2,30}?)[^\\S\\n]*؛[^\\S\\n]*([^؛\\n:]{2,80}?)[^\\S\\n]*؛[^\\S\\n]*شماره[^\\S\\n]*نسخه[^\\S\\n]*:',
+            // a later copy's numbered line, or a new work («●»), whose library the line pattern did not read
+            'next' => '\\n[^\\S\\n]*(?:[0-9۰-۹]+[^\\S\\n]*\\.[^\\S\\n]*[^؛\\n]{2,30}؛|●)',
+        ],
+    ],
     // the Masjid-e A'zam catalogue's «به جلد 2 ص 304 رجوع شود», «به ج 1 ص 219 مراجعه شود», «به جلد 2 ص 286 همین فهرست
     // رجوع شود» (step 14.513): a volume and page of itself, between «به» and «رجوع/مراجعه»; bounded by its own volumes'
     // pages, as it has no entry in config('bibliography.sources')

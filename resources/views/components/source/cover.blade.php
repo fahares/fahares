@@ -5,7 +5,7 @@
 @php $url = $source->coverUrl(); @endphp
 <div {{ $attributes->class(['relative aspect-[2/3] overflow-hidden bg-paper', 'shadow-[0_12px_28px_-14px_rgba(74,52,24,0.55)]']) }}>
     @if($url)
-        <img src="{{ $url }}" alt="جلد {{ $source->title }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" data-source-cover>
+        <img src="{{ $url }}" alt="{{ __('جلد :title', ['title' => $source->title]) }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" data-source-cover>
     @else
         <div class="absolute inset-0 grid place-items-center p-[12%] bg-[#5b3a29] dark:bg-[#3a2619] text-center" data-source-cover-plain>
             <div class="absolute inset-[6%] border border-[#c9a45c]/60"></div>

@@ -11,7 +11,7 @@
 <x-ui.card framed class="space-y-3" x-data="{ more: false }">
     @if($direct->kind === DirectAnswer::NUMBER)
         <h2 class="rubric text-base">{!! __('نسخه‌ای با شمارۀ :number می‌جویید؟', ['number' => '<span dir="ltr">' . e(Num::digits($direct->number)) . '</span>']) !!}</h2>
-        <p class="text-xs text-muted">{{ __('این شماره در :count کتابخانه هست. کتابخانه را برگزینید:', ['count' => Num::num($direct->libraryCounts->count())]) }}</p>
+        <p class="text-xs text-muted">{{ trans_choice('این شماره در :count کتابخانه هست. کتابخانه را برگزینید:', $direct->libraryCounts->count(), ['count' => Num::num($direct->libraryCounts->count())]) }}</p>
         <div class="flex flex-wrap gap-1.5 text-xs">
             @foreach($direct->libraryCounts->values() as $i => $row)
                 <a href="{{ route('search', ['q' => $place($row['library']) . ' ' . $direct->number, 'type' => 'manuscripts']) }}" title="{{ $row['library']->display_name }}"
