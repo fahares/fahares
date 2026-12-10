@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Follow extends Model
 {
     /** The kinds that can be followed: the key in addresses => [class, label]. */
+    // @i18n
     public const TYPES = [
         'work' => [Work::class, 'اثر'],
         'person' => [Person::class, 'شخص'],
@@ -62,10 +63,15 @@ class Follow extends Model
     /** «۲ نسخۀ تازه، ۱ ویرایش»; empty when there is none. */
     public function newsLine(): string
     {
-        return \App\Support\Fa::digits(implode('، ', array_filter(array_map(
-            fn ($kind, $label) => ($n = $this->news[$kind] ?? 0) ? $n . ' ' . $label : null,
-            array_keys(self::NEWS), self::NEWS,
-        ))));
+        // whole count sentences, one for each kind of news (backlog item 138)
+        $count = fn (string $kind) => $this->news[$kind] ?? 0;
+        $number = fn (string $kind) => ['count' => \App\Support\Num::num($count($kind))];
+
+        return implode(__('، '), array_filter([
+            $count('manuscripts') ? trans_choice(':count نسخۀ تازه', $count('manuscripts'), $number('manuscripts')) : null,
+            $count('works') ? trans_choice(':count اثر تازه', $count('works'), $number('works')) : null,
+            $count('edits') ? trans_choice(':count ویرایش', $count('edits'), $number('edits')) : null,
+        ]));
     }
 
     /** A merged record's follows go to the record it went into; a user who followed both keeps one. */

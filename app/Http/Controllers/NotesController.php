@@ -92,7 +92,7 @@ class NotesController extends Controller
         if (! $request->boolean('public')) {
             $note->makePrivate();
         } elseif (! $note->anchored()) {
-            return response()->json(['message' => 'تنها یادداشتی که روی تکه‌ای از متن منبع است عمومی می‌شود.'], 422);
+            return response()->json(['message' => __('تنها یادداشتی که روی تکه‌ای از متن منبع است عمومی می‌شود.')], 422);
         } else {
             $note->makePublic($request->user(), $this->creditName($request));
         }
@@ -161,10 +161,10 @@ class NotesController extends Controller
         ];
         $recent = RecentView::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => $w->where('title', 'like', $like))
             ->latest('viewed_at')->limit(15)->get()
-            ->map(fn ($v) => $row($v->viewable_type, $v->viewable_id, $v->page, $v->title, 'اخیر'));
+            ->map(fn ($v) => $row($v->viewable_type, $v->viewable_id, $v->page, $v->title, __('اخیر')));
         $marked = Bookmark::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => $w->where('title', 'like', $like))
             ->latest('id')->limit(15)->get()
-            ->map(fn ($b) => $row($b->bookmarkable_type, $b->bookmarkable_id, $b->page, $b->title, 'نشان'));
+            ->map(fn ($b) => $row($b->bookmarkable_type, $b->bookmarkable_id, $b->page, $b->title, __('نشان')));
 
         return response()->json($recent->concat($marked)->unique('key')->values());
     }

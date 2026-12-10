@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'مقایسۀ نسخه‌ها' . ($copies->first()?->work ? ': ' . $copies->first()->work->primary_title : '') . ' | فهارس')
+@section('title', __('مقایسۀ نسخه‌ها') . ($copies->first()?->work ? ': ' . $copies->first()->work->primary_title : '') . ' | ' . __('فهارس'))
 @section('robots', 'noindex, follow')
 
 @section('content')
@@ -12,7 +12,7 @@
     $ids = $copies->pluck('id');
     $with = fn ($id) => route('compare', ['ms' => $ids->concat([$id])->unique()->implode(',')]);
     $without = fn ($id) => route('compare', ['ms' => $ids->reject(fn ($x) => $x === $id)->implode(',')]);
-    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->name ?? (is_string($m->library) ? $m->library : null), $m->shelfmark ? Num::digits('ش ' . $m->shelfmark) : null]));
+    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->name ?? (is_string($m->library) ? $m->library : null), $m->shelfmark ? Num::digits(__('ش :no', ['no' => $m->shelfmark])) : null]));
 @endphp
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
      x-data="{
@@ -43,21 +43,21 @@
         },
      }">
     <header class="space-y-1">
-        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">مقایسۀ نسخه‌ها</h1>
+        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">{{ __('مقایسۀ نسخه‌ها') }}</h1>
         <p class="text-xs text-muted">
-            دو تا {{ Num::num($max) }} نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون پایه نیستند. ستون نخست پایه است؛ پایه را از سر هر ستون می‌توان دیگر کرد.
+            {{ __('دو تا :max نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون پایه نیستند. ستون نخست پایه است؛ پایه را از سر هر ستون می‌توان دیگر کرد.', ['max' => Num::num($max)]) }}
         </p>
     </header>
 
     @if($copies->isEmpty())
         <p class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">
-            نسخه‌ای برای مقایسه برگزیده نشده است. در صفحۀ هر نسخه، دکمۀ «مقایسه» را بزنید.
+            {{ __('نسخه‌ای برای مقایسه برگزیده نشده است. در صفحۀ هر نسخه، دکمۀ «مقایسه» را بزنید.') }}
         </p>
     @else
         <div class="flex flex-wrap items-center gap-3 text-xs">
-            <label class="inline-flex items-center gap-1.5 text-muted"><input type="checkbox" x-model="differing"> فقط ردیف‌هایی که فرق دارند</label>
+            <label class="inline-flex items-center gap-1.5 text-muted"><input type="checkbox" x-model="differing"> {{ __('فقط ردیف‌هایی که فرق دارند') }}</label>
             @if($copies->count() < 2)
-                <span class="text-cinnabar">نسخۀ دیگری از فهرست پایین بیفزایید.</span>
+                <span class="text-cinnabar">{{ __('نسخۀ دیگری از فهرست پایین بیفزایید.') }}</span>
             @endif
         </div>
 
@@ -68,11 +68,11 @@
                         <th class="sticky start-0 bg-paper w-28 min-w-[7rem] p-3 text-start text-xs text-muted font-normal"></th>
                         @foreach($copies as $m)
                             <th class="p-3 text-start align-top min-w-[14rem] border-s border-line" data-compare-column="{{ $m->id }}" :class="base === {{ $loop->index }} &amp;&amp; 'bg-gold/10'">
-                                <a href="{{ route('manuscripts.show', $m) }}" class="font-bold text-ink hover:text-cinnabar">{{ $label($m) ?: 'نسخۀ ' . Num::digits($m->id) }}</a>
+                                <a href="{{ route('manuscripts.show', $m) }}" class="font-bold text-ink hover:text-cinnabar">{{ $label($m) ?: __('نسخۀ :id', ['id' => Num::digits($m->id)]) }}</a>
                                 @if($copies->count() > 1)
-                                    <a href="{{ $without($m->id) }}" class="ms-1 text-xs text-muted hover:text-red-600" title="برداشتن از مقایسه">×</a>
-                                    <label class="mt-1 flex items-center gap-1 text-[11px] font-normal text-muted cursor-pointer" title="آغاز و انجام نسخه‌های دیگر با این ستون سنجیده شود">
-                                        <input type="radio" name="compare-base" value="{{ $loop->index }}" :checked="base === {{ $loop->index }}" @change="base = {{ $loop->index }}" data-compare-base> پایۀ سنجش
+                                    <a href="{{ $without($m->id) }}" class="ms-1 text-xs text-muted hover:text-red-600" title="{{ __('برداشتن از مقایسه') }}">×</a>
+                                    <label class="mt-1 flex items-center gap-1 text-[11px] font-normal text-muted cursor-pointer" title="{{ __('آغاز و انجام نسخه‌های دیگر با این ستون سنجیده شود') }}">
+                                        <input type="radio" name="compare-base" value="{{ $loop->index }}" :checked="base === {{ $loop->index }}" @change="base = {{ $loop->index }}" data-compare-base> {{ __('پایۀ سنجش') }}
                                     </label>
                                 @endif
                             </th>
@@ -107,15 +107,15 @@
         @if($others->isNotEmpty())
             <section class="space-y-2" x-data="{ q: '' }" data-compare-others>
                 <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="text-sm font-bold text-ink">نسخه‌های دیگر «{{ $copies->first()->work?->primary_title }}»</h2>
-                    <input x-model="q" placeholder="پالایش با کتابخانه، شماره یا تاریخ…" class="ms-auto w-64 max-w-full text-xs border border-line-strong rounded-sm px-2 py-1 bg-paper">
+                    <h2 class="text-sm font-bold text-ink">{{ __('نسخه‌های دیگر «:title»', ['title' => $copies->first()->work?->primary_title]) }}</h2>
+                    <input x-model="q" placeholder="{{ __('پالایش با کتابخانه، شماره یا تاریخ…') }}" class="ms-auto w-64 max-w-full text-xs border border-line-strong rounded-sm px-2 py-1 bg-paper">
                 </div>
                 <ul class="bg-surface rounded-sm border border-line divide-y divide-line max-h-96 overflow-y-auto text-sm">
                     @foreach($others as $m)
                         @php $line = implode('، ', array_filter([$label($m), $m->city, $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
                         <li class="flex items-center gap-3 px-4 py-2" x-show="! q || @js($line).includes(q)">
-                            <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: 'نسخۀ ' . Num::digits($m->id) }}</a>
-                            <a href="{{ $with($m->id) }}" class="shrink-0 text-xs font-bold text-cinnabar hover:underline" data-compare-add>+ افزودن</a>
+                            <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: __('نسخۀ :id', ['id' => Num::digits($m->id)]) }}</a>
+                            <a href="{{ $with($m->id) }}" class="shrink-0 text-xs font-bold text-cinnabar hover:underline" data-compare-add>{{ __('+ افزودن') }}</a>
                         </li>
                     @endforeach
                 </ul>

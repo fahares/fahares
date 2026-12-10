@@ -26,11 +26,11 @@ class TextLinksController extends Controller
         $class = TextLink::TARGETS[$data['target']['type']];
         $target = $class::find($data['target']['id']);
         if (! $target) {
-            return response()->json(['message' => 'این رکورد پیدا نشد.'], 422);
+            return response()->json(['message' => __('این رکورد پیدا نشد.')], 422);
         }
         $user = $request->user();
         if (TextLink::where('user_id', $user->id)->where('status', 'pending')->count() >= TextLink::MAX_PENDING) {
-            return response()->json(['message' => 'پیوندهای در انتظار داوری شما بسیار است؛ پس از داوری آن‌ها دوباره بکوشید.'], 429);
+            return response()->json(['message' => __('پیوندهای در انتظار داوری شما بسیار است؛ پس از داوری آن‌ها دوباره بکوشید.')], 429);
         }
 
         $link = TextLink::firstOrCreate([

@@ -19,6 +19,7 @@ class Bookmark extends Model
     protected $guarded = ['id'];
 
     /** The kinds that can be bookmarked: the key in addresses and filters => [class, label]. */
+    // @i18n
     public const TYPES = [
         'manuscript' => [Manuscript::class, 'نسخه'],
         'work' => [Work::class, 'اثر'],
@@ -29,6 +30,7 @@ class Bookmark extends Model
     ];
 
     /** The user's own status of a bookmarked record (step 14.564): key => label. */
+    // @i18n
     public const STATUSES = [
         'to-see' => 'باید دید',
         'seen' => 'دیده‌ام',

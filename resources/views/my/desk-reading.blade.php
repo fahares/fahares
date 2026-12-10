@@ -28,15 +28,15 @@
         async unread(id) { await request(@js(url('/my/desk/reading')) + '/' + id + '/unread', 'POST'); location.reload() },
      }">
     <p class="text-xs text-muted">
-        صفحه‌ها و مدخل‌های منابع را با دکمۀ «صف خواندن» در خود صفحه بیفزایید؛ در صفحۀ منبع «۱۰ صفحۀ بعد» هم یک‌جا افزوده می‌شود.
-        آنجا «خواندم، بعدی» صفحۀ بعدی صف را باز می‌کند.
+        {{ __('صفحه‌ها و مدخل‌های منابع را با دکمۀ «صف خواندن» در خود صفحه بیفزایید؛ در صفحۀ منبع «۱۰ صفحۀ بعد» هم یک‌جا افزوده می‌شود.') }}
+        {{ __('آنجا «خواندم، بعدی» صفحۀ بعدی صف را باز می‌کند.') }}
     </p>
 
     <section class="space-y-2">
         <div class="flex items-center gap-2">
-            <h2 class="text-sm font-bold text-ink">در صف <span class="text-muted font-normal" x-text="'(' + order.length.toLocaleString('fa-IR') + ')'"></span></h2>
+            <h2 class="text-sm font-bold text-ink">{{ __('در صف') }} <span class="text-muted font-normal" x-text="'(' + fmt(order.length) + ')'"></span></h2>
             @if($unread->isNotEmpty())
-                <a href="{{ $unread->first()->row['url'] }}" class="ms-auto px-3 py-1 rounded-full bg-cinnabar text-white text-xs font-bold" data-reading-start>آغاز خواندن ←</a>
+                <a href="{{ $unread->first()->row['url'] }}" class="ms-auto px-3 py-1 rounded-full bg-cinnabar text-white text-xs font-bold" data-reading-start>{{ __('آغاز خواندن ←') }}</a>
             @endif
         </div>
         @if($unread->isNotEmpty())
@@ -45,24 +45,24 @@
                     <li class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5" data-reading-row="{{ $item->id }}" draggable="true"
                         x-show="order.includes({{ $item->id }})" :style="`order: ${order.indexOf({{ $item->id }})}`"
                         @dragstart="dragging = {{ $item->id }}" @dragover.prevent @drop.prevent="drop({{ $item->id }})">
-                        <span class="text-[11px] text-muted w-6 text-center cursor-move" x-text="(order.indexOf({{ $item->id }}) + 1).toLocaleString('fa-IR')"></span>
-                        <span class="text-[11px] text-cinnabar font-bold w-20 shrink-0">{{ $types[\App\Models\Bookmark::typeOf($item->readable, $item->page)][1] ?? '' }}</span>
+                        <span class="text-[11px] text-muted w-6 text-center cursor-move" x-text="fmt(order.indexOf({{ $item->id }}) + 1)"></span>
+                        <span class="text-[11px] text-cinnabar font-bold w-20 shrink-0">{{ __($types[\App\Models\Bookmark::typeOf($item->readable, $item->page)][1] ?? '') }}</span>
                         <div class="min-w-[11rem] flex-1">
                             <a href="{{ $item->row['url'] }}" class="block text-sm font-bold text-ink hover:text-cinnabar truncate">{{ $item->row['title'] }}</a>
                             @if($item->row['sub'])<p class="text-xs text-muted truncate">{{ $item->row['sub'] }}</p>@endif
                         </div>
                         <span class="flex items-center gap-2 text-[11px] text-muted shrink-0">
-                            <button type="button" class="hover:text-cinnabar" @click="move({{ $item->id }}, -1)" title="بالاتر">▲</button>
-                            <button type="button" class="hover:text-cinnabar" @click="move({{ $item->id }}, 1)" title="پایین‌تر">▼</button>
-                            <button type="button" class="hover:text-cinnabar" @click="read({{ $item->id }})">خواندم</button>
-                            <button type="button" class="hover:text-red-600" @click="drop_({{ $item->id }})">برداشتن</button>
+                            <button type="button" class="hover:text-cinnabar" @click="move({{ $item->id }}, -1)" title="{{ __('بالاتر') }}">▲</button>
+                            <button type="button" class="hover:text-cinnabar" @click="move({{ $item->id }}, 1)" title="{{ __('پایین‌تر') }}">▼</button>
+                            <button type="button" class="hover:text-cinnabar" @click="read({{ $item->id }})">{{ __('خواندم') }}</button>
+                            <button type="button" class="hover:text-red-600" @click="drop_({{ $item->id }})">{{ __('برداشتن') }}</button>
                         </span>
                     </li>
                 @endforeach
             </ol>
         @else
             <p class="bg-surface p-6 rounded-sm border border-line text-center text-sm text-muted">
-                صفی ندارید. در صفحۀ هر منبع یا مدخل، دکمۀ «صف خواندن» را بزنید.
+                {{ __('صفی ندارید. در صفحۀ هر منبع یا مدخل، دکمۀ «صف خواندن» را بزنید.') }}
             </p>
         @endif
     </section>
@@ -70,10 +70,10 @@
     @if($read->isNotEmpty())
         <section class="space-y-2">
             <div class="flex items-center gap-2">
-                <h2 class="text-sm font-bold text-ink">خوانده‌ها <span class="text-muted font-normal">({{ Num::num($readTotal) }})</span></h2>
-                <form method="post" action="{{ route('desk.reading.clear') }}" class="ms-auto" onsubmit="return confirm('فهرست خوانده‌ها پاک شود؟')">
+                <h2 class="text-sm font-bold text-ink">{{ __('خوانده‌ها') }} <span class="text-muted font-normal">({{ Num::num($readTotal) }})</span></h2>
+                <form method="post" action="{{ route('desk.reading.clear') }}" class="ms-auto" onsubmit="return confirm('{{ __('فهرست خوانده‌ها پاک شود؟') }}')">
                     @csrf @method('DELETE')
-                    <button class="text-[11px] text-muted hover:text-red-600">پاک کردن خوانده‌ها</button>
+                    <button class="text-[11px] text-muted hover:text-red-600">{{ __('پاک کردن خوانده‌ها') }}</button>
                 </form>
             </div>
             <ul class="bg-surface rounded-sm border border-line divide-y divide-line">
@@ -83,7 +83,7 @@
                             <a href="{{ $item->row['url'] }}" class="block text-sm text-muted hover:text-cinnabar truncate">{{ $item->row['title'] }}@if($item->row['sub'])<span class="text-xs">، {{ $item->row['sub'] }}</span>@endif</a>
                         </div>
                         <span class="text-[11px] text-muted shrink-0">{{ \App\Support\LocalDate::format($item->read_at, 'long') }}</span>
-                        <button type="button" class="text-[11px] text-muted hover:text-cinnabar shrink-0" @click="unread({{ $item->id }})">به صف برگردد</button>
+                        <button type="button" class="text-[11px] text-muted hover:text-cinnabar shrink-0" @click="unread({{ $item->id }})">{{ __('به صف برگردد') }}</button>
                     </li>
                 @endforeach
             </ul>

@@ -20,8 +20,8 @@ until it is whole.
 - In a public template, show numbers with `Num::digits` / `Num::num` and the site's own dates with `@jdate` or
   `LocalDate::format`, not `Fa::` or `Jalali::`: a test fails on those. `Fa` and `Jalali` stay for keys, index fields,
   stored data, commands and the panel.
-- In a template whose text is already wrapped (every public template but `compare`, `messages/*`, `my/*`,
-  `auth/*` and the desk components `bookmark`, `text-notes`, `project-picker`, `feedback`, `edit/inline-desk`), write new interface text as
+- In a public template (all of them are wrapped, the account and desk pages too, since step 14.614; the panel is
+  not), write new interface text as
   `{{ __('متن فارسی') }}`, a sentence with a name or number in it as `__('… :name …', [...])` or
   `trans_choice(':count …', $n, ['count' => Num::num($n)])`, and add its Arabic to `lang/ar.json`.
   `scripts/dev/i18n-keys --missing` lists what has no Arabic yet, and `TranslationsTest` fails on it. The terms are in

@@ -7,11 +7,11 @@
     $tab = 'px-3 py-1 rounded-full border text-xs transition';
 @endphp
     <div class="space-y-3">
-        <nav class="flex flex-wrap items-center gap-1.5" aria-label="نوع نشان‌ها">
-            <a href="{{ $here(['type' => null]) }}" class="{{ $tab }} {{ ! $filters['type'] ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">همه {{ Num::num($total) }}</a>
+        <nav class="flex flex-wrap items-center gap-1.5" aria-label="{{ __('نوع نشان‌ها') }}">
+            <a href="{{ $here(['type' => null]) }}" class="{{ $tab }} {{ ! $filters['type'] ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">{{ __('همه :count', ['count' => Num::num($total)]) }}</a>
             @foreach($types as $key => [, $label])
                 @if($counts[$key] ?? 0)
-                    <a href="{{ $here(['type' => $key]) }}" class="{{ $tab }} {{ $filters['type'] === $key ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">{{ $label }} {{ Num::num($counts[$key]) }}</a>
+                    <a href="{{ $here(['type' => $key]) }}" class="{{ $tab }} {{ $filters['type'] === $key ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:text-cinnabar' }}">{{ __($label) }} {{ Num::num($counts[$key]) }}</a>
                 @endif
             @endforeach
         </nav>
@@ -20,27 +20,27 @@
             @if($filters['project'])<input type="hidden" name="project" value="{{ $filters['project'] }}">@endif
             @if($filters['tag'])<input type="hidden" name="tag" value="{{ $filters['tag'] }}">@endif
             <input type="hidden" name="tab" value="bookmarks">
-            <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="جستجو در عنوان"
+            <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="{{ __('جستجو در عنوان') }}"
                    class="flex-1 min-w-[12rem] rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">
-            <select name="status" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()" aria-label="وضعیت">
-                <option value="">همۀ وضعیت‌ها</option>
-                @foreach($statuses as $key => $label)<option value="{{ $key }}" @selected($filters['status'] === $key)>{{ $label }}</option>@endforeach
-                <option value="-" @selected($filters['status'] === '-')>بی وضعیت</option>
+            <select name="status" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()" aria-label="{{ __('وضعیت') }}">
+                <option value="">{{ __('همۀ وضعیت‌ها') }}</option>
+                @foreach($statuses as $key => $label)<option value="{{ $key }}" @selected($filters['status'] === $key)>{{ __($label) }}</option>@endforeach
+                <option value="-" @selected($filters['status'] === '-')>{{ __('بی وضعیت') }}</option>
             </select>
             @if($projects->isNotEmpty())
-                <select name="project" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()" aria-label="پروژه">
-                    <option value="">همۀ پروژه‌ها</option>
+                <select name="project" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()" aria-label="{{ __('پروژه') }}">
+                    <option value="">{{ __('همۀ پروژه‌ها') }}</option>
                     @foreach($projects as $p)<option value="{{ $p->id }}" @selected((string) $filters['project'] === (string) $p->id)>{{ $p->title }}</option>@endforeach
-                    <option value="-" @selected($filters['project'] === '-')>بیرون از پروژه‌ها</option>
+                    <option value="-" @selected($filters['project'] === '-')>{{ __('بیرون از پروژه‌ها') }}</option>
                 </select>
             @endif
             <select name="sort" class="rounded-full border border-line-strong bg-surface px-3 py-1.5 text-ink" onchange="this.form.submit()">
-                <option value="new">تازه‌ترین</option>
-                <option value="title" @selected($filters['sort'] === 'title')>بر پایۀ عنوان</option>
+                <option value="new">{{ __('تازه‌ترین') }}</option>
+                <option value="title" @selected($filters['sort'] === 'title')>{{ __('بر پایۀ عنوان') }}</option>
             </select>
-            <button class="px-3 py-1.5 rounded-full bg-cinnabar text-white font-bold">جستجو</button>
+            <button class="px-3 py-1.5 rounded-full bg-cinnabar text-white font-bold">{{ __('جستجو') }}</button>
             @if($total)
-                <a href="{{ route('desk.export', array_filter(array_merge($filters, ['sort' => null]))) }}" class="ms-auto text-muted hover:text-cinnabar" title="فهرست همین نشان‌ها در پروندۀ CSV">خروجی CSV</a>
+                <a href="{{ route('desk.export', array_filter(array_merge($filters, ['sort' => null]))) }}" class="ms-auto text-muted hover:text-cinnabar" title="{{ __('فهرست همین نشان‌ها در پروندۀ CSV') }}">{{ __('خروجی CSV') }}</a>
             @endif
         </form>
         <x-desk-tags :tags="$tagList" :current="$filters['tag']" :url="fn ($tag) => $here(['tag' => $tag])" />
@@ -58,16 +58,16 @@
                 <div class="flex items-start gap-3">
                     <div class="min-w-0 flex-1 space-y-1">
                         <p class="text-[11px] text-muted">
-                            <span class="font-bold text-cinnabar">{{ $types[$b->type()][1] }}</span>
-                            <template x-if="status"><span> · <span class="text-ink font-bold" x-text="@js($statuses)[status]"></span></span></template>
+                            <span class="font-bold text-cinnabar">{{ __($types[$b->type()][1]) }}</span>
+                            <template x-if="status"><span> · <span class="text-ink font-bold" x-text="@js(collect($statuses)->map(fn ($l) => __($l)))[status]"></span></span></template>
                             <span> · {{ \App\Support\LocalDate::format($b->created_at, 'long') }}</span>
                         </p>
                         @if($row)
                             <a href="{{ $row['url'] }}" class="block font-naskh text-lg font-bold text-ink hover:text-cinnabar leading-relaxed">{{ $row['title'] }}</a>
                             @if($row['sub'])<p class="text-sm text-muted">{{ $row['sub'] }}</p>@endif
                         @else
-                            <p class="font-naskh text-lg font-bold text-muted leading-relaxed">{{ $b->title ?: 'رکورد' }}</p>
-                            <p class="text-xs text-muted">این رکورد دیگر در فهارس نیست.</p>
+                            <p class="font-naskh text-lg font-bold text-muted leading-relaxed">{{ $b->title ?: __('رکورد') }}</p>
+                            <p class="text-xs text-muted">{{ __('این رکورد دیگر در فهارس نیست.') }}</p>
                         @endif
                         <div x-show="tags.length" class="flex flex-wrap gap-1 pt-0.5" data-bookmark-tags>
                             <template x-for="t in tags" :key="t">
@@ -80,24 +80,24 @@
                             </template>
                         </div>
                         @if($n = $noteCounts[$b->bookmarkable_type . ':' . $b->bookmarkable_id . ':' . $b->page] ?? 0)
-                            <a href="{{ route('desk', ['tab' => 'notes', 'q' => $b->title]) }}" class="inline-block text-xs text-cinnabar hover:underline">{{ Num::num($n) }} یادداشت</a>
+                            <a href="{{ route('desk', ['tab' => 'notes', 'q' => $b->title]) }}" class="inline-block text-xs text-cinnabar hover:underline">{{ trans_choice(':count یادداشت', $n, ['count' => Num::num($n)]) }}</a>
                         @endif
                     </div>
                     <div class="flex flex-col items-end gap-1 text-[11px] shrink-0">
-                        <button type="button" class="text-muted hover:text-cinnabar" @click="editing = ! editing">وضعیت، پروژه و برچسب</button>
-                        <button type="button" class="text-muted hover:text-red-600" @click="remove()">برداشتن</button>
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="editing = ! editing">{{ __('وضعیت، پروژه و برچسب') }}</button>
+                        <button type="button" class="text-muted hover:text-red-600" @click="remove()">{{ __('برداشتن') }}</button>
                     </div>
                 </div>
                 <div x-show="editing" x-cloak class="mt-3 grid gap-3 sm:grid-cols-2 rounded-lg border border-line bg-paper p-3">
-                    <label class="block text-[11px] text-muted">وضعیت
+                    <label class="block text-[11px] text-muted">{{ __('وضعیت') }}
                         <select class="mt-1 w-full rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm text-ink" :value="status" @change="setStatus($event.target.value)">
-                            <option value="">بی وضعیت</option>
-                            @foreach($statuses as $key => $label)<option value="{{ $key }}">{{ $label }}</option>@endforeach
+                            <option value="">{{ __('بی وضعیت') }}</option>
+                            @foreach($statuses as $key => $label)<option value="{{ $key }}">{{ __($label) }}</option>@endforeach
                         </select>
                     </label>
                     <template x-if="editing"><x-project-picker kind="bookmark" id-expr="id" /></template>
-                    <label class="block text-[11px] text-muted sm:col-span-2">برچسب‌ها، با ویرگول جدا
-                        <input type="text" :value="tags.join('، ')" @change="setTags($event.target.value)" maxlength="400" placeholder="مثلاً: تصحیح، منطق، دیدنی در سفر قم" data-bookmark-tags-input
+                    <label class="block text-[11px] text-muted sm:col-span-2">{{ __('برچسب‌ها، با ویرگول جدا') }}
+                        <input type="text" :value="tags.join('{{ __('،') }}')" @change="setTags($event.target.value)" maxlength="400" placeholder="{{ __('مثلاً: تصحیح، منطق، دیدنی در سفر قم') }}" data-bookmark-tags-input
                                class="mt-1 w-full rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm text-ink">
                     </label>
                 </div>
@@ -105,9 +105,9 @@
         @empty
             <li class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">
                 @if($total)
-                    نشانی با این جستجو یافت نشد. <a href="{{ route('desk', ['tab' => 'bookmarks']) }}" class="text-cinnabar hover:underline">همۀ نشان‌ها</a>
+                    {{ __('نشانی با این جستجو یافت نشد.') }} <a href="{{ route('desk', ['tab' => 'bookmarks']) }}" class="text-cinnabar hover:underline">{{ __('همۀ نشان‌ها') }}</a>
                 @else
-                    هنوز نشانی نگذاشته‌اید. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا صفحۀ منبع، دکمۀ «نشان بگذار» را بزنید تا اینجا بیاید.
+                    {{ __('هنوز نشانی نگذاشته‌اید. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا صفحۀ منبع، دکمۀ «نشان بگذار» را بزنید تا اینجا بیاید.') }}
                 @endif
             </li>
         @endforelse
