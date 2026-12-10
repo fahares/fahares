@@ -18128,3 +18128,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - اگر هیچ نامی پیدا نشود، چیزی خوانده نمی‌شود.
 - **داده:** [citation_forms_fuqaha_tabaqat_step14_618.php](../database/data/citation_forms_fuqaha_tabaqat_step14_618.php).
 - **آزمون:** `MajlisCatalogueCitationsTest::test_a_volume_map_is_chosen_by_the_name_before_the_pair`.
+### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
+- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
+- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
+- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
+- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
+- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
