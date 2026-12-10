@@ -189,14 +189,14 @@ class ListStats
     public static function percent(int $n, int $total): string
     {
         if ($total <= 0 || $n <= 0) {
-            return '۰';
+            return Num::digits('0');
         }
         $p = 100 * $n / $total;
         if ($p < 0.1) {
-            return 'کمتر از ۰٫۱';
+            return __('کمتر از ۰٫۱');
         }
 
-        return Fa::digits(str_replace('.', '٫', (string) ($p < 10 ? round($p, 1) : round($p))));
+        return Num::digits(str_replace('.', '٫', (string) ($p < 10 ? round($p, 1) : round($p))));
     }
 
     private static function key(string $what, string $param, int $id): string

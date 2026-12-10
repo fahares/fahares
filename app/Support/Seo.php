@@ -16,6 +16,7 @@ use Illuminate\Support\Str;
  */
 class Seo
 {
+    // @i18n
     public const SITE = 'فهارس';
 
     /** Google shows about this many characters of a description. */
@@ -55,42 +56,42 @@ class Seo
 
     public static function manuscriptTitle(Manuscript $manuscript): string
     {
-        $title = 'نسخۀ خطی '.($manuscript->work?->primary_title ?? 'بی‌عنوان');
+        $title = __('نسخۀ خطی :title', ['title' => $manuscript->work?->primary_title ?? __('بی‌عنوان')]);
         if ($year = $manuscript->copy_date_hijri_year) {
-            $title .= '، کتابت '.Fa::digits($year).'ق';
+            $title .= '، '.__('کتابت :yearق', ['year' => Num::digits($year)]);
         }
 
-        return $title.' | '.self::libraryName($manuscript).' ('.($manuscript->shelfmark ?? 'بی‌شماره').')';
+        return $title.' | '.self::libraryName($manuscript).' ('.($manuscript->shelfmark ?? __('بی‌شماره')).')';
     }
 
     public static function manuscriptDescription(Manuscript $manuscript): string
     {
         $work = $manuscript->work;
-        $text = 'نسخۀ خطی '.($work?->primary_title ?? 'بی‌عنوان');
+        $text = __('نسخۀ خطی :title', ['title' => $work?->primary_title ?? __('بی‌عنوان')]);
         if ($author = $work?->author_label) {
-            $text .= ' اثر '.$author;
+            $text .= ' '.__('اثر :author', ['author' => $author]);
         }
         $facts = [];
         if ($manuscript->scribe_name) {
-            $facts[] = 'به خط '.$manuscript->scribe_name;
+            $facts[] = __('به خط :scribe', ['scribe' => $manuscript->scribe_name]);
         }
         if ($manuscript->copy_date_hijri_year) {
-            $facts[] = 'کتابت '.Fa::digits($manuscript->copy_date_hijri_year).'ق';
+            $facts[] = __('کتابت :yearق', ['year' => Num::digits($manuscript->copy_date_hijri_year)]);
         } elseif ($century = $manuscript->century_text) {
-            $facts[] = 'کتابت '.Fa::digits($century);
+            $facts[] = __('کتابت :century', ['century' => Num::digits($century)]);
         }
         if ($manuscript->script_names) {
-            $facts[] = 'خط '.Str::limit(trim((string) $manuscript->script_names), 30, '');
+            $facts[] = __('خط :script', ['script' => Str::limit(trim((string) $manuscript->script_names), 30, '')]);
         }
         if ($manuscript->folios) {
-            $facts[] = Fa::digits($manuscript->folios).' برگ';
+            $facts[] = trans_choice(':count برگ', (int) $manuscript->folios, ['count' => Num::digits($manuscript->folios)]);
         }
-        $text .= ($facts ? '، '.implode('، ', $facts) : '').'؛ در '.self::libraryName($manuscript);
+        $text .= ($facts ? '، '.implode('، ', $facts) : '').'؛ '.__('در :library', ['library' => self::libraryName($manuscript)]);
         if ($city = $manuscript->libraryRecord?->city ?? $manuscript->city) {
             $text .= ' ('.$city.')';
         }
         if ($manuscript->shelfmark) {
-            $text .= '، شمارۀ '.$manuscript->shelfmark;
+            $text .= '، '.__('شمارۀ :shelfmark', ['shelfmark' => $manuscript->shelfmark]);
         }
 
         return $text.'.';
@@ -98,7 +99,7 @@ class Seo
 
     public static function personTitle(Person $person): string
     {
-        return $person->name.($person->life_span ? ' ('.$person->life_span.')' : '').' | اعلام و پدیدآوران '.self::SITE;
+        return $person->name.($person->life_span ? ' ('.$person->life_span.')' : '').' | '.__('اعلام و پدیدآوران :site', ['site' => __(self::SITE)]);
     }
 
     public static function personDescription(Person $person): string
@@ -106,13 +107,13 @@ class Seo
         $text = $person->name.($person->life_span ? ' ('.$person->life_span.')' : '').'.';
         $counts = [];
         if ($person->works_count > 0) {
-            $counts[] = Fa::num($person->works_count).' اثر';
+            $counts[] = trans_choice(':count اثر', (int) $person->works_count, ['count' => Num::num($person->works_count)]);
         }
         if ($person->manuscripts_count > 0) {
-            $counts[] = Fa::num($person->manuscripts_count).' نسخۀ کتابت‌شده';
+            $counts[] = trans_choice(':count نسخۀ کتابت‌شده', (int) $person->manuscripts_count, ['count' => Num::num($person->manuscripts_count)]);
         }
         if ($counts) {
-            $text .= ' '.implode(' و ', $counts).' در فهارس.';
+            $text .= ' '.implode(' '.__('و').' ', $counts).' '.__('در فهارس.');
         }
 
         return self::withIntro($text, $person->bio_notes);
@@ -121,8 +122,8 @@ class Seo
     public static function libraryDescription(Library $library): string
     {
         $place = implode('، ', array_filter([$library->city, $library->country]));
-        $text = ($library->manuscripts_count > 0 ? Fa::num($library->manuscripts_count).' نسخۀ خطی' : 'نسخه‌های خطی')
-            .' در '.$library->display_name.($place !== '' ? ' ('.$place.')' : '').'، در '.self::SITE.'.';
+        $text = ($library->manuscripts_count > 0 ? trans_choice(':count نسخۀ خطی', (int) $library->manuscripts_count, ['count' => Num::num($library->manuscripts_count)]) : __('نسخه‌های خطی'))
+            .' '.__('در :library', ['library' => $library->display_name]).($place !== '' ? ' ('.$place.')' : '').'، '.__('در :site', ['site' => __(self::SITE)]).'.';
 
         return self::withIntro($text, $library->description);
     }
@@ -156,7 +157,7 @@ class Seo
         return self::clean([
             '@context' => 'https://schema.org',
             '@type' => 'Manuscript',
-            'name' => 'نسخۀ خطی '.($work?->primary_title ?? 'بی‌عنوان'),
+            'name' => __('نسخۀ خطی :title', ['title' => $work?->primary_title ?? __('بی‌عنوان')]),
             'identifier' => $manuscript->shelfmark,
             'holdingArchive' => self::clean([
                 '@type' => 'ArchiveOrganization',
@@ -223,7 +224,7 @@ class Seo
                 '@type' => 'WebSite',
                 '@id' => $home.'#website',
                 'name' => self::SITE,
-                'alternateName' => 'پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب',
+                'alternateName' => __('پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'),
                 'url' => $home,
                 'inLanguage' => 'fa',
                 'publisher' => ['@id' => $home.'#organization'],
@@ -287,7 +288,7 @@ class Seo
     {
         $names = $models->pluck('name')->filter()->unique()->take(3)->values()->all();
 
-        return $names ? implode(' و ', $names) : null;
+        return $names ? implode(' '.__('و').' ', $names) : null;
     }
 
     /** A list field: strings, or items with a title (a work's other titles). */

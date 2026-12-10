@@ -42,7 +42,7 @@
             @foreach(\App\Support\WorkCopyFilters::FLAGS as $param => [$title])
                 @continue(collect($copyFilterOptions[$param] ?? [])->sum(2) === 0 && ! isset($copyFilters->values[$param]))
                 <label class="block">
-                    <span class="block mb-0.5 text-muted">{{ $title }}</span>
+                    <span class="block mb-0.5 text-muted">{{ __($title) }}</span>
                     <select name="{{ $param }}" onchange="this.form.requestSubmit()"
                             class="w-full px-2 py-1.5 rounded-sm border border-line-strong bg-paper text-ink text-xs focus:border-cinnabar outline-none">
                         <option value="">{{ __('همه') }}</option>

@@ -20,6 +20,7 @@ use Carbon\CarbonInterface;
 final class SourceReference
 {
     /** The parts a printed book's citation should have, by name, for missing(). */
+    // @i18n
     public const PARTS = ['authors' => 'پدیدآور', 'place' => 'محل نشر', 'publisher' => 'ناشر', 'year' => 'سال چاپ'];
 
     public function __construct(
@@ -155,20 +156,20 @@ final class SourceReference
             return $this->issueLabel();
         }
 
-        return $this->volume?->volume_number ? 'ج ' . $this->volume->volume_number . ($this->part ? '، جزء ' . $this->part : '') : null;
+        return $this->volume?->volume_number ? __('ج') . ' ' . $this->volume->volume_number . ($this->part ? '، ' . __('جزء') . ' ' . $this->part : '') : null;
     }
 
     /** «ص ۳۳۶۶», «ستون ۱۲», or an entry's «ص ۴۰۲–۴۰۳، ش ۱۴۴۲»; the entry without a number by its heading. */
     public function locator(): ?string
     {
-        $unit = $this->source->unit === 'ستون' ? 'ستون' : 'ص';
+        $unit = $this->source->unit === 'ستون' ? __('ستون') : __('ص');
         if ($this->item) {
             $item = $this->item;
             $pages = $item->page_start ? $unit . ' ' . $item->page_start . ($item->page_end > $item->page_start ? '–' . $item->page_end : '') : null;
 
             return implode('، ', array_filter([
                 $pages,
-                $item->entry_number ? 'ش ' . $item->entry_number : (filled($item->title) ? 'ذیل «' . trim($item->title) . '»' : null),
+                $item->entry_number ? __('ش') . ' ' . $item->entry_number : (filled($item->title) ? __('ذیل «:title»', ['title' => trim($item->title)]) : null),
             ])) ?: null;
         }
 
@@ -194,7 +195,7 @@ final class SourceReference
     /** What is cited, for headings: «فهرستواره کتاب‌های فارسی، ج ۵، ص ۳۳۶۶». */
     public function label(): string
     {
-        return Fa::digits(implode('، ', array_filter([$this->title(), $this->volumeLabel(), $this->locator()])));
+        return Num::digits(implode('، ', array_filter([$this->title(), $this->volumeLabel(), $this->locator()])));
     }
 
     /** @return list<string> the parts of the printed book the site has not recorded */
@@ -218,7 +219,7 @@ final class SourceReference
         return $this->sentence([
             $this->authors(),
             $this->title(),
-            $this->edition() ? 'چاپ ' . $this->edition() : null,
+            $this->edition() ? __('چاپ') . ' ' . $this->edition() : null,
             $this->volumeLabel(),
             $this->imprint(),
             $this->yearUnlessInEdition(),
@@ -229,19 +230,19 @@ final class SourceReference
     /** The page on Fahares: «…، ج ۵، ص ۳۳۶۶، فهارس، https://fahares.net/…، دیده‌شده در ۱۴۰۵/۰۹/۰۴.» */
     public function fahares(?CarbonInterface $seen = null): string
     {
-        $head = Fa::digits(implode('، ', array_filter([$this->authors(), $this->articleTitle(), $this->title(), $this->volumeLabel(), $this->locator(), 'فهارس'])));
+        $head = Num::digits(implode('، ', array_filter([$this->authors(), $this->articleTitle(), $this->title(), $this->volumeLabel(), $this->locator(), __('فهارس')])));
 
-        return $head . '، ' . $this->url() . '، دیده‌شده در ' . Jalali::format($seen ?? now()) . '.';
+        return $head . '، ' . $this->url() . '، ' . __('دیده‌شده در :date', ['date' => LocalDate::format($seen ?? now())]) . '.';
     }
 
     /** In the text: «(فهرستواره منزوی، ج ۵، ص ۳۳۶۶)». */
     public function inText(): string
     {
         if ($this->source->isPeriodical() && $this->authors()) {
-            return '(' . Fa::digits(implode('، ', array_filter([$this->authors(), $this->year(), $this->locator()]))) . ')';
+            return '(' . Num::digits(implode('، ', array_filter([$this->authors(), $this->year(), $this->locator()]))) . ')';
         }
 
-        return '(' . Fa::digits(implode('، ', array_filter([$this->shortTitle(), $this->volumeLabel(), $this->locator()]))) . ')';
+        return '(' . Num::digits(implode('، ', array_filter([$this->shortTitle(), $this->volumeLabel(), $this->locator()]))) . ')';
     }
 
     /** APA's order, as Persian journals write it: «احمد منزوی. (۱۳۸۲). فهرستوارۀ کتاب‌های فارسی (ج ۵، ص ۳۳۶۶). تهران: …» */
@@ -250,18 +251,18 @@ final class SourceReference
         if ($this->source->isPeriodical()) {
             $article = $this->article();
 
-            return Fa::digits(implode(' ', array_filter([
+            return Num::digits(implode(' ', array_filter([
                 $this->authors() ? $this->authors() . '.' : null,
-                '(' . ($this->year() ?? 'بی‌تا') . ').',
+                '(' . ($this->year() ?? __('بی‌تا')) . ').',
                 $article ? $article['title'] . ($this->articleEditor() ? '، ' . $this->articleEditor() : '') . '.' : null,
                 implode('، ', array_filter([$this->title(), $this->volumeLabel(), $this->articlePages() ?? $this->locator()])) . '.',
             ])));
         }
         $where = implode('، ', array_filter([$this->volumeLabel(), $this->locator()]));
 
-        return Fa::digits(implode(' ', array_filter([
+        return Num::digits(implode(' ', array_filter([
             $this->authors() ? $this->authors() . '.' : null,
-            '(' . ($this->year() ?? ($this->unpublished() ? 'چاپ‌نشده' : 'بی‌تا')) . ').',
+            '(' . ($this->year() ?? ($this->unpublished() ? __('چاپ‌نشده') : __('بی‌تا'))) . ').',
             $this->title() . ($where !== '' ? ' (' . $where . ')' : '') . '.',
             $this->imprint() ? $this->imprint() . '.' : null,
         ])));
@@ -274,7 +275,7 @@ final class SourceReference
             $issue = trim(implode(' ', array_filter([$this->title(), $this->volumeLabel(), $this->year() ? '(' . $this->year() . ')' : null])));
             $pages = $this->articlePages() ?? $this->locator();
 
-            return Fa::digits(implode(' ', array_filter([
+            return Num::digits(implode(' ', array_filter([
                 $this->authors() ? $this->authors() . '.' : null,
                 $this->articleTitle() ? $this->articleTitle() . ($this->articleEditor() ? '، ' . $this->articleEditor() : '') . '.' : null,
                 $issue . ($pages ? ': ' . $pages : '') . '.',
@@ -282,10 +283,10 @@ final class SourceReference
         }
         $imprint = implode('، ', array_filter([$this->imprint(), $this->yearUnlessInEdition()]));
 
-        return Fa::digits(implode(' ', array_filter([
+        return Num::digits(implode(' ', array_filter([
             $this->authors() ? $this->authors() . '.' : null,
             $this->title() . '.',
-            $this->edition() ? 'چاپ ' . $this->edition() . '.' : null,
+            $this->edition() ? __('چاپ') . ' ' . $this->edition() . '.' : null,
             $this->volumeLabel() ? $this->volumeLabel() . '.' : null,
             $imprint !== '' ? $imprint . '.' : null,
             $this->locator() ? $this->locator() . '.' : null,
@@ -420,7 +421,7 @@ final class SourceReference
     {
         $article = $this->article();
 
-        return $article ? 'ص ' . $article['from'] . ($article['to'] && $article['to'] > $article['from'] ? '–' . $article['to'] : '') : null;
+        return $article ? __('ص') . ' ' . $article['from'] . ($article['to'] && $article['to'] > $article['from'] ? '–' . $article['to'] : '') : null;
     }
 
     /** @return array{0: ?string, 1: ?string} the journal's year of issue («السنة 2») and number («2 و 3»), for BibTeX and RIS */
@@ -443,7 +444,7 @@ final class SourceReference
     private function yearUnlessInEdition(): ?string
     {
         if ($this->unpublished()) {
-            return 'چاپ‌نشده';
+            return __('چاپ‌نشده');
         }
         $year = $this->year();
 
@@ -470,7 +471,7 @@ final class SourceReference
     /** The parts joined with «، », Persian digits, and a full stop. */
     private function sentence(array $parts): string
     {
-        return Fa::digits(implode('، ', array_filter($parts))) . '.';
+        return Num::digits(implode('، ', array_filter($parts))) . '.';
     }
 
     private function filled(?string $value): ?string

@@ -21,11 +21,11 @@
                 @foreach($cp['fields'] as $f)
                     @php
                         $gap = $cp['absent'][$f['key']] ?? null;
-                        $tip = $f['name'] . ': ' . __(':n از :total نسخه (:pct)', ['n' => Num::num($f['count']), 'total' => Num::num($cp['copies']), 'pct' => $pct($f['share'])]);
+                        $tip = __($f['name']) . ': ' . __(':n از :total نسخه (:pct)', ['n' => Num::num($f['count']), 'total' => Num::num($cp['copies']), 'pct' => $pct($f['share'])]);
                     @endphp
                     <li data-tip="{{ $tip }}">
                         <div class="flex items-baseline gap-2">
-                            <span class="text-ink whitespace-nowrap">{{ $f['name'] }}</span>
+                            <span class="text-ink whitespace-nowrap">{{ __($f['name']) }}</span>
                             <span class="leader" aria-hidden="true"></span>
                             <span class="text-xs text-muted tabular-nums">{{ trans_choice(':count نسخه', $f['count'], ['count' => Num::num($f['count'])]) }} · {{ $pct($f['share']) }}</span>
                         </div>
@@ -54,7 +54,7 @@
                                 <th scope="col" class="text-right font-semibold pb-1 pe-2">{{ $grid['head'] }}</th>
                                 <th scope="col" class="font-semibold pb-1 text-left pe-2">{{ __('نسخه') }}</th>
                                 @foreach($cp['fields'] as $f)
-                                    <th scope="col" class="font-semibold pb-1 text-center">{{ $f['name'] }}</th>
+                                    <th scope="col" class="font-semibold pb-1 text-center">{{ __($f['name']) }}</th>
                                 @endforeach
                                 <th scope="col" class="font-semibold pb-1 text-center">{{ __('میانگین') }}</th>
                             </tr>
@@ -74,7 +74,7 @@
                                         <td class="p-0 text-center">
                                             <span class="block py-1.5 rounded-sm tabular-nums {{ $tone > 50 ? 'text-on-cinnabar' : 'text-ink' }}"
                                                   style="background: color-mix(in srgb, var(--cinnabar) {{ $tone }}%, transparent)"
-                                                  data-tip="{{ $row['name'] }}، {{ $f['name'] }}: {{ __(':pct از :n نسخه', ['pct' => $pct($share), 'n' => Num::num($row['count'])]) }}">{{ Num::digits(round($share)) }}</span>
+                                                  data-tip="{{ $row['name'] }}، {{ __($f['name']) }}: {{ __(':pct از :n نسخه', ['pct' => $pct($share), 'n' => Num::num($row['count'])]) }}">{{ Num::digits(round($share)) }}</span>
                                         </td>
                                     @endforeach
                                     <td class="text-center text-muted tabular-nums">{{ Num::digits(round($row['mean'])) }}</td>

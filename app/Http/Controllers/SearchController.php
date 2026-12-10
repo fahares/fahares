@@ -343,7 +343,7 @@ class SearchController extends Controller
                 ->mapWithKeys(fn ($n, $c) => [(int) $c => $n])->filter(fn ($n, $c) => $c >= 1 && $c <= 15)->sortKeys()->all()
                 : array_fill_keys(range($type === 'scribes' ? 3 : 1, 15), null);
             // A role nobody of the matches has is left out, unless it is the one chosen
-            $options['roles'] = collect(SearchFilters::TAB_ROLES[$type])->mapWithKeys(fn ($role) => [$role => [SearchFilters::ROLES[$role], $count("is_{$role}", 'true')]])
+            $options['roles'] = collect(SearchFilters::TAB_ROLES[$type])->mapWithKeys(fn ($role) => [$role => [__(SearchFilters::ROLES[$role]), $count("is_{$role}", 'true')]])
                 ->filter(fn ($option, $role) => ! $counted || $option[1] > 0 || $filters->get('role') === $role)->all();
             if ($type === 'scribes') {
                 $cities = $counted ? collect($facets['copy_cities'] ?? [])->sortDesc()->all() : array_fill_keys(array_keys(CopyPlaces::cities()), null);
@@ -353,7 +353,7 @@ class SearchController extends Controller
             $options['lifeCities'] = $counted ? collect($facets['life_cities'] ?? [])->sortDesc()->all()
                 : array_fill_keys(\App\Models\PersonPeriod::where('status', \App\Models\PersonPeriod::APPROVED)->whereNotNull('city')
                     ->selectRaw('city, COUNT(DISTINCT person_id) AS n')->groupBy('city')->orderByDesc('n')->pluck('city')->all(), null);
-            $options['lifeKinds'] = collect(\App\Models\PersonPeriod::KINDS)->map(fn ($label, $kind) => [$label, $count('life_kinds', $kind)])->all();
+            $options['lifeKinds'] = collect(\App\Models\PersonPeriod::KINDS)->map(fn ($label, $kind) => [__($label), $count('life_kinds', $kind)])->all();
 
             return $options;
         }
@@ -374,7 +374,7 @@ class SearchController extends Controller
 
         if ($type === 'works') {
             $options['centuries'] = $centuries('era_year');
-            $options['workForms'] = collect(SearchFilters::WORK_FORMS)->map(fn ($label, $form) => [$label, $count('work_form', $form)])->all();
+            $options['workForms'] = collect(SearchFilters::WORK_FORMS)->map(fn ($label, $form) => [__($label), $count('work_form', $form)])->all();
             $options['sources'] = \App\Models\Source::whereIn('kind', SearchFilters::SOURCE_KINDS)->orderBy('rank')->orderBy('id')->get()
                 ->each(fn ($s) => $s->matching_count = $count('bibliographies', $s->id));
             $options['autographs'] = $count('has_autograph', 'true');
@@ -399,10 +399,10 @@ class SearchController extends Controller
         // The copies whose whole date lies in each century, as the century filter takes them (step 14.114)
         $options['centuries'] = $counted ? collect($facets['copy_century'] ?? [])->mapWithKeys(fn ($n, $c) => [(int) $c => $n])
             ->filter(fn ($n, $c) => $c >= 1 && $c <= 15)->sortKeys()->all() : array_fill_keys(range(3, 14), null);
-        $options['flags'] = collect(SearchFilters::FLAGS)->map(fn ($label, $flag) => [$label, $count($flag, 'true')])->all();
+        $options['flags'] = collect(SearchFilters::FLAGS)->map(fn ($label, $flag) => [__($label), $count($flag, 'true')])->all();
         // The types of the copies' notes, section by section as the copy's page shows them (step 14.269)
         $options['noteTypes'] = collect(\App\Models\ManuscriptNote::GROUPS)->flatMap(fn ($group) => collect($group['types'])->reject(fn ($t) => $t === 'other')
-            ->mapWithKeys(fn ($t) => [$t => [\App\Models\ManuscriptNote::TYPES[$t], $count('note_types', $t)]]))->all();
+            ->mapWithKeys(fn ($t) => [$t => [__(\App\Models\ManuscriptNote::TYPES[$t]), $count('note_types', $t)]]))->all();
         $options['facsimile'] = ['0' => $count('is_facsimile', 'false'), '1' => $count('is_facsimile', 'true')];
         $options['copyCities'] = array_keys(CopyPlaces::cities());
 
@@ -553,8 +553,8 @@ class SearchController extends Controller
                 $minCentury = (int) ceil($years->min() / 100);
                 $maxCentury = (int) ceil($years->max() / 100);
                 $work->copy_century_text = ($minCentury === $maxCentury)
-                    ? "قرن {$minCentury} هـ.ق"
-                    : "از قرن {$minCentury} تا {$maxCentury} هـ.ق";
+                    ? __('قرن :min هـ.ق', ['min' => $minCentury])
+                    : __('از قرن :min تا :max هـ.ق', ['min' => $minCentury, 'max' => $maxCentury]);
             } else {
                 $work->copy_century_text = null;
             }
@@ -564,6 +564,8 @@ class SearchController extends Controller
     /**
      * Each tab's orders: key => [label, field, direction, the database expression when the table lacks the field];
      * the fields are sortable in the index
+     * The labels are Persian keys, translated where they are shown (search.blade.php)
+     * @i18n
      */
     public const SORTS = [
         'works' => [
@@ -615,7 +617,10 @@ class SearchController extends Controller
 
     public const MODELS = ['works' => Work::class, 'manuscripts' => Manuscript::class, 'authors' => Person::class, 'scribes' => Person::class, 'sources' => SourceItem::class];
 
-    /** The name of each tab, and of one of its records */
+    /**
+     * The name of each tab, and of one of its records; translated where shown (search.blade.php)
+     * @i18n
+     */
     public const LABELS = [
         'works' => ['آثار', 'اثر'],
         'manuscripts' => ['نسخه‌ها', 'نسخه'],
@@ -737,6 +742,8 @@ class SearchController extends Controller
     /**
      * Searching one field only, beside the three general scopes (backlog item 83, phase 5): «only the scribe»,
      * «only the incipit and explicit»… key => [label, attributes]
+     * The labels are translated where shown (search.blade.php, SearchFilters)
+     * @i18n
      */
     public const FIELD_SCOPES = [
         'works' => [
@@ -812,13 +819,13 @@ class SearchController extends Controller
             return null;
         }
         if (array_intersect($fields, ['incipit_text', 'explicit_text'])) {
-            return 'یافته در آغاز یا انجام اثر';
+            return __('یافته در آغاز یا انجام اثر');
         }
         if (in_array('manuscript_texts', $fields, true)) {
-            return 'یافته در آغاز یا انجام نسخه‌ها';
+            return __('یافته در آغاز یا انجام نسخه‌ها');
         }
 
-        return 'یافته در معرفی اثر';
+        return __('یافته در معرفی اثر');
     }
 
     /**
@@ -947,7 +954,7 @@ class SearchController extends Controller
                     ->map(fn($w) => [
                         'id' => $w->id,
                         'title' => $w->title,
-                        'author' => $w->author?->name ?? 'ناشناخته',
+                        'author' => $w->author?->name ?? __('ناشناخته'),
                         'manuscripts_count' => $w->manuscripts_count,
                         'url' => route('works.show', $w, false),
                     ]);
@@ -979,9 +986,9 @@ class SearchController extends Controller
                     ->values()
                     ->map(fn($m) => [
                         'id' => $m->id,
-                        'work_title' => $m->work?->title ?? 'نسخه بدون عنوان',
+                        'work_title' => $m->work?->title ?? __('نسخه بدون عنوان'),
                         'author_name' => $m->work?->author?->name ?? $m->work?->author_name,
-                        'library' => $m->libraryRecord?->short_name ?? $m->library ?? 'کتابخانه نامشخص',
+                        'library' => $m->libraryRecord?->short_name ?? $m->library ?? __('کتابخانه نامشخص'),
                         'library_full_name' => $m->libraryRecord?->display_name,
                         'shelfmark' => $m->shelfmark,
                         'accession_number' => $m->shelfmark,

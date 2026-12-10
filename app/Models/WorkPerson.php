@@ -25,7 +25,11 @@ class WorkPerson extends Model
     /** The role of a person the work is wrongly attributed to. */
     public const FALSELY_ATTRIBUTED = 'falsely_attributed';
 
-    /** Roles in display order. */
+    /**
+     * Roles in display order; a page prints a label through __().
+     *
+     * @i18n
+     */
     public const ROLES = [
         // A name the work was wrongly given (step 14.506): a forger's «عماد الحسنی» in a recension of باباشاه's
         // «آداب المشق». Not an author, so the person's own works do not count it; his page lists it in a tab of its own
@@ -39,7 +43,11 @@ class WorkPerson extends Model
         'other' => 'نقش دیگر',
     ];
 
-    /** The person page's tab for each role: the works this person is connected with in it. */
+    /**
+     * The person page's tab for each role: the works this person is connected with in it.
+     *
+     * @i18n
+     */
     public const PERSON_TABS = [
         self::FALSELY_ATTRIBUTED => 'آثاری که به نادرستی به او منسوب‌اند',
         'translator' => 'ترجمه‌ها',
@@ -51,7 +59,11 @@ class WorkPerson extends Model
         'other' => 'نقش‌های دیگر در آثار',
     ];
 
-    /** How sure the catalogue is; null means it says nothing either way. */
+    /**
+     * How sure the catalogue is; null means it says nothing either way.
+     *
+     * @i18n
+     */
     public const CERTAINTIES = [
         'certain' => 'قطعی',
         'probable' => 'محتمل',
@@ -85,7 +97,7 @@ class WorkPerson extends Model
 
     public function getRoleLabelAttribute(): string
     {
-        return self::ROLES[$this->role] ?? $this->role;
+        return isset(self::ROLES[$this->role]) ? __(self::ROLES[$this->role]) : $this->role;
     }
 
     /** The cataloguer's own hedge word, else the certainty when it is not plain: «ظاهراً», «؟», «محتمل». */
@@ -95,6 +107,6 @@ class WorkPerson extends Model
             return $this->hedge_raw;
         }
 
-        return in_array($this->certainty, ['probable', 'doubtful'], true) ? self::CERTAINTIES[$this->certainty] : null;
+        return in_array($this->certainty, ['probable', 'doubtful'], true) ? __(self::CERTAINTIES[$this->certainty]) : null;
     }
 }

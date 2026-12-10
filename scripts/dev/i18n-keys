@@ -4,6 +4,10 @@
   scripts/dev/i18n-keys              every Persian-text key, one per line
   scripts/dev/i18n-keys --missing    those lang/ar.json has no Arabic for yet
 
+A label kept as data (a class constant, a config array) is translated where it is printed, with __($label); a comment
+with «@i18n» right above the statement makes its quoted Persian strings keys. «@i18n label, note» takes only the values
+of those array keys, for an array that also holds data.
+
 The Persian text is the key (docs/plans/i18n-arabic.md, §4.4). Keys like «num.thousands» live in lang/<language>/*.php
 and are not listed here. tests/Feature/TranslationsTest.php fails while --missing prints anything.
 """
@@ -15,10 +19,54 @@ import sys
 CALL = re.compile(r"(?:__|trans_choice|@lang)\(\s*'((?:[^'\\]|\\.)*)'")
 # one of two keys by a condition: __($many ? 'جلدهای :numbers' : 'جلد :numbers', …)
 CHOICE = re.compile(r"(?:__|trans_choice)\(\s*(?!')[^?\n}]*?\?\s*'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'")
+MARK = re.compile(r'@i18n\b([^\n*]*)')
+STRING = re.compile(r"'((?:[^'\\]|\\.)*)'")
+
+
+def marked(text):
+    """The quoted strings of each statement that follows an @i18n comment"""
+    found = []
+    for mark in MARK.finditer(text):
+        names = [n for n in re.split(r'[\s,]+', mark.group(1).strip()) if re.fullmatch(r'[a-z_]+', n)]
+        line = text[text.rfind('\n', 0, mark.start()) + 1:mark.start()].strip()
+        start = text.find('*/', mark.end()) + 2 if line.startswith(('*', '/*')) else text.find('\n', mark.end()) + 1
+        depth, i, quote = 0, start, None
+        while i < len(text):
+            c = text[i]
+            if quote:
+                if c == '\\':
+                    i += 1
+                elif c == quote:
+                    quote = None
+            elif c in '\'"':
+                quote = c
+            elif text.startswith('//', i) or text.startswith('/*', i):
+                # a comment may hold an apostrophe: blank it out
+                end = text.find('\n', i) if text[i + 1] == '/' else text.find('*/', i) + 2
+                text = text[:i] + ' ' * (end - i) + text[end:]
+                i = end - 1
+            elif c in '[(':
+                depth += 1
+            elif c in '])':
+                depth -= 1
+                if depth < 0:
+                    break
+            elif c in ';,' and depth == 0 and text[start:i].strip():
+                break
+            i += 1
+        statement = text[start:i]
+        if names:
+            found += re.findall(r"'(?:%s)'\s*=>\s*'((?:[^'\\]|\\.)*)'" % '|'.join(names), statement)
+        else:
+            found += STRING.findall(statement)
+    return found
+
+
 keys = set()
-for path in glob.glob('resources/views/**/*.blade.php', recursive=True) + glob.glob('app/**/*.php', recursive=True):
+for path in (glob.glob('resources/views/**/*.blade.php', recursive=True) + glob.glob('app/**/*.php', recursive=True)
+             + glob.glob('config/*.php')):
     text = open(path, encoding='utf-8').read()
-    for key in CALL.findall(text) + [k for pair in CHOICE.findall(text) for k in pair]:
+    for key in CALL.findall(text) + [k for pair in CHOICE.findall(text) for k in pair] + marked(text):
         key = key.replace("\\'", "'")
         if re.search(r'[؀-ۿ]', key):
             keys.add(key)

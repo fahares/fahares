@@ -19,7 +19,7 @@
                     <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اشخاص') }}</th>
                     @foreach($kinds as $kind => $label)
                         <th scope="col" class="px-3 py-2.5 text-left font-semibold whitespace-nowrap">
-                            @if($scope->isEmpty() && $lc['kinds'][$kind] > 0)<a href="{{ $people(['life_kind' => $kind]) }}" class="hover:text-cinnabar">{{ $label }}</a>@else{{ $label }}@endif
+                            @if($scope->isEmpty() && $lc['kinds'][$kind] > 0)<a href="{{ $people(['life_kind' => $kind]) }}" class="hover:text-cinnabar">{{ __($label) }}</a>@else{{ __($label) }}@endif
                         </th>
                     @endforeach
                 </tr>
