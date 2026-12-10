@@ -42,7 +42,10 @@ until it is whole.
   with `@i18n` right above that constant or array entry, so its strings count as keys (`// @i18n label, note` takes only
   the values of those array keys, for an array that also holds data). Still Persian in PHP: the sentences of
   `Contributions`, `app/Review` and `SuggestionRegistry`, the panel, commands, notifications and exports.
-- Data (titles, names, a cataloguer's text, source text) is never wrapped or translated.
+- Data (titles, names, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
+  says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
+  it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the
+  source's (`sources.language`, set in the panel's source form), never a guess from the text.
 
 ## Jalali dates
 

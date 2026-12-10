@@ -132,9 +132,9 @@
 
         <div class="min-w-0 space-y-10">
             <div @unless($person->bio_notes) x-show="$store.suggest.on" x-cloak @endunless>
-            <x-ui.section title="{{ __('زندگی‌نامۀ کوتاه') }}" field="bio_notes">
+            <x-ui.section title="{{ __('زندگی‌نامۀ کوتاه') }}" field="bio_notes" :lang="$person->bio_notes ? config('locales.default') : null">
                 @if($person->bio_notes)
-                    <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line max-w-[72ch]">{{ $person->bio_notes }}</p>
+                    <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line max-w-[72ch]"@datalang(config('locales.default'))>{{ $person->bio_notes }}</p>
                 @else
                     <p class="text-sm text-muted">{{ __('زندگی‌نامه‌ای ثبت نشده است.') }}</p>
                 @endif

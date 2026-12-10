@@ -22,7 +22,7 @@
     $textEditor = \App\Support\EditMode::editor('source_entry', $entry, array_values(array_filter(['entry_text', 'copy_text'], fn ($c) => filled($entry->{$c}))) ?: ['entry_text'], __('متن مأخذ:') . ' ' . $entry->textTitle());
     $digits = fn (?string $t) => in_array($entry->source?->kind, [\App\Models\Source::KIND_LIBRARY_CATALOGUE, \App\Models\Source::KIND_BIBLIOGRAPHY], true) ? Num::digits($t) : $t;
 @endphp
-<x-ui.source-text data-source-text data-edit-block data-machine-item="{{ $entry->reviewKey() }}" :title="$entry->textTitle()" :address="$address"
+<x-ui.source-text data-source-text data-edit-block data-machine-item="{{ $entry->reviewKey() }}" :title="$entry->textTitle()" :address="$address" :lang="$entry->source?->language"
     :viewer="$viewer ? '$dispatch(\'open-catalog-viewer\', ' . \Illuminate\Support\Js::from($viewer) . ')' : null" :collapsible="$long"
     :link="$entry->sourceItem?->url()" :page="$entry->pageTextUrl()" :image="$viewer ? $entry->thumbUrl() : null">
     @if($entry->isAwaitingReview() && ($field || $entry->source_item_id))

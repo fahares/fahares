@@ -188,6 +188,8 @@ class SourceController extends Controller
             'publication_place' => 'nullable|string|max:100',
             'publisher' => 'nullable|string|max:255',
             'publication_year' => 'nullable|string|max:50',
+            // the language the source is written in (App\Support\DataLang, step 14.604)
+            'language' => ['sometimes', Rule::in(array_keys(\App\Support\DataLang::LANGUAGES))],
         ]);
         $validated['title'] = trim(preg_replace('/\s+/u', ' ', $validated['title']));
         $validated['short_name'] = filled($validated['short_name'] ?? null) ? trim($validated['short_name']) : null;

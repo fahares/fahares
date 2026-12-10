@@ -59,6 +59,8 @@ class AppServiceProvider extends ServiceProvider
 
         // The site's own dates in the calendar and digits of the page's language (App\Support\LocalDate)
         Blade::directive('jdate', fn ($expression) => "<?php echo e(\App\Support\LocalDate::format({$expression})); ?>");
+        // The language of a piece of data, as ` lang="fa"`, on a page of another language (App\Support\DataLang)
+        Blade::directive('datalang', fn ($expression) => "<?php echo \App\Support\DataLang::attr({$expression}); ?>");
         Blade::directive('jago', fn ($expression) => "<?php echo e(\App\Support\LocalDate::ago({$expression})); ?>");
 
         // The verification email in Persian, in the site's RTL mail layout
