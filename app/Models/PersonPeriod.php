@@ -85,9 +85,7 @@ class PersonPeriod extends Model
     /** The date in words with its «ق»: «از 1000 تا 1030 ق», «از 1252 ق به بعد». */
     public function getDateTextAttribute(): ?string
     {
-        $text = $this->date()->text();
-
-        return $text === null ? null : (str_ends_with($text, ' به بعد') ? mb_substr($text, 0, -7) . ' ق به بعد' : $text . ' ق');
+        return $this->date()->textWithEra(__('ق'));
     }
 
     public function getKindLabelAttribute(): string

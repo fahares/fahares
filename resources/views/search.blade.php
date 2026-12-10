@@ -173,7 +173,14 @@
                          }
                      }">
                     <h2 class="rubric text-lg">
-                        <span><span class="tabular-nums">{{ Num::num($results->total()) }}</span> {{ isset(\App\Http\Controllers\SearchController::LABELS[$type]) ? __(\App\Http\Controllers\SearchController::LABELS[$type][1]) : __('نتیجه') }}</span>
+                        <span>{!! (fn ($n, $count) => match ($type) {
+                            'works' => trans_choice(':count اثر', $n, $count),
+                            'manuscripts' => trans_choice(':count نسخه', $n, $count),
+                            'authors' => trans_choice(':count پدیدآور', $n, $count),
+                            'scribes' => trans_choice(':count کاتب', $n, $count),
+                            'sources' => trans_choice(':count مدخل', $n, $count),
+                            default => trans_choice(':count نتیجه', $n, $count),
+                        })($results->total(), ['count' => '<span class="tabular-nums">' . Num::num($results->total()) . '</span>']) !!}</span>
                         @if($query)<span class="font-sans text-sm font-normal text-muted">{!! __('برای «:query»', ['query' => '<span class="text-ink font-semibold">' . e($query) . '</span>']) !!}</span>@endif
                     </h2>
                     {{-- Order and page size (backlog item 83, phase 3); the other parameters of the search are kept --}}

@@ -117,6 +117,24 @@ final class DateSpan
      */
     public function text(): ?string
     {
+        return $this->words('');
+    }
+
+    /** The same with the mark of the era after it, where the sentence of the language puts it: «از 1252 ق به بعد», «1052 ق». */
+    public function textWithEra(string $era): ?string
+    {
+        return $this->words(' ' . $era);
+    }
+
+    private function words(string $era): ?string
+    {
+        $text = $this->plain($era);
+
+        return $text === null || $era === '' || ($this->kind === self::SPAN && $this->isRange() && $this->to === null) ? $text : $text . $era;
+    }
+
+    private function plain(string $era): ?string
+    {
         if ($this->isEmpty()) {
             return null;
         }
@@ -128,7 +146,7 @@ final class DateSpan
             [$endFrom, $endTo] = $this->end();
             $end = fn (?int $a, ?int $b) => $a === $b ? (string) $a : __('میان :a و :b', ['a' => $a, 'b' => $b]);
             if ($this->to === null) {
-                return __('از :date به بعد', ['date' => $end($startFrom, $startTo)]);
+                return __('از :date به بعد', ['date' => $end($startFrom, $startTo) . $era]);
             }
             if ($this->from === null) {
                 return __('تا :date', ['date' => $end($endFrom, $endTo)]);
