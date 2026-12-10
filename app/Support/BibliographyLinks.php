@@ -620,6 +620,8 @@ class BibliographyLinks
     private static function namedRightBefore(string $gap): ?string
     {
         $gap = preg_replace(['/\(\s*چاپ استانبول\s*\)/u', '/[\s:،,]+$/u'], ['', ''], $gap);
+        // a dash between two words parts them as a comma does, «ملك - طهران 1:56» in the Kalam heritage (step 14.625)
+        $gap = preg_replace('/(?<=[\p{L}\p{M}])\s+-\s+(?=\p{L})/u', '، ', $gap);
         // a comma stays, for a name it parts («مشار، فارسی»); sourceAfter reads the last name
         $last = preg_split('/[0-9۰-۹٠-٩؛;:.\/\-–()]+/u', $gap);
 

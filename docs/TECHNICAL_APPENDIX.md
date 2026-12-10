@@ -18162,3 +18162,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
 - **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
 - **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
+### گام ۱۴.۶۲۵: خط تیره میان دو واژۀ یک نام
+- **کد:** `BibliographyLinks::namedRightBefore` پیش از بریدن متن، « - » میان دو حرف را به «، » برمی‌گرداند. `sourceAfter` دو تکه‌ای را که با ویرگول جدا شده‌اند به هم می‌پیوندد و می‌آزماید.
+  - الگوی نام هم باید خط تیره را بپذیرد (`-?`)، چون عبارت ارجاع در `readProse` با همان الگو یافته می‌شود.
+- **داده:** [citation_forms_kalam_tehran_step14_625.php](../database/data/citation_forms_kalam_tehran_step14_625.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_name_with_a_dash_in_it_is_read`.
