@@ -18322,3 +18322,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - repository 1383، `faarl`، `in-delhi-fakhruddin-ali-ahmed-library`: ۸ عنوان و ۱۰ تصمیم. آثار به ۹۲٬۵۴۵ رسید.
   - repository 1680، `malaibar`، `in-kaithappoyil-malaibar-foundation`: ۱۷ عنوان، بی تصمیم. آثار به ۹۲٬۵۷۳ و کتابخانه‌ها به ۴۵۹ رسید.
 - **تولید:** پس از `anjuman`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{umdat,faarl,malaibar}.json`.
+
+### گام ۱۴.۶۳۹: vHMML، فرانکفورت، لینچی و گلبنکیان
+- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 1106، `frankfurt`، `de-frankfurt-university-library`: ۱۸ عنوان و ۲ تصمیم. آثار از ۹۲٬۵۷۳ به ۹۲٬۶۰۷ رسید.
+  - repository 511، `lincei`، `it-rome-lincei-corsiniana`: ۳۴ عنوان («[اثری ناشناخته]») و یک تصمیم. آثار به ۹۲٬۶۶۳ رسید.
+  - repository 247، `gulbenkian`، `pt-lisbon-gulbenkian-museum`: ۵ عنوان و ۳ تصمیم. آثار به ۹۲٬۶۷۱ و کتابخانه‌ها به ۴۶۲ رسید.
+- **تولید:** پس از `malaibar`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{frankfurt,lincei,gulbenkian}.json`.

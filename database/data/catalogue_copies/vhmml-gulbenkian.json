@@ -1,0 +1,2668 @@
+{
+ "step": "14.639",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "pt-lisbon-gulbenkian-museum",
+  "name": "موزۀ کالوست گلبنکیان",
+  "city": "لیسبون",
+  "country": "پرتغال",
+  "full_name": "موزۀ کالوست گلبنکیان، لیسبون"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "M. 17",
+   "folios": 5,
+   "lines": 12,
+   "dimensions": "41.8×67سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80134",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80134,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80134",
+    "shelfmark": "M. 17",
+    "project": "Portugal 1538",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic",
+     "Turkish (Ottoman)"
+    ],
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Begins at&nbsp;<em>al-Masad</em>&nbsp;111:1; also includes a&nbsp;<em>Faln&acirc;me</em>&nbsp;in Turkish and other fragments</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments",
+     "Magical texts"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 20",
+   "folios": 2,
+   "lines": 3,
+   "dimensions": "25.3×35.4سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 15م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80138",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80138,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80138",
+    "shelfmark": "M. 20",
+    "project": "Portugal 1541",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "layout": "1 column, 3 lines",
+    "script": "Naskh",
+    "item_notes": "<p>Ends at&nbsp;<em>al-Fātiḥāh</em>&nbsp;1:5. Text in Arabic with interlinear Persian translation</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 24",
+   "folios": 2,
+   "lines": 11,
+   "dimensions": "29.3×45.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80142",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80142,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80142",
+    "shelfmark": "M. 24",
+    "project": "Portugal 1545",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Begins at&nbsp;<em>al-Naṣr</em>&nbsp;110:1; also includes concluding prayer</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 25",
+   "folios": 3,
+   "lines": 6,
+   "dimensions": "29.5×45.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80143",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80143,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80143",
+    "shelfmark": "M. 25",
+    "project": "Portugal 1546",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "layout": "1 column, 6 lines",
+    "script": "Naskh",
+    "item_notes": "<p><em>al-Fātiḥah</em>&nbsp;1; also includes fragments of&nbsp;<em>Fālnāmah</em>&nbsp;in Persian and concluding prayer</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments",
+     "Magical texts"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 27",
+   "folios": 2,
+   "dimensions": "27×36سم",
+   "script_names": "کوفی",
+   "copy_date_raw": "سدۀ 15م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80144",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80144,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80144",
+    "shelfmark": "M. 27",
+    "project": "Portugal 1548",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Kufic",
+    "item_notes": "<p>Carpet pages only; no text</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 37",
+   "folios": 2,
+   "lines": 12,
+   "dimensions": "31.5×48.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80151",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80151,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80151",
+    "shelfmark": "M. 37",
+    "project": "Portugal 1558",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Begins at&nbsp;<em>al-Ikhlāṣ</em>&nbsp;112:1; also includes fragment of concluding prayer</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 43",
+   "folios": 2,
+   "lines": 7,
+   "dimensions": "22.7×33سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80155",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80155,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80155",
+    "shelfmark": "M. 43",
+    "project": "Portugal 1562",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 7 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Ends at&nbsp;<em>al-Baqarah</em>&nbsp;2:4</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 56",
+   "folios": 1,
+   "lines": 5,
+   "dimensions": "33.5×47.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "اللهم بالحق انزلته",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80174",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80174,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80174",
+    "shelfmark": "M. 56",
+    "project": "Portugal 1575",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 5 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Opening prayer only</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 57",
+   "folios": 2,
+   "lines": 3,
+   "dimensions": "25×41.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "قل لئن اجتمعت الانس والجن علی ان یاتوا بمثل هذا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80175",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80175,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80175",
+    "shelfmark": "M. 57",
+    "project": "Portugal 1576",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 3 lines",
+    "script": "Naskh",
+    "item_notes": "<p>Opening decorative page only; includes&nbsp;<em>al-Isrāʼ</em>&nbsp;17:88</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 59",
+   "folios": 2,
+   "lines": 10,
+   "dimensions": "34×47.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80179",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80179,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80179",
+    "shelfmark": "M. 59",
+    "project": "Portugal 1578",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 10 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Ends at&nbsp;<em>al-Baqarah</em>&nbsp;2:14</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 60",
+   "folios": 2,
+   "lines": 2,
+   "dimensions": "23×37سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "وانه لتنزیل رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80180",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80180,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80180",
+    "shelfmark": "M. 60",
+    "project": "Portugal 1579",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 2 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Decorative page&nbsp;only; includes&nbsp;<em>al-Shuʻarāʼ</em>&nbsp;26:192-193</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 62",
+   "folios": 1,
+   "lines": 19,
+   "dimensions": "17.5×28سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 14م",
+   "incipit_text": "در کام صبح از ناف شب مشکست عمدا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80182",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80182,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80182",
+    "shelfmark": "M. 62",
+    "project": "Portugal 1581",
+    "title": "Poem",
+    "author": "Khāqānī, Afz̤al al-Dīn Shirvānī, approximately 1126-1198 or 1199",
+    "author_ns": "خاقانى، افضل الدين شروانى",
+    "author_viaf": "https://viaf.org/viaf/5823159248553004870007",
+    "author_lc": "https://id.loc.gov/authorities/names/n85079336",
+    "uniform_title": "Khāqānī, Afz̤al al-Dīn Shirvānī, approximately 1126-1198 or 1199. Poems",
+    "uniform_title_key": "5063",
+    "uniform_title_viaf": "https://viaf.org/viaf/6941164298344708630002",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022003942",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خاقانى، افضل الدين شروانى",
+      "name": "Khāqānī, Afz̤al al-Dīn Shirvānī, approximately 1126-1198 or 1199",
+      "viaf": "https://viaf.org/viaf/5823159248553004870007",
+      "lc": "https://id.loc.gov/authorities/names/n85079336"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 19 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شعر]",
+    "author_name": "خاقانی، افضل الدین شروانی",
+    "author_slug": "xaqani-badil-ebn-e-ali-8179",
+    "language": "فارسی",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "M. 65",
+   "folios": 1,
+   "dimensions": "28.2×40.5سم",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80187",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80187,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80187",
+    "shelfmark": "M. 65",
+    "project": "Portugal 1584",
+    "title": "Qurʼan",
+    "title_ns": "المصحف الجميل والكتاب العزيز الجليل",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "<p>Opening decorative page only; no text</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "M. 69",
+   "folios": 1,
+   "lines": 34,
+   "dimensions": "17.5×27.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 15م",
+   "incipit_text": "وان نی جو مار بی زبان سوراخها در استخوان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80190",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80190,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80190",
+    "shelfmark": "M. 69",
+    "project": "Portugal 1588",
+    "title": "Poems",
+    "author": "Khāqānī, Afz̤al al-Dīn Shirvānī, approximately 1126-1198 or 1199",
+    "author_ns": "خاقانى، افضل الدين شروانى",
+    "author_viaf": "https://viaf.org/viaf/5823159248553004870007",
+    "author_lc": "https://id.loc.gov/authorities/names/n85079336",
+    "uniform_title": "Khāqānī, Afz̤al al-Dīn Shirvānī, approximately 1126-1198 or 1199. Poems",
+    "uniform_title_key": "5063",
+    "uniform_title_viaf": "https://viaf.org/viaf/6941164298344708630002",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022003942",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خاقانى، افضل الدين شروانى",
+      "name": "Khāqānī, Afz̤al al-Dīn Shirvānī, approximately 1126-1198 or 1199",
+      "viaf": "https://viaf.org/viaf/5823159248553004870007",
+      "lc": "https://id.loc.gov/authorities/names/n85079336"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "4 columns, 34 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Fragments"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شعرها]",
+    "author_name": "خاقانی، افضل الدین شروانی",
+    "author_slug": "xaqani-badil-ebn-e-ali-8179",
+    "language": "فارسی",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "L.A. 153",
+   "folios": 306,
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "950ق",
+   "incipit_text": "هر دل که در هوای جمالش مجال یافت عنقای همتش دو جهان زیر بال یافت",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80228",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80228,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80228",
+    "shelfmark": "L.A. 153",
+    "project": "Portugal 1452",
+    "title": "Dīvān",
+    "title_ns": "ديوان",
+    "author": "Salmān Sāvajī, -1376",
+    "author_ns": "سلمان",
+    "author_viaf": "https://viaf.org/viaf/36059765",
+    "author_lc": "https://id.loc.gov/authorities/names/n89622627",
+    "uniform_title": "Salmān Sāvajī, -1376. Poems",
+    "uniform_title_key": "5857",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سلمان",
+      "name": "Salmān Sāvajī, -1376",
+      "viaf": "https://viaf.org/viaf/36059765",
+      "lc": "https://id.loc.gov/authorities/names/n89622627"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "950 AH",
+    "year": 1543,
+    "part_notes": "<p>Copied by درويش حسن ادرنوي. Colophon, fol. 306r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ]
+   },
+   "work": {
+    "slug": "d-e-salman-e-savaji-v15-745",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 154",
+   "folios": 333,
+   "lines": 13,
+   "dimensions": "20×29سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80229",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80229,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80229",
+    "shelfmark": "L.A. 154",
+    "project": "Portugal 1453",
+    "title": "Qurʼan",
+    "title_ns": "القران",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 155",
+   "folios": 277,
+   "lines": 17,
+   "dimensions": "13×18.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80230",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80230,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80230",
+    "shelfmark": "L.A. 155",
+    "project": "Portugal 1454",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 156",
+   "folios": 79,
+   "lines": 31,
+   "dimensions": "12×19.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80231",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80231,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80231",
+    "shelfmark": "L.A. 156",
+    "project": "Portugal 1455",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 31 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 159",
+   "folios": 134,
+   "lines": 11,
+   "dimensions": "13×18.2سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "ابتدی بسم الله الرحمن الرحیم المتوال الاحسان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80232",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80232,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80232",
+    "shelfmark": "L.A. 159",
+    "project": "Portugal 1458",
+    "title": "Subḥat al-abrār",
+    "title_ns": "سبحهة الابرار",
+    "alternate_titles": [
+     "Rosary of the pious"
+    ],
+    "author": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+    "author_ns": "جامى",
+    "author_viaf": "https://viaf.org/viaf/90042997",
+    "author_lc": "https://id.loc.gov/authorities/names/n79068673",
+    "uniform_title": "Jāmī, 1414-1492. Subḥat al-abrār",
+    "uniform_title_key": "4138",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جامى",
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 11 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Copied by سلطان محمد خندان</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "sobhat-ol-abrar-v17-1414",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 160",
+   "folios": 74,
+   "lines": 12,
+   "dimensions": "19×39سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80233",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80233,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80233",
+    "shelfmark": "L.A. 160",
+    "project": "Portugal 1459",
+    "title": "Poems",
+    "contributors": [
+     {
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     },
+     {
+      "name": "Amīr Khusraw Dihlavī, approximately 1253-1325",
+      "viaf": "https://viaf.org/viaf/76503034",
+      "lc": "https://id.loc.gov/authorities/names/n79065219"
+     },
+     {
+      "name": "Ḥāfiẓ, approximately 1315-approximately 1390",
+      "viaf": "https://viaf.org/viaf/56731778",
+      "lc": "https://id.loc.gov/authorities/names/n79086812"
+     },
+     {
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     },
+     {
+      "name": "Āṣafī, -1517",
+      "viaf": "https://viaf.org/viaf/14200302",
+      "lc": "https://id.loc.gov/authorities/names/n2006064300"
+     },
+     {
+      "name": "Ahlī Khurāsānī, -1527 or 1528",
+      "viaf": "https://viaf.org/viaf/20965542",
+      "lc": "https://id.loc.gov/authorities/names/n79099863"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 12 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Poems by Saʻdī, Amīr Khusraw Dihlavī, Ḥāfiẓ, Jāmī, Āṣafī, Ahlī Khurāsānī,and others</p>",
+    "part_notes": "<p>Copied by قوام الدين شيرازى</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شعرها]",
+    "language": "فارسی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "L.A. 161/1",
+   "folios": 441,
+   "range": "4پ تا 114پ",
+   "dimensions": "18×27.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی الحجه 813ق",
+   "incipit_text": "بسم الله الرحمن الرحیم هست کلید در کنج حکیم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80235",
+    "shelfmark": "L.A. 161",
+    "project": "Portugal 1460",
+    "title": "Khamsah",
+    "title_ns": "خمسه",
+    "alternate_titles": [
+     "Five poems"
+    ],
+    "author": "Niẓāmī Ganjavī, 1140 or 1141-1202 or 1203",
+    "author_ns": "نظامى گنجوی",
+    "author_viaf": "https://viaf.org/viaf/2474895",
+    "author_lc": "https://id.loc.gov/authorities/names/n80115655",
+    "uniform_title": "Niẓāmī Ganjavī, 1140 or 1141-1202 or 1203. Khamsah",
+    "uniform_title_key": "368",
+    "uniform_title_viaf": "https://viaf.org/viaf/177843849",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n85284702",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نظامى گنجوی",
+      "name": "Niẓāmī Ganjavī, 1140 or 1141-1202 or 1203",
+      "viaf": "https://viaf.org/viaf/2474895",
+      "lc": "https://id.loc.gov/authorities/names/n80115655"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 4v-114v",
+    "layout": "1-4 column(s), 27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Ḥijjah 813 AH",
+    "year": 1411,
+    "part_notes": "<p>Copied by محمود بن مرتضى بن احمد الحافظ&nbsp;الحسينى and&nbsp;حسن الحافظ. Colophons, fol. 325v, 329r, 428v, 441v. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "xamse-ye-nezami-ye-ganjavi-v14-116",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 161/2",
+   "folios": 441,
+   "range": "115ر تا 122ر",
+   "dimensions": "18×27.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی الحجه 813ق",
+   "incipit_text": "شب تیره شبدیز لهراسپی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80235",
+    "shelfmark": "L.A. 161",
+    "project": "Portugal 1460",
+    "title": "Shāhnāmah. Selections",
+    "title_ns": "کشتاسب نامه",
+    "alternate_titles": [
+     "Gushtāspnāmah",
+     "Book of kings"
+    ],
+    "author": "Firdawsī, Abū al-Qāsim, 940-approximately 1025",
+    "author_ns": "فردوسى",
+    "author_viaf": "https://viaf.org/viaf/101359236",
+    "author_lc": "https://id.loc.gov/authorities/names/n79094717",
+    "uniform_title": "Firdawsī. Shāhnāmah",
+    "uniform_title_key": "792",
+    "uniform_title_viaf": "https://viaf.org/viaf/183065259",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79093280",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فردوسى",
+      "name": "Firdawsī, Abū al-Qāsim, 940-approximately 1025",
+      "viaf": "https://viaf.org/viaf/101359236",
+      "lc": "https://id.loc.gov/authorities/names/n79094717"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 115r-122r",
+    "layout": "1-4 column(s), 27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Ḥijjah 813 AH",
+    "year": 1411,
+    "part_notes": "<p>Copied by محمود بن مرتضى بن احمد الحافظ&nbsp;الحسينى and&nbsp;حسن الحافظ. Colophons, fol. 325v, 329r, 428v, 441v. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "sahname-v18-1953",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 161/3",
+   "folios": 441,
+   "range": "122پ تا 129ر",
+   "dimensions": "18×27.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی الحجه 813ق",
+   "incipit_text": "حمد نا محصور و شکر بی قیاس",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80235",
+    "shelfmark": "L.A. 161",
+    "project": "Portugal 1460",
+    "title": "Abkār al-afkār",
+    "title_ns": "ابکار الافکار",
+    "alternate_titles": [
+     "First thoughts"
+    ],
+    "author": "Rāmī, Ḥasan ibn Muḥammad, -1392 or 1393",
+    "author_ns": "رامى، حسن بن محمد",
+    "author_viaf": "https://viaf.org/viaf/24580146",
+    "author_lc": "https://id.loc.gov/authorities/names/nr98017158",
+    "uniform_title": "Rāmī, Ḥasan ibn Muḥammad, -1392 or 1393. Abkār al-afkār",
+    "uniform_title_key": "5977",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "رامى، حسن بن محمد",
+      "name": "Rāmī, Ḥasan ibn Muḥammad, -1392 or 1393",
+      "viaf": "https://viaf.org/viaf/24580146",
+      "lc": "https://id.loc.gov/authorities/names/nr98017158"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Jalāyir, Shaykh Uvays, -1374",
+      "viaf": "https://viaf.org/viaf/62165264418910191456",
+      "lc": "https://id.loc.gov/authorities/names/no2022057462"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 122v-129r",
+    "layout": "1-4 column(s), 27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Ḥijjah 813 AH",
+    "year": 1411,
+    "part_notes": "<p>Copied by محمود بن مرتضى بن احمد الحافظ&nbsp;الحسينى and&nbsp;حسن الحافظ. Colophons, fol. 325v, 329r, 428v, 441v. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "ابکار الافکار",
+    "author_name": "رامی، حسن بن محمد",
+    "author_slug": "rami-hasan-ebn-e-mohammad-16906",
+    "language": "فارسی",
+    "transliteration": "abkār-ol afkār",
+    "key": "vhmml:5977",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "L.A. 161/4",
+   "folios": 441,
+   "range": "130پ تا 201ر",
+   "dimensions": "18×27.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی الحجه 813ق",
+   "incipit_text": "ای صفات تو بیانها را زبان انداخته",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80235",
+    "shelfmark": "L.A. 161",
+    "project": "Portugal 1460",
+    "title": "Poems",
+    "title_ns": "كتاب القصائد",
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 130v-201r",
+    "layout": "1-4 column(s), 27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Ḥijjah 813 AH",
+    "year": 1411,
+    "item_notes": "<p>Includes poems by&nbsp;various authors</p>",
+    "part_notes": "<p>Copied by محمود بن مرتضى بن احمد الحافظ&nbsp;الحسينى and&nbsp;حسن الحافظ. Colophons, fol. 325v, 329r, 428v, 441v. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-قصائد-78403",
+    "method": "title_only",
+    "via_copy": "uk-cambridge-university-library|V. 38/23"
+   }
+  },
+  {
+   "shelfmark": "L.A. 161/5",
+   "folios": 441,
+   "range": "201پ تا 234پ",
+   "dimensions": "18×27.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی الحجه 813ق",
+   "incipit_text": "اکر حسن تو بکشاید نقاب از چهره دعوی را",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80235",
+    "shelfmark": "L.A. 161",
+    "project": "Portugal 1460",
+    "title": "Dīvān",
+    "title_ns": "غزليات",
+    "author": "Salmān Sāvajī, -1376",
+    "author_ns": "جمال الدين سلمان",
+    "author_viaf": "https://viaf.org/viaf/36059765",
+    "author_lc": "https://id.loc.gov/authorities/names/n89622627",
+    "uniform_title": "Salmān Sāvajī, -1376. Poems",
+    "uniform_title_key": "5857",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جمال الدين سلمان",
+      "name": "Salmān Sāvajī, -1376",
+      "viaf": "https://viaf.org/viaf/36059765",
+      "lc": "https://id.loc.gov/authorities/names/n89622627"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 201v-234v",
+    "layout": "1-4 column(s), 27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Ḥijjah 813 AH",
+    "year": 1411,
+    "part_notes": "<p>Copied by محمود بن مرتضى بن احمد الحافظ&nbsp;الحسينى and&nbsp;حسن الحافظ. Colophons, fol. 325v, 329r, 428v, 441v. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-e-salman-e-savaji-v15-745",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 161/6",
+   "folios": 441,
+   "range": "235پ تا 329ر",
+   "dimensions": "18×27.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی الحجه 813ق",
+   "incipit_text": "سپاس و ستایش پادشاهی را که ملک او بی زوالست و مملکت او بی انتقال",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80235",
+    "shelfmark": "L.A. 161",
+    "project": "Portugal 1460",
+    "title": "Tārīkh-i guzīdah",
+    "title_ns": "تاریخ انبيا و اوليا و خلفا و سلاطنه",
+    "alternate_titles": [
+     "World history"
+    ],
+    "author": "Ḥamd Allāh Mustawfī Qazvīnī, active 1330-1340",
+    "author_ns": "حمد الله مستوفى قزوينى",
+    "author_viaf": "https://viaf.org/viaf/69871519",
+    "author_lc": "https://id.loc.gov/authorities/names/n84172870",
+    "uniform_title": "Ḥamd Allāh Mustawfī Qazvīnī, active 1330-1340. Tārīkh-i guzīdah",
+    "uniform_title_key": "378",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حمد الله مستوفى قزوينى",
+      "name": "Ḥamd Allāh Mustawfī Qazvīnī, active 1330-1340",
+      "viaf": "https://viaf.org/viaf/69871519",
+      "lc": "https://id.loc.gov/authorities/names/n84172870"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 235v-329r",
+    "layout": "1-4 column(s), 27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Ḥijjah 813 AH",
+    "year": 1411,
+    "part_notes": "<p>Copied by محمود بن مرتضى بن احمد الحافظ&nbsp;الحسينى and&nbsp;حسن الحافظ. Colophons, fol. 325v, 329r, 428v, 441v. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تاریخ انبیا و اولیا و خلفا و سلاطنه",
+    "author_name": "حمد الله مستوفی قزوینی",
+    "language": "فارسی",
+    "transliteration": "tārīx-e gozīde",
+    "key": "vhmml:378",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "L.A. 161/7",
+   "folios": 441,
+   "range": "329پ تا 441پ",
+   "dimensions": "18×27.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی الحجه 813ق",
+   "incipit_text": "اما بعد حمد الله سبحانه و الثناء علیه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80235",
+    "shelfmark": "L.A. 161",
+    "project": "Portugal 1460",
+    "title": "al-Aghrāz̤ al-ṭibbīyah va al-mabāḥis̲ al-ʻAlāʼīyah",
+    "title_ns": "كتاب اغراض",
+    "alternate_titles": [
+     "Treatise on medicine"
+    ],
+    "author": "Jurjānī, Ismāʻīl ibn Ḥasan, 1042 or 1043-1136 or 1137",
+    "author_ns": "الجرجاني، إسماعيل بن حسن",
+    "author_viaf": "https://viaf.org/viaf/47935028",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94010125",
+    "uniform_title": "Jurjānī, Ismāʻīl ibn Ḥasan, 1042 or 1043-1136 or 1137. Aghrāz̤ al-ṭibbīyah va al-mabāḥis̲ al-ʻAlāʼīyah",
+    "uniform_title_key": "5976",
+    "uniform_title_viaf": "https://viaf.org/viaf/8055165272195110690008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022057449",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجرجاني، إسماعيل بن حسن",
+      "name": "Jurjānī, Ismāʻīl ibn Ḥasan, 1042 or 1043-1136 or 1137",
+      "viaf": "https://viaf.org/viaf/47935028",
+      "lc": "https://id.loc.gov/authorities/names/nr94010125"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 329v-441v",
+    "layout": "1-4 column(s), 27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Ḥijjah 813 AH",
+    "year": 1411,
+    "item_notes": "<p>Table of contents, fol. 329v-332r</p>",
+    "part_notes": "<p>Copied by محمود بن مرتضى بن احمد الحافظ&nbsp;الحسينى and&nbsp;حسن الحافظ. Colophons, fol. 325v, 329r, 428v, 441v. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "agra-ut-tibbiya-wa-mabai-ul-alaiya-v4-1256",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 162",
+   "folios": 198,
+   "lines": 14,
+   "dimensions": "19×30.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80237",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80237,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80237",
+    "shelfmark": "L.A. 162",
+    "project": "Portugal 1461",
+    "title": "ʻAjāʼib al-maqdūr fī nawāʼib Tīmūr",
+    "title_ns": "عجائب المقدور في نوائب تيمور",
+    "alternate_titles": [
+     "Life of Timur"
+    ],
+    "author": "Ibn ʻArabshāh, Aḥmad ibn Muḥammad, 1392-1450",
+    "author_ns": "ابن عربشاه، احمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/81960761",
+    "author_lc": "https://id.loc.gov/authorities/names/n89239896",
+    "uniform_title": "Ibn ʻArabshāh, Aḥmad ibn Muḥammad, 1392-1450. ʻAjāʼib al-maqdūr fī nawāʼib Tīmūr",
+    "uniform_title_key": "3773",
+    "uniform_title_viaf": "https://viaf.org/viaf/1610151475058500490009",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021068263",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن عربشاه، احمد بن محمد",
+      "name": "Ibn ʻArabshāh, Aḥmad ibn Muḥammad, 1392-1450",
+      "viaf": "https://viaf.org/viaf/81960761",
+      "lc": "https://id.loc.gov/authorities/names/n89239896"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "ajaib-ul-maqadur-fi-axbar-i-nawaib-i-tiymur-v22-1093",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "L.A. 164",
+   "folios": 263,
+   "lines": 8,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "8 ربیع الاول 993ق",
+   "incipit_text": "بخشاینده‌ ای که تار عنکبوت سد عصمت دوستان کرد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80238",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80238,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80238",
+    "shelfmark": "L.A. 164",
+    "project": "Portugal 1463",
+    "title": "Kullīyāt",
+    "title_ns": "كليات",
+    "alternate_titles": [
+     "Collected works"
+    ],
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Kullīyāt",
+    "uniform_title_key": "4148",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     },
+     {
+      "type": "Editor",
+      "name": "Bīstūn, ʻAlī ibn Aḥmad, active 1326-1334",
+      "viaf": "https://viaf.org/viaf/15161390600758260291",
+      "lc": "https://id.loc.gov/authorities/names/no2021017625"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 8 lines per page",
+    "script": "Nasta‘līq",
+    "date": "8 Rabīʻ al-Awwal 993 AH",
+    "year": 1585,
+    "part_notes": "<p>Copied by محمد بن عنايت الله. Colophon, fol. 263r. Additional texts copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "kolliyat-v26-1149",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "L.A. 165",
+   "folios": 166,
+   "lines": 14,
+   "dimensions": "23.5×36سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "947ق",
+   "incipit_text": "الا یا ایها الساقی ادر کاسا و ناولها",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80239",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80239,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80239",
+    "shelfmark": "L.A. 165",
+    "project": "Portugal 1464",
+    "title": "Dīvān",
+    "title_ns": "ديوان",
+    "author": "Ḥāfiẓ, approximately 1315-approximately 1390",
+    "author_ns": "خواجه حافظ",
+    "author_viaf": "https://viaf.org/viaf/56731778",
+    "author_lc": "https://id.loc.gov/authorities/names/n79086812",
+    "uniform_title": "Ḥāfiẓ, active 14th century. Dīvān",
+    "uniform_title_key": "2861",
+    "uniform_title_viaf": "https://viaf.org/viaf/220651461",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79135749",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خواجه حافظ",
+      "name": "Ḥāfiẓ, approximately 1315-approximately 1390",
+      "viaf": "https://viaf.org/viaf/56731778",
+      "lc": "https://id.loc.gov/authorities/names/n79086812"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 14 lines per page",
+    "script": "Nasta‘līq",
+    "date": "947 AH",
+    "year": 1540,
+    "part_notes": "<p>Copied by رستم على الشاهى. Colophon, fol. 166r. Note in English, fol. 166r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-e-hafez-e-sirazi-v15-267",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 166",
+   "folios": 336,
+   "lines": 12,
+   "dimensions": "29×44سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "20 رجب 965ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80240",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80240,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80240",
+    "shelfmark": "L.A. 166",
+    "project": "Portugal 1465",
+    "title": "Qurʼan",
+    "title_ns": "المصحف المبارك",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "date": "20 Rajab 965 AH",
+    "year": 1558,
+    "item_notes": "<p>Concluding prayer, fol. 333v-334r;&nbsp;<em>Fālnāmah</em>&nbsp;in Persian, fol. 334v-336r</p>",
+    "part_notes": "<p>Copied by عبد القادر ابن عبد الوهاب ابن سامير الحسنى الشيرازى. Colophon, fol. 333r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans",
+     "Magical texts"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 169",
+   "folios": 77,
+   "lines": 14,
+   "dimensions": "19×33سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ذی القعده 903ق",
+   "incipit_text": "چو مرغ امر ذی بالی ز اغاز نه از نیروی حمد اید بپرواز",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80241",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80241,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80241",
+    "shelfmark": "L.A. 169",
+    "project": "Portugal 1468",
+    "title": "Bahāristān",
+    "title_ns": "بهارستان",
+    "alternate_titles": [
+     "Spring garden",
+     "Rawz̤at al-akhyār va tuḥfat al-abrār"
+    ],
+    "author": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+    "author_ns": "جامى",
+    "author_viaf": "https://viaf.org/viaf/90042997",
+    "author_lc": "https://id.loc.gov/authorities/names/n79068673",
+    "uniform_title": "Jāmī, 1414-1492. Bahāristān",
+    "uniform_title_key": "369",
+    "uniform_title_viaf": "https://viaf.org/viaf/310917022",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2018001441",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جامى",
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 14 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Dhū al-Qaʻdah 903 AH",
+    "year": 1498,
+    "part_notes": "<p>Copied by سلطان علي المشهدى. Colophon, fol. 73r. Additional colophon dated Dhū al-Ḥijjah 954 AH (1548 CE), fol. 73v-74r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "baharestan-v6-310",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 172",
+   "folios": 363,
+   "lines": 10,
+   "dimensions": "24.6×36.4سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80242",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80242,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80242",
+    "shelfmark": "L.A. 172",
+    "project": "Portugal 1471",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 10 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 175",
+   "folios": 140,
+   "lines": 5,
+   "dimensions": "20×30سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 15م",
+   "incipit_text": "قال الملأ الذین استکبروا من قومه لنخرجنک یا شعیب",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80243",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80243,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80243",
+    "shelfmark": "L.A. 175",
+    "project": "Portugal 1474",
+    "title": "Qurʼan. Juzʼ 9, 13, 15",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 5 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 176/1",
+   "folios": 24,
+   "lines": 14,
+   "dimensions": "18×31سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "عشق است ماهی زندی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80245",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80245,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80245",
+    "shelfmark": "L.A. 176",
+    "project": "Portugal 1475",
+    "title": "Commentary on a poem",
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 14 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos. Folio numbers are approximate</p>",
+    "genres": [
+     "Poems",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شرح شعری]",
+    "language": "فارسی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "L.A. 176/2",
+   "folios": 24,
+   "lines": 7,
+   "dimensions": "18×31سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 15م",
+   "incipit_text": "الحمد لله رب العالمین و الصلوات و السلام علی خیر خلقه محمد و آله اجمعین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80245",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80245,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80245",
+    "shelfmark": "L.A. 176",
+    "project": "Portugal 1475",
+    "title": "Tuḥfat al-vuzarāʼ",
+    "title_ns": "تحفة الوزراء",
+    "alternate_titles": [
+     "Advice for viziers"
+    ],
+    "author": "Iṣfahānī, Muḥammad, Jalāl al-Dīn",
+    "author_ns": "الاصفهانى، محمد، جلال الدين",
+    "uniform_title": "Iṣfahānī, Muḥammad, Jalāl al-Dīn. Tuḥfat al-vuzarāʼ",
+    "uniform_title_key": "5308",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الاصفهانى، محمد، جلال الدين",
+      "name": "Iṣfahānī, Muḥammad, Jalāl al-Dīn"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 7 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos. Folio numbers are approximate</p>",
+    "genres": [
+     "Poems",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tohfat-ol-vozara-v7-1130",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 176/3",
+   "folios": 24,
+   "lines": 10,
+   "dimensions": "18×31سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "سبب نزول من کلمات",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80245",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80245,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80245",
+    "shelfmark": "L.A. 176",
+    "project": "Portugal 1475",
+    "title": "Treatise",
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 10 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos. Folio numbers are approximate</p>",
+    "genres": [
+     "Poems",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[رساله]",
+    "language": "فارسی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "L.A. 177",
+   "folios": 148,
+   "lines": 14,
+   "dimensions": "21.5×33.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "صفر 949ق",
+   "incipit_text": "بنام خداوند جان آفرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80246",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80246,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80246",
+    "shelfmark": "L.A. 177",
+    "project": "Portugal 1476",
+    "title": "Būstān",
+    "title_ns": "بوستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Būstān",
+    "uniform_title_key": "372",
+    "uniform_title_viaf": "https://viaf.org/viaf/307174038",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2019211164",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 14 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Ṣafar 949 AH",
+    "year": 1542,
+    "part_notes": "<p>Copied by مير على الكاتب</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 179",
+   "folios": 463,
+   "copy_date_raw": "28 شعبان 1044ق",
+   "incipit_text": "شکر و سپاس معبودی را جلت قدرته که آفریننده مخلوقات",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80248",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80248,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80248",
+    "shelfmark": "L.A. 179",
+    "project": "Portugal 1478",
+    "title": "Kullīyāt",
+    "title_ns": "كليات",
+    "alternate_titles": [
+     "Collected works"
+    ],
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Kullīyāt",
+    "uniform_title_key": "4148",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     },
+     {
+      "type": "Editor",
+      "name": "Bīstūn, ʻAlī ibn Aḥmad, active 1326-1334",
+      "viaf": "https://viaf.org/viaf/15161390600758260291",
+      "lc": "https://id.loc.gov/authorities/names/no2021017625"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1-2 column(s), 12 lines per page",
+    "date": "28 Shaʻbān 1044 AH",
+    "year": 1635,
+    "part_notes": "<p>Copied by شمس الكاتب الشيرازى. Portions completed at different dates; colophons, fol. 105r, 463r. Additional text copied diagonally in the margins</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems",
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "kolliyat-v26-1149",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "L.A. 180/1",
+   "folios": 325,
+   "range": "1پ تا 141ر",
+   "dimensions": "19×29.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "12 ذی الحجه 943ق",
+   "incipit_text": "منت خدایرا عز و جل که طاعتش موجب قربتست",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80249",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80249,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80249",
+    "shelfmark": "L.A. 180",
+    "project": "Portugal 1479",
+    "title": "Gulistān",
+    "title_ns": "گلستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Gulistān",
+    "uniform_title_key": "373",
+    "uniform_title_viaf": "https://viaf.org/viaf/313404081",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018028709",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 1v-141r",
+    "layout": "1-2 column(s), 12 lines per page",
+    "script": "Nasta‘līq",
+    "date": "12 Dhū al-Ḥijjah 943 AH",
+    "year": 1537,
+    "part_notes": "<p>Copied by مرشد الكاتب الشيرازى. Colophon, fol. 323r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Adab literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 180/2",
+   "folios": 325,
+   "range": "141پ تا 323ر",
+   "dimensions": "19×29.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "12 ذی الحجه 943ق",
+   "incipit_text": "بنام خداوند جان آفرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80249",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80249,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80249",
+    "shelfmark": "L.A. 180",
+    "project": "Portugal 1479",
+    "title": "Būstān",
+    "title_ns": "بوستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Būstān",
+    "uniform_title_key": "372",
+    "uniform_title_viaf": "https://viaf.org/viaf/307174038",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2019211164",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 141v-323r",
+    "layout": "1-2 column(s), 12 lines per page",
+    "script": "Nasta‘līq",
+    "date": "12 Dhū al-Ḥijjah 943 AH",
+    "year": 1537,
+    "part_notes": "<p>Copied by مرشد الكاتب الشيرازى. Colophon, fol. 323r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Adab literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 181",
+   "folios": 117,
+   "lines": 14,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "منت خدایرا عز و جل که طاعتش موجب قربتست",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80250",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80250,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80250",
+    "shelfmark": "L.A. 181",
+    "project": "Portugal 1480",
+    "title": "Gulistān",
+    "title_ns": "كلستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "مصلح الدين سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Gulistān",
+    "uniform_title_key": "373",
+    "uniform_title_viaf": "https://viaf.org/viaf/313404081",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018028709",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مصلح الدين سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 14 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Copied by على الكاتب. Colophon, fol. 117r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 182",
+   "folios": 38,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "820ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80251",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80251,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80251",
+    "shelfmark": "L.A. 182",
+    "project": "Portugal 1481",
+    "title": "Qurʼan. Selections",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "date": "820 AH",
+    "year": 1417,
+    "part_notes": "<p>Colophon, fol. 38v</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos. Poem dated Rabīʻ al-Awwal 1222 AH (1807 CE), front flyleaf</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 183",
+   "folios": 220,
+   "lines": 15,
+   "dimensions": "26.5×28سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "اشرقت من عکس شمس الکاس انوار الهدی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80252",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80252,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80252",
+    "shelfmark": "L.A. 183",
+    "project": "Portugal 1482",
+    "title": "Divan",
+    "title_ns": "ديوان",
+    "author": "Alisher Navoiĭ, 1441-1501",
+    "author_ns": "على شير",
+    "author_viaf": "https://viaf.org/viaf/22198747",
+    "author_lc": "https://id.loc.gov/authorities/names/n85019117",
+    "uniform_title": "Alisher Navoiĭ, 1441-1501. Poems",
+    "uniform_title_key": "3546",
+    "uniform_title_viaf": "https://viaf.org/viaf/6779156133196858430008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021037357",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "على شير",
+      "name": "Alisher Navoiĭ, 1441-1501",
+      "viaf": "https://viaf.org/viaf/22198747",
+      "lc": "https://id.loc.gov/authorities/names/n85019117"
+     }
+    ],
+    "languages": [
+     "Persian",
+     "Chagatai"
+    ],
+    "layout": "2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-e-alisir-e-navai-v15-1247",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 184",
+   "folios": 69,
+   "lines": 15,
+   "dimensions": "19×25سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "962ق",
+   "incipit_text": "حامدا لمن جعل جنان کل عارف مخزن اسرار کماله و لسان کل واصف مطلع انوار جماله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80253",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80253,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80253",
+    "shelfmark": "L.A. 184",
+    "project": "Portugal 1483",
+    "title": "Tuḥfat al-aḥrār",
+    "title_ns": "تحفه الاحرار",
+    "alternate_titles": [
+     "Gift of the free"
+    ],
+    "author": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+    "author_ns": "جامى",
+    "author_viaf": "https://viaf.org/viaf/90042997",
+    "author_lc": "https://id.loc.gov/authorities/names/n79068673",
+    "uniform_title": "Jāmī, 1414-1492. Tuḥfat al-aḥrār",
+    "uniform_title_key": "4140",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جامى",
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "date": "962 AH",
+    "year": 1555,
+    "part_notes": "<p>Copied by مير حسين الحسينى الكاتب السلطانى. Colophon, fol. 66r. Copied in شاهوار</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tohfat-ol-ahrar-v7-395",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 186",
+   "folios": 31,
+   "lines": 13,
+   "dimensions": "11×17.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسملیله ایدهلم فتح کلام فتح اوله تا بو معمای بنام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80254",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80254,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80254",
+    "shelfmark": "L.A. 186",
+    "project": "Portugal 1485",
+    "title": "Hilye",
+    "title_ns": "حليه النبى عليه السلام",
+    "alternate_titles": [
+     "Poem in praise of the Prophet"
+    ],
+    "author": "Hâkânî Mehmed Bey, -1606",
+    "author_ns": "خاقانى محمد بك",
+    "author_viaf": "https://viaf.org/viaf/44215778",
+    "author_lc": "https://id.loc.gov/authorities/names/nr98036921",
+    "uniform_title": "Hakanî Mehmet Bey, -1606. Hilye-yi Hakanî",
+    "uniform_title_key": "3024",
+    "uniform_title_viaf": "https://viaf.org/viaf/388148876441349740008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2017011231",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خاقانى محمد بك",
+      "name": "Hâkânî Mehmed Bey, -1606",
+      "viaf": "https://viaf.org/viaf/44215778",
+      "lc": "https://id.loc.gov/authorities/names/nr98036921"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "layout": "2 columns, 13 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "حلیه النبی علیه السلام",
+    "author_name": "خاقانی محمد بک",
+    "language": "ترکی",
+    "transliteration": "hilye",
+    "key": "vhmml:3024",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "L.A. 187",
+   "folios": 52,
+   "lines": 21,
+   "dimensions": "11.7×26.8سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "921ق",
+   "incipit_text": "حمد خداوند سرایم نخست",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80255",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80255,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80255",
+    "shelfmark": "L.A. 187",
+    "project": "Portugal 1486",
+    "title": "Qirān al-saʻdayn",
+    "title_ns": "قران السعدين",
+    "alternate_titles": [
+     "Conjunction of the planets"
+    ],
+    "author": "Amīr Khusraw Dihlavī, approximately 1253-1325",
+    "author_ns": "امير خسرو دهلوى",
+    "author_viaf": "https://viaf.org/viaf/76503034",
+    "author_lc": "https://id.loc.gov/authorities/names/n79065219",
+    "uniform_title": "Amīr Khusraw Dihlavī, approximately 1253-1325. Qirān al-saʻdayn",
+    "uniform_title_key": "374",
+    "uniform_title_viaf": "https://viaf.org/viaf/183467358",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79135748",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "امير خسرو دهلوى",
+      "name": "Amīr Khusraw Dihlavī, approximately 1253-1325",
+      "viaf": "https://viaf.org/viaf/76503034",
+      "lc": "https://id.loc.gov/authorities/names/n79065219"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "4 columns, 21 lines per page",
+    "script": "Nasta‘līq",
+    "date": "921 AH",
+    "year": 1515,
+    "part_notes": "<p>Copied by سلطان محمد نور. Colophon, fol. 52v</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "qeran-os-sadayn-v25-147",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "L.A. 188",
+   "folios": 333,
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80256",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80256,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80256",
+    "shelfmark": "L.A. 188",
+    "project": "Portugal 1466",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Ends at&nbsp;<em>al-Fajr</em>&nbsp;89:30</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 189",
+   "folios": 413,
+   "lines": 15,
+   "dimensions": "15×26.4سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "22 جمادی الثانیه 898ق",
+   "incipit_text": "حمد رانم بر زبان لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80257",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80257,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80257",
+    "shelfmark": "L.A. 189",
+    "project": "Portugal 1488",
+    "title": "Dīvān",
+    "title_ns": "ديوان",
+    "author": "Amīr Khusraw Dihlavī, approximately 1253-1325",
+    "author_ns": "خسرو",
+    "author_viaf": "https://viaf.org/viaf/76503034",
+    "author_lc": "https://id.loc.gov/authorities/names/n79065219",
+    "uniform_title": "Amīr Khusraw Dihlavī, approximately 1253-1325. Poems",
+    "uniform_title_key": "3878",
+    "uniform_title_viaf": "https://viaf.org/viaf/807162608710249820007",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021080455",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خسرو",
+      "name": "Amīr Khusraw Dihlavī, approximately 1253-1325",
+      "viaf": "https://viaf.org/viaf/76503034",
+      "lc": "https://id.loc.gov/authorities/names/n79065219"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "date": "22 Jumādá al-Thānī 898 AH",
+    "year": 1493,
+    "part_notes": "<p>Copied by نعم الدين الكاتب الشيرازى. Colophon,&nbsp;fol. 413r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-e-amir-xosro-dehlavi-v14-2818",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "L.A. 190",
+   "folios": 166,
+   "lines": 15,
+   "dimensions": "15.5×24.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 15م",
+   "incipit_text": "الا یا ایها الساقی ادر کاسا و ناولها",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80258",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80258,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80258",
+    "shelfmark": "L.A. 190",
+    "project": "Portugal 1489",
+    "title": "Dīvān",
+    "title_ns": "ديوان",
+    "author": "Ḥāfiẓ, approximately 1315-approximately 1390",
+    "author_ns": "حافظ",
+    "author_viaf": "https://viaf.org/viaf/56731778",
+    "author_lc": "https://id.loc.gov/authorities/names/n79086812",
+    "uniform_title": "Ḥāfiẓ, active 14th century. Dīvān",
+    "uniform_title_key": "2861",
+    "uniform_title_viaf": "https://viaf.org/viaf/220651461",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79135749",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حافظ",
+      "name": "Ḥāfiẓ, approximately 1315-approximately 1390",
+      "viaf": "https://viaf.org/viaf/56731778",
+      "lc": "https://id.loc.gov/authorities/names/n79086812"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-e-hafez-e-sirazi-v15-267",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 192",
+   "folios": 58,
+   "lines": 11,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "976ق",
+   "incipit_text": "خداوندا دری از غیب بکشا جمال شاهد لا ریب بنما",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80259",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80259,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80259",
+    "shelfmark": "L.A. 192",
+    "project": "Portugal 1491",
+    "title": "Ṣifāt al-ʻāshiqīn",
+    "title_ns": "صفات العاشقين",
+    "alternate_titles": [
+     "Qualities of lovers"
+    ],
+    "author": "Hilālī, Badr al-Dīn, -1528 or 1529",
+    "author_ns": "هلالى، بدر الدين",
+    "author_viaf": "https://viaf.org/viaf/22546363",
+    "author_lc": "https://id.loc.gov/authorities/names/nr98012263",
+    "uniform_title": "Hilālī, Badr al-Dīn, -1528 or 1529. Ṣifāt al-ʻāshiqīn",
+    "uniform_title_key": "375",
+    "uniform_title_viaf": "https://viaf.org/viaf/5475160062417735790006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020108426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "هلالى، بدر الدين",
+      "name": "Hilālī, Badr al-Dīn, -1528 or 1529",
+      "viaf": "https://viaf.org/viaf/22546363",
+      "lc": "https://id.loc.gov/authorities/names/nr98012263"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 11 lines per page",
+    "script": "Nasta‘līq",
+    "date": "976 AH",
+    "year": 1568,
+    "part_notes": "<p>Copied by معز الدين محمد الحسينى</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "sefat-ol-aseqin-v21-1096",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "L.A. 201",
+   "folios": 170,
+   "lines": 12,
+   "dimensions": "15.5×25.3سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "بنام خداوند جان آفرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80261",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80261,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80261",
+    "shelfmark": "L.A. 201",
+    "project": "Portugal 1494",
+    "title": "Būstān",
+    "title_ns": "بوستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Būstān",
+    "uniform_title_key": "372",
+    "uniform_title_viaf": "https://viaf.org/viaf/307174038",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2019211164",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 12 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Copied by يوسف خواجه. Colophon, fol. 170r</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 202",
+   "folios": 140,
+   "lines": 12,
+   "dimensions": "14×25سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "984ق",
+   "incipit_text": "منت خدایرا عز و جل که طاعتش موجب قربتست",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80262",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80262,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80262",
+    "shelfmark": "L.A. 202",
+    "project": "Portugal 1495",
+    "title": "Gulistān",
+    "title_ns": "گلستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Gulistān",
+    "uniform_title_key": "373",
+    "uniform_title_viaf": "https://viaf.org/viaf/313404081",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018028709",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 12 lines per page",
+    "script": "Nasta‘līq",
+    "date": "984 AH",
+    "year": 1576,
+    "part_notes": "<p>Copied by مير حسين الحسنى</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "L.A. 218",
+   "folios": 47,
+   "lines": 12,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "982ق",
+   "incipit_text": "ای بیادت تازه جان عاشقان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/80267",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 80267,
+    "url": "https://w3id.org/vhmml/readingRoom/view/80267",
+    "shelfmark": "L.A. 218",
+    "project": "Portugal 1497",
+    "title": "Salāmān va Absāl",
+    "title_ns": "سلامان و ابسال",
+    "alternate_titles": [
+     "Romance of Salāmān and Absāl"
+    ],
+    "author": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+    "author_ns": "جامى",
+    "author_viaf": "https://viaf.org/viaf/90042997",
+    "author_lc": "https://id.loc.gov/authorities/names/n79068673",
+    "uniform_title": "Jāmī, 1414-1492. Salāmān va Absāl",
+    "uniform_title_key": "4141",
+    "uniform_title_viaf": "https://viaf.org/viaf/306273021",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جامى",
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 12 lines per page",
+    "script": "Nasta‘līq",
+    "date": "982 AH",
+    "year": 1574,
+    "part_notes": "<p>Copied by محسن</p>",
+    "notes": "<p>Held in the Sec&ccedil;&atilde;o Pergaminhos</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "salaman-va-absal-v18-845",
+    "method": "title_author"
+   }
+  }
+ ]
+}
