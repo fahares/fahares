@@ -18030,3 +18030,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
 - **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
+
+### گام ۱۴.۶۱۶: vHMML، بنیاد میلی سارایوو؛ برلین
+- **برلین (repository 292):**
+  - همۀ ۳۲۹ رکورد `parts` دارند، اما هیچ‌کدام `contents` ندارند. پس `parse.py` برای هر قلم عنوان، نویسنده و زبان تهی می‌دهد.
+  - تنها `shelfMark`، `bibliography` («Quiring-Zoche, Arabische Handschriften. Teil 7 …») و پیوند `orient-digital.staatsbibliothek-berlin.de` دارند.
+  - کتابخانه در سایت هست (`de-berlin-staatsbibliothek`، ۳ نسخه). ساختی برایش افزوده نشد.
+- **کتابخانه:** repository 2018، `meyli`، با نام «بنیاد میلی» در شهر سارایوو و کشور بوسنی و هرزگوین (`ba-sarajevo-fondacija-meyli`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `meyli` را هم دارد.
+- **`latin-titles-meyli-fa.tsv`:** ۱۰۶ ردیف، همه توصیف. این ردیف‌ها با یک جدول ۴۴ عنوانی از عنوان انگلیسی vHMML ساخته شدند. دو نویسنده هم نام فارسی گرفتند: ارضرومی ابراهیم حقی و قره‌حصاری.
+- **تطبیق:**
+  - ۱۷۳ نسخه موجود: ۱۲۸ با کلید Fihrist، ۱۹ با عنوان و مؤلف، ۱۷ تنها با عنوان، ۷ دستی و ۲ با واژه‌ها.
+  - ۱۹۸ نسخه تازه: ۱۰۸ بی‌عنوان عربی، ۶۳ بی‌همتا، ۱۳ چندنامزدی، ۱۱ با مؤلف دیگر و ۳ دستی.
+- **`overrides-meyli.tsv` (۱۰ تصمیم):** این بار همه بی زیرعامل بازبینی شدند: ۱۸ سطر کلید، ۲۸ سطر مؤلف دیگر و ۹۰ نامزد عنوان نزدیک.
+  - شش اثر پذیرفته‌شده را ورودهای پیشین vHMML ساخته بودند، و با `via_copy` می‌رسند. نگهبان `build_import.py` چیزی نیافت.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۴۱۲ به ۹۱٬۲۱۸ و کتابخانه‌ها را از ۴۴۴ به ۴۴۳ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception». سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از نشاشیبی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-meyli.json`.
