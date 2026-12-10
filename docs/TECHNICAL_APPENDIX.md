@@ -18231,22 +18231,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
 - **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
 
-### گام ۱۴.۶۳۱: `Contributions::withMergeLogs`، `merges:lost-values --queue` و `admin.person-reviews.unmerge`
-- **`Contributions::withMergeLogs`:** لاگ‌های `merge` رکورد را می‌خواند، به جز برگردانده‌شده‌ها، و لاگ‌های `update` که `new_values.merge_log_id` دارند. فرزندها از این‌ها ساخته می‌شوند:
-  - `added_aliases`، از `new_values` شخص یا `old_values` کتابخانه، و `added_wrong_names`؛
-  - شمار `transferred_work_ids`، و `transferred_manuscript_ids` یا `moved_manuscript_ids` یا `manuscripts`؛
-  - `fields.after` لاگ ادغام، و ستون‌های پرشدۀ لاگ‌های پسین، با برچسب `MergeComparison::specs`؛
-  - قول‌های `origin = merge` که `merged_id`شان همان رکورد حذف‌شده است.
-- **جای این فرزندها:** اگر پیشنهادی با `apply` ‏`merge`، `merge_library` یا `merge_people` و همان `removed_id` هست، زیر خط آن می‌روند. وگرنه خطی تازه با کلید `merge-{id}` ساخته می‌شود.
-- **`MergeLostValuesCommand::apart()`:** سال وفات قمری یا میلادی با بیش از ۱۵ سال فاصله، `century_hijri` نابرابر، یا `life_dates_raw` قمری که سال وفاتش بیش از ۱۵ سال دور است یا در سدۀ دیگری نیست. این بررسی پیش از رد شدن «قول موجود» است، تا پس از `--apply` هم کار کند.
-- **`--queue`:** یک `PersonReview` می‌سازد:
-  - `type = mixed`؛
-  - `key = judged:merge:{log}`، که `refresh` آن را `gone` نمی‌کند؛
-  - `person_ids` رکورد ماندنی؛
-  - `suggestion`: `merge_log_id`، `removed_id` و `comment`.
-  - `MixedRecordQueue::open()` این‌ها را از «تصحیح جمعی» بیرون می‌گذارد، و فهرست پنل آن‌ها را اول می‌آورد.
-- **`PersonReviewController::unmerge`:** با `structure.split` و `audit.rollback`. لاگ‌های پرکردن همان ادغام را از تازه به کهنه `undo` می‌کند، بعد خود ادغام را، و مورد را `split` می‌بندد.
-- **آزمون:** دو آزمون تازه در `MergeLeftoversTest`.
 ### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
 - **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
 - **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
@@ -18297,3 +18281,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۲۸: ارجاع طبقات به خودش
 - **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
 - **کد:** کد تازه‌ای ندارد.
+
+### گام ۱۴.۶۳۱: `Contributions::withMergeLogs`، `merges:lost-values --queue` و `admin.person-reviews.unmerge`
+- **`Contributions::withMergeLogs`:** لاگ‌های `merge` رکورد را می‌خواند، به جز برگردانده‌شده‌ها، و لاگ‌های `update` که `new_values.merge_log_id` دارند. فرزندها از این‌ها ساخته می‌شوند:
+  - `added_aliases`، از `new_values` شخص یا `old_values` کتابخانه، و `added_wrong_names`؛
+  - شمار `transferred_work_ids`، و `transferred_manuscript_ids` یا `moved_manuscript_ids` یا `manuscripts`؛
+  - `fields.after` لاگ ادغام، و ستون‌های پرشدۀ لاگ‌های پسین، با برچسب `MergeComparison::specs`؛
+  - قول‌های `origin = merge` که `merged_id`شان همان رکورد حذف‌شده است.
+- **جای این فرزندها:** اگر پیشنهادی با `apply` ‏`merge`، `merge_library` یا `merge_people` و همان `removed_id` هست، زیر خط آن می‌روند. وگرنه خطی تازه با کلید `merge-{id}` ساخته می‌شود.
+- **`MergeLostValuesCommand::apart()`:** سال وفات قمری یا میلادی با بیش از ۱۵ سال فاصله، `century_hijri` نابرابر، یا `life_dates_raw` قمری که سال وفاتش بیش از ۱۵ سال دور است یا در سدۀ دیگری نیست. این بررسی پیش از رد شدن «قول موجود» است، تا پس از `--apply` هم کار کند.
+- **`--queue`:** یک `PersonReview` می‌سازد:
+  - `type = mixed`؛
+  - `key = judged:merge:{log}`، که `refresh` آن را `gone` نمی‌کند؛
+  - `person_ids` رکورد ماندنی؛
+  - `suggestion`: `merge_log_id`، `removed_id` و `comment`.
+  - `MixedRecordQueue::open()` این‌ها را از «تصحیح جمعی» بیرون می‌گذارد، و فهرست پنل آن‌ها را اول می‌آورد.
+- **`PersonReviewController::unmerge`:** با `structure.split` و `audit.rollback`. لاگ‌های پرکردن همان ادغام را از تازه به کهنه `undo` می‌کند، بعد خود ادغام را، و مورد را `split` می‌بندد.
+- **آزمون:** دو آزمون تازه در `MergeLeftoversTest`.
