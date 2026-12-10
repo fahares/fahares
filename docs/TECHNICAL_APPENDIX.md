@@ -18000,8 +18000,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ترجمه:** ۷۷ کلید تازه در `lang/ar.json`.
 - **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
+- **`<x-ui.machine-badge>`:** جعبۀ توضیح نشان «استخراج خودکار، بازبینی‌نشده» با `end-0` از لبۀ چپ نشان به راست باز می‌شد. نشانی که نزدیک لبۀ راست صفحه بود، مانند نشان متن مأخذ در صفحۀ نسخه، جعبه‌اش را در عرض ۱۲۰۰ پیکسل ۲۵ پیکسل بیرون از صفحه می‌برد، و در گوشی کل صفحه را به پهلو می‌کشید. حالا `show()` جای جعبه را حساب می‌کند (`x`، از لبۀ چپ خود نشان): جعبه به سوی آغاز صفحه باز می‌شود، و اگر جا نباشد، تا ۸ پیکسل مانده به لبه درون صفحه برمی‌گردد.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
+
+### گام ۱۴.۶۰۴: زبان داده
+
+- **migration `2026_12_10_400001_add_language_to_sources`:** `sources.language varchar(10) default 'fa'` و دو فهرست کد (عربی، و انگلیسی و آلمانی). جدول چندصد سطر دارد؛ روی کپی محلی ۲۱ میلی‌ثانیه. نتیجه در کپی محلی: fa ۱۷۶، ar ۱۱۲، en ۴، de ۲.
+- **`App\Support\DataLang`:** `attr($lang)` ویژگی ` lang="…"` را می‌دهد و در صفحۀ همان زبان هیچ؛ `label($lang)` متن برچسب («النص بالفارسية») یا null. دستور Blade: `<div class="…"@datalang($lang)>`. `LANGUAGES` زبان‌های فرم پنل است.
+- **`RecordSources::language()`:** زبان منبع مدخل اصلی (فنخا)، وگرنه نخستین مدخل با `role=entry` و `origin=catalogue`، وگرنه زبان پیش‌فرض سایت.
+- **`<x-ui.section :lang="…">`:** تنها برچسب را کنار سربرگ می‌گذارد (`data-text-language`). خود `lang` را عنصر متن می‌گیرد، نه کل بخش، چون درون بخش دکمه و برچسب رابط هم هست. `<x-ui.source-text :lang>` آن را روی جعبۀ متن می‌گذارد و `<x-source.text>` زبان منبع مدخل را می‌دهد.
+- **`config/locales.php`:** `reads` برای هر زبان: فارسی `ar, en, de, fr` و عربی `en, de, fr`.
+- **CSS:** `@layer base { :where(html:not([lang="fa"]) [lang="fa"]) { --font-sans: Vazirmatn…; font-family: var(--font-sans) } }`. بی وزن و در لایۀ base، تا کلاس فونت خود عنصر (`font-lotus`، `font-naskh`) ببرد.
+- **سنجش فارسی:** عکس HTML پیش و پس، ۶۹ پرونده. تفاوت‌ها: جابه‌جایی فاصله در `<x-ui.section>`، و شمارها و سطرهایی که نشست دیگری در همان فاصله در کپی محلی افزود (کتابخانۀ آل بدیری). هیچ `lang` یا برچسبی در صفحه‌های فارسی نمونه نیامد.
+- **سنجش عربی:** صفحۀ نسخۀ ۱۰۰۳۷۴ با دو بخش یادداشت، هر دو با برچسب «النص بالفارسية» و `lang="fa"`. «متن مأخذ» در صفحۀ واقعی دیده نشد (رکوردهای نمونه متن آشکار نداشتند)؛ تنها کامپایل دستور در تگ وارسی شد.
+- **آزمون:** `test_data_of_another_language_carries_its_language`.
 
 ### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
 - **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
@@ -18027,6 +18040,56 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
 - **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).
 
+### گام ۱۴.۶۰۹: vHMML، مرکز اسعاف نشاشیبی قدس
+- **کتابخانه:** repository 185، `nashashibi`، با نام «مرکز اسعاف نشاشیبی» در شهر قدس و کشور فلسطین (`ps-jerusalem-nashashibi-center`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `nashashibi` را هم دارد.
+- **`latin-titles-nashashibi-fa.tsv`:** ۶۴ ردیف، این بار بی زیرعامل نوشته شد. ۸ ردیف عنوان اثرند، از جمله «حاشیة علی شرح الاشمونی» صبان، «شرح الورقات» محلی و «رسالة الانوار» و «کتاب الخلوة» ابن عربی. ۵۶ ردیف توصیف‌اند.
+- **تطبیق:**
+  - ۳۱۱ نسخه موجود: ۱۵۱ با کلید Fihrist، ۶۶ با عنوان و مؤلف، ۳۸ دستی، ۳۰ تنها با عنوان، ۲۰ با واژه‌ها و ۶ با روش‌های دیگر.
+  - ۶۳۴ نسخه تازه: ۵۰۳ بی‌همتا، ۶۱ بی‌عنوان عربی، ۳۷ با مؤلف دیگر، ۲۷ چندنامزدی و ۶ دستی.
+- **`overrides-nashashibi.tsv` (۴۴ تصمیم):**
+  - **کلید و قاعده:** ۳۲ سطر، که این بار خود بازبینی شد. ۶ جداسازی از آن آمد.
+  - **عنوان نزدیک و مؤلف دیگر:** ۲۹۳ و ۶۹ سطر. زیرعامل Sonnet ۳۸ پیشنهاد داد، و همه پذیرفته شدند.
+  - دو اثرِ پذیرفته‌شده را خود ورود آل بدیری ساخته است («مشرقة الانوار» و «اعراب المنظومة» ابن بدیر). این دو با `via_copy` به نسخۀ آل بدیری می‌رسند.
+- **`tools/review.py`:** همان فهرست‌های بازبینی پیشین (`keys`، `authors`) است، که این بار در خود پوشۀ منبع نگه داشته شد. پوشۀ موقت این نشست یک بار پاک شده بود.
+- **تمرین:**
+  - همۀ ۴۴ تصمیم با روش `override` آمدند. نگهبان `build_import.py` هیچ slug محلی نیافت.
+  - `--undo` آثار را از ۹۱٬۲۱۸ به ۹۰٬۵۹۰ و کتابخانه‌ها را از ۴۴۳ به ۴۴۲ برگرداند. ورود دوباره یکسان بود.
+  - ۵۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از آل بدیری: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-nashashibi.json`.
+
+### گام ۱۴.۶۱۰: شکل‌های ارجاع روضات الجنات
+- **داده:** [citation_forms_rawdat_step14_610.php](../database/data/citation_forms_rawdat_step14_610.php) سه شکل `page_text` می‌سازد که روضات ارجاع‌دهنده است، برای rayhana، tadhkirat-huffaz و durar-kamina، با `{volumes, pairs_after_name}`.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_rawdat_and_damghan_read_page_before_volume`.
+
+### گام ۱۴.۶۱۱: `ReviewDecisions` و صفحۀ «فعالیت کاربران»
+- **`App\Observers\ReviewDecisions`:** در `AppServiceProvider` روی هر مدلِ `MODELS` ثبت می‌شود. برای هر مدل ستون وضعیت، ستون داور (`reviewed_by` یا `decided_by`، و برای `PersonPeriod` هیچ) و نقشۀ وضعیت به کنش تعریف شده است. در `updated`، اگر کاربری وارد شده باشد و ستون وضعیت عوض شده باشد، یک ردیف `AuditLog` با `old_values = {status}` و `new_values = {status, یادداشت‌ها}` می‌نویسد. یادداشت‌ها `public_note`، `admin_notes`، `review_note` و `note` هستند، هرکدام که عوض شده باشد.
+  - کنش‌ها `approve`، `reject`، `decide` و `reopen` هستند.
+  - شرط‌ها: تصمیم باید ستون داور را به همان کاربر رسانده باشد. `reopen` از این شرط معاف است.
+  - `FieldSuggestion` فقط `rejected` را ثبت می‌کند، چون تأیید آن `verify` است و بازگشایی‌اش در مسیر خودش ثبت می‌شود. ردی که `resolution.collective` دارد (`CollectiveReview::settle`) ثبت نمی‌شود.
+  - `SourceEntry` همچنان `review`/`rollback_review` خودش را دارد.
+- **`AuditLog`:**
+  - برچسب‌های تازه در `ACTION_LABELS` و `TYPE_LABELS` برای هفت مدل صف.
+  - `DECISIONS` و `DECISION_LABELS` نوع‌های `approved`، `rejected`، `decided` و `reopened` را تعریف می‌کنند، و `review` بر پایۀ `new_values->status` دسته‌بندی می‌شود.
+  - `scopeDecision($kind|'all')`، `decisionKind()`، `SYSTEM_ACTIONS = ['corpus_update']` و `recordUrl()`.
+- **`AuditLogController::index`:** پارامترهای `user` (شناسه، `people` یا `system`)، `period` (روز، از `PERIODS`) و `decision`. `actors()` کاربرانی است که در لاگ ردیف دارند. برگۀ «رد» هم افزوده شد.
+- **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
+- **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
+- **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
+
+### گام ۱۴.۶۱۲: شکل‌های ارجاع فهرست دامغان و نام‌های منزوی در فهرست گلپایگانی
+- **داده:** [citation_forms_damghan_golpaygani_step14_612.php](../database/data/citation_forms_damghan_golpaygani_step14_612.php) این کارها را می‌کند:
+  - دو شکل `page_text` با `pairs_by_fit` برای catalogue-8ebe2ad8f35a، به مرعشی (catalogue-4c7c0fc2e037) و قزوین (catalogue-0305e021af80)؛
+  - چهار نام با ویرگول به شکل monzavi-nuskhe فهرست catalogue-d0b9646d3e36 می‌افزاید.
+- **پیوند:** ارجاع «plain» در `link-coverage` با تصویر جلد در صفحه، پیوند نمایشگر می‌شود (`PrintedPage`، گام ۱۴.۵۰۵).
+- **آزمون:** همان آزمون گام ۱۴.۶۱۰.
+
+### گام ۱۴.۶۱۳: بریدن نشان پیش از ارجاع‌هایش
+- **کد:**
+  - `PrintedPage::pieces` نشان (به‌جز نشان `catalogue`) را در `citationsAt()` می‌بُرد: در «(» یا «[» پیش از نخستین ارجاعی که `BibliographyLinks::inProse` در نوشتۀ نشان می‌خواند، و اگر چنین نشانه‌ای نباشد، در جای خودِ ارجاع.
+  - نشان بریده نمی‌شود اگر نوشته‌ای پیش از بُرش نماند، یا اگر باقی سطر به‌تنهایی ارجاعی نخواند.
+  - تکۀ پس از بُرش `work` همان نشان را می‌گیرد.
+- **آزمون:** `SourcePageViewTest::test_a_marked_line_leaves_its_citations_out_of_the_mark`.
+
 ### گام ۱۴.۶۱۵: `person_review` در `admin.people.merge`، و `merges:lost-values`
 - **`PersonController::merge`:**
   - با `person_review`، `merge_ids[]` و `target_id` (مورد باز `duplicate`)، `reviewMerge()` رکوردهای علامت‌خوردۀ مانده را می‌یابد. در GET، نخستین آن‌ها شخص تکراری است.
@@ -18041,3 +18104,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **`--apply`:** برای هر لاگ، `MergeComparison::apply` با پیش‌فرض همان ردیف‌ها (`TAKE`، `READING` یا `BOTH`) و `KEEP` برای بقیه صدا زده می‌شود. ردیف `update` در `audit_logs` نوشته می‌شود، با `reason: merges:lost-values`، `merge_log_id`، `removed_id` و `reading_ids`.
   - **بازگرداندن:** `AuditLogController` ردیف `update` بی `old_values` را هم، اگر `reading_ids` دارد، می‌پذیرد، و `rollbackUpdate` قول‌های `reading_ids` را پاک می‌کند.
 - **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۳).
+  - ردیف‌ها نوع `empty` یا `conflict` دارند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
+

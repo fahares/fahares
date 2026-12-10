@@ -50,6 +50,11 @@ class AppServiceProvider extends ServiceProvider
             $this->string("{$prefix}_hedge_raw", 60)->nullable();
         });
 
+        // A reviewer's decision on a queue's item goes to the audit log (step 14.611)
+        foreach (array_keys(\App\Observers\ReviewDecisions::MODELS) as $class) {
+            $class::observe(\App\Observers\ReviewDecisions::class);
+        }
+
         // The access matrix's permissions answer as Gate abilities; any other ability falls through to its own gate or policy
         Gate::before(fn ($user, string $ability) => Permissions::exists($ability) ? $user->hasPermission($ability) : null);
 
@@ -59,6 +64,8 @@ class AppServiceProvider extends ServiceProvider
 
         // The site's own dates in the calendar and digits of the page's language (App\Support\LocalDate)
         Blade::directive('jdate', fn ($expression) => "<?php echo e(\App\Support\LocalDate::format({$expression})); ?>");
+        // The language of a piece of data, as ` lang="fa"`, on a page of another language (App\Support\DataLang)
+        Blade::directive('datalang', fn ($expression) => "<?php echo \App\Support\DataLang::attr({$expression}); ?>");
         Blade::directive('jago', fn ($expression) => "<?php echo e(\App\Support\LocalDate::ago({$expression})); ?>");
 
         // The verification email in Persian, in the site's RTL mail layout
