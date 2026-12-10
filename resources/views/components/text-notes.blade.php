@@ -51,7 +51,7 @@
     <template x-teleport="body">
         <div>
             {{-- under the selection: the copy-with-citation button stands over it --}}
-            <div x-show="button" x-cloak :style="{ left: x + 'px', top: y + 'px' }" x-on:mousedown.prevent
+            <div x-show="button" x-cloak x-ref="bar" :style="{ left: x + 'px', top: y + 'px' }" x-on:mousedown.prevent
                  class="fixed z-40 -translate-x-1/2 mt-2 inline-flex items-stretch rounded-sm border border-gold bg-surface text-ink text-xs font-semibold shadow-md whitespace-nowrap divide-x divide-x-reverse divide-line">
                 <button type="button" x-on:click="start()" data-text-note-button class="inline-flex items-center gap-1 px-2.5 py-1 cursor-pointer hover:text-cinnabar">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
