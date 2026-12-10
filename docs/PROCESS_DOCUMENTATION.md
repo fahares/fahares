@@ -12391,6 +12391,7 @@ PHP 8.3 و Laravel 13، پایگاه داده‌ی MariaDB، موتور جستج
   - معجم التراث الکلامی: از ۱۲٬۸۴۵ به ۱۲٬۸۸۳.
   - تاریخ تذکره‌ها: از ۰ به ۳۲.
 - **پس از انتشار:** با پشتیبان و `prod-run`: `php artisan tinker database/data/citation_forms_tazkira_rayhana_rieu_step14_635.php < /dev/null` (انتظار: «3 forms»).
+- **اجرای تولید (۲۰ آذر ۱۴۰۵):** «3 forms; 567 in all». در `/sources/monzavi/1/page/69`، «تاریخ تذکره‌ها 303/1» به تاریخ تذکره‌ها ۱:۳۰۳ پیوند دارد. در `/sources/kalam-turath/1/page/434`، «ريحانة الادب 4:210» به ریحانة ۴:۲۱۰ پیوند دارد. پشتیبان: `step14_635_forms_before.json` (۵۶۴ شکل) در `fahares-sources/backups/step13/`.
 
 ## قالب ثبت گام‌های آینده
 
