@@ -65,7 +65,9 @@ class CatalogVolumePart extends Model
             return null;
         }
 
-        return 'ص ' . $this->page_first . ($this->page_last && $this->page_last !== $this->page_first ? '–' . $this->page_last : '');
+        return $this->page_last && $this->page_last !== $this->page_first
+            ? __('ص :a–:b', ['a' => $this->page_first, 'b' => $this->page_last])
+            : __('ص :n', ['n' => $this->page_first]);
     }
 
     public function holds(?int $page): bool

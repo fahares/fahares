@@ -36,6 +36,12 @@ until it is whole.
   `'{{ __('«:label» ذخیره شد.') }}'.replace(':label', label)`. Never cut a sentence into keys around the tag («نام شما
   پس از» + link + «منتشر می‌شود»): another language cannot reorder the pieces. Do not write `@endphp` right before
   `{!!`: Blade leaves both uncompiled.
+- Interface text built in PHP for a public page goes through `__()` / `trans_choice()` where it is built. A label
+  kept in a class constant or a `config/` array stays Persian there and is translated where it is printed
+  (`__(self::LABELS[$key])`, `{{ __($label) }}`), never before it is compared, stored, indexed or cached. Put a comment
+  with `@i18n` right above that constant or array entry, so its strings count as keys (`// @i18n label, note` takes only
+  the values of those array keys, for an array that also holds data). Still Persian in PHP: the sentences of
+  `Contributions`, `app/Review` and `SuggestionRegistry`, the panel, commands, notifications and exports.
 - Data (titles, names, a cataloguer's text, source text) is never wrapped or translated.
 
 ## Jalali dates

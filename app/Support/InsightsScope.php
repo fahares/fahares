@@ -323,21 +323,37 @@ class InsightsScope
         foreach ($this->values as $param => $value) {
             $r = $this->records[$param] ?? null;
             $labels[] = match ($param) {
-                'author' => [$param, 'آثار ' . $r->name, route('people.show', $r)],
-                'work' => [$param, 'اثر «' . $r->primary_title . '»', route('works.show', $r)],
-                'subject' => [$param, 'موضوع ' . $r->name, route('subjects.show', $r)],
-                'language' => [$param, 'به زبان ' . $r->name, null],
-                'scribe' => [$param, 'کتابت ' . $r->name, route('people.show', $r)],
-                'library' => [$param, 'کتابخانۀ ' . $r->name . ' (' . $r->city . ')', route('libraries.show', $r)],
-                'city' => [$param, 'کتابخانه‌های ' . $value, null],
-                'copy_city' => [$param, 'کتابت‌شده در ' . $value, null],
-                'script' => [$param, 'به خط ' . $r->name, null],
-                'catalog' => [$param, (str_starts_with($r->title, 'فهرست') ? '' : 'فهرست ') . $r->title . ($r->volume_number ? ' ج ' . Fa::digits($r->volume_number) : ''), null],
-                'facsimile' => [$param, $value === '1' ? 'عکسی' : 'اصل (بی نسخه‌های عکسی)', null],
-                'century' => [$param, $value[0] === $value[1] ? 'سدۀ ' . Fa::digits($value[0]) : 'سده‌های ' . Fa::digits($value[0]) . ' تا ' . Fa::digits($value[1]), null],
+                'author' => [$param, __('آثار :name', ['name' => $r->name]), route('people.show', $r)],
+                'work' => [$param, __('اثر «:title»', ['title' => $r->primary_title]), route('works.show', $r)],
+                'subject' => [$param, __('موضوع :name', ['name' => $r->name]), route('subjects.show', $r)],
+                'language' => [$param, __('به زبان :name', ['name' => $r->name]), null],
+                'scribe' => [$param, __('کتابت :name', ['name' => $r->name]), route('people.show', $r)],
+                'library' => [$param, __('کتابخانۀ :name (:city)', ['name' => $r->name, 'city' => $r->city]), route('libraries.show', $r)],
+                'city' => [$param, __('کتابخانه‌های :city', ['city' => $value]), null],
+                'copy_city' => [$param, __('کتابت‌شده در :city', ['city' => $value]), null],
+                'script' => [$param, __('به خط :name', ['name' => $r->name]), null],
+                'catalog' => [$param, self::catalogLabel($r), null],
+                'facsimile' => [$param, $value === '1' ? __('عکسی') : __('اصل (بی نسخه‌های عکسی)'), null],
+                'century' => [$param, $value[0] === $value[1]
+                    ? __('سدۀ :n', ['n' => Num::digits($value[0])])
+                    : __('سده‌های :from تا :to', ['from' => Num::digits($value[0]), 'to' => Num::digits($value[1])]), null],
             };
         }
 
         return $labels;
+    }
+
+    /** «فهرست …» of a catalogue volume, with its volume number when it has one (the word is not repeated when the title has it) */
+    private static function catalogLabel($r): string
+    {
+        $named = str_starts_with($r->title, 'فهرست');
+        $args = ['title' => $r->title, 'n' => $r->volume_number ? Num::digits($r->volume_number) : ''];
+
+        return match (true) {
+            $named && (bool) $r->volume_number => __(':title ج :n', $args),
+            $named => $r->title,
+            (bool) $r->volume_number => __('فهرست :title ج :n', $args),
+            default => __('فهرست :title', $args),
+        };
     }
 }

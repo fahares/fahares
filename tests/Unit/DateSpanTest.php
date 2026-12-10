@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use App\Support\DateSpan;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 /**
  * One date as two ends, each a range of years, with the meaning of the range between them (item 134, step 14.188)

@@ -3,7 +3,7 @@
 @use('App\Support\Num')
 @use('App\Support\LocalDate')
 @php
-    $title = $researcher ? __('اصلاحات :name', ['name' => $researcher['name']]) : config('contributions.title');
+    $title = $researcher ? __('اصلاحات :name', ['name' => $researcher['name']]) : __(config('contributions.title'));
     $route = $researcher ? route('contributors.show', $researcher['user']) : route('contributions.index');
     $filtering = array_filter($filters);
     $select = 'w-full p-2 rounded-sm border border-line-strong bg-paper text-ink text-xs sm:text-sm';
@@ -23,7 +23,7 @@
             <div class="flex items-center gap-4">
                 <x-ui.avatar :user="$researcher['user']" :name="$researcher['name']" size="xl" class="!w-16 !h-16 sm:!w-24 sm:!h-24 !text-2xl sm:!text-4xl" />
                 <div class="min-w-0">
-                    <p class="text-xs text-muted"><a href="{{ route('contributions.index') }}" class="hover:text-cinnabar">{{ config('contributions.title') }}</a></p>
+                    <p class="text-xs text-muted"><a href="{{ route('contributions.index') }}" class="hover:text-cinnabar">{{ __(config('contributions.title')) }}</a></p>
                     <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed break-words">{{ $researcher['name'] }}</h1>
                     <p class="text-xs sm:text-sm text-muted">
                         {{ __(':count اصلاح تأییدشده در :records رکورد', ['count' => Num::num($researcher['count']), 'records' => Num::num($researcher['records'])]) }}
@@ -33,7 +33,7 @@
             </div>
         @else
             <div>
-                <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ config('contributions.title') }}</h1>
+                <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ __(config('contributions.title')) }}</h1>
                 <p class="mt-1 text-xs sm:text-sm text-muted leading-6">
                     {{ __('اصلاحاتی که پژوهشگران در داده‌های فهارس پیشنهاد کرده‌اند و داوران پس از بررسی پذیرفته‌اند، تازه‌ترین در بالا.') }}
                     {{ __('نام هر پژوهشگر فقط با اجازۀ خود او آمده است. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا منبع می‌توانید با «پیشنهاد اصلاح» در این کار سهیم شوید.') }}
@@ -107,7 +107,7 @@
             <select name="period" class="{{ $select }}">
                 <option value="">{{ __('همه') }}</option>
                 @foreach(\App\Http\Controllers\ContributionsController::PERIODS as $days => $label)
-                    <option value="{{ $days }}" @selected($filters['period'] === (string) $days)>{{ $label }}</option>
+                    <option value="{{ $days }}" @selected($filters['period'] === (string) $days)>{{ __($label) }}</option>
                 @endforeach
             </select>
         </label>

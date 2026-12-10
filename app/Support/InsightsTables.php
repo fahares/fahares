@@ -36,8 +36,8 @@ class InsightsTables
     /** The libraries of the first-hand coverage (FirsthandCoverage, step 14.256), which is not part of the cached data */
     public static function firsthand(array $coverage): array
     {
-        return array_values(array_filter([self::table('سهم نسخه‌های سنجیده با فهرست چاپی در هر کتابخانه', 'firsthand',
-            [['کتابخانه', 'text'], ['شهر', 'text'], ['نسخۀ تأییدشده', 'num'], ['نسخۀ سنجیده', 'num'], ['همۀ نسخه‌ها', 'num'], ['سهم تأییدشده', 'pct']],
+        return array_values(array_filter([self::table(__('سهم نسخه‌های سنجیده با فهرست چاپی در هر کتابخانه'), 'firsthand',
+            [[__('کتابخانه'), 'text'], [__('شهر'), 'text'], [__('نسخۀ تأییدشده'), 'num'], [__('نسخۀ سنجیده'), 'num'], [__('همۀ نسخه‌ها'), 'num'], [__('سهم تأییدشده'), 'pct']],
             array_map(fn ($r) => [$r['name'], $r['city'], $r['complete'], $r['read'], $r['copies'], $r['share']], $coverage['libraries']))], fn ($t) => $t['rows']));
     }
 
@@ -46,24 +46,40 @@ class InsightsTables
         return ['title' => $title, 'file' => $file, 'columns' => $columns, 'rows' => array_values($rows)];
     }
 
+    /** The name of a band of counts; $unit is `folios`, `copies` or `tracts`: each has its own whole sentences */
     private static function band(array $band, string $unit): string
     {
+        $count = $band['upto'] ?? $band['above'];
+        $args = ['count' => Num::digits($count), 'from' => Num::digits($band['above'] + 1), 'to' => Num::digits($band['upto'])];
+
         return match (true) {
-            $band['upto'] === null => 'بیش از ' . Fa::digits($band['above']) . ' ' . $unit,
-            $band['upto'] === $band['above'] + 1 => Fa::digits($band['upto']) . ' ' . $unit,
-            default => Fa::digits($band['above'] + 1) . ' تا ' . Fa::digits($band['upto']) . ' ' . $unit,
+            $band['upto'] === null => match ($unit) {
+                'folios' => trans_choice('بیش از :count برگ', $count, $args),
+                'copies' => trans_choice('بیش از :count نسخه', $count, $args),
+                'tracts' => trans_choice('بیش از :count رساله', $count, $args),
+            },
+            $band['upto'] === $band['above'] + 1 => match ($unit) {
+                'folios' => trans_choice(':count برگ', $count, $args),
+                'copies' => trans_choice(':count نسخه', $count, $args),
+                'tracts' => trans_choice(':count رساله', $count, $args),
+            },
+            default => match ($unit) {
+                'folios' => trans_choice(':from تا :to برگ', $count, $args),
+                'copies' => trans_choice(':from تا :to نسخه', $count, $args),
+                'tracts' => trans_choice(':from تا :to رساله', $count, $args),
+            },
         };
     }
 
     /** The four layers of a chart of centuries (Insights::centuryLayers), and its decades where it has them */
-    private function layers(array $layers, string $unit, string $file, bool $decades = false): array
+    private function layers(array $layers, array $titles, string $file, bool $decades = false): array
     {
         // the works' chart has a layer of estimated dates too (step 14.468)
         $estimated = ($layers['estimated_shown'] ?? 0) > 0;
         $rows = array_filter($layers['centuries'], fn ($c) => $c['count'] + ($estimated ? $c['estimated'] : 0) > 0);
-        $tables = [self::table("شمار {$unit} در هر سده", $file,
-            array_merge([['سدۀ هجری', 'year'], ['سال معین', 'num'], ['سال معین، مردد', 'num'], ['تنها سده یا بخشی از آن', 'num'], ['تنها سده، مردد', 'num'], ['جمع', 'num']],
-                $estimated ? [['تخمینی', 'num'], ['جمع با تخمینی', 'num']] : []),
+        $tables = [self::table($titles['centuries'], $file,
+            array_merge([[__('سدۀ هجری'), 'year'], [__('سال معین'), 'num'], [__('سال معین، مردد'), 'num'], [__('تنها سده یا بخشی از آن'), 'num'], [__('تنها سده، مردد'), 'num'], [__('جمع'), 'num']],
+                $estimated ? [[__('تخمینی'), 'num'], [__('جمع با تخمینی'), 'num']] : []),
             array_map(fn ($c) => array_merge([$c['century'], $c['exact'], $c['exact_doubtful'], $c['range'], $c['range_doubtful'], $c['count']],
                 $estimated ? [$c['estimated'], $c['count'] + $c['estimated']] : []), $rows))];
         if ($decades) {
@@ -76,8 +92,8 @@ class InsightsTables
                     }
                 }
             }
-            $tables[] = self::table("شمار {$unit} سال‌دار در هر دهه", $file . '-decades',
-                [['سدۀ هجری', 'year'], ['از سال', 'year'], ['تا سال', 'year'], ['قطعی', 'num'], ['مردد', 'num'], ['جمع', 'num']], $list);
+            $tables[] = self::table($titles['decades'], $file . '-decades',
+                [[__('سدۀ هجری'), 'year'], [__('از سال'), 'year'], [__('تا سال'), 'year'], [__('قطعی'), 'num'], [__('مردد'), 'num'], [__('جمع'), 'num']], $list);
         }
 
         return $tables;
@@ -86,13 +102,13 @@ class InsightsTables
     /** A grid of rows per century (Insights::centuryGrid): the counts, with the copies of each century in the last row */
     private function grid(array $grid, string $what, string $title, string $file): array
     {
-        $columns = [[$what, 'text'], ['جمع', 'num']];
+        $columns = [[$what, 'text'], [__('جمع'), 'num']];
         foreach ($grid['centuries'] as $c) {
-            $columns[] = ['سدۀ ' . Fa::digits($c['century']), 'num'];
+            $columns[] = [__('سدۀ :n', ['n' => Num::digits($c['century'])]), 'num'];
         }
         $rows = array_map(fn ($row) => [$row['name'], $row['total'], ...array_map(fn ($cell) => $cell['count'], array_values($row['cells']))], $grid['rows']);
         if ($rows) {
-            $rows[] = ['همۀ نسخه‌های سده', $grid['counted'], ...array_column($grid['centuries'], 'count')];
+            $rows[] = [__('همۀ نسخه‌های سده'), $grid['counted'], ...array_column($grid['centuries'], 'count')];
         }
 
         return self::table($title, $file, $columns, $rows);
@@ -100,51 +116,51 @@ class InsightsTables
 
     private function timeline(): array
     {
-        return $this->layers($this->data['timeline'], 'نسخه‌ها', 'copies-by-century', decades: true);
+        return $this->layers($this->data['timeline'], ['centuries' => __('شمار نسخه‌ها در هر سده'), 'decades' => __('شمار نسخه‌ها سال‌دار در هر دهه')], 'copies-by-century', decades: true);
     }
 
     private function dynasties(): array
     {
         $dy = $this->data['dynasties'];
-        $table = fn (string $title, string $file, string $unit, string $made, array $items) => self::table($title, $file,
-            [['سلسله', 'text'], [$unit, 'num'], ['سال‌های حکومت', 'num'], ["{$unit} در هر ده سال", 'dec'], ['سهم از همان سال‌ها', 'pct'],
-                ['آغاز حکومت', 'year'], ['پایان حکومت', 'year'], ["سال نخستین {$unit}", 'year'], ["سال واپسین {$unit}", 'year'], ['شمار شهرها', 'num'], ["شهرهای پر{$made}", 'text']],
+        $table = fn (string $title, string $file, bool $works, array $items) => self::table($title, $file,
+            [[__('سلسله'), 'text'], [__($works ? 'اثر' : 'نسخه'), 'num'], [__('سال‌های حکومت'), 'num'], [__($works ? 'اثر در هر ده سال' : 'نسخه در هر ده سال'), 'dec'], [__('سهم از همان سال‌ها'), 'pct'],
+                [__('آغاز حکومت'), 'year'], [__('پایان حکومت'), 'year'], [__($works ? 'سال نخستین اثر' : 'سال نخستین نسخه'), 'year'], [__($works ? 'سال واپسین اثر' : 'سال واپسین نسخه'), 'year'], [__('شمار شهرها'), 'num'], [__($works ? 'شهرهای پراثر' : 'شهرهای پرنسخه'), 'text']],
             array_map(fn ($r) => [$r['name'], $r['count'], $r['years'], $r['density'], $r['share'], $r['rule_from'], $r['rule_to'], $r['from'], $r['to'], $r['city_kinds'],
                 implode('، ', array_map(fn ($c) => $c['name'] . ' ' . $c['count'], $r['cities']))], $items));
 
         return [
-            $table('نسخه‌ها در روزگار هر سلسله', 'copies-by-dynasty', 'نسخه', 'نسخه', $dy['items']),
+            $table(__('نسخه‌ها در روزگار هر سلسله'), 'copies-by-dynasty', false, $dy['items']),
             // The works composed under each dynasty (step 14.288)
-            $table('آثار تألیف‌شده در روزگار هر سلسله', 'works-by-dynasty', 'اثر', 'اثر', $dy['works']['items']),
+            $table(__('آثار تألیف‌شده در روزگار هر سلسله'), 'works-by-dynasty', true, $dy['works']['items']),
         ];
     }
 
     private static function courtTable(array $courts, string $title, string $file, string $unit): array
     {
-        return self::table($title, $file, [['دربار', 'text'], [$unit, 'num'], ['شمار نام‌ها', 'num'], ['پرشمارترین نام', 'text']],
+        return self::table($title, $file, [[__('دربار'), 'text'], [$unit, 'num'], [__('شمار نام‌ها'), 'num'], [__('پرشمارترین نام'), 'text']],
             array_map(fn ($r) => [$r['name'], $r['count'], $r['people'], $r['first']], $courts));
     }
 
     private function authors(): array
     {
-        return $this->layers($this->data['authors'], 'مؤلفان (بر پایۀ وفات)', 'authors-by-century');
+        return $this->layers($this->data['authors'], ['centuries' => __('شمار مؤلفان (بر پایۀ وفات) در هر سده')], 'authors-by-century');
     }
 
     private function works(): array
     {
-        return $this->layers($this->data['compositions'], 'آثار (بر پایۀ تألیف)', 'works-by-century');
+        return $this->layers($this->data['compositions'], ['centuries' => __('شمار آثار (بر پایۀ تألیف) در هر سده')], 'works-by-century');
     }
 
     private function copyGap(): array
     {
         $name = fn (array $band) => match (true) {
-            $band['above'] === null => 'بیش از ' . Fa::digits(-$band['upto']) . ' سال پیش از وفات',
-            $band['upto'] === 0 => 'در زمان حیات مؤلف',
-            $band['upto'] === null => 'بیش از ' . Fa::digits($band['above']) . ' سال پس از وفات',
-            default => Fa::digits($band['above'] + 1) . ' تا ' . Fa::digits($band['upto']) . ' سال پس از وفات',
+            $band['above'] === null => trans_choice('بیش از :count سال پیش از وفات', -$band['upto'], ['count' => Num::digits(-$band['upto'])]),
+            $band['upto'] === 0 => __('در زمان حیات مؤلف'),
+            $band['upto'] === null => trans_choice('بیش از :count سال پس از وفات', $band['above'], ['count' => Num::digits($band['above'])]),
+            default => trans_choice(':from تا :count سال پس از وفات', $band['upto'], ['from' => Num::digits($band['above'] + 1), 'count' => Num::digits($band['upto'])]),
         };
 
-        return [self::table('فاصلۀ کتابت تا وفات مؤلف', 'copy-gap', [['فاصله', 'text'], ['قطعی', 'num'], ['مردد', 'num'], ['جمع', 'num']],
+        return [self::table(__('فاصلۀ کتابت تا وفات مؤلف'), 'copy-gap', [[__('فاصله'), 'text'], [__('قطعی'), 'num'], [__('مردد'), 'num'], [__('جمع'), 'num']],
             array_map(fn ($b) => [$name($b), $b['certain'], $b['doubtful'], $b['count']], $this->data['copy_gap']['bands']))];
     }
 
@@ -152,7 +168,7 @@ class InsightsTables
     {
         [$first, $last] = config('insights.centuries');
         $centuries = range($first, $last);
-        $columns = fn (string $all) => [['شهر', 'text'], [$all, 'num'], ...array_map(fn ($c) => ['سدۀ ' . Fa::digits($c), 'num'], $centuries)];
+        $columns = fn (string $all) => [[__('شهر'), 'text'], [$all, 'num'], ...array_map(fn ($c) => [__('سدۀ :n', ['n' => Num::digits($c)]), 'num'], $centuries)];
         $rows = fn (string $count, string $per) => array_map(
             fn ($city) => [$city['name'], $city[$count], ...array_map(fn ($c) => $city[$per][$c] ?? 0, $centuries)],
             array_filter($this->data['places']['cities'], fn ($city) => $city[$count] > 0));
@@ -165,10 +181,10 @@ class InsightsTables
         usort($people, fn ($a, $b) => [$b[1], $b[2]] <=> [$a[1], $a[2]]);
 
         return [
-            self::table('نسخه‌ها بر پایۀ محل کتابت', 'copy-places', $columns('همۀ نسخه‌ها'), $rows('count', 'centuries')),
-            self::table('آثار بر پایۀ محل تألیف', 'composition-places', $columns('همۀ آثار'), $works),
-            self::table('اشخاص هر شهر', 'people-places', [['شهر', 'text'], ['کاتب', 'num'], ['مؤلف', 'num'], ['با نسبت این شهر', 'num'], ['زادۀ این شهر', 'num'],
-                ['درگذشته در این شهر', 'num'], ['ساکن این شهر', 'num'], ['نسخه', 'num'], ['اثر', 'num']], $people),
+            self::table(__('نسخه‌ها بر پایۀ محل کتابت'), 'copy-places', $columns(__('همۀ نسخه‌ها')), $rows('count', 'centuries')),
+            self::table(__('آثار بر پایۀ محل تألیف'), 'composition-places', $columns(__('همۀ آثار')), $works),
+            self::table(__('اشخاص هر شهر'), 'people-places', [[__('شهر'), 'text'], [__('کاتب'), 'num'], [__('مؤلف'), 'num'], [__('با نسبت این شهر'), 'num'], [__('زادۀ این شهر'), 'num'],
+                [__('درگذشته در این شهر'), 'num'], [__('ساکن این شهر'), 'num'], [__('نسخه'), 'num'], [__('اثر'), 'num']], $people),
         ];
     }
 
@@ -180,38 +196,38 @@ class InsightsTables
                 $rows[] = [$origin['name'], $to['name'], $to['count']];
             }
             if ($origin['other'] > 0) {
-                $rows[] = [$origin['name'], 'سایر (' . Fa::num($origin['other_kinds']) . ' شهر)', $origin['other']];
+                $rows[] = [$origin['name'], trans_choice('سایر (:count شهر)', $origin['other_kinds'], ['count' => Num::num($origin['other_kinds'])]), $origin['other']];
             }
         }
 
-        return [self::table('از محل کتابت تا شهر کتابخانۀ امروز', 'movement', [['محل کتابت', 'text'], ['شهر امروز', 'text'], ['نسخه', 'num']], $rows)];
+        return [self::table(__('از محل کتابت تا شهر کتابخانۀ امروز'), 'movement', [[__('محل کتابت'), 'text'], [__('شهر امروز'), 'text'], [__('نسخه'), 'num']], $rows)];
     }
 
     private function subjects(): array
     {
-        return [$this->grid($this->data['subjects'], 'موضوع', 'نسخه‌های هر موضوع در هر سده', 'subjects-by-century')];
+        return [$this->grid($this->data['subjects'], __('موضوع'), __('نسخه‌های هر موضوع در هر سده'), 'subjects-by-century')];
     }
 
     private function features(): array
     {
-        return [$this->grid($this->data['features'], 'ویژگی', 'نسخه‌های هر ویژگی در هر سده', 'features-by-century')];
+        return [$this->grid($this->data['features'], __('ویژگی'), __('نسخه‌های هر ویژگی در هر سده'), 'features-by-century')];
     }
 
     private function scribes(): array
     {
-        return [self::table('کاتبان پرکار', 'scribes', [['کاتب', 'text'], ['نسخه', 'num'], ['نخستین سال', 'year'], ['واپسین سال', 'year'], ['شهر', 'text']],
+        return [self::table(__('کاتبان پرکار'), 'scribes', [[__('کاتب'), 'text'], [__('نسخه'), 'num'], [__('نخستین سال'), 'year'], [__('واپسین سال'), 'year'], [__('شهر'), 'text']],
             array_map(fn ($r) => [$r['name'], $r['count'], $r['from'], $r['to'], $r['city']], $this->data['scribes']['items']))];
     }
 
     private function topAuthors(): array
     {
         $ta = $this->data['top_authors'];
-        $columns = [['مؤلف', 'text'], ['سال درگذشت', 'year'], ['اثر', 'num'], ['نسخه', 'num']];
+        $columns = [[__('مؤلف'), 'text'], [__('سال درگذشت'), 'year'], [__('اثر'), 'num'], [__('نسخه'), 'num']];
         $rows = fn (array $items) => array_map(fn ($r) => [$r['name'], $r['death'], $r['works'], $r['copies']], $items);
 
         return [
-            self::table('مؤلفان با بیشترین اثر', 'authors-by-works', $columns, $rows($ta['by_works'])),
-            self::table('مؤلفان با بیشترین نسخه', 'authors-by-copies', $columns, $rows($ta['by_copies'])),
+            self::table(__('مؤلفان با بیشترین اثر'), 'authors-by-works', $columns, $rows($ta['by_works'])),
+            self::table(__('مؤلفان با بیشترین نسخه'), 'authors-by-copies', $columns, $rows($ta['by_copies'])),
         ];
     }
 
@@ -219,8 +235,8 @@ class InsightsTables
     {
         $kinds = \App\Models\PersonPeriod::KINDS;
 
-        return [self::table('شمار اشخاص در هر شهر به تفکیک نوع دورۀ زندگی', 'life-cities',
-            [['شهر', 'text'], ['اشخاص', 'num'], ...array_map(fn ($label) => [$label, 'num'], array_values($kinds))],
+        return [self::table(__('شمار اشخاص در هر شهر به تفکیک نوع دورۀ زندگی'), 'life-cities',
+            [[__('شهر'), 'text'], [__('اشخاص'), 'num'], ...array_map(fn ($label) => [__($label), 'num'], array_values($kinds))],
             array_map(fn ($c) => [$c['name'], $c['people'], ...array_map(fn ($kind) => $c['kinds'][$kind] ?? 0, array_keys($kinds))], $this->data['life_cities']['cities']))];
     }
 
@@ -229,9 +245,9 @@ class InsightsTables
         $ag = $this->data['autographs'];
 
         return [
-            self::table('مؤلفان با بیشترین نسخۀ خط خود', 'autographs', [['مؤلف', 'text'], ['سال درگذشت', 'year'], ['نسخۀ خط مؤلف', 'num'], ['اثر با نسخۀ خط مؤلف', 'num'], ['همۀ آثار', 'num']],
+            self::table(__('مؤلفان با بیشترین نسخۀ خط خود'), 'autographs', [[__('مؤلف'), 'text'], [__('سال درگذشت'), 'year'], [__('نسخۀ خط مؤلف'), 'num'], [__('اثر با نسخۀ خط مؤلف'), 'num'], [__('همۀ آثار'), 'num']],
                 array_map(fn ($r) => [$r['name'], $r['death'], $r['copies'], $r['works'], $r['of_works']], $ag['items'])),
-            self::table('مؤلفانی که آثار دیگران را کتابت کرده‌اند', 'author-scribes', [['شخص', 'text'], ['سال درگذشت', 'year'], ['نسخه از آثار دیگران', 'num'], ['نسخه از آثار خود', 'num']],
+            self::table(__('مؤلفانی که آثار دیگران را کتابت کرده‌اند'), 'author-scribes', [[__('شخص'), 'text'], [__('سال درگذشت'), 'year'], [__('نسخه از آثار دیگران'), 'num'], [__('نسخه از آثار خود'), 'num']],
                 array_map(fn ($r) => [$r['name'], $r['death'], $r['others'], $r['own']], $ag['others'])),
         ];
     }
@@ -241,9 +257,9 @@ class InsightsTables
         $an = $this->data['anonymous'];
 
         return [
-            self::table('آثار بی مؤلف در هر موضوع', 'anonymous-by-subject', [['موضوع', 'text'], ['اثر', 'num'], ['اثر بی مؤلف', 'num'], ['سهم', 'pct']],
+            self::table(__('آثار بی مؤلف در هر موضوع'), 'anonymous-by-subject', [[__('موضوع'), 'text'], [__('اثر'), 'num'], [__('اثر بی مؤلف'), 'num'], [__('سهم'), 'pct']],
                 array_map(fn ($s) => [$s['name'], $s['works'], $s['anonymous'], $s['share']], $an['subjects'])),
-            self::table('آثار بی مؤلف بر پایۀ سدۀ کهن‌ترین نسخه', 'anonymous-by-century', [['سدۀ هجری', 'year'], ['اثر', 'num'], ['اثر بی مؤلف', 'num'], ['سهم', 'pct']],
+            self::table(__('آثار بی مؤلف بر پایۀ سدۀ کهن‌ترین نسخه'), 'anonymous-by-century', [[__('سدۀ هجری'), 'year'], [__('اثر'), 'num'], [__('اثر بی مؤلف'), 'num'], [__('سهم'), 'pct']],
                 array_map(fn ($c) => [$c['century'], $c['works'], $c['anonymous'], $c['share']], array_filter($an['centuries'], fn ($c) => $c['works'] > 0))),
         ];
     }
@@ -251,7 +267,7 @@ class InsightsTables
     private function librarySubjects(): array
     {
         $ls = $this->data['library_subjects'];
-        $columns = [['کتابخانه', 'text'], ['شهر', 'text'], ['موضوع', 'text'], ['نسخه', 'num'], ['سهم در کتابخانه', 'pct'], ['سهم در کل', 'pct'], ['نسبت', 'dec']];
+        $columns = [[__('کتابخانه'), 'text'], [__('شهر'), 'text'], [__('موضوع'), 'text'], [__('نسخه'), 'num'], [__('سهم در کتابخانه'), 'pct'], [__('سهم در کل'), 'pct'], [__('نسبت'), 'dec']];
         $strong = [];
         foreach ($ls['items'] as $library) {
             foreach ($library['subjects'] as $s) {
@@ -260,8 +276,8 @@ class InsightsTables
         }
 
         return [
-            self::table('موضوع‌های پررنگ هر کتابخانه', 'library-subjects', $columns, $strong),
-            self::table('کتابخانه‌ای که هر موضوع در آن بیشترین سهم را دارد', 'subject-libraries', $columns,
+            self::table(__('موضوع‌های پررنگ هر کتابخانه'), 'library-subjects', $columns, $strong),
+            self::table(__('کتابخانه‌ای که هر موضوع در آن بیشترین سهم را دارد'), 'subject-libraries', $columns,
                 array_map(fn ($s) => [$s['library']['name'], $s['library']['city'], $s['name'], $s['count'], $s['share'], $s['overall'], $s['ratio']], $ls['subjects'])),
         ];
     }
@@ -269,18 +285,18 @@ class InsightsTables
     private function completeness(): array
     {
         $cp = $this->data['completeness'];
-        $names = array_map(fn ($f) => [$f['name'], 'pct'], $cp['fields']);
+        $names = array_map(fn ($f) => [__($f['name']), 'pct'], $cp['fields']);
         $cells = fn (array $r) => [...array_values($r['shares']), $r['mean']];
-        $grid = fn (string $title, string $file, array $lead, array $rows) => self::table($title, $file, [...$lead, ['نسخه', 'num'], ...$names, ['میانگین', 'pct']], $rows);
+        $grid = fn (string $title, string $file, array $lead, array $rows) => self::table($title, $file, [...$lead, [__('نسخه'), 'num'], ...$names, [__('میانگین'), 'pct']], $rows);
 
         return [
-            self::table('داده‌ای که فهرست‌ها از هر نسخه نوشته‌اند', 'completeness', [['داده', 'text'], ['نسخه', 'num'], ['سهم', 'pct']],
-                array_map(fn ($f) => [$f['name'], $f['count'], $f['share']], $cp['fields'])),
-            $grid('سهم هر داده در بزرگ‌ترین کتابخانه‌ها', 'completeness-libraries', [['کتابخانه', 'text'], ['شهر', 'text']],
+            self::table(__('داده‌ای که فهرست‌ها از هر نسخه نوشته‌اند'), 'completeness', [[__('داده'), 'text'], [__('نسخه'), 'num'], [__('سهم'), 'pct']],
+                array_map(fn ($f) => [__($f['name']), $f['count'], $f['share']], $cp['fields'])),
+            $grid(__('سهم هر داده در بزرگ‌ترین کتابخانه‌ها'), 'completeness-libraries', [[__('کتابخانه'), 'text'], [__('شهر'), 'text']],
                 array_map(fn ($r) => [$r['name'], $r['city'], $r['count'], ...$cells($r)], $cp['libraries'])),
-            $grid('سهم هر داده در کار فهرست‌نگاران پرکار', 'completeness-catalogers', [['فهرست‌نگار', 'text']],
+            $grid(__('سهم هر داده در کار فهرست‌نگاران پرکار'), 'completeness-catalogers', [[__('فهرست‌نگار'), 'text']],
                 array_map(fn ($r) => [$r['name'], $r['count'], ...$cells($r)], $cp['catalogers'])),
-            $grid('سهم هر داده در هر جلد فهرست', 'completeness-volumes', [['جلد فهرست', 'text']],
+            $grid(__('سهم هر داده در هر جلد فهرست'), 'completeness-volumes', [[__('جلد فهرست'), 'text']],
                 array_map(fn ($r) => [$r['title'], $r['count'], ...$cells($r)], $cp['volumes'])),
         ];
     }
@@ -290,23 +306,31 @@ class InsightsTables
         $dv = $this->data['derived'];
         $names = \App\Support\Insights::DERIVED;
         $tables = [
-            self::table('آثاری که بر پایۀ متنی دیگر نوشته شده‌اند', 'derived-types', [['گونه', 'text'], ['اثر', 'num'], ['متن پایه', 'num']],
-                array_map(fn ($t) => [$t['name'], $t['made'], $t['texts']], $dv['types'])),
-            self::table('متن‌هایی که بیشترین اثر بر پایه‌شان نوشته شده', 'derived-texts', [['متن', 'text'], ['مؤلف', 'text'], ['اثر', 'num'], ...array_map(fn ($n) => [$n, 'num'], array_values($names))],
+            self::table(__('آثاری که بر پایۀ متنی دیگر نوشته شده‌اند'), 'derived-types', [[__('گونه'), 'text'], [__('اثر'), 'num'], [__('متن پایه'), 'num']],
+                array_map(fn ($t) => [__($t['name']), $t['made'], $t['texts']], $dv['types'])),
+            self::table(__('متن‌هایی که بیشترین اثر بر پایه‌شان نوشته شده'), 'derived-texts', [[__('متن'), 'text'], [__('مؤلف'), 'text'], [__('اثر'), 'num'], ...array_map(fn ($n) => [__($n), 'num'], array_values($names))],
                 array_map(fn ($r) => [$r['title'], $r['author'], $r['count'], ...array_map(fn ($type) => $r['types'][$type] ?? 0, array_keys($names))], $dv['items'])),
         ];
         foreach ($dv['lists'] as $type => $rows) {
-            $tables[] = self::table('متن‌هایی با بیشترین ' . $names[$type], 'derived-' . $type, [['متن', 'text'], ['مؤلف', 'text'], [$names[$type], 'num']],
+            $tables[] = self::table(match ($type) {
+                'commentary' => __('متن‌هایی با بیشترین شرح'),
+                'gloss' => __('متن‌هایی با بیشترین حاشیه'),
+                'translation' => __('متن‌هایی با بیشترین ترجمه'),
+                'abridgment' => __('متن‌هایی با بیشترین تلخیص'),
+                'supplement' => __('متن‌هایی با بیشترین تکمله'),
+                'versification' => __('متن‌هایی با بیشترین نظم'),
+                'refutation' => __('متن‌هایی با بیشترین ردیه'),
+            }, 'derived-' . $type, [[__('متن'), 'text'], [__('مؤلف'), 'text'], [__($names[$type]), 'num']],
                 array_map(fn ($r) => [$r['title'], $r['author'], $r['count']], $rows));
         }
-        $tables[] = self::table('زبان ترجمه‌ها', 'translation-languages', [['زبان', 'text'], ['اثر', 'num']], array_map(fn ($l) => [$l['name'], $l['count']], $dv['languages']));
+        $tables[] = self::table(__('زبان ترجمه‌ها'), 'translation-languages', [[__('زبان'), 'text'], [__('اثر'), 'num']], array_map(fn ($l) => [$l['name'], $l['count']], $dv['languages']));
 
         return $tables;
     }
 
     private function catalogers(): array
     {
-        return [self::table('فهرست‌نگاران پرکار', 'catalogers', [['فهرست‌نگار', 'text'], ['نسخه', 'num'], ['سهم', 'pct'], ['کتابخانه', 'num'], ['جلد فهرست', 'num']],
+        return [self::table(__('فهرست‌نگاران پرکار'), 'catalogers', [[__('فهرست‌نگار'), 'text'], [__('نسخه'), 'num'], [__('سهم'), 'pct'], [__('کتابخانه'), 'num'], [__('جلد فهرست'), 'num']],
             array_map(fn ($r) => [$r['name'], $r['count'], $r['share'], $r['libraries'], $r['volumes']], $this->data['catalogers']['items']))];
     }
 
@@ -314,21 +338,21 @@ class InsightsTables
     {
         $fm = $this->data['formats'];
         $band = fn (array $b) => match (true) {
-            $b['upto'] === null => 'بلندتر از ' . Fa::digits($b['above']),
-            $b['above'] === 0 => 'تا ' . Fa::digits($b['upto']),
-            default => 'بیش از ' . Fa::digits($b['above']) . ' تا ' . Fa::digits($b['upto']),
+            $b['upto'] === null => __('بلندتر از :n', ['n' => Num::digits($b['above'])]),
+            $b['above'] === 0 => __('تا :n', ['n' => Num::digits($b['upto'])]),
+            default => __('بیش از :from تا :to', ['from' => Num::digits($b['above']), 'to' => Num::digits($b['upto'])]),
         };
 
         return [
-            self::table('نسخه‌ها بر پایۀ بلندی صفحه', 'page-heights', [['بلندی (سانتی‌متر)', 'text'], ['نسخه', 'num']],
+            self::table(__('نسخه‌ها بر پایۀ بلندی صفحه'), 'page-heights', [[__('بلندی (سانتی‌متر)'), 'text'], [__('نسخه'), 'num']],
                 array_map(fn ($b) => [$band($b), $b['count']], $fm['bands'])),
-            self::table('پرشمارترین اندازه‌های صفحه', 'page-sizes', [['پهنا (سانتی‌متر)', 'dec'], ['بلندی (سانتی‌متر)', 'dec'], ['نسخه', 'num']],
+            self::table(__('پرشمارترین اندازه‌های صفحه'), 'page-sizes', [[__('پهنا (سانتی‌متر)'), 'dec'], [__('بلندی (سانتی‌متر)'), 'dec'], [__('نسخه'), 'num']],
                 array_map(fn ($s) => [$s['width'], $s['height'], $s['count']], $fm['common'])),
-            self::table('میانگین اندازۀ صفحه در نسخه‌های هر سده', 'page-by-century',
-                [['سدۀ هجری', 'year'], ['میانگین بلندی', 'dec'], ['میانگین پهنا', 'dec'], ['نسخه', 'num']],
+            self::table(__('میانگین اندازۀ صفحه در نسخه‌های هر سده'), 'page-by-century',
+                [[__('سدۀ هجری'), 'year'], [__('میانگین بلندی'), 'dec'], [__('میانگین پهنا'), 'dec'], [__('نسخه'), 'num']],
                 array_map(fn ($c) => [$c['century'], $c['height'], $c['width'], $c['count']], array_filter($fm['centuries'], fn ($c) => $c['count'] > 0))),
-            self::table('میانگین اندازۀ صفحه در نسخه‌های هر موضوع', 'page-by-subject',
-                [['موضوع', 'text'], ['میانگین بلندی', 'dec'], ['میانگین پهنا', 'dec'], ['نسخه', 'num']],
+            self::table(__('میانگین اندازۀ صفحه در نسخه‌های هر موضوع'), 'page-by-subject',
+                [[__('موضوع'), 'text'], [__('میانگین بلندی'), 'dec'], [__('میانگین پهنا'), 'dec'], [__('نسخه'), 'num']],
                 array_map(fn ($s) => [$s['name'], $s['height'], $s['width'], $s['count']], $fm['subjects'])),
         ];
     }
@@ -336,12 +360,12 @@ class InsightsTables
     private function libraries(): array
     {
         $lb = $this->data['libraries'];
-        $columns = [['کتابخانه', 'text'], ['شهر', 'text'], ['نسخه', 'num'], ['نسخۀ تاریخ‌دار', 'num'], ['میانگین سال کتابت', 'year']];
+        $columns = [[__('کتابخانه'), 'text'], [__('شهر'), 'text'], [__('نسخه'), 'num'], [__('نسخۀ تاریخ‌دار'), 'num'], [__('میانگین سال کتابت'), 'year']];
         $rows = fn (array $list) => array_map(fn ($r) => [$r['name'], $r['city'], $r['count'], $r['dated'], $r['mean']], $list);
 
         return [
-            self::table('بزرگ‌ترین گنجینه‌ها', 'libraries-largest', $columns, $rows($lb['largest'])),
-            self::table('کهن‌ترین گنجینه‌ها', 'libraries-oldest', $columns, $rows($lb['oldest'])),
+            self::table(__('بزرگ‌ترین گنجینه‌ها'), 'libraries-largest', $columns, $rows($lb['largest'])),
+            self::table(__('کهن‌ترین گنجینه‌ها'), 'libraries-oldest', $columns, $rows($lb['oldest'])),
         ];
     }
 
@@ -350,14 +374,14 @@ class InsightsTables
         $dd = $this->data['dedications'];
 
         return [
-            self::table('کسانی که اثری به نام یا به درخواستشان نوشته شده', 'dedicatees', [['نام', 'text'], ['اثر', 'num'], ['به درخواست', 'num']],
+            self::table(__('کسانی که اثری به نام یا به درخواستشان نوشته شده'), 'dedicatees', [[__('نام'), 'text'], [__('اثر'), 'num'], [__('به درخواست'), 'num']],
                 array_map(fn ($r) => [$r['name'], $r['count'], $r['asked']], $dd['items'])),
             // with the works of an estimated date beside the dated ones (step 14.480)
-            self::table('آثار تقدیم‌شده یا سفارشی در هر سدۀ تألیف', 'dedications-by-century',
-                [['سدۀ هجری', 'year'], ['اثرِ تاریخ‌دار', 'num'], ['تقدیم‌شده یا سفارشی', 'num'], ['سهم', 'pct'], ['اثر با تاریخ تخمینی', 'num'], ['تقدیم‌شده یا سفارشی از آن‌ها', 'num'], ['سهم با تخمینی‌ها', 'pct']],
+            self::table(__('آثار تقدیم‌شده یا سفارشی در هر سدۀ تألیف'), 'dedications-by-century',
+                [[__('سدۀ هجری'), 'year'], [__('اثرِ تاریخ‌دار'), 'num'], [__('تقدیم‌شده یا سفارشی'), 'num'], [__('سهم'), 'pct'], [__('اثر با تاریخ تخمینی'), 'num'], [__('تقدیم‌شده یا سفارشی از آن‌ها'), 'num'], [__('سهم با تخمینی‌ها'), 'pct']],
                 array_map(fn ($c) => [$c['century'], $c['works'], $c['count'], $c['share'], $c['estimated_works'] ?? 0, $c['estimated_count'] ?? 0, $c['with_estimates_share'] ?? $c['share']],
                     array_filter($dd['centuries'], fn ($c) => $c['works'] + ($c['estimated_works'] ?? 0) > 0))),
-            self::courtTable($dd['courts'], 'آثار تقدیم‌شده یا سفارشی به تفکیک دربار', 'dedications-by-court', 'اثر'),
+            self::courtTable($dd['courts'], __('آثار تقدیم‌شده یا سفارشی به تفکیک دربار'), 'dedications-by-court', __('اثر')),
         ];
     }
 
@@ -366,16 +390,16 @@ class InsightsTables
         $pt = $this->data['patrons'];
 
         return [
-            self::table('سفارش‌دهندگان کتابت', 'patrons', [['نام', 'text'], ['نسخه', 'num']], array_map(fn ($r) => [$r['name'], $r['count']], $pt['items'])),
-            self::table('نسخه‌های دارای سفارش‌دهنده در هر سده', 'patrons-by-century', [['سدۀ هجری', 'year'], ['نسخه', 'num'], ['دارای سفارش‌دهنده', 'num'], ['سهم', 'pct']],
+            self::table(__('سفارش‌دهندگان کتابت'), 'patrons', [[__('نام'), 'text'], [__('نسخه'), 'num']], array_map(fn ($r) => [$r['name'], $r['count']], $pt['items'])),
+            self::table(__('نسخه‌های دارای سفارش‌دهنده در هر سده'), 'patrons-by-century', [[__('سدۀ هجری'), 'year'], [__('نسخه'), 'num'], [__('دارای سفارش‌دهنده'), 'num'], [__('سهم'), 'pct']],
                 array_map(fn ($c) => [$c['century'], $c['copies'], $c['count'], $c['share']], array_filter($pt['centuries'], fn ($c) => $c['copies'] > 0))),
-            self::courtTable($pt['courts'], 'نسخه‌های سفارشی به تفکیک دربار', 'patrons-by-court', 'نسخه'),
+            self::courtTable($pt['courts'], __('نسخه‌های سفارشی به تفکیک دربار'), 'patrons-by-court', __('نسخه')),
         ];
     }
 
     private function facsimiles(): array
     {
-        return [self::table('نسخه‌های عکسی هر کتابخانه', 'facsimiles', [['کتابخانه', 'text'], ['شهر', 'text'], ['نسخۀ عکسی', 'num'], ['همۀ نسخه‌ها', 'num'], ['سهم', 'pct']],
+        return [self::table(__('نسخه‌های عکسی هر کتابخانه'), 'facsimiles', [[__('کتابخانه'), 'text'], [__('شهر'), 'text'], [__('نسخۀ عکسی'), 'num'], [__('همۀ نسخه‌ها'), 'num'], [__('سهم'), 'pct']],
             array_map(fn ($r) => [$r['name'], $r['city'], $r['count'], $r['holdings'], $r['share']], $this->data['facsimiles']['libraries']))];
     }
 
@@ -384,10 +408,10 @@ class InsightsTables
         $sz = $this->data['sizes'];
 
         return [
-            self::table('نسخه‌ها بر پایۀ شمار برگ', 'folios', [['شمار برگ', 'text'], ['نسخه', 'num']],
-                array_map(fn ($b) => [self::band($b, 'برگ'), $b['count']], $sz['bands'])),
-            self::table('میانگین برگ و سطر نسخه‌های هر سده', 'folios-by-century',
-                [['سدۀ هجری', 'year'], ['میانگین برگ', 'num'], ['نسخه با شمار برگ', 'num'], ['میانگین سطر', 'dec'], ['نسخه با شمار سطر', 'num']],
+            self::table(__('نسخه‌ها بر پایۀ شمار برگ'), 'folios', [[__('شمار برگ'), 'text'], [__('نسخه'), 'num']],
+                array_map(fn ($b) => [self::band($b, 'folios'), $b['count']], $sz['bands'])),
+            self::table(__('میانگین برگ و سطر نسخه‌های هر سده'), 'folios-by-century',
+                [[__('سدۀ هجری'), 'year'], [__('میانگین برگ'), 'num'], [__('نسخه با شمار برگ'), 'num'], [__('میانگین سطر'), 'dec'], [__('نسخه با شمار سطر'), 'num']],
                 array_map(fn ($c) => [$c['century'], $c['folios'], $c['with_folios'], $c['lines'], $c['with_lines']],
                     array_filter($sz['centuries'], fn ($c) => $c['with_folios'] + $c['with_lines'] > 0))),
         ];
@@ -398,8 +422,8 @@ class InsightsTables
         $ls = $this->data['language_scripts'];
 
         return [
-            $this->grid($ls['languages'], 'زبان', 'نسخه‌های هر زبان در هر سده', 'languages-by-century'),
-            $this->grid($ls['scripts'], 'خط', 'نسخه‌های هر خط در هر سده', 'scripts-by-century'),
+            $this->grid($ls['languages'], __('زبان'), __('نسخه‌های هر زبان در هر سده'), 'languages-by-century'),
+            $this->grid($ls['scripts'], __('خط'), __('نسخه‌های هر خط در هر سده'), 'scripts-by-century'),
         ];
     }
 
@@ -408,17 +432,20 @@ class InsightsTables
         return array_map(fn ($w, $i) => [$i + 1, $w['title'], $w['author'], $w['count']], $items, array_keys($items));
     }
 
-    private const WORK_COLUMNS = [['ردیف', 'year'], ['اثر', 'text'], ['پدیدآور', 'text'], ['نسخه', 'num']];
+    private static function workColumns(): array
+    {
+        return [[__('ردیف'), 'year'], [__('اثر'), 'text'], [__('پدیدآور'), 'text'], [__('نسخه'), 'num']];
+    }
 
     private function topWorks(): array
     {
-        return [self::table('آثار پرنسخه', 'top-works', self::WORK_COLUMNS, self::workRows($this->data['top_works']['items']))];
+        return [self::table(__('آثار پرنسخه'), 'top-works', self::workColumns(), self::workRows($this->data['top_works']['items']))];
     }
 
     private function copiesPerWork(): array
     {
-        return [self::table('آثار بر پایۀ شمار نسخه', 'copies-per-work', [['شمار نسخۀ هر اثر', 'text'], ['اثر', 'num'], ['نسخه', 'num']],
-            array_map(fn ($b) => [$b['upto'] === 1 ? 'تک‌نسخه' : self::band($b, 'نسخه'), $b['works'], $b['copies']],
+        return [self::table(__('آثار بر پایۀ شمار نسخه'), 'copies-per-work', [[__('شمار نسخۀ هر اثر'), 'text'], [__('اثر'), 'num'], [__('نسخه'), 'num']],
+            array_map(fn ($b) => [$b['upto'] === 1 ? __('تک‌نسخه') : self::band($b, 'copies'), $b['works'], $b['copies']],
                 array_filter($this->data['copies_per_work']['bands'], fn ($b) => $b['works'] > 0)))];
     }
 
@@ -431,13 +458,13 @@ class InsightsTables
             }
         }
 
-        return [self::table('پرنسخه‌ترین آثار هر سده', 'works-of-each-century',
-            [['سدۀ هجری', 'year'], ['ردیف', 'year'], ['اثر', 'text'], ['پدیدآور', 'text'], ['نسخه در آن سده', 'num'], ['همۀ نسخه‌های سده', 'num']], $rows)];
+        return [self::table(__('پرنسخه‌ترین آثار هر سده'), 'works-of-each-century',
+            [[__('سدۀ هجری'), 'year'], [__('ردیف'), 'year'], [__('اثر'), 'text'], [__('پدیدآور'), 'text'], [__('نسخه در آن سده'), 'num'], [__('همۀ نسخه‌های سده'), 'num']], $rows)];
     }
 
     private function unprinted(): array
     {
-        return [self::table('آثار پرنسخۀ بی نشانی چاپ', 'no-note-of-printing', self::WORK_COLUMNS, self::workRows($this->data['unprinted']['items']))];
+        return [self::table(__('آثار پرنسخۀ بی نشانی چاپ'), 'no-note-of-printing', self::workColumns(), self::workRows($this->data['unprinted']['items']))];
     }
 
     private function collections(): array
@@ -445,9 +472,9 @@ class InsightsTables
         $col = $this->data['collections'];
 
         return [
-            self::table('مجموعه‌ها بر پایۀ شمار رساله', 'bound-volumes', [['شمار رساله', 'text'], ['مجموعه', 'num'], ['رساله', 'num']],
-                array_map(fn ($b) => [self::band($b, 'رساله'), $b['volumes'], $b['copies']], array_filter($col['bands'], fn ($b) => $b['volumes'] > 0))),
-            self::table('آثاری که با هم در یک مجلد آمده‌اند', 'bound-together', [['اثر یکم', 'text'], ['پدیدآور', 'text'], ['اثر دوم', 'text'], ['پدیدآور', 'text'], ['مجموعه', 'num']],
+            self::table(__('مجموعه‌ها بر پایۀ شمار رساله'), 'bound-volumes', [[__('شمار رساله'), 'text'], [__('مجموعه'), 'num'], [__('رساله'), 'num']],
+                array_map(fn ($b) => [self::band($b, 'tracts'), $b['volumes'], $b['copies']], array_filter($col['bands'], fn ($b) => $b['volumes'] > 0))),
+            self::table(__('آثاری که با هم در یک مجلد آمده‌اند'), 'bound-together', [[__('اثر یکم'), 'text'], [__('پدیدآور'), 'text'], [__('اثر دوم'), 'text'], [__('پدیدآور'), 'text'], [__('مجموعه'), 'num']],
                 array_map(fn ($p) => [$p['works'][0]['title'], $p['works'][0]['author'], $p['works'][1]['title'], $p['works'][1]['author'], $p['count']], $col['pairs'])),
         ];
     }
@@ -457,10 +484,10 @@ class InsightsTables
         $s = $this->data['scripts'];
         $rows = array_map(fn ($r) => [$r['name'], $r['count']], $s['items']);
         if ($s['other'] > 0) {
-            $rows[] = ['سایر (' . Fa::num($s['other_kinds']) . ' گونه)', $s['other']];
+            $rows[] = [trans_choice('سایر (:count گونه)', $s['other_kinds'], ['count' => Num::num($s['other_kinds'])]), $s['other']];
         }
 
-        return [self::table('نسخه‌ها بر پایۀ خط اصلی', 'scripts', [['خط', 'text'], ['نسخه', 'num']], $rows)];
+        return [self::table(__('نسخه‌ها بر پایۀ خط اصلی'), 'scripts', [[__('خط'), 'text'], [__('نسخه'), 'num']], $rows)];
     }
 
     private function languages(): array
@@ -468,10 +495,10 @@ class InsightsTables
         $l = $this->data['languages'];
         $rows = array_map(fn ($r) => [$r['name'], $r['works'], $r['manuscripts']], $l['items']);
         if ($l['other']['works'] > 0) {
-            $rows[] = ['سایر (' . Fa::num($l['other']['kinds']) . ' زبان)', $l['other']['works'], $l['other']['manuscripts']];
+            $rows[] = [trans_choice('سایر (:count زبان)', $l['other']['kinds'], ['count' => Num::num($l['other']['kinds'])]), $l['other']['works'], $l['other']['manuscripts']];
         }
 
-        return [self::table('آثار و نسخه‌های هر زبان', 'languages', [['زبان', 'text'], ['اثر', 'num'], ['نسخه', 'num']], $rows)];
+        return [self::table(__('آثار و نسخه‌های هر زبان'), 'languages', [[__('زبان'), 'text'], [__('اثر'), 'num'], [__('نسخه'), 'num']], $rows)];
     }
 
     private function sources(): array
@@ -479,21 +506,21 @@ class InsightsTables
         $src = $this->data['sources'];
         $rows = array_map(fn ($r) => [$r['title'], $r['volume'], $r['library'], $r['count']], $src['items']);
         if ($src['other'] > 0) {
-            $rows[] = ['سایر (' . Fa::num($src['other_kinds']) . ' جلد فهرست)', null, null, $src['other']];
+            $rows[] = [trans_choice('سایر (:count جلد فهرست)', $src['other_kinds'], ['count' => Num::num($src['other_kinds'])]), null, null, $src['other']];
         }
 
-        return [self::table('نسخه‌های هر جلد فهرست', 'catalogue-volumes', [['فهرست', 'text'], ['جلد', 'text'], ['کتابخانه', 'text'], ['نسخه', 'num']], $rows)];
+        return [self::table(__('نسخه‌های هر جلد فهرست'), 'catalogue-volumes', [[__('فهرست'), 'text'], [__('جلد'), 'text'], [__('کتابخانه'), 'text'], [__('نسخه'), 'num']], $rows)];
     }
 
     private function sourceOverlap(): array
     {
         $ov = $this->data['source_overlap'];
-        $names = ['هنوز بی فهرست کتابخانه', 'یک فهرست', 'دو فهرست', 'سه فهرست و بیشتر'];
+        $names = [__('هنوز بی فهرست کتابخانه'), __('یک فهرست'), __('دو فهرست'), __('سه فهرست و بیشتر')];
 
         return [
-            self::table('نسخه‌ها بر پایۀ شمار فهرست‌های کتابخانه', 'catalogues-per-copy', [['شمار فهرست', 'text'], ['نسخه', 'num']],
+            self::table(__('نسخه‌ها بر پایۀ شمار فهرست‌های کتابخانه'), 'catalogues-per-copy', [[__('شمار فهرست'), 'text'], [__('نسخه'), 'num']],
                 array_map(fn ($k) => [$names[$k], $ov['counts'][$k]], array_keys($names))),
-            self::table('فهرست‌هایی که نسخۀ مشترک دارند', 'catalogue-pairs', [['فهرست یکم', 'text'], ['فهرست دوم', 'text'], ['نسخۀ مشترک', 'num']],
+            self::table(__('فهرست‌هایی که نسخۀ مشترک دارند'), 'catalogue-pairs', [[__('فهرست یکم'), 'text'], [__('فهرست دوم'), 'text'], [__('نسخۀ مشترک'), 'num']],
                 array_map(fn ($p) => [$p['sources'][0]['title'], $p['sources'][1]['title'], $p['count']], $ov['pairs'])),
         ];
     }

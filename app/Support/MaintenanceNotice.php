@@ -19,6 +19,7 @@ class MaintenanceNotice
 {
     public const CACHE_KEY = 'maintenance.notice';
 
+    // @i18n
     public const TITLE = 'نگهداری برنامه‌ریزی‌شدۀ سرور فهارس';
 
     /** @return array{at:int, until:int, note:string, announcement_id:?int}|null */
@@ -65,7 +66,7 @@ class MaintenanceNotice
     {
         $date = CarbonImmutable::createFromTimestamp($timestamp);
 
-        return Jalali::format($date, 'EEEE d MMMM y') . '، ساعت ' . Jalali::format($date, 'HH:mm');
+        return __(':date، ساعت :time', ['date' => LocalDate::format($date, 'EEEE d MMMM y'), 'time' => LocalDate::format($date, 'HH:mm')]);
     }
 
     public static function minutes(array $notice): int
@@ -76,10 +77,10 @@ class MaintenanceNotice
     /** The sentence the strip and the Telegram post share */
     public static function sentence(array $notice): string
     {
-        $minutes = Fa::digits((string) self::minutes($notice));
+        $minutes = self::minutes($notice);
 
-        return 'سرور فهارس ' . self::when($notice['at']) . ' به وقت تهران، حدود ' . $minutes
-            . ' دقیقه برای ارتقا یا نگهداری در دسترس نخواهد بود.';
+        return trans_choice('سرور فهارس :when به وقت تهران، حدود :count دقیقه برای ارتقا یا نگهداری در دسترس نخواهد بود.', $minutes,
+            ['when' => self::when($notice['at']), 'count' => Num::digits((string) $minutes)]);
     }
 
     /** Sets (or moves) the notice; returns it, with the Telegram notice's id when one is made. */

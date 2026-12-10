@@ -14,9 +14,9 @@ class FormerLocation
         $from = trim((string) ($former['range_from'] ?? ''));
         $to = trim((string) ($former['range_to'] ?? ''));
         $folios = (int) ($former['folios'] ?? 0);
-        $count = $folios > 0 ? Fa::num($folios) . ' برگ' : null;
+        $count = $folios > 0 ? trans_choice(':count برگ', $folios, ['count' => Num::num($folios)]) : null;
         if ($from !== '' && $to !== '') {
-            return 'برگ ' . Fa::digits($from) . ' تا ' . Fa::digits($to) . ($count ? ' (' . $count . ')' : '');
+            return __('برگ :from تا :to', ['from' => Num::digits($from), 'to' => Num::digits($to)]) . ($count ? ' (' . $count . ')' : '');
         }
 
         return $count;
