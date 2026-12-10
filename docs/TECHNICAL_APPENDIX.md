@@ -17891,6 +17891,30 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - سرور `php -S` باید با `-t public` از ریشۀ checkout راه بیفتد. سروری که با مسیر نادرست راه افتاد، برای هر نشانی کد ۲۰۰ داد.
   - ۵۰ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن.
 - **تولید:** پس از یمن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-budayri.json`.
+- **اجرای تولید ۲۳ پروندۀ گام‌های ۱۴.۵۴۵ تا ۱۴.۵۹۳ (۱۹ آذر ۱۴۰۵، پس از انتشار 46bdb6ca):**
+  - **پشتیبان کامل:** با `ssh fahares-server`، از ظرف `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`) گرفته شد: `mariadb-dump --single-transaction --quick`، بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_597_vhmml_20261210_1517.sql.gz`. حجم ۴۷۴٬۸۰۰٬۸۳۰ بایت، `gzip -t` درست، «Database: default»، «Dump completed»، ۹۲ جدول، md5 `336d98f2dd54ddaf14925d62feaf2ed2`. پشتیبان روی میزبان می‌ماند.
+  - **پرونده‌ها:** md5 هر ۲۳ پروندۀ `/app/database/data/catalogue_copies/vhmml-*.json` با پرونده‌های شاخه یکی بود.
+  - **زمان‌ها (`prod-runs.log`):**
+    - mahmudabad ‏15:20 تا 15:25 (۶۵۶ نسخه، ۳۳۱ اثر تازه)
+    - mumtaz ‏15:26 (۵۴۹ نسخه)
+    - tuebingen ‏15:38 (۷۰۹ نسخه)
+    - bosnia ‏15:46 تا 15:56 (۱٬۱۹۰ نسخه، ۶۰۸ اثر تازه)
+    - vienna ‏15:57 تا 16:31 (۴٬۲۱۹ نسخه، ۲٬۳۱۶ اثر تازه)
+    - khalidi ‏16:31 (۱٬۸۸۳ نسخه)
+    - ۱۷ پروندۀ `ye-*` ‏16:47 تا حدود 17:09 (۱٬۴۸۳ نسخه)
+  - **اتصال‌های بریده:**
+    - برای mumtaz، tuebingen و khalidi، `prod-run` با کد 255 پایان یافت («Connection … closed by remote host»)، اما `php artisan` در ظرف کار را تمام کرد.
+    - `prod-run --status` آن را در «production artisan runs» نشان می‌داد، تا پایان صبر شد، و اجرای خشک بعدی «0 copies made … unchanged» داد.
+    - چاپ نقطه‌ای هر ۳۰ ثانیه (`php … > /tmp/vhmml-import-<n>.log 2>&1 & … while kill -0`) جلوی بریدن را نگرفت، پس علت بی‌کاری اتصال نبود.
+    - ورود `ye-kawkaban` و `ye-kawkabanprivate` در `prod-runs.log` نیامده است، چون نشست این‌جا در میانۀ کار بسته شد. اجرای خشک هر دو را کامل نشان داد.
+  - **پس از ورود:** آثار ۸۹٬۸۸۴ و کتابخانه‌ها ۴۴۱ بود، همان کپی محلی. نسخه‌های vHMML ‏۱۰٬۶۸۹ بود. `/tmp` ظرف پرونده‌ای از این کار نداشت.
+- **پروندۀ آل بدیری دوباره ساخته شد (همان روز):**
+  - اجرای خشک تولیدِ پروندۀ منتشرشده (79d554c3) سه اثر را نیافت: «Not on the site: معرفه-الخصال-المکفره-للذنوب-المقدمه-والموخره-98580, البرق-الوامض-فی-شرح-یائیة-ابن-الفارض-98657, شرح-الاسما-الحسنی-98515». اجرای واقعی انجام نشد.
+  - **علت:** ترتیب `LIBRARIES` در `build_import.py` ترتیب ورودهاست، و `later` از روی آن ساخته می‌شود. `budayri` پس از `khalidi` و پیش از ۱۷ ورودی `ye-*` نوشته شده بود. پس رکوردهای یمن «بعدی» شمرده شدند، و سه اثری که المنصور و جامع شهاره ساخته بودند با slug محلی ماندند. id این آثار در تولید دیگر است.
+  - **رفع:** `budayri` به پس از `ye-kawkabanprivate` رفت. پروندۀ تازه با پروندۀ پیشین تنها در همین سه نسخه فرق دارد، که اکنون `via_copy` دارند (`ye-sanaa-mansur|ZMT 01382/2`، `ye-shaharah-great-mosque|ZMT 01877/3`، `ye-sanaa-mansur|ZMT 01493/6`).
+  - **نگهبان:** اکنون `build_import.py` می‌ایستد اگر اثری که ورود vHMML ساخته (در `site-vhmml-records.tsv`، بی slug فنخا `-vN-N`) بی `via_record` یا `via_copy` نام برده شود. پروندۀ پیشین سه بار به آن می‌خورد، و پروندۀ تازه هیچ بار.
+  - **تمرین دوباره روی کپی محلی:** `--undo` با پروندۀ پیشین، سپس ورود پروندۀ تازه: «1413 copies made (736 under new works, 706 works)». اجرای دوم «unchanged» بود. پس از آن `tools/export_site.sh` اجرا شد.
+  - **پشتیبان پیش از اجرای خشک:** `~/backups/before_step14_597_budayri_20261210_1855.sql.gz` روی میزبان، با حجم ۴۷۹٬۷۴۴٬۴۹۶ بایت، «Database: default»، «Dump completed» و ۹۳ جدول، md5 `79f82e83266e090daac1a62810e075a4`. پشتیبان با `nohup` روی میزبان گرفته شد، چون اتصال ssh در میانۀ پشتیبانِ نخست بسته شد و پروندۀ نیمه‌کاره‌اش پاک شد.
 
 ### گام ۱۴.۵۹۸: `App\Support\TextCorrector`، جدول `text_corrections` و صف `admin.text-corrections`
 - **migration ‏`2026_12_10_400001`:**
@@ -17976,6 +18000,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ترجمه:** ۷۷ کلید تازه در `lang/ar.json`.
 - **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
+- **`<x-ui.machine-badge>`:** جعبۀ توضیح نشان «استخراج خودکار، بازبینی‌نشده» با `end-0` از لبۀ چپ نشان به راست باز می‌شد. نشانی که نزدیک لبۀ راست صفحه بود، مانند نشان متن مأخذ در صفحۀ نسخه، جعبه‌اش را در عرض ۱۲۰۰ پیکسل ۲۵ پیکسل بیرون از صفحه می‌برد، و در گوشی کل صفحه را به پهلو می‌کشید. حالا `show()` جای جعبه را حساب می‌کند (`x`، از لبۀ چپ خود نشان): جعبه به سوی آغاز صفحه باز می‌شود، و اگر جا نباشد، تا ۸ پیکسل مانده به لبه درون صفحه برمی‌گردد.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
 
@@ -17990,6 +18015,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش فارسی:** عکس HTML پیش و پس، ۶۹ پرونده. تفاوت‌ها: جابه‌جایی فاصله در `<x-ui.section>`، و شمارها و سطرهایی که نشست دیگری در همان فاصله در کپی محلی افزود (کتابخانۀ آل بدیری). هیچ `lang` یا برچسبی در صفحه‌های فارسی نمونه نیامد.
 - **سنجش عربی:** صفحۀ نسخۀ ۱۰۰۳۷۴ با دو بخش یادداشت، هر دو با برچسب «النص بالفارسية» و `lang="fa"`. «متن مأخذ» در صفحۀ واقعی دیده نشد (رکوردهای نمونه متن آشکار نداشتند)؛ تنها کامپایل دستور در تگ وارسی شد.
 - **آزمون:** `test_data_of_another_language_carries_its_language`.
+
 ### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
 - **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
@@ -18012,3 +18038,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`GuestSuggestionLinker::message()`:** `trans_choice` و رقم با `Num::num`.
 - **ادغام ترجمه‌ها:** هر زیرعامل پروندۀ JSON خودش را نوشت؛ هنگام یکی کردن، ده کلیدی که از پیش عربی داشتند مقدار پیشین را نگه داشتند.
 - **`CLAUDE.md`:** فهرست قالب‌های معاف برداشته شد؛ همۀ قالب‌های عمومی بسته‌اند.
+### گام ۱۴.۶۰۸: جدول `user_permissions` و `User::hasPermission`
+- **migration ‏`2026_12_10_500001`:** جدول `user_permissions`، با ستون‌های `user_id` (حذف آبشاری)، `permission`، `granted` (بولی) و `granted_by`، و یکتا بر `user_id` و `permission`.
+- **`User::hasPermission($key)`:** برای کاربری که مدیر کل نیست، اگر `permissionExceptions()` کلید را داشته باشد همان را برمی‌گرداند. وگرنه `Permissions::allows($role, $key)` را می‌خواند. ‏`permissionExceptions()` یک بار برای هر نمونۀ مدل خوانده می‌شود. ‏`Gate::before` و اعلان‌هایی که با `permission` تعریف شده‌اند از همین راه می‌گذرند.
+- **`Permissions::saveExceptions($user, $states, $by)`:** `$states` برای هر کلید یکی از `role`، `grant` و `deny` است. حالتی که با نقش برابر است ذخیره نمی‌شود. خروجی `granted`، `denied` و `cleared` است.
+- **`PUT /admin/users/{user}/permissions`** (`admin.users.permissions`، با `can:roles.manage`):
+  - مدیر کل و حساب خود را رد می‌کند.
+  - برای کسی که مدیر کل نیست، کلیدهایی را که خودش ندارد به حالت پیشین برمی‌گرداند.
+  - ردیف `update` در `audit_logs` می‌نویسد، با `old_values.permissions` و `new_values.permissions`.
+  - `UserNotices::permissionsChanged()` خبر می‌دهد: `user.role_changed` به مدیران و `account.role` به خود کاربر.
+- **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
+- **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).

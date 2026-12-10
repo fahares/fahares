@@ -47,6 +47,32 @@ class UserNotices
         $this->notifyUser($user, 'account.role', 'نقش حساب شما تغییر کرد', ["نقش حساب شما در فهارس از «{$from}» به «{$to}» تغییر کرد."], route('notifications.settings'));
     }
 
+    /**
+     * A user's own exceptions to their role changed (backlog item 84): told like a role change.
+     *
+     * @param  array{granted: list<string>, denied: list<string>, cleared: list<string>}  $changes
+     */
+    public static function permissionsChanged(User $user, array $changes): void
+    {
+        try {
+            $names = fn (array $keys) => implode('، ', array_map(fn ($key) => '«' . Permissions::label($key) . '»', $keys));
+            $mine = array_filter([
+                $changes['granted'] ? 'داده شد: ' . $names($changes['granted']) : null,
+                $changes['denied'] ? 'گرفته شد: ' . $names($changes['denied']) : null,
+                $changes['cleared'] ? 'به پیروی از نقش برگشت: ' . $names($changes['cleared']) : null,
+            ]);
+            $by = auth()->user();
+            $lines = ["دسترسی ویژۀ {$user->name} ({$user->email}) تغییر کرد.", ...$mine, 'به دست: ' . ($by ? $by->name : 'خط فرمان سرور')];
+            if (in_array('panel.access', $changes['granted'], true)) {
+                $lines[] = 'این کاربر اکنون به پنل مدیریت دسترسی دارد.';
+            }
+            NotificationPreferences::broadcast('user.role_changed', new Notice('user.role_changed', 'تغییر دسترسی ویژۀ کاربر', $lines, route('admin.users.edit', $user), 'صفحۀ کاربر در پنل'));
+            (new self)->notifyUser($user, 'account.role', 'دسترسی حساب شما تغییر کرد', ['دسترسی حساب شما در فهارس، جدا از نقش آن، تغییر کرد.', ...$mine], route('notifications.settings'));
+        } catch (\Throwable $e) {
+            Log::warning('Account notice failed: ' . $e->getMessage());
+        }
+    }
+
     private function securityChanged(User $user): void
     {
         $what = $user->wasChanged('email') ? 'ایمیل' : 'گذرواژه';
