@@ -1,0 +1,5075 @@
+{
+ "step": "14.633",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "pk-lahore-muhammad-anvar-library",
+  "name": "کتابخانۀ محمد انور",
+  "city": "لاهور",
+  "country": "پاکستان",
+  "full_name": "کتابخانۀ محمد انور، لاهور"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 1/1",
+   "pages": 96,
+   "range": "3–18",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "سبه ثناء خدائینون حنیدا کل جهان بهت درود رسول نون بهتا حین فرقان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833263",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833263,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833263",
+    "shelfmark": "MS 1",
+    "project": "KKMA 00001",
+    "title": "Poetic catechism",
+    "alternate_titles": [
+     "Mas̲navī"
+    ],
+    "languages": [
+     "Punjabi"
+    ],
+    "location": "pages 3-18",
+    "layout": "1-2 column(s), 7-16 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "part_notes": "<p>Copied by محمد يار بن علاودين. Colophons, pages 32, 51, 93. Notes and excerpts, pages 18, 52, 94</p>",
+    "genres": [
+     "Poems",
+     "Catechisms",
+     "Hymns",
+     "Prayers",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[پرسش و پاسخ منظوم عقاید]",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 1/2",
+   "pages": 96,
+   "range": "19–24",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الف اک جون جو کی آیا نی اوس جون احمد نام سدا ایا نی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833263",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833263,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833263",
+    "shelfmark": "MS 1",
+    "project": "KKMA 00001",
+    "title": "Hymn",
+    "languages": [
+     "Punjabi"
+    ],
+    "location": "pages 19-24",
+    "layout": "1-2 column(s), 7-16 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "part_notes": "<p>Copied by محمد يار بن علاودين. Colophons, pages 32, 51, 93. Notes and excerpts, pages 18, 52, 94</p>",
+    "genres": [
+     "Poems",
+     "Catechisms",
+     "Hymns",
+     "Prayers",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[سرود دینی]",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 1/3",
+   "pages": 96,
+   "range": "25–32",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الف ایا نی پهر جا و ناهی کدی سمجه سیا نا عاقلا وو",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833263",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833263,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833263",
+    "shelfmark": "MS 1",
+    "project": "KKMA 00001",
+    "title": "Hymn",
+    "languages": [
+     "Punjabi"
+    ],
+    "location": "pages 25-32",
+    "layout": "1-2 column(s), 7-16 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "part_notes": "<p>Copied by محمد يار بن علاودين. Colophons, pages 32, 51, 93. Notes and excerpts, pages 18, 52, 94</p>",
+    "genres": [
+     "Poems",
+     "Catechisms",
+     "Hymns",
+     "Prayers",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[سرود دینی]",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 1/4",
+   "pages": 96,
+   "range": "33–78",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "یاالله یا رحمن یارحیم یاملک یاقدوس یاسلام یامؤمن یامهیمن",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833263",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833263,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833263",
+    "shelfmark": "MS 1",
+    "project": "KKMA 00001",
+    "title": "Prayers",
+    "languages": [
+     "Arabic",
+     "Punjabi"
+    ],
+    "location": "pages 33-78",
+    "layout": "1-2 column(s), 7-16 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>Names of God, pages 33-34</p>",
+    "part_notes": "<p>Copied by محمد يار بن علاودين. Colophons, pages 32, 51, 93. Notes and excerpts, pages 18, 52, 94</p>",
+    "genres": [
+     "Poems",
+     "Catechisms",
+     "Hymns",
+     "Prayers",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[دعاها]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 1/5",
+   "pages": 96,
+   "range": "79–93",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله رب العلمین والعاقبت للمتقین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833263",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833263,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833263",
+    "shelfmark": "MS 1",
+    "project": "KKMA 00001",
+    "title": "Hadith",
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 79-93",
+    "layout": "1-2 column(s), 7-16 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>Hadith in Arabic, introduction in Persian</p>",
+    "part_notes": "<p>Copied by محمد يار بن علاودين. Colophons, pages 32, 51, 93. Notes and excerpts, pages 18, 52, 94</p>",
+    "genres": [
+     "Poems",
+     "Catechisms",
+     "Hymns",
+     "Prayers",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[حدیث]",
+    "language": "عربی و فارسی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 2",
+   "pages": 886,
+   "range": "8–879",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833264",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833264,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833264",
+    "shelfmark": "MS 2",
+    "project": "KKMA 00002",
+    "title": "Qurʼan",
+    "title_ns": "قرآن مجيد",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-879",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 3",
+   "pages": 960,
+   "range": "8–953",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833265",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833265,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833265",
+    "shelfmark": "MS 3",
+    "project": "KKMA 00003",
+    "title": "Qurʼan",
+    "title_ns": "قرآن كريم",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-953",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 4",
+   "pages": 1006,
+   "range": "6–1000",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833266",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833266,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833266",
+    "shelfmark": "MS 4",
+    "project": "KKMA 00004",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-1000",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 6",
+   "pages": 1124,
+   "range": "6–1119",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833267",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833267,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833267",
+    "shelfmark": "MS 6",
+    "project": "KKMA 00006",
+    "title": "Qurʼan",
+    "title_ns": "مصحف شريف",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-1119",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Copied by ميان عمر بخش. Colophon in Persian, page 1119. Copied at&nbsp;مسجد در موضع سکرن</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 7",
+   "pages": 806,
+   "range": "4–803",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833268",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833268,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833268",
+    "shelfmark": "MS 7",
+    "project": "KKMA 00007",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-803",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 8",
+   "pages": 990,
+   "range": "8–984",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833269",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833269,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833269",
+    "shelfmark": "MS 8",
+    "project": "KKMA 00008",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-984",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 9",
+   "pages": 950,
+   "range": "6–943",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833270",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833270,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833270",
+    "shelfmark": "MS 9",
+    "project": "KKMA 00009",
+    "title": "Qurʼan",
+    "title_ns": "قرآن مجيد",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-943",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Copied by عالم دين افعان ولد اعظم خان افعان. Colophon in Persian, page 944</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 10",
+   "pages": 892,
+   "range": "8–886",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833271",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833271,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833271",
+    "shelfmark": "MS 10",
+    "project": "KKMA 00010",
+    "title": "Qurʼan",
+    "title_ns": "قرآن مجيد",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-886",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes in Persian, page 7</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 11",
+   "pages": 502,
+   "range": "6–497",
+   "lines": 16,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833272",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833272,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833272",
+    "shelfmark": "MS 11",
+    "project": "KKMA 00011",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-497",
+    "layout": "1 column, 16 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Concluding prayers and excerpts from the Qurʼan, pages 497-498</p>",
+    "part_notes": "<p>Copied by&nbsp;پیر محمد سهام. Colophon, page 497</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 12",
+   "pages": 886,
+   "range": "8–880",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833273",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833273,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833273",
+    "shelfmark": "MS 12",
+    "project": "KKMA 00012",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-880",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Concluding prayer, page 880</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 14",
+   "pages": 622,
+   "range": "6–617",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/833274",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 833274,
+    "url": "https://w3id.org/vhmml/readingRoom/view/833274",
+    "shelfmark": "MS 14",
+    "project": "KKMA 00014",
+    "title": "Qurʼan",
+    "title_ns": "قران مجيد",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-617",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 18",
+   "pages": 838,
+   "range": "4–834",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "12 ربیع الثانی 1194ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870233",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870233,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870233",
+    "shelfmark": "MS 18",
+    "project": "KKMA 00018",
+    "title": "Qurʼan",
+    "title_ns": "المصحف الشريف",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-834",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "date": "12 Rabīʻ al-Thānī 1194 AH",
+    "year": 1780,
+    "part_notes": "<p>Colophon, page 834</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 19",
+   "pages": 534,
+   "range": "5–528",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870234",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870234,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870234",
+    "shelfmark": "MS 19",
+    "project": "KKMA 00019",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-528",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>Āl ʻImrān</em>&nbsp;3:193 to&nbsp;<em>al-Aʻl&aacute;</em>&nbsp;87:19</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 20",
+   "pages": 598,
+   "range": "8–593",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870235",
+    "shelfmark": "MS 20",
+    "project": "KKMA 00020",
+    "title": "Qurʼan",
+    "title_ns": "قران مجيد",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-593",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Opening and concluding prayers in Arabic and Persian, pages 8, 594</p>",
+    "notes": "<p>Note dated 1279 AH (1862 CE), page 7</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 22",
+   "pages": 530,
+   "range": "4–528",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870236",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870236,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870236",
+    "shelfmark": "MS 22",
+    "project": "KKMA 00022",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-528",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Printed text in English from Peshawar, rear flyleaves</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 23",
+   "pages": 798,
+   "range": "2–795",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870237",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870237,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870237",
+    "shelfmark": "MS 23",
+    "project": "KKMA 00023",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-795",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Copied by شيخ احمد كوم كلال ابن برخردال. Colophon, page 795</p>",
+    "notes": "<p>Birth note dated 1299 AH (1882 CE), rear flyleaf</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 24",
+   "pages": 312,
+   "range": "6–307",
+   "lines": 16,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "6 ذی الحجه 1250ق",
+   "incipit_text": "الحمد لله الذی هو یحیی و یمیت",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870238",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870238,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870238",
+    "shelfmark": "MS 24",
+    "project": "KKMA 00024",
+    "title": "Zubdat al-farāʼiz̤",
+    "title_ns": "زبدة الفرائض",
+    "author": "Qannawjī, ʻAbd al-Bāsiṭ ibn Rustam ʻAlī, 1746 or 1747-1808 or 1809",
+    "author_ns": "القنوجی، عبد الباسط بن رستم علی",
+    "author_viaf": "https://viaf.org/viaf/305037816",
+    "author_lc": "https://id.loc.gov/authorities/names/no2013073514",
+    "uniform_title": "Qinnawjī, ʻAbd al-Bāsiṭ ibn Rustam ʻAlī, 1746 or 1747-1808 or 1809. Zubdat al-farāʼiz̤",
+    "uniform_title_key": "11126",
+    "uniform_title_viaf": "https://viaf.org/viaf/4360178467122035190003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025142707",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القنوجی، عبد الباسط بن رستم علی",
+      "name": "Qannawjī, ʻAbd al-Bāsiṭ ibn Rustam ʻAlī, 1746 or 1747-1808 or 1809",
+      "viaf": "https://viaf.org/viaf/305037816",
+      "lc": "https://id.loc.gov/authorities/names/no2013073514"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 6-307",
+    "layout": "1 column, 16 lines per page",
+    "script": "Nasta‘līq",
+    "date": "6 Dhū al-Ḥijjah 1250 AH",
+    "year": 1835,
+    "item_notes": "<p>Treatise on inheritance law</p>",
+    "part_notes": "<p>Copied by عبد العظیم النقشبندي الهروي الخراساني. Colophon, pages 307-308. Copied at&nbsp;صوبة المالوه. Excerpt on inheritance law, page 5</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "zobdat-ol-faraez-v17-732",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 25",
+   "pages": 608,
+   "range": "4–604",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "1272ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870239",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870239,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870239",
+    "shelfmark": "MS 25",
+    "project": "KKMA 00025",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-604",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "date": "1272 AH",
+    "year": 1856,
+    "part_notes": "<p>Copied by نور محمد بن على محمد. Colophon, page 604</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 26",
+   "pages": 794,
+   "range": "3–792",
+   "lines": 7,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870240",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870240,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870240",
+    "shelfmark": "MS 26",
+    "project": "KKMA 00026",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 3-792",
+    "layout": "1 column, 7 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>Text in Arabic with interlinear translation in Persian. Concluding prayer, pages 791-792</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 27",
+   "pages": 690,
+   "range": "4–687",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870241",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870241,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870241",
+    "shelfmark": "MS 27",
+    "project": "KKMA 00027",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-687",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Concluding prayer, page 688</p>",
+    "part_notes": "<p>Colophon, page 687</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 29",
+   "pages": 164,
+   "range": "1–165",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "ایکه ذاتت بر تراز وهم و گماں",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870242",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870242,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870242",
+    "shelfmark": "MS 29",
+    "project": "KKMA 00029",
+    "title": "Dīvān",
+    "title_ns": "اشعار فارسی و اردو",
+    "author": "ʻAbd Siyālvī, Muḥammad ʻAbdullāh, 1889 or 1890-1962 or 1963",
+    "author_ns": "عبد سیالوی، محمد عبداللہ",
+    "uniform_title": "ʻAbd Siyālvī, Muḥammad ʻAbdullāh, 1889 or 1890-1962 or 1963. Poems",
+    "uniform_title_key": "11142",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد سیالوی، محمد عبداللہ",
+      "name": "ʻAbd Siyālvī, Muḥammad ʻAbdullāh, 1889 or 1890-1962 or 1963"
+     }
+    ],
+    "languages": [
+     "Persian",
+     "Urdu"
+    ],
+    "location": "pages 1-165",
+    "layout": "1 column, 9-12 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes poems dated 1340-1377&nbsp;AH, 1922-1958&nbsp;CE</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "اشعار فارسی و اردو",
+    "author_name": "عبد سیالوی، محمد عبدالله",
+    "language": "فارسی و اردو",
+    "transliteration": "dīvān",
+    "key": "vhmml:11142",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 30",
+   "pages": 158,
+   "range": "1–156",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "رب خالق بی پرواه هی مالک ملکدا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870243",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870243,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870243",
+    "shelfmark": "MS 30",
+    "project": "KKMA 00030",
+    "title": "Dīvān",
+    "title_ns": "اشعار پنجابی",
+    "author": "ʻAbd Siyālvī, Muḥammad ʻAbdullāh, 1889 or 1890-1962 or 1963",
+    "author_ns": "عبد سیالوی، محمد عبداللہ",
+    "uniform_title": "ʻAbd Siyālvī, Muḥammad ʻAbdullāh, 1889 or 1890-1962 or 1963. Poems",
+    "uniform_title_key": "11142",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد سیالوی، محمد عبداللہ",
+      "name": "ʻAbd Siyālvī, Muḥammad ʻAbdullāh, 1889 or 1890-1962 or 1963"
+     }
+    ],
+    "languages": [
+     "Punjabi"
+    ],
+    "location": "pages 1-156",
+    "layout": "1 column, 8-13 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Includes a poem&nbsp;dated 1941 CE. Notes on the author, front pastedown</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "اشعار پنجابی",
+    "author_name": "عبد سیالوی، محمد عبدالله",
+    "transliteration": "dīvān",
+    "key": "vhmml:11142",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 31",
+   "pages": 178,
+   "range": "2–177",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1287ق",
+   "incipit_text": "بعد از حمد حضرت حق جل و علا و درود",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870244",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870244,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870244",
+    "shelfmark": "MS 31",
+    "project": "KKMA 00031",
+    "title": "Durrat al-farīd fī al-tajvīd",
+    "title_ns": "دره الفرید فی التجوید",
+    "author": "Kalān, Ḥāfiẓ, active 16th century",
+    "author_ns": "کلان، حافظ",
+    "author_viaf": "https://viaf.org/viaf/174178467055635190002",
+    "author_lc": "https://id.loc.gov/authorities/names/no2025142712",
+    "uniform_title": "Kalān, Ḥāfiẓ, active 16th century. Durrat al-farīd fī al-tajvīd",
+    "uniform_title_key": "11143",
+    "uniform_title_viaf": "https://viaf.org/viaf/6042178467136335190003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025142713",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "کلان، حافظ",
+      "name": "Kalān, Ḥāfiẓ, active 16th century",
+      "viaf": "https://viaf.org/viaf/174178467055635190002",
+      "lc": "https://id.loc.gov/authorities/names/no2025142712"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "ʻUbayd Allāh, Khan of the Uzbeks, -1539"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 2-177",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "1287 AH",
+    "year": 1870,
+    "item_notes": "<p>Treatise on Qurʼan recitation. Table of contents, pages 2-4</p>",
+    "part_notes": "<p>Colophon, page 177</p>",
+    "notes": "<p>Poems in Punjabi, front and rear pastedowns; drawings of flowers, pages 1, 178; excerpt in Arabic, page 178</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "dorrat-ol-farid-fe-t-tajvid-v14-1080",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 32",
+   "pages": 618,
+   "range": "7–614",
+   "lines": 13,
+   "script_names": "نسخ و ثلث",
+   "copy_date_raw": "12 رمضان 1237ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870245",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870245,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870245",
+    "shelfmark": "MS 32",
+    "project": "KKMA 00032",
+    "title": "Qurʼan",
+    "title_ns": "قران",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-614",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh, Thuluth",
+    "date": "12 Ramaḍān 1237 AH",
+    "year": 1822,
+    "item_notes": "<p>Opening and concluding&nbsp;prayers, pages 7, 614. Some headings and marginal notes in Persian</p>",
+    "part_notes": "<p>Colophon in Persian, page 614</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 33",
+   "pages": 500,
+   "range": "5–496",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870246",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870246,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870246",
+    "shelfmark": "MS 33",
+    "project": "KKMA 00033",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-496",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>al-Baqarah</em>&nbsp;2:91 to&nbsp;<em>al-Bayyinah</em>&nbsp;98:8</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 40",
+   "pages": 318,
+   "range": "3–314",
+   "lines": 12,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870247",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870247,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870247",
+    "shelfmark": "MS 40",
+    "project": "KKMA 00040",
+    "title": "Muntakhab-i Saʻīdī",
+    "title_ns": "رساله",
+    "alternate_titles": [
+     "Risālah"
+    ],
+    "author": "Kūlavī, Muḥammad Saʻīd ibn Karam Allāh, active 1691",
+    "author_ns": "الکولوی، محمد سعید بن کرم الله",
+    "author_viaf": "https://viaf.org/viaf/373178463199435070525",
+    "author_lc": "https://id.loc.gov/authorities/names/no2025139409",
+    "uniform_title": "Kūlavī, Muḥammad Saʻīd ibn Karam Allāh, active 1691. Muntakhab-i Saʻīdī",
+    "uniform_title_key": "11145",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الکولوی، محمد سعید بن کرم الله",
+      "name": "Kūlavī, Muḥammad Saʻīd ibn Karam Allāh, active 1691",
+      "viaf": "https://viaf.org/viaf/373178463199435070525",
+      "lc": "https://id.loc.gov/authorities/names/no2025139409"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Awrangzīb, Emperor of Hindustan, 1618-1707",
+      "viaf": "https://viaf.org/viaf/6178410",
+      "lc": "https://id.loc.gov/authorities/names/n50038449"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 3-314",
+    "layout": "1 column, 12 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on ethics. Composition dated Dhū al-Qaʻdah 1102 AH (1691 CE), page 5</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "رساله",
+    "author_name": "الکولوی، محمد سعید بن کرم الله",
+    "language": "فارسی",
+    "transliteration": "montaxab-e se‘īdī",
+    "key": "vhmml:11145",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 41",
+   "pages": 1016,
+   "range": "8–1009",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870248",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870248,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870248",
+    "shelfmark": "MS 41",
+    "project": "KKMA 00041",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-1009",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 42",
+   "folios": 146,
+   "range": "4ر تا 143ر",
+   "lines": 22,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1960م",
+   "incipit_text": "خواجه میر درد علیه رحمة کی اردو شاعری پر تو بهت کچه لکها گیا هی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870249",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870249,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870249",
+    "shelfmark": "MS 42",
+    "project": "KKMA 00042",
+    "title": "K̲h̲vājah Mīr Dard kī Fārsī shāʻirī",
+    "title_ns": "خواجہ میر درد کی فارسی شاعری",
+    "author": "Yazdānī, K̲h̲vājah ʻAbdulḥamīd, 1927-2021",
+    "author_ns": "یزدانی، خواجہ عبدالحمید",
+    "author_viaf": "https://viaf.org/viaf/2100657",
+    "author_lc": "https://id.loc.gov/authorities/names/n88241179",
+    "uniform_title": "Yazdānī, K̲h̲vājah Ḥamīd. K̲h̲vājah Mīr Dard kī Fārsī shāʻirī",
+    "uniform_title_key": "11146",
+    "uniform_title_viaf": "https://viaf.org/viaf/9126178467212235190009",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025139399",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "یزدانی، خواجہ عبدالحمید",
+      "name": "Yazdānī, K̲h̲vājah ʻAbdulḥamīd, 1927-2021",
+      "viaf": "https://viaf.org/viaf/2100657",
+      "lc": "https://id.loc.gov/authorities/names/n88241179"
+     },
+     {
+      "name": "Dard, K̲h̲vājah Mīr, 1720 or 1721-1785",
+      "viaf": "https://viaf.org/viaf/505149196261774790553",
+      "lc": "https://id.loc.gov/authorities/names/n89114122"
+     }
+    ],
+    "languages": [
+     "Persian",
+     "English",
+     "Urdu"
+    ],
+    "location": "fol. 4r-143r",
+    "layout": "1 column, 22 lines per page",
+    "script": "Nasta‘līq",
+    "year": 1960,
+    "item_notes": "<p>Persian poems of Dard. Table of contents, fol. 11r; bibliography, fol. 138r-143r. Main text in Urdu with significant portions in Persian and English</p>",
+    "part_notes": "<p>Colophon, fol. 10r. Text copied on recto pages only</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "خواجه میر درد کی فارسی شاعری",
+    "author_name": "یزدانی، خواجه عبدالحمید",
+    "language": "فارسی و انگلیسی و اردو",
+    "transliteration": "k̲h̲vāje mīr dard kī fārsī šā‘erī",
+    "key": "vhmml:11146",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 43",
+   "folios": 72,
+   "range": "6ر تا 67ر",
+   "lines": 23,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1954م",
+   "incipit_text": "قرن چہاردہم ہجری کے بزرگ ترین ایرانی شعرا اور مصنفین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870250",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870250,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870250",
+    "shelfmark": "MS 43",
+    "project": "KKMA 00043",
+    "title": "Zabān-i Īrānī",
+    "title_ns": "زبان ایرانی",
+    "alternate_titles": [
+     "Stylistics"
+    ],
+    "author": "Bahār, Muḥammad Taqī, 1886-1951",
+    "author_ns": "بهار، محمد تقی",
+    "author_viaf": "https://viaf.org/viaf/64150244",
+    "author_lc": "https://id.loc.gov/authorities/names/n87944504",
+    "uniform_title": "Bahār, Muḥammad Taqī, 1886-1951. Sabk-shināsī",
+    "uniform_title_key": "11147",
+    "uniform_title_viaf": "https://viaf.org/viaf/801178467081335190007",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025139395",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "بهار، محمد تقی",
+      "name": "Bahār, Muḥammad Taqī, 1886-1951",
+      "viaf": "https://viaf.org/viaf/64150244",
+      "lc": "https://id.loc.gov/authorities/names/n87944504"
+     },
+     {
+      "type": "Translator",
+      "name": "Naqvī, Sayyid Ṭāhā, active 1954"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "fol. 6r-67r",
+    "layout": "1 column, 23 lines per page",
+    "script": "Nasta‘līq",
+    "year": 1954,
+    "item_notes": "<p>Table of contents, fol. 7r. Translated from Persian</p>",
+    "part_notes": "<p>Colophon, fol. 6r. Text copied on recto pages only</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "زبان ایرانی",
+    "author_name": "بهار، محمد تقی",
+    "author_slug": "bahar-mohammad-taqi-14768",
+    "language": "اردو",
+    "transliteration": "zabān-i īrānī",
+    "key": "vhmml:11147",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 44",
+   "folios": 141,
+   "range": "1ر تا 138ر",
+   "lines": 18,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1966م",
+   "incipit_text": "عام طور پر اشاریه کا بنانا آسان سمجها جاتا هی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870251",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870251,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870251",
+    "shelfmark": "MS 44",
+    "project": "KKMA 00044",
+    "title": "Ishāriyah-yi shuʻarāʼ va qavāfī-yi kitāb-i Asās al-balāghah",
+    "title_ns": "اشاریہ شعراء و قوافی کتاب اساس البلاغۃ",
+    "alternate_titles": [
+     "Indices to al-Zamakhsharī's dictionary Asās al-balāghah"
+    ],
+    "author": "Ak̲h̲tar, Muḥammad Nasīm, active 1966",
+    "author_ns": "اختر، محمد نسیم",
+    "uniform_title": "Ak̲h̲tar, Muḥammad Nasīm, active 1966. Ishāriyah-yi shuʻarāʼ va qavāfī-yi kitāb-i Asās al-balāghah",
+    "uniform_title_key": "11148",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اختر، محمد نسیم",
+      "name": "Ak̲h̲tar, Muḥammad Nasīm, active 1966"
+     },
+     {
+      "name": "Zamakhsharī, Maḥmūd ibn ʻUmar, 1075-1144",
+      "viaf": "https://viaf.org/viaf/90071384",
+      "lc": "https://id.loc.gov/authorities/names/n81048213"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "fol. 1r-138r",
+    "layout": "1 column, 18 lines per page",
+    "script": "Nasta‘līq",
+    "year": 1966,
+    "item_notes": "<p>Table of contents, fol. 3r; bibliography, fol. 134r-138r. Introductory material in Urdu, indices in Arabic; some terms and phrases in English</p>",
+    "part_notes": "<p>Colophon, fol. 1r. Text copied on recto pages only</p>",
+    "genres": [
+     "Dictionaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "اشاریه شعراء و قوافی کتاب اساس البلاغة",
+    "author_name": "اختر، محمد نسیم",
+    "language": "عربی و اردو",
+    "transliteration": "išāriya-yi šu‘arā’ va qavāfī-yi kitāb-i asās-ul balāġa",
+    "key": "vhmml:11148",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 45",
+   "pages": 312,
+   "range": "7–306",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870252",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870252,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870252",
+    "shelfmark": "MS 45",
+    "project": "KKMA 00045",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-306",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>al-Ḥajj</em>&nbsp;22:61 to&nbsp;<em>al-Layl</em>&nbsp;92:1</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 35",
+   "pages": 734,
+   "range": "6–729",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878144",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878144,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878144",
+    "shelfmark": "MS 35",
+    "project": "KKMA 00035",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-729",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Concluding prayer, page 730</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 37",
+   "pages": 1058,
+   "range": "6–1054",
+   "lines": 19,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "شوال 1091ق",
+   "incipit_text": "الله ولی التوفیق با الحمد و الثنا التحقیق بعد از تمهید قواعد محامد الهی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878145",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878145,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878145",
+    "shelfmark": "MS 37",
+    "project": "KKMA 00037",
+    "title": "Mavāhib-i ʻalīyah. Part 1",
+    "title_ns": "جلد اول تفسیر حسینی",
+    "alternate_titles": [
+     "Commentary on the Qurʼan"
+    ],
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+    "author_ns": "حسین وافی بن علی الواعظ الکاشف البیهقی",
+    "author_viaf": "https://viaf.org/viaf/90770167",
+    "author_lc": "https://id.loc.gov/authorities/names/n85026579",
+    "uniform_title": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505. Mavāhib-i ʻalīyah",
+    "uniform_title_key": "7275",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حسین وافی بن علی الواعظ الکاشف البیهقی",
+      "name": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+      "viaf": "https://viaf.org/viaf/90770167",
+      "lc": "https://id.loc.gov/authorities/names/n85026579"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 6-1054",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "date": "Shawwāl 1091 AH",
+    "year": 1680,
+    "item_notes": "<p>Composition dated Muḥarram 897 AH (1491 CE), page 7. Commentary in Persian, core text in Arabic</p>",
+    "part_notes": "<p>Copied by محمد. Colophon, page 1054</p>",
+    "genres": [
+     "Commentaries",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mavaheb-e-aliye-v32-796",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 39",
+   "pages": 634,
+   "range": "7–627",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878146",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878146,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878146",
+    "shelfmark": "MS 39",
+    "project": "KKMA 00039",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-627",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Begins at&nbsp;<em>al-Baqarah</em>&nbsp;2:1</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 46",
+   "pages": 474,
+   "range": "6–470",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878147",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878147,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878147",
+    "shelfmark": "MS 46",
+    "project": "KKMA 00046",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-470",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 47",
+   "pages": 592,
+   "range": "6–586",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "لبسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878148",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878148,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878148",
+    "shelfmark": "MS 47",
+    "project": "KKMA 00047",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-586",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Ends at <em>al-Qāriʻah</em>&nbsp;101:4. Concluding prayer, pages 585-586</p>",
+    "notes": "<p>Prayer in Arabic and Persian, page 5</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 48",
+   "pages": 556,
+   "range": "8–550",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878149",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878149,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878149",
+    "shelfmark": "MS 48",
+    "project": "KKMA 00048",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-550",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Some marginal notes in Persian</p>",
+    "notes": "<p>Prayer in Arabic and Persian, page 550</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 5",
+   "pages": 622,
+   "range": "6–617",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880072",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880072,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880072",
+    "shelfmark": "MS 5",
+    "project": "KKMA 00005",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-617",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 28",
+   "pages": 232,
+   "range": "5–228",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880073",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880073,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880073",
+    "shelfmark": "MS 28",
+    "project": "KKMA 00028",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-228",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>al-Zumar</em>&nbsp;39:20 to&nbsp;<em>al-Infiṭār</em>&nbsp;82:2</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 34",
+   "pages": 446,
+   "range": "3–444",
+   "lines": 15,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880074",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880074,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880074",
+    "shelfmark": "MS 34",
+    "project": "KKMA 00034",
+    "title": "Treatise on literary composition",
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 3-444",
+    "layout": "1 column, 15 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[رساله در انشا]",
+    "language": "فارسی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 36",
+   "pages": 1098,
+   "range": "7–1092",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880075",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880075,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880075",
+    "shelfmark": "MS 36",
+    "project": "KKMA 00036",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-1092",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>al-Baqarah</em>&nbsp;2:227 to&nbsp;<em>al-Fajr</em>&nbsp;89:21</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 38",
+   "pages": 556,
+   "range": "7–550",
+   "lines": 25,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880076",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880076,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880076",
+    "shelfmark": "MS 38",
+    "project": "KKMA 00038",
+    "title": "Mavāhib-i ʻalīyah",
+    "title_ns": "مواهب عليه",
+    "alternate_titles": [
+     "Commentary on the Qurʼan"
+    ],
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+    "author_ns": "كاشفى، حسين واعظ",
+    "author_viaf": "https://viaf.org/viaf/90770167",
+    "author_lc": "https://id.loc.gov/authorities/names/n85026579",
+    "uniform_title": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505. Mavāhib-i ʻalīyah",
+    "uniform_title_key": "7275",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "كاشفى، حسين واعظ",
+      "name": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+      "viaf": "https://viaf.org/viaf/90770167",
+      "lc": "https://id.loc.gov/authorities/names/n85026579"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 7-550",
+    "layout": "1 column, 25 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>al-Baqarah</em>&nbsp;2:267 to <em>al-Isrāʼ</em>&nbsp;17:106. Commentary in Persian, core text in Arabic</p>",
+    "genres": [
+     "Commentaries",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mavaheb-e-aliye-v32-796",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 49",
+   "pages": 1064,
+   "range": "6–1056",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "1284ق",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880077",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880077,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880077",
+    "shelfmark": "MS 49",
+    "project": "KKMA 00049",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-1056",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "date": "1284 AH",
+    "year": 1867,
+    "item_notes": "<p>Concluding prayer, page 1057</p>",
+    "part_notes": "<p>Copied by احمد دینی. Colophon in Persian, page 1057. Editing dated Ramaḍān 1290 AH (1873 CE), page 1057</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 50",
+   "pages": 782,
+   "range": "6–775",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880078",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880078,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880078",
+    "shelfmark": "MS 50",
+    "project": "KKMA 00050",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-775",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Concluding prayers in Arabic and Persian, page 776</p>",
+    "part_notes": "<p>Copied by محمد اشرف. Colophon in Persian, page 775</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 51",
+   "pages": 600,
+   "range": "7–593",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880079",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880079,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880079",
+    "shelfmark": "MS 51",
+    "project": "KKMA 00051",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-593",
+    "layout": "1 column, 10-21 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Begins at&nbsp;<em>al-Baqarah</em>&nbsp;2:8</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 52",
+   "pages": 330,
+   "range": "6–326",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880080",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880080,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880080",
+    "shelfmark": "MS 52",
+    "project": "KKMA 00052",
+    "title": "Qurʼan",
+    "title_ns": "قرآن شريف",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 6-326",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Ends at&nbsp;<em>al-Tawbah</em>&nbsp;9:95. Original text in Arabic; partial interlinear translation in Urdu added by a later scribe</p>",
+    "notes": "<p>Flag of Pakistan and notes in Arabic, English, and Urdu, front flyleaves</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 53",
+   "pages": 966,
+   "range": "8–960",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880081",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880081,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880081",
+    "shelfmark": "MS 53",
+    "project": "KKMA 00053",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-960",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 54",
+   "pages": 740,
+   "range": "8–733",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880082",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880082,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880082",
+    "shelfmark": "MS 54",
+    "project": "KKMA 00054",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-733",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Concluding prayer, page 733</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 55",
+   "pages": 810,
+   "range": "8–804",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880083",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880083,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880083",
+    "shelfmark": "MS 55",
+    "project": "KKMA 00055",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-804",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 57",
+   "pages": 562,
+   "range": "7–556",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880084",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880084,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880084",
+    "shelfmark": "MS 57",
+    "project": "KKMA 00057",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-556",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>al-Nisāʼ</em>&nbsp;4:14 to&nbsp;<em>al-Humazah</em>&nbsp;104:9</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 59/1",
+   "pages": 290,
+   "range": "4–264",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "21 ربیع الاول 1277ق",
+   "incipit_text": "وراء منتهی انظار الناظرین وراء مبتغی ابصار المتفکرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880085",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880085,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880085",
+    "shelfmark": "MS 59",
+    "project": "KKMA 00059",
+    "title": "Mashriq al-shamsayn",
+    "title_ns": "مشرق الشمسین",
+    "alternate_titles": [
+     "Commentary on Euclid's treatise al-Manāẓir (Optics)"
+    ],
+    "author": "Anbalījī al-Dihlavī, Muḥammad Zamān ibn Muḥammad Ṣādiq, active 1698",
+    "author_ns": "الانبلیجی الدهلوی، محمد زمان بن محمد صادق",
+    "uniform_title": "Anbalījī al-Dihlavī, Muḥammad Zamān ibn Muḥammad Ṣādiq, active 1698. Mashriq al-shamsayn",
+    "uniform_title_key": "11272",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الانبلیجی الدهلوی، محمد زمان بن محمد صادق",
+      "name": "Anbalījī al-Dihlavī, Muḥammad Zamān ibn Muḥammad Ṣādiq, active 1698"
+     },
+     {
+      "name": "Euclid, active approximately 300 BCE",
+      "viaf": "https://viaf.org/viaf/176184097",
+      "lc": "https://id.loc.gov/authorities/names/n50043341"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṭūsī, Naṣīr al-Dīn Muḥammad ibn Muḥammad, 1201-1274",
+      "viaf": "https://viaf.org/viaf/12392936",
+      "lc": "https://id.loc.gov/authorities/names/n82136884"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 4-264",
+    "layout": "1 column, 11-16 lines per page",
+    "script": "Nasta‘līq",
+    "date": "21 Rabīʻ al-Awwal 1277 AH",
+    "year": 1860,
+    "item_notes": "<p>Commentary in Persian, core text translated into Arabic by al-Ṭūsī</p>",
+    "part_notes": "<p>Copied by محمد شاه. Colophon, page 288</p>",
+    "notes": "<p>Poem, page 3</p>",
+    "genres": [
+     "Scientific works",
+     "Mathematical works",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "masreq-us-samsayn-v29-1135",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 59/2",
+   "pages": 290,
+   "range": "266–279",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "21 ربیع الاول 1277ق",
+   "incipit_text": "قال الحکیم اقلیدس فی شکر لب یعنی فی الشکل الثانی والثلثین من المقالة الاولی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880085",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880085,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880085",
+    "shelfmark": "MS 59",
+    "project": "KKMA 00059",
+    "title": "Treatise on geometry",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 266-279",
+    "layout": "1 column, 11-16 lines per page",
+    "script": "Nasta‘līq",
+    "date": "21 Rabīʻ al-Awwal 1277 AH",
+    "year": 1860,
+    "part_notes": "<p>Copied by محمد شاه. Colophon, page 288</p>",
+    "notes": "<p>Poem, page 3</p>",
+    "genres": [
+     "Scientific works",
+     "Mathematical works",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[رساله در هندسه]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 59/3",
+   "pages": 290,
+   "range": "280–282",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "21 ربیع الاول 1277ق",
+   "incipit_text": "شمس الدین شهرزوری در تاریخ الحکماء کوید وبائی در زبان افلاطون",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880085",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880085,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880085",
+    "shelfmark": "MS 59",
+    "project": "KKMA 00059",
+    "title": "Treatise on geometry",
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 280-282",
+    "layout": "1 column, 11-16 lines per page",
+    "script": "Nasta‘līq",
+    "date": "21 Rabīʻ al-Awwal 1277 AH",
+    "year": 1860,
+    "part_notes": "<p>Copied by محمد شاه. Colophon, page 288</p>",
+    "notes": "<p>Poem, page 3</p>",
+    "genres": [
+     "Scientific works",
+     "Mathematical works",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[رساله در هندسه]",
+    "language": "فارسی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 59/4",
+   "pages": 290,
+   "range": "283–288",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "21 ربیع الاول 1277ق",
+   "incipit_text": "سپاس بیقیاس مر صانعی را",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880085",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880085,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880085",
+    "shelfmark": "MS 59",
+    "project": "KKMA 00059",
+    "title": "Revision of Muḥammad Rawshan al-Dihlavī's treatise on geometry",
+    "title_ns": "تحریر کلام المحقق المدقق مولوی محمد روشن الدهلوي رحمة الله الیه فی معرفة طول الجدار مثلا من بعید",
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 283-288",
+    "layout": "1 column, 11-16 lines per page",
+    "script": "Nasta‘līq",
+    "date": "21 Rabīʻ al-Awwal 1277 AH",
+    "year": 1860,
+    "item_notes": "<p>Attributed to Zayn al-ʻĀbidīn</p>",
+    "part_notes": "<p>Copied by محمد شاه. Colophon, page 288</p>",
+    "notes": "<p>Poem, page 3</p>",
+    "genres": [
+     "Scientific works",
+     "Mathematical works",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تحریر کلام المحقق المدقق مولوی محمد روشن الدهلوی رحمة الله الیه فی معرفة طول الجدار مثلا من بعید",
+    "language": "فارسی",
+    "transliteration": "reveseon of mohammad ravšan-od dehlavī’s treatese on geometry",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 61",
+   "pages": 258,
+   "range": "7–252",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880086",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880086,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880086",
+    "shelfmark": "MS 61",
+    "project": "KKMA 00061",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-252",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>al-Baqarah</em>&nbsp;2:1 to&nbsp;<em>al-Tawbah</em>&nbsp;9:8</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 62",
+   "pages": 368,
+   "range": "1–368",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880087",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880087,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880087",
+    "shelfmark": "MS 62",
+    "project": "KKMA 00062",
+    "title": "Majmūʻah-ʼi Khānī",
+    "title_ns": "مجموعه خاني في عین المعاني",
+    "alternate_titles": [
+     "Majmūʻah-ʼi Khānī fī ʻayn al-maʻānī"
+    ],
+    "author": "Nāgawrī, Kamāl Karīm, active 14th century",
+    "author_ns": "ناگوری، کمال کریم",
+    "author_viaf": "https://viaf.org/viaf/5070178467086435190005",
+    "author_lc": "https://id.loc.gov/authorities/names/no2025143755",
+    "uniform_title": "Nāgawrī, Kamāl Karīm, active 14th century. Majmūʻah-ʼi Khānī",
+    "uniform_title_key": "11275",
+    "uniform_title_viaf": "https://viaf.org/viaf/9058178467091235190005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025143756",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ناگوری، کمال کریم",
+      "name": "Nāgawrī, Kamāl Karīm, active 14th century",
+      "viaf": "https://viaf.org/viaf/5070178467086435190005",
+      "lc": "https://id.loc.gov/authorities/names/no2025143755"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 1-368",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on law</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "majmue-ye-xani-fi-ayn-ol-maani-v28-682",
+    "method": "title_author_many"
+   }
+  },
+  {
+   "shelfmark": "MS 58",
+   "pages": 1052,
+   "range": "7–1046",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881025",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881025,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881025",
+    "shelfmark": "MS 58",
+    "project": "KKMA 00058",
+    "title": "Mavāhib-i ʻalīyah",
+    "title_ns": "مواهب عليه",
+    "alternate_titles": [
+     "Commentary on the Qurʼan"
+    ],
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+    "author_ns": "كاشفى، حسين واعظ",
+    "author_viaf": "https://viaf.org/viaf/90770167",
+    "author_lc": "https://id.loc.gov/authorities/names/n85026579",
+    "uniform_title": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505. Mavāhib-i ʻalīyah",
+    "uniform_title_key": "7275",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "كاشفى، حسين واعظ",
+      "name": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+      "viaf": "https://viaf.org/viaf/90770167",
+      "lc": "https://id.loc.gov/authorities/names/n85026579"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 7-1046",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From&nbsp;<em>Maryam</em>&nbsp;19:2 to <em>al-Nās</em>&nbsp;114:6. Commentary in Persian, core text in Arabic</p>",
+    "genres": [
+     "Commentaries",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mavaheb-e-aliye-v32-796",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 60",
+   "pages": 738,
+   "range": "6–731",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881026",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881026,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881026",
+    "shelfmark": "MS 60",
+    "project": "KKMA 00060",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-731",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Copied by صدر دين. Colophon, page 731</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 63/1",
+   "pages": 112,
+   "range": "5–64",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881027",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881027,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881027",
+    "shelfmark": "MS 63",
+    "project": "KKMA 00063",
+    "title": "Taḥrīr Uṣūl al-handasah wa-al-ḥisāb",
+    "title_ns": "تحرير أصول الهندسة والحساب",
+    "author": "Euclid, active approximately 300 BCE",
+    "author_viaf": "https://viaf.org/viaf/176184097",
+    "author_lc": "https://id.loc.gov/authorities/names/n50043341",
+    "uniform_title": "Euclid. Elements",
+    "uniform_title_key": "9374",
+    "uniform_title_viaf": "https://viaf.org/viaf/308285754",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n82211109",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Euclid, active approximately 300 BCE",
+      "viaf": "https://viaf.org/viaf/176184097",
+      "lc": "https://id.loc.gov/authorities/names/n50043341"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṭūsī, Naṣīr al-Dīn Muḥammad ibn Muḥammad, 1201-1274",
+      "viaf": "https://viaf.org/viaf/12392936",
+      "lc": "https://id.loc.gov/authorities/names/n82136884"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-64",
+    "layout": "1 column, 21-23 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Notes in Arabic and Urdu, front flyleaf</p>",
+    "genres": [
+     "Commentaries",
+     "Scientific works",
+     "Mathematical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tarir-u-usul-i-uqlidis-v7-200",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 63/2",
+   "pages": 112,
+   "range": "65–110",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881027",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881027,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881027",
+    "shelfmark": "MS 63",
+    "project": "KKMA 00063",
+    "title": "Tuḥfat al-raʼīs fī sharḥ Ashkāl al-taʼsīs lil-Samarqandī fī al-handasah",
+    "title_ns": "شرح اشكال التاسيس",
+    "alternate_titles": [
+     "Commentary on al-Samarqandī's treatise Ashkāl al-taʼsīs"
+    ],
+    "author": "Qāḍīʹzādah, Mūsá ibn Muḥammad, -approximately 1436",
+    "author_ns": "قاضي زاده، موسى بن محمد",
+    "author_viaf": "https://viaf.org/viaf/73701246",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90001949",
+    "uniform_title": "Qāḍīʹzādah, Mūsá ibn Muḥammad, -approximately 1436. Tuḥfat al-raʼīs fī sharḥ Ashkāl al-taʼsīs lil-Samarqandī fī al-handasah",
+    "uniform_title_key": "7404",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قاضي زاده، موسى بن محمد",
+      "name": "Qāḍīʹzādah, Mūsá ibn Muḥammad, -approximately 1436",
+      "viaf": "https://viaf.org/viaf/73701246",
+      "lc": "https://id.loc.gov/authorities/names/nr90001949"
+     },
+     {
+      "name": "Samarqandī, Muḥammad ibn Ashraf, active 13th century",
+      "viaf": "https://viaf.org/viaf/293214422",
+      "lc": "https://id.loc.gov/authorities/names/n89622149"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 65-110",
+    "layout": "1 column, 21-23 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Notes in Arabic and Urdu, front flyleaf</p>",
+    "genres": [
+     "Commentaries",
+     "Scientific works",
+     "Mathematical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "s-u-askal-it-tasis-v19-76",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 64",
+   "pages": 76,
+   "range": "4–72",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله الفرد بلا ند المنزه عن الزوج والضد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881028",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881028,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881028",
+    "shelfmark": "MS 64",
+    "project": "KKMA 00064",
+    "title": "al-Shamsīyah fī ʻilm al-ḥisāb",
+    "title_ns": "رساله شمسيه فى اصول الحسابية",
+    "author": "Nīsābūrī, Niẓām al-Dīn al-Ḥasan ibn Muḥammad, -1328 or 1329",
+    "author_ns": "النيسابوري، نظام الدين الحسن بن محمد",
+    "author_viaf": "https://viaf.org/viaf/36360883",
+    "author_lc": "https://id.loc.gov/authorities/names/n2007003877",
+    "uniform_title": "Nīsābūrī, Niẓām al-Dīn al-Ḥasan ibn Muḥammad, -1328 or 1329. Shamsīyah fī ʻilm al-ḥisāb",
+    "uniform_title_key": "8793",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "النيسابوري، نظام الدين الحسن بن محمد",
+      "name": "Nīsābūrī, Niẓām al-Dīn al-Ḥasan ibn Muḥammad, -1328 or 1329",
+      "viaf": "https://viaf.org/viaf/36360883",
+      "lc": "https://id.loc.gov/authorities/names/n2007003877"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-72",
+    "layout": "1 column, 26-28 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on arithmetic</p>",
+    "genres": [
+     "Scientific works",
+     "Mathematical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "رساله شمسیه فی اصول الحسابیة",
+    "author_name": "النیسابوری، نظام الدین الحسن بن محمد",
+    "language": "عربی",
+    "transliteration": "aš-šamsīya fī ‘ilm-ul ḥisāb",
+    "key": "vhmml:8793",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 65",
+   "pages": 176,
+   "range": "2–172",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "صفت ثناء ربیدی تائین هردم لایق الهی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881029",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881029,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881029",
+    "shelfmark": "MS 65",
+    "project": "KKMA 00065",
+    "title": "Yūsuf Zulaik̲h̲ā",
+    "title_ns": "احسن قصہ",
+    "author": "Ḥāfiz̤ Bark̲h̲vurdār, 1658-1707",
+    "author_ns": "حافظ برخوردار",
+    "author_viaf": "https://viaf.org/viaf/51975454",
+    "author_lc": "https://id.loc.gov/authorities/names/n84206886",
+    "uniform_title": "Hāfiza Barak̲h̲uradāra, active 17th century. Yūsuf Zulaik̲h̲ā",
+    "uniform_title_key": "11651",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حافظ برخوردار",
+      "name": "Ḥāfiz̤ Bark̲h̲vurdār, 1658-1707",
+      "viaf": "https://viaf.org/viaf/51975454",
+      "lc": "https://id.loc.gov/authorities/names/n84206886"
+     }
+    ],
+    "languages": [
+     "Punjabi"
+    ],
+    "location": "pages 2-172",
+    "layout": "1-2 column(s), 11-25 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>Romance of Joseph and Zulaykhā</p>",
+    "part_notes": "<p>Copied by میاں محمد رمضان ولد میاں غلام الرسول. Colophon, page 172</p>",
+    "notes": "<p>Notes, poems, and prayers in Punjabi, Persian, Arabic, Urdu, and English, including a note in English from Singapore, front and rear flyleaves</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احسن قصه",
+    "author_name": "حافظ برخوردار",
+    "transliteration": "yūsuf zulaik̲h̲ā",
+    "key": "vhmml:11651",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 66",
+   "pages": 60,
+   "range": "7–56",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881030",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881030,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881030",
+    "shelfmark": "MS 66",
+    "project": "KKMA 00066",
+    "title": "Mīzān al-ṭibb",
+    "title_ns": "میزان الطب",
+    "author": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+    "author_ns": "شاه ارزانى، محمد اكبر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/12207477",
+    "author_lc": "https://id.loc.gov/authorities/names/nr96033389",
+    "uniform_title": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, active 18th century. Mīzān al-ṭibb",
+    "uniform_title_key": "11652",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شاه ارزانى، محمد اكبر بن محمد",
+      "name": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+      "viaf": "https://viaf.org/viaf/12207477",
+      "lc": "https://id.loc.gov/authorities/names/nr96033389"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 7-56",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on medicine</p>",
+    "part_notes": "<p>Copied with KKMA 00067, KKMA 00068, and KKMA 00069</p>",
+    "genres": [
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mizan-ot-tebb-v32-1263",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 67",
+   "pages": 42,
+   "range": "7–36",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881031",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881031,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881031",
+    "shelfmark": "MS 67",
+    "project": "KKMA 00067",
+    "title": "Mīzān al-ṭibb",
+    "title_ns": "میزان الطب",
+    "author": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+    "author_ns": "شاه ارزانى، محمد اكبر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/12207477",
+    "author_lc": "https://id.loc.gov/authorities/names/nr96033389",
+    "uniform_title": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, active 18th century. Mīzān al-ṭibb",
+    "uniform_title_key": "11652",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شاه ارزانى، محمد اكبر بن محمد",
+      "name": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+      "viaf": "https://viaf.org/viaf/12207477",
+      "lc": "https://id.loc.gov/authorities/names/nr96033389"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 7-36",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on medicine</p>",
+    "part_notes": "<p>Copied with KKMA 00066, KKMA 00068, and KKMA 00069</p>",
+    "genres": [
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mizan-ot-tebb-v32-1263",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 68",
+   "pages": 58,
+   "range": "7–52",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881032",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881032,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881032",
+    "shelfmark": "MS 68",
+    "project": "KKMA 00068",
+    "title": "Mīzān al-ṭibb",
+    "title_ns": "میزان الطب",
+    "author": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+    "author_ns": "شاه ارزانى، محمد اكبر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/12207477",
+    "author_lc": "https://id.loc.gov/authorities/names/nr96033389",
+    "uniform_title": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, active 18th century. Mīzān al-ṭibb",
+    "uniform_title_key": "11652",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شاه ارزانى، محمد اكبر بن محمد",
+      "name": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+      "viaf": "https://viaf.org/viaf/12207477",
+      "lc": "https://id.loc.gov/authorities/names/nr96033389"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 7-52",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on medicine</p>",
+    "part_notes": "<p>Copied with KKMA 00066, KKMA 00067, and KKMA 00069</p>",
+    "genres": [
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mizan-ot-tebb-v32-1263",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 69",
+   "pages": 58,
+   "range": "7–52",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881033",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881033,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881033",
+    "shelfmark": "MS 69",
+    "project": "KKMA 00069",
+    "title": "Mīzān al-ṭibb",
+    "title_ns": "میزان الطب",
+    "author": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+    "author_ns": "شاه ارزانى، محمد اكبر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/12207477",
+    "author_lc": "https://id.loc.gov/authorities/names/nr96033389",
+    "uniform_title": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, active 18th century. Mīzān al-ṭibb",
+    "uniform_title_key": "11652",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شاه ارزانى، محمد اكبر بن محمد",
+      "name": "Shāh Arzānī, Muḥammad Akbar ibn Muḥammad, -1722",
+      "viaf": "https://viaf.org/viaf/12207477",
+      "lc": "https://id.loc.gov/authorities/names/nr96033389"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 7-52",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Treatise on medicine</p>",
+    "part_notes": "<p>Copied with KKMA 00066, KKMA 00067, and KKMA 00068</p>",
+    "genres": [
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mizan-ot-tebb-v32-1263",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 70",
+   "pages": 806,
+   "range": "6–799",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881034",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881034,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881034",
+    "shelfmark": "MS 70",
+    "project": "KKMA 00070",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 6-799",
+    "layout": "1 column, 12-13 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Poem in Persian, page 800</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 71",
+   "pages": 414,
+   "range": "7–408",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "10 ربیع الاول 1396ق",
+   "incipit_text": "ومن الناس من یقول آمنا بالله وبالیوم الآخر علامه بیضاوی اس رکوع کا ما قبل سی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881035",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881035,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881035",
+    "shelfmark": "MS 71",
+    "project": "KKMA 00071",
+    "title": "Commentary on al-Bayḍāwī's commentary Anwār al-tanzīl",
+    "title_ns": "تقریر",
+    "alternate_titles": [
+     "Taqrīr-i Baiẓāvī"
+    ],
+    "author": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025",
+    "author_ns": "نعمانی، منظور احمد",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نعمانی، منظور احمد",
+      "name": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025"
+     },
+     {
+      "name": "Bayḍāwī, ʻAbd Allāh ibn ʻUmar, -1286?",
+      "viaf": "https://viaf.org/viaf/44541329",
+      "lc": "https://id.loc.gov/authorities/names/n82085851"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 7-408",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "10 Rabīʻ al-Awwal 1396 AH",
+    "year": 1976,
+    "item_notes": "<p><em>al-Baqarah</em>&nbsp;2:8-141. Composition dated 16 Dhū al-Ḥijjah 1395 AH (1975 CE), page 7. Commentary in Urdu, core text in Arabic</p>",
+    "part_notes": "<p>Copied by عبد الرشید خلیق. Colophons, pages 235, 408. Copied at&nbsp;مدرسہ انوریہ</p>",
+    "genres": [
+     "Commentaries",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر",
+    "author_name": "نعمانی، منظور احمد",
+    "language": "عربی و اردو",
+    "transliteration": "commentary on-ul bayḍāwī’s commentary anwār-it tanzīl",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 72",
+   "pages": 294,
+   "range": "3–285",
+   "lines": 16,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "3 رجب 1396ق",
+   "incipit_text": "الحمد لله علی نواله والصلوة علی خاتم الرسل وآله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881036",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881036,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881036",
+    "shelfmark": "MS 72",
+    "project": "KKMA 00072",
+    "title": "Taqrīr-i ʻAbdulg̲h̲afūr",
+    "title_ns": "تقریر عبد الغفور",
+    "alternate_titles": [
+     "Commentary on al-Lārī's commentary on Jāmī's commentary on Ibn al-Ḥājib's grammar al-Kāfiyah"
+    ],
+    "author": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025",
+    "author_ns": "مولینا منظور احمد نعمانی",
+    "uniform_title": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025. Taqrīr-i ʻAbdulg̲h̲afūr",
+    "uniform_title_key": "12348",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولینا منظور احمد نعمانی",
+      "name": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025"
+     },
+     {
+      "name": "Lārī, ʻAbd al-Ghafūr, -1506",
+      "viaf": "https://viaf.org/viaf/14757914",
+      "lc": "https://id.loc.gov/authorities/names/n78052447"
+     },
+     {
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     },
+     {
+      "name": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+      "viaf": "https://viaf.org/viaf/29665940",
+      "lc": "https://id.loc.gov/authorities/names/n82162164"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-285",
+    "layout": "1 column, 16 lines per page",
+    "script": "Nasta‘līq",
+    "date": "3 Rajab 1396 AH",
+    "year": 1976,
+    "item_notes": "<p>Commentary in Urdu, core text in Arabic</p>",
+    "part_notes": "<p>Copied by عبد الرشید خلیق حیدر آبادی. Colophons, pages 3, 285. Copied at&nbsp;مدرسہ انوریہ</p>",
+    "notes": "<p>Printed text with illustrations of farms, rear flyleaves</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر عبد الغفور",
+    "author_name": "مولینا منظور احمد نعمانی",
+    "language": "عربی و اردو",
+    "transliteration": "taqrīr-i ‘abdulg̲h̲afūr",
+    "key": "vhmml:12348",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 73",
+   "pages": 636,
+   "range": "8–630",
+   "lines": 16,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881037",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881037,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881037",
+    "shelfmark": "MS 73",
+    "project": "KKMA 00073",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-630",
+    "layout": "1 column, 16 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 74",
+   "pages": 902,
+   "range": "8–895",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881038",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881038,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881038",
+    "shelfmark": "MS 74",
+    "project": "KKMA 00074",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-895",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes, page 7</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 75",
+   "pages": 840,
+   "range": "8–833",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العلمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881039",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881039,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881039",
+    "shelfmark": "MS 75",
+    "project": "KKMA 00075",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 8-833",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 76",
+   "pages": 722,
+   "range": "6–717",
+   "lines": 15,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "سورة المزمل مکیة الا قوله ان ربک یعلم انک تقوم ادنی الی اخر الایة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881733",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881733,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881733",
+    "shelfmark": "MS 76",
+    "project": "KKMA 00076",
+    "title": "al-Baḥr al-mavvāj",
+    "title_ns": "تفسیر بحر مواج",
+    "alternate_titles": [
+     "Commentary on the Qurʼan"
+    ],
+    "author": "Fāḍil al-Hindī, Muḥammad ibn Ḥasan, 1651 or 1652-1724 or 1725",
+    "author_ns": "عالم هندی",
+    "author_viaf": "https://viaf.org/viaf/66316010",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90003144",
+    "uniform_title": "Fāḍil al-Hindī, Muḥammad ibn Ḥasan, 1651 or 1652-1724 or 1725. Fāḍil al-Hindī, Muḥammad ibn Ḥasan, 1651 or 1652-1724 or 1725. Baḥr al-mavvāj",
+    "uniform_title_key": "12345",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عالم هندی",
+      "name": "Fāḍil al-Hindī, Muḥammad ibn Ḥasan, 1651 or 1652-1724 or 1725",
+      "viaf": "https://viaf.org/viaf/66316010",
+      "lc": "https://id.loc.gov/authorities/names/nr90003144"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 6-717",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>From&nbsp;<em>al-Muzzammil</em>&nbsp;73 to <em>al-Falaq</em>&nbsp;113. Commentary in Persian, core text in Arabic</p>",
+    "genres": [
+     "Commentaries",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تفسیر بحر مواج",
+    "author_name": "عالم هندی",
+    "author_slug": "fazel-e-hendi-mohammad-ebn-e-hasan-1691",
+    "language": "عربی و فارسی",
+    "transliteration": "al-bahr-ol mavvāj",
+    "key": "vhmml:12345",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 77",
+   "pages": 442,
+   "range": "4–438",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881734",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881734,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881734",
+    "shelfmark": "MS 77",
+    "project": "KKMA 00077",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 4-438",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Ends at <em>al-Isrāʼ</em>&nbsp;17. Text in Arabic with interlinear translation in Persian</p>",
+    "notes": "<p>Prayers in Arabic and Punjabi, page 3</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 78",
+   "folios": 276,
+   "range": "2ر تا 272ر",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "1966م",
+   "incipit_text": "دنیا کے عظیم اور اولو العزم اشخاص کی زندگیاں ایک راز ہوتی ہیں",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881735",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881735,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881735",
+    "shelfmark": "MS 78",
+    "project": "KKMA 00078",
+    "title": "ash-Shaik̲h̲ Muḥammad ʻAbduh",
+    "title_ns": "الشیخ محمد عبدہ",
+    "contributors": [
+     {
+      "name": "ʻAbduh, Muḥammad, 1849-1905",
+      "viaf": "https://viaf.org/viaf/27297150",
+      "lc": "https://id.loc.gov/authorities/names/n50012949"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "fol. 2r-272r",
+    "layout": "1 column, lines variable",
+    "script": "Naskh, Nasta‘līq",
+    "year": 1966,
+    "item_notes": "<p>Life of Muḥammad ʻAbduh. Attributed to ʻAbdulvāḥid. Thesis submitted for an M.A. degree at Oriental College in Lahore, under the supervision of ʻAbdulqayyūm Ṣāḥib Baṭ. Table of contents, fol. 7r-13r; bibliography in Arabic, Urdu, and English, fol. 261r-272r. Some terms and phrases in English</p>",
+    "part_notes": "<p>Autograph of عبدالواحد. Colophon, fol. 19r. Text on recto pages only. Fol. 272r-270r copied from left to right</p>",
+    "genres": [
+     "Biographies"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الشیخ محمد عبدہ",
+    "language": "اردو",
+    "transliteration": "aš-šaik̲h̲ muḥammad ‘abduh",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 79",
+   "pages": 236,
+   "range": "3–234",
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "7 ربیع الثانی 1396ق",
+   "incipit_text": "اعلم ان علم الصناعة لما کان ابین العلوم الخ ان من قوانین التصنیف قانونا ان یبین فی خطبة الکتاب امورا عدیدة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881736",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881736,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881736",
+    "shelfmark": "MS 79",
+    "project": "KKMA 00079",
+    "title": "Taqrīr Qāḍī Muḥammad Mubārak",
+    "title_ns": "تقرير قاضى محمد مبارك",
+    "alternate_titles": [
+     "Commentary on al-Fārūqī's commentary on al-Bihārī's treatise Sullam al-ʻulūm"
+    ],
+    "author": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025",
+    "author_ns": "مولينا منظور احمد نعمانى",
+    "uniform_title": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025. Taqrīr Qāḍī Muḥammad Mubārak",
+    "uniform_title_key": "12346",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولينا منظور احمد نعمانى",
+      "name": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025"
+     },
+     {
+      "name": "Fārūqī, Muḥammad Mubārak ibn Muḥammad Dāʼim, -1748 or 1749",
+      "viaf": "https://viaf.org/viaf/267447201",
+      "lc": "https://id.loc.gov/authorities/names/no2012129347"
+     },
+     {
+      "name": "Bihārī, Muḥibb Allāh ibn ʻAbd al-Shakūr, -1707 or 1708",
+      "viaf": "https://viaf.org/viaf/2326564",
+      "lc": "https://id.loc.gov/authorities/names/nr91035876"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-234",
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "date": "7 Rabīʻ al-Thānī 1396 AH",
+    "year": 1976,
+    "part_notes": "<p>Copied by عبد الرشيد خليق. Portions completed at different dates; colophons, pages 3, 7, 234. Copied at مدرسة انورية</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر قاضی محمد مبارک",
+    "author_name": "مولینا منظور احمد نعمانی",
+    "language": "عربی",
+    "transliteration": "taqrīr qāḍī muḥammad mubārak",
+    "key": "vhmml:12346",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 80/1",
+   "pages": 272,
+   "range": "5–218",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "1292ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881737",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881737,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881737",
+    "shelfmark": "MS 80",
+    "project": "KKMA 00080",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-218",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "date": "1292 AH",
+    "year": 1875,
+    "item_notes": "<p>Begins at&nbsp;<em>al-Zumar</em>&nbsp;39:41</p>",
+    "part_notes": "<p>Colophon, page 268. Poem, page 268</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 80/2",
+   "pages": 272,
+   "range": "218–268",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "1292ق",
+   "incipit_text": "باب در بیان شش کلمه دین اول کلمه طیبه کفته است",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881737",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881737,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881737",
+    "shelfmark": "MS 80",
+    "project": "KKMA 00080",
+    "title": "Prayers",
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 218-268",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "date": "1292 AH",
+    "year": 1875,
+    "part_notes": "<p>Colophon, page 268. Poem, page 268</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[دعاها]",
+    "language": "عربی و فارسی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 81",
+   "pages": 150,
+   "range": "5–146",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881738",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881738,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881738",
+    "shelfmark": "MS 81",
+    "project": "KKMA 00081",
+    "title": "Commentary on Ibn al-Ḥājib's grammar al-Kāfiyah",
+    "contributors": [
+     {
+      "name": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+      "viaf": "https://viaf.org/viaf/29665940",
+      "lc": "https://id.loc.gov/authorities/names/n82162164"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-146",
+    "layout": "1 column, 13-15 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شرح «الکافیة» ابن حاجب]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 82",
+   "pages": 328,
+   "range": "1–317",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "3 ذی الحجه 1337ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881739",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881739,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881739",
+    "shelfmark": "MS 82",
+    "project": "KKMA 00082",
+    "title": "Commentary on al-Nasafī's treatise Kanz ad-daqāʼiq",
+    "title_ns": "ترجمہ کنز الدقائق",
+    "alternate_titles": [
+     "Tarjamah-yi Kanz ad-daqāʼiq"
+    ],
+    "contributors": [
+     {
+      "name": "Nasafī, ʻAbd Allāh ibn Aḥmad, -1310",
+      "viaf": "https://viaf.org/viaf/79506400",
+      "lc": "https://id.loc.gov/authorities/names/n82144374"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 1-317",
+    "layout": "1 column, 16-27 lines per page",
+    "script": "Nasta‘līq",
+    "date": "3 Dhū al-Ḥijjah 1337 AH",
+    "year": 1919,
+    "item_notes": "<p>Attributed to Muḥammad Sharīf Ṣāḥib</p>",
+    "part_notes": "<p>Copied by محمد اکرم&nbsp;المتخلص بہ فریدی. Portions completed at different dates; colophons, pages 256, 316</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "ترجمہ کنز الدقائق",
+    "language": "اردو",
+    "transliteration": "commentary on-un nasafī’s treatise kanz ad-daqā’iq",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 83",
+   "pages": 254,
+   "range": "2–253",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "شرع کرتا هوں الله کی نام سی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881740",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881740,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881740",
+    "shelfmark": "MS 83",
+    "project": "KKMA 00083",
+    "title": "Nūr-i ḥayāt",
+    "title_ns": "نور حیات",
+    "languages": [
+     "Arabic",
+     "Urdu",
+     "Punjabi"
+    ],
+    "location": "pages 2-253",
+    "layout": "1-2 column(s), lines variable",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>Prayer book. Attributed to Faiẓurraḥmān. Names of the Prophet in Arabic, pages 126-129; names of God in Arabic, pages 131-134; genealogical tables of the Prophet in Urdu, pages 175, 240-244. Table of contents, pages 4-5</p>",
+    "genres": [
+     "Taṣawwuf",
+     "Prayers",
+     "Prayer books",
+     "Poems",
+     "Magical texts"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "نور حیات",
+    "language": "عربی و اردو",
+    "transliteration": "nūr-i ḥayāt",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 84/1",
+   "pages": 224,
+   "range": "3–115",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "12 رجب 1396ق",
+   "incipit_text": "قوله القسم الثانی فی الطبعیات طبعیات موضوع بعض جسم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881741",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881741,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881741",
+    "shelfmark": "MS 84",
+    "project": "KKMA 00084",
+    "title": "Taqrīr-i Ṣadrā",
+    "title_ns": "تقریر صدرا",
+    "alternate_titles": [
+     "Commentary on Ṣadr al-Dīn Shīrāzī's commentary on Athīr al-Dīn al-Abharī's treatise Hidāyat al-ḥikmah"
+    ],
+    "author": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025",
+    "author_ns": "مولانا منظور احمد نعمانی",
+    "uniform_title": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025. Taqrīr-i Ṣadrā",
+    "uniform_title_key": "12349",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولانا منظور احمد نعمانی",
+      "name": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025"
+     },
+     {
+      "name": "Ṣadr al-Dīn Shīrāzī, Muḥammad ibn Ibrāhīm, Mullā Ṣadrā, 1571 or 1572-1641",
+      "viaf": "https://viaf.org/viaf/98174078",
+      "lc": "https://id.loc.gov/authorities/names/n81035993"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-115",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "12 Rajab 1396 AH",
+    "year": 1976,
+    "item_notes": "<p>Commentary in Urdu, core text in Arabic. Copying dated 21 May 1976 CE, page 110</p>",
+    "part_notes": "<p>Copied by عبد الرشید خلیق حیدر آبادی. Portions completed at different dates; colophons, pages 110, 115, 123, 221. Copied at&nbsp;مدرسہ انوریہ</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر صدرا",
+    "author_name": "مولانا منظور احمد نعمانی",
+    "language": "عربی و اردو",
+    "transliteration": "taqrīr-i ṣadrā",
+    "key": "vhmml:12349",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 84/2",
+   "pages": 224,
+   "range": "123–221",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "12 رجب 1396ق",
+   "incipit_text": "الحمد یا مرجع الظواهر والضمائر ترجمه ای الله جو تو مرجع هی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881741",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881741,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881741",
+    "shelfmark": "MS 84",
+    "project": "KKMA 00084",
+    "title": "Taqrīr-i Matn-i matīn",
+    "title_ns": "تقریر متن متین",
+    "alternate_titles": [
+     "Commentary on al-Muẓaffar′ābādī's grammar al-Matn al-matīn"
+    ],
+    "author": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025",
+    "author_ns": "مولینا منظور احمد نعمانی",
+    "uniform_title": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025. Taqrīr-i Matn-i matīn",
+    "uniform_title_key": "12350",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولینا منظور احمد نعمانی",
+      "name": "Nuʻmānī, Manz̤ūr Aḥmad, active 1975-2025"
+     },
+     {
+      "name": "Muẓaffar′ābādī, ʻAbd al-Rasūl ibn Muḥammad Riḍā al-Anṣārī, active 1763"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 123-221",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "12 Rajab 1396 AH",
+    "year": 1976,
+    "item_notes": "<p>Commentary in Urdu, core text in Arabic</p>",
+    "part_notes": "<p>Copied by عبد الرشید خلیق حیدر آبادی. Portions completed at different dates; colophons, pages 110, 115, 123, 221. Copied at&nbsp;مدرسہ انوریہ</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر متن متین",
+    "author_name": "مولینا منظور احمد نعمانی",
+    "language": "عربی و اردو",
+    "transliteration": "taqrīr-i matn-i matīn",
+    "key": "vhmml:12350",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 85/1",
+   "pages": 114,
+   "range": "3–70",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "12 رجب 1396ق",
+   "incipit_text": "مقدمه مقام علم الصرف الصرف ام العلوم والنحو ابوها والمراد بام العلوم اصل العلوم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881742",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881742,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881742",
+    "shelfmark": "MS 85",
+    "project": "KKMA 00085",
+    "title": "Taqrīr-i Irshād aṣ-ṣarf",
+    "title_ns": "تقریر ارشاد الصرف",
+    "alternate_titles": [
+     "Commentary on K̲h̲udā Bak̲h̲sh's treatise Irshād al-ṣarf"
+    ],
+    "author": "Naṣrullāh K̲h̲ān, 1920-2002",
+    "author_ns": "نصر اللہ خان",
+    "author_viaf": "https://viaf.org/viaf/19150262705905720598",
+    "author_lc": "https://id.loc.gov/authorities/names/n2017210901",
+    "uniform_title": "K̲h̲ān, Naṣrullāh, 1920-2002. Taqrīr-i Irshād aṣ-ṣarf",
+    "uniform_title_key": "12351",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نصر اللہ خان",
+      "name": "Naṣrullāh K̲h̲ān, 1920-2002",
+      "viaf": "https://viaf.org/viaf/19150262705905720598",
+      "lc": "https://id.loc.gov/authorities/names/n2017210901"
+     },
+     {
+      "name": "K̲h̲udā Bak̲h̲sh, K̲h̲vājah, 1737 or 1738-1835 or 1836",
+      "viaf": "https://viaf.org/viaf/23729982",
+      "lc": "https://id.loc.gov/authorities/names/n89136504"
+     }
+    ],
+    "languages": [
+     "Persian",
+     "Urdu"
+    ],
+    "location": "pages 3-70",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "12 Rajab 1396 AH",
+    "year": 1976,
+    "item_notes": "<p>Commentary in Urdu, core text in Persian. Copying dated Jumād&aacute; al-Awwal 1396 AH, May 1976 CE, pages 22,&nbsp;70</p>",
+    "part_notes": "<p>Copied by محمد عبد الرشید خلیق حیدر آبادی. Portions completed at different dates; colophons, pages 3, 22, 70, 71, 111. Copied at&nbsp;مدرسہ انوریہ</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر ارشاد الصرف",
+    "author_name": "نصر الله خان",
+    "language": "فارسی و اردو",
+    "transliteration": "taqrīr-e eršād as-sarf",
+    "key": "vhmml:12351",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 85/2",
+   "pages": 114,
+   "range": "71–111",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "12 رجب 1396ق",
+   "incipit_text": "جان تواے من طب",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881742",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881742,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881742",
+    "shelfmark": "MS 85",
+    "project": "KKMA 00085",
+    "title": "Ẓavābiṭ-i mīrās̲",
+    "title_ns": "ضوابط میراث",
+    "author": "Kashmīrī, Muḥammad Yūnus, active 20th century",
+    "author_ns": "کشمیری، محمد یونس",
+    "uniform_title": "Kashmīrī, Muḥammad Yūnus, active 20th century. Ẓavābiṭ-i mīrās̲",
+    "uniform_title_key": "12352",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "کشمیری، محمد یونس",
+      "name": "Kashmīrī, Muḥammad Yūnus, active 20th century"
+     }
+    ],
+    "languages": [
+     "Urdu"
+    ],
+    "location": "pages 71-111",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "12 Rajab 1396 AH",
+    "year": 1976,
+    "item_notes": "<p>Treatise on inheritance law</p>",
+    "part_notes": "<p>Copied by محمد عبد الرشید خلیق حیدر آبادی. Portions completed at different dates; colophons, pages 3, 22, 70, 71, 111. Copied at&nbsp;مدرسہ انوریہ</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "ضوابط میراث",
+    "author_name": "کشمیری، محمد یونس",
+    "language": "اردو",
+    "transliteration": "ẓavābiṭ-i mīrās̲",
+    "key": "vhmml:12352",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 86",
+   "pages": 156,
+   "range": "1–153",
+   "lines": 16,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "24 رجب 1395ق",
+   "incipit_text": "ابواب البیوع باب ما جاء فی ترک الشبهات بیوع جمع بیع کی هی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881743",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881743,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881743",
+    "shelfmark": "MS 86",
+    "project": "KKMA 00086",
+    "title": "Taqrīr-i Tirmiz̲ī",
+    "title_ns": "تقریر ترمذی",
+    "alternate_titles": [
+     "Commentary on al-Tirmidhī's Sunan"
+    ],
+    "author": "Valī Ḥasan K̲h̲ān Ṭonkī, 1924-1995",
+    "author_ns": "ولی حسن خان ٹونکی",
+    "author_viaf": "https://viaf.org/viaf/60653689",
+    "author_lc": "https://id.loc.gov/authorities/names/names/n88282911",
+    "uniform_title": "Valī Ḥasan K̲h̲ān Ṭonkī, 1924-1995. Taqrīr-i Tirmiz̲ī",
+    "uniform_title_key": "12353",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ولی حسن خان ٹونکی",
+      "name": "Valī Ḥasan K̲h̲ān Ṭonkī, 1924-1995",
+      "viaf": "https://viaf.org/viaf/60653689",
+      "lc": "https://id.loc.gov/authorities/names/names/n88282911"
+     },
+     {
+      "name": "Tirmidhī, Muḥammad ibn ʻĪsá, -892",
+      "viaf": "https://viaf.org/viaf/76600419",
+      "lc": "https://id.loc.gov/authorities/names/n81062199"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 1-153",
+    "layout": "1 column, 16 lines per page",
+    "script": "Nasta‘līq",
+    "date": "24 Rajab 1395 AH",
+    "year": 1975,
+    "item_notes": "<p>Commentary in Urdu, core text in Arabic</p>",
+    "part_notes": "<p>Copied by محمد عبد الرشید خلیق. Portions completed at different dates; colophons, pages 1, 154. Copied at&nbsp;مدرسہ اسلامیہ نیو ٹاون</p>",
+    "genres": [
+     "Commentaries",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر ترمذی",
+    "author_name": "ولی حسن خان ٹونکی",
+    "language": "عربی و اردو",
+    "transliteration": "taqrīr-i tirmiz̲ī",
+    "key": "vhmml:12353",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 87",
+   "pages": 154,
+   "range": "3–152",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "12 ربیع الاول 1396ق",
+   "incipit_text": "تعریف هو علم یحترز به عن جمیع انواع الخطأ فی کلام العرب لفظا وکتابة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881744",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881744,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881744",
+    "shelfmark": "MS 87",
+    "project": "KKMA 00087",
+    "title": "Taqrīr-i Maqāmāt",
+    "title_ns": "تقریر مقامات",
+    "alternate_titles": [
+     "Commentary on al-Ḥarīrī's Maqāmāt"
+    ],
+    "author": "Allāh Bak̲h̲sh, Qārī, active 1976",
+    "author_ns": "اللہ بخش، قاری",
+    "uniform_title": "Allāh Bak̲h̲sh, Qārī, active 1976. Taqrīr-i Maqāmāt",
+    "uniform_title_key": "12354",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اللہ بخش، قاری",
+      "name": "Allāh Bak̲h̲sh, Qārī, active 1976"
+     },
+     {
+      "name": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+      "viaf": "https://viaf.org/viaf/9907600",
+      "lc": "https://id.loc.gov/authorities/names/n82164402"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Urdu"
+    ],
+    "location": "pages 3-152",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "12 Rabīʻ al-Awwal 1396 AH",
+    "year": 1976,
+    "item_notes": "<p>Commentary in Urdu, core text in Arabic</p>",
+    "part_notes": "<p>Copied by عبد الرشید خلیق. Portions completed at different dates; colophons, pages 3, 117, 125, 152</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تقریر مقامات",
+    "author_name": "الله بخش، قاری",
+    "language": "عربی و اردو",
+    "transliteration": "taqrīr-i maqāmāt",
+    "key": "vhmml:12354",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 88/1",
+   "pages": 230,
+   "range": "3–69",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881745",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881745,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881745",
+    "shelfmark": "MS 88",
+    "project": "KKMA 00088",
+    "title": "Ḥāshiyat Mīr Īsāghūjī",
+    "title_ns": "حاشية مير إيساغوجي",
+    "alternate_titles": [
+     "Commentary on al-Jurjānī's commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Lāhawrī, ʻInāyat Allāh ibn Makhdūm, -1728 or 1729",
+    "author_ns": "اللاهوري، عناية الله بن مخدوم",
+    "uniform_title": "Lāhawrī, ʻInāyat Allāh ibn Makhdūm, -1728 or 1729. Ḥāshiyat Mīr Īsāghūjī",
+    "uniform_title_key": "12223",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اللاهوري، عناية الله بن مخدوم",
+      "name": "Lāhawrī, ʻInāyat Allāh ibn Makhdūm, -1728 or 1729"
+     },
+     {
+      "name": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+      "viaf": "https://viaf.org/viaf/19930855",
+      "lc": "https://id.loc.gov/authorities/names/n88286025"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-69",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Ten categories, page 69</p>",
+    "notes": "<p>Notes, accounts, and legal documents in English, front flyleaf; notes, page 70; calligraphic drawing, rear flyleaf</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "حاشیه-میر-ایساغوجی-88953",
+    "method": "title_author",
+    "via_record": "vhmml:870276"
+   }
+  },
+  {
+   "shelfmark": "MS 88/2",
+   "pages": 230,
+   "range": "71–102",
+   "lines": 21,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله رب العلمین والعاقبة للمتقین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881745",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881745,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881745",
+    "shelfmark": "MS 88",
+    "project": "KKMA 00088",
+    "title": "Commentary on Qāḍī Mīr's commentary on Athīr al-Dīn al-Abharī's treatise Hidāyat al-ḥikmah",
+    "contributors": [
+     {
+      "name": "Qāḍī Mīr, Ḥusayn ibn Muʻīn al-Dīn, -1504 or 1505",
+      "viaf": "https://viaf.org/viaf/19535198",
+      "lc": "https://id.loc.gov/authorities/names/nr91022941"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 71-102",
+    "layout": "1 column, 21 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Notes, accounts, and legal documents in English, front flyleaf; notes, page 70; calligraphic drawing, rear flyleaf</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[حاشیه بر شرح قاضی میر بر «هدایة الحکمة» ابهری]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 88/3",
+   "pages": 230,
+   "range": "103–202",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله رب العلمین والعاقبة للمتقین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881745",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881745,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881745",
+    "shelfmark": "MS 88",
+    "project": "KKMA 00088",
+    "title": "Commentary on al-Bihārī's treatise Sullam al-ʻulūm",
+    "contributors": [
+     {
+      "name": "Bihārī, Muḥibb Allāh ibn ʻAbd al-Shakūr, -1707 or 1708",
+      "viaf": "https://viaf.org/viaf/2326564",
+      "lc": "https://id.loc.gov/authorities/names/nr91035876"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 103-202",
+    "layout": "1 column, 10-22 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "notes": "<p>Notes, accounts, and legal documents in English, front flyleaf; notes, page 70; calligraphic drawing, rear flyleaf</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شرح «سلم العلوم» بهاری]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 88/4",
+   "pages": 230,
+   "range": "203–221",
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "1923م",
+   "incipit_text": "الحمد لله الذی اعلم بالقدرات والامور والحکم ورسوله محمد مکرم بالتاج والمعراج",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881745",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881745,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881745",
+    "shelfmark": "MS 88",
+    "project": "KKMA 00088",
+    "title": "Treatise on inheritance law",
+    "languages": [
+     "Pashto"
+    ],
+    "location": "pages 203-221",
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "date": "29 Dhū al-Ḥijjah 1341 AH; 1302 AH Solar",
+    "year": 1923,
+    "item_notes": "<p>Attributed to Pīr Muḥammad</p>",
+    "part_notes": "<p>Autograph of&nbsp;پیر محمد</p>",
+    "notes": "<p>Notes, accounts, and legal documents in English, front flyleaf; notes, page 70; calligraphic drawing, rear flyleaf</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[رساله در فرائض]",
+    "language": "پشتو",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 89",
+   "pages": 824,
+   "range": "7–818",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881746",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881746,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881746",
+    "shelfmark": "MS 89",
+    "project": "KKMA 00089",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-818",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From <em>Āl ʻImrān</em>&nbsp;3:15 to&nbsp;<em>al-Inshiqāq</em>&nbsp;84:9</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 90",
+   "pages": 744,
+   "range": "5–740",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881747",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881747,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881747",
+    "shelfmark": "MS 90",
+    "project": "KKMA 00090",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-740",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>From <em>Āl ʻImrān</em>&nbsp;3:141 to&nbsp;<em>al-Taghābun</em>&nbsp;64:18</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 91",
+   "pages": 1104,
+   "range": "5–1098",
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881748",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881748,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881748",
+    "shelfmark": "MS 91",
+    "project": "KKMA 00091",
+    "title": "Mavāhib-i ʻalīyah",
+    "title_ns": "مواهب عليه",
+    "alternate_titles": [
+     "Commentary on the Qurʼan"
+    ],
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+    "author_ns": "كاشفى، حسين واعظ",
+    "author_viaf": "https://viaf.org/viaf/90770167",
+    "author_lc": "https://id.loc.gov/authorities/names/n85026579",
+    "uniform_title": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505. Mavāhib-i ʻalīyah",
+    "uniform_title_key": "7275",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "كاشفى، حسين واعظ",
+      "name": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+      "viaf": "https://viaf.org/viaf/90770167",
+      "lc": "https://id.loc.gov/authorities/names/n85026579"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 5-1098",
+    "layout": "1 column, 19-20 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "item_notes": "<p>From&nbsp;<em>al-Naḥl</em>&nbsp;16:72&nbsp;to <em>al-Nās</em>&nbsp;114:6. Commentary in Persian, core text in Arabic</p>",
+    "notes": "<p>Fragment, pages 1099-1100</p>",
+    "genres": [
+     "Commentaries",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "mavaheb-e-aliye-v32-796",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 92",
+   "pages": 140,
+   "range": "5–136",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881749",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881749,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881749",
+    "shelfmark": "MS 92",
+    "project": "KKMA 00092",
+    "title": "Sharḥ al-Wiqāyah",
+    "title_ns": "شرح الوقاية",
+    "alternate_titles": [
+     "Commentary on Burhān al-Sharīʻah's abridgement of al-Marghīnānī's commentary on his own treatise Bidāyat al-mubtadiʼ"
+    ],
+    "author": "Maḥbūbī, ʻUbayd Allāh ibn Masʻūd, -1346 or 1347",
+    "author_ns": "المحبوبي، عبيد الله بن مسعود",
+    "author_viaf": "https://viaf.org/viaf/106984322",
+    "author_lc": "https://id.loc.gov/authorities/names/n86141596",
+    "uniform_title": "Maḥbūbī, ʻUbayd Allāh ibn Masʻūd, -1346 or 1347. Sharḥ al-Wiqāyah",
+    "uniform_title_key": "1981",
+    "uniform_title_viaf": "https://viaf.org/viaf/176236203",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n86108494",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المحبوبي، عبيد الله بن مسعود",
+      "name": "Maḥbūbī, ʻUbayd Allāh ibn Masʻūd, -1346 or 1347",
+      "viaf": "https://viaf.org/viaf/106984322",
+      "lc": "https://id.loc.gov/authorities/names/n86141596"
+     },
+     {
+      "name": "Burhān al-Sharīʻah, Maḥmūd ibn ʻUbayd Allāh, -1274 or 1275",
+      "viaf": "https://viaf.org/viaf/71176167",
+      "lc": "https://id.loc.gov/authorities/names/no2007094991"
+     },
+     {
+      "name": "Marghīnānī, ʻAlī ibn Abī Bakr, -1196 or 1197",
+      "viaf": "https://viaf.org/viaf/284309618",
+      "lc": "https://id.loc.gov/authorities/names/n84145508"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-136",
+    "layout": "1 column, 14-18 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "s-u-wiqayat-ir-riwaya-fi-masail-il-hidaya-v20-1783",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 93",
+   "pages": 742,
+   "range": "7–736",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881750",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881750,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881750",
+    "shelfmark": "MS 93",
+    "project": "KKMA 00093",
+    "title": "Qurʼan",
+    "title_ns": "قران مجید",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-736",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Begins at <em>Āl ʻImrān</em>&nbsp;3:161</p>",
+    "part_notes": "<p>Colophon, page 736. Copied for&nbsp;خیر محمد ولد جمه کل داري</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 94",
+   "pages": 314,
+   "range": "5–310",
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881751",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881751,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881751",
+    "shelfmark": "MS 94",
+    "project": "KKMA 00094",
+    "title": "al-Ghunyah li-ṭālibī ṭarīq al-ḥaqq",
+    "title_ns": "الغنية لطالبي طريق الحق",
+    "alternate_titles": [
+     "al-Ghunyah li-ṭālibī-yi ṭarīq al-ḥaqq"
+    ],
+    "author": "Jīlānī, ʻAbd al-Qādir, -1166",
+    "author_ns": "الجيلاني، عبد القادر",
+    "author_viaf": "https://viaf.org/viaf/71359982",
+    "author_lc": "https://id.loc.gov/authorities/names/n90650670",
+    "uniform_title": "ʻAbd al-Qādir al-Jīlānī, -1166. Ghunyah li-ṭālibī ṭarīq al-ḥaqq",
+    "uniform_title_key": "7517",
+    "uniform_title_viaf": "https://viaf.org/viaf/312506727",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022144033",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجيلاني، عبد القادر",
+      "name": "Jīlānī, ʻAbd al-Qādir, -1166",
+      "viaf": "https://viaf.org/viaf/71359982",
+      "lc": "https://id.loc.gov/authorities/names/n90650670"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 5-310",
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Treatise on religious practices. Text in Arabic with translation in Persian</p>",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "الغنیة-لطالبی-طریق-الحق-73652",
+    "method": "title_author",
+    "via_record": "manuscript_8107"
+   }
+  },
+  {
+   "shelfmark": "MS 95",
+   "pages": 498,
+   "range": "4–495",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "3 ذی الحجه 1084ق",
+   "incipit_text": "الحمد لولیه والصلاه علی نبیه وعلی اله واصحابه المتادبین بآدابه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881752",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881752,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881752",
+    "shelfmark": "MS 95",
+    "project": "KKMA 00095",
+    "title": "al-Fawāʼid al-Ḍiyāʼīyah",
+    "title_ns": "الفوآئد الضيآئيه",
+    "alternate_titles": [
+     "Commentary on Ibn al-Ḥājib's grammar al-Kāfiyah"
+    ],
+    "author": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+    "author_ns": "نور الدین عبد الرحمن بن احمد جامی",
+    "author_viaf": "https://viaf.org/viaf/90042997",
+    "author_lc": "https://id.loc.gov/authorities/names/n79068673",
+    "uniform_title": "Jāmī, 1414-1492. Fawāʼid al-Ḍiyāʼīyah",
+    "uniform_title_key": "1230",
+    "uniform_title_viaf": "https://viaf.org/viaf/8397147270575535700001",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2007021676",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نور الدین عبد الرحمن بن احمد جامی",
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     },
+     {
+      "name": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+      "viaf": "https://viaf.org/viaf/29665940",
+      "lc": "https://id.loc.gov/authorities/names/n82162164"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-495",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "date": "3 Dhū al-Ḥijjah 1084 AH",
+    "year": 1674,
+    "item_notes": "<p>Composition dated 11 Ramaḍān 899 AH (1494 CE), page 495</p>",
+    "part_notes": "<p>Colophon, page 495</p>",
+    "notes": "<p>Notes and poems in Arabic and Persian, pages 3, 496</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-fawaid-u-iyaiya-fi-s-il-kafiya-v24-983",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 96/1",
+   "pages": 568,
+   "range": "4–234",
+   "lines": 24,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "10 صفر 1076ق",
+   "incipit_text": "الحمد لله الذی اوضح مناهج الشریعت والاسلام وآورد مناهل التکلیف",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881753",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881753,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881753",
+    "shelfmark": "MS 96",
+    "project": "KKMA 00096",
+    "title": "Kanz al-daqāʼiq",
+    "title_ns": "كنز الدقايق",
+    "author": "Nasafī, ʻAbd Allāh ibn Aḥmad, -1310",
+    "author_ns": "النسفي، عبد الله بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/79506400",
+    "author_lc": "https://id.loc.gov/authorities/names/n82144374",
+    "uniform_title": "Nasafī, ʻAbd Allāh ibn Aḥmad, -1310. Kanz al-daqāʼiq",
+    "uniform_title_key": "1632",
+    "uniform_title_viaf": "https://viaf.org/viaf/180649447",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84077370",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "النسفي، عبد الله بن أحمد",
+      "name": "Nasafī, ʻAbd Allāh ibn Aḥmad, -1310",
+      "viaf": "https://viaf.org/viaf/79506400",
+      "lc": "https://id.loc.gov/authorities/names/n82144374"
+     },
+     {
+      "type": "Translator",
+      "name": "Kirmānī, Naṣr al-Dīn ibn Muḥammad",
+      "viaf": "https://viaf.org/viaf/8148631125930410647",
+      "lc": "https://id.loc.gov/authorities/names/n2017004923"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 4-234",
+    "layout": "1 column, 24 lines per page",
+    "script": "Nasta‘līq",
+    "date": "10 Ṣafar 1076 AH",
+    "year": 1665,
+    "item_notes": "<p>Abridged treatise on Ḥanafī law. Main text translated from Arabic into Persian; introduction in Arabic, page 4</p>",
+    "part_notes": "<p>Copied by عبد الرحیم ولد الهداد عرف قریشی. Portions completed at different dates; colophons, pages 234, 566. Copied for&nbsp;نور محمد ولد میان حضرت شاه امیر جیو. Copied at&nbsp;درکاه حضرت شاه جیو</p>",
+    "notes": "<p>Notes and diagram of the Kaʻbah, page 3</p>",
+    "genres": [
+     "Legal works",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "kanz-ud-daqaiq-v26-1414",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 96/2",
+   "pages": 568,
+   "range": "236–566",
+   "lines": 24,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "10 صفر 1076ق",
+   "incipit_text": "حمد بی حد و ثنای بیعد مر خالق احد و رازق صمد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881753",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881753,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881753",
+    "shelfmark": "MS 96",
+    "project": "KKMA 00096",
+    "title": "Miftāḥ al-jinān",
+    "title_ns": "مفتاح الجنان",
+    "author": "Mujīr Vajīh Adīb, Muḥammad, active 14th century",
+    "author_ns": "مجیر وجیه ادیب، محمد",
+    "uniform_title": "Mujīr Vajīh Adīb, Muḥammad, active 14th century. Miftāḥ al-jinān",
+    "uniform_title_key": "12355",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مجیر وجیه ادیب، محمد",
+      "name": "Mujīr Vajīh Adīb, Muḥammad, active 14th century"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "pages 236-566",
+    "layout": "1 column, 24 lines per page",
+    "script": "Nasta‘līq",
+    "date": "10 Ṣafar 1076 AH",
+    "year": 1665,
+    "item_notes": "<p>Treatise on religious practices. Copying dated 9 Rabīʻ al-Thānī 1075 AH (1664 CE), page 566</p>",
+    "part_notes": "<p>Copied by عبد الرحیم ولد الهداد عرف قریشی. Portions completed at different dates; colophons, pages 234, 566. Copied for&nbsp;نور محمد ولد میان حضرت شاه امیر جیو. Copied at&nbsp;درکاه حضرت شاه جیو</p>",
+    "notes": "<p>Notes and diagram of the Kaʻbah, page 3</p>",
+    "genres": [
+     "Legal works",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "meftah-ol-jenan-v30-1638",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 97",
+   "pages": 716,
+   "range": "18–705",
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "21 شعبان 902ق",
+   "incipit_text": "اعظم المحامد لله العظیم واکرم الصلوات علی رسوله الکریم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881754",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881754,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881754",
+    "shelfmark": "MS 97",
+    "project": "KKMA 00097",
+    "title": "Kanz al-ʻibād fī sharḥ al-Awrād",
+    "title_ns": "كنز العباد فى شرح الاوراد",
+    "alternate_titles": [
+     "Commentary on al-Suhrawardī's Awrād"
+    ],
+    "author": "Ghūrī, ʻAlī ibn Aḥmad, active 14th century",
+    "author_ns": "الغوري، علي بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/21611736",
+    "author_lc": "https://id.loc.gov/authorities/names/n2008024224",
+    "uniform_title": "Ghūri, ʻAlī ibn Aḥmad, active 1262. Kanz al-ʻibād fī sharḥ al-Awrād",
+    "uniform_title_key": "12356",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الغوري، علي بن أحمد",
+      "name": "Ghūrī, ʻAlī ibn Aḥmad, active 14th century",
+      "viaf": "https://viaf.org/viaf/21611736",
+      "lc": "https://id.loc.gov/authorities/names/n2008024224"
+     },
+     {
+      "name": "Suhrawardī, ʻUmar ibn Muḥammad, 1145-1234",
+      "viaf": "https://viaf.org/viaf/5063727",
+      "lc": "https://id.loc.gov/authorities/names/n89645739"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "location": "pages 18-705",
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "date": "21 Shaʻbān 902 AH",
+    "year": 1497,
+    "item_notes": "<p>Table of contents, pages 18-24. Commentary in Arabic, core text in Persian</p>",
+    "part_notes": "<p>Colophon, page 705</p>",
+    "notes": "<p>Notes and excerpts in Arabic and Persian, front and rear flyleaves</p>",
+    "genres": [
+     "Commentaries",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "kanz-ol-ebad-fi-s-el-awrad-v26-1453",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 98/1",
+   "folios": 27,
+   "range": "1پ تا 25پ",
+   "lines": 14,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "26 ربیع الثانی 1266ق",
+   "incipit_text": "تبارک الذی جعل فی السماء بروجا وجعل فیها سراجا وقمرا منیرا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881755",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881755,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881755",
+    "shelfmark": "MS 98",
+    "project": "KKMA 00098",
+    "title": "al-Taṣrīḥ fī sharḥ al-Tashrīḥ",
+    "title_ns": "التصريح فى شرح التشريح",
+    "alternate_titles": [
+     "Commentary on al-ʻĀmilī's treatise Tashrīḥ al-aflāk"
+    ],
+    "author": "Lāhawrī al-Dihlawī, Imām al-Dīn ibn Luṭf Allāh, -1732 or 1733",
+    "author_ns": "اللاهوري الدهلوي، إمام الدين بن لطف الله",
+    "author_viaf": "https://viaf.org/viaf/51546611",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91027400",
+    "uniform_title": "Lāhūrī, Imām al-Dīn ibn Luṭf Allāh. Taṣrīḥ fī sharḥ al-Tashrīḥ",
+    "uniform_title_key": "12357",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اللاهوري الدهلوي، إمام الدين بن لطف الله",
+      "name": "Lāhawrī al-Dihlawī, Imām al-Dīn ibn Luṭf Allāh, -1732 or 1733",
+      "viaf": "https://viaf.org/viaf/51546611",
+      "lc": "https://id.loc.gov/authorities/names/nr91027400"
+     },
+     {
+      "name": "ʻĀmilī, Bahāʼ al-Dīn Muḥammad ibn Ḥusayn, 1547-1621",
+      "viaf": "https://viaf.org/viaf/27052262",
+      "lc": "https://id.loc.gov/authorities/names/n83196143"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-25v",
+    "layout": "1 column, 14 lines per page",
+    "script": "Nasta‘līq",
+    "date": "26 Rabīʻ al-Thānī 1266 AH",
+    "year": 1850,
+    "item_notes": "<p>Composition dated 1103 AH (1692 CE), fol. 1v</p>",
+    "part_notes": "<p>Colophon, fol. 27r</p>",
+    "genres": [
+     "Commentaries",
+     "Scientific works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "at-tasri-fi-s-it-tasri-v8-723",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 98/2",
+   "folios": 27,
+   "range": "25پ تا 27ر",
+   "lines": 14,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "26 ربیع الثانی 1266ق",
+   "incipit_text": "بدانکه نسبة ارتفاع اعظم جبال بسوی کره ارض مثل سبع ارض شعیره است",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881755",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881755,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881755",
+    "shelfmark": "MS 98",
+    "project": "KKMA 00098",
+    "title": "Treatise on the height of the mountains",
+    "author": "Rashīd al-Dīn Khān, Muḥammad, -1827 or 1828",
+    "author_ns": "رشید الدینخانصاحب دهلوی",
+    "author_viaf": "https://viaf.org/viaf/6150516545703440416",
+    "author_lc": "https://id.loc.gov/authorities/names/n2017053287",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "رشید الدینخانصاحب دهلوی",
+      "name": "Rashīd al-Dīn Khān, Muḥammad, -1827 or 1828",
+      "viaf": "https://viaf.org/viaf/6150516545703440416",
+      "lc": "https://id.loc.gov/authorities/names/n2017053287"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 25v-27r",
+    "layout": "1 column, 14 lines per page",
+    "script": "Nasta‘līq",
+    "date": "26 Rabīʻ al-Thānī 1266 AH",
+    "year": 1850,
+    "part_notes": "<p>Colophon, fol. 27r</p>",
+    "genres": [
+     "Commentaries",
+     "Scientific works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[رساله دربارۀ بلندی کوه‌ها]",
+    "author_name": "رشید الدینخانصاحب دهلوی",
+    "language": "فارسی",
+    "method": "no_title"
+   }
+  }
+ ]
+}

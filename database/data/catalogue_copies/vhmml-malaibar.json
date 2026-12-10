@@ -1,0 +1,1577 @@
+{
+ "step": "14.636",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "in-kaithappoyil-malaibar-foundation",
+  "name": "بنیاد پژوهش ملیبار",
+  "city": "کیتاپوئیل",
+  "country": "هند",
+  "full_name": "بنیاد پژوهش و توسعۀ ملیبار، کیتاپوئیل، کرالا"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MF 00002/1",
+   "folios": 60,
+   "range": "2پ تا 28پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله الذی نور قلوب اهل السعادة وطهر افئدة الصادقین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870284",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870284,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870284",
+    "project": "MF 00002",
+    "title": "Nativity of the Prophet",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-28v",
+    "layout": "1 column, 9-15 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Poems, hadith, and excerpts, fol. 2r, 29rv, 57v</p>",
+    "notes": "<p>Note in Malayalam, front flyleaf</p>",
+    "genres": [
+     "Prayers",
+     "Sīrah literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[مولد پیامبر]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00002/2",
+   "folios": 60,
+   "range": "30ر تا 57ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870284",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870284,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870284",
+    "project": "MF 00002",
+    "title": "Nativity of the Prophet",
+    "title_ns": "مولد رسول الله",
+    "alternate_titles": [
+     "Mawlid Rasūl Allāh"
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 30r-57r",
+    "layout": "1 column, 9-15 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Poems, hadith, and excerpts, fol. 2r, 29rv, 57v</p>",
+    "notes": "<p>Note in Malayalam, front flyleaf</p>",
+    "genres": [
+     "Prayers",
+     "Sīrah literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مولد رسول الله",
+    "language": "عربی",
+    "transliteration": "nativity of ṯe prophet",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00003",
+   "folios": 37,
+   "range": "2پ تا 38پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "27 رمضان 1355ق",
+   "incipit_text": "الحمد لله رب العالمین اللهم صل علی سیدنا محمد وعلی آل سیدنا محمد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870285",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870285,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870285",
+    "project": "MF 00003",
+    "title": "Prayer book",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "location": "fol. 2v-38v",
+    "layout": "1 column, 9-15 lines per page",
+    "script": "Naskh",
+    "date": "27 Ramaḍān 1355 AH",
+    "year": 1936,
+    "item_notes": "<p>Includes texts on the nativity of the Prophet and texts of the Shādhilīyah</p>",
+    "part_notes": "<p>Copied by محمد عبد الحفيظ الشاذلي بن محي الدين النوتچيڔي. Colophons, fol. 32r, 34r</p>",
+    "notes": "<p>Notes in (Arabi) Malayalam, including a note dated 1939 CE, front flyleaves. Notes and prayers tipped in</p>",
+    "genres": [
+     "Prayers",
+     "Prayer books",
+     "Taṣawwuf",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[دعانامه]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00004",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870286",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870286,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870286",
+    "project": "MF 00004",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00005/1",
+   "folios": 107,
+   "range": "17پ تا 48پ",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد وهو الوصف بالجمیل ثابت لله تعالی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870287",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870287,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870287",
+    "project": "MF 00005",
+    "title": "Tafsīr al-Jalālayn. al-Kahf 18",
+    "title_ns": "سورة الكهف",
+    "alternate_titles": [
+     "Commentary on the Qurʼan"
+    ],
+    "author": "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad, 1389-1459",
+    "author_ns": "جلال الدين ابو عبد الله بن محمد بن احمد بن محمد بن ابرهيم الانصاري المحلي القاهري الشافعي",
+    "author_viaf": "https://viaf.org/viaf/13667800",
+    "author_lc": "https://id.loc.gov/authorities/names/n82164373",
+    "uniform_title": "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad, 1389-1459. Tafsīr al-Jalālayn",
+    "uniform_title_key": "1952",
+    "uniform_title_viaf": "https://viaf.org/viaf/6334147270520135700008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n82131103",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جلال الدين ابو عبد الله بن محمد بن احمد بن محمد بن ابرهيم الانصاري المحلي القاهري الشافعي",
+      "name": "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad, 1389-1459",
+      "viaf": "https://viaf.org/viaf/13667800",
+      "lc": "https://id.loc.gov/authorities/names/n82164373"
+     },
+     {
+      "type": "Author",
+      "name_ns": "السيوطي، جلال الدين عبد الرحمن بن ابي بكر",
+      "name": "Suyūṭī, Jalāl al-Dīn ʻAbd al-Raḥmān ibn Abī Bakr, 1445-1505",
+      "viaf": "https://viaf.org/viaf/90051632",
+      "lc": "https://id.loc.gov/authorities/names/n80081636"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 17v-48v",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes, prayers, and excerpts in Arabic and (Arabi) Malayalam, including a note dated 1973 CE, front and rear flyleaves, fol. 56v-58r, 66v-91v, 97rv</p>",
+    "genres": [
+     "Prayers",
+     "Prayer books",
+     "Commentaries",
+     "Tafsīr",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tafsir-ul-jalalayn-v8-1723",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MF 00005/2",
+   "folios": 107,
+   "copy_date_raw": "1276ق",
+   "incipit_text": "با رب قسوة قلوبنا وکثرت ذنوبنا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870287",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870287,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870287",
+    "project": "MF 00005",
+    "title": "Prayer",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 48v",
+    "layout": "1 column",
+    "date": "1276 AH",
+    "year": 1860,
+    "part_notes": "<p>Printed by احمد عبد الكريم الدمياطى. Colophon, fol. 48v. Table of contents, fol. 48r</p>",
+    "notes": "<p>Notes, prayers, and excerpts in Arabic and (Arabi) Malayalam, including a note dated 1973 CE, front and rear flyleaves, fol. 56v-58r, 66v-91v, 97rv</p>",
+    "genres": [
+     "Prayers",
+     "Prayer books",
+     "Commentaries",
+     "Tafsīr",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[دعا]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00005/3",
+   "folios": 107,
+   "range": "49ر تا 51ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "17 رمضان 1287ق",
+   "incipit_text": "صلی الله علی سیدنا ومولانا محمد وعلی اله وصحبه وسلم حمدا لمن اکرم بمتصلات نعمائه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870287",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870287,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870287",
+    "project": "MF 00005",
+    "title": "Teaching certificates",
+    "title_ns": "إجازات",
+    "alternate_titles": [
+     "Ijāzāt"
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 49r-51r",
+    "layout": "1 column, 15-17 lines per page",
+    "script": "Naskh",
+    "date": "17 Ramaḍān 1287 AH",
+    "year": 1870,
+    "item_notes": "<p>Teaching certificates of Zayd ibn Ḥusayn</p>",
+    "part_notes": "<p>Colophons, fol. 49v, 51r</p>",
+    "notes": "<p>Notes, prayers, and excerpts in Arabic and (Arabi) Malayalam, including a note dated 1973 CE, front and rear flyleaves, fol. 56v-58r, 66v-91v, 97rv</p>",
+    "genres": [
+     "Prayers",
+     "Prayer books",
+     "Commentaries",
+     "Tafsīr",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "إجازات",
+    "language": "عربی",
+    "transliteration": "teaching certificates",
+    "method": "title_many_no_author"
+   }
+  },
+  {
+   "shelfmark": "MF 00005/4",
+   "folios": 107,
+   "range": "51پ تا 54ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "17 رمضان 1287ق",
+   "incipit_text": "وکیفیة ذکر یا حی یا قیوم اربعین مرة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870287",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870287,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870287",
+    "project": "MF 00005",
+    "title": "Prayers",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 51v-54r",
+    "layout": "1 column, 15-17 lines per page",
+    "script": "Naskh",
+    "date": "17 Ramaḍān 1287 AH",
+    "year": 1870,
+    "part_notes": "<p>Colophons, fol. 49v, 51r</p>",
+    "notes": "<p>Notes, prayers, and excerpts in Arabic and (Arabi) Malayalam, including a note dated 1973 CE, front and rear flyleaves, fol. 56v-58r, 66v-91v, 97rv</p>",
+    "genres": [
+     "Prayers",
+     "Prayer books",
+     "Commentaries",
+     "Tafsīr",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[دعاها]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00005/5",
+   "folios": 107,
+   "range": "58پ تا 63ر",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "اللهم انی اسئلک بحرمة سیدنا جبریل علیه السلام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870287",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870287,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870287",
+    "project": "MF 00005",
+    "title": "Prayers",
+    "title_ns": "احزاب الايام السبعة",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 58v-63r",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes, prayers, and excerpts in Arabic and (Arabi) Malayalam, including a note dated 1973 CE, front and rear flyleaves, fol. 56v-58r, 66v-91v, 97rv</p>",
+    "genres": [
+     "Prayers",
+     "Prayer books",
+     "Commentaries",
+     "Tafsīr",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "احزاب الایام السبعة",
+    "language": "عربی",
+    "transliteration": "prayers",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00005/6",
+   "folios": 107,
+   "range": "92پ تا 106پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله علی نفسی ودینی واهلی ومالی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870287",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870287,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870287",
+    "project": "MF 00005",
+    "title": "Prayers",
+    "contributors": [
+     {
+      "name": "Ibn Mashīsh, ʻAbd al-Salām, 1163?-1225?",
+      "viaf": "https://viaf.org/viaf/90060156",
+      "lc": "https://id.loc.gov/authorities/names/n80165574"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 92v-106v",
+    "layout": "1 column, 11-22 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes, prayers, and excerpts in Arabic and (Arabi) Malayalam, including a note dated 1973 CE, front and rear flyleaves, fol. 56v-58r, 66v-91v, 97rv</p>",
+    "genres": [
+     "Prayers",
+     "Prayer books",
+     "Commentaries",
+     "Tafsīr",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[دعاها]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00006/1",
+   "folios": 7,
+   "range": "1ر تا 3پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "سلاما صب قیوم علی من حفه قوم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870288",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870288,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870288",
+    "project": "MF 00006",
+    "title": "Poem on the Naqshabandīyah",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-3v",
+    "layout": "1-2 column(s), 15-17 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[منظومه‌ای دربارۀ طریقت نقشبندیه]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00006/2",
+   "folios": 7,
+   "range": "4ر تا 7پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "قفا حبر ایمرثیة ببسم الله بدئیة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870288",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870288,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870288",
+    "project": "MF 00006",
+    "title": "Lament",
+    "title_ns": "مرثية لشيخ النقشبندية",
+    "alternate_titles": [
+     "Marthiyah"
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 4r-7v",
+    "layout": "1-2 column(s), 15-17 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Incipit on fol. 5r</p>",
+    "genres": [
+     "Poems",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مرثیة لشیخ النقشبندیة",
+    "language": "عربی",
+    "transliteration": "lament",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00007",
+   "folios": 10,
+   "range": "2ر تا 9ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "یا قطب اهل الارض والخضرآء یا غوثهم فی صدمة البلوآء",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870289",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870289,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870289",
+    "project": "MF 00007",
+    "title": "al-Qaṣīdah al-quṭbīyah fī madḥ ghawth al-barīyah",
+    "title_ns": "القطبية",
+    "author": "Pāṅṅil Ahmad Kuṭṭi, Musliyār, 1888-1946",
+    "author_ns": "الأنور الملوي الپانجي",
+    "uniform_title": "Pāṅṅil Ahmad Kuṭṭi, Musliyār, 1888-1946. Qaṣīdah al-quṭbīyah fī madḥ ghawth al-barīyah",
+    "uniform_title_key": "11047",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الأنور الملوي الپانجي",
+      "name": "Pāṅṅil Ahmad Kuṭṭi, Musliyār, 1888-1946"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Jīlānī, ʻAbd al-Qādir, -1166",
+      "viaf": "https://viaf.org/viaf/71359982",
+      "lc": "https://id.loc.gov/authorities/names/n90650670"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2r-9r",
+    "layout": "1 column, 13-16 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Poem in praise of al-Jīlānī</p>",
+    "genres": [
+     "Poems",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "القطبیة",
+    "author_name": "الأنور الملوی الپانجی",
+    "language": "عربی",
+    "transliteration": "al-qaṣīda-l quṭbīya fī madḥ ġawṯ-il barīya",
+    "key": "vhmml:11047",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MF 00008",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870290",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870290,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870290",
+    "project": "MF 00008",
+    "languages": [
+     "Arabic",
+     "Malayalam",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00011",
+   "pages": 34,
+   "range": "3–19",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "الحمد لله العلی العظیم الولی مولی القطب ذی الجلال والاکرام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870291",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870291,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870291",
+    "project": "MF 00011",
+    "title": "Mawlid al-Quṭb Uways al-Qaranī",
+    "title_ns": "مولد القطب اويس القرني",
+    "contributors": [
+     {
+      "type": "Dedicatee",
+      "name": "Uways al-Qaranī, active 7th century",
+      "viaf": "https://viaf.org/viaf/54948160",
+      "lc": "https://id.loc.gov/authorities/names/n84152945"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-19",
+    "layout": "1-2 column(s), 18 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Nativity of Uways al-Qaranī</p>",
+    "part_notes": "<p>Copied by اڹين كڊ&nbsp;بن حسن. Colophon, page 19</p>",
+    "genres": [
+     "Hagiographies",
+     "Poems",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مولد القطب اویس القرنی",
+    "language": "عربی",
+    "transliteration": "mawlid-ul quṭb uways-il qaranī",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00013",
+   "pages": 28,
+   "range": "3–26",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "1943م",
+   "incipit_text": "سبحان من ابدع نور حبیبه ونجیه المصطفی محمد صلی الله علیه وسلم قبل خلق ادم علیه السلام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870293",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870293,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870293",
+    "project": "MF 00013",
+    "title": "Nativity of the rightly guided caliphs",
+    "title_ns": "اربعة الخلفاء",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-26",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "date": "6 Shaʻbān 1362 AH; 23 Karkkaṭakaṃ 1118 Kollam Era",
+    "year": 1943,
+    "part_notes": "<p>Copied by كي اڹينكڊ كاڔگاڊ. Colophon in Arabi Malayalam, page 26</p>",
+    "genres": [
+     "Hagiographies",
+     "Sīrah literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "اربعة الخلفاء",
+    "language": "عربی",
+    "transliteration": "nativity of ṯe riġtly guided caliphs",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00014",
+   "pages": 74,
+   "range": "13–53",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله المفیض النعم الواحد المعبود المعروف بالقدم قبل وجود الوجود",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870294",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870294,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870294",
+    "project": "MF 00014",
+    "title": "Nativity of Aḥmad al-Rifāʻī",
+    "title_ns": "مولد السيد احمد الكبير الرفاعى",
+    "alternate_titles": [
+     "Mawlid"
+    ],
+    "contributors": [
+     {
+      "type": "Dedicatee",
+      "name": "Rifāʻī, Aḥmad ibn ʻAlī, 1106?-1182",
+      "viaf": "https://viaf.org/viaf/262340247",
+      "lc": "https://id.loc.gov/authorities/names/n85306302"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 13-53",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes and calculations in Arabic and (Arabi) Malayalam, front and rear flyleaves</p>",
+    "genres": [
+     "Hagiographies",
+     "Poems",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مولد السید احمد الکبیر الرفاعی",
+    "language": "عربی",
+    "transliteration": "nativity of aḥmad-ur rifā‘ī",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/1",
+   "pages": 148,
+   "range": "3–8",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "اشتدی ازمة تنفرج قد اذن لیلک بالبلج",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "al-Munfarijah",
+    "title_ns": "المنفرجة",
+    "author": "Ibn al-Naḥwī, Yūsuf ibn Muḥammad, approximately 1041-1119 or 1120",
+    "author_ns": "ابن النحوي، يوسف بن محمد",
+    "author_viaf": "https://viaf.org/viaf/81959135",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90009387",
+    "uniform_title": "Ibn al-Naḥwī, Yūsuf ibn Muḥammad, approximately 1041-1119 or 1120. Munfarijah",
+    "uniform_title_key": "2954",
+    "uniform_title_viaf": "https://viaf.org/viaf/2284149198212774940005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2017038467",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن النحوي، يوسف بن محمد",
+      "name": "Ibn al-Naḥwī, Yūsuf ibn Muḥammad, approximately 1041-1119 or 1120",
+      "viaf": "https://viaf.org/viaf/81959135",
+      "lc": "https://id.loc.gov/authorities/names/nr90009387"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-8",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Poem of relief</p>",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-qasidat-ul-munfarija-v25-655",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/2",
+   "pages": 148,
+   "range": "9–21",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "صبرا یا نفس علی الحرج",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "Expansion of Ibn al-Naḥwī's poem al-Munfarijah",
+    "title_ns": "المنفرج",
+    "alternate_titles": [
+     "Takhmīs al-Munfarijah"
+    ],
+    "contributors": [
+     {
+      "name": "Ibn al-Naḥwī, Yūsuf ibn Muḥammad, approximately 1041-1119 or 1120",
+      "viaf": "https://viaf.org/viaf/81959135",
+      "lc": "https://id.loc.gov/authorities/names/nr90009387"
+     },
+     {
+      "type": "Attributed name",
+      "name": "Qurashī, Muḥammad ibn Aḥmad, Abū ʻAbd Allāh, 1150-1203"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 9-21",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "المنفرج",
+    "language": "عربی",
+    "transliteration": "expansion of ibn-un naḥwī’s poem-il munfarija",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/3",
+   "pages": 148,
+   "range": "22–26",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الذاکر لنفسه بنفسه قبل ذکر الذاکرین الذاکر لنفسه بنفسه علی السن الخلائق اجمعین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "Sharḥ al-abyāt al-mushkilah li-Ibn ʻArabī",
+    "title_ns": "شرح الأبيات المشكلة لابن عربي",
+    "alternate_titles": [
+     "Commentary on a poem of Ibn al-ʻArabī"
+    ],
+    "author": "Bāʻashan, Aḥmad ibn ʻAbd al-Qādir al-Dawʻanī, -1642",
+    "author_ns": "باعشن، أحمد بن عبد القادر الدوعني",
+    "author_viaf": "https://viaf.org/viaf/54034438",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94040432",
+    "uniform_title": "Bāʻashan, Aḥmad ibn ʻAbd al-Qādir. Sharḥ al-abyāt al-mushkilah li-Ibn ʻArabī",
+    "uniform_title_key": "11048",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "باعشن، أحمد بن عبد القادر الدوعني",
+      "name": "Bāʻashan, Aḥmad ibn ʻAbd al-Qādir al-Dawʻanī, -1642",
+      "viaf": "https://viaf.org/viaf/54034438",
+      "lc": "https://id.loc.gov/authorities/names/nr94040432"
+     },
+     {
+      "name": "Ibn al-ʻArabī, 1165-1240",
+      "viaf": "https://viaf.org/viaf/95223177",
+      "lc": "https://id.loc.gov/authorities/names/n50082069"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 22-26",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "شرح الأبیات المشکلة لابن عربی",
+    "author_name": "باعشن، أحمد بن عبد القادر الدوعنی",
+    "language": "عربی",
+    "transliteration": "šarḥ-ul abyāt-il muškila li-ibn ‘arabī",
+    "key": "vhmml:11048",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/4",
+   "pages": 148,
+   "range": "28–32",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الف الالف نظام مدح اعلی العال عال",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "Allafa al-alif",
+    "title_ns": "الف الالف",
+    "author": "Qāhirī, ʻUmar Walī Allāh ibn ʻAbd al-Qādir, 1748 or 1749-1801 or 1802",
+    "author_ns": "القاهري، عمر ولي الله بن عبد القادر",
+    "uniform_title": "Qāhirī, ʻUmar Walī Allāh ibn ʻAbd al-Qādir, 1748 or 1749-1801 or 1802. Allafa al-alif",
+    "uniform_title_key": "11049",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القاهري، عمر ولي الله بن عبد القادر",
+      "name": "Qāhirī, ʻUmar Walī Allāh ibn ʻAbd al-Qādir, 1748 or 1749-1801 or 1802"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 28-32",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Poem in praise of the Prophet</p>",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الف الالف",
+    "author_name": "القاهری، عمر ولی الله بن عبد القادر",
+    "language": "عربی",
+    "transliteration": "allafa-l alif",
+    "key": "vhmml:11049",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/5",
+   "pages": 148,
+   "range": "36–59",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الذی نزل القرأن علی عبده لیکون للعالمین نذیرا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "Anwār al-tanzīl wa-asrār al-taʼwīl. al-Fātiḥah 1",
+    "title_ns": "انوار التنزيل واسرار التأويل",
+    "alternate_titles": [
+     "Commentary on the Qurʼan"
+    ],
+    "author": "Bayḍāwī, ʻAbd Allāh ibn ʻUmar, -1286?",
+    "author_ns": "البيضاوي، عبد الله بن عمر",
+    "author_viaf": "https://viaf.org/viaf/44541329",
+    "author_lc": "https://id.loc.gov/authorities/names/n82085851",
+    "uniform_title": "Bayḍāwī, ʻAbd Allāh ibn ʻUmar, -1286? Anwār al-tanzīl wa-asrār al-taʼwīl",
+    "uniform_title_key": "1201",
+    "uniform_title_viaf": "https://viaf.org/viaf/180758944",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n98952101",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "البيضاوي، عبد الله بن عمر",
+      "name": "Bayḍāwī, ʻAbd Allāh ibn ʻUmar, -1286?",
+      "viaf": "https://viaf.org/viaf/44541329",
+      "lc": "https://id.loc.gov/authorities/names/n82085851"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 36-59",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "anwar-ut-tanzil-wa-asrar-ut-tawil-v5-241",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/6",
+   "pages": 148,
+   "range": "60–73",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله رب العالمین وصلی الله علی سیدنا محمد واله وصجبه اجمعین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "al-Tibyān fī ādāb ḥamalat al-Qurʼān. Selections",
+    "title_ns": "التبيان في آداب حملة القرآن",
+    "author": "Nawawī, Yaḥyá ibn Sharaf, 1233-1277",
+    "author_ns": "النووي، يحيى بن شرف",
+    "author_viaf": "https://viaf.org/viaf/90059668",
+    "author_lc": "https://id.loc.gov/authorities/names/n82009538",
+    "uniform_title": "Nawawī, 1233-1277. Tibyān fī ādāb ḥamalat al-Qurʼān",
+    "uniform_title_key": "6486",
+    "uniform_title_viaf": "https://viaf.org/viaf/309280306",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2022018974",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "النووي، يحيى بن شرف",
+      "name": "Nawawī, Yaḥyá ibn Sharaf, 1233-1277",
+      "viaf": "https://viaf.org/viaf/90059668",
+      "lc": "https://id.loc.gov/authorities/names/n82009538"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 60-73",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Treatise on the Qurʼan</p>",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "at-tibyan-fi-adab-i-amalat-il-quran-v6-2209",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/7",
+   "pages": 148,
+   "range": "76–88",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله رب العالمین وصلی الله علی سیدنا محمد واله وصحبه اجمعین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "al-Mufīd fī ʻilm al-tajwīd",
+    "title_ns": "المفيد في علم التجويد",
+    "author": "Tūnī, al-Ḥasan ibn Shujāʻ, active 15th century",
+    "author_ns": "التوني، الحسن بن شجاع",
+    "uniform_title": "Tūnī, al-Ḥasan ibn Shujāʻ, active 15th century. Mufīd fī ʻilm al-tajwīd",
+    "uniform_title_key": "11050",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "التوني، الحسن بن شجاع",
+      "name": "Tūnī, al-Ḥasan ibn Shujāʻ, active 15th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 76-88",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Treatise on Qurʼan recitation</p>",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-mufid-fi-ilm-it-tajwid-v30-1979",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MF 00015/8",
+   "pages": 148,
+   "range": "92–148",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله رب العالمین الذی افتتح بالحمد کتابه واجزل لمن جوده وعمل به ثوابه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870295",
+    "project": "MF 00015",
+    "title": "al-Daqāʼiq al-muḥkamah fī sharḥ al-Muqaddimah",
+    "title_ns": "الدقائق المحكمة في شرح المقدمة",
+    "alternate_titles": [
+     "Commentary on Ibn al-Jazarī's poem al-Muqaddimah"
+    ],
+    "author": "Anṣārī, Zakarīyā ibn Muḥammad, approximately 1423-approximately 1520",
+    "author_ns": "الأنصاري، زكريا بن محمد",
+    "author_viaf": "https://viaf.org/viaf/100328821",
+    "author_lc": "https://id.loc.gov/authorities/names/n85197808",
+    "uniform_title": "Anṣārī, Zakarīyā ibn Muḥammad, approximately 1423-approximately 1520. Daqāʼiq al-muḥkamah fī sharḥ al-Muqaddimah",
+    "uniform_title_key": "1974",
+    "uniform_title_viaf": "https://viaf.org/viaf/8611151353549452720002",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2017073199",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الأنصاري، زكريا بن محمد",
+      "name": "Anṣārī, Zakarīyā ibn Muḥammad, approximately 1423-approximately 1520",
+      "viaf": "https://viaf.org/viaf/100328821",
+      "lc": "https://id.loc.gov/authorities/names/n85197808"
+     },
+     {
+      "name": "Ibn al-Jazarī, Muḥammad ibn Muḥammad, 1350-1429",
+      "viaf": "https://viaf.org/viaf/90074237",
+      "lc": "https://id.loc.gov/authorities/names/n81008266"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 92-148",
+    "layout": "1-2 column(s), 8-16 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Notes and excerpts, pages 9, 26, 35; seal from the Qurʼan of ʻUthmān ibn ʻAffān, page 89</p>",
+    "genres": [
+     "Poems",
+     "Commentaries",
+     "Taṣawwuf",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "ad-daqaiq-ul-mukama-fi-s-il-muqaddama-v14-2038",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MF 00016",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/870296",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 870296,
+    "url": "https://w3id.org/vhmml/readingRoom/view/870296",
+    "project": "MF 00016",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00009",
+   "pages": 436,
+   "range": "2–436",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "12 صفر 1281ق",
+   "incipit_text": "الحمد لله رب العالمین بجمیع محامده علی ما اسبغ من جمیل عوائده",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878176",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878176,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878176",
+    "project": "MF 00009",
+    "title": "al-Fawāʼid fī al-ṣilāt wa-al-ʻawāʼid",
+    "title_ns": "الفوائد والصلات والعوائد",
+    "author": "Zabīdī, Aḥmad ibn Aḥmad, 1409?-1488",
+    "author_ns": "الزبيدي، أحمد بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/31844971",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90005463",
+    "uniform_title": "Zabīdī, Aḥmad ibn Aḥmad, 1409?-1488. Fawāʼid fī al-ṣilāt wa-al-ʻawāʼid",
+    "uniform_title_key": "6761",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الزبيدي، أحمد بن أحمد",
+      "name": "Zabīdī, Aḥmad ibn Aḥmad, 1409?-1488",
+      "viaf": "https://viaf.org/viaf/31844971",
+      "lc": "https://id.loc.gov/authorities/names/nr90005463"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-436",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "date": "12 Ṣafar 1281 AH",
+    "year": 1864,
+    "item_notes": "<p>Prayers and protective charms</p>",
+    "part_notes": "<p>Copied by عبد ربه بن رجح. Colophon in Arabic and Arabi Malayalam, page 436</p>",
+    "genres": [
+     "Prayers",
+     "Magical texts"
+    ],
+    "acknowledgments": "In collaboration with Malaibar Foundation for Research and Development, Kaithappoyil, India. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-fawaid-wa-s-salat-wa-l-awaid-v24-1181",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MF 00010",
+   "pages": 356,
+   "range": "10–348",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الذی ابتدع ما صنع فابدع فی الاحسان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878177",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878177,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878177",
+    "project": "MF 00010",
+    "title": "Miscellany",
+    "contributors": [
+     {
+      "name": "Ibn al-Muqrī, Ismāʻīl ibn Abī Bakr, 1354-1433 or 1434",
+      "viaf": "https://viaf.org/viaf/88091445",
+      "lc": "https://id.loc.gov/authorities/names/n89612743"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Nāṣir Aḥmad ibn Ismāʻīl, Sultan of Yemen, -1424",
+      "viaf": "https://viaf.org/viaf/71167198602667631178",
+      "lc": "https://id.loc.gov/authorities/names/no2022149066"
+     },
+     {
+      "name": "Baghdādī, Muḥammad ibn Abī Bakr, -1263 or 1264",
+      "viaf": "https://viaf.org/viaf/51575810",
+      "lc": "https://id.loc.gov/authorities/names/nr94040446"
+     },
+     {
+      "name": "Kaʻb ibn Zuhayr, active 7th century",
+      "viaf": "https://viaf.org/viaf/37708375",
+      "lc": "https://id.loc.gov/authorities/names/n82164746"
+     },
+     {
+      "name": "Būṣīrī, Sharaf al-Dīn Muḥammad ibn Saʻīd, 1213?-1296?",
+      "viaf": "https://viaf.org/viaf/90042754",
+      "lc": "https://id.loc.gov/authorities/names/n82047089"
+     },
+     {
+      "name": "Muʻabbirī al-Malībārī, Zayn al-Dīn ibn ʻAlī, 1467 or 1468-1521 or 1522",
+      "viaf": "https://viaf.org/viaf/280240100",
+      "lc": "https://id.loc.gov/authorities/names/n92052189"
+     },
+     {
+      "name": "Bustī, ʻAlī ibn Muḥammad, -1010",
+      "viaf": "https://viaf.org/viaf/74241765",
+      "lc": "https://id.loc.gov/authorities/names/n88205224"
+     },
+     {
+      "name": "Ūshī, ʻAlī ibn ʻUthmān, active 12th century",
+      "viaf": "https://viaf.org/viaf/248332565",
+      "lc": "https://id.loc.gov/authorities/names/nr91044590"
+     },
+     {
+      "name": "Yāfiʻī, ʻAbd Allāh ibn Asʻad, -1367",
+      "viaf": "https://viaf.org/viaf/102404336",
+      "lc": "https://id.loc.gov/authorities/names/n85155742"
+     },
+     {
+      "name": "Ibn al-Naḥwī, Yūsuf ibn Muḥammad, approximately 1041-1119 or 1120",
+      "viaf": "https://viaf.org/viaf/81959135",
+      "lc": "https://id.loc.gov/authorities/names/nr90009387"
+     },
+     {
+      "name": "Abzarī, Asʻad ibn Naṣr, ʻAmīd al-Dīn, -1227"
+     },
+     {
+      "name": "Kālīkūtī, Muḥammad ibn ʻAbd al-ʻAzīz, -1616",
+      "viaf": "https://viaf.org/viaf/3879273",
+      "lc": "https://id.loc.gov/authorities/names/n84144966"
+     },
+     {
+      "type": "Attributed name",
+      "name": "Qurashī, Muḥammad ibn Aḥmad, Abū ʻAbd Allāh, 1150-1203"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 10-348",
+    "layout": "1-2 column(s), 6-34 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Includes abjad numerals, page 111; story concerning Jesus, pages 251-256; forty hadith on the poor, pages 331-336; miscellaneous notes, poems, and prayers throughout</p>",
+    "part_notes": "<p>Copied by ابراهيم and محمد بن علي. Colophons, pages 227, 318</p>",
+    "notes": "<p>Notes and fragments tipped in</p>",
+    "genres": [
+     "Commentaries",
+     "Poems",
+     "Taṣawwuf",
+     "Hadith",
+     "Adab literature",
+     "Apocrypha",
+     "Prayers"
+    ],
+    "acknowledgments": "In collaboration with Malaibar Foundation for Research and Development, Kaithappoyil, India. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[جُنگ]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00020",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878178",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878178,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878178",
+    "project": "MF 00020",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>",
+    "acknowledgments": "In collaboration with Malaibar Foundation for Research and Development, Kaithappoyil, India"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00023",
+   "pages": 58,
+   "range": "1–58",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878179",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878179,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878179",
+    "project": "MF 00023",
+    "title": "Homilies",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-58",
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Sermons",
+     "Homiliaries"
+    ],
+    "acknowledgments": "In collaboration with Malaibar Foundation for Research and Development, Kaithappoyil, India. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[موعظه‌ها]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00024",
+   "pages": 28,
+   "range": "7–26",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/878180",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 878180,
+    "url": "https://w3id.org/vhmml/readingRoom/view/878180",
+    "project": "MF 00024",
+    "title": "Grammatical commentary on Ibn al-Wardī's poem al-Tuḥfah al-Wardīyah",
+    "title_ns": "تحفة الوردية",
+    "contributors": [
+     {
+      "name": "Ibn al-Wardī, Zayn al-Dīn ʻUmar ibn al-Muẓaffar, -1349",
+      "viaf": "https://viaf.org/viaf/81959174",
+      "lc": "https://id.loc.gov/authorities/names/n88250340"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-26",
+    "layout": "1 column, 12-15 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes in Arabic and Malayalam, front and rear flyleaves</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "In collaboration with Malaibar Foundation for Research and Development, Kaithappoyil, India. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "at-tufat-ul-wardiya-v7-1126",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "MF 00037",
+   "pages": 632,
+   "range": "4–614",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880112",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880112,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880112",
+    "project": "MF 00037",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-614",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Concluding prayers, pages 614-622</p>",
+    "notes": "<p>Printed fragment of the Qurʼan tipped in</p>",
+    "genres": [
+     "Qurʼans",
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MF 00039",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881073",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881073,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881073",
+    "project": "MF 00039",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00041",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881075",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881075,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881075",
+    "project": "MF 00041",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00042",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881076",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881076,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881076",
+    "project": "MF 00042",
+    "languages": [
+     "Arabic",
+     "Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00044",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881078",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881078,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881078",
+    "project": "MF 00044",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata. Safīnah format</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MF 00045",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881826",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881826,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881826",
+    "project": "MF 00045",
+    "languages": [
+     "Arabic",
+     "Arabi Malayalam"
+    ],
+    "notes": "<p>This is an uncataloged stub record with provisional metadata.</p>"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  }
+ ]
+}

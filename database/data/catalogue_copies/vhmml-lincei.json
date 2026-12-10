@@ -1,0 +1,1944 @@
+{
+ "step": "14.639",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "it-rome-lincei-corsiniana",
+  "name": "کتابخانۀ آکادمی لینچی و کورسینیانا",
+  "city": "رم",
+  "country": "ایتالیا",
+  "full_name": "کتابخانۀ آکادمی ملی لینچی و کورسینیانا، رم"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS Or. 301",
+   "folios": 148,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144505",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144505,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144505",
+    "shelfmark": "MS Or. 301",
+    "project": "ZMT 01700",
+    "title_ns": "صفة جزيرة العرب",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "صفة جزیرة العرب",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 302",
+   "folios": 136,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144506",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144506,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144506",
+    "shelfmark": "MS Or. 302",
+    "project": "ZMT 01701",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 303",
+   "folios": 66,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144507",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144507,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144507",
+    "shelfmark": "MS Or. 303",
+    "project": "ZMT 01702",
+    "title": "Abridgement of Ibn al-Murtaḍá's treatises al-Baḥr al-zakhkhār and al-Ghayth al-midrār",
+    "title_ns": "تعليقة موسومة بالانهار المتفجرة من شأبيب الغيث المدرار واناهيب البخر الزخار",
+    "contributors": [
+     {
+      "name": "Ibn al-Murtaḍá, Aḥmad ibn Yaḥyá, al-Mahdī li-Dīn Allāh, 1363-1437",
+      "viaf": "https://viaf.org/viaf/45526155",
+      "lc": "https://id.loc.gov/authorities/names/n84077364"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "تعلیقة موسومة بالانهار المتفجرة من شأبیب الغیث المدرار واناهیب البخر الزخار",
+    "language": "عربی",
+    "transliteration": "abridgement of ibn-ul murtaḍá’s treatises-il baḥr-iz zaxxār and-il ġayṯ-il midrār",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 304",
+   "folios": 168,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144508",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144508,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144508",
+    "shelfmark": "MS Or. 304",
+    "project": "ZMT 01703",
+    "title": "ʻIddat al-akyās fī sharḥ maʻānī al-Asās",
+    "title_ns": "عدة الاكياس المنتزع من شفاء صدور الناس في شرح معاني الاساس",
+    "alternate_titles": [
+     "Abridged commentary on al-Manṣūr billāh's treatise al-Asās"
+    ],
+    "author": "Sharafī, Aḥmad ibn Muḥammad ibn Ṣalāḥ, 1567 or 1568-1646",
+    "author_ns": "أحمد بن محمد بن صلاح الشرفي",
+    "author_viaf": "https://viaf.org/viaf/77619602",
+    "author_lc": "https://id.loc.gov/authorities/names/n80120845",
+    "uniform_title": "Aḥmad ibn Muḥammad ibn Ṣalāḥ al-Sharafī, -1644? ʻIddat al-akyās fī sharḥ maʻānī al-Asās",
+    "uniform_title_key": "6736",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "أحمد بن محمد بن صلاح الشرفي",
+      "name": "Sharafī, Aḥmad ibn Muḥammad ibn Ṣalāḥ, 1567 or 1568-1646",
+      "viaf": "https://viaf.org/viaf/77619602",
+      "lc": "https://id.loc.gov/authorities/names/n80120845"
+     },
+     {
+      "name": "Manṣūr billāh, al-Qāsim ibn Muḥammad ibn ʻAlī, 1559-1620",
+      "viaf": "https://viaf.org/viaf/44277754",
+      "lc": "https://id.loc.gov/authorities/names/n83066153"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "iddat-ul-akyas-v22-1136",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 305",
+   "folios": 162,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144509",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144509,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144509",
+    "shelfmark": "MS Or. 305",
+    "project": "ZMT 01704",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 306",
+   "folios": 6,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144510",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144510,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144510",
+    "shelfmark": "MS Or. 306",
+    "project": "ZMT 01705",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 307",
+   "folios": 299,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144511",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144511,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144511",
+    "shelfmark": "MS Or. 307",
+    "project": "ZMT 01706",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 308",
+   "folios": 131,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144512",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144512,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144512",
+    "shelfmark": "MS Or. 308",
+    "project": "ZMT 01707",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 309",
+   "folios": 238,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144513",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144513,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144513",
+    "shelfmark": "MS Or. 309",
+    "project": "ZMT 01708",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 310",
+   "folios": 214,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144514",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144514,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144514",
+    "shelfmark": "MS Or. 310",
+    "project": "ZMT 01709",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 311",
+   "folios": 276,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144515",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144515,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144515",
+    "shelfmark": "MS Or. 311",
+    "project": "ZMT 01710",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 312",
+   "folios": 208,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144516",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144516,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144516",
+    "shelfmark": "MS Or. 312",
+    "project": "ZMT 01711",
+    "title_ns": "الظهور المشرقة والنفحات العقبة",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "الظهور المشرقة والنفحات العقبة",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 313",
+   "folios": 162,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144517",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144517,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144517",
+    "shelfmark": "MS Or. 313",
+    "project": "ZMT 01712",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 314",
+   "folios": 168,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144518",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144518,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144518",
+    "shelfmark": "MS Or. 314",
+    "project": "ZMT 01713",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 315",
+   "folios": 200,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144519",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144519,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144519",
+    "shelfmark": "MS Or. 315",
+    "project": "ZMT 01714",
+    "title_ns": "بغية المريد وانس الفريد الى معرفة انساب الأئمة الاعلام والسادة الكرام ذرية السيد الجليل على بن محمد بن علي بن الرشيد",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "بغیة المرید وانس الفرید الی معرفة انساب الأئمة الاعلام والسادة الکرام ذریة السید الجلیل علی بن محمد بن علی بن الرشید",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 316",
+   "folios": 95,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144520",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144520,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144520",
+    "shelfmark": "MS Or. 316",
+    "project": "ZMT 01715",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 317",
+   "folios": 229,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144521",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144521,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144521",
+    "shelfmark": "MS Or. 317",
+    "project": "ZMT 01716",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 318",
+   "folios": 230,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144522",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144522,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144522",
+    "shelfmark": "MS Or. 318",
+    "project": "ZMT 01717",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 319",
+   "folios": 202,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144523",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144523,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144523",
+    "shelfmark": "MS Or. 319",
+    "project": "ZMT 01718",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 320",
+   "folios": 168,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144524",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144524,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144524",
+    "shelfmark": "MS Or. 320",
+    "project": "ZMT 01719",
+    "title": "al-Majmūʻ fī al-Muḥīṭ bi-al-taklīf",
+    "title_ns": "المجموع في المحيط بالتكليف",
+    "alternate_titles": [
+     "Treatise on human responsibility"
+    ],
+    "author": "ʻAbd al-Jabbār ibn Aḥmad al-Asadābādī, -1025",
+    "author_ns": "عبد الجبار بن أحمد الأسدابادي",
+    "author_viaf": "https://viaf.org/viaf/69321697",
+    "author_lc": "https://id.loc.gov/authorities/names/n50058286",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد الجبار بن أحمد الأسدابادي",
+      "name": "ʻAbd al-Jabbār ibn Aḥmad al-Asadābādī, -1025",
+      "viaf": "https://viaf.org/viaf/69321697",
+      "lc": "https://id.loc.gov/authorities/names/n50058286"
+     },
+     {
+      "type": "Editor",
+      "name": "Ibn Mattawayh, al-Ḥasan ibn Aḥmad, active 11th century",
+      "viaf": "https://viaf.org/viaf/59395120",
+      "lc": "https://id.loc.gov/authorities/names/no2019160246"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "al-majmu-fi-l-muit-bi-t-taklif-v28-593",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 321",
+   "folios": 87,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144525",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144525,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144525",
+    "shelfmark": "MS Or. 321",
+    "project": "ZMT 01720",
+    "title": "al-Mufaṣṣal fī ṣanʻat al-iʻrāb",
+    "title_ns": "المفصل في علم الاعراب",
+    "alternate_titles": [
+     "Arabic grammar"
+    ],
+    "author": "Zamakhsharī, Maḥmūd ibn ʻUmar, 1075-1144",
+    "author_viaf": "https://viaf.org/viaf/90071384",
+    "author_lc": "https://id.loc.gov/authorities/names/n81048213",
+    "uniform_title": "Zamakhsharī, Maḥmūd ibn ʻUmar, 1075-1144. Mufaṣṣal",
+    "uniform_title_key": "2106",
+    "uniform_title_viaf": "https://viaf.org/viaf/179440057",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84016710",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Zamakhsharī, Maḥmūd ibn ʻUmar, 1075-1144",
+      "viaf": "https://viaf.org/viaf/90071384",
+      "lc": "https://id.loc.gov/authorities/names/n81048213"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "المفصل فی علم الاعراب",
+    "author_name": "Zamakhsharī, Maḥmūd ibn ʻUmar, 1075-1144",
+    "language": "عربی",
+    "transliteration": "al-mufaṣṣal fī ṣan‘at-ul i‘rāb",
+    "key": "vhmml:2106",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 322",
+   "folios": 51,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144526",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144526,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144526",
+    "shelfmark": "MS Or. 322",
+    "project": "ZMT 01721",
+    "title_ns": "الجزء الثامن من الاكليل وهو كتاب محافد اليمن وقصورها ومساندها ودفائنها ومراثي حميار والقبوريات وشعر علقمة بن ذي جدن",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "الجزء الثامن من الاکلیل وهو کتاب محافد الیمن وقصورها ومساندها ودفائنها ومراثی حمیار والقبوریات وشعر علقمة بن ذی جدن",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 323",
+   "folios": 40,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144527",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144527,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144527",
+    "shelfmark": "MS Or. 323",
+    "project": "ZMT 01722",
+    "title_ns": "الجزء العاشر من كتاب الاكليل وهو في معارف همدان وانسابها وعيون اخبارها",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "الجزء العاشر من کتاب الاکلیل وهو فی معارف همدان وانسابها وعیون اخبارها",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 324",
+   "folios": 28,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144528",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144528,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144528",
+    "shelfmark": "MS Or. 324",
+    "project": "ZMT 01723",
+    "title": "Ṭurfat al-aṣḥāb fī maʻrifat al-ansāb",
+    "title_ns": "كتاب طرفة الاصحاب في معرفة الانساب",
+    "alternate_titles": [
+     "Treatise on genealogy"
+    ],
+    "author": "ʻUmar ibn Yūsuf, Sultan of Yemen, -1296",
+    "author_ns": "عمر بن يوسف",
+    "author_viaf": "https://viaf.org/viaf/120131685",
+    "author_lc": "https://id.loc.gov/authorities/names/n90692954",
+    "uniform_title": "ʻUmar ibn Yūsuf, Sultan of Yemen, -1296. Ṭurfat al-aṣḥāb fī maʻrifat al-ansāb",
+    "uniform_title_key": "6708",
+    "uniform_title_viaf": "https://viaf.org/viaf/7938166110515686100003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022098419",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عمر بن يوسف",
+      "name": "ʻUmar ibn Yūsuf, Sultan of Yemen, -1296",
+      "viaf": "https://viaf.org/viaf/120131685",
+      "lc": "https://id.loc.gov/authorities/names/n90692954"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "turfat-ul-asab-fi-marifat-il-ansab-v22-391",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 325",
+   "folios": 22,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144529",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144529,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144529",
+    "shelfmark": "MS Or. 325",
+    "project": "ZMT 01724",
+    "title": "Aqrāṭ al-dhahab fī al-mufākharah bayn al-Rawḍah wa-Biʼr al-ʻAzab wa-mā inḍāfa ilayhimā min tilk al-manāzih al-nukhab",
+    "title_ns": "اقراط الذهب في المفاخرة بين الروضة وبئر العزب",
+    "alternate_titles": [
+     "Rhetorical contest among the gardens of Ṣanʻāʼ"
+    ],
+    "author": "Wazīr, ʻAbd Allāh ibn ʻAlī, 1664-1735?",
+    "author_ns": "الوزير، عبد الله بن علي",
+    "author_viaf": "https://viaf.org/viaf/43292803",
+    "author_lc": "https://id.loc.gov/authorities/names/n85275931",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الوزير، عبد الله بن علي",
+      "name": "Wazīr, ʻAbd Allāh ibn ʻAlī, 1664-1735?",
+      "viaf": "https://viaf.org/viaf/43292803",
+      "lc": "https://id.loc.gov/authorities/names/n85275931"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "اقراط-الذهب-فی-المفاخرة-بین-الروضة-وبیر-العزب-73114",
+    "method": "title_author",
+    "via_copy": "uk-london-soas|MS 40911/2"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 326",
+   "folios": 18,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144530",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144530,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144530",
+    "shelfmark": "MS Or. 326",
+    "project": "ZMT 01725",
+    "title_ns": "توقيم عجيب يمن",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "توقیم عجیب یمن",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 327",
+   "folios": 84,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144531",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144531,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144531",
+    "shelfmark": "MS Or. 327",
+    "project": "ZMT 01726",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 328",
+   "folios": 53,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144532",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144532,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144532",
+    "shelfmark": "MS Or. 328",
+    "project": "ZMT 01727",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 329",
+   "folios": 167,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144533",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144533,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144533",
+    "shelfmark": "MS Or. 329",
+    "project": "ZMT 01728",
+    "title_ns": "الاجوبة المفيدة على السؤالات الحميدة",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "الاجوبة المفیدة علی السؤالات الحمیدة",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 330",
+   "folios": 184,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144534",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144534,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144534",
+    "shelfmark": "MS Or. 330",
+    "project": "ZMT 01729",
+    "title": "Fatḥ al-Muʻīn bi-sharḥ Qurrat al-ʻayn bi-muhimmāt al-dīn",
+    "title_ns": "فتح المعين شرح قرة العين",
+    "alternate_titles": [
+     "Commentary on his own treatise Qurrat al-ʻayn"
+    ],
+    "author": "Malībārī, Zayn al-Dīn Ahṃad ibn Muḥammad al-Ghazālī, active 1575",
+    "author_ns": "المليباري، زين الدين بن عبد العزيز",
+    "author_viaf": "https://viaf.org/viaf/13756269",
+    "author_lc": "https://id.loc.gov/authorities/names/n85230477",
+    "uniform_title": "Malībārī, Zayn al-Dīn ibn ʻAbd al-ʻAzīz. Fatḥ al-muʻīn",
+    "uniform_title_key": "6116",
+    "uniform_title_viaf": "https://viaf.org/viaf/184857042",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2008084177",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المليباري، زين الدين بن عبد العزيز",
+      "name": "Malībārī, Zayn al-Dīn Ahṃad ibn Muḥammad al-Ghazālī, active 1575",
+      "viaf": "https://viaf.org/viaf/13756269",
+      "lc": "https://id.loc.gov/authorities/names/n85230477"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "fat-ul-muin-bi-s-i-qurra-tul-ayn-bi-muhimmat-id-din-v23-1140",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 331",
+   "folios": 34,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144535",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144535,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144535",
+    "shelfmark": "MS Or. 331",
+    "project": "ZMT 01730",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 332",
+   "folios": 174,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144536",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144536,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144536",
+    "shelfmark": "MS Or. 332",
+    "project": "ZMT 01731",
+    "title_ns": "كتاب الرد على الجبرية القدرية فيما تعلقوا به من متشابه آي القرآن الكريم",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "genres": [
+     "Apologetic writings"
+    ],
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "کتاب الرد علی الجبریة القدریة فیما تعلقوا به من متشابه آی القرآن الکریم",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 333",
+   "folios": 291,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144537",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144537,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144537",
+    "shelfmark": "MS Or. 333",
+    "project": "ZMT 01732",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 334",
+   "folios": 247,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144538",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144538,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144538",
+    "shelfmark": "MS Or. 334",
+    "project": "ZMT 01733",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 335",
+   "folios": 258,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144539",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144539,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144539",
+    "shelfmark": "MS Or. 335",
+    "project": "ZMT 01734",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 336",
+   "folios": 159,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144540",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144540,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144540",
+    "shelfmark": "MS Or. 336",
+    "project": "ZMT 01735",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 337",
+   "folios": 123,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144541",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144541,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144541",
+    "shelfmark": "MS Or. 337",
+    "project": "ZMT 01736",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 338",
+   "folios": 16,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144542",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144542,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144542",
+    "shelfmark": "MS Or. 338",
+    "project": "ZMT 01737",
+    "title_ns": "التحف المخزونة والدرر المكنونة",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "التحف المخزونة والدرر المکنونة",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 339",
+   "folios": 150,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144543",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144543,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144543",
+    "shelfmark": "MS Or. 339",
+    "project": "ZMT 01738",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 340",
+   "folios": 130,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144544",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144544,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144544",
+    "shelfmark": "MS Or. 340",
+    "project": "ZMT 01739",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 341",
+   "folios": 154,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144545",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144545,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144545",
+    "shelfmark": "MS Or. 341",
+    "project": "ZMT 01740",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 342",
+   "folios": 150,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144546",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144546,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144546",
+    "shelfmark": "MS Or. 342",
+    "project": "ZMT 01741",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 343",
+   "folios": 71,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144547",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144547,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144547",
+    "shelfmark": "MS Or. 343",
+    "project": "ZMT 01742",
+    "title_ns": "المغني في البيطرة",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "المغنی-فی-البیطرة-73292",
+    "method": "title_only",
+    "via_record": "manuscript_8596"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 344",
+   "folios": 135,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144548",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144548,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144548",
+    "shelfmark": "MS Or. 344",
+    "project": "ZMT 01743",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 345",
+   "folios": 164,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144549",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144549,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144549",
+    "shelfmark": "MS Or. 345",
+    "project": "ZMT 01744",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 346",
+   "folios": 120,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144550",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144550,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144550",
+    "shelfmark": "MS Or. 346",
+    "project": "ZMT 01745",
+    "title": "al-Īḍāḥ sharḥ al-Miṣbāḥ",
+    "title_ns": "الايضاح على المصباح",
+    "alternate_titles": [
+     "Commentary on al-Raṣṣāṣ's treatise Miṣbāḥ al-ʻulūm"
+    ],
+    "author": "Ḥābis, Aḥmad ibn Yaḥyá al-Ṣaʻdī, -1651",
+    "author_ns": "الصعدي، أحمد بن يحيى",
+    "author_viaf": "https://viaf.org/viaf/97058223",
+    "author_lc": "https://id.loc.gov/authorities/names/n2012062424",
+    "uniform_title": "Ṣaʻdī, Aḥmad ibn Yaḥyá, -1651. Īḍāḥ sharḥ al-Miṣbāḥ",
+    "uniform_title_key": "6521",
+    "uniform_title_viaf": "https://viaf.org/viaf/1935165930961268530007",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022088866",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الصعدي، أحمد بن يحيى",
+      "name": "Ḥābis, Aḥmad ibn Yaḥyá al-Ṣaʻdī, -1651",
+      "viaf": "https://viaf.org/viaf/97058223",
+      "lc": "https://id.loc.gov/authorities/names/n2012062424"
+     },
+     {
+      "name": "Raṣṣāṣ, Aḥmad ibn al-Ḥasan, -1224",
+      "viaf": "https://id.loc.gov/authorities/names/no2022148970",
+      "lc": "https://id.loc.gov/authorities/names/no2022148970"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "الإیضاح-شرح-المصباح-104381",
+    "method": "override",
+    "via_record": "vhmml:166553"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 347",
+   "folios": 117,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144551",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144551,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144551",
+    "shelfmark": "MS Or. 347",
+    "project": "ZMT 01746",
+    "title_ns": "الفوائد المختصرة في مسائل من الشريعة المطهرة",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "al-fawaid-ul-muxtasara-fi-masail-in-min-as-sariat-il-mutahhara-v24-1109",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 348",
+   "folios": 123,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144552",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144552,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144552",
+    "shelfmark": "MS Or. 348",
+    "project": "ZMT 01747",
+    "title_ns": "بيغة القارئ المجيد من طلاب القرآن المجيد",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "بیغة القارئ المجید من طلاب القرآن المجید",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 349",
+   "folios": 92,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144553",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144553,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144553",
+    "shelfmark": "MS Or. 349",
+    "project": "ZMT 01748",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 350",
+   "folios": 97,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144554",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144554,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144554",
+    "shelfmark": "MS Or. 350",
+    "project": "ZMT 01749",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 351",
+   "folios": 147,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144555",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144555,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144555",
+    "shelfmark": "MS Or. 351",
+    "project": "ZMT 01750",
+    "title": "Bulūgh al-marām min adillat al-aḥkām",
+    "title_ns": "بلوغ المرام من ادلة الاحكام من احاديث سيد الانام",
+    "alternate_titles": [
+     "Treatise on hadith and law"
+    ],
+    "author": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+    "author_ns": "ابن حجر العسقلاني، أحمد بن علي",
+    "author_viaf": "https://viaf.org/viaf/71525784",
+    "author_lc": "https://id.loc.gov/authorities/names/n82108960",
+    "uniform_title": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449. Bulūgh al-marām",
+    "uniform_title_key": "6564",
+    "uniform_title_viaf": "https://viaf.org/viaf/317131201",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88122638",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن حجر العسقلاني، أحمد بن علي",
+      "name": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+      "viaf": "https://viaf.org/viaf/71525784",
+      "lc": "https://id.loc.gov/authorities/names/n82108960"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "bulug-ul-maram-min-adillat-il-akam-v6-216",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 352",
+   "folios": 151,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144556",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144556,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144556",
+    "shelfmark": "MS Or. 352",
+    "project": "ZMT 01751",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 353",
+   "folios": 267,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144557",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144557,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144557",
+    "shelfmark": "MS Or. 353",
+    "project": "ZMT 01752",
+    "title_ns": "دفع الملام عن قارئ قطر ابن هشام",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "دفع الملام عن قارئ قطر ابن هشام",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 354",
+   "folios": 379,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144558",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144558,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144558",
+    "shelfmark": "MS Or. 354",
+    "project": "ZMT 01753",
+    "title_ns": "رفع الخفاء عن ذات الشفاء",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "رفع الخفاء عن ذات الشفاء",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 355",
+   "folios": 50,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144559",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144559,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144559",
+    "shelfmark": "MS Or. 355",
+    "project": "ZMT 01754",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 356",
+   "folios": 160,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144560",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144560,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144560",
+    "shelfmark": "MS Or. 356",
+    "project": "ZMT 01755",
+    "title": "Jāmiʻ al-mutūn fī akhbār al-Yaman al-maymūn",
+    "title_ns": "جامع المتون في اخبار اليمن الميمون",
+    "alternate_titles": [
+     "History of Yemen"
+    ],
+    "author": "Wazīr, ʻAbd Allāh ibn ʻAlī, 1664-1735?",
+    "author_ns": "الوزير، عبد الله بن علي",
+    "author_viaf": "https://viaf.org/viaf/43292803",
+    "author_lc": "https://id.loc.gov/authorities/names/n85275931",
+    "uniform_title": "Wazīr, ʻAbd Allāh ibn ʻAlī, 1664-1735? Jāmiʻ al-mutūn fī akhbār al-Yaman al-maymūn",
+    "uniform_title_key": "6634",
+    "uniform_title_viaf": "https://viaf.org/viaf/2145166007092575590006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022092170",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الوزير، عبد الله بن علي",
+      "name": "Wazīr, ʻAbd Allāh ibn ʻAlī, 1664-1735?",
+      "viaf": "https://viaf.org/viaf/43292803",
+      "lc": "https://id.loc.gov/authorities/names/n85275931"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "جامع-المتون-فی-أخبار-الیمن-المیمون-98692",
+    "method": "title_author",
+    "via_record": "vhmml:142721"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 357",
+   "folios": 6,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144561",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144561,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144561",
+    "shelfmark": "MS Or. 357",
+    "project": "ZMT 01756",
+    "title_ns": "روضة المجالس في قصص الملوك النفائس",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "روضة المجالس فی قصص الملوک النفائس",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 358",
+   "folios": 72,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144562",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144562,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144562",
+    "shelfmark": "MS Or. 358",
+    "project": "ZMT 01757",
+    "title_ns": "تاريخ الزمن وسبب تفرق الناس في البلدان من لدن نوح بعد الطوفان الى سيرة سيد ولد عدنان",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "تاریخ الزمن وسبب تفرق الناس فی البلدان من لدن نوح بعد الطوفان الی سیرة سید ولد عدنان",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 359",
+   "folios": 39,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144563",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144563,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144563",
+    "shelfmark": "MS Or. 359",
+    "project": "ZMT 01758",
+    "title_ns": "قصة نبي الله سليمان بن داوود وبلقيس ملكة سباء",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "قصة نبی الله سلیمان بن داوود وبلقیس ملکة سباء",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 360",
+   "folios": 167,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144564",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144564,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144564",
+    "shelfmark": "MS Or. 360",
+    "project": "ZMT 01759",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 361",
+   "folios": 40,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144565",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144565,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144565",
+    "shelfmark": "MS Or. 361",
+    "project": "ZMT 01760",
+    "title": "Abridgement of Ibn al-Qāsim's history Anbāʼ al-zaman",
+    "title_ns": "اتحاف ذوي الفطن بمختصر انباء الزمن",
+    "contributors": [
+     {
+      "name": "Ibn al-Qāsim, Yaḥyá ibn al-Ḥusayn, active 17th century",
+      "viaf": "https://viaf.org/viaf/14634144",
+      "lc": "https://id.loc.gov/authorities/names/nr92022852"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "اتحاف ذوی الفطن بمختصر انباء الزمن",
+    "language": "عربی",
+    "transliteration": "abridgement of ibn-ul qāsim’s history anbā’-iz zaman",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 362",
+   "folios": 149,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144566",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144566,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144566",
+    "shelfmark": "MS Or. 362",
+    "project": "ZMT 01761",
+    "title_ns": "لطائف السنية في اخبار الممالك اليمنية",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "al-lataif-us-saniyya-fi-axbar-il-mamalik-il-yamaniyyi-v27-745",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 363",
+   "folios": 107,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144567",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144567,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144567",
+    "shelfmark": "MS Or. 363",
+    "project": "ZMT 01762",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "[اثری ناشناخته]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 364",
+   "folios": 120,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144568",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144568,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144568",
+    "shelfmark": "MS Or. 364",
+    "project": "ZMT 01763",
+    "title_ns": "لطائف السنية في الاخبار اليمنية",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "لطائف السنیة فی الاخبار الیمنیة",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 365",
+   "folios": 32,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144569",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144569,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144569",
+    "shelfmark": "MS Or. 365",
+    "project": "ZMT 01764",
+    "title": "Abridgement of Ibn al-Qāsim's history Anbāʼ al-zaman",
+    "title_ns": "اتحاف ذوي الفطن بمختصر انباء الزمن",
+    "contributors": [
+     {
+      "name": "Ibn al-Qāsim, Yaḥyá ibn al-Ḥusayn, active 17th century",
+      "viaf": "https://viaf.org/viaf/14634144",
+      "lc": "https://id.loc.gov/authorities/names/nr92022852"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "اتحاف ذوی الفطن بمختصر انباء الزمن",
+    "language": "عربی",
+    "transliteration": "abridgement of ibn-ul qāsim’s history anbā’-iz zaman",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 78a",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144570",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144570,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144570",
+    "shelfmark": "MS Or. 78a",
+    "project": "ZMT 01765",
+    "title": "al-Basīṭ",
+    "title_ns": "الجزء السابع من البسيط في التفسير",
+    "alternate_titles": [
+     "Longer commentary on the Qur'an"
+    ],
+    "author": "Wāḥidī, Abū al-Ḥasan ʻAlī ibn Aḥmad, -1075 or 1076",
+    "author_viaf": "https://viaf.org/viaf/47162937",
+    "author_lc": "https://id.loc.gov/authorities/names/n85821906",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Wāḥidī, Abū al-Ḥasan ʻAlī ibn Aḥmad, -1075 or 1076",
+      "viaf": "https://viaf.org/viaf/47162937",
+      "lc": "https://id.loc.gov/authorities/names/n85821906"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "الجزء السابع من البسیط فی التفسیر",
+    "author_name": "Wāḥidī, Abū al-Ḥasan ʻAlī ibn Aḥmad, -1075 or 1076",
+    "language": "عربی",
+    "transliteration": "al-basīṭ",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 371",
+   "folios": 233,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144571",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144571,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144571",
+    "shelfmark": "MS Or. 371",
+    "project": "ZMT 01766",
+    "title_ns": "سبل السلام الموصلة الى بلوغ المرام",
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "title": "سبل السلام الموصلة الی بلوغ المرام",
+    "language": "عربی",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Or. 372",
+   "folios": 147,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/144572",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 144572,
+    "url": "https://w3id.org/vhmml/readingRoom/view/144572",
+    "shelfmark": "MS Or. 372",
+    "project": "ZMT 01767",
+    "title": "Qurrat al-ʻuyūn bi-akhbār al-Yaman al-maymūn",
+    "title_ns": "قرة العيون في أخبار اليمن الميمون",
+    "alternate_titles": [
+     "History of Yemen"
+    ],
+    "author": "Ibn al-Daybaʻ, ʻAbd al-Raḥmān ibn ʻAlī, 1461-1537",
+    "author_ns": "ابن الديبع، عبد الرحمن بن علي",
+    "author_viaf": "https://viaf.org/viaf/69142749",
+    "author_lc": "https://id.loc.gov/authorities/names/n83302014",
+    "uniform_title": "Ibn al-Daybaʻ, ʻAbd al-Raḥmān ibn ʻAlī, 1461-1537. Qurrat al-ʻuyūn bi-akhbār al-Yaman al-maymūn",
+    "uniform_title_key": "2955",
+    "uniform_title_viaf": "https://viaf.org/viaf/174644440",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88294240",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن الديبع، عبد الرحمن بن علي",
+      "name": "Ibn al-Daybaʻ, ʻAbd al-Raḥmān ibn ʻAlī, 1461-1537",
+      "viaf": "https://viaf.org/viaf/69142749",
+      "lc": "https://id.loc.gov/authorities/names/n83302014"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "acknowledgments": "The “Zaydi Manuscript Tradition” Project, Institute for Advanced Study, Princeton & Accademia Nazionale dei Lincei, Rome"
+   },
+   "work": {
+    "slug": "qurrat-ul-uyun-fi-axbar-il-yaman-il-maymun-v25-180",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}
