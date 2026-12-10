@@ -17909,3 +17909,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
 
+### گام ۱۴.۶۰۶: شکل‌های ارجاع فهرستگان حدیث
+- **داده:** [citation_forms_hadith_mss_step14_606.php](../database/data/citation_forms_hadith_mss_step14_606.php) چهار شکل `page_text` می‌سازد که `hadith-mss` ارجاع‌دهنده است، با `{volumes}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_the_hadith_union_catalogues_page_and_volume_are_read`.
+

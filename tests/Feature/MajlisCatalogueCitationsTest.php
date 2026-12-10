@@ -52,4 +52,24 @@ class MajlisCatalogueCitationsTest extends TestCase
         $this->assertSame([['bidaya-test', 10, 315]], $cites('ابن كثير: البداية 10: 315، مختصر دول الاسلام 1: 111'));
         $this->assertSame([], $cites('البدر الطالع 2: 288'));
     }
+
+    /**
+     * Step 14.606: the hadith union catalogue's «[فهرست الهیات تهران: ۷۳۸/۱]», page before volume; a copy line's
+     * shelfmark «قم، گلپایگانی: ۱۸/۳۹» reads nothing.
+     */
+    public function test_the_hadith_union_catalogues_page_and_volume_are_read()
+    {
+        $hadith = Source::create(['code' => 'hadith-test', 'kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 10, 'title' => 'فهرستگان حدیث']);
+        $ilahiyat = Source::create(['code' => 'ilahiyat-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست الهیات', 'volumes_count' => 1]);
+        SourceVolume::create(['source_id' => $ilahiyat->id, 'volume_number' => 1, 'facsimile_code' => 'ilahiyat-img', 'page_first' => 2, 'page_last' => 1227]);
+        SourceCitationForm::create(['cited_source_id' => $ilahiyat->id, 'citing_source_id' => $hadith->id, 'context' => 'page_text',
+            'names' => ['فهرست الهیات تهران'], 'options' => ['volumes' => 1]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'hadith-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['ilahiyat-img', 1, 738]], $cites('«173 ر - 180» 8 برگ [فهرست الهیات تهران: 738/1].'));
+        $this->assertSame([], $cites('قم، گلپایگانی: 18/39، مقدمه و شرح دعای'));
+    }
 }
