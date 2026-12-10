@@ -18210,3 +18210,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۲٬۰۲۲ به ۹۱٬۷۹۳ و کتابخانه‌ها را از ۴۴۸ به ۴۴۷ برگرداند. ورود دوباره یکسان بود.
   - ۳۷ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از لیدن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-harar.json`.
+
+### گام ۱۴.۶۲۹: vHMML، کتابخانۀ مرکز، کارنتور
+- **کتابخانه:** repository 1870، `markaz`، با نام «کتابخانۀ مرکزی اسلامی مرکز» در کارنتور، هند (`in-karanthur-markaz-library`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `markaz` را هم دارد.
+- **`latin-titles-markaz-fa.tsv`:** ۴۶ ردیف، همه توصیف. سه ردیف نام مؤلف هم دارند (بغوی، صفی انصاری و یافعی).
+- **تطبیق:**
+  - ۸۹ نسخه موجود: ۶۲ با کلید Fihrist، ۱۵ با عنوان و مؤلف، ۹ دستی و ۳ با روش‌های دیگر.
+  - ۱۲۵ نسخه تازه.
+- **`overrides-markaz.tsv` (۱۱ تصمیم):** «کتاب الیاء» ابن عربی تازه ماند، و به «کتاب الباء» او نپیوست.
+- **تمرین:**
+  - `--undo` آثار را از ۹۲٬۱۳۸ به ۹۲٬۰۲۲ و کتابخانه‌ها را از ۴۴۹ به ۴۴۸ برگرداند. ورود دوباره یکسان بود.
+  - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از هرر: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-markaz.json`.
