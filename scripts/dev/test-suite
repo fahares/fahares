@@ -98,7 +98,9 @@ if ! flock -n 9; then
 fi
 started="$(date '+%F %H:%M:%S')"
 printf '%s  %s  %s\n' "$top" "$started" "$*" > "$HOLDER"
-while pgrep -f '[v]endor/phpunit/phpunit/phpunit|[v]endor/bin/phpunit|[p]aratest' >/dev/null; do
+# Only a php process counts: a shell whose command line merely names paratest (this script's caller, a grep) is not a
+# run, and matching it made this script wait for its own parent forever.
+while pgrep -f '^[^ ]*php [^ ]*(vendor/phpunit/phpunit/phpunit|vendor/bin/phpunit|paratest)' >/dev/null; do
     echo "a phpunit run without the lock is still going; waiting…" >&2
     sleep 15
 done
