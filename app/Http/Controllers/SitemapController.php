@@ -96,7 +96,10 @@ class SitemapController extends Controller
      */
     protected function generateChunkXml(string $type, int $page): ?string
     {
-        @set_time_limit(180);
+        // Not in tests: the timer would run on for the rest of a ParaTest worker (step 14.603)
+        if (! app()->runningUnitTests()) {
+            @set_time_limit(180);
+        }
 
         $urls = [];
         $defaultDate = now()->toIso8601String();
