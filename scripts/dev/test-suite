@@ -14,7 +14,7 @@
 # fahares_test_test_1 … fahares_test_test_N (Laravel's TestDatabases), which this script creates and grants to the app
 # user. The lock covers those databases too, so two sessions never share one. A filtered run stays serial (a few
 # tests do not repay the migrations of N databases) unless --processes is given. A checkout whose vendor has no
-# ParaTest (composer install not yet run after the update) runs serially and says so.
+# ParaTest gets it by composer install first; if that fails, it runs serially and says so.
 #
 # A full run (no options) that passes on a checkout whose tracked files are committed records the commit's code tree
 # in tested.tsv: the hash of every committed file except docs/ and the top-level *.md, which no test reads. --tested
@@ -78,9 +78,17 @@ done
 if [[ -n "$asked" && ! "$asked" =~ ^[1-9][0-9]*$ ]]; then echo "--processes needs a whole number" >&2; exit 2; fi
 n="${asked:-$PROCESSES}"
 if [[ -z "$asked" ]] && printf '%s\n' "${args[@]}" | grep -q -- '^--filter'; then n=1; fi
+# A checkout whose composer.lock has ParaTest but whose vendor (copied from another checkout before the update) has not
+# gets it by composer install, which brings vendor to the lock. A symlinked vendor belongs to another checkout: not here.
 if [[ "$n" -gt 1 && ! -x "$top/vendor/bin/paratest" ]]; then
-    echo "no ParaTest in $top/vendor (run composer install in the container): running serially" >&2
-    n=1
+    if grep -q '"name": "brianium/paratest"' "$top/composer.lock" && [[ ! -L "$top/vendor" ]]; then
+        echo "no ParaTest in $top/vendor: composer install…" >&2
+        docker exec -w "$workdir" "$CONTAINER" composer install --no-interaction --no-progress --quiet >&2 || true
+    fi
+    if [[ ! -x "$top/vendor/bin/paratest" ]]; then
+        echo "no ParaTest in $top/vendor (composer install in the container): running serially" >&2
+        n=1
+    fi
 fi
 
 exec 9>>"$LOCK"
