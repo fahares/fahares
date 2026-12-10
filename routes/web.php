@@ -612,6 +612,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Audit Trail & Activity Logs
     Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])->middleware('can:audit.view')->name('audit-logs.index');
+    // Each user's decisions and changes in a period (step 14.611)
+    Route::get('/activity', [\App\Http\Controllers\Admin\ActivityController::class, 'index'])->middleware('can:audit.view')->name('activity.index');
     Route::post('/audit-logs/{log}/rollback', [AdminAuditLogController::class, 'rollback'])->middleware('can:audit.rollback')->name('audit-logs.rollback');
 
     // What people search for (backlog item 83)

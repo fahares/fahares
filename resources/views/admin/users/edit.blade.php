@@ -23,9 +23,15 @@
             @endcan
         </div>
         {{-- A direct message (backlog item 91) --}}
-        @can('users.message')
-            <x-ui.btn :href="route('admin.messages.create', ['user' => $user->id])" size="sm" class="ms-auto">فرستادن پیام</x-ui.btn>
-        @endcan
+        <span class="ms-auto inline-flex gap-2">
+            {{-- What the user did, in the audit log (step 14.611) --}}
+            @can('audit.view')
+                <x-ui.btn :href="route('admin.audit-logs.index', ['user' => $user->id])" size="sm" variant="ghost">فعالیت‌های این کاربر</x-ui.btn>
+            @endcan
+            @can('users.message')
+                <x-ui.btn :href="route('admin.messages.create', ['user' => $user->id])" size="sm">فرستادن پیام</x-ui.btn>
+            @endcan
+        </span>
     </div>
 
     <form action="{{ route('admin.users.update', $user) }}" method="POST" class="space-y-5">

@@ -17978,3 +17978,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
+
+### گام ۱۴.۶۱۱: `ReviewDecisions` و صفحۀ «فعالیت کاربران»
+- **`App\Observers\ReviewDecisions`:** در `AppServiceProvider` روی هر مدلِ `MODELS` ثبت می‌شود. برای هر مدل ستون وضعیت، ستون داور (`reviewed_by` یا `decided_by`، و برای `PersonPeriod` هیچ) و نقشۀ وضعیت به کنش تعریف شده است. در `updated`، اگر کاربری وارد شده باشد و ستون وضعیت عوض شده باشد، یک ردیف `AuditLog` با `old_values = {status}` و `new_values = {status, یادداشت‌ها}` می‌نویسد. یادداشت‌ها `public_note`، `admin_notes`، `review_note` و `note` هستند، هرکدام که عوض شده باشد.
+  - کنش‌ها `approve`، `reject`، `decide` و `reopen` هستند.
+  - شرط‌ها: تصمیم باید ستون داور را به همان کاربر رسانده باشد. `reopen` از این شرط معاف است.
+  - `FieldSuggestion` فقط `rejected` را ثبت می‌کند، چون تأیید آن `verify` است و بازگشایی‌اش در مسیر خودش ثبت می‌شود. ردی که `resolution.collective` دارد (`CollectiveReview::settle`) ثبت نمی‌شود.
+  - `SourceEntry` همچنان `review`/`rollback_review` خودش را دارد.
+- **`AuditLog`:**
+  - برچسب‌های تازه در `ACTION_LABELS` و `TYPE_LABELS` برای هفت مدل صف.
+  - `DECISIONS` و `DECISION_LABELS` نوع‌های `approved`، `rejected`، `decided` و `reopened` را تعریف می‌کنند، و `review` بر پایۀ `new_values->status` دسته‌بندی می‌شود.
+  - `scopeDecision($kind|'all')`، `decisionKind()`، `SYSTEM_ACTIONS = ['corpus_update']` و `recordUrl()`.
+- **`AuditLogController::index`:** پارامترهای `user` (شناسه، `people` یا `system`)، `period` (روز، از `PERIODS`) و `decision`. `actors()` کاربرانی است که در لاگ ردیف دارند. برگۀ «رد» هم افزوده شد.
+- **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
+- **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
+- **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
