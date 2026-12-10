@@ -17936,3 +17936,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`sources:import-pages`:** صفحه‌های `edited_at`دار کنار گذاشته می‌شوند، مگر با `--overwrite-edited`.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
+
+### گام ۱۴.۶۰۸: جدول `user_permissions` و `User::hasPermission`
+- **migration ‏`2026_12_10_500001`:** جدول `user_permissions`، با ستون‌های `user_id` (حذف آبشاری)، `permission`، `granted` (بولی) و `granted_by`، و یکتا بر `user_id` و `permission`.
+- **`User::hasPermission($key)`:** برای کاربری که مدیر کل نیست، اگر `permissionExceptions()` کلید را داشته باشد همان را برمی‌گرداند. وگرنه `Permissions::allows($role, $key)` را می‌خواند. ‏`permissionExceptions()` یک بار برای هر نمونۀ مدل خوانده می‌شود. ‏`Gate::before` و اعلان‌هایی که با `permission` تعریف شده‌اند از همین راه می‌گذرند.
+- **`Permissions::saveExceptions($user, $states, $by)`:** `$states` برای هر کلید یکی از `role`، `grant` و `deny` است. حالتی که با نقش برابر است ذخیره نمی‌شود. خروجی `granted`، `denied` و `cleared` است.
+- **`PUT /admin/users/{user}/permissions`** (`admin.users.permissions`، با `can:roles.manage`):
+  - مدیر کل و حساب خود را رد می‌کند.
+  - برای کسی که مدیر کل نیست، کلیدهایی را که خودش ندارد به حالت پیشین برمی‌گرداند.
+  - ردیف `update` در `audit_logs` می‌نویسد، با `old_values.permissions` و `new_values.permissions`.
+  - `UserNotices::permissionsChanged()` خبر می‌دهد: `user.role_changed` به مدیران و `account.role` به خود کاربر.
+- **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
+- **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).

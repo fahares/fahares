@@ -142,7 +142,7 @@ return [
             'channels' => ['database' => true, 'mail' => true, 'webpush' => false, 'telegram' => false],
         ],
         'account.role' => [
-            'label' => 'تغییر نقش حساب من، یا تأیید آن به‌عنوان پژوهشگر',
+            'label' => 'تغییر نقش یا دسترسی حساب من، یا تأیید آن به‌عنوان پژوهشگر',
             'roles' => ['*'],
             'channels' => ['database' => true, 'mail' => true, 'webpush' => false],
         ],
@@ -164,7 +164,7 @@ return [
             'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false, 'digest' => true],
         ],
         'user.role_changed' => [
-            'label' => 'تغییر نقش کاربران',
+            'label' => 'تغییر نقش یا دسترسی ویژۀ کاربران',
             'roles' => ['admin'],
             'channels' => ['database' => true, 'mail' => true],
             'locked' => true,

@@ -75,10 +75,39 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasPermission('panel.access');
     }
 
-    /** A permission of the access matrix; also available as a Gate ability, e.g. `can:people.edit` */
+    /**
+     * A permission of the access matrix; also available as a Gate ability, e.g. `can:people.edit`. The user's own
+     * exception (backlog item 84) comes before the role's grant; the admin role always holds every permission.
+     */
     public function hasPermission(string $key): bool
     {
+        if ($this->role !== \App\Auth\Permissions::SUPER_ROLE && \App\Auth\Permissions::exists($key)
+            && array_key_exists($key, $own = $this->permissionExceptions())) {
+            return $own[$key];
+        }
+
         return \App\Auth\Permissions::allows($this->role, $key);
+    }
+
+    /** @var array<string, bool>|null the user's exceptions, read once per instance */
+    private ?array $permissionExceptionsCache = null;
+
+    /** @return array<string, bool> permission => given (true) or taken (false), beside the role */
+    public function permissionExceptions(): array
+    {
+        if ($this->permissionExceptionsCache === null) {
+            $this->permissionExceptionsCache = $this->exists
+                ? \Illuminate\Support\Facades\DB::table('user_permissions')->where('user_id', $this->id)->pluck('granted', 'permission')
+                    ->map(fn ($granted) => (bool) $granted)->all()
+                : [];
+        }
+
+        return $this->permissionExceptionsCache;
+    }
+
+    public function forgetPermissionExceptions(): void
+    {
+        $this->permissionExceptionsCache = null;
     }
 
     /** The user's picture, uploaded or copied from Google (backlog item 66); null means the initial of the name. */
