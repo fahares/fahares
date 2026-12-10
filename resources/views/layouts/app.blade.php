@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ \App\Support\Locales::get()['dir'] }}" x-data="{ darkMode: document.documentElement.classList.contains('dark') }" :class="{ 'dark': darkMode }">
+<html lang="{{ app()->getLocale() }}" dir="{{ \App\Support\Locales::get()['dir'] }}" @if($localeFont = \App\Support\Locales::get()['font'] ?? null)style="--font-sans: '{{ $localeFont['family'] }}', 'Vazirmatn', ui-sans-serif, system-ui, sans-serif" @endif x-data="{ darkMode: document.documentElement.classList.contains('dark') }" :class="{ 'dark': darkMode }">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,10 +55,10 @@
         @endif
     @endauth
     
-    <!-- Google Fonts: Vazirmatn for text, Noto Naskh Arabic for headings and work titles -->
+    <!-- Google Fonts: Vazirmatn for text, Noto Naskh Arabic for headings and work titles; a language may bring its own interface font (config/locales.php) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700{!! $localeFont ? '&family=' . e($localeFont['google']) : '' !!}&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
