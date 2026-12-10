@@ -54,7 +54,7 @@ class NotificationController extends Controller
             }
         }
 
-        return back()->with('success', 'تنظیمات اعلان ذخیره شد.');
+        return back()->with('success', __('تنظیمات اعلان ذخیره شد.'));
     }
 
     /** One-click unsubscribe from an email footer; the link is signed, so no sign-in is needed. */

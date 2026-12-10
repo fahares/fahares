@@ -635,7 +635,14 @@ class PrintedPage
             if ($mark['at'] > $from) {
                 $pieces[] = ['text' => mb_substr($block['text'], $from, $mark['at'] - $from), 'work' => $work];
             }
-            $pieces[] = ['text' => mb_substr($block['text'], $mark['at'], $mark['length'])] + $mark;
+            $marked = mb_substr($block['text'], $mark['at'], $mark['length']);
+            // a line marked to its end may end in its citations, «۱ـ لغزالزبدة … ( ذریعه ۱۸: ۳۳۴ ـ سپه ۵: ۴۷۹ …)» in
+            // Malek's collections: the mark stops before them, and they are read as the rest of the text is (step 14.613)
+            $cut = $mark['kind'] === 'catalogue' ? null : self::citationsAt($marked);
+            $pieces[] = ['text' => $cut ? mb_substr($marked, 0, $cut) : $marked] + $mark;
+            if ($cut) {
+                $pieces[] = ['text' => mb_substr($marked, $cut), 'work' => $mark['work'] ?? $work];
+            }
             $from = $mark['at'] + $mark['length'];
             // an author's line right under a heading keeps the heading's work: the same «از: …» under two works of the
             // page is claimed by them in the entries' order, not the order printed (step 14.507)
@@ -646,6 +653,33 @@ class PrintedPage
         $pieces[] = ['text' => mb_substr($block['text'], $from), 'work' => $work];
 
         return array_values(array_filter($pieces, fn ($p) => $p['text'] !== ''));
+    }
+
+    /**
+     * Where the citations in a marked line begin: at the «(» or «[» that opens the first citation read in it, else at
+     * the citation itself; null when none is read, when it would leave the mark no words, or when the words after the
+     * cut read none on their own.
+     */
+    private static function citationsAt(string $text): ?int
+    {
+        if (! preg_match('/[0-9۰-۹٠-٩]/u', $text)) {
+            return null;
+        }
+        $at = 0;
+        foreach (BibliographyLinks::inProse($text, self::$citing) as $seg) {
+            if (isset($seg['cite'])) {
+                $head = mb_substr($text, 0, $at);
+                $open = max((int) mb_strrpos($head, '('), (int) mb_strrpos($head, '['));
+                $cut = $open > 0 ? $open : $at;
+                // a citation read by the words before it (Dena's «[ف: …]» by its copy's library) stays in the mark
+                $read = array_filter(BibliographyLinks::inProse(mb_substr($text, $cut), self::$citing), fn ($s) => isset($s['cite']));
+
+                return trim(mb_substr($text, 0, $cut)) !== '' && $read ? $cut : null;
+            }
+            $at += mb_strlen($seg['text']);
+        }
+
+        return null;
     }
 
     /**

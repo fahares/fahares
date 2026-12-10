@@ -1156,7 +1156,10 @@ class SuggestionWorkflowTest extends TestCase
         $this->assertSame('pending', $s->status);
         $this->assertNull($s->public_note);
         $this->assertNull($s->reviewed_at);
-        $this->assertSame('rejected', AuditLog::where('auditable_type', FieldSuggestion::class)->where('auditable_id', $s->id)->sole()->old_values['status']);
+        // the rejection, then its reopen (step 14.611: a rejection is logged too)
+        $logs = AuditLog::where('auditable_type', FieldSuggestion::class)->where('auditable_id', $s->id)->orderBy('id')->get();
+        $this->assertSame(['reject', 'reopen'], $logs->pluck('action')->all());
+        $this->assertSame('rejected', $logs[1]->old_values['status']);
 
         // Reviewed again, now approved
         $this->approve($s, ['applied_value' => 'هرات', 'outcome' => 'adopt'])->assertRedirect('/admin/suggestions');
@@ -1426,7 +1429,7 @@ class SuggestionWorkflowTest extends TestCase
         $this->get('/my/suggestions')->assertSee('ایمیل حساب شما هنوز تأیید نشده است');
 
         $url = \Illuminate\Support\Facades\URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
-        $this->get($url)->assertRedirect('/my/suggestions')->assertSessionHas('success', fn ($m) => str_contains($m, '1 پیشنهادی'));
+        $this->get($url)->assertRedirect('/my/suggestions')->assertSessionHas('success', fn ($m) => str_contains($m, '۱ پیشنهادی'));
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
         $this->assertSame($user->id, $guest->fresh()->user_id);
         $this->get('/my/suggestions')->assertSee('هرات')->assertDontSee('ایمیل حساب شما هنوز تأیید نشده است');

@@ -8,8 +8,8 @@
         $today = now(LocalDate::TIMEZONE)->startOfDay();
 
         return match (true) {
-            $at >= $today => 'امروز',
-            $at >= $today->copy()->subDay() => 'دیروز',
+            $at >= $today => __('امروز'),
+            $at >= $today->copy()->subDay() => __('دیروز'),
             default => LocalDate::format($at, 'long'),
         };
     };
@@ -17,10 +17,10 @@
 <div class="space-y-4" data-desk-recent>
     @if($views->isNotEmpty())
         <div class="flex items-center gap-2 text-xs text-muted">
-            <p>صفحه‌های نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و منابع که دیده‌اید؛ {{ Num::num(\App\Models\RecentView::KEEP) }} بازدید آخر نگه داشته می‌شود.</p>
-            <form method="post" action="{{ route('desk.recent.clear') }}" class="ms-auto" onsubmit="return confirm('تاریخچۀ بازدیدها پاک شود؟')">
+            <p>{{ __('صفحه‌های نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و منابع که دیده‌اید؛ :count بازدید آخر نگه داشته می‌شود.', ['count' => Num::num(\App\Models\RecentView::KEEP)]) }}</p>
+            <form method="post" action="{{ route('desk.recent.clear') }}" class="ms-auto" onsubmit="return confirm('{{ __('تاریخچۀ بازدیدها پاک شود؟') }}')">
                 @csrf @method('DELETE')
-                <button class="hover:text-red-600 whitespace-nowrap">پاک کردن تاریخچه</button>
+                <button class="hover:text-red-600 whitespace-nowrap">{{ __('پاک کردن تاریخچه') }}</button>
             </form>
         </div>
         @foreach($views->groupBy(fn ($v) => $day($v->viewed_at)) as $label => $group)
@@ -29,7 +29,7 @@
                 <ul class="bg-surface rounded-sm border border-line divide-y divide-line">
                     @foreach($group as $v)
                         <li class="flex items-center gap-3 px-4 py-2.5" data-recent-row>
-                            <span class="text-[11px] text-cinnabar font-bold w-20 shrink-0">{{ $types[$v->type()][1] }}</span>
+                            <span class="text-[11px] text-cinnabar font-bold w-20 shrink-0">{{ __($types[$v->type()][1]) }}</span>
                             <div class="min-w-0 flex-1">
                                 <a href="{{ $v->row['url'] }}" class="block text-sm font-bold text-ink hover:text-cinnabar truncate">{{ $v->row['title'] }}</a>
                                 @if($v->row['sub'])<p class="text-xs text-muted truncate">{{ $v->row['sub'] }}</p>@endif
@@ -42,7 +42,7 @@
         @endforeach
     @else
         <p class="bg-surface p-8 rounded-sm border border-line text-center text-sm text-muted">
-            هنوز بازدیدی ثبت نشده است. صفحه‌های نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و منابع که ببینید، اینجا می‌آیند.
+            {{ __('هنوز بازدیدی ثبت نشده است. صفحه‌های نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و منابع که ببینید، اینجا می‌آیند.') }}
         </p>
     @endif
 </div>

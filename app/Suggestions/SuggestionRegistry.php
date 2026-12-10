@@ -59,6 +59,7 @@ class SuggestionRegistry
     ];
 
     /** Categories of site feedback, kept in field_name. */
+    // @i18n
     public const FEEDBACK_CATEGORIES = [
         'bug' => 'اشکال فنی (چیزی کار نمی‌کند)',
         'data' => 'خطا در داده‌های این صفحه',

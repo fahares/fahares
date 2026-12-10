@@ -28,8 +28,10 @@ class UserController extends Controller
         $users = $query->latest('id')->paginate(25)->withQueryString();
         $roles = Role::options();
         $roleCounts = User::selectRaw('role, count(*) AS c')->groupBy('role')->pluck('c', 'role');
+        $exceptions = \Illuminate\Support\Facades\DB::table('user_permissions')->whereIn('user_id', $users->pluck('id'))
+            ->selectRaw('user_id, count(*) AS c')->groupBy('user_id')->pluck('c', 'user_id');
 
-        return view('admin.users.index', compact('users', 'role', 'search', 'roles', 'roleCounts'));
+        return view('admin.users.index', compact('users', 'role', 'search', 'roles', 'roleCounts', 'exceptions'));
     }
 
     public function edit(User $user)
@@ -104,6 +106,49 @@ class UserController extends Controller
         $user->delete();
 
         return back()->with('info', "کاربر [{$user->name}] با موفقیت حذف شد.");
+    }
+
+    /**
+     * The user's own exceptions to their role's permissions (backlog item 84). Not for an admin, who holds all, nor
+     * for one's own account; whoever is not an admin changes only the permissions they hold themselves.
+     */
+    public function permissions(Request $request, User $user)
+    {
+        $by = $request->user();
+        if ($user->role === Permissions::SUPER_ROLE) {
+            return back()->with('error', 'مدیر کل همۀ دسترسی‌ها را دارد و دسترسی ویژه نمی‌گیرد.');
+        }
+        if ($user->id === $by->id) {
+            return back()->with('error', 'دسترسی‌های حساب خودتان را نمی‌توانید تغییر دهید.');
+        }
+        $states = $request->validate(['permissions' => 'array', 'permissions.*' => 'in:role,grant,deny'])['permissions'] ?? [];
+        $before = $user->permissionExceptions();
+        if (! $by->isAdmin()) {
+            foreach (array_keys(Permissions::ALL) as $key) {
+                $was = array_key_exists($key, $before) ? ($before[$key] ? 'grant' : 'deny') : 'role';
+                if (! $by->hasPermission($key)) {
+                    $states[$key] = $was;
+                }
+            }
+        }
+
+        $changes = Permissions::saveExceptions($user, $states, $by->id);
+        if (! array_filter($changes)) {
+            return back()->with('info', 'دسترسی‌ها تغییری نکرد.');
+        }
+
+        AuditLog::create([
+            'user_id' => $by->id,
+            'auditable_type' => User::class,
+            'auditable_id' => $user->id,
+            'action' => 'update',
+            'old_values' => ['permissions' => $before],
+            'new_values' => ['permissions' => $user->permissionExceptions()],
+            'ip_address' => $request->ip(),
+        ]);
+        \App\Observers\UserNotices::permissionsChanged($user, $changes);
+
+        return back()->with('success', "دسترسی ویژۀ [{$user->name}] ذخیره شد.");
     }
 
     private function isLastAdmin(User $user): bool

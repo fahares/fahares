@@ -155,7 +155,7 @@ class PersonReviewController extends Controller
         return back()->with('success', 'وضعیت «' . PersonReview::STATUSES[$validated['status']] . '» ثبت شد.');
     }
 
-    protected function decide(PersonReview $review, string $status, ?array $decision, ?string $note): void
+    public function decide(PersonReview $review, string $status, ?array $decision, ?string $note): void
     {
         $review->update([
             'status' => $status,

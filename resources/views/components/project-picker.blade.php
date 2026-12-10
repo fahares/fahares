@@ -11,7 +11,7 @@
         async call(url, method, body) {
             const res = await fetch(url, { method, body: JSON.stringify(body),
                 headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': @js(csrf_token()) } });
-            if (! res.ok) { alert('ذخیره نشد؛ دوباره بکوشید.'); throw new Error(res.status); }
+            if (! res.ok) { alert('{{ __('ذخیره نشد؛ دوباره بکوشید.') }}'); throw new Error(res.status); }
             return res.json();
         },
         changed() { this.$dispatch('projects-changed', this.list.filter(p => p.in).map(p => ({ id: p.id, title: p.title }))) },
@@ -32,7 +32,7 @@
             this.busy = false;
         },
      }" x-init="load()" class="space-y-1.5 text-right" data-project-picker>
-    <p class="text-[11px] text-muted">پروژه‌ها</p>
+    <p class="text-[11px] text-muted">{{ __('پروژه‌ها') }}</p>
     <p x-show="list === null" class="text-xs text-muted">…</p>
     <div x-show="list && list.length" class="max-h-40 overflow-y-auto space-y-1">
         <template x-for="p in list || []" :key="p.id">
@@ -43,8 +43,8 @@
         </template>
     </div>
     <form class="flex gap-1.5" @submit.prevent="create()">
-        <input type="text" x-model="fresh" maxlength="120" placeholder="پروژۀ تازه"
+        <input type="text" x-model="fresh" maxlength="120" placeholder="{{ __('پروژۀ تازه') }}"
                class="flex-1 min-w-0 rounded-lg border border-line-strong bg-paper px-2 py-1 text-sm text-ink">
-        <button :disabled="busy || ! fresh.trim()" class="px-2.5 py-1 rounded-full border border-gold text-xs text-cinnabar disabled:opacity-50">افزودن</button>
+        <button :disabled="busy || ! fresh.trim()" class="px-2.5 py-1 rounded-full border border-gold text-xs text-cinnabar disabled:opacity-50">{{ __('افزودن') }}</button>
     </form>
 </div>

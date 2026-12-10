@@ -13,6 +13,8 @@
     'page' => null,
     // The address of the printed leaf's image: «تصویر برگه» then opens it here, over the text, at the column's width
     'image' => null,
+    // The language of the text, when it is not the page's (App\Support\DataLang)
+    'lang' => null,
 ])
 {{-- One source text under «متن مأخذ» on the record page (backlog item 60): the printed library catalogue's and Fankha's
      look alike, with the address, «دیدن برگه» and «رونوشت متن»; an optional `badge` slot follows the title. When the text
@@ -64,7 +66,7 @@
         </template>
     @endif
     <div class="relative">
-        <div x-ref="text" :class="open ? '' : 'max-h-64 overflow-hidden'"
+        <div x-ref="text"@datalang($lang) :class="open ? '' : 'max-h-64 overflow-hidden'"
              class="p-4 sm:p-5 bg-surface border border-line text-[13px] sm:text-sm text-ink leading-loose text-right">{{ $slot }}</div>
         @if($collapsible)
             <div x-show="! open" class="absolute inset-x-px bottom-px h-20 bg-gradient-to-t from-surface to-transparent flex items-end justify-center pb-2">

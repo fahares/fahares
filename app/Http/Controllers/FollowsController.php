@@ -29,7 +29,7 @@ class FollowsController extends Controller
         if ($same = SavedSearch::where('user_id', $user->id)->get()->first(fn ($s) => $s->params == $params)) {
             return response()->json(['id' => $same->id, 'title' => $same->title, 'desk' => route('desk', ['tab' => 'follows'])]);
         }
-        abort_if(SavedSearch::where('user_id', $user->id)->count() >= SavedSearch::LIMIT, 422, 'بیش از ' . SavedSearch::LIMIT . ' جست‌وجو نمی‌شود نگه داشت.');
+        abort_if(SavedSearch::where('user_id', $user->id)->count() >= SavedSearch::LIMIT, 422, __('بیش از :count جست‌وجو نمی‌شود نگه داشت.', ['count' => SavedSearch::LIMIT]));
 
         $search = SavedSearch::create([
             'user_id' => $user->id, 'type' => $type, 'params' => $params, 'checked_at' => now(),

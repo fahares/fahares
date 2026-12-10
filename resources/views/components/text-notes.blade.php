@@ -55,15 +55,15 @@
                  class="fixed z-40 -translate-x-1/2 mt-2 inline-flex items-stretch rounded-sm border border-gold bg-surface text-ink text-xs font-semibold shadow-md whitespace-nowrap divide-x divide-x-reverse divide-line">
                 <button type="button" x-on:click="start()" data-text-note-button class="inline-flex items-center gap-1 px-2.5 py-1 cursor-pointer hover:text-cinnabar">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
-                    <span x-text="moving ? 'جای تازۀ یادداشت همین است' : 'یادداشت روی این تکه'">یادداشت روی این تکه</span>
+                    <span x-text="moving ? '{{ __('جای تازۀ یادداشت همین است') }}' : '{{ __('یادداشت روی این تکه') }}'">{{ __('یادداشت روی این تکه') }}</span>
                 </button>
                 <button type="button" x-show="! moving" x-on:click="start('link')" data-text-link-button class="inline-flex items-center gap-1 px-2.5 py-1 cursor-pointer hover:text-cinnabar">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
-                    پیوند به رکورد
+                    {{ __('پیوند به رکورد') }}
                 </button>
                 <button type="button" x-show="! moving" x-on:click="start('fix')" data-text-fix-button class="inline-flex items-center gap-1 px-2.5 py-1 cursor-pointer hover:text-cinnabar">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 12.75l6 6 9-13.5"/></svg>
-                    اصلاح متن
+                    {{ __('اصلاح متن') }}
                 </button>
             </div>
 
@@ -71,10 +71,10 @@
             <div x-show="fixing" x-cloak x-transition.opacity @keydown.escape.window="fixing = false"
                  class="fixed inset-x-0 bottom-0 sm:inset-auto sm:bottom-6 sm:start-6 z-50 sm:w-[28rem] p-4 bg-surface border border-line-strong shadow-2xl rounded-t-xl sm:rounded-xl space-y-3 text-sm" data-text-fix-box>
                 <div class="flex items-center gap-2">
-                    <p class="font-bold text-ink">اصلاح این تکه از متن</p>
-                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="fixing = false" aria-label="بستن">×</button>
+                    <p class="font-bold text-ink">{{ __('اصلاح این تکه از متن') }}</p>
+                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="fixing = false" aria-label="{{ __('بستن') }}">×</button>
                 </div>
-                <p class="text-[11px] text-muted">تکۀ برگزیده را همان‌گونه که درست است بنویسید. واژه‌هایی که دست نخورند، در متن همان‌گونه می‌مانند.</p>
+                <p class="text-[11px] text-muted">{{ __('تکۀ برگزیده را همان‌گونه که درست است بنویسید. واژه‌هایی که دست نخورند، در متن همان‌گونه می‌مانند.') }}</p>
                 <textarea x-ref="fix" x-model="fix.replacement" rows="3" maxlength="1000" data-text-fix-input
                           @keydown.ctrl.enter.prevent="saveFix()" @keydown.meta.enter.prevent="saveFix()"
                           class="w-full rounded-lg border border-line-strong bg-paper px-3 py-2 font-lotus text-[1.05rem] leading-8 text-ink"></textarea>
@@ -82,21 +82,21 @@
                     <template x-for="(label, key) in config.kinds" :key="key">
                         <label class="flex items-start gap-1.5 text-ink"><input type="radio" name="text-fix-kind" :value="key" x-model="fix.kind" class="mt-0.5"> <span x-text="label"></span></label>
                     </template>
-                    <p x-show="fix.kind === 'print'" class="text-muted">متن همان‌گونه که چاپ شده می‌ماند، و درستش به شکل «[کذا؛ درست: …]» کنار آن می‌آید.</p>
+                    <p x-show="fix.kind === 'print'" class="text-muted">{{ __('متن همان‌گونه که چاپ شده می‌ماند، و درستش به شکل «[کذا؛ درست: …]» کنار آن می‌آید.') }}</p>
                 </div>
-                <input x-model="fix.reason" maxlength="2000" placeholder="توضیح یا گواه (اختیاری)، مثلاً «در برگۀ چاپی چنین است»"
+                <input x-model="fix.reason" maxlength="2000" placeholder="{{ __('توضیح یا گواه (اختیاری)، مثلاً «در برگۀ چاپی چنین است»') }}"
                        class="w-full rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-xs text-ink">
                 <div class="flex flex-wrap items-center gap-1 text-xs text-muted">
                     <template x-if="! config.canCorrect">
-                        <span class="contents">با نام <input x-model="credit" maxlength="150" placeholder="بی‌نام: «یک پژوهشگر»" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink"></span>
+                        <span class="contents">{{ __('با نام') }} <input x-model="credit" maxlength="150" placeholder="{{ __('بی‌نام: «یک پژوهشگر»') }}" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink"></span>
                     </template>
-                    <span x-text="config.canCorrect ? (fix.kind === 'typo' ? 'بی‌درنگ در متن اعمال می‌شود و از پنل برمی‌گردد.' : 'بی‌درنگ کنار متن می‌آید.') : 'پس از داوری اعمال می‌شود.'"></span>
+                    <span x-text="config.canCorrect ? (fix.kind === 'typo' ? '{{ __('بی‌درنگ در متن اعمال می‌شود و از پنل برمی‌گردد.') }}' : '{{ __('بی‌درنگ کنار متن می‌آید.') }}') : '{{ __('پس از داوری اعمال می‌شود.') }}'"></span>
                 </div>
                 <div class="flex items-center gap-2 text-xs">
-                    <span class="text-muted">Ctrl+Enter برای ذخیره</span>
-                    <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="fixing = false">انصراف</button>
+                    <span class="text-muted">{{ __('Ctrl+Enter برای ذخیره') }}</span>
+                    <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="fixing = false">{{ __('انصراف') }}</button>
                     <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! fix.replacement.trim()" @click="saveFix()" data-text-fix-save
-                            x-text="config.canCorrect ? 'اصلاح کن' : 'بفرست'"></button>
+                            x-text="config.canCorrect ? '{{ __('اصلاح کن') }}' : '{{ __('بفرست') }}'"></button>
                 </div>
             </div>
 
@@ -105,19 +105,19 @@
                  :style="{ left: px + 'px', top: py + 'px' }"
                  class="fixed z-40 -translate-x-1/2 mt-2 w-72 max-w-[90vw] p-3 bg-surface border border-line-strong shadow-xl rounded-lg text-sm space-y-1.5" data-text-fix-shown>
                 <p class="font-lotus leading-7 text-ink">
-                    <template x-if="shownFix?.kind === 'print'"><span>[کذا؛ درست: <b x-text="shownFix?.replacement"></b>]</span></template>
-                    <template x-if="shownFix?.kind !== 'print'"><span>درست: <b x-text="shownFix?.replacement"></b></span></template>
+                    <template x-if="shownFix?.kind === 'print'"><span>{!! __('[کذا؛ درست: :text]', ['text' => '<b x-text="shownFix?.replacement"></b>']) !!}</span></template>
+                    <template x-if="shownFix?.kind !== 'print'"><span>{!! __('درست: :text', ['text' => '<b x-text="shownFix?.replacement"></b>']) !!}</span></template>
                 </p>
-                <p x-show="shownFix?.kind === 'print' && shownFix?.status === 'published'" class="text-[11px] text-muted">در خود چاپ چنین آمده است، و متن همان‌گونه مانده است.</p>
+                <p x-show="shownFix?.kind === 'print' && shownFix?.status === 'published'" class="text-[11px] text-muted">{{ __('در خود چاپ چنین آمده است، و متن همان‌گونه مانده است.') }}</p>
                 <p x-show="shownFix?.reason" class="text-[11px] text-ink" x-text="shownFix?.reason"></p>
                 <p class="text-[11px] text-muted pt-1 border-t border-line">
-                    از <b class="text-ink" x-text="shownFix?.mine ? 'شما' : shownFix?.name"></b>
+                    {!! __('از :name', ['name' => '<b class="text-ink" x-text="shownFix?.mine ? \'' . e(__('شما')) . '\' : shownFix?.name"></b>']) !!}
                     <template x-if="shownFix?.mine && shownFix?.status !== 'published'"><span> · <b class="text-ink" x-text="config.fixStatuses[shownFix.status]"></b></span></template>
                 </p>
-                <p x-show="shownFix?.mine && shownFix?.review_note" class="text-[11px] text-muted" x-text="'یادداشت داور: ' + shownFix?.review_note"></p>
+                <p x-show="shownFix?.mine && shownFix?.review_note" class="text-[11px] text-muted" x-text="'{{ __('یادداشت داور: :note') }}'.replace(':note', () => shownFix?.review_note)"></p>
                 <div class="flex gap-3 text-[11px]">
-                    <button type="button" x-show="shownFix?.mine && shownFix?.status === 'pending'" class="text-muted hover:text-red-600" @click="removeFix(shownFix)">پس گرفتن</button>
-                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="shownFix = null">بستن</button>
+                    <button type="button" x-show="shownFix?.mine && shownFix?.status === 'pending'" class="text-muted hover:text-red-600" @click="removeFix(shownFix)">{{ __('پس گرفتن') }}</button>
+                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="shownFix = null">{{ __('بستن') }}</button>
                 </div>
             </div>
 
@@ -125,8 +125,8 @@
             <div x-show="linking" x-cloak x-transition.opacity @keydown.escape.window="linking = false"
                  class="fixed inset-x-0 bottom-0 sm:inset-auto sm:bottom-6 sm:start-6 z-50 sm:w-[26rem] p-4 bg-surface border border-line-strong shadow-2xl rounded-t-xl sm:rounded-xl space-y-3 text-sm" data-text-link-box>
                 <div class="flex items-center gap-2">
-                    <p class="font-bold text-ink">پیوند این تکه به رکوردی از سایت</p>
-                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="linking = false" aria-label="بستن">×</button>
+                    <p class="font-bold text-ink">{{ __('پیوند این تکه به رکوردی از سایت') }}</p>
+                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="linking = false" aria-label="{{ __('بستن') }}">×</button>
                 </div>
                 <blockquote class="border-s-2 border-gold ps-2 text-xs text-muted font-lotus leading-6 max-h-20 overflow-y-auto" x-text="anchor ? '«' + anchor.quote + '»' : ''"></blockquote>
                 <div class="flex gap-2">
@@ -134,7 +134,7 @@
                         <template x-for="(label, key) in config.targets" :key="key"><option :value="key" x-text="label" :selected="key === target.type"></option></template>
                     </select>
                     <input x-ref="q" x-model="q" @input.debounce.300ms="search()" maxlength="200" data-text-link-q
-                           :placeholder="target.type === 'manuscript' ? 'پیوند یا شناسۀ نسخه' : 'نام، عنوان، پیوند یا شناسه'"
+                           :placeholder="target.type === 'manuscript' ? '{{ __('پیوند یا شناسۀ نسخه') }}' : '{{ __('نام، عنوان، پیوند یا شناسه') }}'"
                            class="flex-1 rounded-lg border border-line-strong bg-paper px-3 py-1 text-sm text-ink">
                 </div>
                 <ul class="max-h-48 overflow-y-auto divide-y divide-line border border-line rounded-lg" x-show="found.length" data-text-link-results>
@@ -144,15 +144,15 @@
                         </button></li>
                     </template>
                 </ul>
-                <p x-show="q.length > 1 && ! found.length && ! searching" class="text-xs text-muted">رکوردی پیدا نشد.</p>
+                <p x-show="q.length > 1 && ! found.length && ! searching" class="text-xs text-muted">{{ __('رکوردی پیدا نشد.') }}</p>
                 <div class="flex flex-wrap items-center gap-1 text-xs text-muted">
-                    با نام <input x-model="credit" maxlength="150" placeholder="بی‌نام: «یک پژوهشگر»" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink">
-                    <span x-text="config.canPublish ? 'بی‌درنگ منتشر می‌شود.' : 'پس از داوری منتشر می‌شود.'"></span>
+                    {{ __('با نام') }} <input x-model="credit" maxlength="150" placeholder="{{ __('بی‌نام: «یک پژوهشگر»') }}" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink">
+                    <span x-text="config.canPublish ? '{{ __('بی‌درنگ منتشر می‌شود.') }}' : '{{ __('پس از داوری منتشر می‌شود.') }}'"></span>
                 </div>
                 <div class="flex items-center gap-2 text-xs">
                     <span class="text-muted truncate" x-show="target.row" x-text="'← ' + (target.row?.label ?? '')"></span>
-                    <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="linking = false">انصراف</button>
-                    <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! target.id" @click="saveLink()" data-text-link-save>پیوند بده</button>
+                    <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="linking = false">{{ __('انصراف') }}</button>
+                    <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! target.id" @click="saveLink()" data-text-link-save>{{ __('پیوند بده') }}</button>
                 </div>
             </div>
 
@@ -164,38 +164,38 @@
                 <a :href="shownLink?.target.url" class="block font-bold text-ink hover:text-cinnabar leading-relaxed" x-text="shownLink?.target.label"></a>
                 <p x-show="shownLink?.target.sub" class="text-[11px] text-muted" x-text="shownLink?.target.sub"></p>
                 <p class="text-[11px] text-muted pt-1 border-t border-line">
-                    پیوند از <b class="text-ink" x-text="shownLink?.name"></b>
+                    {!! __('پیوند از :name', ['name' => '<b class="text-ink" x-text="shownLink?.name"></b>']) !!}
                     <template x-if="shownLink?.mine && shownLink?.status !== 'published'"><span> · <b class="text-ink" x-text="config.statuses[shownLink.status]"></b></span></template>
                 </p>
-                <p x-show="shownLink?.mine && shownLink?.review_note" class="text-[11px] text-muted" x-text="'یادداشت داور: ' + shownLink?.review_note"></p>
+                <p x-show="shownLink?.mine && shownLink?.review_note" class="text-[11px] text-muted" x-text="'{{ __('یادداشت داور: :note') }}'.replace(':note', () => shownLink?.review_note)"></p>
                 <div class="flex gap-3 text-[11px]">
-                    <button type="button" x-show="shownLink?.mine" class="text-muted hover:text-red-600" @click="removeLink(shownLink)">حذف پیوند</button>
-                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="shownLink = null">بستن</button>
+                    <button type="button" x-show="shownLink?.mine" class="text-muted hover:text-red-600" @click="removeLink(shownLink)">{{ __('حذف پیوند') }}</button>
+                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="shownLink = null">{{ __('بستن') }}</button>
                 </div>
             </div>
 
             <div x-show="writing" x-cloak x-transition.opacity @keydown.escape.window="writing = false"
                  class="fixed inset-x-0 bottom-0 sm:inset-auto sm:bottom-6 sm:start-6 z-50 sm:w-[26rem] p-4 bg-surface border border-line-strong shadow-2xl rounded-t-xl sm:rounded-xl space-y-3" data-text-note-box>
                 <div class="flex items-center gap-2">
-                    <p class="text-sm font-bold text-ink">یادداشت روی تکه‌ای از متن</p>
-                    <span class="text-[11px] text-muted" x-text="pub ? 'عمومی، برای همۀ خوانندگان' : 'فقط برای خودتان'"></span>
-                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="writing = false" aria-label="بستن">×</button>
+                    <p class="text-sm font-bold text-ink">{{ __('یادداشت روی تکه‌ای از متن') }}</p>
+                    <span class="text-[11px] text-muted" x-text="pub ? '{{ __('عمومی، برای همۀ خوانندگان') }}' : '{{ __('فقط برای خودتان') }}'"></span>
+                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="writing = false" aria-label="{{ __('بستن') }}">×</button>
                 </div>
                 <blockquote class="border-s-2 border-gold ps-2 text-xs text-muted font-lotus leading-6 max-h-24 overflow-y-auto" x-text="anchor ? '«' + anchor.quote + '»' : ''"></blockquote>
-                <textarea x-ref="body" x-model="body" rows="4" maxlength="20000" placeholder="یادداشت شما…"
+                <textarea x-ref="body" x-model="body" rows="4" maxlength="20000" placeholder="{{ __('یادداشت شما…') }}"
                           @keydown.ctrl.enter.prevent="save()" @keydown.meta.enter.prevent="save()"
                           class="w-full rounded-lg border border-line-strong bg-paper px-3 py-2 text-sm text-ink leading-relaxed"></textarea>
                 <div class="space-y-1 text-xs" data-text-note-public>
-                    <label class="inline-flex items-center gap-1.5 text-ink"><input type="checkbox" x-model="pub"> عمومی هم باشد</label>
+                    <label class="inline-flex items-center gap-1.5 text-ink"><input type="checkbox" x-model="pub"> {{ __('عمومی هم باشد') }}</label>
                     <div x-show="pub" x-cloak class="flex flex-wrap items-center gap-1 text-muted">
-                        با نام <input x-model="credit" maxlength="150" placeholder="بی‌نام: «یک پژوهشگر»" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink">
-                        <span x-text="config.canPublish ? 'بی‌درنگ منتشر می‌شود.' : 'پس از داوری منتشر می‌شود.'"></span>
+                        {{ __('با نام') }} <input x-model="credit" maxlength="150" placeholder="{{ __('بی‌نام: «یک پژوهشگر»') }}" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink">
+                        <span x-text="config.canPublish ? '{{ __('بی‌درنگ منتشر می‌شود.') }}' : '{{ __('پس از داوری منتشر می‌شود.') }}'"></span>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 text-xs">
-                    <span class="text-muted">Ctrl+Enter برای ذخیره</span>
-                    <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="writing = false">انصراف</button>
-                    <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! body.trim()" @click="save()">ذخیره</button>
+                    <span class="text-muted">{{ __('Ctrl+Enter برای ذخیره') }}</span>
+                    <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="writing = false">{{ __('انصراف') }}</button>
+                    <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! body.trim()" @click="save()">{{ __('ذخیره') }}</button>
                 </div>
             </div>
 
@@ -209,19 +209,19 @@
                 <template x-if="shown && shown.mine">
                     <div class="space-y-1 text-[11px]">
                         <p class="text-muted" x-show="shown.public">
-                            عمومی<span x-show="shown.credit" x-text="'، با نام ' + shown.credit"></span> · <b class="text-ink" x-text="config.statuses[shown.public]"></b>
+                            {{ __('عمومی') }}<span x-show="shown.credit" x-text="'{{ __('، با نام :name') }}'.replace(':name', () => shown.credit)"></span> · <b class="text-ink" x-text="config.statuses[shown.public]"></b>
                         </p>
-                        <p class="text-muted" x-show="shown.public === 'rejected' && shown.review_note" x-text="'یادداشت داور: ' + shown.review_note"></p>
+                        <p class="text-muted" x-show="shown.public === 'rejected' && shown.review_note" x-text="'{{ __('یادداشت داور: :note') }}'.replace(':note', () => shown.review_note)"></p>
                         <div class="flex items-center gap-3 pt-1 border-t border-line">
-                            <a href="{{ route('desk', ['tab' => 'notes']) }}" class="text-muted hover:text-cinnabar">ویرایش در میز کار</a>
-                            <button type="button" class="text-muted hover:text-cinnabar" @click="setPublic(shown, ! shown.public)" x-text="shown.public ? 'خصوصی کن' : 'عمومی کن'" data-text-note-toggle></button>
-                            <button type="button" class="text-muted hover:text-red-600" @click="remove(shown)">حذف</button>
-                            <button type="button" class="ms-auto text-muted hover:text-ink" @click="close()">بستن</button>
+                            <a href="{{ route('desk', ['tab' => 'notes']) }}" class="text-muted hover:text-cinnabar">{{ __('ویرایش در میز کار') }}</a>
+                            <button type="button" class="text-muted hover:text-cinnabar" @click="setPublic(shown, ! shown.public)" x-text="shown.public ? '{{ __('خصوصی کن') }}' : '{{ __('عمومی کن') }}'" data-text-note-toggle></button>
+                            <button type="button" class="text-muted hover:text-red-600" @click="remove(shown)">{{ __('حذف') }}</button>
+                            <button type="button" class="ms-auto text-muted hover:text-ink" @click="close()">{{ __('بستن') }}</button>
                         </div>
                     </div>
                 </template>
                 <template x-if="shown && ! shown.mine">
-                    <div class="flex pt-1 border-t border-line text-[11px]"><button type="button" class="ms-auto text-muted hover:text-ink" @click="close()">بستن</button></div>
+                    <div class="flex pt-1 border-t border-line text-[11px]"><button type="button" class="ms-auto text-muted hover:text-ink" @click="close()">{{ __('بستن') }}</button></div>
                 </template>
             </div>
         </div>
@@ -229,11 +229,11 @@
     {{-- the public notes of the page, as a list under the text --}}
     <template x-if="publicCount">
         <details class="basis-full text-[11px] text-muted" data-text-notes-public>
-            <summary class="cursor-pointer" x-text="publicCount.toLocaleString('fa-IR') + ' یادداشت عمومی روی متن این صفحه'"></summary>
+            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('fa-IR'))"></summary>
             <template x-for="n in notes.filter(n => n.public === 'published' && marks[n.id])" :key="n.id">
                 <button type="button" class="block w-full text-start mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1 hover:border-gold" @click="reveal(n, $event)">
                     <span class="block font-lotus text-muted" x-text="'«' + n.quote.slice(0, 120) + (n.quote.length > 120 ? '…' : '') + '»'"></span>
-                    <span class="block" x-text="n.mine ? 'یادداشت شما' : n.name"></span>
+                    <span class="block" x-text="n.mine ? '{{ __('یادداشت شما') }}' : n.name"></span>
                 </button>
             </template>
         </details>
@@ -241,17 +241,17 @@
     {{-- notes whose piece is no longer in the text, as the text was changed since --}}
     <template x-if="lost.length">
         <details class="basis-full text-[11px] text-muted" data-text-notes-lost>
-            <summary class="cursor-pointer" x-text="lost.length.toLocaleString('fa-IR') + ' یادداشت که تکۀ متنش در این صفحه پیدا نشد'"></summary>
+            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت که تکۀ متنش در این صفحه پیدا نشد') }}'.replace(':count', lost.length.toLocaleString('fa-IR'))"></summary>
             <template x-for="n in lost" :key="n.id">
                 <div class="mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1">
                     <p class="font-lotus text-muted" x-text="'«' + n.quote + '»'"></p>
                     <div x-html="n.html"></div>
                     <div class="flex gap-3">
                         <button type="button" class="text-muted hover:text-cinnabar" @click="moving = (moving?.id === n.id ? null : n)" data-text-note-move
-                                x-text="moving?.id === n.id ? 'انصراف از جابه‌جایی' : 'جای تازه‌اش را در متن برگزینید'"></button>
-                        <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">حذف</button>
+                                x-text="moving?.id === n.id ? '{{ __('انصراف از جابه‌جایی') }}' : '{{ __('جای تازه‌اش را در متن برگزینید') }}'"></button>
+                        <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">{{ __('حذف') }}</button>
                     </div>
-                    <p x-show="moving?.id === n.id" class="text-ink">تکۀ تازه را در متن انتخاب کنید و دکمۀ زیر آن را بزنید.</p>
+                    <p x-show="moving?.id === n.id" class="text-ink">{{ __('تکۀ تازه را در متن انتخاب کنید و دکمۀ زیر آن را بزنید.') }}</p>
                 </div>
             </template>
         </details>

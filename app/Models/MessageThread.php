@@ -84,7 +84,7 @@ class MessageThread extends Model
     /** The name the user sees for the staff side */
     public function staffLabel(): string
     {
-        return $this->kind === self::KIND_SUGGESTION ? 'داور فهارس' : 'مدیریت فهارس';
+        return $this->kind === self::KIND_SUGGESTION ? __('داور فهارس') : __('مدیریت فهارس');
     }
 
     /**

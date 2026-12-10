@@ -614,6 +614,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Audit Trail & Activity Logs
     Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])->middleware('can:audit.view')->name('audit-logs.index');
+    // Each user's decisions and changes in a period (step 14.611)
+    Route::get('/activity', [\App\Http\Controllers\Admin\ActivityController::class, 'index'])->middleware('can:audit.view')->name('activity.index');
     Route::post('/audit-logs/{log}/rollback', [AdminAuditLogController::class, 'rollback'])->middleware('can:audit.rollback')->name('audit-logs.rollback');
 
     // What people search for (backlog item 83)
@@ -632,6 +634,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // User & Roles Management
     Route::resource('users', AdminUserController::class)->only(['index', 'edit', 'update', 'destroy'])->middleware('can:users.manage');
+    Route::put('users/{user}/permissions', [AdminUserController::class, 'permissions'])->name('users.permissions')->middleware('can:roles.manage');
 
     // Direct messages to users and their templates (backlog item 91)
     Route::middleware('can:users.message')->prefix('messages')->name('messages.')->controller(\App\Http\Controllers\Admin\MessageController::class)->group(function () {
