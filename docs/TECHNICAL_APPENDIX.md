@@ -18001,6 +18001,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
 - **`<x-ui.machine-badge>`:** جعبۀ توضیح نشان «استخراج خودکار، بازبینی‌نشده» با `end-0` از لبۀ چپ نشان به راست باز می‌شد. نشانی که نزدیک لبۀ راست صفحه بود، مانند نشان متن مأخذ در صفحۀ نسخه، جعبه‌اش را در عرض ۱۲۰۰ پیکسل ۲۵ پیکسل بیرون از صفحه می‌برد، و در گوشی کل صفحه را به پهلو می‌کشید. حالا `show()` جای جعبه را حساب می‌کند (`x`، از لبۀ چپ خود نشان): جعبه به سوی آغاز صفحه باز می‌شود، و اگر جا نباشد، تا ۸ پیکسل مانده به لبه درون صفحه برمی‌گردد.
+- **نوار زیر تکۀ برگزیده (`<x-text-notes>`، `text-anchor.js`):** نوار سه‌دکمه‌ای «یادداشت روی این تکه / پیوند به رکورد / اصلاح متن» (حدود ۳۳۶ پیکسل) زیر میانۀ گزینش می‌نشیند. در گوشی ۳۹۰ پیکسلی، گزینشی نزدیک لبه آن را تا ۴۹ پیکسل بیرون از صفحه می‌برد و «یادداشت روی این تکه» بریده می‌شد. حالا `check()` پس از نشان دادن نوار، پهنای آن را (`x-ref="bar"`) می‌سنجد و `x` را تا ۸ پیکسل مانده به لبه درون صفحه نگه می‌دارد.
+- **نام کهنۀ در مشارکت:** پنج متن عمومی هنوز خواننده را به دکمۀ «پیشنهاد اصلاح» می‌فرستادند، که از گام ۱۴.۱۵۶ «مشارکت در این صفحه» نام دارد: پنجرۀ `<x-feedback>`، `pages/contact`، `contributions/index`، `my/suggestions` و `cite/show`. سه کلید `lang/ar.json` با همان متن تازه شدند و در عربی «اقتراح تصحيح» جای خود را به «المساهمة في هذه الصفحة» (ترجمۀ خود دکمه) داد.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
 
@@ -18028,6 +18030,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
 
+### گام ۱۴.۶۲۰: صفحۀ «راهنمای مشارکت»
+- **مسیر:** `Route::view('/guide/contribute', 'guide.contribute')`، با نام `guide.contribute`. زیر پیشوند ‎/ar‎ هم هست.
+- **`resources/views/guide/contribute.blade.php`:**
+  - همۀ جمله‌ها `__()` هستند. پیوند «بخش n»، برچسب پررنگ «…» و نشانی درون جمله جای‌نگهدار `:link`، `:label` و `:address` اند و جمله خام چاپ می‌شود.
+  - شرح شماره‌های هر تصویر در آرایۀ `$legends` بالای صفحه است: `'desktop' => [...]` و `'mobile' => [...]`، یا `null` وقتی شماره‌های گوشی همان رایانه است.
+  - x-data صفحه `dev` را از `localStorage['guide-dev']` می‌خواند، وگرنه از `matchMedia('(max-width: 640px), (pointer: coarse)')`. نوار «تصویرها برای» زیر سربرگ چسبان است (`top-[81px]`).
+- **`<x-guide.figure name alt legend>`:** برای هر دستگاه یک `<figure data-guide-figure="{name}-{dev}">` با `x-show`. تصویر در `public/images/guide/contribute/{name}-{dev}.webp` است. شماره‌ها `[n, right%, top%]` و حلقه‌ها `[right%, top%, width%, height%]` اند و از `App\Support\ContributeGuide::FIGURES` می‌آیند، که اندازۀ تصویر را هم دارد.
+- **ساختن تصویرها:** ابزار این کار بیرون از مخزن ماند. Chrome بی‌سر با CDP روی کپی محلی بود، و درخواست‌های `/storage/*` به fahares.net (فقط خواندنی) می‌رفتند. مستطیل عنصرها اندازه گرفته شد، با Pillow برش خورد و WebP شد (۳۲ تصویر، ۱٫۷ مگابایت). جای شماره‌ها درصدی از برش است. برای تصویر تازه، باید هم عکس و هم `FIGURES` با هم به‌روز شوند.
+- **پیوندها:** `layouts/app` (پانویس، پیش از «تماس با ما»)، `contributions/index` (سرآغاز)، و `components/suggest/desk` (زیر کارت «چیز دیگری»، `data-contribute-guide-link`، در زبانۀ تازه).
+- **`<x-feedback>`:** جملۀ «نشانی همین صفحه همراه گزارش فرستاده می‌شود…» در گام ۱۴.۶۰۳ نام «مشارکت در این صفحه» را گرفت، ولی هنوز `__()` نداشت. `TranslationsTest` (صفحۀ نسخه در عربی) آن را یافت. اکنون `__()` و عربی دارد.
+- **آزمون‌ها:** `tests/Feature/ContributeGuideTest.php` (۳):
+  - هر تصویر `FIGURES` پرونده و `<figure>` دارد، و شرحش به شمار بزرگ‌ترین شماره سطر دارد؛
+  - پیوند از «اصلاحات و تعلیقات» و پانویس؛
+  - صفحۀ عربی.
 ### گام ۱۴.۶۰۸: جدول `user_permissions` و `User::hasPermission`
 - **migration ‏`2026_12_10_500001`:** جدول `user_permissions`، با ستون‌های `user_id` (حذف آبشاری)، `permission`، `granted` (بولی) و `granted_by`، و یکتا بر `user_id` و `permission`.
 - **`User::hasPermission($key)`:** برای کاربری که مدیر کل نیست، اگر `permissionExceptions()` کلید را داشته باشد همان را برمی‌گرداند. وگرنه `Permissions::allows($role, $key)` را می‌خواند. ‏`permissionExceptions()` یک بار برای هر نمونۀ مدل خوانده می‌شود. ‏`Gate::before` و اعلان‌هایی که با `permission` تعریف شده‌اند از همین راه می‌گذرند.

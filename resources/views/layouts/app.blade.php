@@ -465,6 +465,7 @@
                         <li><a href="{{ route('lists.index') }}" class="hover:text-amber-100 transition">{{ __('فهرست‌های پژوهشگران') }}</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">{{ __('درباره فهارس') }}</a></li>
                         <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">{{ __('سپاس‌گزاری') }}</a></li>
+                        <li><a href="{{ route('guide.contribute') }}" class="hover:text-amber-100 transition">{{ __('راهنمای مشارکت') }}</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">{{ __('تماس با ما') }}</a></li>
                         <li x-data><button type="button" @click="$dispatch('open-feedback')" class="hover:text-amber-100 transition cursor-pointer text-right">{{ __('گزارش اشکال یا پیشنهاد') }}</button></li>
                     </ul>
