@@ -98,7 +98,7 @@
             <select name="kind" class="{{ $select }}">
                 <option value="">{{ __('همه') }}</option>
                 @foreach(\App\Suggestions\Contributions::KINDS as $kind => $label)
-                    <option value="{{ $kind }}" @selected($filters['kind'] === $kind)>{{ $label }}</option>
+                    <option value="{{ $kind }}" @selected($filters['kind'] === $kind)>{{ __($label) }}</option>
                 @endforeach
             </select>
         </label>
