@@ -17878,3 +17878,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۰: کلیدهای سری فنخا
 - **داده:** [citation_forms_fankha_series_step14_600.php](../database/data/citation_forms_fankha_series_step14_600.php) ۱۵۸ کلید `series@city|library` (یا `city|library`) را به `line_library` شکل `page_text` فنخا برای ۲۲ فهرست می‌افزاید. اگر فنخا برای فهرستی شکل نداشته باشد، شکل تازه با نام‌های شکل‌های عمومی همان فهرست ساخته می‌شود (۷ شکل). شمار سنجش هر کلید کنار آن آمده است. اجرای دوباره چیزی تغییر نمی‌دهد، و `$undo = true` آن را برمی‌گرداند.
 - **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`، با «[مؤید: ۳-۲۹۷]».
+
+### گام ۱۴.۶۰۱: شکل‌های ارجاع فهرست مجلس
+- **داده:** [citation_forms_majlis_step14_601.php](../database/data/citation_forms_majlis_step14_601.php) ده شکل `page_text` می‌سازد که مجلس ارجاع‌دهنده است، با `{volumes, pairs_after_name, volume_first}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest`.
+
