@@ -18083,3 +18083,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۷۱۷ به ۹۱٬۶۴۹ و کتابخانه‌ها را از ۴۴۷ به ۴۴۶ برگرداند. ورود دوباره یکسان بود.
   - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از زاویۀ ازبکیه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-travnik.json`.
+
+### گام ۱۴.۶۲۴: vHMML، کتابخانۀ دانشگاه لیدن
+- **کتابخانه:** repository 1251، `leiden`، با کتابخانۀ موجود `nl-leiden-university` (id محلی ۱۱۲۶). مشخصاتش در `LIBRARIES` همان مقادیر سایت است، پس دستور آن را «unchanged» می‌گذارد. این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `leiden` را هم دارد.
+- **`latin-titles-leiden-fa.tsv`:** ۵۶ ردیف، یکی عنوان («خطب السنة») و بقیه توصیف.
+- **تطبیق:**
+  - ۷۲ نسخه موجود: ۵۷ با کلید Fihrist، ۱۰ با عنوان و مؤلف، یکی دستی و ۴ با واژه‌ها و مؤلف.
+  - ۸۰ نسخه تازه، که ۵۷ تای آن‌ها بی عنوان‌اند.
+- **`overrides-leiden.tsv` (۵ تصمیم):** ۴ پیوند کلید جدا شد، و «دیوان» برعی به `d-ul-buri-v15-56` رفت.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۷۹۳ به ۹۱٬۷۱۷ و نسخه‌های لیدن را از ۱۵۳ به ۱ برگرداند، و کتابخانه ماند. ورود دوباره یکسان بود.
+  - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از تراونیک: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-leiden.json`.
