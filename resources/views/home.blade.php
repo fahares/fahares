@@ -30,7 +30,7 @@
 
     {{-- Search sheet --}}
     <section class="max-w-5xl mx-auto px-4 sm:px-6 {{ $hero ? '-mt-14 sm:-mt-[110px]' : 'mt-10' }} relative z-20">
-        <div class="relative bg-surface border border-gold shadow-[inset_0_0_0_4px_var(--surface),inset_0_0_0_5px_var(--line),0_20px_40px_-24px_rgb(0_0_0/0.45)] px-5 py-7 sm:px-10 sm:py-9 text-center space-y-4">
+        <div class="relative bg-surface border border-gold shadow-[inset_0_0_0_4px_var(--surface),inset_0_0_0_5px_var(--line),0_20px_40px_-24px_rgb(0_0_0/0.45)] px-3 py-7 sm:px-10 sm:py-9 text-center space-y-4">
             <div class="flex flex-col items-center md:flex-row md:justify-center md:gap-8 md:pt-4">
                 <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-512.png') }}" alt="" width="176" height="176" class="h-24 w-24 sm:h-32 sm:w-32 md:h-44 md:w-44 shrink-0">
                 <div class="flex flex-col items-center mt-4 md:mt-0 md:items-start md:text-right">
@@ -41,7 +41,13 @@
             </div>
             <h2 class="font-naskh text-lg sm:text-[22px] font-bold text-ink leading-[1.6] text-balance md:pt-2 !mb-0"@datalang(SiteSetting::textLanguage('home.headline'))>{{ SiteSetting::text('home.headline') }}</h2>
 
-            <div x-data="{ activeTab: 'works' }" class="max-w-3xl mx-auto text-right pt-1">
+            {{-- One short placeholder per tab, so it fits a phone's width whole --}}
+            <div x-data="{ activeTab: 'works', placeholders: @js([
+                    'works' => __('عنوان اثر یا نام مؤلف'),
+                    'manuscripts' => __('عنوان، آغاز و انجام، یا شمارۀ نسخه'),
+                    'authors' => __('نام پدیدآور'),
+                    'scribes' => __('نام کاتب'),
+                 ]) }" class="max-w-3xl mx-auto text-right pt-1">
                 <div class="flex items-center justify-center gap-1.5 mb-3 text-xs sm:text-sm font-semibold" role="tablist" aria-label="{{ __('دامنۀ جست‌وجو') }}">
                     @foreach(['works' => __('آثار'), 'manuscripts' => __('نسخه‌ها'), 'authors' => __('پدیدآوران'), 'scribes' => __('کاتبان')] as $tab => $tabLabel)
                         <button type="button" role="tab" @click="activeTab = '{{ $tab }}'" :aria-selected="activeTab === '{{ $tab }}'"
@@ -56,11 +62,11 @@
                     <label for="home-search" class="sr-only">{{ __('جست‌وجو') }}</label>
                     <div class="relative flex items-center">
                         <input type="text" name="q" id="home-search" autocomplete="off"
-                               placeholder="{{ __('عنوان اثر، نام مؤلف، کاتب، آغاز و انجام، یا شمارۀ نسخه') }}"
-                               class="w-full pr-12 pl-28 py-3.5 sm:py-4 bg-paper text-ink placeholder:text-muted text-base rounded-sm border border-line-strong focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 outline-none transition">
-                        <svg class="absolute right-4 w-5 h-5 text-muted group-focus-within:text-cinnabar transition pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                        <button type="submit" class="absolute left-1.5 px-5 py-2.5 bg-cinnabar text-on-cinnabar font-semibold rounded-sm text-sm hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer">
-                            <span>{{ __('جست‌وجو') }}</span>
+                               placeholder="{{ __('عنوان اثر یا نام مؤلف') }}" :placeholder="placeholders[activeTab]"
+                               class="w-full pr-10 sm:pr-12 pl-14 sm:pl-28 py-3.5 sm:py-4 bg-paper text-ink placeholder:text-muted text-base rounded-sm border border-line-strong focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 outline-none transition">
+                        <svg class="absolute right-3.5 sm:right-4 w-5 h-5 text-muted group-focus-within:text-cinnabar transition pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <button type="submit" aria-label="{{ __('جست‌وجو') }}" class="absolute left-1.5 px-3.5 sm:px-5 py-2.5 bg-cinnabar text-on-cinnabar font-semibold rounded-sm text-sm hover:opacity-90 transition flex items-center gap-1.5 cursor-pointer">
+                            <span class="hidden sm:inline">{{ __('جست‌وجو') }}</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m6-6-6 6 6 6"/></svg>
                         </button>
                     </div>
