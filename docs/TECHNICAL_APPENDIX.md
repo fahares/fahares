@@ -18156,22 +18156,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از میلی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-gaza.json`.
 
-### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
-
-- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
-- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
-- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
-- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
-- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
-- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
-- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
-- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
 ### گام ۱۴.۶۱۸: `volume_map` برای هر نام
 - **کد:**
   - `BibliographyLinks::link` نقشه‌ای را که کلیدهایش نام است (نه شمارۀ جلد) با `mapOfName()` برمی‌گزیند. آن تابع نامی را می‌جوید که آخر از همه پیش از عدد، در `self::$gap` آمده است. هم نام و هم آن متن با `tightKey` سنجیده می‌شوند.
   - اگر هیچ نامی پیدا نشود، چیزی خوانده نمی‌شود.
 - **داده:** [citation_forms_fuqaha_tabaqat_step14_618.php](../database/data/citation_forms_fuqaha_tabaqat_step14_618.php).
 - **آزمون:** `MajlisCatalogueCitationsTest::test_a_volume_map_is_chosen_by_the_name_before_the_pair`.
+
+### گام ۱۴.۶۱۹: vHMML، زاویۀ ازبکیۀ قدس
+- **کتابخانه:** repository 763، `uzbak`، با نام «زاویۀ ازبکیه» در قدس، فلسطین (`ps-jerusalem-zawiya-uzbakiyya`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `uzbak` را هم دارد.
+- **`latin-titles-uzbak-fa.tsv`:** ۱۵ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۹۹ نسخه موجود: ۵۷ با کلید Fihrist، ۱۸ با عنوان و مؤلف، ۱۳ تنها با عنوان، ۴ دستی و ۷ با روش‌های دیگر.
+  - ۱۳۳ نسخه تازه.
+- **`overrides-uzbak.tsv` (۶ تصمیم):** همه بی زیرعامل بازبینی شدند. «مختصر الوقایة» صدرالشریعه همان «النقایة» سایت ماند، و «نام حق» شرف‌الدین بخاری همان «مقدمة الصلاة» او.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۶۴۹ به ۹۱٬۵۱۸ و کتابخانه‌ها را از ۴۴۶ به ۴۴۵ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از غزه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-uzbak.json`.
 
 ### گام ۱۴.۶۲۰: صفحۀ «راهنمای مشارکت»
 - **مسیر:** `Route::view('/guide/contribute', 'guide.contribute')`، با نام `guide.contribute`. زیر پیشوند ‎/ar‎ هم هست.
@@ -18188,6 +18190,29 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - پیوند از «اصلاحات و تعلیقات» و پانویس؛
   - صفحۀ عربی.
 
+### گام ۱۴.۶۲۱: vHMML، بایگانی کانتون تراونیک
+- **کتابخانه:** repository 2020، `travnik`، با نام «بایگانی کانتون تراونیک» در تراونیک، بوسنی و هرزگوین (`ba-travnik-cantonal-archive`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `travnik` را هم دارد.
+- **`latin-titles-travnik-fa.tsv`:** ۱۷ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۱۴۱ نسخه موجود: ۱۰۷ با کلید Fihrist، ۲۱ با عنوان و مؤلف، ۹ دستی و ۴ با روش‌های دیگر.
+  - ۶۸ نسخه تازه.
+- **`overrides-travnik.tsv` (۱۲ تصمیم):** ۲۳ سطر کلید، ۱۷ سطر مؤلف دیگر و ۱۴ نامزد عنوان نزدیک بی زیرعامل بازبینی شدند. «الفوائد الفناریة» به اثری پیوست که vHMML پیش‌تر ساخته بود، و نام مؤلف آن لاتین است. «معدل الصلاة» برکلی همان «الطمأنینة فی الصلاة» سایت ماند.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۷۱۷ به ۹۱٬۶۴۹ و کتابخانه‌ها را از ۴۴۷ به ۴۴۶ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از زاویۀ ازبکیه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-travnik.json`.
+
+### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
+
+- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
+- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
+- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
+- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
+- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
+- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
+- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
+- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
+
 ### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
 
 - **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
@@ -18206,34 +18231,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
 - **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
 
-### گام ۱۴.۶۲۵: خط تیره میان دو واژۀ یک نام
-- **کد:** `BibliographyLinks::namedRightBefore` پیش از بریدن متن، « - » میان دو حرف را به «، » برمی‌گرداند. `sourceAfter` دو تکه‌ای را که با ویرگول جدا شده‌اند به هم می‌پیوندد و می‌آزماید.
-  - الگوی نام هم باید خط تیره را بپذیرد (`-?`)، چون عبارت ارجاع در `readProse` با همان الگو یافته می‌شود.
-- **داده:** [citation_forms_kalam_tehran_step14_625.php](../database/data/citation_forms_kalam_tehran_step14_625.php).
-- **آزمون:** `MajlisCatalogueCitationsTest::test_a_name_with_a_dash_in_it_is_read`.
-### گام ۱۴.۶۱۹: vHMML، زاویۀ ازبکیۀ قدس
-- **کتابخانه:** repository 763، `uzbak`، با نام «زاویۀ ازبکیه» در قدس، فلسطین (`ps-jerusalem-zawiya-uzbakiyya`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `uzbak` را هم دارد.
-- **`latin-titles-uzbak-fa.tsv`:** ۱۵ ردیف، همه توصیف.
-- **تطبیق:**
-  - ۹۹ نسخه موجود: ۵۷ با کلید Fihrist، ۱۸ با عنوان و مؤلف، ۱۳ تنها با عنوان، ۴ دستی و ۷ با روش‌های دیگر.
-  - ۱۳۳ نسخه تازه.
-- **`overrides-uzbak.tsv` (۶ تصمیم):** همه بی زیرعامل بازبینی شدند. «مختصر الوقایة» صدرالشریعه همان «النقایة» سایت ماند، و «نام حق» شرف‌الدین بخاری همان «مقدمة الصلاة» او.
-- **تمرین:**
-  - `--undo` آثار را از ۹۱٬۶۴۹ به ۹۱٬۵۱۸ و کتابخانه‌ها را از ۴۴۶ به ۴۴۵ برگرداند. ورود دوباره یکسان بود.
-  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
-- **تولید:** پس از غزه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-uzbak.json`.
-
-### گام ۱۴.۶۲۱: vHMML، بایگانی کانتون تراونیک
-- **کتابخانه:** repository 2020، `travnik`، با نام «بایگانی کانتون تراونیک» در تراونیک، بوسنی و هرزگوین (`ba-travnik-cantonal-archive`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `travnik` را هم دارد.
-- **`latin-titles-travnik-fa.tsv`:** ۱۷ ردیف، همه توصیف.
-- **تطبیق:**
-  - ۱۴۱ نسخه موجود: ۱۰۷ با کلید Fihrist، ۲۱ با عنوان و مؤلف، ۹ دستی و ۴ با روش‌های دیگر.
-  - ۶۸ نسخه تازه.
-- **`overrides-travnik.tsv` (۱۲ تصمیم):** ۲۳ سطر کلید، ۱۷ سطر مؤلف دیگر و ۱۴ نامزد عنوان نزدیک بی زیرعامل بازبینی شدند. «الفوائد الفناریة» به اثری پیوست که vHMML پیش‌تر ساخته بود، و نام مؤلف آن لاتین است. «معدل الصلاة» برکلی همان «الطمأنینة فی الصلاة» سایت ماند.
-- **تمرین:**
-  - `--undo` آثار را از ۹۱٬۷۱۷ به ۹۱٬۶۴۹ و کتابخانه‌ها را از ۴۴۷ به ۴۴۶ برگرداند. ورود دوباره یکسان بود.
-  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
-- **تولید:** پس از زاویۀ ازبکیه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-travnik.json`.
+### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
+- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
+- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
+- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
+- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
+- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
 
 ### گام ۱۴.۶۲۴: vHMML، کتابخانۀ دانشگاه لیدن
 - **کتابخانه:** repository 1251، `leiden`، با کتابخانۀ موجود `nl-leiden-university` (id محلی ۱۱۲۶). مشخصاتش در `LIBRARIES` همان مقادیر سایت است، پس دستور آن را «unchanged» می‌گذارد. این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `leiden` را هم دارد.
@@ -18246,6 +18249,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۷۹۳ به ۹۱٬۷۱۷ و نسخه‌های لیدن را از ۱۵۳ به ۱ برگرداند، و کتابخانه ماند. ورود دوباره یکسان بود.
   - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از تراونیک: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-leiden.json`.
+
+### گام ۱۴.۶۲۵: خط تیره میان دو واژۀ یک نام
+- **کد:** `BibliographyLinks::namedRightBefore` پیش از بریدن متن، « - » میان دو حرف را به «، » برمی‌گرداند. `sourceAfter` دو تکه‌ای را که با ویرگول جدا شده‌اند به هم می‌پیوندد و می‌آزماید.
+  - الگوی نام هم باید خط تیره را بپذیرد (`-?`)، چون عبارت ارجاع در `readProse` با همان الگو یافته می‌شود.
+- **داده:** [citation_forms_kalam_tehran_step14_625.php](../database/data/citation_forms_kalam_tehran_step14_625.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_name_with_a_dash_in_it_is_read`.
 
 ### گام ۱۴.۶۲۶: vHMML، موزۀ شهر هرر
 - **کتابخانه:** repository 752، `harar`، با نام «موزۀ شهر هرر (شریف)» در هرر، اتیوپی (`et-harar-sherif-museum`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `harar` را هم دارد.
@@ -18261,17 +18270,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۳۷ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از لیدن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-harar.json`.
 
-### گام ۱۴.۶۲۸: ارجاع طبقات به خودش
-- **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
-- **کد:** کد تازه‌ای ندارد.
-
-### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
-- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
-- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
-- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
-- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
-- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
-
 ### گام ۱۴.۶۲۷: جمله‌های `Contributions`
 
 - **`Contributions::sentence($translated, $parts)`:** رشتۀ ترجمه‌شده را در `:نام`ها می‌شکند و به جای هر نام تکه‌اش را می‌گذارد (رشته، پیوند `['label', 'url']` یا فهرستی از تکه‌ها)؛ خروجی همان فهرست تخت پیشین است. رشته را جای فراخوانی با `__('…')` صریح می‌دهد تا اسکنر کلید را ببیند.
@@ -18279,3 +18277,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پیش‌بند «نسخۀ «x»،»** جدا ساخته و پیش از جمله گذاشته می‌شود (کلید `:type :record،`)، تا شمار کلیدها دو برابر نشود.
 - **`RecordRelations::displayOptions`:** پارامتر سوم `$chosenPhrase`، به جای `str_replace('انتخاب‌شده', 'زیر', …)` که ترجمه‌پذیر نبود.
 - **داده می‌ماند:** مقایسۀ `credit_name` با «فهرست …» و «همان نسخه»، و شمارۀ نسخه و نام کتابخانه (رقمشان دست نمی‌خورد).
+
+### گام ۱۴.۶۲۸: ارجاع طبقات به خودش
+- **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
+- **کد:** کد تازه‌ای ندارد.
