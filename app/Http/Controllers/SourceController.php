@@ -151,6 +151,15 @@ class SourceController extends Controller
             ->get(['l.id', DB::raw('coalesce(l.full_name, l.name) as name'), DB::raw('count(*) as n')])
             ->mapWithKeys(fn ($r) => [(int) $r->id => ['name' => $r->name, 'count' => (int) $r->n]])->all());
 
+        // The cache holds the Persian names; they are put in the page's language after it is read (no locale in the key)
+        if (count($rows) > 1 && app()->getLocale() !== config('locales.default')) {
+            $models = \App\Models\Library::whereIn('id', array_keys($rows))->get()->keyBy('id');
+            foreach ($rows as $id => &$row) {
+                $row['name'] = $models[$id]?->display_name ?? $row['name'];
+            }
+            unset($row);
+        }
+
         return count($rows) > 1 ? $rows : [];
     }
 

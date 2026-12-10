@@ -13,7 +13,8 @@ use RuntimeException;
  * Posts a site notice to the site's Telegram channel with the notification bot, which must be an
  * admin of that channel. A notice is posted once, when it first runs; a later change of its text edits
  * the same post. Only a notice for everyone goes out, since the channel is public. The channel and
- * the footer closing every post are site settings (telegram.channel, telegram.footer).
+ * the footer closing every post are site settings (telegram.channel, telegram.footer). A notice written for another
+ * language than the default one is not posted (the channel is Persian).
  */
 class AnnouncementTelegram
 {
@@ -92,7 +93,8 @@ class AnnouncementTelegram
      */
     public static function sync(Announcement $a): string
     {
-        if (! $a->telegram || $a->audience !== 'all') {
+        // The channel is Persian: a notice of another language waits for its own channel (step 14.634)
+        if (! $a->telegram || $a->audience !== 'all' || $a->isForOtherLanguage()) {
             return 'none';
         }
         $posted = (bool) $a->telegram_message_id;

@@ -613,6 +613,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Libraries & Archives
     Route::resource('libraries', AdminLibraryController::class)->only(['index', 'edit', 'update'])->middleware('can:libraries.edit');
 
+    // The vocabulary's names in the site's other languages (step 14.632)
+    Route::middleware('can:translations.edit')->controller(\App\Http\Controllers\Admin\TranslationController::class)->group(function () {
+        Route::get('/translations', 'index')->name('translations.index');
+        Route::put('/translations', 'update')->name('translations.update');
+    });
+
     // Audit Trail & Activity Logs
     Route::get('/audit-logs', [AdminAuditLogController::class, 'index'])->middleware('can:audit.view')->name('audit-logs.index');
     // Each user's decisions and changes in a period (step 14.611)

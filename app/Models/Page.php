@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
@@ -13,6 +14,11 @@ use Illuminate\Support\Str;
  */
 class Page extends Model
 {
+    use HasTranslations;
+
+    /** The texts shown in the page's language (step 14.634): written in the panel under «ترجمه». */
+    public const TRANSLATABLE = ['title', 'body'];
+
     /** Slugs of the pages and the public route of each. */
     public const ROUTES = [
         'about' => 'about',
@@ -39,7 +45,18 @@ class Page extends Model
     /** The body as HTML. An opening «بسم الله …» line is centred, as it is in print. */
     public function getBodyHtmlAttribute(): string
     {
-        $html = Str::markdown((string) $this->body, [
+        return $this->bodyHtml($this->body);
+    }
+
+    /** The body in the page's language as HTML: the written translation, or the Persian text when there is none. */
+    public function trBodyHtml(): string
+    {
+        return $this->bodyHtml($this->tr('body'));
+    }
+
+    private function bodyHtml(?string $body): string
+    {
+        $html = Str::markdown((string) $body, [
             'html_input' => 'escape',
             'allow_unsafe_links' => false,
         ]);
@@ -50,7 +67,7 @@ class Page extends Model
     /** The start of the body as plain text, for the meta description. */
     public function getExcerptAttribute(): string
     {
-        $text = preg_replace('/^بسم الله\S*(\s+\S+){0,2}\s*/u', '', strip_tags($this->body_html));
+        $text = preg_replace('/^بسم الله\S*(\s+\S+){0,2}\s*/u', '', strip_tags($this->trBodyHtml()));
 
         return Str::limit(trim(preg_replace('/\s+/u', ' ', $text)), 220);
     }

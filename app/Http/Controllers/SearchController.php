@@ -988,7 +988,7 @@ class SearchController extends Controller
                         'id' => $m->id,
                         'work_title' => $m->work?->title ?? __('نسخه بدون عنوان'),
                         'author_name' => $m->work?->author?->name ?? $m->work?->author_name,
-                        'library' => $m->libraryRecord?->short_name ?? $m->library ?? __('کتابخانه نامشخص'),
+                        'library' => $m->libraryRecord?->short_name ?? \App\Support\Vocab::term($m->library) ?? __('کتابخانه نامشخص'),
                         'library_full_name' => $m->libraryRecord?->display_name,
                         'shelfmark' => $m->shelfmark,
                         'accession_number' => $m->shelfmark,

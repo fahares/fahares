@@ -258,7 +258,7 @@
                                 </td>
                                 <td class="py-2.5 px-3">{{ $work?->effective_author?->name ?? $work?->effective_author_name ?? '—' }}</td>
                                 @if($linked['type'] === 'manuscripts')
-                                    <td class="py-2.5 px-3">{{ $record->libraryRecord?->display_name ?? $record->library ?? '—' }}@if($record->shelfmark)<span class="text-muted"> · <span dir="ltr">{{ Num::digits($record->shelfmark) }}</span></span>@endif</td>
+                                    <td class="py-2.5 px-3">{{ $record->libraryRecord?->display_name ?? \App\Support\Vocab::term($record->library) ?? '—' }}@if($record->shelfmark)<span class="text-muted"> · <span dir="ltr">{{ Num::digits($record->shelfmark) }}</span></span>@endif</td>
                                 @endif
                                 <td class="py-2.5 px-3 whitespace-nowrap">
                                     @if($place && $read->has($entry->volume_number) && $entry->page_start)

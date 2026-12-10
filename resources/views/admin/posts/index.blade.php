@@ -22,6 +22,7 @@
             <x-admin.cell main>
                 <a href="{{ route('admin.posts.edit', $post) }}" class="font-bold text-ink hover:text-cinnabar">{{ $post->title }}</a>
                 <span class="text-xs text-muted tabular-nums">#{{ \App\Support\Fa::digits($post->id) }}</span>
+                @if($post->locale !== config('locales.default'))<span class="text-[11px] px-1.5 py-0.5 rounded-sm border border-line text-muted">{{ config('locales.supported.' . $post->locale . '.name', $post->locale) }}</span>@endif
                 @if($post->byline)<span class="block text-xs text-muted">{{ $post->byline }}</span>@endif
             </x-admin.cell>
             <x-admin.cell label="وضعیت" class="whitespace-nowrap">

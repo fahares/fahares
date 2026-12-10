@@ -49,7 +49,7 @@ final class PersonPlaces
                     'm.copy_date_end_from', 'w.primary_title as title', 'm.library', 'm.shelfmark']);
             foreach ($copies as $c) {
                 $rows[] = ['place' => $c->place, 'city' => $c->city, 'region' => $c->region, 'date' => DateSpan::fromColumns($c, 'copy_date'), 'what' => __('کتابت'),
-                    'title' => implode('، ', array_filter([$c->title, $c->library, $c->shelfmark ? __('ش') . ' ' . $c->shelfmark : null])) ?: __('نسخه'),
+                    'title' => implode('، ', array_filter([$c->title, Vocab::term($c->library), $c->shelfmark ? __('ش') . ' ' . $c->shelfmark : null])) ?: __('نسخه'),
                     'url' => route('manuscripts.show', $c->id)];
             }
         }

@@ -42,10 +42,10 @@
     <!-- Subject index -->
     <div class="columns-1 md:columns-2 lg:columns-3 gap-10 [column-fill:_balance]">
         @foreach($rootSubjects as $root)
-            @php $childNamesJson = json_encode($root->children->pluck('name')->toArray(), JSON_UNESCAPED_UNICODE); @endphp
-            <section x-show="matches('{{ addslashes($root->name) }}', {{ $childNamesJson }})" class="break-inside-avoid mb-8">
+            @php $childNamesJson = json_encode($root->children->map(fn ($c) => $c->tr('name'))->all(), JSON_UNESCAPED_UNICODE); @endphp
+            <section x-show="matches('{{ addslashes($root->tr('name')) }}', {{ $childNamesJson }})" class="break-inside-avoid mb-8">
                 <a href="{{ route('subjects.show', $root) }}" class="flex items-baseline gap-2 group">
-                    <h2 class="rubric text-lg group-hover:underline">{{ $root->name }}</h2>
+                    <h2 class="rubric text-lg group-hover:underline">{{ $root->tr('name') }}</h2>
                     <span class="leader" aria-hidden="true"></span>
                     <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ Num::num($root->works_count) }} {{ __('اثر') }}</span>
                 </a>
@@ -54,7 +54,7 @@
                         @foreach($root->children as $child)
                             <li>
                                 <a href="{{ route('subjects.show', $child) }}" class="flex items-baseline gap-2 py-0.5 group/c">
-                                    <span class="text-ink group-hover/c:text-cinnabar transition">{{ $child->name }}</span>
+                                    <span class="text-ink group-hover/c:text-cinnabar transition">{{ $child->tr('name') }}</span>
                                     <span class="leader" aria-hidden="true"></span>
                                     <span class="text-xs text-muted tabular-nums">{{ Num::num($child->works_count) }}</span>
                                 </a>

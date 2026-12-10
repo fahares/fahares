@@ -163,4 +163,21 @@ class MajlisCatalogueCitationsTest extends TestCase
         $this->assertSame([['malek-dash', 1, 56]], $cites('ملك طهران 1:56'));
         $this->assertSame([], $cites('مكتبة دهخدا - طهران (273/5، 1228 ه‍).'));
     }
+
+    public function test_monzavi_reads_the_history_of_tazkiras_page_before_volume()
+    {
+        $monzavi = Source::create(['code' => 'monzavi-tz', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 10, 'title' => 'فهرستواره']);
+        $tazkira = Source::create(['code' => 'tazkira-tz', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 10, 'title' => 'تاریخ تذکره‌های فارسی', 'volumes_count' => 2]);
+        SourceVolume::create(['source_id' => $tazkira->id, 'volume_number' => 1, 'facsimile_code' => 'tz-img', 'page_first' => 1, 'page_last' => 765]);
+        SourceVolume::create(['source_id' => $tazkira->id, 'volume_number' => 2, 'facsimile_code' => 'tz-img', 'page_first' => 1, 'page_last' => 867]);
+        SourceCitationForm::create(['cited_source_id' => $tazkira->id, 'citing_source_id' => $monzavi->id, 'context' => 'page_text',
+            'names' => ['تاریخ تذکره‌ها', 'تاریخ تذکره ها', 'تاریخ تذکره'], 'options' => ['volumes' => 2]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'monzavi-tz'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['tazkira-tz', 1, 303]], $cites('ذریعه‌ای نیست؛ تاریخ تذکره‌ها 303/1.'));
+        $this->assertSame([['tazkira-tz', 2, 644]], $cites('آستان قدس؛ تاریخ تذکره 644/2.'));
+    }
 }

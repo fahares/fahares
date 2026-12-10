@@ -23,7 +23,7 @@
             <select id="library-city" name="city" class="sm:w-44 px-3 py-2.5 bg-surface rounded-sm border border-line-strong text-sm text-ink">
                 <option value="">{{ __('همۀ شهرها') }}</option>
                 @foreach($cities as $c)
-                    <option value="{{ $c }}" {{ $city === $c ? 'selected' : '' }}>{{ $c }}</option>
+                    <option value="{{ $c }}" {{ $city === $c ? 'selected' : '' }}>{{ \App\Support\Vocab::term($c) }}</option>
                 @endforeach
             </select>
             <button type="submit" class="px-5 py-2.5 bg-cinnabar text-on-cinnabar font-semibold rounded-sm text-sm hover:opacity-90 transition cursor-pointer">{{ __('پالایش') }}</button>
@@ -43,7 +43,7 @@
                         <span class="min-w-0">
                             <span class="font-semibold text-ink group-hover:text-cinnabar transition">{{ $lib->display_name }}</span>
                             <span class="block text-xs text-muted">
-                                {{ $lib->city ?? __('ایران') }}{{ $lib->country && $lib->country !== 'ایران' ? '، ' . $lib->country : '' }}{{ $lib->full_name ? ' · ' . $lib->short_name : '' }}
+                                {{ \App\Support\Vocab::term($lib->city) ?? __('ایران') }}{{ $lib->country && $lib->country !== 'ایران' ? '، ' . \App\Support\Vocab::term($lib->country) : '' }}{{ $lib->full_name ? ' · ' . $lib->short_name : '' }}
                             </span>
                         </span>
                         <span class="leader" aria-hidden="true"></span>

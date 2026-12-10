@@ -12,7 +12,7 @@
     $ids = $copies->pluck('id');
     $with = fn ($id) => route('compare', ['ms' => $ids->concat([$id])->unique()->implode(',')]);
     $without = fn ($id) => route('compare', ['ms' => $ids->reject(fn ($x) => $x === $id)->implode(',')]);
-    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->name ?? (is_string($m->library) ? $m->library : null), $m->shelfmark ? Num::digits(__('ش :no', ['no' => $m->shelfmark])) : null]));
+    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->tr('name') ?? (is_string($m->library) ? \App\Support\Vocab::term($m->library) : null), $m->shelfmark ? Num::digits(__('ش :no', ['no' => $m->shelfmark])) : null]));
 @endphp
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
      x-data="{
@@ -112,7 +112,7 @@
                 </div>
                 <ul class="bg-surface rounded-sm border border-line divide-y divide-line max-h-96 overflow-y-auto text-sm">
                     @foreach($others as $m)
-                        @php $line = implode('، ', array_filter([$label($m), $m->city, $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
+                        @php $line = implode('، ', array_filter([$label($m), \App\Support\Vocab::term($m->city), $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
                         <li class="flex items-center gap-3 px-4 py-2" x-show="! q || @js($line).includes(q)">
                             <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: __('نسخۀ :id', ['id' => Num::digits($m->id)]) }}</a>
                             <a href="{{ $with($m->id) }}" class="shrink-0 text-xs font-bold text-cinnabar hover:underline" data-compare-add>{{ __('+ افزودن') }}</a>

@@ -53,6 +53,21 @@
                 <textarea name="body" id="body" rows="32" class="{{ $input }} text-sm leading-8">{{ old('body', $page->body) }}</textarea>
             </div>
 
+            {{-- the page's texts for the other languages; empty: the Persian text is shown there --}}
+            @foreach(array_diff_key(config('locales.supported'), [config('locales.default') => true]) as $locale => $cfg)
+                <fieldset class="space-y-4 border border-line p-4">
+                    <legend class="px-1 font-bold text-ink">ترجمه: {{ $cfg['name'] }}</legend>
+                    <div>
+                        <label for="title_{{ $locale }}" class="{{ $label }}">عنوان</label>
+                        <input type="text" name="translations[{{ $locale }}][title]" id="title_{{ $locale }}" value="{{ old("translations.{$locale}.title", $page->written('title', $locale)) }}" lang="{{ $locale }}" dir="{{ $cfg['dir'] }}" class="{{ $input }} text-base font-bold">
+                    </div>
+                    <div>
+                        <label for="body_{{ $locale }}" class="{{ $label }}">متن <span class="font-normal text-muted">(Markdown)</span></label>
+                        <textarea name="translations[{{ $locale }}][body]" id="body_{{ $locale }}" rows="24" lang="{{ $locale }}" dir="{{ $cfg['dir'] }}" class="{{ $input }} text-sm leading-8">{{ old("translations.{$locale}.body", $page->written('body', $locale)) }}</textarea>
+                    </div>
+                </fieldset>
+            @endforeach
+
             <div class="flex items-center border-t border-line pt-4">
                 <button type="submit" class="ms-auto {{ $btnPri }}">ذخیره</button>
             </div>

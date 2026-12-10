@@ -46,7 +46,7 @@
             <ol class="space-y-0.5">
                 @foreach($stats['cities'] as $row)
                     <li class="flex items-baseline gap-2">
-                        <a href="{{ $url(['copy_city' => $row['city']]) }}" rel="nofollow" class="text-ink hover:text-cinnabar transition">{{ $row['city'] }}</a>
+                        <a href="{{ $url(['copy_city' => $row['city']]) }}" rel="nofollow" class="text-ink hover:text-cinnabar transition">{{ \App\Support\Vocab::term($row['city']) }}</a>
                         <span class="leader" aria-hidden="true"></span>
                         <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }}</span>
                     </li>

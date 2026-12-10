@@ -27,7 +27,7 @@ class SendAnnouncementNotice implements ShouldQueue
     {
         $announcement = Announcement::find($this->announcementId);
         // Switched off or deleted before the queue reached it: nothing goes out
-        if (! $announcement || ! $announcement->isRunning() || ! $announcement->on_site || $announcement->audience === 'guests') {
+        if (! $announcement || ! $announcement->isRunning() || ! $announcement->on_site || $announcement->audience === 'guests' || $announcement->isForOtherLanguage()) {
             return;
         }
         NotificationPreferences::broadcast(AnnouncementNotice::TYPE, new AnnouncementNotice($announcement));
@@ -37,7 +37,8 @@ class SendAnnouncementNotice implements ShouldQueue
     public static function forFirstRun(Announcement $announcement): bool
     {
         // A notice that only goes to the Telegram channel is not site news for the members' list
-        if ($announcement->notified_at || ! $announcement->isRunning() || ! $announcement->on_site || $announcement->audience === 'guests') {
+        // Members have no language of their own yet: a notice for another language stays out of their lists
+        if ($announcement->notified_at || ! $announcement->isRunning() || ! $announcement->on_site || $announcement->audience === 'guests' || $announcement->isForOtherLanguage()) {
             return false;
         }
         $announcement->forceFill(['notified_at' => now()])->saveQuietly();

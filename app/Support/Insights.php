@@ -72,6 +72,94 @@ class Insights
     }
 
     /**
+     * The figures as the page shows them in its language (backlog item 138): the names of subjects, languages, scripts
+     * and libraries, and the cities of libraries, put in the page's language. The cache holds the Persian names
+     * (one build for every language), so this runs after it is read; the ids and keys, which the links use, stay.
+     * Cities and dynasties, which the page also uses as values of searches, are translated where they are shown
+     * (the templates, InsightsNotes, InsightsTables), not here.
+     */
+    public static function localized(array $data): array
+    {
+        $locale = app()->getLocale();
+        if ($locale === config('locales.default')) {
+            return $data;
+        }
+        $name = fn (string $class, $id, ?string $raw) => Translations::of($class, $locale)[(int) $id]['name'] ?? Vocab::term($raw, $locale);
+        $one = function (array $row, string $class, string $id, bool $city) use ($name, $locale) {
+            if (isset($row['name'], $row[$id])) {
+                $row['name'] = $name($class, $row[$id], $row['name']);
+            }
+            if ($city && isset($row['city'])) {
+                $row['city'] = Vocab::term($row['city'], $locale);
+            }
+
+            return $row;
+        };
+        // a list of rows at a path of the data, when it is there
+        $rows = function (string $path, string $class, string $id, bool $city = false) use (&$data, $one) {
+            if (is_array($list = \Illuminate\Support\Arr::get($data, $path))) {
+                \Illuminate\Support\Arr::set($data, $path, array_map(fn ($row) => is_array($row) ? $one($row, $class, $id, $city) : $row, $list));
+            }
+        };
+        $subject = \App\Models\Subject::class;
+        $library = \App\Models\Library::class;
+        $language = \App\Models\Language::class;
+        $script = \App\Models\Script::class;
+        $rows('subjects.rows', $subject, 'key');
+        $rows('language_scripts.languages.rows', $language, 'key');
+        $rows('language_scripts.scripts.rows', $script, 'key');
+        foreach (['libraries.largest', 'libraries.oldest', 'facsimiles.libraries', 'completeness.libraries', 'library_subjects.items'] as $path) {
+            $rows($path, $library, 'id', true);
+        }
+        foreach (array_keys((array) ($data['library_subjects']['items'] ?? [])) as $i) {
+            $rows("library_subjects.items.{$i}.subjects", $subject, 'id');
+        }
+        $rows('library_subjects.subjects', $subject, 'id');
+        foreach (array_keys((array) ($data['library_subjects']['subjects'] ?? [])) as $i) {
+            if (is_array($data['library_subjects']['subjects'][$i]['library'] ?? null)) {
+                $data['library_subjects']['subjects'][$i]['library'] = $one($data['library_subjects']['subjects'][$i]['library'], $library, 'id', true);
+            }
+        }
+        $rows('anonymous.subjects', $subject, 'id');
+        $rows('formats.subjects', $subject, 'id');
+        $rows('derived.languages', $language, 'id');
+        $rows('scripts.items', $script, 'id');
+        $rows('languages.items', $language, 'id');
+
+        return $data;
+    }
+
+    /**
+     * The same figures for the sentences and tables under the charts, which only print them: the cities and the
+     * dynasties too are put in the page's language here (the charts keep the Persian values their links search by).
+     */
+    public static function spoken(array $data): array
+    {
+        $locale = app()->getLocale();
+        if ($locale === config('locales.default')) {
+            return $data;
+        }
+        $term = fn ($word) => Vocab::term($word, $locale);
+        $names = fn (array $list) => array_map(fn ($r) => is_array($r) && isset($r['name']) ? ['name' => $term($r['name'])] + $r : $r, $list);
+        // a row with a name, and the rows under it that have one
+        $row = fn ($r) => is_array($r) ? array_replace($r, isset($r['name']) ? ['name' => $term($r['name'])] : [],
+            isset($r['items']) ? ['items' => $names($r['items'])] : [], isset($r['cities']) ? ['cities' => $names($r['cities'])] : []) : $r;
+        $set = function (string $path, callable $each) use (&$data) {
+            if (is_array($list = \Illuminate\Support\Arr::get($data, $path))) {
+                \Illuminate\Support\Arr::set($data, $path, array_map($each, $list));
+            }
+        };
+        foreach (['places.cities', 'movement.origins', 'movement.destinations', 'dynasties.items', 'dynasties.works.items', 'life_cities.cities',
+            'dedications.courts', 'patrons.courts'] as $path) {
+            $set($path, $row);
+        }
+        $set('dynasties.centuries', fn ($c) => is_array($c) && isset($c['city']) ? ['city' => $term($c['city'])] + $c : $c);
+        $set('scribes.items', fn ($r) => is_array($r) && isset($r['city']) ? ['city' => $term($r['city'])] + $r : $r);
+
+        return $data;
+    }
+
+    /**
      * The cities of the map as its script reads them (resources/js/insights-map.js, step 14.377): for each layer the
      * whole count and the counts by decade, [[the year the decade ends in, count], …]. Sent apart from the page.
      */

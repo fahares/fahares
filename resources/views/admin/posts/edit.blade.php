@@ -45,6 +45,28 @@
             @csrf
             @if($exists) @method('PUT') @endif
 
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="locale" class="{{ $label }}">زبان</label>
+                    <select name="locale" id="locale" class="{{ $input }}">
+                        @foreach(config('locales.supported') as $code => $language)
+                            <option value="{{ $code }}" @selected(old('locale', $post->locale ?? config('locales.default')) === $code)>{{ $language['name'] }}</option>
+                        @endforeach
+                    </select>
+                    <p class="{{ $hint }}">هر زبان یادداشت‌های خودش را دارد؛ یادداشت در فهرست و نشانی همان زبان می‌آید.</p>
+                </div>
+                <div>
+                    <label for="translation_of_id" class="{{ $label }}">برگردان نوشتۀ</label>
+                    <select name="translation_of_id" id="translation_of_id" class="{{ $input }}">
+                        <option value="">— هیچ (نوشتۀ مستقل) —</option>
+                        @foreach($versions as $version)
+                            <option value="{{ $version->id }}" @selected((int) old('translation_of_id', $post->translation_of_id) === $version->id)>{{ config('locales.supported.' . $version->locale . '.name', $version->locale) }}: {{ \Illuminate\Support\Str::limit($version->title, 70) }} (#{{ $version->id }})</option>
+                        @endforeach
+                    </select>
+                    <p class="{{ $hint }}">اگر این یادداشت نسخۀ زبان دیگرِ یادداشتی است، آن را برگزینید؛ در سایت، دکمۀ تغییر زبان به آن می‌رود. زبانش باید با زبان این یادداشت فرق کند.</p>
+                </div>
+            </div>
+
             <div>
                 <label for="title" class="{{ $label }}">عنوان</label>
                 <input type="text" name="title" id="title" value="{{ old('title', $post->title) }}" required class="{{ $input }} text-base font-bold">

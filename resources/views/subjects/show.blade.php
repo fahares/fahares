@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', __('موضوع :name | آثار و نسخه‌های خطی فهارس', ['name' => $subject->name]))
-@section('meta_description', __('شناسنامه و فهرست کامل آثار و نسخه‌های خطی کهن در موضوع :name مشتمل بر :count اثر شناسایی‌شده.', ['name' => $subject->name, 'count' => \App\Support\Num::num($subject->works_count)]))
+@section('title', __('موضوع :name | آثار و نسخه‌های خطی فهارس', ['name' => $subject->tr('name')]))
+@section('meta_description', __('شناسنامه و فهرست کامل آثار و نسخه‌های خطی کهن در موضوع :name مشتمل بر :count اثر شناسایی‌شده.', ['name' => $subject->tr('name'), 'count' => \App\Support\Num::num($subject->works_count)]))
 
 @section('content')
 @php use App\Support\Num; @endphp
@@ -13,22 +13,22 @@
         <a href="{{ route('subjects.index') }}" class="hover:text-cinnabar">{{ __('موضوعات') }}</a>
         @if($subject->parent)
             <span aria-hidden="true">/</span>
-            <a href="{{ route('subjects.show', $subject->parent) }}" class="hover:text-cinnabar">{{ $subject->parent->name }}</a>
+            <a href="{{ route('subjects.show', $subject->parent) }}" class="hover:text-cinnabar">{{ $subject->parent->tr('name') }}</a>
         @endif
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">{{ $subject->name }}</span>
+        <span class="text-ink font-semibold">{{ $subject->tr('name') }}</span>
     </nav>
 
     <header class="text-center grid justify-items-center gap-2 pb-6">
         <p class="text-xs font-bold text-cinnabar">
             @if($subject->parent)
-                {!! __('زیرشاخۀ :parent', ['parent' => '<a href="' . e(route('subjects.show', $subject->parent)) . '" class="underline decoration-cinnabar/40 hover:decoration-cinnabar">' . e($subject->parent->name) . '</a>']) !!}
+                {!! __('زیرشاخۀ :parent', ['parent' => '<a href="' . e(route('subjects.show', $subject->parent)) . '" class="underline decoration-cinnabar/40 hover:decoration-cinnabar">' . e($subject->parent->tr('name')) . '</a>']) !!}
             @else
                 {{ __('ردۀ اصلی') }}
             @endif
         </p>
         {{-- the edit mode's ✎ of the name (backlog item 67, phase 3) --}}
-        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></h1>
+        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->tr('name') }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></h1>
         <p class="text-sm text-muted">
             {!! trans_choice(':count اثر', $subject->works_count, ['count' => '<span class="text-ink font-semibold tabular-nums">' . Num::num($subject->works_count) . '</span>']) !!}
             · {!! trans_choice(':count نسخه', $totalManuscripts, ['count' => '<span class="text-ink font-semibold tabular-nums">' . Num::num($totalManuscripts) . '</span>']) !!}
@@ -58,7 +58,7 @@
                 @foreach($subject->children as $child)
                     <li>
                         <a href="{{ route('subjects.show', $child) }}" class="flex items-baseline gap-2 py-1.5 group">
-                            <span class="text-ink group-hover:text-cinnabar transition">{{ $child->name }}</span>
+                            <span class="text-ink group-hover:text-cinnabar transition">{{ $child->tr('name') }}</span>
                             <span class="leader" aria-hidden="true"></span>
                             <span class="text-xs text-muted tabular-nums">{{ Num::num($child->works_count) }}</span>
                         </a>
@@ -126,7 +126,7 @@
                             @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                             @if($work->has_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">{{ __('دستخط مؤلف') }}</x-ui.chip>@endif
                         </div>
-                        @php $otherTags = $work->subjects->where('id', '!=', $subject->id)->pluck('name')->merge($work->languages->pluck('name')); @endphp
+                        @php $otherTags = $work->subjects->where('id', '!=', $subject->id)->map(fn ($s) => $s->tr('name'))->merge($work->languages->map(fn ($l) => $l->tr('name'))); @endphp
                         @if($otherTags->isNotEmpty())
                             <div class="text-xs text-muted">{{ $otherTags->implode(' · ') }}</div>
                         @endif

@@ -40,6 +40,7 @@ class AdminNav
                 ['label' => 'آثار', 'route' => 'admin.works.index', 'active' => 'admin.works.*', 'can' => 'panel.access'],
                 ['label' => 'نسخه‌ها', 'route' => 'admin.manuscripts.index', 'active' => 'admin.manuscripts.*', 'can' => 'panel.access'],
                 ['label' => 'کتابخانه‌ها', 'route' => 'admin.libraries.index', 'active' => 'admin.libraries.*', 'can' => 'libraries.edit'],
+                ['label' => 'ترجمۀ واژگان', 'route' => 'admin.translations.index', 'active' => 'admin.translations.*', 'can' => 'translations.edit'],
                 ['label' => 'منابع', 'route' => 'admin.sources.index', 'active' => 'admin.sources.*', 'can' => 'sources.edit'],
                 ['label' => 'فهرست‌نگاران', 'route' => 'admin.catalogers.index', 'active' => 'admin.catalogers.*', 'can' => 'catalogers.edit'],
                 ['label' => 'موضوعات', 'route' => 'admin.subjects.index', 'active' => 'admin.subjects.*', 'can' => 'subjects.edit'],

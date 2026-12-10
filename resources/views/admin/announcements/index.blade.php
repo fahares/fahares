@@ -23,6 +23,7 @@
         <x-admin.row>
             <x-admin.cell main>
                 <a href="{{ route('admin.announcements.edit', $announcement) }}" class="font-bold text-ink hover:text-cinnabar">{{ $announcement->title }}</a>
+                @if($announcement->locale !== config('locales.default'))<span class="text-[11px] px-1.5 py-0.5 rounded-sm border border-line text-muted">{{ $announcement->locale === null ? 'همۀ زبان‌ها' : config('locales.supported.' . $announcement->locale . '.name', $announcement->locale) }}</span>@endif
                 @if($announcement->link_url)<code class="block text-xs text-muted truncate max-w-xs" dir="ltr">{{ $announcement->link_url }}</code>@endif
             </x-admin.cell>
             <x-admin.cell label="وضعیت" class="whitespace-nowrap">

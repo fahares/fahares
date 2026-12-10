@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -57,6 +59,25 @@ class Announcement extends Model
         static::deleted(fn () => Cache::forget(self::CACHE_KEY));
     }
 
+    /** The notices for a language (the page's by default): those of that language and those for every language (no locale). */
+    public function scopeForLocale(Builder $query, ?string $locale = null): Builder
+    {
+        $locale ??= app()->getLocale();
+
+        return $query->where(fn ($q) => $q->whereNull('announcements.locale')->orWhere('announcements.locale', $locale));
+    }
+
+    /** True for a notice that has a language of its own other than the default one (no Telegram channel and no members' list yet). */
+    public function isForOtherLanguage(): bool
+    {
+        return $this->locale !== null && $this->locale !== config('locales.default');
+    }
+
+    public function original(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'translation_of_id');
+    }
+
     /** off, scheduled, running or ended */
     public function status(): string
     {
@@ -93,6 +114,7 @@ class Announcement extends Model
             'image' => $this->image_url,
             'style' => $this->style,
             'audience' => $this->audience,
+            'locale' => $this->locale,
             'starts_at' => $this->starts_at?->getTimestamp(),
             'ends_at' => $this->ends_at?->getTimestamp(),
         ];
@@ -123,7 +145,9 @@ class Announcement extends Model
         $mine = $user ? 'members' : 'guests';
         $queue = array_values(array_filter($running, fn ($item) => ($item['starts_at'] ?? 0) <= $now
             && ($item['ends_at'] === null || $item['ends_at'] > $now)
-            && in_array($item['audience'], ['all', $mine], true)));
+            && in_array($item['audience'], ['all', $mine], true)
+            // the cache holds the notices of every language; a notice without a language is for all
+            && (($item['locale'] ?? null) === null || $item['locale'] === app()->getLocale())));
         if (! $queue || ! $user) {
             return $queue;
         }

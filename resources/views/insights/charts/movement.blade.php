@@ -9,10 +9,15 @@
             @include('insights.thin', ['n' => $mv['mapped'], 'what' => __('نسخه با محل کتابت شناخته')])
         @else
         @include('insights.small', ['n' => $mv['mapped'], 'what' => __('نسخه با محل کتابت شناخته')])
+        @php
+            // The cities in the page's language for what is shown (`label`); `name` stays the Persian value of the searches
+            $labelled = fn (array $list) => app()->getLocale() === config('locales.default') ? $list
+                : array_map(fn ($c) => $c + ['label' => \App\Support\Vocab::term($c['name']), 'items' => array_map(fn ($r) => $r + ['label' => \App\Support\Vocab::term($r['name'])], $c['items'])], $list);
+        @endphp
         <div x-data="{
             {{-- A scope of one library or city has one city of today: where its copies came from is the question --}}
             dir: '{{ $scope->get('library') || $scope->get('city') ? 'to' : 'from' }}', sel: 0,
-            lists: { from: @js($mv['origins']), to: @js($mv['destinations']) },
+            lists: { from: @js($labelled($mv['origins'])), to: @js($labelled($mv['destinations'])) },
             get city() { return this.lists[this.dir][this.sel] },
             get max() { return Math.max(1, ...this.city.items.map(r => r.count)) },
             href(row) {
@@ -34,20 +39,20 @@
                 <button type="button" @click="sel = i" :aria-pressed="(sel === i).toString()"
                         :class="sel === i ? 'border-cinnabar text-cinnabar bg-paper' : 'border-line text-ink bg-surface hover:border-cinnabar'"
                         class="px-2 py-0.5 border rounded-sm transition cursor-pointer">
-                    <span x-text="c.name"></span> <span class="text-muted tabular-nums" x-text="c.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')"></span>
+                    <span x-text="c.label ?? c.name"></span> <span class="text-muted tabular-nums" x-text="c.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')"></span>
                 </button>
             </template>
         </div>
         <div x-show="city" x-cloak>
             <p class="text-sm text-ink mb-2">
-                <span x-text="dir === 'from' ? '{{ __(':n نسخۀ کتابت‌شده در :city، امروز در این شهرها:') }}'.replace(':n', city.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')).replace(':city', city.name) : '{{ __(':n نسخۀ دارای محل کتابت در کتابخانه‌های :city، کتابت‌شده در این شهرها:') }}'.replace(':n', city.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')).replace(':city', city.name)"></span>
+                <span x-text="dir === 'from' ? '{{ __(':n نسخۀ کتابت‌شده در :city، امروز در این شهرها:') }}'.replace(':n', city.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')).replace(':city', city.label ?? city.name) : '{{ __(':n نسخۀ دارای محل کتابت در کتابخانه‌های :city، کتابت‌شده در این شهرها:') }}'.replace(':n', city.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')).replace(':city', city.label ?? city.name)"></span>
             </p>
             <ul class="space-y-2 text-sm">
                 <template x-for="row in city.items" :key="row.name">
                     <li>
                         <a :href="href(row)" class="group block">
                             <span class="flex items-baseline gap-2">
-                                <span class="text-ink group-hover:text-cinnabar transition" x-text="row.name"></span>
+                                <span class="text-ink group-hover:text-cinnabar transition" x-text="row.label ?? row.name"></span>
                                 <span x-show="row.name === city.name" class="text-[11px] text-gold" x-text="dir === 'from' ? '{{ __('(در همان شهر مانده)') }}' : '{{ __('(کتابت‌شده در همین شهر)') }}'"></span>
                                 <span class="leader" aria-hidden="true"></span>
                                 <span class="text-xs text-muted tabular-nums" x-text="`${row.count.toLocaleString('{{ \App\Support\JsStrings::locale() }}')} · ${share(row.count)}`"></span>

@@ -4,7 +4,7 @@
     use App\Support\Num;
 
     $lib = $direct->library;
-    $libName = $lib ? (str_starts_with($lib->display_name, 'کتابخانه') ? $lib->display_name : __('کتابخانۀ :name', ['name' => $lib->display_name])) : null;
+    $libName = $lib ? (str_starts_with($lib->raw_display_name, 'کتابخانه') || $lib->trLanguage('name') !== config('locales.default') ? $lib->display_name : __('کتابخانۀ :name', ['name' => $lib->display_name])) : null;
     $place = fn ($l) => trim($l->name . ' ' . $l->city);
     $shown = 12;
 @endphp
@@ -17,7 +17,7 @@
                 <a href="{{ route('search', ['q' => $place($row['library']) . ' ' . $direct->number, 'type' => 'manuscripts']) }}" title="{{ $row['library']->display_name }}"
                    @if($i >= $shown) x-show="more" x-cloak @endif
                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-line bg-paper hover:border-cinnabar hover:text-cinnabar transition">
-                    {{ $row['library']->short_name }}@if($row['library']->city)<span class="text-muted">، {{ $row['library']->city }}</span>@endif
+                    {{ $row['library']->short_name }}@if($row['library']->city)<span class="text-muted">، {{ \App\Support\Vocab::term($row['library']->city) }}</span>@endif
                     <span class="tabular-nums text-muted">{{ Num::num($row['count']) }}</span>
                 </a>
             @endforeach
@@ -71,7 +71,7 @@
                         <li class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-1.5" @if($i >= $shown) x-show="more" x-cloak @endif>
                             @if($list === 'manuscripts')
                                 <a href="{{ route('manuscripts.show', $item) }}" dir="ltr" class="font-bold text-cinnabar hover:underline tabular-nums">{{ $item->shelfmark ?? __('بی‌شماره') }}</a>
-                                @if($direct->kind === DirectAnswer::CITATION)<span class="text-xs text-muted">{{ $item->libraryRecord?->short_name ?? $item->library }}</span>@endif
+                                @if($direct->kind === DirectAnswer::CITATION)<span class="text-xs text-muted">{{ $item->libraryRecord?->short_name ?? \App\Support\Vocab::term($item->library) }}</span>@endif
                             @endif
                             <a href="{{ $list === 'works' ? route('works.show', $item) : route('manuscripts.show', $item) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar">{{ $work?->primary_title ?? __('نسخۀ بی‌عنوان') }}</a>
                             @if($work?->effective_author ?? null)<span class="text-xs text-muted">{{ $work->effective_author->name }}</span>@elseif($work?->effective_author_name)<span class="text-xs text-muted">{{ $work->effective_author_name }}</span>@endif
@@ -88,7 +88,7 @@
             <p class="text-xs text-muted pt-2 border-t border-line">
                 {{ __('کتابخانۀ دیگری با همین نام:') }}
                 @foreach($direct->alternatives as $alt)
-                    <a href="{{ route('search', ['q' => $place($alt) . ' ' . ($direct->kind === DirectAnswer::SHELFMARK ? $direct->number : ($direct->volume ? 'ج ' . $direct->volume . ' ' : '') . 'ص ' . $direct->page), 'type' => 'manuscripts']) }}" class="text-cinnabar hover:underline">{{ $alt->display_name }}@if($alt->city) ({{ $alt->city }})@endif</a>@if(! $loop->last)، @endif
+                    <a href="{{ route('search', ['q' => $place($alt) . ' ' . ($direct->kind === DirectAnswer::SHELFMARK ? $direct->number : ($direct->volume ? 'ج ' . $direct->volume . ' ' : '') . 'ص ' . $direct->page), 'type' => 'manuscripts']) }}" class="text-cinnabar hover:underline">{{ $alt->display_name }}@if($alt->city) ({{ \App\Support\Vocab::term($alt->city) }})@endif</a>@if(! $loop->last)، @endif
                 @endforeach
             </p>
         @endif

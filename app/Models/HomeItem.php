@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -13,6 +14,11 @@ use Illuminate\Support\Facades\Storage;
  */
 class HomeItem extends Model
 {
+    use HasTranslations;
+
+    /** The texts shown in the page's language (step 14.634): written in the panel under «ترجمه». */
+    public const TRANSLATABLE = ['title', 'subtitle', 'credit'];
+
     public const SECTIONS = [
         'hero' => 'تصویر سربرگ',
         'slides' => 'اسلایدها',
@@ -38,6 +44,15 @@ class HomeItem extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
+    }
+
+    /** The items shown in a language (the page's by default): `locales` empty (every language) or listing it. */
+    public function scopeForLocale(Builder $query, ?string $locale = null): Builder
+    {
+        $locale ??= app()->getLocale();
+
+        return $query->where(fn ($q) => $q->whereNull('home_items.locales')->orWhere('home_items.locales', '')
+            ->orWhereRaw('FIND_IN_SET(?, home_items.locales) > 0', [$locale]));
     }
 
     public function getImageUrlAttribute(): string

@@ -140,7 +140,7 @@
         @endif
 
         <div class="flex flex-wrap justify-center gap-1.5 mt-2">
-            @if($languageFrom->language_summary)<x-ui.chip>{{ $languageFrom->language_summary }}</x-ui.chip>@endif
+            @if($languageFrom->language_summary)<x-ui.chip>{{ \App\Support\Vocab::terms($languageFrom->language_summary) }}</x-ui.chip>@endif
             @if($work->work_form)<x-ui.chip>{{ $work->work_form_label }}</x-ui.chip>@endif
             @if($dateFrom->composition_year_hijri)
                 <x-ui.chip>{{ __('تألیف :year ق', ['year' => Num::digits($dateFrom->composition_year_hijri)]) }}</x-ui.chip>
@@ -193,7 +193,7 @@
                     <a href="{{ route('manuscripts.show', $earliest) }}" class="block mt-3 pt-3 border-t border-line text-xs text-right group">
                         <span class="block text-muted">{{ __('کهن‌ترین نسخۀ تاریخ‌دار') }}</span>
                         <span class="block font-bold text-ink group-hover:text-cinnabar transition" title="{{ $earliest->libraryRecord?->display_name }}">
-                            {{ $earliest->libraryRecord?->short_name ?? $earliest->library ?? __('کتابخانۀ نامشخص') }}@if($earliest->shelfmark)، <span dir="ltr">{{ Num::digits($earliest->shelfmark) }}</span>@endif
+                            {{ $earliest->libraryRecord?->short_name ?? \App\Support\Vocab::term($earliest->library) ?? __('کتابخانۀ نامشخص') }}@if($earliest->shelfmark)، <span dir="ltr">{{ Num::digits($earliest->shelfmark) }}</span>@endif
                         </span>
                         <span class="block text-muted">{{ Num::digits($earliest->copy_date_raw ?: $earliest->copy_date_hijri_year . ' ' . __('ق')) }}</span>
                     </a>
@@ -296,7 +296,7 @@
                             <x-work-inherited :from="$datedWhole" label="{{ __('اثر اصل') }}" />
                         </x-ui.meta>
                     @endif
-                    <x-ui.meta label="{{ __('زبان') }}" field="language_summary" :empty="! $languageFrom->language_summary">{{ $languageFrom->language_summary }}@if($work->inherits('language')) <x-work-inherited :from="$languageFrom" />@endif</x-ui.meta>
+                    <x-ui.meta label="{{ __('زبان') }}" field="language_summary" :empty="! $languageFrom->language_summary">{{ \App\Support\Vocab::terms($languageFrom->language_summary) }}@if($work->inherits('language')) <x-work-inherited :from="$languageFrom" />@endif</x-ui.meta>
                     <x-ui.meta label="{{ __('قالب') }}" field="work_form" :empty="! $work->work_form">{{ $work->work_form_label }}</x-ui.meta>
                     {{-- The subject is corrected like any field, its links with its wording (step 14.415); a wording the
                          site has no subject for is shown as it stands --}}
@@ -546,9 +546,9 @@
                                 class="hover:bg-paper cursor-pointer transition">
                                 <td class="py-2.5 px-3 text-center text-muted">{{ Num::num($manuscripts->firstItem() + $index) }}</td>
                                 <td class="py-2.5 px-3">
-                                    <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" title="{{ $ms->libraryRecord?->display_name }}" onclick="event.stopPropagation()">{{ $ms->libraryRecord?->short_name ?? $ms->library ?? __('نامشخص') }}</a>
+                                    <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" title="{{ $ms->libraryRecord?->display_name }}" onclick="event.stopPropagation()">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) ?? __('نامشخص') }}</a>
                                     @if($ms->is_facsimile)<span class="ms-1 px-1.5 rounded-sm bg-paper border border-line text-[10px] font-semibold text-muted">{{ __('عکسی') }}</span>@endif
-                                    @if($ms->city)<span class="block text-[11px] text-muted">{{ $ms->city }}</span>@endif
+                                    @if($ms->city)<span class="block text-[11px] text-muted">{{ \App\Support\Vocab::term($ms->city) }}</span>@endif
                                     @if($ms->is_facsimile)<span class="block text-[11px] text-amber-800 dark:text-amber-300">{{ __('مادر:') }} {{ $ms->original_note ? Num::digits($ms->original_note) : __('نامعلوم') }}</span>@endif
                                 </td>
                                 <td class="py-2.5 px-3 font-semibold">
@@ -578,7 +578,7 @@
                                         <span class="text-muted">{{ __('نامشخص') }}</span>
                                     @endif
                                 </td>
-                                <td class="py-2.5 px-3">{{ $ms->script_names ?? '—' }}</td>
+                                <td class="py-2.5 px-3">{{ \App\Support\Vocab::terms($ms->script_names) ?? '—' }}</td>
                                 <td class="py-2.5 px-3">{{ $ms->folios ? Num::digits($ms->folios) : ($ms->pages ? Num::digits($ms->pages) . ' ' . __('ص') : '—') }}</td>
                             </tr>
                             @foreach($linkedCopies->get($ms->id, collect()) as $child)
@@ -588,7 +588,7 @@
                                     <td colspan="6" class="py-1.5 px-3">
                                         <span aria-hidden="true">↲</span>
                                         <span class="px-1.5 rounded-sm border border-line text-[10px] font-semibold">{{ $isPhoto ? __('عکسی') : __('احتمالاً همان نسخه') }}</span>
-                                        <a href="{{ route('manuscripts.show', $child) }}" class="font-semibold text-ink hover:text-cinnabar">{{ $child->libraryRecord?->short_name ?? $child->library ?? __('نامشخص') }}@if($child->city)، {{ $child->city }}@endif</a>
+                                        <a href="{{ route('manuscripts.show', $child) }}" class="font-semibold text-ink hover:text-cinnabar">{{ $child->libraryRecord?->short_name ?? \App\Support\Vocab::term($child->library) ?? __('نامشخص') }}@if($child->city)، {{ \App\Support\Vocab::term($child->city) }}@endif</a>
                                         · {{ __('شمارۀ') }} @if($child->shelfmark)<span dir="ltr">{{ Num::digits($child->shelfmark) }}</span>@else — @endif
                                         @if($child->catalog_citation) · {{ Num::digits(trim($child->catalog_citation, '[] ')) }}@endif
                                         @if($link['note'])<span class="block text-[11px]">{{ $link['note'] }}</span>@endif

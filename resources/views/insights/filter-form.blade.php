@@ -21,9 +21,10 @@
         $r = $scope->records[$field] ?? null;
 
         return match (true) {
-            $r === null => (string) ($scope->get($field) ?? ''),
+            $r === null => (string) (in_array($field, ['city', 'copy_city'], true) ? \App\Support\Vocab::term($scope->get($field)) : ($scope->get($field) ?? '')),
             $field === 'work' => $r->primary_title,
             $field === 'catalog' => $r->title,
+            in_array($field, ['subject', 'language', 'script', 'library'], true) => $r->tr('name'),
             default => $r->name,
         };
     };

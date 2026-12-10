@@ -18329,3 +18329,42 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - repository 511، `lincei`، `it-rome-lincei-corsiniana`: ۳۴ عنوان («[اثری ناشناخته]») و یک تصمیم. آثار به ۹۲٬۶۶۳ رسید.
   - repository 247، `gulbenkian`، `pt-lisbon-gulbenkian-museum`: ۵ عنوان و ۳ تصمیم. آثار به ۹۲٬۶۷۱ و کتابخانه‌ها به ۴۶۲ رسید.
 - **تولید:** پس از `malaibar`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{frankfurt,lincei,gulbenkian}.json`.
+### گام ۱۴.۶۳۲: جدول `translations` و واژگان
+
+- **جدول:** `translatable_type`، `translatable_id`، `field`، `locale`، `value`، `updated_by`؛ یکتا روی چهارتای نخست. زبان تازه migration نمی‌خواهد.
+- **`HasTranslations`:** `tr($field)`، `trLanguage($field)` (برای `lang`)، `written()`، `setTranslation()` (مقدار خالی سطر را برمی‌دارد). مدل فیلدها را در `TRANSLATABLE` می‌شمارد. `App\Support\Translations::of($class, $locale)` همۀ ترجمه‌های یک گونه را یک بار در هر درخواست می‌خواند؛ `Translation` پس از ذخیره و حذف آن را پاک می‌کند.
+- **`Vocab`:** `term()`، `terms()` (فهرست با ویرگول)، `has()`، `language()`؛ واژه‌ها از `lang/<زبان>/vocab.php`. در زبان پیش‌فرض بی هیچ خواندنی همان مقدار.
+- **`Library`:** `display_name` و `short_name` از `tr()`؛ `raw_display_name` فارسی برای `Bookmark`، `SearchExport` و `DeskCitation`. `Subject::title` از `tr()`.
+- **کش‌ها:** هیچ کلیدی زبان نگرفت؛ دادۀ خام کش می‌شود و پس از خواندن ترجمه می‌شود (`Insights::localized` و `Insights::spoken`، `SourceController::libraries`).
+- **پنل:** `Admin\TranslationController` (`index`، `update`)؛ «ناقص» یعنی نه ترجمۀ نوشته‌شده و نه پیش‌نویس واژگان.
+- **آزمون:** `VocabularyTranslationsTest` (ترتیب سه‌گانه، یک پرس‌وجو برای یک فهرست، نویسه‌های پروندۀ واژگان، صفحۀ پنل).
+
+### گام ۱۴.۶۳۴: زبان محتوای ویرایشی
+
+- **ستون‌ها:** `posts.locale` (پیش‌فرض `fa`، نمایه)، `posts.translation_of_id`؛ `announcements.locale` (تهی = همۀ زبان‌ها، پیش‌فرض `fa`)، `announcements.translation_of_id`؛ `home_items.locales` (تهی = همه، وگرنه فهرست با ویرگول).
+- **مدل‌ها:** `Post::scopeInLocale`، `translationIn()`؛ `Announcement::scopeForLocale`، `isForOtherLanguage()`؛ `HomeItem::scopeForLocale` (با `FIND_IN_SET`)؛ `Page` و `HomeItem` با `HasTranslations`؛ `Page::trBodyHtml()`.
+- **`SiteSetting`:** `text($key)` در زبان دیگر مقدار `"$key@$locale"` را می‌دهد و اگر نبود مقدار اصلی؛ `textLanguage()` برای `@datalang`؛ کلیدهای مجاز در `PUBLIC_TEXTS`.
+- **کش اعلان‌ها:** `announcements.running` همۀ زبان‌ها را نگه می‌دارد و پس از خواندن پالایش می‌شود؛ ورودی‌های پیش از استقرار که `locale` ندارند تا ده دقیقه «همۀ زبان‌ها» شمرده می‌شوند.
+- **تلگرام و اعلان اعضا:** `AnnouncementTelegram::sync` و `SendAnnouncementNotice` اعلان زبان دیگر را رد می‌کنند؛ فرم پنل «فقط تلگرام» را با زبان غیرپیش‌فرض نمی‌پذیرد.
+- **صفحۀ نوشته:** `view()->share('localeAlternates', …)` نشانی نسخۀ هر زبان (یا فهرست نوشته‌های آن زبان) را می‌دهد؛ layout هنوز از آن استفاده نمی‌کند.
+
+### گام ۱۴.۶۳۵: سه شکل ارجاع در متن صفحه
+- **داده:** [citation_forms_tazkira_rayhana_rieu_step14_635.php](../database/data/citation_forms_tazkira_rayhana_rieu_step14_635.php)
+  - monzavi ← tazkira: `{volumes: 2}`، صفحه پیش از جلد؛
+  - kalam-turath ← rayhana: `{volumes: 8, pairs_after_name, volume_first}`؛
+  - tazkira ← rieu: `{volumes: 3}`.
+- **کد:** کد تازه‌ای ندارد.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_monzavi_reads_the_history_of_tazkiras_page_before_volume`.
+
+### گام ۱۴.۶۳۷: placeholder کادر جست‌وجوی خانه
+
+- **`home.blade.php`:** `x-data` زبانه‌ها `placeholders` را با `@js([...])` می‌گیرد (چهار کلید `__()`)؛ کادر `:placeholder="placeholders[activeTab]"` دارد و `placeholder` ثابتش عبارت زبانۀ `works` است.
+- **فاصله‌ها:** کادر `pr-10 sm:pr-12 pl-14 sm:pl-28`، ذره‌بین `right-3.5 sm:right-4`، دکمه `px-3.5 sm:px-5` با `aria-label` و نوشتۀ `hidden sm:inline`، برگۀ جست‌وجو `px-3 sm:px-10`.
+- **سنجش در ۳۷۵ پیکسل (canvas `measureText` با فونت کادر):** جای متن ۲۱۹ پیکسل؛ عبارت‌ها ۱۳۰، ۲۱۶، ۶۶ و ۵۴ پیکسل. در عرض ۳۶۰ پیکسل جای متن ۲۰۴ پیکسل است و عبارت زبانۀ «نسخه‌ها» کمی بریده می‌شود.
+- **`lang/ar.json`:** کلید بلند پیشین برداشته شد و سه کلید تازه آمد (`نام کاتب` از پیش بود).
+
+### گام ۱۴.۶۳۸: زبانه‌ها و کادر `search.blade.php` در موبایل
+
+- **زبانه‌ها:** ظرف `flex flex-wrap gap-x-1 gap-y-1.5 sm:gap-2`؛ «دامنه:» `w-full sm:w-auto`؛ هر زبانه `px-2.5 sm:px-3 whitespace-nowrap`.
+- **کادر:** `pr-10 sm:pr-12 pl-14 sm:pl-28`؛ ذره‌بین `right-3.5 sm:right-4` و `pointer-events-none`؛ دکمه `px-3.5 sm:px-5` با `aria-label`، نوشتۀ `hidden sm:inline` و پیکان `sm:hidden`.
+- **سنجش در ۳۷۵ پیکسل:** `scrollWidth` برابر ۳۷۵؛ هر پنج زبانه ۲۴ پیکسل بلندی دارد (یک خط)، با شمارش‌ها در دو ردیف؛ placeholder ۱۷۸ پیکسل در جای ۱۹۵ پیکسلی.

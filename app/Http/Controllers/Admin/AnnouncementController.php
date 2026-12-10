@@ -9,6 +9,7 @@ use App\Models\SiteSetting;
 use App\Support\AnnouncementTelegram;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 /**
  * The admin pages for the site's public notices: write one, switch it on for a number of days,
@@ -26,7 +27,8 @@ class AnnouncementController extends Controller
     public function create()
     {
         return view('admin.announcements.edit', [
-            'announcement' => new Announcement(['style' => 'card', 'audience' => 'all', 'days' => Announcement::DEFAULT_DAYS, 'telegram' => true, 'on_site' => true]),
+            'versions' => $this->versions(null),
+            'announcement' => new Announcement(['locale' => config('locales.default'), 'style' => 'card', 'audience' => 'all', 'days' => Announcement::DEFAULT_DAYS, 'telegram' => true, 'on_site' => true]),
         ]);
     }
 
@@ -43,7 +45,7 @@ class AnnouncementController extends Controller
 
     public function edit(Announcement $announcement)
     {
-        return view('admin.announcements.edit', compact('announcement'));
+        return view('admin.announcements.edit', ['announcement' => $announcement, 'versions' => $this->versions($announcement)]);
     }
 
     public function update(Request $request, Announcement $announcement)
@@ -98,6 +100,13 @@ class AnnouncementController extends Controller
         return redirect()->route('admin.announcements.index')->with('success', "اعلان «{$old['title']}» حذف شد.");
     }
 
+    /** The notices a notice may be a version of: those with a language of their own (the form checks the one chosen). */
+    private function versions(?Announcement $announcement)
+    {
+        return Announcement::query()->whereNotNull('locale')->when($announcement, fn ($q) => $q->where('id', '!=', $announcement->id))
+            ->orderByDesc('id')->limit(500)->get(['id', 'title', 'locale']);
+    }
+
     private function fill(Request $request, Announcement $announcement): void
     {
         $data = $request->validate([
@@ -111,7 +120,19 @@ class AnnouncementController extends Controller
             'days' => 'required|integer|min:1|max:365',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'telegram_text' => 'nullable|string|max:3500',
+            // empty: for every language (step 14.634)
+            'locale' => ['nullable', Rule::in(array_keys(config('locales.supported')))],
+            'translation_of_id' => ['nullable', 'integer', 'exists:announcements,id', function ($attribute, $value, $fail) use ($request, $announcement) {
+                $other = Announcement::find($value);
+                $locale = $request->has('locale') ? ($request->input('locale') ?: null) : ($announcement->exists ? $announcement->locale : config('locales.default'));
+                if ($announcement->exists && (int) $value === $announcement->id) {
+                    $fail('اعلان نمی‌تواند برگردان خودش باشد.');
+                } elseif ($other && ($locale === null || $other->locale === $locale)) {
+                    $fail('برگردان باید اعلانی به زبان دیگر باشد؛ اعلانِ «همۀ زبان‌ها» برگردان ندارد.');
+                }
+            }],
         ], [
+            'translation_of_id.exists' => 'اعلانی که برگردان آن است پیدا نشد.',
             'link_url.regex' => 'پیوند باید نشانی صفحه‌ای از همین سایت باشد (مانند ‎/posts/12‎) یا با https:// آغاز شود.',
             'image.max' => 'حجم تصویر حداکثر ۲ مگابایت است.',
             'days.max' => 'مدت نمایش حداکثر ۳۶۵ روز است.',
@@ -123,8 +144,14 @@ class AnnouncementController extends Controller
         if (! $data['on_site']) {
             $data['audience'] = 'all';
         }
+        // The channel is Persian (the Arabic one comes later): a notice of another language does not go there
+        $locale = array_key_exists('locale', $data) ? $data['locale'] : ($announcement->exists ? $announcement->locale : config('locales.default'));
+        $otherLanguage = $locale !== null && $locale !== config('locales.default');
+        if ($otherLanguage && ! $data['on_site']) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['locale' => 'اعلانِ «فقط تلگرام» باید فارسی یا برای همۀ زبان‌ها باشد؛ کانال تلگرام فعلاً فارسی است.']);
+        }
         // The channel is public, so only a notice for everyone goes there
-        $data['telegram'] = (! $data['on_site'] || $request->boolean('telegram')) && $data['audience'] === 'all';
+        $data['telegram'] = (! $data['on_site'] || $request->boolean('telegram')) && $data['audience'] === 'all' && ! $otherLanguage;
         if ($data['telegram']) {
             $withPicture = $announcement->telegram_message_id
                 ? $announcement->telegram_photo

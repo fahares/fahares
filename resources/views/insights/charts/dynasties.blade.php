@@ -102,12 +102,12 @@
                             @php
                                 $figures = ['density' => __(':n در هر ده سال', ['n' => $dec($row['density'])]), 'count' => Num::num($row['count']) . ' ' . $unit,
                                     'share' => $kind === 'copies' ? __(':pct نسخه‌های همان سال‌ها', ['pct' => $pct($row['share'])]) : __(':pct آثار همان سال‌ها', ['pct' => $pct($row['share'])])];
-                                $tip = $row['name'] . ': ' . __(':count :unit در :years سال حکومت', ['count' => Num::num($row['count']), 'unit' => $unit, 'years' => Num::num($row['years'])]) . ' · ' . __(':n :unit در هر ده سال', ['n' => $dec($row['density']), 'unit' => $unit]) . ' · '
+                                $tip = \App\Support\Vocab::term($row['name']) . ': ' . __(':count :unit در :years سال حکومت', ['count' => Num::num($row['count']), 'unit' => $unit, 'years' => Num::num($row['years'])]) . ' · ' . __(':n :unit در هر ده سال', ['n' => $dec($row['density']), 'unit' => $unit]) . ' · '
                                     . ($kind === 'copies' ? __(':pct نسخه‌های سال‌دارِ همان سال‌ها', ['pct' => $pct($row['share'])]) : __(':pct آثار سال‌دارِ همان سال‌ها', ['pct' => $pct($row['share'])]));
                             @endphp
                             <li>
                                 <span class="flex flex-wrap items-baseline gap-x-2" data-tip="{{ $tip }}">
-                                    <span class="text-ink font-semibold">{{ $row['name'] }}</span>
+                                    <span class="text-ink font-semibold">{{ \App\Support\Vocab::term($row['name']) }}</span>
                                     <span class="text-[11px] text-muted tabular-nums">{{ __(':from تا :to', ['from' => Num::digits($row['rule_from']), 'to' => Num::digits($row['rule_to'])]) }}</span>
                                     <span class="leader" aria-hidden="true"></span>
                                     <span class="text-xs text-muted tabular-nums"><span class="text-ink">{{ $figures[$key] }}</span>@foreach(array_diff_key($figures, [$key => 1]) as $other) · {{ $other }}@endforeach</span>
@@ -118,9 +118,9 @@
                                 <span class="mt-1 block text-xs text-muted">
                                     @foreach($row['cities'] as $city)
                                         @if($kind === 'copies')
-                                            <a href="{{ $search('manuscripts', ['copy_city' => $city['name'], 'year_from' => $row['from'], 'year_to' => $row['to']]) }}" class="hover:text-cinnabar">{{ $city['name'] }}</a>
+                                            <a href="{{ $search('manuscripts', ['copy_city' => $city['name'], 'year_from' => $row['from'], 'year_to' => $row['to']]) }}" class="hover:text-cinnabar">{{ \App\Support\Vocab::term($city['name']) }}</a>
                                         @else
-                                            {{ $city['name'] }}
+                                            {{ \App\Support\Vocab::term($city['name']) }}
                                         @endif
                                         <span class="tabular-nums">{{ Num::num($city['count']) }}</span>{{ $loop->last ? '' : '،' }}
                                     @endforeach

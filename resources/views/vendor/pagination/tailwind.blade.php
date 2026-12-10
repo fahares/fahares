@@ -3,18 +3,17 @@
 
         {{-- Results Summary Count --}}
         <div class="text-xs sm:text-sm text-muted font-medium">
+            @php
+                $pn = fn ($n) => app()->getLocale() === config('locales.default') ? number_format($n) : \App\Support\Num::num($n);
+            @endphp
             @if ($paginator->firstItem())
-                <span>نمایش</span>
-                <span class="font-bold text-ink">{{ number_format($paginator->firstItem()) }}</span>
-                <span>تا</span>
-                <span class="font-bold text-ink">{{ number_format($paginator->lastItem()) }}</span>
-                <span>از مجموع</span>
-                <span class="font-bold text-cinnabar">{{ number_format($paginator->total()) }}</span>
-                <span>نتیجه</span>
+                {!! __('نمایش :from تا :to از مجموع :total نتیجه', [
+                    'from' => '<span class="font-bold text-ink">' . e($pn($paginator->firstItem())) . '</span>',
+                    'to' => '<span class="font-bold text-ink">' . e($pn($paginator->lastItem())) . '</span>',
+                    'total' => '<span class="font-bold text-cinnabar">' . e($pn($paginator->total())) . '</span>',
+                ]) !!}
             @else
-                <span>نمایش</span>
-                <span class="font-bold text-cinnabar">{{ number_format($paginator->count()) }}</span>
-                <span>نتیجه</span>
+                {!! __('نمایش :count نتیجه', ['count' => '<span class="font-bold text-cinnabar">' . e($pn($paginator->count())) . '</span>']) !!}
             @endif
         </div>
 
@@ -22,11 +21,11 @@
         <div class="flex items-center justify-between w-full sm:hidden gap-2">
             @if ($paginator->onFirstPage())
                 <span class="px-4 py-2 text-xs font-semibold text-stone-300 dark:text-stone-600 bg-surface border border-line rounded-xl cursor-not-allowed">
-                    صفحه قبلی
+                    {{ __('صفحه قبلی') }}
                 </span>
             @else
                 <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="px-4 py-2 text-xs font-semibold text-ink hover:text-cinnabar bg-surface border border-line rounded-xl shadow-xs transition">
-                    صفحه قبلی
+                    {{ __('صفحه قبلی') }}
                 </a>
             @endif
 
@@ -36,11 +35,11 @@
 
             @if ($paginator->hasMorePages())
                 <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="px-4 py-2 text-xs font-semibold text-ink hover:text-cinnabar bg-surface border border-line rounded-xl shadow-xs transition">
-                    صفحه بعدی
+                    {{ __('صفحه بعدی') }}
                 </a>
             @else
                 <span class="px-4 py-2 text-xs font-semibold text-stone-300 dark:text-stone-600 bg-surface border border-line rounded-xl cursor-not-allowed">
-                    صفحه بعدی
+                    {{ __('صفحه بعدی') }}
                 </span>
             @endif
         </div>
@@ -50,13 +49,13 @@
             
             {{-- Previous Page Link (Points Right in RTL) --}}
             @if ($paginator->onFirstPage())
-                <span aria-disabled="true" aria-label="صفحه قبلی" class="w-9 h-9 inline-flex items-center justify-center text-stone-300 dark:text-stone-700 rounded-xl cursor-not-allowed">
+                <span aria-disabled="true" aria-label="{{ __('صفحه قبلی') }}" class="w-9 h-9 inline-flex items-center justify-center text-stone-300 dark:text-stone-700 rounded-xl cursor-not-allowed">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
                 </span>
             @else
-                <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="صفحه قبلی" title="صفحه قبلی" class="w-9 h-9 inline-flex items-center justify-center text-ink/80 hover:text-cinnabar hover:bg-amber-50 dark:hover:bg-stone-800/80 rounded-xl transition">
+                <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="{{ __('صفحه قبلی') }}" title="{{ __('صفحه قبلی') }}" class="w-9 h-9 inline-flex items-center justify-center text-ink/80 hover:text-cinnabar hover:bg-amber-50 dark:hover:bg-stone-800/80 rounded-xl transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
@@ -90,13 +89,13 @@
 
             {{-- Next Page Link (Points Left in RTL) --}}
             @if ($paginator->hasMorePages())
-                <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="صفحه بعدی" title="صفحه بعدی" class="w-9 h-9 inline-flex items-center justify-center text-ink/80 hover:text-cinnabar hover:bg-amber-50 dark:hover:bg-stone-800/80 rounded-xl transition">
+                <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="{{ __('صفحه بعدی') }}" title="{{ __('صفحه بعدی') }}" class="w-9 h-9 inline-flex items-center justify-center text-ink/80 hover:text-cinnabar hover:bg-amber-50 dark:hover:bg-stone-800/80 rounded-xl transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                 </a>
             @else
-                <span aria-disabled="true" aria-label="صفحه بعدی" class="w-9 h-9 inline-flex items-center justify-center text-stone-300 dark:text-stone-700 rounded-xl cursor-not-allowed">
+                <span aria-disabled="true" aria-label="{{ __('صفحه بعدی') }}" class="w-9 h-9 inline-flex items-center justify-center text-stone-300 dark:text-stone-700 rounded-xl cursor-not-allowed">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>

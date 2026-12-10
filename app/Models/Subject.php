@@ -9,6 +9,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Subject extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
+    /** The fields shown in the page's language (App\Models\Concerns\HasTranslations). */
+    public const TRANSLATABLE = ['name'];
+
     protected $guarded = ['id'];
 
     protected function casts(): array
@@ -20,7 +25,7 @@ class Subject extends Model
 
     public function getTitleAttribute(): string
     {
-        return $this->name ?? '';
+        return $this->tr('name') ?? '';
     }
 
     public function parent(): BelongsTo

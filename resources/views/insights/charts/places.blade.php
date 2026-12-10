@@ -75,14 +75,14 @@
                         @if($city['count'] > 0)
                             {{-- Its figure in the shared box (chart-tip.js, backlog item 156), as the marks of the other charts --}}
                             <circle cx="{{ $city['x'] }}" cy="{{ $city['y'] }}" r="{{ max(3, round(34 * sqrt($city['count'] / $maxPlace), 1)) }}" class="fill-cinnabar/55 stroke-surface" stroke-width="2"
-                                    data-tip="{{ $city['name'] }}: {{ trans_choice(':count نسخه', $city['count'], ['count' => Num::num($city['count'])]) }}"/>
+                                    data-tip="{{ \App\Support\Vocab::term($city['name']) }}: {{ trans_choice(':count نسخه', $city['count'], ['count' => Num::num($city['count'])]) }}"/>
                         @endif
                     @endforeach
                     <g class="hidden sm:inline" font-size="19" font-weight="600">
                         @foreach($layers['copy'] as $city)
                             {{-- RTL text: «start» is the right edge, so a name sits left of its dot, or right of it near the left edge --}}
                             <text x="{{ $city['x'] < 90 ? $city['x'] + $city['gap'] : $city['x'] - $city['gap'] }}" y="{{ $city['y'] + 6 }}" text-anchor="{{ $city['x'] < 90 ? 'end' : 'start' }}"
-                                  class="fill-ink" paint-order="stroke" stroke="var(--paper)" stroke-width="5" stroke-linejoin="round">{{ $city['name'] }}</text>
+                                  class="fill-ink" paint-order="stroke" stroke="var(--paper)" stroke-width="5" stroke-linejoin="round">{{ \App\Support\Vocab::term($city['name']) }}</text>
                         @endforeach
                     </g>
                 </svg>
@@ -148,9 +148,9 @@
                     @foreach($stillCities as $city)
                         <li class="border-b border-line flex items-baseline gap-2 py-1.5">
                             @if($stillField === 'count')
-                                <a href="{{ $search('manuscripts', ['copy_city' => $city['name']]) }}" class="text-ink hover:text-cinnabar">{{ $city['name'] }}</a>
+                                <a href="{{ $search('manuscripts', ['copy_city' => $city['name']]) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\Vocab::term($city['name']) }}</a>
                             @else
-                                <span class="text-ink">{{ $city['name'] }}</span>
+                                <span class="text-ink">{{ \App\Support\Vocab::term($city['name']) }}</span>
                             @endif
                             <span class="leader" aria-hidden="true"></span>
                             <span class="text-xs text-muted tabular-nums">{{ Num::num($city[$stillField]) }}</span>
