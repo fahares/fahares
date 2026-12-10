@@ -17942,3 +17942,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دانسته دست‌نخورده:** جمله‌سازهای `Contributions` (اصلاح‌های ثبت‌شده در صفحۀ رکورد و `/contributions`)، عنوان و شرح صف‌های `app/Review`، `DateConflict::answerLabel` که به برچسب ترجمه‌شده چسبانده می‌شود، `Person::centuriesText` با واژۀ فراخواننده، نام ناحیه‌ها و سلسله‌ها و سوره‌ها (داده)، صفحۀ ایستای `DatabaseUnavailable`، `SavedSearch` و نام فایل خروجی.
 - **مقایسۀ HTML فارسی:** دو عکس ۶۹ فایلی پشت سر هم روی کپی محلی (۵۵ نشانی و ۱۴ صفحۀ پس از تغییر مسیر): ۶۳ فایل بایت‌به‌بایت یکسان، از جمله صفحه‌های اثر، نسخه، شخص، منبع، برگۀ چاپی و همۀ صفحه‌های آمار. شش تفاوت هیچ‌کدام از قالب نبود: نمونه‌جستجوهای تصادفی صفحۀ نخست، یک شمار در فیلتر شهر، نشان زمان فایل تصویر فهرست‌نگاران، مقدار رمزشدۀ فرم تماس و `lastmod` دو نقشۀ سایت. ۱۹ صفحۀ عربی با `LOCALE_AR_STATUS=public` بی‌خطا و بی صورت جمع خام باز شد؛ آنچه در آن‌ها فارسی مانده داده است، به‌اضافۀ «نشان بگذار»، فرم گزارش اشکال، یادداشت روی متن، عنوان و شرح صف‌های مشارکت و جمله‌های اصلاح‌های ثبت‌شده.
 - **مانده:** متن پیشنهادها و مشارکت (`Contributions`، `app/Review`، `SuggestionRegistry`) همراه قالب‌های میز کار؛ `compare`، `messages/*`، `my/*`، `auth/*`، `feedback`؛ فونت رابط عربی و برچسب «النص بالفارسية».
+### گام ۱۴.۶۰۰: کلیدهای سری فنخا
+- **داده:** [citation_forms_fankha_series_step14_600.php](../database/data/citation_forms_fankha_series_step14_600.php) ۱۵۸ کلید `series@city|library` (یا `city|library`) را به `line_library` شکل `page_text` فنخا برای ۲۲ فهرست می‌افزاید. اگر فنخا برای فهرستی شکل نداشته باشد، شکل تازه با نام‌های شکل‌های عمومی همان فهرست ساخته می‌شود (۷ شکل). شمار سنجش هر کلید کنار آن آمده است. اجرای دوباره چیزی تغییر نمی‌دهد، و `$undo = true` آن را برمی‌گرداند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`، با «[مؤید: ۳-۲۹۷]».
+
+### گام ۱۴.۶۰۱: شکل‌های ارجاع فهرست مجلس
+- **داده:** [citation_forms_majlis_step14_601.php](../database/data/citation_forms_majlis_step14_601.php) ده شکل `page_text` می‌سازد که مجلس ارجاع‌دهنده است، با `{volumes, pairs_after_name, volume_first}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest`.
