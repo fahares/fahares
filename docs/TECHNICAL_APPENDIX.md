@@ -18001,4 +18001,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - چهار نام با ویرگول به شکل monzavi-nuskhe فهرست catalogue-d0b9646d3e36 می‌افزاید.
 - **پیوند:** ارجاع «plain» در `link-coverage` با تصویر جلد در صفحه، پیوند نمایشگر می‌شود (`PrintedPage`، گام ۱۴.۵۰۵).
 - **آزمون:** همان آزمون گام ۱۴.۶۱۰.
-
