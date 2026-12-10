@@ -126,7 +126,7 @@ class Bookmark extends Model
             ],
             $record instanceof Person => ['title' => $record->name, 'sub' => $record->life_span, 'url' => route('people.show', $record)],
             $record instanceof Library => [
-                'title' => $record->display_name,
+                'title' => $record->raw_display_name,
                 'sub' => implode('، ', array_filter([$record->city, $record->country !== 'ایران' ? $record->country : null])),
                 'url' => route('libraries.show', $record),
             ],

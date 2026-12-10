@@ -124,11 +124,14 @@ class SubjectController extends Controller
             ->join('language_work', 'languages.id', '=', 'language_work.language_id')
             ->join('subject_work', 'language_work.work_id', '=', 'subject_work.work_id')
             ->whereIn('subject_work.subject_id', $subjectIds)
-            ->select('languages.name', DB::raw('count(distinct language_work.work_id) as count'))
+            ->select('languages.id', 'languages.name', DB::raw('count(distinct language_work.work_id) as count'))
             ->groupBy('languages.id', 'languages.name')
             ->orderByDesc('count')
             ->limit(4)
             ->get();
+        // shown in the page's language (the rows come from the query builder, so the models are read for it)
+        $languageModels = \App\Models\Language::whereIn('id', $topLanguages->pluck('id'))->get()->keyBy('id');
+        $topLanguages->each(fn ($row) => $row->name = $languageModels[$row->id]?->tr('name') ?? $row->name);
 
         return view('subjects.show', compact(
             'subject',

@@ -41,7 +41,7 @@
             <label for="copy-{{ $c->id }}" class="w-20 shrink-0 tabular-nums font-bold text-ink">{{ PersonReviewQueue::copyWhen($c) ?? '—' }}</label>
             <span class="min-w-0">
                 <a href="{{ route('manuscripts.permalink', $c->id) }}" target="_blank" class="text-ink hover:text-cinnabar">{{ $c->title }}</a>
-                <span class="block text-[11px] text-muted">{{ implode('، ', array_filter([$c->city, $c->library, $c->shelfmark ? Num::digits($c->shelfmark) : null])) }}@if($c->scribe_name) · {{ __('در فهرست:') }} {{ $c->scribe_name }}@endif</span>
+                <span class="block text-[11px] text-muted">{{ implode('، ', array_filter([\App\Support\Vocab::term($c->city), \App\Support\Vocab::term($c->library), $c->shelfmark ? Num::digits($c->shelfmark) : null])) }}@if($c->scribe_name) · {{ __('در فهرست:') }} {{ $c->scribe_name }}@endif</span>
             </span>
         </li>
     @endforeach

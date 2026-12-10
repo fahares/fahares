@@ -108,9 +108,9 @@
         <x-ui.card><p class="text-sm text-muted text-center py-6">{!! __('در این دامنه نسخه یا اثری نیست. فیلترها را کمتر کنید یا :link برگردید.', ['link' => '<a href="' . e($here([])) . '" class="text-cinnabar hover:underline">' . e(__('به آمار کل')) . '</a>']) !!}</p></x-ui.card>
     @else
 
-    @php $notes = \App\Support\InsightsNotes::for($data); @endphp
+    @php $notes = \App\Support\InsightsNotes::for(\App\Support\Insights::spoken($data)); @endphp
     @php
-        $tables = \App\Support\InsightsTables::for($data);
+        $tables = \App\Support\InsightsTables::for(\App\Support\Insights::spoken($data));
         // The scope in the name of a downloaded file: «-author=1110-century=5-8»
         $csvSuffix = $scope->isEmpty() ? '' : '-' . trim(preg_replace('/[^\p{L}\p{N}=._-]+/u', '-', urldecode(http_build_query($scope->query()))), '-');
     @endphp

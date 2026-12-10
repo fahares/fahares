@@ -45,6 +45,12 @@ until it is whole.
 - In a script (`resources/js`), interface text is `t('متن فارسی')` and a number `num(n)`, both from `./i18n`; a value
   goes in by name, `t('صفحۀ :page از :last', { page, last })`. The key is a plain single-quoted string right inside
   `t(`. In a template's inline script the digits' locale is `'{{ \App\Support\JsStrings::locale() }}'`, not `'fa-IR'`.
+- The vocabulary is data that is shown in the page's language (step 14.632): the name of a subject, language, script
+  or library prints as `$model->tr('name')` (`HasTranslations`; a library's `display_name` and `short_name` already do,
+  `raw_display_name` is the Persian one for what is stored, exported or compared), and a city, country, dynasty or a
+  script list kept as a string as `Vocab::term($word)` / `Vocab::terms($list)`. The Arabic drafts are in
+  `lang/ar/vocab.php` by the Persian word; a name written in the panel (`admin/translations`) stands above them. Only
+  what is shown changes: addresses, filter values, index fields and stored text keep the Persian word.
 - Data (titles, names, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the

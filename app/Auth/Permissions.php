@@ -55,6 +55,8 @@ final class Permissions
         'sources.merge' => ['data', 'ادغام منابع', 'ادغام دو منبع، با جلدها و مدخل‌هایشان، و برگرداندن ادغام.', []],
         'libraries.edit' => ['data', 'کتابخانه‌ها', 'فهرست و ویرایش مشخصات کتابخانه‌ها.', ['editor']],
         'home.manage' => ['content', 'صفحۀ خانه', 'تنظیمات و بخش‌های صفحۀ خانه.', []],
+        // Backlog item 138: the names of the vocabulary in the site's other languages (step 14.632)
+        'translations.edit' => ['content', 'ترجمۀ واژگان', 'نوشتن و اصلاح نام موضوع‌ها، زبان‌ها، خط‌ها و کتابخانه‌ها به زبان‌های دیگر سایت.', []],
         'pages.manage' => ['content', 'صفحه‌ها', 'متن صفحه‌های ثابت مانند «درباره ما».', []],
         'posts.manage' => ['content', 'نوشته‌ها', 'نوشتن، انتشار و حذف نوشته‌ها و دیدن نوشتۀ منتشرنشده.', []],
         'announcements.manage' => ['content', 'اعلان‌های سایت', 'نوشتن، روشن و خاموش کردن و حذف اعلان‌های عمومی سایت.', []],

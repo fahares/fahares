@@ -33,7 +33,7 @@
             @if($m['works']->isNotEmpty() || $m['copies']->isNotEmpty())
                 <ul class="m-0 ps-4 text-xs text-ink/85 leading-6 list-disc">
                     @foreach($m['works'] as $w)<li>{{ __('تألیف:') }} {{ $w->title }}</li>@endforeach
-                    @foreach($m['copies'] as $c)<li>{{ __('کتابت:') }} {{ $c->title }} <span class="text-muted">({{ implode('، ', array_filter([$c->city, $c->year ? Num::digits((string) $c->year) . ' ' . __('ق') : null])) }})</span></li>@endforeach
+                    @foreach($m['copies'] as $c)<li>{{ __('کتابت:') }} {{ $c->title }} <span class="text-muted">({{ implode('، ', array_filter([\App\Support\Vocab::term($c->city), $c->year ? Num::digits((string) $c->year) . ' ' . __('ق') : null])) }})</span></li>@endforeach
                 </ul>
             @endif
         </section>

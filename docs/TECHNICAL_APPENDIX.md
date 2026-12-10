@@ -18171,3 +18171,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پیش‌بند «نسخۀ «x»،»** جدا ساخته و پیش از جمله گذاشته می‌شود (کلید `:type :record،`)، تا شمار کلیدها دو برابر نشود.
 - **`RecordRelations::displayOptions`:** پارامتر سوم `$chosenPhrase`، به جای `str_replace('انتخاب‌شده', 'زیر', …)` که ترجمه‌پذیر نبود.
 - **داده می‌ماند:** مقایسۀ `credit_name` با «فهرست …» و «همان نسخه»، و شمارۀ نسخه و نام کتابخانه (رقمشان دست نمی‌خورد).
+
+### گام ۱۴.۶۳۲: جدول `translations` و واژگان
+
+- **جدول:** `translatable_type`، `translatable_id`، `field`، `locale`، `value`، `updated_by`؛ یکتا روی چهارتای نخست. زبان تازه migration نمی‌خواهد.
+- **`HasTranslations`:** `tr($field)`، `trLanguage($field)` (برای `lang`)، `written()`، `setTranslation()` (مقدار خالی سطر را برمی‌دارد). مدل فیلدها را در `TRANSLATABLE` می‌شمارد. `App\Support\Translations::of($class, $locale)` همۀ ترجمه‌های یک گونه را یک بار در هر درخواست می‌خواند؛ `Translation` پس از ذخیره و حذف آن را پاک می‌کند.
+- **`Vocab`:** `term()`، `terms()` (فهرست با ویرگول)، `has()`، `language()`؛ واژه‌ها از `lang/<زبان>/vocab.php`. در زبان پیش‌فرض بی هیچ خواندنی همان مقدار.
+- **`Library`:** `display_name` و `short_name` از `tr()`؛ `raw_display_name` فارسی برای `Bookmark`، `SearchExport` و `DeskCitation`. `Subject::title` از `tr()`.
+- **کش‌ها:** هیچ کلیدی زبان نگرفت؛ دادۀ خام کش می‌شود و پس از خواندن ترجمه می‌شود (`Insights::localized` و `Insights::spoken`، `SourceController::libraries`).
+- **پنل:** `Admin\TranslationController` (`index`، `update`)؛ «ناقص» یعنی نه ترجمۀ نوشته‌شده و نه پیش‌نویس واژگان.
+- **آزمون:** `VocabularyTranslationsTest` (ترتیب سه‌گانه، یک پرس‌وجو برای یک فهرست، نویسه‌های پروندۀ واژگان، صفحۀ پنل).

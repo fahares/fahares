@@ -254,7 +254,7 @@
                     <li>
                         <a href="{{ route('libraries.show', $lib) }}" class="flex items-baseline gap-2 py-1.5 group">
                             <span class="font-semibold text-ink group-hover:text-cinnabar transition min-w-0">{{ $lib->display_name }}</span>
-                            @if($lib->city)<span class="text-xs text-muted whitespace-nowrap">{{ $lib->city }}</span>@endif
+                            @if($lib->city)<span class="text-xs text-muted whitespace-nowrap">{{ \App\Support\Vocab::term($lib->city) }}</span>@endif
                             <span class="leader" aria-hidden="true"></span>
                             <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $lib->manuscripts_count, ['count' => Num::num($lib->manuscripts_count)]) }}</span>
                         </a>

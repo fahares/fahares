@@ -24,7 +24,7 @@
         }
     }
     $hide = fn (string $key) => count($options[$key] ?? []) === 0 ? 'hidden' : '';
-    $subjectItems = fn () => $options['subjects']->map(fn ($s) => ['id' => $s->id, 'name' => $s->title ?: $s->name, 'count' => $s->matching_count, 'hint' => $s->parent?->name])->values()->all();
+    $subjectItems = fn () => $options['subjects']->map(fn ($s) => ['id' => $s->id, 'name' => $s->title ?: $s->tr('name'), 'count' => $s->matching_count, 'hint' => $s->parent?->tr('name')])->values()->all();
 @endphp
 {{-- Every choice applies at once (step 14.158): a named field's change sends the form; the comboboxes send it themselves --}}
 <form action="{{ route('search') }}" method="GET" class="bg-surface p-5 rounded-sm border border-line shadow-sm space-y-5 text-sm"
@@ -99,7 +99,7 @@
             <select id="f-life-city" name="life_city" class="{{ $field }}">
                 <option value="">{{ __('همۀ شهرها') }}</option>
                 @foreach($options['lifeCities'] as $city => $count)
-                    <option value="{{ $city }}" @selected($v('life_city') === $city)>{{ $city }}{{ $n($count) }}</option>
+                    <option value="{{ $city }}" @selected($v('life_city') === $city)>{{ \App\Support\Vocab::term($city) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
             <label for="f-life-kind" class="sr-only">{{ __('نوع دوره') }}</label>
@@ -128,7 +128,7 @@
             <select id="f-copy-city" name="copy_city" class="{{ $field }}">
                 <option value="">{{ __('همه‌جا') }}</option>
                 @foreach($options['copyCities'] as $city => $count)
-                    <option value="{{ $city }}" @selected($v('copy_city') === $city)>{{ $city }}{{ $n($count) }}</option>
+                    <option value="{{ $city }}" @selected($v('copy_city') === $city)>{{ \App\Support\Vocab::term($city) }}{{ $n($count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -152,7 +152,7 @@
             <select id="f-language" name="language_id" class="{{ $field }}">
                 <option value="">{{ __('همۀ زبان‌ها') }}</option>
                 @foreach($options['languages'] as $lang)
-                    <option value="{{ $lang->id }}" @selected($v('language_id') === $lang->id)>{{ $lang->name }}{{ $n($lang->matching_count) }}</option>
+                    <option value="{{ $lang->id }}" @selected($v('language_id') === $lang->id)>{{ $lang->tr('name') }}{{ $n($lang->matching_count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -199,9 +199,9 @@
 
     @if($type === 'manuscripts')
         <x-search.combobox name="library_id" label="{{ __('کتابخانه') }}" :selected="$v('library_id') ?? []" multiple all="{{ __('همۀ کتابخانه‌ها') }}" placeholder="{{ __('نام کتابخانه یا شهر؛ چند تا هم می‌شود…') }}" unit="{{ __('کتابخانه') }}"
-            :items="$options['libraries']->map(fn ($l) => ['id' => $l->id, 'name' => $l->short_name, 'count' => $l->matching_count, 'hint' => $l->city])->values()->all()" />
+            :items="$options['libraries']->map(fn ($l) => ['id' => $l->id, 'name' => $l->short_name, 'count' => $l->matching_count, 'hint' => \App\Support\Vocab::term($l->city)])->values()->all()" />
         <x-search.combobox name="city" label="{{ __('شهر کتابخانه') }}" :selected="$v('city')" all="{{ __('همۀ شهرها') }}" placeholder="{{ __('نام شهر…') }}" unit="{{ __('شهر') }}"
-            :items="collect($options['cities'])->map(fn ($count, $city) => ['id' => $city, 'name' => $city, 'count' => $count, 'hint' => null])->values()->all()" />
+            :items="collect($options['cities'])->map(fn ($count, $city) => ['id' => $city, 'name' => \App\Support\Vocab::term($city), 'count' => $count, 'hint' => null])->values()->all()" />
         <x-search.combobox name="subject_id" label="{{ __('موضوع اثر') }}" :items="$subjectItems()" :selected="$v('subject_id')" all="{{ __('همۀ موضوعات') }}" placeholder="{{ __('مثلاً فقه، فلسفه…') }}" unit="{{ __('موضوع') }}" />
 
         <div class="space-y-2">
@@ -224,7 +224,7 @@
             <select id="f-script" name="script_id" class="{{ $field }}">
                 <option value="">{{ __('همۀ خطوط') }}</option>
                 @foreach($options['scripts'] as $sc)
-                    <option value="{{ $sc->id }}" @selected($v('script_id') === $sc->id)>{{ $sc->name }}{{ $n($sc->matching_count) }}</option>
+                    <option value="{{ $sc->id }}" @selected($v('script_id') === $sc->id)>{{ $sc->tr('name') }}{{ $n($sc->matching_count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -272,7 +272,7 @@
                     <select id="f-language" name="language_id" class="{{ $field }}">
                         <option value="">{{ __('همۀ زبان‌ها') }}</option>
                         @foreach($options['languages'] as $lang)
-                            <option value="{{ $lang->id }}" @selected($v('language_id') === $lang->id)>{{ $lang->name }}{{ $n($lang->matching_count) }}</option>
+                            <option value="{{ $lang->id }}" @selected($v('language_id') === $lang->id)>{{ $lang->tr('name') }}{{ $n($lang->matching_count) }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -281,7 +281,7 @@
                     <select id="f-copy-city" name="copy_city" class="{{ $field }}">
                         <option value="">{{ __('همه‌جا') }}</option>
                         @foreach($options['copyCities'] as $city)
-                            <option value="{{ $city }}" @selected($v('copy_city') === $city)>{{ $city }}</option>
+                            <option value="{{ $city }}" @selected($v('copy_city') === $city)>{{ \App\Support\Vocab::term($city) }}</option>
                         @endforeach
                     </select>
                 </div>

@@ -27,7 +27,7 @@
             <tbody>
                 @foreach($lc['cities'] as $city)
                     <tr class="border-b border-line last:border-0 hover:bg-paper" data-life-city="{{ $city['name'] }}">
-                        <th scope="row" class="px-3 py-2 text-right font-normal text-ink whitespace-nowrap">{{ $city['name'] }}</th>
+                        <th scope="row" class="px-3 py-2 text-right font-normal text-ink whitespace-nowrap">{{ \App\Support\Vocab::term($city['name']) }}</th>
                         <td class="px-3 py-2 text-left">
                             @if($scope->isEmpty())<a href="{{ $people(['life_city' => $city['name']]) }}" class="tabular-nums font-semibold text-ink hover:text-cinnabar">{{ Num::num($city['people']) }}</a>
                             @else<span class="tabular-nums font-semibold text-ink">{{ Num::num($city['people']) }}</span>@endif

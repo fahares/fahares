@@ -33,7 +33,7 @@ class SearchExport
                 'شناسه' => fn (Manuscript $m) => $m->id,
                 'عنوان اثر' => fn (Manuscript $m) => $m->work?->primary_title,
                 'پدیدآور' => fn (Manuscript $m) => $m->work?->author?->name ?? $m->work?->author_name,
-                'کتابخانه' => fn (Manuscript $m) => $m->libraryRecord?->display_name ?? $m->library,
+                'کتابخانه' => fn (Manuscript $m) => $m->libraryRecord?->raw_display_name ?? $m->library,
                 'شهر' => fn (Manuscript $m) => $m->city,
                 'شمارۀ نسخه' => fn (Manuscript $m) => $m->shelfmark,
                 'کاتب' => fn (Manuscript $m) => $m->scribe_name ?: ($m->is_autograph ? 'مؤلف' : null),

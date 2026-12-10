@@ -160,7 +160,7 @@
                                 <li class="py-2">
                                     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                                         <span class="text-xs font-bold text-cinnabar">{{ __($period->kind_label) }}</span>
-                                        @if($period->place_name)<span class="font-semibold text-ink">{{ $period->place_name }}</span>@endif
+                                        @if($period->place_name)<span class="font-semibold text-ink">{{ \App\Support\Vocab::term($period->place_name) }}</span>@endif
                                         <span class="tabular-nums text-ink">{{ Num::digits($period->date_text) }}@if($period->period_certainty) <span class="text-xs text-muted">({{ isset(\App\Models\PersonPeriod::CERTAINTIES[$period->period_certainty]) ? __(\App\Models\PersonPeriod::CERTAINTIES[$period->period_certainty]) : '' }})</span>@endif</span>
                                         @if($period->place && $period->place !== $period->place_name)<span class="text-xs text-muted">«{{ $period->place }}»</span>@endif
                                     </div>
@@ -193,7 +193,7 @@
                                 <p class="text-xs font-bold text-muted">{{ __('پیشنهادهای هوشواره از زندگی‌نامه‌های منابع (:count): خوانندگان این‌ها را نمی‌بینند. مکان و سال‌ها را با متن بسنجید، درست کنید و ذخیره کنید، یا رد کنید.', ['count' => Num::num($proposed->count())]) }}</p>
                                 @foreach($proposed as $proposal)
                                     <div class="space-y-1.5 text-sm">
-                                        <p><span class="text-xs font-bold text-cinnabar">{{ __($proposal->kind_label) }}</span> <span class="font-semibold">{{ $proposal->place_name }}</span>
+                                        <p><span class="text-xs font-bold text-cinnabar">{{ __($proposal->kind_label) }}</span> <span class="font-semibold">{{ \App\Support\Vocab::term($proposal->place_name) }}</span>
                                             @if($proposal->date_text)<span class="tabular-nums">{{ Num::digits($proposal->date_text) }}</span>@endif</p>
                                         <p class="text-[13px] text-muted leading-6">«{{ $proposal->note }}» <span class="text-xs">({{ $proposal->source_text }})</span></p>
                                         <details @if(old('period_form') === 'p' . $proposal->id) open @endif>
@@ -223,7 +223,7 @@
             @if($nisbaCities)
                 <p class="text-sm text-muted" data-person-nisba>
                     <span class="text-xs font-bold text-cinnabar">{{ __('نسبت نام') }}</span>
-                    <span class="text-ink">{{ implode('، ', $nisbaCities) }}</span>
+                    <span class="text-ink">{{ implode('، ', array_map(fn ($c) => \App\Support\Vocab::term($c), $nisbaCities)) }}</span>
                     <span class="text-xs">{{ __('خوانده‌شده از نام، بی بازبینی. نسبت خاستگاه شخص یا خاندان اوست و گاه از پدر یا استاد است؛ زادگاه یا محل زندگی را نمی‌گوید.') }}</span>
                 </p>
             @endif
@@ -248,7 +248,7 @@
                             <li>
                                 <details class="group">
                                     <summary class="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 cursor-pointer list-none">
-                                        <span class="font-semibold text-ink">{{ $place['place'] }}@if($place['kind']) <span class="text-xs font-normal text-muted">({{ $place['kind'] }})</span>@endif</span>
+                                        <span class="font-semibold text-ink">{{ \App\Support\Vocab::term($place['place']) }}@if($place['kind']) <span class="text-xs font-normal text-muted">({{ $place['kind'] }})</span>@endif</span>
                                         <span class="tabular-nums text-ink">{{ Num::digits($place['from'] === $place['to'] ? $place['from'] : $place['from'] . '–' . $place['to']) }} {{ __('ق') }}</span>
                                         <span class="text-xs text-muted ms-auto">{{ trans_choice(':count شاهد', $place['count'], ['count' => Num::num($place['count'])]) }} <span aria-hidden="true" class="inline-block transition group-open:rotate-180">▾</span></span>
                                     </summary>
@@ -341,7 +341,7 @@
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                                     @if($ms->work && $ms->work->author_id !== $person->id && $ms->work->author_label)<span>{{ __('از :author', ['author' => $ms->work->author_label]) }} <x-ui.life :person="$ms->work->effective_author" /></span>@endif
-                                    <span class="text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? $ms->library }}@if($ms->city)، {{ $ms->city }}@endif</span>
+                                    <span class="text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) }}@if($ms->city)، {{ \App\Support\Vocab::term($ms->city) }}@endif</span>
                                     <span>{{ __('شمارۀ') }} @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span>@else — @endif</span>
                                     @if($ms->copy_date_raw)<span>{{ __('کتابت') }} {{ Num::digits($ms->copy_date_raw) }}</span>@endif
                                 </div>
@@ -385,7 +385,7 @@
                             <li class="py-2.5 flex flex-wrap items-baseline justify-between gap-2">
                                 <a href="{{ route('manuscripts.show', $row->manuscript) }}" class="font-semibold text-ink hover:text-cinnabar transition">
                                     {{ $row->manuscript->work?->primary_title ?? __('نسخه') }}
-                                    <span class="font-normal text-muted">· {{ $row->manuscript->libraryRecord?->short_name ?? $row->manuscript->library }} <span dir="ltr">{{ Num::digits($row->manuscript->shelfmark) }}</span></span>
+                                    <span class="font-normal text-muted">· {{ $row->manuscript->libraryRecord?->short_name ?? \App\Support\Vocab::term($row->manuscript->library) }} <span dir="ltr">{{ Num::digits($row->manuscript->shelfmark) }}</span></span>
                                 </a>
                                 <span class="text-xs text-muted">{{ $row->role_label }}@if($row->note) · {{ $row->note }}@endif</span>
                             </li>

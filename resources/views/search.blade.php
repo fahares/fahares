@@ -326,7 +326,7 @@
                                 </div>
                                 @if($work->subjects->isNotEmpty() || $work->languages->isNotEmpty())
                                     <div class="text-xs text-muted">
-                                        {{ $work->subjects->pluck('title')->merge($work->languages->pluck('name'))->implode(' · ') }}
+                                        {{ $work->subjects->map->title->merge($work->languages->map(fn ($l) => $l->tr('name')))->implode(' · ') }}
                                     </div>
                                 @endif
                             </li>
@@ -348,7 +348,7 @@
                                     @elseif($ms->work?->effective_author_name)
                                         <span>{!! __('از :author', ['author' => '<span class="font-semibold text-ink">' . \App\Helpers\SearchHelper::highlight($ms->work->effective_author_name, $query) . '</span>']) !!}</span>
                                     @endif
-                                    <span><span class="font-semibold text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? $ms->library ?? __('نامشخص') }}</span>@if($ms->city)، {{ $ms->city }}@endif</span>
+                                    <span><span class="font-semibold text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) ?? __('نامشخص') }}</span>@if($ms->city)، {{ \App\Support\Vocab::term($ms->city) }}@endif</span>
                                     <span>{{ __('شمارۀ') }} <span dir="ltr" class="font-semibold text-cinnabar">@highlight($ms->shelfmark ?? __('بی‌شماره'), $query)</span></span>
                                     @if($ms->scribe_name)
                                         <span>{{ __('کاتب:') }} @highlight($ms->scribe_name, $query) <x-ui.life :person="$ms->scribe" /></span>
@@ -375,7 +375,7 @@
                                 @endif
                                 @php
                                     $msTags = array_filter([
-                                        $ms->script_names ? __('خط :name', ['name' => $ms->script_names]) : null,
+                                        $ms->script_names ? __('خط :name', ['name' => \App\Support\Vocab::terms($ms->script_names)]) : null,
                                         $ms->extentLabel(false),
                                         $ms->has_author_marginalia ? __('حواشی مؤلف') : null,
                                         $ms->corrected_by_author ? __('تصحیح مؤلف') : ($ms->collated_with_author_copy ? __('مقابله با نسخۀ مؤلف') : ($ms->copied_from_author_copy ? __('از روی نسخۀ مؤلف') : null)),

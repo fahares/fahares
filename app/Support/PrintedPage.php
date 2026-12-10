@@ -132,9 +132,9 @@ class PrintedPage
         $target = function ($record): ?array {
             return match (true) {
                 $record instanceof SourceItem => [$record->url(), ($record->source?->short_name ?: $record->source?->title) . "، {$record->placeLabel()}: {$record->title}", 'entry'],
-                $record instanceof \App\Models\Subject => [route('subjects.show', $record), __('موضوع: :name', ['name' => $record->name]), 'subject'],
-                $record instanceof \App\Models\Library => [route('libraries.show', $record), __('کتابخانۀ :name، :city', ['name' => $record->name, 'city' => $record->city]), 'library'],
-                $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => Num::digits($record->shelfmark)]) . ' ' . ($record->libraryRecord?->name ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
+                $record instanceof \App\Models\Subject => [route('subjects.show', $record), __('موضوع: :name', ['name' => $record->tr('name')]), 'subject'],
+                $record instanceof \App\Models\Library => [route('libraries.show', $record), __('کتابخانۀ :name، :city', ['name' => $record->tr('name'), 'city' => Vocab::term($record->city)]), 'library'],
+                $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => Num::digits($record->shelfmark)]) . ' ' . ($record->libraryRecord?->tr('name') ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
                 $record instanceof \App\Models\SourcePage => [$record->url(), Num::digits(($record->volume->source->short_name ?: $record->volume->source->title) . '، ' . __('ج') . ' ' . $record->volume->volume_number . '، ' . __('ص') . ' ' . $record->page), 'page'],
                 $record !== null => [route('people.show', $record), $record->name, 'person-guess'],
                 default => null,
@@ -569,8 +569,8 @@ class PrintedPage
             foreach ($works as $work => $held) {
                 if (count($held) === 1 && ($m = $manuscripts->get(array_key_first($held)))) {
                     $copies[$key][$work] = ['url' => route('manuscripts.show', $m), 'title' => trim(match (true) {
-                        $m->libraryRecord && $m->shelfmark => __('نسخۀ :work در :library، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->name, 'shelfmark' => Num::digits($m->shelfmark)]),
-                        (bool) $m->libraryRecord => __('نسخۀ :work در :library', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->name]),
+                        $m->libraryRecord && $m->shelfmark => __('نسخۀ :work در :library، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->tr('name'), 'shelfmark' => Num::digits($m->shelfmark)]),
+                        (bool) $m->libraryRecord => __('نسخۀ :work در :library', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->tr('name')]),
                         (bool) $m->shelfmark => __('نسخۀ :work، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'shelfmark' => Num::digits($m->shelfmark)]),
                         default => __('نسخۀ :work', ['work' => $m->work?->primary_title ?? '']),
                     })];
