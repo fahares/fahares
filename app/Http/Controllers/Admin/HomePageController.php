@@ -29,7 +29,12 @@ class HomePageController extends Controller
             'default' => SiteSetting::DEFAULTS[$key],
         ]]);
 
-        return view('admin.home.index', compact('items', 'homeCatalogers', 'otherCatalogers', 'settings'));
+        $locales = self::locales();
+        $localized = collect(SiteSetting::PUBLIC_TEXTS)->mapWithKeys(fn ($key) => [$key => collect($locales)->mapWithKeys(
+            fn ($locale) => [$locale => SiteSetting::find(SiteSetting::localizedKey($key, $locale))?->value]
+        )->all()])->all();
+
+        return view('admin.home.index', compact('items', 'homeCatalogers', 'otherCatalogers', 'settings', 'locales', 'localized'));
     }
 
     public function updateSettings(Request $request)
@@ -38,6 +43,10 @@ class HomePageController extends Controller
             ->mapWithKeys(fn ($key) => [str_replace('.', '__', $key) => 'nullable|string|max:1000'])
             ->all();
         $rules['home__slide_interval'] = 'nullable|integer|min:3|max:60';
+        // The same texts for the other languages: localized[<language>][home__eyebrow]
+        $rules['localized'] = 'nullable|array';
+        $rules['localized.*'] = 'nullable|array';
+        $rules['localized.*.*'] = 'nullable|string|max:1000';
         $validated = $request->validate($rules);
 
         $old = [];
@@ -50,6 +59,20 @@ class HomePageController extends Controller
                 $old[$key] = $current;
                 $new[$key] = $value;
                 SiteSetting::put($key, $value);
+            }
+        }
+
+        foreach (self::locales() as $locale) {
+            foreach (SiteSetting::PUBLIC_TEXTS as $key) {
+                $stored = SiteSetting::localizedKey($key, $locale);
+                $value = trim((string) ($validated['localized'][$locale][str_replace('.', '__', $key)] ?? ''));
+                $current = SiteSetting::find($stored)?->value;
+                if ((string) $current !== $value) {
+                    $old[$stored] = $current;
+                    $new[$stored] = $value === '' ? null : $value;
+                    // An empty value removes the row: the Persian text is shown for that language again
+                    $value === '' ? SiteSetting::remove($stored) : SiteSetting::put($stored, $value);
+                }
             }
         }
 
@@ -66,6 +89,7 @@ class HomePageController extends Controller
         $data['image_path'] = $this->storeImage($request, $data['section']);
         $data['sort_order'] = (int) HomeItem::where('section', $data['section'])->max('sort_order') + 1;
         $item = HomeItem::create($data);
+        $this->saveTranslations($request, $item);
 
         $this->audit($request, HomeItem::class, $item->id, 'create', null, $item->toArray());
 
@@ -82,6 +106,7 @@ class HomePageController extends Controller
             $data['image_path'] = $this->storeImage($request, $item->section);
         }
         $item->update($data);
+        $this->saveTranslations($request, $item);
         if (isset($data['image_path']) && $old['image_path'] !== $item->image_path) {
             Storage::disk('public')->delete($old['image_path']);
         }
@@ -183,15 +208,44 @@ class HomePageController extends Controller
             'image' => [$creating ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'show_caption' => 'nullable|boolean',
             'is_active' => 'nullable|boolean',
+            'translations' => 'nullable|array',
+            'translations.*' => 'nullable|array',
+            'translations.*.*' => 'nullable|string|max:1000',
+            'show_in' => 'nullable|array',
+            'show_in.*' => ['string', Rule::in(array_keys(config('locales.supported')))],
         ], [
             'link_url.regex' => 'پیوند باید با http، https یا / آغاز شود.',
             'image.max' => 'حجم تصویر حداکثر ۲ مگابایت است.',
         ]);
-        unset($data['image']);
+        unset($data['image'], $data['translations'], $data['show_in']);
+        // All languages checked, or none, is «every language» (null)
+        $shown = array_values(array_intersect(array_keys(config('locales.supported')), (array) $request->input('show_in', [])));
+        $data['locales'] = $shown && count($shown) < count(config('locales.supported')) ? implode(',', $shown) : null;
         $data['show_caption'] = $request->boolean('show_caption');
         $data['is_active'] = $request->boolean('is_active');
 
         return $data;
+    }
+
+    /** The item's texts for the other languages (translations[<language>][title|subtitle|credit]); empty removes. */
+    private function saveTranslations(Request $request, HomeItem $item): void
+    {
+        foreach ((array) $request->input('translations', []) as $locale => $fields) {
+            if (! in_array($locale, self::locales(), true)) {
+                continue;
+            }
+            foreach (HomeItem::TRANSLATABLE as $field) {
+                if (is_array($fields) && array_key_exists($field, $fields)) {
+                    $item->setTranslation($field, $locale, $fields[$field], $request->user()?->id);
+                }
+            }
+        }
+    }
+
+    /** @return array<int, string> the site's languages but the default one, whatever their status */
+    public static function locales(): array
+    {
+        return array_values(array_diff(array_keys(config('locales.supported')), [config('locales.default')]));
     }
 
     private function storeImage(Request $request, string $section): string

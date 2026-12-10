@@ -2,6 +2,8 @@
     $key = $item ? "item{$item->id}" : "new_{$section}";
     $input = 'admin-field w-full';
     $label = 'block font-bold text-ink mb-1';
+    $otherLocales = array_diff_key(config('locales.supported'), [config('locales.default') => true]);
+    $shownIn = $item ? ($item->locales === null || $item->locales === '' ? array_keys(config('locales.supported')) : explode(',', $item->locales)) : array_keys(config('locales.supported'));
 @endphp
 <form action="{{ $item ? route('admin.home.items.update', $item) : route('admin.home.items.store') }}" method="POST" enctype="multipart/form-data" class="grid gap-3 sm:grid-cols-2">
     @csrf
@@ -27,6 +29,31 @@
         <label for="{{ $key }}_image" class="{{ $label }}">{{ $item ? 'تصویر تازه (اختیاری)' : 'تصویر' }}</label>
         <x-admin.file name="image" :id="$key . '_image'" accept="image/jpeg,image/png,image/webp" :required="! $item" />
     </div>
+    @foreach($otherLocales as $locale => $cfg)
+        <fieldset class="sm:col-span-2 grid gap-3 sm:grid-cols-2 border border-line p-3">
+            <legend class="px-1 font-bold text-ink">ترجمه: {{ $cfg['name'] }}</legend>
+            <div>
+                <label for="{{ $key }}_title_{{ $locale }}" class="{{ $label }}">عنوان</label>
+                <input type="text" name="translations[{{ $locale }}][title]" id="{{ $key }}_title_{{ $locale }}" value="{{ $item?->written('title', $locale) }}" lang="{{ $locale }}" dir="{{ $cfg['dir'] }}" class="{{ $input }}">
+            </div>
+            <div>
+                <label for="{{ $key }}_credit_{{ $locale }}" class="{{ $label }}">منبع تصویر</label>
+                <input type="text" name="translations[{{ $locale }}][credit]" id="{{ $key }}_credit_{{ $locale }}" value="{{ $item?->written('credit', $locale) }}" lang="{{ $locale }}" dir="{{ $cfg['dir'] }}" class="{{ $input }}">
+            </div>
+            <div class="sm:col-span-2">
+                <label for="{{ $key }}_subtitle_{{ $locale }}" class="{{ $label }}">توضیح</label>
+                <textarea name="translations[{{ $locale }}][subtitle]" id="{{ $key }}_subtitle_{{ $locale }}" rows="2" lang="{{ $locale }}" dir="{{ $cfg['dir'] }}" class="{{ $input }}">{{ $item?->written('subtitle', $locale) }}</textarea>
+            </div>
+        </fieldset>
+    @endforeach
+    @if($otherLocales)
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span class="font-bold text-ink">نمایش در:</span>
+            @foreach(config('locales.supported') as $locale => $cfg)
+                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="show_in[]" value="{{ $locale }}" {{ in_array($locale, $shownIn, true) ? 'checked' : '' }} class="accent-cinnabar"> {{ $cfg['name'] }}</label>
+            @endforeach
+        </div>
+    @endif
     <div class="sm:col-span-2 flex flex-wrap items-center gap-5">
         <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" name="is_active" value="1" {{ ($item?->is_active ?? true) ? 'checked' : '' }} class="accent-cinnabar"> نمایش در سایت</label>
         @if($section === 'slides')

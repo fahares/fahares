@@ -7,8 +7,11 @@
     $input = 'admin-field w-full';
     $posted = $exists && $announcement->telegram_message_id;
     $postUrl = $exists ? \App\Support\AnnouncementTelegram::postUrl($announcement) : null;
+    $currentLocale = old('locale', $announcement->locale);
+    $currentLocale = $currentLocale === '' ? null : $currentLocale;
     // What the Telegram preview below starts from; the fields keep it up to date
     $draft = [
+        'locale' => (string) $currentLocale, 'defaultLocale' => config('locales.default'),
         'title' => (string) old('title', $announcement->title), 'body' => (string) old('body', $announcement->body),
         'link' => (string) old('link_url', $announcement->link_url), 'label' => (string) old('link_label', $announcement->link_label),
         'own' => (string) old('telegram_text', $announcement->telegram_text), 'audience' => (string) old('audience', $announcement->audience),
@@ -102,6 +105,25 @@
             @endif
         </x-admin.field>
 
+        <div class="grid gap-4 sm:grid-cols-2">
+            <x-admin.field label="زبان" for="locale" hint="اعلانِ «همۀ زبان‌ها» در هر زبان نشان داده می‌شود. اعلانی که زبان دیگری جز فارسی دارد به کانال تلگرام نمی‌رود و در اعلان‌های اعضا نمی‌آید.">
+                <select name="locale" id="locale" x-model="locale" class="{{ $input }}">
+                    <option value="" @selected($currentLocale === null)>همۀ زبان‌ها</option>
+                    @foreach(config('locales.supported') as $code => $language)
+                        <option value="{{ $code }}" @selected($currentLocale === $code)>{{ $language['name'] }}</option>
+                    @endforeach
+                </select>
+            </x-admin.field>
+            <x-admin.field label="برگردان نوشتۀ" for="translation_of_id" error="translation_of_id" hint="اگر این اعلان نسخۀ زبان دیگرِ اعلانی است، آن را برگزینید. زبانش باید با زبان این اعلان فرق کند.">
+                <select name="translation_of_id" id="translation_of_id" class="{{ $input }}">
+                    <option value="">— هیچ (اعلان مستقل) —</option>
+                    @foreach($versions as $version)
+                        <option value="{{ $version->id }}" @selected((int) old('translation_of_id', $announcement->translation_of_id) === $version->id)>{{ config('locales.supported.' . $version->locale . '.name', $version->locale) }}: {{ \Illuminate\Support\Str::limit($version->title, 70) }} (#{{ $version->id }})</option>
+                    @endforeach
+                </select>
+            </x-admin.field>
+        </div>
+
         <div class="grid gap-4 sm:grid-cols-3" x-show="!only">
             <x-admin.field label="شکل نمایش" for="style" hint="پنجره صفحه را می‌پوشاند؛ آن را برای خبرهای مهم و کم‌شمار نگه دارید.">
                 <select name="style" id="style" class="{{ $input }}">
@@ -125,8 +147,8 @@
         {{-- The same notice as a post of the site's Telegram channel --}}
         <div class="border-t border-line pt-4 space-y-3">
             <div class="space-y-1">
-                <label class="inline-flex items-center gap-2 font-bold cursor-pointer" :class="(audience !== 'all' || only) && 'opacity-50'">
-                    <input type="checkbox" name="telegram" value="1" x-model="telegram" :disabled="audience !== 'all' || only" class="size-4 accent-cinnabar">
+                <label class="inline-flex items-center gap-2 font-bold cursor-pointer" :class="(audience !== 'all' || only || (locale !== '' && locale !== defaultLocale)) && 'opacity-50'">
+                    <input type="checkbox" name="telegram" value="1" x-model="telegram" :disabled="audience !== 'all' || only || (locale !== '' && locale !== defaultLocale)" class="size-4 accent-cinnabar">
                     در کانال تلگرام هم منتشر شود
                 </label>
                 <label class="flex items-center gap-2 font-bold cursor-pointer">
@@ -139,12 +161,13 @@
                     @else
                         یک بار، هنگامی که اعلان نخستین بار روشن می‌شود، به کانال می‌رود. پست کانال برگشت‌پذیر نیست؛ پیش از روشن کردن، پیش‌نمایش پایین را بخوانید.
                     @endif
+                    <span x-show="locale !== '' && locale !== defaultLocale" x-cloak>اعلانی که به زبانی جز فارسی است به کانال تلگرام نمی‌رود (کانال عربی بعداً می‌آید).</span>
                     <span x-show="audience !== 'all'" x-cloak>اعلانی که مخاطبش «همه» نیست به کانال نمی‌رود.</span>
                     <span x-show="only" x-cloak>اعلانِ «فقط تلگرام» کارت سایت ندارد، در اعلان‌های اعضا نمی‌آید و جای اعلان‌های دیگر سایت را نمی‌گیرد.</span>
                 </p>
             </div>
 
-            <div x-show="(telegram || only) && audience === 'all'" x-cloak class="space-y-3">
+            <div x-show="(telegram || only) && audience === 'all' && (locale === '' || locale === defaultLocale)" x-cloak class="space-y-3">
                 <x-admin.field label="متن تلگرام (اختیاری)" for="telegram_text" error="telegram_text" hint="اگر خالی بماند، عنوان و متن بالا می‌رود. اگر پر شود، همین نوشته به‌جای آن دو می‌رود (برای emoji یا عبارت‌بندی دیگر). پیوند و پانویس در هر دو حال خودکار افزوده می‌شوند. پیوند درون متن مانند متن بالا: ‎[واژه](https://…)‎.">
                     <textarea name="telegram_text" id="telegram_text" rows="4" maxlength="3500" x-model="own" class="{{ $input }} leading-7"></textarea>
                 </x-admin.field>

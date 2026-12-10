@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $page->title . ' | ' . __('فهارس'))
+@section('title', $page->tr('title') . ' | ' . __('فهارس'))
 @section('meta_description', $page->excerpt)
 
 @section('content')
@@ -9,18 +9,18 @@
     <nav class="flex items-center gap-2 text-xs text-muted" aria-label="{{ __('مسیر') }}">
         <a href="{{ route('home') }}" class="hover:text-cinnabar">{{ __('فهارس') }}</a>
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold truncate">{{ $page->title }}</span>
+        <span class="text-ink font-semibold truncate"@datalang($page->trLanguage('title'))>{{ $page->tr('title') }}</span>
     </nav>
 
     <header class="text-center pb-2">
-        <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance">{{ $page->title }}</h1>
+        <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance"@datalang($page->trLanguage('title'))>{{ $page->tr('title') }}</h1>
         <x-edit.panel-link :href="route('admin.acknowledgments.index')" can="pages.manage" class="mt-2" />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>
 
-    @if(trim((string) $page->body) !== '')
-        <div class="post-body">{!! $page->body_html !!}</div>
+    @if(trim((string) $page->tr('body')) !== '')
+        <div class="post-body"@datalang($page->trLanguage('body'))>{!! $page->trBodyHtml() !!}</div>
     @endif
 
     {{-- the acknowledgments, each once with its categories (steps 14.499, 14.503) --}}

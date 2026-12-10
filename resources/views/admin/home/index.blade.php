@@ -49,9 +49,23 @@
                     @else
                         <input type="{{ $key === 'home.slide_interval' ? 'number' : 'text' }}" name="{{ $field }}" id="{{ $field }}" class="{{ $input }}" placeholder="{{ $s['default'] }}" value="{{ old($field, $s['value'] === $s['default'] ? '' : $s['value']) }}">
                     @endif
+                    {{-- the same text for each other language (saved as «key@language»; empty: the Persian text shows) --}}
+                    @if(isset($localized[$key]))
+                        @foreach($locales as $locale)
+                            @php $cfg = config('locales.supported.' . $locale); $localizedField = "localized[{$locale}][{$field}]"; $localizedValue = old("localized.{$locale}.{$field}", $localized[$key][$locale] ?? ''); @endphp
+                            <div class="mt-2">
+                                <label for="{{ $field }}_{{ $locale }}" class="block text-xs text-muted mb-1">{{ $s['label'] }}، به {{ $cfg['name'] }}</label>
+                                @if($key === 'home.lede')
+                                    <textarea name="{{ $localizedField }}" id="{{ $field }}_{{ $locale }}" rows="3" lang="{{ $locale }}" dir="{{ $cfg['dir'] }}" class="{{ $input }}">{{ $localizedValue }}</textarea>
+                                @else
+                                    <input type="text" name="{{ $localizedField }}" id="{{ $field }}_{{ $locale }}" lang="{{ $locale }}" dir="{{ $cfg['dir'] }}" class="{{ $input }}" value="{{ $localizedValue }}">
+                                @endif
+                            </div>
+                        @endforeach
+                    @endif
                 </div>
             @endforeach
-            <p class="md:col-span-2 text-xs text-muted">خانۀ خالی یعنی متن پیش‌فرض (که کم‌رنگ نشان داده شده) به کار می‌رود.</p>
+            <p class="md:col-span-2 text-xs text-muted">خانۀ خالی یعنی متن پیش‌فرض (که کم‌رنگ نشان داده شده) به کار می‌رود. در خانۀ زبان‌های دیگر، خالی یعنی متن فارسی نشان داده شود.</p>
             <div class="md:col-span-2"><button type="submit" class="{{ $btnPri }}">ذخیرۀ متن‌ها</button></div>
         </form>
     </section>

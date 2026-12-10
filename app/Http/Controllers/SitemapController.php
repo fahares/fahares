@@ -273,7 +273,7 @@ class SitemapController extends Controller
                 ];
             }
         }
-        foreach (config('app.posts_public') ? Post::published()->orderBy('id')->get() : [] as $post) {
+        foreach (config('app.posts_public') ? Post::published()->inLocale(config('locales.default'))->orderBy('id')->get() : [] as $post) {
             $urls[] = [
                 'loc' => route('posts.show', $post),
                 'lastmod' => $post->updated_at?->toIso8601String() ?? $defaultDate,

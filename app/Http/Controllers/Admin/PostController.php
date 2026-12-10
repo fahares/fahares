@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 
 /**
@@ -24,7 +25,7 @@ class PostController extends Controller
 
     public function create()
     {
-        return view('admin.posts.edit', ['post' => new Post()]);
+        return view('admin.posts.edit', ['post' => new Post(['locale' => config('locales.default')]), 'versions' => $this->versions(null)]);
     }
 
     public function store(Request $request)
@@ -42,7 +43,7 @@ class PostController extends Controller
 
     public function edit(Post $post)
     {
-        return view('admin.posts.edit', compact('post'));
+        return view('admin.posts.edit', ['post' => $post, 'versions' => $this->versions($post)]);
     }
 
     public function update(Request $request, Post $post)
@@ -104,6 +105,13 @@ class PostController extends Controller
         return back()->with('success', 'تصویر حذف شد.')->withFragment('images');
     }
 
+    /** The posts a post may be a version of: those of the other languages (the form checks the language chosen). */
+    private function versions(?Post $post)
+    {
+        return Post::query()->when($post, fn ($q) => $q->where('id', '!=', $post->id))
+            ->orderByDesc('id')->limit(500)->get(['id', 'title', 'locale']);
+    }
+
     private function validatePost(Request $request, ?Post $post = null): array
     {
         $data = $request->validate([
@@ -115,7 +123,18 @@ class PostController extends Controller
             'cover_caption' => 'nullable|string|max:255',
             'is_published' => 'nullable|boolean',
             'remove_cover' => 'nullable|boolean',
+            'locale' => ['nullable', Rule::in(array_keys(config('locales.supported')))],
+            // The version in another language this post renders (step 14.634)
+            'translation_of_id' => ['nullable', 'integer', 'exists:posts,id', function ($attribute, $value, $fail) use ($request, $post) {
+                $other = Post::find($value);
+                if ($post && (int) $value === $post->id) {
+                    $fail('یادداشت نمی‌تواند برگردان خودش باشد.');
+                } elseif ($other && $other->locale === ($request->input('locale') ?: ($post?->locale ?? config('locales.default')))) {
+                    $fail('برگردان باید یادداشتی به زبان دیگر باشد.');
+                }
+            }],
         ], [
+            'translation_of_id.exists' => 'یادداشتی که برگردان آن است پیدا نشد.',
             'cover.max' => 'حجم تصویر شاخص حداکثر ۵ مگابایت است.',
         ]);
         unset($data['cover'], $data['remove_cover'], $data['is_published']);

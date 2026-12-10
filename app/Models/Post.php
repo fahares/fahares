@@ -35,6 +35,39 @@ class Post extends Model
         return $query->whereNotNull('published_at')->where('published_at', '<=', now());
     }
 
+    /** The posts written in a language (the page's by default): each language has its own row (step 14.634). */
+    public function scopeInLocale(Builder $query, ?string $locale = null): Builder
+    {
+        return $query->where('posts.locale', $locale ?? app()->getLocale());
+    }
+
+    /** The post this one renders, if it is a version in another language. */
+    public function original(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'translation_of_id');
+    }
+
+    /**
+     * The same writing in another language: the post itself for its own language; else the original or a sibling
+     * version (the versions of one original are each other's alternates), or null. Drafts are returned as well:
+     * whoever shows a link checks isPublished().
+     */
+    public function translationIn(string $locale): ?self
+    {
+        if ($this->locale === $locale) {
+            return $this;
+        }
+        $root = $this->translation_of_id ? self::find($this->translation_of_id) : $this;
+        if (! $root) {
+            return null;
+        }
+        if ($root->locale === $locale) {
+            return $root;
+        }
+
+        return self::where('translation_of_id', $root->id)->where('locale', $locale)->where('id', '!=', $this->id)->orderBy('id')->first();
+    }
+
     public function isPublished(): bool
     {
         return $this->published_at !== null && $this->published_at->lte(now());

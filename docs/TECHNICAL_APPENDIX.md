@@ -18308,3 +18308,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کش‌ها:** هیچ کلیدی زبان نگرفت؛ دادۀ خام کش می‌شود و پس از خواندن ترجمه می‌شود (`Insights::localized` و `Insights::spoken`، `SourceController::libraries`).
 - **پنل:** `Admin\TranslationController` (`index`، `update`)؛ «ناقص» یعنی نه ترجمۀ نوشته‌شده و نه پیش‌نویس واژگان.
 - **آزمون:** `VocabularyTranslationsTest` (ترتیب سه‌گانه، یک پرس‌وجو برای یک فهرست، نویسه‌های پروندۀ واژگان، صفحۀ پنل).
+
+### گام ۱۴.۶۳۴: زبان محتوای ویرایشی
+
+- **ستون‌ها:** `posts.locale` (پیش‌فرض `fa`، نمایه)، `posts.translation_of_id`؛ `announcements.locale` (تهی = همۀ زبان‌ها، پیش‌فرض `fa`)، `announcements.translation_of_id`؛ `home_items.locales` (تهی = همه، وگرنه فهرست با ویرگول).
+- **مدل‌ها:** `Post::scopeInLocale`، `translationIn()`؛ `Announcement::scopeForLocale`، `isForOtherLanguage()`؛ `HomeItem::scopeForLocale` (با `FIND_IN_SET`)؛ `Page` و `HomeItem` با `HasTranslations`؛ `Page::trBodyHtml()`.
+- **`SiteSetting`:** `text($key)` در زبان دیگر مقدار `"$key@$locale"` را می‌دهد و اگر نبود مقدار اصلی؛ `textLanguage()` برای `@datalang`؛ کلیدهای مجاز در `PUBLIC_TEXTS`.
+- **کش اعلان‌ها:** `announcements.running` همۀ زبان‌ها را نگه می‌دارد و پس از خواندن پالایش می‌شود؛ ورودی‌های پیش از استقرار که `locale` ندارند تا ده دقیقه «همۀ زبان‌ها» شمرده می‌شوند.
+- **تلگرام و اعلان اعضا:** `AnnouncementTelegram::sync` و `SendAnnouncementNotice` اعلان زبان دیگر را رد می‌کنند؛ فرم پنل «فقط تلگرام» را با زبان غیرپیش‌فرض نمی‌پذیرد.
+- **صفحۀ نوشته:** `view()->share('localeAlternates', …)` نشانی نسخۀ هر زبان (یا فهرست نوشته‌های آن زبان) را می‌دهد؛ layout هنوز از آن استفاده نمی‌کند.

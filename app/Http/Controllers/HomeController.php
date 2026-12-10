@@ -20,9 +20,9 @@ class HomeController extends Controller
         $topSubjects = Subject::orderByDesc('works_count')->take(8)->get();
         $topLibraries = Library::orderByDesc('manuscripts_count')->take(8)->get();
 
-        $hero = HomeItem::section('hero')->active()->first();
-        $slides = HomeItem::section('slides')->active()->get();
-        $treasures = HomeItem::section('treasures')->active()->get();
+        $hero = HomeItem::section('hero')->active()->forLocale()->first();
+        $slides = HomeItem::section('slides')->active()->forLocale()->get();
+        $treasures = HomeItem::section('treasures')->active()->forLocale()->get();
         $homeCatalogers = Cataloger::whereNotNull('home_order')->orderBy('home_order')->get();
 
         // One example of each way of searching, drawn afresh on each visit
