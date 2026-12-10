@@ -18081,3 +18081,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
   - ردیف‌ها نوع `empty` یا `conflict` دارند.
 - **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
+### گام ۱۴.۶۱۰: شکل‌های ارجاع روضات الجنات
+- **داده:** [citation_forms_rawdat_step14_610.php](../database/data/citation_forms_rawdat_step14_610.php) سه شکل `page_text` می‌سازد که روضات ارجاع‌دهنده است، برای rayhana، tadhkirat-huffaz و durar-kamina، با `{volumes, pairs_after_name}`.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_rawdat_and_damghan_read_page_before_volume`.
+
+### گام ۱۴.۶۱۲: شکل‌های ارجاع فهرست دامغان و نام‌های منزوی در فهرست گلپایگانی
+- **داده:** [citation_forms_damghan_golpaygani_step14_612.php](../database/data/citation_forms_damghan_golpaygani_step14_612.php) این کارها را می‌کند:
+  - دو شکل `page_text` با `pairs_by_fit` برای catalogue-8ebe2ad8f35a، به مرعشی (catalogue-4c7c0fc2e037) و قزوین (catalogue-0305e021af80)؛
+  - چهار نام با ویرگول به شکل monzavi-nuskhe فهرست catalogue-d0b9646d3e36 می‌افزاید.
+- **پیوند:** ارجاع «plain» در `link-coverage` با تصویر جلد در صفحه، پیوند نمایشگر می‌شود (`PrintedPage`، گام ۱۴.۵۰۵).
+- **آزمون:** همان آزمون گام ۱۴.۶۱۰.
+
+### گام ۱۴.۶۱۳: بریدن نشان پیش از ارجاع‌هایش
+- **کد:**
+  - `PrintedPage::pieces` نشان (به‌جز نشان `catalogue`) را در `citationsAt()` می‌بُرد: در «(» یا «[» پیش از نخستین ارجاعی که `BibliographyLinks::inProse` در نوشتۀ نشان می‌خواند، و اگر چنین نشانه‌ای نباشد، در جای خودِ ارجاع.
+  - نشان بریده نمی‌شود اگر نوشته‌ای پیش از بُرش نماند، یا اگر باقی سطر به‌تنهایی ارجاعی نخواند.
+  - تکۀ پس از بُرش `work` همان نشان را می‌گیرد.
+- **آزمون:** `SourcePageViewTest::test_a_marked_line_leaves_its_citations_out_of_the_mark`.
+
