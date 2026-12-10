@@ -119,6 +119,8 @@ class DeskToolsTest extends TestCase
         $page = $this->get(route('compare', ['ms' => "{$a->id},{$b->id},0,{$a->id}"]))->assertOk()
             ->assertSee('کتابخانۀ مقایسه، ش ۸۰۰۱')->assertSee('ش ۸۰۰۲')->assertSee('۱۰۸۰')->assertSee('۱۱۰۲')
             ->assertSee('data-differs', false)->assertSee('آغاز')->assertSee('noindex', false);
+        // the base of the word comparison can be any column (step 14.596)
+        $page->assertSee('data-compare-base', false)->assertSee('پایۀ سنجش');
         // the work's other copy can be added
         $page->assertSee(route('compare', ['ms' => "{$a->id},{$b->id},{$c->id}"]), false);
         $this->get(route('compare'))->assertOk()->assertSee('نسخه‌ای برای مقایسه برگزیده نشده است');

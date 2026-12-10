@@ -5,15 +5,15 @@
 {{-- 3c. Much-copied works with no note of a printing (backlog item 146) --}}
 @php $up = $data['unprinted']; @endphp
 @if(count($up['items']) > 1)
-<x-ui.section title="آثار پرنسخۀ بی نشانی چاپ" :count="count($up['items'])" id="unprinted">
+<x-ui.section title="{{ __('آثار پرنسخۀ بی نشانی چاپ') }}" :count="count($up['items'])" id="unprinted">
     <x-ui.card class="!p-0 overflow-x-auto">
         @php $maxUnprinted = max(1, $up['items'][0]['count']); @endphp
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
                     <th scope="col" class="px-3 sm:px-4 py-2.5 text-right font-semibold w-10">#</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">اثر</th>
-                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">نسخه</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('اثر') }}</th>
+                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('نسخه') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -42,8 +42,8 @@
         </table>
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        آثارِ دارای پدیدآور که فهارس برایشان چاپی یاد نکرده است: بخش «چاپ» رکوردشان خالی است و واژۀ «چاپ» در متنشان نیامده.
-        این به معنای چاپ‌نشدن اثر نیست؛ فهارس چاپ همۀ آثار را ثبت نکرده است و تنها {{ Num::num($up['printed']) }} اثر ({{ $pct($up['coverage']) }}){{ $scope->isEmpty() ? '' : ' در این دامنه' }} آگاهی چاپ دارند. پیش از تصحیح، چاپ اثر را در منابع دیگر هم بجویید.
+        {{ __('آثارِ دارای پدیدآور که فهارس برایشان چاپی یاد نکرده است: بخش «چاپ» رکوردشان خالی است و واژۀ «چاپ» در متنشان نیامده.') }}
+        {{ __('این به معنای چاپ‌نشدن اثر نیست؛ فهارس چاپ همۀ آثار را ثبت نکرده است و تنها :n اثر (:pct):scope آگاهی چاپ دارند.', ['n' => Num::num($up['printed']), 'pct' => $pct($up['coverage']), 'scope' => $scope->isEmpty() ? '' : ' ' . __('در این دامنه')]) }} {{ __('پیش از تصحیح، چاپ اثر را در منابع دیگر هم بجویید.') }}
     </p>
     @include('insights.explain', ['note' => $notes['unprinted'], 'tables' => $tables['unprinted']])
 </x-ui.section>

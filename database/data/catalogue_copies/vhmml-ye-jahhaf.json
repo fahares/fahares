@@ -1,0 +1,773 @@
+{
+ "step": "14.593",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ye-hajjah-jahhaf",
+  "name": "کتابخانۀ یحیی جحاف",
+  "city": "حجه",
+  "country": "یمن",
+  "full_name": "کتابخانۀ یحیی محمد جحاف"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "ZMT 01145",
+   "folios": 126,
+   "script_names": "نسخ",
+   "copy_date_raw": "7 رجب 1345ق",
+   "incipit_text": "الحمد لله الذی انشا العالم واخترعه اختراعا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142818",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142818,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142818",
+    "project": "ZMT 01145",
+    "title": "al-Īḍāḥ sharḥ al-Miṣbāḥ",
+    "title_ns": "الإيضاح شرح المصباح الشهير بشرح الثلاثين المسألة",
+    "alternate_titles": [
+     "Commentary on al-Raṣṣāṣ's treatise Miṣbāḥ al-ʻulūm"
+    ],
+    "author": "Ḥābis, Aḥmad ibn Yaḥyá al-Ṣaʻdī, -1651",
+    "author_ns": "احمد بن يحيى حابس",
+    "author_viaf": "https://viaf.org/viaf/97058223",
+    "author_lc": "https://id.loc.gov/authorities/names/n2012062424",
+    "uniform_title": "Ṣaʻdī, Aḥmad ibn Yaḥyá, -1651. Īḍāḥ sharḥ al-Miṣbāḥ",
+    "uniform_title_key": "6521",
+    "uniform_title_viaf": "https://viaf.org/viaf/1935165930961268530007",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022088866",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "احمد بن يحيى حابس",
+      "name": "Ḥābis, Aḥmad ibn Yaḥyá al-Ṣaʻdī, -1651",
+      "viaf": "https://viaf.org/viaf/97058223",
+      "lc": "https://id.loc.gov/authorities/names/n2012062424"
+     },
+     {
+      "name": "Raṣṣāṣ, Aḥmad ibn al-Ḥasan, -1224",
+      "viaf": "https://id.loc.gov/authorities/names/no2022148970",
+      "lc": "https://id.loc.gov/authorities/names/no2022148970"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17-21 lines per page",
+    "script": "Naskh",
+    "date": "7 Rajab 1345 AH",
+    "year": 1927,
+    "part_notes": "<p>Copied by على بن الحسن. Colophon, fol. 122r. Poem, fol. 123v</p>",
+    "notes": "<p>Genealogical tables, rear flyleaves. Folio numbers are approximate</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "شرح-مصباح-العلوم-فی-معرفة-الحی-القیوم-98430",
+    "method": "override",
+    "via_record": "vhmml:144185"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01146/1",
+   "folios": 115,
+   "range": "3ر تا 26ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "8 شوال 1079ق",
+   "incipit_text": "ما ادرکت احدا من اهل بیتی یحج",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142819",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142819,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142819",
+    "project": "ZMT 01146",
+    "title": "Mansik al-ḥajj wa-al-ʻumrah",
+    "title_ns": "منسك الحج",
+    "alternate_titles": [
+     "Treatise on the hajj"
+    ],
+    "author": "Zayd ibn ʻAlī, -740",
+    "author_ns": "زيد بن علي",
+    "author_viaf": "https://viaf.org/viaf/1533170",
+    "author_lc": "https://id.loc.gov/authorities/names/n87841818",
+    "uniform_title": "Zayd ibn ʻAlī, -740. Mansik al-ḥajj wa-al-ʻumrah",
+    "uniform_title_key": "6756",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "زيد بن علي",
+      "name": "Zayd ibn ʻAlī, -740",
+      "viaf": "https://viaf.org/viaf/1533170",
+      "lc": "https://id.loc.gov/authorities/names/n87841818"
+     },
+     {
+      "name": "Ibn al-Qāsim, Yaḥyá ibn al-Ḥusayn, active 17th century",
+      "viaf": "https://viaf.org/viaf/14634144",
+      "lc": "https://id.loc.gov/authorities/names/nr92022852"
+     },
+     {
+      "name": "Habal, al-Ḥasan ibn ʻAlī, 1639-1668",
+      "viaf": "https://viaf.org/viaf/14924316",
+      "lc": "https://id.loc.gov/authorities/names/n84061285"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3r-26r",
+    "layout": "1-2 column(s), 14-20 lines per page",
+    "script": "Naskh",
+    "date": "8 Shawwāl 1079 AH",
+    "year": 1669,
+    "item_notes": "<p>Narrated by Abū Khālid ʻAmr ibn Khālid al-Wāsiṭī. Poems in praise of the author by Ibn al-Qāsim, al-Habal, and others, fol. 3r-15r</p>",
+    "part_notes": "<p>Copied by صلاح بن محمد بن علي العبالي القاسمي الزيدي الحسني. Colophons, fol. 26r, 40r, 62v</p>",
+    "notes": "<p>Drawing of the Kaʻbah, fol. 1r; excerpts and notes, including notes dated 1215-1275 AH (1801-1859 CE), fol. 14r, 16r, 26v-27r, 39v, 53r, 62v, 75r, 105r, 113v; poems, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Legal works",
+     "Poems",
+     "Hadith",
+     "Commentaries",
+     "Catechisms",
+     "Dialogues"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "منسک-الحج-99177",
+    "method": "override",
+    "via_copy": "ye-dahyan-anthari|ZMT 03063/2"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01146/2",
+   "folios": 115,
+   "range": "27پ تا 29پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "8 شوال 1079ق",
+   "incipit_text": "مسئله المثقال هو المدفوع",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142819",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142819,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142819",
+    "project": "ZMT 01146",
+    "title": "al-Minhāj al-jalī fī sharḥ Majmūʻ Zayd ibn ʻAlī. Selections",
+    "title_ns": "معرفة النصاب الشرعى الذى تجب فيه الزكوه من الذهب والفضه",
+    "alternate_titles": [
+     "Commentary on Zayd ibn ʻAlī's treatise al-Majmūʻ"
+    ],
+    "author": "Mahdī li-Dīn Allāh, Muḥammad ibn al-Muṭahhar, 1261 or 1262-1327 or 1328",
+    "author_ns": "المهدي لدين الله، محمد بن المطهر",
+    "author_viaf": "https://viaf.org/viaf/7166169391890512582",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022100880",
+    "uniform_title": "Mahdī li-Dīn Allāh, Muḥammad ibn al-Muṭahhar, 1261 or 1262-1327 or 1328. Minhāj al-jalī fī sharḥ Majmūʻ Zayd ibn ʻAlī",
+    "uniform_title_key": "6757",
+    "uniform_title_viaf": "https://viaf.org/viaf/5179166172279990800003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022100881",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المهدي لدين الله، محمد بن المطهر",
+      "name": "Mahdī li-Dīn Allāh, Muḥammad ibn al-Muṭahhar, 1261 or 1262-1327 or 1328",
+      "viaf": "https://viaf.org/viaf/7166169391890512582",
+      "lc": "https://id.loc.gov/authorities/names/no2022100880"
+     },
+     {
+      "name": "Zayd ibn ʻAlī, -740",
+      "viaf": "https://viaf.org/viaf/1533170",
+      "lc": "https://id.loc.gov/authorities/names/n87841818"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 27v-29v",
+    "layout": "1-2 column(s), 14-20 lines per page",
+    "script": "Naskh",
+    "date": "8 Shawwāl 1079 AH",
+    "year": 1669,
+    "part_notes": "<p>Copied by صلاح بن محمد بن علي العبالي القاسمي الزيدي الحسني. Colophons, fol. 26r, 40r, 62v</p>",
+    "notes": "<p>Drawing of the Kaʻbah, fol. 1r; excerpts and notes, including notes dated 1215-1275 AH (1801-1859 CE), fol. 14r, 16r, 26v-27r, 39v, 53r, 62v, 75r, 105r, 113v; poems, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Legal works",
+     "Poems",
+     "Hadith",
+     "Commentaries",
+     "Catechisms",
+     "Dialogues"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "معرفة النصاب الشرعی الذی تجب فیه الزکوه من الذهب والفضه",
+    "author_name": "المهدی لدین الله، محمد بن المطهر",
+    "language": "عربی",
+    "transliteration": "al-minhāj-ul jalī fī šarḥ majmū‘ zayd ibn ‘alī. selections",
+    "key": "vhmml:6757",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01146/3",
+   "folios": 115,
+   "range": "30ر تا 39ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "8 شوال 1079ق",
+   "incipit_text": "باب الرجل یطلق امراته",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142819",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142819,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142819",
+    "project": "ZMT 01146",
+    "title": "al-Amālī. Selections",
+    "title_ns": "امالى",
+    "alternate_titles": [
+     "Hadith"
+    ],
+    "author": "Aḥmad ibn ʻĪsá, 773 or 774-861 or 862",
+    "author_ns": "الامام احمد بن عيسى بن زيد بن على",
+    "author_viaf": "https://viaf.org/viaf/299214348",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91003387",
+    "uniform_title": "Aḥmad ibn ʻĪsá, 773 or 774-861 or 862. Amālī",
+    "uniform_title_key": "6481",
+    "uniform_title_viaf": "https://viaf.org/viaf/6218165814920959860002",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022085190",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الامام احمد بن عيسى بن زيد بن على",
+      "name": "Aḥmad ibn ʻĪsá, 773 or 774-861 or 862",
+      "viaf": "https://viaf.org/viaf/299214348",
+      "lc": "https://id.loc.gov/authorities/names/nr91003387"
+     },
+     {
+      "type": "Editor",
+      "name": "Murādī, Muḥammad ibn Manṣūr, -903 or 904",
+      "viaf": "https://viaf.org/viaf/36583810",
+      "lc": "https://id.loc.gov/authorities/names/no2002044926"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 30r-39r",
+    "layout": "1-2 column(s), 14-20 lines per page",
+    "script": "Naskh",
+    "date": "8 Shawwāl 1079 AH",
+    "year": 1669,
+    "part_notes": "<p>Copied by صلاح بن محمد بن علي العبالي القاسمي الزيدي الحسني. Colophons, fol. 26r, 40r, 62v</p>",
+    "notes": "<p>Drawing of the Kaʻbah, fol. 1r; excerpts and notes, including notes dated 1215-1275 AH (1801-1859 CE), fol. 14r, 16r, 26v-27r, 39v, 53r, 62v, 75r, 105r, 113v; poems, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Legal works",
+     "Poems",
+     "Hadith",
+     "Commentaries",
+     "Catechisms",
+     "Dialogues"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "الأمالی-98602",
+    "method": "title_author",
+    "via_record": "vhmml:144320"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01146/4",
+   "folios": 115,
+   "script_names": "نسخ",
+   "copy_date_raw": "8 شوال 1079ق",
+   "incipit_text": "الحمد لله رب العالمین وصلی الله علی سیدنا محمد الامین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142819",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142819,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142819",
+    "project": "ZMT 01146",
+    "title": "Miscellany",
+    "title_ns": "مقتطفات نفيسة ومباحث لطيفه",
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 41r-58v, 63r-65v",
+    "layout": "1-2 column(s), 14-20 lines per page",
+    "script": "Naskh",
+    "date": "8 Shawwāl 1079 AH",
+    "year": 1669,
+    "item_notes": "<p>Includes miscellaneous treatises, excerpts, and poems</p>",
+    "part_notes": "<p>Copied by صلاح بن محمد بن علي العبالي القاسمي الزيدي الحسني. Colophons, fol. 26r, 40r, 62v</p>",
+    "notes": "<p>Drawing of the Kaʻbah, fol. 1r; excerpts and notes, including notes dated 1215-1275 AH (1801-1859 CE), fol. 14r, 16r, 26v-27r, 39v, 53r, 62v, 75r, 105r, 113v; poems, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Legal works",
+     "Poems",
+     "Hadith",
+     "Commentaries",
+     "Catechisms",
+     "Dialogues"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مقتطفات نفیسة ومباحث لطیفه",
+    "language": "عربی",
+    "transliteration": "miscellany",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01146/5",
+   "folios": 115,
+   "range": "59پ تا 62پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "8 شوال 1079ق",
+   "incipit_text": "فاذا امل العاقل ما ذکرنا عرف ان القران قد شهد بان الفرقه الناجیه هم فرقه اهل البیت علیهم السلام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142819",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142819,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142819",
+    "project": "ZMT 01146",
+    "title": "al-Risālah al-badīʻah al-muʻlinah bi-faḍāʼil al-Shīʻah. Selections",
+    "title_ns": "فضائل الشيعه الزيديه",
+    "alternate_titles": [
+     "Treatise on the virtues of the Shīʻīs"
+    ],
+    "author": "ʻAnsī, ʻAbd Allāh ibn Zayd, active 13th century",
+    "author_ns": "ابو محمد عبد الله بن زيد العنسى",
+    "author_viaf": "https://viaf.org/viaf/9575711",
+    "author_lc": "https://id.loc.gov/authorities/names/no2005041303",
+    "uniform_title": "ʻAnsī, ʻAbd Allāh ibn Zayd, active 13th century. Risālah al-badīʻah al-muʻlinah bi-faḍāʼil al-Shīʻah",
+    "uniform_title_key": "6663",
+    "uniform_title_viaf": "https://viaf.org/viaf/2685166007094475590004",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022093436",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابو محمد عبد الله بن زيد العنسى",
+      "name": "ʻAnsī, ʻAbd Allāh ibn Zayd, active 13th century",
+      "viaf": "https://viaf.org/viaf/9575711",
+      "lc": "https://id.loc.gov/authorities/names/no2005041303"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 59v-62v",
+    "layout": "1-2 column(s), 14-20 lines per page",
+    "script": "Naskh",
+    "date": "8 Shawwāl 1079 AH",
+    "year": 1669,
+    "part_notes": "<p>Copied by صلاح بن محمد بن علي العبالي القاسمي الزيدي الحسني. Colophons, fol. 26r, 40r, 62v</p>",
+    "notes": "<p>Drawing of the Kaʻbah, fol. 1r; excerpts and notes, including notes dated 1215-1275 AH (1801-1859 CE), fol. 14r, 16r, 26v-27r, 39v, 53r, 62v, 75r, 105r, 113v; poems, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Legal works",
+     "Poems",
+     "Hadith",
+     "Commentaries",
+     "Catechisms",
+     "Dialogues"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "فضائل الشیعه الزیدیه",
+    "author_name": "ابو محمد عبد الله بن زید العنسی",
+    "language": "عربی",
+    "transliteration": "ar-risāla-l badī‘a-l mu‘lina bi-faḍā’il-iš šī‘a. selections",
+    "key": "vhmml:6663",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01146/6",
+   "folios": 115,
+   "script_names": "نسخ",
+   "copy_date_raw": "29 شعبان 1047ق",
+   "incipit_text": "روی بالاسناد الصحیح ان وافدا وفد علی عالم من علما ال الرسول",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142819",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142819,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142819",
+    "project": "ZMT 01146",
+    "title": "al-Wāfid ʻalá al-ʻālim",
+    "title_ns": "كتاب من كلام العالم الناصح فى مراجعة الوافد الصالح المسمى بمكنون العلم",
+    "alternate_titles": [
+     "Catechism"
+    ],
+    "author": "Rassī, al-Qāsim ibn Ibrāhīm, -860 or 861",
+    "author_ns": "الرسي، القاسم بن إبراهيم",
+    "author_viaf": "https://viaf.org/viaf/78773061",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92023351",
+    "uniform_title": "Qāsim ibn Ibrāhīm, -860 or 861. Wāfid ʻalá al-ʻālim",
+    "uniform_title_key": "6758",
+    "uniform_title_viaf": "https://viaf.org/viaf/15166172258590800003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022100990",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الرسي، القاسم بن إبراهيم",
+      "name": "Rassī, al-Qāsim ibn Ibrāhīm, -860 or 861",
+      "viaf": "https://viaf.org/viaf/78773061",
+      "lc": "https://id.loc.gov/authorities/names/nr92023351"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 22-23 lines per page",
+    "script": "Naskh",
+    "date": "29 Shaʻbān 1047 AH",
+    "year": 1638,
+    "item_notes": "<p>Introduction added by a later scholar, fol. 66r-74v</p>",
+    "part_notes": "<p>Copied by محمد بن احمد بن محمد بن مقبل سهيل. Colophon, fol. 104r. Notes and excerpts, fol. 104rv</p>",
+    "notes": "<p>Drawing of the Kaʻbah, fol. 1r; excerpts and notes, including notes dated 1215-1275 AH (1801-1859 CE), fol. 14r, 16r, 26v-27r, 39v, 53r, 62v, 75r, 105r, 113v; poems, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Legal works",
+     "Poems",
+     "Hadith",
+     "Commentaries",
+     "Catechisms",
+     "Dialogues"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "کتاب من کلام العالم الناصح فی مراجعة الوافد الصالح المسمی بمکنون العلم",
+    "author_name": "الرسی، القاسم بن إبراهیم",
+    "language": "عربی",
+    "transliteration": "al-wāfid ‘alá-ul ‘ālim",
+    "key": "vhmml:6758",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01146/7",
+   "folios": 115,
+   "script_names": "نسخ",
+   "copy_date_raw": "20 جمادی الثانیه 1284ق",
+   "incipit_text": "الحدیث الاول عن انس بن مالک",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142819",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142819,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142819",
+    "project": "ZMT 01146",
+    "title": "al-Arbaʻūn ḥadīth al-Saylaqīyah",
+    "title_ns": "الأربعين السيلقية",
+    "alternate_titles": [
+     "Forty hadith"
+    ],
+    "author": "Ibn Rifāʻah, Zayd ibn ʻAbd Allāh, active 11th century",
+    "author_ns": "ابن رفاعة، زيد بن عبد الله",
+    "author_viaf": "https://viaf.org/viaf/70012792",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92022671",
+    "uniform_title": "Ibn Rifāʻah, Zayd ibn ʻAbd Allāh, active 11th century. Arbaʻūn ḥadīth al-Saylaqīyah",
+    "uniform_title_key": "6750",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن رفاعة، زيد بن عبد الله",
+      "name": "Ibn Rifāʻah, Zayd ibn ʻAbd Allāh, active 11th century",
+      "viaf": "https://viaf.org/viaf/70012792",
+      "lc": "https://id.loc.gov/authorities/names/nr92022671"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 18-21 lines per page",
+    "script": "Naskh",
+    "date": "20 Jumādá al-Thānī 1284 AH",
+    "year": 1867,
+    "part_notes": "<p>Copied by يحيى بن حسين. Colophon, fol. 113v</p>",
+    "notes": "<p>Drawing of the Kaʻbah, fol. 1r; excerpts and notes, including notes dated 1215-1275 AH (1801-1859 CE), fol. 14r, 16r, 26v-27r, 39v, 53r, 62v, 75r, 105r, 113v; poems, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Legal works",
+     "Poems",
+     "Hadith",
+     "Commentaries",
+     "Catechisms",
+     "Dialogues"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-arbaun-a-adia-as-siylaqiyya-as-saliqiyya-v2-1758",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01147",
+   "folios": 166,
+   "lines": 16,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "کتاب الطهاره باب ذکر الوضوء",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142820",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142820,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142820",
+    "project": "ZMT 01147",
+    "title": "al-Majmūʻ al-ḥadīthī wa-al-fiqhī",
+    "title_ns": "مجموع الفقه",
+    "alternate_titles": [
+     "Hadith on Zaydī law"
+    ],
+    "author": "Zayd ibn ʻAlī, -740",
+    "author_ns": "ابو الحسين زيد بن على بن الحسين بن على",
+    "author_viaf": "https://viaf.org/viaf/1533170",
+    "author_lc": "https://id.loc.gov/authorities/names/n87841818",
+    "uniform_title": "Zayd ibn ʻAlī, -740. Majmūʻ al-fiqh al-ḥadīth",
+    "uniform_title_key": "6646",
+    "uniform_title_viaf": "https://viaf.org/viaf/179477941",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n87907883",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابو الحسين زيد بن على بن الحسين بن على",
+      "name": "Zayd ibn ʻAlī, -740",
+      "viaf": "https://viaf.org/viaf/1533170",
+      "lc": "https://id.loc.gov/authorities/names/n87841818"
+     },
+     {
+      "type": "Editor",
+      "name": "Baghdādī, ʻAbd al-ʻAzīz ibn Isḥāq, -964"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 16 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Narrated by ʻAlī ibn al-ʻAbbās al-ʻAlawī. Poems and notes in praise of the author, front flyleaves</p>",
+    "notes": "<p>Notes dated 1052-1215 AH (1642-1801 CE), fol. 28r, 57r; readers&#39;&nbsp;and birth notes dated Jumād&aacute; al-Thānī 1417 AH, October 1996 CE, fol. 107r, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Hadith",
+     "Legal works"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "majmu-ul-fiqh-v28-589",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01148",
+   "folios": 407,
+   "script_names": "نسخ",
+   "copy_date_raw": "19 رمضان 1063ق",
+   "incipit_text": "مقدمة لا یسع المقلد جهلها یعنی انه لا یجوز له الاخلال بمعرفتها",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142821",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142821,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142821",
+    "project": "ZMT 01148",
+    "title": "al-Muntazaʻ al-mukhtār min al-Ghayth al-midrār al-maʻrūf bi-Sharḥ al-Azhār",
+    "title_ns": "شرح الازهار المنتزع من الغيث المدرار",
+    "alternate_titles": [
+     "Abridgement of Ibn al-Murtaḍá's commentary on his own treatise al-Azhār"
+    ],
+    "author": "Ibn Miftāḥ, ʻAbd Allāh ibn Abī al-Qāsim, -1472",
+    "author_ns": "عبد الله ابن ابى القاسم ابن مفتاح",
+    "author_viaf": "https://viaf.org/viaf/81994785",
+    "author_lc": "https://id.loc.gov/authorities/names/n84077363",
+    "uniform_title": "Ibn Miftāḥ, ʻAbd Allāh ibn Abī al-Qāsim, -1472. Muntazaʻ al-mukhtār min al-Ghayth al-midrār al-maʻrūf bi-Sharḥ al-Azhār",
+    "uniform_title_key": "6502",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد الله ابن ابى القاسم ابن مفتاح",
+      "name": "Ibn Miftāḥ, ʻAbd Allāh ibn Abī al-Qāsim, -1472",
+      "viaf": "https://viaf.org/viaf/81994785",
+      "lc": "https://id.loc.gov/authorities/names/n84077363"
+     },
+     {
+      "name": "Ibn al-Murtaḍá, Aḥmad ibn Yaḥyá, al-Mahdī li-Dīn Allāh, 1363-1437",
+      "viaf": "https://viaf.org/viaf/45526155",
+      "lc": "https://id.loc.gov/authorities/names/n84077364"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 21-31 lines per page",
+    "script": "Naskh",
+    "date": "19 Ramaḍān 1063 AH",
+    "year": 1653,
+    "part_notes": "<p>Copied by محمد بن صلاح بن سعيد بن على الحرادي الزيدى. Colophon, fol. 405v</p>",
+    "notes": "<p>Folio numbers are approximate</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-muntaza-ul-muxtar-min-al-gayt-il-midrar-il-mufatti-li-kamaim-il-azhar-fi-fiqh-il-aimmat-il-athar-v31-2248",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01149",
+   "folios": 208,
+   "script_names": "نسخ",
+   "copy_date_raw": "25 شعبان 1277ق",
+   "incipit_text": "سورة یونس علیلم مکیه وهی مائه وتسع ایات",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142822",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142822,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142822",
+    "project": "ZMT 01149",
+    "title": "al-Jawhar al-shaffāf al-multaqaṭ min maghāṣāt al-Kashshāf. Part 2",
+    "title_ns": "الجزء الثاني من الجوهر الشفاف الملتقط من مغاصات الكشاف",
+    "alternate_titles": [
+     "Abridgement of al-Zamakhsharī's commentary al-Kashshāf"
+    ],
+    "author": "Ibn al-Hādī, ʻAbd Allāh, -approximately 1391",
+    "author_ns": "عبد الله الهادي بن امير المؤمنين بن يحيى بن حمزه بن رسول الله",
+    "author_viaf": "https://viaf.org/viaf/43166060222980321209",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022095951",
+    "uniform_title": "Ibn al-Hādī, ʻAbd Allāh, -approximately 1391. Jawhar al-shaffāf al-multaqaṭ min maghāṣāt al-Kashshāf",
+    "uniform_title_key": "6759",
+    "uniform_title_viaf": "https://viaf.org/viaf/5373166777272531940004",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022100992",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد الله الهادي بن امير المؤمنين بن يحيى بن حمزه بن رسول الله",
+      "name": "Ibn al-Hādī, ʻAbd Allāh, -approximately 1391",
+      "viaf": "https://viaf.org/viaf/43166060222980321209",
+      "lc": "https://id.loc.gov/authorities/names/no2022095951"
+     },
+     {
+      "name": "Zamakhsharī, Maḥmūd ibn ʻUmar, 1075-1144",
+      "viaf": "https://viaf.org/viaf/90071384",
+      "lc": "https://id.loc.gov/authorities/names/n81048213"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28-39 lines per page",
+    "script": "Naskh",
+    "date": "25 Shaʻbān 1277 AH",
+    "year": 1861,
+    "item_notes": "<p>From&nbsp;<em>Yūnus</em>&nbsp;10 to&nbsp;<em>al-Qaṣaṣ</em>&nbsp;28</p>",
+    "part_notes": "<p>Copied by يحيى بن قاسم بن حسن بن حمد جحاف. Portions completed at different dates; colophons, fol. 87v, 207r</p>",
+    "notes": "<p>Notes, excerpts and printed fragments, front and rear flyleaves, fol. 88r; birth notes dated 1327-1372&nbsp;AH (1909-1952 CE), fol. 87v, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Commentaries",
+     "Tafsīr"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الجزء الثانی من الجوهر الشفاف الملتقط من مغاصات الکشاف",
+    "author_name": "عبد الله الهادی بن امیر المؤمنین بن یحیی بن حمزه بن رسول الله",
+    "language": "عربی",
+    "transliteration": "al-jawhar-uš šaffāf-il multaqaṭ min maġāṣāt-il kaššāf. part 2",
+    "key": "vhmml:6759",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01150",
+   "folios": 271,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142823",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142823,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142823",
+    "project": "ZMT 01150",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Begins at&nbsp;<em>al-Baqarah</em>&nbsp;2:17.&nbsp;<em>al-Fātiḥah</em>&nbsp;1 copied by a later scribe, front flyleaf</p>",
+    "notes": "<p>Notes, prayers, and excerpts on Qurʼan recitation&nbsp;dated 1362-1392 AH (1943-1972 CE), front and rear flyleaves</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "ZMT 01151",
+   "pages": 535,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "بسم الله الرحمن الرحیم الحمد لله رب العالمین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/142824",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 142824,
+    "url": "https://w3id.org/vhmml/readingRoom/view/142824",
+    "project": "ZMT 01151",
+    "title": "Qurʼan",
+    "title_ns": "القرآن",
+    "uniform_title": "Qurʼan",
+    "uniform_title_key": "103",
+    "uniform_title_viaf": "https://viaf.org/viaf/175382719",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79046204",
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15-17 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes dated 1399-1416 AH (1979-1996 CE), 21 April 1996 CE, front and rear flyleaves</p>",
+    "genres": [
+     "Qurʼans"
+    ],
+    "acknowledgments": "Preserving Yemen's Cultural Heritage: The Yemen Manuscript Digitization Project (German Foreign Office Cultural Preservation Project in cooperation with the Imam Zayd b. Ali Cultural Foundation). Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-quran-ul-karim-v24-2013",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

@@ -17682,6 +17682,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
 - **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
 - **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
 
 ### گام ۱۴.۵۸۵: اجرای موازی آزمون‌ها با ParaTest
 
@@ -17809,3 +17814,63 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
   - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
   - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۹۳: vHMML، ۱۷ کتابخانۀ زیدی یمن
+- **کتابخانه‌ها (repository، نام در سایت، `ye-*`):** 505 المنصور (۲۹۶ قلم)، 722 جامع شهاره (۱۶۶)، 295 عبدالقادر شرف‌الدین (۱۸۱)، 506 آل الهاشمی (۱۸۷)، 721 المقحفی (۱۸۳)، 507 مزار امام هادی (۱۰۴)، 213 آل الغالبی (۹۲)، 1248 السراجی (۱۲۹)، 294 الدیلمی (۳۸)، 1249 العنثری (۱۷)، 297 احمد المهدی (۲۲)، 296 المحبشی (۱۳)، 299 جحاف (۱۳)، 298 المتوکل (۱۰)، 301 المضواحی (۸)، 302 محمد حسین شرف‌الدین در کوکبان (۲۳)، و 1920 کتابخانۀ شخصی در کوکبان (۱). همه تازه‌اند، با کشور «یمن».
+- **`build_import.py`:** ۱۷ ورودی `ye-*` در `LIBRARIES`، با گام 14.593.
+- **`build.sh`:**
+  - ۱۷ شناسه به همین ترتیب پس از خالدیه در `order` آمدند. `from()` اکنون `tr -s ' \n'` دارد، چون `order` دو سطر شد.
+  - `later_titles` با `ye-` همۀ کتابخانه‌های یمن را می‌گیرد.
+  - کتابخانه‌ای که تصمیم ندارد، پروندۀ `overrides-<name>.tsv` هم ندارد (`/dev/null`).
+- **پرونده‌های تصمیم و عنوان جدا ماندند:** شمارۀ قلم‌ها میان کتابخانه‌ها تکراری است («MS 9»، «MS 67» در مزار امام هادی و دیگران)، و هر دو پرونده با شمارۀ قلم کلید می‌خورند.
+- **زنجیره:** برای هر کتابخانه به ترتیب: `build.sh <checkout> ye-<name>`، ورود در `fahares_prod` و `tools/export_site.sh`. هر دور حدود دو دقیقه طول می‌کشد. پیش از دور دوم، همه با `--undo` به ترتیب وارونه برداشته شدند: آثار ۸۹٬۰۹۴ و کتابخانه‌ها ۴۲۴، یعنی همان حال پس از خالدیه.
+- **`latin-titles-ye-*-fa.tsv`:** ۱۴۲ قلم در ۱۲ کتابخانه، همه توصیف در کروشه (نسخۀ نخست از زیرعاملی با مدل Sonnet). هیچ عنوانِ آوانویسی‌شدۀ اثری در آن‌ها نبود.
+- **تطبیق:** ۶۳۹ موجود: ۳۹۸ کلید vHMML، ۱۰۳ عنوان و مؤلف، ۸۹ دستی، ۳۵ واژه‌ها و ۱۴ دیگر. ۸۴۴ تازه: ۶۳۴ بی‌همتا، ۱۴۷ بی‌عنوان عربی، ۴۴ مؤلف دیگر، ۱۰ چندنامزدی و ۹ دستی.
+- **`overrides-ye-*.tsv` (۹۸ تصمیم در ۱۶ کتابخانه):** بازبینی نخست با دو زیرعامل Sonnet انجام شد.
+  - کلید و قاعده: ۲۶ تصمیم. نامزدهای عنوان نزدیک و «مؤلف دیگر»: ۷۲ از ۷۴.
+  - تصمیمی که به اثرِ ساختۀ کتابخانۀ دیگر می‌برد، بررسی شد تا آن کتابخانه پیش از نسخه وارد شود (`works-<name>.tsv`). «منسک الحج» العنثری به اثرِ ساختۀ خودش می‌رسید، و کنار رفت.
+  - اثری که در چند کتابخانه «تازه» است، در نخستین کتابخانه ساخته می‌شود، و نسخه‌های بعدی با `copy:` به نسخۀ نخست می‌روند. این برای «منهاج الوصول» (۵ نسخه)، «شرح الثلاثین المسألة» سحولی (۳ نسخه) و «حاشیۀ شرح مختصر المنتهی» تفتازانی (۲ نسخه) انجام شد.
+  - `near.py` با `works-<name>.tsv` اجرا شود، نه `works.tsv`. برون‌دادِ پس از ورودِ خود کتابخانه، اثرِ ساختۀ همان نسخه را نامزد می‌کند.
+- **تمرین:**
+  - دور دوم: «296 copies made (203 under new works, 184 works)» برای المنصور، تا «1 copies made» برای کوکبان. در کل ۷۹۰ اثر تازه ساخته شد، و کتابخانه‌ها از ۴۲۴ به ۴۴۱ رسیدند.
+  - هر ۹۸ تصمیم در `*-work-matches.tsv` با روش `override` آمدند.
+  - اجرای خشک دوبارۀ هر ۱۷ پرونده: «0 copies made».
+  - ۱۷ صفحۀ کتابخانه، ۳۴ نسخه و آثارشان: ۸۲ پاسخ ۲۰۰.
+- **تولید:** پس از خالدیه، ۱۷ پرونده به ترتیب `order`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-ye-<name>.json`.
+
+### گام ۱۴.۵۹۴: رشته‌های آمار، منابع، موضوع، جریده و مشارکت
+
+- **قالب‌ها:** همۀ `insights/*` (صفحه، فرم فیلتر، ۳۴ نمودار)، `sources/*`، `source-pages/show`، `source-items/show`، `catalogers/*`، `subjects/*`، `cite/show`، `posts/*`، `pages/*`، `lists/*`، `records/removed`، `contribute/*`، `contributions/*` و جزءهای `catalog-viewer`، `quick-note`، `announcement`، `maintenance-notice`، `source/cite-link`، `source/cite-quote`، `source/toc`، `ui/machine-review-toast`.
+- **صورت جمع روی کلید `__()`:** `__()` مقدار «{0} …|{1} …» را همان‌طور چاپ می‌کند؛ تنها `trans_choice` یکی را برمی‌گزیند. `test_plural_forms_are_only_on_counted_keys` این را می‌گیرد. شش کلید گام ۱۴.۵۸۴ چنین بودند.
+- **کلید دوشاخه:** `__($many ? 'جلدهای :numbers' : 'جلد :numbers', […])` به جای چسباندن یک واژۀ متغیر در جمله («یک/ده درصد»، «زیرموضوع/موضوع»). الگوی `CHOICE` در `i18n-keys` و آزمون هر دو شاخه را کلید می‌شمارد؛ شرط نباید «}» یا سطر تازه داشته باشد.
+- **کلید پویا از ثابت PHP:** `RecordRelations::WORK_TYPES/MANUSCRIPT_TYPES/CROSS_TYPES`، `Insights::DERIVED`، `SourceReference::PARTS` و «پدیدآور متن اصلی». `i18n-keys --missing` این‌ها را نمی‌بیند؛ آزمون می‌بیند.
+- **اسمی که به جمله داده می‌شود:** سه یادداشت آمار (`thin`، `small`، `doubtful-note`) شمار و یک اسم (`:what`، `:unit`) می‌گیرند که فراخواننده با `__()` می‌دهد. در عربی اسم پس از عدد صرف می‌شود، پس ترجمه اسم را در پرانتز آورده است («:n فقط (:what)»). اگر بازبین عربی‌زبان نپسندد، باید هر فراخوانی جملۀ خودش را بگیرد.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** نام و عنوان و شرح موضوع‌های آمار (`config/insights.php`)، برچسب‌های دامنه (`InsightsScope::labels`)، پیش‌تنظیم‌ها، عنوان و ستون‌های جدول داده (`InsightsTables`)، `Source::KIND_LABELS`، `placeLabel()`، `Person::centuriesText`، `PersonPeriod::KINDS`، `Dynasties::regions`، عنوان صف‌های مشارکت (`config/contributions.php`) و `$queue->describe()`.
+- **مقایسۀ HTML فارسی:** دو عکس ۶۹ صفحه‌ای پشت سر هم روی کپی محلی. با یکسان گرفتن رقم‌ها و فاصله‌ها ۵۴ صفحه برابر بود؛ در ۱۵ صفحۀ دیگر تفاوت‌ها یا داده بود (نشست دیگری کتابخانۀ تازه‌ای وارد می‌کرد، نمونه‌جستجوهای تصادفی صفحۀ نخست) یا جمله‌های JS که از چسباندن به `.replace` رفته‌اند (برچسب نمایشگر برگه، راهنمای ستون‌های خط زمانی، «؛ بیشتر در …»، دو جملۀ نقشه). **پوشش ناقص:** صفحۀ برگۀ چاپی، صفحۀ مدخل و `/lists` در کپی محلی خطای ۵۰۰ می‌دهند (جدول‌های `note_links` و فهرست‌ها در کپی نیست)، پس مقایسه نشدند و تنها آزمون‌ها آن‌ها را می‌سنجند.
+- **مانده:** `compare`، `messages/*`، `my/*`، `auth/*`، `components/bookmark`، `text-notes`، `project-picker`، `components/feedback*` و رشته‌های `app/`.
+
+- **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
+- **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
+- **`i18n-wrap`:** متنی که حرف ندارد (فقط نشانه) و متن درون `<code>` دیگر پیچیده نمی‌شود؛ دومی با «example in <code>, left as data» گزارش می‌شود.
+- **دانسته دست‌نخورده:** مقایسه با داده (`!== 'ایران'`، `str_starts_with(…, 'کتابخانه')`)، «ج …» و «ص …» که به پرس‌وجوی جستجو می‌رود، regexهای یکسان‌سازی حروف در `combobox`، و `"\x01ال\x02"`.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
+- **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
+
+### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
+- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
+- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
+- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
+
+### گام ۱۴.۵۹۶: `App\Support\Tags`، `SourceReference::csl` و جست‌وجو به‌عنوان قلم پروژه
+- **migration ‏`2026_12_10_300001`:** ستون JSON ‏`tags` در `bookmarks` و `notes`، با cast ‏`array` در هر دو مدل.
+- **`App\Support\Tags`:**
+  - `clean()` فهرست نوشته‌شده یا آرایه را می‌پالاید: جداکننده‌های «،» «,» «;» و سطر، «#» آغاز را می‌اندازد، هر برچسب یک بار، تا `MAX` ۱۰ و هر کدام تا `LENGTH` ۳۰ نویسه. فهرست تهی null می‌شود.
+  - `forUser()` شمار هر برچسب در نشان‌ها و یادداشت‌های کاربر است.
+- **مسیرها:** `PATCH /my/desk/bookmarks/{bookmark}` و `PATCH /my/desk/notes/{note}` کلید `tags` را می‌پذیرند. فرستادن برچسب تنها، وضعیت نشان را دست نمی‌زند. `?tag=` در زبانه‌ها با `whereJsonContains` فیلتر می‌کند. فیلتر برچسب در `<x-desk-tags>` است.
+- **CSL-JSON:** `SourceReference::csl()` برای منبع و `DeskCitation::csl()` برای رکورد. نام پدیدآور و سال `literal` می‌مانند، چون نام به نام و نام خانوادگی شکسته نمی‌شود و سال ممکن است قمری باشد. قالب `json` در `desk.projects.bibliography`، `lists.bibliography` و `shared.bibliography` آمد، با نوع `application/vnd.citationstyles.csl+json`.
+- **جست‌وجو در پروژه:** `ProjectsController::item()` نوع `search` را هم می‌پذیرد، که `SavedSearch` کاربر است. `rows()` برای آن سطری با `kind` ‏`search` می‌سازد که مانند نشان کشیده می‌شود. قلاب `deleted` ‏`SavedSearch` قلم‌های پروژه را پاک می‌کند. شمار «مورد» در `/lists` همه جز یادداشت‌ها را می‌شمارد.
+- **sitemap:** `SitemapController::getStaticUrls` ‏`lists.index` و `lists.show` هر پروژۀ منتشرشده را می‌افزاید، تا ۵۰۰۰.
+- **مقایسه:** در `compare.blade.php` ‏`base` و `cell(cells, i)` آمدند. هر ردیف آغاز و انجام سلول‌هایش را در `x-data` دارد.
+- **آزمون‌ها:** `tests/Feature/DeskLeftoversTest.php` (۵)، و یک بند در `DeskToolsTest`.

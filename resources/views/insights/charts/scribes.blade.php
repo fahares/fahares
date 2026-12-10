@@ -8,18 +8,18 @@
     $lb = $data['libraries'];
     // Known years, or else the centuries of the copies dated by their century alone
     $years = fn (array $row) => $row['from'] !== null
-        ? ($row['from'] === $row['to'] ? Num::digits($row['from']) : Num::digits($row['from']) . ' تا ' . Num::digits($row['to']))
-        : ($row['centuries'] ? ($row['centuries'][0] === $row['centuries'][1] ? 'سدۀ ' . Num::digits($row['centuries'][0]) : 'سده‌های ' . Num::digits($row['centuries'][0]) . ' تا ' . Num::digits($row['centuries'][1])) : '');
+        ? ($row['from'] === $row['to'] ? Num::digits($row['from']) : __(':from تا :to', ['from' => Num::digits($row['from']), 'to' => Num::digits($row['to'])]))
+        : ($row['centuries'] ? ($row['centuries'][0] === $row['centuries'][1] ? __('سدۀ :n', ['n' => Num::digits($row['centuries'][0])]) : __('سده‌های :from تا :to', ['from' => Num::digits($row['centuries'][0]), 'to' => Num::digits($row['centuries'][1])])) : '');
 @endphp
 @if(! $scope->get('scribe') && count($sb['items']) > 1)
-<x-ui.section title="کاتبان پرکار" id="scribes">
+<x-ui.section title="{{ __('کاتبان پرکار') }}" id="scribes">
     <x-ui.card class="!p-0 overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">کاتب</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">سال‌ها و شهر</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">نسخه</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('کاتب') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('سال‌ها و شهر') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('نسخه') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,9 +34,9 @@
         </table>
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        کاتب شناخته (پیوندشده به یک شخص) برای {{ Num::num($sb['with_scribe']) }} نسخه از {{ Num::num($sb['scribes']) }} کاتب ثبت است.
-        سال‌ها، نخستین و واپسین سال نسخه‌های سال‌دار هر کاتب است (تاریخی که تا {{ Num::num(config('insights.exact_span')) }} سال دامنه دارد، با میانه‌اش). کاتبی که نسخۀ سال‌دار ندارد، سدۀ نسخه‌هایی را دارد که تنها سده‌شان آمده است.
-        شهر، شهری است که بیشترین نسخه‌اش در آن کتابت شده است.
+        {{ __('کاتب شناخته (پیوندشده به یک شخص) برای :n نسخه از :scribes کاتب ثبت است.', ['n' => Num::num($sb['with_scribe']), 'scribes' => Num::num($sb['scribes'])]) }}
+        {{ __('سال‌ها، نخستین و واپسین سال نسخه‌های سال‌دار هر کاتب است (تاریخی که تا :n سال دامنه دارد، با میانه‌اش).', ['n' => Num::num(config('insights.exact_span'))]) }} {{ __('کاتبی که نسخۀ سال‌دار ندارد، سدۀ نسخه‌هایی را دارد که تنها سده‌شان آمده است.') }}
+        {{ __('شهر، شهری است که بیشترین نسخه‌اش در آن کتابت شده است.') }}
     </p>
     @include('insights.explain', ['note' => $notes['scribes'], 'tables' => $tables['scribes']])
 </x-ui.section>

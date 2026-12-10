@@ -80,6 +80,7 @@
             <a href="{{ route('desk.projects.bibliography', [$project, 'txt']) }}" class="text-cinnabar hover:underline">متن</a>
             <a href="{{ route('desk.projects.bibliography', [$project, 'bib']) }}" class="text-cinnabar hover:underline" title="برای Zotero و JabRef">BibTeX</a>
             <a href="{{ route('desk.projects.bibliography', [$project, 'ris']) }}" class="text-cinnabar hover:underline" title="برای EndNote، Mendeley و Zotero">RIS</a>
+            <a href="{{ route('desk.projects.bibliography', [$project, 'json']) }}" class="text-cinnabar hover:underline" title="برای Zotero، Pandoc و پردازشگرهای CSL">CSL-JSON</a>
             <form method="post" action="{{ route('desk.projects.destroy', $project) }}" class="ms-auto"
                   onsubmit="return confirm('این پروژه پاک شود؟ نشان‌ها و یادداشت‌هایش در میز کار می‌مانند.')">
                 @csrf @method('DELETE')
@@ -124,7 +125,7 @@
                     <button type="button" class="hover:text-cinnabar leading-none" @click="move(i, 1)" :disabled="i === rows.length - 1" aria-label="پایین‌تر">▼</button>
                 </div>
                 <div class="min-w-0 flex-1 py-3 space-y-1">
-                    <template x-if="r.kind === 'bookmark'">
+                    <template x-if="r.kind !== 'note'">
                         <div class="space-y-0.5">
                             <p class="text-[11px] text-muted"><span class="font-bold text-cinnabar" x-text="r.type"></span><template x-if="r.status"><span> · <b class="text-ink" x-text="statuses[r.status]"></b></span></template></p>
                             <template x-if="r.url"><a :href="r.url" class="block font-naskh text-lg font-bold text-ink hover:text-cinnabar leading-relaxed" x-text="r.title"></a></template>

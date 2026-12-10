@@ -18,8 +18,8 @@
 @foreach($tables as $table)
     <details class="mt-4 text-xs group" data-insights-table="{{ $table['file'] }}">
         <summary class="cursor-pointer select-none text-cinnabar font-semibold hover:underline">
-            جدول داده‌ها{{ count($tables) > 1 ? ': ' . $table['title'] : '' }}
-            <span class="text-muted font-normal tabular-nums">({{ Num::num(count($table['rows'])) }} ردیف)</span>
+            {{ __('جدول داده‌ها') }}{{ count($tables) > 1 ? ': ' . $table['title'] : '' }}
+            <span class="text-muted font-normal tabular-nums">({{ trans_choice(':count ردیف', count($table['rows']), ['count' => Num::num(count($table['rows']))]) }})</span>
         </summary>
         <div class="mt-2 max-h-96 overflow-auto border border-line bg-surface">
             <table class="w-full text-xs tabular-nums">
@@ -40,7 +40,7 @@
             </table>
         </div>
         <button type="button" onclick="insightsCsv(this)" data-file="fahares-{{ $table['file'] }}{{ $csvSuffix ?? '' }}.csv"
-                class="mt-2 px-2.5 py-1 border border-line-strong bg-surface text-ink hover:border-cinnabar hover:text-cinnabar transition cursor-pointer">دریافت CSV</button>
+                class="mt-2 px-2.5 py-1 border border-line-strong bg-surface text-ink hover:border-cinnabar hover:text-cinnabar transition cursor-pointer">{{ __('دریافت CSV') }}</button>
     </details>
 @endforeach
 @once

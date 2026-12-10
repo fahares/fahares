@@ -41,45 +41,45 @@
                 const note = await res.json();
                 this.body = ''; this.title = ''; this.saved = true; setTimeout(() => this.saved = false, 1500);
                 if (this.ctx && this.linkIt) { this.earlier = [note, ...(this.earlier ?? [])]; this.count++; window.dispatchEvent(new CustomEvent('desk-note-count', { detail: this.count })); }
-            } catch (e) { alert('یادداشت ذخیره نشد؛ دوباره بکوشید.'); }
+            } catch (e) { alert('{{ __('یادداشت ذخیره نشد؛ دوباره بکوشید.') }}'); }
             this.busy = false;
         },
      }"
      @keydown.window="key($event)" @quick-note.window="show()" @keydown.escape.window="open = false"
      data-quick-note>
-    <button type="button" x-show="! open" @click="show()" title="یادداشت سریع (کلید n)" aria-label="یادداشت سریع"
+    <button type="button" x-show="! open" @click="show()" title="{{ __('یادداشت سریع (کلید n)') }}" aria-label="{{ __('یادداشت سریع') }}"
             class="fixed bottom-4 start-4 z-30 w-11 h-11 rounded-full bg-surface border border-line-strong shadow-lg text-muted hover:text-cinnabar hover:border-gold transition flex items-center justify-center opacity-80 hover:opacity-100 print:hidden">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zM19.5 7.125L16.875 4.5M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
     </button>
 
-    <section x-show="open" x-cloak x-transition.opacity.duration.150ms role="dialog" aria-label="یادداشت سریع"
+    <section x-show="open" x-cloak x-transition.opacity.duration.150ms role="dialog" aria-label="{{ __('یادداشت سریع') }}"
              class="fixed bottom-0 start-0 sm:bottom-4 sm:start-4 z-50 w-full sm:w-[26rem] max-h-[85vh] flex flex-col rounded-t-xl sm:rounded-xl border border-line-strong bg-surface shadow-2xl text-right print:hidden">
         <header class="flex items-center gap-2 px-4 py-2.5 border-b border-line">
-            <h2 class="font-bold text-sm text-ink">یادداشت سریع</h2>
-            <a href="{{ route('desk') }}" class="text-[11px] text-muted hover:text-cinnabar">میز کار ←</a>
-            <button type="button" @click="open = false" class="ms-auto text-muted hover:text-cinnabar text-lg leading-none" aria-label="بستن">×</button>
+            <h2 class="font-bold text-sm text-ink">{{ __('یادداشت سریع') }}</h2>
+            <a href="{{ route('desk') }}" class="text-[11px] text-muted hover:text-cinnabar">{{ __('میز کار ←') }}</a>
+            <button type="button" @click="open = false" class="ms-auto text-muted hover:text-cinnabar text-lg leading-none" aria-label="{{ __('بستن') }}">×</button>
         </header>
         <form class="p-4 space-y-2" @submit.prevent="save()">
             <template x-if="ctx">
                 <label class="flex items-start gap-2 text-[11px] text-muted">
                     <input type="checkbox" x-model="linkIt" class="mt-0.5 accent-[var(--cinnabar)]">
-                    <span>پیوند به <b class="text-ink" x-text="ctx.title"></b></span>
+                    <span>{!! __('پیوند به :title', ['title' => '<b class="text-ink" x-text="ctx.title"></b>']) !!}</span>
                 </label>
             </template>
-            <input type="text" x-model="title" maxlength="200" placeholder="عنوان (اختیاری)"
+            <input type="text" x-model="title" maxlength="200" placeholder="{{ __('عنوان (اختیاری)') }}"
                    class="w-full rounded-lg border border-line-strong bg-paper px-2.5 py-1.5 text-sm text-ink">
             <textarea x-ref="body" x-model="body" rows="5" maxlength="20000" @keydown.ctrl.enter.prevent="save()" @keydown.meta.enter.prevent="save()"
-                      placeholder="بنویسید… نشانی هر صفحۀ فهارس که اینجا بچسبانید، به آن رکورد پیوند می‌خورد."
+                      placeholder="{{ __('بنویسید… نشانی هر صفحۀ فهارس که اینجا بچسبانید، به آن رکورد پیوند می‌خورد.') }}"
                       class="w-full rounded-lg border border-line-strong bg-paper px-2.5 py-2 text-sm text-ink leading-relaxed"></textarea>
             <div class="flex items-center gap-2">
-                <span class="text-[10px] text-muted">Ctrl+Enter برای ذخیره</span>
+                <span class="text-[10px] text-muted">{{ __('Ctrl+Enter برای ذخیره') }}</span>
                 <button type="submit" :disabled="busy || ! body.trim()" class="ms-auto px-4 py-1.5 rounded-full bg-cinnabar text-white text-xs font-bold disabled:opacity-50">
-                    <span x-text="saved ? 'ذخیره شد ✓' : 'ذخیره'">ذخیره</span>
+                    <span x-text="saved ? '{{ __('ذخیره شد ✓') }}' : '{{ __('ذخیره') }}'">{{ __('ذخیره') }}</span>
                 </button>
             </div>
         </form>
         <div x-show="ctx && count" x-cloak class="border-t border-line px-4 py-3 overflow-y-auto space-y-2" data-quick-note-earlier>
-            <p class="text-[11px] text-muted">یادداشت‌های شما روی همین صفحه: <b x-text="count.toLocaleString('fa-IR')"></b></p>
+            <p class="text-[11px] text-muted">{{ __('یادداشت‌های شما روی همین صفحه:') }} <b x-text="count.toLocaleString('fa-IR')"></b></p>
             <template x-for="n in earlier || []" :key="n.id">
                 <article class="rounded-lg bg-paper border border-line px-3 py-2 text-sm">
                     <button type="button" class="w-full text-right flex items-center gap-2" @click="shown = shown === n.id ? null : n.id">
@@ -89,7 +89,7 @@
                     <div x-show="shown === n.id" class="mt-1.5 text-ink leading-relaxed break-words" x-html="n.html"></div>
                 </article>
             </template>
-            <a x-show="count > (earlier || []).length" href="{{ route('desk') }}" class="block text-[11px] text-cinnabar hover:underline">همه در میز کار</a>
+            <a x-show="count > (earlier || []).length" href="{{ route('desk') }}" class="block text-[11px] text-cinnabar hover:underline">{{ __('همه در میز کار') }}</a>
         </div>
     </section>
 </div>
