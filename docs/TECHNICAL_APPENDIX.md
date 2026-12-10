@@ -18047,3 +18047,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۴۱۲ به ۹۱٬۲۱۸ و کتابخانه‌ها را از ۴۴۴ به ۴۴۳ برگرداند. ورود دوباره یکسان بود.
   - ۴۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception». سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از نشاشیبی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-meyli.json`.
+
+### گام ۱۴.۶۱۷: vHMML، جامع عمری کبیر غزه
+- **کتابخانه:** repository 1012، `gaza`، با نام «کتابخانۀ جامع عمری کبیر» در غزه، فلسطین (`ps-gaza-great-umari-mosque`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `gaza` را هم دارد.
+- **`latin-titles-gaza-fa.tsv`:** ۱۱ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۱۴۷ نسخه موجود: ۹۵ با کلید Fihrist، ۳۶ با عنوان و مؤلف، ۶ دستی و ۱۰ با روش‌های دیگر.
+  - ۱۰۷ نسخه تازه.
+- **`overrides-gaza.tsv` (۷ تصمیم):** ۹ سطر کلید، ۱۵ سطر مؤلف دیگر و ۸۰ نامزد عنوان نزدیک، همه بی زیرعامل بازبینی شدند. «تخمیس لامیة ابن الوردی» و «شرح ام البراهین» بی‌نویسنده تازه ماندند.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۵۱۸ به ۹۱٬۴۱۲ و کتابخانه‌ها را از ۴۴۵ به ۴۴۴ برگرداند. ورود دوباره یکسان بود.
+  - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از میلی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-gaza.json`.
