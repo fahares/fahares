@@ -17891,6 +17891,30 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - سرور `php -S` باید با `-t public` از ریشۀ checkout راه بیفتد. سروری که با مسیر نادرست راه افتاد، برای هر نشانی کد ۲۰۰ داد.
   - ۵۰ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن.
 - **تولید:** پس از یمن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-budayri.json`.
+- **اجرای تولید ۲۳ پروندۀ گام‌های ۱۴.۵۴۵ تا ۱۴.۵۹۳ (۱۹ آذر ۱۴۰۵، پس از انتشار 46bdb6ca):**
+  - **پشتیبان کامل:** با `ssh fahares-server`، از ظرف `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`) گرفته شد: `mariadb-dump --single-transaction --quick`، بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_597_vhmml_20261210_1517.sql.gz`. حجم ۴۷۴٬۸۰۰٬۸۳۰ بایت، `gzip -t` درست، «Database: default»، «Dump completed»، ۹۲ جدول، md5 `336d98f2dd54ddaf14925d62feaf2ed2`. پشتیبان روی میزبان می‌ماند.
+  - **پرونده‌ها:** md5 هر ۲۳ پروندۀ `/app/database/data/catalogue_copies/vhmml-*.json` با پرونده‌های شاخه یکی بود.
+  - **زمان‌ها (`prod-runs.log`):**
+    - mahmudabad ‏15:20 تا 15:25 (۶۵۶ نسخه، ۳۳۱ اثر تازه)
+    - mumtaz ‏15:26 (۵۴۹ نسخه)
+    - tuebingen ‏15:38 (۷۰۹ نسخه)
+    - bosnia ‏15:46 تا 15:56 (۱٬۱۹۰ نسخه، ۶۰۸ اثر تازه)
+    - vienna ‏15:57 تا 16:31 (۴٬۲۱۹ نسخه، ۲٬۳۱۶ اثر تازه)
+    - khalidi ‏16:31 (۱٬۸۸۳ نسخه)
+    - ۱۷ پروندۀ `ye-*` ‏16:47 تا حدود 17:09 (۱٬۴۸۳ نسخه)
+  - **اتصال‌های بریده:**
+    - برای mumtaz، tuebingen و khalidi، `prod-run` با کد 255 پایان یافت («Connection … closed by remote host»)، اما `php artisan` در ظرف کار را تمام کرد.
+    - `prod-run --status` آن را در «production artisan runs» نشان می‌داد، تا پایان صبر شد، و اجرای خشک بعدی «0 copies made … unchanged» داد.
+    - چاپ نقطه‌ای هر ۳۰ ثانیه (`php … > /tmp/vhmml-import-<n>.log 2>&1 & … while kill -0`) جلوی بریدن را نگرفت، پس علت بی‌کاری اتصال نبود.
+    - ورود `ye-kawkaban` و `ye-kawkabanprivate` در `prod-runs.log` نیامده است، چون نشست این‌جا در میانۀ کار بسته شد. اجرای خشک هر دو را کامل نشان داد.
+  - **پس از ورود:** آثار ۸۹٬۸۸۴ و کتابخانه‌ها ۴۴۱ بود، همان کپی محلی. نسخه‌های vHMML ‏۱۰٬۶۸۹ بود. `/tmp` ظرف پرونده‌ای از این کار نداشت.
+- **پروندۀ آل بدیری دوباره ساخته شد (همان روز):**
+  - اجرای خشک تولیدِ پروندۀ منتشرشده (79d554c3) سه اثر را نیافت: «Not on the site: معرفه-الخصال-المکفره-للذنوب-المقدمه-والموخره-98580, البرق-الوامض-فی-شرح-یائیة-ابن-الفارض-98657, شرح-الاسما-الحسنی-98515». اجرای واقعی انجام نشد.
+  - **علت:** ترتیب `LIBRARIES` در `build_import.py` ترتیب ورودهاست، و `later` از روی آن ساخته می‌شود. `budayri` پس از `khalidi` و پیش از ۱۷ ورودی `ye-*` نوشته شده بود. پس رکوردهای یمن «بعدی» شمرده شدند، و سه اثری که المنصور و جامع شهاره ساخته بودند با slug محلی ماندند. id این آثار در تولید دیگر است.
+  - **رفع:** `budayri` به پس از `ye-kawkabanprivate` رفت. پروندۀ تازه با پروندۀ پیشین تنها در همین سه نسخه فرق دارد، که اکنون `via_copy` دارند (`ye-sanaa-mansur|ZMT 01382/2`، `ye-shaharah-great-mosque|ZMT 01877/3`، `ye-sanaa-mansur|ZMT 01493/6`).
+  - **نگهبان:** اکنون `build_import.py` می‌ایستد اگر اثری که ورود vHMML ساخته (در `site-vhmml-records.tsv`، بی slug فنخا `-vN-N`) بی `via_record` یا `via_copy` نام برده شود. پروندۀ پیشین سه بار به آن می‌خورد، و پروندۀ تازه هیچ بار.
+  - **تمرین دوباره روی کپی محلی:** `--undo` با پروندۀ پیشین، سپس ورود پروندۀ تازه: «1413 copies made (736 under new works, 706 works)». اجرای دوم «unchanged» بود. پس از آن `tools/export_site.sh` اجرا شد.
+  - **پشتیبان پیش از اجرای خشک:** `~/backups/before_step14_597_budayri_20261210_1855.sql.gz` روی میزبان، با حجم ۴۷۹٬۷۴۴٬۴۹۶ بایت، «Database: default»، «Dump completed» و ۹۳ جدول، md5 `79f82e83266e090daac1a62810e075a4`. پشتیبان با `nohup` روی میزبان گرفته شد، چون اتصال ssh در میانۀ پشتیبانِ نخست بسته شد و پروندۀ نیمه‌کاره‌اش پاک شد.
 
 ### گام ۱۴.۵۹۸: `App\Support\TextCorrector`، جدول `text_corrections` و صف `admin.text-corrections`
 - **migration ‏`2026_12_10_400001`:**
