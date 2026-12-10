@@ -33,6 +33,7 @@ class HeldCredit
         // the public notes on the sources' text, too (step 14.582)
         return $released(FieldSuggestion::where('user_id', $user->id)->whereNotNull('held_credit_name')->get())
             + $released(\App\Models\Note::where('user_id', $user->id)->whereNotNull('held_credit_name')->get())
-            + $released(\App\Models\TextLink::where('user_id', $user->id)->whereNotNull('held_credit_name')->get());
+            + $released(\App\Models\TextLink::where('user_id', $user->id)->whereNotNull('held_credit_name')->get())
+            + $released(\App\Models\TextCorrection::where('user_id', $user->id)->whereNotNull('held_credit_name')->get());
     }
 }

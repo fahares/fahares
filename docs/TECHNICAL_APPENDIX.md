@@ -17899,3 +17899,42 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - سرور `php -S` باید با `-t public` از ریشۀ checkout راه بیفتد. سروری که با مسیر نادرست راه افتاد، برای هر نشانی کد ۲۰۰ داد.
   - ۵۰ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن.
 - **تولید:** پس از یمن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-budayri.json`.
+
+### گام ۱۴.۵۹۸: `App\Support\TextCorrector`، جدول `text_corrections` و صف `admin.text-corrections`
+- **migration ‏`2026_12_10_400001`:**
+  - جدول `text_corrections`، با این ستون‌ها:
+    - `user_id`؛
+    - `linkable_type`/`linkable_id`/`page`؛
+    - `quote`، `prefix`، `suffix` و `replacement`؛
+    - `kind` (`typo` یا `print`) و `reason`؛
+    - `status` (`pending`، `applied`، `published`، `rejected` یا `reverted`)؛
+    - `credit_name` و `held_credit_name`؛
+    - `applied` (JSON)؛
+    - `reviewed_by`، `reviewed_at` و `review_note`.
+  - ستون `source_pages.edited_at`.
+- **`TextCorrector::splice($text, $quote, $replacement, $prefix, $suffix)`:**
+  1. متن را مانند `TextAnchor` تا می‌کند، با سر نشانه‌های نور (`U+E020…U+E021`) بیرون. جای هر حرف تاشده در متن خام نگه داشته می‌شود.
+  2. نقل را با `TextAnchor::locate` می‌یابد و تنها برابری دقیق تاشده را می‌پذیرد.
+  3. تکه را به مرز واژه‌ها می‌گستراند. بخشی از واژه که انتخاب نبریده، از متن خام به آغاز و پایان نقل و جایگزین افزوده می‌شود، بی نشانه‌ها و بی نشانه‌گذاری تکراری.
+  4. واژه‌های نقل و واژه‌های ذخیره‌شده یک‌به‌یک سنجیده می‌شوند: شمار برابر، و تاشدۀ بی‌نشانۀ برابر. وگرنه `mismatch`.
+  5. واژه‌های یکسان آغاز و پایان کنار گذاشته می‌شوند، و تنها میانه جایگزین می‌شود: برداشتن، افزودن یا عوض کردن. رقم‌های تازه به شیوۀ بیشتر رقم‌های متن نوشته می‌شوند.
+  6. سر نشانه پیش از واژه و بستن آن پس از واژه سر جایشان می‌مانند. نشانه‌ای در میانۀ تغییر به `marks` می‌انجامد.
+  - خروجی `text`، `start`، `old` و `new` است، یا یکی از `missing`، `mismatch`، `marks` و `unchanged` (`TextCorrector::ERRORS`).
+- **`TextCorrector::texts()`:** متن‌هایی که یک اصلاح به آن‌ها می‌رسد. برای صفحه، `SourcePage` آن، `SourceItem`های روی صفحه و `entry_text`/`copy_text` ‏`SourceEntry`های آن مدخل‌ها. برای مدخل، خود مدخل، صفحه‌هایش و `SourceEntry`هایش. نخستین متنی که خواننده دیده (صفحه، یا مدخل در جلد بی‌متن صفحه) باید اصلاح را بپذیرد.
+- **`apply()`:** برای هر متنی که تکه در آن هست، `write()` را صدا می‌زند و `applied` را نگه می‌دارد. `write()` این کارها را می‌کند:
+  - ذخیره از راه مدل، تا نمایۀ جست‌وجو هم تازه شود؛
+  - `edited_at` برای صفحه، و `text_status = edited` برای `SourceEntry`؛
+  - ردیف `update` در `audit_logs`، با `text_correction_id`؛
+  - جابه‌جایی `offset` ‏`source_page_links` پس از تکه.
+- **`revert()`:** هر تکه را در جای خود، یا اگر جابه‌جا شده در تنها جای آن، برمی‌گرداند.
+- **مسیرها:**
+  - `POST /my/text-corrections`: `link`، `anchor`، `replacement`، `kind`، `reason` و `credit_name`. غلط تایپی پیش از ذخیره با `check()` آزموده می‌شود. بیشتر از ۱۰۰ پیشنهاد در انتظار، ۴۲۹ می‌دهد. پاسخ `reload` می‌دهد وقتی متن عوض شده است.
+  - `DELETE /my/text-corrections/{correction}`: پس گرفتن پیشنهاد در انتظار.
+  - پنل، با `can:source_entries.edit`: `GET /admin/text-corrections`، `POST …/{correction}/review` (`accept` یا `reject`، با `kind` و `replacement` داور) و `POST …/{correction}/revert`.
+  - اعلان‌های تازه `corrections.pending` و `corrections.reviewed` هستند.
+- **`<x-text-notes>`:**
+  - غلط‌های چاپی منتشرشده، و پیشنهادهای در انتظار یا ردشدۀ خود خواننده را تا ۳۰۰ می‌آورد.
+  - دکمۀ `data-text-fix-button`، جعبۀ `data-text-fix-box` و پنجرۀ `data-text-fix-shown` آمدند.
+  - نشان آن‌ها `desk-fix` است، و برای در انتظار `desk-fix--pending`.
+- **`sources:import-pages`:** صفحه‌های `edited_at`دار کنار گذاشته می‌شوند، مگر با `--overwrite-edited`.
+- **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۶).

@@ -80,6 +80,17 @@ return [
             'roles' => ['*'],
             'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
         ],
+        // a reader's correction of a source's text (step 14.598, backlog item 131)
+        'corrections.reviewed' => [
+            'label' => 'نتیجۀ داوری پیشنهادهای من برای اصلاح متن منابع',
+            'roles' => ['*'],
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
+        ],
+        'corrections.pending' => [
+            'label' => 'پیشنهاد تازۀ اصلاح متن منابع برای داوری',
+            'permission' => 'source_entries.edit',
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
+        ],
         'notes.pending' => [
             'label' => 'یادداشت عمومی یا پیوند تازه از متن منابع برای داوری',
             'permission' => 'notes.review',
