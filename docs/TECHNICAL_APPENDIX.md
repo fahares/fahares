@@ -18250,3 +18250,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۲٬۰۲۲ به ۹۱٬۷۹۳ و کتابخانه‌ها را از ۴۴۸ به ۴۴۷ برگرداند. ورود دوباره یکسان بود.
   - ۳۷ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از لیدن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-harar.json`.
+
+### گام ۱۴.۶۲۸: ارجاع طبقات به خودش
+- **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
+- **کد:** کد تازه‌ای ندارد.
+
