@@ -18099,3 +18099,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۷۹۳ به ۹۱٬۷۱۷ و نسخه‌های لیدن را از ۱۵۳ به ۱ برگرداند، و کتابخانه ماند. ورود دوباره یکسان بود.
   - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از تراونیک: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-leiden.json`.
+
+### گام ۱۴.۶۲۶: vHMML، موزۀ شهر هرر
+- **کتابخانه:** repository 752، `harar`، با نام «موزۀ شهر هرر (شریف)» در هرر، اتیوپی (`et-harar-sherif-museum`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `harar` را هم دارد.
+- **`latin-titles-harar-fa.tsv`:** ۸۸ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۴۱۵ نسخه موجود: ۳۴۲ با کلید Fihrist (۲۲۶ تا قرآن)، ۲۵ دستی و ۴۸ با روش‌های دیگر.
+  - ۲۸۴ نسخه تازه.
+- **`overrides-harar.tsv` (۲۹ تصمیم):** ۱۶۵ سطر کلید (به ۶۸ گروه)، ۲۲ سطر مؤلف دیگر و ۳۶ نامزد عنوان نزدیک، همه بی زیرعامل بازبینی شدند.
+  - «قواعد العقائد» و «سکرات الموت» غزالی زیر «احیاء» ماندند، چون بخشی از آن‌اند.
+  - «درة اللال» به «لامیة الافعال» ابن مالک ماند، که vHMML هم همان را آورده است.
+- **تمرین:**
+  - `--undo` آثار را از ۹۲٬۰۲۲ به ۹۱٬۷۹۳ و کتابخانه‌ها را از ۴۴۸ به ۴۴۷ برگرداند. ورود دوباره یکسان بود.
+  - ۳۷ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از لیدن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-harar.json`.
