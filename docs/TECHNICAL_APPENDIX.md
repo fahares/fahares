@@ -18108,3 +18108,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - اگر هیچ نامی پیدا نشود، چیزی خوانده نمی‌شود.
 - **داده:** [citation_forms_fuqaha_tabaqat_step14_618.php](../database/data/citation_forms_fuqaha_tabaqat_step14_618.php).
 - **آزمون:** `MajlisCatalogueCitationsTest::test_a_volume_map_is_chosen_by_the_name_before_the_pair`.
+
+### گام ۱۴.۶۲۵: خط تیره میان دو واژۀ یک نام
+- **کد:** `BibliographyLinks::namedRightBefore` پیش از بریدن متن، « - » میان دو حرف را به «، » برمی‌گرداند. `sourceAfter` دو تکه‌ای را که با ویرگول جدا شده‌اند به هم می‌پیوندد و می‌آزماید.
+  - الگوی نام هم باید خط تیره را بپذیرد (`-?`)، چون عبارت ارجاع در `readProse` با همان الگو یافته می‌شود.
+- **داده:** [citation_forms_kalam_tehran_step14_625.php](../database/data/citation_forms_kalam_tehran_step14_625.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_name_with_a_dash_in_it_is_read`.
+
