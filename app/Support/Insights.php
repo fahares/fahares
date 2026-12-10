@@ -59,8 +59,11 @@ class Insights
             if (($data = Cache::get($key)) !== null) {
                 return $data;
             }
-            // The largest scopes take some 20 s on the local copy of the data, near php-fpm's default limit
-            set_time_limit(120);
+            // The largest scopes take some 20 s on the local copy of the data, near php-fpm's default limit.
+            // Not in tests: the timer would run on for the rest of a ParaTest worker and stop it mid-run (step 14.603)
+            if (! app()->runningUnitTests()) {
+                set_time_limit(120);
+            }
             $data = self::build($scope);
             $scope->isEmpty() ? Cache::forever($key, $data) : Cache::put($key, $data, (int) config('insights.scope_ttl'));
 
