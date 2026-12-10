@@ -268,6 +268,12 @@ export default (config) => ({
         // a long selection may end below the window: the button stays in sight
         this.y = Math.max(8, Math.min(rect.bottom, window.innerHeight - 48));
         this.button = true;
+        // a selection near the screen's edge: the bar, centred under it, stays inside the screen (a phone's is
+        // narrower than the bar's three buttons side by side)
+        this.$nextTick(() => {
+            const half = (this.$refs.bar?.offsetWidth || 0) / 2;
+            if (half) this.x = Math.min(Math.max(this.x, half + 8), window.innerWidth - half - 8);
+        });
     },
 
     start(what = 'note') {

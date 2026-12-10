@@ -302,6 +302,8 @@
                         </div>
                     @endif
                     <x-suggest.choice key="free" icon="more" :other="true" :title="__('چیز دیگری')" :example="__('هر نکته‌ای که در گزینه‌های بالا نمی‌گنجد')" />
+                    {{-- the illustrated guide to all of this (step 14.620) --}}
+                    <p class="m-0 text-xs text-muted text-center"><a href="{{ route('guide.contribute') }}" target="_blank" class="text-cinnabar hover:underline" data-contribute-guide-link>{{ __('راهنمای مشارکت، با تصویر') }}</a></p>
                 </div>
             </template>
 

@@ -329,6 +329,18 @@ class SourcePageViewTest extends TestCase
         $this->assertSame(1, substr_count($html, 'class="book-sheet__copy"'));
     }
 
+    public function test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two()
+    {
+        // measured on the page images (backlog item 129): Zirikli's al-A'lam in three, Kahhala in two
+        foreach (['zirikli' => 3, 'kahhala' => 2] as $code => $columns) {
+            $source = Source::create(['code' => $code, 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 40, 'title' => $code]);
+            $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => $code]);
+            DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 5, 'text' => "احمد بن محمد\nمتن نمونه."]);
+            $page = $this->get("/sources/{$code}/1/page/5")->assertOk()->assertSee('book-sheet--columns', false);
+            $columns === 3 ? $page->assertSee('book-sheet--columns-3', false) : $page->assertDontSee('book-sheet--columns-3', false);
+        }
+    }
+
     public function test_a_heading_shared_by_a_catalogues_copies_links_their_work_once()
     {
         // Masjid-e A'zam: «1- القرآن الکریم» heads the copies «ش 714…» and «ش 1392…»

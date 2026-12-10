@@ -18001,6 +18001,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
 - **`<x-ui.machine-badge>`:** جعبۀ توضیح نشان «استخراج خودکار، بازبینی‌نشده» با `end-0` از لبۀ چپ نشان به راست باز می‌شد. نشانی که نزدیک لبۀ راست صفحه بود، مانند نشان متن مأخذ در صفحۀ نسخه، جعبه‌اش را در عرض ۱۲۰۰ پیکسل ۲۵ پیکسل بیرون از صفحه می‌برد، و در گوشی کل صفحه را به پهلو می‌کشید. حالا `show()` جای جعبه را حساب می‌کند (`x`، از لبۀ چپ خود نشان): جعبه به سوی آغاز صفحه باز می‌شود، و اگر جا نباشد، تا ۸ پیکسل مانده به لبه درون صفحه برمی‌گردد.
+- **نوار زیر تکۀ برگزیده (`<x-text-notes>`، `text-anchor.js`):** نوار سه‌دکمه‌ای «یادداشت روی این تکه / پیوند به رکورد / اصلاح متن» (حدود ۳۳۶ پیکسل) زیر میانۀ گزینش می‌نشیند. در گوشی ۳۹۰ پیکسلی، گزینشی نزدیک لبه آن را تا ۴۹ پیکسل بیرون از صفحه می‌برد و «یادداشت روی این تکه» بریده می‌شد. حالا `check()` پس از نشان دادن نوار، پهنای آن را (`x-ref="bar"`) می‌سنجد و `x` را تا ۸ پیکسل مانده به لبه درون صفحه نگه می‌دارد.
+- **نام کهنۀ در مشارکت:** پنج متن عمومی هنوز خواننده را به دکمۀ «پیشنهاد اصلاح» می‌فرستادند، که از گام ۱۴.۱۵۶ «مشارکت در این صفحه» نام دارد: پنجرۀ `<x-feedback>`، `pages/contact`، `contributions/index`، `my/suggestions` و `cite/show`. سه کلید `lang/ar.json` با همان متن تازه شدند و در عربی «اقتراح تصحيح» جای خود را به «المساهمة في هذه الصفحة» (ترجمۀ خود دکمه) داد.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
 
@@ -18075,6 +18077,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
 - **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
 - **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
+- **اجرای تولید (۱۹ آذر ۱۴۰۵):**
+  - **پشتیبان کامل:** با `ssh fahares-server` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`)، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_611_review_decisions_20261210_2127.sql.gz`. حجم ۴۸۰٬۲۶۳٬۱۲۳ بایت، `gzip -t` درست، سرخط `Database: default`، خط پایانی «Dump completed»، md5 `1d66fa0030826cdc16ed052c64c9702f`. روی میزبان می‌ماند.
+  - **اجرا:** `prod-run --wait` پس از واردکردن نسخه‌های vHMML نشست دیگر. `--dry-run` و اجرای اصلی هر دو: `FieldSuggestion rejected → reject: 27`، `PersonReview merged → approve: 2`، یعنی ۲۹ ردیف.
+  - **وارسی:** ۲۹ ردیف `new_values->backfilled` در لاگ هست و ۲۷ ردیف `reject`. برگرداندن: حذف ردیف‌هایی که `new_values->backfilled = true` دارند.
 
 ### گام ۱۴.۶۱۲: شکل‌های ارجاع فهرست دامغان و نام‌های منزوی در فهرست گلپایگانی
 - **داده:** [citation_forms_damghan_golpaygani_step14_612.php](../database/data/citation_forms_damghan_golpaygani_step14_612.php) این کارها را می‌کند:
@@ -18110,6 +18116,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `source_snapshot` لاگ `merge` با `setRawAttributes` به مدل بی‌ذخیره برمی‌گردد. ‏`MergeComparison::rows` آن را با رکورد ماندنی کنونی می‌سنجد.
   - نام، بله/خیر، فهرست و نقشه کنار گذاشته می‌شوند، و آوانگاری شخص هم، چون با نام می‌رود.
   - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
+  - ردیف‌ها نوع `empty` یا `conflict` دارند، و ستون آخر کاری را که `--apply` می‌کند: `fill`، `reading`، `join` یا `none`.
+  - کنار گذاشته می‌شوند: `death_year_hijri`/`death_year_gregorian` شخصی که `Person::isNoDeathYear` سالش را سال وفات نمی‌داند، `full_name` کتابخانه (که `LibraryMerger` در `aliases` می‌نهد)، و اختلافی که پس از تا کردن، یکی کردن رقم‌ها و برداشتن فاصله و خط تیره نمی‌ماند.
+  - **`--apply`:** برای هر لاگ، `MergeComparison::apply` با پیش‌فرض همان ردیف‌ها (`TAKE`، `READING` یا `BOTH`) و `KEEP` برای بقیه صدا زده می‌شود. ردیف `update` در `audit_logs` نوشته می‌شود، با `reason: merges:lost-values`، `merge_log_id`، `removed_id` و `reading_ids`.
+  - **بازگرداندن:** `AuditLogController` ردیف `update` بی `old_values` را هم، اگر `reading_ids` دارد، می‌پذیرد، و `rollbackUpdate` قول‌های `reading_ids` را پاک می‌کند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۳).
   - ردیف‌ها نوع `empty` یا `conflict` دارند.
 - **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
 
@@ -18123,3 +18134,31 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
 - **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
 - **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
+### گام ۱۴.۶۱۸: `volume_map` برای هر نام
+- **کد:**
+  - `BibliographyLinks::link` نقشه‌ای را که کلیدهایش نام است (نه شمارۀ جلد) با `mapOfName()` برمی‌گزیند. آن تابع نامی را می‌جوید که آخر از همه پیش از عدد، در `self::$gap` آمده است. هم نام و هم آن متن با `tightKey` سنجیده می‌شوند.
+  - اگر هیچ نامی پیدا نشود، چیزی خوانده نمی‌شود.
+- **داده:** [citation_forms_fuqaha_tabaqat_step14_618.php](../database/data/citation_forms_fuqaha_tabaqat_step14_618.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_volume_map_is_chosen_by_the_name_before_the_pair`.
+
+### گام ۱۴.۶۲۰: صفحۀ «راهنمای مشارکت»
+- **مسیر:** `Route::view('/guide/contribute', 'guide.contribute')`، با نام `guide.contribute`. زیر پیشوند ‎/ar‎ هم هست.
+- **`resources/views/guide/contribute.blade.php`:**
+  - همۀ جمله‌ها `__()` هستند. پیوند «بخش n»، برچسب پررنگ «…» و نشانی درون جمله جای‌نگهدار `:link`، `:label` و `:address` اند و جمله خام چاپ می‌شود.
+  - شرح شماره‌های هر تصویر در آرایۀ `$legends` بالای صفحه است: `'desktop' => [...]` و `'mobile' => [...]`، یا `null` وقتی شماره‌های گوشی همان رایانه است.
+  - x-data صفحه `dev` را از `localStorage['guide-dev']` می‌خواند، وگرنه از `matchMedia('(max-width: 640px), (pointer: coarse)')`. نوار «تصویرها برای» زیر سربرگ چسبان است (`top-[81px]`).
+- **`<x-guide.figure name alt legend>`:** برای هر دستگاه یک `<figure data-guide-figure="{name}-{dev}">` با `x-show`. تصویر در `public/images/guide/contribute/{name}-{dev}.webp` است. شماره‌ها `[n, right%, top%]` و حلقه‌ها `[right%, top%, width%, height%]` اند و از `App\Support\ContributeGuide::FIGURES` می‌آیند، که اندازۀ تصویر را هم دارد.
+- **ساختن تصویرها:** ابزار این کار بیرون از مخزن ماند. Chrome بی‌سر با CDP روی کپی محلی بود، و درخواست‌های `/storage/*` به fahares.net (فقط خواندنی) می‌رفتند. مستطیل عنصرها اندازه گرفته شد، با Pillow برش خورد و WebP شد (۳۲ تصویر، ۱٫۷ مگابایت). جای شماره‌ها درصدی از برش است. برای تصویر تازه، باید هم عکس و هم `FIGURES` با هم به‌روز شوند.
+- **پیوندها:** `layouts/app` (پانویس، پیش از «تماس با ما»)، `contributions/index` (سرآغاز)، و `components/suggest/desk` (زیر کارت «چیز دیگری»، `data-contribute-guide-link`، در زبانۀ تازه).
+- **`<x-feedback>`:** جملۀ «نشانی همین صفحه همراه گزارش فرستاده می‌شود…» در گام ۱۴.۶۰۳ نام «مشارکت در این صفحه» را گرفت، ولی هنوز `__()` نداشت. `TranslationsTest` (صفحۀ نسخه در عربی) آن را یافت. اکنون `__()` و عربی دارد.
+- **آزمون‌ها:** `tests/Feature/ContributeGuideTest.php` (۳):
+  - هر تصویر `FIGURES` پرونده و `<figure>` دارد، و شرحش به شمار بزرگ‌ترین شماره سطر دارد؛
+  - پیوند از «اصلاحات و تعلیقات» و پانویس؛
+  - صفحۀ عربی.
+
+### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
+- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
+- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
+- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
+- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
+- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.

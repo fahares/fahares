@@ -2,11 +2,16 @@
 
 return [
     /*
-     * Catalogues printed in two columns, by source code: their page text (/sources/{code}/{volume}/page/{page}) is set
-     * in two columns as well, without following the print's own column break.
+     * Sources printed in more than one column, by source code: their page text (/sources/{code}/{volume}/page/{page}) is
+     * set in as many columns, without following the print's own column break; a narrow screen has one, a middling one
+     * at most two (backlog item 129). Measured on the page images of every source with page text (step 14.623): the
+     * others are printed in one column, or have no images to tell (Monzavi, A'yan, Mushar…), and keep one.
      */
     'columns' => [
         'fankha' => 2,
+        'dena' => 2,
+        'kahhala' => 2,
+        'zirikli' => 3,
     ],
 
     /*

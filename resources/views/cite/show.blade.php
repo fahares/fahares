@@ -58,7 +58,7 @@
         <p class="font-lotus text-[1.1rem] leading-9 text-ink select-all" data-cite-text>{{ $reference->printed() }}</p>
         @if($missing)
             <p class="text-xs text-muted leading-6" data-cite-missing>
-                {!! __(':missing این منبع در فهارس ثبت نشده است. اگر کتاب در دسترستان است، آن را در ارجاع خود بیفزایید، یا در :link با «پیشنهاد اصلاح» به ما بگویید.', ['missing' => e(implode('، ', array_slice(array_map(fn ($m) => __($m), $missing), 0, -1)) . (count($missing) > 1 ? ' ' . __('و') . ' ' : '') . __(end($missing))), 'link' => '<a href="' . e(route('sources.show', $source->code)) . '" class="text-cinnabar hover:underline">' . e(__('صفحۀ منبع')) . '</a>']) !!}
+                {!! __(':missing این منبع در فهارس ثبت نشده است. اگر کتاب در دسترستان است، آن را در ارجاع خود بیفزایید، یا در :link با «مشارکت در این صفحه» به ما بگویید.', ['missing' => e(implode('، ', array_slice(array_map(fn ($m) => __($m), $missing), 0, -1)) . (count($missing) > 1 ? ' ' . __('و') . ' ' : '') . __(end($missing))), 'link' => '<a href="' . e(route('sources.show', $source->code)) . '" class="text-cinnabar hover:underline">' . e(__('صفحۀ منبع')) . '</a>']) !!}
             </p>
         @endif
         <x-ui.btn size="sm" x-on:click="copy('printed', {{ \Illuminate\Support\Js::from($reference->printed()) }})">
