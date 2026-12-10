@@ -18003,6 +18003,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
 
+### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
+- **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
+
+### گام ۱۴.۶۰۶: شکل‌های ارجاع فهرستگان حدیث
+- **داده:** [citation_forms_hadith_mss_step14_606.php](../database/data/citation_forms_hadith_mss_step14_606.php) چهار شکل `page_text` می‌سازد که `hadith-mss` ارجاع‌دهنده است، با `{volumes}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_the_hadith_union_catalogues_page_and_volume_are_read`.
+
+### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
+- **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
+
 ### گام ۱۴.۶۰۹: vHMML، مرکز اسعاف نشاشیبی قدس
 - **کتابخانه:** repository 185، `nashashibi`، با نام «مرکز اسعاف نشاشیبی» در شهر قدس و کشور فلسطین (`ps-jerusalem-nashashibi-center`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `nashashibi` را هم دارد.
 - **`latin-titles-nashashibi-fa.tsv`:** ۶۴ ردیف، این بار بی زیرعامل نوشته شد. ۸ ردیف عنوان اثرند، از جمله «حاشیة علی شرح الاشمونی» صبان، «شرح الورقات» محلی و «رسالة الانوار» و «کتاب الخلوة» ابن عربی. ۵۶ ردیف توصیف‌اند.
@@ -18022,17 +18034,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای تولید (۱۹ آذر ۱۴۰۵):** پشتیبان `~/backups/before_step14_609_vhmml_20261210_2112.sql.gz` روی fahares-server است: ۴۷۹٬۷۶۲٬۴۲۹ بایت، md5 `68f96f9088789d73739e8c46fa720120`، با ۹۴ جدول و «Dump completed». آن را اسکریپتی با `nohup` روی میزبان گرفت.
   - `budayri` از ۲۱:۱۵ تا ۲۱:۲۷ و `nashashibi` از ۲۱:۲۹ تا ۲۱:۳۷ اجرا شد. هر دو exit 0 دادند. اجرای خشک پس از انتشار batch442 «0 copies made» بود: ۱۴۱۳ و ۹۴۵ unchanged.
   - شمارها: آثار ۹۱٬۲۱۸ و کتابخانه‌ها ۴۴۳ (id تولید ۱۱۲۳ و ۱۱۲۴). `/tmp` کانتینر پاک است.
-### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
-- **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
-
-### گام ۱۴.۶۰۶: شکل‌های ارجاع فهرستگان حدیث
-- **داده:** [citation_forms_hadith_mss_step14_606.php](../database/data/citation_forms_hadith_mss_step14_606.php) چهار شکل `page_text` می‌سازد که `hadith-mss` ارجاع‌دهنده است، با `{volumes}`. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `MajlisCatalogueCitationsTest::test_the_hadith_union_catalogues_page_and_volume_are_read`.
-
-### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
-- **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
-- **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
 
 ### گام ۱۴.۶۱۶: vHMML، بنیاد میلی سارایوو؛ برلین
 - **برلین (repository 292):**
