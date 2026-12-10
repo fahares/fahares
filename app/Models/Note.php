@@ -85,7 +85,7 @@ class Note extends Model
     /** The name a public note is shown under. */
     public function publicName(): string
     {
-        return $this->credit_name ?: \App\Suggestions\Contributions::ANONYMOUS_LABEL;
+        return $this->credit_name ?: __(\App\Suggestions\Contributions::ANONYMOUS_LABEL);
     }
 
     public function links(): HasMany

@@ -18001,6 +18001,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
 - **`<x-ui.machine-badge>`:** جعبۀ توضیح نشان «استخراج خودکار، بازبینی‌نشده» با `end-0` از لبۀ چپ نشان به راست باز می‌شد. نشانی که نزدیک لبۀ راست صفحه بود، مانند نشان متن مأخذ در صفحۀ نسخه، جعبه‌اش را در عرض ۱۲۰۰ پیکسل ۲۵ پیکسل بیرون از صفحه می‌برد، و در گوشی کل صفحه را به پهلو می‌کشید. حالا `show()` جای جعبه را حساب می‌کند (`x`، از لبۀ چپ خود نشان): جعبه به سوی آغاز صفحه باز می‌شود، و اگر جا نباشد، تا ۸ پیکسل مانده به لبه درون صفحه برمی‌گردد.
+- **نوار زیر تکۀ برگزیده (`<x-text-notes>`، `text-anchor.js`):** نوار سه‌دکمه‌ای «یادداشت روی این تکه / پیوند به رکورد / اصلاح متن» (حدود ۳۳۶ پیکسل) زیر میانۀ گزینش می‌نشیند. در گوشی ۳۹۰ پیکسلی، گزینشی نزدیک لبه آن را تا ۴۹ پیکسل بیرون از صفحه می‌برد و «یادداشت روی این تکه» بریده می‌شد. حالا `check()` پس از نشان دادن نوار، پهنای آن را (`x-ref="bar"`) می‌سنجد و `x` را تا ۸ پیکسل مانده به لبه درون صفحه نگه می‌دارد.
+- **نام کهنۀ در مشارکت:** پنج متن عمومی هنوز خواننده را به دکمۀ «پیشنهاد اصلاح» می‌فرستادند، که از گام ۱۴.۱۵۶ «مشارکت در این صفحه» نام دارد: پنجرۀ `<x-feedback>`، `pages/contact`، `contributions/index`، `my/suggestions` و `cite/show`. سه کلید `lang/ar.json` با همان متن تازه شدند و در عربی «اقتراح تصحيح» جای خود را به «المساهمة في هذه الصفحة» (ترجمۀ خود دکمه) داد.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
 
@@ -18173,6 +18175,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از غزه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-uzbak.json`.
 
+### گام ۱۴.۶۲۰: صفحۀ «راهنمای مشارکت»
+- **مسیر:** `Route::view('/guide/contribute', 'guide.contribute')`، با نام `guide.contribute`. زیر پیشوند ‎/ar‎ هم هست.
+- **`resources/views/guide/contribute.blade.php`:**
+  - همۀ جمله‌ها `__()` هستند. پیوند «بخش n»، برچسب پررنگ «…» و نشانی درون جمله جای‌نگهدار `:link`، `:label` و `:address` اند و جمله خام چاپ می‌شود.
+  - شرح شماره‌های هر تصویر در آرایۀ `$legends` بالای صفحه است: `'desktop' => [...]` و `'mobile' => [...]`، یا `null` وقتی شماره‌های گوشی همان رایانه است.
+  - x-data صفحه `dev` را از `localStorage['guide-dev']` می‌خواند، وگرنه از `matchMedia('(max-width: 640px), (pointer: coarse)')`. نوار «تصویرها برای» زیر سربرگ چسبان است (`top-[81px]`).
+- **`<x-guide.figure name alt legend>`:** برای هر دستگاه یک `<figure data-guide-figure="{name}-{dev}">` با `x-show`. تصویر در `public/images/guide/contribute/{name}-{dev}.webp` است. شماره‌ها `[n, right%, top%]` و حلقه‌ها `[right%, top%, width%, height%]` اند و از `App\Support\ContributeGuide::FIGURES` می‌آیند، که اندازۀ تصویر را هم دارد.
+- **ساختن تصویرها:** ابزار این کار بیرون از مخزن ماند. Chrome بی‌سر با CDP روی کپی محلی بود، و درخواست‌های `/storage/*` به fahares.net (فقط خواندنی) می‌رفتند. مستطیل عنصرها اندازه گرفته شد، با Pillow برش خورد و WebP شد (۳۲ تصویر، ۱٫۷ مگابایت). جای شماره‌ها درصدی از برش است. برای تصویر تازه، باید هم عکس و هم `FIGURES` با هم به‌روز شوند.
+- **پیوندها:** `layouts/app` (پانویس، پیش از «تماس با ما»)، `contributions/index` (سرآغاز)، و `components/suggest/desk` (زیر کارت «چیز دیگری»، `data-contribute-guide-link`، در زبانۀ تازه).
+- **`<x-feedback>`:** جملۀ «نشانی همین صفحه همراه گزارش فرستاده می‌شود…» در گام ۱۴.۶۰۳ نام «مشارکت در این صفحه» را گرفت، ولی هنوز `__()` نداشت. `TranslationsTest` (صفحۀ نسخه در عربی) آن را یافت. اکنون `__()` و عربی دارد.
+- **آزمون‌ها:** `tests/Feature/ContributeGuideTest.php` (۳):
+  - هر تصویر `FIGURES` پرونده و `<figure>` دارد، و شرحش به شمار بزرگ‌ترین شماره سطر دارد؛
+  - پیوند از «اصلاحات و تعلیقات» و پانویس؛
+  - صفحۀ عربی.
+
 ### گام ۱۴.۶۲۱: vHMML، بایگانی کانتون تراونیک
 - **کتابخانه:** repository 2020، `travnik`، با نام «بایگانی کانتون تراونیک» در تراونیک، بوسنی و هرزگوین (`ba-travnik-cantonal-archive`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `travnik` را هم دارد.
 - **`latin-titles-travnik-fa.tsv`:** ۱۷ ردیف، همه توصیف.
@@ -18185,6 +18202,42 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از زاویۀ ازبکیه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-travnik.json`.
 
+### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
+
+- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
+- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
+- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
+- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
+- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
+- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
+- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
+- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
+
+### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
+
+- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
+- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
+- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
+- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
+- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
+- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
+- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
+- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
+
+### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
+- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
+- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
+- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
+- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
+- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
+
+### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
+- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
+- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
+- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
+- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
+- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
+
 ### گام ۱۴.۶۲۴: vHMML، کتابخانۀ دانشگاه لیدن
 - **کتابخانه:** repository 1251، `leiden`، با کتابخانۀ موجود `nl-leiden-university` (id محلی ۱۱۲۶). مشخصاتش در `LIBRARIES` همان مقادیر سایت است، پس دستور آن را «unchanged» می‌گذارد. این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `leiden` را هم دارد.
 - **`latin-titles-leiden-fa.tsv`:** ۵۶ ردیف، یکی عنوان («خطب السنة») و بقیه توصیف.
@@ -18196,6 +18249,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۷۹۳ به ۹۱٬۷۱۷ و نسخه‌های لیدن را از ۱۵۳ به ۱ برگرداند، و کتابخانه ماند. ورود دوباره یکسان بود.
   - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از تراونیک: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-leiden.json`.
+
+### گام ۱۴.۶۲۵: خط تیره میان دو واژۀ یک نام
+- **کد:** `BibliographyLinks::namedRightBefore` پیش از بریدن متن، « - » میان دو حرف را به «، » برمی‌گرداند. `sourceAfter` دو تکه‌ای را که با ویرگول جدا شده‌اند به هم می‌پیوندد و می‌آزماید.
+  - الگوی نام هم باید خط تیره را بپذیرد (`-?`)، چون عبارت ارجاع در `readProse` با همان الگو یافته می‌شود.
+- **داده:** [citation_forms_kalam_tehran_step14_625.php](../database/data/citation_forms_kalam_tehran_step14_625.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_name_with_a_dash_in_it_is_read`.
 
 ### گام ۱۴.۶۲۶: vHMML، موزۀ شهر هرر
 - **کتابخانه:** repository 752، `harar`، با نام «موزۀ شهر هرر (شریف)» در هرر، اتیوپی (`et-harar-sherif-museum`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `harar` را هم دارد.
@@ -18230,3 +18289,31 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - repository 2022، `eyes`، `ps-gaza-eyes-on-heritage`: ۴۲ نسخه. ۲ ردیف عنوان دارد و تصمیمی ندارد (`overrides-eyes.tsv` تنها سرسطر دارد). `--undo` آثار را از ۹۲٬۲۲۹ به ۹۲٬۲۰۲ برگرداند.
 - **ابزار تمرین:** اسکریپت `rehearse.sh <name> <slug>` در scratchpad هر بار همان شش اجرا و وارسی صفحه‌ها را انجام داد.
 - **تولید:** پس از `markaz`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{saeedabad,hikmah,eyes}.json`.
+### گام ۱۴.۶۲۷: جمله‌های `Contributions`
+
+- **`Contributions::sentence($translated, $parts)`:** رشتۀ ترجمه‌شده را در `:نام`ها می‌شکند و به جای هر نام تکه‌اش را می‌گذارد (رشته، پیوند `['label', 'url']` یا فهرستی از تکه‌ها)؛ خروجی همان فهرست تخت پیشین است. رشته را جای فراخوانی با `__('…')` صریح می‌دهد تا اسکنر کلید را ببیند.
+- **گونه‌ها با کلید کامل:** جابه‌جایی ۴ کلید (با و بی «از»، با و بی «به»)، شاخۀ عمومی ۸ کلید، خاستگاه ادغام ۴ کلید. `thisRecord()` عبارت کامل می‌دهد («این اثر»، «این نسخه»…).
+- **پیش‌بند «نسخۀ «x»،»** جدا ساخته و پیش از جمله گذاشته می‌شود (کلید `:type :record،`)، تا شمار کلیدها دو برابر نشود.
+- **`RecordRelations::displayOptions`:** پارامتر سوم `$chosenPhrase`، به جای `str_replace('انتخاب‌شده', 'زیر', …)` که ترجمه‌پذیر نبود.
+- **داده می‌ماند:** مقایسۀ `credit_name` با «فهرست …» و «همان نسخه»، و شمارۀ نسخه و نام کتابخانه (رقمشان دست نمی‌خورد).
+
+### گام ۱۴.۶۲۸: ارجاع طبقات به خودش
+- **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
+- **کد:** کد تازه‌ای ندارد.
+
+### گام ۱۴.۶۳۱: `Contributions::withMergeLogs`، `merges:lost-values --queue` و `admin.person-reviews.unmerge`
+- **`Contributions::withMergeLogs`:** لاگ‌های `merge` رکورد را می‌خواند، به جز برگردانده‌شده‌ها، و لاگ‌های `update` که `new_values.merge_log_id` دارند. فرزندها از این‌ها ساخته می‌شوند:
+  - `added_aliases`، از `new_values` شخص یا `old_values` کتابخانه، و `added_wrong_names`؛
+  - شمار `transferred_work_ids`، و `transferred_manuscript_ids` یا `moved_manuscript_ids` یا `manuscripts`؛
+  - `fields.after` لاگ ادغام، و ستون‌های پرشدۀ لاگ‌های پسین، با برچسب `MergeComparison::specs`؛
+  - قول‌های `origin = merge` که `merged_id`شان همان رکورد حذف‌شده است.
+- **جای این فرزندها:** اگر پیشنهادی با `apply` ‏`merge`، `merge_library` یا `merge_people` و همان `removed_id` هست، زیر خط آن می‌روند. وگرنه خطی تازه با کلید `merge-{id}` ساخته می‌شود.
+- **`MergeLostValuesCommand::apart()`:** سال وفات قمری یا میلادی با بیش از ۱۵ سال فاصله، `century_hijri` نابرابر، یا `life_dates_raw` قمری که سال وفاتش بیش از ۱۵ سال دور است یا در سدۀ دیگری نیست. این بررسی پیش از رد شدن «قول موجود» است، تا پس از `--apply` هم کار کند.
+- **`--queue`:** یک `PersonReview` می‌سازد:
+  - `type = mixed`؛
+  - `key = judged:merge:{log}`، که `refresh` آن را `gone` نمی‌کند؛
+  - `person_ids` رکورد ماندنی؛
+  - `suggestion`: `merge_log_id`، `removed_id` و `comment`.
+  - `MixedRecordQueue::open()` این‌ها را از «تصحیح جمعی» بیرون می‌گذارد، و فهرست پنل آن‌ها را اول می‌آورد.
+- **`PersonReviewController::unmerge`:** با `structure.split` و `audit.rollback`. لاگ‌های پرکردن همان ادغام را از تازه به کهنه `undo` می‌کند، بعد خود ادغام را، و مورد را `split` می‌بندد.
+- **آزمون:** دو آزمون تازه در `MergeLeftoversTest`.

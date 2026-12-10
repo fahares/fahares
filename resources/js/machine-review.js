@@ -2,12 +2,13 @@
 // post to its review URLs without a reload. A verified datum loses its badges; a rejected one is dimmed, and hidden
 // once the «بازگردانی» toast is gone, as a reload would no longer show it. Every badge and element of one datum
 // shares a key (data-machine-badge, data-machine-item), so the sidebar card and the printed text go together.
+import { t, num } from './i18n';
 const UNDO_MS = 8000;
 
 export const FAILURES = {
-    401: 'از حساب خارج شده‌اید؛ دوباره وارد شوید و از نو داوری کنید.',
-    403: 'این حساب اجازۀ داوری ندارد.',
-    419: 'نشست شما منقضی شده است؛ صفحه را تازه کنید و دوباره بکوشید.',
+    401: t('از حساب خارج شده‌اید؛ دوباره وارد شوید و از نو داوری کنید.'),
+    403: t('این حساب اجازۀ داوری ندارد.'),
+    419: t('نشست شما منقضی شده است؛ صفحه را تازه کنید و دوباره بکوشید.'),
 };
 
 export default {
@@ -80,9 +81,9 @@ export default {
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok) return data;
-            this.fail(FAILURES[res.status] ?? data.message ?? `خطای سرور (کد ${res.status})؛ داوری ثبت نشد.`);
+            this.fail(FAILURES[res.status] ?? data.message ?? t('خطای سرور (کد :code)؛ داوری ثبت نشد.', { code: num(res.status, { useGrouping: false }) }));
         } catch (e) {
-            this.fail('ارتباط با سرور برقرار نشد و داوری ثبت نشد. اتصال اینترنت را بررسی کنید و دوباره بکوشید.');
+            this.fail(t('ارتباط با سرور برقرار نشد و داوری ثبت نشد. اتصال اینترنت را بررسی کنید و دوباره بکوشید.'));
         } finally {
             this.busy = false;
         }

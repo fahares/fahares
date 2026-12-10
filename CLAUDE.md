@@ -42,6 +42,9 @@ until it is whole.
   with `@i18n` right above that constant or array entry, so its strings count as keys (`// @i18n label, note` takes only
   the values of those array keys, for an array that also holds data). Still Persian in PHP: the sentences of
   `Contributions`, `app/Review` and `SuggestionRegistry`, the panel, commands, notifications and exports.
+- In a script (`resources/js`), interface text is `t('متن فارسی')` and a number `num(n)`, both from `./i18n`; a value
+  goes in by name, `t('صفحۀ :page از :last', { page, last })`. The key is a plain single-quoted string right inside
+  `t(`. In a template's inline script the digits' locale is `'{{ \App\Support\JsStrings::locale() }}'`, not `'fa-IR'`.
 - Data (titles, names, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the

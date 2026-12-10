@@ -523,7 +523,8 @@ body {
 .book-poem.is-stepped .book-poem__h { text-align-last: auto; }
 .book-poem.is-stepped .book-poem__h:nth-child(odd) { justify-self: start; }
 .book-poem.is-stepped .book-poem__h:nth-child(even) { justify-self: end; }
-/* a page printed in two columns (Fankha): two columns with a rule between, one on a narrow screen */
+/* a page printed in two columns (Fankha, Dena, Kahhala): two columns with a rule between, one on a narrow screen;
+   one printed in three (Zirikli) has three on a wide screen (backlog item 129) */
 @media (min-width: 768px) {
     .book-sheet--columns .book-sheet__body {
         column-count: 2;
@@ -532,6 +533,9 @@ body {
         font-size: 1.125rem;
         line-height: 2;
     }
+}
+@media (min-width: 1200px) {
+    .book-sheet--columns-3 .book-sheet__body { column-count: 3; column-gap: 2rem; font-size: 1.0625rem; }
 }
 .book-sheet__cont {
     display: inline-block;

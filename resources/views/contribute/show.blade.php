@@ -11,8 +11,8 @@
     $hidden = fn () => collect($filters)->map(fn ($v, $k) => '<input type="hidden" name="filters[' . e($k) . ']" value="' . e($v) . '">')->implode('');
 @endphp
 
-@section('title', $queue->title() . ' | ' . __(config('contributions.review_title')) . ' | ' . __('فهارس'))
-@section('meta_description', $queue->blurb())
+@section('title', __($queue->title()) . ' | ' . __(config('contributions.review_title')) . ' | ' . __('فهارس'))
+@section('meta_description', __($queue->blurb()))
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-4">
@@ -55,13 +55,13 @@
                                 {{-- An answer with a second step: what to mark or write shows below --}}
                                 <button type="button" @click="answer = '{{ $value }}'" :class="answer === '{{ $value }}' ? 'border-cinnabar text-cinnabar' : ''"
                                         @class(['px-4 py-3 rounded-sm border border-line-strong bg-surface text-ink text-sm font-semibold hover:border-cinnabar hover:text-cinnabar transition cursor-pointer text-center',
-                                            'ring-2 ring-offset-2 ring-gold ring-offset-surface' => $previousAnswer === $value])>{{ $label }}</button>
+                                            'ring-2 ring-offset-2 ring-gold ring-offset-surface' => $previousAnswer === $value])>{{ __($label) }}</button>
                             @else
                                 <button type="submit" name="answer" value="{{ $value }}"
                                         @class(['px-4 py-3 rounded-sm border text-sm font-semibold transition cursor-pointer text-center',
                                             'bg-cinnabar border-cinnabar text-on-cinnabar hover:opacity-90' => $loop->first && empty($card['neutral']),
                                             'border-line-strong bg-surface text-ink hover:border-cinnabar hover:text-cinnabar' => ! $loop->first || ! empty($card['neutral']),
-                                            'ring-2 ring-offset-2 ring-gold ring-offset-surface' => $previousAnswer === $value])>{{ $label }}</button>
+                                            'ring-2 ring-offset-2 ring-gold ring-offset-surface' => $previousAnswer === $value])>{{ __($label) }}</button>
                             @endif
                         @endforeach
                         <button type="submit" formaction="{{ route('contribute.skip', [$queue->key(), $itemId]) }}" formnovalidate

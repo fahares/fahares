@@ -47,18 +47,21 @@ class SuggestionReadings
                 $current = ! $adopted && $field ? SuggestionRegistry::currentValue($record, ['name' => $name] + $field) : null;
                 // The page does not tell «بی‌کاتب» / «بی‌تاریخ» from a value not given (step 14.13)
                 if (isset($field['bit_label'])) {
-                    [$current, $baseline] = array_map(fn ($v) => $v === $field['bit_label'] ? 'نامشخص' : $v, [$current, $baseline]);
+                    [$current, $baseline] = array_map(fn ($v) => $v === $field['bit_label'] ? __('نامشخص') : $v, [$current, $baseline]);
                 }
                 if ($current !== null && self::same($current) === self::same((string) $baseline)) {
                     $baseline = null;
                 }
 
+                // the field's value as the catalogue holds it is Persian («بله»): the page shows it in its language
+                $shown = fn (?string $v) => $field ? SuggestionRegistry::displayCurrent(['name' => $name] + $field, $v) : $v;
+
                 return [
-                    'label' => $field['label'] ?? $name,
+                    'label' => $field ? SuggestionRegistry::displayLabel($field) : $name,
                     'adopted' => $adopted,
-                    'current' => $current,
+                    'current' => $shown($current),
                     'alternatives' => $alternatives,
-                    'baseline' => $baseline,
+                    'baseline' => $shown($baseline),
                     'history' => $history,
                     'count' => ($adopted || $current !== null ? 1 : 0) + $alternatives->count() + ($baseline !== null ? 1 : 0),
                 ];
@@ -81,10 +84,11 @@ class SuggestionReadings
             ->filter(fn ($g) => $g->count() > 1);
 
         foreach ($groups as $group) {
-            $line = fn (array $r, ?string $value) => $r['label'] . ': ' . ($value === null || trim($value) === '' ? 'نامشخص' : $value);
+            $line = fn (array $r, ?string $value) => $r['label'] . ': ' . ($value === null || trim($value) === '' ? __('نامشخص') : $value);
             $baselines = $group->filter(fn ($r) => $r['baseline'] !== null)->map(fn ($r) => $line($r, $r['baseline']));
             $joined = [
-                'label' => $group->pluck('label')->implode(' و '),
+                // «A و B و C»: each joint is one key, so that a language with its own way of joining may change it
+                'label' => $group->pluck('label')->reduce(fn (?string $joined, string $label) => $joined === null ? $label : __(':first و :second', ['first' => $joined, 'second' => $label])),
                 'adopted' => $group->first()['adopted'],
                 'value' => $group->map(fn ($r) => $line($r, $r['adopted']->display_value))->implode("\n"),
                 'current' => null,
@@ -114,8 +118,8 @@ class SuggestionReadings
         return [
             'count' => $r['count'],
             'title' => $r['count'] > 1
-                ? "{$r['count']} قول دربارۀ این فیلد؛ جزئیات و مستندات در پایین صفحه"
-                : ($name ? "اصلاح به پیشنهاد {$name}" : 'اصلاح‌شده بر پایۀ پیشنهاد پژوهشگران؛ مستند در پایین صفحه'),
+                ? trans_choice(':count قول دربارۀ این فیلد؛ جزئیات و مستندات در پایین صفحه', $r['count'], ['count' => \App\Support\Num::num($r['count'])])
+                : ($name ? __('اصلاح به پیشنهاد :name', ['name' => $name]) : __('اصلاح‌شده بر پایۀ پیشنهاد پژوهشگران؛ مستند در پایین صفحه')),
         ];
     }
 

@@ -50,7 +50,8 @@ class PersonReviewController extends Controller
         }
         // the widest sure gap between a record's copies first (step 14.430)
         if ($type === 'mixed') {
-            $query->orderByRaw(MixedRecordQueue::GAP_SQL . ' DESC');
+            // a record two people were merged into first: it has no copies' gap to rank it (backlog item 100)
+            $query->orderByRaw("person_reviews.key LIKE 'judged:merge:%' DESC")->orderByRaw(MixedRecordQueue::GAP_SQL . ' DESC');
         }
         $reviews = $query->orderByRaw("person_reviews.tier = 'likely' desc")->orderBy('person_reviews.id')->paginate(15)->withQueryString();
         $opinions = CollectiveReview::opinionsOn($reviews->getCollection()->map(fn ($r) => [$queue, $r->id])->all(), true);
@@ -153,6 +154,39 @@ class PersonReviewController extends Controller
         $this->decide($review, $validated['status'], null, $validated['note'] ?? null);
 
         return back()->with('success', 'وضعیت «' . PersonReview::STATUSES[$validated['status']] . '» ثبت شد.');
+    }
+
+    /**
+     * A record two people were merged into (queued by merges:lost-values --queue, backlog item 100): the merge is
+     * rolled back from its audit log entry, after the later fills of that merge (their readings and filled fields,
+     * which came from the other person), so the removed person stands again with what was theirs.
+     */
+    public function unmerge(Request $request, PersonReview $review)
+    {
+        Gate::authorize('structure.split');
+        Gate::authorize('audit.rollback');
+        $logId = (int) ($review->suggestion['merge_log_id'] ?? 0);
+        $log = AuditLog::where('id', $logId)->where('action', 'merge')->first();
+        abort_unless($review->type === 'mixed' && $log && $review->isOpen(), 404);
+
+        try {
+            DB::transaction(function () use ($review, $log, $request) {
+                $audit = app(AuditLogController::class);
+                $fills = AuditLog::where('action', 'update')->where('auditable_type', $log->auditable_type)->where('auditable_id', $log->auditable_id)
+                    ->where('new_values->merge_log_id', $log->id)->orderByDesc('id')->get();
+                foreach ($fills as $fill) {
+                    if (! $fill->isRolledBack()) {
+                        $audit->undo($fill, $request);
+                    }
+                }
+                $audit->undo($log, $request);
+                $this->decide($review, 'split', ['merge_log_id' => $log->id, 'restored_id' => $log->old_values['source_id'] ?? null], $request->input('note'));
+            });
+        } catch (\Throwable $e) {
+            return back()->with('error', 'برگرداندن ادغام نشد: ' . $e->getMessage());
+        }
+
+        return back()->with('success', "ادغام #{$log->id} برگردانده شد و «" . ($log->old_values['source_name'] ?? '') . '» دوباره رکورد جداست.');
     }
 
     public function decide(PersonReview $review, string $status, ?array $decision, ?string $note): void

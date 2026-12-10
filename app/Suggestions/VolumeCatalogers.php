@@ -21,7 +21,8 @@ use InvalidArgumentException;
  */
 class VolumeCatalogers
 {
-    /** The roles a person has in a volume, as the admin's volume form names them. */
+    /** The roles a person has in a volume, as the admin's volume form names them; a public form prints them through __. */
+    // @i18n
     public const ROLES = ['cataloger' => 'فهرست‌نگار', 'supervisor' => 'زیر نظر', 'translator' => 'مترجم'];
 
     public const ACTION = 'volume_people';
@@ -30,18 +31,25 @@ class VolumeCatalogers
      * The volumes of the source with their people, for the suggestion form and the reviewer: a source volume and its
      * catalogue volume share the id. Volumes without a catalogue volume take no people and are left out.
      *
+     * $display: the label and the roles worded in the page's language, for the public form; the panel and the checks read
+     * the Persian ones.
+     *
      * @return list<array{id: int, number: ?int, label: string, people: string}>
      */
-    public static function volumes(Source $source): array
+    public static function volumes(Source $source, bool $display = false): array
     {
+        $role = fn (string $key) => $display ? __(self::ROLES[$key] ?? $key) : (self::ROLES[$key] ?? $key);
+
         $volumes = $source->volumes()->with('catalogers:id,name')->orderBy('volume_number')->orderBy('id')->get();
         $catalogued = CatalogVolume::whereIn('id', $volumes->pluck('id'))->pluck('id')->all();
 
         return $volumes->filter(fn ($v) => in_array($v->id, $catalogued, true))->map(fn ($v) => [
             'id' => $v->id,
             'number' => $v->volume_number,
-            'label' => $v->volume_number ? 'جلد ' . \App\Support\Fa::digits((string) $v->volume_number) : ($v->title ?: 'جلد #' . $v->id),
-            'people' => $v->catalogers->map(fn ($c) => $c->name . (($c->pivot->role ?? 'cataloger') !== 'cataloger' ? ' (' . (self::ROLES[$c->pivot->role] ?? $c->pivot->role) . ')' : ''))->implode('، '),
+            'label' => $display
+                ? ($v->volume_number ? __('جلد :n', ['n' => \App\Support\Num::digits((string) $v->volume_number)]) : ($v->title ?: __('جلد #:id', ['id' => $v->id])))
+                : ($v->volume_number ? 'جلد ' . \App\Support\Fa::digits((string) $v->volume_number) : ($v->title ?: 'جلد #' . $v->id)),
+            'people' => $v->catalogers->map(fn ($c) => $c->name . (($c->pivot->role ?? 'cataloger') !== 'cataloger' ? ' (' . $role((string) $c->pivot->role) . ')' : ''))->implode('، '),
         ])->values()->all();
     }
 

@@ -58,7 +58,7 @@ class TextCorrection extends Model
 
     public function publicName(): string
     {
-        return $this->credit_name ?: \App\Suggestions\Contributions::ANONYMOUS_LABEL;
+        return $this->credit_name ?: __(\App\Suggestions\Contributions::ANONYMOUS_LABEL);
     }
 
     /** The page or entry the piece stands in, as a link: [url, label]. */

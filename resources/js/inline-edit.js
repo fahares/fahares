@@ -2,6 +2,7 @@
 // name and biography, a subject's name, a source entry's text. Each ✎ (<x-edit.pencil>) dispatches `edit-inline` with
 // its editor (App\Support\EditMode::editor); the values go to admin.inline.update, the block around the ✎ is put back
 // from the page as the server now renders it, and «بازگردانی» takes the edit back for a while.
+import { t } from './i18n';
 const UNDO_SHOWN_MS = 20000;
 
 export default (config) => ({
@@ -73,9 +74,9 @@ export default (config) => ({
             }
             this.errors = res.status === 422 && data.errors
                 ? Object.fromEntries(Object.entries(data.errors).map(([k, v]) => [k.replace(/^values\./, ''), v[0]]))
-                : { form: data.message || 'ویرایش با خطا روبه‌رو شد.' };
+                : { form: data.message || t('ویرایش با خطا روبه‌رو شد.') };
         } catch (e) {
-            this.errors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
+            this.errors = { form: t('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') };
         }
         this.saving = false;
     },
@@ -148,10 +149,10 @@ export default (config) => ({
                 await this.refresh(key);
                 this.undo = { id: null, key, label, undone: true };
             } else {
-                this.undo = { ...this.undo, error: data.message || 'بازگردانی انجام نشد.' };
+                this.undo = { ...this.undo, error: data.message || t('بازگردانی انجام نشد.') };
             }
         } catch (e) {
-            this.undo = { ...this.undo, error: 'ارتباط با سرور برقرار نشد.' };
+            this.undo = { ...this.undo, error: t('ارتباط با سرور برقرار نشد.') };
         }
         this.undoBusy = false;
         this.undoTimer = setTimeout(() => { this.undo = null; }, UNDO_SHOWN_MS);

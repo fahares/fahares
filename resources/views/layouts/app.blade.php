@@ -60,6 +60,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700{!! $localeFont ? '&family=' . e($localeFont['google']) : '' !!}&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
+    @if($jsStrings = \App\Support\JsStrings::table())
+        {{-- the scripts' text and digits in the page's language (resources/js/i18n.js) --}}
+        <script>window.faharesI18n = @json($jsStrings, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);</script>
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
@@ -465,6 +469,7 @@
                         <li><a href="{{ route('lists.index') }}" class="hover:text-amber-100 transition">{{ __('فهرست‌های پژوهشگران') }}</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">{{ __('درباره فهارس') }}</a></li>
                         <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">{{ __('سپاس‌گزاری') }}</a></li>
+                        <li><a href="{{ route('guide.contribute') }}" class="hover:text-amber-100 transition">{{ __('راهنمای مشارکت') }}</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">{{ __('تماس با ما') }}</a></li>
                         <li x-data><button type="button" @click="$dispatch('open-feedback')" class="hover:text-amber-100 transition cursor-pointer text-right">{{ __('گزارش اشکال یا پیشنهاد') }}</button></li>
                     </ul>

@@ -11,7 +11,7 @@
         <a href="{{ route('contribute.index') }}" class="hover:text-cinnabar">{{ __(config('contributions.review_title')) }}</a>
     </p>
     <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-        <h1 class="font-naskh text-xl sm:text-2xl font-bold text-ink leading-relaxed m-0">{{ $queue->title() }}</h1>
+        <h1 class="font-naskh text-xl sm:text-2xl font-bold text-ink leading-relaxed m-0">{{ __($queue->title()) }}</h1>
         <p class="text-xs text-muted m-0 tabular-nums">
             {!! trans_choice(':count مورد مانده', $waiting, ['count' => '<b class="text-cinnabar">' . e(Num::num($waiting)) . '</b>']) !!}
             @if($mine)

@@ -42,12 +42,12 @@ final class SuggestionInput
     public static function messages(): array
     {
         return [
-            'suggested_value.required' => 'متن پیشنهاد را وارد کنید.',
-            'suggested_value.required_if' => 'متن پیشنهاد را وارد کنید.',
-            'files.max' => 'حداکثر ' . NoteTypes::MAX_FILES . ' تصویر می‌توانید بارگذاری کنید.',
-            'files.*.image' => 'فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.',
-            'files.*.mimes' => 'فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.',
-            'files.*.max' => 'حجم هر تصویر حداکثر ۲ مگابایت است.',
+            'suggested_value.required' => __('متن پیشنهاد را وارد کنید.'),
+            'suggested_value.required_if' => __('متن پیشنهاد را وارد کنید.'),
+            'files.max' => __('حداکثر :count تصویر می‌توانید بارگذاری کنید.', ['count' => \App\Support\Num::num(NoteTypes::MAX_FILES)]),
+            'files.*.image' => __('فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.'),
+            'files.*.mimes' => __('فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.'),
+            'files.*.max' => __('حجم هر تصویر حداکثر ۲ مگابایت است.'),
         ];
     }
 
@@ -62,7 +62,7 @@ final class SuggestionInput
             // an address field must be one of this record's own: its reference, or a page its bibliography cites
             $field = SuggestionRegistry::fieldOf($record, $validated['field_name'] ?? null);
             if (! $field) {
-                throw ValidationException::withMessages(['field_name' => 'این فیلد برای پیشنهاد اصلاح تعریف نشده است.']);
+                throw ValidationException::withMessages(['field_name' => __('این فیلد برای پیشنهاد اصلاح تعریف نشده است.')]);
             }
             $fieldValue = SuggestionRegistry::submittedValue($field, $validated['suggested_value'] ?? '');
             self::requireCitation($validated);
@@ -103,7 +103,7 @@ final class SuggestionInput
         $type = SuggestionRegistry::typeKey($record::class);
         $noteType = $validated['field_name'] ?? null;
         if (! NoteTypes::allowed($type, $noteType)) {
-            throw ValidationException::withMessages(['field_name' => 'این نوع یادداشت برای این رکورد تعریف نشده است.']);
+            throw ValidationException::withMessages(['field_name' => __('این نوع یادداشت برای این رکورد تعریف نشده است.')]);
         }
         $values = NoteTypes::clean($noteType, (array) ($validated['note'] ?? []), $hasFiles);
 
@@ -126,7 +126,7 @@ final class SuggestionInput
     private static function requireCitation(array $validated): void
     {
         if (mb_strlen(trim($validated['rationale_citation'] ?? '')) < 5) {
-            throw ValidationException::withMessages(['rationale_citation' => 'مستند یا منبع پیشنهاد را بنویسید (دست‌کم ۵ نویسه).']);
+            throw ValidationException::withMessages(['rationale_citation' => __('مستند یا منبع پیشنهاد را بنویسید (دست‌کم ۵ نویسه).')]);
         }
     }
 }

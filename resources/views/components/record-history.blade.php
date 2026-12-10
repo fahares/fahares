@@ -20,11 +20,16 @@
                         ? '<a href="' . e($url) . '" class="' . $class . '">' . e($label) . '</a>'
                         : '<span class="' . $class . '">' . e($label) . '</span>';
                     // a reading a merge kept has no submitter: the sentence names the catalogue itself (step 14.74)
-                    $sentence = ($machine ? '' : e($c['kind'] === 'staff' ? __('به دست') . ' ' : __('به پیشنهاد') . ' ')
-                        . $link($c['name'], $c['url'], $c['url'] ? 'font-bold text-ink hover:text-cinnabar' : ($c['kind'] === 'credited' ? 'font-bold text-ink' : 'font-bold text-muted')) . '، ')
-                        . collect($item['line'])->map(fn ($part) => is_array($part)
-                            ? $link($part['label'], $part['url'], $part['url'] ? 'font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition' : 'font-semibold')
-                            : e($part))->implode('');
+                    $name = $link($c['name'], $c['url'], $c['url'] ? 'font-bold text-ink hover:text-cinnabar' : ($c['kind'] === 'credited' ? 'font-bold text-ink' : 'font-bold text-muted'));
+                    $line = collect($item['line'])->map(fn ($part) => is_array($part)
+                        ? $link($part['label'], $part['url'], $part['url'] ? 'font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition' : 'font-semibold')
+                        : e($part))->implode('');
+                    // one key for the whole sentence; both values are escaped above
+                    $sentence = match (true) {
+                        $machine => $line,
+                        $c['kind'] === 'staff' => __('به دست :name، :line', ['name' => $name, 'line' => $line]),
+                        default => __('به پیشنهاد :name، :line', ['name' => $name, 'line' => $line]),
+                    };
                 @endphp
                 <div class="min-w-0 break-words">
                     <p class="m-0">{!! $sentence !!}</p>

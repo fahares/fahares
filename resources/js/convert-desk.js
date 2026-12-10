@@ -1,5 +1,6 @@
 // The reviewer's "convert to another suggestion" form: kind, field, note-type and relation choices follow the target
 // record, all from SuggestionRegistry; a named record brings its own address fields from the server (backlog item 68)
+import { t } from './i18n';
 export default (setup) => ({
     ...setup,
     targetResults: [],
@@ -47,10 +48,10 @@ export default (setup) => ({
     },
 
     get valueLabel() {
-        if (this.kind === 'relation') return this.relation && this.relation.needs_text ? 'متن لازم این رابطه (نام دیگر، نام تازه، بخش‌های جداشدنی):' : 'توضیح (اختیاری):';
-        if (this.kind === 'feedback') return 'متن بازخورد:';
-        if (this.kind === 'general') return 'متن پیشنهاد:';
-        return 'مقدار پیشنهادی (به شکل استاندارد):';
+        if (this.kind === 'relation') return this.relation && this.relation.needs_text ? t('متن لازم این رابطه (نام دیگر، نام تازه، بخش‌های جداشدنی):') : t('توضیح (اختیاری):');
+        if (this.kind === 'feedback') return t('متن بازخورد:');
+        if (this.kind === 'general') return t('متن پیشنهاد:');
+        return t('مقدار پیشنهادی (به شکل استاندارد):');
     },
 
     // The fields of the named record, its address in each source included; the type's fixed list until then
