@@ -18287,6 +18287,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - repository 2022، `eyes`، `ps-gaza-eyes-on-heritage`: ۴۲ نسخه. ۲ ردیف عنوان دارد و تصمیمی ندارد (`overrides-eyes.tsv` تنها سرسطر دارد). `--undo` آثار را از ۹۲٬۲۲۹ به ۹۲٬۲۰۲ برگرداند.
 - **ابزار تمرین:** اسکریپت `rehearse.sh <name> <slug>` در scratchpad هر بار همان شش اجرا و وارسی صفحه‌ها را انجام داد.
 - **تولید:** پس از `markaz`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{saeedabad,hikmah,eyes}.json`.
+- **اجرای تولید (۲۰ آذر ۱۴۰۵، `markaz` تا `eyes`):** پشتیبان `~/backups/before_step14_629_vhmml_20261210_2359.sql.gz` روی fahares-server است: ۴۸۱٬۴۱۰٬۹۰۳ بایت، md5 `468cc63b0c78d0ab0c26804944221465`، با ۹۵ جدول و «Dump completed».
+  - هر چهار پرونده میان ۰۰:۰۰ و ۰۰:۰۹ با exit 0 وارد شدند. شمارها: آثار ۹۲٬۲۲۹ و کتابخانه‌ها ۴۵۲.
 
 ### گام ۱۴.۶۳۱: `Contributions::withMergeLogs`، `merges:lost-values --queue` و `admin.person-reviews.unmerge`
 - **`Contributions::withMergeLogs`:** لاگ‌های `merge` رکورد را می‌خواند، به جز برگردانده‌شده‌ها، و لاگ‌های `update` که `new_values.merge_log_id` دارند. فرزندها از این‌ها ساخته می‌شوند:
