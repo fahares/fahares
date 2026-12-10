@@ -18075,6 +18075,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
 - **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
 - **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
+- **اجرای تولید (۱۹ آذر ۱۴۰۵):**
+  - **پشتیبان کامل:** با `ssh fahares-server` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`)، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_611_review_decisions_20261210_2127.sql.gz`. حجم ۴۸۰٬۲۶۳٬۱۲۳ بایت، `gzip -t` درست، سرخط `Database: default`، خط پایانی «Dump completed»، md5 `1d66fa0030826cdc16ed052c64c9702f`. روی میزبان می‌ماند.
+  - **اجرا:** `prod-run --wait` پس از واردکردن نسخه‌های vHMML نشست دیگر. `--dry-run` و اجرای اصلی هر دو: `FieldSuggestion rejected → reject: 27`، `PersonReview merged → approve: 2`، یعنی ۲۹ ردیف.
+  - **وارسی:** ۲۹ ردیف `new_values->backfilled` در لاگ هست و ۲۷ ردیف `reject`. برگرداندن: حذف ردیف‌هایی که `new_values->backfilled = true` دارند.
 
 ### گام ۱۴.۶۱۲: شکل‌های ارجاع فهرست دامغان و نام‌های منزوی در فهرست گلپایگانی
 - **داده:** [citation_forms_damghan_golpaygani_step14_612.php](../database/data/citation_forms_damghan_golpaygani_step14_612.php) این کارها را می‌کند:
