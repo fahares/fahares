@@ -61,6 +61,48 @@
     </form>
 </x-ui.card>
 
+{{-- The user's own exceptions to their role (backlog item 84) --}}
+@can('roles.manage')
+    <x-ui.card class="max-w-2xl mt-5 space-y-3 text-[13px]" data-user-permissions>
+        <h2 class="rubric text-base">دسترسی ویژه، جدا از نقش</h2>
+        @if($user->role === \App\Auth\Permissions::SUPER_ROLE)
+            <p class="text-xs text-muted">مدیر کل همۀ دسترسی‌ها را دارد و دسترسی ویژه نمی‌گیرد.</p>
+        @elseif($user->id === auth()->id())
+            <p class="text-xs text-muted">دسترسی‌های حساب خودتان را نمی‌توانید تغییر دهید.</p>
+        @else
+            @php
+                $own = $user->permissionExceptions();
+                $mayChange = fn (string $key) => auth()->user()->isAdmin() || auth()->user()->hasPermission($key);
+            @endphp
+            <p class="text-xs text-muted">هر بخش را می‌توان جدا از نقش «{{ \App\Models\Role::options()[$user->role] ?? $user->role }}» به این کاربر داد یا از او گرفت. برای رسیدن به پنل، «{{ \App\Auth\Permissions::label('panel.access') }}» هم باید داده شود. هر تغییر در لاگ ممیزی ثبت می‌شود و به کاربر و مدیران خبر داده می‌شود.@unless(auth()->user()->isAdmin()) بخشی را که خودتان ندارید، نمی‌توانید تغییر دهید.@endunless</p>
+            <form action="{{ route('admin.users.permissions', $user) }}" method="POST" class="space-y-4">
+                @csrf
+                @method('PUT')
+                @foreach(\App\Auth\Permissions::grouped() as $group => $items)
+                    <fieldset class="space-y-1">
+                        <legend class="text-xs font-bold text-muted mb-1">{{ $group }}</legend>
+                        @foreach($items as $key => $p)
+                            @php
+                                $byRole = \App\Auth\Permissions::allows($user->role, $key);
+                                $state = array_key_exists($key, $own) ? ($own[$key] ? 'grant' : 'deny') : 'role';
+                            @endphp
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 py-1 border-b border-line last:border-0 {{ $state !== 'role' ? 'bg-cinnabar/5' : '' }}">
+                                <span class="min-w-0 flex-1"><b>{{ $p['label'] }}</b> <span class="text-xs text-muted">{{ $p['description'] }}</span></span>
+                                <select name="permissions[{{ $key }}]" class="admin-field text-xs" @disabled(! $mayChange($key)) data-permission="{{ $key }}">
+                                    <option value="role" @selected($state === 'role')>طبق نقش ({{ $byRole ? 'دارد' : 'ندارد' }})</option>
+                                    <option value="grant" @selected($state === 'grant') @disabled($byRole && $state !== 'grant')>داده شده</option>
+                                    <option value="deny" @selected($state === 'deny') @disabled(! $byRole && $state !== 'deny')>گرفته شده</option>
+                                </select>
+                            </div>
+                        @endforeach
+                    </fieldset>
+                @endforeach
+                <x-ui.btn type="submit" variant="primary" size="sm">ذخیرۀ دسترسی‌ها</x-ui.btn>
+            </form>
+        @endif
+    </x-ui.card>
+@endcan
+
 {{-- The user's recent searches, when they keep their history (backlog item 83) --}}
 @can('search.stats')
     @php $searches = $user->search_history ? \App\Models\SearchLog::where('user_id', $user->id)->latest('id')->limit(30)->get() : collect(); @endphp

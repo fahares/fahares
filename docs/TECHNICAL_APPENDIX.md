@@ -17990,3 +17990,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
 - **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
+### گام ۱۴.۶۰۸: جدول `user_permissions` و `User::hasPermission`
+- **migration ‏`2026_12_10_500001`:** جدول `user_permissions`، با ستون‌های `user_id` (حذف آبشاری)، `permission`، `granted` (بولی) و `granted_by`، و یکتا بر `user_id` و `permission`.
+- **`User::hasPermission($key)`:** برای کاربری که مدیر کل نیست، اگر `permissionExceptions()` کلید را داشته باشد همان را برمی‌گرداند. وگرنه `Permissions::allows($role, $key)` را می‌خواند. ‏`permissionExceptions()` یک بار برای هر نمونۀ مدل خوانده می‌شود. ‏`Gate::before` و اعلان‌هایی که با `permission` تعریف شده‌اند از همین راه می‌گذرند.
+- **`Permissions::saveExceptions($user, $states, $by)`:** `$states` برای هر کلید یکی از `role`، `grant` و `deny` است. حالتی که با نقش برابر است ذخیره نمی‌شود. خروجی `granted`، `denied` و `cleared` است.
+- **`PUT /admin/users/{user}/permissions`** (`admin.users.permissions`، با `can:roles.manage`):
+  - مدیر کل و حساب خود را رد می‌کند.
+  - برای کسی که مدیر کل نیست، کلیدهایی را که خودش ندارد به حالت پیشین برمی‌گرداند.
+  - ردیف `update` در `audit_logs` می‌نویسد، با `old_values.permissions` و `new_values.permissions`.
+  - `UserNotices::permissionsChanged()` خبر می‌دهد: `user.role_changed` به مدیران و `account.role` به خود کاربر.
+- **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
+- **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).
