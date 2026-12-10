@@ -18307,28 +18307,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`PersonReviewController::unmerge`:** با `structure.split` و `audit.rollback`. لاگ‌های پرکردن همان ادغام را از تازه به کهنه `undo` می‌کند، بعد خود ادغام را، و مورد را `split` می‌بندد.
 - **آزمون:** دو آزمون تازه در `MergeLeftoversTest`.
 
-### گام ۱۴.۶۳۳: vHMML، چهار کتابخانۀ پاکستان
-- **کتابخانه‌ها:** این چهار کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
-  - repository 1567، `anvar`، `pk-lahore-muhammad-anvar-library`: ۱۴ عنوان، بی تصمیم. آثار از ۹۲٬۲۲۹ به ۹۲٬۲۶۴ رسید.
-  - repository 1566، `itq`، `pk-rawalpindi-idara-talimat-quraniya`: ۲۲ عنوان و یک تصمیم. آثار به ۹۲٬۳۲۵ رسید.
-  - repository 1563، `faisalabad`، `pk-faisalabad-dar-ut-tasnif`: ۱۹ عنوان و یک تصمیم. آثار به ۹۲٬۳۸۷ رسید.
-  - repository 1177، `anjuman`، `pk-karachi-anjuman-taraqqi-urdu`: ۲ عنوان و ۳ تصمیم. آثار به ۹۲٬۴۵۸ و کتابخانه‌ها به ۴۵۶ رسید.
-- **ابزار:** `review.sh <name> <slug>` در scratchpad ساخت، کلیدها، مؤلفان دیگر و عنوان‌های نزدیک را یک‌جا چاپ می‌کند.
-- **تولید:** پس از `eyes`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{anvar,itq,faisalabad,anjuman}.json`.
-
-### گام ۱۴.۶۳۶: vHMML، سه کتابخانۀ هند
-- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
-  - repository 1384، `umdat`، `in-lucknow-umdat-ul-ulama`: یک عنوان و یک تصمیم. آثار از ۹۲٬۴۵۸ به ۹۲٬۴۹۹ رسید.
-  - repository 1383، `faarl`، `in-delhi-fakhruddin-ali-ahmed-library`: ۸ عنوان و ۱۰ تصمیم. آثار به ۹۲٬۵۴۵ رسید.
-  - repository 1680، `malaibar`، `in-kaithappoyil-malaibar-foundation`: ۱۷ عنوان، بی تصمیم. آثار به ۹۲٬۵۷۳ و کتابخانه‌ها به ۴۵۹ رسید.
-- **تولید:** پس از `anjuman`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{umdat,faarl,malaibar}.json`.
-
-### گام ۱۴.۶۳۹: vHMML، فرانکفورت، لینچی و گلبنکیان
-- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
-  - repository 1106، `frankfurt`، `de-frankfurt-university-library`: ۱۸ عنوان و ۲ تصمیم. آثار از ۹۲٬۵۷۳ به ۹۲٬۶۰۷ رسید.
-  - repository 511، `lincei`، `it-rome-lincei-corsiniana`: ۳۴ عنوان («[اثری ناشناخته]») و یک تصمیم. آثار به ۹۲٬۶۶۳ رسید.
-  - repository 247، `gulbenkian`، `pt-lisbon-gulbenkian-museum`: ۵ عنوان و ۳ تصمیم. آثار به ۹۲٬۶۷۱ و کتابخانه‌ها به ۴۶۲ رسید.
-- **تولید:** پس از `malaibar`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{frankfurt,lincei,gulbenkian}.json`.
 ### گام ۱۴.۶۳۲: جدول `translations` و واژگان
 
 - **جدول:** `translatable_type`، `translatable_id`، `field`، `locale`، `value`، `updated_by`؛ یکتا روی چهارتای نخست. زبان تازه migration نمی‌خواهد.
@@ -18338,6 +18316,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کش‌ها:** هیچ کلیدی زبان نگرفت؛ دادۀ خام کش می‌شود و پس از خواندن ترجمه می‌شود (`Insights::localized` و `Insights::spoken`، `SourceController::libraries`).
 - **پنل:** `Admin\TranslationController` (`index`، `update`)؛ «ناقص» یعنی نه ترجمۀ نوشته‌شده و نه پیش‌نویس واژگان.
 - **آزمون:** `VocabularyTranslationsTest` (ترتیب سه‌گانه، یک پرس‌وجو برای یک فهرست، نویسه‌های پروندۀ واژگان، صفحۀ پنل).
+
+### گام ۱۴.۶۳۳: vHMML، چهار کتابخانۀ پاکستان
+- **کتابخانه‌ها:** این چهار کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 1567، `anvar`، `pk-lahore-muhammad-anvar-library`: ۱۴ عنوان، بی تصمیم. آثار از ۹۲٬۲۲۹ به ۹۲٬۲۶۴ رسید.
+  - repository 1566، `itq`، `pk-rawalpindi-idara-talimat-quraniya`: ۲۲ عنوان و یک تصمیم. آثار به ۹۲٬۳۲۵ رسید.
+  - repository 1563، `faisalabad`، `pk-faisalabad-dar-ut-tasnif`: ۱۹ عنوان و یک تصمیم. آثار به ۹۲٬۳۸۷ رسید.
+  - repository 1177، `anjuman`، `pk-karachi-anjuman-taraqqi-urdu`: ۲ عنوان و ۳ تصمیم. آثار به ۹۲٬۴۵۸ و کتابخانه‌ها به ۴۵۶ رسید.
+- **ابزار:** `review.sh <name> <slug>` در scratchpad ساخت، کلیدها، مؤلفان دیگر و عنوان‌های نزدیک را یک‌جا چاپ می‌کند.
+- **تولید:** پس از `eyes`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{anvar,itq,faisalabad,anjuman}.json`.
 
 ### گام ۱۴.۶۳۴: زبان محتوای ویرایشی
 
@@ -18356,6 +18343,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کد:** کد تازه‌ای ندارد.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_monzavi_reads_the_history_of_tazkiras_page_before_volume`.
 
+### گام ۱۴.۶۳۶: vHMML، سه کتابخانۀ هند
+- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 1384، `umdat`، `in-lucknow-umdat-ul-ulama`: یک عنوان و یک تصمیم. آثار از ۹۲٬۴۵۸ به ۹۲٬۴۹۹ رسید.
+  - repository 1383، `faarl`، `in-delhi-fakhruddin-ali-ahmed-library`: ۸ عنوان و ۱۰ تصمیم. آثار به ۹۲٬۵۴۵ رسید.
+  - repository 1680، `malaibar`، `in-kaithappoyil-malaibar-foundation`: ۱۷ عنوان، بی تصمیم. آثار به ۹۲٬۵۷۳ و کتابخانه‌ها به ۴۵۹ رسید.
+- **تولید:** پس از `anjuman`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{umdat,faarl,malaibar}.json`.
+
 ### گام ۱۴.۶۳۷: placeholder کادر جست‌وجوی خانه
 
 - **`home.blade.php`:** `x-data` زبانه‌ها `placeholders` را با `@js([...])` می‌گیرد (چهار کلید `__()`)؛ کادر `:placeholder="placeholders[activeTab]"` دارد و `placeholder` ثابتش عبارت زبانۀ `works` است.
@@ -18368,3 +18362,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبانه‌ها:** ظرف `flex flex-wrap gap-x-1 gap-y-1.5 sm:gap-2`؛ «دامنه:» `w-full sm:w-auto`؛ هر زبانه `px-2.5 sm:px-3 whitespace-nowrap`.
 - **کادر:** `pr-10 sm:pr-12 pl-14 sm:pl-28`؛ ذره‌بین `right-3.5 sm:right-4` و `pointer-events-none`؛ دکمه `px-3.5 sm:px-5` با `aria-label`، نوشتۀ `hidden sm:inline` و پیکان `sm:hidden`.
 - **سنجش در ۳۷۵ پیکسل:** `scrollWidth` برابر ۳۷۵؛ هر پنج زبانه ۲۴ پیکسل بلندی دارد (یک خط)، با شمارش‌ها در دو ردیف؛ placeholder ۱۷۸ پیکسل در جای ۱۹۵ پیکسلی.
+
+### گام ۱۴.۶۳۹: vHMML، فرانکفورت، لینچی و گلبنکیان
+- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 1106، `frankfurt`، `de-frankfurt-university-library`: ۱۸ عنوان و ۲ تصمیم. آثار از ۹۲٬۵۷۳ به ۹۲٬۶۰۷ رسید.
+  - repository 511، `lincei`، `it-rome-lincei-corsiniana`: ۳۴ عنوان («[اثری ناشناخته]») و یک تصمیم. آثار به ۹۲٬۶۶۳ رسید.
+  - repository 247، `gulbenkian`، `pt-lisbon-gulbenkian-museum`: ۵ عنوان و ۳ تصمیم. آثار به ۹۲٬۶۷۱ و کتابخانه‌ها به ۴۶۲ رسید.
+- **تولید:** پس از `malaibar`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{frankfurt,lincei,gulbenkian}.json`.
