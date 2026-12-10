@@ -18369,3 +18369,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - repository 511، `lincei`، `it-rome-lincei-corsiniana`: ۳۴ عنوان («[اثری ناشناخته]») و یک تصمیم. آثار به ۹۲٬۶۶۳ رسید.
   - repository 247، `gulbenkian`، `pt-lisbon-gulbenkian-museum`: ۵ عنوان و ۳ تصمیم. آثار به ۹۲٬۶۷۱ و کتابخانه‌ها به ۴۶۲ رسید.
 - **تولید:** پس از `malaibar`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{frankfurt,lincei,gulbenkian}.json`.
+- **اجرای تولید (۲۰ آذر ۱۴۰۵، `anvar` تا `gulbenkian`):** پشتیبان `~/backups/before_step14_633_vhmml_20261211_0155.sql.gz` روی fahares-server است: ۴۸۰٬۵۷۳٬۳۵۵ بایت، md5 `2adfe3879a426b9eae5ce62f78cb4d32`، با ۹۵ جدول و «Dump completed».
+  - پرونده‌ها از ۰۱:۵۸ تا ۰۲:۱۶ وارد شدند. `prod-run` دو بار با «an artisan run without the lock is still going» (`fahares:flush-page-views`) ایستاد. اجرای خشک نشان داد که چیزی نیمه‌کاره نمانده بود.
+  - شمارها: آثار ۹۲٬۶۷۱ و کتابخانه‌ها ۴۶۲.
