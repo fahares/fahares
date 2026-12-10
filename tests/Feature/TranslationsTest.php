@@ -240,6 +240,40 @@ class TranslationsTest extends TestCase
             ->assertSee('family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn', false);
     }
 
+    /** Step 14.604: a text in a language the page's readers are not taken to read carries it, and its heading says so */
+    public function test_data_of_another_language_carries_its_language(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+
+        $this->assertSame('', \App\Support\DataLang::attr('fa'));
+        $this->assertSame(' lang="ar"', \App\Support\DataLang::attr('ar'));
+        $this->assertNull(\App\Support\DataLang::label('ar'), 'a Persian reader reads Arabic without a note');
+
+        app()->setLocale('ar');
+        $this->assertSame(' lang="fa"', \App\Support\DataLang::attr('fa'));
+        $this->assertSame('', \App\Support\DataLang::attr('ar'));
+        $this->assertSame('النص بالفارسية', \App\Support\DataLang::label('fa'));
+        $this->assertNull(\App\Support\DataLang::label('en'));
+        $this->assertNull(\App\Support\DataLang::label(null));
+        app()->setLocale('fa');
+
+        $work = \App\Models\Work::create(['primary_title' => 'اثر آزمون زبان داده', 'clean_title' => 'اثر آزمون زبان داده', 'slug' => 'dl-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'description' => 'رساله‌ای است در آداب کتابت.']);
+        $key = rawurlencode($work->getRouteKey());
+        $this->get('/works/' . $key)->assertOk()->assertSee('رساله‌ای است در آداب کتابت.')
+            ->assertDontSee('data-text-language', false)->assertDontSee('max-w-[72ch]" lang=', false);
+        $this->get('/ar/works/' . $key)->assertOk()->assertSee('max-w-[72ch]" lang="fa">', false)
+            ->assertSee('data-text-language>النص بالفارسية</span>', false);
+
+        $source = \App\Models\Source::create(['code' => 'lang-test', 'kind' => \App\Models\Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرس الاختبار', 'language' => 'ar']);
+        // a record of another catalogue has no Fankha entry: its entry there says the language
+        $work->sourceEntries()->delete();
+        $work->sourceEntries()->create(['source_id' => $source->id, 'role' => 'entry', 'origin' => 'catalogue']);
+        $this->assertSame('ar', $work->fresh()->sources()->language());
+        $this->get('/ar/works/' . $key)->assertOk()->assertDontSee('data-text-language', false)->assertDontSee('max-w-[72ch]" lang=', false);
+        $this->get('/works/' . $key)->assertOk()->assertSee('max-w-[72ch]" lang="ar">', false)->assertDontSee('data-text-language', false);
+    }
+
     public function test_the_statistics_sources_and_journal_pages_are_arabic_under_the_prefix(): void
     {
         config(['locales.supported.ar.status' => 'public']);

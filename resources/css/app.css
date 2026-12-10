@@ -194,8 +194,12 @@ body {
 }
 
 /* Persian text on a page of another language keeps the Persian font (config/locales.php gives a language its own) */
-html:not([lang="fa"]) [lang="fa"] {
-    font-family: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+@layer base {
+    /* in the base layer and without weight, so that a font class on the element (font-lotus, font-naskh) still wins */
+    :where(html:not([lang="fa"]) [lang="fa"]) {
+        --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+        font-family: var(--font-sans);
+    }
 }
 
 /* Decorative Manuscript borders */
