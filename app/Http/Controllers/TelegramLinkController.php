@@ -33,7 +33,7 @@ class TelegramLinkController extends Controller
         }
         $user->forceFill(['telegram_chat_id' => null])->save();
 
-        return back()->with('success', 'اتصال تلگرام برداشته شد.');
+        return back()->with('success', __('اتصال تلگرام برداشته شد.'));
     }
 
     public function webhook(Request $request)

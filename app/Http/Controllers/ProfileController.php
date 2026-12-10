@@ -23,7 +23,7 @@ class ProfileController extends Controller
     {
         $request->user()->update($this->validated($request, withAffiliation: true));
 
-        return back()->with('success', 'مشخصات شما ذخیره شد.');
+        return back()->with('success', __('مشخصات شما ذخیره شد.'));
     }
 
     /** «نامم همین بماند» on the bar that asks for a Persian name, e.g. for a scholar outside Iran */
@@ -31,7 +31,7 @@ class ProfileController extends Controller
     {
         $request->user()->forceFill(['name_kept_at' => now()])->save();
 
-        return back()->with('success', 'نام شما همین‌گونه می‌ماند. هر وقت خواستید، آن را در «حساب من» تغییر دهید.');
+        return back()->with('success', __('نام شما همین‌گونه می‌ماند. هر وقت خواستید، آن را در «حساب من» تغییر دهید.'));
     }
 
     /**
@@ -47,7 +47,7 @@ class ProfileController extends Controller
             SearchLog::where('user_id', $user->id)->update(['user_id' => null]);
         }
 
-        return back()->with('success', $on ? 'سابقۀ جست‌وجوی شما از این پس با حسابتان نگه داشته می‌شود.' : 'سابقۀ جست‌وجوی شما دیگر با حسابتان نگه داشته نمی‌شود و سابقۀ پیشین هم از حسابتان جدا شد.');
+        return back()->with('success', __($on ? 'سابقۀ جست‌وجوی شما از این پس با حسابتان نگه داشته می‌شود.' : 'سابقۀ جست‌وجوی شما دیگر با حسابتان نگه داشته نمی‌شود و سابقۀ پیشین هم از حسابتان جدا شد.'));
     }
 
     /** Shown once, after a first Google sign-in with a Latin name; may be skipped. */
@@ -64,7 +64,7 @@ class ProfileController extends Controller
         }
 
         return redirect()->intended($user->canAccessAdmin() ? route('admin.dashboard') : route('home'))
-            ->with('success', "{$user->name}، به فهارس خوش آمدید.");
+            ->with('success', __(':name، به فهارس خوش آمدید.', ['name' => $user->name]));
     }
 
     private function validated(Request $request, bool $withAffiliation): array
@@ -73,7 +73,7 @@ class ProfileController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'affiliation' => $withAffiliation ? ['nullable', 'string', 'max:255'] : null,
             'phone' => ['nullable', 'string', 'max:40', Phone::rule()],
-        ]), ['name.required' => 'نام و نام خانوادگی الزامی است.']);
+        ]), ['name.required' => __('نام و نام خانوادگی الزامی است.')]);
         $validated['phone'] = Phone::normalize($validated['phone'] ?? null);
 
         return $validated;
@@ -89,13 +89,13 @@ class ProfileController extends Controller
             return back()->withErrors(['avatar' => $e->getMessage()]);
         }
 
-        return back()->with('success', 'تصویر شما ذخیره شد.');
+        return back()->with('success', __('تصویر شما ذخیره شد.'));
     }
 
     public function destroyAvatar(Request $request)
     {
         UserAvatar::remove($request->user());
 
-        return back()->with('success', 'تصویر برداشته شد و حرف نخست نام شما به‌جای آن نمایش داده می‌شود.');
+        return back()->with('success', __('تصویر برداشته شد و حرف نخست نام شما به‌جای آن نمایش داده می‌شود.'));
     }
 }

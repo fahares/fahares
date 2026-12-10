@@ -36,13 +36,13 @@ class RegisterController extends Controller
             'affiliation' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:40', Phone::rule()],
         ], [
-            'name.required' => 'نام و نام خانوادگی الزامی است.',
-            'email.required' => 'نشانی رایانامه الزامی است.',
-            'email.email' => 'فرمت نشانی رایانامه نامعتبر است.',
-            'email.unique' => 'این نشانی رایانامه پیش‌تر در سامانه ثبت شده است.',
-            'password.required' => 'گذرواژه الزامی است.',
-            'password.min' => 'طول گذرواژه باید حداقل ۸ نویسه باشد.',
-            'password.confirmed' => 'تکرار گذرواژه با گذرواژه اصلی همخوانی ندارد.',
+            'name.required' => __('نام و نام خانوادگی الزامی است.'),
+            'email.required' => __('نشانی رایانامه الزامی است.'),
+            'email.email' => __('فرمت نشانی رایانامه نامعتبر است.'),
+            'email.unique' => __('این نشانی رایانامه پیش‌تر در سامانه ثبت شده است.'),
+            'password.required' => __('گذرواژه الزامی است.'),
+            'password.min' => __('طول گذرواژه باید حداقل ۸ نویسه باشد.'),
+            'password.confirmed' => __('تکرار گذرواژه با گذرواژه اصلی همخوانی ندارد.'),
         ]);
 
         $user = User::create([
@@ -61,7 +61,7 @@ class RegisterController extends Controller
         $request->session()->regenerate();
         IntendedUrl::remember($request);
 
-        $request->session()->flash('success', "ثبت‌نام با موفقیت انجام شد. پژوهشگر گرامی {$user->name}، به پایگاه فهارس خوش آمدید. پیوند تأیید ایمیل به {$user->email} فرستاده شد؛ پس از تأیید آن، نام شما کنار اصلاحاتتان منتشر می‌شود.");
+        $request->session()->flash('success', __('ثبت‌نام با موفقیت انجام شد. پژوهشگر گرامی :name، به پایگاه فهارس خوش آمدید. پیوند تأیید ایمیل به :email فرستاده شد؛ پس از تأیید آن، نام شما کنار اصلاحاتتان منتشر می‌شود.', ['name' => $user->name, 'email' => $user->email]));
         $target = redirect()->intended(route('home'));
 
         // The sign-in dialog of the suggestion desk posts here with fetch. It sends the waiting suggestion at once with

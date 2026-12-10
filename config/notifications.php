@@ -21,6 +21,7 @@
 */
 
 return [
+    // @i18n
     'channels' => [
         'database' => 'داخل سایت',
         'mail' => 'ایمیل',
@@ -29,6 +30,7 @@ return [
         'digest' => 'خلاصۀ روزانه',
     ],
 
+    // @i18n label
     'types' => [
         'suggestion.submitted' => [
             'label' => 'پیشنهاد اصلاحی تازه برای داوری',

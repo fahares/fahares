@@ -34,14 +34,14 @@ class MessagesController extends Controller
     public function reply(Request $request, MessageThread $thread)
     {
         $this->own($request, $thread);
-        abort_unless($thread->acceptsReplies(), 409, 'این گفت‌وگو بسته شده است.');
+        abort_unless($thread->acceptsReplies(), 409, __('این گفت‌وگو بسته شده است.'));
         $validated = $request->validate(['body' => 'required|string|max:' . Message::MAX_LENGTH, 'client_token' => 'nullable|string|max:80']);
 
         Conversations::userReply($thread, $validated['body'], 'site', $validated['client_token'] ?? null);
 
         return redirect()->route('my.messages.show', $thread)->with('success', $thread->suggestion?->status === 'pending'
-            ? 'پاسخ شما فرستاده شد و پیشنهاد به صف داوری برگشت.'
-            : 'پاسخ شما فرستاده شد.');
+            ? __('پاسخ شما فرستاده شد و پیشنهاد به صف داوری برگشت.')
+            : __('پاسخ شما فرستاده شد.'));
     }
 
     public function report(Request $request, MessageThread $thread)
@@ -49,7 +49,7 @@ class MessagesController extends Controller
         $this->own($request, $thread);
         Conversations::report($thread);
 
-        return back()->with('success', 'گزارش شما به مدیر کل فهارس رسید. ایمیل این نوع پیام را در تنظیمات اعلان هم می‌توانید خاموش کنید.');
+        return back()->with('success', __('گزارش شما به مدیر کل فهارس رسید. ایمیل این نوع پیام را در تنظیمات اعلان هم می‌توانید خاموش کنید.'));
     }
 
     /** Another user's thread is answered as missing, so its existence is not revealed */
