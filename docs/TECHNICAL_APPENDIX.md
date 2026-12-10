@@ -18059,3 +18059,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۵۱۸ به ۹۱٬۴۱۲ و کتابخانه‌ها را از ۴۴۵ به ۴۴۴ برگرداند. ورود دوباره یکسان بود.
   - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از میلی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-gaza.json`.
+
+### گام ۱۴.۶۱۹: vHMML، زاویۀ ازبکیۀ قدس
+- **کتابخانه:** repository 763، `uzbak`، با نام «زاویۀ ازبکیه» در قدس، فلسطین (`ps-jerusalem-zawiya-uzbakiyya`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `uzbak` را هم دارد.
+- **`latin-titles-uzbak-fa.tsv`:** ۱۵ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۹۹ نسخه موجود: ۵۷ با کلید Fihrist، ۱۸ با عنوان و مؤلف، ۱۳ تنها با عنوان، ۴ دستی و ۷ با روش‌های دیگر.
+  - ۱۳۳ نسخه تازه.
+- **`overrides-uzbak.tsv` (۶ تصمیم):** همه بی زیرعامل بازبینی شدند. «مختصر الوقایة» صدرالشریعه همان «النقایة» سایت ماند، و «نام حق» شرف‌الدین بخاری همان «مقدمة الصلاة» او.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۶۴۹ به ۹۱٬۵۱۸ و کتابخانه‌ها را از ۴۴۶ به ۴۴۵ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از غزه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-uzbak.json`.
