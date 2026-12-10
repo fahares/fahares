@@ -18156,6 +18156,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از میلی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-gaza.json`.
 
+### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
+
+- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
+- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
+- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
+- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
+- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
+- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
+- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
+- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
 ### گام ۱۴.۶۱۸: `volume_map` برای هر نام
 - **کد:**
   - `BibliographyLinks::link` نقشه‌ای را که کلیدهایش نام است (نه شمارۀ جلد) با `mapOfName()` برمی‌گزیند. آن تابع نامی را می‌جوید که آخر از همه پیش از عدد، در `self::$gap` آمده است. هم نام و هم آن متن با `tightKey` سنجیده می‌شوند.
@@ -18255,3 +18265,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
 - **کد:** کد تازه‌ای ندارد.
 
+### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
+- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
+- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
+- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
+- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
+- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
+
+### گام ۱۴.۶۲۷: جمله‌های `Contributions`
+
+- **`Contributions::sentence($translated, $parts)`:** رشتۀ ترجمه‌شده را در `:نام`ها می‌شکند و به جای هر نام تکه‌اش را می‌گذارد (رشته، پیوند `['label', 'url']` یا فهرستی از تکه‌ها)؛ خروجی همان فهرست تخت پیشین است. رشته را جای فراخوانی با `__('…')` صریح می‌دهد تا اسکنر کلید را ببیند.
+- **گونه‌ها با کلید کامل:** جابه‌جایی ۴ کلید (با و بی «از»، با و بی «به»)، شاخۀ عمومی ۸ کلید، خاستگاه ادغام ۴ کلید. `thisRecord()` عبارت کامل می‌دهد («این اثر»، «این نسخه»…).
+- **پیش‌بند «نسخۀ «x»،»** جدا ساخته و پیش از جمله گذاشته می‌شود (کلید `:type :record،`)، تا شمار کلیدها دو برابر نشود.
+- **`RecordRelations::displayOptions`:** پارامتر سوم `$chosenPhrase`، به جای `str_replace('انتخاب‌شده', 'زیر', …)` که ترجمه‌پذیر نبود.
+- **داده می‌ماند:** مقایسۀ `credit_name` با «فهرست …» و «همان نسخه»، و شمارۀ نسخه و نام کتابخانه (رقمشان دست نمی‌خورد).
