@@ -18326,12 +18326,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تلگرام و اعلان اعضا:** `AnnouncementTelegram::sync` و `SendAnnouncementNotice` اعلان زبان دیگر را رد می‌کنند؛ فرم پنل «فقط تلگرام» را با زبان غیرپیش‌فرض نمی‌پذیرد.
 - **صفحۀ نوشته:** `view()->share('localeAlternates', …)` نشانی نسخۀ هر زبان (یا فهرست نوشته‌های آن زبان) را می‌دهد؛ layout هنوز از آن استفاده نمی‌کند.
 
-### گام ۱۴.۶۳۷: placeholder کادر جست‌وجوی خانه
-
-- **`home.blade.php`:** `x-data` زبانه‌ها `placeholders` را با `@js([...])` می‌گیرد (چهار کلید `__()`)؛ کادر `:placeholder="placeholders[activeTab]"` دارد و `placeholder` ثابتش عبارت زبانۀ `works` است.
-- **فاصله‌ها:** کادر `pr-10 sm:pr-12 pl-14 sm:pl-28`، ذره‌بین `right-3.5 sm:right-4`، دکمه `px-3.5 sm:px-5` با `aria-label` و نوشتۀ `hidden sm:inline`، برگۀ جست‌وجو `px-3 sm:px-10`.
-- **سنجش در ۳۷۵ پیکسل (canvas `measureText` با فونت کادر):** جای متن ۲۱۹ پیکسل؛ عبارت‌ها ۱۳۰، ۲۱۶، ۶۶ و ۵۴ پیکسل. در عرض ۳۶۰ پیکسل جای متن ۲۰۴ پیکسل است و عبارت زبانۀ «نسخه‌ها» کمی بریده می‌شود.
-- **`lang/ar.json`:** کلید بلند پیشین برداشته شد و سه کلید تازه آمد (`نام کاتب` از پیش بود).
 ### گام ۱۴.۶۳۵: سه شکل ارجاع در متن صفحه
 - **داده:** [citation_forms_tazkira_rayhana_rieu_step14_635.php](../database/data/citation_forms_tazkira_rayhana_rieu_step14_635.php)
   - monzavi ← tazkira: `{volumes: 2}`، صفحه پیش از جلد؛
@@ -18340,3 +18334,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کد:** کد تازه‌ای ندارد.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_monzavi_reads_the_history_of_tazkiras_page_before_volume`.
 
+### گام ۱۴.۶۳۷: placeholder کادر جست‌وجوی خانه
+
+- **`home.blade.php`:** `x-data` زبانه‌ها `placeholders` را با `@js([...])` می‌گیرد (چهار کلید `__()`)؛ کادر `:placeholder="placeholders[activeTab]"` دارد و `placeholder` ثابتش عبارت زبانۀ `works` است.
+- **فاصله‌ها:** کادر `pr-10 sm:pr-12 pl-14 sm:pl-28`، ذره‌بین `right-3.5 sm:right-4`، دکمه `px-3.5 sm:px-5` با `aria-label` و نوشتۀ `hidden sm:inline`، برگۀ جست‌وجو `px-3 sm:px-10`.
+- **سنجش در ۳۷۵ پیکسل (canvas `measureText` با فونت کادر):** جای متن ۲۱۹ پیکسل؛ عبارت‌ها ۱۳۰، ۲۱۶، ۶۶ و ۵۴ پیکسل. در عرض ۳۶۰ پیکسل جای متن ۲۰۴ پیکسل است و عبارت زبانۀ «نسخه‌ها» کمی بریده می‌شود.
+- **`lang/ar.json`:** کلید بلند پیشین برداشته شد و سه کلید تازه آمد (`نام کاتب` از پیش بود).
