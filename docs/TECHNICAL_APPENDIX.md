@@ -17993,3 +17993,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
 - **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
+
+### گام ۱۴.۶۲۰: صفحۀ «راهنمای مشارکت»
+- **مسیر:** `Route::view('/guide/contribute', 'guide.contribute')`، با نام `guide.contribute`. زیر پیشوند ‎/ar‎ هم هست.
+- **`resources/views/guide/contribute.blade.php`:**
+  - همۀ جمله‌ها `__()` هستند. پیوند «بخش n»، برچسب پررنگ «…» و نشانی درون جمله جای‌نگهدار `:link`، `:label` و `:address` اند و جمله خام چاپ می‌شود.
+  - شرح شماره‌های هر تصویر در آرایۀ `$legends` بالای صفحه است: `'desktop' => [...]` و `'mobile' => [...]`، یا `null` وقتی شماره‌های گوشی همان رایانه است.
+  - x-data صفحه `dev` را از `localStorage['guide-dev']` می‌خواند، وگرنه از `matchMedia('(max-width: 640px), (pointer: coarse)')`. نوار «تصویرها برای» زیر سربرگ چسبان است (`top-[81px]`).
+- **`<x-guide.figure name alt legend>`:** برای هر دستگاه یک `<figure data-guide-figure="{name}-{dev}">` با `x-show`. تصویر در `public/images/guide/contribute/{name}-{dev}.webp` است. شماره‌ها `[n, right%, top%]` و حلقه‌ها `[right%, top%, width%, height%]` اند و از `App\Support\ContributeGuide::FIGURES` می‌آیند، که اندازۀ تصویر را هم دارد.
+- **ساختن تصویرها:** ابزار این کار بیرون از مخزن ماند. Chrome بی‌سر با CDP روی کپی محلی بود، و درخواست‌های `/storage/*` به fahares.net (فقط خواندنی) می‌رفتند. مستطیل عنصرها اندازه گرفته شد، با Pillow برش خورد و WebP شد (۳۲ تصویر، ۱٫۷ مگابایت). جای شماره‌ها درصدی از برش است. برای تصویر تازه، باید هم عکس و هم `FIGURES` با هم به‌روز شوند.
+- **پیوندها:** `layouts/app` (پانویس، پیش از «تماس با ما»)، `contributions/index` (سرآغاز)، و `components/suggest/desk` (زیر کارت «چیز دیگری»، `data-contribute-guide-link`، در زبانۀ تازه).
+- **`<x-feedback>`:** جملۀ «نشانی همین صفحه همراه گزارش فرستاده می‌شود…» در گام ۱۴.۶۰۳ نام «مشارکت در این صفحه» را گرفت، ولی هنوز `__()` نداشت. `TranslationsTest` (صفحۀ نسخه در عربی) آن را یافت. اکنون `__()` و عربی دارد.
+- **آزمون‌ها:** `tests/Feature/ContributeGuideTest.php` (۳):
+  - هر تصویر `FIGURES` پرونده و `<figure>` دارد، و شرحش به شمار بزرگ‌ترین شماره سطر دارد؛
+  - پیوند از «اصلاحات و تعلیقات» و پانویس؛
+  - صفحۀ عربی.
