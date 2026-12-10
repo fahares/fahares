@@ -18019,6 +18019,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۲۱۸ به ۹۰٬۵۹۰ و کتابخانه‌ها را از ۴۴۳ به ۴۴۲ برگرداند. ورود دوباره یکسان بود.
   - ۵۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از آل بدیری: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-nashashibi.json`.
+- **اجرای تولید (۱۹ آذر ۱۴۰۵):** پشتیبان `~/backups/before_step14_609_vhmml_20261210_2112.sql.gz` روی fahares-server است: ۴۷۹٬۷۶۲٬۴۲۹ بایت، md5 `68f96f9088789d73739e8c46fa720120`، با ۹۴ جدول و «Dump completed». آن را اسکریپتی با `nohup` روی میزبان گرفت.
+  - `budayri` از ۲۱:۱۵ تا ۲۱:۲۷ و `nashashibi` از ۲۱:۲۹ تا ۲۱:۳۷ اجرا شد. هر دو exit 0 دادند. اجرای خشک پس از انتشار batch442 «0 copies made» بود: ۱۴۱۳ و ۹۴۵ unchanged.
+  - شمارها: آثار ۹۱٬۲۱۸ و کتابخانه‌ها ۴۴۳ (id تولید ۱۱۲۳ و ۱۱۲۴). `/tmp` کانتینر پاک است.
 ### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
 - **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
