@@ -335,6 +335,7 @@ class BibliographyLinks
         foreach ($matches as $m) {
             [$whole, $offset] = $m[0];
             $gap = substr($entry, $cursor, $offset - $cursor);
+            self::$gap = $gap;
             $named = self::namedRightBefore($gap); // the source whose name the number directly follows
             // or a pair in a parenthesis opened after the name, al-Dhari'a's «سپهسالار (645:2)» (step 14.580); not a bare
             // number, «کشف الظنون (100.1 چاپ مصر)»
@@ -476,6 +477,25 @@ class BibliographyLinks
         return self::pageLink($key, $volume, $page);
     }
 
+    /** The words before the number being read, for a volume_map chosen by the name in them (mapOfName). */
+    private static string $gap = '';
+
+    /** Of a volume_map keyed by the names the source is cited by, the map of the name written last before the number. */
+    private static function mapOfName(array $maps): ?array
+    {
+        $gap = self::tightKey(self::$gap);
+        $best = null;
+        $at = -1;
+        foreach ($maps as $name => $map) {
+            $pos = mb_strrpos($gap, self::tightKey((string) $name));
+            if ($pos !== false && $pos > $at) {
+                [$best, $at] = [$map, $pos];
+            }
+        }
+
+        return $best;
+    }
+
     /** Fankha writes «page/volume»; the reverse order is accepted only when it is the one that fits. */
     private static function link(string $key, int $first, int $second): ?array
     {
@@ -483,6 +503,11 @@ class BibliographyLinks
         // Monzavi's «طبقات 488/12» is page 488 of the twelfth century, the site's volume 9; of a century in several
         // volumes, the one whose pages hold the page
         if ($map = self::sources()[$key]['volume_map'] ?? null) {
+            // a map for each name the source is cited by: Fuqaha's «الكرام البررة 590/2» is the Tabaqat's volume 11 and its
+            // «نقباء البشر 1097/3» volume 15 (step 14.618); the name last written before the pair chooses
+            if (! is_int(array_key_first($map)) && ! ($map = self::mapOfName($map))) {
+                return null;
+            }
             [$n, $page] = empty(self::sources()[$key]['volume_first']) ? [$second, $first] : [$first, $second];
             // the bounds of what the site shows of it: images, text, or only the pages its volumes have
             $bounds = self::sources()[$key]['viewer'] ?? self::sources()[$key]['text'] ?? self::sources()[$key]['plain'] ?? [];
