@@ -1,0 +1,2419 @@
+{
+ "step": "14.630",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ps-gaza-eyes-on-heritage",
+  "name": "مؤسسۀ عیون علی التراث",
+  "city": "غزه",
+  "country": "فلسطین",
+  "full_name": "مؤسسۀ عیون علی التراث (Eyes on Heritage)، غزه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 2",
+   "folios": 221,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "جمادی الثانیه 1141ق",
+   "incipit_text": "الحمد لله الذی جعل الاعداد والاوقات اعتبارا للانام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881310",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881310,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881310",
+    "shelfmark": "MS 2",
+    "project": "EOH 00002",
+    "title": "al-Mubīn al-muʻīn li-fahm al-Arbaʻīn",
+    "title_ns": "المبين المعين لفهم الاربعين",
+    "alternate_titles": [
+     "Commentary on al-Nawawī's hadith collection Kitāb al-arbaʻīn"
+    ],
+    "author": "Qārī al-Harawī, ʻAlī ibn Sulṭān Muḥammad, -1605 or 1606",
+    "author_ns": "على بن سلطان محمد القارى",
+    "author_viaf": "https://viaf.org/viaf/35255422",
+    "author_lc": "https://id.loc.gov/authorities/names/n82091823",
+    "uniform_title": "Qārī al-Harawī, ʻAlī ibn Sulṭān Muḥammad, -1605 or 1606. Mubīn al-muʻīn li-fahm al-Arbaʻīn",
+    "uniform_title_key": "11414",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "على بن سلطان محمد القارى",
+      "name": "Qārī al-Harawī, ʻAlī ibn Sulṭān Muḥammad, -1605 or 1606",
+      "viaf": "https://viaf.org/viaf/35255422",
+      "lc": "https://id.loc.gov/authorities/names/n82091823"
+     },
+     {
+      "name": "Nawawī, Yaḥyá ibn Sharaf, 1233-1277",
+      "viaf": "https://viaf.org/viaf/90059668",
+      "lc": "https://id.loc.gov/authorities/names/n82009538"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. [4]v-205r",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "Jumādá al-Thānī 1141 AH",
+    "year": 1729,
+    "item_notes": "<p>Composition in Mecca dated 29 Ramaḍān 1010 AH (1602 CE), fol. 205r</p>",
+    "part_notes": "<p>Copied by ابراهيم بن مصطفى. Colophon, fol. 205r</p>",
+    "notes": "<p>Fatwas in Turkish, rear flyleaf</p>",
+    "genres": [
+     "Commentaries",
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "المبین-المعین-لفهم-الاربعین-93915",
+    "method": "title_author",
+    "via_record": "vhmml:528326"
+   }
+  },
+  {
+   "shelfmark": "MS 3",
+   "pages": 28,
+   "range": "1–27",
+   "script_names": "رقعه",
+   "scribe_name": "عثمان ابو المحاسن ابن المرحوم السید مصطفی ابن السید حامد الطباع الغزی الحنفی الشاذلی الأزهری",
+   "copy_date_raw": "1326ق",
+   "incipit_text": "الحمد لله وسلام علی عباده الذین اصطفی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881311",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881311,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881311",
+    "shelfmark": "MS 3",
+    "project": "EOH 00003",
+    "title": "al-Kashf ʻan mujāwazat hādhihi al-ummah al-alf",
+    "title_ns": "الكشف عن مجاوزه هذه الأمة الألف",
+    "author": "Suyūṭī, Jalāl al-Dīn ʻAbd al-Raḥmān ibn Abī Bakr, 1445-1505",
+    "author_ns": "الشيخ جلال الدين السيوطى",
+    "author_viaf": "https://viaf.org/viaf/90051632",
+    "author_lc": "https://id.loc.gov/authorities/names/n80081636",
+    "uniform_title": "Suyūṭī, 1445-1505. Kashf ʻan mujāwazat hādhihi al-ummah al-alf",
+    "uniform_title_key": "5137",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الشيخ جلال الدين السيوطى",
+      "name": "Suyūṭī, Jalāl al-Dīn ʻAbd al-Raḥmān ibn Abī Bakr, 1445-1505",
+      "viaf": "https://viaf.org/viaf/90051632",
+      "lc": "https://id.loc.gov/authorities/names/n80081636"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-27",
+    "layout": "1 column, 13-15 lines per page",
+    "script": "Ruq‘ah",
+    "date": "1326 AH",
+    "year": 1908,
+    "item_notes": "<p>Treatise on the millennium</p>",
+    "part_notes": "<p>Colophon, page 27. Copied from a manuscript dated 1181 AH (1767 CE), page 27</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-kasf-an-mujawizat-i-haihi-l-umma-allaf-v26-523",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 4",
+   "pages": 22,
+   "range": "1–22",
+   "lines": 19,
+   "script_names": "رقعه",
+   "copy_date_raw": "24 شعبان 1333ق",
+   "incipit_text": "أحمده ان رفع همة ذوی النظر عن التقلید",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881312",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881312,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881312",
+    "shelfmark": "MS 4",
+    "project": "EOH 00004",
+    "title": "al-Taqlīd wa-al-naẓar",
+    "title_ns": "رسالة فى التقليد والنظر",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "الطباع، عثمان مصطفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Taqlīd wa-al-naẓar",
+    "uniform_title_key": "11462",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الطباع، عثمان مصطفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-22",
+    "layout": "1 column, 19 lines per page",
+    "script": "Ruq‘ah",
+    "date": "24 Shaʻbān 1333 AH",
+    "year": 1915,
+    "item_notes": "<p>Treatise on imitation</p>",
+    "part_notes": "<p>Autograph. Colophon, page 22. Colophon mentions various calamities occurring at the time of composition, including World War I</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "رسالة فی التقلید والنظر",
+    "author_name": "الطباع، عثمان مصطفی",
+    "language": "عربی",
+    "transliteration": "at-taqlīd wa an-naẓar",
+    "key": "vhmml:11462",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 5",
+   "pages": 42,
+   "range": "1–40",
+   "script_names": "رقعه",
+   "copy_date_raw": "4 ربیع الثانی 1369ق",
+   "incipit_text": "الحمد لله العلیم بالأسرار والمغیبات الخبیر بما یقع فی الکائنات",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881313",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881313,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881313",
+    "shelfmark": "MS 5",
+    "project": "EOH 00005",
+    "title": "al-Sāʻah wa-ashrāṭuhā",
+    "title_ns": "رسالة فى الساعة واشراطها",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Sāʻah wa-ashrāṭuhā",
+    "uniform_title_key": "11463",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-40",
+    "layout": "1 column, 15-23 lines per page",
+    "script": "Ruq‘ah",
+    "date": "4 Rabīʻ al-Thānī 1369 AH",
+    "year": 1950,
+    "item_notes": "<p>Treatise on the signs of the hour</p>",
+    "part_notes": "<p>Autograph. Colophon, page 40. Colophon includes an account of the <em>Nakbah</em></p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "رسالة فی الساعة واشراطها",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الحنفی",
+    "language": "عربی",
+    "transliteration": "as-sā‘a wa ašrāṭuhā",
+    "key": "vhmml:11463",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 7",
+   "pages": 76,
+   "range": "1–74",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "8 شعبان 1166ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881314",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881314,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881314",
+    "shelfmark": "MS 7",
+    "project": "EOH 00007",
+    "title": "Sharḥ al-Sullam",
+    "title_ns": "شرح السلم",
+    "alternate_titles": [
+     "Commentary on al-Akhḍarī's poem al-Sullam al-murawnaq"
+    ],
+    "author": "Mullawī, Aḥmad ibn ʻAbd al-Fattāḥ, 1677-1767",
+    "author_ns": "الملوي، أحمد بن عبد الفتاح",
+    "author_viaf": "https://viaf.org/viaf/90077139",
+    "author_lc": "https://id.loc.gov/authorities/names/n88248327",
+    "uniform_title": "Mullawī, Aḥmad ibn ʻAbd al-Fattāḥ, 1677-1767. Sharḥ al-Sullam",
+    "uniform_title_key": "2119",
+    "uniform_title_viaf": "https://viaf.org/viaf/6986156565732123500006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019111210",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الملوي، أحمد بن عبد الفتاح",
+      "name": "Mullawī, Aḥmad ibn ʻAbd al-Fattāḥ, 1677-1767",
+      "viaf": "https://viaf.org/viaf/90077139",
+      "lc": "https://id.loc.gov/authorities/names/n88248327"
+     },
+     {
+      "name": "Akhḍarī, ʻAbd al-Raḥmān ibn Muḥammad, 1512 or 1513-1575 or 1576",
+      "viaf": "https://viaf.org/viaf/31853136",
+      "lc": "https://id.loc.gov/authorities/names/nr91025972"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-74",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "8 Shaʻbān 1166 AH",
+    "year": 1753,
+    "part_notes": "<p>Colophon, page 74</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "شرح-السلم-المرونق-82369",
+    "method": "fihrist_key",
+    "via_record": "manuscript_10684"
+   }
+  },
+  {
+   "shelfmark": "MS 8",
+   "pages": 22,
+   "range": "1–21",
+   "script_names": "رقعه",
+   "copy_date_raw": "10 شعبان 1333ق",
+   "incipit_text": "الحمد لله مشرع الشرائع والأحکام ومبدع الکون علی احسن نظام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881315",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881315,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881315",
+    "shelfmark": "MS 8",
+    "project": "EOH 00008",
+    "title": "al-Jibāyāt wa-al-ʻuqūbāt al-sharʻīyah al-Islāmīyah",
+    "title_ns": "الجبايات والعقوبات الشرعيه الأسلاميه",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الحنفى الغزى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Jibāyāt wa-al-ʻuqūbāt al-sharʻīyah al-Islāmīyah",
+    "uniform_title_key": "11464",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الحنفى الغزى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-21",
+    "layout": "1 column, 17-21 lines per page",
+    "script": "Ruq‘ah",
+    "date": "10 Shaʻbān 1333 AH",
+    "year": 1915,
+    "item_notes": "<p>Treatise on taxes and fines. Table of contents, page 21</p>",
+    "part_notes": "<p>Autograph عثمان ابو المحاسن الطباع الغزى الدمشقى الحنفى. Colophon, page 20</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الجبایات والعقوبات الشرعیه الأسلامیه",
+    "author_name": "عثمان ابو المحاسن الطباع الحنفی الغزی",
+    "language": "عربی",
+    "transliteration": "al-jibāyāt wa al-‘uqūbāt-uš šar‘īya-l islāmīya",
+    "key": "vhmml:11464",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 9",
+   "pages": 32,
+   "range": "1–32",
+   "lines": 20,
+   "script_names": "رقعه",
+   "copy_date_raw": "19 جمادی الثانیه 1326ق",
+   "incipit_text": "لک الحمد یا من أوقفت من وفقت علی الأصابة والهدی وأخمدت من أخطأ الصواب وضل واعتدی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881316",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881316,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881316",
+    "shelfmark": "MS 9",
+    "project": "EOH 00009",
+    "title": "al-Ḍarb al-gharīb fī al-radd ʻalá al-Khaṭīb",
+    "title_ns": "الضرب الغريب فى الرد على الخطيب",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان أبو المحاسن الطباع الغزى الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Ḍarb al-gharīb fī al-radd ʻalá al-Khaṭīb",
+    "uniform_title_key": "11465",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان أبو المحاسن الطباع الغزى الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-32",
+    "layout": "1 column, 20 lines per page",
+    "script": "Ruq‘ah",
+    "date": "19 Jumādá al-Thānī 1326 AH",
+    "year": 1908,
+    "item_notes": "<p>Refutation of Aḥmad al-Khaṭīb al-Baghdādī in defense of Abū Ḥanīfah. Composition dated 7 Muḥarram 1322 AH (1904 CE), page 32</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الغزى الحنفى الأزهرى. Colophon, page 32. Copied at الجامع الكبير العمرى. Hadith, page 1</p>",
+    "genres": [
+     "Apologetic writings"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الضرب الغریب فی الرد علی الخطیب",
+    "author_name": "عثمان أبو المحاسن الطباع الغزی الحنفی",
+    "language": "عربی",
+    "transliteration": "aḍ-ḍarb-ul ġarīb fī-r radd ‘alá-il xaṭīb",
+    "key": "vhmml:11465",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 10/1",
+   "pages": 28,
+   "range": "1–16",
+   "script_names": "رقعه",
+   "copy_date_raw": "14 رجب 1326ق",
+   "incipit_text": "الحمد لله الذی شرع الأحکام وبین الحلال والحرام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881317",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881317,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881317",
+    "shelfmark": "MS 10",
+    "project": "EOH 00010",
+    "title": "Tatmīm al-bayān fī taḥrīm al-dukhān",
+    "title_ns": "تتميم البيان فى تحريم الدخان",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Tatmīm al-bayān fī taḥrīm al-dukhān",
+    "uniform_title_key": "11466",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-16",
+    "layout": "1 column, 16-18 lines per page",
+    "script": "Ruq‘ah",
+    "date": "14 Rajab 1326 AH",
+    "year": 1908,
+    "item_notes": "<p>Treatise on smoking</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن ابن المرحوم السيد مصطفى ابن السيد حامد الطباع الغزى الحنفى. Portions completed at different dates; colophons, pages 16, 28</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تتمیم البیان فی تحریم الدخان",
+    "author_name": "عثمان ابو المحاسن الطباع الحنفی",
+    "language": "عربی",
+    "transliteration": "tatmīm-ul bayān fī taḥrīm-id duxān",
+    "key": "vhmml:11466",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 10/2",
+   "pages": 28,
+   "range": "17–28",
+   "script_names": "رقعه",
+   "copy_date_raw": "14 رجب 1326ق",
+   "incipit_text": "الحمد لله رب العالمین والصلاة والسلام علی سیدنا محمد وعلی آله وصحبه أجمعین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881317",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881317,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881317",
+    "shelfmark": "MS 10",
+    "project": "EOH 00010",
+    "title": "Taḥrīm al-dukhān",
+    "title_ns": "رسالة فى ذم الدخان وتحريمه والترغيب باتباع الشريعة والترهيب من البدعة الخبيثة",
+    "author": "Ḥusayn ibn Iskandar, Mullā, -approximately 1673",
+    "author_ns": "منلا حسين بن اسكندر الحنفى",
+    "author_viaf": "https://viaf.org/viaf/7251700",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92007528",
+    "uniform_title": "Ḥusayn, Mullā, -approximately 1673. Taḥrīm al-dukhān",
+    "uniform_title_key": "11467",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "منلا حسين بن اسكندر الحنفى",
+      "name": "Ḥusayn ibn Iskandar, Mullā, -approximately 1673",
+      "viaf": "https://viaf.org/viaf/7251700",
+      "lc": "https://id.loc.gov/authorities/names/nr92007528"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 17-28",
+    "layout": "1 column, 16-18 lines per page",
+    "script": "Ruq‘ah",
+    "date": "14 Rajab 1326 AH",
+    "year": 1908,
+    "item_notes": "<p>Treatise on smoking. Copying dated 10 Rajab 1326 AH (1908 CE), page 28</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن ابن المرحوم السيد مصطفى ابن السيد حامد الطباع الغزى الحنفى. Portions completed at different dates; colophons, pages 16, 28</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "رسالة فی ذم الدخان وتحریمه والترغیب باتباع الشریعة والترهیب من البدعة الخبیثة",
+    "author_name": "منلا حسین بن اسکندر الحنفی",
+    "language": "عربی",
+    "transliteration": "taḥrīm-ud duxān",
+    "key": "vhmml:11467",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 11",
+   "pages": 44,
+   "range": "1–41",
+   "script_names": "رقعه",
+   "copy_date_raw": "14 شوال 1329ق",
+   "incipit_text": "الحمد لله الذی بین فی کتابه الحلال والحرام وانار الدین وشرع لعباده الحدود والأحکام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881318",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881318,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881318",
+    "shelfmark": "MS 11",
+    "project": "EOH 00011",
+    "title": "Fakhāmat al-nabaʼ fī wakhāmat al-ribā",
+    "title_ns": "فخامة النبا فى وخامة الربا",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Fakhāmat al-nabaʼ fī wakhāmat al-ribā",
+    "uniform_title_key": "11468",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-41",
+    "layout": "1 column, 17-20 lines per page",
+    "script": "Ruq‘ah",
+    "date": "14 Shawwāl 1329 AH",
+    "year": 1911,
+    "item_notes": "<p>Treatise on usury</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الغزى الحنفى. Colophon, page 41</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "فخامة النبا فی وخامة الربا",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الحنفی",
+    "language": "عربی",
+    "transliteration": "faxāmat-un naba’ fī waxāmat-ir ribā",
+    "key": "vhmml:11468",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 12",
+   "pages": 210,
+   "range": "2–206",
+   "dimensions": "21×32.5سم",
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "الحمد لله الذی وفق من اراد به الخیر للتفقه فی الدین ومنح من ارتضاه من تنویر البصائر لکشف الحقائق والتبیین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881319",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881319,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881319",
+    "shelfmark": "MS 12",
+    "project": "EOH 00012",
+    "title": "Muntakhabāt al-fatāwá al-ʻUthmānīyah al-Ghazzīyah",
+    "title_ns": "منتخبات الفتاوى العثمانية الغزية",
+    "alternate_titles": [
+     "al-Fatāwá al-ʻUthmānīyah al-Ghazzīyah"
+    ],
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الدمشقى الحنفى الأزهرى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Muntakhabāt al-fatāwá al-ʻUthmānīyah al-Ghazzīyah",
+    "uniform_title_key": "11469",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الدمشقى الحنفى الأزهرى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-206",
+    "layout": "1 column, 30-33 lines per page",
+    "script": "Ruq‘ah",
+    "item_notes": "<p>Fatwas. Table of contents, pages 2-5. Fatwas issued by the author beginning in 1322 AH (1904 CE) and continuing for the remainder of his life</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "منتخبات الفتاوی العثمانیة الغزیة",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الدمشقی الحنفی الأزهری",
+    "language": "عربی",
+    "transliteration": "muntaxabāt-ul fatāwá-il ‘uṯmānīya-l ġazzīya",
+    "key": "vhmml:11469",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 13",
+   "pages": 172,
+   "range": "3–167",
+   "dimensions": "17.8×23.9سم",
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "الحمد لله الذی وفق من اراد به الخیر للتفقه فی الدین ومنحه من تنویر البصائر لکشف الحقائق والتبیین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881320",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881320,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881320",
+    "shelfmark": "MS 13",
+    "project": "EOH 00013",
+    "title": "Muntakhabāt al-fatāwá al-ʻUthmānīyah al-Ghazzīyah",
+    "title_ns": "منتخبات الفتاوى العثمانيه",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن ابن الطباع الغزى الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Muntakhabāt al-fatāwá al-ʻUthmānīyah al-Ghazzīyah",
+    "uniform_title_key": "11469",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن ابن الطباع الغزى الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-167",
+    "layout": "1 column, 18-25 lines per page",
+    "script": "Ruq‘ah",
+    "item_notes": "<p>Fatwas</p>",
+    "part_notes": "<p>Autograph. Poems and excerpts, pages 2-3</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "منتخبات الفتاوی العثمانیه",
+    "author_name": "عثمان ابو المحاسن ابن الطباع الغزی الحنفی",
+    "language": "عربی",
+    "transliteration": "muntaxabāt-ul fatāwá-il ‘uṯmānīya-l ġazzīya",
+    "key": "vhmml:11469",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 14",
+   "pages": 156,
+   "range": "1–156",
+   "script_names": "رقعه",
+   "copy_date_raw": "29 رمضان 1328ق",
+   "incipit_text": "الحمد لله الذی فضل علی الشهور رمضان وأجزل فیه المواهب والرضوان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881321",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881321,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881321",
+    "shelfmark": "MS 14",
+    "project": "EOH 00014",
+    "title": "Manāhil al-riḍwān fī-mā yataʻallaq bi-Ramaḍān",
+    "title_ns": "مناهل الرضوان فيما يتعلق برمضان",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى الشاذلى الأزهرى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Manāhil al-riḍwān fī-mā yataʻallaq bi-Ramaḍān",
+    "uniform_title_key": "11470",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى الشاذلى الأزهرى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-156",
+    "layout": "1 column, 16-20 lines per page",
+    "script": "Ruq‘ah",
+    "date": "29 Ramaḍān 1328 AH",
+    "year": 1910,
+    "item_notes": "<p>Treatise on Ramaḍān. Composition dated Ramaḍān 1322 AH (1904 CE), page 149. Table of contents, pages 154-156. Notes in praise of the text (<em>taqrīẓ</em>), including a note&nbsp;dated 23 Rabīʻ al-Thānī 1329 AH (1911 CE), pages 150-152; poem of&nbsp;the author dated 29 Ramaḍān 1328 AH (1910 CE), page 153</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الغزى الحنفى الشاذلى الازهرى. Colophon, page 149</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مناهل الرضوان فیما یتعلق برمضان",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الحنفی الشاذلی الأزهری",
+    "language": "عربی",
+    "transliteration": "manāhil-ur riḍwān fī-mā yata‘allaq bi-ramaḍān",
+    "key": "vhmml:11470",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 15",
+   "pages": 418,
+   "range": "1–416",
+   "lines": 21,
+   "dimensions": "14.8×20سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "9 محرم 1139ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881322",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881322,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881322",
+    "shelfmark": "MS 15",
+    "project": "EOH 00015",
+    "title": "al-Ashbāh wa-al-naẓāʼir",
+    "title_ns": "الاشباه والنظاير",
+    "author": "Ibn Nujaym, Zayn al-Dīn ibn Ibrāhīm, 1519 or 1520-1563",
+    "author_ns": "زين ابن نجيم الحنيفى",
+    "author_viaf": "https://viaf.org/viaf/40774089",
+    "author_lc": "https://id.loc.gov/authorities/names/n84077399",
+    "uniform_title": "Ibn Nujaym, Zayn al-Dīn ibn Ibrāhīm, -1563. Ashbāh wa-al-naẓāʼir",
+    "uniform_title_key": "2515",
+    "uniform_title_viaf": "https://viaf.org/viaf/22154739767052990413",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019025389",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "زين ابن نجيم الحنيفى",
+      "name": "Ibn Nujaym, Zayn al-Dīn ibn Ibrāhīm, 1519 or 1520-1563",
+      "viaf": "https://viaf.org/viaf/40774089",
+      "lc": "https://id.loc.gov/authorities/names/n84077399"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-416",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "9 Muḥarram 1139 AH",
+    "year": 1726,
+    "item_notes": "<p>Treatise on Ḥanafī law</p>",
+    "part_notes": "<p>Copied by موسى بن حسن. Colophon, page 416</p>",
+    "notes": "<p>Notes, page 417</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-asbah-wa-n-nazair-il-fiqhiyya-ala-mahab-il-anafiyya-v3-1398",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 16",
+   "pages": 40,
+   "range": "1–39",
+   "script_names": "رقعه",
+   "copy_date_raw": "27 رجب 1326ق",
+   "incipit_text": "الحمد لله الذی سهل الشریعة ویسر أحکامها وأسس أصولها وأتقن إحکامها",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881323",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881323,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881323",
+    "shelfmark": "MS 16",
+    "project": "EOH 00016",
+    "title": "al-Minaḥ al-sunnīyah fī taḥlīl al-dukhān wa-al-tunbāk wa-al-qahwah al-bunnīyah",
+    "title_ns": "المنح السنيه فى تحليل الدخان والتنباك والقهوة البنيه",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الأزهرى الحنفى الشاذلى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Minaḥ al-sunnīyah fī taḥlīl al-dukhān wa-al-tunbāk wa-al-qahwah al-bunnīyah",
+    "uniform_title_key": "11473",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الأزهرى الحنفى الشاذلى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-39",
+    "layout": "1 column, 15-17 lines per page",
+    "script": "Ruq‘ah",
+    "date": "27 Rajab 1326 AH",
+    "year": 1908,
+    "item_notes": "<p>Treatise on smoking and coffee</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الغزى الحنفى. Colophon, page 39</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "المنح السنیه فی تحلیل الدخان والتنباک والقهوة البنیه",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الأزهری الحنفی الشاذلی",
+    "language": "عربی",
+    "transliteration": "al-minaḥ-us sunnīya fī taḥlīl-id duxān wa at-tunbāk wa al-qahwa-l bunnīya",
+    "key": "vhmml:11473",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 17",
+   "pages": 108,
+   "range": "3–102",
+   "lines": 25,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "اما بعد حمد الله الذی من حج نال المنی والسلامة ومن زار بیته فاز بالهنی والکرامة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881324",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881324,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881324",
+    "shelfmark": "MS 17",
+    "project": "EOH 00017",
+    "title": "Itḥāf al-nāsik bi-aḥkām al-manāsik",
+    "title_ns": "اتحاف الناسك باحكام المناسك",
+    "author": "Munāwī, ʻAbd al-Rāʼūf ibn Tāj al-ʻĀrifīn, -1621",
+    "author_ns": "الفاضل المناوى",
+    "author_viaf": "https://viaf.org/viaf/295913816",
+    "author_lc": "https://id.loc.gov/authorities/names/n80013467",
+    "uniform_title": "Munāwī, ʻAbd al-Rāʼūf ibn Tāj al-ʻĀrifīn, -1621. Itḥāf al-nāsik bi-aḥkām al-manāsik",
+    "uniform_title_key": "11474",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الفاضل المناوى",
+      "name": "Munāwī, ʻAbd al-Rāʼūf ibn Tāj al-ʻĀrifīn, -1621",
+      "viaf": "https://viaf.org/viaf/295913816",
+      "lc": "https://id.loc.gov/authorities/names/n80013467"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-102",
+    "layout": "1 column, 25 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Treatise on the hajj</p>",
+    "notes": "<p>Excerpts, front flyleaf</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "اتحاف الناسک باحکام المناسک",
+    "author_name": "الفاضل المناوی",
+    "author_slug": "manavi-mohammad-abd-or-rauf-ebn-e-ali-1342",
+    "language": "عربی",
+    "transliteration": "itḥāf-un nāsik bi-aḥkām-il manāsik",
+    "key": "vhmml:11474",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 18",
+   "pages": 26,
+   "range": "1–26",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "هذه ورقات قلیلة تشتمل علی معرفة فصول من أصول الفقه ینتفع به المبتدی وغیره",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881325",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881325,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881325",
+    "shelfmark": "MS 18",
+    "project": "EOH 00018",
+    "title": "Sharḥ al-Waraqāt",
+    "title_ns": "شرح الورقات",
+    "alternate_titles": [
+     "Commentary on Imām al-Ḥaramayn al-Juwaynī's treatise al-Waraqāt"
+    ],
+    "author": "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad, 1389-1459",
+    "author_ns": "جلال الدين المحلي",
+    "author_viaf": "https://viaf.org/viaf/13667800",
+    "author_lc": "https://id.loc.gov/authorities/names/n82164373",
+    "uniform_title": "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad, 1389-1459. Sharḥ al-Waraqāt",
+    "uniform_title_key": "2178",
+    "uniform_title_viaf": "https://viaf.org/viaf/317131266",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جلال الدين المحلي",
+      "name": "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad, 1389-1459",
+      "viaf": "https://viaf.org/viaf/13667800",
+      "lc": "https://id.loc.gov/authorities/names/n82164373"
+     },
+     {
+      "name": "Imām al-Ḥaramayn al-Juwaynī, ʻAbd al-Malik ibn ʻAbd Allāh, 1028-1085",
+      "viaf": "https://viaf.org/viaf/19728485",
+      "lc": "https://id.loc.gov/authorities/names/n82164819"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-26",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Copied by علي ابن المرحوم محمد السخيلاقي الشافعى. Colophon, page 26</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "s-ul-waraqat-v20-1770",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 19",
+   "pages": 94,
+   "range": "1–94",
+   "lines": 27,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله رب العالمین والصلاة والسلام علی سیدنا محمد خاتم النبیین والمرسلین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881326",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881326,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881326",
+    "shelfmark": "MS 19",
+    "project": "EOH 00019",
+    "title": "Ḥāshiyah ʻalá Sharḥ al-Waraqāt",
+    "title_ns": "حاشية علي شرح الورقات للجلال المحلي",
+    "alternate_titles": [
+     "Commentary on al-Maḥallī's commentary on Imām al-Ḥaramayn al-Juwaynī's treatise al-Waraqāt"
+    ],
+    "author": "Sanbāṭī, Aḥmad ibn Aḥmad ibn ʻAbd al-Ḥaqq, -1586",
+    "author_ns": "شهاب الدين احمد ابن احمد شهاب الدين ابن عبد الحق النسباطي الشافعي",
+    "author_viaf": "https://viaf.org/viaf/20165569323037430235",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022070375",
+    "uniform_title": "Sanbāṭī, Aḥmad ibn Aḥmad ibn ʻAbd al-Ḥaqq, -1586. Ḥāshiyah ʻalá Sharḥ al-Waraqāt",
+    "uniform_title_key": "6212",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شهاب الدين احمد ابن احمد شهاب الدين ابن عبد الحق النسباطي الشافعي",
+      "name": "Sanbāṭī, Aḥmad ibn Aḥmad ibn ʻAbd al-Ḥaqq, -1586",
+      "viaf": "https://viaf.org/viaf/20165569323037430235",
+      "lc": "https://id.loc.gov/authorities/names/no2022070375"
+     },
+     {
+      "name": "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad, 1389-1459",
+      "viaf": "https://viaf.org/viaf/13667800",
+      "lc": "https://id.loc.gov/authorities/names/n82164373"
+     },
+     {
+      "name": "Imām al-Ḥaramayn al-Juwaynī, ʻAbd al-Malik ibn ʻAbd Allāh, 1028-1085",
+      "viaf": "https://viaf.org/viaf/19728485",
+      "lc": "https://id.loc.gov/authorities/names/n82164819"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-94",
+    "layout": "1 column, 27 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "حاشیة-علی-شرح-الورقات-101439",
+    "method": "words_author",
+    "via_record": "vhmml:133378"
+   }
+  },
+  {
+   "shelfmark": "MS 20",
+   "pages": 272,
+   "range": "1–272",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "قال المولی الشیخ الامام سراج الملة والدین محمد بن عبد الرشید السجاوندی نور الله قبره بعد ما تیمن بالبسملة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881327",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881327,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881327",
+    "shelfmark": "MS 20",
+    "project": "EOH 00020",
+    "title": "Sharḥ al-Sirājīyah",
+    "title_ns": "شرح علي متن السراجية",
+    "alternate_titles": [
+     "Commentary on al-Sajāwandī's treatise al-Farāʼiḍ al-Sirājīyah"
+    ],
+    "author": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+    "author_ns": "السيد",
+    "author_viaf": "https://viaf.org/viaf/19930855",
+    "author_lc": "https://id.loc.gov/authorities/names/n88286025",
+    "uniform_title": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413. Sharḥ al-Sirājīyah",
+    "uniform_title_key": "5796",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "السيد",
+      "name": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+      "viaf": "https://viaf.org/viaf/19930855",
+      "lc": "https://id.loc.gov/authorities/names/n88286025"
+     },
+     {
+      "name": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century",
+      "viaf": "https://viaf.org/viaf/90062915",
+      "lc": "https://id.loc.gov/authorities/names/n85210805"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-272",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents, page 1</p>",
+    "part_notes": "<p>Colophon deleted, page 272</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "s-ul-farai-is-sajawandi-v20-364",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 21",
+   "pages": 56,
+   "range": "1–49",
+   "script_names": "رقعه",
+   "copy_date_raw": "8 رجب 1326ق",
+   "incipit_text": "أحمدک یا من أسست أصول الشریعة الغراء بمحکم کتابک",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881328",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881328,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881328",
+    "shelfmark": "MS 21",
+    "project": "EOH 00021",
+    "title": "Taḥrīr al-miqyās fī taqrīr al-qiyās",
+    "title_ns": "تحرير المقياس فى تقرير القياس",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Taḥrīr al-miqyās fī taqrīr al-qiyās",
+    "uniform_title_key": "11475",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-49",
+    "layout": "1 column, 16-19 lines per page",
+    "script": "Ruq‘ah",
+    "date": "8 Rajab 1326 AH",
+    "year": 1908,
+    "item_notes": "<p>Treatise on analogy. Composition dated 24 Jumād&aacute; al-Thānī 1322 AH (1904 CE), page 49. Notes and poems in praise of the text (<em>taqrīẓ</em>), pages 50-52</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الغزى الحنفى. Colophon, page 49</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تحریر المقیاس فی تقریر القیاس",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الحنفی",
+    "language": "عربی",
+    "transliteration": "taḥrīr-ul miqyās fī taqrīr-il qiyās",
+    "key": "vhmml:11475",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 22",
+   "pages": 150,
+   "range": "1–100",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله القائم بذاته المنفرد بعزته القیوم علی سائر مبتدعاته الذی فتح لاولیائه باب محبته",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881329",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881329,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881329",
+    "shelfmark": "MS 22",
+    "project": "EOH 00022",
+    "title": "Muhimmāt ṭarāʼiq al-sādah al-Ṣūfīyah",
+    "title_ns": "مجموع لطيف ومنهاج ظريف ذكرت فيه مهمات طرائق السادة الصوفية",
+    "author": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+    "author_ns": "احمد بسيسو الغزي الحنفي الشاذلى الخلوتي الرفاعي القادري الاحمدى الدسوقى السعدي",
+    "author_viaf": "https://viaf.org/viaf/15159154191011991832",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020066581",
+    "uniform_title": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911. Muhimmāt ṭarāʼiq al-sādah al-Ṣūfīyah",
+    "uniform_title_key": "11476",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "احمد بسيسو الغزي الحنفي الشاذلى الخلوتي الرفاعي القادري الاحمدى الدسوقى السعدي",
+      "name": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+      "viaf": "https://viaf.org/viaf/15159154191011991832",
+      "lc": "https://id.loc.gov/authorities/names/no2020066581"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-100",
+    "layout": "1 column, 21-31 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Treatise and anthology on the Sufi orders. Notes of the author, including a note dated Muḥarram 1289 AH (1872 CE), page 1; table of the author&#39;s students dated 1272-1344 AH (1856-1926 CE), pages 101-148</p>",
+    "part_notes": "<p>Excerpts, page 1</p>",
+    "notes": "<p>Notes, front pastedown</p>",
+    "genres": [
+     "Taṣawwuf",
+     "Prayers",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مجموع لطیف ومنهاج ظریف ذکرت فیه مهمات طرائق السادة الصوفیة",
+    "author_name": "احمد بسیسو الغزی الحنفی الشاذلی الخلوتی الرفاعی القادری الاحمدی الدسوقی السعدی",
+    "language": "عربی",
+    "transliteration": "muhimmāt ṭarā’iq-us sāda-ṣ ṣūfīya",
+    "key": "vhmml:11476",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 23",
+   "pages": 24,
+   "range": "1–23",
+   "script_names": "رقعه",
+   "copy_date_raw": "21 جمادی الاولی 1325ق",
+   "incipit_text": "الحمد لله الذی جذب قلوب اصفیائه بسلسلة صفائه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881330",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881330,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881330",
+    "shelfmark": "MS 23",
+    "project": "EOH 00023",
+    "title": "Thabat al-ṭuruq al-Ṣūfīyah",
+    "title_ns": "ثبت للطرق السنيه الصوفيه",
+    "alternate_titles": [
+     "Thabat lil-ṭuruq al-Sunnīyah al-Ṣūfīyah"
+    ],
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Thabat al-ṭuruq al-Ṣūfīyah",
+    "uniform_title_key": "11477",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-23",
+    "layout": "1 column, 19-21 lines per page",
+    "script": "Ruq‘ah",
+    "date": "21 Jumādá al-Awwal 1325 AH",
+    "year": 1907,
+    "item_notes": "<p>Treatise on the Sufi orders. Note and seals of approval by Aḥmad Bisīsū,&nbsp;dated 22 Jumād&aacute; al-Awwal 1325 AH (1907 CE), page 1</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع. Colophon, page 23</p>",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "ثبت للطرق السنیه الصوفیه",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الحنفی",
+    "language": "عربی",
+    "transliteration": "ṯabat-uṭ ṭuruq-iṣ ṣūfīya",
+    "key": "vhmml:11477",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 24",
+   "pages": 56,
+   "range": "1–53",
+   "script_names": "نسخ",
+   "scribe_name": "احمد بسیسو الغزی الحنفی الشاذلی",
+   "copy_date_raw": "4 ذی القعده 1273ق",
+   "incipit_text": "الحمد لله الذی فتح بمفاتیح الغیوب اقفال القلوب",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881331",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881331,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881331",
+    "shelfmark": "MS 24",
+    "project": "EOH 00024",
+    "title": "Ḥall al-rumūz wa-mafātīḥ al-kunūz",
+    "title_ns": "حل الرموز ومفاتيح الكنوز",
+    "alternate_titles": [
+     "Solving the puzzles and unlocking the treasures"
+    ],
+    "author": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+    "author_ns": "عبد السلام ابن محمد بن غانم المقدسي",
+    "author_viaf": "https://viaf.org/viaf/81960987",
+    "author_lc": "https://id.loc.gov/authorities/names/n84077355",
+    "uniform_title": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279? Ḥall al-rumūz wa-mafātīḥ al-kunūz",
+    "uniform_title_key": "2136",
+    "uniform_title_viaf": "https://viaf.org/viaf/306154741627153110001",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019003635",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد السلام ابن محمد بن غانم المقدسي",
+      "name": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+      "viaf": "https://viaf.org/viaf/81960987",
+      "lc": "https://id.loc.gov/authorities/names/n84077355"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-53",
+    "layout": "1 column, 30-31 lines per page",
+    "script": "Naskh",
+    "date": "4 Dhū al-Qaʻdah 1273 AH",
+    "year": 1857,
+    "part_notes": "<p>Colophon, page 53. Copied at مسجد مكة المشرفة تجاه بيت الله الحرام. Poem on music and dancing, page 54</p>",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "all-ur-rumuz-wa-mafati-ul-kunuz-v13-849",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 25",
+   "pages": 20,
+   "range": "1–18",
+   "script_names": "نسخ",
+   "copy_date_raw": "رجب 1310ق",
+   "incipit_text": "الحمد لله الهادی الی سواء الطریق المانح لصفوته من خلقه الهدایة والتوفیق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881332",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881332,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881332",
+    "shelfmark": "MS 25",
+    "project": "EOH 00025",
+    "title": "al-Maqāṣid al-Ḥamīdīyah fī taʼyīd wa-nuṣrat al-sādah al-Ṣūfīyah",
+    "title_ns": "المقاصد الحميدية في تاييد ونصرة السادة الصوفيه",
+    "author": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+    "author_ns": "احمد بسيسو الغزي الحنفي الشاذلي الحسيني",
+    "author_viaf": "https://viaf.org/viaf/15159154191011991832",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020066581",
+    "uniform_title": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911. Maqāṣid al-Ḥamīdīyah fī taʼyīd wa-nuṣrat al-sādah al-Ṣūfīyah",
+    "uniform_title_key": "11471",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "احمد بسيسو الغزي الحنفي الشاذلي الحسيني",
+      "name": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+      "viaf": "https://viaf.org/viaf/15159154191011991832",
+      "lc": "https://id.loc.gov/authorities/names/no2020066581"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Abdülhamid II, Sultan of the Turks, 1842-1918",
+      "viaf": "https://viaf.org/viaf/9880442",
+      "lc": "https://id.loc.gov/authorities/names/n50035365"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-18",
+    "layout": "1 column, 27-28 lines per page",
+    "script": "Naskh",
+    "date": "Rajab 1310 AH",
+    "year": 1893,
+    "item_notes": "<p>Treatise on Sufism. Composition dated Rajab 1310 AH (1893 CE), page 18. Notes and poems in praise of the text (<em>taqrīẓ</em>), including a poem dated 1312 AH (1894 CE), pages 1, 19</p>",
+    "part_notes": "<p>Autograph. Colophon, page 18</p>",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "المقاصد-الحمیدیه-فی-تایید-ونصرة-السادة-الصوفیه-97052",
+    "method": "title_author",
+    "via_copy": "ps-jerusalem-khalidi-library|MS 852/2"
+   }
+  },
+  {
+   "shelfmark": "MS 26/1",
+   "pages": 168,
+   "range": "1–130",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "1181ق",
+   "incipit_text": "الحمد لله المنفرد بالخلق والتدبیر الواحد فی الحکم والتقدیر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881333",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881333,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881333",
+    "shelfmark": "MS 26",
+    "project": "EOH 00026",
+    "title": "al-Tanwīr fī isqāṭ al-tadbīr",
+    "title_ns": "التنوير فى اسقاط التدبير",
+    "author": "Ibn ʻAṭāʼ Allāh, Aḥmad ibn Muḥammad, -1309",
+    "author_ns": "ابو الفضل احمد بن محمد بن عبد الكريم السكندرى",
+    "author_viaf": "https://viaf.org/viaf/4918366",
+    "author_lc": "https://id.loc.gov/authorities/names/n79073518",
+    "uniform_title": "Ibn ʻAṭāʼ Allāh, Aḥmad ibn Muḥammad, -1309. Tanwīr fī isqāṭ al-tadbīr",
+    "uniform_title_key": "5504",
+    "uniform_title_viaf": "https://viaf.org/viaf/4090151474823800490003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2021055687",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابو الفضل احمد بن محمد بن عبد الكريم السكندرى",
+      "name": "Ibn ʻAṭāʼ Allāh, Aḥmad ibn Muḥammad, -1309",
+      "viaf": "https://viaf.org/viaf/4918366",
+      "lc": "https://id.loc.gov/authorities/names/n79073518"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-130",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "1181 AH",
+    "year": 1767,
+    "item_notes": "<p>Treatise on divine providence. Copying dated 14 Rajab 1180 AH (1766 CE), page 130</p>",
+    "part_notes": "<p>Copied by على ابن الحاج احمد المصرى. Portions completed at different dates; colophons, pages 130, 163</p>",
+    "notes": "<p>Prayer, rear flyleaf</p>",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "at-tanwir-fi-isqat-it-tadbir-v9-744",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 26/2",
+   "pages": 168,
+   "range": "132–163",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "1181ق",
+   "incipit_text": "الحمد لله الاحدی الذات الفردی الصفات",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881333",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881333,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881333",
+    "shelfmark": "MS 26",
+    "project": "EOH 00026",
+    "title": "Kitāb al-shajarah",
+    "title_ns": "كتاب الشجرة",
+    "alternate_titles": [
+     "Tree of existence"
+    ],
+    "author": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+    "author_ns": "ابو محمد عز الدين بن عبد السلام بن احمد بن غانم المقدسي",
+    "author_viaf": "https://viaf.org/viaf/81960987",
+    "author_lc": "https://id.loc.gov/authorities/names/n84077355",
+    "uniform_title": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279? Kitāb al-shajarah",
+    "uniform_title_key": "11472",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابو محمد عز الدين بن عبد السلام بن احمد بن غانم المقدسي",
+      "name": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+      "viaf": "https://viaf.org/viaf/81960987",
+      "lc": "https://id.loc.gov/authorities/names/n84077355"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 132-163",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "1181 AH",
+    "year": 1767,
+    "part_notes": "<p>Copied by على ابن الحاج احمد المصرى. Portions completed at different dates; colophons, pages 130, 163</p>",
+    "notes": "<p>Prayer, rear flyleaf</p>",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-الشجرة-97075",
+    "method": "title_author",
+    "via_record": "vhmml:509598"
+   }
+  },
+  {
+   "shelfmark": "MS 27",
+   "pages": 54,
+   "range": "1–51",
+   "lines": 27,
+   "script_names": "نسخ",
+   "copy_date_raw": "شوال 1321ق",
+   "incipit_text": "حمدا لمن تنزه عن الوالد والمولود وتقدس عن ان یحیط بکنه ذاته موجود",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881334",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881334,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881334",
+    "shelfmark": "MS 27",
+    "project": "EOH 00027",
+    "title": "al-Fayḍ al-mustanīr ʻalá mawlid Ṭāhā al-bashīr",
+    "title_ns": "الفيض المستنير علي مولد طه البشير",
+    "alternate_titles": [
+     "Commentary on his own account of the nativity of the Prophet"
+    ],
+    "author": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+    "author_ns": "الشيخ احمد بسيسو الكيالى الحنفى الغزى",
+    "author_viaf": "https://viaf.org/viaf/15159154191011991832",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020066581",
+    "uniform_title": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911. Fayḍ al-mustanīr ʻalá mawlid Ṭāhā al-bashīr",
+    "uniform_title_key": "11478",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الشيخ احمد بسيسو الكيالى الحنفى الغزى",
+      "name": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+      "viaf": "https://viaf.org/viaf/15159154191011991832",
+      "lc": "https://id.loc.gov/authorities/names/no2020066581"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-51",
+    "layout": "1 column, 27 lines per page",
+    "script": "Naskh",
+    "date": "Shawwāl 1321 AH",
+    "year": 1904,
+    "item_notes": "<p>Composition dated 1271 AH (1855 CE), page 51. Poems in praise of the text (<em>taqrīẓ</em>), page 1</p>",
+    "part_notes": "<p>Autograph. Colophon, page 51</p>",
+    "genres": [
+     "Commentaries",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الفیض المستنیر علی مولد طه البشیر",
+    "author_name": "الشیخ احمد بسیسو الکیالی الحنفی الغزی",
+    "language": "عربی",
+    "transliteration": "al-fayḍ-ul mustanīr ‘alá mawlid ṭāhā-l bašīr",
+    "key": "vhmml:11478",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 28",
+   "pages": 64,
+   "range": "1–63",
+   "lines": 27,
+   "script_names": "نسخ",
+   "copy_date_raw": "13 رجب 1310ق",
+   "incipit_text": "حمدا لمن تنزه عن الوالد والمولود وتقدس عن ان یحیط بکنه ذاته موجود",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881335",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881335,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881335",
+    "shelfmark": "MS 28",
+    "project": "EOH 00028",
+    "title": "al-Fayḍ al-mustanīr ʻalá mawlid Ṭāhā al-bashīr",
+    "title_ns": "الفيض المستنير علي مولد طه البشير",
+    "alternate_titles": [
+     "Commentary on his own account of the nativity of the Prophet"
+    ],
+    "author": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+    "author_ns": "احمد بسيسو الغزي الحنفي",
+    "author_viaf": "https://viaf.org/viaf/15159154191011991832",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020066581",
+    "uniform_title": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911. Fayḍ al-mustanīr ʻalá mawlid Ṭāhā al-bashīr",
+    "uniform_title_key": "11478",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "احمد بسيسو الغزي الحنفي",
+      "name": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+      "viaf": "https://viaf.org/viaf/15159154191011991832",
+      "lc": "https://id.loc.gov/authorities/names/no2020066581"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-63",
+    "layout": "1 column, 27 lines per page",
+    "script": "Naskh",
+    "date": "13 Rajab 1310 AH",
+    "year": 1893,
+    "item_notes": "<p>Composition dated 14 Shaʻbān 1271 AH (1855 CE), page 63</p>",
+    "part_notes": "<p>Autograph of احمد بسيسو. Colophon, page 63</p>",
+    "genres": [
+     "Commentaries",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الفیض المستنیر علی مولد طه البشیر",
+    "author_name": "احمد بسیسو الغزی الحنفی",
+    "language": "عربی",
+    "transliteration": "al-fayḍ-ul mustanīr ‘alá mawlid ṭāhā-l bašīr",
+    "key": "vhmml:11478",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 29",
+   "pages": 116,
+   "range": "3–116",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الهادی الی سواء الطریق الجامع القلوب اهل صفائه غب الشتات والتفریق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881336",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881336,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881336",
+    "shelfmark": "MS 29",
+    "project": "EOH 00029",
+    "title": "Anthology on magic",
+    "title_ns": "مجموع مشتمل علي فوائد وقواعد وضوابط من عدة فنون من نوادر غريبه وتحائف عجيبه",
+    "author": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+    "author_ns": "احمد بسيسو الحنفي الشاذلي",
+    "author_viaf": "https://viaf.org/viaf/15159154191011991832",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020066581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "احمد بسيسو الحنفي الشاذلي",
+      "name": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+      "viaf": "https://viaf.org/viaf/15159154191011991832",
+      "lc": "https://id.loc.gov/authorities/names/no2020066581"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-116",
+    "layout": "1 column, 29-34 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Notes and excerpts, page 3</p>",
+    "notes": "<p>Notes and excerpts, front flyleaves</p>",
+    "genres": [
+     "Poems",
+     "Magical texts"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مجموع مشتمل علی فوائد وقواعد وضوابط من عدة فنون من نوادر غریبه وتحائف عجیبه",
+    "author_name": "احمد بسیسو الحنفی الشاذلی",
+    "language": "عربی",
+    "transliteration": "anṯology on magic",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 30",
+   "pages": 174,
+   "range": "3–170",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "16 محرم 1313ق",
+   "incipit_text": "الحمد لله الذی رفع قدر من انتصب لنفع العباد واعلی شأنه علی منابر التوفیق والانقیاد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881337",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881337,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881337",
+    "shelfmark": "MS 30",
+    "project": "EOH 00030",
+    "title": "Mukhtaṣar dīwān khuṭab al-Saqqā",
+    "title_ns": "مختصر ديوان المرحوم الشيخ ابراهيم السقا في الخطب المنبريه مع ملحقات اخره ليست منه",
+    "alternate_titles": [
+     "Abridgement of al-Saqqā's homilies"
+    ],
+    "author": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+    "author_ns": "احمد بسيسو ابو المعالي",
+    "author_viaf": "https://viaf.org/viaf/15159154191011991832",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020066581",
+    "uniform_title": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911. Mukhtaṣar dīwān khuṭab al-Saqqā",
+    "uniform_title_key": "11479",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "احمد بسيسو ابو المعالي",
+      "name": "Bisīsū, Aḥmad al-Ghazzī, 1824 or 1825-1911",
+      "viaf": "https://viaf.org/viaf/15159154191011991832",
+      "lc": "https://id.loc.gov/authorities/names/no2020066581"
+     },
+     {
+      "name": "Saqqā, Ibrāhīm ibn ʻAlī, 1797 or 1798-1880 or 1881",
+      "viaf": "https://viaf.org/viaf/41724838",
+      "lc": "https://id.loc.gov/authorities/names/nr94033743"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 3-170",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "16 Muḥarram 1313 AH",
+    "year": 1895,
+    "part_notes": "<p>Autograph. Colophon, page 170. Notes and excerpts, pages 1-3</p>",
+    "genres": [
+     "Sermons",
+     "Homiliaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مختصر دیوان المرحوم الشیخ ابراهیم السقا فی الخطب المنبریه مع ملحقات اخره لیست منه",
+    "author_name": "احمد بسیسو ابو المعالی",
+    "language": "عربی",
+    "transliteration": "muxtaṣar dīwān xuṭab-us saqqā",
+    "key": "vhmml:11479",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 31/1",
+   "pages": 154,
+   "range": "1–121",
+   "script_names": "نسخ",
+   "scribe_name": "احمد بسیسو الغزی الحنفی",
+   "copy_date_raw": "13 شوال 1269ق",
+   "incipit_text": "یقول من آساء واسمه حسن لکن له ظن بمولاه حسن",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881338",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881338,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881338",
+    "shelfmark": "MS 31",
+    "project": "EOH 00031",
+    "title": "Nayl al-arab fī muthallathāt al-ʻArab",
+    "title_ns": "نيل الارب فى مثلثات العرب",
+    "author": "Quwaydir, Ḥasan ibn ʻAlī, 1789 or 1790-1845 or 1846",
+    "author_ns": "قويدر، حسن بن علي",
+    "author_viaf": "https://viaf.org/viaf/41717941",
+    "author_lc": "https://id.loc.gov/authorities/names/nr93049730",
+    "uniform_title": "Quwaydir, Ḥasan ibn ʻAlī, 1789 or 1790-1845 or 1846. Nayl al-arab fī muthallathāt al-ʻArab",
+    "uniform_title_key": "11480",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قويدر، حسن بن علي",
+      "name": "Quwaydir, Ḥasan ibn ʻAlī, 1789 or 1790-1845 or 1846",
+      "viaf": "https://viaf.org/viaf/41717941",
+      "lc": "https://id.loc.gov/authorities/names/nr93049730"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-121",
+    "layout": "2 columns, 17-28 lines per page",
+    "script": "Naskh",
+    "date": "13 Shawwāl 1269 AH",
+    "year": 1853,
+    "item_notes": "<p>Poem. Composition dated 1260 AH (1844 CE), page 118. Index, pages 119-121. Copying dated 6 Shawwāl 1269 AH (1853 CE), page 118</p>",
+    "part_notes": "<p>Copied by احمد يوسف تركي and احمد بسيسو الغزي الحنفى. Portions completed at different dates; colophons, pages 118, 139. Poems and excerpts, including a poem dated 1256 AH (1840 CE), pages 124, 153</p>",
+    "notes": "<p>Birth note dated 6 Ramaḍān 1347 AH (1929 CE), page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "نیل الارب فی مثلثات العرب",
+    "author_name": "قویدر، حسن بن علی",
+    "language": "عربی",
+    "transliteration": "nayl-ul arab fī muṯallaṯāt-il ‘arab",
+    "key": "vhmml:11480",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 31/2",
+   "pages": 154,
+   "range": "122–123",
+   "script_names": "نسخ",
+   "scribe_name": "احمد بسیسو الغزی الحنفی",
+   "copy_date_raw": "13 شوال 1269ق",
+   "incipit_text": "رأی اللوم من کل الجهات فراعه فلا تنکروا اعراضه وامتناعه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881338",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881338,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881338",
+    "shelfmark": "MS 31",
+    "project": "EOH 00031",
+    "title": "Poem",
+    "author": "Ibn al-Naḥḥās, Fatḥ Allāh ibn ʻAbd Allāh, -1642 or 1643",
+    "author_ns": "فتح الله ابن النحاس",
+    "author_viaf": "https://viaf.org/viaf/17086922",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92022824",
+    "uniform_title": "Ibn al-Naḥḥās, Fatḥ Allāh ibn ʻAbd Allāh, -1642 or 1643. Poems",
+    "uniform_title_key": "1960",
+    "uniform_title_viaf": "https://viaf.org/viaf/175050486",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n89115282",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فتح الله ابن النحاس",
+      "name": "Ibn al-Naḥḥās, Fatḥ Allāh ibn ʻAbd Allāh, -1642 or 1643",
+      "viaf": "https://viaf.org/viaf/17086922",
+      "lc": "https://id.loc.gov/authorities/names/nr92022824"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 122-123",
+    "layout": "2 columns, 17-28 lines per page",
+    "script": "Naskh",
+    "date": "13 Shawwāl 1269 AH",
+    "year": 1853,
+    "part_notes": "<p>Copied by احمد يوسف تركي and احمد بسيسو الغزي الحنفى. Portions completed at different dates; colophons, pages 118, 139. Poems and excerpts, including a poem dated 1256 AH (1840 CE), pages 124, 153</p>",
+    "notes": "<p>Birth note dated 6 Ramaḍān 1347 AH (1929 CE), page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شعر]",
+    "author_name": "فتح الله ابن النحاس",
+    "author_slug": "ebn-e-naas-fat-ol-lah-ebn-e-abd-ol-lah-33556",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 31/3",
+   "pages": 154,
+   "script_names": "نسخ",
+   "scribe_name": "احمد بسیسو الغزی الحنفی",
+   "copy_date_raw": "13 شوال 1269ق",
+   "incipit_text": "حمدا لمن اودع فی الأحداق سوادها الساری الی الأماقی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881338",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881338,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881338",
+    "shelfmark": "MS 31",
+    "project": "EOH 00031",
+    "title": "Poem",
+    "title_ns": "مزدوجة",
+    "alternate_titles": [
+     "Muzdawijah"
+    ],
+    "author": "Quwaydir, Ḥasan ibn ʻAlī, 1789 or 1790-1845 or 1846",
+    "author_ns": "قويدر، حسن بن علي",
+    "author_viaf": "https://viaf.org/viaf/41717941",
+    "author_lc": "https://id.loc.gov/authorities/names/nr93049730",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قويدر، حسن بن علي",
+      "name": "Quwaydir, Ḥasan ibn ʻAlī, 1789 or 1790-1845 or 1846",
+      "viaf": "https://viaf.org/viaf/41717941",
+      "lc": "https://id.loc.gov/authorities/names/nr93049730"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 125-139, 153-154",
+    "layout": "2 columns, 17-28 lines per page",
+    "script": "Naskh",
+    "date": "13 Shawwāl 1269 AH",
+    "year": 1853,
+    "item_notes": "<p>Incipit on page 154</p>",
+    "part_notes": "<p>Copied by احمد يوسف تركي and احمد بسيسو الغزي الحنفى. Portions completed at different dates; colophons, pages 118, 139. Poems and excerpts, including a poem dated 1256 AH (1840 CE), pages 124, 153</p>",
+    "notes": "<p>Birth note dated 6 Ramaḍān 1347 AH (1929 CE), page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مزدوجة",
+    "author_name": "قویدر، حسن بن علی",
+    "language": "عربی",
+    "transliteration": "poem",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 31/4",
+   "pages": 154,
+   "range": "140–142",
+   "script_names": "نسخ",
+   "scribe_name": "احمد بسیسو الغزی الحنفی",
+   "copy_date_raw": "13 شوال 1269ق",
+   "incipit_text": "صدری لسرد درع قرر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881338",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881338,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881338",
+    "shelfmark": "MS 31",
+    "project": "EOH 00031",
+    "title": "Poem in praise of al-Bājūrī",
+    "contributors": [
+     {
+      "type": "Dedicatee",
+      "name": "Bājūrī, Ibrāhīm ibn Muḥammad, 1783 or 1784-1860",
+      "viaf": "https://viaf.org/viaf/90053726",
+      "lc": "https://id.loc.gov/authorities/names/n84030637"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 140-142",
+    "layout": "2 columns, 17-28 lines per page",
+    "script": "Naskh",
+    "date": "13 Shawwāl 1269 AH",
+    "year": 1853,
+    "item_notes": "<p>Composition dated 1263 AH (1847 CE), page 142</p>",
+    "part_notes": "<p>Copied by احمد يوسف تركي and احمد بسيسو الغزي الحنفى. Portions completed at different dates; colophons, pages 118, 139. Poems and excerpts, including a poem dated 1256 AH (1840 CE), pages 124, 153</p>",
+    "notes": "<p>Birth note dated 6 Ramaḍān 1347 AH (1929 CE), page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "[شعری در ستایش باجوری]",
+    "language": "عربی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 31/5",
+   "pages": 154,
+   "range": "142–152",
+   "script_names": "نسخ",
+   "scribe_name": "احمد بسیسو الغزی الحنفی",
+   "copy_date_raw": "13 شوال 1269ق",
+   "incipit_text": "لله حمدی حسن فی الابتدا ثم صلاتی ثانیا طول المدا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881338",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881338,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881338",
+    "shelfmark": "MS 31",
+    "project": "EOH 00031",
+    "title": "Poem",
+    "title_ns": "مزدوجة",
+    "alternate_titles": [
+     "Muzdawijah"
+    ],
+    "author": "Mallāḥ, ʻAbd al-Raḥmān ibn Yaḥyá, -1634 or 1635",
+    "author_ns": "الملاح، عبد الرحمن بن يحيى",
+    "author_viaf": "https://viaf.org/viaf/314812391",
+    "author_lc": "https://id.loc.gov/authorities/names/no2004078608",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الملاح، عبد الرحمن بن يحيى",
+      "name": "Mallāḥ, ʻAbd al-Raḥmān ibn Yaḥyá, -1634 or 1635",
+      "viaf": "https://viaf.org/viaf/314812391",
+      "lc": "https://id.loc.gov/authorities/names/no2004078608"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 142-152",
+    "layout": "2 columns, 17-28 lines per page",
+    "script": "Naskh",
+    "date": "13 Shawwāl 1269 AH",
+    "year": 1853,
+    "part_notes": "<p>Copied by احمد يوسف تركي and احمد بسيسو الغزي الحنفى. Portions completed at different dates; colophons, pages 118, 139. Poems and excerpts, including a poem dated 1256 AH (1840 CE), pages 124, 153</p>",
+    "notes": "<p>Birth note dated 6 Ramaḍān 1347 AH (1929 CE), page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "مزدوجة",
+    "author_name": "الملاح، عبد الرحمن بن یحیی",
+    "language": "عربی",
+    "transliteration": "poem",
+    "method": "author_differs"
+   }
+  },
+  {
+   "shelfmark": "MS 32",
+   "pages": 20,
+   "range": "1–20",
+   "script_names": "رقعه",
+   "copy_date_raw": "28 ذی الحجه 1333ق",
+   "incipit_text": "الحمد لله مشرع الشرائع ومنوع الأحکام ومبدع الکون علی احسن نظام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881339",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881339,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881339",
+    "shelfmark": "MS 32",
+    "project": "EOH 00032",
+    "title": "Tanbīh al-maḥākim fī ṣiḥḥat al-iqrār fī ghayr majlis al-ḥākim",
+    "title_ns": "تنبيه المحاكم فى اعتبار الأقرار فى غير مجلس الحاكم",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الحنفى الأزهرى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Tanbīh al-maḥākim fī ṣiḥḥat al-iqrār fī ghayr majlis al-ḥākim",
+    "uniform_title_key": "11481",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الحنفى الأزهرى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-20",
+    "layout": "1 column, 20-24 lines per page",
+    "script": "Ruq‘ah",
+    "date": "28 Dhū al-Ḥijjah 1333 AH",
+    "year": 1915,
+    "item_notes": "<p>Treatise on out-of-court confessions. Composition dated 1331 AH (1913 CE), page 20</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الغزى الدمشقى الحنفى الأزهرى. Colophon, page 20</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تنبیه المحاکم فی اعتبار الأقرار فی غیر مجلس الحاکم",
+    "author_name": "عثمان ابو المحاسن الطباع الحنفی الأزهری",
+    "language": "عربی",
+    "transliteration": "tanbīh-ul maḥākim fī ṣiḥḥat-il iqrār fī ġayr majlis-il ḥākim",
+    "key": "vhmml:11481",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 33",
+   "pages": 16,
+   "range": "1–15",
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "الحمد لله الذی خلق الأنسان وسواه وعدله وکمله بالعلم والفهم وبالأخلاق الکریمة فضله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881340",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881340,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881340",
+    "shelfmark": "MS 33",
+    "project": "EOH 00033",
+    "title": "ʻAlam al-siyāsah fī ʻilm al-firāsah",
+    "title_ns": "علم السياسه فى علم الفراسة",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الغزى الدمشقى الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. ʻAlam al-siyāsah fī ʻilm al-firāsah",
+    "uniform_title_key": "11482",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الغزى الدمشقى الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-15",
+    "layout": "1 column, 16-21 lines per page",
+    "script": "Ruq‘ah",
+    "item_notes": "<p>Treatise on physiognomy</p>",
+    "part_notes": "<p>Autograph</p>",
+    "genres": [
+     "Scientific works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "علم السیاسه فی علم الفراسة",
+    "author_name": "عثمان ابو المحاسن الطباع الغزی الدمشقی الحنفی",
+    "language": "عربی",
+    "transliteration": "‘alam-us siyāsa fī ‘ilm-il firāsa",
+    "key": "vhmml:11482",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 34",
+   "pages": 328,
+   "range": "2–318",
+   "script_names": "رقعه",
+   "copy_date_raw": "27 جمادی الثانیه 1366ق",
+   "incipit_text": "الحمد لله مدبر العالم بقدرته معمر الکون بحکمته مغدق الفضل علی بلاده مفرق الخیر فی عباده",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881341",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881341,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881341",
+    "shelfmark": "MS 34",
+    "project": "EOH 00034",
+    "title": "Itḥāf al-aʻizzah fī tārīkh Ghazzah. Part 1",
+    "title_ns": "الجزء الأول من كتاب اتحاف الأعزة فى تاريخ غزة",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الدمشقى الغزى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Itḥāf al-aʻizzah fī tārīkh Ghazzah",
+    "uniform_title_key": "11483",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الدمشقى الغزى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-318",
+    "layout": "1 column, 30-34 lines per page",
+    "script": "Ruq‘ah",
+    "date": "27 Jumādá al-Thānī 1366 AH",
+    "year": 1947,
+    "item_notes": "<p>History of Gaza. Table of contents, pages 2-5; bibliography, pages 6-7. Notes and poems in praise of the text (<em>taqrīẓ</em>), including a poem dated 1330 AH (1912 CE), pages 9, 319</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن&nbsp;الطباع الغزى الدمشقى الحنفى الازهرى. Colophon, page 318</p>",
+    "notes": "<p>Printed illustration of a book, front and rear flyleaves</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الجزء الأول من کتاب اتحاف الأعزة فی تاریخ غزة",
+    "author_name": "عثمان ابو المحاسن الطباع الدمشقی الغزی",
+    "language": "عربی",
+    "transliteration": "itḥāf-ul a‘izza fī tārīx ġazza. part 1",
+    "key": "vhmml:11483",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 35",
+   "pages": 522,
+   "range": "1–495",
+   "script_names": "رقعه",
+   "copy_date_raw": "18 ذی الحجه 1324ق",
+   "incipit_text": "لک الحمد یا من وفقت من اردت لخدمة عبادک وهدیت من اجتبیت لخالص العمل فی بلادک",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881342",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881342,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881342",
+    "shelfmark": "MS 35",
+    "project": "EOH 00035",
+    "title": "Itḥāf al-aʻizzah fī tārīkh Ghazzah. Part 2",
+    "title_ns": "الجزء الثانى من كتاب اتحاف الأعزة فى تاريخ غزة",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان الطباع الدمشقى الغزى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Itḥāf al-aʻizzah fī tārīkh Ghazzah",
+    "uniform_title_key": "11483",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان الطباع الدمشقى الغزى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-495",
+    "layout": "1 column, 20-37 lines per page",
+    "script": "Ruq‘ah",
+    "date": "18 Dhū al-Ḥijjah 1324 AH",
+    "year": 1907,
+    "item_notes": "<p>History of Gaza. Table of contents, pages 489-495</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الخطيب والمدرس. Colophon, pages 484-485. Written at الجامع الكبير العمرى. Colophon describes later revisions to the text dated 1330-1362 AH (1912-1943 CE)</p>",
+    "genres": [
+     "Historical works",
+     "Biographies"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الجزء الثانی من کتاب اتحاف الأعزة فی تاریخ غزة",
+    "author_name": "عثمان الطباع الدمشقی الغزی",
+    "language": "عربی",
+    "transliteration": "itḥāf-ul a‘izza fī tārīx ġazza. part 2",
+    "key": "vhmml:11483",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 36",
+   "pages": 444,
+   "range": "5–440",
+   "lines": 29,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله الذی بمعونته تتم الأمور وبمؤنته الدارة علی خلقه یصلح احوال الجمهور",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881343",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881343,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881343",
+    "shelfmark": "MS 36",
+    "project": "EOH 00036",
+    "title": "al-Ḥaqīqah wa-al-majāz fī riḥlat bilād al-Shām wa-Miṣr wa-al-Ḥijāz",
+    "title_ns": "الحقيقة والمجاز فى رحلة بلاد الشام ومصر والحجاز",
+    "author": "Nābulusī, ʻAbd al-Ghanī ibn Ismāʻīl, 1641-1731",
+    "author_ns": "مولانا الشيخ عبد الغنى الشهير بابن النابلسى الحنفى القادرى",
+    "author_viaf": "https://viaf.org/viaf/96969918",
+    "author_lc": "https://id.loc.gov/authorities/names/n83198301",
+    "uniform_title": "Nābulusī, ʻAbd al-Ghanī ibn Ismāʻīl, 1641-1731. Ḥaqīqah wa-al-majāz fī riḥlat bilād al-Shām wa-Miṣr wa-al-Ḥijāz",
+    "uniform_title_key": "2741",
+    "uniform_title_viaf": "https://viaf.org/viaf/177906171",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n95083961",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولانا الشيخ عبد الغنى الشهير بابن النابلسى الحنفى القادرى",
+      "name": "Nābulusī, ʻAbd al-Ghanī ibn Ismāʻīl, 1641-1731",
+      "viaf": "https://viaf.org/viaf/96969918",
+      "lc": "https://id.loc.gov/authorities/names/n83198301"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 5-440",
+    "layout": "1 column, 29 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Travels. Table of contents, page 4</p>",
+    "notes": "<p>Poems, front flyleaf;&nbsp;reading notes from Jerusalem, Damascus, and Gaza dated 1270-1353 AH (1854-1934 CE), page 5; charm to prevent disease, page 440</p>",
+    "genres": [
+     "Travel literature",
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "الحقیقة-والمجاز-فی-رحلة-بلاد-الشام-ومصر-والحجاز-78354",
+    "method": "fihrist_key",
+    "via_record": "manuscript_9742"
+   }
+  },
+  {
+   "shelfmark": "MS 37",
+   "pages": 64,
+   "range": "1–63",
+   "script_names": "رقعه",
+   "copy_date_raw": "15 ذی القعده 1326ق",
+   "incipit_text": "الحمد لله رب العالمین والصلاة والسلام علی اشرف المرسلین وخاتم النبیین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881344",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881344,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881344",
+    "shelfmark": "MS 37",
+    "project": "EOH 00037",
+    "title": "Khulāṣat al-ansāb",
+    "title_ns": "خلاصة الأنساب",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن بن السيد مصطفى ابن السيد حامد بن الشيخ محمد بن السيد عبد الغنى ابن السيد محمد ابن السيد عثمان الطباع الغزى الدمشقى الحنفى الازهرى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Khulāṣat al-ansāb",
+    "uniform_title_key": "11484",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن بن السيد مصطفى ابن السيد حامد بن الشيخ محمد بن السيد عبد الغنى ابن السيد محمد ابن السيد عثمان الطباع الغزى الدمشقى الحنفى الازهرى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-63",
+    "layout": "1 column, 17-20 lines per page",
+    "script": "Ruq‘ah",
+    "date": "15 Dhū al-Qaʻdah 1326 AH",
+    "year": 1908,
+    "item_notes": "<p>Genealogy of the Prophet</p>",
+    "part_notes": "<p>Autograph of عثمان ابو المحاسن الطباع الغزى الحنفى. Colophon, page 63. Poems, page 1</p>",
+    "genres": [
+     "Genealogies"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "خلاصة الأنساب",
+    "author_name": "عثمان ابو المحاسن بن السید مصطفی ابن السید حامد بن الشیخ محمد بن السید عبد الغنی ابن السید محمد ابن السید عثمان الطباع الغزی الدمشقی الحنفی الازهری",
+    "language": "عربی",
+    "transliteration": "xulāṣat-ul ansāb",
+    "key": "vhmml:11484",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 38",
+   "pages": 30,
+   "range": "1–29",
+   "script_names": "رقعه",
+   "copy_date_raw": "12 ذی القعده 1331ق",
+   "incipit_text": "س ما هو علم الجغرافیه ج هو علم یعرف به وصف الأرض واسماء البلاد واوضاعها",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/881345",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 881345,
+    "url": "https://w3id.org/vhmml/readingRoom/view/881345",
+    "shelfmark": "MS 38",
+    "project": "EOH 00038",
+    "title": "al-Durūs al-awwalīyah lil-makātib al-waṭanīyah fī ʻilm al-jughrāfīyah wa-al-falak",
+    "title_ns": "الدروس الأولية للمكاتب الوطنية فى علم الجغرافيه والفلك",
+    "author": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+    "author_ns": "عثمان ابو المحاسن الطباع الحنفى",
+    "author_viaf": "https://viaf.org/viaf/17061584",
+    "author_lc": "https://id.loc.gov/authorities/names/nr00014499",
+    "uniform_title": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950. Durūs al-awwalīyah lil-makātib al-waṭanīyah fī ʻilm al-jughrāfīyah wa-al-falak",
+    "uniform_title_key": "11485",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عثمان ابو المحاسن الطباع الحنفى",
+      "name": "Ṭabbāʻ, ʻUthmān Muṣṭafá, 1882-1950",
+      "viaf": "https://viaf.org/viaf/17061584",
+      "lc": "https://id.loc.gov/authorities/names/nr00014499"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-29",
+    "layout": "1 column, 17-19 lines per page",
+    "script": "Ruq‘ah",
+    "date": "12 Dhū al-Qaʻdah 1331 AH",
+    "year": 1913,
+    "item_notes": "<p>Catechism on geography and astronomy</p>",
+    "part_notes": "<p>Autograph of عثمان الطباع. Colophon, page 29</p>",
+    "genres": [
+     "Geographical works",
+     "Scientific works",
+     "Catechisms"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الدروس الأولیة للمکاتب الوطنیة فی علم الجغرافیه والفلک",
+    "author_name": "عثمان ابو المحاسن الطباع الحنفی",
+    "language": "عربی",
+    "transliteration": "ad-durūs-ul awwalīya lil-makātib-il waṭanīya fī ‘ilm-il juġrāfīya wa al-falak",
+    "key": "vhmml:11485",
+    "method": "no_match"
+   }
+  }
+ ]
+}
