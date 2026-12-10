@@ -18334,3 +18334,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کد:** کد تازه‌ای ندارد.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_monzavi_reads_the_history_of_tazkiras_page_before_volume`.
 
+### گام ۱۴.۶۳۷: placeholder کادر جست‌وجوی خانه
+
+- **`home.blade.php`:** `x-data` زبانه‌ها `placeholders` را با `@js([...])` می‌گیرد (چهار کلید `__()`)؛ کادر `:placeholder="placeholders[activeTab]"` دارد و `placeholder` ثابتش عبارت زبانۀ `works` است.
+- **فاصله‌ها:** کادر `pr-10 sm:pr-12 pl-14 sm:pl-28`، ذره‌بین `right-3.5 sm:right-4`، دکمه `px-3.5 sm:px-5` با `aria-label` و نوشتۀ `hidden sm:inline`، برگۀ جست‌وجو `px-3 sm:px-10`.
+- **سنجش در ۳۷۵ پیکسل (canvas `measureText` با فونت کادر):** جای متن ۲۱۹ پیکسل؛ عبارت‌ها ۱۳۰، ۲۱۶، ۶۶ و ۵۴ پیکسل. در عرض ۳۶۰ پیکسل جای متن ۲۰۴ پیکسل است و عبارت زبانۀ «نسخه‌ها» کمی بریده می‌شود.
+- **`lang/ar.json`:** کلید بلند پیشین برداشته شد و سه کلید تازه آمد (`نام کاتب` از پیش بود).
+
+### گام ۱۴.۶۳۸: زبانه‌ها و کادر `search.blade.php` در موبایل
+
+- **زبانه‌ها:** ظرف `flex flex-wrap gap-x-1 gap-y-1.5 sm:gap-2`؛ «دامنه:» `w-full sm:w-auto`؛ هر زبانه `px-2.5 sm:px-3 whitespace-nowrap`.
+- **کادر:** `pr-10 sm:pr-12 pl-14 sm:pl-28`؛ ذره‌بین `right-3.5 sm:right-4` و `pointer-events-none`؛ دکمه `px-3.5 sm:px-5` با `aria-label`، نوشتۀ `hidden sm:inline` و پیکان `sm:hidden`.
+- **سنجش در ۳۷۵ پیکسل:** `scrollWidth` برابر ۳۷۵؛ هر پنج زبانه ۲۴ پیکسل بلندی دارد (یک خط)، با شمارش‌ها در دو ردیف؛ placeholder ۱۷۸ پیکسل در جای ۱۹۵ پیکسلی.
