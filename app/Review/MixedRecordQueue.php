@@ -43,6 +43,12 @@ class MixedRecordQueue extends PersonQueue
         return 'mixed';
     }
 
+    /** A record two people were merged into (merges:lost-values --queue) is the reviewer's to roll back, not a question of copies */
+    public function open(): Builder
+    {
+        return parent::open()->where('person_reviews.key', 'not like', \App\Services\PersonReviewQueue::JUDGED . 'merge:%');
+    }
+
     public function title(): string
     {
         return 'یک نام، چند کاتب؟';

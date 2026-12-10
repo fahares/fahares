@@ -276,7 +276,97 @@ class Contributions
 
         $items = self::summarize($suggestions)->map(fn (array $item) => $item + ['line' => self::line($item, $record), 'children' => []]);
 
+        $items = self::withMergeLogs($items, $record);
+
         return $record instanceof \App\Models\Manuscript ? self::withCopyMerges($items, $record) : $items;
+    }
+
+    /**
+     * What each merge into this record brought (backlog item 100, part 2), read from its audit log entry and from the
+     * later fills of it (merges:lost-values): the names it added, the works and copies that came over, the fields it
+     * filled, and the readings it kept, which go under it instead of standing as lines of their own. A merge made from
+     * a suggestion gets these under its own line; one made in the panel or by a command gets a line of its own.
+     */
+    private static function withMergeLogs(Collection $items, Model $record): Collection
+    {
+        $logs = AuditLog::where('auditable_type', $record::class)->where('auditable_id', $record->getKey())->where('action', 'merge')
+            ->orderBy('id')->get()->reject(fn (AuditLog $log) => $log->isRolledBack());
+        if ($logs->isEmpty()) {
+            return $items;
+        }
+        $fills = AuditLog::where('auditable_type', $record::class)->where('auditable_id', $record->getKey())->where('action', 'update')
+            ->whereNotNull('new_values->merge_log_id')->get()->reject(fn (AuditLog $log) => $log->isRolledBack())
+            ->groupBy(fn (AuditLog $log) => (int) $log->new_values['merge_log_id']);
+        $labels = [];
+        foreach (MergeComparison::specs($record::class) as $spec) {
+            foreach ($spec['columns'] as $column) {
+                // the form's hint in brackets is not part of the field's name
+                $labels[$column] ??= Str::before($spec['label'], ' (');
+            }
+        }
+        $isReading = fn (array $item, $removed) => $item['suggestion']?->machineOrigin() === 'merge'
+            && (int) ($item['suggestion']->resolution['merged_id'] ?? 0) === (int) $removed;
+        $claimed = [];
+        $events = [];
+
+        foreach ($logs as $log) {
+            $old = (array) $log->old_values;
+            $new = (array) $log->new_values;
+            $removed = $old['source_id'] ?? ($old['source_snapshot']['id'] ?? null);
+            $children = [];
+            $names = array_merge((array) ($new['added_aliases'] ?? []), (array) ($old['added_aliases'] ?? []));
+            if ($names) {
+                $children[] = [__('نام دیگر شد: :names', ['names' => '«' . implode('»، «', array_unique($names)) . '»'])];
+            }
+            if ($wrong = (array) ($new['added_wrong_names'] ?? [])) {
+                $children[] = [__('صورت نادرست نام، فقط برای جست‌وجو: :names', ['names' => '«' . implode('»، «', $wrong) . '»'])];
+            }
+            $works = count((array) ($old['transferred_work_ids'] ?? []));
+            $copies = count((array) ($old['transferred_manuscript_ids'] ?? $old['moved_manuscript_ids'] ?? $old['manuscripts'] ?? []));
+            if ($works) {
+                $children[] = [trans_choice(':count اثر از آن به این رکورد رسید.', $works, ['count' => \App\Support\Num::num($works)])];
+            }
+            if ($copies) {
+                $children[] = [trans_choice(':count نسخه از آن به این رکورد رسید.', $copies, ['count' => \App\Support\Num::num($copies)])];
+            }
+            $filled = (array) ($old['fields']['after'] ?? []);
+            foreach ($fills[$log->id] ?? [] as $fill) {
+                $filled += array_diff_key((array) $fill->new_values, array_flip(['reason', 'merge_log_id', 'removed_id', 'reading_ids']));
+            }
+            foreach ($filled as $column => $value) {
+                if (isset($labels[$column]) && ! is_array($value) && trim((string) $value) !== '') {
+                    $children[] = [__(':field از آن آمد: «:value»', ['field' => __($labels[$column]), 'value' => \App\Support\Num::digits((string) $value)])];
+                }
+            }
+            foreach ($items as $key => $item) {
+                if ($removed && $isReading($item, $removed)) {
+                    $children[] = [__('قول دیگر برای «:field»: «', ['field' => $item['action']]), $item['after']['label'] ?? '', '»'];
+                    $claimed[] = $key;
+                }
+            }
+
+            // a merge made from a suggestion already has its line: these go under it
+            $own = $items->search(fn ($item) => in_array($item['suggestion']?->relationDefinition()['apply'] ?? null, ['merge', 'merge_library', 'merge_people'], true)
+                && (int) ($item['suggestion']->resolution['removed_id'] ?? 0) === (int) $removed);
+            if ($own !== false) {
+                $items = $items->put($own, ['children' => array_merge($items[$own]['children'] ?? [], $children)] + $items[$own]);
+
+                continue;
+            }
+            $by = $log->user;
+            $events[] = [
+                'suggestion' => null,
+                'key' => 'merge-' . $log->id,
+                'date' => $log->created_at,
+                'contributor' => $by?->canAccessAdmin()
+                    ? ['kind' => 'staff', 'name' => self::STAFF_LABEL, 'user' => null, 'url' => null]
+                    : ['kind' => 'machine', 'name' => FieldSuggestion::MACHINE_ORIGINS['merge'], 'user' => null, 'url' => null],
+                'line' => [__('رکورد تکراری «:name» در این رکورد ادغام شد.', ['name' => self::snapshotLabel($old['source_snapshot'] ?? null, $removed)])],
+                'children' => $children,
+            ];
+        }
+
+        return $items->except($claimed)->concat($events)->sortByDesc(fn ($i) => $i['date']?->timestamp ?? 0)->values();
     }
 
     /**

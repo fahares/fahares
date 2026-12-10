@@ -23,6 +23,10 @@ use Illuminate\Support\Facades\DB;
  * removed one, and a value given otherwise becomes an alternative reading (قول دیگر) of the kept record, citing the
  * removed one (a note is kept both ways, one after the other). A value whose field takes no reading stays as it is.
  * Each kept record changed gets an audit log entry (reason merges:lost-values) that names the merge log.
+ *
+ * With --queue, a person merge whose two records give dates no one person can have (death years more than 15 years
+ * apart, or a century the other's death year is not in) goes to the panel's «رکوردهای قاطی‌شده» queue, where the merge
+ * is rolled back if they are two people (PersonReviewController::unmerge).
  */
 class MergeLostValuesCommand extends Command
 {
@@ -31,7 +35,8 @@ class MergeLostValuesCommand extends Command
         {--since= : only merges logged from this date (Y-m-d)}
         {--csv= : write the list to this file instead of the screen}
         {--limit=0 : stop after this many merges}
-        {--apply : fill the empty fields and record the differing values as alternative readings}';
+        {--apply : fill the empty fields and record the differing values as alternative readings}
+        {--queue : queue the person merges whose dates cannot be one person\'s, to be rolled back from the panel}';
 
     protected $description = 'Lists the field values past merges dropped, for review (backlog item 100)';
 
@@ -54,6 +59,7 @@ class MergeLostValuesCommand extends Command
         $lines = [];
         $counts = ['merges' => 0, 'gone' => 0, 'kept' => 0, 'empty' => 0, 'conflict' => 0, 'filled' => 0, 'readings' => 0, 'left' => 0];
         $apply = (bool) $this->option('apply');
+        $suspects = [];
 
         foreach ($query->lazyById(200) as $log) {
             if ($limit && $counts['merges'] >= $limit) {
@@ -87,6 +93,9 @@ class MergeLostValuesCommand extends Command
                     continue;
                 }
                 $empty = ($row['default'] ?? null) === MergeComparison::TAKE;
+                if (! $empty && $source instanceof Person && ($why = self::apart($row['key'], $this->shown($row['target']), $this->shown($row['source'])))) {
+                    $suspects[$log->id] = ['log' => $log, 'kept' => $target->getKey(), 'removed' => $source->getKey(), 'why' => array_merge($suspects[$log->id]['why'] ?? [], [$why])];
+                }
                 // two spellings of one value, apart only in spacing or digits, are no other reading
                 if (! $empty && $this->bare($this->shown($row['source'])) === $this->bare($this->shown($row['target']))) {
                     continue;
@@ -112,6 +121,20 @@ class MergeLostValuesCommand extends Command
             if ($apply && array_diff($choices, [MergeComparison::KEEP])) {
                 $this->restore($log, $source, $target, $choices);
             }
+        }
+
+        if ($this->option('queue')) {
+            $queued = 0;
+            foreach ($suspects as $logId => $s) {
+                $key = \App\Services\PersonReviewQueue::JUDGED . 'merge:' . $logId;
+                if (! \App\Models\PersonReview::where('key', $key)->exists()) {
+                    \App\Models\PersonReview::create(['type' => 'mixed', 'key' => $key, 'person_ids' => [(int) $s['kept']], 'status' => 'open',
+                        'reason' => 'merge #' . $logId, 'suggestion' => ['source' => 'merges:lost-values', 'merge_log_id' => $logId,
+                            'removed_id' => $s['removed'], 'comment' => 'دو رکورد ادغام‌شده با هم نمی‌خوانند: ' . implode('؛ ', array_unique($s['why']))]]);
+                    $queued++;
+                }
+            }
+            $this->line(sprintf('%d merges whose dates cannot be one person\'s; %d queued.', count($suspects), $queued));
         }
 
         $header = ['log', 'date', 'type', 'kept_id', 'removed_id', 'field', 'kind', 'kept_value', 'removed_value', $apply ? 'done' : 'would'];
@@ -162,6 +185,35 @@ class MergeLostValuesCommand extends Command
         return FieldSuggestion::where('suggestable_type', $target::class)->where('suggestable_id', $target->getKey())
             ->where('field_name', $row['key'])->where('status', 'approved')->pluck('suggested_value')
             ->contains(fn ($value) => TextAnchor::fold((string) $value) === $want);
+    }
+
+    /** Why two values of a person's dates cannot be one person's, or null */
+    public static function apart(string $field, string $kept, string $removed): ?string
+    {
+        $digits = fn (string $v) => strtr($v, array_combine(mb_str_split('۰۱۲۳۴۵۶۷۸۹'), range(0, 9)));
+        [$a, $b] = [$digits($kept), $digits($removed)];
+        if (in_array($field, ['death_year_hijri', 'death_year_gregorian'], true) && is_numeric($a) && is_numeric($b) && abs((int) $a - (int) $b) > 15) {
+            return 'وفات ' . \App\Support\Fa::digits($a) . ' در برابر ' . \App\Support\Fa::digits($b) . ($field === 'death_year_gregorian' ? ' م' : '');
+        }
+        if ($field === 'century_hijri' && is_numeric($a) && is_numeric($b) && $a !== $b) {
+            return 'سدۀ ' . \App\Support\Fa::digits($a) . ' در برابر ' . \App\Support\Fa::digits($b);
+        }
+        if ($field !== 'life_dates_raw' || ! str_contains($a, 'ق') || ! str_contains($b, 'ق')) {
+            return null;
+        }
+        $parse = function (string $v) {
+            $century = preg_match('/(?:ق|قرن)\s*(\d{1,2})(?!\d)/u', $v, $m) ? (int) $m[1] : null;
+            $rest = $century ? preg_replace('/(?:ق|قرن)\s*\d{1,2}(?!\d)/u', '', $v) : $v;
+            preg_match_all('/\d{2,4}/', $rest, $years);
+
+            return ['century' => $century, 'death' => $years[0] ? (int) end($years[0]) : null];
+        };
+        [$p, $q] = [$parse($a), $parse($b)];
+        $apart = ($p['death'] && $q['death'] && abs($p['death'] - $q['death']) > 15)
+            || ($p['century'] && $q['death'] && (int) ceil($q['death'] / 100) !== $p['century'])
+            || ($q['century'] && $p['death'] && (int) ceil($p['death'] / 100) !== $q['century']);
+
+        return $apart ? '«' . $kept . '» در برابر «' . $removed . '»' : null;
     }
 
     private function bare(string $value): string
