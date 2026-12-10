@@ -1,5 +1,7 @@
 // The suggestion modal shared by record pages. Per-field buttons dispatch
 // `suggest-field` with {field}; the general button dispatches it with {general: true} (and an optional starting {value}).
+// «مشارکت در این صفحه» dispatches it with {choose: true} (step 14.603): the window first asks what the reader wants to
+// say (config.cards), and each answer opens only its own form; fixing a value turns on the ✎ of the fields instead.
 // «افزودن یادداشت» of a copy's page dispatches it with {newNote: true}: the form then asks the note's type, which is the field.
 // Only signed-in users suggest (backlog item 76), but a guest fills the form first (step 14.156): the sign-in dialog
 // comes at «ارسال». Its short sign-up sends the waiting suggestion at once; signing in another way returns to the same
@@ -131,6 +133,7 @@ export default (config) => ({
 
     keyFor(detail) {
         if (detail.mode) return 'mode';
+        if (detail.choose) return 'choose';
         if (detail.note) return 'note';
         if (detail.newNote) return 'newnote';
         if (detail.general) return detail.relation ? 'general.' + detail.relation : 'general';
@@ -141,6 +144,7 @@ export default (config) => ({
         const [kind, ...rest] = key.split('.');
         const name = rest.join('.');
         if (kind === 'mode') return { mode: true };
+        if (kind === 'choose') return { choose: true };
         if (kind === 'note') return Object.keys(this.config.noteTypes).length ? { note: true } : null;
         if (kind === 'newnote') return this.config.newNotes ? { newNote: true } : null;
         if (kind === 'general') return name ? { general: true, relation: name } : { general: true };
@@ -164,7 +168,7 @@ export default (config) => ({
     },
 
     saveDraft() {
-        if (!this.formKey || this.formKey === 'mode' || this.editing) return;
+        if (!this.formKey || ['mode', 'choose'].includes(this.formKey) || this.editing) return;
         const draft = {
             value: this.value, pairValue: this.pairValue, rationale: this.rationale, basisKey: this.basisKey, personId: this.personId, relationKey: this.relationKey,
             roleKey: this.roleKey, roleName: this.roleName, newShelfmark: this.newShelfmark, volumeId: this.volumeId,
@@ -200,6 +204,16 @@ export default (config) => ({
         }
         this.errors = {};
         this.done = null;
+        if (detail.choose) {
+            // The window's first step: what the reader wants to say
+            this.mode = 'choose';
+            this.field = BLANK_FIELD;
+            this.relationKey = '';
+            this.inline = false;
+            this.pendingSend = false;
+            this.open = true;
+            return;
+        }
         this.personId = null;
         this.personResults = [];
         this.rationale = '';
@@ -270,9 +284,39 @@ export default (config) => ({
         this.open = true;
     },
 
+    // One of the window's choices (step 14.603): a card of config.cards, «field» (the ✎ of the fields), «note» or «free»
+    pickCard(key) {
+        if (key === 'field') {
+            this.open = false;
+            this.$store.suggest.on = true;
+            return;
+        }
+        if (key === 'note') this.start({ note: true });
+        else if (key === 'free') this.start({ general: true });
+        else this.start({ general: true, relation: key });
+    },
+
+    // The card the open general form belongs to: the one that holds its relation, or «free» for the free text
+    get cardKey() {
+        if (this.mode === 'note') return 'note';
+        if (this.mode !== 'general') return null;
+        if (!this.relationKey) return 'free';
+        return this.config.cards.find((c) => c.relations.some((r) => r.key === this.relationKey))?.key ?? null;
+    },
+
+    get card() {
+        return this.config.cards.find((c) => c.key === this.cardKey) ?? null;
+    },
+
+    // Back to the window's choices; what was typed stays as this form's draft
+    backToChoices() {
+        this.saveDraft();
+        this.start({ choose: true });
+    },
+
     // The grounds offered for this form: a typo is a ground for a field's value only
     get basisOptions() {
-        if (this.mode === 'note' || (this.mode === 'general' && !this.relationKey)) return [];
+        if (this.mode === 'note' || this.mode === 'choose') return [];
         // ...and a note to add is no typo (step 14.318)
         return this.config.basis.filter((b) => (this.mode === 'field' && !this.picking && !this.field.newNote) || !b.fieldOnly);
     },
@@ -642,7 +686,8 @@ export default (config) => ({
             this.errors = { note_type: 'نوع یادداشت را برگزینید.' };
             return;
         }
-        if (this.basisOptions.length && !this.basis) {
+        // ...which the free text of a general suggestion may go without
+        if (this.basisOptions.length && !this.basis && !(this.mode === 'general' && !this.relationKey)) {
             this.errors = { rationale_citation: 'یکی از گزینه‌های «بر چه پایه‌ای؟» را برگزینید.' };
             return;
         }
