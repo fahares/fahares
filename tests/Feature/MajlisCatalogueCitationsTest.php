@@ -116,4 +116,51 @@ class MajlisCatalogueCitationsTest extends TestCase
         $this->assertSame([['marashi-test', 1, 76]], $cites('[مرعشی٧٦/١؛ التراث العربی١٥١/١]', 'damghan-test'));
         $this->assertSame([], $cites('[مرعشی٧٦/١]', 'rawdat-test'));
     }
+
+    /**
+     * Step 14.618: a volume_map keyed by name. Fuqaha's «الكرام البررة 590/2» is the Tabaqat's volume 11, its «نقباء
+     * البشر 1097/3» volume 15.
+     */
+    public function test_a_volume_map_is_chosen_by_the_name_before_the_pair()
+    {
+        $fuqaha = Source::create(['code' => 'fuqaha-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 10, 'title' => 'طبقات الفقهاء']);
+        $tabaqat = Source::create(['code' => 'tabaqat-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 10, 'title' => 'طبقات أعلام الشیعة', 'volumes_count' => 17]);
+        foreach ([10 => 461, 11 => 834, 12 => 650, 13 => 465, 14 => 901, 15 => 1278, 16 => 1661, 17 => 608] as $v => $last) {
+            SourceVolume::create(['source_id' => $tabaqat->id, 'volume_number' => $v, 'page_first' => 1, 'page_last' => $last]);
+        }
+        SourceCitationForm::create(['cited_source_id' => $tabaqat->id, 'citing_source_id' => $fuqaha->id, 'context' => 'page_text',
+            'names' => ['الكرام البررة', 'نقباء البشر'], 'options' => ['volumes' => 17, 'volume_map' => [
+                'الكرام البررة' => [1 => [10], 2 => [11], 3 => [12]],
+                'نقباء البشر' => [1 => [13], 2 => [14], 3 => [15], 4 => [16], 5 => [17]],
+            ]]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'fuqaha-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([[11, 590], [15, 1097]], $cites('الكرام البررة 590/2، نقباء البشر 1097/3'));
+        $this->assertSame([[13, 39]], $cites('نقباء البشر 39/1'));
+        // a page past the part's volume
+        $this->assertSame([], $cites('الكرام البررة 700/1'));
+    }
+
+    /**
+     * Step 14.625: a dash between two words of a name, the Kalam heritage's «ملك - طهران 1:56(1292، …)».
+     */
+    public function test_a_name_with_a_dash_in_it_is_read()
+    {
+        $kalam = Source::create(['code' => 'kalam-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 10, 'title' => 'معجم التراث الکلامی']);
+        $malek = Source::create(['code' => 'malek-dash', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست ملک', 'volumes_count' => 10]);
+        SourceVolume::create(['source_id' => $malek->id, 'volume_number' => 1, 'facsimile_code' => 'malek-img', 'page_first' => 1, 'page_last' => 623]);
+        SourceCitationForm::create(['cited_source_id' => $malek->id, 'citing_source_id' => $kalam->id, 'context' => 'page_text',
+            'regex' => 'ملک\\s*-?\\s*طهران', 'options' => ['volumes' => 10, 'pairs_after_name' => true, 'volume_first' => true]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'kalam-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['malek-dash', 1, 56]], $cites('ملك - طهران 1:56(1292، 1065 ه‍، 72 ورقة).'));
+        $this->assertSame([['malek-dash', 1, 56]], $cites('ملك طهران 1:56'));
+        $this->assertSame([], $cites('مكتبة دهخدا - طهران (273/5، 1228 ه‍).'));
+    }
 }

@@ -7,6 +7,7 @@
 // comes at «ارسال». Its short sign-up sends the waiting suggestion at once; signing in another way returns to the same
 // page with `?suggest=<key>`, which reopens the same form. What was typed is kept in sessionStorage meanwhile.
 // Templates read field.* before any field is chosen, so "no field" is a blank object, never null
+import { t } from './i18n';
 const BLANK_FIELD = { name: null, label: '', input: '', current: null, prefill: '', pending: 0 };
 // The inputs the edit mode edits in place (backlog item 67); the rest open the form, with its direct-edit button
 const INLINE_INPUTS = ['text', 'textarea', 'list', 'quote', 'integer', 'hijri_date', 'choice', 'boolean', 'person'];
@@ -425,10 +426,10 @@ export default (config) => ({
                 await this.refreshField(name);
                 this.undo = { id: null, name, label: this.undo.label, undone: true };
             } else {
-                this.undo = { ...this.undo, error: data.message || 'بازگردانی انجام نشد.' };
+                this.undo = { ...this.undo, error: data.message || t('بازگردانی انجام نشد.') };
             }
         } catch (e) {
-            this.undo = { ...this.undo, error: 'ارتباط با سرور برقرار نشد.' };
+            this.undo = { ...this.undo, error: t('ارتباط با سرور برقرار نشد.') };
         }
         this.undoBusy = false;
         this.undoTimer = setTimeout(() => { this.undo = null; }, UNDO_SHOWN_MS);
@@ -493,9 +494,9 @@ export default (config) => ({
             }
             this.gateErrors = res.status === 422
                 ? Object.fromEntries(Object.entries(data.errors ?? {}).map(([k, v]) => [k, v[0]]))
-                : { form: res.status === 429 ? 'تلاش‌ها بیش از حد بود. کمی بعد دوباره تلاش کنید.' : 'ثبت‌نام انجام نشد. صفحه را تازه کنید و دوباره تلاش کنید.' };
+                : { form: res.status === 429 ? t('تلاش‌ها بیش از حد بود. کمی بعد دوباره تلاش کنید.') : t('ثبت‌نام انجام نشد. صفحه را تازه کنید و دوباره تلاش کنید.') };
         } catch (e) {
-            this.gateErrors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
+            this.gateErrors = { form: t('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') };
         }
         this.gateBusy = false;
     },
@@ -537,10 +538,11 @@ export default (config) => ({
     },
 
     get title() {
-        if (this.mode === 'note') return 'افزودن یادداشت یا منبع پژوهشی';
-        if (this.picking && !this.field.name) return 'پیشنهاد افزودن یادداشت به این نسخه';
-        if (this.mode === 'field' && this.field.adds) return 'پیشنهاد ' + this.field.label;
-        return this.mode === 'general' ? 'پیشنهاد کلی دربارۀ این ' + this.config.typeLabel : 'پیشنهاد اصلاح ' + (this.field.label.includes('«') ? this.field.label : '«' + this.field.label + '»');
+        if (this.mode === 'note') return t('افزودن یادداشت یا منبع پژوهشی');
+        if (this.picking && !this.field.name) return t('پیشنهاد افزودن یادداشت به این نسخه');
+        if (this.mode === 'field' && this.field.adds) return t('پیشنهاد :label', { label: this.field.label });
+        if (this.mode === 'general') return t('پیشنهاد کلی دربارۀ این :type', { type: this.config.typeLabel });
+        return this.field.label.includes('«') ? t('پیشنهاد اصلاح :label', { label: this.field.label }) : t('پیشنهاد اصلاح «:label»', { label: this.field.label });
     },
 
     get relation() {
@@ -551,7 +553,7 @@ export default (config) => ({
     relationLabel(label) {
         if (this.relation?.apply !== 'record_relation' || !this.target || !this.config.recordLabel) return label;
         const short = (name) => '«' + (name.length > 60 ? name.slice(0, 59) + '…' : name) + '»';
-        const [here, chosen] = this.config.type === 'manuscript' ? ['این نسخه', 'نسخۀ انتخاب‌شده'] : ['این اثر', 'اثر انتخاب‌شده'];
+        const [here, chosen] = this.config.type === 'manuscript' ? [t('این نسخه'), t('نسخۀ انتخاب‌شده')] : [t('این اثر'), t('اثر انتخاب‌شده')];
         return label.replace(chosen, short(this.target.label)).replace(here, short(this.config.recordLabel));
     },
 
@@ -625,7 +627,7 @@ export default (config) => ({
     // Reviewers only: applies the value at once and reloads the page to show it
     async submitDirect() {
         if (this.picking && !this.field.name) {
-            this.errors = { note_type: 'نوع یادداشت را برگزینید.' };
+            this.errors = { note_type: t('نوع یادداشت را برگزینید.') };
             return;
         }
         this.submitting = true;
@@ -674,25 +676,25 @@ export default (config) => ({
             }
             this.errors = res.status === 422
                 ? Object.fromEntries(Object.entries(data.errors ?? {}).map(([k, v]) => [k, v[0]]))
-                : { form: 'ویرایش با خطا روبه‌رو شد.' };
+                : { form: t('ویرایش با خطا روبه‌رو شد.') };
         } catch (e) {
-            this.errors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
+            this.errors = { form: t('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') };
         }
         this.submitting = false;
     },
 
     async submit() {
         if (this.picking && !this.field.name) {
-            this.errors = { note_type: 'نوع یادداشت را برگزینید.' };
+            this.errors = { note_type: t('نوع یادداشت را برگزینید.') };
             return;
         }
         // ...which the free text of a general suggestion may go without
         if (this.basisOptions.length && !this.basis && !(this.mode === 'general' && !this.relationKey)) {
-            this.errors = { rationale_citation: 'یکی از گزینه‌های «بر چه پایه‌ای؟» را برگزینید.' };
+            this.errors = { rationale_citation: t('یکی از گزینه‌های «بر چه پایه‌ای؟» را برگزینید.') };
             return;
         }
         if (this.basis?.detail === 'required' && this.rationale.trim().length < 5) {
-            this.errors = { rationale_citation: 'دلیل یا منبع را در یک جمله بنویسید.' };
+            this.errors = { rationale_citation: t('دلیل یا منبع را در یک جمله بنویسید.') };
             return;
         }
         if (!this.config.signedIn) {
@@ -765,16 +767,16 @@ export default (config) => ({
                 this.gate = true;
             } else if (res.status === 419) {
                 this.saveDraft();
-                this.errors = { form: 'نشست شما منقضی شده است. صفحه را تازه کنید؛ متنی که نوشته‌اید نگه داشته شده است.' };
+                this.errors = { form: t('نشست شما منقضی شده است. صفحه را تازه کنید؛ متنی که نوشته‌اید نگه داشته شده است.') };
             } else if (res.status === 422) {
                 this.errors = Object.fromEntries(Object.entries(data.errors ?? {}).map(([k, v]) => [k, v[0]]));
             } else if (res.status === 429) {
-                this.errors = { form: 'تعداد پیشنهادهای ارسالی از این نشانی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.' };
+                this.errors = { form: t('تعداد پیشنهادهای ارسالی از این نشانی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.') };
             } else {
-                this.errors = { form: 'ارسال با خطا روبه‌رو شد. لطفاً دوباره تلاش کنید یا به info@fahares.net بنویسید.' };
+                this.errors = { form: t('ارسال با خطا روبه‌رو شد. لطفاً دوباره تلاش کنید یا به info@fahares.net بنویسید.') };
             }
         } catch (e) {
-            this.errors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
+            this.errors = { form: t('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') };
         }
         this.submitting = false;
     },

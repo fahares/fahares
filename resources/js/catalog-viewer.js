@@ -5,6 +5,7 @@
 // and moved with translate + scale (origin 0 0), so every zoom keeps the point under the pointer or fingers in place.
 // A hand-written engine rather than @panzoom/panzoom: the swipe, tap and double-tap rules need the same pointer stream
 // the pinch uses, and panzoom captures it for itself.
+import { t, num } from './i18n';
 const MAX_ZOOM = 5;          // times the fit scale
 const MIN_ZOOM = 0.5;
 const STEP = 1.25;           // a zoom button or key press
@@ -13,9 +14,8 @@ const DOUBLE_TAP_MS = 300;
 const SWIPE_MIN = 60;        // px of horizontal travel that turns the page
 const LONG_GAP = 3;          // pages: a shorter gap (a page left blank in the book) is stepped over but not listed
 const PAN_KEY = 75;
-const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
-
-const fa = (n) => String(n ?? '').replace(/\d/g, (d) => FA_DIGITS[d]);
+// a number in the page's digits, ungrouped (a null shows nothing)
+const fa = (n) => (n === null || n === undefined || n === '' ? '' : num(n, { useGrouping: false }));
 // Persian or Arabic-Indic digits typed into the jump box
 const latin = (s) => String(s).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x06F0).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660);
 const phone = () => window.matchMedia('(max-width: 639px), (pointer: coarse)').matches;
@@ -76,15 +76,15 @@ export default (config) => ({
 
     get pageLabel() {
         // «،» rather than «•», which reads as a Persian zero beside the digits
-        return `ج ${fa(this.volume)}، ص ${fa(this.page)}`;
+        return t('ج :volume، ص :page', { volume: fa(this.volume), page: fa(this.page) });
     },
 
     get countLabel() {
-        return this.last ? `صفحۀ ${fa(this.page)} از ${fa(this.last)}` : `صفحۀ ${fa(this.page)}`;
+        return this.last ? t('صفحۀ :page از :last', { page: fa(this.page), last: fa(this.last) }) : t('صفحۀ :page', { page: fa(this.page) });
     },
 
     get zoomLabel() {
-        return fa(Math.round((this.scale / (this.fitScale() || 1)) * 100)) + '٪';
+        return t(':n٪', { n: fa(Math.round((this.scale / (this.fitScale() || 1)) * 100)) });
     },
 
     get canPrev() {

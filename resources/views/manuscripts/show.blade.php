@@ -629,7 +629,7 @@
                     <div x-show="$store.suggest.on" x-cloak class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
                         @foreach(\App\Models\ManuscriptNote::GROUPS[$groupKey]['types'] as $newType)
                             @continue(! \App\Suggestions\SuggestionRegistry::newNoteLabel($newType))
-                            <span class="inline-flex items-center gap-1.5 font-bold text-ink">{{ \App\Suggestions\SuggestionRegistry::newNoteLabel($newType) }} <x-suggest.field :name="'note_new_' . $newType" /></span>
+                            <span class="inline-flex items-center gap-1.5 font-bold text-ink">{{ \App\Suggestions\SuggestionRegistry::newNoteLabelText($newType) }} <x-suggest.field :name="'note_new_' . $newType" /></span>
                         @endforeach
                     </div>
                 </x-ui.section>

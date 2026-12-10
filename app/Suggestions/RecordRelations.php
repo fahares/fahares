@@ -99,6 +99,40 @@ class RecordRelations
     }
 
     /**
+     * The same options as options(), worded in the page's language for a public form (the keys are what it submits;
+     * options() stays Persian for the stored sentences). Each sentence is the record, the type's phrase and the other
+     * record, whole keys with placeholders, so that another language may order them. $named: the other work is the one the
+     * submitter names, not one picked from the site (the «text_relation» of a work). $chosenPhrase: the words for the other
+     * record, already translated (the correction history says «اثر زیر»).
+     */
+    public static function displayOptions(string $recordType, bool $named = false, ?string $chosenPhrase = null): array
+    {
+        $manuscript = SuggestionRegistry::typeKey($recordType) === 'manuscript';
+        $types = $manuscript ? self::MANUSCRIPT_TYPES : self::WORK_TYPES;
+        $this_ = $manuscript ? __('این نسخه') : __('این اثر');
+        $chosen = $chosenPhrase ?? ($named ? __('اثری که نام می‌برید') : ($manuscript ? __('نسخۀ انتخاب‌شده') : __('اثر انتخاب‌شده')));
+        $options = [];
+        foreach ($types as $type => [$forward]) {
+            $values = ['this' => $this_, 'chosen' => $chosen, 'forward' => __($forward)];
+            // Manuscript labels are participles and need «است» to read as a sentence
+            $options[$type] = match ($type) {
+                'same_set' => __(':this و :chosen مجلدهای یک دوره‌اند', $values),
+                'possibly_same' => __(':this و :chosen احتمالاً یک نسخه‌اند', $values),
+                'distinct_from' => __(':this و :chosen دو نسخۀ جدایند، نه یک نسخه', $values),
+                default => $manuscript ? __(':this :forward :chosen است', $values) : __(':this :forward :chosen', $values),
+            };
+        }
+        foreach ($types as $type => [$forward]) {
+            if (! in_array($type, self::SYMMETRIC, true)) {
+                $values = ['this' => $this_, 'chosen' => $chosen, 'forward' => __($forward)];
+                $options['~' . $type] = $manuscript ? __(':chosen :forward :this است', $values) : __(':chosen :forward :this', $values);
+            }
+        }
+
+        return $options;
+    }
+
+    /**
      * An option's wording with the two records named (step 14.290): «این اثر تلخیص یا مختصری است از اثر انتخاب‌شده»
      * leaves the reader to work out which is which; ««صحة الاصول» تلخیص یا مختصری است از «هدایة الابرار»» does not.
      * A side with no name keeps its «این اثر» or «اثر انتخاب‌شده».

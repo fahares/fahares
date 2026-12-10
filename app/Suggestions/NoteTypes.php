@@ -11,7 +11,8 @@ use Illuminate\Validation\ValidationException;
  */
 class NoteTypes
 {
-    /** Field labels; "required" lists per type below. */
+    /** Field labels; "required" lists per type below. Kept in Persian, printed through __ by the form. */
+    // @i18n
     public const FIELDS = [
         'text' => 'متن',
         'location' => 'جای آن در نسخه (مثلاً برگ ۲۰ پ)',
@@ -28,6 +29,7 @@ class NoteTypes
         'caption' => 'توضیح تصویر',
     ];
 
+    /** @i18n label, hint */
     public const TYPES = [
         'observation' => [
             'label' => 'مشاهده و نکتۀ پژوهشی',
@@ -79,11 +81,15 @@ class NoteTypes
 
     public const MAX_FILES = 4;
 
-    public static function forRecord(string $type): array
+    /** $display: the label and the hint in the page's language, for the public form */
+    public static function forRecord(string $type, bool $display = false): array
     {
         $types = [];
         foreach (self::BY_RECORD[SuggestionRegistry::typeKey($type)] ?? [] as $key) {
             $types[$key] = ['key' => $key] + self::TYPES[$key];
+            if ($display) {
+                $types[$key] = ['label' => __($types[$key]['label']), 'hint' => __($types[$key]['hint'])] + $types[$key];
+            }
         }
 
         return $types;
@@ -118,14 +124,14 @@ class NoteTypes
         $errors = [];
         foreach ($definition['required'] as $field) {
             if (! isset($values[$field])) {
-                $errors["note.{$field}"] = '«' . self::FIELDS[$field] . '» را بنویسید.';
+                $errors["note.{$field}"] = __('«:field» را بنویسید.', ['field' => __(self::FIELDS[$field])]);
             }
         }
         if (isset($values['url']) && ! preg_match('~^https?://\S+$~iu', $values['url'])) {
-            $errors['note.url'] = 'نشانی باید با http:// یا https:// آغاز شود.';
+            $errors['note.url'] = __('نشانی باید با http:// یا https:// آغاز شود.');
         }
         if (! empty($definition['files']) && ! isset($values['url']) && ! $hasFiles) {
-            $errors['note.url'] = 'نشانی تصویر را بنویسید یا تصویری بارگذاری کنید.';
+            $errors['note.url'] = __('نشانی تصویر را بنویسید یا تصویری بارگذاری کنید.');
         }
         if ($errors) {
             throw ValidationException::withMessages($errors);

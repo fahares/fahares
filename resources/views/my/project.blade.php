@@ -7,7 +7,7 @@
      order, moved by dragging or by the arrows and saved at once; and its records' bibliography. --}}
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
      x-data="{
-        fmt(n) { return Number(n).toLocaleString(@js(\App\Support\Locales::get()['digits'] === 'arabic-indic' ? 'ar-EG' : 'fa-IR')) },
+        fmt(n) { return Number(n).toLocaleString(@js(\App\Support\JsStrings::locale())) },
         rows: @js($rows), statuses: @js($statuses),
         title: @js($project->title), description: @js($project->description ?? ''), editing: false, error: '',
         dragging: null,
