@@ -10,7 +10,7 @@
     $viewer = $printed->viewer();
     // a book's odd page lies left of the spine in a right-to-left book: its gutter is on the right, its number on the left
     $odd = $printed->page % 2 === 1;
-    $width = $printed->columns() > 1 ? 'max-w-[62rem]' : 'max-w-[46rem]';
+    $width = match (true) { $printed->columns() > 2 => 'max-w-[74rem]', $printed->columns() > 1 => 'max-w-[62rem]', default => 'max-w-[46rem]' };
     $snippet = mb_substr(preg_replace('/\s+/u', ' ', \App\Support\PageMarks::strip(collect($printed->blocks)->pluck('text')->implode(' '))), 0, 150);
 @endphp
 
@@ -78,7 +78,7 @@
                 </div>
             </div>
 
-            <article @class(['book-sheet mx-auto', $width, 'book-sheet--columns' => $printed->columns() > 1, 'book-sheet--odd' => $odd]) data-printed-page>
+            <article @class(['book-sheet mx-auto', $width, 'book-sheet--columns' => $printed->columns() > 1, 'book-sheet--columns-3' => $printed->columns() > 2, 'book-sheet--odd' => $odd]) data-printed-page>
                 <header class="book-sheet__head">
                     <span @class(['book-sheet__folio', 'order-last' => $odd])>{{ Num::digits($printed->page) }}</span>
                     <span class="book-sheet__title">{{ $source->title }}</span>
