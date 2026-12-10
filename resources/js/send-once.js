@@ -1,6 +1,7 @@
 // A message form (form[data-send-once]) is sent once per click (backlog item 115): after the first submit its
 // buttons are disabled and say «در حال فرستادن…», and a second submit is dropped. The server's client_token still
 // settles a request the browser itself repeats; this only spares the double click.
+import { t } from './i18n';
 export default function sendOnce() {
     document.addEventListener('submit', (event) => {
         const form = event.target;
@@ -16,7 +17,7 @@ export default function sendOnce() {
         setTimeout(() => {
             form.querySelectorAll('button[type="submit"], button:not([type])').forEach((button) => {
                 button.dataset.label = button.textContent;
-                button.textContent = 'در حال فرستادن…';
+                button.textContent = t('در حال فرستادن…');
                 button.disabled = true;
             });
         });

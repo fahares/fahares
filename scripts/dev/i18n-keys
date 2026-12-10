@@ -8,6 +8,8 @@ A label kept as data (a class constant, a config array) is translated where it i
 with «@i18n» right above the statement makes its quoted Persian strings keys. «@i18n label, note» takes only the values
 of those array keys, for an array that also holds data.
 
+The scripts ask with t('…') (resources/js/i18n.js); those keys are listed too.
+
 The Persian text is the key (docs/plans/i18n-arabic.md, §4.4). Keys like «num.thousands» live in lang/<language>/*.php
 and are not listed here. tests/Feature/TranslationsTest.php fails while --missing prints anything.
 """
@@ -70,6 +72,11 @@ for path in (glob.glob('resources/views/**/*.blade.php', recursive=True) + glob.
         key = key.replace("\\'", "'")
         if re.search(r'[؀-ۿ]', key):
             keys.add(key)
+# the scripts' keys: t('…') in resources/js (App\Support\JsStrings reads them the same way)
+for path in glob.glob('resources/js/*.js'):
+    for key in re.findall(r"\bt\(\s*'((?:[^'\\]|\\.)*)'", open(path, encoding='utf-8').read()):
+        if re.search(r'[؀-ۿ]', key):
+            keys.add(key.replace("\\'", "'"))
 if '--missing' in sys.argv:
     keys -= set(json.load(open('lang/ar.json', encoding='utf-8')))
 print('\n'.join(sorted(keys)))

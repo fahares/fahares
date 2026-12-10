@@ -89,6 +89,11 @@ class SuggestionRegistry
      * needs_text: the submitted text is the value itself (another name, a new name) and may not be empty.
      * person_period (a period of the person's life: its kind, and in the text where, when and the source; see PersonPeriod).
      * Relations with options (person_role, record_relation, person_period) carry the chosen option in payload.role.
+     *
+     * The label and the action are kept in Persian (the label stands in for an empty text and is stored; the action is the
+     * reviewer's name for it) and translated where a public page prints them (displayRelation, my/suggestions).
+     *
+     * @i18n label, action
      */
     public const RELATIONS = [
         'manuscript' => [
@@ -141,6 +146,8 @@ class SuggestionRegistry
     /**
      * Answers of «تصحیح جمعی» (backlog item 80) that keep the data as it is: kept out of the suggestion forms, filed
      * only by a queue, and decided in the panel's queue (apply «queue»).
+     *
+     * @i18n label, action
      */
     public const QUEUE_RELATIONS = [
         'person' => [
@@ -165,35 +172,116 @@ class SuggestionRegistry
      *
      * @return array<int, array> each relation with its key and options (null when it has none)
      */
-    public static function relationChoices(string $type): array
+    public static function relationChoices(string $type, bool $display = false): array
     {
         $type = self::typeKey($type);
         $choices = [];
         foreach (self::RELATIONS[$type] ?? [] as $key => $relation) {
-            $choices[] = ['key' => $key] + $relation + ['options' => self::relationOptions($type, $relation)];
+            $choices[] = ['key' => $key] + $relation + ['options' => self::relationOptions($type, $relation, $display)];
         }
 
-        return $choices;
+        return $display ? array_map(fn ($c) => ['label' => __($c['label']), 'action' => __($c['action'])] + $c, $choices) : $choices;
     }
 
-    /** The options of a relation that needs one (a person's role in the copy, a kind of relation between records). */
-    public static function relationOptions(string $type, array $relation): ?array
+    /**
+     * The options of a relation that needs one (a person's role in the copy, a kind of relation between records). The
+     * keys are what the form submits, the labels what it shows: with $display they are the page's language's, for the
+     * config of a public page only (RecordRelations::options stays Persian for the readings and the panel).
+     */
+    public static function relationOptions(string $type, array $relation, bool $display = false): ?array
     {
-        return match ($relation['apply'] ?? null) {
+        $options = match ($relation['apply'] ?? null) {
             'person_role' => self::personRoles($type),
-            'record_relation' => RecordRelations::options($type),
+            'record_relation' => $display ? RecordRelations::displayOptions($type) : RecordRelations::options($type),
             // the same kinds, the other work being the one the submitter names
-            'text_relation' => array_map(fn ($label) => str_replace('اثر انتخاب‌شده', 'اثری که نام می‌برید', $label), RecordRelations::options($type)),
+            'text_relation' => $display ? RecordRelations::displayOptions($type, true)
+                : array_map(fn ($label) => str_replace('اثر انتخاب‌شده', 'اثری که نام می‌برید', $label), RecordRelations::options($type)),
             'volume_cataloger' => VolumeCatalogers::ROLES,
             'person_period' => \App\Models\PersonPeriod::KINDS,
             default => null,
         };
+        // the sentences of the two relation kinds are built already translated
+        $built = $display && in_array($relation['apply'] ?? null, ['record_relation', 'text_relation'], true);
+
+        return $display && $options !== null && ! $built ? array_map(fn ($label) => __($label), $options) : $options;
     }
 
     /** The roles a person can have in a copy (owner, endower…) or a work (translator, dedicatee…), besides scribe and author. */
     public static function personRoles(string $type): array
     {
         return self::typeKey($type) === 'work' ? \App\Models\WorkPerson::ROLES : \App\Models\ManuscriptPerson::ROLES;
+    }
+
+    /**
+     * A field's label as a reader of the page's language is shown it. The label itself stays Persian (the reviewer's desk
+     * and the stored suggestions read it): a field with names or numbers in it carries its whole key in label_key and the
+     * values in label_args, which are put in here.
+     */
+    public static function displayLabel(array $field): string
+    {
+        $args = $field['label_args'] ?? [];
+
+        return match (true) {
+            isset($field['new_note_type']) => self::newNoteLabelText($field['new_note_type']) ?? __($field['label']),
+            // the cataloguer's own label of an item is data
+            ! empty($field['label_data']) => $field['label'],
+            isset($field['entry_id']) => ($args['edition'] ?? null) ? __('نشانی در :name، چاپ :edition', $args) : __('نشانی در :name', ['name' => (string) ($args['name'] ?? '')]),
+            isset($field['label_key']) => __($field['label_key'], self::labelArgs($field)),
+            default => __($field['label']),
+        };
+    }
+
+    /** @return array<string, string> the values of label_args as the page shows them: numbers in its digits, type names translated */
+    private static function labelArgs(array $field): array
+    {
+        $args = [];
+        foreach ($field['label_args'] ?? [] as $key => $value) {
+            $args[$key] = is_int($value) ? \App\Support\Num::num($value)
+                : (in_array($key, $field['label_translate'] ?? [], true) ? __((string) $value) : (string) $value);
+        }
+
+        return $args;
+    }
+
+    /** A choice field's options for the page: the submitted value (Persian, as it is stored and compared) => its label shown */
+    public static function displayOptions(array $field): array
+    {
+        return array_combine($field['options'] ?? [], array_map(fn ($option) => __($option), $field['options'] ?? []));
+    }
+
+    /**
+     * The field's current value as the page shows it: the yes/no words, the catalogue's «none», an autograph's mark and an
+     * address read in the page's language. The stored value (currentValue) stays Persian; this is for the form's display.
+     */
+    public static function displayCurrent(array $field, ?string $current): ?string
+    {
+        if ($current === null) {
+            return null;
+        }
+        if ($field['input'] === 'boolean') {
+            return __($current);
+        }
+        if (isset($field['bit_label']) && $current === $field['bit_label']) {
+            return __($current);
+        }
+        if ($field['input'] === 'person' && preg_match('/^دستخط مؤلف(?: \((.*)\))?$/us', $current, $m)) {
+            return isset($m[1]) ? __('دستخط مؤلف (:name)', ['name' => $m[1]]) : __('دستخط مؤلف');
+        }
+        if ($field['input'] === 'catalog_page') {
+            if ($current === self::ABSENT) {
+                return __(self::ABSENT);
+            }
+            if ($page = self::parseCatalogPage($current)) {
+                // the digits of the page's language, with no thousands separator (as formatCatalogPage writes them)
+                $num = fn (int $n) => \App\Support\Num::digits((string) $n);
+                $unit = ($field['unit'] ?? 'ص') === 'ستون' ? __('ستون :n', ['n' => $num($page['page'])]) : __('ص :n', ['n' => $num($page['page'])]);
+                $row = $page['row'] ? [isset($field['entry_id']) ? __('ش :n', ['n' => $num($page['row'])]) : __('ردیف :n', ['n' => $num($page['row'])])] : [];
+
+                return implode('، ', [__('ج :n', ['n' => $num($page['volume'])]), $unit, ...$row]);
+            }
+        }
+
+        return $current;
     }
 
     /**
@@ -228,6 +316,7 @@ class SuggestionRegistry
         return $choices;
     }
 
+    // @i18n
     private const FLAG_LABELS = [
         'is_autograph' => 'اصل نسخه (دستخط مؤلف)',
         'has_author_marginalia' => 'حواشی به خط مؤلف',
@@ -309,14 +398,14 @@ class SuggestionRegistry
         // one of the field's own values (step 14.269)
         // ...or none, when the field may be emptied (a request to empty it sends no value)
         if ($field['input'] === 'choice' && ! in_array($value, $field['options'], true) && ! ($value === '' && self::clearable($field))) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['suggested_value' => 'یکی از گزینه‌های فهرست را برگزینید.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['suggested_value' => __('یکی از گزینه‌های فهرست را برگزینید.')]);
         }
         if ($field['input'] !== 'catalog_page' || (! empty($field['can_be_absent']) && $value === self::ABSENT)) {
             return $value;
         }
         $page = self::parseCatalogPage($value);
         if (! $page) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['suggested_value' => 'شمارۀ جلد و صفحه را بنویسید.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['suggested_value' => __('شمارۀ جلد و صفحه را بنویسید.')]);
         }
 
         return self::formatCatalogPage($page['volume'], $page['page'], $page['row'], $field['unit'] ?? 'ص', isset($field['entry_id']) ? 'ش' : 'ردیف');
@@ -362,50 +451,55 @@ class SuggestionRegistry
     {
         if ($record instanceof Cataloger) {
             return ['label' => $record->name, 'sub' => implode(' · ', array_filter([$record->life_years_text,
-                $record->volumes_count ? \App\Support\Fa::num($record->volumes_count) . ' جلد فهرست' : null])), 'url' => route('catalogers.show', $record->getRouteKey()), 'id' => $record->id];
+                $record->volumes_count ? trans_choice(':count جلد فهرست', $record->volumes_count, ['count' => \App\Support\Num::num($record->volumes_count)]) : null])), 'url' => route('catalogers.show', $record->getRouteKey()), 'id' => $record->id];
         }
 
         return match (self::typeKey($record::class)) {
             'manuscript' => [
                 'label' => trim(($record->work?->primary_title ?? 'نسخه') . ' — ' . ($record->libraryRecord?->name ?? $record->library ?? '') . ' ' . ($record->shelfmark ?? '')),
-                'sub' => implode(' · ', array_filter([$record->city, $record->scribe_name ? 'کاتب: ' . $record->scribe_name : null, $record->copy_date_raw])),
+                'sub' => implode(' · ', array_filter([$record->city, $record->scribe_name ? __('کاتب: :name', ['name' => $record->scribe_name]) : null, $record->copy_date_raw])),
                 'url' => route('manuscripts.show', $record),
             ],
             'work' => [
                 'label' => $record->primary_title,
-                'sub' => implode(' · ', array_filter([$record->author_name, $record->composition_date_raw, \App\Support\Fa::num($record->manuscripts_count) . ' نسخه'])),
+                'sub' => implode(' · ', array_filter([$record->author_name, $record->composition_date_raw, trans_choice(':count نسخه', (int) $record->manuscripts_count, ['count' => \App\Support\Num::num($record->manuscripts_count)])])),
                 'url' => route('works.show', $record),
             ],
             'person' => [
                 'label' => $record->name,
                 'sub' => implode(' · ', array_filter([
                     \App\Http\Controllers\SuggestionController::lifeYears($record),
-                    $record->works_count ? \App\Support\Fa::num($record->works_count) . ' اثر' : null,
-                    $record->manuscripts_count ? \App\Support\Fa::num($record->manuscripts_count) . ' نسخه' : null,
+                    $record->works_count ? trans_choice(':count اثر', $record->works_count, ['count' => \App\Support\Num::num($record->works_count)]) : null,
+                    $record->manuscripts_count ? trans_choice(':count نسخه', $record->manuscripts_count, ['count' => \App\Support\Num::num($record->manuscripts_count)]) : null,
                 ])),
                 'url' => route('people.show', $record),
             ],
             'library' => ['label' => $record->name, 'sub' => $record->city, 'url' => route('libraries.show', $record)],
-            'source' => ['label' => $record->title, 'sub' => implode(' · ', array_filter([Source::KIND_LABELS[$record->kind] ?? null, $record->compiler])), 'url' => $record->code ? route('sources.show', $record->code) : route('sources.index')],
+            'source' => ['label' => $record->title, 'sub' => implode(' · ', array_filter([isset(Source::KIND_LABELS[$record->kind]) ? __(Source::KIND_LABELS[$record->kind]) : null, $record->compiler])), 'url' => $record->code ? route('sources.show', $record->code) : route('sources.index')],
             default => ['label' => '#' . $record->getKey(), 'sub' => null, 'url' => null],
         } + ['id' => $record->getKey()];
     }
 
+    /** The record types' names, as the panel and (through __) the public pages say them */
+    // @i18n
+    private const TYPE_LABELS = [
+        'manuscript' => 'نسخه',
+        'work' => 'اثر',
+        'person' => 'شخص',
+        'library' => 'کتابخانه',
+        'cataloger' => 'فهرست‌نگار',
+        'source' => 'منبع',
+    ];
+
+    /** Kept in Persian (it is stored and compared); a public page prints it through __ */
     public static function typeLabel(?string $type): string
     {
+        // @i18n
         if ($type === null) {
             return 'بازخورد سایت';
         }
 
-        return match (self::typeKey($type) ?? $type) {
-            'manuscript' => 'نسخه',
-            'work' => 'اثر',
-            'person' => 'شخص',
-            'library' => 'کتابخانه',
-            'cataloger' => 'فهرست‌نگار',
-            'source' => 'منبع',
-            default => class_basename($type),
-        };
+        return self::TYPE_LABELS[self::typeKey($type) ?? $type] ?? class_basename($type);
     }
 
     /** The address field of a manuscript's entry in another source (step 13.3). */
@@ -424,9 +518,11 @@ class SuggestionRegistry
     }
 
     /** Shown for a suggestion that asks for the field to be emptied (payload clear). */
+    // @i18n
     public const CLEAR_LABEL = '— این فیلد خالی شود —';
 
     /** Value of a catalog_page field that says the record is not in that source at all. */
+    // @i18n
     public const ABSENT = 'نیست';
 
     /**
@@ -472,7 +568,11 @@ class SuggestionRegistry
                 $list = self::quoteList($record, $column);
                 foreach (count($list) > 1 ? $list : [] as $index => $item) {
                     $name = self::quoteItemNameOf($column, $item);
-                    $fields[$name] = ['label' => trim((string) ($item['label'] ?? '')) ?: $word . ' ' . \App\Support\Fa::digits((string) ($index + 1))] + self::quoteItemField($name, $item['id'] ? $column : null);
+                    // the cataloguer's own label of the item is data; the numbered one is ours
+                    $own = trim((string) ($item['label'] ?? ''));
+                    $fields[$name] = ($own !== '' ? ['label' => $own, 'label_data' => true]
+                        : ['label' => $word . ' ' . \App\Support\Fa::digits((string) ($index + 1)), 'label_key' => self::QUOTE_LABELS[$column]['n'], 'label_args' => ['n' => $index + 1]])
+                        + self::quoteItemField($name, $item['id'] ? $column : null);
                 }
                 if ($list) {
                     $fields[$prefix . 'new'] = self::quoteItemField($prefix . 'new');
@@ -545,6 +645,13 @@ class SuggestionRegistry
     /** column => [the prefix of its items' field names, the metadata list, the word for one] (step 14.419) */
     public const QUOTE_ITEMS = ['incipit_text' => ['incipit_', 'incipits', 'آغاز'], 'explicit_text' => ['explicit_', 'explicits', 'انجام']];
 
+    /** The labels of those fields as whole keys, one set for each word: «:n» is the item's place in the list (displayLabel) */
+    // @i18n
+    private const QUOTE_LABELS = [
+        'incipit_text' => ['one' => 'یکی از آغازهای نسخه', 'add' => 'افزودن آغاز دیگر', 'n' => 'آغاز :n'],
+        'explicit_text' => ['one' => 'یکی از انجامهای نسخه', 'add' => 'افزودن انجام دیگر', 'n' => 'انجام :n'],
+    ];
+
     /**
      * The copy's incipits or explicits as it holds them: its rows of text_excerpts (backlog item 177, step 14.544), or
      * before it has them its metadata list and column (CopyExcerpts::items).
@@ -583,14 +690,14 @@ class SuggestionRegistry
             $column ??= \App\Support\CopyExcerpts::COLUMNS[\App\Models\TextExcerpt::whereKey((int) $m[1])->where('owner_type', Manuscript::class)
                 ->whereNotNull('text')->value('kind') ?? ''] ?? null;
 
-            return $column ? ['label' => 'یکی از ' . self::QUOTE_ITEMS[$column][2] . 'های نسخه', 'input' => 'textarea', 'quote_item' => $name, 'quote_of' => $column, 'excerpt_id' => (int) $m[1]] : null;
+            return $column ? ['label' => 'یکی از ' . self::QUOTE_ITEMS[$column][2] . 'های نسخه', 'label_key' => self::QUOTE_LABELS[$column]['one'], 'input' => 'textarea', 'quote_item' => $name, 'quote_of' => $column, 'excerpt_id' => (int) $m[1]] : null;
         }
         foreach (self::QUOTE_ITEMS as $column => [$prefix, , $word]) {
             if ($name === $prefix . 'new') {
-                return ['label' => "افزودن {$word} دیگر", 'input' => 'textarea', 'quote_item' => 'new', 'quote_of' => $column, 'required' => true];
+                return ['label' => "افزودن {$word} دیگر", 'label_key' => self::QUOTE_LABELS[$column]['add'], 'input' => 'textarea', 'quote_item' => 'new', 'quote_of' => $column, 'required' => true];
             }
             if (preg_match('/^' . $prefix . '[0-9a-f]{10}$/', $name)) {
-                return ['label' => "یکی از {$word}های نسخه", 'input' => 'textarea', 'quote_item' => $name, 'quote_of' => $column];
+                return ['label' => "یکی از {$word}های نسخه", 'label_key' => self::QUOTE_LABELS[$column]['one'], 'input' => 'textarea', 'quote_item' => $name, 'quote_of' => $column];
             }
         }
 
@@ -627,15 +734,23 @@ class SuggestionRegistry
      */
     public static function aliasField(string $name, ?string $alias = null): ?array
     {
+        // @i18n label
         $pair = ['label' => 'آوانگاری'];
         if ($name === self::ALIAS_NEW) {
+            // @i18n label
             return ['label' => 'افزودن نام دیگر', 'input' => 'text', 'alias' => 'new', 'required' => true, 'pair' => $pair];
         }
         if (! preg_match('/^' . self::ALIAS_PREFIX . '[0-9a-f]{10}$/', $name)) {
             return null;
         }
 
-        return ['label' => $alias !== null ? "نام دیگر «{$alias}»" : 'نام دیگر', 'input' => 'text', 'alias' => $name, 'pair' => $pair];
+        if ($alias === null) {
+            // @i18n label
+            return ['label' => 'نام دیگر', 'input' => 'text', 'alias' => $name, 'pair' => $pair];
+        }
+
+        // @i18n label_key
+        return ['label' => "نام دیگر «{$alias}»", 'label_key' => 'نام دیگر «:name»', 'label_args' => ['name' => $alias], 'input' => 'text', 'alias' => $name, 'pair' => $pair];
     }
 
     /** The other name of the person a field names, with its place in the list and its transliteration; null for the adding field. */
@@ -667,15 +782,23 @@ class SuggestionRegistry
      */
     public static function altTitleField(string $name, ?string $title = null): ?array
     {
+        // @i18n label
         $pair = ['label' => 'آوانگاری'];
         if ($name === self::ALT_TITLE_NEW) {
+            // @i18n label
             return ['label' => 'افزودن عنوان دیگر', 'input' => 'text', 'alt_title' => 'new', 'required' => true, 'pair' => $pair];
         }
         if (! preg_match('/^' . self::ALT_TITLE_PREFIX . '[0-9a-f]{10}$/', $name)) {
             return null;
         }
 
-        return ['label' => $title !== null ? "عنوان دیگر «{$title}»" : 'عنوان دیگر', 'input' => 'text', 'alt_title' => $name, 'pair' => $pair];
+        if ($title === null) {
+            // @i18n label
+            return ['label' => 'عنوان دیگر', 'input' => 'text', 'alt_title' => $name, 'pair' => $pair];
+        }
+
+        // @i18n label_key
+        return ['label' => "عنوان دیگر «{$title}»", 'label_key' => 'عنوان دیگر «:title»', 'label_args' => ['title' => $title], 'input' => 'text', 'alt_title' => $name, 'pair' => $pair];
     }
 
     /** The item of the work's other titles a field names, with its place in the list; null for the adding field. */
@@ -726,6 +849,8 @@ class SuggestionRegistry
 
         return [
             'label' => 'نشانی در ' . implode('، ', array_filter([$entry->sourceName(), $entry->editionLabel() ? 'چاپ ' . $entry->editionLabel() : null])),
+            // displayLabel: «نشانی در :name» or «نشانی در :name، چاپ :edition»
+            'label_args' => ['name' => $entry->sourceName(), 'edition' => $entry->editionLabel() ?: null],
             'input' => 'catalog_page',
             'entry_id' => $entry->id,
             'can_be_absent' => true,
@@ -741,6 +866,7 @@ class SuggestionRegistry
     public const NOTE_TYPE_PREFIX = 'note_type_';
 
     /** What the form calls a new note of a type, where «افزودن» and the type's short label do not say it */
+    // @i18n
     public const NEW_NOTE_LABELS = ['acquisition' => 'افزودن ورود به کتابخانه', 'annex' => 'افزودن یادداشت افزوده‌ها', 'cataloguer' => 'افزودن یادداشت فهرست‌نگار',
         'contents' => 'افزودن یادداشت محتوا', 'codicology' => 'افزودن یادداشت نسخه‌شناسی', 'transcription' => 'افزودن یادداشت کتابت'];
 
@@ -748,6 +874,16 @@ class SuggestionRegistry
     public static function newNoteLabel(string $type): ?string
     {
         return $type === 'other' || ! isset(ManuscriptNote::TYPES[$type]) ? null : (self::NEW_NOTE_LABELS[$type] ?? 'افزودن ' . ManuscriptNote::TYPES[$type]);
+    }
+
+    /** «افزودن مهر» as a reader of the page's language is shown it: the same sentence as newNoteLabel, translated */
+    public static function newNoteLabelText(string $type): ?string
+    {
+        if ($type === 'other' || ! isset(ManuscriptNote::TYPES[$type])) {
+            return null;
+        }
+
+        return isset(self::NEW_NOTE_LABELS[$type]) ? __(self::NEW_NOTE_LABELS[$type]) : __('افزودن :type', ['type' => __(ManuscriptNote::TYPES[$type])]);
     }
 
     /**
@@ -764,14 +900,16 @@ class SuggestionRegistry
             $note ??= ctype_digit($id = substr($name, strlen(self::NOTE_TYPE_PREFIX))) ? ManuscriptNote::find((int) $id) : null;
 
             // one of the types, by its label; «other» only where the note has it
-            return $note ? ['label' => 'نوع یادداشت «' . \Illuminate\Support\Str::limit($note->text, 40) . '»', 'input' => 'choice',
+            // @i18n label_key
+            return $note ? ['label' => 'نوع یادداشت «' . \Illuminate\Support\Str::limit($note->text, 40) . '»', 'label_key' => 'نوع یادداشت «:text»', 'label_args' => ['text' => \Illuminate\Support\Str::limit($note->text, 40)], 'input' => 'choice',
                 'options' => array_values(array_diff_key(ManuscriptNote::TYPES, $note->type === 'other' ? [] : ['other' => 1])), 'note_type_of' => $note->id, 'required' => true] : null;
         }
         if (! $note && preg_match('/^' . self::NOTE_PREFIX . '(\d+)$/', $name, $m)) {
             $note = ManuscriptNote::find((int) $m[1]);
         }
 
-        return $note ? ['label' => 'یادداشت ' . (ManuscriptNote::TYPES[$note->type] ?? $note->type), 'input' => 'textarea', 'note_id' => $note->id] : null;
+        // @i18n label_key
+        return $note ? ['label' => 'یادداشت ' . (ManuscriptNote::TYPES[$note->type] ?? $note->type), 'label_key' => 'یادداشت :type', 'label_args' => ['type' => ManuscriptNote::TYPES[$note->type] ?? $note->type], 'label_translate' => ['type'], 'input' => 'textarea', 'note_id' => $note->id] : null;
     }
 
     public const COLLECTION_PREFIX = 'collection_';
@@ -780,6 +918,8 @@ class SuggestionRegistry
      * The fields of a copy's «مجموعه» (backlog item 163, step 14.330), named collection_{column} on the copy: the
      * suggestion is made on a treatise's page and the approved value is written to the collection's record as an
      * editor's (SuggestionApplier::applyCollection), which the derivation from the treatises then leaves alone.
+     *
+     * @i18n label
      */
     public const COLLECTION_FIELDS = [
         'binding' => ['label' => 'جلد مجموعه', 'input' => 'textarea'],
@@ -820,8 +960,11 @@ class SuggestionRegistry
             return null;
         }
 
+        // @i18n label_key
         return [
             'label' => 'نشانی در ' . $source['viewer']['name'],
+            'label_key' => 'نشانی در :name',
+            'label_args' => ['name' => $source['viewer']['name']],
             'input' => 'catalog_page',
             'bibliography' => ['catalog' => $m[1], 'volume' => (int) $m[2], 'page' => (int) $m[3]],
             'unit' => $source['unit'] ?? 'ص',
@@ -942,6 +1085,7 @@ class SuggestionRegistry
 
     private static function manuscriptFields(): array
     {
+        // @i18n label, bit_label
         $fields = [
             'scribe_name' => ['label' => 'کاتب', 'input' => 'person', 'id_column' => 'scribe_id', 'role' => 'scribe', 'bit_column' => 'is_bika', 'bit_label' => 'بی‌کاتب', 'autograph_column' => 'is_autograph'],
             'copy_date_raw' => ['label' => 'تاریخ کتابت', 'input' => 'hijri_date', 'year_column' => 'copy_date_hijri_year', 'bit_column' => 'is_bita', 'bit_label' => 'بی‌تاریخ'],
@@ -974,6 +1118,7 @@ class SuggestionRegistry
 
     private static function workFields(): array
     {
+        // @i18n label
         return [
             // the title is corrected with its transliteration, in one suggestion (step 14.286)
             'primary_title' => ['label' => 'عنوان اثر', 'input' => 'text', 'mirror' => ['clean_title'], 'required' => true,
@@ -1003,6 +1148,7 @@ class SuggestionRegistry
 
     private static function personFields(): array
     {
+        // @i18n label
         return [
             'name' => ['label' => 'نام', 'input' => 'text', 'required' => true],
             'aliases' => ['label' => 'شهرت‌ها و القاب', 'input' => 'list'],
@@ -1023,6 +1169,7 @@ class SuggestionRegistry
     // so a change goes through the library admin page (reported as a general suggestion)
     private static function libraryFields(): array
     {
+        // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
             'country' => ['label' => 'کشور', 'input' => 'text'],
@@ -1033,6 +1180,7 @@ class SuggestionRegistry
     /** A source's own columns (step 14.52); the catalogers of each volume are linked records, suggested in general. */
     private static function sourceFields(): array
     {
+        // @i18n label
         return [
             'title' => ['label' => 'عنوان منبع', 'input' => 'text', 'required' => true],
             'compiler' => ['label' => 'پدیدآورنده (مؤلف یا فهرست‌نگار)', 'input' => 'text'],

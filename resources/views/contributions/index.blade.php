@@ -89,7 +89,7 @@
             <select name="type" class="{{ $select }}">
                 <option value="">{{ __('همه') }}</option>
                 @foreach(array_keys(\App\Suggestions\SuggestionRegistry::TYPES) as $type)
-                    <option value="{{ $type }}" @selected($filters['type'] === $type)>{{ \App\Suggestions\SuggestionRegistry::typeLabel($type) }}</option>
+                    <option value="{{ $type }}" @selected($filters['type'] === $type)>{{ __(\App\Suggestions\SuggestionRegistry::typeLabel($type)) }}</option>
                 @endforeach
             </select>
         </label>

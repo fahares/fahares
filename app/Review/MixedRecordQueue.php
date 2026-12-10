@@ -6,6 +6,7 @@ use App\Models\FieldSuggestion;
 use App\Models\PersonReview;
 use App\Services\PersonReviewQueue;
 use App\Support\Fa;
+use App\Support\Num;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -22,6 +23,7 @@ use Illuminate\Validation\ValidationException;
  */
 class MixedRecordQueue extends PersonQueue
 {
+    // @i18n
     public const ANSWERS = [
         'one' => 'همه را یک نفر نوشته است',
         'split' => 'برخی از نفر دیگری است',
@@ -45,11 +47,13 @@ class MixedRecordQueue extends PersonQueue
 
     public function title(): string
     {
+        // @i18n
         return 'یک نام، چند کاتب؟';
     }
 
     public function blurb(): string
     {
+        // @i18n
         return 'نسخه‌هایی که به نام یک کاتب ثبت شده‌اند ولی تاریخشان بیش از یک عمر از هم دور است. بگویید کدام را کس دیگری نوشته است.';
     }
 
@@ -119,15 +123,15 @@ class MixedRecordQueue extends PersonQueue
             ];
         }
         if ($answer !== 'split') {
-            throw ValidationException::withMessages(['answer' => 'یکی از پاسخ‌ها را برگزینید.']);
+            throw ValidationException::withMessages(['answer' => __('یکی از پاسخ‌ها را برگزینید.')]);
         }
 
         $copies = collect($this->card($item)['copies'])->pluck('id')->all();
         $chosen = $this->chosen($input, 'copies', $copies);
         if (! $chosen || count($chosen) === count($copies)) {
             throw ValidationException::withMessages(['copies' => $chosen
-                ? 'همه را برگزیده‌اید؛ نسخه‌هایی را بزنید که از نفر دیگری است.'
-                : 'نسخه‌هایی را که از نفر دیگری است علامت بزنید.']);
+                ? __('همه را برگزیده‌اید؛ نسخه‌هایی را بزنید که از نفر دیگری است.')
+                : __('نسخه‌هایی را که از نفر دیگری است علامت بزنید.')]);
         }
         $name = trim((string) ($input['name'] ?? ''));
 
@@ -144,8 +148,9 @@ class MixedRecordQueue extends PersonQueue
     public function describe(FieldSuggestion $opinion): string
     {
         return $opinion->review_answer === 'one'
-            ? 'همه را یک نفر نوشته است'
-            : Fa::num(count($opinion->payload['manuscript_ids'] ?? [])) . ' نسخه از کاتب دیگری است' . (! empty($opinion->payload['name']) ? ' (' . $opinion->payload['name'] . ')' : '');
+            ? __('همه را یک نفر نوشته است')
+            : trans_choice(':count نسخه از کاتب دیگری است', count($opinion->payload['manuscript_ids'] ?? []), ['count' => Num::num(count($opinion->payload['manuscript_ids'] ?? []))])
+                . (! empty($opinion->payload['name']) ? ' (' . $opinion->payload['name'] . ')' : '');
     }
 
     /** The decision of the panel's queue in the answers' form. */

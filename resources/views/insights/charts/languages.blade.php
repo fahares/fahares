@@ -11,7 +11,7 @@
     @include('insights.small', ['n' => $l['with_language'], 'what' => __('اثرِ زبان‌دار')])
     <div x-data="{ by: 'works', rows: @js($l['items']), other: @js($l['other']),
         get sum() { return this.rows.reduce((s, r) => s + r[this.by], 0) + this.other[this.by] },
-        share(v) { return (Math.round(v * 1000 / Math.max(1, this.sum)) / 10).toLocaleString('fa-IR') + '٪' } }">
+        share(v) { return (Math.round(v * 1000 / Math.max(1, this.sum)) / 10).toLocaleString('{{ \App\Support\JsStrings::locale() }}') + '٪' } }">
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
             <span class="text-muted me-1">{{ __('بر پایۀ') }}</span>
             @foreach(['works' => __('آثار'), 'manuscripts' => __('نسخه‌ها')] as $key => $label)
@@ -28,7 +28,7 @@
                         <span class="flex items-baseline gap-2">
                             <span class="text-ink group-hover:text-cinnabar transition">{{ $row['name'] }}</span>
                             <span class="leader" aria-hidden="true"></span>
-                            <span class="text-xs text-muted tabular-nums" x-text="`${rows[{{ $i }}][by].toLocaleString('fa-IR')} · ${share(rows[{{ $i }}][by])}`">{{ Num::num($row['works']) }} · {{ $pct(round($row['works'] * 100 / max(1, $langSum), 1)) }}</span>
+                            <span class="text-xs text-muted tabular-nums" x-text="`${rows[{{ $i }}][by].toLocaleString('{{ \App\Support\JsStrings::locale() }}')} · ${share(rows[{{ $i }}][by])}`">{{ Num::num($row['works']) }} · {{ $pct(round($row['works'] * 100 / max(1, $langSum), 1)) }}</span>
                         </span>
                         <span class="mt-1 block h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                             <span class="block h-full bg-gold/80 group-hover:bg-gold rounded-full transition-[width]"
@@ -43,7 +43,7 @@
                     <span class="flex items-baseline gap-2">
                         <span>{{ __('سایر (:n زبان)', ['n' => Num::num($l['other']['kinds'])]) }}</span>
                         <span class="leader" aria-hidden="true"></span>
-                        <span class="text-xs tabular-nums" x-text="`${other[by].toLocaleString('fa-IR')} · ${share(other[by])}`">{{ Num::num($l['other']['works']) }}</span>
+                        <span class="text-xs tabular-nums" x-text="`${other[by].toLocaleString('{{ \App\Support\JsStrings::locale() }}')} · ${share(other[by])}`">{{ Num::num($l['other']['works']) }}</span>
                     </span>
                 </li>
             @endif

@@ -12,17 +12,18 @@
  * A city is {n: name, lat, lon, t, d, w, wd, s, sd, a, ad, o, od, b, bd, x, xd, r, rd}: for each layer its whole count and its counts by decade,
  * [[the year the decade ends in, count], …]. A copy is «by a year» once the whole range of its date has passed.
  */
+import { t, num } from './i18n';
 const LAYERS = {
-    copy: { total: 't', decades: 'd', unit: 'نسخه', color: '--cinnabar' },
-    composition: { total: 'w', decades: 'wd', unit: 'اثر', color: '--gold' },
-    scribes: { total: 's', decades: 'sd', unit: 'کاتب', color: '--ink' },
-    authors: { total: 'a', decades: 'ad', unit: 'مؤلف', color: '--muted' },
+    copy: { total: 't', decades: 'd', unit: t('نسخه'), count: (n) => t(':n نسخه', { n }), color: '--cinnabar' },
+    composition: { total: 'w', decades: 'wd', unit: t('اثر'), count: (n) => t(':n اثر', { n }), color: '--gold' },
+    scribes: { total: 's', decades: 'sd', unit: t('کاتب'), count: (n) => t(':n کاتب', { n }), color: '--ink' },
+    authors: { total: 'a', decades: 'ad', unit: t('مؤلف'), count: (n) => t(':n مؤلف', { n }), color: '--muted' },
     // Where the authors and scribes were from (the nisba of the name), were born and died (their lives)
-    origin: { total: 'o', decades: 'od', unit: 'شخص', row: 'با نسبت این شهر', color: '--ink' },
-    birth: { total: 'b', decades: 'bd', unit: 'شخص', row: 'زادۀ این شهر', color: '--gold' },
-    death: { total: 'x', decades: 'xd', unit: 'شخص', row: 'درگذشته در این شهر', color: '--muted' },
+    origin: { total: 'o', decades: 'od', unit: t('شخص'), count: (n) => t(':n شخص', { n }), row: t('با نسبت این شهر'), color: '--ink' },
+    birth: { total: 'b', decades: 'bd', unit: t('شخص'), count: (n) => t(':n شخص', { n }), row: t('زادۀ این شهر'), color: '--gold' },
+    death: { total: 'x', decades: 'xd', unit: t('شخص'), count: (n) => t(':n شخص', { n }), row: t('درگذشته در این شهر'), color: '--muted' },
     // The periods of residence the lives name (person_periods, step 14.291)
-    residence: { total: 'r', decades: 'rd', unit: 'شخص', row: 'ساکن این شهر', color: '--cinnabar' },
+    residence: { total: 'r', decades: 'rd', unit: t('شخص'), count: (n) => t(':n شخص', { n }), row: t('ساکن این شهر'), color: '--cinnabar' },
 };
 import { regionColor } from './insights-regions';
 
@@ -126,7 +127,7 @@ export default (config) => {
     },
 
     fa(n, grouping = true) {
-        return Number(n).toLocaleString('fa-IR', { useGrouping: grouping });
+        return num(n, { useGrouping: grouping });
     },
 
     /** The count of a city in a layer, at the chosen time */
@@ -142,6 +143,11 @@ export default (config) => {
 
     get unit() {
         return LAYERS[this.layer].unit;
+    },
+
+    // «۱۲ نسخه» for the chosen layer, the unit glued after the number as the sentence of its own key
+    countLabel(n) {
+        return LAYERS[this.layer].count(this.fa(n));
     },
 
     get ranked() {
@@ -161,7 +167,7 @@ export default (config) => {
     },
 
     get span() {
-        return this.mode === 'all' ? 'همۀ سال‌ها' : this.mode === 'until' ? `تا سال ${this.fa(this.year, false)} ق` : `از ${this.fa(this.year - 99, false)} تا ${this.fa(this.year, false)} ق`;
+        return this.mode === 'all' ? t('همۀ سال‌ها') : this.mode === 'until' ? t('تا سال :year ق', { year: this.fa(this.year, false) }) : t('از :from تا :to ق', { from: this.fa(this.year - 99, false), to: this.fa(this.year, false) });
     },
 
     /** The figures of the chosen city in every layer, for the panel */
@@ -238,10 +244,10 @@ export default (config) => {
                         return land ? `${esc(land.name)}: ${esc(land.span)}\n${esc(land.region)}` : '';
                     }
                     if (point.seriesId === 'capitals') {
-                        return `${esc(point.name)}: پایتخت ${esc(point.data.capital.d)}\n${this.fa(point.data.capital.f, false)} – ${this.fa(point.data.capital.t, false)} ق`;
+                        return `${esc(point.name)}: ${t('پایتخت :name', { name: esc(point.data.capital.d) })}\n${t(':from – :to ق', { from: this.fa(point.data.capital.f, false), to: this.fa(point.data.capital.t, false) })}`;
                     }
                     if (point.seriesId === 'cities') {
-                        return `${esc(point.name)}: ${this.fa(point.value[2])} ${this.unit}\n${this.span}`;
+                        return `${esc(point.name)}: ${this.countLabel(point.value[2])}\n${this.span}`;
                     }
 
                     return '';

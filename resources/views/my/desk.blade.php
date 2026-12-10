@@ -6,7 +6,7 @@
 @section('content')
 @php
     use App\Support\Num;
-    $jsLocale = \App\Support\Locales::get()['digits'] === 'arabic-indic' ? 'ar-EG' : 'fa-IR';
+    $jsLocale = \App\Support\JsStrings::locale();
     $tabs = [
         'notes' => [__('یادداشت‌ها'), $noteTotal],
         'bookmarks' => [__('نشان‌ها'), $total],

@@ -21,67 +21,67 @@ class RelationInput
     {
         $relation = SuggestionRegistry::relation($type, $input['field_name'] ?? null);
         if (! $relation || ! empty($relation['queue_only'])) {
-            throw ValidationException::withMessages(['field_name' => 'این نوع پیشنهاد برای این رکورد تعریف نشده است.']);
+            throw ValidationException::withMessages(['field_name' => __('این نوع پیشنهاد برای این رکورد تعریف نشده است.')]);
         }
         $apply = $relation['apply'] ?? null;
         // Another name, a library's new name or what belongs to another record is carried by the submitted text
         if (! empty($relation['needs_text'])) {
             if (trim($input['suggested_value'] ?? '') === '') {
                 throw ValidationException::withMessages(['suggested_value' => match ($apply) {
-                    'rename_library' => 'نام تازۀ کتابخانه را بنویسید.',
-                    'split' => 'بنویسید کدام بخش‌ها از رکورد دیگری‌اند.',
-                    'person_period' => 'بنویسید کجا، از کی تا کی، و به استناد کدام مأخذ.',
-                    'text_relation' => 'عنوان آن اثر و نام پدیدآورش را بنویسید.',
-                    default => 'نام دیگر را بنویسید.',
+                    'rename_library' => __('نام تازۀ کتابخانه را بنویسید.'),
+                    'split' => __('بنویسید کدام بخش‌ها از رکورد دیگری‌اند.'),
+                    'person_period' => __('بنویسید کجا، از کی تا کی، و به استناد کدام مأخذ.'),
+                    'text_relation' => __('عنوان آن اثر و نام پدیدآورش را بنویسید.'),
+                    default => __('نام دیگر را بنویسید.'),
                 }]);
             }
             if ($apply === 'rename_library' && trim($input['suggested_value']) === $record->name) {
-                throw ValidationException::withMessages(['suggested_value' => 'نام تازه همان نام کنونی کتابخانه است.']);
+                throw ValidationException::withMessages(['suggested_value' => __('نام تازه همان نام کنونی کتابخانه است.')]);
             }
         }
         $target = $relation['target'] ? SuggestionRegistry::targetClass($relation['target'])::find($input['target_id'] ?? 0) : null;
         // A cataloger of the source's volumes (step 14.58): a role, a cataloger from the list or only a name, and one volume or all
         if ($apply === 'volume_cataloger') {
             if (! array_key_exists($input['role'] ?? '', VolumeCatalogers::ROLES)) {
-                throw ValidationException::withMessages(['role' => 'نقش این شخص را انتخاب کنید.']);
+                throw ValidationException::withMessages(['role' => __('نقش این شخص را انتخاب کنید.')]);
             }
             if (! $target && trim($input['role_name'] ?? '') === '') {
-                throw ValidationException::withMessages(['role_name' => 'فهرست‌نگار را از فهرست انتخاب کنید یا نامش را بنویسید.']);
+                throw ValidationException::withMessages(['role_name' => __('فهرست‌نگار را از فهرست انتخاب کنید یا نامش را بنویسید.')]);
             }
             if (! empty($input['volume_id']) && ! VolumeCatalogers::hasVolume($record, (int) $input['volume_id'])) {
-                throw ValidationException::withMessages(['volume_id' => 'این جلد از همین منبع نیست.']);
+                throw ValidationException::withMessages(['volume_id' => __('این جلد از همین منبع نیست.')]);
             }
         }
         // A person connected with the copy: a role, and a person from the list or only a name
         if (in_array($apply, ['record_relation', 'text_relation'], true) && ! array_key_exists($input['role'] ?? '', RecordRelations::options($type))) {
-            throw ValidationException::withMessages(['role' => 'نوع رابطه را انتخاب کنید.']);
+            throw ValidationException::withMessages(['role' => __('نوع رابطه را انتخاب کنید.')]);
         }
         if ($apply === 'person_period' && ! array_key_exists($input['role'] ?? '', \App\Models\PersonPeriod::KINDS)) {
-            throw ValidationException::withMessages(['role' => 'نوع دوره را انتخاب کنید.']);
+            throw ValidationException::withMessages(['role' => __('نوع دوره را انتخاب کنید.')]);
         }
         if ($apply === 'person_role') {
             if (! array_key_exists($input['role'] ?? '', SuggestionRegistry::personRoles($type))) {
-                throw ValidationException::withMessages(['role' => 'نقش این شخص را انتخاب کنید.']);
+                throw ValidationException::withMessages(['role' => __('نقش این شخص را انتخاب کنید.')]);
             }
             if (! $target && trim($input['role_name'] ?? '') === '') {
-                throw ValidationException::withMessages(['role_name' => 'شخص را از فهرست انتخاب کنید یا نامش را بنویسید.']);
+                throw ValidationException::withMessages(['role_name' => __('شخص را از فهرست انتخاب کنید یا نامش را بنویسید.')]);
             }
         }
         // A new library, a new shelfmark, or both
         if ($apply === 'relocate') {
             $shelfmark = trim($input['shelfmark'] ?? '');
             if (! $target && $shelfmark === '') {
-                throw ValidationException::withMessages(['shelfmark' => 'کتابخانۀ تازه را انتخاب کنید یا شمارۀ تازۀ نسخه را بنویسید.']);
+                throw ValidationException::withMessages(['shelfmark' => __('کتابخانۀ تازه را انتخاب کنید یا شمارۀ تازۀ نسخه را بنویسید.')]);
             }
             if ((! $target || $target->id === (int) $record->library_id) && ($shelfmark === '' || $shelfmark === $record->shelfmark)) {
-                throw ValidationException::withMessages(['shelfmark' => 'کتابخانه و شمارۀ تازه همان نشانی کنونی نسخه است.']);
+                throw ValidationException::withMessages(['shelfmark' => __('کتابخانه و شمارۀ تازه همان نشانی کنونی نسخه است.')]);
             }
         }
         if ($relation['target'] && ! $target && empty($relation['target_optional'])) {
-            throw ValidationException::withMessages(['target_id' => 'رکورد مقصد را انتخاب کنید.']);
+            throw ValidationException::withMessages(['target_id' => __('رکورد مقصد را انتخاب کنید.')]);
         }
         if ($target?->is($record)) {
-            throw ValidationException::withMessages(['target_id' => 'رکورد مقصد نمی‌تواند خود همین رکورد باشد.']);
+            throw ValidationException::withMessages(['target_id' => __('رکورد مقصد نمی‌تواند خود همین رکورد باشد.')]);
         }
 
         return ['relation' => $relation, 'payload' => array_filter([

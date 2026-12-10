@@ -1,4 +1,5 @@
 // "Report a problem or suggest" from any page: sends the page address and title with the message
+import { t } from './i18n';
 export default (config) => ({
     config,
     open: false,
@@ -43,12 +44,12 @@ export default (config) => ({
             } else if (res.status === 422) {
                 this.errors = Object.fromEntries(Object.entries(data.errors ?? {}).map(([k, v]) => [k, v[0]]));
             } else if (res.status === 429) {
-                this.errors = { form: 'تعداد گزارش‌های ارسالی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.' };
+                this.errors = { form: t('تعداد گزارش‌های ارسالی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.') };
             } else {
-                this.errors = { form: 'ارسال با خطا روبه‌رو شد. لطفاً به info@fahares.net بنویسید.' };
+                this.errors = { form: t('ارسال با خطا روبه‌رو شد. لطفاً به info@fahares.net بنویسید.') };
             }
         } catch (e) {
-            this.errors = { form: 'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.' };
+            this.errors = { form: t('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') };
         }
         this.submitting = false;
     },

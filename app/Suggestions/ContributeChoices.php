@@ -27,7 +27,7 @@ class ContributeChoices
             $relations = [];
             foreach ($card['relations'] as $key => $line) {
                 if (isset($offered[$key])) {
-                    $relations[] = ['key' => $key, 'label' => $line ?? $offered[$key]];
+                    $relations[] = ['key' => $key, 'label' => $line ?? __($offered[$key])];
                     unset($offered[$key]);
                 }
             }
@@ -36,6 +36,8 @@ class ContributeChoices
             }
         }
         foreach ($offered as $key => $label) {
+            // the registry's label is Persian (it is stored); the card shows it in the page's language
+            $label = __($label);
             $cards[] = ['key' => $key, 'icon' => 'more', 'title' => $label, 'example' => '', 'relations' => [['key' => $key, 'label' => $label]]];
         }
 
