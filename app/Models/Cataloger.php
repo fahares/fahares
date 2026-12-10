@@ -68,19 +68,19 @@ class Cataloger extends Model
     public function getLifeYearsTextAttribute(): ?string
     {
         if ($this->birth_year_solar && $this->death_year_solar) {
-            return "{$this->birth_year_solar} – {$this->death_year_solar} هـ.ش";
+            return __(':birth – :death هـ.ش', ['birth' => $this->birth_year_solar, 'death' => $this->death_year_solar]);
         }
 
         if ($this->death_year_solar) {
-            return "وفات {$this->death_year_solar} هـ.ش";
+            return __('وفات :year هـ.ش', ['year' => $this->death_year_solar]);
         }
 
         if ($this->birth_year_solar) {
-            return "متولد {$this->birth_year_solar} هـ.ش";
+            return __('متولد :year هـ.ش', ['year' => $this->birth_year_solar]);
         }
 
         if ($this->death_year_hijri) {
-            return "وفات {$this->death_year_hijri} هـ.ق";
+            return __('وفات :year هـ.ق', ['year' => $this->death_year_hijri]);
         }
 
         return null;

@@ -71,7 +71,7 @@ class SourceMentions
 
             return [
                 'source' => $row->short_name ?: $row->title,
-                'place' => Fa::digits('ج ' . $row->volume_number . '، ' . ($row->unit === 'ستون' ? 'ستون ' : 'ص ') . $row->page),
+                'place' => Num::digits(__('ج') . ' ' . $row->volume_number . '، ' . ($row->unit === 'ستون' ? __('ستون') : __('ص')) . ' ' . $row->page),
                 'url' => route('source-pages.show', [$row->code, $row->volume_number, $row->page]) . ($row->ordinal !== null ? '#m' . $row->ordinal : '#r' . $row->offset),
                 'entry' => $holding->count() === 1 ? $holding->first() : null,
                 'before' => self::words($mark['before'] ?? '', -60),

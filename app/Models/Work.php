@@ -64,6 +64,7 @@ class Work extends Model
      * The catalogue's word on a work's entry as a whole (step 14.7), its label and its explanation: a description
      * that is only one of these labels («غیر همانند:») moves here (fahares:move-entry-status).
      */
+    // @i18n
     public const ENTRY_STATUSES = [
         'heterogeneous' => ['غیر همانند', 'نسخه‌های این مدخل متن‌هایی جدا با عنوانی یکسان‌اند'],
         'probably_heterogeneous' => ['ظاهراً غیر همانند', 'نسخه‌های این مدخل ظاهراً متن‌هایی جدا با عنوانی یکسان‌اند'],
@@ -109,7 +110,9 @@ class Work extends Model
             return null;
         }
 
-        return \App\Support\SearchFilters::WORK_FORMS[$this->work_form] ?? $this->work_form;
+        $label = \App\Support\SearchFilters::WORK_FORMS[$this->work_form] ?? null;
+
+        return $label !== null ? __($label) : $this->work_form;
     }
 
     public function getPersianSlugAttribute(): string
@@ -614,8 +617,8 @@ class Work extends Model
             $minCentury = (int) ceil($range->min_year / 100);
             $maxCentury = (int) ceil($range->max_year / 100);
             return $minCentury === $maxCentury
-                ? "قرن {$minCentury} هـ.ق"
-                : "از قرن {$minCentury} تا {$maxCentury} هـ.ق";
+                ? __('قرن :n هـ.ق', ['n' => $minCentury])
+                : __('از قرن :a تا :b هـ.ق', ['a' => $minCentury, 'b' => $maxCentury]);
         }
 
         return null;

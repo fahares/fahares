@@ -48,8 +48,8 @@ final class PersonPlaces
                 ->get(['m.id', 'm.copy_place as place', 'm.copy_city as city', 'm.copy_region as region', 'm.copy_date_from', 'm.copy_date_to', 'm.copy_date_kind', 'm.copy_date_start_to',
                     'm.copy_date_end_from', 'w.primary_title as title', 'm.library', 'm.shelfmark']);
             foreach ($copies as $c) {
-                $rows[] = ['place' => $c->place, 'city' => $c->city, 'region' => $c->region, 'date' => DateSpan::fromColumns($c, 'copy_date'), 'what' => 'کتابت',
-                    'title' => implode('، ', array_filter([$c->title, $c->library, $c->shelfmark ? 'ش ' . $c->shelfmark : null])) ?: 'نسخه',
+                $rows[] = ['place' => $c->place, 'city' => $c->city, 'region' => $c->region, 'date' => DateSpan::fromColumns($c, 'copy_date'), 'what' => __('کتابت'),
+                    'title' => implode('، ', array_filter([$c->title, $c->library, $c->shelfmark ? __('ش') . ' ' . $c->shelfmark : null])) ?: __('نسخه'),
                     'url' => route('manuscripts.show', $c->id)];
             }
         }
@@ -60,7 +60,7 @@ final class PersonPlaces
             ->get(['w.id', 'w.composition_place as place', 'w.composition_city as city', 'w.composition_region as region', 'w.composition_date_from', 'w.composition_date_to', 'w.composition_date_kind',
                 'w.composition_date_start_to', 'w.composition_date_end_from', 'w.primary_title as title']);
         foreach ($works as $w) {
-            $rows[] = ['place' => $w->place, 'city' => $w->city, 'region' => $w->region, 'date' => DateSpan::fromColumns($w, 'composition_date'), 'what' => 'تألیف',
+            $rows[] = ['place' => $w->place, 'city' => $w->city, 'region' => $w->region, 'date' => DateSpan::fromColumns($w, 'composition_date'), 'what' => __('تألیف'),
                 'title' => $w->title, 'url' => route('works.show', $w->id)];
         }
 

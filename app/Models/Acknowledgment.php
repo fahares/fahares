@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Acknowledgment extends Model
 {
+    /** @i18n */
     public const CATEGORIES = [
         'sources' => 'منابع و تصویر نسخه‌ها',
         'institutions' => 'کتابخانه‌ها و مؤسسه‌ها',
@@ -53,6 +54,6 @@ class Acknowledgment extends Model
     /** @return list<string> the labels of its categories, in the page's order */
     public function getCategoryLabelsAttribute(): array
     {
-        return array_values(array_filter(self::CATEGORIES, fn ($key) => $this->inCategory($key), ARRAY_FILTER_USE_KEY));
+        return array_map(fn ($label) => __($label), array_values(array_filter(self::CATEGORIES, fn ($key) => $this->inCategory($key), ARRAY_FILTER_USE_KEY)));
     }
 }

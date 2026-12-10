@@ -212,7 +212,7 @@
                                         <x-source.cover :source="$source" :title="$source->title" class="w-full group-hover:-translate-y-1 transition duration-300 motion-reduce:transition-none" />
                                         <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $source->title }}</span>
                                         <span class="text-[11px] text-muted leading-5">
-                                            {{ \App\Models\Source::KIND_LABELS[$source->kind] ?? __('منبع') }}
+                                            {{ isset(\App\Models\Source::KIND_LABELS[$source->kind]) ? __(\App\Models\Source::KIND_LABELS[$source->kind]) : __('منبع') }}
                                             @if(($source->volumes_count ?? 1) > 1)· {{ Num::num($source->volumes_count) }} {{ __('جلد') }}@endif
                                         </span>
                                     </a>

@@ -11,7 +11,7 @@
     $hidden = fn () => collect($filters)->map(fn ($v, $k) => '<input type="hidden" name="filters[' . e($k) . ']" value="' . e($v) . '">')->implode('');
 @endphp
 
-@section('title', $queue->title() . ' | ' . config('contributions.review_title') . ' | ' . __('فهارس'))
+@section('title', $queue->title() . ' | ' . __(config('contributions.review_title')) . ' | ' . __('فهارس'))
 @section('meta_description', $queue->blurb())
 
 @section('content')
@@ -77,7 +77,7 @@
                     <label class="flex items-start gap-2 text-xs text-muted cursor-pointer">
                         <input type="hidden" name="credit" value="0">
                         <input type="checkbox" name="credit" value="1" @checked(old('credit', $credit)) class="mt-0.5 rounded border-line-strong text-cinnabar focus:ring-cinnabar">
-                        <span>{{ __('اگر داوران پاسخم را پذیرفتند، نامم («:name») در «:title» درج شود.', ['name' => $creditName, 'title' => config('contributions.title')]) }}</span>
+                        <span>{{ __('اگر داوران پاسخم را پذیرفتند، نامم («:name») در «:title» درج شود.', ['name' => $creditName, 'title' => __(config('contributions.title'))]) }}</span>
                     </label>
                 </form>
             @else

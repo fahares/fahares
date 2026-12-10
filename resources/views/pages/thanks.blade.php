@@ -58,7 +58,7 @@
 
     <p class="pt-2 text-sm text-muted">
         {{ __('اصلاح‌ها و تعلیقه‌هایی که پژوهشگران بر داده‌های فهارس فرستاده‌اند و پذیرفته شده، در صفحۀ') }}
-        <a href="{{ route('contributions.index') }}" class="text-cinnabar hover:underline">{{ config('contributions.title') }}</a>
+        <a href="{{ route('contributions.index') }}" class="text-cinnabar hover:underline">{{ __(config('contributions.title')) }}</a>
         {{ __('آمده است.') }}
     </p>
 

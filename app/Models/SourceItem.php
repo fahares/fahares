@@ -122,10 +122,14 @@ class SourceItem extends Model
     /** «ج ۳، ص ۴۰۲–۴۰۳، ش ۱۴۴۲» (or «ستون» in the books numbered by column). */
     public function placeLabel(): string
     {
-        return \App\Support\Fa::digits(implode('، ', array_filter([
-            'ج ' . $this->volume_number,
-            ($this->source?->unit === 'ستون' ? 'ستون ' : 'ص ') . $this->page_start . ($this->page_end > $this->page_start ? '–' . $this->page_end : ''),
-            $this->entry_number ? 'ش ' . $this->entry_number : null,
+        $column = $this->source?->unit === 'ستون';
+
+        return \App\Support\Num::digits(implode(__('،') . ' ', array_filter([
+            __('ج :n', ['n' => $this->volume_number]),
+            $this->page_end > $this->page_start
+                ? __($column ? 'ستون :a–:b' : 'ص :a–:b', ['a' => $this->page_start, 'b' => $this->page_end])
+                : __($column ? 'ستون :n' : 'ص :n', ['n' => $this->page_start]),
+            $this->entry_number ? __('ش :n', ['n' => $this->entry_number]) : null,
         ])));
     }
 

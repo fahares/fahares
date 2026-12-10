@@ -9,7 +9,7 @@
      class="relative z-50 bg-gold/15 border-b border-gold/40 text-ink text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-start gap-3">
         <p class="flex-1 leading-7">
-            <strong class="text-cinnabar">{{ \App\Support\MaintenanceNotice::TITLE }}:</strong>
+            <strong class="text-cinnabar">{{ __(\App\Support\MaintenanceNotice::TITLE) }}:</strong>
             {{ \App\Support\MaintenanceNotice::sentence($maintenance) }}
             @if($maintenance['note'])
                 {{ $maintenance['note'] }}

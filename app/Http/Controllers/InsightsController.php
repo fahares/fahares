@@ -31,7 +31,8 @@ class InsightsController extends Controller
         $coverage = $scope->isEmpty() ? FirsthandCoverage::summary() : null;
 
         return view('insights.index', ['data' => Insights::get($scope), 'map' => Insights::MAP, 'scope' => $scope, 'coverage' => $coverage,
-            'topic' => $topic, 'topics' => config('insights.topics')]);
+            'topic' => $topic, 'topics' => array_map(fn (array $t) => [...$t, 'name' => __($t['name']), 'title' => __($t['title']), 'lead' => __($t['lead'])],
+                config('insights.topics'))]);
     }
 
     /**
@@ -105,7 +106,7 @@ class InsightsController extends Controller
                 ->map(fn (Script $s) => ['v' => $s->id, 'label' => $s->name, 'note' => null]),
             'catalog' => CatalogVolume::when($q !== '', fn ($w) => $w->where('title', 'like', $like))->where('manuscripts_count', '>', 0)
                 ->orderByDesc('manuscripts_count')->limit(12)->get(['id', 'title', 'volume_number'])
-                ->map(fn (CatalogVolume $c) => ['v' => $c->id, 'label' => $c->title, 'note' => $c->volume_number ? 'ج ' . $c->volume_number : null]),
+                ->map(fn (CatalogVolume $c) => ['v' => $c->id, 'label' => $c->title, 'note' => $c->volume_number ? __('ج :n', ['n' => $c->volume_number]) : null]),
             default => collect(),
         };
 

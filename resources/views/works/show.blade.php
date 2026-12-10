@@ -147,7 +147,7 @@
                 <x-ui.chip :href="route('subjects.show', $subj)">{{ $subj->title }}</x-ui.chip>
             @endforeach
             @if($partCount)<x-ui.chip href="#relations" data-part-count>{{ trans_choice(':count بخش جدا', $partCount, ['count' => Num::num($partCount)]) }}</x-ui.chip>@endif
-            @if($status = \App\Models\Work::ENTRY_STATUSES[$work->entry_status] ?? null)<x-ui.chip tone="accent" :title="$status[1]">{{ $status[0] }}</x-ui.chip>@endif
+            @if($status = \App\Models\Work::ENTRY_STATUSES[$work->entry_status] ?? null)<x-ui.chip tone="accent" :title="__($status[1])">{{ __($status[0]) }}</x-ui.chip>@endif
             @if($work->has_autograph)<x-ui.chip tone="good">{{ __('نسخۀ اصل (دستخط مؤلف)') }}</x-ui.chip>@endif
             @if($fankha?->role === \App\Models\SourceEntry::ROLE_ADDENDUM)<x-ui.chip tone="accent" title="{{ __('این اثر در بخش استدراک مأخذ معرفی شده است') }}">{{ __('استدراک') }}</x-ui.chip>@endif
         </div>

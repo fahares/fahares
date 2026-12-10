@@ -21,7 +21,11 @@ class ManuscriptPerson extends Model
     /** The role of the copy's scribes; the primary one (manuscripts.scribe_id) is at position 0. */
     public const SCRIBE = 'scribe';
 
-    /** Roles in display order. */
+    /**
+     * Roles in display order; a page prints a label through __().
+     *
+     * @i18n
+     */
     public const ROLES = [
         'owner' => 'مالک',
         'endower' => 'واقف',

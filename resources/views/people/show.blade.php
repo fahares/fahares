@@ -17,7 +17,7 @@
     $tabs = array_filter([
         'authored' => $hasAuthored ? __('آثار') : null,
         'scribed' => $hasScribed ? __('نسخه‌های کتابت‌شده') : null,
-    ]) + $workRoleGroups->mapWithKeys(fn ($rows, $role) => ['role-' . $role => \App\Models\WorkPerson::PERSON_TABS[$role] ?? $role])->all();
+    ]) + $workRoleGroups->mapWithKeys(fn ($rows, $role) => ['role-' . $role => __(\App\Models\WorkPerson::PERSON_TABS[$role] ?? $role)])->all();
     $defaultTab = $hasScribed && (! $hasAuthored || request()->has('manuscripts_page')) ? 'scribed' : ($hasAuthored ? 'authored' : (array_key_first($tabs) ?? 'authored'));
     // A link may name the tab to open on («?tab=role-dedicatee», from the insights page, step 14.119)
     $defaultTab = isset($tabs[request('tab')]) ? request('tab') : $defaultTab;
@@ -159,9 +159,9 @@
                             @foreach($periods as $period)
                                 <li class="py-2">
                                     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                                        <span class="text-xs font-bold text-cinnabar">{{ $period->kind_label }}</span>
+                                        <span class="text-xs font-bold text-cinnabar">{{ __($period->kind_label) }}</span>
                                         @if($period->place_name)<span class="font-semibold text-ink">{{ $period->place_name }}</span>@endif
-                                        <span class="tabular-nums text-ink">{{ Num::digits($period->date_text) }}@if($period->period_certainty) <span class="text-xs text-muted">({{ \App\Models\PersonPeriod::CERTAINTIES[$period->period_certainty] ?? '' }})</span>@endif</span>
+                                        <span class="tabular-nums text-ink">{{ Num::digits($period->date_text) }}@if($period->period_certainty) <span class="text-xs text-muted">({{ isset(\App\Models\PersonPeriod::CERTAINTIES[$period->period_certainty]) ? __(\App\Models\PersonPeriod::CERTAINTIES[$period->period_certainty]) : '' }})</span>@endif</span>
                                         @if($period->place && $period->place !== $period->place_name)<span class="text-xs text-muted">«{{ $period->place }}»</span>@endif
                                     </div>
                                     @if($period->note || $period->source_text)
@@ -193,7 +193,7 @@
                                 <p class="text-xs font-bold text-muted">{{ __('پیشنهادهای هوشواره از زندگی‌نامه‌های منابع (:count): خوانندگان این‌ها را نمی‌بینند. مکان و سال‌ها را با متن بسنجید، درست کنید و ذخیره کنید، یا رد کنید.', ['count' => Num::num($proposed->count())]) }}</p>
                                 @foreach($proposed as $proposal)
                                     <div class="space-y-1.5 text-sm">
-                                        <p><span class="text-xs font-bold text-cinnabar">{{ $proposal->kind_label }}</span> <span class="font-semibold">{{ $proposal->place_name }}</span>
+                                        <p><span class="text-xs font-bold text-cinnabar">{{ __($proposal->kind_label) }}</span> <span class="font-semibold">{{ $proposal->place_name }}</span>
                                             @if($proposal->date_text)<span class="tabular-nums">{{ Num::digits($proposal->date_text) }}</span>@endif</p>
                                         <p class="text-[13px] text-muted leading-6">«{{ $proposal->note }}» <span class="text-xs">({{ $proposal->source_text }})</span></p>
                                         <details @if(old('period_form') === 'p' . $proposal->id) open @endif>
@@ -356,7 +356,7 @@
 
             <!-- WORK ROLES: works this person translated, had dedicated to them, commissioned… (one tab each) -->
             @foreach($workRoleGroups as $role => $rows)
-                <x-ui.section :title="\App\Models\WorkPerson::PERSON_TABS[$role] ?? $role" :count="$rows->count()" x-show="activeTab === 'role-{{ $role }}'" :style="$defaultTab !== 'role-' . $role ? 'display: none' : null">
+                <x-ui.section :title="__(\App\Models\WorkPerson::PERSON_TABS[$role] ?? $role)" :count="$rows->count()" x-show="activeTab === 'role-{{ $role }}'" :style="$defaultTab !== 'role-' . $role ? 'display: none' : null">
                     <ul class="divide-y divide-line border-y border-line">
                         @foreach($rows as $row)
                             <li class="py-3">

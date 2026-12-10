@@ -15,7 +15,11 @@ class PersonPeriod extends Model
 {
     protected $guarded = ['id'];
 
-    /** kind => label */
+    /**
+     * kind => label; a page prints it through __()
+     *
+     * @i18n
+     */
     public const KINDS = [
         'residence' => 'اقامت',
         'study' => 'تحصیل',
@@ -41,6 +45,7 @@ class PersonPeriod extends Model
     /** How the date was entered: a duration, one event at an unknown time, or one year. */
     public const MODES = ['span' => 'از … تا … (طول مدت)', 'between' => 'زمانی میان … و …', 'point' => 'در سال …'];
 
+    /** @i18n */
     public const CERTAINTIES = ['probable' => 'محتمل', 'doubtful' => 'مشکوک'];
 
     protected static function booted(): void

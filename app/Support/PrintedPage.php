@@ -132,10 +132,10 @@ class PrintedPage
         $target = function ($record): ?array {
             return match (true) {
                 $record instanceof SourceItem => [$record->url(), ($record->source?->short_name ?: $record->source?->title) . "، {$record->placeLabel()}: {$record->title}", 'entry'],
-                $record instanceof \App\Models\Subject => [route('subjects.show', $record), "موضوع: {$record->name}", 'subject'],
-                $record instanceof \App\Models\Library => [route('libraries.show', $record), "کتابخانۀ {$record->name}، {$record->city}", 'library'],
-                $record instanceof Manuscript => [route('manuscripts.show', $record->id), 'نسخۀ ' . Fa::digits($record->shelfmark) . ' ' . ($record->libraryRecord?->name ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
-                $record instanceof \App\Models\SourcePage => [$record->url(), Fa::digits(($record->volume->source->short_name ?: $record->volume->source->title) . '، ج ' . $record->volume->volume_number . '، ص ' . $record->page), 'page'],
+                $record instanceof \App\Models\Subject => [route('subjects.show', $record), __('موضوع: :name', ['name' => $record->name]), 'subject'],
+                $record instanceof \App\Models\Library => [route('libraries.show', $record), __('کتابخانۀ :name، :city', ['name' => $record->name, 'city' => $record->city]), 'library'],
+                $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => Num::digits($record->shelfmark)]) . ' ' . ($record->libraryRecord?->name ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
+                $record instanceof \App\Models\SourcePage => [$record->url(), Num::digits(($record->volume->source->short_name ?: $record->volume->source->title) . '، ' . __('ج') . ' ' . $record->volume->volume_number . '، ' . __('ص') . ' ' . $record->page), 'page'],
                 $record !== null => [route('people.show', $record), $record->name, 'person-guess'],
                 default => null,
             };
@@ -151,7 +151,7 @@ class PrintedPage
         }
         krsort($wrap);
         foreach ($wrap as $offset => [$link, [$url, $title, $kind]]) {
-            $text = mb_substr($text, 0, $offset) . "\u{E020}{$link->kind}\0{$url}\0{$title} (پیوند ماشینی)\0{$kind}\0" . ($link->ordinal === null ? "r{$offset}" : '')
+            $text = mb_substr($text, 0, $offset) . "\u{E020}{$link->kind}\0{$url}\0{$title} " . __('(پیوند ماشینی)') . "\0{$kind}\0" . ($link->ordinal === null ? "r{$offset}" : '')
                 . "\u{E021}{$link->span}\u{E022}" . mb_substr($text, $offset + mb_strlen($link->span));
         }
 
@@ -166,7 +166,7 @@ class PrintedPage
             $link = $byOrdinal->get(++$n);
             $t = $link && $link->kind === $m[1] ? $target($record($link)) : null;
 
-            return $t ? "\u{E020}{$m[1]}\0{$t[0]}\0{$t[1]} (پیوند ماشینی)\0{$t[2]}\0m{$n}\u{E021}" : $m[0];
+            return $t ? "\u{E020}{$m[1]}\0{$t[0]}\0{$t[1]} " . __('(پیوند ماشینی)') . "\0{$t[2]}\0m{$n}\u{E021}" : $m[0];
         }, $text);
     }
 
@@ -473,7 +473,7 @@ class PrintedPage
                 $html .= $label;
             }
             if ($copy) {
-                $html .= '<a href="' . e($copy['url']) . '" class="book-sheet__copy" title="' . e($copy['title']) . '" data-cite="copy">نسخه</a>';
+                $html .= '<a href="' . e($copy['url']) . '" class="book-sheet__copy" title="' . e($copy['title']) . '" data-cite="copy">' . e(__('نسخه')) . '</a>';
             }
         }
 
@@ -568,8 +568,12 @@ class PrintedPage
         foreach ($found as $key => $works) {
             foreach ($works as $work => $held) {
                 if (count($held) === 1 && ($m = $manuscripts->get(array_key_first($held)))) {
-                    $copies[$key][$work] = ['url' => route('manuscripts.show', $m), 'title' => trim('نسخۀ ' . ($m->work?->primary_title ?? '')
-                        . ($m->libraryRecord ? ' در ' . $m->libraryRecord->name : '') . ($m->shelfmark ? '، ش ' . Fa::digits($m->shelfmark) : ''))];
+                    $copies[$key][$work] = ['url' => route('manuscripts.show', $m), 'title' => trim(match (true) {
+                        $m->libraryRecord && $m->shelfmark => __('نسخۀ :work در :library، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->name, 'shelfmark' => Num::digits($m->shelfmark)]),
+                        (bool) $m->libraryRecord => __('نسخۀ :work در :library', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->name]),
+                        (bool) $m->shelfmark => __('نسخۀ :work، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'shelfmark' => Num::digits($m->shelfmark)]),
+                        default => __('نسخۀ :work', ['work' => $m->work?->primary_title ?? '']),
+                    })];
                 }
             }
         }
@@ -680,7 +684,7 @@ class PrintedPage
                     // the Majlis catalogue opens an entry with the copy's number, «(۸۹۱۷)» (step 14.511): it is the copy's,
                     // and the work's heading is the treatise's numbered line under it, «۲. اجازه به مهنا …»
                     $wanted[] = [$heading, route('manuscripts.show', $e->citable), 'manuscript',
-                        implode('، ', array_filter([$e->citable->work?->primary_title, 'ش ' . Fa::digits((string) $e->citable->shelfmark)])), 'work' => $e->citable->work_id];
+                        implode('، ', array_filter([$e->citable->work?->primary_title, __('ش') . ' ' . Num::digits((string) $e->citable->shelfmark)])), 'work' => $e->citable->work_id];
                     $heading = collect(explode("\n", (string) $e->entry_text))->map(fn ($l) => trim($l))
                         ->first(fn ($l) => preg_match('/^[0-9۰-۹]+\s*[.\-ـ]\s*\S/u', $l)) ?? '';
                 }
@@ -828,7 +832,7 @@ class PrintedPage
     /** «ج ۵، ص ۳۳۶۶». */
     public function placeLabel(): string
     {
-        return Fa::digits("ج {$this->volume->volume_number}، {$this->unit()} {$this->page}");
+        return Num::digits(__('ج') . " {$this->volume->volume_number}، " . __($this->unit()) . " {$this->page}");
     }
 
     /** The page in the page viewer, when the site has the source's page images. */

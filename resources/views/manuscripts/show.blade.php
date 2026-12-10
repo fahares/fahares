@@ -305,7 +305,7 @@
                         {{-- the credit and licence the catalogue's metadata comes under (vHMML: CC BY 4.0), and its cataloguer --}}
                         @if($online && $online['licence'])
                             <div class="text-xs text-muted leading-6" data-provenance-licence>
-                                {{ $online['licence']['credit'] }} <a href="{{ $online['licence']['url'] }}" target="_blank" rel="license noopener" class="hover:text-cinnabar hover:underline" dir="ltr">{{ $online['licence']['label'] }}</a>.
+                                {{ __($online['licence']['credit']) }} <a href="{{ $online['licence']['url'] }}" target="_blank" rel="license noopener" class="hover:text-cinnabar hover:underline" dir="ltr">{{ $online['licence']['label'] }}</a>.
                                 @if($online['acknowledgments'])
                                     <div dir="ltr" lang="en" class="text-left">{{ $online['acknowledgments'] }}</div>
                                 @endif
@@ -614,11 +614,11 @@
 
             @foreach($noteGroups as $groupKey => $groupNotes)
                 @continue($groupKey === 'provenance' && $oldSeals)
-                <x-ui.section :title="\App\Models\ManuscriptNote::GROUPS[$groupKey]['title']" :count="$groupNotes->count()">
+                <x-ui.section :title="__(\App\Models\ManuscriptNote::GROUPS[$groupKey]['title'])" :count="$groupNotes->count()">
                     <ul class="space-y-2 text-sm">
                         @foreach($groupNotes as $note)
                             <li class="flex items-start gap-3 leading-relaxed">
-                                <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border {{ $note->type === 'seal' ? 'border-cinnabar/40 text-cinnabar' : ($note->type === 'endowment' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ \App\Models\ManuscriptNote::TYPES[$note->type] ?? $note->type }}</span>
+                                <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border {{ $note->type === 'seal' ? 'border-cinnabar/40 text-cinnabar' : ($note->type === 'endowment' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ __(\App\Models\ManuscriptNote::TYPES[$note->type] ?? $note->type) }}</span>
                                 <span class="text-ink whitespace-pre-line">{{ Num::digits($note->text) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
                             </li>
                         @endforeach

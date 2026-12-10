@@ -126,23 +126,23 @@ final class DateSpan
         if ($this->kind === self::SPAN) {
             [$startFrom, $startTo] = $this->start();
             [$endFrom, $endTo] = $this->end();
-            $end = fn (?int $a, ?int $b) => $a === $b ? (string) $a : "میان {$a} و {$b}";
+            $end = fn (?int $a, ?int $b) => $a === $b ? (string) $a : __('میان :a و :b', ['a' => $a, 'b' => $b]);
             if ($this->to === null) {
-                return 'از ' . $end($startFrom, $startTo) . ' به بعد';
+                return __('از :date به بعد', ['date' => $end($startFrom, $startTo)]);
             }
             if ($this->from === null) {
-                return 'تا ' . $end($endFrom, $endTo);
+                return __('تا :date', ['date' => $end($endFrom, $endTo)]);
             }
 
-            return 'از ' . $end($startFrom, $startTo) . ' تا ' . $end($endFrom, $endTo);
+            return __('از :start تا :end', ['start' => $end($startFrom, $startTo), 'end' => $end($endFrom, $endTo)]);
         }
         if ($this->from === null) {
-            return "پیش از {$this->to}";
+            return __('پیش از :year', ['year' => $this->to]);
         }
         if ($this->to === null) {
-            return "پس از {$this->from}";
+            return __('پس از :year', ['year' => $this->from]);
         }
 
-        return $this->kind === self::BETWEEN ? "میان {$this->from} و {$this->to}" : "{$this->from}–{$this->to}";
+        return $this->kind === self::BETWEEN ? __('میان :a و :b', ['a' => $this->from, 'b' => $this->to]) : "{$this->from}–{$this->to}";
     }
 }

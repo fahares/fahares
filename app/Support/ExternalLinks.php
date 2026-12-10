@@ -12,7 +12,10 @@ use App\Models\Library;
  */
 final class ExternalLinks
 {
-    /** The kinds a record of each class may have: kind => its name, which is also the label of a link without one. */
+    /**
+     * The kinds a record of each class may have: kind => its name, which is also the label of a link without one.
+     * @i18n
+     */
     public const KINDS = [
         Library::class => [
             'website' => 'وبگاه کتابخانه',
@@ -112,7 +115,7 @@ final class ExternalLinks
             }
             $links[] = [
                 'kind' => $link['kind'] ?? 'other',
-                'label' => ($link['label'] ?? null) ?: ($kinds[$link['kind'] ?? 'other'] ?? 'پیوند'),
+                'label' => ($link['label'] ?? null) ?: __($kinds[$link['kind'] ?? 'other'] ?? 'پیوند'),
                 'url' => $link['url'],
                 'host' => preg_replace('/^www\./', '', (string) parse_url($link['url'], PHP_URL_HOST)),
             ];
