@@ -228,6 +228,18 @@ class TranslationsTest extends TestCase
         $this->get('/ar/libraries')->assertOk()->assertSee('اسم المكتبة أو المركز')->assertDontSee('نام کتابخانه یا مرکز');
     }
 
+    /** Step 14.602: a language may have its own interface font, loaded and put before the site's on its pages only */
+    public function test_an_arabic_page_has_the_arabic_interface_font(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+
+        $this->get('/ar/libraries')->assertOk()
+            ->assertSee('&family=Noto+Sans+Arabic:wght@300..900&family=Vazirmatn', false)
+            ->assertSee('style="--font-sans: \'Noto Sans Arabic\', \'Vazirmatn\'', false);
+        $this->get('/libraries')->assertOk()->assertDontSee('Noto+Sans+Arabic', false)->assertDontSee('--font-sans:', false)
+            ->assertSee('family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn', false);
+    }
+
     public function test_the_statistics_sources_and_journal_pages_are_arabic_under_the_prefix(): void
     {
         config(['locales.supported.ar.status' => 'public']);

@@ -17949,3 +17949,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۱: شکل‌های ارجاع فهرست مجلس
 - **داده:** [citation_forms_majlis_step14_601.php](../database/data/citation_forms_majlis_step14_601.php) ده شکل `page_text` می‌سازد که مجلس ارجاع‌دهنده است، با `{volumes, pairs_after_name, volume_first}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest`.
+
+### گام ۱۴.۶۰۲: فونت رابط هر زبان
+
+- **`config/locales.php`:** کلید `font` برای هر زبان، `['family' => 'Noto Sans Arabic', 'google' => 'Noto+Sans+Arabic:wght@300..900']`؛ نبودنش یعنی فونت سایت. فونت متغیر است و یک فایل همۀ وزن‌ها را می‌دهد (زیرمجموعۀ عربی حدود ۱۶۶ کیلوبایت).
+- **`layouts/app.blade.php`:** روی `<html>` ویژگی `style="--font-sans: 'Noto Sans Arabic', 'Vazirmatn', …"` و در نشانی css2 یک `&family=…` پیش از Vazirmatn. `--font-sans` متغیر Tailwind است، پس `body` و همۀ `font-sans`ها آن را می‌گیرند. میان `@endif` و ویژگی بعدی باید فاصله باشد، وگرنه Blade آن را نمی‌شناسد.
+- **`app.css`:** `html:not([lang="fa"]) [lang="fa"]` با Vazirmatn. در build کنونی `main` نیست و با انتشار ساخته می‌شود.
+- **وارسی:** صفحۀ `/ar/libraries` کپی محلی با CSS ساختۀ `main` در Chrome بی‌سر باز شد و متن رابط با Noto Sans Arabic آمد. نمونۀ شش فونت با همان Chrome گرفته و به کاربر تصویرش داده شد؛ صفحۀ منتشرشدۀ نمونه فونت‌های درونی‌اش را برای کاربر نشان نداد و علتش بررسی نشد.
+- **آزمون:** `test_an_arabic_page_has_the_arabic_interface_font`.
