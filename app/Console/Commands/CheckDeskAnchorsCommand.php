@@ -21,7 +21,18 @@ class CheckDeskAnchorsCommand extends Command
     public function handle(): int
     {
         $checked = $lost = $found = 0;
-        NoteLink::with('linkable')->whereNotNull('quote')->orderBy('linkable_type')->orderBy('linkable_id')->orderBy('page')
+        // the notes' pieces, then the readers' links from pieces to records (step 14.591)
+        foreach ([NoteLink::class, \App\Models\TextLink::class] as $model) {
+            $this->check($model, $checked, $lost, $found);
+        }
+        $this->info("{$checked} quotes checked: {$lost} lost, {$found} found again.");
+
+        return self::SUCCESS;
+    }
+
+    private function check(string $model, int &$checked, int &$lost, int &$found): void
+    {
+        $model::with('linkable')->whereNotNull('quote')->orderBy('linkable_type')->orderBy('linkable_id')->orderBy('page')
             ->chunkById(500, function ($links) use (&$checked, &$lost, &$found) {
                 foreach ($links->groupBy(fn ($l) => $l->linkable_type . ':' . $l->linkable_id . ':' . $l->page) as $group) {
                     $text = TextAnchor::textOf($group->first()->linkable, $group->first()->page);
@@ -38,8 +49,5 @@ class CheckDeskAnchorsCommand extends Command
                     }
                 }
             });
-        $this->info("{$checked} quotes checked: {$lost} lost, {$found} found again.");
-
-        return self::SUCCESS;
     }
 }

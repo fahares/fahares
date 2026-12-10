@@ -34,7 +34,7 @@ class Note extends Model
 
     protected function casts(): array
     {
-        return ['pinned' => 'boolean', 'published_at' => 'datetime', 'reviewed_at' => 'datetime'];
+        return ['pinned' => 'boolean', 'published_at' => 'datetime', 'reviewed_at' => 'datetime', 'tags' => 'array'];
     }
 
     public function user(): BelongsTo
@@ -182,6 +182,7 @@ class Note extends Model
             'html' => (string) $this->html(),
             'heading' => $this->heading(),
             'pinned' => $this->pinned,
+            'tags' => $this->tags ?? [],
             'public' => $this->public_status,
             'credit_name' => $this->credit_name ?? $this->held_credit_name,
             'review_note' => $this->review_note,

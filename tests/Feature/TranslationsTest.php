@@ -12,19 +12,26 @@ use Tests\TestCase;
 class TranslationsTest extends TestCase
 {
     /** Keys the code builds at run time, which the scan below cannot see */
-    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک', 'ویرایش به پیشنهاد :name', 'قائل: :name'];
+    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک'];
 
     /** @return array<int, string> the Persian-text keys of __('…'), trans_choice('…') and @lang('…') in the code */
     private function keys(): array
     {
-        $keys = self::DYNAMIC;
+        // labels kept as data in PHP and put through __() where a template prints them
+        $keys = array_merge(self::DYNAMIC, ['پدیدآور متن اصلی'], array_values(\App\Support\Insights::DERIVED),
+            array_values(\App\Support\SourceReference::PARTS),
+            ...array_values(\App\Suggestions\RecordRelations::WORK_TYPES), ...array_values(\App\Suggestions\RecordRelations::MANUSCRIPT_TYPES),
+            ...array_values(\App\Suggestions\RecordRelations::CROSS_TYPES));
         foreach ([resource_path('views'), app_path()] as $root) {
             foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
                 if (! str_ends_with((string) $file, '.php')) {
                     continue;
                 }
-                preg_match_all("/(?:__|trans_choice|@lang)\(\s*'((?:[^'\\\\]|\\\\.)*)'/u", file_get_contents((string) $file), $m);
-                foreach ($m[1] as $key) {
+                $source = file_get_contents((string) $file);
+                preg_match_all("/(?:__|trans_choice|@lang)\(\s*'((?:[^'\\\\]|\\\\.)*)'/u", $source, $m);
+                // one of two keys by a condition: __($many ? 'جلدهای :numbers' : 'جلد :numbers', …)
+                preg_match_all("/(?:__|trans_choice)\(\s*(?!')[^?\n}]*?\?\s*'((?:[^'\\\\]|\\\\.)*)'\s*:\s*'((?:[^'\\\\]|\\\\.)*)'/u", $source, $two);
+                foreach (array_merge($m[1], $two[1], $two[2]) as $key) {
                     if (preg_match('/[\x{0600}-\x{06FF}]/u', $key)) {
                         $keys[] = str_replace("\\'", "'", $key);
                     }
@@ -80,6 +87,24 @@ class TranslationsTest extends TestCase
         foreach ($this->files()['ar'] as $key => $value) {
             // Persian-only letters, the Persian yeh and kaf, and Persian digits
             $this->assertDoesNotMatchRegularExpression('/[پچژگیکۀ۰-۹\x{200C}]/u', $value, $key);
+        }
+    }
+
+    /** __() prints a value with plural forms whole («{0} …|{1} …»): only a key of trans_choice may have them */
+    public function test_plural_forms_are_only_on_counted_keys(): void
+    {
+        $counted = [];
+        foreach ([resource_path('views'), app_path()] as $root) {
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
+                if (str_ends_with((string) $file, '.php')) {
+                    preg_match_all("/trans_choice\(\s*'((?:[^'\\\\]|\\\\.)*)'/u", file_get_contents((string) $file), $m);
+                    $counted = array_merge($counted, $m[1]);
+                }
+            }
+        }
+        foreach ($this->files() as $code => $lines) {
+            $wrong = array_keys(array_filter($lines, fn ($value, $key) => preg_match('/^\{\d+\}|\|\s*[\[{]\d/u', $value) && ! in_array($key, $counted, true), ARRAY_FILTER_USE_BOTH));
+            $this->assertSame([], $wrong, "lang/{$code}.json: plural forms on a key the code prints with __()");
         }
     }
 
@@ -152,5 +177,18 @@ class TranslationsTest extends TestCase
 
         $this->get('/libraries')->assertOk()->assertSee('نام کتابخانه یا مرکز')->assertDontSee('اسم المكتبة أو المركز');
         $this->get('/ar/libraries')->assertOk()->assertSee('اسم المكتبة أو المركز')->assertDontSee('نام کتابخانه یا مرکز');
+    }
+
+    public function test_the_statistics_sources_and_journal_pages_are_arabic_under_the_prefix(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        config(['app.posts_public' => true]);
+        $pages = ['/insights' => ['نسخه‌ها در گذر سده‌ها', 'النسخ عبر القرون'], '/sources' => ['منابع و مراجع', 'المصادر والمراجع'],
+            '/subjects' => ['موضوعات و شاخه‌های دانش', 'الموضوعات وفروع العلم'], '/catalogers' => ['فهرست‌نگاران و کتاب‌شناسان', 'المفهرِسون والببليوغرافيون'],
+            '/posts' => ['جریده', 'الجريدة']];
+        foreach ($pages as $path => [$persian, $arabic]) {
+            $this->get($path)->assertOk()->assertSee('>' . $persian . '</h1>', false)->assertDontSee('>' . $arabic . '</h1>', false);
+            $this->get('/ar' . $path)->assertOk()->assertSee('>' . $arabic . '</h1>', false)->assertDontSee('>' . $persian . '</h1>', false);
+        }
     }
 }

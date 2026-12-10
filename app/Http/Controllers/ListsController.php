@@ -15,7 +15,7 @@ class ListsController extends Controller
     public function index()
     {
         $lists = Project::whereNotNull('published_at')
-            ->withCount(['items', 'items as bookmarks_count' => fn ($q) => $q->where('itemable_type', \App\Models\Bookmark::class)])
+            ->withCount(['items', 'items as bookmarks_count' => fn ($q) => $q->where('itemable_type', '!=', \App\Models\Note::class)])
             ->latest('published_at')->paginate(30);
 
         return view('lists.index', ['lists' => $lists]);

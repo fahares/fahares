@@ -85,6 +85,29 @@ final class DeskCitation
         return '@misc{' . $this->key . ",\n" . $lines->implode(",\n") . "\n}\n";
     }
 
+    /** The record as a CSL-JSON item (step 14.596). */
+    public function csl(): array
+    {
+        if ($this->reference) {
+            return $this->reference->csl();
+        }
+        $p = $this->parts;
+
+        return array_filter([
+            'id' => $this->key,
+            'type' => $this->type === 'MANSCPT' ? 'manuscript' : 'webpage',
+            'title' => $p['title'],
+            'author' => isset($p['author']) && $p['author'] !== '' ? [['literal' => $p['author']]] : null,
+            'genre' => $p['kind'],
+            'archive' => $p['library'] ?? null,
+            'archive-place' => $p['city'] ?? null,
+            'archive_location' => $p['shelfmark'] ?? null,
+            'container-title' => 'فهارس',
+            'URL' => $p['url'],
+            'accessed' => ['date-parts' => [array_map('intval', explode('-', now()->toDateString()))]],
+        ], fn ($v) => $v !== null && $v !== '');
+    }
+
     public function ris(): string
     {
         if ($this->reference) {
