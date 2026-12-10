@@ -18001,3 +18001,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - چهار نام با ویرگول به شکل monzavi-nuskhe فهرست catalogue-d0b9646d3e36 می‌افزاید.
 - **پیوند:** ارجاع «plain» در `link-coverage` با تصویر جلد در صفحه، پیوند نمایشگر می‌شود (`PrintedPage`، گام ۱۴.۵۰۵).
 - **آزمون:** همان آزمون گام ۱۴.۶۱۰.
+
+### گام ۱۴.۶۱۳: بریدن نشان پیش از ارجاع‌هایش
+- **کد:**
+  - `PrintedPage::pieces` نشان (به‌جز نشان `catalogue`) را در `citationsAt()` می‌بُرد: در «(» یا «[» پیش از نخستین ارجاعی که `BibliographyLinks::inProse` در نوشتۀ نشان می‌خواند، و اگر چنین نشانه‌ای نباشد، در جای خودِ ارجاع.
+  - نشان بریده نمی‌شود اگر نوشته‌ای پیش از بُرش نماند، یا اگر باقی سطر به‌تنهایی ارجاعی نخواند.
+  - تکۀ پس از بُرش `work` همان نشان را می‌گیرد.
+- **آزمون:** `SourcePageViewTest::test_a_marked_line_leaves_its_citations_out_of_the_mark`.
+
