@@ -39,6 +39,83 @@ class Locales
         return (self::get($code)['status'] ?? 'off') === 'public';
     }
 
+    /** @return string[] the codes of the languages open to everyone */
+    public static function publicCodes(): array
+    {
+        return array_keys(array_filter(self::active(), fn ($l) => ($l['status'] ?? 'off') === 'public'));
+    }
+
+    /**
+     * @return string[] the languages this visitor may open, for the language switch: the public ones, and a beta one
+     *                  for staff and those who came with the preview key (as SetLocale lets them in)
+     */
+    public static function visible(?Request $request = null): array
+    {
+        $request ??= request();
+        $preview = $request->user()?->canAccessAdmin() || ($request->hasSession() && $request->session()->get('locale_preview'));
+
+        return array_keys(array_filter(self::active(), fn ($l) => ($l['status'] ?? 'off') === 'public' || $preview));
+    }
+
+    /** Has the page of this request a copy in every language? Not the panel, a file, a short link or an error page. */
+    public static function hasCopies(?Request $request = null): bool
+    {
+        $route = ($request ?? request())->route();
+        $name = self::routeName($route);
+        if ($name === null) {
+            return false;
+        }
+        foreach (self::active() as $locale) {
+            if (($locale['prefix'] ?? null) !== null) {
+                return app('router')->getRoutes()->getByName($locale['prefix'] . '.' . $name) !== null;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * The address of this request's page in another language: the same path under that language's prefix, on the
+     * site's own host and without the query string (as Indexing::canonical), or with it for a language switch.
+     */
+    public static function url(string $code, ?Request $request = null, bool $query = false): string
+    {
+        $request ??= request();
+        $path = trim(self::path($request), '/');
+        $prefix = self::prefix($code);
+        $segments = array_map(fn ($s) => rawurlencode($s), array_filter([$prefix, ...explode('/', $path)], fn ($s) => $s !== null && $s !== ''));
+        $url = rtrim((string) config('app.url'), '/') . '/' . implode('/', $segments);
+        $string = $query ? (string) $request->getQueryString() : '';
+
+        return ($segments ? $url : rtrim($url, '/')) . ($string !== '' ? '?' . $string : '');
+    }
+
+    /**
+     * @return array<string, string> language => the address of this page in it, for the languages in $codes. A page
+     *         that names its own versions (a post, each language of which is a row of its own: «localeAlternates»,
+     *         shared by its controller) has only those.
+     */
+    public static function alternates(array $codes, ?Request $request = null, bool $query = false): array
+    {
+        $request ??= request();
+        if (! self::hasCopies($request)) {
+            return [];
+        }
+        $own = view()->shared('localeAlternates');
+        $urls = [];
+        foreach ($codes as $code) {
+            if (is_array($own)) {
+                if (isset($own[$code])) {
+                    $urls[$code] = $own[$code];
+                }
+            } else {
+                $urls[$code] = self::url($code, $request, $query);
+            }
+        }
+
+        return $urls;
+    }
+
     /** The language of a route: that of its prefix, or the default */
     public static function ofRoute(?Route $route): string
     {

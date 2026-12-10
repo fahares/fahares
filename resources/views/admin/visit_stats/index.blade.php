@@ -83,11 +83,12 @@
                 ['ورود به سایت', collect($sourceLabels)->mapWithKeys(fn ($l, $k) => [$l => $sources[$k]]), 'بازدیدهایی که از بیرون سایت آمده‌اند؛ ' . Fa::num($totals['internal']) . ' بازدید دیگر با کلیک درون خود سایت یا بازگشت از ورود با حساب Google بوده است.'],
                 ['سایت‌ها و برنامه‌های ارجاع‌دهنده', collect($sites), 'فقط دامنه، یا نام برنامه در اندروید، ثبت می‌شود.'],
                 ['دستگاه و کاربر', collect(['موبایل' => $totals['mobile'], 'دسکتاپ' => $views - $totals['mobile'], 'کاربر واردشده' => $totals['members'], 'مهمان' => $views - $totals['members']]), 'سهم از همۀ بازدیدها.'],
+                ...($locales ? [['زبان صفحه', collect($locales), 'سهم از همۀ بازدیدها، به زبان صفحه‌ای که باز شده است.']] : []),
             ] as [$title, $counts, $note])
                 <x-ui.card class="space-y-2">
                     <h2 class="rubric text-base">{{ $title }}</h2>
                     <p class="text-[11px] text-muted">{{ $note }}</p>
-                    @php $whole = $title === 'دستگاه و کاربر' ? max(1, $views) : max(1, $counts->sum()); @endphp
+                    @php $whole = in_array($title, ['دستگاه و کاربر', 'زبان صفحه'], true) ? max(1, $views) : max(1, $counts->sum()); @endphp
                     @forelse($counts->filter() as $label => $n)
                         <div>
                             <div class="flex items-baseline gap-2">

@@ -71,7 +71,8 @@ class VisitStatsTest extends TestCase
         // A tag changed to another record, a bad signature, or a crawler's beacon
         [$payload, $signature] = explode('.', $tag['v']);
         $fields = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
-        $this->assertCount(5, $fields, 'record, key, signed in, time given, nonce');
+        $this->assertCount(6, $fields, 'record, key, signed in, time given, nonce, language');
+        $this->assertSame('fa', $fields[5]);
         $fields[1] = (string) ($library->id + 1);
         $forged = rtrim(strtr(base64_encode(json_encode($fields)), '+/', '-_'), '=');
         $beacon($forged . '.' . $signature);
@@ -297,5 +298,66 @@ class VisitStatsTest extends TestCase
 
         Permissions::save(['editor' => array_merge(Permissions::defaults()['editor'], ['visits.stats'])]);
         $this->actingAs($editor)->get(route('admin.visit-stats.index'))->assertOk();
+    }
+
+    public function test_the_language_of_a_view_is_noted_and_an_arabic_page_counts_as_the_page_itself(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        $work = Work::create(['primary_title' => 'اثر زبان بازدید', 'clean_title' => 'اثر زبان بازدید', 'slug' => 'visit-lang-' . uniqid(), 'volume_number' => 1, 'page_start' => 10]);
+        $key = rawurlencode($work->getRouteKey());
+
+        $this->visit('/works/' . $key)->assertOk();
+        $arabic = $this->visit('/ar/works/' . $key, ['Accept-Language' => 'ar'])->assertOk();
+        $this->assertNotNull($this->tag($arabic), 'an Arabic page carries its tag');
+        $this->assertSame(2, PageViews::flush(true));
+
+        $views = DB::table('page_views')->orderBy('id')->get();
+        $this->assertSame(['work', 'work'], $views->pluck('type')->all());
+        $this->assertSame([(string) $work->id, (string) $work->id], $views->pluck('ref')->all(), 'one record in both languages');
+        $this->assertSame(['fa', 'ar'], $views->pluck('locale')->all());
+
+        $rows = collect(PageViews::dayRows(PageViews::today()));
+        $this->assertSame(2, (int) $rows->where('type', 'work')->where('ref', (string) $work->id)->sole()['views']);
+        $this->assertSame(['ar' => 1, 'fa' => 1], $rows->where('type', '_locale')->pluck('views', 'ref')->sort()->all());
+    }
+
+    public function test_a_tag_made_before_the_language_was_added_counts_as_the_default_language(): void
+    {
+        $library = $this->library();
+        $page = route('libraries.show', $library);
+        $tag = $this->tag($this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders(self::BROWSER)->get($page));
+        [$payload] = explode('.', $tag['v']);
+        $fields = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
+        $sign = fn (array $f) => ($p = rtrim(strtr(base64_encode(json_encode($f)), '+/', '-_'), '=')) . '.' . substr(hash_hmac('sha256', 'page-view|' . $p, (string) config('app.key')), 0, 20);
+        $send = fn (string $v) => $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders(self::BROWSER)->post($tag['url'], ['v' => $v])->assertNoContent();
+
+        $old = array_slice($fields, 0, 5);
+        $send($sign($old));
+        // A language that is not supported falls back to the default
+        $odd = $fields;
+        $odd[4] = 'abcdef123456';
+        $odd[5] = 'xx';
+        $send($sign($odd));
+        $this->assertSame(2, PageViews::flush(true));
+        $this->assertSame(['fa', 'fa'], DB::table('page_views')->pluck('locale')->all());
+
+        // A view loaded from a file made before the column has none, and counts as the default
+        file_put_contents($this->buffer . '/views-200001010000.jsonl', json_encode([PageViews::today(), 'library', (string) $library->id, 'abc', null, false, false, 'nonce-old']) . "\n");
+        $this->assertSame(1, PageViews::flush(true));
+        $this->assertNull(DB::table('page_views')->orderByDesc('id')->value('locale'));
+        $this->assertSame(['fa' => 3], collect(PageViews::dayRows(PageViews::today()))->where('type', '_locale')->pluck('views', 'ref')->all());
+    }
+
+    public function test_the_panel_shows_the_language_breakdown_only_when_there_is_more_than_one(): void
+    {
+        $today = PageViews::today();
+        $row = fn ($locale) => ['day' => $today, 'type' => 'page', 'ref' => 'home', 'visitor' => 'a', 'referrer' => null, 'is_mobile' => false, 'is_member' => false, 'locale' => $locale];
+        $admin = User::create(['name' => 'مدیر زبان', 'email' => 'visit-lang@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+
+        DB::table('page_views')->insert([$row('fa'), $row(null)]);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()->assertDontSee('زبان صفحه');
+
+        DB::table('page_views')->insert([$row('ar')]);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()->assertSee('زبان صفحه')->assertSee('العربية');
     }
 }

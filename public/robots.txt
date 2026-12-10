@@ -31,4 +31,22 @@ Disallow: /messages/
 Disallow: /api/
 Disallow: /insights/lookup
 
+# The same pages under a language prefix (backlog item 138, step 14.641); a test keeps the two lists alike
+Disallow: /ar/search/export
+Disallow: /ar/my/
+Disallow: /ar/settings/
+Disallow: /ar/account/
+Disallow: /ar/notifications
+Disallow: /ar/login
+Disallow: /ar/register
+Disallow: /ar/forgot-password
+Disallow: /ar/reset-password/
+Disallow: /ar/email/
+Disallow: /ar/auth/
+Disallow: /ar/contribute/
+Disallow: /ar/notes/
+Disallow: /ar/messages/
+Disallow: /ar/api/
+Disallow: /ar/insights/lookup
+
 Sitemap: https://fahares.net/sitemap.xml

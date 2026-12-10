@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\LocaleGuess;
 use App\Support\Locales;
 use Closure;
 use Illuminate\Http\Request;
@@ -9,7 +10,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * The language of the page is that of its address (/ar/… is Arabic; backlog item 138). A beta language answers 404 to
- * everyone but staff and those who came with the preview key, and tells crawlers not to index it.
+ * everyone but staff and those who came with the preview key, and tells crawlers not to index it. The guess of a
+ * visitor's language is App\Support\LocaleGuess.
  */
 class SetLocale
 {
@@ -24,6 +26,12 @@ class SetLocale
             abort_unless($request->user()?->canAccessAdmin() || $request->session()->get('locale_preview'), 404);
         }
         app()->setLocale($code);
+
+        // A visitor who came to the home page from outside goes on to the language they chose or their browser asks
+        // for (step 14.641); never a crawler, and never from any other page
+        if ($to = LocaleGuess::redirect($request)) {
+            return redirect()->to($to, 302, ['Vary' => 'Accept-Language, Cookie', 'Cache-Control' => 'private, no-store']);
+        }
 
         $response = $next($request);
         if (! Locales::isPublic($code)) {

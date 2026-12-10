@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(\App\Http\Middleware\CloudflareClientIp::class);
         // search/click only records which rank of an anonymous search was opened (SearchController::click)
         $middleware->validateCsrfTokens(except: ['telegram/webhook', 'search/click', 'messages/inbound']);
+        // The language a visitor chose is set by the page's own script (App\Support\LocaleGuess), so it is read plain
+        $middleware->encryptCookies(except: [\App\Support\LocaleGuess::COOKIE]);
         // Visit stats (backlog item 103): the signed tag a counted page carries (step 14.473)
         // The page's language is that of its address; before the visit is recorded (backlog item 138)
         $middleware->web(append: [\App\Http\Middleware\SetLocale::class]);

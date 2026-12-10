@@ -57,7 +57,8 @@ final class PageViews
 
     /**
      * Breakdowns of the whole site, kept in page_view_daily beside the records under these types: _site (key ''),
-     * _device (mobile, desktop), _member (member, guest) and _referrer (a domain, '' for none, «self» for the site)
+     * _device (mobile, desktop), _member (member, guest), _locale (the language code of the page; step 14.641) and
+     * _referrer (a domain, '' for none, «self» for the site)
      */
     public const SITE = '_site';
 
@@ -93,7 +94,7 @@ final class PageViews
         }
         // The time it was given and a nonce of its own (step 14.474): a tag kept and sent again is counted once
         $payload = rtrim(strtr(base64_encode(json_encode(
-            [$subject[0], $subject[1], auth()->check(), now()->getTimestamp(), bin2hex(random_bytes(6))], JSON_UNESCAPED_UNICODE
+            [$subject[0], $subject[1], auth()->check(), now()->getTimestamp(), bin2hex(random_bytes(6)), app()->getLocale()], JSON_UNESCAPED_UNICODE
         )), '+/', '-_'), '=');
 
         return $payload . '.' . self::signature($payload);
@@ -109,7 +110,7 @@ final class PageViews
                 return;
             }
             $subject = json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true);
-            if (! is_array($subject) || count($subject) !== 5) {
+            if (! is_array($subject) || ! in_array(count($subject), [5, 6], true)) {
                 return;
             }
             // A tag older than TAG_LIFETIME is not counted: a browser sends it the moment the page has run
@@ -117,6 +118,9 @@ final class PageViews
             if ($age > self::TAG_LIFETIME || $age < -60) {
                 return;
             }
+            // A tag made before step 14.641 has no language: it is the default one
+            $default = (string) config('locales.default');
+            $locale = isset($subject[5]) && array_key_exists((string) $subject[5], (array) config('locales.supported')) ? (string) $subject[5] : $default;
             $day = self::today();
             $line = json_encode([
                 $day,
@@ -128,6 +132,7 @@ final class PageViews
                 (bool) preg_match(self::MOBILE_AGENTS, (string) $request->userAgent()),
                 (bool) $subject[2],
                 (string) $subject[4],
+                $locale,
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
             $dir = self::directory();
@@ -285,7 +290,7 @@ final class PageViews
             foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
                 $view = json_decode($line, true);
                 // 7 fields: a view noted before step 14.474, with no nonce
-                if (! is_array($view) || (count($view) !== 7 && count($view) !== 8)) {
+                if (! is_array($view) || ! in_array(count($view), [7, 8, 9], true)) {
                     continue;
                 }
                 [$day, $type, $key, $visitor, $referrer, $mobile, $member] = $view;
@@ -298,7 +303,8 @@ final class PageViews
                     $nonces[] = $nonce;
                 }
                 $rows[] = ['day' => $day, 'type' => $type, 'ref' => $key, 'visitor' => $visitor, 'referrer' => $referrer,
-                    'is_mobile' => (bool) $mobile, 'is_member' => (bool) $member];
+                    'is_mobile' => (bool) $mobile, 'is_member' => (bool) $member,
+                    'locale' => isset($view[8]) ? mb_substr((string) $view[8], 0, 10) : null];
             }
             foreach (array_chunk($rows, 1000) as $chunk) {
                 DB::table('page_views')->insert($chunk);
@@ -352,6 +358,10 @@ final class PageViews
         }
         foreach ($views()->select('is_member')->selectRaw($count)->groupBy('is_member')->get() as $row) {
             $add('_member', $row->is_member ? 'member' : 'guest', $row);
+        }
+        $default = (string) config('locales.default');
+        foreach ($views()->selectRaw('COALESCE(locale, ?) AS lang', [$default])->selectRaw($count)->groupBy('lang')->get() as $row) {
+            $add('_locale', $row->lang, $row);
         }
         foreach ($views()->selectRaw("COALESCE(referrer, '') AS host")->selectRaw($count)->groupBy('host')->get() as $row) {
             $add('_referrer', $row->host, $row);

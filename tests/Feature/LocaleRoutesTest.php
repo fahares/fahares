@@ -27,6 +27,9 @@ class LocaleRoutesTest extends TestCase
         parent::setUp();
         $this->work = Work::create(['primary_title' => 'کتاب زبان آزمایشی', 'clean_title' => 'کتاب زبان آزمایشی', 'slug' => 'loc-'.uniqid(),
             'volume_number' => 1, 'page_start' => 1]);
+        // written in Arabic, so its Arabic page is one the language indexes (step 14.641)
+        $this->work->languages()->attach(\App\Models\Language::firstOrCreate(['name' => 'عربی'], ['slug' => 'loc-lang-' . uniqid()])->id);
+        \App\Support\Indexing::forget();
     }
 
     private function open(): void

@@ -18325,3 +18325,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کش اعلان‌ها:** `announcements.running` همۀ زبان‌ها را نگه می‌دارد و پس از خواندن پالایش می‌شود؛ ورودی‌های پیش از استقرار که `locale` ندارند تا ده دقیقه «همۀ زبان‌ها» شمرده می‌شوند.
 - **تلگرام و اعلان اعضا:** `AnnouncementTelegram::sync` و `SendAnnouncementNotice` اعلان زبان دیگر را رد می‌کنند؛ فرم پنل «فقط تلگرام» را با زبان غیرپیش‌فرض نمی‌پذیرد.
 - **صفحۀ نوشته:** `view()->share('localeAlternates', …)` نشانی نسخۀ هر زبان (یا فهرست نوشته‌های آن زبان) را می‌دهد؛ layout هنوز از آن استفاده نمی‌کند.
+
+### گام ۱۴.۶۴۱: سوئیچ زبان، hreflang، نقشۀ سایت هر زبان و حدس زبان
+
+- **پیکربندی:** `config/locales.php`، کلید `index` هر زبان (`routes`: نام مسیرهای نمایه‌پذیر؛ `work_language`: نام زبانی در `languages.name` که آثارش نمایه می‌شوند) و `countries`. زبانی که `index` ندارد همه‌چیزش نمایه می‌شود.
+- **`App\Support\Indexing`:** `inLanguage($code)` (آیا این صفحه در آن زبان نمایه می‌شود؛ برای `works.show` یک پرسش کوچک از `language_work`، در هر درخواست یک بار)، `hreflangs()` (خوشۀ صفحه، تهی اگر کمتر از دو زبان عمومی آن را نمایه کنند). layout اگر صفحه خودش `robots` نگفته و زبانش آن را نمایه نمی‌کند، `noindex, follow` می‌نویسد.
+- **`App\Support\Locales`:** `publicCodes()`، `visible()` (زبان آزمایشی برای کارکنان و دارندگان کلید پیش‌نمایش)، `hasCopies()`، `url($code)` (همان مسیر زیر پیشوند زبان دیگر)، `alternates($codes)` (اگر کنترلر `localeAlternates` را share کرده باشد، تنها همان‌ها).
+- **`App\Support\LocaleGuess`:** کوکی `locale` را اسکریپت صفحه می‌نویسد، پس از رمزگذاری کوکی‌ها مستثناست (`bootstrap/app.php`). `redirect()` در `SetLocale` پیش از کنترلر اجرا می‌شود و پاسخش `Vary: Accept-Language, Cookie` و `no-store` دارد. `CloudflareClientIp` وقتی درخواست از بازۀ Cloudflare آمده `via_cloudflare` را روی درخواست می‌گذارد؛ `CF-IPCountry` تنها آن‌گاه خوانده می‌شود.
+- **قالب‌ها:** `components/ui/language-switch.blade.php` (سربرگ و پاورقی)، نوار پیشنهاد در `layouts/app.blade.php` با متن به زبان پیشنهادی (`__(…, [], $code)`)؛ دو کلید تازه در `lang/ar.json`.
+- **نقشۀ سایت:** مسیر `sitemap.locale-chunk` (`/sitemap-{locale}-{static|works}-{page}.xml`)؛ کلید کش‌ها پسوند زبان‌های عمومی دیگر را می‌گیرند (`_ar`)، و بی آن‌ها همان کلیدهای پیشین‌اند. نقشۀ آثار فارسی برای هر اثر با یک `EXISTS` می‌فهمد همتای عربی نمایه‌پذیر دارد یا نه.
+- **آمار بازدید:** عضو ششم برچسب امضاشده زبان صفحه است؛ برچسب پنج‌عضوی پیش از انتشار هنوز پذیرفته می‌شود (زبان پیش‌فرض). سطر JSONL عضو نهم گرفت و سطرهای کهنه هنوز بار می‌شوند. `dayRows` ردۀ `_locale` می‌سازد؛ روزهای پیش‌تر بازپر نمی‌شوند.
+- **آزمون‌ها:** `LocaleReleaseTest` (۱۰)، `VisitStatsTest` (۳ تازه)، و در `LocaleRoutesTest` اثر آزمایشی زبان عربی گرفت تا صفحۀ عربی‌اش canonical داشته باشد.

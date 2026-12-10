@@ -54,7 +54,7 @@ class VisitStatsController extends Controller
         }
         $today = now(PageViews::TIMEZONE)->startOfDay();
         $since = $today->copy()->subDays($days - 1);
-        $rows = PageViews::rows($since->toDateString(), [PageViews::SITE, '_device', '_member', '_referrer', PageViews::LANDING]);
+        $rows = PageViews::rows($since->toDateString(), [PageViews::SITE, '_device', '_member', '_locale', '_referrer', PageViews::LANDING]);
 
         $site = $rows->where('type', PageViews::SITE)->keyBy('day');
         // Every day of the period, so a quiet day shows as a gap rather than disappearing
@@ -124,6 +124,8 @@ class VisitStatsController extends Controller
                 'members' => (int) ($sum('_member')['member'] ?? 0),
                 'internal' => $internal,
             ],
+            // Views by language, only when more than one language has views in the period (step 14.641)
+            'locales' => $this->localeViews($sum('_locale')),
             'sources' => $sources,
             'sites' => array_slice($sites, 0, 15, true),
             'landing' => $landing->values(),
@@ -131,6 +133,22 @@ class VisitStatsController extends Controller
             'top' => $top,
             'lastAggregated' => PageViews::lastAggregated(),
         ]);
+    }
+
+    /** name of language => views, or [] when one language only has views */
+    private function localeViews(Collection $byCode): array
+    {
+        $byCode = $byCode->filter();
+        if ($byCode->count() < 2) {
+            return [];
+        }
+        $named = [];
+        foreach ($byCode->sortDesc() as $code => $n) {
+            $name = config("locales.supported.$code.name", $code);
+            $named[$name] = ($named[$name] ?? 0) + $n;
+        }
+
+        return $named;
     }
 
     /** ref => [label, url] of the records or pages of a type */
