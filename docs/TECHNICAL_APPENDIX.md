@@ -18069,3 +18069,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
 - **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
 - **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
+
+### گام ۱۴.۶۱۵: `person_review` در `admin.people.merge`، و `merges:lost-values`
+- **`PersonController::merge`:**
+  - با `person_review`، `merge_ids[]` و `target_id` (مورد باز `duplicate`)، `reviewMerge()` رکوردهای علامت‌خوردۀ مانده را می‌یابد. در GET، نخستین آن‌ها شخص تکراری است.
+  - در POST، ادغام با `['reason' => 'person review', 'review_id' => …]` و `keepPrintedNames` انجام می‌شود. سپس به رکورد بعدی برمی‌گردد، یا اگر رکوردی نمانده، `PersonReviewController::decide($review, 'merged', …)` را صدا می‌زند. ‏`decide` اکنون public است.
+- **صف هم‌نام‌ها:** دکمۀ `data-compare-merge` نشانی را از تیک‌ها و رکورد اصلی فرم می‌سازد.
+- **`merges:lost-values {--type=} {--since=} {--csv=} {--limit=}`:**
+  - `source_snapshot` لاگ `merge` با `setRawAttributes` به مدل بی‌ذخیره برمی‌گردد. ‏`MergeComparison::rows` آن را با رکورد ماندنی کنونی می‌سنجد.
+  - نام، بله/خیر، فهرست و نقشه کنار گذاشته می‌شوند، و آوانگاری شخص هم، چون با نام می‌رود.
+  - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
+  - ردیف‌ها نوع `empty` یا `conflict` دارند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).

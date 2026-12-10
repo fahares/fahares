@@ -189,6 +189,12 @@ class PersonController extends Controller
     {
         if ($request->isMethod('GET')) {
             $preloadedSource = $preloadedTarget = $source = $target = null;
+            // Opened from the namesake queue (backlog item 100): its people, one at a time into the kept one
+            $review = $this->reviewMerge($request);
+            if ($review) {
+                $request->query->set('source_id', $review['remaining'][0] ?? null);
+                $request->query->set('target_id', $review['target_id']);
+            }
 
             if ($request->filled('source_id')) {
                 $source = Person::find($request->query('source_id'));
@@ -209,7 +215,7 @@ class PersonController extends Controller
             $comparison = $source && $target && ! $source->is($target)
                 ? \App\Suggestions\MergeComparison::rows($source, $target) : null;
 
-            return view('admin.people.merge', compact('preloadedSource', 'preloadedTarget', 'suggestionId', 'comparison'));
+            return view('admin.people.merge', compact('preloadedSource', 'preloadedTarget', 'suggestionId', 'comparison', 'review'));
         }
 
         $validated = $request->validate([
@@ -234,11 +240,18 @@ class PersonController extends Controller
             $suggestion = null;
         }
 
-        DB::transaction(function () use ($source, $target, $request, $suggestion) {
+        // From the namesake queue: only a pair of the review's own people
+        $review = $this->reviewMerge($request);
+        if ($review && ($review['target_id'] !== $target->id || ! in_array($source->id, $review['remaining'], true))) {
+            $review = null;
+        }
+
+        DB::transaction(function () use ($source, $target, $request, $suggestion, $review) {
             // The comparison posts its choices for the pair it was drawn for; another pair takes the defaults
             $compared = $request->input('compared') === $source->id . '-' . $target->id;
             app(PersonMerger::class)->merge($source, $target, auth()->id(), $request->ip(),
-                $suggestion ? ['suggestion_id' => $suggestion->id] : [], fields: $compared ? (array) $request->input('fields', []) : null);
+                $review ? ['reason' => 'person review', 'review_id' => $review['model']->id] : ($suggestion ? ['suggestion_id' => $suggestion->id] : []),
+                keepPrintedNames: (bool) $review, fields: $compared ? (array) $request->input('fields', []) : null);
 
             $suggestion?->update([
                 'status' => 'approved',
@@ -248,8 +261,42 @@ class PersonController extends Controller
             ]);
         });
 
+        $done = 'شخص تکراری «' . $source->name . '» (#' . \App\Support\Fa::digits($source->id) . ') در «' . $target->name . '» (#' . \App\Support\Fa::digits($target->id) . ') ادغام شد.';
+        if ($review) {
+            $left = array_values(array_diff($review['remaining'], [$source->id]));
+            if ($left) {
+                return redirect()->route('admin.people.merge', ['person_review' => $review['model']->id, 'merge_ids' => $review['ids'], 'target_id' => $target->id])
+                    ->with('success', $done . ' ' . \App\Support\Fa::num(count($left)) . ' رکورد دیگر مانده است.');
+            }
+            app(PersonReviewController::class)->decide($review['model'], 'merged', ['merge_ids' => $review['ids'], 'target_id' => $target->id], null);
+
+            return redirect()->route('admin.person-reviews.index')->with('success', $done);
+        }
+
         return redirect()->route('admin.people.index')
             ->with('success', 'شخص تکراری «' . $source->name . '» (#' . \App\Support\Fa::digits($source->id) . ') در «' . $target->name . '» (#' . \App\Support\Fa::digits($target->id) . ') ادغام شد.');
+    }
+
+    /**
+     * A merge opened from an open namesake review: its people the admin marked, the kept one, and those of them
+     * still standing apart from it.
+     *
+     * @return array{model: \App\Models\PersonReview, ids: list<int>, target_id: int, remaining: list<int>}|null
+     */
+    private function reviewMerge(Request $request): ?array
+    {
+        $model = $request->integer('person_review') ? \App\Models\PersonReview::find($request->integer('person_review')) : null;
+        if (! $model || $model->type !== 'duplicate' || ! $model->isOpen()) {
+            return null;
+        }
+        $ids = array_values(array_intersect(array_map('intval', (array) $request->input('merge_ids', [])), $model->person_ids));
+        $targetId = $request->integer('target_id');
+        if (count($ids) < 2 || ! in_array($targetId, $ids, true)) {
+            return null;
+        }
+        $remaining = Person::whereIn('id', array_diff($ids, [$targetId]))->orderBy('id')->pluck('id')->all();
+
+        return $remaining ? ['model' => $model, 'ids' => $ids, 'target_id' => $targetId, 'remaining' => $remaining] : null;
     }
 
     /** The lines of the other names without what follows «|». */
