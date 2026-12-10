@@ -18325,6 +18325,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کش اعلان‌ها:** `announcements.running` همۀ زبان‌ها را نگه می‌دارد و پس از خواندن پالایش می‌شود؛ ورودی‌های پیش از استقرار که `locale` ندارند تا ده دقیقه «همۀ زبان‌ها» شمرده می‌شوند.
 - **تلگرام و اعلان اعضا:** `AnnouncementTelegram::sync` و `SendAnnouncementNotice` اعلان زبان دیگر را رد می‌کنند؛ فرم پنل «فقط تلگرام» را با زبان غیرپیش‌فرض نمی‌پذیرد.
 - **صفحۀ نوشته:** `view()->share('localeAlternates', …)` نشانی نسخۀ هر زبان (یا فهرست نوشته‌های آن زبان) را می‌دهد؛ layout هنوز از آن استفاده نمی‌کند.
+
 ### گام ۱۴.۶۳۵: سه شکل ارجاع در متن صفحه
 - **داده:** [citation_forms_tazkira_rayhana_rieu_step14_635.php](../database/data/citation_forms_tazkira_rayhana_rieu_step14_635.php)
   - monzavi ← tazkira: `{volumes: 2}`، صفحه پیش از جلد؛
