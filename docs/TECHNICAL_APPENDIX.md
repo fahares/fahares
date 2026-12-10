@@ -18268,14 +18268,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
 - **کد:** کد تازه‌ای ندارد.
 
-### گام ۱۴.۶۳۵: سه شکل ارجاع در متن صفحه
-- **داده:** [citation_forms_tazkira_rayhana_rieu_step14_635.php](../database/data/citation_forms_tazkira_rayhana_rieu_step14_635.php)
-  - monzavi ← tazkira: `{volumes: 2}`، صفحه پیش از جلد؛
-  - kalam-turath ← rayhana: `{volumes: 8, pairs_after_name, volume_first}`؛
-  - tazkira ← rieu: `{volumes: 3}`.
-- **کد:** کد تازه‌ای ندارد.
-- **آزمون:** `MajlisCatalogueCitationsTest::test_monzavi_reads_the_history_of_tazkiras_page_before_volume`.
-
 ### گام ۱۴.۶۲۹: vHMML، کتابخانۀ مرکز، کارنتور
 - **کتابخانه:** repository 1870، `markaz`، با نام «کتابخانۀ مرکزی اسلامی مرکز» در کارنتور، هند (`in-karanthur-markaz-library`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `markaz` را هم دارد.
 - **`latin-titles-markaz-fa.tsv`:** ۴۶ ردیف، همه توصیف. سه ردیف نام مؤلف هم دارند (بغوی، صفی انصاری و یافعی).
@@ -18324,3 +18316,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کش‌ها:** هیچ کلیدی زبان نگرفت؛ دادۀ خام کش می‌شود و پس از خواندن ترجمه می‌شود (`Insights::localized` و `Insights::spoken`، `SourceController::libraries`).
 - **پنل:** `Admin\TranslationController` (`index`، `update`)؛ «ناقص» یعنی نه ترجمۀ نوشته‌شده و نه پیش‌نویس واژگان.
 - **آزمون:** `VocabularyTranslationsTest` (ترتیب سه‌گانه، یک پرس‌وجو برای یک فهرست، نویسه‌های پروندۀ واژگان، صفحۀ پنل).
+### گام ۱۴.۶۳۵: سه شکل ارجاع در متن صفحه
+- **داده:** [citation_forms_tazkira_rayhana_rieu_step14_635.php](../database/data/citation_forms_tazkira_rayhana_rieu_step14_635.php)
+  - monzavi ← tazkira: `{volumes: 2}`، صفحه پیش از جلد؛
+  - kalam-turath ← rayhana: `{volumes: 8, pairs_after_name, volume_first}`؛
+  - tazkira ← rieu: `{volumes: 3}`.
+- **کد:** کد تازه‌ای ندارد.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_monzavi_reads_the_history_of_tazkiras_page_before_volume`.
+
