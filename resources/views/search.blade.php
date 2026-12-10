@@ -23,16 +23,18 @@
                     name="q" 
                     value="{{ $query }}" 
                     placeholder="{{ __('عبارت مورد نظر برای کاوش...') }}"
-                    class="w-full pr-12 pl-28 py-3.5 bg-paper text-ink placeholder:text-muted rounded-sm border border-line-strong focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 text-base transition">
+                    class="w-full pr-10 sm:pr-12 pl-14 sm:pl-28 py-3.5 bg-paper text-ink placeholder:text-muted rounded-sm border border-line-strong focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 text-base transition">
                 
-                <div class="absolute right-4 text-muted">
+                <div class="absolute right-3.5 sm:right-4 text-muted pointer-events-none" aria-hidden="true">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </div>
 
+                {{-- On a phone only the arrow, so the placeholder fits whole --}}
                 <button 
-                    type="submit" 
-                    class="absolute left-2 px-5 py-2 bg-cinnabar hover:opacity-90 text-on-cinnabar font-semibold rounded-sm text-sm transition shadow">
-                    {{ __('جست‌وجو') }}
+                    type="submit" aria-label="{{ __('جست‌وجو') }}"
+                    class="absolute left-2 px-3.5 sm:px-5 py-2 bg-cinnabar hover:opacity-90 text-on-cinnabar font-semibold rounded-sm text-sm transition shadow flex items-center">
+                    <span class="hidden sm:inline">{{ __('جست‌وجو') }}</span>
+                    <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m6-6-6 6 6 6"/></svg>
                 </button>
             </div>
             {{-- The first line of the help, where the eye is when typing (step 14.472) --}}
@@ -62,26 +64,27 @@
                 </label>
 
                 <!-- Type Tabs -->
-                <div class="flex items-center gap-2">
-                    <span class="text-xs text-muted font-medium">{{ __('دامنه:') }}</span>
+                {{-- On a phone the tabs wrap under «دامنه:», each label on one line --}}
+                <div class="flex flex-wrap items-center gap-x-1 gap-y-1.5 sm:gap-2">
+                    <span class="w-full sm:w-auto text-xs text-muted font-medium">{{ __('دامنه:') }}</span>
                     <button type="submit" onclick="document.getElementById('search-type-input').value='works'" 
-                        class="px-3 py-1 rounded-sm font-medium transition {{ $type === 'works' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
+                        class="px-2.5 sm:px-3 py-1 rounded-sm font-medium whitespace-nowrap transition {{ $type === 'works' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
                         {{ __('آثار و عناوین') }}@isset($tabCounts['works']) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts['works']) }})</span>@endisset
                     </button>
                     <button type="submit" onclick="document.getElementById('search-type-input').value='manuscripts'" 
-                        class="px-3 py-1 rounded-sm font-medium transition {{ $type === 'manuscripts' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
+                        class="px-2.5 sm:px-3 py-1 rounded-sm font-medium whitespace-nowrap transition {{ $type === 'manuscripts' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
                         {{ __('نسخه‌های خطی') }}@isset($tabCounts['manuscripts']) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts['manuscripts']) }})</span>@endisset
                     </button>
                     {{-- The people in two tabs (step 14.154); someone who is both is in both --}}
                     @foreach(['authors' => __('پدیدآوران'), 'scribes' => __('کاتبان')] as $peopleTab => $peopleLabel)
                         <button type="submit" onclick="document.getElementById('search-type-input').value='{{ $peopleTab }}'"
-                            class="px-3 py-1 rounded-sm font-medium transition {{ $type === $peopleTab ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
+                            class="px-2.5 sm:px-3 py-1 rounded-sm font-medium whitespace-nowrap transition {{ $type === $peopleTab ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
                             {{ $peopleLabel }}@isset($tabCounts[$peopleTab]) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts[$peopleTab]) }})</span>@endisset
                         </button>
                     @endforeach
                     {{-- The printed entries of the sources: al-Dhari'a… (backlog item 83, phase 7) --}}
                     <button type="submit" onclick="document.getElementById('search-type-input').value='sources'"
-                        class="px-3 py-1 rounded-sm font-medium transition {{ $type === 'sources' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
+                        class="px-2.5 sm:px-3 py-1 rounded-sm font-medium whitespace-nowrap transition {{ $type === 'sources' ? 'bg-ink text-paper' : 'text-muted hover:text-ink' }}">
                         {{ __('در منابع') }}@isset($tabCounts['sources']) <span class="text-[10px] opacity-75">({{ Num::num($tabCounts['sources']) }})</span>@endisset
                     </button>
                 </div>
