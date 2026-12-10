@@ -61,9 +61,9 @@ class Manuscript extends Model
         }
         $text = filled($p['text'] ?? null) ? trim($p['text']) : null;
         [$label, $chip] = match ($p['kind']) {
-            self::PROVENANCE_CATALOGUE => [$text ?? 'برگرفته از فهرست چاپی', 'افزوده از فهرست'],
-            self::PROVENANCE_ONLINE => [$text ?? 'برگرفته از فهرست برخط کتابخانه', 'افزوده از فهرست برخط'],
-            default => [$text ? "به گزارش {$text}، که نسخه را دیده است" : 'بر پایۀ دیدن نسخه', 'افزودۀ پژوهشگر'],
+            self::PROVENANCE_CATALOGUE => [$text ?? __('برگرفته از فهرست چاپی'), __('افزوده از فهرست')],
+            self::PROVENANCE_ONLINE => [$text ?? __('برگرفته از فهرست برخط کتابخانه'), __('افزوده از فهرست برخط')],
+            default => [$text ? __('به گزارش :name، که نسخه را دیده است', ['name' => $text]) : __('بر پایۀ دیدن نسخه'), __('افزودۀ پژوهشگر')],
         };
         // only a web address is ever a link
         $url = $p['kind'] === self::PROVENANCE_ONLINE && preg_match('~^https?://~i', (string) ($p['url'] ?? '')) ? $p['url'] : null;
@@ -71,7 +71,12 @@ class Manuscript extends Model
         return ['kind' => $p['kind'], 'text' => $text, 'url' => $url, 'suggestion_id' => isset($p['suggestion_id']) ? (int) $p['suggestion_id'] : null, 'label' => $label, 'chip' => $chip];
     }
 
-    /** The catalogues on the web a copy may be imported from: their name, and the licence their metadata comes under. */
+    /**
+     * The catalogues on the web a copy may be imported from: their name, and the licence their metadata comes under.
+     * The credit is read through __() where a page prints it.
+     *
+     * @i18n credit
+     */
     public const ONLINE_CATALOGUES = [
         'fihrist' => ['name' => 'Fihrist', 'licence' => null],
         // HMML's metadata is CC BY 4.0: the credit names HMML and the licence (step 14.545)
@@ -105,17 +110,17 @@ class Manuscript extends Model
     public function extentLabel(bool $withRange = true): ?string
     {
         $parts = array_filter([
-            $this->folios ? \App\Support\Fa::digits($this->folios) . ' برگ' : null,
-            $this->pages ? \App\Support\Fa::digits($this->pages) . ' صفحه' : null,
+            $this->folios ? trans_choice(':count برگ', (int) $this->folios, ['count' => \App\Support\Num::digits($this->folios)]) : null,
+            $this->pages ? trans_choice(':count صفحه', (int) $this->pages, ['count' => \App\Support\Num::digits($this->pages)]) : null,
         ]);
         if (! $parts) {
             return null;
         }
         $range = $withRange && $this->range_from
-            ? ' (' . \App\Support\Fa::digits($this->range_from === $this->range_to ? $this->range_from : $this->range_from . '–' . $this->range_to) . ')'
+            ? ' (' . \App\Support\Num::digits($this->range_from === $this->range_to ? $this->range_from : $this->range_from . '–' . $this->range_to) . ')'
             : '';
 
-        return implode('، ', $parts) . $range;
+        return implode(__('،') . ' ', $parts) . $range;
     }
 
     /** «برگ‌های ۳۴پ تا ۴۳ر», «صفحه‌های ۱ تا ۲۸», «برگ ۳۶ر»: where the copy sits in its volume, or null without a range. */
@@ -126,10 +131,10 @@ class Manuscript extends Model
         }
         $pages = ! $this->folios && $this->pages;
         if ($this->range_from === $this->range_to) {
-            return ($pages ? 'صفحۀ ' : 'برگ ') . \App\Support\Fa::digits($this->range_from);
+            return __($pages ? 'صفحۀ :n' : 'برگ :n', ['n' => \App\Support\Num::digits($this->range_from)]);
         }
 
-        return ($pages ? 'صفحه‌های ' : 'برگ‌های ') . \App\Support\Fa::digits($this->range_from) . ' تا ' . \App\Support\Fa::digits($this->range_to);
+        return __($pages ? 'صفحه‌های :from تا :to' : 'برگ‌های :from تا :to', ['from' => \App\Support\Num::digits($this->range_from), 'to' => \App\Support\Num::digits($this->range_to)]);
     }
 
     /**
@@ -457,7 +462,7 @@ class Manuscript extends Model
     /** «دستخط مؤلف», with the catalogue's doubt when it has one: «دستخط مؤلف (احتمالاً)» (step 14.434, backlog item 52). */
     public function getAutographLabelAttribute(): string
     {
-        return 'دستخط مؤلف' . ($this->autograph_hedge ? " ({$this->autograph_hedge})" : '');
+        return __('دستخط مؤلف') . ($this->autograph_hedge ? " ({$this->autograph_hedge})" : '');
     }
 
     public function getScribeDisplayNameAttribute(): string
@@ -466,9 +471,9 @@ class Manuscript extends Model
             return $this->scribe_name;
         }
         if ($this->is_autograph) {
-            return 'مؤلف';
+            return __('مؤلف');
         }
-        return 'نامشخص';
+        return __('نامشخص');
     }
 
     /** The library catalogue place Fankha cites for the copy, «[ف: 2-414]», as its own entry (backlog item 51). */
@@ -487,10 +492,10 @@ class Manuscript extends Model
     {
         if ($this->copy_date_hijri_year) {
             $century = (int) ceil($this->copy_date_hijri_year / 100);
-            return "قرن {$century} هـ.ق";
+            return __('قرن :n هـ.ق', ['n' => $century]);
         }
         if (!empty($this->copy_date_raw) && preg_match('/قرن\s*(\d+)/u', $this->copy_date_raw, $m)) {
-            return "قرن {$m[1]} هـ.ق";
+            return __('قرن :n هـ.ق', ['n' => $m[1]]);
         }
         return null;
     }
@@ -555,7 +560,7 @@ class Manuscript extends Model
         }
 
         return [
-            'label' => 'منطبق بر ' . $target->heading . ' اثر (در مأخذ: «' . $text . '»)',
+            'label' => __('منطبق بر :heading اثر (در مأخذ: «:text»)', ['heading' => $target->heading, 'text' => $text]),
             'text' => $target->text,
             'is_work_match' => true,
             'is_placeholder' => false,
@@ -603,13 +608,12 @@ class Manuscript extends Model
             return $filtered;
         }
 
-        $word = \App\Support\CopyExcerpts::WORDS[$kind];
         if ($hasBarabar || ($kind === 'incipit' ? $this->incipit_matches_work : $this->explicit_matches_work)) {
             $own = $this->work?->{$kind . '_text'};
             $workText = !empty($own) ? trim(preg_replace('/<!--\s*page:\s*\d+\s*-->/u', '', $own)) : null;
             if (!empty($workText)) {
                 return [[
-                    'label' => "منطبق بر {$word} اثر (در مأخذ: «برابر»)",
+                    'label' => __($kind === 'incipit' ? 'منطبق بر آغاز اثر (در مأخذ: «برابر»)' : 'منطبق بر انجام اثر (در مأخذ: «برابر»)'),
                     'text' => $workText,
                     'is_work_match' => true,
                     'is_placeholder' => false,
@@ -617,8 +621,8 @@ class Manuscript extends Model
             }
 
             return [[
-                'label' => 'در مأخذ: «برابر»',
-                'text' => "{$word} این نسخه در مأخذ فهرست‌نگاری، برابر با {$word} کتاب قید گردیده است.",
+                'label' => __('در مأخذ: «برابر»'),
+                'text' => __($kind === 'incipit' ? 'آغاز این نسخه در مأخذ فهرست‌نگاری، برابر با آغاز کتاب قید گردیده است.' : 'انجام این نسخه در مأخذ فهرست‌نگاری، برابر با انجام کتاب قید گردیده است.'),
                 'is_work_match' => true,
                 'is_placeholder' => true,
             ]];
@@ -1098,11 +1102,11 @@ class Manuscript extends Model
     {
         $text = $this->fankhaText();
         if (\App\Support\MelliSeries::arabic($text)) {
-            return ['mark' => \App\Support\MelliSeries::ARABIC, 'title' => 'سری عربی شماره‌های کتابخانۀ ملی'];
+            return ['mark' => \App\Support\MelliSeries::ARABIC, 'title' => __('سری عربی شماره‌های کتابخانۀ ملی')];
         }
 
         return ! preg_match('/عک|عك/u', (string) $this->shelfmark) && \App\Support\PhotoSeries::photo($text, $this->shelfmark)
-            ? ['mark' => \App\Support\PhotoSeries::MARK, 'title' => 'سری شماره‌های نسخه‌های عکسی کتابخانه'] : null;
+            ? ['mark' => \App\Support\PhotoSeries::MARK, 'title' => __('سری شماره‌های نسخه‌های عکسی کتابخانه')] : null;
     }
 
     /** The number of a shelfmark that is only a number («38137», «۳۸۱۳۷»), else null. */

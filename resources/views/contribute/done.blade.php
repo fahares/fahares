@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $queue->title() . ' | ' . config('contributions.review_title') . ' | ' . __('فهارس'))
+@section('title', $queue->title() . ' | ' . __(config('contributions.review_title')) . ' | ' . __('فهارس'))
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-4">

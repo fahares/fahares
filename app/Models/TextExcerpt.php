@@ -32,11 +32,11 @@ class TextExcerpt extends Model
     /** «آغاز ۲ (دیباچه)», «آغاز جلد دوم», «انجام ۱». */
     public function getHeadingAttribute(): string
     {
-        $kind = $this->kind === 'explicit' ? 'انجام' : 'آغاز';
+        $kind = $this->kind === 'explicit' ? __('انجام') : __('آغاز');
         if ($this->is_part) {
             return trim("{$kind} " . ($this->label ?? ''));
         }
 
-        return trim($kind . ($this->n ? ' ' . \App\Support\Fa::digits($this->n) : '') . ($this->label ? " ({$this->label})" : ''));
+        return trim($kind . ($this->n ? ' ' . \App\Support\Num::digits($this->n) : '') . ($this->label ? " ({$this->label})" : ''));
     }
 }

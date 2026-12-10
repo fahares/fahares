@@ -40,7 +40,7 @@
             <span>{{ __('پیش‌گفتار') }}</span>
         @endif
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">{{ Num::digits($printed->unit() . ' ' . $printed->page) }}</span>
+        <span class="text-ink font-semibold">{{ Num::digits(__($printed->unit()) . ' ' . $printed->page) }}</span>
     </nav>
 
     <h1 class="sr-only">{{ $source->title }}، {{ $printed->placeLabel() }}</h1>

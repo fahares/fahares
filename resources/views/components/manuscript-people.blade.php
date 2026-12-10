@@ -17,7 +17,7 @@
         <dl class="grid grid-cols-1 sm:grid-cols-[max-content_minmax(0,1fr)] gap-x-8 gap-y-1 sm:gap-y-3 text-sm m-0">
             @foreach($people->sortBy(fn ($p) => array_search($p->role, array_keys($roles), true))->groupBy('role') as $role => $group)
                 <div class="contents">
-                    <dt class="text-[13px] text-muted">{{ $roles[$role] ?? $role }}</dt>
+                    <dt class="text-[13px] text-muted">{{ __($roles[$role] ?? $role) }}</dt>
                     <dd class="m-0 mb-2 sm:mb-0 space-y-1">
                         @foreach($group as $p)
                             <div>

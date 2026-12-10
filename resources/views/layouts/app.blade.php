@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ \App\Support\Locales::get()['dir'] }}" x-data="{ darkMode: document.documentElement.classList.contains('dark') }" :class="{ 'dark': darkMode }">
+<html lang="{{ app()->getLocale() }}" dir="{{ \App\Support\Locales::get()['dir'] }}" @if($localeFont = \App\Support\Locales::get()['font'] ?? null)style="--font-sans: '{{ $localeFont['family'] }}', 'Vazirmatn', ui-sans-serif, system-ui, sans-serif" @endif x-data="{ darkMode: document.documentElement.classList.contains('dark') }" :class="{ 'dark': darkMode }">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,10 +55,10 @@
         @endif
     @endauth
     
-    <!-- Google Fonts: Vazirmatn for text, Noto Naskh Arabic for headings and work titles -->
+    <!-- Google Fonts: Vazirmatn for text, Noto Naskh Arabic for headings and work titles; a language may bring its own interface font (config/locales.php) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700{!! $localeFont ? '&family=' . e($localeFont['google']) : '' !!}&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
@@ -110,7 +110,7 @@
                     </a>
                     @endif
                     <a href="{{ route('contributions.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('contributions.*', 'contributors.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
-                        {{ config('contributions.title') }}
+                        {{ __(config('contributions.title')) }}
                     </a>
                     <a href="{{ route('insights') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('insights', 'insights.topic') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('آمار') }}
@@ -202,7 +202,7 @@
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                                         </svg>
-                                        <span>{{ config('contributions.title') }}</span>
+                                        <span>{{ __(config('contributions.title')) }}</span>
                                     </a>
                                     <a href="{{ route('notifications.index') }}" class="flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -284,7 +284,7 @@
                             @if (config('app.posts_public'))
                             <a href="{{ route('posts.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('posts.*') ? 'text-cinnabar font-bold' : '' }}">{{ __('جریده') }}</a>
                             @endif
-                            <a href="{{ route('contributions.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('contributions.*', 'contributors.*') ? 'text-cinnabar font-bold' : '' }}">{{ config('contributions.title') }}</a>
+                            <a href="{{ route('contributions.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('contributions.*', 'contributors.*') ? 'text-cinnabar font-bold' : '' }}">{{ __(config('contributions.title')) }}</a>
                             <a href="{{ route('insights') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('insights', 'insights.topic') ? 'text-cinnabar font-bold' : '' }}">{{ __('آمار') }}</a>
                             <a href="{{ route('about') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('about') ? 'text-cinnabar font-bold' : '' }}">{{ __('درباره ما') }}</a>
                             <a href="{{ route('contact') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('contact') ? 'text-cinnabar font-bold' : '' }}">{{ __('تماس با ما') }}</a>
@@ -461,7 +461,7 @@
                         <li><a href="{{ route('posts.index') }}" class="hover:text-amber-100 transition">{{ __('جریده: گزارش‌ها و یادداشت‌ها') }}</a></li>
                         @endif
                         <li><a href="{{ route('insights') }}" class="hover:text-amber-100 transition">{{ __('آمار: نسخه‌ها در گذر سده‌ها') }}</a></li>
-                        <li><a href="{{ route('contributions.index') }}" class="hover:text-amber-100 transition">{{ config('contributions.title') }}</a></li>
+                        <li><a href="{{ route('contributions.index') }}" class="hover:text-amber-100 transition">{{ __(config('contributions.title')) }}</a></li>
                         <li><a href="{{ route('lists.index') }}" class="hover:text-amber-100 transition">{{ __('فهرست‌های پژوهشگران') }}</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">{{ __('درباره فهارس') }}</a></li>
                         <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">{{ __('سپاس‌گزاری') }}</a></li>

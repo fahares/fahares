@@ -18,7 +18,7 @@ class WorkCopyFilters
     /** The list shows the filters from this many copies on (or whenever one is set) */
     public const MIN_COPIES = 10;
 
-    /** yes/no flags: param => [label, «yes» label, «no» label] */
+    /** yes/no flags: param => [label, «yes» label, «no» label]; translated where shown (options(), label(), copy-filters.blade.php) @i18n */
     public const FLAGS = [
         'autograph' => ['دستخط مؤلف', 'فقط دستخط مؤلف', null],
         'author_copy' => ['نسخۀ مؤلف', 'از روی نسخۀ مؤلف یا مقابله با آن', null],
@@ -138,7 +138,7 @@ class WorkCopyFilters
             ->selectRaw('libraries.id, libraries.name, libraries.city, COUNT(*) AS n')
             ->orderByDesc('n')->orderBy('libraries.name')->get();
         $sameName = $libraries->countBy('name');
-        $options['library'] = $libraries->map(fn ($l) => [(int) $l->id, $l->name . ($sameName[$l->name] > 1 && $l->city ? '، ' . $l->city : ''), (int) $l->n])->all();
+        $options['library'] = $libraries->map(fn ($l) => [(int) $l->id, ($sameName[$l->name] > 1 && $l->city ? __(':name، :city', ['name' => $l->name, 'city' => $l->city]) : $l->name), (int) $l->n])->all();
 
         $options['city'] = $this->apply($this->base(), 'city')
             ->whereNotNull('manuscripts.city')->where('manuscripts.city', '!=', '')
@@ -149,7 +149,7 @@ class WorkCopyFilters
         $options['century'] = $this->apply($this->base(), 'century')
             ->selectRaw('(' . self::CENTURY . ') AS v, COUNT(*) AS n')
             ->groupByRaw('v')->havingRaw('v IS NOT NULL')->orderBy('v')->get()
-            ->map(fn ($r) => [(int) $r->v, 'سدۀ ' . Fa::num((int) $r->v), (int) $r->n])->all();
+            ->map(fn ($r) => [(int) $r->v, __('سدۀ :n', ['n' => Num::num((int) $r->v)]), (int) $r->n])->all();
 
         $options['script'] = $this->apply($this->base(), 'script')
             ->join('manuscript_script', 'manuscript_script.manuscript_id', '=', 'manuscripts.id')
@@ -164,8 +164,8 @@ class WorkCopyFilters
             $all = (clone $others)->count();
             $yesCount = (new self($this->workId))->withValues([$flag => '1'])->apply($others)->count();
             $options[$flag] = array_values(array_filter([
-                ['1', $yes, $yesCount],
-                $no ? ['0', $no, $all - $yesCount] : null,
+                ['1', __($yes), $yesCount],
+                $no ? ['0', __($no), $all - $yesCount] : null,
             ]));
         }
 
@@ -190,11 +190,11 @@ class WorkCopyFilters
     public function label(string $param, int|string $value): string
     {
         return match ($param) {
-            'library' => (string) (DB::table('libraries')->where('id', $value)->value('name') ?? 'کتابخانۀ #' . $value),
-            'script' => (string) (DB::table('scripts')->where('id', $value)->value('name') ?? 'خط #' . $value),
-            'century' => 'سدۀ ' . Fa::num((int) $value),
+            'library' => (string) (DB::table('libraries')->where('id', $value)->value('name') ?? __('کتابخانۀ #:id', ['id' => $value])),
+            'script' => (string) (DB::table('scripts')->where('id', $value)->value('name') ?? __('خط #:id', ['id' => $value])),
+            'century' => __('سدۀ :n', ['n' => Num::num((int) $value)]),
             'city' => (string) $value,
-            default => (string) (self::FLAGS[$param][$value === '1' ? 1 : 2] ?? $value),
+            default => (string) (isset(self::FLAGS[$param][$value === '1' ? 1 : 2]) ? __(self::FLAGS[$param][$value === '1' ? 1 : 2]) : $value),
         };
     }
 

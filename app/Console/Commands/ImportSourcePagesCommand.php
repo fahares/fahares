@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\DB;
  * Loads the text of a volume's pages into source_pages (step 13.6), from the files catalogs:match-edition reads (a
  * directory of {"page", "text"} JSON files, or a .jsonl / .jsonl.gz file), so the site can take an entry's text again
  * at a corrected address. --extractor names the printed format of the volume's source (App\Sources\Extractors).
- * Running it again replaces the pages it is given.
+ * Running it again replaces the pages it is given, but not a page a person corrected on the site (`edited_at`, step
+ * 14.598) unless --overwrite-edited.
  */
 class ImportSourcePagesCommand extends Command
 {
@@ -21,6 +22,7 @@ class ImportSourcePagesCommand extends Command
         {pages : Directory of page JSON files, or a .jsonl / .jsonl.gz file, with "page" and "text"}
         {--volume= : Volume number, when the code has several}
         {--extractor= : The printed format of the source, to set it (one of Extractors::FORMATS)}
+        {--overwrite-edited : Replace also the pages corrected by hand on the site}
         {--dry-run : Count the pages without saving anything}';
 
     protected $description = 'Load the page texts of a source volume, for taking entry texts at corrected addresses';
@@ -56,9 +58,15 @@ class ImportSourcePagesCommand extends Command
             return self::SUCCESS;
         }
 
+        // a page corrected by hand keeps its text (step 14.598)
+        $edited = $this->option('overwrite-edited') ? [] : DB::table('source_pages')->where('source_volume_id', $volume->id)
+            ->whereNotNull('edited_at')->pluck('page')->flip()->all();
+        if ($edited) {
+            $this->warn(count(array_intersect_key($pages, $edited)) . ' pages corrected by hand on the site are kept (--overwrite-edited to replace them).');
+        }
         $now = now();
         $rows = [];
-        foreach ($pages as $page => $text) {
+        foreach (array_diff_key($pages, $edited) as $page => $text) {
             $rows[] = ['source_volume_id' => $volume->id, 'page' => $page, 'text' => $text, 'created_at' => $now, 'updated_at' => $now];
         }
         foreach (array_chunk($rows, 200) as $chunk) {

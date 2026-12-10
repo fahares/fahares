@@ -59,8 +59,11 @@ class Insights
             if (($data = Cache::get($key)) !== null) {
                 return $data;
             }
-            // The largest scopes take some 20 s on the local copy of the data, near php-fpm's default limit
-            set_time_limit(120);
+            // The largest scopes take some 20 s on the local copy of the data, near php-fpm's default limit.
+            // Not in tests: the timer would run on for the rest of a ParaTest worker and stop it mid-run (step 14.603)
+            if (! app()->runningUnitTests()) {
+                set_time_limit(120);
+            }
             $data = self::build($scope);
             $scope->isEmpty() ? Cache::forever($key, $data) : Cache::put($key, $data, (int) config('insights.scope_ttl'));
 
@@ -2203,13 +2206,17 @@ class Insights
         ];
     }
 
-    /** The works made on another text that are counted (step 14.350): the type in work_relations, and its name */
+    /**
+     * The works made on another text that are counted (step 14.350): the type in work_relations, and its name
+     * @i18n
+     */
     public const DERIVED = ['commentary' => 'شرح', 'gloss' => 'حاشیه', 'translation' => 'ترجمه', 'abridgment' => 'تلخیص', 'supplement' => 'تکمله',
         'versification' => 'نظم', 'refutation' => 'ردیه'];
 
     /**
      * The data of a copy whose presence is counted (step 14.348): the name, and the condition on the scope's copies
-     * (InsightsScope::open).
+     * (InsightsScope::open). The names stay Persian in the cached data and are translated where printed.
+     * @i18n
      */
     public const COMPLETENESS = [
         'date' => ['تاریخ کتابت', 'manuscripts.copy_date_from IS NOT NULL'],

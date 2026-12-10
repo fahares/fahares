@@ -34,9 +34,6 @@ final class EstimateText
 
     private const ROUTES = ['person' => 'people.show', 'work' => 'works.show', 'manuscript' => 'manuscripts.show'];
 
-    /** The person's part in the work, by the rule that tied them. */
-    private const PEOPLE = [Loader::RULE_AUTHOR => 'مؤلف', Loader::RULE_TRANSLATOR => 'مترجم', Loader::RULE_DEDICATEE => 'مُهدی‌الیه'];
-
     /**
      * @return array{text: string, reasons: list<array{bound: string, text: string, title: ?string, url: ?string}>}|null
      */
@@ -84,14 +81,14 @@ final class EstimateText
             $sides = [($row->from_depth ?? 0) < ($row->to_depth ?? 0) ? 'from' : 'to'];
         }
         $text = count($sides) === 2
-            ? ($row->year_from === $row->year_to ? "{$row->year_from} ق" : "میان {$row->year_from} و {$row->year_to} ق")
-            : ($sides[0] === 'from' ? "پس از {$row->year_from} ق" : "پیش از {$row->year_to} ق");
+            ? ($row->year_from === $row->year_to ? __(':year ق', ['year' => $row->year_from]) : __('میان :from و :to ق', ['from' => $row->year_from, 'to' => $row->year_to]))
+            : ($sides[0] === 'from' ? __('پس از :year ق', ['year' => $row->year_from]) : __('پیش از :year ق', ['year' => $row->year_to]));
 
         $reasons = [];
         foreach ($sides as $side) {
             $evidence = self::evidence($row->{"{$side}_evidence_type"}, $row->{"{$side}_evidence_id"});
             $reasons[] = [
-                'bound' => ($side === 'from' ? 'پس از ' : 'پیش از ') . $row->{"year_{$side}"},
+                'bound' => $side === 'from' ? __('پس از :year', ['year' => $row->{"year_from"}]) : __('پیش از :year', ['year' => $row->{"year_to"}]),
                 'text' => self::reason($side, $row->{"{$side}_rule"}, (int) $row->{"{$side}_depth"}),
                 'title' => $evidence['title'] ?? null,
                 'url' => $evidence ? route(self::ROUTES[$row->{"{$side}_evidence_type"}], $row->{"{$side}_evidence_id"}) : null,
@@ -141,8 +138,8 @@ final class EstimateText
         }
         // a period of the person's own life a reviewer approved (step 14.226): it is on this very page
         if ($row->from_rule === Loader::RULE_PERIOD) {
-            return ['text' => "زنده در {$row->year_from} ق", 'reasons' => [['bound' => "زنده در {$row->year_from}",
-                'text' => 'دوره‌ای از زندگی‌اش که در همین صفحه ثبت است تا این سال بوده است.', 'title' => null, 'url' => null]]];
+            return ['text' => __('زنده در :year ق', ['year' => $row->year_from]), 'reasons' => [['bound' => __('زنده در :year', ['year' => $row->year_from]),
+                'text' => __('دوره‌ای از زندگی‌اش که در همین صفحه ثبت است تا این سال بوده است.'), 'title' => null, 'url' => null]]];
         }
         if ($row->from_rule === Loader::RULE_SCRIBE) {
             $gap = DB::table('people')->where('id', $personId)->value('scribed_gap');
@@ -168,17 +165,20 @@ final class EstimateText
         $known = $exact || $lasted;
 
         return [
-            'text' => ($known ? 'زنده در ' : 'وفات پس از ') . $year . ' ق',
+            'text' => $known ? __('زنده در :year ق', ['year' => $year]) : __('وفات پس از :year ق', ['year' => $year]),
             'reasons' => [[
-                'bound' => ($known ? 'زنده در ' : 'پس از ') . $year,
-                'text' => $lasted ? self::ALIVE_SPAN[$row->from_rule] : self::ALIVE[$row->from_rule][$exact ? 0 : 1],
+                'bound' => $known ? __('زنده در :year', ['year' => $year]) : __('پس از :year', ['year' => $year]),
+                'text' => __($lasted ? self::ALIVE_SPAN[$row->from_rule] : self::ALIVE[$row->from_rule][$exact ? 0 : 1]),
                 'title' => $evidence['title'] ?? null,
                 'url' => $evidence ? route(self::ROUTES[$row->from_evidence_type], $row->from_evidence_id) : null,
             ]],
         ];
     }
 
-    /** What shows the person alive when the evidence lasted from one year to another. */
+    /**
+     * What shows the person alive when the evidence lasted from one year to another.
+     * @i18n
+     */
     private const ALIVE_SPAN = [
         Loader::RULE_AUTHOR => 'اثرش را تا این سال تألیف می‌کرده است:',
         Loader::RULE_TRANSLATOR => 'ترجمه‌اش را تا این سال می‌نوشته است:',
@@ -187,7 +187,10 @@ final class EstimateText
         Loader::RULE_PATRON => 'کتابت نسخه‌ای برای او در این سال آغاز شده است:',
     ];
 
-    /** What shows the person alive, by rule: when the evidence is one year, and when it is a range. */
+    /**
+     * What shows the person alive, by rule: when the evidence is one year, and when it is a range.
+     * @i18n
+     */
     private const ALIVE = [
         Loader::RULE_AUTHOR => ['اثرش را در این سال تألیف کرده است:', 'اثرش را زودتر از این سال تألیف نکرده است:'],
         Loader::RULE_TRANSLATOR => ['ترجمه‌اش را در این سال نوشته است:', 'ترجمه‌اش را زودتر از این سال ننوشته است:'],
@@ -195,7 +198,7 @@ final class EstimateText
         Loader::RULE_SCRIBE => ['نسخه‌ای را در این سال کتابت کرده است:', 'نسخه‌ای را زودتر از این سال کتابت نکرده است:'],
         Loader::RULE_AUTOGRAPH => ['نسخه‌ای به خط خودش در این سال کتابت شده است:', 'نسخه‌ای به خط خودش زودتر از این سال کتابت نشده است:'],
         Loader::RULE_PATRON => ['نسخه‌ای در این سال برای او کتابت شده است:', 'نسخه‌ای که برای او کتابت شده زودتر از این سال نیست:'],
-        // handled before the evidence is read (aliveIn): the period is the person's own
+        // handled before the evidence is read (aliveIn): the period belongs to the person himself
         Loader::RULE_PERIOD => ['', ''],
     ];
 
@@ -204,32 +207,41 @@ final class EstimateText
     {
         $sure = $depth <= 1;
         if ($rule === null) {
-            return 'تاریخ ثبت‌شده در فهرست';
+            return __('تاریخ ثبت‌شده در فهرست');
         }
         if ($rule === Loader::RULE_PERIOD) {
-            return $side === 'from' ? 'دوره‌ای از زندگی‌اش تا این سال بوده است:' : 'دوره‌ای از زندگی‌اش در این سال آغاز شده است:';
+            return $side === 'from' ? __('دوره‌ای از زندگی‌اش تا این سال بوده است:') : __('دوره‌ای از زندگی‌اش در این سال آغاز شده است:');
         }
         if ($rule === Loader::RULE_COPY) {
-            return $sure ? 'کهن‌ترین نسخۀ تاریخ‌دار اثر در این سال کتابت شده است:' : 'نسخه‌ای از اثر به تخمین تا این سال کتابت شده است:';
+            return $sure ? __('کهن‌ترین نسخۀ تاریخ‌دار اثر در این سال کتابت شده است:') : __('نسخه‌ای از اثر به تخمین تا این سال کتابت شده است:');
         }
         if ($rule === Loader::RULE_DERIVED) {
             return match (true) {
-                $side === 'from' && $sure => 'اثری که این اثر بر پایۀ آن است در این سال تألیف شده است:',
-                $side === 'from' => 'اثری که این اثر بر پایۀ آن است به تخمین پس از این سال تألیف شده است:',
-                $sure => 'اثری که بر پایۀ این اثر است در این سال تألیف شده است:',
-                default => 'اثری که بر پایۀ این اثر است به تخمین پیش از این سال تألیف شده است:',
+                $side === 'from' && $sure => __('اثری که این اثر بر پایۀ آن است در این سال تألیف شده است:'),
+                $side === 'from' => __('اثری که این اثر بر پایۀ آن است به تخمین پس از این سال تألیف شده است:'),
+                $sure => __('اثری که بر پایۀ این اثر است در این سال تألیف شده است:'),
+                default => __('اثری که بر پایۀ این اثر است به تخمین پیش از این سال تألیف شده است:'),
             };
         }
-        $who = self::PEOPLE[$rule] ?? 'شخص';
+        // each sentence whole by the person's part (author, translator, dedicatee, or any other): another language cannot inflect a slotted word
         if ($side === 'to') {
-            return $sure ? "{$who} در این سال درگذشته است:" : "{$who} به تخمین تا این سال زنده بوده است:";
+            return match ($rule) {
+                Loader::RULE_AUTHOR => $sure ? __('مؤلف در این سال درگذشته است:') : __('مؤلف به تخمین تا این سال زنده بوده است:'),
+                Loader::RULE_TRANSLATOR => $sure ? __('مترجم در این سال درگذشته است:') : __('مترجم به تخمین تا این سال زنده بوده است:'),
+                Loader::RULE_DEDICATEE => $sure ? __('مُهدی‌الیه در این سال درگذشته است:') : __('مُهدی‌الیه به تخمین تا این سال زنده بوده است:'),
+                default => $sure ? __('شخص در این سال درگذشته است:') : __('شخص به تخمین تا این سال زنده بوده است:'),
+            };
         }
         if ($rule === Loader::RULE_DEDICATEE) {
-            return $sure ? "{$who} در این سال به دنیا آمده است:" : "{$who} به تخمین پیش از این سال به دنیا نیامده است:";
+            return $sure ? __('مُهدی‌الیه در این سال به دنیا آمده است:') : __('مُهدی‌الیه به تخمین پیش از این سال به دنیا نیامده است:');
         }
         $age = Loader::AUTHOR_AGE;
 
-        return $sure ? "{$who} در این سال {$age} ساله بوده است:" : "{$who} به تخمین پیش از این سال {$age} ساله نبوده است:";
+        return match ($rule) {
+            Loader::RULE_AUTHOR => $sure ? __('مؤلف در این سال :age ساله بوده است:', ['age' => $age]) : __('مؤلف به تخمین پیش از این سال :age ساله نبوده است:', ['age' => $age]),
+            Loader::RULE_TRANSLATOR => $sure ? __('مترجم در این سال :age ساله بوده است:', ['age' => $age]) : __('مترجم به تخمین پیش از این سال :age ساله نبوده است:', ['age' => $age]),
+            default => $sure ? __('شخص در این سال :age ساله بوده است:', ['age' => $age]) : __('شخص به تخمین پیش از این سال :age ساله نبوده است:', ['age' => $age]),
+        };
     }
 
     private static function evidence(?string $type, ?int $id): ?array
@@ -249,6 +261,6 @@ final class EstimateText
         }
         $copy = DB::table('manuscripts')->where('id', $id)->first(['city', 'library', 'shelfmark', 'copy_date_raw']);
 
-        return $copy ? ['title' => implode('، ', array_filter([$copy->city, $copy->library, $copy->shelfmark ? 'ش ' . $copy->shelfmark : null, $copy->copy_date_raw]))] : null;
+        return $copy ? ['title' => implode('، ', array_filter([$copy->city, $copy->library, $copy->shelfmark ? __('ش') . ' ' . $copy->shelfmark : null, $copy->copy_date_raw]))] : null;
     }
 }

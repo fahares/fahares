@@ -79,7 +79,7 @@
                     <ul class="space-y-2 text-sm">
                         @foreach($volumeNotes as $row)
                             <li class="flex items-start gap-3 leading-relaxed">
-                                <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border border-line text-muted">{{ \App\Models\ManuscriptNote::TYPES[$row['note']->type] ?? $row['note']->type }}</span>
+                                <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border border-line text-muted">{{ __(\App\Models\ManuscriptNote::TYPES[$row['note']->type] ?? $row['note']->type) }}</span>
                                 <span class="text-ink whitespace-pre-line">{{ \App\Support\Num::digits($row['note']->text) }}
                                     <span class="block text-[11px] text-muted">{{ __('از مدخل') }} @foreach($row['copies'] as $m)<a href="{{ route('manuscripts.show', $m) }}" class="hover:text-cinnabar" dir="ltr">{{ \App\Support\Num::digits($m->shelfmark) }}</a>@if(! $loop->last)، @endif @endforeach</span>
                                 </span>

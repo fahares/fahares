@@ -5,7 +5,7 @@
     use App\Models\Source;
     use App\Support\SearchFilters;
     $name = $source->short_name ?: $source->title;
-    $kind = Source::KIND_LABELS[$source->kind] ?? __('منبع');
+    $kind = isset(Source::KIND_LABELS[$source->kind]) ? __(Source::KIND_LABELS[$source->kind]) : __('منبع');
     $about = array_filter([$source->compiler, $source->publisher, $source->edition_label]);
     // «سید احمد حسینی اشکوری؛ زیر نظر سید محمود مرعشی», each name linking the cataloger
     $catalogers = function ($volume) {

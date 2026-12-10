@@ -17719,6 +17719,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - همۀ اجراها ۱۳۷۴ آزمون و ۲۷٬۰۶۱ assertion سبز داشتند.
   - مجموع زمان آزمون‌ها حدود ۲۳۲ ثانیه است و بزرگ‌ترین کلاس (`SuggestionWorkflowTest`) ۲۲ ثانیه، پس تقسیم کار گلوگاه نیست. گلوگاه پردازنده است: ۴ هستۀ واقعی میان پردازه‌های آزمون، MariaDB و کار نشست‌های دیگر (تبدیل PDF، ساخت snapshot در همان کانتینر).
   - N=4 در این دو اجرا اندکی بهتر از N=3 بود، ولی یک پردازۀ ۲۰۰ تا ۲۷۰ مگابایتی دیگر می‌خواهد و هر ۴ هستۀ واقعی را می‌گیرد. با بار ۳۲ که پیش‌تر دیده شده، ۳ پیش‌فرض امن‌تر است. `FAHARES_TEST_PROCESSES=4` در دسترس است.
+- **دو اصلاح پس از انتشار نخست:**
+  - الگوی انتظار برای phpunit بی‌قفل (`[p]aratest`) خط فرمان پوستۀ فراخوانندۀ خود اسکریپت را هم می‌گرفت، هر جا که واژۀ paratest در آن بود. در نتیجه اجرا تا ابد منتظر پدر خودش می‌ماند و قفل را نگه می‌داشت، و هفت اجرای نشست‌های دیگر پشت آن ماندند. اکنون فقط پردازه‌ای شمرده می‌شود که خط فرمانش با php آغاز شود: `^[^ ]*php [^ ]*(vendor/phpunit/phpunit/phpunit|vendor/bin/phpunit|paratest)`.
+  - checkoutی که `composer.lock` آن ParaTest دارد ولی `vendor` کپی‌شده‌اش ندارد، پیش از اجرای موازی خودش `composer install` می‌کند (مگر `vendor` پیوند نمادین باشد)، و اگر نشد سریالی اجرا می‌شود. استفاده از ParaTestِ `vendor` در checkout اصلی کنار گذاشته شد: PHPUnit و Laravel از دو `vendor` در یک پردازه بار می‌شدند.
 
 ### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
 - **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
@@ -17849,14 +17852,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مقایسۀ HTML فارسی:** دو عکس ۶۹ صفحه‌ای پشت سر هم روی کپی محلی. با یکسان گرفتن رقم‌ها و فاصله‌ها ۵۴ صفحه برابر بود؛ در ۱۵ صفحۀ دیگر تفاوت‌ها یا داده بود (نشست دیگری کتابخانۀ تازه‌ای وارد می‌کرد، نمونه‌جستجوهای تصادفی صفحۀ نخست) یا جمله‌های JS که از چسباندن به `.replace` رفته‌اند (برچسب نمایشگر برگه، راهنمای ستون‌های خط زمانی، «؛ بیشتر در …»، دو جملۀ نقشه). **پوشش ناقص:** صفحۀ برگۀ چاپی، صفحۀ مدخل و `/lists` در کپی محلی خطای ۵۰۰ می‌دهند (جدول‌های `note_links` و فهرست‌ها در کپی نیست)، پس مقایسه نشدند و تنها آزمون‌ها آن‌ها را می‌سنجند.
 - **مانده:** `compare`، `messages/*`، `my/*`، `auth/*`، `components/bookmark`، `text-notes`، `project-picker`، `components/feedback*` و رشته‌های `app/`.
 
-- **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
-- **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
-- **`i18n-wrap`:** متنی که حرف ندارد (فقط نشانه) و متن درون `<code>` دیگر پیچیده نمی‌شود؛ دومی با «example in <code>, left as data» گزارش می‌شود.
-- **دانسته دست‌نخورده:** مقایسه با داده (`!== 'ایران'`، `str_starts_with(…, 'کتابخانه')`)، «ج …» و «ص …» که به پرس‌وجوی جستجو می‌رود، regexهای یکسان‌سازی حروف در `combobox`، و `"\x01ال\x02"`.
-- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
-- **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
-- **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
-
 ### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
 - **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
 - **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
@@ -17920,3 +17915,90 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **نگهبان:** اکنون `build_import.py` می‌ایستد اگر اثری که ورود vHMML ساخته (در `site-vhmml-records.tsv`، بی slug فنخا `-vN-N`) بی `via_record` یا `via_copy` نام برده شود. پروندۀ پیشین سه بار به آن می‌خورد، و پروندۀ تازه هیچ بار.
   - **تمرین دوباره روی کپی محلی:** `--undo` با پروندۀ پیشین، سپس ورود پروندۀ تازه: «1413 copies made (736 under new works, 706 works)». اجرای دوم «unchanged» بود. پس از آن `tools/export_site.sh` اجرا شد.
   - **پشتیبان پیش از اجرای خشک:** `~/backups/before_step14_597_budayri_20261210_1855.sql.gz` روی میزبان، با حجم ۴۷۹٬۷۴۴٬۴۹۶ بایت، «Database: default»، «Dump completed» و ۹۳ جدول، md5 `79f82e83266e090daac1a62810e075a4`. پشتیبان با `nohup` روی میزبان گرفته شد، چون اتصال ssh در میانۀ پشتیبانِ نخست بسته شد و پروندۀ نیمه‌کاره‌اش پاک شد.
+
+### گام ۱۴.۵۹۸: `App\Support\TextCorrector`، جدول `text_corrections` و صف `admin.text-corrections`
+- **migration ‏`2026_12_10_400001`:**
+  - جدول `text_corrections`، با این ستون‌ها:
+    - `user_id`؛
+    - `linkable_type`/`linkable_id`/`page`؛
+    - `quote`، `prefix`، `suffix` و `replacement`؛
+    - `kind` (`typo` یا `print`) و `reason`؛
+    - `status` (`pending`، `applied`، `published`، `rejected` یا `reverted`)؛
+    - `credit_name` و `held_credit_name`؛
+    - `applied` (JSON)؛
+    - `reviewed_by`، `reviewed_at` و `review_note`.
+  - ستون `source_pages.edited_at`.
+- **`TextCorrector::splice($text, $quote, $replacement, $prefix, $suffix)`:**
+  1. متن را مانند `TextAnchor` تا می‌کند، با سر نشانه‌های نور (`U+E020…U+E021`) بیرون. جای هر حرف تاشده در متن خام نگه داشته می‌شود.
+  2. نقل را با `TextAnchor::locate` می‌یابد و تنها برابری دقیق تاشده را می‌پذیرد.
+  3. تکه را به مرز واژه‌ها می‌گستراند. بخشی از واژه که انتخاب نبریده، از متن خام به آغاز و پایان نقل و جایگزین افزوده می‌شود، بی نشانه‌ها و بی نشانه‌گذاری تکراری.
+  4. واژه‌های نقل و واژه‌های ذخیره‌شده یک‌به‌یک سنجیده می‌شوند: شمار برابر، و تاشدۀ بی‌نشانۀ برابر. وگرنه `mismatch`.
+  5. واژه‌های یکسان آغاز و پایان کنار گذاشته می‌شوند، و تنها میانه جایگزین می‌شود: برداشتن، افزودن یا عوض کردن. رقم‌های تازه به شیوۀ بیشتر رقم‌های متن نوشته می‌شوند.
+  6. سر نشانه پیش از واژه و بستن آن پس از واژه سر جایشان می‌مانند. نشانه‌ای در میانۀ تغییر به `marks` می‌انجامد.
+  - خروجی `text`، `start`، `old` و `new` است، یا یکی از `missing`، `mismatch`، `marks` و `unchanged` (`TextCorrector::ERRORS`).
+- **`TextCorrector::texts()`:** متن‌هایی که یک اصلاح به آن‌ها می‌رسد. برای صفحه، `SourcePage` آن، `SourceItem`های روی صفحه و `entry_text`/`copy_text` ‏`SourceEntry`های آن مدخل‌ها، و `SourceEntry`های بی `source_item_id` که `text_page` (یا بی آن `page_start`) آن‌ها در همان جلد و صفحه است، تا ۵۰۰. برای مدخل، خود مدخل، صفحه‌هایش و `SourceEntry`هایش. نخستین متنی که خواننده دیده (صفحه، یا مدخل در جلد بی‌متن صفحه) باید اصلاح را بپذیرد.
+- **`apply()`:** برای هر متنی که تکه در آن هست، `write()` را صدا می‌زند و `applied` را نگه می‌دارد. `write()` این کارها را می‌کند:
+  - ذخیره از راه مدل، تا نمایۀ جست‌وجو هم تازه شود؛
+  - `edited_at` برای صفحه، و `text_status = edited` برای `SourceEntry`؛
+  - ردیف `update` در `audit_logs`، با `text_correction_id`؛
+  - جابه‌جایی `offset` ‏`source_page_links` پس از تکه.
+- **`revert()`:** هر تکه را در جای خود، یا اگر جابه‌جا شده در تنها جای آن، برمی‌گرداند.
+- **مسیرها:**
+  - `POST /my/text-corrections`: `link`، `anchor`، `replacement`، `kind`، `reason` و `credit_name`. غلط تایپی پیش از ذخیره با `check()` آزموده می‌شود. بیشتر از ۱۰۰ پیشنهاد در انتظار، ۴۲۹ می‌دهد. پاسخ `reload` می‌دهد وقتی متن عوض شده است.
+  - `DELETE /my/text-corrections/{correction}`: پس گرفتن پیشنهاد در انتظار.
+  - پنل، با `can:source_entries.edit`: `GET /admin/text-corrections`، `POST …/{correction}/review` (`accept` یا `reject`، با `kind` و `replacement` داور) و `POST …/{correction}/revert`.
+  - اعلان‌های تازه `corrections.pending` و `corrections.reviewed` هستند.
+- **`<x-text-notes>`:**
+  - غلط‌های چاپی منتشرشده، و پیشنهادهای در انتظار یا ردشدۀ خود خواننده را تا ۳۰۰ می‌آورد.
+  - دکمۀ `data-text-fix-button`، جعبۀ `data-text-fix-box` و پنجرۀ `data-text-fix-shown` آمدند.
+  - نشان آن‌ها `desk-fix` است، و برای در انتظار `desk-fix--pending`.
+- **`sources:import-pages`:** صفحه‌های `edited_at`دار کنار گذاشته می‌شوند، مگر با `--overwrite-edited`.
+- **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۶).
+
+### گام ۱۴.۵۹۹: متن‌هایی که کد PHP می‌سازد
+
+- **فایل‌ها:** `InsightsNotes` (حدود ۲۰۵ کلید)، `InsightsTables` (حدود ۱۷۰)، `InsightsScope`، `ListStats`، `InsightsController`، `SearchController`، `SearchFilters`، `WorkCopyFilters`، `HomeController`، `ContributionsController`، `Contributions` (یک سطر)، مدل‌های `Manuscript`، `Person`، `PersonPeriod`، `SourceEntry`، `SourceItem`، `CatalogVolumePart`، `Cataloger`، `Work`، `WorkPerson`، `ManuscriptPerson`، `ManuscriptNote`، `Source`، `Acknowledgment`، `Announcement`، `TextExcerpt`، و `SourceReference`، `PrintedPage`، `DateSpan`، `EstimateText`، `DateConflictNote`، `ExternalLinks`، `Seo`، `PersonPlaces`، `FormerLocation`، `Quran`، `SourceMentions`، `MaintenanceNotice`، `CopyPlaces::regionKind`.
+- **نشان `@i18n`:** توضیحی با `@i18n` درست بالای یک ثابت یا یک خانۀ آرایۀ config؛ همۀ رشته‌های فارسی درون همان دستور کلید می‌شوند. `@i18n label, note` تنها مقدار همان کلیدهای آرایه را می‌گیرد، برای آرایه‌ای که داده هم دارد (پیش‌تنظیم‌های آمار با `copy_city => 'اصفهان'`). اسکن در `scripts/dev/i18n-keys` و `TranslationsTest::marked` یکی است، توضیح‌های درون دستور را کنار می‌گذارد و `config/` را هم می‌خواند. فهرست دستی ثابت‌ها از آزمون برداشته شد.
+- **کجا ترجمه می‌شود:** برچسبی که هم چاپ می‌شود و هم داده است (کلید آرایه، مقایسه، نمایه، پنل) در ثابت فارسی می‌ماند و در accessor نمایشی یا در قالب (`{{ __($label) }}`) ترجمه می‌شود. `config('insights.topics')` را `InsightsController` یک بار ترجمه می‌کند. `InsightsTables::WORK_COLUMNS` تابع شد، چون ثابت نمی‌تواند `__()` صدا بزند.
+- **کش:** دادۀ `Insights::build` و `InsightsPresets` فارسی می‌ماند و هنگام خواندن ترجمه می‌شود. تنها کشی که متن ترجمه‌شده می‌گرفت، آخرین مشارکت صفحۀ نخست بود؛ کلیدش حالا زبان را دارد (`home.contributions.<locale>`).
+- **رقم و تاریخ:** در این رشته‌ها `Fa::` به `Num::` و `Jalali::format` به `LocalDate::format` رفت. `Fa` در مقایسه‌ها، رقم‌های متن منبع و خروجی BibTeX/RIS ماند.
+- **`DateSpan::textWithEra`:** `PersonPeriod::date_text` «ق» را با `str_ends_with($text, ' به بعد')` جا می‌داد که با ترجمه می‌شکست؛ حالا خود `DateSpan` نشان تقویم را درون جمله می‌گذارد.
+- **شمار در نثر:** جمله‌های نمونۀ یادداشت‌های آمار چند عدد دارند و `trans_choice` نمی‌گیرند؛ ترجمه عدد را با «:n من النسخ» آورده است تا با هر عددی درست بخواند.
+- **دانسته دست‌نخورده:** جمله‌سازهای `Contributions` (اصلاح‌های ثبت‌شده در صفحۀ رکورد و `/contributions`)، عنوان و شرح صف‌های `app/Review`، `DateConflict::answerLabel` که به برچسب ترجمه‌شده چسبانده می‌شود، `Person::centuriesText` با واژۀ فراخواننده، نام ناحیه‌ها و سلسله‌ها و سوره‌ها (داده)، صفحۀ ایستای `DatabaseUnavailable`، `SavedSearch` و نام فایل خروجی.
+- **مقایسۀ HTML فارسی:** دو عکس ۶۹ فایلی پشت سر هم روی کپی محلی (۵۵ نشانی و ۱۴ صفحۀ پس از تغییر مسیر): ۶۳ فایل بایت‌به‌بایت یکسان، از جمله صفحه‌های اثر، نسخه، شخص، منبع، برگۀ چاپی و همۀ صفحه‌های آمار. شش تفاوت هیچ‌کدام از قالب نبود: نمونه‌جستجوهای تصادفی صفحۀ نخست، یک شمار در فیلتر شهر، نشان زمان فایل تصویر فهرست‌نگاران، مقدار رمزشدۀ فرم تماس و `lastmod` دو نقشۀ سایت. ۱۹ صفحۀ عربی با `LOCALE_AR_STATUS=public` بی‌خطا و بی صورت جمع خام باز شد؛ آنچه در آن‌ها فارسی مانده داده است، به‌اضافۀ «نشان بگذار»، فرم گزارش اشکال، یادداشت روی متن، عنوان و شرح صف‌های مشارکت و جمله‌های اصلاح‌های ثبت‌شده.
+- **مانده:** متن پیشنهادها و مشارکت (`Contributions`، `app/Review`، `SuggestionRegistry`) همراه قالب‌های میز کار؛ `compare`، `messages/*`، `my/*`، `auth/*`، `feedback`؛ فونت رابط عربی و برچسب «النص بالفارسية».
+
+### گام ۱۴.۶۰۰: کلیدهای سری فنخا
+- **داده:** [citation_forms_fankha_series_step14_600.php](../database/data/citation_forms_fankha_series_step14_600.php) ۱۵۸ کلید `series@city|library` (یا `city|library`) را به `line_library` شکل `page_text` فنخا برای ۲۲ فهرست می‌افزاید. اگر فنخا برای فهرستی شکل نداشته باشد، شکل تازه با نام‌های شکل‌های عمومی همان فهرست ساخته می‌شود (۷ شکل). شمار سنجش هر کلید کنار آن آمده است. اجرای دوباره چیزی تغییر نمی‌دهد، و `$undo = true` آن را برمی‌گرداند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`، با «[مؤید: ۳-۲۹۷]».
+
+### گام ۱۴.۶۰۱: شکل‌های ارجاع فهرست مجلس
+- **داده:** [citation_forms_majlis_step14_601.php](../database/data/citation_forms_majlis_step14_601.php) ده شکل `page_text` می‌سازد که مجلس ارجاع‌دهنده است، با `{volumes, pairs_after_name, volume_first}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest`.
+
+### گام ۱۴.۶۰۲: فونت رابط هر زبان
+
+- **`config/locales.php`:** کلید `font` برای هر زبان، `['family' => 'Noto Sans Arabic', 'google' => 'Noto+Sans+Arabic:wght@300..900']`؛ نبودنش یعنی فونت سایت. فونت متغیر است و یک فایل همۀ وزن‌ها را می‌دهد (زیرمجموعۀ عربی حدود ۱۶۶ کیلوبایت).
+- **`layouts/app.blade.php`:** روی `<html>` ویژگی `style="--font-sans: 'Noto Sans Arabic', 'Vazirmatn', …"` و در نشانی css2 یک `&family=…` پیش از Vazirmatn. `--font-sans` متغیر Tailwind است، پس `body` و همۀ `font-sans`ها آن را می‌گیرند. میان `@endif` و ویژگی بعدی باید فاصله باشد، وگرنه Blade آن را نمی‌شناسد.
+- **`app.css`:** `html:not([lang="fa"]) [lang="fa"]` با Vazirmatn. در build کنونی `main` نیست و با انتشار ساخته می‌شود.
+- **وارسی:** صفحۀ `/ar/libraries` کپی محلی با CSS ساختۀ `main` در Chrome بی‌سر باز شد و متن رابط با Noto Sans Arabic آمد. نمونۀ شش فونت با همان Chrome گرفته و به کاربر تصویرش داده شد؛ صفحۀ منتشرشدۀ نمونه فونت‌های درونی‌اش را برای کاربر نشان نداد و علتش بررسی نشد.
+- **آزمون:** `test_an_arabic_page_has_the_arabic_interface_font`.
+
+### گام ۱۴.۶۰۳: `ContributeChoices` و حالت `choose` میز پیشنهاد
+- **`App\Suggestions\ContributeChoices`:**
+  - `cards($type)` کارت‌های «دربارۀ کل این …» را می‌سازد: `{key, icon, title, example, relations:[{key,label}]}`. کارت‌ها از `defined($type)` می‌آیند و با `SuggestionRegistry::relationChoices` پالوده می‌شوند. پیوندی که کارتی نامش را نبرده، کارت جدا با آیکن `more` و برچسب رجیستری می‌گیرد، تا هیچ پیوندی از دست نرود.
+  - `heading($type)` و `noteExample($type)` سرعنوان گروه و مثال کارت یادداشت‌اند.
+  - کارت‌های چندپیوندی: نسخه `scribe_is`+`scribe_also`، اثر `author_is`+`author_also`، `person_role`+`person_role_removed` و `work_relation`+`work_relation_text`، کتابخانه `duplicate`+`merged_into`، فهرست `cataloger_is`+`cataloger_also`.
+- **کامپوننت‌ها:** `<x-suggest.icon>` (نقشۀ نام به مسیر SVG) و `<x-suggest.choice>` (دکمۀ `pickCard(key)` با `data-choice`، در سه شکل `main`، `other` خط‌چین و عادی).
+- **`suggest-desk.js`:**
+  - رخداد `suggest-field` با `{choose:true}` حالت `choose` را باز می‌کند. پیش‌نویس این حالت ذخیره نمی‌شود.
+  - `pickCard`: کلید `field` پنجره را می‌بندد و `$store.suggest.on` را روشن می‌کند، `note` به حالت یادداشت می‌رود، `free` به general بی‌پیوند، و هر کلید دیگر general با همان پیوند.
+  - getterهای `cardKey` و `card` کارت سرِ فرم را برمی‌گزینند. `backToChoices()` پیش‌نویس را نگه می‌دارد و به `choose` برمی‌گردد.
+  - `basisOptions` برای متن آزاد هم داده می‌شود، و `submit()` آن را در متن آزاد الزامی نمی‌کند.
+- **`suggestToggle` (`app.js`):** حالت `menu` و `choose()` حذف شدند. `contribute()` اگر حالت ✎ روشن باشد آن را خاموش می‌کند، وگرنه `{choose:true}` می‌فرستد.
+- **`desk.blade.php`:** بلوک `data-contribute-choices`، بلوک `data-chosen-card` (پیوند `data-back-to-choices` و fieldset «کدام درست است؟»)، و دکمه‌های نوع یادداشت با `data-note-types`. فهرست رادیویی «نوع پیشنهاد:» حذف شد. برچسب‌های مقصد: «آن اثر دیگر:»، «آن نسخۀ دیگر:»، «آن کتابخانۀ دیگر:»، «آن شخص در فهارس:».
+- **ترجمه:** ۷۷ کلید تازه در `lang/ar.json`.
+- **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
+- **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
+- **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
+- **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).

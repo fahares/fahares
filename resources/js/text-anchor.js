@@ -178,6 +178,12 @@ export default (config) => ({
     found: [],
     searching: false,
     shownLink: null,
+    // a correction of the selected words (step 14.598, backlog item 131)
+    corrections: config.corrections || [],
+    fixMarks: {},
+    fixing: false,
+    fix: { replacement: '', kind: 'typo', reason: '' },
+    shownFix: null,
     notes: config.notes,
     lost: [],
     marks: {},
@@ -199,6 +205,7 @@ export default (config) => ({
         if (!this.root) return;
         this.draw(this.notes);
         this.drawLinks(this.links);
+        this.drawFixes(this.corrections);
         // from a record's «یادکرد در منابع، به پیوند خوانندگان»: the linked piece in sight
         const linked = /^#link-(\d+)$/.exec(location.hash);
         if (linked && this.linkMarks['l' + linked[1]]) {
@@ -248,7 +255,7 @@ export default (config) => ({
     },
 
     check() {
-        if (this.writing || this.linking) return;
+        if (this.writing || this.linking || this.fixing) return;
         const sel = window.getSelection();
         const range = sel && !sel.isCollapsed && sel.rangeCount ? sel.getRangeAt(0) : null;
         if (!range || !this.root || !this.root.contains(range.commonAncestorContainer) || !fold(sel.toString())) {
@@ -281,6 +288,16 @@ export default (config) => ({
         this.button = false;
         this.shown = null;
         this.shownLink = null;
+        this.shownFix = null;
+        if (what === 'fix') {
+            this.fixing = true;
+            this.writing = false;
+            this.linking = false;
+            this.fix = { replacement: this.anchor.quote, kind: 'typo', reason: '' };
+            this.$nextTick(() => this.$refs.fix?.focus());
+            return;
+        }
+        this.fixing = false;
         if (what === 'link') {
             this.linking = true;
             this.writing = false;
@@ -331,6 +348,67 @@ export default (config) => ({
             alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : 'پیوند ذخیره نشد؛ دوباره بکوشید.');
         }
         this.saving = false;
+    },
+
+    async saveFix() {
+        if (this.saving || !this.fix.replacement.trim()) return;
+        this.saving = true;
+        try {
+            const res = await fetch(config.correctionStore, {
+                method: 'POST',
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+                body: JSON.stringify({
+                    link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor,
+                    replacement: this.fix.replacement, kind: this.fix.kind, reason: this.fix.reason, credit_name: this.credit,
+                }),
+            });
+            const saved = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(saved.message || res.status);
+            window.getSelection().removeAllRanges();
+            this.fixing = false;
+            // a typo written in: the page shows the text as it now is
+            if (saved.reload) { location.reload(); return; }
+            this.corrections.push(saved);
+            this.drawFixes([saved]);
+        } catch (e) {
+            alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : 'ذخیره نشد؛ دوباره بکوشید.');
+        }
+        this.saving = false;
+    },
+
+    drawFixes(fixes) {
+        const ranges = locate(this.root, fixes);
+        fixes.forEach((fix, i) => {
+            if (!ranges[i]) return;
+            this.fixMarks[fix.id] = wrap(ranges[i], () => {
+                const mark = document.createElement('mark');
+                mark.className = 'desk-fix' + (fix.status === 'pending' ? ' desk-fix--pending' : '');
+                mark.dataset.textFix = fix.correction;
+                mark.addEventListener('click', (e) => this.openFix(fix, e));
+                return mark;
+            });
+        });
+    },
+
+    openFix(fix, e) {
+        if (window.getSelection()?.toString()) return;
+        e.stopPropagation();
+        const rect = e.target.getBoundingClientRect();
+        this.px = rect.left + rect.width / 2;
+        this.py = rect.bottom;
+        this.shown = null;
+        this.shownLink = null;
+        this.shownFix = fix;
+    },
+
+    async removeFix(fix) {
+        if (!confirm('این پیشنهاد پس گرفته شود؟')) return;
+        const res = await fetch(config.correctionsUrl + '/' + fix.correction, { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': config.csrf } });
+        if (!res.ok) { alert('پس گرفته نشد؛ دوباره بکوشید.'); return; }
+        unwrap(this.fixMarks[fix.id] || []);
+        delete this.fixMarks[fix.id];
+        this.corrections = this.corrections.filter((c) => c.id !== fix.id);
+        this.shownFix = null;
     },
 
     drawLinks(links) {
