@@ -24,7 +24,7 @@ class TextCorrectionReviewController extends Controller
         $counts = TextCorrection::selectRaw('status, count(*) n')->groupBy('status')->pluck('n', 'status');
 
         return view('admin.text-corrections.index', ['corrections' => $corrections, 'status' => $status, 'counts' => $counts,
-            'preview' => fn (TextCorrection $c) => self::preview($c)]);
+            'preview' => fn (TextCorrection $c) => self::preview($c), 'records' => fn (TextCorrection $c) => self::records($c)]);
     }
 
     public function review(Request $request, TextCorrection $correction)
@@ -99,6 +99,31 @@ class TextCorrectionReviewController extends Controller
         }
 
         return $error;
+    }
+
+    /**
+     * The records whose source text holds the piece: where a mistake of the print also stands in a record's field
+     * (a year, a number), the reviewer corrects that field on the record's page.
+     *
+     * @return list<array{label: string, url: ?string, type: string}>
+     */
+    public static function records(TextCorrection $c): array
+    {
+        if (! $c->linkable) {
+            return [];
+        }
+        $want = \App\Support\TextAnchor::fold($c->quote);
+        $rows = [];
+        foreach (TextCorrector::texts($c->linkable, (int) $c->page) as [$model, $column]) {
+            if ($model instanceof \App\Models\SourceEntry && $model->citable && ! isset($rows[$model->citable_type . $model->citable_id])
+                && str_contains(\App\Support\TextAnchor::fold($model->{$column}), $want)) {
+                $row = \App\Suggestions\SuggestionRegistry::describe($model->citable);
+                $rows[$model->citable_type . $model->citable_id] = ['label' => $row['label'], 'url' => $row['url'] ?? null,
+                    'type' => \App\Suggestions\SuggestionRegistry::typeLabel($model->citable_type)];
+            }
+        }
+
+        return array_values(array_slice($rows, 0, 20));
     }
 
     private function tell(TextCorrection $c, Request $request, string $heading): void

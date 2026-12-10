@@ -17917,7 +17917,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   5. واژه‌های یکسان آغاز و پایان کنار گذاشته می‌شوند، و تنها میانه جایگزین می‌شود: برداشتن، افزودن یا عوض کردن. رقم‌های تازه به شیوۀ بیشتر رقم‌های متن نوشته می‌شوند.
   6. سر نشانه پیش از واژه و بستن آن پس از واژه سر جایشان می‌مانند. نشانه‌ای در میانۀ تغییر به `marks` می‌انجامد.
   - خروجی `text`، `start`، `old` و `new` است، یا یکی از `missing`، `mismatch`، `marks` و `unchanged` (`TextCorrector::ERRORS`).
-- **`TextCorrector::texts()`:** متن‌هایی که یک اصلاح به آن‌ها می‌رسد. برای صفحه، `SourcePage` آن، `SourceItem`های روی صفحه و `entry_text`/`copy_text` ‏`SourceEntry`های آن مدخل‌ها. برای مدخل، خود مدخل، صفحه‌هایش و `SourceEntry`هایش. نخستین متنی که خواننده دیده (صفحه، یا مدخل در جلد بی‌متن صفحه) باید اصلاح را بپذیرد.
+- **`TextCorrector::texts()`:** متن‌هایی که یک اصلاح به آن‌ها می‌رسد. برای صفحه، `SourcePage` آن، `SourceItem`های روی صفحه و `entry_text`/`copy_text` ‏`SourceEntry`های آن مدخل‌ها، و `SourceEntry`های بی `source_item_id` که `text_page` (یا بی آن `page_start`) آن‌ها در همان جلد و صفحه است، تا ۵۰۰. برای مدخل، خود مدخل، صفحه‌هایش و `SourceEntry`هایش. نخستین متنی که خواننده دیده (صفحه، یا مدخل در جلد بی‌متن صفحه) باید اصلاح را بپذیرد.
 - **`apply()`:** برای هر متنی که تکه در آن هست، `write()` را صدا می‌زند و `applied` را نگه می‌دارد. `write()` این کارها را می‌کند:
   - ذخیره از راه مدل، تا نمایۀ جست‌وجو هم تازه شود؛
   - `edited_at` برای صفحه، و `text_status = edited` برای `SourceEntry`؛
@@ -17934,4 +17934,5 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - دکمۀ `data-text-fix-button`، جعبۀ `data-text-fix-box` و پنجرۀ `data-text-fix-shown` آمدند.
   - نشان آن‌ها `desk-fix` است، و برای در انتظار `desk-fix--pending`.
 - **`sources:import-pages`:** صفحه‌های `edited_at`دار کنار گذاشته می‌شوند، مگر با `--overwrite-edited`.
-- **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۶).
+- **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
+- **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
