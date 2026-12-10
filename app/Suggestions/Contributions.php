@@ -145,7 +145,7 @@ class Contributions
         // An answer of «تصحیح جمعی» that a reviewer agreed with reads as the answer, not as a field's before and after
         if ($s->review_queue && ($queue = \App\Review\CollectiveReview::queue($s->review_queue))) {
             return array_merge($summary, [
-                'action' => __(':review: :queue', ['review' => __(config('contributions.review_title')), 'queue' => $queue->title()]),
+                'action' => __(':review: :queue', ['review' => __(config('contributions.review_title')), 'queue' => __($queue->title())]),
                 'standing' => null,
                 'text' => $queue->describe($s),
             ]);

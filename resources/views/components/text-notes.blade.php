@@ -42,7 +42,7 @@
         'guest' => ! $user, 'login' => route('login'), 'creditName' => $user?->name ?? '',
         'canPublish' => (bool) $user?->can('notes.publish'), 'statuses' => \App\Models\Note::PUBLIC_STATUSES,
         'links' => $links, 'linkStore' => route('text-links.store'), 'linksUrl' => url('/my/text-links'), 'lookup' => route('suggestions.lookup'),
-        'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class) => \App\Suggestions\SuggestionRegistry::typeLabel($class)),
+        'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class) => __(\App\Suggestions\SuggestionRegistry::typeLabel($class))),
         'corrections' => $corrections, 'correctionStore' => route('text-corrections.store'), 'correctionsUrl' => url('/my/text-corrections'),
         'canCorrect' => (bool) $user?->can(\App\Models\TextCorrection::PERMISSION), 'kinds' => \App\Models\TextCorrection::KINDS,
         'fixStatuses' => \App\Models\TextCorrection::STATUSES,
@@ -229,7 +229,7 @@
     {{-- the public notes of the page, as a list under the text --}}
     <template x-if="publicCount">
         <details class="basis-full text-[11px] text-muted" data-text-notes-public>
-            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('fa-IR'))"></summary>
+            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></summary>
             <template x-for="n in notes.filter(n => n.public === 'published' && marks[n.id])" :key="n.id">
                 <button type="button" class="block w-full text-start mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1 hover:border-gold" @click="reveal(n, $event)">
                     <span class="block font-lotus text-muted" x-text="'«' + n.quote.slice(0, 120) + (n.quote.length > 120 ? '…' : '') + '»'"></span>
@@ -241,7 +241,7 @@
     {{-- notes whose piece is no longer in the text, as the text was changed since --}}
     <template x-if="lost.length">
         <details class="basis-full text-[11px] text-muted" data-text-notes-lost>
-            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت که تکۀ متنش در این صفحه پیدا نشد') }}'.replace(':count', lost.length.toLocaleString('fa-IR'))"></summary>
+            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت که تکۀ متنش در این صفحه پیدا نشد') }}'.replace(':count', lost.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></summary>
             <template x-for="n in lost" :key="n.id">
                 <div class="mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1">
                     <p class="font-lotus text-muted" x-text="'«' + n.quote + '»'"></p>

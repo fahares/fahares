@@ -60,6 +60,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700{!! $localeFont ? '&family=' . e($localeFont['google']) : '' !!}&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
+    @if($jsStrings = \App\Support\JsStrings::table())
+        {{-- the scripts' text and digits in the page's language (resources/js/i18n.js) --}}
+        <script>window.faharesI18n = @json($jsStrings, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);</script>
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>

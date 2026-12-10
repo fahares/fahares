@@ -45,8 +45,8 @@
                 <div class="flex items-end gap-1 h-28 border-b border-line">
                     <template x-for="(n, i) in decades" :key="i">
                         <div class="flex-1 h-full flex flex-col justify-end items-center gap-0.5 min-w-0"
-                             :data-tip="`${'{{ __(':from تا :to') }}'.replace(':from', ((sel - 1) * 100 + i * 10 + 1).toLocaleString('fa-IR', {useGrouping: false})).replace(':to', ((sel - 1) * 100 + i * 10 + 10).toLocaleString('fa-IR', {useGrouping: false}))}: ${'{{ __(':n نسخه') }}'.replace(':n', n.toLocaleString('fa-IR'))}` + (cs[sel].decades_doubtful[i] ? `، ${'{{ __(':n مردد') }}'.replace(':n', cs[sel].decades_doubtful[i].toLocaleString('fa-IR'))}` : '')">
-                            <span class="text-[10px] text-muted tabular-nums" x-text="n.toLocaleString('fa-IR')"></span>
+                             :data-tip="`${'{{ __(':from تا :to') }}'.replace(':from', ((sel - 1) * 100 + i * 10 + 1).toLocaleString('{{ \App\Support\JsStrings::locale() }}', {useGrouping: false})).replace(':to', ((sel - 1) * 100 + i * 10 + 10).toLocaleString('{{ \App\Support\JsStrings::locale() }}', {useGrouping: false}))}: ${'{{ __(':n نسخه') }}'.replace(':n', n.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))}` + (cs[sel].decades_doubtful[i] ? `، ${'{{ __(':n مردد') }}'.replace(':n', cs[sel].decades_doubtful[i].toLocaleString('{{ \App\Support\JsStrings::locale() }}'))}` : '')">
+                            <span class="text-[10px] text-muted tabular-nums" x-text="n.toLocaleString('{{ \App\Support\JsStrings::locale() }}')"></span>
                             <span class="w-full max-w-10 flex flex-col-reverse rounded-t-[4px] overflow-hidden"
                                   :style="`height: max(${n ? 2 : 0}px, ${n * 100 / Math.max(1, ...decades)}%)`">
                                 <span class="block w-full shrink-0 bg-cinnabar/75" :style="`height: ${cs[sel].decades[i] * 100 / Math.max(1, n)}%`"></span>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="flex gap-1 mt-1">
                     <template x-for="i in 10" :key="i">
-                        <span class="flex-1 text-center text-[10px] text-muted tabular-nums" x-text="((sel - 1) * 100 + (i - 1) * 10 + 1).toLocaleString('fa-IR', {useGrouping: false})"></span>
+                        <span class="flex-1 text-center text-[10px] text-muted tabular-nums" x-text="((sel - 1) * 100 + (i - 1) * 10 + 1).toLocaleString('{{ \App\Support\JsStrings::locale() }}', {useGrouping: false})"></span>
                     </template>
                 </div>
                 <div x-show="band.length" class="mt-2" data-insights-band>
@@ -65,18 +65,18 @@
                         <template x-for="(part, i) in band" :key="sel + '-' + i">
                             <span role="listitem" class="min-w-0 truncate text-center px-1" :style="`flex: ${part.years} 1 0`"
                                   :class="part.name ? (i % 2 ? 'bg-gold/35' : 'bg-gold/55') : 'bg-line/60'"
-                                  :data-tip="part.name ? `${part.name}: ${'{{ __(':from تا :to') }}'.replace(':from', part.from.toLocaleString('fa-IR', {useGrouping: false})).replace(':to', part.to.toLocaleString('fa-IR', {useGrouping: false}))}` : '{{ __('حکومتی شناخته نیست') }}'"
+                                  :data-tip="part.name ? `${part.name}: ${'{{ __(':from تا :to') }}'.replace(':from', part.from.toLocaleString('{{ \App\Support\JsStrings::locale() }}', {useGrouping: false})).replace(':to', part.to.toLocaleString('{{ \App\Support\JsStrings::locale() }}', {useGrouping: false}))}` : '{{ __('حکومتی شناخته نیست') }}'"
                                   x-text="part.name || ''"></span>
                         </template>
                     </div>
                     <p class="mt-1 text-[11px] text-muted">
-                        {!! __('حکومت بر :city، شهری که بیشترین نسخۀ سال‌دار این سده در آن کتابت شده است (:count نسخه). مرز حکومت‌ها تقریبی و به دقت دهه است.', ['city' => '<span class="text-ink" x-text="rule[sel]?.city"></span>', 'count' => '<span x-text="rule[sel]?.count.toLocaleString(\'fa-IR\')"></span>']) !!}
+                        {!! __('حکومت بر :city، شهری که بیشترین نسخۀ سال‌دار این سده در آن کتابت شده است (:count نسخه). مرز حکومت‌ها تقریبی و به دقت دهه است.', ['city' => '<span class="text-ink" x-text="rule[sel]?.city"></span>', 'count' => '<span x-text="rule[sel]?.count.toLocaleString(\'' . \App\Support\JsStrings::locale() . '\')"></span>']) !!}
                     </p>
                 </div>
                 <p class="mt-2 text-[11px] text-muted">{{ __('تنها نسخه‌های سال‌دار، چون نسخه‌ای که تنها سده‌اش معلوم است، دهه ندارد.') }}</p>
                 <p class="mt-3 text-xs">
                     <a :href="`{{ $search('manuscripts') }}&century=${sel}`" class="text-cinnabar font-semibold hover:underline">
-                        {!! __('دیدن نسخه‌های سال‌دار سدۀ :century در جست‌وجو ←', ['century' => '<span x-text="sel.toLocaleString(\'fa-IR\')"></span>']) !!}
+                        {!! __('دیدن نسخه‌های سال‌دار سدۀ :century در جست‌وجو ←', ['century' => '<span x-text="sel.toLocaleString(\'' . \App\Support\JsStrings::locale() . '\')"></span>']) !!}
                     </a>
                 </p>
             </div>

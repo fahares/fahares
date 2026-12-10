@@ -30,7 +30,7 @@ function filterCombobox(config) {
             return (t || '').toString().toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
                 .replace(/[آأإ]/g, 'ا').replace(/[‌\s]+/g, ' ').trim();
         },
-        fa(n) { return Number(n).toLocaleString('fa-IR'); },
+        fa(n) { return Number(n).toLocaleString('{{ \App\Support\JsStrings::locale() }}'); },
         show() {
             this.open = true; this.search = '';
             this.highlighted = this.items.findIndex(i => this.isChosen(i.id));

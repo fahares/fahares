@@ -25,13 +25,13 @@
         @endif
         <dl class="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs sm:text-sm">
             @foreach($facts as $label => $value)
-                <dt class="text-muted">{{ $label }}</dt>
+                <dt class="text-muted">{{ __($label) }}</dt>
                 <dd class="m-0 text-ink break-words">{{ $value }}</dd>
             @endforeach
         </dl>
         @foreach($quotes as $label => $quote)
             <div class="text-xs sm:text-sm">
-                <span class="text-muted">{{ $label }}:</span>
+                <span class="text-muted">{{ __($label) }}:</span>
                 <span class="font-naskh text-ink leading-8 break-words">{{ \Illuminate\Support\Str::limit($quote, 400) }}</span>
             </div>
         @endforeach

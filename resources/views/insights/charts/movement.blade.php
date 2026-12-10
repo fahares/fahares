@@ -19,7 +19,7 @@
                 const [from, to] = this.dir === 'from' ? [this.city.name, row.name] : [row.name, this.city.name];
                 return `{{ $search('manuscripts') }}&amp;copy_city=${encodeURIComponent(from)}&amp;city=${encodeURIComponent(to)}`;
             },
-            share(v) { return (Math.round(v * 1000 / Math.max(1, this.city.total)) / 10).toLocaleString('fa-IR') + '٪' },
+            share(v) { return (Math.round(v * 1000 / Math.max(1, this.city.total)) / 10).toLocaleString('{{ \App\Support\JsStrings::locale() }}') + '٪' },
         }">
         <p class="text-xs text-muted mb-3">{{ __('نسخه‌هایی که در یک شهر کتابت شده‌اند امروز در کتابخانه‌های کدام شهرها هستند، یا نسخه‌های کتابخانه‌های یک شهر از کجا آمده‌اند.') }}</p>
         <div class="flex flex-wrap items-center gap-1.5 text-xs mb-3">
@@ -34,13 +34,13 @@
                 <button type="button" @click="sel = i" :aria-pressed="(sel === i).toString()"
                         :class="sel === i ? 'border-cinnabar text-cinnabar bg-paper' : 'border-line text-ink bg-surface hover:border-cinnabar'"
                         class="px-2 py-0.5 border rounded-sm transition cursor-pointer">
-                    <span x-text="c.name"></span> <span class="text-muted tabular-nums" x-text="c.total.toLocaleString('fa-IR')"></span>
+                    <span x-text="c.name"></span> <span class="text-muted tabular-nums" x-text="c.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')"></span>
                 </button>
             </template>
         </div>
         <div x-show="city" x-cloak>
             <p class="text-sm text-ink mb-2">
-                <span x-text="dir === 'from' ? '{{ __(':n نسخۀ کتابت‌شده در :city، امروز در این شهرها:') }}'.replace(':n', city.total.toLocaleString('fa-IR')).replace(':city', city.name) : '{{ __(':n نسخۀ دارای محل کتابت در کتابخانه‌های :city، کتابت‌شده در این شهرها:') }}'.replace(':n', city.total.toLocaleString('fa-IR')).replace(':city', city.name)"></span>
+                <span x-text="dir === 'from' ? '{{ __(':n نسخۀ کتابت‌شده در :city، امروز در این شهرها:') }}'.replace(':n', city.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')).replace(':city', city.name) : '{{ __(':n نسخۀ دارای محل کتابت در کتابخانه‌های :city، کتابت‌شده در این شهرها:') }}'.replace(':n', city.total.toLocaleString('{{ \App\Support\JsStrings::locale() }}')).replace(':city', city.name)"></span>
             </p>
             <ul class="space-y-2 text-sm">
                 <template x-for="row in city.items" :key="row.name">
@@ -50,7 +50,7 @@
                                 <span class="text-ink group-hover:text-cinnabar transition" x-text="row.name"></span>
                                 <span x-show="row.name === city.name" class="text-[11px] text-gold" x-text="dir === 'from' ? '{{ __('(در همان شهر مانده)') }}' : '{{ __('(کتابت‌شده در همین شهر)') }}'"></span>
                                 <span class="leader" aria-hidden="true"></span>
-                                <span class="text-xs text-muted tabular-nums" x-text="`${row.count.toLocaleString('fa-IR')} · ${share(row.count)}`"></span>
+                                <span class="text-xs text-muted tabular-nums" x-text="`${row.count.toLocaleString('{{ \App\Support\JsStrings::locale() }}')} · ${share(row.count)}`"></span>
                             </span>
                             <span class="mt-1 block h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                 <span class="block h-full rounded-full" :class="row.name === city.name ? 'bg-gold/80' : 'bg-cinnabar/70 group-hover:bg-cinnabar'" :style="`width: max(2px, ${row.count * 100 / max}%)`"></span>
@@ -59,9 +59,9 @@
                     </li>
                 </template>
                 <li x-show="city.other > 0" class="text-muted text-sm flex items-baseline gap-2">
-                    <span x-text="'{{ __('سایر (:n شهر)') }}'.replace(':n', city.other_kinds.toLocaleString('fa-IR'))"></span>
+                    <span x-text="'{{ __('سایر (:n شهر)') }}'.replace(':n', city.other_kinds.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></span>
                     <span class="leader" aria-hidden="true"></span>
-                    <span class="text-xs tabular-nums" x-text="`${city.other.toLocaleString('fa-IR')} · ${share(city.other)}`"></span>
+                    <span class="text-xs tabular-nums" x-text="`${city.other.toLocaleString('{{ \App\Support\JsStrings::locale() }}')} · ${share(city.other)}`"></span>
                 </li>
             </ul>
         </div>

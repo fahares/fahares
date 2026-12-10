@@ -16,6 +16,7 @@ use Illuminate\Validation\ValidationException;
  */
 class NamesakeQueue extends PersonQueue
 {
+    // @i18n
     public const ANSWERS = [
         'same' => 'یک نفرند',
         'some' => 'برخی یک نفرند',
@@ -34,11 +35,13 @@ class NamesakeQueue extends PersonQueue
 
     public function title(): string
     {
+        // @i18n
         return 'اشخاص هم‌نام';
     }
 
     public function blurb(): string
     {
+        // @i18n
         return 'چند رکورد با نامی یکسان یا نزدیک را با تاریخ‌ها و آثار و نسخه‌هایشان ببینید و بگویید یک نفرند یا چند نفر.';
     }
 
@@ -53,7 +56,7 @@ class NamesakeQueue extends PersonQueue
     /** The finder's reason in the public's words; nothing of its internal codes. */
     private function reason(PersonReview $item): ?string
     {
-        return $item->tier === 'likely' ? 'نام‌ها و تاریخ‌ها به هم نزدیک‌اند.' : null;
+        return $item->tier === 'likely' ? __('نام‌ها و تاریخ‌ها به هم نزدیک‌اند.') : null;
     }
 
     public function detailed(): array
@@ -74,8 +77,8 @@ class NamesakeQueue extends PersonQueue
             $chosen = $this->chosen($input, 'people', $ids);
             if (count($chosen) < 2 || count($chosen) === count($ids)) {
                 throw ValidationException::withMessages(['people' => count($chosen) === count($ids)
-                    ? 'همه را برگزیده‌اید؛ اگر همه یک نفرند «یک نفرند» را بزنید.'
-                    : 'دست‌کم دو رکوردی را که یک نفرند برگزینید.']);
+                    ? __('همه را برگزیده‌اید؛ اگر همه یک نفرند «یک نفرند» را بزنید.')
+                    : __('دست‌کم دو رکوردی را که یک نفرند برگزینید.')]);
             }
             $ids = $chosen;
         }
@@ -97,7 +100,7 @@ class NamesakeQueue extends PersonQueue
                 'payload' => ['person_ids' => $ids],
                 'review_answer' => 'distinct',
             ],
-            default => throw ValidationException::withMessages(['answer' => 'یکی از پاسخ‌ها را برگزینید.']),
+            default => throw ValidationException::withMessages(['answer' => __('یکی از پاسخ‌ها را برگزینید.')]),
         };
     }
 
@@ -118,9 +121,9 @@ class NamesakeQueue extends PersonQueue
     public function describe(FieldSuggestion $opinion): string
     {
         return match (true) {
-            $opinion->review_answer === 'same' => 'همه یک نفرند',
-            $opinion->review_answer === 'distinct' => 'چند نفرند',
-            default => 'برخی یک نفرند: ' . Fa::digits(implode('، ', array_map(fn ($id) => '#' . $id, $opinion->payload['merge_ids'] ?? []))),
+            $opinion->review_answer === 'same' => __('همه یک نفرند'),
+            $opinion->review_answer === 'distinct' => __('چند نفرند'),
+            default => __('برخی یک نفرند: :ids', ['ids' => \App\Support\Num::digits(implode('، ', array_map(fn ($id) => '#' . $id, $opinion->payload['merge_ids'] ?? [])))]),
         };
     }
 

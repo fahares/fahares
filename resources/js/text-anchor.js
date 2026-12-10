@@ -3,6 +3,7 @@
 // only letters and digits, «ي ى»→«ی», «ك»→«ک», «أ إ آ ٱ»→«ا», «ة ۀ»→«ه», Persian and Arabic digits as Latin — so the
 // page's links, digits and spacing do not matter. Keep the two alike.
 
+import { t } from './i18n';
 const MAP = {
     'ي': 'ی', 'ى': 'ی', 'ك': 'ک', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ة': 'ه', 'ۀ': 'ه',
 };
@@ -351,7 +352,7 @@ export default (config) => ({
             window.getSelection().removeAllRanges();
             this.linking = false;
         } catch (e) {
-            alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : 'پیوند ذخیره نشد؛ دوباره بکوشید.');
+            alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : t('پیوند ذخیره نشد؛ دوباره بکوشید.'));
         }
         this.saving = false;
     },
@@ -377,7 +378,7 @@ export default (config) => ({
             this.corrections.push(saved);
             this.drawFixes([saved]);
         } catch (e) {
-            alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : 'ذخیره نشد؛ دوباره بکوشید.');
+            alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : t('ذخیره نشد؛ دوباره بکوشید.'));
         }
         this.saving = false;
     },
@@ -408,9 +409,9 @@ export default (config) => ({
     },
 
     async removeFix(fix) {
-        if (!confirm('این پیشنهاد پس گرفته شود؟')) return;
+        if (!confirm(t('این پیشنهاد پس گرفته شود؟'))) return;
         const res = await fetch(config.correctionsUrl + '/' + fix.correction, { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': config.csrf } });
-        if (!res.ok) { alert('پس گرفته نشد؛ دوباره بکوشید.'); return; }
+        if (!res.ok) { alert(t('پس گرفته نشد؛ دوباره بکوشید.')); return; }
         unwrap(this.fixMarks[fix.id] || []);
         delete this.fixMarks[fix.id];
         this.corrections = this.corrections.filter((c) => c.id !== fix.id);
@@ -442,9 +443,9 @@ export default (config) => ({
     },
 
     async removeLink(link) {
-        if (!confirm('این پیوند پاک شود؟')) return;
+        if (!confirm(t('این پیوند پاک شود؟'))) return;
         const res = await fetch(config.linksUrl + '/' + link.link, { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': config.csrf } });
-        if (!res.ok) { alert('پاک نشد؛ دوباره بکوشید.'); return; }
+        if (!res.ok) { alert(t('پاک نشد؛ دوباره بکوشید.')); return; }
         unwrap(this.linkMarks[link.id] || []);
         delete this.linkMarks[link.id];
         this.links = this.links.filter((l) => l.id !== link.id);
@@ -476,7 +477,7 @@ export default (config) => ({
             config.count += 1;
             window.dispatchEvent(new CustomEvent('desk-note-count', { detail: config.count }));
         } catch (e) {
-            alert('یادداشت ذخیره نشد؛ دوباره بکوشید.');
+            alert(t('یادداشت ذخیره نشد؛ دوباره بکوشید.'));
         }
         this.saving = false;
     },
@@ -498,7 +499,7 @@ export default (config) => ({
             headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
             body: JSON.stringify({ anchor }),
         });
-        if (!res.ok) { alert('ذخیره نشد؛ دوباره بکوشید.'); return; }
+        if (!res.ok) { alert(t('ذخیره نشد؛ دوباره بکوشید.')); return; }
         const saved = await res.json();
         Object.assign(note, anchor, { public: saved.public });
         this.lost = this.lost.filter((n) => n.id !== note.id);
@@ -522,7 +523,7 @@ export default (config) => ({
             headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
             body: JSON.stringify({ public: on, credit_name: note.credit || this.credit }),
         });
-        if (!res.ok) { alert('ذخیره نشد؛ دوباره بکوشید.'); return; }
+        if (!res.ok) { alert(t('ذخیره نشد؛ دوباره بکوشید.')); return; }
         const saved = await res.json();
         note.public = saved.public;
         note.credit = saved.credit_name;
@@ -538,9 +539,9 @@ export default (config) => ({
     },
 
     async remove(note) {
-        if (!confirm('این یادداشت پاک شود؟')) return;
+        if (!confirm(t('این یادداشت پاک شود؟'))) return;
         const res = await fetch(config.notesUrl + '/' + note.id, { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': config.csrf } });
-        if (!res.ok) { alert('پاک نشد؛ دوباره بکوشید.'); return; }
+        if (!res.ok) { alert(t('پاک نشد؛ دوباره بکوشید.')); return; }
         unwrap(this.marks[note.id] || []);
         delete this.marks[note.id];
         this.notes = this.notes.filter((n) => n.id !== note.id);

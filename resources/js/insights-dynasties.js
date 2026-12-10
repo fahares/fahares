@@ -10,6 +10,7 @@
  *
  * A dynasty is {n: name, r: region, f: from, t: to, c: copies, d: copies per ten years, s: share, cities: [[name, n]]}.
  */
+import { t, num } from './i18n';
 import { regionColor } from './insights-regions';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -49,7 +50,7 @@ export default (config) => {
         },
 
         fa(n, grouping = true) {
-            return Number(n).toLocaleString('fa-IR', { useGrouping: grouping });
+            return num(n, { useGrouping: grouping });
         },
 
         /** The map of the places at the decade of the middle of the rule, on the dynasty's seat (step 14.377) */
@@ -61,14 +62,14 @@ export default (config) => {
         },
 
         years(row) {
-            return `${this.fa(row.f, false)} – ${this.fa(row.t, false)} ق`;
+            return t(':from – :to ق', { from: this.fa(row.f, false), to: this.fa(row.t, false) });
         },
 
         /** What a dynasty's bar says, for the shared box of figures and for the line under the chart */
         figures(row) {
             return row.c
-                ? `${this.fa(row.c)} نسخه · ${this.fa(row.d)} نسخه در هر ده سال · ${this.fa(row.s)}٪ نسخه‌های همان سال‌ها`
-                : 'نسخه‌ای با سال و شهر در قلمرو آن نیست';
+                ? t(':c نسخه · :d نسخه در هر ده سال · :s٪ نسخه‌های همان سال‌ها', { c: this.fa(row.c), d: this.fa(row.d), s: this.fa(row.s) })
+                : t('نسخه‌ای با سال و شهر در قلمرو آن نیست');
         },
 
         show(lo, hi) {

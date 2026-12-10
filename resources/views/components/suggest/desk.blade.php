@@ -23,9 +23,10 @@
         $field = ['name' => $name] + $def;
         $current = SuggestionRegistry::currentValue($record, $field);
         $fields[$name] = [
-            'label' => $def['label'],
+            // the labels are Persian in the registry (stored and compared); the form shows them in the page's language
+            'label' => SuggestionRegistry::displayLabel($field),
             'input' => $def['input'],
-            'current' => $current,
+            'current' => SuggestionRegistry::displayCurrent($field, $current),
             // Start the edit from the stored text, never from display stand-ins like «بی‌تاریخ»
             'prefill' => $def['input'] === 'boolean' || (! empty($def['bit_column']) && $record->{$name} === null) ? '' : ($current ?? ''),
             'pending' => (int) ($pending[$name] ?? 0),
@@ -34,7 +35,7 @@
             'canBeAbsent' => ! empty($def['can_be_absent']),
             'unit' => $def['unit'] ?? 'ص',
             // a title's transliteration, corrected with it (step 14.286)
-            'pair' => isset($def['pair']) ? ['label' => $def['pair']['label'], 'current' => SuggestionRegistry::pairCurrent($record, $field)] : null,
+            'pair' => isset($def['pair']) ? ['label' => __($def['pair']['label']), 'current' => SuggestionRegistry::pairCurrent($record, $field)] : null,
             // the field that adds another title has no value now
             // ...nor has the one that adds another name (step 14.299); the value's label, or false
             'adds' => match (true) {
@@ -46,7 +47,9 @@
                 ($def['quote_item'] ?? null) === 'new' => __('متن:'),
                 default => false,
             },
+            // the values a choice submits stay Persian; optionLabels is what each is called on the page
             'options' => $def['options'] ?? [],
+            'optionLabels' => SuggestionRegistry::displayOptions($def),
             'required' => ! empty($def['required']),
             'newNote' => isset($def['new_note_type']),
         ];
@@ -54,14 +57,15 @@
 
     $config = [
         'type' => $type,
-        'typeLabel' => SuggestionRegistry::typeLabel($type),
+        'typeLabel' => __(SuggestionRegistry::typeLabel($type)),
         'id' => $record->id,
         'fields' => $fields,
         'storeUrl' => route('suggestions.store'),
         'peopleUrl' => route('suggestions.people'),
         'lookupUrl' => route('suggestions.lookup'),
         // Relations with options carry them: roles of people in the copy, or the kinds of relation between records
-        'relations' => SuggestionRegistry::relationChoices($type),
+        // (the options' keys are what is submitted; their labels are in the page's language)
+        'relations' => SuggestionRegistry::relationChoices($type, true),
         // ...gathered in the window's cards, which «مشارکت در این صفحه» offers first (step 14.603)
         'cards' => $cards = \App\Suggestions\ContributeChoices::cards($type),
         // this record's name, for a relation's wording once the other record is chosen (step 14.290)
@@ -85,13 +89,13 @@
         // ...and run a structural tool at once, after its preview in the panel (backlog item 45)
         'structureUrl' => auth()->user()?->can('structure.direct') && in_array($type, SuggestionRegistry::STRUCTURE_TYPES, true) ? route('admin.structure.show', [$type, $record->id]) : null,
         // Research notes (see NoteTypes)
-        'noteTypes' => \App\Suggestions\NoteTypes::forRecord($type),
-        'noteFields' => \App\Suggestions\NoteTypes::FIELDS,
+        'noteTypes' => \App\Suggestions\NoteTypes::forRecord($type, true),
+        'noteFields' => array_map(fn ($label) => __($label), \App\Suggestions\NoteTypes::FIELDS),
         'maxFiles' => \App\Suggestions\NoteTypes::MAX_FILES,
         // The current number, shown beside the «moved or renumbered» suggestion
         'shelfmark' => $type === 'manuscript' ? $record->shelfmark : null,
         // A source's volumes with their catalogers, for «the cataloger is someone else» (step 14.58)
-        'volumes' => $type === 'source' ? \App\Suggestions\VolumeCatalogers::volumes($record) : [],
+        'volumes' => $type === 'source' ? \App\Suggestions\VolumeCatalogers::volumes($record, true) : [],
     ];
     // The types of note a copy can take, by section of its page: «افزودن یادداشت» asks which (step 14.318)
     $newNotes = [];
@@ -105,13 +109,18 @@
     $config['newNotes'] = (bool) $newNotes;
     // The grounds a suggestion may stand on, instead of a required free text (step 14.156); `detail`: the note under it
     $typeKey = SuggestionRegistry::typeKey($type) ?? $type;
-    $seen = ['manuscript' => __('نسخه را خودم دیده‌ام'), 'work' => __('نسخه یا چاپ اثر را خودم دیده‌ام'), 'library' => __('از خود کتابخانه می‌دانم')][$typeKey] ?? null;
+    // The ground's label is Persian: it is stored in front of the submitter's words («label: detail», SuggestionEditForm::basis
+    // reads it back); what the form shows is its title, in the page's language
+    // @i18n
+    $seen = ['manuscript' => 'نسخه را خودم دیده‌ام', 'work' => 'نسخه یا چاپ اثر را خودم دیده‌ام', 'library' => 'از خود کتابخانه می‌دانم'][$typeKey] ?? null;
+    // @i18n label
     $config['basis'] = array_values(array_filter([
-        ['key' => 'typo', 'label' => __('غلط تایپی یا املایی است'), 'fieldOnly' => true, 'detail' => 'optional', 'placeholder' => __('اگر توضیحی لازم است')],
+        ['key' => 'typo', 'label' => 'غلط تایپی یا املایی است', 'fieldOnly' => true, 'detail' => 'optional', 'placeholder' => __('اگر توضیحی لازم است')],
         $seen ? ['key' => 'seen', 'label' => $seen, 'detail' => 'optional', 'placeholder' => __('مثلاً: ترقیمۀ برگ آخر، یا مهر برگ نخست')] : null,
-        ['key' => 'catalog', 'label' => __('در فهرست یا منبع چاپی چنین آمده'), 'detail' => 'optional', 'placeholder' => __('نام منبع، جلد و صفحه (اگر در دست دارید)')],
-        ['key' => 'other', 'label' => __('دلیل یا منبع دیگر'), 'detail' => 'required', 'placeholder' => __('در یک جمله بنویسید')],
+        ['key' => 'catalog', 'label' => 'در فهرست یا منبع چاپی چنین آمده', 'detail' => 'optional', 'placeholder' => __('نام منبع، جلد و صفحه (اگر در دست دارید)')],
+        ['key' => 'other', 'label' => 'دلیل یا منبع دیگر', 'detail' => 'required', 'placeholder' => __('در یک جمله بنویسید')],
     ]));
+    $config['basis'] = array_map(fn ($ground) => $ground + ['title' => __($ground['label'])], $config['basis']);
     // Opened from «پیشنهادهای من» to edit one of the user's own suggestions about this record (backlog item 33)
     $config['editing'] = \App\Suggestions\SuggestionEditForm::state(request()->query('edit_suggestion'), $record, $config);
     $inputClass = 'w-full px-3 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-[15px] leading-relaxed focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 outline-none transition';
@@ -156,7 +165,7 @@
                     <select x-model="value" class="{{ $inputClass }} w-56">
                         <option value="" disabled :selected="value === ''">{{ __('— برگزینید —') }}</option>
                         <template x-for="option in field.options" :key="option">
-                            <option :value="option" x-text="option || '—'" :selected="option === value"></option>
+                            <option :value="option" x-text="field.optionLabels?.[option] || option || '—'" :selected="option === value"></option>
                         </template>
                     </select>
                 </template>
@@ -432,9 +441,9 @@
                                     <select id="suggest-new-note-type" x-model="newNoteName" @change="chooseNewNote()" required data-new-note-type class="{{ $inputClass }} sm:w-72">
                                         <option value="">{{ __('انتخاب کنید…') }}</option>
                                         @foreach($newNotes as $groupTitle => $groupTypes)
-                                            <optgroup label="{{ $groupTitle }}">
+                                            <optgroup label="{{ __($groupTitle) }}">
                                                 @foreach($groupTypes as $fieldName => $typeLabel)
-                                                    <option value="{{ $fieldName }}">{{ $typeLabel }}</option>
+                                                    <option value="{{ $fieldName }}">{{ __($typeLabel) }}</option>
                                                 @endforeach
                                             </optgroup>
                                         @endforeach
@@ -576,7 +585,7 @@
                             <select x-model="value" :required="field.required" class="{{ $inputClass }} w-56">
                                 <option value="" disabled :selected="value === ''">{{ __('— برگزینید —') }}</option>
                                 <template x-for="option in field.options" :key="option">
-                                    <option :value="option" x-text="option || '—'" :selected="option === value"></option>
+                                    <option :value="option" x-text="field.optionLabels?.[option] || option || '—'" :selected="option === value"></option>
                                 </template>
                             </select>
                         </template>
@@ -622,7 +631,7 @@
                                     <label class="flex items-center gap-2 px-3 py-2 rounded-sm border cursor-pointer transition"
                                         :class="basisKey === b.key ? 'border-cinnabar bg-cinnabar/5 text-ink font-bold' : 'border-line-strong hover:border-gold'">
                                         <input type="radio" name="basis" :value="b.key" x-model="basisKey" class="text-cinnabar focus:ring-cinnabar">
-                                        <span x-text="b.label"></span>
+                                        <span x-text="b.title"></span>
                                     </label>
                                 </template>
                             </div>

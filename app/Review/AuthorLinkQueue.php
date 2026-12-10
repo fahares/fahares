@@ -20,6 +20,7 @@ use Illuminate\Validation\ValidationException;
  */
 class AuthorLinkQueue extends PersonQueue
 {
+    // @i18n
     public const ANSWERS = [
         'yes' => 'آری، همین شخص است',
         'no' => 'نه، شخص دیگری است',
@@ -37,11 +38,13 @@ class AuthorLinkQueue extends PersonQueue
 
     public function title(): string
     {
+        // @i18n
         return 'پدیدآور اثر';
     }
 
     public function blurb(): string
     {
+        // @i18n
         return 'فهرست فقط نام پدیدآور را آورده است. شخصی با همین نام در سایت هست؛ بگویید همان است یا نه.';
     }
 
@@ -74,7 +77,7 @@ class AuthorLinkQueue extends PersonQueue
     public function suggestion(Model $item, string $answer, array $input): array
     {
         $person = Person::find($item->person_ids[0] ?? 0)
-            ?? throw ValidationException::withMessages(['answer' => 'این شخص دیگر وجود ندارد.']);
+            ?? throw ValidationException::withMessages(['answer' => __('این شخص دیگر وجود ندارد.')]);
 
         return match ($answer) {
             'yes' => [
@@ -93,18 +96,18 @@ class AuthorLinkQueue extends PersonQueue
                 'payload' => ['person_id' => $person->id],
                 'review_answer' => 'no',
             ],
-            default => throw ValidationException::withMessages(['answer' => 'یکی از پاسخ‌ها را برگزینید.']),
+            default => throw ValidationException::withMessages(['answer' => __('یکی از پاسخ‌ها را برگزینید.')]),
         };
     }
 
     public function describe(FieldSuggestion $opinion): string
     {
-        return $opinion->review_answer === 'yes' ? 'همین شخص است' : 'شخص دیگری است';
+        return $opinion->review_answer === 'yes' ? __('همین شخص است') : __('شخص دیگری است');
     }
 
     public function record(Model $item): Model
     {
-        return $this->work($item) ?? throw ValidationException::withMessages(['answer' => 'این اثر دیگر وجود ندارد.']);
+        return $this->work($item) ?? throw ValidationException::withMessages(['answer' => __('این اثر دیگر وجود ندارد.')]);
     }
 
     public function reviewUrl(int $itemId): ?string

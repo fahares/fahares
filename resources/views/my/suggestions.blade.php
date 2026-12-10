@@ -54,26 +54,37 @@
                 default => $s->status,
             };
             [$statusLabel, $statusClass] = $pills[$pillKey] ?? $pills['pending'];
+            // The registry keeps its labels and the stored values in Persian: they are said in the page's language here
+            $def = $s->fieldDefinition();
+            $relationDef = $s->relationDefinition();
+            $fieldLabel = $def ? \App\Suggestions\SuggestionRegistry::displayLabel(['name' => $s->field_name] + $def) : __($s->field_label);
+            $isBool = ($def['input'] ?? null) === 'boolean';
+            $suggested = match (true) {
+                ! empty($s->payload['clear']) => __(\App\Suggestions\SuggestionRegistry::CLEAR_LABEL),
+                $relationDef && $s->suggested_value === $relationDef['label'] => __($relationDef['label']),
+                $isBool => __($s->suggested_label),
+                default => $s->suggested_label,
+            };
         @endphp
         <article class="bg-surface p-5 sm:p-6 rounded-sm border border-line shadow-sm space-y-3 text-xs sm:text-sm">
             <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="space-y-0.5 min-w-0">
                     @if($s->kind === 'feedback')
-                        <a href="{{ $s->place_url ?? '#' }}" class="font-bold text-ink hover:text-cinnabar break-words">{{ $s->place_label }}</a>
+                        <a href="{{ $s->place_url ?? '#' }}" class="font-bold text-ink hover:text-cinnabar break-words">{{ __('صفحه: :title', ['title' => $s->payload['title'] ?? $s->payload['url'] ?? __('نامشخص')]) }}</a>
                     @elseif($record)
                         <a href="{{ $record['url'] }}" class="font-bold text-ink hover:text-cinnabar break-words">{{ $record['label'] }}</a>
                     @else
                         <span class="font-bold text-muted">{{ __('رکورد دیگر وجود ندارد (شاید ادغام شده است)') }}</span>
                     @endif
-                    <div class="text-[11px] text-muted">#{{ $s->id }} · {{ __($s->field_label) }} · {{ __('فرستاده در :date', ['date' => $date($s->created_at)]) }}@if($s->edited_at) · {{ __('ویرایش در :date', ['date' => $date($s->edited_at)]) }}@endif @if($s->reviewed_at) · {{ __('داوری در :date', ['date' => $date($s->reviewed_at)]) }}@endif</div>
+                    <div class="text-[11px] text-muted">#{{ $s->id }} · {{ $fieldLabel }} · {{ __('فرستاده در :date', ['date' => $date($s->created_at)]) }}@if($s->edited_at) · {{ __('ویرایش در :date', ['date' => $date($s->edited_at)]) }}@endif @if($s->reviewed_at) · {{ __('داوری در :date', ['date' => $date($s->reviewed_at)]) }}@endif</div>
                 </div>
                 <span class="{{ $pill }} {{ $statusClass }} shrink-0">{{ $statusLabel }}</span>
             </div>
 
-            <div class="p-3 rounded-sm bg-paper text-ink whitespace-pre-line break-words">{{ \Illuminate\Support\Str::limit($s->suggested_label, 600) }}</div>
+            <div class="p-3 rounded-sm bg-paper text-ink whitespace-pre-line break-words">{{ \Illuminate\Support\Str::limit($suggested, 600) }}</div>
 
             @if($s->applied_value !== null && trim($s->applied_value) !== trim($s->suggested_value))
-                <p class="text-ink/80"><span class="font-bold text-muted">{{ __('مقدار ثبت‌شده:') }}</span> {{ $s->display_value }}</p>
+                <p class="text-ink/80"><span class="font-bold text-muted">{{ __('مقدار ثبت‌شده:') }}</span> {{ $isBool ? __($s->display_value) : $s->display_value }}</p>
             @endif
             @if($s->standing === 'superseded' && $s->supersededBy)
                 <p class="text-ink/80">{{ __('این قول جای خود را به قول «:value» داد.', ['value' => \Illuminate\Support\Str::limit($s->supersededBy->display_value, 120)]) }}</p>

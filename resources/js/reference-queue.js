@@ -1,9 +1,10 @@
 // One row of the machine-matched catalogue references queue (backlog item 65): «تأیید» and «رد» post their form
 // without a reload. The row stays, dimmed, with its new status and a «بازگردانی» that puts it back in the queue; the
 // status tabs' counts follow. The forms still work on their own when scripts do not run.
+import { t, num } from './i18n';
 import { FAILURES } from './machine-review';
 
-const LABELS = { verified: 'تأیید شد', rejected: 'رد شد' };
+const LABELS = { verified: t('تأیید شد'), rejected: t('رد شد') };
 
 export default (config) => ({
     status: 'unverified',
@@ -40,7 +41,7 @@ export default (config) => ({
         if (!el) return;
         const n = Math.max(0, Number(el.dataset.n) + delta);
         el.dataset.n = n;
-        el.textContent = n.toLocaleString('fa-IR');
+        el.textContent = num(n);
     },
 
     // The JSON of a successful request, or null after showing why it failed
@@ -56,9 +57,9 @@ export default (config) => ({
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok) return data;
-            this.error = FAILURES[res.status] ?? data.message ?? `خطای سرور (کد ${res.status})؛ داوری ثبت نشد.`;
+            this.error = FAILURES[res.status] ?? data.message ?? t('خطای سرور (کد :code)؛ داوری ثبت نشد.', { code: num(res.status, { useGrouping: false }) });
         } catch (e) {
-            this.error = 'ارتباط با سرور برقرار نشد و داوری ثبت نشد. اتصال اینترنت را بررسی کنید و دوباره بکوشید.';
+            this.error = t('ارتباط با سرور برقرار نشد و داوری ثبت نشد. اتصال اینترنت را بررسی کنید و دوباره بکوشید.');
         } finally {
             this.busy = false;
         }

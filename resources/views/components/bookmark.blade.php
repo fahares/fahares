@@ -85,7 +85,7 @@
             },
             async queueFollowing() {
                 const r = await this.send(@js(route('desk.reading.following')), 'POST', { id: @js($record->getKey()), page: @js($page ?: null), count: 10 }).catch(() => null);
-                if (r) this.queueNote = r.added ? '{{ __(':count صفحۀ بعد به صف افزوده شد.') }}'.replace(':count', r.added.toLocaleString('fa-IR')) : '{{ __('صفحۀ دیگری در این جلد نیست.') }}';
+                if (r) this.queueNote = r.added ? '{{ __(':count صفحۀ بعد به صف افزوده شد.') }}'.replace(':count', r.added.toLocaleString('{{ \App\Support\JsStrings::locale() }}')) : '{{ __('صفحۀ دیگری در این جلد نیست.') }}';
             },
             async readNext() {
                 const r = await this.send(@js(url('/my/desk/reading')) + '/' + this.queueId + '/read', 'POST').catch(() => null);
@@ -113,7 +113,7 @@
                 class="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-xs transition border-line-strong text-muted hover:border-gold hover:text-cinnabar"
                 :class="notes && 'text-ink'" title="{{ __('یادداشت روی همین صفحه (کلید n)') }}">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
-            <span>{{ __('یادداشت') }}<template x-if="notes"><span x-text="' ' + notes.toLocaleString('fa-IR')"></span></template></span>
+            <span>{{ __('یادداشت') }}<template x-if="notes"><span x-text="' ' + notes.toLocaleString('{{ \App\Support\JsStrings::locale() }}')"></span></template></span>
         </button>
         @if($readable)
             <span class="relative inline-flex items-center gap-1" @click.outside="queueOpen = false" data-reading>
