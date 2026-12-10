@@ -18,6 +18,7 @@
         <form method="get" action="{{ route('desk') }}" class="flex flex-wrap items-center gap-2 text-xs">
             @if($filters['type'])<input type="hidden" name="type" value="{{ $filters['type'] }}">@endif
             @if($filters['project'])<input type="hidden" name="project" value="{{ $filters['project'] }}">@endif
+            @if($filters['tag'])<input type="hidden" name="tag" value="{{ $filters['tag'] }}">@endif
             <input type="hidden" name="tab" value="bookmarks">
             <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="جستجو در عنوان"
                    class="flex-1 min-w-[12rem] rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">
@@ -42,13 +43,15 @@
                 <a href="{{ route('desk.export', array_filter(array_merge($filters, ['sort' => null]))) }}" class="ms-auto text-muted hover:text-cinnabar" title="فهرست همین نشان‌ها در پروندۀ CSV">خروجی CSV</a>
             @endif
         </form>
+        <x-desk-tags :tags="$tagList" :current="$filters['tag']" :url="fn ($tag) => $here(['tag' => $tag])" />
     </div>
 
     <ul class="space-y-3" data-desk-list>
         @forelse($bookmarks as $b)
             @php $row = $b->row; @endphp
             <li class="bg-surface p-4 rounded-sm border border-line shadow-sm" data-bookmark-row
-                x-data="{ gone: false, editing: false, id: {{ $b->id }}, status: @js($b->status ?? ''), inProjects: @js($inProjects[$b->id] ?? []),
+                x-data="{ gone: false, editing: false, id: {{ $b->id }}, status: @js($b->status ?? ''), inProjects: @js($inProjects[$b->id] ?? []), tags: @js($b->tags ?? []),
+                    async setTags(value) { const r = await this.send(this.id, 'PATCH', { tags: value }); this.tags = r.tags ?? [] },
                     async remove() { await this.send(this.id, 'DELETE'); this.gone = true },
                     async setStatus(value) { const r = await this.send(this.id, 'PATCH', { status: value || null }); this.status = r.status ?? '' },
                 }" x-show="! gone" x-transition @projects-changed="inProjects = $event.detail">
@@ -66,6 +69,11 @@
                             <p class="font-naskh text-lg font-bold text-muted leading-relaxed">{{ $b->title ?: 'رکورد' }}</p>
                             <p class="text-xs text-muted">این رکورد دیگر در فهارس نیست.</p>
                         @endif
+                        <div x-show="tags.length" class="flex flex-wrap gap-1 pt-0.5" data-bookmark-tags>
+                            <template x-for="t in tags" :key="t">
+                                <a :href="@js($here(['tag' => '__T__'])).replace('__T__', encodeURIComponent(t))" class="px-2 py-0.5 rounded-full bg-paper border border-line text-[11px] text-muted hover:text-cinnabar" x-text="'#' + t"></a>
+                            </template>
+                        </div>
                         <div x-show="inProjects.length" class="flex flex-wrap gap-1 pt-0.5">
                             <template x-for="p in inProjects" :key="p.id">
                                 <a :href="@js(url('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="p.title"></a>
@@ -76,7 +84,7 @@
                         @endif
                     </div>
                     <div class="flex flex-col items-end gap-1 text-[11px] shrink-0">
-                        <button type="button" class="text-muted hover:text-cinnabar" @click="editing = ! editing">وضعیت و پروژه</button>
+                        <button type="button" class="text-muted hover:text-cinnabar" @click="editing = ! editing">وضعیت، پروژه و برچسب</button>
                         <button type="button" class="text-muted hover:text-red-600" @click="remove()">برداشتن</button>
                     </div>
                 </div>
@@ -88,6 +96,10 @@
                         </select>
                     </label>
                     <template x-if="editing"><x-project-picker kind="bookmark" id-expr="id" /></template>
+                    <label class="block text-[11px] text-muted sm:col-span-2">برچسب‌ها، با ویرگول جدا
+                        <input type="text" :value="tags.join('، ')" @change="setTags($event.target.value)" maxlength="400" placeholder="مثلاً: تصحیح، منطق، دیدنی در سفر قم" data-bookmark-tags-input
+                               class="mt-1 w-full rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm text-ink">
+                    </label>
                 </div>
             </li>
         @empty

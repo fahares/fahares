@@ -38,6 +38,8 @@
         <env name="LOCALE_AR_STATUS" value="beta" force="true"/>
         <env name="LOCALE_PREVIEW_KEY" value="test-preview-key" force="true"/>
         <env name="PAGE_VIEWS_BUFFER" value="/tmp/fahares-page-views-test" force="true"/>
+        <!-- 404s and route timings of the tests stay out of the checkout's storage/framework/site-metrics -->
+        <env name="SITE_METRICS_BUFFER" value="/tmp/fahares-site-metrics-test" force="true"/>
         <env name="PULSE_ENABLED" value="false" force="true"/>
         <env name="TELESCOPE_ENABLED" value="false" force="true"/>
         <env name="NIGHTWATCH_ENABLED" value="false" force="true"/>

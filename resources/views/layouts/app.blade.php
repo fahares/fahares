@@ -462,6 +462,7 @@
                         @endif
                         <li><a href="{{ route('insights') }}" class="hover:text-amber-100 transition">{{ __('آمار: نسخه‌ها در گذر سده‌ها') }}</a></li>
                         <li><a href="{{ route('contributions.index') }}" class="hover:text-amber-100 transition">{{ __(config('contributions.title')) }}</a></li>
+                        <li><a href="{{ route('lists.index') }}" class="hover:text-amber-100 transition">{{ __('فهرست‌های پژوهشگران') }}</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-amber-100 transition">{{ __('درباره فهارس') }}</a></li>
                         <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">{{ __('سپاس‌گزاری') }}</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">{{ __('تماس با ما') }}</a></li>

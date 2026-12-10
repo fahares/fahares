@@ -91,4 +91,51 @@ class DhariaLibraryCatalogueTest extends TestCase
         $this->assertSame([[1, 187]], $cites('در فهرست سپهسالار 1: 187 بنام رساله در قرائت'));
         $this->assertSame([], $cites('سپه 3: 2'));
     }
+
+    /**
+     * Step 14.590: a bare page is a page of the one volume that holds it only when every volume's pages are known; of a
+     * catalogue with two of its fourteen volumes ranged, «مشترک پاکستان 11-747» is no page of volume 5.
+     */
+    public function test_a_bare_page_needs_every_volume_ranged()
+    {
+        $citing = Source::create(['code' => 'golpaygani-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست گلپایگانی']);
+        $pakistan = Source::create(['code' => 'pakistan-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مشترک پاکستان', 'volumes_count' => 14]);
+        SourceVolume::create(['source_id' => $pakistan->id, 'volume_number' => 3, 'facsimile_code' => 'pakistan', 'page_first' => 1210, 'page_last' => 2133]);
+        SourceVolume::create(['source_id' => $pakistan->id, 'volume_number' => 5, 'facsimile_code' => 'pakistan', 'page_first' => 1, 'page_last' => 921]);
+        SourceCitationForm::create(['cited_source_id' => $pakistan->id, 'citing_source_id' => $citing->id, 'context' => 'page_text',
+            'names' => ['مشترک پاکستان'], 'options' => ['volumes' => 14]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'golpaygani-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([[5, 39]], $cites('فهرست مشترک پاکستان ۳۹/۵'));
+        $this->assertSame([], $cites('فهرست مشترک پاکستان ۱۱-۷۴۷'));
+        $this->assertSame([], $cites('مشترک پاکستان ۳۹-۴۰'));
+    }
+
+    /**
+     * Step 14.592: the Tehran University catalogue's volumes 1-7 are another source's (volumes_in); «دانشگاه 240:2» is
+     * read in the order that is a page, and «(دانشگاه 1035/25)» is a shelfmark.
+     */
+    public function test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue()
+    {
+        $citing = Source::create(['code' => 'motahhari-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مطهری']);
+        $university = Source::create(['code' => 'university-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست دانشگاه', 'volumes_count' => 17]);
+        $meshkat = Source::create(['code' => 'meshkat-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مشکوة', 'volumes_count' => 7]);
+        SourceVolume::create(['source_id' => $meshkat->id, 'volume_number' => 2, 'facsimile_code' => 'tehran-univ', 'page_first' => 2, 'page_last' => 898]);
+        SourceVolume::create(['source_id' => $university->id, 'volume_number' => 10, 'facsimile_code' => 'tehran-univ', 'page_first' => 1505, 'page_last' => 2000]);
+        SourceCitationForm::create(['cited_source_id' => $university->id, 'citing_source_id' => $citing->id, 'context' => 'page_text',
+            'names' => ['دانشگاه', 'فهرست دانشگاه'], 'options' => ['volumes' => 17, 'pairs_by_fit' => true, 'shelfmarks' => true,
+                'volumes_in' => ['source' => 'meshkat-test', 'to' => 7]]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'motahhari-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['meshkat-test', 2, 465]], $cites('(سپه 2: 452 و فهرست دانشگاه 2: 465)'));
+        $this->assertSame([['meshkat-test', 2, 240]], $cites('دانشگاه 240:2'));
+        $this->assertSame([['university-test', 10, 1700]], $cites('دانشگاه 10: 1700'));
+        $this->assertSame([], $cites('(دانشگاه 1035/25)'));
+    }
 }

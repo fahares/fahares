@@ -695,6 +695,8 @@
             <x-source.mentions :mentions="\App\Support\SourceMentions::of($manuscript)" title="{{ __('یادکرد در منابع') }}"
                 note="{{ __('این یادکردها را ماشین از روی کتابخانه، شمارۀ نسخه و عنوان اثر یافته است، و ممکن است خطا داشته باشد.') }}" />
 
+            <x-source.reader-links :record="$manuscript" />
+
             <!-- READINGS: adopted, alternative and superseded readings from researchers -->
             <x-suggest.readings />
 

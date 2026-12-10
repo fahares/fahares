@@ -170,6 +170,14 @@ export default (config) => ({
     pub: false,
     credit: config.creditName,
     moving: null,
+    links: config.links || [],
+    linkMarks: {},
+    linking: false,
+    target: { type: 'person', id: null, row: null },
+    q: '',
+    found: [],
+    searching: false,
+    shownLink: null,
     notes: config.notes,
     lost: [],
     marks: {},
@@ -190,6 +198,13 @@ export default (config) => ({
             : document.querySelector('[data-copy]')?.parentElement;
         if (!this.root) return;
         this.draw(this.notes);
+        this.drawLinks(this.links);
+        // from a record's «یادکرد در منابع، به پیوند خوانندگان»: the linked piece in sight
+        const linked = /^#link-(\d+)$/.exec(location.hash);
+        if (linked && this.linkMarks['l' + linked[1]]) {
+            this.linkMarks['l' + linked[1]][0].scrollIntoView({ block: 'center' });
+            this.linkMarks['l' + linked[1]].forEach((m) => m.classList.add('desk-link--on'));
+        }
         const target = /^#note-(\d+)$/.exec(location.hash);
         if (target && this.marks[target[1]]) {
             this.marks[target[1]][0].scrollIntoView({ block: 'center' });
@@ -215,9 +230,7 @@ export default (config) => ({
         sel.removeAllRanges();
         sel.addRange(range);
         this.anchor = pending.anchor;
-        this.writing = true;
-        this.body = '';
-        this.$nextTick(() => this.$refs.body?.focus());
+        this.open_(pending.what);
     },
 
     draw(notes) {
@@ -235,7 +248,7 @@ export default (config) => ({
     },
 
     check() {
-        if (this.writing) return;
+        if (this.writing || this.linking) return;
         const sel = window.getSelection();
         const range = sel && !sel.isCollapsed && sel.rangeCount ? sel.getRangeAt(0) : null;
         if (!range || !this.root || !this.root.contains(range.commonAncestorContainer) || !fold(sel.toString())) {
@@ -249,22 +262,109 @@ export default (config) => ({
         this.button = true;
     },
 
-    start() {
+    start(what = 'note') {
         const sel = window.getSelection();
         if (!sel.rangeCount) return;
         this.anchor = capture(this.root, sel.getRangeAt(0));
         if (!this.anchor) return;
         if (this.moving) { this.move(this.moving, this.anchor); return; }
         if (config.guest) {
-            sessionStorage.setItem(PENDING, JSON.stringify({ path: location.pathname, anchor: this.anchor }));
+            sessionStorage.setItem(PENDING, JSON.stringify({ path: location.pathname, anchor: this.anchor, what }));
             location.href = config.login + '?intended=' + encodeURIComponent(location.pathname + location.search);
             return;
         }
+        this.open_(what);
+    },
+
+    // Opens the writing box, or the linking box (step 14.591)
+    open_(what) {
         this.button = false;
         this.shown = null;
+        this.shownLink = null;
+        if (what === 'link') {
+            this.linking = true;
+            this.writing = false;
+            this.target = { type: this.target.type, id: null, row: null };
+            this.q = '';
+            this.found = [];
+            this.$nextTick(() => this.$refs.q?.focus());
+            return;
+        }
         this.writing = true;
+        this.linking = false;
         this.body = '';
         this.$nextTick(() => this.$refs.body?.focus());
+    },
+
+    async search() {
+        this.target.id = null;
+        this.target.row = null;
+        const q = this.q.trim();
+        if (q.length < 1) { this.found = []; return; }
+        this.searching = true;
+        try {
+            const res = await fetch(config.lookup + '?type=' + encodeURIComponent(this.target.type) + '&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } });
+            this.found = res.ok ? await res.json() : [];
+            if (this.found.length === 1) { this.target.id = this.found[0].id; this.target.row = this.found[0]; }
+        } catch (e) { this.found = []; }
+        this.searching = false;
+    },
+
+    async saveLink() {
+        if (!this.target.id || this.saving) return;
+        this.saving = true;
+        try {
+            const res = await fetch(config.linkStore, {
+                method: 'POST',
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+                body: JSON.stringify({
+                    link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor,
+                    target: { type: this.target.type, id: this.target.id }, credit_name: this.credit,
+                }),
+            });
+            const saved = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(saved.message || res.status);
+            if (!this.links.some((l) => l.id === saved.id)) { this.links.push(saved); this.drawLinks([saved]); }
+            window.getSelection().removeAllRanges();
+            this.linking = false;
+        } catch (e) {
+            alert(typeof e.message === 'string' && e.message.length > 4 ? e.message : 'پیوند ذخیره نشد؛ دوباره بکوشید.');
+        }
+        this.saving = false;
+    },
+
+    drawLinks(links) {
+        const ranges = locate(this.root, links);
+        links.forEach((link, i) => {
+            if (!ranges[i]) return;
+            this.linkMarks[link.id] = wrap(ranges[i], () => {
+                const mark = document.createElement('mark');
+                mark.className = 'desk-link' + (link.status === 'published' ? '' : ' desk-link--pending');
+                mark.dataset.textLink = link.link;
+                mark.addEventListener('click', (e) => this.openLink(link, e));
+                return mark;
+            });
+        });
+    },
+
+    openLink(link, e) {
+        if (window.getSelection()?.toString()) return;
+        e.stopPropagation();
+        const rect = e.target.getBoundingClientRect();
+        this.px = rect.left + rect.width / 2;
+        this.py = rect.bottom;
+        this.shown = null;
+        this.shownLink = link;
+    },
+
+    async removeLink(link) {
+        if (!confirm('این پیوند پاک شود؟')) return;
+        const res = await fetch(config.linksUrl + '/' + link.link, { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': config.csrf } });
+        if (!res.ok) { alert('پاک نشد؛ دوباره بکوشید.'); return; }
+        unwrap(this.linkMarks[link.id] || []);
+        delete this.linkMarks[link.id];
+        this.links = this.links.filter((l) => l.id !== link.id);
+        this.shownLink = null;
     },
 
     async save() {

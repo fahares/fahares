@@ -46,7 +46,7 @@ class Bookmark extends Model
 
     protected function casts(): array
     {
-        return ['bookmarkable_id' => 'integer', 'page' => 'integer'];
+        return ['bookmarkable_id' => 'integer', 'page' => 'integer', 'tags' => 'array'];
     }
 
     protected static function booted(): void
@@ -174,5 +174,7 @@ class Bookmark extends Model
         NoteLink::moveToTarget($class, $sourceId, $targetId);
         RecentView::moveToTarget($class, $sourceId, $targetId);
         Follow::moveToTarget($class, $sourceId, $targetId);
+        // readers' links from the sources' text to the record (step 14.591)
+        TextLink::where('target_type', $class)->where('target_id', $sourceId)->update(['target_id' => $targetId]);
     }
 }

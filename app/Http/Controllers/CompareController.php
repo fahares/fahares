@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 /**
  * Two to five manuscripts side by side (step 14.570, backlog item 189): a row per feature, the rows that differ
- * marked, and the incipit and explicit compared word by word with the first column. The copies of the first one's
+ * marked, and the incipit and explicit compared word by word with a base column, the first unless the reader picks another (step 14.596). The copies of the first one's
  * work can be added from a list. Open to every reader; `noindex`.
  */
 class CompareController extends Controller
