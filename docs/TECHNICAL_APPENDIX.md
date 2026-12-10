@@ -18306,3 +18306,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `MixedRecordQueue::open()` این‌ها را از «تصحیح جمعی» بیرون می‌گذارد، و فهرست پنل آن‌ها را اول می‌آورد.
 - **`PersonReviewController::unmerge`:** با `structure.split` و `audit.rollback`. لاگ‌های پرکردن همان ادغام را از تازه به کهنه `undo` می‌کند، بعد خود ادغام را، و مورد را `split` می‌بندد.
 - **آزمون:** دو آزمون تازه در `MergeLeftoversTest`.
+
+### گام ۱۴.۶۳۳: vHMML، چهار کتابخانۀ پاکستان
+- **کتابخانه‌ها:** این چهار کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 1567، `anvar`، `pk-lahore-muhammad-anvar-library`: ۱۴ عنوان، بی تصمیم. آثار از ۹۲٬۲۲۹ به ۹۲٬۲۶۴ رسید.
+  - repository 1566، `itq`، `pk-rawalpindi-idara-talimat-quraniya`: ۲۲ عنوان و یک تصمیم. آثار به ۹۲٬۳۲۵ رسید.
+  - repository 1563، `faisalabad`، `pk-faisalabad-dar-ut-tasnif`: ۱۹ عنوان و یک تصمیم. آثار به ۹۲٬۳۸۷ رسید.
+  - repository 1177، `anjuman`، `pk-karachi-anjuman-taraqqi-urdu`: ۲ عنوان و ۳ تصمیم. آثار به ۹۲٬۴۵۸ و کتابخانه‌ها به ۴۵۶ رسید.
+- **ابزار:** `review.sh <name> <slug>` در scratchpad ساخت، کلیدها، مؤلفان دیگر و عنوان‌های نزدیک را یک‌جا چاپ می‌کند.
+- **تولید:** پس از `eyes`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{anvar,itq,faisalabad,anjuman}.json`.
