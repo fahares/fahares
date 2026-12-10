@@ -33,6 +33,11 @@
                 <p class="font-lotus leading-7">«{{ $c->quote }}» ← «{{ $c->replacement }}»</p>
                 @if($c->kind === 'typo' && $change)<p class="text-xs text-red-600">{{ \App\Support\TextCorrector::ERRORS[$change] }}</p>@endif
             @endif
+            @if($c->kind === 'print' && ($cited = $records($c)))
+                <p class="text-xs text-muted" data-correction-records>اگر این غلط در فیلدی از رکورد هم آمده (سال، شماره…)، آن را در صفحۀ رکورد درست کنید:
+                    @foreach($cited as $r)<a href="{{ $r['url'] }}" class="text-cinnabar hover:underline" target="_blank">{{ $r['type'] }}: {{ $r['label'] }}</a>@if(! $loop->last)، @endif @endforeach
+                </p>
+            @endif
             @if($c->reason)<p class="text-xs text-ink"><span class="text-muted">توضیح:</span> {{ $c->reason }}</p>@endif
             @if($c->review_note)<p class="text-xs text-muted">یادداشت داور: {{ $c->review_note }}</p>@endif
 
