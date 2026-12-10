@@ -17960,17 +17960,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **وارسی:** صفحۀ `/ar/libraries` کپی محلی با CSS ساختۀ `main` در Chrome بی‌سر باز شد و متن رابط با Noto Sans Arabic آمد. نمونۀ شش فونت با همان Chrome گرفته و به کاربر تصویرش داده شد؛ صفحۀ منتشرشدۀ نمونه فونت‌های درونی‌اش را برای کاربر نشان نداد و علتش بررسی نشد.
 - **آزمون:** `test_an_arabic_page_has_the_arabic_interface_font`.
 
-### گام ۱۴.۶۰۴: زبان داده
-
-- **migration `2026_12_10_400001_add_language_to_sources`:** `sources.language varchar(10) default 'fa'` و دو فهرست کد (عربی، و انگلیسی و آلمانی). جدول چندصد سطر دارد؛ روی کپی محلی ۲۱ میلی‌ثانیه. نتیجه در کپی محلی: fa ۱۷۶، ar ۱۱۲، en ۴، de ۲.
-- **`App\Support\DataLang`:** `attr($lang)` ویژگی ` lang="…"` را می‌دهد و در صفحۀ همان زبان هیچ؛ `label($lang)` متن برچسب («النص بالفارسية») یا null. دستور Blade: `<div class="…"@datalang($lang)>`. `LANGUAGES` زبان‌های فرم پنل است.
-- **`RecordSources::language()`:** زبان منبع مدخل اصلی (فنخا)، وگرنه نخستین مدخل با `role=entry` و `origin=catalogue`، وگرنه زبان پیش‌فرض سایت.
-- **`<x-ui.section :lang="…">`:** تنها برچسب را کنار سربرگ می‌گذارد (`data-text-language`). خود `lang` را عنصر متن می‌گیرد، نه کل بخش، چون درون بخش دکمه و برچسب رابط هم هست. `<x-ui.source-text :lang>` آن را روی جعبۀ متن می‌گذارد و `<x-source.text>` زبان منبع مدخل را می‌دهد.
-- **`config/locales.php`:** `reads` برای هر زبان: فارسی `ar, en, de, fr` و عربی `en, de, fr`.
-- **CSS:** `@layer base { :where(html:not([lang="fa"]) [lang="fa"]) { --font-sans: Vazirmatn…; font-family: var(--font-sans) } }`. بی وزن و در لایۀ base، تا کلاس فونت خود عنصر (`font-lotus`، `font-naskh`) ببرد.
-- **سنجش فارسی:** عکس HTML پیش و پس، ۶۹ پرونده. تفاوت‌ها: جابه‌جایی فاصله در `<x-ui.section>`، و شمارها و سطرهایی که نشست دیگری در همان فاصله در کپی محلی افزود (کتابخانۀ آل بدیری). هیچ `lang` یا برچسبی در صفحه‌های فارسی نمونه نیامد.
-- **سنجش عربی:** صفحۀ نسخۀ ۱۰۰۳۷۴ با دو بخش یادداشت، هر دو با برچسب «النص بالفارسية» و `lang="fa"`. «متن مأخذ» در صفحۀ واقعی دیده نشد (رکوردهای نمونه متن آشکار نداشتند)؛ تنها کامپایل دستور در تگ وارسی شد.
-- **آزمون:** `test_data_of_another_language_carries_its_language`.
 ### گام ۱۴.۶۰۳: `ContributeChoices` و حالت `choose` میز پیشنهاد
 - **`App\Suggestions\ContributeChoices`:**
   - `cards($type)` کارت‌های «دربارۀ کل این …» را می‌سازد: `{key, icon, title, example, relations:[{key,label}]}`. کارت‌ها از `defined($type)` می‌آیند و با `SuggestionRegistry::relationChoices` پالوده می‌شوند. پیوندی که کارتی نامش را نبرده، کارت جدا با آیکن `more` و برچسب رجیستری می‌گیرد، تا هیچ پیوندی از دست نرود.
@@ -17990,6 +17979,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
 
+### گام ۱۴.۶۰۴: زبان داده
+
+- **migration `2026_12_10_400001_add_language_to_sources`:** `sources.language varchar(10) default 'fa'` و دو فهرست کد (عربی، و انگلیسی و آلمانی). جدول چندصد سطر دارد؛ روی کپی محلی ۲۱ میلی‌ثانیه. نتیجه در کپی محلی: fa ۱۷۶، ar ۱۱۲، en ۴، de ۲.
+- **`App\Support\DataLang`:** `attr($lang)` ویژگی ` lang="…"` را می‌دهد و در صفحۀ همان زبان هیچ؛ `label($lang)` متن برچسب («النص بالفارسية») یا null. دستور Blade: `<div class="…"@datalang($lang)>`. `LANGUAGES` زبان‌های فرم پنل است.
+- **`RecordSources::language()`:** زبان منبع مدخل اصلی (فنخا)، وگرنه نخستین مدخل با `role=entry` و `origin=catalogue`، وگرنه زبان پیش‌فرض سایت.
+- **`<x-ui.section :lang="…">`:** تنها برچسب را کنار سربرگ می‌گذارد (`data-text-language`). خود `lang` را عنصر متن می‌گیرد، نه کل بخش، چون درون بخش دکمه و برچسب رابط هم هست. `<x-ui.source-text :lang>` آن را روی جعبۀ متن می‌گذارد و `<x-source.text>` زبان منبع مدخل را می‌دهد.
+- **`config/locales.php`:** `reads` برای هر زبان: فارسی `ar, en, de, fr` و عربی `en, de, fr`.
+- **CSS:** `@layer base { :where(html:not([lang="fa"]) [lang="fa"]) { --font-sans: Vazirmatn…; font-family: var(--font-sans) } }`. بی وزن و در لایۀ base، تا کلاس فونت خود عنصر (`font-lotus`، `font-naskh`) ببرد.
+- **سنجش فارسی:** عکس HTML پیش و پس، ۶۹ پرونده. تفاوت‌ها: جابه‌جایی فاصله در `<x-ui.section>`، و شمارها و سطرهایی که نشست دیگری در همان فاصله در کپی محلی افزود (کتابخانۀ آل بدیری). هیچ `lang` یا برچسبی در صفحه‌های فارسی نمونه نیامد.
+- **سنجش عربی:** صفحۀ نسخۀ ۱۰۰۳۷۴ با دو بخش یادداشت، هر دو با برچسب «النص بالفارسية» و `lang="fa"`. «متن مأخذ» در صفحۀ واقعی دیده نشد (رکوردهای نمونه متن آشکار نداشتند)؛ تنها کامپایل دستور در تگ وارسی شد.
+- **آزمون:** `test_data_of_another_language_carries_its_language`.
 ### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
 - **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
