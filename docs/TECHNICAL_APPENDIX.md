@@ -18162,3 +18162,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
 - **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
 - **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
+
+### گام ۱۴.۶۲۷: جمله‌های `Contributions`
+
+- **`Contributions::sentence($translated, $parts)`:** رشتۀ ترجمه‌شده را در `:نام`ها می‌شکند و به جای هر نام تکه‌اش را می‌گذارد (رشته، پیوند `['label', 'url']` یا فهرستی از تکه‌ها)؛ خروجی همان فهرست تخت پیشین است. رشته را جای فراخوانی با `__('…')` صریح می‌دهد تا اسکنر کلید را ببیند.
+- **گونه‌ها با کلید کامل:** جابه‌جایی ۴ کلید (با و بی «از»، با و بی «به»)، شاخۀ عمومی ۸ کلید، خاستگاه ادغام ۴ کلید. `thisRecord()` عبارت کامل می‌دهد («این اثر»، «این نسخه»…).
+- **پیش‌بند «نسخۀ «x»،»** جدا ساخته و پیش از جمله گذاشته می‌شود (کلید `:type :record،`)، تا شمار کلیدها دو برابر نشود.
+- **`RecordRelations::displayOptions`:** پارامتر سوم `$chosenPhrase`، به جای `str_replace('انتخاب‌شده', 'زیر', …)` که ترجمه‌پذیر نبود.
+- **داده می‌ماند:** مقایسۀ `credit_name` با «فهرست …» و «همان نسخه»، و شمارۀ نسخه و نام کتابخانه (رقمشان دست نمی‌خورد).
