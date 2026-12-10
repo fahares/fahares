@@ -35,9 +35,9 @@
 @if($type && ! $user)
     <a href="{{ route('desk.add', ['type' => $type, 'id' => $record->getKey(), 'page' => $page ?: null]) }}" rel="nofollow"
        {{ $attributes->merge(['class' => 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition']) }}
-       title="برای نشان‌گذاری وارد شوید" data-bookmark>
+       title="{{ __('برای نشان‌گذاری وارد شوید') }}" data-bookmark>
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/></svg>
-        <span>نشان بگذار</span>
+        <span>{{ __('نشان بگذار') }}</span>
     </a>
     @if(in_array($type, \App\Models\ReadingItem::TYPES, true))
         <x-text-notes :record="$record" :page="$page" :type="$type" />
@@ -71,27 +71,27 @@
                         const b = await this.send(@js(route('desk.bookmarks.store')), 'POST', { type: @js($type), id: @js($record->getKey()), page: @js($page ?: null) });
                         Object.assign(this, { on: true, id: b.id, status: b.status ?? '' });
                     }
-                } catch (e) { alert('نشان ذخیره نشد؛ دوباره بکوشید.'); }
+                } catch (e) { alert('{{ __('نشان ذخیره نشد؛ دوباره بکوشید.') }}'); }
                 this.busy = false;
             },
             async follow() {
                 const f = await this.send(@js(route('desk.follows.toggle')), 'POST', { type: @js($followType), id: @js($record->getKey()) }).catch(() => null);
-                if (f) this.following = f.on; else alert('ذخیره نشد؛ دوباره بکوشید.');
+                if (f) this.following = f.on; else alert('{{ __('ذخیره نشد؛ دوباره بکوشید.') }}');
             },
             async queue() {
                 const r = await this.send(@js(route('desk.reading.toggle')), 'POST', { type: @js($type), id: @js($record->getKey()), page: @js($page ?: null) }).catch(() => null);
-                if (! r) return alert('ذخیره نشد؛ دوباره بکوشید.');
-                Object.assign(this, { queued: r.queued, queueId: r.id ?? null, queueNote: r.queued ? 'به صف خواندن افزوده شد.' : 'از صف خواندن برداشته شد.' });
+                if (! r) return alert('{{ __('ذخیره نشد؛ دوباره بکوشید.') }}');
+                Object.assign(this, { queued: r.queued, queueId: r.id ?? null, queueNote: r.queued ? '{{ __('به صف خواندن افزوده شد.') }}' : '{{ __('از صف خواندن برداشته شد.') }}' });
             },
             async queueFollowing() {
                 const r = await this.send(@js(route('desk.reading.following')), 'POST', { id: @js($record->getKey()), page: @js($page ?: null), count: 10 }).catch(() => null);
-                if (r) this.queueNote = r.added ? r.added.toLocaleString('fa-IR') + ' صفحۀ بعد به صف افزوده شد.' : 'صفحۀ دیگری در این جلد نیست.';
+                if (r) this.queueNote = r.added ? '{{ __(':count صفحۀ بعد به صف افزوده شد.') }}'.replace(':count', r.added.toLocaleString('fa-IR')) : '{{ __('صفحۀ دیگری در این جلد نیست.') }}';
             },
             async readNext() {
                 const r = await this.send(@js(url('/my/desk/reading')) + '/' + this.queueId + '/read', 'POST').catch(() => null);
-                if (! r) return alert('ذخیره نشد؛ دوباره بکوشید.');
+                if (! r) return alert('{{ __('ذخیره نشد؛ دوباره بکوشید.') }}');
                 this.queued = false;
-                if (r.next) location.href = r.next; else { this.queueNote = 'صف خواندن تمام شد.'; this.queueOpen = true; }
+                if (r.next) location.href = r.next; else { this.queueNote = '{{ __('صف خواندن تمام شد.') }}'; this.queueOpen = true; }
             },
             async setStatus(value) {
                 const b = await this.send(@js(url('/my/desk/bookmarks')) + '/' + this.id, 'PATCH', { status: value === this.status ? null : value }).catch(() => null);
@@ -101,62 +101,62 @@
         <button type="button" @click="toggle()" :disabled="busy" :aria-pressed="on.toString()"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs transition disabled:opacity-60"
                 :class="on ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:border-gold hover:text-cinnabar'"
-                :title="on ? 'برداشتن نشان از میز کار' : 'افزودن به میز کار'">
+                :title="on ? '{{ __('برداشتن نشان از میز کار') }}' : '{{ __('افزودن به میز کار') }}'">
             <svg class="w-3.5 h-3.5" :fill="on ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/></svg>
-            <span x-text="on ? 'نشان‌شده' : 'نشان بگذار'">{{ $mark ? 'نشان‌شده' : 'نشان بگذار' }}</span>
+            <span x-text="on ? '{{ __('نشان‌شده') }}' : '{{ __('نشان بگذار') }}'">{{ __($mark ? 'نشان‌شده' : 'نشان بگذار') }}</span>
         </button>
         <button type="button" x-show="on" x-cloak @click="open = ! open" class="px-2 py-1 rounded-full text-[11px] text-muted hover:text-cinnabar transition"
-                :class="status && 'text-ink font-bold'" title="وضعیت و پروژه‌های این نشان" data-bookmark-details>
-            <span x-text="status ? statuses[status] : 'وضعیت و پروژه'"></span>
+                :class="status && 'text-ink font-bold'" title="{{ __('وضعیت و پروژه‌های این نشان') }}" data-bookmark-details>
+            <span x-text="status ? statuses[status] : '{{ __('وضعیت و پروژه') }}'"></span>
         </button>
         <button type="button" @click="$dispatch('quick-note')" data-note-button
                 class="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-xs transition border-line-strong text-muted hover:border-gold hover:text-cinnabar"
-                :class="notes && 'text-ink'" title="یادداشت روی همین صفحه (کلید n)">
+                :class="notes && 'text-ink'" title="{{ __('یادداشت روی همین صفحه (کلید n)') }}">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/></svg>
-            <span>یادداشت<template x-if="notes"><span x-text="' ' + notes.toLocaleString('fa-IR')"></span></template></span>
+            <span>{{ __('یادداشت') }}<template x-if="notes"><span x-text="' ' + notes.toLocaleString('fa-IR')"></span></template></span>
         </button>
         @if($readable)
             <span class="relative inline-flex items-center gap-1" @click.outside="queueOpen = false" data-reading>
                 <button type="button" x-show="queued" x-cloak @click="readNext()" data-reading-next
                         class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-gold bg-gold/10 text-xs font-bold text-cinnabar hover:bg-gold/20 transition"
-                        title="این را خوانده‌ام؛ برو به بعدی در صف خواندن">خواندم، بعدی ←</button>
+                        title="{{ __('این را خوانده‌ام؛ برو به بعدی در صف خواندن') }}">{{ __('خواندم، بعدی ←') }}</button>
                 <button type="button" @click="queueOpen = ! queueOpen; queueNote = ''" data-reading-menu
                         class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition"
-                        :class="queued && 'text-ink'" title="صف خواندن صفحه‌ها و مدخل‌های منابع">
+                        :class="queued && 'text-ink'" title="{{ __('صف خواندن صفحه‌ها و مدخل‌های منابع') }}">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h7m9-3l-3 3-2-2"/></svg>
-                    <span>صف خواندن</span>
+                    <span>{{ __('صف خواندن') }}</span>
                 </button>
                 <div x-show="queueOpen" x-cloak x-transition class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-60 p-2 rounded-xl border border-line-strong bg-surface shadow-xl text-right text-xs space-y-1">
                     <button type="button" @click="queue()" class="block w-full text-right px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar"
-                            x-text="queued ? 'برداشتن از صف خواندن' : 'افزودن به صف خواندن'"></button>
+                            x-text="queued ? '{{ __('برداشتن از صف خواندن') }}' : '{{ __('افزودن به صف خواندن') }}'"></button>
                     @if($type === 'source-page')
-                        <button type="button" @click="queueFollowing()" class="block w-full text-right px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar">افزودن ۱۰ صفحۀ بعد این جلد</button>
+                        <button type="button" @click="queueFollowing()" class="block w-full text-right px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar">{{ __('افزودن ۱۰ صفحۀ بعد این جلد') }}</button>
                     @endif
                     <p x-show="queueNote" x-text="queueNote" class="px-2 py-1 text-emerald-700"></p>
-                    <a href="{{ route('desk', ['tab' => 'reading']) }}" class="block px-2 py-1.5 rounded text-muted hover:bg-paper hover:text-cinnabar">صف خواندن در میز کار ←</a>
+                    <a href="{{ route('desk', ['tab' => 'reading']) }}" class="block px-2 py-1.5 rounded text-muted hover:bg-paper hover:text-cinnabar">{{ __('صف خواندن در میز کار ←') }}</a>
                 </div>
             </span>
         @endif
         @if($type === 'manuscript')
             <a href="{{ route('compare', ['ms' => $record->getKey()]) }}" data-compare-button
                class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition"
-               title="مقایسۀ این نسخه با نسخه‌های دیگر همین اثر، در ستون‌ها">
+               title="{{ __('مقایسۀ این نسخه با نسخه‌های دیگر همین اثر، در ستون‌ها') }}">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 4v16M15 4v16M4 4h16v16H4z"/></svg>
-                <span>مقایسه</span>
+                <span>{{ __('مقایسه') }}</span>
             </a>
         @endif
         @if($followType)
             <button type="button" @click="follow()" :aria-pressed="following.toString()" data-follow-button
                     class="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-xs transition"
                     :class="following ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:border-gold hover:text-cinnabar'"
-                    :title="following ? 'دنبال نکردن' : 'نسخه‌ها و آثار تازه و ویرایش‌هایش را خبرم کن'">
+                    :title="following ? '{{ __('دنبال نکردن') }}' : '{{ __('نسخه‌ها و آثار تازه و ویرایش‌هایش را خبرم کن') }}'">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                <span x-text="following ? 'دنبال می‌کنید' : 'دنبال کن'">{{ $follow ? 'دنبال می‌کنید' : 'دنبال کن' }}</span>
+                <span x-text="following ? '{{ __('دنبال می‌کنید') }}' : '{{ __('دنبال کن') }}'">{{ __($follow ? 'دنبال می‌کنید' : 'دنبال کن') }}</span>
             </button>
         @endif
         <div x-show="open" x-cloak x-transition @click.outside="open = false" @keydown.escape.window="open = false"
              class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-72 p-3 rounded-xl border border-line-strong bg-surface shadow-xl text-right space-y-2">
-            <p class="text-[11px] text-muted">وضعیت</p>
+            <p class="text-[11px] text-muted">{{ __('وضعیت') }}</p>
             <div class="flex flex-wrap gap-1">
                 <template x-for="(label, key) in statuses" :key="key">
                     <button type="button" @click="setStatus(key)" x-text="label"
@@ -165,7 +165,7 @@
                 </template>
             </div>
             <template x-if="open && id"><x-project-picker kind="bookmark" id-expr="id" /></template>
-            <a href="{{ route('desk', ['tab' => 'projects']) }}" class="block text-[11px] text-muted hover:text-cinnabar">پروژه‌ها در میز کار ←</a>
+            <a href="{{ route('desk', ['tab' => 'projects']) }}" class="block text-[11px] text-muted hover:text-cinnabar">{{ __('پروژه‌ها در میز کار ←') }}</a>
         </div>
     </div>
     @if($readable)

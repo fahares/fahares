@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'پیام‌ها | فهارس')
+@section('title', __('پیام‌ها | فهارس'))
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4">
     <div>
-        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">پیام‌ها</h1>
-        <p class="mt-1 text-xs text-muted">پرسش‌های داوران دربارۀ پیشنهادهای شما و پیام‌های مدیریت فهارس. به هر پیام همین‌جا، یا با پاسخ به ایمیل آن، پاسخ دهید.</p>
+        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ __('پیام‌ها') }}</h1>
+        <p class="mt-1 text-xs text-muted">{{ __('پرسش‌های داوران دربارۀ پیشنهادهای شما و پیام‌های مدیریت فهارس. به هر پیام همین‌جا، یا با پاسخ به ایمیل آن، پاسخ دهید.') }}</p>
     </div>
 
     @forelse($threads as $t)
@@ -22,13 +22,13 @@
                 </h2>
                 <span class="shrink-0 text-[11px] text-muted">@jdate($t->last_message_at, 'long_time')</span>
             </div>
-            <p class="mt-1 text-[11px] text-muted">{{ $t->staffLabel() }}@if($waiting) · <b class="text-amber-800 dark:text-amber-300">منتظر پاسخ شما</b>@endif</p>
+            <p class="mt-1 text-[11px] text-muted">{{ $t->staffLabel() }}@if($waiting) · <b class="text-amber-800 dark:text-amber-300">{{ __('منتظر پاسخ شما') }}</b>@endif</p>
             @if($last)
-                <p class="mt-2 text-xs text-ink/80 leading-relaxed break-words">{{ $last->is_staff ? '' : 'شما: ' }}{{ \Illuminate\Support\Str::limit($last->body, 200) }}</p>
+                <p class="mt-2 text-xs text-ink/80 leading-relaxed break-words">{{ $last->is_staff ? '' : __('شما:') . ' ' }}{{ \Illuminate\Support\Str::limit($last->body, 200) }}</p>
             @endif
         </a>
     @empty
-        <div class="p-8 rounded-sm bg-surface border border-line text-center text-sm text-muted">پیامی ندارید.</div>
+        <div class="p-8 rounded-sm bg-surface border border-line text-center text-sm text-muted">{{ __('پیامی ندارید.') }}</div>
     @endforelse
 
     {{ $threads->links() }}

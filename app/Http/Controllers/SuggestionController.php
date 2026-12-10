@@ -34,7 +34,7 @@ class SuggestionController extends Controller
 
         $record = SuggestionRegistry::modelClass($validated['type'])::find($validated['id']);
         if (! $record) {
-            throw ValidationException::withMessages(['id' => 'رکورد مورد نظر پیدا نشد.']);
+            throw ValidationException::withMessages(['id' => __('رکورد مورد نظر پیدا نشد.')]);
         }
 
         if ($validated['kind'] === 'note') {
@@ -57,7 +57,7 @@ class SuggestionController extends Controller
 
         SuggestionNotifier::submitted($suggestion);
 
-        $message = 'پیشنهاد شما ثبت شد و پس از بررسی هیئت علمی اعمال خواهد شد. سپاس از همراهی‌تان.';
+        $message = __('پیشنهاد شما ثبت شد و پس از بررسی هیئت علمی اعمال خواهد شد. سپاس از همراهی‌تان.');
 
         return $request->expectsJson()
             ? response()->json(['message' => $message])
@@ -73,7 +73,7 @@ class SuggestionController extends Controller
         $user = $request->user();
         $files = SuggestionInput::noteTakesFiles($validated['field_name'] ?? null) ? $request->file('files', []) : [];
         if ($files && ! $request->boolean('rights_confirmed')) {
-            throw ValidationException::withMessages(['rights_confirmed' => 'تأیید کنید که تصویر را خودتان تهیه کرده‌اید یا اجازۀ انتشار آن را دارید.']);
+            throw ValidationException::withMessages(['rights_confirmed' => __('تأیید کنید که تصویر را خودتان تهیه کرده‌اید یا اجازۀ انتشار آن را دارید.')]);
         }
         $columns = SuggestionInput::noteColumns($record, $validated, (bool) $files);
 
@@ -92,7 +92,7 @@ class SuggestionController extends Controller
 
         SuggestionNotifier::submitted($suggestion);
 
-        $message = 'یادداشت شما ثبت شد و پس از بررسی هیئت علمی در صفحه منتشر می‌شود. سپاس از همراهی‌تان.';
+        $message = __('یادداشت شما ثبت شد و پس از بررسی هیئت علمی در صفحه منتشر می‌شود. سپاس از همراهی‌تان.');
 
         return $request->expectsJson() ? response()->json(['message' => $message]) : back()->with('success', $message);
     }

@@ -44,12 +44,12 @@ class GoogleController extends Controller
         } catch (Throwable $e) {
             Log::warning('Google sign-in failed: ' . $e->getMessage());
 
-            return redirect()->route('login')->with('warning', 'ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.');
+            return redirect()->route('login')->with('warning', __('ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.'));
         }
 
         $email = mb_strtolower(trim((string) $google->getEmail()));
         if ($email === '' || ($google->user['email_verified'] ?? true) === false) {
-            return redirect()->route('login')->with('warning', 'حساب گوگل شما ایمیل تأییدشده ندارد.');
+            return redirect()->route('login')->with('warning', __('حساب گوگل شما ایمیل تأییدشده ندارد.'));
         }
 
         $user = User::where('google_id', $google->getId())->first()
@@ -92,7 +92,7 @@ class GoogleController extends Controller
             return redirect()->route('account.complete');
         }
 
-        $welcome = $created ? "حساب شما با گوگل ساخته شد. {$user->name}، به فهارس خوش آمدید." : "{$user->name}، خوش آمدید.";
+        $welcome = $created ? __('حساب شما با گوگل ساخته شد. :name، به فهارس خوش آمدید.', ['name' => $user->name]) : __(':name، خوش آمدید.', ['name' => $user->name]);
 
         return redirect()->intended($user->canAccessAdmin() ? route('admin.dashboard') : route('home'))
             ->with('success', trim($welcome . ' ' . GuestSuggestionLinker::message($linked)));
