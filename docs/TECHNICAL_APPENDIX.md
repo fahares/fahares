@@ -18009,3 +18009,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - تکۀ پس از بُرش `work` همان نشان را می‌گیرد.
 - **آزمون:** `SourcePageViewTest::test_a_marked_line_leaves_its_citations_out_of_the_mark`.
 
+### گام ۱۴.۶۱۸: `volume_map` برای هر نام
+- **کد:**
+  - `BibliographyLinks::link` نقشه‌ای را که کلیدهایش نام است (نه شمارۀ جلد) با `mapOfName()` برمی‌گزیند. آن تابع نامی را می‌جوید که آخر از همه پیش از عدد، در `self::$gap` آمده است. هم نام و هم آن متن با `tightKey` سنجیده می‌شوند.
+  - اگر هیچ نامی پیدا نشود، چیزی خوانده نمی‌شود.
+- **داده:** [citation_forms_fuqaha_tabaqat_step14_618.php](../database/data/citation_forms_fuqaha_tabaqat_step14_618.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_volume_map_is_chosen_by_the_name_before_the_pair`.
+
