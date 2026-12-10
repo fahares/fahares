@@ -18144,6 +18144,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۴۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception». سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از نشاشیبی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-meyli.json`.
 
+- **اجرای تولید (۱۹ آذر ۱۴۰۵، میلی تا هرر):** پشتیبان `~/backups/before_step14_616_vhmml_20261210_2313.sql.gz` روی fahares-server است: ۴۸۰٬۷۰۱٬۹۸۹ بایت، md5 `e475b902a1b36726d0b3ad6b5de25901`، با ۹۴ جدول و «Dump completed».
+  - زمان‌ها: `meyli` ۲۳:۱۶ تا ۲۳:۲۰، `gaza` تا ۲۳:۲۳، `uzbak` تا ۲۳:۲۵، `travnik` تا ۲۳:۲۸، `leiden` تا ۲۳:۳۰ و `harar` ۲۳:۳۱ تا ۲۳:۴۰. همه exit 0 دادند.
+  - شمارها: آثار ۹۲٬۰۲۲ و کتابخانه‌ها ۴۴۸.
+
 ### گام ۱۴.۶۱۷: vHMML، جامع عمری کبیر غزه
 - **کتابخانه:** repository 1012، `gaza`، با نام «کتابخانۀ جامع عمری کبیر» در غزه، فلسطین (`ps-gaza-great-umari-mosque`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `gaza` را هم دارد.
 - **`latin-titles-gaza-fa.tsv`:** ۱۱ ردیف، همه توصیف.
@@ -18213,24 +18217,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
 - **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
 
-### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
-
-- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
-- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
-- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
-- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
-- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
-- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
-- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
-- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
-
-### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
-- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
-- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
-- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
-- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
-- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
-
 ### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
 - **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
 - **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
@@ -18281,6 +18267,26 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۲۸: ارجاع طبقات به خودش
 - **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
 - **کد:** کد تازه‌ای ندارد.
+
+### گام ۱۴.۶۲۹: vHMML، کتابخانۀ مرکز، کارنتور
+- **کتابخانه:** repository 1870، `markaz`، با نام «کتابخانۀ مرکزی اسلامی مرکز» در کارنتور، هند (`in-karanthur-markaz-library`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `markaz` را هم دارد.
+- **`latin-titles-markaz-fa.tsv`:** ۴۶ ردیف، همه توصیف. سه ردیف نام مؤلف هم دارند (بغوی، صفی انصاری و یافعی).
+- **تطبیق:**
+  - ۸۹ نسخه موجود: ۶۲ با کلید Fihrist، ۱۵ با عنوان و مؤلف، ۹ دستی و ۳ با روش‌های دیگر.
+  - ۱۲۵ نسخه تازه.
+- **`overrides-markaz.tsv` (۱۱ تصمیم):** «کتاب الیاء» ابن عربی تازه ماند، و به «کتاب الباء» او نپیوست.
+- **تمرین:**
+  - `--undo` آثار را از ۹۲٬۱۳۸ به ۹۲٬۰۲۲ و کتابخانه‌ها را از ۴۴۹ به ۴۴۸ برگرداند. ورود دوباره یکسان بود.
+  - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از هرر: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-markaz.json`.
+
+### گام ۱۴.۶۳۰: vHMML، سعیدآباد، بیت الحکمه و عیون علی التراث
+- **کتابخانه‌ها:** این سه کتابخانه در پایان `LIBRARIES` و `order` آمدند، و `later_titles` اکنون آن‌ها را هم دارد. هر کدام پس از ورود و `export_site.sh` کتابخانۀ پیشین ساخته شد.
+  - repository 2034، `saeedabad`، `pk-saeedabad-maktaba-aliya-ilmiya`: ۸۳ نسخه. ۲ ردیف عنوان و ۹ تصمیم دارد. `--undo` آثار را از ۹۲٬۱۸۲ به ۹۲٬۱۳۸ برگرداند.
+  - repository 1679، `hikmah`، `pk-karachi-bait-al-hikmah`: ۳۴ نسخه. ۲ ردیف عنوان و ۲ تصمیم دارد. `--undo` آثار را از ۹۲٬۲۰۲ به ۹۲٬۱۸۲ برگرداند.
+  - repository 2022، `eyes`، `ps-gaza-eyes-on-heritage`: ۴۲ نسخه. ۲ ردیف عنوان دارد و تصمیمی ندارد (`overrides-eyes.tsv` تنها سرسطر دارد). `--undo` آثار را از ۹۲٬۲۲۹ به ۹۲٬۲۰۲ برگرداند.
+- **ابزار تمرین:** اسکریپت `rehearse.sh <name> <slug>` در scratchpad هر بار همان شش اجرا و وارسی صفحه‌ها را انجام داد.
+- **تولید:** پس از `markaz`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{saeedabad,hikmah,eyes}.json`.
 
 ### گام ۱۴.۶۳۱: `Contributions::withMergeLogs`، `merges:lost-values --queue` و `admin.person-reviews.unmerge`
 - **`Contributions::withMergeLogs`:** لاگ‌های `merge` رکورد را می‌خواند، به جز برگردانده‌شده‌ها، و لاگ‌های `update` که `new_values.merge_log_id` دارند. فرزندها از این‌ها ساخته می‌شوند:
