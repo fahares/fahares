@@ -18125,4 +18125,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - الگوی نام هم باید خط تیره را بپذیرد (`-?`)، چون عبارت ارجاع در `readProse` با همان الگو یافته می‌شود.
 - **داده:** [citation_forms_kalam_tehran_step14_625.php](../database/data/citation_forms_kalam_tehran_step14_625.php).
 - **آزمون:** `MajlisCatalogueCitationsTest::test_a_name_with_a_dash_in_it_is_read`.
-
