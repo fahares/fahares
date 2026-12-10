@@ -62,6 +62,8 @@
         'lookupUrl' => route('suggestions.lookup'),
         // Relations with options carry them: roles of people in the copy, or the kinds of relation between records
         'relations' => SuggestionRegistry::relationChoices($type),
+        // ...gathered in the window's cards, which «مشارکت در این صفحه» offers first (step 14.603)
+        'cards' => $cards = \App\Suggestions\ContributeChoices::cards($type),
         // this record's name, for a relation's wording once the other record is chosen (step 14.290)
         'recordLabel' => in_array(SuggestionRegistry::typeKey($type), ['work', 'manuscript'], true) ? SuggestionRegistry::describe($record)['label'] : null,
         'csrf' => csrf_token(),
@@ -247,7 +249,7 @@
             class="bg-surface w-full max-w-xl rounded-sm border border-gold shadow-2xl text-right max-h-[92vh] overflow-y-auto text-sm text-ink">
 
             <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 sm:px-7 pt-5 pb-3 bg-surface border-b border-line">
-                <p id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? '{{ __('ویرایش پیشنهاد') }} #' + (editing ? editing.id : editedId) : title) : ''"></p>
+                <p id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? '{{ __('ویرایش پیشنهاد') }} #' + (editing ? editing.id : editedId) : (mode === 'choose' ? '{{ __('چه می‌خواهید بگویید؟') }}' : (mode === 'general' ? '{{ __('پیشنهاد دربارۀ این صفحه') }}' : (mode === 'note' ? '{{ __('افزودن یادداشت یا منبع') }}' : title)))) : ''"></p>
                 <button type="button" @click="close()" class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-sm text-muted hover:text-ink hover:bg-paper text-lg cursor-pointer" aria-label="{{ __('بستن') }}">✕</button>
             </div>
             <div class="px-5 sm:px-7 py-5">
@@ -269,7 +271,32 @@
                 </div>
             </template>
 
-            <template x-if="!done">
+            <!-- «چه می‌خواهید بگویید؟»: the window's first step (step 14.603) -->
+            <template x-if="!done && mode === 'choose'">
+                <div class="space-y-5" data-contribute-choices>
+                    <div class="grid gap-2">
+                        <x-suggest.choice key="field" icon="field" :main="true" :title="__('یک مقدار غلط است یا جا افتاده')"
+                            :example="__('تاریخ، نام، شماره…؛ ✎ کنار همان را می‌زنید')" />
+                        @if($config['noteTypes'])
+                            <x-suggest.choice key="note" icon="note" :main="true" :title="__('چیزی می‌دانم که در صفحه نیست')"
+                                :example="\App\Suggestions\ContributeChoices::noteExample($type)" />
+                        @endif
+                    </div>
+                    @if($cards)
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-muted">{{ \App\Suggestions\ContributeChoices::heading($type) }}</p>
+                            <div class="grid sm:grid-cols-2 gap-2">
+                                @foreach($cards as $card)
+                                    <x-suggest.choice :key="$card['key']" :icon="$card['icon']" :title="$card['title']" :example="$card['example']" />
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                    <x-suggest.choice key="free" icon="more" :other="true" :title="__('چیز دیگری')" :example="__('هر نکته‌ای که در گزینه‌های بالا نمی‌گنجد')" />
+                </div>
+            </template>
+
+            <template x-if="!done && mode !== 'choose'">
                 <form @submit.prevent="submit()" @input="saveDraft()" @change="saveDraft()" class="space-y-5">
 
                     <!-- Editing one of the user's own suggestions (backlog item 33) -->
@@ -283,19 +310,42 @@
                         </div>
                     </template>
 
+                    <!-- The choice this form answers (step 14.603); a card with more than one relation asks which -->
+                    <template x-if="mode === 'general' || mode === 'note'">
+                        <div class="space-y-3" data-chosen-card>
+                            <button type="button" x-show="!editing" @click="backToChoices()" class="text-[13px] font-bold text-cinnabar hover:underline cursor-pointer" data-back-to-choices>→ {{ __('گزینۀ دیگری') }}</button>
+                            @php
+                                $chosen = [['key' => 'note', 'icon' => 'note', 'title' => __('چیزی می‌دانم که در صفحه نیست')], ['key' => 'free', 'icon' => 'more', 'title' => __('چیز دیگری')], ...$cards];
+                            @endphp
+                            @foreach($chosen as $card)
+                                <template x-if="cardKey === @js($card['key'])">
+                                    <div class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-amber-50/70 dark:bg-amber-950/30">
+                                        <span class="shrink-0 w-8 h-8 rounded-sm bg-white dark:bg-paper text-cinnabar inline-flex items-center justify-center"><x-suggest.icon :name="$card['icon']" /></span>
+                                        <span class="font-bold text-ink leading-relaxed">{{ $card['title'] }}</span>
+                                    </div>
+                                </template>
+                            @endforeach
+                            <template x-if="card && card.relations.length > 1">
+                                <fieldset class="space-y-1.5">
+                                    <legend class="{{ $labelClass }} mb-1.5">{{ __('کدام درست است؟') }}</legend>
+                                    <div class="grid sm:grid-cols-2 gap-2">
+                                        <template x-for="r in card.relations" :key="r.key">
+                                            <label class="flex items-start gap-2 px-3 py-2 rounded-sm border cursor-pointer transition leading-relaxed"
+                                                :class="relationKey === r.key ? 'border-cinnabar bg-cinnabar/5 text-ink font-bold' : 'border-line-strong hover:border-gold'">
+                                                <input type="radio" name="relation" :value="r.key" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar focus:ring-cinnabar">
+                                                <span x-text="r.label"></span>
+                                            </label>
+                                        </template>
+                                    </div>
+                                </fieldset>
+                            </template>
+                        </div>
+                    </template>
+
                     <template x-if="mode === 'general'">
                         <div class="space-y-3">
-                            <template x-if="config.relations.length">
-                                <div class="space-y-1.5">
-                                    <span class="block text-[13px] font-bold text-ink">{{ __('نوع پیشنهاد:') }}</span>
-                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" value="" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> {{ __('توضیح آزاد') }}</label>
-                                    <template x-for="r in config.relations" :key="r.key">
-                                        <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="r.key" x-model="relationKey" @change="chooseRelation()" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> <span x-text="r.label"></span></label>
-                                    </template>
-                                </div>
-                            </template>
                             <p x-show="!relationKey" class="text-xs text-muted leading-relaxed">
-                                {{ __('هر نکته‌ای که در فیلدهای این صفحه نمی‌گنجد اینجا بنویسید. مثلاً: «این کاتب همان کسی است که در صفحۀ فلان آمده» یا «این دو کتابخانه یکی‌اند».') }}
+                                {{ __('هر نکته‌ای که در گزینه‌های دیگر نمی‌گنجد اینجا بنویسید.') }}
                             </p>
 
                             <!-- A person connected with the copy: role, then a person from the list or a name -->
@@ -314,7 +364,7 @@
                             <template x-if="relation && relation.target">
                                 <div class="space-y-1 relative">
                                     <label class="block text-[13px] font-bold text-ink"
-                                        x-text="relation.target === 'cataloger' ? '{{ __('فهرست‌نگار (اگر در فهارس ثبت شده است):') }}' : relation.apply === 'relocate' ? '{{ __('کتابخانۀ تازه (اگر کتابخانه عوض شده است):') }}' : relation.target === 'library' ? '{{ __('کتابخانۀ مقصد:') }}' : (relation.target_optional ? '{{ __('شخص (اگر در فهارس ثبت شده است):') }}' : (relation.target === 'work' ? '{{ __('اثر مقصد:') }}' : (relation.target === 'person' ? '{{ __('شخص مقصد:') }}' : '{{ __('نسخۀ مقصد:') }}')))"></label>
+                                        x-text="relation.target === 'cataloger' ? '{{ __('فهرست‌نگار (اگر در فهارس ثبت شده است):') }}' : relation.apply === 'relocate' ? '{{ __('کتابخانۀ تازه (اگر کتابخانه عوض شده است):') }}' : relation.target === 'library' ? '{{ __('آن کتابخانۀ دیگر:') }}' : (relation.target_optional ? '{{ __('شخص (اگر در فهارس ثبت شده است):') }}' : (relation.target === 'work' ? '{{ __('آن اثر دیگر:') }}' : (relation.target === 'person' ? '{{ __('آن شخص در فهارس:') }}' : '{{ __('آن نسخۀ دیگر:') }}')))"></label>
                                     <input type="text" x-model="targetQuery" @input="searchTargets()" autocomplete="off" class="{{ $inputClass }}"
                                         :placeholder="relation.target === 'cataloger' ? '{{ __('نام فهرست‌نگار را بنویسید یا پیوند صفحه‌اش در فهارس را بچسبانید') }}' : relation.target === 'manuscript' ? '{{ __('پیوند یا شناسۀ نسخه در فهارس، مثلاً fahares.net/m/1234') }}' : (relation.target === 'library' ? '{{ __('نام کتابخانه یا شهر را بنویسید') }}' : '{{ __('عنوان یا نام را بنویسید، یا پیوند فهارس را بچسبانید') }}')">
                                     <ul x-show="targetResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
@@ -409,10 +459,15 @@
                     <template x-if="mode === 'note'">
                         <div class="space-y-3">
                             <div class="space-y-1.5">
-                                <span class="block text-[13px] font-bold text-ink">{{ __('نوع یادداشت:') }}</span>
-                                <template x-for="t in Object.values(config.noteTypes)" :key="t.key">
-                                    <label class="flex items-start gap-2 leading-relaxed cursor-pointer"><input type="radio" :value="t.key" x-model="noteType" :disabled="Boolean(editing)" class="mt-1 text-cinnabar"> <span x-text="t.label"></span></label>
-                                </template>
+                                <span class="block text-[13px] font-bold text-ink">{{ __('چه چیزی؟') }}</span>
+                                <div class="flex flex-wrap gap-1.5" data-note-types>
+                                    <template x-for="t in Object.values(config.noteTypes)" :key="t.key">
+                                        <label class="px-3 py-1 rounded-full border text-[13px] leading-relaxed transition"
+                                            :class="[noteType === t.key ? 'border-cinnabar bg-cinnabar/5 text-cinnabar font-bold' : 'border-line-strong hover:border-gold', editing ? 'cursor-default' : 'cursor-pointer']">
+                                            <input type="radio" name="note_type" :value="t.key" x-model="noteType" :disabled="Boolean(editing)" class="sr-only"> <span x-text="t.label"></span>
+                                        </label>
+                                    </template>
+                                </div>
                                 <p class="text-xs text-muted leading-relaxed" x-text="noteDef.hint"></p>
                             </div>
                             <template x-for="f in noteDef.fields" :key="noteType + f">
@@ -464,7 +519,7 @@
                     <!-- Suggested value, by input type -->
                     <div class="space-y-1" x-show="!picking || field.name">
                         <label class="block text-[13px] font-bold text-ink"
-                            x-text="mode === 'general' ? (relation && relation.needs_text ? (relation.apply === 'rename_library' ? '{{ __('نام تازۀ کتابخانه:') }}' : (relation.apply === 'split' ? '{{ __('کدام نسخه‌ها یا آثار از رکورد دیگری‌اند، و آن رکورد چیست؟') }}' : (relation.apply === 'person_period' ? '{{ __('کجا، از کی تا کی، و به استناد کدام مأخذ؟') }}' : (relation.apply === 'text_relation' ? '{{ __('عنوان و پدیدآور آن اثر (مثلاً «شرح الکافیة؛ قمولی، احمد بن محمد»):') }}' : '{{ __('نام دیگر:') }}')))) : (relation && relation.apply === 'person_role' ? '{{ __('توضیح (اختیاری؛ مثلاً «مهر بیضی به تاریخ ۱۲۴۰ق در برگ نخست»):') }}' : (relationKey ? '{{ __('توضیح (اختیاری):') }}' : '{{ __('شرح پیشنهاد:') }}'))) : (field.adds ? field.adds : '{{ __('مقدار درست:') }}')"></label>
+                            x-text="mode === 'general' ? (relation && relation.needs_text ? (relation.apply === 'rename_library' ? '{{ __('نام تازۀ کتابخانه:') }}' : (relation.apply === 'split' ? '{{ __('کدام نسخه‌ها یا آثار از رکورد دیگری‌اند، و آن رکورد چیست؟') }}' : (relation.apply === 'person_period' ? '{{ __('کجا، از کی تا کی، و به استناد کدام مأخذ؟') }}' : (relation.apply === 'text_relation' ? '{{ __('عنوان و پدیدآور آن اثر (مثلاً «شرح الکافیة؛ قمولی، احمد بن محمد»):') }}' : '{{ __('نام دیگر:') }}')))) : (relation && relation.apply === 'person_role' ? '{{ __('توضیح (اختیاری؛ مثلاً «مهر بیضی به تاریخ ۱۲۴۰ق در برگ نخست»):') }}' : (relationKey ? '{{ __('توضیح (اختیاری):') }}' : '{{ __('چه چیزی را باید بدانیم؟') }}'))) : (field.adds ? field.adds : '{{ __('مقدار درست:') }}')"></label>
 
                         <template x-if="mode === 'general' || ['textarea', 'quote', 'list'].includes(field.input)">
                             <textarea x-model="value" :rows="relationKey ? 2 : 5" :required="!relationKey || Boolean(relation && relation.needs_text)" class="{{ $inputClass }}"

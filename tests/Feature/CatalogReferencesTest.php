@@ -717,7 +717,7 @@ class CatalogReferencesTest extends TestCase
         foreach ([null, $user] as $viewer) {
             $viewer ? $this->actingAs($viewer) : auth()->logout();
             $this->get(route('manuscripts.show', $ms))->assertOk()->assertSee('گزارش نشانی نادرست')
-                ->assertDontSee('درست است')->assertDontSee('نادرست است')->assertDontSee($verify)->assertDontSee('data-machine-review', false);
+                ->assertDontSee('>درست است<', false)->assertDontSee('>نادرست است<', false)->assertDontSee($verify)->assertDontSee('data-machine-review', false);
         }
         auth()->logout();
         $this->postJson($verify)->assertUnauthorized();
@@ -728,7 +728,7 @@ class CatalogReferencesTest extends TestCase
 
         // Reviewers get both buttons on both badges (the sidebar card and the printed text), keyed to the elements a rejection hides
         $html = $this->actingAs($admin)->get(route('manuscripts.show', $ms))->assertOk()
-            ->assertSeeInOrder(['درست است', 'نادرست است', 'گزارش نشانی نادرست'])->assertSee('data-machine-review-toast', false)->getContent();
+            ->assertSeeInOrder(['>درست است<', '>نادرست است<', 'گزارش نشانی نادرست'], false)->assertSee('data-machine-review-toast', false)->getContent();
         $this->assertSame(2, substr_count($html, 'data-machine-badge="source-entry-' . $ref->id . '"'));
         $this->assertSame(2, substr_count($html, 'data-machine-item="source-entry-' . $ref->id . '"'));
         $this->assertStringContainsString($verify, str_replace('\\', '', $html)); // inside @js(), with its slashes escaped
@@ -741,7 +741,8 @@ class CatalogReferencesTest extends TestCase
         $this->assertSame([SourceEntry::STATUS_VERIFIED, $admin->id], [$ref->fresh()->status, $ref->fresh()->reviewed_by]);
         $review = AuditLog::where('auditable_type', SourceEntry::class)->where('auditable_id', $ref->id)->where('action', SourceEntry::ACTION_REVIEW)->sole();
         $this->assertSame([$admin->id, SourceEntry::STATUS_UNVERIFIED, SourceEntry::STATUS_VERIFIED], [$review->user_id, $review->old_values['status'], $review->new_values['status']]);
-        $this->get(route('manuscripts.show', $ms))->assertDontSee('درست است')->assertSee('۶۰۷- دیوان قدسی');
+        // «کدام درست است؟» of the suggestion form is not the badge's button
+        $this->get(route('manuscripts.show', $ms))->assertDontSee('>درست است<', false)->assertSee('۶۰۷- دیوان قدسی');
 
         // «بازگردانی» needs the status the badge saw, and returns the reference to the queue
         $this->actingAs($admin)->postJson(route('admin.catalog-references.reopen', $ref), ['status' => 'unverified'])->assertStatus(422);
@@ -750,7 +751,7 @@ class CatalogReferencesTest extends TestCase
         $this->assertSame([SourceEntry::STATUS_UNVERIFIED, null, null], [$ref->fresh()->status, $ref->fresh()->reviewed_by, $ref->fresh()->reviewed_at]);
         $undo = AuditLog::where('auditable_id', $ref->id)->where('action', SourceEntry::ACTION_REOPEN)->sole();
         $this->assertSame([$review->id, SourceEntry::STATUS_VERIFIED], [$undo->old_values['rolled_back_log_id'], $undo->old_values['status']]);
-        $this->get(route('manuscripts.show', $ms))->assertSee('درست است');
+        $this->get(route('manuscripts.show', $ms))->assertSee('>درست است<', false);
 
         // A rejection hides the reference from the page; its undo is refused once another reviewer has reviewed it again
         $this->actingAs($admin)->postJson(route('admin.catalog-references.reject', $ref))->assertOk()->assertJson(['status' => SourceEntry::STATUS_REJECTED]);

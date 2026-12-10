@@ -17959,3 +17959,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`app.css`:** `html:not([lang="fa"]) [lang="fa"]` با Vazirmatn. در build کنونی `main` نیست و با انتشار ساخته می‌شود.
 - **وارسی:** صفحۀ `/ar/libraries` کپی محلی با CSS ساختۀ `main` در Chrome بی‌سر باز شد و متن رابط با Noto Sans Arabic آمد. نمونۀ شش فونت با همان Chrome گرفته و به کاربر تصویرش داده شد؛ صفحۀ منتشرشدۀ نمونه فونت‌های درونی‌اش را برای کاربر نشان نداد و علتش بررسی نشد.
 - **آزمون:** `test_an_arabic_page_has_the_arabic_interface_font`.
+### گام ۱۴.۶۰۳: `ContributeChoices` و حالت `choose` میز پیشنهاد
+- **`App\Suggestions\ContributeChoices`:**
+  - `cards($type)` کارت‌های «دربارۀ کل این …» را می‌سازد: `{key, icon, title, example, relations:[{key,label}]}`. کارت‌ها از `defined($type)` می‌آیند و با `SuggestionRegistry::relationChoices` پالوده می‌شوند. پیوندی که کارتی نامش را نبرده، کارت جدا با آیکن `more` و برچسب رجیستری می‌گیرد، تا هیچ پیوندی از دست نرود.
+  - `heading($type)` و `noteExample($type)` سرعنوان گروه و مثال کارت یادداشت‌اند.
+  - کارت‌های چندپیوندی: نسخه `scribe_is`+`scribe_also`، اثر `author_is`+`author_also`، `person_role`+`person_role_removed` و `work_relation`+`work_relation_text`، کتابخانه `duplicate`+`merged_into`، فهرست `cataloger_is`+`cataloger_also`.
+- **کامپوننت‌ها:** `<x-suggest.icon>` (نقشۀ نام به مسیر SVG) و `<x-suggest.choice>` (دکمۀ `pickCard(key)` با `data-choice`، در سه شکل `main`، `other` خط‌چین و عادی).
+- **`suggest-desk.js`:**
+  - رخداد `suggest-field` با `{choose:true}` حالت `choose` را باز می‌کند. پیش‌نویس این حالت ذخیره نمی‌شود.
+  - `pickCard`: کلید `field` پنجره را می‌بندد و `$store.suggest.on` را روشن می‌کند، `note` به حالت یادداشت می‌رود، `free` به general بی‌پیوند، و هر کلید دیگر general با همان پیوند.
+  - getterهای `cardKey` و `card` کارت سرِ فرم را برمی‌گزینند. `backToChoices()` پیش‌نویس را نگه می‌دارد و به `choose` برمی‌گردد.
+  - `basisOptions` برای متن آزاد هم داده می‌شود، و `submit()` آن را در متن آزاد الزامی نمی‌کند.
+- **`suggestToggle` (`app.js`):** حالت `menu` و `choose()` حذف شدند. `contribute()` اگر حالت ✎ روشن باشد آن را خاموش می‌کند، وگرنه `{choose:true}` می‌فرستد.
+- **`desk.blade.php`:** بلوک `data-contribute-choices`، بلوک `data-chosen-card` (پیوند `data-back-to-choices` و fieldset «کدام درست است؟»)، و دکمه‌های نوع یادداشت با `data-note-types`. فهرست رادیویی «نوع پیشنهاد:» حذف شد. برچسب‌های مقصد: «آن اثر دیگر:»، «آن نسخۀ دیگر:»، «آن کتابخانۀ دیگر:»، «آن شخص در فهارس:».
+- **ترجمه:** ۷۷ کلید تازه در `lang/ar.json`.
+- **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
+- **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).

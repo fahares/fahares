@@ -68,10 +68,12 @@ class SignedInSuggestionsTest extends TestCase
             ->assertSee('data-suggest-field="shelfmark"', false)
             ->assertSee('suggest-btn', false)
             ->assertSee('x-data="suggestToggle"', false)
-            // Step 14.156: one way in, with the three kinds of contribution; the general and note forms left the banner
+            // Step 14.156: one way in; step 14.603: it opens one window that asks what the reader wants to say, the
+            // three-item menu is gone
             ->assertSee('مشارکت در این صفحه')
-            ->assertSee('data-contribute-menu', false)
-            ->assertSeeInOrder(['اصلاح یک فیلد', 'پیشنهاد کلی', 'افزودن یادداشت یا منبع'])
+            ->assertDontSee('data-contribute-menu', false)
+            ->assertSee('data-contribute-choices', false)
+            ->assertSeeInOrder(['یک مقدار غلط است یا جا افتاده', 'چیزی می‌دانم که در صفحه نیست', 'دربارۀ کل این نسخه', 'در فهارس دو بار آمده است', 'چیز دیگری'])
             ->assertSee('هر جا ✎ می‌بینید')
             ->assertDontSee('نشانگر را روی هر فیلد ببرید');
     }
