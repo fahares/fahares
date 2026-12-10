@@ -17863,10 +17863,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
 
-### گام ۱۴.۶۰۰: کلیدهای سری فنخا
-- **داده:** [citation_forms_fankha_series_step14_600.php](../database/data/citation_forms_fankha_series_step14_600.php) ۱۵۸ کلید `series@city|library` (یا `city|library`) را به `line_library` شکل `page_text` فنخا برای ۲۲ فهرست می‌افزاید. اگر فنخا برای فهرستی شکل نداشته باشد، شکل تازه با نام‌های شکل‌های عمومی همان فهرست ساخته می‌شود (۷ شکل). شمار سنجش هر کلید کنار آن آمده است. اجرای دوباره چیزی تغییر نمی‌دهد، و `$undo = true` آن را برمی‌گرداند.
-- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`، با «[مؤید: ۳-۲۹۷]».
-
 ### گام ۱۴.۵۹۶: `App\Support\Tags`، `SourceReference::csl` و جست‌وجو به‌عنوان قلم پروژه
 - **migration ‏`2026_12_10_300001`:** ستون JSON ‏`tags` در `bookmarks` و `notes`، با cast ‏`array` در هر دو مدل.
 - **`App\Support\Tags`:**
@@ -17878,3 +17874,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **sitemap:** `SitemapController::getStaticUrls` ‏`lists.index` و `lists.show` هر پروژۀ منتشرشده را می‌افزاید، تا ۵۰۰۰.
 - **مقایسه:** در `compare.blade.php` ‏`base` و `cell(cells, i)` آمدند. هر ردیف آغاز و انجام سلول‌هایش را در `x-data` دارد.
 - **آزمون‌ها:** `tests/Feature/DeskLeftoversTest.php` (۵)، و یک بند در `DeskToolsTest`.
+
+### گام ۱۴.۶۰۰: کلیدهای سری فنخا
+- **داده:** [citation_forms_fankha_series_step14_600.php](../database/data/citation_forms_fankha_series_step14_600.php) ۱۵۸ کلید `series@city|library` (یا `city|library`) را به `line_library` شکل `page_text` فنخا برای ۲۲ فهرست می‌افزاید. اگر فنخا برای فهرستی شکل نداشته باشد، شکل تازه با نام‌های شکل‌های عمومی همان فهرست ساخته می‌شود (۷ شکل). شمار سنجش هر کلید کنار آن آمده است. اجرای دوباره چیزی تغییر نمی‌دهد، و `$undo = true` آن را برمی‌گرداند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`، با «[مؤید: ۳-۲۹۷]».
