@@ -34,4 +34,22 @@ class MajlisCatalogueCitationsTest extends TestCase
         $this->assertSame([['dena', 9, 1160], ['ehya-test', 4, 373]], $cites('خدیویه مصر، ج ۴، ص ۱۹۰؛ دنا، ج ۹، ص ۱۱۶۰ـ۱۱۶۱؛ مرکز احیاء، ۴/ ۳۷۳.'));
         $this->assertSame([], $cites('التراث العربی المخطوط، ج ۸، ص ۱۹۸'));
     }
+
+    /**
+     * Step 14.605: Kahhala's «البداية 14: 29»، «فهرس المخطوطات المصورة 1: 102- 105», volume and page after the name.
+     */
+    public function test_kahhalas_volume_and_page_after_the_name_are_read()
+    {
+        $kahhala = Source::create(['code' => 'kahhala-test', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 10, 'title' => 'معجم المؤلفین']);
+        $bidaya = Source::create(['code' => 'bidaya-test', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 10, 'title' => 'البدایة و النهایة', 'volumes_count' => 14]);
+        SourceCitationForm::create(['cited_source_id' => $bidaya->id, 'citing_source_id' => $kahhala->id, 'context' => 'page_text',
+            'names' => ['البداية'], 'options' => ['volumes' => 14, 'pairs_after_name' => true]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'kahhala-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['bidaya-test', 10, 315]], $cites('ابن كثير: البداية 10: 315، مختصر دول الاسلام 1: 111'));
+        $this->assertSame([], $cites('البدر الطالع 2: 288'));
+    }
 }

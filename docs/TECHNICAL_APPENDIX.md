@@ -17904,3 +17904,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۱: شکل‌های ارجاع فهرست مجلس
 - **داده:** [citation_forms_majlis_step14_601.php](../database/data/citation_forms_majlis_step14_601.php) ده شکل `page_text` می‌سازد که مجلس ارجاع‌دهنده است، با `{volumes, pairs_after_name, volume_first}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest`.
+
+### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
+- **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
+
