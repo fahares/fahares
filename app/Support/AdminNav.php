@@ -28,6 +28,8 @@ class AdminNav
                     'count' => fn () => \App\Models\Note::where('public_status', 'pending')->count()],
                 ['label' => 'پیوندهای خوانندگان', 'route' => 'admin.text-links.index', 'active' => 'admin.text-links.*', 'can' => 'notes.review',
                     'count' => fn () => \App\Models\TextLink::where('status', 'pending')->count()],
+                ['label' => 'اصلاح متن منابع', 'route' => 'admin.text-corrections.index', 'active' => 'admin.text-corrections.*', 'can' => 'source_entries.edit',
+                    'count' => fn () => \App\Models\TextCorrection::where('status', 'pending')->count()],
                 ['label' => 'صف‌های بررسی', 'route' => 'admin.review-queues', 'active' => fn () => ReviewQueues::isActive($user), 'can' => 'panel.access',
                     'count' => fn () => ReviewQueues::count($user), 'show' => fn () => ReviewQueues::forUser($user) !== []],
                 ['label' => 'ابزارهای ساختاری', 'route' => 'admin.structure.index', 'active' => 'admin.structure.*', 'can' => 'structure.direct'],

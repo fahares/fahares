@@ -17719,6 +17719,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - همۀ اجراها ۱۳۷۴ آزمون و ۲۷٬۰۶۱ assertion سبز داشتند.
   - مجموع زمان آزمون‌ها حدود ۲۳۲ ثانیه است و بزرگ‌ترین کلاس (`SuggestionWorkflowTest`) ۲۲ ثانیه، پس تقسیم کار گلوگاه نیست. گلوگاه پردازنده است: ۴ هستۀ واقعی میان پردازه‌های آزمون، MariaDB و کار نشست‌های دیگر (تبدیل PDF، ساخت snapshot در همان کانتینر).
   - N=4 در این دو اجرا اندکی بهتر از N=3 بود، ولی یک پردازۀ ۲۰۰ تا ۲۷۰ مگابایتی دیگر می‌خواهد و هر ۴ هستۀ واقعی را می‌گیرد. با بار ۳۲ که پیش‌تر دیده شده، ۳ پیش‌فرض امن‌تر است. `FAHARES_TEST_PROCESSES=4` در دسترس است.
+- **دو اصلاح پس از انتشار نخست:**
+  - الگوی انتظار برای phpunit بی‌قفل (`[p]aratest`) خط فرمان پوستۀ فراخوانندۀ خود اسکریپت را هم می‌گرفت، هر جا که واژۀ paratest در آن بود. در نتیجه اجرا تا ابد منتظر پدر خودش می‌ماند و قفل را نگه می‌داشت، و هفت اجرای نشست‌های دیگر پشت آن ماندند. اکنون فقط پردازه‌ای شمرده می‌شود که خط فرمانش با php آغاز شود: `^[^ ]*php [^ ]*(vendor/phpunit/phpunit/phpunit|vendor/bin/phpunit|paratest)`.
+  - checkoutی که `composer.lock` آن ParaTest دارد ولی `vendor` کپی‌شده‌اش ندارد، پیش از اجرای موازی خودش `composer install` می‌کند (مگر `vendor` پیوند نمادین باشد)، و اگر نشد سریالی اجرا می‌شود. استفاده از ParaTestِ `vendor` در checkout اصلی کنار گذاشته شد: PHPUnit و Laravel از دو `vendor` در یک پردازه بار می‌شدند.
 
 ### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
 - **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
@@ -17889,6 +17892,45 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۵۰ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن.
 - **تولید:** پس از یمن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-budayri.json`.
 
+### گام ۱۴.۵۹۸: `App\Support\TextCorrector`، جدول `text_corrections` و صف `admin.text-corrections`
+- **migration ‏`2026_12_10_400001`:**
+  - جدول `text_corrections`، با این ستون‌ها:
+    - `user_id`؛
+    - `linkable_type`/`linkable_id`/`page`؛
+    - `quote`، `prefix`، `suffix` و `replacement`؛
+    - `kind` (`typo` یا `print`) و `reason`؛
+    - `status` (`pending`، `applied`، `published`، `rejected` یا `reverted`)؛
+    - `credit_name` و `held_credit_name`؛
+    - `applied` (JSON)؛
+    - `reviewed_by`، `reviewed_at` و `review_note`.
+  - ستون `source_pages.edited_at`.
+- **`TextCorrector::splice($text, $quote, $replacement, $prefix, $suffix)`:**
+  1. متن را مانند `TextAnchor` تا می‌کند، با سر نشانه‌های نور (`U+E020…U+E021`) بیرون. جای هر حرف تاشده در متن خام نگه داشته می‌شود.
+  2. نقل را با `TextAnchor::locate` می‌یابد و تنها برابری دقیق تاشده را می‌پذیرد.
+  3. تکه را به مرز واژه‌ها می‌گستراند. بخشی از واژه که انتخاب نبریده، از متن خام به آغاز و پایان نقل و جایگزین افزوده می‌شود، بی نشانه‌ها و بی نشانه‌گذاری تکراری.
+  4. واژه‌های نقل و واژه‌های ذخیره‌شده یک‌به‌یک سنجیده می‌شوند: شمار برابر، و تاشدۀ بی‌نشانۀ برابر. وگرنه `mismatch`.
+  5. واژه‌های یکسان آغاز و پایان کنار گذاشته می‌شوند، و تنها میانه جایگزین می‌شود: برداشتن، افزودن یا عوض کردن. رقم‌های تازه به شیوۀ بیشتر رقم‌های متن نوشته می‌شوند.
+  6. سر نشانه پیش از واژه و بستن آن پس از واژه سر جایشان می‌مانند. نشانه‌ای در میانۀ تغییر به `marks` می‌انجامد.
+  - خروجی `text`، `start`، `old` و `new` است، یا یکی از `missing`، `mismatch`، `marks` و `unchanged` (`TextCorrector::ERRORS`).
+- **`TextCorrector::texts()`:** متن‌هایی که یک اصلاح به آن‌ها می‌رسد. برای صفحه، `SourcePage` آن، `SourceItem`های روی صفحه و `entry_text`/`copy_text` ‏`SourceEntry`های آن مدخل‌ها، و `SourceEntry`های بی `source_item_id` که `text_page` (یا بی آن `page_start`) آن‌ها در همان جلد و صفحه است، تا ۵۰۰. برای مدخل، خود مدخل، صفحه‌هایش و `SourceEntry`هایش. نخستین متنی که خواننده دیده (صفحه، یا مدخل در جلد بی‌متن صفحه) باید اصلاح را بپذیرد.
+- **`apply()`:** برای هر متنی که تکه در آن هست، `write()` را صدا می‌زند و `applied` را نگه می‌دارد. `write()` این کارها را می‌کند:
+  - ذخیره از راه مدل، تا نمایۀ جست‌وجو هم تازه شود؛
+  - `edited_at` برای صفحه، و `text_status = edited` برای `SourceEntry`؛
+  - ردیف `update` در `audit_logs`، با `text_correction_id`؛
+  - جابه‌جایی `offset` ‏`source_page_links` پس از تکه.
+- **`revert()`:** هر تکه را در جای خود، یا اگر جابه‌جا شده در تنها جای آن، برمی‌گرداند.
+- **مسیرها:**
+  - `POST /my/text-corrections`: `link`، `anchor`، `replacement`، `kind`، `reason` و `credit_name`. غلط تایپی پیش از ذخیره با `check()` آزموده می‌شود. بیشتر از ۱۰۰ پیشنهاد در انتظار، ۴۲۹ می‌دهد. پاسخ `reload` می‌دهد وقتی متن عوض شده است.
+  - `DELETE /my/text-corrections/{correction}`: پس گرفتن پیشنهاد در انتظار.
+  - پنل، با `can:source_entries.edit`: `GET /admin/text-corrections`، `POST …/{correction}/review` (`accept` یا `reject`، با `kind` و `replacement` داور) و `POST …/{correction}/revert`.
+  - اعلان‌های تازه `corrections.pending` و `corrections.reviewed` هستند.
+- **`<x-text-notes>`:**
+  - غلط‌های چاپی منتشرشده، و پیشنهادهای در انتظار یا ردشدۀ خود خواننده را تا ۳۰۰ می‌آورد.
+  - دکمۀ `data-text-fix-button`، جعبۀ `data-text-fix-box` و پنجرۀ `data-text-fix-shown` آمدند.
+  - نشان آن‌ها `desk-fix` است، و برای در انتظار `desk-fix--pending`.
+- **`sources:import-pages`:** صفحه‌های `edited_at`دار کنار گذاشته می‌شوند، مگر با `--overwrite-edited`.
+- **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۶).
+
 ### گام ۱۴.۵۹۹: متن‌هایی که کد PHP می‌سازد
 
 - **فایل‌ها:** `InsightsNotes` (حدود ۲۰۵ کلید)، `InsightsTables` (حدود ۱۷۰)، `InsightsScope`، `ListStats`، `InsightsController`، `SearchController`، `SearchFilters`، `WorkCopyFilters`، `HomeController`، `ContributionsController`، `Contributions` (یک سطر)، مدل‌های `Manuscript`، `Person`، `PersonPeriod`، `SourceEntry`، `SourceItem`، `CatalogVolumePart`، `Cataloger`، `Work`، `WorkPerson`، `ManuscriptPerson`، `ManuscriptNote`، `Source`، `Acknowledgment`، `Announcement`، `TextExcerpt`، و `SourceReference`، `PrintedPage`، `DateSpan`، `EstimateText`، `DateConflictNote`، `ExternalLinks`، `Seo`، `PersonPlaces`، `FormerLocation`، `Quran`، `SourceMentions`، `MaintenanceNotice`، `CopyPlaces::regionKind`.
@@ -17901,6 +17943,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دانسته دست‌نخورده:** جمله‌سازهای `Contributions` (اصلاح‌های ثبت‌شده در صفحۀ رکورد و `/contributions`)، عنوان و شرح صف‌های `app/Review`، `DateConflict::answerLabel` که به برچسب ترجمه‌شده چسبانده می‌شود، `Person::centuriesText` با واژۀ فراخواننده، نام ناحیه‌ها و سلسله‌ها و سوره‌ها (داده)، صفحۀ ایستای `DatabaseUnavailable`، `SavedSearch` و نام فایل خروجی.
 - **مقایسۀ HTML فارسی:** دو عکس ۶۹ فایلی پشت سر هم روی کپی محلی (۵۵ نشانی و ۱۴ صفحۀ پس از تغییر مسیر): ۶۳ فایل بایت‌به‌بایت یکسان، از جمله صفحه‌های اثر، نسخه، شخص، منبع، برگۀ چاپی و همۀ صفحه‌های آمار. شش تفاوت هیچ‌کدام از قالب نبود: نمونه‌جستجوهای تصادفی صفحۀ نخست، یک شمار در فیلتر شهر، نشان زمان فایل تصویر فهرست‌نگاران، مقدار رمزشدۀ فرم تماس و `lastmod` دو نقشۀ سایت. ۱۹ صفحۀ عربی با `LOCALE_AR_STATUS=public` بی‌خطا و بی صورت جمع خام باز شد؛ آنچه در آن‌ها فارسی مانده داده است، به‌اضافۀ «نشان بگذار»، فرم گزارش اشکال، یادداشت روی متن، عنوان و شرح صف‌های مشارکت و جمله‌های اصلاح‌های ثبت‌شده.
 - **مانده:** متن پیشنهادها و مشارکت (`Contributions`، `app/Review`، `SuggestionRegistry`) همراه قالب‌های میز کار؛ `compare`، `messages/*`، `my/*`، `auth/*`، `feedback`؛ فونت رابط عربی و برچسب «النص بالفارسية».
+
+### گام ۱۴.۶۰۰: کلیدهای سری فنخا
+- **داده:** [citation_forms_fankha_series_step14_600.php](../database/data/citation_forms_fankha_series_step14_600.php) ۱۵۸ کلید `series@city|library` (یا `city|library`) را به `line_library` شکل `page_text` فنخا برای ۲۲ فهرست می‌افزاید. اگر فنخا برای فهرستی شکل نداشته باشد، شکل تازه با نام‌های شکل‌های عمومی همان فهرست ساخته می‌شود (۷ شکل). شمار سنجش هر کلید کنار آن آمده است. اجرای دوباره چیزی تغییر نمی‌دهد، و `$undo = true` آن را برمی‌گرداند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`، با «[مؤید: ۳-۲۹۷]».
+
+### گام ۱۴.۶۰۱: شکل‌های ارجاع فهرست مجلس
+- **داده:** [citation_forms_majlis_step14_601.php](../database/data/citation_forms_majlis_step14_601.php) ده شکل `page_text` می‌سازد که مجلس ارجاع‌دهنده است، با `{volumes, pairs_after_name, volume_first}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest`.
 
 ### گام ۱۴.۶۰۲: فونت رابط هر زبان
 
@@ -17921,3 +17971,33 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش فارسی:** عکس HTML پیش و پس، ۶۹ پرونده. تفاوت‌ها: جابه‌جایی فاصله در `<x-ui.section>`، و شمارها و سطرهایی که نشست دیگری در همان فاصله در کپی محلی افزود (کتابخانۀ آل بدیری). هیچ `lang` یا برچسبی در صفحه‌های فارسی نمونه نیامد.
 - **سنجش عربی:** صفحۀ نسخۀ ۱۰۰۳۷۴ با دو بخش یادداشت، هر دو با برچسب «النص بالفارسية» و `lang="fa"`. «متن مأخذ» در صفحۀ واقعی دیده نشد (رکوردهای نمونه متن آشکار نداشتند)؛ تنها کامپایل دستور در تگ وارسی شد.
 - **آزمون:** `test_data_of_another_language_carries_its_language`.
+### گام ۱۴.۶۰۳: `ContributeChoices` و حالت `choose` میز پیشنهاد
+- **`App\Suggestions\ContributeChoices`:**
+  - `cards($type)` کارت‌های «دربارۀ کل این …» را می‌سازد: `{key, icon, title, example, relations:[{key,label}]}`. کارت‌ها از `defined($type)` می‌آیند و با `SuggestionRegistry::relationChoices` پالوده می‌شوند. پیوندی که کارتی نامش را نبرده، کارت جدا با آیکن `more` و برچسب رجیستری می‌گیرد، تا هیچ پیوندی از دست نرود.
+  - `heading($type)` و `noteExample($type)` سرعنوان گروه و مثال کارت یادداشت‌اند.
+  - کارت‌های چندپیوندی: نسخه `scribe_is`+`scribe_also`، اثر `author_is`+`author_also`، `person_role`+`person_role_removed` و `work_relation`+`work_relation_text`، کتابخانه `duplicate`+`merged_into`، فهرست `cataloger_is`+`cataloger_also`.
+- **کامپوننت‌ها:** `<x-suggest.icon>` (نقشۀ نام به مسیر SVG) و `<x-suggest.choice>` (دکمۀ `pickCard(key)` با `data-choice`، در سه شکل `main`، `other` خط‌چین و عادی).
+- **`suggest-desk.js`:**
+  - رخداد `suggest-field` با `{choose:true}` حالت `choose` را باز می‌کند. پیش‌نویس این حالت ذخیره نمی‌شود.
+  - `pickCard`: کلید `field` پنجره را می‌بندد و `$store.suggest.on` را روشن می‌کند، `note` به حالت یادداشت می‌رود، `free` به general بی‌پیوند، و هر کلید دیگر general با همان پیوند.
+  - getterهای `cardKey` و `card` کارت سرِ فرم را برمی‌گزینند. `backToChoices()` پیش‌نویس را نگه می‌دارد و به `choose` برمی‌گردد.
+  - `basisOptions` برای متن آزاد هم داده می‌شود، و `submit()` آن را در متن آزاد الزامی نمی‌کند.
+- **`suggestToggle` (`app.js`):** حالت `menu` و `choose()` حذف شدند. `contribute()` اگر حالت ✎ روشن باشد آن را خاموش می‌کند، وگرنه `{choose:true}` می‌فرستد.
+- **`desk.blade.php`:** بلوک `data-contribute-choices`، بلوک `data-chosen-card` (پیوند `data-back-to-choices` و fieldset «کدام درست است؟»)، و دکمه‌های نوع یادداشت با `data-note-types`. فهرست رادیویی «نوع پیشنهاد:» حذف شد. برچسب‌های مقصد: «آن اثر دیگر:»، «آن نسخۀ دیگر:»، «آن کتابخانۀ دیگر:»، «آن شخص در فهارس:».
+- **ترجمه:** ۷۷ کلید تازه در `lang/ar.json`.
+- **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
+- **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
+- **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
+- **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
+
+### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
+- **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
+
+### گام ۱۴.۶۰۶: شکل‌های ارجاع فهرستگان حدیث
+- **داده:** [citation_forms_hadith_mss_step14_606.php](../database/data/citation_forms_hadith_mss_step14_606.php) چهار شکل `page_text` می‌سازد که `hadith-mss` ارجاع‌دهنده است، با `{volumes}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_the_hadith_union_catalogues_page_and_volume_are_read`.
+
+### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
+- **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.

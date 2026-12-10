@@ -60,8 +60,6 @@ const SUGGEST_HINT_KEY = 'suggest-hint-seen';
 Alpine.data('suggestToggle', () => ({
     away: false,
     hint: false,
-    // The three ways of contributing, under the inline button or over the floating one
-    menu: null,
     init() {
         try { this.hint = !localStorage.getItem(SUGGEST_HINT_KEY); } catch (e) { /* storage blocked: no hint */ }
         // The hint lies over the first fields: it goes by itself after a while, or once the reader moves on
@@ -74,11 +72,12 @@ Alpine.data('suggestToggle', () => ({
             this.away = !entry.isIntersecting && entry.boundingClientRect.top < 0;
         }).observe(this.$refs.inline));
     },
-    choose(detail) {
-        this.menu = null;
+    // One window for every way of contributing (step 14.603): it asks what the reader wants to say. In the fields'
+    // suggestion mode the button ends that mode instead
+    contribute() {
         this.dismissHint();
-        if (detail.mode) this.$store.suggest.on = true;
-        else this.$dispatch('suggest-field', detail);
+        if (this.$store.suggest.on) this.$store.suggest.toggle();
+        else this.$dispatch('suggest-field', { choose: true });
     },
     dismissHint() {
         if (!this.hint) return;

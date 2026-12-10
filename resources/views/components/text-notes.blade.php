@@ -4,7 +4,9 @@
      The reader's own notes are private unless made public; the public notes of others are marked in another colour
      for every reader (step 14.582). A guest's click goes through the sign-in and comes back to the same selection.
      A selection may also be linked to a record of the site (step 14.591, backlog item 119): the published links, and
-     the reader's own, are marked and lead to their records.
+     the reader's own, are marked and lead to their records. A selection may be corrected too (step 14.598, backlog
+     item 131): written into the text at once by one with `source_entries.edit`, else reviewed; a mistake of the print
+     itself is marked and shown as «[کذا؛ درست: …]».
      See resources/js/text-anchor.js; placed by <x-bookmark>. Three queries and the notes' links. --}}
 @php
     $user = auth()->user();
@@ -27,6 +29,12 @@
         ->limit(300)->get()
         ->map(fn ($l) => \App\Http\Controllers\TextLinksController::row($l, $l->user_id === $user?->id))
         ->filter(fn ($row) => $row['target'])->values();
+    // the print's mistakes shown beside the text, and the reader's own corrections still waiting (step 14.598)
+    $corrections = \App\Models\TextCorrection::where('linkable_type', $record::class)->where('linkable_id', $record->getKey())
+        ->where('page', (int) $page)
+        ->where(fn ($q) => $q->where(fn ($q) => $q->where('status', 'published')->where('kind', 'print'))
+            ->when($user, fn ($q) => $q->orWhere(fn ($q) => $q->where('user_id', $user->id)->whereIn('status', ['pending', 'rejected']))))
+        ->limit(300)->get()->map(fn ($c) => $c->row($c->user_id === $user?->id))->values();
 @endphp
 <div x-data="textNotes({{ \Illuminate\Support\Js::from([
         'kind' => $type, 'id' => $record->getKey(), 'page' => (int) $page ?: null, 'notes' => $mine->concat($public)->values(),
@@ -35,6 +43,9 @@
         'canPublish' => (bool) $user?->can('notes.publish'), 'statuses' => \App\Models\Note::PUBLIC_STATUSES,
         'links' => $links, 'linkStore' => route('text-links.store'), 'linksUrl' => url('/my/text-links'), 'lookup' => route('suggestions.lookup'),
         'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class) => \App\Suggestions\SuggestionRegistry::typeLabel($class)),
+        'corrections' => $corrections, 'correctionStore' => route('text-corrections.store'), 'correctionsUrl' => url('/my/text-corrections'),
+        'canCorrect' => (bool) $user?->can(\App\Models\TextCorrection::PERMISSION), 'kinds' => \App\Models\TextCorrection::KINDS,
+        'fixStatuses' => \App\Models\TextCorrection::STATUSES,
     ]) }})" x-on:selectionchange.document.debounce.150ms="check()" x-on:scroll.window="button = false"
     class="contents" data-text-notes>
     <template x-teleport="body">
@@ -50,6 +61,64 @@
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
                     پیوند به رکورد
                 </button>
+                <button type="button" x-show="! moving" x-on:click="start('fix')" data-text-fix-button class="inline-flex items-center gap-1 px-2.5 py-1 cursor-pointer hover:text-cinnabar">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    اصلاح متن
+                </button>
+            </div>
+
+            {{-- correcting the selected words (step 14.598, backlog item 131) --}}
+            <div x-show="fixing" x-cloak x-transition.opacity @keydown.escape.window="fixing = false"
+                 class="fixed inset-x-0 bottom-0 sm:inset-auto sm:bottom-6 sm:start-6 z-50 sm:w-[28rem] p-4 bg-surface border border-line-strong shadow-2xl rounded-t-xl sm:rounded-xl space-y-3 text-sm" data-text-fix-box>
+                <div class="flex items-center gap-2">
+                    <p class="font-bold text-ink">اصلاح این تکه از متن</p>
+                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="fixing = false" aria-label="بستن">×</button>
+                </div>
+                <p class="text-[11px] text-muted">تکۀ برگزیده را همان‌گونه که درست است بنویسید. واژه‌هایی که دست نخورند، در متن همان‌گونه می‌مانند.</p>
+                <textarea x-ref="fix" x-model="fix.replacement" rows="3" maxlength="1000" data-text-fix-input
+                          @keydown.ctrl.enter.prevent="saveFix()" @keydown.meta.enter.prevent="saveFix()"
+                          class="w-full rounded-lg border border-line-strong bg-paper px-3 py-2 font-lotus text-[1.05rem] leading-8 text-ink"></textarea>
+                <div class="space-y-1 text-xs">
+                    <template x-for="(label, key) in config.kinds" :key="key">
+                        <label class="flex items-start gap-1.5 text-ink"><input type="radio" name="text-fix-kind" :value="key" x-model="fix.kind" class="mt-0.5"> <span x-text="label"></span></label>
+                    </template>
+                    <p x-show="fix.kind === 'print'" class="text-muted">متن همان‌گونه که چاپ شده می‌ماند، و درستش به شکل «[کذا؛ درست: …]» کنار آن می‌آید.</p>
+                </div>
+                <input x-model="fix.reason" maxlength="2000" placeholder="توضیح یا گواه (اختیاری)، مثلاً «در برگۀ چاپی چنین است»"
+                       class="w-full rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-xs text-ink">
+                <div class="flex flex-wrap items-center gap-1 text-xs text-muted">
+                    <template x-if="! config.canCorrect">
+                        <span class="contents">با نام <input x-model="credit" maxlength="150" placeholder="بی‌نام: «یک پژوهشگر»" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink"></span>
+                    </template>
+                    <span x-text="config.canCorrect ? (fix.kind === 'typo' ? 'بی‌درنگ در متن اعمال می‌شود و از پنل برمی‌گردد.' : 'بی‌درنگ کنار متن می‌آید.') : 'پس از داوری اعمال می‌شود.'"></span>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="text-muted">Ctrl+Enter برای ذخیره</span>
+                    <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="fixing = false">انصراف</button>
+                    <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! fix.replacement.trim()" @click="saveFix()" data-text-fix-save
+                            x-text="config.canCorrect ? 'اصلاح کن' : 'بفرست'"></button>
+                </div>
+            </div>
+
+            {{-- a correction's mark, clicked --}}
+            <div x-show="shownFix" x-cloak @click.outside="shownFix = null" @keydown.escape.window="shownFix = null"
+                 :style="{ left: px + 'px', top: py + 'px' }"
+                 class="fixed z-40 -translate-x-1/2 mt-2 w-72 max-w-[90vw] p-3 bg-surface border border-line-strong shadow-xl rounded-lg text-sm space-y-1.5" data-text-fix-shown>
+                <p class="font-lotus leading-7 text-ink">
+                    <template x-if="shownFix?.kind === 'print'"><span>[کذا؛ درست: <b x-text="shownFix?.replacement"></b>]</span></template>
+                    <template x-if="shownFix?.kind !== 'print'"><span>درست: <b x-text="shownFix?.replacement"></b></span></template>
+                </p>
+                <p x-show="shownFix?.kind === 'print' && shownFix?.status === 'published'" class="text-[11px] text-muted">در خود چاپ چنین آمده است، و متن همان‌گونه مانده است.</p>
+                <p x-show="shownFix?.reason" class="text-[11px] text-ink" x-text="shownFix?.reason"></p>
+                <p class="text-[11px] text-muted pt-1 border-t border-line">
+                    از <b class="text-ink" x-text="shownFix?.mine ? 'شما' : shownFix?.name"></b>
+                    <template x-if="shownFix?.mine && shownFix?.status !== 'published'"><span> · <b class="text-ink" x-text="config.fixStatuses[shownFix.status]"></b></span></template>
+                </p>
+                <p x-show="shownFix?.mine && shownFix?.review_note" class="text-[11px] text-muted" x-text="'یادداشت داور: ' + shownFix?.review_note"></p>
+                <div class="flex gap-3 text-[11px]">
+                    <button type="button" x-show="shownFix?.mine && shownFix?.status === 'pending'" class="text-muted hover:text-red-600" @click="removeFix(shownFix)">پس گرفتن</button>
+                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="shownFix = null">بستن</button>
+                </div>
             </div>
 
             {{-- linking the selection to a record (step 14.591) --}}

@@ -662,6 +662,10 @@ body {
 .desk-link { background: transparent; color: inherit; border-bottom: 2px solid #3a6ea5; cursor: pointer; }
 .desk-link:hover, .desk-link--on { background: color-mix(in srgb, #3a6ea5 14%, transparent); }
 .desk-link--pending { border-bottom-style: dashed; }
+/* a mistake of the print, shown beside the text as «کذا» (step 14.598), and a reader's own correction waiting */
+.desk-fix { background: transparent; color: inherit; text-decoration: underline wavy #b4532a; text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: pointer; }
+.desk-fix:hover { background: color-mix(in srgb, #b4532a 12%, transparent); }
+.desk-fix--pending { text-decoration-style: dashed; }
 /* another reader's published note on the text (step 14.582) */
 .desk-mark--public { background: color-mix(in srgb, #3f8f8a 14%, transparent); border-bottom: 2px dotted #3f8f8a; }
 .desk-mark--public:hover, .desk-mark--public.desk-mark--on { background: color-mix(in srgb, #3f8f8a 30%, transparent); }
