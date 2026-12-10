@@ -17959,6 +17959,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`app.css`:** `html:not([lang="fa"]) [lang="fa"]` با Vazirmatn. در build کنونی `main` نیست و با انتشار ساخته می‌شود.
 - **وارسی:** صفحۀ `/ar/libraries` کپی محلی با CSS ساختۀ `main` در Chrome بی‌سر باز شد و متن رابط با Noto Sans Arabic آمد. نمونۀ شش فونت با همان Chrome گرفته و به کاربر تصویرش داده شد؛ صفحۀ منتشرشدۀ نمونه فونت‌های درونی‌اش را برای کاربر نشان نداد و علتش بررسی نشد.
 - **آزمون:** `test_an_arabic_page_has_the_arabic_interface_font`.
+
 ### گام ۱۴.۶۰۳: `ContributeChoices` و حالت `choose` میز پیشنهاد
 - **`App\Suggestions\ContributeChoices`:**
   - `cards($type)` کارت‌های «دربارۀ کل این …» را می‌سازد: `{key, icon, title, example, relations:[{key,label}]}`. کارت‌ها از `defined($type)` می‌آیند و با `SuggestionRegistry::relationChoices` پالوده می‌شوند. پیوندی که کارتی نامش را نبرده، کارت جدا با آیکن `more` و برچسب رجیستری می‌گیرد، تا هیچ پیوندی از دست نرود.
