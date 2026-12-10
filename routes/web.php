@@ -453,6 +453,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/person-reviews', [AdminPersonReviewController::class, 'index'])->name('person-reviews.index');
     Route::post('/person-reviews/{review}/merge', [AdminPersonReviewController::class, 'merge'])->name('person-reviews.merge');
     Route::post('/person-reviews/{review}/split', [AdminPersonReviewController::class, 'split'])->name('person-reviews.split');
+    Route::post('/person-reviews/{review}/unmerge', [AdminPersonReviewController::class, 'unmerge'])->name('person-reviews.unmerge');
     Route::post('/person-reviews/{review}/status', [AdminPersonReviewController::class, 'status'])->name('person-reviews.status');
 
     // Documented dates that cannot both be right, found nightly by fahares:estimate-dates (step 14.167)

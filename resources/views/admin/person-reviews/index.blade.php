@@ -106,6 +106,22 @@
                 </div>
             @endif
 
+            {{-- two people merged into one record (merges:lost-values --queue, backlog item 100): roll the merge back --}}
+            @if($isMixed && ($mergeLog = $suggestion['merge_log_id'] ?? null))
+                <div class="text-xs px-3 py-2 leading-6 bg-paper border border-s-4 border-cinnabar/50 space-y-2" data-unmerge>
+                    <p>این رکورد از ادغام <b>#{{ $fa($mergeLog) }}</b> ساخته شده است. اگر دو نفرند، ادغام برگردانده می‌شود: رکورد حذف‌شده (#{{ $fa($suggestion['removed_id'] ?? 0) }}) با آثار و نسخه‌هایش برمی‌گردد، و قول‌ها و فیلدهایی هم که بعداً از آن پر شده بود، برمی‌گردند.</p>
+                    @if($review->isOpen())
+                        @can('audit.rollback')
+                            <form method="POST" action="{{ route('admin.person-reviews.unmerge', $review) }}" class="flex flex-wrap gap-2" onsubmit="return confirm('ادغام #{{ $mergeLog }} برگردانده شود؟')">
+                                @csrf
+                                <button type="submit" class="px-3.5 py-2 rounded-sm border border-cinnabar bg-cinnabar text-on-cinnabar font-semibold hover:opacity-90 cursor-pointer">دو نفرند: برگرداندن ادغام</button>
+                                <button type="submit" formaction="{{ route('admin.person-reviews.status', $review) }}" name="status" value="dismissed" class="px-3.5 py-2 rounded-sm border border-line-strong bg-surface text-ink font-semibold hover:border-cinnabar hover:text-cinnabar cursor-pointer" onclick="this.form.onsubmit = null">یک نفر است</button>
+                            </form>
+                        @endcan
+                    @endif
+                </div>
+            @endif
+
             @if($isMixed)
                 @php
                     $m = $members->first();
