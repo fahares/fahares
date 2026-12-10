@@ -18000,6 +18000,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ترجمه:** ۷۷ کلید تازه در `lang/ar.json`.
 - **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
+- **`<x-ui.machine-badge>`:** جعبۀ توضیح نشان «استخراج خودکار، بازبینی‌نشده» با `end-0` از لبۀ چپ نشان به راست باز می‌شد. نشانی که نزدیک لبۀ راست صفحه بود، مانند نشان متن مأخذ در صفحۀ نسخه، جعبه‌اش را در عرض ۱۲۰۰ پیکسل ۲۵ پیکسل بیرون از صفحه می‌برد، و در گوشی کل صفحه را به پهلو می‌کشید. حالا `show()` جای جعبه را حساب می‌کند (`x`، از لبۀ چپ خود نشان): جعبه به سوی آغاز صفحه باز می‌شود، و اگر جا نباشد، تا ۸ پیکسل مانده به لبه درون صفحه برمی‌گردد.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
 

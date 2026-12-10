@@ -11,8 +11,9 @@
 ])
 @php $review = $review && auth()->user()?->can('catalog_refs.review') ? $review + ['csrf' => csrf_token()] : null; @endphp
 {{-- ⓘ beside data produced automatically and not yet reviewed (backlog item 51): references matched by shelfmark,
-     and later the bibliography links and related works. Hover, focus or a tap shows the note (a tap also fires mouseenter, so it never toggles); a tap or click outside, or Esc, hides it. --}}
-<span x-data="{ open: false, timer: null, show() { clearTimeout(this.timer); this.open = true }, hide() { this.timer = setTimeout(() => this.open = false, 150) } }"
+     and later the bibliography links and related works. The note opens under the badge toward the page's start, moved
+     back inside the screen where the badge sits near an edge (x, from the badge's own left edge). Hover, focus or a tap shows the note (a tap also fires mouseenter, so it never toggles); a tap or click outside, or Esc, hides it. --}}
+<span x-data="{ open: false, timer: null, x: 0, show() { clearTimeout(this.timer); const r = this.$el.getBoundingClientRect(), w = Math.min(256, innerWidth * 0.8); this.x = Math.min(Math.max(r.right - w, 8), innerWidth - 8 - w) - r.left; this.open = true }, hide() { this.timer = setTimeout(() => this.open = false, 150) } }"
     @if($review) x-show="$store.machineReview.awaiting(@js($review['key']))" data-machine-badge="{{ $review['key'] }}" @endif
     @mouseenter="show()" @mouseleave="hide()" @keydown.escape.stop="open = false" @click.outside="open = false" @focusout="$el.contains($event.relatedTarget) || hide()"
     {{ $attributes->class('relative inline-flex align-middle') }}>
@@ -21,8 +22,8 @@
         aria-label="{{ __('استخراج خودکار، بازبینی‌نشده') }}">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 11v5M12 8h.01"/></svg>
     </button>
-    <span x-show="open" x-cloak x-transition.opacity role="tooltip"
-        class="absolute z-30 top-full mt-1 end-0 w-64 max-w-[80vw] p-3 rounded-lg border border-sky-200 dark:border-sky-800 bg-surface shadow-lg text-xs leading-6 text-ink font-normal text-right whitespace-normal">
+    <span x-show="open" x-cloak x-transition.opacity role="tooltip" :style="{ left: x + 'px' }"
+        class="absolute z-30 top-full mt-1 w-64 max-w-[80vw] p-3 rounded-lg border border-sky-200 dark:border-sky-800 bg-surface shadow-lg text-xs leading-6 text-ink font-normal text-right whitespace-normal">
         {{ $text }}
         @if($review)
             <span class="flex gap-2 mt-2" data-machine-review>
