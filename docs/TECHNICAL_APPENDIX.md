@@ -18071,3 +18071,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۶۴۹ به ۹۱٬۵۱۸ و کتابخانه‌ها را از ۴۴۶ به ۴۴۵ برگرداند. ورود دوباره یکسان بود.
   - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از غزه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-uzbak.json`.
+
+### گام ۱۴.۶۲۱: vHMML، بایگانی کانتون تراونیک
+- **کتابخانه:** repository 2020، `travnik`، با نام «بایگانی کانتون تراونیک» در تراونیک، بوسنی و هرزگوین (`ba-travnik-cantonal-archive`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `travnik` را هم دارد.
+- **`latin-titles-travnik-fa.tsv`:** ۱۷ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۱۴۱ نسخه موجود: ۱۰۷ با کلید Fihrist، ۲۱ با عنوان و مؤلف، ۹ دستی و ۴ با روش‌های دیگر.
+  - ۶۸ نسخه تازه.
+- **`overrides-travnik.tsv` (۱۲ تصمیم):** ۲۳ سطر کلید، ۱۷ سطر مؤلف دیگر و ۱۴ نامزد عنوان نزدیک بی زیرعامل بازبینی شدند. «الفوائد الفناریة» به اثری پیوست که vHMML پیش‌تر ساخته بود، و نام مؤلف آن لاتین است. «معدل الصلاة» برکلی همان «الطمأنینة فی الصلاة» سایت ماند.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۷۱۷ به ۹۱٬۶۴۹ و کتابخانه‌ها را از ۴۴۷ به ۴۴۶ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از زاویۀ ازبکیه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-travnik.json`.
