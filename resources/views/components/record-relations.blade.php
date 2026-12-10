@@ -58,7 +58,7 @@
             @foreach($groups as $label => $items)
                 {{-- a long list (the commentaries of a much-read text) opens on its first twelve --}}
                 <div class="space-y-1" x-data="{ all: false }">
-                    <dt class="text-[13px] text-muted">{{ $label }}:@if($items->count() > 12) <span class="tabular-nums">({{ Num::num($items->count()) }})</span>@endif</dt>
+                    <dt class="text-[13px] text-muted">{{ __($label) }}:@if($items->count() > 12) <span class="tabular-nums">({{ Num::num($items->count()) }})</span>@endif</dt>
                     <dd class="space-y-1">
                         @foreach($items as $item)
                             <div @if($loop->index >= 12) x-show="all" x-cloak @endif>

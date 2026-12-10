@@ -3,12 +3,12 @@
     use App\Support\LocalDate;
 @endphp
 {{-- 1. Timeline of copying --}}
-<x-ui.section title="خط زمانی کتابت" id="timeline">
+<x-ui.section title="{{ __('خط زمانی کتابت') }}" id="timeline">
     <x-ui.card>
         @if($t['shown'] < $min)
-            @include('insights.thin', ['n' => $t['shown'], 'what' => 'نسخۀ تاریخ‌دار'])
+            @include('insights.thin', ['n' => $t['shown'], 'what' => __('نسخۀ تاریخ‌دار')])
         @else
-        @include('insights.small', ['n' => $t['shown'], 'what' => 'نسخۀ تاریخ‌دار'])
+        @include('insights.small', ['n' => $t['shown'], 'what' => __('نسخۀ تاریخ‌دار')])
         <div x-data="{ sel: {{ $peak['century'] }}, cs: @js(collect($t['centuries'])->keyBy('century')),
             get decades() { return this.cs[this.sel].decades.map((n, i) => n + this.cs[this.sel].decades_doubtful[i]) },
             {{-- Who ruled the century's busiest city of copying (Insights::dynasties): its runs, with the gaps between them --}}
@@ -25,15 +25,15 @@
                 if (at <= start + 99) { parts.push({ years: start + 100 - at, name: null }) }
                 return parts;
             } }">
-        <p class="text-xs text-muted mb-4">شمار نسخه‌های کتابت‌شده در هر سدۀ هجری. نسخه‌ای که تنها سده یا بخشی از سده دارد («قرن ۱۳»، «اواخر قرن ۱۲») لایۀ خود را دارد و اگر بازه‌اش دو سده را بگیرد، میان آن دو بخش شده است. روی هر سده بزنید تا نسخه‌های آن در جست‌وجو باز شود.</p>
+        <p class="text-xs text-muted mb-4">{{ __('شمار نسخه‌های کتابت‌شده در هر سدۀ هجری. نسخه‌ای که تنها سده یا بخشی از سده دارد («قرن ۱۳»، «اواخر قرن ۱۲») لایۀ خود را دارد و اگر بازه‌اش دو سده را بگیرد، میان آن دو بخش شده است. روی هر سده بزنید تا نسخه‌های آن در جست‌وجو باز شود.') }}</p>
 
-        @include('insights.century-bars', ['rows' => $t['centuries'], 'unit' => 'نسخه', 'label' => 'شمار نسخه‌ها در هر سده',
+        @include('insights.century-bars', ['rows' => $t['centuries'], 'unit' => __('نسخه'), 'label' => __('شمار نسخه‌ها در هر سده'),
             'href' => fn ($c) => $search('manuscripts', ['century' => $c])])
 
         {{-- Decades of one century --}}
         <div class="mt-6 pt-4 border-t border-line">
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <span class="text-muted me-1">دهه‌های سدۀ</span>
+                <span class="text-muted me-1">{{ __('دهه‌های سدۀ') }}</span>
                 @foreach($t['centuries'] as $row)
                     <button type="button" @click="sel = {{ $row['century'] }}"
                             :class="sel === {{ $row['century'] }} ? 'bg-cinnabar text-on-cinnabar border-cinnabar' : 'bg-surface text-ink border-line hover:border-cinnabar'"
@@ -45,7 +45,7 @@
                 <div class="flex items-end gap-1 h-28 border-b border-line">
                     <template x-for="(n, i) in decades" :key="i">
                         <div class="flex-1 h-full flex flex-col justify-end items-center gap-0.5 min-w-0"
-                             :data-tip="`${((sel - 1) * 100 + i * 10 + 1).toLocaleString('fa-IR', {useGrouping: false})} تا ${((sel - 1) * 100 + i * 10 + 10).toLocaleString('fa-IR', {useGrouping: false})}: ${n.toLocaleString('fa-IR')} نسخه` + (cs[sel].decades_doubtful[i] ? `، ${cs[sel].decades_doubtful[i].toLocaleString('fa-IR')} مردد` : '')">
+                             :data-tip="`${'{{ __(':from تا :to') }}'.replace(':from', ((sel - 1) * 100 + i * 10 + 1).toLocaleString('fa-IR', {useGrouping: false})).replace(':to', ((sel - 1) * 100 + i * 10 + 10).toLocaleString('fa-IR', {useGrouping: false}))}: ${'{{ __(':n نسخه') }}'.replace(':n', n.toLocaleString('fa-IR'))}` + (cs[sel].decades_doubtful[i] ? `، ${'{{ __(':n مردد') }}'.replace(':n', cs[sel].decades_doubtful[i].toLocaleString('fa-IR'))}` : '')">
                             <span class="text-[10px] text-muted tabular-nums" x-text="n.toLocaleString('fa-IR')"></span>
                             <span class="w-full max-w-10 flex flex-col-reverse rounded-t-[4px] overflow-hidden"
                                   :style="`height: max(${n ? 2 : 0}px, ${n * 100 / Math.max(1, ...decades)}%)`">
@@ -61,34 +61,33 @@
                     </template>
                 </div>
                 <div x-show="band.length" class="mt-2" data-insights-band>
-                    <div class="flex gap-px h-6 text-[10px] leading-6 text-ink" role="list" aria-label="حکومت‌ها در این سده">
+                    <div class="flex gap-px h-6 text-[10px] leading-6 text-ink" role="list" aria-label="{{ __('حکومت‌ها در این سده') }}">
                         <template x-for="(part, i) in band" :key="sel + '-' + i">
                             <span role="listitem" class="min-w-0 truncate text-center px-1" :style="`flex: ${part.years} 1 0`"
                                   :class="part.name ? (i % 2 ? 'bg-gold/35' : 'bg-gold/55') : 'bg-line/60'"
-                                  :data-tip="part.name ? `${part.name}: ${part.from.toLocaleString('fa-IR', {useGrouping: false})} تا ${part.to.toLocaleString('fa-IR', {useGrouping: false})}` : 'حکومتی شناخته نیست'"
+                                  :data-tip="part.name ? `${part.name}: ${'{{ __(':from تا :to') }}'.replace(':from', part.from.toLocaleString('fa-IR', {useGrouping: false})).replace(':to', part.to.toLocaleString('fa-IR', {useGrouping: false}))}` : '{{ __('حکومتی شناخته نیست') }}'"
                                   x-text="part.name || ''"></span>
                         </template>
                     </div>
                     <p class="mt-1 text-[11px] text-muted">
-                        حکومت بر <span class="text-ink" x-text="rule[sel]?.city"></span>، شهری که بیشترین نسخۀ سال‌دار این سده در آن کتابت شده است
-                        (<span x-text="rule[sel]?.count.toLocaleString('fa-IR')"></span> نسخه). مرز حکومت‌ها تقریبی و به دقت دهه است.
+                        {!! __('حکومت بر :city، شهری که بیشترین نسخۀ سال‌دار این سده در آن کتابت شده است (:count نسخه). مرز حکومت‌ها تقریبی و به دقت دهه است.', ['city' => '<span class="text-ink" x-text="rule[sel]?.city"></span>', 'count' => '<span x-text="rule[sel]?.count.toLocaleString(\'fa-IR\')"></span>']) !!}
                     </p>
                 </div>
-                <p class="mt-2 text-[11px] text-muted">تنها نسخه‌های سال‌دار، چون نسخه‌ای که تنها سده‌اش معلوم است، دهه ندارد.</p>
+                <p class="mt-2 text-[11px] text-muted">{{ __('تنها نسخه‌های سال‌دار، چون نسخه‌ای که تنها سده‌اش معلوم است، دهه ندارد.') }}</p>
                 <p class="mt-3 text-xs">
                     <a :href="`{{ $search('manuscripts') }}&century=${sel}`" class="text-cinnabar font-semibold hover:underline">
-                        دیدن نسخه‌های سال‌دار سدۀ <span x-text="sel.toLocaleString('fa-IR')"></span> در جست‌وجو ←
+                        {!! __('دیدن نسخه‌های سال‌دار سدۀ :century در جست‌وجو ←', ['century' => '<span x-text="sel.toLocaleString(\'fa-IR\')"></span>']) !!}
                     </a>
                 </p>
             </div>
         </div>
 
         <p class="mt-5 text-xs text-muted leading-relaxed">
-            بر پایۀ {{ Num::num($t['shown']) }} نسخه، یعنی {{ $pct($t['coverage']) }} نسخه‌ها، که تاریخ کتابتشان ثبت شده است:
-            {{ Num::num($t['exact']) }} با سال معین و {{ Num::num($t['range']) }} تنها با سده یا بخشی از آن.
-            @include('insights.doubtful-note', ['layers' => $t, 'unit' => 'نسخه', 'what' => 'تاریخ کتابتشان'])
-            @if($t['outside'] > 0){{ Num::num($t['outside']) }} نسخۀ بیرون از سده‌های {{ Num::digits(config('insights.centuries')[0]) }} تا {{ Num::digits(config('insights.centuries')[1]) }} در نمودار نیامده است.@endif
-            @if($t['open'] > 0){{ Num::num($t['open']) }} نسخه با بازۀ باز («پیش از ۱۱۰۰»، «پس از ۱۲۰۰») جدا شمرده شده و در نمودار نیامده است.@endif
+            {{ __('بر پایۀ :n نسخه، یعنی :pct نسخه‌ها، که تاریخ کتابتشان ثبت شده است:', ['n' => Num::num($t['shown']), 'pct' => $pct($t['coverage'])]) }}
+            {{ __(':exact با سال معین و :range تنها با سده یا بخشی از آن.', ['exact' => Num::num($t['exact']), 'range' => Num::num($t['range'])]) }}
+            @include('insights.doubtful-note', ['layers' => $t, 'unit' => __('نسخه'), 'what' => __('تاریخ کتابتشان')])
+            @if($t['outside'] > 0){{ __(':n نسخۀ بیرون از سده‌های :from تا :to در نمودار نیامده است.', ['n' => Num::num($t['outside']), 'from' => Num::digits(config('insights.centuries')[0]), 'to' => Num::digits(config('insights.centuries')[1])]) }}@endif
+            @if($t['open'] > 0){{ __(':n نسخه با بازۀ باز («پیش از ۱۱۰۰»، «پس از ۱۲۰۰») جدا شمرده شده و در نمودار نیامده است.', ['n' => Num::num($t['open'])]) }}@endif
         </p>
         @include('insights.explain', ['note' => $notes['timeline'], 'tables' => $tables['timeline']])
         </div>

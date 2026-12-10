@@ -11,9 +11,9 @@
 @endphp
 @if($presets)
     <nav class="flex flex-wrap items-baseline gap-x-2 gap-y-1.5 text-xs px-4 py-3 border-t border-line" aria-labelledby="insights-presets" data-insights-presets>
-        <h2 id="insights-presets" class="text-muted font-normal">چند دامنه برای دیدن:</h2>
+        <h2 id="insights-presets" class="text-muted font-normal">{{ __('چند دامنه برای دیدن:') }}</h2>
         @foreach($presets as $preset)
-            <a href="{{ $pageUrl($preset['topic'] ?? $topic, $preset['query']) }}" rel="nofollow" title="{{ Num::num($preset['count']) }} نسخه. {{ $preset['note'] }}"
+            <a href="{{ $pageUrl($preset['topic'] ?? $topic, $preset['query']) }}" rel="nofollow" title="{{ trans_choice(':count نسخه', $preset['count'], ['count' => Num::num($preset['count'])]) }}. {{ $preset['note'] }}"
                class="px-2.5 py-0.5 rounded-full border border-line text-muted hover:text-cinnabar hover:border-cinnabar transition">{{ $preset['label'] }}</a>
         @endforeach
     </nav>

@@ -74,6 +74,17 @@ return [
             'roles' => ['*'],
             'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
         ],
+        // Readers' public notes on the sources' text (step 14.582, backlog item 118)
+        'notes.reviewed' => [
+            'label' => 'نتیجۀ داوری یادداشت‌های عمومی و پیوندهای من از متن منابع',
+            'roles' => ['*'],
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
+        ],
+        'notes.pending' => [
+            'label' => 'یادداشت عمومی یا پیوند تازه از متن منابع برای داوری',
+            'permission' => 'notes.review',
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
+        ],
         // Letters between the staff and a user (backlog item 91)
         'suggestion.question' => [
             'label' => 'پرسش و پیام داور دربارۀ پیشنهادهای من',

@@ -41,6 +41,9 @@ class NotesController extends Controller
             $note->linkTo($record, $page, $this->anchor($request, $record));
         }
         $note->syncTextLinks();
+        if ($request->boolean('public') && $note->anchored()) {
+            $note->makePublic($request->user(), $this->creditName($request));
+        }
 
         return $this->json($note);
     }
@@ -53,10 +56,18 @@ class NotesController extends Controller
         if ($request->has('pinned')) {
             $note->pinned = $request->boolean('pinned');
         }
+        if ($request->has('tags')) {
+            $note->tags = \App\Support\Tags::clean($request->input('tags'));
+        }
         $textChanged = $note->isDirty('body');
+        $edited = $note->isDirty(['body', 'title']);
         $note->save();
         if ($textChanged) {
             $note->syncTextLinks();
+        }
+        // a public note edited goes to review again, unless its writer may publish (step 14.582)
+        if ($edited && $note->public_status) {
+            $note->makePublic($request->user(), $note->credit_name ?? $note->held_credit_name);
         }
 
         return $this->json($note);
@@ -70,6 +81,30 @@ class NotesController extends Controller
         return response()->json(['deleted' => true]);
     }
 
+    /**
+     * Makes a note on a piece of a source's text public, under the name given, or private again (step 14.582,
+     * backlog item 118). A note on no piece of text cannot be public.
+     */
+    public function publicity(Request $request, Note $note): JsonResponse
+    {
+        $this->own($request, $note);
+        $request->validate(['public' => ['required', 'boolean'], 'credit_name' => ['nullable', 'string', 'max:150']]);
+        if (! $request->boolean('public')) {
+            $note->makePrivate();
+        } elseif (! $note->anchored()) {
+            return response()->json(['message' => 'تنها یادداشتی که روی تکه‌ای از متن منبع است عمومی می‌شود.'], 422);
+        } else {
+            $note->makePublic($request->user(), $this->creditName($request));
+        }
+
+        return $this->json($note->fresh());
+    }
+
+    private function creditName(Request $request): ?string
+    {
+        return mb_substr(trim((string) $request->input('credit_name')), 0, 150) ?: null;
+    }
+
     /** Links the note to one more record, chosen from the picker. */
     public function link(Request $request, Note $note): JsonResponse
     {
@@ -80,12 +115,33 @@ class NotesController extends Controller
         return $this->json($note);
     }
 
+    /**
+     * A new place for the piece of text a note is on, chosen by its writer when the old one is no longer found
+     * (step 14.589). A public note goes to review again, as after an edit.
+     */
+    public function reanchor(Request $request, Note $note, NoteLink $link): JsonResponse
+    {
+        $this->own($request, $note);
+        abort_unless($link->note_id === $note->id && $link->quote !== null, 404);
+        $anchor = $this->anchor($request, $link->linkable ?? abort(404));
+        abort_unless($anchor, 422);
+        $link->update($anchor + ['lost' => false]);
+        if ($note->public_status) {
+            $note->makePublic($request->user(), $note->credit_name ?? $note->held_credit_name);
+        }
+
+        return $this->json($note);
+    }
+
     /** Takes a link off; a link of the text comes back as long as its address is in the text. */
     public function unlink(Request $request, Note $note, NoteLink $link): JsonResponse
     {
         $this->own($request, $note);
         abort_unless($link->note_id === $note->id, 404);
         $link->delete();
+        if ($note->public_status && ! $note->anchored()) {
+            $note->makePrivate();
+        }
 
         return $this->json($note);
     }
@@ -154,7 +210,7 @@ class NotesController extends Controller
      *
      * @return array{quote: string, prefix: ?string, suffix: ?string}|null
      */
-    private function anchor(Request $request, Model $record): ?array
+    public function anchor(Request $request, Model $record): ?array
     {
         if (! $request->filled('anchor.quote')) {
             return null;
@@ -171,7 +227,7 @@ class NotesController extends Controller
     }
 
     /** @return array{0: Model, 1: int} */
-    private function record(Request $request): array
+    public function record(Request $request): array
     {
         $data = $request->validate([
             'type' => 'required|string|in:' . implode(',', array_keys(Bookmark::TYPES)),

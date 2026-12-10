@@ -11,8 +11,8 @@
         <button type="button" x-show="show" x-cloak x-on:mousedown.prevent x-on:click="copy()" data-cite-quote
             :style="`left: ${x}px; top: ${y}px`"
             class="fixed z-40 -translate-x-1/2 -translate-y-full -mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border border-cinnabar bg-cinnabar text-on-cinnabar text-xs font-semibold shadow-md cursor-pointer whitespace-nowrap">
-            <span x-show="! done">رونوشت با ارجاع</span>
-            <span x-show="done" x-cloak>رونوشت شد</span>
+            <span x-show="! done">{{ __('رونوشت با ارجاع') }}</span>
+            <span x-show="done" x-cloak>{{ __('رونوشت شد') }}</span>
         </button>
     </template>
 </div>

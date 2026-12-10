@@ -20,12 +20,14 @@ until it is whole.
 - In a public template, show numbers with `Num::digits` / `Num::num` and the site's own dates with `@jdate` or
   `LocalDate::format`, not `Fa::` or `Jalali::`: a test fails on those. `Fa` and `Jalali` stay for keys, index fields,
   stored data, commands and the panel.
-- In a template whose text is already wrapped (`works/show`, `manuscripts/show`, `layouts/app` and the components they
-  include; the list grows), write new interface text as
+- In a template whose text is already wrapped (every public template but `compare`, `messages/*`, `my/*`,
+  `auth/*` and the desk components `bookmark`, `text-notes`, `project-picker`, `feedback`, `edit/inline-desk`), write new interface text as
   `{{ __('متن فارسی') }}`, a sentence with a name or number in it as `__('… :name …', [...])` or
   `trans_choice(':count …', $n, ['count' => Num::num($n)])`, and add its Arabic to `lang/ar.json`.
   `scripts/dev/i18n-keys --missing` lists what has no Arabic yet, and `TranslationsTest` fails on it. The terms are in
-  `docs/plans/i18n-glossary.md`. `scripts/dev/i18n-left <template>` lists the lines of a template that still hold
+  `docs/plans/i18n-glossary.md`. Count sentences go through `trans_choice`: `__()` prints an Arabic value with plural
+  forms whole. Where one word of a sentence varies, choose between two whole keys
+  (`__($many ? 'جلدهای :numbers' : 'جلد :numbers', …)`), not a key with the word as a placeholder. `scripts/dev/i18n-left <template>` lists the lines of a template that still hold
   bare Persian text.
 - One sentence is one key, even with a link, a tag or a live value in the middle: pass that piece as a placeholder and
   print the sentence raw, with every value escaped by hand:
@@ -83,6 +85,10 @@ A push to `main` deploys to production (Coolify) and runs the migrations, so pus
   directly: every checkout tests against the same `fahares_test` database, and two runs at once deadlock on its
   migrations. The script waits for a lock shared by all sessions (and for any phpunit started without it);
   `--status` shows who holds it. A session that tests against its own database may keep doing so.
+- A run without `--filter` goes in parallel (ParaTest, 3 processes, each on its own `fahares_test_test_N`, all under
+  the same lock); `--serial` runs it in one process, `--processes=N` or `FAHARES_TEST_PROCESSES` changes N. A filtered
+  run stays serial. A test may not share a fixed file or directory with a test of another class: give it a unique
+  name (`uniqid()`), since classes of one run go to different processes.
 - A full run (no options) that passes with the code committed records the commit's code tree (every file but `docs/`
   and the top-level `*.md`) in `~/.fahares/tested.tsv`. `scripts/dev/test-suite --tested` exits 0 when the current
   commit's code is there, so the releasing session runs the suite only when a batch's code is new: several branches

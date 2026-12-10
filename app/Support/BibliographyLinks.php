@@ -581,16 +581,14 @@ class BibliographyLinks
         if ($viewer && self::sources()[$key]['volumes'] === 1) {
             return $column >= ($viewer['first_pages'][1] ?? 1) && $column <= ($viewer['last_pages'][1] ?? 0) ? 1 : null;
         }
-        if (empty($viewer['first_pages'])) {
+        // only when every volume's pages are known and one of them holds the page: of the Pakistan union catalogue, with
+        // two of its fourteen volumes ranged, «مشترک پاکستان 11-747» is not page 11 of volume 5 (step 14.590)
+        if (empty($viewer['first_pages']) || count($viewer['last_pages']) < self::sources()[$key]['volumes']) {
             return null;
         }
-        foreach ($viewer['last_pages'] as $volume => $last) {
-            if ($column >= ($viewer['first_pages'][$volume] ?? 1) && $column <= $last) {
-                return $volume;
-            }
-        }
+        $holding = array_keys(array_filter($viewer['last_pages'], fn ($last, $v) => $column >= ($viewer['first_pages'][$v] ?? 1) && $column <= $last, ARRAY_FILTER_USE_BOTH));
 
-        return null;
+        return count($holding) === 1 ? $holding[0] : null;
     }
 
     /** The source whose name ends the text before a number, with at most «:»، «،» or «(چاپ استانبول)» between. */
@@ -1035,11 +1033,15 @@ class BibliographyLinks
         if (isset($context['after']) && ! preg_match('/(?:' . $context['after'] . ')$/u', $plainBefore)) {
             return null;
         }
-        if (! preg_match_all('/\(\s*([^()\-\n]{2,30}?)\s*-\s*([^()\n]{2,60}?)\s+ش\s*:/u', $before, $lines, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        // the copy line, Dena's «(تهران - ملک ش: ۲۷۳۹)», or as the citing source writes it (contextual.line: Fankha's «تهران؛
+        // ملک؛ شماره نسخه: ۲۷۳۹», step 14.595); its first group the city, its second the library
+        $header = $context['line'] ?? '\(\s*([^()\-\n]{2,30}?)\s*-\s*([^()\n]{2,60}?)\s+ش\s*:';
+        if (! preg_match_all('/' . $header . '/u', $before, $lines, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
             return null;
         }
         $line = end($lines);
-        if (preg_match('/[0-9۰-۹]+\s*\.\s*\(/u', substr($before, $line[0][1] + strlen($line[0][0])))) {
+        // another copy's line begun after it, «۶۵۹۹۸. (», whose library it does not name
+        if (preg_match('/' . ($context['next'] ?? '[0-9۰-۹]+\s*\.\s*\(') . '/u', substr($before, $line[0][1] + strlen($line[0][0])))) {
             return null;
         }
         [$city, $library] = [$line[1][0], $line[2][0]];

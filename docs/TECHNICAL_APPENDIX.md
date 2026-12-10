@@ -17558,6 +17558,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مقایسۀ HTML فارسی:** جز صفحۀ نخست (نمونۀ تصادفی)، تنها دو تفاوت در همۀ صفحه‌های دارای میز پیشنهاد: `.replace` در JS، و سطرشکنی پیش از پیوند «پیشنهادهای من» که یک فاصله شد.
 - **مانده:** `components/bookmark` و `my/desk-*` در انتشارهای ۴۱۹ و ۴۲۰ از سمت `main` آمدند و متنشان در `__()` نیست. نشست میز کار هنوز این پرونده‌ها را عوض می‌کند (مرحلۀ «د» در صف)، پس پیچیدنشان به پایان آن مرحله‌ها می‌ماند.
 
+- **فهرست کتب مشایخ ج ۱ (`shaykhi`):** `../fahares-sources/shaykhi/v01-02.pdf`، برگ ۱۸ تا ۱۵۲. صفحۀ راست برگ L برابر 2L − ۳۴ است. سرصفحۀ برگ‌های ۱۸، ۲۰، ۴۰، ۸۰، ۱۲۰، ۱۵۱ و ۱۵۲ دیده شد و برگ تکراری ندارد (برخلاف ج ۲). نقشه `shaykhi/v01.map.json`، ص ۲ تا ۲۷۰. ص ۵۶–۵۷ شرح آثار حاج محمدکریم‌خان است، که ارجاع‌های «الکتاب المبین»، «مصباح السالکین»، «مجالس» و «توحید» به آن است. برگه‌ها با `--keep-foot --mupdf --width 1611` ساخته شدند (۲۶۹ پرونده).
+- **استوری ج ۲، بخش ۲، E. Medicine (۱۹۷۱):** archive.org `StoreyPersianLiteratureMedicine`، در `../fahares-sources/storey/medicine/` (`v02-medicine.pdf` md5 `631ebb5b96442e18b915cb42b8337a5f`، و `text.pdf` با لایۀ متن). هر برگ یک دوصفحه‌ای است: چپ = 2L + ۱۸۴، راست = 2L + ۱۸۵، ص ۱۹۳ (برگ ۴) تا ۳۴۷ (برگ ۸۱). این از شمارۀ صفحه‌های لایۀ متن هر ۸۱ برگ سنجیده شد. ص ۲۱۹ «Mufarrih al-qulub» و ص ۲۹۴ «Asbab al-tadwiyah» را دارند. نقشه `storey/medicine/v02.map.json`، ۱۵۵ برگه.
+- **کد:** `config/bibliography.php`: `shaykhi` با `first_pages` `[1 => 2, 2 => 2]` و `last_pages` `[1 => 270, 2 => 465]`. `storey` با `first_pages` `[2 => 193]` و `last_pages` `[1 => 780, 2 => 347]`. `BibliographyLinksTest` هر دو را می‌سنجد.
+- **تمرین روی `fahares_prod`:** `sources:backfill --only=registry` «volumes given pages 2»، اجرای دوم بی آن. اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. ۳۲۰۲۵ (424/1) و ۳۴۰۳۹ (359/2) بی‌پیوند ماندند.
+- **برای تولید:**
+  1. فرستادن برگه‌ها: `C=shaykhi` و `C=storey` با `../fahares-sources/sezgin/send.sh`، تا «missing 0».
+  2. پس از انتشار، با `prod-run` و پشتیبان: `php artisan sources:backfill --only=registry`، نخست با `--dry-run`، با انتظار «volumes given pages 2».
+
 ### گام ۱۴.۵۷۵: اشتراک پروژه (`share_token`، `published_at`) و `ListsController`
 - **migration ‏`2026_12_09_600001`:** به `projects` این ستون‌ها افزوده شد: `share_token` (۴۰، یکتا)، `published_at` (نمایه‌دار)، `public_name` (۱۵۰) و `share_notes`.
 - **`PATCH /my/desk/projects/{project}/share`** (`ProjectsController::share`):
@@ -17645,6 +17653,82 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `.bg-parchment-pattern`، کلاس `<body>` در `layouts/app`، به‌جای نقطه‌های شعاعی پیشین این کاشی را تکرار می‌کند.
   - `--paper` (کلاس `bg-paper`) دست نخورد.
 
+### گام ۱۴.۵۸۲: یادداشت عمومی (`notes.public_status`) و `NoteReviewController`
+- **migration ‏`2026_12_10_100001`:**
+  - به `notes` این ستون‌ها افزوده شد: `public_status` (تهی، `pending`، `published` یا `rejected`؛ نمایه‌دار)، `credit_name`، `held_credit_name`، `published_at`، `reviewed_by`، `reviewed_at` و `review_note`.
+  - `notes.publish` و `notes.review` به نقش `editor` داده می‌شوند، اگر آن نقش در `role_permissions` سطری داشته باشد. سپس `Permissions::flush()`.
+- **`Note::makePublic($user, $name)`:**
+  - نام را با `HeldCredit::columns` می‌گذارد.
+  - با `notes.publish` وضعیت `published` می‌شود، وگرنه `pending`، و به دارندگان `notes.review` اعلان `notes.pending` می‌رود.
+  - پس از ویرایش متن یا عنوان یادداشت عمومی هم صدا زده می‌شود.
+  - `HeldCredit::release` نام‌های نگه‌داشتۀ یادداشت‌ها را هم آزاد می‌کند.
+- **مسیرها:**
+  - `PATCH /my/desk/notes/{note}/public` (`NotesController::publicity`): یادداشت بی تکۀ متن ۴۲۲ می‌دهد. برداشتن آخرین پیوند تکه‌دار، یادداشت را خصوصی می‌کند.
+  - `POST /my/desk/notes` حالا `public` و `credit_name` هم می‌گیرد.
+  - پنل: `GET /admin/notes` و `POST /admin/notes/{note}/review` (`decision`: `publish` یا `reject`، و `review_note`)، با `can:notes.review`. اعلان `notes.reviewed` به نویسنده می‌رود.
+- **`<x-text-notes>`:**
+  - برای مهمان هم رندر می‌شود.
+  - یادداشت‌های خود خواننده را با وضعیتشان می‌آورد، و تا ۲۰۰ یادداشت منتشرشدۀ دیگران را که `lost` نیستند.
+  - نشان یادداشت دیگران `desk-mark--public` است.
+  - کلیک مهمان، لنگر را در `sessionStorage` (`fahares-text-note`) نگه می‌دارد و به `/login?intended=…` می‌رود. پس از ورود، `resume()` تکه را دوباره پیدا و انتخاب می‌کند و جعبۀ نوشتن را باز می‌کند.
+- **آزمون‌ها:** `tests/Feature/PublicTextNotesTest.php` (۲).
+
+### گام ۱۴.۵۸۴: رشته‌های جستجو، صفحۀ نخست، شخص و کتابخانه
+
+- **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
+- **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
+- **`i18n-wrap`:** متنی که حرف ندارد (فقط نشانه) و متن درون `<code>` دیگر پیچیده نمی‌شود؛ دومی با «example in <code>, left as data» گزارش می‌شود.
+- **دانسته دست‌نخورده:** مقایسه با داده (`!== 'ایران'`، `str_starts_with(…, 'کتابخانه')`)، «ج …» و «ص …» که به پرس‌وجوی جستجو می‌رود، regexهای یکسان‌سازی حروف در `combobox`، و `"\x01ال\x02"`.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
+- **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۸۵: اجرای موازی آزمون‌ها با ParaTest
+
+- **وابستگی:** `brianium/paratest` ^7.20 در `require-dev` (v7.20.0، همراه `fidry/cpu-core-counter` و `jean85/pretty-package-versions`). هر checkout تا `composer install` نکرده ParaTest ندارد و `test-suite` آن را سریالی اجرا می‌کند و پیام می‌دهد. پس از انتشار، در checkout اصلی: `docker exec -w /var/www/html fahares_app composer install`.
+- **`scripts/dev/test-suite`:**
+  - بی `--filter`: `php artisan test --parallel --processes=$FAHARES_TEST_PROCESSES` (پیش‌فرض ۳). `--serial` (یا `--processes=1`) یک پردازه است و `--processes=N` شمار را تعیین می‌کند. این دو گزینه به artisan نمی‌روند.
+  - با `--filter`: سریالی، مگر آنکه `--processes` داده شود.
+  - Laravel (`TestDatabases`) پایگاه‌دادۀ پردازۀ k را `fahares_test_test_k` می‌نامد. کاربر برنامه اجازۀ `CREATE DATABASE` ندارد، پس اسکریپت پیش از اجرا آن‌ها را با root در `fahares_mariadb` می‌سازد (`CREATE DATABASE IF NOT EXISTS` و `GRANT` بر همان نام). `RefreshDatabase` هر کدام را در آغاز پردازه `migrate:fresh` می‌کند (حدود ۱۱ ثانیه).
+  - همان قفل `~/.fahares/test.lock` همۀ این پایگاه‌داده‌ها را هم در بر می‌گیرد. انتظار برای phpunit بی‌قفل اکنون `paratest` را هم می‌شناسد.
+  - «اجرای کامل» یعنی هیچ گزینه‌ای جز `--serial` و `--processes` نباشد، و ثبت در `tested.tsv` مثل قبل است. ستون ششم `test-runs.log` حالت اجراست: `serial` یا `pN`.
+- **آزمون‌ها:**
+  - `tests/TestCase.php`: محافظ `beforeRefreshingDatabase` نام‌های `…_test` و `…_test_test_N` را می‌پذیرد. در اجرای موازی (`ParallelTesting::token()`) `visits.buffer` و `visits.metrics_buffer` پسوند `-N` می‌گیرند.
+  - `phpunit.xml`: `SITE_METRICS_BUFFER=/tmp/fahares-site-metrics-test`. پیش از این، ۴۰۴ها و زمان‌های مسیرِ آزمون‌ها در `storage/framework/site-metrics` خود checkout نوشته می‌شد.
+  - بررسی مسیرهای ثابت در `tests/`: هر فایل با نام ثابت (`testing-lives.json`، `testing-period-decisions*.json`، `app/coverage/masjid-test.tsv`) فقط در یک کلاس است. ParaTest کلاس را تقسیم نمی‌کند، پس دو پردازه به یک فایل نمی‌رسند. `Storage::fake` در Laravel خودش پسوند پردازه می‌گیرد.
+- **سنجش:** همۀ اجراها زیر همان قفل، ۱۹ آذر ۱۴۰۵ از ساعت ۱:۱۳ تا ۲:۵۷. «همسایه‌ها» اجراهای کامل سریالیِ نشست‌های دیگر درست پیش و پس از آن‌اند. حافظه‌ها اوجِ `memory.current` در cgroup کانتینرهاست و «آزاد» کمترین `MemAvailable` دستگاه. CPU کانتینر برنامه فرمان‌های نشست‌های دیگر را هم دارد و برای مقایسه به کار نرفت. دستگاه i5-1135G7 است (۴ هسته، ۸ رشته) با ۷٫۵ گیگابایت رم.
+
+| اجرا | زمان | همسایه‌ها | بیشترین بار | کانتینر برنامه | MariaDB | فرایندهای آزمون | آزاد |
+|---|---|---|---|---|---|---|---|
+| سریالی ۱ | ۲۸۰ ث | ۲۴۷، ۲۵۳ | ۳٫۹ | ۵۰۹ م | ۲۴۰ م | — | ۱۰۳۰ م |
+| سریالی ۲ | ۲۳۴ ث | ۲۲۶ | ۲٫۴ | ۷۷۵ م | ۴۴۸ م | ۴۳۴ م | ۱۶۴۸ م |
+| N=2 الف | ۲۳۳ ث | ۲۴۵، ۲۷۹ | ۷٫۰ | ۱۰۳۱ م | ۲۶۸ م | — | ۸۴۲ م |
+| N=2 ب | ۲۱۳ ث | ۳۹۷ | ۶٫۴ | ۸۲۳ م | ۴۳۸ م | ۷۱۷ م | ۱۱۹۱ م |
+| N=3 الف | ۱۶۵ ث | ۲۰۹، ۲۶۲ | ۶٫۹ | ۸۴۰ م | ۲۹۰ م | — | ۱۰۲۰ م |
+| N=3 ب | ۲۶۸ ث | ۴۰۳، ۳۹۲ | ۹٫۹ | ۱۲۵۴ م | ۴۱۰ م | ۸۹۷ م | ۱۱۵۹ م |
+| N=3 ج | ۲۵۲ ث | ۴۰۵ | ۹٫۶ | ۸۴۹ م | ۳۴۹ م | ۷۱۰ م | ۱۲۶۲ م |
+| N=4 الف | ۱۷۹ ث | ۲۶۲، ۴۰۳ | ۷٫۹ | ۱۱۰۶ م | ۲۸۹ م | — | ۱۱۱۷ م |
+| N=4 ب | ۲۰۸ ث | ۳۹۲، ۳۷۶ | ۷٫۹ | ۱۰۱۱ م | ۴۸۹ م | ۸۴۶ م | ۱۲۳۸ م |
+
+  - نسبت به همسایه‌ها: سریالی حدود ۱٫۰ تا ۱٫۱، N=2 حدود ۰٫۵ تا ۰٫۹، N=3 حدود ۰٫۶ تا ۰٫۷، N=4 حدود ۰٫۵۵.
+  - همۀ اجراها ۱۳۷۴ آزمون و ۲۷٬۰۶۱ assertion سبز داشتند.
+  - مجموع زمان آزمون‌ها حدود ۲۳۲ ثانیه است و بزرگ‌ترین کلاس (`SuggestionWorkflowTest`) ۲۲ ثانیه، پس تقسیم کار گلوگاه نیست. گلوگاه پردازنده است: ۴ هستۀ واقعی میان پردازه‌های آزمون، MariaDB و کار نشست‌های دیگر (تبدیل PDF، ساخت snapshot در همان کانتینر).
+  - N=4 در این دو اجرا اندکی بهتر از N=3 بود، ولی یک پردازۀ ۲۰۰ تا ۲۷۰ مگابایتی دیگر می‌خواهد و هر ۴ هستۀ واقعی را می‌گیرد. با بار ۳۲ که پیش‌تر دیده شده، ۳ پیش‌فرض امن‌تر است. `FAHARES_TEST_PROCESSES=4` در دسترس است.
+
+### گام ۱۴.۵۸۶: شکل‌های ارجاع فهرست مدرسۀ شهید مطهری
+- **داده:** [citation_forms_motahhari_step14_586.php](../database/data/citation_forms_motahhari_step14_586.php) دو شکل `page_text` با `{volumes, pairs_by_fit}` می‌سازد. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_motahhari_catalogue_reads_the_old_sepahsalar_catalogue_both_ways`.
+- **سنجش همۀ منبع‌ها:** `sources:link-coverage --sample=0 --top=0 --max-pages=400`.
+
+### گام ۱۴.۵۸۷: `rich()` در فرم اعلان
+- در `x-data` فرم `admin/announcements/edit`، تابع `rich(s)` متن را با `textContent` و `innerHTML` یک `div` می‌گریزاند، سپس همان الگوی `AnnouncementText::LINK` را به `<a>` با `target="_blank"` و کلاس `underline text-cinnabar` بدل می‌کند.
+- پیش‌نمایش پست کانال برای متن تلگرام و متن اعلان، `x-html="rich(…)"` را به‌جای `x-text="plain(…)"` به کار می‌برد. `plain()` فقط برای شمار نویسه می‌ماند.
+
 ### گام ۱۴.۵۸۸: vHMML، کتابخانۀ خالدیۀ قدس
 - **کتابخانه:** repository 575، `ps-jerusalem-khalidi-library` (تازه؛ نام «کتابخانۀ خالدیه»، شهر قدس، کشور فلسطین). ۱٬۶۷۹ رکورد با ۱٬۸۸۳ قلم. شمارۀ قلم‌ها مانند «MS 947 (AKDI 00292 0947)» است: شمارۀ کتابخانه با شمارۀ پروژۀ عکس‌برداری.
 - **`build.sh`:** `khalidi` در `order` پس از وین آمد، و در `later_titles`.
@@ -17690,3 +17774,103 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ۱۷ صفحۀ کتابخانه، ۳۴ نسخه و آثارشان: ۸۲ پاسخ ۲۰۰.
 - **تولید:** پس از خالدیه، ۱۷ پرونده به ترتیب `order`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-ye-<name>.json`.
 
+### گام ۱۴.۵۸۹: `TextAnchor::locate`، `NotesController::reanchor` و `NoteReviewController::suggest`
+- **`TextAnchor::locate($quote, $text, $prefix, $suffix)`:**
+  - جای تکه را به‌صورت `[start, end)` در متن تاشده برمی‌گرداند. `found()` همین را به کار می‌برد.
+  - سه گام دارد:
+    1. خود تکه، در جایی که پیش و پسش بیشترین هم‌خوانی را با `prefix` و `suffix` دارد؛
+    2. آنچه میان `prefix` و `suffix` است، اگر هر دو دست‌کم ۸ حرف باشند و درازای میانشان میان نیم و یک‌ونیم برابر تکه باشد؛
+    3. پنجره‌ای به درازای تکه که Dice دوحرفی‌اش بیشترین است، دست‌کم `LIKENESS` (۰٫۷۵)، برای تکه‌های دست‌کم ۱۲ حرفی. جست‌وجو نخست با گام یک‌دهم تکه است، سپس حرف‌به‌حرف در پیرامون بهترین جا.
+  - `find()` در `resources/js/text-anchor.js` همین الگوریتم است. `desk:check-anchors` حالا `prefix` و `suffix` را هم می‌دهد.
+- **`PATCH /my/desk/notes/{note}/links/{link}/anchor`** (`desk.notes.reanchor`): لنگر تازه را با همان اعتبارسنجی `anchor` می‌گیرد و `lost` را برمی‌دارد. یادداشت عمومی را با `makePublic` دوباره به داوری می‌فرستد.
+  - در مؤلفه، یادداشت‌های خود خواننده `link` (شناسۀ `note_links`) دارند. حالت `moving` برچسب دکمۀ انتخاب را عوض می‌کند و `start()` را به `move()` می‌برد.
+- **`POST /admin/notes/{note}/suggest`** (`admin.notes.suggest`):
+  - هم `notes.review` لازم است و هم `suggestions.review`.
+  - `type` یکی از `source`، `manuscript`، `work` یا `person` است، و `ref` با `Admin\SuggestionController::recordId` خوانده می‌شود.
+  - `FieldSuggestion` با `kind=note` و `field_name=observation` ساخته می‌شود. `payload.text` عنوان و متن یادداشت است، همراه با نقل تکه. `rationale_citation` عنوان و صفحۀ منبع و نشانی آن است. `credit_name` و `held_credit_name` از یادداشت می‌آیند، و `payload.from_note` شناسۀ یادداشت است.
+  - کارت یادداشت در صف، پیشنهادهای ساخته‌شده از آن را نشان می‌دهد.
+- **آزمون‌ها:** دو آزمون تازه در `tests/Feature/PublicTextNotesTest.php`.
+
+### گام ۱۴.۵۹۰: شکل‌های ارجاع فهرست مسجد اعظم؛ `volumeOfColumn`
+- **داده:** [citation_forms_masjid_azam_step14_590.php](../database/data/citation_forms_masjid_azam_step14_590.php) دو شکل `page_text` می‌سازد، برای `monzavi-nuskhe` و `catalogue-0305e021af80`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **`BibliographyLinks::volumeOfColumn()`، شاخۀ `viewer`:**
+  - اگر شمار جلدهای بازه‌دار کمتر از `volumes` باشد، null برمی‌گرداند.
+  - در غیر این صورت جلد را تنها وقتی برمی‌گرداند که فقط یک جلد صفحه را در بر بگیرد.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_a_bare_page_needs_every_volume_ranged`.
+
+### گام ۱۴.۵۹۱: جدول `text_links`، `TextLinksController` و `TextLinkReviewController`
+- **migration ‏`2026_12_10_200001`:** جدول `text_links` با این ستون‌ها:
+  - `user_id`؛
+  - `linkable_type`/`linkable_id`/`page`، که جلد با صفحه یا مدخل است؛
+  - `quote`، `prefix`، `suffix` و `lost`؛
+  - `target_type`/`target_id`؛
+  - `status` (`pending`، `published` یا `rejected`)، `credit_name`، `held_credit_name`، `reviewed_by`، `reviewed_at` و `review_note`.
+- **`App\Models\TextLink`:**
+  - `TARGETS` نوع‌ها را به کلاس‌ها می‌برد: person، work، manuscript، library و source.
+  - `submit()` با `notes.publish` پیوند را منتشر می‌کند، وگرنه آن را در انتظار می‌گذارد و `notes.pending` را می‌فرستد.
+  - `targetRow()` از `SuggestionRegistry::describe` ساخته می‌شود.
+- **مسیرها:**
+  - `POST /my/text-links`: `link`، `anchor`، `target.type` و `target.id`، و `credit_name`. `NotesController::record` و `anchor` برای همین public شدند. پیوند یکسان دوباره ساخته نمی‌شود. بیشتر از ۱۰۰ پیوند در انتظار برای یک کاربر، ۴۲۹ می‌دهد.
+  - `DELETE /my/text-links/{link}`: تنها برای سازندۀ پیوند.
+  - پنل: `GET /admin/text-links` و `POST /admin/text-links/{link}/review`، با `can:notes.review`. اعلان `notes.reviewed` به سازنده می‌رود.
+- **`<x-text-notes>`:**
+  - پیوندهای منتشرشده‌ای که `lost` نیستند، و همۀ پیوندهای خود خواننده را می‌آورد، تا ۳۰۰.
+  - دکمۀ دوم «پیوند به رکورد» در جعبۀ انتخاب آمد. جعبۀ پیوند `/api/suggestions/lookup` را به کار می‌برد.
+  - نشان پیوندها `desk-link` است، و برای پیوند در انتظار `desk-link--pending`.
+  - `#link-{id}` در نشانی، تکه را نشان می‌دهد و برجسته می‌کند.
+  - `sessionStorage` مهمان حالا `what` (`note` یا `link`) را هم نگه می‌دارد.
+  - هر سه `:style` به شیء تبدیل شدند. بستن به رشته، `display: none` حاصل از `x-show` را پاک می‌کرد، اگر جا هنگام بسته بودن عوض می‌شد.
+- **`<x-source.reader-links :record>`:**
+  - در صفحه‌های شخص، اثر، نسخه، کتابخانه و منبع آمد.
+  - تا ۱۰۰ پیوند منتشرشده را نشان می‌دهد، هر کدام با جای خود در منبع.
+  - متن‌هایش با `__()` نوشته شده‌اند و عربی‌شان در `lang/ar.json` است.
+- **`desk:check-anchors`:** `text_links` را هم وارسی می‌کند.
+- **`Bookmark::moveToTarget`:** `text_links.target_id` رکورد ادغام‌شده را هم جابه‌جا می‌کند.
+- **مجوزها:** برچسب‌ها و شرح `notes.publish` و `notes.review` پیوندها را هم در بر گرفتند. برچسب دو نوع اعلان هم همین‌طور.
+- **آزمون‌ها:** `tests/Feature/TextLinksTest.php` (۲).
+
+### گام ۱۴.۵۹۲: شکل‌های ارجاع «دانشگاه» در الذریعه و فهرست مطهری
+- **داده:** [citation_forms_university_step14_592.php](../database/data/citation_forms_university_step14_592.php) دو شکل `page_text` برای `catalogue-459301b5ba0f` می‌سازد. جلدهای ۱ تا ۷ با `volumes_in` به `catalogue-e745d8f70fe2` می‌روند. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DhariaLibraryCatalogueTest::test_the_university_catalogue_reads_its_first_volumes_in_the_meshkat_catalogue`.
+- **اجرای تولید (به تأیید کاربر «بله، انجام بده» و «پس از انتشار دستورات لازم را اجرا کن»):**
+  - **برگه‌ها:** ۱۸ آذر ۱۴۰۵، ساعت ۲۳:۲۰، پیش از انتشار. `shaykhi` ۲۶۹ و `storey` ۱۵۵ پرونده رفت، و دور دوم برای هر دو «missing 0» داد.
+  - **پشتیبان:** ۱۹ آذر ۱۴۰۵، پس از استقرار `9c66da38`. ردیف‌های `sources` (۲۹۳) و `source_volumes` (۱٬۴۹۲) در `../fahares-sources/backups/step13/step14_572_sources_volumes_before.json` (md5 `7924a9d77afeb83cc1d84916a59885e1`).
+  - **اجرا با `prod-run`:** اجرای آزمایشی و اصلی هر دو «volumes given pages 2» دادند. اجرای آزمایشی دوم بی سطر «given» بود.
+  - **وارسی در fahares.net:** اثر ۵۳۰۵۲ برگۀ `shaykhi`، و ۶۲۴۱۴ و ۴۸۱۲ برگۀ `storey` دارند. `shaykhi/v01/p0056.webp` و `storey/v02/p0219.webp` پاسخ ۲۰۰ دادند.
+
+### گام ۱۴.۵۹۴: رشته‌های آمار، منابع، موضوع، جریده و مشارکت
+
+- **قالب‌ها:** همۀ `insights/*` (صفحه، فرم فیلتر، ۳۴ نمودار)، `sources/*`، `source-pages/show`، `source-items/show`، `catalogers/*`، `subjects/*`، `cite/show`، `posts/*`، `pages/*`، `lists/*`، `records/removed`، `contribute/*`، `contributions/*` و جزءهای `catalog-viewer`، `quick-note`، `announcement`، `maintenance-notice`، `source/cite-link`، `source/cite-quote`، `source/toc`، `ui/machine-review-toast`.
+- **صورت جمع روی کلید `__()`:** `__()` مقدار «{0} …|{1} …» را همان‌طور چاپ می‌کند؛ تنها `trans_choice` یکی را برمی‌گزیند. `test_plural_forms_are_only_on_counted_keys` این را می‌گیرد. شش کلید گام ۱۴.۵۸۴ چنین بودند.
+- **کلید دوشاخه:** `__($many ? 'جلدهای :numbers' : 'جلد :numbers', […])` به جای چسباندن یک واژۀ متغیر در جمله («یک/ده درصد»، «زیرموضوع/موضوع»). الگوی `CHOICE` در `i18n-keys` و آزمون هر دو شاخه را کلید می‌شمارد؛ شرط نباید «}» یا سطر تازه داشته باشد.
+- **کلید پویا از ثابت PHP:** `RecordRelations::WORK_TYPES/MANUSCRIPT_TYPES/CROSS_TYPES`، `Insights::DERIVED`، `SourceReference::PARTS` و «پدیدآور متن اصلی». `i18n-keys --missing` این‌ها را نمی‌بیند؛ آزمون می‌بیند.
+- **اسمی که به جمله داده می‌شود:** سه یادداشت آمار (`thin`، `small`، `doubtful-note`) شمار و یک اسم (`:what`، `:unit`) می‌گیرند که فراخواننده با `__()` می‌دهد. در عربی اسم پس از عدد صرف می‌شود، پس ترجمه اسم را در پرانتز آورده است («:n فقط (:what)»). اگر بازبین عربی‌زبان نپسندد، باید هر فراخوانی جملۀ خودش را بگیرد.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** نام و عنوان و شرح موضوع‌های آمار (`config/insights.php`)، برچسب‌های دامنه (`InsightsScope::labels`)، پیش‌تنظیم‌ها، عنوان و ستون‌های جدول داده (`InsightsTables`)، `Source::KIND_LABELS`، `placeLabel()`، `Person::centuriesText`، `PersonPeriod::KINDS`، `Dynasties::regions`، عنوان صف‌های مشارکت (`config/contributions.php`) و `$queue->describe()`.
+- **مقایسۀ HTML فارسی:** دو عکس ۶۹ صفحه‌ای پشت سر هم روی کپی محلی. با یکسان گرفتن رقم‌ها و فاصله‌ها ۵۴ صفحه برابر بود؛ در ۱۵ صفحۀ دیگر تفاوت‌ها یا داده بود (نشست دیگری کتابخانۀ تازه‌ای وارد می‌کرد، نمونه‌جستجوهای تصادفی صفحۀ نخست) یا جمله‌های JS که از چسباندن به `.replace` رفته‌اند (برچسب نمایشگر برگه، راهنمای ستون‌های خط زمانی، «؛ بیشتر در …»، دو جملۀ نقشه). **پوشش ناقص:** صفحۀ برگۀ چاپی، صفحۀ مدخل و `/lists` در کپی محلی خطای ۵۰۰ می‌دهند (جدول‌های `note_links` و فهرست‌ها در کپی نیست)، پس مقایسه نشدند و تنها آزمون‌ها آن‌ها را می‌سنجند.
+- **مانده:** `compare`، `messages/*`، `my/*`، `auth/*`، `components/bookmark`، `text-notes`، `project-picker`، `components/feedback*` و رشته‌های `app/`.
+
+- **قالب‌ها:** `search`، `search/filters`، `search/direct-answer`، `home`، `people/show`، `people/partials/period-form`، `libraries/show`، `libraries/index` و جزءهای `search-help`، `search/combobox`، `edit/panel-link`، `external-links`، `source/lives`.
+- **کلید دوپهلو:** «از» هم «نوشتۀ فلان» بود و هم «از سال». اولی حالا `از :author` است (با پیوند پدیدآور به‌صورت جای‌نگهدار و `SearchHelper::highlight` به جای `@highlight`) و «از» تنها برای بازه می‌ماند. کلید یک‌واژه‌ای که دو معنا دارد باید با جمله یا جای‌نگهدار از هم جدا شود.
+- **`i18n-wrap`:** متنی که حرف ندارد (فقط نشانه) و متن درون `<code>` دیگر پیچیده نمی‌شود؛ دومی با «example in <code>, left as data» گزارش می‌شود.
+- **دانسته دست‌نخورده:** مقایسه با داده (`!== 'ایران'`، `str_starts_with(…, 'کتابخانه')`)، «ج …» و «ص …» که به پرس‌وجوی جستجو می‌رود، regexهای یکسان‌سازی حروف در `combobox`، و `"\x01ال\x02"`.
+- **رشته‌هایی که از PHP می‌آیند و فارسی می‌مانند:** برچسب زبانه‌ها و دامنه‌ها و ترتیب‌ها در `SearchController` (`LABELS`، `FIELD_SCOPES`، `SORTS`)، تراشه‌های `SearchFilters::active`، `work_form_label`، `autograph_label`، `extentLabel()`، `placeLabel()`، `SavedSearch::defaultTitle`. کار بستۀ `app/` است.
+- **مقایسۀ HTML فارسی:** نشست دیگری هم‌زمان در کپی محلی داده وارد می‌کرد و شمارها و فهرست‌ها میان دو عکس جابه‌جا شد. با یکسان گرفتن رقم‌ها و کنار گذاشتن سطرهای داده، تنها تفاوت قالبی همان `.replace` در JS جعبۀ انتخاب فیلتر بود («و N دیگر»). مقایسۀ بایت‌به‌بایت در این اجرا ممکن نبود.
+- **مانده:** `components/bookmark`، `text-notes`، `project-picker` و `my/desk-*` (نشست میز کار هنوز عوضشان می‌کند).
+
+### گام ۱۴.۵۹۵: سطر نسخۀ فنخا در خواندن «[ف: …]»
+- **کد:** `BibliographyLinks::lineLibraryLink` الگوی سطر نسخه را از `contextual.line` می‌گیرد (گروه اول شهر و گروه دوم کتابخانه) و الگوی آغاز نسخۀ دیگر را از `contextual.next`. پیش‌فرض این دو، الگوهای پیشین دنا هستند.
+- **پیکربندی:** `page_links.fankha.contextual` با سطر «شهر؛ کتابخانه؛ شماره نسخه:»، پنجرۀ ۲۰۰۰ نویسه، و `next` برای سطر شماره‌دار تازه یا «●».
+- **داده:** [citation_forms_fankha_lines_step14_595.php](../database/data/citation_forms_fankha_lines_step14_595.php) شکل‌های `page_text` دنا را که `line_library` دارند، با همان نام‌ها و گزینه‌ها، برای فنخا رونوشت می‌کند (۱۰۰ شکل). با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `DenaLineCatalogueTest::test_fankhas_copy_lines_are_read_too`.
+
+### گام ۱۴.۵۹۶: `App\Support\Tags`، `SourceReference::csl` و جست‌وجو به‌عنوان قلم پروژه
+- **migration ‏`2026_12_10_300001`:** ستون JSON ‏`tags` در `bookmarks` و `notes`، با cast ‏`array` در هر دو مدل.
+- **`App\Support\Tags`:**
+  - `clean()` فهرست نوشته‌شده یا آرایه را می‌پالاید: جداکننده‌های «،» «,» «;» و سطر، «#» آغاز را می‌اندازد، هر برچسب یک بار، تا `MAX` ۱۰ و هر کدام تا `LENGTH` ۳۰ نویسه. فهرست تهی null می‌شود.
+  - `forUser()` شمار هر برچسب در نشان‌ها و یادداشت‌های کاربر است.
+- **مسیرها:** `PATCH /my/desk/bookmarks/{bookmark}` و `PATCH /my/desk/notes/{note}` کلید `tags` را می‌پذیرند. فرستادن برچسب تنها، وضعیت نشان را دست نمی‌زند. `?tag=` در زبانه‌ها با `whereJsonContains` فیلتر می‌کند. فیلتر برچسب در `<x-desk-tags>` است.
+- **CSL-JSON:** `SourceReference::csl()` برای منبع و `DeskCitation::csl()` برای رکورد. نام پدیدآور و سال `literal` می‌مانند، چون نام به نام و نام خانوادگی شکسته نمی‌شود و سال ممکن است قمری باشد. قالب `json` در `desk.projects.bibliography`، `lists.bibliography` و `shared.bibliography` آمد، با نوع `application/vnd.citationstyles.csl+json`.
+- **جست‌وجو در پروژه:** `ProjectsController::item()` نوع `search` را هم می‌پذیرد، که `SavedSearch` کاربر است. `rows()` برای آن سطری با `kind` ‏`search` می‌سازد که مانند نشان کشیده می‌شود. قلاب `deleted` ‏`SavedSearch` قلم‌های پروژه را پاک می‌کند. شمار «مورد» در `/lists` همه جز یادداشت‌ها را می‌شمارد.
+- **sitemap:** `SitemapController::getStaticUrls` ‏`lists.index` و `lists.show` هر پروژۀ منتشرشده را می‌افزاید، تا ۵۰۰۰.
+- **مقایسه:** در `compare.blade.php` ‏`base` و `cell(cells, i)` آمدند. هر ردیف آغاز و انجام سلول‌هایش را در `x-data` دارد.
+- **آزمون‌ها:** `tests/Feature/DeskLeftoversTest.php` (۵)، و یک بند در `DeskToolsTest`.

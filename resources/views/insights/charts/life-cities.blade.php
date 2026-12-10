@@ -10,13 +10,13 @@
     $people = fn (array $params) => route('search', ['type' => 'authors'] + $params);
 @endphp
 @if(count($lc['cities']) > 1)
-<x-ui.section title="شهرهای زندگی دانشوران" id="life-cities">
+<x-ui.section title="{{ __('شهرهای زندگی دانشوران') }}" id="life-cities">
     <x-ui.card class="!p-0 overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">شهر</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">اشخاص</th>
+                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('شهر') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اشخاص') }}</th>
                     @foreach($kinds as $kind => $label)
                         <th scope="col" class="px-3 py-2.5 text-left font-semibold whitespace-nowrap">
                             @if($scope->isEmpty() && $lc['kinds'][$kind] > 0)<a href="{{ $people(['life_kind' => $kind]) }}" class="hover:text-cinnabar">{{ $label }}</a>@else{{ $label }}@endif
@@ -45,9 +45,11 @@
         </table>
     </x-ui.card>
     <p class="mt-3 text-xs text-muted leading-relaxed">
-        {{ Num::num($lc['periods']) }} دورۀ تأییدشده از زندگی {{ Num::num($lc['people']) }} تن{{ $scope->isEmpty() ? '' : ' از مؤلفان و کاتبان این دامنه' }} در {{ Num::num($lc['all_cities']) }} شهر؛
-        {{ Num::num(count($lc['cities'])) }} شهرِ پرشمارتر آمده است. هر کس برای هر شهر و هر نوع دوره یک بار شمرده می‌شود، پس جمع یک ردیف از ستون «اشخاص» بیشتر می‌شود.
-        @if($scope->isEmpty())پیوندها به زبانۀ «مؤلفان» می‌روند؛ کسی که تنها کاتب است در زبانۀ «کاتبان» با همین فیلتر پیدا می‌شود.@endif
+        {{ $scope->isEmpty()
+            ? __(':periods دورۀ تأییدشده از زندگی :people تن در :cities شهر؛', ['periods' => Num::num($lc['periods']), 'people' => Num::num($lc['people']), 'cities' => Num::num($lc['all_cities'])])
+            : __(':periods دورۀ تأییدشده از زندگی :people تن از مؤلفان و کاتبان این دامنه در :cities شهر؛', ['periods' => Num::num($lc['periods']), 'people' => Num::num($lc['people']), 'cities' => Num::num($lc['all_cities'])]) }}
+        {{ __(':n شهرِ پرشمارتر آمده است.', ['n' => Num::num(count($lc['cities']))]) }} {{ __('هر کس برای هر شهر و هر نوع دوره یک بار شمرده می‌شود، پس جمع یک ردیف از ستون «اشخاص» بیشتر می‌شود.') }}
+        @if($scope->isEmpty()){{ __('پیوندها به زبانۀ «مؤلفان» می‌روند؛ کسی که تنها کاتب است در زبانۀ «کاتبان» با همین فیلتر پیدا می‌شود.') }}@endif
     </p>
     @include('insights.explain', ['note' => $notes['lifeCities'], 'tables' => $tables['lifeCities']])
 </x-ui.section>

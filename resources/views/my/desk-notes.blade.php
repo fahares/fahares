@@ -23,7 +23,7 @@
             try { this.put(await this.request(@js(route('desk.notes.store')), 'POST', this.draft)); this.draft = { title: '', body: '' } } catch (e) {}
             this.busy = false;
         },
-        startEdit(n) { this.editing = n.id; this.edit = { title: n.title ?? '', body: n.body } },
+        startEdit(n) { this.editing = n.id; this.edit = { title: n.title ?? '', body: n.body, tags: (n.tags ?? []).join('، ') } },
         async save(n) {
             if (! this.edit.body.trim()) return;
             try { this.put(await this.request(this.url(n), 'PATCH', this.edit)); this.editing = null } catch (e) {}
@@ -63,11 +63,13 @@
     @if($noteTotal)
         <form method="get" action="{{ route('desk') }}" class="flex flex-wrap items-center gap-2 text-xs">
             <input type="hidden" name="tab" value="notes">
+            @if($filters['tag'])<input type="hidden" name="tag" value="{{ $filters['tag'] }}">@endif
             <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="جستجو در یادداشت‌ها و رکوردهای آن‌ها"
                    class="flex-1 min-w-[12rem] rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">
             <button class="px-3 py-1.5 rounded-full bg-cinnabar text-white font-bold">جستجو</button>
             <a href="{{ route('desk.notes.export') }}" class="ms-auto text-muted hover:text-cinnabar" title="همۀ یادداشت‌ها در یک پروندۀ متنی">خروجی متنی</a>
         </form>
+        <x-desk-tags :tags="$tagList" :current="$filters['tag']" :url="fn ($tag) => route('desk', array_filter(['tab' => 'notes', 'q' => $filters['q'], 'tag' => $tag]))" />
     @endif
 
     <ul class="space-y-3" data-desk-note-list>
@@ -78,14 +80,24 @@
                     <div class="min-w-0 flex-1 space-y-1.5">
                         <p class="text-[11px] text-muted">
                             <span x-show="n.pinned" class="text-cinnabar font-bold">سنجاق‌شده · </span><span x-text="n.updated"></span>
+                            {{-- public on a source's text (step 14.582) --}}
+                            <template x-if="n.public"><span data-note-public> · <b :class="n.public === 'published' ? 'text-emerald-700' : (n.public === 'rejected' ? 'text-red-700' : 'text-gold')"
+                                x-text="'عمومی: ' + @js(\App\Models\Note::PUBLIC_STATUSES)[n.public]"></b><span x-show="n.public === 'rejected' && n.review_note" x-text="' (' + n.review_note + ')'"></span></span></template>
                         </p>
                         <h2 x-show="n.title && editing !== n.id" class="font-bold text-ink" x-text="n.title"></h2>
+                        <div x-show="n.tags?.length && editing !== n.id" class="flex flex-wrap gap-1" data-note-tags>
+                            <template x-for="t in n.tags" :key="t">
+                                <a :href="@js(route('desk', ['tab' => 'notes', 'tag' => '__T__'])).replace('__T__', encodeURIComponent(t))" class="px-2 py-0.5 rounded-full bg-paper border border-line text-[11px] text-muted hover:text-cinnabar" x-text="'#' + t"></a>
+                            </template>
+                        </div>
                         <div x-show="editing !== n.id" class="text-sm text-ink leading-loose break-words cursor-text"
                              :class="open[n.id] ? '' : 'line-clamp-6'" x-html="n.html" @dblclick="startEdit(n)"></div>
                         <button type="button" x-show="editing !== n.id && n.body.length > 400" class="text-[11px] text-muted hover:text-cinnabar"
                                 @click="open[n.id] = ! open[n.id]" x-text="open[n.id] ? 'کوتاه‌تر' : 'بیشتر'"></button>
                         <form x-show="editing === n.id" x-cloak class="space-y-2" @submit.prevent="save(n)">
                             <input type="text" x-model="edit.title" maxlength="200" placeholder="عنوان (اختیاری)" class="w-full rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-sm text-ink">
+                            <input type="text" x-model="edit.tags" maxlength="400" placeholder="برچسب‌ها، با ویرگول جدا" data-note-tags-input
+                                   class="w-full rounded-lg border border-line-strong bg-paper px-3 py-1.5 text-xs text-ink">
                             <textarea x-model="edit.body" rows="6" maxlength="20000" @keydown.ctrl.enter.prevent="save(n)" @keydown.meta.enter.prevent="save(n)" @keydown.escape.stop="editing = null"
                                       class="w-full rounded-lg border border-line-strong bg-paper px-3 py-2 text-sm text-ink leading-relaxed"></textarea>
                             <div class="flex gap-2 justify-end text-xs">

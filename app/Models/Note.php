@@ -12,10 +12,17 @@ use Illuminate\Support\HtmlString;
  * A note on the user's «میز کار» (step 14.561): plain text, private to the user. It is about the records it links
  * to: one chosen where it was written (`manual`), and every record whose address the text holds (`text`), which
  * the text shows by its title.
+ *
+ * One on a piece of a source's text may be made public (step 14.582, backlog item 118): `public_status` is then
+ * `published`, shown to every reader under `credit_name`, or `pending` until one with `notes.review` publishes or
+ * rejects it; `notes.publish` skips the review.
  */
 class Note extends Model
 {
     public const MAX_BODY = 20000;
+
+    /** The states of a public note, as its writer and the reviewers see them. */
+    public const PUBLIC_STATUSES = ['pending' => 'در انتظار داوری', 'published' => 'منتشرشده', 'rejected' => 'رد شد'];
 
     /** The most addresses of one note read into links. */
     private const MAX_TEXT_LINKS = 30;
@@ -27,7 +34,7 @@ class Note extends Model
 
     protected function casts(): array
     {
-        return ['pinned' => 'boolean'];
+        return ['pinned' => 'boolean', 'published_at' => 'datetime', 'reviewed_at' => 'datetime', 'tags' => 'array'];
     }
 
     public function user(): BelongsTo
@@ -39,6 +46,45 @@ class Note extends Model
     {
         // a note deleted leaves its projects (step 14.564)
         static::deleted(fn (self $note) => ProjectItem::where('itemable_type', self::class)->where('itemable_id', $note->id)->delete());
+    }
+
+    public function reviewer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    /** Whether the note is on a piece of a source's text, which a public note must be. */
+    public function anchored(): bool
+    {
+        return $this->links()->whereNotNull('quote')->exists();
+    }
+
+    /**
+     * Makes the note public under the name the user chose (none: «یک پژوهشگر»), held until the email is verified
+     * as a suggestion's is. Published at once with `notes.publish`, else sent to review. Also after an edit.
+     */
+    public function makePublic(User $user, ?string $name): void
+    {
+        $direct = $user->can('notes.publish');
+        $this->update(\App\Auth\HeldCredit::columns($user, $name) + [
+            'public_status' => $direct ? 'published' : 'pending', 'published_at' => $direct ? now() : null,
+            'reviewed_by' => null, 'reviewed_at' => null, 'review_note' => null,
+        ]);
+        if (! $direct) {
+            \App\Notifications\NotificationPreferences::broadcast('notes.pending', new \App\Notifications\Notice(
+                'notes.pending', 'یادداشت عمومی تازه برای داوری', [$this->heading()], route('admin.notes.index'), 'داوری'), $user->id);
+        }
+    }
+
+    public function makePrivate(): void
+    {
+        $this->update(['public_status' => null, 'published_at' => null, 'reviewed_by' => null, 'reviewed_at' => null, 'review_note' => null]);
+    }
+
+    /** The name a public note is shown under. */
+    public function publicName(): string
+    {
+        return $this->credit_name ?: \App\Suggestions\Contributions::ANONYMOUS_LABEL;
     }
 
     public function links(): HasMany
@@ -136,6 +182,10 @@ class Note extends Model
             'html' => (string) $this->html(),
             'heading' => $this->heading(),
             'pinned' => $this->pinned,
+            'tags' => $this->tags ?? [],
+            'public' => $this->public_status,
+            'credit_name' => $this->credit_name ?? $this->held_credit_name,
+            'review_note' => $this->review_note,
             'updated' => \App\Support\Jalali::format($this->updated_at, 'long_time'),
             'projects' => $this->projectList,
             'links' => $this->links->map(fn (NoteLink $l) => [

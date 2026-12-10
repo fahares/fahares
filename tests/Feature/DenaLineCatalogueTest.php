@@ -66,4 +66,26 @@ class DenaLineCatalogueTest extends TestCase
         $html = $this->get('/sources/dena/3/page/10')->assertOk()->getContent();
         $this->assertMatchesRegularExpression('/open-catalog-viewer[^>]*&quot;catalog&quot;:&quot;malek&quot;[^>]*&quot;page&quot;:116/u', $html);
     }
+
+    /**
+     * Step 14.595: Fankha's own page texts, whose copy line is «۱۴. تهران؛ ملک؛ شماره نسخه: ۱۸۹۵» and ends its lines with
+     * «[ف: ۱ - ۲۵۰]», read the library's catalogue as Dena's, by Fankha's copy of Dena's form.
+     */
+    public function test_fankhas_copy_lines_are_read_too()
+    {
+        $fankha = Source::create(['code' => 'fankha', 'kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'فنخا', 'short_name' => 'فنخا']);
+        $malek = Source::create(['code' => 'catalogue-malek', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست ملک', 'volumes_count' => 9]);
+        SourceVolume::create(['source_id' => $malek->id, 'volume_number' => 1, 'facsimile_code' => 'malek', 'page_first' => 1, 'page_last' => 900]);
+        SourceCitationForm::create(['cited_source_id' => $malek->id, 'citing_source_id' => $fankha->id, 'context' => 'page_text',
+            'names' => [$malek->title], 'options' => ['volumes' => 9, 'pairs_after_name' => true, 'volume_first' => true, 'line_library' => ['تهران|ملک']]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => $s['cite'], array_filter(BibliographyLinks::inProse($text, 'fankha'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['source' => 'catalogue-malek', 'volume' => 1, 'page' => 250]],
+            $cites("۱۴. تهران؛ ملک؛ شماره نسخه: ۱۸۹۵\nآغاز و انجام: برابر\nخط: نسخ، ۱۳۳گ، ۱۹ سطر [ف: ۱ - ۲۵۰]"));
+        // another library, and a later copy whose line the pattern does not read
+        $this->assertSame([], $cites("۱۵. کرمان؛ ملی؛ شماره نسخه: ۴۰۲\nخط: نسخ [ف: ۱ - ۲۵۰]"));
+        $this->assertSame([], $cites("۱۴. تهران؛ ملک؛ شماره نسخه: ۱۸۹۵\nخط: نسخ\n\n۱۵. کرمان؛ ملی؛ بی‌شماره\nخط: نسخ [ف: ۱ - ۲۵۰]"));
+    }
 }
