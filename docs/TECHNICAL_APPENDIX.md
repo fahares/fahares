@@ -17993,3 +17993,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
 - **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
 - **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
+### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
+- **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_kahhalas_volume_and_page_after_the_name_are_read`.
+
+### گام ۱۴.۶۰۶: شکل‌های ارجاع فهرستگان حدیث
+- **داده:** [citation_forms_hadith_mss_step14_606.php](../database/data/citation_forms_hadith_mss_step14_606.php) چهار شکل `page_text` می‌سازد که `hadith-mss` ارجاع‌دهنده است، با `{volumes}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_the_hadith_union_catalogues_page_and_volume_are_read`.
+
+### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
+- **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
