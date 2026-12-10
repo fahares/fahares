@@ -38,6 +38,7 @@ class Source extends Model
         self::KIND_UNION_CATALOGUE => 90,
     ];
 
+    /** @i18n */
     public const KIND_LABELS = [
         self::KIND_LIBRARY_CATALOGUE => 'فهرست کتابخانه',
         self::KIND_BIBLIOGRAPHY => 'کتاب‌شناسی',

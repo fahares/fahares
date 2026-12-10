@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
  */
 class ContributionsController extends Controller
 {
+    /** Translated where shown (contributions/index.blade.php) @i18n */
     public const PERIODS = ['30' => '۳۰ روز اخیر', '365' => 'یک سال اخیر'];
 
     public function index(Request $request)

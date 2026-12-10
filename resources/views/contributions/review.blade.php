@@ -3,7 +3,7 @@
 @use('App\Support\Num')
 <section id="review" class="scroll-mt-24 space-y-3">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="rubric text-lg m-0">{{ config('contributions.review_title') }}</h2>
+        <h2 class="rubric text-lg m-0">{{ __(config('contributions.review_title')) }}</h2>
         @if($review['mine'] && $review['mine']['answers'])
             <p class="text-xs text-muted m-0">{{ __('پاسخ‌های شما:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['answers']) }}</b>@if($review['mine']['approved']) · {{ __('پذیرفته:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['approved']) }}</b>@endif
                 @if(($review['mine']['weight'] ?? 1) > 1) · {{ __('وزن نظر شما:') }} <b class="text-ink tabular-nums">{{ Num::num($review['mine']['weight']) }}</b> @endif</p>

@@ -12,17 +12,13 @@ use Tests\TestCase;
 class TranslationsTest extends TestCase
 {
     /** Keys the code builds at run time, which the scan below cannot see */
-    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک'];
+    private const DYNAMIC = ['ص', 'ستون', 'فهارس', 'مهر', 'وقف', 'تملک', 'پدیدآور متن اصلی'];
 
     /** @return array<int, string> the Persian-text keys of __('…'), trans_choice('…') and @lang('…') in the code */
     private function keys(): array
     {
-        // labels kept as data in PHP and put through __() where a template prints them
-        $keys = array_merge(self::DYNAMIC, ['پدیدآور متن اصلی'], array_values(\App\Support\Insights::DERIVED),
-            array_values(\App\Support\SourceReference::PARTS),
-            ...array_values(\App\Suggestions\RecordRelations::WORK_TYPES), ...array_values(\App\Suggestions\RecordRelations::MANUSCRIPT_TYPES),
-            ...array_values(\App\Suggestions\RecordRelations::CROSS_TYPES));
-        foreach ([resource_path('views'), app_path()] as $root) {
+        $keys = self::DYNAMIC;
+        foreach ([resource_path('views'), app_path(), config_path()] as $root) {
             foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
                 if (! str_ends_with((string) $file, '.php')) {
                     continue;
@@ -31,7 +27,7 @@ class TranslationsTest extends TestCase
                 preg_match_all("/(?:__|trans_choice|@lang)\(\s*'((?:[^'\\\\]|\\\\.)*)'/u", $source, $m);
                 // one of two keys by a condition: __($many ? 'جلدهای :numbers' : 'جلد :numbers', …)
                 preg_match_all("/(?:__|trans_choice)\(\s*(?!')[^?\n}]*?\?\s*'((?:[^'\\\\]|\\\\.)*)'\s*:\s*'((?:[^'\\\\]|\\\\.)*)'/u", $source, $two);
-                foreach (array_merge($m[1], $two[1], $two[2]) as $key) {
+                foreach (array_merge($m[1], $two[1], $two[2], self::marked($source)) as $key) {
                     if (preg_match('/[\x{0600}-\x{06FF}]/u', $key)) {
                         $keys[] = str_replace("\\'", "'", $key);
                     }
@@ -40,6 +36,59 @@ class TranslationsTest extends TestCase
         }
 
         return array_values(array_unique($keys));
+    }
+
+    /**
+     * The quoted strings of each statement under an «@i18n» comment: labels kept as data (a constant, a config array) and put
+     * through __() where they are printed. «@i18n label, note» takes only the values of those array keys.
+     *
+     * @return array<int, string>
+     */
+    private static function marked(string $source): array
+    {
+        $found = [];
+        preg_match_all('/@i18n\b([^\n*]*)/', $source, $marks, PREG_OFFSET_CAPTURE);
+        foreach ($marks[0] as $n => [$mark, $at]) {
+            $names = array_values(array_filter(preg_split('/[\s,]+/', trim($marks[1][$n][0])), fn ($name) => preg_match('/^[a-z_]+$/', $name)));
+            $lineStart = strrpos(substr($source, 0, $at), "\n");
+            $line = trim(substr($source, $lineStart === false ? 0 : $lineStart + 1, $at - ($lineStart === false ? 0 : $lineStart + 1)));
+            $end = $at + strlen($mark);
+            $start = str_starts_with($line, '*') || str_starts_with($line, '/*') ? strpos($source, '*/', $end) + 2 : strpos($source, "\n", $end) + 1;
+            $depth = 0;
+            $quote = null;
+            for ($i = $start, $length = strlen($source); $i < $length; $i++) {
+                $c = $source[$i];
+                if ($quote !== null) {
+                    if ($c === '\\') {
+                        $i++;
+                    } elseif ($c === $quote) {
+                        $quote = null;
+                    }
+                } elseif ($c === "'" || $c === '"') {
+                    $quote = $c;
+                } elseif (substr($source, $i, 2) === '//' || substr($source, $i, 2) === '/*') {
+                    // a comment may hold an apostrophe: blank it out
+                    $end = $source[$i + 1] === '/' ? strpos($source, "\n", $i) : strpos($source, '*/', $i) + 2;
+                    $source = substr($source, 0, $i) . str_repeat(' ', $end - $i) . substr($source, $end);
+                    $i = $end - 1;
+                } elseif ($c === '[' || $c === '(') {
+                    $depth++;
+                } elseif ($c === ']' || $c === ')') {
+                    if (--$depth < 0) {
+                        break;
+                    }
+                } elseif (($c === ';' || $c === ',') && $depth === 0 && trim(substr($source, $start, $i - $start)) !== '') {
+                    break;
+                }
+            }
+            $statement = substr($source, $start, $i - $start);
+            $names
+                ? preg_match_all("/'(?:" . implode('|', $names) . ")'\s*=>\s*'((?:[^'\\\\]|\\\\.)*)'/u", $statement, $m)
+                : preg_match_all("/'((?:[^'\\\\]|\\\\.)*)'/u", $statement, $m);
+            $found = array_merge($found, $m[1]);
+        }
+
+        return $found;
     }
 
     /** @return array<string, array<string, string>> lang/<code>.json of every language but the default */
@@ -94,7 +143,7 @@ class TranslationsTest extends TestCase
     public function test_plural_forms_are_only_on_counted_keys(): void
     {
         $counted = [];
-        foreach ([resource_path('views'), app_path()] as $root) {
+        foreach ([resource_path('views'), app_path(), config_path()] as $root) {
             foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root)) as $file) {
                 if (str_ends_with((string) $file, '.php')) {
                     preg_match_all("/trans_choice\(\s*'((?:[^'\\\\]|\\\\.)*)'/u", file_get_contents((string) $file), $m);
@@ -177,6 +226,18 @@ class TranslationsTest extends TestCase
 
         $this->get('/libraries')->assertOk()->assertSee('نام کتابخانه یا مرکز')->assertDontSee('اسم المكتبة أو المركز');
         $this->get('/ar/libraries')->assertOk()->assertSee('اسم المكتبة أو المركز')->assertDontSee('نام کتابخانه یا مرکز');
+    }
+
+    /** Step 14.602: a language may have its own interface font, loaded and put before the site's on its pages only */
+    public function test_an_arabic_page_has_the_arabic_interface_font(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+
+        $this->get('/ar/libraries')->assertOk()
+            ->assertSee('&family=Noto+Sans+Arabic:wght@300..900&family=Vazirmatn', false)
+            ->assertSee('style="--font-sans: \'Noto Sans Arabic\', \'Vazirmatn\'', false);
+        $this->get('/libraries')->assertOk()->assertDontSee('Noto+Sans+Arabic', false)->assertDontSee('--font-sans:', false)
+            ->assertSee('family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn', false);
     }
 
     public function test_the_statistics_sources_and_journal_pages_are_arabic_under_the_prefix(): void

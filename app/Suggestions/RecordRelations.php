@@ -16,7 +16,10 @@ use InvalidArgumentException;
  */
 class RecordRelations
 {
-    /** type => [label on the record's page, label on the related record's page] */
+    /**
+     * type => [label on the record's page, label on the related record's page]
+     * @i18n
+     */
     public const WORK_TYPES = [
         'commentary' => ['شرحی است بر', 'شروح'],
         'gloss' => ['حاشیه‌ای است بر', 'حواشی'],
@@ -30,11 +33,12 @@ class RecordRelations
         // The whole and its part: a chapter, a selection or a volume recorded as a work of its own. The part reads the
         // author, subject and language it lacks from the whole (WorkParts, step 14.308)
         'part' => ['بخش یا جلدی است از', 'بخش‌ها و مجلدها'],
-        // Fankha's «وابسته به» of a kind not told (step 14.104, backlog item 6): a commentary on a commentary of the work, or
+        // Fankha: the «وابسته به» of a kind not told (step 14.104, backlog item 6): a commentary on a commentary of the work, or
         // a title that names no kind
         'related' => ['وابسته است به', 'آثار وابسته'],
     ];
 
+    // @i18n
     public const MANUSCRIPT_TYPES = [
         'copied_from' => ['استنساخ‌شده از', 'نسخه‌هایی که از روی این نسخه استنساخ شده‌اند'],
         'collated_with' => ['مقابله‌شده با', 'نسخه‌هایی که با این نسخه مقابله شده‌اند'],
@@ -42,7 +46,7 @@ class RecordRelations
         'facsimile_of' => ['نسخۀ عکسی یا میکروفیلمِ', 'نسخه‌های عکسی و میکروفیلم‌های این نسخه'],
         // Two descriptions that may be of one copy, kept apart until that is shown (step 14.16)
         'possibly_same' => ['احتمالاً همان نسخۀ', 'معرفی‌های دیگری که احتمالاً همین نسخه‌اند'],
-        // A reader's answer to «possibly the same»: two copies, not one; it takes the possibly_same link away
+        // The answer of a reader to «possibly the same»: two copies, not one; it takes the possibly_same link away
         'distinct_from' => ['نسخۀ جدایی است، نه همانِ', 'نسخه‌های جدایی که با این نسخه یکی نیستند'],
     ];
 
@@ -50,6 +54,7 @@ class RecordRelations
      * A copy's relations with a work other than its own (manuscript_work_relations, step 14.460, backlog item 130):
      * type => [label on the copy's page, label on the work's page]. possibly_of: the catalogue doubts the copy is of the
      * work («دانسته نیست آیا ترجمه حاضر از ملاهادی است»), so it stays under its own work and points at this one.
+     * @i18n
      */
     public const CROSS_TYPES = [
         'possibly_of' => ['احتمالاً نسخه‌ای است از', 'نسخه‌هایی که احتمالاً از این اثرند'],

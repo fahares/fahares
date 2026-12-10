@@ -14,10 +14,10 @@
         <dl class="mt-2 px-4 py-3 border border-line bg-surface grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 leading-relaxed">
             @foreach($legend['items'] as $item)
                 <dt class="font-bold text-ink whitespace-nowrap">{{ $item['sign'] }}</dt>
-                <dd class="m-0 text-ink">{{ $item['meaning'] }}</dd>
+                <dd class="m-0 text-ink">{{ __($item['meaning']) }}</dd>
             @endforeach
             @if(! empty($legend['origin']))
-                <div class="col-span-2 pt-1.5 mt-1 border-t border-dashed border-line text-muted">{{ __('برگرفته از :source', ['source' => $source->title]) }}، {{ $legend['origin'] }}</div>
+                <div class="col-span-2 pt-1.5 mt-1 border-t border-dashed border-line text-muted">{{ __('برگرفته از :source', ['source' => $source->title]) }}، {{ __($legend['origin']) }}</div>
             @endif
         </dl>
     </details>

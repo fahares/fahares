@@ -54,7 +54,7 @@
                         @if($fieldScopes = \App\Http\Controllers\SearchController::FIELD_SCOPES[$type] ?? [])
                             <optgroup label="{{ __('فقط در') }}">
                                 @foreach($fieldScopes as $key => [$scopeLabel])
-                                    <option value="{{ $key }}" @selected($scope === $key)>{{ $scopeLabel }}</option>
+                                    <option value="{{ $key }}" @selected($scope === $key)>{{ __($scopeLabel) }}</option>
                                 @endforeach
                             </optgroup>
                         @endif
@@ -103,7 +103,7 @@
                         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             @foreach($fieldScopes as $fieldKey => [$fieldLabel])
                                 <label class="flex flex-col gap-1">
-                                    <span class="font-bold text-muted">{{ $fieldLabel }}</span>
+                                    <span class="font-bold text-muted">{{ __($fieldLabel) }}</span>
                                     <input type="text" name="f[{{ $fieldKey }}]" value="{{ $fieldTerms[$fieldKey] ?? '' }}" maxlength="100"
                                         class="py-1.5 px-2 rounded-sm border border-line-strong bg-paper text-ink text-sm focus:border-cinnabar">
                                 </label>
@@ -173,7 +173,14 @@
                          }
                      }">
                     <h2 class="rubric text-lg">
-                        <span><span class="tabular-nums">{{ Num::num($results->total()) }}</span> {{ \App\Http\Controllers\SearchController::LABELS[$type][1] ?? __('نتیجه') }}</span>
+                        <span>{!! (fn ($n, $count) => match ($type) {
+                            'works' => trans_choice(':count اثر', $n, $count),
+                            'manuscripts' => trans_choice(':count نسخه', $n, $count),
+                            'authors' => trans_choice(':count پدیدآور', $n, $count),
+                            'scribes' => trans_choice(':count کاتب', $n, $count),
+                            'sources' => trans_choice(':count مدخل', $n, $count),
+                            default => trans_choice(':count نتیجه', $n, $count),
+                        })($results->total(), ['count' => '<span class="tabular-nums">' . Num::num($results->total()) . '</span>']) !!}</span>
                         @if($query)<span class="font-sans text-sm font-normal text-muted">{!! __('برای «:query»', ['query' => '<span class="text-ink font-semibold">' . e($query) . '</span>']) !!}</span>@endif
                     </h2>
                     {{-- Order and page size (backlog item 83, phase 3); the other parameters of the search are kept --}}
@@ -186,7 +193,7 @@
                         <select name="sort" aria-label="{{ __('ترتیب نتایج') }}" onchange="this.form.submit()" class="py-1 ps-2 pe-7 rounded-sm border border-line-strong bg-paper text-ink text-xs">
                             <option value="">{{ $query !== '' ? __('مرتبط‌ترین') : __('ترتیب پیش‌فرض') }}</option>
                             @foreach(\App\Http\Controllers\SearchController::SORTS[$type] ?? [] as $key => [$label])
-                                <option value="{{ $key }}" @selected($sortKey === $key)>{{ $label }}</option>
+                                <option value="{{ $key }}" @selected($sortKey === $key)>{{ __($label) }}</option>
                             @endforeach
                         </select>
                         <select name="per_page" aria-label="{{ __('شمار در هر صفحه') }}" onchange="this.form.submit()" class="py-1 ps-2 pe-7 rounded-sm border border-line-strong bg-paper text-ink text-xs">

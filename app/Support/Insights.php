@@ -2206,13 +2206,17 @@ class Insights
         ];
     }
 
-    /** The works made on another text that are counted (step 14.350): the type in work_relations, and its name */
+    /**
+     * The works made on another text that are counted (step 14.350): the type in work_relations, and its name
+     * @i18n
+     */
     public const DERIVED = ['commentary' => 'شرح', 'gloss' => 'حاشیه', 'translation' => 'ترجمه', 'abridgment' => 'تلخیص', 'supplement' => 'تکمله',
         'versification' => 'نظم', 'refutation' => 'ردیه'];
 
     /**
      * The data of a copy whose presence is counted (step 14.348): the name, and the condition on the scope's copies
-     * (InsightsScope::open).
+     * (InsightsScope::open). The names stay Persian in the cached data and are translated where printed.
+     * @i18n
      */
     public const COMPLETENESS = [
         'date' => ['تاریخ کتابت', 'manuscripts.copy_date_from IS NOT NULL'],

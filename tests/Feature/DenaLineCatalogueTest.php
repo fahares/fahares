@@ -87,5 +87,15 @@ class DenaLineCatalogueTest extends TestCase
         // another library, and a later copy whose line the pattern does not read
         $this->assertSame([], $cites("۱۵. کرمان؛ ملی؛ شماره نسخه: ۴۰۲\nخط: نسخ [ف: ۱ - ۲۵۰]"));
         $this->assertSame([], $cites("۱۴. تهران؛ ملک؛ شماره نسخه: ۱۸۹۵\nخط: نسخ\n\n۱۵. کرمان؛ ملی؛ بی‌شماره\nخط: نسخ [ف: ۱ - ۲۵۰]"));
+
+        // step 14.600: a series of its own, without «ف», «[مؤید: ۳ - ۲۹۷]», by the key «series@city|library»
+        $moayyed = Source::create(['code' => 'catalogue-moayyed', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مؤید', 'volumes_count' => 3]);
+        SourceCitationForm::create(['cited_source_id' => $moayyed->id, 'citing_source_id' => $fankha->id, 'context' => 'page_text',
+            'names' => [$moayyed->title], 'options' => ['volumes' => 3, 'pairs_after_name' => true, 'volume_first' => true, 'line_library' => ['مؤید@مشهد|شیخعلیحیدر']]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+        $this->assertSame([['source' => 'catalogue-moayyed', 'volume' => 3, 'page' => 297]],
+            $cites("مشهد؛ شیخ علی حیدر؛ شماره نسخه: ۱۳۶۰/۶\nخط: نستعلیق، ۶۳گ [مؤید: ۳-۲۹۷]"));
+        $this->assertSame([], $cites("۱۴. تهران؛ ملک؛ شماره نسخه: ۱۸۹۵\nخط: نسخ [مؤید: ۳-۲۹۷]"));
     }
 }

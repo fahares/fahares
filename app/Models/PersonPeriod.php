@@ -15,7 +15,11 @@ class PersonPeriod extends Model
 {
     protected $guarded = ['id'];
 
-    /** kind => label */
+    /**
+     * kind => label; a page prints it through __()
+     *
+     * @i18n
+     */
     public const KINDS = [
         'residence' => 'اقامت',
         'study' => 'تحصیل',
@@ -41,6 +45,7 @@ class PersonPeriod extends Model
     /** How the date was entered: a duration, one event at an unknown time, or one year. */
     public const MODES = ['span' => 'از … تا … (طول مدت)', 'between' => 'زمانی میان … و …', 'point' => 'در سال …'];
 
+    /** @i18n */
     public const CERTAINTIES = ['probable' => 'محتمل', 'doubtful' => 'مشکوک'];
 
     protected static function booted(): void
@@ -80,9 +85,7 @@ class PersonPeriod extends Model
     /** The date in words with its «ق»: «از 1000 تا 1030 ق», «از 1252 ق به بعد». */
     public function getDateTextAttribute(): ?string
     {
-        $text = $this->date()->text();
-
-        return $text === null ? null : (str_ends_with($text, ' به بعد') ? mb_substr($text, 0, -7) . ' ق به بعد' : $text . ' ق');
+        return $this->date()->textWithEra(__('ق'));
     }
 
     public function getKindLabelAttribute(): string
