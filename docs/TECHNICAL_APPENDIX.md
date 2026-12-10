@@ -18001,3 +18001,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
 - **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
+
+### گام ۱۴.۶۱۴: قالب‌های حساب و میز کار
+
+- **جمله در جاوااسکریپت:** `'{{ __('یادداشت داور: :note') }}'.replace(':note', () => value)`. جایگزین تابعی است تا `$&` در متن کاربر الگو شمرده نشود.
+- **شمار در جاوااسکریپت:** `trans_choice` آن‌جا نیست؛ سه جملۀ شمارشی (`:count صفحۀ بعد به صف افزوده شد.` و دو جملۀ یادداشت) کلید ساده‌اند و عربی‌شان طوری نوشته شده که تطابق عدد و معدود نخواهد.
+- **`my/desk`:** `fmt(n)` رقم را با `toLocaleString` زبان صفحه می‌دهد (`fa-IR` یا `ar-EG`).
+- **`CompareController`:** برچسب سطرها کلید آرایه است و همان‌جا ترجمه می‌شود (`__('اثر') => fn …`)، چون قالب برچسب را همان‌گونه چاپ می‌کند.
+- **`Follow::newsLine()`:** سه `trans_choice` با کلید صریح به جای «عدد + برچسب»؛ آزمون شکل جمع را تنها بر کلیدی می‌پذیرد که کد با `trans_choice` چاپ کند.
+- **`GuestSuggestionLinker::message()`:** `trans_choice` و رقم با `Num::num`.
+- **ادغام ترجمه‌ها:** هر زیرعامل پروندۀ JSON خودش را نوشت؛ هنگام یکی کردن، ده کلیدی که از پیش عربی داشتند مقدار پیشین را نگه داشتند.
+- **`CLAUDE.md`:** فهرست قالب‌های معاف برداشته شد؛ همۀ قالب‌های عمومی بسته‌اند.
