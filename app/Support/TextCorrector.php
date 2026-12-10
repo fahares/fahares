@@ -160,7 +160,15 @@ final class TextCorrector
         foreach ($items as $item) {
             $texts[] = [$item, 'text', $shown];
         }
-        foreach (SourceEntry::whereIn('source_item_id', $items->pluck('id'))->get() as $entry) {
+        // the records' texts taken from those entries, or taken from the page itself without an entry cut (Fankha's
+        // citations of a catalogue, the entries matched by shelfmark)
+        $span = [$from, max($from, $to)];
+        $entries = SourceEntry::where(fn ($q) => $q->whereIn('source_item_id', $items->pluck('id'))
+            ->orWhere(fn ($q) => $q->whereNull('source_item_id')->where('source_id', $volume->source_id)->where(fn ($q) => $q
+                ->where(fn ($q) => $q->where('text_volume_number', $volume->volume_number)->whereBetween('text_page', $span))
+                ->orWhere(fn ($q) => $q->whereNull('text_page')->where('volume_number', $volume->volume_number)->whereBetween('page_start', $span)))))
+            ->limit(500)->get();
+        foreach ($entries as $entry) {
             foreach (['entry_text', 'copy_text'] as $column) {
                 if (filled($entry->{$column})) {
                     $texts[] = [$entry, $column, false];

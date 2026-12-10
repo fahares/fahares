@@ -164,6 +164,25 @@ class TextCorrectionsTest extends TestCase
         $this->get($url)->assertDontSee('الغراء فی ۲۱ جزءا');
     }
 
+    public function test_a_records_text_taken_from_the_page_without_an_entry_cut_is_corrected_too_and_named_for_a_print_mistake(): void
+    {
+        [, $link, $page] = $this->page();
+        $volume = SourceVolume::find($page->source_volume_id);
+        $work = Work::create(['primary_title' => 'شرح بی مدخل', 'clean_title' => 'شرح بی مدخل', 'slug' => 'tc-' . uniqid()]);
+        $taken = SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $work->id, 'source_id' => $volume->source_id, 'source_volume_id' => $volume->id,
+            'volume_number' => 1, 'page_start' => 7, 'text_volume_number' => 1, 'text_page' => 7, 'origin' => SourceEntry::ORIGIN_MATCH, 'confidence' => 80,
+            'entry_text' => 'الشریعة الغراء فی 12 جزءا', 'text_status' => SourceEntry::TEXT_AUTO]);
+
+        $this->actingAs($this->user());
+        $this->send($link, 'الغراء فی ۲۱ جزءا', 'print')->assertOk();
+        $this->actingAs($this->user('admin'))->get(route('admin.text-corrections.index'))->assertOk()
+            ->assertSee('data-correction-records', false)->assertSee('شرح بی مدخل');
+
+        $this->actingAs($this->user('editor'));
+        $this->send($link, 'الغراء فی ۱۳ جزءا')->assertOk()->assertJson(['status' => 'applied']);
+        $this->assertSame('الشریعة الغراء فی 13 جزءا', $taken->fresh()->entry_text);
+    }
+
     public function test_a_page_corrected_by_hand_is_not_overwritten_by_a_new_import(): void
     {
         [, $link, $page] = $this->page();
