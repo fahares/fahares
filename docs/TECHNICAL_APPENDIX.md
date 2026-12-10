@@ -18058,6 +18058,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۱٬۲۱۸ به ۹۰٬۵۹۰ و کتابخانه‌ها را از ۴۴۳ به ۴۴۲ برگرداند. ورود دوباره یکسان بود.
   - ۵۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception» در متن. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از آل بدیری: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-nashashibi.json`.
+- **اجرای تولید (۱۹ آذر ۱۴۰۵):** پشتیبان `~/backups/before_step14_609_vhmml_20261210_2112.sql.gz` روی fahares-server است: ۴۷۹٬۷۶۲٬۴۲۹ بایت، md5 `68f96f9088789d73739e8c46fa720120`، با ۹۴ جدول و «Dump completed». آن را اسکریپتی با `nohup` روی میزبان گرفت.
+  - `budayri` از ۲۱:۱۵ تا ۲۱:۲۷ و `nashashibi` از ۲۱:۲۹ تا ۲۱:۳۷ اجرا شد. هر دو exit 0 دادند. اجرای خشک پس از انتشار batch442 «0 copies made» بود: ۱۴۱۳ و ۹۴۵ unchanged.
+  - شمارها: آثار ۹۱٬۲۱۸ و کتابخانه‌ها ۴۴۳ (id تولید ۱۱۲۳ و ۱۱۲۴). `/tmp` کانتینر پاک است.
 
 ### گام ۱۴.۶۱۰: شکل‌های ارجاع روضات الجنات
 - **داده:** [citation_forms_rawdat_step14_610.php](../database/data/citation_forms_rawdat_step14_610.php) سه شکل `page_text` می‌سازد که روضات ارجاع‌دهنده است، برای rayhana، tadhkirat-huffaz و durar-kamina، با `{volumes, pairs_after_name}`.
@@ -18124,12 +18127,53 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - ردیف‌ها نوع `empty` یا `conflict` دارند.
 - **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
 
+### گام ۱۴.۶۱۶: vHMML، بنیاد میلی سارایوو؛ برلین
+- **برلین (repository 292):**
+  - همۀ ۳۲۹ رکورد `parts` دارند، اما هیچ‌کدام `contents` ندارند. پس `parse.py` برای هر قلم عنوان، نویسنده و زبان تهی می‌دهد.
+  - تنها `shelfMark`، `bibliography` («Quiring-Zoche, Arabische Handschriften. Teil 7 …») و پیوند `orient-digital.staatsbibliothek-berlin.de` دارند.
+  - کتابخانه در سایت هست (`de-berlin-staatsbibliothek`، ۳ نسخه). ساختی برایش افزوده نشد.
+- **کتابخانه:** repository 2018، `meyli`، با نام «بنیاد میلی» در شهر سارایوو و کشور بوسنی و هرزگوین (`ba-sarajevo-fondacija-meyli`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `meyli` را هم دارد.
+- **`latin-titles-meyli-fa.tsv`:** ۱۰۶ ردیف، همه توصیف. این ردیف‌ها با یک جدول ۴۴ عنوانی از عنوان انگلیسی vHMML ساخته شدند. دو نویسنده هم نام فارسی گرفتند: ارضرومی ابراهیم حقی و قره‌حصاری.
+- **تطبیق:**
+  - ۱۷۳ نسخه موجود: ۱۲۸ با کلید Fihrist، ۱۹ با عنوان و مؤلف، ۱۷ تنها با عنوان، ۷ دستی و ۲ با واژه‌ها.
+  - ۱۹۸ نسخه تازه: ۱۰۸ بی‌عنوان عربی، ۶۳ بی‌همتا، ۱۳ چندنامزدی، ۱۱ با مؤلف دیگر و ۳ دستی.
+- **`overrides-meyli.tsv` (۱۰ تصمیم):** این بار همه بی زیرعامل بازبینی شدند: ۱۸ سطر کلید، ۲۸ سطر مؤلف دیگر و ۹۰ نامزد عنوان نزدیک.
+  - شش اثر پذیرفته‌شده را ورودهای پیشین vHMML ساخته بودند، و با `via_copy` می‌رسند. نگهبان `build_import.py` چیزی نیافت.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۴۱۲ به ۹۱٬۲۱۸ و کتابخانه‌ها را از ۴۴۴ به ۴۴۳ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی وارسی شدند: کد ۲۰۰ و بی «Exception». سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از نشاشیبی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-meyli.json`.
+
+### گام ۱۴.۶۱۷: vHMML، جامع عمری کبیر غزه
+- **کتابخانه:** repository 1012، `gaza`، با نام «کتابخانۀ جامع عمری کبیر» در غزه، فلسطین (`ps-gaza-great-umari-mosque`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `gaza` را هم دارد.
+- **`latin-titles-gaza-fa.tsv`:** ۱۱ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۱۴۷ نسخه موجود: ۹۵ با کلید Fihrist، ۳۶ با عنوان و مؤلف، ۶ دستی و ۱۰ با روش‌های دیگر.
+  - ۱۰۷ نسخه تازه.
+- **`overrides-gaza.tsv` (۷ تصمیم):** ۹ سطر کلید، ۱۵ سطر مؤلف دیگر و ۸۰ نامزد عنوان نزدیک، همه بی زیرعامل بازبینی شدند. «تخمیس لامیة ابن الوردی» و «شرح ام البراهین» بی‌نویسنده تازه ماندند.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۵۱۸ به ۹۱٬۴۱۲ و کتابخانه‌ها را از ۴۴۵ به ۴۴۴ برگرداند. ورود دوباره یکسان بود.
+  - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از میلی: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-gaza.json`.
+
 ### گام ۱۴.۶۱۸: `volume_map` برای هر نام
 - **کد:**
   - `BibliographyLinks::link` نقشه‌ای را که کلیدهایش نام است (نه شمارۀ جلد) با `mapOfName()` برمی‌گزیند. آن تابع نامی را می‌جوید که آخر از همه پیش از عدد، در `self::$gap` آمده است. هم نام و هم آن متن با `tightKey` سنجیده می‌شوند.
   - اگر هیچ نامی پیدا نشود، چیزی خوانده نمی‌شود.
 - **داده:** [citation_forms_fuqaha_tabaqat_step14_618.php](../database/data/citation_forms_fuqaha_tabaqat_step14_618.php).
 - **آزمون:** `MajlisCatalogueCitationsTest::test_a_volume_map_is_chosen_by_the_name_before_the_pair`.
+
+### گام ۱۴.۶۱۹: vHMML، زاویۀ ازبکیۀ قدس
+- **کتابخانه:** repository 763، `uzbak`، با نام «زاویۀ ازبکیه» در قدس، فلسطین (`ps-jerusalem-zawiya-uzbakiyya`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `uzbak` را هم دارد.
+- **`latin-titles-uzbak-fa.tsv`:** ۱۵ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۹۹ نسخه موجود: ۵۷ با کلید Fihrist، ۱۸ با عنوان و مؤلف، ۱۳ تنها با عنوان، ۴ دستی و ۷ با روش‌های دیگر.
+  - ۱۳۳ نسخه تازه.
+- **`overrides-uzbak.tsv` (۶ تصمیم):** همه بی زیرعامل بازبینی شدند. «مختصر الوقایة» صدرالشریعه همان «النقایة» سایت ماند، و «نام حق» شرف‌الدین بخاری همان «مقدمة الصلاة» او.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۶۴۹ به ۹۱٬۵۱۸ و کتابخانه‌ها را از ۴۴۶ به ۴۴۵ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از غزه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-uzbak.json`.
 
 ### گام ۱۴.۶۲۰: صفحۀ «راهنمای مشارکت»
 - **مسیر:** `Route::view('/guide/contribute', 'guide.contribute')`، با نام `guide.contribute`. زیر پیشوند ‎/ar‎ هم هست.
@@ -18145,6 +18189,29 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - هر تصویر `FIGURES` پرونده و `<figure>` دارد، و شرحش به شمار بزرگ‌ترین شماره سطر دارد؛
   - پیوند از «اصلاحات و تعلیقات» و پانویس؛
   - صفحۀ عربی.
+
+### گام ۱۴.۶۲۱: vHMML، بایگانی کانتون تراونیک
+- **کتابخانه:** repository 2020، `travnik`، با نام «بایگانی کانتون تراونیک» در تراونیک، بوسنی و هرزگوین (`ba-travnik-cantonal-archive`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `travnik` را هم دارد.
+- **`latin-titles-travnik-fa.tsv`:** ۱۷ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۱۴۱ نسخه موجود: ۱۰۷ با کلید Fihrist، ۲۱ با عنوان و مؤلف، ۹ دستی و ۴ با روش‌های دیگر.
+  - ۶۸ نسخه تازه.
+- **`overrides-travnik.tsv` (۱۲ تصمیم):** ۲۳ سطر کلید، ۱۷ سطر مؤلف دیگر و ۱۴ نامزد عنوان نزدیک بی زیرعامل بازبینی شدند. «الفوائد الفناریة» به اثری پیوست که vHMML پیش‌تر ساخته بود، و نام مؤلف آن لاتین است. «معدل الصلاة» برکلی همان «الطمأنینة فی الصلاة» سایت ماند.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۷۱۷ به ۹۱٬۶۴۹ و کتابخانه‌ها را از ۴۴۷ به ۴۴۶ برگرداند. ورود دوباره یکسان بود.
+  - ۴۱ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از زاویۀ ازبکیه: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-travnik.json`.
+
+### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
+
+- **`resources/js/i18n.js`:** `t(key, values)` از `window.faharesI18n.t` می‌خواند و بی جدول خود کلید را می‌دهد؛ `num(n, options)` با `toLocaleString(locale)`. کلید باید رشتۀ تک‌گیومۀ ساده درون `t(` باشد.
+- **`App\Support\JsStrings`:** `keys()` پرونده‌های `resources/js/*.js` را برای `t('…')` می‌خواند؛ `locale()` از `digits` زبان: `fa-IR`، `ar-EG`، `en-US`؛ `table()` در زبان پیش‌فرض null است. `scripts/dev/i18n-keys` و `TranslationsTest` همان کلیدها را می‌شمارند.
+- **قالب‌ها:** `'fa-IR'` به `'{{ \App\Support\JsStrings::locale() }}'` بدل شد، که در صفحۀ فارسی همان `fa-IR` است.
+- **`SuggestionRegistry`:** برچسب‌ها با `@i18n` فارسی می‌مانند. دوقلوهای نمایش: `displayLabel`، `displayCurrent`، `displayOptions`، `newNoteLabelText`، `relationChoices($type, true)`؛ همین‌گونه `RecordRelations::displayOptions`، `NoteTypes::forRecord($type, true)`، `VolumeCatalogers::volumes($record, true)`.
+- **جملۀ رابطه:** `:this :forward :chosen`؛ عربی «این اثر» و «اثر انتخاب‌شده» در PHP و در `t()` یکی است، تا جایگزینی `relationLabel` در اسکریپت بخواند.
+- **`app/Review`:** `title()`، `blurb()` و `ANSWERS` با `@i18n` و چاپ با `__()`. کش `filterOptions` تنها شمارها را نگه می‌دارد (کلیدهای تازه) و واژه‌ها هر بار افزوده می‌شوند، تا کش زبان‌آمیخته نشود.
+- **ساخت آزمایشی:** `vite build` با `node_modules` شاخۀ اصلی درون کانتینر. `app.js` ساخته شد؛ ساخت در `echarts-map.js` ایستاد چون `echarts` در کانتینر نصب نیست (به این گام ربطی ندارد).
+- **آزمون:** `test_the_scripts_get_their_text_in_the_pages_language`.
 
 ### گام ۱۴.۶۲۲: متن و رقم اسکریپت‌ها، برچسب‌های پیشنهاد
 
@@ -18164,6 +18231,45 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
 - **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
 
+### گام ۱۴.۶۲۳: `catalogs.columns` و `book-sheet--columns-3`
+- **`config/catalogs.php` ‏`columns`:** `fankha`، `dena` و `kahhala` با ۲، و `zirikli` با ۳.
+- **سنجش:** اسکریپتی یک‌باره بیرون از مخزن به کار رفت. برای هر جلد، ۴ تا ۸ برگه از میانۀ جلد را می‌خواند (WebP، خاکستری، ۶۰۰ پیکسل پهنا، ۱۲ تا ۹۰ درصد ارتفاع). در نیم‌رخ ستونی سیاهی، فاصله‌ای را می‌شمرد که کمتر از ۰٫۴ درصد سیاهی دارد و پهنایش دست‌کم ۱٫۲ درصد پهنای متن است، یا خطی به پهنای حداکثر ۴ پیکسل که بیش از نیمۀ ارتفاع را پوشانده و دو سویش خالی است. برگه‌های کحاله، زرکلی و مسجد اعظم با چشم وارسی شد.
+- **نما:** `source-pages/show` برای بیش از دو ستون `max-w-[74rem]` و کلاس `book-sheet--columns-3` می‌گذارد.
+- **CSS:** `@media (min-width: 1200px)` برای `column-count: 3`. زیر آن، دو ستونِ `book-sheet--columns` می‌ماند، و زیر ۷۶۸ پیکسل یکی.
+- **آزمون:** `SourcePageViewTest::test_a_source_printed_in_three_columns_is_set_in_three_and_one_in_two_in_two`.
+
+### گام ۱۴.۶۲۴: vHMML، کتابخانۀ دانشگاه لیدن
+- **کتابخانه:** repository 1251، `leiden`، با کتابخانۀ موجود `nl-leiden-university` (id محلی ۱۱۲۶). مشخصاتش در `LIBRARIES` همان مقادیر سایت است، پس دستور آن را «unchanged» می‌گذارد. این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `leiden` را هم دارد.
+- **`latin-titles-leiden-fa.tsv`:** ۵۶ ردیف، یکی عنوان («خطب السنة») و بقیه توصیف.
+- **تطبیق:**
+  - ۷۲ نسخه موجود: ۵۷ با کلید Fihrist، ۱۰ با عنوان و مؤلف، یکی دستی و ۴ با واژه‌ها و مؤلف.
+  - ۸۰ نسخه تازه، که ۵۷ تای آن‌ها بی عنوان‌اند.
+- **`overrides-leiden.tsv` (۵ تصمیم):** ۴ پیوند کلید جدا شد، و «دیوان» برعی به `d-ul-buri-v15-56` رفت.
+- **تمرین:**
+  - `--undo` آثار را از ۹۱٬۷۹۳ به ۹۱٬۷۱۷ و نسخه‌های لیدن را از ۱۵۳ به ۱ برگرداند، و کتابخانه ماند. ورود دوباره یکسان بود.
+  - ۴۰ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از تراونیک: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-leiden.json`.
+
+### گام ۱۴.۶۲۵: خط تیره میان دو واژۀ یک نام
+- **کد:** `BibliographyLinks::namedRightBefore` پیش از بریدن متن، « - » میان دو حرف را به «، » برمی‌گرداند. `sourceAfter` دو تکه‌ای را که با ویرگول جدا شده‌اند به هم می‌پیوندد و می‌آزماید.
+  - الگوی نام هم باید خط تیره را بپذیرد (`-?`)، چون عبارت ارجاع در `readProse` با همان الگو یافته می‌شود.
+- **داده:** [citation_forms_kalam_tehran_step14_625.php](../database/data/citation_forms_kalam_tehran_step14_625.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_name_with_a_dash_in_it_is_read`.
+
+### گام ۱۴.۶۲۶: vHMML، موزۀ شهر هرر
+- **کتابخانه:** repository 752، `harar`، با نام «موزۀ شهر هرر (شریف)» در هرر، اتیوپی (`et-harar-sherif-museum`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `harar` را هم دارد.
+- **`latin-titles-harar-fa.tsv`:** ۸۸ ردیف، همه توصیف.
+- **تطبیق:**
+  - ۴۱۵ نسخه موجود: ۳۴۲ با کلید Fihrist (۲۲۶ تا قرآن)، ۲۵ دستی و ۴۸ با روش‌های دیگر.
+  - ۲۸۴ نسخه تازه.
+- **`overrides-harar.tsv` (۲۹ تصمیم):** ۱۶۵ سطر کلید (به ۶۸ گروه)، ۲۲ سطر مؤلف دیگر و ۳۶ نامزد عنوان نزدیک، همه بی زیرعامل بازبینی شدند.
+  - «قواعد العقائد» و «سکرات الموت» غزالی زیر «احیاء» ماندند، چون بخشی از آن‌اند.
+  - «درة اللال» به «لامیة الافعال» ابن مالک ماند، که vHMML هم همان را آورده است.
+- **تمرین:**
+  - `--undo` آثار را از ۹۲٬۰۲۲ به ۹۱٬۷۹۳ و کتابخانه‌ها را از ۴۴۸ به ۴۴۷ برگرداند. ورود دوباره یکسان بود.
+  - ۳۷ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
+- **تولید:** پس از لیدن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-harar.json`.
+
 ### گام ۱۴.۶۲۷: جمله‌های `Contributions`
 
 - **`Contributions::sentence($translated, $parts)`:** رشتۀ ترجمه‌شده را در `:نام`ها می‌شکند و به جای هر نام تکه‌اش را می‌گذارد (رشته، پیوند `['label', 'url']` یا فهرستی از تکه‌ها)؛ خروجی همان فهرست تخت پیشین است. رشته را جای فراخوانی با `__('…')` صریح می‌دهد تا اسکنر کلید را ببیند.
@@ -18181,3 +18287,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کش‌ها:** هیچ کلیدی زبان نگرفت؛ دادۀ خام کش می‌شود و پس از خواندن ترجمه می‌شود (`Insights::localized` و `Insights::spoken`، `SourceController::libraries`).
 - **پنل:** `Admin\TranslationController` (`index`، `update`)؛ «ناقص» یعنی نه ترجمۀ نوشته‌شده و نه پیش‌نویس واژگان.
 - **آزمون:** `VocabularyTranslationsTest` (ترتیب سه‌گانه، یک پرس‌وجو برای یک فهرست، نویسه‌های پروندۀ واژگان، صفحۀ پنل).
+### گام ۱۴.۶۲۸: ارجاع طبقات به خودش
+- **داده:** [citation_forms_tabaqat_self_step14_628.php](../database/data/citation_forms_tabaqat_self_step14_628.php) یک شکل `page_text` می‌سازد که ارجاع‌دهنده و ارجاع‌شده‌اش هر دو tabaqat است، با regex و `volume_map` نام‌به‌نام.
+- **کد:** کد تازه‌ای ندارد.
+
+### گام ۱۴.۶۳۱: `Contributions::withMergeLogs`، `merges:lost-values --queue` و `admin.person-reviews.unmerge`
+- **`Contributions::withMergeLogs`:** لاگ‌های `merge` رکورد را می‌خواند، به جز برگردانده‌شده‌ها، و لاگ‌های `update` که `new_values.merge_log_id` دارند. فرزندها از این‌ها ساخته می‌شوند:
+  - `added_aliases`، از `new_values` شخص یا `old_values` کتابخانه، و `added_wrong_names`؛
+  - شمار `transferred_work_ids`، و `transferred_manuscript_ids` یا `moved_manuscript_ids` یا `manuscripts`؛
+  - `fields.after` لاگ ادغام، و ستون‌های پرشدۀ لاگ‌های پسین، با برچسب `MergeComparison::specs`؛
+  - قول‌های `origin = merge` که `merged_id`شان همان رکورد حذف‌شده است.
+- **جای این فرزندها:** اگر پیشنهادی با `apply` ‏`merge`، `merge_library` یا `merge_people` و همان `removed_id` هست، زیر خط آن می‌روند. وگرنه خطی تازه با کلید `merge-{id}` ساخته می‌شود.
+- **`MergeLostValuesCommand::apart()`:** سال وفات قمری یا میلادی با بیش از ۱۵ سال فاصله، `century_hijri` نابرابر، یا `life_dates_raw` قمری که سال وفاتش بیش از ۱۵ سال دور است یا در سدۀ دیگری نیست. این بررسی پیش از رد شدن «قول موجود» است، تا پس از `--apply` هم کار کند.
+- **`--queue`:** یک `PersonReview` می‌سازد:
+  - `type = mixed`؛
+  - `key = judged:merge:{log}`، که `refresh` آن را `gone` نمی‌کند؛
+  - `person_ids` رکورد ماندنی؛
+  - `suggestion`: `merge_log_id`، `removed_id` و `comment`.
+  - `MixedRecordQueue::open()` این‌ها را از «تصحیح جمعی» بیرون می‌گذارد، و فهرست پنل آن‌ها را اول می‌آورد.
+- **`PersonReviewController::unmerge`:** با `structure.split` و `audit.rollback`. لاگ‌های پرکردن همان ادغام را از تازه به کهنه `undo` می‌کند، بعد خود ادغام را، و مورد را `split` می‌بندد.
+- **آزمون:** دو آزمون تازه در `MergeLeftoversTest`.
