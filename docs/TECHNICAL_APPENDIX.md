@@ -18036,5 +18036,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `source_snapshot` لاگ `merge` با `setRawAttributes` به مدل بی‌ذخیره برمی‌گردد. ‏`MergeComparison::rows` آن را با رکورد ماندنی کنونی می‌سنجد.
   - نام، بله/خیر، فهرست و نقشه کنار گذاشته می‌شوند، و آوانگاری شخص هم، چون با نام می‌رود.
   - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
-  - ردیف‌ها نوع `empty` یا `conflict` دارند.
-- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
+  - ردیف‌ها نوع `empty` یا `conflict` دارند، و ستون آخر کاری را که `--apply` می‌کند: `fill`، `reading`، `join` یا `none`.
+  - کنار گذاشته می‌شوند: `death_year_hijri`/`death_year_gregorian` شخصی که `Person::isNoDeathYear` سالش را سال وفات نمی‌داند، `full_name` کتابخانه (که `LibraryMerger` در `aliases` می‌نهد)، و اختلافی که پس از تا کردن، یکی کردن رقم‌ها و برداشتن فاصله و خط تیره نمی‌ماند.
+  - **`--apply`:** برای هر لاگ، `MergeComparison::apply` با پیش‌فرض همان ردیف‌ها (`TAKE`، `READING` یا `BOTH`) و `KEEP` برای بقیه صدا زده می‌شود. ردیف `update` در `audit_logs` نوشته می‌شود، با `reason: merges:lost-values`، `merge_log_id`، `removed_id` و `reading_ids`.
+  - **بازگرداندن:** `AuditLogController` ردیف `update` بی `old_values` را هم، اگر `reading_ids` دارد، می‌پذیرد، و `rollbackUpdate` قول‌های `reading_ids` را پاک می‌کند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۳).

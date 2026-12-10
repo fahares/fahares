@@ -70,7 +70,8 @@ class AuditLogController extends Controller
 
             return;
         }
-        if (empty($log->old_values)) {
+        // the readings a later fill of a merge recorded are undone with it (merges:lost-values, backlog item 100)
+        if (empty($log->old_values) && empty($log->new_values['reading_ids'])) {
             throw new \Exception('اطلاعات وضعیت پیشین برای این رخداد موجود نیست و امکان بازگردانی وجود ندارد.');
         }
         if ($log->isRolledBack()) {
@@ -793,6 +794,7 @@ class AuditLogController extends Controller
         }
 
         $old = $log->old_values ?? [];
+        \App\Models\FieldSuggestion::whereIn('id', (array) ($log->new_values['reading_ids'] ?? []))->where('standing', 'alternative')->delete();
         // a source's catalogers are a list of ids, not a column (step 14.478, item 41)
         if ($target instanceof \App\Models\Source && array_key_exists('catalogers', $old)) {
             $target->syncCatalogers((array) $old['catalogers']);
