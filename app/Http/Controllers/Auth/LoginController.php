@@ -31,9 +31,9 @@ class LoginController extends Controller
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => 'وارد کردن نشانی رایانامه الزامی است.',
-            'email.email' => 'قالب نشانی رایانامه نامعتبر است.',
-            'password.required' => 'وارد کردن گذرواژه الزامی است.',
+            'email.required' => __('وارد کردن نشانی رایانامه الزامی است.'),
+            'email.email' => __('قالب نشانی رایانامه نامعتبر است.'),
+            'password.required' => __('وارد کردن گذرواژه الزامی است.'),
         ]);
 
         $throttleKey = Str::transliterate(Str::lower($request->input('email')).'|'.$request->ip());
@@ -41,7 +41,7 @@ class LoginController extends Controller
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
             throw ValidationException::withMessages([
-                'email' => ["دفعات تلاش ناموفق بیش از حد مجاز بوده است. لطفاً {$seconds} ثانیه دیگر مجدداً تلاش نمایید."],
+                'email' => [__('دفعات تلاش ناموفق بیش از حد مجاز بوده است. لطفاً :seconds ثانیه دیگر مجدداً تلاش نمایید.', ['seconds' => $seconds])],
             ]);
         }
 
@@ -56,17 +56,17 @@ class LoginController extends Controller
 
             if ($user->canAccessAdmin() && ! session()->has('url.intended')) {
                 return redirect()->route('admin.dashboard')
-                    ->with('success', "خوش آمدید جناب {$user->name}. به پنل مدیریت وارد شدید.");
+                    ->with('success', __('خوش آمدید جناب :name. به پنل مدیریت وارد شدید.', ['name' => $user->name]));
             }
 
             return redirect()->intended(route('home'))
-                ->with('success', "خوش آمدید {$user->name}. ورود با موفقیت انجام شد.");
+                ->with('success', __('خوش آمدید :name. ورود با موفقیت انجام شد.', ['name' => $user->name]));
         }
 
         RateLimiter::hit($throttleKey, 60);
 
         return back()->withErrors([
-            'email' => 'نشانی رایانامه یا گذرواژه واردشده با اطلاعات سامانه همخوانی ندارد.',
+            'email' => __('نشانی رایانامه یا گذرواژه واردشده با اطلاعات سامانه همخوانی ندارد.'),
         ])->onlyInput('email');
     }
 
@@ -78,6 +78,6 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home')
-            ->with('info', 'با موفقیت از سامانه خارج شدید.');
+            ->with('info', __('با موفقیت از سامانه خارج شدید.'));
     }
 }

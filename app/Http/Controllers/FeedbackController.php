@@ -35,17 +35,17 @@ class FeedbackController extends Controller
             'files.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
             'website' => 'nullable|max:0',
         ], [
-            'message.required' => 'متن گزارش را بنویسید.',
-            'message.min' => 'متن گزارش را کمی کامل‌تر بنویسید.',
-            'files.*.max' => 'حجم هر تصویر حداکثر ۲ مگابایت است.',
-            'files.*.image' => 'فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.',
-            'website.max' => 'ارسال پذیرفته نشد.',
+            'message.required' => __('متن گزارش را بنویسید.'),
+            'message.min' => __('متن گزارش را کمی کامل‌تر بنویسید.'),
+            'files.*.max' => __('حجم هر تصویر حداکثر ۲ مگابایت است.'),
+            'files.*.image' => __('فقط تصویر (JPG، PNG یا WebP) پذیرفته می‌شود.'),
+            'website.max' => __('ارسال پذیرفته نشد.'),
         ]);
 
         $user = $request->user();
         $files = $request->file('files', []);
         if ($files && ! $user) {
-            throw ValidationException::withMessages(['files' => 'برای پیوست تصویر وارد حساب کاربری شوید.']);
+            throw ValidationException::withMessages(['files' => __('برای پیوست تصویر وارد حساب کاربری شوید.')]);
         }
 
         // Only a path on this site is kept, never an outside address
@@ -84,6 +84,6 @@ class FeedbackController extends Controller
 
         SuggestionNotifier::submitted($suggestion);
 
-        return response()->json(['message' => 'گزارش شما ثبت شد. سپاس از اینکه به بهتر شدن فهارس کمک می‌کنید.']);
+        return response()->json(['message' => __('گزارش شما ثبت شد. سپاس از اینکه به بهتر شدن فهارس کمک می‌کنید.')]);
     }
 }

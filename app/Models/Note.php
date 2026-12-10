@@ -22,6 +22,7 @@ class Note extends Model
     public const MAX_BODY = 20000;
 
     /** The states of a public note, as its writer and the reviewers see them. */
+    // @i18n
     public const PUBLIC_STATUSES = ['pending' => 'در انتظار داوری', 'published' => 'منتشرشده', 'rejected' => 'رد شد'];
 
     /** The most addresses of one note read into links. */

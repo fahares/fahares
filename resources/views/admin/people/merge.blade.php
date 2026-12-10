@@ -38,6 +38,14 @@
         @if($suggestionId ?? null)
             <input type="hidden" name="suggestion_id" value="{{ $suggestionId }}">
         @endif
+        @if($review ?? null)
+            <input type="hidden" name="person_review" value="{{ $review['model']->id }}">
+            @foreach($review['ids'] as $id)<input type="hidden" name="merge_ids[]" value="{{ $id }}">@endforeach
+            <x-admin.notice data-review-merge>
+                از صف <a href="{{ route('admin.person-reviews.index') }}" class="text-cinnabar hover:underline">اشخاص هم‌نام</a>:
+                {{ \App\Support\Fa::num(count($review['remaining'])) }} رکورد علامت‌خورده یکی‌یکی در رکورد اصلی ادغام می‌شوند، هر بار با جدول مقایسه. پس از آخرین ادغام، این مورد صف بسته می‌شود.
+            </x-admin.notice>
+        @endif
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
             @foreach($sides as $key => $side)

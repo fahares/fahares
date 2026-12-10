@@ -29,7 +29,7 @@ class ProjectsController extends Controller
         return view('my.project', [
             'project' => $project,
             'rows' => self::rows($project),
-            'statuses' => Bookmark::STATUSES,
+            'statuses' => array_map(fn ($label) => __($label), Bookmark::STATUSES),
             'sharing' => self::sharing($project),
         ]);
     }
@@ -71,7 +71,7 @@ class ProjectsController extends Controller
             'title' => ['sometimes', 'required', 'string', 'max:120',
                 Rule::unique('projects', 'title')->where('user_id', $project->user_id)->ignore($project->id)],
             'description' => 'sometimes|nullable|string|max:5000',
-        ], ['title.unique' => 'پروژه‌ای با این عنوان دارید.']);
+        ], ['title.unique' => __('پروژه‌ای با این عنوان دارید.')]);
         if (array_key_exists('title', $data)) {
             $project->title = trim(preg_replace('/\s+/u', ' ', $data['title']));
         }
@@ -166,7 +166,7 @@ class ProjectsController extends Controller
             $thing = $item->itemable;
             // a saved search: its results are the site's, so a shared project shows it too (step 14.596)
             if ($thing instanceof \App\Models\SavedSearch) {
-                return ['pid' => $item->id, 'kind' => 'search', 'id' => $thing->id, 'type' => 'جست‌وجو در ' . $thing->typeLabel(),
+                return ['pid' => $item->id, 'kind' => 'search', 'id' => $thing->id, 'type' => __('جست‌وجو در :type', ['type' => __($thing->typeLabel())]),
                     'title' => $thing->title, 'sub' => null, 'url' => $thing->url(), 'status' => null];
             }
             if ($thing instanceof Note) {
@@ -180,8 +180,8 @@ class ProjectsController extends Controller
             }
             $row = Bookmark::describe($thing->bookmarkable, $thing->page);
 
-            return ['pid' => $item->id, 'kind' => 'bookmark', 'id' => $thing->id, 'type' => Bookmark::TYPES[$thing->type()][1],
-                'title' => $row['title'] ?? ($thing->title ?: 'رکورد'), 'sub' => $row['sub'] ?? null, 'url' => $row['url'] ?? null,
+            return ['pid' => $item->id, 'kind' => 'bookmark', 'id' => $thing->id, 'type' => __(Bookmark::TYPES[$thing->type()][1]),
+                'title' => $row['title'] ?? ($thing->title ?: __('رکورد')), 'sub' => $row['sub'] ?? null, 'url' => $row['url'] ?? null,
                 'status' => $shared ? null : $thing->status];
         })->values()->all();
     }

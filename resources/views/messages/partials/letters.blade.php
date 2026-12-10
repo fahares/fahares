@@ -7,23 +7,23 @@
             <div class="flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-muted mb-1">
                 <span class="font-bold text-ink">
                     @if($m->is_staff)
-                        {{ $staffView ? ($m->author?->name ?? 'کاربر حذف‌شده') . ' (' . $thread->staffLabel() . ')' : $thread->staffLabel() }}
+                        {{ $staffView ? ($m->author?->name ?? __('کاربر حذف‌شده')) . ' (' . $thread->staffLabel() . ')' : $thread->staffLabel() }}
                     @else
-                        {{ $staffView ? $thread->user?->name : 'شما' }}
+                        {{ $staffView ? $thread->user?->name : __('شما') }}
                     @endif
                 </span>
                 <span class="inline-flex flex-wrap items-baseline gap-2">
                     <span>
-                        @if($m->via === 'email')<span>از راه ایمیل ·</span>@endif
+                        @if($m->via === 'email')<span>{{ __('از راه ایمیل ·') }}</span>@endif
                         @jdate($m->created_at, 'long_time')
                     </span>
                     @if($staffView && auth()->user()?->can($thread->staffPermission()))
                         {{-- A letter that came twice (backlog item 115): hidden from the user and from the unread counts --}}
                         <form action="{{ route('admin.letters.destroy', $m) }}" method="POST" class="inline"
-                              onsubmit="return confirm('این پیام از گفت‌وگو حذف شود؟ کاربر دیگر آن را نمی‌بیند؛ ایمیلی که پیش‌تر رفته پس گرفته نمی‌شود.')">
+                              onsubmit="return confirm('{{ __('این پیام از گفت‌وگو حذف شود؟ کاربر دیگر آن را نمی‌بیند؛ ایمیلی که پیش‌تر رفته پس گرفته نمی‌شود.') }}')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-cinnabar hover:underline cursor-pointer" title="حذف پیام تکراری">حذف</button>
+                            <button type="submit" class="text-cinnabar hover:underline cursor-pointer" title="{{ __('حذف پیام تکراری') }}">{{ __('حذف') }}</button>
                         </form>
                     @endif
                 </span>

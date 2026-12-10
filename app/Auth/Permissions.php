@@ -170,6 +170,40 @@ final class Permissions
         return $changes;
     }
 
+    /**
+     * Replaces a user's exceptions (backlog item 84): $states is key => 'role' | 'grant' | 'deny'; a state equal to
+     * what the role gives is stored as none. Returns ['granted' => keys, 'denied' => keys, 'cleared' => keys] changed.
+     */
+    public static function saveExceptions(\App\Models\User $user, array $states, ?int $by): array
+    {
+        $before = $user->permissionExceptions();
+        $after = [];
+        foreach (array_keys(self::ALL) as $key) {
+            $state = $states[$key] ?? 'role';
+            $wanted = $state === 'grant' ? true : ($state === 'deny' ? false : null);
+            if ($wanted !== null && $wanted !== self::allows($user->role, $key)) {
+                $after[$key] = $wanted;
+            }
+        }
+        $changes = ['granted' => [], 'denied' => [], 'cleared' => []];
+        foreach ($after as $key => $granted) {
+            if (($before[$key] ?? null) !== $granted) {
+                $changes[$granted ? 'granted' : 'denied'][] = $key;
+            }
+        }
+        $changes['cleared'] = array_values(array_diff(array_keys($before), array_keys($after)));
+        if ($changes['granted'] || $changes['denied'] || $changes['cleared']) {
+            DB::transaction(function () use ($user, $after, $by) {
+                DB::table('user_permissions')->where('user_id', $user->id)->delete();
+                DB::table('user_permissions')->insert(array_map(fn ($key, $granted) => ['user_id' => $user->id, 'permission' => $key,
+                    'granted' => $granted, 'granted_by' => $by, 'created_at' => now(), 'updated_at' => now()], array_keys($after), $after));
+            });
+        }
+        $user->forgetPermissionExceptions();
+
+        return $changes;
+    }
+
     public static function flush(): void
     {
         Cache::forget(self::CACHE_KEY);

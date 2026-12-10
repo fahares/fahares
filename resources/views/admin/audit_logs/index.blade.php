@@ -7,8 +7,8 @@
 @php
     $fa = fn ($v) => \App\Support\Fa::digits($v);
     $tabs = [];
-    foreach (['' => 'همه', 'merge' => 'ادغام', 'update' => 'ویرایش', 'verify' => 'تأیید پیشنهاد', 'create' => 'ایجاد', 'remove' => 'حذف', 'split' => 'تفکیک', 'rollback' => 'بازگردانی'] as $key => $label) {
-        $tabs[] = ['label' => $label, 'url' => route('admin.audit-logs.index', array_filter(['action' => $key, 'type' => $type])), 'active' => (string) $action === $key];
+    foreach (['' => 'همه', 'merge' => 'ادغام', 'update' => 'ویرایش', 'verify' => 'تأیید پیشنهاد', 'reject' => 'رد', 'create' => 'ایجاد', 'remove' => 'حذف', 'split' => 'تفکیک', 'rollback' => 'بازگردانی'] as $key => $label) {
+        $tabs[] = ['label' => $label, 'url' => route('admin.audit-logs.index', array_filter(['action' => $key] + $filters)), 'active' => (string) $action === $key];
     }
     $types = collect(\App\Models\AuditLog::TYPE_LABELS)
         ->when(! auth()->user()->can('users.manage'), fn ($t) => $t->except([\App\Models\User::class, \App\Models\Role::class]));
@@ -18,7 +18,7 @@
 @endphp
 <x-admin.tabs :options="$tabs" />
 
-<x-admin.filters :action="route('admin.audit-logs.index')" :reset="$type ? route('admin.audit-logs.index', array_filter(['action' => $action])) : null" :total="$logs->total()" noun="رخداد">
+<x-admin.filters :action="route('admin.audit-logs.index')" :reset="$filters ? route('admin.audit-logs.index', array_filter(['action' => $action])) : null" :total="$logs->total()" noun="رخداد">
     @if($action)<input type="hidden" name="action" value="{{ $action }}">@endif
     <select name="type" aria-label="نوع رکورد" class="admin-field">
         <option value="">همۀ رکوردها</option>
@@ -26,7 +26,30 @@
             <option value="{{ class_basename($class) }}" @selected($type === class_basename($class))>{{ $label }}</option>
         @endforeach
     </select>
+    {{-- Whose work: one user's, every user's, or the system's (step 14.611) --}}
+    <select name="user" aria-label="کاربر" class="admin-field">
+        <option value="">همه، با سامانه</option>
+        <option value="people" @selected($who === 'people')>فقط کار کاربران</option>
+        <option value="system" @selected($who === 'system')>فقط سامانه</option>
+        @foreach($users as $u)
+            <option value="{{ $u->id }}" @selected($who === (string) $u->id)>{{ $u->name }}</option>
+        @endforeach
+    </select>
+    <select name="decision" aria-label="تصمیم داوری" class="admin-field">
+        <option value="">همۀ رخدادها</option>
+        <option value="all" @selected($decision === 'all')>همۀ تصمیم‌های داوری</option>
+        @foreach(\App\Models\AuditLog::DECISION_LABELS as $key => $label)
+            <option value="{{ $key }}" @selected($decision === $key)>{{ $label }}</option>
+        @endforeach
+    </select>
+    <select name="period" aria-label="بازۀ زمانی" class="admin-field">
+        <option value="">همۀ زمان‌ها</option>
+        @foreach(\App\Http\Controllers\Admin\AuditLogController::PERIODS as $days => $label)
+            <option value="{{ $days }}" @selected($period === (string) $days)>{{ $label }}</option>
+        @endforeach
+    </select>
 </x-admin.filters>
+<p class="-mt-2 mb-3 text-xs text-muted">شمار تأییدها و ردهای هر کاربر در <a href="{{ route('admin.activity.index') }}" class="text-cinnabar hover:underline">فعالیت کاربران</a>.</p>
 
 <x-admin.table grouped :paginator="$logs" :is-empty="$logs->isEmpty()" empty="رخدادی با این مشخصات ثبت نشده است.">
     <x-slot:head>
@@ -46,10 +69,16 @@
         <tbody x-data="{ open: false }" class="block md:table-row-group border-b border-line last:border-0">
         <x-admin.row>
             <x-admin.cell main>
-                <x-ui.chip :tone="str_starts_with($log->action, 'rollback') || in_array($log->action, ['remove', 'delete'], true) ? 'accent' : ($log->action === 'verify' ? 'good' : 'default')">{{ $log->actionLabel() }}</x-ui.chip>
+                <x-ui.chip :tone="str_starts_with($log->action, 'rollback') || in_array($log->action, ['remove', 'delete', 'reject'], true) ? 'accent' : (in_array($log->action, ['verify', 'approve'], true) ? 'good' : 'default')">{{ $log->actionLabel() }}</x-ui.chip>
                 <span class="text-xs text-muted tabular-nums">#{{ $fa($log->id) }}</span>
             </x-admin.cell>
-            <x-admin.cell label="رکورد">{{ $log->typeLabel() }} <span class="tabular-nums">#{{ $fa($log->auditable_id) }}</span></x-admin.cell>
+            <x-admin.cell label="رکورد">
+                @if($url = $log->recordUrl())
+                    <a href="{{ $url }}" class="hover:text-cinnabar" target="_blank">{{ $log->typeLabel() }} <span class="tabular-nums">#{{ $fa($log->auditable_id) }}</span></a>
+                @else
+                    {{ $log->typeLabel() }} <span class="tabular-nums">#{{ $fa($log->auditable_id) }}</span>
+                @endif
+            </x-admin.cell>
             <x-admin.cell label="کاربر">
                 {{ $log->user?->name ?: 'سامانه' }}
                 @if($log->user && auth()->user()->can('users.manage'))

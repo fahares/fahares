@@ -59,6 +59,8 @@
         // the record's sources (steps 13.2 and 13.4), all alike in the order of their rank; its Fankha entry gives the
         // addendum chip
         $sources = $manuscript->sources();
+        // the language of the cataloguer's words, for a page of another language (step 14.604)
+        $dataLang = $sources->language();
         $fankha = $sources->primary();
         $libraryName = $manuscript->libraryRecord?->display_name ?? $manuscript->library ?? __('کتابخانۀ نامشخص');
         $formerLocations = (array) ($manuscript->metadata['former_locations'] ?? []);
@@ -614,12 +616,12 @@
 
             @foreach($noteGroups as $groupKey => $groupNotes)
                 @continue($groupKey === 'provenance' && $oldSeals)
-                <x-ui.section :title="__(\App\Models\ManuscriptNote::GROUPS[$groupKey]['title'])" :count="$groupNotes->count()">
+                <x-ui.section :title="__(\App\Models\ManuscriptNote::GROUPS[$groupKey]['title'])" :count="$groupNotes->count()" :lang="$dataLang">
                     <ul class="space-y-2 text-sm">
                         @foreach($groupNotes as $note)
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border {{ $note->type === 'seal' ? 'border-cinnabar/40 text-cinnabar' : ($note->type === 'endowment' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ __(\App\Models\ManuscriptNote::TYPES[$note->type] ?? $note->type) }}</span>
-                                <span class="text-ink whitespace-pre-line">{{ Num::digits($note->text) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                <span class="text-ink whitespace-pre-line"@datalang($dataLang)>{{ Num::digits($note->text) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
                             </li>
                         @endforeach
                     </ul>
@@ -634,7 +636,7 @@
             @endforeach
 
             @if($oldSeals && count($manuscript->ownership_and_seals_list) > 0)
-                <x-ui.section title="{{ __('مهرها، تملک‌ها و وقف‌نامه‌ها') }}" field="ownership_and_seals" :count="count($manuscript->ownership_and_seals_list)">
+                <x-ui.section title="{{ __('مهرها، تملک‌ها و وقف‌نامه‌ها') }}" field="ownership_and_seals" :count="count($manuscript->ownership_and_seals_list)" :lang="$dataLang">
                     <ul class="space-y-2 text-sm">
                         @foreach($manuscript->ownership_and_seals_list as $seal)
                             @php
@@ -642,7 +644,7 @@
                             @endphp
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-11 text-center text-[11px] font-bold py-0.5 border {{ $sealKind === 'مهر' ? 'border-cinnabar/40 text-cinnabar' : ($sealKind === 'وقف' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ __($sealKind) }}</span>
-                                <span class="text-ink">{{ Num::digits($seal) }}</span>
+                                <span class="text-ink"@datalang($dataLang)>{{ Num::digits($seal) }}</span>
                             </li>
                         @endforeach
                     </ul>
@@ -650,18 +652,18 @@
             @endif
 
             @if($oldNotes && $manuscript->residual_notes_text)
-                <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}">
-                    <div class="text-sm text-ink leading-loose whitespace-pre-line max-w-[72ch]">{{ Num::digits($manuscript->residual_notes_text) }}</div>
+                <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}" :lang="$dataLang">
+                    <div class="text-sm text-ink leading-loose whitespace-pre-line max-w-[72ch]"@datalang($dataLang)>{{ Num::digits($manuscript->residual_notes_text) }}</div>
                 </x-ui.section>
             @endif
 
             @if($oldNotes && count($manuscript->editorial_notes_list) > 0)
-                <x-ui.section title="{{ __('یادداشت‌های فهرست‌نگار') }}">
+                <x-ui.section title="{{ __('یادداشت‌های فهرست‌نگار') }}" :lang="$dataLang">
                     <ul class="space-y-1.5 text-sm">
                         @foreach($manuscript->editorial_notes_list as $editNote)
                             <li class="flex gap-2.5 leading-relaxed">
                                 <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
-                                <span class="text-ink">{{ Num::digits($editNote) }}</span>
+                                <span class="text-ink"@datalang($dataLang)>{{ Num::digits($editNote) }}</span>
                             </li>
                         @endforeach
                     </ul>

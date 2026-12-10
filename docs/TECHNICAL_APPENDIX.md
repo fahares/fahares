@@ -18000,8 +18000,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ترجمه:** ۷۷ کلید تازه در `lang/ar.json`.
 - **آزمون‌ها:** `tests/Feature/ContributeChoicesTest.php` (۳): هر پیوند هر نوع رکورد دقیقاً در یک کارت. یک بند `SignedInSuggestionsTest` برای ترتیب کارت‌ها به‌جای منوی قدیمی.
 - **`Insights::get` و `SitemapController::generateChunkXml`:** `set_time_limit(120)` و `(180)` دیگر در آزمون‌ها اجرا نمی‌شوند. زمان‌سنج آن تا پایان فرایند ParaTest می‌ماند، و در دستگاهِ پربار، آزمون‌های بعدی همان فرایند را پس از ۱۲۰ ثانیه می‌کشت (سه اجرای کامل: `EventNoticesTest`، `OtherCitationsTest` و بار سوم با ۱۸۰ ثانیه).
+- **`<x-ui.machine-badge>`:** جعبۀ توضیح نشان «استخراج خودکار، بازبینی‌نشده» با `end-0` از لبۀ چپ نشان به راست باز می‌شد. نشانی که نزدیک لبۀ راست صفحه بود، مانند نشان متن مأخذ در صفحۀ نسخه، جعبه‌اش را در عرض ۱۲۰۰ پیکسل ۲۵ پیکسل بیرون از صفحه می‌برد، و در گوشی کل صفحه را به پهلو می‌کشید. حالا `show()` جای جعبه را حساب می‌کند (`x`، از لبۀ چپ خود نشان): جعبه به سوی آغاز صفحه باز می‌شود، و اگر جا نباشد، تا ۸ پیکسل مانده به لبه درون صفحه برمی‌گردد.
 - **صف داوری:** `TextCorrectionReviewController::records()` رکوردهای `SourceEntry`هایی را که تاشدۀ متنشان نقل را دارد، برای غلط چاپی نشان می‌دهد (`data-correction-records`).
 - **آزمون‌ها:** `tests/Feature/TextCorrectionsTest.php` (۷).
+
+### گام ۱۴.۶۰۴: زبان داده
+
+- **migration `2026_12_10_400001_add_language_to_sources`:** `sources.language varchar(10) default 'fa'` و دو فهرست کد (عربی، و انگلیسی و آلمانی). جدول چندصد سطر دارد؛ روی کپی محلی ۲۱ میلی‌ثانیه. نتیجه در کپی محلی: fa ۱۷۶، ar ۱۱۲، en ۴، de ۲.
+- **`App\Support\DataLang`:** `attr($lang)` ویژگی ` lang="…"` را می‌دهد و در صفحۀ همان زبان هیچ؛ `label($lang)` متن برچسب («النص بالفارسية») یا null. دستور Blade: `<div class="…"@datalang($lang)>`. `LANGUAGES` زبان‌های فرم پنل است.
+- **`RecordSources::language()`:** زبان منبع مدخل اصلی (فنخا)، وگرنه نخستین مدخل با `role=entry` و `origin=catalogue`، وگرنه زبان پیش‌فرض سایت.
+- **`<x-ui.section :lang="…">`:** تنها برچسب را کنار سربرگ می‌گذارد (`data-text-language`). خود `lang` را عنصر متن می‌گیرد، نه کل بخش، چون درون بخش دکمه و برچسب رابط هم هست. `<x-ui.source-text :lang>` آن را روی جعبۀ متن می‌گذارد و `<x-source.text>` زبان منبع مدخل را می‌دهد.
+- **`config/locales.php`:** `reads` برای هر زبان: فارسی `ar, en, de, fr` و عربی `en, de, fr`.
+- **CSS:** `@layer base { :where(html:not([lang="fa"]) [lang="fa"]) { --font-sans: Vazirmatn…; font-family: var(--font-sans) } }`. بی وزن و در لایۀ base، تا کلاس فونت خود عنصر (`font-lotus`، `font-naskh`) ببرد.
+- **سنجش فارسی:** عکس HTML پیش و پس، ۶۹ پرونده. تفاوت‌ها: جابه‌جایی فاصله در `<x-ui.section>`، و شمارها و سطرهایی که نشست دیگری در همان فاصله در کپی محلی افزود (کتابخانۀ آل بدیری). هیچ `lang` یا برچسبی در صفحه‌های فارسی نمونه نیامد.
+- **سنجش عربی:** صفحۀ نسخۀ ۱۰۰۳۷۴ با دو بخش یادداشت، هر دو با برچسب «النص بالفارسية» و `lang="fa"`. «متن مأخذ» در صفحۀ واقعی دیده نشد (رکوردهای نمونه متن آشکار نداشتند)؛ تنها کامپایل دستور در تگ وارسی شد.
+- **آزمون:** `test_data_of_another_language_carries_its_language`.
 
 ### گام ۱۴.۶۰۵: شکل‌های ارجاع کحاله
 - **داده:** [citation_forms_kahhala_step14_605.php](../database/data/citation_forms_kahhala_step14_605.php) هفت شکل `page_text` می‌سازد که کحاله ارجاع‌دهنده است، با `{volumes, pairs_after_name}`. با اجرای دوباره چیزی تغییر نمی‌کند.
@@ -18014,6 +18027,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۰۷: شکل‌های ارجاع فهرست ملک
 - **داده:** [citation_forms_malek_step14_607.php](../database/data/citation_forms_malek_step14_607.php) شش شکل `page_text` می‌سازد که ملک ارجاع‌دهنده است، با `{volumes, pairs_after_name, pairs_by_fit}`. با اجرای دوباره چیزی تغییر نمی‌کند.
 - **آزمون:** `MajlisCatalogueCitationsTest::test_the_malek_catalogue_reads_either_order`.
+
+### گام ۱۴.۶۰۸: جدول `user_permissions` و `User::hasPermission`
+- **migration ‏`2026_12_10_500001`:** جدول `user_permissions`، با ستون‌های `user_id` (حذف آبشاری)، `permission`، `granted` (بولی) و `granted_by`، و یکتا بر `user_id` و `permission`.
+- **`User::hasPermission($key)`:** برای کاربری که مدیر کل نیست، اگر `permissionExceptions()` کلید را داشته باشد همان را برمی‌گرداند. وگرنه `Permissions::allows($role, $key)` را می‌خواند. ‏`permissionExceptions()` یک بار برای هر نمونۀ مدل خوانده می‌شود. ‏`Gate::before` و اعلان‌هایی که با `permission` تعریف شده‌اند از همین راه می‌گذرند.
+- **`Permissions::saveExceptions($user, $states, $by)`:** `$states` برای هر کلید یکی از `role`، `grant` و `deny` است. حالتی که با نقش برابر است ذخیره نمی‌شود. خروجی `granted`، `denied` و `cleared` است.
+- **`PUT /admin/users/{user}/permissions`** (`admin.users.permissions`، با `can:roles.manage`):
+  - مدیر کل و حساب خود را رد می‌کند.
+  - برای کسی که مدیر کل نیست، کلیدهایی را که خودش ندارد به حالت پیشین برمی‌گرداند.
+  - ردیف `update` در `audit_logs` می‌نویسد، با `old_values.permissions` و `new_values.permissions`.
+  - `UserNotices::permissionsChanged()` خبر می‌دهد: `user.role_changed` به مدیران و `account.role` به خود کاربر.
+- **نمای پنل:** فرم `data-user-permissions` در `admin/users/edit`، با یک `select[data-permission]` برای هر کلید. نشان `data-user-exceptions` در `admin/users/index` است.
+- **آزمون‌ها:** `tests/Feature/Admin/UserPermissionsTest.php` (۲).
 
 ### گام ۱۴.۶۰۹: vHMML، مرکز اسعاف نشاشیبی قدس
 - **کتابخانه:** repository 185، `nashashibi`، با نام «مرکز اسعاف نشاشیبی» در شهر قدس و کشور فلسطین (`ps-jerusalem-nashashibi-center`). این کتابخانه در پایان `LIBRARIES` و `order` آمد، و `later_titles` اکنون `nashashibi` را هم دارد.
@@ -18113,3 +18138,75 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--undo` آثار را از ۹۲٬۰۲۲ به ۹۱٬۷۹۳ و کتابخانه‌ها را از ۴۴۸ به ۴۴۷ برگرداند. ورود دوباره یکسان بود.
   - ۳۷ نشانی کد ۲۰۰ دادند و بی «Exception» بودند. سپس `tools/export_site.sh` اجرا شد.
 - **تولید:** پس از لیدن: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-harar.json`.
+
+### گام ۱۴.۶۱۰: شکل‌های ارجاع روضات الجنات
+- **داده:** [citation_forms_rawdat_step14_610.php](../database/data/citation_forms_rawdat_step14_610.php) سه شکل `page_text` می‌سازد که روضات ارجاع‌دهنده است، برای rayhana، tadhkirat-huffaz و durar-kamina، با `{volumes, pairs_after_name}`.
+- **آزمون:** `MajlisCatalogueCitationsTest::test_rawdat_and_damghan_read_page_before_volume`.
+
+### گام ۱۴.۶۱۱: `ReviewDecisions` و صفحۀ «فعالیت کاربران»
+- **`App\Observers\ReviewDecisions`:** در `AppServiceProvider` روی هر مدلِ `MODELS` ثبت می‌شود. برای هر مدل ستون وضعیت، ستون داور (`reviewed_by` یا `decided_by`، و برای `PersonPeriod` هیچ) و نقشۀ وضعیت به کنش تعریف شده است. در `updated`، اگر کاربری وارد شده باشد و ستون وضعیت عوض شده باشد، یک ردیف `AuditLog` با `old_values = {status}` و `new_values = {status, یادداشت‌ها}` می‌نویسد. یادداشت‌ها `public_note`، `admin_notes`، `review_note` و `note` هستند، هرکدام که عوض شده باشد.
+  - کنش‌ها `approve`، `reject`، `decide` و `reopen` هستند.
+  - شرط‌ها: تصمیم باید ستون داور را به همان کاربر رسانده باشد. `reopen` از این شرط معاف است.
+  - `FieldSuggestion` فقط `rejected` را ثبت می‌کند، چون تأیید آن `verify` است و بازگشایی‌اش در مسیر خودش ثبت می‌شود. ردی که `resolution.collective` دارد (`CollectiveReview::settle`) ثبت نمی‌شود.
+  - `SourceEntry` همچنان `review`/`rollback_review` خودش را دارد.
+- **`AuditLog`:**
+  - برچسب‌های تازه در `ACTION_LABELS` و `TYPE_LABELS` برای هفت مدل صف.
+  - `DECISIONS` و `DECISION_LABELS` نوع‌های `approved`، `rejected`، `decided` و `reopened` را تعریف می‌کنند، و `review` بر پایۀ `new_values->status` دسته‌بندی می‌شود.
+  - `scopeDecision($kind|'all')`، `decisionKind()`، `SYSTEM_ACTIONS = ['corpus_update']` و `recordUrl()`.
+- **`AuditLogController::index`:** پارامترهای `user` (شناسه، `people` یا `system`)، `period` (روز، از `PERIODS`) و `decision`. `actors()` کاربرانی است که در لاگ ردیف دارند. برگۀ «رد» هم افزوده شد.
+- **`ActivityController` (`admin.activity.index`، `/admin/activity`، با دسترسی `audit.view`):** برای هر نوع تصمیم یک `GROUP BY user_id` جدا، به‌علاوۀ شمار کل. «دیگر تغییرها» کل منهای تصمیم‌هاست. کار سامانه و `corpus_update` کنار گذاشته می‌شوند، و حساب‌ها و نقش‌ها فقط برای `users.manage` شمرده می‌شوند. روی کپی تولید و برای یک سال همۀ پرس‌وجوها ۰٫۰۵ ثانیه طول کشید.
+- **فرمان `audit:backfill-review-decisions [--dry-run]`:** برای هر مدلِ دارای ستون داور، ردیف‌های با وضعیت تصمیم را که هنوز ردیفی با آن کنش ندارند، با `created_at = reviewed_at|decided_at` و `backfilled: true` می‌نویسد. پیمایش با `chunkById` انجام می‌شود، و از جدولی که هنوز نیست می‌گذرد.
+- **آزمون‌ها:** `tests/Feature/ReviewerActivityTest.php` (۶).
+- **اجرای تولید (۱۹ آذر ۱۴۰۵):**
+  - **پشتیبان کامل:** با `ssh fahares-server` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`)، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_611_review_decisions_20261210_2127.sql.gz`. حجم ۴۸۰٬۲۶۳٬۱۲۳ بایت، `gzip -t` درست، سرخط `Database: default`، خط پایانی «Dump completed»، md5 `1d66fa0030826cdc16ed052c64c9702f`. روی میزبان می‌ماند.
+  - **اجرا:** `prod-run --wait` پس از واردکردن نسخه‌های vHMML نشست دیگر. `--dry-run` و اجرای اصلی هر دو: `FieldSuggestion rejected → reject: 27`، `PersonReview merged → approve: 2`، یعنی ۲۹ ردیف.
+  - **وارسی:** ۲۹ ردیف `new_values->backfilled` در لاگ هست و ۲۷ ردیف `reject`. برگرداندن: حذف ردیف‌هایی که `new_values->backfilled = true` دارند.
+
+### گام ۱۴.۶۱۲: شکل‌های ارجاع فهرست دامغان و نام‌های منزوی در فهرست گلپایگانی
+- **داده:** [citation_forms_damghan_golpaygani_step14_612.php](../database/data/citation_forms_damghan_golpaygani_step14_612.php) این کارها را می‌کند:
+  - دو شکل `page_text` با `pairs_by_fit` برای catalogue-8ebe2ad8f35a، به مرعشی (catalogue-4c7c0fc2e037) و قزوین (catalogue-0305e021af80)؛
+  - چهار نام با ویرگول به شکل monzavi-nuskhe فهرست catalogue-d0b9646d3e36 می‌افزاید.
+- **پیوند:** ارجاع «plain» در `link-coverage` با تصویر جلد در صفحه، پیوند نمایشگر می‌شود (`PrintedPage`، گام ۱۴.۵۰۵).
+- **آزمون:** همان آزمون گام ۱۴.۶۱۰.
+
+### گام ۱۴.۶۱۳: بریدن نشان پیش از ارجاع‌هایش
+- **کد:**
+  - `PrintedPage::pieces` نشان (به‌جز نشان `catalogue`) را در `citationsAt()` می‌بُرد: در «(» یا «[» پیش از نخستین ارجاعی که `BibliographyLinks::inProse` در نوشتۀ نشان می‌خواند، و اگر چنین نشانه‌ای نباشد، در جای خودِ ارجاع.
+  - نشان بریده نمی‌شود اگر نوشته‌ای پیش از بُرش نماند، یا اگر باقی سطر به‌تنهایی ارجاعی نخواند.
+  - تکۀ پس از بُرش `work` همان نشان را می‌گیرد.
+- **آزمون:** `SourcePageViewTest::test_a_marked_line_leaves_its_citations_out_of_the_mark`.
+
+### گام ۱۴.۶۱۴: قالب‌های حساب و میز کار
+
+- **جمله در جاوااسکریپت:** `'{{ __('یادداشت داور: :note') }}'.replace(':note', () => value)`. جایگزین تابعی است تا `$&` در متن کاربر الگو شمرده نشود.
+- **شمار در جاوااسکریپت:** `trans_choice` آن‌جا نیست؛ سه جملۀ شمارشی (`:count صفحۀ بعد به صف افزوده شد.` و دو جملۀ یادداشت) کلید ساده‌اند و عربی‌شان طوری نوشته شده که تطابق عدد و معدود نخواهد.
+- **`my/desk`:** `fmt(n)` رقم را با `toLocaleString` زبان صفحه می‌دهد (`fa-IR` یا `ar-EG`).
+- **`CompareController`:** برچسب سطرها کلید آرایه است و همان‌جا ترجمه می‌شود (`__('اثر') => fn …`)، چون قالب برچسب را همان‌گونه چاپ می‌کند.
+- **`Follow::newsLine()`:** سه `trans_choice` با کلید صریح به جای «عدد + برچسب»؛ آزمون شکل جمع را تنها بر کلیدی می‌پذیرد که کد با `trans_choice` چاپ کند.
+- **`GuestSuggestionLinker::message()`:** `trans_choice` و رقم با `Num::num`.
+- **ادغام ترجمه‌ها:** هر زیرعامل پروندۀ JSON خودش را نوشت؛ هنگام یکی کردن، ده کلیدی که از پیش عربی داشتند مقدار پیشین را نگه داشتند.
+- **`CLAUDE.md`:** فهرست قالب‌های معاف برداشته شد؛ همۀ قالب‌های عمومی بسته‌اند.
+
+### گام ۱۴.۶۱۵: `person_review` در `admin.people.merge`، و `merges:lost-values`
+- **`PersonController::merge`:**
+  - با `person_review`، `merge_ids[]` و `target_id` (مورد باز `duplicate`)، `reviewMerge()` رکوردهای علامت‌خوردۀ مانده را می‌یابد. در GET، نخستین آن‌ها شخص تکراری است.
+  - در POST، ادغام با `['reason' => 'person review', 'review_id' => …]` و `keepPrintedNames` انجام می‌شود. سپس به رکورد بعدی برمی‌گردد، یا اگر رکوردی نمانده، `PersonReviewController::decide($review, 'merged', …)` را صدا می‌زند. ‏`decide` اکنون public است.
+- **صف هم‌نام‌ها:** دکمۀ `data-compare-merge` نشانی را از تیک‌ها و رکورد اصلی فرم می‌سازد.
+- **`merges:lost-values {--type=} {--since=} {--csv=} {--limit=}`:**
+  - `source_snapshot` لاگ `merge` با `setRawAttributes` به مدل بی‌ذخیره برمی‌گردد. ‏`MergeComparison::rows` آن را با رکورد ماندنی کنونی می‌سنجد.
+  - نام، بله/خیر، فهرست و نقشه کنار گذاشته می‌شوند، و آوانگاری شخص هم، چون با نام می‌رود.
+  - مقداری که پیشنهاد تأییدشدۀ همان فیلد (قول دیگر) دارد کنار گذاشته می‌شود.
+  - ردیف‌ها نوع `empty` یا `conflict` دارند، و ستون آخر کاری را که `--apply` می‌کند: `fill`، `reading`، `join` یا `none`.
+  - کنار گذاشته می‌شوند: `death_year_hijri`/`death_year_gregorian` شخصی که `Person::isNoDeathYear` سالش را سال وفات نمی‌داند، `full_name` کتابخانه (که `LibraryMerger` در `aliases` می‌نهد)، و اختلافی که پس از تا کردن، یکی کردن رقم‌ها و برداشتن فاصله و خط تیره نمی‌ماند.
+  - **`--apply`:** برای هر لاگ، `MergeComparison::apply` با پیش‌فرض همان ردیف‌ها (`TAKE`، `READING` یا `BOTH`) و `KEEP` برای بقیه صدا زده می‌شود. ردیف `update` در `audit_logs` نوشته می‌شود، با `reason: merges:lost-values`، `merge_log_id`، `removed_id` و `reading_ids`.
+  - **بازگرداندن:** `AuditLogController` ردیف `update` بی `old_values` را هم، اگر `reading_ids` دارد، می‌پذیرد، و `rollbackUpdate` قول‌های `reading_ids` را پاک می‌کند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۳).
+  - ردیف‌ها نوع `empty` یا `conflict` دارند.
+- **آزمون‌ها:** `tests/Feature/MergeLeftoversTest.php` (۲).
+
+### گام ۱۴.۶۱۸: `volume_map` برای هر نام
+- **کد:**
+  - `BibliographyLinks::link` نقشه‌ای را که کلیدهایش نام است (نه شمارۀ جلد) با `mapOfName()` برمی‌گزیند. آن تابع نامی را می‌جوید که آخر از همه پیش از عدد، در `self::$gap` آمده است. هم نام و هم آن متن با `tightKey` سنجیده می‌شوند.
+  - اگر هیچ نامی پیدا نشود، چیزی خوانده نمی‌شود.
+- **داده:** [citation_forms_fuqaha_tabaqat_step14_618.php](../database/data/citation_forms_fuqaha_tabaqat_step14_618.php).
+- **آزمون:** `MajlisCatalogueCitationsTest::test_a_volume_map_is_chosen_by_the_name_before_the_pair`.

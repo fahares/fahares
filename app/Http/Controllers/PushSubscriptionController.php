@@ -27,7 +27,7 @@ class PushSubscriptionController extends Controller
         $user->updatePushSubscription($validated['endpoint'], $validated['keys']['p256dh'], $validated['keys']['auth'], $validated['contentEncoding'] ?? 'aes128gcm');
         NotificationPreferences::enableWebPushDefaults($user);
 
-        return response()->json(['message' => 'اعلان مرورگر در این مرورگر فعال شد.']);
+        return response()->json(['message' => __('اعلان مرورگر در این مرورگر فعال شد.')]);
     }
 
     /** A test push to every browser the user has subscribed, from the settings page. */
@@ -35,11 +35,11 @@ class PushSubscriptionController extends Controller
     {
         $user = $request->user();
         if (! $user->pushSubscriptions()->exists()) {
-            return response()->json(['message' => 'هیچ مرورگری برای این حساب فعال نشده است.'], 422);
+            return response()->json(['message' => __('هیچ مرورگری برای این حساب فعال نشده است.')], 422);
         }
         $user->notifyNow(new PushTest);
 
-        return response()->json(['message' => 'اعلان آزمایشی فرستاده شد. اگر تا یک دقیقه نیامد، اجازۀ اعلان را در تنظیمات مرورگر و سیستم‌عامل ببینید.']);
+        return response()->json(['message' => __('اعلان آزمایشی فرستاده شد. اگر تا یک دقیقه نیامد، اجازۀ اعلان را در تنظیمات مرورگر و سیستم‌عامل ببینید.')]);
     }
 
     public function destroy(Request $request)
@@ -47,6 +47,6 @@ class PushSubscriptionController extends Controller
         $request->validate(['endpoint' => 'required|string|max:' . PushSubscription::ENDPOINT_MAX_LENGTH]);
         $request->user()->deletePushSubscription($request->input('endpoint'));
 
-        return response()->json(['message' => 'اعلان مرورگر در این مرورگر خاموش شد.']);
+        return response()->json(['message' => __('اعلان مرورگر در این مرورگر خاموش شد.')]);
     }
 }

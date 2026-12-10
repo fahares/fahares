@@ -20,11 +20,11 @@ class PasswordResetController extends Controller
 
     public function email(Request $request)
     {
-        $request->validate(['email' => 'required|email'], ['email.required' => 'نشانی ایمیل را وارد کنید.', 'email.email' => 'فرمت نشانی ایمیل نامعتبر است.']);
+        $request->validate(['email' => 'required|email'], ['email.required' => __('نشانی ایمیل را وارد کنید.'), 'email.email' => __('فرمت نشانی ایمیل نامعتبر است.')]);
         Password::sendResetLink(['email' => mb_strtolower(trim($request->input('email')))]);
 
         // The same answer whether or not the address has an account, so the form cannot be used to probe emails
-        return back()->with('success', 'اگر حسابی با این ایمیل وجود داشته باشد، پیوند بازیابی گذرواژه به آن فرستاده شد. صندوق ورودی (و پوشۀ هرزنامه) را ببینید.');
+        return back()->with('success', __('اگر حسابی با این ایمیل وجود داشته باشد، پیوند بازیابی گذرواژه به آن فرستاده شد. صندوق ورودی (و پوشۀ هرزنامه) را ببینید.'));
     }
 
     public function reset(Request $request, string $token)
@@ -39,8 +39,8 @@ class PasswordResetController extends Controller
             'email' => 'required|email',
             'password' => 'required|string|min:8|confirmed',
         ], [
-            'password.min' => 'طول گذرواژه باید حداقل ۸ نویسه باشد.',
-            'password.confirmed' => 'تکرار گذرواژه با گذرواژه همخوانی ندارد.',
+            'password.min' => __('طول گذرواژه باید حداقل ۸ نویسه باشد.'),
+            'password.confirmed' => __('تکرار گذرواژه با گذرواژه همخوانی ندارد.'),
         ]);
 
         $status = Password::reset($request->only('email', 'password', 'password_confirmation', 'token'), function (User $user, string $password) {
@@ -49,7 +49,7 @@ class PasswordResetController extends Controller
         });
 
         return $status === Password::PASSWORD_RESET
-            ? redirect()->route('login')->with('info', 'گذرواژۀ شما تغییر کرد. اکنون با گذرواژۀ تازه وارد شوید.')
-            : back()->withInput($request->only('email'))->withErrors(['email' => 'پیوند بازیابی نامعتبر است یا منقضی شده. دوباره درخواست دهید.']);
+            ? redirect()->route('login')->with('info', __('گذرواژۀ شما تغییر کرد. اکنون با گذرواژۀ تازه وارد شوید.'))
+            : back()->withInput($request->only('email'))->withErrors(['email' => __('پیوند بازیابی نامعتبر است یا منقضی شده. دوباره درخواست دهید.')]);
     }
 }

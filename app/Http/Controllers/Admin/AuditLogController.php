@@ -20,10 +20,18 @@ use Illuminate\Support\Facades\DB;
 
 class AuditLogController extends Controller
 {
+    /** The periods of the audit log's and the activity page's filter, in days */
+    public const PERIODS = ['1' => 'روز گذشته', '7' => 'هفتۀ گذشته', '30' => 'ماه گذشته', '90' => 'سه ماه گذشته', '365' => 'سال گذشته'];
+
     public function index(Request $request)
     {
         $action = $request->query('action');
         $type = $request->query('type');
+        // whose: a user's id, «people» for every user's work, «system» for the work of no user (step 14.611)
+        $who = (string) $request->query('user', '');
+        $period = array_key_exists((string) $request->query('period'), self::PERIODS) ? (string) $request->query('period') : '';
+        $decision = array_key_exists((string) $request->query('decision'), AuditLog::DECISIONS) || $request->query('decision') === 'all'
+            ? (string) $request->query('decision') : '';
 
         $query = AuditLog::with('user');
         // Changes to accounts and roles hold personal data; only those who manage users see them
@@ -42,9 +50,32 @@ class AuditLogController extends Controller
             $query->where('auditable_type', 'like', "%{$type}%");
         }
 
-        $logs = $query->latest('id')->paginate(25)->withQueryString();
+        match (true) {
+            $who === 'people' => $query->whereNotNull('user_id')->whereNotIn('action', AuditLog::SYSTEM_ACTIONS),
+            $who === 'system' => $query->where(fn ($q) => $q->whereNull('user_id')->orWhereIn('action', AuditLog::SYSTEM_ACTIONS)),
+            ctype_digit($who) => $query->where('user_id', (int) $who),
+            default => null,
+        };
+        if ($period) {
+            $query->where('created_at', '>=', now()->subDays((int) $period));
+        }
+        if ($decision) {
+            $query->decision($decision);
+        }
 
-        return view('admin.audit_logs.index', compact('logs', 'action', 'type'));
+        $logs = $query->latest('id')->paginate(25)->withQueryString();
+        $users = self::actors();
+        $filters = array_filter(['type' => $type, 'user' => $who, 'period' => $period, 'decision' => $decision]);
+
+        return view('admin.audit_logs.index', compact('logs', 'action', 'type', 'who', 'period', 'decision', 'users', 'filters'));
+    }
+
+    /** The users who have done something the log holds, by name: the choices of the filter «کاربر». */
+    public static function actors(): \Illuminate\Support\Collection
+    {
+        $ids = AuditLog::whereNotNull('user_id')->distinct()->pluck('user_id');
+
+        return \App\Models\User::whereIn('id', $ids)->orderBy('name')->get(['id', 'name']);
     }
 
     public function rollback(AuditLog $log, Request $request)
@@ -70,7 +101,8 @@ class AuditLogController extends Controller
 
             return;
         }
-        if (empty($log->old_values)) {
+        // the readings a later fill of a merge recorded are undone with it (merges:lost-values, backlog item 100)
+        if (empty($log->old_values) && empty($log->new_values['reading_ids'])) {
             throw new \Exception('اطلاعات وضعیت پیشین برای این رخداد موجود نیست و امکان بازگردانی وجود ندارد.');
         }
         if ($log->isRolledBack()) {
@@ -793,6 +825,7 @@ class AuditLogController extends Controller
         }
 
         $old = $log->old_values ?? [];
+        \App\Models\FieldSuggestion::whereIn('id', (array) ($log->new_values['reading_ids'] ?? []))->where('standing', 'alternative')->delete();
         // a source's catalogers are a list of ids, not a column (step 14.478, item 41)
         if ($target instanceof \App\Models\Source && array_key_exists('catalogers', $old)) {
             $target->syncCatalogers((array) $old['catalogers']);

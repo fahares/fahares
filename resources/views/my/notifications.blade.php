@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'اعلان‌ها | فهارس')
+@section('title', __('اعلان‌ها | فهارس'))
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">اعلان‌ها</h1>
-        <a href="{{ route('notifications.settings') }}" class="text-xs font-bold text-cinnabar hover:underline">تنظیمات اعلان</a>
+        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ __('اعلان‌ها') }}</h1>
+        <a href="{{ route('notifications.settings') }}" class="text-xs font-bold text-cinnabar hover:underline">{{ __('تنظیمات اعلان') }}</a>
     </div>
 
     @forelse($notifications as $n)
@@ -23,7 +23,7 @@
             @endif
         </a>
     @empty
-        <div class="p-8 rounded-sm bg-surface border border-line text-center text-sm text-muted">اعلانی ندارید.</div>
+        <div class="p-8 rounded-sm bg-surface border border-line text-center text-sm text-muted">{{ __('اعلانی ندارید.') }}</div>
     @endforelse
 
     {{ $notifications->links() }}

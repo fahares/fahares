@@ -43,6 +43,7 @@
             <x-admin.cell label="رایانامه"><span dir="ltr" class="text-muted break-all">{{ $u->email }}</span></x-admin.cell>
             <x-admin.cell label="نقش">
                 <x-ui.chip :tone="in_array($u->role, ['admin', 'editor'], true) ? 'accent' : 'default'">{{ $roles[$u->role] ?? $u->role }}</x-ui.chip>
+                @if($exceptions[$u->id] ?? 0)<span class="text-xs text-cinnabar" title="دسترسی جدا از نقش" data-user-exceptions>+ {{ \App\Support\Fa::num($exceptions[$u->id]) }} دسترسی ویژه</span>@endif
             </x-admin.cell>
             <x-admin.cell label="وابستگی" class="text-muted">{{ $u->affiliation ?: '—' }}</x-admin.cell>
             <x-admin.cell label="عضویت" class="text-muted whitespace-nowrap">@jdate($u->created_at)</x-admin.cell>

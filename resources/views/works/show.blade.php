@@ -58,6 +58,8 @@
         // the record's sources (steps 13.2 and 13.4), all alike in the order of their rank; its Fankha entry gives the
         // addendum chip
         $sources = $work->sources();
+        // the language of the cataloguer's words, for a page of another language (step 14.604)
+        $dataLang = $sources->language();
         $fankha = $sources->primary();
         $bibliography = $sources->bibliography()->pluck('citation_text');
         $hasAltTitles = collect($work->alternative_titles ?? [])->contains(fn ($alt) => is_array($alt) && ! empty($alt['title']));
@@ -327,8 +329,8 @@
             <x-work-people :work="$work" />
 
             @if(! empty($work->description))
-                <x-ui.section title="{{ __('معرفی اثر') }}" field="description">
-                    <div class="text-ink text-sm sm:text-[15px] leading-loose text-justify whitespace-pre-line max-w-[72ch]">{{ \App\Support\Verses::html($work->description) }}</div>
+                <x-ui.section title="{{ __('معرفی اثر') }}" field="description" :lang="$dataLang">
+                    <div class="text-ink text-sm sm:text-[15px] leading-loose text-justify whitespace-pre-line max-w-[72ch]"@datalang($dataLang)>{{ \App\Support\Verses::html($work->description) }}</div>
                 </x-ui.section>
             @endif
 
@@ -374,8 +376,8 @@
             @endif
 
             @if(! empty($work->print_info))
-                <x-ui.section title="{{ __('چاپ‌ها و سوابق') }}" field="print_info">
-                    <div class="text-sm leading-loose text-ink whitespace-pre-line max-w-[72ch]">{{ Num::digits($work->print_info) }}</div>
+                <x-ui.section title="{{ __('چاپ‌ها و سوابق') }}" field="print_info" :lang="$dataLang">
+                    <div class="text-sm leading-loose text-ink whitespace-pre-line max-w-[72ch]"@datalang($dataLang)>{{ Num::digits($work->print_info) }}</div>
                 </x-ui.section>
             @endif
 
