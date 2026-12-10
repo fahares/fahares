@@ -72,4 +72,23 @@ class MajlisCatalogueCitationsTest extends TestCase
         $this->assertSame([['ilahiyat-test', 1, 738]], $cites('«173 ر - 180» 8 برگ [فهرست الهیات تهران: 738/1].'));
         $this->assertSame([], $cites('قم، گلپایگانی: 18/39، مقدمه و شرح دعای'));
     }
+
+    /**
+     * Step 14.607: the Malek catalogue's «سپه ۵: ۴۷۹» and «فیلمها ۶۸۲:۱», in the order that is a page of the catalogue.
+     */
+    public function test_the_malek_catalogue_reads_either_order()
+    {
+        $malek = Source::create(['code' => 'malek-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست ملک']);
+        $films = Source::create(['code' => 'films-test', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست فیلمها', 'volumes_count' => 3]);
+        SourceVolume::create(['source_id' => $films->id, 'volume_number' => 1, 'facsimile_code' => 'films-img', 'page_first' => 1, 'page_last' => 800]);
+        SourceCitationForm::create(['cited_source_id' => $films->id, 'citing_source_id' => $malek->id, 'context' => 'page_text',
+            'names' => ['فیلمها'], 'options' => ['volumes' => 3, 'pairs_after_name' => true, 'pairs_by_fit' => true]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'malek-test'), fn ($s) => isset($s['cite']))));
+        $this->assertSame([['films-test', 1, 682]], $cites('(ذریعه ۱۸: ۳۳۴ ـ فیلمها ۶۸۲:۱)'));
+        $this->assertSame([['films-test', 1, 682]], $cites('(فیلمها ۱: ۶۸۲)'));
+    }
 }
