@@ -69,7 +69,7 @@ class MajlisCatalogueCitationsTest extends TestCase
 
         $cites = fn (string $text) => array_values(array_map(fn ($s) => [$s['cite']['source'], $s['cite']['volume'], $s['cite']['page']],
             array_filter(BibliographyLinks::inProse($text, 'hadith-test'), fn ($s) => isset($s['cite']))));
-        $this->assertSame([['ilahiyat-img', 1, 738]], $cites('«173 ر - 180» 8 برگ [فهرست الهیات تهران: 738/1].'));
+        $this->assertSame([['ilahiyat-test', 1, 738]], $cites('«173 ر - 180» 8 برگ [فهرست الهیات تهران: 738/1].'));
         $this->assertSame([], $cites('قم، گلپایگانی: 18/39، مقدمه و شرح دعای'));
     }
 }
