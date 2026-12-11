@@ -69,6 +69,80 @@
             @endif
         </div>
 
+        @if($target && ($otherLocale = \App\Suggestions\LocalForms::otherLocale($target, $field, $suggestion->locale)) && $suggestion->status === 'pending')
+            {{-- A name with a form in each language (step 14.658, docs/plans/i18n-suggestions.md): which of them change --}}
+            @php
+                $LF = \App\Suggestions\LocalForms::class;
+                $defaultLocale = config('locales.default');
+                $ownLocale = $suggestion->locale ?: $defaultLocale;
+                $langName = fn (string $code) => config("locales.supported.{$code}.name", $code);
+                $ownForm = $LF::form($target, $field, $ownLocale);
+                $otherForm = $LF::form($target, $field, $otherLocale);
+                $adding = ($field['alias'] ?? null) === 'new';
+                $suggested = trim((string) $suggestion->suggested_value);
+                // the suggested name against the other language's form: alike, the writing alone was wrong
+                $like = $ownLocale === $defaultLocale ? $LF::likeness($suggested, $otherForm) : $LF::likeness($otherForm, $suggested);
+                $alike = $like !== null && $like >= \App\Support\ArabicNames\Check::LIKENESS;
+                // a Persian name whose Arabic is still a draft: the rules' draft of the new name, as it followed before
+                // (so does one of the other names, unless a person wrote its Arabic: step 14.660)
+                $aliasNow = $target instanceof \App\Models\Person && ! $adding && ! empty($field['alias'])
+                    ? (\App\Suggestions\SuggestionRegistry::aliasItem($target, $field)['name'] ?? null) : null;
+                $drafted = $target instanceof \App\Models\Person && match (true) {
+                    $field['name'] === 'name' => $target->name_ar_source !== \App\Models\Person::NAME_MANUAL,
+                    $aliasNow !== null => ! in_array($aliasNow, (array) $target->aliases_ar_manual, true),
+                    default => false,
+                };
+                $draft = $ownLocale === $defaultLocale && $drafted
+                    ? (\App\Support\ArabicNames\Rules::draft($suggested)['name'] ?? null) : null;
+                $formsDefault = old('forms', match (true) {
+                    $adding && $ownLocale !== $defaultLocale => 'both',
+                    $draft !== null => 'both',
+                    $like === null || $alike => 'own',
+                    default => 'both',
+                });
+                $otherDefault = old('other_value', $draft ?? $otherForm ?? '');
+            @endphp
+            <fieldset class="space-y-2 p-3 border border-line bg-paper" x-data="{ forms: @js($formsDefault) }" data-forms-choice>
+                <legend class="px-1 font-bold text-ink">این نام در هر زبان صورتی دارد</legend>
+                <dl class="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-3 gap-y-1 items-baseline text-[13px]">
+                    <dt class="text-muted">صورت {{ $langName($ownLocale) }}</dt>
+                    <dd class="font-naskh text-base text-ink whitespace-pre-line" lang="{{ $ownLocale }}">{{ $ownForm ?? '—' }}
+                        @if($origin = $LF::origin($target, $field, $ownLocale))<span class="font-sans text-[11px] text-muted">({{ $origin }})</span>@endif</dd>
+                    <dt class="text-muted">صورت {{ $langName($otherLocale) }}</dt>
+                    <dd class="font-naskh text-base text-ink whitespace-pre-line" lang="{{ $otherLocale }}">{{ $otherForm ?? '—' }}
+                        @if($origin = $LF::origin($target, $field, $otherLocale))<span class="font-sans text-[11px] text-muted">({{ $origin }})</span>@endif</dd>
+                </dl>
+                @if($draft !== null)
+                    {{-- the other form is a draft made from this name: it follows the new one, alike or not (step 14.660) --}}
+                    <p class="text-xs text-muted leading-6" data-draft-follows>
+                        صورت {{ $langName($otherLocale) }} این نام پیش‌نویس است، نه نوشتۀ یک شخص: پیش‌نویس تازه‌ای از نام پیشنهادی ساخته شده و اگر «هر دو» بماند، با تأیید جایگزین می‌شود.
+                    </p>
+                @elseif($like !== null)
+                    <p class="text-xs text-muted leading-6" data-likeness>
+                        @if($alike)
+                            مقدار پیشنهادی با صورت {{ $langName($otherLocale) }} همانند است ({{ $fa(round($like)) }}٪): به احتمال زیاد فقط نگارش {{ $langName($ownLocale) }} اصلاح می‌شود.
+                        @else
+                            مقدار پیشنهادی با صورت {{ $langName($otherLocale) }} همانند نیست ({{ $fa(round($like)) }}٪): شاید خودِ نام اصلاح می‌شود و هر دو صورت باید عوض شوند.
+                        @endif
+                    </p>
+                @endif
+                @if($adding && $ownLocale !== $defaultLocale)
+                    <input type="hidden" name="forms" value="both">
+                    <p class="text-xs text-muted leading-6">نام تازه در صفحۀ {{ $langName($ownLocale) }} پیشنهاد شده است و با نگارش فارسی‌اش نگه داشته می‌شود: صورت فارسی را بنویسید.</p>
+                @else
+                    <div class="flex flex-col gap-1">
+                        <label class="inline-flex items-center gap-1.5"><input type="radio" name="forms" value="own" x-model="forms" class="accent-cinnabar"> فقط صورت {{ $langName($ownLocale) }} عوض شود</label>
+                        <label class="inline-flex items-center gap-1.5"><input type="radio" name="forms" value="both" x-model="forms" class="accent-cinnabar"> هر دو صورت عوض شوند</label>
+                    </div>
+                @endif
+                <div class="space-y-1" x-show="forms === 'both'" x-cloak>
+                    <label for="other_value" class="block font-bold text-ink">مقدار نهایی صورت {{ $langName($otherLocale) }}
+                        @if($draft !== null)<span class="font-normal text-muted">(پیش‌نویس قاعده از نام پیشنهادی؛ ویرایش‌پذیر است)</span>@endif</label>
+                    <textarea id="other_value" name="other_value" rows="{{ $field['input'] === 'list' ? 4 : 2 }}" lang="{{ $otherLocale }}" class="admin-field w-full font-semibold leading-7">{{ $otherDefault }}</textarea>
+                </div>
+            </fieldset>
+        @endif
+
         @if(isset($field['pair']))
             {{-- The transliteration that goes with the title, written with it (step 14.286) --}}
             <div class="space-y-1">

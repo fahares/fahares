@@ -10,6 +10,17 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class FieldSuggestion extends Model
 {
+    // The ready-made grounds of the suggestion form, as they are stored (<x-suggest.desk>, $config['basis'])
+    // @i18n
+    public const GROUNDS = [
+        'غلط تایپی یا املایی است',
+        'نسخه را خودم دیده‌ام',
+        'نسخه یا چاپ اثر را خودم دیده‌ام',
+        'از خود کتابخانه می‌دانم',
+        'در فهرست یا منبع چاپی چنین آمده',
+        'دلیل یا منبع دیگر',
+    ];
+
     protected $guarded = ['id'];
 
     /** Standings of an approved field suggestion; see the add_opinions migration. */
@@ -48,6 +59,92 @@ class FieldSuggestion extends Model
                 \App\Sources\FirstHand\ClaimReview::sync($s);
             }
         });
+    }
+
+    /**
+     * Without the corrections of a name's form in another language (LocalForms, steps 14.657, 14.658): such a one
+     * changed nothing a page of this language shows, and is listed on the pages of the languages it changed.
+     */
+    public function scopeOfThisLanguage($query)
+    {
+        return $query->where(fn ($q) => $q->whereRaw("JSON_VALUE(resolution, '$.forms[0]') IS NULL")
+            ->orWhereRaw("JSON_SEARCH(resolution, 'one', ?, NULL, '$.forms') IS NOT NULL", [app()->getLocale()]));
+    }
+
+    /**
+     * A name's value before and after the correction in the language of the page: the form of that language when the
+     * correction changed both, else what the suggestion itself holds.
+     *
+     * @return array{0: ?string, 1: ?string}
+     */
+    public function formsOfThisLanguage(): array
+    {
+        return $this->otherLanguageForms() ?? [$this->current_value, $this->display_value];
+    }
+
+    /** The before and after of the page's language when it is not the suggestion's own and the correction changed it too. */
+    private function otherLanguageForms(): ?array
+    {
+        $locale = app()->getLocale();
+        $applied = $this->resolution['applied_forms'] ?? [];
+
+        return array_key_exists($locale, $applied) && $locale !== ($this->locale ?: config('locales.default'))
+            ? [$this->resolution['before_forms'][$locale] ?? null, $applied[$locale]] : null;
+    }
+
+    /**
+     * The grounds of a suggestion as a page of this language shows them (step 14.660). A ground chosen in the form
+     * is stored as its Persian label in front of the submitter's own words («label: detail», see
+     * <x-suggest.desk> and SuggestionEditForm::basis); only that label is said in the page's language, the
+     * submitter's words stay as written.
+     */
+    public function groundsShown(): ?string
+    {
+        return self::groundsIn($this->rationale_citation);
+    }
+
+    public static function groundsIn(?string $citation): ?string
+    {
+        $citation = trim((string) $citation);
+        if ($citation === '') {
+            return null;
+        }
+        foreach (self::GROUNDS as $label) {
+            if ($citation === $label) {
+                return __($label);
+            }
+            if (str_starts_with($citation, $label . ': ')) {
+                return __($label) . ': ' . mb_substr($citation, mb_strlen($label) + 2);
+            }
+        }
+
+        return $citation;
+    }
+
+    /**
+     * The suggestion as a page of this language reads it (step 14.659): a correction of both forms of a name holds
+     * its values in the language it was written in, and on a page of the other one it says that one's. The values
+     * are set on this instance for display and are never saved.
+     */
+    public function readInThisLanguage(): static
+    {
+        if ($forms = $this->otherLanguageForms()) {
+            [$this->current_value, $this->applied_value] = $forms;
+        }
+        // a reading that gave way to a correction of another language's form alone still stands on this page
+        $by = $this->standing === 'superseded' ? $this->supersededBy : null;
+        if ($by && ($changed = $by->resolution['forms'] ?? null) && ! in_array(app()->getLocale(), $changed, true)) {
+            $this->standing = 'adopted';
+            $this->setRelation('supersededBy', null);
+        }
+
+        return $this;
+    }
+
+    /** Whether the correction changed a name's form in its own language alone, one that is not the default language. */
+    public function changedItsLanguageAlone(): bool
+    {
+        return $this->locale && $this->locale !== config('locales.default') && ($this->resolution['forms'] ?? null) === [$this->locale];
     }
 
     protected function casts(): array

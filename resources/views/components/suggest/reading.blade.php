@@ -31,7 +31,7 @@
         @endif
     </div>
     @if($s->rationale_citation)
-        <p x-show="open" class="p-3 rounded-xl bg-paper text-xs text-ink/80 leading-loose whitespace-pre-line break-words">{!! $linkify($s->rationale_citation) !!}</p>
+        <p x-show="open" class="p-3 rounded-xl bg-paper text-xs text-ink/80 leading-loose whitespace-pre-line break-words">{!! $linkify($s->groundsShown()) !!}</p>
     @endif
     {{-- An edit is the value the record shows now, so its line in the history says what it replaced (step 14.422) --}}
     @if($s->standing === 'edit' && filled($s->current_value) && trim((string) $s->current_value) !== trim((string) $s->display_value))

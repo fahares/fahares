@@ -14,6 +14,7 @@ use App\Review\CollectiveReview;
 use App\Suggestions\RecordMerger;
 use App\Suggestions\NoteTypes;
 use App\Suggestions\RelationInput;
+use App\Suggestions\LocalForms;
 use App\Suggestions\SuggestionApplier;
 use App\Suggestions\SuggestionRegistry;
 use App\Support\HijriYear;
@@ -37,6 +38,10 @@ class SuggestionController extends Controller
 
         $query = FieldSuggestion::with(['user', 'reviewer']);
 
+        // the suggestions written on the pages of one language (step 14.658)
+        if (($locale = $request->query('locale')) && isset(\App\Support\Locales::active()[$locale])) {
+            $locale === config('locales.default') ? $query->whereNull('locale') : $query->where('locale', $locale);
+        }
         // Pending ones asked about wait in their own tab until the submitter answers (backlog item 91). The votes of
         // «تصحیح جمعی» wait beside their items in the panel's queues (step 14.417): only the filter of that kind lists them
         $kind = $request->query('kind');
@@ -245,6 +250,9 @@ class SuggestionController extends Controller
             'public_note' => 'nullable|string|max:2000',
             // the transliteration that goes with a title (step 14.286)
             'pair_value' => 'nullable|string|max:600',
+            // a name with a form in each language: which of them change, and the other language's final value
+            'forms' => ['nullable', Rule::in(['own', 'both'])],
+            'other_value' => 'nullable|string|max:20000',
             // the entries whose printed text is taken again at the corrected place (step 13.6)
             'retext' => 'nullable|array',
             'retext.*' => 'integer',
@@ -259,7 +267,10 @@ class SuggestionController extends Controller
         $publicNote = trim($validated['public_note'] ?? '') ?: null;
 
         $previous = $field && $target && $standing === 'adopted'
-            ? FieldSuggestion::adoptedFor($suggestion->suggestable_type, $suggestion->suggestable_id, $suggestion->field_name)->whereKeyNot($suggestion->id)->first()
+            ? FieldSuggestion::adoptedFor($suggestion->suggestable_type, $suggestion->suggestable_id, $suggestion->field_name)->whereKeyNot($suggestion->id)
+                // a name's reading in one language does not stand against its reading in another (step 14.658)
+                ->when(LocalForms::isName($target, $field), fn ($q) => $suggestion->locale ? $q->where('locale', $suggestion->locale) : $q->whereNull('locale'))
+                ->first()
             : null;
         if ($previous && empty($validated['previous_standing'])) {
             return back()->withInput()->withErrors(['previous_standing' => 'وضعیت مقدار منتخب پیشین را تعیین کنید: «قول دیگر» یا «منسوخ».']);
@@ -279,7 +290,25 @@ class SuggestionController extends Controller
 
                 // General reports and retired fields are handled by hand; approving only records the decision.
                 // An alternative reading is kept with its evidence and leaves the record as it is.
-                if ($field && $target && $standing !== 'alternative') {
+                // A name with a form in each language (steps 14.657, 14.658): the suggestion's own form, and the other
+                // language's when the reviewer chose both
+                $before = $field && $target ? LocalForms::snapshot($target) : [];
+                $forms = $field && $target && $standing !== 'alternative'
+                    ? LocalForms::approve($applier, $target, $field, $suggestion->locale, $appliedValue, $validated, auth()->id()) : null;
+                if ($forms) {
+                    $result = $forms;
+                    $result['resolution']['applied'] = true;
+                    $renamed = $result['resolution']['field_name'] ?? null;
+                    unset($result['resolution']['field_name']);
+                    if ($renamed !== null && $renamed !== $suggestion->field_name) {
+                        $result['resolution']['field_was'] = $suggestion->field_name;
+                        $suggestion->field_name = $renamed;
+                    }
+                    if ($previous) {
+                        $logExtra['demoted'] = ['id' => $previous->id, 'standing' => 'adopted'];
+                        $previous->update(['standing' => $validated['previous_standing'], 'superseded_by' => $suggestion->id]);
+                    }
+                } elseif ($field && $target && $standing !== 'alternative') {
                     $result = $applier->apply($target, $field, $validated);
                     $result['resolution']['applied'] = true;
                     // another title keeps the suggestion under its own field, whatever it was called before (step 14.286)
@@ -310,6 +339,11 @@ class SuggestionController extends Controller
                         $logExtra += self::editAdoptedReading($suggestion->suggestable_type, $suggestion->suggestable_id, $suggestion->field_name, $appliedValue);
                     }
 
+                }
+
+                // the Arabic names a change of the Persian one rewrote are part of it, and go back with it
+                if ($before && $target && ! empty($result['resolution']['applied'])) {
+                    $result = LocalForms::withSnapshot($result, $target->fresh() ?? $target, $before);
                 }
 
                 AuditLog::create([
@@ -518,7 +552,10 @@ class SuggestionController extends Controller
             'suggested_value' => 'nullable|string|max:20000',
             'person_id' => 'nullable|integer|exists:people,id',
             'pair_value' => 'nullable|string|max:600',
+            // the language of the page the edit is made on: the panel's own addresses have none
+            'locale' => ['nullable', Rule::in(array_keys(\App\Support\Locales::active()))],
         ]);
+        $locale = $validated['locale'] ?? null;
 
         $record = SuggestionRegistry::modelClass($validated['type'])::find($validated['id']);
         $field = $record ? SuggestionRegistry::fieldOf($record, $validated['field_name']) : null;
@@ -538,9 +575,11 @@ class SuggestionController extends Controller
 
         $log = null;
         try {
-            DB::transaction(function () use ($record, $field, $input, $value, $applier, $request, &$log) {
-                $result = $applier->apply($record, $field, $input);
-                $extra = self::editAdoptedReading($record::class, $record->id, $field['name'], $value);
+            DB::transaction(function () use ($record, $field, $input, $value, $applier, $request, $locale, &$log) {
+                // on a page of another language, a name's form in that language is what is edited (step 14.657)
+                $local = LocalForms::applies($record, $field, $locale);
+                $result = $local ? LocalForms::write($record, $field, $locale, $value, auth()->id()) : $applier->apply($record, $field, $input);
+                $extra = $local ? [] : self::editAdoptedReading($record::class, $record->id, $field['name'], $value);
                 $log = AuditLog::create([
                     'user_id' => auth()->id(),
                     'auditable_type' => $record::class,
@@ -563,7 +602,7 @@ class SuggestionController extends Controller
             'message' => 'ویرایش اعمال شد.',
             // nothing changed: no log to take back
             'log_id' => $log && $log->old_values ? $log->id : null,
-            'field' => $after ? self::editState($fresh, $after) : null,
+            'field' => $after ? self::editState($fresh, $after, $locale) : null,
         ]);
     }
 
@@ -585,7 +624,9 @@ class SuggestionController extends Controller
             'rationale_citation' => 'required|string|max:2000',
             'public_note' => 'nullable|string|max:2000',
             'previous_standing' => ['nullable', Rule::in(['alternative', 'superseded'])],
+            'locale' => ['nullable', Rule::in(array_keys(\App\Support\Locales::active()))],
         ], ['rationale_citation.required' => 'مأخذ این اصلاح را بنویسید.']);
+        $locale = ($validated['locale'] ?? null) === config('locales.default') ? null : ($validated['locale'] ?? null);
 
         $record = SuggestionRegistry::modelClass($validated['type'])::find($validated['id']);
         $field = $record ? SuggestionRegistry::fieldOf($record, $validated['field_name']) : null;
@@ -599,11 +640,13 @@ class SuggestionController extends Controller
             'suggestable_type' => $record::class,
             'suggestable_id' => $record->id,
             'kind' => 'field',
+            'locale' => $locale,
             'field_name' => $field['name'],
-            'current_value' => SuggestionRegistry::currentValue($record, $field),
+            'current_value' => LocalForms::applies($record, $field, $locale) ? LocalForms::current($record, $field, $locale) : SuggestionRegistry::currentValue($record, $field),
             'suggested_value' => $value ?? '',
             'rationale_citation' => trim($validated['rationale_citation']),
-            'payload' => ['direct' => true] + ($request->has('pair_value') ? ['pair' => trim((string) ($validated['pair_value'] ?? ''))] : []),
+            'payload' => ['direct' => true] + ($request->has('pair_value') ? ['pair' => trim((string) ($validated['pair_value'] ?? ''))] : [])
+                + (LocalForms::applies($record, $field, $locale) ? ['other_current' => (string) SuggestionRegistry::currentValue($record, $field)] : []),
             'user_id' => $user->id,
             'guest_name' => $user->name,
             'guest_email' => $user->email,
@@ -637,14 +680,14 @@ class SuggestionController extends Controller
         return response()->json([
             'message' => 'اصلاح با مأخذش ثبت شد.',
             'log_id' => $log?->id,
-            'field' => $after ? self::editState($fresh, $after) + ['adopted' => true] : null,
+            'field' => $after ? self::editState($fresh, $after, $locale) + ['adopted' => true] : null,
         ]);
     }
 
     /** What the record page's form starts from for a field: its value now, as <x-suggest.desk> gives it. */
-    public static function editState(Model $record, array $field): array
+    public static function editState(Model $record, array $field, ?string $locale = null): array
     {
-        $current = SuggestionRegistry::currentValue($record, $field);
+        $current = LocalForms::applies($record, $field, $locale) ? LocalForms::current($record, $field, $locale) : SuggestionRegistry::currentValue($record, $field);
 
         return [
             'current' => $current,

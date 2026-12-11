@@ -22,6 +22,13 @@
     foreach (array_diff_key(SuggestionRegistry::recordFields($record), $unseen) as $name => $def) {
         $field = ['name' => $name] + $def;
         $current = SuggestionRegistry::currentValue($record, $field);
+        // a name with a form of its own in each language: the form shows and edits the one of this page (step 14.657)
+        if (\App\Suggestions\LocalForms::applies($record, $field, app()->getLocale())) {
+            $current = \App\Suggestions\LocalForms::current($record, $field, app()->getLocale());
+            if (isset($field['label_args']['name'])) {
+                $field['label_args']['name'] = $record->trAlias($field['label_args']['name']);
+            }
+        }
         $fields[$name] = [
             // the labels are Persian in the registry (stored and compared); the form shows them in the page's language
             'label' => SuggestionRegistry::displayLabel($field),
@@ -61,6 +68,8 @@
         'id' => $record->id,
         'fields' => $fields,
         'storeUrl' => route('suggestions.store'),
+        // the panel's addresses have no language: a direct edit says which page it is made on
+        'locale' => app()->getLocale(),
         'peopleUrl' => route('suggestions.people'),
         'lookupUrl' => route('suggestions.lookup'),
         // Relations with options carry them: roles of people in the copy, or the kinds of relation between records

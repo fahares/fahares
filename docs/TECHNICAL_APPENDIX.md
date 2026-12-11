@@ -18576,3 +18576,37 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - شرط «نگه‌داشتن»: تنظیمِ پر، سطر ترجمۀ موجود، نوشتۀ عربیِ موجود برای همان نوشتۀ فارسی، و اسلایدی که `locales` دارد.
 - `fa_replace` در یک صفحه: فهرست جفت‌های «عبارت کهنه، عبارت تازه» برای متن فارسی همان صفحه. عبارتی که درست یک بار هست جایگزین می‌شود؛ اگر عبارت تازه از پیش هست «kept» است. `fa_sha1` چکیدۀ متن فارسیِ اصلاح‌شده است. دو جفت دارد: نسبت «هدیة العارفین» و جملۀ آمار.
 - پیش‌فرض `mail.salutation` در `SiteSetting::DEFAULTS` عوض شد (در تولید سطری برای آن نیست، پس با انتشار عوض می‌شود).
+
+### گام ۱۴.۶۵۷: صورت هر زبان در پیشنهاد اصلاح
+
+- `App\Suggestions\LocalForms`: `applies` (آیا فیلد نام چندصورتی است و زبان، زبان پیش‌فرض نیست)، `current` (صورت آن زبان، همان که صفحه نشان می‌دهد) و `write` (نوشتن همان صورت). فیلدها: شخص `name`، `aliases`، `alias_{md5}`؛ کتابخانه `full_name`. نام‌های شخص فقط صورت عربی دارند.
+- `SuggestionInput::columns` زبان را می‌گیرد؛ برای نام چندصورتی `current_value` صورت زبان صفحه و `payload.other_current` صورت فارسی است. ویرایش بعدیِ فرستنده زبان پیشنهاد را نگه می‌دارد.
+- `approve`: اگر `LocalForms::applies`، به‌جای `SuggestionApplier` همان صورت نوشته می‌شود و `resolution.forms = [زبان]`. `old_values` ستون‌های `name_ar`، `name_ar_source` یا `aliases_ar` است؛ برای کتابخانه کلید `translation` (فیلد، زبان، مقدار پیشین) که `rollbackVerify` آن را برمی‌گرداند.
+- فهرست کامل نام‌های دیگر در صفحۀ عربی فقط نگارش را عوض می‌کند: شمار سطرها باید با شمار نام‌های رکورد یکی باشد. «افزودن نام دیگر» (`alias_new`) هنوز به فهرست فارسی می‌نویسد.
+- نشانی‌های پنل زبان ندارند؛ فرم برای ویرایش مستقیم `locale` می‌فرستد (`directEdit`، `directReading`).
+- `FieldSuggestion::scopeOfThisLanguage` در `Contributions` و `SuggestionReadings`: سطری که `resolution.forms` دارد فقط در زبان خودش.
+- `describe()` نام شخص و کتابخانه را با `tr()` می‌دهد؛ پنل فارسی است و همان فارسی را می‌بیند.
+- وارسی نشده: خواندن رقم هندی‌عربی در `HijriYear::parse`.
+
+### گام ۱۴.۶۵۸: گزینش صورت‌ها در تأیید
+
+- ورودی‌های تازۀ `approve`: `forms` (`own` یا `both`) و `other_value`. `LocalForms::approve` کار را می‌کند و برای پیشنهاد فارسیِ بی `forms` «null» برمی‌گرداند تا رفتار پیشین بماند (ویرایش مستند داور و فرم‌های کهنه).
+- صورت فارسی همیشه با `SuggestionApplier` نوشته می‌شود و صورت زبان دیگر با `LocalForms::write`. با گزینش صریح، `Person::$keepsArabicName` جلوی بازسازی خودکار نام عربی را می‌گیرد.
+- `resolution`: `forms` (زبان‌های عوض‌شده)، `applied_forms` و `before_forms` (مقدار هر زبان). `scopeOfThisLanguage` با `JSON_SEARCH` در `forms` می‌گردد؛ `formsOfThisLanguage()` پیش و پسِ زبان صفحه را می‌دهد (`Contributions`).
+- `LocalForms::snapshot` / `withSnapshot`: ستون‌های `name_ar`، `name_ar_source`، `aliases_ar`، `aliases_ar_manual` پیش از اعمال خوانده و اگر عوض شدند در `old_values` نوشته می‌شوند، برای هر تأییدی بر شخص.
+- `aliases_ar_manual`: فهرست نام‌های فارسی. نوشته می‌شود در `LocalForms::write`، در فرم شخص پنل (سطرِ تغییرکرده)، و در `SuggestionApplier::otherName` با کلید تازه می‌رود؛ `people:arabic-names import` جفت‌های دستی را بالادست پیش‌نویس می‌گذارد.
+- قول منتخب پیشین (`adoptedFor`) برای نام چندصورتی فقط در همان زبان جسته می‌شود.
+- مهاجرت: یک ستون JSON خالی‌پذیر بر `people` (جدول ۶۷ هزار سطری؛ افزودن ستون خالی‌پذیر آنی است).
+
+### گام ۱۴.۶۵۹: خواندن پیشنهاد به زبان صفحه
+
+- `FieldSuggestion::readInThisLanguage()`: روی همان نمونه (بی ذخیره) `current_value` و `applied_value` را از `resolution.before_forms` و `applied_forms` زبان صفحه می‌گذارد، و قولِ `superseded`ی را که جانشینش زبان این صفحه را عوض نکرده `adopted` می‌کند. `SuggestionReadings::for` آن را بر هر سطر و بر `supersededBy` صدا می‌زند.
+- `changedItsLanguageAlone()`: زبان پیشنهاد پیش‌فرض نیست و `resolution.forms` فقط همان زبان است. جملۀ «این اصلاح در صفحه‌های عربی سایت دیده می‌شود.» کلید کامل است (نام زبان جای‌نگهدار نیست)؛ با زبان دوم باید کلید دوم بیاید.
+- پیوند رکورد در «پیشنهادهای من» و `recordUrl` اعلان برای چنین اصلاحی با `Locales::in` ساخته می‌شود، اگر آن زبان برای بیننده باز است.
+
+### گام ۱۴.۶۶۰: دلیل پیشنهاد به زبان صفحه، پیش‌نویس برای نام دیگر
+
+- `FieldSuggestion::GROUNDS` (با `@i18n`) برچسب‌های دلیل آماده است، همان‌ها که `<x-suggest.desk>` در `$config['basis']` دارد و جلوی نوشتۀ فرستنده ذخیره می‌شود («برچسب: توضیح»). `groundsIn()` / `groundsShown()` فقط همان برچسبِ آغازین را با `__()` می‌گوید. مصرف: `suggest/reading.blade.php`، `my/messages/show.blade.php`، `Contributions` (`evidence`). ذخیره، ویرایش (`SuggestionEditForm::basis`) و پنل همان فارسی را می‌خوانند.
+- `field-approve.blade.php`: `$draft` برای `alias_{md5}`ی که نام فارسی‌اش در `aliases_ar_manual` نیست هم ساخته می‌شود (`Rules::draft`). با `$draft`، بند `data-draft-follows` جای `data-likeness` می‌آید.
+- `suggest/field.blade.php`: شمار در `trans_choice(':count قول')` با `Num::num`. `bookmark.blade.php`: `Bookmark::STATUSES` پیش از رفتن به Alpine با `__()` ترجمه می‌شود (کلید وضعیت همان می‌ماند).
+- وارسی مرورگر: پنجرۀ `confirm()` فرم تأیید در مرورگر درون‌برنامه‌ای «لغو» می‌گیرد؛ برای آزمودن باید `window.confirm` موقتاً جایگزین شود. تغییر نام شخص در پایگاه محلی `works.author_name` را هم عوض می‌کند (۲۲۵ اثر برای شخص ۱۰۳۵): پس از وارسی باید برگردانده شود.

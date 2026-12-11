@@ -1100,7 +1100,7 @@ class SuggestionWorkflowTest extends TestCase
             ->assertSee('ترقیمۀ رسالۀ دیگر روشن‌تر است')
             // The catalog's own value is a reading too: «تبریز» beside «مشهد»
             ->assertSee('ضبط فهرست پیش از اصلاح')
-            ->assertSee('2 قول');
+            ->assertSee('۲ قول');
 
         // Rolling the approval back restores the demoted reading
         $log = AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $m->id)->where('action', 'verify')->latest('id')->first();
@@ -1125,7 +1125,7 @@ class SuggestionWorkflowTest extends TestCase
 
         $this->get(route('manuscripts.show', $m))->assertOk()
             ->assertSee('ضبط فعلی (فهرست)')->assertSee('قول دیگر')->assertSee('شیراز')
-            ->assertSee('مستند فهرست چاپی قوی‌تر است')->assertSee('2 قول');
+            ->assertSee('مستند فهرست چاپی قوی‌تر است')->assertSee('۲ قول');
 
         // Later evidence: the alternative is adopted from the same desk, and a rollback returns it to alternative
         $this->actingAs($this->admin)->get("/admin/suggestions/{$alt->id}")->assertOk()->assertSee('انتخاب این «قول دیگر» به‌عنوان مقدار منتخب');
@@ -1252,7 +1252,7 @@ class SuggestionWorkflowTest extends TestCase
         $this->get(route('manuscripts.show', $m))->assertOk()
             ->assertSee('ویرایش به پیشنهاد')->assertSee('ویراستار')
             // The catalog value and the adopted reading; the edit is not a third
-            ->assertSee('2 قول')->assertDontSee('3 قول');
+            ->assertSee('۲ قول')->assertDontSee('۳ قول');
 
         // A reviewer's direct edit: reviewers only, no suggestion, logged, and its rollback leaves suggestions alone
         $this->post('/logout');

@@ -46,6 +46,7 @@ class Contributions
     {
         return FieldSuggestion::query()
             ->where('status', 'approved')
+            ->ofThisLanguage()
             ->whereNotNull('suggestable_type')
             ->where(fn ($q) => $q->whereIn('kind', array_keys(self::KINDS))
                 ->orWhere(fn ($g) => $g->where('kind', 'general')->whereNotNull('public_note')->where('public_note', '!=', '')));
@@ -140,7 +141,7 @@ class Contributions
             'text' => null,
             // What the researcher wrote beside a field's reading, a note or a relation (steps 14.409 and 14.410); an answer of
             // «تصحیح جمعی» and a general message keep theirs for the reviewer
-            'evidence' => in_array($s->kind, ['field', 'note', 'relation'], true) && ! $s->review_queue ? (trim((string) $s->rationale_citation) ?: null) : null,
+            'evidence' => in_array($s->kind, ['field', 'note', 'relation'], true) && ! $s->review_queue ? $s->groundsShown() : null,
             'standing' => $s->kind === 'field' && $s->standing_label ? __($s->standing_label) : null,
             'contributor' => self::contributor($s),
         ];
@@ -156,8 +157,9 @@ class Contributions
 
         return match ($s->kind) {
             'field' => array_merge($summary, [
-                'before' => self::plain($s->current_value),
-                'after' => self::plain($s->display_value),
+                // a name corrected in both languages reads in the page's own (step 14.658)
+                'before' => self::plain($s->formsOfThisLanguage()[0]),
+                'after' => self::plain($s->formsOfThisLanguage()[1]),
             ]),
             'note' => array_merge($summary, [
                 'text' => self::short(is_array($s->payload) ? NoteTypes::summary((string) $s->field_name, $s->payload) ?: $s->suggested_value : $s->suggested_value),

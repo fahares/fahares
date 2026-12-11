@@ -75,7 +75,7 @@ class MySuggestionsController extends Controller
             $validated = $request->validate(SuggestionInput::rules() + ['keep_files' => 'nullable|array', 'keep_files.*' => 'integer'], SuggestionInput::messages());
             $columns = $suggestion->kind === 'note'
                 ? $this->noteColumns($request, $suggestion, $record, $validated)
-                : SuggestionInput::columns($request, $record, $validated);
+                : SuggestionInput::columns($request, $record, $validated, $suggestion->locale ?? config('locales.default'));
         }
 
         $before = SuggestionEditor::edit($suggestion, $user, $columns, $extra, $request->ip());

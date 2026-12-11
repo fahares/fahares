@@ -600,6 +600,11 @@ class AuditLogController extends Controller
             }
             $old['metadata'] = $now;
         }
+        // one language's form of a name, written apart from the record's column (LocalForms, step 14.657)
+        if ($translation = $old['translation'] ?? null) {
+            unset($old['translation']);
+            $target->setTranslation($translation['field'], $translation['locale'], $translation['value'], auth()->id());
+        }
         if ($old) {
             $target->forceFill($old)->save();
         }

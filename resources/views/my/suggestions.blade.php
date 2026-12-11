@@ -46,7 +46,10 @@
 
     @forelse($suggestions as $s)
         @php
-            $record = $s->suggestable ? \App\Suggestions\SuggestionRegistry::describe($s->suggestable) : null;
+            // a correction of a name's writing in one language leads to that language's page, where it shows (step 14.659)
+            $record = $s->suggestable ? ($s->changedItsLanguageAlone() && in_array($s->locale, \App\Support\Locales::visible(), true)
+                ? \App\Support\Locales::in($s->locale, fn () => \App\Suggestions\SuggestionRegistry::describe($s->suggestable))
+                : \App\Suggestions\SuggestionRegistry::describe($s->suggestable)) : null;
             $pillKey = match (true) {
                 $s->kind === 'note' && $s->status === 'approved' => 'published',
                 $s->status === 'approved' => $s->standing ?? 'approved',
@@ -85,6 +88,9 @@
 
             @if($s->applied_value !== null && trim($s->applied_value) !== trim($s->suggested_value))
                 <p class="text-ink/80"><span class="font-bold text-muted">{{ __('مقدار ثبت‌شده:') }}</span> {{ $isBool ? __($s->display_value) : $s->display_value }}</p>
+            @endif
+            @if($s->status === 'approved' && $s->changedItsLanguageAlone())
+                <p class="text-ink/80" data-own-language>{{ __('این اصلاح در صفحه‌های عربی سایت دیده می‌شود.') }}</p>
             @endif
             @if($s->standing === 'superseded' && $s->supersededBy)
                 <p class="text-ink/80">{{ __('این قول جای خود را به قول «:value» داد.', ['value' => \Illuminate\Support\Str::limit($s->supersededBy->display_value, 120)]) }}</p>

@@ -101,7 +101,7 @@ class ArabicPersonNamesCommand extends Command
         $refused = [];
         foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
             $cells = explode("\t", $line);
-            $person = ctype_digit($cells[0]) ? DB::table('people')->where('id', (int) $cells[0])->first(['id', 'name', 'aliases', 'name_ar', 'name_ar_source', 'aliases_ar']) : null;
+            $person = ctype_digit($cells[0]) ? DB::table('people')->where('id', (int) $cells[0])->first(['id', 'name', 'aliases', 'aliases_ar_manual', 'name_ar', 'name_ar_source', 'aliases_ar']) : null;
             if (! $person) {
                 $counts['unknown']++;
                 $refused[] = "unknown\t$line";
@@ -131,6 +131,9 @@ class ArabicPersonNamesCommand extends Command
                 }
                 $aliases[$persian] = trim($alias);
             }
+            // the Arabic of a name a person wrote or approved stays (step 14.658)
+            $manual = (array) json_decode((string) ($person->aliases_ar_manual ?? ''), true);
+            $aliases = array_intersect_key((array) json_decode((string) $person->aliases_ar, true), array_flip($manual)) + $aliases;
             $aliasesJson = $aliases ? json_encode($aliases, JSON_UNESCAPED_UNICODE) : null;
             $old = $person->aliases_ar ? json_encode(json_decode($person->aliases_ar, true), JSON_UNESCAPED_UNICODE) : null;
             if ($person->name_ar === $arabic && $person->name_ar_source === Person::NAME_MODEL && $old === $aliasesJson) {

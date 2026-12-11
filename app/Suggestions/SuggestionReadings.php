@@ -25,16 +25,25 @@ class SuggestionReadings
             ->where('suggestable_id', $record->getKey())
             ->where('kind', 'field')
             ->where('status', 'approved')
+            ->ofThisLanguage()
             ->whereNotNull('standing')
             ->with('supersededBy')
             ->orderBy('reviewed_at')->orderBy('id')
             ->get()
+            // a name corrected in both languages says this page's form (step 14.659)
+            ->each(function (FieldSuggestion $s) {
+                $s->readInThisLanguage();
+                $s->supersededBy?->readInThisLanguage();
+            })
             ->groupBy('field_name')
             ->map(function (Collection $items, string $name) use ($record, $type) {
                 $field = SuggestionRegistry::field($type, $name);
-                $adopted = $items->firstWhere('standing', 'adopted');
+                // a name may have an adopted reading in each language, and a page lists those that changed its own:
+                // the last of them is what the record shows, an earlier one is history
+                $adopted = $items->where('standing', 'adopted')->last();
                 $alternatives = $items->where('standing', 'alternative')->values();
-                $history = $items->filter(fn ($s) => $s->standing === 'superseded' || ($s->standing === 'edit' && $s->credit_name))->values();
+                $history = $items->filter(fn ($s) => $s->standing === 'superseded' || ($s->standing === 'edit' && $s->credit_name)
+                    || ($s->standing === 'adopted' && $s->isNot($adopted)))->values();
 
                 // The value before the first reading was approved, normally the printed catalog's;
                 // listed as a reading of its own when it differs from every approved one

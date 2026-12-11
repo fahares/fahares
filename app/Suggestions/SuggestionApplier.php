@@ -614,6 +614,14 @@ class SuggestionApplier
                 if ($kept !== null) {
                     $map[$value] = $kept;
                 }
+                // ...and so does its Arabic, with the mark that a person wrote it (step 14.658)
+                $arabic = (array) ($record->aliases_ar ?? []);
+                if (isset($arabic[$before]) && $before !== $value) {
+                    $arabic[$value] = $arabic[$before];
+                    unset($arabic[$before]);
+                    $record->aliases_ar = $arabic;
+                    $record->aliases_ar_manual = array_map(fn ($name) => $name === $before ? $value : $name, (array) ($record->aliases_ar_manual ?? [])) ?: null;
+                }
             }
         }
         $record->aliases = $names ?: null;
@@ -666,6 +674,7 @@ class SuggestionApplier
 
     private function latinDigits(string $value): string
     {
-        return strtr($value, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']);
+        return strtr($value, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+            '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9']);
     }
 }
