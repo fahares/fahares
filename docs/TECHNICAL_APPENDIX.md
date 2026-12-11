@@ -18458,3 +18458,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ترجمه:** ۱۰ کلید تازه در `lang/ar.json`.
 - **آزمون‌ها:** چهار آزمون تازه در `MemberLanguageTest` (اکنون ۱۲).
 - **انتشار:** مهاجرت و فرمان داده‌ای ندارد.
+
+### گام ۱۴.۶۴۹: vHMML مالی، شش کتابخانه
+- **کتابخانه‌ها:** repositories 1229، 1280، 1274، 1297، 1276 و 1275، یعنی `wangari`، `massoud`، `boularaf`، `almatar`، `ahmadbaba` و `zeyane`.
+- **شمارها:** ۲٬۰۹۱ نسخه. آثار از ۹۳٬۹۴۳ به ۹۳٬۹۸۸ و کتابخانه‌ها به ۴۷۶ رسید.
+- **`tools/mali_uni.py <name> <json> <earlier jsons>`:** نسخۀ تازه‌ای که عنوان یکسان vHMML دارد، زیر اثری می‌رود که دست‌کم دو سوم نسخه‌های کتابخانه‌های پیشین مالی با همان کلید زیر آن‌اند.
+- **قلم بی‌عنوان:** قلمی که در vHMML نه عنوان دارد و نه عنوان یکسان، تصمیم `skip` می‌گیرد.
+- **تولید:** پس از `aqib`، به ترتیب: `vhmml-{wangari,massoud,boularaf,almatar,ahmadbaba,zeyane}.json`
