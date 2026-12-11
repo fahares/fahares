@@ -58,6 +58,8 @@ class FeedbackController extends Controller
             'section' => trim($validated['section'] ?? '') ?: null,
             'question' => trim($validated['question'] ?? '') ?: null,
             'example' => trim($validated['example'] ?? '') ?: null,
+            // The language of the page it was written on: a guest's answer goes out in it (step 14.648)
+            'locale' => app()->getLocale() === config('locales.default') ? null : app()->getLocale(),
         ]);
 
         $suggestion = FieldSuggestion::create([

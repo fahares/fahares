@@ -18431,3 +18431,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون‌ها:** `MemberLanguageTest` (۸ آزمون)؛ اجرای پالایه‌شدۀ زیرعامل روی آزمون‌های اعلان و پیام ۱۵۲ آزمون سبز.
 - **انتشار:** فقط مهاجرت (یک ستون تهی‌پذیر روی `users`)؛ فرمان داده‌ای ندارد.
 
+### گام ۱۴.۶۴۸: پیام‌های اعضا، بستۀ دوم
+
+- **مهمان:** `FeedbackController` زبان صفحه را در `payload.locale` می‌گذارد (برای زبان پیش‌فرض چیزی نمی‌نویسد؛ مهاجرت ندارد). `SuggestionNotifier::reviewed` ایمیل مهمان را با `->locale()` همان زبان می‌فرستد، اگر در `Locales::publicCodes()` باشد.
+- **برچسب‌ها (`SuggestionNotification`):** `fieldLabel()` برابر `__($suggestion->field_label)` است (برچسب‌ها از پیش کلیدند، مانند «پیشنهادهای من»)؛ `recordLabel()` برای شخص و کتابخانه `tr('name')` می‌دهد؛ `placeLine()` بازخورد را با کلید «صفحه: :title» می‌سازد. `UserNotices` نام نقش را با `__()` می‌دهد (چهار برچسب پیش‌فرض جدول `roles` در `lang/ar.json`؛ برچسبی که مدیر عوض کند همان می‌ماند).
+- **ربات تلگرام (`TelegramLinkController`):** پاسخ‌ها با `$user->inLanguage()`؛ بی حساب، `message.from.language_code` اگر زبان عمومی سایت باشد.
+- **گزینش زبان:** `NotificationController::saveSettings` ورودی `locale` را اگر در `Locales::visible()` باشد در `users.locale` و در کوکی گزینش زبان (`LocaleGuess::COOKIE`، رمزنشده) می‌نویسد و به صفحۀ تنظیمات همان زبان برمی‌گرداند؛ چون `SetLocale` ستون را از کوکی پیروی می‌دهد، این دو از هم جدا نمی‌شوند.
+- **ترجمه:** ۱۰ کلید تازه در `lang/ar.json`.
+- **آزمون‌ها:** چهار آزمون تازه در `MemberLanguageTest` (اکنون ۱۲).
+- **انتشار:** مهاجرت و فرمان داده‌ای ندارد.
+

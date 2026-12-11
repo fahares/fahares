@@ -98,14 +98,27 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
     /** The "where" line: the record, or for site feedback the page it was sent from. */
     protected function placeLine(): string
     {
-        return $this->suggestion->kind === 'feedback' ? $this->suggestion->place_label : __('رکورد: :record', ['record' => $this->recordLabel()]);
+        if ($this->suggestion->kind === 'feedback') {
+            $payload = $this->suggestion->payload ?? [];
+
+            return __('صفحه: :title', ['title' => $payload['title'] ?? $payload['url'] ?? __('نامشخص')]);
+        }
+
+        return __('رکورد: :record', ['record' => $this->recordLabel()]);
     }
 
     protected function recordLabel(): string
     {
         $record = $this->suggestion->suggestable;
 
-        return $record ? SuggestionRegistry::describe($record)['label'] : __('رکورد حذف‌شده');
+        if (! $record) {
+            return __('رکورد حذف‌شده');
+        }
+
+        // A person or a library is named in the reader's language, as on its page (steps 14.632, 14.642)
+        return $record instanceof \App\Models\Person || $record instanceof \App\Models\Library
+            ? (string) $record->tr('name')
+            : SuggestionRegistry::describe($record)['label'];
     }
 
     protected function recordUrl(): string
@@ -116,6 +129,12 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
         $record = $this->suggestion->suggestable;
 
         return $record ? SuggestionRegistry::describe($record)['url'] : url('/');
+    }
+
+    /** The name of the field, in the reader's language (the labels are keys, as on «پیشنهادهای من») */
+    protected function fieldLabel(): string
+    {
+        return __($this->suggestion->field_label);
     }
 
     protected static function short(?string $text, int $limit = 300): string

@@ -204,4 +204,92 @@ class MemberLanguageTest extends TestCase
         $this->get(route('admin.mail.preview', ['locale' => 'ar']))->assertOk()->assertSee('توقيع عربي');
         $this->get(route('admin.mail.preview'))->assertOk()->assertDontSee('توقيع عربي');
     }
+
+    // ---- step 14.648: what was still Persian in a member's messages
+
+    public function test_a_review_notice_names_the_field_and_the_person_in_the_members_language()
+    {
+        $this->open();
+        $member = $this->member('ar');
+        $person = \App\Models\Person::create(['name' => 'مجلسی، محمد باقر', 'normalized_name' => 'مجلسی محمد باقر', 'slug' => 'ml-' . uniqid()]);
+        \Illuminate\Support\Facades\DB::table('people')->where('id', $person->id)->update(['name_ar' => 'المجلسي، محمد باقر', 'name_ar_source' => 'manual']);
+        $suggestion = \App\Models\FieldSuggestion::create(['suggestable_type' => \App\Models\Person::class, 'suggestable_id' => $person->id, 'kind' => 'general',
+            'field_name' => 'general', 'suggested_value' => 'متن پیشنهاد', 'user_id' => $member->id, 'guest_name' => $member->name, 'status' => 'approved']);
+        $notice = new \App\Notifications\SuggestionReviewed($suggestion->fresh());
+
+        $arabic = \App\Support\Locales::in('ar', fn () => $notice->toArray($member));
+        $this->assertStringContainsString(__('پیشنهاد کلی', [], 'ar'), $arabic['title']);
+        $this->assertStringNotContainsString('پیشنهاد کلی', $arabic['title']);
+        $this->assertStringContainsString('المجلسي، محمد باقر', $arabic['body']);
+        $this->assertStringContainsString('/ar/', $arabic['url']);
+
+        $persian = $notice->toArray($member);
+        $this->assertStringContainsString('پیشنهاد کلی', $persian['title']);
+        $this->assertStringContainsString('مجلسی، محمد باقر', $persian['body']);
+    }
+
+    public function test_a_guests_answer_is_in_the_language_of_the_page_they_wrote_on()
+    {
+        $this->open();
+        $form = ['category' => array_key_first(\App\Suggestions\SuggestionRegistry::FEEDBACK_CATEGORIES), 'message' => 'پیام آزمایشی برای بازخورد سایت',
+            'guest_name' => 'مهمان', 'guest_email' => 'guest-lang@example.com', 'notify_submitter' => 1, 'page_url' => 'https://fahares.net/ar/about', 'page_title' => 'حول'];
+        $this->post('/ar/feedback', $form)->assertSessionHasNoErrors();
+        $arabic = \App\Models\FieldSuggestion::where('guest_email', 'guest-lang@example.com')->latest('id')->firstOrFail();
+        $this->assertSame('ar', $arabic->payload['locale']);
+        $this->post('/feedback', $form)->assertSessionHasNoErrors();
+        $persian = \App\Models\FieldSuggestion::where('guest_email', 'guest-lang@example.com')->latest('id')->firstOrFail();
+        $this->assertArrayNotHasKey('locale', $persian->payload);
+
+        Notification::fake();
+        foreach ([[$arabic, 'ar'], [$persian, 'fa']] as [$suggestion, $locale]) {
+            $suggestion->forceFill(['status' => 'approved'])->save();
+            \App\Notifications\SuggestionNotifier::reviewed($suggestion->fresh());
+            Notification::assertSentOnDemand(\App\Notifications\SuggestionReviewed::class,
+                fn ($sent) => $sent->suggestion->id === $suggestion->id && $sent->locale === $locale);
+        }
+
+        // Closed again, the answer is Persian
+        config(['locales.supported.ar.status' => 'beta']);
+        Notification::fake();
+        \App\Notifications\SuggestionNotifier::reviewed($arabic->fresh());
+        Notification::assertSentOnDemand(\App\Notifications\SuggestionReviewed::class, fn ($sent) => $sent->locale === 'fa');
+    }
+
+    public function test_the_member_chooses_the_language_in_the_notification_settings()
+    {
+        $user = $this->member(null);
+        // One language open: nothing to choose
+        $this->actingAs($user)->get(route('notifications.settings'))->assertOk()->assertDontSee('name="locale"', false);
+        $this->post(route('notifications.settings.save'), ['locale' => 'ar']);
+        $this->assertNull($user->fresh()->locale);
+
+        $this->open();
+        $this->get(route('notifications.settings'))->assertOk()->assertSee('name="locale"', false);
+        $response = $this->post(route('notifications.settings.save'), ['locale' => 'ar']);
+        $response->assertRedirect(\App\Support\Locales::route('ar', 'notifications.settings'))->assertPlainCookie(LocaleGuess::COOKIE, 'ar');
+        $this->assertSame('ar', $user->fresh()->locale);
+        $this->post(route('notifications.settings.save'), ['locale' => 'xx']);
+        $this->assertSame('ar', $user->fresh()->locale);
+    }
+
+    public function test_the_telegram_bot_answers_in_the_members_language()
+    {
+        $this->open();
+        config(['notifications.telegram.bot_token' => 'TEST-TOKEN', 'notifications.telegram.webhook_secret' => 'hook', 'notifications.telegram.bot_username' => 'test_bot']);
+        Http::fake(['api.telegram.org/*' => Http::response(['ok' => true, 'result' => []])]);
+        $user = $this->member('ar');
+        \Illuminate\Support\Facades\Cache::put('telegram-link:tok-ar', $user->id, 60);
+        $send = fn (string $text, ?string $language = null) => $this->postJson(route('telegram.webhook'), ['message' => ['chat' => ['id' => 4242, 'type' => 'private'],
+            'from' => ['language_code' => $language], 'text' => $text]], ['X-Telegram-Bot-Api-Secret-Token' => 'hook'])->assertOk();
+
+        $send('/start tok-ar');
+        Http::assertSent(fn ($request) => str_contains($request['text'], 'رُبطت هذه المحادثة') && str_contains($request['text'], '/ar/'));
+        $send('/stop');
+        Http::assertSent(fn ($request) => str_contains($request['text'], 'أُزيل ربط'));
+        // No account behind the chat: Telegram's own language, when the site is open in it
+        $send('/start gone', 'ar');
+        Http::assertSent(fn ($request) => str_contains($request['text'], 'انتهت صلاحية'));
+        $send('/start gone', 'en');
+        Http::assertSent(fn ($request) => str_contains($request['text'], 'این پیوند منقضی شده است'));
+    }
 }

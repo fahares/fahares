@@ -23,12 +23,12 @@ class SuggestionReviewed extends SuggestionNotification
         $s = $this->suggestion;
 
         return match (true) {
-            $this->event === 'demoted' && $s->standing === 'superseded' => __('قول شما دربارۀ «:field» منسوخ شد', ['field' => $s->field_label]),
-            $this->event === 'demoted' => __('قول دیگری دربارۀ «:field» مختار شد', ['field' => $s->field_label]),
+            $this->event === 'demoted' && $s->standing === 'superseded' => __('قول شما دربارۀ «:field» منسوخ شد', ['field' => $this->fieldLabel()]),
+            $this->event === 'demoted' => __('قول دیگری دربارۀ «:field» مختار شد', ['field' => $this->fieldLabel()]),
             $s->kind === 'feedback' => __('گزارش شما دربارۀ سایت بررسی شد'),
-            $s->status === 'rejected' => __('پیشنهاد شما دربارۀ «:field» پذیرفته نشد', ['field' => $s->field_label]),
-            $s->standing === 'alternative' => __('پیشنهاد شما دربارۀ «:field» به‌عنوان «قول دیگر» ثبت شد', ['field' => $s->field_label]),
-            default => __('پیشنهاد شما دربارۀ «:field» تأیید شد', ['field' => $s->field_label]),
+            $s->status === 'rejected' => __('پیشنهاد شما دربارۀ «:field» پذیرفته نشد', ['field' => $this->fieldLabel()]),
+            $s->standing === 'alternative' => __('پیشنهاد شما دربارۀ «:field» به‌عنوان «قول دیگر» ثبت شد', ['field' => $this->fieldLabel()]),
+            default => __('پیشنهاد شما دربارۀ «:field» تأیید شد', ['field' => $this->fieldLabel()]),
         };
     }
 

@@ -44,7 +44,7 @@ class UserNotices
         }
         NotificationPreferences::broadcast('user.role_changed', new Notice('user.role_changed', 'تغییر نقش کاربر', $lines, route('admin.users.edit', $user), 'صفحۀ کاربر در پنل'));
 
-        $this->notifyUser($user, 'account.role', fn () => [__('نقش حساب شما تغییر کرد'), [__('نقش حساب شما در فهارس از «:from» به «:to» تغییر کرد.', ['from' => $from, 'to' => $to])], route('notifications.settings')]);
+        $this->notifyUser($user, 'account.role', fn () => [__('نقش حساب شما تغییر کرد'), [__('نقش حساب شما در فهارس از «:from» به «:to» تغییر کرد.', ['from' => __($from), 'to' => __($to)])], route('notifications.settings')]);
     }
 
     /**
