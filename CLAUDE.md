@@ -64,6 +64,11 @@ until it is whole.
   the panel's person form is `manual`, and no draft replaces it (`people:arabic-names`). Only what is shown changes:
   addresses, comparisons, index fields, exports and stored text keep `name`, and the Persian name is never rewritten.
   It is a change of spelling, not a translation (`docs/plans/i18n-glossary.md`).
+- A long text of a cataloguer may have a translation written by a language model (step 14.664,
+  `docs/plans/i18n-machine-translation.md`): a row of `machine_translations` for one wording of the text
+  (`source_hash`), shown by `MachineTranslations::of($record, $field, $language)` in place of the text where the
+  language has `machine_translation` on, with the text itself closed below it. The text is never changed, and a row
+  with the origin `edited` is never replaced by a run (`mt:export`, `scripts/dev/mt-translate`, `mt:import`).
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the
