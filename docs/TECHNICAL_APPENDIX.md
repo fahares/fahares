@@ -18490,3 +18490,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - md5: `fe738d89169711b9db8246bdd93457ef`
     - بررسی‌ها: `gzip -t` درست، «Dump completed» و ۹۵ جدول.
   - **شمارها:** `Work` ۹۴٬۰۱۴، `Library` ۵۰۶ و `Manuscript` ۳۸۰٬۵۰۸.
+
+### گام ۱۴.۶۵۳: حرف جرّ چسبان پیش از نام در ترجمۀ عربی
+
+- کلیدهای بازنویسی‌شده در `lang/ar.json`: «از :author»، «:title اثر :author»، «:title، اثر :author»، سه جملۀ `InsightsNotes` با «:title» از :author، دو جملۀ سال‌های حکومت (`:first`، `:second`)، «در یکی شدن دو معرفی :self، :kept»، «متن کامل :place» و «منطبق بر :heading اثر …».
+- `TranslationsTest::test_arabic_joins_a_preposition_only_to_a_number`: الگوی `(?:ال|[لبك])ـ:name` در مقدارهای عربی؛ نام‌های مجاز (عدد): `n`، `count`، `total`، `people`، `works`، `copies`، `names`. جای‌نگهدار عددی تازه باید به این فهرست افزوده شود.
+- قاعده برای ترجمه‌های بعدی: پیش از نام شخص، سلسله، کتابخانه یا هر متن دیگر، حرف جرّ جدا («عند»، «في»، «من تأليف») نوشته شود.
