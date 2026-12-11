@@ -8,12 +8,12 @@
     <div class="grid lg:grid-cols-2 gap-6">
         <x-ui.card class="!p-0 overflow-x-auto" data-autographs="own">
             <table class="w-full text-sm">
-                <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">{{ __('بیشترین نسخه به خط خود مؤلف') }}</caption>
+                <caption class="px-3 pt-3 pb-1 text-start text-xs font-semibold text-ink">{{ __('بیشترین نسخه به خط خود مؤلف') }}</caption>
                 <thead class="text-xs text-muted border-b border-line">
                     <tr>
-                        <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('مؤلف') }}</th>
-                        <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('نسخه') }}</th>
-                        <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اثر') }}</th>
+                        <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('مؤلف') }}</th>
+                        <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('نسخه') }}</th>
+                        <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('اثر') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -23,8 +23,8 @@
                                 <a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
                                 @if($row['death'])<span class="text-xs text-muted tabular-nums whitespace-nowrap"> · {{ __('د.') }} {{ Num::digits($row['death']) }}</span>@endif
                             </td>
-                            <td class="px-3 py-2 align-top text-left"><a href="{{ $search('manuscripts', ['author_id' => $row['id'], 'scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink font-semibold hover:text-cinnabar">{{ Num::num($row['copies']) }}</a></td>
-                            <td class="px-3 py-2 align-top text-left text-xs text-muted tabular-nums whitespace-nowrap" data-tip="{{ __(':n اثر از :m اثر این مؤلف نسخۀ خط او را دارد', ['n' => Num::num($row['works']), 'm' => Num::num($row['of_works'])]) }}">{{ __(':n از :m', ['n' => Num::num($row['works']), 'm' => Num::num($row['of_works'])]) }}</td>
+                            <td class="px-3 py-2 align-top text-end"><a href="{{ $search('manuscripts', ['author_id' => $row['id'], 'scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink font-semibold hover:text-cinnabar">{{ Num::num($row['copies']) }}</a></td>
+                            <td class="px-3 py-2 align-top text-end text-xs text-muted tabular-nums whitespace-nowrap" data-tip="{{ __(':n اثر از :m اثر این مؤلف نسخۀ خط او را دارد', ['n' => Num::num($row['works']), 'm' => Num::num($row['of_works'])]) }}">{{ __(':n از :m', ['n' => Num::num($row['works']), 'm' => Num::num($row['of_works'])]) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -33,12 +33,12 @@
         @if(count($ag['others']) > 1)
             <x-ui.card class="!p-0 overflow-x-auto" data-autographs="others">
                 <table class="w-full text-sm">
-                    <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">{{ __('مؤلفانی که آثار دیگران را کتابت کرده‌اند') }}</caption>
+                    <caption class="px-3 pt-3 pb-1 text-start text-xs font-semibold text-ink">{{ __('مؤلفانی که آثار دیگران را کتابت کرده‌اند') }}</caption>
                     <thead class="text-xs text-muted border-b border-line">
                         <tr>
-                            <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('شخص') }}</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('از دیگران') }}</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('از خود') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('شخص') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('از دیگران') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('از خود') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -48,8 +48,8 @@
                                     <a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
                                     @if($row['death'])<span class="text-xs text-muted tabular-nums whitespace-nowrap"> · {{ __('د.') }} {{ Num::digits($row['death']) }}</span>@endif
                                 </td>
-                                <td class="px-3 py-2 align-top text-left"><a href="{{ $search('manuscripts', ['scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink font-semibold hover:text-cinnabar">{{ Num::num($row['others']) }}</a></td>
-                                <td class="px-3 py-2 align-top text-left text-xs text-muted tabular-nums">{{ Num::num($row['own']) }}</td>
+                                <td class="px-3 py-2 align-top text-end"><a href="{{ $search('manuscripts', ['scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink font-semibold hover:text-cinnabar">{{ Num::num($row['others']) }}</a></td>
+                                <td class="px-3 py-2 align-top text-end text-xs text-muted tabular-nums">{{ Num::num($row['own']) }}</td>
                             </tr>
                         @endforeach
                     </tbody>

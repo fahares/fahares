@@ -127,7 +127,7 @@
             <x-search.list-tools :params="['type' => 'manuscripts', 'library_id' => $library->id]" placeholder="{{ __('عنوان، پدیدآور، کاتب یا شماره در این کتابخانه…') }}" />
             <div class="bg-surface border border-line">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-right text-xs sm:text-[13px] min-w-[640px]">
+                    <table class="w-full text-start text-xs sm:text-[13px] min-w-[640px]">
                         <thead class="text-muted border-b border-gold">
                             <tr>
                                 <th class="py-3 px-3 font-semibold">{{ __('اثر') }}</th>

@@ -67,7 +67,7 @@
     @endif
     <div class="relative">
         <div x-ref="text"@datalang($lang) :class="open ? '' : 'max-h-64 overflow-hidden'"
-             class="p-4 sm:p-5 bg-surface border border-line text-[13px] sm:text-sm text-ink leading-loose text-right">{{ $slot }}</div>
+             class="p-4 sm:p-5 bg-surface border border-line text-[13px] sm:text-sm text-ink leading-loose text-start">{{ $slot }}</div>
         @if($collapsible)
             <div x-show="! open" class="absolute inset-x-px bottom-px h-20 bg-gradient-to-t from-surface to-transparent flex items-end justify-center pb-2">
                 <button type="button" @click="open = true" class="text-xs font-semibold text-cinnabar hover:underline cursor-pointer">{{ __('نمایش کامل متن') }}</button>

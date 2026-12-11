@@ -6,7 +6,7 @@
 <details {{ $attributes->class(['text-ink/80']) }}>
     <summary class="cursor-pointer list-none text-cinnabar hover:underline">{{ __('راهنمای جست‌وجو') }}</summary>
     <div @class([
-        'bg-surface border border-line text-right leading-6',
+        'bg-surface border border-line text-start leading-6',
         'absolute z-30 mt-2 w-[min(22rem,85vw)] start-0 shadow-xl p-4 space-y-2' => $popover,
         'mt-3 p-4 sm:p-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 text-xs sm:text-sm' => ! $popover,
     ])>

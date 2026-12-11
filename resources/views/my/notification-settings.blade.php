@@ -44,7 +44,7 @@
             <table class="w-full text-sm">
                 <thead class="bg-paper text-xs text-muted">
                     <tr>
-                        <th class="p-4 text-right font-bold">{{ __('نوع اعلان') }}</th>
+                        <th class="p-4 text-start font-bold">{{ __('نوع اعلان') }}</th>
                         @foreach($channels as $key => $label)
                             <th class="p-4 text-center font-bold whitespace-nowrap">{{ __($label) }}</th>
                         @endforeach

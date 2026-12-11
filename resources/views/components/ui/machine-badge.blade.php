@@ -23,7 +23,7 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 11v5M12 8h.01"/></svg>
     </button>
     <span x-show="open" x-cloak x-transition.opacity role="tooltip" :style="{ left: x + 'px' }"
-        class="absolute z-30 top-full mt-1 w-64 max-w-[80vw] p-3 rounded-lg border border-sky-200 dark:border-sky-800 bg-surface shadow-lg text-xs leading-6 text-ink font-normal text-right whitespace-normal">
+        class="absolute z-30 top-full mt-1 w-64 max-w-[80vw] p-3 rounded-lg border border-sky-200 dark:border-sky-800 bg-surface shadow-lg text-xs leading-6 text-ink font-normal text-start whitespace-normal">
         {{ $text }}
         @if($review)
             <span class="flex gap-2 mt-2" data-machine-review>

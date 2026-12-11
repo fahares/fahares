@@ -18543,3 +18543,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:** پس از انتشار، با پشتیبان و `prod-run`، این دو دستور به ترتیب:
   - `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz --dry-run`
   - و سپس همان، بی `--dry-run`.
+### گام ۱۴.۶۵۴: کلاس‌های منطقی CSS در قالب‌های عمومی
+
+- نگاشت در صفحۀ راست‌به‌چپ: `ml→me`، `mr→ms`، `pl→pe`، `pr→ps`، `left→end`، `right→start`، `text-left→text-end`، `text-right→text-start`، `border-l→border-e`، `border-r→border-s`، `rounded-l→rounded-e`، `rounded-r→rounded-s`، `rounded-tl→rounded-se`، `rounded-tr→rounded-ss`، `rounded-bl→rounded-ee`، `rounded-br→rounded-es`. روی عنصری که خودش `dir="ltr"` دارد وارونه است (`text-left→text-start`)، چون ویژگی منطقی با جهت خود عنصر معنا می‌شود.
+- فیزیکی‌مانده‌ها، با دلیل: `left-1/2` همراه `-translate-x-1/2` (جابه‌جایی صورت منطقی ندارد)؛ `left-2` در `components/password-toggle` و `pl-11` ورودی گذرواژه (ورودی همیشه چپ‌به‌راست است و فاصلۀ منطقی‌اش با جهت خودش سنجیده می‌شود، نه صفحه). `inset-x-*`، `origin-*` و `divide-x-reverse` دست نخوردند. `welcome.blade.php`، پنل (`admin/`، `components/admin/`، `layouts/admin`) و `vendor/` بیرون از دامنه‌اند.
+- `resources/css/app.css`: `html[dir="ltr"] body { direction: ltr; text-align: left; }`. تراز `body` واژۀ فیزیکی ماند، نه `start`: `start` به ارث می‌رسد و در تکۀ `dir="ltr"` درون صفحۀ راست‌به‌چپ به چپ بدل می‌شود. `.manuscript-quote` با `border-inline-start` و شعاع منطقی.
+- `@layer base { :where(.text-start, .text-end) th { text-align: inherit; } }`: مرورگر `th` را وسط‌چین می‌کند مگر نیایی تراز داده باشد، و `start`/`end` را تراز نمی‌شمارد. در لایۀ base است تا `text-center` روی خود خانه برنده بماند (بیرون از لایه بر کلاس‌های Tailwind چیره می‌شد).
+- سنجش: برای ۲۴ نشانی در دو زبان و دو پهنا (۱۲۸۰ و ۳۷۵)، امضای هر عنصر (جای جعبه، تراز متن، پهنای مرز چپ و راست، چهار شعاع، حاشیه و فاصلۀ چپ و راست، `left` و `right`) پیش و پس از تبدیل در مرورگر مقایسه شد. همین سنجش سه خطا را گرفت که هر سه رفع شد: تراز `body`، وسط‌چین شدن سرستون‌ها، و چیرگی قاعدۀ `th` بر `text-center`.
+- `LogicalClassesTest`: کلاس فیزیکی در قالب عمومی را با نشانی پرونده و سطر رد می‌کند؛ استثناها در `meant()` اند.
+
+### گام ۱۴.۶۵۶: فرمان `editorial:arabic`
+
+- داده: `database/data/editorial_ar_step14_656.json` با پنج بخش: `settings` (کلیدهای `…@ar`)، `pages` (با `slug`)، `home_items` (با شناسه و عنوان فارسی برای اطمینان)، `posts` (شناسۀ نوشتۀ فارسی، عنوان فارسی، متن عربی) و `slides`.
+- `fa_sha1` در صفحه و نوشته، چکیدۀ متن فارسی‌ای است که ترجمه از روی آن نوشته شد؛ اگر متن فارسی پس از آن عوض شده باشد، اجرا «changed» می‌گوید و عربی را همچنان می‌نویسد.
+- صفحه و آیتم صفحۀ نخست: سطر `translations`. نوشته: سطر تازۀ `posts` با `locale = ar` و `translation_of_id`، همان `published_at`، و رونوشت جلد در `posts/{id}/cover/` (پنل جلد را با نوشته پاک می‌کند، پس جلد مشترک نمی‌شود). تصویرهای درون متن همان نشانی نوشتۀ فارسی را دارند.
+- اسلاید: اسلاید فارسی `locales = fa` می‌گیرد و اسلاید عربیِ تازه (`locales = ar`) با رونوشت تصویر و پیوند `Locales::route('ar', 'posts.show', …)` ساخته می‌شود. چون این نشانی فقط با عربیِ روشن هست، فرمان با `LOCALE_AR_STATUS=off` اجرا نمی‌شود.
+- شرط «نگه‌داشتن»: تنظیمِ پر، سطر ترجمۀ موجود، نوشتۀ عربیِ موجود برای همان نوشتۀ فارسی، و اسلایدی که `locales` دارد.
+- در ترجمۀ «درباره ما» یک نسبت اصلاح شد: متن فارسی «هدیة العارفین» را به «مصطفی چلبی» نسبت می‌دهد؛ مؤلف آن اسماعیل پاشا بغدادی است. متن فارسی دست نخورد.

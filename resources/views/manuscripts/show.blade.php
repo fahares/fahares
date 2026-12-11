@@ -301,7 +301,7 @@
                         @if($online && $online['romanized'])
                             <div class="text-xs text-muted leading-6" data-provenance-romanized>
                                 <div>{{ __('آوانویسی در :name:', ['name' => $online['name']]) }}</div>
-                                <div dir="ltr" lang="en" class="text-left">{{ implode(' — ', $online['romanized']) }}</div>
+                                <div dir="ltr" lang="en" class="text-start">{{ implode(' — ', $online['romanized']) }}</div>
                             </div>
                         @endif
                         {{-- the credit and licence the catalogue's metadata comes under (vHMML: CC BY 4.0), and its cataloguer --}}
@@ -309,7 +309,7 @@
                             <div class="text-xs text-muted leading-6" data-provenance-licence>
                                 {{ __($online['licence']['credit']) }} <a href="{{ $online['licence']['url'] }}" target="_blank" rel="license noopener" class="hover:text-cinnabar hover:underline" dir="ltr">{{ $online['licence']['label'] }}</a>.
                                 @if($online['acknowledgments'])
-                                    <div dir="ltr" lang="en" class="text-left">{{ $online['acknowledgments'] }}</div>
+                                    <div dir="ltr" lang="en" class="text-start">{{ $online['acknowledgments'] }}</div>
                                 @endif
                             </div>
                         @endif
@@ -753,7 +753,7 @@
             </div>
 
             <!-- Details -->
-            <div class="space-y-1.5 text-right bg-paper p-3 rounded-2xl border border-stone-200/70 dark:border-stone-700/70 text-xs">
+            <div class="space-y-1.5 text-start bg-paper p-3 rounded-2xl border border-stone-200/70 dark:border-stone-700/70 text-xs">
                 <div class="flex justify-between items-center">
                     <span class="text-stone-400">{{ __('شماره نسخه:') }}</span>
                     <span class="font-bold text-cinnabar">{{ $manuscript->shelfmark ?? __('بی‌شماره') }}</span>

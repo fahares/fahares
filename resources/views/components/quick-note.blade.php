@@ -53,7 +53,7 @@
     </button>
 
     <section x-show="open" x-cloak x-transition.opacity.duration.150ms role="dialog" aria-label="{{ __('یادداشت سریع') }}"
-             class="fixed bottom-0 start-0 sm:bottom-4 sm:start-4 z-50 w-full sm:w-[26rem] max-h-[85vh] flex flex-col rounded-t-xl sm:rounded-xl border border-line-strong bg-surface shadow-2xl text-right print:hidden">
+             class="fixed bottom-0 start-0 sm:bottom-4 sm:start-4 z-50 w-full sm:w-[26rem] max-h-[85vh] flex flex-col rounded-t-xl sm:rounded-xl border border-line-strong bg-surface shadow-2xl text-start print:hidden">
         <header class="flex items-center gap-2 px-4 py-2.5 border-b border-line">
             <h2 class="font-bold text-sm text-ink">{{ __('یادداشت سریع') }}</h2>
             <a href="{{ route('desk') }}" class="text-[11px] text-muted hover:text-cinnabar">{{ __('میز کار ←') }}</a>
@@ -82,7 +82,7 @@
             <p class="text-[11px] text-muted">{{ __('یادداشت‌های شما روی همین صفحه:') }} <b x-text="count.toLocaleString('{{ \App\Support\JsStrings::locale() }}')"></b></p>
             <template x-for="n in earlier || []" :key="n.id">
                 <article class="rounded-lg bg-paper border border-line px-3 py-2 text-sm">
-                    <button type="button" class="w-full text-right flex items-center gap-2" @click="shown = shown === n.id ? null : n.id">
+                    <button type="button" class="w-full text-start flex items-center gap-2" @click="shown = shown === n.id ? null : n.id">
                         <span class="font-bold text-ink truncate" x-text="n.heading"></span>
                         <span class="ms-auto text-[10px] text-muted shrink-0" x-text="n.updated"></span>
                     </button>

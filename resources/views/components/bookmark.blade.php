@@ -126,11 +126,11 @@
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h7m9-3l-3 3-2-2"/></svg>
                     <span>{{ __('صف خواندن') }}</span>
                 </button>
-                <div x-show="queueOpen" x-cloak x-transition class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-60 p-2 rounded-xl border border-line-strong bg-surface shadow-xl text-right text-xs space-y-1">
-                    <button type="button" @click="queue()" class="block w-full text-right px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar"
+                <div x-show="queueOpen" x-cloak x-transition class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-60 p-2 rounded-xl border border-line-strong bg-surface shadow-xl text-start text-xs space-y-1">
+                    <button type="button" @click="queue()" class="block w-full text-start px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar"
                             x-text="queued ? '{{ __('برداشتن از صف خواندن') }}' : '{{ __('افزودن به صف خواندن') }}'"></button>
                     @if($type === 'source-page')
-                        <button type="button" @click="queueFollowing()" class="block w-full text-right px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar">{{ __('افزودن ۱۰ صفحۀ بعد این جلد') }}</button>
+                        <button type="button" @click="queueFollowing()" class="block w-full text-start px-2 py-1.5 rounded hover:bg-paper hover:text-cinnabar">{{ __('افزودن ۱۰ صفحۀ بعد این جلد') }}</button>
                     @endif
                     <p x-show="queueNote" x-text="queueNote" class="px-2 py-1 text-emerald-700"></p>
                     <a href="{{ route('desk', ['tab' => 'reading']) }}" class="block px-2 py-1.5 rounded text-muted hover:bg-paper hover:text-cinnabar">{{ __('صف خواندن در میز کار ←') }}</a>
@@ -155,7 +155,7 @@
             </button>
         @endif
         <div x-show="open" x-cloak x-transition @click.outside="open = false" @keydown.escape.window="open = false"
-             class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-72 p-3 rounded-xl border border-line-strong bg-surface shadow-xl text-right space-y-2">
+             class="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-40 w-72 p-3 rounded-xl border border-line-strong bg-surface shadow-xl text-start space-y-2">
             <p class="text-[11px] text-muted">{{ __('وضعیت') }}</p>
             <div class="flex flex-wrap gap-1">
                 <template x-for="(label, key) in statuses" :key="key">

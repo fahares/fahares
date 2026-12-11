@@ -2,7 +2,7 @@
 {{-- One answer of the suggestion window's «چه می‌خواهید بگویید؟» (step 14.603): a short title and an example under it --}}
 <button type="button" @click="pickCard(@js($key))" data-choice="{{ $key }}"
     {{ $attributes->class([
-        'flex items-start gap-3 w-full text-right px-3 py-2.5 rounded-sm border transition cursor-pointer',
+        'flex items-start gap-3 w-full text-start px-3 py-2.5 rounded-sm border transition cursor-pointer',
         'border-gold/70 bg-amber-50/60 dark:bg-amber-950/20 hover:border-cinnabar' => $main,
         'border-dashed border-line-strong hover:border-gold hover:bg-paper' => $other,
         'border-line-strong bg-white dark:bg-paper hover:border-gold hover:bg-amber-50/40 dark:hover:bg-amber-950/20' => ! $main && ! $other,

@@ -3,7 +3,7 @@
 @section('title', __('تعیین گذرواژۀ تازه | فهارس'))
 
 @section('content')
-@php $input = 'w-full px-4 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none text-left'; @endphp
+@php $input = 'w-full px-4 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none text-start'; @endphp
 <div class="min-h-[60vh] flex items-center justify-center py-12 px-4">
     <div class="max-w-md w-full space-y-6 bg-surface p-8 rounded-sm border border-gold shadow-[inset_0_0_0_4px_var(--surface),inset_0_0_0_5px_var(--line)]">
         <h1 class="text-center text-xl font-black text-ink">{{ __('تعیین گذرواژۀ تازه') }}</h1>

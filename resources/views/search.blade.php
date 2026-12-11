@@ -23,16 +23,16 @@
                     name="q" 
                     value="{{ $query }}" 
                     placeholder="{{ __('عبارت مورد نظر برای کاوش...') }}"
-                    class="w-full pr-10 sm:pr-12 pl-14 sm:pl-28 py-3.5 bg-paper text-ink placeholder:text-muted rounded-sm border border-line-strong focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 text-base transition">
+                    class="w-full ps-10 sm:ps-12 pe-14 sm:pe-28 py-3.5 bg-paper text-ink placeholder:text-muted rounded-sm border border-line-strong focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 text-base transition">
                 
-                <div class="absolute right-3.5 sm:right-4 text-muted pointer-events-none" aria-hidden="true">
+                <div class="absolute start-3.5 sm:start-4 text-muted pointer-events-none" aria-hidden="true">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                 </div>
 
                 {{-- On a phone only the arrow, so the placeholder fits whole --}}
                 <button 
                     type="submit" aria-label="{{ __('جست‌وجو') }}"
-                    class="absolute left-2 px-3.5 sm:px-5 py-2 bg-cinnabar hover:opacity-90 text-on-cinnabar font-semibold rounded-sm text-sm transition shadow flex items-center">
+                    class="absolute end-2 px-3.5 sm:px-5 py-2 bg-cinnabar hover:opacity-90 text-on-cinnabar font-semibold rounded-sm text-sm transition shadow flex items-center">
                     <span class="hidden sm:inline">{{ __('جست‌وجو') }}</span>
                     <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m6-6-6 6 6 6"/></svg>
                 </button>

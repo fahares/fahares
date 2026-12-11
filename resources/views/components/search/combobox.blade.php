@@ -81,7 +81,7 @@ function filterCombobox(config) {
     @endif
     <button type="button" x-ref="trigger" @click="open ? open = false : show()" @keydown.arrow-down.prevent="show()"
             aria-haspopup="listbox" :aria-expanded="open"
-            class="w-full text-xs p-2.5 rounded-sm border border-line-strong bg-paper text-ink flex items-center justify-between gap-2 hover:border-gold focus:outline-none focus:ring-1 focus:ring-cinnabar transition text-right">
+            class="w-full text-xs p-2.5 rounded-sm border border-line-strong bg-paper text-ink flex items-center justify-between gap-2 hover:border-gold focus:outline-none focus:ring-1 focus:ring-cinnabar transition text-start">
         <span class="truncate" x-text="summary || @js($all)">{{ $all }}</span>
         <span class="flex items-center gap-1 shrink-0 text-muted">
             <span x-show="anyChosen" x-cloak @click.stop="clear()" class="hover:text-cinnabar px-0.5" title="{{ __('پاک کردن') }}">✕</span>
@@ -94,11 +94,11 @@ function filterCombobox(config) {
                placeholder="{{ $placeholder }}" class="w-full text-xs p-2 rounded-sm border border-line-strong bg-paper text-ink focus:outline-none focus:border-gold">
         <div x-ref="list" role="listbox" @if($multiple) aria-multiselectable="true" @endif class="max-h-60 overflow-y-auto text-xs space-y-0.5">
             <button type="button" tabindex="-1" x-show="!search.trim()" @click="pick('')"
-                    class="w-full text-right px-2.5 py-1.5 rounded-sm" :class="!anyChosen ? 'bg-cinnabar/15 text-cinnabar font-bold' : 'hover:bg-paper'">{{ $all }}</button>
+                    class="w-full text-start px-2.5 py-1.5 rounded-sm" :class="!anyChosen ? 'bg-cinnabar/15 text-cinnabar font-bold' : 'hover:bg-paper'">{{ $all }}</button>
             <template x-for="(item, i) in filtered" :key="item.id">
                 <button type="button" tabindex="-1" role="option" :data-hl="highlighted === i" :aria-selected="isChosen(item.id)"
                         @click="pick(item.id)" @mouseenter="highlighted = i"
-                        class="w-full text-right px-2.5 py-1.5 rounded-sm flex items-center justify-between gap-2"
+                        class="w-full text-start px-2.5 py-1.5 rounded-sm flex items-center justify-between gap-2"
                         :class="isChosen(item.id) ? 'bg-cinnabar/15 text-cinnabar font-bold' : (highlighted === i ? 'bg-paper text-ink' : '')">
                     <span class="min-w-0 truncate">@if($multiple)<span class="inline-block w-3 me-1" x-text="isChosen(item.id) ? '✓' : ''"></span>@endif<span x-text="item.name"></span><span x-show="item.hint" class="text-[10px] text-muted font-normal" x-text="' · ' + item.hint"></span></span>
                     <span class="text-[10px] text-muted tabular-nums shrink-0" x-show="item.count != null" x-text="fa(item.count)"></span>
