@@ -18406,6 +18406,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پنل:** فرم شخص فیلد «نام به عربی» و «نام‌های دیگر به عربی» دارد؛ نامی که آنجا نوشته شود `manual` می‌شود. با تغییر نام فارسی، پیش‌نویس غیردستی از قاعده دوباره ساخته می‌شود.
 - **برای تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`):** `people:arabic-names rules --write`، سپس `people:arabic-names import --file=database/data/people_names_ar_step14_642.tsv --write`، سپس `scout:sync-index-settings` و `scout:import "App\Models\Person"`.
 - **آزمون‌ها:** `ArabicNameDraftsTest` (۱۷) و `PersonArabicNameTest` (۷).
+- **سابقۀ اجرای تولید (۲۰ آذر ۱۴۰۵، جلسۀ مدیریت تسک‌ها، همه با `prod-run`):**
+  - پشتیبان (۰۶:۱۶): شمارش سه ستون پیش از اجرا، همه در ۶۶٬۷۹۴ ردیف خالی؛ پس برگرداندن یعنی خالی کردن همان سه ستون. فایل: `../fahares-sources/backups/step13/step14_642_people_name_ar_before.txt`.
+  - `people:arabic-names rules` خشک، سپس `--write` (۰۶:۱۷ تا ۰۶:۲۳، حدود ۶ دقیقه): ۶۱٬۴۹۹ تازه، ۵٬۲۹۵ بی‌نام.
+  - `people:arabic-names import --file=database/data/people_names_ar_step14_642.tsv` خشک، سپس `--write` (۰۶:۲۴ تا ۰۶:۲۶): ۲۳٬۹۲۱ نوشته، ۲۹۷ ردشده، ۳۶ نام دیگرِ ردشده.
+  - `scout:sync-index-settings` (۰۶:۲۷)، سپس `scout:import "App\Models\Person"` تا شناسۀ ۷۵۳۴۷ (بیشینۀ شناسۀ `people`).
+  - وارسی پس از اجرا (فقط خواندن): `model` ۲۳٬۹۲۱، `rule` ۴۲٬۵۸۷، خالی ۲۸۶، `aliases_ar` در ۵٬۸۰۸ ردیف؛ همان شمار کپی محلی.
 
 ### گام ۱۴.۶۴۴: جلد vHMML و پیوند وبگاه منبع‌ها
 - **جلد:** با Pillow از دو تصویر کاربر ساخته شد: برش ۵۴۱×۵۰۵ از نگاره (از x=۵۵) در ۶۰۰×۵۶۰ بالا، نوار طلایی `#c9a45c`، و نشان HMML به پهنای ۳۶۰ روی `#1b264e`. آلفای کمتر از ۱۲ نشان صفر شد، چون پس‌زمینۀ «شفاف» آن آلفای ۱ تا ۳ داشت و روی لاجوردی کادری کم‌رنگ نشان می‌داد. نقطۀ نشانگر موس (حدود x=۴۸۰ تا ۴۹۵ و y=۱۸۰ تا ۱۹۵ در اصل) با درون‌یابی افقی رنگ پوست دو سو پر شد. `Source::coverUrl()` آن را از روی کد `vhmml` پیدا می‌کند.
