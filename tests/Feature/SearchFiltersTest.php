@@ -261,4 +261,19 @@ class SearchFiltersTest extends TestCase
         // An export link of the old tab of all people still works, as the authors'
         $this->assertSame([SearchLog::KIND_EXPORT, 'csv', 'authors'], [$log->kind, $log->format, $log->type]);
     }
+
+    public function test_a_work_with_a_language_and_no_other_subject_is_listed(): void
+    {
+        // An empty Eloquent collection of subjects merged with the names of the languages threw (step 14.632) and broke the page
+        $language = \App\Models\Language::create(['name' => 'زبان آزمون', 'slug' => 'f-lang-' . uniqid()]);
+        $subject = Subject::create(['name' => 'موضوع تنها', 'slug' => 'f-only-' . uniqid()]);
+        $bare = $this->work(['primary_title' => 'اثر بی‌موضوع']);
+        $bare->languages()->attach($language->id);
+        $single = $this->work(['primary_title' => 'اثر تک‌موضوع']);
+        $single->subjects()->attach($subject);
+        $single->languages()->attach($language->id);
+
+        $this->get(route('search', ['type' => 'works']))->assertOk()->assertSee('اثر بی‌موضوع')->assertSee('زبان آزمون');
+        $this->followingRedirects()->get(route('subjects.show', $subject->id))->assertOk()->assertSee('اثر تک‌موضوع')->assertSee('زبان آزمون');
+    }
 }
