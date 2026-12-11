@@ -18383,6 +18383,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - شمارها اکنون: نسخه‌ها ۳۶۲٬۷۷۵، `works_index` ۹۲٬۶۷۱، `source_items_index` ۳۴۸٬۱۸۸، `people_index` ۶۶٬۷۹۹. پایگاه Meilisearch ۱۰٬۱۹۷ مگابایت است.
   - کانتینر: حافظۀ در دسترس ۱۰٬۵ گیگابایت، دیسک ۲۳۵ گیگابایت آزاد.
 - **تولید:** `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-essayouti.json`
+
 ### گام ۱۴.۶۴۱: سوئیچ زبان، hreflang، نقشۀ سایت هر زبان و حدس زبان
 
 - **پیکربندی:** `config/locales.php`، کلید `index` هر زبان (`routes`: نام مسیرهای نمایه‌پذیر؛ `work_language`: نام زبانی در `languages.name` که آثارش نمایه می‌شوند) و `countries`. زبانی که `index` ندارد همه‌چیزش نمایه می‌شود.
