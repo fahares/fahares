@@ -22,7 +22,7 @@ class UserNotices
             if ($user->wasChanged('role')) {
                 $this->roleChanged($user, (string) $user->getOriginal('role'));
             } elseif ($user->wasChanged('is_verified_scholar') && $user->is_verified_scholar) {
-                $this->notifyUser($user, 'account.role', 'حساب شما تأیید شد', ['حساب شما در فهارس به‌عنوان «پژوهشگر تأییدشده» تأیید شد.'], route('my.suggestions'));
+                $this->notifyUser($user, 'account.role', fn () => [__('حساب شما تأیید شد'), [__('حساب شما در فهارس به‌عنوان «پژوهشگر تأییدشده» تأیید شد.')], route('my.suggestions')]);
             }
             if ($user->wasChanged('email') || $user->wasChanged('password')) {
                 $this->securityChanged($user);
@@ -44,7 +44,7 @@ class UserNotices
         }
         NotificationPreferences::broadcast('user.role_changed', new Notice('user.role_changed', 'تغییر نقش کاربر', $lines, route('admin.users.edit', $user), 'صفحۀ کاربر در پنل'));
 
-        $this->notifyUser($user, 'account.role', 'نقش حساب شما تغییر کرد', ["نقش حساب شما در فهارس از «{$from}» به «{$to}» تغییر کرد."], route('notifications.settings'));
+        $this->notifyUser($user, 'account.role', fn () => [__('نقش حساب شما تغییر کرد'), [__('نقش حساب شما در فهارس از «:from» به «:to» تغییر کرد.', ['from' => __($from), 'to' => __($to)])], route('notifications.settings')]);
     }
 
     /**
@@ -55,19 +55,19 @@ class UserNotices
     public static function permissionsChanged(User $user, array $changes): void
     {
         try {
-            $names = fn (array $keys) => implode('، ', array_map(fn ($key) => '«' . Permissions::label($key) . '»', $keys));
-            $mine = array_filter([
-                $changes['granted'] ? 'داده شد: ' . $names($changes['granted']) : null,
-                $changes['denied'] ? 'گرفته شد: ' . $names($changes['denied']) : null,
-                $changes['cleared'] ? 'به پیروی از نقش برگشت: ' . $names($changes['cleared']) : null,
-            ]);
+            $names = fn (array $keys) => implode(__('، '), array_map(fn ($key) => '«' . Permissions::label($key) . '»', $keys));
+            $mine = fn () => array_values(array_filter([
+                $changes['granted'] ? __('داده شد: :names', ['names' => $names($changes['granted'])]) : null,
+                $changes['denied'] ? __('گرفته شد: :names', ['names' => $names($changes['denied'])]) : null,
+                $changes['cleared'] ? __('به پیروی از نقش برگشت: :names', ['names' => $names($changes['cleared'])]) : null,
+            ]));
             $by = auth()->user();
-            $lines = ["دسترسی ویژۀ {$user->name} ({$user->email}) تغییر کرد.", ...$mine, 'به دست: ' . ($by ? $by->name : 'خط فرمان سرور')];
+            $lines = ["دسترسی ویژۀ {$user->name} ({$user->email}) تغییر کرد.", ...\App\Support\Locales::in('fa', $mine), 'به دست: ' . ($by ? $by->name : 'خط فرمان سرور')];
             if (in_array('panel.access', $changes['granted'], true)) {
                 $lines[] = 'این کاربر اکنون به پنل مدیریت دسترسی دارد.';
             }
             NotificationPreferences::broadcast('user.role_changed', new Notice('user.role_changed', 'تغییر دسترسی ویژۀ کاربر', $lines, route('admin.users.edit', $user), 'صفحۀ کاربر در پنل'));
-            (new self)->notifyUser($user, 'account.role', 'دسترسی حساب شما تغییر کرد', ['دسترسی حساب شما در فهارس، جدا از نقش آن، تغییر کرد.', ...$mine], route('notifications.settings'));
+            (new self)->notifyUser($user, 'account.role', fn () => [__('دسترسی حساب شما تغییر کرد'), [__('دسترسی حساب شما در فهارس، جدا از نقش آن، تغییر کرد.'), ...$mine()], route('notifications.settings')]);
         } catch (\Throwable $e) {
             Log::warning('Account notice failed: ' . $e->getMessage());
         }
@@ -75,9 +75,11 @@ class UserNotices
 
     private function securityChanged(User $user): void
     {
-        $what = $user->wasChanged('email') ? 'ایمیل' : 'گذرواژه';
-        $lines = ["{$what} حساب شما در فهارس در " . \App\Support\Jalali::format(now()) . ' تغییر کرد.', 'اگر این کار را شما نکرده‌اید، بی‌درنگ گذرواژه را بازیابی کنید و به ما خبر دهید.'];
-        $notice = new Notice('account.security', "تغییر {$what} حساب", $lines, route('password.request'), 'بازیابی گذرواژه');
+        $email = $user->wasChanged('email');
+        $notice = $user->inLanguage(fn () => new Notice('account.security', __($email ? 'تغییر ایمیل حساب' : 'تغییر گذرواژۀ حساب'), [
+            __($email ? 'ایمیل حساب شما در فهارس در :date تغییر کرد.' : 'گذرواژۀ حساب شما در فهارس در :date تغییر کرد.', ['date' => \App\Support\LocalDate::format(now())]),
+            __('اگر این کار را شما نکرده‌اید، بی‌درنگ گذرواژه را بازیابی کنید و به ما خبر دهید.'),
+        ], route('password.request'), __('بازیابی گذرواژه')));
         $user->notify($notice);
         // The old address hears of an email change too: it is the one an intruder would have replaced
         $old = $user->getOriginal('email');
@@ -86,10 +88,15 @@ class UserNotices
         }
     }
 
-    private function notifyUser(User $user, string $type, string $title, array $lines, string $url): void
+    /** @param  callable(): array{0: string, 1: array, 2: string}  $build  [title, lines, url], built in the user's language */
+    private function notifyUser(User $user, string $type, callable $build): void
     {
         if ($user->id !== auth()->id()) {
-            $user->notify(new Notice($type, $title, $lines, $url));
+            $user->notify($user->inLanguage(function () use ($type, $build) {
+                [$title, $lines, $url] = $build();
+
+                return new Notice($type, $title, $lines, $url);
+            }));
         }
     }
 }

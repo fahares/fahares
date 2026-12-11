@@ -63,6 +63,17 @@
             <input type="text" name="footer" id="footer" maxlength="200" value="{{ old('footer', \App\Models\SiteSetting::get('telegram.footer')) }}" class="admin-field w-full">
         </x-admin.field>
     </div>
+    @foreach(config('locales.supported') as $code => $language)
+        @continue($code === config('locales.default'))
+        <div class="grid gap-4 sm:grid-cols-[200px_minmax(0,1fr)] border-t border-line pt-4">
+            <x-admin.field label="کانال {{ $language['name'] ?? $code }}" for="channel-{{ $code }}" error="channels.{{ $code }}" hint="اعلانی که به این زبان نوشته شود به این کانال می‌رود. خالی: به تلگرام نمی‌رود.">
+                <input type="text" name="channels[{{ $code }}]" id="channel-{{ $code }}" dir="ltr" maxlength="64" value="{{ old('channels.' . $code, \App\Models\SiteSetting::get(\App\Models\SiteSetting::localizedKey('telegram.channel', $code))) }}" class="admin-field w-full">
+            </x-admin.field>
+            <x-admin.field label="پانویس پست‌های این کانال" for="footer-{{ $code }}" error="footers.{{ $code }}">
+                <input type="text" name="footers[{{ $code }}]" id="footer-{{ $code }}" maxlength="200" value="{{ old('footers.' . $code, \App\Models\SiteSetting::get(\App\Models\SiteSetting::localizedKey('telegram.footer', $code))) }}" class="admin-field w-full">
+            </x-admin.field>
+        </div>
+    @endforeach
     <div><x-ui.btn type="submit" size="sm" variant="primary">ذخیرۀ تنظیمات تلگرام</x-ui.btn></div>
 </form>
 @endsection

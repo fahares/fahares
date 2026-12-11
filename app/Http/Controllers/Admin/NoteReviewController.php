@@ -76,12 +76,15 @@ class NoteReviewController extends Controller
             'reviewed_by' => $request->user()->id, 'reviewed_at' => now(), 'review_note' => $data['review_note'] ?? null,
         ]);
         if ($note->user && $note->user_id !== $request->user()->id) {
-            $lines = [$note->heading()];
-            if ($data['review_note'] ?? null) {
-                $lines[] = 'یادداشت داور: ' . $data['review_note'];
-            }
-            $note->user->notify(new Notice('notes.reviewed', $publish ? 'یادداشت عمومی شما منتشر شد' : 'یادداشت عمومی شما منتشر نشد',
-                $lines, route('desk', ['tab' => 'notes']), 'دیدن در میز کار'));
+            $note->user->notify($note->user->inLanguage(function () use ($note, $data, $publish) {
+                $lines = [$note->heading()];
+                if ($data['review_note'] ?? null) {
+                    $lines[] = __('یادداشت داور: :note', ['note' => $data['review_note']]);
+                }
+
+                return new Notice('notes.reviewed', $publish ? __('یادداشت عمومی شما منتشر شد') : __('یادداشت عمومی شما منتشر نشد'),
+                    $lines, route('desk', ['tab' => 'notes']), __('دیدن در میز کار'));
+            }));
         }
 
         return back()->with('success', $publish ? 'یادداشت منتشر شد.' : 'یادداشت از نمایش عمومی برداشته شد.');

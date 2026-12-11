@@ -29,6 +29,17 @@
 
     <form action="{{ route('notifications.settings.save') }}" method="POST" class="bg-surface rounded-sm border border-line shadow-sm overflow-hidden">
         @csrf
+        @if(count($languages) > 1)
+            <div class="p-4 border-b border-line flex flex-wrap items-center gap-3 text-sm">
+                <label for="locale" class="font-bold text-ink">{{ __('زبان ایمیل‌ها و اعلان‌ها') }}</label>
+                <select name="locale" id="locale" class="rounded-sm border border-line bg-paper px-3 py-1.5 text-sm">
+                    @foreach($languages as $code => $name)
+                        <option value="{{ $code }}" lang="{{ $code }}" @selected(auth()->user()->preferredLocale() === $code)>{{ $name }}</option>
+                    @endforeach
+                </select>
+                <span class="text-xs text-muted">{{ __('زبان سایت هم با آن عوض می‌شود.') }}</span>
+            </div>
+        @endif
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="bg-paper text-xs text-muted">

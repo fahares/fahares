@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -29,7 +30,7 @@ class TelegramLinkController extends Controller
     {
         $user = $request->user();
         if ($user->telegram_chat_id) {
-            $this->say($user->telegram_chat_id, 'اتصال این گفت‌وگو به حساب فهارس برداشته شد.');
+            $this->say($user->telegram_chat_id, $user->inLanguage(fn () => __('اتصال این گفت‌وگو به حساب فهارس برداشته شد.')));
         }
         $user->forceFill(['telegram_chat_id' => null])->save();
 
@@ -49,6 +50,9 @@ class TelegramLinkController extends Controller
             return response()->json(['ok' => true]);
         }
         $chatId = (string) $chat['id'];
+        // For a chat with no account behind it: the language of the sender's Telegram, if the site is open in it
+        $guest = strtolower(substr((string) ($message['from']['language_code'] ?? ''), 0, 2));
+        $guest = in_array($guest, Locales::publicCodes(), true) ? $guest : config('locales.default');
 
         if (preg_match('~^/start\s+(\S+)~', $text, $m)) {
             $userId = Cache::pull("telegram-link:{$m[1]}");
@@ -56,13 +60,14 @@ class TelegramLinkController extends Controller
             if ($user) {
                 User::where('telegram_chat_id', $chatId)->update(['telegram_chat_id' => null]);
                 $user->forceFill(['telegram_chat_id' => $chatId])->save();
-                $this->say($chatId, "این گفت‌وگو به حساب «{$user->name}» در فهارس وصل شد. نوع اعلان‌ها را در ستون «تلگرام» تنظیمات اعلان برگزینید: " . route('notifications.settings'));
+                $this->say($chatId, $user->inLanguage(fn () => __('این گفت‌وگو به حساب «:name» در فهارس وصل شد. نوع اعلان‌ها را در ستون «تلگرام» تنظیمات اعلان برگزینید: :settings', ['name' => $user->name, 'settings' => route('notifications.settings')])));
             } else {
-                $this->say($chatId, 'این پیوند منقضی شده است. از صفحۀ تنظیمات اعلان در فهارس دوباره «اتصال تلگرام» را بزنید.');
+                $this->say($chatId, Locales::in($guest, fn () => __('این پیوند منقضی شده است. از صفحۀ تنظیمات اعلان در فهارس دوباره «اتصال تلگرام» را بزنید.')));
             }
         } elseif ($text === '/stop') {
+            $linked = User::where('telegram_chat_id', $chatId)->first();
             User::where('telegram_chat_id', $chatId)->update(['telegram_chat_id' => null]);
-            $this->say($chatId, 'اتصال این گفت‌وگو به فهارس برداشته شد.');
+            $this->say($chatId, Locales::in($linked?->preferredLocale() ?? $guest, fn () => __('اتصال این گفت‌وگو به فهارس برداشته شد.')));
         }
 
         return response()->json(['ok' => true]);

@@ -41,7 +41,10 @@ class NotificationController extends Controller
             }
         }
 
-        return view('my.notification-settings', compact('types', 'channels', 'enabled'));
+        // The language of what the site sends: offered once more than one language is open to this member
+        $languages = collect(\App\Support\Locales::visible($request))->mapWithKeys(fn ($code) => [$code => \App\Support\Locales::get($code)['name'] ?? $code])->all();
+
+        return view('my.notification-settings', compact('types', 'channels', 'enabled', 'languages'));
     }
 
     public function saveSettings(Request $request)
@@ -52,6 +55,17 @@ class NotificationController extends Controller
             foreach (array_keys($definition['channels']) as $channel) {
                 NotificationPreferences::set($user, $type, $channel, ! empty($chosen[$type][$channel]));
             }
+        }
+
+        // The member's language (step 14.648): kept with the account and as the choice of the language switch, so the
+        // two never part; the page comes back in it
+        $locale = (string) $request->input('locale');
+        if (in_array($locale, \App\Support\Locales::visible($request), true) && $locale !== $user->preferredLocale()) {
+            \Illuminate\Support\Facades\DB::table('users')->where('id', $user->id)->update(['locale' => $locale]);
+            $cookie = cookie(\App\Support\LocaleGuess::COOKIE, $locale, 60 * 24 * 365, '/', null, null, false, false, 'lax');
+
+            return redirect()->to(\App\Support\Locales::route($locale, 'notifications.settings'))
+                ->with('success', \App\Support\Locales::in($locale, fn () => __('تنظیمات اعلان ذخیره شد.')))->withCookie($cookie);
         }
 
         return back()->with('success', __('تنظیمات اعلان ذخیره شد.'));

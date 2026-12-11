@@ -26,11 +26,8 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
 
     public const TYPE = '';
 
-    public function __construct(public FieldSuggestion $suggestion)
-    {
-        // The site's messages are Persian whatever APP_LOCALE says, so the mail template's own strings follow
-        $this->locale('fa');
-    }
+    /** No language is fixed here: each member gets the notice in their own (User::preferredLocale, step 14.646). */
+    public function __construct(public FieldSuggestion $suggestion) {}
 
     abstract protected function title(): string;
 
@@ -41,7 +38,7 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
 
     protected function actionLabel(): string
     {
-        return 'مشاهده';
+        return __('مشاهده');
     }
 
     public function via(object $notifiable): array
@@ -55,15 +52,15 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
 
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage)->subject($this->title() . ' | فهارس')->greeting($this->title());
+        $mail = (new MailMessage)->subject($this->title() . ' | ' . __('فهارس'))->greeting($this->title());
         foreach ($this->lines($notifiable) as $line) {
             $mail->line($line);
         }
-        $mail->action($this->actionLabel(), $this->url($notifiable))->salutation(\App\Models\SiteSetting::get('mail.salutation'));
+        $mail->action($this->actionLabel(), $this->url($notifiable))->salutation(\App\Models\SiteSetting::text('mail.salutation'));
 
         if ($notifiable instanceof User) {
             $unsubscribe = URL::signedRoute('notifications.unsubscribe', ['user' => $notifiable->id, 'type' => static::TYPE, 'channel' => 'mail']);
-            $mail->line("برای قطع این نوع ایمیل: [لغو اشتراک]({$unsubscribe}) — همۀ تنظیمات اعلان: " . route('notifications.settings'));
+            $mail->line(__('برای قطع این نوع ایمیل: [لغو اشتراک](:unsubscribe) — همۀ تنظیمات اعلان: :settings', ['unsubscribe' => $unsubscribe, 'settings' => route('notifications.settings')]));
         }
 
         return $mail;
@@ -101,14 +98,27 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
     /** The "where" line: the record, or for site feedback the page it was sent from. */
     protected function placeLine(): string
     {
-        return $this->suggestion->kind === 'feedback' ? $this->suggestion->place_label : 'رکورد: ' . $this->recordLabel();
+        if ($this->suggestion->kind === 'feedback') {
+            $payload = $this->suggestion->payload ?? [];
+
+            return __('صفحه: :title', ['title' => $payload['title'] ?? $payload['url'] ?? __('نامشخص')]);
+        }
+
+        return __('رکورد: :record', ['record' => $this->recordLabel()]);
     }
 
     protected function recordLabel(): string
     {
         $record = $this->suggestion->suggestable;
 
-        return $record ? SuggestionRegistry::describe($record)['label'] : 'رکورد حذف‌شده';
+        if (! $record) {
+            return __('رکورد حذف‌شده');
+        }
+
+        // A person or a library is named in the reader's language, as on its page (steps 14.632, 14.642)
+        return $record instanceof \App\Models\Person || $record instanceof \App\Models\Library
+            ? (string) $record->tr('name')
+            : SuggestionRegistry::describe($record)['label'];
     }
 
     protected function recordUrl(): string
@@ -119,6 +129,12 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
         $record = $this->suggestion->suggestable;
 
         return $record ? SuggestionRegistry::describe($record)['url'] : url('/');
+    }
+
+    /** The name of the field, in the reader's language (the labels are keys, as on «پیشنهادهای من») */
+    protected function fieldLabel(): string
+    {
+        return __($this->suggestion->field_label);
     }
 
     protected static function short(?string $text, int $limit = 300): string

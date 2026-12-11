@@ -37,13 +37,16 @@ class TextLinkReviewController extends Controller
             'reviewed_by' => $request->user()->id, 'reviewed_at' => now(), 'review_note' => $data['review_note'] ?? null,
         ]);
         if ($link->user && $link->user_id !== $request->user()->id) {
-            $place = $link->linkable ? Bookmark::describe($link->linkable, $link->page) : null;
-            $lines = [mb_strimwidth('«' . $link->quote . '»', 0, 120, '…') . ' ← ' . ($link->targetRow()['label'] ?? '')];
-            if ($data['review_note'] ?? null) {
-                $lines[] = 'یادداشت داور: ' . $data['review_note'];
-            }
-            $link->user->notify(new Notice('notes.reviewed', $publish ? 'پیوند شما از متن منبع منتشر شد' : 'پیوند شما از متن منبع منتشر نشد',
-                $lines, $place['url'] ?? route('home'), 'دیدن صفحه'));
+            $link->user->notify($link->user->inLanguage(function () use ($link, $data, $publish) {
+                $place = $link->linkable ? Bookmark::describe($link->linkable, $link->page) : null;
+                $lines = [mb_strimwidth('«' . $link->quote . '»', 0, 120, '…') . ' ← ' . ($link->targetRow()['label'] ?? '')];
+                if ($data['review_note'] ?? null) {
+                    $lines[] = __('یادداشت داور: :note', ['note' => $data['review_note']]);
+                }
+
+                return new Notice('notes.reviewed', $publish ? __('پیوند شما از متن منبع منتشر شد') : __('پیوند شما از متن منبع منتشر نشد'),
+                    $lines, $place['url'] ?? route('home'), __('دیدن صفحه'));
+            }));
         }
 
         return back()->with('success', $publish ? 'پیوند منتشر شد.' : 'پیوند از نمایش برداشته شد.');

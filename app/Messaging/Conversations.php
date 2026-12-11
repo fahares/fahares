@@ -53,10 +53,10 @@ class Conversations
             return $thread;
         });
 
-        self::notify($thread->user, new ThreadNotice($thread, 'suggestion.question',
-            'پرسش داور دربارۀ پیشنهاد شما',
-            ['رکورد: ' . self::recordLabel($suggestion), 'پیشنهاد شما: ' . Str::limit((string) $suggestion->suggested_value, 200), 'پرسش داور: ' . $body,
-                'پیشنهاد تا پاسخ شما در انتظار می‌ماند؛ اگر تا ' . \App\Support\Fa::num((int) config('notifications.question_deadline_days')) . ' روز پاسخی نرسد، داور بی‌پاسخ درباره‌اش تصمیم می‌گیرد.'],
+        self::notify($thread->user, fn () => new ThreadNotice($thread, 'suggestion.question',
+            __('پرسش داور دربارۀ پیشنهاد شما'),
+            [__('رکورد: :record', ['record' => self::recordLabel($suggestion)]), __('پیشنهاد شما: :value', ['value' => Str::limit((string) $suggestion->suggested_value, 200)]), __('پرسش داور: :question', ['question' => $body]),
+                __('پیشنهاد تا پاسخ شما در انتظار می‌ماند؛ اگر تا :days روز پاسخی نرسد، داور بی‌پاسخ درباره‌اش تصمیم می‌گیرد.', ['days' => \App\Support\Num::num((int) config('notifications.question_deadline_days'))])],
             route('my.messages.show', $thread)), $message);
 
         return $thread;
@@ -99,10 +99,10 @@ class Conversations
             return $thread;
         });
 
-        self::notify($thread->user, new ThreadNotice($thread, 'suggestion.question',
-            'پیام داور دربارۀ پیشنهاد شما',
-            ['رکورد: ' . self::recordLabel($suggestion), 'پیشنهاد شما: ' . Str::limit((string) $suggestion->suggested_value, 200), 'پیام داور: ' . $body,
-                'این پیشنهاد پیش‌تر داوری شده است و این پیام وضعیت آن را تغییر نمی‌دهد. اگر خواستید، پاسخ دهید.'],
+        self::notify($thread->user, fn () => new ThreadNotice($thread, 'suggestion.question',
+            __('پیام داور دربارۀ پیشنهاد شما'),
+            [__('رکورد: :record', ['record' => self::recordLabel($suggestion)]), __('پیشنهاد شما: :value', ['value' => Str::limit((string) $suggestion->suggested_value, 200)]), __('پیام داور: :message', ['message' => $body]),
+                __('این پیشنهاد پیش‌تر داوری شده است و این پیام وضعیت آن را تغییر نمی‌دهد. اگر خواستید، پاسخ دهید.')],
             route('my.messages.show', $thread)), $message);
 
         return $thread;
@@ -224,8 +224,8 @@ class Conversations
                 continue;
             }
             $last = $s->thread->messages()->where('is_staff', true)->reorder()->latest('id')->value('body');
-            self::notify($s->thread->user, new ThreadNotice($s->thread, 'suggestion.question', 'یادآوری: پرسش داور دربارۀ پیشنهاد شما',
-                ['رکورد: ' . self::recordLabel($s), 'پرسش داور: ' . $last, 'اگر تا ' . \App\Support\Fa::num((int) config('notifications.question_deadline_days') - (int) config('notifications.question_reminder_days')) . ' روز دیگر پاسخی نرسد، داور بی‌پاسخ دربارۀ پیشنهاد تصمیم می‌گیرد.'],
+            self::notify($s->thread->user, fn () => new ThreadNotice($s->thread, 'suggestion.question', __('یادآوری: پرسش داور دربارۀ پیشنهاد شما'),
+                [__('رکورد: :record', ['record' => self::recordLabel($s)]), __('پرسش داور: :question', ['question' => $last]), __('اگر تا :days روز دیگر پاسخی نرسد، داور بی‌پاسخ دربارۀ پیشنهاد تصمیم می‌گیرد.', ['days' => \App\Support\Num::num((int) config('notifications.question_deadline_days') - (int) config('notifications.question_reminder_days'))])],
                 route('my.messages.show', $s->thread)));
             $reminded++;
         }
@@ -337,10 +337,14 @@ class Conversations
         NotificationPreferences::broadcast($type, $notice);
     }
 
-    private static function notify(?User $user, ThreadNotice $notice, ?Message $message = null): void
+    /** @param  ThreadNotice|callable(): ThreadNotice  $notice  a callable builds the text in the user's language */
+    private static function notify(?User $user, ThreadNotice|callable $notice, ?Message $message = null): void
     {
         if (! $user) {
             return;
+        }
+        if (! $notice instanceof ThreadNotice) {
+            $notice = $user->inLanguage($notice);
         }
         if ($message) {
             $notice->forMessage($message);
@@ -369,7 +373,7 @@ class Conversations
     {
         $record = $s?->suggestable;
 
-        return $record ? \App\Suggestions\SuggestionRegistry::describe($record)['label'] : 'رکورد حذف‌شده';
+        return $record ? \App\Suggestions\SuggestionRegistry::describe($record)['label'] : __('رکورد حذف‌شده');
     }
 
     private static function token(): string

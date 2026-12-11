@@ -20,7 +20,7 @@ class SuggestionNotifier
             Notification::send($reviewers, new SuggestionSubmitted($suggestion));
 
             if ($chatId = config('notifications.telegram.reviewers_chat_id')) {
-                Notification::route('telegram', $chatId)->notify(new SuggestionSubmitted($suggestion));
+                Notification::route('telegram', $chatId)->notify((new SuggestionSubmitted($suggestion))->locale(config('locales.default')));
             }
         });
     }
@@ -37,7 +37,10 @@ class SuggestionNotifier
             if ($suggestion->user) {
                 $suggestion->user->notify($notification);
             } elseif ($suggestion->notify_submitter && $suggestion->guest_email) {
-                Notification::route('mail', $suggestion->guest_email)->notify($notification);
+                // A guest has no account to keep a language: the answer is in that of the page they wrote on
+                $locale = $suggestion->payload['locale'] ?? null;
+                $locale = in_array($locale, \App\Support\Locales::publicCodes(), true) ? $locale : config('locales.default');
+                Notification::route('mail', $suggestion->guest_email)->notify($notification->locale($locale));
             }
         });
     }

@@ -21,9 +21,11 @@ class AnnouncementNotice extends SiteNotification
 
     public ?string $text;
 
-    public string $link;
+    public ?string $link;
 
-    public string $action;
+    public ?string $action;
+
+    public bool $linked;
 
     public function __construct(Announcement $announcement)
     {
@@ -31,8 +33,10 @@ class AnnouncementNotice extends SiteNotification
         $this->announcementId = $announcement->id;
         $this->heading = $announcement->title;
         $this->text = \App\Support\AnnouncementText::plain($announcement->body);
-        $this->link = $announcement->link_url ? AnnouncementTelegram::absolute($announcement->link_url) : route('home');
-        $this->action = $announcement->link_url ? ($announcement->link_label ?: 'بیشتر') : 'رفتن به فهارس';
+        // The home address and the two ready labels are made when the notice is read, in the reader's language
+        $this->linked = (bool) $announcement->link_url;
+        $this->link = $this->linked ? AnnouncementTelegram::absolute($announcement->link_url) : null;
+        $this->action = $this->linked ? ($announcement->link_label ?: null) : null;
     }
 
     protected function title(): string
@@ -47,12 +51,12 @@ class AnnouncementNotice extends SiteNotification
 
     protected function url(object $notifiable): string
     {
-        return $this->link;
+        return $this->link ?? route('home');
     }
 
     protected function actionLabel(): string
     {
-        return $this->action;
+        return $this->action ?? ($this->linked ? __('بیشتر') : __('رفتن به فهارس'));
     }
 
     public function toArray(object $notifiable): array
@@ -66,6 +70,6 @@ class AnnouncementNotice extends SiteNotification
     {
         return parent::toWebPush($notifiable, $notification)
             ->title($this->heading)
-            ->body(mb_strimwidth(implode(' ', $this->lines($notifiable)), 0, 160, '…') ?: 'تازه‌های فهارس');
+            ->body(mb_strimwidth(implode(' ', $this->lines($notifiable)), 0, 160, '…') ?: __('تازه‌های فهارس'));
     }
 }

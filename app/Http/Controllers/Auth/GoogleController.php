@@ -64,6 +64,7 @@ class GoogleController extends Controller
                 // Never used to sign in; the account signs in with Google
                 'password' => Str::random(40),
                 'role' => 'user',
+                'locale' => \App\Support\LocaleGuess::chosen(request()),
                 'is_verified_scholar' => false,
             ]);
             $created = true;
