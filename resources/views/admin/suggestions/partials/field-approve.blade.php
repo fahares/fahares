@@ -84,7 +84,15 @@
                 $like = $ownLocale === $defaultLocale ? $LF::likeness($suggested, $otherForm) : $LF::likeness($otherForm, $suggested);
                 $alike = $like !== null && $like >= \App\Support\ArabicNames\Check::LIKENESS;
                 // a Persian name whose Arabic is still a draft: the rules' draft of the new name, as it followed before
-                $draft = $ownLocale === $defaultLocale && $target instanceof \App\Models\Person && $field['name'] === 'name' && $target->name_ar_source !== \App\Models\Person::NAME_MANUAL
+                // (so does one of the other names, unless a person wrote its Arabic: step 14.660)
+                $aliasNow = $target instanceof \App\Models\Person && ! $adding && ! empty($field['alias'])
+                    ? (\App\Suggestions\SuggestionRegistry::aliasItem($target, $field)['name'] ?? null) : null;
+                $drafted = $target instanceof \App\Models\Person && match (true) {
+                    $field['name'] === 'name' => $target->name_ar_source !== \App\Models\Person::NAME_MANUAL,
+                    $aliasNow !== null => ! in_array($aliasNow, (array) $target->aliases_ar_manual, true),
+                    default => false,
+                };
+                $draft = $ownLocale === $defaultLocale && $drafted
                     ? (\App\Support\ArabicNames\Rules::draft($suggested)['name'] ?? null) : null;
                 $formsDefault = old('forms', match (true) {
                     $adding && $ownLocale !== $defaultLocale => 'both',
@@ -104,7 +112,12 @@
                     <dd class="font-naskh text-base text-ink whitespace-pre-line" lang="{{ $otherLocale }}">{{ $otherForm ?? '—' }}
                         @if($origin = $LF::origin($target, $field, $otherLocale))<span class="font-sans text-[11px] text-muted">({{ $origin }})</span>@endif</dd>
                 </dl>
-                @if($like !== null)
+                @if($draft !== null)
+                    {{-- the other form is a draft made from this name: it follows the new one, alike or not (step 14.660) --}}
+                    <p class="text-xs text-muted leading-6" data-draft-follows>
+                        صورت {{ $langName($otherLocale) }} این نام پیش‌نویس است، نه نوشتۀ یک شخص: پیش‌نویس تازه‌ای از نام پیشنهادی ساخته شده و اگر «هر دو» بماند، با تأیید جایگزین می‌شود.
+                    </p>
+                @elseif($like !== null)
                     <p class="text-xs text-muted leading-6" data-likeness>
                         @if($alike)
                             مقدار پیشنهادی با صورت {{ $langName($otherLocale) }} همانند است ({{ $fa(round($like)) }}٪): به احتمال زیاد فقط نگارش {{ $langName($ownLocale) }} اصلاح می‌شود.

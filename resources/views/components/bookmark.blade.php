@@ -14,7 +14,7 @@
     $user = auth()->user();
     $mark = $type && $user ? \App\Models\Bookmark::where('user_id', $user->id)->where('bookmarkable_type', $record::class)
         ->where('bookmarkable_id', $record->getKey())->where('page', $page)->first(['id', 'status']) : null;
-    $statuses = \App\Models\Bookmark::STATUSES;
+    $statuses = array_map(fn ($label) => __($label), \App\Models\Bookmark::STATUSES);
     $row = $type && $user ? \App\Models\Bookmark::describe($record, $page) : null;
     $noteCount = $row ? \App\Models\NoteLink::where('user_id', $user->id)->where('linkable_type', $record::class)
         ->where('linkable_id', $record->getKey())->where('page', $page)->count() : 0;

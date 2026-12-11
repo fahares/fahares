@@ -357,4 +357,31 @@ class SuggestionLocalFormsTest extends TestCase
             'other_value' => 'محمد بن حسین', 'previous_standing' => 'superseded', 'public_note' => 'الاسم'])->assertSessionHasNoErrors();
         $this->assertFalse($both->fresh()->changedItsLanguageAlone());
     }
+
+    public function test_a_persian_rename_of_another_name_brings_the_rules_draft_of_its_arabic(): void
+    {
+        $field = \App\Suggestions\SuggestionRegistry::aliasName('سید رضی آزمون');
+        $s = $this->suggest('', $field, 'سید رضی بغدادی');
+
+        // the Arabic of this name is a draft: the form offers a new draft and both forms, not the likeness of the old one
+        $this->actingAs($this->admin)->get(route('admin.suggestions.show', $s))->assertOk()
+            ->assertSee('data-draft-follows', false)->assertDontSee('data-likeness', false)
+            ->assertSee('پیش‌نویس قاعده از نام پیشنهادی', false);
+
+        // ...and a name whose Arabic a person wrote keeps it: the likeness is said instead
+        $this->person->forceFill(['aliases_ar_manual' => ['سید رضی آزمون']])->save();
+        $this->actingAs($this->admin)->get(route('admin.suggestions.show', $s))->assertOk()
+            ->assertDontSee('data-draft-follows', false)->assertSee('data-likeness', false);
+    }
+
+    public function test_the_ground_of_a_suggestion_is_said_in_the_language_of_the_page(): void
+    {
+        $this->assertSame('غلط تایپی یا املایی است: برگ ۳', FieldSuggestion::groundsIn('غلط تایپی یا املایی است: برگ ۳'));
+        $this->assertSame('الأعلام للزركلي', FieldSuggestion::groundsIn('الأعلام للزركلي'));
+        \App\Support\Locales::in('ar', function () {
+            $this->assertSame(__('غلط تایپی یا املایی است'), FieldSuggestion::groundsIn('غلط تایپی یا املایی است'));
+            $this->assertNotSame('غلط تایپی یا املایی است', FieldSuggestion::groundsIn('غلط تایپی یا املایی است'));
+            $this->assertSame(__('دلیل یا منبع دیگر') . ': برگ ۳', FieldSuggestion::groundsIn('دلیل یا منبع دیگر: برگ ۳'));
+        });
+    }
 }

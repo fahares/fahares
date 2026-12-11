@@ -141,7 +141,7 @@ class Contributions
             'text' => null,
             // What the researcher wrote beside a field's reading, a note or a relation (steps 14.409 and 14.410); an answer of
             // «تصحیح جمعی» and a general message keep theirs for the reviewer
-            'evidence' => in_array($s->kind, ['field', 'note', 'relation'], true) && ! $s->review_queue ? (trim((string) $s->rationale_citation) ?: null) : null,
+            'evidence' => in_array($s->kind, ['field', 'note', 'relation'], true) && ! $s->review_queue ? $s->groundsShown() : null,
             'standing' => $s->kind === 'field' && $s->standing_label ? __($s->standing_label) : null,
             'contributor' => self::contributor($s),
         ];

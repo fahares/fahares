@@ -10,6 +10,17 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class FieldSuggestion extends Model
 {
+    // The ready-made grounds of the suggestion form, as they are stored (<x-suggest.desk>, $config['basis'])
+    // @i18n
+    public const GROUNDS = [
+        'غلط تایپی یا املایی است',
+        'نسخه را خودم دیده‌ام',
+        'نسخه یا چاپ اثر را خودم دیده‌ام',
+        'از خود کتابخانه می‌دانم',
+        'در فهرست یا منبع چاپی چنین آمده',
+        'دلیل یا منبع دیگر',
+    ];
+
     protected $guarded = ['id'];
 
     /** Standings of an approved field suggestion; see the add_opinions migration. */
@@ -79,6 +90,35 @@ class FieldSuggestion extends Model
 
         return array_key_exists($locale, $applied) && $locale !== ($this->locale ?: config('locales.default'))
             ? [$this->resolution['before_forms'][$locale] ?? null, $applied[$locale]] : null;
+    }
+
+    /**
+     * The grounds of a suggestion as a page of this language shows them (step 14.660). A ground chosen in the form
+     * is stored as its Persian label in front of the submitter's own words («label: detail», see
+     * <x-suggest.desk> and SuggestionEditForm::basis); only that label is said in the page's language, the
+     * submitter's words stay as written.
+     */
+    public function groundsShown(): ?string
+    {
+        return self::groundsIn($this->rationale_citation);
+    }
+
+    public static function groundsIn(?string $citation): ?string
+    {
+        $citation = trim((string) $citation);
+        if ($citation === '') {
+            return null;
+        }
+        foreach (self::GROUNDS as $label) {
+            if ($citation === $label) {
+                return __($label);
+            }
+            if (str_starts_with($citation, $label . ': ')) {
+                return __($label) . ': ' . mb_substr($citation, mb_strlen($label) + 2);
+            }
+        }
+
+        return $citation;
     }
 
     /**

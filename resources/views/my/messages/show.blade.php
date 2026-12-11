@@ -18,7 +18,7 @@
                 </p>
                 <p class="text-ink whitespace-pre-line break-words">{{ \Illuminate\Support\Str::limit(! empty($suggestion->payload['clear']) ? __(\App\Suggestions\SuggestionRegistry::CLEAR_LABEL) : $suggestion->suggested_label, 600) }}</p>
                 @if($suggestion->rationale_citation)
-                    <p class="text-[11px] text-muted whitespace-pre-line">{{ __('مستند:') }} {{ \Illuminate\Support\Str::limit($suggestion->rationale_citation, 400) }}</p>
+                    <p class="text-[11px] text-muted whitespace-pre-line">{{ __('مستند:') }} {{ \Illuminate\Support\Str::limit($suggestion->groundsShown(), 400) }}</p>
                 @endif
             </div>
         @endif
