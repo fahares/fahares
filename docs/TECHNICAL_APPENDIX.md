@@ -18639,3 +18639,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پرونده‌ها:** `scripts/dev/mt-trial/run.py` (دستور ترجمه در `SYSTEM`) و `check.py`؛ با `MT_DIR=<پوشه>`، نمونه و خروجی بیرون از مخزن. ۲۰۰ نمونه با ترجمه در `docs/plans/i18n-machine-translation-samples.md`.
 - **برآورد:** ۱۶٫۳ میلیون نویسۀ `works.description` (۴۸٬۰۷۶ اثر، میانگین ۳۳۹) × ۱۷٫۱۱ ≈ ۲۸۰ دلار، با Batch حدود ۱۴۰. توضیح نسخه‌ها حدود ۳۰ میلیون نویسه، برآورد از ۳٬۰۰۰ سطر.
 
+### گام ۱۴.۶۶۴: `machine_translations`، `mt:export`، `mt:import`، `scripts/dev/mt-translate`
+
+- **جدول `machine_translations`** (migration `2026_12_13_100001`، جدول تازه و خالی): `translatable_type`، `translatable_id`، `field`، `locale` (یکتا با هم)، `value` (mediumtext)، `source_hash` (sha1 متن ترجمه‌شده)، `origin` (`machine` یا `edited`)، `model`، `prompt_version`، `reviewed_by`، `reviewed_at`. جدا از `translations`، که `App\Support\Translations::of` همۀ ردیف‌های یک مدل را یک‌جا می‌خواند.
+- **`App\Support\MachineTranslations`:**
+  - `TYPES`: آنچه ترجمه می‌گیرد؛ اکنون `work` → `Work`، فیلد `description`، با `primary_title` و `author_name` به عنوان زمینه.
+  - `enabled($locale)`: `locales.supported.<locale>.machine_translation`؛ برای عربی `LOCALE_AR_MACHINE_TRANSLATION`، پیش‌فرض خاموش.
+  - `of($record, $field, $language)`: ردیفی که `source_hash` آن با متن کنونی می‌خواند؛ `null` اگر نمایش خاموش است، متن خالی است یا زبان متن (`RecordSources::language()`) زبان پیش‌فرض سایت نیست. یک پرس‌وجو با کلید یکتا، فقط در صفحۀ زبان دیگر.
+  - `hash($text)`: sha1 پس از `trim` و یکی کردن پایان سطرها.
+  - `workLanguages($ids)`: همان قاعدۀ `RecordSources::language()` برای چند اثر با یک پرس‌وجو.
+- **نمایش:** `works/show.blade.php`، بخش «معرفی اثر». با ترجمه: `data-translation="<origin>"`، برچسب `data-text-note` («ترجمة آلية»، یا «ترجمة عن الفارسية» برای ردیف `edited` یا بازبینی‌شده) با `title`، و `<details data-translation-source>` با متن فارسی و `lang="fa"`. `x-ui.section` دو prop تازه دارد: `note` و `note-title`. `$seoIntro` از ترجمه است. چهار کلید تازه در `lang/ar.json`.
+- **`mt:export {type=work} {field=description} {locale=ar} --file= [--limit=]`:** هر متن یکتا یک سطر JSON: `{type, field, locale, hash, ids, title, author, text}`. بیرون می‌ماند: متنی که ترجمۀ همین متن را دارد، متن اثری که منبعش فارسی نیست، و متنی که ترجمۀ `edited` دارد (شمرده می‌شود: `edited_stale`).
+- **`mt:import <file> [--write]`:** سطرهای `{type, field, locale, hash, ids, value, model, prompt}`. بی `--write` فقط می‌شمارد. برای هر شناسه: `gone` (رکورد یا متن نیست)، `stale` (متن دیگر آن نیست)، `kept` (ردیف `edited`، یا بازبینی‌شدۀ همین متن)، `same`، `changed`، `new`.
+- **`scripts/dev/mt-translate`:** `run`، `submit`، `collect`، `check`. Opus 5.5، `effort: low`، خروجی با `json_schema`، تا ۳٬۰۰۰ نویسه یا ۱۰ متن در هر درخواست، دستور ترجمه در `scripts/dev/mt/prompt-fa-ar.txt` (نسخۀ `fa-ar-2`) با `cache_control`. فراخوانی از راه `ant` و ورود خودش.
+  - رد می‌شود: ترجمۀ خالی یا برنگشته؛ پایان غیرعادی پاسخ؛ نقل ۲۵ نویسه به بالا در «» که (پس از یکی کردن ي/ی و ك/ک) در ترجمه نیست؛ تفاوت در عددهای سه‌رقمی به بالا؛ عدد افزوده؛ رقم عربی‌هندی یا واژۀ لاتینی تازه؛ سه واژۀ فارسی یا بیشتر بیرون از نقل؛ نسبت طول بیرون از ۰٫۵ تا ۲.
+  - متن ردشده یک بار دیگر تنها فرستاده می‌شود؛ رد دوباره به `refused.jsonl` می‌رود. `translated.jsonl` ورودی `mt:import` است و اجرای ناتمام از همان‌جا ادامه می‌یابد.
+- **تمرین محلی (`fahares_prod`):** `mt:export` در ۶ ثانیه: `texts 48076, other_language 0, to_translate 48076, lines 47856, chars 16313293`. پاسخ‌های آزمایش دوم از وارسی اسکریپت گذشت: ۱۹۹ پذیرفته، ۱ رد (`quote changed`). `mt:import`: `new 199`؛ بار دوم `same 199`. صدور دوباره: `translated 199`.
+- **تست:** `MachineTranslationTest` (۵ آزمون، ۶۱ assertion).
+- **آزموده‌نشده:** `submit` و `collect` (قالب `ant messages:batches`)؛ نخستین بار با یک دستۀ کوچک آزموده شود.

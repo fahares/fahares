@@ -19,6 +19,8 @@
  *         at all. «routes» are the route names of its indexed pages, «work_language» the language (languages.name)
  *         whose works are indexed in it as well. Every other page of the language says «noindex, follow», is in no
  *         hreflang group and in no sitemap (App\Support\Indexing)
+ * machine_translation  whether its pages show the translations of long texts written by a language model
+ *         (App\Support\MachineTranslations, docs/plans/i18n-machine-translation.md); left out, they show the text itself
  * countries  the countries (ISO codes) whose visitors are offered the language when their browser names none of the
  *         site's languages (App\Support\LocaleGuess)
  */
@@ -60,6 +62,7 @@ return [
             ],
             'countries' => ['SA', 'IQ', 'EG', 'SY', 'LB', 'JO', 'PS', 'KW', 'BH', 'QA', 'AE', 'OM', 'YE', 'LY', 'TN',
                 'DZ', 'MA', 'SD', 'MR'],
+            'machine_translation' => (bool) env('LOCALE_AR_MACHINE_TRANSLATION', false),
             'status' => env('LOCALE_AR_STATUS', 'off'),
         ],
     ],

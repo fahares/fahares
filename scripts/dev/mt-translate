@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Translate the texts of `php artisan mt:export` with a language model, check every answer, and write the file
+`php artisan mt:import` reads (step 14.664, backlog item 138, docs/plans/i18n-machine-translation.md).
+
+  scripts/dev/mt-translate run     <export.jsonl> <folder> [--limit N] [--workers 4]   one request after another
+  scripts/dev/mt-translate submit  <export.jsonl> <folder> [--limit N]                 as Message Batches (half price)
+  scripts/dev/mt-translate collect <folder>                                            the batches' answers, once ended
+  scripts/dev/mt-translate check   <folder>                                            the counts of the folder
+
+The folder (outside the repository) gets: translated.jsonl (for mt:import), refused.jsonl (the texts whose answer
+failed a check twice, with the reasons), retry.jsonl (after collect: the texts to send again with `run`), and the
+batches' ids. A text already in translated.jsonl is not sent again, so a stopped run goes on where it stopped.
+
+The call goes through the `ant` CLI and its own sign-in (`ant auth login`): no key is read or written here. The model
+is told what to do in scripts/dev/mt/prompt-fa-ar.txt; PROMPT below is its version, written with every translation.
+A translation is taken only if: its text came back and is not empty; the answer ended normally; every quotation of 25
+letters or more in «» is in it letter for letter (ي and ك allowed, for titles); it holds no number of three digits or
+more that the text does not, and none of the text's is missing; it has no Arabic-Indic digit or Latin word the text
+has not; no run of Persian words stands outside its quotations; and its length is within reason. A text that fails is
+sent once more, alone; failing again it is refused and stays untranslated.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MODEL = 'claude-opus-5-5'
+PROMPT = 'fa-ar-2'
+SYSTEM = (HERE / 'mt' / 'prompt-fa-ar.txt').read_text()
+PRICE_IN, PRICE_OUT = 4.0, 20.0  # dollars per million tokens, list price; a batch is half of it
+GROUP_CHARS, GROUP_ITEMS = 3000, 10
+BATCH_REQUESTS = 1000
+
+SCHEMA = {
+    'type': 'object',
+    'properties': {'works': {'type': 'array', 'items': {
+        'type': 'object',
+        'properties': {'id': {'type': 'string'}, 'ar': {'type': 'string'}},
+        'required': ['id', 'ar'],
+        'additionalProperties': False,
+    }}},
+    'required': ['works'],
+    'additionalProperties': False,
+}
+
+QUOTE = re.compile(r'«([^«»]{25,})»')
+PERSIAN_WORDS = re.compile(r'(?<![\w‌])(است|که|را|می‌\S+|این|آن|از|برای|شده|کرده|نیز|یا)(?![\w‌])')
+
+
+def norm(text):
+    return re.sub(r'\s+', ' ', text.replace('ي', 'ی').replace('ك', 'ک').replace('ى', 'ی').replace('ة', 'ه')).strip()
+
+
+def outside_quotes(text):
+    return re.sub(r'«[^«»]*»|"[^"]*"', ' ', text)
+
+
+def faults(fa, ar, stop='end_turn'):
+    """Why a translation is not taken; empty when it passes."""
+    if not isinstance(ar, str) or not ar.strip():
+        return ['missing']
+    found = []
+    if stop != 'end_turn':
+        found.append(f'stop:{stop}')
+    for quote in QUOTE.findall(fa):
+        if norm(quote) not in norm(ar):
+            found.append('quote changed: ' + quote[:40])
+    long_fa, long_ar = (Counter(n for n in re.findall(r'\d+', t) if len(n) >= 3) for t in (fa, ar))
+    if long_fa != long_ar:
+        found.append('numbers: -%s +%s' % (sorted((long_fa - long_ar).elements())[:5], sorted((long_ar - long_fa).elements())[:5]))
+    if set(re.findall(r'\d+', ar)) - set(re.findall(r'\d+', fa)):
+        found.append('number added')
+    if re.search(r'[٠-٩]', ar) and not re.search(r'[٠-٩]', fa):
+        found.append('arabic-indic digits')
+    if set(re.findall(r'[A-Za-z]{3,}', ar)) - set(re.findall(r'[A-Za-z]{3,}', fa)):
+        found.append('latin added')
+    left = len(PERSIAN_WORDS.findall(outside_quotes(ar)))
+    if left >= 3 and left > len(PERSIAN_WORDS.findall(outside_quotes(fa))) / 4:
+        found.append(f'persian outside quotes: {left} words')
+    ratio = len(ar) / max(len(fa), 1)
+    if len(fa) >= 60 and not 0.5 <= ratio <= 2:
+        found.append('length ratio %.2f' % ratio)
+    return found
+
+
+def read(path):
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
+
+
+def pending(export, folder, limit):
+    done = {row['hash'] for row in read(folder / 'translated.jsonl')} | {row['hash'] for row in read(folder / 'refused.jsonl')}
+    lines = [line for line in read(export) if line['hash'] not in done]
+    return lines[:limit] if limit else lines
+
+
+def groups(lines):
+    """Texts packed several to a request: a long one alone, short ones together."""
+    group, size = [], 0
+    for line in lines:
+        if group and (size + len(line['text']) > GROUP_CHARS or len(group) >= GROUP_ITEMS):
+            yield group
+            group, size = [], 0
+        group.append(line)
+        size += len(line['text'])
+    if group:
+        yield group
+
+
+def params(group):
+    works = [{k: v for k, v in (('id', str(n + 1)), ('title', line.get('title')), ('author', line.get('author')), ('text', line['text'])) if v}
+             for n, line in enumerate(group)]
+    return {
+        'model': MODEL,
+        'max_tokens': 32000,
+        'system': [{'type': 'text', 'text': SYSTEM, 'cache_control': {'type': 'ephemeral'}}],
+        'output_config': {'effort': 'low', 'format': {'type': 'json_schema', 'schema': SCHEMA}},
+        'messages': [{'role': 'user', 'content': json.dumps(works, ensure_ascii=False)}],
+    }
+
+
+def answers(group, message):
+    """The model's message for a group, as {hash: (arabic or None, stop)} and its usage."""
+    text = ''.join(block.get('text', '') for block in message.get('content', []) if block.get('type') == 'text')
+    try:
+        got = {work['id']: work['ar'] for work in json.loads(text)['works']}
+    except (ValueError, KeyError, TypeError):
+        got = {}
+    stop = message.get('stop_reason')
+    return {line['hash']: (got.get(str(n + 1)), stop) for n, line in enumerate(group)}, message.get('usage', {})
+
+
+def call(group):
+    run = subprocess.run(['ant', 'messages', 'create', '--format', 'json'], input=json.dumps(params(group), ensure_ascii=False),
+                         capture_output=True, text=True, timeout=1500)
+    if run.returncode != 0:
+        error = (run.stderr or run.stdout).strip()[:400]
+        if 'credential' in error or '401' in error:
+            sys.exit('ant has no working sign-in: run `ant auth login`\n' + error)
+        return {line['hash']: (None, 'error: ' + error[:120]) for line in group}, {}
+    return answers(group, json.loads(run.stdout))
+
+
+class Tally:
+    def __init__(self, folder):
+        self.folder = folder
+        self.usage = Counter()
+        self.counts = Counter()
+
+    def add_usage(self, usage):
+        for key in ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens'):
+            self.usage[key] += usage.get(key, 0) or 0
+
+    def take(self, line, ar):
+        with (self.folder / 'translated.jsonl').open('a') as fh:
+            fh.write(json.dumps({'type': line['type'], 'field': line['field'], 'locale': line['locale'], 'hash': line['hash'],
+                                 'ids': line['ids'], 'value': ar.strip(), 'model': MODEL, 'prompt': PROMPT}, ensure_ascii=False) + '\n')
+        self.counts['translated'] += 1
+        self.counts['chars'] += len(line['text'])
+
+    def refuse(self, line, ar, why):
+        with (self.folder / 'refused.jsonl').open('a') as fh:
+            fh.write(json.dumps({'hash': line['hash'], 'ids': line['ids'], 'why': why, 'text': line['text'], 'value': ar}, ensure_ascii=False) + '\n')
+        self.counts['refused'] += 1
+
+    def report(self, batch=False):
+        u = self.usage
+        cost = (u['input_tokens'] * PRICE_IN + u['cache_creation_input_tokens'] * PRICE_IN * 1.25
+                + u['cache_read_input_tokens'] * PRICE_IN * 0.05 + u['output_tokens'] * PRICE_OUT) / 1e6 * (0.5 if batch else 1)
+        print(json.dumps({**self.counts, **u, 'cost_usd': round(cost, 4)}, ensure_ascii=False))
+
+
+def sort_out(tally, group, got, again):
+    for line in group:
+        ar, stop = got.get(line['hash'], (None, 'no answer'))
+        why = faults(line['text'], ar, stop)
+        if not why:
+            tally.take(line, ar)
+        elif again is not None:
+            again.append(line)
+        else:
+            tally.refuse(line, ar, why)
+
+
+def run(args):
+    folder = Path(args.folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    lines = pending(Path(args.export), folder, args.limit)
+    tally, again = Tally(folder), []
+    with ThreadPoolExecutor(args.workers) as pool:
+        batches = list(groups(lines))
+        for group, (got, usage) in zip(batches, pool.map(call, batches)):
+            tally.add_usage(usage)
+            sort_out(tally, group, got, again)
+        # a text whose answer failed a check goes once more, alone
+        singles = [[line] for line in again]
+        for group, (got, usage) in zip(singles, pool.map(call, singles)):
+            tally.add_usage(usage)
+            sort_out(tally, group, got, None)
+    tally.counts['sent_again'] = len(again)
+    tally.report()
+
+
+def submit(args):
+    folder = Path(args.folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    batches = list(groups(pending(Path(args.export), folder, args.limit)))
+    for start in range(0, len(batches), BATCH_REQUESTS):
+        part = batches[start:start + BATCH_REQUESTS]
+        body = {'requests': [{'custom_id': f'g{start + n}', 'params': params(group)} for n, group in enumerate(part)]}
+        run = subprocess.run(['ant', 'messages:batches', 'create', '--format', 'json'], input=json.dumps(body, ensure_ascii=False),
+                             capture_output=True, text=True, timeout=1500)
+        if run.returncode != 0:
+            sys.exit('batch not created: ' + (run.stderr or run.stdout).strip()[:600])
+        batch = json.loads(run.stdout)
+        (folder / f"batch-{batch['id']}.json").write_text(json.dumps(
+            {'id': batch['id'], 'groups': {f'g{start + n}': group for n, group in enumerate(part)}}, ensure_ascii=False))
+        print('batch', batch['id'], len(part), 'requests')
+
+
+def collect(args):
+    folder = Path(args.folder)
+    tally, again, waiting = Tally(folder), [], 0
+    for path in sorted(folder.glob('batch-*.json')):
+        batch = json.loads(path.read_text())
+        state = json.loads(subprocess.run(['ant', 'messages:batches', 'retrieve', '--message-batch-id', batch['id'], '--format', 'json'],
+                                          capture_output=True, text=True, check=True).stdout)
+        if state.get('processing_status') != 'ended':
+            print('batch', batch['id'], state.get('processing_status'), state.get('request_counts'))
+            waiting += 1
+            continue
+        results = subprocess.run(['ant', 'messages:batches', 'results', '--message-batch-id', batch['id'], '--max-items', '-1', '--format', 'jsonl'],
+                                 capture_output=True, text=True, check=True).stdout
+        seen = set()
+        for raw in results.splitlines():
+            if not raw.strip():
+                continue
+            item = json.loads(raw)
+            group = batch['groups'].get(item.get('custom_id'))
+            if group is None:
+                continue
+            seen.add(item['custom_id'])
+            result = item.get('result', {})
+            if result.get('type') == 'succeeded':
+                got, usage = answers(group, result['message'])
+                tally.add_usage(usage)
+            else:
+                got = {}
+            sort_out(tally, group, got, again)
+        again += [line for key, group in batch['groups'].items() if key not in seen for line in group]
+        path.rename(path.with_name('done-' + path.name))
+    if again:
+        with (folder / 'retry.jsonl').open('a') as fh:
+            fh.writelines(json.dumps(line, ensure_ascii=False) + '\n' for line in again)
+    tally.counts['to_send_again'] = len(again)
+    tally.counts['batches_waiting'] = waiting
+    tally.report(batch=True)
+
+
+def check(args):
+    folder = Path(args.folder)
+    refused = read(folder / 'refused.jsonl')
+    print(json.dumps({'translated': len(read(folder / 'translated.jsonl')), 'refused': len(refused), 'retry': len(read(folder / 'retry.jsonl')),
+                      'batches_waiting': len(list(folder.glob('batch-*.json')))}, ensure_ascii=False))
+    for why, n in Counter(re.split(r'[:\d]', w)[0].strip() for row in refused for w in row['why']).most_common():
+        print(f'  {n}\t{why}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = parser.add_subparsers(dest='action', required=True)
+    for name, needs_export in (('run', True), ('submit', True), ('collect', False), ('check', False)):
+        p = sub.add_parser(name)
+        if needs_export:
+            p.add_argument('export')
+        p.add_argument('folder')
+        if needs_export:
+            p.add_argument('--limit', type=int)
+        if name == 'run':
+            p.add_argument('--workers', type=int, default=4)
+    args = parser.parse_args()
+    {'run': run, 'submit': submit, 'collect': collect, 'check': check}[args.action](args)
+
+
+if __name__ == '__main__':
+    main()

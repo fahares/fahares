@@ -1,4 +1,4 @@
-@props(['title', 'field' => null, 'count' => null, 'lang' => null])
+@props(['title', 'field' => null, 'count' => null, 'lang' => null, 'note' => null, 'noteTitle' => null])
 @php
     // `lang`: the language of the section's data, which its own elements carry with @datalang (step 14.604)
     $langLabel = \App\Support\DataLang::label($lang);
@@ -21,6 +21,10 @@
         @if($langLabel)
             {{-- the text below is data in another language, not a part left untranslated (step 14.604) --}}
             <span class="text-[11px] text-muted border border-line px-1.5 py-0.5" data-text-language>{{ $langLabel }}</span>
+        @endif
+        @if($note)
+            {{-- what the text below is, when it is not the data itself: a translation (step 14.664) --}}
+            <span class="text-[11px] text-muted border border-line px-1.5 py-0.5" data-text-note @if($noteTitle) title="{{ $noteTitle }}" @endif>{{ $note }}</span>
         @endif
         @isset($actions)
             <div class="flex flex-wrap items-center gap-2 text-xs">{{ $actions }}</div>
