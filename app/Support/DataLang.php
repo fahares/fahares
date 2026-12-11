@@ -28,6 +28,24 @@ final class DataLang
         return self::differs($language) ? ' lang="' . e($language) . '"' : '';
     }
 
+    /** The languages written left to right */
+    private const LTR = ['en', 'de', 'tr', 'fr', 'ru'];
+
+    /**
+     * The attributes for a piece of data that may be in a language of the other direction: `lang`, and `dir` for one
+     * written left to right (a note of vHMML or Fihrist in English, step 14.655), with its leading space.
+     */
+    public static function attrs(?string $language): string
+    {
+        return self::attr($language) . (self::ltr($language) ? ' dir="ltr"' : '');
+    }
+
+    /** Whether the language is written left to right: its text keeps its own digits */
+    public static function ltr(?string $language): bool
+    {
+        return in_array($language, self::LTR, true);
+    }
+
     /**
      * The note beside a section's heading, «النص بالفارسية»: for a language the page's readers are not taken to read
      * (`reads` in config/locales.php), so that the page does not look half translated.

@@ -18511,3 +18511,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - کلیدهای بازنویسی‌شده در `lang/ar.json`: «از :author»، «:title اثر :author»، «:title، اثر :author»، سه جملۀ `InsightsNotes` با «:title» از :author، دو جملۀ سال‌های حکومت (`:first`، `:second`)، «در یکی شدن دو معرفی :self، :kept»، «متن کامل :place» و «منطبق بر :heading اثر …».
 - `TranslationsTest::test_arabic_joins_a_preposition_only_to_a_number`: الگوی `(?:ال|[لبك])ـ:name` در مقدارهای عربی؛ نام‌های مجاز (عدد): `n`، `count`، `total`، `people`، `works`، `copies`، `names`. جای‌نگهدار عددی تازه باید به این فهرست افزوده شود.
 - قاعده برای ترجمه‌های بعدی: پیش از نام شخص، سلسله، کتابخانه یا هر متن دیگر، حرف جرّ جدا («عند»، «في»، «من تأليف») نوشته شود.
+
+### گام ۱۴.۶۵۵: `catalogs:enrich-copies`، فیلدهای جامانده از vHMML و Fihrist
+- **مهاجرت `2026_12_12_120001_add_lang_to_manuscript_notes`:** ستون `manuscript_notes.lang` (رشتۀ ۵، nullable). خالی یعنی زبان منبعِ نسخه.
+  - `ManuscriptNote::TYPED_BY` مقدار تازۀ `catalogue` را گرفت.
+  - `DataLang::attrs()` برای `lang` و `dir="ltr"`، و `DataLang::ltr()` برای زبان‌های چپ‌به‌راست اضافه شدند.
+  - در `manuscripts/show`، یادداشت چپ‌به‌راست ارقام خودش را نگه می‌دارد (`Num::digits` بر آن نمی‌رود). یادداشت بخش، اگر همۀ یادداشت‌های بخش یک زبان داشته باشند، همان زبان را می‌گوید.
+- **پرونده:** JSON lines فشرده، در هر سطر یک نسخه: `{"catalogue","library","shelfmark","record","notes":[{"type","text","lang"}],"fields":{...}}`. زبان یکی از `fa`، `ar` یا `en` است. ستون‌های مجاز در `FIELDS` آمده‌اند: `copy_place`، `paper`، `has_catchwords`، `has_marginal_notes`، `is_illuminated` و `is_illustrated`. سطر نادرست کل اجرا را پیش از هر نوشتنی متوقف می‌کند.
+- **پیدا کردن نسخه:** با slug کتابخانه و شمارۀ نسخه. شماره‌ای که دو نسخه دارد کنار می‌ماند. `metadata.<catalogue>.record` باید همان رکورد سطر باشد.
+- **نوشتن:**
+  - یادداشت‌های `typed_by = catalogue` نسخه، اگر با پرونده فرق داشته باشند، جایگزین می‌شوند و پس از یادداشت‌های دیگر می‌آیند.
+  - ستونی که خالی است، یا پیش‌تر همین دستور پرش کرده، پر می‌شود.
+  - `metadata.enriched = {catalogue, fields}` نگه داشته می‌شود تا `--undo` بداند چه چیزی را برگرداند.
+  - نسخه‌ای از همان فهرست که دیگر سطری ندارد پس گرفته می‌شود («taken back: no line now»).
+  - نوشتن بی hook مدل‌ها انجام می‌شود و هر نسخه در تراکنش خودش است.
+- **پس از نوشتن:**
+  - `Collections::refreshReadings` برای مجموعه‌های نسخه‌ها اجرا می‌شود.
+  - اگر موتور جستجو Meilisearch باشد، سند نسخه‌ها و دیگر رساله‌های مجموعه‌هایشان به‌روزرسانی جزئی می‌شود: `copy_place`، پرچم‌ها و `CollectionIndex::fields`. دسته‌ها ۵۰۰تایی‌اند، با `--sleep` و صبر برای صف موتور.
+- **`fahares-sources/vhmml/tools/enrich.py`:**
+  - `provenance` به `ownership`، `seal`، `endowment` یا `acquisition` تقسیم می‌شود، با الگوی واژه‌ها.
+  - مالک پیشین در `objectContributors` به `ownership`، و `conditionNotes` به `defect` می‌رود.
+  - `features` به `decoration`، `illustration` و `diagram` به فارسی می‌رود و نیز «مهر دارد» و پرچم‌ها.
+  - `decoration` و `medium` بخش، `foliation`، اندازۀ متن، `binding` و ابعاد جلد به `codicology` می‌روند.
+  - `notes`، `partNotes` و `itemNotes` به `cataloguer` می‌روند و انجامه به `transcription`. `bibliography` و `externalBibliographyUrls` به `cataloguer` با برچسب Bibliography می‌روند.
+  - قلمِ نسخه با «/n» شماره‌اش پیدا می‌شود، به ترتیب `parse.py`.
+- **`fahares-sources/fihrist/enrich.py`:**
+  - از `metadata.fihrist` پرونده‌های داده: `provenance`، `acquisition`، `condition`، `decoration`، `foliation`، `binding`، `notes`، `bibliography` و `source`.
+  - از TEI: `colophon`، فقط از قلمِ خود نسخه. ترتیب قلم‌ها و مجموعه‌های `--parents` از `build.sh` خوانده می‌شود، و مجموعه‌ای که `parse_tei.py` نخوانده فقط وقتی یک قلم دارد. نیز `additions` (`annex`)، `collation`، `catchwords`، `support`/`material` (پوست) و `origPlace` (اگر در فهرست جای‌های vHMML باشد به `copy_place`، وگرنه یادداشت).
+  - کد سه‌حرفی چسبیده به آغاز ارجاع‌های مجموعۀ میناسیان پاک می‌شود («FAWFerdowsi»).
+- **تست‌ها:** `EnrichCatalogueCopiesTest`، با چهار آزمون.
+- **تولید:** پس از انتشار، با پشتیبان و `prod-run`، این دو دستور به ترتیب:
+  - `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz --dry-run`
+  - و سپس همان، بی `--dry-run`.

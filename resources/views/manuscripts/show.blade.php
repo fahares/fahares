@@ -616,12 +616,18 @@
 
             @foreach($noteGroups as $groupKey => $groupNotes)
                 @continue($groupKey === 'provenance' && $oldSeals)
-                <x-ui.section :title="__(\App\Models\ManuscriptNote::GROUPS[$groupKey]['title'])" :count="$groupNotes->count()" :lang="$dataLang">
+                @php
+                    // a note of an online catalogue keeps its English and says so (step 14.655); the heading's note
+                    // names the language when the section's notes are all in one
+                    $groupLangs = $groupNotes->map(fn ($n) => $n->lang ?: $dataLang)->unique();
+                    $groupLang = $groupLangs->count() === 1 ? $groupLangs->first() : $dataLang;
+                @endphp
+                <x-ui.section :title="__(\App\Models\ManuscriptNote::GROUPS[$groupKey]['title'])" :count="$groupNotes->count()" :lang="$groupLang">
                     <ul class="space-y-2 text-sm">
                         @foreach($groupNotes as $note)
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border {{ $note->type === 'seal' ? 'border-cinnabar/40 text-cinnabar' : ($note->type === 'endowment' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ __(\App\Models\ManuscriptNote::TYPES[$note->type] ?? $note->type) }}</span>
-                                <span class="text-ink whitespace-pre-line"@datalang($dataLang)>{{ Num::digits($note->text) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                <span class="text-ink whitespace-pre-line"{!! \App\Support\DataLang::attrs($note->lang ?: $dataLang) !!}>{{ \App\Support\DataLang::ltr($note->lang) ? $note->text : Num::digits($note->text) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
                             </li>
                         @endforeach
                     </ul>
