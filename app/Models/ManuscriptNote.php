@@ -39,11 +39,12 @@ class ManuscriptNote extends Model
 
     /**
      * Who gave a note its type; an editor's is kept by a later import. «site» is a piece of the site's old list of
-     * cataloguer's notes that parser v2 reads nowhere, kept as «other» (step 14.260).
+     * cataloguer's notes that parser v2 reads nowhere, kept as «other» (step 14.260). «catalogue» is a field of an
+     * online catalogue's record, vHMML's or Fihrist's (catalogs:enrich-copies, step 14.655).
      */
-    public const TYPED_BY = ['field', 'rule', 'sonnet', 'opus', 'site', 'editor'];
+    public const TYPED_BY = ['field', 'rule', 'sonnet', 'opus', 'site', 'editor', 'catalogue'];
 
-    protected $fillable = ['manuscript_id', 'position', 'type', 'text', 'also', 'by_author', 'by_author_hedge', 'hedge', 'typed_by'];
+    protected $fillable = ['manuscript_id', 'position', 'type', 'text', 'also', 'by_author', 'by_author_hedge', 'hedge', 'typed_by', 'lang'];
 
     protected function casts(): array
     {
