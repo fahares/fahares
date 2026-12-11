@@ -187,9 +187,8 @@
                     <div class="p-3 border border-line bg-paper text-[13px] leading-7 text-ink" data-locale-note>
                         <b>نوشته در صفحۀ {{ $languageName }}.</b>
                         @if($ownForm)
-                            این پیشنهاد دربارۀ صورت {{ $languageName }} این نام است. تأیید آن فقط همان صورت را عوض می‌کند و صورت فارسی
-                            («{{ SuggestionRegistry::currentValue($suggestion->suggestable, $field) ?? '—' }}») دست نمی‌خورد.
-                            اگر صورت فارسی هم باید عوض شود، آن را جدا در صفحۀ فارسی رکورد ویرایش کنید.
+                            این پیشنهاد دربارۀ صورت {{ $languageName }} این نام است؛ دو مقدار بالا هر دو به همان زبان‌اند. در فرم تأیید
+                            برمی‌گزینید که فقط همین صورت عوض شود یا صورت فارسی هم.
                         @else
                             مقدار پیشنهادی شاید به {{ $languageName }} نوشته شده باشد؛ «مقدار نهایی» باید به زبان خودِ این فیلد باشد.
                         @endif

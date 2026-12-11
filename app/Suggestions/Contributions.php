@@ -157,8 +157,9 @@ class Contributions
 
         return match ($s->kind) {
             'field' => array_merge($summary, [
-                'before' => self::plain($s->current_value),
-                'after' => self::plain($s->display_value),
+                // a name corrected in both languages reads in the page's own (step 14.658)
+                'before' => self::plain($s->formsOfThisLanguage()[0]),
+                'after' => self::plain($s->formsOfThisLanguage()[1]),
             ]),
             'note' => array_merge($summary, [
                 'text' => self::short(is_array($s->payload) ? NoteTypes::summary((string) $s->field_name, $s->payload) ?: $s->suggested_value : $s->suggested_value),

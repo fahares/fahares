@@ -18573,3 +18573,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `FieldSuggestion::scopeOfThisLanguage` در `Contributions` و `SuggestionReadings`: سطری که `resolution.forms` دارد فقط در زبان خودش.
 - `describe()` نام شخص و کتابخانه را با `tr()` می‌دهد؛ پنل فارسی است و همان فارسی را می‌بیند.
 - وارسی نشده: خواندن رقم هندی‌عربی در `HijriYear::parse`.
+
+### گام ۱۴.۶۵۸: گزینش صورت‌ها در تأیید
+
+- ورودی‌های تازۀ `approve`: `forms` (`own` یا `both`) و `other_value`. `LocalForms::approve` کار را می‌کند و برای پیشنهاد فارسیِ بی `forms` «null» برمی‌گرداند تا رفتار پیشین بماند (ویرایش مستند داور و فرم‌های کهنه).
+- صورت فارسی همیشه با `SuggestionApplier` نوشته می‌شود و صورت زبان دیگر با `LocalForms::write`. با گزینش صریح، `Person::$keepsArabicName` جلوی بازسازی خودکار نام عربی را می‌گیرد.
+- `resolution`: `forms` (زبان‌های عوض‌شده)، `applied_forms` و `before_forms` (مقدار هر زبان). `scopeOfThisLanguage` با `JSON_SEARCH` در `forms` می‌گردد؛ `formsOfThisLanguage()` پیش و پسِ زبان صفحه را می‌دهد (`Contributions`).
+- `LocalForms::snapshot` / `withSnapshot`: ستون‌های `name_ar`، `name_ar_source`، `aliases_ar`، `aliases_ar_manual` پیش از اعمال خوانده و اگر عوض شدند در `old_values` نوشته می‌شوند، برای هر تأییدی بر شخص.
+- `aliases_ar_manual`: فهرست نام‌های فارسی. نوشته می‌شود در `LocalForms::write`، در فرم شخص پنل (سطرِ تغییرکرده)، و در `SuggestionApplier::otherName` با کلید تازه می‌رود؛ `people:arabic-names import` جفت‌های دستی را بالادست پیش‌نویس می‌گذارد.
+- قول منتخب پیشین (`adoptedFor`) برای نام چندصورتی فقط در همان زبان جسته می‌شود.
+- مهاجرت: یک ستون JSON خالی‌پذیر بر `people` (جدول ۶۷ هزار سطری؛ افزودن ستون خالی‌پذیر آنی است).

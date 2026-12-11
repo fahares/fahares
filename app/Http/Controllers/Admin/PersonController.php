@@ -169,7 +169,12 @@ class PersonController extends Controller
             }
         }
 
-        return $out + ['aliases_ar' => $aliases ?: null];
+        // a line written or changed here is a person's: no draft replaces it (step 14.658)
+        $before = (array) ($person->aliases_ar ?? []);
+        $manual = array_values(array_filter(array_keys($aliases), fn ($persian) => ($before[$persian] ?? null) !== $aliases[$persian]
+            || in_array($persian, (array) ($person->aliases_ar_manual ?? []), true)));
+
+        return $out + ['aliases_ar' => $aliases ?: null, 'aliases_ar_manual' => $manual ?: null];
     }
 
     public function search(Request $request)

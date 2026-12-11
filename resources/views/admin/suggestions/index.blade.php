@@ -79,6 +79,10 @@
             </x-admin.cell>
             <x-admin.cell label="فیلد">
                 <x-ui.chip :tone="$sug->kind === 'relation' ? 'accent' : 'default'" title="{{ $sug->field_name }}">{{ $sug->field_label }}</x-ui.chip>
+                @if($sug->locale && $sug->locale !== config('locales.default'))
+                    {{-- written on a page of another language (step 14.658) --}}
+                    <x-ui.chip tone="accent" :href="route('admin.suggestions.index', array_filter(['status' => $status, 'locale' => $sug->locale]))" title="فقط پیشنهادهای این زبان" data-locale-chip>{{ config("locales.supported.{$sug->locale}.name", $sug->locale) }}</x-ui.chip>
+                @endif
             </x-admin.cell>
             <x-admin.cell label="مقدار" class="md:max-w-xs">
                 @if($sug->review_queue && ($queue = \App\Review\CollectiveReview::queue($sug->review_queue)))

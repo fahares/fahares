@@ -188,4 +188,123 @@ class SuggestionLocalFormsTest extends TestCase
         $this->assertSame('شریف رضی بغدادی', $this->person->fresh()->name);
         $this->assertSame('الشريف الرضي البغدادي', $this->person->fresh()->name_ar);
     }
+
+    public function test_the_reviewer_changes_both_forms_of_an_arabic_suggestion_at_once(): void
+    {
+        $s = $this->suggest('/ar', 'name', 'محمد بن الحسين الموسوي');
+
+        $this->actingAs($this->admin)->get(route('admin.suggestions.show', $s))->assertOk()
+            ->assertSee('data-forms-choice', false)->assertSee('همانند نیست', false)->assertSee('پیش‌نویس قاعده', false);
+        // «both» needs the other language's value
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'محمد بن الحسين الموسوي', 'outcome' => 'adopt', 'forms' => 'both'])
+            ->assertSessionHasErrors('applied_value');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'محمد بن الحسين الموسوي', 'outcome' => 'adopt',
+            'forms' => 'both', 'other_value' => 'محمد بن حسین موسوی'])->assertSessionHasNoErrors();
+
+        $person = $this->person->fresh();
+        $this->assertSame('محمد بن حسین موسوی', $person->name);
+        $this->assertSame('محمد بن الحسين الموسوي', $person->name_ar);
+        $this->assertSame(Person::NAME_MANUAL, $person->name_ar_source);
+        $s->refresh();
+        $this->assertSame(['ar', 'fa'], $s->resolution['forms']);
+
+        // each page's history reads in its own language
+        app()->setLocale('fa');
+        $this->assertTrue(FieldSuggestion::ofThisLanguage()->whereKey($s->id)->exists());
+        $this->assertSame(['شریف رضی آزمون', 'محمد بن حسین موسوی'], $s->formsOfThisLanguage());
+        app()->setLocale('ar');
+        $this->assertSame(['الشريف الرضي', 'محمد بن الحسين الموسوي'], $s->formsOfThisLanguage());
+        app()->setLocale('fa');
+
+        // one rollback puts both back
+        $log = AuditLog::where('auditable_type', Person::class)->where('auditable_id', $person->id)->latest('id')->first();
+        $this->actingAs($this->admin)->post(route('admin.audit-logs.rollback', $log))->assertSessionHasNoErrors();
+        $person->refresh();
+        $this->assertSame(['شریف رضی آزمون', 'الشريف الرضي', Person::NAME_RULE], [$person->name, $person->name_ar, $person->name_ar_source]);
+    }
+
+    public function test_a_persian_suggestion_changes_the_persian_form_alone_when_the_reviewer_says_so(): void
+    {
+        $s = $this->suggest('', 'name', 'شریف رضی موسوی');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'شریف رضی موسوی', 'outcome' => 'adopt', 'forms' => 'own'])
+            ->assertSessionHasNoErrors();
+        $person = $this->person->fresh();
+        $this->assertSame(['شریف رضی موسوی', 'الشريف الرضي', Person::NAME_RULE], [$person->name, $person->name_ar, $person->name_ar_source]);
+        app()->setLocale('ar');
+        $this->assertFalse(FieldSuggestion::ofThisLanguage()->whereKey($s->id)->exists());
+        app()->setLocale('fa');
+
+        // «both»: the reviewer's Arabic is written beside it, as a person's
+        $second = $this->suggest('', 'name', 'ابوالحسن محمد موسوی');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $second), ['applied_value' => 'ابوالحسن محمد موسوی', 'outcome' => 'adopt',
+            'forms' => 'both', 'other_value' => 'أبو الحسن محمد الموسوي', 'previous_standing' => 'superseded', 'public_note' => 'نام کامل‌تر'])->assertSessionHasNoErrors();
+        $person->refresh();
+        $this->assertSame(['ابوالحسن محمد موسوی', 'أبو الحسن محمد الموسوي', Person::NAME_MANUAL], [$person->name, $person->name_ar, $person->name_ar_source]);
+    }
+
+    public function test_without_a_choice_a_persian_rename_is_followed_by_the_draft_and_the_log_puts_it_back(): void
+    {
+        $s = $this->suggest('', 'name', 'محمد بن حسین');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'محمد بن حسین', 'outcome' => 'adopt'])
+            ->assertSessionHasNoErrors();
+        $person = $this->person->fresh();
+        $this->assertSame('محمد بن حسین', $person->name);
+        $this->assertNotSame('الشريف الرضي', $person->name_ar);
+
+        $log = AuditLog::where('auditable_type', Person::class)->where('auditable_id', $person->id)->latest('id')->first();
+        $this->assertArrayHasKey('name_ar', $log->old_values);
+        $this->actingAs($this->admin)->post(route('admin.audit-logs.rollback', $log))->assertSessionHasNoErrors();
+        $this->assertSame('الشريف الرضي', $person->fresh()->name_ar);
+    }
+
+    public function test_a_rewritten_persian_other_name_takes_its_arabic_along_and_a_draft_does_not_replace_a_written_one(): void
+    {
+        $field = \App\Suggestions\SuggestionRegistry::aliasName('سید رضی آزمون');
+        // its Arabic, written by a reviewer
+        $ar = $this->suggest('/ar', $field, 'السيد الشريف الرضي');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $ar), ['applied_value' => 'السيد الشريف الرضي', 'outcome' => 'adopt', 'forms' => 'own'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame(['سید رضی آزمون'], $this->person->fresh()->aliases_ar_manual);
+
+        // the Persian writing corrected alone
+        $fa = $this->suggest('', $field, 'سیّد رضی آزمون');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $fa), ['applied_value' => 'سیّد رضی آزمون', 'outcome' => 'adopt', 'forms' => 'own'])
+            ->assertSessionHasNoErrors();
+        $person = $this->person->fresh();
+        $this->assertSame(['سیّد رضی آزمون'], $person->aliases);
+        $this->assertSame(['سیّد رضی آزمون' => 'السيد الشريف الرضي'], $person->aliases_ar);
+        $this->assertSame(['سیّد رضی آزمون'], $person->aliases_ar_manual);
+
+        // a model's draft for that name is not taken
+        $file = storage_path('framework/testing/lf-' . uniqid() . '.tsv');
+        @mkdir(dirname($file), 0777, true);
+        file_put_contents($file, $person->id . "\tالشريف الرضي\t" . json_encode(['سیّد رضی آزمون' => 'سيد رضي آزمون'], JSON_UNESCAPED_UNICODE) . "\n");
+        $this->artisan('people:arabic-names', ['action' => 'import', '--file' => $file, '--write' => true]);
+        @unlink($file);
+        $this->assertSame(['سیّد رضی آزمون' => 'السيد الشريف الرضي'], $this->person->fresh()->aliases_ar);
+    }
+
+    public function test_a_name_added_on_an_arabic_page_is_kept_under_the_persian_writing_the_reviewer_gives(): void
+    {
+        $s = $this->suggest('/ar', 'alias_new', 'ذو الحسبين');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'ذو الحسبين', 'outcome' => 'adopt'])
+            ->assertSessionHasErrors('applied_value');
+        $this->assertSame(['سید رضی آزمون'], $this->person->fresh()->aliases);
+
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'ذو الحسبين', 'outcome' => 'adopt', 'other_value' => 'ذوالحسبین'])
+            ->assertSessionHasNoErrors();
+        $person = $this->person->fresh();
+        $this->assertSame(['سید رضی آزمون', 'ذوالحسبین'], $person->aliases);
+        $this->assertSame('ذو الحسبين', $person->aliases_ar['ذوالحسبین']);
+    }
+
+    public function test_the_queue_marks_and_filters_the_suggestions_of_a_language(): void
+    {
+        $ar = $this->suggest('/ar', 'name', 'الشريف الرضي الموسوي');
+        $fa = $this->suggest('', 'name', 'شریف رضی موسوی');
+
+        $this->actingAs($this->admin)->get(route('admin.suggestions.index'))->assertOk()->assertSee('data-locale-chip', false);
+        $this->actingAs($this->admin)->get(route('admin.suggestions.index', ['locale' => 'ar']))->assertOk()
+            ->assertSee('الشريف الرضي الموسوي')->assertDontSee('شریف رضی موسوی');
+    }
 }

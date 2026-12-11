@@ -436,6 +436,8 @@ class Person extends Model
             'aliases' => 'array',
             // The Arabic of the other names, Persian name => Arabic name (step 14.642)
             'aliases_ar' => 'array',
+            // ...and those of them whose Arabic a person wrote or approved: no draft replaces it (step 14.658)
+            'aliases_ar_manual' => 'array',
             // name => transliteration, for the other names that have one (step 14.299)
             'alias_transliterations' => 'array',
             // Misspelt forms (backlog item 90): searchable, not listed among the other names
@@ -532,15 +534,21 @@ class Person extends Model
      * The Arabic draft follows the Persian name: a renamed person gets the rules' draft of the new name, unless a
      * person wrote the Arabic one, and the Arabic of a name that is no longer among the other names goes.
      */
+    /** Set by a reviewer who chose to change the Persian name alone (LocalForms, step 14.658): the Arabic one stays. */
+    public bool $keepsArabicName = false;
+
     public function followArabicName(): void
     {
-        if ($this->isDirty('name') && ! $this->isDirty('name_ar') && $this->name_ar_source !== self::NAME_MANUAL) {
+        if ($this->isDirty('name') && ! $this->keepsArabicName && ! $this->isDirty('name_ar') && $this->name_ar_source !== self::NAME_MANUAL) {
             $draft = \App\Support\ArabicNames\Rules::draft((string) $this->name);
             $this->name_ar = $draft['name'] ?? null;
             $this->name_ar_source = $draft ? self::NAME_RULE : null;
         }
         if ($this->aliases_ar && $this->isDirty('aliases')) {
             $this->aliases_ar = array_intersect_key((array) $this->aliases_ar, array_flip((array) ($this->aliases ?? []))) ?: null;
+        }
+        if ($this->aliases_ar_manual && ($this->isDirty('aliases') || $this->isDirty('aliases_ar'))) {
+            $this->aliases_ar_manual = array_values(array_intersect((array) $this->aliases_ar_manual, array_keys((array) ($this->aliases_ar ?? [])))) ?: null;
         }
     }
 

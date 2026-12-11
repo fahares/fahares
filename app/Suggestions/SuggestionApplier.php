@@ -614,6 +614,14 @@ class SuggestionApplier
                 if ($kept !== null) {
                     $map[$value] = $kept;
                 }
+                // ...and so does its Arabic, with the mark that a person wrote it (step 14.658)
+                $arabic = (array) ($record->aliases_ar ?? []);
+                if (isset($arabic[$before]) && $before !== $value) {
+                    $arabic[$value] = $arabic[$before];
+                    unset($arabic[$before]);
+                    $record->aliases_ar = $arabic;
+                    $record->aliases_ar_manual = array_map(fn ($name) => $name === $before ? $value : $name, (array) ($record->aliases_ar_manual ?? [])) ?: null;
+                }
             }
         }
         $record->aliases = $names ?: null;

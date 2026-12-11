@@ -51,13 +51,30 @@ class FieldSuggestion extends Model
     }
 
     /**
-     * Without the corrections of a name's form in another language (LocalForms, step 14.657): such a one changed
-     * nothing a page of this language shows, and is listed on the pages of its own language.
+     * Without the corrections of a name's form in another language (LocalForms, steps 14.657, 14.658): such a one
+     * changed nothing a page of this language shows, and is listed on the pages of the languages it changed.
      */
     public function scopeOfThisLanguage($query)
     {
-        return $query->where(fn ($q) => $q->whereNull('locale')->orWhere('locale', app()->getLocale())
-            ->orWhereRaw("JSON_VALUE(resolution, '$.forms[0]') IS NULL"));
+        return $query->where(fn ($q) => $q->whereRaw("JSON_VALUE(resolution, '$.forms[0]') IS NULL")
+            ->orWhereRaw("JSON_SEARCH(resolution, 'one', ?, NULL, '$.forms') IS NOT NULL", [app()->getLocale()]));
+    }
+
+    /**
+     * A name's value before and after the correction in the language of the page: the form of that language when the
+     * correction changed both, else what the suggestion itself holds.
+     *
+     * @return array{0: ?string, 1: ?string}
+     */
+    public function formsOfThisLanguage(): array
+    {
+        $locale = app()->getLocale();
+        $applied = $this->resolution['applied_forms'] ?? [];
+        if (array_key_exists($locale, $applied) && $locale !== ($this->locale ?: config('locales.default'))) {
+            return [$this->resolution['before_forms'][$locale] ?? null, $applied[$locale]];
+        }
+
+        return [$this->current_value, $this->display_value];
     }
 
     protected function casts(): array

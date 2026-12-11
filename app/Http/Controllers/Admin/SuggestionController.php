@@ -38,6 +38,10 @@ class SuggestionController extends Controller
 
         $query = FieldSuggestion::with(['user', 'reviewer']);
 
+        // the suggestions written on the pages of one language (step 14.658)
+        if (($locale = $request->query('locale')) && isset(\App\Support\Locales::active()[$locale])) {
+            $locale === config('locales.default') ? $query->whereNull('locale') : $query->where('locale', $locale);
+        }
         // Pending ones asked about wait in their own tab until the submitter answers (backlog item 91). The votes of
         // «تصحیح جمعی» wait beside their items in the panel's queues (step 14.417): only the filter of that kind lists them
         $kind = $request->query('kind');
@@ -246,6 +250,9 @@ class SuggestionController extends Controller
             'public_note' => 'nullable|string|max:2000',
             // the transliteration that goes with a title (step 14.286)
             'pair_value' => 'nullable|string|max:600',
+            // a name with a form in each language: which of them change, and the other language's final value
+            'forms' => ['nullable', Rule::in(['own', 'both'])],
+            'other_value' => 'nullable|string|max:20000',
             // the entries whose printed text is taken again at the corrected place (step 13.6)
             'retext' => 'nullable|array',
             'retext.*' => 'integer',
@@ -260,7 +267,10 @@ class SuggestionController extends Controller
         $publicNote = trim($validated['public_note'] ?? '') ?: null;
 
         $previous = $field && $target && $standing === 'adopted'
-            ? FieldSuggestion::adoptedFor($suggestion->suggestable_type, $suggestion->suggestable_id, $suggestion->field_name)->whereKeyNot($suggestion->id)->first()
+            ? FieldSuggestion::adoptedFor($suggestion->suggestable_type, $suggestion->suggestable_id, $suggestion->field_name)->whereKeyNot($suggestion->id)
+                // a name's reading in one language does not stand against its reading in another (step 14.658)
+                ->when(LocalForms::isName($target, $field), fn ($q) => $suggestion->locale ? $q->where('locale', $suggestion->locale) : $q->whereNull('locale'))
+                ->first()
             : null;
         if ($previous && empty($validated['previous_standing'])) {
             return back()->withInput()->withErrors(['previous_standing' => 'وضعیت مقدار منتخب پیشین را تعیین کنید: «قول دیگر» یا «منسوخ».']);
@@ -280,10 +290,20 @@ class SuggestionController extends Controller
 
                 // General reports and retired fields are handled by hand; approving only records the decision.
                 // An alternative reading is kept with its evidence and leaves the record as it is.
-                if ($field && $target && $standing !== 'alternative' && LocalForms::applies($target, $field, $suggestion->locale)) {
-                    // a name's form in the suggestion's language (step 14.657): written alone, the other form stays
-                    $result = LocalForms::write($target, $field, $suggestion->locale, $appliedValue, auth()->id())
-                        + ['resolution' => ['applied' => true, 'forms' => [$suggestion->locale]]];
+                // A name with a form in each language (steps 14.657, 14.658): the suggestion's own form, and the other
+                // language's when the reviewer chose both
+                $before = $field && $target ? LocalForms::snapshot($target) : [];
+                $forms = $field && $target && $standing !== 'alternative'
+                    ? LocalForms::approve($applier, $target, $field, $suggestion->locale, $appliedValue, $validated, auth()->id()) : null;
+                if ($forms) {
+                    $result = $forms;
+                    $result['resolution']['applied'] = true;
+                    $renamed = $result['resolution']['field_name'] ?? null;
+                    unset($result['resolution']['field_name']);
+                    if ($renamed !== null && $renamed !== $suggestion->field_name) {
+                        $result['resolution']['field_was'] = $suggestion->field_name;
+                        $suggestion->field_name = $renamed;
+                    }
                     if ($previous) {
                         $logExtra['demoted'] = ['id' => $previous->id, 'standing' => 'adopted'];
                         $previous->update(['standing' => $validated['previous_standing'], 'superseded_by' => $suggestion->id]);
@@ -319,6 +339,11 @@ class SuggestionController extends Controller
                         $logExtra += self::editAdoptedReading($suggestion->suggestable_type, $suggestion->suggestable_id, $suggestion->field_name, $appliedValue);
                     }
 
+                }
+
+                // the Arabic names a change of the Persian one rewrote are part of it, and go back with it
+                if ($before && $target && ! empty($result['resolution']['applied'])) {
+                    $result = LocalForms::withSnapshot($result, $target->fresh() ?? $target, $before);
                 }
 
                 AuditLog::create([
