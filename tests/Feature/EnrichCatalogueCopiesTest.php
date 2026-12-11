@@ -182,6 +182,24 @@ class EnrichCatalogueCopiesTest extends TestCase
         }
     }
 
+    public function test_the_binding_fills_only_an_empty_column()
+    {
+        // step 14.662: a word read from the catalogue's description of the binding; a catalogue's own binding stays
+        $empty = $this->copy('MS 21', '101');
+        $kept = $this->copy('MS 22', '102', ['binding' => 'تیماج مشکی']);
+        $this->file([
+            $this->line('MS 21', '101', [['type' => 'codicology', 'text' => 'Binding: Red leather binding.', 'lang' => 'en']], ['binding' => 'چرم قرمز']),
+            $this->line('MS 22', '102', [['type' => 'codicology', 'text' => 'Binding: Brown leather.', 'lang' => 'en']], ['binding' => 'چرم قهوه‌ای']),
+        ]);
+        $this->enrich()->expectsOutputToContain('binding: 1')->assertExitCode(0);
+        $this->assertSame('چرم قرمز', Manuscript::find($empty)->binding);
+        $this->assertSame('تیماج مشکی', Manuscript::find($kept)->binding);
+
+        $this->enrich(['--undo' => true])->assertExitCode(0);
+        $this->assertNull(Manuscript::find($empty)->binding);
+        $this->assertSame('تیماج مشکی', Manuscript::find($kept)->binding);
+    }
+
     public function test_a_wrong_line_stops_the_run_before_any_write()
     {
         $id = $this->copy('MS 1', '1');

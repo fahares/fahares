@@ -18622,6 +18622,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تست:** `EnrichCatalogueCopiesTest::test_a_web_address_and_a_printed_page_the_site_holds_are_links`.
 - **تولید:** `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz`، اول با `--dry-run`. باید «copies: 3892» بگوید.
 
+### گام ۱۴.۶۶۲: `binding` در `catalogs:enrich-copies`
+
+- `EnrichCatalogueCopiesCommand::FIELDS` اکنون `binding` (پیش‌فرض null) را هم دارد. مثل `paper`، فقط ستون خالی یا ستونی که خود دستور پر کرده نوشته می‌شود. سند جست‌وجو آن را از `CollectionIndex::fields` می‌گیرد.
+- `binding_term(prose)` در `vhmml/tools/enrich.py`، که `fihrist/enrich.py` هم آن را وارد می‌کند:
+  - فقط جملۀ نخست توصیف خوانده می‌شود. با no، not، lacks، missing، perished، lost، detached، unbound، fragment یا rebacked، خروجی None است.
+  - lacquer واژۀ «روغنی» می‌گیرد.
+  - leather، calf، goatskin و sheepskin واژۀ «چرم» می‌گیرند، و morocco واژۀ «تیماج». رنگ، با دست‌بالا یک واژه فاصله، پیش از جنس آن خوانده می‌شود.
+  - leather spine/back/edges/corners یا half/quarter leather واژۀ «عطف چرم» می‌گیرند، و با مقوا «مقوایی عطف چرم».
+  - cloth، silk و velvet واژۀ «پارچه‌ای» می‌گیرند.
+  - paper/paste boards و cardboard واژۀ «مقوایی» می‌گیرند.
+- `fihrist/enrich.py`: فیلدهای TEI اکنون به فیلدهای پیشین افزوده می‌شوند (`fields.update`)، نه به جای آن‌ها.
+- **داده:** در `vhmml.jsonl.gz` ۸۹ سطر و در `fihrist.jsonl.gz` ۲٬۴۸۸ سطر عوض شد، و تغییر هر دو فقط `fields.binding` است.
+- **تست:** `test_the_binding_fills_only_an_empty_column`.
+- **اجرای تولید (۲۱ آذر ۱۴۰۵، با گام ۱۴.۶۶۱):** پشتیبان `before_step14_661_662_enrich_20261212_0103.sql.gz` (۶۲۵٬۶۶۵٬۷۷۰ بایت، md5 `f47017c2…`، ۹۵ جدول) در `~/backups` سرور.
+  - `--dry-run`: copies ۶٬۴۶۹، notes ۲۶٬۲۹۰، binding ۲٬۵۷۷.
+  - اجرای اصلی ۰۱:۰۸ تا ۰۱:۱۰، با کد خروج ۰. ۵۸۴ مجموعه بازخوانی شد و ۶٬۴۶۹ سند جست‌وجو فرستاده شد.
+  - پس از آن: یادداشت‌های فهرست ۲۲۸٬۹۶۹، یادداشت‌های دارای `<p>` صفر، جلدهای ثبت‌شده ۲٬۵۷۷. `--dry-run` دوم: unchanged ۵۵٬۴۶۳.
+
 ### گام ۱۴.۶۶۳: آزمایش ترجمۀ ماشینی فارسی به عربی
 
 - **نمونه‌ها:** از `fahares_prod` محلی. آزمایش اول: ۳۰ `works.description` و ۲۰ نسخه (`editorial_notes`، `residual_notes`، `ownership_and_seals`، `provenance` در `manuscripts.metadata`)، ۶۷ قطعه، ۱۷٬۹۲۳ نویسه. آزمایش دوم: ۲۰۰ `works.description` با `char_length >= 40`، `order by rand(4217)`، با `primary_title` و `author_name`؛ ۸۸٬۰۱۲ نویسه.
