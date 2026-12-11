@@ -465,6 +465,21 @@ class Manuscript extends Model
         return __('دستخط مؤلف') . ($this->autograph_hedge ? " ({$this->autograph_hedge})" : '');
     }
 
+    /**
+     * The scribe's name as a page shows it (step 14.642, backlog item 138): the linked scribe's name in the page's
+     * language, when `scribe_name` is just that person's name and the relation is already loaded (no query here);
+     * otherwise the record's own text. Only for display: `scribe_name` stays what is stored, indexed and compared.
+     */
+    public function getScribeLabelAttribute(): ?string
+    {
+        if (app()->getLocale() !== config('locales.default') && $this->scribe_id && ! $this->has_other_scribes
+            && $this->relationLoaded('scribe') && $this->scribe && (string) $this->scribe_name === (string) $this->scribe->name) {
+            return $this->scribe->tr('name');
+        }
+
+        return $this->scribe_name;
+    }
+
     public function getScribeDisplayNameAttribute(): string
     {
         if (!empty($this->scribe_name)) {

@@ -59,6 +59,8 @@
             @if($source->library)
                 <p class="text-sm"><a href="{{ route('libraries.show', $source->library) }}" class="text-cinnabar hover:underline">{{ $source->library->display_name }}</a></p>
             @endif
+            {{-- its website, such as an online catalogue's (step 14.644) --}}
+            <x-external-links :record="$source" class="md:justify-start" />
             {{-- a printed catalogue tied to an unprinted one is another book, not a printing of it (step 14.240) --}}
             @if($source->editionOf?->isUnpublished())
                 <p class="text-xs text-muted" data-source-unprinted>{{ __('فهرست چاپی این کتابخانه. شمارۀ جلد و صفحۀ آن با فهرست چاپ‌نشده یکی نیست:') }} <a href="{{ route('sources.show', $source->editionOf->code) }}" class="text-cinnabar hover:underline">{{ $source->editionOf->title }}</a></p>
@@ -256,7 +258,7 @@
                                 <td class="py-2.5 px-3">
                                     <a href="{{ $linked['type'] === 'works' ? route('works.show', $record) : route('manuscripts.show', $record) }}" class="font-semibold hover:text-cinnabar">{{ $work?->primary_title ?? __('بی‌عنوان') }}</a>
                                 </td>
-                                <td class="py-2.5 px-3">{{ $work?->effective_author?->name ?? $work?->effective_author_name ?? '—' }}</td>
+                                <td class="py-2.5 px-3">{{ $work?->effective_author?->tr('name') ?? $work?->effective_author_name ?? '—' }}</td>
                                 @if($linked['type'] === 'manuscripts')
                                     <td class="py-2.5 px-3">{{ $record->libraryRecord?->display_name ?? \App\Support\Vocab::term($record->library) ?? '—' }}@if($record->shelfmark)<span class="text-muted"> · <span dir="ltr">{{ Num::digits($record->shelfmark) }}</span></span>@endif</td>
                                 @endif

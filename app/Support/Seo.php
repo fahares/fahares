@@ -73,7 +73,7 @@ class Seo
         }
         $facts = [];
         if ($manuscript->scribe_name) {
-            $facts[] = __('به خط :scribe', ['scribe' => $manuscript->scribe_name]);
+            $facts[] = __('به خط :scribe', ['scribe' => $manuscript->scribe_label]);
         }
         if ($manuscript->copy_date_hijri_year) {
             $facts[] = __('کتابت :yearق', ['year' => Num::digits($manuscript->copy_date_hijri_year)]);
@@ -99,12 +99,12 @@ class Seo
 
     public static function personTitle(Person $person): string
     {
-        return $person->name.($person->life_span ? ' ('.$person->life_span.')' : '').' | '.__('اعلام و پدیدآوران :site', ['site' => __(self::SITE)]);
+        return $person->tr('name').($person->life_span ? ' ('.$person->life_span.')' : '').' | '.__('اعلام و پدیدآوران :site', ['site' => __(self::SITE)]);
     }
 
     public static function personDescription(Person $person): string
     {
-        $text = $person->name.($person->life_span ? ' ('.$person->life_span.')' : '').'.';
+        $text = $person->tr('name').($person->life_span ? ' ('.$person->life_span.')' : '').'.';
         $counts = [];
         if ($person->works_count > 0) {
             $counts[] = trans_choice(':count اثر', (int) $person->works_count, ['count' => Num::num($person->works_count)]);
@@ -172,7 +172,7 @@ class Seo
                 'author' => ($author = $work->effective_author) ? self::personRef($author) : null,
             ]) : null,
             'creator' => $manuscript->scribe ? self::personRef($manuscript->scribe)
-                : ($manuscript->scribe_name ? ['@type' => 'Person', 'name' => $manuscript->scribe_name] : null),
+                : ($manuscript->scribe_name ? ['@type' => 'Person', 'name' => $manuscript->scribe_label] : null),
             'numberOfPages' => $manuscript->pages ?: null,
             'description' => self::manuscriptDescription($manuscript),
             'url' => route('manuscripts.show', $manuscript),
@@ -185,7 +185,7 @@ class Seo
             '@context' => 'https://schema.org',
             '@type' => 'Person',
             '@id' => route('people.show', $person).'#person',
-            'name' => $person->name,
+            'name' => $person->tr('name'),
             'alternateName' => self::list($person->aliases),
             // a Gregorian year is the one date schema.org can read; the Hijri dates stay in the description
             'deathDate' => $person->death_year_gregorian ? (string) $person->death_year_gregorian : null,
@@ -281,7 +281,7 @@ class Seo
 
     private static function personRef(Person $person): array
     {
-        return ['@type' => 'Person', '@id' => route('people.show', $person).'#person', 'name' => $person->name, 'url' => route('people.show', $person)];
+        return ['@type' => 'Person', '@id' => route('people.show', $person).'#person', 'name' => $person->tr('name'), 'url' => route('people.show', $person)];
     }
 
     private static function names($models): ?string

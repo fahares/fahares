@@ -112,7 +112,7 @@
                 <x-contributors :entries="$authorFrom->authorEntries" :others="$authorFrom->has_other_authors" :life="true"
                     link-class="font-bold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition" />
             @elseif($authorFrom->author)
-                <a href="{{ route('people.show', $authorFrom->author) }}" class="font-bold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $authorFrom->author->name }}</a>
+                <a href="{{ route('people.show', $authorFrom->author) }}" class="font-bold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $authorFrom->author->tr('name') }}</a>
                 <x-ui.life :person="$authorFrom->author" />
             @elseif($authorFrom->author_name)
                 <span class="font-bold">{{ $authorFrom->author_name }}</span>
@@ -130,7 +130,7 @@
             <p class="text-sm text-muted" data-falsely-attributed>{{ __('به نادرستی منسوب به') }}
                 @foreach($falselyAttributed as $p)
                     @if($p->person)
-                        <a href="{{ route('people.show', $p->person) }}" class="text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $p->person->name }}</a>
+                        <a href="{{ route('people.show', $p->person) }}" class="text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $p->person->tr('name') }}</a>
                     @else
                         <span class="text-ink">{{ $p->name }}</span>
                     @endif
@@ -562,11 +562,11 @@
                                 </td>
                                 <td class="py-2.5 px-3">
                                     @if($ms->scribe_name)
-                                        {{ $ms->scribe_name }}
+                                        {{ $ms->scribe_label }}
                                         <x-ui.life :person="$ms->scribe" />
                                         @if($ms->is_autograph)<span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 ms-1">({{ __('مؤلف') }}{{ $ms->autograph_hedge ? "، {$ms->autograph_hedge}" : "" }})</span>@endif
                                     @elseif($ms->is_autograph)
-                                        <span class="text-emerald-700 dark:text-emerald-400">{{ $work->effective_author?->name ?? $work->effective_author_name ?? '' }} <span class="text-xs font-semibold">{{ __('(مؤلف)') }}</span></span>
+                                        <span class="text-emerald-700 dark:text-emerald-400">{{ $work->effective_author?->tr('name') ?? $work->effective_author_name ?? '' }} <span class="text-xs font-semibold">{{ __('(مؤلف)') }}</span></span>
                                     @else
                                         <span class="text-muted">{{ __('نامشخص') }}</span>
                                     @endif
@@ -654,7 +654,7 @@
                 @if($work->effective_author || $work->effective_author_name)
                     <div class="flex justify-between items-center">
                         <span class="text-stone-400">{{ __('مؤلف:') }}</span>
-                        <span class="font-bold text-ink truncate max-w-[200px]">{{ $work->effective_author?->name ?? $work->effective_author_name }}</span>
+                        <span class="font-bold text-ink truncate max-w-[200px]">{{ $work->effective_author?->tr('name') ?? $work->effective_author_name }}</span>
                     </div>
                 @endif
                 <div class="flex justify-between items-center pt-1.5 border-t border-stone-200/60 dark:border-stone-700/60">

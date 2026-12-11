@@ -136,7 +136,7 @@ class PrintedPage
                 $record instanceof \App\Models\Library => [route('libraries.show', $record), __('کتابخانۀ :name، :city', ['name' => $record->tr('name'), 'city' => Vocab::term($record->city)]), 'library'],
                 $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => Num::digits($record->shelfmark)]) . ' ' . ($record->libraryRecord?->tr('name') ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
                 $record instanceof \App\Models\SourcePage => [$record->url(), Num::digits(($record->volume->source->short_name ?: $record->volume->source->title) . '، ' . __('ج') . ' ' . $record->volume->volume_number . '، ' . __('ص') . ' ' . $record->page), 'page'],
-                $record !== null => [route('people.show', $record), $record->name, 'person-guess'],
+                $record !== null => [route('people.show', $record), $record->tr('name'), 'person-guess'],
                 default => null,
             };
         };
@@ -190,7 +190,7 @@ class PrintedPage
             }
             $person = $people->first();
             if (self::names($person, $m[1])) {
-                $authors[$block['item']->id] = ['name' => trim($m[1]), 'url' => route('people.show', $person), 'title' => $person->name];
+                $authors[$block['item']->id] = ['name' => trim($m[1]), 'url' => route('people.show', $person), 'title' => $person->tr('name')];
             }
         }
 
@@ -729,7 +729,7 @@ class PrintedPage
                 // line names him as authors() reads al-Dhari'a's mark; the name alone is linked
                 $people = $e->citable->work ? collect([$e->citable->work->author, ...($e->citable->work->authors ?? [])])->filter()->unique('id') : collect();
                 if ($people->count() === 1 && ($found = self::authorSpan((string) $e->entry_text, $people->first()))) {
-                    $wanted[] = [$found[0], route('people.show', $people->first()), 'person', $people->first()->name, $e->id,
+                    $wanted[] = [$found[0], route('people.show', $people->first()), 'person', $people->first()->tr('name'), $e->id,
                         'work' => $e->citable->work_id, 'span' => [$found[1], $found[2]]];
                 }
             } else {
@@ -740,7 +740,7 @@ class PrintedPage
                     $line = $person->name ? collect($lines)->first(fn ($l) => str_starts_with($l, $person->name)) : null;
                     if ($line) {
                         // the same author's line under another work is that work's: claimed once for each
-                        $wanted[] = [$line, route('people.show', $person), 'person', $person->name, $e->id, 'work' => $e->citable->id];
+                        $wanted[] = [$line, route('people.show', $person), 'person', $person->tr('name'), $e->id, 'work' => $e->citable->id];
                     }
                 }
             }

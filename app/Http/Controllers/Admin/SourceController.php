@@ -14,6 +14,7 @@ use App\Sources\SourceMerger;
 use App\Sources\SourceRegistrar;
 use App\Sources\VolumeEditor;
 use App\Support\EntryColumns;
+use App\Support\ExternalLinks;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -176,7 +177,9 @@ class SourceController extends Controller
 
     public function update(Request $request, Source $source)
     {
-        $validated = $request->validate([
+        // the external links (step 14.644): their rows trimmed and an empty row dropped before the rules
+        $request->merge(['links' => ExternalLinks::rows($request->input('links'))]);
+        $validated = $request->validate(ExternalLinks::rules(Source::class, 'links') + [
             'title' => 'required|string|max:500',
             'short_name' => 'nullable|string|max:255',
             'kind' => ['required', Rule::in(array_keys(Source::KIND_LABELS))],
@@ -190,7 +193,11 @@ class SourceController extends Controller
             'publication_year' => 'nullable|string|max:50',
             // the language the source is written in (App\Support\DataLang, step 14.604)
             'language' => ['sometimes', Rule::in(array_keys(\App\Support\DataLang::LANGUAGES))],
-        ]);
+        ], ExternalLinks::messages('links'));
+        unset($validated['links']);
+        if ($request->boolean('links_sent')) {
+            $validated['links'] = ExternalLinks::normalize($request->input('links') ?: null);
+        }
         $validated['title'] = trim(preg_replace('/\s+/u', ' ', $validated['title']));
         $validated['short_name'] = filled($validated['short_name'] ?? null) ? trim($validated['short_name']) : null;
         // the imprint changes only as far as the form sent it

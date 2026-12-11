@@ -393,6 +393,8 @@ return [
                     'name',
                     'normalized_name',
                     'aliases',
+                    // The Arabic spelling of the name and of the other names (step 14.642)
+                    'name_ar',
                     'transliteration',
                 ],
                 'pagination' => [

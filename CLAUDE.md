@@ -51,7 +51,14 @@ until it is whole.
   script list kept as a string as `Vocab::term($word)` / `Vocab::terms($list)`. The Arabic drafts are in
   `lang/ar/vocab.php` by the Persian word; a name written in the panel (`admin/translations`) stands above them. Only
   what is shown changes: addresses, filter values, index fields and stored text keep the Persian word.
-- Data (titles, names, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
+- A person's name is data that is shown in Arabic spelling on an Arabic page (step 14.642): print it as
+  `$person->tr('name')` and one of the other names as `$person->trAlias($alias)`; `$work->author_label` and
+  `$manuscript->scribe_label` already do for a linked person. The Arabic name is in `people.name_ar`, with its source
+  in `name_ar_source` (`rule`, `model`, `manual`), and the Arabic of the other names in `aliases_ar`. A name written in
+  the panel's person form is `manual`, and no draft replaces it (`people:arabic-names`). Only what is shown changes:
+  addresses, comparisons, index fields, exports and stored text keep `name`, and the Persian name is never rewritten.
+  It is a change of spelling, not a translation (`docs/plans/i18n-glossary.md`).
+- Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the
   source's (`sources.language`, set in the panel's source form), never a guess from the text.
