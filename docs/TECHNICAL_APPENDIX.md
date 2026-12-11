@@ -18505,6 +18505,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نام‌های کوتاه: `hercegovina` تا `melki`.
 - **شمارها:** ۲٬۳۱۷ نسخه. آثار از ۹۴٬۰۱۴ به ۹۴٬۷۵۴ و کتابخانه‌ها از ۵۰۶ به ۵۴۰ رسید.
 - **تولید:** پس از `tawaty`، به ترتیب build.sh.
+- **اجرای تولید (۲۰ آذر ۱۴۰۵، پس از انتشار 49aef6ed):**
+  - **پشتیبان کامل:** روی fahares-server، `~/backups/before_step14_652_vhmml_church_20261211_2026.sql.gz`، ۴۸۶٬۵۳۹٬۰۸۶ بایت، md5 `38dfad755b0b1b82747e468ae3958f29`. `gzip -t` درست بود، «Database: default» و «Dump completed» را داشت و ۹۵ جدول در آن بود. پشتیبان روی سرور ماند.
+  - **ورود:** md5 هر ۳۴ پرونده در `/app` با پروندۀ محلی یکی بود. هر پرونده نخست با `--dry-run` و سپس بی آن، با `prod-run`، از ۲۰:۲۹ تا ۲۱:۱۴ وارد شد.
+  - ssh پنج بار بسته شد (exit 255). پس از پایان PHP در تولید، کار از همان پرونده از سر گرفته شد.
+  - **وارسی:** اجرای خشک دوبارۀ همه «0 copies made». آثار ۹۴٬۷۵۴، کتابخانه‌ها ۵۴۰، نسخه‌ها ۳۸۲٬۸۲۵ و نسخه‌های vHMML ۳۶٬۲۱۷. `/tmp` ظرف پاک بود.
 
 ### گام ۱۴.۶۵۳: حرف جرّ چسبان پیش از نام در ترجمۀ عربی
 
@@ -18548,10 +18553,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - از `metadata.fihrist` پرونده‌های داده: `provenance`، `acquisition`، `condition`، `decoration`، `foliation`، `binding`، `notes`، `bibliography` و `source`.
   - از TEI: `colophon`، فقط از قلمِ خود نسخه. ترتیب قلم‌ها و مجموعه‌های `--parents` از `build.sh` خوانده می‌شود، و مجموعه‌ای که `parse_tei.py` نخوانده فقط وقتی یک قلم دارد. نیز `additions` (`annex`)، `collation`، `catchwords`، `support`/`material` (پوست) و `origPlace` (اگر در فهرست جای‌های vHMML باشد به `copy_place`، وگرنه یادداشت).
   - کد سه‌حرفی چسبیده به آغاز ارجاع‌های مجموعۀ میناسیان پاک می‌شود («FAWFerdowsi»).
+- **تصویر نسخه:** `fields.images`، نشانی‌ای با `https://`، به `metadata.<catalogue>.images` می‌رود (و `--undo` آن را برمی‌دارد).
+  - `Manuscript::onlineRecord()['images']` آن را می‌دهد. `manuscripts/show` دکمۀ `data-online-images` را نشان می‌دهد، وقتی یادداشت پژوهشیِ تصویر نیست.
+  - vHMML: `viewableOnline` به نشانی رکورد.
+  - Fihrist: نخستین `ref` به `cudl…/view/MS-`، `digital.bodleian…/objects/`، `digital.info.soas…/<شماره>` یا `digitalcollections.manchester…/view/MS-`.
+  - `altIdentifier` به یادداشت `cataloguer` با برچسب Former shelfmark، Catalogue number، Other part یا Other shelfmark می‌رود. ARK کتابخانۀ بریتانیا و شمارۀ دستگاهش (`0\d\d-\d{9}`) نمی‌آیند.
 - **تست‌ها:** `EnrichCatalogueCopiesTest`، با چهار آزمون.
 - **تولید:** پس از انتشار، با پشتیبان و `prod-run`، این دو دستور به ترتیب:
   - `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz --dry-run`
   - و سپس همان، بی `--dry-run`.
+- **اجرای تولید (۲۰ آذر ۱۴۰۵):** پشتیبان `before_step14_655_enrich_20261211_2125.sql.gz` (۴۸۷٬۵۸۴٬۷۲۰ بایت، md5 `4aba5c19…`، ۹۵ جدول) در `~/backups` سرور.
+  - `--dry-run`: ۵۵٬۴۶۳ نسخه، ۲۲۸٬۹۶۹ یادداشت، ۲۷٬۳۲۵ تصویر، ۴ «another record».
+  - اجرای اصلی ۲۱:۲۸ تا حدود ۲۲:۳۸. ssh در ۲۱:۳۱ با کد ۲۵۵ برید. فرایند در کانتینر ادامه یافت و پوستۀ پیرامونش گزارش را پاک کرد.
+  - پس از آن: `manuscript_notes` با `typed_by=catalogue` ۲۲۸٬۹۶۹، نسخه‌های `metadata.enriched` ۵۵٬۴۶۳. `--dry-run` دوم: unchanged ۵۵٬۴۶۳. سند Meilisearch نسخۀ ۳۳۵۳۲۰ `copy_place` «لاهور» دارد.
 
 ### گام ۱۴.۶۵۶: فرمان `editorial:arabic`
 
