@@ -18610,3 +18610,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `field-approve.blade.php`: `$draft` برای `alias_{md5}`ی که نام فارسی‌اش در `aliases_ar_manual` نیست هم ساخته می‌شود (`Rules::draft`). با `$draft`، بند `data-draft-follows` جای `data-likeness` می‌آید.
 - `suggest/field.blade.php`: شمار در `trans_choice(':count قول')` با `Num::num`. `bookmark.blade.php`: `Bookmark::STATUSES` پیش از رفتن به Alpine با `__()` ترجمه می‌شود (کلید وضعیت همان می‌ماند).
 - وارسی مرورگر: پنجرۀ `confirm()` فرم تأیید در مرورگر درون‌برنامه‌ای «لغو» می‌گیرد؛ برای آزمودن باید `window.confirm` موقتاً جایگزین شود. تغییر نام شخص در پایگاه محلی `works.author_name` را هم عوض می‌کند (۲۲۵ اثر برای شخص ۱۰۳۵): پس از وارسی باید برگردانده شود.
+
+### گام ۱۴.۶۶۱: `CatalogueNoteText`، پیوند در یادداشت‌های فهرست برخط
+
+- **`app/Support/CatalogueNoteText::html($text, $ltr)`:** HTML یادداشتی با `typed_by=catalogue`؛ در `manuscripts/show` به جای چاپ ساده.
+  - همۀ متن escape می‌شود. رقم‌ها در یادداشت راست‌به‌چپ رقم صفحه‌اند (`Num::digits`)، و نشانی وب رقم خودش را نگه می‌دارد.
+  - نشانی `https?://…` (بی نقطه یا ویرگول پایانی) پیوند `target="_blank" rel="noopener nofollow" dir="ltr"` می‌شود.
+  - کل یادداشت به صورت `الذریعه <جلد>/<صفحه>` یا `فهرستواره دست‌نوشته‌های ایران - دنا <جلد>/<صفحه>` به `source-pages.show` پیوند می‌خورد. شرطش این است که جلد در `source_pages` متن داشته باشد و صفحه میان `page_first` و `page_last` باشد. جلدها یک بار در هر درخواست خوانده می‌شوند (`forget()` برای آزمون‌ها).
+- **`vhmml/tools/enrich.py`:** `externalBibliographyUrls[].linkText` بی برچسب HTML و با `html.unescape`، و پیش از نشانی یک دونقطه.
+- **داده:** `database/data/catalogue_enrichment/vhmml.jsonl.gz` از نو ساخته شد؛ ۳٬۸۹۲ سطر عوض شد.
+- **تست:** `EnrichCatalogueCopiesTest::test_a_web_address_and_a_printed_page_the_site_holds_are_links`.
+- **تولید:** `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz`، اول با `--dry-run`. باید «copies: 3892» بگوید.
