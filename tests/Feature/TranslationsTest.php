@@ -309,4 +309,24 @@ class TranslationsTest extends TestCase
             $this->get('/ar' . $path)->assertOk()->assertSee('>' . $arabic . '</h1>', false)->assertDontSee('>' . $persian . '</h1>', false);
         }
     }
+
+    /**
+     * Step 14.653: a joined preposition (لـ، بـ، كـ) stands only before a number. Before a name it prints «لـالشريف» where
+     * Arabic writes «للشريف», so a sentence with a name takes a word of its own («تأليف :author», «عند :first»).
+     */
+    public function test_arabic_joins_a_preposition_only_to_a_number(): void
+    {
+        $numbers = ['n', 'count', 'total', 'people', 'works', 'copies', 'names'];
+        $bad = [];
+        foreach (json_decode(file_get_contents(lang_path('ar.json')), true) as $key => $value) {
+            preg_match_all('/(?<![\x{0600}-\x{06FF}])(?:ال|[لبك])ـ:([a-z_]+)/u', $value, $m);
+            foreach ($m[1] as $name) {
+                if (! in_array($name, $numbers, true)) {
+                    $bad[] = "{$key} → :{$name}";
+                }
+            }
+        }
+
+        $this->assertSame([], $bad, 'A joined preposition before a placeholder that is not a number');
+    }
 }
