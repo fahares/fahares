@@ -18490,3 +18490,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - md5: `fe738d89169711b9db8246bdd93457ef`
     - بررسی‌ها: `gzip -t` درست، «Dump completed» و ۹۵ جدول.
   - **شمارها:** `Work` ۹۴٬۰۱۴، `Library` ۵۰۶ و `Manuscript` ۳۸۰٬۵۰۸.
+
+### گام ۱۴.۶۵۲: vHMML، کتابخانه‌های کلیسا و دیر
+- **`tools/build_import.py`:** `SCOPE[name] = 'church'` و `in_church(row, d)`.
+  - **می‌آید:** هر قلمی که genre اسلامی دارد، جز قرآن.
+  - **می‌آید، اگر genre مسیحی ندارد:**
+    - مؤلفش در `muslim_authors` یا عنوان یکسانش در `islamic_titles` از `tools/church-scope.json` است.
+    - یا genre علمی (`SCHOLARLY_GENRES`)، مؤلف نامدار و زبان از `ISLAMIC_LANGUAGES` دارد، بی زبانی از `OTHER_LANGUAGES` (سریانی، گرشونی، یونانی، لاتین و…).
+  - **بقیه:** فقط با `existing` و روشی جز `title_only` و `title_site_no_author` می‌آیند.
+- **`tools/church-scope.json`:**
+  - `muslim_authors` (۱٬۷۹۱): مؤلفان قلم‌های مالی و قلم‌های با genre اسلامی در همۀ vHMML، بی انطون شهوان.
+  - `islamic_titles`: عنوان‌های یکسان همان قلم‌ها که در هیچ قلم مسیحی نیامده‌اند.
+- **کتابخانه‌ها:** repositories 1375، 489، 199، 222، 509، 259، 1372، 1050، 183، 233، 1142، 497، 691، 390، 143، 672، 642، 311، 200، 1868، 1564، 310، 670، 740، 1136، 255، 205، 210، 202، 227، 629، 508، 123 و 1149، به همین ترتیب.
+  - نام‌های کوتاه: `hercegovina` تا `melki`.
+- **شمارها:** ۲٬۳۱۷ نسخه. آثار از ۹۴٬۰۱۴ به ۹۴٬۷۵۴ و کتابخانه‌ها از ۵۰۶ به ۵۴۰ رسید.
+- **تولید:** پس از `tawaty`، به ترتیب build.sh.

@@ -1,0 +1,3536 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "tr-mardin-church-of-forty-martyrs",
+  "name": "کلیسای چهل شهید",
+  "city": "ماردین",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ کلیسای چهل شهید، ماردین"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 540",
+   "pages": 66,
+   "range": "1–65",
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "1894م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/124815",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 124815,
+    "url": "https://w3id.org/vhmml/readingRoom/view/124815",
+    "shelfmark": "MS 540",
+    "project": "CFMM 00540",
+    "title": "Nuqṭat al-dāʼirah",
+    "title_ns": "نقطة الدائرة في مختصر علم العروض والقافية",
+    "alternate_titles": [
+     "Treatise on poetic meter"
+    ],
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_ns": "يازجي، ناصيف",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يازجي، ناصيف",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     }
+    ],
+    "languages": [
+     "Arabic Garshuni"
+    ],
+    "location": "pages 1-65",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh, Serṭā",
+    "year": 1894,
+    "part_notes": "<p>Date on page 65</p>",
+    "acknowledgments": "Initial metadata by Adam McCollum"
+   },
+   "work": {
+    "slug": "nuqtat-id-daira-mujaz-un-fi-ilm-il-aru-wa-l-qawafi-v33-1606",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "MS 233",
+   "folios": 188,
+   "range": "1ر تا 188ر",
+   "lines": 17,
+   "script_names": "رقعه",
+   "copy_date_raw": "1938م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/137386",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 137386,
+    "url": "https://w3id.org/vhmml/readingRoom/view/137386",
+    "shelfmark": "MS 233",
+    "project": "CFMM 00233",
+    "title": "History of Mardin. Part 1",
+    "title_ns": "تاريخ ماردين",
+    "author": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+    "author_ns": "يوحنا دولباني",
+    "author_viaf": "https://viaf.org/viaf/24505795",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94015237",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا دولباني",
+      "name": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+      "viaf": "https://viaf.org/viaf/24505795",
+      "lc": "https://id.loc.gov/authorities/names/nr94015237"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-188r",
+    "layout": "1 column, 17 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1938,
+    "part_notes": "<p>Date on title page</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Initial metadata by Adam McCollum"
+   },
+   "work": {
+    "title": "تاریخ ماردین",
+    "author_name": "یوحنا دولبانی",
+    "language": "عربی",
+    "transliteration": "history of mardin. part 1",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 234",
+   "folios": 169,
+   "range": "189ر تا 357ر",
+   "lines": 17,
+   "script_names": "رقعه",
+   "copy_date_raw": "1938م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/137387",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 137387,
+    "url": "https://w3id.org/vhmml/readingRoom/view/137387",
+    "shelfmark": "MS 234",
+    "project": "CFMM 00234",
+    "title": "History of Mardin. Part 2",
+    "title_ns": "تاريخ ماردين",
+    "author": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+    "author_ns": "يوحنا دولباني",
+    "author_viaf": "https://viaf.org/viaf/24505795",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94015237",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا دولباني",
+      "name": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+      "viaf": "https://viaf.org/viaf/24505795",
+      "lc": "https://id.loc.gov/authorities/names/nr94015237"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 189r-357r",
+    "layout": "1 column, 17 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1938,
+    "part_notes": "<p>Date on title page</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Initial metadata by Adam McCollum"
+   },
+   "work": {
+    "title": "تاریخ ماردین",
+    "author_name": "یوحنا دولبانی",
+    "language": "عربی",
+    "transliteration": "history of mardin. part 2",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 235",
+   "folios": 174,
+   "range": "358ر تا 532ر",
+   "lines": 17,
+   "script_names": "رقعه",
+   "copy_date_raw": "1938م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/137388",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 137388,
+    "url": "https://w3id.org/vhmml/readingRoom/view/137388",
+    "shelfmark": "MS 235",
+    "project": "CFMM 00235",
+    "title": "History of Mardin. Part 3",
+    "title_ns": "تاريخ ماردين",
+    "author": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+    "author_ns": "يوحنا دولباني",
+    "author_viaf": "https://viaf.org/viaf/24505795",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94015237",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا دولباني",
+      "name": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+      "viaf": "https://viaf.org/viaf/24505795",
+      "lc": "https://id.loc.gov/authorities/names/nr94015237"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 358r-532r",
+    "layout": "1 column, 17 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1938,
+    "part_notes": "<p>Date on title page</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Initial metadata by Adam McCollum"
+   },
+   "work": {
+    "title": "تاریخ ماردین",
+    "author_name": "یوحنا دولبانی",
+    "language": "عربی",
+    "transliteration": "history of mardin. part 3",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 236",
+   "folios": 50,
+   "range": "514ر تا 564ر",
+   "lines": 17,
+   "script_names": "رقعه",
+   "copy_date_raw": "1943م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/137389",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 137389,
+    "url": "https://w3id.org/vhmml/readingRoom/view/137389",
+    "shelfmark": "MS 236",
+    "project": "CFMM 00236",
+    "title": "History of Mardin. Part 4",
+    "title_ns": "تاريخ ماردين",
+    "author": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+    "author_ns": "يوحنا دولباني",
+    "author_viaf": "https://viaf.org/viaf/24505795",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94015237",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا دولباني",
+      "name": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+      "viaf": "https://viaf.org/viaf/24505795",
+      "lc": "https://id.loc.gov/authorities/names/nr94015237"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 514r-564r",
+    "layout": "1 column, 17 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1943,
+    "part_notes": "<p>Date on title page</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Initial metadata by Adam McCollum"
+   },
+   "work": {
+    "title": "تاریخ ماردین",
+    "author_name": "یوحنا دولبانی",
+    "language": "عربی",
+    "transliteration": "history of mardin. part 4",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 237",
+   "folios": 66,
+   "range": "1ر تا 65ر",
+   "lines": 17,
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/137390",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 137390,
+    "url": "https://w3id.org/vhmml/readingRoom/view/137390",
+    "shelfmark": "MS 237",
+    "project": "CFMM 00237",
+    "title": "Historical treatise",
+    "author": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+    "author_viaf": "https://viaf.org/viaf/24505795",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94015237",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+      "viaf": "https://viaf.org/viaf/24505795",
+      "lc": "https://id.loc.gov/authorities/names/nr94015237"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 1r-65r",
+    "layout": "1 column, 17 lines per page",
+    "script": "Ruq‘ah",
+    "part_notes": "<p>Date on title page</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Initial metadata by Adam McCollum"
+   },
+   "work": {
+    "title": "[رساله‌ای تاریخی از فیلوکسینوس یوحنان دولبانی]",
+    "author_name": "Dúlābāʼnī, Pílúksínús Yúḥanān, 1885-1969",
+    "language": "ترکی",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 927",
+   "folios": 615,
+   "lines": 27,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504065",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504065,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504065",
+    "shelfmark": "MS 927",
+    "project": "CFMM 00927",
+    "title": "al-Fawāʼid al-bahīyah",
+    "title_ns": "الفوائد البهية",
+    "alternate_titles": [
+     "Ḥāshiyah ʻalá Anwār al-tanzīl",
+     "Commentary on al-Bayḍāwī's commentary Anwār al-tanzīl"
+    ],
+    "author": "Saʻdī Chalabī, Saʻd Allāh ibn ʻĪsá, -1538 or 1539",
+    "author_ns": "السعدي چلبي، سعد الله بن عيسى",
+    "author_viaf": "https://viaf.org/viaf/76189063",
+    "author_lc": "https://id.loc.gov/authorities/names/nr93025675",
+    "uniform_title": "Saʻdī Chalabī, Saʻd Allāh ibn ʻĪsá, -1538 or 1539. Fawāʼid al-bahīyah",
+    "uniform_title_key": "8588",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "السعدي چلبي، سعد الله بن عيسى",
+      "name": "Saʻdī Chalabī, Saʻd Allāh ibn ʻĪsá, -1538 or 1539",
+      "viaf": "https://viaf.org/viaf/76189063",
+      "lc": "https://id.loc.gov/authorities/names/nr93025675"
+     },
+     {
+      "name": "Bayḍāwī, ʻAbd Allāh ibn ʻUmar, -1286?",
+      "viaf": "https://viaf.org/viaf/44541329",
+      "lc": "https://id.loc.gov/authorities/names/n82085851"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 27 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Colophon, fol. 624v. Copied by محمد</p>",
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "asiyat-u-anwar-it-tanzil-v11-656",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 928",
+   "folios": 327,
+   "lines": 31,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504066",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504066,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504066",
+    "shelfmark": "MS 928",
+    "project": "CFMM 00928",
+    "title": "Fatḥ al-Jawād bi-sharḥ al-Irshād",
+    "title_ns": "فتح الجواد بشرح الإرشاد",
+    "alternate_titles": [
+     "Commentary on Ibn al-Muqrī's abridgement of al-Qazwīnī's treatise al-Ḥāwī al-ṣaghīr",
+     "Commentary on Ibn al-Muqrī's Irshād al-ghāwī"
+    ],
+    "author": "Ibn Ḥajar al-Haythamī, Aḥmad ibn Muḥammad, approximately 1503-approximately 1566",
+    "author_ns": "ابن حجر الهيثمي، أحمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/100387532",
+    "author_lc": "https://id.loc.gov/authorities/names/n82165741",
+    "uniform_title": "Ibn Ḥajar al-Haythamī, Aḥmad ibn Muḥammad, approximately 1503-approximately 1566. Fatḥ al-Jawād bi-sharḥ al-Irshād",
+    "uniform_title_key": "5948",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن حجر الهيثمي، أحمد بن محمد",
+      "name": "Ibn Ḥajar al-Haythamī, Aḥmad ibn Muḥammad, approximately 1503-approximately 1566",
+      "viaf": "https://viaf.org/viaf/100387532",
+      "lc": "https://id.loc.gov/authorities/names/n82165741"
+     },
+     {
+      "name": "Qazwīnī, ʻAbd al-Ghaffār ibn ʻAbd al-Karīm, -1266 or 1267",
+      "viaf": "https://viaf.org/viaf/63856938",
+      "lc": "https://id.loc.gov/authorities/names/nr90015801"
+     },
+     {
+      "type": "Commentator",
+      "name": "Ibn al-Muqrī, Ismāʻīl ibn Abī Bakr, 1354-1433 or 1434",
+      "viaf": "https://viaf.org/viaf/88091445",
+      "lc": "https://id.loc.gov/authorities/names/n89612743"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 31 lines per page",
+    "script": "Nasta‘līq",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "fat-ul-jawad-bi-s-il-irsad-v23-1086",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 929",
+   "folios": 71,
+   "lines": 7,
+   "script_names": "ثلث",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504067",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504067,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504067",
+    "shelfmark": "MS 929",
+    "project": "CFMM 00929",
+    "title": "Kanz al-daqāʼiq",
+    "title_ns": "كنز الدقايق",
+    "alternate_titles": [
+     "Abridged treatise on Ḥanafī law"
+    ],
+    "author": "Nasafī, ʻAbd Allāh ibn Aḥmad, -1310",
+    "author_ns": "نسفي، عبد الله بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/79506400",
+    "author_lc": "https://id.loc.gov/authorities/names/n82144374",
+    "uniform_title": "Nasafī, ʻAbd Allāh ibn Aḥmad, -1310. Kanz al-daqāʼiq",
+    "uniform_title_key": "1632",
+    "uniform_title_viaf": "https://viaf.org/viaf/180649447",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84077370",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نسفي، عبد الله بن أحمد",
+      "name": "Nasafī, ʻAbd Allāh ibn Aḥmad, -1310",
+      "viaf": "https://viaf.org/viaf/79506400",
+      "lc": "https://id.loc.gov/authorities/names/n82144374"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 7 lines per page",
+    "script": "Thuluth",
+    "item_notes": "<p>Title not given on manuscript; excerpts starting with باب المسافر</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "kanz-ud-daqaiq-v26-1414",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 930",
+   "folios": 426,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504068",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504068,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504068",
+    "shelfmark": "MS 930",
+    "project": "CFMM 00930",
+    "title": "Durar al-ḥukkām",
+    "title_ns": "كتاب غرر الاحكام المسمى بدرر الحكام",
+    "alternate_titles": [
+     "Commentary on his own treatise Ghurar al-aḥkām"
+    ],
+    "author": "Khusraw (Hüsrev), Muḥammad, -1480",
+    "author_ns": "خسرو، محمد بن على",
+    "author_viaf": "https://viaf.org/viaf/81983793",
+    "author_lc": "https://id.loc.gov/authorities/names/n88218446",
+    "uniform_title": "Hüsrev, Molla, -1480. Durar al-ḥukkām",
+    "uniform_title_key": "1613",
+    "uniform_title_viaf": "https://viaf.org/viaf/180287682",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88218447",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خسرو، محمد بن على",
+      "name": "Khusraw (Hüsrev), Muḥammad, -1480",
+      "viaf": "https://viaf.org/viaf/81983793",
+      "lc": "https://id.loc.gov/authorities/names/n88218446"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15-21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "durar-ul-ukkam-fi-s-i-gurar-il-akam-v14-1205",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 931",
+   "folios": 250,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "incipit_text": "احمده فی البدایة والنهایة علی الهدایة والوقایة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504069",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504069,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504069",
+    "shelfmark": "MS 931",
+    "project": "CFMM 00931",
+    "title": "al-Iṣlāḥ wa-al-Īḍāḥ",
+    "title_ns": "الاصلاح والايضاح",
+    "alternate_titles": [
+     "Commentary on Burhān al-Sharīʻah's abridgement of al-Marghīnānī's commentary on his own treatise Bidāyat al-mubtadiʼ"
+    ],
+    "author": "Ibn Kamāl Pāshā (Kemalpaşazade), 1468 or 1469-1534",
+    "author_ns": "ابن كمال پاشا",
+    "author_viaf": "https://viaf.org/viaf/266891904",
+    "author_lc": "https://id.loc.gov/authorities/names/n85370452",
+    "uniform_title": "Kemalpaşazade, 1468 or 1469-1534. Iṣlāḥ wa-al-Īḍāḥ",
+    "uniform_title_key": "10668",
+    "uniform_title_viaf": "https://viaf.org/viaf/8486161453847464330000",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن كمال پاشا",
+      "name": "Ibn Kamāl Pāshā (Kemalpaşazade), 1468 or 1469-1534",
+      "viaf": "https://viaf.org/viaf/266891904",
+      "lc": "https://id.loc.gov/authorities/names/n85370452"
+     },
+     {
+      "type": "Editor",
+      "name": "Burhān al-Sharīʻah, Maḥmūd ibn ʻUbayd Allāh, -1274 or 1275",
+      "viaf": "https://viaf.org/viaf/71176167",
+      "lc": "https://id.loc.gov/authorities/names/no2007094991"
+     },
+     {
+      "name": "Marghīnānī, ʻAlī ibn Abī Bakr, -1196 or 1197",
+      "viaf": "https://viaf.org/viaf/284309618",
+      "lc": "https://id.loc.gov/authorities/names/n84145508"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 21-22 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "al-isla-wa-l-izah-v4-192",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 932",
+   "folios": 292,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "1142ق",
+   "incipit_text": "الحمد لله الذی جعل العبادة مفتح السعادة ومطمح السیادة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504070",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504070,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504070",
+    "shelfmark": "MS 932",
+    "project": "CFMM 00932",
+    "title": "Mukhtaṣar Ghunyat al-mutamallī",
+    "title_ns": "مختصر غنية المتملي شرح منية المصلي",
+    "alternate_titles": [
+     "Abridged commentary on al-Kāshgharī's treatise Munyat al-muṣallī"
+    ],
+    "author": "Ḥalabī, Ibrāhīm ibn Muḥammad, -1549 or 1550",
+    "author_ns": "إبراهيم بن محمد بن إبراهيم الحلبي",
+    "author_viaf": "https://viaf.org/viaf/44293423",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90022774",
+    "uniform_title": "Ḥalabī, Ibrāhīm ibn Muḥammad, -1549 or 1550. Mukhtaṣar Ghunyat al-mutamallī",
+    "uniform_title_key": "4388",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "إبراهيم بن محمد بن إبراهيم الحلبي",
+      "name": "Ḥalabī, Ibrāhīm ibn Muḥammad, -1549 or 1550",
+      "viaf": "https://viaf.org/viaf/44293423",
+      "lc": "https://id.loc.gov/authorities/names/nr90022774"
+     },
+     {
+      "name": "Kāshgharī, Sadīd al-Dīn Muḥammad, 1232 or 1233-1305 or 1306",
+      "viaf": "https://viaf.org/viaf/7260461",
+      "lc": "https://id.loc.gov/authorities/names/nr93009196"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "date": "15 Dhū al-Qa‘dah 1142 AH",
+    "year": 1730,
+    "part_notes": "<p>Copied by عمر الامدي; Colophon on fol. 292v</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "gunyat-ul-mutamalli-mustamli-fi-s-i-munyat-il-musalli-v23-777",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 933",
+   "pages": 356,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504071",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504071,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504071",
+    "shelfmark": "MS 933",
+    "project": "CFMM 00933",
+    "title": "Dalāʼil al-nubūwah wa-maʻrifat aḥwāl ṣāḥib al-šarīʻah",
+    "title_ns": "دلائل النبوة ومعرفة أحوال صاحب الشريعة الشريفة",
+    "author": "Bayhaqī, Aḥmad ibn al-Ḥusayn, 994-1066",
+    "author_ns": "البيهقي، أحمد بن الحسين",
+    "author_viaf": "https://viaf.org/viaf/90073848",
+    "author_lc": "https://id.loc.gov/authorities/names/n84182370",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "البيهقي، أحمد بن الحسين",
+      "name": "Bayhaqī, Aḥmad ibn al-Ḥusayn, 994-1066",
+      "viaf": "https://viaf.org/viaf/90073848",
+      "lc": "https://id.loc.gov/authorities/names/n84182370"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17-25 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "دلائل-النبوة-110098",
+    "method": "words_author",
+    "via_record": "vhmml:682852"
+   }
+  },
+  {
+   "shelfmark": "MS 934",
+   "folios": 76,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "incipit_text": "الحمد لله الذی عم البلاد بنعمته وارفاده وخص العباد بهدایته وارشاده",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504072",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504072,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504072",
+    "shelfmark": "MS 934",
+    "project": "CFMM 00934",
+    "title": "al-Muqaddimah",
+    "title_ns": "كتاب غزنوي",
+    "alternate_titles": [
+     "Introduction to Ḥanafī law"
+    ],
+    "author": "Ghaznawī, Aḥmad, -1196 or 1197",
+    "author_ns": "غزنوي، أحمد",
+    "author_viaf": "https://viaf.org/viaf/19231307",
+    "author_lc": "https://id.loc.gov/authorities/names/no00088056",
+    "uniform_title": "Ghaznawī, Aḥmad, -1196 or 1197. Muqaddimah",
+    "uniform_title_key": "5942",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "غزنوي، أحمد",
+      "name": "Ghaznawī, Aḥmad, -1196 or 1197",
+      "viaf": "https://viaf.org/viaf/19231307",
+      "lc": "https://id.loc.gov/authorities/names/no00088056"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "al-muqaddamat-ul-gaznawiya-fi-furu-il-anafiya-v31-580",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 935",
+   "folios": 323,
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "1006ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504073",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504073,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504073",
+    "shelfmark": "MS 935",
+    "project": "CFMM 00935",
+    "title": "Tuḥfat al-muḥtāj li-sharḥ al-Minhāj",
+    "title_ns": "تحفة المحتاج لشرح المنهاج",
+    "alternate_titles": [
+     "Commentary on al-Nawawī's treatise Minhāj al-ṭālibīn"
+    ],
+    "author": "Ibn Ḥajar al-Haythamī, Aḥmad ibn Muḥammad, approximately 1503-approximately 1566",
+    "author_viaf": "https://viaf.org/viaf/100387532",
+    "author_lc": "https://id.loc.gov/authorities/names/n82165741",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Ibn Ḥajar al-Haythamī, Aḥmad ibn Muḥammad, approximately 1503-approximately 1566",
+      "viaf": "https://viaf.org/viaf/100387532",
+      "lc": "https://id.loc.gov/authorities/names/n82165741"
+     },
+     {
+      "name": "Nawawī, Yaḥyá ibn Sharaf, 1233-1277",
+      "viaf": "https://viaf.org/viaf/90059668",
+      "lc": "https://id.loc.gov/authorities/names/n82009538"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "date": "18 Dhū al-Ḥijjah 1006 AH",
+    "year": 1598,
+    "item_notes": "<p>Part 3 of 4</p>",
+    "part_notes": "<p>Copied by يوسف ابن سلامه الصفوري; Colophon on fol. 337r</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "tufat-ul-mutaj-li-s-il-minhaj-v7-966",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "MS 936",
+   "pages": 419,
+   "script_names": "نسخ",
+   "copy_date_raw": "1011ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504074",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504074,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504074",
+    "shelfmark": "MS 936",
+    "project": "CFMM 00936",
+    "title": "al-Mukhtaṣar",
+    "title_ns": "مختصر",
+    "alternate_titles": [
+     "Treatise on Ḥanafī law"
+    ],
+    "author": "Qudūrī, Aḥmad ibn Muḥammad, 972 or 973-1037",
+    "author_ns": "قدوري، أحمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/49466676",
+    "author_lc": "https://id.loc.gov/authorities/names/n85098183",
+    "uniform_title": "Qudūrī, Aḥmad ibn Muḥammad, 972 or 973-1037. Mukhtaṣar",
+    "uniform_title_key": "2523",
+    "uniform_title_viaf": "https://viaf.org/viaf/308556823",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قدوري، أحمد بن محمد",
+      "name": "Qudūrī, Aḥmad ibn Muḥammad, 972 or 973-1037",
+      "viaf": "https://viaf.org/viaf/49466676",
+      "lc": "https://id.loc.gov/authorities/names/n85098183"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 13-15 lines per page",
+    "script": "Naskh",
+    "date": "1011 AH",
+    "year": 1602,
+    "part_notes": "<p>Copied by محمد بن فضل; Colophon on page 419</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "muxtasar-ul-quduri-fi-furu-il-anafiyya-v28-1233",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 937/3",
+   "pages": 271,
+   "range": "201–222",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504075",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504075,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504075",
+    "shelfmark": "MS 937",
+    "project": "CFMM 00937",
+    "title": "Kitāb al-ikhtiyārāt ʻalá al-buyūt al-ithnay ʻashar",
+    "title_ns": "كتاب الاختيارات",
+    "alternate_titles": [
+     "Book of elections according to the twelve houses"
+    ],
+    "author": "Sahl ibn Bishr, active 822-850",
+    "author_ns": "الطبري",
+    "author_viaf": "https://viaf.org/viaf/10004143",
+    "author_lc": "https://id.loc.gov/authorities/names/n2021008067",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الطبري",
+      "name": "Sahl ibn Bishr, active 822-850",
+      "viaf": "https://viaf.org/viaf/10004143",
+      "lc": "https://id.loc.gov/authorities/names/n2021008067"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 201-222",
+    "layout": "1 column, 20 lines per page, pages 1-251; 2 columns, 20 lines per page, pages 253-271",
+    "script": "Naskh",
+    "item_notes": "<p>Astrological treatise</p>",
+    "notes": "<p>Words of the philosophers and unidentified text on rear flyleaves</p>",
+    "genres": [
+     "Scientific works"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "title": "کتاب الاختیارات",
+    "author_name": "الطبری",
+    "language": "عربی",
+    "transliteration": "kitāb-ul ixtiyārāt ‘alá-il buyūt-il iṯnay ‘ašar",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 938",
+   "pages": 284,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504076",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504076,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504076",
+    "shelfmark": "MS 938",
+    "project": "CFMM 00938",
+    "title": "Kitāb al-majālis",
+    "title_ns": "كتاب المجالس",
+    "alternate_titles": [
+     "Hadith anthology and commentary"
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Note dated 1168 AH / 1754 CE, page 15</p>",
+    "genres": [
+     "Hadith"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "کتاب-مجالس-99052",
+    "method": "title_only",
+    "via_record": "vhmml:139566"
+   }
+  },
+  {
+   "shelfmark": "MS 939/1",
+   "pages": 334,
+   "range": "4–176",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "928ق",
+   "incipit_text": "قال المولی الشیخ الامام سراج الملة والدین محمد بن عبد الرشید السجاوندی نور الله مرقده بعدما تیمن بالبسملة الحمد لله حمد الشاکرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504077",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504077,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504077",
+    "shelfmark": "MS 939",
+    "project": "CFMM 00939",
+    "title": "Sharḥ al-Sirājīyah",
+    "title_ns": "شرح السراجية في علم الفرائض",
+    "alternate_titles": [
+     "Commentary on al-Sajāwandī's treatise al-Farāʼiḍ al-Sirājīyah"
+    ],
+    "author": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+    "author_ns": "الجرجاني، علي بن محمد، السيد الشريف",
+    "author_viaf": "https://viaf.org/viaf/19930855",
+    "author_lc": "https://id.loc.gov/authorities/names/n88286025",
+    "uniform_title": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413. Sharḥ al-Sirājīyah",
+    "uniform_title_key": "5796",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجرجاني، علي بن محمد، السيد الشريف",
+      "name": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+      "viaf": "https://viaf.org/viaf/19930855",
+      "lc": "https://id.loc.gov/authorities/names/n88286025"
+     },
+     {
+      "name": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century",
+      "viaf": "https://viaf.org/viaf/90062915",
+      "lc": "https://id.loc.gov/authorities/names/n85210805"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 4-176",
+    "layout": "1 column, 15 lines per page, pages 9-144; 1 column, 17 lines per page, pages 145-334",
+    "script": "Nasta‘līq",
+    "date": "21 Dhū al-Qa‘dah 928 AH",
+    "year": 1522,
+    "part_notes": "<p>Copied by امير بن مراد بن مرسال; Colophon on page 176</p>",
+    "genres": [
+     "Commentaries",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "s-ul-farai-is-sajawandi-v20-364",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 940",
+   "folios": 48,
+   "lines": 11,
+   "script_names": "نسخ و نستعلیق",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504078",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504078,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504078",
+    "shelfmark": "MS 940",
+    "project": "CFMM 00940",
+    "title": "al-Sabʻīyāt fī mawāʻiẓ al-barīyāt",
+    "title_ns": "السبعيات في مواعظ البريات",
+    "alternate_titles": [
+     "Theological discourses for the seven days of the week"
+    ],
+    "author": "ʻAyn al-Quḍāh, Muḥammad ibn ʻAbd al-Raḥmān, active 16th century",
+    "author_ns": "عين القضاة، محمد بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/1248146997279018891528",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92016652",
+    "uniform_title": "ʻAyn al-Quḍāh, Muḥammad ibn ʻAbd al-Raḥmān, active 16th century. Sabʻīyāt fī mawāʻiẓ al-barīyāt",
+    "uniform_title_key": "4491",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عين القضاة، محمد بن عبد الرحمن",
+      "name": "ʻAyn al-Quḍāh, Muḥammad ibn ʻAbd al-Raḥmān, active 16th century",
+      "viaf": "https://viaf.org/viaf/1248146997279018891528",
+      "lc": "https://id.loc.gov/authorities/names/nr92016652"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh, Nasta‘līq",
+    "part_notes": "<p>Written by two different hands</p>",
+    "genres": [
+     "Tafsīr"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "as-sbiyat-fi-mawaiz-il-bariyat-v17-1453",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 941",
+   "folios": 68,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504079",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504079,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504079",
+    "shelfmark": "MS 941",
+    "project": "CFMM 00941",
+    "title": "Munyat al-muṣallī wa-ghunyat al-mubtadiʼ",
+    "title_ns": "منية المصلي وغنية المبتدئ",
+    "alternate_titles": [
+     "Treatise on prayer"
+    ],
+    "author": "Kāshgharī, Sadīd al-Dīn Muḥammad, 1232 or 1233-1305 or 1306",
+    "author_ns": "الكاشغاري، سديد الدين محمد",
+    "author_viaf": "https://viaf.org/viaf/7260461",
+    "author_lc": "https://id.loc.gov/authorities/names/nr93009196",
+    "uniform_title": "Kāshgharī, Sadīd al-Dīn, active 13th century? Munyat al-muṣallī wa-ghunyat al-mubtadiʼ",
+    "uniform_title_key": "2525",
+    "uniform_title_viaf": "https://viaf.org/viaf/180758826",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n98950789",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الكاشغاري، سديد الدين محمد",
+      "name": "Kāshgharī, Sadīd al-Dīn Muḥammad, 1232 or 1233-1305 or 1306",
+      "viaf": "https://viaf.org/viaf/7260461",
+      "lc": "https://id.loc.gov/authorities/names/nr93009196"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Prayers"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "munyat-ul-musalli-wa-gunyat-ul-mubtadi-v32-572",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 944/1",
+   "pages": 198,
+   "range": "2–47",
+   "lines": 24,
+   "script_names": "رقعه",
+   "copy_date_raw": "1040ق",
+   "incipit_text": "الحمد لله الذی خلق الانسان وعلمه البیان وجعله ذریعة الی معرفة دقائق القران",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504082",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504082,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504082",
+    "shelfmark": "MS 944",
+    "project": "CFMM 00944",
+    "title": "Ḥāshiyah ʻalá Sharḥ al-Samarqandīyah",
+    "title_ns": "حواشي على الشرح المنسوب الى عصام الدين إبراهيم على رسالة الاستعارة للمولى المحقق والجبر المدقق أبو القاسم الليثي السمرقندي",
+    "alternate_titles": [
+     "Commentary on ʻIṣām al-Asfarāyīnī's commentary on al-Samarqandī's treatise al-Risālah al-Samarqandīyah"
+    ],
+    "author": "Zībārī, Ḥasan ibn Muḥammad",
+    "author_ns": "حسن بن محمد الزيباري",
+    "author_viaf": "https://viaf.org/viaf/68813170",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94029053",
+    "uniform_title": "Zībārī, Ḥasan ibn Muḥammad. Ḥāshiyah ʻalá Sharḥ al-Samarqandīyah",
+    "uniform_title_key": "5881",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حسن بن محمد الزيباري",
+      "name": "Zībārī, Ḥasan ibn Muḥammad",
+      "viaf": "https://viaf.org/viaf/68813170",
+      "lc": "https://id.loc.gov/authorities/names/nr94029053"
+     },
+     {
+      "type": "Commentator",
+      "name": "ʻIṣām al-Asfarāyīnī, Ibrāhīm ibn Muḥammad, 1468 or 1469-1538 or 1539",
+      "viaf": "https://viaf.org/viaf/30700258",
+      "lc": "https://id.loc.gov/authorities/names/nr92026295"
+     },
+     {
+      "name": "Samarqandī, Abū al-Qāsim ibn Abī Bakr, active 15th century",
+      "viaf": "https://viaf.org/viaf/107839179",
+      "lc": "https://id.loc.gov/authorities/names/nr92038115"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-47",
+    "layout": "1 column, 24 lines per page",
+    "script": "Ruq‘ah",
+    "date": "1040 AH",
+    "year": 1632,
+    "part_notes": "<p>Copied by على شروان شماض; Colophon on page 47</p>",
+    "notes": "<p>Errors in pagination; references to page numbers are approximate</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "asiyat-u-s-ir-r-is-samarqandiya-v11-1505",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 944/2",
+   "pages": 198,
+   "range": "50–71",
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504082",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504082,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504082",
+    "shelfmark": "MS 944",
+    "project": "CFMM 00944",
+    "title": "al-Risālah al-ʻIṣāmīyah li-ḥall daqāʼiq al-Samarqandīyah",
+    "title_ns": "الرسالة العصامية لحل دقائق السمرقندية",
+    "alternate_titles": [
+     "Commentary on al-Samarqandī's treatise al-Risālah al-Samarqandīyah"
+    ],
+    "author": "ʻIṣām al-Asfarāyīnī, Ibrāhīm ibn Muḥammad, 1468 or 1469-1538 or 1539",
+    "author_ns": "عصام الدين بن محمد",
+    "author_viaf": "https://viaf.org/viaf/30700258",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92026295",
+    "uniform_title": "ʻIṣām al-Asfarāyīnī, Ibrāhīm ibn Muḥammad, 1468 or 1469-1538 or 1539. Risālah al-ʻIṣāmīyah li-ḥall daqāʼiq al-Samarqandīyah",
+    "uniform_title_key": "1378",
+    "uniform_title_viaf": "https://viaf.org/viaf/23153833211064331658",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عصام الدين بن محمد",
+      "name": "ʻIṣām al-Asfarāyīnī, Ibrāhīm ibn Muḥammad, 1468 or 1469-1538 or 1539",
+      "viaf": "https://viaf.org/viaf/30700258",
+      "lc": "https://id.loc.gov/authorities/names/nr92026295"
+     },
+     {
+      "name": "Samarqandī, Abū al-Qāsim ibn Abī Bakr, active 15th century",
+      "viaf": "https://viaf.org/viaf/107839179",
+      "lc": "https://id.loc.gov/authorities/names/nr92038115"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 50-71",
+    "layout": "1 column, 19-21 lines per page",
+    "script": "Ruq‘ah",
+    "notes": "<p>Errors in pagination; references to page numbers are approximate</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "الرسالة-العصامیة-لحل-دقائق-السمرقندیة-90283",
+    "method": "title_author",
+    "via_record": "vhmml:517400"
+   }
+  },
+  {
+   "shelfmark": "MS 944/5",
+   "pages": 198,
+   "range": "175–176",
+   "lines": 15,
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "لک الحمد والمنة وعلی نبیک الصلوة والتحیة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504082",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504082,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504082",
+    "shelfmark": "MS 944",
+    "project": "CFMM 00944",
+    "title": "Ādāb al-baḥth",
+    "title_ns": "العضدية",
+    "alternate_titles": [
+     "Treatise on dialectic"
+    ],
+    "author": "Ījī, ʻAḍud al-Dīn ʻAbd al-Raḥmān ibn Aḥmad, -1355?",
+    "author_viaf": "https://viaf.org/viaf/65315194",
+    "author_lc": "https://id.loc.gov/authorities/names/n80150344",
+    "uniform_title": "Ījī, ʻAḍud al-Dīn ʻAbd al-Raḥmān ibn Aḥmad, -1355? ʻAḍudīyah",
+    "uniform_title_key": "1620",
+    "uniform_title_viaf": "https://viaf.org/viaf/185087000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n80148207",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Ījī, ʻAḍud al-Dīn ʻAbd al-Raḥmān ibn Aḥmad, -1355?",
+      "viaf": "https://viaf.org/viaf/65315194",
+      "lc": "https://id.loc.gov/authorities/names/n80150344"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 175-176",
+    "layout": "1 column, 15 lines per page",
+    "script": "Ruq‘ah",
+    "notes": "<p>Errors in pagination; references to page numbers are approximate</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "العضودیة-73402",
+    "method": "fihrist_key",
+    "via_record": "manuscript_8766"
+   }
+  },
+  {
+   "shelfmark": "MS 944/6",
+   "pages": 198,
+   "range": "177–196",
+   "lines": 15,
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504082",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504082,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504082",
+    "shelfmark": "MS 944",
+    "project": "CFMM 00944",
+    "title": "Sharḥ Ādāb al-baḥth",
+    "title_ns": "شرح اداب البحث",
+    "alternate_titles": [
+     "Commentary on al-Ījī's treatise Ādāb al-baḥth"
+    ],
+    "author": "Mullā Ḥanafī, Muḥammad, -approximately 1495",
+    "author_viaf": "https://viaf.org/viaf/22012280",
+    "author_lc": "https://id.loc.gov/authorities/names/nr93008319",
+    "uniform_title": "Mullā Ḥanafī, Muḥammad. Sharḥ Ādāb al-baḥth",
+    "uniform_title_key": "5880",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Mullā Ḥanafī, Muḥammad, -approximately 1495",
+      "viaf": "https://viaf.org/viaf/22012280",
+      "lc": "https://id.loc.gov/authorities/names/nr93008319"
+     },
+     {
+      "name": "Ījī, ʻAḍud al-Dīn ʻAbd al-Raḥmān ibn Aḥmad, -1355?",
+      "viaf": "https://viaf.org/viaf/65315194",
+      "lc": "https://id.loc.gov/authorities/names/n80150344"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 177-196",
+    "layout": "1 column, 15 lines per page",
+    "script": "Ruq‘ah",
+    "notes": "<p>Errors in pagination; references to page numbers are approximate</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "ar-r-ul-anafiyya-fi-ilm-il-adab-v16-1196",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 945",
+   "folios": 127,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "1290ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504083",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504083,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504083",
+    "shelfmark": "MS 945",
+    "project": "CFMM 00945",
+    "title": "Inshāʼ al-ʻAṭṭār",
+    "title_ns": "إنشاء العطار",
+    "author": "ʻAṭṭār, Ḥasan ibn Muḥammad, 1776?-1834 or 1835",
+    "author_ns": "العطار، حسن بن محمد",
+    "author_viaf": "https://viaf.org/viaf/90044425",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91019762",
+    "uniform_title": "ʻAṭṭār, Ḥasan ibn Muḥammad, 1776?-1834 or 1835. Inshāʼ al-ʻAṭṭār",
+    "uniform_title_key": "7979",
+    "uniform_title_viaf": "https://viaf.org/viaf/361158369755401460008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012236",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "العطار، حسن بن محمد",
+      "name": "ʻAṭṭār, Ḥasan ibn Muḥammad, 1776?-1834 or 1835",
+      "viaf": "https://viaf.org/viaf/90044425",
+      "lc": "https://id.loc.gov/authorities/names/nr91019762"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "date": "Rabī‘ al-Thānī 1290 AH",
+    "year": 1873,
+    "part_notes": "<p>Colophon on fol. 121v</p>",
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "title": "إنشاء العطار",
+    "author_name": "العطار، حسن بن محمد",
+    "language": "عربی",
+    "transliteration": "inšā’-ul ‘aṭṭār",
+    "key": "vhmml:7979",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 946/2",
+   "folios": 49,
+   "lines": 9,
+   "script_names": "نسخ",
+   "copy_date_raw": "1137ق",
+   "incipit_text": "الحمد لله رب العالمین حمد الشاکرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504084",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504084,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504084",
+    "shelfmark": "MS 946",
+    "project": "CFMM 00946",
+    "title": "al-Farāʼiḍ al-Sirājīyah",
+    "title_ns": "فرائض سراج الدين",
+    "alternate_titles": [
+     "Treatise on inheritance law"
+    ],
+    "author": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century",
+    "author_ns": "السجاوندي، سراج الدين محمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/90062915",
+    "author_lc": "https://id.loc.gov/authorities/names/n85210805",
+    "uniform_title": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century. Farāʼiḍ al-Sirājīyah",
+    "uniform_title_key": "2272",
+    "uniform_title_viaf": "https://viaf.org/viaf/182024156",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2008037847",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "السجاوندي، سراج الدين محمد بن محمد",
+      "name": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century",
+      "viaf": "https://viaf.org/viaf/90062915",
+      "lc": "https://id.loc.gov/authorities/names/n85210805"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 9 lines per page",
+    "script": "Naskh",
+    "date": "1137 AH",
+    "year": 1725,
+    "part_notes": "<p>Date on fol. 49v</p>",
+    "notes": "<p>References to folio numbers after 11 are approximate; loose leaves containing Arabic texts between back flyleaf and back pastedown</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "farai-us-sajawandi-v23-1422",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 948/1",
+   "folios": 53,
+   "range": "1پ تا 29ر",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "جمادی الثانیه 1269ق",
+   "incipit_text": "الحمد لله العلیم الحلیم والصلاة علی رسوله الکریم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504086",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504086,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504086",
+    "shelfmark": "MS 948",
+    "project": "CFMM 00948",
+    "title": "Sharḥ al-Shihābīyah",
+    "title_ns": "شرح الشهابية",
+    "alternate_titles": [
+     "Commentary on al-Siyawāsī's treatise Farāʼiḍ Shihāb al-Dīn"
+    ],
+    "author": "Maskarī, ʻAbd al-Ḥalīm, -approximately 1495",
+    "author_ns": "المسكري، عبد الحليم",
+    "author_viaf": "https://viaf.org/viaf/18161390821858262698",
+    "author_lc": "https://id.loc.gov/authorities/names/no2021017607",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المسكري، عبد الحليم",
+      "name": "Maskarī, ʻAbd al-Ḥalīm, -approximately 1495",
+      "viaf": "https://viaf.org/viaf/18161390821858262698",
+      "lc": "https://id.loc.gov/authorities/names/no2021017607"
+     },
+     {
+      "name": "Siyawāsī, Aḥmad ibn Maḥmūd, -1455 or 1456",
+      "viaf": "https://viaf.org/viaf/50388843",
+      "lc": "https://id.loc.gov/authorities/names/no2007022716"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-29r",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "date": "Jumādá al-Thānī 1269 AH",
+    "year": 1853,
+    "part_notes": "<p>Colophon, fol. 29r. Copied by محمود أبي السيد زبير</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "s-ul-farai-is-sahabiyya-v20-372",
+    "method": "words_author"
+   }
+  },
+  {
+   "shelfmark": "MS 948/3",
+   "folios": 53,
+   "range": "1پ تا 29ر",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "جمادی الثانیه 1269ق",
+   "incipit_text": "الحمد لله حمد الشاکرین والصلاة علی خیر البریة محمد وآله الطیبین الطاهرین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504086",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504086,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504086",
+    "shelfmark": "MS 948",
+    "project": "CFMM 00948",
+    "title": "al-Farāʼiḍ al-Sirājīyah",
+    "title_ns": "الفرائض السراجية",
+    "alternate_titles": [
+     "Treatise on inheritance law"
+    ],
+    "author": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century",
+    "author_ns": "السجاوندي، سراج الدين محمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/90062915",
+    "author_lc": "https://id.loc.gov/authorities/names/n85210805",
+    "uniform_title": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century. Farāʼiḍ al-Sirājīyah",
+    "uniform_title_key": "2272",
+    "uniform_title_viaf": "https://viaf.org/viaf/182024156",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2008037847",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "السجاوندي، سراج الدين محمد بن محمد",
+      "name": "Sajāwandī, Sirāj al-Dīn Muḥammad ibn Muḥammad, active 12th century",
+      "viaf": "https://viaf.org/viaf/90062915",
+      "lc": "https://id.loc.gov/authorities/names/n85210805"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-29r",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "date": "Jumādá al-Thānī 1269 AH",
+    "year": 1853,
+    "part_notes": "<p>Colophon, fol. 29r. Copied by محمود أبي السيد زبير</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "farai-us-sajawandi-v23-1422",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 949",
+   "pages": 172,
+   "lines": 9,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1002ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504087",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504087,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504087",
+    "shelfmark": "MS 949",
+    "project": "CFMM 00949",
+    "title": "al-Shāfiyah",
+    "title_ns": "الشافية فى فن التصريف",
+    "alternate_titles": [
+     "Treatise on morphology"
+    ],
+    "author": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+    "author_ns": "ابن الحاجب، عثمان بن عمر",
+    "author_viaf": "https://viaf.org/viaf/29665940",
+    "author_lc": "https://id.loc.gov/authorities/names/n82162164",
+    "uniform_title": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249. Shāfiyah",
+    "uniform_title_key": "2245",
+    "uniform_title_viaf": "https://viaf.org/viaf/175764735",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن الحاجب، عثمان بن عمر",
+      "name": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+      "viaf": "https://viaf.org/viaf/29665940",
+      "lc": "https://id.loc.gov/authorities/names/n82162164"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 9 lines per page",
+    "script": "Nasta‘līq",
+    "date": "1002 AH",
+    "year": 1594,
+    "part_notes": "<p>Copied by عيحان ابن عيحان دبنقي; Colophon on page 171</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "الشافیة-75868",
+    "method": "fihrist_key",
+    "via_record": "vhmml:528702"
+   }
+  },
+  {
+   "shelfmark": "MS 950/1",
+   "folios": 68,
+   "range": "1ر تا 34پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504088",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504088,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504088",
+    "shelfmark": "MS 950",
+    "project": "CFMM 00950",
+    "title": "Sharḥ al-Īsāghūjī",
+    "title_ns": "شرح الإيساغوجي",
+    "alternate_titles": [
+     "Commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+    "author_ns": "الكاتي، حسام الدين الحسن",
+    "author_viaf": "https://viaf.org/viaf/183387260",
+    "author_lc": "https://id.loc.gov/authorities/names/no2011135649",
+    "uniform_title": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359. Sharḥ al-Īsāghūjī",
+    "uniform_title_key": "4557",
+    "uniform_title_viaf": "https://viaf.org/viaf/2885162608686249820000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021079776",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الكاتي، حسام الدين الحسن",
+      "name": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+      "viaf": "https://viaf.org/viaf/183387260",
+      "lc": "https://id.loc.gov/authorities/names/no2011135649"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-34v",
+    "layout": "1 column, 9 lines per pages",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "s-ul-isaguji-v19-246",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 951",
+   "folios": 18,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504089",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504089,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504089",
+    "shelfmark": "MS 951",
+    "project": "CFMM 00951",
+    "title": "Jawf al-farā'",
+    "title_ns": "جوف الفرا",
+    "alternate_titles": [
+     "Poem on grammar"
+    ],
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_ns": "يازجي، ناصيف",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يازجي، ناصيف",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     },
+     {
+      "type": "Attributed name",
+      "name": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274",
+      "viaf": "https://viaf.org/viaf/12537163",
+      "lc": "https://id.loc.gov/authorities/names/n83056178"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "title": "جوف الفرا",
+    "author_name": "یازجی، ناصیف",
+    "author_slug": "yazeji-nasif-ebn-e-abd-ol-lah-50092",
+    "language": "عربی",
+    "transliteration": "jawf-ul farā’",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 952",
+   "folios": 54,
+   "script_names": "نسخ",
+   "copy_date_raw": "1052ق",
+   "incipit_text": "الحمد لله الذی جعل العربیة مفتاح البیان وصیرها آلة بها یحترز عن الخطاء فی اللسان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504090",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504090,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504090",
+    "shelfmark": "MS 952",
+    "project": "CFMM 00952",
+    "title": "Sharḥ al-Unmūdhaj",
+    "title_ns": "شرح الانموذج",
+    "alternate_titles": [
+     "Commentary on al-Zamakhsharī's abridgement of his own grammar al-Mufaṣṣal"
+    ],
+    "author": "Ardabīlī, Muḥammad ibn ʻAbd al-Ghanī, -1249 or 1250",
+    "author_ns": "محمد ابن عبد الغني الاردبيلي",
+    "author_viaf": "https://viaf.org/viaf/48354326",
+    "author_lc": "https://id.loc.gov/authorities/names/n89109485",
+    "uniform_title": "Ardabīlī, Muḥammad ibn ʻAbd al-Ghanī, -1249 or 1250. Sharḥ al-Unmūdhaj",
+    "uniform_title_key": "4218",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "محمد ابن عبد الغني الاردبيلي",
+      "name": "Ardabīlī, Muḥammad ibn ʻAbd al-Ghanī, -1249 or 1250",
+      "viaf": "https://viaf.org/viaf/48354326",
+      "lc": "https://id.loc.gov/authorities/names/n89109485"
+     },
+     {
+      "name": "Zamakhsharī, Maḥmūd ibn ʻUmar, 1075-1144",
+      "viaf": "https://viaf.org/viaf/90071384",
+      "lc": "https://id.loc.gov/authorities/names/n81048213"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17-19 lines per page",
+    "script": "Naskh",
+    "date": "Dhu al-Hijjah 1052 AH",
+    "year": 1643,
+    "part_notes": "<p>Colophon on fol. 54v</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "s-ul-unmuaj-fi-n-naw-v19-227",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 954",
+   "pages": 420,
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504092",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504092,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504092",
+    "shelfmark": "MS 954",
+    "project": "CFMM 00954",
+    "title": "Sharḥ ʻalá Alfīyat Ibn Mālik",
+    "title_ns": "شرح الالفية",
+    "alternate_titles": [
+     "Commentary on Ibn Mālik's Alfīyah"
+    ],
+    "author": "Ibn ʻAqīl, ʻAbd Allāh ibn ʻAbd al-Raḥmān, 1294?-1367",
+    "author_ns": "بهاء الدين بن عقيل",
+    "author_viaf": "https://viaf.org/viaf/96982850",
+    "author_lc": "https://id.loc.gov/authorities/names/n83056172",
+    "uniform_title": "Ibn ʻAqīl, ʻAbd Allāh ibn ʻAbd al-Raḥmān, 1294?-1367. Sharḥ Ibn ʻAqīl ʻalá Alfīyat Ibn Mālik",
+    "uniform_title_key": "1229",
+    "uniform_title_viaf": "https://viaf.org/viaf/178221330",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n83056193",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "بهاء الدين بن عقيل",
+      "name": "Ibn ʻAqīl, ʻAbd Allāh ibn ʻAbd al-Raḥmān, 1294?-1367",
+      "viaf": "https://viaf.org/viaf/96982850",
+      "lc": "https://id.loc.gov/authorities/names/n83056172"
+     },
+     {
+      "name": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274",
+      "viaf": "https://viaf.org/viaf/12537163",
+      "lc": "https://id.loc.gov/authorities/names/n83056178"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "s-u-alfiyyat-i-ibn-i-malik-v19-155",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "MS 955/1",
+   "pages": 103,
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "جمادی الاولی 1129ق",
+   "incipit_text": "الحمد لله علی نواله والصلوة علی نبیه واله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504093",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504093,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504093",
+    "shelfmark": "MS 955",
+    "project": "CFMM 00955",
+    "title": "Ḥāshiyah ʻalá Sharḥ risālah fī Ādāb al-baḥth wa-al-munāẓarah",
+    "title_ns": "حاشية على شرح رسالة في آداب البحث والمناظرة",
+    "alternate_titles": [
+     "Commentary on Ṭāshkubrīʹzādah's commentary on his own treatise Risālat al-ādāb"
+    ],
+    "author": "Sājaqlīzādah, Muḥammad ibn Abī Bakr, -1737",
+    "author_ns": "ساجقلي زاده، محمد بن أبي بكر",
+    "author_viaf": "https://viaf.org/viaf/81125528",
+    "author_lc": "https://id.loc.gov/authorities/names/n89114881",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ساجقلي زاده، محمد بن أبي بكر",
+      "name": "Sājaqlīzādah, Muḥammad ibn Abī Bakr, -1737",
+      "viaf": "https://viaf.org/viaf/81125528",
+      "lc": "https://id.loc.gov/authorities/names/n89114881"
+     },
+     {
+      "name": "Ṭāshkubrīʹzādah, Aḥmad ibn Muṣṭafá, 1495-1561",
+      "viaf": "https://viaf.org/viaf/36909919",
+      "lc": "https://id.loc.gov/authorities/names/no88000627"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "date": "Jumādá al-Awwal 1129 AH",
+    "year": 1717,
+    "item_notes": "<p>Compiled by Muḥammad al-Ḥājjī</p>",
+    "part_notes": "<p>Colophon, page 65. Copied at مدرسة نقيبية in مدينة مرعاش. Text begins on pages 85-103; then continues on pages 1-65</p>",
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "title": "حاشیة علی شرح رسالة فی آداب البحث والمناظرة",
+    "author_name": "ساجقلی زاده، محمد بن أبی بکر",
+    "author_slug": "sacqoli-zade-mohammad-ebn-e-abi-bakr-226",
+    "language": "عربی",
+    "transliteration": "ḥāšiya ‘alá šarḥ risāla fī ādāb-ul baḥṯ wa al-munāẓara",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 955/2",
+   "pages": 103,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله الذی لا مانع لعطائه ولا معارض لقضائه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504093",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504093,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504093",
+    "shelfmark": "MS 955",
+    "project": "CFMM 00955",
+    "title": "Sharḥ Ādāb al-baḥth",
+    "title_ns": "شرح آداب البحث",
+    "alternate_titles": [
+     "Commentary on his own treatise Risālat al-ādāb"
+    ],
+    "author": "Ṭāshkubrīʹzādah, Aḥmad ibn Muṣṭafá, 1495-1561",
+    "author_ns": "طاش كبري زاده، أحمد بن مصطفى",
+    "author_viaf": "https://viaf.org/viaf/36909919",
+    "author_lc": "https://id.loc.gov/authorities/names/no88000627",
+    "uniform_title": "Ṭāshkubrīʹzādah, Aḥmad ibn Muṣṭafá, 1495-1561. Sharḥ Ādāb al-baḥth",
+    "uniform_title_key": "4346",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "طاش كبري زاده، أحمد بن مصطفى",
+      "name": "Ṭāshkubrīʹzādah, Aḥmad ibn Muṣṭafá, 1495-1561",
+      "viaf": "https://viaf.org/viaf/36909919",
+      "lc": "https://id.loc.gov/authorities/names/no88000627"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 19 lines per pages",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "s-u-adab-il-bat-v18-2224",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 956",
+   "pages": 62,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله رافع مقام المنتصبین لنفع العبید",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504094",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504094,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504094",
+    "shelfmark": "MS 956",
+    "project": "CFMM 00956",
+    "title": "Sharḥ laṭīf li-alfāẓ al-Ajurrūmīyah fī uṣūl ʻilm al-ʻArabīyah",
+    "title_ns": "شرح لطيف الالقاظ الاجرومية في أصول علم العربية",
+    "alternate_titles": [
+     "Commentary on Ibn Ājurrūm's Ajurrūmīyah"
+    ],
+    "author": "Azharī, Khālid ibn ʻAbd Allāh, -1499",
+    "author_ns": "خالد بن عبد الله بن ابي بكر الازهري",
+    "author_viaf": "https://viaf.org/viaf/29521580",
+    "author_lc": "https://id.loc.gov/authorities/names/n84030639",
+    "uniform_title": "Azharī, Khālid ibn ʻAbd Allāh, -1499. Sharḥ laṭīf li-alfāẓ al-Ajurrūmīyah fī uṣūl ʻilm al-ʻArabīyah",
+    "uniform_title_key": "5677",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خالد بن عبد الله بن ابي بكر الازهري",
+      "name": "Azharī, Khālid ibn ʻAbd Allāh, -1499",
+      "viaf": "https://viaf.org/viaf/29521580",
+      "lc": "https://id.loc.gov/authorities/names/n84030639"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "s-ul-ajurumiyya-v18-2216",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 957/3",
+   "folios": 48,
+   "script_names": "نسخ",
+   "copy_date_raw": "6 جمادی الاولی 1309ق",
+   "incipit_text": "یقول راج العفو ابراهیم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504095",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504095,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504095",
+    "shelfmark": "MS 957",
+    "project": "CFMM 00957",
+    "title": "al-Durrah al-burhānīyah fī naẓm al-Ajurrūmīyah",
+    "title_ns": "الدرة البرهانية في نظم الأجرومية",
+    "alternate_titles": [
+     "Versification of Ibn Ājurrūm's Ajurrūmīyah"
+    ],
+    "author": "Ibn Wālī, Ibrāhīm al-Maqdisī, -1553",
+    "author_ns": "ابن الوالي، ابراهيم المقدسي",
+    "author_viaf": "https://viaf.org/viaf/28161996963444430116",
+    "author_lc": "https://id.loc.gov/authorities/names/no2021047859",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن الوالي، ابراهيم المقدسي",
+      "name": "Ibn Wālī, Ibrāhīm al-Maqdisī, -1553",
+      "viaf": "https://viaf.org/viaf/28161996963444430116",
+      "lc": "https://id.loc.gov/authorities/names/no2021047859"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. [14r-18v]",
+    "layout": "2 and 3 columns, 17 lines per page",
+    "script": "Naskh",
+    "date": "6 Jumādá al-Awwal 1309 AH",
+    "year": 1891,
+    "part_notes": "<p>Colophon, fol. [18v]. Copied by محمد كرد</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "ad-durrat-ul-bahiyya-fi-nazm-il-ajrumiyya-v14-1009",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "MS 957/4",
+   "folios": 48,
+   "script_names": "نسخ",
+   "copy_date_raw": "6 جمادی الاولی 1309ق",
+   "incipit_text": "قال محمد هو ابن مالک احمد ربی الله خیر مالک مصلیا علی الرسول المصطفی وآله المستکملین الشرفا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504095",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504095,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504095",
+    "shelfmark": "MS 957",
+    "project": "CFMM 00957",
+    "title": "Alfīyah",
+    "title_ns": "ألفية",
+    "author": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274",
+    "author_ns": "ابن مالك، محمد بن عبد الله",
+    "author_viaf": "https://viaf.org/viaf/12537163",
+    "author_lc": "https://id.loc.gov/authorities/names/n83056178",
+    "uniform_title": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274. Alfīyah",
+    "uniform_title_key": "1969",
+    "uniform_title_viaf": "https://viaf.org/viaf/179031340",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n83056203",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن مالك، محمد بن عبد الله",
+      "name": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274",
+      "viaf": "https://viaf.org/viaf/12537163",
+      "lc": "https://id.loc.gov/authorities/names/n83056178"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol [19r-48r]",
+    "layout": "2 and 3 columns, 17 lines per page",
+    "script": "Naskh",
+    "date": "6 Jumādá al-Awwal 1309 AH",
+    "year": 1891,
+    "part_notes": "<p>Colophon, fol. [18v]. Copied by محمد كرد</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "al-xulasa-fi-n-naw-v13-2101",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 960",
+   "pages": 161,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "1028ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504098",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504098,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504098",
+    "shelfmark": "MS 960",
+    "project": "CFMM 00960",
+    "title": "Sulwān al-muṭāʻ fī ʻudwān al-atbāʻ",
+    "title_ns": "سلوان المطاع في عدوان الاتباع",
+    "alternate_titles": [
+     "Advice for rulers"
+    ],
+    "author": "Ibn Ẓafar, Muḥammad ibn ʻAbd Allāh, 1104-1169",
+    "author_ns": "محمد بن ابي محمد بن محمد بن ظفر",
+    "author_viaf": "https://viaf.org/viaf/12694190",
+    "author_lc": "https://id.loc.gov/authorities/names/n89239045",
+    "uniform_title": "Ibn Ẓafar, Muḥammad ibn ʻAbd Allāh, 1104-1169. Sulwān al-muṭāʻ fī ʻudwān al-atbāʻ",
+    "uniform_title_key": "4154",
+    "uniform_title_viaf": "https://viaf.org/viaf/1611153289952932770005",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "محمد بن ابي محمد بن محمد بن ظفر",
+      "name": "Ibn Ẓafar, Muḥammad ibn ʻAbd Allāh, 1104-1169",
+      "viaf": "https://viaf.org/viaf/12694190",
+      "lc": "https://id.loc.gov/authorities/names/n89239045"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "date": "1028 AH",
+    "year": 1619,
+    "part_notes": "<p>Copied by محمد بن حيدر الحبي; Colophon on page 161</p>",
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "sulwan-ul-muta-fi-udwan-il-atba-v18-952",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 961",
+   "folios": 40,
+   "lines": 21,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504099",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504099,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504099",
+    "shelfmark": "MS 961",
+    "project": "CFMM 00961",
+    "title": "al-Shaqāʼiq al-Nuʻmānīyah fī ʻulamāʼ al-Dawlah al-ʻUthmānīyah",
+    "title_ns": "الشقائق النعمانية في علماء الدولة العثمانية",
+    "alternate_titles": [
+     "Biographical dictionary of Ottoman notables"
+    ],
+    "author": "Ṭāshkubrīʹzādah, Aḥmad ibn Muṣṭafá, 1495-1561",
+    "author_ns": "طاش كبري زاده، أحمد بن مصطفى",
+    "author_viaf": "https://viaf.org/viaf/36909919",
+    "author_lc": "https://id.loc.gov/authorities/names/no88000627",
+    "uniform_title": "Ṭāshkubrīʹzādah, Aḥmad ibn Muṣṭafá, 1495-1561. Shaqāʼiq al-Nuʻmānīyah fī ʻulamāʼ al-Dawlah al-ʻUthmānīyah",
+    "uniform_title_key": "3639",
+    "uniform_title_viaf": "https://viaf.org/viaf/310470928",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019082530",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "طاش كبري زاده، أحمد بن مصطفى",
+      "name": "Ṭāshkubrīʹzādah, Aḥmad ibn Muṣṭafá, 1495-1561",
+      "viaf": "https://viaf.org/viaf/36909919",
+      "lc": "https://id.loc.gov/authorities/names/no88000627"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 21 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "as-saqayiq-un-numaniyya-fi-ulama-id-dawlat-il-umaniyya-v21-186",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 962",
+   "pages": 282,
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504100",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504100,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504100",
+    "shelfmark": "MS 962",
+    "project": "CFMM 00962",
+    "title": "Sīrat Rasūl Allāh",
+    "title_ns": "سيرة رسول الله",
+    "alternate_titles": [
+     "Life of the Prophet"
+    ],
+    "author": "Ibn Hishām, ʻAbd al-Malik, -834",
+    "author_ns": "ابن هشام، عبد الملك",
+    "author_viaf": "https://viaf.org/viaf/88038425",
+    "author_lc": "https://id.loc.gov/authorities/names/n82217749",
+    "uniform_title": "Ibn Hishām, ʻAbd al-Malik, -834. Sīrat Rasūl Allāh",
+    "uniform_title_key": "2678",
+    "uniform_title_viaf": "https://viaf.org/viaf/178232561",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84227549",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن هشام، عبد الملك",
+      "name": "Ibn Hishām, ʻAbd al-Malik, -834",
+      "viaf": "https://viaf.org/viaf/88038425",
+      "lc": "https://id.loc.gov/authorities/names/n82217749"
+     },
+     {
+      "type": "Attributed name",
+      "name": "Nūr al-Dīn al-Ḥalabī, ʻAlī ibn Ibrāhīm, 1567 or 1568-1635",
+      "viaf": "https://viaf.org/viaf/49634107",
+      "lc": "https://id.loc.gov/authorities/names/nr91001701"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "سیرة-رسول-الله-97206",
+    "method": "title_author",
+    "via_record": "vhmml:509764"
+   }
+  },
+  {
+   "shelfmark": "MS 963",
+   "folios": 372,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1124ق",
+   "incipit_text": "حمد بیحد ثنای بی اعداد بخدایی که نور ایمال داد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504101",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504101,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504101",
+    "shelfmark": "MS 963",
+    "project": "CFMM 00963",
+    "title": "Maslak al-muttaqīn",
+    "title_ns": "مسلك المتقين",
+    "alternate_titles": [
+     "Path of the pious"
+    ],
+    "author": "Olloër, active 17th century",
+    "author_ns": "الله يار",
+    "author_viaf": "https://viaf.org/viaf/7373880",
+    "author_lc": "https://id.loc.gov/authorities/names/no92023890",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الله يار",
+      "name": "Olloër, active 17th century",
+      "viaf": "https://viaf.org/viaf/7373880",
+      "lc": "https://id.loc.gov/authorities/names/no92023890"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2-3 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "date": "1124 AH",
+    "year": 1712,
+    "part_notes": "<p>Copied by محمد مجنون بن شاه شجاغ خواجه. Colophon, fol. 372v</p>",
+    "notes": "<p>Stories in Chagatai, fol. 1r-2v; notes, fol. 3r</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "maslak-ol-mottaqin-v29-923",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "MS 964",
+   "folios": 380,
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 16م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504102",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504102,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504102",
+    "shelfmark": "MS 964",
+    "project": "CFMM 00964",
+    "title": "Mavāhib-i ʻalīyah",
+    "title_ns": "مواهب عليه",
+    "alternate_titles": [
+     "Commentary on the Qur'an",
+     "Tafsīr-i Ḥusaynī"
+    ],
+    "author": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+    "author_ns": "كاشفى، حسين واعظ",
+    "author_viaf": "https://viaf.org/viaf/90770167",
+    "author_lc": "https://id.loc.gov/authorities/names/n85026579",
+    "uniform_title": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505. Mavāhib-i ʻalīyah",
+    "uniform_title_key": "7275",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "كاشفى، حسين واعظ",
+      "name": "Kāshifī, Ḥusayn Vāʻiẓ, -1504 or 1505",
+      "viaf": "https://viaf.org/viaf/90770167",
+      "lc": "https://id.loc.gov/authorities/names/n85026579"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian"
+    ],
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Commentary in Persian, core text in Arabic</p>",
+    "acknowledgments": "Cataloged by Celeste Gianni"
+   },
+   "work": {
+    "slug": "mavaheb-e-aliye-v32-796",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 965",
+   "folios": 185,
+   "lines": 19,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "تعالی الله زهی دیوان طراز صورت معنا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504103",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504103,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504103",
+    "shelfmark": "MS 965",
+    "project": "CFMM 00965",
+    "title": "Divan",
+    "title_ns": "ديوان",
+    "author": "Nabi, 1641 or 1642-1712",
+    "author_ns": "نابي",
+    "author_viaf": "https://viaf.org/viaf/4961560",
+    "author_lc": "https://id.loc.gov/authorities/names/n86115443",
+    "uniform_title": "Nabi, 1641 or 1642-1712. Poems",
+    "uniform_title_key": "2967",
+    "uniform_title_viaf": "https://viaf.org/viaf/180354520",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n98093977",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نابي",
+      "name": "Nabi, 1641 or 1642-1712",
+      "viaf": "https://viaf.org/viaf/4961560",
+      "lc": "https://id.loc.gov/authorities/names/n86115443"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "layout": "2 columns, 19 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Some text copied diagonally</p>",
+    "notes": "<p>Additional poems, fol. 68v-69v</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-e-nabi-rahavi-v15-1963",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 967",
+   "pages": 173,
+   "lines": 15,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "خداوندا دری از غیب بکشای جمال شاهد لا ریب بنمای",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504105",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504105,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504105",
+    "shelfmark": "MS 967",
+    "project": "CFMM 00967",
+    "title": "Ṣifāt al-ʻāshiqīn",
+    "title_ns": "صفات العاشقين",
+    "alternate_titles": [
+     "Qualities of lovers"
+    ],
+    "author": "Hilālī, Badr al-Dīn, -1528 or 1529",
+    "author_ns": "هلالى، بدر الدين",
+    "author_viaf": "https://viaf.org/viaf/22546363",
+    "author_lc": "https://id.loc.gov/authorities/names/nr98012263",
+    "uniform_title": "Hilālī, Badr al-Dīn, -1528 or 1529. Ṣifāt al-ʻāshiqīn",
+    "uniform_title_key": "375",
+    "uniform_title_viaf": "https://viaf.org/viaf/5475160062417735790006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020108426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "هلالى، بدر الدين",
+      "name": "Hilālī, Badr al-Dīn, -1528 or 1529",
+      "viaf": "https://viaf.org/viaf/22546363",
+      "lc": "https://id.loc.gov/authorities/names/nr98012263"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Poems and notes, front and rear flyleaves</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "sefat-ol-aseqin-v21-1096",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 968/1",
+   "pages": 312,
+   "range": "2–109",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ربیع الثانی 1056ق",
+   "incipit_text": "تعالی الله زهی رخش صبا سیر سلیمانی که اکه صبح نصرتدر صباح الخیر پیشانی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504106",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504106,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504106",
+    "shelfmark": "MS 968",
+    "project": "CFMM 00968",
+    "title": "Divan",
+    "title_ns": "ديوان",
+    "author": "Sabri, Mehmet Şerif, -1645",
+    "author_ns": "صبرى، محمد شريف",
+    "author_viaf": "https://viaf.org/viaf/285764460",
+    "author_lc": "https://id.loc.gov/authorities/names/n2014077200",
+    "uniform_title": "Sabri, Mehmet Şerif, -1645. Poems",
+    "uniform_title_key": "3295",
+    "uniform_title_viaf": "https://viaf.org/viaf/313283424",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2014077205",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "صبرى، محمد شريف",
+      "name": "Sabri, Mehmet Şerif, -1645",
+      "viaf": "https://viaf.org/viaf/285764460",
+      "lc": "https://id.loc.gov/authorities/names/n2014077200"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "pages 2-109",
+    "layout": "2-3 columns, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Rabīʻ al-Thānī 1056 AH",
+    "year": 1646,
+    "part_notes": "<p>Portions completed at different dates; colophons, pages 109, 312. Some text copied diagonally</p>",
+    "notes": "<p>Notes, including a table of abjad numerals, page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "صبری، محمد شریف",
+    "language": "ترکی",
+    "transliteration": "divan",
+    "key": "vhmml:3295",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 968/2",
+   "pages": 312,
+   "range": "111–245",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ربیع الثانی 1056ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504106",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504106,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504106",
+    "shelfmark": "MS 968",
+    "project": "CFMM 00968",
+    "title": "Divan",
+    "title_ns": "ديوان",
+    "author": "Riyâzî Mehmed, 1572-1644",
+    "author_ns": "رياضي",
+    "author_viaf": "https://viaf.org/viaf/28270002",
+    "author_lc": "https://id.loc.gov/authorities/names/nr98036130",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "رياضي",
+      "name": "Riyâzî Mehmed, 1572-1644",
+      "viaf": "https://viaf.org/viaf/28270002",
+      "lc": "https://id.loc.gov/authorities/names/nr98036130"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "pages 111-245",
+    "layout": "2-3 columns, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Rabīʻ al-Thānī 1056 AH",
+    "year": 1646,
+    "part_notes": "<p>Portions completed at different dates; colophons, pages 109, 312. Some text copied diagonally</p>",
+    "notes": "<p>Notes, including a table of abjad numerals, page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "ریاضی",
+    "language": "ترکی",
+    "transliteration": "divan",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 968/3",
+   "pages": 312,
+   "range": "248–312",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "ربیع الثانی 1056ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504106",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504106,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504106",
+    "shelfmark": "MS 968",
+    "project": "CFMM 00968",
+    "title": "Divan",
+    "title_ns": "ديوان",
+    "author": "Bahaî, 1601-1654",
+    "author_ns": "بهائى",
+    "author_viaf": "https://viaf.org/viaf/283454165",
+    "author_lc": "https://id.loc.gov/authorities/names/n88610471",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "بهائى",
+      "name": "Bahaî, 1601-1654",
+      "viaf": "https://viaf.org/viaf/283454165",
+      "lc": "https://id.loc.gov/authorities/names/n88610471"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "pages 248-312",
+    "layout": "2-3 columns, 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Rabīʻ al-Thānī 1056 AH",
+    "year": 1646,
+    "part_notes": "<p>Portions completed at different dates; colophons, pages 109, 312. Some text copied diagonally</p>",
+    "notes": "<p>Notes, including a table of abjad numerals, page 1</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "بهائی",
+    "language": "ترکی",
+    "transliteration": "divan",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS 969",
+   "folios": 238,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504107",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504107,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504107",
+    "shelfmark": "MS 969",
+    "project": "CFMM 00969",
+    "title": "Mültekatüʼs-Sıhâh ve-ʻl mülhak bi-Muhtâriʼs-Sıhâh",
+    "title_ns": "الترجمان الصحاح",
+    "alternate_titles": [
+     "Abridgement of al-Jawharī's dictionary al-Ṣiḥāḥ",
+     "Tercümânü’s-Sıhâh",
+     "Multaqaṭ al-Ṣiḥāḥ wa-al-mulḥaq bi-Mukhtār al-Ṣiḥāḥ"
+    ],
+    "author": "Rāzī, Muḥammad ibn Abī Bakr, active 1261",
+    "author_ns": "الرازي، محمد بن أبي بكر",
+    "author_viaf": "https://viaf.org/viaf/69162763",
+    "author_lc": "https://id.loc.gov/authorities/names/n82240060",
+    "uniform_title": "Rāzī, Muḥammad ibn Abī Bakr, active 1261. Mukhtār al-Ṣiḥāḥ",
+    "uniform_title_key": "1231",
+    "uniform_title_viaf": "https://viaf.org/viaf/179462976",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n86099959",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الرازي، محمد بن أبي بكر",
+      "name": "Rāzī, Muḥammad ibn Abī Bakr, active 1261",
+      "viaf": "https://viaf.org/viaf/69162763",
+      "lc": "https://id.loc.gov/authorities/names/n82240060"
+     },
+     {
+      "type": "Attributed name",
+      "name": "Akhtarī, Muṣṭafá ibn Aḥmad, -1560 or 1561",
+      "viaf": "https://viaf.org/viaf/230145003298761300111",
+      "lc": "https://id.loc.gov/authorities/names/nr91037438"
+     },
+     {
+      "name": "Jawharī, Ismāʻīl ibn Ḥammād, -1003?",
+      "viaf": "https://viaf.org/viaf/89825396",
+      "lc": "https://id.loc.gov/authorities/names/n82085863"
+     },
+     {
+      "type": "Translator",
+      "name": "Pîr Mehmed, active 15th century",
+      "viaf": "https://viaf.org/viaf/8160846313108030325",
+      "lc": "https://id.loc.gov/authorities/names/no2020144529"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Turkish (Ottoman)"
+    ],
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Terms in Arabic, definitions translated from Arabic to&nbsp;Turkish. Attributed to al-Akhtarī, front pastedown</p>",
+    "genres": [
+     "Dictionaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "muxtar-ussia-v28-1077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 970",
+   "pages": 522,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "1160ق",
+   "incipit_text": "الحمد لله الاحد الفرد الصمد حمدا لا یحصیه العد ولا یحوبه الحد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504108",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504108,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504108",
+    "shelfmark": "MS 970",
+    "project": "CFMM 00970",
+    "title": "Kâbûsnâme",
+    "title_ns": "قاپوس نامه ترجمسي",
+    "alternate_titles": [
+     "Advice for rulers"
+    ],
+    "author": "Kaykāvūs ibn Iskandar ibn Qābūs, ʻUnṣur al-Maʻālī, 1021 or 1022-1098 or 1099",
+    "author_ns": "كيكاووس بن اسكندر بن قابوس، عنصر المعالى",
+    "author_viaf": "https://viaf.org/viaf/314808093",
+    "author_lc": "https://id.loc.gov/authorities/names/n81150232",
+    "uniform_title": "Kaykāvūs ibn Iskandar ibn Qābūs, ʻUnṣur al-Maʻālī, 1021 or 1022-1098 or 1099. Qābūsnāmah",
+    "uniform_title_key": "3296",
+    "uniform_title_viaf": "https://viaf.org/viaf/103147095003625080726",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88033181",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "كيكاووس بن اسكندر بن قابوس، عنصر المعالى",
+      "name": "Kaykāvūs ibn Iskandar ibn Qābūs, ʻUnṣur al-Maʻālī, 1021 or 1022-1098 or 1099",
+      "viaf": "https://viaf.org/viaf/314808093",
+      "lc": "https://id.loc.gov/authorities/names/n81150232"
+     },
+     {
+      "type": "Translator",
+      "name": "Nazmizade Murtaza, -1722?",
+      "viaf": "https://viaf.org/viaf/173728683",
+      "lc": "https://id.loc.gov/authorities/names/nr99002249"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "date": "1160 AH",
+    "year": 1747,
+    "item_notes": "<p>Translated from Persian</p>",
+    "part_notes": "<p>Copied by سليمان بن الحاج مصطفى. Colophon, page 522</p>",
+    "notes": "<p>Note, front flyleaf</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "qabus-name-v24-1624",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 971/1",
+   "folios": 69,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "25 رجب 995ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504109",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504109,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504109",
+    "shelfmark": "MS 971",
+    "project": "CFMM 00971",
+    "title": "Tevârîh-i Âl-i Osmân. Part 9. Selections",
+    "title_ns": "تواريخ آل عثمان",
+    "alternate_titles": [
+     "History of the Ottomans"
+    ],
+    "author": "Ibn Kamāl Pāshā (Kemalpaşazade), 1468 or 1469-1534",
+    "author_ns": "احمد بن كمال الوزير الشهير",
+    "author_viaf": "https://viaf.org/viaf/266891904",
+    "author_lc": "https://id.loc.gov/authorities/names/n85370452",
+    "uniform_title": "Kemalpaşazade, 1468 or 1469-1534. Tevârîh-i Âl-i Osmân",
+    "uniform_title_key": "4642",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "احمد بن كمال الوزير الشهير",
+      "name": "Ibn Kamāl Pāshā (Kemalpaşazade), 1468 or 1469-1534",
+      "viaf": "https://viaf.org/viaf/266891904",
+      "lc": "https://id.loc.gov/authorities/names/n85370452"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "date": "25 Rajab 995 AH",
+    "year": 1587,
+    "part_notes": "<p>Copied by يونس بن ولى. Colophon, fol. 29v</p>",
+    "notes": "<p>Note dated 1081 AH (1670 CE), fol. 68v; note dated 27 May 1944 CE, fol. 69r. Poems, fol. 63r; notes, rear flyleaves</p>",
+    "genres": [
+     "Historical works",
+     "Biographies"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "تواریخ-آل-عثمان-95138",
+    "method": "title_author",
+    "via_record": "vhmml:529950"
+   }
+  },
+  {
+   "shelfmark": "MS 972/1",
+   "folios": 119,
+   "range": "1ر تا 49ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "شعبان 1088ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504110",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504110,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504110",
+    "shelfmark": "MS 972",
+    "project": "CFMM 00972",
+    "title": "Âlemnümâ",
+    "title_ns": "ساقى نامه",
+    "alternate_titles": [
+     "Sâkînâme",
+     "Book of the cupbearer"
+    ],
+    "author": "Atâî, Atâullah bin Yahyâ, 1583 or 1584-1634 or 1635",
+    "author_ns": "مولانا عطائى",
+    "author_viaf": "https://viaf.org/viaf/262153759",
+    "author_lc": "https://id.loc.gov/authorities/names/n98950635",
+    "uniform_title": "ʻAṭāʼī, ʻAṭā Allāh ibn Yaḥyā, 1583-approximately 1635. Âlemnümâ",
+    "uniform_title_key": "10622",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولانا عطائى",
+      "name": "Atâî, Atâullah bin Yahyâ, 1583 or 1584-1634 or 1635",
+      "viaf": "https://viaf.org/viaf/262153759",
+      "lc": "https://id.loc.gov/authorities/names/n98950635"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 1r-49r",
+    "layout": "1-2 column(s), 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Shaʻbān 1088 AH",
+    "year": 1677,
+    "part_notes": "<p>Portions completed at different dates; colophons, fol. 49r, 90v (name of scribe effaced)</p>",
+    "notes": "<p>Additional poems, rear flyleaf</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Correspondence",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "saqi-name-v17-1332",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 972/2",
+   "folios": 119,
+   "range": "49پ تا 51پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "شعبان 1088ق",
+   "incipit_text": "مالک ملک عالم آرای وحاکم حکمت فزای",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504110",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504110,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504110",
+    "shelfmark": "MS 972",
+    "project": "CFMM 00972",
+    "title": "Şikâyetnâme",
+    "title_ns": "مكتوب حكمت اسلوب",
+    "alternate_titles": [
+     "Letter to Mustafa Çelebi Celâlzade",
+     "Book of complaint",
+     "Şikayətnamə"
+    ],
+    "author": "Fuzûlî, 1495?-1556",
+    "author_ns": "مولانا فضولي",
+    "author_viaf": "https://viaf.org/viaf/124239930",
+    "author_lc": "https://id.loc.gov/authorities/names/n84156556",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مولانا فضولي",
+      "name": "Fuzûlî, 1495?-1556",
+      "viaf": "https://viaf.org/viaf/124239930",
+      "lc": "https://id.loc.gov/authorities/names/n84156556"
+     },
+     {
+      "type": "Recipient",
+      "name": "Mustafa Çelebi Celâlzade, 1490?-1567",
+      "viaf": "https://viaf.org/viaf/121700647",
+      "lc": "https://id.loc.gov/authorities/names/n82014162"
+     }
+    ],
+    "languages": [
+     "Azerbaijani"
+    ],
+    "location": "fol. 49v-51v",
+    "layout": "1-2 column(s), 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Shaʻbān 1088 AH",
+    "year": 1677,
+    "part_notes": "<p>Portions completed at different dates; colophons, fol. 49r, 90v (name of scribe effaced)</p>",
+    "notes": "<p>Additional poems, rear flyleaf</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Correspondence",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "maktub-e-hekmat-oslub-v31-993",
+    "method": "title_site_no_author"
+   }
+  },
+  {
+   "shelfmark": "MS 972/3",
+   "folios": 119,
+   "range": "52پ تا 90پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "شعبان 1088ق",
+   "incipit_text": "بی نام خدا سخنده تأثیر اولمز",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504110",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504110,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504110",
+    "shelfmark": "MS 972",
+    "project": "CFMM 00972",
+    "title": "Fetihnâme-i Kamaniçe",
+    "title_ns": "رساله در فتح قمانيجه",
+    "alternate_titles": [
+     "History of the conquest of Kam'i︠a︡net︠s︡ʹ-Podilʹsʹkyĭ"
+    ],
+    "author": "Nabi, 1641 or 1642-1712",
+    "author_ns": "نابى",
+    "author_viaf": "https://viaf.org/viaf/4961560",
+    "author_lc": "https://id.loc.gov/authorities/names/n86115443",
+    "uniform_title": "Nabi, 1641 or 1642-1712. Fetihnâme-i Kamaniçe",
+    "uniform_title_key": "4701",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نابى",
+      "name": "Nabi, 1641 or 1642-1712",
+      "viaf": "https://viaf.org/viaf/4961560",
+      "lc": "https://id.loc.gov/authorities/names/n86115443"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 52v-90v",
+    "layout": "1-2 column(s), 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Shaʻbān 1088 AH",
+    "year": 1677,
+    "part_notes": "<p>Portions completed at different dates; colophons, fol. 49r, 90v (name of scribe effaced)</p>",
+    "notes": "<p>Additional poems, rear flyleaf</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Correspondence",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "رساله در فتح قمانیجه",
+    "author_name": "نابی",
+    "author_slug": "nabi-rahavi-yusof-ebn-e-abd-ol-lah-14156",
+    "language": "ترکی",
+    "transliteration": "fetihnâme-i kamaniçe",
+    "key": "vhmml:4701",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 972/4",
+   "folios": 119,
+   "range": "91ر تا 119پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "شعبان 1088ق",
+   "incipit_text": "کنون وقتست کزکلک سخن کوی بسوی ذکر پیغمبر نهم روی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504110",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504110,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504110",
+    "shelfmark": "MS 972",
+    "project": "CFMM 00972",
+    "title": "Dürretüʼt-tâc fî sîreti sâhibiʼl-miʻrâc",
+    "title_ns": "صفات النبي",
+    "alternate_titles": [
+     "Life of the Prophet",
+     "Siyer",
+     "Durrat al-tāj fī sīrat ṣāḥib al-miʻrāj"
+    ],
+    "author": "Veysî, 1561-1628",
+    "author_ns": "ويسى",
+    "author_viaf": "https://viaf.org/viaf/264520218",
+    "author_lc": "https://id.loc.gov/authorities/names/n84000135",
+    "uniform_title": "Veysî, 1561-1628. Dürretüʼt-tâc fî sîreti sâhibiʼl-miʻrâc",
+    "uniform_title_key": "5708",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ويسى",
+      "name": "Veysî, 1561-1628",
+      "viaf": "https://viaf.org/viaf/264520218",
+      "lc": "https://id.loc.gov/authorities/names/n84000135"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 91r-119v",
+    "layout": "1-2 column(s), 17 lines per page",
+    "script": "Nasta‘līq",
+    "date": "Shaʻbān 1088 AH",
+    "year": 1677,
+    "part_notes": "<p>Portions completed at different dates; colophons, fol. 49r, 90v (name of scribe effaced)</p>",
+    "notes": "<p>Additional poems, rear flyleaf</p>",
+    "genres": [
+     "Poems",
+     "Historical works",
+     "Correspondence",
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "صفات-النبی-104075",
+    "method": "title_site_no_author",
+    "via_record": "vhmml:520853"
+   }
+  },
+  {
+   "shelfmark": "MS 973/8",
+   "folios": 132,
+   "range": "128ر تا 132پ",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "توحیدله اولور هر درده درمان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504111",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504111,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504111",
+    "shelfmark": "MS 973",
+    "project": "CFMM 00973",
+    "title": "Dîvân-ı ilâhiyât",
+    "title_ns": "الهيات",
+    "alternate_titles": [
+     "Hymns"
+    ],
+    "author": "Hüdâyî, Aziz Mahmud, 1543 or 1544-1628",
+    "author_ns": "محمود افندى",
+    "author_viaf": "https://viaf.org/viaf/140016457",
+    "author_lc": "https://id.loc.gov/authorities/names/n85244286",
+    "uniform_title": "Mahmut Hüdayî, 1543 or 1544-1628. Dîvân-ı ilâhiyât",
+    "uniform_title_key": "4556",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "محمود افندى",
+      "name": "Hüdâyî, Aziz Mahmud, 1543 or 1544-1628",
+      "viaf": "https://viaf.org/viaf/140016457",
+      "lc": "https://id.loc.gov/authorities/names/n85244286"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 128r-132v",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes and poems, fol. [1]r, 27r, 46v-48r, 66v-67r, 132v</p>",
+    "genres": [
+     "Prayers",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "الهیات-93920",
+    "method": "title_author",
+    "via_copy": "at-vienna-onb|Cod. Mixt. 1129/1"
+   }
+  },
+  {
+   "shelfmark": "MS 974/1",
+   "folios": 110,
+   "range": "1ر تا 65ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "12 صفر 1151ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504112",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504112,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504112",
+    "shelfmark": "MS 974",
+    "project": "CFMM 00974",
+    "title": "Vasiyetnâme",
+    "title_ns": "وصية نامه",
+    "alternate_titles": [
+     "Risale-i Birgivi",
+     "Testament"
+    ],
+    "author": "Birgivî Mehmet Efendi, approximately 1522-1573",
+    "author_ns": "البركوى محمد افندى",
+    "author_viaf": "https://viaf.org/viaf/59888184",
+    "author_lc": "https://id.loc.gov/authorities/names/n87844807",
+    "uniform_title": "Birgivî Mehmet Efendi, approximately 1522-1573. Vasiyetnâme",
+    "uniform_title_key": "2847",
+    "uniform_title_viaf": "https://viaf.org/viaf/293740807",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020074767",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "البركوى محمد افندى",
+      "name": "Birgivî Mehmet Efendi, approximately 1522-1573",
+      "viaf": "https://viaf.org/viaf/59888184",
+      "lc": "https://id.loc.gov/authorities/names/n87844807"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 1r-65r",
+    "layout": "1 column, 13-19 lines per page",
+    "script": "Naskh",
+    "date": "12 Ṣafar 1151 AH",
+    "year": 1738,
+    "part_notes": "<p>Colophon, fol. 65r</p>",
+    "notes": "<p>Notes, fol. 65v</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "vasiyyat-v34-947",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 974/2",
+   "folios": 110,
+   "range": "69ر تا 110پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "12 صفر 1151ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504112",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504112,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504112",
+    "shelfmark": "MS 974",
+    "project": "CFMM 00974",
+    "title": "Esrâr-ı hikmet",
+    "title_ns": "اسرار حكمت",
+    "alternate_titles": [
+     "Adventures of Ibn Sīnā"
+    ],
+    "author": "Medhî, active 16th century-17th century",
+    "author_viaf": "https://viaf.org/viaf/172114895",
+    "author_lc": "https://id.loc.gov/authorities/names/no2011108471",
+    "uniform_title": "Medhî, active 16th century-17th century. Esrâr-ı hikmet",
+    "uniform_title_key": "10812",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Medhî, active 16th century-17th century",
+      "viaf": "https://viaf.org/viaf/172114895",
+      "lc": "https://id.loc.gov/authorities/names/no2011108471"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 69r-110v",
+    "layout": "1 column, 13-19 lines per page",
+    "script": "Naskh",
+    "date": "12 Ṣafar 1151 AH",
+    "year": 1738,
+    "part_notes": "<p>Colophon, fol. 65r</p>",
+    "notes": "<p>Notes, fol. 65v</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "اسرار حکمت",
+    "author_name": "Medhî, active 16th century-17th century",
+    "language": "ترکی",
+    "transliteration": "esrâr-ı hikmet",
+    "key": "vhmml:10812",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 976",
+   "folios": 49,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "حمد اول الله عظیم الشانه مبدع دائره امکانه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504114",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504114,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504114",
+    "shelfmark": "MS 976",
+    "project": "CFMM 00976",
+    "title": "Hayrînâme",
+    "title_ns": "خيرية",
+    "alternate_titles": [
+     "Hayriyye",
+     "Book of advice"
+    ],
+    "author": "Nabi, 1641 or 1642-1712",
+    "author_ns": "نابى",
+    "author_viaf": "https://viaf.org/viaf/4961560",
+    "author_lc": "https://id.loc.gov/authorities/names/n86115443",
+    "uniform_title": "Nabi, 1641 or 1642-1712. Hayriname",
+    "uniform_title_key": "3019",
+    "uniform_title_viaf": "https://viaf.org/viaf/217036578",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020112593",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نابى",
+      "name": "Nabi, 1641 or 1642-1712",
+      "viaf": "https://viaf.org/viaf/4961560",
+      "lc": "https://id.loc.gov/authorities/names/n86115443"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "layout": "2 columns, 15-22 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes, front and rear flyleaves</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "xayri-name-v14-519",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 978/2",
+   "folios": 132,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504116",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504116,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504116",
+    "shelfmark": "MS 978",
+    "project": "CFMM 00978",
+    "title": "Gulistān",
+    "title_ns": "گلستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Gulistān",
+    "uniform_title_key": "373",
+    "uniform_title_viaf": "https://viaf.org/viaf/313404081",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018028709",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 13-14 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Notes and calculations, including notes dated 1278-1297 AH (1862-1880 CE), fol. 48v, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Correspondence",
+     "Poems",
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 978/3",
+   "folios": 132,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "18 صفر 1047ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504116",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504116,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504116",
+    "shelfmark": "MS 978",
+    "project": "CFMM 00978",
+    "title": "Leylâ ile Mecnun",
+    "title_ns": "ليلى ايله مجنون",
+    "alternate_titles": [
+     "Romance of Laylá and Majnūn",
+     "Leyli və Məcnun"
+    ],
+    "author": "Fuzûlî, 1495?-1556",
+    "author_ns": "فضولى",
+    "author_viaf": "https://viaf.org/viaf/124239930",
+    "author_lc": "https://id.loc.gov/authorities/names/n84156556",
+    "uniform_title": "Fuzulî, 1495?-1556. Leylâ ile Mecnun",
+    "uniform_title_key": "3299",
+    "uniform_title_viaf": "https://viaf.org/viaf/26145971353232331172",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2008004005",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فضولى",
+      "name": "Fuzûlî, 1495?-1556",
+      "viaf": "https://viaf.org/viaf/124239930",
+      "lc": "https://id.loc.gov/authorities/names/n84156556"
+     }
+    ],
+    "languages": [
+     "Azerbaijani"
+    ],
+    "layout": "2 columns, 17 lines per page",
+    "script": "Naskh",
+    "date": "18 Ṣafar 1047 AH",
+    "year": 1637,
+    "part_notes": "<p>Copied by احمد. Colophon, fol. 119r</p>",
+    "notes": "<p>Notes and calculations, including notes dated 1278-1297 AH (1862-1880 CE), fol. 48v, rear flyleaf. Folio numbers are approximate</p>",
+    "genres": [
+     "Correspondence",
+     "Poems",
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "لیلی ایله مجنون",
+    "author_name": "فضولی",
+    "language": "ترکی آذری",
+    "transliteration": "leylâ ile mecnun",
+    "key": "vhmml:3299",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 979",
+   "pages": 86,
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504117",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504117,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504117",
+    "shelfmark": "MS 979",
+    "project": "CFMM 00979",
+    "title": "Vasiyetnâme",
+    "title_ns": "وصية نامه",
+    "alternate_titles": [
+     "Risale-i Birgivi",
+     "Testament"
+    ],
+    "author": "Birgivî Mehmet Efendi, approximately 1522-1573",
+    "author_ns": "بركوى محمد افندى",
+    "author_viaf": "https://viaf.org/viaf/59888184",
+    "author_lc": "https://id.loc.gov/authorities/names/n87844807",
+    "uniform_title": "Birgivî Mehmet Efendi, approximately 1522-1573. Vasiyetnâme",
+    "uniform_title_key": "2847",
+    "uniform_title_viaf": "https://viaf.org/viaf/293740807",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020074767",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "بركوى محمد افندى",
+      "name": "Birgivî Mehmet Efendi, approximately 1522-1573",
+      "viaf": "https://viaf.org/viaf/59888184",
+      "lc": "https://id.loc.gov/authorities/names/n87844807"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "vasiyyat-v34-947",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 981",
+   "pages": 80,
+   "lines": 19,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504119",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504119,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504119",
+    "shelfmark": "MS 981",
+    "project": "CFMM 00981",
+    "title": "Münşeat",
+    "title_ns": "منشئات",
+    "alternate_titles": [
+     "Collected works"
+    ],
+    "author": "Nabi, 1641 or 1642-1712",
+    "author_ns": "نابى افندى",
+    "author_viaf": "https://viaf.org/viaf/4961560",
+    "author_lc": "https://id.loc.gov/authorities/names/n86115443",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نابى افندى",
+      "name": "Nabi, 1641 or 1642-1712",
+      "viaf": "https://viaf.org/viaf/4961560",
+      "lc": "https://id.loc.gov/authorities/names/n86115443"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "layout": "1 column, 19 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Text copied diagonally</p>",
+    "genres": [
+     "Correspondence"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "منشئات-94027",
+    "method": "title_author",
+    "via_record": "vhmml:528472"
+   }
+  },
+  {
+   "shelfmark": "MS 1084",
+   "pages": 219,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "منت خدای را عز و جل که طاعتش موجب قربتست",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/504222",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 504222,
+    "url": "https://w3id.org/vhmml/readingRoom/view/504222",
+    "shelfmark": "MS 1084",
+    "project": "CFMM 01084",
+    "title": "Gulistān",
+    "title_ns": "كلستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Gulistān",
+    "uniform_title_key": "373",
+    "uniform_title_viaf": "https://viaf.org/viaf/313404081",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018028709",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1-2 column(s), 11 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Poems, front flyleaf</p>",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

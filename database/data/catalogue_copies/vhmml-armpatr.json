@@ -1,0 +1,82 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "tr-istanbul-armenian-patriarch-collection",
+  "name": "بطریرک‌نشین ارمنی استانبول، مجموعۀ بطریرک",
+  "city": "استانبول",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ بطریرک‌نشین ارمنی استانبول، مجموعۀ بطریرک"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 162",
+   "folios": 242,
+   "range": "1ر تا 241پ",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 15م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/511131",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 511131,
+    "url": "https://w3id.org/vhmml/readingRoom/view/511131",
+    "shelfmark": "MS 162",
+    "project": "APIP 00162",
+    "title": "Hurşîdnâme",
+    "title_ns": "خرشيد نامه",
+    "alternate_titles": [
+     "Romance of Khūrshīd and Farrukhshād"
+    ],
+    "author": "Şeyhoğlu Mustafa, approximately 1341-",
+    "author_ns": "شيخ اوغلي مصطفى",
+    "author_viaf": "https://viaf.org/viaf/115060447",
+    "author_lc": "https://id.loc.gov/authorities/names/no88000655",
+    "uniform_title": "Şeyhoğlu Mustafa, approximately 1341- Hurşîd-nâme",
+    "uniform_title_key": "8814",
+    "uniform_title_viaf": "https://viaf.org/viaf/175182471",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no88000650",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شيخ اوغلي مصطفى",
+      "name": "Şeyhoğlu Mustafa, approximately 1341-",
+      "viaf": "https://viaf.org/viaf/115060447",
+      "lc": "https://id.loc.gov/authorities/names/no88000655"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 1r-241v",
+    "layout": "2 columns, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Composition dated Rabīʻ al-Awwal 789 AH (1387 CE), fol. 241r</p>",
+    "notes": "<p>Notes and diagrams on grammar, front flyleaf</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ed Mathews, Jr.; cataloged by Ani Shahinian and Josh Mugler"
+   },
+   "work": {
+    "title": "خرشید نامه",
+    "author_name": "شیخ اوغلی مصطفی",
+    "language": "ترکی",
+    "transliteration": "hurşîdnâme",
+    "key": "vhmml:8814",
+    "method": "no_match"
+   }
+  }
+ ]
+}

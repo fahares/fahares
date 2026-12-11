@@ -1,0 +1,124 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "sy-aleppo-syriac-orthodox-archdiocese",
+  "name": "مطران‌نشین سریانی ارتدکس حلب",
+  "city": "حلب",
+  "country": "سوریه",
+  "full_name": "کتابخانۀ مطران‌نشین سریانی ارتدکس حلب، حلب"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 41 H",
+   "pages": 528,
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "1151ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/508411",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 508411,
+    "url": "https://w3id.org/vhmml/readingRoom/view/508411",
+    "shelfmark": "MS 41 H",
+    "project": "SOAA 00041 H",
+    "title": "Maqāmāt",
+    "title_ns": "مقامات",
+    "author": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+    "author_ns": "حريري، القاسم بن علي",
+    "author_viaf": "https://viaf.org/viaf/9907600",
+    "author_lc": "https://id.loc.gov/authorities/names/n82164402",
+    "uniform_title": "Ḥarīrī, 1054-1122. Maqāmāt",
+    "uniform_title_key": "390",
+    "uniform_title_viaf": "https://viaf.org/viaf/183074928",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n82164962",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حريري، القاسم بن علي",
+      "name": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+      "viaf": "https://viaf.org/viaf/9907600",
+      "lc": "https://id.loc.gov/authorities/names/n82164402"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "date": "11 Muḥarram 1151 AH",
+    "year": 1738,
+    "part_notes": "<p>Colophon on pages 527-528</p>",
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "maqamat-e-hariri-v31-271",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 42 H/4",
+   "folios": 238,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "1894م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/508413",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 508413,
+    "url": "https://w3id.org/vhmml/readingRoom/view/508413",
+    "shelfmark": "MS 42 H",
+    "project": "SOAA 00042 H",
+    "title": "Baḥth al-maṭālib wa-ḥathth al-ṭālib. Selections",
+    "title_ns": "بحث المطالب",
+    "alternate_titles": [
+     "Arabic grammar"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Baḥth al-maṭālib wa-ḥathth al-ṭālib",
+    "uniform_title_key": "2537",
+    "uniform_title_viaf": "https://viaf.org/viaf/1102158309881506690004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "year": 1894,
+    "item_notes": "<p>Contains section on analysis of example sentences</p>",
+    "part_notes": "<p>Colophon on&nbsp;fol. 238r</p>",
+    "genres": [
+     "Grammars",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "بحث-المطالب-77372",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2302"
+   }
+  }
+ ]
+}

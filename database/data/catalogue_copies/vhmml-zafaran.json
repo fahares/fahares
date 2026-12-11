@@ -1,0 +1,73 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "tr-mardin-dayr-al-zafaran",
+  "name": "دیر الزعفران",
+  "city": "ماردین",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ دیر الزعفران، ماردین"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 200",
+   "folios": 59,
+   "lines": 18,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/122669",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 122669,
+    "url": "https://w3id.org/vhmml/readingRoom/view/122669",
+    "shelfmark": "MS 200",
+    "project": "ZFRN 00200",
+    "title": "ʻIqd al-jumān fi ʻilm al-bayān",
+    "title_ns": "كتاب عقد الجمان في علم البديع والبيان",
+    "alternate_titles": [
+     "Pearl necklace"
+    ],
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_ns": "يازجي، ناصيف",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "uniform_title": "Yāzijī, Nāṣīf, 1800-1871. ʻIqd al-jumān fi ʻilm al-bayān",
+    "uniform_title_key": "7609",
+    "uniform_title_viaf": "https://viaf.org/viaf/632167265480272610001",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022154159",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يازجي، ناصيف",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Rhetorical works"
+    ]
+   },
+   "work": {
+    "slug": "eqd-ol-joman-v22-1841",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

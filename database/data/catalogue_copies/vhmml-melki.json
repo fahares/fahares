@@ -1,0 +1,74 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "lb-jounieh-bishop-melki",
+  "name": "کتابخانۀ شخصی اسقف ملکی",
+  "city": "جونیه",
+  "country": "لبنان",
+  "full_name": "کتابخانۀ شخصی اسقف ملکی، جونیه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "Melki 00002",
+   "folios": 180,
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/607615",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 607615,
+    "url": "https://w3id.org/vhmml/readingRoom/view/607615",
+    "project": "Melki 00002",
+    "title": "al-Shifāʼ fī taʻrīf ḥuqūq al-Muṣṭafá",
+    "title_ns": "الشفاء في تعريف حقوق المصطفى",
+    "alternate_titles": [
+     "Miracles of the Prophet"
+    ],
+    "author": "ʻIyāḍ ibn Mūsá, 1083-1149",
+    "author_ns": "عياض بن موسى",
+    "author_viaf": "https://viaf.org/viaf/100258069",
+    "author_lc": "https://id.loc.gov/authorities/names/n83017679",
+    "uniform_title": "ʻIyāḍ ibn Mūsá, 1083-1149. Shifāʼ fī taʻrīf ḥuqūq al-Muṣṭafá",
+    "uniform_title_key": "1227",
+    "uniform_title_viaf": "https://viaf.org/viaf/206090073",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018080777",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عياض بن موسى",
+      "name": "ʻIyāḍ ibn Mūsá, 1083-1149",
+      "viaf": "https://viaf.org/viaf/100258069",
+      "lc": "https://id.loc.gov/authorities/names/n83017679"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Excerpts on Solomon, fol. 179r-180v. Folio numbers are approximate</p>",
+    "genres": [
+     "Sīrah literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "as-sifa-bi-tarif-i-uquq-il-mustafa-v21-139",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

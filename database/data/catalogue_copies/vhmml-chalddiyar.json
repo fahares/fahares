@@ -1,0 +1,310 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "tr-istanbul-chaldean-diyarbakir-archdiocese",
+  "name": "مطران‌نشین کلدانی دیاربکر",
+  "city": "استانبول",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ مطران‌نشین کلیسای کاتولیک کلدانی دیاربکر، استانبول"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 2/2",
+   "folios": 333,
+   "range": "3پ تا 333ر",
+   "lines": 28,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله خالق الخلق ومبدئه وباسط الرزق ومنمیه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/877816",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 877816,
+    "url": "https://w3id.org/vhmml/readingRoom/view/877816",
+    "shelfmark": "MS 2",
+    "project": "CCI 00002",
+    "title": "al-Uṣūl fī sharḥ al-Fuṣūl",
+    "title_ns": "الأصول في شرح الفصول",
+    "alternate_titles": [
+     "Commentary on Hippocrates's Aphorisms"
+    ],
+    "author": "Ibn al-Quff, Yaʻqūb ibn Isḥāq, 1233-1286",
+    "author_ns": "امين الدولة ابو الفرج ابن يعقوب بن اسحق المعروف بابن القف المتطبب المسيحي",
+    "author_viaf": "https://viaf.org/viaf/90068840",
+    "author_lc": "https://id.loc.gov/authorities/names/n90692575",
+    "uniform_title": "Ibn al-Quff, Yaʻqūb ibn Isḥāq, 1233-1286. Uṣūl fī sharḥ al-Fuṣūl",
+    "uniform_title_key": "4092",
+    "uniform_title_viaf": "https://viaf.org/viaf/601164963945724300003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021090688",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "امين الدولة ابو الفرج ابن يعقوب بن اسحق المعروف بابن القف المتطبب المسيحي",
+      "name": "Ibn al-Quff, Yaʻqūb ibn Isḥāq, 1233-1286",
+      "viaf": "https://viaf.org/viaf/90068840",
+      "lc": "https://id.loc.gov/authorities/names/n90692575"
+     },
+     {
+      "name": "Hippocrates, approximately 460 BCE-approximately 377 BCE",
+      "viaf": "https://viaf.org/viaf/287984736",
+      "lc": "https://id.loc.gov/authorities/names/n79005643"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3v-333r",
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Scientific works",
+     "Medical works",
+     "Commentaries"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; cataloged by Mikkel Jørgensen (Introduction to Arabic Manuscript Studies)"
+   },
+   "work": {
+    "slug": "al-usul-fi-s-il-fusul-v4-656",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 63/1",
+   "folios": 138,
+   "range": "1ر تا 84ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "شعبان 998ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/877871",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 877871,
+    "url": "https://w3id.org/vhmml/readingRoom/view/877871",
+    "shelfmark": "MS 63",
+    "project": "CCI 00063",
+    "title": "al-Hādiyah ilá ḥall al-Kāfiyah",
+    "title_ns": "الهادية إلى حل الكافية",
+    "alternate_titles": [
+     "Commentary on Ibn al-Ḥājib's grammar al-Kāfiyah"
+    ],
+    "author": "ʻAlāʼ al-Tibrīzī, ʻAbd Allāh ibn ʻAlī, active 1301",
+    "author_ns": "العلاء التبريزي، عبد الله بن علي",
+    "author_viaf": "https://viaf.org/viaf/7639175417629704080007",
+    "author_lc": "https://id.loc.gov/authorities/names/no2025087490",
+    "uniform_title": "ʻAlāʼ al-Tibrīzī, ʻAbd Allāh ibn ʻAlī, active 1301. Hādiyah ilá ḥall al-Kāfiyah",
+    "uniform_title_key": "11004",
+    "uniform_title_viaf": "https://viaf.org/viaf/8127175417618304080006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025087491",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "العلاء التبريزي، عبد الله بن علي",
+      "name": "ʻAlāʼ al-Tibrīzī, ʻAbd Allāh ibn ʻAlī, active 1301",
+      "viaf": "https://viaf.org/viaf/7639175417629704080007",
+      "lc": "https://id.loc.gov/authorities/names/no2025087490"
+     },
+     {
+      "name": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+      "viaf": "https://viaf.org/viaf/29665940",
+      "lc": "https://id.loc.gov/authorities/names/n82162164"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-84r",
+    "layout": "1 column, 14-17 lines per page",
+    "script": "Naskh",
+    "date": "Shaʻbān 998 AH",
+    "year": 1590,
+    "part_notes": "<p>Colophon in Turkish, fol. 84r</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الهادیة إلی حل الکافیة",
+    "author_name": "العلاء التبریزی، عبد الله بن علی",
+    "language": "عربی",
+    "transliteration": "al-hādiya ilá ḥall-ul kāfiya",
+    "key": "vhmml:11004",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 63/2",
+   "folios": 138,
+   "range": "86پ تا 138پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "شعبان 998ق",
+   "incipit_text": "الحمد لمن وجب علینا ثناء ثم ولمن لا یزول من حیث النعم علینا غنا ثمه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/877871",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 877871,
+    "url": "https://w3id.org/vhmml/readingRoom/view/877871",
+    "shelfmark": "MS 63",
+    "project": "CCI 00063",
+    "title": "Iʻrāb al-ʻAwāmil al-miʼah al-naḥwīyah",
+    "title_ns": "عوامل",
+    "alternate_titles": [
+     "Grammatical commentary on al-Jurjānī's treatise al-ʻAwāmil al-miʼah"
+    ],
+    "author": "Iznīqī, ʻĀshiq ibn Qāsim, -1538",
+    "author_ns": "الإزيقي، عاشق بن قاسم",
+    "uniform_title": "Iznīqī, ʻĀshiq ibn Qāsim, -1538. Iʻrāb al-ʻAwāmil al-miʼah al-naḥwīyah",
+    "uniform_title_key": "4219",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الإزيقي، عاشق بن قاسم",
+      "name": "Iznīqī, ʻĀshiq ibn Qāsim, -1538"
+     },
+     {
+      "name": "Jurjānī, ʻAbd al-Qāhir ibn ʻAbd al-Raḥmān, -1078?",
+      "viaf": "https://viaf.org/viaf/9918029",
+      "lc": "https://id.loc.gov/authorities/names/n82231560"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 86v-138v",
+    "layout": "1 column, 14-17 lines per page",
+    "script": "Naskh",
+    "date": "Shaʻbān 998 AH",
+    "year": 1590,
+    "part_notes": "<p>Colophon in Turkish, fol. 84r</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "irab-ul-awamil-il-mia-v4-1064",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 66",
+   "folios": 91,
+   "range": "1ر تا 91پ",
+   "lines": 13,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/877874",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 877874,
+    "url": "https://w3id.org/vhmml/readingRoom/view/877874",
+    "shelfmark": "MS 66",
+    "project": "CCI 00066",
+    "title": "Mukhtaṣar al-kamāl al-Masīḥī",
+    "title_ns": "الكمال المسيحي",
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "فرحات، جرمانوس",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Mukhtaṣar al-kamāl al-Masīḥī",
+    "uniform_title_key": "6286",
+    "uniform_title_viaf": "https://viaf.org/viaf/7707165628861042480001",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022075930",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرحات، جرمانوس",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-91v",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Treatise on Christian perfection</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "مختصر-الکمال-المسیحی-111253",
+    "method": "words_author",
+    "via_record": "vhmml:502586"
+   }
+  },
+  {
+   "shelfmark": "MS 31",
+   "folios": 137,
+   "range": "1پ تا 137پ",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "حمدا للاب الابدی الذی تراف علینا برحمته وشکرا للابن الوحید الازلی الذی هدانا بحکمته",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/880214",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 880214,
+    "url": "https://w3id.org/vhmml/readingRoom/view/880214",
+    "shelfmark": "MS 31",
+    "project": "CCI 00031",
+    "title": "Sharḥ al-Ajurrūmīyah lil-millah al-Naṣrānīyah",
+    "title_ns": "شرح الأجرومية للملة النصرانية",
+    "alternate_titles": [
+     "Christian commentary on Ibn Ājurrūm's Ajurrūmīyah"
+    ],
+    "author": "Qudsī, Gharīghūriyūs Niʻmah, -1745",
+    "author_ns": "قدسي، غريغوريوس نعمة",
+    "uniform_title": "Qudsī, Gharīghūriyūs Niʻmah, -1745. Sharḥ al-Ajurrūmīyah lil-millah al-Naṣrānīyah",
+    "uniform_title_key": "4389",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قدسي، غريغوريوس نعمة",
+      "name": "Qudsī, Gharīghūriyūs Niʻmah, -1745"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-137v",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents, fol. 3v-5r</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "شرح-الأجرومیة-للملة-النصرانیة-93598",
+    "method": "title_author",
+    "via_record": "vhmml:527922"
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "sy-homs-syriac-orthodox-archdiocese",
+  "name": "مطران‌نشین سریانی ارتدکس حمص",
+  "city": "حمص",
+  "country": "سوریه",
+  "full_name": "کتابخانۀ مطران‌نشین کلیسای ارتدکس سریانی، حمص"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "SOAH 00072",
+   "folios": 202,
+   "range": "1ر تا 200پ",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "1816م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/512423",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 512423,
+    "url": "https://w3id.org/vhmml/readingRoom/view/512423",
+    "project": "SOAH 00072",
+    "title": "al-Tārīkh al-Rūmī al-ʻajīb al-majīd wa-huwa min ʻahd Ādam ilá ayyām Qusṭanṭīn al-saʻīd",
+    "title_ns": "كتاب التاريخ الرومي العجيب المجيد وهو من عهد آدم الى أيام قسطنطين السعيد",
+    "author": "Dōrotheos, Metropolitan of Monemvasia, active 16th century-17th century",
+    "author_viaf": "https://viaf.org/viaf/39291465",
+    "author_lc": "https://id.loc.gov/authorities/names/nr98024803",
+    "uniform_title": "Dōrotheos, Metropolitan of Monemvasia, active 16th century-17th century. Chronographos",
+    "uniform_title_key": "2652",
+    "uniform_title_viaf": "https://viaf.org/viaf/957159820901814000006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020096486",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Dōrotheos, Metropolitan of Monemvasia, active 16th century-17th century",
+      "viaf": "https://viaf.org/viaf/39291465",
+      "lc": "https://id.loc.gov/authorities/names/nr98024803"
+     },
+     {
+      "type": "Translator",
+      "name": "Makāriyūs III ibn al-Zaʻīm, Patriarch of Antioch, -1672",
+      "viaf": "https://viaf.org/viaf/68841144",
+      "lc": "https://id.loc.gov/authorities/names/nr98009150"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-200v",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "year": 1816,
+    "part_notes": "<p>Colophon on fol. 200v</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by James E. Walters"
+   },
+   "work": {
+    "title": "کتاب التاریخ الرومی العجیب المجید وهو من عهد آدم الی أیام قسطنطین السعید",
+    "author_name": "Dōrotheos, Metropolitan of Monemvasia, active 16th century-17th century",
+    "language": "عربی",
+    "transliteration": "at-tārīx-ur rūmī-l ‘ajīb-il majīd wa huwa min ‘ahd ādam ilá ayyām qusṭanṭīn-us sa‘īd",
+    "key": "vhmml:2652",
+    "method": "no_match"
+   }
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "iq-ankawa-bishop-jak-ishaq",
+  "name": "کتابخانۀ شخصی اسقف ژاک اسحاق",
+  "city": "عینکاوه",
+  "country": "عراق",
+  "full_name": "کتابخانۀ شخصی اسقف ژاک اسحاق، عینکاوه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "BJI 00011",
+   "folios": 162,
+   "range": "3ر تا 160ر",
+   "lines": 23,
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "وبعده فاننی لما اسعفت الاخوان والاصدقآء لاجل بغیة مرادهم من لغتهم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/602877",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 602877,
+    "url": "https://w3id.org/vhmml/readingRoom/view/602877",
+    "project": "BJI 00011",
+    "title": "Asfār al-asrār",
+    "title_ns": "أسفار الأسرار",
+    "alternate_titles": [
+     "Books of secrets"
+    ],
+    "author": "Ṣalībā ibn Yūḥannā, active 14th century",
+    "author_ns": "ܨܠܝܒܐ ابن يوحنا القسيس الموصلي",
+    "author_viaf": "https://viaf.org/viaf/49162734",
+    "author_lc": "https://id.loc.gov/authorities/names/nr2002014314",
+    "uniform_title": "Ṣalībā ibn Yūḥannā, active 14th century. Asfār al-asrār",
+    "uniform_title_key": "7712",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148167565621698750000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2023009357",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ܨܠܝܒܐ ابن يوحنا القسيس الموصلي",
+      "name": "Ṣalībā ibn Yūḥannā, active 14th century",
+      "viaf": "https://viaf.org/viaf/49162734",
+      "lc": "https://id.loc.gov/authorities/names/nr2002014314"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3r-160r",
+    "layout": "1 column, 23 lines per page",
+    "script": "Ruq‘ah",
+    "item_notes": "<p>Composition dated 1643 AG, 1332 CE, fol. 3r</p>",
+    "part_notes": "<p>Note on the earlier manuscripts from which this manuscript was copied, including one dated 1837 CE, fol. 161r</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "أسفار-الأسرار-111366",
+    "method": "title_author",
+    "via_record": "vhmml:503254"
+   }
+  },
+  {
+   "shelfmark": "BJI 00017",
+   "folios": 194,
+   "range": "5ر تا 192ر",
+   "lines": 22,
+   "script_names": "نسخ",
+   "copy_date_raw": "1892م",
+   "incipit_text": "الفصل الاول عن خصوصیات النساطره",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/602883",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 602883,
+    "url": "https://w3id.org/vhmml/readingRoom/view/602883",
+    "project": "BJI 00017",
+    "title": "Tawārīkh kāffat al-jathāliqah aʻnī baṭārikat al-Kaldān wa-al-Nasāṭirah",
+    "title_ns": "تواريخ كافة الجتالقه اعنى بطاركة الكلدان والنصاطره",
+    "alternate_titles": [
+     "History of the Chaldean and Nestorian patriarchs"
+    ],
+    "author": "Assemani, Giuseppe Luigi, 1710?-1782",
+    "author_ns": "السمعاني، يوسف ألويس",
+    "author_viaf": "https://viaf.org/viaf/7381527",
+    "author_lc": "https://id.loc.gov/authorities/names/no2001091574",
+    "uniform_title": "Assemani, Giuseppe Luigi, 1710?-1782. De catholicis seu patriarchis Chaldaeorum et Nestorianorum commentarius historico-chronologicus",
+    "uniform_title_key": "7718",
+    "uniform_title_viaf": "https://viaf.org/viaf/3187170186294124400009",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2023131328",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "السمعاني، يوسف ألويس",
+      "name": "Assemani, Giuseppe Luigi, 1710?-1782",
+      "viaf": "https://viaf.org/viaf/7381527",
+      "lc": "https://id.loc.gov/authorities/names/no2001091574"
+     },
+     {
+      "type": "Translator",
+      "name": "Hindī, Jīrūnīmūs Būluṣ, 1811-1873",
+      "viaf": "https://viaf.org/viaf/25170179347615591060",
+      "lc": "https://id.loc.gov/authorities/names/no2023131324"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 5r-192r",
+    "layout": "1 column, 22 lines per page",
+    "script": "Madnḥāyā, Naskh",
+    "year": 1892,
+    "item_notes": "<p>Translated from Latin. Some headings and phrases in Syriac</p>",
+    "part_notes": "<p>Copied from the translator&#39;s autograph by يعقوب سركيس هلوان. Colophon, fol. 192r. Colophon describes the discovery of the original manuscript in Cizre in 1891 CE</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "تواریخ کافة الجتالقه اعنی بطارکة الکلدان والنصاطره",
+    "author_name": "السمعانی، یوسف ألویس",
+    "language": "عربی",
+    "transliteration": "tawārīx kāffat-ul jaṯāliqa a‘nī baṭārikat-il kaldān wa an-nasāṭira",
+    "key": "vhmml:7718",
+    "method": "no_match"
+   }
+  }
+ ]
+}

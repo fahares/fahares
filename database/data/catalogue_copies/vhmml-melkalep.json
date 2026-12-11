@@ -1,0 +1,4656 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "sy-aleppo-melkite-archdiocese",
+  "name": "مطران‌نشین ملکایی کاتولیک حلب",
+  "city": "حلب",
+  "country": "سوریه",
+  "full_name": "کتابخانۀ مطران‌نشین کلیسای کاتولیک ملکایی، حلب"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "GCAA 00008",
+   "folios": 328,
+   "lines": 23,
+   "dimensions": "22×31.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1841م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502227",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502227,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502227",
+    "project": "GCAA 00008",
+    "title": "Bāb al-iʻrāb ʻan lughat al-Aʻrāb",
+    "title_ns": "باب الاعراب عن لغة الاعراب",
+    "alternate_titles": [
+     "Arabic dictionary"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "جبرائيل فرحات",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Bāb al-iʻrāb ʻan lughat al-Aʻrāb",
+    "uniform_title_key": "6541",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جبرائيل فرحات",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "date": "1 Kānūn al-Thānī 1841 AD",
+    "year": 1841,
+    "genres": [
+     "Dictionaries"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "باب-الإعراب-عن-لغة-الأعراب-110413",
+    "method": "title_author",
+    "via_record": "vhmml:506063"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 01",
+   "folios": 145,
+   "lines": 27,
+   "dimensions": "22.8×32.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1789م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502228",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502228,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502228",
+    "project": "GCAA 00009 01",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 1",
+    "title_ns": "المجلد الاول من التاريخ الكنايسي للكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ādam, Jirmānūs, 1725-1809",
+      "viaf": "https://viaf.org/viaf/43523901",
+      "lc": "https://id.loc.gov/authorities/names/n93902348"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 27 lines per page",
+    "script": "Naskh",
+    "date": "12 Tammūz 1789 AD",
+    "year": 1789,
+    "item_notes": "<p>Note at end of text places the completion of the translation of this volume in Acre in 15 March 1769 AD</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 02",
+   "folios": 140,
+   "lines": 28,
+   "dimensions": "24×35.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1788م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502229",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502229,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502229",
+    "project": "GCAA 00009 02",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 2",
+    "title_ns": "المجلد الثاني من التاريخ الكنايسي للكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ādam, Jirmānūs, 1725-1809",
+      "viaf": "https://viaf.org/viaf/43523901",
+      "lc": "https://id.loc.gov/authorities/names/n93902348"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "Kānūn al-Awwal 1788 AD",
+    "year": 1788,
+    "item_notes": "<p>Note at end of text places the completion of the translation of this volume&nbsp;in 1 August 1777 AD</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 03",
+   "folios": 254,
+   "lines": 28,
+   "dimensions": "21.4×30.9سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1793م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502230",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502230,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502230",
+    "project": "GCAA 00009 03",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 3",
+    "title_ns": "المجلد الثالث من تواريخ الكنايسية الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "Kānūn al-Awwal 1793 AD",
+    "year": 1793,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 04",
+   "folios": 204,
+   "lines": 28,
+   "dimensions": "21.7×31.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502231",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502231,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502231",
+    "project": "GCAA 00009 04",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 4",
+    "title_ns": "المجلد الرابع من التواريخ الكنايسية من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 05",
+   "folios": 186,
+   "lines": 28,
+   "dimensions": "21×30.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502232",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502232,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502232",
+    "project": "GCAA 00009 05",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 5",
+    "title_ns": "المجلد الخامس من التواريخ الكنايسية",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 06",
+   "folios": 199,
+   "lines": 28,
+   "dimensions": "21.2×32.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502233",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502233,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502233",
+    "project": "GCAA 00009 06",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 6",
+    "title_ns": "المجلد السادس من التواريخ الكنايسية تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 07",
+   "folios": 181,
+   "lines": 28,
+   "dimensions": "21×30.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502234",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502234,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502234",
+    "project": "GCAA 00009 07",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 7",
+    "title_ns": "المجلد السابع من تواريخ الكنايسي للكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 08",
+   "folios": 151,
+   "lines": 28,
+   "dimensions": "22.2×33.3سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502235",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502235,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502235",
+    "project": "GCAA 00009 08",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 8",
+    "title_ns": "المجلد الثامن من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 09",
+   "pages": 417,
+   "lines": 25,
+   "dimensions": "21.2×31.3سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1792م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502236",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502236,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502236",
+    "project": "GCAA 00009 09",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 9",
+    "title_ns": "المجلد التاسع من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 25 lines per page",
+    "script": "Naskh",
+    "date": "5 Shubāṭ 1792 AD",
+    "year": 1792,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 10",
+   "folios": 174,
+   "lines": 28,
+   "dimensions": "21.4×31.9سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502237",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502237,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502237",
+    "project": "GCAA 00009 10",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 10",
+    "title_ns": "المجلد العاشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 11",
+   "folios": 177,
+   "lines": 28,
+   "dimensions": "21.3×31.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1792م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502238",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502238,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502238",
+    "project": "GCAA 00009 11",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 11",
+    "title_ns": "المجلد الحادي عشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "17 Shubāṭ 1792 AD",
+    "year": 1792,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 12",
+   "lines": 25,
+   "dimensions": "20.9×31.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502239",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502239,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502239",
+    "project": "GCAA 00009 12",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 12",
+    "title_ns": "المجلد الثاني عشر من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 25 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 13",
+   "folios": 191,
+   "lines": 28,
+   "dimensions": "21×31.4سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502240",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502240,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502240",
+    "project": "GCAA 00009 13",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 13",
+    "title_ns": "المجلد الثالث عشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 14",
+   "folios": 195,
+   "lines": 28,
+   "dimensions": "21×31.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502241",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502241,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502241",
+    "project": "GCAA 00009 14",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 14",
+    "title_ns": "المجلد الرابع عشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 15",
+   "folios": 201,
+   "lines": 28,
+   "dimensions": "21.2×31.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1792م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502242",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502242,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502242",
+    "project": "GCAA 00009 15",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 15",
+    "title_ns": "المجلد الخامس عشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "Ḥazīrān 1792 AD",
+    "year": 1792,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 16",
+   "lines": 28,
+   "dimensions": "20.4×31.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1792م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502243",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502243,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502243",
+    "project": "GCAA 00009 16",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 16",
+    "title_ns": "المجلد السادس عشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "Tishrīn al-Awwal 1792 AD",
+    "year": 1792,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 17",
+   "pages": 397,
+   "range": "1–396",
+   "lines": 25,
+   "dimensions": "20.7×31.4سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1792م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502244",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502244,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502244",
+    "project": "GCAA 00009 17",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 17",
+    "title_ns": "المجلد السابع عشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-396",
+    "layout": "1 column, 25 lines per page",
+    "script": "Naskh",
+    "date": "3 Tishrīn al-Thānī 1792 AD",
+    "year": 1792,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 18",
+   "folios": 190,
+   "lines": 28,
+   "dimensions": "21×31.3سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502245",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502245,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502245",
+    "project": "GCAA 00009 18",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 18",
+    "title_ns": "المجلد الثامن عشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 19",
+   "lines": 28,
+   "dimensions": "21.7×23.7سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502246",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502246,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502246",
+    "project": "GCAA 00009 19",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 19",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Writing space and margins are irregular</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 20",
+   "folios": 215,
+   "lines": 28,
+   "dimensions": "20.5×31سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1793م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502247",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502247,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502247",
+    "project": "GCAA 00009 20",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 20",
+    "title_ns": "المجلد العشرون من تواريخ الكنايسي للكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "15 Kānūn al-Thānī 1793 AD",
+    "year": 1793,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 21",
+   "folios": 180,
+   "lines": 28,
+   "dimensions": "21.4×31.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1793م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502248",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502248,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502248",
+    "project": "GCAA 00009 21",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 21",
+    "title_ns": "المجلد الحادي والعشرون من تواريخ الكنايسي للكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "15 Ādhār 1793 AD",
+    "year": 1793,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 23",
+   "pages": 374,
+   "range": "1–367",
+   "lines": 25,
+   "dimensions": "21.2×31.3سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1793م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502249",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502249,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502249",
+    "project": "GCAA 00009 23",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 23",
+    "title_ns": "المجلد الثالث والعشرون من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-367",
+    "layout": "1 column, 25 lines per page",
+    "script": "Naskh",
+    "date": "23 Ayyār 1793 AD",
+    "year": 1793,
+    "part_notes": "<p>Table&nbsp;of contents precedes paginated text</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00009 24",
+   "folios": 207,
+   "lines": 28,
+   "dimensions": "21.3×31سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1793م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502250",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502250,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502250",
+    "project": "GCAA 00009 24",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 24",
+    "title_ns": "المجلد الرابع العشرون من تواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "date": "Āb 1793 AD",
+    "year": 1793,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00070",
+   "folios": 327,
+   "dimensions": "20×29.9سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502305",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502305,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502305",
+    "project": "GCAA 00070",
+    "title": "Physics",
+    "title_ns": "الكتاب الثالث في العلم الطبيعي",
+    "author": "Tūlāwī, Buṭrus, 1657-1745",
+    "author_ns": "تولاوي، بطرس",
+    "author_viaf": "https://viaf.org/viaf/35591705",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022075199",
+    "uniform_title": "Tūlāwī, Buṭrus, 1657-1745. ʻIlm al-ṭabīʻī",
+    "uniform_title_key": "8407",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تولاوي، بطرس",
+      "name": "Tūlāwī, Buṭrus, 1657-1745",
+      "viaf": "https://viaf.org/viaf/35591705",
+      "lc": "https://id.loc.gov/authorities/names/no2022075199"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "script": "Naskh",
+    "genres": [
+     "Scientific works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "الکتاب-الثالث-فی-العلم-الطبیعی-110482",
+    "method": "title_author",
+    "via_record": "vhmml:505888"
+   }
+  },
+  {
+   "shelfmark": "MS 71",
+   "pages": 174,
+   "lines": 23,
+   "dimensions": "20.8×30.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "وبعد فلا یخفی علیک ایها القاری النجیب ان العلم الالهی هو اشرف قسم من اقسام الفلسفة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502306",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502306,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502306",
+    "shelfmark": "MS 71",
+    "project": "GCAA 00071",
+    "title": "al-ʻIlm al-ilāhī",
+    "title_ns": "علم الالهي",
+    "alternate_titles": [
+     "Metaphysics",
+     "al-Falsafah. Book 4"
+    ],
+    "author": "Tūlāwī, Buṭrus, 1657-1745",
+    "author_ns": "تولاوي، بطرس",
+    "author_viaf": "https://viaf.org/viaf/35591705",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022075199",
+    "uniform_title": "Tūlāwī, Buṭrus, 1657-1745. ʻIlm al-ilāhī",
+    "uniform_title_key": "7452",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تولاوي، بطرس",
+      "name": "Tūlāwī, Buṭrus, 1657-1745",
+      "viaf": "https://viaf.org/viaf/35591705",
+      "lc": "https://id.loc.gov/authorities/names/no2022075199"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages [1]-163",
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents, pages [2]-[4]</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 109</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "العلم-الالهی-111125",
+    "method": "title_author",
+    "via_copy": "lb-khinshara-basilian-choueirite-order|MS 435/4"
+   }
+  },
+  {
+   "shelfmark": "MS 72",
+   "folios": 95,
+   "range": "2پ تا 93ر",
+   "lines": 13,
+   "dimensions": "16.6×22.3سم",
+   "script_names": "رقعه",
+   "copy_date_raw": "1828م",
+   "incipit_text": "اما بعد فهذه رسالة وجیزه تتضمن شرحنا مقتصرا فی ماهیة النفس الناطقه الانسانیه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502307",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502307,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502307",
+    "shelfmark": "MS 72",
+    "project": "GCAA 00072",
+    "title": "al-Risālah al-waḍīyah fī sharḥ al-nafs al-insānīyah",
+    "title_ns": "الرسالة الوضيه فى شرح النفس الانسانيه",
+    "alternate_titles": [
+     "Treatise on the soul"
+    ],
+    "author": "Kātib, Sābā ibn Niqūlā, -1827",
+    "author_ns": "كاتب، سابا بن نقولا",
+    "author_viaf": "https://viaf.org/viaf/3755159478211827990004",
+    "author_lc": "https://id.loc.gov/authorities/names/no2012083627",
+    "uniform_title": "Kātib, Sābā ibn Niqūlā, -1827. Risālah al-waḍīyah fī sharḥ al-nafs al-insānīyah",
+    "uniform_title_key": "4479",
+    "uniform_title_viaf": "https://viaf.org/viaf/3242163756431534480009",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021131817",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "كاتب، سابا بن نقولا",
+      "name": "Kātib, Sābā ibn Niqūlā, -1827",
+      "viaf": "https://viaf.org/viaf/3755159478211827990004",
+      "lc": "https://id.loc.gov/authorities/names/no2012083627"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-93r",
+    "layout": "1 column, 13 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1828,
+    "part_notes": "<p>Colophon, fol. 93r</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 110. Folio numbers are approximate</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "الرسالة-الوضیة-فی-شرح-النفس-الانسانیة-110934",
+    "method": "title_author",
+    "via_record": "vhmml:600031"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00076",
+   "folios": 97,
+   "lines": 15,
+   "dimensions": "10.5×15.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502311",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502311,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502311",
+    "project": "GCAA 00076",
+    "title": "al-Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Muṭrān, Yuwākīm, 1696-1772",
+    "author_viaf": "https://viaf.org/viaf/73747514",
+    "author_lc": "https://id.loc.gov/authorities/names/nr95036300",
+    "uniform_title": "Maṭrān, Yuwākīm, -1772 or 1773. Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "uniform_title_key": "5625",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Muṭrān, Yuwākīm, 1696-1772",
+      "viaf": "https://viaf.org/viaf/73747514",
+      "lc": "https://id.loc.gov/authorities/names/nr95036300"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "الصحیفة-العبقریة-فی-الاصول-المنطقیة-85949",
+    "method": "fihrist_key",
+    "via_record": "vhmml:506916"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00077",
+   "folios": 80,
+   "lines": 18,
+   "dimensions": "13.5×19.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502312",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502312,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502312",
+    "project": "GCAA 00077",
+    "title": "al-Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "title_ns": "ائصاغوجي",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Muṭrān, Yuwākīm, 1696-1772",
+    "author_viaf": "https://viaf.org/viaf/73747514",
+    "author_lc": "https://id.loc.gov/authorities/names/nr95036300",
+    "uniform_title": "Maṭrān, Yuwākīm, -1772 or 1773. Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "uniform_title_key": "5625",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Muṭrān, Yuwākīm, 1696-1772",
+      "viaf": "https://viaf.org/viaf/73747514",
+      "lc": "https://id.loc.gov/authorities/names/nr95036300"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "الصحیفة-العبقریة-فی-الاصول-المنطقیة-85949",
+    "method": "fihrist_key",
+    "via_record": "vhmml:506916"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00078/1",
+   "folios": 151,
+   "range": "1ر تا 8ر",
+   "lines": 18,
+   "dimensions": "11×17سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1764م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502313",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502313,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502313",
+    "project": "GCAA 00078",
+    "title": "Īsāghūjī",
+    "title_ns": "ايساغوجي اي مدخل مختصر في المنطق",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+    "author_viaf": "https://viaf.org/viaf/51545226",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91019719",
+    "uniform_title": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, -1265. Īsāghūjī",
+    "uniform_title_key": "1470",
+    "uniform_title_viaf": "https://viaf.org/viaf/231787781",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2012016515",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-8r",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1764 AD",
+    "year": 1764,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "isaguji-v5-805",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00078/2",
+   "folios": 151,
+   "range": "8پ تا 36ر",
+   "lines": 18,
+   "dimensions": "11×17سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1764م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502313",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502313,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502313",
+    "project": "GCAA 00078",
+    "title": "Sharḥ al-Īsāghūjī",
+    "alternate_titles": [
+     "Commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+    "author_viaf": "https://viaf.org/viaf/183387260",
+    "author_lc": "https://id.loc.gov/authorities/names/no2011135649",
+    "uniform_title": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359. Sharḥ al-Īsāghūjī",
+    "uniform_title_key": "4557",
+    "uniform_title_viaf": "https://viaf.org/viaf/2885162608686249820000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021079776",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+      "viaf": "https://viaf.org/viaf/183387260",
+      "lc": "https://id.loc.gov/authorities/names/no2011135649"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 8v-36r",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1764 AD",
+    "year": 1764,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "s-ul-isaguji-v19-246",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00078/3",
+   "folios": 151,
+   "range": "36پ تا 76پ",
+   "lines": 18,
+   "dimensions": "11×17سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1764م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502313",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502313,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502313",
+    "project": "GCAA 00078",
+    "title": "Īḍāḥ al-mubham min maʻānī al-Sullam",
+    "title_ns": "إيضاح المبهم من معاني السلم",
+    "alternate_titles": [
+     "Commentary on al-Akhḍarī's poem al-Sullam al-murawnaq"
+    ],
+    "author": "Damanhūrī, Aḥmad ibn ʻAbd al-Munʻim, 1690?-1778?",
+    "author_viaf": "https://viaf.org/viaf/427281",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91044095",
+    "uniform_title": "Damanhūrī, Aḥmad ibn ʻAbd al-Munʻim. Īḍāḥ al-mubham min maʻānī al-Sullam",
+    "uniform_title_key": "9144",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Damanhūrī, Aḥmad ibn ʻAbd al-Munʻim, 1690?-1778?",
+      "viaf": "https://viaf.org/viaf/427281",
+      "lc": "https://id.loc.gov/authorities/names/nr91044095"
+     },
+     {
+      "name": "Akhḍarī, ʻAbd al-Raḥmān ibn Muḥammad, 1512 or 1513-1575 or 1576",
+      "viaf": "https://viaf.org/viaf/31853136",
+      "lc": "https://id.loc.gov/authorities/names/nr91025972"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 36v-76v",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1764 AD",
+    "year": 1764,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "ia-u-mubham-min-maani-s-sullam-v5-878",
+    "method": "title_only"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00078/4",
+   "folios": 151,
+   "range": "77پ تا 149پ",
+   "lines": 18,
+   "dimensions": "11×17سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1764م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502313",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502313,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502313",
+    "project": "GCAA 00078",
+    "title": "Sharḥ al-Sullam",
+    "alternate_titles": [
+     "Commentary on al-Akhḍarī's poem al-Sullam al-murawnaq"
+    ],
+    "author": "Mullawī, Aḥmad ibn ʻAbd al-Fattāḥ, 1677-1767",
+    "author_viaf": "https://viaf.org/viaf/90077139",
+    "author_lc": "https://id.loc.gov/authorities/names/n88248327",
+    "uniform_title": "Mullawī, Aḥmad ibn ʻAbd al-Fattāḥ, 1677-1767. Sharḥ al-Sullam",
+    "uniform_title_key": "2119",
+    "uniform_title_viaf": "https://viaf.org/viaf/6986156565732123500006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019111210",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Mullawī, Aḥmad ibn ʻAbd al-Fattāḥ, 1677-1767",
+      "viaf": "https://viaf.org/viaf/90077139",
+      "lc": "https://id.loc.gov/authorities/names/n88248327"
+     },
+     {
+      "name": "Akhḍarī, ʻAbd al-Raḥmān ibn Muḥammad, 1512 or 1513-1575 or 1576",
+      "viaf": "https://viaf.org/viaf/31853136",
+      "lc": "https://id.loc.gov/authorities/names/nr91025972"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 77v-149v",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1764 AD",
+    "year": 1764,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "شرح-السلم-المرونق-82369",
+    "method": "fihrist_key",
+    "via_record": "manuscript_10684"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00079",
+   "folios": 66,
+   "lines": 15,
+   "dimensions": "10.7×15.4سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502314",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502314,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502314",
+    "project": "GCAA 00079",
+    "title": "al-Īsāghūjī ay madkhal al-manṭiq",
+    "title_ns": "ايساغوجي اي مدخل مختصر في المنطق",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Tūlāwī, Buṭrus, 1657-1745",
+    "author_ns": "تولاوي، بطرس",
+    "author_viaf": "https://viaf.org/viaf/35591705",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022075199",
+    "uniform_title": "Tūlāwī, Buṭrus, 1657-1745. Īsāghūjī ay madkhal al-manṭiq",
+    "uniform_title_key": "6270",
+    "uniform_title_viaf": "https://viaf.org/viaf/5165625110242241951",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022075200",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تولاوي، بطرس",
+      "name": "Tūlāwī, Buṭrus, 1657-1745",
+      "viaf": "https://viaf.org/viaf/35591705",
+      "lc": "https://id.loc.gov/authorities/names/no2022075199"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "الایساغوجی-او-المدخل-إلی-المنطق-85877",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7919"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00080",
+   "folios": 267,
+   "range": "2پ تا 267ر",
+   "lines": 19,
+   "dimensions": "16.1×23.1سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "6 جمادی الثانیه 1192ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502315",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502315,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502315",
+    "project": "GCAA 00080",
+    "title": "Mukhtaṣar al-maʻānī",
+    "title_ns": "مختصر المعاني",
+    "alternate_titles": [
+     "Shorter commentary on al-Qazwīnī's abridgement of al-Sakkākī's treatise Miftāḥ al-ʻulūm"
+    ],
+    "author": "Taftāzānī, Masʻūd ibn ʻUmar, 1322-1389?",
+    "author_ns": "تفتزاني، مسعود بن عمر",
+    "author_viaf": "https://viaf.org/viaf/641145857886423020766",
+    "author_lc": "https://id.loc.gov/authorities/names/n79106223",
+    "uniform_title": "Taftāzānī, Masʻūd ibn ʻUmar, 1322-1389? Mukhtaṣar al-maʻānī",
+    "uniform_title_key": "2276",
+    "uniform_title_viaf": "https://viaf.org/viaf/3311158070715608780009",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020012469",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تفتزاني، مسعود بن عمر",
+      "name": "Taftāzānī, Masʻūd ibn ʻUmar, 1322-1389?",
+      "viaf": "https://viaf.org/viaf/641145857886423020766",
+      "lc": "https://id.loc.gov/authorities/names/n79106223"
+     },
+     {
+      "type": "Editor",
+      "name": "Qazwīnī, Jalāl al-Dīn Muḥammad ibn ʻAbd al-Raḥmān, 1267 or 1268-1338",
+      "viaf": "https://viaf.org/viaf/27296672",
+      "lc": "https://id.loc.gov/authorities/names/n84038585"
+     },
+     {
+      "name": "Sakkākī, Yūsuf ibn Abī Bakr, 1160-1229",
+      "viaf": "https://viaf.org/viaf/61532835",
+      "lc": "https://id.loc.gov/authorities/names/n84031911"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Canıbeg, Khan of the Golden Horde, -1357",
+      "viaf": "https://viaf.org/viaf/2167170186290524400002",
+      "lc": "https://id.loc.gov/authorities/names/no2023131518"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-267r",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "date": "6 Jumādá al-Thānī 1192 AH",
+    "year": 1778,
+    "part_notes": "<p>Date and scribe in colophon on fol. 267rv</p>",
+    "genres": [
+     "Commentaries",
+     "Rhetorical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "muxtasar-ul-maani-v28-1258",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00081",
+   "folios": 240,
+   "lines": 19,
+   "dimensions": "18.5×26.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1 ذی الحجه 789ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502316",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502316,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502316",
+    "project": "GCAA 00081",
+    "title": "Sharḥ ʻalá Alfīyat Ibn Mālik",
+    "title_ns": "شرح ابن الناظم على ألفية ابن مالك",
+    "alternate_titles": [
+     "Commentary on Ibn Mālik’s Alfīyah"
+    ],
+    "author": "Ibn al-Nāẓim, Muḥammad ibn Muḥammad, -1287 or 1288",
+    "author_ns": "ابن الناظم، محمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/90054868",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90024234",
+    "uniform_title": "Ibn al-Nāẓim, Muḥammad ibn Muḥammad, -1287 or 1288. Sharḥ ʻalá Alfīyat Ibn Mālik",
+    "uniform_title_key": "8090",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن الناظم، محمد بن محمد",
+      "name": "Ibn al-Nāẓim, Muḥammad ibn Muḥammad, -1287 or 1288",
+      "viaf": "https://viaf.org/viaf/90054868",
+      "lc": "https://id.loc.gov/authorities/names/nr90024234"
+     },
+     {
+      "name": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274",
+      "viaf": "https://viaf.org/viaf/12537163",
+      "lc": "https://id.loc.gov/authorities/names/n83056178"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "date": "1 Dhū al-Ḥijjah 789 AH",
+    "year": 1387,
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "شرح-ابن-الناظم-علی-ألفیة-ابن-مالک-109643",
+    "method": "title_author",
+    "via_record": "vhmml:156074"
+   }
+  },
+  {
+   "shelfmark": "MS 82",
+   "folios": 198,
+   "range": "3ر تا 198ر",
+   "dimensions": "16.3×22.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لولیه والصلاه علی نبیه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502317",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502317,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502317",
+    "shelfmark": "MS 82",
+    "project": "GCAA 00082",
+    "title": "al-Fawāʼid al-Ḍiyāʼīyah",
+    "title_ns": "الفوايد الضيايه",
+    "alternate_titles": [
+     "Commentary on Ibn al-Ḥājib's grammar al-Kāfiyah"
+    ],
+    "author": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+    "author_ns": "جامى",
+    "author_viaf": "https://viaf.org/viaf/90042997",
+    "author_lc": "https://id.loc.gov/authorities/names/n79068673",
+    "uniform_title": "Jāmī, 1414-1492. Fawāʼid al-Ḍiyāʼīyah",
+    "uniform_title_key": "1230",
+    "uniform_title_viaf": "https://viaf.org/viaf/8397147270575535700001",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2007021676",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جامى",
+      "name": "Jāmī, ʻAbd al-Raḥmān, 1414-1492",
+      "viaf": "https://viaf.org/viaf/90042997",
+      "lc": "https://id.loc.gov/authorities/names/n79068673"
+     },
+     {
+      "name": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+      "viaf": "https://viaf.org/viaf/29665940",
+      "lc": "https://id.loc.gov/authorities/names/n82162164"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3r-198r",
+    "layout": "1 column, 19-23 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 120. Folio numbers are approximate</p>",
+    "genres": [
+     "Commentaries",
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-fawaid-u-iyaiya-fi-s-il-kafiya-v24-983",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00083",
+   "folios": 125,
+   "lines": 21,
+   "dimensions": "15.5×21.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502318",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502318,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502318",
+    "project": "GCAA 00083",
+    "title": "Baḥth al-maṭālib wa-ḥathth al-ṭālib",
+    "title_ns": "بحث المطالب وحث الطالب",
+    "alternate_titles": [
+     "Arabic grammar"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "جبريل بن فرحات",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Baḥth al-maṭālib wa-ḥathth al-ṭālib",
+    "uniform_title_key": "2537",
+    "uniform_title_viaf": "https://viaf.org/viaf/1102158309881506690004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جبريل بن فرحات",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Note at end of text dates the author&#39;s completion of the text to 1 January 1708 AD in the Monastery of the Prophet Elisha in the Qadisha Valley in Lebanon</p>",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "بحث-المطالب-77372",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2302"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00085",
+   "folios": 206,
+   "lines": 11,
+   "dimensions": "11.7×13.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502319",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502319,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502319",
+    "project": "GCAA 00085",
+    "title": "Sharḥ Mulḥat al-iʻrāb",
+    "title_ns": "شرح ملحة الاعراب",
+    "alternate_titles": [
+     "Commentary on his own poem Mulḥat al-iʻrāb"
+    ],
+    "author": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+    "author_ns": "حريري، القاسم بن علي",
+    "author_viaf": "https://viaf.org/viaf/9907600",
+    "author_lc": "https://id.loc.gov/authorities/names/n82164402",
+    "uniform_title": "Ḥarīrī, 1054-1122. Sharḥ Mulḥat al-iʻrāb",
+    "uniform_title_key": "4183",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حريري، القاسم بن علي",
+      "name": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+      "viaf": "https://viaf.org/viaf/9907600",
+      "lc": "https://id.loc.gov/authorities/names/n82164402"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 11 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "ملحة-الاعراب-75031",
+    "method": "fihrist_key",
+    "via_record": "manuscript_13774"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00086/1",
+   "dimensions": "11×15.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "سوال ما هو الکلام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502320",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502320,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502320",
+    "project": "GCAA 00086",
+    "title": "al-Ajwibah al-jalīyah fī al-uṣūl al-naḥwīyah",
+    "title_ns": "الاجوبة الجلية في الاصول النحوية",
+    "alternate_titles": [
+     "Ibn Ājurrūm's Ajurrūmīyah in the form of questions and answers"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Ajwibah al-jalīyah fī al-uṣūl al-naḥwīyah",
+    "uniform_title_key": "4981",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 10-19 lines per page; 4 columns, 18 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "al-ajwibat-ul-jaliyya-fi-l-usul-in-nawiyya-v1-2017",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00086/2",
+   "dimensions": "11×15.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502320",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502320,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502320",
+    "project": "GCAA 00086",
+    "title": "al-Fawāʼid al-sanīyah fī iʻrāb amthilat al-Ajurrūmīyah",
+    "title_ns": "كتاب اعراب الاجرومية",
+    "alternate_titles": [
+     "Commentary on Ibn Ājurrūm's Ajurrūmīyah"
+    ],
+    "author": "Faraḍī, Najm al-Dīn, -1679",
+    "author_ns": "فرضي، نجم الدين",
+    "author_viaf": "https://viaf.org/viaf/66165264417010191227",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022059575",
+    "uniform_title": "Faraḍī, Najm al-Dīn, -1679. Fawāʼid al-sanīyah fī iʻrāb amthilat al-Ajurrūmīyah",
+    "uniform_title_key": "6000",
+    "uniform_title_viaf": "https://viaf.org/viaf/71165264468910191231",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022059576",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرضي، نجم الدين",
+      "name": "Faraḍī, Najm al-Dīn, -1679",
+      "viaf": "https://viaf.org/viaf/66165264417010191227",
+      "lc": "https://id.loc.gov/authorities/names/no2022059575"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 10-19 lines per page; 4 columns, 18 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "کتاب اعراب الاجرومیة",
+    "author_name": "فرضی، نجم الدین",
+    "language": "عربی",
+    "transliteration": "al-fawā’id-us sanīya fī i‘rāb amṯilat-il ajurrūmīya",
+    "key": "vhmml:6000",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00088 01",
+   "folios": 152,
+   "lines": 20,
+   "dimensions": "15.4×22.4سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502321",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502321,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502321",
+    "project": "GCAA 00088 01",
+    "title": "Baḥth al-maṭālib wa-ḥathth al-ṭālib",
+    "title_ns": "كتاب بحث المطالب",
+    "alternate_titles": [
+     "Arabic grammar"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "جبريل بن فرحات",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Baḥth al-maṭālib wa-ḥathth al-ṭālib",
+    "uniform_title_key": "2537",
+    "uniform_title_viaf": "https://viaf.org/viaf/1102158309881506690004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جبريل بن فرحات",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 20 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "بحث-المطالب-77372",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2302"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00088 03",
+   "folios": 119,
+   "dimensions": "15.7×21.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502322",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502322,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502322",
+    "project": "GCAA 00088 03",
+    "title": "Baḥth al-maṭālib wa-ḥathth al-ṭālib",
+    "title_ns": "كتاب بحث المطالب",
+    "alternate_titles": [
+     "Arabic grammar"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "جبريل بن فرحات",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Baḥth al-maṭālib wa-ḥathth al-ṭālib",
+    "uniform_title_key": "2537",
+    "uniform_title_viaf": "https://viaf.org/viaf/1102158309881506690004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جبريل بن فرحات",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 21-22 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "بحث-المطالب-77372",
+    "method": "fihrist_key",
+    "via_record": "manuscript_2302"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00089 01",
+   "lines": 21,
+   "dimensions": "17.6×23.7سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502323",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502323,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502323",
+    "project": "GCAA 00089 01",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "2 columns, 21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00089 02",
+   "pages": 317,
+   "range": "1–317",
+   "lines": 21,
+   "dimensions": "14×21.7سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502324",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502324,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502324",
+    "project": "GCAA 00089 02",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-317",
+    "layout": "2 columns, 21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00091",
+   "pages": 400,
+   "range": "1–400",
+   "dimensions": "18.2×26.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502325",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502325,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502325",
+    "project": "GCAA 00091",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 10",
+    "title_ns": "المجلد العاشر من التواريخ الكنايسي من تاليف الكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages  1-400",
+    "layout": "1 column, 21-28 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00114",
+   "folios": 144,
+   "dimensions": "14.5×19.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502351",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502351,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502351",
+    "project": "GCAA 00114",
+    "title": "al-Tawārīkh al-kanāʼisīyah. 1",
+    "title_ns": "المجلد الاول من التاريخ الكنايسي للكردينال اورسي",
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ādam, Jirmānūs, 1725-1809",
+      "viaf": "https://viaf.org/viaf/43523901",
+      "lc": "https://id.loc.gov/authorities/names/n93902348"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 line, 20 columns per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00118",
+   "folios": 115,
+   "lines": 19,
+   "dimensions": "13.9×19.1سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502355",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502355,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502355",
+    "project": "GCAA 00118",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "2 columns, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00120",
+   "folios": 79,
+   "lines": 19,
+   "dimensions": "15×19.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502357",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502357,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502357",
+    "project": "GCAA 00120",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "2 columns, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00121",
+   "pages": 290,
+   "range": "1–290",
+   "lines": 19,
+   "dimensions": "15.8×22سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502358",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502358,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502358",
+    "project": "GCAA 00121",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-290",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00122",
+   "folios": 63,
+   "lines": 19,
+   "dimensions": "14.3×19.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502359",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502359,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502359",
+    "project": "GCAA 00122",
+    "title": "Dīwān of ʻUmar ibn al-Fāriḍ",
+    "title_ns": "ديوان عمر ابن الفارض",
+    "author": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235",
+    "author_ns": "ابن الفارض، عمر بن علي",
+    "author_viaf": "https://viaf.org/viaf/118486738",
+    "author_lc": "https://id.loc.gov/authorities/names/n83126412",
+    "uniform_title": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235. Dīwān",
+    "uniform_title_key": "1254",
+    "uniform_title_viaf": "https://viaf.org/viaf/179481816",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88242521",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن الفارض، عمر بن علي",
+      "name": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235",
+      "viaf": "https://viaf.org/viaf/118486738",
+      "lc": "https://id.loc.gov/authorities/names/n83126412"
+     },
+     {
+      "type": "Editor",
+      "name": "Ibn al-Fāriḍ, ʻAlī, -1335"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "d-u-ibn-i-fari-v14-2644",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 125",
+   "pages": 290,
+   "range": "2–290",
+   "dimensions": "15.6×20.9سم",
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502362",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502362,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502362",
+    "shelfmark": "MS 125",
+    "project": "GCAA 00125",
+    "title": "Dīwān",
+    "title_ns": "الديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "الخوري",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الخوري",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-290",
+    "layout": "2 columns, 18-20 lines per page",
+    "script": "Ruq‘ah",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 169</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الدیوان",
+    "author_name": "الخوری",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00127",
+   "pages": 73,
+   "range": "7–79",
+   "lines": 24,
+   "dimensions": "17.3×21.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502364",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502364,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502364",
+    "project": "GCAA 00127",
+    "title": "al-Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "title_ns": "كتاب الائصاغوجي في الاصول المنطقية",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Muṭrān, Yuwākīm, 1696-1772",
+    "author_ns": "يواقيم مطران",
+    "author_viaf": "https://viaf.org/viaf/73747514",
+    "author_lc": "https://id.loc.gov/authorities/names/nr95036300",
+    "uniform_title": "Maṭrān, Yuwākīm, -1772 or 1773. Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "uniform_title_key": "5625",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يواقيم مطران",
+      "name": "Muṭrān, Yuwākīm, 1696-1772",
+      "viaf": "https://viaf.org/viaf/73747514",
+      "lc": "https://id.loc.gov/authorities/names/nr95036300"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 7-79",
+    "layout": "1 column, 24 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Cover page dates text to 1754 CE</p>",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "الصحیفة-العبقریة-فی-الاصول-المنطقیة-85949",
+    "method": "fihrist_key",
+    "via_record": "vhmml:506916"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00131",
+   "pages": 331,
+   "range": "2–331",
+   "lines": 19,
+   "dimensions": "14.1×19.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1822م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502368",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502368,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502368",
+    "project": "GCAA 00131",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-331",
+    "layout": "2 columns, 19 lines per page",
+    "script": "Naskh",
+    "date": "Ayyār 1822 AD",
+    "year": 1822,
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00150",
+   "folios": 55,
+   "dimensions": "14.5×22سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1827م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502379",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502379,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502379",
+    "project": "GCAA 00150",
+    "title": "Faṣl al-khiṭāb",
+    "title_ns": "كتاب فصل الخطاب",
+    "alternate_titles": [
+     "Treatise on homiletics"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "فرحات، جرمانوس",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Faṣl al-khiṭāb",
+    "uniform_title_key": "5996",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرحات، جرمانوس",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 21-23 lines per page",
+    "script": "Naskh",
+    "date": "30 Kānūn al-Thānī 1827 AD",
+    "year": 1827,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "کتاب-فصل-الخطاب-111459",
+    "method": "title_author",
+    "via_copy": "lb-jounieh-maronite-missionary-order|MS 34/4"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00153/1",
+   "folios": 77,
+   "range": "1پ تا 6ر",
+   "lines": 18,
+   "dimensions": "10.5×15.8سم",
+   "script_names": "نسخ",
+   "scribe_name": "اخ جرجس",
+   "copy_date_raw": "1772م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502382",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502382,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502382",
+    "project": "GCAA 00153",
+    "title": "Īsāghūjī",
+    "title_ns": "ايساغوجي اي مدخل مختصر في المنطق",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+    "author_viaf": "https://viaf.org/viaf/51545226",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91019719",
+    "uniform_title": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, -1265. Īsāghūjī",
+    "uniform_title_key": "1470",
+    "uniform_title_viaf": "https://viaf.org/viaf/231787781",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2012016515",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-6r",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1772 AD",
+    "year": 1772,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "isaguji-v5-805",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00153/2",
+   "folios": 77,
+   "range": "6پ تا 30ر",
+   "lines": 18,
+   "dimensions": "10.5×15.8سم",
+   "script_names": "نسخ",
+   "scribe_name": "اخ جرجس",
+   "copy_date_raw": "1772م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502382",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502382,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502382",
+    "project": "GCAA 00153",
+    "title": "Sharḥ al-Īsāghūjī",
+    "alternate_titles": [
+     "Commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+    "author_viaf": "https://viaf.org/viaf/183387260",
+    "author_lc": "https://id.loc.gov/authorities/names/no2011135649",
+    "uniform_title": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359. Sharḥ al-Īsāghūjī",
+    "uniform_title_key": "4557",
+    "uniform_title_viaf": "https://viaf.org/viaf/2885162608686249820000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021079776",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+      "viaf": "https://viaf.org/viaf/183387260",
+      "lc": "https://id.loc.gov/authorities/names/no2011135649"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 6v-30r",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1772 AD",
+    "year": 1772,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "s-ul-isaguji-v19-246",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00153/3",
+   "folios": 77,
+   "range": "30پ تا 75ر",
+   "lines": 18,
+   "dimensions": "10.5×15.8سم",
+   "script_names": "نسخ",
+   "scribe_name": "اخ جرجس",
+   "copy_date_raw": "1772م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502382",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502382,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502382",
+    "project": "GCAA 00153",
+    "title": "al-Īsāghūjī ay madkhal al-manṭiq",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Tūlāwī, Buṭrus, 1657-1745",
+    "author_ns": "تولاوي، بطرس",
+    "author_viaf": "https://viaf.org/viaf/35591705",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022075199",
+    "uniform_title": "Tūlāwī, Buṭrus, 1657-1745. Īsāghūjī ay madkhal al-manṭiq",
+    "uniform_title_key": "6270",
+    "uniform_title_viaf": "https://viaf.org/viaf/5165625110242241951",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022075200",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تولاوي، بطرس",
+      "name": "Tūlāwī, Buṭrus, 1657-1745",
+      "viaf": "https://viaf.org/viaf/35591705",
+      "lc": "https://id.loc.gov/authorities/names/no2022075199"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 30v-75r",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1772 AD",
+    "year": 1772,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "الایساغوجی-او-المدخل-إلی-المنطق-85877",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7919"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00155/1",
+   "folios": 145,
+   "range": "1پ تا 59پ",
+   "dimensions": "10.7×16سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502384",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502384,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502384",
+    "project": "GCAA 00155",
+    "title": "Kashf al-asrār ʻan ḥikam al-ṭuyūr wa-al-azhār",
+    "title_ns": "كشف الاسرار عن حكم الطيور والازهار",
+    "alternate_titles": [
+     "Revelation of the secrets of the birds and flowers"
+    ],
+    "author": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+    "author_ns": "ابن غانم، عبد السلام بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/81960987",
+    "author_lc": "https://id.loc.gov/authorities/names/n84077355",
+    "uniform_title": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279? Kashf al-asrār ʻan ḥikam al-ṭuyūr wa-al-azhār",
+    "uniform_title_key": "1239",
+    "uniform_title_viaf": "https://viaf.org/viaf/81864191",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84077357",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن غانم، عبد السلام بن أحمد",
+      "name": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+      "viaf": "https://viaf.org/viaf/81960987",
+      "lc": "https://id.loc.gov/authorities/names/n84077355"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-59v",
+    "layout": "1 column, 15-17 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Colophon dates copying (of model manuscript?)&nbsp;to&nbsp;5 Shawwāl 1019 AH (21 December 1610 CE), fol. 59v</p>",
+    "notes": "<p>References to folio numbers are approximate</p>",
+    "genres": [
+     "Apologetic writings"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "کشف-الأسرار-عن-حکم-الطیور-والدواب-والأزهار-89361",
+    "method": "words_author",
+    "via_record": "vhmml:600478"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00167",
+   "folios": 84,
+   "lines": 16,
+   "dimensions": "9.9×13.9سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502396",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502396,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502396",
+    "project": "GCAA 00167",
+    "title": "al-Fawāʼid al-sanīyah fī iʻrāb amthilat al-Ajurrūmīyah",
+    "title_ns": "اعراب الاجرومية في اللغة العربية",
+    "alternate_titles": [
+     "Commentary on Ibn Ājurrūm's Ajurrūmīyah"
+    ],
+    "author": "Faraḍī, Najm al-Dīn, -1679",
+    "author_ns": "فرضي، نجم الدين",
+    "author_viaf": "https://viaf.org/viaf/66165264417010191227",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022059575",
+    "uniform_title": "Faraḍī, Najm al-Dīn, -1679. Fawāʼid al-sanīyah fī iʻrāb amthilat al-Ajurrūmīyah",
+    "uniform_title_key": "6000",
+    "uniform_title_viaf": "https://viaf.org/viaf/71165264468910191231",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022059576",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرضي، نجم الدين",
+      "name": "Faraḍī, Najm al-Dīn, -1679",
+      "viaf": "https://viaf.org/viaf/66165264417010191227",
+      "lc": "https://id.loc.gov/authorities/names/no2022059575"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 16 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "اعراب-الاجرومیة-110582",
+    "method": "words_author",
+    "via_record": "vhmml:506102"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00169",
+   "pages": 421,
+   "range": "1–421",
+   "lines": 13,
+   "dimensions": "18.3×27سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17 و 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502398",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502398,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502398",
+    "project": "GCAA 00169",
+    "title": "Maqāmāt",
+    "author": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+    "author_ns": "حريري، القاسم بن علي",
+    "author_viaf": "https://viaf.org/viaf/9907600",
+    "author_lc": "https://id.loc.gov/authorities/names/n82164402",
+    "uniform_title": "Ḥarīrī, 1054-1122. Maqāmāt",
+    "uniform_title_key": "390",
+    "uniform_title_viaf": "https://viaf.org/viaf/183074928",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n82164962",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حريري، القاسم بن علي",
+      "name": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+      "viaf": "https://viaf.org/viaf/9907600",
+      "lc": "https://id.loc.gov/authorities/names/n82164402"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-421",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "maqamat-e-hariri-v31-271",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 194",
+   "folios": 129,
+   "range": "9ر تا 104ر",
+   "lines": 15,
+   "dimensions": "15.7×21.3سم",
+   "script_names": "رقعه",
+   "copy_date_raw": "5 صفر 1257ق",
+   "incipit_text": "الحمد لله الذی أظهر من مکنونات اسراره کنوزا وابرز من دقایق صنعه لصفوة خلقه رموزا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502423",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502423,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502423",
+    "shelfmark": "MS 194",
+    "project": "GCAA 00194",
+    "title": "ʻUnwān al-bayān wa-bustān al-adhhān",
+    "title_ns": "عنوان البيان وبستان الاذهان",
+    "alternate_titles": [
+     "Literary anthology"
+    ],
+    "author": "Shabrāwī, ʻAbd Allāh ibn Muḥammad, 1680 or 1681-1757 or 1758",
+    "author_ns": "الشبراوي الشافعى",
+    "author_viaf": "https://viaf.org/viaf/314817458",
+    "author_lc": "https://id.loc.gov/authorities/names/nr89014539",
+    "uniform_title": "Shabrāwī, ʻAbd Allāh ibn Muḥammad, 1680 or 1681-1757 or 1758. ʻUnwān al-bayān wa-bustān al-adhhān",
+    "uniform_title_key": "5596",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الشبراوي الشافعى",
+      "name": "Shabrāwī, ʻAbd Allāh ibn Muḥammad, 1680 or 1681-1757 or 1758",
+      "viaf": "https://viaf.org/viaf/314817458",
+      "lc": "https://id.loc.gov/authorities/names/nr89014539"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 9r-104r",
+    "layout": "1 column, 15 lines per page",
+    "script": "Ruq‘ah",
+    "date": "5 Ṣafar 1257 AH",
+    "year": 1841,
+    "item_notes": "<p>Composition dated Rabīʻ al-Thānī 1123 AH (1711 CE), fol. 104r</p>",
+    "part_notes": "<p>Colophon, fol. 104r. Title given as <em>Kitāb al-ādāb wa-ʻunwān ūlī al-albāb yashtamil ʻal&aacute; jawāhir alfāẓ tadull ʻal&aacute; al-ṣawāb</em>, fol. 5r. Copied from HMML project number 42344, dated 20 Rabīʻ al-Thānī 1237 AH (1822 CE), fol. 104r. Poems and excerpts, fol. 2r-8v, 104v-127r</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 237. Folio numbers are approximate</p>",
+    "genres": [
+     "Poems",
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "عنوان-البیان-وبستان-الإذهان-89385",
+    "method": "title_author",
+    "via_record": "vhmml:600516"
+   }
+  },
+  {
+   "shelfmark": "MS 199/1",
+   "folios": 86,
+   "range": "3پ تا 74پ",
+   "dimensions": "8.3×17سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 15م",
+   "incipit_text": "الحمد لله رب العالمین والعاقبة للمتقین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502428",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502428,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502428",
+    "shelfmark": "MS 199",
+    "project": "GCAA 00199",
+    "title": "Tarjamah-ʼi Shamsīyah",
+    "title_ns": "ترجمه شمسيه",
+    "alternate_titles": [
+     "Treatise on arithmetic"
+    ],
+    "author": "Nīsābūrī, Niẓām al-Dīn al-Ḥasan ibn Muḥammad, -1328 or 1329",
+    "author_ns": "حسن بن محمد يعرف بنظام النيسابورى",
+    "author_viaf": "https://viaf.org/viaf/36360883",
+    "author_lc": "https://id.loc.gov/authorities/names/n2007003877",
+    "uniform_title": "Nīsābūrī, Niẓām al-Dīn al-Ḥasan ibn Muḥammad, -1328 or 1329. Shamsīyah fī ʻilm al-ḥisāb",
+    "uniform_title_key": "8793",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حسن بن محمد يعرف بنظام النيسابورى",
+      "name": "Nīsābūrī, Niẓām al-Dīn al-Ḥasan ibn Muḥammad, -1328 or 1329",
+      "viaf": "https://viaf.org/viaf/36360883",
+      "lc": "https://id.loc.gov/authorities/names/n2007003877"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 3v-74v",
+    "layout": "1 column, 19-21 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 242. Notes and poems, front flyleaf; abjad numerals, fol. 75r. Folio numbers are approximate</p>",
+    "genres": [
+     "Scientific works",
+     "Mathematical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "ترجمه شمسیه",
+    "author_name": "حسن بن محمد یعرف بنظام النیسابوری",
+    "language": "فارسی",
+    "transliteration": "tarjame-’e šamsīye",
+    "key": "vhmml:8793",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 199/2",
+   "folios": 86,
+   "range": "75پ تا 86پ",
+   "dimensions": "8.3×17سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 15م",
+   "incipit_text": "الحمد للاول بلا عدد والآخر بلا امد صاحب القدرة القاهرة والحکمة الباهرة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502428",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502428,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502428",
+    "shelfmark": "MS 199",
+    "project": "GCAA 00199",
+    "title": "al-Fawāʼid al-Bahāʼīyah fī al-qawāʻid al-ḥisābīyah",
+    "title_ns": "الفوائد البهائية في القواعد الحسابية",
+    "alternate_titles": [
+     "Treatise on arithmetic"
+    ],
+    "author": "Ibn al-Khawwām, ʻAbd Allāh ibn Muḥammad, 1245-1324",
+    "author_ns": "ابن الخوام، عبد الله بن محمد",
+    "author_viaf": "https://viaf.org/viaf/4127170101368012500006",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023127769",
+    "uniform_title": "Ibn al-Khawwām, ʻAbd Allāh ibn Muḥammad, 1245-1324. Fawāʼid al-Bahāʼīyah fī al-qawāʻid al-ḥisābīyah",
+    "uniform_title_key": "8819",
+    "uniform_title_viaf": "https://viaf.org/viaf/396170101395112500006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2023127770",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن الخوام، عبد الله بن محمد",
+      "name": "Ibn al-Khawwām, ʻAbd Allāh ibn Muḥammad, 1245-1324",
+      "viaf": "https://viaf.org/viaf/4127170101368012500006",
+      "lc": "https://id.loc.gov/authorities/names/no2023127769"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 75v-86v",
+    "layout": "1 column, 19-21 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 242. Notes and poems, front flyleaf; abjad numerals, fol. 75r. Folio numbers are approximate</p>",
+    "genres": [
+     "Scientific works",
+     "Mathematical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-fawaid-ul-bahaiya-fi-l-qawaid-il-isabiyya-v24-863",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 295",
+   "folios": 47,
+   "range": "2پ تا 45پ",
+   "dimensions": "19×24.6سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "وقال ایضا خلیلی ان زرتما منزلی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502510",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502510,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502510",
+    "shelfmark": "MS 295",
+    "project": "GCAA 00295",
+    "title": "Dīwān. Selections",
+    "title_ns": "ديوان",
+    "alternate_titles": [
+     "Poems"
+    ],
+    "author": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235",
+    "author_ns": "الفارض",
+    "author_viaf": "https://viaf.org/viaf/118486738",
+    "author_lc": "https://id.loc.gov/authorities/names/n83126412",
+    "uniform_title": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235. Dīwān",
+    "uniform_title_key": "1254",
+    "uniform_title_viaf": "https://viaf.org/viaf/179481816",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88242521",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الفارض",
+      "name": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235",
+      "viaf": "https://viaf.org/viaf/118486738",
+      "lc": "https://id.loc.gov/authorities/names/n83126412"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-45v",
+    "layout": "2 columns, 22-23 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 327. Folio numbers are approximate</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-u-ibn-i-fari-v14-2644",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 297/1",
+   "folios": 99,
+   "range": "4پ تا 93پ",
+   "lines": 21,
+   "dimensions": "12.5×21.7سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله الذی جعل الشمس ضیاء والقمر نورا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502512",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502512,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502512",
+    "shelfmark": "MS 297",
+    "project": "GCAA 00297",
+    "title": "Sharḥ al-Jaghmīnī",
+    "title_ns": "شرح الجغميني",
+    "alternate_titles": [
+     "Commentary on al-Jaghmīnī's treatise al-Mulakhkhaṣ"
+    ],
+    "author": "Qāḍīʹzādah, Mūsá ibn Muḥammad, -approximately 1436",
+    "author_ns": "قاضي زاده، موسى بن محمد",
+    "author_viaf": "https://viaf.org/viaf/73701246",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90001949",
+    "uniform_title": "Qāḍīʹzādah, Mūsá ibn Muḥammad, -approximately 1436. Sharḥ al-Jaghmīnī",
+    "uniform_title_key": "3774",
+    "uniform_title_viaf": "https://viaf.org/viaf/173973902",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no00072201",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قاضي زاده، موسى بن محمد",
+      "name": "Qāḍīʹzādah, Mūsá ibn Muḥammad, -approximately 1436",
+      "viaf": "https://viaf.org/viaf/73701246",
+      "lc": "https://id.loc.gov/authorities/names/nr90001949"
+     },
+     {
+      "name": "Jaghmīnī, Maḥmūd ibn Muḥammad, -1221?",
+      "viaf": "https://viaf.org/viaf/5146153029805251752",
+      "lc": "https://id.loc.gov/authorities/names/nr91035882"
+     },
+     {
+      "type": "Dedicatee",
+      "name": "Ulugh Beg, 1394-1449",
+      "viaf": "https://viaf.org/viaf/66844656",
+      "lc": "https://id.loc.gov/authorities/names/n84134433"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 4v-93v",
+    "layout": "1 column, 21 lines per page",
+    "script": "Nasta‘līq",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 329. Folio numbers are approximate</p>",
+    "genres": [
+     "Scientific works",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "شرح-الجغمینی-فی-الفلکیات-111057",
+    "method": "words_author",
+    "via_copy": "iq-mosul-dominican-friars|MS 866/1"
+   }
+  },
+  {
+   "shelfmark": "MS 426/2",
+   "folios": 196,
+   "range": "5ر تا 10پ",
+   "dimensions": "14.7×21.1سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "بسم الاب رب العظمه القدوس المتعالی بالعز والجبروة والامر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502540",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502540,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502540",
+    "shelfmark": "MS 426",
+    "project": "GCAA 00426",
+    "title": "Homily in praise of the Cross",
+    "title_ns": "ميمر مديح للصليب المكرم",
+    "author": "John Chrysostom, -407",
+    "author_ns": "القديس يوحنا فم الذهب",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القديس يوحنا فم الذهب",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 5r-10v",
+    "layout": "1 column, 17-19 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 357. Notes, book inventory, and fragments, fol. 62r, rear flyleaves. Folio numbers are approximate</p>",
+    "genres": [
+     "Hagiographies",
+     "Sermons"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS 427",
+   "folios": 253,
+   "range": "3ر تا 253پ",
+   "lines": 15,
+   "dimensions": "15.5×21.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502541",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502541,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502541",
+    "shelfmark": "MS 427",
+    "project": "GCAA 00427",
+    "title": "Mawāʻiẓ sharīfah wa-alfāẓ mukhtaṣarah laṭīfah",
+    "title_ns": "المواعظ المباركه",
+    "alternate_titles": [
+     "Eighty-seven homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3r-253v",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 358. Drawings and notes in Arabic and Greek, front flyleaves. Folio numbers are approximate</p>",
+    "genres": [
+     "Sermons",
+     "Homiliaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS 436",
+   "pages": 1022,
+   "range": "1–1018",
+   "dimensions": "21.5×31.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "Abachiero abachiesta حساب حسابین صاحب الحساب محتسب محتسبین حاسب حاسبین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502547",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502547,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502547",
+    "shelfmark": "MS 436",
+    "project": "GCAA 00436",
+    "title": "Bināʼ al-lughah al-ʻArabīyah wa-al-lughatayn al-Faranjīyayn al-ʻāmmīyayn ay al-Lāṭīnīyah wa-al-Īṭālīyah. Selections",
+    "title_ns": "بنا اللغت العربيه العربيه والفرنجيه اي الايطالية",
+    "alternate_titles": [
+     "Italian-Arabic dictionary",
+     "Fabrica linguae arabicae"
+    ],
+    "author": "Dominicus Germanus, de Silesia, 1588-1670",
+    "author_ns": "عبد الاحد من بلاد النمسا",
+    "author_viaf": "https://viaf.org/viaf/835045",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91037303",
+    "uniform_title": "Dominicus Germanus, de Silesia, 1588-1670. Bināʼ al-lughah al-ʻArabīyah wa-al-lughatayn al-Faranjīyayn al-ʻāmmīyayn ay al-Lāṭīnīyah wa-al-Īṭālīyah",
+    "uniform_title_key": "8842",
+    "uniform_title_viaf": "https://viaf.org/viaf/1833171710781006720006",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2024053943",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد الاحد من بلاد النمسا",
+      "name": "Dominicus Germanus, de Silesia, 1588-1670",
+      "viaf": "https://viaf.org/viaf/835045",
+      "lc": "https://id.loc.gov/authorities/names/nr91037303"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Italian"
+    ],
+    "location": "pages 1-1018",
+    "layout": "2 columns, lines variable",
+    "script": "Naskh",
+    "item_notes": "<p>Includes only the Italian and Arabic portions of the dictionary that originally included Latin as well</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 366</p>",
+    "genres": [
+     "Dictionaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "بنا اللغت العربیه العربیه والفرنجیه ای الایطالیة",
+    "author_name": "عبد الاحد من بلاد النمسا",
+    "language": "عربی و ایتالیایی",
+    "transliteration": "binā’-ul luġa-l ‘arabīya wa al-luġatayn-ul faranjīyayn-il ‘āmmīyayn ay-il lāṭīnīya wa al-īṭālīya. selections",
+    "key": "vhmml:8842",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 443",
+   "pages": 72,
+   "range": "1–65",
+   "lines": 23,
+   "dimensions": "16.9×22سم",
+   "script_names": "رقعه",
+   "copy_date_raw": "1908م",
+   "incipit_text": "ردهة حسنة الزینة فی دار فیلیب",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502554",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502554,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502554",
+    "shelfmark": "MS 443",
+    "project": "GCAA 00443",
+    "title": "Fawz al-barīʼ",
+    "title_ns": "رواية فوز البريء",
+    "alternate_titles": [
+     "Triumph of the innocent"
+    ],
+    "author": "Ayyūb, Tūmā Bāsīl ibn Tūmā, 1861-1911",
+    "author_ns": "أيوب، توما",
+    "author_viaf": "https://viaf.org/viaf/20170091932798150190",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023129131",
+    "uniform_title": "Ayyūb, Tūmā, 1861-1911. Fawz al-barīʼ",
+    "uniform_title_key": "8844",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "أيوب، توما",
+      "name": "Ayyūb, Tūmā Bāsīl ibn Tūmā, 1861-1911",
+      "viaf": "https://viaf.org/viaf/20170091932798150190",
+      "lc": "https://id.loc.gov/authorities/names/no2023129131"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-65",
+    "layout": "1 column, 23 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1908,
+    "item_notes": "<p>4 acts</p>",
+    "part_notes": "<p>Colophon, page 65</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 372</p>",
+    "genres": [
+     "Plays"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "روایة فوز البریء",
+    "author_name": "أیوب، توما",
+    "language": "عربی",
+    "transliteration": "fawz-ul barī’",
+    "key": "vhmml:8844",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 452",
+   "folios": 70,
+   "range": "2پ تا 69پ",
+   "lines": 17,
+   "dimensions": "16×21.2سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله الذی جمع فی کلمته الازلیة جوامع الکلم وبدایع الحکم والامثال",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502563",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502563,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502563",
+    "shelfmark": "MS 452",
+    "project": "GCAA 00452",
+    "title": "Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "title_ns": "ريحانة الارواح وسلم الادب والصلاح",
+    "alternate_titles": [
+     "Moral anthology"
+    ],
+    "author": "Kasīḥ, Mikirdīj, 1666-",
+    "author_ns": "مكرديج الكسيح",
+    "author_viaf": "https://viaf.org/viaf/3543170186295124400002",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023131464",
+    "uniform_title": "Kasīḥ, Mikirdīj, 1666- Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "uniform_title_key": "4342",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مكرديج الكسيح",
+      "name": "Kasīḥ, Mikirdīj, 1666-",
+      "viaf": "https://viaf.org/viaf/3543170186295124400002",
+      "lc": "https://id.loc.gov/authorities/names/no2023131464"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-69v",
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents, fol. 4rv</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 381. Folio numbers are approximate</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "ریحانة-الارواح-وسلم-الادب-والصلاح-93521",
+    "method": "title_author",
+    "via_record": "vhmml:529188"
+   }
+  },
+  {
+   "shelfmark": "MS 453",
+   "folios": 64,
+   "range": "1ر تا 64ر",
+   "lines": 19,
+   "dimensions": "14.4×19.1سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502564",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502564,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502564",
+    "shelfmark": "MS 453",
+    "project": "GCAA 00453",
+    "title": "Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "title_ns": "ريحانة الارواح وسلم الادب والصلاح",
+    "alternate_titles": [
+     "Moral anthology"
+    ],
+    "author": "Kasīḥ, Mikirdīj, 1666-",
+    "author_ns": "مكرديج الكسيح",
+    "author_viaf": "https://viaf.org/viaf/3543170186295124400002",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023131464",
+    "uniform_title": "Kasīḥ, Mikirdīj, 1666- Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "uniform_title_key": "4342",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مكرديج الكسيح",
+      "name": "Kasīḥ, Mikirdīj, 1666-",
+      "viaf": "https://viaf.org/viaf/3543170186295124400002",
+      "lc": "https://id.loc.gov/authorities/names/no2023131464"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-64r",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents, fol. 2rv</p>",
+    "part_notes": "<p>Copied by ملكون ابن خجدور من طايفة الارمن. Colophon, fol. 64r</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 382. Folio numbers are approximate</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "ریحانة-الارواح-وسلم-الادب-والصلاح-93521",
+    "method": "title_author",
+    "via_record": "vhmml:529188"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00454",
+   "pages": 289,
+   "range": "1–289",
+   "lines": 19,
+   "dimensions": "13.7×18سم",
+   "script_names": "نسخ",
+   "scribe_name": "جبرائیل کبابة السریانی",
+   "copy_date_raw": "1844م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502565",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502565,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502565",
+    "project": "GCAA 00454",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-289",
+    "layout": "2 columns, 19 lines per page",
+    "script": "Naskh",
+    "date": "4 Aylūl 1844 AD",
+    "year": 1844,
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00455",
+   "pages": 257,
+   "range": "1–257",
+   "lines": 21,
+   "dimensions": "15.8×21.3سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502566",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502566,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502566",
+    "project": "GCAA 00455",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-257",
+    "layout": "2 columns, 21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00456",
+   "pages": 278,
+   "range": "58–335",
+   "lines": 16,
+   "dimensions": "15.3×21.8سم",
+   "script_names": "نسخ",
+   "scribe_name": "جرجس موصلی السریانی",
+   "copy_date_raw": "1866م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502567",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502567,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502567",
+    "project": "GCAA 00456",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "نيقولاوس صايغ",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نيقولاوس صايغ",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 58-335",
+    "layout": "2 columns, 16 lines per page",
+    "script": "Naskh",
+    "date": "19 Aylūl 1866 AD",
+    "year": 1866,
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "نیقولاوس صایغ",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00457",
+   "folios": 118,
+   "lines": 19,
+   "dimensions": "15.3×20.9سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502568",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502568,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502568",
+    "project": "GCAA 00457",
+    "title": "Diwan",
+    "title_ns": "ديوان المطران جرمانوس فرحات",
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "جرمانوس فرحات",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Poems",
+    "uniform_title_key": "4258",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جرمانوس فرحات",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "2 columns, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "title": "دیوان المطران جرمانوس فرحات",
+    "author_name": "جرمانوس فرحات",
+    "language": "عربی",
+    "transliteration": "diwan",
+    "key": "vhmml:4258",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 461",
+   "folios": 119,
+   "range": "1ر تا 119پ",
+   "lines": 19,
+   "dimensions": "13.8×19.9سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502570",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502570,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502570",
+    "shelfmark": "MS 461",
+    "project": "GCAA 00461",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "الراهب اللبنانى",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Poems",
+    "uniform_title_key": "4258",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الراهب اللبنانى",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-119v",
+    "layout": "2 columns, 19 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 388. Folio numbers are approximate</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "الراهب اللبنانی",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4258",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00484",
+   "folios": 96,
+   "lines": 15,
+   "dimensions": "11.3×15.3سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502576",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502576,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502576",
+    "project": "GCAA 00484",
+    "title": "Allatae Sunt",
+    "title_ns": "رسالة عامة من سيدنا الكلى القداسة بناديكتوس البابا الرابع عشر للمرسلين المقامين على بلاد الشرق وهي بخصوص خفظ طقوس كنيسة الروم وغيرهم من الشرقين",
+    "author": "Catholic Church. Pope (1740-1758 : Benedict XIV)",
+    "author_ns": "بناديكتوس البابا الرابع عشر",
+    "author_viaf": "https://viaf.org/viaf/121020752",
+    "author_lc": "https://id.loc.gov/authorities/names/n88070774",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "بناديكتوس البابا الرابع عشر",
+      "name": "Catholic Church. Pope (1740-1758 : Benedict XIV)",
+      "viaf": "https://viaf.org/viaf/121020752",
+      "lc": "https://id.loc.gov/authorities/names/n88070774"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Papal encyclical on the observance of Oriental rites, promulgated 26 July 1755 CE</p>",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "رسالة-عامة-111266",
+    "method": "words_author",
+    "via_copy": "lb-harissa-missionaries-of-saint-paul|MS 213/12"
+   }
+  },
+  {
+   "shelfmark": "MS 494",
+   "pages": 152,
+   "range": "2–155",
+   "dimensions": "10×16سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1805م",
+   "incipit_text": "قال الرسول فی الاصحاح التالت عشر من رسالته الاولی الی القرنتین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502586",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502586,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502586",
+    "shelfmark": "MS 494",
+    "project": "GCAA 00494",
+    "title": "Mukhtaṣar al-kamāl al-Masīḥī",
+    "title_ns": "مختصر الكمال المسيحى",
+    "alternate_titles": [
+     "Treatise on Christian perfection"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "فرحات، جرمانوس",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Mukhtaṣar al-kamāl al-Masīḥī",
+    "uniform_title_key": "6286",
+    "uniform_title_viaf": "https://viaf.org/viaf/7707165628861042480001",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022075930",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرحات، جرمانوس",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 2-155",
+    "layout": "1 column, 16-18 lines per page",
+    "script": "Naskh",
+    "year": 1805,
+    "item_notes": "<p>Table of contents, page 2</p>",
+    "part_notes": "<p>Copied by نعمة الله يوسف ديان. Colophon, page 155</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 421. Note dated 8 June 1867 CE, page 155</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "مختصر-الکمال-المسیحی-111253",
+    "method": "title_author",
+    "via_copy": "lb-harissa-missionaries-of-saint-paul|MS 139/1"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00498/1",
+   "pages": 164,
+   "range": "1–54",
+   "lines": 21,
+   "dimensions": "15.5×21.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1251ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502590",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502590,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502590",
+    "project": "GCAA 00498",
+    "title": "Kashf al-asrār ʻan ḥikam al-ṭuyūr wa-al-azhār",
+    "title_ns": "كشف الاسرار عن حكم الطيور والازهار",
+    "alternate_titles": [
+     "Revelation of the secrets of the birds and flowers"
+    ],
+    "author": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+    "author_ns": "ابن غانم، عبد السلام بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/81960987",
+    "author_lc": "https://id.loc.gov/authorities/names/n84077355",
+    "uniform_title": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279? Kashf al-asrār ʻan ḥikam al-ṭuyūr wa-al-azhār",
+    "uniform_title_key": "1239",
+    "uniform_title_viaf": "https://viaf.org/viaf/81864191",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84077357",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن غانم، عبد السلام بن أحمد",
+      "name": "Ibn Ghānim, ʻIzz al-Dīn ʻAbd al-Salām ibn Aḥmad, -1279?",
+      "viaf": "https://viaf.org/viaf/81960987",
+      "lc": "https://id.loc.gov/authorities/names/n84077355"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-54",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "1251 AH",
+    "year": 1835,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "کشف-الأسرار-عن-حکم-الطیور-والدواب-والأزهار-89361",
+    "method": "words_author",
+    "via_record": "vhmml:600478"
+   }
+  },
+  {
+   "shelfmark": "MS 499",
+   "pages": 94,
+   "range": "1–94",
+   "lines": 17,
+   "dimensions": "14.7×20.5سم",
+   "script_names": "رقعه",
+   "copy_date_raw": "1871م",
+   "incipit_text": "إن اجمل ما تترصع به الاوراق لهو تمجید الحکیم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502591",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502591,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502591",
+    "shelfmark": "MS 499",
+    "project": "GCAA 00499",
+    "title": "Kashf al-ghawāmiḍ ʻalá ṭalabat al-farāʼiḍ",
+    "title_ns": "كشف الغوامض على طلبة الفرايض",
+    "alternate_titles": [
+     "Treatise on inheritance law"
+    ],
+    "author": "Shartūnī, Saʻīd al-Khūrī, 1849-1912",
+    "author_ns": "سعيد بن عبدو بن ميخايل بن الياس الخوري اللبناني",
+    "author_viaf": "https://viaf.org/viaf/96962923",
+    "author_lc": "https://id.loc.gov/authorities/names/n88031083",
+    "uniform_title": "Shartūnī, Saʻīd al-Khūrī, 1849-1912. Kashf al-ghawāmiḍ ʻalá ṭalabat al-farāʼiḍ",
+    "uniform_title_key": "4948",
+    "uniform_title_viaf": "https://viaf.org/viaf/490164120333810470005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021151457",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعيد بن عبدو بن ميخايل بن الياس الخوري اللبناني",
+      "name": "Shartūnī, Saʻīd al-Khūrī, 1849-1912",
+      "viaf": "https://viaf.org/viaf/96962923",
+      "lc": "https://id.loc.gov/authorities/names/n88031083"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-94",
+    "layout": "1 column, 17 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1871,
+    "item_notes": "<p>Composition in ʻAyn Tarāz (Lebanon)&nbsp;dated 2 May 1870 CE, page 94</p>",
+    "part_notes": "<p>Copied by الاخ ابيفانيوس حتموت من بيروت. Colophon, page 94</p>",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 426</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کشف-الغوامض-علی-طلبة-الفرائض-110647",
+    "method": "title_author",
+    "via_record": "vhmml:506768"
+   }
+  },
+  {
+   "shelfmark": "GCAA 00507",
+   "pages": 118,
+   "range": "1–118",
+   "lines": 16,
+   "dimensions": "11.5×16سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "1777م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502599",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502599,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502599",
+    "project": "GCAA 00507",
+    "title": "al-Baḥth al-rāhin fī faḥṣ al-kāhin",
+    "title_ns": "البحث الراهن في فحص الكاهن",
+    "alternate_titles": [
+     "Questions and answers for priests"
+    ],
+    "author": "Jarbūʻ, Ighnāṭiyūs, Melkite Greek Catholic Bishop of Aleppo, 1714-1776",
+    "author_ns": "جربوع، إغناتيوس",
+    "uniform_title": "Jarbūʻ, Ighnāṭiyūs, Melkite Greek Catholic Bishop of Aleppo, 1714-1776. Baḥth al-rāhin fī faḥṣ al-kāhin",
+    "uniform_title_key": "4470",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جربوع، إغناتيوس",
+      "name": "Jarbūʻ, Ighnāṭiyūs, Melkite Greek Catholic Bishop of Aleppo, 1714-1776"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-118",
+    "layout": "1 column, 16 lines per page",
+    "script": "Naskh",
+    "date": "Tishrīn al-Awwal 1777 AD",
+    "year": 1777,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "البحث-الراهن-فی-فحص-الکاهن-111149",
+    "method": "title_author",
+    "via_record": "vhmml:599972"
+   }
+  },
+  {
+   "shelfmark": "MS 513",
+   "folios": 65,
+   "range": "1ر تا 65پ",
+   "dimensions": "16.3×22.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/502602",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 502602,
+    "url": "https://w3id.org/vhmml/readingRoom/view/502602",
+    "shelfmark": "MS 513",
+    "project": "GCAA 00513",
+    "title": "Khabarīyat mulūk al-Rūs",
+    "title_ns": "خبرية ملوك الروس",
+    "alternate_titles": [
+     "History of Russia"
+    ],
+    "author": "Kōnstantinou, Geōrgios, active 1749-1768",
+    "author_viaf": "https://viaf.org/viaf/28142988",
+    "author_lc": "https://id.loc.gov/authorities/names/no00054886",
+    "uniform_title": "Kōnstantinou, Geōrgios, 1710-1760. Pankosmios historia tēs oikoumenēs",
+    "uniform_title_key": "8818",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Kōnstantinou, Geōrgios, active 1749-1768",
+      "viaf": "https://viaf.org/viaf/28142988",
+      "lc": "https://id.loc.gov/authorities/names/no00054886"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     },
+     {
+      "type": "Translator",
+      "name": "Nīkīfūrūs, Archdeacon, active 1772"
+     },
+     {
+      "type": "Translator",
+      "name": "Fakhr, Ilyās Niqūlā, active 1772"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-65v",
+    "layout": "1 column, 15-19 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 437. Folio numbers are approximate</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "خبریة-ملوک-الروس-111540",
+    "method": "title_only",
+    "via_record": "vhmml:607395"
+   }
+  },
+  {
+   "shelfmark": "MS 137",
+   "folios": 229,
+   "lines": 15,
+   "dimensions": "16×21.7سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "العظة الاولی مرتبه علی قوله انه لم یقم فی موالید النسا اعظم من یوحنا المعمدان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/540009",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 540009,
+    "url": "https://w3id.org/vhmml/readingRoom/view/540009",
+    "shelfmark": "MS 137",
+    "project": "GCAA 00137",
+    "title": "Mawāʻiẓ sharīfah wa-alfāẓ mukhtaṣarah laṭīfah",
+    "title_ns": "المواعظ المقدسه",
+    "alternate_titles": [
+     "Eighty-seven homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-",
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 180. Folio numbers are approximate</p>",
+    "genres": [
+     "Sermons"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS 138/1",
+   "folios": 42,
+   "range": "1پ تا 5ر",
+   "lines": 19,
+   "dimensions": "15×19.8سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "incipit_text": "الحمد لله رب العالمین والصلاة والسلام علی محمد واله وصحبه اجمعین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/540010",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 540010,
+    "url": "https://w3id.org/vhmml/readingRoom/view/540010",
+    "shelfmark": "MS 138",
+    "project": "GCAA 00138",
+    "title": "al-ʻAwāmil al-miʼah",
+    "title_ns": "العوامل فى النحو",
+    "alternate_titles": [
+     "One hundred grammatical particles"
+    ],
+    "author": "Jurjānī, ʻAbd al-Qāhir ibn ʻAbd al-Raḥmān, -1078?",
+    "author_ns": "الشيخ عبد القاهر بن عبد الرحمن الجرجاني",
+    "author_viaf": "https://viaf.org/viaf/9918029",
+    "author_lc": "https://id.loc.gov/authorities/names/n82231560",
+    "uniform_title": "Jurjānī, ʻAbd al-Qāhir ibn ʻAbd al-Raḥmān, -1078? ʻAwāmil al-miʼah",
+    "uniform_title_key": "2227",
+    "uniform_title_viaf": "https://viaf.org/viaf/178737793",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n97907087",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الشيخ عبد القاهر بن عبد الرحمن الجرجاني",
+      "name": "Jurjānī, ʻAbd al-Qāhir ibn ʻAbd al-Raḥmān, -1078?",
+      "viaf": "https://viaf.org/viaf/9918029",
+      "lc": "https://id.loc.gov/authorities/names/n82231560"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-5r",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 181. Folio numbers are approximate</p>",
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "al-awamil-ul-mia-v23-88",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 140",
+   "folios": 252,
+   "range": "1ر تا 252پ",
+   "lines": 17,
+   "dimensions": "16.5×23سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/540012",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 540012,
+    "url": "https://w3id.org/vhmml/readingRoom/view/540012",
+    "shelfmark": "MS 140",
+    "project": "GCAA 00140",
+    "title": "al-Durr al-muntakhab",
+    "title_ns": "الدر المنتخب",
+    "alternate_titles": [
+     "Thirty-four homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     },
+     {
+      "type": "Translator",
+      "name": "Athanāsiyūs III Dabbās, Patriarch of Antioch, 1647-1724",
+      "viaf": "https://viaf.org/viaf/309561656",
+      "lc": "https://id.loc.gov/authorities/names/no2016081919"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-252v",
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Del R&iacute;o S&aacute;nchez MS 183. Note, rear pastedown. Folio numbers are approximate</p>",
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS 00009 18bis",
+   "pages": 586,
+   "lines": 28,
+   "script_names": "نسخ",
+   "copy_date_raw": "1835م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/607239",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 607239,
+    "url": "https://w3id.org/vhmml/readingRoom/view/607239",
+    "shelfmark": "MS 00009 18bis",
+    "project": "GCAA 00009 18bis",
+    "title": "al-Tawārīkh al-kanāʼisīyah. Part 18 & 19",
+    "title_ns": "التواريخ الكنايسية",
+    "alternate_titles": [
+     "Church History"
+    ],
+    "author": "Orsi, Giuseppe Agostino, 1692-1761",
+    "author_ns": "الكردينال اورسي",
+    "author_viaf": "https://viaf.org/viaf/14760958",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020090007",
+    "uniform_title": "Orsi, Giuseppe Agostino, 1692-1761. Della istoria ecclesiastica",
+    "uniform_title_key": "2551",
+    "uniform_title_viaf": "https://viaf.org/viaf/4705160001840030300005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020103801",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الكردينال اورسي",
+      "name": "Orsi, Giuseppe Agostino, 1692-1761",
+      "viaf": "https://viaf.org/viaf/14760958",
+      "lc": "https://id.loc.gov/authorities/names/no2020090007"
+     },
+     {
+      "type": "Translator",
+      "name": "Ṣabbāgh, Anṭūn, active 18th century-19th century"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 28 lines per page",
+    "script": "Naskh",
+    "year": 1835,
+    "item_notes": "<p>Covers years 533-586 CE; translated into Arabic from Italian in Aleppo, fol. 3r</p>",
+    "part_notes": "<p>Date information from colophon, fol. 193r</p>",
+    "notes": "<p>References to folio&nbsp;numbers&nbsp;are&nbsp;approximate</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Vevian Zaki"
+   },
+   "work": {
+    "slug": "tarix-ul-kanayisi-v6-1817",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

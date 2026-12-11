@@ -1,0 +1,78 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "tr-istanbul-armenian-patriarchate-kayseri",
+  "name": "بطریرک‌نشین ارمنی استانبول، مجموعۀ قیصریه",
+  "city": "استانبول",
+  "country": "ترکیه",
+  "full_name": "کتابخانۀ بطریرک‌نشین ارمنی استانبول، مجموعۀ قیصریه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 50",
+   "folios": 145,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/500761",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 500761,
+    "url": "https://w3id.org/vhmml/readingRoom/view/500761",
+    "shelfmark": "MS 50",
+    "project": "APIK 00050",
+    "title": "Natāʼij al-afkār fī sharḥ al-Iẓhār",
+    "title_ns": "نتائج الأفكار في شرح الإظهار",
+    "alternate_titles": [
+     "Commentary on Birgivî's grammar Iẓhār al-asrār"
+    ],
+    "author": "Aṭahʹlī, Muṣṭafá ibn Ḥamzah, active 17th century",
+    "author_viaf": "https://viaf.org/viaf/305410885",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92007691",
+    "uniform_title": "Aṭahʹlī, Muṣṭafá ibn Ḥamzah, active 17th century. Natāʼij al-afkār fī sharḥ al-Iẓhār",
+    "uniform_title_key": "10599",
+    "uniform_title_viaf": "https://viaf.org/viaf/5002175417590904080005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2025087032",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Aṭahʹlī, Muṣṭafá ibn Ḥamzah, active 17th century",
+      "viaf": "https://viaf.org/viaf/305410885",
+      "lc": "https://id.loc.gov/authorities/names/nr92007691"
+     },
+     {
+      "name": "Birgivî Mehmet Efendi, approximately 1522-1573",
+      "viaf": "https://viaf.org/viaf/59888184",
+      "lc": "https://id.loc.gov/authorities/names/n87844807"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "nataij-ul-afkar-fi-s-i-izhar-il-asrar-v33-98",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

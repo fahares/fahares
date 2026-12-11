@@ -1,0 +1,1607 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "lb-bzummar-our-lady-monastery",
+  "name": "دیر سیدۀ بزمار",
+  "city": "بزمار",
+  "country": "لبنان",
+  "full_name": "کتابخانۀ دیر سیدۀ بزمار، بزمار"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS Ar. 12",
+   "folios": 344,
+   "range": "13پ تا 342ر",
+   "lines": 22,
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131131",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131131,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131131",
+    "shelfmark": "MS Ar. 12",
+    "project": "BzAr 00012",
+    "title": "Khāṣṣ ʻilm al-nīyah",
+    "title_ns": "علم النية",
+    "alternate_titles": [
+     "Treatise on casuistry"
+    ],
+    "author": "Busenbaum, Hermann, 1600-1668",
+    "author_ns": "هرمان بوزنباون",
+    "author_viaf": "https://viaf.org/viaf/69701565",
+    "author_lc": "https://id.loc.gov/authorities/names/no92011641",
+    "uniform_title": "Busenbaum, Hermann, 1600-1668. Medulla theologiae moralis",
+    "uniform_title_key": "1202",
+    "uniform_title_viaf": "https://viaf.org/viaf/275145067499166630812",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019001864",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "هرمان بوزنباون",
+      "name": "Busenbaum, Hermann, 1600-1668",
+      "viaf": "https://viaf.org/viaf/69701565",
+      "lc": "https://id.loc.gov/authorities/names/no92011641"
+     },
+     {
+      "type": "Translator",
+      "name": "Nau, Michel, 1631-1683",
+      "viaf": "https://viaf.org/viaf/28012801",
+      "lc": "https://id.loc.gov/authorities/names/n99022564"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 13v-342r",
+    "layout": "1 column, 22 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents on fol. 1v-12b</p>",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "علم النیة",
+    "author_name": "هرمان بوزنباون",
+    "language": "عربی",
+    "transliteration": "xāṣṣ ‘ilm-un nīya",
+    "key": "vhmml:1202",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 51",
+   "folios": 153,
+   "range": "1پ تا 153پ",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131170",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131170,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131170",
+    "shelfmark": "MS Ar. 51",
+    "project": "BzAr 00051",
+    "title": "Mawāʻiẓ sharīfah wa-alfāẓ mukhtaṣarah laṭīfah",
+    "title_ns": "مواعظ شريفه والفاظ مختصرة لطيفه",
+    "alternate_titles": [
+     "Eighty-seven homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_ns": "يوحنا فم الذهب",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا فم الذهب",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-153v",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Sermons"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 52",
+   "folios": 176,
+   "range": "3پ تا 179ر",
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "1648م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131171",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131171,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131171",
+    "shelfmark": "MS Ar. 52",
+    "project": "BzAr 00052",
+    "title": "Mawāʻiẓ sharīfah wa-alfāẓ mukhtaṣarah laṭīfah",
+    "title_ns": "مواعظ شريفه والفاظ مختصرة لطيفه",
+    "alternate_titles": [
+     "Eighty-seven homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_ns": "يوحنا فم الذهب",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا فم الذهب",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3v-179r",
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "date": "7157 Anno mundi",
+    "year": 1648,
+    "part_notes": "<p>Colophon on fol. 176r</p>",
+    "genres": [
+     "Sermons"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 53/2",
+   "folios": 152,
+   "range": "82ر تا 151پ",
+   "script_names": "نسخ",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131172",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131172,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131172",
+    "shelfmark": "MS Ar. 53",
+    "project": "BzAr 00053",
+    "title": "Homilies",
+    "title_ns": "مواعظ",
+    "author": "John Chrysostom, -407",
+    "author_ns": "يوحنا فم الذهب",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا فم الذهب",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 82r-151v",
+    "layout": "1 column, 19-21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Commentaries",
+     "Sermons"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 75",
+   "folios": 57,
+   "range": "2پ تا 57ر",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "1133ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131194",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131194,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131194",
+    "shelfmark": "MS Ar. 75",
+    "project": "BzAr 00075",
+    "title": "Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "title_ns": "ريحانة الارواح وسلم الاداب والصلاح",
+    "alternate_titles": [
+     "Moral anthology"
+    ],
+    "author": "Kasīḥ, Mikirdīj, 1666-",
+    "author_ns": "كسيح، مكرديج بن عبد الله",
+    "author_viaf": "https://viaf.org/viaf/3543170186295124400002",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023131464",
+    "uniform_title": "Kasīḥ, Mikirdīj, 1666- Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "uniform_title_key": "4342",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "كسيح، مكرديج بن عبد الله",
+      "name": "Kasīḥ, Mikirdīj, 1666-",
+      "viaf": "https://viaf.org/viaf/3543170186295124400002",
+      "lc": "https://id.loc.gov/authorities/names/no2023131464"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-57r",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "date": "1133 AH",
+    "year": 1720,
+    "item_notes": "<p>Addressed to Niqūlā Ṣaʼigh; many of the moral sentences are in poetic form and deal with ascetic themes&nbsp;(zuhdīyāt)</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "ریحانة-الارواح-وسلم-الادب-والصلاح-93521",
+    "method": "override",
+    "via_record": "vhmml:529188"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 80",
+   "folios": 50,
+   "range": "2پ تا 49پ",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131199",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131199,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131199",
+    "shelfmark": "MS Ar. 80",
+    "project": "BzAr 00080",
+    "title": "Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "title_ns": "ريحانة الارواح وسلم الاداب والصلاح",
+    "alternate_titles": [
+     "Moral anthology"
+    ],
+    "author": "Kasīḥ, Mikirdīj, 1666-",
+    "author_viaf": "https://viaf.org/viaf/3543170186295124400002",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023131464",
+    "uniform_title": "Kasīḥ, Mikirdīj, 1666- Rayḥānat al-arwāḥ wa-sullam al-adab wa-al-ṣalāḥ",
+    "uniform_title_key": "4342",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Kasīḥ, Mikirdīj, 1666-",
+      "viaf": "https://viaf.org/viaf/3543170186295124400002",
+      "lc": "https://id.loc.gov/authorities/names/no2023131464"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-49v",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Prayer to Saint Rocco against plague on fol. 2r</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "ریحانة الارواح وسلم الاداب والصلاح",
+    "author_name": "Kasīḥ, Mikirdīj, 1666-",
+    "language": "عربی",
+    "transliteration": "rayḥānat-ul arwāḥ wa sullam-ul adab wa aṣ-ṣalāḥ",
+    "key": "vhmml:4342",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 81",
+   "folios": 58,
+   "range": "2پ تا 58پ",
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131200",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131200,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131200",
+    "shelfmark": "MS Ar. 81",
+    "project": "BzAr 00081",
+    "title": "Sharḥ al-Muthallathāt al-durrīyah",
+    "title_ns": "شرح المثلثات الدريات",
+    "alternate_titles": [
+     "Commentary on his own poem al-Muthallathāt al-durrīyah"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "فرحات، جرمانوس",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Sharḥ al-Muthallathāt al-durrīyah",
+    "uniform_title_key": "6824",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرحات، جرمانوس",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-58v",
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "شرح-المثلثات-111460",
+    "method": "words_author",
+    "via_copy": "lb-jounieh-maronite-missionary-order|MS 147/2"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 111",
+   "pages": 459,
+   "range": "4پ تا 229پ",
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131230",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131230,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131230",
+    "shelfmark": "MS Ar. 111",
+    "project": "BzAr 00111",
+    "title": "History of the schism in the Armenian Catholic Church in 1878",
+    "title_ns": "تاريخ انشقاق الارمن الحديث",
+    "author": "Khānijī, Anṭūn, active 1857",
+    "author_ns": "انطون خانجي",
+    "author_viaf": "https://viaf.org/viaf/2150380426113370210",
+    "author_lc": "https://id.loc.gov/authorities/names/no2017108243",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "انطون خانجي",
+      "name": "Khānijī, Anṭūn, active 1857",
+      "viaf": "https://viaf.org/viaf/2150380426113370210",
+      "lc": "https://id.loc.gov/authorities/names/no2017108243"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 4v-229v",
+    "layout": "1 column, 17 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "تاریخ انشقاق الارمن الحدیث",
+    "author_name": "انطون خانجی",
+    "language": "عربی",
+    "transliteration": "history of ṯe schism in ṯe armenian caṯolic church in 1878",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 112",
+   "pages": 445,
+   "range": "2پ تا 223پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131231",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131231,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131231",
+    "shelfmark": "MS Ar. 112",
+    "project": "BzAr 00112",
+    "title": "History of the schism in the Armenian Catholic Church in 1878",
+    "title_ns": "تاريخ انشقاق الارمن الحديث",
+    "author": "Khānijī, Anṭūn, active 1857",
+    "author_ns": "انطون خانجي",
+    "author_viaf": "https://viaf.org/viaf/2150380426113370210",
+    "author_lc": "https://id.loc.gov/authorities/names/no2017108243",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "انطون خانجي",
+      "name": "Khānijī, Anṭūn, active 1857",
+      "viaf": "https://viaf.org/viaf/2150380426113370210",
+      "lc": "https://id.loc.gov/authorities/names/no2017108243"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-223v",
+    "layout": "1 column, 20-21 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Appears to be a draft copy of BzAr 00111</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "تاریخ انشقاق الارمن الحدیث",
+    "author_name": "انطون خانجی",
+    "language": "عربی",
+    "transliteration": "history of ṯe schism in ṯe armenian caṯolic church in 1878",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 115",
+   "folios": 40,
+   "range": "1پ تا 38ر",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131234",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131234,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131234",
+    "shelfmark": "MS Ar. 115",
+    "project": "BzAr 00115",
+    "title": "al-Īsāghūjī ay madkhal al-manṭiq",
+    "title_ns": "الايساغوجي اي مدخل المنطق",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Tūlāwī, Buṭrus, 1657-1745",
+    "author_ns": "تولاوي، بطرس",
+    "author_viaf": "https://viaf.org/viaf/35591705",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022075199",
+    "uniform_title": "Tūlāwī, Buṭrus, 1657-1745. Īsāghūjī ay madkhal al-manṭiq",
+    "uniform_title_key": "6270",
+    "uniform_title_viaf": "https://viaf.org/viaf/5165625110242241951",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022075200",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تولاوي، بطرس",
+      "name": "Tūlāwī, Buṭrus, 1657-1745",
+      "viaf": "https://viaf.org/viaf/35591705",
+      "lc": "https://id.loc.gov/authorities/names/no2022075199"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-38r",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "الایساغوجی-او-المدخل-إلی-المنطق-85877",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7919"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 120",
+   "folios": 12,
+   "lines": 12,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131239",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131239,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131239",
+    "shelfmark": "MS Ar. 120",
+    "project": "BzAr 00120",
+    "title": "Gulistān",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Gulistān",
+    "uniform_title_key": "373",
+    "uniform_title_viaf": "https://viaf.org/viaf/313404081",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018028709",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "layout": "1 column, 12 lines per page",
+    "script": "Nasta‘līq",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 121/1",
+   "folios": 125,
+   "range": "3پ تا 48پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1259ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131240",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131240,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131240",
+    "shelfmark": "MS Ar. 121",
+    "project": "BzAr 00121",
+    "title": "Gulistān",
+    "title_ns": "كلستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Gulistān",
+    "uniform_title_key": "373",
+    "uniform_title_viaf": "https://viaf.org/viaf/313404081",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018028709",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 3v-48v",
+    "layout": "1 column, 15 lines per page; 2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "date": "1259 AH",
+    "year": 1843,
+    "part_notes": "<p>Colophon, fol. 121r</p>",
+    "genres": [
+     "Adab literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "golestan-e-sadi-v27-208",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 121/2",
+   "folios": 125,
+   "range": "49پ تا 121ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1259ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131240",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131240,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131240",
+    "shelfmark": "MS Ar. 121",
+    "project": "BzAr 00121",
+    "title": "Bustān",
+    "title_ns": "بوستان",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Būstān",
+    "uniform_title_key": "372",
+    "uniform_title_viaf": "https://viaf.org/viaf/307174038",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2019211164",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 49v-121r",
+    "layout": "1 column, 15 lines per page; 2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "date": "1259 AH",
+    "year": 1843,
+    "part_notes": "<p>Colophon, fol. 121r</p>",
+    "genres": [
+     "Adab literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "bustan-e-sadi-v6-289",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 121/3",
+   "folios": 125,
+   "range": "121پ تا 123ر",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "1259ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131240",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131240,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131240",
+    "shelfmark": "MS Ar. 121",
+    "project": "BzAr 00121",
+    "title": "Poems",
+    "title_ns": "غزليات",
+    "author": "Saʻdī, approximately 1210-1291 or 1292",
+    "author_ns": "سعدى",
+    "author_viaf": "https://viaf.org/viaf/100206721",
+    "author_lc": "https://id.loc.gov/authorities/names/n79139394",
+    "uniform_title": "Saʻdī. Poems",
+    "uniform_title_key": "10805",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سعدى",
+      "name": "Saʻdī, approximately 1210-1291 or 1292",
+      "viaf": "https://viaf.org/viaf/100206721",
+      "lc": "https://id.loc.gov/authorities/names/n79139394"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 121v-123r",
+    "layout": "1 column, 15 lines per page; 2 columns, 15 lines per page",
+    "script": "Nasta‘līq",
+    "date": "1259 AH",
+    "year": 1843,
+    "part_notes": "<p>Colophon, fol. 121r</p>",
+    "genres": [
+     "Adab literature",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "غزلیات-79469",
+    "method": "override",
+    "via_copy": "uk-london-british-library|IO Islamic 843/8"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 125",
+   "folios": 135,
+   "range": "1پ تا 135پ",
+   "lines": 23,
+   "script_names": "نسخ",
+   "copy_date_raw": "1 جمادی الثانیه 1017ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131244",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131244,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131244",
+    "shelfmark": "MS Ar. 125",
+    "project": "BzAr 00125",
+    "title": "Futūḥ al-shām",
+    "title_ns": "فتوح الشام الشريف",
+    "alternate_titles": [
+     "History of the conquest of Syria"
+    ],
+    "author": "Wāqidī, Muḥammad ibn ʻUmar, 747 or 748-823",
+    "author_ns": "واقدي، محمد بن عمر",
+    "author_viaf": "https://viaf.org/viaf/34759771",
+    "author_lc": "https://id.loc.gov/authorities/names/n88605196",
+    "uniform_title": "Wāqidī, Muḥammad ibn ʻUmar, 747 or 748-823. Futūḥ al-Shām",
+    "uniform_title_key": "1251",
+    "uniform_title_viaf": "https://viaf.org/viaf/308597746",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "واقدي، محمد بن عمر",
+      "name": "Wāqidī, Muḥammad ibn ʻUmar, 747 or 748-823",
+      "viaf": "https://viaf.org/viaf/34759771",
+      "lc": "https://id.loc.gov/authorities/names/n88605196"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-135v",
+    "layout": "1 column, 23 lines per page",
+    "script": "Naskh",
+    "date": "1 Jumādá al-Thānī 1017 AH",
+    "year": 1608,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "futu-us-sam-v23-1268",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 126",
+   "folios": 70,
+   "range": "2پ تا 70پ",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131245",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131245,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131245",
+    "shelfmark": "MS Ar. 126",
+    "project": "BzAr 00126",
+    "title": "History of the schism in the Armenian Catholic Church in 1878",
+    "title_ns": "تاريخ انشقاق الارمن الحديث",
+    "author": "Khānijī, Anṭūn, active 1857",
+    "author_ns": "انطون خانجي",
+    "author_viaf": "https://viaf.org/viaf/2150380426113370210",
+    "author_lc": "https://id.loc.gov/authorities/names/no2017108243",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "انطون خانجي",
+      "name": "Khānijī, Anṭūn, active 1857",
+      "viaf": "https://viaf.org/viaf/2150380426113370210",
+      "lc": "https://id.loc.gov/authorities/names/no2017108243"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-70v",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "تاریخ انشقاق الارمن الحدیث",
+    "author_name": "انطون خانجی",
+    "language": "عربی",
+    "transliteration": "history of ṯe schism in ṯe armenian caṯolic church in 1878",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 138/1",
+   "pages": 372,
+   "range": "1–372",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/132401",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 132401,
+    "url": "https://w3id.org/vhmml/readingRoom/view/132401",
+    "shelfmark": "MS Ar. 138",
+    "project": "BzAr 00138",
+    "title": "Manārat al-aqdās fī tafsīr al-quddās",
+    "title_ns": "منارة الاقداس بتفسير القداس",
+    "alternate_titles": [
+     "Commentary on the liturgy"
+    ],
+    "author": "Muṭrān, Yuwākīm, 1696-1772",
+    "author_ns": "مطران، يواكيم",
+    "author_viaf": "https://viaf.org/viaf/73747514",
+    "author_lc": "https://id.loc.gov/authorities/names/nr95036300",
+    "uniform_title": "Maṭrān, Yuwākīm, -1772 or 1773. Manārat al-aqdās fī tafsīr al-quddās",
+    "uniform_title_key": "9124",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مطران، يواكيم",
+      "name": "Muṭrān, Yuwākīm, 1696-1772",
+      "viaf": "https://viaf.org/viaf/73747514",
+      "lc": "https://id.loc.gov/authorities/names/nr95036300"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-372",
+    "layout": "1 column, 21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Commentaries",
+     "Liturgical books (Eastern Christian)"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "منارة-الاقداس-بتفسیر-القداس-110576",
+    "method": "title_author",
+    "via_record": "vhmml:120894"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 143",
+   "folios": 132,
+   "range": "2پ تا 132پ",
+   "lines": 21,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/132406",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 132406,
+    "url": "https://w3id.org/vhmml/readingRoom/view/132406",
+    "shelfmark": "MS Ar. 143",
+    "project": "BzAr 00143",
+    "title": "al-Tadhkirah",
+    "title_ns": "ديوان",
+    "alternate_titles": [
+     "Dīwān with introduction on the art of rhyme"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "فرحات، جرمانوس",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Tadhkirah",
+    "uniform_title_key": "6274",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرحات، جرمانوس",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-132v",
+    "layout": "2 columns, 21 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "التذکرة-77811",
+    "method": "fihrist_key",
+    "via_record": "manuscript_10056"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 144",
+   "folios": 152,
+   "range": "3پ تا 152پ",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/132407",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 132407,
+    "url": "https://w3id.org/vhmml/readingRoom/view/132407",
+    "shelfmark": "MS Ar. 144",
+    "project": "BzAr 00144",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "صائغ، نيقولا",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "صائغ، نيقولا",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3v-152v",
+    "layout": "2 columns, 19 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "صائغ، نیقولا",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 145",
+   "folios": 132,
+   "range": "1پ تا 132ر",
+   "lines": 18,
+   "script_names": "نسخ",
+   "copy_date_raw": "1782م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/132408",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 132408,
+    "url": "https://w3id.org/vhmml/readingRoom/view/132408",
+    "shelfmark": "MS Ar. 145",
+    "project": "BzAr 00145",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+    "author_ns": "صائغ، نيقولا",
+    "author_viaf": "https://viaf.org/viaf/36797891",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007481",
+    "uniform_title": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757. Poems",
+    "uniform_title_key": "4341",
+    "uniform_title_viaf": "https://viaf.org/viaf/8148158430399006260008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2020012949",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "صائغ، نيقولا",
+      "name": "Ṣāʼigh, Nīqūlā, 1692 or 1693-1756 or 1757",
+      "viaf": "https://viaf.org/viaf/36797891",
+      "lc": "https://id.loc.gov/authorities/names/nr94007481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-132r",
+    "layout": "2 columns, 18 lines per page",
+    "script": "Naskh",
+    "year": 1782,
+    "part_notes": "<p>Date on fol. 1r</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "صائغ، نیقولا",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4341",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 146",
+   "folios": 191,
+   "range": "5پ تا 191ر",
+   "lines": 17,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/132409",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 132409,
+    "url": "https://w3id.org/vhmml/readingRoom/view/132409",
+    "shelfmark": "MS Ar. 146",
+    "project": "BzAr 00146",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "فرحات، جرمانوس",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Poems",
+    "uniform_title_key": "4258",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرحات، جرمانوس",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 5v-191r",
+    "layout": "2 columns, 17 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents on fol. 1v-4v</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "title": "دیوان",
+    "author_name": "فرحات، جرمانوس",
+    "language": "عربی",
+    "transliteration": "dīwān",
+    "key": "vhmml:4258",
+    "method": "no_title"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 148/1",
+   "folios": 59,
+   "range": "1پ تا 7پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/132411",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 132411,
+    "url": "https://w3id.org/vhmml/readingRoom/view/132411",
+    "shelfmark": "MS Ar. 148",
+    "project": "BzAr 00148",
+    "title": "Ajurrūmīyah",
+    "title_ns": "اجرومية",
+    "alternate_titles": [
+     "Arabic grammar"
+    ],
+    "author": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+    "author_ns": "ابن احروم، محمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/69100526",
+    "author_lc": "https://id.loc.gov/authorities/names/n82099509",
+    "uniform_title": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323. Ajurrūmīyah",
+    "uniform_title_key": "76",
+    "uniform_title_viaf": "https://viaf.org/viaf/180138307",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2011050004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن احروم، محمد بن محمد",
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-7v",
+    "layout": "1 column, 18-22 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "al-ajurrumiyya-v1-101",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 148/2",
+   "folios": 59,
+   "range": "8ر تا 59ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/132411",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 132411,
+    "url": "https://w3id.org/vhmml/readingRoom/view/132411",
+    "shelfmark": "MS Ar. 148",
+    "project": "BzAr 00148",
+    "title": "al-Fawāʼid al-sanīyah fī iʻrāb amthilat al-Ajurrūmīyah",
+    "title_ns": "الفوائد السنیة فی إعراب أمثلة الآجرومیة",
+    "alternate_titles": [
+     "Commentary on Ibn Ājurrūm's Ajurrūmīyah"
+    ],
+    "author": "Faraḍī, Najm al-Dīn, -1679",
+    "author_ns": "فرضي، نجم الدين",
+    "author_viaf": "https://viaf.org/viaf/66165264417010191227",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022059575",
+    "uniform_title": "Faraḍī, Najm al-Dīn, -1679. Fawāʼid al-sanīyah fī iʻrāb amthilat al-Ajurrūmīyah",
+    "uniform_title_key": "6000",
+    "uniform_title_viaf": "https://viaf.org/viaf/71165264468910191231",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022059576",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "فرضي، نجم الدين",
+      "name": "Faraḍī, Najm al-Dīn, -1679",
+      "viaf": "https://viaf.org/viaf/66165264417010191227",
+      "lc": "https://id.loc.gov/authorities/names/no2022059575"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 8r-59r",
+    "layout": "1 column, 18-22 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Cataloged by Salam Rassi"
+   },
+   "work": {
+    "slug": "الفوائد-السنیة-فی-إعراب-أمثلة-الأجرومیة-110909",
+    "method": "title_author",
+    "via_copy": "lb-kaslik-lebanese-maronite-order|OLM 00340/4"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 225",
+   "folios": 24,
+   "range": "2پ تا 24ر",
+   "lines": 9,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/133632",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 133632,
+    "url": "https://w3id.org/vhmml/readingRoom/view/133632",
+    "shelfmark": "MS Ar. 225",
+    "project": "BzAr 00225",
+    "title": "Ajurrūmīyah",
+    "title_ns": "الآجرومية",
+    "alternate_titles": [
+     "Arabic grammar"
+    ],
+    "author": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+    "author_ns": "ابن آجرّوم، محمّد بن محمّد",
+    "author_viaf": "https://viaf.org/viaf/69100526",
+    "author_lc": "https://id.loc.gov/authorities/names/n82099509",
+    "uniform_title": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323. Ajurrūmīyah",
+    "uniform_title_key": "1248",
+    "uniform_title_viaf": "https://viaf.org/viaf/180138307",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2011050004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن آجرّوم، محمّد بن محمّد",
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2v-24r",
+    "layout": "1 column, 9 lines per page",
+    "script": "Naskh",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "al-ajurrumiyya-v1-101",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 228",
+   "folios": 26,
+   "range": "3ر تا 26پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18 و 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/133635",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 133635,
+    "url": "https://w3id.org/vhmml/readingRoom/view/133635",
+    "shelfmark": "MS Ar. 228",
+    "project": "BzAr 00228",
+    "title": "al-Ajwibah al-jalīyah fī al-uṣūl al-naḥwīyah",
+    "title_ns": "الاجوبة الجلية في الاصول النحوية",
+    "alternate_titles": [
+     "Ibn Ājurrūm's Ajurrūmīyah in the form of questions and answers"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Ajwibah al-jalīyah fī al-uṣūl al-naḥwīyah",
+    "uniform_title_key": "4981",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     },
+     {
+      "name": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "viaf": "https://viaf.org/viaf/69100526",
+      "lc": "https://id.loc.gov/authorities/names/n82099509"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 3r-26v",
+    "layout": "1 column, 16-17 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Notes in Arabic and Latin scripts in margins; various notes including the first surah of the Quran, fol. 2r</p>",
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "al-ajwibat-ul-jaliyya-fi-l-usul-in-nawiyya-v1-2017",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 232",
+   "pages": 151,
+   "range": "4پ تا 133پ",
+   "script_names": "مغربی",
+   "copy_date_raw": "1113ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/133639",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 133639,
+    "url": "https://w3id.org/vhmml/readingRoom/view/133639",
+    "shelfmark": "MS Ar. 232",
+    "project": "BzAr 00232",
+    "title": "al-Mukhtaṣar",
+    "title_ns": "مختصر",
+    "alternate_titles": [
+     "Compendium of Mālikī law"
+    ],
+    "author": "Khalīl ibn Isḥāq al-Jundī, -1365?",
+    "author_viaf": "https://viaf.org/viaf/301832738",
+    "author_lc": "https://id.loc.gov/authorities/names/n79121389",
+    "uniform_title": "Khalīl ibn Isḥāq al-Jundī, -1365? Mukhtaṣar",
+    "uniform_title_key": "1250",
+    "uniform_title_viaf": "https://viaf.org/viaf/184317704",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n85237261",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Khalīl ibn Isḥāq al-Jundī, -1365?",
+      "viaf": "https://viaf.org/viaf/301832738",
+      "lc": "https://id.loc.gov/authorities/names/n79121389"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 4v-133v",
+    "layout": "1 column, 18-23 lines per page",
+    "script": "Maghribī",
+    "date": "1113 AH",
+    "year": 1701,
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "المختصر-72457",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7484"
+   }
+  },
+  {
+   "shelfmark": "MS Ar. 236",
+   "folios": 36,
+   "range": "1پ تا 36پ",
+   "lines": 11,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17 و 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/133643",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 133643,
+    "url": "https://w3id.org/vhmml/readingRoom/view/133643",
+    "shelfmark": "MS Ar. 236",
+    "project": "BzAr 00236",
+    "title": "Tuhfe",
+    "title_ns": "تحفه",
+    "alternate_titles": [
+     "Poetic Persian-Turkish dictionary"
+    ],
+    "author": "Şâhidî, İbrâhim, 1470-1550",
+    "author_ns": "شاهدى ابراهيم دده",
+    "author_viaf": "https://viaf.org/viaf/24509051",
+    "author_lc": "https://id.loc.gov/authorities/names/nr97033165",
+    "uniform_title": "Şahidî İbrahim Dede, 1470-1550. Tuhfe-i Şâhidî",
+    "uniform_title_key": "3374",
+    "uniform_title_viaf": "https://viaf.org/viaf/2316161332350952420007",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021013903",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شاهدى ابراهيم دده",
+      "name": "Şâhidî, İbrâhim, 1470-1550",
+      "viaf": "https://viaf.org/viaf/24509051",
+      "lc": "https://id.loc.gov/authorities/names/nr97033165"
+     }
+    ],
+    "languages": [
+     "Persian",
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 1v-36v",
+    "layout": "1 column, 11 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>A five-line, and a separate one-line poem in Persian on fol. 1r</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Adam Bursi"
+   },
+   "work": {
+    "slug": "tohfe-ye-sahedi-v7-738",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 1952",
+   "folios": 157,
+   "range": "1ر تا 157ر",
+   "lines": 20,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/603607",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 603607,
+    "url": "https://w3id.org/vhmml/readingRoom/view/603607",
+    "shelfmark": "MS 1952",
+    "project": "BzFr 00002",
+    "title": "Tuḥfat al-muʼminīn",
+    "title_ns": "تحفة المؤمنين",
+    "alternate_titles": [
+     "Pharmacopoeia"
+    ],
+    "author": "Ḥusaynī, Muḥammad Muʼmin, -1698",
+    "author_ns": "حكيم مؤمن",
+    "author_viaf": "https://viaf.org/viaf/36318254",
+    "author_lc": "https://id.loc.gov/authorities/names/n2005000320",
+    "uniform_title": "Ḥusaynī, Muḥammad Muʼmin, -1698. Tuḥfat al-muʼminīn",
+    "uniform_title_key": "3869",
+    "uniform_title_viaf": "https://viaf.org/viaf/3404162608687749820005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021080263",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "حكيم مؤمن",
+      "name": "Ḥusaynī, Muḥammad Muʼmin, -1698",
+      "viaf": "https://viaf.org/viaf/36318254",
+      "lc": "https://id.loc.gov/authorities/names/n2005000320"
+     }
+    ],
+    "languages": [
+     "Persian"
+    ],
+    "location": "fol. 1r-157r",
+    "layout": "1 column, 20 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Colophon, fol. 157v</p>",
+    "notes": "<p>Folio numbers are approximate</p>",
+    "genres": [
+     "Scientific works",
+     "Medical works"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "tohfe-ye-hakim-momen-v7-573",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 1953",
+   "folios": 92,
+   "range": "1پ تا 92پ",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 16م",
+   "incipit_text": "الحمد لله الذی الهمنا اللغات والعبارات ویسر جرینانها علی الالسنة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/603608",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 603608,
+    "url": "https://w3id.org/vhmml/readingRoom/view/603608",
+    "shelfmark": "MS 1953",
+    "project": "BzFr 00003",
+    "title": "Ṣiḥāḥ al-ʻAjamīyah",
+    "title_ns": "الصحاح العجمية",
+    "alternate_titles": [
+     "Persian-Azerbaijani dictionary"
+    ],
+    "author": "Nakhjavānī, Hindūshāh ibn Sanjar, active 1279-1324",
+    "author_ns": "نخجوانى، هندوشاه بن سنجر",
+    "author_viaf": "https://viaf.org/viaf/2818161575661804730001",
+    "author_lc": "https://id.loc.gov/authorities/names/no2021026861",
+    "uniform_title": "Nakhjavānī, Hindūshāh ibn Sanjar, active 1279-1324. Ṣiḥāḥ al-ʻAjamīyah",
+    "uniform_title_key": "8978",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "نخجوانى، هندوشاه بن سنجر",
+      "name": "Nakhjavānī, Hindūshāh ibn Sanjar, active 1279-1324",
+      "viaf": "https://viaf.org/viaf/2818161575661804730001",
+      "lc": "https://id.loc.gov/authorities/names/no2021026861"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Persian",
+     "Azerbaijani"
+    ],
+    "location": "fol. 1v-92v",
+    "layout": "1 column, 7-13 lines per page",
+    "script": "Nasta‘līq",
+    "item_notes": "<p>Introduction in Arabic, fol. 1v-2r. Terms in Persian with interlinear Azerbaijani translation</p>",
+    "notes": "<p>Folio numbers are approximate</p>",
+    "genres": [
+     "Dictionaries"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "sahah-e-ajam-v21-751",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 1954",
+   "folios": 24,
+   "range": "1پ تا 24پ",
+   "lines": 11,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "سایق الاظعان یطوی البید طی منعما عرج علی کثبان طی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/603609",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 603609,
+    "url": "https://w3id.org/vhmml/readingRoom/view/603609",
+    "shelfmark": "MS 1954",
+    "project": "BzFr 00004",
+    "title": "Dīwān",
+    "title_ns": "ديوان",
+    "author": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235",
+    "author_ns": "ابن الفارض، عمر بن علي",
+    "author_viaf": "https://viaf.org/viaf/118486738",
+    "author_lc": "https://id.loc.gov/authorities/names/n83126412",
+    "uniform_title": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235. Dīwān",
+    "uniform_title_key": "1254",
+    "uniform_title_viaf": "https://viaf.org/viaf/179481816",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88242521",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن الفارض، عمر بن علي",
+      "name": "Ibn al-Fāriḍ, ʻUmar ibn ʻAlī, 1181 or 1182-1235",
+      "viaf": "https://viaf.org/viaf/118486738",
+      "lc": "https://id.loc.gov/authorities/names/n83126412"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-24v",
+    "layout": "2 columns, 11 lines per page",
+    "script": "Naskh",
+    "notes": "<p>Folio numbers are approximate</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "d-u-ibn-i-fari-v14-2644",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

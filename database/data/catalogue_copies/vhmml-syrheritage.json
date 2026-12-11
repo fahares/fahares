@@ -1,0 +1,125 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "iq-ankawa-syriac-heritage-museum",
+  "name": "موزۀ میراث سریانی",
+  "city": "عینکاوه",
+  "country": "عراق",
+  "full_name": "کتابخانۀ موزۀ میراث سریانی، عینکاوه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "SHMA 00020",
+   "folios": 47,
+   "lines": 12,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/519120",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 519120,
+    "url": "https://w3id.org/vhmml/readingRoom/view/519120",
+    "project": "SHMA 00020",
+    "title": "Sharḥ al-Īsāghūjī",
+    "title_ns": "شرح الإيساغوجي",
+    "author": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+    "author_ns": "الكاتي، حسام الدين الحسن",
+    "author_viaf": "https://viaf.org/viaf/183387260",
+    "author_lc": "https://id.loc.gov/authorities/names/no2011135649",
+    "uniform_title": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359. Sharḥ al-Īsāghūjī",
+    "uniform_title_key": "4557",
+    "uniform_title_viaf": "https://viaf.org/viaf/2885162608686249820000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021079776",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الكاتي، حسام الدين الحسن",
+      "name": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+      "viaf": "https://viaf.org/viaf/183387260",
+      "lc": "https://id.loc.gov/authorities/names/no2011135649"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 12 lines per page",
+    "script": "Naskh",
+    "part_notes": "<p>Copied by سنحاريب بن شماس يوسف رسام بن قس أنطون رسام بن عيسى الرسام كلداني دينا ومذهبا. Colophon on fol. 47v; copied at مدرسة الكلدان في بيعة شمعون الصفه, possibly the same as مدرسة شمعون الصفا in Mosul, founded in 1855</p>",
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by David Calabro"
+   },
+   "work": {
+    "slug": "s-ul-isaguji-v19-246",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "SHMA 00022",
+   "folios": 18,
+   "lines": 15,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/519122",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 519122,
+    "url": "https://w3id.org/vhmml/readingRoom/view/519122",
+    "project": "SHMA 00022",
+    "title": "al-Ṭirāz al-muʻlam",
+    "title_ns": "الطراز المعلم",
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "uniform_title": "Yāzijī, Nāṣīf, 1800-1871. Ṭirāz al-muʻlam",
+    "uniform_title_key": "6135",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 15 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Completion of the text in August 1861 mentioned in the author&#39;s conclusion to the text on fol. 18r</p>",
+    "genres": [
+     "Commentaries",
+     "Rhetorical works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by David Calabro"
+   },
+   "work": {
+    "title": "الطراز المعلم",
+    "author_name": "Yāzijī, Nāṣīf, 1800-1871",
+    "language": "عربی",
+    "transliteration": "aṭ-ṭirāz-ul mu‘lam",
+    "key": "vhmml:6135",
+    "method": "no_match"
+   }
+  }
+ ]
+}

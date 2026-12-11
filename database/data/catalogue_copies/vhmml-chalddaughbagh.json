@@ -1,0 +1,235 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "iq-baghdad-chaldean-daughters-of-mary",
+  "name": "جمعیت دختران کلدانی مریم مقدس",
+  "city": "بغداد",
+  "country": "عراق",
+  "full_name": "کتابخانۀ جمعیت دختران کلدانی مریم مقدس، بغداد"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 2",
+   "folios": 112,
+   "range": "1ر تا 111پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/607181",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 607181,
+    "url": "https://w3id.org/vhmml/readingRoom/view/607181",
+    "shelfmark": "MS 2",
+    "project": "CSDMB 00002",
+    "title": "al-Jumal al-mufīdah lil-nafs al-saʻīdah",
+    "title_ns": "الجميل المفيد للنفس السعيده",
+    "alternate_titles": [
+     "Selected writings"
+    ],
+    "author": "Teresa, of Avila, 1515-1582",
+    "author_ns": "القديسة تريزة الافيلية",
+    "author_viaf": "https://viaf.org/viaf/95217173",
+    "author_lc": "https://id.loc.gov/authorities/names/n80037617",
+    "uniform_title": "Teresa, of Avila, Saint, 1515-1582. Jumal al-mufīdah lil-nafs al-saʻīdah",
+    "uniform_title_key": "8609",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القديسة تريزة الافيلية",
+      "name": "Teresa, of Avila, 1515-1582",
+      "viaf": "https://viaf.org/viaf/95217173",
+      "lc": "https://id.loc.gov/authorities/names/n80037617"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-111v",
+    "layout": "1 column, 21-22 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Biographies"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الجمیل المفید للنفس السعیده",
+    "author_name": "القدیسة تریزة الافیلیة",
+    "language": "عربی",
+    "transliteration": "al-jumal-ul mufīda lil-nafs-is sa‘īda",
+    "key": "vhmml:8609",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 4",
+   "folios": 84,
+   "range": "1پ تا 83پ",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "1851م",
+   "incipit_text": "الحمد لله الذی خاطبنا اولا بانبیآیه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/607183",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 607183,
+    "url": "https://w3id.org/vhmml/readingRoom/view/607183",
+    "shelfmark": "MS 4",
+    "project": "CSDMB 00004",
+    "title": "Faṣl al-khiṭāb",
+    "title_ns": "فصل الخطاب",
+    "alternate_titles": [
+     "Treatise on homiletics"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "جبرائيل فرحات الراهب اللبناني",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Faṣl al-khiṭāb",
+    "uniform_title_key": "5996",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جبرائيل فرحات الراهب اللبناني",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1v-83v",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "year": 1851,
+    "item_notes": "<p>Table of contents, fol. 2v-3v</p>",
+    "part_notes": "<p>Colophon, fol. 83v</p>",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-فصل-الخطاب-111459",
+    "method": "words_author",
+    "via_record": "vhmml:502379"
+   }
+  },
+  {
+   "shelfmark": "MS 5",
+   "folios": 62,
+   "range": "1ر تا 62پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الذی خاطبنا اولا بانبیایه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/607184",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 607184,
+    "url": "https://w3id.org/vhmml/readingRoom/view/607184",
+    "shelfmark": "MS 5",
+    "project": "CSDMB 00005",
+    "title": "Faṣl al-khiṭāb",
+    "title_ns": "فصل الخطاب",
+    "alternate_titles": [
+     "Treatise on homiletics"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_ns": "جبريل فرحات الراهب اللبناني",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Faṣl al-khiṭāb",
+    "uniform_title_key": "5996",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جبريل فرحات الراهب اللبناني",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-62v",
+    "layout": "1 column, 20-22 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Table of contents, fol. 1v-2v</p>",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "کتاب-فصل-الخطاب-111459",
+    "method": "words_author",
+    "via_record": "vhmml:502379"
+   }
+  },
+  {
+   "shelfmark": "MS 17",
+   "folios": 31,
+   "range": "2ر تا 31ر",
+   "lines": 40,
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "المقدمة نظرة اجمالیة الی ما بین النهرین ونواحیها",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/607196",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 607196,
+    "url": "https://w3id.org/vhmml/readingRoom/view/607196",
+    "shelfmark": "MS 17",
+    "project": "CSDMB 00017",
+    "title": "Naẓrah ilá mā bayn al-Nahrayn wa-nawāḥīhā",
+    "title_ns": "نظرة الى ما بين النهرين ونواحيها",
+    "alternate_titles": [
+     "History and geography of the Chaldean Church"
+    ],
+    "author": "Paul II Cheikho, Chaldean Patriarch of Babylon, 1906-1989",
+    "author_ns": "القس بولس شيخو",
+    "author_viaf": "https://viaf.org/viaf/1426170405890244380006",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023140297",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القس بولس شيخو",
+      "name": "Paul II Cheikho, Chaldean Patriarch of Babylon, 1906-1989",
+      "viaf": "https://viaf.org/viaf/1426170405890244380006",
+      "lc": "https://id.loc.gov/authorities/names/no2023140297"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2r-31r",
+    "layout": "1 column, 40 lines per page",
+    "script": "Madnḥāyā, Ruq‘ah",
+    "item_notes": "<p>Includes significant excerpts in Syriac</p>",
+    "genres": [
+     "Geographical works",
+     "Historical works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "نظرة الی ما بین النهرین ونواحیها",
+    "author_name": "القس بولس شیخو",
+    "language": "عربی",
+    "transliteration": "naẓra ilá mā bayn-un nahrayn wa nawāḥīhā",
+    "method": "no_match"
+   }
+  }
+ ]
+}

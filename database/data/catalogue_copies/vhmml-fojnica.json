@@ -1,0 +1,207 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ba-fojnica-franciscan-monastery-archive",
+  "name": "بایگانی صومعۀ فرانسیسکن روح‌القدس فوینیتسا",
+  "city": "فوینیتسا",
+  "country": "بوسنی و هرزگوین",
+  "full_name": "بایگانی صومعۀ فرانسیسکن روح‌القدس، فوینیتسا"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "45-31",
+   "folios": 70,
+   "range": "63پ تا 22پ",
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "10 صفر 1158ق",
+   "incipit_text": "وقد جاء فی الحبر المحمدیة عن الکتب المکنونة والزبر المزبورة الاحمدیة صلواة الله وسلامه علیهم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/869645",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 869645,
+    "url": "https://w3id.org/vhmml/readingRoom/view/869645",
+    "shelfmark": "45/31",
+    "project": "FMHS 00060",
+    "title": "Daqāʼiq al-akhbār fī dhikr al-jannah wa-al-nār",
+    "title_ns": "كنز الاخبار",
+    "alternate_titles": [
+     "Kanz al-akhbār",
+     "Book of the dead"
+    ],
+    "author": "Qāḍī, ʻAbd al-Raḥīm ibn Aḥmad, active approximately 11th century",
+    "author_ns": "القاضي، عبد الرحيم بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/247448045",
+    "author_lc": "https://id.loc.gov/authorities/names/n85155803",
+    "uniform_title": "Qāḍī, ʻAbd al-Raḥīm ibn Aḥmad. Daqāʼiq al-akhbār fī dhikr al-jannah wa-al-nār",
+    "uniform_title_key": "1980",
+    "uniform_title_viaf": "https://viaf.org/viaf/8255153411853341700004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القاضي، عبد الرحيم بن أحمد",
+      "name": "Qāḍī, ʻAbd al-Raḥīm ibn Aḥmad, active approximately 11th century",
+      "viaf": "https://viaf.org/viaf/247448045",
+      "lc": "https://id.loc.gov/authorities/names/n85155803"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 63v-22v",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "date": "10 Ṣafar 1158 AH",
+    "year": 1745,
+    "item_notes": "<p>Hadith. Table of contents, fol. 63v</p>",
+    "part_notes": "<p>Copied by مصطفى الامام. Colophon, fol. 18r. Copied at قصبه برزنيك. Hadith, fol. 21rv; questions and answers on theology, fol. 21v-18r</p>",
+    "notes": "<p>Notes, poems, fatwas, and excerpts in Arabic,&nbsp;Turkish, and Persian, including excerpts on law, <em>tafsīr</em>, and lexicography, front and rear flyleaves</p>",
+    "genres": [
+     "Hadith",
+     "Legal works",
+     "Commentaries",
+     "Tafsīr",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "دقائق-الاخبار-فی-ذکر-الجنة-و-النار-97156",
+    "method": "override",
+    "via_record": "vhmml:509696"
+   }
+  },
+  {
+   "shelfmark": "45-127/1",
+   "folios": 40,
+   "range": "2ر تا 25ر",
+   "dimensions": "9.5×14.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 17م",
+   "incipit_text": "الحمد لله وحده والصلوة والسلام علی النبی وآله واصحابه اجمعین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/869771",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 869771,
+    "url": "https://w3id.org/vhmml/readingRoom/view/869771",
+    "shelfmark": "45/127",
+    "project": "FMHS 00129",
+    "title": "Eyyâmnâme",
+    "title_ns": "ايام نامه",
+    "author": "Ganî, Emîrşâhzâde Abdülganî Efendi, Geredevî, -1586 or 1587",
+    "author_ns": "عبد الغني عبد الجليل",
+    "author_viaf": "https://viaf.org/viaf/3046162062756351650007",
+    "author_lc": "https://id.loc.gov/authorities/names/no2021053897",
+    "uniform_title": "Ganî, Emîrşâhzâde Abdülganî Efendi, Geredevî, -1586 or 1587. Eyyâmnâme",
+    "uniform_title_key": "4220",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد الغني عبد الجليل",
+      "name": "Ganî, Emîrşâhzâde Abdülganî Efendi, Geredevî, -1586 or 1587",
+      "viaf": "https://viaf.org/viaf/3046162062756351650007",
+      "lc": "https://id.loc.gov/authorities/names/no2021053897"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 2r-25r",
+    "layout": "1 column, 9-11 lines per page",
+    "script": "Naskh",
+    "item_notes": "<p>Treatise on the auspicious and inauspicious days of the week</p>",
+    "part_notes": "<p>Prayers in Turkish and Arabic, fol. 1r, 2r, 25r</p>",
+    "notes": "<p>Inv. 19649. Bo&scaron;kov MS 6. Notes and prayers in Turkish and Arabic, fol. 1v,&nbsp;rear flyleaves</p>",
+    "genres": [
+     "Prayers",
+     "Magical texts"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "ایام-نامه-94315",
+    "method": "title_author",
+    "via_copy": "at-vienna-onb|Cod. Mixt. 1565/5"
+   }
+  },
+  {
+   "shelfmark": "45-119",
+   "folios": 105,
+   "range": "1ر تا 102ر",
+   "lines": 13,
+   "dimensions": "12×17.5سم",
+   "script_names": "نسخ",
+   "copy_date_raw": "6 ذی الحجه 1248ق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/869775",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 869775,
+    "url": "https://w3id.org/vhmml/readingRoom/view/869775",
+    "shelfmark": "45/119",
+    "project": "FMHS 00133",
+    "title": "Şerh-i Vasiyetnâme-i Birgivî",
+    "title_ns": "شرح وصية نامه بركوى",
+    "alternate_titles": [
+     "Commentary on Birgivî's treatise Vasiyetnâme"
+    ],
+    "author": "Konevî, Ali Sadrî, -1702 or 1703",
+    "author_ns": "القونوى، على صدرى",
+    "author_viaf": "https://viaf.org/viaf/9647787",
+    "author_lc": "https://id.loc.gov/authorities/names/no2008031877",
+    "uniform_title": "Ali Sadri el-Konevî, -1702 or 1703. Şerh-i Vasiyetnâme-i Birgivî",
+    "uniform_title_key": "3751",
+    "uniform_title_viaf": "https://viaf.org/viaf/1959162481006137680007",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021073062",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القونوى، على صدرى",
+      "name": "Konevî, Ali Sadrî, -1702 or 1703",
+      "viaf": "https://viaf.org/viaf/9647787",
+      "lc": "https://id.loc.gov/authorities/names/no2008031877"
+     },
+     {
+      "name": "Birgivî Mehmet Efendi, approximately 1522-1573",
+      "viaf": "https://viaf.org/viaf/59888184",
+      "lc": "https://id.loc.gov/authorities/names/n87844807"
+     }
+    ],
+    "languages": [
+     "Turkish (Ottoman)"
+    ],
+    "location": "fol. 1r-102r",
+    "layout": "1 column, 13 lines per page",
+    "script": "Naskh",
+    "date": "6 Dhū al-Ḥijjah 1248 AH",
+    "year": 1833,
+    "item_notes": "<p>Table of contents, fol. 1rv</p>",
+    "part_notes": "<p>Copied by اسماعيل ابن يعقوب. Colophon, fol. 102r</p>",
+    "notes": "<p>Inv. 19641. Bo&scaron;kov MS 4. Yūsuf ibn al-Naḥwī&#39;s poem&nbsp;<em>al-Munfarijah</em>&nbsp;in Arabic, fol. 102v-103v; notes and prayers in Arabic, including&nbsp;notes dated 1248-1250 AH (1832-1834 CE), rear flyleaf. Notes and fragments in Turkish and Arabic tipped in</p>",
+    "genres": [
+     "Commentaries",
+     "Poems"
+    ],
+    "acknowledgments": "Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "شرح-وصیة-نامه-برکوی-90262",
+    "method": "title_author",
+    "via_record": "vhmml:814336"
+   }
+  }
+ ]
+}

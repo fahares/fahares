@@ -1,0 +1,363 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "lb-shuwayya-saint-elias-monastery",
+  "name": "دیر مار الیاس",
+  "city": "شویا",
+  "country": "لبنان",
+  "full_name": "کتابخانۀ دیر مار الیاس، شویا"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 11",
+   "folios": 55,
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/119792",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 119792,
+    "url": "https://w3id.org/vhmml/readingRoom/view/119792",
+    "shelfmark": "MS 11",
+    "project": "SHWA 00011",
+    "title": "al-Baḥth al-rāhin fī faḥṣ al-kāhin",
+    "title_ns": "البحث الراهن في فحص الكاهن",
+    "alternate_titles": [
+     "Questions and answers for priests"
+    ],
+    "author": "Jarbūʻ, Ighnāṭiyūs, Melkite Greek Catholic Bishop of Aleppo, 1714-1776",
+    "author_ns": "جربوع، إغناتيوس",
+    "uniform_title": "Jarbūʻ, Ighnāṭiyūs, Melkite Greek Catholic Bishop of Aleppo, 1714-1776. Baḥth al-rāhin fī faḥṣ al-kāhin",
+    "uniform_title_key": "4470",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "جربوع، إغناتيوس",
+      "name": "Jarbūʻ, Ighnāṭiyūs, Melkite Greek Catholic Bishop of Aleppo, 1714-1776"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "acknowledgments": "Cataloged by Fr. George Berbary"
+   },
+   "work": {
+    "slug": "البحث-الراهن-فی-فحص-الکاهن-111149",
+    "method": "title_author",
+    "via_record": "vhmml:599972"
+   }
+  },
+  {
+   "shelfmark": "MS 57",
+   "folios": 225,
+   "copy_date_raw": "1648م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/119838",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 119838,
+    "url": "https://w3id.org/vhmml/readingRoom/view/119838",
+    "shelfmark": "MS 57",
+    "project": "SHWA 00057",
+    "title": "Mawāʻiẓ sharīfah wa-alfāẓ mukhtaṣarah laṭīfah",
+    "title_ns": "مواعظ شريفة وألفاظ مختصرة لطيفة",
+    "alternate_titles": [
+     "Eighty-seven homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "year": 1648,
+    "notes": "<p>Formerly 56</p>",
+    "acknowledgments": "Cataloged by Fr. George Berbary"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS 58",
+   "folios": 174,
+   "copy_date_raw": "سدۀ 18م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/119839",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 119839,
+    "url": "https://w3id.org/vhmml/readingRoom/view/119839",
+    "shelfmark": "MS 58",
+    "project": "SHWA 00058",
+    "title": "Mawāʻiẓ sharīfah wa-alfāẓ mukhtaṣarah laṭīfah",
+    "title_ns": "مواعظ يوحنا الذهبي الفم",
+    "alternate_titles": [
+     "Eighty-seven homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "part_notes": "<p>Part also includes سنكسارات التريودي by Nicephorus Callistus Xanthopulus</p>",
+    "notes": "<p>Formerly 57</p>",
+    "acknowledgments": "Cataloged by Fr. George Berbary"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS 59",
+   "folios": 192,
+   "copy_date_raw": "1687م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/119840",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 119840,
+    "url": "https://w3id.org/vhmml/readingRoom/view/119840",
+    "shelfmark": "MS 59",
+    "project": "SHWA 00059",
+    "title": "Mawāʻiẓ sharīfah wa-alfāẓ mukhtaṣarah laṭīfah",
+    "title_ns": "مواعظ مباركة",
+    "alternate_titles": [
+     "Eighty-seven homilies"
+    ],
+    "author": "John Chrysostom, -407",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "year": 1687,
+    "notes": "<p>Formerly 76</p>",
+    "acknowledgments": "Cataloged by Fr. George Berbary"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  },
+  {
+   "shelfmark": "MS 63 (SHWA 00063)/1",
+   "folios": 122,
+   "range": "2ر تا 27ر",
+   "script_names": "رقعه",
+   "copy_date_raw": "1904م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/608649",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 608649,
+    "url": "https://w3id.org/vhmml/readingRoom/view/608649",
+    "shelfmark": "MS 63",
+    "project": "SHWA 00063",
+    "title": "al-Khaṭābah al-kanāʼisīyah",
+    "title_ns": "الخطابة الكنائسية",
+    "alternate_titles": [
+     "Church Rhetoric"
+    ],
+    "author": "Qandalaft, Ghaṭṭās Buṭrus, approximately 1863-",
+    "author_ns": "قندلفت، غطاس بطرس",
+    "author_viaf": "https://viaf.org/viaf/18166059975180320080",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022095599",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قندلفت، غطاس بطرس",
+      "name": "Qandalaft, Ghaṭṭās Buṭrus, approximately 1863-",
+      "viaf": "https://viaf.org/viaf/18166059975180320080",
+      "lc": "https://id.loc.gov/authorities/names/no2022095599"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 2r-27r",
+    "layout": "1 column, 23-24 lines per page",
+    "script": "Ruq‘ah",
+    "date": "10 Nīsān 1904 CE",
+    "year": 1904,
+    "item_notes": "<p>Printed in the Patriarchal school of Dayr Sayyidat al-Balamand (Lebanon)&nbsp;in 1903 CE, fol. 2r</p>",
+    "part_notes": "<p>Copied by ميخائيل متري خوري. Scribe and date information from colophon, fol. 27r</p>",
+    "notes": "<p>Reference to folio numbers are approximate</p>",
+    "genres": [
+     "Scientific works",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Vevian Zaki"
+   },
+   "work": {
+    "title": "الخطابة الکنائسیة",
+    "author_name": "قندلفت، غطاس بطرس",
+    "language": "عربی",
+    "transliteration": "al-xaṭāba-l kanā’isīya",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 63 (SHWA 00063)/2",
+   "folios": 122,
+   "range": "28ر تا 89پ",
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "ما هو علم تفسیر الکتاب المقدس",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/608649",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 608649,
+    "url": "https://w3id.org/vhmml/readingRoom/view/608649",
+    "shelfmark": "MS 63",
+    "project": "SHWA 00063",
+    "title": "al-Madkhal ilá al-kitāb al-muqaddas",
+    "title_ns": "القسم الثاني من المدخل الى الكتاب المقدس",
+    "alternate_titles": [
+     "Introduction to the Holy Bible"
+    ],
+    "author": "Qandalaft, Ghaṭṭās Buṭrus, approximately 1863-",
+    "author_ns": "قندلفت، غطاس بطرس",
+    "author_viaf": "https://viaf.org/viaf/18166059975180320080",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022095599",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "قندلفت، غطاس بطرس",
+      "name": "Qandalaft, Ghaṭṭās Buṭrus, approximately 1863-",
+      "viaf": "https://viaf.org/viaf/18166059975180320080",
+      "lc": "https://id.loc.gov/authorities/names/no2022095599"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 28r-89v",
+    "layout": "1 column, 21-22 lines per page",
+    "script": "Ruq‘ah",
+    "item_notes": "<p>Composed in the Patriarchal school of Dayr Sayyidat al-Balamand (Lebanon)&nbsp;in May 1903 CE, fol. 89v</p>",
+    "notes": "<p>Reference to folio numbers are approximate</p>",
+    "genres": [
+     "Scientific works",
+     "Legal works"
+    ],
+    "acknowledgments": "Cataloged by Vevian Zaki"
+   },
+   "work": {
+    "title": "القسم الثانی من المدخل الی الکتاب المقدس",
+    "author_name": "قندلفت، غطاس بطرس",
+    "language": "عربی",
+    "transliteration": "al-madxal ilá-ul kitāb-il muqaddas",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 64/1",
+   "folios": 190,
+   "range": "4ر تا 110ر",
+   "script_names": "نسخ",
+   "copy_date_raw": "1856م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/608650",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 608650,
+    "url": "https://w3id.org/vhmml/readingRoom/view/608650",
+    "shelfmark": "MS 64",
+    "project": "SHWA 00064",
+    "title": "Homilies",
+    "author": "John Chrysostom, -407",
+    "author_ns": "يوحنا ذهبي الفم",
+    "author_viaf": "https://viaf.org/viaf/305214868",
+    "author_lc": "https://id.loc.gov/authorities/names/n80001460",
+    "uniform_title": "John Chrysostom, Saint, -407. Homilies",
+    "uniform_title_key": "55",
+    "uniform_title_viaf": "https://viaf.org/viaf/186243497",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr2006002581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "يوحنا ذهبي الفم",
+      "name": "John Chrysostom, -407",
+      "viaf": "https://viaf.org/viaf/305214868",
+      "lc": "https://id.loc.gov/authorities/names/n80001460"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 4r-110r",
+    "layout": "1-2 framed columns, 23-35  lines per page",
+    "script": "Naskh",
+    "date": "3 Ādhār to 14 Kānūn al-Awwal 1856 CE",
+    "year": 1856,
+    "item_notes": "<p>Table of contents, fol. 5v-10v</p>",
+    "part_notes": "<p>Copied by نقولا سالم باصيلا الكفوري. Scribe and date information from colophons, fol. 4r, 110r, 169r,&nbsp;and 189v</p>",
+    "notes": "<p>Cataloged according to modern foliation</p>",
+    "genres": [
+     "Liturgical books (Eastern Christian)",
+     "Homiliaries"
+    ],
+    "acknowledgments": "Cataloged by Vevian Zaki"
+   },
+   "work": {
+    "slug": "کتاب-مواعظ-شریفة-والفاظ-مختصرة-لطیفة-لیوحنا-فم-الذهب-76232",
+    "method": "fihrist_key",
+    "via_record": "vhmml:505913"
+   }
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "iq-mosul-chaldean-archdiocese",
+  "name": "مطران‌نشین کلدانی موصل",
+  "city": "موصل",
+  "country": "عراق",
+  "full_name": "کتابخانۀ مطران‌نشین کلدانی موصل، موصل"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "CAM 00051",
+   "pages": 28,
+   "lines": 37,
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "جلست جمیلة فی حدیقة دارها",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/512007",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 512007,
+    "url": "https://w3id.org/vhmml/readingRoom/view/512007",
+    "project": "CAM 00051",
+    "title": "al-Faḍīlah tantaṣir",
+    "title_ns": "الفضيلة تنتصر مأساة من صميم الحياة مليئة بجليل العبر",
+    "alternate_titles": [
+     "Virtue triumphs"
+    ],
+    "author": "ʻĪsū, Ibrāhīm, 1911-1993",
+    "author_ns": "ابراهيم بطرس ابراهيم",
+    "author_viaf": "https://viaf.org/viaf/18163993761401830365",
+    "author_lc": "https://id.loc.gov/authorities/names/no2021148546",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابراهيم بطرس ابراهيم",
+      "name": "ʻĪsū, Ibrāhīm, 1911-1993",
+      "viaf": "https://viaf.org/viaf/18163993761401830365",
+      "lc": "https://id.loc.gov/authorities/names/no2021148546"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 37 lines per page",
+    "script": "Ruq‘ah",
+    "genres": [
+     "Adab literature",
+     "Plays"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "title": "الفضیلة تنتصر مأساة من صمیم الحیاة ملیئة بجلیل العبر",
+    "author_name": "ابراهیم بطرس ابراهیم",
+    "language": "عربی",
+    "transliteration": "al-faḍīla tantaṣir",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "CAM 00053",
+   "pages": 213,
+   "lines": 34,
+   "script_names": "رقعه",
+   "copy_date_raw": "1919م",
+   "incipit_text": "ولدت فی الموصل عشآء یوم الخمیس 24 تشرین الاول 1872",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/512009",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 512009,
+    "url": "https://w3id.org/vhmml/readingRoom/view/512009",
+    "project": "CAM 00053",
+    "title": "al-Khawāṭir",
+    "title_ns": "الخواطر",
+    "alternate_titles": [
+     "Memoirs",
+     "Biography of the Chaldean Patriarch Yūsuf ʻImmānūʼīl II"
+    ],
+    "author": "Rammū, Dāʼud, 1872-1948",
+    "author_ns": "القس داود رمو",
+    "author_viaf": "https://viaf.org/viaf/2264169381390839550007",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023096335",
+    "uniform_title": "Rammū, Dāʼud, 1872-1948. Khawāṭir",
+    "uniform_title_key": "7336",
+    "uniform_title_viaf": "https://viaf.org/viaf/9880169381411839550009",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2023096336",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القس داود رمو",
+      "name": "Rammū, Dāʼud, 1872-1948",
+      "viaf": "https://viaf.org/viaf/2264169381390839550007",
+      "lc": "https://id.loc.gov/authorities/names/no2023096335"
+     },
+     {
+      "name": "Yūsuf ʻImmānūʼīl II Tūmā, Patriarch of Babylon, 1852-1947"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "1 column, 34 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1919,
+    "part_notes": "<p>Date information from front cover</p>",
+    "genres": [
+     "Biographies"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq. Cataloged by Josh Mugler"
+   },
+   "work": {
+    "slug": "الخواطر-111046",
+    "method": "title_author",
+    "via_record": "vhmml:134855"
+   }
+  }
+ ]
+}

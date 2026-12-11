@@ -1,0 +1,70 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "iq-ankawa-chaldean-daughters-of-mary",
+  "name": "جمعیت دختران کلدانی مریم مقدس عینکاوه",
+  "city": "عینکاوه",
+  "country": "عراق",
+  "full_name": "کتابخانۀ جمعیت دختران کلدانی مریم مقدس، عینکاوه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "CSDMA 00027",
+   "pages": 42,
+   "lines": 20,
+   "script_names": "رقعه",
+   "copy_date_raw": "1982م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/500469",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 500469,
+    "url": "https://w3id.org/vhmml/readingRoom/view/500469",
+    "project": "CSDMA 00027",
+    "title": "Mūjaz al-qawāʻid al-Kaldānīyah",
+    "title_ns": "موجز القواعد الكلدانية",
+    "author": "Garmo, Gíwargís, 1921-1999",
+    "author_viaf": "https://viaf.org/viaf/7431160791844602860005",
+    "author_lc": "https://id.loc.gov/authorities/names/no2020142857",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Garmo, Gíwargís, 1921-1999",
+      "viaf": "https://viaf.org/viaf/7431160791844602860005",
+      "lc": "https://id.loc.gov/authorities/names/no2020142857"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "layout": "2 columns, 20 lines per page",
+    "script": "Ruq‘ah",
+    "year": 1982,
+    "item_notes": "<p>Grammar of Syriac</p>",
+    "part_notes": "<p>Date from handwritten note on back cover</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by David Calabro"
+   },
+   "work": {
+    "title": "موجز القواعد الکلدانیة",
+    "author_name": "Garmo, Gíwargís, 1921-1999",
+    "language": "عربی",
+    "transliteration": "mūjaz-ul qawā‘id-il kaldānīya",
+    "method": "no_match"
+   }
+  }
+ ]
+}

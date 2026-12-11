@@ -1,0 +1,84 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "iq-kirkuk-chaldean-archdiocese",
+  "name": "مطران‌نشین کلدانی کرکوک",
+  "city": "کرکوک",
+  "country": "عراق",
+  "full_name": "کتابخانۀ مطران‌نشین کلیسای کاتولیک کلدانی، کرکوک"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 123",
+   "folios": 89,
+   "range": "1ر تا 85ر",
+   "lines": 18,
+   "script_names": "رقعه",
+   "copy_date_raw": "سدۀ 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/602557",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 602557,
+    "url": "https://w3id.org/vhmml/readingRoom/view/602557",
+    "shelfmark": "MS 123",
+    "project": "ACK 00123",
+    "title": "Takmilat kitāb Dhakhīrat al-adhhān",
+    "title_ns": "ذخيرة الأذهان في تواريخ المشارقة والمغاربة السريان",
+    "alternate_titles": [
+     "Repertoire of minds in the history of Eastern and Western Syrians"
+    ],
+    "author": "Rammū, Dāʼud, 1872-1948",
+    "author_ns": "رمو، داؤد",
+    "author_viaf": "https://viaf.org/viaf/2264169381390839550007",
+    "author_lc": "https://id.loc.gov/authorities/names/no2023096335",
+    "uniform_title": "Naṣrī, Buṭrus, 1861-1917. Dhakhīrat al-adhhān fī tawārīkh al-Mashāriqah wa-al-Maghāribah al-Suryān",
+    "uniform_title_key": "6632",
+    "uniform_title_viaf": "https://viaf.org/viaf/12165747244153932355",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022080484",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "رمو، داؤد",
+      "name": "Rammū, Dāʼud, 1872-1948",
+      "viaf": "https://viaf.org/viaf/2264169381390839550007",
+      "lc": "https://id.loc.gov/authorities/names/no2023096335"
+     },
+     {
+      "name": "Naṣrī, Buṭrus, 1861-1917",
+      "viaf": "https://viaf.org/viaf/11165747236153932338",
+      "lc": "https://id.loc.gov/authorities/names/no2022080482"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-85r",
+    "layout": "1 column, 18 lines per page",
+    "script": "Ruq‘ah",
+    "item_notes": "<p>Table of contents, fl. 83v-85r; covers the history of the Chaldeans</p>",
+    "notes": "<p>Cataloged according to modern foliation</p>",
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; cataloged by Vevian Zaki"
+   },
+   "work": {
+    "slug": "ذخیرة-الاذهان-فی-تواریخ-المشارقة-والمغاربة-السریان-111367",
+    "method": "title_author",
+    "via_record": "vhmml:503464"
+   }
+  }
+ ]
+}

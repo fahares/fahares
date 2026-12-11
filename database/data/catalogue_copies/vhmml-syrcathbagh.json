@@ -1,0 +1,1074 @@
+{
+ "step": "14.652",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "iq-baghdad-syriac-catholic-archdiocese",
+  "name": "مطران‌نشین سریانی کاتولیک بغداد",
+  "city": "بغداد",
+  "country": "عراق",
+  "full_name": "کتابخانۀ مطران‌نشین کلیسای کاتولیک سریانی، بغداد"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "N. 8",
+   "folios": 82,
+   "lines": 19,
+   "script_names": "نسخ",
+   "copy_date_raw": "1845م",
+   "incipit_text": "الحمد لله الذی میز الأنسان بالنطق العقلی عند مطلق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127983",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127983,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127983",
+    "shelfmark": "N. 8",
+    "project": "ASCBN 00008",
+    "title": "al-Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "title_ns": "المنطق",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Muṭrān, Yuwākīm, 1696-1772",
+    "author_viaf": "https://viaf.org/viaf/73747514",
+    "author_lc": "https://id.loc.gov/authorities/names/nr95036300",
+    "uniform_title": "Maṭrān, Yuwākīm, -1772 or 1773. Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "uniform_title_key": "5625",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Muṭrān, Yuwākīm, 1696-1772",
+      "viaf": "https://viaf.org/viaf/73747514",
+      "lc": "https://id.loc.gov/authorities/names/nr95036300"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "Syriac"
+    ],
+    "location": "fol. 1-82",
+    "layout": "1 column, 19 lines per page",
+    "script": "Naskh",
+    "year": 1845,
+    "item_notes": "<p>Two lines of Syriac script on fol. 82v</p>",
+    "part_notes": "<p>Copied by&nbsp;بطرس ابن انطون غيزان الخازن</p>",
+    "notes": "<p>Syriac script on fol. 82v</p>",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "الصحیفة-العبقریة-فی-الاصول-المنطقیة-85949",
+    "method": "fihrist_key",
+    "via_record": "vhmml:506916"
+   }
+  },
+  {
+   "shelfmark": "N. 11/1",
+   "folios": 175,
+   "script_names": "نسخ",
+   "copy_date_raw": "1841م",
+   "incipit_text": "الحمد لله الذی میز الأنسان بالنطق العقلی عند مطلق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127986",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127986,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127986",
+    "shelfmark": "N. 11",
+    "project": "ASCBN 00011",
+    "title": "al-Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "title_ns": "الصحيفة العبقرية في الأصول المنطقية",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Muṭrān, Yuwākīm, 1696-1772",
+    "author_viaf": "https://viaf.org/viaf/73747514",
+    "author_lc": "https://id.loc.gov/authorities/names/nr95036300",
+    "uniform_title": "Maṭrān, Yuwākīm, -1772 or 1773. Ṣaḥīfah al-ʻabqarīyah fī al-uṣūl al-manṭiqīyah",
+    "uniform_title_key": "5625",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Muṭrān, Yuwākīm, 1696-1772",
+      "viaf": "https://viaf.org/viaf/73747514",
+      "lc": "https://id.loc.gov/authorities/names/nr95036300"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-215",
+    "script": "Naskh",
+    "year": 1841,
+    "part_notes": "<p>Colophon on page 111</p>",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "الصحیفة-العبقریة-فی-الاصول-المنطقیة-85949",
+    "method": "fihrist_key",
+    "via_record": "vhmml:506916"
+   }
+  },
+  {
+   "shelfmark": "N. 11/3",
+   "folios": 175,
+   "script_names": "نسخ",
+   "copy_date_raw": "1841م",
+   "incipit_text": "اما بعد فهذه رسالة فی المنطق اوردنا فیها ما یجب",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127986",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127986,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127986",
+    "shelfmark": "N. 11",
+    "project": "ASCBN 00011",
+    "title": "Īsāghūjī",
+    "title_ns": "رسالة في المنطق",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+    "author_viaf": "https://viaf.org/viaf/51545226",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91019719",
+    "uniform_title": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, -1265. Īsāghūjī",
+    "uniform_title_key": "1470",
+    "uniform_title_viaf": "https://viaf.org/viaf/231787781",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2012016515",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 221-232",
+    "script": "Naskh",
+    "year": 1841,
+    "part_notes": "<p>Colophon on page 111</p>",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "isaguji-v5-805",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "N. 11/4",
+   "folios": 175,
+   "script_names": "نسخ",
+   "copy_date_raw": "1841م",
+   "incipit_text": "اذ کان سعادة الانسان من حیث هو ناطق موقوفة علی معر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127986",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127986,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127986",
+    "shelfmark": "N. 11",
+    "project": "ASCBN 00011",
+    "title": "al-Īsāghūjī ay madkhal al-manṭiq",
+    "title_ns": "كتاب الاساغوجي",
+    "alternate_titles": [
+     "Isagoge"
+    ],
+    "author": "Tūlāwī, Buṭrus, 1657-1745",
+    "author_ns": "تولاوي، بطرس",
+    "author_viaf": "https://viaf.org/viaf/35591705",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022075199",
+    "uniform_title": "Tūlāwī, Buṭrus, 1657-1745. Īsāghūjī ay madkhal al-manṭiq",
+    "uniform_title_key": "6270",
+    "uniform_title_viaf": "https://viaf.org/viaf/5165625110242241951",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022075200",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "تولاوي، بطرس",
+      "name": "Tūlāwī, Buṭrus, 1657-1745",
+      "viaf": "https://viaf.org/viaf/35591705",
+      "lc": "https://id.loc.gov/authorities/names/no2022075199"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-114",
+    "script": "Naskh",
+    "year": 1841,
+    "part_notes": "<p>Colophon on page 111</p>",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "الایساغوجی-او-المدخل-إلی-المنطق-85877",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7919"
+   }
+  },
+  {
+   "shelfmark": "N. 15",
+   "pages": 238,
+   "range": "1–238",
+   "lines": 18,
+   "script_names": "نسخ",
+   "copy_date_raw": "سدۀ 19 و 20م",
+   "incipit_text": "الحمد لله الذی خلق الانسان ومیزه من سائر انواع الح",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127990",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127990,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127990",
+    "shelfmark": "N. 15",
+    "project": "ASCBN 00015",
+    "title": "Ṣināʻat al-faṣāḥah",
+    "title_ns": "الفصاحة",
+    "alternate_titles": [
+     "Treatise on rhetoric"
+    ],
+    "author": "Skouphos, Phrankiskos, 1644-1697",
+    "author_viaf": "https://viaf.org/viaf/51944535",
+    "author_lc": "https://id.loc.gov/authorities/names/no2001077632",
+    "uniform_title": "Skouphos, Phrankiskos, 1644-1697. Technē rhētorikēs",
+    "uniform_title_key": "6169",
+    "uniform_title_viaf": "https://viaf.org/viaf/1652168230290453080002",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2023041113",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Skouphos, Phrankiskos, 1644-1697",
+      "viaf": "https://viaf.org/viaf/51944535",
+      "lc": "https://id.loc.gov/authorities/names/no2001077632"
+     },
+     {
+      "type": "Translator",
+      "name": "Athanāsiyūs III Dabbās, Patriarch of Antioch, 1647-1724",
+      "viaf": "https://viaf.org/viaf/309561656",
+      "lc": "https://id.loc.gov/authorities/names/no2016081919"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-238",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "genres": [
+     "Rhetorical works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "الفصاحة-110653",
+    "method": "title_only",
+    "via_record": "vhmml:507043"
+   }
+  },
+  {
+   "shelfmark": "N. 16",
+   "pages": 439,
+   "range": "1–439",
+   "lines": 18,
+   "script_names": "نسخ",
+   "copy_date_raw": "1291ق",
+   "incipit_text": "الحمد لله الذی قال فکانت, وامر فخلقت",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127991",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127991,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127991",
+    "shelfmark": "N. 16",
+    "project": "ASCBN 00016",
+    "title": "Studies on cosmology and natural science",
+    "title_ns": "كتاب الأبحاث العليا في علم الفلك وهيئة الدنيا",
+    "author": "Aṣfar, Jibrāʼīl Ḥannā, 1850-1923",
+    "author_ns": "أصفر، جبرائيل حنا",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "أصفر، جبرائيل حنا",
+      "name": "Aṣfar, Jibrāʼīl Ḥannā, 1850-1923"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "French"
+    ],
+    "location": "pages 1-439",
+    "layout": "1 column, 18 lines per page",
+    "script": "Naskh",
+    "date": "1291 AH",
+    "year": 1874,
+    "part_notes": "<p>copied by Aṣfar, Jibrāʼīl Ḥannā, 1850-1923; Colophon on pages 432-433</p>",
+    "genres": [
+     "Scientific works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "کتاب الأبحاث العلیا فی علم الفلک وهیئة الدنیا",
+    "author_name": "أصفر، جبرائیل حنا",
+    "language": "عربی و فرانسوی",
+    "transliteration": "studies on cosmology and natural science",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 19/1",
+   "pages": 174,
+   "range": "1–43",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "1848م",
+   "incipit_text": "أقول بعد حمد رب محسن لا علم لی الاّ الذی علمنی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127994",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127994,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127994",
+    "shelfmark": "N. 19",
+    "project": "ASCBN 00019",
+    "title": "Arabic grammar",
+    "title_ns": "كتاب الجمانة في شرح الخزانة",
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-43",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "year": 1848,
+    "part_notes": "<p>Colophon on page 168</p>",
+    "notes": "<p>Hijra date of 1280 AH on page 43</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "کتاب الجمانة فی شرح الخزانة",
+    "author_name": "Yāzijī, Nāṣīf, 1800-1871",
+    "language": "عربی",
+    "transliteration": "arabic grammar",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 19/2",
+   "pages": 174,
+   "range": "44–146",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "1848م",
+   "incipit_text": "أقول بعد حمد من یستفتح بحمده ولاسمه یسبّح",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127994",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127994,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127994",
+    "shelfmark": "N. 19",
+    "project": "ASCBN 00019",
+    "title": "Nār al-qirá fī sharḥ Jawf al-farāʼ",
+    "title_ns": "كتاب نار القرى في شرح جوف الفرى",
+    "alternate_titles": [
+     "Commentary on his own poem Jawf al-farāʼ"
+    ],
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 44-146",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "year": 1848,
+    "item_notes": "<p>Only the poem is copied here</p>",
+    "part_notes": "<p>Colophon on page 168</p>",
+    "notes": "<p>Hijra date of 1280 AH on page 43</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "کتاب نار القری فی شرح جوف الفری",
+    "author_name": "Yāzijī, Nāṣīf, 1800-1871",
+    "language": "عربی",
+    "transliteration": "nār-ul qirá fī šarḥ jawf-il farā’",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 19/3",
+   "pages": 174,
+   "range": "147–168",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "1848م",
+   "incipit_text": "العروض علم باصول یعرف بها صحیح أوزان الشعر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127994",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127994,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127994",
+    "shelfmark": "N. 19",
+    "project": "ASCBN 00019",
+    "title": "Nuqṭat al-dāʼirah",
+    "title_ns": "العروض والقوافي",
+    "alternate_titles": [
+     "Treatise on poetic meter"
+    ],
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 147-168",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "year": 1848,
+    "part_notes": "<p>Colophon on page 168</p>",
+    "notes": "<p>Hijra date of 1280 AH on page 43</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "العروض والقوافی",
+    "author_name": "Yāzijī, Nāṣīf, 1800-1871",
+    "language": "عربی",
+    "transliteration": "nuqṭat-ud dā’ira",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 19/4",
+   "pages": 174,
+   "range": "169–174",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "1848م",
+   "incipit_text": "فمن فنون الشعراء أولا التخمیس وهو أن یضیف الشاعر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/127994",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 127994,
+    "url": "https://w3id.org/vhmml/readingRoom/view/127994",
+    "shelfmark": "N. 19",
+    "project": "ASCBN 00019",
+    "title": "Appendix on poetry",
+    "title_ns": "ملحق",
+    "author": "Yāzijī, Nāṣīf, 1800-1871",
+    "author_viaf": "https://viaf.org/viaf/90060796",
+    "author_lc": "https://id.loc.gov/authorities/names/n84199426",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Yāzijī, Nāṣīf, 1800-1871",
+      "viaf": "https://viaf.org/viaf/90060796",
+      "lc": "https://id.loc.gov/authorities/names/n84199426"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 169-174",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "year": 1848,
+    "part_notes": "<p>Colophon on page 168</p>",
+    "notes": "<p>Hijra date of 1280 AH on page 43</p>",
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "ملحق",
+    "author_name": "Yāzijī, Nāṣīf, 1800-1871",
+    "language": "عربی",
+    "transliteration": "appendix on poetry",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 25",
+   "pages": 167,
+   "range": "1–165",
+   "lines": 14,
+   "script_names": "نسخ",
+   "copy_date_raw": "1860م",
+   "incipit_text": "الحمد لله المثلثة أقانیمه المفردة الطبیعته الأزلیة",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/128000",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 128000,
+    "url": "https://w3id.org/vhmml/readingRoom/view/128000",
+    "shelfmark": "N. 25",
+    "project": "ASCBN 00025",
+    "title": "Sharḥ al-Muthallathāt al-durrīyah",
+    "title_ns": "منظومة مثلثات قطرب",
+    "alternate_titles": [
+     "Commentary on his own poem al-Muthallathāt al-durrīyah"
+    ],
+    "author": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "author_viaf": "https://viaf.org/viaf/56743749",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90012696",
+    "uniform_title": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733. Sharḥ al-Muthallathāt al-durrīyah",
+    "uniform_title_key": "6824",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+      "viaf": "https://viaf.org/viaf/56743749",
+      "lc": "https://id.loc.gov/authorities/names/nr90012696"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-165",
+    "layout": "1 column, 14 lines per page",
+    "script": "Naskh",
+    "year": 1860,
+    "part_notes": "<p>The scribe was a student of the Syriac Catholic monastery of Sayyidat al-Nağāt called &Scaron;arfeh in the district of Kisrawān in Lebanon; colophon on pages 164-165</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "منظومة مثلثات قطرب",
+    "author_name": "Farḥāt, Jirmānūs, 1670 or 1671-1732 or 1733",
+    "language": "عربی",
+    "transliteration": "šarḥ-ul muṯallaṯāt-id durrīya",
+    "key": "vhmml:6824",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 117",
+   "folios": 12,
+   "range": "1ر تا 10پ",
+   "lines": 18,
+   "dimensions": "10×15.5سم",
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "اعلم ان تقسیم الغیر اللازم الی ما یکون دائم الثبوت",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131068",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131068,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131068",
+    "shelfmark": "N. 117",
+    "project": "ASCBN 00117",
+    "title": "Commentary on al-Astarābādhī's commentary on Ibn al-Ḥājib's grammar al-Kāfiyah",
+    "title_ns": "مبحث المرفوعات من حاشية سيد شريف الجرجاني على شرح الكاقية",
+    "author": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+    "author_viaf": "https://viaf.org/viaf/19930855",
+    "author_lc": "https://id.loc.gov/authorities/names/n88286025",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+      "viaf": "https://viaf.org/viaf/19930855",
+      "lc": "https://id.loc.gov/authorities/names/n88286025"
+     },
+     {
+      "name": "Ibn al-Ḥājib, ʻUthmān ibn ʻUmar, 1175-1249",
+      "viaf": "https://viaf.org/viaf/29665940",
+      "lc": "https://id.loc.gov/authorities/names/n82162164"
+     },
+     {
+      "type": "Commentator",
+      "name": "Astarābādhī, Raḍī al-Dīn Muḥammad ibn al-Ḥasan, active 1284",
+      "viaf": "https://viaf.org/viaf/12611927",
+      "lc": "https://id.loc.gov/authorities/names/n84173673"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1r-10v",
+    "layout": "1 column, 18 lines per page",
+    "script": "Nasta‘līq",
+    "part_notes": "<p>Scribe from fol. 4r</p>",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "مبحث المرفوعات من حاشیة سید شریف الجرجانی علی شرح الکاقیة",
+    "author_name": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+    "language": "عربی",
+    "transliteration": "commentary on-ul astarābāḏī’s commentary on ibn-il ḥājib’s grammar-il kāfiya",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 118/1",
+   "pages": 272,
+   "range": "1–55",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17 و 18 و 19م",
+   "incipit_text": "وأما غیر مقول فی جواب ما هو مقول",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131069",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131069,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131069",
+    "shelfmark": "N. 118",
+    "project": "ASCBN 00118",
+    "title": "Sharḥ al-Īsāghūjī",
+    "title_ns": "تعليق على الإساغوجي",
+    "alternate_titles": [
+     "Commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+    "author_viaf": "https://viaf.org/viaf/183387260",
+    "author_lc": "https://id.loc.gov/authorities/names/no2011135649",
+    "uniform_title": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359. Sharḥ al-Īsāghūjī",
+    "uniform_title_key": "4557",
+    "uniform_title_viaf": "https://viaf.org/viaf/2885162608686249820000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021079776",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Kātī, Ḥusām al-Dīn al-Ḥasan, -1358 or 1359",
+      "viaf": "https://viaf.org/viaf/183387260",
+      "lc": "https://id.loc.gov/authorities/names/no2011135649"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-55",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "s-ul-isaguji-v19-246",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "N. 118/2",
+   "pages": 272,
+   "range": "56–59",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17 و 18 و 19م",
+   "incipit_text": "احق منطق نطق به اللسان وسبق الیه القول والأذهان",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131069",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131069,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131069",
+    "shelfmark": "N. 118",
+    "project": "ASCBN 00118",
+    "title": "al-Durrah",
+    "title_ns": "رسالة في الأصول المنطقية",
+    "alternate_titles": [
+     "Longer treatise on logic"
+    ],
+    "author": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+    "author_ns": "الجرجاني، علي بن محمد، السيد الشريف",
+    "author_viaf": "https://viaf.org/viaf/19930855",
+    "author_lc": "https://id.loc.gov/authorities/names/n88286025",
+    "uniform_title": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413. Kubrá",
+    "uniform_title_key": "3537",
+    "uniform_title_viaf": "https://viaf.org/viaf/6404161634386310850008",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2021032198",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجرجاني، علي بن محمد، السيد الشريف",
+      "name": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+      "viaf": "https://viaf.org/viaf/19930855",
+      "lc": "https://id.loc.gov/authorities/names/n88286025"
+     },
+     {
+      "type": "Translator",
+      "name": "Ibn al-Sharīf al-Jurjānī, Muḥammad ibn ʻAlī, -1434 or 1435",
+      "viaf": "https://viaf.org/viaf/170955021",
+      "lc": "https://id.loc.gov/authorities/names/no2011072674"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 56-59",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "al-gurra-v23-563",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "N. 118/3",
+   "pages": 272,
+   "range": "62–109",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17 و 18 و 19م",
+   "incipit_text": "الحمد لله فیاض درر الذهان فی لجج الأفکار",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131069",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131069,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131069",
+    "shelfmark": "N. 118",
+    "project": "ASCBN 00118",
+    "title": "Maṭāliʻ al-afkār",
+    "title_ns": "الرسالة الأثرية الأبهرية",
+    "alternate_titles": [
+     "Commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Ibn al-Ḥanbalī, Muḥammad ibn Ibrāhīm, 1502 or 1503-1563",
+    "author_viaf": "https://viaf.org/viaf/118657127",
+    "author_lc": "https://id.loc.gov/authorities/names/n88250026",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Ibn al-Ḥanbalī, Muḥammad ibn Ibrāhīm, 1502 or 1503-1563",
+      "viaf": "https://viaf.org/viaf/118657127",
+      "lc": "https://id.loc.gov/authorities/names/n88250026"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 62-109",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "الرسالة الأثریة الأبهریة",
+    "author_name": "Ibn al-Ḥanbalī, Muḥammad ibn Ibrāhīm, 1502 or 1503-1563",
+    "language": "عربی",
+    "transliteration": "maṭāli‘-ul afkār",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 118/4",
+   "pages": 272,
+   "range": "110–114",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17 و 18 و 19م",
+   "incipit_text": "اعلم ان نسبة البصیرة الی مدرکها کأنها کنسبة البصر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131069",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131069,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131069",
+    "shelfmark": "N. 118",
+    "project": "ASCBN 00118",
+    "title": "al-Ḥarfīyah",
+    "title_ns": "شرح على الرسالة الحرفية الشريفة",
+    "alternate_titles": [
+     "Treatise on semantics"
+    ],
+    "author": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+    "author_ns": "الجرجاني، علي بن محمد، السيد الشريف",
+    "author_viaf": "https://viaf.org/viaf/19930855",
+    "author_lc": "https://id.loc.gov/authorities/names/n88286025",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجرجاني، علي بن محمد، السيد الشريف",
+      "name": "Jurjānī, ʻAlī ibn Muḥammad, al-Sayyid al-Sharīf, 1340-1413",
+      "viaf": "https://viaf.org/viaf/19930855",
+      "lc": "https://id.loc.gov/authorities/names/n88286025"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 110-114",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "شرح علی الرسالة الحرفیة الشریفة",
+    "author_name": "الجرجانی، علی بن محمد، السید الشریف",
+    "author_slug": "jorjani-ali-ebn-e-mohammad-802",
+    "language": "عربی",
+    "transliteration": "al-ḥarfīya",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 118/5",
+   "pages": 272,
+   "range": "117–189",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17 و 18 و 19م",
+   "incipit_text": "حمدا لک اللهمّ علی ما لخصت لی من منح",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131069",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131069,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131069",
+    "shelfmark": "N. 118",
+    "project": "ASCBN 00118",
+    "title": "al-Fawāʼid al-Fanārīyah",
+    "title_ns": "كتاب الفناري",
+    "alternate_titles": [
+     "Commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Fanārī, Muḥammad ibn Ḥamzah, 1350 or 1351-1430 or 1431",
+    "author_viaf": "https://viaf.org/viaf/72496453",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90007861",
+    "uniform_title": "Fanārī, Muḥammad ibn Ḥamzah, 1350 or 1351-1430 or 1431. Fawāʼid al-Fanārīyah",
+    "uniform_title_key": "2617",
+    "uniform_title_viaf": "https://viaf.org/viaf/9306151247969744270004",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2017070725",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Fanārī, Muḥammad ibn Ḥamzah, 1350 or 1351-1430 or 1431",
+      "viaf": "https://viaf.org/viaf/72496453",
+      "lc": "https://id.loc.gov/authorities/names/nr90007861"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 117-189",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "کتاب-الفناری-76320",
+    "method": "title_only",
+    "via_record": "manuscript_9089"
+   }
+  },
+  {
+   "shelfmark": "N. 118/6",
+   "pages": 272,
+   "range": "190–272",
+   "lines": 17,
+   "script_names": "نستعلیق",
+   "copy_date_raw": "سدۀ 17 و 18 و 19م",
+   "incipit_text": "حمدا لک اللهم علی ما منحت به علی من معارف الأفاضل",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131069",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131069,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131069",
+    "shelfmark": "N. 118",
+    "project": "ASCBN 00118",
+    "title": "Ḥāshiyah ʻalá al-Fawāʼid al-Fanārīyah",
+    "title_ns": "كتاب في المنطق",
+    "alternate_titles": [
+     "Commentary on al-Fanārī's commentary on Athīr al-Dīn al-Abharī's Isagoge"
+    ],
+    "author": "Qūl Aḥmad, Mawlānā, active approximately 16th century",
+    "author_viaf": "https://viaf.org/viaf/51591073",
+    "author_lc": "https://id.loc.gov/authorities/names/nr96036816",
+    "uniform_title": "Qul Aḥmad, Mawlānā. Ḥāshiyah ʻalá al-Fawāʼid al-Fanārīyah",
+    "uniform_title_key": "4168",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Qūl Aḥmad, Mawlānā, active approximately 16th century",
+      "viaf": "https://viaf.org/viaf/51591073",
+      "lc": "https://id.loc.gov/authorities/names/nr96036816"
+     },
+     {
+      "type": "Commentator",
+      "name": "Fanārī, Muḥammad ibn Ḥamzah, 1350 or 1351-1430 or 1431",
+      "viaf": "https://viaf.org/viaf/72496453",
+      "lc": "https://id.loc.gov/authorities/names/nr90007861"
+     },
+     {
+      "name": "Athīr al-Dīn al-Abharī, al-Mufaḍḍal ibn ʻUmar, 1194 or 1195-1265",
+      "viaf": "https://viaf.org/viaf/51545226",
+      "lc": "https://id.loc.gov/authorities/names/nr91019719"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 190-272",
+    "layout": "1 column, 17 lines per page",
+    "script": "Nasta‘līq",
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "slug": "asiyat-ul-fawaid-il-fanariya-v12-366",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "N. 153",
+   "folios": 18,
+   "dimensions": "10×15سم",
+   "copy_date_raw": "1954م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131104",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131104,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131104",
+    "shelfmark": "N. 153",
+    "project": "ASCBN 00153",
+    "title": "Journey to Basra from October 14 to December 4, 1954",
+    "title_ns": "رحلة المطران باكوس الى البصرة من 14 تشرين الأول الى 4 كانون الأول 1954",
+    "author": "Bāḥūs, Ḥannā Dāniyāl, Archbishop of Baghdad, 1898-1983",
+    "contributors": [
+     {
+      "type": "Author",
+      "name": "Bāḥūs, Ḥannā Dāniyāl, Archbishop of Baghdad, 1898-1983"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "fol. 1-13",
+    "layout": "1 column",
+    "script": "Arabic",
+    "year": 1954,
+    "part_notes": "<p>Copied by&nbsp;Bāḥūs, Hannā Dāniyāl (Bishop)</p>",
+    "genres": [
+     "Travel literature",
+     "Journals"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "رحلة المطران باکوس الی البصرة من 14 تشرین الأول الی 4 کانون الأول 1954",
+    "author_name": "Bāḥūs, Ḥannā Dāniyāl, Archbishop of Baghdad, 1898-1983",
+    "language": "عربی",
+    "transliteration": "journey to basra from october 14 to december 4, 1954",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "N. 170",
+   "folios": 115,
+   "range": "3پ تا 112پ",
+   "script_names": "نسخ",
+   "copy_date_raw": "1928م",
+   "incipit_text": "فلا نعلم أکیدا من التاریخ کیف ومتی انتشر الأیمان ا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/131774",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 131774,
+    "url": "https://w3id.org/vhmml/readingRoom/view/131774",
+    "shelfmark": "N. 170",
+    "project": "ASCBN 00170",
+    "title": "History of the Syriac Catholic diocese of Baghdad",
+    "title_ns": "تاريخ أبرشية بغداد للسريان",
+    "author": "ʻAbd al-Aḥad Jirjī",
+    "author_ns": "المونسنيور عبد الأحد جرجي السرياني",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المونسنيور عبد الأحد جرجي السرياني",
+      "name": "ʻAbd al-Aḥad Jirjī"
+     }
+    ],
+    "languages": [
+     "Arabic",
+     "French"
+    ],
+    "location": "fol. 3v-112v",
+    "layout": "One column, 25 of lines per page. Some folios have multiple columns",
+    "script": "Naskh",
+    "year": 1928,
+    "genres": [
+     "Historical works"
+    ],
+    "acknowledgments": "Digitized in collaboration with Centre Numérique des Manuscrits Orientaux (CNMO), Ankawa, Erbil, Iraq; Cataloged by Iskandar Bcheiry"
+   },
+   "work": {
+    "title": "تاریخ أبرشیة بغداد للسریان",
+    "author_name": "المونسنیور عبد الأحد جرجی السریانی",
+    "language": "عربی و فرانسوی",
+    "transliteration": "history of ṯe syriac caṯolic diocese of baġdad",
+    "method": "no_match"
+   }
+  }
+ ]
+}
