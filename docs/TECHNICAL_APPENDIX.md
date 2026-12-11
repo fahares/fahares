@@ -18373,6 +18373,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - پرونده‌ها از ۰۱:۵۸ تا ۰۲:۱۶ وارد شدند. `prod-run` دو بار با «an artisan run without the lock is still going» (`fahares:flush-page-views`) ایستاد. اجرای خشک نشان داد که چیزی نیمه‌کاره نمانده بود.
   - شمارها: آثار ۹۲٬۶۷۱ و کتابخانه‌ها ۴۶۲.
 
+### گام ۱۴.۶۴۰: vHMML مالی، مرحلۀ یکم، امام السیوطی
+- **دامنه:** `SCOPE = {'essayouti': 'mali-1'}` و `in_mali_1(row, d)` در `tools/build_import.py`.
+  - نسخۀ «existing» می‌آید، مگر آنکه genre آن `Qurʼans` باشد یا به مصحف سایت (`al-quran-ul-karim-*`) برود.
+  - نسخۀ تازه فقط وقتی می‌آید که یکی از genreهای `LEARNED` را داشته باشد و `author_latin` آن نه خالی باشد و نه `NO_NAME`.
+- **کتابخانه:** repository 1011، `essayouti`، `ml-timbuktu-imam-essayouti`، در پایان `LIBRARIES` و `order`. ۱۰۷ تصمیم دارد و هیچ عنوان لاتینی.
+  - شمارها: ۱٬۰۲۹ نسخه (۵۲۸ زیر آثار موجود)، ۲۱۳ اثر تازه. آثار از ۹۲٬۶۷۱ به ۹۲٬۸۸۴ و کتابخانه‌ها به ۴۶۳ رسید.
+- **بار تولید:**
+  - شمارها اکنون: نسخه‌ها ۳۶۲٬۷۷۵، `works_index` ۹۲٬۶۷۱، `source_items_index` ۳۴۸٬۱۸۸، `people_index` ۶۶٬۷۹۹. پایگاه Meilisearch ۱۰٬۱۹۷ مگابایت است.
+  - کانتینر: حافظۀ در دسترس ۱۰٬۵ گیگابایت، دیسک ۲۳۵ گیگابایت آزاد.
+- **تولید:** `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-essayouti.json`
+
 ### گام ۱۴.۶۴۱: سوئیچ زبان، hreflang، نقشۀ سایت هر زبان و حدس زبان
 
 - **پیکربندی:** `config/locales.php`، کلید `index` هر زبان (`routes`: نام مسیرهای نمایه‌پذیر؛ `work_language`: نام زبانی در `languages.name` که آثارش نمایه می‌شوند) و `countries`. زبانی که `index` ندارد همه‌چیزش نمایه می‌شود.
@@ -18396,3 +18407,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برای تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`):** `people:arabic-names rules --write`، سپس `people:arabic-names import --file=database/data/people_names_ar_step14_642.tsv --write`، سپس `scout:sync-index-settings` و `scout:import "App\Models\Person"`.
 - **آزمون‌ها:** `ArabicNameDraftsTest` (۱۷) و `PersonArabicNameTest` (۷).
 
+### گام ۱۴.۶۴۴: جلد vHMML و پیوند وبگاه منبع‌ها
+- **جلد:** با Pillow از دو تصویر کاربر ساخته شد: برش ۵۴۱×۵۰۵ از نگاره (از x=۵۵) در ۶۰۰×۵۶۰ بالا، نوار طلایی `#c9a45c`، و نشان HMML به پهنای ۳۶۰ روی `#1b264e`. آلفای کمتر از ۱۲ نشان صفر شد، چون پس‌زمینۀ «شفاف» آن آلفای ۱ تا ۳ داشت و روی لاجوردی کادری کم‌رنگ نشان می‌داد. نقطۀ نشانگر موس (حدود x=۴۸۰ تا ۴۹۵ و y=۱۸۰ تا ۱۹۵ در اصل) با درون‌یابی افقی رنگ پوست دو سو پر شد. `Source::coverUrl()` آن را از روی کد `vhmml` پیدا می‌کند.
+- **`sources.links`:** ستون JSON، با cast آرایه. `ExternalLinks::KINDS[Source::class]` شامل `website` («وبگاه منبع») و `other` است. `Admin\SourceController::update` ردیف‌ها را مثل کتابخانه پاک‌سازی و اعتبارسنجی می‌کند، و تنها وقتی فرم `links_sent` فرستاده باشد ستون را می‌نویسد. صفحۀ منبع `<x-external-links>` را زیر سطر پدیدآورنده نمایش می‌دهد. حالت ویرایش درجا برای منبع نیست، پس `editor` ندارد.
+- **migration** `2026_12_11_100001_add_links_to_sources`: ستون را می‌افزاید و برای `fihrist` و `vhmml`، اگر `links` تهی باشد، یک پیوند `website` می‌نویسد.
+- **ترجمه:** «وبگاه منبع» ← «موقع المصدر» در `lang/ar.json`.

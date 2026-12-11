@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Cataloger;
 use App\Models\Library;
+use App\Models\Source;
 
 /**
  * A record's external links (step 14.482, backlog items 180 and 7): a list of labelled URLs kept in its `links` column
@@ -24,6 +25,11 @@ final class ExternalLinks
         ],
         Cataloger::class => [
             'website' => 'وبگاه شخصی',
+            'other' => 'پیوند دیگر',
+        ],
+        // an online catalogue's website, such as Fihrist's or vHMML's (step 14.644)
+        Source::class => [
+            'website' => 'وبگاه منبع',
             'other' => 'پیوند دیگر',
         ],
     ];

@@ -329,7 +329,7 @@
                                 </div>
                                 @if($work->subjects->isNotEmpty() || $work->languages->isNotEmpty())
                                     <div class="text-xs text-muted">
-                                        {{ $work->subjects->map->title->merge($work->languages->map(fn ($l) => $l->tr('name')))->implode(' · ') }}
+                                        {{ $work->subjects->toBase()->map->title->merge($work->languages->map(fn ($l) => $l->tr('name')))->implode(' · ') }}
                                     </div>
                                 @endif
                             </li>

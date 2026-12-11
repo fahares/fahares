@@ -59,6 +59,8 @@
             @if($source->library)
                 <p class="text-sm"><a href="{{ route('libraries.show', $source->library) }}" class="text-cinnabar hover:underline">{{ $source->library->display_name }}</a></p>
             @endif
+            {{-- its website, such as an online catalogue's (step 14.644) --}}
+            <x-external-links :record="$source" class="md:justify-start" />
             {{-- a printed catalogue tied to an unprinted one is another book, not a printing of it (step 14.240) --}}
             @if($source->editionOf?->isUnpublished())
                 <p class="text-xs text-muted" data-source-unprinted>{{ __('فهرست چاپی این کتابخانه. شمارۀ جلد و صفحۀ آن با فهرست چاپ‌نشده یکی نیست:') }} <a href="{{ route('sources.show', $source->editionOf->code) }}" class="text-cinnabar hover:underline">{{ $source->editionOf->title }}</a></p>

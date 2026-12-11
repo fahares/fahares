@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Cataloger;
 use App\Models\Library;
 use App\Models\Manuscript;
+use App\Models\Source;
 use App\Models\User;
 use App\Models\Work;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -125,6 +126,29 @@ class ExternalLinksTest extends TestCase
         $log = AuditLog::where('auditable_type', Library::class)->where('auditable_id', $library->id)->latest('id')->first();
         $this->post(route('admin.audit-logs.rollback', $log))->assertRedirect();
         $this->assertNull($library->fresh()->links);
+    }
+
+    public function test_source_links_in_the_panel_and_on_its_page()
+    {
+        // an online catalogue's website (step 14.644)
+        $source = Source::create(['code' => 'links-' . uniqid(), 'kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'فهرست برخط آزمایشی']);
+        $this->get(route('sources.show', $source->code))->assertOk()->assertDontSee('data-external-link=', false);
+
+        $admin = $this->user('admin');
+        $this->actingAs($admin)->get(route('admin.sources.show', $source))->assertOk()->assertSee('data-admin-links', false);
+        $this->put(route('admin.sources.update', $source), ['title' => $source->title, 'kind' => $source->kind, 'rank' => 90, 'links_sent' => '1', 'links' => [
+            ['kind' => 'website', 'label' => '', 'url' => ' https://catalogue.example.org '],
+            ['kind' => 'other', 'label' => '', 'url' => ''],
+        ]])->assertRedirect();
+        $this->assertSame([['kind' => 'website', 'label' => null, 'url' => 'https://catalogue.example.org']], $source->fresh()->links);
+        $this->get(route('sources.show', $source->code))->assertOk()
+            ->assertSee('href="https://catalogue.example.org"', false)->assertSee('وبگاه منبع');
+
+        // a form without the field leaves the links; a bad URL is refused
+        $this->put(route('admin.sources.update', $source), ['title' => 'فهرست برخط دیگر', 'kind' => $source->kind, 'rank' => 90])->assertRedirect();
+        $this->assertCount(1, $source->fresh()->links);
+        $this->put(route('admin.sources.update', $source), ['title' => $source->title, 'kind' => $source->kind, 'rank' => 90, 'links_sent' => '1',
+            'links' => [['kind' => 'website', 'label' => '', 'url' => 'javascript:alert(1)']]])->assertSessionHasErrors('links.0.url');
     }
 
     public function test_the_catalogers_encyclopedia_links_move_from_the_metadata()

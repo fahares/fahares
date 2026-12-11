@@ -126,7 +126,7 @@
                             @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                             @if($work->has_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">{{ __('دستخط مؤلف') }}</x-ui.chip>@endif
                         </div>
-                        @php $otherTags = $work->subjects->where('id', '!=', $subject->id)->map(fn ($s) => $s->tr('name'))->merge($work->languages->map(fn ($l) => $l->tr('name'))); @endphp
+                        @php $otherTags = $work->subjects->toBase()->where('id', '!=', $subject->id)->map(fn ($s) => $s->tr('name'))->merge($work->languages->map(fn ($l) => $l->tr('name'))); @endphp
                         @if($otherTags->isNotEmpty())
                             <div class="text-xs text-muted">{{ $otherTags->implode(' · ') }}</div>
                         @endif

@@ -107,6 +107,8 @@
                     @endforeach
                 </select>
             </x-admin.field>
+            {{-- its website and other links, shown on its page (step 14.644) --}}
+            <x-admin.links :record="$source" hint="وبگاه منبع، مانند فهرست برخط Fihrist یا vHMML؛ در صفحۀ منبع پیوند آن می‌آید. برچسب خالی یعنی نام همان نوع." />
             {{-- the catalogers who wrote it, its card on their page (step 14.478, item 41); a library's catalogue has them on its volumes --}}
             @if($source->kind !== \App\Models\Source::KIND_LIBRARY_CATALOGUE || $source->catalogers()->exists())
                 @php
