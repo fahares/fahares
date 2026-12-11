@@ -18639,6 +18639,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `--dry-run`: copies ۶٬۴۶۹، notes ۲۶٬۲۹۰، binding ۲٬۵۷۷.
   - اجرای اصلی ۰۱:۰۸ تا ۰۱:۱۰، با کد خروج ۰. ۵۸۴ مجموعه بازخوانی شد و ۶٬۴۶۹ سند جست‌وجو فرستاده شد.
   - پس از آن: یادداشت‌های فهرست ۲۲۸٬۹۶۹، یادداشت‌های دارای `<p>` صفر، جلدهای ثبت‌شده ۲٬۵۷۷. `--dry-run` دوم: unchanged ۵۵٬۴۶۳.
+
 ### گام ۱۴.۶۶۳: آزمایش ترجمۀ ماشینی فارسی به عربی
 
 - **نمونه‌ها:** از `fahares_prod` محلی. آزمایش اول: ۳۰ `works.description` و ۲۰ نسخه (`editorial_notes`، `residual_notes`، `ownership_and_seals`، `provenance` در `manuscripts.metadata`)، ۶۷ قطعه، ۱۷٬۹۲۳ نویسه. آزمایش دوم: ۲۰۰ `works.description` با `char_length >= 40`، `order by rand(4217)`، با `primary_title` و `author_name`؛ ۸۸٬۰۱۲ نویسه.
