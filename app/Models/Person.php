@@ -17,6 +17,7 @@ class Person extends Model
     {
         // Derived columns follow their source unless the caller set them too
         static::saving(function (Person $person) {
+            $person->followArabicName();
             // The transliterations of the other names go with the names: one of a name that is gone is dropped (step 14.299)
             if ($person->isDirty('aliases') || $person->isDirty('alias_transliterations')) {
                 $kept = array_intersect_key(array_filter((array) ($person->alias_transliterations ?? []), fn ($t) => is_string($t) && trim($t) !== ''), array_flip((array) ($person->aliases ?? [])));
@@ -433,6 +434,8 @@ class Person extends Model
     {
         return [
             'aliases' => 'array',
+            // The Arabic of the other names, Persian name => Arabic name (step 14.642)
+            'aliases_ar' => 'array',
             // name => transliteration, for the other names that have one (step 14.299)
             'alias_transliterations' => 'array',
             // Misspelt forms (backlog item 90): searchable, not listed among the other names
@@ -494,6 +497,51 @@ class Person extends Model
     {
         $slug = $this->persian_slug;
         return $slug ? "{$this->id}-{$slug}" : (string) $this->id;
+    }
+
+    public const NAME_RULE = 'rule';
+    public const NAME_MODEL = 'model';
+    public const NAME_MANUAL = 'manual';
+
+    /**
+     * The name in the page's language (step 14.642, backlog item 138): on an Arabic page the Arabic name, where the
+     * person has one. Only for what is shown: addresses, comparisons, index fields and stored text keep `name`.
+     */
+    public function tr(string $field, ?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+
+        return $field === 'name' && $locale === 'ar' && filled($this->name_ar) ? $this->name_ar : $this->getAttribute($field);
+    }
+
+    /** The language of what tr() gives, for `lang` on a page of another language (App\Support\DataLang). */
+    public function trLanguage(string $field, ?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+
+        return $field === 'name' && $locale === 'ar' && filled($this->name_ar) ? 'ar' : config('locales.default');
+    }
+
+    /** One of the other names in the page's language. */
+    public function trAlias(string $alias, ?string $locale = null): string
+    {
+        return ($locale ?? app()->getLocale()) === 'ar' ? (string) (((array) $this->aliases_ar)[$alias] ?? $alias) : $alias;
+    }
+
+    /**
+     * The Arabic draft follows the Persian name: a renamed person gets the rules' draft of the new name, unless a
+     * person wrote the Arabic one, and the Arabic of a name that is no longer among the other names goes.
+     */
+    public function followArabicName(): void
+    {
+        if ($this->isDirty('name') && ! $this->isDirty('name_ar') && $this->name_ar_source !== self::NAME_MANUAL) {
+            $draft = \App\Support\ArabicNames\Rules::draft((string) $this->name);
+            $this->name_ar = $draft['name'] ?? null;
+            $this->name_ar_source = $draft ? self::NAME_RULE : null;
+        }
+        if ($this->aliases_ar && $this->isDirty('aliases')) {
+            $this->aliases_ar = array_intersect_key((array) $this->aliases_ar, array_flip((array) ($this->aliases ?? []))) ?: null;
+        }
     }
 
     public function searchableAs(): string
@@ -680,6 +728,9 @@ class Person extends Model
             'name' => \App\Helpers\TextNormalizer::expandVariants($this->name),
             'normalized_name' => \App\Helpers\TextNormalizer::expandVariants($normalizedWithAliases),
             'aliases' => array_map(fn($a) => \App\Helpers\TextNormalizer::expandVariants($a), $aliases),
+            // The Arabic name and the Arabic of the other names, so a search in Arabic spelling finds the person:
+            // «العلامة المجلسي» (step 14.642). The Persian fields above stay as they are.
+            'name_ar' => array_values(array_filter(array_map(fn ($a) => \App\Helpers\TextNormalizer::expandVariants($a), [(string) $this->name_ar, ...array_values((array) ($this->aliases_ar ?? []))]))) ?: null,
             'slug' => $this->slug,
             // with the transliterations of the other names, so a search in Latin letters finds the person by them too (step 14.299)
             'transliteration' => trim($this->transliteration . ' ' . implode(' ', (array) ($this->alias_transliterations ?? []))) ?: null,

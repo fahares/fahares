@@ -781,7 +781,7 @@ class SearchController extends Controller
 
         $people = [
             'titles' => ['name'],
-            'titles_names' => ['name', 'normalized_name', 'transliteration'],
+            'titles_names' => ['name', 'normalized_name', 'name_ar', 'transliteration'],
         ];
 
         return [
@@ -954,7 +954,7 @@ class SearchController extends Controller
                     ->map(fn($w) => [
                         'id' => $w->id,
                         'title' => $w->title,
-                        'author' => $w->author?->name ?? __('ناشناخته'),
+                        'author' => $w->author?->tr('name') ?? __('ناشناخته'),
                         'manuscripts_count' => $w->manuscripts_count,
                         'url' => route('works.show', $w, false),
                     ]);
@@ -967,7 +967,7 @@ class SearchController extends Controller
                     ->get()
                     ->map(fn($p) => [
                         'id' => $p->id,
-                        'name' => $p->name,
+                        'name' => $p->tr('name'),
                         'death_hijri' => $p->life_span,
                         'works_count' => $p->works_count,
                         'url' => route('people.show', $p, false),
@@ -987,7 +987,7 @@ class SearchController extends Controller
                     ->map(fn($m) => [
                         'id' => $m->id,
                         'work_title' => $m->work?->title ?? __('نسخه بدون عنوان'),
-                        'author_name' => $m->work?->author?->name ?? $m->work?->author_name,
+                        'author_name' => $m->work?->author?->tr('name') ?? $m->work?->author_name,
                         'library' => $m->libraryRecord?->short_name ?? \App\Support\Vocab::term($m->library) ?? __('کتابخانه نامشخص'),
                         'library_full_name' => $m->libraryRecord?->display_name,
                         'shelfmark' => $m->shelfmark,

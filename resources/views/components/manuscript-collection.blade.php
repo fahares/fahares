@@ -109,7 +109,7 @@
                         @if($m->inMargin())<span class="text-[10px] text-cinnabar" title="{{ __('به گفتۀ فهرست، در هامش رساله‌ای دیگر نوشته شده است') }}">{{ __('(در حاشیه)') }}</span>@endif
                         @if($m->work?->author_label)<span class="text-[11px] text-muted"> · {{ $m->work->author_label }}</span>@endif
                         {{-- the scribe, the date and the place of copying of each treatise (step 14.324, the user's wish) --}}
-                        @php $copied = array_filter([$m->scribe_name ? __('کاتب:') . ' ' . $m->scribe_name : null, $m->copy_date_raw ? \App\Support\Num::digits($m->copy_date_raw) : null, $m->copy_place]); @endphp
+                        @php $copied = array_filter([$m->scribe_label ? __('کاتب:') . ' ' . $m->scribe_label : null, $m->copy_date_raw ? \App\Support\Num::digits($m->copy_date_raw) : null, $m->copy_place]); @endphp
                         @if($copied)<span class="block text-[11px] text-muted font-normal" data-copied>{{ implode(' · ', $copied) }}</span>@endif
                     </span>
                     @if($m->extentLabel())<span class="shrink-0 text-[11px] text-muted">{{ $m->extentLabel() }}</span>@endif

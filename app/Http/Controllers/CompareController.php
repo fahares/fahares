@@ -23,7 +23,7 @@ class CompareController extends Controller
             __('اثر') => fn (Manuscript $m) => $m->work?->primary_title,
             __('کتابخانه') => fn (Manuscript $m) => implode('، ', array_filter([$m->libraryRecord?->tr('name') ?? (is_string($m->library) ? Vocab::term($m->library) : null), Vocab::term($m->city)])),
             __('شمارۀ نسخه') => fn (Manuscript $m) => $m->shelfmark ? Num::digits($m->shelfmark) : null,
-            __('کاتب') => fn (Manuscript $m) => $m->scribe?->name ?? $m->scribe_name,
+            __('کاتب') => fn (Manuscript $m) => $m->scribe?->tr('name') ?? $m->scribe_name,
             __('تاریخ کتابت') => fn (Manuscript $m) => $m->copy_date_raw ? Num::digits($m->copy_date_raw) : ($m->copy_date_hijri_year ? Num::digits(__(':year ق', ['year' => $m->copy_date_hijri_year])) : null),
             __('جای کتابت') => fn (Manuscript $m) => $m->copy_place ?: Vocab::term($m->copy_city),
             __('خط') => fn (Manuscript $m) => Vocab::terms($m->script_names),

@@ -97,6 +97,8 @@ class PersonController extends Controller
             'bio_notes' => 'nullable|string',
             'aliases' => 'nullable|string|max:20000',
             'wrong_names' => 'nullable|string|max:20000',
+            'name_ar' => 'nullable|string|max:600',
+            'aliases_ar' => 'nullable|string|max:20000',
         ];
     }
 
@@ -127,6 +129,7 @@ class PersonController extends Controller
             'aliases' => self::nameLines(self::withoutTransliterations($validated['aliases'] ?? null)),
             'alias_transliterations' => self::transliterations($validated['aliases'] ?? null),
             'wrong_names' => self::nameLines($validated['wrong_names'] ?? null),
+            ...self::arabicNames($person, $validated),
         ]);
 
         if (method_exists($person, 'searchable')) {
@@ -145,6 +148,28 @@ class PersonController extends Controller
 
         return redirect()->route('admin.people.index')
             ->with('success', "مشخصات پدیدآور [{$person->name}] با موفقیت به‌روزرسانی شد.");
+    }
+
+    /**
+     * The Arabic name and the Arabic of the other names as the form sent them (step 14.642). A name written here is
+     * «manual» and no draft replaces it; an untouched draft keeps its source; an emptied one is left to the drafts.
+     */
+    private static function arabicNames(Person $person, array $validated): array
+    {
+        $out = [];
+        $name = trim((string) ($validated['name_ar'] ?? ''));
+        if ($name !== (string) $person->name_ar) {
+            $out = ['name_ar' => $name ?: null, 'name_ar_source' => $name === '' ? null : Person::NAME_MANUAL];
+        }
+        $aliases = [];
+        foreach (self::nameLines($validated['aliases_ar'] ?? null) ?? [] as $line) {
+            [$persian, $arabic] = array_map('trim', explode('=', $line, 2) + [1 => '']);
+            if ($persian !== '' && $arabic !== '') {
+                $aliases[$persian] = $arabic;
+            }
+        }
+
+        return $out + ['aliases_ar' => $aliases ?: null];
     }
 
     public function search(Request $request)

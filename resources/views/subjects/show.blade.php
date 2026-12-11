@@ -116,7 +116,7 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                             @if($work->effective_author)
-                                <span>{{ __('از') }} <a href="{{ route('people.show', $work->effective_author) }}" class="font-semibold text-ink hover:text-cinnabar">{{ $work->effective_author->name }}</a> <x-ui.life :person="$work->effective_author" /></span>
+                                <span>{{ __('از') }} <a href="{{ route('people.show', $work->effective_author) }}" class="font-semibold text-ink hover:text-cinnabar">{{ $work->effective_author->tr('name') }}</a> <x-ui.life :person="$work->effective_author" /></span>
                             @elseif($work->effective_author_name)
                                 <span>{{ __('از') }} <span class="font-semibold text-ink">{{ $work->effective_author_name }}</span></span>
                             @else

@@ -323,11 +323,11 @@ class InsightsScope
         foreach ($this->values as $param => $value) {
             $r = $this->records[$param] ?? null;
             $labels[] = match ($param) {
-                'author' => [$param, __('آثار :name', ['name' => $r->name]), route('people.show', $r)],
+                'author' => [$param, __('آثار :name', ['name' => $r->tr('name')]), route('people.show', $r)],
                 'work' => [$param, __('اثر «:title»', ['title' => $r->primary_title]), route('works.show', $r)],
                 'subject' => [$param, __('موضوع :name', ['name' => $r->tr('name')]), route('subjects.show', $r)],
                 'language' => [$param, __('به زبان :name', ['name' => $r->tr('name')]), null],
-                'scribe' => [$param, __('کتابت :name', ['name' => $r->name]), route('people.show', $r)],
+                'scribe' => [$param, __('کتابت :name', ['name' => $r->tr('name')]), route('people.show', $r)],
                 'library' => [$param, __('کتابخانۀ :name (:city)', ['name' => $r->tr('name'), 'city' => Vocab::term($r->city)]), route('libraries.show', $r)],
                 'city' => [$param, __('کتابخانه‌های :city', ['city' => Vocab::term($value)]), null],
                 'copy_city' => [$param, __('کتابت‌شده در :city', ['city' => Vocab::term($value)]), null],

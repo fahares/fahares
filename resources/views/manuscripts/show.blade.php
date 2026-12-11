@@ -117,7 +117,7 @@
             </h1>
             @if($manuscript->work->effective_author)
                 <p class="text-sm text-ink">
-                    {!! __('از :author', ['author' => '<a href="' . e(route('people.show', $manuscript->work->effective_author)) . '" class="font-bold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">' . e($manuscript->work->effective_author->name) . '</a>']) !!}
+                    {!! __('از :author', ['author' => '<a href="' . e(route('people.show', $manuscript->work->effective_author)) . '" class="font-bold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">' . e($manuscript->work->effective_author->tr('name')) . '</a>']) !!}
                     <x-ui.life :person="$manuscript->work->effective_author" />
                     @if($manuscript->work->inherits('author'))<x-work-inherited :from="$manuscript->work->traitSource('author')" />@endif
                 </p>
@@ -379,13 +379,13 @@
                         @elseif($manuscript->is_autograph)
                             @php $autographPerson = $manuscript->work?->effective_author ?? $manuscript->scribe; @endphp
                             @if($autographPerson)
-                                <a href="{{ route('people.show', $autographPerson) }}" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">{{ __('دستخط مؤلف') }} ({{ $autographPerson->name }}{{ $manuscript->autograph_hedge ? "، {$manuscript->autograph_hedge}" : "" }})</a>
+                                <a href="{{ route('people.show', $autographPerson) }}" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">{{ __('دستخط مؤلف') }} ({{ $autographPerson->tr('name') }}{{ $manuscript->autograph_hedge ? "، {$manuscript->autograph_hedge}" : "" }})</a>
                                 <x-ui.life :person="$autographPerson" />
                             @else
                                 <span class="font-semibold text-emerald-700 dark:text-emerald-400">{{ __('مؤلف (نسخۀ اصل)') }}</span>
                             @endif
                         @elseif($manuscript->scribe_id)
-                            <a href="{{ route('people.show', $manuscript->scribe_id) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $manuscript->scribe_name ?: __('دیدن کاتب') }}</a>
+                            <a href="{{ route('people.show', $manuscript->scribe_id) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $manuscript->loadMissing('scribe')->scribe_label ?: __('دیدن کاتب') }}</a>
                             <x-ui.life :person="$manuscript->scribe" />
                         @elseif($manuscript->scribe_name)
                             {{ $manuscript->scribe_name }}
@@ -394,7 +394,7 @@
                         @elseif($manuscript->inheritsFromCollection('scribe'))
                             {{-- the scribe its volume's treatises agree on (backlog item 163, step 14.324) --}}
                             @if($volume->scribe_id)
-                                <a href="{{ route('people.show', $volume->scribe_id) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $volume->scribe_name ?: $volume->scribe?->name }}</a>
+                                <a href="{{ route('people.show', $volume->scribe_id) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $volume->scribe_name ?: $volume->scribe?->tr('name') }}</a>
                             @else
                                 {{ $volume->scribe_name }}
                             @endif

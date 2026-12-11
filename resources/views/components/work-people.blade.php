@@ -25,7 +25,7 @@
                                 @if($p->label_raw)<span class="text-[12px] text-muted" title="{{ __('تعبیر فهرست') }}">{{ $p->label_raw }}</span>@endif
                                 @if($p->hedge_label)<span class="text-[12px] text-muted" title="{{ __('به تردید فهرست‌نگار') }}">{{ $p->hedge_label }}</span>@endif
                                 @if($p->person)
-                                    <a href="{{ route('people.show', $p->person) }}" class="font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $p->person->name }}</a>
+                                    <a href="{{ route('people.show', $p->person) }}" class="font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $p->person->tr('name') }}</a>
                                     <x-ui.life :person="$p->person" />
                                 @else
                                     <span class="font-semibold text-ink">{{ $p->name }}</span>

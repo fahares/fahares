@@ -34,6 +34,20 @@
             <input type="text" name="name" id="name" value="{{ old('name', $person->name) }}" required class="admin-field w-full font-bold">
         </x-admin.field>
 
+        <x-admin.field label="نام به عربی (برای صفحه‌های عربی و جست‌وجو)" for="name_ar" error="name_ar">
+            <input type="text" name="name_ar" id="name_ar" value="{{ old('name_ar', $person->name_ar) }}" lang="ar" class="admin-field w-full">
+            <span class="block text-xs text-muted mt-1">
+                @if ($person->name_ar_source === \App\Models\Person::NAME_MANUAL) دستی نوشته شده است و پیش‌نویس خودکار جای آن را نمی‌گیرد.
+                @elseif ($person->name_ar) پیش‌نویس خودکار ({{ $person->name_ar_source === \App\Models\Person::NAME_MODEL ? 'مدل زبانی' : 'قاعده' }}) است؛ با هر تغییر شما دستی می‌شود.
+                @else هنوز نام عربی ندارد؛ در صفحۀ عربی نام فارسی نشان داده می‌شود.
+                @endif
+            </span>
+        </x-admin.field>
+
+        <x-admin.field label="نام‌های دیگر به عربی (هر سطر: نام فارسی = نام عربی)" for="aliases_ar" error="aliases_ar">
+            <textarea name="aliases_ar" id="aliases_ar" rows="3" class="admin-field w-full leading-7">{{ old('aliases_ar', implode("\n", array_map(fn ($fa, $ar) => $fa . ' = ' . $ar, array_keys((array) $person->aliases_ar), array_values((array) $person->aliases_ar)))) }}</textarea>
+        </x-admin.field>
+
         <x-admin.field label="نویسه‌گردانی لاتین" for="transliteration">
             <input type="text" name="transliteration" id="transliteration" value="{{ old('transliteration', $person->transliteration) }}" dir="ltr" class="admin-field w-full text-left">
         </x-admin.field>

@@ -77,7 +77,7 @@ class InsightsController extends Controller
                 $found = Person::where("is_{$role}", true)->where('name', 'like', $like)->orderByDesc('manuscripts_count')->limit(10)->get();
             }
 
-            return $found->map(fn (Person $p) => ['v' => $p->id, 'label' => $p->name, 'note' => $p->life_span]);
+            return $found->map(fn (Person $p) => ['v' => $p->id, 'label' => $p->tr('name'), 'note' => $p->life_span]);
         };
 
         $items = match ($field) {

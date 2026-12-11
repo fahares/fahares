@@ -436,8 +436,8 @@ class SearchFilters
         foreach ($this->values as $param => $value) {
             $label = match ($param) {
                 'work_id' => __('نسخه‌های اثر: :name', ['name' => $this->work->primary_title]),
-                'scribe_id' => __('کتابت :name', ['name' => $this->person->name]),
-                'author_id' => __($this->type === 'manuscripts' ? 'نسخه‌های آثار :name' : 'آثار :name', ['name' => $this->author->name]),
+                'scribe_id' => __('کتابت :name', ['name' => $this->person->tr('name')]),
+                'author_id' => __($this->type === 'manuscripts' ? 'نسخه‌های آثار :name' : 'آثار :name', ['name' => $this->author->tr('name')]),
                 'subject_id' => __($this->subject->children->isNotEmpty() ? 'موضوع: :name (با زیرموضوع‌ها)' : 'موضوع: :name', ['name' => $this->subject->title ?: $this->subject->tr('name')]),
                 'language_id' => __('زبان: :name', ['name' => $this->language->tr('name')]),
                 'library_id' => null,

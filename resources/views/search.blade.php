@@ -314,7 +314,7 @@
                                 @endif
                                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                                     @if($work->effective_author)
-                                        <span>{!! __('از :author', ['author' => '<a href="' . e(route('people.show', $work->effective_author)) . '" class="font-semibold text-ink hover:text-cinnabar">' . \App\Helpers\SearchHelper::highlight($work->effective_author->name, $query) . '</a>']) !!} <x-ui.life :person="$work->author" /></span>
+                                        <span>{!! __('از :author', ['author' => '<a href="' . e(route('people.show', $work->effective_author)) . '" class="font-semibold text-ink hover:text-cinnabar">' . \App\Helpers\SearchHelper::highlight($work->effective_author->tr('name'), $query) . '</a>']) !!} <x-ui.life :person="$work->author" /></span>
                                     @elseif($work->effective_author_name)
                                         <span>{!! __('از :author', ['author' => '<span class="font-semibold text-ink">' . \App\Helpers\SearchHelper::highlight($work->effective_author_name, $query) . '</span>']) !!}</span>
                                     @else
@@ -347,14 +347,14 @@
                                 </div>
                                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">
                                     @if($ms->work?->effective_author)
-                                        <span>{!! __('از :author', ['author' => '<a href="' . e(route('people.show', $ms->work->effective_author)) . '" class="font-semibold text-ink hover:text-cinnabar">' . \App\Helpers\SearchHelper::highlight($ms->work->effective_author->name, $query) . '</a>']) !!} <x-ui.life :person="$ms->work->author" /></span>
+                                        <span>{!! __('از :author', ['author' => '<a href="' . e(route('people.show', $ms->work->effective_author)) . '" class="font-semibold text-ink hover:text-cinnabar">' . \App\Helpers\SearchHelper::highlight($ms->work->effective_author->tr('name'), $query) . '</a>']) !!} <x-ui.life :person="$ms->work->author" /></span>
                                     @elseif($ms->work?->effective_author_name)
                                         <span>{!! __('از :author', ['author' => '<span class="font-semibold text-ink">' . \App\Helpers\SearchHelper::highlight($ms->work->effective_author_name, $query) . '</span>']) !!}</span>
                                     @endif
                                     <span><span class="font-semibold text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) ?? __('نامشخص') }}</span>@if($ms->city)، {{ \App\Support\Vocab::term($ms->city) }}@endif</span>
                                     <span>{{ __('شمارۀ') }} <span dir="ltr" class="font-semibold text-cinnabar">@highlight($ms->shelfmark ?? __('بی‌شماره'), $query)</span></span>
                                     @if($ms->scribe_name)
-                                        <span>{{ __('کاتب:') }} @highlight($ms->scribe_name, $query) <x-ui.life :person="$ms->scribe" /></span>
+                                        <span>{{ __('کاتب:') }} @highlight($ms->scribe_label, $query) <x-ui.life :person="$ms->scribe" /></span>
                                     @elseif($ms->is_autograph)
                                         <span>{{ __('کاتب:') }} <span class="text-emerald-700 dark:text-emerald-300">{{ __('مؤلف') }}{{ $ms->autograph_hedge ? " ({$ms->autograph_hedge})" : "" }}</span></span>
                                     @endif
@@ -402,7 +402,7 @@
                             <li data-pos="{{ ($results->currentPage() - 1) * $results->perPage() + $loop->iteration }}">
                                 <a href="{{ route('people.show', $person) }}" class="flex items-baseline gap-2 py-3 group">
                                     <span class="min-w-0">
-                                        <span class="font-naskh text-lg font-bold text-ink group-hover:text-cinnabar transition">@highlight($person->name, $query)</span>
+                                        <span class="font-naskh text-lg font-bold text-ink group-hover:text-cinnabar transition">@highlight($person->tr('name'), $query)</span>
                                         <x-ui.life :person="$person" />
                                         @if($type === 'authors' && $filters->get('estimates') && ! $person->death_year_hijri && ($alive = \App\Support\DateEstimates\EstimateText::aliveIn($person->id)))<span class="text-xs text-muted">{{ __(':year (تخمینی)', ['year' => Num::digits($alive['text'])]) }}</span>@endif
                                         @if($person->transliteration)<span class="block text-[11px] text-muted" dir="ltr">{{ $person->transliteration }}</span>@endif

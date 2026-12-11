@@ -425,7 +425,7 @@ class Work extends Model
     /** The author this record itself names, without what a part reads from its whole */
     public function getOwnAuthorLabelAttribute(): ?string
     {
-        return $this->author_id && ! $this->has_other_authors ? ($this->author?->name ?? $this->author_name) : $this->author_name;
+        return $this->author_id && ! $this->has_other_authors ? ($this->author?->tr('name') ?? $this->author_name) : $this->author_name;
     }
 
     /** The linked author a page shows: the work's own, or for a part with no author that of its whole (step 14.308) */

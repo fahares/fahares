@@ -41,14 +41,14 @@
             <a href="{{ route('search', ['type' => 'authors']) }}" class="hover:text-cinnabar">{{ __('پدیدآوران') }}</a>
         @endif
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">{{ $person->name }}</span>
+        <span class="text-ink font-semibold">{{ $person->tr('name') }}</span>
     </nav>
 
     <!-- PERSON HEADER -->
     <header class="text-center grid justify-items-center gap-2 pb-6">
         <p class="text-xs font-bold text-cinnabar">{{ __('شناسنامۀ شخص') }}</p>
         <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">
-            <x-suggest.centered name="name">{{ $person->name }}</x-suggest.centered>
+            <x-suggest.centered name="name">{{ $person->tr('name') }}</x-suggest.centered>
         </h1>
         @if($person->life_span)
             <p class="text-base text-muted">{{ $person->life_span }}</p>
@@ -61,7 +61,7 @@
             {{-- Each other name with its transliteration and its own edit button; the last button adds a name (step 14.299) --}}
             @foreach($person->aliasItems() as $alias)
                 <span class="inline-flex items-center gap-1">
-                    <x-ui.chip>{{ $alias['name'] }}@if($alias['transliteration']) <span class="text-[11px] text-muted" dir="ltr">({{ $alias['transliteration'] }})</span>@endif</x-ui.chip>
+                    <x-ui.chip>{{ $person->trAlias($alias['name']) }}@if($alias['transliteration']) <span class="text-[11px] text-muted" dir="ltr">({{ $alias['transliteration'] }})</span>@endif</x-ui.chip>
                     <x-suggest.field :name="\App\Suggestions\SuggestionRegistry::aliasName($alias['name'])" />
                 </span>
             @endforeach
@@ -425,5 +425,5 @@
 
 @push('structured_data')
 <x-seo.json-ld :data="\App\Support\Seo::personSchema($person)" />
-<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs([[$person->name, null]])" />
+<x-seo.json-ld :data="\App\Support\Seo::breadcrumbs([[$person->tr('name'), null]])" />
 @endpush
