@@ -18430,12 +18430,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **migration** `2026_12_11_100001_add_links_to_sources`: ستون را می‌افزاید و برای `fihrist` و `vhmml`، اگر `links` تهی باشد، یک پیوند `website` می‌نویسد.
 - **ترجمه:** «وبگاه منبع» ← «موقع المصدر» در `lang/ar.json`.
 
-### گام ۱۴.۶۴۷: vHMML مالی، شش کتابخانه
-- **کتابخانه‌ها:** repositories 265، 1023، 1022، 1285، 1272 و 1245، یعنی `bensaid`، `mouaz`، `anouwaye`، `abdourahamane`، `mahamane` و `aqib`. همه در پایان `LIBRARIES` و `order` آمدند، با `SCOPE` برابر `mali-1`.
-- **شمارها:** ۵٬۳۳۷ نسخه. آثار از ۹۳٬۷۱۹ به ۹۳٬۹۴۳ و کتابخانه‌ها از ۴۶۴ به ۴۷۰ رسید.
-- **`mali_manual.py`:** اکنون نسخه‌های زیر اثر موجود را هم می‌بیند. قاعده‌ای با اثر `new` پیوند نادرست را می‌شکند. نسخه‌ای که علمی و بانویسنده نیست، با این کار از مرحله بیرون می‌رود.
-- **قاعده‌های تازه در `mali-rules.tsv`:** دیوان‌های نابغه، زهیر، کعب بن زهیر و خنساء. «صغری الصغری» و «الحفیدة»، «اصول الدین»، «کتاب فی التوحید» سنوسی، «المقصور و الممدود» ابن مالک، «شفاء الاسقام»، «التصریف الزهری»، «سراج الدین» و «جمع الجوامع فی النحو».
-- **تولید:** پس از `haidara`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{bensaid,mouaz,anouwaye,abdourahamane,mahamane,aqib}.json`
 ### گام ۱۴.۶۴۶: زبان عضو، ایمیل‌ها و اعلان‌ها، کانال تلگرام هر زبان
 
 - **ستون:** مهاجرت `2026_12_12_110001_add_locale_to_users` ستون تهی‌پذیر `users.locale` را می‌افزاید. `RegisterController` زبان صفحه را می‌نویسد، ثبت‌نام با گوگل کوکی گزینش زبان را، و `SetLocale` هر بار که کوکی گزینش (`LocaleGuess::chosen`) با ستون فرق کند آن را بی دست زدن به `updated_at` و ناظرها به‌روز می‌کند.
@@ -18448,6 +18442,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون‌ها:** `MemberLanguageTest` (۸ آزمون)؛ اجرای پالایه‌شدۀ زیرعامل روی آزمون‌های اعلان و پیام ۱۵۲ آزمون سبز.
 - **انتشار:** فقط مهاجرت (یک ستون تهی‌پذیر روی `users`)؛ فرمان داده‌ای ندارد.
 
+### گام ۱۴.۶۴۷: vHMML مالی، شش کتابخانه
+- **کتابخانه‌ها:** repositories 265، 1023، 1022، 1285، 1272 و 1245، یعنی `bensaid`، `mouaz`، `anouwaye`، `abdourahamane`، `mahamane` و `aqib`. همه در پایان `LIBRARIES` و `order` آمدند، با `SCOPE` برابر `mali-1`.
+- **شمارها:** ۵٬۳۳۷ نسخه. آثار از ۹۳٬۷۱۹ به ۹۳٬۹۴۳ و کتابخانه‌ها از ۴۶۴ به ۴۷۰ رسید.
+- **`mali_manual.py`:** اکنون نسخه‌های زیر اثر موجود را هم می‌بیند. قاعده‌ای با اثر `new` پیوند نادرست را می‌شکند. نسخه‌ای که علمی و بانویسنده نیست، با این کار از مرحله بیرون می‌رود.
+- **قاعده‌های تازه در `mali-rules.tsv`:** دیوان‌های نابغه، زهیر، کعب بن زهیر و خنساء. «صغری الصغری» و «الحفیدة»، «اصول الدین»، «کتاب فی التوحید» سنوسی، «المقصور و الممدود» ابن مالک، «شفاء الاسقام»، «التصریف الزهری»، «سراج الدین» و «جمع الجوامع فی النحو».
+- **تولید:** پس از `haidara`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{bensaid,mouaz,anouwaye,abdourahamane,mahamane,aqib}.json`
+
 ### گام ۱۴.۶۴۸: پیام‌های اعضا، بستۀ دوم
 
 - **مهمان:** `FeedbackController` زبان صفحه را در `payload.locale` می‌گذارد (برای زبان پیش‌فرض چیزی نمی‌نویسد؛ مهاجرت ندارد). `SuggestionNotifier::reviewed` ایمیل مهمان را با `->locale()` همان زبان می‌فرستد، اگر در `Locales::publicCodes()` باشد.
@@ -18457,4 +18458,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ترجمه:** ۱۰ کلید تازه در `lang/ar.json`.
 - **آزمون‌ها:** چهار آزمون تازه در `MemberLanguageTest` (اکنون ۱۲).
 - **انتشار:** مهاجرت و فرمان داده‌ای ندارد.
-
