@@ -18423,3 +18423,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`sources.links`:** ستون JSON، با cast آرایه. `ExternalLinks::KINDS[Source::class]` شامل `website` («وبگاه منبع») و `other` است. `Admin\SourceController::update` ردیف‌ها را مثل کتابخانه پاک‌سازی و اعتبارسنجی می‌کند، و تنها وقتی فرم `links_sent` فرستاده باشد ستون را می‌نویسد. صفحۀ منبع `<x-external-links>` را زیر سطر پدیدآورنده نمایش می‌دهد. حالت ویرایش درجا برای منبع نیست، پس `editor` ندارد.
 - **migration** `2026_12_11_100001_add_links_to_sources`: ستون را می‌افزاید و برای `fihrist` و `vhmml`، اگر `links` تهی باشد، یک پیوند `website` می‌نویسد.
 - **ترجمه:** «وبگاه منبع» ← «موقع المصدر» در `lang/ar.json`.
+
+### گام ۱۴.۶۴۷: vHMML مالی، شش کتابخانه
+- **کتابخانه‌ها:** repositories 265، 1023، 1022، 1285، 1272 و 1245، یعنی `bensaid`، `mouaz`، `anouwaye`، `abdourahamane`، `mahamane` و `aqib`. همه در پایان `LIBRARIES` و `order` آمدند، با `SCOPE` برابر `mali-1`.
+- **شمارها:** ۵٬۳۳۷ نسخه. آثار از ۹۳٬۷۱۹ به ۹۳٬۹۴۳ و کتابخانه‌ها از ۴۶۴ به ۴۷۰ رسید.
+- **`mali_manual.py`:** اکنون نسخه‌های زیر اثر موجود را هم می‌بیند. قاعده‌ای با اثر `new` پیوند نادرست را می‌شکند. نسخه‌ای که علمی و بانویسنده نیست، با این کار از مرحله بیرون می‌رود.
+- **قاعده‌های تازه در `mali-rules.tsv`:** دیوان‌های نابغه، زهیر، کعب بن زهیر و خنساء. «صغری الصغری» و «الحفیدة»، «اصول الدین»، «کتاب فی التوحید» سنوسی، «المقصور و الممدود» ابن مالک، «شفاء الاسقام»، «التصریف الزهری»، «سراج الدین» و «جمع الجوامع فی النحو».
+- **تولید:** پس از `haidara`، به ترتیب: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-{bensaid,mouaz,anouwaye,abdourahamane,mahamane,aqib}.json`
