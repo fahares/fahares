@@ -18471,6 +18471,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمارها:** ۱٬۴۰۸ نسخه. آثار از ۹۳٬۹۸۸ به ۹۳٬۹۹۸ و کتابخانه‌ها به ۴۸۴ رسید.
 - **تولید:** پس از `zeyane`، به همین ترتیب.
 
+- **اجرای تولید (۲۰ آذر ۱۴۰۵):** `scripts/dev/prod-run heuristic-dhawan -- 'cd /app && php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-<name>.json …'`
+  - **ترتیب:** ۲۲ پرونده از `essayouti` تا `moumine`، هر یک با dry run پیش از آن.
+  - **پشتیبان:** `~/backups/before_step14_640_vhmml_mali_20261211_0909.sql.gz` روی `fahares-server`، به حجم ۴۸۲٬۱۸۵٬۷۵۹ بایت.
+    - md5: `6b7d282340023b75bd115aa26f0ee375`
+    - بررسی‌ها: `gzip -t` درست، «Database: default»، «Dump completed» و ۹۵ جدول.
+  - **زمان:** ممه حیدره ۰۹:۱۸ تا حدود ۰۹:۵۵ طول کشید، تند‌تر از برآورد دو ساعته. کل اجرا ۰۹:۱۳ تا ۱۱:۰۵ بود.
+  - **بررسی:** `--dry-run` دوباره برای `essayouti`، `haidara` و `moumine` «0 copies made» داد. `Work` ۹۳٬۹۹۸، `Library` ۴۸۴ و `Manuscript` ۳۷۹٬۴۴۹ است.
+  - **نگه‌داشتن استقرار:** در طول اجرا `~/.fahares/release-hold` استقرار را نگه داشت.
+
 ### گام ۱۴.۶۵۱: vHMML مالی، ۲۲ کتابخانۀ کوچک‌تر
 - **کتابخانه‌ها:** repositories 1299، 1290، 1298، 1295، 1287، 1284، 1291، 1296، 1283، 1270، 1526، 1286، 1277، 1282، 1271، 1407، 1456، 1391، 1499، 1506، 1476 و 1482.
   - نام‌های کوتاه: `cisse`، `daoud`، `mody`، `oumar`، `almoustapha`، `abass`، `aldjoumatt`، `ahmadoucisse`، `igoumo`، `fondo`، `yaro`، `arawani`، `boulker`، `rachid`، `tayyeb`، `diallo`، `niafo`، `sambani`، `kondetraore`، `abdtraore`، `seignon` و `tawaty`.
