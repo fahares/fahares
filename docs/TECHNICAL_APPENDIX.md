@@ -18377,8 +18377,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دامنه:** `SCOPE = {'essayouti': 'mali-1'}` و `in_mali_1(row, d)` در `tools/build_import.py`.
   - نسخۀ «existing» می‌آید، مگر آنکه genre آن `Qurʼans` باشد یا به مصحف سایت (`al-quran-ul-karim-*`) برود.
   - نسخۀ تازه فقط وقتی می‌آید که یکی از genreهای `LEARNED` را داشته باشد و `author_latin` آن نه خالی باشد و نه `NO_NAME`.
-- **کتابخانه:** repository 1011، `essayouti`، `ml-timbuktu-imam-essayouti`، در پایان `LIBRARIES` و `order`. ۱۰۷ تصمیم دارد و هیچ عنوان لاتینی.
-  - شمارها: ۱٬۰۲۹ نسخه (۵۲۸ زیر آثار موجود)، ۲۱۳ اثر تازه. آثار از ۹۲٬۶۷۱ به ۹۲٬۸۸۴ و کتابخانه‌ها به ۴۶۳ رسید.
+- **کتابخانه:** repository 1011، `essayouti`، `ml-timbuktu-imam-essayouti`، در پایان `LIBRARIES` و `order`. هیچ عنوان لاتینی ندارد.
+  - شمارها (پس از گام ۱۴.۶۴۳): ۹۹۵ نسخه (۵۳۹ زیر آثار موجود)، ۲۱۰ اثر تازه و ۱۵۲ تصمیم. آثار از ۹۲٬۶۷۱ به ۹۲٬۸۸۱ و کتابخانه‌ها به ۴۶۳ رسید.
+  - پرونده‌ای که با commit `8374b21f` منتشر شد، نخستین ساخت بود (۱٬۰۲۹ نسخه). در تولید وارد نشد.
 - **بار تولید:**
   - شمارها اکنون: نسخه‌ها ۳۶۲٬۷۷۵، `works_index` ۹۲٬۶۷۱، `source_items_index` ۳۴۸٬۱۸۸، `people_index` ۶۶٬۷۹۹. پایگاه Meilisearch ۱۰٬۱۹۷ مگابایت است.
   - کانتینر: حافظۀ در دسترس ۱۰٬۵ گیگابایت، دیسک ۲۳۵ گیگابایت آزاد.
@@ -18394,3 +18395,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نقشۀ سایت:** مسیر `sitemap.locale-chunk` (`/sitemap-{locale}-{static|works}-{page}.xml`)؛ کلید کش‌ها پسوند زبان‌های عمومی دیگر را می‌گیرند (`_ar`)، و بی آن‌ها همان کلیدهای پیشین‌اند. نقشۀ آثار فارسی برای هر اثر با یک `EXISTS` می‌فهمد همتای عربی نمایه‌پذیر دارد یا نه.
 - **آمار بازدید:** عضو ششم برچسب امضاشده زبان صفحه است؛ برچسب پنج‌عضوی پیش از انتشار هنوز پذیرفته می‌شود (زبان پیش‌فرض). سطر JSONL عضو نهم گرفت و سطرهای کهنه هنوز بار می‌شوند. `dayRows` ردۀ `_locale` می‌سازد؛ روزهای پیش‌تر بازپر نمی‌شوند.
 - **آزمون‌ها:** `LocaleReleaseTest` (۱۰)، `VisitStatsTest` (۳ تازه)، و در `LocaleRoutesTest` اثر آزمایشی زبان عربی گرفت تا صفحۀ عربی‌اش canonical داشته باشد.
+
+### گام ۱۴.۶۴۳: vHMML مالی، ممه حیدره و قاعده‌های تطبیق
+- **دامنه:** در `in_mali_1` نسخۀ «existing» که علمی و بانویسنده نیست، با روش `title_only` یا `title_site_no_author` دیگر نمی‌آید.
+- **ابزارهای تازه در `tools/`:**
+  - `mali_manual.py <name> <json> mali-rules.tsv`: تصمیم برای نسخه‌های تازه با قاعدۀ «عنوان regex، واژۀ نویسنده، اثر، دلیل».
+  - `mali_nearpick.py <name> <json>`: تطبیق نزدیک با نویسندۀ هم‌واژه، همانندی ≥ ۰٫۹ و عنوان غیرعام، از `<name>-near.tsv`.
+  - `mali_stable.py <overrides> site-vhmml-records.tsv`: آخرین تصمیم هر نسخه را نگه می‌دارد، و اثری را که یک ورود مالی ساخته با یکی از نسخه‌هایش (`copy:ml-…|<shelfmark>`) نام می‌برد، چون شناسۀ آن با ورود دوباره در کپی محلی عوض می‌شود.
+- **کتابخانه:** repository 158، `haidara`، `ml-timbuktu-mamma-haidara`. ۸۴۷ تصمیم دارد و ۵ عنوان لاتین.
+  - شمارها: ۶٬۸۴۳ نسخه (۵٬۵۱۷ زیر آثار موجود)، ۸۳۸ اثر تازه. آثار از ۹۲٬۸۸۱ به ۹۳٬۷۱۹ و کتابخانه‌ها به ۴۶۴ رسید.
+- **تولید:** پس از `essayouti`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-haidara.json`
