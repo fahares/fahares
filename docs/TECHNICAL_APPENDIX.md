@@ -18372,3 +18372,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای تولید (۲۰ آذر ۱۴۰۵، `anvar` تا `gulbenkian`):** پشتیبان `~/backups/before_step14_633_vhmml_20261211_0155.sql.gz` روی fahares-server است: ۴۸۰٬۵۷۳٬۳۵۵ بایت، md5 `2adfe3879a426b9eae5ce62f78cb4d32`، با ۹۵ جدول و «Dump completed».
   - پرونده‌ها از ۰۱:۵۸ تا ۰۲:۱۶ وارد شدند. `prod-run` دو بار با «an artisan run without the lock is still going» (`fahares:flush-page-views`) ایستاد. اجرای خشک نشان داد که چیزی نیمه‌کاره نمانده بود.
   - شمارها: آثار ۹۲٬۶۷۱ و کتابخانه‌ها ۴۶۲.
+
+### گام ۱۴.۶۴۰: vHMML مالی، مرحلۀ یکم، امام السیوطی
+- **دامنه:** `SCOPE = {'essayouti': 'mali-1'}` و `in_mali_1(row, d)` در `tools/build_import.py`.
+  - نسخۀ «existing» می‌آید، مگر آنکه genre آن `Qurʼans` باشد یا به مصحف سایت (`al-quran-ul-karim-*`) برود.
+  - نسخۀ تازه فقط وقتی می‌آید که یکی از genreهای `LEARNED` را داشته باشد و `author_latin` آن نه خالی باشد و نه `NO_NAME`.
+- **کتابخانه:** repository 1011، `essayouti`، `ml-timbuktu-imam-essayouti`، در پایان `LIBRARIES` و `order`. ۱۰۷ تصمیم دارد و هیچ عنوان لاتینی.
+  - شمارها: ۱٬۰۲۹ نسخه (۵۲۸ زیر آثار موجود)، ۲۱۳ اثر تازه. آثار از ۹۲٬۶۷۱ به ۹۲٬۸۸۴ و کتابخانه‌ها به ۴۶۳ رسید.
+- **بار تولید:**
+  - شمارها اکنون: نسخه‌ها ۳۶۲٬۷۷۵، `works_index` ۹۲٬۶۷۱، `source_items_index` ۳۴۸٬۱۸۸، `people_index` ۶۶٬۷۹۹. پایگاه Meilisearch ۱۰٬۱۹۷ مگابایت است.
+  - کانتینر: حافظۀ در دسترس ۱۰٬۵ گیگابایت، دیسک ۲۳۵ گیگابایت آزاد.
+- **تولید:** `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-essayouti.json`
