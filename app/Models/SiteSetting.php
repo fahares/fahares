@@ -19,7 +19,7 @@ class SiteSetting extends Model
         'home.catalogers_title' => 'فهرست‌نگاران',
         'home.slide_interval' => '7',
         'mail.subtitle' => 'پایگاه جامع نسخه‌های خطی',
-        'mail.salutation' => 'فهارس، فهرستگان نسخ خطی ایران',
+        'mail.salutation' => 'فهارس، فهرستگان نسخ خطی جهان اسلام',
         'mail.footer' => 'این ایمیل را سامانۀ فهارس فرستاده است.',
         'mail.show_logo' => '1',
         'telegram.channel' => '@fahares_net',

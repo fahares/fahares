@@ -128,4 +128,24 @@ class ArabicEditorialCommandTest extends TestCase
             ->expectsOutputToContain('changed page about: the Persian body')
             ->assertSuccessful();
     }
+
+    public function test_a_listed_phrase_of_the_persian_text_is_corrected_once(): void
+    {
+        [$page] = $this->seedContent();
+        $data = json_decode(file_get_contents($this->file), true);
+        $data['pages']['about']['fa_replace'] = [['متن فارسی', 'متن درست']];
+        $data['pages']['about']['fa_sha1'] = sha1('متن درست');
+        $this->data($data);
+
+        $this->artisan('editorial:arabic', ['--file' => $this->file])->expectsOutputToContain('changed since: 0')->assertSuccessful();
+        $this->assertSame('متن فارسی', $page->fresh()->body);
+
+        $this->artisan('editorial:arabic', ['--file' => $this->file, '--write' => true])->assertSuccessful();
+        $this->assertSame('متن درست', $page->fresh()->body);
+
+        $this->artisan('editorial:arabic', ['--file' => $this->file, '--write' => true])
+            ->expectsOutputToContain('written: 0')
+            ->assertSuccessful();
+        $this->assertSame('متن درست', $page->fresh()->body);
+    }
 }
