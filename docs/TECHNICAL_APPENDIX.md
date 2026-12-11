@@ -18505,6 +18505,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نام‌های کوتاه: `hercegovina` تا `melki`.
 - **شمارها:** ۲٬۳۱۷ نسخه. آثار از ۹۴٬۰۱۴ به ۹۴٬۷۵۴ و کتابخانه‌ها از ۵۰۶ به ۵۴۰ رسید.
 - **تولید:** پس از `tawaty`، به ترتیب build.sh.
+
 ### گام ۱۴.۶۵۳: حرف جرّ چسبان پیش از نام در ترجمۀ عربی
 
 - کلیدهای بازنویسی‌شده در `lang/ar.json`: «از :author»، «:title اثر :author»، «:title، اثر :author»، سه جملۀ `InsightsNotes` با «:title» از :author، دو جملۀ سال‌های حکومت (`:first`، `:second`)، «در یکی شدن دو معرفی :self، :kept»، «متن کامل :place» و «منطبق بر :heading اثر …».
