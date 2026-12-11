@@ -79,6 +79,8 @@ class Source extends Model
             'rank' => 'integer',
             'volumes_count' => 'integer',
             'metadata' => 'array',
+            // its external links, such as an online catalogue's website (step 14.644, App\Support\ExternalLinks)
+            'links' => 'array',
             // who sees it always, whatever its visibility (step 14.426, App\Support\SourceVisibility)
             'audience' => 'array',
         ];
