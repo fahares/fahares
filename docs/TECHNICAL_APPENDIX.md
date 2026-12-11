@@ -18465,3 +18465,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`tools/mali_uni.py <name> <json> <earlier jsons>`:** نسخۀ تازه‌ای که عنوان یکسان vHMML دارد، زیر اثری می‌رود که دست‌کم دو سوم نسخه‌های کتابخانه‌های پیشین مالی با همان کلید زیر آن‌اند.
 - **قلم بی‌عنوان:** قلمی که در vHMML نه عنوان دارد و نه عنوان یکسان، تصمیم `skip` می‌گیرد.
 - **تولید:** پس از `aqib`، به ترتیب: `vhmml-{wangari,massoud,boularaf,almatar,ahmadbaba,zeyane}.json`
+
+### گام ۱۴.۶۵۰: vHMML مالی، هشت کتابخانه
+- **کتابخانه‌ها:** repositories 1273، 1279، 1288، 1281، 1294، 1278، 1292 و 1289، یعنی `saloum`، `hassane`، `hassay`، `ousmane`، `sidaly`، `hamma`، `alhanafi` و `moumine`.
+- **شمارها:** ۱٬۴۰۸ نسخه. آثار از ۹۳٬۹۸۸ به ۹۳٬۹۹۸ و کتابخانه‌ها به ۴۸۴ رسید.
+- **تولید:** پس از `zeyane`، به همین ترتیب.
