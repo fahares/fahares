@@ -50,6 +50,16 @@ class FieldSuggestion extends Model
         });
     }
 
+    /**
+     * Without the corrections of a name's form in another language (LocalForms, step 14.657): such a one changed
+     * nothing a page of this language shows, and is listed on the pages of its own language.
+     */
+    public function scopeOfThisLanguage($query)
+    {
+        return $query->where(fn ($q) => $q->whereNull('locale')->orWhere('locale', app()->getLocale())
+            ->orWhereRaw("JSON_VALUE(resolution, '$.forms[0]') IS NULL"));
+    }
+
     protected function casts(): array
     {
         return [

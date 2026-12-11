@@ -635,6 +635,7 @@ export default (config) => ({
         const body = new FormData();
         body.append('type', this.config.type);
         body.append('id', this.config.id);
+        if (this.config.locale) body.append('locale', this.config.locale);
         body.append('field_name', this.field.name);
         body.append('suggested_value', this.value);
         if (this.field.pair) body.append('pair_value', this.pairValue);

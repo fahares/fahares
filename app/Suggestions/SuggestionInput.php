@@ -53,10 +53,13 @@ final class SuggestionInput
 
     /**
      * The columns of a field correction, a relation or a general suggestion about $record: kind, field_name,
-     * current_value, suggested_value, rationale_citation and payload.
+     * locale, current_value, suggested_value, rationale_citation and payload.
      */
-    public static function columns(Request $request, Model $record, array $validated): array
+    public static function columns(Request $request, Model $record, array $validated, ?string $locale = null): array
     {
+        // the language of the page the suggestion is written on; its submitter's later edit keeps it
+        $locale ??= app()->getLocale();
+        $locale = $locale === config('locales.default') ? null : $locale;
         $field = null;
         if ($validated['kind'] === 'field') {
             // an address field must be one of this record's own: its reference, or a page its bibliography cites
@@ -83,10 +86,19 @@ final class SuggestionInput
             $payload += ['pair' => trim((string) ($validated['pair_value'] ?? '')), 'pair_current' => (string) SuggestionRegistry::pairCurrent($record, $field)];
         }
 
+        // a name with a form of its own in each language (LocalForms): the suggestion is about the form its page shows,
+        // and the other language's form then is kept for the reviewer
+        $current = $field ? SuggestionRegistry::currentValue($record, $field) : null;
+        if ($field && LocalForms::applies($record, $field, $locale)) {
+            $payload['other_current'] = (string) $current;
+            $current = LocalForms::current($record, $field, $locale);
+        }
+
         return [
             'kind' => $validated['kind'],
+            'locale' => $locale,
             'field_name' => $field['name'] ?? $relation['key'] ?? null,
-            'current_value' => $field ? SuggestionRegistry::currentValue($record, $field) : null,
+            'current_value' => $current,
             // A relation needs no extra text; its label stands in when the submitter adds none
             'suggested_value' => $field ? $fieldValue : (trim($validated['suggested_value'] ?? '') ?: $relation['label']),
             'rationale_citation' => $validated['rationale_citation'] ?? null,

@@ -141,7 +141,9 @@ class SuggestionController extends Controller
             $records = collect();
         } elseif ($type === 'library') {
             // Libraries are not in the search index; a few hundred rows, matched by name or city
-            $records = $class::where(fn ($w) => $w->where('name', 'like', "%{$q}%")->orWhere('full_name', 'like', "%{$q}%")->orWhere('aliases', 'like', "%{$q}%")->orWhere('city', 'like', "%{$q}%"))
+            // ...or by its name in another language, written in the panel (step 14.657)
+            $named = \App\Models\Translation::where('translatable_type', $class)->where('value', 'like', "%{$q}%")->pluck('translatable_id');
+            $records = $class::where(fn ($w) => $w->where('name', 'like', "%{$q}%")->orWhere('full_name', 'like', "%{$q}%")->orWhere('aliases', 'like', "%{$q}%")->orWhere('city', 'like', "%{$q}%")->orWhereIn('id', $named))
                 ->orderByDesc('manuscripts_count')->limit(10)->get();
         } else {
             try {
@@ -171,7 +173,8 @@ class SuggestionController extends Controller
 
         return response()->json($people->map(fn (Person $p) => [
             'id' => $p->id,
-            'name' => $p->name,
+            // in the page's language, as the person's own page writes it
+            'name' => $p->tr('name'),
             'years' => self::lifeYears($p),
             'manuscripts_count' => (int) $p->manuscripts_count,
             'works_count' => (int) $p->works_count,

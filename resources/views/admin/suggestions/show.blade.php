@@ -178,6 +178,24 @@
                         <span class="text-muted">(اکنون: <span dir="ltr">{{ ($payload['pair_current'] ?? '') !== '' ? $payload['pair_current'] : '—' }}</span>)</span></p>
                 @endif
 
+                @if($kind === 'field' && $suggestion->locale && $suggestion->locale !== config('locales.default'))
+                    {{-- written on a page of another language (step 14.657, docs/plans/i18n-suggestions.md) --}}
+                    @php
+                        $languageName = config("locales.supported.{$suggestion->locale}.name", $suggestion->locale);
+                        $ownForm = $field && $suggestion->suggestable && \App\Suggestions\LocalForms::applies($suggestion->suggestable, $field, $suggestion->locale);
+                    @endphp
+                    <div class="p-3 border border-line bg-paper text-[13px] leading-7 text-ink" data-locale-note>
+                        <b>نوشته در صفحۀ {{ $languageName }}.</b>
+                        @if($ownForm)
+                            این پیشنهاد دربارۀ صورت {{ $languageName }} این نام است. تأیید آن فقط همان صورت را عوض می‌کند و صورت فارسی
+                            («{{ SuggestionRegistry::currentValue($suggestion->suggestable, $field) ?? '—' }}») دست نمی‌خورد.
+                            اگر صورت فارسی هم باید عوض شود، آن را جدا در صفحۀ فارسی رکورد ویرایش کنید.
+                        @else
+                            مقدار پیشنهادی شاید به {{ $languageName }} نوشته شده باشد؛ «مقدار نهایی» باید به زبان خودِ این فیلد باشد.
+                        @endif
+                    </div>
+                @endif
+
                 @if($voteQueue)
                     {{-- a vote has no value of its own to compare: the sentence above says it all --}}
                 @elseif($diff)

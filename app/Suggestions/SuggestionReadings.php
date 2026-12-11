@@ -25,6 +25,7 @@ class SuggestionReadings
             ->where('suggestable_id', $record->getKey())
             ->where('kind', 'field')
             ->where('status', 'approved')
+            ->ofThisLanguage()
             ->whereNotNull('standing')
             ->with('supersededBy')
             ->orderBy('reviewed_at')->orderBy('id')

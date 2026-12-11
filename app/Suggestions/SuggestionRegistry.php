@@ -466,7 +466,8 @@ class SuggestionRegistry
                 'url' => route('works.show', $record),
             ],
             'person' => [
-                'label' => $record->name,
+                // a person's and a library's name in the page's language (step 14.657); the panel's pages are Persian
+                'label' => $record->tr('name'),
                 'sub' => implode(' · ', array_filter([
                     \App\Http\Controllers\SuggestionController::lifeYears($record),
                     $record->works_count ? trans_choice(':count اثر', $record->works_count, ['count' => \App\Support\Num::num($record->works_count)]) : null,
@@ -474,7 +475,7 @@ class SuggestionRegistry
                 ])),
                 'url' => route('people.show', $record),
             ],
-            'library' => ['label' => $record->name, 'sub' => $record->city, 'url' => route('libraries.show', $record)],
+            'library' => ['label' => $record->tr('name'), 'sub' => \App\Support\Vocab::term($record->city), 'url' => route('libraries.show', $record)],
             'source' => ['label' => $record->title, 'sub' => implode(' · ', array_filter([isset(Source::KIND_LABELS[$record->kind]) ? __(Source::KIND_LABELS[$record->kind]) : null, $record->compiler])), 'url' => $record->code ? route('sources.show', $record->code) : route('sources.index')],
             default => ['label' => '#' . $record->getKey(), 'sub' => null, 'url' => null],
         } + ['id' => $record->getKey()];

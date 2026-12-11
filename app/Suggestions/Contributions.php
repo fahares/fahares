@@ -46,6 +46,7 @@ class Contributions
     {
         return FieldSuggestion::query()
             ->where('status', 'approved')
+            ->ofThisLanguage()
             ->whereNotNull('suggestable_type')
             ->where(fn ($q) => $q->whereIn('kind', array_keys(self::KINDS))
                 ->orWhere(fn ($g) => $g->where('kind', 'general')->whereNotNull('public_note')->where('public_note', '!=', '')));
