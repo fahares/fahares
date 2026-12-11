@@ -25,7 +25,10 @@ final class Check
         if (preg_match('/[^\p{Arabic}\s،\-]|[0-9۰-۹٠-٩]/u', $arabic)) {
             return 'not a name';
         }
-        if (mb_substr_count($persian, '،') !== mb_substr_count($arabic, '،')) {
+        if (preg_match('/(^|\s)(در|از|براي|يا|كه|نيز|به)(\s|$)/u', $arabic)) {
+            return 'persian word'; // a Persian sentence in Arabic letters is not an Arabic name
+        }
+        if (mb_substr_count($persian, '،') < mb_substr_count($arabic, '،')) {
             return 'commas';
         }
         $likeness = self::likeness($persian, $arabic);
@@ -35,9 +38,15 @@ final class Check
 
     public static function likeness(string $persian, string $arabic): float
     {
-        similar_text(self::skeleton($persian), self::skeleton($arabic), $percent);
+        // A note in the Persian name («(فرزند مؤلف)», «برای …», a date) is rightly dropped from the Arabic one
+        $bare = preg_replace(['/\([^)]*\)|\[[^\]]*\]|«[^»]*»/u', '/\s(برای|جهت|ساکن|تا حدود|از توابع|از محال)\s.*$/u', '/[0-9۰-۹٠-٩؟?]+\S*/u'], ' ', $persian);
+        $best = 0.0;
+        foreach (array_unique([$persian, $bare]) as $form) {
+            similar_text(self::skeleton($form), self::skeleton($arabic), $percent);
+            $best = max($best, $percent);
+        }
 
-        return $percent;
+        return $best;
     }
 
     /** The letters both spellings share: no article, no spaces, the Persian letters as their Arabic stand-ins. */

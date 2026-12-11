@@ -53,7 +53,10 @@ class ArabicNameDraftsTest extends TestCase
         $this->assertNull(Check::refusal('واعظ قزوینی، محمد شفیع', 'الواعظ القزويني، محمد شفيع'));
         $this->assertNotNull(Check::refusal('مجلسی، محمد باقر', 'الطوسي، محمد بن الحسن'));
         $this->assertNotNull(Check::refusal('مجلسی، محمد باقر', 'المجلسی، محمد باقر'));
-        $this->assertNotNull(Check::refusal('مجلسی، محمد باقر', 'المجلسي محمد باقر'));
+        $this->assertNotNull(Check::refusal('مجلسی محمد باقر', 'المجلسي، محمد باقر'));
+        // a note in the Persian name is dropped from the Arabic one
+        $this->assertNull(Check::refusal('مرتضی غروی آشتیانی (فرزند مؤلف)', 'مرتضى الغروي الآشتياني'));
+        $this->assertNull(Check::refusal('احمد شاملو برای محمد ولی میرزا', 'أحمد شاملو'));
         $this->assertNotNull(Check::refusal('مجلسی، محمد باقر', ''));
     }
 
