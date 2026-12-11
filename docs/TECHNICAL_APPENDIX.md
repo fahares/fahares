@@ -18621,3 +18621,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `database/data/catalogue_enrichment/vhmml.jsonl.gz` از نو ساخته شد؛ ۳٬۸۹۲ سطر عوض شد.
 - **تست:** `EnrichCatalogueCopiesTest::test_a_web_address_and_a_printed_page_the_site_holds_are_links`.
 - **تولید:** `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz`، اول با `--dry-run`. باید «copies: 3892» بگوید.
+
+### گام ۱۴.۶۶۳: آزمایش ترجمۀ ماشینی فارسی به عربی
+
+- **نمونه‌ها:** از `fahares_prod` محلی. آزمایش اول: ۳۰ `works.description` و ۲۰ نسخه (`editorial_notes`، `residual_notes`، `ownership_and_seals`، `provenance` در `manuscripts.metadata`)، ۶۷ قطعه، ۱۷٬۹۲۳ نویسه. آزمایش دوم: ۲۰۰ `works.description` با `char_length >= 40`، `order by rand(4217)`، با `primary_title` و `author_name`؛ ۸۸٬۰۱۲ نویسه.
+- **فراخوانی:** `ant messages create` با ورود خود `ant` (پروفایل `fahares`)؛ کلیدی خوانده یا نوشته نشد. `output_config: {effort: low, format: json_schema}`.
+- **آزمایش اول، هر مورد یک درخواست (دلار برای هر میلیون نویسۀ فارسی، قیمت عادی):**
+
+  | مدل | ورودی | خروجی | هزینه | هر میلیون نویسه | پاسخ خراب | نقل بلندِ تغییرکرده |
+  |---|---|---|---|---|---|---|
+  | Haiku 5.5 | ۶۶٬۹۴۹ | ۲۶٬۹۲۴ | ۰٫۰۲ | ۱٫۱۲ | ۲ | ۷ از ۲۷ |
+  | Sonnet 5.5 | ۶۶٬۹۴۹ | ۱۲٬۵۲۵ | ۰٫۲۶ | ۱۴٫۴۶ | ۰ | ۱ از ۳۲ |
+  | Opus 5.5 | ۶۶٬۹۴۹ | ۱۲٬۵۳۷ | ۰٫۵۲ | ۲۸٫۹۳ | ۰ | ۱ از ۳۲ |
+
+- **آزمایش دوم (Opus 5.5):** ۳۱ درخواست، هر یک تا ۳٬۰۰۰ نویسه یا ۱۰ اثر، دستور ترجمه با `cache_control`. ورودی ۶۸٬۵۵۴، خواندن از کش ۶۲٬۸۹۹، خروجی ۶۰٬۹۴۰ توکن؛ ۱٫۵۱ دلار، ۱۷٫۱۱ دلار برای هر میلیون نویسه. خروجی حدود ۰٫۷ توکن برای هر نویسۀ فارسی.
+- **وارسی خودکار آزمایش دوم:** ۵۶ نقل بلند (۲۵ نویسه به بالا در «»): ۸ با ي/ك (عنوان، طبق دستور)، ۱ تغییرکرده. رقم در ۵ اثر فرق داشت (۳ عدد به حروف، ۲ در نقل). یک درخواست با `end_turn` و ۲۳ توکن خروجی خالی برگشت (۴ اثر)؛ دو تکرارش درست بود.
+- **پرونده‌ها:** `scripts/dev/mt-trial/run.py` (دستور ترجمه در `SYSTEM`) و `check.py`؛ با `MT_DIR=<پوشه>`، نمونه و خروجی بیرون از مخزن. ۲۰۰ نمونه با ترجمه در `docs/plans/i18n-machine-translation-samples.md`.
+- **برآورد:** ۱۶٫۳ میلیون نویسۀ `works.description` (۴۸٬۰۷۶ اثر، میانگین ۳۳۹) × ۱۷٫۱۱ ≈ ۲۸۰ دلار، با Batch حدود ۱۴۰. توضیح نسخه‌ها حدود ۳۰ میلیون نویسه، برآورد از ۳٬۰۰۰ سطر.
+
