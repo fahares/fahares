@@ -1,0 +1,156 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-djenne-sambani-bouare",
+  "name": "کتابخانۀ خاندان سامبانی بواره",
+  "city": "جنه",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان سامبانی بواره، جنه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 1",
+   "dimensions": "22.8×17.9سم",
+   "incipit_text": "الحمد لله الذی ابتدأ الإنسان بنعمته وصوره فی الأرح",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829872",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829872,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829872",
+    "shelfmark": "MS 1",
+    "project": "ELID BOUA01 00001",
+    "title": "al-Risālah",
+    "title_ns": "الرسالة",
+    "author": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+    "author_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/97053582",
+    "author_lc": "https://id.loc.gov/authorities/names/n82235929",
+    "uniform_title": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century. Risālah",
+    "uniform_title_key": "2091",
+    "uniform_title_viaf": "https://viaf.org/viaf/294730217",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84183747",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+      "name": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+      "viaf": "https://viaf.org/viaf/97053582",
+      "lc": "https://id.loc.gov/authorities/names/n82235929"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "الرسالة-فی-الفقه-علی-مذهب-الامام-مالک-101484",
+    "method": "override",
+    "via_record": "vhmml:135176"
+   }
+  },
+  {
+   "shelfmark": "MS 3",
+   "dimensions": "22×17سم",
+   "incipit_text": "باب نواقض الوضوء اعلم وفقک الله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829874",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829874,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829874",
+    "shelfmark": "MS 3",
+    "project": "ELID BOUA01 00003",
+    "title": "al-Muqaddimah al-ʻAshmāwīyah",
+    "title_ns": "المقدمة العشماوية",
+    "author": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century?",
+    "author_ns": "العشماوي، عبد الباري",
+    "author_viaf": "https://viaf.org/viaf/46609286",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90003993",
+    "uniform_title": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century? Muqaddimah al-ʻAshmāwīyah",
+    "uniform_title_key": "4565",
+    "uniform_title_viaf": "https://viaf.org/viaf/175559739",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2008043832",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "العشماوي، عبد الباري",
+      "name": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century?",
+      "viaf": "https://viaf.org/viaf/46609286",
+      "lc": "https://id.loc.gov/authorities/names/nr90003993"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "المقدمة-العشماویة-107687",
+    "method": "title_author",
+    "via_record": "vhmml:159009"
+   }
+  },
+  {
+   "shelfmark": "MS 130",
+   "dimensions": "11.6×17.7سم",
+   "incipit_text": "اللهم یا علی یا عظیم یا حلیم یا علیم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/829885",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 829885,
+    "url": "https://w3id.org/vhmml/readingRoom/view/829885",
+    "shelfmark": "MS 130",
+    "project": "ELID BOUA01 00130",
+    "title": "Ḥizb al-baḥr",
+    "title_ns": "حزب البحر",
+    "author": "Shādhilī, Abū al-Ḥasan ʻAlī ibn ʻAbd Allāh, approximately 1196-1258",
+    "author_ns": "الشاذلي، أبو الحسن علي بن عبد الله",
+    "author_viaf": "https://viaf.org/viaf/100384308",
+    "author_lc": "https://id.loc.gov/authorities/names/n89109481",
+    "uniform_title": "Shādhilī, Abū al-Ḥasan ʻAlī ibn ʻAbd Allāh, approximately 1196-1258. Ḥizb al-baḥr",
+    "uniform_title_key": "5849",
+    "uniform_title_viaf": "https://viaf.org/viaf/7448160667675903560006",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الشاذلي، أبو الحسن علي بن عبد الله",
+      "name": "Shādhilī, Abū al-Ḥasan ʻAlī ibn ʻAbd Allāh, approximately 1196-1258",
+      "viaf": "https://viaf.org/viaf/100384308",
+      "lc": "https://id.loc.gov/authorities/names/n89109481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Prayers"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "izb-ul-bar-v12-1720",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

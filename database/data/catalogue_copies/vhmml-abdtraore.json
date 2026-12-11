@@ -1,0 +1,163 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-djenne-abdrahamane-traore",
+  "name": "کتابخانۀ خاندان عبدالرحمن تراوره",
+  "city": "جنه",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان عبدالرحمن تراوره، جنه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 1",
+   "pages": 412,
+   "dimensions": "15.5×21.2سم",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831837",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831837,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831837",
+    "shelfmark": "MS 1",
+    "project": "ELID TRAO11 00001",
+    "title": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century. Risālah",
+    "title_ns": "الرسالة",
+    "alternate_titles": [
+     "Treatise on Mālikī law"
+    ],
+    "author": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+    "author_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/97053582",
+    "author_lc": "https://id.loc.gov/authorities/names/n82235929",
+    "uniform_title": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century. Risālah",
+    "uniform_title_key": "2091",
+    "uniform_title_viaf": "https://viaf.org/viaf/294730217",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84183747",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+      "name": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+      "viaf": "https://viaf.org/viaf/97053582",
+      "lc": "https://id.loc.gov/authorities/names/n82235929"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "الرسالة-فی-الفقه-علی-مذهب-الامام-مالک-101484",
+    "method": "override",
+    "via_record": "vhmml:135176"
+   }
+  },
+  {
+   "shelfmark": "MS 3",
+   "pages": 66,
+   "dimensions": "16.4×21.5سم",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831839",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831839,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831839",
+    "shelfmark": "MS 3",
+    "project": "ELID TRAO11 00003",
+    "title": "Irshād al-sālik ilá ashraf al-masālik",
+    "title_ns": "إرشاد السالك إلى أشرف المسالك",
+    "author": "Ibn ʻAskar, ʻAbd al-Raḥmān ibn Muḥammad, 1246 or 1247-1331 or 1332",
+    "author_ns": "ابن عسكر، عبد الرحمن بن محمد",
+    "author_viaf": "https://viaf.org/viaf/36781529",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92022846",
+    "uniform_title": "Ibn ʻAskar, ʻAbd al-Raḥmān ibn Muḥammad, 1246 or 1247-1331 or 1332. Irshād al-sālik ilá ashraf al-masālik",
+    "uniform_title_key": "4598",
+    "uniform_title_viaf": "https://viaf.org/viaf/1894162985477386300002",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن عسكر، عبد الرحمن بن محمد",
+      "name": "Ibn ʻAskar, ʻAbd al-Raḥmān ibn Muḥammad, 1246 or 1247-1331 or 1332",
+      "viaf": "https://viaf.org/viaf/36781529",
+      "lc": "https://id.loc.gov/authorities/names/nr92022846"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "إرشاد-السالک-إلی-أشرف-المسالک-107705",
+    "method": "title_author",
+    "via_record": "vhmml:159364"
+   }
+  },
+  {
+   "shelfmark": "MS 22",
+   "pages": 358,
+   "dimensions": "20.8×30.6سم",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831842",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831842,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831842",
+    "shelfmark": "MS 22",
+    "project": "ELID TRAO11 00022",
+    "title": "Tanbīh al-anām fī bayān ʻulūw maqām nabīyinā Muḥammad",
+    "title_ns": "تنبيه الأنام في بيان علو مقام نبينا محمد",
+    "author": "Ibn ʻAẓẓūm, ʻAbd al-Jalīl ibn Muḥammad, -1552 or 1553",
+    "author_ns": "ابن عظوم، عبد الجليل بن محمد",
+    "author_viaf": "https://viaf.org/viaf/285985842",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94007423",
+    "uniform_title": "Ibn ʻAẓẓūm, ʻAbd al-Jalīl ibn Muḥammad, -1552 or 1553. Tanbīh al-anām fī bayān ʻulūw maqām nabīyinā Muḥammad",
+    "uniform_title_key": "5475",
+    "uniform_title_viaf": "https://viaf.org/viaf/2546166063374280560004",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022096402",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن عظوم، عبد الجليل بن محمد",
+      "name": "Ibn ʻAẓẓūm, ʻAbd al-Jalīl ibn Muḥammad, -1552 or 1553",
+      "viaf": "https://viaf.org/viaf/285985842",
+      "lc": "https://id.loc.gov/authorities/names/nr94007423"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Prayer books",
+     "Prayers"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "tanbih-ul-anam-fi-bayan-i-uluw-i-maqam-i-nabi-yi-na-muammad-salla-l-lah-u-alay-hi-wa-al-i-h-wa-sallam-v9-581",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

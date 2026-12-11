@@ -1,0 +1,257 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-djenne-alman-konde-hawoye-traore",
+  "name": "کتابخانۀ خاندان المان کونده هاوویه تراوره",
+  "city": "جنه",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان المان کونده هاوویه تراوره، جنه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 2",
+   "dimensions": "16.7×21.9سم",
+   "copy_date_raw": "1359ق",
+   "incipit_text": "موازین الأفعال تسعة عشر",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831748",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831748,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831748",
+    "shelfmark": "MS 2",
+    "project": "ELID TRAO02 00002",
+    "title": "Nuzhat al-ṭarf fī ʻilm al-ṣarf",
+    "title_ns": "نزهة الطرف في علم الصرف",
+    "alternate_titles": [
+     "Mukhtaṣar al-Maydānī"
+    ],
+    "author": "Maydānī, Aḥmad ibn Muḥammad, -1124",
+    "author_ns": "الميداني، أحمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/96969465",
+    "author_lc": "https://id.loc.gov/authorities/names/n82232316",
+    "uniform_title": "Maydānī, Aḥmad ibn Muḥammad, -1124. Nuzhat al-ṭarf fī ʻilm al-ṣarf",
+    "uniform_title_key": "6042",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الميداني، أحمد بن محمد",
+      "name": "Maydānī, Aḥmad ibn Muḥammad, -1124",
+      "viaf": "https://viaf.org/viaf/96969465",
+      "lc": "https://id.loc.gov/authorities/names/n82232316"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "date": "5 al-Rabīʻ al-awwal 1359 AH",
+    "year": 1940,
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "nuzhat-utturaf-fi-ilm-issarf-v33-614",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 3",
+   "dimensions": "16.2×24.9سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831749",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831749,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831749",
+    "shelfmark": "MS 3",
+    "project": "ELID TRAO02 00003",
+    "title": "Nayl al-amānī fī sharḥ al-Tahānī",
+    "title_ns": "نيل الأماني في شرح التهاني",
+    "alternate_titles": [
+     "Sharḥ al-Qaṣīdah al-dālīyah"
+    ],
+    "author": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691",
+    "author_ns": "اليوسي، الحسن بن مسعود",
+    "author_viaf": "https://viaf.org/viaf/39673372",
+    "author_lc": "https://id.loc.gov/authorities/names/n82152822",
+    "uniform_title": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691. Nayl al-amānī fī sharḥ al-Tahānī",
+    "uniform_title_key": "7720",
+    "uniform_title_viaf": "https://viaf.org/viaf/1903165272296210690000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022059033",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اليوسي، الحسن بن مسعود",
+      "name": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691",
+      "viaf": "https://viaf.org/viaf/39673372",
+      "lc": "https://id.loc.gov/authorities/names/n82152822"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Poems",
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "نیل-الأمانی-فی-شرح-التهانی-109195",
+    "method": "title_author",
+    "via_record": "vhmml:167514"
+   }
+  },
+  {
+   "shelfmark": "MS 5",
+   "dimensions": "16.6×21.6سم",
+   "incipit_text": "أقیموا بنی أمی صدور مطیکم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831751",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831751,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831751",
+    "shelfmark": "MS 5",
+    "project": "ELID TRAO02 00005",
+    "title": "Lāmīyat al-ʻArab",
+    "title_ns": "لامية العرب",
+    "author": "Shanfará, ʻAmr ibn Mālik al-Azdī, -approximately 550",
+    "author_ns": "شنفرى، عمرو بن مالك الأزدي",
+    "author_viaf": "https://viaf.org/viaf/38269738",
+    "author_lc": "https://id.loc.gov/authorities/names/n82144359",
+    "uniform_title": "Shanfará. Lāmīyat al-ʻArab",
+    "uniform_title_key": "3948",
+    "uniform_title_viaf": "https://viaf.org/viaf/8064159521648133070002",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019152718",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "شنفرى، عمرو بن مالك الأزدي",
+      "name": "Shanfará, ʻAmr ibn Mālik al-Azdī, -approximately 550",
+      "viaf": "https://viaf.org/viaf/38269738",
+      "lc": "https://id.loc.gov/authorities/names/n82144359"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "Text lacks the final 23 verses of the poem",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "lamiyat-ul-arab-v27-474",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 18",
+   "pages": 26,
+   "range": "1–26",
+   "copy_date_raw": "سدۀ 19م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831753",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831753,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831753",
+    "shelfmark": "MS 18",
+    "project": "ELID TRAO02 00018",
+    "title": "al-Qaṣīdah al-dālīyah",
+    "title_ns": "القصيدة الدالية",
+    "author": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691",
+    "author_ns": "اليوسي، الحسن بن مسعود",
+    "author_viaf": "https://viaf.org/viaf/39673372",
+    "author_lc": "https://id.loc.gov/authorities/names/n82152822",
+    "uniform_title": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691. Qaṣīdah al-dālīyah",
+    "uniform_title_key": "4584",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اليوسي، الحسن بن مسعود",
+      "name": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691",
+      "viaf": "https://viaf.org/viaf/39673372",
+      "lc": "https://id.loc.gov/authorities/names/n82152822"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-26",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousmane Yaro; catalogued by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "القصیدة-الدالیة-107697",
+    "method": "title_author",
+    "via_record": "vhmml:159061"
+   }
+  },
+  {
+   "shelfmark": "MS 19",
+   "pages": 152,
+   "range": "1–152",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "أسماء سیدنا ومولانا ونبینا محمد صلی الله علیه وسلم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831754",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831754,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831754",
+    "shelfmark": "MS 19",
+    "project": "ELID TRAO02 00019",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار",
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-152",
+    "genres": [
+     "Prayer books",
+     "Prayers"
+    ],
+    "acknowledgments": "Initial metadata by Ousmane Yaro; catalogued by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

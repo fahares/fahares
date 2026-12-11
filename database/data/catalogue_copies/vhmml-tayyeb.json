@@ -1,0 +1,749 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-gourma-rharous-alpha-tayyeb",
+  "name": "کتابخانۀ خاندان آلفا طیب",
+  "city": "گورما-راروس",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان آلفا طیب، گورما-راروس"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "296",
+   "pages": 14,
+   "dimensions": "11.5×18.5سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/637965",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 637965,
+    "url": "https://w3id.org/vhmml/readingRoom/view/637965",
+    "shelfmark": "296",
+    "project": "SAV AAT 00296",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار",
+    "alternate_titles": [
+     "Prayers for the Prophet. Book of blessings for the prophet Muḥammad"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Prayer books",
+     "Prayers"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "887",
+   "pages": 4,
+   "dimensions": "11.8×18.5سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "incipit_text": "الحمد لله الذی علمنا من العلوم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/638548",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 638548,
+    "url": "https://w3id.org/vhmml/readingRoom/view/638548",
+    "shelfmark": "887",
+    "project": "SAV AAT 00887",
+    "title": "al-Murshid al-muʻīn ʻalá al-ḍarūrī min ʻulūm al-dīn",
+    "title_ns": "المرشد المعين على الضروري من علوم الدين",
+    "alternate_titles": [
+     "Poem on the Islamic sciences"
+    ],
+    "author": "Ibn ʻĀshir, ʻAbd al-Wāḥid ibn Aḥmad, 1582 or 1583-1630 or 1631",
+    "author_ns": "ابن عاشر، عبد الواحد بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/8526614",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91035248",
+    "uniform_title": "Ibn ʻĀshir, ʻAbd al-Wāḥid ibn Aḥmad, 1582 or 1583-1630 or 1631. Murshid al-muʻīn ʻalá al-ḍarūrī min ʻulūm al-dīn",
+    "uniform_title_key": "2137",
+    "uniform_title_viaf": "https://viaf.org/viaf/6295151898630824190001",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن عاشر، عبد الواحد بن أحمد",
+      "name": "Ibn ʻĀshir, ʻAbd al-Wāḥid ibn Aḥmad, 1582 or 1583-1630 or 1631",
+      "viaf": "https://viaf.org/viaf/8526614",
+      "lc": "https://id.loc.gov/authorities/names/nr91035248"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Laila Cisse; cataloged by Ali Diakite and Paul Naylor"
+   },
+   "work": {
+    "slug": "mursid-ul-muin-ala-aruri-min-ulum-i-din-v29-188",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "1192",
+   "pages": 2,
+   "dimensions": "11.2×17.8سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "incipit_text": "اعلم أرشدنا الله وإیاک أنه وجب علی کل مکلف",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/638850",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 638850,
+    "url": "https://w3id.org/vhmml/readingRoom/view/638850",
+    "shelfmark": "1192",
+    "project": "SAV AAT 01192",
+    "title": "al-ʻAqīdah al-murshidah",
+    "title_ns": "العقيدة المرشدة",
+    "author": "Ibn Tūmart, Muḥammad, -approximately 1130",
+    "author_ns": "ابن تومرت، محمد",
+    "author_viaf": "https://viaf.org/viaf/90060230",
+    "author_lc": "https://id.loc.gov/authorities/names/n84227574",
+    "uniform_title": "Ibn Tūmart, Muḥammad, -approximately 1130. ʻAqīdah al-murshidah",
+    "uniform_title_key": "5359",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن تومرت، محمد",
+      "name": "Ibn Tūmart, Muḥammad, -approximately 1130",
+      "viaf": "https://viaf.org/viaf/90060230",
+      "lc": "https://id.loc.gov/authorities/names/n84227574"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed; cataloged by Ali Diakite and Paul Naylor"
+   },
+   "work": {
+    "slug": "العقیدة-المرشدة-107892",
+    "method": "title_author",
+    "via_record": "vhmml:542855"
+   }
+  },
+  {
+   "shelfmark": "1342",
+   "pages": 2,
+   "dimensions": "11.2×17.8سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "incipit_text": "اعلم أرشدنا الله وإیاک أنه وجب علی کل مکلف",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/638999",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 638999,
+    "url": "https://w3id.org/vhmml/readingRoom/view/638999",
+    "shelfmark": "1342",
+    "project": "SAV AAT 01342",
+    "title": "al-ʻAqīdah al-murshidah",
+    "title_ns": "العقيدة المرشدة",
+    "author": "Ibn Tūmart, Muḥammad, -approximately 1130",
+    "author_ns": "ابن تومرت، محمد",
+    "author_viaf": "https://viaf.org/viaf/90060230",
+    "author_lc": "https://id.loc.gov/authorities/names/n84227574",
+    "uniform_title": "Ibn Tūmart, Muḥammad, -approximately 1130. ʻAqīdah al-murshidah",
+    "uniform_title_key": "5359",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن تومرت، محمد",
+      "name": "Ibn Tūmart, Muḥammad, -approximately 1130",
+      "viaf": "https://viaf.org/viaf/90060230",
+      "lc": "https://id.loc.gov/authorities/names/n84227574"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed; cataloged by Ali Diakite and Paul Naylor"
+   },
+   "work": {
+    "slug": "العقیدة-المرشدة-107892",
+    "method": "title_author",
+    "via_record": "vhmml:542855"
+   }
+  },
+  {
+   "shelfmark": "1748",
+   "pages": 2,
+   "dimensions": "11×17.5سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "incipit_text": "اعلم أرشدنا الله وإیاک أنه وجب علی کل مکلف",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/639401",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 639401,
+    "url": "https://w3id.org/vhmml/readingRoom/view/639401",
+    "shelfmark": "1748",
+    "project": "SAV AAT 01748",
+    "title": "al-ʻAqīdah al-murshidah",
+    "title_ns": "العقيدة المرشدة",
+    "author": "Ibn Tūmart, Muḥammad, -approximately 1130",
+    "author_ns": "ابن تومرت، محمد",
+    "author_viaf": "https://viaf.org/viaf/90060230",
+    "author_lc": "https://id.loc.gov/authorities/names/n84227574",
+    "uniform_title": "Ibn Tūmart, Muḥammad, -approximately 1130. ʻAqīdah al-murshidah",
+    "uniform_title_key": "5359",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن تومرت، محمد",
+      "name": "Ibn Tūmart, Muḥammad, -approximately 1130",
+      "viaf": "https://viaf.org/viaf/90060230",
+      "lc": "https://id.loc.gov/authorities/names/n84227574"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed; cataloged by Ali Diakite and Paul Naylor"
+   },
+   "work": {
+    "slug": "العقیدة-المرشدة-107892",
+    "method": "title_author",
+    "via_record": "vhmml:542855"
+   }
+  },
+  {
+   "shelfmark": "2085",
+   "pages": 66,
+   "dimensions": "11.5×17سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/639735",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 639735,
+    "url": "https://w3id.org/vhmml/readingRoom/view/639735",
+    "shelfmark": "2085",
+    "project": "SAV AAT 02085",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار",
+    "alternate_titles": [
+     "Prayers for the Prophet. Book of blessings for the prophet Muḥammad"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Prayer books",
+     "Prayers"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Hawa Konta"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "2239",
+   "pages": 6,
+   "dimensions": "12×17سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "incipit_text": "اعلم أرشدنا الله وإیاک أنه وجب علی کل مکلف",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/639887",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 639887,
+    "url": "https://w3id.org/vhmml/readingRoom/view/639887",
+    "shelfmark": "2239",
+    "project": "SAV AAT 02239",
+    "title": "al-ʻAqīdah al-murshidah",
+    "title_ns": "العقيدة المرشدة",
+    "author": "Ibn Tūmart, Muḥammad, -approximately 1130",
+    "author_ns": "ابن تومرت، محمد",
+    "author_viaf": "https://viaf.org/viaf/90060230",
+    "author_lc": "https://id.loc.gov/authorities/names/n84227574",
+    "uniform_title": "Ibn Tūmart, Muḥammad, -approximately 1130. ʻAqīdah al-murshidah",
+    "uniform_title_key": "5359",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن تومرت، محمد",
+      "name": "Ibn Tūmart, Muḥammad, -approximately 1130",
+      "viaf": "https://viaf.org/viaf/90060230",
+      "lc": "https://id.loc.gov/authorities/names/n84227574"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed; cataloged by Ali Diakite and Paul Naylor"
+   },
+   "work": {
+    "slug": "العقیدة-المرشدة-107892",
+    "method": "title_author",
+    "via_record": "vhmml:542855"
+   }
+  },
+  {
+   "shelfmark": "2274",
+   "pages": 4,
+   "dimensions": "11.3×17.2سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/639922",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 639922,
+    "url": "https://w3id.org/vhmml/readingRoom/view/639922",
+    "shelfmark": "2274",
+    "project": "SAV AAT 02274",
+    "title": "al-Daʻwah al-Jaljalūtīyah",
+    "title_ns": "الدعوة الجلجلوتية",
+    "alternate_titles": [
+     "Associated with the work of pseudo-Aḥmad al-Būnī and often attributed to the Jinn Shamharūsh"
+    ],
+    "uniform_title": "Daʻwah al-Jaljalūtīyah",
+    "uniform_title_key": "5539",
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Magical texts",
+     "Prayers"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Hawa Konta"
+   },
+   "work": {
+    "slug": "qasidat-ul-jaljalutiya-v25-492",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "2277",
+   "pages": 4,
+   "dimensions": "11.2×17.3سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/639925",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 639925,
+    "url": "https://w3id.org/vhmml/readingRoom/view/639925",
+    "shelfmark": "2277",
+    "project": "SAV AAT 02277",
+    "title": "Mukhtaṣar al-Akhḍarī fī al-ʻibādāt",
+    "title_ns": "مختصر الأخضري في العبادات",
+    "alternate_titles": [
+     "Treatise on religious practices"
+    ],
+    "author": "Akhḍarī, ʻAbd al-Raḥmān ibn Muḥammad, 1512 or 1513-1575 or 1576",
+    "author_ns": "الأخضري، عبد الرحمان بن محمد",
+    "author_viaf": "https://viaf.org/viaf/31853136",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91025972",
+    "uniform_title": "Akhḍarī, ʻAbd al-Raḥmān ibn Muḥammad, 1512 or 1513-1575 or 1576. Mukhtaṣar fī al-ʻibādāt ʻalá madhhab Mālik",
+    "uniform_title_key": "2070",
+    "uniform_title_viaf": "https://viaf.org/viaf/182807836",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2003068510",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الأخضري، عبد الرحمان بن محمد",
+      "name": "Akhḍarī, ʻAbd al-Raḥmān ibn Muḥammad, 1512 or 1513-1575 or 1576",
+      "viaf": "https://viaf.org/viaf/31853136",
+      "lc": "https://id.loc.gov/authorities/names/nr91025972"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Ibrahim Cisse"
+   },
+   "work": {
+    "slug": "مختصر-فی-العبادات-101384",
+    "method": "override",
+    "via_record": "vhmml:133275"
+   }
+  },
+  {
+   "shelfmark": "2463",
+   "pages": 16,
+   "dimensions": "12.2×21سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/640108",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 640108,
+    "url": "https://w3id.org/vhmml/readingRoom/view/640108",
+    "shelfmark": "2463",
+    "project": "SAV AAT 02463",
+    "title": "al-ʻAqīdah",
+    "title_ns": "عقيدة الأوجلي",
+    "author": "Awjalī, Muḥammad al-Ṣāliḥ ibn Salīm, active approximately 17th century",
+    "author_ns": "الأوجلي, محمد الصالح بن سليم",
+    "author_viaf": "https://viaf.org/viaf/76128993",
+    "author_lc": "https://id.loc.gov/authorities/names/no2008087697",
+    "uniform_title": "Awjalī, Muḥammad al-Ṣāliḥ ibn Salīm, active approximately 17th century. ʻAqīdah",
+    "uniform_title_key": "4571",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الأوجلي, محمد الصالح بن سليم",
+      "name": "Awjalī, Muḥammad al-Ṣāliḥ ibn Salīm, active approximately 17th century",
+      "viaf": "https://viaf.org/viaf/76128993",
+      "lc": "https://id.loc.gov/authorities/names/no2008087697"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed"
+   },
+   "work": {
+    "slug": "عقیدة-الأوجلی-109335",
+    "method": "title_author",
+    "via_record": "vhmml:173766"
+   }
+  },
+  {
+   "shelfmark": "2547",
+   "pages": 2,
+   "dimensions": "10.7×13.1سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/640190",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 640190,
+    "url": "https://w3id.org/vhmml/readingRoom/view/640190",
+    "shelfmark": "2547",
+    "project": "SAV AAT 02547",
+    "title": "al-Burdah",
+    "title_ns": "البردة",
+    "alternate_titles": [
+     "Poem on the Prophet's mantle"
+    ],
+    "author": "Būṣīrī, Sharaf al-Dīn Muḥammad ibn Saʻīd, 1213?-1296?",
+    "author_ns": "البوصيري، شراف الدين محمد بن سعيد",
+    "author_viaf": "https://viaf.org/viaf/90042754",
+    "author_lc": "https://id.loc.gov/authorities/names/n82047089",
+    "uniform_title": "Būṣīrī, Sharaf al-Dīn Muḥammad ibn Saʻīd, 1213?-1296? Burdah",
+    "uniform_title_key": "364",
+    "uniform_title_viaf": "https://viaf.org/viaf/185567835",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n92075027",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "البوصيري، شراف الدين محمد بن سعيد",
+      "name": "Būṣīrī, Sharaf al-Dīn Muḥammad ibn Saʻīd, 1213?-1296?",
+      "viaf": "https://viaf.org/viaf/90042754",
+      "lc": "https://id.loc.gov/authorities/names/n82047089"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed"
+   },
+   "work": {
+    "slug": "al-kawakib-ud-durriyya-fi-mad-i-xayr-il-bariyya-v26-1628",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "2653",
+   "pages": 4,
+   "dimensions": "11.2×17سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/640294",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 640294,
+    "url": "https://w3id.org/vhmml/readingRoom/view/640294",
+    "shelfmark": "2653",
+    "project": "SAV AAT 02653",
+    "title": "Ḥizb al-baḥr",
+    "title_ns": "حزب البحر",
+    "author": "Shādhilī, Abū al-Ḥasan ʻAlī ibn ʻAbd Allāh, approximately 1196-1258",
+    "author_ns": "الشاذلي، أبو الحسن علي بن عبد الله",
+    "author_viaf": "https://viaf.org/viaf/100384308",
+    "author_lc": "https://id.loc.gov/authorities/names/n89109481",
+    "uniform_title": "Shādhilī, Abū al-Ḥasan ʻAlī ibn ʻAbd Allāh, approximately 1196-1258. Ḥizb al-baḥr",
+    "uniform_title_key": "5849",
+    "uniform_title_viaf": "https://viaf.org/viaf/7448160667675903560006",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الشاذلي، أبو الحسن علي بن عبد الله",
+      "name": "Shādhilī, Abū al-Ḥasan ʻAlī ibn ʻAbd Allāh, approximately 1196-1258",
+      "viaf": "https://viaf.org/viaf/100384308",
+      "lc": "https://id.loc.gov/authorities/names/n89109481"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Ibrahim Cisse"
+   },
+   "work": {
+    "slug": "izb-ul-bar-v12-1720",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "2656",
+   "pages": 2,
+   "dimensions": "16.3×19سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/640297",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 640297,
+    "url": "https://w3id.org/vhmml/readingRoom/view/640297",
+    "shelfmark": "2656",
+    "project": "SAV AAT 02656",
+    "title": "Lāmīyat al-ʻajam",
+    "title_ns": "لامية العجم",
+    "author": "Ṭughrāʼī, al-Ḥusayn ibn ʻAlī, 1061 or 1062-1121?",
+    "author_ns": "الطغرائي، الحسين بن علي",
+    "author_viaf": "https://viaf.org/viaf/76706830",
+    "author_lc": "https://id.loc.gov/authorities/names/n84038566",
+    "uniform_title": "Ṭughrāʼī, al-Ḥusayn ibn ʻAlī, 1061 or 1062-1121? Lāmīyat al-ʻAjam",
+    "uniform_title_key": "4585",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الطغرائي، الحسين بن علي",
+      "name": "Ṭughrāʼī, al-Ḥusayn ibn ʻAlī, 1061 or 1062-1121?",
+      "viaf": "https://viaf.org/viaf/76706830",
+      "lc": "https://id.loc.gov/authorities/names/n84038566"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Poems",
+     "Grammars"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Ibrahim Cisse"
+   },
+   "work": {
+    "slug": "lamiyya-tul-ajam-v27-472",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "2679",
+   "pages": 6,
+   "dimensions": "16.3×21سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/640318",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 640318,
+    "url": "https://w3id.org/vhmml/readingRoom/view/640318",
+    "shelfmark": "2679",
+    "project": "SAV AAT 02679",
+    "title": "Mukhtaṣar Khalīl",
+    "title_ns": "مختصر خليل",
+    "alternate_titles": [
+     "Compendium of Mālikī law"
+    ],
+    "author": "Khalīl ibn Isḥāq al-Jundī, -1365?",
+    "author_ns": "الجندي، خليل بن إسحاق",
+    "author_viaf": "https://viaf.org/viaf/301832738",
+    "author_lc": "https://id.loc.gov/authorities/names/n79121389",
+    "uniform_title": "Khalīl ibn Isḥāq al-Jundī, -1365? Mukhtaṣar",
+    "uniform_title_key": "1250",
+    "uniform_title_viaf": "https://viaf.org/viaf/184317704",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n85237261",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجندي، خليل بن إسحاق",
+      "name": "Khalīl ibn Isḥāq al-Jundī, -1365?",
+      "viaf": "https://viaf.org/viaf/301832738",
+      "lc": "https://id.loc.gov/authorities/names/n79121389"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed"
+   },
+   "work": {
+    "slug": "المختصر-72457",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7484"
+   }
+  },
+  {
+   "shelfmark": "2687",
+   "pages": 4,
+   "dimensions": "16×21.5سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/640325",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 640325,
+    "url": "https://w3id.org/vhmml/readingRoom/view/640325",
+    "shelfmark": "2687",
+    "project": "SAV AAT 02687",
+    "title": "al-ʻAqīdah",
+    "title_ns": "عقيدة الشيباني",
+    "author": "Shaybānī, Muḥammad ibn al-Ḥasan, approximately 750-804 or 805",
+    "author_ns": "الشيباني، محمد بن الحسن",
+    "author_viaf": "https://viaf.org/viaf/112311190",
+    "author_lc": "https://id.loc.gov/authorities/names/n83148089",
+    "uniform_title": "Shaybānī, Muḥammad ibn al-Ḥasan, approximately 750-804 or 805. ʻAqīdah",
+    "uniform_title_key": "4579",
+    "uniform_title_viaf": "https://viaf.org/viaf/409153363075937520003",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2018101881",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الشيباني، محمد بن الحسن",
+      "name": "Shaybānī, Muḥammad ibn al-Ḥasan, approximately 750-804 or 805",
+      "viaf": "https://viaf.org/viaf/112311190",
+      "lc": "https://id.loc.gov/authorities/names/n83148089"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Ibrahim Cisse"
+   },
+   "work": {
+    "slug": "عقیدة-الشیبانی-109951",
+    "method": "title_author",
+    "via_record": "vhmml:170645"
+   }
+  },
+  {
+   "shelfmark": "2946",
+   "pages": 2,
+   "dimensions": "8.3×10.3سم",
+   "copy_date_raw": "سدۀ 18 و 19 و 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/640578",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 640578,
+    "url": "https://w3id.org/vhmml/readingRoom/view/640578",
+    "shelfmark": "2946",
+    "project": "SAV AAT 02946",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار",
+    "alternate_titles": [
+     "Prayers for the Prophet. Book of blessings for the prophet Muḥammad"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "Initial field metadata has been standardized and added to this record but not yet independently verified by catalogers viewing the manuscript. Please submit a suggestion if you find an error.",
+    "genres": [
+     "Prayer books",
+     "Prayers"
+    ],
+    "acknowledgments": "In collaboration with SAVAMA-DCI, Bamako; initial metadata by Kounta Mohamed"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-djenne-ladji-niafo",
+  "name": "کتابخانۀ خاندان لاجی نیافو",
+  "city": "جنه",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان لاجی نیافو، جنه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 1",
+   "pages": 278,
+   "range": "1–278",
+   "dimensions": "11.1×17.5سم",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الذی هدانا للإیمان والإسلام والصلاة والسلام علی محمد نبیه الذی استنقذنا به من عبادة الأوثان والأصنام",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831086",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831086,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831086",
+    "shelfmark": "MS 1",
+    "project": "ELID NIAF04 00001",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار",
+    "alternate_titles": [
+     "Prayers for the Prophet"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-278",
+    "genres": [
+     "Prayer books",
+     "Prayers"
+    ],
+    "acknowledgments": "Catalogued by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 3",
+   "pages": 14,
+   "range": "1–14",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "یقول یحیی القرطبی الدار المرتجی مثوبة الغفار",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831088",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831088,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831088",
+    "shelfmark": "MS 3",
+    "project": "ELID NIAF04 00003",
+    "title": "al-Muqaddimah al-Qurṭubīyah",
+    "title_ns": "المقدمة القرطبية",
+    "alternate_titles": [
+     "Urjūzat al-wildān fī al-farḍ wa-al-masnūn"
+    ],
+    "author": "Ibn Saʻdūn, Yaḥyá ibn ʻUmar, 1093 or 1094-1172",
+    "author_ns": "ابن سعدون، يحيى بن عمر",
+    "author_viaf": "https://viaf.org/viaf/90065131",
+    "author_lc": "https://id.loc.gov/authorities/names/no2004110652",
+    "uniform_title": "Ibn Saʻdūn, Yaḥyá ibn ʻUmar, 1093 or 1094-1172. Muqaddimah al-Qurṭubīyah",
+    "uniform_title_key": "4569",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن سعدون، يحيى بن عمر",
+      "name": "Ibn Saʻdūn, Yaḥyá ibn ʻUmar, 1093 or 1094-1172",
+      "viaf": "https://viaf.org/viaf/90065131",
+      "lc": "https://id.loc.gov/authorities/names/no2004110652"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-14",
+    "genres": [
+     "Legal works",
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousmane Yaro; catalogued by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "المقدمة-القرطبیة-107691",
+    "method": "title_author",
+    "via_record": "vhmml:159017"
+   }
+  },
+  {
+   "shelfmark": "MS 4",
+   "copy_date_raw": "سدۀ 19 و 20م",
+   "incipit_text": "الحمد لله الذی ابتدأ الإنسان بنعمته وصوره فی الأرحام بحکمته",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831089",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831089,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831089",
+    "shelfmark": "MS 4",
+    "project": "ELID NIAF04 00004",
+    "title": "al-Risālah",
+    "title_ns": "الرسالة",
+    "alternate_titles": [
+     "Risālah of Ibn Abī Zayd al-Qayrawānī"
+    ],
+    "author": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+    "author_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/97053582",
+    "author_lc": "https://id.loc.gov/authorities/names/n82235929",
+    "uniform_title": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century. Risālah",
+    "uniform_title_key": "2091",
+    "uniform_title_viaf": "https://viaf.org/viaf/294730217",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84183747",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+      "name": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+      "viaf": "https://viaf.org/viaf/97053582",
+      "lc": "https://id.loc.gov/authorities/names/n82235929"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-622",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousmane Yaro; catalogued by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "الرسالة-فی-الفقه-علی-مذهب-الامام-مالک-101484",
+    "method": "override",
+    "via_record": "vhmml:135176"
+   }
+  },
+  {
+   "shelfmark": "MS 5",
+   "pages": 44,
+   "range": "1–44",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "ما بال عینیک تشکو شدة الألم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831090",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831090,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831090",
+    "shelfmark": "MS 5",
+    "project": "ELID NIAF04 00005",
+    "title": "Takhmīs al-Kawākib al-durrīyah fī madḥ khayr al-barīyah al-musammāh bi-al-Burdah",
+    "title_ns": "تخميس الكواكب الدرية في مدح خير البرية المسماة بالبردة",
+    "alternate_titles": [
+     "Expansion of al-Būṣīrī's poem on the Prophet's mantle"
+    ],
+    "author": "Marrākushī, Muḥammad ibn Mūsá, -1284",
+    "author_ns": "المراكشي، محمد بن موسى",
+    "author_viaf": "https://viaf.org/viaf/9589107",
+    "author_lc": "https://id.loc.gov/authorities/names/no2006000817",
+    "uniform_title": "Marrākushī, Muḥammad ibn Mūsá, -1284. Takhmīs al-Kawākib al-durrīyah fī madḥ Khayr al-barīyah al-musammāh bi-al-Burdah",
+    "uniform_title_key": "4581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المراكشي، محمد بن موسى",
+      "name": "Marrākushī, Muḥammad ibn Mūsá, -1284",
+      "viaf": "https://viaf.org/viaf/9589107",
+      "lc": "https://id.loc.gov/authorities/names/no2006000817"
+     },
+     {
+      "name": "Būṣīrī, Sharaf al-Dīn Muḥammad ibn Saʻīd, 1213?-1296?",
+      "viaf": "https://viaf.org/viaf/90042754",
+      "lc": "https://id.loc.gov/authorities/names/n82047089"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-44",
+    "part_notes": "<p>Colophon mentions day of copying يوم الأربع, page 43</p>\r\n\r\n<p>&nbsp;</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousmane Yaro; catalogued by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "تخمیس-الکواکب-الدریة-فی-مدح-خیر-البریة-المسماة-بالبردة-107694",
+    "method": "title_author_many",
+    "via_record": "vhmml:159053"
+   }
+  },
+  {
+   "shelfmark": "MS 8",
+   "pages": 22,
+   "range": "1–22",
+   "copy_date_raw": "سدۀ 19 و 20م",
+   "incipit_text": "باب نواقض الوضوء اعلم وفقک الله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831093",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831093,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831093",
+    "shelfmark": "MS 8",
+    "project": "ELID NIAF04 00008",
+    "title": "al-Muqaddimah al-ʻAshmāwīyah",
+    "title_ns": "المقدمة العشماوية",
+    "author": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century?",
+    "author_ns": "عبد الباري العشمواي",
+    "author_viaf": "https://viaf.org/viaf/46609286",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90003993",
+    "uniform_title": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century? Muqaddimah al-ʻAshmāwīyah",
+    "uniform_title_key": "4565",
+    "uniform_title_viaf": "https://viaf.org/viaf/175559739",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2008043832",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "عبد الباري العشمواي",
+      "name": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century?",
+      "viaf": "https://viaf.org/viaf/46609286",
+      "lc": "https://id.loc.gov/authorities/names/nr90003993"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "location": "pages 1-22",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousmane Yaro; catalogued by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "المقدمة-العشماویة-107687",
+    "method": "title_author",
+    "via_record": "vhmml:159009"
+   }
+  }
+ ]
+}

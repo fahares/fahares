@@ -18470,3 +18470,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کتابخانه‌ها:** repositories 1273، 1279، 1288، 1281، 1294، 1278، 1292 و 1289، یعنی `saloum`، `hassane`، `hassay`، `ousmane`، `sidaly`، `hamma`، `alhanafi` و `moumine`.
 - **شمارها:** ۱٬۴۰۸ نسخه. آثار از ۹۳٬۹۸۸ به ۹۳٬۹۹۸ و کتابخانه‌ها به ۴۸۴ رسید.
 - **تولید:** پس از `zeyane`، به همین ترتیب.
+
+### گام ۱۴.۶۵۱: vHMML مالی، ۲۲ کتابخانۀ کوچک‌تر
+- **کتابخانه‌ها:** repositories 1299، 1290، 1298، 1295، 1287، 1284، 1291، 1296، 1283، 1270، 1526، 1286، 1277، 1282، 1271، 1407، 1456، 1391، 1499، 1506، 1476 و 1482.
+  - نام‌های کوتاه: `cisse`، `daoud`، `mody`، `oumar`، `almoustapha`، `abass`، `aldjoumatt`، `ahmadoucisse`، `igoumo`، `fondo`، `yaro`، `arawani`، `boulker`، `rachid`، `tayyeb`، `diallo`، `niafo`، `sambani`، `kondetraore`، `abdtraore`، `seignon` و `tawaty`.
+- **شمارها:** ۱٬۰۵۹ نسخه. آثار از ۹۳٬۹۹۸ به ۹۴٬۰۱۴ و کتابخانه‌ها از ۴۸۴ به ۵۰۶ رسید.
+- **تولید:** پس از `moumine`، به همین ترتیب.

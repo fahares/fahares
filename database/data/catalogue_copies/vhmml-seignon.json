@@ -1,0 +1,68 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-djenne-abdoulaye-seignon",
+  "name": "کتابخانۀ خاندان عبدالله سینیون",
+  "city": "جنه",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان عبدالله سینیون، جنه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 4",
+   "pages": 6,
+   "dimensions": "16.7×21.9سم",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "لیس المقام بدار الذل من شیم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/831418",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 831418,
+    "url": "https://w3id.org/vhmml/readingRoom/view/831418",
+    "shelfmark": "MS 4",
+    "project": "ELID SEGN06 00004",
+    "title": "al-Qaṣīdah al-Waʻīẓīyah",
+    "title_ns": "القصيدة الوعيظية",
+    "author": "Waʻīẓī, al-Ḥusām",
+    "author_ns": "الوعيظي، الحسام",
+    "author_viaf": "https://viaf.org/viaf/298945968",
+    "author_lc": "https://id.loc.gov/authorities/names/no2013035944",
+    "uniform_title": "Waʻīẓī, al-Ḥusām. Qaṣīdah al-Waʻīẓīyah",
+    "uniform_title_key": "4845",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الوعيظي، الحسام",
+      "name": "Waʻīẓī, al-Ḥusām",
+      "viaf": "https://viaf.org/viaf/298945968",
+      "lc": "https://id.loc.gov/authorities/names/no2013035944"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "القصیدة-الوعیظیة-107702",
+    "method": "title_author",
+    "via_record": "vhmml:159321"
+   }
+  }
+ ]
+}

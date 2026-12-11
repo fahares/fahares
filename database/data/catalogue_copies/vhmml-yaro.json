@@ -1,0 +1,1360 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-djenne-aboubacar-yaro",
+  "name": "کتابخانۀ خاندان ابوبکر یارو",
+  "city": "جنه",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان ابوبکر یارو، جنه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 91",
+   "dimensions": "17.8×22.7سم",
+   "incipit_text": "الحمد لله الذی هدانا للإیمان والإسلام والصلاة علی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832181",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832181,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832181",
+    "shelfmark": "MS 91",
+    "project": "ELID YARO03 00091",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات",
+    "alternate_titles": [
+     "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Prayer books"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 95",
+   "dimensions": "14.6×20.5سم",
+   "incipit_text": "خلیلی عوجا بالمحصب وأنزلا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832185",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832185,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832185",
+    "shelfmark": "MS 95",
+    "project": "ELID YARO03 00095",
+    "title": "Takhmīs al-Wasāʼil al-mutaqabbalah fī madḥ al-Nabī",
+    "title_ns": "تخميس الوسائل المتقبلة في مدح النبي",
+    "alternate_titles": [
+     "Expansion of Ibn Yakhluftan's Wasāʼil al-mutaqabbalah fī madḥ al-Nabī"
+    ],
+    "author": "Ibn Muhīb, Abū Bakr ibn Muḥammad",
+    "author_ns": "ابن مهيب، أبو بكر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/21161693748015930259",
+    "author_lc": "https://id.loc.gov/authorities/names/no2021034712",
+    "uniform_title": "Ibn Muhīb, Abū Bakr ibn Muḥammad. Takhmīs al-Wasāʼil al-mutaqabbalah fī madḥ al-Nabī",
+    "uniform_title_key": "4196",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن مهيب، أبو بكر بن محمد",
+      "name": "Ibn Muhīb, Abū Bakr ibn Muḥammad",
+      "viaf": "https://viaf.org/viaf/21161693748015930259",
+      "lc": "https://id.loc.gov/authorities/names/no2021034712"
+     },
+     {
+      "name": "Ibn Yakhluftan, ʻAbd al-Raḥmān al-Fāzāzī, -1229 or 1230",
+      "viaf": "https://viaf.org/viaf/22950719",
+      "lc": "https://id.loc.gov/authorities/names/nr92004975"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "تخمیس-الوسائل-المتقبلة-فی-مدح-النبی-107695",
+    "method": "title_author",
+    "via_record": "vhmml:159055"
+   }
+  },
+  {
+   "shelfmark": "MS 122",
+   "dimensions": "17.4×22.3سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832212",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832212,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832212",
+    "shelfmark": "MS 122",
+    "project": "ELID YARO03 00122",
+    "title": "Commentary on al-Durar al-lawāmiʻ",
+    "title_ns": "درر اللوامع في أصل مقرئ الإمام نافع",
+    "alternate_titles": [
+     "Commentary on Ibn Barrī's poem on the Qur'anic reading of Nāfiʻ"
+    ],
+    "author": "Ibn Barrī, ʻAlī ibn Muḥammad, approximately 1261-approximately 1330",
+    "author_ns": "ابن بري، علي بن محمد",
+    "author_viaf": "https://viaf.org/viaf/50132105",
+    "author_lc": "https://id.loc.gov/authorities/names/nr92018733",
+    "uniform_title": "Ibn Barrī, ʻAlī ibn Muḥammad, approximately 1261-approximately 1330. Durar al-lawāmiʻ fī aṣl maqriʼ al-Imām Nāfiʻ",
+    "uniform_title_key": "2297",
+    "uniform_title_viaf": "https://viaf.org/viaf/186075823",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2011037183",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن بري، علي بن محمد",
+      "name": "Ibn Barrī, ʻAlī ibn Muḥammad, approximately 1261-approximately 1330",
+      "viaf": "https://viaf.org/viaf/50132105",
+      "lc": "https://id.loc.gov/authorities/names/nr92018733"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "Poem includes anonymous commentary",
+    "notes": "Initial 6 pages unrelated to the poem; in addition to leaves wanting from the poem's beginning, the two final leaves are out of order, pages 9-24 cover verses 10-205, pages 708 cover verses 206-243",
+    "genres": [
+     "Poems",
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "ad-durar-ul-lawami-v14-1255",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 123",
+   "dimensions": "14.9×19.6سم",
+   "incipit_text": "باب نواقض الوضوء اعلم وفقک الله",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832213",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832213,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832213",
+    "shelfmark": "MS 123",
+    "project": "ELID YARO03 00123",
+    "title": "al-Muqaddimah al-ʻAshmāwīyah",
+    "title_ns": "المقدمة العشماوية",
+    "author": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century?",
+    "author_ns": "العشماوي، عبد الباري",
+    "author_viaf": "https://viaf.org/viaf/46609286",
+    "author_lc": "https://id.loc.gov/authorities/names/nr90003993",
+    "uniform_title": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century? Muqaddimah al-ʻAshmāwīyah",
+    "uniform_title_key": "4565",
+    "uniform_title_viaf": "https://viaf.org/viaf/175559739",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2008043832",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "العشماوي، عبد الباري",
+      "name": "ʻAshmāwī, ʻAbd al-Bārī, active 16th century?",
+      "viaf": "https://viaf.org/viaf/46609286",
+      "lc": "https://id.loc.gov/authorities/names/nr90003993"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "المقدمة-العشماویة-107687",
+    "method": "title_author",
+    "via_record": "vhmml:159009"
+   }
+  },
+  {
+   "shelfmark": "MS 132",
+   "dimensions": "10×10.3سم",
+   "incipit_text": "الحمد لله رب العالمین حسبی الله ونعم الوکیل",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832222",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832222,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832222",
+    "shelfmark": "MS 132",
+    "project": "ELID YARO03 00132",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات",
+    "alternate_titles": [
+     "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Prayer books"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 148",
+   "dimensions": "15.2×20.3سم",
+   "incipit_text": "الفصاحة یوصف بها المفرد والکلام والمتکلم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832238",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832238,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832238",
+    "shelfmark": "MS 148",
+    "project": "ELID YARO03 00148",
+    "title": "Talkhīṣ al-Miftāḥ",
+    "title_ns": "تلخيص المفتاح",
+    "alternate_titles": [
+     "Abridgement of al-Sakkākī's treatise Miftāḥ al-ʻulūm"
+    ],
+    "author": "Qazwīnī, Jalāl al-Dīn Muḥammad ibn ʻAbd al-Raḥmān, 1267 or 1268-1338",
+    "author_ns": "القزويني، جلال الدين محمد بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/27296672",
+    "author_lc": "https://id.loc.gov/authorities/names/n84038585",
+    "uniform_title": "Qazwīnī, Jalāl al-Dīn Muḥammad ibn ʻAbd al-Raḥmān, 1267 or 1268-1338. Talkhīṣ Miftāḥ al-ʻulūm",
+    "uniform_title_key": "2110",
+    "uniform_title_viaf": "https://viaf.org/viaf/317131324",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020012564",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القزويني، جلال الدين محمد بن عبد الرحمن",
+      "name": "Qazwīnī, Jalāl al-Dīn Muḥammad ibn ʻAbd al-Raḥmān, 1267 or 1268-1338",
+      "viaf": "https://viaf.org/viaf/27296672",
+      "lc": "https://id.loc.gov/authorities/names/n84038585"
+     },
+     {
+      "name": "Sakkākī, Yūsuf ibn Abī Bakr, 1160-1229",
+      "viaf": "https://viaf.org/viaf/61532835",
+      "lc": "https://id.loc.gov/authorities/names/n84031911"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Rhetorical works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "talxis-ul-mifta-fi-l-maani-wa-l-bayan-v9-401",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 150",
+   "dimensions": "16.6×22.4سم",
+   "incipit_text": "أخبرنا الشیخ أبو الفتح عبد الملک بن أبی القاسم ابن",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832240",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832240,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832240",
+    "shelfmark": "MS 150",
+    "project": "ELID YARO03 00150",
+    "title": "Sunan al-Tirmidhī",
+    "title_ns": "سنن",
+    "author": "Tirmidhī, Muḥammad ibn ʻĪsá, -892",
+    "author_ns": "الترمذي، محمد بن عيسى",
+    "author_viaf": "https://viaf.org/viaf/76600419",
+    "author_lc": "https://id.loc.gov/authorities/names/n81062199",
+    "uniform_title": "Tirmidhī, Muḥammad ibn ʻĪsá, -892. Jāmiʻ al-ṣaḥīḥ",
+    "uniform_title_key": "2033",
+    "uniform_title_viaf": "https://viaf.org/viaf/233936267",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n88292004",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الترمذي، محمد بن عيسى",
+      "name": "Tirmidhī, Muḥammad ibn ʻĪsá, -892",
+      "viaf": "https://viaf.org/viaf/76600419",
+      "lc": "https://id.loc.gov/authorities/names/n81062199"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Hadith"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "al-jami-us-sai-v9-1538",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 175",
+   "dimensions": "20.9×29.6سم",
+   "incipit_text": "الحمد لله الذی هدانا بکتابه ودعانا إلی معرفة ثوابه",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832264",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832264,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832264",
+    "shelfmark": "MS 175",
+    "project": "ELID YARO03 00175",
+    "title": "Tanbīh al-ghāfilīn, vol. 1",
+    "title_ns": "تنبيه الغافلين",
+    "author": "Abū al-Layth al-Samarqandī, Naṣr ibn Muḥammad, -983?",
+    "author_ns": "أبو الليث السمرقندي، نصر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/51676273",
+    "author_lc": "https://id.loc.gov/authorities/names/n82268136",
+    "uniform_title": "Abū al-Layth al-Samarqandī, Naṣr ibn Muḥammad, -983? Tanbīh al-ghāfilīn",
+    "uniform_title_key": "2120",
+    "uniform_title_viaf": "https://viaf.org/viaf/186220710",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr92032188",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "أبو الليث السمرقندي، نصر بن محمد",
+      "name": "Abū al-Layth al-Samarqandī, Naṣr ibn Muḥammad, -983?",
+      "viaf": "https://viaf.org/viaf/51676273",
+      "lc": "https://id.loc.gov/authorities/names/n82268136"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "tanbih-ul-gafilin-v9-607",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 176",
+   "dimensions": "20.9×29.6سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832265",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832265,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832265",
+    "shelfmark": "MS 176",
+    "project": "ELID YARO03 00176",
+    "title": "Tanbīh al-ghāfilīn, vol. 2",
+    "title_ns": "تنبيه الغافلين",
+    "author": "Abū al-Layth al-Samarqandī, Naṣr ibn Muḥammad, -983?",
+    "author_ns": "أبو الليث السمرقندي، نصر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/51676273",
+    "author_lc": "https://id.loc.gov/authorities/names/n82268136",
+    "uniform_title": "Abū al-Layth al-Samarqandī, Naṣr ibn Muḥammad, -983? Tanbīh al-ghāfilīn",
+    "uniform_title_key": "2120",
+    "uniform_title_viaf": "https://viaf.org/viaf/186220710",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr92032188",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "أبو الليث السمرقندي، نصر بن محمد",
+      "name": "Abū al-Layth al-Samarqandī, Naṣr ibn Muḥammad, -983?",
+      "viaf": "https://viaf.org/viaf/51676273",
+      "lc": "https://id.loc.gov/authorities/names/n82268136"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Taṣawwuf"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "tanbih-ul-gafilin-v9-607",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 196",
+   "dimensions": "22.8×17.1سم",
+   "incipit_text": "ما بال عینیک تشکوا شدة الألم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832279",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832279,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832279",
+    "shelfmark": "MS 196",
+    "project": "ELID YARO03 00196",
+    "title": "Takhmīs al-Kawākib al-durrīyah fī madḥ khayr al-barīyah al-musammāh bi-al-Burdah",
+    "title_ns": "تخميس الكواكب الدرية في مدح خير البرية المسماة بالبردة",
+    "alternate_titles": [
+     "Expansion of al-Būṣīrī's poem on the Prophet's mantle"
+    ],
+    "author": "Marrākushī, Muḥammad ibn Mūsá, -1284",
+    "author_ns": "المراكشي، محمد بن موسى",
+    "author_viaf": "https://viaf.org/viaf/9589107",
+    "author_lc": "https://id.loc.gov/authorities/names/no2006000817",
+    "uniform_title": "Marrākushī, Muḥammad ibn Mūsá, -1284. Takhmīs al-Kawākib al-durrīyah fī madḥ Khayr al-barīyah al-musammāh bi-al-Burdah",
+    "uniform_title_key": "4581",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المراكشي، محمد بن موسى",
+      "name": "Marrākushī, Muḥammad ibn Mūsá, -1284",
+      "viaf": "https://viaf.org/viaf/9589107",
+      "lc": "https://id.loc.gov/authorities/names/no2006000817"
+     },
+     {
+      "name": "Būṣīrī, Sharaf al-Dīn Muḥammad ibn Saʻīd, 1213?-1296?",
+      "viaf": "https://viaf.org/viaf/90042754",
+      "lc": "https://id.loc.gov/authorities/names/n82047089"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "تخمیس-الکواکب-الدریة-فی-مدح-خیر-البریة-المسماة-بالبردة-107694",
+    "method": "title_author_many",
+    "via_record": "vhmml:159053"
+   }
+  },
+  {
+   "shelfmark": "MS 201",
+   "dimensions": "20.3×14.7سم",
+   "incipit_text": "الحمد لله الذی ابتدأ الإنسان بنعمته وصوره فی الأرح",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832284",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832284,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832284",
+    "shelfmark": "MS 201",
+    "project": "ELID YARO03 00201",
+    "title": "al-Risālah",
+    "title_ns": "الرسالة",
+    "author": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+    "author_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/97053582",
+    "author_lc": "https://id.loc.gov/authorities/names/n82235929",
+    "uniform_title": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century. Risālah",
+    "uniform_title_key": "2091",
+    "uniform_title_viaf": "https://viaf.org/viaf/294730217",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84183747",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+      "name": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+      "viaf": "https://viaf.org/viaf/97053582",
+      "lc": "https://id.loc.gov/authorities/names/n82235929"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "Text ends at باب في سجود القرآن, page 182",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "الرسالة-فی-الفقه-علی-مذهب-الامام-مالک-101484",
+    "method": "override",
+    "via_record": "vhmml:135176"
+   }
+  },
+  {
+   "shelfmark": "MS 203",
+   "dimensions": "20.9×15.4سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832286",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832286,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832286",
+    "shelfmark": "MS 203",
+    "project": "ELID YARO03 00203",
+    "title": "al-Risālah",
+    "title_ns": "الرسالة",
+    "author": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+    "author_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/97053582",
+    "author_lc": "https://id.loc.gov/authorities/names/n82235929",
+    "uniform_title": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century. Risālah",
+    "uniform_title_key": "2091",
+    "uniform_title_viaf": "https://viaf.org/viaf/294730217",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84183747",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+      "name": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+      "viaf": "https://viaf.org/viaf/97053582",
+      "lc": "https://id.loc.gov/authorities/names/n82235929"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "Text begins at باب في الفرائض, page 1",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "الرسالة-فی-الفقه-علی-مذهب-الامام-مالک-101484",
+    "method": "override",
+    "via_record": "vhmml:135176"
+   }
+  },
+  {
+   "shelfmark": "MS 204",
+   "dimensions": "22×15.8سم",
+   "incipit_text": "الحمد لله الذی رزق وقسم ووفق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832287",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832287,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832287",
+    "shelfmark": "MS 204",
+    "project": "ELID YARO03 00204",
+    "title": "al-Aḍwāʼ al-shamsīyah ʻalá al-Tuḥfah al-qudsīyah",
+    "title_ns": "الأضواء الشمسية على التحفة القدسية",
+    "alternate_titles": [
+     "Commentary on Ibn al-Hāʼim's abridgement of Ibn al-Mutafanninah's poem al-Raḥbīyah on inheritance law"
+    ],
+    "author": "Wadānī, Saʻd ibn al-Ḥabīb Bābā, active 17th century",
+    "author_ns": "الوداني، سعد بن الحبيب بابا",
+    "author_viaf": "https://viaf.org/viaf/19166060167380320858",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022095361",
+    "uniform_title": "Wadānī, Saʻd ibn al-Ḥabīb Bābā, active 17th century. Aḍwāʼ al-shamsīyah ʻalá al-Tuḥfah al-qudsīyah",
+    "uniform_title_key": "5339",
+    "uniform_title_viaf": "https://viaf.org/viaf/4318166063383180560005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022095362",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الوداني، سعد بن الحبيب بابا",
+      "name": "Wadānī, Saʻd ibn al-Ḥabīb Bābā, active 17th century",
+      "viaf": "https://viaf.org/viaf/19166060167380320858",
+      "lc": "https://id.loc.gov/authorities/names/no2022095361"
+     },
+     {
+      "name": "Ibn al-Hāʼim, Aḥmad ibn Muḥammad, -1412",
+      "viaf": "https://viaf.org/viaf/56587788",
+      "lc": "https://id.loc.gov/authorities/names/n88296788"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works",
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "الأضواء-الشمسیة-علی-التحفة-القدسیة-107755",
+    "method": "title_author",
+    "via_record": "vhmml:160222"
+   }
+  },
+  {
+   "shelfmark": "MS 206",
+   "dimensions": "21.2×15.5سم",
+   "incipit_text": "الحمد لله الذی رفع السموات ونصب الجبال",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832289",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832289,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832289",
+    "shelfmark": "MS 206",
+    "project": "ELID YARO03 00206",
+    "title": "Sharḥ Qaṭr al-nadá",
+    "title_ns": "شرح قطر الندى",
+    "alternate_titles": [
+     "Commentary on Ibn Hishām's grammar Qaṭr al-nadá"
+    ],
+    "author": "Sibṭ al-Māridīnī, Badr al-Dīn Muḥammad ibn Muḥammad, 1423-1506",
+    "author_ns": "سبط المارديني، بدر الدين محمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/56597947",
+    "author_lc": "https://id.loc.gov/authorities/names/n84182375",
+    "uniform_title": "Sibṭ al-Māridīnī, Badr al-Dīn Muḥammad ibn Muḥammad, 1423- Sharḥ Qaṭr al-nadá",
+    "uniform_title_key": "5348",
+    "uniform_title_viaf": "https://viaf.org/viaf/7340165272155410690000",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022058628",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "سبط المارديني، بدر الدين محمد بن محمد",
+      "name": "Sibṭ al-Māridīnī, Badr al-Dīn Muḥammad ibn Muḥammad, 1423-1506",
+      "viaf": "https://viaf.org/viaf/56597947",
+      "lc": "https://id.loc.gov/authorities/names/n84182375"
+     },
+     {
+      "name": "Ibn Hishām, ʻAbd Allāh ibn Yūsuf, 1309-1360",
+      "viaf": "https://viaf.org/viaf/19911704",
+      "lc": "https://id.loc.gov/authorities/names/n82220489"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Grammars"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "شرح-قطر-الندی-107759",
+    "method": "title_author",
+    "via_record": "vhmml:160248"
+   }
+  },
+  {
+   "shelfmark": "MS 207",
+   "dimensions": "20.7×16.6سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832290",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832290,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832290",
+    "shelfmark": "MS 207",
+    "project": "ELID YARO03 00207",
+    "title": "Tuḥfat al-ḥukkām fī nukat al-ʻuqūd wa-al-aḥkām",
+    "title_ns": "تحفة الحكام في نكت العقود والأحكام",
+    "author": "Ibn ʻĀṣim, Muḥammad ibn Muḥammad, 1359-1426",
+    "author_ns": "ابن عاصم، محمد بن محمد",
+    "author_viaf": "https://viaf.org/viaf/90047023",
+    "author_lc": "https://id.loc.gov/authorities/names/n90727166",
+    "uniform_title": "Ibn ʻĀṣim, Muḥammad ibn Muḥammad, 1359-1426. Tuḥfat al-ḥukkām fī nukat al-ʻuqūd wa-al-aḥkām",
+    "uniform_title_key": "2086",
+    "uniform_title_viaf": "https://viaf.org/viaf/181377275",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/nr99020835",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن عاصم، محمد بن محمد",
+      "name": "Ibn ʻĀṣim, Muḥammad ibn Muḥammad, 1359-1426",
+      "viaf": "https://viaf.org/viaf/90047023",
+      "lc": "https://id.loc.gov/authorities/names/n90727166"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "Up to باب في المعاوضة, page 91",
+    "genres": [
+     "Poems",
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "تحفة-الحکام-فی-نکت-العقود-والاحکام-101470",
+    "method": "title_author",
+    "via_record": "vhmml:133420"
+   }
+  },
+  {
+   "shelfmark": "MS 216",
+   "dimensions": "21.9×16.8سم",
+   "incipit_text": "عرج بمنعرج الهضاب الورد",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832299",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832299,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832299",
+    "shelfmark": "MS 216",
+    "project": "ELID YARO03 00216",
+    "title": "al-Qaṣīdah al-dālīyah",
+    "title_ns": "القصيدة الدالية",
+    "author": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691",
+    "author_ns": "اليوسي، الحسن بن مسعود",
+    "author_viaf": "https://viaf.org/viaf/39673372",
+    "author_lc": "https://id.loc.gov/authorities/names/n82152822",
+    "uniform_title": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691. Qaṣīdah al-dālīyah",
+    "uniform_title_key": "4584",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "اليوسي، الحسن بن مسعود",
+      "name": "Yūsī, al-Ḥasan ibn Masʻūd, 1630 or 1631-1691",
+      "viaf": "https://viaf.org/viaf/39673372",
+      "lc": "https://id.loc.gov/authorities/names/n82152822"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "القصیدة-الدالیة-107697",
+    "method": "title_author",
+    "via_record": "vhmml:159061"
+   }
+  },
+  {
+   "shelfmark": "ELID YARO03 00252",
+   "dimensions": "14.8×21سم",
+   "copy_date_raw": "27 رمضان 1439ق",
+   "incipit_text": "الحمد لله الذی هدانا للإیمان والإسلام والصلاة علی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832333",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832333,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832333",
+    "project": "ELID YARO03 00252",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات",
+    "alternate_titles": [
+     "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "date": "27 Ramaḍān 1439 AH",
+    "year": 2018,
+    "part_notes": "Copied by الإمام محمد بن سنوس جكتي, page 1",
+    "notes": "EXCLUSION: this manuscript should not be activated. It has been excluded because it is a photocopy and includes private information (personal phone number), page 1 (and elsewhere throughout the text)",
+    "genres": [
+     "Prayer books"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 259",
+   "dimensions": "14.8×21سم",
+   "copy_date_raw": "27 رمضان 1439ق",
+   "incipit_text": "الحمد لله الذی هدانا للإیمان والإسلام والصلاة علی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832340",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832340,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832340",
+    "shelfmark": "MS 259",
+    "project": "ELID YARO03 00259",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات",
+    "alternate_titles": [
+     "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار"
+    ],
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "date": "27 Ramaḍān 1439 AH",
+    "year": 2018,
+    "part_notes": "Copied by الإمام محمد بن سنوس جكتي, page 1",
+    "notes": "EXCLUSION: this manuscript should not be activated. It has been excluded because it is a photocopy and includes private information (personal phone number), page 1 (and elsewhere throughout the text)",
+    "genres": [
+     "Prayer books"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 261",
+   "dimensions": "21×30.1سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832342",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832342,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832342",
+    "shelfmark": "MS 261",
+    "project": "ELID YARO03 00261",
+    "title": "Tas'hīl li-ʻulūm al-tanzīl",
+    "title_ns": "التسهيل لعلوم التنزيل",
+    "author": "Gharnāṭī, Muḥammad ibn Aḥmad, 1297 or 1298-1359",
+    "author_ns": "الغرناطي، محمد بن أحمد",
+    "author_viaf": "https://viaf.org/viaf/37244581",
+    "author_lc": "https://id.loc.gov/authorities/names/no99011936",
+    "uniform_title": "Gharnāṭī, Muḥammad ibn Aḥmad, 1297 or 1298-1359. Tas'hīl li-ʻulūm al-tanzīl",
+    "uniform_title_key": "7254",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الغرناطي، محمد بن أحمد",
+      "name": "Gharnāṭī, Muḥammad ibn Aḥmad, 1297 or 1298-1359",
+      "viaf": "https://viaf.org/viaf/37244581",
+      "lc": "https://id.loc.gov/authorities/names/no99011936"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Tafsīr",
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "التسهیل-لعلوم-التنزیل-108845",
+    "method": "title_author",
+    "via_record": "vhmml:148937"
+   }
+  },
+  {
+   "shelfmark": "MS 263",
+   "dimensions": "15×20.8سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832344",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832344,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832344",
+    "shelfmark": "MS 263",
+    "project": "ELID YARO03 00263",
+    "title": "Risālah",
+    "title_ns": "الرسالة",
+    "author": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+    "author_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/97053582",
+    "author_lc": "https://id.loc.gov/authorities/names/n82235929",
+    "uniform_title": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century. Risālah",
+    "uniform_title_key": "2091",
+    "uniform_title_viaf": "https://viaf.org/viaf/294730217",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n84183747",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن أبي زيد القيرواني، عبد الله بن عبد الرحمن",
+      "name": "Ibn Abī Zayd al-Qayrawānī, ʻAbd Allāh ibn ʻAbd al-Raḥmān, active 10th century",
+      "viaf": "https://viaf.org/viaf/97053582",
+      "lc": "https://id.loc.gov/authorities/names/n82235929"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "الرسالة-فی-الفقه-علی-مذهب-الامام-مالک-101484",
+    "method": "override",
+    "via_record": "vhmml:135176"
+   }
+  },
+  {
+   "shelfmark": "MS 264",
+   "dimensions": "14.7×19.1سم",
+   "incipit_text": "الحمد لله علی ما أنعم وعلم من البیان ما لم نعلم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832345",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832345,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832345",
+    "shelfmark": "MS 264",
+    "project": "ELID YARO03 00264",
+    "title": "Talkhīṣ al-Miftāḥ",
+    "title_ns": "تلخيص المفتاح",
+    "alternate_titles": [
+     "Abridgement of al-Sakkākī's treatise Miftāḥ al-ʻulūm"
+    ],
+    "author": "Qazwīnī, Jalāl al-Dīn Muḥammad ibn ʻAbd al-Raḥmān, 1267 or 1268-1338",
+    "author_ns": "القزويني، جلال الدين محمد بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/27296672",
+    "author_lc": "https://id.loc.gov/authorities/names/n84038585",
+    "uniform_title": "Qazwīnī, Jalāl al-Dīn Muḥammad ibn ʻAbd al-Raḥmān, 1267 or 1268-1338. Talkhīṣ Miftāḥ al-ʻulūm",
+    "uniform_title_key": "2110",
+    "uniform_title_viaf": "https://viaf.org/viaf/317131324",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2020012564",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "القزويني، جلال الدين محمد بن عبد الرحمن",
+      "name": "Qazwīnī, Jalāl al-Dīn Muḥammad ibn ʻAbd al-Raḥmān, 1267 or 1268-1338",
+      "viaf": "https://viaf.org/viaf/27296672",
+      "lc": "https://id.loc.gov/authorities/names/n84038585"
+     },
+     {
+      "name": "Sakkākī, Yūsuf ibn Abī Bakr, 1160-1229",
+      "viaf": "https://viaf.org/viaf/61532835",
+      "lc": "https://id.loc.gov/authorities/names/n84031911"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Rhetorical works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "talxis-ul-mifta-fi-l-maani-wa-l-bayan-v9-401",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 265",
+   "dimensions": "15.7×21.7سم",
+   "incipit_text": "الحمد لله رب العالمین الموجود للأشیاء بلا معین",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832346",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832346,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832346",
+    "shelfmark": "MS 265",
+    "project": "ELID YARO03 00265",
+    "title": "Kashf al-asrār ʻammā khafiya ʻan al-afkār",
+    "title_ns": "كشف الأسرار فيما خفي من الأفكار",
+    "alternate_titles": [
+     "Answers to theological questions"
+    ],
+    "author": "Ibn al-ʻImād al-Aqfahsī, Aḥmad, approximately 1349-1405",
+    "author_ns": "ابن العماد الأقفهسي، أحمد",
+    "author_viaf": "https://viaf.org/viaf/90043858",
+    "author_lc": "https://id.loc.gov/authorities/names/nr91043779",
+    "uniform_title": "Ibn al-ʻImād al-Aqfahsī, Aḥmad, approximately 1349-1405. Kashf al-asrār ʻammā khafiya ʻan al-afkār",
+    "uniform_title_key": "6121",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن العماد الأقفهسي، أحمد",
+      "name": "Ibn al-ʻImād al-Aqfahsī, Aḥmad, approximately 1349-1405",
+      "viaf": "https://viaf.org/viaf/90043858",
+      "lc": "https://id.loc.gov/authorities/names/nr91043779"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "kasf-ul-asrar-amma-xafa-an-gawami-il-fahm-afkar-v26-380",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 267",
+   "dimensions": "14.8×19سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832348",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832348,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832348",
+    "shelfmark": "MS 267",
+    "project": "ELID YARO03 00267",
+    "title": "al-Mukhtaṣar",
+    "title_ns": "المختصر",
+    "author": "Khalīl ibn Isḥāq al-Jundī, -1365?",
+    "author_ns": "خليل بن إسحاق الجندي",
+    "author_viaf": "https://viaf.org/viaf/301832738",
+    "author_lc": "https://id.loc.gov/authorities/names/n79121389",
+    "uniform_title": "Khalīl ibn Isḥāq al-Jundī, -1365? Mukhtaṣar",
+    "uniform_title_key": "1250",
+    "uniform_title_viaf": "https://viaf.org/viaf/184317704",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n85237261",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "خليل بن إسحاق الجندي",
+      "name": "Khalīl ibn Isḥāq al-Jundī, -1365?",
+      "viaf": "https://viaf.org/viaf/301832738",
+      "lc": "https://id.loc.gov/authorities/names/n79121389"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "notes": "In the images of pages 215 and 216, the text is upside down",
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "المختصر-72457",
+    "method": "fihrist_key",
+    "via_record": "manuscript_7484"
+   }
+  },
+  {
+   "shelfmark": "MS 268",
+   "dimensions": "15.8×21.6سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832349",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832349,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832349",
+    "shelfmark": "MS 268",
+    "project": "ELID YARO03 00268",
+    "title": "al-Maṭāliʻ al-saʻīdah fī sharḥ al-Farīdah",
+    "title_ns": "المطالع السعيدة في شرح الفريدة",
+    "alternate_titles": [
+     "Commentary on his own treatise al-Farīdah"
+    ],
+    "author": "Suyūṭī, Jalāl al-Dīn ʻAbd al-Raḥmān ibn Abī Bakr, 1445-1505",
+    "author_ns": "السيوطي، جلال الدين عبد الرحمن بن ابي بكر",
+    "author_viaf": "https://viaf.org/viaf/90051632",
+    "author_lc": "https://id.loc.gov/authorities/names/n80081636",
+    "uniform_title": "Suyūṭī, 1445-1505. Maṭāliʻ al-saʻīdah fī sharḥ al-Farīdah",
+    "uniform_title_key": "12403",
+    "uniform_title_viaf": "https://viaf.org/viaf/183465784",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n79012634",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "السيوطي، جلال الدين عبد الرحمن بن ابي بكر",
+      "name": "Suyūṭī, Jalāl al-Dīn ʻAbd al-Raḥmān ibn Abī Bakr, 1445-1505",
+      "viaf": "https://viaf.org/viaf/90051632",
+      "lc": "https://id.loc.gov/authorities/names/n80081636"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "al-matali-us-saida-fi-s-il-farida-v29-1794",
+    "method": "title_author"
+   }
+  },
+  {
+   "shelfmark": "MS 271",
+   "dimensions": "15.9×22.5سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832351",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832351,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832351",
+    "shelfmark": "MS 271",
+    "project": "ELID YARO03 00271",
+    "title": "al-Ḥāshiyah al-kubrá ʻalá Sharḥ Kubrá al-Sanūsī",
+    "title_ns": "الحاشية الكبرى على شرح كبرى السنوسي",
+    "alternate_titles": [
+     "al-Ḥāshiyah al-kubrá ʻalá Sharḥ al-Sanūsīyah al-kubrá",
+     "Ḥāshiyat al-Manjūr al-kubrá ʻalá Sharḥ al-Sanūsīyah al-kubrá",
+     "Commentary on al-Sanūsī's commentary on his own treatise al-ʻAqīdah al-kubrá"
+    ],
+    "author": "Manjūr, Aḥmad ibn ʻAlī, 1520 or 1521-1586 or 1587",
+    "author_ns": "المنجور، أحمد بن علي",
+    "author_viaf": "https://viaf.org/viaf/54030801",
+    "author_lc": "https://id.loc.gov/authorities/names/nr94021060",
+    "uniform_title": "Manjūr, Aḥmad ibn ʻAlī, 1520 or 1521-1586 or 1587. Ḥāshiyah al-kubrá ʻalá Sharḥ Kubrá al-Sanūsī",
+    "uniform_title_key": "12404",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "المنجور، أحمد بن علي",
+      "name": "Manjūr, Aḥmad ibn ʻAlī, 1520 or 1521-1586 or 1587",
+      "viaf": "https://viaf.org/viaf/54030801",
+      "lc": "https://id.loc.gov/authorities/names/nr94021060"
+     },
+     {
+      "name": "Sanūsī, Muḥammad ibn Yūsuf, approximately 1427-approximately 1490",
+      "viaf": "https://viaf.org/viaf/90044487",
+      "lc": "https://id.loc.gov/authorities/names/n84016675"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "title": "الحاشیة الکبری علی شرح کبری السنوسی",
+    "author_name": "المنجور، أحمد بن علی",
+    "language": "عربی",
+    "transliteration": "al-ḥāšiya-l kubrá ‘alá šarḥ kubrá-is sanūsī",
+    "key": "vhmml:12404",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 272",
+   "dimensions": "15.1×21.2سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832352",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832352,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832352",
+    "shelfmark": "MS 272",
+    "project": "ELID YARO03 00272",
+    "title": "Sharḥ ʻalá Alfīyat Ibn Mālik",
+    "title_ns": "شرح على ألفية ابن مالك",
+    "alternate_titles": [
+     "Commentary on Ibn Mālik's Alfīyah"
+    ],
+    "author": "Ibn ʻAqīl, ʻAbd Allāh ibn ʻAbd al-Raḥmān, 1294?-1367",
+    "author_ns": "ابن عقيل، عبد الله بن عبد الرحمن",
+    "author_viaf": "https://viaf.org/viaf/96982850",
+    "author_lc": "https://id.loc.gov/authorities/names/n83056172",
+    "uniform_title": "Ibn ʻAqīl, ʻAbd Allāh ibn ʻAbd al-Raḥmān, 1294?-1367. Sharḥ Ibn ʻAqīl ʻalá Alfīyat Ibn Mālik",
+    "uniform_title_key": "1229",
+    "uniform_title_viaf": "https://viaf.org/viaf/178221330",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n83056193",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن عقيل، عبد الله بن عبد الرحمن",
+      "name": "Ibn ʻAqīl, ʻAbd Allāh ibn ʻAbd al-Raḥmān, 1294?-1367",
+      "viaf": "https://viaf.org/viaf/96982850",
+      "lc": "https://id.loc.gov/authorities/names/n83056172"
+     },
+     {
+      "name": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274",
+      "viaf": "https://viaf.org/viaf/12537163",
+      "lc": "https://id.loc.gov/authorities/names/n83056178"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "s-u-alfiyyat-i-ibn-i-malik-v19-155",
+    "method": "override"
+   }
+  },
+  {
+   "shelfmark": "MS 275",
+   "dimensions": "15.5×21.2سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/832354",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 832354,
+    "url": "https://w3id.org/vhmml/readingRoom/view/832354",
+    "shelfmark": "MS 275",
+    "project": "ELID YARO03 00275",
+    "title": "Sharḥ Shudhūr al-dhahab fī maʻrifat kalām al-ʻArab",
+    "title_ns": "شرح شذور الذهب في معرفة كلام العرب",
+    "alternate_titles": [
+     "Commentary on his own grammar Shudhūr al-dhahab"
+    ],
+    "author": "Ibn Hishām, ʻAbd Allāh ibn Yūsuf, 1309-1360",
+    "author_ns": "ابن هشام، عبد الله بن يوسف",
+    "author_viaf": "https://viaf.org/viaf/19911704",
+    "author_lc": "https://id.loc.gov/authorities/names/n82220489",
+    "uniform_title": "Ibn Hishām, ʻAbd Allāh ibn Yūsuf, 1309-1360. Sharḥ Shudhūr al-dhahab fī maʻrifat kalām al-ʻArab",
+    "uniform_title_key": "2112",
+    "uniform_title_viaf": "https://viaf.org/viaf/293157040159767040005",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2019145587",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن هشام، عبد الله بن يوسف",
+      "name": "Ibn Hishām, ʻAbd Allāh ibn Yūsuf, 1309-1360",
+      "viaf": "https://viaf.org/viaf/19911704",
+      "lc": "https://id.loc.gov/authorities/names/n82220489"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Grammars",
+     "Commentaries"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "s-u-suur-id-ahab-fi-marifat-i-kalam-il-arab-v19-2013",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 270",
+   "dimensions": "16.8×23.9سم",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/854487",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 854487,
+    "url": "https://w3id.org/vhmml/readingRoom/view/854487",
+    "shelfmark": "MS 270",
+    "project": "ELID YARO03 00270",
+    "title": "Maqāmāt",
+    "title_ns": "مقامات",
+    "author": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+    "author_ns": "الحريري، القاسم بن علي",
+    "author_viaf": "https://viaf.org/viaf/9907600",
+    "author_lc": "https://id.loc.gov/authorities/names/n82164402",
+    "uniform_title": "Ḥarīrī, 1054-1122. Maqāmāt",
+    "uniform_title_key": "390",
+    "uniform_title_viaf": "https://viaf.org/viaf/183074928",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n82164962",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الحريري، القاسم بن علي",
+      "name": "Ḥarīrī, al-Qāsim ibn ʻAlī, 1054-1122",
+      "viaf": "https://viaf.org/viaf/9907600",
+      "lc": "https://id.loc.gov/authorities/names/n82164402"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "From the 13th Maqāmah (al-Makkīyah) to the 39th Maqāmah (al-ʻUmānīyah) with inconsistent ordering",
+    "genres": [
+     "Adab literature"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "maqamat-e-hariri-v31-271",
+    "method": "fihrist_key"
+   }
+  }
+ ]
+}

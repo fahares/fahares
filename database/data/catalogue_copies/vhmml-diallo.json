@@ -1,0 +1,302 @@
+{
+ "step": "14.651",
+ "catalogue": "vhmml",
+ "library": {
+  "slug": "ml-djenne-abdoulaye-diallo",
+  "name": "کتابخانۀ خاندان عبدالله دیالو",
+  "city": "جنه",
+  "country": "مالی",
+  "full_name": "کتابخانۀ خاندان عبدالله دیالو، جنه"
+ },
+ "source": {
+  "code": "vhmml",
+  "kind": "union_catalogue",
+  "visibility": "always",
+  "short_name": "vHMML",
+  "title": "vHMML Reading Room: فهرست برخط نسخه‌های خطی کتابخانۀ موزۀ هیل و نسخه‌های خطی",
+  "publisher": "Hill Museum & Manuscript Library, Saint John's University",
+  "publication_place": "Collegeville, Minnesota",
+  "description": "فهرست برخط نسخه‌هایی که کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML) در کتابخانه‌های سراسر جهان عکس‌برداری کرده است. فرادادۀ نسخه‌ها از مجموعۀ دادۀ هفتگی vHMML برداشته شده و با مجوز Creative Commons Attribution 4.0 (CC BY 4.0) بازنشر می‌شود؛ عنوان‌ها و نام‌ها برای فهارس یکسان‌سازی و با آثار سایت تطبیق داده شده‌اند. تصویر نسخه‌ها در خود vHMML است."
+ },
+ "copies": [
+  {
+   "shelfmark": "MS 3",
+   "pages": 246,
+   "dimensions": "16.8×20.7سم",
+   "copy_date_raw": "سدۀ 19م",
+   "incipit_text": "الحمد لله الذی هدانا للإیمان والإسلام والصلاة علی",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/830290",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 830290,
+    "url": "https://w3id.org/vhmml/readingRoom/view/830290",
+    "shelfmark": "MS 3",
+    "project": "ELID DIAL01 00003",
+    "title": "Dalāʼil al-khayrāt",
+    "title_ns": "دلائل الخيرات",
+    "author": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+    "author_ns": "الجزولي، محمد بن سليمان",
+    "author_viaf": "https://viaf.org/viaf/60346321",
+    "author_lc": "https://id.loc.gov/authorities/names/n78093327",
+    "uniform_title": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465. Dalāʼil al-khayrāt",
+    "uniform_title_key": "903",
+    "uniform_title_viaf": "https://viaf.org/viaf/185147095096825082142",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/no2022034923",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الجزولي، محمد بن سليمان",
+      "name": "Jazūlī, Muḥammad ibn Sulaymān, 1404-1465",
+      "viaf": "https://viaf.org/viaf/60346321",
+      "lc": "https://id.loc.gov/authorities/names/n78093327"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Prayer books",
+     "Prayers"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077",
+    "method": "fihrist_key"
+   }
+  },
+  {
+   "shelfmark": "MS 4",
+   "pages": 30,
+   "dimensions": "19.3×29.7سم",
+   "copy_date_raw": "سدۀ 20م",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/830291",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 830291,
+    "url": "https://w3id.org/vhmml/readingRoom/view/830291",
+    "shelfmark": "MS 4",
+    "project": "ELID DIAL01 00004",
+    "title": "Praise poems",
+    "title_ns": "منظومة في المدح",
+    "author": "Mālik Sy, al-Ḥājj, 1853-1922",
+    "author_ns": "مالك سي، الحاج",
+    "author_viaf": "https://viaf.org/viaf/7623595",
+    "author_lc": "https://id.loc.gov/authorities/names/no2011023837",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "مالك سي، الحاج",
+      "name": "Mālik Sy, al-Ḥājj, 1853-1922",
+      "viaf": "https://viaf.org/viaf/7623595",
+      "lc": "https://id.loc.gov/authorities/names/no2011023837"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "item_notes": "Selection of poems in praise of the Prophet and Aḥmad al-Tijānī taken from the author's Dīwān",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "title": "منظومة فی المدح",
+    "author_name": "مالک سی، الحاج",
+    "language": "عربی",
+    "transliteration": "praise poems",
+    "method": "no_match"
+   }
+  },
+  {
+   "shelfmark": "MS 8",
+   "pages": 10,
+   "dimensions": "17.9×23سم",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "قال أهل الحق حقائق الأشیاء ثابتة والعلم بها متحقق",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/830295",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 830295,
+    "url": "https://w3id.org/vhmml/readingRoom/view/830295",
+    "shelfmark": "MS 8",
+    "project": "ELID DIAL01 00008",
+    "title": "al-ʻAqāʼid",
+    "title_ns": "العقائد النسفية",
+    "author": "Nasafī, ʻUmar ibn Muḥammad, 1068?-1142",
+    "author_ns": "النسفي، عمر بن محمد",
+    "author_viaf": "https://viaf.org/viaf/90041228",
+    "author_lc": "https://id.loc.gov/authorities/names/n79106197",
+    "uniform_title": "Nasafī, ʻUmar ibn Muḥammad, 1068?-1142. ʻAqāʼid",
+    "uniform_title_key": "1223",
+    "uniform_title_viaf": "https://viaf.org/viaf/309494249",
+    "uniform_title_lc": "https://id.loc.gov/authorities/names/n2017001846",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "النسفي، عمر بن محمد",
+      "name": "Nasafī, ʻUmar ibn Muḥammad, 1068?-1142",
+      "viaf": "https://viaf.org/viaf/90041228",
+      "lc": "https://id.loc.gov/authorities/names/n79106197"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "العقائد-83459",
+    "method": "fihrist_key",
+    "via_record": "manuscript_11478"
+   }
+  },
+  {
+   "shelfmark": "MS 10",
+   "pages": 6,
+   "dimensions": "17.1×21.6سم",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "یقول یحیی القرطبی الدار المرتجی مثوبة الغفار",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/830297",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 830297,
+    "url": "https://w3id.org/vhmml/readingRoom/view/830297",
+    "shelfmark": "MS 10",
+    "project": "ELID DIAL01 00010",
+    "title": "Muqaddimah al-Qurṭubīyah",
+    "title_ns": "المقدمة القرطبية",
+    "alternate_titles": [
+     "أرجوزة الولدان",
+     "Urjūzat al-wildān"
+    ],
+    "author": "Ibn Saʻdūn, Yaḥyá ibn ʻUmar, 1093 or 1094-1172",
+    "author_ns": "ابن سعدون، يحيى بن عمر",
+    "author_viaf": "https://viaf.org/viaf/90065131",
+    "author_lc": "https://id.loc.gov/authorities/names/no2004110652",
+    "uniform_title": "Ibn Saʻdūn, Yaḥyá ibn ʻUmar, 1093 or 1094-1172. Muqaddimah al-Qurṭubīyah",
+    "uniform_title_key": "4569",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "ابن سعدون، يحيى بن عمر",
+      "name": "Ibn Saʻdūn, Yaḥyá ibn ʻUmar, 1093 or 1094-1172",
+      "viaf": "https://viaf.org/viaf/90065131",
+      "lc": "https://id.loc.gov/authorities/names/no2004110652"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Legal works"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "المقدمة-القرطبیة-107691",
+    "method": "title_author",
+    "via_record": "vhmml:159017"
+   }
+  },
+  {
+   "shelfmark": "MS 14",
+   "pages": 8,
+   "dimensions": "17.1×22.1سم",
+   "copy_date_raw": "1342ق",
+   "incipit_text": "الجد بالجد والحرمان بالکسل",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/830301",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 830301,
+    "url": "https://w3id.org/vhmml/readingRoom/view/830301",
+    "shelfmark": "MS 14",
+    "project": "ELID DIAL01 00014",
+    "title": "Lāmīyah",
+    "title_ns": "لامية الصفدي",
+    "author": "Ṣafadī, Khalīl ibn Aybak, approximately 1297-1363",
+    "author_ns": "الصفدي، خليل بن ايبك",
+    "author_viaf": "https://viaf.org/viaf/90041179",
+    "author_lc": "https://id.loc.gov/authorities/names/n82074055",
+    "uniform_title": "Ṣafadī, Khalīl ibn Aybak, approximately 1297-1363. Lāmīyah",
+    "uniform_title_key": "9532",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "الصفدي، خليل بن ايبك",
+      "name": "Ṣafadī, Khalīl ibn Aybak, approximately 1297-1363",
+      "viaf": "https://viaf.org/viaf/90041179",
+      "lc": "https://id.loc.gov/authorities/names/n82074055"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "date": "1342 AH",
+    "year": 1923,
+    "item_notes": "<p>Widely known poem that is attributed sometimes in West Africa to one Ibrāhīm al-Taymī</p>",
+    "part_notes": "<p>Copied 17 al-Rabīʻ al-Awwal 1342 AH (approximately 23 October 1923), page 7</p>",
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "لامیة-الصفدی-110012",
+    "method": "title_author",
+    "via_record": "vhmml:238235"
+   }
+  },
+  {
+   "shelfmark": "MS 42",
+   "pages": 4,
+   "dimensions": "17×21.9سم",
+   "copy_date_raw": "سدۀ 20م",
+   "incipit_text": "الکریم یقبل تائبا",
+   "source_kind": "online",
+   "source_url": "https://w3id.org/vhmml/readingRoom/view/830327",
+   "source_text": "vHMML Reading Room، کتابخانۀ موزۀ هیل و نسخه‌های خطی (HMML)",
+   "vhmml": {
+    "record": 830327,
+    "url": "https://w3id.org/vhmml/readingRoom/view/830327",
+    "shelfmark": "MS 42",
+    "project": "ELID DIAL01 00042",
+    "title": "Alphabetical poem",
+    "title_ns": "قصيدة بالحروف الأبجدية",
+    "author": "Ruqayyah bint Muḥammad ibn Saʻd",
+    "author_ns": "رقيـة بنـت محمـد بـن سـعد",
+    "author_viaf": "https://viaf.org/viaf/35164476224625911169",
+    "author_lc": "https://id.loc.gov/authorities/names/no2022016369",
+    "uniform_title": "Ruqayyah bint Muḥammad ibn Saʻd. Alphabetical poem",
+    "uniform_title_key": "4596",
+    "contributors": [
+     {
+      "type": "Author",
+      "name_ns": "رقيـة بنـت محمـد بـن سـعد",
+      "name": "Ruqayyah bint Muḥammad ibn Saʻd",
+      "viaf": "https://viaf.org/viaf/35164476224625911169",
+      "lc": "https://id.loc.gov/authorities/names/no2022016369"
+     }
+    ],
+    "languages": [
+     "Arabic"
+    ],
+    "genres": [
+     "Poems"
+    ],
+    "acknowledgments": "Initial metadata by Ousman Yaro; cataloged by Ghayde Ghraowi"
+   },
+   "work": {
+    "slug": "قصیدة-بالحروف-الأبجدیة-107703",
+    "method": "title_author",
+    "via_record": "vhmml:159331"
+   }
+  }
+ ]
+}
