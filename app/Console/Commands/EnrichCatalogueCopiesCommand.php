@@ -71,7 +71,8 @@ class EnrichCatalogueCopiesCommand extends Command
             $lines = array_merge($lines, $read);
         }
         $this->counts = ['copies' => 0, 'unchanged' => 0, 'notes' => 0, 'skipped: no such library' => 0, 'skipped: no such copy' => 0,
-            'skipped: two copies of the shelfmark' => 0, 'skipped: another record' => 0, 'taken back: no line now' => 0] + array_fill_keys(array_keys(self::FIELDS), 0);
+            'skipped: two copies of the shelfmark' => 0, 'skipped: another record' => 0, 'taken back: no line now' => 0]
+            + array_fill_keys(array_keys(self::FIELDS), 0) + ['images' => 0];
 
         foreach (array_chunk($lines, max(1, (int) $this->option('chunk'))) as $batch) {
             $copies = $this->copies($batch);
@@ -136,8 +137,8 @@ class EnrichCatalogueCopiesCommand extends Command
                 $bad = $bad || ! isset(ManuscriptNote::TYPES[$note['type'] ?? '']) || trim((string) ($note['text'] ?? '')) === ''
                     || ! in_array($note['lang'] ?? null, self::LANGS, true);
             }
-            foreach ($bad ? [] : array_keys($line['fields'] ?? []) as $field) {
-                $bad = $bad || ! array_key_exists($field, self::FIELDS);
+            foreach ($bad ? [] : $line['fields'] ?? [] as $field => $value) {
+                $bad = $bad || ! (array_key_exists($field, self::FIELDS) || ($field === 'images' && is_string($value) && str_starts_with($value, 'https://')));
             }
             if ($bad) {
                 $this->error("{$path}, line {$n}: not a valid line.");
@@ -183,6 +184,10 @@ class EnrichCatalogueCopiesCommand extends Command
         $sameNotes = $mine->map(fn ($n) => ['type' => $n->type, 'text' => $n->text, 'lang' => $n->lang])->values()->all() === $notes;
         // a column is filled while it is empty; one this command filled before follows the file
         $filled = $metadata['enriched']['fields'] ?? [];
+        // the address of the copy's images in its catalogue or a digital library goes to its record (metadata)
+        $images = $line['fields']['images'] ?? null;
+        unset($line['fields']['images']);
+        $sameImages = ($metadata[$line['catalogue']]['images'] ?? null) === $images;
         $columns = [];
         foreach ($line['fields'] ?? [] as $field => $value) {
             $value = is_string($value) ? trim($value) : (bool) $value;
@@ -192,7 +197,7 @@ class EnrichCatalogueCopiesCommand extends Command
             }
         }
         $fields = array_values(array_unique([...array_intersect($filled, array_keys($line['fields'] ?? [])), ...array_keys($columns)]));
-        if ($sameNotes && ! $columns && $fields === $filled) {
+        if ($sameNotes && $sameImages && ! $columns && $fields === $filled) {
             $this->counts['unchanged']++;
 
             return;
@@ -202,8 +207,14 @@ class EnrichCatalogueCopiesCommand extends Command
         foreach (array_keys($columns) as $field) {
             $this->counts[$field]++;
         }
+        $this->counts['images'] += (int) ($images && ! $sameImages);
         if ($dry) {
             return;
+        }
+        if ($images) {
+            $metadata[$line['catalogue']]['images'] = $images;
+        } else {
+            unset($metadata[$line['catalogue']]['images']);
         }
         DB::transaction(function () use ($copy, $metadata, $line, $notes, $sameNotes, $mine, $own, $columns, $fields) {
             if (! $sameNotes) {
@@ -239,10 +250,12 @@ class EnrichCatalogueCopiesCommand extends Command
             $columns[$field] = self::FIELDS[$field];
             $this->counts[$field] += (int) $count;
         }
+        $catalogue = $metadata['enriched']['catalogue'] ?? null;
+        $this->counts['images'] += (int) ($count && isset($metadata[$catalogue]['images']));
         if ($dry) {
             return;
         }
-        unset($metadata['enriched']);
+        unset($metadata['enriched'], $metadata[$catalogue]['images']);
         DB::transaction(function () use ($copy, $metadata, $mine, $columns) {
             DB::table('manuscript_notes')->whereIn('id', $mine)->delete();
             DB::table('manuscripts')->where('id', $copy->id)->update($columns + [

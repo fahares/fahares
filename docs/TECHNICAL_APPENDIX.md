@@ -18548,6 +18548,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - از `metadata.fihrist` پرونده‌های داده: `provenance`، `acquisition`، `condition`، `decoration`، `foliation`، `binding`، `notes`، `bibliography` و `source`.
   - از TEI: `colophon`، فقط از قلمِ خود نسخه. ترتیب قلم‌ها و مجموعه‌های `--parents` از `build.sh` خوانده می‌شود، و مجموعه‌ای که `parse_tei.py` نخوانده فقط وقتی یک قلم دارد. نیز `additions` (`annex`)، `collation`، `catchwords`، `support`/`material` (پوست) و `origPlace` (اگر در فهرست جای‌های vHMML باشد به `copy_place`، وگرنه یادداشت).
   - کد سه‌حرفی چسبیده به آغاز ارجاع‌های مجموعۀ میناسیان پاک می‌شود («FAWFerdowsi»).
+- **تصویر نسخه:** `fields.images`، نشانی‌ای با `https://`، به `metadata.<catalogue>.images` می‌رود (و `--undo` آن را برمی‌دارد).
+  - `Manuscript::onlineRecord()['images']` آن را می‌دهد. `manuscripts/show` دکمۀ `data-online-images` را نشان می‌دهد، وقتی یادداشت پژوهشیِ تصویر نیست.
+  - vHMML: `viewableOnline` به نشانی رکورد.
+  - Fihrist: نخستین `ref` به `cudl…/view/MS-`، `digital.bodleian…/objects/`، `digital.info.soas…/<شماره>` یا `digitalcollections.manchester…/view/MS-`.
+  - `altIdentifier` به یادداشت `cataloguer` با برچسب Former shelfmark، Catalogue number، Other part یا Other shelfmark می‌رود. ARK کتابخانۀ بریتانیا و شمارۀ دستگاهش (`0\d\d-\d{9}`) نمی‌آیند.
 - **تست‌ها:** `EnrichCatalogueCopiesTest`، با چهار آزمون.
 - **تولید:** پس از انتشار، با پشتیبان و `prod-run`، این دو دستور به ترتیب:
   - `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz --dry-run`

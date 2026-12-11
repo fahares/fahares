@@ -87,8 +87,10 @@ class Manuscript extends Model
     /**
      * The copy's record in the online catalogue it was imported from (Fihrist, vHMML): the catalogue's name, the title
      * and author in its romanization, its credit and licence, and its cataloguer's acknowledgment; null for another copy.
+     * `images` is where the copy's images are seen, in the catalogue or a digital library (catalogs:enrich-copies, step
+     * 14.655).
      *
-     * @return ?array{name: string, romanized: string[], licence: ?array, acknowledgments: ?string}
+     * @return ?array{name: string, romanized: string[], licence: ?array, acknowledgments: ?string, images: ?string}
      */
     public function onlineRecord(): ?array
     {
@@ -96,7 +98,8 @@ class Manuscript extends Model
             $record = $this->metadata[$code] ?? null;
             if (is_array($record)) {
                 return ['name' => $catalogue['name'], 'romanized' => array_values(array_filter([$record['title'] ?? null, $record['author'] ?? null], 'is_string')),
-                    'licence' => $catalogue['licence'], 'acknowledgments' => is_string($record['acknowledgments'] ?? null) ? $record['acknowledgments'] : null];
+                    'licence' => $catalogue['licence'], 'acknowledgments' => is_string($record['acknowledgments'] ?? null) ? $record['acknowledgments'] : null,
+                    'images' => is_string($record['images'] ?? null) && str_starts_with($record['images'], 'https://') ? $record['images'] : null];
             }
         }
 
