@@ -17,8 +17,8 @@ class PushTest extends Notification
     public function toWebPush(object $notifiable, $notification = null): WebPushMessage
     {
         return (new WebPushMessage)
-            ->title('اعلان آزمایشی فهارس')
-            ->body('اعلان مرورگر در این دستگاه کار می‌کند.')
+            ->title(__('اعلان آزمایشی فهارس'))
+            ->body(__('اعلان مرورگر در این دستگاه کار می‌کند.'))
             ->icon(asset('images/brand/shamseh-192.png'))
             ->data(['url' => route('notifications.settings')]);
     }

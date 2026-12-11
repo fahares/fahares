@@ -9,7 +9,7 @@ use App\Models\SourceItem;
 use App\Models\User;
 use App\Models\Work;
 use App\Notifications\Notice;
-use App\Support\Fa;
+use App\Support\Num;
 use App\Support\MemoryLimit;
 use App\Support\SearchExport;
 use Illuminate\Bus\Queueable;
@@ -59,10 +59,12 @@ class ExportSearchResults implements ShouldQueue
         SearchExport::write($this->records($type, $ids), $type, $this->format, Storage::disk('public')->path(SearchExport::DIRECTORY . '/' . $file));
 
         $link = URL::temporarySignedRoute('search.export.file', now()->addDays(SearchExport::KEEP_DAYS), ['file' => $file]);
-        $user->notify(new Notice('search.export_ready', 'خروجی جست‌وجو آماده است',
-            [($query !== '' ? "خروجی جست‌وجوی «{$query}»" : 'خروجی فهرست') . ' با ' . Fa::num(count($ids)) . ' ردیف ساخته شد.',
-                'این پیوند تا ' . Fa::num(SearchExport::KEEP_DAYS) . ' روز کار می‌کند.'],
-            $link, 'دانلود فایل'));
+        $user->notify($user->inLanguage(fn () => new Notice('search.export_ready', __('خروجی جست‌وجو آماده است'),
+            [$query !== ''
+                ? trans_choice('خروجی جست‌وجوی «:query» با :count ردیف ساخته شد.', count($ids), ['query' => $query, 'count' => Num::num(count($ids))])
+                : trans_choice('خروجی فهرست با :count ردیف ساخته شد.', count($ids), ['count' => Num::num(count($ids))]),
+                trans_choice('این پیوند تا :count روز کار می‌کند.', SearchExport::KEEP_DAYS, ['count' => Num::num(SearchExport::KEEP_DAYS)])],
+            $link, __('دانلود فایل'))));
     }
 
     /** The records in the order of the ids, read 500 at a time so a large file does not hold them all */

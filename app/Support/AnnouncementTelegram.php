@@ -14,7 +14,8 @@ use RuntimeException;
  * admin of that channel. A notice is posted once, when it first runs; a later change of its text edits
  * the same post. Only a notice for everyone goes out, since the channel is public. The channel and
  * the footer closing every post are site settings (telegram.channel, telegram.footer). A notice written for another
- * language than the default one is not posted (the channel is Persian).
+ * language than the default one goes to that language's own channel («telegram.channel@ar», step 14.646) and is not
+ * posted while there is none; a notice for every language goes to the default channel.
  */
 class AnnouncementTelegram
 {
@@ -23,10 +24,11 @@ class AnnouncementTelegram
 
     public const CAPTION_LIMIT = 1024;
 
+    // @i18n
     public const DEFAULT_LINK_LABEL = 'بیشتر بخوانید';
 
     /** The post as Telegram HTML: the notice (or its own Telegram text), its link, the footer. */
-    public static function compose(?string $title, ?string $body, ?string $own, ?string $linkUrl, ?string $linkLabel): string
+    public static function compose(?string $title, ?string $body, ?string $own, ?string $linkUrl, ?string $linkLabel, ?string $locale = null): string
     {
         $e = fn (?string $s) => htmlspecialchars(trim((string) $s), ENT_QUOTES | ENT_HTML401, 'UTF-8');
 
@@ -40,9 +42,9 @@ class AnnouncementTelegram
             }
         }
         if ($linkUrl) {
-            $parts[] = '🔗 <a href="' . $e(self::absolute($linkUrl)) . '">' . $e($linkLabel ?: self::DEFAULT_LINK_LABEL) . '</a>';
+            $parts[] = '🔗 <a href="' . $e(self::absolute($linkUrl)) . '">' . $e($linkLabel ?: __(self::DEFAULT_LINK_LABEL, [], self::language($locale))) . '</a>';
         }
-        $footer = trim((string) SiteSetting::get('telegram.footer'));
+        $footer = trim((string) self::setting('telegram.footer', $locale));
         if ($footer !== '') {
             $parts[] = $e($footer);
         }
@@ -52,7 +54,7 @@ class AnnouncementTelegram
 
     public static function for(Announcement $a): string
     {
-        return self::compose($a->title, $a->body, $a->telegram_text, $a->link_url, $a->link_label);
+        return self::compose($a->title, $a->body, $a->telegram_text, $a->link_url, $a->link_label, $a->locale);
     }
 
     /** The length Telegram counts: UTF-16 units of the visible text. */
@@ -68,10 +70,23 @@ class AnnouncementTelegram
         return str_starts_with($url, '/') ? url($url) : $url;
     }
 
-    /** The channel as the API wants it: @name, or a numeric chat id */
-    public static function channel(): ?string
+    private static function language(?string $locale): string
     {
-        $name = trim((string) SiteSetting::get('telegram.channel'));
+        return $locale ?? config('locales.default');
+    }
+
+    /** A Telegram setting of a language: the default language's own, another one's «key@language» and never the default's */
+    private static function setting(string $key, ?string $locale): ?string
+    {
+        $locale = self::language($locale);
+
+        return $locale === config('locales.default') ? SiteSetting::get($key) : SiteSetting::localized($key, $locale);
+    }
+
+    /** The channel as the API wants it: @name, or a numeric chat id; null when the language has none */
+    public static function channel(?string $locale = null): ?string
+    {
+        $name = trim((string) self::setting('telegram.channel', $locale));
         if ($name === '') {
             return null;
         }
@@ -80,9 +95,9 @@ class AnnouncementTelegram
     }
 
     /** The channel's public link (https://t.me/name), or null when it is unset or only a numeric chat id */
-    public static function channelUrl(): ?string
+    public static function channelUrl(?string $locale = null): ?string
     {
-        $name = ltrim(trim((string) SiteSetting::get('telegram.channel')), '@');
+        $name = ltrim(trim((string) self::setting('telegram.channel', $locale)), '@');
 
         return preg_match('/^[A-Za-z][A-Za-z0-9_]{3,31}$/', $name) ? 'https://t.me/' . $name : null;
     }
@@ -93,8 +108,8 @@ class AnnouncementTelegram
      */
     public static function sync(Announcement $a): string
     {
-        // The channel is Persian: a notice of another language waits for its own channel (step 14.634)
-        if (! $a->telegram || $a->audience !== 'all' || $a->isForOtherLanguage()) {
+        // A notice of another language waits for that language's own channel
+        if (! $a->telegram || $a->audience !== 'all' || ($a->isForOtherLanguage() && ! self::channel($a->locale))) {
             return 'none';
         }
         $posted = (bool) $a->telegram_message_id;
@@ -107,7 +122,7 @@ class AnnouncementTelegram
         }
 
         try {
-            $chat = self::channel();
+            $chat = self::channel($a->locale);
             if (! config('notifications.telegram.bot_token') || ! $chat) {
                 throw new RuntimeException('توکن ربات یا نام کانال تلگرام تنظیم نشده است.');
             }
@@ -149,7 +164,7 @@ class AnnouncementTelegram
     /** The post's address in the channel, for a public channel */
     public static function postUrl(Announcement $a): ?string
     {
-        $chat = self::channel();
+        $chat = self::channel($a->locale);
 
         return $a->telegram_message_id && $chat && $chat[0] === '@'
             ? 'https://t.me/' . substr($chat, 1) . '/' . $a->telegram_message_id

@@ -17,8 +17,10 @@
         'own' => (string) old('telegram_text', $announcement->telegram_text), 'audience' => (string) old('audience', $announcement->audience),
         'telegram' => (bool) old('telegram', $announcement->telegram),
         'only' => (bool) old('telegram_only', ! ($announcement->on_site ?? true)),
-        'footer' => trim((string) \App\Models\SiteSetting::get('telegram.footer')),
-        'more' => \App\Support\AnnouncementTelegram::DEFAULT_LINK_LABEL,
+        // Each language's footer and ready link label, and the languages that have a channel of their own
+        'footers' => collect(config('locales.supported'))->map(fn ($l, $code) => trim((string) ($code === config('locales.default') ? \App\Models\SiteSetting::get('telegram.footer') : \App\Models\SiteSetting::localized('telegram.footer', $code))))->all(),
+        'mores' => collect(config('locales.supported'))->map(fn ($l, $code) => __(\App\Support\AnnouncementTelegram::DEFAULT_LINK_LABEL, [], $code))->all(),
+        'channels' => collect(config('locales.supported'))->keys()->filter(fn ($code) => \App\Support\AnnouncementTelegram::channel($code))->values()->all(),
     ];
 @endphp
 
@@ -74,7 +76,7 @@
     @endif
 
     <form action="{{ $exists ? route('admin.announcements.update', $announcement) : route('admin.announcements.store') }}" method="POST" enctype="multipart/form-data" class="bg-surface border border-line p-4 sm:p-5 space-y-5"
-          x-data="{ ...@js($draft), plain(s) { return s.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '$1') }, rich(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '<a href=&quot;$2&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;underline text-cinnabar&quot;>$1</a>') }, get count() { return [this.plain(this.own.trim()) || [this.title.trim(), this.plain(this.body.trim())].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
+          x-data="{ ...@js($draft), plain(s) { return s.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '$1') }, rich(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '<a href=&quot;$2&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;underline text-cinnabar&quot;>$1</a>') }, get noChannel() { return this.locale !== '' && !this.channels.includes(this.locale) }, get footer() { return this.footers[this.locale || this.defaultLocale] || '' }, get more() { return this.mores[this.locale || this.defaultLocale] }, get count() { return [this.plain(this.own.trim()) || [this.title.trim(), this.plain(this.body.trim())].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
         @csrf
         @if($exists) @method('PUT') @endif
 
@@ -147,8 +149,8 @@
         {{-- The same notice as a post of the site's Telegram channel --}}
         <div class="border-t border-line pt-4 space-y-3">
             <div class="space-y-1">
-                <label class="inline-flex items-center gap-2 font-bold cursor-pointer" :class="(audience !== 'all' || only || (locale !== '' && locale !== defaultLocale)) && 'opacity-50'">
-                    <input type="checkbox" name="telegram" value="1" x-model="telegram" :disabled="audience !== 'all' || only || (locale !== '' && locale !== defaultLocale)" class="size-4 accent-cinnabar">
+                <label class="inline-flex items-center gap-2 font-bold cursor-pointer" :class="(audience !== 'all' || only || noChannel) && 'opacity-50'">
+                    <input type="checkbox" name="telegram" value="1" x-model="telegram" :disabled="audience !== 'all' || only || noChannel" class="size-4 accent-cinnabar">
                     در کانال تلگرام هم منتشر شود
                 </label>
                 <label class="flex items-center gap-2 font-bold cursor-pointer">
@@ -161,13 +163,14 @@
                     @else
                         یک بار، هنگامی که اعلان نخستین بار روشن می‌شود، به کانال می‌رود. پست کانال برگشت‌پذیر نیست؛ پیش از روشن کردن، پیش‌نمایش پایین را بخوانید.
                     @endif
-                    <span x-show="locale !== '' && locale !== defaultLocale" x-cloak>اعلانی که به زبانی جز فارسی است به کانال تلگرام نمی‌رود (کانال عربی بعداً می‌آید).</span>
+                    <span x-show="noChannel" x-cloak>برای زبان این اعلان کانال تلگرامی تنظیم نشده است، پس به تلگرام نمی‌رود (تنظیم کانال هر زبان در پایین فهرست اعلان‌ها).</span>
+                    <span x-show="locale !== '' && locale !== defaultLocale && !noChannel" x-cloak>این اعلان به کانال تلگرام زبان خودش می‌رود، نه کانال فارسی.</span>
                     <span x-show="audience !== 'all'" x-cloak>اعلانی که مخاطبش «همه» نیست به کانال نمی‌رود.</span>
                     <span x-show="only" x-cloak>اعلانِ «فقط تلگرام» کارت سایت ندارد، در اعلان‌های اعضا نمی‌آید و جای اعلان‌های دیگر سایت را نمی‌گیرد.</span>
                 </p>
             </div>
 
-            <div x-show="(telegram || only) && audience === 'all' && (locale === '' || locale === defaultLocale)" x-cloak class="space-y-3">
+            <div x-show="(telegram || only) && audience === 'all' && !noChannel" x-cloak class="space-y-3">
                 <x-admin.field label="متن تلگرام (اختیاری)" for="telegram_text" error="telegram_text" hint="اگر خالی بماند، عنوان و متن بالا می‌رود. اگر پر شود، همین نوشته به‌جای آن دو می‌رود (برای emoji یا عبارت‌بندی دیگر). پیوند و پانویس در هر دو حال خودکار افزوده می‌شوند. پیوند درون متن مانند متن بالا: ‎[واژه](https://…)‎.">
                     <textarea name="telegram_text" id="telegram_text" rows="4" maxlength="3500" x-model="own" class="{{ $input }} leading-7"></textarea>
                 </x-admin.field>

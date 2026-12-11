@@ -9,7 +9,7 @@ namespace App\Notifications;
 class Notice extends SiteNotification
 {
     /** @param  string[]  $lines */
-    public function __construct(public string $noticeType, public string $heading, public array $lines, public string $link, public string $action = 'مشاهده')
+    public function __construct(public string $noticeType, public string $heading, public array $lines, public string $link, public ?string $action = null)
     {
         parent::__construct();
     }
@@ -36,6 +36,6 @@ class Notice extends SiteNotification
 
     protected function actionLabel(): string
     {
-        return $this->action;
+        return $this->action ?? __('مشاهده');
     }
 }

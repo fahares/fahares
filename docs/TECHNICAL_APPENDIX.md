@@ -18407,6 +18407,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پنل:** فرم شخص فیلد «نام به عربی» و «نام‌های دیگر به عربی» دارد؛ نامی که آنجا نوشته شود `manual` می‌شود. با تغییر نام فارسی، پیش‌نویس غیردستی از قاعده دوباره ساخته می‌شود.
 - **برای تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`):** `people:arabic-names rules --write`، سپس `people:arabic-names import --file=database/data/people_names_ar_step14_642.tsv --write`، سپس `scout:sync-index-settings` و `scout:import "App\Models\Person"`.
 - **آزمون‌ها:** `ArabicNameDraftsTest` (۱۷) و `PersonArabicNameTest` (۷).
+- **سابقۀ اجرای تولید (۲۰ آذر ۱۴۰۵، جلسۀ مدیریت تسک‌ها، همه با `prod-run`):**
+  - پشتیبان (۰۶:۱۶): شمارش سه ستون پیش از اجرا، همه در ۶۶٬۷۹۴ ردیف خالی؛ پس برگرداندن یعنی خالی کردن همان سه ستون. فایل: `../fahares-sources/backups/step13/step14_642_people_name_ar_before.txt`.
+  - `people:arabic-names rules` خشک، سپس `--write` (۰۶:۱۷ تا ۰۶:۲۳، حدود ۶ دقیقه): ۶۱٬۴۹۹ تازه، ۵٬۲۹۵ بی‌نام.
+  - `people:arabic-names import --file=database/data/people_names_ar_step14_642.tsv` خشک، سپس `--write` (۰۶:۲۴ تا ۰۶:۲۶): ۲۳٬۹۲۱ نوشته، ۲۹۷ ردشده، ۳۶ نام دیگرِ ردشده.
+  - `scout:sync-index-settings` (۰۶:۲۷)، سپس `scout:import "App\Models\Person"` تا شناسۀ ۷۵۳۴۷ (بیشینۀ شناسۀ `people`).
+  - وارسی پس از اجرا (فقط خواندن): `model` ۲۳٬۹۲۱، `rule` ۴۲٬۵۸۷، خالی ۲۸۶، `aliases_ar` در ۵٬۸۰۸ ردیف؛ همان شمار کپی محلی.
 
 ### گام ۱۴.۶۴۳: vHMML مالی، ممه حیدره و قاعده‌های تطبیق
 - **دامنه:** در `in_mali_1` نسخۀ «existing» که علمی و بانویسنده نیست، با روش `title_only` یا `title_site_no_author` دیگر نمی‌آید.
@@ -18423,3 +18429,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`sources.links`:** ستون JSON، با cast آرایه. `ExternalLinks::KINDS[Source::class]` شامل `website` («وبگاه منبع») و `other` است. `Admin\SourceController::update` ردیف‌ها را مثل کتابخانه پاک‌سازی و اعتبارسنجی می‌کند، و تنها وقتی فرم `links_sent` فرستاده باشد ستون را می‌نویسد. صفحۀ منبع `<x-external-links>` را زیر سطر پدیدآورنده نمایش می‌دهد. حالت ویرایش درجا برای منبع نیست، پس `editor` ندارد.
 - **migration** `2026_12_11_100001_add_links_to_sources`: ستون را می‌افزاید و برای `fihrist` و `vhmml`، اگر `links` تهی باشد، یک پیوند `website` می‌نویسد.
 - **ترجمه:** «وبگاه منبع» ← «موقع المصدر» در `lang/ar.json`.
+
+### گام ۱۴.۶۴۶: زبان عضو، ایمیل‌ها و اعلان‌ها، کانال تلگرام هر زبان
+
+- **ستون:** مهاجرت `2026_12_12_110001_add_locale_to_users` ستون تهی‌پذیر `users.locale` را می‌افزاید. `RegisterController` زبان صفحه را می‌نویسد، ثبت‌نام با گوگل کوکی گزینش زبان را، و `SetLocale` هر بار که کوکی گزینش (`LocaleGuess::chosen`) با ستون فرق کند آن را بی دست زدن به `updated_at` و ناظرها به‌روز می‌کند.
+- **`User::preferredLocale()`** (`HasLocalePreference`): زبان ستون اگر برای عضو باز باشد (`Locales::publicCodes()`، و برای کارکنان `Locales::active()`)، وگرنه زبان پیش‌فرض. Laravel هر اعلان صف‌شده را برای هر گیرنده در همین زبان می‌سازد؛ `->locale('fa')`های ثابت از `SiteNotification`، `SuggestionNotification` و دو ایمیل حساب برداشته شد. چون `LocalizedUrlGenerator` پیشوند را از زبان برنامه می‌گیرد، `route()` درون اعلان نشانی همان زبان را می‌دهد.
+- **متنی که فراخواننده می‌سازد:** `Locales::in($code, $fn)` و `User::inLanguage($fn)`؛ سازندگان `Notice` برای یک عضو (داوری یادداشت، پیوند و اصلاح متن، `Conversations` برای `suggestion.question`، `AuditLogMergeNotices`، `UserNotices`، `ExportSearchResults`، `CheckDeskFollowsCommand`) متن را درون آن و با `__()` می‌سازند. `Notice` و `ThreadNotice` برچسب دکمۀ پیش‌فرض را هنگام ساختن خروجی ترجمه می‌کنند.
+- **فارسی می‌ماند:** اعلان‌های کارکنان (`SuggestionSubmitted`، `UserRegistered`، `SystemNotices`، یادآورها، `*.pending`)، گروه‌های تلگرام سایت (صریحاً با زبان پیش‌فرض فرستاده می‌شوند)، ایمیل مهمانِ بی‌حساب (زبان کارگر صف)، برچسب فیلد و رکورد (`SuggestionRegistry`) و نام دسترسی‌ها.
+- **اعلان عمومی:** `NotificationPreferences::broadcast` پالایۀ `$only` گرفت؛ `SendAnnouncementNotice` اعلان یک زبان را به اعضایی می‌دهد که `preferredLocale()`شان همان است. `AnnouncementNotice` نشانی خانه و دو برچسب آماده را هنگام خواندن می‌سازد.
+- **تلگرام:** `AnnouncementTelegram::channel($locale)` و پانویس برای زبان دیگر فقط از `telegram.channel@ar` و `telegram.footer@ar` می‌آیند و هرگز به کانال پیش‌فرض برنمی‌گردند. فرم اعلان تیک تلگرام را برای زبانی که کانال ندارد خاموش نگه می‌دارد. پیوند کانال در پانویس سایت و صفحۀ جریده، کانال زبان صفحه است اگر باشد.
+- **قاب ایمیل:** `mail.subtitle`، `mail.salutation` و `mail.footer` با `SiteSetting::text` خوانده می‌شوند و در پنل «قالب ایمیل‌ها» برای هر زبان خانه و پیش‌نمایش دارند؛ `lang` قاب زبان گیرنده است.
+- **آزمون‌ها:** `MemberLanguageTest` (۸ آزمون)؛ اجرای پالایه‌شدۀ زیرعامل روی آزمون‌های اعلان و پیام ۱۵۲ آزمون سبز.
+- **انتشار:** فقط مهاجرت (یک ستون تهی‌پذیر روی `users`)؛ فرمان داده‌ای ندارد.
+

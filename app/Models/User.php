@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Database\Factories\UserFactory;
 use App\Observers\UserNotices;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,10 +15,10 @@ use Illuminate\Notifications\Notifiable;
 use NotificationChannels\WebPush\HasPushSubscriptions;
 
 #[ObservedBy(UserNotices::class)]
-#[Fillable(['name', 'email', 'google_id', 'password', 'role', 'affiliation', 'phone', 'is_verified_scholar'])]
+#[Fillable(['name', 'email', 'google_id', 'password', 'role', 'affiliation', 'phone', 'is_verified_scholar', 'locale'])]
 // The phone is never shown publicly; the panel shows it only with the users.contact permission (backlog item 74)
 #[Hidden(['password', 'remember_token', 'google_id', 'phone', 'telegram_chat_id'])]
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasPushSubscriptions, Notifiable;
@@ -48,15 +49,33 @@ class User extends Authenticatable implements MustVerifyEmail
         return ! $this->name_kept_at && \App\Support\PersonName::isLatinOnly($this->name);
     }
 
-    /** In Persian whatever APP_LOCALE says, like the other notifications. */
+    /**
+     * The language of what the site sends this member (step 14.646): the one kept in `locale` while it is open to
+     * them (a public language, or a beta one for staff), else the default one. So nothing changes while a language
+     * is off.
+     */
+    public function preferredLocale(): string
+    {
+        $open = $this->canAccessAdmin() ? array_keys(\App\Support\Locales::active()) : \App\Support\Locales::publicCodes();
+
+        return is_string($this->locale) && in_array($this->locale, $open, true) ? $this->locale : config('locales.default');
+    }
+
+    /** Runs $build in this member's language: for a notice whose text is put together before it is sent. */
+    public function inLanguage(callable $build): mixed
+    {
+        return \App\Support\Locales::in($this->preferredLocale(), $build);
+    }
+
+    /** In the member's language (preferredLocale), like the other notifications. */
     public function sendEmailVerificationNotification(): void
     {
-        $this->notify((new \Illuminate\Auth\Notifications\VerifyEmail)->locale('fa'));
+        $this->notify(new \Illuminate\Auth\Notifications\VerifyEmail);
     }
 
     public function sendPasswordResetNotification($token): void
     {
-        $this->notify((new \Illuminate\Auth\Notifications\ResetPassword($token))->locale('fa'));
+        $this->notify(new \Illuminate\Auth\Notifications\ResetPassword($token));
     }
 
     public function isAdmin(): bool
