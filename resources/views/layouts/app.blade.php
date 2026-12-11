@@ -5,9 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))</title>
     <meta name="description" content="@yield('meta_description', __('سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب بر پایۀ فهرست‌های چاپی کتابخانه‌ها و مراجع معتبر'))">
-    @hasSection('robots')<meta name="robots" content="@yield('robots')">@endif
+    @php
+        // A page its language does not ask search engines to index says so, unless the page said more itself (step 14.641)
+        $robots = $__env->yieldContent('robots');
+        if ($robots === '' && ! \App\Support\Indexing::inLanguage(app()->getLocale())) {
+            $robots = 'noindex, follow';
+        }
+        $indexed = ! str_contains($robots, 'noindex');
+    @endphp
+    @if($robots !== '')<meta name="robots" content="{!! $robots !!}">@endif
     {{-- One address per page for search engines (backlog item 72): none on a page that is not indexed --}}
-    @unless(str_contains($__env->yieldContent('robots'), 'noindex'))<link rel="canonical" href="@yield('canonical', \App\Support\Indexing::canonical())">@endunless
+    @if($indexed)<link rel="canonical" href="@yield('canonical', \App\Support\Indexing::canonical())">@endif
+    @if($indexed)
+        {{-- The same page in the other languages that index it; a noindex page is in no group --}}
+        @foreach(\App\Support\Indexing::hreflangs() as $hreflang => $href)
+    <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $href }}">
+        @endforeach
+    @endif
 
     <!-- Open Graph / Facebook -->
     <meta property="og:site_name" content="{{ __('فهارس | پایگاه جامع نسخه‌های خطی') }}">
@@ -134,6 +148,8 @@
                        title="{{ __('جست‌وجو') }}" aria-label="{{ __('جست‌وجو') }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </a>
+
+                    <x-ui.language-switch class="inline-flex items-center px-2.5 py-1.5 rounded-full border border-line-strong bg-paper text-xs font-bold text-ink/80 hover:border-gold hover:text-cinnabar transition shadow-sm whitespace-nowrap" />
 
                     <!-- Dark Mode Toggle Button -->
                     <button 
@@ -310,6 +326,26 @@
             </div>
         </div>
     </header>
+
+    {{-- Offers the language the visitor's browser asks for, once (App\Support\LocaleGuess, step 14.641) --}}
+    @if($suggested = \App\Support\LocaleGuess::suggestion(request()))
+        @php
+            $suggestedName = \App\Support\Locales::get($suggested)['name'];
+            $suggestedUrl = \App\Support\Locales::alternates([$suggested], request(), true)[$suggested] ?? \App\Support\Locales::route($suggested, 'home');
+        @endphp
+        <div x-data="{ show: true, keep(code) { document.cookie = '{{ \App\Support\LocaleGuess::COOKIE }}=' + code + '; path=/; max-age=31536000; samesite=lax' } }" x-show="show"
+             lang="{{ $suggested }}" dir="{{ \App\Support\Locales::get($suggested)['dir'] }}" data-locale-suggestion="{{ $suggested }}"
+             class="bg-amber-50 dark:bg-amber-950/30 border-b border-gold/30">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-3 text-xs sm:text-sm">
+                <p class="flex-1 leading-6 text-ink">{{ __('این سایت به زبان :language نیز در دسترس است.', ['language' => $suggestedName], $suggested) }}</p>
+                <a href="{{ $suggestedUrl }}" @click="keep('{{ $suggested }}')" class="shrink-0 px-3 py-1 rounded-full bg-cinnabar hover:opacity-90 text-white font-bold">{{ __('نمایش به :language', ['language' => $suggestedName], $suggested) }}</a>
+                <button type="button" aria-label="{{ __('بستن', [], $suggested) }}" @click="keep('{{ app()->getLocale() }}'); show = false"
+                        class="shrink-0 p-1 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    @endif
 
     @guest
         @if(request()->routeIs('home'))
@@ -491,6 +527,7 @@
             <!-- Bottom Copyright -->
             <div class="border-t border-stone-700/60 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-3">
                 <p>© @jdate(now(), 'year') {{ __('فهارس (fahares.net) • سامانه جامع کتاب‌شناسی و مراجع نسخه‌شناسی') }}</p>
+                <x-ui.language-switch class="font-bold text-stone-300 hover:text-amber-100 transition" />
                 <p class="text-stone-400">Laravel 13 & Meilisearch</p>
             </div>
         </div>

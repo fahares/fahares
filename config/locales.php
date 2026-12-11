@@ -15,6 +15,12 @@
  *         heading (App\Support\DataLang)
  * status  off: no address of it exists; beta: only staff and holders of the preview key see it, and it says noindex;
  *         public: open to everyone
+ * index   what of the language search engines are asked to index (step 14.641); left out, every page that is indexed
+ *         at all. «routes» are the route names of its indexed pages, «work_language» the language (languages.name)
+ *         whose works are indexed in it as well. Every other page of the language says «noindex, follow», is in no
+ *         hreflang group and in no sitemap (App\Support\Indexing)
+ * countries  the countries (ISO codes) whose visitors are offered the language when their browser names none of the
+ *         site's languages (App\Support\LocaleGuess)
  */
 return [
     'default' => 'fa',
@@ -46,6 +52,14 @@ return [
             'calendar' => 'gregorian',
             'reads' => ['en', 'de', 'fr'],
             'font' => ['family' => 'Noto Sans Arabic', 'google' => 'Noto+Sans+Arabic:wght@300..900'],
+            // At first only the main pages and the works written in Arabic (docs/plans/i18n-arabic.md, section 9)
+            'index' => [
+                'routes' => ['home', 'about', 'thanks', 'contact', 'subjects.index', 'libraries.index', 'catalogers.index',
+                    'sources.index', 'insights', 'insights.topic', 'posts.index', 'posts.show'],
+                'work_language' => 'عربی',
+            ],
+            'countries' => ['SA', 'IQ', 'EG', 'SY', 'LB', 'JO', 'PS', 'KW', 'BH', 'QA', 'AE', 'OM', 'YE', 'LY', 'TN',
+                'DZ', 'MA', 'SD', 'MR'],
             'status' => env('LOCALE_AR_STATUS', 'off'),
         ],
     ],

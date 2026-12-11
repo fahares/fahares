@@ -328,6 +328,10 @@ Route::get('/sitemap-{type}-{page}.xml', [SitemapController::class, 'chunk'])
         'page' => '[1-9][0-9]*',
     ])
     ->name('sitemap.chunk');
+// The sitemaps of another public language (step 14.641): /sitemap-ar-works-1.xml
+Route::get('/sitemap-{locale}-{type}-{page}.xml', [SitemapController::class, 'localeChunk'])
+    ->where(['locale' => '[a-z]{2}', 'type' => 'static|works', 'page' => '[1-9][0-9]*'])
+    ->name('sitemap.locale-chunk');
 
 // ==========================================
 // Authentication Routes (Researchers & Admins)

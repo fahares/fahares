@@ -30,6 +30,8 @@ class CloudflareClientIp
         if ($visitor && filter_var($visitor, FILTER_VALIDATE_IP) && IpUtils::checkIp((string) $request->ip(), self::RANGES)) {
             // The trusted proxy (Traefik) is REMOTE_ADDR; X-Forwarded-For is what ip() reads past it
             $request->headers->set('X-Forwarded-For', $visitor);
+            // …and its other headers (the visitor's country, App\Support\LocaleGuess) can be believed
+            $request->attributes->set('via_cloudflare', true);
         }
 
         return $next($request);
