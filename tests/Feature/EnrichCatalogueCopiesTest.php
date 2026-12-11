@@ -133,13 +133,19 @@ class EnrichCatalogueCopiesTest extends TestCase
         $this->file([$this->line('MS 9', '77', [
             ['type' => 'ownership', 'text' => 'Former Owner: Hammer-Purgstall, 1774-1856', 'lang' => 'en'],
             ['type' => 'seal', 'text' => 'مهر دارد', 'lang' => 'fa'],
-        ])]);
-        $this->enrich()->assertExitCode(0);
+        ], ['images' => 'https://w3id.org/vhmml/readingRoom/view/77'])]);
+        $this->enrich()->expectsOutputToContain('images: 1')->assertExitCode(0);
 
         $page = $this->followingRedirects()->get('/manuscripts/' . $id)->assertOk()->getContent();
         // its own digits, not the page's
         $this->assertStringContainsString('<span class="text-ink whitespace-pre-line" lang="en" dir="ltr">Former Owner: Hammer-Purgstall, 1774-1856', $page);
         $this->assertStringContainsString('<span class="text-ink whitespace-pre-line">مهر دارد', $page);
+        // where its images are seen
+        $this->assertMatchesRegularExpression('#<a href="https://w3id.org/vhmml/readingRoom/view/77"[^>]*data-online-images#', $page);
+
+        $this->enrich(['--undo' => true])->assertExitCode(0);
+        $this->assertArrayNotHasKey('images', Manuscript::find($id)->metadata['vhmml']);
+        $this->assertStringNotContainsString('data-online-images', $this->followingRedirects()->get('/manuscripts/' . $id)->getContent());
     }
 
     public function test_a_wrong_line_stops_the_run_before_any_write()
