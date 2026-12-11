@@ -9,12 +9,12 @@
         @foreach([['by_works', __('بیشترین اثر'), 'works'], ['by_copies', __('بیشترین نسخه'), 'copies']] as [$list, $heading, $order])
             <x-ui.card class="!p-0 overflow-x-auto" data-top-authors="{{ $order }}">
                 <table class="w-full text-sm">
-                    <caption class="px-3 pt-3 pb-1 text-right text-xs font-semibold text-ink">{{ $heading }}</caption>
+                    <caption class="px-3 pt-3 pb-1 text-start text-xs font-semibold text-ink">{{ $heading }}</caption>
                     <thead class="text-xs text-muted border-b border-line">
                         <tr>
-                            <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('مؤلف') }}</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اثر') }}</th>
-                            <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('نسخه') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('مؤلف') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('اثر') }}</th>
+                            <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('نسخه') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -24,8 +24,8 @@
                                     <a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
                                     @if($row['death'])<span class="text-xs text-muted tabular-nums whitespace-nowrap"> · {{ __('د.') }} {{ Num::digits($row['death']) }}</span>@endif
                                 </td>
-                                <td class="px-3 py-2 align-top text-left"><a href="{{ $search('works', ['author_id' => $row['id']]) }}" class="text-xs tabular-nums {{ $order === 'works' ? 'text-ink font-semibold' : 'text-muted' }} hover:text-cinnabar">{{ Num::num($row['works']) }}</a></td>
-                                <td class="px-3 py-2 align-top text-left"><a href="{{ $search('manuscripts', ['author_id' => $row['id']]) }}" class="text-xs tabular-nums {{ $order === 'copies' ? 'text-ink font-semibold' : 'text-muted' }} hover:text-cinnabar">{{ Num::num($row['copies']) }}</a></td>
+                                <td class="px-3 py-2 align-top text-end"><a href="{{ $search('works', ['author_id' => $row['id']]) }}" class="text-xs tabular-nums {{ $order === 'works' ? 'text-ink font-semibold' : 'text-muted' }} hover:text-cinnabar">{{ Num::num($row['works']) }}</a></td>
+                                <td class="px-3 py-2 align-top text-end"><a href="{{ $search('manuscripts', ['author_id' => $row['id']]) }}" class="text-xs tabular-nums {{ $order === 'copies' ? 'text-ink font-semibold' : 'text-muted' }} hover:text-cinnabar">{{ Num::num($row['copies']) }}</a></td>
                             </tr>
                         @endforeach
                     </tbody>

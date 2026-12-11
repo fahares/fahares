@@ -31,7 +31,7 @@
             } catch (e) {}
             this.busy = false;
         },
-     }" x-init="load()" class="space-y-1.5 text-right" data-project-picker>
+     }" x-init="load()" class="space-y-1.5 text-start" data-project-picker>
     <p class="text-[11px] text-muted">{{ __('پروژه‌ها') }}</p>
     <p x-show="list === null" class="text-xs text-muted">…</p>
     <div x-show="list && list.length" class="max-h-40 overflow-y-auto space-y-1">

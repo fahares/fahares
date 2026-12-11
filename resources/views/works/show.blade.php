@@ -183,14 +183,14 @@
 
         <!-- Summary column: first on phones, beside the details on wide screens -->
         <aside class="space-y-4 lg:order-last">
-            <x-ui.card :framed="true" class="text-center sm:text-right">
+            <x-ui.card :framed="true" class="text-center sm:text-start">
                 <div class="font-naskh text-4xl font-bold text-cinnabar leading-tight tabular-nums">{{ Num::num($work->manuscripts_count) }}</div>
                 <div class="text-sm text-ink">{{ __('نسخۀ ثبت‌شده') }}</div>
                 @if(! empty($work->copy_century_text))
                     <div class="text-xs text-muted mt-0.5">{{ Num::digits($work->copy_century_text) }}</div>
                 @endif
                 @if($earliest)
-                    <a href="{{ route('manuscripts.show', $earliest) }}" class="block mt-3 pt-3 border-t border-line text-xs text-right group">
+                    <a href="{{ route('manuscripts.show', $earliest) }}" class="block mt-3 pt-3 border-t border-line text-xs text-start group">
                         <span class="block text-muted">{{ __('کهن‌ترین نسخۀ تاریخ‌دار') }}</span>
                         <span class="block font-bold text-ink group-hover:text-cinnabar transition" title="{{ $earliest->libraryRecord?->display_name }}">
                             {{ $earliest->libraryRecord?->short_name ?? \App\Support\Vocab::term($earliest->library) ?? __('کتابخانۀ نامشخص') }}@if($earliest->shelfmark)، <span dir="ltr">{{ Num::digits($earliest->shelfmark) }}</span>@endif
@@ -507,7 +507,7 @@
         @endif
         <div class="bg-surface border border-line">
             <div class="overflow-x-auto">
-                <table class="w-full text-right text-xs sm:text-[13px] min-w-[640px]">
+                <table class="w-full text-start text-xs sm:text-[13px] min-w-[640px]">
                     <thead class="text-muted border-b border-gold select-none">
                         @php
                             $renderSortHeader = function($col, $title, $align = 'right') use ($work, $sort, $direction) {
@@ -646,7 +646,7 @@
             </div>
 
             <!-- Details -->
-            <div class="space-y-1.5 text-right bg-paper p-3 rounded-2xl border border-stone-200/70 dark:border-stone-700/70 text-xs">
+            <div class="space-y-1.5 text-start bg-paper p-3 rounded-2xl border border-stone-200/70 dark:border-stone-700/70 text-xs">
                 <div class="flex justify-between items-center">
                     <span class="text-stone-400">{{ __('عنوان اثر:') }}</span>
                     <span class="font-bold text-cinnabar truncate max-w-[200px]">{{ $work->primary_title }}</span>

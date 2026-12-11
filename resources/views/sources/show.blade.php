@@ -237,7 +237,7 @@
                 @endif
             </form>
             <div class="bg-surface border border-line overflow-x-auto">
-                <table class="w-full text-right text-xs sm:text-[13px] min-w-[560px]">
+                <table class="w-full text-start text-xs sm:text-[13px] min-w-[560px]">
                     <thead class="text-muted border-b border-gold">
                         <tr>
                             <th class="py-3 px-3 font-semibold">{{ $linked['type'] === 'works' ? __('اثر') : __('نسخه') }}</th>

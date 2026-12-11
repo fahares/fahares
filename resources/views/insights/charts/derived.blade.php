@@ -14,9 +14,9 @@
         <table class="w-full text-sm" data-derived>
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-right font-semibold w-10">#</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('متن') }}</th>
-                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('اثر بر پایۀ آن') }}</th>
+                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-start font-semibold w-10">#</th>
+                    <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('متن') }}</th>
+                    <th scope="col" class="px-3 sm:px-4 py-2.5 text-end font-semibold w-28 sm:w-56">{{ __('اثر بر پایۀ آن') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -47,7 +47,7 @@
                                 <span class="hidden sm:block flex-1 h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                     <span class="block h-full bg-cinnabar/70 rounded-full" style="width: {{ round($work['count'] * 100 / $maxDerived, 1) }}%"></span>
                                 </span>
-                                <span class="text-xs tabular-nums text-ink w-12 text-left">{{ Num::num($work['count']) }}</span>
+                                <span class="text-xs tabular-nums text-ink w-12 text-end">{{ Num::num($work['count']) }}</span>
                             </div>
                         </td>
                     </tr>

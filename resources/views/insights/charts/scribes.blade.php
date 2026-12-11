@@ -17,9 +17,9 @@
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('کاتب') }}</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('سال‌ها و شهر') }}</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('نسخه') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('کاتب') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('سال‌ها و شهر') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('نسخه') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,7 +27,7 @@
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
                         <td class="px-3 py-2 align-top"><a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a></td>
                         <td class="px-3 py-2 align-top text-xs text-muted tabular-nums">{{ $years($row) }}@if($years($row) !== '' && $row['city']) · @endif{{ $row['city'] }}</td>
-                        <td class="px-3 py-2 align-top text-left"><a href="{{ $search('manuscripts', ['scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink hover:text-cinnabar">{{ Num::num($row['count']) }}</a></td>
+                        <td class="px-3 py-2 align-top text-end"><a href="{{ $search('manuscripts', ['scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink hover:text-cinnabar">{{ Num::num($row['count']) }}</a></td>
                     </tr>
                 @endforeach
             </tbody>

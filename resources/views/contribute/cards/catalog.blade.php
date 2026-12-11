@@ -40,7 +40,7 @@
     <section class="space-y-2 min-w-0">
         <h3 class="text-[11px] font-bold text-muted m-0">{{ $catalog }}، {{ $place }}</h3>
         @if($viewer && $image)
-            <button type="button" @click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($viewer) }})" class="block w-full group cursor-pointer text-right">
+            <button type="button" @click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($viewer) }})" class="block w-full group cursor-pointer text-start">
                 <span class="block aspect-[3/4] max-h-[60vh] overflow-hidden border border-line bg-white">
                     <img src="{{ $image }}" alt="{{ __('برگۀ :place از :catalog', ['place' => $place, 'catalog' => $catalog]) }}" class="w-full h-full object-cover object-top group-hover:opacity-90 transition"
                          onerror="this.closest('button').outerHTML = '<p class=&quot;text-xs text-muted&quot;>{{ __('تصویر این برگه در دسترس نیست.') }}</p>'">

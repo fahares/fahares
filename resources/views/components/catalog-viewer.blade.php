@@ -30,7 +30,7 @@
             :src="shownUrl"
             :style="`width: ${natW}px; height: ${natH}px; transform: ${transform}`"
             :class="[shownUrl && !hasError ? '' : 'hidden', animate && !gesturing ? 'transition-transform duration-200 ease-out' : '', loading ? 'opacity-60' : '']"
-            class="absolute top-0 left-0 max-w-none origin-top-left will-change-transform bg-white shadow-2xl pointer-events-none select-none"
+            class="absolute top-0 end-0 max-w-none origin-top-left will-change-transform bg-white shadow-2xl pointer-events-none select-none"
             alt="{{ __('برگۀ مأخذ چاپی') }}"
             draggable="false" />
 
@@ -66,7 +66,7 @@
     <header
         x-ref="header"
         :class="barsHidden ? '-translate-y-full opacity-0 pointer-events-none' : ''"
-        class="{{ $bar }} top-0 border-b border-stone-200 dark:border-line shadow-sm pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+        class="{{ $bar }} top-0 border-b border-stone-200 dark:border-line shadow-sm pt-[env(safe-area-inset-top)] ps-[env(safe-area-inset-right)] pe-[env(safe-area-inset-left)]">
         <div class="flex items-center gap-2 px-2 sm:px-6 h-12 sm:h-13">
             <button type="button" x-ref="close" @click="closeViewer()" aria-label="{{ __('بستن نمایشگر') }}" title="{{ __('بستن (Esc)') }}"
                 class="inline-flex items-center justify-center gap-1.5 shrink-0 w-11 h-11 sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 rounded-2xl sm:bg-stone-100 sm:dark:bg-stone-800 sm:border border-line-strong hover:bg-red-50 dark:hover:bg-red-950/60 hover:border-red-300 text-xs font-semibold text-stone-700 hover:text-red-700 dark:text-stone-300 dark:hover:text-red-200 transition cursor-pointer">
@@ -156,7 +156,7 @@
     <footer
         x-ref="footer"
         :class="barsHidden ? 'translate-y-full opacity-0 pointer-events-none' : ''"
-        class="{{ $bar }} bottom-0 border-t border-stone-200 dark:border-line pb-[env(safe-area-inset-bottom)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] sm:hidden [@media(hover:hover)]:sm:block">
+        class="{{ $bar }} bottom-0 border-t border-stone-200 dark:border-line pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-right)] pe-[env(safe-area-inset-left)] sm:hidden [@media(hover:hover)]:sm:block">
 
         <div class="flex sm:hidden items-center gap-2 px-2 h-14">
             <button type="button" @click="prevPage()" :disabled="!canPrev" aria-label="{{ __('صفحۀ قبلی') }}" class="{{ $tool }} min-w-11 h-11 px-3 text-sm bg-stone-100 dark:bg-stone-800 border border-line-strong">
