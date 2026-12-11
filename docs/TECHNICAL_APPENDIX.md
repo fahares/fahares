@@ -18377,8 +18377,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دامنه:** `SCOPE = {'essayouti': 'mali-1'}` و `in_mali_1(row, d)` در `tools/build_import.py`.
   - نسخۀ «existing» می‌آید، مگر آنکه genre آن `Qurʼans` باشد یا به مصحف سایت (`al-quran-ul-karim-*`) برود.
   - نسخۀ تازه فقط وقتی می‌آید که یکی از genreهای `LEARNED` را داشته باشد و `author_latin` آن نه خالی باشد و نه `NO_NAME`.
-- **کتابخانه:** repository 1011، `essayouti`، `ml-timbuktu-imam-essayouti`، در پایان `LIBRARIES` و `order`. ۱۰۷ تصمیم دارد و هیچ عنوان لاتینی.
-  - شمارها: ۱٬۰۲۹ نسخه (۵۲۸ زیر آثار موجود)، ۲۱۳ اثر تازه. آثار از ۹۲٬۶۷۱ به ۹۲٬۸۸۴ و کتابخانه‌ها به ۴۶۳ رسید.
+- **کتابخانه:** repository 1011، `essayouti`، `ml-timbuktu-imam-essayouti`، در پایان `LIBRARIES` و `order`. هیچ عنوان لاتینی ندارد.
+  - شمارها (پس از گام ۱۴.۶۴۳): ۹۹۵ نسخه (۵۳۹ زیر آثار موجود)، ۲۱۰ اثر تازه و ۱۵۲ تصمیم. آثار از ۹۲٬۶۷۱ به ۹۲٬۸۸۱ و کتابخانه‌ها به ۴۶۳ رسید.
+  - پرونده‌ای که با commit `8374b21f` منتشر شد، نخستین ساخت بود (۱٬۰۲۹ نسخه). در تولید وارد نشد.
 - **بار تولید:**
   - شمارها اکنون: نسخه‌ها ۳۶۲٬۷۷۵، `works_index` ۹۲٬۶۷۱، `source_items_index` ۳۴۸٬۱۸۸، `people_index` ۶۶٬۷۹۹. پایگاه Meilisearch ۱۰٬۱۹۷ مگابایت است.
   - کانتینر: حافظۀ در دسترس ۱۰٬۵ گیگابایت، دیسک ۲۳۵ گیگابایت آزاد.
@@ -18412,6 +18413,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `people:arabic-names import --file=database/data/people_names_ar_step14_642.tsv` خشک، سپس `--write` (۰۶:۲۴ تا ۰۶:۲۶): ۲۳٬۹۲۱ نوشته، ۲۹۷ ردشده، ۳۶ نام دیگرِ ردشده.
   - `scout:sync-index-settings` (۰۶:۲۷)، سپس `scout:import "App\Models\Person"` تا شناسۀ ۷۵۳۴۷ (بیشینۀ شناسۀ `people`).
   - وارسی پس از اجرا (فقط خواندن): `model` ۲۳٬۹۲۱، `rule` ۴۲٬۵۸۷، خالی ۲۸۶، `aliases_ar` در ۵٬۸۰۸ ردیف؛ همان شمار کپی محلی.
+
+### گام ۱۴.۶۴۳: vHMML مالی، ممه حیدره و قاعده‌های تطبیق
+- **دامنه:** در `in_mali_1` نسخۀ «existing» که علمی و بانویسنده نیست، با روش `title_only` یا `title_site_no_author` دیگر نمی‌آید.
+- **ابزارهای تازه در `tools/`:**
+  - `mali_manual.py <name> <json> mali-rules.tsv`: تصمیم برای نسخه‌های تازه با قاعدۀ «عنوان regex، واژۀ نویسنده، اثر، دلیل».
+  - `mali_nearpick.py <name> <json>`: تطبیق نزدیک با نویسندۀ هم‌واژه، همانندی ≥ ۰٫۹ و عنوان غیرعام، از `<name>-near.tsv`.
+  - `mali_stable.py <overrides> site-vhmml-records.tsv`: آخرین تصمیم هر نسخه را نگه می‌دارد، و اثری را که یک ورود مالی ساخته با یکی از نسخه‌هایش (`copy:ml-…|<shelfmark>`) نام می‌برد، چون شناسۀ آن با ورود دوباره در کپی محلی عوض می‌شود.
+- **کتابخانه:** repository 158، `haidara`، `ml-timbuktu-mamma-haidara`. ۸۴۷ تصمیم دارد و ۵ عنوان لاتین.
+  - شمارها: ۶٬۸۴۳ نسخه (۵٬۵۱۷ زیر آثار موجود)، ۸۳۸ اثر تازه. آثار از ۹۲٬۸۸۱ به ۹۳٬۷۱۹ و کتابخانه‌ها به ۴۶۴ رسید.
+- **تولید:** پس از `essayouti`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-haidara.json`
 
 ### گام ۱۴.۶۴۴: جلد vHMML و پیوند وبگاه منبع‌ها
 - **جلد:** با Pillow از دو تصویر کاربر ساخته شد: برش ۵۴۱×۵۰۵ از نگاره (از x=۵۵) در ۶۰۰×۵۶۰ بالا، نوار طلایی `#c9a45c`، و نشان HMML به پهنای ۳۶۰ روی `#1b264e`. آلفای کمتر از ۱۲ نشان صفر شد، چون پس‌زمینۀ «شفاف» آن آلفای ۱ تا ۳ داشت و روی لاجوردی کادری کم‌رنگ نشان می‌داد. نقطۀ نشانگر موس (حدود x=۴۸۰ تا ۴۹۵ و y=۱۸۰ تا ۱۹۵ در اصل) با درون‌یابی افقی رنگ پوست دو سو پر شد. `Source::coverUrl()` آن را از روی کد `vhmml` پیدا می‌کند.
