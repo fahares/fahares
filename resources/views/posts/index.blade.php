@@ -9,7 +9,7 @@
     <header class="text-center grid justify-items-center gap-2 pb-2">
         <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ __('جریده') }}</h1>
         <p class="text-sm text-muted max-w-2xl leading-relaxed">{{ __('گزارش نشست‌های علمی، معرفی نسخه‌ها و نوشته‌های دیگر.') }}</p>
-        @if($telegramUrl = \App\Support\AnnouncementTelegram::channelUrl())
+        @if($telegramUrl = \App\Support\AnnouncementTelegram::channelUrl(app()->getLocale()) ?? \App\Support\AnnouncementTelegram::channelUrl())
             <p class="text-[13px] text-muted" data-telegram-channel>{!! __('گزارش‌ها و اطلاعیه‌های تازه را در :link هم می‌فرستیم.', ['link' => '<a href="' . e($telegramUrl) . '" target="_blank" rel="noopener" class="text-cinnabar hover:underline">' . e(__('کانال تلگرام فهارس')) . '</a>']) !!}</p>
         @endif
     </header>

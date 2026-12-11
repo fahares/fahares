@@ -109,16 +109,18 @@ class NotificationPreferences
     }
 
     /**
-     * Sends a type to everyone it is for (except $except), and once to each of its site groups that has a chat.
+     * Sends a type to everyone it is for (except $except; only those $only passes, if given), and once to each of its site groups that has a chat.
      * A failure is logged and never stops the action that caused it.
      */
-    public static function broadcast(string $type, \Illuminate\Notifications\Notification $notification, ?int $except = null): void
+    public static function broadcast(string $type, \Illuminate\Notifications\Notification $notification, ?int $except = null, ?callable $only = null): void
     {
         try {
-            \Illuminate\Support\Facades\Notification::send(self::recipients($type)->reject(fn (User $u) => $u->id === $except), $notification);
+            $recipients = self::recipients($type)->reject(fn (User $u) => $u->id === $except);
+            \Illuminate\Support\Facades\Notification::send($only ? $recipients->filter($only)->values() : $recipients, $notification);
             foreach (self::types()[$type]['group'] ?? [] as $group) {
                 if ($chatId = config('notifications.telegram.' . ($group === 'telegram' ? 'reviewers' : $group) . '_chat_id')) {
-                    \Illuminate\Support\Facades\Notification::route('telegram', $chatId)->notify($notification);
+                    // A site group reads the default language, whatever page set the event off
+                    \Illuminate\Support\Facades\Notification::route('telegram', $chatId)->notify((clone $notification)->locale(config('locales.default')));
                 }
             }
         } catch (\Throwable $e) {

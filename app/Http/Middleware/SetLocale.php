@@ -27,6 +27,15 @@ class SetLocale
         }
         app()->setLocale($code);
 
+        // A member's language follows the one they chose with the language switch (step 14.646): what the site sends
+        // them goes out in it. Written without touching updated_at or the user's observers.
+        $user = $request->user();
+        $chosen = $user ? LocaleGuess::chosen($request) : null;
+        if ($chosen !== null && $user->locale !== $chosen) {
+            \Illuminate\Support\Facades\DB::table('users')->where('id', $user->id)->update(['locale' => $chosen]);
+            $user->setAttribute('locale', $chosen)->syncOriginalAttribute('locale');
+        }
+
         // A visitor who came to the home page from outside goes on to the language they chose or their browser asks
         // for (step 14.641); never a crawler, and never from any other page
         if ($to = LocaleGuess::redirect($request)) {

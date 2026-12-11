@@ -52,6 +52,7 @@ class RegisterController extends Controller
             'affiliation' => $validated['affiliation'] ?? null,
             'phone' => Phone::normalize($validated['phone'] ?? null),
             'role' => 'user',
+            'locale' => app()->getLocale(),
             'is_verified_scholar' => false,
         ]);
 

@@ -50,9 +50,9 @@ class TextCorrectionReviewController extends Controller
         } else {
             $correction->update(['status' => 'rejected', 'reviewed_by' => $request->user()->id, 'reviewed_at' => now(), 'review_note' => $data['review_note'] ?? null]);
         }
-        $this->tell($correction, $request, $accept
-            ? ($correction->kind === 'typo' ? 'پیشنهاد شما برای اصلاح متن منبع در متن اعمال شد' : 'پیشنهاد شما برای اصلاح متن منبع کنار متن آمد')
-            : 'پیشنهاد شما برای اصلاح متن منبع پذیرفته نشد');
+        $this->tell($correction, $request, fn () => $accept
+            ? ($correction->kind === 'typo' ? __('پیشنهاد شما برای اصلاح متن منبع در متن اعمال شد') : __('پیشنهاد شما برای اصلاح متن منبع کنار متن آمد'))
+            : __('پیشنهاد شما برای اصلاح متن منبع پذیرفته نشد'));
 
         return back()->with('success', match (true) {
             ! $accept => 'پیشنهاد رد شد.',
@@ -126,15 +126,19 @@ class TextCorrectionReviewController extends Controller
         return array_values(array_slice($rows, 0, 20));
     }
 
-    private function tell(TextCorrection $c, Request $request, string $heading): void
+    /** @param  \Closure(): string  $heading  built in the member's language */
+    private function tell(TextCorrection $c, Request $request, \Closure $heading): void
     {
         if (! $c->user || $c->user_id === $request->user()->id) {
             return;
         }
-        $lines = [mb_strimwidth('«' . $c->quote . '» ← «' . $c->replacement . '»', 0, 160, '…')];
-        if ($c->review_note) {
-            $lines[] = 'یادداشت داور: ' . $c->review_note;
-        }
-        $c->user->notify(new Notice('corrections.reviewed', $heading, $lines, $c->place()[0] ?? route('home'), 'دیدن صفحه'));
+        $c->user->notify($c->user->inLanguage(function () use ($c, $heading) {
+            $lines = [mb_strimwidth('«' . $c->quote . '» ← «' . $c->replacement . '»', 0, 160, '…')];
+            if ($c->review_note) {
+                $lines[] = __('یادداشت داور: :note', ['note' => $c->review_note]);
+            }
+
+            return new Notice('corrections.reviewed', $heading(), $lines, $c->place()[0] ?? route('home'), __('دیدن صفحه'));
+        }));
     }
 }

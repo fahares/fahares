@@ -62,20 +62,23 @@ class AuditLogMergeNotices
                 if (! $user) {
                     continue;
                 }
-                $count = \App\Support\Fa::num($own->count());
-                $user->notify(new Notice(
-                    self::TYPE,
-                    'ادغام رکوردی که پیشنهاد شما دربارۀ آن است',
-                    array_values(array_filter([
-                        "{$kind} «{$removed}» در «{$keptLabel}» ادغام شد.",
-                        $moved
-                            ? "{$count} پیشنهاد شما دربارۀ آن، که هنوز در انتظار داوری است، اکنون به رکورد ماندگار پیوسته است."
-                            : "{$count} پیشنهاد شما دربارۀ آن هنوز در انتظار داوری است.",
-                        'شاید پیشنهادتان با دادۀ رکورد ماندگار دیگر لازم نباشد، یا بخواهید آن را بازنگری کنید.',
-                    ])),
-                    $described['url'] ?? route('my.suggestions'),
-                    $described ? 'دیدن رکورد ماندگار' : 'پیشنهادهای من',
-                ));
+                $user->notify($user->inLanguage(function () use ($own, $kind, $removed, $keptLabel, $moved, $described) {
+                    $n = $own->count();
+
+                    return new Notice(
+                        self::TYPE,
+                        __('ادغام رکوردی که پیشنهاد شما دربارۀ آن است'),
+                        array_values(array_filter([
+                            __(':kind «:removed» در «:kept» ادغام شد.', ['kind' => __($kind), 'removed' => $removed, 'kept' => $keptLabel]),
+                            $moved
+                                ? trans_choice(':count پیشنهاد شما دربارۀ آن، که هنوز در انتظار داوری است، اکنون به رکورد ماندگار پیوسته است.', $n, ['count' => \App\Support\Num::num($n)])
+                                : trans_choice(':count پیشنهاد شما دربارۀ آن هنوز در انتظار داوری است.', $n, ['count' => \App\Support\Num::num($n)]),
+                            __('شاید پیشنهادتان با دادۀ رکورد ماندگار دیگر لازم نباشد، یا بخواهید آن را بازنگری کنید.'),
+                        ])),
+                        $described['url'] ?? route('my.suggestions'),
+                        $described ? __('دیدن رکورد ماندگار') : __('پیشنهادهای من'),
+                    );
+                }));
             }
         } catch (\Throwable $e) {
             Log::warning('Merge notice failed: ' . $e->getMessage());

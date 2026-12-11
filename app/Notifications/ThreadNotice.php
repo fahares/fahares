@@ -19,7 +19,7 @@ class ThreadNotice extends Notice
 {
     public ?int $messageId = null;
 
-    public function __construct(public MessageThread $thread, string $noticeType, string $heading, array $lines, string $link, string $action = 'مشاهده و پاسخ')
+    public function __construct(public MessageThread $thread, string $noticeType, string $heading, array $lines, string $link, ?string $action = null)
     {
         parent::__construct($noticeType, $heading, $lines, $link, $action);
     }
@@ -37,16 +37,21 @@ class ThreadNotice extends Notice
         return $this->messageId === null || Message::whereKey($this->messageId)->exists();
     }
 
+    protected function actionLabel(): string
+    {
+        return $this->action ?? __('مشاهده و پاسخ');
+    }
+
     public function toMail(object $notifiable): MailMessage
     {
         $mail = parent::toMail($notifiable);
         if ($notifiable instanceof User && $notifiable->id === $this->thread->user_id) {
             // Above the unsubscribe line, which stays last
             $unsubscribe = array_pop($mail->outroLines);
-            $mail->line('این پیام از سوی فهارس فرستاده شده است.');
+            $mail->line(__('این پیام از سوی فهارس فرستاده شده است.'));
             if ($address = Conversations::replyAddress($this->thread)) {
-                $mail->replyTo($address, 'فهارس');
-                $mail->line('برای پاسخ می‌توانید به همین ایمیل پاسخ دهید، یا پاسخ را در سایت بنویسید.');
+                $mail->replyTo($address, __('فهارس'));
+                $mail->line(__('برای پاسخ می‌توانید به همین ایمیل پاسخ دهید، یا پاسخ را در سایت بنویسید.'));
             }
             if ($unsubscribe !== null) {
                 $mail->line($unsubscribe);

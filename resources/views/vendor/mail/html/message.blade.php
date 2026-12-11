@@ -13,9 +13,9 @@
 <td style="padding-left: 12px; vertical-align: middle;"><img src="{{ asset('images/brand/shamseh-180.png') }}" width="52" height="52" alt="" style="display: block; width: 52px; height: 52px; border: 0;"></td>
 @endif
 <td style="vertical-align: middle; text-align: right;">
-<span class="header-name">فهارس</span>
-@if(filled($site::get('mail.subtitle')))
-<span class="header-subtitle">{{ $site::get('mail.subtitle') }}</span>
+<span class="header-name">{{ __('فهارس') }}</span>
+@if(filled($site::text('mail.subtitle')))
+<span class="header-subtitle">{{ $site::text('mail.subtitle') }}</span>
 @endif
 </td>
 </tr>
@@ -40,7 +40,7 @@
 {{-- Footer --}}
 <x-slot:footer>
 <x-mail::footer>
-{{ $site::get('mail.footer') }}<br>
+{{ $site::text('mail.footer') }}<br>
 [{{ parse_url(config('app.url'), PHP_URL_HOST) }}]({{ config('app.url') }})
 </x-mail::footer>
 </x-slot:footer>

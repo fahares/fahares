@@ -68,10 +68,21 @@ class AnnouncementController extends Controller
         $data = $request->validate([
             'channel' => ['nullable', 'string', 'max:64', 'regex:/^(@?[A-Za-z][A-Za-z0-9_]{3,}|-?\d+)$/'],
             'footer' => 'nullable|string|max:200',
-        ], ['channel.regex' => 'نام کانال را مانند ‎@fahares_net‎ بنویسید.']);
+            'channels' => 'nullable|array',
+            'channels.*' => ['nullable', 'string', 'max:64', 'regex:/^(@?[A-Za-z][A-Za-z0-9_]{3,}|-?\d+)$/'],
+            'footers' => 'nullable|array',
+            'footers.*' => 'nullable|string|max:200',
+        ], ['channel.regex' => 'نام کانال را مانند ‎@fahares_net‎ بنویسید.', 'channels.*.regex' => 'نام کانال را مانند ‎@fahares_net‎ بنویسید.']);
         // An empty string, not null: null would bring the default back
         SiteSetting::put('telegram.channel', (string) ($data['channel'] ?? ''));
         SiteSetting::put('telegram.footer', (string) ($data['footer'] ?? ''));
+        // The other languages' own channels (step 14.646): an empty name means that language has no channel
+        foreach (array_keys(config('locales.supported')) as $code) {
+            if ($code !== config('locales.default')) {
+                SiteSetting::put(SiteSetting::localizedKey('telegram.channel', $code), (string) ($data['channels'][$code] ?? ''));
+                SiteSetting::put(SiteSetting::localizedKey('telegram.footer', $code), (string) ($data['footers'][$code] ?? ''));
+            }
+        }
 
         return back()->with('success', 'تنظیمات تلگرام ذخیره شد.');
     }
@@ -144,11 +155,11 @@ class AnnouncementController extends Controller
         if (! $data['on_site']) {
             $data['audience'] = 'all';
         }
-        // The channel is Persian (the Arabic one comes later): a notice of another language does not go there
+        // A notice of another language goes to that language's own channel, and nowhere on Telegram while it has none
         $locale = array_key_exists('locale', $data) ? $data['locale'] : ($announcement->exists ? $announcement->locale : config('locales.default'));
-        $otherLanguage = $locale !== null && $locale !== config('locales.default');
+        $otherLanguage = $locale !== null && $locale !== config('locales.default') && ! AnnouncementTelegram::channel($locale);
         if ($otherLanguage && ! $data['on_site']) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['locale' => 'اعلانِ «فقط تلگرام» باید فارسی یا برای همۀ زبان‌ها باشد؛ کانال تلگرام فعلاً فارسی است.']);
+            throw \Illuminate\Validation\ValidationException::withMessages(['locale' => 'اعلانِ «فقط تلگرام» به زبانی می‌رود که کانال تلگرام دارد؛ برای این زبان کانالی تنظیم نشده است.']);
         }
         // The channel is public, so only a notice for everyone goes there
         $data['telegram'] = (! $data['on_site'] || $request->boolean('telegram')) && $data['audience'] === 'all' && ! $otherLanguage;
@@ -157,7 +168,7 @@ class AnnouncementController extends Controller
                 ? $announcement->telegram_photo
                 : $request->hasFile('image') || ($announcement->image_path && ! $request->boolean('remove_image'));
             $limit = $withPicture ? AnnouncementTelegram::CAPTION_LIMIT : AnnouncementTelegram::TEXT_LIMIT;
-            $length = AnnouncementTelegram::length(AnnouncementTelegram::compose($data['title'], $data['body'] ?? null, $data['telegram_text'] ?? null, $data['link_url'] ?? null, $data['link_label'] ?? null));
+            $length = AnnouncementTelegram::length(AnnouncementTelegram::compose($data['title'], $data['body'] ?? null, $data['telegram_text'] ?? null, $data['link_url'] ?? null, $data['link_label'] ?? null, $locale));
             if ($length > $limit) {
                 throw \Illuminate\Validation\ValidationException::withMessages(['telegram_text' => 'پست تلگرام ' . \App\Support\Fa::num($length) . ' نویسه است و حد آن ' . ($withPicture ? 'با تصویر ' : '') . \App\Support\Fa::num($limit) . ' نویسه است. متن را کوتاه کنید.']);
             }

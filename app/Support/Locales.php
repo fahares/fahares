@@ -154,6 +154,18 @@ class Locales
         }
     }
 
+    /** Runs $do with the application in another language (texts and the addresses route() makes), then goes back. */
+    public static function in(string $code, callable $do): mixed
+    {
+        $was = app()->getLocale();
+        app()->setLocale($code);
+        try {
+            return $do();
+        } finally {
+            app()->setLocale($was);
+        }
+    }
+
     /** Adds, for every active language with a prefix, a copy of each public route. Called once the routes are loaded. */
     public static function localizeRoutes(Router $router): void
     {

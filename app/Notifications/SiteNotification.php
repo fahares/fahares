@@ -23,10 +23,8 @@ abstract class SiteNotification extends Notification implements ShouldQueue
 
     public const TYPE = '';
 
-    public function __construct()
-    {
-        $this->locale('fa');
-    }
+    /** No language is fixed here: each member gets the notice in their own (User::preferredLocale, step 14.646). */
+    public function __construct() {}
 
     public function type(): string
     {
@@ -42,7 +40,7 @@ abstract class SiteNotification extends Notification implements ShouldQueue
 
     protected function actionLabel(): string
     {
-        return 'مشاهده';
+        return __('مشاهده');
     }
 
     public function via(object $notifiable): array
@@ -56,14 +54,14 @@ abstract class SiteNotification extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage)->subject($this->title() . ' | فهارس')->greeting($this->title());
+        $mail = (new MailMessage)->subject($this->title() . ' | ' . __('فهارس'))->greeting($this->title());
         foreach ($this->lines($notifiable) as $line) {
             $mail->line($line);
         }
-        $mail->action($this->actionLabel(), $this->url($notifiable))->salutation(\App\Models\SiteSetting::get('mail.salutation'));
+        $mail->action($this->actionLabel(), $this->url($notifiable))->salutation(\App\Models\SiteSetting::text('mail.salutation'));
         if ($notifiable instanceof User && ! NotificationPreferences::locked($this->type())) {
             $unsubscribe = URL::signedRoute('notifications.unsubscribe', ['user' => $notifiable->id, 'type' => $this->type(), 'channel' => 'mail']);
-            $mail->line("برای قطع این نوع ایمیل: [لغو اشتراک]({$unsubscribe}) — همۀ تنظیمات اعلان: " . route('notifications.settings'));
+            $mail->line(__('برای قطع این نوع ایمیل: [لغو اشتراک](:unsubscribe) — همۀ تنظیمات اعلان: :settings', ['unsubscribe' => $unsubscribe, 'settings' => route('notifications.settings')]));
         }
 
         return $mail;
@@ -86,8 +84,8 @@ abstract class SiteNotification extends Notification implements ShouldQueue
     public function toWebPush(object $notifiable, $notification = null): WebPushMessage
     {
         return (new WebPushMessage)
-            ->title(NotificationPreferences::types()[$this->type()]['label'] ?? 'فهارس')
-            ->body('برای دیدن جزئیات بزنید.')
+            ->title(isset(NotificationPreferences::types()[$this->type()]['label']) ? __(NotificationPreferences::types()[$this->type()]['label']) : __('فهارس'))
+            ->body(__('برای دیدن جزئیات بزنید.'))
             ->icon(asset('images/brand/shamseh-192.png'))
             ->data(['url' => $this->url($notifiable)])
             ->options(['TTL' => 86400, 'urgency' => 'normal']);

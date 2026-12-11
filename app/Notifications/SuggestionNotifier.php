@@ -20,7 +20,7 @@ class SuggestionNotifier
             Notification::send($reviewers, new SuggestionSubmitted($suggestion));
 
             if ($chatId = config('notifications.telegram.reviewers_chat_id')) {
-                Notification::route('telegram', $chatId)->notify(new SuggestionSubmitted($suggestion));
+                Notification::route('telegram', $chatId)->notify((new SuggestionSubmitted($suggestion))->locale(config('locales.default')));
             }
         });
     }

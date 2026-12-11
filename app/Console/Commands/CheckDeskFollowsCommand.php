@@ -42,7 +42,7 @@ class CheckDeskFollowsCommand extends Command
             $new = $this->newResults($search, $search->checked_at ?? $search->created_at);
             if ($new) {
                 $search->addNew($new);
-                $lines[$search->user_id][] = $search->title . ': ' . \App\Support\Fa::digits((string) count($new)) . ' نتیجۀ تازه';
+                $lines[$search->user_id][] = fn () => $search->title . ': ' . trans_choice(':count نتیجۀ تازه', count($new), ['count' => \App\Support\Num::num(count($new))]);
             }
             $search->checked_at = $now;
             $search->save();
@@ -53,8 +53,7 @@ class CheckDeskFollowsCommand extends Command
             $counts = $follow->followable ? $this->news($follow, $follow->checked_at ?? $follow->created_at) : [];
             if (array_filter($counts)) {
                 $follow->addNews($counts);
-                $one = new Follow(['news' => $counts]);
-                $lines[$follow->user_id][] = \App\Models\Bookmark::describe($follow->followable)['title'] . ': ' . $one->newsLine();
+                $lines[$follow->user_id][] = fn () => \App\Models\Bookmark::describe($follow->followable)['title'] . ': ' . (new Follow(['news' => $counts]))->newsLine();
             }
             $follow->checked_at = $now;
             $follow->save();
@@ -63,11 +62,15 @@ class CheckDeskFollowsCommand extends Command
         if (! $this->option('quiet-notice')) {
             foreach (User::whereIn('id', array_keys($lines))->get() as $user) {
                 $mine = $lines[$user->id];
-                $shown = array_slice($mine, 0, 10);
-                if (count($mine) > 10) {
-                    $shown[] = 'و ' . \App\Support\Fa::digits((string) (count($mine) - 10)) . ' مورد دیگر';
-                }
-                $user->notify(new Notice('desk.follows', 'تازه‌های جست‌وجوها و دنبال‌شده‌های شما', $shown, route('desk', ['tab' => 'follows']), 'دیدن در میز کار'));
+                $user->notify($user->inLanguage(function () use ($mine) {
+                    // each line is built here, in the member's language
+                    $shown = array_map(fn ($line) => $line(), array_slice($mine, 0, 10));
+                    if (count($mine) > 10) {
+                        $shown[] = trans_choice('و :count مورد دیگر', count($mine) - 10, ['count' => \App\Support\Num::num(count($mine) - 10)]);
+                    }
+
+                    return new Notice('desk.follows', __('تازه‌های جست‌وجوها و دنبال‌شده‌های شما'), $shown, route('desk', ['tab' => 'follows']), __('دیدن در میز کار'));
+                }));
             }
         }
         $this->info(sprintf('%d saved searches and %d follows checked; %d users have news.', $searches->count(), $follows->count(), count($lines)));
