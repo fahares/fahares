@@ -24,7 +24,8 @@ use Illuminate\Support\Str;
  * Without --write nothing is written: the run says what it would do. It never replaces Arabic that is already there
  * (a translation, a setting, a post or a slide somebody wrote or changed in the panel): such an item is reported as
  * «kept». A Persian text that no longer matches the one the Arabic was written from is reported as «changed», and
- * its Arabic is still written: the panel is where it is brought up to date. The Persian content is only read.
+ * its Arabic is still written: the panel is where it is brought up to date. The Persian content is only read, but for the
+ * phrases a page lists in `fa_replace`: corrections of the Persian text the user asked for.
  */
 class ArabicEditorialCommand extends Command
 {
@@ -121,6 +122,18 @@ class ArabicEditorialCommand extends Command
             $this->note('missing', "page {$slug}");
 
             return;
+        }
+        // corrections of the Persian text itself, asked for by the user: each is one phrase, found once
+        foreach ($texts['fa_replace'] ?? [] as [$old, $new]) {
+            if (mb_substr_count((string) $page->body, $old) === 1) {
+                $page->body = str_replace($old, $new, $page->body);
+                $this->note('written', "page {$slug}: Persian «" . mb_substr($old, 0, 30) . '…»');
+            } else {
+                $this->note(str_contains((string) $page->body, $new) ? 'kept' : 'missing', "page {$slug}: Persian «" . mb_substr($old, 0, 30) . '…»');
+            }
+        }
+        if ($write && $page->isDirty('body')) {
+            $page->save();
         }
         if (isset($texts['fa_sha1']) && sha1($this->plain($page->body)) !== $texts['fa_sha1']) {
             $this->note('changed', "page {$slug}: the Persian body");
