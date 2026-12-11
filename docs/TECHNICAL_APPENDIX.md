@@ -18562,6 +18562,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تولید:** پس از انتشار، با پشتیبان و `prod-run`، این دو دستور به ترتیب:
   - `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz --dry-run`
   - و سپس همان، بی `--dry-run`.
+- **اجرای تولید (۲۰ آذر ۱۴۰۵):** پشتیبان `before_step14_655_enrich_20261211_2125.sql.gz` (۴۸۷٬۵۸۴٬۷۲۰ بایت، md5 `4aba5c19…`، ۹۵ جدول) در `~/backups` سرور.
+  - `--dry-run`: ۵۵٬۴۶۳ نسخه، ۲۲۸٬۹۶۹ یادداشت، ۲۷٬۳۲۵ تصویر، ۴ «another record».
+  - اجرای اصلی ۲۱:۲۸ تا حدود ۲۲:۳۸. ssh در ۲۱:۳۱ با کد ۲۵۵ برید. فرایند در کانتینر ادامه یافت و پوستۀ پیرامونش گزارش را پاک کرد.
+  - پس از آن: `manuscript_notes` با `typed_by=catalogue` ۲۲۸٬۹۶۹، نسخه‌های `metadata.enriched` ۵۵٬۴۶۳. `--dry-run` دوم: unchanged ۵۵٬۴۶۳. سند Meilisearch نسخۀ ۳۳۵۳۲۰ `copy_place` «لاهور» دارد.
 
 ### گام ۱۴.۶۵۶: فرمان `editorial:arabic`
 
