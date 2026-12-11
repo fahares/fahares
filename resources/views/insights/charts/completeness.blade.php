@@ -51,8 +51,8 @@
                         <caption class="sr-only">{{ $grid['title'] }}: {{ __('سهم نسخه‌هایی که هر داده را دارند') }}</caption>
                         <thead>
                             <tr class="text-muted">
-                                <th scope="col" class="text-right font-semibold pb-1 pe-2">{{ $grid['head'] }}</th>
-                                <th scope="col" class="font-semibold pb-1 text-left pe-2">{{ __('نسخه') }}</th>
+                                <th scope="col" class="text-start font-semibold pb-1 pe-2">{{ $grid['head'] }}</th>
+                                <th scope="col" class="font-semibold pb-1 text-end pe-2">{{ __('نسخه') }}</th>
                                 @foreach($cp['fields'] as $f)
                                     <th scope="col" class="font-semibold pb-1 text-center">{{ __($f['name']) }}</th>
                                 @endforeach
@@ -62,10 +62,10 @@
                         <tbody>
                             @foreach($grid['rows'] as $row)
                                 <tr>
-                                    <th scope="row" class="text-right font-normal pe-2 py-0.5 whitespace-nowrap max-w-56 truncate">
+                                    <th scope="row" class="text-start font-normal pe-2 py-0.5 whitespace-nowrap max-w-56 truncate">
                                         <a href="{{ route($grid['route'], $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}{{ ($row['city'] ?? null) ? '، ' . $row['city'] : '' }}</a>
                                     </th>
-                                    <td class="text-left pe-2 text-muted tabular-nums">{{ Num::num($row['count']) }}</td>
+                                    <td class="text-end pe-2 text-muted tabular-nums">{{ Num::num($row['count']) }}</td>
                                     @foreach($cp['fields'] as $f)
                                         @php
                                             $share = $row['shares'][$f['key']];

@@ -16,7 +16,7 @@
             @keydown.ctrl.enter.prevent="save()" @keydown.meta.enter.prevent="save()"
             @scroll.window.passive="open && place()" @resize.window="open && place()"
             :style="{ position: 'fixed', top: pos.top + 'px', left: pos.left + 'px', width: pos.width + 'px' }"
-            class="z-50 max-h-[80vh] overflow-y-auto p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-right text-sm space-y-2">
+            class="z-50 max-h-[80vh] overflow-y-auto p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-start text-sm space-y-2">
             <div class="flex items-baseline justify-between gap-2">
                 <span class="font-bold text-ink" x-text="editor?.label"></span>
                 <span class="text-[11px] text-muted">{!! __('ذخیره: :save · انصراف: :cancel', ['save' => '<kbd dir="ltr">Ctrl+Enter</kbd>', 'cancel' => '<kbd dir="ltr">Esc</kbd>']) !!}</span>
@@ -34,7 +34,7 @@
                                 <img x-show="input.value && !removeImage && !files[input.name]" :src="input.value" alt="" class="max-h-24 w-auto justify-self-start rounded-sm border border-line bg-[#FBF8F1] p-2">
                                 <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-inline-file
                                     @change="files[input.name] = $event.target.files[0] ?? null; removeImage = false"
-                                    class="block w-full text-xs file:ml-3 file:px-3 file:py-1.5 file:rounded-sm file:border file:border-line-strong file:bg-paper file:font-bold file:cursor-pointer">
+                                    class="block w-full text-xs file:me-3 file:px-3 file:py-1.5 file:rounded-sm file:border file:border-line-strong file:bg-paper file:font-bold file:cursor-pointer">
                                 <span class="text-[11px] text-muted">{{ __('PNG، JPG، WebP یا GIF، تا ۲ مگابایت؛ نه SVG. بلندی دست‌کم ۲۰۰ پیکسل تا روی صفحه‌های پرتراکم تیز بماند.') }}</span>
                                 <span x-show="input.value" class="flex items-center gap-1.5 text-xs">
                                     <input type="checkbox" x-model="removeImage" @change="if (removeImage) { files[input.name] = null; $el.closest('label').querySelector('[data-inline-file]').value = '' }">
@@ -56,7 +56,7 @@
                                             <input type="text" x-model="link.label" :placeholder="'{{ __('برچسب (اگر خالی بماند: :kind)') }}'.replace(':kind', () => input.kinds[link.kind] ?? '')" @keydown.enter.prevent="save()" class="{{ $inputClass }} !py-1.5 text-[13px]">
                                             <button type="button" @click="removeLink(input, i)" title="{{ __('حذف این پیوند') }}" class="shrink-0 px-2 rounded-sm border border-line-strong text-muted hover:text-cinnabar hover:border-cinnabar cursor-pointer">×</button>
                                         </span>
-                                        <input type="url" x-model="link.url" dir="ltr" placeholder="https://…" @keydown.enter.prevent="save()" class="{{ $inputClass }} !py-1.5 text-[13px] font-mono text-left">
+                                        <input type="url" x-model="link.url" dir="ltr" placeholder="https://…" @keydown.enter.prevent="save()" class="{{ $inputClass }} !py-1.5 text-[13px] font-mono text-start">
                                         <span x-show="errors[input.name + '.' + i + '.url'] || errors[input.name + '.' + i + '.kind']" x-text="errors[input.name + '.' + i + '.url'] || errors[input.name + '.' + i + '.kind']" class="text-xs text-red-600 dark:text-red-400 font-bold"></span>
                                     </span>
                                 </template>

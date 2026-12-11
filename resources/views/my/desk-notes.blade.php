@@ -145,7 +145,7 @@
                            class="w-full rounded-full border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink">
                     <ul class="max-h-56 overflow-y-auto divide-y divide-line text-sm">
                         <template x-for="p in picks" :key="p.key">
-                            <li><button type="button" class="w-full text-right flex items-center gap-2 px-1 py-1.5 hover:text-cinnabar" @click="link(n, p)">
+                            <li><button type="button" class="w-full text-start flex items-center gap-2 px-1 py-1.5 hover:text-cinnabar" @click="link(n, p)">
                                 <span class="text-[10px] text-muted shrink-0 w-16" x-text="p.label"></span>
                                 <span class="truncate" x-text="p.title"></span>
                                 <span class="ms-auto text-[10px] text-muted shrink-0" x-text="p.from"></span>

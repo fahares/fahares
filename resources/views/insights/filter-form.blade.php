@@ -54,7 +54,7 @@
                                role="combobox" :aria-expanded="open.toString()" aria-autocomplete="list" aria-controls="insights-{{ $field }}-list"
                                :class="value ? 'border-cinnabar' : 'border-line-strong'"
                                class="w-full bg-paper border px-2.5 py-1.5 pe-7 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-cinnabar">
-                        <button type="button" x-show="text" x-cloak @click="clear()" class="absolute inset-y-0 left-0 px-2 text-muted hover:text-cinnabar" aria-label="{{ __('پاک کردن :name', ['name' => $name]) }}">×</button>
+                        <button type="button" x-show="text" x-cloak @click="clear()" class="absolute inset-y-0 end-0 px-2 text-muted hover:text-cinnabar" aria-label="{{ __('پاک کردن :name', ['name' => $name]) }}">×</button>
                     </div>
                     <ul id="insights-{{ $field }}-list" x-show="open" x-cloak role="listbox"
                         class="absolute z-20 inset-x-0 mt-1 max-h-64 overflow-y-auto bg-surface border border-line-strong shadow-md text-sm">

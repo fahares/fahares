@@ -6,7 +6,7 @@
 <div x-data="feedbackForm(@js($config))" @open-feedback.window="start($event.detail ?? {})" @keydown.escape.window="open = false">
     {{-- Closed by a click on the backdrop only: the click that opens the form would count as "outside" --}}
     <div x-show="open" x-cloak x-transition.opacity @click.self="open = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div class="bg-surface w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-line-strong shadow-2xl space-y-5 text-right max-h-[90vh] overflow-y-auto text-xs">
+        <div class="bg-surface w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-line-strong shadow-2xl space-y-5 text-start max-h-[90vh] overflow-y-auto text-xs">
             <div class="flex items-center justify-between pb-3 border-b border-line">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-5 bg-cinnabar rounded-sm"></span>

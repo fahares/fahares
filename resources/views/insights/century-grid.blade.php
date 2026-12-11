@@ -28,13 +28,13 @@
             <caption class="sr-only">{{ $label }}</caption>
             <thead>
                 <tr class="text-muted">
-                    <th scope="col" class="text-right font-semibold pb-0 pe-2">{{ __('سده') }}</th>
+                    <th scope="col" class="text-start font-semibold pb-0 pe-2">{{ __('سده') }}</th>
                     @foreach($grid['centuries'] as $col)
                         <th scope="col" class="font-semibold tabular-nums pb-0 text-center {{ $col['count'] < $min ? 'opacity-50' : 'text-ink' }}">{{ Num::digits($col['century']) }}</th>
                     @endforeach
                 </tr>
                 <tr class="text-muted">
-                    <th scope="col" class="text-right font-normal text-[10px] pb-1 pe-2">{{ __('نسخه‌ها') }}</th>
+                    <th scope="col" class="text-start font-normal text-[10px] pb-1 pe-2">{{ __('نسخه‌ها') }}</th>
                     @foreach($grid['centuries'] as $col)
                         <th scope="col" class="font-normal text-[10px] tabular-nums pb-1 text-center" data-tip="{{ __('سدۀ :n', ['n' => Num::digits($col['century'])]) }}: {{ trans_choice(':count نسخه', $col['count'], ['count' => Num::num($col['count'])]) }}">{{ Num::approx($col['count']) }}</th>
                     @endforeach
@@ -47,7 +47,7 @@
                         $topShare = max([0.1, ...array_map(fn ($c) => $row['cells'][$c]['share'], $firmCols)]);
                     @endphp
                     <tr>
-                        <th scope="row" class="text-right font-normal text-ink pe-2 py-0.5 whitespace-nowrap max-w-40 truncate" data-tip="{{ $row['name'] }}: {{ trans_choice(':count نسخه', $row['total'], ['count' => Num::num($row['total'])]) }}">{{ $row['name'] }}</th>
+                        <th scope="row" class="text-start font-normal text-ink pe-2 py-0.5 whitespace-nowrap max-w-40 truncate" data-tip="{{ $row['name'] }}: {{ trans_choice(':count نسخه', $row['total'], ['count' => Num::num($row['total'])]) }}">{{ $row['name'] }}</th>
                         @foreach($grid['centuries'] as $col)
                             @php
                                 $cell = $row['cells'][$col['century']];

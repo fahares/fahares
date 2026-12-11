@@ -86,7 +86,7 @@
                         @endforeach
                     </g>
                 </svg>
-                <div x-show="ready" x-cloak class="absolute top-2 left-2 grid gap-1 text-sm">
+                <div x-show="ready" x-cloak class="absolute top-2 end-2 grid gap-1 text-sm">
                     @foreach([['zoomBy(1.6)', '+', __('بزرگ‌نمایی')], ['zoomBy(0.625)', '−', __('کوچک‌نمایی')], ['reset()', '⤢', __('بازگشت به نمای کل')]] as [$action, $sign, $name])
                         <button type="button" @click="{{ $action }}" aria-label="{{ $name }}" title="{{ $name }}"
                                 class="size-8 bg-surface border border-line-strong text-ink hover:border-cinnabar hover:text-cinnabar transition cursor-pointer shadow-sm">{{ $sign }}</button>
@@ -135,7 +135,7 @@
                 <ol class="text-sm">
                     <template x-for="row in ranked" :key="row.city.n">
                         <li class="border-b border-line">
-                            <button type="button" @click="select(row.city)" class="w-full flex items-baseline gap-2 py-1.5 group cursor-pointer text-right">
+                            <button type="button" @click="select(row.city)" class="w-full flex items-baseline gap-2 py-1.5 group cursor-pointer text-start">
                                 <span class="text-ink group-hover:text-cinnabar transition" :class="selected?.n === row.city.n && 'text-cinnabar font-semibold'" x-text="row.city.n"></span>
                                 <span class="leader" aria-hidden="true"></span>
                                 <span class="text-xs text-muted tabular-nums" x-text="fa(row.n)"></span>

@@ -48,7 +48,7 @@
                 <div class="relative">
                     <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus dir="ltr"
                            placeholder="your-email@domain.com"
-                           class="w-full px-4 py-2.5 rounded-sm border @error('email') border-red-400 bg-red-50/30 @else border-line-strong bg-paper @enderror text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none text-left">
+                           class="w-full px-4 py-2.5 rounded-sm border @error('email') border-red-400 bg-red-50/30 @else border-line-strong bg-paper @enderror text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none text-start">
                 </div>
                 @error('email')
                     <p class="text-[11px] text-red-500 font-medium">{{ $message }}</p>
@@ -61,7 +61,7 @@
                 <div class="relative" x-data="{ show: false }">
                     <input type="password" :type="show ? 'text' : 'password'" id="password" name="password" required dir="ltr"
                            placeholder="••••••••"
-                           class="w-full px-4 py-2.5 rounded-sm border @error('password') border-red-400 bg-red-50/30 @else border-line-strong bg-paper @enderror text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none text-left pl-11">
+                           class="w-full px-4 py-2.5 rounded-sm border @error('password') border-red-400 bg-red-50/30 @else border-line-strong bg-paper @enderror text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none text-start pl-11">
                     <x-password-toggle />
                 </div>
                 @error('password')
@@ -92,7 +92,7 @@
         <div class="pt-4 border-t border-line text-center text-xs space-y-2">
             <p class="text-muted">
                 {{ __('حساب کاربری پژوهشی ندارید؟') }}
-                <a href="{{ route('register') }}" class="font-bold text-cinnabar hover:opacity-80 hover:underline mr-1">
+                <a href="{{ route('register') }}" class="font-bold text-cinnabar hover:opacity-80 hover:underline ms-1">
                     {{ __('ثبت‌نام سریع پژوهشگران') }}
                 </a>
             </p>

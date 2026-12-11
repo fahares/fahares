@@ -29,9 +29,9 @@
             <label for="subject-filter" class="sr-only">{{ __('پالایش موضوعات') }}</label>
             <input id="subject-filter" type="text" x-model="search"
                 placeholder="{{ __('پالایش در نام موضوع‌ها، مثلاً شعر، فقه، هیئت') }}"
-                class="w-full pr-11 pl-10 py-3 bg-surface rounded-sm border border-line-strong text-sm text-ink placeholder:text-muted focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 outline-none transition">
-            <svg class="absolute right-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-            <button type="button" x-show="search.length > 0" x-cloak @click="search = ''" class="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-ink cursor-pointer" title="{{ __('پاک کردن') }}">
+                class="w-full ps-11 pe-10 py-3 bg-surface rounded-sm border border-line-strong text-sm text-ink placeholder:text-muted focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 outline-none transition">
+            <svg class="absolute start-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <button type="button" x-show="search.length > 0" x-cloak @click="search = ''" class="absolute end-3 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-ink cursor-pointer" title="{{ __('پاک کردن') }}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>

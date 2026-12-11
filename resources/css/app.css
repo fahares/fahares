@@ -192,6 +192,15 @@ body {
     text-align: right;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
+/* a left-to-right language of the site (step 14.654): the page's own dir wins over the default above. The alignment
+   stays a physical word, not «start»: a dir="ltr" piece inside a right-to-left page keeps the page's side. */
+html[dir="ltr"] body { direction: ltr; text-align: left; }
+/* A heading cell centres itself unless an ancestor sets an alignment, and browsers do not count «start» or «end» as
+   one: under a logical alignment it takes its table's side, as it did under text-right. In the base layer, so an
+   alignment class on the cell itself (text-center) still wins. */
+@layer base {
+    :where(.text-start, .text-end) th { text-align: inherit; }
+}
 
 /* Persian text on a page of another language keeps the Persian font (config/locales.php gives a language its own) */
 @layer base {
@@ -224,9 +233,10 @@ body {
     font-family: 'Vazirmatn', serif;
     font-style: italic;
     background: linear-gradient(135deg, rgba(179, 138, 80, 0.06) 0%, rgba(41, 44, 86, 0.04) 100%);
-    border-right: 4px solid #B38A50;
+    border-inline-start: 4px solid #B38A50;
     padding: 1rem 1.25rem;
-    border-radius: 0.5rem 0 0 0.5rem;
+    border-start-end-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
 }
 
 /* Custom Scrollbars */

@@ -12,8 +12,8 @@
         <table class="w-full text-sm" data-library-subjects>
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('کتابخانه') }}</th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('موضوع‌هایی که بیش از دیگران دارد') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('کتابخانه') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('موضوع‌هایی که بیش از دیگران دارد') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -48,7 +48,7 @@
                     <li class="flex items-baseline gap-2" data-tip="{{ __(':subject در :library: :n نسخه، :pct؛ سهم در همۀ کتابخانه‌ها :overall', ['subject' => $s['name'], 'library' => $s['library']['name'], 'n' => Num::num($s['count']), 'pct' => $pct($s['share']), 'overall' => $pct($s['overall'])]) }}">
                         <span class="text-ink whitespace-nowrap">{{ $s['name'] }}</span>
                         <span class="leader" aria-hidden="true"></span>
-                        <a href="{{ route('insights', ['library' => $s['library']['id'], 'subject' => $s['id']] + $scope->query()) }}" class="text-xs text-muted hover:text-cinnabar text-left">{{ $s['library']['name'] }}{{ $s['library']['city'] ? '، ' . $s['library']['city'] : '' }} <span class="tabular-nums">· {{ $pct($s['share']) }}</span></a>
+                        <a href="{{ route('insights', ['library' => $s['library']['id'], 'subject' => $s['id']] + $scope->query()) }}" class="text-xs text-muted hover:text-cinnabar text-end">{{ $s['library']['name'] }}{{ $s['library']['city'] ? '، ' . $s['library']['city'] : '' }} <span class="tabular-nums">· {{ $pct($s['share']) }}</span></a>
                     </li>
                 @endforeach
             </ul>

@@ -146,7 +146,7 @@
             @keydown.ctrl.enter.prevent="submitDirect()" @keydown.meta.enter.prevent="submitDirect()"
             @scroll.window.passive="inline && placeInline()" @resize.window="inline && placeInline()"
             :style="{ position: 'fixed', top: inlinePos.top + 'px', left: inlinePos.left + 'px', width: inlinePos.width + 'px' }"
-            class="z-50 max-h-[80vh] overflow-y-auto p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-right text-sm space-y-2">
+            class="z-50 max-h-[80vh] overflow-y-auto p-3 rounded-sm bg-surface border-2 border-emerald-600 shadow-2xl text-start text-sm space-y-2">
             <div class="flex items-baseline justify-between gap-2">
                 <span class="font-bold text-ink" x-text="field.label"></span>
                 <span class="text-[11px] text-muted">{!! __('ذخیره: :save · انصراف: :cancel', ['save' => '<kbd dir="ltr">Ctrl+Enter</kbd>', 'cancel' => '<kbd dir="ltr">Esc</kbd>']) !!}</span>
@@ -180,7 +180,7 @@
                         <input type="text" x-model="value" @input="searchPeople()" autocomplete="off" class="{{ $inputClass }}" placeholder="{{ __('نام را بنویسید و از فهرست اشخاص انتخاب کنید') }}">
                         <ul x-show="personResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
                             <template x-for="p in personResults" :key="p.id">
-                                <li><button type="button" @click="pickPerson(p)" class="w-full text-right px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 flex justify-between gap-2">
+                                <li><button type="button" @click="pickPerson(p)" class="w-full text-start px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 flex justify-between gap-2">
                                     <span class="font-bold text-ink" x-text="p.name"></span>
                                     <span class="text-muted shrink-0" x-text="[p.years, p.manuscripts_count + ' {{ __('نسخه') }}'].filter(Boolean).join(' · ')"></span>
                                 </button></li>
@@ -191,7 +191,7 @@
                 </template>
                 <template x-if="field.pair">
                     <label class="grid gap-1"><span class="text-xs text-muted" x-text="field.pair.label"></span>
-                        <input type="text" x-model="pairValue" dir="ltr" data-pair-value class="{{ $inputClass }} text-left"></label>
+                        <input type="text" x-model="pairValue" dir="ltr" data-pair-value class="{{ $inputClass }} text-start"></label>
                 </template>
             </div>
             <!-- A correction of substance is filed as an adopted reading with its source (backlog item 67, phase 2) -->
@@ -255,7 +255,7 @@
     <div x-show="open" x-cloak x-transition.opacity
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <div @click.outside="close()" role="dialog" aria-modal="true" aria-labelledby="suggest-desk-title"
-            class="bg-surface w-full max-w-xl rounded-sm border border-gold shadow-2xl text-right max-h-[92vh] overflow-y-auto text-sm text-ink">
+            class="bg-surface w-full max-w-xl rounded-sm border border-gold shadow-2xl text-start max-h-[92vh] overflow-y-auto text-sm text-ink">
 
             <div class="sticky top-0 z-10 flex items-start justify-between gap-3 px-5 sm:px-7 pt-5 pb-3 bg-surface border-b border-line">
                 <p id="suggest-desk-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="open ? (editing || editedId ? '{{ __('ویرایش پیشنهاد') }} #' + (editing ? editing.id : editedId) : (mode === 'choose' ? '{{ __('چه می‌خواهید بگویید؟') }}' : (mode === 'general' ? '{{ __('پیشنهاد دربارۀ این صفحه') }}' : (mode === 'note' ? '{{ __('افزودن یادداشت یا منبع') }}' : title)))) : ''"></p>
@@ -381,7 +381,7 @@
                                     <ul x-show="targetResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
                                         <template x-for="r in targetResults" :key="r.id">
                                             <li>
-                                                <button type="button" @click="pickTarget(r)" class="w-full text-right px-3 py-2 hover:bg-amber-50 dark:hover:bg-amber-950/40">
+                                                <button type="button" @click="pickTarget(r)" class="w-full text-start px-3 py-2 hover:bg-amber-50 dark:hover:bg-amber-950/40">
                                                     <span class="block font-bold text-ink" x-text="r.label"></span>
                                                     <span class="block text-muted" x-text="'#' + r.id + (r.sub ? ' · ' + r.sub : '')"></span>
                                                 </button>
@@ -545,7 +545,7 @@
                         <template x-if="mode === 'field' && field.pair">
                             <div class="space-y-1 pt-2">
                                 <label class="block text-[13px] font-bold text-ink" x-text="field.pair.label + ' {{ __('(اختیاری):') }}'"></label>
-                                <input type="text" x-model="pairValue" dir="ltr" data-pair-value class="{{ $inputClass }} text-left">
+                                <input type="text" x-model="pairValue" dir="ltr" data-pair-value class="{{ $inputClass }} text-start">
                                 <p class="text-xs text-muted" x-show="!field.adds">{{ __('اگر این را عوض می‌کنید، آوانگاری‌اش را هم درست کنید.') }}</p>
                             </div>
                         </template>
@@ -604,7 +604,7 @@
                                 <ul x-show="personResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
                                     <template x-for="p in personResults" :key="p.id">
                                         <li>
-                                            <button type="button" @click="pickPerson(p)" class="w-full text-right px-3 py-2 hover:bg-amber-50 dark:hover:bg-amber-950/40 flex justify-between gap-2">
+                                            <button type="button" @click="pickPerson(p)" class="w-full text-start px-3 py-2 hover:bg-amber-50 dark:hover:bg-amber-950/40 flex justify-between gap-2">
                                                 <span class="font-bold text-ink" x-text="p.name"></span>
                                                 <span class="text-muted shrink-0" x-text="[p.years, p.manuscripts_count + ' {{ __('نسخه') }}'].filter(Boolean).join(' · ')"></span>
                                             </button>
@@ -704,7 +704,7 @@
     <div x-show="gate" x-cloak x-transition.opacity
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <div @click.outside="close()" role="dialog" aria-modal="true" aria-labelledby="suggest-gate-title"
-            class="bg-surface w-full max-w-md rounded-sm p-6 sm:p-8 border border-gold shadow-2xl space-y-5 text-right max-h-[90vh] overflow-y-auto">
+            class="bg-surface w-full max-w-md rounded-sm p-6 sm:p-8 border border-gold shadow-2xl space-y-5 text-start max-h-[90vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-3">
                 <p id="suggest-gate-title" class="font-naskh text-xl font-bold text-ink leading-relaxed" x-text="pendingSend ? '{{ __('یک گام تا ارسال') }}' : '{{ __('ورود به فهارس') }}'">{{ __('ورود به فهارس') }}</p>
                 <button type="button" @click="close()" class="text-muted hover:text-ink text-lg cursor-pointer" aria-label="{{ __('بازگشت به فرم') }}">✕</button>
@@ -718,13 +718,13 @@
                 <form @submit.prevent="register($el)" class="space-y-3">
                     <div class="space-y-1">
                         <label for="gate-email" class="block text-xs font-bold text-ink">{{ __('ایمیل:') }}</label>
-                        <input type="email" id="gate-email" name="email" required dir="ltr" autocomplete="email" maxlength="255" class="{{ $gateField }} text-left">
+                        <input type="email" id="gate-email" name="email" required dir="ltr" autocomplete="email" maxlength="255" class="{{ $gateField }} text-start">
                         <p x-show="gateErrors.email" x-text="gateErrors.email" class="text-[11px] text-red-500 font-medium"></p>
                     </div>
                     <div class="space-y-1">
                         <label for="gate-password" class="block text-xs font-bold text-ink">{{ __('گذرواژه (دست‌کم ۸ نویسه):') }}</label>
                         <div class="relative" x-data="{ show: false }">
-                            <input type="password" :type="show ? 'text' : 'password'" id="gate-password" name="password" required minlength="8" dir="ltr" autocomplete="new-password" class="{{ $gateField }} text-left pl-11">
+                            <input type="password" :type="show ? 'text' : 'password'" id="gate-password" name="password" required minlength="8" dir="ltr" autocomplete="new-password" class="{{ $gateField }} text-start pl-11">
                             <x-password-toggle />
                         </div>
                         <p x-show="gateErrors.password" x-text="gateErrors.password" class="text-[11px] text-red-500 font-medium"></p>

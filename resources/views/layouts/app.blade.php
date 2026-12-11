@@ -180,7 +180,7 @@
                                 <x-ui.avatar :user="auth()->user()" size="sm" class="!w-7 !h-7" />
                                 <span class="hidden sm:inline lg:hidden xl:inline max-w-[120px] truncate">{{ auth()->user()->name }}</span>
                                 @if($unreadNotifications)
-                                    <span class="absolute -top-1 -left-1 sm:static lg:absolute xl:static px-1.5 min-w-[1.25rem] text-center rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold" title="{{ __('اعلان خوانده‌نشده') }}">{{ $unreadNotifications }}</span>
+                                    <span class="absolute -top-1 -end-1 sm:static lg:absolute xl:static px-1.5 min-w-[1.25rem] text-center rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold" title="{{ __('اعلان خوانده‌نشده') }}">{{ $unreadNotifications }}</span>
                                 @endif
                                 <svg class="hidden sm:block lg:hidden xl:block w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -188,12 +188,12 @@
                             </button>
 
                             <div x-show="userMenuOpen" @click.away="userMenuOpen = false" x-cloak x-transition
-                                 class="absolute left-0 mt-2 w-52 bg-surface rounded-2xl shadow-xl border border-line-strong py-2 z-50 text-xs divide-y divide-line">
+                                 class="absolute end-0 mt-2 w-52 bg-surface rounded-2xl shadow-xl border border-line-strong py-2 z-50 text-xs divide-y divide-line">
                                 <a href="{{ route('profile') }}" class="flex items-center gap-2.5 px-4 py-2 hover:bg-paper transition" title="{{ __('حساب من و تصویر کاربر') }}">
                                     <x-ui.avatar :user="auth()->user()" size="md" />
                                     <span class="min-w-0">
                                         <span class="block font-bold text-ink truncate">{{ auth()->user()->name }}</span>
-                                        <span class="block text-[10px] text-stone-400 truncate dir-ltr text-right">{{ auth()->user()->email }}</span>
+                                        <span class="block text-[10px] text-stone-400 truncate dir-ltr text-start">{{ auth()->user()->email }}</span>
                                     </span>
                                 </a>
                                 <div class="py-1">
@@ -239,7 +239,7 @@
                                         </svg>
                                         <span>{{ __('تنظیمات اعلان') }}</span>
                                     </a>
-                                    <button type="button" @click="userMenuOpen = false; $dispatch('open-feedback')" class="w-full text-right flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition cursor-pointer">
+                                    <button type="button" @click="userMenuOpen = false; $dispatch('open-feedback')" class="w-full text-start flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition cursor-pointer">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                                         </svg>
@@ -256,7 +256,7 @@
                                         </a>
                                         @if(\App\Support\EditMode::allowed(auth()->user()))
                                             <button type="button" @click="userMenuOpen = false; $store.edit.toggle()" data-edit-mode-toggle role="menuitemcheckbox" :aria-checked="$store.edit.on"
-                                                class="w-full text-right flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition cursor-pointer">
+                                                class="w-full text-start flex items-center gap-2 px-4 py-2 text-ink hover:bg-paper font-medium transition cursor-pointer">
                                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                                                 </svg>
@@ -269,7 +269,7 @@
                                 <div class="py-1">
                                     <form action="{{ route('logout') }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="w-full text-right flex items-center gap-2 px-4 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 font-medium transition cursor-pointer">
+                                        <button type="submit" class="w-full text-start flex items-center gap-2 px-4 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 font-medium transition cursor-pointer">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                                             </svg>
@@ -294,7 +294,7 @@
                         <button @click="open = !open" class="p-2 rounded-lg border border-line-strong text-ink/80">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                         </button>
-                        <div x-show="open" @click.away="open = false" x-transition class="absolute left-0 mt-2 w-48 bg-surface rounded-xl shadow-xl border border-line-strong py-2 z-50 text-sm">
+                        <div x-show="open" @click.away="open = false" x-transition class="absolute end-0 mt-2 w-48 bg-surface rounded-xl shadow-xl border border-line-strong py-2 z-50 text-sm">
                             <a href="{{ route('home') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('home') ? 'text-cinnabar font-bold' : '' }}">{{ __('صفحه نخست') }}</a>
                             <a href="{{ route('search') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('search') ? 'text-cinnabar font-bold' : '' }}">{{ __('جست‌وجو') }}</a>
                             <a href="{{ route('subjects.index') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('subjects.*') ? 'text-cinnabar font-bold' : '' }}">{{ __('موضوعات') }}</a>
@@ -309,7 +309,7 @@
                             <a href="{{ route('about') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('about') ? 'text-cinnabar font-bold' : '' }}">{{ __('درباره ما') }}</a>
                             <a href="{{ route('contact') }}" class="block px-4 py-2 hover:bg-paper {{ request()->routeIs('contact') ? 'text-cinnabar font-bold' : '' }}">{{ __('تماس با ما') }}</a>
                             <div class="my-1 border-t border-line-strong sm:hidden"></div>
-                            <button type="button" @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', darkMode)" class="sm:hidden w-full text-right px-4 py-2 hover:bg-paper">
+                            <button type="button" @click="darkMode = !darkMode; localStorage.setItem('theme', darkMode ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', darkMode)" class="sm:hidden w-full text-start px-4 py-2 hover:bg-paper">
                                 <span x-show="darkMode" x-cloak>{{ __('حالت روز') }}</span>
                                 <span x-show="!darkMode" x-cloak>{{ __('حالت شب') }}</span>
                             </button>
@@ -415,7 +415,7 @@
 
             <!-- Scholarly Collaboration Callout Banner -->
             <div class="bg-black/20 border border-gold/30 rounded-2xl p-5 sm:p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-5 shadow-inner">
-                <div class="space-y-2 text-justify md:text-right">
+                <div class="space-y-2 text-justify md:text-start">
                     <div class="flex flex-wrap items-center gap-2">
                         <h4 class="text-sm font-bold text-amber-100">{{ __('فراخوان همیاری علمی پژوهشگران و نسخه‌شناسان') }}</h4>
                     </div>
@@ -488,7 +488,7 @@
 
                 <!-- Col 2: Quick Links -->
                 <div>
-                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">{{ __('دسترسی سریع') }}</p>
+                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-s-2 border-gold ps-2">{{ __('دسترسی سریع') }}</p>
                     <ul class="space-y-2 text-sm text-stone-400">
                         <li><a href="{{ route('search', ['type' => 'works']) }}" class="hover:text-amber-100 transition">{{ __('فهرست آثار و عناوین') }}</a></li>
                         <li><a href="{{ route('subjects.index') }}" class="hover:text-amber-100 transition">{{ __('درختواره موضوعات و علوم') }}</a></li>
@@ -507,13 +507,13 @@
                         <li><a href="{{ route('thanks') }}" class="hover:text-amber-100 transition">{{ __('سپاس‌گزاری') }}</a></li>
                         <li><a href="{{ route('guide.contribute') }}" class="hover:text-amber-100 transition">{{ __('راهنمای مشارکت') }}</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-amber-100 transition">{{ __('تماس با ما') }}</a></li>
-                        <li x-data><button type="button" @click="$dispatch('open-feedback')" class="hover:text-amber-100 transition cursor-pointer text-right">{{ __('گزارش اشکال یا پیشنهاد') }}</button></li>
+                        <li x-data><button type="button" @click="$dispatch('open-feedback')" class="hover:text-amber-100 transition cursor-pointer text-start">{{ __('گزارش اشکال یا پیشنهاد') }}</button></li>
                     </ul>
                 </div>
 
                 <!-- Col 3: Research & Features -->
                 <div>
-                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-r-2 border-gold pr-2">{{ __('امکانات پژوهشی') }}</p>
+                    <p class="text-sm font-bold text-amber-200 tracking-wider mb-4 border-s-2 border-gold ps-2">{{ __('امکانات پژوهشی') }}</p>
                     <ul class="space-y-2 text-sm text-stone-400">
                         <li>{{ __('جست‌وجوی بلادرنگ با Meilisearch') }}</li>
                         <li>{{ __('فیلترهای کالبدشناسی (تذهیب، خط، سده)') }}</li>
@@ -700,10 +700,10 @@
                             @keydown.up.prevent="prevItem()"
                             @keydown.enter.prevent="selectCurrentItem()"
                             placeholder="{{ __('کاوش سریع اثر، مؤلف، کاتب یا نسخه... (با ↑ و ↓ انتخاب کنید، Enter برای رفتن)') }}"
-                            class="w-full bg-transparent pr-3 pl-16 text-sm text-ink placeholder-stone-400 focus:outline-none border-none focus:ring-0">
+                            class="w-full bg-transparent ps-3 pe-16 text-sm text-ink placeholder-stone-400 focus:outline-none border-none focus:ring-0">
                         
                         <!-- Actions inside search bar -->
-                        <div class="absolute left-3 flex items-center gap-1.5">
+                        <div class="absolute end-3 flex items-center gap-1.5">
                             <button 
                                 type="button" 
                                 x-show="query.length > 0" 
@@ -765,11 +765,11 @@
                                        :data-active="selectedIndex === index"
                                        :class="selectedIndex === index ? 'bg-amber-100/80 dark:bg-amber-950/60 ring-1 ring-cinnabar/50 shadow-xs' : 'hover:bg-stone-50 dark:hover:bg-paper'"
                                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition group">
-                                        <div class="min-w-0 pr-1">
+                                        <div class="min-w-0 ps-1">
                                             <div class="text-sm font-bold text-ink group-hover:text-cinnabar truncate" x-text="item.title"></div>
                                             <div class="text-xs text-muted truncate mt-0.5" x-text="item.author"></div>
                                         </div>
-                                        <div class="shrink-0 flex items-center gap-2 mr-3">
+                                        <div class="shrink-0 flex items-center gap-2 ms-3">
                                             <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-cinnabar dark:text-amber-300 font-semibold border border-amber-200/50 dark:border-amber-800/50" x-text="item.manuscripts_count + ' {{ __('نسخه') }}'"></span>
                                             <span :class="selectedIndex === index ? 'text-cinnabar font-bold translate-x-[-2px]' : 'text-stone-400 group-hover:text-cinnabar'" class="text-sm rtl:rotate-180 transition-transform">←</span>
                                         </div>
@@ -791,11 +791,11 @@
                                        :data-active="selectedIndex === ((results.works?.length || 0) + index)"
                                        :class="selectedIndex === ((results.works?.length || 0) + index) ? 'bg-indigo-100/80 dark:bg-indigo-950/60 ring-1 ring-indigo-500/50 shadow-xs' : 'hover:bg-stone-50 dark:hover:bg-paper'"
                                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition group">
-                                        <div class="min-w-0 pr-1">
+                                        <div class="min-w-0 ps-1">
                                             <div class="text-sm font-bold text-ink group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate" x-text="item.name"></div>
                                             <div class="text-xs text-muted truncate mt-0.5" x-show="item.death_hijri" x-text="item.death_hijri"></div>
                                         </div>
-                                        <div class="shrink-0 flex items-center gap-2 mr-3">
+                                        <div class="shrink-0 flex items-center gap-2 ms-3">
                                             <span class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold border border-indigo-200 dark:border-indigo-800/60" x-show="item.works_count" x-text="item.works_count + ' {{ __('اثر') }}'"></span>
                                             <span :class="selectedIndex === ((results.works?.length || 0) + index) ? 'text-indigo-600 dark:text-indigo-400 font-bold translate-x-[-2px]' : 'text-stone-400 group-hover:text-indigo-500'" class="text-sm rtl:rotate-180 transition-transform">←</span>
                                         </div>
@@ -817,14 +817,14 @@
                                        :data-active="selectedIndex === ((results.works?.length || 0) + (results.people?.length || 0) + index)"
                                        :class="selectedIndex === ((results.works?.length || 0) + (results.people?.length || 0) + index) ? 'bg-emerald-100/80 dark:bg-emerald-950/60 ring-1 ring-emerald-500/50 shadow-xs' : 'hover:bg-stone-50 dark:hover:bg-paper'"
                                        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition group">
-                                        <div class="min-w-0 pr-1">
+                                        <div class="min-w-0 ps-1">
                                             <div class="text-sm font-bold text-ink group-hover:text-emerald-600 dark:group-hover:text-emerald-400 flex items-center gap-1.5 flex-wrap truncate">
                                                 <span class="truncate" x-text="item.work_title"></span>
                                                 <span x-show="item.author_name" class="text-xs font-normal text-muted" x-text="'({{ __('پدیدآور:') }} ' + item.author_name + ')'"></span>
                                             </div>
                                             <div class="text-xs text-muted truncate mt-0.5" x-text="item.library + (item.shelfmark || item.accession_number ? ' • {{ __('بازیابی:') }} ' + (item.shelfmark || item.accession_number) : '')"></div>
                                         </div>
-                                        <div class="shrink-0 flex items-center gap-2 mr-3">
+                                        <div class="shrink-0 flex items-center gap-2 ms-3">
                                             <span class="text-xs text-stone-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 font-medium">{{ __('مشاهده نسخه') }}</span>
                                             <span :class="selectedIndex === ((results.works?.length || 0) + (results.people?.length || 0) + index) ? 'text-emerald-600 dark:text-emerald-400 font-bold translate-x-[-2px]' : 'text-stone-400 group-hover:text-emerald-600'" class="text-sm rtl:rotate-180 transition-transform">←</span>
                                         </div>

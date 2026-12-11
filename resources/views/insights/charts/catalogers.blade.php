@@ -10,24 +10,24 @@
         <table class="w-full text-sm" data-catalogers>
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('فهرست‌نگار') }}</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold w-28 sm:w-56">{{ __('نسخه') }}</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('کتابخانه') }}</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('جلد') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('فهرست‌نگار') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-end font-semibold w-28 sm:w-56">{{ __('نسخه') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('کتابخانه') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('جلد') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($cg['items'] as $row)
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
                         <td class="px-3 py-2 align-top"><a href="{{ route('catalogers.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a></td>
-                        <td class="px-3 py-2 align-top text-left" data-tip="{{ $row['name'] }}: {{ __(':n نسخه، :pct نسخه‌هایی که فهرست‌نگارشان معلوم است', ['n' => Num::num($row['count']), 'pct' => $pct($row['share'])]) }}">
+                        <td class="px-3 py-2 align-top text-end" data-tip="{{ $row['name'] }}: {{ __(':n نسخه، :pct نسخه‌هایی که فهرست‌نگارشان معلوم است', ['n' => Num::num($row['count']), 'pct' => $pct($row['share'])]) }}">
                             <span class="text-xs tabular-nums text-ink">{{ Num::num($row['count']) }}</span>
                             <span class="mt-1 block h-1 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                 <span class="block h-full bg-cinnabar/60 rounded-full" style="width: max(2px, {{ round($row['count'] * 100 / $maxCataloger, 2) }}%)"></span>
                             </span>
                         </td>
-                        <td class="px-3 py-2 align-top text-left text-xs text-muted tabular-nums">{{ Num::num($row['libraries']) }}</td>
-                        <td class="px-3 py-2 align-top text-left text-xs text-muted tabular-nums">{{ Num::num($row['volumes']) }}</td>
+                        <td class="px-3 py-2 align-top text-end text-xs text-muted tabular-nums">{{ Num::num($row['libraries']) }}</td>
+                        <td class="px-3 py-2 align-top text-end text-xs text-muted tabular-nums">{{ Num::num($row['volumes']) }}</td>
                     </tr>
                 @endforeach
             </tbody>

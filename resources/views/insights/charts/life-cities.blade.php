@@ -15,10 +15,10 @@
         <table class="w-full text-sm">
             <thead class="text-xs text-muted border-b border-line">
                 <tr>
-                    <th scope="col" class="px-3 py-2.5 text-right font-semibold">{{ __('شهر') }}</th>
-                    <th scope="col" class="px-3 py-2.5 text-left font-semibold">{{ __('اشخاص') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-start font-semibold">{{ __('شهر') }}</th>
+                    <th scope="col" class="px-3 py-2.5 text-end font-semibold">{{ __('اشخاص') }}</th>
                     @foreach($kinds as $kind => $label)
-                        <th scope="col" class="px-3 py-2.5 text-left font-semibold whitespace-nowrap">
+                        <th scope="col" class="px-3 py-2.5 text-end font-semibold whitespace-nowrap">
                             @if($scope->isEmpty() && $lc['kinds'][$kind] > 0)<a href="{{ $people(['life_kind' => $kind]) }}" class="hover:text-cinnabar">{{ __($label) }}</a>@else{{ __($label) }}@endif
                         </th>
                     @endforeach
@@ -27,13 +27,13 @@
             <tbody>
                 @foreach($lc['cities'] as $city)
                     <tr class="border-b border-line last:border-0 hover:bg-paper" data-life-city="{{ $city['name'] }}">
-                        <th scope="row" class="px-3 py-2 text-right font-normal text-ink whitespace-nowrap">{{ \App\Support\Vocab::term($city['name']) }}</th>
-                        <td class="px-3 py-2 text-left">
+                        <th scope="row" class="px-3 py-2 text-start font-normal text-ink whitespace-nowrap">{{ \App\Support\Vocab::term($city['name']) }}</th>
+                        <td class="px-3 py-2 text-end">
                             @if($scope->isEmpty())<a href="{{ $people(['life_city' => $city['name']]) }}" class="tabular-nums font-semibold text-ink hover:text-cinnabar">{{ Num::num($city['people']) }}</a>
                             @else<span class="tabular-nums font-semibold text-ink">{{ Num::num($city['people']) }}</span>@endif
                         </td>
                         @foreach($kinds as $kind => $label)
-                            <td class="px-3 py-2 text-left text-xs tabular-nums">
+                            <td class="px-3 py-2 text-end text-xs tabular-nums">
                                 @if(! ($n = $city['kinds'][$kind] ?? 0))<span class="text-muted/50">·</span>
                                 @elseif($scope->isEmpty())<a href="{{ $people(['life_city' => $city['name'], 'life_kind' => $kind]) }}" class="text-muted hover:text-cinnabar">{{ Num::num($n) }}</a>
                                 @else<span class="text-muted">{{ Num::num($n) }}</span>@endif
