@@ -75,7 +75,7 @@ class MachineTranslationTest extends TestCase
         $page->assertSee('data-translation-source', false)->assertSee('النص الأصلي بالفارسية')
             ->assertSee('text-justify whitespace-pre-line" lang="fa">رساله‌ای است در آداب کتابت.</div>', false);
         // the rest of the page stands after the section
-        $page->assertSeeInOrder(['data-translation-source', 'قائمة النسخ'], false);
+        $page->assertSeeInOrder(['data-translation-source', 'لم تُسجَّل أي نسخة لهذا الأثر.'], false);
         // the description of the page for a search engine is the translation
         $page->assertSee('رسالة في آداب الكتابة.">', false);
 
