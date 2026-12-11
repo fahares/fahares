@@ -18485,3 +18485,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - نام‌های کوتاه: `cisse`، `daoud`، `mody`، `oumar`، `almoustapha`، `abass`، `aldjoumatt`، `ahmadoucisse`، `igoumo`، `fondo`، `yaro`، `arawani`، `boulker`، `rachid`، `tayyeb`، `diallo`، `niafo`، `sambani`، `kondetraore`، `abdtraore`، `seignon` و `tawaty`.
 - **شمارها:** ۱٬۰۵۹ نسخه. آثار از ۹۳٬۹۹۸ به ۹۴٬۰۱۴ و کتابخانه‌ها از ۴۸۴ به ۵۰۶ رسید.
 - **تولید:** پس از `moumine`، به همین ترتیب.
+- **اجرای تولید (۲۰ آذر ۱۴۰۵):** ۲۲ پرونده از `cisse` تا `tawaty`، با `prod-run` و هر یک پس از dry run خودش، ۱۱:۱۹ تا ۱۱:۵۲.
+  - **پشتیبان:** `~/backups/before_step14_651_vhmml_mali_20261211_1116.sql.gz`، ۴۸۶٬۲۱۵٬۱۷۳ بایت.
+    - md5: `fe738d89169711b9db8246bdd93457ef`
+    - بررسی‌ها: `gzip -t` درست، «Dump completed» و ۹۵ جدول.
+  - **شمارها:** `Work` ۹۴٬۰۱۴، `Library` ۵۰۶ و `Manuscript` ۳۸۰٬۵۰۸.
