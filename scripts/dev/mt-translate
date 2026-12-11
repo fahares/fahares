@@ -21,6 +21,7 @@ sent once more, alone; failing again it is refused and stays untranslated.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -34,7 +35,7 @@ PROMPT = 'fa-ar-2'
 SYSTEM = (HERE / 'mt' / 'prompt-fa-ar.txt').read_text()
 PRICE_IN, PRICE_OUT = 4.0, 20.0  # dollars per million tokens, list price; a batch is half of it
 GROUP_CHARS, GROUP_ITEMS = 3000, 10
-BATCH_REQUESTS = 1000
+BATCH_REQUESTS = int(os.environ.get('MT_BATCH_REQUESTS', 200))  # the body goes through ant's stdin: about 2 MB a batch
 
 SCHEMA = {
     'type': 'object',
@@ -94,6 +95,9 @@ def read(path):
 
 def pending(export, folder, limit):
     done = {row['hash'] for row in read(folder / 'translated.jsonl')} | {row['hash'] for row in read(folder / 'refused.jsonl')}
+    # and what a batch not yet collected holds
+    for path in folder.glob('batch-*.json'):
+        done |= {line['hash'] for group in json.loads(path.read_text())['groups'].values() for line in group}
     lines = [line for line in read(export) if line['hash'] not in done]
     return lines[:limit] if limit else lines
 
