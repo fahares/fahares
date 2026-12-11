@@ -40,7 +40,7 @@ class EnrichCatalogueCopiesCommand extends Command
     protected $description = "Carry the fields of the copies' online catalogue records to their notes and columns";
 
     /** The columns a file may fill, and what an empty one is */
-    public const FIELDS = ['copy_place' => null, 'paper' => null, 'has_catchwords' => false, 'has_marginal_notes' => false,
+    public const FIELDS = ['copy_place' => null, 'paper' => null, 'binding' => null, 'has_catchwords' => false, 'has_marginal_notes' => false,
         'is_illuminated' => false, 'is_illustrated' => false];
 
     public const CATALOGUES = ['vhmml', 'fihrist'];

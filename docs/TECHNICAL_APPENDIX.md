@@ -18621,3 +18621,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `database/data/catalogue_enrichment/vhmml.jsonl.gz` از نو ساخته شد؛ ۳٬۸۹۲ سطر عوض شد.
 - **تست:** `EnrichCatalogueCopiesTest::test_a_web_address_and_a_printed_page_the_site_holds_are_links`.
 - **تولید:** `php artisan catalogs:enrich-copies database/data/catalogue_enrichment/vhmml.jsonl.gz database/data/catalogue_enrichment/fihrist.jsonl.gz`، اول با `--dry-run`. باید «copies: 3892» بگوید.
+
+### گام ۱۴.۶۶۲: `binding` در `catalogs:enrich-copies`
+
+- `EnrichCatalogueCopiesCommand::FIELDS` اکنون `binding` (پیش‌فرض null) را هم دارد. مثل `paper`، فقط ستون خالی یا ستونی که خود دستور پر کرده نوشته می‌شود. سند جست‌وجو آن را از `CollectionIndex::fields` می‌گیرد.
+- `binding_term(prose)` در `vhmml/tools/enrich.py`، که `fihrist/enrich.py` هم آن را وارد می‌کند:
+  - فقط جملۀ نخست توصیف خوانده می‌شود. با no، not، lacks، missing، perished، lost، detached، unbound، fragment یا rebacked، خروجی None است.
+  - lacquer واژۀ «روغنی» می‌گیرد.
+  - leather، calf، goatskin و sheepskin واژۀ «چرم» می‌گیرند، و morocco واژۀ «تیماج». رنگ، با دست‌بالا یک واژه فاصله، پیش از جنس آن خوانده می‌شود.
+  - leather spine/back/edges/corners یا half/quarter leather واژۀ «عطف چرم» می‌گیرند، و با مقوا «مقوایی عطف چرم».
+  - cloth، silk و velvet واژۀ «پارچه‌ای» می‌گیرند.
+  - paper/paste boards و cardboard واژۀ «مقوایی» می‌گیرند.
+- `fihrist/enrich.py`: فیلدهای TEI اکنون به فیلدهای پیشین افزوده می‌شوند (`fields.update`)، نه به جای آن‌ها.
+- **داده:** در `vhmml.jsonl.gz` ۸۹ سطر و در `fihrist.jsonl.gz` ۲٬۴۸۸ سطر عوض شد، و تغییر هر دو فقط `fields.binding` است.
+- **تست:** `test_the_binding_fills_only_an_empty_column`.
