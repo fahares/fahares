@@ -18396,15 +18396,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آمار بازدید:** عضو ششم برچسب امضاشده زبان صفحه است؛ برچسب پنج‌عضوی پیش از انتشار هنوز پذیرفته می‌شود (زبان پیش‌فرض). سطر JSONL عضو نهم گرفت و سطرهای کهنه هنوز بار می‌شوند. `dayRows` ردۀ `_locale` می‌سازد؛ روزهای پیش‌تر بازپر نمی‌شوند.
 - **آزمون‌ها:** `LocaleReleaseTest` (۱۰)، `VisitStatsTest` (۳ تازه)، و در `LocaleRoutesTest` اثر آزمایشی زبان عربی گرفت تا صفحۀ عربی‌اش canonical داشته باشد.
 
-### گام ۱۴.۶۴۳: vHMML مالی، ممه حیدره و قاعده‌های تطبیق
-- **دامنه:** در `in_mali_1` نسخۀ «existing» که علمی و بانویسنده نیست، با روش `title_only` یا `title_site_no_author` دیگر نمی‌آید.
-- **ابزارهای تازه در `tools/`:**
-  - `mali_manual.py <name> <json> mali-rules.tsv`: تصمیم برای نسخه‌های تازه با قاعدۀ «عنوان regex، واژۀ نویسنده، اثر، دلیل».
-  - `mali_nearpick.py <name> <json>`: تطبیق نزدیک با نویسندۀ هم‌واژه، همانندی ≥ ۰٫۹ و عنوان غیرعام، از `<name>-near.tsv`.
-  - `mali_stable.py <overrides> site-vhmml-records.tsv`: آخرین تصمیم هر نسخه را نگه می‌دارد، و اثری را که یک ورود مالی ساخته با یکی از نسخه‌هایش (`copy:ml-…|<shelfmark>`) نام می‌برد، چون شناسۀ آن با ورود دوباره در کپی محلی عوض می‌شود.
-- **کتابخانه:** repository 158، `haidara`، `ml-timbuktu-mamma-haidara`. ۸۴۷ تصمیم دارد و ۵ عنوان لاتین.
-  - شمارها: ۶٬۸۴۳ نسخه (۵٬۵۱۷ زیر آثار موجود)، ۸۳۸ اثر تازه. آثار از ۹۲٬۸۸۱ به ۹۳٬۷۱۹ و کتابخانه‌ها به ۴۶۴ رسید.
-- **تولید:** پس از `essayouti`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-haidara.json`
 ### گام ۱۴.۶۴۲: نام عربی اشخاص
 
 - **ساختار:** مهاجرت `2026_12_12_100001_add_arabic_names_to_people` سه ستون به `people` می‌افزاید: `name_ar`، `name_ar_source` (`rule`، `model`، `manual`) و `aliases_ar` (JSON، نام فارسی ← نام عربی). ستون‌ها روی خود ردیف‌اند نه در `translations`، چون آن جدول برای هر نوع رکورد یک‌جا خوانده می‌شود و برای ۶۷ هزار شخص سنگین است. روی کپی محلی ۳۲۳ میلی‌ثانیه طول کشید.
@@ -18416,6 +18407,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پنل:** فرم شخص فیلد «نام به عربی» و «نام‌های دیگر به عربی» دارد؛ نامی که آنجا نوشته شود `manual` می‌شود. با تغییر نام فارسی، پیش‌نویس غیردستی از قاعده دوباره ساخته می‌شود.
 - **برای تولید (پس از انتشار، با تأیید کاربر، پشتیبان و `prod-run`):** `people:arabic-names rules --write`، سپس `people:arabic-names import --file=database/data/people_names_ar_step14_642.tsv --write`، سپس `scout:sync-index-settings` و `scout:import "App\Models\Person"`.
 - **آزمون‌ها:** `ArabicNameDraftsTest` (۱۷) و `PersonArabicNameTest` (۷).
+
+### گام ۱۴.۶۴۳: vHMML مالی، ممه حیدره و قاعده‌های تطبیق
+- **دامنه:** در `in_mali_1` نسخۀ «existing» که علمی و بانویسنده نیست، با روش `title_only` یا `title_site_no_author` دیگر نمی‌آید.
+- **ابزارهای تازه در `tools/`:**
+  - `mali_manual.py <name> <json> mali-rules.tsv`: تصمیم برای نسخه‌های تازه با قاعدۀ «عنوان regex، واژۀ نویسنده، اثر، دلیل».
+  - `mali_nearpick.py <name> <json>`: تطبیق نزدیک با نویسندۀ هم‌واژه، همانندی ≥ ۰٫۹ و عنوان غیرعام، از `<name>-near.tsv`.
+  - `mali_stable.py <overrides> site-vhmml-records.tsv`: آخرین تصمیم هر نسخه را نگه می‌دارد، و اثری را که یک ورود مالی ساخته با یکی از نسخه‌هایش (`copy:ml-…|<shelfmark>`) نام می‌برد، چون شناسۀ آن با ورود دوباره در کپی محلی عوض می‌شود.
+- **کتابخانه:** repository 158، `haidara`، `ml-timbuktu-mamma-haidara`. ۸۴۷ تصمیم دارد و ۵ عنوان لاتین.
+  - شمارها: ۶٬۸۴۳ نسخه (۵٬۵۱۷ زیر آثار موجود)، ۸۳۸ اثر تازه. آثار از ۹۲٬۸۸۱ به ۹۳٬۷۱۹ و کتابخانه‌ها به ۴۶۴ رسید.
+- **تولید:** پس از `essayouti`: `php artisan catalogs:import-copies database/data/catalogue_copies/vhmml-haidara.json`
 
 ### گام ۱۴.۶۴۴: جلد vHMML و پیوند وبگاه منبع‌ها
 - **جلد:** با Pillow از دو تصویر کاربر ساخته شد: برش ۵۴۱×۵۰۵ از نگاره (از x=۵۵) در ۶۰۰×۵۶۰ بالا، نوار طلایی `#c9a45c`، و نشان HMML به پهنای ۳۶۰ روی `#1b264e`. آلفای کمتر از ۱۲ نشان صفر شد، چون پس‌زمینۀ «شفاف» آن آلفای ۱ تا ۳ داشت و روی لاجوردی کادری کم‌رنگ نشان می‌داد. نقطۀ نشانگر موس (حدود x=۴۸۰ تا ۴۹۵ و y=۱۸۰ تا ۱۹۵ در اصل) با درون‌یابی افقی رنگ پوست دو سو پر شد. `Source::coverUrl()` آن را از روی کد `vhmml` پیدا می‌کند.
