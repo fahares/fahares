@@ -18583,3 +18583,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `aliases_ar_manual`: فهرست نام‌های فارسی. نوشته می‌شود در `LocalForms::write`، در فرم شخص پنل (سطرِ تغییرکرده)، و در `SuggestionApplier::otherName` با کلید تازه می‌رود؛ `people:arabic-names import` جفت‌های دستی را بالادست پیش‌نویس می‌گذارد.
 - قول منتخب پیشین (`adoptedFor`) برای نام چندصورتی فقط در همان زبان جسته می‌شود.
 - مهاجرت: یک ستون JSON خالی‌پذیر بر `people` (جدول ۶۷ هزار سطری؛ افزودن ستون خالی‌پذیر آنی است).
+
+### گام ۱۴.۶۵۹: خواندن پیشنهاد به زبان صفحه
+
+- `FieldSuggestion::readInThisLanguage()`: روی همان نمونه (بی ذخیره) `current_value` و `applied_value` را از `resolution.before_forms` و `applied_forms` زبان صفحه می‌گذارد، و قولِ `superseded`ی را که جانشینش زبان این صفحه را عوض نکرده `adopted` می‌کند. `SuggestionReadings::for` آن را بر هر سطر و بر `supersededBy` صدا می‌زند.
+- `changedItsLanguageAlone()`: زبان پیشنهاد پیش‌فرض نیست و `resolution.forms` فقط همان زبان است. جملۀ «این اصلاح در صفحه‌های عربی سایت دیده می‌شود.» کلید کامل است (نام زبان جای‌نگهدار نیست)؛ با زبان دوم باید کلید دوم بیاید.
+- پیوند رکورد در «پیشنهادهای من» و `recordUrl` اعلان برای چنین اصلاحی با `Locales::in` ساخته می‌شود، اگر آن زبان برای بیننده باز است.

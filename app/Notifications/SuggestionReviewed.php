@@ -62,6 +62,10 @@ class SuggestionReviewed extends SuggestionNotification
             $s->standing === 'edit' => __('اصلاح در شناسنامۀ رکورد اعمال شد.'),
             default => __('داور به پیشنهاد شما رسیدگی کرد.'),
         };
+        // a name's Arabic writing corrected alone: the pages of the other language show no change
+        if ($s->status === 'approved' && $s->changedItsLanguageAlone()) {
+            $lines[] = __('این اصلاح در صفحه‌های عربی سایت دیده می‌شود.');
+        }
         if ($s->public_note) {
             $lines[] = __('یادداشت داور: :note', ['note' => self::short($s->public_note, 500)]);
         }

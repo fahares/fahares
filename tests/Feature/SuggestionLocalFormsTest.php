@@ -307,4 +307,54 @@ class SuggestionLocalFormsTest extends TestCase
         $this->actingAs($this->admin)->get(route('admin.suggestions.index', ['locale' => 'ar']))->assertOk()
             ->assertSee('الشريف الرضي الموسوي')->assertDontSee('شریف رضی موسوی');
     }
+
+    public function test_the_readings_of_a_page_say_the_name_in_its_own_language(): void
+    {
+        $s = $this->suggest('/ar', 'name', 'محمد بن الحسين الموسوي');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'محمد بن الحسين الموسوي', 'outcome' => 'adopt',
+            'forms' => 'both', 'other_value' => 'محمد بن حسین موسوی'])->assertSessionHasNoErrors();
+        $person = $this->person->fresh();
+
+        app()->setLocale('fa');
+        $fa = \App\Suggestions\SuggestionReadings::for($person)['name'];
+        $this->assertSame('محمد بن حسین موسوی', $fa['adopted']->display_value);
+        $this->assertSame('شریف رضی آزمون', $fa['adopted']->current_value);
+        app()->setLocale('ar');
+        $ar = \App\Suggestions\SuggestionReadings::for($person)['name'];
+        $this->assertSame('محمد بن الحسين الموسوي', $ar['adopted']->display_value);
+        app()->setLocale('fa');
+        // nothing of it was saved
+        $this->assertSame('محمد بن الحسين الموسوي', $s->fresh()->applied_value);
+
+        // a correction of the Arabic writing alone is no reading of the Persian page
+        $only = $this->suggest('/ar', 'name', 'محمد بن الحسين الموسوي البغدادي');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $only), ['applied_value' => 'محمد بن الحسين الموسوي البغدادي', 'outcome' => 'adopt',
+            'forms' => 'own', 'previous_standing' => 'superseded', 'public_note' => 'النسبة'])->assertSessionHasNoErrors();
+        $this->assertSame('محمد بن حسین موسوی', \App\Suggestions\SuggestionReadings::for($person->fresh())['name']['adopted']->display_value);
+        app()->setLocale('ar');
+        $this->assertSame('محمد بن الحسين الموسوي البغدادي', \App\Suggestions\SuggestionReadings::for($person->fresh())['name']['adopted']->display_value);
+        app()->setLocale('fa');
+    }
+
+    public function test_the_submitter_is_told_where_a_correction_of_the_arabic_writing_shows(): void
+    {
+        $s = $this->suggest('/ar', 'name', 'الشريف الرضي الموسوي');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'الشريف الرضي الموسوي', 'outcome' => 'adopt', 'forms' => 'own'])
+            ->assertSessionHasNoErrors();
+        $s->refresh();
+        $this->assertTrue($s->changedItsLanguageAlone());
+
+        $notice = new \App\Notifications\SuggestionReviewed($s, 'reviewed');
+        $data = $notice->toArray($this->member);
+        $this->assertStringContainsString('صفحه‌های عربی', json_encode($data, JSON_UNESCAPED_UNICODE));
+
+        $this->actingAs($this->member)->get('/my/suggestions')->assertOk()->assertSee('data-own-language', false)->assertSee('الشريف الرضي الموسوي')
+            ->assertSee('/ar/people/', false);
+
+        // a correction of both says nothing of the kind
+        $both = $this->suggest('/ar', 'name', 'محمد بن الحسين');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $both), ['applied_value' => 'محمد بن الحسين', 'outcome' => 'adopt', 'forms' => 'both',
+            'other_value' => 'محمد بن حسین', 'previous_standing' => 'superseded', 'public_note' => 'الاسم'])->assertSessionHasNoErrors();
+        $this->assertFalse($both->fresh()->changedItsLanguageAlone());
+    }
 }

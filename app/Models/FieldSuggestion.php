@@ -68,13 +68,43 @@ class FieldSuggestion extends Model
      */
     public function formsOfThisLanguage(): array
     {
+        return $this->otherLanguageForms() ?? [$this->current_value, $this->display_value];
+    }
+
+    /** The before and after of the page's language when it is not the suggestion's own and the correction changed it too. */
+    private function otherLanguageForms(): ?array
+    {
         $locale = app()->getLocale();
         $applied = $this->resolution['applied_forms'] ?? [];
-        if (array_key_exists($locale, $applied) && $locale !== ($this->locale ?: config('locales.default'))) {
-            return [$this->resolution['before_forms'][$locale] ?? null, $applied[$locale]];
+
+        return array_key_exists($locale, $applied) && $locale !== ($this->locale ?: config('locales.default'))
+            ? [$this->resolution['before_forms'][$locale] ?? null, $applied[$locale]] : null;
+    }
+
+    /**
+     * The suggestion as a page of this language reads it (step 14.659): a correction of both forms of a name holds
+     * its values in the language it was written in, and on a page of the other one it says that one's. The values
+     * are set on this instance for display and are never saved.
+     */
+    public function readInThisLanguage(): static
+    {
+        if ($forms = $this->otherLanguageForms()) {
+            [$this->current_value, $this->applied_value] = $forms;
+        }
+        // a reading that gave way to a correction of another language's form alone still stands on this page
+        $by = $this->standing === 'superseded' ? $this->supersededBy : null;
+        if ($by && ($changed = $by->resolution['forms'] ?? null) && ! in_array(app()->getLocale(), $changed, true)) {
+            $this->standing = 'adopted';
+            $this->setRelation('supersededBy', null);
         }
 
-        return [$this->current_value, $this->display_value];
+        return $this;
+    }
+
+    /** Whether the correction changed a name's form in its own language alone, one that is not the default language. */
+    public function changedItsLanguageAlone(): bool
+    {
+        return $this->locale && $this->locale !== config('locales.default') && ($this->resolution['forms'] ?? null) === [$this->locale];
     }
 
     protected function casts(): array

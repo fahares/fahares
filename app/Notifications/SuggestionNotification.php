@@ -127,8 +127,15 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
             return $this->suggestion->place_url ?? url('/');
         }
         $record = $this->suggestion->suggestable;
+        if (! $record) {
+            return url('/');
+        }
+        // a correction of a name's form in one language shows on that language's pages (step 14.659)
+        $locale = $this->suggestion->locale;
 
-        return $record ? SuggestionRegistry::describe($record)['url'] : url('/');
+        return $this->suggestion->changedItsLanguageAlone() && \App\Support\Locales::isPublic($locale)
+            ? \App\Support\Locales::in($locale, fn () => SuggestionRegistry::describe($record)['url'])
+            : SuggestionRegistry::describe($record)['url'];
     }
 
     /** The name of the field, in the reader's language (the labels are keys, as on «پیشنهادهای من») */
