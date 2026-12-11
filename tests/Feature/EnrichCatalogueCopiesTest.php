@@ -148,6 +148,40 @@ class EnrichCatalogueCopiesTest extends TestCase
         $this->assertStringNotContainsString('data-online-images', $this->followingRedirects()->get('/manuscripts/' . $id)->getContent());
     }
 
+    public function test_a_web_address_and_a_printed_page_the_site_holds_are_links()
+    {
+        // step 14.661: «الذریعه 13/339» as Mumtaz al-Ulama's records write it; a volume the site has no text of is not linked
+        $source = \App\Models\Source::firstOrCreate(['code' => 'dharia'], ['kind' => \App\Models\Source::KIND_BIBLIOGRAPHY,
+            'rank' => \App\Models\Source::KIND_RANKS[\App\Models\Source::KIND_BIBLIOGRAPHY], 'title' => 'الذریعة الی تصانیف الشیعة']);
+        $made = ! \App\Models\SourceVolume::where('source_id', $source->id)->where('volume_number', 13)->exists();
+        $volume = \App\Models\SourceVolume::firstOrCreate(['source_id' => $source->id, 'volume_number' => 13],
+            ['title' => 'الذریعة ۱۳', 'page_first' => 1, 'page_last' => 398]);
+        $page = \App\Models\SourcePage::firstOrCreate(['source_volume_id' => $volume->id, 'page' => 339], ['text' => 'متن آزمایشی']);
+        \App\Support\CatalogueNoteText::forget();
+
+        try {
+            $id = $this->copy('MS 12', '91');
+            $this->file([$this->line('MS 12', '91', [
+                ['type' => 'cataloguer', 'text' => 'الذریعه 13/339', 'lang' => 'fa'],
+                ['type' => 'cataloguer', 'text' => 'الذریعه 13/9999', 'lang' => 'fa'],
+                ['type' => 'cataloguer', 'text' => 'Bibliography: ÖNB Katalog: http://data.onb.ac.at/rec/AC1 <b>', 'lang' => 'en'],
+            ])]);
+            $this->enrich()->assertExitCode(0);
+
+            $html = $this->followingRedirects()->get('/manuscripts/' . $id)->assertOk()->getContent();
+            $this->assertStringContainsString('<a href="' . route('source-pages.show', ['dharia', 13, 339]) . '" class="text-cinnabar hover:underline">الذریعه ۱۳/۳۳۹</a>', $html);
+            $this->assertStringContainsString('<span class="text-ink whitespace-pre-line">الذریعه ۱۳/۹۹۹۹', $html);
+            $this->assertStringContainsString('Bibliography: ÖNB Katalog: <a href="http://data.onb.ac.at/rec/AC1" target="_blank" rel="noopener nofollow"', $html);
+            $this->assertStringContainsString('</a> &lt;b&gt;', $html);
+        } finally {
+            if ($made) {
+                $page->delete();
+                $volume->delete();
+            }
+            \App\Support\CatalogueNoteText::forget();
+        }
+    }
+
     public function test_a_wrong_line_stops_the_run_before_any_write()
     {
         $id = $this->copy('MS 1', '1');
