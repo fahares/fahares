@@ -18635,3 +18635,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `fihrist/enrich.py`: فیلدهای TEI اکنون به فیلدهای پیشین افزوده می‌شوند (`fields.update`)، نه به جای آن‌ها.
 - **داده:** در `vhmml.jsonl.gz` ۸۹ سطر و در `fihrist.jsonl.gz` ۲٬۴۸۸ سطر عوض شد، و تغییر هر دو فقط `fields.binding` است.
 - **تست:** `test_the_binding_fills_only_an_empty_column`.
+- **اجرای تولید (۲۱ آذر ۱۴۰۵، با گام ۱۴.۶۶۱):** پشتیبان `before_step14_661_662_enrich_20261212_0103.sql.gz` (۶۲۵٬۶۶۵٬۷۷۰ بایت، md5 `f47017c2…`، ۹۵ جدول) در `~/backups` سرور.
+  - `--dry-run`: copies ۶٬۴۶۹، notes ۲۶٬۲۹۰، binding ۲٬۵۷۷.
+  - اجرای اصلی ۰۱:۰۸ تا ۰۱:۱۰، با کد خروج ۰. ۵۸۴ مجموعه بازخوانی شد و ۶٬۴۶۹ سند جست‌وجو فرستاده شد.
+  - پس از آن: یادداشت‌های فهرست ۲۲۸٬۹۶۹، یادداشت‌های دارای `<p>` صفر، جلدهای ثبت‌شده ۲٬۵۷۷. `--dry-run` دوم: unchanged ۵۵٬۴۶۳.
