@@ -20,6 +20,12 @@ until it is whole.
 - In a public template, show numbers with `Num::digits` / `Num::num` and the site's own dates with `@jdate` or
   `LocalDate::format`, not `Fa::` or `Jalali::`: a test fails on those. `Fa` and `Jalali` stay for keys, index fields,
   stored data, commands and the panel.
+- In a public template, name a side by the reading direction, not by left and right (step 14.654): `ms-`/`me-`,
+  `ps-`/`pe-`, `start-`/`end-`, `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s`/`rounded-e`. On a
+  right-to-left page «start» is the right: `ml-2` is `me-2`, `text-left` is `text-end`, `right-0` is `start-0`; on an
+  element with its own `dir="ltr"` it is the other way round. `LogicalClassesTest` fails on a physical class and lists
+  the few places where one is meant (a thing centred with `left-1/2 -translate-x-1/2`, the password field's eye
+  button). The panel is not held to this.
 - In a public template (all of them are wrapped, the account and desk pages too, since step 14.614; the panel is
   not), write new interface text as
   `{{ __('متن فارسی') }}`, a sentence with a name or number in it as `__('… :name …', [...])` or
