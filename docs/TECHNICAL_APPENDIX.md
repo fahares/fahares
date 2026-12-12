@@ -18675,3 +18675,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین محلی (`fahares_prod`):** `mt:export` در ۶ ثانیه: `texts 48076, other_language 0, to_translate 48076, lines 47856, chars 16313293`. پاسخ‌های آزمایش دوم از وارسی اسکریپت گذشت: ۱۹۹ پذیرفته، ۱ رد (`quote changed`). `mt:import`: `new 199`؛ بار دوم `same 199`. صدور دوباره: `translated 199`.
 - **تست:** `MachineTranslationTest` (۵ آزمون، ۶۱ assertion).
 - **آزموده‌نشده:** `submit` و `collect` (قالب `ant messages:batches`)؛ نخستین بار با یک دستۀ کوچک آزموده شود.
+
+### گام ۱۴.۶۶۵: اجرای Batch ترجمه
+
+- **پوشه‌ها (بیرون از مخزن):** `../fahares-sources/mt/works-description-ar/` و `../fahares-sources/mt/rest/`؛ در هر کدام `export.jsonl`، `translated.jsonl` (ورودی `mt:import`)، `retry.jsonl` (متن‌های نپذیرفته) و `done-batch-*.json` (شناسۀ دسته‌ها و متن هر درخواست).
+- **معرفی آثار:** `mt:export` روی `fahares_prod` محلی: ۴۷٬۸۵۶ سطر. ۲۱۹ از آزمایش‌ها (۱۹۹ با دستور `fa-ar-1`)، ۴۷٬۶۳۷ در ۲۳ دسته (۶٬۵۷۵ درخواست). گرفتن ۱۳ دسته: ورودی ۷٬۰۵۸٬۸۹۶، از کش ۷٬۵۰۰٬۱۱۴، خروجی ۶٬۰۱۲٬۷۸۷ توکن، ۷۵٫۰۰ دلار؛ شمارش ۱۰ دستۀ اول با قطع نشست از دست رفت. تکرار ۱٬۶۳۸ متن در ۲ دسته: ۱٬۱۶۴ پذیرفته، ۷٫۵۵ دلار؛ ۴۷۴ در `retry.jsonl` (میانگین ۱٬۰۶۰ نویسه).
+- **یادداشت نسخه‌ها:** از `manuscripts.metadata` (`editorial_notes`، `residual_notes`؛ رشته یا فهرست): ۹۳٬۲۰۱ متن یکتا، ۸۸٬۰۰۱ فارسی (دست‌کم ۱۲ نویسه و نیمی حروف عربی)، ۹٫۰۷ میلیون نویسه. فرستاده: ۸۰٬۶۱۵ متن (۵٫۲ میلیون نویسه) به ترتیب شمار نسخه‌ها و سپس کوتاهی، با `type: manuscript_note` و شناسۀ نسخه‌ها در `ids`؛ و یک `sources.description` فارسی. ۲۷ دسته: ۷۹٬۴۷۲ پذیرفته، ۱٬۱۴۴ در `retry.jsonl`؛ ورودی ۴٬۶۲۵٬۶۹۷، از کش ۱۶٬۷۱۰٬۴۵۳، خروجی ۴٬۶۴۲٬۴۲۴ توکن، ۵۷٫۳۵ دلار. `mt:import` این نوع را هنوز نمی‌شناسد.
+- **`ant messages:batches create`:** بدنۀ ۱۰ مگابایتی (۱٬۰۰۰ درخواست) از stdin خوانده نشد («Required flag "request" not set»)؛ ۳ مگابایت (۳۰۰ درخواست) پذیرفته شد.
+- **کاستی اسکریپت:** در حالت Batch دلیل رد هر متن نگه داشته نمی‌شود، و شمارش مصرفِ یک `collect` ناتمام از دست می‌رود.
