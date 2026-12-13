@@ -18696,3 +18696,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`mt:import`:** سطر `{"type": "manuscript_note", "field": "notes", "locale", "hash", "value", …}` در `machine_text_translations`؛ `ids` نادیده. ردیف `edited` یا بازبینی‌شده می‌ماند.
 - **تمرین محلی (`fahares_prod`):** بی `--write`: `lines 79472, bad_line 0, new 79472`؛ با `--write` حدود ۱۴۸ ثانیه؛ بار دوم `same 79472`.
 - **تست:** `MachineTextTranslationTest` (۳ آزمون).
+- **اجرای تولید (۲۲ آذر ۱۴۰۵، `scripts/dev/prod-run`):** پشتیبان جدا گرفته نشد (جدول تازه و خالی، `rows before: 0`؛ پروندۀ ورودی روی دستگاه توسعه). بی `--write`: `lines 79472, bad_line 0, new 79472`. با `--write`: ارتباط ssh پس از ۱۰ دقیقه بسته شد (`exit 255` در `prod-runs.log`) و قفل آزاد شد، ولی فرمان در کانتینر ادامه یافت و تمام شد: `rows: 79472`، `/tmp/mt666` پاک. سرعت حدود ۱۲۰ ردیف در ثانیه، یک‌چهارم کپی محلی. برای اجرای بلند بعدی: فرمان در پس‌زمینۀ کانتینر با حلقۀ انتظار، مثل `catalogs:enrich-copies`.
+- **وارسی خواندن در تولید:** `MachineTranslations::of` برای اثر 65227 ترجمه داد؛ `texts()` برای نسخۀ 30409 دو ترجمه از سه یادداشت، ولی `keepsOldNotes()` آن `false` است و صفحه‌اش این فهرست‌ها را نشان نمی‌دهد.
+- **شمارش روی کپی محلی:** `manuscript_notes` با `sha1(trim(text))` برابر یک `source_hash`: ۷۲٬۷۵۲ ردیف، ۶۷٬۱۶۴ نسخه.
