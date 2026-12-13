@@ -18699,3 +18699,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای تولید (۲۲ آذر ۱۴۰۵، `scripts/dev/prod-run`):** پشتیبان جدا گرفته نشد (جدول تازه و خالی، `rows before: 0`؛ پروندۀ ورودی روی دستگاه توسعه). بی `--write`: `lines 79472, bad_line 0, new 79472`. با `--write`: ارتباط ssh پس از ۱۰ دقیقه بسته شد (`exit 255` در `prod-runs.log`) و قفل آزاد شد، ولی فرمان در کانتینر ادامه یافت و تمام شد: `rows: 79472`، `/tmp/mt666` پاک. سرعت حدود ۱۲۰ ردیف در ثانیه، یک‌چهارم کپی محلی. برای اجرای بلند بعدی: فرمان در پس‌زمینۀ کانتینر با حلقۀ انتظار، مثل `catalogs:enrich-copies`.
 - **وارسی خواندن در تولید:** `MachineTranslations::of` برای اثر 65227 ترجمه داد؛ `texts()` برای نسخۀ 30409 دو ترجمه از سه یادداشت، ولی `keepsOldNotes()` آن `false` است و صفحه‌اش این فهرست‌ها را نشان نمی‌دهد.
 - **شمارش روی کپی محلی:** `manuscript_notes` با `sha1(trim(text))` برابر یک `source_hash`: ۷۲٬۷۵۲ ردیف، ۶۷٬۱۶۴ نسخه.
+
+### گام ۱۴.۶۶۷: ترجمه در یادداشت‌های `manuscript_notes`
+
+- **`manuscripts/show.blade.php`:** `$typedNoteTranslations = MachineTranslations::texts(…)` برای متن یادداشت‌هایی که زبانشان (`lang` یادداشت، وگرنه زبان منبع) زبان پیش‌فرض سایت است؛ یک پرس‌وجو در هر صفحه. در حلقۀ `$noteGroups`: با ترجمه، `data-translation` روی متن عربی و `<details data-translation-source>` با متن اصلی؛ بی ترجمه همان سطر پیشین. `x-ui.section` گروه با دست‌کم یک ترجمه `note` می‌گیرد و `lang` نمی‌گیرد.
+- **تطبیق:** با `MachineTranslations::hash($note->text)`؛ ترجمه‌ها از رشته‌های `metadata` ساخته شده‌اند، پس یادداشتی که متنش هنگام تایپ عوض شده («مصحح ولی نسخه بسیار مغلوط» در برابر «ولی نسخه بسیار مغلوط») ترجمه نمی‌گیرد.
+- **وارسی:** سرور موقت `php -S` در کانتینر روی `fahares_prod` با `public/hot` (به جای ساخت Vite)، `curl` صفحۀ نسخۀ 30409: عربی `http 200`، یک `data-translation` («من كتاب الجهاد إلى آخر المشيخة»)، یک برچسب؛ فارسی `http 200` بی `data-translation`. ساختن صفحه با `Kernel::handle` در tinker صفحۀ دیگری برمی‌گرداند و وارسی نیست.
+- **تست:** `MachineTextTranslationTest::test_a_typed_note_of_the_copy_shows_the_translation_of_its_text`.
