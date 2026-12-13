@@ -52,8 +52,9 @@
             </select>
         </label>
     </div>
-    <label class="grid gap-1"><span class="text-xs text-muted">{{ __('توضیح (مثلاً «قاضی»، «نزد شیخ بهایی»)') }}</span>
-        <input type="text" name="note" maxlength="500" value="{{ $val('note', $period?->note ?? ($defaults['note'] ?? null)) }}" class="admin-field w-full">
+    {{-- A textarea across the form: a machine period's note is the passage of the biography, up to 500 letters (step 14.668) --}}
+    <label class="grid gap-1 sm:col-span-2"><span class="text-xs text-muted">{{ __('توضیح (مثلاً «قاضی»، «نزد شیخ بهایی»)') }}</span>
+        <textarea name="note" maxlength="500" rows="3" class="admin-field w-full leading-6">{{ $val('note', $period?->note ?? ($defaults['note'] ?? null)) }}</textarea>
     </label>
     <label class="grid gap-1"><span class="text-xs text-muted">{{ __('مأخذ') }}</span>
         <input type="text" name="source_text" maxlength="500" value="{{ $val('source_text', $period?->source_text ?? ($defaults['source_text'] ?? null)) }}" class="admin-field w-full">

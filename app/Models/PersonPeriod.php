@@ -77,6 +77,29 @@ class PersonPeriod extends Model
         return $this->belongsTo(Person::class);
     }
 
+    /** The entry of a source the period was read from or rests on (its biography of the person). */
+    public function sourceEntry(): BelongsTo
+    {
+        return $this->belongsTo(SourceEntry::class);
+    }
+
+    /**
+     * Where the period's «مأخذ» leads (step 14.668): the entry's own page in the source (its text, with the page), else
+     * the text of the printed page, else the record in a catalogue on the web; null for a period with no entry.
+     */
+    public function sourceUrl(): ?string
+    {
+        $entry = $this->sourceEntry;
+        if (! $entry) {
+            return null;
+        }
+        if ($entry->sourceItem && $entry->sourceItem->source) {
+            return $entry->sourceItem->url();
+        }
+
+        return $entry->textPageUrl() ?? $entry->pageTextUrl() ?? $entry->recordUrl();
+    }
+
     public function date(): DateSpan
     {
         return DateSpan::fromColumns($this, 'period');

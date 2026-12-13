@@ -18706,3 +18706,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تطبیق:** با `MachineTranslations::hash($note->text)`؛ ترجمه‌ها از رشته‌های `metadata` ساخته شده‌اند، پس یادداشتی که متنش هنگام تایپ عوض شده («مصحح ولی نسخه بسیار مغلوط» در برابر «ولی نسخه بسیار مغلوط») ترجمه نمی‌گیرد.
 - **وارسی:** سرور موقت `php -S` در کانتینر روی `fahares_prod` با `public/hot` (به جای ساخت Vite)، `curl` صفحۀ نسخۀ 30409: عربی `http 200`، یک `data-translation` («من كتاب الجهاد إلى آخر المشيخة»)، یک برچسب؛ فارسی `http 200` بی `data-translation`. ساختن صفحه با `Kernel::handle` در tinker صفحۀ دیگری برمی‌گرداند و وارسی نیست.
 - **تست:** `MachineTextTranslationTest::test_a_typed_note_of_the_copy_shows_the_translation_of_its_text`.
+
+### گام ۱۴.۶۶۸: `x-permalink`، پیوند مأخذ دوره‌ها، textarea توضیح
+
+- **`components/permalink.blade.php`:** ویژگی‌های `path` (`/w/…`، `/m/…`، `/p/…`)، `title` و `qrTitle`. رونوشت را با `x-data` خود انجام می‌دهد (پیش‌تر `copyText(…, 'permalink')` صفحه). دکمۀ QR فقط با `qrTitle` و `openQrModal()` صفحه را صدا می‌زند؛ صفحۀ شخص دیالوگ QR ندارد و بی آن است. نشانۀ `data-permalink`.
+- **`PersonPeriod::sourceEntry()` و `sourceUrl()`:** صفحۀ خود مدخل (`SourceItem::url()`)، وگرنه `textPageUrl()`، `pageTextUrl()` یا `recordUrl()`. در `people/show` دوره‌ها و پیشنهادها با `load('sourceEntry.sourceItem.source', 'sourceEntry.source', 'sourceEntry.sourceVolume')`. پیوند با `data-period-source`؛ رقم‌های `source_text` با `Num::digits`.
+- **`people/partials/period-form`:** `note` به `<textarea rows="3">` با `sm:col-span-2`؛ `maxlength="500"` همان است.
+- **تست:** `PersonPeriodsTest::test_the_person_page_has_its_short_link_and_a_period_without_an_entry_names_its_source_as_text`، و پیوند مأخذ در `test_periods_read_from_a_biography_wait_for_a_reviewer_who_approves_or_rejects_them`.

@@ -83,7 +83,10 @@
     <div class="jadval" aria-hidden="true"></div>
 
     <div class="flex flex-wrap items-center justify-between gap-3">
-        <x-suggest.toggle type="person" />
+        <div class="flex flex-wrap items-center gap-2">
+            <x-permalink :path="'/p/' . $person->id" title="{{ __('پیوند پایدار شخص') }}" />
+            <x-suggest.toggle type="person" />
+        </div>
         <span class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
             {{-- The person's records in the world's authority files: VIAF from Fihrist (step 14.522, backlog item 184) --}}
             @foreach($person->authorityLinks() as $authority)
@@ -142,7 +145,7 @@
             </div>
 
             {{-- The periods of the person's life a reviewer entered: residence, study, teaching, travel, office (item 139, step 14.218) --}}
-            @php $periods = $person->periods; @endphp
+            @php $periods = $person->periods->load('sourceEntry.sourceItem.source', 'sourceEntry.source', 'sourceEntry.sourceVolume'); @endphp
             {{-- Empty, and no reviewer: a row of the contribution box, where a member suggests one (step 14.219) --}}
             @if($periods->isEmpty() && ! auth()->user()?->can('people.edit'))
                 <x-suggest.contribute-item title="{{ __('دوره‌های زندگی') }}" label="{{ __('افزودن اقامت، تحصیل، تدریس، سفر یا منصب…') }}" :payload="['general' => true, 'relation' => 'period']"
@@ -165,7 +168,9 @@
                                         @if($period->place && $period->place !== $period->place_name)<span class="text-xs text-muted">«{{ $period->place }}»</span>@endif
                                     </div>
                                     @if($period->note || $period->source_text)
-                                        <p class="text-[13px] text-muted mt-0.5">{{ implode(' · ', array_filter([$period->note, $period->source_text ? __('مأخذ:') . ' ' . $period->source_text : null])) }}</p>
+                                        {{-- The source links to the entry it was read from (step 14.668) --}}
+                                        <p class="text-[13px] text-muted mt-0.5">{{ $period->note }}@if($period->note && $period->source_text) · @endif
+                                            @if($period->source_text){{ __('مأخذ:') }} @if($sourceUrl = $period->sourceUrl())<a href="{{ $sourceUrl }}" class="text-cinnabar border-b border-cinnabar/40 hover:border-cinnabar transition" data-period-source>{{ Num::digits($period->source_text) }}</a>@else{{ Num::digits($period->source_text) }}@endif @endif</p>
                                     @endif
                                     @can('people.edit')
                                         <details class="mt-1" @if(old('period_form') === 'p' . $period->id) open @endif>
@@ -187,7 +192,7 @@
                     @endif
                     {{-- What the machine read in the biographies of the sources, for a reviewer to approve or reject (step 14.220) --}}
                     @can('people.edit')
-                        @php $proposed = $person->proposedPeriods; @endphp
+                        @php $proposed = $person->proposedPeriods->load('sourceEntry.sourceItem.source', 'sourceEntry.source', 'sourceEntry.sourceVolume'); @endphp
                         @if($proposed->isNotEmpty())
                             <div class="mt-4 border border-dashed border-line-strong p-3 space-y-3">
                                 <p class="text-xs font-bold text-muted">{{ __('پیشنهادهای هوشواره از زندگی‌نامه‌های منابع (:count): خوانندگان این‌ها را نمی‌بینند. مکان و سال‌ها را با متن بسنجید، درست کنید و ذخیره کنید، یا رد کنید.', ['count' => Num::num($proposed->count())]) }}</p>
@@ -195,7 +200,7 @@
                                     <div class="space-y-1.5 text-sm">
                                         <p><span class="text-xs font-bold text-cinnabar">{{ __($proposal->kind_label) }}</span> <span class="font-semibold">{{ \App\Support\Vocab::term($proposal->place_name) }}</span>
                                             @if($proposal->date_text)<span class="tabular-nums">{{ Num::digits($proposal->date_text) }}</span>@endif</p>
-                                        <p class="text-[13px] text-muted leading-6">«{{ $proposal->note }}» <span class="text-xs">({{ $proposal->source_text }})</span></p>
+                                        <p class="text-[13px] text-muted leading-6">«{{ $proposal->note }}» <span class="text-xs">(@if($sourceUrl = $proposal->sourceUrl())<a href="{{ $sourceUrl }}" class="text-cinnabar hover:underline" target="_blank" data-period-source>{{ $proposal->source_text }}</a>@else{{ $proposal->source_text }}@endif)</span></p>
                                         <details @if(old('period_form') === 'p' . $proposal->id) open @endif>
                                             <summary class="text-xs font-bold text-cinnabar cursor-pointer">{{ __('بازبینی و تأیید') }}</summary>
                                             <div class="mt-2">@include('people.partials.period-form', ['action' => route('admin.people.periods.update', [$person->id, $proposal->id]), 'period' => $proposal, 'submitLabel' => __('تأیید و ثبت دوره')])</div>

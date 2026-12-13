@@ -51,7 +51,7 @@ class PersonPeriodsTest extends TestCase
 
         // everyone reads it, with the city and the catalogue's own words
         $this->actingAs($this->member)->get(route('people.show', $person))->assertOk()->assertSee('دوره‌های زندگی')->assertSee('اقامت')
-            ->assertSee('از میان ۱۰۰۰ و ۱۰۱۰ تا میان ۱۰۲۰ و ۱۰۳۰ ق')->assertSee('«دارالسلطنه اصفهان»')->assertSee('ریاض العلماء 3: 120')->assertDontSee('افزودن دوره');
+            ->assertSee('از میان ۱۰۰۰ و ۱۰۱۰ تا میان ۱۰۲۰ و ۱۰۳۰ ق')->assertSee('«دارالسلطنه اصفهان»')->assertSee('ریاض العلماء ۳: ۱۲۰')->assertDontSee('افزودن دوره');
         $this->actingAs($this->admin)->get(route('people.show', $person))->assertOk()->assertSee('افزودن دوره');
 
         // an edit: another kind, a country with no city, one event at an unknown time
@@ -76,6 +76,20 @@ class PersonPeriodsTest extends TestCase
 
         $this->actingAs($this->admin)->delete(route('admin.people.periods.destroy', [$person->id, $period->id]))->assertRedirect();
         $this->assertSame(0, PersonPeriod::where('person_id', $person->id)->count());
+    }
+
+    public function test_the_person_page_has_its_short_link_and_a_period_without_an_entry_names_its_source_as_text()
+    {
+        $person = $this->person('شخص آزمایشی پیوند کوتاه');
+        PersonPeriod::create(['person_id' => $person->id, 'kind' => 'study', 'place' => 'قم', 'note' => 'نزد استاد', 'source_text' => 'ریاض العلماء 3: 120']);
+
+        // the short link, as on the pages of a work and a copy (step 14.668)
+        $page = $this->actingAs($this->admin)->get(route('people.show', $person))->assertOk()
+            ->assertSee('data-permalink', false)->assertSee('>/p/' . $person->id . '</a>', false)->assertSee('href="' . url('/p/' . $person->id) . '"', false)
+            ->assertSee('نزد استاد · ')->assertSee('مأخذ: ریاض العلماء ۳: ۱۲۰')->assertDontSee('data-period-source', false);
+        // the note of the edit form is a textarea
+        $page->assertSee('<textarea name="note" maxlength="500" rows="3" class="admin-field w-full leading-6">نزد استاد</textarea>', false);
+        $this->get('/p/' . $person->id)->assertRedirect(route('people.show', $person));
     }
 
     public function test_a_member_suggests_a_period_and_a_reviewer_enters_it_on_approval()
@@ -147,6 +161,10 @@ class PersonPeriodsTest extends TestCase
         $this->assertSame([['approved', 1250, 1260, 'span'], ['rejected', null, null, null]],
             PersonPeriod::where('person_id', $person->id)->orderBy('id')->get()->map(fn ($p) => [$p->status, $p->period_from, $p->period_to, $p->period_kind])->all());
         $this->actingAs($this->member)->get(route('people.show', $person))->assertOk()->assertSee('از ۱۲۵۰ تا ۱۲۶۰ ق')->assertDontSee('حلب');
+        // the source leads to the biography it was read from (step 14.668)
+        $itemUrl = \App\Models\SourceItem::find($item)->url();
+        $this->actingAs($this->member)->get(route('people.show', $person))
+            ->assertSee('<a href="' . e($itemUrl) . '" class="text-cinnabar border-b border-cinnabar/40 hover:border-cinnabar transition" data-period-source>معجم آزمایشی دوره ۲: ۷۷</a>', false);
         $this->artisan('fahares:propose-life-periods', ['--person' => $person->id, '--apply' => true])->assertSuccessful();
         $this->assertSame(2, PersonPeriod::where('person_id', $person->id)->count());
         // --prune takes back a waiting proposal the reader no longer gives, and reads again one it still gives (step 14.227);
