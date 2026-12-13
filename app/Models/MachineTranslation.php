@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\IsMachineTranslation;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -10,22 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class MachineTranslation extends Model
 {
-    /** Written by a language model and read by no one */
-    public const ORIGIN_MACHINE = 'machine';
-
-    /** Written or corrected by a person: no run of a model replaces it */
-    public const ORIGIN_EDITED = 'edited';
+    use IsMachineTranslation;
 
     protected $guarded = ['id'];
-
-    protected function casts(): array
-    {
-        return ['reviewed_at' => 'datetime'];
-    }
-
-    /** Whether a person has written or read it */
-    public function isReviewed(): bool
-    {
-        return $this->origin === self::ORIGIN_EDITED || $this->reviewed_at !== null;
-    }
 }

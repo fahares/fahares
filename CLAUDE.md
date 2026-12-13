@@ -69,6 +69,8 @@ until it is whole.
   (`source_hash`), shown by `MachineTranslations::of($record, $field, $language)` in place of the text where the
   language has `machine_translation` on, with the text itself closed below it. The text is never changed, and a row
   with the origin `edited` is never replaced by a run (`mt:export`, `scripts/dev/mt-translate`, `mt:import`).
+  A manuscript's note texts (`residual_notes`, `editorial_notes`) repeat on many copies, so their translations are
+  kept by the text in `machine_text_translations` and found with `MachineTranslations::texts()` (step 14.666).
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the

@@ -587,6 +587,12 @@
                 // ...and the two other old lists stay while no note of the import stands in their place: a copy without
                 // a note, or with notes a reviewer added (step 14.318)
                 $oldNotes = ($manuscript->residual_notes_text || $manuscript->editorial_notes_list) && $manuscript->keepsOldNotes();
+                // the Arabic of those notes, by the text of each (step 14.666)
+                $residualParts = $oldNotes ? $manuscript->residualNoteParts() : [];
+                $editorialNotes = $oldNotes ? $manuscript->editorial_notes_list : [];
+                $noteTranslations = \App\Support\MachineTranslations::texts(array_merge($residualParts, $editorialNotes), $dataLang);
+                $residualTranslated = collect($residualParts)->contains(fn ($part) => \App\Support\MachineTranslations::textOf($noteTranslations, $part));
+                $editorialTranslated = collect($editorialNotes)->contains(fn ($part) => \App\Support\MachineTranslations::textOf($noteTranslations, $part));
                 $emptySections = array_filter([
                     'incipit_text' => count($manuscript->incipits_list) === 0 ? __('آغاز نسخه') : null,
                     'explicit_text' => count($manuscript->explicits_list) === 0 ? __('انجام نسخه') : null,
@@ -664,18 +670,55 @@
             @endif
 
             @if($oldNotes && $manuscript->residual_notes_text)
+                @if($residualTranslated)
+                    <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}"
+                        :note="__('ترجمۀ ماشینی')"
+                        :note-title="__('این متن را ماشین از فارسی ترجمه کرده و کسی آن را بازبینی نکرده است؛ مرجع، متن اصلی است.')">
+                        <div class="space-y-3 max-w-[72ch]">
+                            @foreach($residualParts as $part)
+                                @php $t = \App\Support\MachineTranslations::textOf($noteTranslations, $part); @endphp
+                                @if($t)
+                                    <div>
+                                        <div class="text-sm text-ink leading-loose whitespace-pre-line" data-translation="{{ $t->origin }}">{{ Num::digits($t->value) }}</div>
+                                        <details class="mt-1" data-translation-source>
+                                            <summary class="cursor-pointer text-xs text-muted hover:text-ink">{{ __('متن اصلی به فارسی') }}</summary>
+                                            <div class="mt-2 text-sm text-ink leading-loose whitespace-pre-line"@datalang($dataLang)>{{ Num::digits($part) }}</div>
+                                        </details>
+                                    </div>
+                                @else
+                                    <div class="text-sm text-ink leading-loose whitespace-pre-line"@datalang($dataLang)>{{ Num::digits($part) }}</div>
+                                @endif
+                            @endforeach
+                        </div>
+                    </x-ui.section>
+                @else
                 <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}" :lang="$dataLang">
                     <div class="text-sm text-ink leading-loose whitespace-pre-line max-w-[72ch]"@datalang($dataLang)>{{ Num::digits($manuscript->residual_notes_text) }}</div>
                 </x-ui.section>
+                @endif
             @endif
 
             @if($oldNotes && count($manuscript->editorial_notes_list) > 0)
-                <x-ui.section title="{{ __('یادداشت‌های فهرست‌نگار') }}" :lang="$dataLang">
+                <x-ui.section title="{{ __('یادداشت‌های فهرست‌نگار') }}"
+                    :lang="$editorialTranslated ? null : $dataLang"
+                    :note="$editorialTranslated ? __('ترجمۀ ماشینی') : null"
+                    :note-title="$editorialTranslated ? __('این متن را ماشین از فارسی ترجمه کرده و کسی آن را بازبینی نکرده است؛ مرجع، متن اصلی است.') : null">
                     <ul class="space-y-1.5 text-sm">
                         @foreach($manuscript->editorial_notes_list as $editNote)
+                            @php $t = \App\Support\MachineTranslations::textOf($noteTranslations, $editNote); @endphp
                             <li class="flex gap-2.5 leading-relaxed">
                                 <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
-                                <span class="text-ink"@datalang($dataLang)>{{ Num::digits($editNote) }}</span>
+                                @if($t)
+                                    <span class="text-ink">
+                                        <span class="block" data-translation="{{ $t->origin }}">{{ Num::digits($t->value) }}</span>
+                                        <details class="mt-1" data-translation-source>
+                                            <summary class="cursor-pointer text-xs text-muted hover:text-ink">{{ __('متن اصلی به فارسی') }}</summary>
+                                            <span class="block mt-1"@datalang($dataLang)>{{ Num::digits($editNote) }}</span>
+                                        </details>
+                                    </span>
+                                @else
+                                    <span class="text-ink"@datalang($dataLang)>{{ Num::digits($editNote) }}</span>
+                                @endif
                             </li>
                         @endforeach
                     </ul>

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\MachineTextTranslation;
 use App\Models\MachineTranslation;
 use App\Models\Work;
 use Illuminate\Database\Eloquent\Model;
@@ -48,6 +49,38 @@ final class MachineTranslations
 
         return MachineTranslation::where(['translatable_type' => $record::class, 'translatable_id' => $record->getKey(), 'field' => $field,
             'locale' => $locale, 'source_hash' => self::hash($text)])->first();
+    }
+
+    /**
+     * The translations of texts kept by the text (step 14.666): one query for all the texts of a page.
+     *
+     * @param  array<int, mixed>  $texts  the Persian texts as they are stored
+     * @param  string|null  $language  the language of the texts; only a text in the site's own language is translated
+     * @return array<string, MachineTextTranslation>  by the hash of the text (see textOf())
+     */
+    public static function texts(array $texts, ?string $language = null, ?string $locale = null): array
+    {
+        $locale ??= app()->getLocale();
+        if (! self::enabled($locale) || ($language ?? config('locales.default')) !== config('locales.default')) {
+            return [];
+        }
+        $hashes = [];
+        foreach ($texts as $text) {
+            if (is_string($text) && trim($text) !== '') {
+                $hashes[self::hash($text)] = true;
+            }
+        }
+        if ($hashes === []) {
+            return [];
+        }
+
+        return MachineTextTranslation::where('locale', $locale)->whereIn('source_hash', array_keys($hashes))->get()->keyBy('source_hash')->all();
+    }
+
+    /** The translation of one text out of the map texts() gave */
+    public static function textOf(array $map, mixed $text): ?MachineTextTranslation
+    {
+        return is_string($text) && trim($text) !== '' ? ($map[self::hash($text)] ?? null) : null;
     }
 
     /** The mark of a wording: line ends and the space around the text do not make another one */

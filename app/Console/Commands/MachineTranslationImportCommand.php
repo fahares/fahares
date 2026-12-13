@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\MachineTextTranslation;
 use App\Models\MachineTranslation;
 use App\Support\MachineTranslations;
 use Illuminate\Console\Command;
@@ -16,6 +17,11 @@ use Illuminate\Support\Facades\DB;
  * model, prompt}. Without --write nothing is written: the run says what it would do. A translation is written only
  * for a record whose text still has the wording that was translated (`hash`); a translation a person wrote or read is
  * never replaced; a second run of the same file changes nothing. The records' own texts are only read.
+ *
+ * A line of the type `manuscript_note` (step 14.666) is the translation of one note text, which many copies share: it
+ * is written by the text, into `machine_text_translations` keyed by (`hash`, `locale`); its `ids` are not read. The
+ * rules are the same (a row a person wrote or read is kept, the same value is `same`); there is no record whose text
+ * could have changed, so `stale` and `gone` stay 0 for these lines.
  */
 class MachineTranslationImportCommand extends Command
 {
@@ -42,6 +48,11 @@ class MachineTranslationImportCommand extends Command
             }
             $counts['lines']++;
             $line = json_decode($raw, true);
+            if (is_array($line) && ($line['type'] ?? null) === 'manuscript_note') {
+                $this->importText($line, $write, $counts);
+
+                continue;
+            }
             $type = is_array($line) ? (MachineTranslations::TYPES[$line['type'] ?? ''] ?? null) : null;
             $value = is_array($line) && is_string($line['value'] ?? null) ? trim($line['value']) : '';
             $locale = $line['locale'] ?? null;
@@ -99,5 +110,39 @@ class MachineTranslationImportCommand extends Command
         $this->line($write ? 'written' : 'dry run: nothing written');
 
         return self::SUCCESS;
+    }
+
+    /** One line of the type `manuscript_note`: a text's translation, by the hash of the text */
+    private function importText(array $line, bool $write, array &$counts): void
+    {
+        $value = is_string($line['value'] ?? null) ? trim($line['value']) : '';
+        $locale = $line['locale'] ?? null;
+        if (($line['field'] ?? null) !== 'notes' || $value === '' || ! is_string($locale) || $locale === config('locales.default')
+            || ! config("locales.supported.{$locale}") || ! is_string($line['hash'] ?? null) || preg_match('/^[0-9a-f]{40}$/', $line['hash']) !== 1) {
+            $counts['bad_line']++;
+
+            return;
+        }
+        $row = MachineTextTranslation::where(['source_hash' => $line['hash'], 'locale' => $locale])->first();
+        if ($row && ($row->origin === MachineTextTranslation::ORIGIN_EDITED || $row->reviewed_at !== null)) {
+            $counts['kept']++;
+
+            return;
+        }
+        if ($row && $row->value === $value) {
+            $counts['same']++;
+
+            return;
+        }
+        $counts[$row ? 'changed' : 'new']++;
+        if ($write) {
+            MachineTextTranslation::updateOrCreate(
+                ['source_hash' => $line['hash'], 'locale' => $locale],
+                ['value' => $value, 'origin' => MachineTextTranslation::ORIGIN_MACHINE,
+                    'model' => isset($line['model']) ? mb_substr((string) $line['model'], 0, 60) : null,
+                    'prompt_version' => isset($line['prompt']) ? mb_substr((string) $line['prompt'], 0, 30) : null,
+                    'reviewed_by' => null, 'reviewed_at' => null],
+            );
+        }
     }
 }

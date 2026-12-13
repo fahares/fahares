@@ -674,6 +674,22 @@ class Manuscript extends Model
     }
 
     /**
+     * The stored strings residual_notes_text joins, one by one (step 14.666: a translation belongs to one of them,
+     * not to the joined text); joined with ' ؛ ' they are residual_notes_text.
+     *
+     * @return array<int, string>
+     */
+    public function residualNoteParts(): array
+    {
+        $res = $this->metadata['residual_notes'] ?? null;
+        if (is_string($res)) {
+            return trim($res) !== '' ? [trim($res)] : [];
+        }
+
+        return is_array($res) ? array_values(array_filter($res, fn ($part) => is_string($part) && $part !== '')) : [];
+    }
+
+    /**
      * Copy listed under a heterogeneous (غیر همانند) work entry: a distinct text sharing the entry's title.
      */
     public function getIsDistinctWorkAttribute(): bool
