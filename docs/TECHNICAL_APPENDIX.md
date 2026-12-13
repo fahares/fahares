@@ -18686,3 +18686,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای تولید (۲۱ آذر ۱۴۰۵، از راه `scripts/dev/prod-run`):** `translated.jsonl` (۴۷٬۳۸۲ سطر، md5 در `translated.md5`) درون همان اجرا با `tar` بارگذاری و `md5sum -c` شد.
   - پشتیبان جدا گرفته نشد: فرمان فقط در جدول تازه می‌نویسد، که پیش از اجرا خالی بود (`rows before: 0`)؛ بازگرداندن یعنی خالی کردن همان جدول، و پروندۀ ورودی روی دستگاه توسعه هست.
   - بی `--write`: `lines 47382, bad_line 0, new 47602, changed 0, same 0, kept 0, stale 0, gone 0`. با `--write`: همان، «written»؛ `rows after: 47602 works: 47602`. `/tmp/mt665` پاک شد.
+
+### گام ۱۴.۶۶۶: `machine_text_translations`، ترجمۀ یادداشت‌های نسخه
+
+- **جدول `machine_text_translations`** (migration `2026_12_14_100001`، تازه و خالی): `source_hash`، `locale` (یکتا با هم)، `value`، `origin`، `model`، `prompt_version`، `reviewed_by`، `reviewed_at`. مدل `MachineTextTranslation`؛ ثابت‌ها و `isReviewed()` با `MachineTranslation` در `Concerns\IsMachineTranslation` مشترک‌اند.
+- **`MachineTranslations::texts($texts, $language)`:** `[hash => ردیف]` برای همۀ متن‌های یک صفحه با یک پرس‌وجو؛ خالی اگر نمایش خاموش است یا زبان متن زبان پیش‌فرض نیست. `textOf($map, $text)` ترجمۀ یک متن.
+- **`Manuscript::residualNoteParts()`:** رشته‌های ذخیره‌شدۀ `metadata.residual_notes` یکی‌یکی (`residual_notes_text` آن‌ها را با « ؛ » می‌چسباند؛ اثر انگشت از هر رشته است).
+- **`manuscripts/show.blade.php`:** در دو بخش یادداشت‌های کهنه (`$oldNotes`). «فوائد و رسائل»: اگر دست‌کم یک پاره ترجمه دارد، هر پاره در بلوک خودش (بی « ؛ »)؛ وگرنه همان بلوک پیشین. «یادداشت‌های فهرست‌نگار»: هر مورد فهرست جدا. نشانه‌ها مثل صفحۀ اثر: `data-translation`، `data-translation-source`، `note` و `note-title` روی `x-ui.section`. کلید تازه‌ای در `lang/ar.json` لازم نشد.
+- **`mt:import`:** سطر `{"type": "manuscript_note", "field": "notes", "locale", "hash", "value", …}` در `machine_text_translations`؛ `ids` نادیده. ردیف `edited` یا بازبینی‌شده می‌ماند.
+- **تمرین محلی (`fahares_prod`):** بی `--write`: `lines 79472, bad_line 0, new 79472`؛ با `--write` حدود ۱۴۸ ثانیه؛ بار دوم `same 79472`.
+- **تست:** `MachineTextTranslationTest` (۳ آزمون).
