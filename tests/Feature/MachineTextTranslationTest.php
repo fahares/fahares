@@ -148,4 +148,28 @@ class MachineTextTranslationTest extends TestCase
         $this->assertSame('نسخة حسنة الخط.', $row->fresh()->value);
         $this->assertSame(2, MachineTextTranslation::count());
     }
+
+    /** Step 14.667: most copies show their notes from manuscript_notes; the translation of a note's text shows there too */
+    public function test_a_typed_note_of_the_copy_shows_the_translation_of_its_text(): void
+    {
+        $copy = $this->copy([]);
+        \App\Models\ManuscriptNote::create(['manuscript_id' => $copy->id, 'position' => 1, 'type' => 'contents', 'text' => self::NOTE, 'typed_by' => 'sonnet']);
+        \App\Models\ManuscriptNote::create(['manuscript_id' => $copy->id, 'position' => 2, 'type' => 'contents', 'text' => self::NOTE_2, 'typed_by' => 'sonnet']);
+        // a note of an online catalogue in English is not a text of the site's language, though a row has its hash
+        \App\Models\ManuscriptNote::create(['manuscript_id' => $copy->id, 'position' => 3, 'type' => 'contents', 'text' => 'Bound in leather.', 'typed_by' => 'catalogue', 'lang' => 'en']);
+        $this->translate(self::NOTE, 'نسخة حسنة الخط.');
+        $this->translate('Bound in leather.', 'مجلّد بالجلد.');
+        $key = rawurlencode($copy->getRouteKey());
+
+        $this->get('/ar/manuscripts/' . $key)->assertOk()->assertSee(self::NOTE)->assertDontSee('نسخة حسنة الخط.')->assertDontSee('data-translation', false);
+
+        config(['locales.supported.ar.machine_translation' => true]);
+        $page = $this->get('/ar/manuscripts/' . $key)->assertOk();
+        $page->assertSee('data-translation="machine">نسخة حسنة الخط.', false)->assertSee('>ترجمة آلية</span>', false)
+            ->assertSeeInOrder(['data-translation-source', 'lang="fa">' . self::NOTE . '</span>'], false)
+            ->assertSee(self::NOTE_2)->assertSee('Bound in leather.')->assertDontSee('مجلّد بالجلد.');
+        $this->assertSame(1, substr_count($page->getContent(), 'data-translation-source'));
+
+        $this->get('/manuscripts/' . $key)->assertOk()->assertSee(self::NOTE)->assertDontSee('نسخة حسنة الخط.')->assertDontSee('data-translation', false);
+    }
 }

@@ -591,6 +591,9 @@
                 $residualParts = $oldNotes ? $manuscript->residualNoteParts() : [];
                 $editorialNotes = $oldNotes ? $manuscript->editorial_notes_list : [];
                 $noteTranslations = \App\Support\MachineTranslations::texts(array_merge($residualParts, $editorialNotes), $dataLang);
+                // ...and of the typed notes written in the site's own language (step 14.667)
+                $typedNoteTranslations = \App\Support\MachineTranslations::texts(collect($noteGroups)->flatten(1)
+                    ->filter(fn ($n) => ($n->lang ?: $dataLang) === config('locales.default'))->pluck('text')->all());
                 $residualTranslated = collect($residualParts)->contains(fn ($part) => \App\Support\MachineTranslations::textOf($noteTranslations, $part));
                 $editorialTranslated = collect($editorialNotes)->contains(fn ($part) => \App\Support\MachineTranslations::textOf($noteTranslations, $part));
                 $emptySections = array_filter([
@@ -634,12 +637,32 @@
                     $groupLangs = $groupNotes->map(fn ($n) => $n->lang ?: $dataLang)->unique();
                     $groupLang = $groupLangs->count() === 1 ? $groupLangs->first() : $dataLang;
                 @endphp
-                <x-ui.section :title="__(\App\Models\ManuscriptNote::GROUPS[$groupKey]['title'])" :count="$groupNotes->count()" :lang="$groupLang">
+                @php
+                    $groupTranslated = $groupNotes->contains(fn ($n) => ($n->lang ?: $dataLang) === config('locales.default')
+                        && \App\Support\MachineTranslations::textOf($typedNoteTranslations, $n->text));
+                @endphp
+                <x-ui.section :title="__(\App\Models\ManuscriptNote::GROUPS[$groupKey]['title'])" :count="$groupNotes->count()"
+                    :lang="$groupTranslated ? null : $groupLang"
+                    :note="$groupTranslated ? __('ترجمۀ ماشینی') : null"
+                    :note-title="$groupTranslated ? __('این متن را ماشین از فارسی ترجمه کرده و کسی آن را بازبینی نکرده است؛ مرجع، متن اصلی است.') : null">
                     <ul class="space-y-2 text-sm">
                         @foreach($groupNotes as $note)
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border {{ $note->type === 'seal' ? 'border-cinnabar/40 text-cinnabar' : ($note->type === 'endowment' ? 'border-emerald-600/40 text-emerald-700 dark:text-emerald-300' : 'border-line-strong text-muted') }}">{{ __(\App\Models\ManuscriptNote::TYPES[$note->type] ?? $note->type) }}</span>
-                                <span class="text-ink whitespace-pre-line"{!! \App\Support\DataLang::attrs($note->lang ?: $dataLang) !!}>{!! $note->typed_by === 'catalogue' ? \App\Support\CatalogueNoteText::html($note->text, \App\Support\DataLang::ltr($note->lang)) : e(\App\Support\DataLang::ltr($note->lang) ? $note->text : Num::digits($note->text)) !!}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                @php
+                                    $nt = ($note->lang ?: $dataLang) === config('locales.default') ? \App\Support\MachineTranslations::textOf($typedNoteTranslations, $note->text) : null;
+                                                                @endphp
+                                @if($nt)
+                                    <span class="min-w-0">
+                                        <span class="text-ink whitespace-pre-line" data-translation="{{ $nt->origin }}">{{ Num::digits($nt->value) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                        <details class="mt-1" data-translation-source>
+                                            <summary class="cursor-pointer text-xs text-muted hover:text-ink">{{ __('متن اصلی به فارسی') }}</summary>
+                                            <span class="block mt-1 text-ink whitespace-pre-line"@datalang($note->lang ?: $dataLang)>{!! $note->typed_by === 'catalogue' ? \App\Support\CatalogueNoteText::html($note->text, false) : e(Num::digits($note->text)) !!}</span>
+                                        </details>
+                                    </span>
+                                @else
+                                    <span class="text-ink whitespace-pre-line"{!! \App\Support\DataLang::attrs($note->lang ?: $dataLang) !!}>{!! $note->typed_by === 'catalogue' ? \App\Support\CatalogueNoteText::html($note->text, \App\Support\DataLang::ltr($note->lang)) : e(\App\Support\DataLang::ltr($note->lang) ? $note->text : Num::digits($note->text)) !!}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                @endif
                             </li>
                         @endforeach
                     </ul>
