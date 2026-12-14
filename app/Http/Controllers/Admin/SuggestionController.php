@@ -269,7 +269,7 @@ class SuggestionController extends Controller
         $previous = $field && $target && $standing === 'adopted'
             ? FieldSuggestion::adoptedFor($suggestion->suggestable_type, $suggestion->suggestable_id, $suggestion->field_name)->whereKeyNot($suggestion->id)
                 // a name's reading in one language does not stand against its reading in another (step 14.658)
-                ->when(LocalForms::isName($target, $field), fn ($q) => $suggestion->locale ? $q->where('locale', $suggestion->locale) : $q->whereNull('locale'))
+                ->when(LocalForms::isName($target, $field) || LocalForms::isTranslation($target, $field), fn ($q) => $suggestion->locale ? $q->where('locale', $suggestion->locale) : $q->whereNull('locale'))
                 ->first()
             : null;
         if ($previous && empty($validated['previous_standing'])) {

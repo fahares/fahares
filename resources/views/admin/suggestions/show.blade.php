@@ -186,7 +186,10 @@
                     @endphp
                     <div class="p-3 border border-line bg-paper text-[13px] leading-7 text-ink" data-locale-note>
                         <b>نوشته در صفحۀ {{ $languageName }}.</b>
-                        @if($ownForm)
+                        @if($ownForm && $field && \App\Suggestions\LocalForms::isTranslation($suggestion->suggestable, $field))
+                            این پیشنهاد دربارۀ ترجمۀ {{ $languageName }} این متن است، همان که صفحۀ {{ $languageName }} نشان می‌دهد. در فرم تأیید
+                            برمی‌گزینید که فقط ترجمه اصلاح شود یا متن فارسی هم.
+                        @elseif($ownForm)
                             این پیشنهاد دربارۀ صورت {{ $languageName }} این نام است؛ دو مقدار بالا هر دو به همان زبان‌اند. در فرم تأیید
                             برمی‌گزینید که فقط همین صورت عوض شود یا صورت فارسی هم.
                         @else

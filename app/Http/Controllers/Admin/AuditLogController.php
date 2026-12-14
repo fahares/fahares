@@ -605,6 +605,11 @@ class AuditLogController extends Controller
             unset($old['translation']);
             $target->setTranslation($translation['field'], $translation['locale'], $translation['value'], auth()->id());
         }
+        // a translation of a text a person corrected (LocalForms::writeTranslation, step 14.669)
+        if ($machine = $old['machine_translation'] ?? null) {
+            unset($old['machine_translation']);
+            \App\Suggestions\LocalForms::restoreTranslation($machine);
+        }
         if ($old) {
             $target->forceFill($old)->save();
         }

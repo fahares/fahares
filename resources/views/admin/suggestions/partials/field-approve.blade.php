@@ -79,9 +79,11 @@
                 $ownForm = $LF::form($target, $field, $ownLocale);
                 $otherForm = $LF::form($target, $field, $otherLocale);
                 $adding = ($field['alias'] ?? null) === 'new';
+                // a long text with a translation, not a name (step 14.669): no name wording, no likeness
+                $isText = $LF::isTranslation($target, $field);
                 $suggested = trim((string) $suggestion->suggested_value);
                 // the suggested name against the other language's form: alike, the writing alone was wrong
-                $like = $ownLocale === $defaultLocale ? $LF::likeness($suggested, $otherForm) : $LF::likeness($otherForm, $suggested);
+                $like = $isText ? null : ($ownLocale === $defaultLocale ? $LF::likeness($suggested, $otherForm) : $LF::likeness($otherForm, $suggested));
                 $alike = $like !== null && $like >= \App\Support\ArabicNames\Check::LIKENESS;
                 // a Persian name whose Arabic is still a draft: the rules' draft of the new name, as it followed before
                 // (so does one of the other names, unless a person wrote its Arabic: step 14.660)
@@ -103,12 +105,12 @@
                 $otherDefault = old('other_value', $draft ?? $otherForm ?? '');
             @endphp
             <fieldset class="space-y-2 p-3 border border-line bg-paper" x-data="{ forms: @js($formsDefault) }" data-forms-choice>
-                <legend class="px-1 font-bold text-ink">این نام در هر زبان صورتی دارد</legend>
+                <legend class="px-1 font-bold text-ink">{{ $isText ? 'این متن در صفحۀ عربی ترجمه دارد' : 'این نام در هر زبان صورتی دارد' }}</legend>
                 <dl class="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-3 gap-y-1 items-baseline text-[13px]">
-                    <dt class="text-muted">صورت {{ $langName($ownLocale) }}</dt>
+                    <dt class="text-muted">{{ $isText ? 'متن' : 'صورت' }} {{ $langName($ownLocale) }}</dt>
                     <dd class="font-naskh text-base text-ink whitespace-pre-line" lang="{{ $ownLocale }}">{{ $ownForm ?? '—' }}
                         @if($origin = $LF::origin($target, $field, $ownLocale))<span class="font-sans text-[11px] text-muted">({{ $origin }})</span>@endif</dd>
-                    <dt class="text-muted">صورت {{ $langName($otherLocale) }}</dt>
+                    <dt class="text-muted">{{ $isText ? 'متن' : 'صورت' }} {{ $langName($otherLocale) }}</dt>
                     <dd class="font-naskh text-base text-ink whitespace-pre-line" lang="{{ $otherLocale }}">{{ $otherForm ?? '—' }}
                         @if($origin = $LF::origin($target, $field, $otherLocale))<span class="font-sans text-[11px] text-muted">({{ $origin }})</span>@endif</dd>
                 </dl>
@@ -126,19 +128,31 @@
                         @endif
                     </p>
                 @endif
+                @if($isText)
+                    <p class="text-xs text-muted leading-6" data-translation-hint>
+                        @if($ownLocale !== $defaultLocale)
+                            اگر فقط ترجمه نادرست بوده، «فقط عربی» را برگزینید. اگر خودِ متن فارسی هم نادرست است، «هر دو» را برگزینید و متن فارسی نهایی را بنویسید.
+                        @else
+                            «فقط فارسی» متن فارسی را عوض می‌کند و ترجمۀ عربیِ کنونی دیگر نمایش داده نمی‌شود تا ترجمۀ تازه‌ای برسد. «هر دو» ترجمۀ عربی متن تازه را هم همین‌جا می‌نویسد.
+                        @endif
+                        @if($target instanceof \App\Models\Manuscript)
+                            ترجمۀ این یادداشت میان همۀ نسخه‌هایی که همین متن را دارند مشترک است.
+                        @endif
+                    </p>
+                @endif
                 @if($adding && $ownLocale !== $defaultLocale)
                     <input type="hidden" name="forms" value="both">
                     <p class="text-xs text-muted leading-6">نام تازه در صفحۀ {{ $langName($ownLocale) }} پیشنهاد شده است و با نگارش فارسی‌اش نگه داشته می‌شود: صورت فارسی را بنویسید.</p>
                 @else
                     <div class="flex flex-col gap-1">
-                        <label class="inline-flex items-center gap-1.5"><input type="radio" name="forms" value="own" x-model="forms" class="accent-cinnabar"> فقط صورت {{ $langName($ownLocale) }} عوض شود</label>
-                        <label class="inline-flex items-center gap-1.5"><input type="radio" name="forms" value="both" x-model="forms" class="accent-cinnabar"> هر دو صورت عوض شوند</label>
+                        <label class="inline-flex items-center gap-1.5"><input type="radio" name="forms" value="own" x-model="forms" class="accent-cinnabar"> {{ $isText ? 'فقط متن '.$langName($ownLocale).' اصلاح شود' : 'فقط صورت '.$langName($ownLocale).' عوض شود' }}</label>
+                        <label class="inline-flex items-center gap-1.5"><input type="radio" name="forms" value="both" x-model="forms" class="accent-cinnabar"> {{ $isText ? 'هر دو متن اصلاح شوند' : 'هر دو صورت عوض شوند' }}</label>
                     </div>
                 @endif
                 <div class="space-y-1" x-show="forms === 'both'" x-cloak>
-                    <label for="other_value" class="block font-bold text-ink">مقدار نهایی صورت {{ $langName($otherLocale) }}
+                    <label for="other_value" class="block font-bold text-ink">{{ $isText ? 'متن نهایی' : 'مقدار نهایی صورت' }} {{ $langName($otherLocale) }}
                         @if($draft !== null)<span class="font-normal text-muted">(پیش‌نویس قاعده از نام پیشنهادی؛ ویرایش‌پذیر است)</span>@endif</label>
-                    <textarea id="other_value" name="other_value" rows="{{ $field['input'] === 'list' ? 4 : 2 }}" lang="{{ $otherLocale }}" class="admin-field w-full font-semibold leading-7">{{ $otherDefault }}</textarea>
+                    <textarea id="other_value" name="other_value" rows="{{ $isText ? 8 : ($field['input'] === 'list' ? 4 : 2) }}" lang="{{ $otherLocale }}" class="admin-field w-full font-semibold leading-7">{{ $otherDefault }}</textarea>
                 </div>
             </fieldset>
         @endif

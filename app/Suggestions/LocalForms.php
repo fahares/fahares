@@ -3,7 +3,13 @@
 namespace App\Suggestions;
 
 use App\Models\Library;
+use App\Models\MachineTextTranslation;
+use App\Models\MachineTranslation;
+use App\Models\Manuscript;
+use App\Models\ManuscriptNote;
 use App\Models\Person;
+use App\Models\Work;
+use App\Support\MachineTranslations;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
 
@@ -29,13 +35,61 @@ final class LocalForms
             // a person's names have an Arabic form only (people.name_ar, aliases_ar)
             $record instanceof Person => $locale === 'ar' && (in_array($field['name'], ['name', 'aliases'], true) || (isset($field['alias']) && $field['alias'] !== 'new')),
             $record instanceof Library => $field['name'] === 'full_name',
-            default => false,
+            // a long text whose page of that language shows a translation of it as it stands (step 14.669)
+            default => self::isTranslation($record, $field) && self::translation($record, $field, $locale) !== null,
         };
+    }
+
+    /**
+     * Whether the field is a text that may have a translation (step 14.669): a work's description and a copy's typed
+     * note. Whether a page shows one is applies().
+     */
+    public static function isTranslation(Model $record, array $field): bool
+    {
+        return ($record instanceof Work && $field['name'] === 'description')
+            || ($record instanceof Manuscript && isset($field['note_id']) && ! isset($field['new_note_type']) && ! isset($field['note_type_of']));
+    }
+
+    /** The text of a translatable field as it stands, and the language it is written in */
+    private static function translatedText(Model $record, array $field): array
+    {
+        if ($record instanceof Manuscript) {
+            $note = ManuscriptNote::find($field['note_id']);
+            if (! $note || (int) $note->manuscript_id !== (int) $record->getKey()) {
+                return [null, null];
+            }
+
+            return [$note->text, $note->lang ?: $record->sources()->language()];
+        }
+
+        return [$record->getAttribute($field['name']), $record->sources()->language()];
+    }
+
+    /** The translation the page of $locale shows in place of the text, if any */
+    public static function translation(Model $record, array $field, string $locale): ?Model
+    {
+        if (! self::isTranslation($record, $field)) {
+            return null;
+        }
+        [$text, $language] = self::translatedText($record, $field);
+        if (! MachineTranslations::enabled($locale) || blank($text) || ($language ?: config('locales.default')) !== config('locales.default')) {
+            return null;
+        }
+        if ($record instanceof Manuscript) {
+            return MachineTextTranslation::where(['locale' => $locale, 'source_hash' => MachineTranslations::hash($text)])->first();
+        }
+
+        return MachineTranslations::of($record, $field['name'], $language, $locale);
     }
 
     /** The form of that language as its page shows it. */
     public static function current(Model $record, array $field, string $locale): ?string
     {
+        if (self::isTranslation($record, $field)) {
+            $row = self::translation($record, $field, $locale);
+
+            return $row && filled($row->value) ? (string) $row->value : null;
+        }
         if ($record instanceof Person && isset($field['alias'])) {
             $item = SuggestionRegistry::aliasItem($record, $field);
 
@@ -59,6 +113,10 @@ final class LocalForms
     public static function write(Model $record, array $field, string $locale, ?string $value, ?int $userId = null): array
     {
         $value = trim((string) $value);
+
+        if (self::isTranslation($record, $field)) {
+            return self::writeTranslation($record, $field, $locale, $value, $userId);
+        }
 
         if ($record instanceof Person && isset($field['alias'])) {
             $item = SuggestionRegistry::aliasItem($record, $field);
@@ -129,6 +187,48 @@ final class LocalForms
         return ['old' => ['translation' => $before], 'new' => ['translation' => ['value' => $value === '' ? null : $value] + $before]];
     }
 
+    /**
+     * Writes the translation of a text as a person's from now on (step 14.669), keyed to the text as it stands now:
+     * «both» changes the text first and calls this after it.
+     */
+    private static function writeTranslation(Model $record, array $field, string $locale, string $value, ?int $userId): array
+    {
+        if ($value === '') {
+            throw new InvalidArgumentException('این فیلد نمی‌تواند خالی بماند.');
+        }
+        [$text] = self::translatedText($record instanceof Manuscript ? $record : $record->fresh() ?? $record, $field);
+        if (blank($text)) {
+            throw new InvalidArgumentException('متنی که ترجمه به آن بسته شود در رکورد نیست.');
+        }
+        $hash = MachineTranslations::hash($text);
+        if ($record instanceof Manuscript) {
+            $table = 'machine_text_translations';
+            $key = ['source_hash' => $hash, 'locale' => $locale];
+            $model = MachineTextTranslation::class;
+        } else {
+            $table = 'machine_translations';
+            $key = ['translatable_type' => $record::class, 'translatable_id' => $record->getKey(), 'field' => $field['name'], 'locale' => $locale];
+            $model = MachineTranslation::class;
+        }
+        $row = $model::where($key)->first();
+        $before = ['table' => $table, 'key' => $key, 'row' => $row ? $row->getAttributes() : null];
+        $row = $model::updateOrCreate($key, ['value' => $value, 'source_hash' => $hash, 'origin' => $model::ORIGIN_EDITED,
+            'reviewed_by' => $userId, 'reviewed_at' => now()]);
+
+        return ['old' => ['machine_translation' => $before], 'new' => ['machine_translation' => ['table' => $table, 'key' => $key, 'row' => $row->fresh()->getAttributes()]]];
+    }
+
+    /** Puts back what writeTranslation() changed: the row as it was, or none (AuditLogController::rollbackVerify) */
+    public static function restoreTranslation(array $before): void
+    {
+        $model = $before['table'] === 'machine_text_translations' ? MachineTextTranslation::class : MachineTranslation::class;
+        // the row as it stood may have been keyed to another wording; the key says which row it was
+        $model::where($before['key'])->delete();
+        if (! empty($before['row'])) {
+            $model::unguarded(fn () => $model::create($before['row']));
+        }
+    }
+
     /** Whether the field is a name with a form in each language, whatever the language of the page. */
     public static function isName(Model $record, array $field): bool
     {
@@ -146,11 +246,17 @@ final class LocalForms
     public static function otherLocale(Model $record, array $field, ?string $locale): ?string
     {
         $default = config('locales.default');
-        if (! self::isName($record, $field)) {
+        $translation = self::isTranslation($record, $field);
+        if (! $translation && ! self::isName($record, $field)) {
             return null;
         }
         if ($locale !== null && $locale !== $default) {
-            return $default;
+            // a text's suggestion of another language is about a translation only while its page shows one
+            return $translation && ! self::applies($record, $field, $locale) ? null : $default;
+        }
+        // a text has an Arabic form only where its Arabic page shows a translation of it
+        if ($translation) {
+            return self::applies($record, $field, 'ar') ? 'ar' : null;
         }
 
         return isset(\App\Support\Locales::active()['ar']) ? 'ar' : null;
@@ -171,6 +277,11 @@ final class LocalForms
     {
         if ($locale === config('locales.default')) {
             return null;
+        }
+        if (self::isTranslation($record, $field)) {
+            $row = self::translation($record, $field, $locale);
+
+            return $row ? ($row->isReviewed() ? 'ترجمۀ بازبینی‌شده' : 'ترجمۀ ماشینی') : 'ندارد';
         }
         if ($record instanceof Person) {
             if ($field['name'] === 'name') {
@@ -238,7 +349,8 @@ final class LocalForms
             }
         }
         foreach (array_diff_key($values, [$default => 0]) as $language => $text) {
-            if (! self::applies($record, $after, $language)) {
+            // a text's translation is written after the text changed, when the old one is no longer shown
+            if (! self::isTranslation($record, $after) && ! self::applies($record, $after, $language)) {
                 continue;
             }
             $written = self::write($record, $after, $language, $text, $userId);
