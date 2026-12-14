@@ -227,4 +227,19 @@ class SuggestionOnTranslationTest extends TestCase
         }
         $this->assertSame('رسالة في آداب الخط.', MachineTranslation::first()->value);
     }
+
+    /** A correction of a translation the page no longer shows is not written into the Persian text */
+    public function test_a_correction_of_a_translation_no_longer_shown_is_not_approved(): void
+    {
+        $work = $this->work();
+        $s = $this->suggest('/ar', 'work', $work->id, 'description', 'رسالة في آداب كتابة المخطوطات.');
+        // the Persian text changed since: the translation is of another wording now
+        $work->update(['description' => 'رساله‌ای است در آداب کتابت و خوشنویسی.']);
+
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => $s->suggested_value, 'outcome' => 'adopt', 'forms' => 'own'])
+            ->assertSessionHasErrors();
+        $this->assertSame('رساله‌ای است در آداب کتابت و خوشنویسی.', $work->fresh()->description);
+        $this->assertSame('pending', $s->fresh()->status);
+        $this->assertSame('رسالة في آداب الكتابة.', MachineTranslation::first()->value);
+    }
 }

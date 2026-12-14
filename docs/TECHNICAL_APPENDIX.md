@@ -18713,3 +18713,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`PersonPeriod::sourceEntry()` و `sourceUrl()`:** صفحۀ خود مدخل (`SourceItem::url()`)، وگرنه `textPageUrl()`، `pageTextUrl()` یا `recordUrl()`. در `people/show` دوره‌ها و پیشنهادها با `load('sourceEntry.sourceItem.source', 'sourceEntry.source', 'sourceEntry.sourceVolume')`. پیوند با `data-period-source`؛ رقم‌های `source_text` با `Num::digits`.
 - **`people/partials/period-form`:** `note` به `<textarea rows="3">` با `sm:col-span-2`؛ `maxlength="500"` همان است.
 - **تست:** `PersonPeriodsTest::test_the_person_page_has_its_short_link_and_a_period_without_an_entry_names_its_source_as_text`، و پیوند مأخذ در `test_periods_read_from_a_biography_wait_for_a_reviewer_who_approves_or_rejects_them`.
+
+### گام ۱۴.۶۶۹: `LocalForms` برای ترجمۀ متن
+
+- **`LocalForms::isTranslation($record, $field)`:** `Work` با `description`، و `Manuscript` با `note_{id}` (نه `note_new_*` و نه نوع یادداشت). `translation($record, $field, $locale)` ردیفی است که صفحه نشان می‌دهد (`MachineTranslations::of` یا `MachineTextTranslation` با اثر انگشت متن یادداشت).
+- **`applies()`:** برای این فیلدها فقط وقتی ترجمۀ متنِ کنونی در صفحۀ آن زبان نشان داده می‌شود؛ وگرنه فرم مثل قبل متن فارسی را می‌آورد. `current()` مقدار ترجمه است.
+- **`write()` → `writeTranslation()`:** متن را از نو می‌خواند و ردیف را به اثر انگشت آن می‌بندد؛ `origin = edited`، `reviewed_by`، `reviewed_at`. مقدار خالی رد می‌شود. `old/new` زیر کلید `machine_translation` (جدول، کلید، ردیف پیشین یا null)؛ `AuditLogController::rollbackVerify` آن را با `LocalForms::restoreTranslation` برمی‌گرداند.
+- **`approve()`:** «هر دو» نخست متن فارسی را با `SuggestionApplier` عوض می‌کند و سپس ترجمه را می‌نویسد؛ برای ترجمه شرط `applies()` در این نوشتن برداشته شد، چون پس از تغییر متن، ترجمۀ کهنه دیگر نشان داده نمی‌شود. `otherLocale()`: برای پیشنهاد عربی بی ترجمۀ نمایش‌داده `null` (رفتار پیشین)؛ برای پیشنهاد فارسی، `ar` فقط اگر صفحۀ عربی ترجمه نشان می‌دهد.
+- **`SuggestionController`:** قول‌های پذیرفته برای این فیلدها هم به تفکیک زبان (`isName || isTranslation`). نگهبان پیش از `approve`: زبان پیشنهاد غیر پیش‌فرض، `isTranslation`، `applies` نادرست، و `current_value` پیشنهاد با متن کنونی رکورد برابر نیست → `InvalidArgumentException`.
+- **پنل:** `field-approve.blade.php` شاخۀ `$isText`: عنوان «این متن در صفحۀ عربی ترجمه دارد»، بی راهنمای همانندی و پیش‌نویس، پیش‌فرض «فقط»، `textarea` هشت‌سطری برای متن دیگر، `data-translation-hint`. شاخۀ نام‌ها دست نخورد.
+- **تست:** `SuggestionOnTranslationTest` (۹ آزمون).

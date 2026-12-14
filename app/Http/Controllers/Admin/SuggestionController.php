@@ -292,6 +292,14 @@ class SuggestionController extends Controller
                 // An alternative reading is kept with its evidence and leaves the record as it is.
                 // A name with a form in each language (steps 14.657, 14.658): the suggestion's own form, and the other
                 // language's when the reviewer chose both
+                // A suggestion written against a translation that the page no longer shows (the text changed since, or
+                // translations were turned off) would put its Arabic in the text itself: it is not approved (step 14.669)
+                $norm = fn ($text) => trim(str_replace(["\r\n", "\r"], "\n", (string) $text));
+                if ($field && $target && $standing !== 'alternative' && $suggestion->locale && $suggestion->locale !== config('locales.default')
+                    && LocalForms::isTranslation($target, $field) && ! LocalForms::applies($target, $field, $suggestion->locale)
+                    && $norm($suggestion->current_value) !== $norm(SuggestionRegistry::currentValue($target, $field))) {
+                    throw new \InvalidArgumentException('این پیشنهاد دربارۀ ترجمه‌ای نوشته شده که دیگر در صفحه نیست (متن فارسی پس از آن عوض شده یا نمایش ترجمه خاموش است). آن را رد کنید یا متن را با ویرایش مستقیم اصلاح کنید.');
+                }
                 $before = $field && $target ? LocalForms::snapshot($target) : [];
                 $forms = $field && $target && $standing !== 'alternative'
                     ? LocalForms::approve($applier, $target, $field, $suggestion->locale, $appliedValue, $validated, auth()->id()) : null;
