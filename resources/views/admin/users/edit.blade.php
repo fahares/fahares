@@ -42,6 +42,17 @@
             <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" required class="admin-field w-full font-bold">
         </x-admin.field>
 
+        <x-admin.field label="رایانامه" for="email" error="email">
+            <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" required dir="ltr" class="admin-field w-full">
+            <p class="text-xs text-muted">کاربر خودش ایمیلش را عوض نمی‌کند. برای عضوی که ایمیل ندارد، نشانی ناتحویل‌پذیر مانند <span dir="ltr">name@members.invalid</span> بگذارید.</p>
+        </x-admin.field>
+
+        <input type="hidden" name="email_verified" value="0">
+        <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" name="email_verified" value="1" @checked(old('email_verified', $user->hasVerifiedEmail())) class="mt-1 size-4 accent-cinnabar">
+            <span><b>حساب تأییدشده</b> <span class="text-xs text-muted">(@if($user->email_verified_at)تأیید در @jdate($user->email_verified_at)@else ایمیل هنوز تأیید نشده است@endif. با تأیید به دست مدیر، نام کاربر روی پیشنهادها و یادداشت‌های نگه‌داشته‌اش منتشر می‌شود.)</span></span>
+        </label>
+
         <x-admin.field label="نقش" for="role" error="role">
             <select name="role" id="role" required class="admin-field w-full">
                 @foreach(\App\Models\Role::options() as $key => $label)
@@ -58,6 +69,13 @@
                    placeholder="مثال: دانشگاه تهران، فرهنگستان زبان و ادب فارسی" class="admin-field w-full">
         </x-admin.field>
 
+        {{-- Never public (backlog item 74) --}}
+        @can('users.contact')
+            <x-admin.field label="شمارۀ تماس" for="phone" error="phone">
+                <input type="tel" name="phone" id="phone" value="{{ old('phone', $user->phone) }}" maxlength="40" dir="ltr" class="admin-field w-full">
+            </x-admin.field>
+        @endcan
+
         <label class="flex items-start gap-2 cursor-pointer">
             <input type="checkbox" name="is_verified_scholar" value="1" @checked($user->is_verified_scholar) class="mt-1 size-4 accent-cinnabar">
             <span><b>پژوهشگر تأییدشده</b> <span class="text-xs text-muted">(نشان تأیید علمی و اعتماد سامانه)</span></span>
@@ -65,6 +83,36 @@
 
         <x-admin.form-actions :cancel="route('admin.users.index')" />
     </form>
+</x-ui.card>
+
+{{-- The user's picture, as on their own account page (backlog item 66, step 14.673) --}}
+<x-ui.card class="max-w-2xl mt-5 space-y-3 text-[13px]" data-user-avatar>
+    <h2 class="rubric text-base">تصویر کاربر</h2>
+    <div class="flex items-center gap-3">
+        <x-ui.avatar :user="$user" size="xl" />
+        <p class="text-xs text-muted">
+            @switch($user->avatar_source)
+                @case('upload') تصویر بارگذاری‌شده. @break
+                @case('google') رونوشت تصویر حساب گوگل؛ با هر ورود با گوگل تازه می‌شود، مگر تصویری بارگذاری شود. @break
+                @default حرف نخست نام.
+            @endswitch
+            تصویر به‌شکل مربع از میانه برش داده و کوچک می‌شود.
+        </p>
+    </div>
+    <form action="{{ route('admin.users.avatar', $user) }}" method="POST" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2">
+        @csrf
+        <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp,image/gif" required class="flex-1 min-w-0 text-xs">
+        <x-ui.btn type="submit" variant="primary" size="sm">بارگذاری تصویر</x-ui.btn>
+    </form>
+    @error('avatar')<p class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
+    <p class="text-[11px] text-muted">JPG، PNG، WebP یا GIF، تا ۵ مگابایت.</p>
+    @if($user->avatar_path)
+        <form action="{{ route('admin.users.avatar.destroy', $user) }}" method="POST" onsubmit="return confirm('تصویر این کاربر برداشته شود؟')">
+            @csrf
+            @method('DELETE')
+            <x-ui.btn type="submit" variant="ghost" size="sm">برداشتن تصویر</x-ui.btn>
+        </form>
+    @endif
 </x-ui.card>
 
 {{-- The user's own exceptions to their role (backlog item 84) --}}
