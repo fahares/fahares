@@ -20,8 +20,9 @@
     {{-- Heading: the site-wide figures, or the researcher's card --}}
     <x-ui.card framed class="space-y-5 sm:p-8">
         @if($researcher)
-            <div class="flex items-center gap-4">
-                <x-ui.avatar :user="$researcher['user']" :name="$researcher['name']" size="2xl" class="!w-24 !h-24 sm:!w-32 sm:!h-32 !text-4xl sm:!text-5xl" />
+            {{-- the researcher's own page: the picture large, as on a cataloguer's page (step 14.676) --}}
+            <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-8 text-center sm:text-start">
+                <x-ui.avatar :user="$researcher['user']" :name="$researcher['name']" size="2xl" class="!w-52 !h-52 sm:!w-64 sm:!h-64 !text-7xl sm:!text-8xl shadow-sm" />
                 <div class="min-w-0">
                     <p class="text-xs text-muted"><a href="{{ route('contributions.index') }}" class="hover:text-cinnabar">{{ __(config('contributions.title')) }}</a></p>
                     <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed break-words">{{ $researcher['name'] }}</h1>

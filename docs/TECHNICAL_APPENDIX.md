@@ -18752,3 +18752,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۷۵: زمینۀ یکدست بی بافت
 - [app.css](../resources/css/app.css): متغیر `--paper-texture` در روز و شب برداشته شد و `.bg-parchment-pattern` فقط `background-color: var(--bg-page)` دارد. `--bg-page` همان ‎#FAF7F0‎ (روز) و ‎#171411‎ (شب) ماند. میانگین رنگ زمینه با بافت در تصویر صفحه ‎#F8F5ED‎ بود، پس زمینه اندکی روشن‌تر دیده می‌شود.
 - `public/images/paper/recycled.webp` و `recycled-night.webp` پاک شدند. [scripts/dev/paper-texture](../scripts/dev/paper-texture) برای ساختن دوبارۀ آن‌ها ماند.
+
+### گام ۱۴.۶۷۶: تصویر صفحۀ پژوهشگر و فهرست‌نگار
+- `contributions/index.blade.php` (کارت `$researcher`): `flex-col sm:flex-row`، تصویر `!w-52 sm:!w-64`. بزرگ‌تر از ۲۵۶ پیکسل سودی ندارد مگر `UserAvatar::SIZE` بالا رود و تصویرها دوباره ساخته شوند.
+- `catalogers/show.blade.php`: قاب `w-64 sm:w-80`، حرف نخست `text-8xl`.
