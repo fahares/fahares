@@ -277,7 +277,7 @@
             @if(! in_array($kind, ['note', 'feedback'], true) || $suggestion->rationale_citation)
                 <x-ui.card class="space-y-2" data-evidence>
                     <h3 class="text-xs font-bold text-muted">{{ $kind === 'note' ? 'توضیح پژوهشگر' : 'مستند و منبع پژوهشگر' }}</h3>
-                    <div class="whitespace-pre-line leading-7 text-ink border-s-[3px] border-gold ps-3">{{ $suggestion->rationale_citation ?: '— مستندی ذکر نشده است —' }}</div>
+                    <div class="whitespace-pre-line leading-7 text-ink border-s-[3px] border-gold ps-3">{{ $suggestion->groundsShown() ?: '— مستندی ذکر نشده است —' }}</div>
                 </x-ui.card>
             @endif
 

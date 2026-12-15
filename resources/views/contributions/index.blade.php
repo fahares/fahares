@@ -21,7 +21,7 @@
     <x-ui.card framed class="space-y-5 sm:p-8">
         @if($researcher)
             <div class="flex items-center gap-4">
-                <x-ui.avatar :user="$researcher['user']" :name="$researcher['name']" size="xl" class="!w-16 !h-16 sm:!w-24 sm:!h-24 !text-2xl sm:!text-4xl" />
+                <x-ui.avatar :user="$researcher['user']" :name="$researcher['name']" size="2xl" class="!w-24 !h-24 sm:!w-32 sm:!h-32 !text-4xl sm:!text-5xl" />
                 <div class="min-w-0">
                     <p class="text-xs text-muted"><a href="{{ route('contributions.index') }}" class="hover:text-cinnabar">{{ __(config('contributions.title')) }}</a></p>
                     <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed break-words">{{ $researcher['name'] }}</h1>
@@ -58,13 +58,14 @@
     {{-- Thanks: the researchers shown by name --}}
     @if($researchers->isNotEmpty())
         <x-ui.section title="{{ __('با سپاس از') }}">
-            <ul class="flex flex-wrap gap-2 m-0 p-0 list-none">
+            {{-- each researcher as a large picture with the name under it (step 14.672) --}}
+            <ul class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-x-4 gap-y-6 m-0 p-0 list-none">
                 @foreach($researchers as $r)
                     <li>
-                        <a href="{{ route('contributors.show', $r['user']) }}" class="inline-flex items-center gap-2 ps-1 pe-3 py-1 rounded-full border border-line bg-surface hover:border-cinnabar hover:text-cinnabar transition text-xs sm:text-sm text-ink">
-                            <x-ui.avatar :user="$r['user']" :name="$r['name']" size="md" />
-                            <span class="font-bold">{{ $r['name'] }}</span>
-                            <span class="text-muted tabular-nums">{{ Num::num($r['count']) }}</span>
+                        <a href="{{ route('contributors.show', $r['user']) }}" class="group grid justify-items-center content-start gap-1.5 text-center">
+                            <x-ui.avatar :user="$r['user']" :name="$r['name']" size="2xl" class="!w-20 !h-20 sm:!w-28 sm:!h-28 !text-3xl sm:!text-4xl ring-1 ring-line group-hover:ring-2 group-hover:ring-cinnabar transition" />
+                            <span class="text-xs sm:text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition break-words">{{ $r['name'] }}</span>
+                            <span class="text-[11px] text-muted tabular-nums">{{ trans_choice(':count اصلاح', $r['count'], ['count' => Num::num($r['count'])]) }}</span>
                         </a>
                     </li>
                 @endforeach
@@ -135,8 +136,8 @@
             @endif
             <article class="bg-surface p-4 sm:p-5 rounded-sm border border-line space-y-2.5 text-xs sm:text-sm" data-contribution="{{ $s->id }}">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <x-ui.avatar :user="$c['user']" :name="$c['name']" :kind="$c['kind']" size="md" />
+                    <div class="flex items-center gap-3 min-w-0">
+                        <x-ui.avatar :user="$c['user']" :name="$c['name']" :kind="$c['kind']" size="lg" />
                         @if($c['url'] && ! $researcher)
                             <a href="{{ $c['url'] }}" class="font-bold text-ink hover:text-cinnabar truncate">{{ $c['name'] }}</a>
                         @else

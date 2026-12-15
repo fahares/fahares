@@ -20,7 +20,7 @@ class SuggestionSubmitted extends SuggestionNotification
             $this->placeLine(),
             $s->kind === 'field' ? 'مقدار فعلی: ' . self::short($s->current_value, 200) : null,
             'پیشنهاد: ' . self::short($s->suggested_value),
-            $s->rationale_citation ? 'مستند: ' . self::short($s->rationale_citation) : null,
+            $s->rationale_citation ? 'مستند: ' . self::short($s->groundsShown()) : null,
             'پیشنهاددهنده: ' . ($s->guest_name ?: 'مهمان'),
         ]));
     }

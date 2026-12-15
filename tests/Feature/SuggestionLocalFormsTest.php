@@ -381,7 +381,7 @@ class SuggestionLocalFormsTest extends TestCase
         \App\Support\Locales::in('ar', function () {
             $this->assertSame(__('غلط تایپی یا املایی است'), FieldSuggestion::groundsIn('غلط تایپی یا املایی است'));
             $this->assertNotSame('غلط تایپی یا املایی است', FieldSuggestion::groundsIn('غلط تایپی یا املایی است'));
-            $this->assertSame(__('دلیل یا منبع دیگر') . ': برگ ۳', FieldSuggestion::groundsIn('دلیل یا منبع دیگر: برگ ۳'));
+            $this->assertSame('برگ ۳', FieldSuggestion::groundsIn('دلیل یا منبع دیگر: برگ ۳'));
         });
     }
 }

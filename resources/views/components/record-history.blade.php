@@ -7,13 +7,13 @@
 @if($history->isNotEmpty())
 {{-- data-edit-refresh: the edit mode puts it back in place after an edit, the placeholder below when empty (step 14.466) --}}
 <x-ui.section id="correction-history" title="{{ __('تاریخچۀ اصلاحات') }}" :count="$history->count()" x-data="{ all: false }" data-edit-refresh="history">
-    <ol class="space-y-2.5 text-sm leading-7">
+    <ol class="space-y-4 text-sm leading-7">
         @foreach($history as $i => $item)
             @php $c = $item['contributor']; @endphp
-            <li class="flex items-start gap-2.5" data-history="{{ $item['suggestion']?->id ?? $item['key'] }}"
+            <li class="flex items-start gap-3" data-history="{{ $item['suggestion']?->id ?? $item['key'] }}"
                 @if($i >= $shown) x-show="all" style="display: none" @endif>
                 @php $machine = $c['kind'] === 'machine'; @endphp
-                <x-ui.avatar :user="$c['user']" :name="$machine ? null : $c['name']" :kind="$machine ? null : $c['kind']" size="sm" />
+                <x-ui.avatar :user="$c['user']" :name="$machine ? null : $c['name']" :kind="$machine ? null : $c['kind']" size="lg" />
                 @php
                     // one sentence without stray spaces between its parts: the name, then the change read from this record's side
                     $link = fn (string $label, ?string $url, string $class) => $url

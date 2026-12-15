@@ -100,7 +100,7 @@
                     @foreach($item['answers'] as $a){{ $loop->first ? '' : '؛ ' }}{{ \App\Support\Fa::num($a['count']) }} نفر «{{ $a['label'] }}» (وزن {{ \App\Support\Fa::num($a['weight']) }})@endforeach
                     @foreach($item['answers'] as $a)
                         @foreach($a['opinions'] as $o)
-                            @if($o->rationale_citation)<span class="block text-muted">{{ $o->user?->name }}: {{ \Illuminate\Support\Str::limit($o->rationale_citation, 200) }}</span>@endif
+                            @if($o->rationale_citation)<span class="block text-muted">{{ $o->user?->name }}: {{ \Illuminate\Support\Str::limit(\App\Models\FieldSuggestion::groundsIn($o->rationale_citation), 200) }}</span>@endif
                         @endforeach
                     @endforeach
                 </div>

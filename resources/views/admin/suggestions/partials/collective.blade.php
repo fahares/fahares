@@ -28,7 +28,7 @@
                                     <a href="{{ route('admin.suggestions.show', $opinion) }}" class="font-bold {{ $opinion->id === $suggestion->id ? 'text-cinnabar' : 'text-ink hover:text-cinnabar' }}">{{ $opinion->user?->name ?? $opinion->guest_name }}</a>
                                     @if($opinion->user?->is_verified_scholar)<span class="text-emerald-700 dark:text-emerald-300">· پژوهشگر تأییدشده</span>@endif
                                     @if(($answer['weights'][$opinion->id] ?? 1) > 1)<span class="text-muted tabular-nums" data-opinion-weight>· وزن {{ \App\Support\Fa::num($answer['weights'][$opinion->id]) }}</span>@endif
-                                    @if($opinion->rationale_citation)<span class="block text-muted leading-6 break-words">{{ \Illuminate\Support\Str::limit($opinion->rationale_citation, 240) }}</span>@endif
+                                    @if($opinion->rationale_citation)<span class="block text-muted leading-6 break-words">{{ \Illuminate\Support\Str::limit(\App\Models\FieldSuggestion::groundsIn($opinion->rationale_citation), 240) }}</span>@endif
                                 </span>
                             </li>
                         @endforeach

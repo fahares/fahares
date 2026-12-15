@@ -165,7 +165,7 @@
                         @foreach($item['answers'] as $a)
                             @foreach($a['opinions'] as $o)
                                 <span class="block text-muted">
-                                    {{ $o->user?->name ?? $o->guest_name }}: {{ $a['label'] }}@if($o->rationale_citation) — {{ \Illuminate\Support\Str::limit($o->rationale_citation, 200) }}@endif
+                                    {{ $o->user?->name ?? $o->guest_name }}: {{ $a['label'] }}@if($o->rationale_citation) — {{ \Illuminate\Support\Str::limit(\App\Models\FieldSuggestion::groundsIn($o->rationale_citation), 200) }}@endif
                                     {{-- another page is a change of its own: it is applied from its suggestion's page --}}
                                     @if(str_starts_with($a['answer'], 'page:'))
                                         <a href="{{ route('admin.suggestions.show', $o) }}" class="text-cinnabar font-bold hover:underline">بررسی جابه‌جایی</a>

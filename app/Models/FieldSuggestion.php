@@ -21,6 +21,9 @@ class FieldSuggestion extends Model
         'دلیل یا منبع دیگر',
     ];
 
+    /** The ground that is only a heading for the submitter's own words: shown without it (groundsIn) */
+    public const OTHER_GROUND = 'دلیل یا منبع دیگر';
+
     protected $guarded = ['id'];
 
     /** Standings of an approved field suggestion; see the add_opinions migration. */
@@ -96,7 +99,8 @@ class FieldSuggestion extends Model
      * The grounds of a suggestion as a page of this language shows them (step 14.660). A ground chosen in the form
      * is stored as its Persian label in front of the submitter's own words («label: detail», see
      * <x-suggest.desk> and SuggestionEditForm::basis); only that label is said in the page's language, the
-     * submitter's words stay as written.
+     * submitter's words stay as written. «دلیل یا منبع دیگر» says nothing the words after it do not, so with words
+     * after it only the words are shown (step 14.672).
      */
     public function groundsShown(): ?string
     {
@@ -114,7 +118,9 @@ class FieldSuggestion extends Model
                 return __($label);
             }
             if (str_starts_with($citation, $label . ': ')) {
-                return __($label) . ': ' . mb_substr($citation, mb_strlen($label) + 2);
+                $words = trim(mb_substr($citation, mb_strlen($label) + 2));
+
+                return $label === self::OTHER_GROUND ? $words : __($label) . ': ' . $words;
             }
         }
 
