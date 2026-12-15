@@ -18733,10 +18733,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اسکریپت tinker با `scripts/dev/prod-run task-management`: `User::findOrFail(184)` اگر ایمیل هنوز `alaki@gmail.com` بود، `forceFill(['email' => 'hafezian@members.invalid', 'email_verified_at' => now(), 'is_verified_scholar' => true])`، سپس `HeldCredit::release()`: دو `field_suggestions` (۸۷۹ و ۸۸۰) `credit_name` گرفتند.
 - وارسی: قفل آزاد، `/tmp` کانتینر پاک، هیچ حسابی با `alaki@gmail.com` نمانده است.
 
-### گام ۱۴.۶۷۳: ویرایش کاربر در پنل
-- مسیرهای `admin.users.avatar` (POST) و `admin.users.avatar.destroy` (DELETE) با `can:users.manage`، به `UserAvatar::upload` و `UserAvatar::remove`. `AuditLog` مسیر پیشین و تازۀ تصویر را نگه می‌دارد.
-- در `Admin\UserController::update`، `email` با `sometimes|required|email|unique` پذیرفته می‌شود. `email_verified` با یک input پنهان `0` همیشه از فرم می‌رسد. درخواستی که این فیلد را ندارد، `email_verified_at` را دست نمی‌زند. گذار به تأییدشده `HeldCredit::release` را صدا می‌زند. `phone` فقط با `users.contact`، با `Phone::rule()` و `Phone::normalize()`.
-- `tests/Feature/Admin/AdminUserEditTest.php`.
 ### گام ۱۴.۶۷۲: اندازۀ تصویرها، یادداشت پژوهشی، «دلیل یا منبع دیگر»
 - `x-ui.avatar`: مربع (`rounded-sm` به‌جای `rounded-full`، به خواست کاربر) و اندازۀ تازۀ `2xl` (۱۲۸ پیکسل)؛ `width`/`height` تصویر ۱۲۸. تصویر کاربران ۲۵۶ پیکسل ذخیره می‌شود (`UserAvatar::SIZE`)، پس تا ۱۲۸ پیکسل در صفحۀ دوبرابر هم تیز است.
 - `contributions/index.blade.php`: «با سپاس از» جدول `grid-cols-3 sm:grid-cols-4 md:grid-cols-6`، تصویر `2xl` با `!w-20 sm:!w-28`، نام و `trans_choice(':count اصلاح', …)` زیر آن (کلید عربی تازه). تصویر هر اصلاح `md` → `lg`، کارت پژوهشگر تا `sm:!w-32`.
@@ -18744,3 +18740,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `suggest/notes.blade.php`: کارگزار با `Contributions::contributor($n)` (نام، پیوند، نوع) مانند تاریخچه؛ سطر نام و «:»، سپس `div.flow-root` با تصویر `float-start` و متن. `data-note` روی هر `li`. کلید `افزودۀ :name` از `lang/ar.json` برداشته شد. `AppServiceProvider` یادداشت‌ها را با `with('user')` می‌خواند.
 - `FieldSuggestion::OTHER_GROUND` و `groundsIn()`: «دلیل یا منبع دیگر: X» → «X». پنل (`suggestions/show`، `partials/collective`، `person-reviews`، `catalog_references`) و `SuggestionSubmitted` هم از `groundsIn`/`groundsShown` می‌گذرند. ویرایش پیشنهاد (`SuggestionEditForm::basis`) متن ذخیره‌شده را می‌خواند و تغییری نکرد.
 - آزمون: `SuggestionLocalFormsTest::test_the_ground_of_a_suggestion_is_said_in_the_language_of_the_page`.
+
+### گام ۱۴.۶۷۳: ویرایش کاربر در پنل
+- مسیرهای `admin.users.avatar` (POST) و `admin.users.avatar.destroy` (DELETE) با `can:users.manage`، به `UserAvatar::upload` و `UserAvatar::remove`. `AuditLog` مسیر پیشین و تازۀ تصویر را نگه می‌دارد.
+- در `Admin\UserController::update`، `email` با `sometimes|required|email|unique` پذیرفته می‌شود. `email_verified` با یک input پنهان `0` همیشه از فرم می‌رسد. درخواستی که این فیلد را ندارد، `email_verified_at` را دست نمی‌زند. گذار به تأییدشده `HeldCredit::release` را صدا می‌زند. `phone` فقط با `users.contact`، با `Phone::rule()` و `Phone::normalize()`.
+- `tests/Feature/Admin/AdminUserEditTest.php`.
