@@ -135,6 +135,10 @@ A push to `main` deploys to production (Coolify) and runs the migrations, so pus
   into `main`, runs the full suite once on the merged result (unless `--tested` finds that code already tested), and
   pushes once, when the user asks for a release. After the push it marks each one
   `scripts/dev/release-queue done <branch> <release-commit>` (or `drop <branch> "why"`).
+  A batch that changes only styles, templates, interface strings, images or docs (`resources/css/`,
+  `resources/views/`, `lang/*.json`, `public/images/`, `docs/`, `scripts/dev/`, top-level `*.md`) is released without
+  the suite (the user's decision, 24 Azar 1405), and a working session need not run it for such a change either; PHP,
+  JavaScript, migrations, routes and config still need it.
   Only one session releases at a time: if a task-management session of another account is active, agree with the user
   which one releases.
 - When a session needs its code on production soon (for example to run a data command), it says so in its
