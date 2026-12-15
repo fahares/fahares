@@ -18745,3 +18745,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - مسیرهای `admin.users.avatar` (POST) و `admin.users.avatar.destroy` (DELETE) با `can:users.manage`، به `UserAvatar::upload` و `UserAvatar::remove`. `AuditLog` مسیر پیشین و تازۀ تصویر را نگه می‌دارد.
 - در `Admin\UserController::update`، `email` با `sometimes|required|email|unique` پذیرفته می‌شود. `email_verified` با یک input پنهان `0` همیشه از فرم می‌رسد. درخواستی که این فیلد را ندارد، `email_verified_at` را دست نمی‌زند. گذار به تأییدشده `HeldCredit::release` را صدا می‌زند. `phone` فقط با `users.contact`، با `Phone::rule()` و `Phone::normalize()`.
 - `tests/Feature/Admin/AdminUserEditTest.php`.
+
+### گام ۱۴.۶۷۴: یادداشت پژوهشی دوستونی
+- `suggest/notes.blade.php`: `li` با `flex items-start gap-3 sm:gap-4`؛ `x-ui.avatar` با `!w-16 sm:!w-24` (به‌جای `float-start` و `flow-root`)، سپس `div.min-w-0.flex-1` با سطر نام و «:»، متن، تاریخ و یادداشت داور.
