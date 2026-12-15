@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The site's paper background (step 14.581): tileable recycled-paper overlays, drawn procedurally.
+"""The site's paper background of step 14.581 (taken off the site in step 14.675): tileable recycled-paper overlays, drawn procedurally.
 
 Each tile is a transparent WebP of pulp blotches, grain, short faint fibres and specks, laid over the
 page colour (--bg-page) by the body's background. The texture's strength is baked into the alpha.

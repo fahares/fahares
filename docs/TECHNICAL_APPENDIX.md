@@ -18748,3 +18748,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۶۷۴: یادداشت پژوهشی دوستونی
 - `suggest/notes.blade.php`: `li` با `flex items-start gap-3 sm:gap-4`؛ `x-ui.avatar` با `!w-16 sm:!w-24` (به‌جای `float-start` و `flow-root`)، سپس `div.min-w-0.flex-1` با سطر نام و «:»، متن، تاریخ و یادداشت داور.
+
+### گام ۱۴.۶۷۵: زمینۀ یکدست بی بافت
+- [app.css](../resources/css/app.css): متغیر `--paper-texture` در روز و شب برداشته شد و `.bg-parchment-pattern` فقط `background-color: var(--bg-page)` دارد. `--bg-page` همان ‎#FAF7F0‎ (روز) و ‎#171411‎ (شب) ماند. میانگین رنگ زمینه با بافت در تصویر صفحه ‎#F8F5ED‎ بود، پس زمینه اندکی روشن‌تر دیده می‌شود.
+- `public/images/paper/recycled.webp` و `recycled-night.webp` پاک شدند. [scripts/dev/paper-texture](../scripts/dev/paper-texture) برای ساختن دوبارۀ آن‌ها ماند.
