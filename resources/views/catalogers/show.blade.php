@@ -20,12 +20,12 @@
     </nav>
 
     <header class="text-center grid justify-items-center gap-2 pb-6">
-        <div class="w-32 sm:w-36 aspect-[4/5] rounded-t-full rounded-b-sm border border-gold p-1 bg-surface mb-2">
+        <div class="w-44 sm:w-56 aspect-[4/5] rounded-t-full rounded-b-sm border border-gold p-1 bg-surface mb-2">
             <div class="w-full h-full rounded-t-full rounded-b-[2px] overflow-hidden bg-paper grid place-items-center">
                 @if($cataloger->avatar_url)
                     <img src="{{ $cataloger->avatar_url }}" alt="{{ $cataloger->name }}" class="w-full h-full object-cover sepia-[.85] contrast-[1.05]">
                 @else
-                    <span class="font-naskh text-5xl text-muted">{{ mb_substr($cataloger->name, 0, 1) }}</span>
+                    <span class="font-naskh text-7xl text-muted">{{ mb_substr($cataloger->name, 0, 1) }}</span>
                 @endif
             </div>
         </div>

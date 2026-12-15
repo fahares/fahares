@@ -30,10 +30,19 @@
         @continue($group->isEmpty())
         <section class="space-y-3">
             <h3 class="text-xs font-bold text-muted">{{ $definition['label'] }}</h3>
-            <ul class="space-y-4 text-sm">
+            <ul class="space-y-6 text-sm">
                 @foreach($group as $n)
-                    @php $p = $n->payload ?? []; @endphp
-                    <li class="space-y-1.5">
+                    @php
+                        $p = $n->payload ?? [];
+                        $c = \App\Suggestions\Contributions::contributor($n);
+                        $who = $c['url'] ? '<a href="' . e($c['url']) . '" class="hover:text-cinnabar">' . e($c['name']) . '</a>' : e($c['name']);
+                    @endphp
+                    {{-- the researcher's name above, as the one who says it, and the picture beside the first lines of the text (step 14.672) --}}
+                    <li class="space-y-1.5" data-note="{{ $n->id }}">
+                        <p class="m-0 font-bold text-ink">{!! $who !!}:</p>
+                        <div class="flow-root">
+                        <x-ui.avatar :user="$c['user']" :name="$c['name']" :kind="$c['kind'] === 'machine' ? null : $c['kind']" size="2xl" class="float-start me-4 mb-2 !w-20 !h-20 sm:!w-24 sm:!h-24 !text-3xl sm:!text-4xl" />
+                        <div class="space-y-1.5">
                         @switch($key)
                             @case('observation')
                                 <p class="text-ink leading-relaxed whitespace-pre-line break-words">{{ $p['text'] ?? '' }}</p>
@@ -58,12 +67,14 @@
                                 <p class="text-ink leading-relaxed">@if(! empty($p['author'])){{ $p['author'] }}، @endif<strong>{{ $p['title'] ?? '' }}</strong>@if($tail)، {{ implode('، ', $tail) }}@endif {!! $link($p['url'] ?? null) !!}</p>
                                 @if(! empty($p['text']))<p class="text-xs text-ink/80 leading-relaxed whitespace-pre-line break-words">{{ $p['text'] }}</p>@endif
                         @endswitch
-                        <p class="text-[11px] text-muted">
-                            {!! __('افزودۀ :name', ['name' => '<strong class="text-ink">' . e($n->credit_name ?: __('یکی از پژوهشگران')) . '</strong>']) !!}@if($n->reviewed_at) · @jdate($n->reviewed_at, 'long')@endif
-                        </p>
+                        @if($n->reviewed_at)
+                            <p class="text-[11px] text-muted"><time datetime="{{ $n->reviewed_at->toIso8601String() }}">@jdate($n->reviewed_at, 'long')</time></p>
+                        @endif
                         @if($n->public_note)
                             <p class="text-xs text-ink/80 whitespace-pre-line"><span class="font-bold text-muted">{{ __('یادداشت داور:') }}</span> {{ $n->public_note }}</p>
                         @endif
+                        </div>
+                        </div>
                     </li>
                 @endforeach
             </ul>

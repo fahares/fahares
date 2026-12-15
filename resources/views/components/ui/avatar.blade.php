@@ -3,7 +3,7 @@
     'user' => null,
     // The name the initial is taken from, when it differs from the account name (credit_name)
     'name' => null,
-    // sm 24px, md 32px, lg 48px, xl 96px
+    // sm 24px, md 32px, lg 48px, xl 96px, 2xl 128px
     'size' => 'md',
     // «staff»: the seal of «ویراستار فهارس» instead of a person
     'kind' => null,
@@ -13,6 +13,7 @@
         'sm' => 'w-6 h-6 text-[11px]',
         'lg' => 'w-12 h-12 text-lg',
         'xl' => 'w-24 h-24 text-4xl',
+        '2xl' => 'w-32 h-32 text-5xl',
         default => 'w-8 h-8 text-sm',
     };
     $name = trim((string) ($name ?? $user?->name));
@@ -27,11 +28,11 @@
         'bg-ink/10 text-ink',
     ];
     $tone = $tones[($user?->id ?? 0) % count($tones)];
-    $base = 'inline-flex items-center justify-center shrink-0 rounded-full overflow-hidden font-bold leading-none select-none';
+    $base = 'inline-flex items-center justify-center shrink-0 rounded-sm overflow-hidden font-bold leading-none select-none';
 @endphp
-{{-- A user's picture (backlog item 66): the uploaded or Google copy, or the initial of the name on a colour --}}
+{{-- A user's picture (backlog item 66), square since step 14.672: the uploaded or Google copy, or the initial of the name on a colour --}}
 @if($user?->avatar_url)
-    <img src="{{ $user->avatar_url }}" alt="" loading="lazy" width="96" height="96" {{ $attributes->class([$base, $box, 'object-cover border border-line']) }}>
+    <img src="{{ $user->avatar_url }}" alt="" loading="lazy" width="128" height="128" {{ $attributes->class([$base, $box, 'object-cover border border-line']) }}>
 @elseif($user && $initial !== '')
     <span aria-hidden="true" {{ $attributes->class([$base, $box, $tone]) }}>{{ $initial }}</span>
 @elseif($kind === 'staff')
