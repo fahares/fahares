@@ -18756,3 +18756,5 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۷۶: تصویر صفحۀ پژوهشگر و فهرست‌نگار
 - `contributions/index.blade.php` (کارت `$researcher`): `flex-col sm:flex-row`، تصویر `!w-52 sm:!w-64`. بزرگ‌تر از ۲۵۶ پیکسل سودی ندارد مگر `UserAvatar::SIZE` بالا رود و تصویرها دوباره ساخته شوند.
 - `catalogers/show.blade.php`: قاب `w-64 sm:w-80`، حرف نخست `text-8xl`.
+- `manuscripts/show.blade.php`: کارت فهرست‌نگار `w-24 h-32`.
+- `Library::logoMaxHeight()`: سقف `logo_height` به‌جای نیمِ آن. `x-library-logo`: سقف پهنا `logo_width` به‌جای نیمِ آن؛ `lg` ‏`['p-4', 256, 480]`، `band` ‏`['flex w-full px-2 py-4', 240, 280]`. `LibraryLogoTest::test_a_logo_is_never_drawn_beyond_its_pixel_size`.

@@ -193,17 +193,18 @@ class LibraryLogoTest extends TestCase
         $this->assertNull($library->fresh()->logo_width);
     }
 
-    public function test_a_logo_is_never_drawn_beyond_half_its_pixel_size()
+    public function test_a_logo_is_never_drawn_beyond_its_pixel_size()
     {
         $library = $this->library();
         $library->storeLogo($this->widePng());
 
-        // 400×100 at most 50px high: 200px wide in the card band, though the band would allow 128px height
-        $this->assertSame(50, $library->logoMaxHeight(128));
-        $this->assertStringContainsString('style="width: 200px; max-width: 100%; height: auto"', view('components.library-logo', ['library' => $library, 'size' => 'band'])->render());
+        // 400×100 at most 100px high; in the card band as wide as the band allows (280px)
+        $this->assertSame(100, $library->logoMaxHeight(240));
+        $this->assertSame(240, Library::make()->logoMaxHeight(240));
+        $this->assertStringContainsString('style="width: 280px; max-width: 100%; height: auto"', view('components.library-logo', ['library' => $library, 'size' => 'band'])->render());
 
         $work = Work::create(['primary_title' => 'اثر آزمایشی نوار نشان', 'clean_title' => 'اثر آزمایشی نوار نشان', 'slug' => 'work-band-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
         $manuscript = Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'library' => $library->name, 'city' => $library->city, 'sequence_number' => 1, 'volume_number' => 1, 'page_start' => 1]);
-        $this->get(route('manuscripts.show', $manuscript))->assertOk()->assertSee('flex w-full px-4 py-5', false);
+        $this->get(route('manuscripts.show', $manuscript))->assertOk()->assertSee('flex w-full px-2 py-4', false);
     }
 }

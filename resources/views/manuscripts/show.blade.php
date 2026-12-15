@@ -337,11 +337,11 @@
                         }
                     @endphp
                     <a href="{{ route('catalogers.show', $cataloger) }}" class="flex items-center gap-3 pt-3 border-t border-line group">
-                        <span class="w-16 h-20 shrink-0 rounded-t-full overflow-hidden border border-gold bg-paper grid place-items-center">
+                        <span class="w-24 h-32 shrink-0 rounded-t-full overflow-hidden border border-gold bg-paper grid place-items-center">
                             @if($cataloger->avatar_url)
                                 <img src="{{ $cataloger->avatar_url }}" alt="" class="w-full h-full object-cover sepia-[.85]">
                             @else
-                                <span class="font-naskh text-2xl text-muted">{{ mb_substr($cataloger->name, 0, 1) }}</span>
+                                <span class="font-naskh text-4xl text-muted">{{ mb_substr($cataloger->name, 0, 1) }}</span>
                             @endif
                         </span>
                         <span class="min-w-0">

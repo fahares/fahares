@@ -63,12 +63,13 @@ class Library extends Model
     }
 
     /**
-     * Largest CSS height (px) the logo can take and stay sharp on a 2× screen, capped at $want;
-     * $want when the file's size is unknown.
+     * Largest CSS height (px) the logo can take without being enlarged beyond its file, capped at $want;
+     * $want when the file's size is unknown. Until step 14.676 it was half the file, sharp on a 2× screen,
+     * which kept most logos small; the user asked for them large.
      */
     public function logoMaxHeight(int $want): int
     {
-        return $this->logo_height ? min($want, intdiv($this->logo_height, 2)) : $want;
+        return $this->logo_height ? min($want, $this->logo_height) : $want;
     }
 
     public function removeLogo(): void
