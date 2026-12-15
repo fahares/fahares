@@ -125,6 +125,9 @@ class DeskToolsTest extends TestCase
         $page->assertSee(route('compare', ['ms' => "{$a->id},{$b->id},{$c->id}"]), false);
         $this->get(route('compare'))->assertOk()->assertSee('نسخه‌ای برای مقایسه برگزیده نشده است');
 
+        $this->assertTrue(str_contains($page->getContent(), 'مقایسۀ نسخه‌های یک اثر'));
+        // the copy's page gives the button to a guest as well as to a member (step 14.670)
+        $this->get(route('manuscripts.show', $a))->assertOk()->assertSee('data-compare-button', false)->assertSee(route('compare', ['ms' => $a->id]), false);
         $this->actingAs($this->user())->get(route('manuscripts.show', $a))->assertOk()->assertSee(route('compare', ['ms' => $a->id]), false);
     }
 }

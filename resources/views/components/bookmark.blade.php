@@ -39,6 +39,7 @@
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/></svg>
         <span>{{ __('نشان بگذار') }}</span>
     </a>
+    @if($type === 'manuscript')<x-compare-button :manuscript="$record" />@endif
     @if(in_array($type, \App\Models\ReadingItem::TYPES, true))
         <x-text-notes :record="$record" :page="$page" :type="$type" />
     @endif
@@ -137,14 +138,7 @@
                 </div>
             </span>
         @endif
-        @if($type === 'manuscript')
-            <a href="{{ route('compare', ['ms' => $record->getKey()]) }}" data-compare-button
-               class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition"
-               title="{{ __('مقایسۀ این نسخه با نسخه‌های دیگر همین اثر، در ستون‌ها') }}">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 4v16M15 4v16M4 4h16v16H4z"/></svg>
-                <span>{{ __('مقایسه') }}</span>
-            </a>
-        @endif
+        @if($type === 'manuscript')<x-compare-button :manuscript="$record" />@endif
         @if($followType)
             <button type="button" @click="follow()" :aria-pressed="following.toString()" data-follow-button
                     class="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-xs transition"

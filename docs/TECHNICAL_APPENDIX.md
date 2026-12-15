@@ -18726,3 +18726,5 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۶۷۰: عنوان صفحۀ مقایسه
 - `resources/views/compare.blade.php`: `@section('title')` و `<h1>` کلید `__('مقایسۀ نسخه‌های یک اثر')` را به‌جای `__('مقایسۀ نسخه‌ها')` به کار می‌برند. کلید کهنه در `lang/ar.json` با کلید تازه جایگزین شد.
+- دکمۀ «مقایسه» به کامپوننت `x-compare-button` رفت و `x-bookmark` آن را در هر دو شاخه نشان می‌دهد: مهمان (`$type && ! $user`) و عضو.
+- `DeskToolsTest::test_copies_are_compared_side_by_side`: `data-compare-button` در صفحۀ نسخه برای مهمان، و عنوان تازه در صفحۀ مقایسه.
