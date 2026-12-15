@@ -18728,3 +18728,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `resources/views/compare.blade.php`: `@section('title')` و `<h1>` کلید `__('مقایسۀ نسخه‌های یک اثر')` را به‌جای `__('مقایسۀ نسخه‌ها')` به کار می‌برند. کلید کهنه در `lang/ar.json` با کلید تازه جایگزین شد.
 - دکمۀ «مقایسه» به کامپوننت `x-compare-button` رفت و `x-bookmark` آن را در هر دو شاخه نشان می‌دهد: مهمان (`$type && ! $user`) و عضو.
 - `DeskToolsTest::test_copies_are_compared_side_by_side`: `data-compare-button` در صفحۀ نسخه برای مهمان، و عنوان تازه در صفحۀ مقایسه.
+
+### گام ۱۴.۶۷۱: عضو بی‌ایمیل (حساب ۱۸۴)
+- اسکریپت tinker با `scripts/dev/prod-run task-management`: `User::findOrFail(184)` اگر ایمیل هنوز `alaki@gmail.com` بود، `forceFill(['email' => 'hafezian@members.invalid', 'email_verified_at' => now(), 'is_verified_scholar' => true])`، سپس `HeldCredit::release()`: دو `field_suggestions` (۸۷۹ و ۸۸۰) `credit_name` گرفتند.
+- وارسی: قفل آزاد، `/tmp` کانتینر پاک، هیچ حسابی با `alaki@gmail.com` نمانده است.
+
