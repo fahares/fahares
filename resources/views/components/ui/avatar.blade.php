@@ -28,9 +28,9 @@
         'bg-ink/10 text-ink',
     ];
     $tone = $tones[($user?->id ?? 0) % count($tones)];
-    $base = 'inline-flex items-center justify-center shrink-0 rounded-full overflow-hidden font-bold leading-none select-none';
+    $base = 'inline-flex items-center justify-center shrink-0 rounded-sm overflow-hidden font-bold leading-none select-none';
 @endphp
-{{-- A user's picture (backlog item 66): the uploaded or Google copy, or the initial of the name on a colour --}}
+{{-- A user's picture (backlog item 66), square since step 14.672: the uploaded or Google copy, or the initial of the name on a colour --}}
 @if($user?->avatar_url)
     <img src="{{ $user->avatar_url }}" alt="" loading="lazy" width="128" height="128" {{ $attributes->class([$base, $box, 'object-cover border border-line']) }}>
 @elseif($user && $initial !== '')
