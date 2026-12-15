@@ -18723,3 +18723,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`SuggestionController`:** قول‌های پذیرفته برای این فیلدها هم به تفکیک زبان (`isName || isTranslation`). نگهبان پیش از `approve`: زبان پیشنهاد غیر پیش‌فرض، `isTranslation`، `applies` نادرست، و `current_value` پیشنهاد با متن کنونی رکورد برابر نیست → `InvalidArgumentException`.
 - **پنل:** `field-approve.blade.php` شاخۀ `$isText`: عنوان «این متن در صفحۀ عربی ترجمه دارد»، بی راهنمای همانندی و پیش‌نویس، پیش‌فرض «فقط»، `textarea` هشت‌سطری برای متن دیگر، `data-translation-hint`. شاخۀ نام‌ها دست نخورد.
 - **تست:** `SuggestionOnTranslationTest` (۹ آزمون).
+
+### گام ۱۴.۶۷۰: عنوان صفحۀ مقایسه
+- `resources/views/compare.blade.php`: `@section('title')` و `<h1>` کلید `__('مقایسۀ نسخه‌های یک اثر')` را به‌جای `__('مقایسۀ نسخه‌ها')` به کار می‌برند. کلید کهنه در `lang/ar.json` با کلید تازه جایگزین شد.

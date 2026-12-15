@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('مقایسۀ نسخه‌ها') . ($copies->first()?->work ? ': ' . $copies->first()->work->primary_title : '') . ' | ' . __('فهارس'))
+@section('title', __('مقایسۀ نسخه‌های یک اثر') . ($copies->first()?->work ? ': ' . $copies->first()->work->primary_title : '') . ' | ' . __('فهارس'))
 @section('robots', 'noindex, follow')
 
 @section('content')
@@ -43,7 +43,7 @@
         },
      }">
     <header class="space-y-1">
-        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">{{ __('مقایسۀ نسخه‌ها') }}</h1>
+        <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink">{{ __('مقایسۀ نسخه‌های یک اثر') }}</h1>
         <p class="text-xs text-muted">
             {{ __('دو تا :max نسخه در ستون‌ها. ردیف‌هایی که نسخه‌ها در آن جدا می‌شوند نشان خورده‌اند، و در آغاز و انجام، واژه‌هایی که در ستون پایه نیستند. ستون نخست پایه است؛ پایه را از سر هر ستون می‌توان دیگر کرد.', ['max' => Num::num($max)]) }}
         </p>
