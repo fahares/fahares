@@ -566,6 +566,15 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([['storey', 2, 219]], $viewer('استوری 219/2'));
         $this->assertSame([], $viewer('استوری 119/2'));
         $this->assertSame([], $viewer('استوری 359/2'));
+        // step 14.681: Aghaz-nameh, page/volume; its vol. 3 scan lacks pp. 726-727 and 750-751, vol. 4 pp. 230-231
+        $this->assertSame([['aghaznameh', 1, 55]], $viewer('آغازنامه 55/1'));
+        $this->assertSame([['aghaznameh', 2, 184]], $viewer('آغازنامه 184/2'));
+        $this->assertSame([], $viewer('آغازنامه 727/3'));
+        $this->assertSame([['aghaznameh', 3, 728]], $viewer('آغازنامه 728/3'));
+        $this->assertSame([], $viewer('آغازنامه 230/4'));
+        $this->assertSame([], $viewer('آغازنامه 300/4'), 'past its last page');
+        // «آغاز نامه» with a space is the opening of a letter in Fankha, not this book
+        $this->assertSame([], $viewer('آغاز نامه 13 بیت اول'));
     }
 
     public function test_sezgin_citations_open_the_arabic_page_their_german_page_is_on()
