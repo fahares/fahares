@@ -20,6 +20,8 @@ export default (config) => ({
     mode: 'field',
     field: BLANK_FIELD,
     value: '',
+    // «نامعلوم است»: the field is asked to be emptied, and no value goes with it (step 14.690)
+    clear: false,
     // The value that goes with the field's own: a title's transliteration (field.pair)
     pairValue: '',
     // A note to add to a copy (step 14.318): the form asks its type, and the field is «note_new_<type>» once chosen
@@ -171,7 +173,7 @@ export default (config) => ({
     saveDraft() {
         if (!this.formKey || ['mode', 'choose'].includes(this.formKey) || this.editing) return;
         const draft = {
-            value: this.value, pairValue: this.pairValue, rationale: this.rationale, basisKey: this.basisKey, personId: this.personId, relationKey: this.relationKey,
+            value: this.value, clear: this.clear, pairValue: this.pairValue, rationale: this.rationale, basisKey: this.basisKey, personId: this.personId, relationKey: this.relationKey,
             roleKey: this.roleKey, roleName: this.roleName, newShelfmark: this.newShelfmark, volumeId: this.volumeId,
             noteType: this.noteType, note: this.note, creditOn: this.creditOn, creditName: this.creditName, newNoteName: this.newNoteName,
         };
@@ -217,6 +219,7 @@ export default (config) => ({
         }
         this.personId = null;
         this.personResults = [];
+        this.clear = false;
         this.rationale = '';
         this.basisKey = '';
         this.relationKey = '';
@@ -283,6 +286,10 @@ export default (config) => ({
         }
         this.pendingSend = false;
         this.open = true;
+    },
+
+    get clearing() {
+        return this.mode === 'field' && this.clear && Boolean(this.field.clearable);
     },
 
     // One of the window's choices (step 14.603): a card of config.cards, «field» (the ✎ of the fields), «note» or «free»
@@ -733,10 +740,11 @@ export default (config) => ({
             if (this.relation?.remove && this.roleRowId) body.append('role_row_id', this.roleRowId);
             if (this.relation?.apply === 'relocate') body.append('shelfmark', this.newShelfmark);
         }
-        body.append('suggested_value', this.value);
-        if (this.mode === 'field' && this.field.pair) body.append('pair_value', this.pairValue);
+        body.append('suggested_value', this.clearing ? '' : this.value);
+        if (this.clearing) body.append('clear', '1');
+        if (this.mode === 'field' && this.field.pair && !this.clearing) body.append('pair_value', this.pairValue);
         body.append('rationale_citation', this.fullRationale);
-        if (this.personId) body.append('person_id', this.personId);
+        if (this.personId && !this.clearing) body.append('person_id', this.personId);
         if (this.creditOn) body.append('credit_name', this.creditName);
         // an edit keeps the name's choice as the form now shows it, unticked too
         else if (this.editing) body.append('credit_name', '');

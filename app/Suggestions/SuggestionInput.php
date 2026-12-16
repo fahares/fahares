@@ -20,7 +20,9 @@ final class SuggestionInput
             'id' => 'required|integer',
             'kind' => ['required', Rule::in(SuggestionRegistry::KINDS)],
             'field_name' => 'nullable|string|max:100',
-            'suggested_value' => 'required_if:kind,field,general|nullable|string|max:20000',
+            // a field's value is checked in columns(): it may be left out when the field is to be emptied
+            'suggested_value' => 'required_if:kind,general|nullable|string|max:20000',
+            'clear' => 'nullable|boolean',
             'rationale_citation' => 'nullable|string|max:5000',
             'person_id' => 'nullable|integer|exists:people,id',
             'pair_value' => 'nullable|string|max:600',
@@ -67,7 +69,18 @@ final class SuggestionInput
             if (! $field) {
                 throw ValidationException::withMessages(['field_name' => __('این فیلد برای پیشنهاد اصلاح تعریف نشده است.')]);
             }
-            $fieldValue = SuggestionRegistry::submittedValue($field, $validated['suggested_value'] ?? '');
+            // «نامعلوم است؛ این فیلد خالی شود» (step 14.690): e.g. the copy's scribe is not the one recorded and is not known
+            $clear = (bool) ($validated['clear'] ?? false);
+            if ($clear && ! SuggestionRegistry::clearable($field)) {
+                throw ValidationException::withMessages(['suggested_value' => __('این فیلد را نمی‌توان خالی کرد.')]);
+            }
+            if ($clear && SuggestionRegistry::currentValue($record, $field) === null) {
+                throw ValidationException::withMessages(['suggested_value' => __('این فیلد هم‌اکنون خالی است.')]);
+            }
+            if (! $clear && trim((string) ($validated['suggested_value'] ?? '')) === '') {
+                throw ValidationException::withMessages(['suggested_value' => __('متن پیشنهاد را وارد کنید.')]);
+            }
+            $fieldValue = $clear ? '' : SuggestionRegistry::submittedValue($field, $validated['suggested_value'] ?? '');
             self::requireCitation($validated);
         }
 
@@ -79,10 +92,11 @@ final class SuggestionInput
         }
 
         $payload = array_filter([
-            'person_id' => $field && $field['input'] === 'person' ? ($validated['person_id'] ?? null) : null,
+            'person_id' => $field && $field['input'] === 'person' && empty($clear) ? ($validated['person_id'] ?? null) : null,
+            'clear' => ! empty($clear),
         ]) + $relationPayload;
         // the transliteration sent with a title, and the one the record had then (step 14.286)
-        if ($field && isset($field['pair']) && $request->has('pair_value')) {
+        if ($field && isset($field['pair']) && $request->has('pair_value') && empty($clear)) {
             $payload += ['pair' => trim((string) ($validated['pair_value'] ?? '')), 'pair_current' => (string) SuggestionRegistry::pairCurrent($record, $field)];
         }
 

@@ -68,6 +68,8 @@
             'optionLabels' => SuggestionRegistry::displayOptions($def),
             'required' => ! empty($def['required']),
             'newNote' => isset($def['new_note_type']),
+            // a value that is wrong and whose right one is not known may be asked to be emptied (step 14.690)
+            'clearable' => SuggestionRegistry::clearable($def) && $current !== null && $current !== '',
         ];
     }
 
@@ -550,8 +552,19 @@
                         <div class="space-y-4">
                     <!-- Suggested value, by input type -->
                     <div class="space-y-1" x-show="!picking || field.name">
-                        <label class="block text-[13px] font-bold text-ink"
+                        <label class="block text-[13px] font-bold text-ink" x-show="!clearing"
                             x-text="mode === 'general' ? (relation && relation.needs_text ? (relation.apply === 'rename_library' ? '{{ __('نام تازۀ کتابخانه:') }}' : (relation.apply === 'split' ? '{{ __('کدام نسخه‌ها یا آثار از رکورد دیگری‌اند، و آن رکورد چیست؟') }}' : (relation.apply === 'person_period' ? '{{ __('کجا، از کی تا کی، و به استناد کدام مأخذ؟') }}' : (relation.apply === 'text_relation' ? '{{ __('عنوان و پدیدآور آن اثر (مثلاً «شرح الکافیة؛ قمولی، احمد بن محمد»):') }}' : '{{ __('نام دیگر:') }}')))) : (relation && relation.apply === 'person_role' ? '{{ __('توضیح (اختیاری؛ مثلاً «مهر بیضی به تاریخ ۱۲۴۰ق در برگ نخست»):') }}' : (relationKey ? '{{ __('توضیح (اختیاری):') }}' : '{{ __('چه چیزی را باید بدانیم؟') }}'))) : (field.adds ? field.adds : '{{ __('مقدار درست:') }}')"></label>
+
+                        <!-- The right value is not known: the field is asked to be emptied (step 14.690) -->
+                        <template x-if="mode === 'field' && field.clearable">
+                            <label class="flex items-start gap-2 cursor-pointer text-ink" data-suggest-clear>
+                                <input type="checkbox" x-model="clear" class="mt-0.5 rounded border-stone-300 dark:border-stone-600 text-cinnabar focus:ring-cinnabar">
+                                <span>{{ __('نامعلوم است؛ مقدار کنونی نادرست است و مقدار درستی جای آن نمی‌نشیند، پس این فیلد خالی شود.') }}</span>
+                            </label>
+                        </template>
+
+                        <template x-if="!clearing">
+                        <div class="space-y-1">
 
                         <template x-if="mode === 'general' || ['textarea', 'quote', 'list'].includes(field.input)">
                             <textarea x-model="value" :rows="relationKey ? 2 : 5" :required="!relationKey || Boolean(relation && relation.needs_text)" class="{{ $inputClass }}"
@@ -644,6 +657,8 @@
 
                         <template x-if="mode === 'field' && field.input === 'hijri_date'">
                             <p class="text-xs text-muted">{{ __('تاریخ را همان‌گونه که در ترقیمه آمده بنویسید، مثلاً «یک‌شنبه ۲۳ ربیع‌الاول ۱۲۳۶ق». برای تاریخ شمسی یا میلادی، «ش» یا «م» را بیاورید.') }}</p>
+                        </template>
+                        </div>
                         </template>
 
                         <p x-show="errors.suggested_value" x-text="errors.suggested_value" class="text-xs text-red-600 dark:text-red-400 font-bold"></p>
