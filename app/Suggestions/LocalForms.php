@@ -24,6 +24,9 @@ use InvalidArgumentException;
  */
 final class LocalForms
 {
+    /** The copy's two old lists of notes, whose items the Arabic page shows translated one by one (step 14.683) */
+    private const NOTE_LISTS = ['editorial_notes', 'residual_notes'];
+
     /** Whether the field is such a name and $locale is a language whose form is kept apart. */
     public static function applies(Model $record, array $field, ?string $locale): bool
     {
@@ -47,7 +50,37 @@ final class LocalForms
     public static function isTranslation(Model $record, array $field): bool
     {
         return ($record instanceof Work && $field['name'] === 'description')
-            || ($record instanceof Manuscript && isset($field['note_id']) && ! isset($field['new_note_type']) && ! isset($field['note_type_of']));
+            || ($record instanceof Manuscript && isset($field['note_id']) && ! isset($field['new_note_type']) && ! isset($field['note_type_of']))
+            || self::isNoteList($record, $field);
+    }
+
+    /** Whether the field is one of a copy's two old lists of notes (step 14.683) */
+    public static function isNoteList(Model $record, array $field): bool
+    {
+        return $record instanceof Manuscript && in_array($field['name'] ?? null, self::NOTE_LISTS, true) && ($field['input'] ?? null) === 'list';
+    }
+
+    /** The notes of such a list as stored, one by one: what a translation is keyed to */
+    private static function noteListItems(Manuscript $record, array $field): array
+    {
+        $items = $field['name'] === 'residual_notes' ? $record->residualNoteParts() : $record->editorial_notes_list;
+
+        return array_values(array_filter($items, fn ($item) => is_string($item) && trim($item) !== ''));
+    }
+
+    /** The translation of each note of the list the page of $locale shows, in the list's order (null where it has none) */
+    private static function noteListTranslations(Manuscript $record, array $field, string $locale): array
+    {
+        $items = self::noteListItems($record, $field);
+        $map = MachineTranslations::texts($items, $record->sources()->language(), $locale);
+
+        return array_map(fn ($item) => MachineTranslations::textOf($map, $item), $items);
+    }
+
+    /** A note as one line of the form: its own line breaks become spaces, so the lines of the form count the notes */
+    private static function oneLine(string $text): string
+    {
+        return trim((string) preg_replace('/\s*\R\s*/u', ' ', $text));
     }
 
     /** The text of a translatable field as it stands, and the language it is written in */
@@ -71,6 +104,10 @@ final class LocalForms
         if (! self::isTranslation($record, $field)) {
             return null;
         }
+        if (self::isNoteList($record, $field)) {
+            // the first of its notes that has one: whether the list has any
+            return collect(self::noteListTranslations($record, $field, $locale))->filter()->first();
+        }
         [$text, $language] = self::translatedText($record, $field);
         if (! MachineTranslations::enabled($locale) || blank($text) || ($language ?: config('locales.default')) !== config('locales.default')) {
             return null;
@@ -85,6 +122,16 @@ final class LocalForms
     /** The form of that language as its page shows it. */
     public static function current(Model $record, array $field, string $locale): ?string
     {
+        if (self::isNoteList($record, $field)) {
+            // the notes one to a line, as the page shows them: the translation, else the note itself
+            $rows = self::noteListTranslations($record, $field, $locale);
+            $lines = [];
+            foreach (self::noteListItems($record, $field) as $i => $item) {
+                $lines[] = self::oneLine($rows[$i] && filled($rows[$i]->value) ? (string) $rows[$i]->value : $item);
+            }
+
+            return $lines ? implode("\n", $lines) : null;
+        }
         if (self::isTranslation($record, $field)) {
             $row = self::translation($record, $field, $locale);
 
@@ -193,6 +240,9 @@ final class LocalForms
      */
     private static function writeTranslation(Model $record, array $field, string $locale, string $value, ?int $userId): array
     {
+        if (self::isNoteList($record, $field)) {
+            return self::writeNoteList($record, $field, $locale, $value, $userId);
+        }
         if ($value === '') {
             throw new InvalidArgumentException('این فیلد نمی‌تواند خالی بماند.');
         }
@@ -218,14 +268,55 @@ final class LocalForms
         return ['old' => ['machine_translation' => $before], 'new' => ['machine_translation' => ['table' => $table, 'key' => $key, 'row' => $row->fresh()->getAttributes()]]];
     }
 
-    /** Puts back what writeTranslation() changed: the row as it was, or none (AuditLogController::rollbackVerify) */
+    /**
+     * Writes the translations of a list of notes (step 14.683): the lines are the notes in the list's order, and only a
+     * line that differs from what the page shows becomes a person's translation of its note.
+     */
+    private static function writeNoteList(Model $record, array $field, string $locale, string $value, ?int $userId): array
+    {
+        $record = $record->fresh() ?? $record;
+        $items = self::noteListItems($record, $field);
+        $lines = array_map('trim', preg_split('/\R/u', $value));
+        if (count($lines) !== count($items)) {
+            throw new InvalidArgumentException('در صفحۀ این زبان فقط ترجمۀ یادداشت‌ها اصلاح می‌شود: شمار سطرها باید با شمار یادداشت‌های رکورد یکی باشد.');
+        }
+        if (in_array('', $lines, true)) {
+            throw new InvalidArgumentException('این فیلد نمی‌تواند خالی بماند.');
+        }
+        $shown = explode("\n", (string) self::current($record, $field, $locale));
+        $old = [];
+        $new = [];
+        foreach ($items as $i => $item) {
+            if ($lines[$i] === ($shown[$i] ?? null)) {
+                continue;
+            }
+            $key = ['source_hash' => MachineTranslations::hash($item), 'locale' => $locale];
+            $row = MachineTextTranslation::where($key)->first();
+            $old[] = ['key' => $key, 'row' => $row ? $row->getAttributes() : null];
+            $row = MachineTextTranslation::updateOrCreate($key, ['value' => $lines[$i], 'origin' => MachineTextTranslation::ORIGIN_EDITED,
+                'reviewed_by' => $userId, 'reviewed_at' => now()]);
+            $new[] = ['key' => $key, 'row' => $row->fresh()->getAttributes()];
+        }
+        $table = 'machine_text_translations';
+
+        return ['old' => ['machine_translation' => ['table' => $table, 'rows' => $old]], 'new' => ['machine_translation' => ['table' => $table, 'rows' => $new]]];
+    }
+
+    /**
+     * Puts back what writeTranslation() changed: the row as it was, or none (AuditLogController::rollbackVerify). A
+     * log holds one row (`key`, `row`) or, for a list of notes, `rows`, each of them such a pair.
+     */
     public static function restoreTranslation(array $before): void
     {
         $model = $before['table'] === 'machine_text_translations' ? MachineTextTranslation::class : MachineTranslation::class;
-        // the row as it stood may have been keyed to another wording; the key says which row it was
-        $model::where($before['key'])->delete();
-        if (! empty($before['row'])) {
-            $model::unguarded(fn () => $model::create($before['row']));
+        $rows = $before['rows'] ?? [['key' => $before['key'], 'row' => $before['row'] ?? null]];
+        // the last written is put back first, so a note listed twice ends as it was
+        foreach (array_reverse($rows) as $one) {
+            // the row as it stood may have been keyed to another wording; the key says which row it was
+            $model::where($one['key'])->delete();
+            if (! empty($one['row'])) {
+                $model::unguarded(fn () => $model::create($one['row']));
+            }
         }
     }
 
@@ -279,6 +370,11 @@ final class LocalForms
             return null;
         }
         if (self::isTranslation($record, $field)) {
+            if (self::isNoteList($record, $field)) {
+                $rows = array_filter(self::noteListTranslations($record, $field, $locale));
+
+                return ! $rows ? 'ندارد' : (collect($rows)->every(fn ($row) => $row->isReviewed()) ? 'ترجمۀ بازبینی‌شده' : 'ترجمۀ ماشینی');
+            }
             $row = self::translation($record, $field, $locale);
 
             return $row ? ($row->isReviewed() ? 'ترجمۀ بازبینی‌شده' : 'ترجمۀ ماشینی') : 'ندارد';
