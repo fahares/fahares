@@ -252,9 +252,10 @@ export default (config) => ({
         return this.notes.filter((n) => this.marks[n.id]);
     },
 
-    // Sets up the margin of a source page: shown on a wide screen when the page has notes, unless the reader hid it
+    // Sets up the margin of a source page or entry: shown on a wide screen when the page has notes, unless the reader hid it
     margin() {
-        this.rail = config.kind === 'source-page' ? document.querySelector('[data-note-rail]') : null;
+        // a source page's sheet, or an entry's text (step 14.687)
+        this.rail = document.querySelector('[data-note-rail]');
         if (!this.rail) return;
         this.page = document.querySelector('[data-note-page]');
         try { this.marginWanted = localStorage.getItem(MARGIN) !== 'off'; } catch (e) { /* storage closed */ }
@@ -425,7 +426,8 @@ export default (config) => ({
     draw(notes) {
         const ranges = locate(this.root, notes);
         notes.forEach((note, i) => {
-            if (!ranges[i]) { if (note.mine !== false) this.lost.push(note); return; }
+            // a note written on this text's other address whose piece is not here is that address's (step 14.687)
+            if (!ranges[i]) { if (note.mine !== false && !note.elsewhere) this.lost.push(note); return; }
             this.marks[note.id] = wrap(ranges[i], () => {
                 const mark = document.createElement('mark');
                 mark.className = note.mine === false ? 'desk-mark desk-mark--public' : 'desk-mark';
@@ -842,6 +844,7 @@ export default (config) => ({
         if (this.active === note.id) this.active = null;
         if (this.hover === note.id) this.hover = null;
         this.sync();
+        if (note.elsewhere) return;
         config.count = Math.max(0, config.count - 1);
         window.dispatchEvent(new CustomEvent('desk-note-count', { detail: config.count }));
     },
