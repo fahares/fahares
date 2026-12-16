@@ -18830,5 +18830,5 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **وارسی:** صفحه‌های `/works/65154` و `/works/40522` پیوند برگۀ `aghaznameh` ج ۱ ص ۵۵ و ج ۲ ص ۱۸۴ را دارند. `/sources` و `/sources/aghaznameh` پاسخ ۲۰۰ دادند.
 - **متن صفحه‌ها:** کاربر تصمیم گرفت که فعلاً ساخته نشود. OCR حدود ۲٬۹۰۰ صفحۀ دوستونی همراه کار «برگۀ آغازها» در مورد ۱۹۹ ماند.
 - **مانده برای پروداکشن (هر کدام با تأیید کاربر):**
-  1. فرستادن پوشۀ `catalogs/aghaznameh` با `tar | ssh fahares-app` در قفل `prod-run`.
+  1. فرستادن پوشۀ `catalogs/aghaznameh`. **انجام شد (۲۵ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/aghaznameh/send.sh` (رونوشت `sezgin/send.sh`، شش جریان `tar | ssh fahares-app`) در یک دور همه را فرستاد. سپس فهرست نام و اندازۀ ۲٬۹۱۳ پرونده در دو سو یکسان بود.
   2. پس از استقرار این شاخه: `sources:import-bibliography-names --only=aghaznameh`، سپس `sources:backfill --only=registry`.
