@@ -113,7 +113,7 @@
                 <ul class="bg-surface rounded-sm border border-line divide-y divide-line max-h-96 overflow-y-auto text-sm">
                     @foreach($others as $m)
                         @php $line = implode('، ', array_filter([$label($m), \App\Support\Vocab::term($m->city), $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
-                        <li class="flex items-center gap-3 px-4 py-2" x-show="! q || @js($line).includes(q)">
+                        <li class="flex items-center gap-3 px-4 py-2" x-show="! q || faMatches(@js($line), q)">
                             <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: __('نسخۀ :id', ['id' => Num::digits($m->id)]) }}</a>
                             <a href="{{ $with($m->id) }}" class="shrink-0 text-xs font-bold text-cinnabar hover:underline" data-compare-add>{{ __('+ افزودن') }}</a>
                         </li>

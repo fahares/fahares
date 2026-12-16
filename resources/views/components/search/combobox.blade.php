@@ -27,8 +27,7 @@ function filterCombobox(config) {
             return q ? this.items.filter(i => this.normalize(i.name + ' ' + (i.hint || '')).includes(q)) : this.items;
         },
         normalize(t) {
-            return (t || '').toString().toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
-                .replace(/[آأإ]/g, 'ا').replace(/[‌\s]+/g, ' ').trim();
+            return window.faNormalize(t);
         },
         fa(n) { return Number(n).toLocaleString('{{ \App\Support\JsStrings::locale() }}'); },
         show() {

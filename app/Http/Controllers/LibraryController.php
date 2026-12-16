@@ -16,13 +16,7 @@ class LibraryController extends Controller
         $query = Library::withCount('manuscripts');
 
         if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('full_name', 'like', "%{$search}%")
-                  ->orWhere('aliases', 'like', "%{$search}%")
-                  ->orWhere('city', 'like', "%{$search}%")
-                  ->orWhere('country', 'like', "%{$search}%");
-            });
+            \App\Support\TextSearch::where($query, ['name', 'full_name', 'aliases', 'city', 'country'], $search);
         }
 
         if ($city) {

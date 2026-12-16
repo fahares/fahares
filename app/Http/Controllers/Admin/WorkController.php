@@ -31,8 +31,7 @@ class WorkController extends Controller
 
         if ($search !== '') {
             $id = \App\Http\Controllers\Admin\SuggestionController::recordId('work', $search);
-            $id ? $query->whereKey($id) : $query->where(fn ($q) => $q->where('primary_title', 'like', "%{$search}%")
-                ->orWhere('clean_title', 'like', "%{$search}%")->orWhere('alternative_titles', 'like', "%{$search}%")->orWhere('author_name', 'like', "%{$search}%"));
+            $id ? $query->whereKey($id) : \App\Support\TextSearch::where($query, ['primary_title', 'clean_title', 'alternative_titles', 'author_name'], $search);
         }
         match ($filter) {
             'panel' => $query->whereDoesntHave('fankhaEntry'),

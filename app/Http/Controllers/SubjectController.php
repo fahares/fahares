@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\EntityRedirect;
 use App\Models\Subject;
 use App\Models\Work;
+use App\Support\TextSearch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -23,10 +24,8 @@ class SubjectController extends Controller
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhereHas('children', function ($cq) use ($search) {
-                      $cq->where('name', 'like', "%{$search}%");
-                  });
+                TextSearch::where($q, 'name', $search)
+                    ->orWhereHas('children', fn ($cq) => TextSearch::where($cq, 'name', $search));
             });
         }
 
@@ -91,11 +90,7 @@ class SubjectController extends Controller
             ->with(['author', 'subjects', 'languages']);
 
         if ($search !== '') {
-            $worksQuery->where(function ($q) use ($search) {
-                $q->where('primary_title', 'like', "%{$search}%")
-                  ->orWhere('clean_title', 'like', "%{$search}%")
-                  ->orWhere('author_name', 'like', "%{$search}%");
-            });
+            TextSearch::where($worksQuery, ['primary_title', 'clean_title', 'author_name'], $search);
         }
 
         switch ($sort) {

@@ -154,15 +154,14 @@ class NotesController extends Controller
     {
         $userId = $request->user()->id;
         $q = trim((string) $request->query('q'));
-        $like = '%' . addcslashes($q, '%_\\') . '%';
         $row = fn (string $type, int $id, int $page, string $title, string $from) => [
             'key' => "$type:$id:$page", 'type' => Bookmark::typeOf(new $type, $page), 'id' => $id, 'page' => $page ?: null,
             'title' => $title, 'label' => Bookmark::TYPES[Bookmark::typeOf(new $type, $page) ?? 'manuscript'][1], 'from' => $from,
         ];
-        $recent = RecentView::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => $w->where('title', 'like', $like))
+        $recent = RecentView::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => \App\Support\TextSearch::where($w, 'title', $q))
             ->latest('viewed_at')->limit(15)->get()
             ->map(fn ($v) => $row($v->viewable_type, $v->viewable_id, $v->page, $v->title, __('اخیر')));
-        $marked = Bookmark::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => $w->where('title', 'like', $like))
+        $marked = Bookmark::where('user_id', $userId)->where('title', '!=', '')->when($q !== '', fn ($w) => \App\Support\TextSearch::where($w, 'title', $q))
             ->latest('id')->limit(15)->get()
             ->map(fn ($b) => $row($b->bookmarkable_type, $b->bookmarkable_id, $b->page, $b->title, __('نشان')));
 

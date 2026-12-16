@@ -20,8 +20,7 @@ class LibraryController extends Controller
 
         if ($search) {
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('full_name', 'like', "%{$search}%");
+                \App\Support\TextSearch::where($q, ['name', 'full_name'], $search);
             });
         }
 

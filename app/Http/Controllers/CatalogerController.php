@@ -19,10 +19,7 @@ class CatalogerController extends Controller
         $query = Cataloger::query();
 
         if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('bio', 'like', "%{$search}%");
-            });
+            \App\Support\TextSearch::where($query, ['name', 'bio'], $search);
         }
 
         if ($sort === 'volumes') {

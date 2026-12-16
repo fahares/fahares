@@ -41,7 +41,7 @@ class ManuscriptController extends Controller
             $id = preg_match('~/(?:m|manuscripts)/(\d+)~u', $digits, $m) || preg_match('/^#(\d+)$/u', $digits, $m) ? (int) $m[1] : null;
             // a title is searched with a library chosen: the whole of the copies is too many for a title alone. The
             // works are found first; as a subquery MariaDB scans the copies (4 s on the production copy)
-            $works = $libraryId ? Work::where('primary_title', 'like', "%{$search}%")->limit(5000)->pluck('id')->all() : [];
+            $works = $libraryId ? \App\Support\TextSearch::where(Work::query(), 'primary_title', $search)->limit(5000)->pluck('id')->all() : [];
             $id ? $query->whereKey($id) : $query->where(fn ($q) => $q->where('shelfmark_key', $digits)->orWhere('shelfmark_key', 'like', $digits . '/%')
                 ->when($works, fn ($q) => $q->orWhereIn('work_id', $works)));
         }

@@ -51,7 +51,7 @@
                         $card = $printed ?? $source;
                         $count = fn (string $key) => $printed ? ($counts[$printed->id][$key] ?? 0) : $sum($source, $key);
                     @endphp
-                    <li x-show="! q || @js($haystack).includes(q.toLowerCase())" data-source="{{ $card->code }}">
+                    <li x-show="! q || faMatches(@js($haystack), q)" data-source="{{ $card->code }}">
                         <a href="{{ route('sources.show', $card->code) }}" class="group grid gap-2 content-start">
                             <x-source.cover :source="$card" class="w-full group-hover:-translate-y-1 transition duration-300 motion-reduce:transition-none" />
                             <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $card->title }}</span>

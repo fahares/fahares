@@ -5,10 +5,7 @@
 // names joined by the list's separator («فقه، اصول», «نسخ و تحریری»), bound to the form's `value` with x-modelable.
 
 // Letters that differ only in how they were typed: ي/ی, ك/ک, ة/ۀ/ه, the hamza seats, the vowel marks and the ZWNJ
-const normalize = (text) => (text || '')
-    .replace(/[\u064B-\u065F\u0670]/g, '')
-    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ةۀ]/g, 'ه').replace(/[أإآ]/g, 'ا')
-    .replace(/\u200c/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+import { normalize } from './normalize';
 
 const NONE = { url: null, separator: '، ' };
 

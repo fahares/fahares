@@ -20,9 +20,13 @@ import pageView from './page-view';
 import poemFit from './poem-fit';
 import insightsMap from './insights-map';
 import insightsDynasties from './insights-dynasties';
+import { normalize as faNormalize, matches as faMatches } from './normalize';
 
 window.Alpine = Alpine;
 window.QRCode = QRCode;
+// for the lists a page's own script narrows as the reader types (sources, subjects, a work's other copies)
+window.faNormalize = faNormalize;
+window.faMatches = faMatches;
 
 // "Suggest a correction" mode: reveals the per-field buttons on record pages
 Alpine.store('suggest', {

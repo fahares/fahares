@@ -6,6 +6,7 @@ use App\Auth\HeldCredit;
 use App\Models\DateConflict;
 use App\Models\FieldSuggestion;
 use App\Models\Person;
+use App\Support\TextSearch;
 use App\Notifications\SuggestionNotifier;
 use App\Suggestions\SuggestionInput;
 use App\Suggestions\SuggestionRegistry;
@@ -125,7 +126,7 @@ class SuggestionController extends Controller
             $q = trim((string) $request->query('q', ''));
             $id = \App\Http\Controllers\Admin\SuggestionController::recordId('cataloger', $q);
             $records = $id ? \App\Models\Cataloger::whereKey($id)->get() : (mb_strlen($q) < 2 ? collect()
-                : \App\Models\Cataloger::where('name', 'like', "%{$q}%")
+                : TextSearch::where(\App\Models\Cataloger::query(), 'name', $q)
                     ->orderByDesc('volumes_count')->limit(10)->get());
 
             return response()->json($records->map(fn ($r) => SuggestionRegistry::describe($r))->values());
@@ -140,8 +141,7 @@ class SuggestionController extends Controller
         if ($type === 'source') {
             // Sources are addressed by code; a few thousand rows, matched by title, short name or code
             $id = \App\Http\Controllers\Admin\SuggestionController::recordId('source', $q);
-            $records = $id ? $class::whereKey($id)->get() : (mb_strlen($q) < 2 ? collect() : $class::where(fn ($w) => $w->where('title', 'like', "%{$q}%")
-                ->orWhere('short_name', 'like', "%{$q}%")->orWhere('code', $q))->orderBy('rank')->limit(10)->get());
+            $records = $id ? $class::whereKey($id)->get() : (mb_strlen($q) < 2 ? collect() : $class::where(fn ($w) => TextSearch::where($w, ['title', 'short_name'], $q)->orWhere('code', $q))->orderBy('rank')->limit(10)->get());
 
             return response()->json($records->map(fn ($r) => SuggestionRegistry::describe($r))->values());
         }
@@ -154,15 +154,15 @@ class SuggestionController extends Controller
         } elseif ($type === 'library') {
             // Libraries are not in the search index; a few hundred rows, matched by name or city
             // ...or by its name in another language, written in the panel (step 14.657)
-            $named = \App\Models\Translation::where('translatable_type', $class)->where('value', 'like', "%{$q}%")->pluck('translatable_id');
-            $records = $class::where(fn ($w) => $w->where('name', 'like', "%{$q}%")->orWhere('full_name', 'like', "%{$q}%")->orWhere('aliases', 'like', "%{$q}%")->orWhere('city', 'like', "%{$q}%")->orWhereIn('id', $named))
+            $named = TextSearch::where(\App\Models\Translation::where('translatable_type', $class), 'value', $q)->pluck('translatable_id');
+            $records = $class::where(fn ($w) => TextSearch::where($w, ['name', 'full_name', 'aliases', 'city'], $q)->orWhereIn('id', $named))
                 ->orderByDesc('manuscripts_count')->limit(10)->get();
         } else {
             try {
-                $records = $class::search($q)->take(10)->get();
+                $records = $class::search(\App\Helpers\TextNormalizer::normalize($q))->take(10)->get();
             } catch (\Throwable) {
                 $column = $type === 'work' ? 'primary_title' : 'name';
-                $records = $class::where($column, 'like', '%' . $q . '%')->limit(10)->get();
+                $records = TextSearch::where($class::query(), $column, $q)->limit(10)->get();
             }
         }
 
@@ -178,9 +178,9 @@ class SuggestionController extends Controller
         }
 
         try {
-            $people = Person::search($q)->take(10)->get();
+            $people = Person::search(\App\Helpers\TextNormalizer::normalize($q))->take(10)->get();
         } catch (\Throwable) {
-            $people = Person::where('name', 'like', '%' . $q . '%')->orderByDesc('manuscripts_count')->limit(10)->get();
+            $people = TextSearch::where(Person::query(), 'name', $q)->orderByDesc('manuscripts_count')->limit(10)->get();
         }
 
         return response()->json($people->map(fn (Person $p) => [
