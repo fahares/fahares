@@ -892,5 +892,27 @@ return [
                 'bare' => false,
             ],
         ],
+        // Mohammad-Hosein Amini's Aghaz-nameh, an index of manuscripts by their incipits (Mar'ashi Library, Qom 1385 Sh,
+        // four volumes: Arabic alef to al-hamd, Arabic al-hamd to ya, Persian, Turkish), made by
+        // sources:import-bibliography-names (step 14.681, backlog item 199). Page images from the Telegram channel
+        // khazaneha (2111-2114), no text layer; every leaf's printed number read into
+        // ../fahares-sources/aghaznameh/maps/vNN.map.json. Fankha writes «آغازنامه 184/2» (page/volume); the name has no
+        // space, as «آغاز نامه 13 بیت اول …» in Fankha is the opening of a letter, not this book.
+        'aghaznameh' => [
+            'label' => 'آغازنامه',
+            'pattern' => 'اغازنامه',
+            'volumes' => 4,
+            'kind' => 'bibliography',
+            'compiler' => 'محمدحسین امینی',
+            'publisher' => 'کتابخانۀ بزرگ حضرت آیت‌الله العظمی مرعشی نجفی',
+            'edition_label' => 'قم، ۱۳۸۵ش',
+            'viewer' => [
+                'catalog' => 'aghaznameh',
+                'name' => 'آغازنامه',
+                'last_pages' => [1 => 800, 2 => 800, 3 => 1056, 4 => 264],
+                // not in the scan: the leaves after p. 725, p. 749 (vol. 3) and p. 229 (vol. 4) are a page pair further on
+                'missing' => [3 => [726, 727, 750, 751], 4 => [230, 231]],
+            ],
+        ],
     ],
 ];
