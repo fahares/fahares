@@ -17,11 +17,21 @@
             'suffix' => $l->suffix, 'mine' => true, 'public' => $l->note->public_status, 'credit' => $l->note->credit_name ?? $l->note->held_credit_name,
             'review_note' => $l->note->review_note])
         ->values() : collect();
-    $public = $on()->where('lost', false)->when($user, fn ($q) => $q->where('user_id', '!=', $user->id))
+    // the writer's picture beside a public note (step 14.678), as beside a correction (Contributions::contributor): a
+    // note under a name shows its writer's picture and leads to their page, one of «یک پژوهشگر» the neutral mark
+    $avatar = fn (?\App\Models\User $who, ?string $name) => \Illuminate\Support\Facades\Blade::render(
+        '<x-ui.avatar :user="$who" :name="$name" size="lg" class="!w-10 !h-10 !text-base" />', ['who' => $who, 'name' => $name]);
+    $public = $on()->with('note.user')->where('lost', false)->when($user, fn ($q) => $q->where('user_id', '!=', $user->id))
         ->whereHas('note', fn ($q) => $q->where('public_status', 'published'))->limit(200)->get()
-        ->map(fn ($l) => ['id' => $l->note_id, 'html' => (string) $l->note->html(), 'quote' => $l->quote, 'prefix' => $l->prefix,
-            'suffix' => $l->suffix, 'mine' => false, 'public' => 'published', 'name' => $l->note->publicName(),
-            'date' => \App\Support\LocalDate::format($l->note->published_at, 'long')])
+        ->map(function ($l) use ($avatar) {
+            $named = trim((string) $l->note->credit_name) !== '' ? $l->note->user : null;
+
+            return ['id' => $l->note_id, 'html' => (string) $l->note->html(), 'quote' => $l->quote, 'prefix' => $l->prefix,
+                'suffix' => $l->suffix, 'mine' => false, 'public' => 'published', 'name' => $l->note->publicName(),
+                'date' => \App\Support\LocalDate::format($l->note->published_at, 'long'),
+                'avatar' => $avatar($named, $named ? $l->note->credit_name : null),
+                'url' => $named ? route('contributors.show', $named) : null];
+        })
         ->values();
     $links = \App\Models\TextLink::with('target')->where('linkable_type', $record::class)->where('linkable_id', $record->getKey())
         ->where('page', (int) $page)
@@ -45,7 +55,7 @@
         'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class) => __(\App\Suggestions\SuggestionRegistry::typeLabel($class))),
         'corrections' => $corrections, 'correctionStore' => route('text-corrections.store'), 'correctionsUrl' => url('/my/text-corrections'),
         'canCorrect' => (bool) $user?->can(\App\Models\TextCorrection::PERMISSION), 'kinds' => \App\Models\TextCorrection::KINDS,
-        'fixStatuses' => \App\Models\TextCorrection::STATUSES,
+        'fixStatuses' => \App\Models\TextCorrection::STATUSES, 'myAvatar' => $user ? $avatar($user, null) : '',
     ]) }})" x-on:selectionchange.document.debounce.150ms="check()" x-on:scroll.window="button = false"
     class="contents" data-text-notes>
     <template x-teleport="body">
@@ -216,7 +226,14 @@
                 {{-- the text's own link, when the mark lies in one: its click opened this instead (step 14.678) --}}
                 <a x-show="via" :href="via?.href" class="block text-[11px] text-muted hover:text-cinnabar truncate" data-text-via>{!! __('پیوند همین تکه: :link', ['link' => '<b class="text-ink" x-text="via?.text"></b>']) !!} ←</a>
                 <template x-if="shown && ! shown.mine">
-                    <p class="text-[11px] text-muted" data-text-note-by>— <b class="text-ink" x-text="shown.name"></b> · <span x-text="shown.date"></span></p>
+                    <div class="flex items-center gap-2 text-[11px] text-muted" data-text-note-by>
+                        <span class="shrink-0 flex" x-html="shown.avatar"></span>
+                        <span class="leading-snug">
+                            <a x-show="shown.url" :href="shown.url" class="block text-xs font-bold text-ink hover:text-cinnabar" x-text="shown.name"></a>
+                            <b x-show="! shown.url" class="block text-xs text-ink" x-text="shown.name"></b>
+                            <span x-text="shown.date"></span>
+                        </span>
+                    </div>
                 </template>
                 <template x-if="shown && shown.mine">
                     <div class="space-y-1 text-[11px]">
@@ -251,14 +268,22 @@
                     <article class="note-card" :id="'rail-note-' + n.id" :data-rail-note="n.id" tabindex="0"
                              :class="{ 'note-card--public': ! n.mine, 'note-card--pending': n.mine && n.public === 'pending', 'note-card--hover': hover === n.id, 'note-card--active': active === n.id }"
                              @mouseenter="hoverOn(n.id)" @mouseleave="hoverOn(null)" @click="activate(n.id)" @keydown.enter="activate(n.id)">
-                        <p class="text-[11px] text-muted">
-                            <template x-if="n.mine">
-                                <span>{{ __('یادداشت شما') }}<span x-show="n.public" x-text="' · ' + config.statuses[n.public]"></span></span>
-                            </template>
-                            <template x-if="! n.mine">
-                                <span><b class="text-ink" x-text="n.name"></b> · <span x-text="n.date"></span></span>
-                            </template>
-                        </p>
+                        {{-- the writer, with their picture --}}
+                        <div class="flex items-center gap-2 mb-1.5" data-note-by>
+                            <span class="shrink-0 flex" x-html="n.mine ? config.myAvatar : n.avatar"></span>
+                            <div class="min-w-0 text-[11px] text-muted leading-snug">
+                                <template x-if="n.mine">
+                                    <span><b class="block text-xs text-ink">{{ __('یادداشت شما') }}</b><span x-show="n.public" x-text="config.statuses[n.public]"></span></span>
+                                </template>
+                                <template x-if="! n.mine">
+                                    <span>
+                                        <a x-show="n.url" :href="n.url" @click.stop class="block text-xs font-bold text-ink hover:text-cinnabar truncate" x-text="n.name"></a>
+                                        <b x-show="! n.url" class="block text-xs text-ink truncate" x-text="n.name"></b>
+                                        <span x-text="n.date"></span>
+                                    </span>
+                                </template>
+                            </div>
+                        </div>
                         <div class="note-card__body" :class="active === n.id ? '' : 'note-card__body--short'" x-html="n.html" data-note-body></div>
                         {{-- a long note (`note-card--long`, set by layout()) shows its first three lines; «ادامه» opens the rest --}}
                         <button type="button" class="note-card__more note-card__more--open" @click.stop="activate(n.id)" data-note-more>{{ __('ادامه') }}</button>

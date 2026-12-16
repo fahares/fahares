@@ -106,6 +106,22 @@ class PublicTextNotesTest extends TestCase
         $this->get($url)->assertDontSee($margin);
     }
 
+    public function test_a_public_note_under_a_name_leads_to_its_writer_and_an_unnamed_one_does_not(): void
+    {
+        [$url, $link] = $this->page();
+        $writer = $this->user('admin');
+        // as the page's Js::from writes it inside JSON.parse('…')
+        $page = str_replace('/', '\\\\\\/', route('contributors.show', $writer));
+        $this->actingAs($writer);
+        $note = $this->write($link, true, 'ع. پژوهشگر');
+        auth()->logout();
+        $this->get($url)->assertSee($page, false);
+
+        // «یک پژوهشگر»: neither the writer's page nor their name
+        Note::find($note['id'])->update(['credit_name' => null]);
+        $this->get($url)->assertDontSee($page, false)->assertDontSee($writer->name)->assertSee('یک پژوهشگر');
+    }
+
     public function test_one_who_may_publish_publishes_at_once_and_a_held_name_waits_for_the_email(): void
     {
         [$url, $link] = $this->page();
