@@ -375,6 +375,8 @@ class SuggestionRegistry
         }
         if (! $field || (isset($field['entry_id']) && ! SourceEntry::whereKey($field['entry_id'])->where('citable_type', $record::class)->where('citable_id', $record->id)->exists())
             || (isset($field['bibliography']) && ! array_key_exists($field['name'], self::recordFields($record)))
+            // an old list of notes the page no longer shows (step 14.683)
+            || (! empty($field['one_line_items']) && ! array_key_exists($field['name'], self::recordFields($record)))
             // a note of this very copy, or a new one of a type the copy can take
             || ((isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) && ! array_key_exists($field['name'], self::recordFields($record)))
             // one of the copy's incipits or explicits, or one more of them (step 14.419)
@@ -598,6 +600,13 @@ class SuggestionRegistry
             $provenance = ! $record->keepsSealsList() || ! $record->ownership_and_seals_list;
             if ($provenance) {
                 unset($fields['ownership_and_seals']);
+            }
+            // the two old lists of notes stay while the page shows them (Manuscript::keepsOldNotes, step 14.683)
+            if (! $record->keepsOldNotes() || ! $record->residualNoteParts()) {
+                unset($fields['residual_notes']);
+            }
+            if (! $record->keepsOldNotes() || ! $record->editorial_notes_list) {
+                unset($fields['editorial_notes']);
             }
             // a note of any type can be added (step 14.269); one of provenance not beside the old list of them
             foreach (ManuscriptNote::GROUPS as $key => $group) {
@@ -1074,12 +1083,16 @@ class SuggestionRegistry
             $items = array_map(fn ($item) => is_array($item) ? ($item[$field['item_key']] ?? '') : (string) $item, $items);
         }
 
-        return array_values(array_filter(array_map(fn ($item) => is_scalar($item) ? trim((string) $item) : '', $items), 'strlen'));
+        $one = ! empty($field['one_line_items']);
+
+        return array_values(array_filter(array_map(fn ($item) => is_scalar($item) ? ($one ? trim(preg_replace('/\s*\R\s*/u', ' ', (string) $item)) : trim((string) $item)) : '', $items), 'strlen'));
     }
 
     private static function metaList(Model $record, string $key): array
     {
         $list = $record->metadata[$key] ?? [];
+        // a copy's residual notes may be stored as one string
+        $list = is_string($list) ? [$list] : $list;
 
         return is_array($list) ? array_values(array_filter($list)) : [];
     }
@@ -1107,6 +1120,9 @@ class SuggestionRegistry
             'incipit_text' => ['label' => 'آغاز نسخه', 'input' => 'quote'],
             'explicit_text' => ['label' => 'انجام نسخه', 'input' => 'quote'],
             'ownership_and_seals' => ['label' => 'مهرها، تملک‌ها و وقف‌نامه‌ها', 'input' => 'list', 'meta_key' => 'ownership_and_seals'],
+            // the old lists of notes: one note to a line, so a note's own line breaks become spaces in the form (step 14.683)
+            'editorial_notes' => ['label' => 'یادداشت‌های فهرست‌نگار', 'input' => 'list', 'meta_key' => 'editorial_notes', 'one_line_items' => true],
+            'residual_notes' => ['label' => 'فوائد و رسائل مندرج در نسخه', 'input' => 'list', 'meta_key' => 'residual_notes', 'one_line_items' => true],
             // Where the copy stands in Fankha; the library catalogues get source_entry_{id} fields
             'fankha_page' => ['label' => 'نشانی در فنخا', 'input' => 'catalog_page', 'columns' => ['volume_number', 'page_start', 'sequence_number'], 'with_row' => true],
         ];

@@ -682,7 +682,7 @@
 
             @if($oldNotes && $manuscript->residual_notes_text)
                 @if($residualTranslated)
-                    <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}"
+                    <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}" field="residual_notes"
                         :note="__('ترجمۀ ماشینی')"
                         :note-title="__('این متن را ماشین از فارسی ترجمه کرده و کسی آن را بازبینی نکرده است؛ مرجع، متن اصلی است.')">
                         <div class="space-y-3 max-w-[72ch]">
@@ -703,14 +703,14 @@
                         </div>
                     </x-ui.section>
                 @else
-                <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}" :lang="$dataLang">
+                <x-ui.section title="{{ __('فوائد و رسائل مندرج در نسخه') }}" field="residual_notes" :lang="$dataLang">
                     <div class="text-sm text-ink leading-loose whitespace-pre-line max-w-[72ch]"@datalang($dataLang)>{{ Num::digits($manuscript->residual_notes_text) }}</div>
                 </x-ui.section>
                 @endif
             @endif
 
             @if($oldNotes && count($manuscript->editorial_notes_list) > 0)
-                <x-ui.section title="{{ __('یادداشت‌های فهرست‌نگار') }}"
+                <x-ui.section title="{{ __('یادداشت‌های فهرست‌نگار') }}" field="editorial_notes"
                     :lang="$editorialTranslated ? null : $dataLang"
                     :note="$editorialTranslated ? __('ترجمۀ ماشینی') : null"
                     :note-title="$editorialTranslated ? __('این متن را ماشین از فارسی ترجمه کرده و کسی آن را بازبینی نکرده است؛ مرجع، متن اصلی است.') : null">

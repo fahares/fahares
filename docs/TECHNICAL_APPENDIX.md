@@ -18858,6 +18858,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در پروداکشن (۲۵ آذر ۱۴۰۵، با تأیید کاربر):** پشتیبان کامل با `ssh fahares-server` از `ywghcqimp5628ge4tygusi8q`، در `~/backups/before_step14_679_reviewed_restore_20261216_2019.sql.gz`. حجم ۵۰۴٬۶۱۰٬۷۱۳ بایت، `gzip -t` درست، «Database: default»، «Dump completed»، ۹۷ جدول، md5 `216b74ee374d0385773720e8819fdf6d`. روی میزبان می‌ماند. `restore-14679.php` (پیش‌تر با `DRY=1` روی `fahares_prod` آزموده شد) با `prod-run heuristic-dhawan-a46b9e` اجرا شد. اثر 26711: `author_id` و `author_name` خالی شد و سطر پدیدآور 32102 رفت (لاگ 275031). شخص 6637: `life_dates_raw` «ق 4 قمری»، سال وفات خالی، قرن ۴، بازۀ وفات خالی (لاگ 275032). هر دو لاگ `verify` به نام کاربر ۲ با `direct_edit` هستند. فایل `/tmp` پاک شد. `fahares:reviewed-drift` پس از اجرا گزارش داد «Every reviewed correction still holds» (نسخۀ 241167 را پیش‌تر جلسۀ گام ۱۴.۶۷۷ با پیشنهاد تازه به 51690 برده بود).
 
 
+### گام ۱۴.۶۸۳: فیلدهای `editorial_notes` و `residual_notes`
+
+- **`SuggestionRegistry`:** دو فیلد `input => list` با `meta_key` و `one_line_items`؛ فقط وقتی `keepsOldNotes()` درست است و فهرست خالی نیست (`recordFields` و `fieldOf`). رشتۀ ذخیره‌شدۀ `residual_notes` یک فهرست یک‌عضوی خوانده می‌شود و پس از تأیید همیشه فهرست ذخیره می‌شود.
+- **`LocalForms::isNoteList()`:** این دو فیلد ترجمه‌اند. `current()` هر مورد را در یک سطر می‌دهد (ترجمه، وگرنه خودِ متن؛ شکست سطر درون مورد به فاصله). `write()` شمار سطرها را با شمار موردها می‌سنجد و فقط سطرهای تغییرکرده را در `machine_text_translations` می‌نویسد (`edited`). ممیزی: `machine_translation => [table, rows => [[key, row], …]]`؛ `restoreTranslation()` این و شکل تک‌ردیف پیشین را برمی‌گرداند.
+- **قالب:** `field` روی سه `<x-ui.section>` در `manuscripts/show.blade.php`؛ یک سطر راهنما در `field-approve.blade.php` برای فیلد فهرستی.
+- **تست:** `OldNoteListsSuggestionTest` (۱۱ آزمون).
+
 ### گام ۱۴.۶۸۴: نوشتن و ویرایش در کارت حاشیه
 - `text-anchor.js`: وقتی حاشیه پیداست، `open_('note')` به `startDraft()` می‌رود. `startDraft()` گزینش را (یا جای `anchor` را پس از ورود مهمان) با `wrap()` در نشانه‌های `desk-mark--draft` می‌پیچد، `draft = true` و `active = 'draft'` می‌گذارد، و کارت `[data-rail-draft]` در `layout()` و `drawLine()` با `marksOf('draft')` میان کارت‌ها چیده می‌شود. `cancelDraft(keep)` نشانه‌ها را برمی‌دارد. `save()` پس از ذخیره، پیش‌نویس را برمی‌دارد، یادداشت را می‌کشد و آن را در دست می‌گیرد. `sync()` اگر حاشیه هنگام نوشتن برود، پیش‌نویس را به جعبۀ `writing` می‌برد. `check()` تا پیش‌نویس باز است دکمۀ زیر گزینش را نشان نمی‌دهد.
 - ویرایش: `edit(note)` و `saveEdit(note)` با `PATCH desk.notes.update` (‏`{ body }`). پاسخ `toDesk()` به `html`، `body`، `public` و `review_note` کارت می‌نشیند. یادداشت‌های خود خواننده اکنون `body` را هم با خود دارند. `activate(id, force)` تا پیش‌نویس یا ویرایشی باز است، جز با `force` کاری نمی‌کند، پس `@click.document` و Escape آن را نمی‌بندند. جعبۀ ویرایش درون `x-for` است و `$refs` به آن نمی‌رسد، پس با `querySelector('[data-rail-edit-body]')` فوکوس می‌گیرد.
@@ -18874,3 +18881,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - `/works/65154` و `/works/40522` برگۀ `aghaznameh/v01/p0055.webp` و `v02/p0184.webp` را دارند.
     - `api/page-images/aghaznameh/3` بخش‌های `[2,725]`، `[728,749]` و `[752,1056]` را می‌دهد، و `…/4` بخش‌های `[1,229]` و `[232,264]` را.
     - `storage/logs` کانتینر پرونده‌ای ندارد.
+
+### گام ۱۴.۶۸۶: متن‌های مانده
+
+- **اسکریپت:** `MT_GROUP_ITEMS=1` هر متن را تنها می‌فرستد؛ پاسخ‌های ردشده با دلیل در `failed.jsonl` می‌مانند (خوانده می‌شود، وارد نمی‌شود).
+- **دور اول (Batch):** معرفی آثار ۴۷۴ → ۸۵ پذیرفته (۴٫۲۵ دلار)؛ یادداشت‌های ردشده ۱٬۱۴۴ → ۹۳۰ (۱٫۴۹ دلار)؛ یادداشت‌های بلند (`../fahares-sources/mt/rest-long/`، ۷٬۳۸۶ متن، ۳٫۸۷ میلیون نویسه) → ۷٬۰۹۷ (۳۲٫۶۲ دلار). ورود تولید: `lines 8112, bad_line 1, new 8111`؛ پس از آن `machine_translations` ۴۷٬۶۸۷ و `machine_text_translations` ۸۷٬۴۹۸ ردیف.
+- **دور دوم با نگه داشتن دلیل (۵٫۳۹ دلار، گروهی):** ۸۶ پذیرفته، ۸۰۶ رد: «persian outside quotes» ۶۳۶، «quote changed» ۱۴۶، «number added» ۱۵، «missing» ۹.
+- **وارسی دقیق‌تر (`../fahares-sources/mt/review/recheck.py`):** هر واژۀ فارسیِ بیرون از «» در ترجمه باید با یک همسایه‌اش عیناً در متن فارسی باشد (پس از یکی کردن ي/ی، ك/ک، ة/ه، همزه‌ها و نیم‌فاصله)؛ تا ۵٪ خطا. ۶۳۶ متن گذشت. بازگرداندن خودکار نقل‌ها از متن اصلی کنار گذاشته شد: جایی که گیومه‌های منبع بد جفت شده‌اند، سخن فهرست‌نگار را هم فارسی می‌کرد.
+- **بازخوانی:** ۱۷۰ مورد در سه پرونده (`review/in-N.json`) به سه زیرعامل Opus؛ `review/out-N.json`: ۵۸ اصلاح، ۱۱۲ بی‌تغییر، ۳ مورد که کل متن نقل تشخیص داده شد و همان فارسی ماند. این‌ها با `prompt: fa-ar-2-read` در `translated.jsonl` آمده‌اند. وارسی خودکار هنوز ۱۶۴ «quote changed» بر آن‌ها می‌گیرد (نام در «» با املای عربی، سخن فهرست‌نگار درون گیومه): داوری خواننده بر آن مقدم گرفته شد.
+- **آمادۀ ورود:** `../fahares-sources/mt/new2.jsonl`، ۸۰۶ سطر (۳۷۵ `work`، ۴۳۱ `manuscript_note`).
