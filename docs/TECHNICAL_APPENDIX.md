@@ -18907,12 +18907,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `TextSearchTest` (برابری `sql('?')` در MariaDB با `needle()`، فهرست‌نگاران و کتابخانه‌ها با املای عربی).
 - **معرفی‌های عوض‌شده (۲۵ آذر ۱۴۰۵):** `mt:export` روی پروداکشن (فقط خواندن، با ssh ساده): `to_translate 18, chars 32122`؛ پوشۀ `../fahares-sources/mt/works-new/`. `mt-translate run` با `MT_GROUP_ITEMS=1`: ۱۲ پذیرفته، ۶ رد (۰٫۷۲ دلار). شش مورد با وارسی دقیق‌تر و خواندن پذیرفته شد (چهار نقل فارسیِ حفظ‌شده، دو نام درون «» با املای عربی؛ `prompt: fa-ar-2-read`). ورود با `prod-run --wait` پس از استقرار دستۀ ۵۰۸: `lines 18, new 16, changed 2`؛ صدور دوباره در همان اجرا: `texts 48076, translated 48076, to_translate 0`.
 
-### گام ۱۴.۶۹۱: نشان زبان متن چاپی
-- `source-items/show.blade.php`: `<x-ui.source-text :lang="$item->source->language">`، و `DataLang::attr()` روی `h1` وقتی مدخل عنوان دارد. `source-pages/show.blade.php`: `@datalang($source->language)` روی `.book-sheet__body`.
-- آزمون: `PublicTextNotesTest::test_a_page_and_an_entry_say_the_language_of_their_printed_text`. نشانی‌های عربی پیش از باز کردن صفحۀ عربی ساخته می‌شوند، چون پس از آن `route()` پیشوند `/ar` را خودش می‌افزاید.
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
 
 - **سرور:** `SuggestionInput::rules()` مقدار را فقط برای `kind=general` الزامی می‌داند و `clear` را می‌پذیرد. `columns()` برای `kind=field` همان سنجش‌های `Admin\SuggestionController::convert` (گام ۱۴.۶۰) را دارد: `SuggestionRegistry::clearable($field)`، مقدار کنونی ناتهی، و بی `clear` مقدار ناتهی («متن پیشنهاد را وارد کنید.»). با `clear`، `suggested_value` تهی است، `payload.clear = true` است و `person_id` و آوانگاری فرستاده نمی‌شوند. `MySuggestionsController::update` همین را به کار می‌برد و `SuggestionEditForm` حالت `clear` را به فرم ویرایش می‌دهد.
 - **فرم:** `x-suggest.desk` برای هر فیلد `clearable` را می‌فرستد (`clearable()` و مقدار کنونی ناتهی). `suggest-desk.js` وضعیت `clear` و `clearing` را دارد و در پیش‌نویس نگهش می‌دارد. خانه‌های مقدار درون `x-if="!clearing"` است تا `required` آن‌ها ارسال را نبندد.
 - **داوری:** بی‌تغییر؛ `field-approve` برای شخص گزینۀ `clear` را از پیش برمی‌گزیند و برای فیلدهای دیگر `applied_value` تهی فیلد را خالی می‌کند (`resolution.cleared`).
 - **آزمون:** `SuggestClearTest`.
+
+### گام ۱۴.۶۹۱: نشان زبان متن چاپی
+- `source-items/show.blade.php`: `<x-ui.source-text :lang="$item->source->language">`، و `DataLang::attr()` روی `h1` وقتی مدخل عنوان دارد. `source-pages/show.blade.php`: `@datalang($source->language)` روی `.book-sheet__body`.
+- آزمون: `PublicTextNotesTest::test_a_page_and_an_entry_say_the_language_of_their_printed_text`. نشانی‌های عربی پیش از باز کردن صفحۀ عربی ساخته می‌شوند، چون پس از آن `route()` پیشوند `/ar` را خودش می‌افزاید.
