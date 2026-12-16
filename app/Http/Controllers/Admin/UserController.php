@@ -131,7 +131,7 @@ class UserController extends Controller
         UserAvatar::remove($user);
         $this->logAvatar($request, $user, $old);
 
-        return back()->with('success', "تصویر [{$user->name}] برداشته شد و حرف نخست نامش به‌جای آن می‌آید.");
+        return back()->with('success', "تصویر [{$user->name}] برداشته شد.");
     }
 
     private function logAvatar(Request $request, User $user, ?string $old): void

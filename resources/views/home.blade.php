@@ -136,7 +136,7 @@
                                 @if($c->avatar_url)
                                     <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
                                 @else
-                                    <span class="w-full h-full grid place-items-center font-naskh text-3xl text-muted">{{ mb_substr($c->name, 0, 1) }}</span>
+                                    <x-ui.no-picture />
                                 @endif
                             </div>
                         </div>

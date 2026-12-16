@@ -18777,3 +18777,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`LinkNamedAuthorsCommand`:** `ProtectedColumns::for(Work::class)`. اثری که `author_id` یا `author_name` آن محافظت‌شده است، در بخش ۱، بخش ۳ (`tie`) و بخش ۲ (نقش author) کنار می‌ماند و «reviewed author kept» شمرده می‌شود. `LinkNamedAuthorsTest::test_a_work_whose_author_a_reviewer_set_or_cleared_is_left_alone`.
 - **`fahares:reviewed-drift [--type=manuscript|work|person]`:** فقط‌خواندنی. لاگ‌های verify/update بازبینی‌شده را می‌خواند (بی لاگ‌های rollback‌شده)، ستون‌های `metadata`، کلیدها و زمان‌ها را نمی‌سنجد، و هر مقدار متفاوت را با شمارۀ لاگ و پیشنهاد فهرست می‌کند. اگر تفاوتی باشد کد خروج ۱ است. `ReviewedDriftCommandTest`. اجرا روی `fahares_prod`: همان ۵ ستونِ سه مورد بالا.
 - **فرمان‌های بی‌محافظ:** ۲۲ فرمانِ موجود رکورد می‌نویسند (DB::table update، moveManuscript، ContributorRelations یا corpus_fix) و `ProtectedColumns` را نمی‌خوانند. فهرست در گزارش این گام آمده است.
+
+### گام ۱۴.۶۸۰: نیم‌تنۀ ساده به‌جای حرف نخست
+- `components/ui/no-picture.blade.php`: SVG با `viewBox="0 0 100 100"` و `preserveAspectRatio="xMidYMax meet"` (در قاب ۴:۵ محرابی روی لبۀ پایین می‌نشیند)، `w-full h-full text-line-strong`، نشانۀ `data-no-picture`.
+- `x-ui.avatar`: امضای مؤلفه (`user`، `name`، `size`، `kind`) دست نخورد. `name` دیگر کشیده نمی‌شود و فقط در قاعدۀ مهر `staff` به کار می‌رود. شاخۀ حرف نخست و شش رنگ وابسته به شناسه، و نشان خطی «کاربر بی‌نام» هر دو جای خود را به نیم‌تنه روی `bg-paper border-line` دادند. کلاس‌های اندازۀ متن از `$box` برداشته شد.
+- قاب‌ها: `catalogers/show` (به‌جای `text-8xl`)، `catalogers/index`، `home`، `manuscripts/show`، `admin/catalogers/index` و `admin/catalogers/edit`.
+- رشته‌ها: سه کلید «حرف نخست» از `lang/ar.json` برداشته شد و سه کلید تازه آمد. پیام‌های `ProfileController` و `Admin\UserController` کوتاه شد.
+- `NoPictureTest` (۴ آزمون): کاربر بی‌تصویر و نام اعتباری بی‌کاربر نیم‌تنه می‌گیرند و حرف نام دیده نمی‌شود، مهر `staff` می‌ماند، و صفحۀ فهرست‌نگار بی‌تصویر نیم‌تنه دارد.
+

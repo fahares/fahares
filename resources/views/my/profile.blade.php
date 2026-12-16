@@ -33,7 +33,7 @@
                     @switch($user->avatar_source)
                         @case('upload') {{ __('تصویری که خودتان بارگذاری کرده‌اید.') }} @break
                         @case('google') {{ __('رونوشت تصویر حساب گوگل شما؛ با هر ورود با گوگل تازه می‌شود.') }} @break
-                        @default {{ __('حرف نخست نام شما. می‌توانید تصویری بارگذاری کنید.') }}
+                        @default {{ __('هنوز تصویری ندارید و نشان سادۀ «بی‌تصویر» به‌جای آن می‌آید. می‌توانید تصویری بارگذاری کنید.') }}
                     @endswitch
                 </p>
                 <p class="m-0 text-muted text-xs">
@@ -58,7 +58,7 @@
             <form action="{{ route('profile.avatar.destroy') }}" method="POST" onsubmit="return confirm('{{ __('تصویر برداشته شود؟') }}')">
                 @csrf
                 @method('DELETE')
-                <x-ui.btn type="submit" variant="ghost" class="!px-0">{{ __('برداشتن تصویر و بازگشت به حرف نخست') }}</x-ui.btn>
+                <x-ui.btn type="submit" variant="ghost" class="!px-0">{{ __('برداشتن تصویر') }}</x-ui.btn>
             </form>
         @endif
     </x-ui.card>

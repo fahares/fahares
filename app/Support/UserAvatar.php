@@ -12,7 +12,7 @@ use InvalidArgumentException;
 
 /**
  * A user's picture (backlog item 66), in this order: one the user uploaded, then a local copy of their
- * Google picture taken at sign-in, then the initial of the name (x-ui.avatar). Pictures are cropped to a
+ * Google picture taken at sign-in, then a plain bust (x-ui.avatar, x-ui.no-picture; the initial of the name until step 14.680). Pictures are cropped to a
  * centred square, shrunk to SIZE and kept as WebP on the public disk; no page ever loads them from Google.
  */
 class UserAvatar
@@ -48,7 +48,7 @@ class UserAvatar
         }
     }
 
-    /** Back to the initial; a later Google sign-in does not bring the Google picture back. */
+    /** Back to the plain bust; a later Google sign-in does not bring the Google picture back. */
     public static function remove(User $user): void
     {
         self::deleteFile($user->avatar_path);

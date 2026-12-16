@@ -341,7 +341,7 @@
                             @if($cataloger->avatar_url)
                                 <img src="{{ $cataloger->avatar_url }}" alt="" class="w-full h-full object-cover sepia-[.85]">
                             @else
-                                <span class="font-naskh text-4xl text-muted">{{ mb_substr($cataloger->name, 0, 1) }}</span>
+                                <x-ui.no-picture />
                             @endif
                         </span>
                         <span class="min-w-0">

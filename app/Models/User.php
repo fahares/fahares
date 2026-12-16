@@ -129,7 +129,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         $this->permissionExceptionsCache = null;
     }
 
-    /** The user's picture, uploaded or copied from Google (backlog item 66); null means the initial of the name. */
+    /** The user's picture, uploaded or copied from Google (backlog item 66); null means the plain bust (x-ui.no-picture). */
     public function getAvatarUrlAttribute(): ?string
     {
         return $this->avatar_path ? asset('storage/' . $this->avatar_path) : null;
