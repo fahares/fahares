@@ -216,6 +216,12 @@ export default (config) => ({
     via: null,
     // the notes where the last click fell, when more than one piece lies there
     stack: [],
+    // a new note written in the margin, its piece marked meanwhile; the writer's own note edited in its card
+    // (step 14.684)
+    draft: false,
+    draftMarks: [],
+    editing: null,
+    editBody: '',
 
     init() {
         this.root = config.kind === 'source-page'
@@ -263,14 +269,18 @@ export default (config) => ({
     setMargin(on) {
         this.marginWanted = on;
         try { localStorage.setItem(MARGIN, on ? 'on' : 'off'); } catch (e) { /* storage closed */ }
-        if (!on) this.activate(null);
+        // a note being written goes on in the box under the page (sync()), not lost
+        if (!on && !this.draft) this.activate(null, true);
         this.sync();
     },
 
     // The margin shown or not, as the screen, the reader's choice and the page's notes say
     sync() {
         if (!this.rail) return;
-        this.railOn = this.wide && this.marginWanted && this.placed.length > 0;
+        // a page whose first note is being written has the margin for it already
+        this.railOn = this.wide && this.marginWanted && (this.placed.length > 0 || this.draft);
+        if (!this.railOn && this.draft) { this.cancelDraft(true); this.writing = true; }
+        if (!this.railOn) this.editing = null;
         this.page?.classList.toggle('note-margin-on', this.railOn);
         if (this.railOn) this.shown = null;
         else if (this.sized) { this.sized = 0; this.rail.parentElement.style.paddingBottom = ''; }
@@ -291,10 +301,13 @@ export default (config) => ({
         const top = this.rail.getBoundingClientRect().top;
         const head = this.rail.querySelector('[data-note-rail-head]')?.offsetHeight || 0;
         const gap = 8;
-        const items = this.placed.map((n) => {
-            const el = this.rail.querySelector('[data-rail-note="' + n.id + '"]');
-            const rect = this.marks[n.id][0].getClientRects()[0] || this.marks[n.id][0].getBoundingClientRect();
-            return el ? { id: n.id, el, want: Math.max(head + gap, rect.top - top - 6), height: el.offsetHeight } : null;
+        const ids = this.placed.map((n) => n.id).concat(this.draft ? ['draft'] : []);
+        const items = ids.map((id) => {
+            const el = this.rail.querySelector('[data-rail-note="' + id + '"]');
+            const first = this.marksOf(id)?.[0];
+            if (!el || !first) return null;
+            const rect = first.getClientRects()[0] || first.getBoundingClientRect();
+            return { id, el, want: Math.max(head + gap, rect.top - top - 6), height: el.offsetHeight };
         }).filter(Boolean).sort((a, b) => a.want - b.want);
         if (!items.length) return;
         let pin = items.findIndex((i) => i.id === this.active);
@@ -328,7 +341,7 @@ export default (config) => ({
     // The line from the end of the piece along its last line to the sheet's edge, and on to its card
     drawLine() {
         const id = this.hover ?? this.active;
-        const marks = id !== null && this.railOn ? this.marks[id] : null;
+        const marks = id !== null && this.railOn ? this.marksOf(id) : null;
         const card = marks && this.rail.querySelector('[data-rail-note="' + id + '"]');
         if (!card) { this.line = ''; return; }
         const rects = marks.flatMap((m) => [...m.getClientRects()]);
@@ -364,8 +377,12 @@ export default (config) => ({
     },
 
     // The card in hand, opened whole, with its piece lit and the line drawn; null puts it down
-    activate(id) {
+    activate(id, force = false) {
         if (this.active === id) return;
+        // a note being written or edited is not put down by a click elsewhere or Escape
+        if (!force && (this.draft || this.editing !== null)) return;
+        if (this.draft) this.cancelDraft(true);
+        this.editing = null;
         this.active = id;
         this.light();
         this.$nextTick(() => {
@@ -422,7 +439,7 @@ export default (config) => ({
     },
 
     check() {
-        if (this.writing || this.linking || this.fixing) return;
+        if (this.writing || this.linking || this.fixing || this.draft) return;
         const sel = window.getSelection();
         const range = sel && !sel.isCollapsed && sel.rangeCount ? sel.getRangeAt(0) : null;
         if (!range || !this.root || !this.root.contains(range.commonAncestorContainer) || !fold(sel.toString())) {
@@ -480,10 +497,80 @@ export default (config) => ({
             this.$nextTick(() => this.$refs.q?.focus());
             return;
         }
-        this.writing = true;
         this.linking = false;
         this.body = '';
+        if (this.railOn && this.startDraft()) return;
+        this.writing = true;
         this.$nextTick(() => this.$refs.body?.focus());
+    },
+
+    // The writing card in the margin, level with the piece, which stays marked while the selection is gone
+    startDraft() {
+        const sel = window.getSelection();
+        const range = sel?.rangeCount && !sel.isCollapsed ? sel.getRangeAt(0) : locate(this.root, [this.anchor])[0];
+        if (!range) return false;
+        this.draftMarks = wrap(range.cloneRange(), () => {
+            const mark = document.createElement('mark');
+            mark.className = 'desk-mark desk-mark--draft';
+            return mark;
+        });
+        if (!this.draftMarks.length) return false;
+        sel?.removeAllRanges();
+        this.pub = false;
+        this.editing = null;
+        this.hover = null;
+        this.draft = true;
+        this.active = 'draft';
+        this.light();
+        this.$nextTick(() => {
+            this.layout();
+            this.$refs.draftBody?.focus({ preventScroll: true });
+        });
+        return true;
+    },
+
+    // The writing card put away; `keep` leaves its words for the box that takes its place
+    cancelDraft(keep = false) {
+        unwrap(this.draftMarks);
+        this.draftMarks = [];
+        this.draft = false;
+        this.active = null;
+        if (!keep) this.body = '';
+        this.light();
+        this.$nextTick(() => this.layout());
+    },
+
+    marksOf(id) {
+        return id === 'draft' ? this.draftMarks : this.marks[id];
+    },
+
+    edit(note) {
+        this.editing = note.id;
+        this.editBody = note.body ?? '';
+        // the card's textarea is inside a loop of the margin, which $refs does not reach
+        this.$nextTick(() => { this.layout(); this.rail?.querySelector('[data-rail-edit-body]')?.focus(); });
+    },
+
+    // The writer's note saved from its card: a public one edited goes to review again (NotesController::update)
+    async saveEdit(note) {
+        const body = this.editBody.trim();
+        if (!body || this.saving) return;
+        this.saving = true;
+        try {
+            const res = await fetch(config.notesUrl + '/' + note.id, {
+                method: 'PATCH',
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
+                body: JSON.stringify({ body }),
+            });
+            if (!res.ok) throw new Error(res.status);
+            const saved = await res.json();
+            Object.assign(note, { html: saved.html, body: saved.body, public: saved.public, review_note: saved.review_note });
+            this.editing = null;
+            this.$nextTick(() => this.layout());
+        } catch (e) {
+            alert(t('ذخیره نشد؛ دوباره بکوشید.'));
+        }
+        this.saving = false;
     },
 
     async search() {
@@ -635,12 +722,15 @@ export default (config) => ({
             if (!res.ok) throw new Error(res.status);
             const saved = await res.json();
             const note = {
-                id: saved.id, html: saved.html, quote: this.anchor.quote, prefix: this.anchor.prefix, suffix: this.anchor.suffix,
+                id: saved.id, html: saved.html, body: saved.body, quote: this.anchor.quote, prefix: this.anchor.prefix, suffix: this.anchor.suffix,
                 mine: true, public: saved.public, credit: saved.credit_name, review_note: null,
             };
+            const inMargin = this.draft;
+            if (inMargin) this.cancelDraft();
             this.notes.push(note);
             this.draw([note]);
             this.sync();
+            if (inMargin) this.$nextTick(() => this.activate(note.id));
             window.getSelection().removeAllRanges();
             this.writing = false;
             config.count += 1;
