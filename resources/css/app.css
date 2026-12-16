@@ -729,6 +729,10 @@ html[dir="ltr"] body { direction: ltr; text-align: left; }
 /* «ادامه» of a long note, and «کمتر» */
 .note-card__more { display: none; }
 .note-card--long:not(.note-card--active) .note-card__more--open, .note-card--long.note-card--active .note-card__more--close { display: inline; }
+.note-card--editing .note-card__more { display: none !important; }
+.note-card--draft { cursor: auto; }
+/* the piece a note is being written on, while it is written */
+.desk-mark--draft { background: color-mix(in srgb, var(--color-gold, #c9a24a) 40%, transparent); border-bottom: 2px dashed var(--color-gold, #c9a24a); }
 .note-card__more { font-size: 0.6875rem; font-weight: 600; color: var(--color-cinnabar, #b33); cursor: pointer; }
 .note-card__more:hover { text-decoration: underline; }
 .note-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }

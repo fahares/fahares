@@ -13,7 +13,7 @@
     $on = fn () => \App\Models\NoteLink::with('note.links')->where('linkable_type', $record::class)
         ->where('linkable_id', $record->getKey())->where('page', (int) $page)->whereNotNull('quote');
     $mine = $user ? $on()->where('user_id', $user->id)->get()->filter(fn ($l) => $l->note)
-        ->map(fn ($l) => ['id' => $l->note_id, 'link' => $l->id, 'html' => (string) $l->note->html(), 'quote' => $l->quote, 'prefix' => $l->prefix,
+        ->map(fn ($l) => ['id' => $l->note_id, 'link' => $l->id, 'html' => (string) $l->note->html(), 'body' => $l->note->body, 'quote' => $l->quote, 'prefix' => $l->prefix,
             'suffix' => $l->suffix, 'mine' => true, 'public' => $l->note->public_status, 'credit' => $l->note->credit_name ?? $l->note->held_credit_name,
             'review_note' => $l->note->review_note])
         ->values() : collect();
@@ -259,6 +259,30 @@
         {{-- the notes in the margin beside the sheet, each card level with its piece (step 14.678) --}}
         <template x-teleport="[data-note-rail]">
             <div class="contents" @click.document="active !== null && ! $event.target.closest('[data-desk-note], .note-rail') && activate(null)" @keydown.escape.window="activate(null)">
+                {{-- a new note written in the margin, level with its piece (step 14.684) --}}
+                <template x-if="draft">
+                    <article class="note-card note-card--active note-card--draft" data-rail-note="draft" data-rail-draft @click.stop>
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="shrink-0 flex" x-html="config.myAvatar"></span>
+                            <span class="text-[11px] text-muted leading-snug"><b class="block text-xs text-ink">{{ __('یادداشت تازه') }}</b><span x-text="pub ? '{{ __('عمومی، برای همۀ خوانندگان') }}' : '{{ __('فقط برای خودتان') }}'"></span></span>
+                        </div>
+                        <textarea x-ref="draftBody" x-model="body" rows="4" maxlength="20000" placeholder="{{ __('یادداشت شما…') }}" data-rail-draft-body
+                                  @keydown.ctrl.enter.prevent="save()" @keydown.meta.enter.prevent="save()" @keydown.escape.stop="! body.trim() && cancelDraft()" @input="layout()"
+                                  class="w-full rounded-md border border-line-strong bg-paper px-2 py-1.5 text-[0.8125rem] text-ink leading-relaxed"></textarea>
+                        <div class="mt-1 space-y-1 text-[11px]">
+                            <label class="inline-flex items-center gap-1.5 text-ink"><input type="checkbox" x-model="pub" @change="$nextTick(() => layout())"> {{ __('عمومی هم باشد') }}</label>
+                            <div x-show="pub" x-cloak class="flex flex-wrap items-center gap-1 text-muted">
+                                {{ __('با نام') }} <input x-model="credit" maxlength="150" placeholder="{{ __('بی‌نام: «یک پژوهشگر»') }}" class="w-full border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink">
+                                <span x-text="config.canPublish ? '{{ __('بی‌درنگ منتشر می‌شود.') }}' : '{{ __('پس از داوری منتشر می‌شود.') }}'"></span>
+                            </div>
+                        </div>
+                        <div class="mt-1.5 flex items-center gap-2 text-[11px]">
+                            <span class="text-muted">{{ __('Ctrl+Enter برای ذخیره') }}</span>
+                            <button type="button" class="ms-auto text-muted hover:text-ink" @click="cancelDraft()">{{ __('انصراف') }}</button>
+                            <button type="button" class="px-3 py-0.5 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! body.trim()" @click="save()" data-rail-draft-save>{{ __('ذخیره') }}</button>
+                        </div>
+                    </article>
+                </template>
                 <div class="note-rail__head" data-note-rail-head>
                     <span x-text="'{{ __(':count یادداشت روی متن این صفحه') }}'.replace(':count', placed.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></span>
                     <button type="button" class="ms-auto hover:text-cinnabar" @click="setMargin(false)">{{ __('پنهان کن') }}</button>
@@ -266,7 +290,7 @@
                 <svg class="note-line" :class="lineTone === 'public' ? 'note-line--public' : ''" aria-hidden="true" data-note-line><path :d="line"></path></svg>
                 <template x-for="n in placed" :key="n.id">
                     <article class="note-card" :id="'rail-note-' + n.id" :data-rail-note="n.id" tabindex="0"
-                             :class="{ 'note-card--public': ! n.mine, 'note-card--pending': n.mine && n.public === 'pending', 'note-card--hover': hover === n.id, 'note-card--active': active === n.id }"
+                             :class="{ 'note-card--public': ! n.mine, 'note-card--pending': n.mine && n.public === 'pending', 'note-card--hover': hover === n.id, 'note-card--active': active === n.id, 'note-card--editing': editing === n.id }"
                              @mouseenter="hoverOn(n.id)" @mouseleave="hoverOn(null)" @click="activate(n.id)" @keydown.enter="activate(n.id)">
                         {{-- the writer, with their picture --}}
                         <div class="flex items-center gap-2 mb-1.5" data-note-by>
@@ -284,16 +308,29 @@
                                 </template>
                             </div>
                         </div>
-                        <div class="note-card__body" :class="active === n.id ? '' : 'note-card__body--short'" x-html="n.html" data-note-body></div>
+                        <div x-show="editing !== n.id" class="note-card__body" :class="active === n.id ? '' : 'note-card__body--short'" x-html="n.html" data-note-body></div>
+                        {{-- the writer's own note edited in its card (step 14.684) --}}
+                        <template x-if="editing === n.id">
+                            <div class="space-y-1.5 text-[11px]" @click.stop data-rail-edit>
+                                <textarea x-model="editBody" rows="5" maxlength="20000" data-rail-edit-body
+                                          @keydown.ctrl.enter.prevent="saveEdit(n)" @keydown.meta.enter.prevent="saveEdit(n)" @input="layout()"
+                                          class="w-full rounded-md border border-line-strong bg-paper px-2 py-1.5 text-[0.8125rem] text-ink leading-relaxed"></textarea>
+                                <p x-show="n.public === 'published' && ! config.canPublish" class="text-muted">{{ __('یادداشت ویرایش‌شده پیش از انتشار دوباره داوری می‌شود.') }}</p>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="ms-auto text-muted hover:text-ink" @click="editing = null; $nextTick(() => layout())">{{ __('انصراف') }}</button>
+                                    <button type="button" class="px-3 py-0.5 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! editBody.trim() || editBody.trim() === n.body" @click="saveEdit(n)" data-rail-edit-save>{{ __('ذخیره') }}</button>
+                                </div>
+                            </div>
+                        </template>
                         {{-- a long note (`note-card--long`, set by layout()) shows its first three lines; «ادامه» opens the rest --}}
                         <button type="button" class="note-card__more note-card__more--open" @click.stop="activate(n.id)" data-note-more>{{ __('ادامه') }}</button>
                         <button type="button" class="note-card__more note-card__more--close" @click.stop="activate(null)">{{ __('کمتر') }}</button>
-                        <template x-if="active === n.id && n.mine">
+                        <template x-if="active === n.id && n.mine && editing !== n.id">
                             <div class="mt-1.5 space-y-1 text-[11px]" @click.stop>
                                 <p class="text-muted" x-show="n.public && n.credit" x-text="'{{ __('عمومی، با نام :name') }}'.replace(':name', () => n.credit)"></p>
                                 <p class="text-muted" x-show="n.public === 'rejected' && n.review_note" x-text="'{{ __('یادداشت داور: :note') }}'.replace(':note', () => n.review_note)"></p>
                                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 border-t border-line">
-                                    <a href="{{ route('desk', ['tab' => 'notes']) }}" class="text-muted hover:text-cinnabar">{{ __('ویرایش در میز کار') }}</a>
+                                    <button type="button" class="text-muted hover:text-cinnabar" @click="edit(n)" data-rail-edit-button>{{ __('ویرایش') }}</button>
                                     <button type="button" class="text-muted hover:text-cinnabar" @click="setPublic(n, ! n.public)" x-text="n.public ? '{{ __('خصوصی کن') }}' : '{{ __('عمومی کن') }}'"></button>
                                     <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">{{ __('حذف') }}</button>
                                 </div>

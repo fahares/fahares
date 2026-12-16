@@ -18856,3 +18856,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`prod-run`:** پس از هر فرمان artisan (به‌جز خودِ drift)، `php artisan fahares:reviewed-drift` روی پروداکشن (فقط‌خواندنی، حدود ۳ ثانیه روی کپی) هنوز زیر قفل اجرا می‌شود. کد ۱ هشدار می‌دهد؛ `PROD_RUN_DRIFT=off` آن را خاموش می‌کند. قاعده در CLAUDE.md («Push and deploy»).
 - **اجرا در پروداکشن (۲۵ آذر ۱۴۰۵، با تأیید کاربر):** پشتیبان کامل با `ssh fahares-server` از `ywghcqimp5628ge4tygusi8q`، در `~/backups/before_step14_679_reviewed_restore_20261216_2019.sql.gz`. حجم ۵۰۴٬۶۱۰٬۷۱۳ بایت، `gzip -t` درست، «Database: default»، «Dump completed»، ۹۷ جدول، md5 `216b74ee374d0385773720e8819fdf6d`. روی میزبان می‌ماند. `restore-14679.php` (پیش‌تر با `DRY=1` روی `fahares_prod` آزموده شد) با `prod-run heuristic-dhawan-a46b9e` اجرا شد. اثر 26711: `author_id` و `author_name` خالی شد و سطر پدیدآور 32102 رفت (لاگ 275031). شخص 6637: `life_dates_raw` «ق 4 قمری»، سال وفات خالی، قرن ۴، بازۀ وفات خالی (لاگ 275032). هر دو لاگ `verify` به نام کاربر ۲ با `direct_edit` هستند. فایل `/tmp` پاک شد. `fahares:reviewed-drift` پس از اجرا گزارش داد «Every reviewed correction still holds» (نسخۀ 241167 را پیش‌تر جلسۀ گام ۱۴.۶۷۷ با پیشنهاد تازه به 51690 برده بود).
 
+
+### گام ۱۴.۶۸۴: نوشتن و ویرایش در کارت حاشیه
+- `text-anchor.js`: وقتی حاشیه پیداست، `open_('note')` به `startDraft()` می‌رود. `startDraft()` گزینش را (یا جای `anchor` را پس از ورود مهمان) با `wrap()` در نشانه‌های `desk-mark--draft` می‌پیچد، `draft = true` و `active = 'draft'` می‌گذارد، و کارت `[data-rail-draft]` در `layout()` و `drawLine()` با `marksOf('draft')` میان کارت‌ها چیده می‌شود. `cancelDraft(keep)` نشانه‌ها را برمی‌دارد. `save()` پس از ذخیره، پیش‌نویس را برمی‌دارد، یادداشت را می‌کشد و آن را در دست می‌گیرد. `sync()` اگر حاشیه هنگام نوشتن برود، پیش‌نویس را به جعبۀ `writing` می‌برد. `check()` تا پیش‌نویس باز است دکمۀ زیر گزینش را نشان نمی‌دهد.
+- ویرایش: `edit(note)` و `saveEdit(note)` با `PATCH desk.notes.update` (‏`{ body }`). پاسخ `toDesk()` به `html`، `body`، `public` و `review_note` کارت می‌نشیند. یادداشت‌های خود خواننده اکنون `body` را هم با خود دارند. `activate(id, force)` تا پیش‌نویس یا ویرایشی باز است، جز با `force` کاری نمی‌کند، پس `@click.document` و Escape آن را نمی‌بندند. جعبۀ ویرایش درون `x-for` است و `$refs` به آن نمی‌رسد، پس با `querySelector('[data-rail-edit-body]')` فوکوس می‌گیرد.
+- آزمون: `PublicTextNotesTest::test_a_page_with_notes_opens_with_room_for_their_margin` (‏`data-rail-draft`، `data-rail-edit-button` و متن یادداشت خود نویسنده).
+- **پروداکشن (۲۵ آذر ۱۴۰۵، به تأیید کاربر، پس از انتشار دستۀ ۵۰۳ با کامیت `f092bf35`):**
+  - **پشتیبان:** پشتیبان کامل با `ssh fahares-server` از `ywghcqimp5628ge4tygusi8q` گرفته شد، در `~/backups/before_step14_681_aghaznameh_20261216_2108.sql.gz`.
+    - حجم ۷۳۰٬۳۱۹٬۸۶۰ بایت، `gzip -t` درست، «Database: default»، «Dump completed» و ۹۷ جدول.
+    - md5 `c1cc26e98d0e90d0d4e4ed2e800b7893`.
+    - روی میزبان می‌ماند.
+  - **`sources:import-bibliography-names --only=aghaznameh`:** نخست اجرای آزمایشی، سپس `--now`، با `prod-run`. نتیجه: «made #100380 …, 4 volumes»، و «read 3, gained 2, lost 0, moved 0, unread 1; 2 works»، مانند تمرین.
+  - **`sources:backfill --only=registry`:** «volumes given pages 4»، «volumes made 0». `reviewed-drift` پس از هر دو اجرا: «Every reviewed correction still holds».
+  - **وارسی در fahares.net:**
+    - `/sources/aghaznameh` و `/sources` پاسخ ۲۰۰ دادند و منبع در فهرست منابع هست.
+    - `/works/65154` و `/works/40522` برگۀ `aghaznameh/v01/p0055.webp` و `v02/p0184.webp` را دارند.
+    - `api/page-images/aghaznameh/3` بخش‌های `[2,725]`، `[728,749]` و `[752,1056]` را می‌دهد، و `…/4` بخش‌های `[1,229]` و `[232,264]` را.
+    - `storage/logs` کانتینر پرونده‌ای ندارد.
