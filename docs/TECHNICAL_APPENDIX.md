@@ -18846,6 +18846,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. فرستادن پوشۀ `catalogs/aghaznameh`. **انجام شد (۲۵ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/aghaznameh/send.sh` (رونوشت `sezgin/send.sh`، شش جریان `tar | ssh fahares-app`) در یک دور همه را فرستاد. سپس فهرست نام و اندازۀ ۲٬۹۱۳ پرونده در دو سو یکسان بود.
   2. پس از استقرار این شاخه: `sources:import-bibliography-names --only=aghaznameh`، سپس `sources:backfill --only=registry`.
 
+### گام ۱۴.۶۸۳: فیلدهای `editorial_notes` و `residual_notes`
+
+- **`SuggestionRegistry`:** دو فیلد `input => list` با `meta_key` و `one_line_items`؛ فقط وقتی `keepsOldNotes()` درست است و فهرست خالی نیست (`recordFields` و `fieldOf`). رشتۀ ذخیره‌شدۀ `residual_notes` یک فهرست یک‌عضوی خوانده می‌شود و پس از تأیید همیشه فهرست ذخیره می‌شود.
+- **`LocalForms::isNoteList()`:** این دو فیلد ترجمه‌اند. `current()` هر مورد را در یک سطر می‌دهد (ترجمه، وگرنه خودِ متن؛ شکست سطر درون مورد به فاصله). `write()` شمار سطرها را با شمار موردها می‌سنجد و فقط سطرهای تغییرکرده را در `machine_text_translations` می‌نویسد (`edited`). ممیزی: `machine_translation => [table, rows => [[key, row], …]]`؛ `restoreTranslation()` این و شکل تک‌ردیف پیشین را برمی‌گرداند.
+- **قالب:** `field` روی سه `<x-ui.section>` در `manuscripts/show.blade.php`؛ یک سطر راهنما در `field-approve.blade.php` برای فیلد فهرستی.
+- **تست:** `OldNoteListsSuggestionTest` (۱۱ آزمون).
+
 ### گام ۱۴.۶۸۴: نوشتن و ویرایش در کارت حاشیه
 - `text-anchor.js`: وقتی حاشیه پیداست، `open_('note')` به `startDraft()` می‌رود. `startDraft()` گزینش را (یا جای `anchor` را پس از ورود مهمان) با `wrap()` در نشانه‌های `desk-mark--draft` می‌پیچد، `draft = true` و `active = 'draft'` می‌گذارد، و کارت `[data-rail-draft]` در `layout()` و `drawLine()` با `marksOf('draft')` میان کارت‌ها چیده می‌شود. `cancelDraft(keep)` نشانه‌ها را برمی‌دارد. `save()` پس از ذخیره، پیش‌نویس را برمی‌دارد، یادداشت را می‌کشد و آن را در دست می‌گیرد. `sync()` اگر حاشیه هنگام نوشتن برود، پیش‌نویس را به جعبۀ `writing` می‌برد. `check()` تا پیش‌نویس باز است دکمۀ زیر گزینش را نشان نمی‌دهد.
 - ویرایش: `edit(note)` و `saveEdit(note)` با `PATCH desk.notes.update` (‏`{ body }`). پاسخ `toDesk()` به `html`، `body`، `public` و `review_note` کارت می‌نشیند. یادداشت‌های خود خواننده اکنون `body` را هم با خود دارند. `activate(id, force)` تا پیش‌نویس یا ویرایشی باز است، جز با `force` کاری نمی‌کند، پس `@click.document` و Escape آن را نمی‌بندند. جعبۀ ویرایش درون `x-for` است و `$refs` به آن نمی‌رسد، پس با `querySelector('[data-rail-edit-body]')` فوکوس می‌گیرد.
@@ -18862,12 +18869,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - `/works/65154` و `/works/40522` برگۀ `aghaznameh/v01/p0055.webp` و `v02/p0184.webp` را دارند.
     - `api/page-images/aghaznameh/3` بخش‌های `[2,725]`، `[728,749]` و `[752,1056]` را می‌دهد، و `…/4` بخش‌های `[1,229]` و `[232,264]` را.
     - `storage/logs` کانتینر پرونده‌ای ندارد.
-### گام ۱۴.۶۸۳: فیلدهای `editorial_notes` و `residual_notes`
-
-- **`SuggestionRegistry`:** دو فیلد `input => list` با `meta_key` و `one_line_items`؛ فقط وقتی `keepsOldNotes()` درست است و فهرست خالی نیست (`recordFields` و `fieldOf`). رشتۀ ذخیره‌شدۀ `residual_notes` یک فهرست یک‌عضوی خوانده می‌شود و پس از تأیید همیشه فهرست ذخیره می‌شود.
-- **`LocalForms::isNoteList()`:** این دو فیلد ترجمه‌اند. `current()` هر مورد را در یک سطر می‌دهد (ترجمه، وگرنه خودِ متن؛ شکست سطر درون مورد به فاصله). `write()` شمار سطرها را با شمار موردها می‌سنجد و فقط سطرهای تغییرکرده را در `machine_text_translations` می‌نویسد (`edited`). ممیزی: `machine_translation => [table, rows => [[key, row], …]]`؛ `restoreTranslation()` این و شکل تک‌ردیف پیشین را برمی‌گرداند.
-- **قالب:** `field` روی سه `<x-ui.section>` در `manuscripts/show.blade.php`؛ یک سطر راهنما در `field-approve.blade.php` برای فیلد فهرستی.
-- **تست:** `OldNoteListsSuggestionTest` (۱۱ آزمون).
 
 ### گام ۱۴.۶۸۶: متن‌های مانده
 
