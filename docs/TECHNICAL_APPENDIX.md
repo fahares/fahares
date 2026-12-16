@@ -18840,6 +18840,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مانده برای پروداکشن (هر کدام با تأیید کاربر):**
   1. فرستادن پوشۀ `catalogs/aghaznameh`. **انجام شد (۲۵ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/aghaznameh/send.sh` (رونوشت `sezgin/send.sh`، شش جریان `tar | ssh fahares-app`) در یک دور همه را فرستاد. سپس فهرست نام و اندازۀ ۲٬۹۱۳ پرونده در دو سو یکسان بود.
   2. پس از استقرار این شاخه: `sources:import-bibliography-names --only=aghaznameh`، سپس `sources:backfill --only=registry`.
+
 ### گام ۱۴.۶۸۲: انتخاب موضوع، زبان و خط از فهرست
 - `SuggestionRegistry`: کلید `vocab` (`subjects`، `languages`، `scripts`) بر `subject_summary`، `language_summary`، `script_names` نسخه و `COLLECTION_FIELDS['script_names']`. `input` همان `text` ماند تا مسیرهای دیگر (میز داوری، applier، `SuggestionInput`) دست نخورند.
 - `App\Suggestions\Vocabularies`: `options()` (نام ذخیره‌شده، `tr('name')`، موضوع مادر؛ برای هر درخواست و زبان یک بار)، `separator()` («، » و برای خط « و »، چون `ScriptNameCleaner` «تحریری» را فقط پس از «و» خط دوم می‌شمارد)، `names()`، `unknown()` (با شکستن «و» مثل `WorkTerms::ids`)، `prefill()` (پیوندهای اثر به ترتیب نوشته؛ خط‌های نسخه با `is_primary` نخست؛ مجموعه یا رکورد بی‌پیوند از `names()` نوشته).
@@ -18856,7 +18857,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ReviewedColumnsGuardTest`:** هر فرمانی در `app/Console/Commands` که `DB::table('manuscripts'|'works'|'people')…->update/insert/delete` یا `'corpus_fix' =>` دارد، باید `ProtectedColumns` یا `ReviewedLock` یا `@reviewed-ok <دلیل>` داشته باشد. ۲۴ فرمانِ پیشین در `BEFORE` با آنچه می‌نویسند آمده‌اند (بررسی با زیرعامل). پرخطرها: `MergeShelfmarkTwins` (بازنویسی shelfmark)، `SplitAdabAlMashq` و `SplitQuranTranslations` (تصمیم خود کاربر، یک‌بار اجراشده؛ جابه‌جایی‌ها و ادغام‌هایشان اکنون زیر قفل است). فهرست فقط کوچک می‌شود.
 - **`prod-run`:** پس از هر فرمان artisan (به‌جز خودِ drift)، `php artisan fahares:reviewed-drift` روی پروداکشن (فقط‌خواندنی، حدود ۳ ثانیه روی کپی) هنوز زیر قفل اجرا می‌شود. کد ۱ هشدار می‌دهد؛ `PROD_RUN_DRIFT=off` آن را خاموش می‌کند. قاعده در CLAUDE.md («Push and deploy»).
 - **اجرا در پروداکشن (۲۵ آذر ۱۴۰۵، با تأیید کاربر):** پشتیبان کامل با `ssh fahares-server` از `ywghcqimp5628ge4tygusi8q`، در `~/backups/before_step14_679_reviewed_restore_20261216_2019.sql.gz`. حجم ۵۰۴٬۶۱۰٬۷۱۳ بایت، `gzip -t` درست، «Database: default»، «Dump completed»، ۹۷ جدول، md5 `216b74ee374d0385773720e8819fdf6d`. روی میزبان می‌ماند. `restore-14679.php` (پیش‌تر با `DRY=1` روی `fahares_prod` آزموده شد) با `prod-run heuristic-dhawan-a46b9e` اجرا شد. اثر 26711: `author_id` و `author_name` خالی شد و سطر پدیدآور 32102 رفت (لاگ 275031). شخص 6637: `life_dates_raw` «ق 4 قمری»، سال وفات خالی، قرن ۴، بازۀ وفات خالی (لاگ 275032). هر دو لاگ `verify` به نام کاربر ۲ با `direct_edit` هستند. فایل `/tmp` پاک شد. `fahares:reviewed-drift` پس از اجرا گزارش داد «Every reviewed correction still holds» (نسخۀ 241167 را پیش‌تر جلسۀ گام ۱۴.۶۷۷ با پیشنهاد تازه به 51690 برده بود).
-
 
 ### گام ۱۴.۶۸۳: فیلدهای `editorial_notes` و `residual_notes`
 
