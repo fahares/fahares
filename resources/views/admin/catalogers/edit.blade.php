@@ -30,7 +30,7 @@
                 @if($cataloger->avatar_url)
                     <img src="{{ $cataloger->avatar_url }}" alt="" class="size-full object-cover">
                 @else
-                    {{ mb_substr($cataloger->name, 0, 1) }}
+                    <x-ui.no-picture />
                 @endif
             </span>
             <p class="text-muted">نسخه‌ها: <b class="text-ink tabular-nums">{{ \App\Support\Fa::num($cataloger->manuscripts_count) }}</b></p>

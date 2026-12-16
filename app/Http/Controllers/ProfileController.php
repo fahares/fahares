@@ -96,6 +96,6 @@ class ProfileController extends Controller
     {
         UserAvatar::remove($request->user());
 
-        return back()->with('success', __('تصویر برداشته شد و حرف نخست نام شما به‌جای آن نمایش داده می‌شود.'));
+        return back()->with('success', __('تصویر برداشته شد.'));
     }
 }

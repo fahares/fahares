@@ -181,4 +181,27 @@ class LinkNamedAuthorsTest extends TestCase
         $this->run179()->expectsOutputToContain('reviewed: already 1')->assertSuccessful();
         $this->assertSame($logs, AuditLog::count());
     }
+
+    public function test_a_work_whose_author_a_reviewer_set_or_cleared_is_left_alone(): void
+    {
+        // step 14.679: the run of 28 Nov 2026 gave work 26711 back the author step 14.341 had cleared
+        $kalhor = $this->person('کلهر، محمد رضا بن محمد رحیم', ['life_dates_raw' => '1245 - 1310 قمری', 'death_year_hijri' => 1310]);
+        $cleared = $this->work('خوشنویسی', null);
+        AuditLog::create(['user_id' => null, 'auditable_type' => Work::class, 'auditable_id' => $cleared->id, 'action' => 'verify',
+            'old_values' => ['author_id' => $kalhor->id, 'author_name' => $kalhor->name], 'new_values' => ['author_id' => null, 'author_name' => null, 'direct_edit' => true]]);
+        $named = $this->work('سیاه‌مشق آزمایشی', 'کلهر، محمد رضا بن محمد رحیم', 'کلهر، محمد رضا بن محمد رحیم، 1245 - 1310 قمری');
+        AuditLog::create(['user_id' => User::factory()->create()->id, 'auditable_type' => Work::class, 'auditable_id' => $named->id, 'action' => 'verify',
+            'old_values' => ['author_name' => null], 'new_values' => ['author_name' => 'کلهر، محمد رضا بن محمد رحیم', 'suggestion_id' => 1]]);
+        $open = $this->work('قطعۀ آزمایشی', 'کلهر، محمد رضا بن محمد رحیم', 'کلهر، محمد رضا بن محمد رحیم، 1245 - 1310 قمری');
+        file_put_contents($this->file, json_encode(['works' => [
+            ['work_id' => $cleared->id, 'title' => 'خوشنویسی', 'role' => 'author', 'people' => [['name' => 'کلهر، محمد رضا بن محمد رحیم', 'dates' => '1245-1310 قمری']]],
+        ]], JSON_UNESCAPED_UNICODE));
+
+        $this->run179()->expectsOutputToContain('reviewed author kept 2')->assertSuccessful();
+
+        $this->assertNull($cleared->fresh()->author_id);
+        $this->assertNull($cleared->fresh()->author_name);
+        $this->assertNull($named->fresh()->author_id);
+        $this->assertSame($kalhor->id, $open->fresh()->author_id);
+    }
 }

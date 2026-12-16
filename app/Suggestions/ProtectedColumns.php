@@ -40,18 +40,27 @@ class ProtectedColumns
     /** @var array<int, string[]> record id => columns a sync left alone */
     private array $skipped = [];
 
-    /** With $ids, only those records' corrections are read (a page of the panel needs a few, not the whole log). */
-    public static function for(string $modelClass, ?array $ids = null): self
+    /** Keys that mark a log with no user as a reviewer's decision all the same (ReviewedLock, fahares:reviewed-drift). */
+    public const REVIEWED_KEYS = ['suggestion_id', 'direct_edit', 'review', 'followed_person'];
+
+    /**
+     * With $ids, only those records' corrections are read (a page of the panel needs a few, not the whole log). With
+     * $reviewedOnly, a log a batch command wrote of its own accord (no user and none of REVIEWED_KEYS) protects nothing.
+     */
+    public static function for(string $modelClass, ?array $ids = null, bool $reviewedOnly = false): self
     {
         $guard = new self;
         // ...and a copy made in the panel (ManuscriptCreator, backlog item 149): what its maker gave it is no
         // catalogue's text, so its «create» entry protects the columns it lists as a correction would
         AuditLog::where('auditable_type', $modelClass)->whereIn('action', ['verify', 'create'])
             ->when($ids !== null, fn ($q) => $q->whereIn('auditable_id', $ids ?: [0]))
-            ->select(['auditable_id', 'action', 'new_values'])
+            ->select(['auditable_id', 'action', 'new_values', 'user_id'])
             ->orderBy('id')
-            ->each(function (AuditLog $log) use ($guard) {
+            ->each(function (AuditLog $log) use ($guard, $reviewedOnly) {
                 if ($log->action === 'create' && empty($log->new_values['panel'])) {
+                    return;
+                }
+                if ($reviewedOnly && $log->user_id === null && ! array_intersect_key((array) $log->new_values, array_flip(self::REVIEWED_KEYS))) {
                     return;
                 }
                 foreach (array_keys($log->new_values ?? []) as $column) {
@@ -87,6 +96,12 @@ class ProtectedColumns
         $this->skipped[$id] = array_merge($this->skipped[$id] ?? [], ["@{$kind}"]);
 
         return true;
+    }
+
+    /** Every column and kind of child rows ('@people', …) reviewers changed on the record (ReviewedLock). */
+    public function columnsOf(int $id): array
+    {
+        return [...array_keys($this->columns[$id] ?? []), ...array_map(fn ($kind) => "@{$kind}", array_keys($this->rows[$id] ?? []))];
     }
 
     public function isEmpty(): bool

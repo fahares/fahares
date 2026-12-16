@@ -28,7 +28,7 @@
                         @if($cat->avatar_url)
                             <img src="{{ $cat->avatar_url }}" alt="" class="size-full object-cover" loading="lazy">
                         @else
-                            {{ mb_substr($cat->name, 0, 1) }}
+                            <x-ui.no-picture />
                         @endif
                     </span>
                     <span>

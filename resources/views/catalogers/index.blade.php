@@ -45,7 +45,7 @@
                             @if($cat->avatar_url)
                                 <img src="{{ $cat->avatar_url }}" alt="{{ $cat->name }}" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
                             @else
-                                <span class="font-naskh text-4xl text-muted">{{ mb_substr($cat->name, 0, 1) }}</span>
+                                <x-ui.no-picture />
                             @endif
                         </div>
                     </div>
