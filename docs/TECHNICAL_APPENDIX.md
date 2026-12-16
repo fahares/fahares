@@ -18862,3 +18862,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
     - `/works/65154` و `/works/40522` برگۀ `aghaznameh/v01/p0055.webp` و `v02/p0184.webp` را دارند.
     - `api/page-images/aghaznameh/3` بخش‌های `[2,725]`، `[728,749]` و `[752,1056]` را می‌دهد، و `…/4` بخش‌های `[1,229]` و `[232,264]` را.
     - `storage/logs` کانتینر پرونده‌ای ندارد.
+### گام ۱۴.۶۸۳: فیلدهای `editorial_notes` و `residual_notes`
+
+- **`SuggestionRegistry`:** دو فیلد `input => list` با `meta_key` و `one_line_items`؛ فقط وقتی `keepsOldNotes()` درست است و فهرست خالی نیست (`recordFields` و `fieldOf`). رشتۀ ذخیره‌شدۀ `residual_notes` یک فهرست یک‌عضوی خوانده می‌شود و پس از تأیید همیشه فهرست ذخیره می‌شود.
+- **`LocalForms::isNoteList()`:** این دو فیلد ترجمه‌اند. `current()` هر مورد را در یک سطر می‌دهد (ترجمه، وگرنه خودِ متن؛ شکست سطر درون مورد به فاصله). `write()` شمار سطرها را با شمار موردها می‌سنجد و فقط سطرهای تغییرکرده را در `machine_text_translations` می‌نویسد (`edited`). ممیزی: `machine_translation => [table, rows => [[key, row], …]]`؛ `restoreTranslation()` این و شکل تک‌ردیف پیشین را برمی‌گرداند.
+- **قالب:** `field` روی سه `<x-ui.section>` در `manuscripts/show.blade.php`؛ یک سطر راهنما در `field-approve.blade.php` برای فیلد فهرستی.
+- **تست:** `OldNoteListsSuggestionTest` (۱۱ آزمون).
+
+### گام ۱۴.۶۸۶: متن‌های مانده
+
+- **اسکریپت:** `MT_GROUP_ITEMS=1` هر متن را تنها می‌فرستد؛ پاسخ‌های ردشده با دلیل در `failed.jsonl` می‌مانند (خوانده می‌شود، وارد نمی‌شود).
+- **دور اول (Batch):** معرفی آثار ۴۷۴ → ۸۵ پذیرفته (۴٫۲۵ دلار)؛ یادداشت‌های ردشده ۱٬۱۴۴ → ۹۳۰ (۱٫۴۹ دلار)؛ یادداشت‌های بلند (`../fahares-sources/mt/rest-long/`، ۷٬۳۸۶ متن، ۳٫۸۷ میلیون نویسه) → ۷٬۰۹۷ (۳۲٫۶۲ دلار). ورود تولید: `lines 8112, bad_line 1, new 8111`؛ پس از آن `machine_translations` ۴۷٬۶۸۷ و `machine_text_translations` ۸۷٬۴۹۸ ردیف.
+- **دور دوم با نگه داشتن دلیل (۵٫۳۹ دلار، گروهی):** ۸۶ پذیرفته، ۸۰۶ رد: «persian outside quotes» ۶۳۶، «quote changed» ۱۴۶، «number added» ۱۵، «missing» ۹.
+- **وارسی دقیق‌تر (`../fahares-sources/mt/review/recheck.py`):** هر واژۀ فارسیِ بیرون از «» در ترجمه باید با یک همسایه‌اش عیناً در متن فارسی باشد (پس از یکی کردن ي/ی، ك/ک، ة/ه، همزه‌ها و نیم‌فاصله)؛ تا ۵٪ خطا. ۶۳۶ متن گذشت. بازگرداندن خودکار نقل‌ها از متن اصلی کنار گذاشته شد: جایی که گیومه‌های منبع بد جفت شده‌اند، سخن فهرست‌نگار را هم فارسی می‌کرد.
+- **بازخوانی:** ۱۷۰ مورد در سه پرونده (`review/in-N.json`) به سه زیرعامل Opus؛ `review/out-N.json`: ۵۸ اصلاح، ۱۱۲ بی‌تغییر، ۳ مورد که کل متن نقل تشخیص داده شد و همان فارسی ماند. این‌ها با `prompt: fa-ar-2-read` در `translated.jsonl` آمده‌اند. وارسی خودکار هنوز ۱۶۴ «quote changed» بر آن‌ها می‌گیرد (نام در «» با املای عربی، سخن فهرست‌نگار درون گیومه): داوری خواننده بر آن مقدم گرفته شد.
+- **آمادۀ ورود:** `../fahares-sources/mt/new2.jsonl`، ۸۰۶ سطر (۳۷۵ `work`، ۴۳۱ `manuscript_note`).
