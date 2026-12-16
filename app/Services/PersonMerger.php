@@ -39,8 +39,10 @@ class PersonMerger
                 }
             }
 
+            \App\Suggestions\ReviewedLock::check($source, ['*'], 'folding it into #' . $target->id);
             // The fields first: a name taken from the removed record is the one written on its works below
             $compared = MergeComparison::apply($source, $target, $fields);
+            \App\Suggestions\ReviewedLock::check($target, array_keys($target->getDirty()), 'taking the fields of #' . $source->id);
             $nameChoice = $compared['choices']['name'] ?? MergeComparison::ALIAS;
             ['aliases' => $addedAliases, 'wrong' => $addedWrongNames] = $this->collectNewNames($source, $target, $nameChoice);
             if ($nameChoice === MergeComparison::TAKE) {

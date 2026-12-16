@@ -80,6 +80,7 @@ class ContributorRelations
             $record->is_bika = false;
         }
 
+        ReviewedLock::check($record, array_keys($record->getDirty()), 'setting its ' . $role);
         $old = array_intersect_key($record->getOriginal(), $record->getDirty());
         $record->save();
         $new = $record->getChanges();

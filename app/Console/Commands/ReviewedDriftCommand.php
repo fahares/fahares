@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Manuscript;
 use App\Models\Person;
 use App\Models\Work;
+use App\Suggestions\ProtectedColumns;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -29,9 +30,6 @@ class ReviewedDriftCommand extends Command
 
     /** The record types, by the option's word. */
     private const TYPES = ['manuscript' => Manuscript::class, 'work' => Work::class, 'person' => Person::class];
-
-    /** Keys a log carries that mark it as a reviewer's decision. */
-    private const REVIEWED_KEYS = ['suggestion_id', 'direct_edit', 'review', 'followed_person'];
 
     /** Columns compared in no case: timestamps, and those the save hooks or the data's own moves rewrite in form. */
     private const SKIP = ['id', 'created_at', 'updated_at', 'metadata', 'shelfmark_key', 'collection_key', 'normalized_name', 'search_text'];
@@ -73,13 +71,16 @@ class ReviewedDriftCommand extends Command
         /** @var array<int, array<string, array{value: mixed, log: int, suggestion: ?int}>> $expected */
         $expected = [];
         AuditLog::where('auditable_type', $class)->whereIn('action', ['verify', 'update'])
+            // the reviewed logs only, in the query: the batch commands' logs are many
+            ->where(fn ($q) => $q->whereNotNull('user_id')
+                ->orWhereRaw("JSON_CONTAINS_PATH(new_values, 'one', '$." . implode("', '$.", ProtectedColumns::REVIEWED_KEYS) . "')"))
             ->select(['id', 'user_id', 'auditable_id', 'new_values'])->orderBy('id')
             ->each(function (AuditLog $log) use (&$expected, $columns, $rolledBack) {
                 $new = $log->new_values;
                 if (! is_array($new) || isset($rolledBack[$log->id])) {
                     return;
                 }
-                if ($log->user_id === null && ! array_intersect_key($new, array_flip(self::REVIEWED_KEYS))) {
+                if ($log->user_id === null && ! array_intersect_key($new, array_flip(ProtectedColumns::REVIEWED_KEYS))) {
                     return;
                 }
                 foreach (array_intersect_key($new, $columns) as $column => $value) {
