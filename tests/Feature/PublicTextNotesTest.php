@@ -85,6 +85,27 @@ class PublicTextNotesTest extends TestCase
         $this->actingAs($writer)->get(route('desk', ['tab' => 'notes']))->assertSee('منبع را بیاورید');
     }
 
+    public function test_a_page_with_notes_opens_with_room_for_their_margin(): void
+    {
+        [$url, $link] = $this->page();
+        $margin = 'note-margin-on';
+        $this->get($url)->assertOk()->assertSee('data-note-rail', false)->assertDontSee($margin);
+
+        // a private note: its writer's page has the margin, a guest's has not
+        $writer = $this->user();
+        $this->actingAs($writer);
+        $note = $this->write($link, false);
+        $this->get($url)->assertSee($margin)->assertSee('data-note-margin-toggle', false);
+        auth()->logout();
+        $this->get($url)->assertDontSee($margin);
+
+        // published, every reader's page has it; its piece lost, no longer
+        Note::find($note['id'])->update(['public_status' => 'published', 'published_at' => now()]);
+        $this->get($url)->assertSee($margin);
+        NoteLink::where('note_id', $note['id'])->update(['lost' => true]);
+        $this->get($url)->assertDontSee($margin);
+    }
+
     public function test_one_who_may_publish_publishes_at_once_and_a_held_name_waits_for_the_email(): void
     {
         [$url, $link] = $this->page();

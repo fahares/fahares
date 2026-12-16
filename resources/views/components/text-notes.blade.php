@@ -226,8 +226,52 @@
             </div>
         </div>
     </template>
-    {{-- the public notes of the page, as a list under the text --}}
-    <template x-if="publicCount">
+    @if($type === 'source-page')
+        {{-- the notes in the margin beside the sheet, each card level with its piece (step 14.678) --}}
+        <template x-teleport="[data-note-rail]">
+            <div class="contents" @click.outside="active && ! $event.target.closest('[data-desk-note], .note-rail') && activate(null)" @keydown.escape.window="activate(null)">
+                <div class="note-rail__head" data-note-rail-head>
+                    <span x-text="'{{ __(':count یادداشت روی متن این صفحه') }}'.replace(':count', placed.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></span>
+                    <button type="button" class="ms-auto hover:text-cinnabar" @click="setMargin(false)">{{ __('پنهان کن') }}</button>
+                </div>
+                <svg class="note-line" :class="lineTone === 'public' ? 'note-line--public' : ''" aria-hidden="true" data-note-line><path :d="line"></path></svg>
+                <template x-for="n in placed" :key="n.id">
+                    <article class="note-card" :id="'rail-note-' + n.id" :data-rail-note="n.id" tabindex="0"
+                             :class="{ 'note-card--public': ! n.mine, 'note-card--pending': n.mine && n.public === 'pending', 'note-card--hover': hover === n.id, 'note-card--active': active === n.id }"
+                             @mouseenter="hoverOn(n.id)" @mouseleave="hoverOn(null)" @click="activate(n.id)" @keydown.enter="activate(n.id)">
+                        <p class="text-[11px] text-muted">
+                            <template x-if="n.mine">
+                                <span>{{ __('یادداشت شما') }}<span x-show="n.public" x-text="' · ' + config.statuses[n.public]"></span></span>
+                            </template>
+                            <template x-if="! n.mine">
+                                <span><b class="text-ink" x-text="n.name"></b> · <span x-text="n.date"></span></span>
+                            </template>
+                        </p>
+                        <div class="note-card__body" :class="active === n.id ? '' : 'note-card__body--short'" x-html="n.html"></div>
+                        <template x-if="active === n.id && n.mine">
+                            <div class="mt-1.5 space-y-1 text-[11px]" @click.stop>
+                                <p class="text-muted" x-show="n.public && n.credit" x-text="'{{ __('عمومی، با نام :name') }}'.replace(':name', () => n.credit)"></p>
+                                <p class="text-muted" x-show="n.public === 'rejected' && n.review_note" x-text="'{{ __('یادداشت داور: :note') }}'.replace(':note', () => n.review_note)"></p>
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 border-t border-line">
+                                    <a href="{{ route('desk', ['tab' => 'notes']) }}" class="text-muted hover:text-cinnabar">{{ __('ویرایش در میز کار') }}</a>
+                                    <button type="button" class="text-muted hover:text-cinnabar" @click="setPublic(n, ! n.public)" x-text="n.public ? '{{ __('خصوصی کن') }}' : '{{ __('عمومی کن') }}'"></button>
+                                    <button type="button" class="text-muted hover:text-red-600" @click="remove(n)">{{ __('حذف') }}</button>
+                                </div>
+                            </div>
+                        </template>
+                    </article>
+                </template>
+            </div>
+        </template>
+        {{-- the margin shown or hidden, on a screen wide enough for it --}}
+        <template x-teleport="[data-page-tools]">
+            <x-ui.btn size="sm" x-show="wide && placed.length" x-cloak x-on:click="setMargin(! railOn)" ::aria-pressed="railOn ? 'true' : 'false'" data-note-margin-toggle>
+                <span x-text="railOn ? '{{ __('پنهان کردن حاشیه') }}' : '{{ __('یادداشت‌ها در حاشیه') }}'">{{ __('یادداشت‌ها در حاشیه') }}</span>
+            </x-ui.btn>
+        </template>
+    @endif
+    {{-- the public notes of the page, as a list under the text; in the margin when it is shown --}}
+    <template x-if="publicCount && ! railOn">
         <details class="basis-full text-[11px] text-muted" data-text-notes-public>
             <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></summary>
             <template x-for="n in notes.filter(n => n.public === 'published' && marks[n.id])" :key="n.id">

@@ -162,6 +162,8 @@ export function unwrap(marks) {
 
 // Where a guest's selection waits while they sign in (step 14.582)
 const PENDING = 'fahares-text-note';
+// The reader's choice to hide the margin of the notes (step 14.678)
+const MARGIN = 'fahares-note-margin';
 
 // The Alpine component of <x-text-notes>: the selection's button, the writing box, the marks and the note shown.
 // A note is the reader's own (`mine`), private or public, or another's published note, marked in another colour.
@@ -198,6 +200,18 @@ export default (config) => ({
     shown: null,
     px: 0,
     py: 0,
+    // the margin of the notes on a wide screen (step 14.678): the card in hand, the one under the pointer, and the
+    // line from the piece to its card
+    rail: null,
+    page: null,
+    wide: false,
+    railOn: false,
+    marginWanted: true,
+    active: null,
+    hover: null,
+    line: '',
+    lineTone: '',
+    sized: 0,
 
     init() {
         this.root = config.kind === 'source-page'
@@ -207,6 +221,7 @@ export default (config) => ({
         this.draw(this.notes);
         this.drawLinks(this.links);
         this.drawFixes(this.corrections);
+        this.margin();
         // from a record's «یادکرد در منابع، به پیوند خوانندگان»: the linked piece in sight
         const linked = /^#link-(\d+)$/.exec(location.hash);
         if (linked && this.linkMarks['l' + linked[1]]) {
@@ -217,8 +232,135 @@ export default (config) => ({
         if (target && this.marks[target[1]]) {
             this.marks[target[1]][0].scrollIntoView({ block: 'center' });
             this.marks[target[1]].forEach((m) => m.classList.add('desk-mark--on'));
+            if (this.railOn) this.$nextTick(() => this.activate(Number(target[1])));
         }
         this.resume();
+    },
+
+    // The notes whose piece is in the text, in the order of their pieces
+    get placed() {
+        return this.notes.filter((n) => this.marks[n.id]);
+    },
+
+    // Sets up the margin of a source page: shown on a wide screen when the page has notes, unless the reader hid it
+    margin() {
+        this.rail = config.kind === 'source-page' ? document.querySelector('[data-note-rail]') : null;
+        if (!this.rail) return;
+        this.page = document.querySelector('[data-note-page]');
+        try { this.marginWanted = localStorage.getItem(MARGIN) !== 'off'; } catch (e) { /* storage closed */ }
+        const wide = window.matchMedia('(min-width: 1280px)');
+        this.wide = wide.matches;
+        wide.addEventListener('change', (e) => { this.wide = e.matches; this.sync(); });
+        // the sheet's size changes with the window, the fonts and the page's width: the cards follow
+        new ResizeObserver(() => this.layout()).observe(this.rail.parentElement);
+        this.sync();
+    },
+
+    setMargin(on) {
+        this.marginWanted = on;
+        try { localStorage.setItem(MARGIN, on ? 'on' : 'off'); } catch (e) { /* storage closed */ }
+        if (!on) this.activate(null);
+        this.sync();
+    },
+
+    // The margin shown or not, as the screen, the reader's choice and the page's notes say
+    sync() {
+        if (!this.rail) return;
+        this.railOn = this.wide && this.marginWanted && this.placed.length > 0;
+        this.page?.classList.toggle('note-margin-on', this.railOn);
+        if (this.railOn) this.shown = null;
+        else if (this.sized) { this.sized = 0; this.rail.parentElement.style.paddingBottom = ''; }
+        this.$nextTick(() => this.layout());
+    },
+
+    // Each card level with the first line of its piece, below the margin's head. A card that would cover the one
+    // above it goes down; the card in hand stands at its piece, and those above it go up to make room for it.
+    layout() {
+        if (!this.railOn || !this.rail) return;
+        const top = this.rail.getBoundingClientRect().top;
+        const head = this.rail.querySelector('[data-note-rail-head]')?.offsetHeight || 0;
+        const gap = 8;
+        const items = this.placed.map((n) => {
+            const el = this.rail.querySelector('[data-rail-note="' + n.id + '"]');
+            const rect = this.marks[n.id][0].getClientRects()[0] || this.marks[n.id][0].getBoundingClientRect();
+            return el ? { id: n.id, el, want: Math.max(head + gap, rect.top - top - 6), height: el.offsetHeight } : null;
+        }).filter(Boolean).sort((a, b) => a.want - b.want);
+        if (!items.length) return;
+        let pin = items.findIndex((i) => i.id === this.active);
+        if (pin < 0) pin = 0;
+        items[pin].at = items[pin].want;
+        for (let i = pin + 1; i < items.length; i++) {
+            items[i].at = Math.max(items[i].want, items[i - 1].at + items[i - 1].height + gap);
+        }
+        for (let i = pin - 1; i >= 0; i--) {
+            items[i].at = Math.min(items[i].want, items[i + 1].at - items[i].height - gap);
+        }
+        // pushed above the head: the whole stack goes down
+        const over = head + gap - items[0].at;
+        if (over > 0) {
+            items[0].at += over;
+            for (let i = 1; i < items.length; i++) items[i].at = Math.max(items[i].at, items[i - 1].at + items[i - 1].height + gap);
+        }
+        items.forEach((i) => { i.el.style.top = i.at + 'px'; });
+        // a stack longer than the sheet: the room under the sheet grows, so the cards do not cover what follows
+        const last = items[items.length - 1];
+        const need = Math.ceil(last.at + last.height + gap);
+        const sheet = this.rail.parentElement;
+        const room = Math.max(0, need - (sheet.offsetHeight - this.sized));
+        if (room !== this.sized) {
+            this.sized = room;
+            sheet.style.paddingBottom = room ? room + 'px' : '';
+        }
+        this.drawLine();
+    },
+
+    // The line from the end of the piece along its last line to the sheet's edge, and on to its card
+    drawLine() {
+        const id = this.hover ?? this.active;
+        const marks = id !== null && this.railOn ? this.marks[id] : null;
+        const card = marks && this.rail.querySelector('[data-rail-note="' + id + '"]');
+        if (!card) { this.line = ''; return; }
+        const rects = marks.flatMap((m) => [...m.getClientRects()]);
+        const end = rects[rects.length - 1];
+        const box = this.rail.getBoundingClientRect();
+        const sheet = this.rail.parentElement.getBoundingClientRect();
+        const rtl = getComputedStyle(this.rail).direction === 'rtl';
+        const x0 = (rtl ? end.left : end.right) - box.left;
+        const y0 = end.bottom - box.top;
+        const edge = (rtl ? sheet.left : sheet.right) - box.left;
+        // the card's place as laid out, not as it is while it slides there
+        const x1 = rtl ? box.width : 0;
+        const y1 = (parseFloat(card.style.top) || 0) + 14;
+        this.line = `M ${x0} ${y0} H ${edge} L ${x1} ${y1}`;
+        this.lineTone = this.notes.find((n) => n.id === id)?.mine === false ? 'public' : '';
+    },
+
+    hoverOn(id) {
+        this.hover = id;
+        this.light();
+        this.drawLine();
+    },
+
+    // The card in hand, opened whole, with its piece lit and the line drawn; null puts it down
+    activate(id) {
+        if (this.active === id) return;
+        this.active = id;
+        this.light();
+        this.$nextTick(() => {
+            this.layout();
+            const card = id !== null && this.rail?.querySelector('[data-rail-note="' + id + '"]');
+            if (card) {
+                const r = card.getBoundingClientRect();
+                if (r.bottom > window.innerHeight || r.top < 0) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+        });
+    },
+
+    light() {
+        Object.entries(this.marks).forEach(([id, marks]) => {
+            const on = Number(id) === this.active || Number(id) === this.hover;
+            marks.forEach((m) => m.classList.toggle('desk-mark--on', on));
+        });
     },
 
     get publicCount() {
@@ -250,6 +392,8 @@ export default (config) => ({
                 mark.className = note.mine === false ? 'desk-mark desk-mark--public' : 'desk-mark';
                 mark.dataset.deskNote = note.id;
                 mark.addEventListener('click', (e) => this.open(note, e));
+                mark.addEventListener('mouseenter', () => { if (this.railOn) this.hoverOn(note.id); });
+                mark.addEventListener('mouseleave', () => { if (this.railOn) this.hoverOn(null); });
                 return mark;
             });
         });
@@ -472,6 +616,7 @@ export default (config) => ({
             };
             this.notes.push(note);
             this.draw([note]);
+            this.sync();
             window.getSelection().removeAllRanges();
             this.writing = false;
             config.count += 1;
@@ -484,6 +629,7 @@ export default (config) => ({
 
     open(note, e) {
         if (window.getSelection()?.toString()) return;
+        if (this.railOn) { e.stopPropagation?.(); this.activate(note.id); return; }
         const rect = e.target.getBoundingClientRect();
         this.px = rect.left + rect.width / 2;
         this.py = rect.bottom;
@@ -506,6 +652,7 @@ export default (config) => ({
         this.moving = null;
         window.getSelection().removeAllRanges();
         this.draw([note]);
+        this.sync();
     },
 
     // Opens a public note from the list under the text: its piece comes into sight
@@ -528,9 +675,10 @@ export default (config) => ({
         note.public = saved.public;
         note.credit = saved.credit_name;
         note.review_note = saved.review_note;
-        this.shown = { ...note };
+        if (!this.railOn) this.shown = { ...note };
         const i = this.notes.findIndex((n) => n.id === note.id);
         if (i >= 0) this.notes[i] = note;
+        this.$nextTick(() => this.layout());
     },
 
     close() {
@@ -547,6 +695,9 @@ export default (config) => ({
         this.notes = this.notes.filter((n) => n.id !== note.id);
         this.lost = this.lost.filter((n) => n.id !== note.id);
         this.shown = null;
+        if (this.active === note.id) this.active = null;
+        if (this.hover === note.id) this.hover = null;
+        this.sync();
         config.count = Math.max(0, config.count - 1);
         window.dispatchEvent(new CustomEvent('desk-note-count', { detail: config.count }));
     },

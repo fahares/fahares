@@ -23,7 +23,10 @@
 {{-- One printed page of a source (plan docs/plans/source-page-text.md), set as a book's page: the running head, the
      text with each entry's heading linking to its entry page, the page number at the foot. The entries and works of
      the page, its image and «رفتن به صفحه» are beside it; the arrow keys turn the page. --}}
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
+{{-- the notes on the page's text stand in a margin beside the sheet on a wide screen (step 14.678): a page with
+     notes opens with room for it, and resources/js/text-anchor.js takes it away when the reader hides the margin --}}
+<div @class(['note-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6', 'note-margin-on' => \App\Models\NoteLink::shownOn($printed->volume, (int) $printed->page, auth()->user())])
+     data-note-page
      x-data="{ go(url) { if (url) window.location = url } }"
      @keydown.window.arrow-right="if (! ['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) go(@js($pageUrl($printed->previous)))"
      @keydown.window.arrow-left="if (! ['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) go(@js($pageUrl($printed->next)))">
@@ -47,7 +50,7 @@
 
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px] items-start">
         <x-source.cite-quote :cite="\App\Support\SourceReference::forPage($printed)->inText()" within=".book-sheet" class="min-w-0">
-        <div class="min-w-0 space-y-5" x-data="{ copied: false }">
+        <div class="min-w-0 space-y-5" x-data="{ copied: false }" data-note-column>
             {{-- turning the page: back, the page to go to, and on, always on one row; the same bar under the sheet. The
                  page's tools follow on a row of their own, so a new tool never pushes «on» under the rest (step 14.576) --}}
             <div class="book-bar {{ $width }} mx-auto">
@@ -78,6 +81,7 @@
                 </div>
             </div>
 
+            <div class="relative mx-auto {{ $width }}" data-note-sheet>
             <article @class(['book-sheet mx-auto', $width, 'book-sheet--columns' => $printed->columns() > 1, 'book-sheet--columns-3' => $printed->columns() > 2, 'book-sheet--odd' => $odd]) data-printed-page>
                 <header class="book-sheet__head">
                     <span @class(['book-sheet__folio', 'order-last' => $odd])>{{ Num::digits($printed->page) }}</span>
@@ -168,6 +172,9 @@
 
                 <footer class="book-sheet__foot" aria-hidden="true">{{ Num::digits($printed->page) }}</footer>
             </article>
+            {{-- the margin of the notes, filled by <x-text-notes> --}}
+            <div class="note-rail" data-note-rail data-anchor-skip></div>
+            </div>
 
             <nav class="flex justify-between gap-4 text-sm {{ $width }} mx-auto" aria-label="{{ __('صفحه‌های پیش و پس، زیر برگه') }}">
                 @if($printed->previous)
