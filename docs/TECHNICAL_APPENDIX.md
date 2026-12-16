@@ -18832,3 +18832,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مانده برای پروداکشن (هر کدام با تأیید کاربر):**
   1. فرستادن پوشۀ `catalogs/aghaznameh`. **انجام شد (۲۵ آذر ۱۴۰۵، به تأیید کاربر):** `../fahares-sources/aghaznameh/send.sh` (رونوشت `sezgin/send.sh`، شش جریان `tar | ssh fahares-app`) در یک دور همه را فرستاد. سپس فهرست نام و اندازۀ ۲٬۹۱۳ پرونده در دو سو یکسان بود.
   2. پس از استقرار این شاخه: `sources:import-bibliography-names --only=aghaznameh`، سپس `sources:backfill --only=registry`.
+- **پروداکشن (۲۵ آذر ۱۴۰۵، به تأیید کاربر، پس از انتشار دستۀ ۵۰۳ با کامیت `f092bf35`):**
+  - **پشتیبان:** پشتیبان کامل با `ssh fahares-server` از `ywghcqimp5628ge4tygusi8q` گرفته شد، در `~/backups/before_step14_681_aghaznameh_20261216_2108.sql.gz`.
+    - حجم ۷۳۰٬۳۱۹٬۸۶۰ بایت، `gzip -t` درست، «Database: default»، «Dump completed» و ۹۷ جدول.
+    - md5 `c1cc26e98d0e90d0d4e4ed2e800b7893`.
+    - روی میزبان می‌ماند.
+  - **`sources:import-bibliography-names --only=aghaznameh`:** نخست اجرای آزمایشی، سپس `--now`، با `prod-run`. نتیجه: «made #100380 …, 4 volumes»، و «read 3, gained 2, lost 0, moved 0, unread 1; 2 works»، مانند تمرین.
+  - **`sources:backfill --only=registry`:** «volumes given pages 4»، «volumes made 0». `reviewed-drift` پس از هر دو اجرا: «Every reviewed correction still holds».
+  - **وارسی در fahares.net:**
+    - `/sources/aghaznameh` و `/sources` پاسخ ۲۰۰ دادند و منبع در فهرست منابع هست.
+    - `/works/65154` و `/works/40522` برگۀ `aghaznameh/v01/p0055.webp` و `v02/p0184.webp` را دارند.
+    - `api/page-images/aghaznameh/3` بخش‌های `[2,725]`، `[728,749]` و `[752,1056]` را می‌دهد، و `…/4` بخش‌های `[1,229]` و `[232,264]` را.
+    - `storage/logs` کانتینر پرونده‌ای ندارد.
