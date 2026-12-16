@@ -32,11 +32,11 @@ class SourcePageViewTest extends TestCase
             ->assertSee('<a href="' . route('sources.show', 'monzavi') . '#v6" class="hover:text-cinnabar">ج ۶</a>', false)
             ->assertSee('فهرستواره کتاب‌های فارسی، ج ۶، ص ۳۶۱', false)
             // the entry that runs on from p. 360, its label leading to that page; then the three that start here,
-            // whose headings link no work yet and so are not links: the entry's own page is only beside the sheet
+            // whose headings link no work yet and so are not links: the entry's own page is only in the head above the sheet
             ->assertSee('href="' . url('/sources/monzavi/6/page/360') . '" class="book-sheet__cont"', false)
             ->assertSee('ادامۀ «تحفة الامیر» از ص ۳۶۰', false)
             ->assertSee('<span class="book-sheet__heading" data-entry-heading>*تحفة الایادی.</span>', false)
-            ->assertSee('href="' . $items['361#2']->url() . '" class="flex', false)
+            ->assertSee('href="' . $items['361#2']->url() . '" class="text-ink hover:text-cinnabar" data-page-entry', false)
             ->assertDontSee('data-work-link', false)
             ->assertSee('همان سراینده و نویسندۀ پرکاری', false)
             ->assertSee('/sources/monzavi/6/page/360', false)

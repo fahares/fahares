@@ -24,8 +24,9 @@
      text with each entry's heading linking to its entry page, the page number at the foot. The entries and works of
      the page, its image and «رفتن به صفحه» are beside it; the arrow keys turn the page. --}}
 {{-- the notes on the page's text stand in a margin beside the sheet on a wide screen (step 14.678): a page with
-     notes opens with room for it, and resources/js/text-anchor.js takes it away when the reader hides the margin --}}
-<div @class(['note-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6', 'note-margin-on' => \App\Models\NoteLink::shownOn($printed->volume, (int) $printed->page, auth()->user())])
+     notes opens with room for it, and resources/js/text-anchor.js takes it away when the reader hides the margin.
+     PREVIEW ONLY: ?rail=start puts the margin at the lines' start, to compare the two sides; removed once chosen --}}
+<div @class(['note-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6', 'note-margin-on' => \App\Models\NoteLink::shownOn($printed->volume, (int) $printed->page, auth()->user()), 'note-rail-start' => request('rail') === 'start', 'note-page--wide' => $printed->columns() > 1])
      data-note-page
      x-data="{ go(url) { if (url) window.location = url } }"
      @keydown.window.arrow-right="if (! ['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) go(@js($pageUrl($printed->previous)))"
@@ -48,7 +49,7 @@
 
     <h1 class="sr-only">{{ $source->title }}، {{ $printed->placeLabel() }}</h1>
 
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_260px] items-start">
+    <div>
         <x-source.cite-quote :cite="\App\Support\SourceReference::forPage($printed)->inText()" within=".book-sheet" class="min-w-0">
         <div class="min-w-0 space-y-5" x-data="{ copied: false }" data-note-column>
             {{-- turning the page: back, the page to go to, and on, always on one row; the same bar under the sheet. The
@@ -81,6 +82,67 @@
                 </div>
             </div>
 
+            {{-- the page's head above the sheet, in place of a column beside it (step 14.678): the printed page's
+                 picture, the entries or works the page holds, and the works of Fahares tied to them --}}
+            @php
+                $records = $printed->items->isEmpty() && $printed->records ? collect($printed->records)->where('kind', 'work') : null;
+                $copies = $records !== null ? collect($printed->records)->where('kind', 'manuscript')->count() : 0;
+                $shown = $records ?? $printed->items;
+            @endphp
+            <div class="page-head {{ $width }} mx-auto flex items-start gap-4 border border-line bg-surface p-3" x-data="{ all: false }" data-page-head>
+                @if($viewer)
+                    <button type="button" @click="$dispatch('open-catalog-viewer', @js($viewer))" class="shrink-0 w-20 group cursor-pointer text-center" title="{{ __('دیدن برگه در :source', ['source' => $sourceName]) }}" data-viewer-card>
+                        <span class="block aspect-[3/4] overflow-hidden border border-line bg-white">
+                            <img src="{{ $printed->thumbUrl() }}" alt="{{ __('برگۀ :place', ['place' => $printed->placeLabel()]) }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('[data-viewer-card]').remove()">
+                        </span>
+                        <span class="block mt-1 text-[11px] font-semibold text-cinnabar">{{ __('دیدن برگه') }}</span>
+                    </button>
+                @endif
+                <div class="min-w-0 flex-1 space-y-2 text-sm">
+                    <div>
+                        <span class="text-xs text-muted">{{ $records !== null ? __('آثار این صفحه') : __('مدخل‌های این صفحه') }}</span>
+                        @if($shown->isEmpty())
+                            <p class="text-muted">{{ __('این صفحه مدخلی ندارد.') }}</p>
+                        @else
+                            <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                                @foreach($shown as $i => $entry)
+                                    <li @if($loop->index >= 8) x-show="all" x-cloak @endif class="flex items-baseline gap-1.5">
+                                        <span class="w-1.5 h-1.5 shrink-0 rotate-45 bg-gold translate-y-[-2px]" aria-hidden="true"></span>
+                                        @if($records !== null)
+                                            <a href="{{ $entry['url'] }}" class="text-ink hover:text-cinnabar" data-page-record>{{ $entry['title'] }}</a>
+                                        @else
+                                            <a href="{{ $entry->url() }}" class="text-ink hover:text-cinnabar" data-page-entry>{{ $entry->title ?: __('پیش از نخستین مدخل') }}@if($entry->entry_number)<span class="text-xs text-muted"> {{ Num::digits('(' . __('ش') . ' ' . $entry->entry_number . ')') }}</span>@endif
+                                                @if($entry->page_start < $printed->page)<span class="text-[11px] text-muted"> {{ Num::digits(__('از :place', ['place' => __($printed->unit()) . ' ' . $entry->page_start])) }}</span>@endif</a>
+                                        @endif
+                                    </li>
+                                @endforeach
+                                @if($shown->count() > 8)
+                                    <li x-show="! all"><button type="button" class="text-xs text-muted hover:text-cinnabar" @click="all = true">{{ Num::digits('+' . ($shown->count() - 8)) }}</button></li>
+                                @endif
+                            </ul>
+                        @endif
+                        @if($copies)<p class="mt-1 text-xs text-muted">{{ Num::digits(__(':count نسخه، با پیوند در متن', ['count' => $copies])) }}</p>@endif
+                    </div>
+                    @if($links->isNotEmpty())
+                        <div id="page-works" class="pt-2 border-t border-line">
+                            <span class="text-xs text-muted">{{ __('آثار فهارس') }}</span>
+                            <ul class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                                @foreach($links as $link)
+                                    <li class="flex items-start gap-1" data-machine-item="{{ $link->reviewKey() }}" data-item-link>
+                                        <span class="min-w-0">
+                                            <a href="{{ route('works.show', $link->citable) }}" class="font-bold text-ink hover:text-cinnabar">{{ $link->citable->primary_title }}</a>
+                                            @if($link->citable->author_label)<span class="text-xs text-muted">، {{ $link->citable->author_label }}</span>@endif
+                                        </span>
+                                        @if($link->isAwaitingReview())
+                                            <x-ui.machine-badge class="shrink-0 mt-0.5" :text="$link->machineNote()" :review="$link->badgeReview()" />
+                                        @endif
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                </div>
+            </div>
             <div class="relative mx-auto {{ $width }}" data-note-sheet>
             <article @class(['book-sheet mx-auto', $width, 'book-sheet--columns' => $printed->columns() > 1, 'book-sheet--columns-3' => $printed->columns() > 2, 'book-sheet--odd' => $odd]) data-printed-page>
                 <header class="book-sheet__head">
@@ -186,66 +248,6 @@
             </nav>
         </div>
         </x-source.cite-quote>
-
-        <aside class="space-y-4 lg:sticky lg:top-24">
-            @if($printed->items->isEmpty() && $printed->records)
-                <x-ui.card class="space-y-3">
-                    <div class="text-xs text-muted">{{ __('آثار این صفحه') }}</div>
-                    @foreach(collect($printed->records)->where('kind', 'work') as $record)
-                        <a href="{{ $record['url'] }}" class="flex items-baseline gap-1.5 text-sm text-ink hover:text-cinnabar" data-page-record>
-                            <span class="w-1.5 h-1.5 shrink-0 rotate-45 bg-gold translate-y-[-2px]" aria-hidden="true"></span>
-                            <span class="min-w-0">{{ $record['title'] }}</span>
-                        </a>
-                    @endforeach
-                    @php $copies = collect($printed->records)->where('kind', 'manuscript')->count(); @endphp
-                    @if($copies)<p class="text-xs text-muted">{{ Num::digits(__(':count نسخه، با پیوند در متن', ['count' => $copies])) }}</p>@endif
-                </x-ui.card>
-            @else
-            <x-ui.card class="space-y-3">
-                <div class="text-xs text-muted">{{ __('مدخل‌های این صفحه') }}</div>
-                @forelse($printed->items as $item)
-                    <a href="{{ $item->url() }}" class="flex items-baseline gap-1.5 text-sm text-ink hover:text-cinnabar" data-page-entry>
-                        <span class="w-1.5 h-1.5 shrink-0 rotate-45 bg-gold translate-y-[-2px]" aria-hidden="true"></span>
-                        <span class="min-w-0">{{ $item->title ?: __('پیش از نخستین مدخل') }}@if($item->entry_number)<span class="text-xs text-muted"> {{ Num::digits('(' . __('ش') . ' ' . $item->entry_number . ')') }}</span>@endif
-                            @if($item->page_start < $printed->page)<span class="block text-[11px] text-muted">{{ Num::digits(__('از :place', ['place' => __($printed->unit()) . ' ' . $item->page_start])) }}</span>@endif
-                        </span>
-                    </a>
-                @empty
-                    <p class="text-sm text-muted">{{ __('این صفحه مدخلی ندارد.') }}</p>
-                @endforelse
-            </x-ui.card>
-            @endif
-
-            @if($links->isNotEmpty())
-                <x-ui.card class="space-y-3" id="page-works">
-                    <div class="text-xs text-muted">{{ __('آثار فهارس') }}</div>
-                    @foreach($links as $link)
-                        <div class="flex items-start gap-1 text-sm" data-machine-item="{{ $link->reviewKey() }}" data-item-link>
-                            <div class="min-w-0">
-                                <a href="{{ route('works.show', $link->citable) }}" class="font-bold text-ink hover:text-cinnabar">{{ $link->citable->primary_title }}</a>
-                                @if($link->citable->author_label)<div class="text-xs text-muted">{{ $link->citable->author_label }}</div>@endif
-                            </div>
-                            @if($link->isAwaitingReview())
-                                <x-ui.machine-badge class="shrink-0 mt-0.5" :text="$link->machineNote()" :review="$link->badgeReview()" />
-                            @endif
-                        </div>
-                    @endforeach
-                </x-ui.card>
-            @endif
-
-            @if($viewer)
-                <x-ui.card data-viewer-card>
-                    <div class="text-xs text-muted mb-3">{{ __('برگۀ چاپی') }}</div>
-                    <button type="button" @click="$dispatch('open-catalog-viewer', @js($viewer))" class="block w-full group cursor-pointer" title="{{ __('دیدن برگه در :source', ['source' => $sourceName]) }}">
-                        <div class="aspect-[3/4] overflow-hidden border border-line bg-white">
-                            <img src="{{ $printed->thumbUrl() }}" alt="{{ __('برگۀ :place', ['place' => $printed->placeLabel()]) }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('[data-viewer-card]').remove()">
-                        </div>
-                        <span class="block mt-1.5 text-xs font-semibold text-cinnabar">{{ __('دیدن برگه') }}</span>
-                    </button>
-                </x-ui.card>
-            @endif
-
-        </aside>
     </div>
 </div>
 @endsection

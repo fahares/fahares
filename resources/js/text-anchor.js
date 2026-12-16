@@ -212,6 +212,8 @@ export default (config) => ({
     line: '',
     lineTone: '',
     sized: 0,
+    // the link of the text a mark lies in, opened from the note shown instead of at the first click
+    via: null,
 
     init() {
         this.root = config.kind === 'source-page'
@@ -321,18 +323,29 @@ export default (config) => ({
         const card = marks && this.rail.querySelector('[data-rail-note="' + id + '"]');
         if (!card) { this.line = ''; return; }
         const rects = marks.flatMap((m) => [...m.getClientRects()]);
-        const end = rects[rects.length - 1];
         const box = this.rail.getBoundingClientRect();
         const sheet = this.rail.parentElement.getBoundingClientRect();
-        const rtl = getComputedStyle(this.rail).direction === 'rtl';
-        const x0 = (rtl ? end.left : end.right) - box.left;
-        const y0 = end.bottom - box.top;
-        const edge = (rtl ? sheet.left : sheet.right) - box.left;
+        // the margin on the sheet's left or right: the line leaves the piece at its side nearest the margin
+        const left = box.left < sheet.left;
+        const near = rects.reduce((a, r) => (left ? r.left < a.left : r.right > a.right) ? r : a);
+        const x0 = (left ? near.left : near.right) - box.left;
+        const y0 = near.bottom - box.top;
+        const edge = (left ? sheet.left : sheet.right) - box.left;
         // the card's place as laid out, not as it is while it slides there
-        const x1 = rtl ? box.width : 0;
+        const x1 = left ? box.width : 0;
         const y1 = (parseFloat(card.style.top) || 0) + 14;
         this.line = `M ${x0} ${y0} H ${edge} L ${x1} ${y1}`;
         this.lineTone = this.notes.find((n) => n.id === id)?.mine === false ? 'public' : '';
+    },
+
+    // A mark inside a link of the text (an entry's heading, a record's line): the click opens the mark's note, not the
+    // link, which the note then offers. The link's own handler (a catalogue's viewer) does not run either.
+    through(e) {
+        const a = e.target.closest?.('a[href]');
+        if (!a || !this.root.contains(a)) { this.via = null; return; }
+        e.preventDefault();
+        e.stopPropagation();
+        this.via = { href: a.href, text: a.textContent.replace(/\s+/g, ' ').trim().slice(0, 80) };
     },
 
     hoverOn(id) {
@@ -544,6 +557,7 @@ export default (config) => ({
     openFix(fix, e) {
         if (window.getSelection()?.toString()) return;
         e.stopPropagation();
+        this.through(e);
         const rect = e.target.getBoundingClientRect();
         this.px = rect.left + rect.width / 2;
         this.py = rect.bottom;
@@ -579,6 +593,7 @@ export default (config) => ({
     openLink(link, e) {
         if (window.getSelection()?.toString()) return;
         e.stopPropagation();
+        this.through(e);
         const rect = e.target.getBoundingClientRect();
         this.px = rect.left + rect.width / 2;
         this.py = rect.bottom;
@@ -629,7 +644,14 @@ export default (config) => ({
 
     open(note, e) {
         if (window.getSelection()?.toString()) return;
-        if (this.railOn) { e.stopPropagation?.(); this.activate(note.id); return; }
+        // in the margin the note is in sight already: a mark inside a link leaves the link to work
+        if (this.railOn) {
+            if (e.target.closest?.('a[href]')) return;
+            e.stopPropagation?.();
+            this.activate(note.id);
+            return;
+        }
+        if (e.preventDefault) this.through(e); else this.via = null;
         const rect = e.target.getBoundingClientRect();
         this.px = rect.left + rect.width / 2;
         this.py = rect.bottom;

@@ -110,6 +110,8 @@
                 </p>
                 <p x-show="shownFix?.kind === 'print' && shownFix?.status === 'published'" class="text-[11px] text-muted">{{ __('در خود چاپ چنین آمده است، و متن همان‌گونه مانده است.') }}</p>
                 <p x-show="shownFix?.reason" class="text-[11px] text-ink" x-text="shownFix?.reason"></p>
+                {{-- the text's own link, when the mark lies in one: its click opened this instead (step 14.678) --}}
+                <a x-show="via" :href="via?.href" class="block text-[11px] text-muted hover:text-cinnabar truncate" data-text-via>{!! __('پیوند همین تکه: :link', ['link' => '<b class="text-ink" x-text="via?.text"></b>']) !!} ←</a>
                 <p class="text-[11px] text-muted pt-1 border-t border-line">
                     {!! __('از :name', ['name' => '<b class="text-ink" x-text="shownFix?.mine ? \'' . e(__('شما')) . '\' : shownFix?.name"></b>']) !!}
                     <template x-if="shownFix?.mine && shownFix?.status !== 'published'"><span> · <b class="text-ink" x-text="config.fixStatuses[shownFix.status]"></b></span></template>
@@ -163,6 +165,8 @@
                 <p class="text-[11px] text-muted" x-text="shownLink?.target.type"></p>
                 <a :href="shownLink?.target.url" class="block font-bold text-ink hover:text-cinnabar leading-relaxed" x-text="shownLink?.target.label"></a>
                 <p x-show="shownLink?.target.sub" class="text-[11px] text-muted" x-text="shownLink?.target.sub"></p>
+                {{-- the text's own link, when the mark lies in one: its click opened this instead (step 14.678) --}}
+                <a x-show="via" :href="via?.href" class="block text-[11px] text-muted hover:text-cinnabar truncate" data-text-via>{!! __('پیوند همین تکه: :link', ['link' => '<b class="text-ink" x-text="via?.text"></b>']) !!} ←</a>
                 <p class="text-[11px] text-muted pt-1 border-t border-line">
                     {!! __('پیوند از :name', ['name' => '<b class="text-ink" x-text="shownLink?.name"></b>']) !!}
                     <template x-if="shownLink?.mine && shownLink?.status !== 'published'"><span> · <b class="text-ink" x-text="config.statuses[shownLink.status]"></b></span></template>
@@ -203,6 +207,8 @@
                  :style="{ left: px + 'px', top: py + 'px' }"
                  class="fixed z-40 -translate-x-1/2 mt-2 w-80 max-w-[90vw] p-3 bg-surface border border-gold shadow-xl rounded-lg text-sm space-y-2" data-text-note-shown>
                 <div class="text-ink leading-relaxed max-h-60 overflow-y-auto" x-html="shown?.html"></div>
+                {{-- the text's own link, when the mark lies in one: its click opened this instead (step 14.678) --}}
+                <a x-show="via" :href="via?.href" class="block text-[11px] text-muted hover:text-cinnabar truncate" data-text-via>{!! __('پیوند همین تکه: :link', ['link' => '<b class="text-ink" x-text="via?.text"></b>']) !!} ←</a>
                 <template x-if="shown && ! shown.mine">
                     <p class="text-[11px] text-muted" data-text-note-by>— <b class="text-ink" x-text="shown.name"></b> · <span x-text="shown.date"></span></p>
                 </template>
