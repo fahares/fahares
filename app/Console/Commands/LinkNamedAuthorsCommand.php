@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Person;
 use App\Models\Work;
 use App\Models\WorkPerson;
+use App\Suggestions\ProtectedColumns;
 use App\Suggestions\RecordCreator;
 use App\Support\EntryColumns;
 use Illuminate\Console\Command;
@@ -29,6 +30,10 @@ use Illuminate\Support\Facades\DB;
  * holds the bare name gets the person. Every change is in the audit log («update» of the work, «create» of the
  * person) and can be undone there. Without --apply nothing is written; --review=FILE writes the cases left for review
  * (TSV). Safe to run again: a tied work has its author.
+ *
+ * A work whose author a reviewer set or cleared (an approved suggestion or a direct edit, ProtectedColumns) is left
+ * as the reviewer left it and reported (step 14.679): the run of 28 Nov 2026 gave work 26711 back the author that
+ * step 14.341 had taken away on the catalogue's own word.
  */
 class LinkNamedAuthorsCommand extends Command
 {
@@ -45,11 +50,14 @@ class LinkNamedAuthorsCommand extends Command
 
     private array $review = [];
 
+    private ProtectedColumns $guard;
+
     public function handle(RecordCreator $creator): int
     {
         $apply = (bool) $this->option('apply');
         $this->counts = [];
         $this->review = [];
+        $this->guard = ProtectedColumns::for(Work::class);
 
         $run = function () use ($creator, $apply) {
             // the review list's cases, judged one by one, before the rules (part 3)
@@ -129,6 +137,7 @@ class LinkNamedAuthorsCommand extends Command
             file_put_contents($file, "why\tname\tworks\tcopies\twork_ids\tdetail\n" . implode("\n", $rows) . "\n");
             $this->line("review written to {$file}");
         }
+        $this->guard->printTo($this, 'work');
         $this->info($apply ? 'Done.' : 'Dry run: nothing written.');
 
         return self::SUCCESS;
@@ -206,6 +215,9 @@ class LinkNamedAuthorsCommand extends Command
 
     private function tie(object $row, ?Person $person, string $what, bool $apply): void
     {
+        if ($this->reviewedAuthor((int) $row->id, "#{$row->id} «{$row->author_name}»")) {
+            return;
+        }
         $this->counts[$what] = ($this->counts[$what] ?? 0) + 1;
         if (! $apply || ! $person) {
             return;
@@ -252,6 +264,9 @@ class LinkNamedAuthorsCommand extends Command
                     || ($plan['role'] === 'author' && $work->author_id !== null)) {
                     $this->count('file: already', "#{$work->id} {$role} «{$named['name']}»");
 
+                    continue;
+                }
+                if ($plan['role'] === 'author' && $this->reviewedAuthor($work->id, "#{$work->id} «{$work->primary_title}» ← «{$named['name']}»")) {
                     continue;
                 }
                 $life = self::life('، ' . $named['dates'], '');
@@ -356,6 +371,18 @@ class LinkNamedAuthorsCommand extends Command
                 $this->tie($work, $person, 'reviewed link to a new person', $apply);
             }
         }
+    }
+
+    /** Whether a reviewed correction set the work's author columns; such a work is counted and left alone. */
+    private function reviewedAuthor(int $workId, string $line): bool
+    {
+        $columns = ['author_id' => null, 'author_name' => null];
+        if (count($this->guard->strip($workId, $columns)) === count($columns)) {
+            return false;
+        }
+        $this->count('reviewed author kept', $line);
+
+        return true;
     }
 
     private function count(string $what, string $line): void
