@@ -18815,7 +18815,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **وارسی:** جاهای ناهمسان (ج ۳ برگ‌های ۱۲۵–۱۳۰، ۳۵۹–۳۶۴، ۷۲۸–۷۳۱ و ۷۵۰–۷۵۳؛ ج ۴ برگ‌های ۲۲۹–۲۳۵) دوباره روی سرصفحه دیده شدند.
 - **تصویرها:**
   - **فرمان:** `scripts/facsimile/extract_edition_pages.py … --code aghaznameh --volume N --map …/vNN.map.json --width 1100 --mupdf`.
-  - **خروجی:** ۸۰۰ + ۸۰۰ + ۱۰۵۱ + ۲۶۲ = ۲٬۹۱۳ تصویر، حدود ۳۲۰ مگابایت، در `storage/app/public/catalogs/aghaznameh/` در checkout اصلی.
+  - **خروجی:** ۸۰۰ + ۸۰۰ + ۱۰۵۱ + ۲۶۲ = ۲٬۹۱۳ تصویر، ۳۶۳ مگابایت، در `storage/app/public/catalogs/aghaznameh/` در checkout اصلی.
   - **سنجش چاپ:** ص ۵۵ ج ۱ مدخل «منصة العذاری فی شرح قصاری» حسین بن علی بن حسن را دارد (اثر 65154). ص ۱۸۴ ج ۲ «شرح فصوص الحکم» سلیمان بن علی تلمسانی را دارد (اثر 40522). یعنی دو ارجاع از دو.
 - **ثبت:**
   - **جدول‌ها:** سطر `aghaznameh` (`new`، `bibliography`، ۴ جلد) در `bibliography_sources.tsv`، و نام «آغازنامه» در `bibliography_names.tsv`. هر دو هم در `database/data` و هم در `fahares-corpus/catalogs` آمدند.
