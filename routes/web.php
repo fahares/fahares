@@ -192,6 +192,11 @@ Route::get('/api/suggestions/people', [SuggestionController::class, 'people'])
 Route::get('/api/suggestions/lookup', [SuggestionController::class, 'lookup'])
     ->middleware('throttle:120,1')
     ->name('suggestions.lookup');
+// The site's subjects, languages or scripts for the form's picker, fetched when it opens (step 14.682)
+Route::get('/api/suggestions/vocab/{list}', [SuggestionController::class, 'vocab'])
+    ->whereIn('list', array_keys(\App\Suggestions\Vocabularies::LISTS))
+    ->middleware('throttle:120,1')
+    ->name('suggestions.vocab');
 
 // Feedback about the site from any page
 // A visitor has seen a public notice or followed its link

@@ -947,8 +947,11 @@ class SuggestionWorkflowTest extends TestCase
 
         try {
             // the form carries the list, and starts from the linked names in the wording's order
-            $page = $this->get(route('works.show', $work))->assertOk()->assertSee('x-data="vocabPicker()"', false)->getContent();
-            $this->assertStringContainsString(json_encode("فقه {$tag}", JSON_UNESCAPED_UNICODE), $page);
+            // (the list comes when the picker opens, not with the page)
+            $this->get(route('works.show', $work))->assertOk()->assertSee('x-data="vocabPicker()"', false)
+                ->assertSee('subjects?locale=' . config('locales.default'), false);
+            $this->getJson(route('suggestions.vocab', ['list' => 'subjects']))->assertOk()->assertJsonFragment(['name' => "فقه {$tag}", 'label' => "فقه {$tag}"]);
+            $this->getJson('/api/suggestions/vocab/people')->assertNotFound();
             $field = SuggestionRegistry::fieldOf($work, 'subject_summary');
             $this->assertSame("اصول {$tag}، فقه {$tag}", \App\Suggestions\Vocabularies::prefill($work, $field, $work->subject_summary));
             $this->assertSame(["تاریخ {$tag}"], \App\Suggestions\Vocabularies::unknown('subjects', "فقه {$tag}، تاریخ {$tag}"));

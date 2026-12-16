@@ -106,6 +106,18 @@ class SuggestionController extends Controller
     /**
      * Target picker for relational suggestions: a pasted fahares link or id, or a title/name search.
      */
+    /**
+     * One of the site's lists for the picker of a subject, a language or a script (step 14.682), in the language of
+     * the page that asks: loaded when the picker opens, so the record pages do not carry the lists.
+     */
+    public function vocab(Request $request, string $list)
+    {
+        $locale = (string) $request->query('locale', config('locales.default'));
+        $locale = array_key_exists($locale, \App\Support\Locales::active()) ? $locale : config('locales.default');
+
+        return response()->json(\App\Support\Locales::in($locale, fn () => \App\Suggestions\Vocabularies::options($list)));
+    }
+
     public function lookup(Request $request)
     {
         // The catalogers of a source's volumes (step 14.58): by a pasted /catalogers/ link, an id or a name

@@ -42,7 +42,8 @@
                 default => $current ?? '',
             },
             // the site's list to choose from, for a subject, a language or a script (step 14.682)
-            'vocab' => isset($def['vocab']) ? ['items' => \App\Suggestions\Vocabularies::options($def['vocab']),
+            // (the list itself is fetched when the picker opens, from url)
+            'vocab' => isset($def['vocab']) ? ['url' => route('suggestions.vocab', ['list' => $def['vocab'], 'locale' => app()->getLocale()]),
                 'separator' => \App\Suggestions\Vocabularies::separator($def['vocab'])] : null,
             'pending' => (int) ($pending[$name] ?? 0),
             'adopted' => isset($adopted[$name]),
