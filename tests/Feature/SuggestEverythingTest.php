@@ -1,0 +1,282 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\AuditLog;
+use App\Models\FieldSuggestion;
+use App\Models\Library;
+use App\Models\Manuscript;
+use App\Models\Person;
+use App\Models\Source;
+use App\Models\SourceEntry;
+use App\Models\SourceVolume;
+use App\Models\User;
+use App\Models\Work;
+use App\Suggestions\SuggestionRegistry;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Tests\TestCase;
+
+/**
+ * Step 14.689 (backlog item 193, docs/plans/suggest-everything.md): data the record pages showed with no way to suggest
+ * a correction. For each: the button is on the page, a suggestion is stored, the approval changes the data, the page
+ * shows it, and the audit log's rollback puts the earlier value back.
+ */
+class SuggestEverythingTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $member;
+
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Notification::fake();
+        $this->member = User::create(['name' => 'پژوهشگر', 'email' => 'se-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'user']);
+        $this->member->markEmailAsVerified();
+        $this->admin = User::create(['name' => 'داور', 'email' => 'se-admin-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'admin']);
+        $this->admin->markEmailAsVerified();
+    }
+
+    private function work(): Work
+    {
+        return Work::create(['primary_title' => 'اثر آزمون ' . uniqid(), 'clean_title' => 'اثر آزمون', 'slug' => 'se-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+    }
+
+    private function copy(array $attributes = []): Manuscript
+    {
+        return Manuscript::create($attributes + ['work_id' => $this->work()->id, 'sequence_number' => 1, 'volume_number' => 1, 'page_start' => 1, 'shelfmark' => '77']);
+    }
+
+    private function library(array $attributes = []): Library
+    {
+        return Library::create($attributes + ['name' => 'کتابخانۀ آزمون ' . uniqid(), 'city' => 'قم', 'slug' => 'se-lib-' . uniqid()]);
+    }
+
+    private function person(array $attributes = []): Person
+    {
+        return Person::create($attributes + ['name' => 'شخص آزمون ' . uniqid(), 'normalized_name' => 'شخص آزمون', 'slug' => 'se-p-' . uniqid()]);
+    }
+
+    private function source(array $attributes = []): Source
+    {
+        $source = Source::create($attributes + ['code' => 'se-cat-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست آزمون', 'volumes_count' => 1]);
+        SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1]);
+
+        return $source;
+    }
+
+    private function suggest(Model $record, string $field, ?string $value, array $extra = [])
+    {
+        return $this->actingAs($this->member)->postJson('/suggestions', $extra + ['type' => SuggestionRegistry::typeKey($record::class), 'id' => $record->id,
+            'kind' => 'field', 'field_name' => $field, 'suggested_value' => $value, 'rationale_citation' => 'مأخذ آزمون']);
+    }
+
+    private function approve(Model $record, array $extra = []): FieldSuggestion
+    {
+        $s = FieldSuggestion::where('suggestable_type', $record::class)->where('suggestable_id', $record->id)->where('status', 'pending')->latest('id')->firstOrFail();
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), $extra + ['applied_value' => $s->suggested_value, 'revision_category' => 'scholarly_correction'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('approved', $s->fresh()->status);
+
+        return $s;
+    }
+
+    private function rollback(Model $record): void
+    {
+        $log = AuditLog::where('auditable_type', $record::class)->where('auditable_id', $record->id)->where('action', 'verify')->latest('id')->firstOrFail();
+        $this->actingAs($this->admin)->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
+    }
+
+    private function button(string $field): string
+    {
+        return 'data-suggest-field="' . $field . '"';
+    }
+
+    public function test_the_wording_of_a_copys_lines_is_a_field_and_a_new_count_replaces_it(): void
+    {
+        $copy = $this->copy(['lines' => 18, 'lines_raw' => '18 و 21 سطر']);
+        $url = route('manuscripts.show', $copy);
+        $this->get($url)->assertOk()->assertSee($this->button('lines_raw'), false)->assertDontSee($this->button('lines'), false);
+
+        // the wording is corrected, and the count follows its first number
+        $this->suggest($copy, 'lines_raw', '۱۹ و ۲۱ سطر')->assertOk();
+        $this->assertSame('18 و 21 سطر', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($copy);
+        $this->assertSame(['۱۹ و ۲۱ سطر', 19], [$copy->fresh()->lines_raw, $copy->fresh()->lines]);
+        $this->get($url)->assertSee('۱۹ و ۲۱ سطر');
+        $this->rollback($copy);
+        $this->assertSame(['18 و 21 سطر', 18], [$copy->fresh()->lines_raw, $copy->fresh()->lines]);
+
+        // a count alone takes the wording away, so the page shows the count that was approved
+        $this->suggest($copy, 'lines', '20')->assertOk();
+        $this->approve($copy);
+        $this->assertSame([null, 20], [$copy->fresh()->lines_raw, $copy->fresh()->lines]);
+        $this->get($url)->assertSee('۲۰ سطر')->assertSee($this->button('lines'), false)->assertDontSee($this->button('lines_raw'), false);
+        $this->rollback($copy);
+        $this->assertSame(['18 و 21 سطر', 18], [$copy->fresh()->lines_raw, $copy->fresh()->lines]);
+
+        // a copy with no wording has only the count's field
+        $plain = $this->copy(['lines' => 15]);
+        $this->assertArrayNotHasKey('lines_raw', SuggestionRegistry::recordFields($plain));
+        $this->get(route('manuscripts.show', $plain))->assertSee($this->button('lines'), false);
+    }
+
+    public function test_a_copys_other_numbers_and_the_note_of_its_date_are_fields(): void
+    {
+        $copy = $this->copy(['copy_date_raw' => '1050', 'copy_date_note' => 'در حیات مؤلف',
+            'metadata' => ['other_shelfmarks' => [['shelfmark' => '1200', 'in' => 'fankha']]]]);
+        $url = route('manuscripts.show', $copy);
+        $this->get($url)->assertOk()->assertSee($this->button('other_shelfmarks'), false)->assertSee($this->button('copy_date_note'), false);
+
+        $this->suggest($copy, 'other_shelfmarks', "1200\n1201")->assertOk();
+        $this->assertSame('1200', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($copy);
+        // the number that stays keeps where it was read from
+        $this->assertSame([['shelfmark' => '1200', 'in' => 'fankha'], ['shelfmark' => '1201']], $copy->fresh()->metadata['other_shelfmarks']);
+        $this->get($url)->assertSee('۱۲۰۱');
+        $this->rollback($copy);
+        $this->assertSame([['shelfmark' => '1200', 'in' => 'fankha']], $copy->fresh()->metadata['other_shelfmarks']);
+
+        $this->suggest($copy, 'copy_date_note', 'در زمان حیات مؤلف')->assertOk();
+        $this->approve($copy);
+        $this->assertSame('در زمان حیات مؤلف', $copy->fresh()->copy_date_note);
+        $this->get($url)->assertSee('در زمان حیات مؤلف');
+        $this->rollback($copy);
+        $this->assertSame('در حیات مؤلف', $copy->fresh()->copy_date_note);
+
+        // a copy with neither has neither field, nor a button
+        $plain = $this->copy();
+        $this->assertSame([], array_intersect(['other_shelfmarks', 'copy_date_note'], array_keys(SuggestionRegistry::recordFields($plain))));
+        $this->get(route('manuscripts.show', $plain))->assertDontSee($this->button('other_shelfmarks'), false)->assertDontSee($this->button('copy_date_note'), false);
+    }
+
+    public function test_the_library_of_a_copy_and_the_short_name_of_a_library_open_their_relation(): void
+    {
+        $library = $this->library(['full_name' => 'کتابخانۀ بزرگ آزمون']);
+        $copy = $this->copy(['library_id' => $library->id, 'library' => $library->name, 'city' => 'قم']);
+        $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee('data-suggest-relation="relocated"', false);
+        $this->get(route('libraries.show', $library))->assertOk()->assertSee('data-suggest-relation="renamed"', false);
+        $this->assertNotNull(SuggestionRegistry::relation('manuscript', 'relocated'));
+        $this->assertNotNull(SuggestionRegistry::relation('library', 'renamed'));
+    }
+
+    public function test_the_place_of_a_work_and_of_a_library_in_a_source_is_a_field(): void
+    {
+        $source = $this->source();
+        $volume = $source->volumes()->first();
+        $work = $this->work();
+        $library = $this->library();
+        foreach ([$work, $library] as $record) {
+            $entry = SourceEntry::create(['citable_type' => $record::class, 'citable_id' => $record->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id,
+                'volume_number' => 1, 'page_start' => 40, 'origin' => SourceEntry::ORIGIN_MATCH, 'status' => SourceEntry::STATUS_VERIFIED]);
+            $name = SuggestionRegistry::SOURCE_ENTRY_PREFIX . $entry->id;
+            $this->assertSame($name, $entry->suggestionField());
+            // the button the card has is a field the record's form knows
+            $this->assertArrayHasKey($name, SuggestionRegistry::recordFields($record->fresh()));
+            $url = route($record instanceof Work ? 'works.show' : 'libraries.show', $record);
+            $this->get($url)->assertOk()->assertSee($this->button($name), false);
+
+            $this->suggest($record, $name, 'ج 1، ص 42')->assertOk();
+            $this->assertSame('ج ۱، ص ۴۰', FieldSuggestion::latest('id')->first()->current_value);
+            $this->approve($record);
+            $this->assertSame([42, SourceEntry::ORIGIN_MANUAL], [$entry->fresh()->page_start, $entry->fresh()->origin]);
+            $this->rollback($record);
+            $this->assertSame([40, SourceEntry::ORIGIN_MATCH], [$entry->fresh()->page_start, $entry->fresh()->origin]);
+
+            // another record's entry is not this record's field
+            $other = $record instanceof Work ? $this->work() : $this->library();
+            $this->suggest($other, $name, 'ج 1، ص 42')->assertStatus(422);
+        }
+    }
+
+    public function test_a_persons_ids_in_the_authority_files_misspelt_names_and_first_century_are_fields(): void
+    {
+        $person = $this->person(['century_hijri' => 10, 'authority_ids' => ['viaf' => '111', 'lc' => 'n80001', 'lc_label' => 'Heading'], 'wrong_names' => ['شخس آزمون']]);
+        $url = route('people.show', $person);
+        $page = $this->get($url)->assertOk();
+        foreach (['authority_viaf', 'authority_wikidata', 'authority_lc', 'wrong_names', 'century_from'] as $field) {
+            $page->assertSee($this->button($field), false);
+        }
+
+        $this->suggest($person, 'authority_viaf', '222')->assertOk();
+        $this->assertSame('111', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($person);
+        $this->assertSame(['viaf' => '222', 'lc' => 'n80001', 'lc_label' => 'Heading'], $person->fresh()->authority_ids);
+        $this->get($url)->assertSee('https://viaf.org/viaf/222/', false);
+        $this->rollback($person);
+        $this->assertSame('111', $person->fresh()->authority_ids['viaf']);
+
+        // an id the person had none of
+        $this->suggest($person, 'authority_wikidata', 'Q42')->assertOk();
+        $this->assertNull(FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($person);
+        $this->assertSame('Q42', $person->fresh()->authority_ids['wikidata']);
+
+        // emptied by the reviewer, the id goes, and the LC heading with the LC id
+        $this->suggest($person, 'authority_lc', 'این شناسه از شخص دیگری است')->assertOk();
+        $this->approve($person, ['applied_value' => '']);
+        $this->assertSame(['viaf' => '111', 'wikidata' => 'Q42'], $person->fresh()->authority_ids);
+        $this->rollback($person);
+        $this->assertSame('Heading', $person->fresh()->authority_ids['lc_label']);
+
+        $this->suggest($person, 'wrong_names', "شخس آزمون\nشخص آزمونی")->assertOk();
+        $this->approve($person);
+        $this->assertSame(['شخس آزمون', 'شخص آزمونی'], $person->fresh()->wrong_names);
+        $this->get($url)->assertSee('«شخص آزمونی»');
+        $this->rollback($person);
+        $this->assertSame(['شخس آزمون'], $person->fresh()->wrong_names);
+
+        $this->suggest($person, 'century_from', '9')->assertOk();
+        $this->approve($person);
+        $this->assertSame(9, $person->fresh()->century_from);
+        $this->rollback($person);
+        $this->assertNull($person->fresh()->century_from);
+
+        // a person with a birth year has no such row: the first century comes from the year
+        $born = $this->person(['century_hijri' => 10, 'birth_year_hijri' => 880]);
+        $this->get(route('people.show', $born))->assertOk()->assertDontSee($this->button('century_from'), false);
+    }
+
+    public function test_the_other_names_of_a_library_are_a_field(): void
+    {
+        $library = $this->library(['aliases' => ['کتابخانۀ قدیم']]);
+        $url = route('libraries.show', $library);
+        $this->get($url)->assertOk()->assertSee($this->button('aliases'), false);
+
+        $this->suggest($library, 'aliases', "کتابخانۀ قدیم\nکتابخانۀ مدرسه")->assertOk();
+        $this->assertSame('کتابخانۀ قدیم', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($library);
+        $this->assertSame(['کتابخانۀ قدیم', 'کتابخانۀ مدرسه'], $library->fresh()->aliases);
+        $this->get($url)->assertSee('کتابخانۀ مدرسه');
+        $this->rollback($library);
+        $this->assertSame(['کتابخانۀ قدیم'], $library->fresh()->aliases);
+
+        // a library with no other name still has the button, for the suggestion mode
+        $this->get(route('libraries.show', $this->library()))->assertOk()->assertSee($this->button('aliases'), false);
+    }
+
+    public function test_the_label_of_a_sources_printing_and_its_short_name_are_fields(): void
+    {
+        $source = $this->source(['edition_label' => 'چاپ 1365', 'short_name' => 'آزمون']);
+        $url = route('sources.show', $source->code);
+        $this->get($url)->assertOk()->assertSee($this->button('edition_label'), false)->assertSee($this->button('short_name'), false);
+
+        $this->suggest($source, 'edition_label', 'چاپ 1366')->assertOk();
+        $this->assertSame('چاپ 1365', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($source);
+        $this->assertSame('چاپ 1366', $source->fresh()->edition_label);
+        $this->get($url)->assertSee('چاپ ۱۳۶۶');
+        $this->rollback($source);
+        $this->assertSame('چاپ 1365', $source->fresh()->edition_label);
+
+        $this->suggest($source, 'short_name', 'فهرست آزمون کوتاه')->assertOk();
+        $this->approve($source);
+        $this->assertSame('فهرست آزمون کوتاه', $source->fresh()->short_name);
+        $this->rollback($source);
+        $this->assertSame('آزمون', $source->fresh()->short_name);
+    }
+}

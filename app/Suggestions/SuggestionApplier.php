@@ -98,6 +98,12 @@ class SuggestionApplier
                     $this->dropDeathFromLifeDates($record);
                 }
                 $record->{$name} = $value === null ? null : (int) $value;
+                // the wording the page shows before this count goes with a new count (step 14.689)
+                if ($record->isDirty($name)) {
+                    foreach ($field['clears'] ?? [] as $column) {
+                        $record->{$column} = null;
+                    }
+                }
                 break;
 
             case 'boolean':
@@ -143,6 +149,10 @@ class SuggestionApplier
                 }
                 if (isset($field['meta_key'])) {
                     $meta = $record->metadata ?? [];
+                    // a list of objects keeps what each item holds besides its text (step 14.689)
+                    if (isset($field['item_key'])) {
+                        $items = $this->listColumn(is_array($meta[$field['meta_key']] ?? null) ? $meta[$field['meta_key']] : [], $items, $field['item_key']);
+                    }
                     $meta[$field['meta_key']] = $items;
                     $record->metadata = $meta;
                 } else {
@@ -191,6 +201,26 @@ class SuggestionApplier
                         $record->death_year_hijri = null;
                         $record->death_year_gregorian = null;
                     }
+                }
+                // one key of a JSON column (step 14.689): an emptied value takes the key away
+                if (isset($field['json_key'])) {
+                    [$column, $key] = $field['json_key'];
+                    $json = (array) ($record->{$column} ?? []);
+                    if ($value === null) {
+                        unset($json[$key]);
+                        // the LC heading goes with the LC id it belongs to
+                        if ($key === 'lc') {
+                            unset($json['lc_label']);
+                        }
+                    } else {
+                        $json[$key] = $value;
+                    }
+                    $record->{$column} = $json ?: null;
+                    break;
+                }
+                // the count follows the first number of the catalogue's wording, while there is one (step 14.689)
+                if (isset($field['first_number_to']) && $value !== null && preg_match('/\d+/', $this->latinDigits($value), $m)) {
+                    $record->{$field['first_number_to']} = (int) $m[0];
                 }
                 // a subject or a language is one the site has, so its links can follow the wording (step 14.415)
                 // ...or a new one the reviewer accepted (create_terms, step 14.682)

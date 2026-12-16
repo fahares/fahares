@@ -54,7 +54,15 @@
                         <x-suggest.field :name="$field" />
                     </span>
                 @endforeach
-                @if($source->edition_label)<span>{{ Num::digits($source->edition_label) }}</span>@endif
+                {{-- the printing's label and the short name, each correctable (step 14.689); empty, in suggestion mode --}}
+                <span class="inline-flex items-center gap-1" @unless($source->edition_label) x-show="$store.suggest.on" x-cloak @endunless>
+                    @if($source->edition_label){{ Num::digits($source->edition_label) }}@else<span class="text-muted/70">{{ __(':label: ثبت نشده', ['label' => __('برچسب چاپ')]) }}</span>@endif
+                    <x-suggest.field name="edition_label" />
+                </span>
+                <span class="inline-flex items-center gap-1" x-show="$store.suggest.on" x-cloak>
+                    @if($source->short_name){{ __('نام کوتاه: :name', ['name' => $source->short_name]) }}@else<span class="text-muted/70">{{ __(':label: ثبت نشده', ['label' => __('نام کوتاه')]) }}</span>@endif
+                    <x-suggest.field name="short_name" />
+                </span>
             </p>
             @if($source->library)
                 <p class="text-sm"><a href="{{ route('libraries.show', $source->library) }}" class="text-cinnabar hover:underline">{{ $source->library->display_name }}</a></p>

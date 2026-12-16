@@ -352,8 +352,10 @@ class SuggestionRegistry
         }
         $field = self::fields($type)[$name] ?? match (self::typeKey($type)) {
             'manuscript' => self::sourceEntryField($name) ?? self::noteField($name) ?? self::collectionField($name) ?? self::quoteItemField($name),
-            'work' => self::bibliographyPageField($name) ?? self::altTitleField($name),
+            'work' => self::bibliographyPageField($name) ?? self::altTitleField($name) ?? self::sourceEntryField($name),
             'person' => self::aliasField($name),
+            // its place in a source, on the card of «در منابع» (step 14.689)
+            'library' => self::sourceEntryField($name),
             default => null,
         };
 
@@ -581,7 +583,10 @@ class SuggestionRegistry
                     $fields[$prefix . 'new'] = self::quoteItemField($prefix . 'new');
                 }
             }
-            // the record's entries the page shows, each with its own address field (Fankha's own is fankha_page)
+        }
+        // the record's entries the page shows, each with its own address field (Fankha's own is fankha_page): a copy's,
+        // and a work's and a library's, whose cards had the button and no field behind it (step 14.689)
+        if ($record instanceof Manuscript || $record instanceof Work || $record instanceof Library) {
             foreach ($record->sources()->cards() as $entry) {
                 if ($field = self::sourceEntryField(self::SOURCE_ENTRY_PREFIX . $entry->id, $entry)) {
                     $fields[self::SOURCE_ENTRY_PREFIX . $entry->id] = $field;
@@ -607,6 +612,15 @@ class SuggestionRegistry
             }
             if (! $record->keepsOldNotes() || ! $record->editorial_notes_list) {
                 unset($fields['editorial_notes']);
+            }
+            // what only some copies have and the page shows only then (step 14.689)
+            foreach (['lines_raw', 'copy_date_note'] as $column) {
+                if (blank($record->{$column})) {
+                    unset($fields[$column]);
+                }
+            }
+            if (! self::metaList($record, 'other_shelfmarks')) {
+                unset($fields['other_shelfmarks']);
             }
             // a note of any type can be added (step 14.269); one of provenance not beside the old list of them
             foreach (ManuscriptNote::GROUPS as $key => $group) {
@@ -1034,6 +1048,13 @@ class SuggestionRegistry
             return $value === null || $value === '' ? null : (string) $value;
         }
 
+        // one key of a JSON column: a person's id in an authority file (step 14.689)
+        if (isset($field['json_key'])) {
+            $value = trim((string) (((array) $record->{$field['json_key'][0]})[$field['json_key'][1]] ?? ''));
+
+            return $value === '' ? null : $value;
+        }
+
         // «2–7», «34پ–43ر»: both ends of the copy's place in its volume are one field
         if (! empty($field['leaf_range'])) {
             return $record->range_from === null ? null : ($record->range_from === $record->range_to ? $record->range_from : $record->range_from . '–' . $record->range_to);
@@ -1103,9 +1124,13 @@ class SuggestionRegistry
         $fields = [
             'scribe_name' => ['label' => 'کاتب', 'input' => 'person', 'id_column' => 'scribe_id', 'role' => 'scribe', 'bit_column' => 'is_bika', 'bit_label' => 'بی‌کاتب', 'autograph_column' => 'is_autograph'],
             'copy_date_raw' => ['label' => 'تاریخ کتابت', 'input' => 'hijri_date', 'year_column' => 'copy_date_hijri_year', 'bit_column' => 'is_bita', 'bit_label' => 'بی‌تاریخ'],
+            // what the catalogue says beside the date («در حیات مؤلف»); only on a copy that has one (step 14.689)
+            'copy_date_note' => ['label' => 'یادداشت تاریخ کتابت', 'input' => 'text'],
             'copy_place' => ['label' => 'محل کتابت', 'input' => 'text'],
             'commissioned_by' => ['label' => 'سفارش‌دهندۀ کتابت', 'input' => 'text'],
             'shelfmark' => ['label' => 'شمارۀ نسخه', 'input' => 'text'],
+            // the numbers the copy has besides its own, one to a line; only on a copy that has one (step 14.689)
+            'other_shelfmarks' => ['label' => 'شماره‌های دیگر نسخه', 'input' => 'list', 'meta_key' => 'other_shelfmarks', 'item_key' => 'shelfmark'],
             // chosen from the site's scripts, or a new one proposed (step 14.682, Vocabularies); approval relinks the copy
             'script_names' => ['label' => 'نوع خط', 'input' => 'text', 'vocab' => 'scripts'],
             'script_style' => ['label' => 'کیفیت خط', 'input' => 'text'],
@@ -1113,7 +1138,10 @@ class SuggestionRegistry
             // the page count and the copy's place in its volume, which only the Fankha text filled (step 14.244)
             'pages' => ['label' => 'تعداد صفحه', 'input' => 'integer'],
             'range_from' => ['label' => 'جای نسخه در مجموعه (برگ یا صفحه؛ مثلاً ۲–۷ یا ۳۴پ–۴۳ر)', 'input' => 'text', 'leaf_range' => true],
-            'lines' => ['label' => 'تعداد سطر', 'input' => 'integer'],
+            // a count set here takes the catalogue's wording away, which the page shows before the count (step 14.689)
+            'lines' => ['label' => 'تعداد سطر', 'input' => 'integer', 'clears' => ['lines_raw']],
+            // the catalogue's wording of the lines, which the page shows; the count follows its first number
+            'lines_raw' => ['label' => 'شمار سطر به نوشتۀ فهرست (مثلاً «۱۸ و ۲۱ سطر»)', 'input' => 'text', 'first_number_to' => 'lines'],
             'dimensions' => ['label' => 'ابعاد', 'input' => 'text'],
             'paper' => ['label' => 'کاغذ', 'input' => 'textarea'],
             'binding' => ['label' => 'جلد', 'input' => 'textarea'],
@@ -1181,6 +1209,12 @@ class SuggestionRegistry
             // the catalogue's wording of the life, which the death year and range are read from (step 14.245)
             'life_dates_raw' => ['label' => 'تاریخ زندگی به شیوۀ فهرست (مثلاً «۸۱۷ - ۸۹۸ قمری»، «- ۹۴۰ ؟ قمری»، «قرن ۱۰»، یا سالی که زنده بوده: «۹۳۰ قمری»)', 'input' => 'text', 'life_dates' => true],
             'bio_notes' => ['label' => 'زندگی‌نامۀ کوتاه', 'input' => 'textarea'],
+            // misspelt forms of the name some sources have, one to a line (backlog item 90; step 14.689)
+            'wrong_names' => ['label' => 'صورت‌های نادرست نام در منابع', 'input' => 'list'],
+            // the person's id in each authority file (Person::AUTHORITIES), a key of authority_ids (step 14.689)
+            'authority_viaf' => ['label' => 'شناسۀ VIAF', 'input' => 'text', 'json_key' => ['authority_ids', 'viaf']],
+            'authority_wikidata' => ['label' => 'شناسۀ Wikidata', 'input' => 'text', 'json_key' => ['authority_ids', 'wikidata']],
+            'authority_lc' => ['label' => 'شناسۀ LC', 'input' => 'text', 'json_key' => ['authority_ids', 'lc']],
         ];
     }
 
@@ -1191,6 +1225,8 @@ class SuggestionRegistry
         // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
+            // the other names the library is known by, one to a line (step 14.689)
+            'aliases' => ['label' => 'نام‌های دیگر کتابخانه', 'input' => 'list'],
             'country' => ['label' => 'کشور', 'input' => 'text'],
             'description' => ['label' => 'معرفی کتابخانه', 'input' => 'textarea'],
         ];
@@ -1202,6 +1238,9 @@ class SuggestionRegistry
         // @i18n label
         return [
             'title' => ['label' => 'عنوان منبع', 'input' => 'text', 'required' => true],
+            'short_name' => ['label' => 'نام کوتاه منبع', 'input' => 'text'],
+            // «چاپ ۱۳۸۸», «ویراست دوم» (step 14.689)
+            'edition_label' => ['label' => 'برچسب چاپ', 'input' => 'text'],
             'compiler' => ['label' => 'پدیدآورنده (مؤلف یا فهرست‌نگار)', 'input' => 'text'],
             'publication_place' => ['label' => 'محل نشر', 'input' => 'text'],
             'publisher' => ['label' => 'ناشر', 'input' => 'text'],

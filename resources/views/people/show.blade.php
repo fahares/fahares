@@ -69,7 +69,10 @@
         </div>
         {{-- Misspelt forms (backlog item 90): searchable, named once here, not listed with the other names --}}
         @if(! empty($person->wrong_names))
-            <p class="text-xs text-muted mt-1">{{ __('در برخی منابع به صورت :names آمده است.', ['names' => collect($person->wrong_names)->map(fn ($n) => '«' . $n . '»')->implode('؛ ')]) }}</p>
+            <p class="suggest-row text-xs text-muted mt-1">{{ __('در برخی منابع به صورت :names آمده است.', ['names' => collect($person->wrong_names)->map(fn ($n) => '«' . $n . '»')->implode('؛ ')]) }} <x-suggest.field name="wrong_names" /></p>
+        @else
+            {{-- none yet: the field shows in suggestion mode (step 14.689) --}}
+            <p class="text-xs text-muted mt-1" x-show="$store.suggest.on" x-cloak>{{ __('صورت نادرستی از نام ثبت نشده') }} <x-suggest.field name="wrong_names" /></p>
         @endif
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
             @if($person->is_author)<x-ui.chip tone="accent">{{ __('پدیدآور') }}</x-ui.chip>@endif
@@ -89,8 +92,14 @@
         </div>
         <span class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
             {{-- The person's records in the world's authority files: VIAF from Fihrist (step 14.522, backlog item 184) --}}
-            @foreach($person->authorityLinks() as $authority)
-                <span>{{ __('شناسۀ :label:', ['label' => $authority['label']]) }} <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}" @if($authority['title']) title="{{ $authority['title'] }}" @endif>{{ $authority['id'] }}</a></span>
+            {{-- each id is a field (authority_viaf…, step 14.689); a file the person has no id in shows in suggestion mode --}}
+            @php $authorityLinks = collect($person->authorityLinks())->keyBy('key'); @endphp
+            @foreach(\App\Models\Person::AUTHORITIES as $authorityKey => $authorityFile)
+                @if($authority = $authorityLinks->get($authorityKey))
+                    <span class="suggest-row">{{ __('شناسۀ :label:', ['label' => $authority['label']]) }} <a href="{{ $authority['url'] }}" class="font-mono text-ink hover:text-cinnabar underline decoration-dotted underline-offset-4" dir="ltr" target="_blank" rel="noopener" data-authority="{{ $authority['key'] }}" @if($authority['title']) title="{{ $authority['title'] }}" @endif>{{ $authority['id'] }}</a> <x-suggest.field :name="'authority_' . $authorityKey" /></span>
+                @else
+                    <span x-show="$store.suggest.on" x-cloak>{{ __('شناسۀ :label: ثبت نشده', ['label' => $authorityFile['label']]) }} <x-suggest.field :name="'authority_' . $authorityKey" /></span>
+                @endif
             @endforeach
             <span>{{ __('شناسۀ فهارس:') }} <span class="font-mono text-ink font-bold">#{{ $person->id }}</span></span>
         </span>
@@ -103,6 +112,13 @@
             <x-ui.card :framed="true">
                 <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
                     <x-ui.meta label="{{ __('سده') }}" field="century_hijri">{{ $person->centuries_text ?? __('نامشخص') }}</x-ui.meta>
+                    {{-- The first century of a life in two centuries, for a person of no birth year (step 14.247): the field
+                         had no button until step 14.689 --}}
+                    @unless($person->birth_year_hijri)
+                        <div class="contents" x-show="$store.suggest.on" x-cloak>
+                            <x-ui.meta label="{{ __('نخستین سدۀ زندگی') }}" field="century_from" :empty="! $person->century_from">{{ Num::digits((string) $person->century_from) }}</x-ui.meta>
+                        </div>
+                    @endunless
                     {{-- The catalogue's own wording of the life, which the years are read from: shown to be corrected (step 14.293) --}}
                     <div class="contents" x-show="$store.suggest.on" x-cloak>
                         <x-ui.meta label="{{ __('تاریخ زندگی در فهرست') }}" field="life_dates_raw" :empty="! $person->life_dates_raw">{{ Num::digits((string) $person->life_dates_raw) }}</x-ui.meta>
