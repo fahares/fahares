@@ -13,6 +13,7 @@ use App\Models\Work;
 use App\Support\CopyPlaces;
 use App\Support\FirsthandCoverage;
 use App\Support\Insights;
+use App\Support\TextSearch;
 use App\Support\InsightsScope;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -66,15 +67,14 @@ class InsightsController extends Controller
     {
         $field = (string) $request->query('field', '');
         $q = trim(mb_substr((string) $request->query('q', ''), 0, 80));
-        $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $q) . '%';
-        $people = function (string $role) use ($q, $like) {
+        $people = function (string $role) use ($q) {
             if (mb_strlen($q) < 2) {
                 return collect();
             }
             try {
-                $found = Person::search($q)->take(30)->get()->filter(fn (Person $p) => $p->{"is_{$role}"})->take(10);
+                $found = Person::search(TextNormalizer::normalize($q))->take(30)->get()->filter(fn (Person $p) => $p->{"is_{$role}"})->take(10);
             } catch (\Throwable) {
-                $found = Person::where("is_{$role}", true)->where('name', 'like', $like)->orderByDesc('manuscripts_count')->limit(10)->get();
+                $found = TextSearch::where(Person::where("is_{$role}", true), 'name', $q)->orderByDesc('manuscripts_count')->limit(10)->get();
             }
 
             return $found->map(fn (Person $p) => ['v' => $p->id, 'label' => $p->tr('name'), 'note' => $p->life_span]);
@@ -84,11 +84,11 @@ class InsightsController extends Controller
             'author' => $people('author'),
             'scribe' => $people('scribe'),
             'work' => mb_strlen($q) < 2 ? collect() : rescue(
-                fn () => Work::search($q)->take(10)->get(),
-                fn () => Work::where('primary_title', 'like', $like)->orderByDesc('manuscripts_count')->limit(10)->get(),
+                fn () => Work::search(TextNormalizer::normalize($q))->take(10)->get(),
+                fn () => TextSearch::where(Work::query(), 'primary_title', $q)->orderByDesc('manuscripts_count')->limit(10)->get(),
                 false,
             )->map(fn (Work $w) => ['v' => $w->id, 'label' => $w->primary_title, 'note' => $w->author_name]),
-            'library' => Library::when($q !== '', fn ($w) => $w->where(fn ($w) => $w->where('name', 'like', $like)->orWhere('full_name', 'like', $like)->orWhere('city', 'like', $like)))
+            'library' => Library::when($q !== '', fn ($w) => TextSearch::where($w, ['name', 'full_name', 'city'], $q))
                 ->orderByDesc('manuscripts_count')->limit(12)->get()
                 ->map(fn (Library $l) => ['v' => $l->id, 'label' => $l->tr('name'), 'note' => \App\Support\Vocab::term($l->city)]),
             'city' => collect(Cache::remember('insights.lookup.cities', 86400, fn () => DB::table('manuscripts')->whereNotNull('city')->where('city', '!=', '')
@@ -98,13 +98,13 @@ class InsightsController extends Controller
             'copy_city' => collect(CopyPlaces::cities())
                 ->filter(fn ($info, $city) => $q === '' || collect([$city, ...$info['aliases']])->contains(fn ($name) => str_contains(TextNormalizer::normalize($name), TextNormalizer::normalize($q))))
                 ->take(12)->map(fn ($info, $city) => ['v' => $city, 'label' => \App\Support\Vocab::term($city), 'note' => $info['aliases'] ? implode('، ', $info['aliases']) : null])->values(),
-            'subject' => Subject::with('parent:id,name')->when($q !== '', fn ($w) => $w->where('name', 'like', $like))->orderByDesc('works_count')->limit(12)->get()
+            'subject' => Subject::with('parent:id,name')->when($q !== '', fn ($w) => TextSearch::where($w, 'name', $q))->orderByDesc('works_count')->limit(12)->get()
                 ->map(fn (Subject $s) => ['v' => $s->id, 'label' => $s->tr('name'), 'note' => $s->parent?->tr('name')]),
-            'language' => Language::when($q !== '', fn ($w) => $w->where('name', 'like', $like))->withCount('works')->orderByDesc('works_count')->limit(12)->get()
+            'language' => Language::when($q !== '', fn ($w) => TextSearch::where($w, 'name', $q))->withCount('works')->orderByDesc('works_count')->limit(12)->get()
                 ->map(fn (Language $l) => ['v' => $l->id, 'label' => $l->tr('name'), 'note' => null]),
-            'script' => Script::when($q !== '', fn ($w) => $w->where('name', 'like', $like))->withCount('manuscripts')->orderByDesc('manuscripts_count')->limit(12)->get()
+            'script' => Script::when($q !== '', fn ($w) => TextSearch::where($w, 'name', $q))->withCount('manuscripts')->orderByDesc('manuscripts_count')->limit(12)->get()
                 ->map(fn (Script $s) => ['v' => $s->id, 'label' => $s->tr('name'), 'note' => null]),
-            'catalog' => CatalogVolume::when($q !== '', fn ($w) => $w->where('title', 'like', $like))->where('manuscripts_count', '>', 0)
+            'catalog' => CatalogVolume::when($q !== '', fn ($w) => TextSearch::where($w, 'title', $q))->where('manuscripts_count', '>', 0)
                 ->orderByDesc('manuscripts_count')->limit(12)->get(['id', 'title', 'volume_number'])
                 ->map(fn (CatalogVolume $c) => ['v' => $c->id, 'label' => $c->title, 'note' => $c->volume_number ? __('ج :n', ['n' => $c->volume_number]) : null]),
             default => collect(),

@@ -46,6 +46,7 @@ class CopyScripts
             if (! $script) {
                 $script = Script::create(['name' => $name, 'slug' => Str::uuid()->toString()]);
                 $script->update(['slug' => (Str::slug($name) ?: 'script') . '-' . $script->id]);
+                \App\Suggestions\Vocabularies::flush();
             }
             $rows[] = ['script_id' => $script->id, 'is_primary' => $i === 0];
         }

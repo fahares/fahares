@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Helpers\TextNormalizer;
 use App\Models\Manuscript;
 use App\Models\Source;
 use App\Models\SourceEntry;
@@ -104,13 +103,9 @@ class SourceController extends Controller
             ->when($volume, fn ($e) => $e->where('volume_number', $volume))
             ->when($library, fn ($e) => $e->whereIn('citable_id', Manuscript::where('library_id', $library)->select('id')));
         if ($q !== '') {
-            // the titles keep the Arabic and the Persian letters as written: both sides are brought to the Persian ones
-            $title = 'primary_title';
-            foreach (['ي' => 'ی', 'ى' => 'ی', 'ئ' => 'ی', 'ك' => 'ک', 'ة' => 'ه', 'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', 'ٱ' => 'ا', 'ؤ' => 'و', "\u{200c}" => ' '] as $from => $to) {
-                $title = "replace({$title}, '{$from}', '{$to}')";
-            }
+            // the titles keep the Arabic and the Persian letters as written: both sides are brought to the Persian ones;
             // the works found first, so few of them are not looked for through all of a large source's entries
-            $titled = Work::whereRaw("{$title} like ?", ['%' . addcslashes(TextNormalizer::normalize($q), '%_\\') . '%'])->pluck('id')->all();
+            $titled = \App\Support\TextSearch::where(Work::query(), 'primary_title', $q)->pluck('id')->all();
             $query->whereIn('citable_id', $type === 'works' ? $titled : Manuscript::whereIn('work_id', $titled)->select('id'));
         }
         // Fankha's entries take a second or more to count, so the count is kept a day

@@ -32,7 +32,7 @@ use Illuminate\Database\Eloquent\Model;
  *                rejects that entry; or one page a work's bibliography cites (bibliography_page_{catalog}_{volume}_{page},
  *                see bibliographyPageField), rewritten in the bibliography text. See SuggestionApplier.
  *
- * Optional keys: required (no empty value), mirror (columns that take the same value, e.g. clean_title),
+ * Optional keys: vocab (the value is names from one of the site's lists, see Vocabularies), required (no empty value), mirror (columns that take the same value, e.g. clean_title),
  * bit_column/bit_label (a flag meaning "the catalog says there is none").
  */
 class SuggestionRegistry
@@ -937,7 +937,7 @@ class SuggestionRegistry
         // the leaves of the whole volume, which no treatise's entry gives: a library's catalogue or an editor does (step 14.331)
         'folios' => ['label' => 'شمار برگ کل مجموعه', 'input' => 'integer'],
         'paper' => ['label' => 'کاغذ مجموعه', 'input' => 'textarea'],
-        'script_names' => ['label' => 'نوع خط مجموعه (خط همۀ رساله‌هایی که خودشان خطی ندارند)', 'input' => 'text'],
+        'script_names' => ['label' => 'نوع خط مجموعه (خط همۀ رساله‌هایی که خودشان خطی ندارند)', 'input' => 'text', 'vocab' => 'scripts'],
         'lines' => ['label' => 'تعداد سطر مجموعه (سطر همۀ رساله‌هایی که خودشان شماری ندارند)', 'input' => 'integer'],
     ];
 
@@ -1106,7 +1106,8 @@ class SuggestionRegistry
             'copy_place' => ['label' => 'محل کتابت', 'input' => 'text'],
             'commissioned_by' => ['label' => 'سفارش‌دهندۀ کتابت', 'input' => 'text'],
             'shelfmark' => ['label' => 'شمارۀ نسخه', 'input' => 'text'],
-            'script_names' => ['label' => 'نوع خط', 'input' => 'text'],
+            // chosen from the site's scripts, or a new one proposed (step 14.682, Vocabularies); approval relinks the copy
+            'script_names' => ['label' => 'نوع خط', 'input' => 'text', 'vocab' => 'scripts'],
             'script_style' => ['label' => 'کیفیت خط', 'input' => 'text'],
             'folios' => ['label' => 'تعداد برگ', 'input' => 'integer'],
             // the page count and the copy's place in its volume, which only the Fankha text filled (step 14.244)
@@ -1146,8 +1147,9 @@ class SuggestionRegistry
             'composition_date_raw' => ['label' => 'تاریخ تألیف', 'input' => 'hijri_date', 'year_column' => 'composition_year_hijri'],
             'composition_place' => ['label' => 'محل تألیف', 'input' => 'text'],
             // the wording and the links to the site's subjects and languages change together (step 14.415, WorkTerms)
-            'subject_summary' => ['label' => 'موضوع', 'input' => 'text', 'terms' => true],
-            'language_summary' => ['label' => 'زبان', 'input' => 'text', 'terms' => true],
+            // ...chosen from the site's lists, or a new one proposed (step 14.682, Vocabularies)
+            'subject_summary' => ['label' => 'موضوع', 'input' => 'text', 'terms' => true, 'vocab' => 'subjects'],
+            'language_summary' => ['label' => 'زبان', 'input' => 'text', 'terms' => true, 'vocab' => 'languages'],
             // one of the forms, chosen by its label and stored as its key; «این فیلد خالی شود» takes it away (step 14.497)
             'work_form' => ['label' => 'قالب', 'input' => 'choice', 'options' => array_values(\App\Support\SearchFilters::WORK_FORMS),
                 'codes' => \App\Support\SearchFilters::WORK_FORMS],

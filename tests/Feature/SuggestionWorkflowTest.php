@@ -929,6 +929,94 @@ class SuggestionWorkflowTest extends TestCase
         $this->assertSame([null, 0, 0], [$work->fresh()->language_summary, $work->languages()->count(), $persian->fresh()->works_count]);
     }
 
+    /**
+     * Step 14.682: a subject, a language or a script is chosen from the site's list in the form; a name the list lacks
+     * may be proposed, and the site gains it only when the reviewer says so.
+     */
+    public function test_a_subject_language_or_script_is_chosen_from_the_list_and_a_new_one_needs_the_reviewer()
+    {
+        $tag = uniqid();
+        $fiqh = \App\Models\Subject::create(['name' => "فقه {$tag}", 'slug' => "vp-f-{$tag}"]);
+        $usul = \App\Models\Subject::create(['name' => "اصول {$tag}", 'slug' => "vp-u-{$tag}"]);
+        // the scripts' names are the cleaner's own, which other tests may have made
+        $naskh = \App\Models\Script::firstOrCreate(['name' => 'نسخ'], ['slug' => "vp-n-{$tag}"]);
+        $hadNastaliq = \App\Models\Script::where('name', 'نستعلیق')->exists();
+        $work = $this->work(['subject_summary' => "اصول {$tag}، فقه {$tag}"]);
+        DB::table('subject_work')->insert([['subject_id' => $fiqh->id, 'work_id' => $work->id], ['subject_id' => $usul->id, 'work_id' => $work->id]]);
+        $created = $naskh->wasRecentlyCreated ? [$naskh] : [];
+
+        try {
+            // the form carries the list, and starts from the linked names in the wording's order
+            // (the list comes when the picker opens, not with the page)
+            $this->get(route('works.show', $work))->assertOk()->assertSee('x-data="vocabPicker()"', false)
+                ->assertSee('subjects?locale=' . config('locales.default'), false);
+            $this->getJson(route('suggestions.vocab', ['list' => 'subjects']))->assertOk()->assertJsonFragment(['name' => "فقه {$tag}", 'label' => "فقه {$tag}"]);
+            $this->getJson('/api/suggestions/vocab/people')->assertNotFound();
+            $field = SuggestionRegistry::fieldOf($work, 'subject_summary');
+            $this->assertSame("اصول {$tag}، فقه {$tag}", \App\Suggestions\Vocabularies::prefill($work, $field, $work->subject_summary));
+            $this->assertSame(["تاریخ {$tag}"], \App\Suggestions\Vocabularies::unknown('subjects', "فقه {$tag}، تاریخ {$tag}"));
+
+            // on an Arabic page the list shows the Arabic names, in their order without «ال», and still submits the Persian one
+            $persian = \App\Models\Language::firstOrCreate(['name' => 'فارسی'], ['slug' => "vp-fa-{$tag}"]);
+            $arabic = \App\Models\Language::firstOrCreate(['name' => 'عربی'], ['slug' => "vp-ar-{$tag}"]);
+            $created = array_merge($created, array_filter([$persian, $arabic], fn ($l) => $l->wasRecentlyCreated));
+            // a list loaded before the languages were made is forgotten (step 14.682: a test of another class, in one process)
+            app()->setLocale('ar');
+            $stale = \App\Suggestions\Vocabularies::options('languages');
+            \App\Models\Language::firstOrCreate(['name' => "کردی {$tag}"], ['slug' => "vp-ku-{$tag}"]);
+            $created[] = \App\Models\Language::where('name', "کردی {$tag}")->first();
+            \App\Suggestions\Vocabularies::flush();
+            $labels = array_column(\App\Suggestions\Vocabularies::options('languages'), 'label', 'name');
+            $this->assertCount(count($stale) + 1, $labels);
+            app()->setLocale(config('locales.default'));
+            $this->assertSame(['العربية', 'الفارسية'], [$labels['عربی'], $labels['فارسی']]);
+            $this->assertLessThan(array_search('فارسی', array_keys($labels)), array_search('عربی', array_keys($labels)));
+
+            // a researcher proposes a subject the site lacks; the reviewer must say the site gains it
+            $this->suggest($work, ['field_name' => 'subject_summary', 'suggested_value' => "فقه {$tag}، تاریخ {$tag}", 'rationale_citation' => 'متن اثر'])->assertOk();
+            $s = $this->pendingFor($work);
+            $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('data-new-terms', false)->assertSee('name="create_terms"', false);
+            $this->approve($s)->assertSessionHasErrors('applied_value');
+            $this->assertNull(\App\Models\Subject::where('name', "تاریخ {$tag}")->first());
+            $this->approve($s, ['create_terms' => '1'])->assertRedirect('/admin/suggestions');
+            $history = $created[] = \App\Models\Subject::where('name', "تاریخ {$tag}")->firstOrFail();
+            $this->assertEqualsCanonicalizing([$fiqh->id, $history->id], $work->subjects()->pluck('subjects.id')->all());
+            $this->assertSame([1, 0, null], [$history->fresh()->works_count, $usul->fresh()->works_count, $history->parent_id]);
+
+            // a reviewer's own edit makes a new one only when the picker says it was chosen as new
+            $edit = fn (array $data) => $this->postJson('/admin/suggestions/direct-edit', $data + ['type' => 'work', 'id' => $work->id, 'field_name' => 'language_summary']);
+            $edit(['suggested_value' => "گیلکی {$tag}"])->assertStatus(422);
+            $edit(['suggested_value' => "گیلکی {$tag}", 'create_terms' => '1'])->assertOk();
+            $gilaki = $created[] = \App\Models\Language::where('name', "گیلکی {$tag}")->firstOrFail();
+            $this->assertSame([$gilaki->id], $work->languages()->pluck('languages.id')->all());
+
+            // a copy's approved «نوع خط» relinks its scripts, and the rollback puts the old links back
+            $m = $this->manuscript(['script_names' => 'نستعلیق']);
+            \App\Support\CopyScripts::sync($m, 'نستعلیق');
+            $nastaliq = \App\Models\Script::where('name', 'نستعلیق')->firstOrFail();
+            $this->suggest($m, ['field_name' => 'script_names', 'suggested_value' => 'نسخ و نستعلیق', 'rationale_citation' => 'ترقیمه'])->assertOk();
+            $this->approve($this->pendingFor($m))->assertRedirect('/admin/suggestions');
+            $this->assertEqualsCanonicalizing([$nastaliq->id, $naskh->id], array_column(\App\Support\CopyScripts::links($m->id), 'script_id'));
+            $log = AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $m->id)->latest('id')->firstOrFail();
+            $this->assertSame([['script_id' => $nastaliq->id, 'is_primary' => true]], $log->old_values['script_links']);
+            $this->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
+            $this->assertSame([['script_id' => $nastaliq->id, 'is_primary' => true]], \App\Support\CopyScripts::links($m->id));
+            $this->assertSame('نستعلیق', $m->fresh()->script_names);
+        } finally {
+            DB::table('subject_work')->where('work_id', $work->id)->delete();
+            DB::table('language_work')->where('work_id', $work->id)->delete();
+            if (isset($m)) {
+                DB::table('manuscript_script')->where('manuscript_id', $m->id)->delete();
+            }
+            if (! $hadNastaliq) {
+                \App\Models\Script::where('name', 'نستعلیق')->delete();
+            }
+            foreach ([$fiqh, $usul, ...$created] as $term) {
+                $term->delete();
+            }
+        }
+    }
+
     /** Step 14.244: the page count and the place in the volume are corrected like the leaf count, and a sync keeps them. */
     public function test_pages_and_the_place_in_the_volume_are_corrected_and_kept_by_the_extent_sync()
     {

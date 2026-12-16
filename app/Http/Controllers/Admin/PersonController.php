@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\FieldSuggestion;
+use App\Helpers\TextNormalizer;
 use App\Models\Person;
 use App\Services\PersonMerger;
 use Illuminate\Http\Request;
@@ -22,10 +23,9 @@ class PersonController extends Controller
         $query = Person::query();
 
         if ($search) {
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('normalized_name', 'like', "%{$search}%");
-            });
+            // normalized_name is kept in the forms of TextNormalizer: what is typed is brought to them too
+            $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")
+                ->orWhere('normalized_name', 'like', '%' . addcslashes(TextNormalizer::normalize($search), '%_\\') . '%'));
         }
 
         if ($role === 'author') {
@@ -197,14 +197,14 @@ class PersonController extends Controller
         // Full-text search via Meilisearch with database fallback and merging
         $scoutHits = collect();
         try {
-            $scoutHits = Person::search($q)->take(12)->get();
+            $scoutHits = Person::search(TextNormalizer::normalize($q))->take(12)->get();
         } catch (\Throwable $e) {
             // Meilisearch offline or unreachable
         }
 
         $dbMatches = Person::where(function ($query) use ($q) {
             $query->where('name', 'like', "%{$q}%")
-                  ->orWhere('normalized_name', 'like', "%{$q}%");
+                  ->orWhere('normalized_name', 'like', '%' . addcslashes(TextNormalizer::normalize($q), '%_\\') . '%');
         })
         ->orderByDesc('works_count')
         ->take(12)

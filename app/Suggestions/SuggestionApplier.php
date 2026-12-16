@@ -193,8 +193,9 @@ class SuggestionApplier
                     }
                 }
                 // a subject or a language is one the site has, so its links can follow the wording (step 14.415)
+                // ...or a new one the reviewer accepted (create_terms, step 14.682)
                 if (! empty($field['terms'])) {
-                    \App\Support\WorkTerms::ids($name, $value);
+                    \App\Support\WorkTerms::ids($name, $value, ! empty($input['create_terms']));
                 }
                 $record->{$name} = $value;
         }
@@ -225,6 +226,16 @@ class SuggestionApplier
                 $table = \App\Support\WorkTerms::FIELDS[$name][0];
                 $old['term_links'] = [$table => $links['old']];
                 $new['term_links'] = [$table => $links['new']];
+                $record->searchable();
+            }
+        }
+
+        // a copy's scripts as links follow its «نوع خط», as the early-shekasteh review writes them (step 14.682)
+        if ($name === 'script_names' && $record instanceof \App\Models\Manuscript && array_key_exists('script_names', $new)) {
+            $links = \App\Support\CopyScripts::sync($record, $record->script_names);
+            if ($links['old'] !== $links['new']) {
+                $old['script_links'] = $links['old'];
+                $new['script_links'] = $links['new'];
                 $record->searchable();
             }
         }

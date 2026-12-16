@@ -43,7 +43,7 @@ class MessageController extends Controller
         $recipient = $request->query('user') ? User::findOrFail($request->query('user')) : null;
         $q = trim((string) $request->query('q'));
         // Found by name only: the page never shows users' addresses
-        $matches = ! $recipient && mb_strlen($q) >= 2 ? User::where('name', 'like', '%' . $q . '%')->orderBy('name')->limit(20)->get(['id', 'name']) : collect();
+        $matches = ! $recipient && mb_strlen($q) >= 2 ? \App\Support\TextSearch::where(User::query(), 'name', $q)->orderBy('name')->limit(20)->get(['id', 'name']) : collect();
         $templates = MessageTemplate::orderBy('sort')->get();
         $filled = $recipient ? $templates->mapWithKeys(fn ($t) => [$t->key => [
             'subject' => MessageTemplate::render($t->subject, $recipient),

@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import QRCode from 'qrcode';
 import suggestDesk from './suggest-desk';
+import vocabPicker from './vocab-picker';
 import inlineEdit from './inline-edit';
 import convertDesk from './convert-desk';
 import structureDesk from './structure-desk';
@@ -19,9 +20,13 @@ import pageView from './page-view';
 import poemFit from './poem-fit';
 import insightsMap from './insights-map';
 import insightsDynasties from './insights-dynasties';
+import { normalize as faNormalize, matches as faMatches } from './normalize';
 
 window.Alpine = Alpine;
 window.QRCode = QRCode;
+// for the lists a page's own script narrows as the reader types (sources, subjects, a work's other copies)
+window.faNormalize = faNormalize;
+window.faMatches = faMatches;
 
 // "Suggest a correction" mode: reveals the per-field buttons on record pages
 Alpine.store('suggest', {
@@ -88,6 +93,7 @@ Alpine.data('suggestToggle', () => ({
 // Review of machine-extracted data from its ⓘ badge (backlog item 59)
 Alpine.store('machineReview', machineReview);
 Alpine.data('suggestDesk', suggestDesk);
+Alpine.data('vocabPicker', vocabPicker);
 Alpine.data('inlineEdit', inlineEdit);
 Alpine.data('convertDesk', convertDesk);
 Alpine.data('structureDesk', structureDesk);

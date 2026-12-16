@@ -24,7 +24,7 @@ class UserController extends Controller
             $query->where('role', $role);
         }
         if ($search !== '') {
-            $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%"));
+            $query->where(fn ($q) => \App\Support\TextSearch::where($q, 'name', $search)->orWhere('email', 'like', "%{$search}%"));
         }
 
         $users = $query->latest('id')->paginate(25)->withQueryString();

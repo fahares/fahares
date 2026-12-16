@@ -30,9 +30,11 @@ class WorkTerms
      *
      * @return int[]
      *
+     * @param  bool  $create  make a name the site does not have, rather than refuse it
+     *
      * @throws InvalidArgumentException a name the site does not have
      */
-    public static function ids(string $field, ?string $wording): array
+    public static function ids(string $field, ?string $wording, bool $create = false): array
     {
         [$table, , , $word] = self::FIELDS[$field];
         $ids = $unknown = [];
@@ -41,8 +43,15 @@ class WorkTerms
                 $ids[] = $id;
                 continue;
             }
-            foreach (array_filter(array_map('trim', preg_split('/\s+و\s+/u', $term)), 'strlen') as $part) {
-                ($id = DB::table($table)->where('name', $part)->value('id')) ? $ids[] = $id : $unknown[] = $part;
+            $parts = array_values(array_filter(array_map('trim', preg_split('/\s+و\s+/u', $term)), 'strlen'));
+            $found = DB::table($table)->whereIn('name', $parts)->pluck('id', 'name');
+            // a name the site lacks, which a reviewer accepted as new (step 14.682): the site gains it whole
+            if ($create && count($found) < count(array_unique($parts))) {
+                $ids[] = self::create($table, $term);
+                continue;
+            }
+            foreach ($parts as $part) {
+                isset($found[$part]) ? $ids[] = $found[$part] : $unknown[] = $part;
             }
         }
         if ($unknown) {
@@ -51,6 +60,17 @@ class WorkTerms
         }
 
         return array_values(array_unique($ids));
+    }
+
+    /** A new subject (with no parent; the panel's subjects page places it) or language. */
+    private static function create(string $table, string $name): int
+    {
+        $id = DB::table($table)->insertGetId(['name' => mb_substr($name, 0, 255), 'slug' => (string) \Illuminate\Support\Str::uuid(),
+            'works_count' => 0, 'created_at' => now(), 'updated_at' => now()]);
+        DB::table($table)->where('id', $id)->update(['slug' => (\Illuminate\Support\Str::slug($name, '-', null) ?: $table) . '-' . $id]);
+        \App\Suggestions\Vocabularies::flush();
+
+        return $id;
     }
 
     /**

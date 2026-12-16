@@ -640,6 +640,8 @@ export default (config) => ({
         body.append('suggested_value', this.value);
         if (this.field.pair) body.append('pair_value', this.pairValue);
         if (this.personId) body.append('person_id', this.personId);
+        // a name of the site's list that the reviewer chose as new in the picker is made (step 14.682)
+        if (this.field.vocab) body.append('create_terms', '1');
         // In place, a correction of substance goes as a reading with its source
         const documented = this.inline && this.documented && this.config.readingUrl;
         if (documented) {

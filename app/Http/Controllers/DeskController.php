@@ -12,6 +12,7 @@ use App\Models\Project;
 use App\Models\ReadingItem;
 use App\Models\RecentView;
 use App\Models\SavedSearch;
+use App\Support\TextSearch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -75,9 +76,8 @@ class DeskController extends Controller
     {
         $query = Note::where('user_id', $request->user()->id);
         if (($q = trim((string) $request->query('q'))) !== '') {
-            $like = '%' . addcslashes($q, '%_\\') . '%';
-            $query->where(fn ($w) => $w->where('title', 'like', $like)->orWhere('body', 'like', $like)
-                ->orWhereHas('links', fn ($l) => $l->where('title', 'like', $like)));
+            $query->where(fn ($w) => TextSearch::where($w, ['title', 'body'], $q)
+                ->orWhereHas('links', fn ($l) => TextSearch::where($l, 'title', $q)));
         }
         if (($tag = trim((string) $request->query('tag'))) !== '') {
             $query->whereJsonContains('tags', $tag);
@@ -279,8 +279,7 @@ class DeskController extends Controller
             $query->whereNull('status');
         }
         if (($q = trim((string) $request->query('q'))) !== '') {
-            $like = '%' . addcslashes($q, '%_\\') . '%';
-            $query->where('title', 'like', $like);
+            TextSearch::where($query, 'title', $q);
         }
         if (($tag = trim((string) $request->query('tag'))) !== '') {
             $query->whereJsonContains('tags', $tag);

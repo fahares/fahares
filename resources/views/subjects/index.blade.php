@@ -9,9 +9,8 @@
         search: '{{ addslashes($search) }}',
         matches(name, children) {
             if (!this.search.trim()) return true;
-            const term = this.search.trim().toLowerCase();
-            if (name.toLowerCase().includes(term)) return true;
-            if (children && children.some(c => c.toLowerCase().includes(term))) return true;
+            if (faMatches(name, this.search)) return true;
+            if (children && children.some(c => faMatches(c, this.search))) return true;
             return false;
         }
      }">

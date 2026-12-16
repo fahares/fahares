@@ -18,7 +18,7 @@ class SubjectController extends Controller
         $query = Subject::with(['parent', 'children'])->withCount('works');
 
         if ($search) {
-            $query->where('name', 'like', "%{$search}%");
+            \App\Support\TextSearch::where($query, 'name', $search);
         }
 
         $subjects = $query->orderBy('name')->paginate(25)->withQueryString();

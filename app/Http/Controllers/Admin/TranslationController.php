@@ -37,7 +37,7 @@ class TranslationController extends Controller
         $search = trim((string) $request->query('q'));
 
         $records = $class::query()
-            ->when($search !== '', fn ($q) => $q->where('name', 'like', '%' . $search . '%'))
+            ->when($search !== '', fn ($q) => \App\Support\TextSearch::where($q, 'name', $search))
             ->orderByDesc($order)->orderBy('id')->get();
         $written = Translations::of($class, $locale);
         $rows = $records->map(fn ($record) => [
