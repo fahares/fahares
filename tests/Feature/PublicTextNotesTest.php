@@ -95,7 +95,9 @@ class PublicTextNotesTest extends TestCase
         $writer = $this->user();
         $this->actingAs($writer);
         $note = $this->write($link, false);
-        $this->get($url)->assertSee($margin)->assertSee('data-note-margin-toggle', false);
+        $this->get($url)->assertSee($margin)->assertSee('data-note-margin-toggle', false)
+            // written and edited in the margin's cards (step 14.684): the writer's own text comes with the note
+            ->assertSee('data-rail-draft', false)->assertSee('data-rail-edit-button', false)->assertSee('این نسخه به خط مؤلف نیست');
         auth()->logout();
         $this->get($url)->assertDontSee($margin);
 
