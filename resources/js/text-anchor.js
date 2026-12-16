@@ -214,6 +214,8 @@ export default (config) => ({
     sized: 0,
     // the link of the text a mark lies in, opened from the note shown instead of at the first click
     via: null,
+    // the notes where the last click fell, when more than one piece lies there
+    stack: [],
 
     init() {
         this.root = config.kind === 'source-page'
@@ -279,6 +281,13 @@ export default (config) => ({
     // above it goes down; the card in hand stands at its piece, and those above it go up to make room for it.
     layout() {
         if (!this.railOn || !this.rail) return;
+        // a note longer than its three lines gets «ادامه» (a class of its card, which the CSS shows it by), measured
+        // while the card is short
+        this.rail.querySelectorAll('[data-rail-note]').forEach((card) => {
+            const body = card.querySelector('[data-note-body]');
+            if (Number(card.dataset.railNote) === this.active || !body) return;
+            card.classList.toggle('note-card--long', body.scrollHeight > body.clientHeight + 2);
+        });
         const top = this.rail.getBoundingClientRect().top;
         const head = this.rail.querySelector('[data-note-rail-head]')?.offsetHeight || 0;
         const gap = 8;
@@ -644,19 +653,41 @@ export default (config) => ({
 
     open(note, e) {
         if (window.getSelection()?.toString()) return;
-        // in the margin the note is in sight already: a mark inside a link leaves the link to work
+        // every note where the click fell, the innermost first: two notes' pieces may lie over each other
+        const ids = [];
+        for (let el = e.target; el && el !== this.root; el = el.parentElement) {
+            const id = Number(el.dataset?.deskNote);
+            if (id && !ids.includes(id)) ids.push(id);
+        }
+        if (!ids.length) ids.push(note.id);
+        // in the margin the note is in sight already: a mark inside a link leaves the link to work. A second click
+        // on the same place takes the next of its notes in hand.
         if (this.railOn) {
             if (e.target.closest?.('a[href]')) return;
             e.stopPropagation?.();
-            this.activate(note.id);
+            this.activate(ids[(ids.indexOf(this.active) + 1) % ids.length]);
             return;
         }
+        // the outer marks' own handlers would open their note over this one
+        e.stopPropagation?.();
         if (e.preventDefault) this.through(e); else this.via = null;
         const rect = e.target.getBoundingClientRect();
         this.px = rect.left + rect.width / 2;
         this.py = rect.bottom;
-        this.shown = note;
-        Object.values(this.marks).flat().forEach((m) => m.classList.toggle('desk-mark--on', m.dataset.deskNote === String(note.id)));
+        this.stack = ids;
+        this.show(ids[0]);
+    },
+
+    // One of the notes where the click fell, shown with its piece lit
+    show(id) {
+        this.shown = this.notes.find((n) => n.id === id) || null;
+        Object.values(this.marks).flat().forEach((m) => m.classList.toggle('desk-mark--on', m.dataset.deskNote === String(id)));
+    },
+
+    step(d) {
+        const n = this.stack.length;
+        if (n < 2) return;
+        this.show(this.stack[(this.stack.indexOf(this.shown?.id) + d + n) % n]);
     },
 
     // A lost note's piece, chosen anew by its writer (step 14.589)
@@ -705,6 +736,7 @@ export default (config) => ({
 
     close() {
         this.shown = null;
+        this.stack = [];
         Object.values(this.marks).flat().forEach((m) => m.classList.remove('desk-mark--on'));
     },
 

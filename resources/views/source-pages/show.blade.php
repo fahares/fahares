@@ -24,9 +24,8 @@
      text with each entry's heading linking to its entry page, the page number at the foot. The entries and works of
      the page, its image and «رفتن به صفحه» are beside it; the arrow keys turn the page. --}}
 {{-- the notes on the page's text stand in a margin beside the sheet on a wide screen (step 14.678): a page with
-     notes opens with room for it, and resources/js/text-anchor.js takes it away when the reader hides the margin.
-     PREVIEW ONLY: ?rail=start puts the margin at the lines' start, to compare the two sides; removed once chosen --}}
-<div @class(['note-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6', 'note-margin-on' => \App\Models\NoteLink::shownOn($printed->volume, (int) $printed->page, auth()->user()), 'note-rail-start' => request('rail') === 'start', 'note-page--wide' => $printed->columns() > 1])
+     notes opens with room for it, and resources/js/text-anchor.js takes it away when the reader hides the margin --}}
+<div @class(['note-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6', 'note-margin-on' => \App\Models\NoteLink::shownOn($printed->volume, (int) $printed->page, auth()->user()), 'note-page--wide' => $printed->columns() > 1])
      data-note-page
      x-data="{ go(url) { if (url) window.location = url } }"
      @keydown.window.arrow-right="if (! ['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) go(@js($pageUrl($printed->previous)))"

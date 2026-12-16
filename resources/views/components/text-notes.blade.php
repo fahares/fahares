@@ -206,6 +206,12 @@
             <div x-show="shown" x-cloak @click.outside="close()" @keydown.escape.window="close()"
                  :style="{ left: px + 'px', top: py + 'px' }"
                  class="fixed z-40 -translate-x-1/2 mt-2 w-80 max-w-[90vw] p-3 bg-surface border border-gold shadow-xl rounded-lg text-sm space-y-2" data-text-note-shown>
+                {{-- more than one note where the click fell (two pieces over each other): one at a time (step 14.678) --}}
+                <div x-show="stack.length > 1" class="flex items-center gap-2 text-[11px] text-muted pb-1 border-b border-line" data-text-note-stack>
+                    <span x-text="'{{ __('یادداشت :n از :count روی همین تکه') }}'.replace(':n', (stack.indexOf(shown?.id) + 1).toLocaleString('{{ \App\Support\JsStrings::locale() }}')).replace(':count', stack.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></span>
+                    <button type="button" class="ms-auto hover:text-cinnabar" @click.stop="step(-1)">{{ __('پیشین') }}</button>
+                    <button type="button" class="hover:text-cinnabar" @click.stop="step(1)">{{ __('بعدی') }}</button>
+                </div>
                 <div class="text-ink leading-relaxed max-h-60 overflow-y-auto" x-html="shown?.html"></div>
                 {{-- the text's own link, when the mark lies in one: its click opened this instead (step 14.678) --}}
                 <a x-show="via" :href="via?.href" class="block text-[11px] text-muted hover:text-cinnabar truncate" data-text-via>{!! __('پیوند همین تکه: :link', ['link' => '<b class="text-ink" x-text="via?.text"></b>']) !!} ←</a>
@@ -235,7 +241,7 @@
     @if($type === 'source-page')
         {{-- the notes in the margin beside the sheet, each card level with its piece (step 14.678) --}}
         <template x-teleport="[data-note-rail]">
-            <div class="contents" @click.outside="active && ! $event.target.closest('[data-desk-note], .note-rail') && activate(null)" @keydown.escape.window="activate(null)">
+            <div class="contents" @click.document="active !== null && ! $event.target.closest('[data-desk-note], .note-rail') && activate(null)" @keydown.escape.window="activate(null)">
                 <div class="note-rail__head" data-note-rail-head>
                     <span x-text="'{{ __(':count یادداشت روی متن این صفحه') }}'.replace(':count', placed.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></span>
                     <button type="button" class="ms-auto hover:text-cinnabar" @click="setMargin(false)">{{ __('پنهان کن') }}</button>
@@ -253,7 +259,10 @@
                                 <span><b class="text-ink" x-text="n.name"></b> · <span x-text="n.date"></span></span>
                             </template>
                         </p>
-                        <div class="note-card__body" :class="active === n.id ? '' : 'note-card__body--short'" x-html="n.html"></div>
+                        <div class="note-card__body" :class="active === n.id ? '' : 'note-card__body--short'" x-html="n.html" data-note-body></div>
+                        {{-- a long note (`note-card--long`, set by layout()) shows its first three lines; «ادامه» opens the rest --}}
+                        <button type="button" class="note-card__more note-card__more--open" @click.stop="activate(n.id)" data-note-more>{{ __('ادامه') }}</button>
+                        <button type="button" class="note-card__more note-card__more--close" @click.stop="activate(null)">{{ __('کمتر') }}</button>
                         <template x-if="active === n.id && n.mine">
                             <div class="mt-1.5 space-y-1 text-[11px]" @click.stop>
                                 <p class="text-muted" x-show="n.public && n.credit" x-text="'{{ __('عمومی، با نام :name') }}'.replace(':name', () => n.credit)"></p>
