@@ -46,6 +46,8 @@ final class SuggestionEditForm
                     $state['pairValue'] = (string) $payload['pair'];
                 }
                 $state['personId'] = $payload['person_id'] ?? null;
+                // a request to empty the field (step 14.690)
+                $state['clear'] = ! empty($payload['clear']);
                 break;
             case 'relation':
                 $relation = SuggestionRegistry::relation($record::class, $s->field_name);
