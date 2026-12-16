@@ -33,6 +33,7 @@ class RecordMerger
         if ($from === $target->id) {
             throw new InvalidArgumentException('این نسخه هم‌اکنون ذیل همین اثر است.');
         }
+        ReviewedLock::check($manuscript, ['work_id'], 'moving it to another work');
 
         $manuscript->update(['work_id' => $target->id]);
         $this->recountWorks([$from, $target->id]);
@@ -49,10 +50,12 @@ class RecordMerger
         if ($source->is($target)) {
             throw new InvalidArgumentException('رکورد مبدأ و مقصد یکی است.');
         }
+        ReviewedLock::check($source, ['*'], 'folding it into #' . $target->id);
         // manuscript_people holds the scribes too (step 13.151)
         $snapshot = $this->snapshot($source, ['manuscript_script' => 'manuscript_id', 'manuscript_people' => 'manuscript_id']);
 
         $compared = MergeComparison::apply($source, $target, $fields);
+        ReviewedLock::check($target, array_keys($target->getDirty()), 'taking the fields of #' . $source->id);
         // A «برابر» lives in the removed copy's raw text, which goes with it (step 14.131)
         $matches = self::carryMatchesWork($source, $target);
         $target->save();
@@ -196,11 +199,13 @@ class RecordMerger
         if ($source->is($target)) {
             throw new InvalidArgumentException('رکورد مبدأ و مقصد یکی است.');
         }
+        ReviewedLock::check($source, ['*'], 'folding it into #' . $target->id);
         // work_people holds the authors too (step 13.151)
         $snapshot = $this->snapshot($source, ['subject_work' => 'work_id', 'language_work' => 'work_id', 'work_people' => 'work_id']);
         $targetBefore = $target->only(['alternative_titles']);
         // Compared before the copies move, on the two works as the admin saw them
         $compared = MergeComparison::apply($source, $target, $fields);
+        ReviewedLock::check($target, array_keys($target->getDirty()), 'taking the fields of #' . $source->id);
 
         $targetByKey = $target->manuscripts()->get()->keyBy(fn (Manuscript $m) => $this->copyKey($m));
         $moved = [];

@@ -18,6 +18,8 @@
 # one is refused like an artisan run (waited out with --wait); PROD_RUN_DB_CHECK=warn only warns, =off skips the check.
 # Nothing is ever killed here: stopping another session's thread (KILL <thread>) is for the user to approve.
 # (backlog item 165, step 14.384)
+# After an artisan run it runs `fahares:reviewed-drift` (read-only), which lists reviewed corrections the records no
+# longer hold (step 14.679); PROD_RUN_DRIFT=off skips it.
 # Read-only checks may still use plain `ssh fahares-app`; anything that writes production data goes through this script.
 set -euo pipefail
 
@@ -183,6 +185,19 @@ started="$(date '+%F %H:%M:%S')"
 printf '%s  %s  %s\n' "$session" "$started" "$command" > "$HOLDER"
 status=0
 ssh "$HOST" "$command" || status=$?
+# A run that may have written data is followed by the read-only check of reviewed corrections (step 14.679): a batch
+# command must not undo what a reviewer decided, and one that writes with DB::table leaves no log to show it did.
+# PROD_RUN_DRIFT=off skips it.
+if [[ "${PROD_RUN_DRIFT:-on}" != off && "$command" =~ artisan && ! "$command" =~ reviewed-drift ]]; then
+    drift=0
+    ssh "$HOST" 'cd /app && php artisan fahares:reviewed-drift' || drift=$?
+    if (( drift == 1 )); then
+        echo "warning: reviewed corrections differ from the records (above). Check whether this run changed them;" >&2
+        echo "restoring them is a reviewer's decision." >&2
+    elif (( drift )); then
+        echo "note: fahares:reviewed-drift did not run (exit $drift); is it released yet?" >&2
+    fi
+fi
 printf '%s\t%s\t%s\texit %s\t%s\n' "$started" "$(date '+%H:%M:%S')" "$session" "$status" "${command//$'\t'/ }" >> "$LOG"
 : > "$HOLDER"
 exit "$status"
