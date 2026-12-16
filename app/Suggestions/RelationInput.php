@@ -90,7 +90,7 @@ class RelationInput
             'name' => in_array($apply, ['person_role', 'volume_cataloger'], true) ? (trim($input['role_name'] ?? '') ?: null) : null,
             'volume_id' => $apply === 'volume_cataloger' && ! empty($input['volume_id']) ? (int) $input['volume_id'] : null,
             // The row a removal points at, when it was sent from that row's own button
-            'row_id' => ! empty($relation['remove']) && method_exists($record, 'workPeople') && $record->workPeople()->whereKey((int) ($input['role_row_id'] ?? 0))->exists() ? (int) $input['role_row_id'] : null,
+            'row_id' => ! empty($relation['remove']) && ($record instanceof \App\Models\Work || $record instanceof \App\Models\Manuscript) && ContributorRelations::roleRows($record)->whereKey((int) ($input['role_row_id'] ?? 0))->exists() ? (int) $input['role_row_id'] : null,
             'shelfmark' => $apply === 'relocate' ? (trim($input['shelfmark'] ?? '') ?: null) : null,
         ])];
     }

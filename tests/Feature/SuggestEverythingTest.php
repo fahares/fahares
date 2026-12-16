@@ -279,4 +279,33 @@ class SuggestEverythingTest extends TestCase
         $this->rollback($source);
         $this->assertSame('آزمون', $source->fresh()->short_name);
     }
+
+    public function test_a_wrongly_recorded_person_of_a_copy_is_removed_from_its_row_and_restored(): void
+    {
+        $copy = $this->copy();
+        $row = \App\Models\ManuscriptPerson::create(['manuscript_id' => $copy->id, 'name' => 'محمد بن علی', 'role' => 'owner', 'note' => 'مهر بیضی']);
+        $kept = \App\Models\ManuscriptPerson::create(['manuscript_id' => $copy->id, 'name' => 'واقف آزمون', 'role' => 'endower']);
+        $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee('data-remove-person-role="' . $row->id . '"', false)->assertSee('پیشنهاد حذف');
+
+        $send = fn (Manuscript $of) => $this->actingAs($this->member)->postJson('/suggestions', ['type' => 'manuscript', 'id' => $of->id, 'kind' => 'relation',
+            'field_name' => 'person_role_removed', 'role' => 'owner', 'role_name' => 'محمد بن علی', 'role_row_id' => $row->id, 'rationale_citation' => 'مأخذ آزمون']);
+        $send($copy)->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->assertSame($row->id, $s->payload['row_id']);
+        // the row of another copy is not kept as this copy's
+        $send($this->copy())->assertOk();
+        $this->assertArrayNotHasKey('row_id', FieldSuggestion::latest('id')->first()->payload);
+
+        $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('شخص مرتبطی که حذف می‌شود')->assertSee('محمد بن علی')->assertSee('اشخاص مرتبط با نسخه');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['role_row_id' => $row->id, 'revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertSame('approved', $s->fresh()->status);
+        $this->assertNull(\App\Models\ManuscriptPerson::find($row->id));
+        $this->assertNotNull(\App\Models\ManuscriptPerson::find($kept->id));
+        $this->get(route('manuscripts.show', $copy))->assertOk()
+            ->assertDontSee('data-remove-person-role="' . $row->id . '"', false)->assertSee('data-remove-person-role="' . $kept->id . '"', false);
+
+        $this->rollback($copy);
+        $back = \App\Models\ManuscriptPerson::find($row->id);
+        $this->assertSame(['محمد بن علی', 'owner', 'مهر بیضی'], [$back->name, $back->role, $back->note]);
+    }
 }

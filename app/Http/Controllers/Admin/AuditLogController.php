@@ -482,7 +482,8 @@ class AuditLogController extends Controller
         // A removed person of a work (relation person_role_removed) comes back with its id
         if ($removedRole = $old['removed_person_role'] ?? null) {
             unset($old['removed_person_role']);
-            DB::table('work_people')->insertOrIgnore($removedRole);
+            // ...or of a copy (step 14.689)
+            DB::table($target instanceof \App\Models\Manuscript ? 'manuscript_people' : 'work_people')->insertOrIgnore($removedRole);
         }
         // Texts taken again at the corrected place (step 13.6) go back first, the entry's address after them
         foreach ($old['retexts'] ?? [] as $retext) {

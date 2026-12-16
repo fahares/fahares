@@ -81,7 +81,10 @@ class ContributeChoices
                     'scribe_is' => __('کاتب همان کسی است که در فهارس صفحه دارد'),
                     'scribe_also' => __('کاتب دیگری هم در کتابت سهم داشته است'),
                 ]],
-                ['icon' => 'person', 'title' => __('شخص دیگری با آن پیوند دارد'), 'example' => __('مالک، واقف، مصحح، محشی، مذهّب…'), 'relations' => ['person_role' => null]],
+                ['icon' => 'person', 'title' => __('شخص دیگری با آن پیوند دارد'), 'example' => __('مالک، واقف، مصحح، محشی، مذهّب…'), 'relations' => [
+                    'person_role' => __('شخصی را باید افزود'),
+                    'person_role_removed' => __('یکی از اشخاص کنونی نادرست است و باید حذف شود'),
+                ]],
                 ['icon' => 'book', 'title' => __('از اثر دیگری است'), 'example' => __('زیر اثر نادرستی آمده است'), 'relations' => ['move_to_work' => null]],
                 ['icon' => 'link', 'title' => __('با نسخۀ دیگری پیوند دارد'), 'example' => __('از روی آن نوشته شده، با آن مقابله شده، مجلد دیگر یا عکس آن است'), 'relations' => ['manuscript_relation' => null]],
                 ['icon' => 'place', 'title' => __('جا یا شماره‌اش عوض شده است'), 'example' => __('به کتابخانۀ دیگری رفته یا شمارۀ تازه گرفته است'), 'relations' => ['relocated' => null]],

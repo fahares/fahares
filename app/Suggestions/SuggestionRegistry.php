@@ -102,6 +102,8 @@ class SuggestionRegistry
             'scribe_is' => ['label' => 'کاتب این نسخه همان شخصی است که در فهارس ثبت شده', 'target' => 'person', 'action' => 'پیوند کاتب به این شخص', 'apply' => 'contributor_set'],
             'scribe_also' => ['label' => 'کاتب دیگری هم در کتابت این نسخه سهم داشته است', 'target' => 'person', 'action' => 'افزودن کاتب', 'apply' => 'contributor_add'],
             'person_role' => ['label' => 'شخص دیگری با این نسخه مرتبط است (مالک، واقف، مصحح، محشی…)', 'target' => 'person', 'target_optional' => true, 'action' => 'افزودن شخص مرتبط با نسخه', 'apply' => 'person_role'],
+            // remove: the reviewer picks the row to delete, as for a work (step 14.689)
+            'person_role_removed' => ['label' => 'یکی از اشخاص مرتبط با این نسخه نادرست ثبت شده است و باید حذف شود', 'target' => 'person', 'target_optional' => true, 'action' => 'حذف شخص مرتبط با نسخه', 'apply' => 'person_role', 'remove' => true],
             'manuscript_relation' => ['label' => 'این نسخه با نسخۀ دیگری رابطه دارد (استنساخ، مقابله، مجلد دیگر، نسخۀ عکسی یا میکروفیلم)', 'target' => 'manuscript', 'action' => 'ثبت رابطۀ دو نسخه', 'apply' => 'record_relation'],
             // The new library is optional (only the number changed); payload.shelfmark carries the new number
             'relocated' => ['label' => 'این نسخه به کتابخانۀ دیگری منتقل شده یا شماره‌اش تغییر کرده است', 'target' => 'library', 'target_optional' => true, 'action' => 'تغییر کتابخانه یا شمارۀ نسخه', 'apply' => 'relocate'],

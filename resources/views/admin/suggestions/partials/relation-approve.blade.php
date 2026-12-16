@@ -88,7 +88,8 @@
     @elseif($apply === 'person_role' && $target && ! empty($relation['remove']))
         @php
             $payload = $suggestion->payload ?? [];
-            $removeRows = $target->workPeople()->with('person')->get();
+            $removeRows = \App\Suggestions\ContributorRelations::roleRows($target)->with('person')->get();
+            $ofCopy = $target instanceof \App\Models\Manuscript;
             // The row the suggestion was sent from, else the first that matches its role and person or name
             $suggestedRow = $removeRows->firstWhere('id', $payload['row_id'] ?? 0)
                 ?? $removeRows->first(fn ($r) => $r->role === ($payload['role'] ?? null) && ($relationTarget ? $r->person_id === $relationTarget->id : $r->name === ($payload['name'] ?? null)));
@@ -98,9 +99,9 @@
             @csrf
             @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
-            <p class="leading-relaxed text-ink">سطری که انتخاب می‌کنید از بخش «اشخاص مرتبط با اثر» حذف می‌شود. این تغییر از «گزارش ممیزی» بازگرداندنی است و سطر با همۀ اطلاعاتش برمی‌گردد.</p>
+            <p class="leading-relaxed text-ink">سطری که انتخاب می‌کنید از بخش «{{ $ofCopy ? 'اشخاص مرتبط با نسخه' : 'اشخاص مرتبط با اثر' }}» حذف می‌شود. این تغییر از «گزارش ممیزی» بازگرداندنی است و سطر با همۀ اطلاعاتش برمی‌گردد.</p>
             @if($removeRows->isEmpty())
-                <p class="text-muted">این اثر اکنون شخص مرتبطی ندارد؛ پیشنهاد را رد یا بایگانی کنید.</p>
+                <p class="text-muted">این {{ $ofCopy ? 'نسخه' : 'اثر' }} اکنون شخص مرتبطی ندارد؛ پیشنهاد را رد یا بایگانی کنید.</p>
             @else
                 <div class="space-y-1.5 p-3 bg-paper border border-line">
                     <span class="block font-bold text-ink">شخص مرتبطی که حذف می‌شود:</span>
