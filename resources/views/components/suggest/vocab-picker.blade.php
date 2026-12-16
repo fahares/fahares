@@ -37,9 +37,12 @@
             x-text="'{{ __('«:name» در فهرست نیست؛ آن را تازه پیشنهاد می‌کنم') }}'.replace(':name', query.trim())"></button></li>
     </ul>
     <p class="text-xs text-muted">
-        @if($tone === 'emerald')
+        @if($tone === 'emerald' && app()->getLocale() === config('locales.default'))
             {{-- the reviewer's own edit in place: a new name is added to the list at once --}}
             {{ __('از فهرست برگزینید. نامی که در فهرست نیست، با ذخیره به فهرست سایت افزوده می‌شود.') }}
+        @elseif($tone === 'emerald')
+            {{-- ...but not on a page of another language, since the list keeps the Persian name --}}
+            {{ __('از فهرست برگزینید. نام تازه را در صفحۀ فارسی بیفزایید، چون فهرست سایت نام فارسی را نگه می‌دارد.') }}
         @else
             {{ __('از فهرست برگزینید. اگر آنچه می‌خواهید در فهرست نیست، نامش را بنویسید و پیشنهادش کنید؛ داور دربارۀ افزودنش تصمیم می‌گیرد.') }}
         @endif

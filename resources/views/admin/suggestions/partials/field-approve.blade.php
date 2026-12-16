@@ -75,6 +75,9 @@
                     <x-admin.notice tone="warn" data-new-terms>
                         این {{ $vocabWord }}{{ count($newTerms) > 1 ? 'ها' : '' }} در فهرست سایت نیست و پیشنهاددهنده آن را تازه پیشنهاد کرده است: «{{ implode('»، «', $newTerms) }}».
                         اگر همان یکی از موارد فهرست است، نامش را در متن بالا به نام فهرست برگردانید.
+                        @if($suggestion->locale && $suggestion->locale !== config('locales.default'))
+                            <strong class="block pt-1">این پیشنهاد در صفحۀ {{ config("locales.supported.{$suggestion->locale}.name", $suggestion->locale) }} نوشته شده و نام تازه شاید به آن زبان باشد؛ فهرست سایت نام فارسی را نگه می‌دارد. پیش از تأیید، نام فارسی‌اش را در متن بالا بنویسید (ترجمۀ عربی را بعد در پنل ترجمه‌ها بیفزایید).</strong>
+                        @endif
                         @if($field['vocab'] === 'scripts')
                             با تأیید، این خط به فهرست خط‌ها افزوده می‌شود.
                         @else

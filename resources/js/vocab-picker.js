@@ -43,15 +43,22 @@ export default () => ({
         return !this.find(name);
     },
 
-    // the list's names not chosen yet that hold what is typed, those that begin with it first
+    // the list's names not chosen yet that hold what is typed: the same name first, then those that begin with it (an
+    // Arabic name with or without its «ال»: «طب» finds «الطب» before «الطبیعیات»), then the rest
     get matches() {
         const q = normalize(this.query);
         const chosen = this.chosen;
         const found = this.vocab.items.filter((item) => !chosen.includes(item.name)
             && (q === '' || normalize(item.label).includes(q) || normalize(item.name).includes(q)));
         if (q !== '') {
-            const starts = (item) => normalize(item.label).startsWith(q) || normalize(item.name).startsWith(q);
-            found.sort((a, b) => starts(b) - starts(a));
+            const bare = (text) => normalize(text).replace(/^ال/, '');
+            const q2 = q.replace(/^ال/, '');
+            const rank = (item) => {
+                const forms = [item.label, item.name];
+                if (forms.some((form) => normalize(form) === q || bare(form) === q2)) return 0;
+                return forms.some((form) => normalize(form).startsWith(q) || bare(form).startsWith(q2)) ? 1 : 2;
+            };
+            found.sort((a, b) => rank(a) - rank(b));
         }
         return found.slice(0, 60);
     },

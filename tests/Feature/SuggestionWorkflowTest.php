@@ -953,6 +953,16 @@ class SuggestionWorkflowTest extends TestCase
             $this->assertSame("اصول {$tag}، فقه {$tag}", \App\Suggestions\Vocabularies::prefill($work, $field, $work->subject_summary));
             $this->assertSame(["تاریخ {$tag}"], \App\Suggestions\Vocabularies::unknown('subjects', "فقه {$tag}، تاریخ {$tag}"));
 
+            // on an Arabic page the list shows the Arabic names, in their order without «ال», and still submits the Persian one
+            $persian = \App\Models\Language::firstOrCreate(['name' => 'فارسی'], ['slug' => "vp-fa-{$tag}"]);
+            $arabic = \App\Models\Language::firstOrCreate(['name' => 'عربی'], ['slug' => "vp-ar-{$tag}"]);
+            $created = array_merge($created, array_filter([$persian, $arabic], fn ($l) => $l->wasRecentlyCreated));
+            app()->setLocale('ar');
+            $labels = array_column(\App\Suggestions\Vocabularies::options('languages'), 'label', 'name');
+            app()->setLocale(config('locales.default'));
+            $this->assertSame(['العربية', 'الفارسية'], [$labels['عربی'], $labels['فارسی']]);
+            $this->assertLessThan(array_search('فارسی', array_keys($labels)), array_search('عربی', array_keys($labels)));
+
             // a researcher proposes a subject the site lacks; the reviewer must say the site gains it
             $this->suggest($work, ['field_name' => 'subject_summary', 'suggested_value' => "فقه {$tag}، تاریخ {$tag}", 'rationale_citation' => 'متن اثر'])->assertOk();
             $s = $this->pendingFor($work);

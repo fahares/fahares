@@ -578,8 +578,9 @@ class SuggestionController extends Controller
         if ($field['input'] === 'hijri_date') {
             $input['hijri_year'] = HijriYear::parse($value);
         }
-        // a name the reviewer chose as new in the list's picker is made (step 14.682); a typed one the site lacks is refused
-        if (! empty($field['terms']) && $request->boolean('create_terms')) {
+        // a name the reviewer chose as new in the list's picker is made (step 14.682); a typed one the site lacks is refused,
+        // and so is one written on a page of another language, which the Persian list would keep in Arabic
+        if (! empty($field['terms']) && $request->boolean('create_terms') && in_array($locale, [null, config('locales.default')], true)) {
             $input['create_terms'] = true;
         }
         if ($field['input'] === 'person') {
@@ -671,7 +672,7 @@ class SuggestionController extends Controller
         // What the reviewer's approval form would send: the value as it stands, adopted
         $request->merge(['applied_value' => $value, 'outcome' => 'adopt', 'previous_standing' => $validated['previous_standing'] ?? 'superseded']
             + ($field['input'] === 'hijri_date' ? ['hijri_year' => HijriYear::parse($value)] : [])
-            + (! empty($field['terms']) && $request->boolean('create_terms') ? ['create_terms' => true] : [])
+            + (! empty($field['terms']) && $request->boolean('create_terms') && in_array($validated['locale'] ?? null, [null, config('locales.default')], true) ? ['create_terms' => true] : [])
             + ($field['input'] === 'person' ? (! empty($validated['person_id']) ? ['person_action' => 'link', 'person_id' => $validated['person_id']] : ['person_action' => 'text']) : []));
         try {
             $this->approve($request, $suggestion, $applier);

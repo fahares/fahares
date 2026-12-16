@@ -50,11 +50,19 @@ class Vocabularies
             $query->with('parent');
         }
 
-        return $query->get()->map(fn ($term) => [
+        $items = $query->get()->map(fn ($term) => [
             'name' => $term->name,
             'label' => $term->tr('name') ?? $term->name,
             'hint' => $vocab === 'subjects' ? $term->parent?->tr('name') : null,
-        ])->values()->all();
+        ]);
+        // on a page of another language, in the order of the names it shows: an Arabic one without its «ال»
+        if (app()->getLocale() !== config('locales.default')) {
+            $collator = class_exists(\Collator::class) ? new \Collator(app()->getLocale()) : null;
+            $key = fn ($item) => preg_replace('/^ال/u', '', $item['label']);
+            $items = $items->sort(fn ($a, $b) => $collator ? $collator->compare($key($a), $key($b)) : strcmp($key($a), $key($b)));
+        }
+
+        return $items->values()->all();
     }
 
     public static function separator(string $vocab): string
