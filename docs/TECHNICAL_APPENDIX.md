@@ -18758,3 +18758,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `catalogers/show.blade.php`: قاب `w-64 sm:w-80`، حرف نخست `text-8xl`.
 - `manuscripts/show.blade.php`: کارت فهرست‌نگار `w-24 h-32`.
 - `Library::logoMaxHeight()`: سقف `logo_height` به‌جای نیمِ آن. `x-library-logo`: سقف پهنا `logo_width` به‌جای نیمِ آن؛ `lg` ‏`['p-4', 256, 480]`، `band` ‏`['flex w-full px-2 py-4', 240, 280]`. `LibraryLogoTest::test_a_logo_is_never_drawn_beyond_its_pixel_size`.
+
+### گام ۱۴.۶۷۷: یادداشت‌های کاظمی صدر روی متن فنخا
+- **ماخذ:** هارد اکسترنال، `ahmad/فنخا/01.pdf` … `45.pdf`. حاشیه‌ها با PyMuPDF خوانده شد (`annots.json`، `kazemi-notes.tsv` در `../fahares-sources/kazemi-sadr-notes/`). نسخه‌های قبلیِ ذخیره‌شده در فایل‌ها حاشیۀ پاک‌شده‌ای نداشتند. شمارۀ صفحۀ PDF در ج ۱ ‏۱۰۲ و در ج ۱۱ ‏۳ تا با شمارۀ چاپی فرق دارد؛ صفحۀ چاپی همان صفحۀ سایت است.
+- **لنگر:** مستطیل هر هایلایت روی همان صفحۀ چاپی `fankha-labeled.pdf` (صفحه از روی شمارۀ سرصفحه، نه شمارۀ ترتیبی فایل) خوانده شد و تکه‌ای یکتا از `source_pages.text` همان صفحه برگزیده شد. متن‌ها: `notes-final.tsv` و `kazemi-page-notes.json`.
+- **ورود:** `import-kazemi-notes.php` (در همان پوشه): برای هر سطر `Note` به نام کاربر ۵، `linkTo(SourceVolume, page, quote/prefix/suffix)` با ۳۲ نویسۀ پیش و پس، `public_status=published` و `credit_name` از `HeldCredit::columns`. یادداشتِ هم‌کاربر، هم‌صفحه و هم‌تکه دوباره ساخته نمی‌شود؛ `KAZEMI_DRY=1` همه را برمی‌گرداند.
+- **اجرا در پروداکشن (۲۵ آذر ۱۴۰۵):** پشتیبان کامل `~/backups/before_step14_677_kazemi_notes_20261216_1849.sql.gz` روی میزبان (۵۰۴٬۵۵۹٬۱۳۴ بایت، `gzip -t` درست، `Database: default`، «Dump completed»، md5 `b91da4975ac1e735836a79116ae0d1ae`). با `prod-run kazemi-notes`: «made 29, skipped 0, failed 0»، یادداشت‌های ۷ تا ۳۵؛ ۲۹ منتشرشده، هیچ لنگری `lost` نیست. فایل‌های `/tmp` پاک شد.
+- **کنار ماند:** حاشیه‌های ج ۳۵، ۴۱ و ۴۲ (نمایه، بی‌متن در سایت)، هایلایت بی‌متن ج ۲۲ ص ۹۷۰. بخش دوم: `docs/plans/kazemi-sadr-notes.md`.
+
