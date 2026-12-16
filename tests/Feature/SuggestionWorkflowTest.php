@@ -957,8 +957,14 @@ class SuggestionWorkflowTest extends TestCase
             $persian = \App\Models\Language::firstOrCreate(['name' => 'فارسی'], ['slug' => "vp-fa-{$tag}"]);
             $arabic = \App\Models\Language::firstOrCreate(['name' => 'عربی'], ['slug' => "vp-ar-{$tag}"]);
             $created = array_merge($created, array_filter([$persian, $arabic], fn ($l) => $l->wasRecentlyCreated));
+            // a list loaded before the languages were made is forgotten (step 14.682: a test of another class, in one process)
             app()->setLocale('ar');
+            $stale = \App\Suggestions\Vocabularies::options('languages');
+            \App\Models\Language::firstOrCreate(['name' => "کردی {$tag}"], ['slug' => "vp-ku-{$tag}"]);
+            $created[] = \App\Models\Language::where('name', "کردی {$tag}")->first();
+            \App\Suggestions\Vocabularies::flush();
             $labels = array_column(\App\Suggestions\Vocabularies::options('languages'), 'label', 'name');
+            $this->assertCount(count($stale) + 1, $labels);
             app()->setLocale(config('locales.default'));
             $this->assertSame(['العربية', 'الفارسية'], [$labels['عربی'], $labels['فارسی']]);
             $this->assertLessThan(array_search('فارسی', array_keys($labels)), array_search('عربی', array_keys($labels)));

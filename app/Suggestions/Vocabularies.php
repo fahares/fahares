@@ -36,11 +36,24 @@ class Vocabularies
      */
     public static function options(string $vocab): array
     {
-        return self::$options[$vocab . ':' . app()->getLocale()] ??= self::load($vocab);
+        // kept in the container, not in a static: a new list or term is seen by the next request, queue job or test
+        if (! app()->bound(self::CACHE)) {
+            app()->scoped(self::CACHE, fn () => new \ArrayObject());
+        }
+        $cache = app(self::CACHE);
+        $key = $vocab . ':' . app()->getLocale();
+
+        return $cache[$key] ??= self::load($vocab);
     }
 
-    /** @var array<string, list<array>> the lists of this request, by vocabulary and language */
-    private static array $options = [];
+    /** The lists of this request, by vocabulary and language (a scoped binding, forgotten between queue jobs). */
+    private const CACHE = 'vocabularies.options';
+
+    /** Forgets the lists, for whatever changes them within one request or command. */
+    public static function flush(): void
+    {
+        app()->forgetInstance(self::CACHE);
+    }
 
     private static function load(string $vocab): array
     {

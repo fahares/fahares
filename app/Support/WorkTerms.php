@@ -68,6 +68,7 @@ class WorkTerms
         $id = DB::table($table)->insertGetId(['name' => mb_substr($name, 0, 255), 'slug' => (string) \Illuminate\Support\Str::uuid(),
             'works_count' => 0, 'created_at' => now(), 'updated_at' => now()]);
         DB::table($table)->where('id', $id)->update(['slug' => (\Illuminate\Support\Str::slug($name, '-', null) ?: $table) . '-' . $id]);
+        \App\Suggestions\Vocabularies::flush();
 
         return $id;
     }
