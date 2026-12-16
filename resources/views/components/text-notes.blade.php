@@ -10,29 +10,31 @@
      See resources/js/text-anchor.js; placed by <x-bookmark>. Three queries and the notes' links. --}}
 @php
     $user = auth()->user();
-    $on = fn () => \App\Models\NoteLink::with('note.links')->where('linkable_type', $record::class)
-        ->where('linkable_id', $record->getKey())->where('page', (int) $page)->whereNotNull('quote');
+    // the notes of this text under its other address too: a source page's entries, an entry's pages (step 14.687).
+    // One written there is `elsewhere`: shown where its piece is found, never counted lost here
+    $on = fn () => \App\Models\NoteLink::with('note.links')->onText(\App\Models\NoteLink::textTargets($record, (int) $page))->whereNotNull('quote');
+    $elsewhere = fn ($l) => ! ($l->linkable_type === $record::class && (int) $l->linkable_id === (int) $record->getKey());
     $mine = $user ? $on()->where('user_id', $user->id)->get()->filter(fn ($l) => $l->note)
         ->map(fn ($l) => ['id' => $l->note_id, 'link' => $l->id, 'html' => (string) $l->note->html(), 'body' => $l->note->body, 'quote' => $l->quote, 'prefix' => $l->prefix,
             'suffix' => $l->suffix, 'mine' => true, 'public' => $l->note->public_status, 'credit' => $l->note->credit_name ?? $l->note->held_credit_name,
-            'review_note' => $l->note->review_note])
-        ->values() : collect();
+            'review_note' => $l->note->review_note, 'elsewhere' => $elsewhere($l)])
+        ->sortBy('elsewhere')->unique('id')->values() : collect();
     // the writer's picture beside a public note (step 14.678), as beside a correction (Contributions::contributor): a
     // note under a name shows its writer's picture and leads to their page, one of «یک پژوهشگر» the neutral mark
     $avatar = fn (?\App\Models\User $who, ?string $name) => \Illuminate\Support\Facades\Blade::render(
         '<x-ui.avatar :user="$who" :name="$name" size="lg" class="!w-10 !h-10 !text-base" />', ['who' => $who, 'name' => $name]);
     $public = $on()->with('note.user')->where('lost', false)->when($user, fn ($q) => $q->where('user_id', '!=', $user->id))
         ->whereHas('note', fn ($q) => $q->where('public_status', 'published'))->limit(200)->get()
-        ->map(function ($l) use ($avatar) {
+        ->map(function ($l) use ($avatar, $elsewhere) {
             $named = trim((string) $l->note->credit_name) !== '' ? $l->note->user : null;
 
             return ['id' => $l->note_id, 'html' => (string) $l->note->html(), 'quote' => $l->quote, 'prefix' => $l->prefix,
                 'suffix' => $l->suffix, 'mine' => false, 'public' => 'published', 'name' => $l->note->publicName(),
                 'date' => \App\Support\LocalDate::format($l->note->published_at, 'long'),
                 'avatar' => $avatar($named, $named ? $l->note->credit_name : null),
-                'url' => $named ? route('contributors.show', $named) : null];
+                'url' => $named ? route('contributors.show', $named) : null, 'elsewhere' => $elsewhere($l)];
         })
-        ->values();
+        ->sortBy('elsewhere')->unique('id')->values();
     $links = \App\Models\TextLink::with('target')->where('linkable_type', $record::class)->where('linkable_id', $record->getKey())
         ->where('page', (int) $page)
         ->where(fn ($q) => $q->where(fn ($q) => $q->where('status', 'published')->where('lost', false))->when($user, fn ($q) => $q->orWhere('user_id', $user->id)))
@@ -255,8 +257,8 @@
             </div>
         </div>
     </template>
-    @if($type === 'source-page')
-        {{-- the notes in the margin beside the sheet, each card level with its piece (step 14.678) --}}
+    @if(in_array($type, ['source-page', 'source-item'], true))
+        {{-- the notes in the margin beside the sheet, or beside an entry's text (step 14.687), each card level with its piece (step 14.678) --}}
         <template x-teleport="[data-note-rail]">
             <div class="contents" @click.document="active !== null && ! $event.target.closest('[data-desk-note], .note-rail') && activate(null)" @keydown.escape.window="activate(null)">
                 {{-- a new note written in the margin, level with its piece (step 14.684) --}}
@@ -284,7 +286,7 @@
                     </article>
                 </template>
                 <div class="note-rail__head" data-note-rail-head>
-                    <span x-text="'{{ __(':count یادداشت روی متن این صفحه') }}'.replace(':count', placed.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></span>
+                    <span x-text="'{{ $type === 'source-item' ? __(':count یادداشت روی متن این مدخل') : __(':count یادداشت روی متن این صفحه') }}'.replace(':count', placed.length.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></span>
                     <button type="button" class="ms-auto hover:text-cinnabar" @click="setMargin(false)">{{ __('پنهان کن') }}</button>
                 </div>
                 <svg class="note-line" :class="lineTone === 'public' ? 'note-line--public' : ''" aria-hidden="true" data-note-line><path :d="line"></path></svg>
@@ -350,7 +352,7 @@
     {{-- the public notes of the page, as a list under the text; in the margin when it is shown --}}
     <template x-if="publicCount && ! railOn">
         <details class="basis-full text-[11px] text-muted" data-text-notes-public>
-            <summary class="cursor-pointer" x-text="'{{ __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></summary>
+            <summary class="cursor-pointer" x-text="'{{ $type === 'source-item' ? __(':count یادداشت عمومی روی متن این مدخل') : __(':count یادداشت عمومی روی متن این صفحه') }}'.replace(':count', publicCount.toLocaleString('{{ \App\Support\JsStrings::locale() }}'))"></summary>
             <template x-for="n in notes.filter(n => n.public === 'published' && marks[n.id])" :key="n.id">
                 <button type="button" class="block w-full text-start mt-1 p-2 rounded border border-line bg-paper text-ink space-y-1 hover:border-gold" @click="reveal(n, $event)">
                     <span class="block font-lotus text-muted" x-text="'«' + n.quote.slice(0, 120) + (n.quote.length > 120 ? '…' : '') + '»'"></span>

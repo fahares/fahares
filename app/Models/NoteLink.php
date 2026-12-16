@@ -32,13 +32,45 @@ class NoteLink extends Model
     }
 
     /**
+     * The records whose notes stand on one printed text (step 14.687): a source page's own and those of the entries
+     * printed on it, an entry's own and those of its pages. It is one text under two addresses, so a note written on
+     * either is shown on both, where its piece is found. The record itself comes first: [class, id, page].
+     *
+     * @return list<array{0: class-string, 1: int, 2: int}>
+     */
+    public static function textTargets(Model $record, int $page): array
+    {
+        $targets = [[$record::class, (int) $record->getKey(), $page]];
+        if ($record instanceof SourceVolume && $page) {
+            SourceItem::where('source_volume_id', $record->id)->where('page_start', '<=', $page)->where('page_end', '>=', $page)
+                ->limit(100)->pluck('id')->each(function ($id) use (&$targets) { $targets[] = [SourceItem::class, (int) $id, 0]; });
+        } elseif ($record instanceof SourceItem && $record->source_volume_id && $record->page_start) {
+            // an entry runs over a few pages; one of hundreds is not an entry's text but a mistake of its pages
+            foreach (range($record->page_start, min(max($record->page_start, (int) $record->page_end), $record->page_start + 30)) as $p) {
+                $targets[] = [SourceVolume::class, (int) $record->source_volume_id, $p];
+            }
+        }
+
+        return $targets;
+    }
+
+    /** The links to any of these records' text, from textTargets(). */
+    public function scopeOnText(\Illuminate\Database\Eloquent\Builder $query, array $targets): void
+    {
+        $query->where(function ($q) use ($targets) {
+            foreach ($targets as [$type, $id, $page]) {
+                $q->orWhere(fn ($q) => $q->where('linkable_type', $type)->where('linkable_id', $id)->where('page', $page));
+            }
+        });
+    }
+
+    /**
      * Whether a reader sees any note on a piece of this page's text: one of their own, or another's published one.
      * The page then opens with room for the margin the notes stand in (step 14.678).
      */
     public static function shownOn(Model $record, int $page, ?User $user): bool
     {
-        return self::where('linkable_type', $record::class)->where('linkable_id', $record->getKey())
-            ->where('page', $page)->whereNotNull('quote')
+        return self::query()->onText(self::textTargets($record, $page))->whereNotNull('quote')
             ->where(fn ($q) => $q->where(fn ($q) => $q->where('lost', false)
                 ->whereHas('note', fn ($q) => $q->where('public_status', 'published')))
                 ->when($user, fn ($q) => $q->orWhere('user_id', $user->id)))
