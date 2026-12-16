@@ -1,0 +1,95 @@
+// The picker of a field whose value is names from one of the site's lists (step 14.682): a work's subjects and
+// languages, a copy's scripts. The reader chooses from the list (field.vocab: { items: [{ name, label, hint }], separator });
+// a name the list lacks may still be proposed, and shows as new. The value stays the field's wording, the chosen
+// names joined by the list's separator («فقه، اصول», «نسخ و تحریری»), bound to the form's `value` with x-modelable.
+
+// Letters that differ only in how they were typed: ي/ی, ك/ک, ة/ۀ/ه, the hamza seats, the vowel marks and the ZWNJ
+const normalize = (text) => (text || '')
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ةۀ]/g, 'ه').replace(/[أإآ]/g, 'ا')
+    .replace(/\u200c/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+const NONE = { items: [], separator: '، ' };
+
+// Inside the form, whose `field` it reads: the field may change while the picker stays (from «موضوع» to «زبان»)
+export default () => ({
+    get vocab() {
+        return this.field?.vocab || NONE;
+    },
+    text: '',
+    query: '',
+    open: false,
+    active: 0,
+
+    // the names of the value, split as its wording is: «،» for all, and «و» between scripts
+    get chosen() {
+        const split = this.vocab.separator.trim() === 'و' ? /\s+و\s+|[،,]/ : /[،,/]/;
+        return [...new Set((this.text || '').split(split).map((name) => name.trim()).filter(Boolean))];
+    },
+
+    write(names) {
+        this.text = names.join(this.vocab.separator);
+    },
+
+    find(name) {
+        return this.vocab.items.find((item) => item.name === name);
+    },
+
+    label(name) {
+        return this.find(name)?.label || name;
+    },
+
+    isNew(name) {
+        return !this.find(name);
+    },
+
+    // the list's names not chosen yet that hold what is typed, those that begin with it first
+    get matches() {
+        const q = normalize(this.query);
+        const chosen = this.chosen;
+        const found = this.vocab.items.filter((item) => !chosen.includes(item.name)
+            && (q === '' || normalize(item.label).includes(q) || normalize(item.name).includes(q)));
+        if (q !== '') {
+            const starts = (item) => normalize(item.label).startsWith(q) || normalize(item.name).startsWith(q);
+            found.sort((a, b) => starts(b) - starts(a));
+        }
+        return found.slice(0, 60);
+    },
+
+    // what is typed is a new name only if the list has nothing written so
+    get canPropose() {
+        const q = normalize(this.query);
+        return q !== '' && !this.vocab.items.some((item) => normalize(item.label) === q || normalize(item.name) === q)
+            && !this.chosen.some((name) => normalize(name) === q);
+    },
+
+    add(name) {
+        if (!this.chosen.includes(name)) {
+            this.write([...this.chosen, name]);
+        }
+        this.query = '';
+        this.active = 0;
+        this.$refs.search?.focus();
+    },
+
+    remove(index) {
+        const names = this.chosen;
+        names.splice(index, 1);
+        this.write(names);
+    },
+
+    enter() {
+        const item = this.matches[this.active];
+        if (this.query.trim() !== '' && item) {
+            this.add(item.name);
+        } else if (this.canPropose) {
+            this.add(this.query.trim());
+        }
+    },
+
+    move(step) {
+        this.open = true;
+        const last = this.matches.length - 1;
+        this.active = Math.max(0, Math.min(last, this.active + step));
+    },
+});

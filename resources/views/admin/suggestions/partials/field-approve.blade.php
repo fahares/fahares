@@ -62,6 +62,27 @@
                         @endif
                     </div>
                 @endif
+            @elseif(isset($field['vocab']))
+                {{-- names from one of the site's lists; one it lacks was proposed as new (step 14.682) --}}
+                @php
+                    $V = \App\Suggestions\Vocabularies::class;
+                    $vocabValue = old('applied_value', $suggestion->applied_value ?? $suggestion->suggested_value);
+                    $newTerms = $V::unknown($field['vocab'], $vocabValue);
+                    $vocabWord = ['subjects' => 'موضوع', 'languages' => 'زبان', 'scripts' => 'خط'][$field['vocab']];
+                @endphp
+                <p class="text-xs text-muted leading-6">نام‌ها را با «{{ trim($V::separator($field['vocab'])) }}» جدا کنید و همان‌گونه بنویسید که در فهرست {{ $vocabWord }}های سایت هست.</p>
+                @if($newTerms)
+                    <x-admin.notice tone="warn" data-new-terms>
+                        این {{ $vocabWord }}{{ count($newTerms) > 1 ? 'ها' : '' }} در فهرست سایت نیست و پیشنهاددهنده آن را تازه پیشنهاد کرده است: «{{ implode('»، «', $newTerms) }}».
+                        اگر همان یکی از موارد فهرست است، نامش را در متن بالا به نام فهرست برگردانید.
+                        @if($field['vocab'] === 'scripts')
+                            با تأیید، این خط به فهرست خط‌ها افزوده می‌شود.
+                        @else
+                            <label class="flex items-center gap-1.5 pt-1 font-bold"><input type="checkbox" name="create_terms" value="1" @checked(old('create_terms')) class="accent-cinnabar">
+                                با تأیید، به فهرست {{ $vocabWord }}های سایت افزوده شود@if($field['vocab'] === 'subjects') (جای آن در درخت موضوعات را بعد در صفحۀ موضوعات تعیین کنید)@endif</label>
+                        @endif
+                    </x-admin.notice>
+                @endif
             @elseif($field['input'] === 'list')
                 <p class="text-xs text-muted">هر مورد در یک سطر. فهرست فعلی به‌طور کامل جایگزین می‌شود.</p>
             @elseif($field['input'] === 'quote' && $target && ($held = count(\App\Suggestions\SuggestionRegistry::quoteList($target, $field['name']))) > 1)

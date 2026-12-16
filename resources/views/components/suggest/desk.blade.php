@@ -35,7 +35,15 @@
             'input' => $def['input'],
             'current' => SuggestionRegistry::displayCurrent($field, $current),
             // Start the edit from the stored text, never from display stand-ins like «بی‌تاریخ»
-            'prefill' => $def['input'] === 'boolean' || (! empty($def['bit_column']) && $record->{$name} === null) ? '' : ($current ?? ''),
+            'prefill' => match (true) {
+                $def['input'] === 'boolean' || (! empty($def['bit_column']) && $record->{$name} === null) => '',
+                // a list's names as the site has them, which the picker shows as chosen (step 14.682)
+                isset($def['vocab']) => \App\Suggestions\Vocabularies::prefill($record, $field, $current),
+                default => $current ?? '',
+            },
+            // the site's list to choose from, for a subject, a language or a script (step 14.682)
+            'vocab' => isset($def['vocab']) ? ['items' => \App\Suggestions\Vocabularies::options($def['vocab']),
+                'separator' => \App\Suggestions\Vocabularies::separator($def['vocab'])] : null,
             'pending' => (int) ($pending[$name] ?? 0),
             'adopted' => isset($adopted[$name]),
             'withRow' => ! empty($def['with_row']),
@@ -164,8 +172,11 @@
                 <template x-if="['textarea', 'quote', 'list'].includes(field.input)">
                     <textarea x-model="value" rows="5" class="{{ $inputClass }}" :placeholder="field.input === 'list' ? '{{ __('هر مورد در یک سطر') }}' : ''"></textarea>
                 </template>
-                <template x-if="['text', 'hijri_date'].includes(field.input)">
+                <template x-if="['text', 'hijri_date'].includes(field.input) && !field.vocab">
                     <input type="text" x-model="value" @keydown.enter.prevent="submitDirect()" class="{{ $inputClass }}">
+                </template>
+                <template x-if="field.vocab">
+                    <x-suggest.vocab-picker :input-class="$inputClass" tone="emerald" />
                 </template>
                 <template x-if="field.input === 'integer'">
                     <input type="text" inputmode="numeric" x-model="value" @keydown.enter.prevent="submitDirect()" class="{{ $inputClass }} font-mono w-40">
@@ -546,8 +557,13 @@
                                 :placeholder="mode === 'field' && field.input === 'list' ? '{{ __('هر مورد در یک سطر') }}' : ''"></textarea>
                         </template>
 
-                        <template x-if="mode === 'field' && ['text', 'hijri_date'].includes(field.input)">
+                        <template x-if="mode === 'field' && ['text', 'hijri_date'].includes(field.input) && !field.vocab">
                             <input type="text" x-model="value" required class="{{ $inputClass }}">
+                        </template>
+
+                        <!-- Names from the site's list: chosen, or proposed as new (step 14.682) -->
+                        <template x-if="mode === 'field' && field.vocab">
+                            <x-suggest.vocab-picker :input-class="$inputClass" tone="amber" />
                         </template>
 
                         <!-- The transliteration that goes with a title (step 14.286) -->
