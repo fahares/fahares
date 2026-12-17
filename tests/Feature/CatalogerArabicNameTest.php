@@ -33,10 +33,11 @@ class CatalogerArabicNameTest extends TestCase
         return $prefix . '/catalogers/' . rawurlencode($this->cataloger->getRouteKey());
     }
 
-    public function test_the_data_file_has_107_names_and_none_empty(): void
+    public function test_the_data_file_has_106_names_and_none_empty(): void
     {
         $names = require database_path('data/cataloger_names_ar.php');
-        $this->assertCount(107, $names);
+        // 107 at first; «مهدی والئی» was «مهدی ولائی» mis-extracted, and the two were merged (step 14.701)
+        $this->assertCount(106, $names);
         foreach ($names as $persian => $arabic) {
             $this->assertNotSame('', trim($persian));
             $this->assertNotSame('', trim($arabic), $persian);
