@@ -61,4 +61,38 @@ class AuthorLineMentionsTest extends TestCase
         $this->assertSame(6, substr_count($all, 'سید محمد کاظم طباطبائی یزدی</mark>'));
         $this->assertStringContainsString('data-mentions-back', $all);
     }
+
+    public function test_a_copys_scribe_is_linked_to_his_person_and_the_copy_keeps_its_line()
+    {
+        $source = Source::create(['code' => 'masjid-scribe', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 50, 'title' => 'فهرست مسجد اعظم', 'short_name' => 'مسجد اعظم']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 2, 'facsimile_code' => 'masjid-scribe']);
+        $scribe = Person::create(['name' => 'ابراهیم بن اسماعیل', 'normalized_name' => 'ابراهیم بن اسماعیل', 'slug' => 'p-' . uniqid()]);
+        $other = Person::create(['name' => 'ابوالحسن بن نورالله موسوی', 'normalized_name' => 'ابوالحسن بن نورالله موسوی', 'slug' => 'p-' . uniqid()]);
+        $texts = [];
+        foreach ([[$scribe, 'ابراهیم بن اسماعیل', 'ش 1903، 199 برگ، 18×25، نسخ ابراهیم بن اسماعیل در 1032'],
+            [$other, 'ابوالحسن بن نورالله موسوی', "ش 1904، 20 برگ\nخط: نسخ، کا: ابوالحسن بن نور الله موسوی، تا: 1269ق"]] as $n => [$person, $name, $copyText]) {
+            $title = 'رسالة فی الطهارة ' . ($n + 1);
+            $work = Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+            $copy = Manuscript::create(['work_id' => $work->id, 'shelfmark' => (string) (1903 + $n), 'volume_number' => 1, 'page_start' => 1]);
+            $copy->forceFill(['scribe_id' => $person->id, 'scribe_name' => $name])->save();
+            $entry = ($n + 1) . " - {$title} (فقه - عربی)";
+            SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id,
+                'volume_number' => 2, 'page_start' => 5, 'text_page' => 5, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => 'catalogue',
+                'status' => SourceEntry::STATUS_VERIFIED, 'entry_text' => $entry, 'copy_text' => $copyText]);
+            $texts[] = $entry . "\n" . $copyText;
+        }
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 5, 'text' => implode("\n\n", $texts)]);
+
+        $html = $this->get('/sources/masjid-scribe/2/page/5')->assertOk()->getContent();
+        $this->assertSame(2, substr_count($html, route('people.show', $scribe) . '"') + substr_count($html, route('people.show', $other) . '"'));
+        // the copy's line, cut around the name, keeps its link on both sides
+        $copyUrl = route('manuscripts.show', Manuscript::where('shelfmark', '1903')->first());
+        $this->assertSame(2, substr_count($html, 'href="' . $copyUrl . '"'));
+
+        $this->artisan('sources:index-author-lines', ['source' => ['masjid-scribe']])->assertSuccessful();
+        $rows = DB::table('source_page_links')->where('kind', 'scribe-line')->orderBy('offset')->get();
+        $this->assertSame([[$page, $scribe->id, 'ابراهیم بن اسماعیل'], [$page, $other->id, 'ابوالحسن بن نور الله موسوی']],
+            $rows->map(fn ($r) => [$r->source_page_id, $r->target_id, $r->span])->all());
+        $this->assertStringContainsString('ابراهیم بن اسماعیل</mark>', $this->get(route('people.show', $scribe))->assertOk()->getContent());
+    }
 }

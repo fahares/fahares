@@ -496,8 +496,18 @@ class SuggestEverythingTest extends TestCase
         $this->assertMatchesRegularExpression("/suggestDesk\\(JSON\\.parse\\('(.*?)'\\)\\)/s", $page);
         preg_match("/suggestDesk\\(JSON\\.parse\\('(.*?)'\\)\\)/s", $page, $m);
         $fields = json_decode(json_decode('"' . $m[1] . '"'), true)['fields'];
-        $this->assertSame(['النجف', 'العراق'], [$fields['city']['prefill'], $fields['country']['prefill']]);
+        // (step 14.710: the form holds the stored word and the picker shows it by the Arabic name of its list)
+        $this->assertSame(['نجف', 'عراق'], [$fields['city']['prefill'], $fields['country']['prefill']]);
         $this->assertSame('النجف', $fields['city']['current']);
+        $this->assertTrue($fields['city']['vocab']['single']);
+        $this->library(['city' => 'کربلا', 'country' => 'عراق']);
+        $cities = $this->getJson($fields['city']['vocab']['url'])->assertOk()->json();
+        $this->assertContains(['name' => 'نجف', 'label' => 'النجف', 'hint' => null], $cities);
+        $this->assertContains(['name' => 'کربلا', 'label' => 'كربلاء', 'hint' => null], $cities);
+        $countries = $this->getJson($fields['country']['vocab']['url'])->assertOk()->json();
+        $this->assertSame([['name' => 'عراق', 'label' => 'العراق', 'hint' => null]], array_values(array_filter($countries, fn ($c) => $c['name'] === 'عراق')));
+        // the Persian page's list is the stored words themselves
+        $this->assertContains(['name' => 'نجف', 'label' => 'نجف', 'hint' => null], $this->getJson(route('suggestions.vocab', ['list' => 'cities']))->assertOk()->json());
 
         // a city written in Arabic is stored as its Persian word; one the vocabulary does not know stays as written
         $this->actingAs($this->member)->postJson('/ar/suggestions', ['type' => 'library', 'id' => $library->id, 'kind' => 'field',

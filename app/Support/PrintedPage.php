@@ -26,6 +26,9 @@ class PrintedPage
     /** The kind of source_page_links that indexes the author lines the page marks (step 14.698). */
     public const AUTHOR_LINE = 'author-line';
 
+    /** A copy's scribe named in its lines, indexed for the person's mentions as the author lines are (step 14.711) */
+    public const SCRIBE_LINE = 'scribe-line';
+
     /**
      * @param  Collection<int, SourceItem>  $items  the entries on the page, in their order
      * @param  list<array{item: ?SourceItem, text: string, continued: bool, marks?: list<array{at: int, length: int, url: string, kind: string, title: string}>}>  $blocks
@@ -118,7 +121,7 @@ class PrintedPage
     {
         $spans = SourceMentions::hasSpans();
         // an author line's link is the index of a mark the page makes itself (step 14.698), not drawn again
-        $links = DB::table('source_page_links')->where('source_page_id', $pageId)->whereNull('rejected_at')->where('kind', '!=', self::AUTHOR_LINE)
+        $links = DB::table('source_page_links')->where('source_page_id', $pageId)->whereNull('rejected_at')->whereNotIn('kind', [self::AUTHOR_LINE, self::SCRIBE_LINE])
             ->get(['ordinal', 'kind', 'target_type', 'target_id', ...($spans ? ['offset', 'span'] : [])]);
         if ($links->isEmpty()) {
             return $text;
@@ -284,7 +287,7 @@ class PrintedPage
      * citations and copies a shown page reads (step 14.698: find() takes about 0.3 s a Fankha page); null for any other
      * page, which goes through find() and authorLines().
      *
-     * @return list<array{offset: int, span: string, person: int}>|null
+     * @return list<array{offset: int, span: string, person: int, role: string}>|null
      */
     public static function authorLinesOf(Source $source, SourceVolume $volume, int $page, string $raw): ?array
     {
@@ -295,7 +298,8 @@ class PrintedPage
         $found = [];
         foreach (self::marks($raw, $source, $volume, $page, $carried, false) as $mark) {
             if ($mark['kind'] === 'person' && ! empty($mark['person'])) {
-                $found[] = ['offset' => $mark['at'], 'span' => mb_substr($raw, $mark['at'], $mark['length']), 'person' => (int) $mark['person']];
+                $found[] = ['offset' => $mark['at'], 'span' => mb_substr($raw, $mark['at'], $mark['length']), 'person' => (int) $mark['person'],
+                    'role' => $mark['role'] ?? 'author'];
             }
         }
 
@@ -308,7 +312,7 @@ class PrintedPage
      * where the sources name him; source_page_links keeps them under the kind AUTHOR_LINE.
      *
      * @param  Collection<int, Collection<int, SourceEntry>>  $works  as authors() takes them
-     * @return list<array{offset: int, span: string, person: int}>
+     * @return list<array{offset: int, span: string, person: int, role: string}>
      */
     public function authorLines(string $raw, Collection $works): array
     {
@@ -322,7 +326,7 @@ class PrintedPage
                 $offset = mb_strlen(PageMarks::strip(mb_substr($block['text'], 0, $mark['at'])));
                 $span = PageMarks::strip(mb_substr($block['text'], $mark['at'], $mark['length']));
                 if ($span !== '' && mb_substr($raw, $offset, mb_strlen($span)) === $span) {
-                    $found[] = ['offset' => $offset, 'span' => $span, 'person' => (int) $mark['person']];
+                    $found[] = ['offset' => $offset, 'span' => $span, 'person' => (int) $mark['person'], 'role' => $mark['role'] ?? 'author'];
                 }
             }
         }
@@ -334,7 +338,7 @@ class PrintedPage
             }
             if ($at !== false) {
                 $offset = mb_strpos($raw, $author['name'], $at);
-                $found[] = ['offset' => $offset, 'span' => $author['name'], 'person' => (int) $author['id']];
+                $found[] = ['offset' => $offset, 'span' => $author['name'], 'person' => (int) $author['id'], 'role' => 'author'];
                 $from = $offset + 1;
             }
         }
@@ -773,7 +777,7 @@ class PrintedPage
             ->get()->filter(fn (SourceEntry $e) => $e->citable && in_array($page, array_filter([$e->text_page, $e->shelfmark_page, $e->page_start]), true)
                 || ($e->citable && $e->page_start <= $page && ($e->page_end ?? $e->page_start) >= $page))
             ->sortBy('id');
-        $entries->loadMorph('citable', [Manuscript::class => ['work:id,primary_title,clean_title,author_id', 'work.author', 'work.authors', 'libraryRecord:id,name'],
+        $entries->loadMorph('citable', [Manuscript::class => ['work:id,primary_title,clean_title,author_id', 'work.author', 'work.authors', 'libraryRecord:id,name', 'scribe'],
             \App\Models\Work::class => ['author', 'authors']]);
         // the work of the entry that runs on from the page before, whose text opens the page (step 14.504)
         $works = $entries->filter(fn (SourceEntry $e) => $e->page_start < $page)
@@ -861,7 +865,104 @@ class PrintedPage
             }
         }
 
-        return $citations ? self::citations($text, $kept, $entries) : $kept;
+        return self::scribes($text, $citations ? self::citations($text, $kept, $entries) : $kept, $entries);
+    }
+
+    /**
+     * A copy's scribe, linked to his person inside the copy's lines (step 14.711, decision 2 of the plan
+     * page-text-linking-all-sources): the copy's `scribe_name` as printed, looked for from the copy's line to the next
+     * copy's, when the copy has one scribe and he is a person. «کا: محمد مهدی اصطهباناتی، تا: …» in Fankha,
+     * «نسخ ابراهیم بن اسماعیل در 1032» in Masjid-e A'zam, «کاتب: …» in the Majlis catalogue. A name inside the copy's
+     * own line cuts that line's link in two around it: the line keeps its copy, the name goes to the person.
+     */
+    private static function scribes(string $text, array $marks, Collection $entries): array
+    {
+        $byUrl = $entries->filter(fn (SourceEntry $e) => $e->citable instanceof Manuscript)->keyBy(fn (SourceEntry $e) => route('manuscripts.show', $e->citable));
+        // to the next copy: a collection in Masjid-e A'zam opens with its number, «( شماره 5 )», then its treatises, and
+        // its hand and scribe come after them
+        // (the Majlis catalogue opens a collection with its number, «(۸۸۰۱)», and its copy's line comes after the
+        // treatises: both are the same copy's marks)
+        $copies = array_filter($marks, fn ($m) => $m['kind'] === 'manuscript');
+        $added = [];
+        $seen = [];
+        foreach ($marks as $m) {
+            $copy = $m['kind'] === 'manuscript' ? $byUrl->get($m['url'])?->citable : null;
+            if (! $copy || isset($seen[$copy->id]) || ! $copy->scribe || $copy->has_other_scribes) {
+                continue;
+            }
+            $seen[$copy->id] = true;
+            $name = trim((string) $copy->scribe_name);
+            $single = ! preg_match('/\s/u', $name);
+            if (mb_strlen($name) < 4 || preg_match('/^(?:مؤلف|مولف|المؤلف|ناشناخته|نامعلوم|بی‌نام|بی نام)$/u', $name)) {
+                continue;
+            }
+            $end = min([...array_map(fn ($c) => $c['at'], array_filter($copies, fn ($c) => $c['at'] > $m['at'] && $c['url'] !== $m['url'])), $m['at'] + 3000, mb_strlen($text)]);
+            // the name as printed, whatever its spaces and half-spaces («نور الله», «نورالله») and its Arabic letters
+            $letters = preg_split('//u', preg_replace('/[\s\x{200C}]+/u', '', $name), -1, PREG_SPLIT_NO_EMPTY);
+            $pattern = '/' . implode('[\s\x{200C}]*', array_map(fn ($c) => ['ی' => '[یيى]', 'ي' => '[یيى]', 'ى' => '[یيى]', 'ک' => '[کك]', 'ك' => '[کك]',
+                'ه' => '[هة]', 'ة' => '[هة]', 'ا' => '[اأإآ]', 'أ' => '[اأإآ]', 'إ' => '[اأإآ]', 'آ' => '[اأإآ]'][$c] ?? preg_quote($c, '/'), $letters)) . '/u';
+            $at = false;
+            $length = 0;
+            $window = mb_substr($text, $m['at'], $end - $m['at']);
+            if (preg_match_all($pattern, $window, $found, PREG_OFFSET_CAPTURE)) {
+                foreach ($found[0] as [$match, $byte]) {
+                    $here = $m['at'] + mb_strlen(substr($window, 0, $byte));
+                    $before = mb_substr($text, max(0, $here - 12), min(12, $here));
+                    $after = mb_substr($text, $here + mb_strlen($match), 1);
+                    // a whole name, not part of a longer word; a name of one word only after the cue that names the scribe
+                    $whole = ! preg_match('/[\p{L}\p{M}]$/u', $before) && ! preg_match('/^[\p{L}\p{M}]/u', $after);
+                    $cued = preg_match('/(?:کا|کاتب|الكاتب|الناسخ|ناسخ|بخط|به خط|خط|نسخ|نستعلیق|شکسته|ثلث|رقاع|ریحان|تعلیق)\s*[:：]?\s*$/u', $before);
+                    if ($whole && (! $single || $cued)) {
+                        [$at, $length] = [$here, mb_strlen($match)];
+                        break;
+                    }
+                }
+            }
+            // the treatises of one collection, each a record, share its copy's line: the name is linked once
+            if ($at === false || collect($added)->contains(fn ($a) => $a['at'] === $at)) {
+                continue;
+            }
+            $added[] = ['at' => $at, 'length' => $length, 'url' => route('people.show', $copy->scribe), 'kind' => 'person',
+                'title' => $copy->scribe->tr('name'), 'work' => $m['work'] ?? null, 'person' => $copy->scribe->id, 'role' => 'scribe'];
+        }
+        if (! $added) {
+            return $marks;
+        }
+
+        // a name inside another mark: the copy's line is cut around it; any other mark keeps its text, and the name is
+        // left unlinked
+        $out = [];
+        foreach ($marks as $m) {
+            $inside = array_values(array_filter($added, fn ($a) => $a['at'] >= $m['at'] && $a['at'] + $a['length'] <= $m['at'] + $m['length']));
+            if (! $inside) {
+                $out[] = $m;
+
+                continue;
+            }
+            if ($m['kind'] !== 'manuscript') {
+                $added = array_values(array_filter($added, fn ($a) => ! in_array($a, $inside, true)));
+                $out[] = $m;
+
+                continue;
+            }
+            $from = $m['at'];
+            foreach ($inside as $a) {
+                if ($a['at'] > $from) {
+                    $out[] = ['at' => $from, 'length' => $a['at'] - $from] + $m;
+                }
+                $from = $a['at'] + $a['length'];
+            }
+            if ($m['at'] + $m['length'] > $from) {
+                $out[] = ['at' => $from, 'length' => $m['at'] + $m['length'] - $from] + $m;
+            }
+        }
+        // a name across a mark's edge is left unlinked
+        $added = array_values(array_filter($added, fn ($a) => ! collect($marks)->contains(fn ($m) => $a['at'] < $m['at'] + $m['length'] && $m['at'] < $a['at'] + $a['length']
+            && ! ($m['kind'] === 'manuscript' && $a['at'] >= $m['at'] && $a['at'] + $a['length'] <= $m['at'] + $m['length']))));
+        $out = [...$out, ...$added];
+        usort($out, fn ($a, $b) => $a['at'] <=> $b['at']);
+
+        return $out;
     }
 
     /**

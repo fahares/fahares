@@ -19116,12 +19116,45 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان فرمان** (برای `--revert`): `../fahares-sources/backups/step13/step14_708_merge_moayyed_twins_2.json` (۲۹۷٬۹۳۷ بایت). از `/tmp` کانتینر پاک شد.
 - **آزمون:** `MoayyedTwinsTest` (آزمون دوم: ادغام شخص، جابه‌جایی کاتب، اجرای دوباره و بازگشت).
 
+### گام ۱۴.۷۰۹: `mt:translate`
+
+- **کلاس‌های مشترک:** `MachineTranslationQueue::pending()` (گزینش، بیرون‌کشیده از `mt:export`) و `MachineTranslationWriter::write()` (نوشتن ردیف، بیرون‌کشیده از `mt:import`)؛ رفتار دو دستور پیشین همان است.
+- **`App\Support\MachineTranslation`:** رابط `Translator` و پیاده‌سازی `ClaudeTranslator` با SDK رسمی PHP (`anthropic-ai/sdk` ^1.22): `submit()` = `messages->batches->create(requests:)` با `customID` = هش متن و `params` همان پارامترهای اسکریپت (`maxTokens` 32000، `system` با `cacheControl`، `outputConfig`: effort low + json_schema؛ بی `thinking` و `temperature`)؛ `status()` = `batches->retrieve()->processingStatus` (۴۰۴ ← `gone`)؛ `results()` = `batches->resultsStream()`. `stopReason` پیش از محتوا خوانده می‌شود. نتیجۀ `errored` از نوع `api_error`/`overloaded_error` و نتیجۀ `expired`/`canceled` «بی پاسخ» است و تلاشی نمی‌شمارد. هر خطای خودِ فراخوان `TranslatorUnavailable` است و اجرا را با کد ۱ می‌ایستاند.
+- **جدول `machine_translation_batches`:** `batch_id`، `status` (`open`/`collected`/`lost`)، `requests`، `lines` (شناسه ← `{type, field, hash, ids}`، بی متن)، زمان‌ها، شمارها و مجموع توکن‌ها. هنگام گرفتن پاسخ، متن از رکورد بازخوانی و هش آن سنجیده می‌شود.
+- **`--collect-only`:** فقط گرفتن پاسخ؛ زمان‌بند ساعتی، وقتی ردیف `open` هست.
+- **`TranslationCheck::faults()`:** برگردان `faults()` اسکریپت Python به PHP؛ ۱۸ نمونه در `TranslationCheckTest`.
+- **جدول `machine_translation_failures`:** `source_hash`، `locale`، `tries`، `reason`؛ `tries >= 2` یعنی کنار گذاشته. ترجمۀ ذخیره‌شده ردیف خطایش را پاک می‌کند.
+- **پیکربندی:** `services.anthropic.key` (`ANTHROPIC_API_KEY`)، `services.anthropic.mt_limit` (`MT_TRANSLATE_LIMIT`، پیش‌فرض ۲۰۰). اعلان `system.mt_backlog` (فقط مدیر، در پنل).
+- **prompt:** به `resources/mt/prompt-fa-ar.txt` رفت تا با برنامه منتشر شود؛ `scripts/dev/mt-translate` از همان‌جا می‌خواند.
+- **وارسی‌نشده:** SDK کلید را با سرآیند `Authorization: Bearer` می‌فرستد (`Client.php`)؛ پذیرش آن با فراخوان واقعی آزموده نشده است.
+- **تست:** `MachineTranslateCommandTest`، `TranslationCheckTest`.
+
+### گام ۱۴.۷۱۰: `Vocabularies::PICKS`
+
+- `PICKS = ['cities' => 'city', 'countries' => 'country']`: فهرست از مقدارهای متمایز ستون `libraries`، برچسب با `Vocab::term`. مسیر `suggestions.vocab` این دو را هم می‌پذیرد.
+- فیلد با کلید `pick` (نه `vocab`) نشان می‌خورد تا فرم داور و `create_terms` به آن دست نزنند. `desk.blade.php` آن را با `single: true` به انتخابگر می‌دهد و `prefill` واژۀ ذخیره‌شده است.
+- `vocab-picker.js`: در حالت `single` مقدار یک واژه است و گزینش تازه جای قبلی را می‌گیرد.
+
+### گام ۱۴.۷۱۱: `PrintedPage::scribes()` و نوع `scribe-line`
+- **جای کار:** پس از `citations()` در `marks()` (و در `authorLinesOf`، پس از نشان‌های بی ارجاع).
+- **شرط نسخه:** هر نشان `manuscript` که نسخه‌اش `scribe` دارد و `has_other_scribes` ندارد. `scribe` به `loadMorph` افزوده شد.
+- **الگوی جست‌وجو:** `scribe_name`، با فاصله و ZWNJ اختیاری میان هر دو حرف و هم‌ارزی ی/ي/ى، ک/ك، ه/ة و ا/أ/إ/آ.
+- **پنجرۀ جست‌وجو:** از آغاز نشان تا آغاز نشان نسخۀ دیگر (`url` دیگر)، حداکثر ۳٬۰۰۰ نویسه.
+  - نشان دوم همان نسخه پنجره را نمی‌بندد. شمارۀ مجموعۀ فهرست مجلس «(۸۸۰۱)» و سطر نسخه‌اش «خط: نسخ، کاتب: …» هر دو نشان یک نسخه‌اند.
+  - شمارۀ مجموعۀ مسجد اعظم پیش از رساله‌ها و وصف نسخه پس از آن‌هاست.
+- **پذیرش نام:** نام باید واژۀ کامل باشد. نام تک‌واژه تنها پس از نشانۀ کاتب یا نام خط پذیرفته می‌شود. «مؤلف» و «ناشناخته» کنار گذاشته می‌شوند.
+- **نشان کاتب:** `kind = person` با `role = scribe`.
+  - نامی که درون نشان نسخه باشد، آن نشان را دو تکه می‌کند، هر دو با همان `url`.
+  - نامی که درون نشان دیگری باشد یا از لبۀ نشانی بگذرد، پیوند نمی‌گیرد.
+  - یک جا تنها یک بار نشان می‌گیرد، چون رساله‌های یک مجموعه که هر کدام رکورد جدایند سطر نسخۀ مشترک دارند.
+- **نمایه:** `authorLines`/`authorLinesOf` نقش هر نشان را برمی‌گردانند. فرمان، ردیف کاتب را با `kind = scribe-line` و `method = scribe_line` ذخیره می‌کند. `linked()` و `LinkCoverage` هر دو نوع را کنار می‌گذارند.
+- **کلید ترجمه:** یادداشت «یادکرد در منابع» صفحۀ شخص کلید تازه گرفت، با ترجمۀ عربی‌اش.
+
 ### گام ۱۴.۷۱۲: `php.ini` و ایمیج بی بسته‌های dev
 
 - **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
 - **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
 - **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
-
 
 ### گام ۱۴.۷۱۳: صف بررسی جفت‌های نامعلوم مؤید و رضوی، و ادغام کاتب دورۀ مفتاح الکرامه
 - **داده:** `database/data/moayyed_razavi_twins_3.json`: `fix`، `note`، `credit` (نام پیشنهاددهنده)، ۳۰ `queue` (`removed` مؤید، `kept` رضوی، `cluster`، `verdict` و `question`، متن پیشنهاد) و یک `people` (67498 ← 67505، با `why`).

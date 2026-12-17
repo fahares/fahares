@@ -439,7 +439,7 @@
             <x-source.mentions id="mentions" :mentions="$personMentions" :paginator="$mentionsPages" :more="$mentionsMore" :total="$mentionsTotal"
                 :back="$mentionsSource ? request()->fullUrlWithQuery(['mentions_source' => null, 'mentions' => null]) . '#mentions' : null"
                 title="{{ __('یادکرد در منابع') }}"
-                note="{{ __('این یادکردها را ماشین یافته است، از روی نام و سال درگذشت، یا سطر نویسندۀ اثرهایش در فهرست‌ها، و ممکن است خطا داشته باشد.') }}" />
+                note="{{ __('این یادکردها را ماشین یافته است، از روی نام و سال درگذشت، یا سطر نویسندۀ اثرهایش و کاتب نسخه‌هایش در فهرست‌ها، و ممکن است خطا داشته باشد.') }}" />
 
             <x-source.reader-links :record="$person" />
 

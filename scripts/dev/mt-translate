@@ -12,7 +12,7 @@ failed a check twice, with the reasons), retry.jsonl (after collect: the texts t
 batches' ids. A text already in translated.jsonl is not sent again, so a stopped run goes on where it stopped.
 
 The call goes through the `ant` CLI and its own sign-in (`ant auth login`): no key is read or written here. The model
-is told what to do in scripts/dev/mt/prompt-fa-ar.txt; PROMPT below is its version, written with every translation.
+is told what to do in resources/mt/prompt-fa-ar.txt (the nightly `php artisan mt:translate` reads the same file); PROMPT below is its version, written with every translation.
 A translation is taken only if: its text came back and is not empty; the answer ended normally; every quotation of 25
 letters or more in «» is in it letter for letter (ي and ك allowed, for titles); it holds no number of three digits or
 more that the text does not, and none of the text's is missing; it has no Arabic-Indic digit or Latin word the text
@@ -32,7 +32,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MODEL = 'claude-opus-5-5'
 PROMPT = 'fa-ar-2'
-SYSTEM = (HERE / 'mt' / 'prompt-fa-ar.txt').read_text()
+SYSTEM = (HERE.parent.parent / 'resources' / 'mt' / 'prompt-fa-ar.txt').read_text()
 PRICE_IN, PRICE_OUT = 4.0, 20.0  # dollars per million tokens, list price; a batch is half of it
 GROUP_CHARS, GROUP_ITEMS = 3000, int(os.environ.get('MT_GROUP_ITEMS', 10))  # 1: each text alone, for a second try
 BATCH_REQUESTS = int(os.environ.get('MT_BATCH_REQUESTS', 200))  # the body goes through ant's stdin: about 2 MB a batch
