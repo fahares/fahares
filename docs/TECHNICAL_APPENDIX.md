@@ -18907,6 +18907,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `TextSearchTest` (برابری `sql('?')` در MariaDB با `needle()`، فهرست‌نگاران و کتابخانه‌ها با املای عربی).
 - **معرفی‌های عوض‌شده (۲۵ آذر ۱۴۰۵):** `mt:export` روی پروداکشن (فقط خواندن، با ssh ساده): `to_translate 18, chars 32122`؛ پوشۀ `../fahares-sources/mt/works-new/`. `mt-translate run` با `MT_GROUP_ITEMS=1`: ۱۲ پذیرفته، ۶ رد (۰٫۷۲ دلار). شش مورد با وارسی دقیق‌تر و خواندن پذیرفته شد (چهار نقل فارسیِ حفظ‌شده، دو نام درون «» با املای عربی؛ `prompt: fa-ar-2-read`). ورود با `prod-run --wait` پس از استقرار دستۀ ۵۰۸: `lines 18, new 16, changed 2`؛ صدور دوباره در همان اجرا: `texts 48076, translated 48076, to_translate 0`.
 
+### گام ۱۴.۶۸۹: فیلدهای پیشنهاد برای داده‌های بی‌دکمه، دستۀ نخست
+
+- **پیمایش:** `docs/plans/suggest-everything.md`.
+- **نشانی در منابع دیگر:** `SuggestionRegistry::recordFields()` فیلدهای `source_entry_{id}` را برای `Work` و `Library` هم می‌سازد و `field()` آن‌ها را می‌شناسد. `SuggestionApplier::applySourceEntry` از پیش مالک مدخل را می‌سنجید. گزینۀ «نیامده است» در `x-suggest.desk` به نوع رکورد نام می‌برد.
+- **شمار سطر:** فیلد متنی `lines_raw` (`first_number_to => lines`: عدد از نخستین شمارۀ نوشته خوانده می‌شود) فقط برای نسخه‌ای که نوشته دارد. فیلد `lines` با `clears => ['lines_raw']` نوشته را برمی‌دارد تا صفحه عدد تأییدشده را نشان دهد. سطر «شمار سطر» دکمۀ `lines_raw` را می‌گیرد اگر نسخه نوشته دارد و از مجموعه ارث نمی‌برد.
+- **`other_shelfmarks`:** فهرست با `meta_key` و `item_key`؛ `SuggestionApplier` برای چنین فهرستی `listColumn` را روی `metadata` به کار می‌برد تا کلیدهای دیگر هر مورد (`in`) بماند. `copy_date_note` ستون ساده است. هر سه فقط وقتی نسخه مقدارشان را دارد در `recordFields` می‌مانند.
+- **شناسه‌های مرجع شخص:** `authority_viaf/wikidata/lc` با `json_key => ['authority_ids', …]`؛ `currentValue` و شاخۀ پیش‌فرض `apply` آن کلید را می‌خوانند و می‌نویسند. خالی‌شدن کلید را برمی‌دارد و با `lc`، `lc_label` را. `wrong_names` و `libraries.aliases` فهرست روی ستون JSON خودشان‌اند. `sources.edition_label` و `short_name` ستون ساده.
+- **دکمۀ رابطه:** کامپوننت `x-suggest.relation` (`data-suggest-relation`) فرم کلی را روی یک رابطه باز می‌کند: `relocated` کنار کتابخانۀ نسخه، `renamed` کنار نام کوتاه کتابخانه.
+- **حذف شخص مرتبط با نسخه:** رابطۀ `person_role_removed` برای `manuscript`. `ContributorRelations::removeRole` و `RelationInput` با `roleRows()` برای هر دو نوع کار می‌کنند، `rollbackVerify` سطر را به `manuscript_people` برمی‌گرداند، و فرم داور (`relation-approve`) سطرهای نسخه را نشان می‌دهد.
+- **آزمون نگهبان:** `SuggestableDataTest` در قالب‌های صفحۀ رکورد و کامپوننت‌هایشان هر `<x-ui.section>` و `<x-ui.meta>` بی `field` را می‌یابد که در بدنه‌اش هم دکمۀ پیشنهادی نیست (`x-suggest.*`، `field=`، `$dispatch('suggest-field'`، `x-source.page-card`). هر کدام باید در `WITHOUT` با دلیلش باشد، و استثنایی که دیگر چیزی را نمی‌گیرد آزمون را می‌شکند. قالبی که `x-suggest.desk` دارد باید در `TEMPLATES` باشد.
+- **آزمون:** `SuggestEverythingTest`، `SuggestableDataTest`.
+
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
 
 - **سرور:** `SuggestionInput::rules()` مقدار را فقط برای `kind=general` الزامی می‌داند و `clear` را می‌پذیرد. `columns()` برای `kind=field` همان سنجش‌های `Admin\SuggestionController::convert` (گام ۱۴.۶۰) را دارد: `SuggestionRegistry::clearable($field)`، مقدار کنونی ناتهی، و بی `clear` مقدار ناتهی («متن پیشنهاد را وارد کنید.»). با `clear`، `suggested_value` تهی است، `payload.clear = true` است و `person_id` و آوانگاری فرستاده نمی‌شوند. `MySuggestionsController::update` همین را به کار می‌برد و `SuggestionEditForm` حالت `clear` را به فرم ویرایش می‌دهد.
