@@ -349,15 +349,15 @@
                         </span>
                         <span class="min-w-0">
                             <span class="block text-xs text-muted">{{ __('فهرست‌نگار') }}</span>
-                            <span class="block text-sm font-bold text-ink group-hover:text-cinnabar transition">{{ $cataloger->display_name }}</span>
+                            <span class="block text-sm font-bold text-ink group-hover:text-cinnabar transition">{{ $cataloger->tr('name') }}</span>
                             @if($cataloger->life_years_text)
                                 <span class="block text-[11px] text-muted">{{ Num::digits($cataloger->life_years_text) }}</span>
                             @endif
                             @if($part)
-                                @if($coauthors->isNotEmpty())<span class="block text-[11px] text-muted" data-cataloger-coauthors>{{ __('با :names', ['names' => $coauthors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ')]) }}</span>@endif
-                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->title), 'part' => Num::digits($part->title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ')]) : '' }}</span>
+                                @if($coauthors->isNotEmpty())<span class="block text-[11px] text-muted" data-cataloger-coauthors>{{ __('با :names', ['names' => $coauthors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>@endif
+                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->title), 'part' => Num::digits($part->title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) : '' }}</span>
                             @elseif($supervisors?->isNotEmpty())
-                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->title), 'names' => $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ')]) }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->title), 'names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>
                             @endif
                         </span>
                     </a>
