@@ -92,6 +92,7 @@ final class Permissions
         'remove' => 'structure.remove',
         'merge_people' => 'people.merge',
         'volume_cataloger' => 'sources.edit',
+        'source_link' => 'sources.edit',
     ];
 
     public static function exists(string $key): bool

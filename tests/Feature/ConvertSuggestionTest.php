@@ -65,7 +65,8 @@ class ConvertSuggestionTest extends TestCase
         // A source's own page takes field suggestions and notes, with no relations (step 14.52)
         $this->records = ['manuscript' => $manuscript, 'work' => $work, 'person' => $person, 'library' => $library, 'source' => $source];
         $this->cataloger = \App\Models\Cataloger::create(['name' => 'فهرست‌نگار تبدیل', 'slug' => 'cv-cat-' . uniqid()]);
-        $this->others = ['manuscript' => $otherManuscript, 'work' => $otherWork, 'person' => $otherPerson, 'library' => $otherLibrary];
+        $this->others = ['manuscript' => $otherManuscript, 'work' => $otherWork, 'person' => $otherPerson, 'library' => $otherLibrary,
+            'source' => Source::create(['code' => 'cv-other-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست دیگر تبدیل'])];
     }
 
     /** A misfiled note on the record, the suggestion the reviewer converts */

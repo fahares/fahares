@@ -90,6 +90,29 @@
                 <button type="submit" onclick="return confirm('{{ $relation['action'] }} انجام شود؟')" class="w-full py-2.5 px-4 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition cursor-pointer">{{ $relation['action'] }}</button>
             </form>
         @endif
+    @elseif($apply === 'source_link' && $target)
+        {{-- a source's library or the source it is a printing of (step 14.689) --}}
+        @php
+            $slColumn = $relation['column'];
+            $slNow = $slColumn === 'library_id' ? $target->library : $target->editionOf;
+        @endphp
+        <form action="{{ $formAction }}" method="POST" class="space-y-4" data-source-link>
+            @csrf
+            @include('admin.suggestions.partials.revision-field')
+            @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
+            <p class="leading-relaxed text-ink">
+                {{ $slColumn === 'library_id' ? 'کتابخانۀ منبع' : 'منبعی که این منبع چاپی از آن است' }}:
+                اکنون <b>{{ $slNow ? ($slNow->name ?? $slNow->title) : 'ثبت نشده' }}</b>،
+                پس از تأیید <b>{{ $relationTarget ? ($relationTarget->name ?? $relationTarget->title) : 'خالی' }}</b>.
+                این تغییر از «گزارش ممیزی» بازگرداندنی است.
+            </p>
+            <label class="block space-y-1">
+                <span class="block font-bold text-ink">یادداشت عمومی <span class="font-normal text-xs text-muted">(پیام به پیشنهاددهنده؛ اختیاری)</span></span>
+                <textarea name="public_note" rows="2" class="admin-field w-full">{{ old('public_note', $suggestion->public_note) }}</textarea>
+            </label>
+            <input type="text" name="admin_notes" value="{{ old('admin_notes', $suggestion->admin_notes) }}" placeholder="یادداشت داخلی (فقط داوران)" class="admin-field w-full">
+            <button type="submit" onclick="return confirm('{{ $relation['action'] }} انجام شود؟')" class="w-full py-2.5 px-4 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition cursor-pointer">{{ $relation['action'] }}</button>
+        </form>
     @elseif($apply === 'remove_relation' && $target && $relationTarget)
         {{-- A wrong relation (step 14.689): the rows between the two records, all ticked --}}
         @php $betweenRows = \App\Suggestions\RecordRelations::between($target, $relationTarget); @endphp

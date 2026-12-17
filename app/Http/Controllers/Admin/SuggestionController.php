@@ -428,7 +428,7 @@ class SuggestionController extends Controller
 
         $relation = $suggestion->relationDefinition();
         $record = $suggestion->suggestable;
-        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'remove_relation', 'remove_text_relation', 'text_relation'], true)) {
+        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'remove_relation', 'remove_text_relation', 'text_relation', 'source_link'], true)) {
             return $this->approveContributor($request, $suggestion, $relation, $record);
         }
         if ($relation && ($relation['apply'] ?? null) === 'person_period') {
@@ -967,6 +967,8 @@ class SuggestionController extends Controller
                         $record, $person, (string) ($validated['role'] ?? $suggestion->payload['role'] ?? ''),
                         trim($validated['contributor_note'] ?? '') ?: null, $suggestion->id,
                     ),
+                    // a source's library or the source it is a printing of (step 14.689)
+                    'source_link' => self::sourceLink($record, $relation['column'], $person),
                     // A wrong relation (step 14.689): the rows the reviewer ticked, all of them when the form sent none
                     'remove_text_relation' => app(\App\Suggestions\RecordRelations::class)->removeText($record, (int) ($suggestion->payload['row_id'] ?? 0)),
                     'remove_relation' => app(\App\Suggestions\RecordRelations::class)->remove($record, $person, $validated['relation_ids'] ?? [], $suggestion->id),
@@ -1019,6 +1021,30 @@ class SuggestionController extends Controller
 
         return redirect()->route('admin.suggestions.index')
             ->with('success', "پیشنهاد #{$suggestion->id} ({$relation['action']}) تأیید و اعمال شد.");
+    }
+
+    /**
+     * A source's library_id or edition_of_id set to the record the submitter picked, or emptied when none was picked
+     * (step 14.689). The log's old value is the column, which the audit log's rollback puts back.
+     *
+     * @return array{old: array, new: array, resolution: array}
+     */
+    private static function sourceLink($record, string $column, ?Model $target): array
+    {
+        if (! $record instanceof \App\Models\Source || ! in_array($column, ['library_id', 'edition_of_id'], true)) {
+            throw new InvalidArgumentException('این پیشنهاد برای منبع است.');
+        }
+        $value = $target?->getKey();
+        if ($column === 'edition_of_id' && $target && ((int) $value === (int) $record->id || (int) $target->edition_of_id === (int) $record->id)) {
+            throw new InvalidArgumentException('یک منبع چاپی از خودش یا از چاپ خودش نیست.');
+        }
+        $before = $record->{$column};
+        if ((int) $before === (int) $value && ($before === null) === ($value === null)) {
+            throw new InvalidArgumentException('مقدار کنونی همین است؛ تغییری لازم نیست.');
+        }
+        $record->forceFill([$column => $value])->save();
+
+        return ['old' => [$column => $before], 'new' => [$column => $value], 'resolution' => [$column => $value]];
     }
 
     /**

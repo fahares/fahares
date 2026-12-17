@@ -206,6 +206,11 @@ class Contributions
             // a wrong relation taken away (step 14.689)
             'remove_relation' => ['before' => self::recordLink($target, $resolution['to'] ?? $s->payload['target_id'] ?? null)],
             'remove_text_relation' => ['before' => self::plain($resolution['text'] ?? null)],
+            // a source's library or the source it is a printing of (step 14.689)
+            'source_link' => [
+                'before' => self::recordLink($target, $old[$column = $s->relationDefinition()['column'] ?? ''] ?? null),
+                'after' => self::recordLink($target, $resolution[$column] ?? null),
+            ],
             // the other work has no record: its title and author as text (step 14.280)
             'text_relation' => [
                 'after' => self::plain($resolution['text'] ?? $s->suggested_value),
@@ -483,6 +488,14 @@ class Contributions
         }
         if ($apply === 'remove_text_relation') {
             return self::flatten([$where, self::sentence(__('رابطه با «:text» حذف شد.'), ['text' => $item['before']['label'] ?? __('اثری بیرون از فهارس')])]);
+        }
+        if ($apply === 'source_link') {
+            $library = ($s->relationDefinition()['column'] ?? '') === 'library_id';
+
+            return self::sentence(match (true) {
+                (bool) $item['after'] => $library ? __('کتابخانۀ منبع «:to» شد.') : __('این منبع چاپی از «:to» ثبت شد.'),
+                default => $library ? __('منبع از کتابخانۀ «:from» جدا شد.') : __('این منبع دیگر چاپی از «:from» نیست.'),
+            }, ['to' => $item['after'] ? $quote($item['after']) : '', 'from' => $item['before'] ? $quote($item['before']) : '']);
         }
         if ($apply === 'remove_relation') {
             return self::flatten([$where, self::sentence(__('رابطه با «:record» حذف شد.'), ['record' => $item['before'] ? $quote($item['before']) : __('رکورد دیگری')])]);

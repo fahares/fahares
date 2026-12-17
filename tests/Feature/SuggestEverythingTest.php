@@ -545,4 +545,39 @@ class SuggestEverythingTest extends TestCase
         $this->rollback($source);
         $this->assertSame([1, 40], [$part->fresh()->page_first, $part->fresh()->page_last]);
     }
+
+    public function test_a_sources_library_and_the_source_it_is_a_printing_of_take_a_suggestion_from_their_line(): void
+    {
+        $library = \App\Models\Library::create(['name' => 'کتابخانۀ نادرست آزمون', 'city' => 'قم', 'slug' => 'se-lib-' . uniqid()]);
+        $right = \App\Models\Library::create(['name' => 'کتابخانۀ درست آزمون', 'city' => 'مشهد', 'slug' => 'se-lib-' . uniqid()]);
+        $source = $this->source(['library_id' => $library->id]);
+        $original = $this->source(['title' => 'چاپ نخست آزمون']);
+        $this->get(route('sources.show', $source->code))->assertOk()
+            ->assertSee('data-source-link="library_is"', false)->assertSee('data-source-link="edition_of_is"', false);
+        $send = fn (string $relation, ?int $target) => $this->actingAs($this->member)->postJson('/suggestions', ['type' => 'source', 'id' => $source->id, 'kind' => 'relation',
+            'field_name' => $relation, 'target_id' => $target, 'rationale_citation' => 'مأخذ آزمون']);
+
+        $send('library_is', $right->id)->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->actingAs($this->admin)->get(route('admin.suggestions.show', $s))->assertOk()->assertSee('data-source-link', false)->assertSee('کتابخانۀ درست آزمون');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertSame($right->id, $source->fresh()->library_id);
+        $this->get(route('sources.show', $source->code))->assertSee('کتابخانۀ درست آزمون');
+        $this->rollback($source);
+        $this->assertSame($library->id, $source->fresh()->library_id);
+
+        // a printing of itself is refused
+        $send('edition_of_is', $source->id)->assertStatus(422);
+        $send('edition_of_is', $original->id)->assertOk();
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', FieldSuggestion::latest('id')->first()), ['revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertSame($original->id, $source->fresh()->edition_of_id);
+        $this->get(route('sources.show', $source->code))->assertSee('چاپ نخست آزمون');
+        // the source page has no history of its own; the sentence is made all the same
+        $this->assertStringContainsString('این منبع چاپی از «', json_encode(\App\Suggestions\Contributions::forRecord($source->fresh()), JSON_UNESCAPED_UNICODE));
+
+        // with no source picked, the link is emptied
+        $send('edition_of_is', null)->assertOk();
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', FieldSuggestion::latest('id')->first()), ['revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertNull($source->fresh()->edition_of_id);
+    }
 }
