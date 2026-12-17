@@ -3,18 +3,18 @@
 namespace App\Support\MachineTranslation;
 
 use Anthropic\Client;
-use Anthropic\Core\Exceptions\APIException;
-use Anthropic\Core\Exceptions\BadRequestException;
-use Anthropic\Core\Exceptions\ContentTooLargeException;
-use Anthropic\Core\Exceptions\UnprocessableEntityException;
+use Anthropic\Core\Exceptions\NotFoundException;
+use Anthropic\Messages\Batches\MessageBatchErroredResult;
+use Anthropic\Messages\Batches\MessageBatchExpiredResult;
+use Anthropic\Messages\Batches\MessageBatchSucceededResult;
 use Anthropic\Messages\Message;
 use Anthropic\Messages\TextBlock;
 use Psr\Http\Client\ClientInterface;
 use Throwable;
 
 /**
- * mt:translate's translator: one text in one request to the Messages API, with the same parameters as params() in
- * scripts/dev/mt-translate (MT_GROUP_ITEMS=1): model, max_tokens, the system prompt (resources/mt/prompt-fa-ar.txt)
+ * mt:translate's translator: the texts as one Message Batch (half the price of a Messages request; nothing is urgent at
+ * night), each text one request with the same parameters as params() in scripts/dev/mt-translate (MT_GROUP_ITEMS=1): model, max_tokens, the system prompt (resources/mt/prompt-fa-ar.txt)
  * with a cache breakpoint, `effort: low` and a JSON schema for the answer. No `thinking`, `temperature`, `top_p` or
  * `budget_tokens`: this model rejects them.
  */
@@ -47,27 +47,78 @@ final class ClaudeTranslator implements Translator
         private readonly ?ClientInterface $transporter = null,
     ) {}
 
-    public function translate(array $line): TranslationResult
+    public function submit(array $lines): string
+    {
+        $requests = [];
+        foreach ($lines as $customId => $line) {
+            $requests[] = ['customID' => (string) $customId, 'params' => self::params($line)];
+        }
+        try {
+            return $this->client()->messages->batches->create(requests: $requests)->id;
+        } catch (Throwable $e) {
+            throw self::unavailable($e);
+        }
+    }
+
+    public function status(string $batchId): string
     {
         try {
-            $message = $this->client()->messages->create(
-                maxTokens: self::MAX_TOKENS,
-                messages: [['role' => 'user', 'content' => self::userMessage($line)]],
-                model: self::MODEL,
-                outputConfig: ['effort' => 'low', 'format' => ['type' => 'json_schema', 'schema' => self::SCHEMA]],
-                system: [['type' => 'text', 'text' => self::prompt(), 'cacheControl' => ['type' => 'ephemeral']]],
-            );
-        } catch (BadRequestException|UnprocessableEntityException|ContentTooLargeException $e) {
-            // the request itself was refused: another text may well pass
-            return new TranslationResult(null, 'error', error: 'API ' . $e->status . ': ' . mb_substr($e->getMessage(), 0, 150));
-        } catch (APIException $e) {
-            // sign-in, permission, billing, limits, outage, connection: every text would meet the same
-            throw new TranslatorUnavailable(class_basename($e) . ': ' . mb_substr($e->getMessage(), 0, 200), 0, $e);
+            $batch = $this->client()->messages->batches->retrieve($batchId);
+        } catch (NotFoundException) {
+            return self::GONE;
         } catch (Throwable $e) {
-            throw new TranslatorUnavailable(class_basename($e) . ': ' . mb_substr($e->getMessage(), 0, 200), 0, $e);
+            throw self::unavailable($e);
         }
 
-        return self::result($message);
+        return $batch->processingStatus === 'ended' ? self::ENDED : self::IN_PROGRESS;
+    }
+
+    public function results(string $batchId): iterable
+    {
+        try {
+            // read whole before anything is yielded, so that a failure half way leaves nothing half done
+            $results = [];
+            foreach ($this->client()->messages->batches->resultsStream($batchId) as $item) {
+                $results[$item->customID] = self::fromBatchResult($item->result);
+            }
+        } catch (Throwable $e) {
+            throw self::unavailable($e);
+        }
+
+        return $results;
+    }
+
+    /** The parameters of one text's request: those of params() in scripts/dev/mt-translate (MT_GROUP_ITEMS=1) */
+    public static function params(array $line): array
+    {
+        return [
+            'maxTokens' => self::MAX_TOKENS,
+            'messages' => [['role' => 'user', 'content' => self::userMessage($line)]],
+            'model' => self::MODEL,
+            'outputConfig' => ['effort' => 'low', 'format' => ['type' => 'json_schema', 'schema' => self::SCHEMA]],
+            'system' => [['type' => 'text', 'text' => self::prompt(), 'cacheControl' => ['type' => 'ephemeral']]],
+        ];
+    }
+
+    private static function unavailable(Throwable $e): TranslatorUnavailable
+    {
+        return new TranslatorUnavailable(class_basename($e) . ': ' . mb_substr($e->getMessage(), 0, 200), 0, $e);
+    }
+
+    private static function fromBatchResult(object $result): TranslationResult
+    {
+        if ($result instanceof MessageBatchSucceededResult) {
+            return self::result($result->message);
+        }
+        if ($result instanceof MessageBatchErroredResult) {
+            $error = $result->error->error;
+            $type = (string) ($error->type ?? 'error');
+
+            return new TranslationResult(null, in_array($type, ['api_error', 'overloaded_error'], true) ? 'transient' : 'error',
+                error: 'errored: ' . $type . ': ' . mb_substr((string) ($error->message ?? ''), 0, 150));
+        }
+
+        return new TranslationResult(null, $result instanceof MessageBatchExpiredResult ? 'expired' : 'canceled');
     }
 
     /** The user message of one text: the JSON list the script builds, with one work whose id is "1" */

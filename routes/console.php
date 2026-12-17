@@ -80,6 +80,10 @@ Schedule::call(function () {
 Schedule::command('fahares:prune-export-temp')->hourly()->withoutOverlapping(10);
 
 // The Arabic translations of long texts (step 14.709, backlog item 138): what the editors changed or added during
-// the day is sent to the model at night, a capped number of texts a run; off until the key is set
+// the day goes to the model at night as one Message Batch, a capped number of texts a run; off until the key is set
 Schedule::command('mt:translate --write')->dailyAt('02:40')->timezone('Asia/Tehran')->withoutOverlapping(120)
     ->when(fn () => filled(config('services.anthropic.key')) && \App\Support\MachineTranslations::enabled('ar'));
+// ...and each hour the answers of a batch that has ended are read, so they land within an hour or two of being ready;
+// when no batch is open it costs no request to the API
+Schedule::command('mt:translate --write --collect-only')->hourly()->withoutOverlapping(120)
+    ->when(fn () => filled(config('services.anthropic.key')) && \App\Models\MachineTranslationBatch::where('status', \App\Models\MachineTranslationBatch::OPEN)->exists());
