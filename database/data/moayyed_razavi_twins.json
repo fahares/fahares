@@ -1,0 +1,2389 @@
+{
+ "library_merge": {
+  "removed": "mshhd-shykh-aaly-hydr-mktbh-12",
+  "kept": "mshhd-shykh-aaly-hydr-205"
+ },
+ "merges": [
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1287/5",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38285",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "585/1",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36466",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1441/9",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38593",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "467/2",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36706",
+    "work": "al-aadit-ul-qudsiya-v2-64"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "473",
+    "work": "asan-ul-bayan-fi-tafsir-il-quran-v2-179"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38545",
+    "work": "asan-ul-bayan-fi-tafsir-il-quran-v2-179"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "486/2",
+    "work": "extelaf-e-heja-e-qorani-v2-975"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38429",
+    "work": "extelaf-e-heja-e-qorani-v2-975"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1284",
+    "work": "extiyarat-ol-ayyam-v2-1035"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38265",
+    "work": "extiyarat-ol-ayyam-v2-1035"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "173",
+    "work": "asrar-us-sahada-v3-867"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37229",
+    "work": "asrar-us-sahada-v3-867"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "383",
+    "work": "al-isla-wa-fi-hi-l-fawz-wa-l-fala-v4-193"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37982",
+    "work": "al-isla-wa-fi-hi-l-fawz-wa-l-fala-v4-193"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "780",
+    "work": "anwar-ut-tanzil-wa-asrar-ut-tawil-v5-241"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37282",
+    "work": "anwar-ut-tanzil-wa-asrar-ut-tawil-v5-241"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "37",
+    "work": "ida-ul-fawaid-fi-s-i-muskilat-il-qawaid-v5-858"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35873",
+    "work": "ida-ul-fawaid-fi-s-i-muskilat-il-qawaid-v5-858"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "358",
+    "work": "ida-ul-fawaid-fi-s-i-muskilat-il-qawaid-v5-858"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36242",
+    "work": "ida-ul-fawaid-fi-s-i-muskilat-il-qawaid-v5-858"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "307",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36270",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "251",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36942",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1132",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-t-v5-1792"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37890",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-t-v5-1792"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1061",
+    "work": "bar-ol-ansab-v5-1151"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37221",
+    "work": "bar-ol-ansab-v5-1151"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1395",
+    "work": "bar-ol-ansab-v5-1151"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36024",
+    "work": "bar-ol-ansab-v5-1151"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "561",
+    "work": "bidayat-ul-hidaya-v5-1356"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36052",
+    "work": "bidayat-ul-hidaya-v5-1356"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "824",
+    "work": "bidayat-ul-hidaya-v5-1356"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38313",
+    "work": "bidayat-ul-hidaya-v5-1356"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "291",
+    "work": "bayt-ul-azan-fi-masaib-i-sayyidat-in-niswan-v6-628"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36042",
+    "work": "bayt-ul-azan-fi-masaib-i-sayyidat-in-niswan-v6-628"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "88",
+    "work": "tarix-e-balami-v6-1357"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37250",
+    "work": "tarix-e-balami-v6-1357"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1429",
+    "work": "tajziyat-ol-amsar-va-tazjiyat-ol-asar-v6-2369"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38391",
+    "work": "tajziyat-ol-amsar-va-tazjiyat-ol-asar-v6-2369"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "164/11",
+    "work": "tajwid-ul-quran-v7-107"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36864",
+    "work": "tajwid-ul-quran-v7-107"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-mktbh-12",
+    "shelfmark": "43",
+    "work": "tarir-ul-akam-is-sariyya-ala-mahab-il-imamiya-v7-196"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37296",
+    "work": "tarir-ul-akam-is-sariyya-ala-mahab-il-imamiya-v7-196"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-mktbh-12",
+    "shelfmark": "1410",
+    "work": "tohfat-ol-abrar-al-multaqat-men-asar-el-aemmat-el-athar-v7-362"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37993",
+    "work": "tohfat-ol-abrar-al-multaqat-men-asar-el-aemmat-el-athar-v7-362"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-mktbh-12",
+    "shelfmark": "601",
+    "work": "at-tufat-ul-qawamiya-fi-fiqh-il-imamiya-v7-909"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38036",
+    "work": "at-tufat-ul-qawamiya-fi-fiqh-il-imamiya-v7-909"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1441/2",
+    "work": "tarjomat-os-salat-v8-117"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38586",
+    "work": "tarjomat-os-salat-v8-117"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "89",
+    "work": "tafsir-ul-quran-il-karim-v8-2026"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38017",
+    "work": "tafsir-ul-quran-il-karim-v8-2026"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "123",
+    "work": "tafsil-u-wasail-is-sia-ila-tasil-i-masail-is-saria-v8-2143"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37878",
+    "work": "tafsil-u-wasail-is-sia-ila-tasil-i-masail-is-saria-v8-2143"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "550/1",
+    "work": "jami-ul-axbar-v9-1377"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37053",
+    "work": "jami-ul-axbar-v9-1377"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "252",
+    "work": "jami-ul-axbar-v9-1377"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38553",
+    "work": "jami-ul-axbar-v9-1377"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1230/1",
+    "work": "al-jame-or-razavi-v9-1497"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35963",
+    "work": "al-jame-or-razavi-v9-1497"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1129",
+    "work": "jami-ul-mujizat-v9-1659"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37880",
+    "work": "jami-ul-mujizat-v9-1659"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-mktbh-12",
+    "shelfmark": "637",
+    "work": "al-jafariyya-v10-285"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38251",
+    "work": "al-jafariyya-v10-285"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-mktbh-12",
+    "shelfmark": "591/1",
+    "work": "jala-ul-qulub-v10-544"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38074",
+    "work": "jala-ul-qulub-v10-544"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "747",
+    "work": "jawami-ul-jami-v10-1774"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36510",
+    "work": "jawami-ul-jami-v10-1774"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1423",
+    "work": "javame-ol-hekayat-v10-1778"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38403",
+    "work": "javame-ol-hekayat-v10-1778"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1084",
+    "work": "javaher-ot-tafsir-le-tohfat-el-amir-v11-66"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37833",
+    "work": "javaher-ot-tafsir-le-tohfat-el-amir-v11-66"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "119",
+    "work": "jawahir-ul-kalam-fi-s-i-sarayi-il-islam-v11-144"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37881",
+    "work": "jawahir-ul-kalam-fi-s-i-sarayi-il-islam-v11-144"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1163",
+    "work": "jawahir-ul-masail-v11-161"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36641",
+    "work": "jawahir-ul-masail-v11-161"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "852",
+    "work": "al-jawahir-ul-manura-fi-l-adiyat-il-maura-v11-177"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37662",
+    "work": "al-jawahir-ul-manura-fi-l-adiyat-il-maura-v11-177"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "138",
+    "work": "asiyat-u-anwar-it-tanzil-v11-675"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37217",
+    "work": "asiyat-u-anwar-it-tanzil-v11-675"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "421",
+    "work": "asiyat-u-sarayi-il-islam-fi-l-masail-il-alal-wa-l-aram-v11-1325"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37362",
+    "work": "asiyat-u-sarayi-il-islam-fi-l-masail-il-alal-wa-l-aram-v11-1325"
+   },
+   "take_date": "«پنج‌شنبه 17 محرم» در 1036 پنج‌شنبه است و در 1003 یکشنبه"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "854",
+    "work": "asiyat-u-s-il-mulaxxas-i-caqmini-v12-45"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37657",
+    "work": "asiyat-u-s-il-mulaxxas-i-caqmini-v12-45"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "29",
+    "work": "asiyat-u-s-il-mulaxxas-i-caqmini-v12-45"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36037",
+    "work": "asiyat-u-s-il-mulaxxas-i-caqmini-v12-45"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "13/1",
+    "work": "asiyat-us-saifat-is-sajjadiya-v12-163"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36700",
+    "work": "asiyat-us-saifat-is-sajjadiya-v12-163"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "67",
+    "work": "al-abl-ul-matin-fi-ikam-i-akam-id-din-v12-886"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36013",
+    "work": "al-abl-ul-matin-fi-ikam-i-akam-id-din-v12-886"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "40/2",
+    "work": "ujjat-ul-kalam-li-ia-i-maajjat-i-ilzam-il-xisam-wa-ifham-i-maani-aqaid-il-islam-v12-981"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38827",
+    "work": "ujjat-ul-kalam-li-ia-i-maajjat-i-ilzam-il-xisam-wa-ifham-i-maani-aqaid-il-islam-v12-981"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "176/4",
+    "work": "hadi-u-laylat-il-miraj-v12-1405"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38232",
+    "work": "hadi-u-laylat-il-miraj-v12-1405"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "40",
+    "work": "adiqat-ul-muminin-v12-1525"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36551",
+    "work": "adiqat-ul-muminin-v12-1525"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "839",
+    "work": "al-aqayiq-v13-201"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37603",
+    "work": "al-aqayiq-v13-201"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "800",
+    "work": "al-aqayiq-v13-201"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37709",
+    "work": "al-aqayiq-v13-201"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1221",
+    "work": "hayat-ol-qolub-v13-1232"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37303",
+    "work": "hayat-ol-qolub-v13-1232"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "26/5",
+    "work": "xutbat-ul-bayan-v13-1733"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36212",
+    "work": "xutbat-ul-bayan-v13-1733"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1340",
+    "work": "xolasat-ot-tajarob-v13-1968"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36904",
+    "work": "xolasat-ot-tajarob-v13-1968"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1322",
+    "work": "xolasat-ot-tasrih-v13-1988"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38244",
+    "work": "xolasat-ot-tasrih-v13-1988"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "619/1",
+    "work": "xulasat-ul-hisab-v13-2016"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37414",
+    "work": "xulasat-ul-hisab-v13-2016"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "229/1",
+    "work": "xulasat-ul-hisab-v13-2016"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37081",
+    "work": "xulasat-ul-hisab-v13-2016"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "490/2",
+    "work": "xilal-us-salat-v14-46"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38449",
+    "work": "xilal-us-salat-v14-46"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1171",
+    "work": "dorr-o-bahr-el-manaqeb-fi-tafzil-e-ali-ebn-e-abi-taleb-v14-976"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36822",
+    "work": "dorr-o-bahr-el-manaqeb-fi-tafzil-e-ali-ebn-e-abi-taleb-v14-976"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "441",
+    "work": "ad-durrat-ul-bahiyya-v14-1003"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37416",
+    "work": "ad-durrat-ul-bahiyya-v14-1003"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "828",
+    "work": "ad-durrat-ul-bahiyya-v14-1003"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38359",
+    "work": "ad-durrat-ul-bahiyya-v14-1003"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "586/3",
+    "work": "ad-durrat-ul-bahiyya-v14-1003"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38334",
+    "work": "ad-durrat-ul-bahiyya-v14-1003"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1407",
+    "work": "dorre-ye-n-v14-1111"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38400",
+    "work": "dorre-ye-n-v14-1111"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "890/4",
+    "work": "dorre-ye-nazmiye-v14-1119"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35996",
+    "work": "dorre-ye-nazmiye-v14-1119"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "882",
+    "work": "ad-duru-ul-waqiyya-min-al-itar-fima-yamal-mil-u-hu-fi-ayyam-i-kull-i-sahr-ala-t-tikrar-v14-1450"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38159",
+    "work": "ad-duru-ul-waqiyya-min-al-itar-fima-yamal-mil-u-hu-fi-ayyam-i-kull-i-sahr-ala-t-tikrar-v14-1450"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1029",
+    "work": "dastur-ol-alaj-v14-1564"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36057",
+    "work": "dastur-ol-alaj-v14-1564"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "109",
+    "work": "daqaiq-ul-alaj-v14-2035"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37960",
+    "work": "daqaiq-ul-alaj-v14-2035"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "585/3",
+    "work": "abai-u-ahl-il-kitab-v16-16"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36468",
+    "work": "abai-u-ahl-il-kitab-v16-16"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1137",
+    "work": "zaxire-ye-xarazmsahi-v16-78"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36008",
+    "work": "zaxire-ye-xarazmsahi-v16-78"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "212",
+    "work": "axirat-ul-uqba-v16-89"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38022",
+    "work": "axirat-ul-uqba-v16-89"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "616",
+    "work": "a-axirat-fi-ilm-it-tibb-v16-92"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36337",
+    "work": "a-axirat-fi-ilm-it-tibb-v16-92"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1194",
+    "work": "zaxirat-ol-moluk-v16-130"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36070",
+    "work": "zaxirat-ol-moluk-v16-130"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1070/2",
+    "work": "rahat-ol-ensan-v16-416"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36759",
+    "work": "rahat-ol-ensan-v16-416"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "757",
+    "work": "raw-ul-janan-fi-s-i-irsad-il-ahan-v16-2416"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37968",
+    "work": "raw-ul-janan-fi-s-i-irsad-il-ahan-v16-2416"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "771",
+    "work": "rawat-ul-bahiyya-fi-s-il-lumat-id-dimasqiyya-v17-53"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38404",
+    "work": "rawat-ul-bahiyya-fi-s-il-lumat-id-dimasqiyya-v17-53"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "445",
+    "work": "rawat-ul-bahiyya-fi-s-il-lumat-id-dimasqiyya-v17-53"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36580",
+    "work": "rawat-ul-bahiyya-fi-s-il-lumat-id-dimasqiyya-v17-53"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "210",
+    "work": "rawat-ul-muttaqin-fi-s-i-axbar-il-aimmat-it-tahirin-v17-140"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37843",
+    "work": "rawat-ul-muttaqin-fi-s-i-axbar-il-aimmat-it-tahirin-v17-140"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "91",
+    "work": "rawat-ul-waizin-wa-tabsirat-ul-muttaizin-v17-173"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38005",
+    "work": "rawat-ul-waizin-wa-tabsirat-ul-muttaizin-v17-173"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "881",
+    "work": "riya-us-salikin-fi-s-i-saifat-i-sayyid-is-sajidin-sayyid-il-abidin-v17-339"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36147",
+    "work": "riya-us-salikin-fi-s-i-saifat-i-sayyid-is-sajidin-sayyid-il-abidin-v17-339"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "744",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36203",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "183",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36161",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "72",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38521",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "464",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36174",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1157",
+    "work": "zad-ol-mosaferin-v17-493"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37808",
+    "work": "zad-ol-mosaferin-v17-493"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "325",
+    "work": "zubdat-ul-bayan-fi-barahin-i-ahkam-il-quran-v17-645"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37540",
+    "work": "zubdat-ul-bayan-fi-barahin-i-ahkam-il-quran-v17-645"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "707",
+    "work": "zubdat-ul-bayan-fi-barahin-i-ahkam-il-quran-v17-645"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36097",
+    "work": "zubdat-ul-bayan-fi-barahin-i-ahkam-il-quran-v17-645"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1349",
+    "work": "zobdat-od-daavat-v17-691"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38556",
+    "work": "zobdat-od-daavat-v17-691"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1449",
+    "work": "zahr-or-riya-v17-1015"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38275",
+    "work": "zahr-or-riya-v17-1015"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1450",
+    "work": "ziyarat-v17-1063"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38268",
+    "work": "ziyarat-v17-1063"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1014",
+    "work": "seraj-ol-monir-v17-1723"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38177",
+    "work": "seraj-ol-monir-v17-1723"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1140",
+    "work": "saadat-e-naseriyye-va-aqvat-e-rowhaniye-v18-316"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38206",
+    "work": "saadat-e-naseriyye-va-aqvat-e-rowhaniye-v18-316"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "87",
+    "work": "soluk-o-abna-el-moluk-v18-985"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36800",
+    "work": "soluk-o-abna-el-moluk-v18-985"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1336",
+    "work": "seyr-va-soluk-v18-1761"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38258",
+    "work": "seyr-va-soluk-v18-1761"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "164/9",
+    "work": "as-sayr-u-wa-s-suluk-v18-1768"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36862",
+    "work": "as-sayr-u-wa-s-suluk-v18-1768"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1202",
+    "work": "seyr-va-soluk-t-v18-1771"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37037",
+    "work": "seyr-va-soluk-t-v18-1771"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "71",
+    "work": "s-u-adab-il-bat-v18-2222"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38554",
+    "work": "s-u-adab-il-bat-v18-2222"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "26/4",
+    "work": "s-u-adit-il-aqiqa-v19-935"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36211",
+    "work": "s-u-adit-il-aqiqa-v19-935"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "630/2",
+    "work": "s-u-dibajat-i-tarir-il-qawaid-il-mantiqiya-v19-1584"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38409",
+    "work": "s-u-dibajat-i-tarir-il-qawaid-il-mantiqiya-v19-1584"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "571",
+    "work": "s-u-farai-is-sajawandi-v20-361"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37720",
+    "work": "s-u-farai-is-sajawandi-v20-361"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "288",
+    "work": "s-ul-fusul-i-buqrat-v20-409"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37687",
+    "work": "s-ul-fusul-i-buqrat-v20-409"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "236",
+    "work": "s-ul-kafiya-v20-873"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37862",
+    "work": "s-ul-kafiya-v20-873"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1361",
+    "work": "s-e-golsan-e-raz-v20-1072"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38470",
+    "work": "s-e-golsan-e-raz-v20-1072"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "411",
+    "work": "s-ul-mulaxxas-fi-l-haya-v20-1495"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36078",
+    "work": "s-ul-mulaxxas-fi-l-haya-v20-1495"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "523",
+    "work": "s-ul-mulaxxas-fi-l-haya-v20-1496"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36679",
+    "work": "s-ul-mulaxxas-fi-l-haya-v20-1496"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1039/1",
+    "work": "s-e-nesab-os-sebyan-v20-1659"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36646",
+    "work": "s-e-nesab-os-sebyan-v20-1659"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1199/1",
+    "work": "s-e-nesab-os-sebyan-v20-1665"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37601",
+    "work": "s-e-nesab-os-sebyan-v20-1665"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1435",
+    "work": "siraz-name-v21-647"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37658",
+    "work": "siraz-name-v21-647"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1086",
+    "work": "as-safi-fi-s-el-kafi-v21-725"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37839",
+    "work": "as-safi-fi-s-el-kafi-v21-725"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1095",
+    "work": "as-safi-fi-s-el-kafi-v21-725"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37283",
+    "work": "as-safi-fi-s-el-kafi-v21-725"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "393",
+    "work": "sia-ul-luga-v21-755"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38517",
+    "work": "sia-ul-luga-v21-755"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "589/1",
+    "work": "saifat-ur-ria-v21-849"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37767",
+    "work": "saifat-ur-ria-v21-849"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "50/3",
+    "work": "suwar-ul-isab-v21-1759"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38929",
+    "work": "suwar-ul-isab-v21-1759"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1075/2",
+    "work": "siyaq-ol-oqud-va-l-iqaat-v21-1910"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37554",
+    "work": "siyaq-ol-oqud-va-l-iqaat-v21-1910"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1203/3",
+    "work": "siyaq-ol-oqud-va-n-nekah-v21-1917"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37587",
+    "work": "siyaq-ol-oqud-va-n-nekah-v21-1917"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1196",
+    "work": "tebb-e-manzum-v22-238"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36300",
+    "work": "tebb-e-manzum-v22-238"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "176/2",
+    "work": "tibb-un-nabi-s-v22-248"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "39920",
+    "work": "tibb-un-nabi-s-v22-248"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "639",
+    "work": "arais-ul-bayan-fi-aqaiq-il-quran-v22-1246"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38548",
+    "work": "arais-ul-bayan-fi-aqaiq-il-quran-v22-1246"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "295/2",
+    "work": "al-izzi-fi-t-tasrif-v22-1546"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35885",
+    "work": "al-izzi-fi-t-tasrif-v22-1546"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "379",
+    "work": "ilal-us-sarayi-wa-l-akam-wa-l-asbab-v22-2167"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37894",
+    "work": "ilal-us-sarayi-wa-l-akam-wa-l-asbab-v22-2167"
+   },
+   "take_date": "چاپ فهرست مؤید (ج 1، ص 315) «١٠٧٠» دارد و دیگر نسخه‌های همین کاتب 1070 تا 1073 تاریخ دارند"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "31",
+    "work": "amal-os-sonna-v22-2700"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35922",
+    "work": "amal-os-sonna-v22-2700"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1054/2",
+    "work": "al-awamil-fi-n-naw-v23-83"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36546",
+    "work": "al-awamil-fi-n-naw-v23-83"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1312/5",
+    "work": "garib-ul-quran-v23-632"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37328",
+    "work": "garib-ul-quran-v23-632"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "853",
+    "work": "garib-ul-quran-v23-632"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38505",
+    "work": "garib-ul-quran-v23-632"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "162",
+    "work": "ganaim-ul-ayyam-fi-masail-il-alal-wa-l-aram-v23-754"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37600",
+    "work": "ganaim-ul-ayyam-fi-masail-il-alal-wa-l-aram-v23-754"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1352/1",
+    "work": "farsi-heyat-v23-923"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35933",
+    "work": "farsi-heyat-v23-923"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1362",
+    "work": "farsi-heyat-v23-923"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38499",
+    "work": "farsi-heyat-v23-923"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "697",
+    "work": "al-faraid-ul-bahiyya-fi-s-il-fawaid-is-samadiya-v23-1334"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36884",
+    "work": "al-faraid-ul-bahiyya-fi-s-il-fawaid-is-samadiya-v23-1334"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "614",
+    "work": "al-faraid-ul-bahiyya-fi-s-il-fawaid-is-samadiya-v23-1334"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36481",
+    "work": "al-faraid-ul-bahiyya-fi-s-il-fawaid-is-samadiya-v23-1334"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1235",
+    "work": "farhang-e-jahangiri-v23-1830"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36269",
+    "work": "farhang-e-jahangiri-v23-1830"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1413",
+    "work": "farhang-e-jahangiri-v23-1830"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37246",
+    "work": "farhang-e-jahangiri-v23-1830"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "218",
+    "work": "al-fusul-ul-garawiyya-fi-l-usul-il-fiqhiya-v24-113"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37776",
+    "work": "al-fusul-ul-garawiyya-fi-l-usul-il-fiqhiya-v24-113"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "877",
+    "work": "fiqh-ur-ria-v24-508"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36240",
+    "work": "fiqh-ur-ria-v24-508"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "171/6",
+    "work": "al-fawaid-ul-airiyya-tul-usuliya-tul-jadida-v24-889"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36774",
+    "work": "al-fawaid-ul-airiyya-tul-usuliya-tul-jadida-v24-889"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1456/3",
+    "work": "al-fawaid-us-samadiya-v24-977"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38100",
+    "work": "al-fawaid-us-samadiya-v24-977"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "563/4",
+    "work": "al-fawaid-us-samadiya-v24-977"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36958",
+    "work": "al-fawaid-us-samadiya-v24-977"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "494",
+    "work": "al-fawaid-ul-milliya-fi-s-i-r-in-nafliyya-v24-1130"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38614",
+    "work": "al-fawaid-ul-milliya-fi-s-i-r-in-nafliyya-v24-1130"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "472",
+    "work": "al-qanunca-v24-1798"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38213",
+    "work": "al-qanunca-v24-1798"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "661/4",
+    "work": "qurrat-ul-ayn-fi-l-fat-wa-l-imala-bayn-al-lafzayn-v25-164"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37066",
+    "work": "qurrat-ul-ayn-fi-l-fat-wa-l-imala-bayn-al-lafzayn-v25-164"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1220",
+    "work": "qesas-ol-anbiya-v25-415"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36254",
+    "work": "qesas-ol-anbiya-v25-415"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1489",
+    "work": "qotb-e-sahi-t-v25-815"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37269",
+    "work": "qotb-e-sahi-t-v25-815"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "320",
+    "work": "al-kafi-v25-1475"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36754",
+    "work": "al-kafi-v25-1475"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "335",
+    "work": "kamil-uz-ziyara-v25-1529"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36698",
+    "work": "kamil-uz-ziyara-v25-1529"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "479/2",
+    "work": "kobra-dar-manteq-v25-1571"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37024",
+    "work": "kobra-dar-manteq-v25-1571"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1064/2",
+    "work": "kasf-e-qarayeb-v26-531"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36349",
+    "work": "kasf-e-qarayeb-v26-531"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "242",
+    "work": "kasf-ul-liam-wa-l-ibham-an-k-i-qawaid-il-akam-v26-597"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36785",
+    "work": "kasf-ul-liam-wa-l-ibham-an-k-i-qawaid-il-akam-v26-597"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "710",
+    "work": "kasf-ul-liam-wa-l-ibham-an-k-i-qawaid-il-akam-v26-597"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36597",
+    "work": "kasf-ul-liam-wa-l-ibham-an-k-i-qawaid-il-akam-v26-597"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "613/9",
+    "work": "kanz-or-romuz-v26-1435"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38353",
+    "work": "kanz-or-romuz-v26-1435"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "47",
+    "work": "kanz-ul-irfan-fi-fiqh-il-quran-v26-1455"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36250",
+    "work": "kanz-ul-irfan-fi-fiqh-il-quran-v26-1455"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1333/1",
+    "work": "laali-v27-402"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36909",
+    "work": "laali-v27-402"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "546/1",
+    "work": "lavame-o-anvar-el-kasf-va-s-sohud-ala-qolub-e-arbab-ez-zowq-va-l-jud-v27-1179"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38568",
+    "work": "lavame-o-anvar-el-kasf-va-s-sohud-ala-qolub-e-arbab-ez-zowq-va-l-jud-v27-1179"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1295/2",
+    "work": "lavayeh-v27-1221"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36465",
+    "work": "lavayeh-v27-1221"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "106",
+    "work": "al-mabsut-fi-l-fiqh-v27-1683"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37958",
+    "work": "al-mabsut-fi-l-fiqh-v27-1683"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "102",
+    "work": "majma-ul-bayan-fi-tafsir-il-quran-v28-392"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37906",
+    "work": "majma-ul-bayan-fi-tafsir-il-quran-v28-392"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1287/1",
+    "work": "moxtar-ol-qorra-v28-1088"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38281",
+    "work": "moxtar-ol-qorra-v28-1088"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1303",
+    "work": "moxtar-ol-qorra-v28-1088"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36440",
+    "work": "moxtar-ol-qorra-v28-1088"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "374",
+    "work": "muxtasar-ul-maani-v28-1258"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36098",
+    "work": "muxtasar-ul-maani-v28-1258"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1063",
+    "work": "morsed-ol-awam-v29-179"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36552",
+    "work": "morsed-ol-awam-v29-179"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "110",
+    "work": "muruj-uahab-wa-maadin-ul-jawhar-v29-282"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37967",
+    "work": "muruj-uahab-wa-maadin-ul-jawhar-v29-282"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "113",
+    "work": "masalik-ul-afham-ila-tanqi-i-sarayi-ul-islam-v29-710"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37856",
+    "work": "masalik-ul-afham-ila-tanqi-i-sarayi-ul-islam-v29-710"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "147",
+    "work": "musakkin-ul-fuad-ind-a-faqd-il-aibba-wa-l-awlad-v29-902"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36347",
+    "work": "musakkin-ul-fuad-ind-a-faqd-il-aibba-wa-l-awlad-v29-902"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "384",
+    "work": "al-masabi-fi-l-fiqh-il-mustanbat-ala-l-wajh-issai-v29-1385"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37867",
+    "work": "al-masabi-fi-l-fiqh-il-mustanbat-ala-l-wajh-issai-v29-1385"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1136",
+    "work": "masabih-ol-qolub-v29-1388"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36000",
+    "work": "masabih-ol-qolub-v29-1388"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "195/1",
+    "work": "misba-us-saria-wa-mifta-ul-aqiqa-v29-1505"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36587",
+    "work": "misba-us-saria-wa-mifta-ul-aqiqa-v29-1505"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "783",
+    "work": "al-mutawwal-fi-sarh-i-talxis-il-mifta-v30-58"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38018",
+    "work": "al-mutawwal-fi-sarh-i-talxis-il-mifta-v30-58"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "206",
+    "work": "al-mutawwal-fi-sarh-i-talxis-il-mifta-v30-58"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36810",
+    "work": "al-mutawwal-fi-sarh-i-talxis-il-mifta-v30-58"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "76",
+    "work": "maarij-ul-akam-fi-s-i-sarayi-ul-islam-wa-masalik-ul-afham-v30-178"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37953",
+    "work": "maarij-ul-akam-fi-s-i-sarayi-ul-islam-wa-masalik-ul-afham-v30-178"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "346",
+    "work": "al-mutabar-fi-s-il-muxtasar-v30-432"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36268",
+    "work": "al-mutabar-fi-s-il-muxtasar-v30-432"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1237",
+    "work": "mafati-ol-ejaz-v30-1476"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38401",
+    "work": "mafati-ol-ejaz-v30-1476"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1447",
+    "work": "meftah-os-sefa-v30-1700"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38375",
+    "work": "meftah-os-sefa-v30-1700"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "132",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36175",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "129",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "21148",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "127",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36109",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1484",
+    "work": "manasek-e-haj-v31-1490"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38073",
+    "work": "manasek-e-haj-v31-1490"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "78",
+    "work": "al-manahil-fi-l-fiqh-v31-1942"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38392",
+    "work": "al-manahil-fi-l-fiqh-v31-1942"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "497/1",
+    "work": "menhaj-un-najat-v32-465"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36382",
+    "work": "menhaj-un-najat-v32-465"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "745",
+    "work": "mujaz-ul-qanun-v32-846"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36741",
+    "work": "mujaz-ul-qanun-v32-846"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "629",
+    "work": "al-muwassa-fi-s-il-kafiya-v32-913"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36007",
+    "work": "al-muwassa-fi-s-il-kafiya-v32-913"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1193",
+    "work": "mizan-ol-moluk-va-t-tavaef-va-s-serat-ol-mostaqim-fi-soluk-el-xalaef-v32-1290"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36892",
+    "work": "mizan-ol-moluk-va-t-tavaef-va-s-serat-ol-mostaqim-fi-soluk-el-xalaef-v32-1290"
+   },
+   "take_date": "«چهارشنبه 5 رمضان» با 1255 می‌خواند (سه‌شنبه یا چهارشنبه)، با 1250 نه (دوشنبه)"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1459",
+    "work": "noxbe-v33-424"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38374",
+    "work": "noxbe-v33-424"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "623/3",
+    "work": "nuxbat-ul-uqul-fi-ilm-il-usul-v33-475"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36838",
+    "work": "nuxbat-ul-uqul-fi-ilm-il-usul-v33-475"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "511",
+    "work": "an-nuxbat-ul-wajiza-v33-499"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37730",
+    "work": "an-nuxbat-ul-wajiza-v33-499"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "546/2",
+    "work": "nisbat-u-irtifa-i-azam-il-jibal-ila-qutr-il-ar-v33-684"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38569",
+    "work": "nisbat-u-irtifa-i-azam-il-jibal-ila-qutr-il-ar-v33-684"
+   },
+   "take_date": "فهرست رضوی فقط قرن را داده و سال دقیق فهرست مؤید درون همان قرن است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "724",
+    "work": "an-niqaya-fi-muxtasar-il-wiqaya-v33-1526"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36693",
+    "work": "an-niqaya-fi-muxtasar-il-wiqaya-v33-1526"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "355/1",
+    "work": "naqd-ul-rijal-v33-1543"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36742",
+    "work": "naqd-ul-rijal-v33-1543"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "235",
+    "work": "an-nihaya-fi-garib-il-adi-wa-l-aar-v33-2156"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38407",
+    "work": "an-nihaya-fi-garib-il-adi-wa-l-aar-v33-2156"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "55",
+    "work": "nahaj-ul-balaga-v33-2186"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38025",
+    "work": "nahaj-ul-balaga-v33-2186"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "650",
+    "work": "al-wajiza-fi-marifat-it-taqwim-v34-527"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38469",
+    "work": "al-wajiza-fi-marifat-it-taqwim-v34-527"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "266",
+    "work": "al-wasail-ila-n-najat-v34-657"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37219",
+    "work": "al-wasail-ila-n-najat-v34-657"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "42/2",
+    "work": "al-hadi-les-sadi-fe-l-adavat-v34-1442"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36205",
+    "work": "al-hadi-les-sadi-fe-l-adavat-v34-1442"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1051",
+    "work": "hedaya-tos-sadat-va-majmuat-os-saadat-v34-1553"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37307",
+    "work": "hedaya-tos-sadat-va-majmuat-os-saadat-v34-1553"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "39",
+    "work": "al-hidaya-fi-s-il-bidaya-v34-1637"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37909",
+    "work": "al-hidaya-fi-s-il-bidaya-v34-1637"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "847/1",
+    "work": "al-hidaya-fi-n-naw-v34-1643"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37675",
+    "work": "al-hidaya-fi-n-naw-v34-1643"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "295/1",
+    "work": "al-hidaya-fi-n-naw-v34-1643"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35884",
+    "work": "al-hidaya-fi-n-naw-v34-1643"
+   }
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1217",
+    "work": "mavaheb-e-aliye-v32-796"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37297",
+    "work": "mavaheb-e-aliye-v32-796"
+   },
+   "note": "جلد اول؛ فهرست رضوی شمار برگ جلد اول را به هر دو جلد داده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1218",
+    "work": "mavaheb-e-aliye-v32-796"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37097",
+    "work": "mavaheb-e-aliye-v32-796"
+   },
+   "note": "جلد دوم؛ مهر محسن الحسینی 1322 در هر دو جلد؛ فهرست مؤید 390 برگ دارد"
+  }
+ ],
+ "relations": [
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37297",
+    "work": "mavaheb-e-aliye-v32-796"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37097",
+    "work": "mavaheb-e-aliye-v32-796"
+   },
+   "note": "ج 1 و ج 2 یک دوره (فهرست اهدایی رهبر، 1 علوم قرآن، ص 277)"
+  }
+ ]
+}
