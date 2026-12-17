@@ -78,3 +78,8 @@ Schedule::call(function () {
 // ...and the temporary folders of xlsx exports whose process was killed (php-fpm's timeout, the OOM killer) before it
 // removed them: a leftover in /tmp blocks the release push (step 14.243)
 Schedule::command('fahares:prune-export-temp')->hourly()->withoutOverlapping(10);
+
+// The Arabic translations of long texts (step 14.709, backlog item 138): what the editors changed or added during
+// the day is sent to the model at night, a capped number of texts a run; off until the key is set
+Schedule::command('mt:translate --write')->dailyAt('02:40')->timezone('Asia/Tehran')->withoutOverlapping(120)
+    ->when(fn () => filled(config('services.anthropic.key')) && \App\Support\MachineTranslations::enabled('ar'));
