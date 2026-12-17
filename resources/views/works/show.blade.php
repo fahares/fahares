@@ -474,7 +474,7 @@
     <!-- MANUSCRIPTS TABLE SECTION -->
     <x-ui.section id="manuscripts" title="{{ __('نسخه‌ها') }}" :count="$work->manuscripts_count">
         @if($work->manuscripts_count > 1)
-            <x-search.list-tools :params="['type' => 'manuscripts', 'work_id' => $work->id]" placeholder="{{ __('کتابخانه، کاتب یا شماره در نسخه‌های این اثر…') }}" />
+            <x-search.list-tools :params="['type' => 'manuscripts', 'work_id' => $work->id]" :total="$work->manuscripts_count" placeholder="{{ __('کتابخانه، کاتب یا شماره در نسخه‌های این اثر…') }}" />
         @endif
         <x-slot:actions>
             <x-list-stats.button param="work" :id="$work->id" />

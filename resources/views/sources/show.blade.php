@@ -265,6 +265,12 @@
                 @if($linked['q'] !== '' || $linked['volume'] || $linked['library'])
                     <a href="{{ route('sources.show', [$source->code, 'list' => $linked['type']]) }}#linked" class="text-cinnabar hover:underline">{{ __('پاک کردن') }}</a>
                 @endif
+                {{-- this list, as narrowed, as a file with each entry's place in the source (backlog item 202) --}}
+                @if($linked['total'] > 0)
+                    <x-export-menu route="page-list.export" class="ms-auto" :total="$linked['total']"
+                        :params="array_filter(['list' => 'source', 'source' => $source->code, 'type' => $linked['type'], 'volume' => $linked['volume'], 'library' => $linked['library'], 'q' => $linked['q']], fn ($v) => $v !== null && $v !== '')"
+                        :note="trans_choice(':count مدخل نخست این فهرست، با جلد، صفحه و شماره در منبع.', min(auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT, $linked['total']), ['count' => Num::num(min(auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT, $linked['total']))])" />
+                @endif
             </form>
             <div class="bg-surface border border-line overflow-x-auto">
                 <table class="w-full text-start text-xs sm:text-[13px] min-w-[560px]">

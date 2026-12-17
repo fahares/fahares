@@ -79,6 +79,8 @@
         <x-slot:actions>
             <x-list-stats.button param="subject" :id="$subject->id" />
             <x-ui.btn size="sm" :href="route('search', ['type' => 'works', 'subject_id' => $subject->id])">{{ __('جست‌وجوی پیشرفته در این موضوع') }}</x-ui.btn>
+            {{-- the subject's works with its branches, as the search has them (backlog item 202) --}}
+            <x-export-menu :params="['type' => 'works', 'subject_id' => $subject->id]" :total="$subject->works_count" :note="trans_choice(':count اثر نخست این موضوع و زیرشاخه‌هایش.', min(auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT, $subject->works_count), ['count' => \App\Support\Num::num(min(auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT, $subject->works_count))])" />
         </x-slot:actions>
         {{-- The copies of the subject's works and of its branches (backlog item 106) --}}
         <x-list-stats.summary param="subject" :id="$subject->id" />

@@ -19016,3 +19016,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `config/open-data.php` انتشار، تاریخ، DOI همۀ انتشارها و DOI همین انتشار، شمارها (از `manifest.json`) و پرونده‌ها با حجمشان را دارد. با هر انتشار ماهانه همین پرونده عوض می‌شود.
 - **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
 - **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
+
+### گام ۱۴.۷۰۳: خروجی فهرست‌ها و سهمیۀ روزانه (مورد ۲۰۲)
+
+- **جزء مشترک:** `<x-export-menu :params :total route note>` (`components/export-menu`)؛ صفحۀ جست‌وجو و `x-search.list-tools` (با `total`) آن را به کار می‌برند. فهرستی بیش از `QUEUED_LIMIT` پیوند `open-data` را نشان می‌دهد.
+- **فهرست‌های گونۀ دوم:** `App\Support\PageList::resolve(params)` برای `list=source` (`source`، `type`، `volume`، `library`، `q`) و `list=cataloger` (`cataloger`) نوع خروجی، نام فایل و تابع شناسه‌ها را می‌دهد. `SourceController::linkedQuery()` و `linkedOrder()` پرس‌وجوی فهرست پیوندی است و صفحه و خروجی هر دو آن را می‌خوانند. فهرست‌نگار از `Cataloger::catalogedCitations()` به ترتیب صفحه خوانده می‌شود. `PageList::records()` رکوردها را ۵۰۰تا ۵۰۰تا و یکجا با `citable` می‌خواند.
+- **ستون‌ها:** `SearchExport::columns('entries:manuscripts'|'entries:works')`: منبع، جلد، صفحه در منبع، شماره در منبع، ارجاع، نشانی در منبع برخط، سپس ستون‌های رکورد. «صفحه»ی نسخه «صفحه‌های نسخه» نام گرفت.
+- **نشانی‌ها:** `GET /export/list` (`page-list.export`، `throttle:10,1`) و `POST /export/list/queue` (`page-list.export.queue`، `auth`، `throttle:3,10`) در `ListExportController`. کار صفی `ExportSearchResults` پارامتر `list` را با `PageList` می‌خواند و `limit` تازه‌ای دارد.
+- **سهمیه:** `App\Support\ExportQuota` (`MEMBER_DAILY` ۱۰۰٬۰۰۰، `GUEST_DAILY` ۱۰٬۰۰۰، روز تهران، شمارنده در cache برای دو روز). خروجی فوری به `remaining()` بریده می‌شود و ردیف‌های فایل را می‌گیرد. خروجی صفی هنگام درخواست `min(total, QUEUED_LIMIT, remaining)` را برمی‌دارد و همین را به کار می‌دهد. در صفر، `refuse()` با `export_quota` به صفحه برمی‌گردد و `layouts/app` پیام را با پیوند دادۀ باز نشان می‌دهد.
+- **آزمون:** `ListExportTest` (فهرست منبع با جای مدخل و پالایۀ کتابخانه، برابر با شمار صفحه و بی مدخل ردشده؛ نسخه‌های فهرست‌نگار؛ بریدن و رد شدن با سهمیه؛ فهرست صفحه در صف با سهمیه؛ دکمه در صفحۀ کتابخانه و اثر).
