@@ -106,6 +106,14 @@ class CatalogerArabicNameTest extends TestCase
         $this->assertStringNotContainsString('محمد تقي دانش بژوه', $fa);
     }
 
+    public function test_the_index_search_finds_a_cataloger_by_the_arabic_name(): void
+    {
+        Cataloger::create(['name' => 'دیگری ناهمنام', 'slug' => 'ca-' . uniqid()]);
+        $ar = $this->get('/ar/catalogers?q=' . rawurlencode('دانش بژوه'))->assertOk()->getContent();
+        $this->assertStringContainsString('محمد تقي دانش بژوه', $ar);
+        $this->assertStringNotContainsString('دیگری ناهمنام', $ar);
+    }
+
     public function test_a_manuscript_page_names_its_cataloger_in_the_page_language(): void
     {
         $work = Work::create(['primary_title' => 'اثر آزمایشی نام فهرست‌نگار', 'clean_title' => 'اثر آزمایشی نام فهرست‌نگار', 'slug' => 'ca-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
