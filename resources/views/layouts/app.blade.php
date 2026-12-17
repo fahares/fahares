@@ -378,6 +378,15 @@
         </div>
     @endif
 
+    {{-- the day's export rows are used up (backlog item 202, App\Support\ExportQuota) --}}
+    @if(session('export_quota'))
+        <div class="max-w-4xl mx-auto mt-4 px-4" data-export-quota>
+            <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-4 py-3 rounded-xl shadow-sm text-sm leading-7">
+                {!! trans_choice('سهمیۀ خروجی امروز (:count ردیف) تمام شده است و فردا دوباره می‌توانید خروجی بگیرید. همۀ دادۀ فهارس یکجا در :link هست.', (int) session('export_quota'), ['count' => e(\App\Support\Num::num((int) session('export_quota'))), 'link' => '<a href="' . e(route('open-data')) . '" class="text-cinnabar font-bold hover:underline">' . e(__('دادۀ باز فهارس')) . '</a>']) !!}
+            </div>
+        </div>
+    @endif
+
     <!-- Main Content Slot -->
     <main class="flex-grow">
         @auth

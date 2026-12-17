@@ -242,6 +242,11 @@
                 @if($manuscripts->isEmpty())
                     <p class="text-sm text-muted">{{ __('نسخه‌ای ثبت نشده است.') }}</p>
                 @else
+                    {{-- the copies they catalogued, in Fankha's order, as a file (backlog item 202) --}}
+                    <div class="flex justify-end mb-3">
+                        <x-export-menu route="page-list.export" :params="['list' => 'cataloger', 'cataloger' => $cataloger->id]" :total="$manuscripts->total()"
+                            :note="trans_choice(':count نسخۀ نخست، به ترتیب همین فهرست.', min(auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT, $manuscripts->total()), ['count' => Num::num(min(auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT, $manuscripts->total()))])" />
+                    </div>
                     <ul class="divide-y divide-line border-y border-line">
                         @foreach($manuscripts as $m)
                             @php $place = (new \App\Support\RecordSources($m->sourceEntries))->cards()->first(); @endphp

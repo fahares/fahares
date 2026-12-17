@@ -98,6 +98,25 @@ class SourceController extends Controller
         $libraries = $type === 'manuscripts' && $volumes->isEmpty() ? $this->libraries($source) : [];
         $library = ctype_digit((string) $request->query('library')) && isset($libraries[(int) $request->query('library')]) ? (int) $request->query('library') : null;
 
+        $query = self::linkedQuery($source, $type, $volume, $library, $q);
+        // Fankha's entries take a second or more to count, so the count is kept a day
+        // the count is kept a day, under the source's version (linkedVersion): a command that adds entries to the source
+        // moves it on (step 14.512: after Eton's 290 copies the page kept King's 322 and its eleven pages)
+        $total = Cache::remember('sources:linked:' . md5(implode('|', [$source->id, $type, $volume, $q, $library, self::linkedVersion($source->id)])), now()->addDay(), fn () => (clone $query)->count());
+        $rows = $query->with($type === 'works' ? ['citable.author'] : ['citable.work.author', 'citable.libraryRecord'])
+            ->tap(fn ($q) => self::linkedOrder($q))
+            ->paginate(30, ['*'], 'page', null, $total)->withQueryString()->fragment('linked');
+
+        return compact('type', 'types', 'q', 'volume', 'library', 'libraries', 'rows', 'total');
+    }
+
+    /**
+     * The entries of a source's linked list, unordered: its works or manuscripts, narrowed by a volume, a library and a
+     * word of the title. The page and its export (App\Support\PageList, backlog item 202) read the same query, so a
+     * file has the rows the page counts.
+     */
+    public static function linkedQuery(Source $source, string $type, ?int $volume, ?int $library, string $q): \Illuminate\Database\Eloquent\Builder
+    {
         $query = SourceEntry::where('source_id', $source->id)->where('citable_type', $type === 'works' ? Work::class : Manuscript::class)
             ->where('status', '!=', SourceEntry::STATUS_REJECTED)
             ->when($volume, fn ($e) => $e->where('volume_number', $volume))
@@ -108,15 +127,14 @@ class SourceController extends Controller
             $titled = \App\Support\TextSearch::where(Work::query(), 'primary_title', $q)->pluck('id')->all();
             $query->whereIn('citable_id', $type === 'works' ? $titled : Manuscript::whereIn('work_id', $titled)->select('id'));
         }
-        // Fankha's entries take a second or more to count, so the count is kept a day
-        // the count is kept a day, under the source's version (linkedVersion): a command that adds entries to the source
-        // moves it on (step 14.512: after Eton's 290 copies the page kept King's 322 and its eleven pages)
-        $total = Cache::remember('sources:linked:' . md5(implode('|', [$source->id, $type, $volume, $q, $library, self::linkedVersion($source->id)])), now()->addDay(), fn () => (clone $query)->count());
-        $rows = $query->with($type === 'works' ? ['citable.author'] : ['citable.work.author', 'citable.libraryRecord'])
-            ->orderBy('volume_number')->orderBy('page_start')->orderBy('id')
-            ->paginate(30, ['*'], 'page', null, $total)->withQueryString()->fragment('linked');
 
-        return compact('type', 'types', 'q', 'volume', 'library', 'libraries', 'rows');
+        return $query;
+    }
+
+    /** The order of the linked list: the book's */
+    public static function linkedOrder(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    {
+        return $query->orderBy('volume_number')->orderBy('page_start')->orderBy('id');
     }
 
     /** The version of a source's linked lists in the cache: their counts and libraries are kept under it. */

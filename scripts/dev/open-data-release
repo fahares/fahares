@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+# The monthly release of Fahares' open data (backlog item 203, step 14.704), in three steps that are run one after
+# the other, each when the one before it is done and checked:
+#
+#   scripts/dev/open-data-release build [YYYY-MM]   export from the local copy fahares_prod (data:open-export in the
+#                                                   fahares_app container, from this checkout), the 20-row sample,
+#                                                   and the assets (open-data-package, with Parquet). Publishes
+#                                                   nothing. Refresh the copy first: scripts/dev/refresh-prod-copy.
+#   scripts/dev/open-data-release publish YYYY-MM   the fahares-data repository (README, CITATION.cff,
+#                                                   datapackage.json, manifest.json, SHA256SUMS, sample/) committed
+#                                                   and pushed, then the GitHub release: made as a draft, its assets
+#                                                   uploaded one at a time with retries (the line is slow), checked
+#                                                   by size, and only then published, which makes Zenodo archive it
+#                                                   and mint its DOI. Needs the user's go-ahead: it is public.
+#   scripts/dev/open-data-release config YYYY-MM    once Zenodo shows the release: writes config/open-data.php (the
+#                                                   «دادۀ باز» page) from the manifest, the asset sizes and the new
+#                                                   DOI. Commit it and queue the branch for release.
+#
+# Folders: the export in storage/app/open-data/<release> of this checkout, the assets in
+# ../fahares-sources/open-data/<release>/ beside the main checkout, the repository in ../fahares-sources/open-data/repo.
+set -euo pipefail
+
+REPO=fahares/fahares-data
+CONCEPT=25334433 # Zenodo's record of every release; its latest version is the newest release
+
+here=$(cd "$(dirname "$0")/../.." && pwd)
+main=$(dirname "$(git -C "$here" rev-parse --path-format=absolute --git-common-dir)")
+base=$main/../fahares-sources/open-data
+cmd=${1:-}
+release=${2:-}
+
+need_release() {
+  [[ $release =~ ^[0-9]{4}-[0-9]{2}$ ]] || { echo "open-data-release $cmd: give the release as YYYY-MM" >&2; exit 2; }
+}
+
+# runs artisan in the fahares_app container on this checkout, against the local copy of production
+artisan() {
+  docker exec -w "/var/www/html/$(realpath --relative-to="$main" "$here")" -e DB_DATABASE=fahares_prod -e SCOUT_DRIVER=null \
+    fahares_app php -d memory_limit=1G artisan "$@"
+}
+
+# uploads one file to the release, up to eight times
+upload() {
+  local file=$1 i
+  for i in 1 2 3 4 5 6 7 8; do
+    if gh release upload "$release" "$file" --clobber -R "$REPO"; then echo "uploaded $(basename "$file")"; return 0; fi
+    echo "upload of $(basename "$file") failed (try $i); again in 30 s" >&2
+    sleep 30
+  done
+  return 1
+}
+
+case $cmd in
+build)
+  release=${release:-$(date +%Y-%m)}
+  need_release
+  "$here/scripts/dev/refresh-prod-copy" --status | head -1 || true
+  export_dir=storage/app/open-data/$release
+  [ -e "$here/$export_dir" ] && { echo "$here/$export_dir is there already" >&2; exit 1; }
+  artisan data:open-export "$export_dir" --release="$release" --no-ansi
+  artisan data:open-export "$export_dir-sample" --release="$release" --formats=csv --limit=20 --no-ansi
+  "$here/scripts/dev/open-data-package" "$here/$export_dir" "$base/$release"
+  echo "Next: look at $base/$release, then: scripts/dev/open-data-release publish $release"
+  ;;
+
+publish)
+  need_release
+  assets=$base/$release
+  sample=$here/storage/app/open-data/$release-sample/csv
+  [ -f "$assets/SHA256SUMS" ] && [ -d "$sample" ] || { echo "build $release first" >&2; exit 1; }
+  if gh release view "$release" -R "$REPO" --json isDraft --jq .isDraft 2>/dev/null | grep -q false; then
+    echo "release $release is published already" >&2; exit 1
+  fi
+  (cd "$assets" && sha256sum -c --quiet SHA256SUMS)
+
+  repo=$base/repo
+  git -C "$repo" pull --ff-only -q
+  cp "$assets"/{README.md,CITATION.cff,datapackage.json,manifest.json,SHA256SUMS} "$repo/"
+  rm -rf "$repo/sample" && cp -r "$sample" "$repo/sample"
+  git -C "$repo" add -A
+  git -C "$repo" diff --cached --quiet || git -C "$repo" commit -q -m "Release $release: README, citation, data package description, manifest, checksums and samples"
+  git -C "$repo" push -q origin main
+
+  notes=$(mktemp)
+  trap 'rm -f "$notes"' EXIT
+  stamp=$("$here/scripts/dev/refresh-prod-copy" --status | head -1 | grep -o 'fahares-db-[0-9]\{8\}' | grep -o '[0-9]\{8\}' || true)
+  day=${stamp:+$("$here/scripts/dev/today" "${stamp:0:4}-${stamp:4:2}-${stamp:6:2}")}
+  python3 - "$assets/manifest.json" "$release" "$day" "${stamp:+${stamp:0:4}-${stamp:4:2}-${stamp:6:2}}" > "$notes" <<'PY'
+import json, sys
+m, release, day, gday = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4]
+fa = lambda n: f'{n:,}'.translate(str.maketrans('0123456789,', '۰۱۲۳۴۵۶۷۸۹٬'))
+digits = lambda s: s.translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+r, total = m['rows'], sum(m['rows'].values())
+built = f' ساخته‌شده از پشتیبان {day} پایگاه.' if day else ''
+built_en = f', built from the database backup of {gday}' if gday else ''
+print(f'''دادۀ باز [فهارس](https://fahares.net)، انتشار {digits(release)}: {fa(len(r))} جدول و {fa(total)} ردیف، از جمله {fa(r['manuscripts'])} نسخه، {fa(r['works'])} اثر، {fa(r['people'])} شخص و {fa(r['source_entries'])} ارجاع به منابع.{built}
+
+- `fahares-data-{release}-csv.zip`: هر جدول یک CSV (UTF-8 با BOM)
+- `fahares-data-{release}-jsonl.zip`: هر جدول یک JSON Lines
+- `fahares-data-{release}-xlsx.zip`: هر جدول یک کاربرگ اکسل
+- `fahares-data-{release}-parquet.zip`: هر جدول یک Parquet، با نوع هر ستون
+- `fahares-data-{release}.sqlite.gz`: همۀ جدول‌ها در یک پایگاه SQLite
+- `datapackage.json` شرح ستون‌ها؛ `manifest.json` شمار ردیف و sha256 هر پرونده؛ `SHA256SUMS`
+
+متن منابع و ترجمه‌های ماشینی در این انتشار نیستند. مجوز: CC BY 4.0؛ در استناد، نام فهارس، این انتشار و پیوند به https://fahares.net را بیاورید.
+
+---
+
+Open-data release {release} of [Fahares](https://fahares.net): {len(r)} tables, {total:,} rows ({r['manuscripts']:,} manuscripts, {r['works']:,} works, {r['people']:,} people, {r['source_entries']:,} source entries){built_en}. CSV, JSON Lines, XLSX, Parquet and SQLite; columns described in `datapackage.json`. Licensed CC BY 4.0: please cite Fahares with this release and link to https://fahares.net.''')
+PY
+  title="دادۀ باز فهارس، انتشار $(python3 -c 'import sys; print(sys.argv[1].translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")))' "$release") · Fahares open data $release"
+  if ! gh release view "$release" -R "$REPO" >/dev/null 2>&1; then
+    gh release create "$release" --draft --target main --title "$title" --notes-file "$notes" -R "$REPO"
+  else
+    gh release edit "$release" --title "$title" --notes-file "$notes" -R "$REPO"
+  fi
+  for f in "$assets"/fahares-data-* "$assets"/{datapackage.json,manifest.json,SHA256SUMS,README.md,CITATION.cff}; do
+    want=$(stat -c %s "$f")
+    have=$(gh release view "$release" -R "$REPO" --json assets --jq ".assets[] | select(.name == \"$(basename "$f")\") | .size")
+    [ "$have" = "$want" ] && { echo "already there: $(basename "$f")"; continue; }
+    upload "$f" || { echo "gave up on $(basename "$f"); run publish again to go on" >&2; exit 1; }
+  done
+  for f in "$assets"/fahares-data-*; do
+    have=$(gh release view "$release" -R "$REPO" --json assets --jq ".assets[] | select(.name == \"$(basename "$f")\") | .size")
+    [ "$have" = "$(stat -c %s "$f")" ] || { echo "$(basename "$f") is $have bytes on GitHub" >&2; exit 1; }
+  done
+  gh release edit "$release" --draft=false -R "$REPO"
+  echo "Published https://github.com/$REPO/releases/tag/$release. When Zenodo shows it: scripts/dev/open-data-release config $release"
+  ;;
+
+config)
+  need_release
+  assets=$base/$release
+  zenodo=$(curl -sfL "https://zenodo.org/api/records/$CONCEPT/versions/latest")
+  doi=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print(d["doi"] if d["metadata"].get("version") == sys.argv[2] else "")' "$zenodo" "$release")
+  [ -n "$doi" ] || { echo "Zenodo has not archived $release yet; try again in a few minutes" >&2; exit 1; }
+  sizes=$(gh release view "$release" -R "$REPO" --json assets,publishedAt)
+  python3 - "$assets/manifest.json" "$release" "$doi" "$sizes" "$here/config/open-data.php" <<'PY'
+import json, re, sys
+m, release, doi, gh, path = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], json.loads(sys.argv[4]), sys.argv[5]
+sizes = {a['name']: a['size'] for a in gh['assets']}
+s = open(path).read()
+s = re.sub(r"'release' => '[^']*'", f"'release' => '{release}'", s)
+s = re.sub(r"'released_at' => '[^']*'", f"'released_at' => '{gh['publishedAt'][:10]}'", s)
+s = re.sub(r"'release_doi' => '[^']*'", f"'release_doi' => '{doi}'", s)
+r = m['rows']
+counts = {'tables': len(r), 'rows': sum(r.values()), 'manuscripts': r['manuscripts'], 'works': r['works'], 'people': r['people']}
+for key, n in counts.items():
+    s = re.sub(rf"('{key}' => )\d+", rf"\g<1>{n}", s)
+names = {'csv': f'fahares-data-{release}-csv.zip', 'xlsx': f'fahares-data-{release}-xlsx.zip', 'jsonl': f'fahares-data-{release}-jsonl.zip',
+         'parquet': f'fahares-data-{release}-parquet.zip', 'sqlite': f'fahares-data-{release}.sqlite.gz'}
+for key, name in names.items():
+    s = re.sub(rf"'{key}' => \['[^']*', \d+\]", f"'{key}' => ['{name}', {sizes[name]}]", s)
+open(path, 'w').write(s)
+PY
+  git -C "$here" diff --stat -- config/open-data.php
+  echo "config/open-data.php is now release $release ($doi). Commit it, run the suite, and queue the branch."
+  ;;
+
+*)
+  sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+  exit 2
+  ;;
+esac

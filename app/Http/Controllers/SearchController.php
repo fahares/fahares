@@ -17,6 +17,7 @@ use App\Support\CopyPlaces;
 use App\Support\AuthorInQuery;
 use App\Support\DirectAnswer;
 use App\Support\MemoryLimit;
+use App\Support\ExportQuota;
 use App\Support\SearchExport;
 use App\Support\SearchFilters;
 use Illuminate\Http\Request;
@@ -678,7 +679,12 @@ class SearchController extends Controller
      */
     public function export(Request $request)
     {
-        $limit = $request->user() ? SearchExport::MEMBER_LIMIT : SearchExport::GUEST_LIMIT;
+        // each file is cut to the rows the day's quota leaves (backlog item 202)
+        $remaining = ExportQuota::remaining($request->user(), $request->ip());
+        if ($remaining === 0) {
+            return ExportQuota::refuse($request->user());
+        }
+        $limit = min($request->user() ? SearchExport::MEMBER_LIMIT : SearchExport::GUEST_LIMIT, $remaining);
         // Room for the largest file above php-fpm's 128 MB; the route is throttled
         MemoryLimit::raiseTo('192M');
         $data = $this->search($request->merge(['page' => 1]), $limit);
@@ -687,6 +693,7 @@ class SearchController extends Controller
         $this->logSearch($request, TextNormalizer::normalize($data['query']), $type, $data['scope'], $data['filters'],
             $data['results']->total(), 1, kind: SearchLog::KIND_EXPORT, format: $request->input('format') === 'csv' ? 'csv' : 'xlsx');
         $name = trim(preg_replace('/[^\p{L}\p{N}]+/u', '-', 'فهارس-' . self::LABELS[$type][0] . '-' . $data['query']), '-');
+        ExportQuota::take($request->user(), $request->ip(), $data['results']->count());
 
         return SearchExport::download($data['results'] ?? [], $type, $request->input('format') === 'csv' ? 'csv' : 'xlsx', $name);
     }
@@ -704,13 +711,19 @@ class SearchController extends Controller
     public function queueExport(Request $request)
     {
         $format = $request->input('format') === 'csv' ? 'csv' : 'xlsx';
-        $params = $request->except(['_token', 'format', 'page', 'per_page']);
-        \App\Jobs\ExportSearchResults::dispatch($request->user()->id, $params, $format);
+        $params = $request->except(['_token', 'format', 'page', 'per_page', 'total']);
+        // the rows are counted against the day's quota when the file is asked for (backlog item 202)
+        $rows = min(max(1, (int) $request->input('total', SearchExport::QUEUED_LIMIT)), SearchExport::QUEUED_LIMIT, ExportQuota::remaining($request->user(), $request->ip()));
+        if ($rows === 0) {
+            return ExportQuota::refuse($request->user());
+        }
+        ExportQuota::take($request->user(), $request->ip(), $rows);
+        \App\Jobs\ExportSearchResults::dispatch($request->user()->id, $params, $format, $rows);
         $data = ['query' => TextNormalizer::normalize((string) ($params['q'] ?? '')), 'type' => self::tabOf($params['type'] ?? null)];
         $this->logSearch($request, $data['query'], $data['type'], (string) ($params['scope'] ?? 'titles_names'), SearchFilters::fromRequest($request, $data['type']),
             (int) $request->input('total', 0), 1, kind: SearchLog::KIND_EXPORT, format: "{$format}-queued");
 
-        return back()->with('success', 'ساخت فایل کامل آغاز شد. وقتی آماده شد، پیوند دانلودش را در اعلان‌ها و ایمیل‌تان می‌فرستیم.');
+        return back()->with('success', __('ساخت فایل کامل آغاز شد. وقتی آماده شد، پیوند دانلودش را در اعلان‌ها و ایمیل‌تان می‌فرستیم.'));
     }
 
     /** A queued export's file, by its signed and expiring link */
