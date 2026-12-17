@@ -18928,8 +18928,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `volume_{id}_title|year` و `part_{id}_title|pages` (`sourceChildField`، کلید `child`). صفحه‌های بخش `page_first`/`page_last` است که از «۱۲–۴۰» خوانده می‌شود. لاگ `source_child` است. بخش‌ها فقط پس از مهاجرت جدولشان خوانده می‌شوند (`CatalogVolumePart::ready`).
 - **دستۀ چهارم:**
   - فهرست‌نگار بخش: بخش در فهرست جلدهای پیشنهاد `volume_cataloger` با شناسۀ `p{id}` می‌آید (`VolumeCatalogers::parts`). `RelationInput` آن را در `payload.part_id` نگه می‌دارد. `VolumeCatalogers::apply(..., $partIds)` جدول `catalog_volume_part_cataloger` را از راه `VolumeEditor::run` جلدِ همان بخش می‌نویسد. لاگ `volume_people` کلید `parts` هم دارد و `undo` آن را برمی‌گرداند. فرم داور برای `part_ids` چک‌باکس دارد.
-  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است، ولی صفحۀ منبع تاریخچۀ اصلاحات ندارد.
+  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است (صفحۀ منبع تاریخچه را از دنبالۀ پایانی همین گام نشان می‌دهد).
 - **آزمون:** `SuggestEverythingTest`، `SuggestableDataTest`؛ `ContributeChoicesTest` و `ConvertSuggestionTest` رابطه‌های `from_row` و رابطه‌هایی را که سطری لازم دارند در نظر می‌گیرند.
+- **موضوع و فهرست‌نگار:**
+  - `SuggestionRegistry::TYPES` نوع `subject` (`Subject`) و `cataloger` (`Cataloger`) را گرفت، با `subjectFields()` و `catalogerFields()`، `describe()` برای موضوع و `TYPE_LABELS['subject']`. فهرست‌نگار از پیش در `TARGETS` و `describe()` بود. رابطه، `STRUCTURE_TYPES` و `QUEUE_RELATIONS` ندارند.
+  - موضوع: `name` (الزامی) و `description`. `LocalForms::applies()` و `isName()` برای `name` موضوع درست است: در صفحۀ عربی، `current()` همان `tr('name')` است و `write()` با `setTranslation()` می‌نویسد (لاگ `translation`، بازگردانی از پیش).
+  - فهرست‌نگار: ستون‌های `name` (الزامی)، `bio`، چهار سال (`integer`)؛ `specialty`، `birth_place`، `death_place`، `resting_place` با `json_key => ['metadata', …]`؛ `institutions` و `major_catalogs` فهرست با `meta_key`؛ `sources` فهرست با `meta_key` و `cataloger_sources`، که `currentValue` آن را با `CatalogerController::sourcesText` و `SuggestionApplier` با `CatalogerController::parseSource` («عنوان | https://…») می‌خوانند و می‌نویسند؛ `links` با `links => true`. بازگردانیِ `metadata` کلیدبه‌کلید است (`AuditLog::changedMetadata`).
+  - `NoteTypes::BY_RECORD` (پیوند، نکته، پژوهش)، `ContributeChoices::heading()`، `Contributions::thisRecord()`، دعوت `x-suggest.notes`، `AppServiceProvider` (اقوال و یادداشت‌های `subjects.show` و `catalogers.show`)، `Admin\SuggestionController::recordId('subject')`، جست‌وجوی `SuggestionController::lookup` برای موضوع و برگه‌های پنل.
+  - قالب‌ها: `subjects/show` و `catalogers/show` با `x-suggest.toggle`، `x-suggest.centered` برای نام، `x-suggest.field` و `field=` روی بخش‌ها و سطرها، `x-suggest.readings`، `x-suggest.notes`، `x-suggest.contribute`، `x-record-history` و `x-suggest.desk`. `catalogers/show` در `SuggestableDataTest::TEMPLATES` است؛ «بخش‌ها» و «کتاب‌شناسی‌ها و مآخذ» در `WITHOUT` (رکوردهای دیگر).
+  - `ExternalLinks::fromLines`: برچسب با `preg_replace(…/u)` پیراسته می‌شود، نه `trim()` با فهرست نویسه‌های چندبایتی.
+  - آزمون: `SubjectCatalogerSuggestionTest`؛ `ConvertSuggestionTest` هر دو نوع را در رکوردهایش دارد.
+- **دو دنبالۀ مانده:**
+  - `sources/show.blade.php` پیش از `x-suggest.desk`، `<x-record-history :record="$source" />` گرفت (`#correction-history`، `data-edit-refresh="history"`).
+  - `city` و `country` کتابخانه `vocab_term => true` گرفتند. `SuggestionRegistry::displayCurrent` و `prefill` میز پیشنهاد آن‌ها را با `Vocab::term` نشان می‌دهند. `SuggestionInput::columns` مقدار فرستاده از صفحۀ زبان دیگر را با `Vocab::word()` (جست‌وجوی وارونه در `lang/<locale>/vocab.php`) به واژۀ فارسی برمی‌گرداند. `current_value` همان واژۀ فارسی ذخیره‌شده است.
+  - آزمون: `SuggestEverythingTest::test_on_the_arabic_page_a_librarys_city_and_country_are_shown_and_taken_as_that_page_writes_them`، و بررسی تاریخچه در صفحۀ منبع در آزمون کتابخانه و «چاپی از».
 
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
 
@@ -18980,3 +18992,83 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `fahares:merge-moayyed-twins --data=database/data/moayyed_razavi_twins_2.json`. `fix` و `note` داده جای ثابت‌ها را می‌گیرند (در `corpus_fix` لاگ‌ها، `mergedBefore` و یادداشت نشانی پیشین) و در پشتیبان می‌مانند. `people`: `PersonMerger::merge($removed, $kept, …, ['corpus_fix' => …], keepPrintedNames: true)`؛ شخصی که دیگر نیست «done before» است. `relinks`: `ContributorRelations::set($copy, $to)` با AuditLog «corpus_update»، فقط اگر `scribe_id` نسخه هنوز `from` باشد. `ReviewedRecordLocked` در هر دو «locked» شمرده می‌شود. `--revert` به ترتیب وارونه: جابه‌جایی‌ها (`set` به شخص پیشین)، ادغام شخص‌ها (`AuditLogController::undo` روی لاگ ادغام)، رابطه‌ها، ادغام نسخه‌ها و ادغام کتابخانه.
 - **تمرین روی `fahares_prod`** (پس از بازاجرای دادۀ گام ۱۴.۶۹۵ برای هم‌سانی با production): ۷۰ ادغام، ۸ تاریخ، ۳۷ ادغام شخص، ۱ جابه‌جایی، ۰ قفل، ۰ ناپیدا. نسخه‌ها ۳۸۲٬۶۲۹ ← ۳۸۲٬۵۵۹، شخص‌ها ۶۶٬۷۹۶ ← ۶۶٬۷۵۹. `--revert` شمار نسخه‌ها، شخص‌ها، `manuscript_people`، `field_suggestions` و `entity_redirects` را به همان پیشین برگرداند.
 - **آزمون:** `MoayyedTwinsTest` (آزمون دوم: ادغام شخص، جابه‌جایی کاتب، اجرای دوباره و بازگشت).
+### گام ۱۴.۶۹۶: `catalogers.name_ar`
+
+- **داده:** `database/data/cataloger_names_ar.php`، ۱۰۷ نام به کلید نام فارسی (شناسه‌ها میان پایگاه‌ها یکی نیستند)، ساخته از جدول سند.
+- **Migration `2026_12_18_100001`:** دو ستون تهی‌پذیر و `fill()` ایستا: برای هر نام، `update` ردیف‌هایی که `name_ar` ندارند، با `name_ar_source = manual`. روی `fahares_prod` محلی ۱۳۷ میلی‌ثانیه، ۱۰۷ ردیف.
+- **`Cataloger::tr('name')`:** در `ar` و با `name_ar` پر، همان؛ وگرنه `name`. `Cataloger::arabicNames($ids)`: `[id => name_ar]` در صفحۀ عربی و `[]` در زبان دیگر (بی پرس‌وجو)، برای نمودارهای آمار که ردیف‌های کش‌شده نام فارسی دارند.
+- **قالب‌ها:** `catalogers/show` و `index`، `home`، `manuscripts/show`، `sources/show` (در حالت تک‌فهرست‌نگار فقط وقتی متن `compiler` با `name` برابر است)، `libraries/show` (`LibraryController` اکنون `name_ar` را هم می‌خواند)، `insights/charts/catalogers` و `completeness`.
+- **دست‌نخورده:** نشانی و slug، نمایه، صدور و دادۀ باز، کش آمار، `SourceReference` و `CiteController`، `app/Suggestions/**`، پنل جز فیلد تازه.
+- **پنل:** «نام عربی» در `admin/catalogers/edit`؛ مقدار تغییرکرده `manual`، خالی هر دو ستون را پاک می‌کند.
+- **تست:** `CatalogerArabicNameTest` (۹ آزمون).
+
+### گام ۱۴.۶۹۷: `MessageThread::KIND_EMAIL` و `messages:fetch-inbox`
+
+- **سرور نامه (وارسی ۲۶ آذر):** `fahares_mailserver` (docker-mailserver در `/data/mailserver`، rspamd روشن، OpenDMARC خاموش). `info@fahares.net` حساب واقعی است. Gmail با POP3 (`retr=2 del=2`) نامه‌ها را برمی‌دارد و `INBOX` خالی می‌ماند. کانتینر اپ به `ssl://mail.fahares.net:993` با گواهی معتبر می‌رسد. rspamd با `extended_spam_headers = true` سرآیند `X-Spamd-Result` را می‌گذارد.
+- **راه‌اندازی پیشنهادی:** حساب جدا (مثلاً `site-inbox@fahares.net`) و در `postfix-virtual.cf` سطر `info@fahares.net info@fahares.net,site-inbox@fahares.net`، تا هر نامه در یک گذر به هر دو صندوق برسد (redirect در Sieve نامه را دوباره می‌فرستد و DMARC نامه‌های فقط-SPF را می‌شکند). متغیرها: `INBOX_IMAP_HOST`، `INBOX_IMAP_PORT` (۹۹۳)، `INBOX_IMAP_ENCRYPTION` (ssl)، `INBOX_IMAP_USERNAME`، `INBOX_IMAP_PASSWORD`، `INBOX_IMAP_FOLDER` (INBOX). نشانی نمایشی از `CONTACT_EMAIL`.
+- **کد:** `App\Messaging\Inbox\Mailbox` (رابط) و `ImapMailbox` (webklex/php-imap ۶٫۲، بی ext-imap؛ `sequence = ST_UID`، چون شمارۀ ترتیبی پس از هر expunge جابه‌جا می‌شود). `InboxLetter::parse()` بدنه و پیوست را با `Message::fromString` می‌خواند و سرآیندها را خودش باز می‌کند (موضوع با `mb_decode_mimeheader`، چون webklex بی ext-imap واژه‌های رمزشده را باز نمی‌کند). `SenderCheck`: هر `X-Spamd-Result` باید `DMARC_POLICY_ALLOW[دامنۀ هم‌تراز]` داشته باشد، یا `DMARC_NA` با `R_DKIM_ALLOW` دامنۀ هم‌تراز. `REJECT`، `QUARANTINE`، `SOFTFAIL`، `BAD_POLICY` یا `R_DKIM_REJECT` رد می‌کند. سرآیند جعلی درون نامه کمکی نمی‌کند، چون سرآیند خود سرور هم باید بگذرد. `InboxFiler::file()`: پاسخ خودکار (`Auto-Submitted`، `Precedence`، `List-Id`، مسیر بازگشت `<>`)، کاربر ناپیدا، ایمیل تأییدنشده و فرستندۀ نامعتبر کنار می‌روند. توکن `mail:` + sha1 شناسۀ Message-ID است، و `In-Reply-To`/`References` رشتۀ باز همان کاربر را پیدا می‌کنند. `Conversations::fromEmail()` رشته را می‌سازد و `message.received` را broadcast می‌کند. پاسخ بعدی کاربر در رشتۀ `email` هم همین گونه را دارد. `EmailAttachments::fromFiles()` همان گزینش تصویر و PDF مسیر Resend است (`take()` مشترک).
+- **دستور:** هر نامۀ خوانده‌شده، ثبت‌شده یا نه، پاک می‌شود، جز نامه‌ای که پایگاه داده نپذیرفت (`QueryException`؛ برای دور بعد می‌ماند). سیاهه فقط نتیجه را دارد، نه نشانی را. زمان‌بندی `everyMinute()->withoutOverlapping(5)` فقط وقتی میزبان تنظیم شده باشد.
+- **پنل:** `ADMIN_KINDS = [direct, email]` در `Admin\MessageController`، شمارندۀ منو و صفحه‌ها. گزارش پیام در «پیام‌های من» فقط برای `direct` است.
+- **آزمون:** `InboxMailTest` (۶ آزمون، صندوق ساختگی). IMAP واقعی پس از ساخت صندوق روی پروداکشن آزموده می‌شود.
+
+### گام ۱۴.۶۹۸: نمایۀ سطر نویسنده (`sources:index-author-lines`) و یادکرد به تفکیک منبع
+- **ردیف‌ها:** در `source_page_links`، با `kind = author-line` (`PrintedPage::AUTHOR_LINE`)، `target_type = Person`، `method = author_line`، `ordinal = null`، و `offset`/`span` در متن خام صفحه. `PrintedPage::linked()` این نوع را کنار می‌گذارد، چون نشانش را خود صفحه می‌سازد. `LinkCoverage` آن را در `stored_links` نمی‌شمارد.
+- **خواندن:**
+  - صفحه‌ای که یک بلوک دارد (فهرست یا فنخا، بی `SourceItem` و بی نشان سرعنوان نور): با `PrintedPage::authorLinesOf()`، که `marks(..., citations: false)` را روی متن خام صدا می‌زند. حدود ۰٫۲ ثانیه برای هر صفحۀ فنخا.
+  - صفحۀ دیگر (الذریعة و کتاب‌های مدخل‌دار): با `find()` و `authorLines()`. offset نشان بلوک با `PageMarks::strip` به متن خام برگردانده می‌شود. نام نویسندۀ اثرها در متن خام با پیشوند `\u{E021}` پیدا می‌شود.
+  - کتاب مدخل‌داری که در ۳۰۰ صفحۀ نخست سطری ندارد، بقیه‌اش خوانده نمی‌شود. فهرست‌ها همه خوانده می‌شوند.
+- **اجرای دوباره:** ردیف‌های غیررد‌شدۀ صفحه‌های خوانده‌شده پاک و دوباره نوشته می‌شوند. ردیف ردشده (`rejected_at`) با کلید صفحه و offset می‌ماند.
+- **صفحۀ شخص:**
+  - `SourceMentions::bySource($record, 5, $url)` شمار هر منبع را می‌گیرد (به ترتیب `rank`) و پنج ردیف نخست هر منبع را.
+  - `?mentions_source=<code>` فهرست صفحه‌بندی‌شدۀ همان منبع را نشان می‌دهد: `paginate(..., $sourceId)`، ۳۰ ردیف در هر صفحه.
+  - کامپوننت `x-source.mentions`: `more` و `total` و `back`، با `data-mentions-more` و `data-mentions-back`.
+- **قاعده‌ها:**
+  - «نسبت ، نام» تنها وقتی که بخش نخست حداکثر سه واژه باشد و حرف یا فعل جمله نداشته باشد.
+  - نشان الذریعة با `^ل?بعض` پیوند نمی‌گیرد.
+- **شمار روی رونوشت** (پس از سخت‌تر شدن قاعده‌ها):
+
+  | منبع | سطر |
+  |---|---|
+  | فهرست گلپایگانی | ۳٬۰۴۶ |
+  | الذریعة | ۲٬۹۳۱ |
+  | مسجد اعظم | ۲٬۱۴۳ |
+  | فهرست مجلس | ۱٬۶۸۸ |
+  | فنخا ج ۵ | ۱٬۱۷۸ |
+  | سپهسالار | ۱۶۶ |
+  | فهرست مؤید | ۱۸۸ |
+  | فهرست مروی | ۱۴۰ |
+  | فهرست اشکوری | ۱۱۳ |
+
+  نمونۀ تصادفی ۹۰ سطری خطای آشکار جز همان دو مورد نداشت.
+- **آزمون:** `AuthorLineMentionsTest`.
+
+### گام ۱۴.۶۹۹: `MergeComparison`، متن‌های یک چیز و «بی‌کا/بی‌تا»
+
+- **`ONE_THING`** (`paper`، `binding`، `incipit_text`، `explicit_text`): برای ردیف متنی با این کلیدها `alike()` حروف دو متن را می‌سنجد (پس از `TextNormalizer::normalize`، `SAME_WORDS` با «سیاه» → «مشکی»، و حذف هر چه حرف نیست). `contained`: ردیفی ساخته نمی‌شود. `fuller` (متن ماندنی درون متن حذف‌شونده است): پیش‌فرض `TAKE`. در غیر این صورت پیش‌فرض `READING` است و `BOTH` فقط یک گزینه می‌ماند. متن‌های دیگر (معرفی، چاپ‌ها، زندگی‌نامه) همچنان پیش‌فرض `BOTH` دارند.
+- **`combine()`** برای فهرست‌هایی که اقلامشان `text` دارند (آغازها و انجام‌های `metadata`، که `CopyExcerpts::follow` آن‌ها را ردیف `text_excerpts` می‌کند): `twin()` قلم هم‌متن را پیدا می‌کند. اگر قلم تازه کامل‌تر باشد، متنش جای قلم پیشین را می‌گیرد؛ وگرنه کنار می‌رود.
+- **`rows()`:** اگر مقدار حذف‌شونده همان `bit_label` («بی‌کاتب»، «بی‌تاریخ») باشد و رکورد ماندنی مقدار داشته باشد، ردیفی ساخته نمی‌شود (نشان «بی‌کا/بی‌تا» از فنخا سکوت فهرست است). اگر رکورد ماندنی خالی باشد، همان `TAKE` پیشین می‌ماند.
+- **اصلاح داده (production، `scripts/dev/prod-run suggestions-review`، اسکریپت `fix_merge_joins.php`):** برای هر AuditLog «merge» روی Manuscript از ۲۰۲۶-۱۲-۱۴ که `fields.choices[k] = both` و `k` در `fields.after` بود: اگر مقدار کنونی (فاصله‌ها یکی‌شده) با `after` برابر بود، `before` نوشته شد، با AuditLog «update» (`merge_log_id`). ۱۲۱ `binding`، ۷۳ `explicit_text`، ۳۷ `incipit_text`. هیچ فیلدی پس از ادغام ویرایش نشده بود. `FieldSuggestion`های `reading_ids` با مقدار «نامشخص» و `resolution.origin = merge` پاک شدند (۹۶). ردیف‌های آغاز و انجام دنبال ستون رفتند: از ۱۱۰ ستون، تنها 208536 دو آغاز دارد، و آن دو پیش از ادغام هم بودند. پشتیبان (ستون‌ها با مقدار پیش و پس، و ردیف‌های پیشنهاد): `../fahares-sources/backups/step13/merge_joins_fix_before.txt`.
+- **آزمون:** `MergeComparisonTest::test_two_catalogues_describing_one_binding_or_opening_are_not_run_together_and_silence_is_no_reading`، و پیش‌فرض کاغذ در آزمون نخست `READING` شد.
+- **راه‌اندازی سرور نامه (۲۶ آذر ۱۴۰۵، با تأیید کاربر):** پشتیبان `postfix-virtual.cf.bak-20261217` و `postfix-accounts.cf.bak-20261217` (درون `/tmp/docker-mailserver`). کاربر حساب `site-inbox@fahares.net` را با رمز خودش ساخت (`setup email add`). `setup alias add` نام مستعار روی نشانیِ دارای حساب را نمی‌پذیرد، پس سطر `info@fahares.net info@fahares.net,site-inbox@fahares.net` مستقیم به فایل افزوده شد، به همان شکل `info@dawawin.ir`. تشخیص تغییر postfix را بارگذاری کرد و `postmap -q info@fahares.net texthash:/etc/postfix/virtual` هر دو نشانی را برمی‌گرداند. یک نامۀ آزمایشی از Gmail در یک گذر به هر دو صندوق رسید (`orig_to=<info@fahares.net>`). رونوشت یک `X-Spamd-Result` با `DMARC_POLICY_ALLOW(-1.00)[gmail.com,none]` داشت. `InboxLetter::parse` و `SenderCheck::passes` روی همین نامه درست کار کردند. پس از انتشار، متغیرهای `INBOX_IMAP_*` در Coolify لازم است. نامۀ آزمایشی در `site-inbox` مانده است و نخستین اجرای دستور آن را می‌خواند.
+
+### گام ۱۴.۷۰۰: صفحۀ «دادۀ باز فهارس» (مورد ۲۰۳)
+
+- **نشانی:** `Route::view('/open-data', 'pages.open-data')`، نام `open-data`؛ در `config/locales.php` جزو صفحه‌های نمایه‌شدۀ عربی، و در `SitemapController` (نقشۀ `static` هر دو زبان).
+- **داده:** `config/open-data.php` انتشار، تاریخ، DOI همۀ انتشارها و DOI همین انتشار، شمارها (از `manifest.json`) و پرونده‌ها با حجمشان را دارد. با هر انتشار ماهانه همین پرونده عوض می‌شود.
+- **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
+- **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
+
+### گام ۱۴.۷۰۱: `LocalForms` برای `Cataloger`
+
+- `applies()`: فیلد `name` در `ar`. `isName()`: فیلد `name`، تا فرم داور انتخاب «هر دو صورت» را نشان دهد و خوانش‌ها به تفکیک زبان بیایند.
+- `write()`: `name_ar` و `name_ar_source = manual`؛ مقدار خالی رد می‌شود. `old`/`new` دو ستون رکوردند، پس `AuditLogController` با همان `forceFill` عمومی برمی‌گرداند.
+- `origin()`: «نوشتۀ دستی» یا «ندارد» (پیش‌نویس خودکاری برای فهرست‌نگار نیست).
+- `CatalogerController::index`: `TextSearch::where` روی `name`، `name_ar`، `bio`.
+- **تست:** `SubjectCatalogerSuggestionTest::test_on_the_arabic_page_a_catalogers_name_is_its_arabic_writing`، `CatalogerArabicNameTest::test_the_index_search_finds_a_cataloger_by_the_arabic_name`.
+
+### گام ۱۴.۷۰۲: ترتیب پیش‌فرض نسخه‌های صفحۀ اثر
+
+- **`WorkController::show`:** پیش‌فرض `sort` از `sequence` به `date` تغییر کرد؛ مقدار ناشناخته هم `date` می‌شود. ترتیب `date` به `COALESCE(copy_date_hijri_year, copy_date_from)` است، با تهی‌ها در پایان، و سپس به جای فنخا (`volume_number`، `page_start`، `entry_number`). پیش‌تر فقط `copy_date_hijri_year` بود، و نسخۀ «قرن ۶» به پایان می‌رفت.
+- **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
+- **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
+- **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.

@@ -41,7 +41,7 @@
 
 ## شرط استفاده و شیوۀ استناد
 
-این داده با مجوز [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fa) منتشر می‌شود. در هر استفاده، سه چیز را بیاورید: نام فهارس، نسخۀ انتشار (یا DOI آن)، و پیوند به فهارس (<https://fahares.net>، و اگر می‌شود نشانی خود رکورد).
+این داده با مجوز [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fa) منتشر می‌شود. در هر استفاده، سه چیز را بیاورید: نام فهارس، نسخۀ انتشار (یا DOI آن)، و پیوند به فهارس (<https://fahares.net>، و اگر می‌شود نشانی خود رکورد). DOI همۀ انتشارها در Zenodo: [10.5281/zenodo.25334433](https://doi.org/10.5281/zenodo.25334433)؛ هر انتشار DOI خودش را هم دارد.
 
 > فهارس: پایگاه نسخه‌های خطی جهان اسلام، دادۀ باز، انتشار {release}. https://fahares.net
 
@@ -61,7 +61,7 @@ Not included: the site's user data; rejected or proposed links and claims; the t
 
 Download each release's files from [Releases](https://github.com/fahares/fahares-data/releases); `sample/` holds the first twenty rows of every table. The set is built by the [`data:open-export`](https://github.com/fahares/fahares/blob/main/app/Console/Commands/OpenDataExportCommand.php) command.
 
-Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please cite Fahares with the release (or its DOI) and a link to <https://fahares.net>:
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please cite Fahares with the release (or its DOI) and a link to <https://fahares.net>. Zenodo DOI (all releases): [10.5281/zenodo.25334433](https://doi.org/10.5281/zenodo.25334433); each release also has its own DOI.
 
 > Fahares: Database of the Manuscripts of the Islamic World, open data, release {release}. https://fahares.net
 
@@ -71,6 +71,7 @@ Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please
   author = {{Fahares}},
   year   = {{release}},
   note   = {Release {release}},
+  doi    = {10.5281/zenodo.25334433},
   url    = {https://fahares.net}
 }
 ```

@@ -39,6 +39,13 @@ class MergeComparison
     // Registry fields the merge carries itself, or that name the record's place rather than describe it
     private const SKIP = ['primary_title', 'alternative_titles', 'language_summary', 'fankha_page', 'shelfmark', 'name', 'aliases'];
 
+    // Texts that describe one thing of the record (its paper, its binding, its opening and closing words), not notes
+    // that may stand one after the other
+    private const ONE_THING = ['paper', 'binding', 'incipit_text', 'explicit_text'];
+
+    // Words two catalogues use for one colour
+    private const SAME_WORDS = ['سیاه' => 'مشکی'];
+
     // Keys of a map whose value is one thing, never two joined
     private const ONE_VALUE_KEYS = ['catalog_citation'];
 
@@ -129,6 +136,10 @@ class MergeComparison
                 $rows[] = $row + ['options' => [self::TAKE => 'از رکورد حذف‌شونده پر شود', self::KEEP => 'خالی بماند'], 'default' => self::TAKE];
                 continue;
             }
+            // «بی‌کا» / «بی‌تا» says the catalogue names no scribe or date: its silence is no reading against a value
+            if (isset($spec['bit_label']) && $s === $spec['bit_label']) {
+                continue;
+            }
             if (in_array($spec['kind'], ['list', 'map'], true)) {
                 if (self::same(self::combine($t, $s), $t)) {
                     continue;
@@ -144,7 +155,17 @@ class MergeComparison
                 ? [self::READING => 'مقدار رکورد ماندنی بماند و مقدار رکورد حذف‌شونده «قول دیگر» شود'] : [];
             $options = $reading + [self::KEEP => 'فقط مقدار رکورد ماندنی بماند (مقدار دیگر کنار می‌رود)', self::TAKE => 'مقدار رکورد حذف‌شونده جایگزین شود'];
             $default = $reading ? self::READING : self::KEEP;
-            if ($spec['kind'] === 'text') {
+            if ($spec['kind'] === 'text' && in_array($key, self::ONE_THING, true)) {
+                // Two catalogues describing one binding or quoting one opening: never the two run together
+                // (تیماج مشکی / تیماج سیاه). The removed one's words, when they add nothing, are dropped; a fuller
+                // wording takes the place of the shorter; and a different one becomes a reading (step 14.699)
+                $alike = self::alike((string) $s, (string) $t);
+                if ($alike === 'contained') {
+                    continue;
+                }
+                $options = $options + [self::BOTH => 'هر دو، پشت هم'];
+                $default = $alike === 'fuller' ? self::TAKE : $default;
+            } elseif ($spec['kind'] === 'text') {
                 $options = [self::BOTH => 'هر دو، پشت هم'] + $options;
                 $default = self::BOTH;
             }
@@ -292,6 +313,33 @@ class MergeComparison
     }
 
     /** Equal up to spelling variants, list order and numeric type. */
+    /**
+     * How the removed record's text stands to the kept one's: 'contained' when, letters only and one colour word for
+     * another, it says nothing the kept one does not; 'fuller' when the kept one is part of it; else null.
+     */
+    private static function alike(string $source, string $target): ?string
+    {
+        $letters = fn (string $text) => preg_replace('/[^\p{L}]+/u', '', strtr(TextNormalizer::normalize($text), self::SAME_WORDS));
+        [$s, $t] = [$letters($source), $letters($target)];
+        if ($s === '' || str_contains($t, $s)) {
+            return 'contained';
+        }
+
+        return $t !== '' && str_contains($s, $t) ? 'fuller' : null;
+    }
+
+    /** The item of a list of quotations that holds the same words as $text, and how $text stands to it */
+    private static function twin(array $items, string $text): ?array
+    {
+        foreach ($items as $index => $item) {
+            if (is_array($item) && isset($item['text']) && ($alike = self::alike($text, (string) $item['text']))) {
+                return ['index' => $index, 'alike' => $alike];
+            }
+        }
+
+        return null;
+    }
+
     private static function same(mixed $a, mixed $b): bool
     {
         if (is_array($a) || is_array($b)) {
@@ -338,6 +386,15 @@ class MergeComparison
         if (array_is_list($target) && array_is_list($source)) {
             $known = array_map(fn ($v) => self::key((array) $v), $target);
             foreach ($source as $item) {
+                // One opening or closing quoted by two catalogues is one item: the fuller wording stays (step 14.699)
+                $twin = is_array($item) && isset($item['text']) ? self::twin($target, (string) $item['text']) : null;
+                if ($twin !== null) {
+                    if ($twin['alike'] === 'fuller') {
+                        $target[$twin['index']]['text'] = $item['text'];
+                        $known[$twin['index']] = self::key((array) $target[$twin['index']]);
+                    }
+                    continue;
+                }
                 if (! in_array(self::key((array) $item), $known, true)) {
                     $target[] = $item;
                     $known[] = self::key((array) $item);

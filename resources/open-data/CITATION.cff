@@ -7,6 +7,7 @@ date-released: "{date}"
 url: "https://fahares.net"
 repository-code: "https://github.com/fahares/fahares-data"
 license: CC-BY-4.0
+doi: "10.5281/zenodo.25334433"
 authors:
   - name: "Fahares (فهارس)"
     website: "https://fahares.net"

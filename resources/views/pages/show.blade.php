@@ -27,6 +27,10 @@
         <p class="pt-4 border-t border-line text-sm text-muted">
             {!! __('از کسانی که به فهارس یاری رسانده‌اند، در صفحۀ :link یاد شده است.', ['link' => '<a href="' . e(route('thanks')) . '" class="text-cinnabar hover:underline">' . e(__('سپاس‌گزاری')) . '</a>']) !!}
         </p>
+        {{-- step 14.700 --}}
+        <p class="text-sm text-muted">
+            {!! __('همۀ دادۀ قابل انتشار فهارس، با پروانۀ CC BY 4.0، در صفحۀ :link آمده است.', ['link' => '<a href="' . e(route('open-data')) . '" class="text-cinnabar hover:underline">' . e(__('دادۀ باز فهارس')) . '</a>']) !!}
+        </p>
     @endif
 
     @if(auth()->user()?->can('pages.manage'))

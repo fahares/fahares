@@ -4,6 +4,7 @@
 {{-- What the catalogues wrote of each copy (backlog item 162, step 14.348) --}}
 @php
     $cp = $data['completeness'];
+    $cpNames = \App\Models\Cataloger::arabicNames(array_column($cp['catalogers'], 'id'));
     $absent = ['date' => __('بی‌تا'), 'scribe' => __('بی‌کا')];
     $grids = array_filter([
         ['title' => __('بزرگ‌ترین کتابخانه‌ها'), 'head' => __('کتابخانه'), 'rows' => $cp['libraries'], 'route' => 'libraries.show'],
@@ -63,7 +64,7 @@
                             @foreach($grid['rows'] as $row)
                                 <tr>
                                     <th scope="row" class="text-start font-normal pe-2 py-0.5 whitespace-nowrap max-w-56 truncate">
-                                        <a href="{{ route($grid['route'], $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}{{ ($row['city'] ?? null) ? '، ' . $row['city'] : '' }}</a>
+                                        <a href="{{ route($grid['route'], $row['key']) }}" class="text-ink hover:text-cinnabar">{{ ($grid['route'] === 'catalogers.show' ? ($cpNames[$row['id']] ?? null) : null) ?? $row['name'] }}{{ ($row['city'] ?? null) ? '، ' . $row['city'] : '' }}</a>
                                     </th>
                                     <td class="text-end pe-2 text-muted tabular-nums">{{ Num::num($row['count']) }}</td>
                                     @foreach($cp['fields'] as $f)
@@ -74,7 +75,7 @@
                                         <td class="p-0 text-center">
                                             <span class="block py-1.5 rounded-sm tabular-nums {{ $tone > 50 ? 'text-on-cinnabar' : 'text-ink' }}"
                                                   style="background: color-mix(in srgb, var(--cinnabar) {{ $tone }}%, transparent)"
-                                                  data-tip="{{ $row['name'] }}، {{ __($f['name']) }}: {{ __(':pct از :n نسخه', ['pct' => $pct($share), 'n' => Num::num($row['count'])]) }}">{{ Num::digits(round($share)) }}</span>
+                                                  data-tip="{{ ($grid['route'] === 'catalogers.show' ? ($cpNames[$row['id']] ?? null) : null) ?? $row['name'] }}، {{ __($f['name']) }}: {{ __(':pct از :n نسخه', ['pct' => $pct($share), 'n' => Num::num($row['count'])]) }}">{{ Num::digits(round($share)) }}</span>
                                         </td>
                                     @endforeach
                                     <td class="text-center text-muted tabular-nums">{{ Num::digits(round($row['mean'])) }}</td>

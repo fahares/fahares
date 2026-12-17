@@ -478,7 +478,7 @@
         @endif
         <x-slot:actions>
             <x-list-stats.button param="work" :id="$work->id" />
-        @if(isset($sort) && $sort !== 'sequence')
+        @if(isset($sort) && ($sort !== 'date' || $direction !== 'asc'))
                 <span class="text-muted">{{ __('مرتب‌شده بر اساس:') }}</span>
                 <span class="font-bold text-cinnabar">
                     @switch($sort)
@@ -486,6 +486,7 @@
                         @case('shelfmark') {{ __('شماره نسخه') }} @break
                         @case('scribe') {{ __('کاتب') }} @break
                         @case('date') {{ __('تاریخ کتابت') }} @break
+                        @case('sequence') {{ __('ردیف') }} @break
                         @case('script') {{ __('نوع خط') }} @break
                         @case('folios') {{ __('تعداد برگ') }} @break
                         @default {{ $sort }}

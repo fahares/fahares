@@ -158,7 +158,7 @@
                             @endif
                             @break
                         @case('relation')
-                            پیشنهاد ساختاری داده است: <b>{{ $relation['action'] ?? $suggestion->field_label }}</b>@if($relationTarget), با {{ $fa(Str::limit(SuggestionRegistry::describe($relationTarget)['label'], 90)) }}@endif.
+                            پیشنهاد ساختاری داده است: <b>{{ $relation['action'] ?? $suggestion->field_label }}</b>@if($relationTarget)، با {{ $fa(Str::limit(SuggestionRegistry::describe($relationTarget)['label'], 90)) }}@endif.
                             @break
                         @case('note')
                             یادداشتی از نوع <b>«{{ $suggestion->field_label }}»</b> برای این {{ $typeLabel }} فرستاده است.

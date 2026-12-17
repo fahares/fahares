@@ -14,7 +14,8 @@
         "laravel/tinker": "^3.0",
         "meilisearch/meilisearch-php": "^1.17",
         "openspout/openspout": "^4.28",
-        "resend/resend-php": "^1.16"
+        "resend/resend-php": "^1.16",
+        "webklex/php-imap": "^6.2"
     },
     "require-dev": {
         "brianium/paratest": "^7.20",

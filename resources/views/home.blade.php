@@ -134,13 +134,13 @@
                         <div class="w-full aspect-[4/5] rounded-t-full rounded-b-sm border border-gold p-1 bg-surface">
                             <div class="w-full h-full rounded-t-full rounded-b-[2px] overflow-hidden bg-paper">
                                 @if($c->avatar_url)
-                                    <img src="{{ $c->avatar_url }}" alt="{{ $c->name }}" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
+                                    <img src="{{ $c->avatar_url }}" alt="{{ $c->tr('name') }}" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
                                 @else
                                     <x-ui.no-picture />
                                 @endif
                             </div>
                         </div>
-                        <span class="text-xs sm:text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition">{{ $c->name }}</span>
+                        <span class="text-xs sm:text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition">{{ $c->tr('name') }}</span>
                         @if($c->life_years_text)
                             <span class="text-[11px] text-muted leading-tight">{{ Num::digits($c->life_years_text) }}</span>
                         @endif

@@ -22,10 +22,10 @@ class SourceMentions
      *
      * @return Collection<string, Collection<int, array{place: string, url: string, entry: ?SourceItem, before: string, name: string, after: string}>>
      */
-    public static function of(Model $record, int $limit = 200, int $offset = 0): Collection
+    public static function of(Model $record, int $limit = 200, int $offset = 0, ?int $sourceId = null): Collection
     {
         // the links of the page first, by their order alone; the pages' texts only for those (a library has 1,439)
-        $ids = self::links($record)
+        $ids = self::links($record, $sourceId)
             ->join('source_pages as p', 'p.id', '=', 'l.source_page_id')
             ->join('source_volumes as v', 'v.id', '=', 'p.source_volume_id')
             ->join('sources as s', 's.id', '=', 'v.source_id')
@@ -71,6 +71,7 @@ class SourceMentions
 
             return [
                 'source' => $row->short_name ?: $row->title,
+                'code' => $row->code,
                 'place' => Num::digits(__('ج') . ' ' . $row->volume_number . '، ' . ($row->unit === 'ستون' ? __('ستون') : __('ص')) . ' ' . $row->page),
                 'url' => route('source-pages.show', [$row->code, $row->volume_number, $row->page]) . ($row->ordinal !== null ? '#m' . $row->ordinal : '#r' . $row->offset),
                 'entry' => $holding->count() === 1 ? $holding->first() : null,
@@ -90,22 +91,50 @@ class SourceMentions
      *
      * @return array{0: Collection, 1: LengthAwarePaginator}
      */
-    public static function paginate(Model $record, int $perPage = 20, string $pageName = 'mentions', string $fragment = 'mentions'): array
+    public static function paginate(Model $record, int $perPage = 20, string $pageName = 'mentions', string $fragment = 'mentions', ?int $sourceId = null): array
     {
-        $total = self::links($record)->count();
+        $total = self::links($record, $sourceId)->count();
         $page = min(max(1, (int) request()->query($pageName, 1)), max(1, (int) ceil($total / $perPage)));
-        $mentions = $total ? self::of($record, $perPage, ($page - 1) * $perPage) : collect();
+        $mentions = $total ? self::of($record, $perPage, ($page - 1) * $perPage, $sourceId) : collect();
         $paginator = (new LengthAwarePaginator([], $total, $perPage, $page, ['path' => request()->url(), 'pageName' => $pageName]))
             ->appends(request()->except($pageName))->fragment($fragment);
 
         return [$mentions, $paginator];
     }
 
-    /** The record's links that stand */
-    private static function links(Model $record): \Illuminate\Database\Query\Builder
+    /**
+     * A person's mentions by source (step 14.698, the user's decision of 12 Azar 1405): one named in hundreds of places
+     * (al-Majlisi, his works' author lines in Fankha and the catalogues) gets, for each source, the number of its
+     * mentions and the first few, and a link to them all ($all: the source's code => that list's address).
+     *
+     * @return array{0: Collection, 1: array<string, array{total: int, url: string}>}
+     */
+    public static function bySource(Model $record, int $per = 5, ?callable $all = null): array
+    {
+        $counts = self::links($record)->join('source_pages as p', 'p.id', '=', 'l.source_page_id')
+            ->join('source_volumes as v', 'v.id', '=', 'p.source_volume_id')->join('sources as s', 's.id', '=', 'v.source_id')
+            ->groupBy('s.id', 's.code', 's.title', 's.short_name', 's.rank')->orderBy('s.rank')->orderBy('s.id')
+            ->get(['s.id', 's.code', 's.title', 's.short_name', DB::raw('count(*) as n')]);
+        $mentions = collect();
+        $more = [];
+        foreach ($counts as $c) {
+            $label = $c->short_name ?: $c->title;
+            $mentions[$label] = self::of($record, $per, 0, (int) $c->id)->flatten(1);
+            if ($c->n > $per && $all) {
+                $more[$label] = ['total' => (int) $c->n, 'url' => $all($c->code)];
+            }
+        }
+
+        return [$mentions, $more];
+    }
+
+    /** The record's links that stand, of one source when given */
+    private static function links(Model $record, ?int $sourceId = null): \Illuminate\Database\Query\Builder
     {
         return DB::table('source_page_links as l')
-            ->where('l.target_type', $record::class)->where('l.target_id', $record->getKey())->whereNull('l.rejected_at');
+            ->where('l.target_type', $record::class)->where('l.target_id', $record->getKey())->whereNull('l.rejected_at')
+            ->when($sourceId, fn ($q) => $q->whereIn('l.source_page_id', DB::table('source_pages as sp')->join('source_volumes as sv', 'sv.id', '=', 'sp.source_volume_id')
+                ->where('sv.source_id', $sourceId)->select('sp.id')));
     }
 
     /**

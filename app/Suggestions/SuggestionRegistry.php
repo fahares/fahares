@@ -9,6 +9,7 @@ use App\Models\ManuscriptNote;
 use App\Models\SourceEntry;
 use App\Models\Person;
 use App\Models\Source;
+use App\Models\Subject;
 use App\Models\Work;
 use App\Support\HijriYear;
 use Illuminate\Database\Eloquent\Model;
@@ -44,6 +45,9 @@ class SuggestionRegistry
         'library' => Library::class,
         // a printed source's own page (/sources/{code}): its title, compiler, publisher… (step 14.52)
         'source' => Source::class,
+        // a subject's page and a cataloger's page (step 14.689, backlog item 193)
+        'subject' => Subject::class,
+        'cataloger' => Cataloger::class,
     ];
 
     // note: a research note added to the record, see NoteTypes; feedback: about the site, no record
@@ -275,6 +279,9 @@ class SuggestionRegistry
         if ($field['input'] === 'boolean') {
             return __($current);
         }
+        if (! empty($field['vocab_term'])) {
+            return \App\Support\Vocab::term($current);
+        }
         if (isset($field['bit_label']) && $current === $field['bit_label']) {
             return __($current);
         }
@@ -355,6 +362,8 @@ class SuggestionRegistry
             'person' => self::personFields(),
             'library' => self::libraryFields(),
             'source' => self::sourceFields(),
+            'subject' => self::subjectFields(),
+            'cataloger' => self::catalogerFields(),
             default => [],
         };
     }
@@ -460,7 +469,7 @@ class SuggestionRegistry
      */
     public const STRUCTURE_TYPES = ['manuscript', 'work', 'person', 'library'];
 
-    /** What a relation may point at: a record type, or a cataloger (step 14.58), which takes no suggestions itself. */
+    /** What a relation may point at: a record type, or a cataloger (step 14.58), which has fields of its own since step 14.689. */
     public const TARGETS = ['cataloger' => Cataloger::class];
 
     public static function targetClass(?string $target): ?string
@@ -498,6 +507,7 @@ class SuggestionRegistry
                 'url' => route('people.show', $record),
             ],
             'library' => ['label' => $record->tr('name'), 'sub' => \App\Support\Vocab::term($record->city), 'url' => route('libraries.show', $record)],
+            'subject' => ['label' => $record->tr('name'), 'sub' => $record->parent ? __('زیرشاخۀ :parent', ['parent' => $record->parent->tr('name')]) : null, 'url' => route('subjects.show', $record)],
             'source' => ['label' => $record->title, 'sub' => implode(' · ', array_filter([isset(Source::KIND_LABELS[$record->kind]) ? __(Source::KIND_LABELS[$record->kind]) : null, $record->compiler])), 'url' => $record->code ? route('sources.show', $record->code) : route('sources.index')],
             default => ['label' => '#' . $record->getKey(), 'sub' => null, 'url' => null],
         } + ['id' => $record->getKey()];
@@ -512,6 +522,7 @@ class SuggestionRegistry
         'library' => 'کتابخانه',
         'cataloger' => 'فهرست‌نگار',
         'source' => 'منبع',
+        'subject' => 'موضوع',
     ];
 
     /** Kept in Persian (it is stored and compared); a public page prints it through __ */
@@ -1143,6 +1154,10 @@ class SuggestionRegistry
         if (! empty($field['links'])) {
             return \App\Support\ExternalLinks::toLines($record);
         }
+        // a cataloger's sources, one to a line with a link after «|», as the panel's form writes them (step 14.689)
+        if (! empty($field['cataloger_sources'])) {
+            return \App\Http\Controllers\Admin\CatalogerController::sourcesText(self::metaList($record, 'sources')) ?: null;
+        }
         if (isset($field['child'])) {
             // a part's pages are two numbers, read as one range (step 14.689)
             if ($field['child']['column'] === 'pages') {
@@ -1352,10 +1367,11 @@ class SuggestionRegistry
         // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
-            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true],
+            // a city and a country are vocabulary words: a page of another language shows and takes them in its own (Vocab::word)
+            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true, 'vocab_term' => true],
             // the other names the library is known by, one to a line (step 14.689)
             'aliases' => ['label' => 'نام‌های دیگر کتابخانه', 'input' => 'list'],
-            'country' => ['label' => 'کشور', 'input' => 'text'],
+            'country' => ['label' => 'کشور', 'input' => 'text', 'vocab_term' => true],
             'description' => ['label' => 'معرفی کتابخانه', 'input' => 'textarea'],
             // its website and digital copies, one to a line as «label: url» (step 14.689, ExternalLinks::fromLines)
             'links' => ['label' => 'پیوندهای کتابخانه', 'input' => 'textarea', 'links' => true],
@@ -1377,6 +1393,46 @@ class SuggestionRegistry
             'publication_year' => ['label' => 'سال نشر', 'input' => 'text'],
             'description' => ['label' => 'معرفی منبع', 'input' => 'textarea'],
             'links' => ['label' => 'پیوندهای منبع', 'input' => 'textarea', 'links' => true],
+        ];
+    }
+
+    /**
+     * A subject's own columns (step 14.689, backlog item 193). On a page of another language the name is its form there
+     * (LocalForms); on the Persian page it is the subject's name itself, which the works' wording of their subjects does
+     * not follow (WorkTerms), as with a rename in the panel.
+     */
+    private static function subjectFields(): array
+    {
+        // @i18n label
+        return [
+            'name' => ['label' => 'نام موضوع', 'input' => 'text', 'required' => true],
+            'description' => ['label' => 'توضیح موضوع', 'input' => 'textarea'],
+        ];
+    }
+
+    /**
+     * A cataloger's page (step 14.689, backlog item 193): the columns and the profile in metadata that the panel's form
+     * edits (Admin\CatalogerController), but the picture and the link to a person.
+     */
+    private static function catalogerFields(): array
+    {
+        // @i18n label
+        return [
+            'name' => ['label' => 'نام فهرست‌نگار', 'input' => 'text', 'required' => true],
+            'birth_year_solar' => ['label' => 'سال تولد (شمسی)', 'input' => 'integer', 'min' => 1, 'max' => 1500],
+            'death_year_solar' => ['label' => 'سال وفات (شمسی)', 'input' => 'integer', 'min' => 1, 'max' => 1500],
+            'birth_year_hijri' => ['label' => 'سال تولد (قمری)', 'input' => 'integer', 'min' => 1, 'max' => HijriYear::MAX],
+            'death_year_hijri' => ['label' => 'سال وفات (قمری)', 'input' => 'integer', 'min' => 1, 'max' => HijriYear::MAX],
+            // keys of metadata (CatalogerController::TEXT_META)
+            'specialty' => ['label' => 'تخصص', 'input' => 'text', 'json_key' => ['metadata', 'specialty']],
+            'birth_place' => ['label' => 'زادگاه', 'input' => 'text', 'json_key' => ['metadata', 'birth_place']],
+            'death_place' => ['label' => 'محل درگذشت', 'input' => 'text', 'json_key' => ['metadata', 'death_place']],
+            'resting_place' => ['label' => 'آرامگاه', 'input' => 'text', 'json_key' => ['metadata', 'resting_place']],
+            'bio' => ['label' => 'زندگی‌نامه و کارنامه', 'input' => 'textarea'],
+            'sources' => ['label' => 'منابع زندگی‌نامه (هر منبع در یک سطر؛ پیوند پس از «|»)', 'input' => 'list', 'meta_key' => 'sources', 'cataloger_sources' => true],
+            'institutions' => ['label' => 'نهادهای محل خدمت', 'input' => 'list', 'meta_key' => 'institutions'],
+            'major_catalogs' => ['label' => 'فهرست‌های شاخص', 'input' => 'list', 'meta_key' => 'major_catalogs'],
+            'links' => ['label' => 'پیوندهای فهرست‌نگار', 'input' => 'textarea', 'links' => true],
         ];
     }
 }

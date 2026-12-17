@@ -23,6 +23,9 @@ use Illuminate\Support\Facades\DB;
  */
 class PrintedPage
 {
+    /** The kind of source_page_links that indexes the author lines the page marks (step 14.698). */
+    public const AUTHOR_LINE = 'author-line';
+
     /**
      * @param  Collection<int, SourceItem>  $items  the entries on the page, in their order
      * @param  list<array{item: ?SourceItem, text: string, continued: bool, marks?: list<array{at: int, length: int, url: string, kind: string, title: string}>}>  $blocks
@@ -114,7 +117,8 @@ class PrintedPage
     private static function linked(string $text, int $pageId): string
     {
         $spans = SourceMentions::hasSpans();
-        $links = DB::table('source_page_links')->where('source_page_id', $pageId)->whereNull('rejected_at')
+        // an author line's link is the index of a mark the page makes itself (step 14.698), not drawn again
+        $links = DB::table('source_page_links')->where('source_page_id', $pageId)->whereNull('rejected_at')->where('kind', '!=', self::AUTHOR_LINE)
             ->get(['ordinal', 'kind', 'target_type', 'target_id', ...($spans ? ['offset', 'span'] : [])]);
         if ($links->isEmpty()) {
             return $text;
@@ -189,8 +193,9 @@ class PrintedPage
                 continue;
             }
             $person = $people->first();
-            if (self::names($person, $m[1])) {
-                $authors[$block['item']->id] = ['name' => trim($m[1]), 'url' => route('people.show', $person), 'title' => $person->tr('name')];
+            // «لبعض العلماء المعاصرين للسيد كاظم الرشتي» names him only as another's contemporary (step 14.698)
+            if (! preg_match('/^\s*ل?بعض(?![\p{L}\p{M}])/u', $m[1]) && self::names($person, $m[1])) {
+                $authors[$block['item']->id] = ['name' => trim($m[1]), 'url' => route('people.show', $person), 'title' => $person->tr('name'), 'id' => $person->id];
             }
         }
 
@@ -220,7 +225,10 @@ class PrintedPage
         foreach (array_slice($lines, 1, 4, true) as $i => $line) {
             if (preg_match('/^(?:از\s*:?|مؤلف\s*:|مولف\s*:)\s*/u', $line, $m) && mb_strlen($line) > mb_strlen($m[0])) {
                 $from = mb_strlen($m[0]);
-            } elseif ($i === 1 && preg_match('/^[^،\d۰-۹(]{2,40}\s*،\s*[^،\d۰-۹(]{2,60}،/u', $line)) {
+            } elseif ($i === 1 && preg_match('/^([^،\d۰-۹(]{2,40})\s*،\s*[^،\d۰-۹(]{2,60}،/u', $line, $n)
+                // a nisba of three words at most and no word of a sentence («اصل آن از ارشميدس ميباشد، و …», step 14.698)
+                && count(preg_split('/\s+/u', trim($n[1]))) <= 3
+                && ! preg_match('/(?<![\p{L}\p{M}])(?:از|در|که|آن|این|را|است|ميباشد|میباشد|می‌باشد|و|با|به|بر)(?![\p{L}\p{M}])/u', $n[1])) {
                 $from = 0;
             } else {
                 continue;
@@ -268,6 +276,70 @@ class PrintedPage
 
             return count($words) >= 2 && count($strong) >= 2 && collect($words)->reject(fn ($w) => $w === 'بن')->every($has);
         });
+    }
+
+    /**
+     * The author lines of a page whose text is one block of entries the site keeps as source entries (a catalogue, Fankha:
+     * no source items, not a bibliography with footnotes), read straight from its stored text by marks(), without the
+     * citations and copies a shown page reads (step 14.698: find() takes about 0.3 s a Fankha page); null for any other
+     * page, which goes through find() and authorLines().
+     *
+     * @return list<array{offset: int, span: string, person: int}>|null
+     */
+    public static function authorLinesOf(Source $source, SourceVolume $volume, int $page, string $raw): ?array
+    {
+        if ($source->kind === Source::KIND_BIBLIOGRAPHY || ! self::hasPageTexts($volume) || str_contains($raw, "\u{E020}")
+            || SourceItem::where('source_volume_id', $volume->id)->where('page_start', '<=', $page)->where('page_end', '>=', $page)->exists()) {
+            return null;
+        }
+        $found = [];
+        foreach (self::marks($raw, $source, $volume, $page, $carried, false) as $mark) {
+            if ($mark['kind'] === 'person' && ! empty($mark['person'])) {
+                $found[] = ['offset' => $mark['at'], 'span' => mb_substr($raw, $mark['at'], $mark['length']), 'person' => (int) $mark['person']];
+            }
+        }
+
+        return $found;
+    }
+
+    /**
+     * The author lines the page links (step 14.698), where they stand in the page's text as stored: a work's author line
+     * in a catalogue or in Fankha (marks()), and al-Dhari'a's author mark (authors()). For the person's page, which lists
+     * where the sources name him; source_page_links keeps them under the kind AUTHOR_LINE.
+     *
+     * @param  Collection<int, Collection<int, SourceEntry>>  $works  as authors() takes them
+     * @return list<array{offset: int, span: string, person: int}>
+     */
+    public function authorLines(string $raw, Collection $works): array
+    {
+        $found = [];
+        foreach ($this->blocks as $block) {
+            foreach ($block['marks'] ?? [] as $mark) {
+                if ($mark['kind'] !== 'person' || empty($mark['person'])) {
+                    continue;
+                }
+                // the block's text holds the page's own links as marks: where the line stands in the text without them
+                $offset = mb_strlen(PageMarks::strip(mb_substr($block['text'], 0, $mark['at'])));
+                $span = PageMarks::strip(mb_substr($block['text'], $mark['at'], $mark['length']));
+                if ($span !== '' && mb_substr($raw, $offset, mb_strlen($span)) === $span) {
+                    $found[] = ['offset' => $offset, 'span' => $span, 'person' => (int) $mark['person']];
+                }
+            }
+        }
+        $from = 0;
+        foreach ($this->authors($works) as $author) {
+            $at = mb_strpos($raw, "\u{E020}SB\u{E021}" . $author['name'], $from);
+            if ($at === false) {
+                $at = mb_strpos($raw, "\u{E021}" . $author['name'], $from);
+            }
+            if ($at !== false) {
+                $offset = mb_strpos($raw, $author['name'], $at);
+                $found[] = ['offset' => $offset, 'span' => $author['name'], 'person' => (int) $author['id']];
+                $from = $offset + 1;
+            }
+        }
+
+        return $found;
     }
 
     /** Whether the page is printed in two columns (config/catalogs.php: Fankha). */
@@ -689,7 +761,7 @@ class PrintedPage
      * قمری»), which opens with the author's name as the site has it, or a catalogue copy's «از: …» line that names its
      * work's one author, links the person. A line is marked to its end, once.
      */
-    private static function marks(string $text, Source $source, SourceVolume $volume, int $page, ?int &$carried = null): array
+    private static function marks(string $text, Source $source, SourceVolume $volume, int $page, ?int &$carried = null, bool $citations = true): array
     {
         // an entry is read from its first page on; a catalogue's entries are short, so a few pages back is enough, but
         // a copy may stand far after its work's heading (Golpaygani prints a work's copies one after another, step 14.206)
@@ -730,7 +802,7 @@ class PrintedPage
                 $people = $e->citable->work ? collect([$e->citable->work->author, ...($e->citable->work->authors ?? [])])->filter()->unique('id') : collect();
                 if ($people->count() === 1 && ($found = self::authorSpan((string) $e->entry_text, $people->first()))) {
                     $wanted[] = [$found[0], route('people.show', $people->first()), 'person', $people->first()->tr('name'), $e->id,
-                        'work' => $e->citable->work_id, 'span' => [$found[1], $found[2]]];
+                        'work' => $e->citable->work_id, 'span' => [$found[1], $found[2]], 'person' => $people->first()->id];
                 }
             } else {
                 $wanted[] = [$first($e->entry_text), route('works.show', $e->citable), 'work', $e->citable->primary_title ?? $first($e->entry_text), 'work' => $e->citable->id];
@@ -740,7 +812,7 @@ class PrintedPage
                     $line = $person->name ? collect($lines)->first(fn ($l) => str_starts_with($l, $person->name)) : null;
                     if ($line) {
                         // the same author's line under another work is that work's: claimed once for each
-                        $wanted[] = [$line, route('people.show', $person), 'person', $person->tr('name'), $e->id, 'work' => $e->citable->id];
+                        $wanted[] = [$line, route('people.show', $person), 'person', $person->tr('name'), $e->id, 'work' => $e->citable->id, 'person' => $person->id];
                     }
                 }
             }
@@ -777,7 +849,7 @@ class PrintedPage
                 }
                 $at += $offset;
             }
-            $marks[] = ['at' => $at, 'length' => $length, 'url' => $url, 'kind' => $kind, 'title' => $title, 'work' => $w['work'] ?? null];
+            $marks[] = ['at' => $at, 'length' => $length, 'url' => $url, 'kind' => $kind, 'title' => $title, 'work' => $w['work'] ?? null, 'person' => $w['person'] ?? null];
         }
         usort($marks, fn ($a, $b) => $a['at'] <=> $b['at']);
 
@@ -789,7 +861,7 @@ class PrintedPage
             }
         }
 
-        return self::citations($text, $kept, $entries);
+        return $citations ? self::citations($text, $kept, $entries) : $kept;
     }
 
     /**

@@ -23,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // route() gives addresses in the language of the page being built (backlog item 138)
         $this->app->extend('url', fn ($url) => \App\Routing\LocalizedUrlGenerator::from($url));
+        // The site's mailbox of letters to its address (step 14.697)
+        $this->app->bind(\App\Messaging\Inbox\Mailbox::class, fn () => new \App\Messaging\Inbox\ImapMailbox((array) config('notifications.inbox')));
     }
 
     /**
@@ -87,7 +89,8 @@ class AppServiceProvider extends ServiceProvider
             ->salutation(\App\Models\SiteSetting::text('mail.salutation')));
 
         // Record pages share the readings of their fields so the per-field badges and the readings list can show them
-        $records = ['manuscripts.show' => 'manuscript', 'works.show' => 'work', 'people.show' => 'person', 'libraries.show' => 'library', 'sources.show' => 'source'];
+        $records = ['manuscripts.show' => 'manuscript', 'works.show' => 'work', 'people.show' => 'person', 'libraries.show' => 'library', 'sources.show' => 'source',
+            'subjects.show' => 'subject', 'catalogers.show' => 'cataloger'];
         View::composer(array_keys($records), function ($view) use ($records) {
             $record = $view->getData()[$records[$view->name()]] ?? null;
             View::share('suggestionReadings', $record ? SuggestionReadings::for($record) : collect());

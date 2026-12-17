@@ -24,6 +24,9 @@ Schedule::command('queue:work --stop-when-empty --tries=3 --max-time=50')
     ->withoutOverlapping(5);
 Schedule::command('queue:prune-failed --hours=720')->daily();
 
+// Letters of signed-up users to the site's email address, filed as messages to the staff (step 14.697)
+Schedule::command('messages:fetch-inbox')->everyMinute()->withoutOverlapping(5)->when(fn () => (bool) config('notifications.inbox.host'));
+
 // How far the copies stand on their libraries' own printed catalogues (item 147, step 14.256): the report the insights
 // page and the library pages read from the cache. It reads all copies and their first-hand entries (some 25 s), so
 // once a night, after the day's `sources:read-copy-lines` runs and before the insights build

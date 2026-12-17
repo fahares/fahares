@@ -185,10 +185,51 @@ class Conversations
                 route('admin.suggestions.show', $thread->field_suggestion_id), 'مشاهده');
             self::notifyStaff($thread, 'suggestion.replied', $notice->forMessage($message));
         } else {
-            $notice = new ThreadNotice($thread, 'message.replied', 'پاسخ ' . $user->name . ' به پیام «' . Str::limit($thread->subject, 60) . '»',
+            // A letter of a thread the user opened by email is still a letter to the site's address
+            $type = $thread->kind === MessageThread::KIND_EMAIL ? 'message.received' : 'message.replied';
+            $notice = new ThreadNotice($thread, $type, 'پاسخ ' . $user->name . ' به پیام «' . Str::limit($thread->subject, 60) . '»',
                 ['پاسخ: ' . Str::limit($body, 1000)], route('admin.messages.show', $thread), 'مشاهده');
-            self::notifyStaff($thread, 'message.replied', $notice->forMessage($message));
+            self::notifyStaff($thread, $type, $notice->forMessage($message));
         }
+
+        return $message;
+    }
+
+    /**
+     * A letter a signed-up user sent by email to the site's address (step 14.697): a new thread of kind "email" on the
+     * admins' message pages, or the next letter of the open thread of the user's that it answers. Those who hold
+     * users.message are told; the user is not, since the letter is their own. The token is the letter's Message-ID,
+     * so a letter fetched twice is filed once.
+     */
+    public static function fromEmail(User $user, string $subject, string $body, string $token, ?MessageThread $thread = null): Message
+    {
+        if ($thread) {
+            return self::userReply($thread, $body, 'email', $token);
+        }
+
+        return self::once($token, fn () => self::doFromEmail($user, $subject, $body, $token), fn (Message $m) => $m);
+    }
+
+    private static function doFromEmail(User $user, string $subject, string $body, string $token): Message
+    {
+        $message = null;
+        $thread = DB::transaction(function () use ($user, $subject, $body, $token, &$message) {
+            $thread = MessageThread::create([
+                'kind' => MessageThread::KIND_EMAIL,
+                'user_id' => $user->id,
+                'subject' => $subject,
+                'reply_token' => self::token(),
+                'user_read_at' => now(),
+            ]);
+            $message = self::write($thread, $user, $body, false, 'email', $token);
+            self::log(null, $user, 'email_letter', $thread);
+
+            return $thread;
+        });
+
+        $notice = new ThreadNotice($thread, 'message.received', 'نامۀ ' . $user->name . ' به ' . config('notifications.inbox.address') . ': «' . Str::limit($thread->subject, 60) . '»',
+            ['نامه: ' . Str::limit($body, 1000)], route('admin.messages.show', $thread), 'مشاهده و پاسخ');
+        NotificationPreferences::broadcast('message.received', $notice->forMessage($message));
 
         return $message;
     }

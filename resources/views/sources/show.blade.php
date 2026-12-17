@@ -9,14 +9,14 @@
     $about = array_filter([$source->compiler, $source->publisher, $source->edition_label]);
     // «سید احمد حسینی اشکوری؛ زیر نظر سید محمود مرعشی», each name linking the cataloger
     $catalogers = function ($volume) {
-        $link = fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->display_name ?? $c->name) . '</a>';
+        $link = fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->tr('name')) . '</a>';
         $by = $volume->catalogers->where('pivot.role', '!=', 'supervisor')->map($link)->implode('، ');
         $over = $volume->catalogers->where('pivot.role', 'supervisor')->map($link)->implode('، ');
 
         return new \Illuminate\Support\HtmlString(implode('؛ ', array_filter([$by, $over ? __('زیر نظر :names', ['names' => $over]) : null])));
     };
     // the people of a volume with parts, all its editors (step 13.150)
-    $editors = fn ($volume) => new \Illuminate\Support\HtmlString($volume->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->display_name ?? $c->name) . '</a>')->implode('، '));
+    $editors = fn ($volume) => new \Illuminate\Support\HtmlString($volume->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->tr('name')) . '</a>')->implode('، '));
 @endphp
 
 @section('title', __(':title | منابع و مراجع فهارس', ['title' => $source->title]))
@@ -49,7 +49,7 @@
                     <span class="inline-flex items-center gap-1" @unless($value) x-show="$store.suggest.on" x-cloak @endunless>
                         {{-- the maker a cataloger, their page (step 14.478, item 41) --}}
                         @if($value && $field === 'compiler' && $source->catalogers->isNotEmpty())
-                            @if($source->catalogers->count() === 1)<a href="{{ route('catalogers.show', $source->catalogers->first()) }}" class="text-ink hover:text-cinnabar" data-source-cataloger>{{ Num::digits($value) }}</a>@else{!! $source->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar" data-source-cataloger>' . e($c->display_name ?? $c->name) . '</a>')->implode('، ') !!}@endif
+                            @if($source->catalogers->count() === 1)<a href="{{ route('catalogers.show', $source->catalogers->first()) }}" class="text-ink hover:text-cinnabar" data-source-cataloger>{{ trim($value) === $source->catalogers->first()->name ? $source->catalogers->first()->tr('name') : Num::digits($value) }}</a>@else{!! $source->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar" data-source-cataloger>' . e($c->tr('name')) . '</a>')->implode('، ') !!}@endif
                         @elseif($value){{ Num::digits($value) }}@else<span class="text-muted/70">{{ __(':label: ثبت نشده', ['label' => $label]) }}</span>@endif
                         <x-suggest.field :name="$field" />
                     </span>
@@ -314,6 +314,8 @@
     <x-suggest.readings />
     <x-suggest.notes type="source" />
     <x-suggest.contribute type="source" />
+    <!-- CORRECTION HISTORY: approved suggestions that changed this source, as on the other record pages (step 14.689) -->
+    <x-record-history :record="$source" />
     <x-suggest.desk type="source" :record="$source" />
 </div>
 @endsection

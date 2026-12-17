@@ -43,13 +43,13 @@
                     <div class="w-full max-w-[180px] aspect-[4/5] rounded-t-full rounded-b-sm border border-gold p-1 bg-surface">
                         <div class="w-full h-full rounded-t-full rounded-b-[2px] overflow-hidden bg-paper grid place-items-center">
                             @if($cat->avatar_url)
-                                <img src="{{ $cat->avatar_url }}" alt="{{ $cat->name }}" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
+                                <img src="{{ $cat->avatar_url }}" alt="{{ $cat->tr('name') }}" loading="lazy" class="w-full h-full object-cover sepia-[.85] contrast-[1.05] group-hover:sepia-0 transition duration-500 motion-reduce:transition-none">
                             @else
                                 <x-ui.no-picture />
                             @endif
                         </div>
                     </div>
-                    <span class="text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition">{{ $cat->display_name }}</span>
+                    <span class="text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition">{{ $cat->tr('name') }}</span>
                     @if($cat->life_years_text)<span class="text-[11px] text-muted leading-tight">{{ Num::digits($cat->life_years_text) }}</span>@endif
                     <span class="text-[11px] text-muted tabular-nums">{{ Num::num($cat->manuscripts_count) }} {{ __('نسخه') }} · {{ Num::num($cat->volumes_count) }} {{ __('مجلد') }}</span>
                 </a>

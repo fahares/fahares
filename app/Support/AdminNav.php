@@ -56,7 +56,7 @@ class AdminNav
             ['title' => 'سامانه', 'items' => [
                 ['label' => 'کاربران', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'can' => 'users.manage'],
                 ['label' => 'پیام به کاربران', 'route' => 'admin.messages.index', 'active' => 'admin.messages.*', 'can' => 'users.message',
-                    'count' => fn () => \App\Models\MessageThread::where('kind', 'direct')->unreadByStaff()->count()],
+                    'count' => fn () => \App\Models\MessageThread::whereIn('kind', \App\Models\MessageThread::ADMIN_KINDS)->unreadByStaff()->count()],
                 ['label' => 'ماتریس دسترسی', 'route' => 'admin.roles.index', 'active' => 'admin.roles.*', 'can' => 'roles.manage'],
                 ['label' => 'فعالیت کاربران', 'route' => 'admin.activity.index', 'active' => 'admin.activity.*', 'can' => 'audit.view'],
                 ['label' => 'لاگ ممیزی', 'route' => 'admin.audit-logs.index', 'active' => 'admin.audit-logs.*', 'can' => 'audit.view'],

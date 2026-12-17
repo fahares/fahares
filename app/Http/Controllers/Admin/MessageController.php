@@ -13,7 +13,8 @@ use Illuminate\Http\Request;
 
 /**
  * The admin's direct messages to users (backlog item 91), behind users.message: the threads and their answers,
- * writing to one user from a ready-made template, and editing the templates. Questions on suggestions live
+ * the letters users sent to the site's email address (kind "email", step 14.697), writing to one user from a
+ * ready-made template, and editing the templates. Questions on suggestions live
  * on the suggestion's own page of the review desk.
  */
 class MessageController extends Controller
@@ -21,9 +22,10 @@ class MessageController extends Controller
     public function index(Request $request)
     {
         $filter = $request->query('filter');
-        $threads = MessageThread::where('kind', MessageThread::KIND_DIRECT)
+        $threads = MessageThread::whereIn('kind', MessageThread::ADMIN_KINDS)
             ->with(['user', 'starter', 'messages'])
             ->when($filter === 'reported', fn ($q) => $q->whereNotNull('reported_at'))
+            ->when($filter === 'email', fn ($q) => $q->where('kind', MessageThread::KIND_EMAIL))
             ->orderByDesc('last_message_at')->paginate(25)->withQueryString();
 
         return view('admin.messages.index', compact('threads', 'filter'));
@@ -31,7 +33,7 @@ class MessageController extends Controller
 
     public function show(MessageThread $thread)
     {
-        abort_unless($thread->kind === MessageThread::KIND_DIRECT, 404);
+        abort_unless(in_array($thread->kind, MessageThread::ADMIN_KINDS, true), 404);
         $thread->load(['user', 'messages.author']);
         $thread->update(['staff_read_at' => now()]);
 
@@ -68,7 +70,7 @@ class MessageController extends Controller
 
     public function reply(Request $request, MessageThread $thread)
     {
-        abort_unless($thread->kind === MessageThread::KIND_DIRECT && ! $thread->closed, 404);
+        abort_unless(in_array($thread->kind, MessageThread::ADMIN_KINDS, true) && ! $thread->closed, 404);
         $validated = $request->validate(['body' => 'required|string|max:' . Message::MAX_LENGTH, 'client_token' => 'nullable|string|max:80']);
         Conversations::staffWrite($thread, $request->user(), $validated['body'], $validated['client_token'] ?? null);
 
@@ -92,7 +94,7 @@ class MessageController extends Controller
     /** Closed, the user can read it but not answer; opened again the same way */
     public function toggle(MessageThread $thread)
     {
-        abort_unless($thread->kind === MessageThread::KIND_DIRECT, 404);
+        abort_unless(in_array($thread->kind, MessageThread::ADMIN_KINDS, true), 404);
         $thread->update(['closed' => ! $thread->closed]);
 
         return back()->with('success', $thread->closed ? 'گفت‌وگو بسته شد.' : 'گفت‌وگو دوباره باز شد.');
