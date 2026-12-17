@@ -35,6 +35,13 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // The nightly Arabic translation of long texts (`mt:translate`, step 14.709); without a key it does nothing
+    'anthropic' => [
+        'key' => env('ANTHROPIC_API_KEY'),
+        // the most texts one run translates; the rest wait for the next night
+        'mt_limit' => (int) env('MT_TRANSLATE_LIMIT', 200),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

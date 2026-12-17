@@ -43,6 +43,17 @@ class SystemNotices
         ));
     }
 
+    /** `mt:translate` (step 14.709) stopped at its cap with this many texts still waiting; told once per run */
+    public static function machineTranslationBacklog(int $left, int $limit): void
+    {
+        NotificationPreferences::broadcast('system.mt_backlog', new Notice(
+            'system.mt_backlog',
+            'ترجمۀ ماشینی عربی: متن‌های مانده',
+            ["امشب فقط {$limit} متن ترجمه شد؛ {$left} متن دیگر برای شب‌های بعد مانده است."],
+            route('admin.dashboard'),
+        ));
+    }
+
     /** Whether the search index alerted and has been healthy since: then tells the admins once and starts afresh. */
     public static function checkSearchRecovered(): void
     {

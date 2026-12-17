@@ -53,6 +53,8 @@ export default () => ({
 
     // the names of the value, split as its wording is: «،» for all, and «و» between scripts
     get chosen() {
+        // one word, whatever it holds (a library's city or country, step 14.710)
+        if (this.vocab.single) return (this.text || '').trim() ? [(this.text || '').trim()] : [];
         const split = this.vocab.separator.trim() === 'و' ? /\s+و\s+|[،,]/ : /[،,/]/;
         return [...new Set((this.text || '').split(split).map((name) => name.trim()).filter(Boolean))];
     },
@@ -102,7 +104,10 @@ export default () => ({
     },
 
     add(name) {
-        if (!this.chosen.includes(name)) {
+        if (this.vocab.single) {
+            this.write([name]);
+            this.open = false;
+        } else if (!this.chosen.includes(name)) {
             this.write([...this.chosen, name]);
         }
         this.query = '';
