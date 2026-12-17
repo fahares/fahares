@@ -197,6 +197,14 @@
                         </template>
                     </select>
                 </template>
+                <!-- several of a few values: the forms of a work (step 14.707) -->
+                <template x-if="field.input === 'choices'">
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                        <template x-for="option in field.options" :key="option">
+                            <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="(value || '').split('، ').includes(option)" @change="value = field.options.filter((o) => o === option ? $event.target.checked : (value || '').split('، ').includes(o)).join('، ')" class="text-emerald"> <span x-text="field.optionLabels?.[option] || option"></span></label>
+                        </template>
+                    </div>
+                </template>
                 <template x-if="field.input === 'boolean'">
                     <div class="flex gap-5 pt-1">
                         <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="بله" x-model="value" class="text-emerald-600"> {{ __('بله') }}</label>
@@ -636,6 +644,14 @@
                             </select>
                         </template>
 
+                        <!-- Several of a few values, by their labels: the forms of a work (step 14.707) -->
+                        <template x-if="mode === 'field' && field.input === 'choices'">
+                            <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                                <template x-for="option in field.options" :key="option">
+                                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="(value || '').split('، ').includes(option)" @change="value = field.options.filter((o) => o === option ? $event.target.checked : (value || '').split('، ').includes(o)).join('، ')" class="text-cinnabar"> <span x-text="field.optionLabels?.[option] || option"></span></label>
+                                </template>
+                            </div>
+                        </template>
                         <template x-if="mode === 'field' && field.input === 'boolean'">
                             <div class="flex gap-5 pt-1">
                                 <label class="inline-flex items-center gap-1.5 font-bold"><input type="radio" value="بله" x-model="value" class="text-cinnabar"> {{ __('بله') }}</label>

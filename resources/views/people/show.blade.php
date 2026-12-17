@@ -315,7 +315,7 @@
                     <x-slot:actions><x-list-stats.button param="author" :id="$person->id" /></x-slot:actions>
                     <x-list-stats.summary param="author" :id="$person->id" />
                     @if($authoredWorks->total() > 1)
-                        <x-search.list-tools :params="['type' => 'works', 'author_id' => $person->id]" placeholder="{{ __('عنوان در آثار این پدیدآور…') }}" plural="{{ __('آثار') }}" />
+                        <x-search.list-tools :params="['type' => 'works', 'author_id' => $person->id]" :total="$authoredWorks->total()" placeholder="{{ __('عنوان در آثار این پدیدآور…') }}" plural="{{ __('آثار') }}" />
                     @endif
                     <ul class="divide-y divide-line border-y border-line">
                         @foreach($authoredWorks as $work)
@@ -355,7 +355,7 @@
                     <x-slot:actions><x-list-stats.button param="scribe" :id="$person->id" /></x-slot:actions>
                     <x-list-stats.summary param="scribe" :id="$person->id" />
                     @if($scribedManuscripts->total() > 1)
-                        <x-search.list-tools :params="['type' => 'manuscripts', 'scribe_id' => $person->id]" placeholder="{{ __('عنوان یا کتابخانه در نسخه‌های این کاتب…') }}" />
+                        <x-search.list-tools :params="['type' => 'manuscripts', 'scribe_id' => $person->id]" :total="$scribedManuscripts->total()" placeholder="{{ __('عنوان یا کتابخانه در نسخه‌های این کاتب…') }}" />
                     @endif
                     <ul class="divide-y divide-line border-y border-line">
                         @foreach($scribedManuscripts as $ms)

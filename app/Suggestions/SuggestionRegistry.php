@@ -301,6 +301,10 @@ class SuggestionRegistry
                 return implode('، ', [__('ج :n', ['n' => $num($page['volume'])]), $unit, ...$row]);
             }
         }
+        // several of a field's values, each by its label in the page's language (step 14.707)
+        if ($field['input'] === 'choices') {
+            return implode('، ', array_map(fn ($label) => __($label), self::choicesOf($current)));
+        }
 
         return $current;
     }
@@ -430,6 +434,15 @@ class SuggestionRegistry
         // ...or none, when the field may be emptied (a request to empty it sends no value)
         if ($field['input'] === 'choice' && ! in_array($value, $field['options'], true) && ! ($value === '' && self::clearable($field))) {
             throw \Illuminate\Validation\ValidationException::withMessages(['suggested_value' => __('یکی از گزینه‌های فهرست را برگزینید.')]);
+        }
+        // ...or several of them, written by their labels in the list's order (step 14.707)
+        if ($field['input'] === 'choices') {
+            $chosen = self::choicesOf($value);
+            if (array_diff($chosen, $field['options']) || (! $chosen && ! self::clearable($field))) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['suggested_value' => __('یک یا چند گزینه از فهرست را برگزینید.')]);
+            }
+
+            return implode('، ', array_values(array_intersect($field['options'], $chosen)));
         }
         if ($field['input'] !== 'catalog_page' || (! empty($field['can_be_absent']) && $value === self::ABSENT)) {
             return $value;
@@ -603,6 +616,12 @@ class SuggestionRegistry
      * Whether a suggestion may ask for the field to be emptied: a yes/no flag has no empty state, a required field
      * may not be empty, and a copy missing from another source is said with «نیست» instead.
      */
+    /** @return list<string> the values of a «choices» field, written joined by «، » */
+    public static function choicesOf(?string $value): array
+    {
+        return array_values(array_unique(array_filter(array_map('trim', preg_split('/[،,]/u', (string) $value)), fn ($v) => $v !== '')));
+    }
+
     public static function clearable(array $field): bool
     {
         return $field['input'] !== 'boolean' && empty($field['required']) && empty($field['can_be_absent']);
@@ -1178,6 +1197,10 @@ class SuggestionRegistry
         // a value stored as its key is shown by its label (step 14.497)
         if (isset($field['codes'])) {
             $value = $record->{$name};
+            // ...each of several, joined (step 14.707)
+            if (is_array($value)) {
+                return $value ? implode('، ', array_map(fn ($code) => $field['codes'][$code] ?? (string) $code, $value)) : null;
+            }
 
             return $value === null || $value === '' ? null : ($field['codes'][$value] ?? (string) $value);
         }
@@ -1321,7 +1344,8 @@ class SuggestionRegistry
             'subject_summary' => ['label' => 'موضوع', 'input' => 'text', 'terms' => true, 'vocab' => 'subjects'],
             'language_summary' => ['label' => 'زبان', 'input' => 'text', 'terms' => true, 'vocab' => 'languages'],
             // one of the forms, chosen by its label and stored as its key; «این فیلد خالی شود» takes it away (step 14.497)
-            'work_form' => ['label' => 'قالب', 'input' => 'choice', 'options' => array_values(\App\Support\SearchFilters::WORK_FORMS),
+            // ...or several of them, for a work that is more than one (a treatise half in verse; step 14.707)
+            'work_form' => ['label' => 'قالب', 'input' => 'choices', 'options' => array_values(\App\Support\SearchFilters::WORK_FORMS),
                 'codes' => \App\Support\SearchFilters::WORK_FORMS],
             'dedication' => ['label' => 'اهدا / به درخواست', 'input' => 'text'],
             'description' => ['label' => 'معرفی اثر', 'input' => 'textarea'],

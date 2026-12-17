@@ -37,7 +37,11 @@ class ExportSearchResults implements ShouldQueue
 
     private const MODELS = SearchController::MODELS;
 
-    public function __construct(public int $userId, public array $params, public string $format) {}
+    /**
+     * $params are a search's, or a page list's with «list» (App\Support\PageList, backlog item 202); $limit is the rows
+     * the user's daily quota left when it was queued (App\Support\ExportQuota), null in jobs queued before it.
+     */
+    public function __construct(public int $userId, public array $params, public string $format, public ?int $limit = null) {}
 
     public function handle(): void
     {
@@ -49,14 +53,26 @@ class ExportSearchResults implements ShouldQueue
         // A worker runs many exports: the ids of the field words are looked up afresh for each
         \App\Support\FieldTerms::flush();
 
-        $request = Request::create('/search', 'GET', $this->params);
-        $request->setUserResolver(fn () => $user);
-        ['type' => $type, 'query' => $query, 'ids' => $ids] = app(SearchController::class)->exportIds($request, SearchExport::QUEUED_LIMIT);
+        $limit = min(SearchExport::QUEUED_LIMIT, $this->limit ?? SearchExport::QUEUED_LIMIT);
+        if (isset($this->params['list'])) {
+            $list = \App\Support\PageList::resolve($this->params);
+            if (! $list) {
+                return;
+            }
+            ['type' => $type, 'ids' => $ids] = ['type' => $list['type'], 'ids' => ($list['ids'])($limit)];
+            $query = '';
+            $records = \App\Support\PageList::records($type, $ids);
+        } else {
+            $request = Request::create('/search', 'GET', $this->params);
+            $request->setUserResolver(fn () => $user);
+            ['type' => $type, 'query' => $query, 'ids' => $ids] = app(SearchController::class)->exportIds($request, $limit);
+            $records = $this->records($type, $ids);
+        }
 
         // An unguessable name: the link is the only way to the file
         $file = bin2hex(random_bytes(16)) . '.' . $this->format;
         Storage::disk('public')->makeDirectory(SearchExport::DIRECTORY);
-        SearchExport::write($this->records($type, $ids), $type, $this->format, Storage::disk('public')->path(SearchExport::DIRECTORY . '/' . $file));
+        SearchExport::write($records, $type, $this->format, Storage::disk('public')->path(SearchExport::DIRECTORY . '/' . $file));
 
         $link = URL::temporarySignedRoute('search.export.file', now()->addDays(SearchExport::KEEP_DAYS), ['file' => $file]);
         $user->notify($user->inLanguage(fn () => new Notice('search.export_ready', __('خروجی جست‌وجو آماده است'),

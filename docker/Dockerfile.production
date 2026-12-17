@@ -1,0 +1,44 @@
+# Production image (step 14.705): the official PHP image in place of Nixpacks. Nixpacks 1.41 takes PHP from a fixed
+# Nix package set, so the image stayed on PHP 8.3.15 however often it was rebuilt, and the security releases of
+# 17 Dec 2026 (8.3.38) could not reach it. This image follows the php:8.3-fpm tag: a rebuild takes the latest 8.3
+# patch release. The rest is as before: the code in /app, nginx and php-fpm started by docker/start.sh, the same
+# PHP extensions. Since step 14.712 the image has no dev packages (phpunit, faker, mockery…) and PHP reads
+# docker/php/production.ini.
+
+# 1. PHP with the extensions the Nixpacks image had and the app uses
+FROM php:8.3-fpm-bookworm AS php
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        nginx git unzip curl procps \
+        libpng-dev libjpeg62-turbo-dev libwebp-dev libfreetype6-dev \
+        libgmp-dev libicu-dev libzip-dev libxml2-dev \
+    && docker-php-ext-configure gd --with-jpeg --with-webp --with-freetype \
+    && docker-php-ext-install -j"$(nproc)" \
+        bcmath calendar exif gd gettext gmp intl mysqli pdo_mysql pcntl soap sockets zip opcache \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+# 2. Composer packages (before the assets: Tailwind reads the pagination views in vendor/)
+FROM php AS vendor
+WORKDIR /app
+COPY . .
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts \
+    && composer run-script post-autoload-dump --no-interaction
+
+# 3. Front-end assets
+FROM node:22-bookworm-slim AS assets
+WORKDIR /app
+COPY --from=vendor /app /app
+# node_modules is needed only for the build, not in the image that runs
+RUN npm ci && npm run build && rm -rf node_modules
+
+# 4. The image that runs
+FROM php
+WORKDIR /app
+COPY docker/php/production.ini /usr/local/etc/php/conf.d/zz-production.ini
+COPY --from=assets /app /app
+RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && chmod -R ugo+rw storage bootstrap/cache
+ENV PORT=80
+EXPOSE 80
+CMD ["bash", "/app/docker/start.sh"]

@@ -199,7 +199,15 @@
                             </template>
                         </select>
                     </template>
-                    <template x-if="!field || !['catalog_page', 'boolean', 'person', 'choice'].includes(field.input)">
+                    <template x-if="field && field.input === 'choices'">
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                            <input type="hidden" name="suggested_value" :value="value">
+                            <template x-for="option in field.options" :key="option">
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="(value || '').split('، ').includes(option)" @change="value = field.options.filter((o) => o === option ? $event.target.checked : (value || '').split('، ').includes(o)).join('، ')" class="accent-cinnabar"> <span x-text="option"></span></label>
+                            </template>
+                        </div>
+                    </template>
+                    <template x-if="!field || !['catalog_page', 'boolean', 'person', 'choice', 'choices'].includes(field.input)">
                         <textarea name="suggested_value" rows="3" x-model="value" class="{{ $input }}"></textarea>
                     </template>
                 </div>
