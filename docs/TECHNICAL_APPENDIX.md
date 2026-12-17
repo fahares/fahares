@@ -18928,7 +18928,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `volume_{id}_title|year` و `part_{id}_title|pages` (`sourceChildField`، کلید `child`). صفحه‌های بخش `page_first`/`page_last` است که از «۱۲–۴۰» خوانده می‌شود. لاگ `source_child` است. بخش‌ها فقط پس از مهاجرت جدولشان خوانده می‌شوند (`CatalogVolumePart::ready`).
 - **دستۀ چهارم:**
   - فهرست‌نگار بخش: بخش در فهرست جلدهای پیشنهاد `volume_cataloger` با شناسۀ `p{id}` می‌آید (`VolumeCatalogers::parts`). `RelationInput` آن را در `payload.part_id` نگه می‌دارد. `VolumeCatalogers::apply(..., $partIds)` جدول `catalog_volume_part_cataloger` را از راه `VolumeEditor::run` جلدِ همان بخش می‌نویسد. لاگ `volume_people` کلید `parts` هم دارد و `undo` آن را برمی‌گرداند. فرم داور برای `part_ids` چک‌باکس دارد.
-  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است، ولی صفحۀ منبع تاریخچۀ اصلاحات ندارد.
+  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است (صفحۀ منبع تاریخچه را از دنبالۀ پایانی همین گام نشان می‌دهد).
 - **آزمون:** `SuggestEverythingTest`، `SuggestableDataTest`؛ `ContributeChoicesTest` و `ConvertSuggestionTest` رابطه‌های `from_row` و رابطه‌هایی را که سطری لازم دارند در نظر می‌گیرند.
 - **موضوع و فهرست‌نگار:**
   - `SuggestionRegistry::TYPES` نوع `subject` (`Subject`) و `cataloger` (`Cataloger`) را گرفت، با `subjectFields()` و `catalogerFields()`، `describe()` برای موضوع و `TYPE_LABELS['subject']`. فهرست‌نگار از پیش در `TARGETS` و `describe()` بود. رابطه، `STRUCTURE_TYPES` و `QUEUE_RELATIONS` ندارند.
@@ -18938,6 +18938,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - قالب‌ها: `subjects/show` و `catalogers/show` با `x-suggest.toggle`، `x-suggest.centered` برای نام، `x-suggest.field` و `field=` روی بخش‌ها و سطرها، `x-suggest.readings`، `x-suggest.notes`، `x-suggest.contribute`، `x-record-history` و `x-suggest.desk`. `catalogers/show` در `SuggestableDataTest::TEMPLATES` است؛ «بخش‌ها» و «کتاب‌شناسی‌ها و مآخذ» در `WITHOUT` (رکوردهای دیگر).
   - `ExternalLinks::fromLines`: برچسب با `preg_replace(…/u)` پیراسته می‌شود، نه `trim()` با فهرست نویسه‌های چندبایتی.
   - آزمون: `SubjectCatalogerSuggestionTest`؛ `ConvertSuggestionTest` هر دو نوع را در رکوردهایش دارد.
+- **دو دنبالۀ مانده:**
+  - `sources/show.blade.php` پیش از `x-suggest.desk`، `<x-record-history :record="$source" />` گرفت (`#correction-history`، `data-edit-refresh="history"`).
+  - `city` و `country` کتابخانه `vocab_term => true` گرفتند. `SuggestionRegistry::displayCurrent` و `prefill` میز پیشنهاد آن‌ها را با `Vocab::term` نشان می‌دهند. `SuggestionInput::columns` مقدار فرستاده از صفحۀ زبان دیگر را با `Vocab::word()` (جست‌وجوی وارونه در `lang/<locale>/vocab.php`) به واژۀ فارسی برمی‌گرداند. `current_value` همان واژۀ فارسی ذخیره‌شده است.
+  - آزمون: `SuggestEverythingTest::test_on_the_arabic_page_a_librarys_city_and_country_are_shown_and_taken_as_that_page_writes_them`، و بررسی تاریخچه در صفحۀ منبع در آزمون کتابخانه و «چاپی از».
 
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
 

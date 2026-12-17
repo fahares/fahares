@@ -29,6 +29,20 @@ final class Vocab
         return self::words($locale ?? app()->getLocale())[trim($word)] ?? $word;
     }
 
+    /**
+     * The Persian word whose translation in $locale is $term, or null (step 14.689): a suggestion written on a page of
+     * another language names a city or a country as that page shows it, and the record keeps the Persian word.
+     */
+    public static function word(?string $term, ?string $locale = null): ?string
+    {
+        if (blank($term)) {
+            return null;
+        }
+        $found = array_search(trim($term), self::words($locale ?? app()->getLocale()), true);
+
+        return $found === false ? null : (string) $found;
+    }
+
     /** A list written in one string, «نسخ، نستعلیق»: each word of it in the page's language. */
     public static function terms(?string $list, ?string $locale = null): ?string
     {

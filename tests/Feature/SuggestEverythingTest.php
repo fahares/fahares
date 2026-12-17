@@ -485,6 +485,32 @@ class SuggestEverythingTest extends TestCase
         $this->assertSame('قم', $copy->fresh()->city);
     }
 
+    public function test_on_the_arabic_page_a_librarys_city_and_country_are_shown_and_taken_as_that_page_writes_them(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        $library = $this->library(['city' => 'نجف', 'country' => 'عراق']);
+        $page = $this->get('/ar/libraries/' . rawurlencode($library->getRouteKey()))->assertOk()->getContent();
+        // the form starts from the word the Arabic page shows, not the stored Persian one
+        $this->assertStringContainsString('النجف', $page);
+        $this->assertStringContainsString('العراق', $page);
+        $this->assertMatchesRegularExpression("/suggestDesk\\(JSON\\.parse\\('(.*?)'\\)\\)/s", $page);
+        preg_match("/suggestDesk\\(JSON\\.parse\\('(.*?)'\\)\\)/s", $page, $m);
+        $fields = json_decode(json_decode('"' . $m[1] . '"'), true)['fields'];
+        $this->assertSame(['النجف', 'العراق'], [$fields['city']['prefill'], $fields['country']['prefill']]);
+        $this->assertSame('النجف', $fields['city']['current']);
+
+        // a city written in Arabic is stored as its Persian word; one the vocabulary does not know stays as written
+        $this->actingAs($this->member)->postJson('/ar/suggestions', ['type' => 'library', 'id' => $library->id, 'kind' => 'field',
+            'field_name' => 'city', 'suggested_value' => 'كربلاء', 'rationale_citation' => 'مأخذ آزمون'])->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->assertSame('کربلا', $s->suggested_value);
+        $this->assertSame('نجف', $s->current_value);
+        $this->approve($library);
+        $this->assertSame('کربلا', $library->fresh()->city);
+        $this->rollback($library);
+        $this->assertSame('نجف', $library->fresh()->city);
+    }
+
     public function test_the_links_of_a_library_and_a_source_are_a_field_one_to_a_line(): void
     {
         $library = $this->library(['links' => [['kind' => 'portal', 'label' => null, 'url' => 'https://lib.example.org/digital']]]);
@@ -572,8 +598,10 @@ class SuggestEverythingTest extends TestCase
         $this->actingAs($this->admin)->post(route('admin.suggestions.approve', FieldSuggestion::latest('id')->first()), ['revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
         $this->assertSame($original->id, $source->fresh()->edition_of_id);
         $this->get(route('sources.show', $source->code))->assertSee('چاپ نخست آزمون');
-        // the source page has no history of its own; the sentence is made all the same
+        // the source page shows its correction history, as the other record pages do
         $this->assertStringContainsString('این منبع یکی از چاپ‌های «', json_encode(\App\Suggestions\Contributions::forRecord($source->fresh()), JSON_UNESCAPED_UNICODE));
+        $this->get(route('sources.show', $source->code))->assertSee('id="correction-history"', false)
+            ->assertSee('این منبع یکی از چاپ‌های', false)->assertSee('data-edit-refresh="history"', false);
 
         // with no source picked, the link is emptied
         $send('edition_of_is', null)->assertOk();
