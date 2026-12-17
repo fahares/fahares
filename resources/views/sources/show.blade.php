@@ -140,7 +140,7 @@
                         <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
                         <x-suggest.field :name="'part_' . $part->id . '_title'" />
                         @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif <x-suggest.field :name="'part_' . $part->id . '_pages'" x-show="$store.suggest.on" x-cloak />
-                        @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }}@endif
+                        @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }} <x-suggest.cataloger :part="$part->id" class="ms-1" />@else<x-suggest.cataloger :part="$part->id" class="ms-1" x-show="$store.suggest.on" x-cloak />@endif
                         @if($part->manuscripts_count)· {{ Num::num($part->manuscripts_count) }} {{ __('نسخه') }}@endif
                     </li>
                 @endforeach
@@ -188,7 +188,7 @@
                                     <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
                                     <x-suggest.field :name="'part_' . $part->id . '_title'" />
                                     @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif <x-suggest.field :name="'part_' . $part->id . '_pages'" x-show="$store.suggest.on" x-cloak />
-                                    @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }}@endif
+                                    @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }} <x-suggest.cataloger :part="$part->id" class="ms-1" />@else<x-suggest.cataloger :part="$part->id" class="ms-1" x-show="$store.suggest.on" x-cloak />@endif
                                     @if($part->manuscripts_count)· {{ Num::num($part->manuscripts_count) }} {{ __('نسخه') }}@endif
                                 </li>
                             @endforeach

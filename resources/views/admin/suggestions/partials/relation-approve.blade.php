@@ -303,7 +303,11 @@
             $vcInput = 'admin-field w-full';
             $vcVolumes = \App\Suggestions\VolumeCatalogers::volumes($target);
             $vcAsked = $suggestion->payload['volume_id'] ?? null;
-            $vcPicked = array_map('intval', (array) old('volume_ids', $vcAsked ? [$vcAsked] : array_column($vcVolumes, 'id')));
+            // a part of a volume asked about (step 14.689): that part ticked, and no volume
+            $vcPartAsked = $suggestion->payload['part_id'] ?? null;
+            $vcParts = $vcPartAsked ? \App\Suggestions\VolumeCatalogers::parts($target) : [];
+            $vcPicked = array_map('intval', (array) old('volume_ids', $vcAsked ? [$vcAsked] : ($vcPartAsked ? [] : array_column($vcVolumes, 'id'))));
+            $vcPickedParts = array_map('intval', (array) old('part_ids', $vcPartAsked ? [$vcPartAsked] : []));
             $vcChoice = old('cataloger_choice', $relationTarget ? 'target' : 'new');
             $vcRole = old('role', $suggestion->payload['role'] ?? 'cataloger');
             $vcMode = old('mode', ! empty($relation['replace']) ? 'replace' : 'add');
@@ -327,6 +331,16 @@
                         <a href="{{ route('admin.sources.volume', [$target->id, $v['id']]) }}" target="_blank" class="text-cinnabar hover:underline">ویرایشگر جلد ↗</a></span></label>
                 @endforeach
             </div>
+            @if($vcParts)
+                <div class="space-y-1.5 p-3 bg-paper border border-line" data-volume-parts-choice>
+                    <span class="block font-bold text-ink">بخش‌ها:</span>
+                    @foreach($vcParts as $vp)
+                        <label class="flex items-center gap-2"><input type="checkbox" name="part_ids[]" value="{{ $vp['part'] }}" @checked(in_array($vp['part'], $vcPickedParts, true)) class="accent-cinnabar">
+                            <span>{{ $vp['label'] }}@if($vp['part'] === $vcPartAsked) <span class="text-cinnabar">(بخش مورد نظر پیشنهاددهنده)</span>@endif — <span class="text-muted">{{ $vp['people'] ?: 'فهرست‌نگار ثبت نشده' }}</span>
+                            <a href="{{ route('admin.sources.volume', [$target->id, $vp['volume']]) }}" target="_blank" class="text-cinnabar hover:underline">ویرایشگر جلد ↗</a></span></label>
+                    @endforeach
+                </div>
+            @endif
             <div class="space-y-1.5 p-3 bg-paper border border-line">
                 <span class="block font-bold text-ink">فهرست‌نگار:</span>
                 @if($relationTarget)

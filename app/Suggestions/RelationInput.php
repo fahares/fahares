@@ -48,7 +48,12 @@ class RelationInput
             if (! $target && trim($input['role_name'] ?? '') === '') {
                 throw ValidationException::withMessages(['role_name' => __('فهرست‌نگار را از فهرست انتخاب کنید یا نامش را بنویسید.')]);
             }
-            if (! empty($input['volume_id']) && ! VolumeCatalogers::hasVolume($record, (int) $input['volume_id'])) {
+            // a part of a volume is written «p{id}» in the list of volumes (step 14.689)
+            if (preg_match('/^p(\d+)$/', (string) ($input['volume_id'] ?? ''), $pm)) {
+                if (! VolumeCatalogers::hasPart($record, (int) $pm[1])) {
+                    throw ValidationException::withMessages(['volume_id' => __('این بخش از همین منبع نیست.')]);
+                }
+            } elseif (! empty($input['volume_id']) && ! VolumeCatalogers::hasVolume($record, (int) $input['volume_id'])) {
                 throw ValidationException::withMessages(['volume_id' => __('این جلد از همین منبع نیست.')]);
             }
         }
@@ -100,7 +105,8 @@ class RelationInput
             'target_id' => $target?->id,
             'role' => in_array($apply, ['person_role', 'record_relation', 'text_relation', 'volume_cataloger', 'person_period'], true) ? $input['role'] : null,
             'name' => in_array($apply, ['person_role', 'volume_cataloger'], true) ? (trim($input['role_name'] ?? '') ?: null) : null,
-            'volume_id' => $apply === 'volume_cataloger' && ! empty($input['volume_id']) ? (int) $input['volume_id'] : null,
+            'volume_id' => $apply === 'volume_cataloger' && ! empty($input['volume_id']) && ! str_starts_with((string) $input['volume_id'], 'p') ? (int) $input['volume_id'] : null,
+            'part_id' => $apply === 'volume_cataloger' && preg_match('/^p(\d+)$/', (string) ($input['volume_id'] ?? ''), $pm2) ? (int) $pm2[1] : null,
             // The row a removal points at, when it was sent from that row's own button
             'row_id' => in_array($apply, ['person_period_fix', 'remove_text_relation'], true) ? (int) $input['role_row_id'] : (! empty($relation['remove']) && ($record instanceof \App\Models\Work || $record instanceof \App\Models\Manuscript) && ContributorRelations::roleRows($record)->whereKey((int) ($input['role_row_id'] ?? 0))->exists() ? (int) $input['role_row_id'] : null),
             'shelfmark' => $apply === 'relocate' ? (trim($input['shelfmark'] ?? '') ?: null) : null,

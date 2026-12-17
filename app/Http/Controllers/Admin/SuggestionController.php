@@ -1034,8 +1034,10 @@ class SuggestionController extends Controller
     private function approveVolumeCataloger(Request $request, FieldSuggestion $suggestion, array $relation, $record)
     {
         $validated = $request->validate([
-            'volume_ids' => 'required|array|min:1',
+            'volume_ids' => 'required_without:part_ids|array',
             'volume_ids.*' => 'integer',
+            'part_ids' => 'nullable|array',
+            'part_ids.*' => 'integer',
             'cataloger_choice' => 'required|in:target,manual,new',
             'cataloger_id' => 'nullable|integer',
             'cataloger_name' => 'nullable|string|max:255',
@@ -1043,7 +1045,7 @@ class SuggestionController extends Controller
             'mode' => 'required|in:replace,add',
             'public_note' => 'nullable|string|max:2000',
             'admin_notes' => 'nullable|string|max:1000',
-        ], ['volume_ids.required' => 'دست‌کم یک جلد را انتخاب کنید.']);
+        ], ['volume_ids.required_without' => 'دست‌کم یک جلد یا بخش را انتخاب کنید.']);
         if (! $record instanceof \App\Models\Source) {
             return back()->withErrors(['applied_value' => 'این منبع دیگر وجود ندارد.']);
         }
@@ -1056,15 +1058,15 @@ class SuggestionController extends Controller
                     'manual' => \App\Models\Cataloger::find($validated['cataloger_id'] ?? 0) ?? throw new InvalidArgumentException('فهرست‌نگاری با این شناسه پیدا نشد.'),
                     default => $created = \App\Suggestions\VolumeCatalogers::createCataloger((string) ($validated['cataloger_name'] ?? ''), $suggestion->id),
                 };
-                $result = app(\App\Suggestions\VolumeCatalogers::class)->apply($record, $validated['volume_ids'], $cataloger, $validated['role'],
-                    $validated['mode'] === 'replace', $suggestion->id, $created ? ['created_cataloger_id' => $created->id] : []);
+                $result = app(\App\Suggestions\VolumeCatalogers::class)->apply($record, $validated['volume_ids'] ?? [], $cataloger, $validated['role'],
+                    $validated['mode'] === 'replace', $suggestion->id, $created ? ['created_cataloger_id' => $created->id] : [], $validated['part_ids'] ?? []);
 
                 $suggestion->update([
                     'status' => 'approved',
                     'admin_notes' => $validated['admin_notes'] ?? null,
                     'public_note' => trim($validated['public_note'] ?? '') ?: null,
                     'resolution' => ['applied' => true, 'cataloger_id' => $cataloger->id, 'role' => $validated['role'], 'mode' => $validated['mode'],
-                        'volume_ids' => array_keys($result['new'])] + ($created ? ['created_cataloger' => true] : []),
+                        'volume_ids' => array_keys($result['new'])] + ($result['new_parts'] ? ['part_ids' => array_keys($result['new_parts'])] : []) + ($created ? ['created_cataloger' => true] : []),
                     'reviewed_by' => auth()->id(),
                     'reviewed_at' => now(),
                 ]);

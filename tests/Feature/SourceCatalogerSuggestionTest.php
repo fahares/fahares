@@ -152,4 +152,32 @@ class SourceCatalogerSuggestionTest extends TestCase
             [$derived->suggestable_type, $derived->suggestable_id, $derived->field_name, $derived->payload['target_id']]);
         $this->assertSame('converted', $s->fresh()->status);
     }
+
+    public function test_a_parts_cataloger_is_suggested_beside_the_part_and_approval_changes_only_the_part(): void
+    {
+        // a part of the first volume, such as one library's pages in a catalogue of several (step 14.689)
+        $part = \App\Models\CatalogVolumePart::create(['catalog_volume_id' => $this->volumes[0], 'library_id' => $this->library->id, 'title' => 'کتابخانۀ مدرسه', 'page_first' => 1, 'page_last' => 50, 'sort' => 1]);
+        DB::table('catalog_volume_part_cataloger')->insert(['catalog_volume_part_id' => $part->id, 'cataloger_id' => $this->wrong->id, 'role' => 'cataloger']);
+        $this->actingAs($this->researcher)->get(route('sources.show', $this->source->code))->assertOk()
+            ->assertSee('data-suggest-cataloger="p' . $part->id . '"', false);
+
+        $this->suggest(['target_id' => $this->right->id, 'volume_id' => 'p999999999'])->assertStatus(422)->assertJsonValidationErrors('volume_id');
+        $this->suggest(['target_id' => $this->right->id, 'volume_id' => 'p' . $part->id])->assertOk();
+        $s = FieldSuggestion::where('suggestable_type', Source::class)->sole();
+        $this->assertSame($part->id, $s->payload['part_id']);
+        $this->assertArrayNotHasKey('volume_id', array_filter($s->payload));
+        $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()
+            ->assertSee('name="part_ids[]"', false)->assertSee('کتابخانۀ مدرسه');
+
+        $this->actingAs($this->admin)->post("/admin/suggestions/{$s->id}/approve", [
+            'part_ids' => [$part->id], 'cataloger_choice' => 'target', 'role' => 'cataloger', 'mode' => 'replace',
+        ])->assertSessionHasNoErrors()->assertRedirect('/admin/suggestions');
+        $this->assertSame([['cataloger_id' => $this->right->id, 'role' => 'cataloger']], VolumeCatalogers::partPeople($part->id));
+        $this->assertSame([['cataloger_id' => $this->wrong->id, 'role' => 'cataloger']], VolumeCatalogers::people($this->volumes[0]), 'the volume keeps its own');
+        $this->get(route('sources.show', $this->source->code))->assertSee($this->right->name);
+
+        $this->actingAs($this->admin)->post("/admin/suggestions/{$s->id}/reopen")->assertSessionHas('success');
+        $this->assertSame([['cataloger_id' => $this->wrong->id, 'role' => 'cataloger']], VolumeCatalogers::partPeople($part->id));
+        $this->assertSame('pending', $s->fresh()->status);
+    }
 }

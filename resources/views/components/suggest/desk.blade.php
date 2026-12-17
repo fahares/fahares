@@ -117,7 +117,8 @@
         // The current number, shown beside the «moved or renumbered» suggestion
         'shelfmark' => $type === 'manuscript' ? $record->shelfmark : null,
         // A source's volumes with their catalogers, for «the cataloger is someone else» (step 14.58)
-        'volumes' => $type === 'source' ? \App\Suggestions\VolumeCatalogers::volumes($record, true) : [],
+        // ...and their parts, «p{id}» (step 14.689)
+        'volumes' => $type === 'source' ? array_merge(\App\Suggestions\VolumeCatalogers::volumes($record, true), \App\Suggestions\VolumeCatalogers::parts($record, true)) : [],
     ];
     // The types of note a copy can take, by section of its page: «افزودن یادداشت» asks which (step 14.318)
     $newNotes = [];
