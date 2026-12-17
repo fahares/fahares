@@ -138,6 +138,10 @@ class SuggestionRegistry
         'source' => [
             'cataloger_is' => ['label' => 'فهرست‌نگار این فهرست (یا یکی از جلدهایش) شخص دیگری است', 'target' => 'cataloger', 'target_optional' => true, 'action' => 'تعیین فهرست‌نگار جلد', 'apply' => 'volume_cataloger', 'replace' => true],
             'cataloger_also' => ['label' => 'این فهرست (یا یکی از جلدهایش) فهرست‌نگار، همکار یا ناظر دیگری هم دارد', 'target' => 'cataloger', 'target_optional' => true, 'action' => 'افزودن فهرست‌نگار جلد', 'apply' => 'volume_cataloger'],
+            // its library and the source it is a printing of (step 14.689): a column set to the record picked, or emptied
+            // when none is picked; offered from the line on the page (from_row keeps them off the general cards)
+            'library_is' => ['label' => 'کتابخانۀ این منبع کتابخانۀ دیگری است، یا این منبع به کتابخانه‌ای وابسته نیست', 'target' => 'library', 'target_optional' => true, 'action' => 'تعیین کتابخانۀ منبع', 'apply' => 'source_link', 'column' => 'library_id', 'from_row' => true],
+            'edition_of_is' => ['label' => 'این منبع یکی از چاپ‌های منبع دیگری است، یا از چاپ‌های منبع ثبت‌شده نیست', 'target' => 'source', 'target_optional' => true, 'action' => 'تعیین منبعی که این منبع یکی از چاپ‌های آن است', 'apply' => 'source_link', 'column' => 'edition_of_id', 'from_row' => true],
         ],
         'person' => [
             'duplicate' => ['label' => 'این شخص همان شخص دیگری است', 'target' => 'person', 'action' => 'ادغام اشخاص', 'apply' => 'merge_people'],
