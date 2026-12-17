@@ -428,7 +428,7 @@ class SuggestionController extends Controller
 
         $relation = $suggestion->relationDefinition();
         $record = $suggestion->suggestable;
-        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'remove_relation', 'remove_text_relation', 'text_relation'], true)) {
+        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'remove_relation', 'remove_text_relation', 'text_relation', 'source_link'], true)) {
             return $this->approveContributor($request, $suggestion, $relation, $record);
         }
         if ($relation && ($relation['apply'] ?? null) === 'person_period') {
@@ -967,6 +967,8 @@ class SuggestionController extends Controller
                         $record, $person, (string) ($validated['role'] ?? $suggestion->payload['role'] ?? ''),
                         trim($validated['contributor_note'] ?? '') ?: null, $suggestion->id,
                     ),
+                    // a source's library or the source it is a printing of (step 14.689)
+                    'source_link' => self::sourceLink($record, $relation['column'], $person),
                     // A wrong relation (step 14.689): the rows the reviewer ticked, all of them when the form sent none
                     'remove_text_relation' => app(\App\Suggestions\RecordRelations::class)->removeText($record, (int) ($suggestion->payload['row_id'] ?? 0)),
                     'remove_relation' => app(\App\Suggestions\RecordRelations::class)->remove($record, $person, $validated['relation_ids'] ?? [], $suggestion->id),
@@ -1022,6 +1024,30 @@ class SuggestionController extends Controller
     }
 
     /**
+     * A source's library_id or edition_of_id set to the record the submitter picked, or emptied when none was picked
+     * (step 14.689). The log's old value is the column, which the audit log's rollback puts back.
+     *
+     * @return array{old: array, new: array, resolution: array}
+     */
+    private static function sourceLink($record, string $column, ?Model $target): array
+    {
+        if (! $record instanceof \App\Models\Source || ! in_array($column, ['library_id', 'edition_of_id'], true)) {
+            throw new InvalidArgumentException('این پیشنهاد برای منبع است.');
+        }
+        $value = $target?->getKey();
+        if ($column === 'edition_of_id' && $target && ((int) $value === (int) $record->id || (int) $target->edition_of_id === (int) $record->id)) {
+            throw new InvalidArgumentException('یک منبع چاپی از خودش یا از چاپ خودش نیست.');
+        }
+        $before = $record->{$column};
+        if ((int) $before === (int) $value && ($before === null) === ($value === null)) {
+            throw new InvalidArgumentException('مقدار کنونی همین است؛ تغییری لازم نیست.');
+        }
+        $record->forceFill([$column => $value])->save();
+
+        return ['old' => [$column => $before], 'new' => [$column => $value], 'resolution' => [$column => $value]];
+    }
+
+    /**
      * The copy moved to another library or was renumbered (see ManuscriptLocation). The reviewer picks the
      * library: the suggested one, the current one, another by id, or a new one fahares does not list yet.
      * Logged as "verify" so the audit log can undo it.
@@ -1034,8 +1060,10 @@ class SuggestionController extends Controller
     private function approveVolumeCataloger(Request $request, FieldSuggestion $suggestion, array $relation, $record)
     {
         $validated = $request->validate([
-            'volume_ids' => 'required|array|min:1',
+            'volume_ids' => 'required_without:part_ids|array',
             'volume_ids.*' => 'integer',
+            'part_ids' => 'nullable|array',
+            'part_ids.*' => 'integer',
             'cataloger_choice' => 'required|in:target,manual,new',
             'cataloger_id' => 'nullable|integer',
             'cataloger_name' => 'nullable|string|max:255',
@@ -1043,7 +1071,7 @@ class SuggestionController extends Controller
             'mode' => 'required|in:replace,add',
             'public_note' => 'nullable|string|max:2000',
             'admin_notes' => 'nullable|string|max:1000',
-        ], ['volume_ids.required' => 'دست‌کم یک جلد را انتخاب کنید.']);
+        ], ['volume_ids.required_without' => 'دست‌کم یک جلد یا بخش را انتخاب کنید.']);
         if (! $record instanceof \App\Models\Source) {
             return back()->withErrors(['applied_value' => 'این منبع دیگر وجود ندارد.']);
         }
@@ -1056,15 +1084,15 @@ class SuggestionController extends Controller
                     'manual' => \App\Models\Cataloger::find($validated['cataloger_id'] ?? 0) ?? throw new InvalidArgumentException('فهرست‌نگاری با این شناسه پیدا نشد.'),
                     default => $created = \App\Suggestions\VolumeCatalogers::createCataloger((string) ($validated['cataloger_name'] ?? ''), $suggestion->id),
                 };
-                $result = app(\App\Suggestions\VolumeCatalogers::class)->apply($record, $validated['volume_ids'], $cataloger, $validated['role'],
-                    $validated['mode'] === 'replace', $suggestion->id, $created ? ['created_cataloger_id' => $created->id] : []);
+                $result = app(\App\Suggestions\VolumeCatalogers::class)->apply($record, $validated['volume_ids'] ?? [], $cataloger, $validated['role'],
+                    $validated['mode'] === 'replace', $suggestion->id, $created ? ['created_cataloger_id' => $created->id] : [], $validated['part_ids'] ?? []);
 
                 $suggestion->update([
                     'status' => 'approved',
                     'admin_notes' => $validated['admin_notes'] ?? null,
                     'public_note' => trim($validated['public_note'] ?? '') ?: null,
                     'resolution' => ['applied' => true, 'cataloger_id' => $cataloger->id, 'role' => $validated['role'], 'mode' => $validated['mode'],
-                        'volume_ids' => array_keys($result['new'])] + ($created ? ['created_cataloger' => true] : []),
+                        'volume_ids' => array_keys($result['new'])] + ($result['new_parts'] ? ['part_ids' => array_keys($result['new_parts'])] : []) + ($created ? ['created_cataloger' => true] : []),
                     'reviewed_by' => auth()->id(),
                     'reviewed_at' => now(),
                 ]);

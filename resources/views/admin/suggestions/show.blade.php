@@ -257,7 +257,8 @@
                     @if(($relation['apply'] ?? null) === 'volume_cataloger')
                         {{-- what the submitter chose for a source's cataloger (step 14.58) --}}
                         @php $vcVolume = collect($target ? \App\Suggestions\VolumeCatalogers::volumes($target) : [])->firstWhere('id', $payload['volume_id'] ?? null); @endphp
-                        <p>جلد: <b>{{ $fa($vcVolume['label'] ?? 'همۀ جلدها') }}</b> · نقش: <b>{{ \App\Suggestions\VolumeCatalogers::ROLES[$payload['role'] ?? ''] ?? '—' }}</b>
+                        @php $vcPart = ! empty($payload['part_id']) ? collect(\App\Suggestions\VolumeCatalogers::parts($target))->firstWhere('part', $payload['part_id']) : null; @endphp
+                        <p>جلد: <b>{{ $fa($vcPart['label'] ?? $vcVolume['label'] ?? 'همۀ جلدها') }}</b> · نقش: <b>{{ \App\Suggestions\VolumeCatalogers::ROLES[$payload['role'] ?? ''] ?? '—' }}</b>
                             @if(! empty($payload['name'])) · نام: <b>{{ $payload['name'] }}</b>@endif</p>
                     @endif
                 @elseif(in_array($kind, ['field', 'general'], true))

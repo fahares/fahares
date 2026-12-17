@@ -117,7 +117,8 @@
         // The current number, shown beside the «moved or renumbered» suggestion
         'shelfmark' => $type === 'manuscript' ? $record->shelfmark : null,
         // A source's volumes with their catalogers, for «the cataloger is someone else» (step 14.58)
-        'volumes' => $type === 'source' ? \App\Suggestions\VolumeCatalogers::volumes($record, true) : [],
+        // ...and their parts, «p{id}» (step 14.689)
+        'volumes' => $type === 'source' ? array_merge(\App\Suggestions\VolumeCatalogers::volumes($record, true), \App\Suggestions\VolumeCatalogers::parts($record, true)) : [],
     ];
     // The types of note a copy can take, by section of its page: «افزودن یادداشت» asks which (step 14.318)
     $newNotes = [];
@@ -400,9 +401,9 @@
                             <template x-if="relation && relation.target">
                                 <div class="space-y-1 relative">
                                     <label class="block text-[13px] font-bold text-ink"
-                                        x-text="relation.target === 'cataloger' ? '{{ __('فهرست‌نگار (اگر در فهارس ثبت شده است):') }}' : relation.apply === 'relocate' ? '{{ __('کتابخانۀ تازه (اگر کتابخانه عوض شده است):') }}' : relation.target === 'library' ? '{{ __('آن کتابخانۀ دیگر:') }}' : (relation.target_optional ? '{{ __('شخص (اگر در فهارس ثبت شده است):') }}' : (relation.target === 'work' ? '{{ __('آن اثر دیگر:') }}' : (relation.target === 'person' ? '{{ __('آن شخص در فهارس:') }}' : '{{ __('آن نسخۀ دیگر:') }}')))"></label>
+                                        x-text="relation.apply === 'source_link' ? (relation.target === 'library' ? '{{ __('کتابخانۀ درست (اگر این منبع به کتابخانه‌ای وابسته نیست، خالی بگذارید):') }}' : '{{ __('منبعی که این منبع یکی از چاپ‌های آن است (اگر از چاپ‌های منبع ثبت‌شده نیست، خالی بگذارید):') }}') : relation.target === 'cataloger' ? '{{ __('فهرست‌نگار (اگر در فهارس ثبت شده است):') }}' : relation.apply === 'relocate' ? '{{ __('کتابخانۀ تازه (اگر کتابخانه عوض شده است):') }}' : relation.target === 'library' ? '{{ __('آن کتابخانۀ دیگر:') }}' : (relation.target_optional ? '{{ __('شخص (اگر در فهارس ثبت شده است):') }}' : (relation.target === 'work' ? '{{ __('آن اثر دیگر:') }}' : (relation.target === 'person' ? '{{ __('آن شخص در فهارس:') }}' : '{{ __('آن نسخۀ دیگر:') }}')))"></label>
                                     <input type="text" x-model="targetQuery" @input="searchTargets()" autocomplete="off" class="{{ $inputClass }}"
-                                        :placeholder="relation.target === 'cataloger' ? '{{ __('نام فهرست‌نگار را بنویسید یا پیوند صفحه‌اش در فهارس را بچسبانید') }}' : relation.target === 'manuscript' ? '{{ __('پیوند یا شناسۀ نسخه در فهارس، مثلاً fahares.net/m/1234') }}' : (relation.target === 'library' ? '{{ __('نام کتابخانه یا شهر را بنویسید') }}' : '{{ __('عنوان یا نام را بنویسید، یا پیوند فهارس را بچسبانید') }}')">
+                                        :placeholder="relation.target === 'source' ? '{{ __('عنوان منبع را بنویسید یا پیوند صفحه‌اش را بچسبانید') }}' : relation.target === 'cataloger' ? '{{ __('نام فهرست‌نگار را بنویسید یا پیوند صفحه‌اش در فهارس را بچسبانید') }}' : relation.target === 'manuscript' ? '{{ __('پیوند یا شناسۀ نسخه در فهارس، مثلاً fahares.net/m/1234') }}' : (relation.target === 'library' ? '{{ __('نام کتابخانه یا شهر را بنویسید') }}' : '{{ __('عنوان یا نام را بنویسید، یا پیوند فهارس را بچسبانید') }}')">
                                     <ul x-show="targetResults.length" class="absolute z-10 inset-x-0 mt-1 max-h-56 overflow-y-auto rounded-sm border border-line-strong bg-white dark:bg-paper shadow-xl">
                                         <template x-for="r in targetResults" :key="r.id">
                                             <li>
