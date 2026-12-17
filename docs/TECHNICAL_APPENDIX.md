@@ -18948,3 +18948,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بسته‌بندی:** `scripts/dev/open-data-package <export> <assets>` برای هر قالب یک zip (با README، CITATION و datapackage)، SQLite با gzip، و `SHA256SUMS` می‌سازد. نمونۀ `--limit` را نمی‌پذیرد.
 - **آزمون:** `OpenDataExportTest` (هیچ ستون خصوصی منتشر نمی‌شود و هر پرس‌وجو اجرا می‌شود؛ ارجاع ردشده و منبع پنهان و دورۀ پیشنهادی بیرون می‌مانند؛ سرستون CSV با شرح datapackage یکی است؛ پوشۀ ناتهی رد می‌شود).
 - **اجرا روی `fahares_prod` (۲۶ آذر ۱۴۰۵):** ساخت کامل ۱۹ دقیقه و ۲۰ ثانیه، بیشینۀ حافظه ۲۱۷ مگابایت؛ ۳٬۷۲۹٬۷۲۰ ردیف. سنجش مأخذ دست‌اول به‌تنهایی حدود ۶ دقیقه. حجم پیش از فشرده‌سازی: CSV ۵۶۵ مگابایت، JSONL ۱٫۷ گیگابایت، XLSX ۲۷۱ مگابایت، SQLite ۶۴۶ مگابایت. پس از `open-data-package` (۳۴۱ ثانیه): `csv.zip` ۱۰۹، `jsonl.zip` ۱۳۱، `xlsx.zip` ۲۴۶ و `sqlite.gz` ۱۶۶ مگابایت؛ همه زیر سقف ۲ گیگابایتِ هر دارایی Release. پرونده‌ها در `../fahares-sources/open-data/2026-12-trial-assets/`.
+### گام ۱۴.۶۹۴: نشانه‌های قالب در متن اعلان
+- `AnnouncementText::MARKS` (`` ` `` → `code`، `**` → `b`، `__` → `i`، `~~` → `s`) با الگوی `M(?=\S)([^\n]*?\S)M`. `html()` پس از گریزاندن متن، پیوندها را با نشانگر `\x01N\x02` کنار می‌گذارد، نشانه‌ها را می‌خواند (در واژه‌های پیوند هم) و پیوندها را برمی‌گرداند. `plain()` نشانه‌ها را برمی‌دارد.
+- فرم `admin/announcements/edit`: `window.announcementText` (`plain`، `rich`) در `@push('scripts')`، همان الگوها به JavaScript. `x-data` آن دو را صدا می‌زند.
+- آزمون: `AnnouncementTest::test_telegram_marks_make_bold_italic_struck_and_code_text`.
