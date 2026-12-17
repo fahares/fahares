@@ -126,6 +126,12 @@ return [
             'permission' => 'users.message',
             'channels' => ['database' => true, 'mail' => true, 'webpush' => false, 'telegram' => false],
         ],
+        // A signed-up user's email to the site's address, filed as a thread (step 14.697)
+        'message.received' => [
+            'label' => 'نامۀ کاربران به نشانی ایمیل سایت',
+            'permission' => 'users.message',
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false],
+        ],
         'message.reported' => [
             'label' => 'گزارش یک پیام به دست کاربر',
             'roles' => ['admin'],
@@ -232,6 +238,23 @@ return [
         // Pictures attached to a reply are kept (step 14.36): at most this many, each at most this size
         'max_attachments' => 12,
         'max_attachment_bytes' => 10 * 1024 * 1024,
+    ],
+
+    // Letters to the site's address (step 14.697). The mail server gives a mailbox of its own a copy of every letter
+    // to `address` (a virtual alias), and `messages:fetch-inbox` reads that mailbox over IMAP each minute: a letter
+    // whose sender is a signed-up user with that verified address, and passes DMARC (or aligned DKIM) as the mail
+    // server's rspamd judged it, opens a thread of kind "email" on the admins' message pages. Every letter read is
+    // removed from that mailbox; the address's own mailbox keeps the original. Without a host nothing is read.
+    'inbox' => [
+        'address' => env('CONTACT_EMAIL', 'info@fahares.net'),
+        'host' => env('INBOX_IMAP_HOST'),
+        'port' => (int) env('INBOX_IMAP_PORT', 993),
+        'encryption' => env('INBOX_IMAP_ENCRYPTION', 'ssl'),
+        'username' => env('INBOX_IMAP_USERNAME'),
+        'password' => env('INBOX_IMAP_PASSWORD'),
+        'folder' => env('INBOX_IMAP_FOLDER', 'INBOX'),
+        // letters read in one run
+        'batch' => 50,
     ],
 
     // Both bots' values are set in the server environment, never in code

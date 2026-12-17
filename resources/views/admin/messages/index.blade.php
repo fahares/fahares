@@ -10,11 +10,12 @@
 @section('content')
 <x-admin.tabs :options="[
     ['label' => 'همه', 'url' => route('admin.messages.index'), 'active' => ! $filter],
+    ['label' => 'نامه‌های رسیده با ایمیل', 'url' => route('admin.messages.index', ['filter' => 'email']), 'active' => $filter === 'email'],
     ['label' => 'گزارش‌شده به دست کاربر', 'url' => route('admin.messages.index', ['filter' => 'reported']), 'active' => $filter === 'reported'],
 ]" />
-<p class="mb-3 text-xs text-muted">پیام‌های مستقیم مدیریت فهارس به کاربران و پاسخ‌هایشان. پرسش‌های داوران دربارۀ پیشنهادها در صفحۀ هر پیشنهاد آمده است.</p>
+<p class="mb-3 text-xs text-muted">پیام‌های مستقیم مدیریت فهارس به کاربران و پاسخ‌هایشان، و نامه‌هایی که کاربران عضو به {{ config('notifications.inbox.address') }} فرستاده‌اند. پرسش‌های داوران دربارۀ پیشنهادها در صفحۀ هر پیشنهاد آمده است.</p>
 
-<x-admin.table :paginator="$threads" :is-empty="$threads->isEmpty()" empty="پیامی فرستاده نشده است.">
+<x-admin.table :paginator="$threads" :is-empty="$threads->isEmpty()" empty="پیامی نیست.">
     <x-slot:head>
         <x-admin.th>موضوع</x-admin.th>
         <x-admin.th>کاربر</x-admin.th>
@@ -27,15 +28,16 @@
             <x-admin.cell main>
                 <a href="{{ route('admin.messages.show', $t) }}" class="font-bold text-ink hover:text-cinnabar">{{ $t->subject }}</a>
                 <span class="block text-xs text-muted">
-                    @if($t->unreadByStaff())<b class="text-cinnabar">پاسخ تازه</b> · @endif
+                    @if($t->unreadByStaff())<b class="text-cinnabar">{{ $t->kind === \App\Models\MessageThread::KIND_EMAIL && $t->messages->where('is_staff', true)->isEmpty() ? 'نامۀ تازه' : 'پاسخ تازه' }}</b> · @endif
+                    @if($t->kind === \App\Models\MessageThread::KIND_EMAIL)با ایمیل · @endif
                     @if($t->reported_at)<b class="text-cinnabar">گزارش‌شده</b> · @endif
                     @if($t->closed)بسته · @endif
                     {{ \App\Support\Fa::num($t->messages->count()) }} پیام
                 </span>
             </x-admin.cell>
             <x-admin.cell label="کاربر">{{ $t->user?->name }}</x-admin.cell>
-            <x-admin.cell label="فرستنده">{{ $t->starter?->name ?? '—' }}</x-admin.cell>
-            <x-admin.cell label="آخرین پیام">{{ $last && ! $last->is_staff ? 'پاسخ کاربر' : 'از سوی ما' }} · @jago($t->last_message_at)</x-admin.cell>
+            <x-admin.cell label="فرستنده">{{ $t->kind === \App\Models\MessageThread::KIND_EMAIL ? 'خود کاربر (ایمیل)' : ($t->starter?->name ?? '—') }}</x-admin.cell>
+            <x-admin.cell label="آخرین پیام">{{ $last && ! $last->is_staff ? 'از کاربر' : 'از سوی ما' }} · @jago($t->last_message_at)</x-admin.cell>
         </x-admin.row>
     @endforeach
 </x-admin.table>
