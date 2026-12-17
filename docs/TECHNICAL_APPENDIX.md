@@ -19067,13 +19067,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
 - **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.
 
-### گام ۱۴.۷۰۵: ایمیج production از Dockerfile
-
-- **`docker/Dockerfile.production`:** چهار مرحله. (۱) `php:8.3-fpm-bookworm` با nginx، git، unzip، curl و procps (`ps`/`pgrep` برای `prod-run`) و افزونه‌های bcmath، calendar، exif، gd (jpeg، webp، freetype)، gettext، gmp، intl، mysqli، pdo_mysql، pcntl، soap، sockets، zip و opcache، به‌علاوۀ composer از `composer:2`. (۲) `composer install` با بسته‌های dev، مثل Nixpacks، پیش از assets، چون Tailwind نماهای pagination در `vendor/` را می‌خواند. (۳) `node:22-bookworm-slim`: `npm ci && npm run build`. (۴) ایمیج اجرا: کد در `/app`، `storage` و `bootstrap/cache` نوشتنی، `CMD bash /app/docker/start.sh`. node در ایمیج اجرا نیست.
-- **`start.sh`** بی‌تغییر کار می‌کند: `mime.types` و `fastcgi_params` را از `--conf-path` در `nginx -V` (`/etc/nginx`) می‌یابد. `STOPSIGNAL SIGQUIT` ایمیج php-fpm را `trap` آن می‌گیرد.
-- **`.github/workflows/image.yml`:** گام نصب Nixpacks برداشته شد؛ `docker build --pull -f docker/Dockerfile.production`. آزمون دود: `version_compare(PHP_VERSION, "8.3.38", "<")`، intl و gd.
-- **آزمون محلی:** ایمیج روی شبکۀ `fahares_default` با پایگاه `fahares_prod` (session و cache در حافظه، `MIGRATE_ON_START=0`): `/up`، `/`، `/sources`، `/catalogers`، `/libraries`، `/subjects`، `/search`، `/sitemap.xml`، `/open-data`، `/insights` همه ۲۰۰؛ `X-Powered-By: PHP/8.3.38`؛ `schedule:list` و `about` بی‌خطا.
-
 ### گام ۱۴.۷۰۳: خروجی فهرست‌ها و سهمیۀ روزانه (مورد ۲۰۲)
 
 - **جزء مشترک:** `<x-export-menu :params :total route note>` (`components/export-menu`)؛ صفحۀ جست‌وجو و `x-search.list-tools` (با `total`) آن را به کار می‌برند. فهرستی بیش از `QUEUED_LIMIT` پیوند `open-data` را نشان می‌دهد.
@@ -19082,6 +19075,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نشانی‌ها:** `GET /export/list` (`page-list.export`، `throttle:10,1`) و `POST /export/list/queue` (`page-list.export.queue`، `auth`، `throttle:3,10`) در `ListExportController`. کار صفی `ExportSearchResults` پارامتر `list` را با `PageList` می‌خواند و `limit` تازه‌ای دارد.
 - **سهمیه:** `App\Support\ExportQuota` (`MEMBER_DAILY` ۱۰۰٬۰۰۰، `GUEST_DAILY` ۱۰٬۰۰۰، روز تهران، شمارنده در cache برای دو روز). خروجی فوری به `remaining()` بریده می‌شود و ردیف‌های فایل را می‌گیرد. خروجی صفی هنگام درخواست `min(total, QUEUED_LIMIT, remaining)` را برمی‌دارد و همین را به کار می‌دهد. در صفر، `refuse()` با `export_quota` به صفحه برمی‌گردد و `layouts/app` پیام را با پیوند دادۀ باز نشان می‌دهد.
 - **آزمون:** `ListExportTest` (فهرست منبع با جای مدخل و پالایۀ کتابخانه، برابر با شمار صفحه و بی مدخل ردشده؛ نسخه‌های فهرست‌نگار؛ بریدن و رد شدن با سهمیه؛ فهرست صفحه در صف با سهمیه؛ دکمه در صفحۀ کتابخانه و اثر).
+
+### گام ۱۴.۷۰۵: ایمیج production از Dockerfile
+
+- **`docker/Dockerfile.production`:** چهار مرحله. (۱) `php:8.3-fpm-bookworm` با nginx، git، unzip، curl و procps (`ps`/`pgrep` برای `prod-run`) و افزونه‌های bcmath، calendar، exif، gd (jpeg، webp، freetype)، gettext، gmp، intl، mysqli، pdo_mysql، pcntl، soap، sockets، zip و opcache، به‌علاوۀ composer از `composer:2`. (۲) `composer install` با بسته‌های dev، مثل Nixpacks، پیش از assets، چون Tailwind نماهای pagination در `vendor/` را می‌خواند. (۳) `node:22-bookworm-slim`: `npm ci && npm run build`. (۴) ایمیج اجرا: کد در `/app`، `storage` و `bootstrap/cache` نوشتنی، `CMD bash /app/docker/start.sh`. node در ایمیج اجرا نیست.
+- **`start.sh`** بی‌تغییر کار می‌کند: `mime.types` و `fastcgi_params` را از `--conf-path` در `nginx -V` (`/etc/nginx`) می‌یابد. `STOPSIGNAL SIGQUIT` ایمیج php-fpm را `trap` آن می‌گیرد.
+- **`.github/workflows/image.yml`:** گام نصب Nixpacks برداشته شد؛ `docker build --pull -f docker/Dockerfile.production`. آزمون دود: `version_compare(PHP_VERSION, "8.3.38", "<")`، intl و gd.
+- **آزمون محلی:** ایمیج روی شبکۀ `fahares_default` با پایگاه `fahares_prod` (session و cache در حافظه، `MIGRATE_ON_START=0`): `/up`، `/`، `/sources`، `/catalogers`، `/libraries`، `/subjects`، `/search`، `/sitemap.xml`، `/open-data`، `/insights` همه ۲۰۰؛ `X-Powered-By: PHP/8.3.38`؛ `schedule:list` و `about` بی‌خطا.
 
 ### گام ۱۴.۷۰۶: Parquet و روال انتشار ماهانۀ دادۀ باز (مورد ۲۰۳)
 
@@ -19094,6 +19094,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `config YYYY-MM`: DOI نسخه را از `https://zenodo.org/api/records/25334433/versions/latest` می‌گیرد و فقط وقتی `version` آن با انتشار برابر است می‌پذیرد. سپس `release`، `released_at`، `release_doi`، شمارها و نام و اندازۀ پرونده‌ها را در `config/open-data.php` می‌نویسد. روی ۲۰۲۶-۱۲ آزموده شد: همان پیکربندی موجود را ساخت.
 - **راه‌اندازی سرور نامه (۲۶ آذر ۱۴۰۵، با تأیید کاربر):** پشتیبان `postfix-virtual.cf.bak-20261217` و `postfix-accounts.cf.bak-20261217` (درون `/tmp/docker-mailserver`). کاربر حساب `site-inbox@fahares.net` را با رمز خودش ساخت (`setup email add`). `setup alias add` نام مستعار روی نشانیِ دارای حساب را نمی‌پذیرد، پس سطر `info@fahares.net info@fahares.net,site-inbox@fahares.net` مستقیم به فایل افزوده شد، به همان شکل `info@dawawin.ir`. تشخیص تغییر postfix را بارگذاری کرد و `postmap -q info@fahares.net texthash:/etc/postfix/virtual` هر دو نشانی را برمی‌گرداند. یک نامۀ آزمایشی از Gmail در یک گذر به هر دو صندوق رسید (`orig_to=<info@fahares.net>`). رونوشت یک `X-Spamd-Result` با `DMARC_POLICY_ALLOW(-1.00)[gmail.com,none]` داشت. `InboxLetter::parse` و `SenderCheck::passes` روی همین نامه درست کار کردند. نامۀ آزمایشی در `site-inbox` مانده است و نخستین اجرای دستور آن را می‌خواند.
 - **متغیرهای Coolify (۲۶ آذر ۱۴۰۵):** `INBOX_IMAP_HOST`، `INBOX_IMAP_USERNAME` و `INBOX_IMAP_PASSWORD` برای `fahares-app` با یک اسکریپت ذخیره شدند. کاربر رمز را در ترمینال خودش وارد کرد (`read -s`، رسیده از stdin به `docker exec -i coolify php`). اسکریپت پیش از ذخیره، ورود IMAP واقعی را آزمود. مقدار رمز نه چاپ شد و نه در سیاهه‌ای آمد. متغیرها با استقرار بعدی، یعنی انتشار همین شاخه، به کار می‌افتند.
+
 ### گام ۱۴.۷۰۷: `works.work_form` فهرستی از قالب‌ها
 
 - **کوچ** `2026_12_18_100002_make_work_form_a_list`: ستون `varchar(100)` به `varchar(255)` می‌رود (در MariaDB 11.8 به‌صورت `INSTANT`؛ با جدول خالیِ `LIKE works` آزموده شد)، و `UPDATE works SET work_form = JSON_ARRAY(work_form)` برای مقدارهای غیر JSON اجرا می‌شود (۴٬۶۸۶ ردیف؛ ۰٫۵۴ ثانیه روی `fahares_prod`). `down()` نخستین قالب را برمی‌گرداند.
@@ -19103,6 +19104,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`WorkRelationLinker::formOf()`:** از قالب‌ها، `translation`، سپس کلیدهای `MADE_FORMS`، سپس نخستین قالب. `typeOf()` همچنان یک قالب می‌گیرد؛ `WorkCatalogueEntries` و `relationBetween()` از `formOf()` می‌گذرند.
 - **دیگر:** `OpenData\Tables` ستون را `array` اعلام می‌کند و JSON را باز می‌کند. `SeedFaharesDataCommand` JSON می‌نویسد. `AddCorpusWorksCommand` از `Work::create` می‌گذرد.
 - **آزمون:** `WorkPageTest::test_a_work_may_have_more_than_one_form`، و آزمون قالب پیشین با `choices` و فهرست. `ConvertSuggestionTest::valueFor` برای `choices` یک گزینه می‌فرستد.
+
 ### گام ۱۴.۷۰۸: دور دوم نسخه‌های مؤید و رضوی و کاتب‌های تکراری
 - **داده:** `database/data/moayyed_razavi_twins_2.json`: `fix` («step 14.708 merge-moayyed-twins»)، `note` (یادداشت نشانی پیشین)، ۷۰ `merges` (همان کلیدها، با `cluster` و `why`؛ ۸ تا با `take_date`)، ۳۷ `people` (`removed` و `kept` با slug شخص) و یک `relinks` (نسخه با کلید کتابخانه و شماره و اثر، `from` و `to` با slug شخص، `why`).
 - **داوری:** ۱۰۶ جفت محتمل و مشکوک در ۹۹ خوشه (جفت‌هایی که یک رکورد مشترک دارند)، با `copy_text` فنخا برای هر دو طرف و `entry_text`/`copy_text` منبع 100138 (یا متن `source_pages` همان صفحه) برای طرف مؤید، در چهار دسته میان زیرعامل‌ها داوری و سپس بازبینی شد. «same» با اطمینان متوسط فقط با نشانۀ ویژه پذیرفته شد. خوشه‌های ۳۶، ۴۵، ۴۹، ۵۹، ۶۴، ۶۹، ۸۷ و ۹۵ «same» بودند ولی کنار رفتند. روز هفتۀ «دوشنبه ۱۷ رمضان» (خوشۀ ۱) در تقویم قراردادی نه با ۱۲۲۶ می‌خواند و نه با ۱۳۱۷؛ جفت پذیرفته شد و تاریخ رضوی ماند.
