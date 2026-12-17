@@ -19035,6 +19035,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
   نمونۀ تصادفی ۹۰ سطری خطای آشکار جز همان دو مورد نداشت.
 - **آزمون:** `AuthorLineMentionsTest`.
+
 ### گام ۱۴.۶۹۹: `MergeComparison`، متن‌های یک چیز و «بی‌کا/بی‌تا»
 
 - **`ONE_THING`** (`paper`، `binding`، `incipit_text`، `explicit_text`): برای ردیف متنی با این کلیدها `alike()` حروف دو متن را می‌سنجد (پس از `TextNormalizer::normalize`، `SAME_WORDS` با «سیاه» → «مشکی»، و حذف هر چه حرف نیست). `contained`: ردیفی ساخته نمی‌شود. `fuller` (متن ماندنی درون متن حذف‌شونده است): پیش‌فرض `TAKE`. در غیر این صورت پیش‌فرض `READING` است و `BOTH` فقط یک گزینه می‌ماند. متن‌های دیگر (معرفی، چاپ‌ها، زندگی‌نامه) همچنان پیش‌فرض `BOTH` دارند.
@@ -19051,12 +19052,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
 - **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
 
-### گام ۱۴.۷۰۲: ترتیب پیش‌فرض نسخه‌های صفحۀ اثر
-
-- **`WorkController::show`:** پیش‌فرض `sort` از `sequence` به `date` تغییر کرد؛ مقدار ناشناخته هم `date` می‌شود. ترتیب `date` به `COALESCE(copy_date_hijri_year, copy_date_from)` است، با تهی‌ها در پایان، و سپس به جای فنخا (`volume_number`، `page_start`، `entry_number`). پیش‌تر فقط `copy_date_hijri_year` بود، و نسخۀ «قرن ۶» به پایان می‌رفت.
-- **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
-- **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
-- **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.
 ### گام ۱۴.۷۰۱: `LocalForms` برای `Cataloger`
 
 - `applies()`: فیلد `name` در `ar`. `isName()`: فیلد `name`، تا فرم داور انتخاب «هر دو صورت» را نشان دهد و خوانش‌ها به تفکیک زبان بیایند.
@@ -19064,3 +19059,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `origin()`: «نوشتۀ دستی» یا «ندارد» (پیش‌نویس خودکاری برای فهرست‌نگار نیست).
 - `CatalogerController::index`: `TextSearch::where` روی `name`، `name_ar`، `bio`.
 - **تست:** `SubjectCatalogerSuggestionTest::test_on_the_arabic_page_a_catalogers_name_is_its_arabic_writing`، `CatalogerArabicNameTest::test_the_index_search_finds_a_cataloger_by_the_arabic_name`.
+
+### گام ۱۴.۷۰۲: ترتیب پیش‌فرض نسخه‌های صفحۀ اثر
+
+- **`WorkController::show`:** پیش‌فرض `sort` از `sequence` به `date` تغییر کرد؛ مقدار ناشناخته هم `date` می‌شود. ترتیب `date` به `COALESCE(copy_date_hijri_year, copy_date_from)` است، با تهی‌ها در پایان، و سپس به جای فنخا (`volume_number`، `page_start`، `entry_number`). پیش‌تر فقط `copy_date_hijri_year` بود، و نسخۀ «قرن ۶» به پایان می‌رفت.
+- **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
+- **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
+- **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.
