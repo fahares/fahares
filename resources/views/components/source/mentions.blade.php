@@ -1,10 +1,15 @@
-@props(['mentions', 'title', 'note', 'paginator' => null])
+@props(['mentions', 'title', 'note', 'paginator' => null, 'more' => [], 'total' => null, 'back' => null])
 
 {{-- Where the sources' page texts name a record, the reverse of their links to it (App\Support\SourceMentions, steps
      13.136 and 13.140): each with its page, linking the mark there, the entry it is in, and the words around it. A record
-     named in many places gives one page of them and the $paginator of all (SourceMentions::paginate(), item 113). --}}
+     named in many places gives one page of them and the $paginator of all (SourceMentions::paginate(), item 113). A person
+     named in hundreds gives a few of each source and a link to all of them ($more, SourceMentions::bySource(), step
+     14.698); the list of one source leads $back to them all. --}}
 @if($mentions->isNotEmpty())
-    <x-ui.section {{ $attributes }} :title="$title" :count="$paginator ? $paginator->total() : $mentions->flatten(1)->count()">
+    <x-ui.section {{ $attributes }} :title="$title" :count="$total ?? ($paginator ? $paginator->total() : $mentions->flatten(1)->count())">
+        @if($back)
+            <p class="mb-3 text-sm"><a href="{{ $back }}" class="text-cinnabar hover:underline" data-mentions-back>{{ __('همۀ یادکردها، به تفکیک منبع') }}</a></p>
+        @endif
         @foreach($mentions as $source => $rows)
             @if($mentions->count() > 1)<h3 class="text-sm font-bold text-ink mb-2">{{ $source }}</h3>@endif
             <ul class="divide-y divide-line border-y border-line text-sm" data-mentions>
@@ -20,6 +25,9 @@
                     </li>
                 @endforeach
             </ul>
+            @isset($more[$source])
+                <p class="mt-2 mb-4 text-sm"><a href="{{ $more[$source]['url'] }}" class="text-cinnabar hover:underline" data-mentions-more>{{ trans_choice('همۀ :count یادکرد در :source', $more[$source]['total'], ['count' => \App\Support\Num::num($more[$source]['total']), 'source' => $source]) }}</a></p>
+            @endisset
         @endforeach
         @if($paginator?->hasPages())
             <div class="pt-4">{{ $paginator->links() }}</div>

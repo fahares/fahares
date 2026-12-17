@@ -83,7 +83,9 @@ class LinkCoverage
                 + ['unread_pairs' => array_sum(array_map(fn ($n) => $n['total'] - $n['read'], $names))]
                 + $this->entryLines($source, $volumes, $sample)
                 + ['stored_links' => DB::table('source_page_links as l')->join('source_pages as p', 'p.id', '=', 'l.source_page_id')
-                    ->whereIn('p.source_volume_id', $volumes->keys())->whereNull('l.rejected_at')->count()],
+                    ->whereIn('p.source_volume_id', $volumes->keys())->whereNull('l.rejected_at')
+                    // the author-line index (step 14.698) holds marks the page makes itself, counted in marked_person
+                    ->where('l.kind', '!=', PrintedPage::AUTHOR_LINE)->count()],
             'names' => $names,
         ];
     }
