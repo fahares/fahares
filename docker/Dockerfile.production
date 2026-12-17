@@ -2,7 +2,8 @@
 # Nix package set, so the image stayed on PHP 8.3.15 however often it was rebuilt, and the security releases of
 # 17 Dec 2026 (8.3.38) could not reach it. This image follows the php:8.3-fpm tag: a rebuild takes the latest 8.3
 # patch release. The rest is as before: the code in /app, nginx and php-fpm started by docker/start.sh, the same
-# PHP extensions, and composer and npm run as Nixpacks ran them (dev packages included).
+# PHP extensions. Since step 14.712 the image has no dev packages (phpunit, faker, mockery…) and PHP reads
+# docker/php/production.ini.
 
 # 1. PHP with the extensions the Nixpacks image had and the app uses
 FROM php:8.3-fpm-bookworm AS php
@@ -21,18 +22,20 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 FROM php AS vendor
 WORKDIR /app
 COPY . .
-RUN composer install --no-interaction --prefer-dist --optimize-autoloader --no-scripts \
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts \
     && composer run-script post-autoload-dump --no-interaction
 
 # 3. Front-end assets
 FROM node:22-bookworm-slim AS assets
 WORKDIR /app
 COPY --from=vendor /app /app
-RUN npm ci && npm run build
+# node_modules is needed only for the build, not in the image that runs
+RUN npm ci && npm run build && rm -rf node_modules
 
 # 4. The image that runs
 FROM php
 WORKDIR /app
+COPY docker/php/production.ini /usr/local/etc/php/conf.d/zz-production.ini
 COPY --from=assets /app /app
 RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chmod -R ugo+rw storage bootstrap/cache
