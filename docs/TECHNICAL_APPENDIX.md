@@ -19210,6 +19210,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `test_a_glued_word_is_split_where_the_index_holds_its_parts`
   - `test_a_search_with_no_match_in_its_tab_opens_the_tab_that_has_every_word`
   - آزمون ترتیب گام‌ها برای `frequency` به‌روز شد.
+
 ### گام ۱۴.۷۱۵: صفحه‌های خطا
 
 - **`resources/views/errors/`:** `layout` (از `layouts.app`؛ `robots` برابر `noindex, follow`؛ بخش‌های `heading`، `message`، `search`، `actions`، `footnote`) برای `404`، `403`، `419`، `429` و `4xx`. نشانی‌ای که به هیچ مسیری نخورد میان‌افزار `SetLocale` را نمی‌گذراند، پس `layout` زبان را از پیشوند نشانی (`Locales::publicCodes()` و `prefix()`) می‌گیرد.
