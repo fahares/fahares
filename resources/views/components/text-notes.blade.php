@@ -54,7 +54,8 @@
         'guest' => ! $user, 'login' => route('login'), 'creditName' => $user?->name ?? '',
         'canPublish' => (bool) $user?->can('notes.publish'), 'statuses' => \App\Models\Note::PUBLIC_STATUSES,
         'links' => $links, 'linkStore' => route('text-links.store'), 'linksUrl' => url('/my/text-links'), 'lookup' => route('suggestions.lookup'),
-        'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class) => __(\App\Suggestions\SuggestionRegistry::typeLabel($class))),
+        'linkVolumes' => route('text-links.volumes'),
+        'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class, $key) => $key === 'page' ? __('صفحۀ منبع') : __(\App\Suggestions\SuggestionRegistry::typeLabel($class))),
         'corrections' => $corrections, 'correctionStore' => route('text-corrections.store'), 'correctionsUrl' => url('/my/text-corrections'),
         'canCorrect' => (bool) $user?->can(\App\Models\TextCorrection::PERMISSION), 'kinds' => \App\Models\TextCorrection::KINDS,
         'fixStatuses' => \App\Models\TextCorrection::STATUSES, 'myAvatar' => $user ? $avatar($user, null) : '',
@@ -148,25 +149,43 @@
                         <template x-for="(label, key) in config.targets" :key="key"><option :value="key" x-text="label" :selected="key === target.type"></option></template>
                     </select>
                     <input x-ref="q" x-model="q" @input.debounce.300ms="search()" maxlength="200" data-text-link-q
-                           :placeholder="target.type === 'manuscript' ? '{{ __('پیوند یا شناسۀ نسخه') }}' : '{{ __('نام، عنوان، پیوند یا شناسه') }}'"
+                           :placeholder="target.type === 'manuscript' ? '{{ __('پیوند یا شناسۀ نسخه') }}' : (target.type === 'page' ? '{{ __('نام منبع یا پیوند صفحه') }}' : '{{ __('نام، عنوان، پیوند یا شناسه') }}')"
                            class="flex-1 rounded-lg border border-line-strong bg-paper px-3 py-1 text-sm text-ink">
                 </div>
                 <ul class="max-h-48 overflow-y-auto divide-y divide-line border border-line rounded-lg" x-show="found.length" data-text-link-results>
                     <template x-for="r in found" :key="r.id">
-                        <li><button type="button" class="block w-full text-start px-3 py-1.5 hover:bg-paper" :class="target.id === r.id ? 'bg-paper' : ''" @click="target.id = r.id; target.row = r">
+                        <li><button type="button" class="block w-full text-start px-3 py-1.5 hover:bg-paper" :class="(target.type === 'page' ? pageSource?.source?.id : target.id) === r.id ? 'bg-paper' : ''" @click="pick(r)">
                             <span class="block text-ink font-semibold" x-text="r.label"></span><span class="block text-[11px] text-muted" x-text="r.sub"></span>
                         </button></li>
                     </template>
                 </ul>
-                <p x-show="q.length > 1 && ! found.length && ! searching" class="text-xs text-muted">{{ __('رکوردی پیدا نشد.') }}</p>
+                <p x-show="q.length > 1 && ! found.length && ! searching && ! pageSource" class="text-xs text-muted">{{ __('رکوردی پیدا نشد.') }}</p>
+                {{-- a page of the chosen source: its volume, when it has more than one, and the page (step 14.693) --}}
+                <template x-if="target.type === 'page' && pageSource">
+                    <div class="space-y-1.5 rounded-lg border border-line bg-paper/60 p-2.5 text-xs" data-text-link-page>
+                        <p class="font-semibold text-ink" x-text="pageSource.source?.label"></p>
+                        <p x-show="! pageSource.volumes.length" class="text-muted">{{ __('متن صفحه‌های این منبع در سایت نیست.') }}</p>
+                        <div x-show="pageSource.volumes.length" class="flex flex-wrap items-center gap-2">
+                            <label x-show="pageSource.volumes.length > 1" class="flex items-center gap-1 text-muted">{{ __('جلد') }}
+                                <select x-model.number="target.id" class="rounded-lg border border-line-strong bg-paper px-2 py-0.5 text-ink" data-text-link-volume>
+                                    <template x-for="v in pageSource.volumes" :key="v.id"><option :value="v.id" x-text="v.title || v.number" :selected="v.id === Number(target.id)"></option></template>
+                                </select>
+                            </label>
+                            <label class="flex items-center gap-1 text-muted"><span x-text="pageSource.unit"></span>
+                                <input x-ref="page" x-model="target.page" inputmode="numeric" maxlength="6" class="w-20 rounded-lg border border-line-strong bg-paper px-2 py-0.5 text-ink" data-text-link-page-number @keydown.enter.prevent="saveLink()">
+                            </label>
+                            <span x-show="pageVolume()" class="text-muted" x-text="pageRange()"></span>
+                        </div>
+                    </div>
+                </template>
                 <div class="flex flex-wrap items-center gap-1 text-xs text-muted">
                     {{ __('با نام') }} <input x-model="credit" maxlength="150" placeholder="{{ __('بی‌نام: «یک پژوهشگر»') }}" class="w-44 border border-line-strong rounded-sm px-2 py-0.5 bg-paper text-ink">
                     <span x-text="config.canPublish ? '{{ __('بی‌درنگ منتشر می‌شود.') }}' : '{{ __('پس از داوری منتشر می‌شود.') }}'"></span>
                 </div>
                 <div class="flex items-center gap-2 text-xs">
-                    <span class="text-muted truncate" x-show="target.row" x-text="'← ' + (target.row?.label ?? '')"></span>
+                    <span class="text-muted truncate" x-show="target.type === 'page' ? pageLabel() : target.row" x-text="'← ' + (target.type === 'page' ? pageLabel() : (target.row?.label ?? ''))"></span>
                     <button type="button" class="ms-auto px-3 py-1 text-muted hover:text-ink" @click="linking = false">{{ __('انصراف') }}</button>
-                    <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! target.id" @click="saveLink()" data-text-link-save>{{ __('پیوند بده') }}</button>
+                    <button type="button" class="px-4 py-1 rounded-full bg-cinnabar text-white font-bold disabled:opacity-60" :disabled="saving || ! linkReady()" @click="saveLink()" data-text-link-save>{{ __('پیوند بده') }}</button>
                 </div>
             </div>
 
