@@ -1367,11 +1367,12 @@ class SuggestionRegistry
         // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
-            // a city and a country are vocabulary words: a page of another language shows and takes them in its own (Vocab::word)
-            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true, 'vocab_term' => true],
+            // a city and a country are vocabulary words: a page of another language shows and takes them in its own (Vocab::word);
+            // the form offers the ones the site's libraries have to choose from (Vocabularies::PICKS, step 14.710)
+            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true, 'vocab_term' => true, 'pick' => 'cities'],
             // the other names the library is known by, one to a line (step 14.689)
             'aliases' => ['label' => 'نام‌های دیگر کتابخانه', 'input' => 'list'],
-            'country' => ['label' => 'کشور', 'input' => 'text', 'vocab_term' => true],
+            'country' => ['label' => 'کشور', 'input' => 'text', 'vocab_term' => true, 'pick' => 'countries'],
             'description' => ['label' => 'معرفی کتابخانه', 'input' => 'textarea'],
             // its website and digital copies, one to a line as «label: url» (step 14.689, ExternalLinks::fromLines)
             'links' => ['label' => 'پیوندهای کتابخانه', 'input' => 'textarea', 'links' => true],

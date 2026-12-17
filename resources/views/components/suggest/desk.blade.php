@@ -40,13 +40,17 @@
                 // a list's names as the site has them, which the picker shows as chosen (step 14.682)
                 isset($def['vocab']) => \App\Suggestions\Vocabularies::prefill($record, $field, $current),
                 // a city or a country as this page shows it; the suggestion takes it back to the Persian word (step 14.689)
+                // (one chosen from the list is its stored word, which the picker shows by the page's name for it: step 14.710)
+                isset($def['pick']) => $current ?? '',
                 ! empty($def['vocab_term']) => \App\Support\Vocab::term($current) ?? '',
                 default => $current ?? '',
             },
             // the site's list to choose from, for a subject, a language or a script (step 14.682)
             // (the list itself is fetched when the picker opens, from url)
             'vocab' => isset($def['vocab']) ? ['url' => route('suggestions.vocab', ['list' => $def['vocab'], 'locale' => app()->getLocale()]),
-                'separator' => \App\Suggestions\Vocabularies::separator($def['vocab'])] : null,
+                'separator' => \App\Suggestions\Vocabularies::separator($def['vocab'])]
+                // ...or one word of the libraries' cities or countries (step 14.710)
+                : (isset($def['pick']) ? ['url' => route('suggestions.vocab', ['list' => $def['pick'], 'locale' => app()->getLocale()]), 'separator' => '، ', 'single' => true] : null),
             'pending' => (int) ($pending[$name] ?? 0),
             'adopted' => isset($adopted[$name]),
             'withRow' => ! empty($def['with_row']),

@@ -29,6 +29,13 @@ class Vocabularies
     ];
 
     /**
+     * The words a library's field is chosen from (step 14.710): the cities and countries the site's libraries are in.
+     * One word, not a list of names, and a new one is simply another word: there is no list of its own to add it to,
+     * so the reviewer's form treats the field as the text it is. vocabulary => the column of `libraries`.
+     */
+    public const PICKS = ['cities' => 'city', 'countries' => 'country'];
+
+    /**
      * The list a form offers: the stored (Persian) name, which is submitted, and the name in the page's language, which
      * is shown; for a subject its parent too.
      *
@@ -57,6 +64,13 @@ class Vocabularies
 
     private static function load(string $vocab): array
     {
+        if (isset(self::PICKS[$vocab])) {
+            $column = self::PICKS[$vocab];
+            $items = \App\Models\Library::query()->whereNotNull($column)->where($column, '!=', '')->distinct()->orderBy($column)->pluck($column)
+                ->map(fn ($word) => ['name' => $word, 'label' => \App\Support\Vocab::term($word) ?? $word, 'hint' => null]);
+
+            return self::inPageOrder($items)->values()->all();
+        }
         $model = self::LISTS[$vocab][0];
         $query = $model::query()->orderBy('name');
         if ($vocab === 'subjects') {
@@ -68,14 +82,20 @@ class Vocabularies
             'label' => $term->tr('name') ?? $term->name,
             'hint' => $vocab === 'subjects' ? $term->parent?->tr('name') : null,
         ]);
-        // on a page of another language, in the order of the names it shows: an Arabic one without its «ال»
-        if (app()->getLocale() !== config('locales.default')) {
-            $collator = class_exists(\Collator::class) ? new \Collator(app()->getLocale()) : null;
-            $key = fn ($item) => preg_replace('/^ال/u', '', $item['label']);
-            $items = $items->sort(fn ($a, $b) => $collator ? $collator->compare($key($a), $key($b)) : strcmp($key($a), $key($b)));
-        }
 
-        return $items->values()->all();
+        return self::inPageOrder($items)->values()->all();
+    }
+
+    /** On a page of another language, in the order of the names it shows: an Arabic one without its «ال». */
+    private static function inPageOrder(\Illuminate\Support\Collection $items): \Illuminate\Support\Collection
+    {
+        if (app()->getLocale() === config('locales.default')) {
+            return $items;
+        }
+        $collator = class_exists(\Collator::class) ? new \Collator(app()->getLocale()) : null;
+        $key = fn ($item) => preg_replace('/^ال/u', '', $item['label']);
+
+        return $items->sort(fn ($a, $b) => $collator ? $collator->compare($key($a), $key($b)) : strcmp($key($a), $key($b)));
     }
 
     public static function separator(string $vocab): string

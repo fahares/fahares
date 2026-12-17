@@ -196,7 +196,7 @@ Route::get('/api/suggestions/lookup', [SuggestionController::class, 'lookup'])
     ->name('suggestions.lookup');
 // The site's subjects, languages or scripts for the form's picker, fetched when it opens (step 14.682)
 Route::get('/api/suggestions/vocab/{list}', [SuggestionController::class, 'vocab'])
-    ->whereIn('list', array_keys(\App\Suggestions\Vocabularies::LISTS))
+    ->whereIn('list', array_merge(array_keys(\App\Suggestions\Vocabularies::LISTS), array_keys(\App\Suggestions\Vocabularies::PICKS)))
     ->middleware('throttle:120,1')
     ->name('suggestions.vocab');
 
