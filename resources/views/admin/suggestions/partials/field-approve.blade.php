@@ -35,6 +35,18 @@
                 @endforeach
             </select>
         </div>
+    @elseif($field['input'] === 'choices')
+        {{-- several of the values (step 14.707): the boxes send a list that is joined into applied_value --}}
+        @php $chosen = \App\Suggestions\SuggestionRegistry::choicesOf(old('applied_value', $suggestion->applied_value ?? $suggestion->suggested_value)); @endphp
+        <fieldset class="space-y-1" x-data="{ chosen: @js($chosen), options: @js($field['options']) }">
+            <legend class="font-bold text-ink">مقدار نهایی «{{ $field['label'] }}»</legend>
+            <input type="hidden" name="applied_value" :value="options.filter((o) => chosen.includes(o)).join('، ')">
+            <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                @foreach($field['options'] as $option)
+                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" value="{{ $option }}" x-model="chosen" class="accent-cinnabar"> {{ $option }}</label>
+                @endforeach
+            </div>
+        </fieldset>
     @else
         <div class="space-y-1">
             <label for="applied_value" class="block font-bold text-ink">

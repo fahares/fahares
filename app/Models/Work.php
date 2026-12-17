@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasSourceEntries;
 use App\Models\Concerns\SyncsPrimaryContributor;
 use App\Support\HijriYear;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -103,16 +104,45 @@ class Work extends Model
         return $this->primary_title ?? '';
     }
 
-    /** The work's form in Persian («رساله» for treatise); a value typed by an editor is shown as it stands (step 14.497) */
+    /**
+     * The work's forms, a list of keys of SearchFilters::WORK_FORMS (step 14.707): a treatise half in verse is both. Stored
+     * as a JSON list; one key on its own, a list, or the labels joined by «، » are all read as forms.
+     */
+    protected function workForm(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => self::formsOf($value),
+            set: fn ($value) => ($forms = self::formsOf($value)) ? json_encode($forms, JSON_UNESCAPED_UNICODE) : null,
+        );
+    }
+
+    /** @return list<string> the forms in the order of SearchFilters::WORK_FORMS, a value typed by an editor after them */
+    public static function formsOf(mixed $value): array
+    {
+        if (is_string($value) && str_starts_with(trim($value), '[')) {
+            $value = json_decode($value, true);
+        }
+        $codes = \App\Support\SearchFilters::WORK_FORMS;
+        $forms = [];
+        foreach (is_array($value) ? $value : preg_split('/\s*[،,]\s*/u', (string) $value) as $form) {
+            $form = trim((string) $form);
+            if ($form !== '') {
+                $forms[] = isset($codes[$form]) ? $form : (array_search($form, $codes, true) ?: $form);
+            }
+        }
+        $order = array_flip(array_keys($codes));
+        $forms = array_values(array_unique($forms));
+        usort($forms, fn ($a, $b) => ($order[$a] ?? 99) <=> ($order[$b] ?? 99));
+
+        return $forms;
+    }
+
+    /** The work's forms in the page's language («رساله، منظوم (شعر)»); a value typed by an editor is shown as it stands */
     public function getWorkFormLabelAttribute(): ?string
     {
-        if (! $this->work_form) {
-            return null;
-        }
+        $labels = array_map(fn ($form) => isset(\App\Support\SearchFilters::WORK_FORMS[$form]) ? __(\App\Support\SearchFilters::WORK_FORMS[$form]) : $form, $this->work_form);
 
-        $label = \App\Support\SearchFilters::WORK_FORMS[$this->work_form] ?? null;
-
-        return $label !== null ? __($label) : $this->work_form;
+        return $labels ? implode('، ', $labels) : null;
     }
 
     public function getPersianSlugAttribute(): string
@@ -384,7 +414,8 @@ class Work extends Model
             'volume_number' => (int) $fankha?->volume_number,
             'page_start' => (int) $fankha?->page_start,
             'page_end' => $fankha?->page_end ? (int) $fankha->page_end : null,
-            'work_form' => $this->work_form,
+            // a list: a filter on one form finds every work that has it (step 14.707)
+            'work_form' => $this->work_form ?: null,
             'subject_summary' => $subjectFrom->subject_summary,
             'language_summary' => $languageFrom->language_summary,
             'manuscripts_count' => (int) $this->manuscripts_count,

@@ -103,14 +103,13 @@
                 <x-admin.field label="محل تألیف" for="composition_place" error="composition_place">
                     <input type="text" name="composition_place" id="composition_place" value="{{ old('composition_place') }}" maxlength="300" class="admin-field w-full">
                 </x-admin.field>
-                {{-- one of the forms the site knows, stored as its key (step 14.497) --}}
+                {{-- the forms the site knows, stored as their keys (step 14.497); a work may have more than one (step 14.707) --}}
                 <x-admin.field label="قالب" for="work_form" error="work_form">
-                    <select name="work_form" id="work_form" class="admin-field w-full">
-                        <option value="">—</option>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1">
                         @foreach(\App\Support\SearchFilters::WORK_FORMS as $form => $formLabel)
-                            <option value="{{ $form }}" @selected(old('work_form') === $form)>{{ $formLabel }}</option>
+                            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="work_form[]" value="{{ $form }}" @checked(in_array($form, (array) old('work_form', []), true)) class="accent-cinnabar"> {{ $formLabel }}</label>
                         @endforeach
-                    </select>
+                    </div>
                 </x-admin.field>
             </div>
             <x-admin.field label="آغاز اثر" for="incipit_text" error="incipit_text">

@@ -368,7 +368,8 @@ class SearchFilters
                 'folios_to' => $query->where('folios', '<=', $value),
                 'flags' => array_map(fn ($f) => $query->where($f, true), $value),
                 'note_types' => array_map(fn ($t) => $query->whereIn('manuscripts.id', \App\Support\CollectionIndex::with('note', $t, ManuscriptNote::copiesWith($t))), $value),
-                'work_form' => $query->where('work_form', $value),
+                // a list of forms: the works that have this one among them (step 14.707)
+                'work_form' => $query->whereJsonContains('work_form', $value),
                 'volume' => $query->where('source_items.volume_number', $value),
                 'source_id' => $this->type === 'sources' ? $query->where('source_items.source_id', $value) : $query->whereExists(fn ($q) => $q->from('source_entries')->whereColumn('source_entries.citable_id', 'works.id')
                     ->where('source_entries.citable_type', \App\Models\Work::class)->where('source_entries.source_id', $value)
