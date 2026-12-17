@@ -600,7 +600,7 @@
                                     </template>
                                 </div>
                                 <template x-if="field.canBeAbsent">
-                                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="absent" @change="compose()" class="text-cinnabar"> {{ __('این نسخه در این فهرست نیامده است') }}</label>
+                                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="absent" @change="compose()" class="text-cinnabar"> {{ match ($type) { 'work' => __('این اثر در این منبع نیامده است'), 'library' => __('این کتابخانه در این منبع نیامده است'), default => __('این نسخه در این فهرست نیامده است') } }}</label>
                                 </template>
                                 <p class="text-xs text-muted">{{ __('صفحه‌ای را بنویسید که مدخل از آن آغاز می‌شود.') }}</p>
                             </div>
