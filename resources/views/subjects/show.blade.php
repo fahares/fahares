@@ -27,20 +27,21 @@
                 {{ __('ردۀ اصلی') }}
             @endif
         </p>
-        {{-- the edit mode's ✎ of the name (backlog item 67, phase 3) --}}
-        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">{{ $subject->tr('name') }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></h1>
+        {{-- the edit mode's ✎ of the name (backlog item 67, phase 3), and the suggestion's (step 14.689) --}}
+        <h1 class="font-naskh text-[28px] sm:text-[40px] font-bold leading-[1.6] text-ink">
+            <x-suggest.centered name="name">{{ $subject->tr('name') }} <x-edit.pencil :editor="\App\Support\EditMode::editor('subject', $subject, ['name'])" /></x-suggest.centered>
+        </h1>
         <p class="text-sm text-muted">
             {!! trans_choice(':count اثر', $subject->works_count, ['count' => '<span class="text-ink font-semibold tabular-nums">' . Num::num($subject->works_count) . '</span>']) !!}
             · {!! trans_choice(':count نسخه', $totalManuscripts, ['count' => '<span class="text-ink font-semibold tabular-nums">' . Num::num($totalManuscripts) . '</span>']) !!}
             @if($hasChildren) · {{ trans_choice(':count زیرشاخه', $subject->children->count(), ['count' => Num::num($subject->children->count())]) }} @endif
         </p>
-        {{-- the subject's description, written in the panel or in the edit mode (step 14.462) --}}
+        {{-- the subject's description, written in the panel or in the edit mode (step 14.462); a suggestion takes it too,
+             and with none the line shows in the suggestion mode (step 14.689) --}}
         @php
             $descriptionEditor = \App\Support\EditMode::editor('subject', $subject, ['description']);
         @endphp
-        @if($subject->description || $descriptionEditor)
-            <p class="max-w-3xl mt-1 text-sm leading-loose whitespace-pre-line {{ $subject->description ? 'text-ink' : 'text-muted' }}" @unless($subject->description) x-show="$store.edit.on" x-cloak @endunless data-subject-description>{{ $subject->description ? Num::digits($subject->description) : __('توضیحی ثبت نشده است.') }} <x-edit.pencil :editor="$descriptionEditor" /></p>
-        @endif
+        <p class="suggest-row max-w-3xl mt-1 text-sm leading-loose whitespace-pre-line {{ $subject->description ? 'text-ink' : 'text-muted' }}" @unless($subject->description) x-show="$store.edit.on || $store.suggest.on" x-cloak @endunless data-edit-block data-subject-description>{{ $subject->description ? Num::digits($subject->description) : __('توضیحی ثبت نشده است.') }} <x-edit.pencil :editor="$descriptionEditor" /> <x-suggest.field name="description" /></p>
         @if($topLanguages->isNotEmpty())
             <div class="flex flex-wrap justify-center gap-1.5 mt-1">
                 @foreach($topLanguages as $lang)
@@ -51,6 +52,12 @@
     </header>
 
     <div class="jadval" aria-hidden="true"></div>
+
+    {{-- the way into contributing on this page (step 14.689, backlog item 193) --}}
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <x-suggest.toggle type="subject" />
+        <span class="text-xs text-muted">{{ __('شناسۀ فهارس:') }} <span class="font-mono text-ink font-bold">#{{ $subject->id }}</span></span>
+    </div>
 
     @if($hasChildren)
         <x-ui.section title="{{ __('زیرشاخه‌ها') }}" :count="$subject->children->count()">
@@ -151,5 +158,14 @@
     <x-source.mentions id="mentions" :mentions="$mentions" :paginator="$mentionsPages" title="{{ __('یادکرد در الذریعة') }}"
         note="{{ __('این یادکردها برچسب‌های موضوع در متن الذریعة‌اند که ماشین به این موضوع پیوند داده است، و ممکن است خطا داشته باشند.') }}" />
 
+    <!-- READINGS, RESEARCH NOTES, CONTRIBUTE and CORRECTION HISTORY, as on the other record pages (step 14.689) -->
+    <x-suggest.readings />
+    <x-suggest.notes type="subject" />
+    <x-suggest.contribute type="subject" />
+    <x-record-history :record="$subject" />
+
 </div>
+
+<!-- SUGGESTION DESK: per-field and general correction suggestions -->
+<x-suggest.desk type="subject" :record="$subject" />
 @endsection

@@ -15,7 +15,7 @@ use InvalidArgumentException;
 
 /**
  * The names that have a form of their own in each language (backlog item 138, step 14.657,
- * docs/plans/i18n-suggestions.md): a person's name and other names, a library's full name. Neither form is the
+ * docs/plans/i18n-suggestions.md): a person's name and other names, a library's full name, a subject's name (step 14.689). Neither form is the
  * original of the other. On a page of a language the suggestion form shows that language's form, the suggestion is
  * about it, and approving it writes that form alone: the other language's form changes only when a reviewer says so.
  *
@@ -38,6 +38,8 @@ final class LocalForms
             // a person's names have an Arabic form only (people.name_ar, aliases_ar)
             $record instanceof Person => $locale === 'ar' && (in_array($field['name'], ['name', 'aliases'], true) || (isset($field['alias']) && $field['alias'] !== 'new')),
             $record instanceof Library => $field['name'] === 'full_name',
+            // a subject's name is shown in the page's language (HasTranslations); its form there is a translation (step 14.689)
+            $record instanceof \App\Models\Subject => $field['name'] === 'name',
             // a long text whose page of that language shows a translation of it as it stands (step 14.669)
             default => self::isTranslation($record, $field) && self::translation($record, $field, $locale) !== null,
         };
@@ -326,6 +328,7 @@ final class LocalForms
         return match (true) {
             $record instanceof Person => in_array($field['name'], ['name', 'aliases'], true) || isset($field['alias']),
             $record instanceof Library => $field['name'] === 'full_name',
+            $record instanceof \App\Models\Subject => $field['name'] === 'name',
             default => false,
         };
     }

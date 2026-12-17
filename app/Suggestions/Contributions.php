@@ -589,6 +589,7 @@ class Contributions
             'person' => __('این شخص'),
             'library' => __('این کتابخانه'),
             'cataloger' => __('این فهرست‌نگار'),
+            'subject' => __('این موضوع'),
             'source' => __('این منبع'),
             default => __('این رکورد'),
         };

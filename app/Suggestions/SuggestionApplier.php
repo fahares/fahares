@@ -181,6 +181,10 @@ class SuggestionApplier
                 if ($record instanceof \App\Models\Work && $name === 'bibliography') {
                     return $this->applyBibliography($record, $items);
                 }
+                // a cataloger's sources: «عنوان | https://…» is a linked one, as the panel's form reads it (step 14.689)
+                if (! empty($field['cataloger_sources'])) {
+                    $items = array_map(\App\Http\Controllers\Admin\CatalogerController::parseSource(...), $items);
+                }
                 if (isset($field['meta_key'])) {
                     $meta = $record->metadata ?? [];
                     // a list of objects keeps what each item holds besides its text (step 14.689)

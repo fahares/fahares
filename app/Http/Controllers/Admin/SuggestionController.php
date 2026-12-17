@@ -1553,6 +1553,10 @@ class SuggestionController extends Controller
     public static function recordId(string $type, string $ref): ?int
     {
         $ref = strtr($ref, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']);
+        // a subject's page (step 14.689): /subjects/12-…
+        if ($type === 'subject') {
+            return preg_match('~/subjects/(\d+)~u', $ref, $m) || preg_match('/^\s*#?(\d+)\s*$/u', $ref, $m) ? (int) $m[1] : null;
+        }
         if ($type === 'cataloger') {
             return preg_match('~/catalogers/(\d+)~u', $ref, $m) || preg_match('/^\s*#?(\d+)\s*$/u', $ref, $m) ? (int) $m[1] : null;
         }
