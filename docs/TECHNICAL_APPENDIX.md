@@ -18890,6 +18890,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **وارسی دقیق‌تر (`../fahares-sources/mt/review/recheck.py`):** هر واژۀ فارسیِ بیرون از «» در ترجمه باید با یک همسایه‌اش عیناً در متن فارسی باشد (پس از یکی کردن ي/ی، ك/ک، ة/ه، همزه‌ها و نیم‌فاصله)؛ تا ۵٪ خطا. ۶۳۶ متن گذشت. بازگرداندن خودکار نقل‌ها از متن اصلی کنار گذاشته شد: جایی که گیومه‌های منبع بد جفت شده‌اند، سخن فهرست‌نگار را هم فارسی می‌کرد.
 - **بازخوانی:** ۱۷۰ مورد در سه پرونده (`review/in-N.json`) به سه زیرعامل Opus؛ `review/out-N.json`: ۵۸ اصلاح، ۱۱۲ بی‌تغییر، ۳ مورد که کل متن نقل تشخیص داده شد و همان فارسی ماند. این‌ها با `prompt: fa-ar-2-read` در `translated.jsonl` آمده‌اند. وارسی خودکار هنوز ۱۶۴ «quote changed» بر آن‌ها می‌گیرد (نام در «» با املای عربی، سخن فهرست‌نگار درون گیومه): داوری خواننده بر آن مقدم گرفته شد.
 - **آمادۀ ورود:** `../fahares-sources/mt/new2.jsonl`، ۸۰۶ سطر (۳۷۵ `work`، ۴۳۱ `manuscript_note`).
+
+### گام ۱۴.۶۸۷: حاشیه در صفحۀ مدخل منبع و یادداشت‌های یک متن در دو نشانی
+- `NoteLink::textTargets($record, $page)`: رکوردهایی که یادداشتشان روی همین متن است. برای صفحۀ منبع، خود صفحه و مدخل‌هایی که `page_start ≤ page ≤ page_end` دارند (حداکثر ۱۰۰). برای مدخل، خود مدخل و صفحه‌هایش (حداکثر ۳۱ صفحه). `scopeOnText($targets)` پیوندهای هر یک از آن‌ها را می‌گیرد. `shownOn()` و `<x-text-notes>` از این‌ها استفاده می‌کنند. هر سطر یادداشت `elsewhere` دارد (پیوندش به رکورد دیگری است) و یادداشتی که به هر دو پیوند دارد، یک بار و با پیوند خود رکورد می‌آید.
+- `text-anchor.js`: حاشیه هر جا `[data-note-rail]` باشد برپا می‌شود. یادداشت `elsewhere` که تکه‌اش پیدا نشود به `lost` نمی‌رود، و حذفش از شمار یادداشت‌های رکورد کم نمی‌کند.
+- `source-items/show.blade.php`: `note-page`، `data-note-page`، `data-note-column`، سرآغاز `[data-page-head]` (تصویر حداکثر سه برگه، آثار فهارس، «متن کامل ص …» و `[data-page-tools]` برای دکمۀ حاشیه) و `div.relative[data-note-sheet]` گرد متن با `div.note-rail[data-note-rail]`. کلیدهای «… روی متن این مدخل» با عربی‌شان افزوده شدند.
+- آزمون: `PublicTextNotesTest::test_a_note_on_a_page_shows_on_its_entry_and_one_on_the_entry_on_its_page`.
 - **اجرای تولید (۲۵ آذر ۱۴۰۵، `prod-run`):** `new2.jsonl` (۸۰۶ سطر، با `md5sum -c`). بی `--write` و با آن: `lines 806, bad_line 0, new 805, stale 1`؛ پس از آن `machine_translations` ۴۸٬۰۶۱ و `machine_text_translations` ۸۷٬۹۲۹ ردیف، `works` با معرفی ۴۸٬۰۷۶. پشتیبان جدا گرفته نشد: فقط ردیف تازه در دو جدول ترجمه؛ `fahares:reviewed-drift` پس از اجرا: «Every reviewed correction still holds». `/tmp/mt686` پاک شد.
 
 ### گام ۱۴.۶۸۸: جست‌وجوی بی‌اعتنا به املا در فهرست‌های کوچک
@@ -18900,3 +18906,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مرورگر:** `resources/js/normalize.js` (`normalize`، `matches`) همان صورت‌ها را دارد و به نام `window.faNormalize` و `window.faMatches` در دسترس است: فهرست منابع، نسخه‌های دیگر در مقایسه، فهرست موضوعات و `x-search.combobox`. `vocab-picker.js` آن را وارد می‌کند.
 - **آزمون:** `TextSearchTest` (برابری `sql('?')` در MariaDB با `needle()`، فهرست‌نگاران و کتابخانه‌ها با املای عربی).
 - **معرفی‌های عوض‌شده (۲۵ آذر ۱۴۰۵):** `mt:export` روی پروداکشن (فقط خواندن، با ssh ساده): `to_translate 18, chars 32122`؛ پوشۀ `../fahares-sources/mt/works-new/`. `mt-translate run` با `MT_GROUP_ITEMS=1`: ۱۲ پذیرفته، ۶ رد (۰٫۷۲ دلار). شش مورد با وارسی دقیق‌تر و خواندن پذیرفته شد (چهار نقل فارسیِ حفظ‌شده، دو نام درون «» با املای عربی؛ `prompt: fa-ar-2-read`). ورود با `prod-run --wait` پس از استقرار دستۀ ۵۰۸: `lines 18, new 16, changed 2`؛ صدور دوباره در همان اجرا: `texts 48076, translated 48076, to_translate 0`.
+
+### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
+
+- **سرور:** `SuggestionInput::rules()` مقدار را فقط برای `kind=general` الزامی می‌داند و `clear` را می‌پذیرد. `columns()` برای `kind=field` همان سنجش‌های `Admin\SuggestionController::convert` (گام ۱۴.۶۰) را دارد: `SuggestionRegistry::clearable($field)`، مقدار کنونی ناتهی، و بی `clear` مقدار ناتهی («متن پیشنهاد را وارد کنید.»). با `clear`، `suggested_value` تهی است، `payload.clear = true` است و `person_id` و آوانگاری فرستاده نمی‌شوند. `MySuggestionsController::update` همین را به کار می‌برد و `SuggestionEditForm` حالت `clear` را به فرم ویرایش می‌دهد.
+- **فرم:** `x-suggest.desk` برای هر فیلد `clearable` را می‌فرستد (`clearable()` و مقدار کنونی ناتهی). `suggest-desk.js` وضعیت `clear` و `clearing` را دارد و در پیش‌نویس نگهش می‌دارد. خانه‌های مقدار درون `x-if="!clearing"` است تا `required` آن‌ها ارسال را نبندد.
+- **داوری:** بی‌تغییر؛ `field-approve` برای شخص گزینۀ `clear` را از پیش برمی‌گزیند و برای فیلدهای دیگر `applied_value` تهی فیلد را خالی می‌کند (`resolution.cleared`).
+- **آزمون:** `SuggestClearTest`.
+
+### گام ۱۴.۶۹۱: نشان زبان متن چاپی
+- `source-items/show.blade.php`: `<x-ui.source-text :lang="$item->source->language">`، و `DataLang::attr()` روی `h1` وقتی مدخل عنوان دارد. `source-pages/show.blade.php`: `@datalang($source->language)` روی `.book-sheet__body`.
+- آزمون: `PublicTextNotesTest::test_a_page_and_an_entry_say_the_language_of_their_printed_text`. نشانی‌های عربی پیش از باز کردن صفحۀ عربی ساخته می‌شوند، چون پس از آن `route()` پیشوند `/ar` را خودش می‌افزاید.

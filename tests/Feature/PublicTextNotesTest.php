@@ -108,6 +108,53 @@ class PublicTextNotesTest extends TestCase
         $this->get($url)->assertDontSee($margin);
     }
 
+    public function test_a_note_on_a_page_shows_on_its_entry_and_one_on_the_entry_on_its_page(): void
+    {
+        // one printed text under two addresses (step 14.687): the page and the entry printed on it
+        [$url, $link] = $this->page();
+        $volume = SourceVolume::find($link['id']);
+        $item = \App\Models\SourceItem::create(['source_id' => $volume->source_id, 'source_volume_id' => $volume->id, 'volume_number' => 2,
+            'item_key' => (string) random_int(10000, 99999), 'position' => 1, 'kind' => 'entry', 'page_start' => 41, 'page_end' => 41, 'title' => 'کشف الغطاء',
+            'title_normalized' => 'کشف الغطاء', 'text' => 'کشف الغطاء عن مبهمات الشریعة الغراء، نسخة بخط المؤلف', 'text_status' => 'auto']);
+        // as the page's Js::from writes it, its quotes as \u0022
+        $elsewhere = fn ($response) => str_contains($response->getContent(), 'elsewhere\\u0022:true');
+
+        $writer = $this->user();
+        $this->actingAs($writer);
+        $this->write($link, false);
+        $entry = $this->get($item->url())->assertOk()->assertSee('note-margin-on')->assertSee('data-note-rail', false)->assertSee('این نسخه به خط مؤلف نیست');
+        $this->assertTrue($elsewhere($entry));
+        $page = $this->get($url)->assertSee('این نسخه به خط مؤلف نیست');
+        $this->assertFalse($elsewhere($page));
+
+        // and the other way: written on the entry, shown on its page; another page of the volume has neither
+        $this->postJson(route('desk.notes.store'), ['body' => 'عنوان در نسخه‌ها دیگر است', 'link' => ['type' => 'source-item', 'id' => $item->id],
+            'anchor' => ['quote' => 'مبهمات الشریعة', 'prefix' => 'عن', 'suffix' => '']])->assertOk();
+        $this->get($url)->assertSee('عنوان در نسخه‌ها دیگر است');
+        $this->assertSame(1, NoteLink::onText(NoteLink::textTargets($volume, 41))->where('linkable_type', \App\Models\SourceItem::class)->count());
+        $this->assertSame([[SourceVolume::class, $volume->id, 42]], NoteLink::textTargets($volume, 42));
+    }
+
+    public function test_a_page_and_an_entry_say_the_language_of_their_printed_text(): void
+    {
+        // the source's language on a page of another (step 14.691); none on a page of its own
+        [$url, $link] = $this->page();
+        $volume = SourceVolume::find($link['id']);
+        $volume->source->update(['language' => 'ar']);
+        $item = \App\Models\SourceItem::create(['source_id' => $volume->source_id, 'source_volume_id' => $volume->id, 'volume_number' => 2,
+            'item_key' => (string) random_int(10000, 99999), 'position' => 1, 'kind' => 'entry', 'page_start' => 41, 'page_end' => 41, 'title' => 'کشف الغطاء',
+            'title_normalized' => 'کشف الغطاء', 'text' => 'کشف الغطاء عن مبهمات الشریعة الغراء', 'text_status' => 'auto']);
+        $this->get($url)->assertSee('class="book-sheet__body" x-ref="sheet" lang="ar"', false);
+        $entry = $this->get($item->url())->assertSee('text-balance" lang="ar">کشف الغطاء</h1>', false)->getContent();
+        $this->assertMatchesRegularExpression('/x-ref="text" lang="ar"/', $entry);
+
+        // the paths taken first: once a page of the prefix is open, route() writes its addresses with it
+        [$pagePath, $entryPath] = [parse_url($url, PHP_URL_PATH), parse_url($item->url(), PHP_URL_PATH)];
+        config(['locales.supported.ar.status' => 'public']);
+        $this->get('/ar' . $pagePath)->assertOk()->assertSee('x-ref="sheet">', false);
+        $this->get('/ar' . $entryPath)->assertOk()->assertSee('text-balance">کشف الغطاء</h1>', false)->assertDontSee('x-ref="text" lang="ar"', false);
+    }
+
     public function test_a_public_note_under_a_name_leads_to_its_writer_and_an_unnamed_one_does_not(): void
     {
         [$url, $link] = $this->page();
