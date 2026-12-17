@@ -65,7 +65,7 @@ class LibraryController extends Controller
         // its catalogues printed as parts of a volume that holds several libraries' («نشریه» 5, pp. 8–107), step 14.50
         $parts = collect();
         if (\App\Models\CatalogVolumePart::ready()) {
-            $parts = \App\Models\CatalogVolumePart::with('catalogers:id,name')->where('library_id', $library->id)->get();
+            $parts = \App\Models\CatalogVolumePart::with('catalogers:id,name,name_ar')->where('library_id', $library->id)->get();
             $volumes = \App\Models\SourceVolume::with('source:id,code,title')->whereIn('id', $parts->pluck('catalog_volume_id'))->get()->keyBy('id');
             $parts = $parts->filter(fn ($p) => $volumes[$p->catalog_volume_id]?->source)
                 ->each(fn ($p) => $p->setRelation('sourceVolume', $volumes[$p->catalog_volume_id]))

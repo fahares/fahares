@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', __(':name | کارنامه فهرست‌نگاری نسخ خطی', ['name' => $cataloger->display_name]))
-@section('meta_description', __('شناسنامه، بیوگرافی و کارنامه فهرست‌نگاری :name مشتمل بر مجلدات فهارس و :count نسخه خطی توصیف‌شده در پایگاه فهارس', ['name' => $cataloger->display_name, 'count' => \App\Support\Num::num($cataloger->manuscripts_count)]))
+@section('title', __(':name | کارنامه فهرست‌نگاری نسخ خطی', ['name' => $cataloger->tr('name')]))
+@section('meta_description', __('شناسنامه، بیوگرافی و کارنامه فهرست‌نگاری :name مشتمل بر مجلدات فهارس و :count نسخه خطی توصیف‌شده در پایگاه فهارس', ['name' => $cataloger->tr('name'), 'count' => \App\Support\Num::num($cataloger->manuscripts_count)]))
 
 @section('content')
 @php
@@ -16,14 +16,14 @@
         <span aria-hidden="true">/</span>
         <a href="{{ route('catalogers.index') }}" class="hover:text-cinnabar">{{ __('فهرست‌نگاران') }}</a>
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold">{{ $cataloger->display_name }}</span>
+        <span class="text-ink font-semibold">{{ $cataloger->tr('name') }}</span>
     </nav>
 
     <header class="text-center grid justify-items-center gap-2 pb-6">
         <div class="w-64 sm:w-80 aspect-[4/5] rounded-t-full rounded-b-sm border border-gold p-1 bg-surface mb-2">
             <div class="w-full h-full rounded-t-full rounded-b-[2px] overflow-hidden bg-paper grid place-items-center">
                 @if($cataloger->avatar_url)
-                    <img src="{{ $cataloger->avatar_url }}" alt="{{ $cataloger->name }}" class="w-full h-full object-cover sepia-[.85] contrast-[1.05]">
+                    <img src="{{ $cataloger->avatar_url }}" alt="{{ $cataloger->tr('name') }}" class="w-full h-full object-cover sepia-[.85] contrast-[1.05]">
                 @else
                     <x-ui.no-picture />
                 @endif
@@ -31,7 +31,7 @@
         </div>
         <p class="text-xs font-bold text-cinnabar">{{ __('فهرست‌نگار و نسخه‌شناس') }}</p>
         {{-- the edit mode's ✎ of the name and of the biography (backlog item 67, phase 3) --}}
-        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $cataloger->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('cataloger', $cataloger, ['name'])" /></h1>
+        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $cataloger->tr('name') }} <x-edit.pencil :editor="\App\Support\EditMode::editor('cataloger', $cataloger, ['name'])" /></h1>
         {{-- the rest of the panel's form in the edit mode (step 14.462): an empty line shows only there --}}
         @php
             $edit = fn (array $columns, ?string $label = null) => \App\Support\EditMode::editor('cataloger', $cataloger, $columns, $label);

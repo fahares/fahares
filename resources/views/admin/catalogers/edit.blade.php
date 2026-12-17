@@ -49,6 +49,10 @@
             <input type="text" name="name" id="name" value="{{ old('name', $cataloger->name) }}" required maxlength="255" class="admin-field w-full font-bold">
         </x-admin.field>
 
+        <x-admin.field label="نام عربی" for="name_ar" error="name_ar" hint="نگارش عربی نام برای صفحه‌های عربی؛ نام فارسی دست نمی‌خورد.">
+            <input type="text" name="name_ar" id="name_ar" dir="rtl" lang="ar" value="{{ old('name_ar', $cataloger->name_ar) }}" maxlength="255" class="admin-field w-full">
+        </x-admin.field>
+
         <x-admin.field :label="$creating ? 'تصویر (اختیاری)' : 'تصویر تازه (اختیاری)'" for="avatar" error="avatar" hint="بهترین ابعاد: کادر مربعی ۱:۱ با چهره در میانه (حداکثر ۳ مگابایت).">
             <x-admin.file name="avatar" accept="image/*" />
         </x-admin.field>
