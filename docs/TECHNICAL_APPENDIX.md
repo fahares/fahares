@@ -19155,3 +19155,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
 - **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
 
+
+### گام ۱۴.۷۱۳: صف بررسی جفت‌های نامعلوم مؤید و رضوی، و ادغام کاتب دورۀ مفتاح الکرامه
+- **داده:** `database/data/moayyed_razavi_twins_3.json`: `fix`، `note`، `credit` (نام پیشنهاددهنده)، ۳۰ `queue` (`removed` مؤید، `kept` رضوی، `cluster`، `verdict` و `question`، متن پیشنهاد) و یک `people` (67498 ← 67505، با `why`).
+- **`FormerLocation`:** `of($copy, $note)` (کتابخانه، شهر، شماره، `range_from/to`، `folios`، `catalog` از `catalog_citation`، `note`)، `add` و `remove` (ذخیره نمی‌کنند). فرمان هم اکنون از این‌ها استفاده می‌کند.
+- **میز پیشنهادها:** در شاخۀ ادغام `SuggestionController::approve`، اگر `payload.keep_place` روشن باشد، رکورد حذف‌شده همان رکورد پیشنهاد باشد (`keep=target`) و دو نسخه در دو کتابخانه باشند، پیش از `mergeManuscript` یک `former_locations` (با `payload.place_note`) روی نسخۀ ماندنی ذخیره می‌شود و در `new_values.former_location` لاگ می‌ماند. `AuditLogController::rollbackMerge` پس از `undoManuscriptMerge` آن را برمی‌دارد.
+- **فرمان:** بخش `queue` برای هر جفت یک `FieldSuggestion` در انتظار می‌سازد: `kind=relation`، `field_name=duplicate`، روی نسخۀ مؤید، `payload` = `target_id` نسخۀ رضوی، `keep_place`، `place_note`، `corpus_fix`، و `rationale_citation` از ارجاع دو نسخه. پیشنهادی با همان هدف «done before» است. `--revert` پیشنهادهای هنوز در انتظار را پاک می‌کند و آن‌هایی را که بازبین تصمیمشان را گرفته نگه می‌دارد.
+- **کنار رفته:** چهار جفت (خوشه‌های ۱۳، ۲۳، ۶۲ و ۹۷) که رکورد مؤیدشان در نامزد دیگری ادغام شده است.
+- **شخص ۶۷۵۰۵:** مؤید ج ۱، ص ۱۲۷ (نسخۀ ۱۲۶، کتاب الطهارة): «زين الدين علي بن بهاء الدين محمد العاملي الحلي الأسدي المتصل نسبه إلى حبيب بن مظاهر … عصر الإثنين 11 صفر من سني المائة الثالثة بعد الألف». نسخه‌های ۱۲۷ تا ۱۳۲: «بنفس الخط الذي في النسخة رقم 126»، با مهر «عبده الراجي عبدالغني 1288». نسخۀ ۱۲۶ در فنخا زیر شیخ علی حیدر نیامده است.
+- **تمرین روی `fahares_prod`:** ۳۰ پیشنهاد، ۱ ادغام شخص، ۰ قفل، ۰ ناپیدا. `--revert` شمار شخص‌ها و `field_suggestions` را برگرداند.
+- **آزمون:** `MoayyedTwinsTest` (آزمون سوم)، `MergeComparisonTest`.

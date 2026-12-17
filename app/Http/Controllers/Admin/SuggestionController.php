@@ -470,11 +470,20 @@ class SuggestionController extends Controller
                     [$source, $kept] = ($validated['keep'] ?? 'target') === 'source' ? [$other, $record] : [$record, $other];
                     // The comparison table of each direction posts its own choices (backlog item 46)
                     $fields = (array) $request->input('fields.' . ($validated['keep'] ?? 'target'), []);
+                    // One copy described in two catalogues, under the library it left and the one it is in now (step
+                    // 14.713): the removed record's place stays on the kept one as a former location
+                    $former = null;
+                    if ($source instanceof Manuscript && ! empty($suggestion->payload['keep_place']) && $source->is($record)
+                        && (int) $source->library_id !== (int) $kept->library_id) {
+                        $former = \App\Support\FormerLocation::of($source, $suggestion->payload['place_note'] ?? null);
+                        \App\Support\FormerLocation::add($kept, $former);
+                        $kept->save();
+                    }
                     $result = $source instanceof Manuscript ? $merger->mergeManuscript($source, $kept, $fields) : $merger->mergeWork($source, $kept, $fields);
                     $log = [
                         'action' => 'merge', 'type' => $kept::class, 'id' => $kept->id,
                         'old' => ['source_id' => $source->id] + $result,
-                        'new' => ['target_id' => $kept->id],
+                        'new' => ['target_id' => $kept->id] + ($former ? ['former_location' => $former] : []),
                     ];
                     $resolution = ['applied' => true, 'kept_id' => $kept->id, 'removed_id' => $source->id];
                 }
