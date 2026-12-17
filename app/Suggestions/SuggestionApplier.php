@@ -42,13 +42,39 @@ class SuggestionApplier
             return $this->applySourceEntry($record, $field, $value);
         }
 
+        // ...and so does a column of a source's volume or of a volume's part (step 14.689)
+        if (isset($field['child'])) {
+            $child = $field['child'];
+            $row = $child['class']::find($child['id']);
+            if (! $row || ! $record instanceof \App\Models\Source || $child['source_id'] !== (int) $record->getKey()) {
+                throw new InvalidArgumentException('این جلد یا بخش از این منبع نیست.');
+            }
+            if ($child['column'] === 'pages') {
+                // «12–40» or «12»: the first and last page of a part (step 14.689)
+                preg_match_all('/\d+/', $this->latinDigits((string) $value), $m);
+                $pages = array_map('intval', $m[0]);
+                if ($value !== null && (! $pages || count($pages) > 2 || (isset($pages[1]) && $pages[1] < $pages[0]))) {
+                    throw new InvalidArgumentException('صفحه‌ها را به شکل «۱۲–۴۰» یا «۱۲» بنویسید.');
+                }
+                $before = ['page_first' => $row->page_first, 'page_last' => $row->page_last];
+                $value = ['page_first' => $pages[0] ?? null, 'page_last' => $pages[1] ?? null];
+                $row->update($value);
+            } else {
+                $before = $row->{$child['column']};
+                $row->update([$child['column'] => $value]);
+            }
+            $entry = ['class' => $child['class'], 'id' => $row->id, 'column' => $child['column']];
+
+            return ['old' => ['source_child' => $entry + ['value' => $before]], 'new' => ['source_child' => $entry + ['value' => $value]], 'resolution' => ['child' => $entry]];
+        }
+
         // ...and so does a work's numbered incipit or explicit, or a part's (step 14.689)
         if (isset($field['work_excerpt_id'])) {
             return $this->applyWorkExcerpt($record, $field, (string) $value);
         }
 
         // A copy's typed note lives in its own table too
-        if (isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) {
+        if (isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of']) || isset($field['note_author_of'])) {
             $result = $this->applyNote($record, $field, $value);
             // the search document holds the types of the copy's notes (step 14.269)
             $record->load('notes')->searchable();
@@ -61,7 +87,10 @@ class SuggestionApplier
             return $this->applyCollection($record, $field, $value, ($input['collection_basis'] ?? null) === 'catalogue' ? 'catalogue' : 'editor');
         }
 
-        switch ($field['input']) {
+        // a record's external links, one to a line (step 14.689)
+        if (! empty($field['links'])) {
+            $record->links = \App\Support\ExternalLinks::fromLines($record, $value);
+        } else switch ($field['input']) {
             case 'catalog_page':
                 $page = SuggestionRegistry::parseCatalogPage($value);
                 if (! $page) {
@@ -247,6 +276,10 @@ class SuggestionApplier
         $record->save();
         $new = $record->getChanges();
         unset($new['updated_at']);
+        // a library's city is copied onto its manuscripts and their search documents (step 14.689)
+        if ($record instanceof \App\Models\Library && array_key_exists('city', $new)) {
+            $record->syncManuscriptCopies();
+        }
         // the rows of the copy's incipits or explicits that changed, for the log to put back one by one (step 14.544)
         if ($this->excerptChange !== null) {
             $record->excerptRowsWritten = false;
@@ -411,7 +444,7 @@ class SuggestionApplier
 
             return ['old' => ['notes' => []], 'new' => ['notes' => ['id' => $note->id, 'type' => $note->type, 'text' => $note->text]], 'resolution' => ['note_id' => $note->id]];
         }
-        $note = ManuscriptNote::find($field['note_id'] ?? $field['note_type_of']);
+        $note = ManuscriptNote::find($field['note_id'] ?? $field['note_type_of'] ?? $field['note_author_of']);
         if (! $note || (int) $note->manuscript_id !== (int) $record->getKey()) {
             throw new InvalidArgumentException('این یادداشت از این نسخه نیست.');
         }
@@ -426,6 +459,13 @@ class SuggestionApplier
             $note->update(['type' => $type, 'typed_by' => 'editor', 'also' => array_values(array_diff((array) $note->also, [$type])) ?: null]);
 
             return ['old' => ['notes' => $old], 'new' => ['notes' => ['id' => $note->id, 'type' => $type]], 'resolution' => ['note_id' => $note->id]];
+        }
+        // whether the note is the author's (step 14.689); «not the author's» drops the doubt beside it
+        if (isset($field['note_author_of'])) {
+            $by = in_array($value, ['1', 'true', 'بله'], true);
+            $note->update(['by_author' => $by] + ($by ? [] : ['by_author_hedge' => null]));
+
+            return ['old' => ['notes' => $old], 'new' => ['notes' => ['id' => $note->id, 'by_author' => $by]], 'resolution' => ['note_id' => $note->id]];
         }
         if ($value === null) {
             $note->delete();

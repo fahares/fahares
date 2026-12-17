@@ -205,6 +205,7 @@ class Contributions
             'record_relation' => self::recordRelation($s, $resolution, $target),
             // a wrong relation taken away (step 14.689)
             'remove_relation' => ['before' => self::recordLink($target, $resolution['to'] ?? $s->payload['target_id'] ?? null)],
+            'remove_text_relation' => ['before' => self::plain($resolution['text'] ?? null)],
             // the other work has no record: its title and author as text (step 14.280)
             'text_relation' => [
                 'after' => self::plain($resolution['text'] ?? $s->suggested_value),
@@ -479,6 +480,9 @@ class Contributions
         }
         if ($apply === 'split' && ! $own) {
             return self::sentence(__(':self از تفکیک :record ساخته شد.'), ['self' => $self, 'record' => $other ?? __('رکورد دیگری')]);
+        }
+        if ($apply === 'remove_text_relation') {
+            return self::flatten([$where, self::sentence(__('رابطه با «:text» حذف شد.'), ['text' => $item['before']['label'] ?? __('اثری بیرون از فهارس')])]);
         }
         if ($apply === 'remove_relation') {
             return self::flatten([$where, self::sentence(__('رابطه با «:record» حذف شد.'), ['record' => $item['before'] ? $quote($item['before']) : __('رکورد دیگری')])]);

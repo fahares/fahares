@@ -120,6 +120,8 @@ class SuggestionRegistry
             'person_role_removed' => ['label' => 'یکی از اشخاص مرتبط با این اثر نادرست ثبت شده است و باید حذف شود', 'target' => 'person', 'target_optional' => true, 'action' => 'حذف شخص مرتبط با اثر', 'apply' => 'person_role', 'remove' => true],
             'work_relation' => ['label' => 'این اثر با اثر دیگری رابطه دارد (شرح، حاشیه، ترجمه، تلخیص، نظم، تکمله، ردیه…)', 'target' => 'work', 'action' => 'ثبت رابطۀ دو اثر', 'apply' => 'record_relation'],
             'work_relation_removed' => ['label' => 'رابطۀ این اثر با اثر دیگری نادرست ثبت شده است و باید حذف شود', 'target' => 'work', 'action' => 'حذف رابطۀ دو اثر', 'apply' => 'remove_relation'],
+            // ...and with a work that has no record (work_text_relations), sent from that row's own button
+            'work_relation_text_removed' => ['label' => 'این رابطه با اثری بیرون از فهارس نادرست ثبت شده است و باید حذف شود', 'target' => null, 'action' => 'حذف رابطه با اثری بیرون از فهارس', 'apply' => 'remove_text_relation', 'from_row' => true],
             // The other work has no record on the site (step 14.280): its title and author are the submitted text, and
             // the relation is a row of work_text_relations. no_direct: there is no second record for the panel's tools.
             'work_relation_text' => ['label' => 'این اثر با اثری رابطه دارد که در فهارس رکوردی ندارد (شرح، حاشیه، ترجمه…)', 'target' => null, 'action' => 'ثبت رابطه با اثری بیرون از فهارس', 'apply' => 'text_relation', 'needs_text' => true, 'no_direct' => true],
@@ -364,6 +366,8 @@ class SuggestionRegistry
             'person' => self::aliasField($name),
             // its place in a source, on the card of «در منابع» (step 14.689)
             'library' => self::sourceEntryField($name),
+            // a column of one of its volumes or of a volume's parts (step 14.689)
+            'source' => self::sourceChildField($name),
             default => null,
         };
 
@@ -383,13 +387,14 @@ class SuggestionRegistry
 
             return $own ? ['name' => $field['name']] + $own : null;
         }
-        if (! $field || (isset($field['work_excerpt_id']) && ! \App\Models\TextExcerpt::whereKey($field['work_excerpt_id'])->where('owner_type', $record::class)->where('owner_id', $record->id)->exists())
+        if (! $field || (isset($field['child']) && ! ($record instanceof Source && $field['child']['source_id'] === (int) $record->id))
+            || (isset($field['work_excerpt_id']) && ! \App\Models\TextExcerpt::whereKey($field['work_excerpt_id'])->where('owner_type', $record::class)->where('owner_id', $record->id)->exists())
             || (isset($field['entry_id']) && ! SourceEntry::whereKey($field['entry_id'])->where('citable_type', $record::class)->where('citable_id', $record->id)->exists())
             || (isset($field['bibliography']) && ! array_key_exists($field['name'], self::recordFields($record)))
             // an old list of notes the page no longer shows (step 14.683)
             || (! empty($field['one_line_items']) && ! array_key_exists($field['name'], self::recordFields($record)))
             // a note of this very copy, or a new one of a type the copy can take
-            || ((isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) && ! array_key_exists($field['name'], self::recordFields($record)))
+            || ((isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of']) || isset($field['note_author_of'])) && ! array_key_exists($field['name'], self::recordFields($record)))
             // one of the copy's incipits or explicits, or one more of them (step 14.419)
             // (a field named by its text, from before the rows of step 14.544, while the text is the copy's)
             || (isset($field['quote_item']) && ! array_key_exists($field['name'], self::recordFields($record)) && ! ($field['quote_item'] !== 'new' && ! isset($field['excerpt_id']) && self::quoteItem($record, $field)))
@@ -519,6 +524,39 @@ class SuggestionRegistry
     /** The address field of a manuscript's entry in another source (step 13.3). */
     public const SOURCE_ENTRY_PREFIX = 'source_entry_';
 
+    /**
+     * The columns of a source's volumes and of their parts that its page shows (step 14.689): «volume_{id}_title»,
+     * «volume_{id}_year», «part_{id}_title», «part_{id}_pages». kind => what => [column, label, label with the volume's number, required]
+     *
+     * @i18n
+     */
+    private const SOURCE_CHILD_LABELS = ['عنوان جلد :n', 'سال نشر جلد :n', 'عنوان بخشی از جلد :n', 'صفحه‌های بخشی از جلد :n'];
+
+    private const SOURCE_CHILDREN = [
+        'volume' => ['title' => ['title', 'عنوان جلد', 0, false], 'year' => ['publication_year', 'سال نشر جلد', 1, false]],
+        'part' => ['title' => ['title', 'عنوان بخش', 2, true], 'pages' => ['pages', 'صفحه‌های بخش', 3, false]],
+    ];
+
+    public static function sourceChildField(string $name, ?Model $row = null): ?array
+    {
+        if (! preg_match('/^(volume|part)_(\d+)_(title|year|pages)$/', $name, $m) || ! isset(self::SOURCE_CHILDREN[$m[1]][$m[3]])) {
+            return null;
+        }
+        [$column, $label, $key, $required] = self::SOURCE_CHILDREN[$m[1]][$m[3]];
+        $class = $m[1] === 'volume' ? \App\Models\SourceVolume::class : \App\Models\CatalogVolumePart::class;
+        $row ??= $class::find((int) $m[2]);
+        if (! $row) {
+            return null;
+        }
+        $volume = $m[1] === 'volume' ? $row : \App\Models\SourceVolume::find($row->catalog_volume_id);
+        if (! $volume) {
+            return null;
+        }
+
+        return ['label' => $label, 'label_key' => self::SOURCE_CHILD_LABELS[$key], 'label_args' => ['n' => (int) $volume->volume_number], 'input' => 'text',
+            'child' => ['class' => $class, 'id' => $row->id, 'column' => $column, 'source_id' => (int) $volume->source_id]] + ($required ? ['required' => true] : []);
+    }
+
     /** «work_excerpt_123»: one numbered incipit or explicit of a work, or one of a part's (text_excerpts, step 14.689) */
     public const WORK_EXCERPT_PREFIX = 'work_excerpt_';
 
@@ -626,6 +664,21 @@ class SuggestionRegistry
                 }
             }
         }
+        // the volumes of a source and their parts, each column the page shows (step 14.689)
+        if ($record instanceof Source) {
+            // the parts only once the deploy has migrated their tables (CatalogVolumePart::ready)
+            $parts = \App\Models\CatalogVolumePart::ready();
+            foreach ($record->volumes()->when($parts, fn ($q) => $q->with('parts'))->get() as $volume) {
+                foreach (['title', 'year'] as $what) {
+                    $fields["volume_{$volume->id}_{$what}"] = self::sourceChildField("volume_{$volume->id}_{$what}", $volume);
+                }
+                foreach ($parts ? $volume->parts : [] as $part) {
+                    foreach (['title', 'pages'] as $what) {
+                        $fields["part_{$part->id}_{$what}"] = self::sourceChildField("part_{$part->id}_{$what}", $part);
+                    }
+                }
+            }
+        }
         // a work's numbered incipits and explicits and those of its parts, each a field of its own (step 14.689)
         if ($record instanceof Work) {
             foreach ($record->excerpts()->whereNotNull('text')->get() as $excerpt) {
@@ -640,6 +693,8 @@ class SuggestionRegistry
                 $fields[self::NOTE_PREFIX . $note->id] = self::noteField(self::NOTE_PREFIX . $note->id, $note);
                 // ...and so is its type (step 14.269)
                 $fields[self::NOTE_TYPE_PREFIX . $note->id] = self::noteField(self::NOTE_TYPE_PREFIX . $note->id, $note);
+                // ...and whether it is the author's (step 14.689)
+                $fields[self::NOTE_AUTHOR_PREFIX . $note->id] = self::noteField(self::NOTE_AUTHOR_PREFIX . $note->id, $note);
             }
             $provenance = ! $record->keepsSealsList() || ! $record->ownership_and_seals_list;
             if ($provenance) {
@@ -928,6 +983,9 @@ class SuggestionRegistry
     /** The type of one note, «note_type_{id}» (step 14.269) */
     public const NOTE_TYPE_PREFIX = 'note_type_';
 
+    /** Whether one note is the author's, «note_author_{id}» (step 14.689) */
+    public const NOTE_AUTHOR_PREFIX = 'note_author_';
+
     /** What the form calls a new note of a type, where «افزودن» and the type's short label do not say it */
     // @i18n
     public const NEW_NOTE_LABELS = ['acquisition' => 'افزودن ورود به کتابخانه', 'annex' => 'افزودن یادداشت افزوده‌ها', 'cataloguer' => 'افزودن یادداشت فهرست‌نگار',
@@ -966,6 +1024,12 @@ class SuggestionRegistry
             // @i18n label_key
             return $note ? ['label' => 'نوع یادداشت «' . \Illuminate\Support\Str::limit($note->text, 40) . '»', 'label_key' => 'نوع یادداشت «:text»', 'label_args' => ['text' => \Illuminate\Support\Str::limit($note->text, 40)], 'input' => 'choice',
                 'options' => array_values(array_diff_key(ManuscriptNote::TYPES, $note->type === 'other' ? [] : ['other' => 1])), 'note_type_of' => $note->id, 'required' => true] : null;
+        }
+        if (str_starts_with($name, self::NOTE_AUTHOR_PREFIX)) {
+            $note ??= ctype_digit($id = substr($name, strlen(self::NOTE_AUTHOR_PREFIX))) ? ManuscriptNote::find((int) $id) : null;
+
+            // @i18n label_key
+            return $note ? ['label' => 'یادداشت «' . \Illuminate\Support\Str::limit($note->text, 40) . '» از مؤلف است', 'label_key' => 'یادداشت «:text» از مؤلف است', 'label_args' => ['text' => \Illuminate\Support\Str::limit($note->text, 40)], 'input' => 'boolean', 'note_author_of' => $note->id] : null;
         }
         if (! $note && preg_match('/^' . self::NOTE_PREFIX . '(\d+)$/', $name, $m)) {
             $note = ManuscriptNote::find((int) $m[1]);
@@ -1071,6 +1135,23 @@ class SuggestionRegistry
         }
         if (isset($field['work_excerpt_id'])) {
             return \App\Models\TextExcerpt::find($field['work_excerpt_id'])?->text;
+        }
+        if (! empty($field['links'])) {
+            return \App\Support\ExternalLinks::toLines($record);
+        }
+        if (isset($field['child'])) {
+            // a part's pages are two numbers, read as one range (step 14.689)
+            if ($field['child']['column'] === 'pages') {
+                $row = $field['child']['class']::find($field['child']['id']);
+
+                return $row?->page_first ? \App\Support\Fa::digits($row->page_last && $row->page_last !== $row->page_first ? "{$row->page_first}–{$row->page_last}" : (string) $row->page_first) : null;
+            }
+            $value = $field['child']['class']::whereKey($field['child']['id'])->value($field['child']['column']);
+
+            return $value === null || $value === '' ? null : (string) $value;
+        }
+        if (isset($field['note_author_of'])) {
+            return ($note = ManuscriptNote::find($field['note_author_of'])) ? ($note->by_author ? 'بله' : 'خیر') : null;
         }
         if (isset($field['note_type_of'])) {
             return ManuscriptNote::TYPES[ManuscriptNote::find($field['note_type_of'])?->type] ?? null;
@@ -1260,17 +1341,20 @@ class SuggestionRegistry
         ];
     }
 
-    // Name and city are left out: they are copied onto every manuscript and the search index,
-    // so a change goes through the library admin page (reported as a general suggestion)
+    // The name is left out: it goes through the relation «renamed», which keeps the former name. The city is copied onto
+    // every manuscript and the search index, and SuggestionApplier carries it there (step 14.689)
     private static function libraryFields(): array
     {
         // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
+            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true],
             // the other names the library is known by, one to a line (step 14.689)
             'aliases' => ['label' => 'نام‌های دیگر کتابخانه', 'input' => 'list'],
             'country' => ['label' => 'کشور', 'input' => 'text'],
             'description' => ['label' => 'معرفی کتابخانه', 'input' => 'textarea'],
+            // its website and digital copies, one to a line as «label: url» (step 14.689, ExternalLinks::fromLines)
+            'links' => ['label' => 'پیوندهای کتابخانه', 'input' => 'textarea', 'links' => true],
         ];
     }
 
@@ -1288,6 +1372,7 @@ class SuggestionRegistry
             'publisher' => ['label' => 'ناشر', 'input' => 'text'],
             'publication_year' => ['label' => 'سال نشر', 'input' => 'text'],
             'description' => ['label' => 'معرفی منبع', 'input' => 'textarea'],
+            'links' => ['label' => 'پیوندهای منبع', 'input' => 'textarea', 'links' => true],
         ];
     }
 }

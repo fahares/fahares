@@ -422,4 +422,127 @@ class SuggestEverythingTest extends TestCase
         $this->rollback($person);
         $this->assertSame('اصفهان', \App\Models\PersonPeriod::find($period->id)?->place);
     }
+
+    public function test_whether_a_copys_note_is_the_authors_is_a_field(): void
+    {
+        $copy = $this->copy();
+        $note = \App\Models\ManuscriptNote::create(['manuscript_id' => $copy->id, 'position' => 1, 'type' => 'ownership', 'text' => 'تملک محمد بن علی', 'by_author' => false, 'typed_by' => 'catalogue']);
+        $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee($this->button('note_author_' . $note->id), false);
+
+        $this->suggest($copy, 'note_author_' . $note->id, 'بله')->assertOk();
+        $this->assertSame('خیر', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($copy);
+        $this->assertTrue($note->fresh()->by_author);
+        $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee('از مؤلف');
+
+        $note->update(['by_author_hedge' => 'ظاهراً']);
+        $this->suggest($copy, 'note_author_' . $note->id, 'خیر')->assertOk();
+        $this->approve($copy, ['previous_standing' => 'superseded', 'public_note' => 'یادداشت به خط مالک است.']);
+        $this->assertFalse($note->fresh()->by_author);
+        $this->assertNull($note->fresh()->by_author_hedge);
+        $this->rollback($copy);
+        $this->assertTrue($note->fresh()->by_author);
+        $this->assertSame('ظاهراً', $note->fresh()->by_author_hedge);
+    }
+
+    public function test_a_wrong_relation_with_a_work_outside_the_catalogues_is_removed_from_its_row_and_restored(): void
+    {
+        $work = $this->work();
+        $row = \Illuminate\Support\Facades\DB::table('work_text_relations')->insertGetId(['work_id' => $work->id, 'side' => 'related', 'type' => 'commentary', 'text' => 'شرح الکافیة؛ قمولی', 'source' => 'suggestion', 'created_at' => now(), 'updated_at' => now()]);
+        $this->get(route('works.show', $work))->assertOk()->assertSee('data-remove-text-relation="' . $row . '"', false);
+
+        $send = fn (Work $of) => $this->actingAs($this->member)->postJson('/suggestions', ['type' => 'work', 'id' => $of->id, 'kind' => 'relation',
+            'field_name' => 'work_relation_text_removed', 'role_row_id' => $row, 'rationale_citation' => 'مأخذ آزمون']);
+        $send($this->work())->assertStatus(422)->assertJsonValidationErrors('role_row_id');
+        $send($work)->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->assertSame($row, $s->payload['row_id']);
+
+        $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('data-remove-text-relation', false)->assertSee('شرح الکافیة؛ قمولی');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertSame('approved', $s->fresh()->status);
+        $this->assertFalse(\Illuminate\Support\Facades\DB::table('work_text_relations')->where('id', $row)->exists());
+        // the history of corrections names it; the relation itself is gone
+        $this->get(route('works.show', $work))->assertOk()->assertDontSee('data-remove-text-relation="' . $row . '"', false)->assertSee('رابطه با «شرح الکافیة؛ قمولی» حذف شد.');
+
+        $this->rollback($work);
+        $this->assertSame('شرح الکافیة؛ قمولی', \Illuminate\Support\Facades\DB::table('work_text_relations')->where('id', $row)->value('text'));
+    }
+
+    public function test_the_city_of_a_library_is_a_field_that_its_copies_follow(): void
+    {
+        $library = $this->library(['city' => 'قم']);
+        $copy = $this->copy(['library_id' => $library->id, 'library' => $library->name, 'city' => 'قم']);
+        $this->get(route('libraries.show', $library))->assertOk()->assertSee($this->button('city'), false)->assertSee($this->button('country'), false);
+        $this->suggest($library, 'city', '')->assertStatus(422);
+
+        $this->suggest($library, 'city', 'مشهد')->assertOk();
+        $this->approve($library);
+        $this->assertSame('مشهد', $library->fresh()->city);
+        $this->assertSame('مشهد', $copy->fresh()->city);
+        $this->rollback($library);
+        $this->assertSame('قم', $library->fresh()->city);
+        $this->assertSame('قم', $copy->fresh()->city);
+    }
+
+    public function test_the_links_of_a_library_and_a_source_are_a_field_one_to_a_line(): void
+    {
+        $library = $this->library(['links' => [['kind' => 'portal', 'label' => null, 'url' => 'https://lib.example.org/digital']]]);
+        $this->get(route('libraries.show', $library))->assertOk()->assertSee($this->button('links'), false);
+        $this->suggest($library, 'links', "https://lib.example.org/digital\nوبگاه کتابخانه: https://lib.example.org")->assertOk();
+        $this->assertSame('https://lib.example.org/digital', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($library);
+        $this->assertSame([
+            ['kind' => 'portal', 'label' => null, 'url' => 'https://lib.example.org/digital'],
+            ['kind' => 'other', 'label' => 'وبگاه کتابخانه', 'url' => 'https://lib.example.org'],
+        ], $library->fresh()->links);
+        $this->get(route('libraries.show', $library))->assertOk()->assertSee('https://lib.example.org"', false);
+        $this->rollback($library);
+        $this->assertCount(1, $library->fresh()->links);
+
+        // a line with no address is refused by the reviewer's approval
+        $source = $this->source();
+        $this->get(route('sources.show', $source->code))->assertOk()->assertSee($this->button('links'), false);
+        $this->suggest($source, 'links', 'وبگاه بی‌نشانی')->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => $s->suggested_value, 'revision_category' => 'scholarly_correction'])->assertSessionHasErrors();
+        $this->assertNull($source->fresh()->links);
+    }
+
+    public function test_the_title_and_year_of_a_sources_volume_and_the_title_and_pages_of_a_part_are_fields(): void
+    {
+        // its volume is made as the catalogue import makes it, not by source()
+        $source = Source::create(['code' => 'se-cat-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست آزمون', 'volumes_count' => 2]);
+        // a source volume shares its id with its catalog volume, which the parts point at
+        $cv = \App\Models\CatalogVolume::create(['title' => 'فهرست نسخه‌های جلد دوم', 'volume_number' => 2]);
+        \Illuminate\Support\Facades\DB::table('source_volumes')->updateOrInsert(['id' => $cv->id], ['source_id' => $source->id, 'volume_number' => 2, 'title' => 'فهرست نسخه‌های جلد دوم', 'publication_year' => '1390', 'created_at' => now(), 'updated_at' => now()]);
+        $volume = SourceVolume::findOrFail($cv->id);
+        $part = \App\Models\CatalogVolumePart::create(['catalog_volume_id' => $volume->id, 'title' => 'کتابخانۀ مدرسه', 'page_first' => 1, 'page_last' => 40, 'sort' => 1]);
+        $page = $this->get(route('sources.show', $source->code))->assertOk();
+        foreach (["volume_{$volume->id}_title", "volume_{$volume->id}_year", "part_{$part->id}_title", "part_{$part->id}_pages"] as $name) {
+            $page->assertSee($this->button($name), false);
+        }
+        // a volume of another source is no field of this one
+        $this->suggest($this->source(), "volume_{$volume->id}_year", '1391')->assertStatus(422);
+
+        $this->suggest($source, "volume_{$volume->id}_year", '1391')->assertOk();
+        $this->assertSame('1390', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($source);
+        $this->assertSame('1391', $volume->fresh()->publication_year);
+        $this->rollback($source);
+        $this->assertSame('1390', $volume->fresh()->publication_year);
+
+        $this->suggest($source, "part_{$part->id}_title", '')->assertStatus(422);
+        $this->suggest($source, "part_{$part->id}_title", 'کتابخانۀ مدرسۀ فیضیه')->assertOk();
+        $this->approve($source);
+        $this->assertSame('کتابخانۀ مدرسۀ فیضیه', $part->fresh()->title);
+        $this->get(route('sources.show', $source->code))->assertOk()->assertSee('کتابخانۀ مدرسۀ فیضیه');
+
+        $this->suggest($source, "part_{$part->id}_pages", '۲–۴۲')->assertOk();
+        $this->assertSame('۱–۴۰', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($source);
+        $this->assertSame([2, 42], [$part->fresh()->page_first, $part->fresh()->page_last]);
+        $this->rollback($source);
+        $this->assertSame([1, 40], [$part->fresh()->page_first, $part->fresh()->page_last]);
+    }
 }

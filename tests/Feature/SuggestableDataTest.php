@@ -59,7 +59,6 @@ class SuggestableDataTest extends TestCase
         "components/suggest/readings.blade.php: __('اقوال، اصلاحات و تعلیقات')" => 'the approved suggestions themselves',
         "components/record-history.blade.php: __('تاریخچۀ اصلاحات')" => 'the log of corrections',
         // still to get a field: listed as left in backlog item 193 (docs/plans/suggest-everything.md)
-        "sources/show.blade.php: __('بخش‌ها')" => 'TODO item 193: the parts of a volume (title, pages, catalogers)',
     ];
 
     public function test_a_section_or_row_of_a_record_page_takes_suggestions_or_says_why_not(): void
