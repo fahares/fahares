@@ -19074,3 +19074,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`.github/workflows/image.yml`:** گام نصب Nixpacks برداشته شد؛ `docker build --pull -f docker/Dockerfile.production`. آزمون دود: `version_compare(PHP_VERSION, "8.3.38", "<")`، intl و gd.
 - **آزمون محلی:** ایمیج روی شبکۀ `fahares_default` با پایگاه `fahares_prod` (session و cache در حافظه، `MIGRATE_ON_START=0`): `/up`، `/`، `/sources`، `/catalogers`، `/libraries`، `/subjects`، `/search`، `/sitemap.xml`، `/open-data`، `/insights` همه ۲۰۰؛ `X-Powered-By: PHP/8.3.38`؛ `schedule:list` و `about` بی‌خطا.
 
+### گام ۱۴.۷۱۱: `PrintedPage::scribes()` و نوع `scribe-line`
+- **جای کار:** پس از `citations()` در `marks()` (و در `authorLinesOf`، پس از نشان‌های بی ارجاع).
+- **شرط نسخه:** هر نشان `manuscript` که نسخه‌اش `scribe` دارد و `has_other_scribes` ندارد. `scribe` به `loadMorph` افزوده شد.
+- **الگوی جست‌وجو:** `scribe_name`، با فاصله و ZWNJ اختیاری میان هر دو حرف و هم‌ارزی ی/ي/ى، ک/ك، ه/ة و ا/أ/إ/آ.
+- **پنجرۀ جست‌وجو:** از آغاز نشان تا آغاز نشان نسخۀ دیگر (`url` دیگر)، حداکثر ۳٬۰۰۰ نویسه.
+  - نشان دوم همان نسخه پنجره را نمی‌بندد. شمارۀ مجموعۀ فهرست مجلس «(۸۸۰۱)» و سطر نسخه‌اش «خط: نسخ، کاتب: …» هر دو نشان یک نسخه‌اند.
+  - شمارۀ مجموعۀ مسجد اعظم پیش از رساله‌ها و وصف نسخه پس از آن‌هاست.
+- **پذیرش نام:** نام باید واژۀ کامل باشد. نام تک‌واژه تنها پس از نشانۀ کاتب یا نام خط پذیرفته می‌شود. «مؤلف» و «ناشناخته» کنار گذاشته می‌شوند.
+- **نشان کاتب:** `kind = person` با `role = scribe`.
+  - نامی که درون نشان نسخه باشد، آن نشان را دو تکه می‌کند، هر دو با همان `url`.
+  - نامی که درون نشان دیگری باشد یا از لبۀ نشانی بگذرد، پیوند نمی‌گیرد.
+  - یک جا تنها یک بار نشان می‌گیرد، چون رساله‌های یک مجموعه که هر کدام رکورد جدایند سطر نسخۀ مشترک دارند.
+- **نمایه:** `authorLines`/`authorLinesOf` نقش هر نشان را برمی‌گردانند. فرمان، ردیف کاتب را با `kind = scribe-line` و `method = scribe_line` ذخیره می‌کند. `linked()` و `LinkCoverage` هر دو نوع را کنار می‌گذارند.
+- **کلید ترجمه:** یادداشت «یادکرد در منابع» صفحۀ شخص کلید تازه گرفت، با ترجمۀ عربی‌اش.
