@@ -19066,3 +19066,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
 - **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
 - **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.
+
+### گام ۱۴.۷۰۵: ایمیج production از Dockerfile
+
+- **`docker/Dockerfile.production`:** چهار مرحله. (۱) `php:8.3-fpm-bookworm` با nginx، git، unzip، curl و procps (`ps`/`pgrep` برای `prod-run`) و افزونه‌های bcmath، calendar، exif، gd (jpeg، webp، freetype)، gettext، gmp، intl، mysqli، pdo_mysql، pcntl، soap، sockets، zip و opcache، به‌علاوۀ composer از `composer:2`. (۲) `composer install` با بسته‌های dev، مثل Nixpacks، پیش از assets، چون Tailwind نماهای pagination در `vendor/` را می‌خواند. (۳) `node:22-bookworm-slim`: `npm ci && npm run build`. (۴) ایمیج اجرا: کد در `/app`، `storage` و `bootstrap/cache` نوشتنی، `CMD bash /app/docker/start.sh`. node در ایمیج اجرا نیست.
+- **`start.sh`** بی‌تغییر کار می‌کند: `mime.types` و `fastcgi_params` را از `--conf-path` در `nginx -V` (`/etc/nginx`) می‌یابد. `STOPSIGNAL SIGQUIT` ایمیج php-fpm را `trap` آن می‌گیرد.
+- **`.github/workflows/image.yml`:** گام نصب Nixpacks برداشته شد؛ `docker build --pull -f docker/Dockerfile.production`. آزمون دود: `version_compare(PHP_VERSION, "8.3.38", "<")`، intl و gd.
+- **آزمون محلی:** ایمیج روی شبکۀ `fahares_default` با پایگاه `fahares_prod` (session و cache در حافظه، `MIGRATE_ON_START=0`): `/up`، `/`، `/sources`، `/catalogers`، `/libraries`، `/subjects`، `/search`، `/sitemap.xml`، `/open-data`، `/insights` همه ۲۰۰؛ `X-Powered-By: PHP/8.3.38`؛ `schedule:list` و `about` بی‌خطا.
+
