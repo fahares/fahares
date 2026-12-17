@@ -256,6 +256,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/my/desk/notes/{note}/public', [\App\Http\Controllers\NotesController::class, 'publicity'])->middleware('throttle:30,1')->name('desk.notes.public');
     Route::post('/my/desk/notes/{note}/links', [\App\Http\Controllers\NotesController::class, 'link'])->middleware('throttle:60,1')->name('desk.notes.link');
     // a reader's links from pieces of a source's text to records (step 14.591, backlog item 119)
+    Route::get('/my/text-links/volumes', [\App\Http\Controllers\TextLinksController::class, 'volumes'])->middleware('throttle:120,1')->name('text-links.volumes');
     Route::post('/my/text-links', [\App\Http\Controllers\TextLinksController::class, 'store'])->middleware('throttle:30,1')->name('text-links.store');
     Route::delete('/my/text-links/{link}', [\App\Http\Controllers\TextLinksController::class, 'destroy'])->middleware('throttle:60,1')->name('text-links.destroy');
     // a reader's correction of a source's text (step 14.598, backlog item 131)

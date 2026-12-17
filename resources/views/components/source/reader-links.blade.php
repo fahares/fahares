@@ -1,8 +1,10 @@
-@props(['record'])
+@props(['record', 'page' => null])
 {{-- Where readers linked a piece of a source's text to this record (step 14.591, backlog item 119): the published
-     links, by source, each with its page and the words linked, and who linked them. One query and their places. --}}
+     links, by source, each with its page and the words linked, and who linked them. One query and their places. With
+     a page, the links to that page of a source's volume (step 14.693). --}}
 @php
     $readerLinks = \App\Models\TextLink::with('linkable')->where('target_type', $record::class)->where('target_id', $record->getKey())
+        ->when($page, fn ($q) => $q->where('target_page', (int) $page))
         ->where('status', 'published')->where('lost', false)->latest('id')->limit(100)->get()
         ->map(fn ($l) => ['link' => $l, 'at' => $l->linkable ? \App\Models\Bookmark::describe($l->linkable, $l->page) : null])
         ->filter(fn ($r) => $r['at']);
@@ -18,6 +20,6 @@
                 </li>
             @endforeach
         </ul>
-        <p class="mt-2 text-xs text-muted">{{ __('خوانندگان این تکه‌ها را در متن منابع برگزیده و به این رکورد پیوند داده‌اند، و پیوندها داوری شده‌اند.') }}</p>
+        <p class="mt-2 text-xs text-muted">{{ __($page ? 'خوانندگان این تکه‌ها را در متن منابع برگزیده و به این صفحه پیوند داده‌اند، و پیوندها داوری شده‌اند.' : 'خوانندگان این تکه‌ها را در متن منابع برگزیده و به این رکورد پیوند داده‌اند، و پیوندها داوری شده‌اند.') }}</p>
     </x-ui.section>
 @endif

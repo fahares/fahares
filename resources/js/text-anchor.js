@@ -3,7 +3,7 @@
 // only letters and digits, «ي ى»→«ی», «ك»→«ک», «أ إ آ ٱ»→«ا», «ة ۀ»→«ه», Persian and Arabic digits as Latin — so the
 // page's links, digits and spacing do not matter. Keep the two alike.
 
-import { t } from './i18n';
+import { t, num } from './i18n';
 const MAP = {
     'ي': 'ی', 'ى': 'ی', 'ك': 'ک', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ة': 'ه', 'ۀ': 'ه',
 };
@@ -176,7 +176,9 @@ export default (config) => ({
     links: config.links || [],
     linkMarks: {},
     linking: false,
-    target: { type: 'person', id: null, row: null },
+    target: { type: 'person', id: null, row: null, page: '' },
+    // a page of a source as the target (step 14.693): the chosen source and its volumes with their pages
+    pageSource: null,
     q: '',
     found: [],
     searching: false,
@@ -493,7 +495,8 @@ export default (config) => ({
         if (what === 'link') {
             this.linking = true;
             this.writing = false;
-            this.target = { type: this.target.type, id: null, row: null };
+            this.target = { type: this.target.type, id: null, row: null, page: '' };
+            this.pageSource = null;
             this.q = '';
             this.found = [];
             this.$nextTick(() => this.$refs.q?.focus());
@@ -578,19 +581,83 @@ export default (config) => ({
     async search() {
         this.target.id = null;
         this.target.row = null;
+        this.target.page = '';
+        this.pageSource = null;
         const q = this.q.trim();
         if (q.length < 1) { this.found = []; return; }
         this.searching = true;
+        const page = this.target.type === 'page';
         try {
-            const res = await fetch(config.lookup + '?type=' + encodeURIComponent(this.target.type) + '&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } });
-            this.found = res.ok ? await res.json() : [];
-            if (this.found.length === 1) { this.target.id = this.found[0].id; this.target.row = this.found[0]; }
+            // a page's address pasted: /sources/monzavi/5/page/3366 (step 14.693)
+            const address = page && /\/sources\/([^/?#\s]+)\/(\d+)\/page\/(\d+)/.exec(q);
+            if (address) {
+                this.found = [];
+                await this.pickSource({ code: decodeURIComponent(address[1]) }, Number(address[2]), address[3]);
+            } else {
+                const type = page ? 'source' : this.target.type;
+                const res = await fetch(config.lookup + '?type=' + encodeURIComponent(type) + '&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } });
+                this.found = res.ok ? await res.json() : [];
+                if (this.found.length === 1) this.pick(this.found[0]);
+            }
         } catch (e) { this.found = []; }
         this.searching = false;
     },
 
+    // A record of the results chosen; for a page, the source whose volume and page are chosen next
+    pick(r) {
+        if (this.target.type === 'page') { this.pickSource({ id: r.id }); return; }
+        this.target.id = r.id;
+        this.target.row = r;
+    },
+
+    async pickSource(by, volumeNumber = null, page = '') {
+        const query = by.code ? 'code=' + encodeURIComponent(by.code) : 'source=' + by.id;
+        const res = await fetch(config.linkVolumes + '?' + query, { headers: { Accept: 'application/json' } });
+        const data = res.ok ? await res.json() : null;
+        this.pageSource = data || { source: null, volumes: [] };
+        const volume = data?.volumes.find((v) => v.number === volumeNumber) || data?.volumes[0];
+        this.target.id = volume ? volume.id : null;
+        this.target.page = volume && page ? String(page) : '';
+        this.$nextTick(() => this.$refs.page?.focus());
+    },
+
+    // the chosen volume of the chosen source
+    pageVolume() {
+        return this.pageSource?.volumes.find((v) => v.id === Number(this.target.id)) || null;
+    },
+
+    // a volume with no title of its own, by its number in the page's digits
+    volumeName(v) {
+        return num(v.number);
+    },
+
+    // the volume's first and last page, as a hint
+    pageRange() {
+        const v = this.pageVolume();
+        return v ? t('از :first تا :last', { first: num(v.first, { useGrouping: false }), last: num(v.last, { useGrouping: false }) }) : '';
+    },
+
+    // «[source]، ج ۳، ص ۱۲۰», as the link will read
+    pageLabel() {
+        const v = this.pageVolume();
+        const page = this.pageNumber();
+        if (!v || !page) return '';
+        const unit = this.pageSource.unit + ' ' + num(page, { useGrouping: false });
+        return this.pageSource.source.label + '، ' + (this.pageSource.volumes.length > 1 ? t('ج') + ' ' + num(v.number) + '، ' + unit : unit);
+    },
+
+    // the page typed, in any digits; 0 when it is not a number
+    pageNumber() {
+        const latin = String(this.target.page).trim().replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        return /^\d+$/.test(latin) ? Number(latin) : 0;
+    },
+
+    linkReady() {
+        return this.target.type === 'page' ? !!(this.pageVolume() && this.pageLabel()) : !!this.target.id;
+    },
+
     async saveLink() {
-        if (!this.target.id || this.saving) return;
+        if (!this.linkReady() || this.saving) return;
         this.saving = true;
         try {
             const res = await fetch(config.linkStore, {
@@ -598,7 +665,7 @@ export default (config) => ({
                 headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.csrf },
                 body: JSON.stringify({
                     link: { type: config.kind, id: config.id, page: config.page || null }, anchor: this.anchor,
-                    target: { type: this.target.type, id: this.target.id }, credit_name: this.credit,
+                    target: { type: this.target.type, id: this.target.id, page: this.target.type === 'page' ? this.pageNumber() : null }, credit_name: this.credit,
                 }),
             });
             const saved = await res.json().catch(() => ({}));

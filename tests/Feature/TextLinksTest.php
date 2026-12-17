@@ -84,4 +84,60 @@ class TextLinksTest extends TestCase
         $this->artisan('desk:check-anchors')->assertSuccessful();
         $this->assertTrue(TextLink::find($link['link'])->lost);
     }
+
+    public function test_a_piece_is_linked_to_a_page_of_another_source(): void
+    {
+        // step 14.693: the source the text is in, and another of two volumes, whose volume 2 has pages 118–121
+        $here = Source::create(['code' => 'tlp-' . random_int(1000, 9999), 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20,
+            'title' => 'فهرستوارۀ متن پیوند', 'unit' => 'صفحه', 'volumes_count' => 1, 'metadata' => ['images' => false]]);
+        $hereVolume = SourceVolume::create(['source_id' => $here->id, 'volume_number' => 1]);
+        DB::table('source_pages')->insert(['source_volume_id' => $hereVolume->id, 'page' => 9, 'text' => 'و انظر ما ذکره صاحب الذریعة فی الجزء الثانی']);
+        $other = Source::create(['code' => 'tlq-' . random_int(1000, 9999), 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20,
+            'title' => 'منبع صفحۀ مقصد', 'unit' => 'صفحه', 'volumes_count' => 2, 'metadata' => ['images' => false]]);
+        $first = SourceVolume::create(['source_id' => $other->id, 'volume_number' => 1]);
+        DB::table('source_pages')->insert(['source_volume_id' => $first->id, 'page' => 3, 'text' => 'آغاز جلد نخست']);
+        $second = SourceVolume::create(['source_id' => $other->id, 'volume_number' => 2]);
+        foreach ([118, 119, 120, 121] as $p) {
+            DB::table('source_pages')->insert(['source_volume_id' => $second->id, 'page' => $p, 'text' => 'متن صفحۀ ' . $p . ' از جلد دوم']);
+        }
+        $body = [
+            'link' => ['type' => 'source-page', 'id' => $hereVolume->id, 'page' => 9],
+            'anchor' => ['quote' => 'صاحب الذریعة فی الجزء الثانی', 'prefix' => 'ذکره', 'suffix' => ''],
+            'target' => ['type' => 'page', 'id' => $second->id, 'page' => 120], 'credit_name' => 'خوانندۀ صفحه',
+        ];
+        $reader = $this->user();
+        $this->actingAs($reader);
+
+        // the picker's volumes, by id or by code, each with its pages
+        $volumes = $this->getJson(route('text-links.volumes', ['code' => $other->code]))->assertOk()->json();
+        $this->assertSame($other->id, $volumes['source']['id']);
+        $this->assertSame([[1, 3, 3], [2, 118, 121]], array_map(fn ($v) => [$v['number'], $v['first'], $v['last']], $volumes['volumes']));
+        $this->getJson(route('text-links.volumes', ['source' => $other->id]))->assertOk()->assertJsonCount(2, 'volumes');
+
+        // a page the volume does not have, or no page, is refused
+        $this->postJson(route('text-links.store'), ['target' => ['type' => 'page', 'id' => $second->id, 'page' => 500]] + $body)->assertStatus(422);
+        $this->postJson(route('text-links.store'), ['target' => ['type' => 'page', 'id' => $second->id]] + $body)->assertStatus(422);
+        $this->assertSame(0, TextLink::where('user_id', $reader->id)->count());
+
+        $link = $this->postJson(route('text-links.store'), $body)->assertOk()->assertJson(['status' => 'pending'])->json();
+        $pageUrl = route('source-pages.show', [$other->code, 2, 120]);
+        $this->assertSame('منبع صفحۀ مقصد، ج ۲، ص ۱۲۰', $link['target']['label']);
+        $this->assertSame($pageUrl, $link['target']['url']);
+        $this->assertSame(120, TextLink::find($link['link'])->target_page);
+        // another page of the same volume is another link
+        $this->postJson(route('text-links.store'), ['target' => ['type' => 'page', 'id' => $second->id, 'page' => 121]] + $body)->assertOk();
+        $this->assertSame(2, TextLink::where('user_id', $reader->id)->count());
+
+        // the panel shows the page, and publishing it marks it in the text and lists it on the page linked to
+        $this->actingAs($this->user('admin'))->get(route('admin.text-links.index'))->assertOk()
+            ->assertSee('منبع صفحۀ مقصد، ج ۲، ص ۱۲۰')->assertSee($pageUrl, false);
+        $this->post(route('admin.text-links.review', $link['link']), ['decision' => 'publish'])->assertRedirect();
+        auth()->logout();
+        $this->get(route('source-pages.show', [$here->code, 1, 9]))->assertOk()->assertSee('منبع صفحۀ مقصد، ج ۲، ص ۱۲۰');
+        $this->get($pageUrl)->assertOk()->assertSee('data-reader-links', false)->assertSee('خوانندۀ صفحه')->assertSee('صاحب الذریعة فی الجزء الثانی');
+        $this->get(route('source-pages.show', [$other->code, 2, 121]))->assertOk()->assertDontSee('data-reader-links', false);
+
+        // in a source of one volume the volume is not named
+        $this->assertSame('فهرستوارۀ متن پیوند، ص ۹', TextLink::pageRow($hereVolume, 9)['label']);
+    }
 }

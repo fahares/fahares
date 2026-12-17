@@ -248,6 +248,8 @@
             </nav>
         </div>
         </x-source.cite-quote>
+        {{-- where readers linked a piece of another source's text to this page (step 14.693) --}}
+        <x-source.reader-links :record="$printed->volume" :page="$printed->page" class="{{ $width }} mx-auto mt-8" />
     </div>
 </div>
 @endsection
