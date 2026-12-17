@@ -168,7 +168,7 @@
                         <div x-show="pageSource.volumes.length" class="flex flex-wrap items-center gap-2">
                             <label x-show="pageSource.volumes.length > 1" class="flex items-center gap-1 text-muted">{{ __('جلد') }}
                                 <select x-model.number="target.id" class="rounded-lg border border-line-strong bg-paper px-2 py-0.5 text-ink" data-text-link-volume>
-                                    <template x-for="v in pageSource.volumes" :key="v.id"><option :value="v.id" x-text="v.title || v.number" :selected="v.id === Number(target.id)"></option></template>
+                                    <template x-for="v in pageSource.volumes" :key="v.id"><option :value="v.id" x-text="v.title || volumeName(v)" :selected="v.id === Number(target.id)"></option></template>
                                 </select>
                             </label>
                             <label class="flex items-center gap-1 text-muted"><span x-text="pageSource.unit"></span>

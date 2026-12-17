@@ -626,6 +626,11 @@ export default (config) => ({
         return this.pageSource?.volumes.find((v) => v.id === Number(this.target.id)) || null;
     },
 
+    // a volume with no title of its own, by its number in the page's digits
+    volumeName(v) {
+        return num(v.number);
+    },
+
     // the volume's first and last page, as a hint
     pageRange() {
         const v = this.pageVolume();
