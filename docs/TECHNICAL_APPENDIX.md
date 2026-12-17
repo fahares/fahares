@@ -18926,6 +18926,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `libraries.city` فیلد الزامی است. `SuggestionApplier` پس از ذخیرۀ شهر `Library::syncManuscriptCopies()` را اجرا می‌کند و `rollbackVerify` برای `city` هم.
   - `links` برای کتابخانه و منبع (`links => true`): `ExternalLinks::toLines`/`fromLines`. نشانی‌ای که رکورد دارد نوعش را نگه می‌دارد و نشانی تازه `other` است. سطر بی‌نشانی در تأیید رد می‌شود.
   - `volume_{id}_title|year` و `part_{id}_title|pages` (`sourceChildField`، کلید `child`). صفحه‌های بخش `page_first`/`page_last` است که از «۱۲–۴۰» خوانده می‌شود. لاگ `source_child` است. بخش‌ها فقط پس از مهاجرت جدولشان خوانده می‌شوند (`CatalogVolumePart::ready`).
+- **دستۀ چهارم:**
+  - فهرست‌نگار بخش: بخش در فهرست جلدهای پیشنهاد `volume_cataloger` با شناسۀ `p{id}` می‌آید (`VolumeCatalogers::parts`). `RelationInput` آن را در `payload.part_id` نگه می‌دارد. `VolumeCatalogers::apply(..., $partIds)` جدول `catalog_volume_part_cataloger` را از راه `VolumeEditor::run` جلدِ همان بخش می‌نویسد. لاگ `volume_people` کلید `parts` هم دارد و `undo` آن را برمی‌گرداند. فرم داور برای `part_ids` چک‌باکس دارد.
+  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است، ولی صفحۀ منبع تاریخچۀ اصلاحات ندارد.
 - **آزمون:** `SuggestEverythingTest`، `SuggestableDataTest`؛ `ContributeChoicesTest` و `ConvertSuggestionTest` رابطه‌های `from_row` و رابطه‌هایی را که سطری لازم دارند در نظر می‌گیرند.
 
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
