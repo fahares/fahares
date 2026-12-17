@@ -19116,6 +19116,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان فرمان** (برای `--revert`): `../fahares-sources/backups/step13/step14_708_merge_moayyed_twins_2.json` (۲۹۷٬۹۳۷ بایت). از `/tmp` کانتینر پاک شد.
 - **آزمون:** `MoayyedTwinsTest` (آزمون دوم: ادغام شخص، جابه‌جایی کاتب، اجرای دوباره و بازگشت).
 
+### گام ۱۴.۷۱۲: `php.ini` و ایمیج بی بسته‌های dev
+
+- **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
+- **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
+- **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
+
+
 ### گام ۱۴.۷۱۳: صف بررسی جفت‌های نامعلوم مؤید و رضوی، و ادغام کاتب دورۀ مفتاح الکرامه
 - **داده:** `database/data/moayyed_razavi_twins_3.json`: `fix`، `note`، `credit` (نام پیشنهاددهنده)، ۳۰ `queue` (`removed` مؤید، `kept` رضوی، `cluster`، `verdict` و `question`، متن پیشنهاد) و یک `people` (67498 ← 67505، با `why`).
 - **`FormerLocation`:** `of($copy, $note)` (کتابخانه، شهر، شماره، `range_from/to`، `folios`، `catalog` از `catalog_citation`، `note`)، `add` و `remove` (ذخیره نمی‌کنند). فرمان هم اکنون از این‌ها استفاده می‌کند.
@@ -19125,9 +19132,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شخص ۶۷۵۰۵:** مؤید ج ۱، ص ۱۲۷ (نسخۀ ۱۲۶، کتاب الطهارة): «زين الدين علي بن بهاء الدين محمد العاملي الحلي الأسدي المتصل نسبه إلى حبيب بن مظاهر … عصر الإثنين 11 صفر من سني المائة الثالثة بعد الألف». نسخه‌های ۱۲۷ تا ۱۳۲: «بنفس الخط الذي في النسخة رقم 126»، با مهر «عبده الراجي عبدالغني 1288». نسخۀ ۱۲۶ در فنخا زیر شیخ علی حیدر نیامده است.
 - **تمرین روی `fahares_prod`:** ۳۰ پیشنهاد، ۱ ادغام شخص، ۰ قفل، ۰ ناپیدا. `--revert` شمار شخص‌ها و `field_suggestions` را برگرداند.
 - **آزمون:** `MoayyedTwinsTest` (آزمون سوم)، `MergeComparisonTest`.
-### گام ۱۴.۷۱۲: `php.ini` و ایمیج بی بسته‌های dev
-
-- **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
-- **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
-- **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
-
