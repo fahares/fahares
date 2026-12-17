@@ -96,8 +96,9 @@
 ## کارها
 
 1. ~~تصمیم‌های بالا با کاربر~~ (۲۶ آذر ۱۴۰۵).
-2. ~~فرمان `data:open-export`~~ (گام ۱۴.۶۹۲): CSV، JSONL، XLSX و SQLite از رونوشت محلی. Parquet هنوز نیست: ابزارش روی این دستگاه نصب نیست؛ پیشنهاد: در مخزن `fahares-data` با GitHub Actions از روی CSV ساخته شود.
+2. ~~فرمان `data:open-export`~~ (گام ۱۴.۶۹۲): CSV، JSONL، XLSX و SQLite از رونوشت محلی. Parquet از گام ۱۴.۷۰۶ با `scripts/dev/open_data_parquet.py` از پروندۀ SQLite ساخته می‌شود.
 3. ~~آزمون~~ (`OpenDataExportTest`): هیچ ستونِ بیرون‌مانده در خروجی نیست؛ هیچ متن منبعی در خروجی نیست؛ شمار ردیف‌ها با شمار سایت می‌خواند.
 4. ~~مخزن `fahares/fahares-data`~~: README فارسی، عربی و انگلیسی، شرح ستون‌ها، نمونۀ بیست‌ردیفی.
 5. ~~بازبینی نخستین انتشار با کاربر و `gh release create`~~ (۲۶ آذر ۱۴۰۵: https://github.com/fahares/fahares-data/releases/tag/2026-12). Zenodo: DOI این انتشار 10.5281/zenodo.25334434 است و DOI همۀ انتشارها 10.5281/zenodo.25334433 (https://zenodo.org/records/25334434).
-6. پیوند از سایت (صفحۀ «دربارۀ» یا «داده‌های باز»).
+6. ~~پیوند از سایت~~ (گام ۱۴.۷۰۰: https://fahares.net/open-data).
+7. ~~روال انتشار ماهانه~~ (گام ۱۴.۷۰۶): `scripts/dev/open-data-release build|publish|config`.

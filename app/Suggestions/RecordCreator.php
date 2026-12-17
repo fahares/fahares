@@ -109,7 +109,7 @@ class RecordCreator
                 'composition_place' => self::text($data['composition_place'] ?? null),
                 'subject_summary' => self::text($data['subject_summary'] ?? null),
                 'language_summary' => self::text($data['language_summary'] ?? null),
-                'work_form' => self::text($data['work_form'] ?? null),
+                'work_form' => $data['work_form'] ?? null,
                 'incipit_text' => self::text($data['incipit_text'] ?? null),
                 'explicit_text' => self::text($data['explicit_text'] ?? null),
                 'description' => self::text($data['description'] ?? null),

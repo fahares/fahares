@@ -8,7 +8,7 @@
 
 ## دریافت
 
-پرونده‌های هر انتشار در [Releases](https://github.com/fahares/fahares-data/releases) است: یک zip برای هر قالب و پایگاه SQLite. پوشۀ `sample/` در خود مخزن، بیست ردیف نخست هر جدول را برای آشنایی دارد. مجموعه با فرمان [`data:open-export`](https://github.com/fahares/fahares/blob/main/app/Console/Commands/OpenDataExportCommand.php) ساخته می‌شود و فهرست ستون‌های منتشرشده در [`app/OpenData/Tables.php`](https://github.com/fahares/fahares/blob/main/app/OpenData/Tables.php) است.
+پرونده‌های هر انتشار در [Releases](https://github.com/fahares/fahares-data/releases) است: یک zip برای هر قالب (CSV، JSON Lines، XLSX، Parquet) و پایگاه SQLite. پوشۀ `sample/` در خود مخزن، بیست ردیف نخست هر جدول را برای آشنایی دارد. مجموعه با فرمان [`data:open-export`](https://github.com/fahares/fahares/blob/main/app/Console/Commands/OpenDataExportCommand.php) ساخته می‌شود و فهرست ستون‌های منتشرشده در [`app/OpenData/Tables.php`](https://github.com/fahares/fahares/blob/main/app/OpenData/Tables.php) است.
 
 ## چه چیزی در این مجموعه هست
 
@@ -37,6 +37,7 @@
 - `csv/` برای هر جدول یک CSV (UTF-8 با BOM، تا اکسل فارسی را درست باز کند).
 - `jsonl/` برای هر جدول یک JSON Lines.
 - `xlsx/` برای هر جدول یک کاربرگ اکسل.
+- `parquet/` برای هر جدول یک Parquet (فشرده با zstd، با نوع هر ستون)، برای pandas، R، DuckDB و Spark.
 - `fahares.sqlite` همۀ جدول‌ها در یک پایگاه SQLite، با کلیدها و نمایه‌ها.
 
 ## شرط استفاده و شیوۀ استناد
@@ -55,7 +56,7 @@
 
 ## English
 
-[Fahares](https://fahares.net) is a database of the manuscripts of the Islamic world: manuscripts, works, people, libraries and sources, and the links between them. This is all of its publishable data, in several formats: CSV (UTF-8 with BOM), JSON Lines, XLSX and SQLite. `datapackage.json` describes every column; `manifest.json` gives the rows, sizes and checksums.
+[Fahares](https://fahares.net) is a database of the manuscripts of the Islamic world: manuscripts, works, people, libraries and sources, and the links between them. This is all of its publishable data, in several formats: CSV (UTF-8 with BOM), JSON Lines, XLSX, Parquet (typed, zstd) and SQLite. `datapackage.json` describes every column; `manifest.json` gives the rows, sizes and checksums.
 
 Not included: the site's user data; rejected or proposed links and claims; the texts of the sources (page and entry texts, to come in later releases); machine translations. Machine-made values are marked (`name_ar_source`, `reader`, `status`, `origin`, `match_method`), `date_estimates` holds inferred ranges, and `secondhand` marks compiled sources such as Fankha. Years are Hijri unless a column says otherwise.
 

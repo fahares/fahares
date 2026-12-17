@@ -235,35 +235,7 @@
                         </div>
                     @endauth
                     {{-- The results as a file, with the same filters and order (backlog item 83, phase 4) --}}
-                    @php
-                        $exportLimit = auth()->check() ? \App\Support\SearchExport::MEMBER_LIMIT : \App\Support\SearchExport::GUEST_LIMIT;
-                        $exportUrl = fn ($format) => route('search.export', array_merge(request()->except(['page', 'per_page']), ['format' => $format]));
-                    @endphp
-                    <div class="relative" x-data="{ open: false }" @click.outside="open = false">
-                        <x-ui.btn size="sm" @click="open = !open" ::aria-expanded="open">{{ __('خروجی') }}</x-ui.btn>
-                        <div x-show="open" x-cloak class="absolute end-0 z-20 mt-1 w-60 bg-surface border border-line shadow-lg p-2 text-xs space-y-1">
-                            <a href="{{ $exportUrl('xlsx') }}" rel="nofollow" class="block px-2 py-1.5 hover:bg-paper hover:text-cinnabar">{{ __('اکسل (xlsx)') }}</a>
-                            <a href="{{ $exportUrl('csv') }}" rel="nofollow" class="block px-2 py-1.5 hover:bg-paper hover:text-cinnabar">CSV</a>
-                            <p class="px-2 pt-1 border-t border-line text-muted leading-5">
-                                {{ trans_choice(':count نتیجۀ نخست، با همین فیلترها و ترتیب.', min($exportLimit, $results->total()), ['count' => Num::num(min($exportLimit, $results->total()))]) }}
-                                @guest {!! trans_choice(':link تا :count نتیجه.', \App\Support\SearchExport::MEMBER_LIMIT, ['link' => '<a href="' . e(route('login')) . '" class="text-cinnabar hover:underline">' . e(__('با ورود')) . '</a>', 'count' => e(Num::num(\App\Support\SearchExport::MEMBER_LIMIT))]) !!} @endguest
-                            </p>
-                            {{-- More than a file built here can hold: the whole list, built in the queue (backlog item 83) --}}
-                            @auth
-                                @if($results->total() > \App\Support\SearchExport::MEMBER_LIMIT)
-                                    <form method="POST" action="{{ route('search.export.queue', request()->except(['page', 'per_page'])) }}" class="px-2 pt-2 border-t border-line space-y-1.5">
-                                        @csrf
-                                        <input type="hidden" name="total" value="{{ $results->total() }}">
-                                        <p class="text-muted leading-5">{{ trans_choice('همۀ :count نتیجه در پس‌زمینه ساخته و پیوندش برایتان فرستاده می‌شود:', min($results->total(), \App\Support\SearchExport::QUEUED_LIMIT), ['count' => Num::num(min($results->total(), \App\Support\SearchExport::QUEUED_LIMIT))]) }}</p>
-                                        <div class="flex gap-1.5">
-                                            <x-ui.btn type="submit" size="sm" name="format" value="xlsx">{{ __('اکسل کامل') }}</x-ui.btn>
-                                            <x-ui.btn type="submit" size="sm" name="format" value="csv">{{ __('CSV کامل') }}</x-ui.btn>
-                                        </div>
-                                    </form>
-                                @endif
-                            @endauth
-                        </div>
-                    </div>
+                    <x-export-menu :params="request()->except(['page', 'per_page'])" :total="$results->total()" />
                 </div>
 
                 {{-- Nothing with every word as typed: the results of fewer demands, said plainly (step 14.534) --}}

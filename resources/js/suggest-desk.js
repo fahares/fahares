@@ -10,7 +10,7 @@
 import { t } from './i18n';
 const BLANK_FIELD = { name: null, label: '', input: '', current: null, prefill: '', pending: 0 };
 // The inputs the edit mode edits in place (backlog item 67); the rest open the form, with its direct-edit button
-const INLINE_INPUTS = ['text', 'textarea', 'list', 'quote', 'integer', 'hijri_date', 'choice', 'boolean', 'person'];
+const INLINE_INPUTS = ['text', 'textarea', 'list', 'quote', 'integer', 'hijri_date', 'choice', 'choices', 'boolean', 'person'];
 // How long «بازگردانی» stays after an edit in place
 const UNDO_SHOWN_MS = 20000;
 

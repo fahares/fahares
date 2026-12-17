@@ -86,7 +86,7 @@ class WorkRelationLinker
             }
             $titles = array_values(array_unique(array_filter($titles, fn ($t) => is_string($t) && trim($t) !== '')));
             $this->titles[$w->id] = $titles;
-            $this->works[$w->id] = ['title' => (string) $w->clean_title, 'form' => $w->work_form];
+            $this->works[$w->id] = ['title' => (string) $w->clean_title, 'form' => self::formOf(\App\Models\Work::formsOf($w->work_form))];
             $author = self::authorKey($w->author_name);
             $this->author[$w->id] = (string) $w->author_name;
             if ($w->author_id) {
@@ -171,8 +171,23 @@ class WorkRelationLinker
         $titles = fn (\App\Models\Work $w) => array_values(array_filter([$w->clean_title, $w->primary_title,
             ...collect($w->alternative_titles ?? [])->map(fn ($a) => is_array($a) ? ($a['title'] ?? '') : (string) $a)->all()]));
 
-        return ['child' => $child->id, 'parent' => $parent->id, 'type' => self::typeOf((string) $child->clean_title, $child->work_form,
+        return ['child' => $child->id, 'parent' => $parent->id, 'type' => self::typeOf((string) $child->clean_title, self::formOf($child->work_form),
             $titles($child), [...$titles($parent), ...($side === 'related' ? $entry['titles'] : [])], $side, $entry)];
+    }
+
+    /**
+     * The one form of a work that types its relations, of the forms it has (step 14.707): a translation first, then a
+     * form made on another work (an abridgment, a versification, a commentary…), then whatever it has.
+     */
+    public static function formOf(array $forms): ?string
+    {
+        foreach (['translation', ...array_keys(self::MADE_FORMS)] as $form) {
+            if (in_array($form, $forms, true)) {
+                return $form;
+            }
+        }
+
+        return $forms[0] ?? null;
     }
 
     /** The type of a relation a decision gives, as match() reads it: the form, the title, the entry's mark, the work's own mark */

@@ -180,13 +180,13 @@ final class Tables
                 ['composition_date_from', 'integer', 'آغاز بازۀ تاریخ تألیف'], ['composition_date_to', 'integer', 'پایان بازۀ تاریخ تألیف'], ['composition_date_kind', 'string', 'گونۀ تاریخ تألیف'],
                 ['composition_date_start_to', 'integer', 'پایان آغازِ بازه'], ['composition_date_end_from', 'integer', 'آغاز پایانِ بازه'],
                 ['composition_date_certainty', 'string', 'قطعیت تاریخ تألیف'], ['composition_date_hedge_raw', 'string', 'واژۀ تردید تاریخ تألیف'],
-                ['work_form', 'string', 'قالب (نثر، نظم…)'], ['subject_summary', 'string', 'موضوع چنان‌که در منبع آمده'], ['language_summary', 'string', 'زبان چنان‌که در منبع آمده'],
+                ['work_form', 'array', 'قالب‌ها (رساله، منظوم…)'], ['subject_summary', 'string', 'موضوع چنان‌که در منبع آمده'], ['language_summary', 'string', 'زبان چنان‌که در منبع آمده'],
                 ['incipit_text', 'string', 'آغاز'], ['explicit_text', 'string', 'انجام'], ['description', 'string', 'توضیح'],
                 ['entry_status', 'string', 'وضع شناسایی اثر'], ['print_info', 'string', 'چاپ'], ['dedication', 'string', 'اهدا'],
                 ['composition_place', 'string', 'جای تألیف'], ['composition_city', 'string', 'شهر تألیف'], ['composition_region', 'string', 'ناحیۀ تألیف'],
                 ['updated_at', 'datetime', 'آخرین تغییر'],
             ],
-            'row' => fn (object $r) => ['url' => self::SITE . "/w/{$r->id}", 'alternative_titles' => self::json($r->alternative_titles)],
+            'row' => fn (object $r) => ['url' => self::SITE . "/w/{$r->id}", 'alternative_titles' => self::json($r->alternative_titles), 'work_form' => self::json($r->work_form)],
         ];
     }
 
