@@ -58,23 +58,51 @@ class WorkPageTest extends TestCase
         // the page and its suggestion form show «رساله», never the key
         $this->get(route('works.show', $work))->assertOk()->assertSee('رساله')->assertDontSee('treatise');
 
-        // the form is chosen from the list by its label, stored as its key, and the empty choice takes it away
+        // the forms are chosen from the list by their labels, stored as their keys, and the empty choice takes them away
         $registry = \App\Suggestions\SuggestionRegistry::class;
         $field = $registry::fieldOf($work, 'work_form');
-        $this->assertSame('choice', $field['input']);
+        $this->assertSame('choices', $field['input']);
         $this->assertSame('رساله', $registry::currentValue($work, $field));
         $this->assertSame('منظوم (شعر)', $registry::submittedValue($field, 'منظوم (شعر)'));
         try {
-            $registry::submittedValue($field, 'treatise-ish');
+            $registry::submittedValue($field, 'رساله، treatise-ish');
             $this->fail('a value off the list was taken');
         } catch (\Illuminate\Validation\ValidationException) {
         }
         $applier = app(\App\Suggestions\SuggestionApplier::class);
         $applier->apply($work, $field, ['applied_value' => 'منظوم (شعر)']);
-        $this->assertSame('verse', $work->fresh()->work_form);
+        $this->assertSame(['verse'], $work->fresh()->work_form);
         $applier->apply($work->fresh(), $field, ['applied_value' => '']);
-        $this->assertNull($work->fresh()->work_form);
+        $this->assertSame([], $work->fresh()->work_form);
+        $this->assertNull($work->fresh()->getRawOriginal('work_form'));
         $this->expectException(\InvalidArgumentException::class);
         $applier->apply($work->fresh(), $field, ['applied_value' => 'نثر']);
+    }
+
+    public function test_a_work_may_have_more_than_one_form()
+    {
+        // a treatise half in verse (suggestion 970, step 14.707)
+        $work = Work::create(['primary_title' => 'اثر دوقالبی', 'clean_title' => 'اثر دوقالبی', 'slug' => 'work-forms-' . uniqid(), 'work_form' => 'verse']);
+        $this->assertSame('["verse"]', $work->getRawOriginal('work_form'));
+        $registry = \App\Suggestions\SuggestionRegistry::class;
+        $field = $registry::fieldOf($work, 'work_form');
+        // written in the list's order, whatever order they were ticked in
+        $this->assertSame('رساله، منظوم (شعر)', $registry::submittedValue($field, 'منظوم (شعر)، رساله'));
+        app(\App\Suggestions\SuggestionApplier::class)->apply($work, $field, ['applied_value' => 'منظوم (شعر)، رساله']);
+        $work = $work->fresh();
+        $this->assertSame(['treatise', 'verse'], $work->work_form);
+        $this->assertSame('رساله، منظوم (شعر)', $registry::currentValue($work, $field));
+        $this->assertSame('رساله، منظوم (شعر)', $work->work_form_label);
+        $this->get(route('works.show', $work))->assertOk()->assertSee('رساله، منظوم (شعر)');
+
+        // a filter on one form finds it, as on the other
+        $this->assertTrue(Work::whereJsonContains('work_form', 'verse')->whereKey($work->id)->exists());
+        $this->assertTrue(Work::whereJsonContains('work_form', 'treatise')->whereKey($work->id)->exists());
+        $this->assertSame(['treatise', 'verse'], $work->toSearchableArray()['work_form']);
+
+        // a translation types its relations before any other form
+        $this->assertSame('translation', \App\Support\WorkRelationLinker::formOf(['verse', 'translation']));
+        $this->assertSame('verse', \App\Support\WorkRelationLinker::formOf(['treatise', 'verse']));
+        $this->assertNull(\App\Support\WorkRelationLinker::formOf([]));
     }
 }

@@ -28,6 +28,26 @@ class SearchExport
 
     public static function columns(string $type): array
     {
+        // a source's entries (backlog item 202): the place in that source first, so the file matches the source's own
+        // list, then the record's columns
+        if (str_starts_with($type, 'entries:')) {
+            $entry = [
+                'منبع' => fn (\App\Models\SourceEntry $e) => $e->source?->short_name ?: $e->source?->title,
+                'جلد' => fn (\App\Models\SourceEntry $e) => $e->volume_number,
+                'صفحه در منبع' => fn (\App\Models\SourceEntry $e) => $e->page_start,
+                'شماره در منبع' => fn (\App\Models\SourceEntry $e) => $e->entry_number,
+                'ارجاع' => fn (\App\Models\SourceEntry $e) => $e->citation_text,
+                'نشانی در منبع برخط' => fn (\App\Models\SourceEntry $e) => $e->url,
+            ];
+            $record = array_map(fn ($value) => fn (\App\Models\SourceEntry $e) => $e->citable ? $value($e->citable) : null, self::columns(substr($type, 8)));
+            // the record's own «صفحه» (its page count) beside the entry's page: renamed so the keys stay apart
+            if (isset($record['صفحه'])) {
+                $record = array_combine(array_map(fn ($k) => $k === 'صفحه' ? 'صفحه‌های نسخه' : $k, array_keys($record)), $record);
+            }
+
+            return $entry + $record;
+        }
+
         return match ($type) {
             'manuscripts' => [
                 'شناسه' => fn (Manuscript $m) => $m->id,

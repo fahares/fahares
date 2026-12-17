@@ -155,6 +155,19 @@ class SuggestionApplier
                 $record->{$name} = $value;
                 break;
 
+            // several of the field's values, by their labels or keys, stored as a list of keys (step 14.707)
+            case 'choices':
+                $codes = [];
+                foreach (SuggestionRegistry::choicesOf($value) as $choice) {
+                    $code = isset($field['codes'][$choice]) ? $choice : array_search($choice, $field['codes'] ?? [], true);
+                    if ($code === false) {
+                        throw new InvalidArgumentException('یک یا چند گزینه از فهرست را برگزینید.');
+                    }
+                    $codes[] = $code;
+                }
+                $record->{$name} = $codes ?: null;
+                break;
+
             case 'hijri_date':
                 $year = $input['hijri_year'] ?? null;
                 $year = $year === null || $year === '' ? null : (int) $year;

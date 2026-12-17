@@ -1,0 +1,1156 @@
+{
+ "fix": "step 14.708 merge-moayyed-twins",
+ "note": "یک نسخه در دو فهرست: مؤید (1420ق) و اهدایی رهبر به آستان قدس (گام 14.708)",
+ "merges": [
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1198/1",
+    "work": "ixtiyarat-ul-ayyam-kabir-v2-1048"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36589",
+    "work": "ixtiyarat-ul-ayyam-kabir-v2-1048"
+   },
+   "cluster": 1,
+   "why": "تاریخ «دوشنبه ۱۷ رمضان» در هر دو یکی است و سال ۱۳۱۷ در فهرست مؤید با سال ۱۲۲۶ ناسازگار است، اما دوشنبه بودن ۱۷ رمضان با ۱۲۲۶ می‌خواند و ۱۳۱۷ لغزش رقم است؛ اندازه (۱۴×۱۹/۵ و ۱۴×۲۰) و برگ (۱۱۷ و ۱۱۸) نزدیک است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "796/4",
+    "work": "al-jafariyya-v10-285"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37396",
+    "work": "al-jafariyya-v10-285"
+   },
+   "cluster": 7,
+   "why": "کاتب قاسم بن عبدالعلی و تاریخ ۱۰۲۵ در فهرست مؤید و رضوی یکی است؛ ۵۷ برگ، اندازۀ ۱۲/۵×۱۹ برابر، و حواشی/تصحیحات در هر دو آمده است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "607",
+    "work": "junnat-ul-waqiya-wa-jannat-ul-baqiya-v10-852"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38076",
+    "work": "junnat-ul-waqiya-wa-jannat-ul-baqiya-v10-852"
+   },
+   "cluster": 8,
+   "why": "کاتب حسین بن حسن مقابی عینکوهی و ۴ ذیقعده یکی است (۱۰۱۹ با ۱۱۱۹ لغزش رقم)، ۹۴ برگ و ۱۳ سطر، ناقص‌الاول و آغاز «به یمس راق» برابر؛ اندازه (۴/۵ در برابر ۹) لغزش است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "423",
+    "work": "ar-riaya-fi-s-il-bidaya-fi-ilm-id-diraya-v16-1861"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37426",
+    "work": "ar-riaya-fi-s-il-bidaya-fi-ilm-id-diraya-v16-1861"
+   },
+   "cluster": 9,
+   "why": "مهر مربع «یا محسن قد أتاک المسیء ۱۲۳۰» در هر دو، مالک مرتضی محسنی/حسینی، ۲۰ سطر، ۷۶ و ۷۷ برگ و اندازۀ ۸/۵×۱۹/۵ و ۸/۸×۱۹/۸."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "541",
+    "work": "as-saadat-u-wa-l-iqbal-v18-337"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37048",
+    "work": "as-saadat-u-wa-l-iqbal-v18-337"
+   },
+   "cluster": 11,
+   "why": "رسالۀ کمیاب «السعادة و الاقبال» با ۱۳۵ برگ، ۲۰ سطر و اندازۀ ۱۴/۵×۲۰ دقیقاً برابر؛ تاریخ ۹۸۱ در برابر «قرن ۱۲» برآورد فهرست‌نویس است و کاتب در هیچ‌کدام نیست."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1226",
+    "work": "as-safi-fi-s-el-kafi-v21-725"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36094",
+    "work": "as-safi-fi-s-el-kafi-v21-725"
+   },
+   "cluster": 12,
+   "why": "شرح صافی بر کتاب توحید با ۲۱۷ برگ، ۲۳ سطر، ۱۴×۲۳ و انجام «برابر کتاب عقل و توحید» یکی است؛ تاریخ ۱۰۲۹ (احتمال ۱۰۹۲) با «قرن ۱۲» اختلاف ضعیف است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "517",
+    "work": "as-saifat-ul-kamilat-us-sajjadiya-v21-874"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38276",
+    "work": "as-saifat-ul-kamilat-us-sajjadiya-v21-874"
+   },
+   "cluster": 13,
+   "why": "تاریخ ۱۰۷۶، ۱۱ سطر، نسخ مجدول، اندازۀ ۹×۱۶ و ۹/۵×۱۶/۵، ۱۴۹ و ۱۴۸ برگ؛ نسخۀ ۲۰۲۲۹۹ (قرن ۱۱، ۱۲ سطر، نونویس ۱۳۹۳) بهتر نمی‌خواند."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "519/1",
+    "work": "at-tahara-v22-783"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38488",
+    "work": "at-tahara-v22-783"
+   },
+   "cluster": 14,
+   "why": "آغاز «کتاب الطهارة و فیه ابحاث: الاول انها علی ضربین» و انجام «قیل بوجود روایة فی ذلک و کیف کان هم غیر معروفین» برابر؛ ۲۲ برگ، ۱۱×۱۸ و ۱۱/۵×۱۸؛ قرن ۱۳ با رسالۀ ۱۲۲۱ می‌خواند."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "381",
+    "work": "al-fusul-ul-garawiyya-fi-l-usul-il-fiqhiya-v24-113"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38522",
+    "work": "al-fusul-ul-garawiyya-fi-l-usul-il-fiqhiya-v24-113"
+   },
+   "cluster": 15,
+   "why": "هر دو ناقص‌الاول با همان آغاز «بدلیل انها موضوعة للمشبه به»؛ ۳۱ سطر، اندازۀ ۲۰×۳۰/۵ برابر و ۲۸۵ و ۲۸۶ برگ."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "689",
+    "work": "al-qawanin-ul-mukama-fi-l-usul-v25-1206"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36645",
+    "work": "al-qawanin-ul-mukama-fi-l-usul-v25-1206"
+   },
+   "cluster": 16,
+   "why": "کاتب علی‌اکبر و ۱۸ محرم ۱۲۲۱ و مهر مربع «افوض امری الی الله عبده محمد طاهر» در هر دو؛ ۲۹۷ و ۲۹۶ برگ، ۱۵×۲۱؛ شمار سطر ۳۰ و ۲۷ اختلاف جزئی است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "217",
+    "work": "maajjat-ul-baya-fi-iya-il-iya-v28-891"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37194",
+    "work": "maajjat-ul-baya-fi-iya-il-iya-v28-891"
+   },
+   "cluster": 17,
+   "why": "برگ ۱۲۸، ۳۰ سطر و ۱۵×۲۶ برابر؛ محتوا از ربع منجیات (توبه/فقر تا پایان توحید و توکل) و انجام «تم کتاب التوحید» یکی است؛ تاریخ ۱۳۱۷ با «قرن ۱۳» لغزش قرن است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "42/3",
+    "work": "al-masadir-v29-1413"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36206",
+    "work": "al-masadir-v29-1413"
+   },
+   "cluster": 18,
+   "why": "انجام «من مهموز العین ... الیأس نومید شدن و المستقبل ییأس و ییاس» برابر؛ ۴۵ و ۴۴ برگ، ۱۹ سطر و ۱۷×۲۶ و ۱۶/۷×۲۶؛ مهرهای رضوی در مؤید نیامده است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1483/2",
+    "work": "al-muamilat-ul-muabatiya-v30-338"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38119",
+    "work": "al-muamilat-ul-muabatiya-v30-338"
+   },
+   "cluster": 19,
+   "why": "رسالۀ کمیاب «المعاملة المحاباتیة» با ۲۰ سطر و اندازۀ ۱۰×۱۴/۵ برابر، ۲۸ و ۲۷ برگ، خط نسخ و قرن ۱۳ سازگار با رسالۀ دوم مجموعه."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1173/1",
+    "work": "al-mawaiz-v32-677"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37580",
+    "work": "al-mawaiz-v32-677"
+   },
+   "cluster": 21,
+   "why": "رسالۀ ناقص‌الاول با همان آغاز «زهر شیرین/شهری که اندر وی چنین نیرنگها باشد» و انجام «در مظاهر چون گشودی چشم سر – فی مظان القرب ثبت و استقر»؛ ۱۲ برگ و ۱۵×۲۱ برابر."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "587/3",
+    "work": "nabz-v33-52"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35954",
+    "work": "nabz-v33-52"
+   },
+   "cluster": 22,
+   "why": "کاتب لاهیجانی (احمد بن محمد زمان / محمد زمان بن احمد، جابه‌جایی نام) و آغاز «مقاله‌ای اندر نبض»؛ ۹ و ۸ برگ، ۹/۵×۱۵/۵؛ شماره‌های ۳۵۹۵۳ و ۳۵۹۵۴ پیاپی است و با رساله‌های ۵۸۷/۲ و ۵۸۷/۳ می‌خواند."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "587/2",
+    "work": "al-hindiba-v34-1915"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35953",
+    "work": "al-hindiba-v34-1915"
+   },
+   "cluster": 23,
+   "why": "کاتب لاهیجانی یکی، ۴ برگ و ۹/۵×۱۵/۵؛ شماره ۳۵۹۵۳ پیش از ۳۵۹۵۴ (نبض) است که از همان مجموعۀ ۵۸۷ می‌آید؛ تاریخ ۱۲۹۸ در برابر قرن ۱۲ احتمالاً لغزش (۱۱۹۸) است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "400",
+    "work": "al-wafi-v34-184"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36809",
+    "work": "al-wafi-v34-184"
+   },
+   "cluster": 24,
+   "why": "هر دو جلد چهاردهم وافی (کتاب الروضة)، ۲۵ سطر، ۲۸×۲۰/۵ و ۲۷/۵×۲۰/۳، مصحح و مقابله‌شده با فهرست مطالب؛ ۱۱۴ و ۱۱۳ برگ؛ تاریخ ۱۰۶۷ فقط در رضوی است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "243",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37813",
+    "work": "biar-ul-anwar-il-jamia-li-durar-il-axbar-il-aimmat-il-ahar-v5-1103"
+   },
+   "cluster": 26,
+   "why": "نسخۀ بحار الانوار جلد ۹ (نیمۀ اول)، کاتب ابوالقاسم، اصفهان، ۶ شعبان؛ ۱۳۶۳ و ۱۲۶۳ لغزش رقم قرن است؛ برگ ۲۵۳/۲۵۲، سطر ۳۱/۳۰، ابعاد یکسان."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "228",
+    "work": "tafsir-ul-jalalayn-v8-1723"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38024",
+    "work": "tafsir-ul-jalalayn-v8-1723"
+   },
+   "cluster": 28,
+   "why": "هر دو را محمد محسن بن شیخ عطاءالله بن شیخ محمد/علی محمد تصحیح و مقابله کرده‌اند؛ برگ ۲۰۱/۲۰۳، ۲۵ سطر و ابعاد ۱۸٫۵×۲۶ یکسان؛ تفسیر (جلالین)."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "605",
+    "work": "tafsir-u-surat-il-juma-v8-1828"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38371",
+    "work": "tafsir-u-surat-il-juma-v8-1828"
+   },
+   "cluster": 30,
+   "why": "تفسیر سورۀ جمعه؛ مهر مربع «الله اکبر ۱۲۴۰» در هر دو، ۱۱۵/۱۱۴ برگ، ۱۲ سطر، ابعاد نزدیک؛ فنخا نیز در نسخۀ رضوی «احتمالاً همان نسخه» نوشته.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "124",
+    "work": "tafsil-u-wasail-is-sia-ila-tasil-i-masail-is-saria-v8-2143"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36792",
+    "work": "tafsil-u-wasail-is-sia-ila-tasil-i-masail-is-saria-v8-2143"
+   },
+   "cluster": 31,
+   "why": "هر دو از کتاب الحج تا پایان وصایای وسائل، ۳۰۵/۳۰۳ برگ، ۳۵ سطر، نسخ، جلد مشکی؛ تاریخ ۱۲۶۶ با «قرن ۱۳» ناسازگار نیست؛ وقف‌نامۀ ۱۲۷۲ در نسخۀ رضوی ذکر نشده.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "2",
+    "work": "awab-ul-amal-wa-iqab-ul-amal-v9-1298"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36901",
+    "work": "awab-ul-amal-wa-iqab-ul-amal-v9-1298"
+   },
+   "cluster": 32,
+   "why": "تاریخ کتابت یکسان: شنبه ۹ جمادی الثانی ۱۰۷۸؛ ابعاد ۱۳×۲۰/۱۲×۲۰ و برگ ۱۴۴/۱۴۲ نزدیک."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "97",
+    "work": "junnat-ul-aman-il-waqiyya-wa-jannat-ul-iman-il-baqiya-v10-815"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36791",
+    "work": "junnat-ul-aman-il-waqiyya-wa-jannat-ul-iman-il-baqiya-v10-815"
+   },
+   "cluster": 33,
+   "why": "جنة الأمان کفعمی با تملک یکسان محمد حسین بن کاظم حافظ تبریزی (دوشنبه ۷ ربیع الاول ۱۳۲۲) و انجام یکسان («على المخصوص… و سلم»)؛ سطر ۲۳ و ابعاد نزدیک."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "44",
+    "work": "junnat-ul-aman-il-waqiyya-wa-jannat-ul-iman-il-baqiya-v10-815"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37292",
+    "work": "junnat-ul-aman-il-waqiyya-wa-jannat-ul-iman-il-baqiya-v10-815"
+   },
+   "cluster": 34,
+   "why": "جنة الأمان؛ تملک محمد بن احمد بن سلیمان شاخوری و مهر «الواثق بالله الغنی عبده محمد اسماعیل» در هر دو؛ ۲۱ سطر، ۳۰۸/۳۰۶ برگ، ابعاد ۲۴٫۵×۱۴ یکسان؛ سرلوح مذهب."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "526/7",
+    "work": "jahat-ul-qibla-v11-299"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37666",
+    "work": "jahat-ul-qibla-v11-299"
+   },
+   "cluster": 35,
+   "why": "رسالۀ قبله شیخ بهایی، قرن ۱۱ (۱۰۳۳)، ابعاد ۱۰×۱۷ یکسان، ۱۳/۱۲ برگ؛ دو برگ متفرقات پایان نسخه در هر دو آمده؛ شمارۀ رضوی ۳۷۶۶۶ و صفحۀ ۵۲۰ فهرست اهدایی با ۳۷۶۶۵ (ذبیحیه، ص ۲۹۰) در جلد فقه هم‌خوان است.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "506",
+    "work": "asiyat-ur-rawat-il-bahiya-fi-s-il-lumat-id-dimasqiya-v11-1255"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37718",
+    "work": "asiyat-ur-rawat-il-bahiya-fi-s-il-lumat-id-dimasqiya-v11-1255"
+   },
+   "cluster": 37,
+   "why": "حاشیۀ شرح لمعه (آقا جمال) از صوم تا آخر نکاح با آغاز و انجام یکسان، به درخواست صدرالدین بن محمد باقر رضوی قمی؛ ۲۴۷ برگ، ۱۹ سطر، ۱۲×۱۹ دقیقاً برابر."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "33",
+    "work": "asiyat-ul-kassaf-v12-480"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35930",
+    "work": "asiyat-ul-kassaf-v12-480"
+   },
+   "cluster": 39,
+   "why": "حاشیه بر کشاف برای سلطان محمد بن مراد؛ آغاز («الحمدلله الذی خلق الانسان و اصفاه») و انجام («لا تحرمنا عن الحظ من اجابة هذا الدعاء یا مستعان») یکسان؛ ۲۱ سطر."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1097",
+    "work": "xolasat-ol-manhaj-v13-2159"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37191",
+    "work": "xolasat-ol-manhaj-v13-2159"
+   },
+   "cluster": 41,
+   "why": "خلاصۀ منهج الصادقین جلد اول تا پایان انعام، انجام یکسان («شاکران و صابران»)، ۲۷۳/۲۷۵ برگ، ۱۷ سطر، خط نسخ و نستعلیق، ابعاد نزدیک."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1354/2",
+    "work": "xavas-e-asma-ol-lah-v14-215"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37627",
+    "work": "xavas-e-asma-ol-lah-v14-215"
+   },
+   "cluster": 42,
+   "why": "خواص اسماء الله: آغاز و انجام یکسان («حمد و ثنا رب العالمین را فضل و عطا…»؛ «اسألک بحق هذه الاسماء»)، ۱۱ سطر، ۱۱×۱۹، برگ ۸۷/۸۵."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1354/3",
+    "work": "xavas-e-sure-ye-yasin-v14-361"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37628",
+    "work": "xavas-e-sure-ye-yasin-v14-361"
+   },
+   "cluster": 43,
+   "why": "فضیلت سورۀ یس: آغاز و انجام یکسان، ۱۱ سطر، ۱۱×۱۹، ۱۰/۹ برگ؛ شمارۀ رضوی بلافاصله پس از نسخۀ خواص اسماء (همان مجموعه)."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1206/2",
+    "work": "danes-name-ye-jahan-v14-910"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35875",
+    "work": "danes-name-ye-jahan-v14-910"
+   },
+   "cluster": 44,
+   "why": "دانشنامۀ جهان (تشریح اعضا)، کاتب محمد مؤمن بن محمد حسین حکیم آشتیانی، رجب ۱۳۶۵/۱۲۶۵ (لغزش قرن)، انجام یکسان، ۱۰۳/۱۰۴ برگ، ابعاد ۱۳٫۵×۲۰٫۵."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "513/2",
+    "work": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36443",
+    "work": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077"
+   },
+   "cluster": 47,
+   "why": "دلائل الخیرات، ۱۵ سطر، ۱۱٫۵×۱۷٫۵ یکسان، کاتب «صغیر بن محمد» با «عبدالرسول بن ملاحسن بن محمد الصغیر» سازگار، ۱۲۶۸ در قرن ۱۳؛ دو برگ اضافه رضوی با اوراق متفرقۀ پایان نسخۀ مؤید و ۵۴/۵۲ برگ.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "476/3",
+    "work": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36827",
+    "work": "dalail-ul-xayrat-wa-sawariq-ul-anwar-fi-ikr-is-salat-ala-n-nabi-yil-muxtar-v14-2077"
+   },
+   "cluster": 48,
+   "why": "دلائل الخیرات؛ مهر «نجم الدین ۱۳۱۷» در هر دو، ۱۳۰۱ با قرن ۱۴ هم‌خوان، ۹۴/۹۳ برگ، ابعاد ۱۳×۲۱/۱۳٫۵×۲۱٫۵.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "526/6",
+    "work": "abai-u-ahl-il-kitab-v16-16"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37665",
+    "work": "abai-u-ahl-il-kitab-v16-16"
+   },
+   "cluster": 50,
+   "why": "رسالۀ ذبیحیه بهایی، قرن ۱۱ (۱۰۳۳)، ۱۰×۱۷ برابر، ۱۴/۱۵ برگ، حاشیۀ «منه مدظله»؛ شمارۀ ۳۷۶۶۵ و ص ۲۹۰ جلد فقه در فهرست اهدایی هم‌خوان.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "181/3",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35910",
+    "work": "riya-ul-masail-fi-bayan-taqiq-il-akam-i-bi-d-dalail-v17-395"
+   },
+   "cluster": 51,
+   "why": "هر دو ۱۰۸ برگ، کتاب الحجر تا پایان دیات، سال ۱۲۰۴؛ نام کاتب (زین العابدین حسینی / زین الدین موسوی) گونۀ یک‌دیگر است و ابعاد نزدیک است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1313/5",
+    "work": "seraj-ol-monir-v17-1723"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37597",
+    "work": "seraj-ol-monir-v17-1723"
+   },
+   "cluster": 53,
+   "why": "هر دو ۱۷ برگ و ۱۴×۲۱، افتادگی انجام با انجام یکسان «لمعه هشتم در چاشنی محبت و این کنایه»، خط نستعلیق و تاریخ مجموعه ۱۲۵۷."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1392",
+    "work": "seraj-ol-monir-v17-1723"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37799",
+    "work": "seraj-ol-monir-v17-1723"
+   },
+   "cluster": 54,
+   "why": "کاتب یکسان (علی بن حسن نوری)، ۶۵ و ۶۴ برگ، ۱۵ و ۱۴ سطر، ابعاد ۱۴×۲۲ و ۱۴×۲۱؛ اثر مشترک است ولی کاتب و اندازه‌ها هم‌خوان است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "404/1",
+    "work": "s-ul-isaguji-v19-246"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37423",
+    "work": "s-ul-isaguji-v19-246"
+   },
+   "cluster": 55,
+   "why": "هر دو نسخ، بی‌کاتب، تاریخ ۱۱۱۸، محشی، ۳۷ و ۳۸ برگ و ابعاد نزدیک؛ نشانۀ متمایزکنندۀ دیگری نیست."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "715",
+    "work": "s-ul-isaguji-v19-246"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36180",
+    "work": "s-ul-isaguji-v19-246"
+   },
+   "cluster": 56,
+   "why": "کاتب یکسان (علی بن علی حیدری از شاگردان صدری)، جای بایزید، جمعه ۱ شعبان/۱ ربیع‌الاول ۱۱۷۶ (لغزش در ماه)، ۹۴ برگ، ۱۱ سطر و ابعاد برابر."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "784",
+    "work": "s-ul-mulaxxas-fi-l-haya-v20-1495"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37591",
+    "work": "s-ul-mulaxxas-fi-l-haya-v20-1495"
+   },
+   "cluster": 58,
+   "why": "کاتب یکسان (حسین بن ولی البولوی)، ۹۸ و ۹۷ برگ، ۱۹ سطر، ابعاد نزدیک، و ۱۰۶۶ در قرن ۱۱ جای دارد.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "556/8",
+    "work": "s-u-adit-il-aqiqa-v19-952"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36664",
+    "work": "s-u-adit-il-aqiqa-v19-952"
+   },
+   "cluster": 60,
+   "why": "رسالۀ ۴ برگی شرح حدیث حقیقت؛ کاتب مجموعه حسن بن علی (کورمی/نوری) در ۱۲۰۶ اصفهان، دقیقاً با فهرست رضوی (حسن بن علی نوری، ۱۲۰۶، اصفهان) می‌خواند."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1229/1",
+    "work": "s-u-xolasat-il-isab-v19-1314"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37541",
+    "work": "s-u-xolasat-il-isab-v19-1314"
+   },
+   "cluster": 61,
+   "why": "دو برگ، انجام یکسان «و اعترض علیه بانه لو کان موضوع الحساب هو العدد من»، کاتب خواجه کریم‌الله ۱۱۷۰ و تملک فرهاد بن ولی‌عهد ۱۲۸۵ در هر دو."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "76",
+    "work": "s-u-nahj-il-balaga-v20-1717"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37265",
+    "work": "s-u-nahj-il-balaga-v20-1717"
+   },
+   "cluster": 62,
+   "why": "جلد ۱ شرح نهج‌البلاغه، ۷۵ برگ، ۲۶ سطر و انجام یکسان «بعد فراغه من صفین و انقضاء امر الحکمین و الخوارج»."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1456/2",
+    "work": "s-e-kobra-fe-l-manteq-v20-906"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38099",
+    "work": "s-e-kobra-fe-l-manteq-v20-906"
+   },
+   "cluster": 63,
+   "why": "دو برگ، آغاز و انجام یکسان («مدرک شود. باصره قوتی است مودعه فی ملتقی عصبتین مجوفتین آتیین»)، ابعاد ۱۱×۱۵٫۵ و ۱۰٫۵×۱۵٫۵."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1278/7",
+    "work": "siyaq-e-moskele-v21-1927"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35948",
+    "work": "siyaq-e-moskele-v21-1927"
+   },
+   "cluster": 65,
+   "why": "آغاز و انجام یکسان («ایلنال فعل ماضی…»، «لأکیدن…»)، ۱۲ برگ و محدودۀ برگ‌ها ۱۴۳پ-۱۵۴ر در برابر ۱۴۴پ-۱۵۵ر."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "167",
+    "work": "awaid-ul-ayyam-min-muhimmat-i-adillat-il-akam-v23-47"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36073",
+    "work": "awaid-ul-ayyam-min-muhimmat-i-adillat-il-akam-v23-47"
+   },
+   "cluster": 66,
+   "why": "عوائد الایام، ۲۱ سطر، ۱۵×۲۱ و ۱۵×۲۱٫۵، مهر بیضی «محمد باقر بن زین العابدین موسوی» در هر دو، ۲۱۰ و ۲۰۹ برگ."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1257",
+    "work": "ayn-ol-hayat-v23-288"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38397",
+    "work": "ayn-ol-hayat-v23-288"
+   },
+   "cluster": 67,
+   "why": "هر دو ناقص‌الانجام با انجام یکسان «نام مقدس الهی بر زبان ایشان جاری نمی‌شد»، ۲۷ سطر، ابعاد ۲۰٫۵×۲۹ برابر، ۱۱۴ و ۱۱۲ برگ."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "18",
+    "work": "ayn-ul-ilm-wa-zayn-ul-ilm-v23-306"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37231",
+    "work": "ayn-ul-ilm-wa-zayn-ul-ilm-v23-306"
+   },
+   "cluster": 68,
+   "why": "انجام یکسان «و المحبة اعظم المقامات و اهم المهمات»، ۸ سطر، ۱۷۳ و ۱۷۲ برگ، ابعاد ۱۶٫۵×۲۱٫۵ و ۱۶٫۵×۲۱."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "322",
+    "work": "gayat-ul-mamul-fi-s-i-zubdat-ul-usul-v23-482"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36338",
+    "work": "gayat-ul-mamul-fi-s-i-zubdat-ul-usul-v23-482"
+   },
+   "cluster": 70,
+   "why": "کاتب یکسان قاسم حسینی، نسخ و نستعلیق، ۱۶۰ و ۱۵۹ برگ، ۲۴ سطر و ابعاد نزدیک؛ اثر کم‌نسخه."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "163/1",
+    "work": "ganaim-ul-ayyam-fi-masail-il-alal-wa-l-aram-v23-754"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36834",
+    "work": "ganaim-ul-ayyam-fi-masail-il-alal-wa-l-aram-v23-754"
+   },
+   "cluster": 71,
+   "why": "مهر «ابوتراب بن علینقی الحسنی الحسینی الطباطبائی ۱۳۴۲» در هر دو، ۹۳ برگ و محدودۀ متن (تا میانۀ بحث قرائت) یکسان."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "66",
+    "work": "faraed-ul-qalaid-fi-muxtasar-i-s-is-savahed-v23-1371"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35855",
+    "work": "faraed-ul-qalaid-fi-muxtasar-i-s-is-savahed-v23-1371"
+   },
+   "cluster": 73,
+   "why": "وقف و مهر بیضی «لا اله الا الله الملک الحق المبین… محمد تقی» در هر دو، ۱۵۵ و ۱۵۳ برگ، ۲۱ سطر، ابعاد نزدیک."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "328",
+    "work": "qamus-ul-muit-v24-1769"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37539",
+    "work": "qamus-ul-muit-v24-1769"
+   },
+   "cluster": 74,
+   "why": "هر دو ناقص‌الانجام در «اتیته ملث الظلام و یحرک ای»، ۳۰ سطر، ۱۴×۲۴ برابر، ۷۱ و ۷۰ برگ و مصحح."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "77/28",
+    "work": "kasf-ur-riba-an-akam-il-gayba-wa-n-namima-v26-488"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37935",
+    "work": "kasf-ur-riba-an-akam-il-gayba-wa-n-namima-v26-488"
+   },
+   "cluster": 75,
+   "why": "کاتب یکسان (ابوالقاسم حسینی تفرشی)، ۳۳ سطر، ابعاد ۲۱٫۵×۳۴٫۵ و ۲۱×۳۵، ۱۲ و ۱۱ برگ؛ تاریخ ۱۲۶۳ و ۱۲۶۲ لغزش یک‌سال است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "645",
+    "work": "kasf-ul-gita-an-xafiyat-i-mubhamat-is-saria-til-garra-v26-547"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36831",
+    "work": "kasf-ul-gita-an-xafiyat-i-mubhamat-is-saria-til-garra-v26-547"
+   },
+   "cluster": 76,
+   "why": "کاتب یکسان (محسن بن شیخ حسین آل شیخ خضر)، آغاز و پایان همسان (المقصد الثانی تا احکام الخلل)، ابعاد برابر و برگ و سطر با اختلاف یک واحد؛ اثر کم‌نسخه است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "19",
+    "work": "luluat-ul-barayn-fi-l-ijaza-li-qurratay-il-ayn-v27-1116"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36899",
+    "work": "luluat-ul-barayn-fi-l-ijaza-li-qurratay-il-ayn-v27-1116"
+   },
+   "cluster": 77,
+   "why": "مهر «عبده (الراجی) غفور الحسینی 1217» که احتمال می‌رود از کاتب باشد در هر دو آمده است؛ جای کتابت اصفهان، نستعلیق، ۲۳ سطر، و یادداشت وفیات علما در برگ پایانی هر دو؛ برگ ۹۲ و ۹۰."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1467",
+    "work": "lubab-ul-axbar-fi-l-aadit-in-nabawiyya-v27-507"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36594",
+    "work": "lubab-ul-axbar-fi-l-aadit-in-nabawiyya-v27-507"
+   },
+   "cluster": 78,
+   "why": "تاریخ دقیق (جمعه ۲۱ ربیع الثانی ۱۲۸۸) و ابعاد برابر، مهر مربع با خوانش نزدیک («رب یحیی/نجنی محمد و علی»)؛ اختلاف برگ (۷۷ و ۷۹ با ضمیمۀ ۱۹ برگی) و سطر (۱۵ و ۹) با ضمیمه توجیه‌پذیر است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1116",
+    "work": "lavame-e-sahebqerani-v27-1196"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37899",
+    "work": "lavame-e-sahebqerani-v27-1196"
+   },
+   "cluster": 79,
+   "why": "کاتب یکسان (میر ببر علی … متخلص به فرهاد)، تملک «سبحان علی» و یادداشت ۱۲۰۸ در هر دو، پایان برابر («و یتلوه من الجزء الاول من …»)، ۲۵۰/۲۵۱ برگ و ۳۳ سطر."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1488",
+    "work": "matamkadeh-v27-1410"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38516",
+    "work": "matamkadeh-v27-1410"
+   },
+   "cluster": 80,
+   "why": "جلد دوم ماتمکده، ۱۷ سطر و ابعاد برابر، ۲۳۳ و ۲۳۵ برگ (دو سه برگ اشعار پراکنده در آغاز و انجام نسخۀ رضوی)، «اجمالیات مراثی» در پایان در هر دو."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "343",
+    "work": "majma-ul-faida-wa-l-burhan-fi-s-i-irsad-ul-ahan-v28-479"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37521",
+    "work": "majma-ul-faida-wa-l-burhan-fi-s-i-irsad-ul-ahan-v28-479"
+   },
+   "cluster": 81,
+   "why": "جلد کتاب الصلاة، ۱۵۸ برگ، ۲۵ سطر و ابعاد دقیقاً برابر، هر دو محشی و مصحح؛ سال ۹۷۸ در فهرست مؤید تاریخ تألیف است و با «قرن ۱۱» در تعارض جدی نیست. جلد دیگر (344) با 37782 جفت می‌شود."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "344",
+    "work": "majma-ul-faida-wa-l-burhan-fi-s-i-irsad-ul-ahan-v28-479"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37782",
+    "work": "majma-ul-faida-wa-l-burhan-fi-s-i-irsad-ul-ahan-v28-479"
+   },
+   "cluster": 82,
+   "why": "شامل کتب حج تا طهارت، ۲۴۳ برگ، ۲۵ سطر، ابعاد ۱۸/۵×۲۵/۵ دقیقاً برابر، هر دو مصحح؛ محتوای جلد (حج، جهاد، امر به معروف، … طهارت) همسان است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1278/2",
+    "work": "mira-ul-arwa-v29-31"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35943",
+    "work": "mira-ul-arwa-v29-31"
+   },
+   "cluster": 85,
+   "why": "مراح الارواح، ۳۰ برگ، ابعاد ۱۲/۵ و ۱۲/۷×۱۹، بازۀ برگ ۴۰ر-۶۹پ و ۴۱پ-۷۰پ (اختلاف یکی)؛ شمارۀ رضوی 35943 با 35946 و 35949 (قطعات همان مجموعۀ 1278/5 و 1278/8) ترتیب همخوان دارد. تعارض نسخ/نستعلیق در حد لغزش فهرست‌نویس."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "221",
+    "work": "masabi-ul-huda-v29-1408"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37277",
+    "work": "masabi-ul-huda-v29-1408"
+   },
+   "cluster": 86,
+   "why": "کاتب یکسان (حاج احمد بیارجمندی)، پایان متن عیناً برابر («مع عدم امکانها عاریاً الی غیر ذلک من الموارد الواردة»)، ۱۷۲/۱۷۱ برگ، ۲۴/۲۵ سطر، ابعاد نزدیک."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "577/1",
+    "work": "mifta-ul-fala-v30-1755"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38315",
+    "work": "mifta-ul-fala-v30-1755"
+   },
+   "cluster": 88,
+   "why": "کاتب یکسان (محمد بن عبدالحی حسینی)، ابعاد ۱۰/۵×۱۶/۵ برابر، ۱۰۳/۱۰۲ برگ، و ۱۰۴۲ در نیمۀ اول قرن ۱۱ است؛ تنها تعارض شمار سطر (۱۵ و ۱۲) است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "128",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36937",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "cluster": 90,
+   "why": "هر دو از «تروک الصلاة تا صلاة الاستسقاء» مفتاح الکرامة، ۲۳ سطر، ابعاد ۱۵/۵×۲۱/۵ برابر، ۱۹۰ و ۱۹۱ برگ.",
+   "take_date": "تاریخ دقیق فهرست مؤید در سده‌ای جای دارد که فهرست اهدایی رهبر برای همین نسخه آورده است"
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "84",
+    "work": "maqabis-ul-anwar-wa-nafayis-ul-asrar-fi-akam-in-nabi-yil-muxtar-wa-itrat-ih-il-athar-v31-3"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38509",
+    "work": "maqabis-ul-anwar-wa-nafayis-ul-asrar-fi-akam-in-nabi-yil-muxtar-wa-itrat-ih-il-athar-v31-3"
+   },
+   "cluster": 91,
+   "why": "مقابس الانوار، فقط کتاب الطهارة با پایان یکسان («و یاکلک السبع و ظاهره ترک الطلب فی السعة و التیمم فیها بدونه»)، ۲۱ سطر و ابعاد ۲۰×۳۱/۵ برابر، ۱۲۵/۱۲۷ برگ."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1210",
+    "work": "name-ye-xosravan-v32-1437"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37384",
+    "work": "name-ye-xosravan-v32-1437"
+   },
+   "cluster": 93,
+   "why": "نامۀ خسروان، تویسرکان به فرمان شاهزاده سنجر میرزا، تملک ابوطالب بن سنجر ۱۳۰۲ با همان مهر مربع، ۱۰ سطر، ابعاد ۱۴/۵×۱۹/۵ برابر و ۲۰۶/۲۰۸ برگ."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "830/5",
+    "work": "nar-ul-laali-v33-156"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36489",
+    "work": "nar-ul-laali-v33-156"
+   },
+   "cluster": 94,
+   "why": "کاتب یکسان (مراد طباطبایی بروجردی)، جای کتابت تبریز، آغاز و انجام همسان، ۷ و ۶ برگ و ابعاد نزدیک (۱۰×۱۴ و ۹/۳×۱۴)."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "749",
+    "work": "wafiyat-ul-ayan-wa-anba-i-abna-iz-zaman-v34-1174"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "37786",
+    "work": "wafiyat-ul-ayan-wa-anba-i-abna-iz-zaman-v34-1174"
+   },
+   "cluster": 96,
+   "why": "یادداشت‌های تملک و مطالعه یکسان (محمد امین بن علی بابی ۱۱۹۴، عبدالقادر خاشقجی، مطالعۀ لطف الله ۱۱۳۴)، افتادگی پایان با همان عبارت، ۲۹ سطر، ۴۵۳/۴۵۱ برگ."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1278/8",
+    "work": "kobra-dar-manteq-v25-1571"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35949",
+    "work": "kobra-dar-manteq-v25-1571"
+   },
+   "cluster": 97,
+   "why": "کاتب یکسان (عبدالله بن حکیم، کتاب هشتم مجموعه)، ۳۲ برگ برابر، ابعاد ۱۲/۵ و ۱۲/۷×۱۹، و شمارۀ رضوی 35949 در ردیف 35943 و 35946 از قطعات همان مجموعۀ 1278 است."
+  },
+  {
+   "removed": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "1278/5",
+    "work": "kasf-ol-horuf-v26-436"
+   },
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35946",
+    "work": "kasf-ol-horuf-v26-436"
+   },
+   "cluster": 98,
+   "why": "کشف الحروف، ۲۰ برگ و ابعاد ۱۲/۵×۱۹ و ۱۲/۵×۱۸/۵، نسخ؛ شمارۀ رضوی 35946 میان 35943 و 35949 (قطعات مجموعۀ 1278 در گنج رضوی) جای دارد."
+  }
+ ],
+ "people": [
+  {
+   "removed": "aboalkasm-bn-ahmd-klaryy-36514",
+   "kept": "aboalkasm-bn-ahmd-ktabfrosh-10"
+  },
+  {
+   "removed": "mhmd-kathm-bn-mhmd-bakr-aogy-51545",
+   "kept": "mhmd-kathm-bn-mla-mhmd-bakr-khrkany-aogy-11437"
+  },
+  {
+   "removed": "glal-aldyn-mhmd-talkany-11777",
+   "kept": "glal-aldyn-mhmd-talkany-shgaaay-11776"
+  },
+  {
+   "removed": "syd-mhmd-hashm-bn-mhmd-aaly-hsyny-70340",
+   "kept": "mhmd-hashm-bn-mhmd-aaly-hsyny-12214"
+  },
+  {
+   "removed": "mhmd-mhdy-bn-mhmd-aromgy-31478",
+   "kept": "mhmd-mhdy-bn-mlamhmd-aaly-aromgy-13901"
+  },
+  {
+   "removed": "zyn-alaaabdyn-bn-hsyn-grmghany-14389",
+   "kept": "zyn-alaaabdyn-bn-hsyn-chrmghany-14392"
+  },
+  {
+   "removed": "rdy-bn-rda-mhmd-bn-aaly-hsyny-kzoyny-khyabany-hydry-18104",
+   "kept": "rdy-bn-rda-bn-mhmd-aaly-hsyny-kzoyny-khyabany-hydry-18"
+  },
+  {
+   "removed": "mhmd-bakr-bn-ltyf-22522",
+   "kept": "mhmd-bakr-khlf-hagy-aka-ltyf-sakn-sltan-abad-22528"
+  },
+  {
+   "removed": "krbanaaly-bn-mhmd-rda-hzar-gryby-6707",
+   "kept": "krbanaaly-bn-mhmd-rda-hzargryby-2571"
+  },
+  {
+   "removed": "rfyaa-allh-bn-ydallh-alaamany-26652",
+   "kept": "rfyaa-allh-bn-hdayt-allh-khpayy-26646"
+  },
+  {
+   "removed": "mhmd-tky-dhkhoarkany-27335",
+   "kept": "mhmd-tky-bn-hagy-gaafr-dylmy-dhkhoarkany-42936"
+  },
+  {
+   "removed": "hsyn-bn-mhmd-kathm-lalayy-28549",
+   "kept": "hsn-bn-mhmd-kathm-lalany-28548"
+  },
+  {
+   "removed": "mhmd-alrhym-aabdalrhym-bn-aabdalhsyn-hsyny-aaloy-hmdany-41571",
+   "kept": "aabdalrhym-mhmd-rhym-bn-aboalhsn-hsyny-aaloy-hmdany-2951"
+  },
+  {
+   "removed": "th-bn-yhy-bn-sbhan-bn-mhmd-krdy-khoshnary-31088",
+   "kept": "th-bn-yhyy-bn-slyman-bn-mhmd-krdy-khoshnary-35820"
+  },
+  {
+   "removed": "asdallh-bn-mrtdy-slamy-hsyny-shhyr-bh-myrbyk-36314",
+   "kept": "asd-allh-bn-mrtdy-slamy-hsyny-maarof-bh-myrk-36315"
+  },
+  {
+   "removed": "hag-myrza-mhmd-kashany-37459",
+   "kept": "myrza-mhmd-kashany-19923"
+  },
+  {
+   "removed": "mhmd-gaafr-hagy-rmdan-3909",
+   "kept": "mhmd-goad-bn-hagy-rmdan-3908"
+  },
+  {
+   "removed": "syd-mhmd-gaafr-bn-mhmd-abrahym-hsyny-40135",
+   "kept": "mhmd-gaafr-bn-mhmd-abrahym-hsyny-40136"
+  },
+  {
+   "removed": "mhmd-kasm-bn-mlamyrza-mhmd-kary-msgd-gdyd-aabasy-53184",
+   "kept": "mhmd-kasm-bn-mla-myrza-mhmd-kary-42787"
+  },
+  {
+   "removed": "mhmd-hsn-bn-mhmd-gaafr-albrakohy-45778",
+   "kept": "mhmd-hsyn-bn-mhmd-gaafr-brakohy-45779"
+  },
+  {
+   "removed": "ghyath-bn-sltan-bayzyd-hafth-hfshoy-50496",
+   "kept": "ghyath-bn-sltan-bayzyd-hafth-hfshoy-50497"
+  },
+  {
+   "removed": "thahr-byk-bdkhshy-52391",
+   "kept": "tahr-byg-bdkhshy-52392"
+  },
+  {
+   "removed": "syd-ahmd-bn-myr-ahmd-alkhlkhaly-53594",
+   "kept": "ahmd-bn-myr-ahmd-khlkhaly-53600"
+  },
+  {
+   "removed": "gmal-aldyn-mhmd-bn-aamad-aldyn-mhmod-56447",
+   "kept": "glal-aldyn-mhmd-bn-aamad-aldyn-56446"
+  },
+  {
+   "removed": "hsnaaly-abn-aaly-mdd-56699",
+   "kept": "hsnaaly-bn-aaly-mdd-56700"
+  },
+  {
+   "removed": "mhmd-momn-bn-khoshnam-bn-khdabndh-dhkhoarbany-64035",
+   "kept": "mhmd-momn-bn-khoshnam-bn-khdabndh-dhkhoarkany-63956"
+  },
+  {
+   "removed": "syd-hsyn-bn-aka-syd-mhmd-mhsn-hsyny-64227",
+   "kept": "syd-hsyn-bn-aka-mhmd-mhsn-hsyny-64221"
+  },
+  {
+   "removed": "mhmd-kathm-hzagryby-65539",
+   "kept": "mhmd-kathm-hzar-gryby-40dangh-65541"
+  },
+  {
+   "removed": "syd-bakr-bn-myr-mhmd-hsyn-hsyny-65655",
+   "kept": "syd-bakr-bn-mhmd-hsyn-hsyny-33262"
+  },
+  {
+   "removed": "ahmd-bn-mhmd-hsyn-khoansary-67290",
+   "kept": "ahmd-bn-mhmd-hsn-khoansary-40689"
+  },
+  {
+   "removed": "aaly-maarof-bh-zyn-alaaabdyn-hly-asdy-az-aaakab-hbyb-bn-mthahr-alasdy-67487",
+   "kept": "aaly-maarof-bh-zyn-alaaabdyn-abn-mhmd-bhaaa-aldyn-bn-ahmd-mhsn-bn-gyran-aaamly-hly-asdy-az-aaakab-hbyb-bn-mthahr-67498"
+  },
+  {
+   "removed": "mhmd-maayn-bn-krbanaaly-nysabory-71101",
+   "kept": "mhmdmaayn-bn-krban-aaly-nyshabory-47567"
+  },
+  {
+   "removed": "mhmdrda-bn-mhmd-tky-60093",
+   "kept": "mhmd-rda-bn-mhmd-tky-mazndrany-ashrfy-skyly-71359"
+  },
+  {
+   "removed": "mhmd-kasm-bn-mhmd-71913",
+   "kept": "kasm-bn-mhmd-bn-71881"
+  },
+  {
+   "removed": "aabdalgoad-mla-ltfaaly-73710",
+   "kept": "aabdalgoad-bn-mla-ltfaaly-17290"
+  },
+  {
+   "removed": "mhmd-bn-kl-mhmd-hroy-73773",
+   "kept": "nor-mhmd-bn-kl-mhmd-hroy-73772"
+  },
+  {
+   "removed": "احمد-بن-شیخ-حسن-74266",
+   "kept": "ahmd-bn-shykh-hsn-oysyn-6968"
+  }
+ ],
+ "relinks": [
+  {
+   "copy": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36440",
+    "work": "moxtar-ol-qorra-v28-1088"
+   },
+   "from": "kzoyny-mhmd-mhdy-15097",
+   "to": "mhmd-mhdy-bn-krblayy-khlyl-kzoyny-61996",
+   "why": "«قزوینی، محمد مهدی» مؤلفی از قرن ۱۱ است؛ کاتب این نسخۀ ۱۲۷۶ق همان «محمد مهدی بن کربلائی خلیل قزوینی» فهرست مؤید است"
+  }
+ ]
+}

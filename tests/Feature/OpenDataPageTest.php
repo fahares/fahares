@@ -21,6 +21,7 @@ class OpenDataPageTest extends TestCase
             ->assertSee('CC BY 4.0')
             ->assertSee($od['releases'] . '/download/' . $od['release'] . '/' . $od['files']['csv'][0], false)
             ->assertSee($od['releases'] . '/download/' . $od['release'] . '/' . $od['files']['sqlite'][0], false)
+            ->assertSee($od['releases'] . '/download/' . $od['release'] . '/' . $od['files']['parquet'][0], false)
             // the footer of every page
             ->assertSee('href="' . route('open-data') . '"', false);
     }

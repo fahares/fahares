@@ -24,6 +24,7 @@ return [
         'csv' => ['fahares-data-2026-12-csv.zip', 113677430],
         'xlsx' => ['fahares-data-2026-12-xlsx.zip', 257314687],
         'jsonl' => ['fahares-data-2026-12-jsonl.zip', 136765251],
+        'parquet' => ['fahares-data-2026-12-parquet.zip', 114610898],
         'sqlite' => ['fahares-data-2026-12.sqlite.gz', 174056540],
     ],
 ];

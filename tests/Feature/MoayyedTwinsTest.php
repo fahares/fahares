@@ -83,7 +83,7 @@ class MoayyedTwinsTest extends TestCase
         $this->artisan('fahares:merge-moayyed-twins', ['--data' => $data, '--apply' => true])->expectsOutputToContain('done before: 379 → 37894')
             ->expectsOutputToContain('Nothing to change.')->assertSuccessful();
 
-        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('Reverted 2 merges, 1 relations and 1 library merge.')->assertSuccessful();
+        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('Reverted 2 merges, 1 relations, 1 library merge, 0 person merges and 0 relinks.')->assertSuccessful();
         $this->assertSame('379', Manuscript::find($removed->id)?->shelfmark);
         $this->assertSame($repeat->id, (int) Manuscript::find($fromRepeat->id)?->library_id);
         $back = $kept->fresh();
@@ -91,6 +91,47 @@ class MoayyedTwinsTest extends TestCase
         $this->assertArrayNotHasKey('former_locations', (array) $back->metadata);
         $this->assertSame(0, FieldSuggestion::where('suggestable_id', $kept->id)->where('field_name', 'copy_date_raw')->count());
         $this->assertDatabaseMissing('manuscript_relations', ['manuscript_id' => $vol1->id, 'type' => 'same_set']);
+        @unlink($backup);
+        @unlink($data);
+    }
+
+    /** The second round (step 14.708): one scribe under two person records, and a copy's scribe moved to its own record */
+    public function test_scribe_records_are_merged_and_a_scribe_is_moved_and_a_run_reverts()
+    {
+        $u = uniqid();
+        $razavi = Library::create(['name' => 'رضوی ' . $u, 'city' => 'مشهد', 'slug' => 'razavi-' . $u]);
+        $work = Work::create(['primary_title' => 'مختار القراء', 'clean_title' => 'مختار القراء', 'slug' => 'twin-w-' . $u, 'volume_number' => 1, 'page_start' => 1]);
+        $person = fn (string $name) => Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid(), 'is_scribe' => true]);
+        $removed = $person('ظاهر بیک بدخشی');
+        $kept = $person('طاهر بیگ بدخشی');
+        $author = $person('قزوینی، محمد مهدی');
+        $scribe = $person('محمد مهدی بن کربلائی خلیل قزوینی');
+        $copy = Manuscript::create(['work_id' => $work->id, 'library_id' => $razavi->id, 'library' => $razavi->name, 'city' => 'مشهد', 'shelfmark' => '36440',
+            'volume_number' => 1, 'page_start' => 1, 'scribe_id' => $author->id, 'scribe_name' => 'قزوینی، محمد مهدی']);
+        $other = Manuscript::create(['work_id' => $work->id, 'library_id' => $razavi->id, 'library' => $razavi->name, 'city' => 'مشهد', 'shelfmark' => '36441',
+            'volume_number' => 1, 'page_start' => 1, 'scribe_id' => $removed->id, 'scribe_name' => 'ظاهر بیک بدخشی']);
+
+        $data = tempnam(sys_get_temp_dir(), 'moayyed');
+        file_put_contents($data, json_encode(['fix' => 'step 14.708 merge-moayyed-twins',
+            'people' => [['removed' => $removed->slug, 'kept' => $kept->slug]],
+            'relinks' => [['copy' => ['library' => $razavi->slug, 'shelfmark' => '36440', 'work' => $work->slug], 'from' => $author->slug, 'to' => $scribe->slug]],
+        ]));
+        $backup = storage_path('app/test-merge-moayyed-twins-' . $u . '.json');
+
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $data, '--apply' => true, '--backup' => $backup])->expectsOutputToContain('Backup:')->assertSuccessful();
+        $this->assertNull(Person::find($removed->id));
+        $this->assertSame($kept->id, (int) $other->fresh()->scribe_id);
+        $this->assertContains('ظاهر بیک بدخشی', (array) $kept->fresh()->aliases);
+        $this->assertSame($scribe->id, (int) $copy->fresh()->scribe_id);
+        $this->assertSame(1, AuditLog::where('auditable_type', Person::class)->where('action', 'merge')->where('new_values->corpus_fix', 'step 14.708 merge-moayyed-twins')->count());
+
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $data, '--apply' => true])->expectsOutputToContain('done before: person')
+            ->expectsOutputToContain('Nothing to change.')->assertSuccessful();
+
+        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('1 person merges and 1 relinks')->assertSuccessful();
+        $this->assertSame('ظاهر بیک بدخشی', Person::find($removed->id)?->name);
+        $this->assertSame($removed->id, (int) $other->fresh()->scribe_id);
+        $this->assertSame($author->id, (int) $copy->fresh()->scribe_id);
         @unlink($backup);
         @unlink($data);
     }

@@ -260,7 +260,7 @@ class SeedFaharesDataCommand extends Command
                 'transliteration' => $w['transliteration'] ?? null,
                 'composition_date_raw' => $w['composition_date'] ?? null,
                 'composition_year_hijri' => $this->parseHijriYear($w['composition_date'] ?? null),
-                'work_form' => $w['work_form'] ?? null,
+                'work_form' => ($forms = \App\Models\Work::formsOf($w['work_form'] ?? null)) ? json_encode($forms) : null,
                 'subject_summary' => $w['subject'] ?? null,
                 'language_summary' => $w['language'] ?? null,
                 'incipit_text' => $w['incipit'] ?? null,

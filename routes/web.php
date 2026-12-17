@@ -66,6 +66,9 @@ Route::get('/search/export', [SearchController::class, 'export'])->middleware('t
 // A larger file built in the queue for a signed-in user, and its signed, expiring link
 Route::post('/search/export/queue', [SearchController::class, 'queueExport'])->middleware(['auth', 'throttle:3,10'])->name('search.export.queue');
 Route::get('/search/export/file/{file}', [SearchController::class, 'downloadExport'])->middleware('signed')->name('search.export.file');
+// The export of a page's own list: a source's linked list, a cataloger's copies (backlog item 202)
+Route::get('/export/list', [\App\Http\Controllers\ListExportController::class, 'export'])->middleware('throttle:10,1')->name('page-list.export');
+Route::post('/export/list/queue', [\App\Http\Controllers\ListExportController::class, 'queue'])->middleware(['auth', 'throttle:3,10'])->name('page-list.export.queue');
 Route::post('/search/click', [SearchController::class, 'click'])->middleware('throttle:60,1')->name('search.click');
 // Visit stats: a counted page's tag, sent back by the browser that ran it (step 14.473). No throttle: its cache
 // is the database, and a beacon only appends a line to a file

@@ -44,7 +44,7 @@ class WorkCatalogueEntries
     public static function fromTexts(Work $work, ?string $related, array $children): array
     {
         $clean = fn ($text) => trim(preg_replace(['/<!--.*?-->/su', '/\s+/u'], ' ', (string) $text));
-        $type = fn (array $entry) => WorkRelationLinker::typeOf((string) $work->clean_title, $work->work_form, self::titlesOf($work), $entry['titles'], 'related', $entry);
+        $type = fn (array $entry) => WorkRelationLinker::typeOf((string) $work->clean_title, WorkRelationLinker::formOf($work->work_form), self::titlesOf($work), $entry['titles'], 'related', $entry);
         $rows = [];
 
         $field = $clean($related);
