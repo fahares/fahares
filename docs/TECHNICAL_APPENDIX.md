@@ -18941,3 +18941,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بسته‌بندی:** `scripts/dev/open-data-package <export> <assets>` برای هر قالب یک zip (با README، CITATION و datapackage)، SQLite با gzip، و `SHA256SUMS` می‌سازد. نمونۀ `--limit` را نمی‌پذیرد.
 - **آزمون:** `OpenDataExportTest` (هیچ ستون خصوصی منتشر نمی‌شود و هر پرس‌وجو اجرا می‌شود؛ ارجاع ردشده و منبع پنهان و دورۀ پیشنهادی بیرون می‌مانند؛ سرستون CSV با شرح datapackage یکی است؛ پوشۀ ناتهی رد می‌شود).
 - **اجرا روی `fahares_prod` (۲۶ آذر ۱۴۰۵):** ساخت کامل ۱۹ دقیقه و ۲۰ ثانیه، بیشینۀ حافظه ۲۱۷ مگابایت؛ ۳٬۷۲۹٬۷۲۰ ردیف. سنجش مأخذ دست‌اول به‌تنهایی حدود ۶ دقیقه. حجم پیش از فشرده‌سازی: CSV ۵۶۵ مگابایت، JSONL ۱٫۷ گیگابایت، XLSX ۲۷۱ مگابایت، SQLite ۶۴۶ مگابایت. پس از `open-data-package` (۳۴۱ ثانیه): `csv.zip` ۱۰۹، `jsonl.zip` ۱۳۱، `xlsx.zip` ۲۴۶ و `sqlite.gz` ۱۶۶ مگابایت؛ همه زیر سقف ۲ گیگابایتِ هر دارایی Release. پرونده‌ها در `../fahares-sources/open-data/2026-12-trial-assets/`.
+
+### گام ۱۴.۷۰۰: صفحۀ «دادۀ باز فهارس» (مورد ۲۰۳)
+
+- **نشانی:** `Route::view('/open-data', 'pages.open-data')`، نام `open-data`؛ در `config/locales.php` جزو صفحه‌های نمایه‌شدۀ عربی، و در `SitemapController` (نقشۀ `static` هر دو زبان).
+- **داده:** `config/open-data.php` انتشار، تاریخ، DOI همۀ انتشارها و DOI همین انتشار، شمارها (از `manifest.json`) و پرونده‌ها با حجمشان را دارد. با هر انتشار ماهانه همین پرونده عوض می‌شود.
+- **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
+- **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
+

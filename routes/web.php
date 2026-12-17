@@ -160,6 +160,8 @@ Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/thanks', [PageController::class, 'thanks'])->name('thanks');
 // «راهنمای مشارکت»: how to correct, add to and ask about the records, with screenshots (step 14.620)
 Route::view('/guide/contribute', 'guide.contribute')->name('guide.contribute');
+// «دادۀ باز»: the open-data releases on GitHub and Zenodo, and how to cite them (backlog item 203, step 14.700)
+Route::view('/open-data', 'pages.open-data')->name('open-data');
 // The «تماس با ما» page and its form (backlog item 173)
 Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->middleware('throttle:5,60')->name('contact.store');
