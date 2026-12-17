@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it with its release and link to https://fahares.net."
+type: dataset
+title: "Fahares: Database of the Manuscripts of the Islamic World, open data"
+version: "{release}"
+date-released: "{date}"
+url: "https://fahares.net"
+repository-code: "https://github.com/fahares/fahares-data"
+license: CC-BY-4.0
+authors:
+  - name: "Fahares (فهارس)"
+    website: "https://fahares.net"
+keywords:
+  - manuscripts
+  - Islamic manuscripts
+  - Persian manuscripts
+  - Arabic manuscripts
+  - catalogues
+  - bibliography

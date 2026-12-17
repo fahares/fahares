@@ -68,7 +68,8 @@ class ConvertSuggestionTest extends TestCase
         // ...and so do a subject's and a cataloger's page (step 14.689)
         $this->records['subject'] = \App\Models\Subject::create(['name' => 'موضوع تبدیل', 'slug' => 'cv-s-' . uniqid()]);
         $this->records['cataloger'] = $this->cataloger;
-        $this->others = ['manuscript' => $otherManuscript, 'work' => $otherWork, 'person' => $otherPerson, 'library' => $otherLibrary];
+        $this->others = ['manuscript' => $otherManuscript, 'work' => $otherWork, 'person' => $otherPerson, 'library' => $otherLibrary,
+            'source' => Source::create(['code' => 'cv-other-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست دیگر تبدیل'])];
     }
 
     /** A misfiled note on the record, the suggestion the reviewer converts */
