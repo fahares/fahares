@@ -508,4 +508,41 @@ class SuggestEverythingTest extends TestCase
         $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => $s->suggested_value, 'revision_category' => 'scholarly_correction'])->assertSessionHasErrors();
         $this->assertNull($source->fresh()->links);
     }
+
+    public function test_the_title_and_year_of_a_sources_volume_and_the_title_and_pages_of_a_part_are_fields(): void
+    {
+        // its volume is made as the catalogue import makes it, not by source()
+        $source = Source::create(['code' => 'se-cat-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست آزمون', 'volumes_count' => 2]);
+        // a source volume shares its id with its catalog volume, which the parts point at
+        $cv = \App\Models\CatalogVolume::create(['title' => 'فهرست نسخه‌های جلد دوم', 'volume_number' => 2]);
+        \Illuminate\Support\Facades\DB::table('source_volumes')->updateOrInsert(['id' => $cv->id], ['source_id' => $source->id, 'volume_number' => 2, 'title' => 'فهرست نسخه‌های جلد دوم', 'publication_year' => '1390', 'created_at' => now(), 'updated_at' => now()]);
+        $volume = SourceVolume::findOrFail($cv->id);
+        $part = \App\Models\CatalogVolumePart::create(['catalog_volume_id' => $volume->id, 'title' => 'کتابخانۀ مدرسه', 'page_first' => 1, 'page_last' => 40, 'sort' => 1]);
+        $page = $this->get(route('sources.show', $source->code))->assertOk();
+        foreach (["volume_{$volume->id}_title", "volume_{$volume->id}_year", "part_{$part->id}_title", "part_{$part->id}_pages"] as $name) {
+            $page->assertSee($this->button($name), false);
+        }
+        // a volume of another source is no field of this one
+        $this->suggest($this->source(), "volume_{$volume->id}_year", '1391')->assertStatus(422);
+
+        $this->suggest($source, "volume_{$volume->id}_year", '1391')->assertOk();
+        $this->assertSame('1390', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($source);
+        $this->assertSame('1391', $volume->fresh()->publication_year);
+        $this->rollback($source);
+        $this->assertSame('1390', $volume->fresh()->publication_year);
+
+        $this->suggest($source, "part_{$part->id}_title", '')->assertStatus(422);
+        $this->suggest($source, "part_{$part->id}_title", 'کتابخانۀ مدرسۀ فیضیه')->assertOk();
+        $this->approve($source);
+        $this->assertSame('کتابخانۀ مدرسۀ فیضیه', $part->fresh()->title);
+        $this->get(route('sources.show', $source->code))->assertOk()->assertSee('کتابخانۀ مدرسۀ فیضیه');
+
+        $this->suggest($source, "part_{$part->id}_pages", '۲–۴۲')->assertOk();
+        $this->assertSame('1–40', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($source);
+        $this->assertSame([2, 42], [$part->fresh()->page_first, $part->fresh()->page_last]);
+        $this->rollback($source);
+        $this->assertSame([1, 40], [$part->fresh()->page_first, $part->fresh()->page_last]);
+    }
 }

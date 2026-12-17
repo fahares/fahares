@@ -42,6 +42,32 @@ class SuggestionApplier
             return $this->applySourceEntry($record, $field, $value);
         }
 
+        // ...and so does a column of a source's volume or of a volume's part (step 14.689)
+        if (isset($field['child'])) {
+            $child = $field['child'];
+            $row = $child['class']::find($child['id']);
+            if (! $row || ! $record instanceof \App\Models\Source || $child['source_id'] !== (int) $record->getKey()) {
+                throw new InvalidArgumentException('این جلد یا بخش از این منبع نیست.');
+            }
+            if ($child['column'] === 'pages') {
+                // «12–40» or «12»: the first and last page of a part (step 14.689)
+                preg_match_all('/\d+/', $this->latinDigits((string) $value), $m);
+                $pages = array_map('intval', $m[0]);
+                if ($value !== null && (! $pages || count($pages) > 2 || (isset($pages[1]) && $pages[1] < $pages[0]))) {
+                    throw new InvalidArgumentException('صفحه‌ها را به شکل «۱۲–۴۰» یا «۱۲» بنویسید.');
+                }
+                $before = ['page_first' => $row->page_first, 'page_last' => $row->page_last];
+                $value = ['page_first' => $pages[0] ?? null, 'page_last' => $pages[1] ?? null];
+                $row->update($value);
+            } else {
+                $before = $row->{$child['column']};
+                $row->update([$child['column'] => $value]);
+            }
+            $entry = ['class' => $child['class'], 'id' => $row->id, 'column' => $child['column']];
+
+            return ['old' => ['source_child' => $entry + ['value' => $before]], 'new' => ['source_child' => $entry + ['value' => $value]], 'resolution' => ['child' => $entry]];
+        }
+
         // ...and so does a work's numbered incipit or explicit, or a part's (step 14.689)
         if (isset($field['work_excerpt_id'])) {
             return $this->applyWorkExcerpt($record, $field, (string) $value);

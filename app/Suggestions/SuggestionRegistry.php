@@ -366,6 +366,8 @@ class SuggestionRegistry
             'person' => self::aliasField($name),
             // its place in a source, on the card of «در منابع» (step 14.689)
             'library' => self::sourceEntryField($name),
+            // a column of one of its volumes or of a volume's parts (step 14.689)
+            'source' => self::sourceChildField($name),
             default => null,
         };
 
@@ -385,7 +387,8 @@ class SuggestionRegistry
 
             return $own ? ['name' => $field['name']] + $own : null;
         }
-        if (! $field || (isset($field['work_excerpt_id']) && ! \App\Models\TextExcerpt::whereKey($field['work_excerpt_id'])->where('owner_type', $record::class)->where('owner_id', $record->id)->exists())
+        if (! $field || (isset($field['child']) && ! ($record instanceof Source && $field['child']['source_id'] === (int) $record->id))
+            || (isset($field['work_excerpt_id']) && ! \App\Models\TextExcerpt::whereKey($field['work_excerpt_id'])->where('owner_type', $record::class)->where('owner_id', $record->id)->exists())
             || (isset($field['entry_id']) && ! SourceEntry::whereKey($field['entry_id'])->where('citable_type', $record::class)->where('citable_id', $record->id)->exists())
             || (isset($field['bibliography']) && ! array_key_exists($field['name'], self::recordFields($record)))
             // an old list of notes the page no longer shows (step 14.683)
@@ -521,6 +524,39 @@ class SuggestionRegistry
     /** The address field of a manuscript's entry in another source (step 13.3). */
     public const SOURCE_ENTRY_PREFIX = 'source_entry_';
 
+    /**
+     * The columns of a source's volumes and of their parts that its page shows (step 14.689): «volume_{id}_title»,
+     * «volume_{id}_year», «part_{id}_title», «part_{id}_pages». kind => what => [column, label, label with the volume's number, required]
+     *
+     * @i18n
+     */
+    private const SOURCE_CHILD_LABELS = ['عنوان جلد :n', 'سال نشر جلد :n', 'عنوان بخشی از جلد :n', 'صفحه‌های بخشی از جلد :n'];
+
+    private const SOURCE_CHILDREN = [
+        'volume' => ['title' => ['title', 'عنوان جلد', 0, false], 'year' => ['publication_year', 'سال نشر جلد', 1, false]],
+        'part' => ['title' => ['title', 'عنوان بخش', 2, true], 'pages' => ['pages', 'صفحه‌های بخش', 3, false]],
+    ];
+
+    public static function sourceChildField(string $name, ?Model $row = null): ?array
+    {
+        if (! preg_match('/^(volume|part)_(\d+)_(title|year|pages)$/', $name, $m) || ! isset(self::SOURCE_CHILDREN[$m[1]][$m[3]])) {
+            return null;
+        }
+        [$column, $label, $key, $required] = self::SOURCE_CHILDREN[$m[1]][$m[3]];
+        $class = $m[1] === 'volume' ? \App\Models\SourceVolume::class : \App\Models\CatalogVolumePart::class;
+        $row ??= $class::find((int) $m[2]);
+        if (! $row) {
+            return null;
+        }
+        $volume = $m[1] === 'volume' ? $row : \App\Models\SourceVolume::find($row->catalog_volume_id);
+        if (! $volume) {
+            return null;
+        }
+
+        return ['label' => $label, 'label_key' => self::SOURCE_CHILD_LABELS[$key], 'label_args' => ['n' => (int) $volume->volume_number], 'input' => 'text',
+            'child' => ['class' => $class, 'id' => $row->id, 'column' => $column, 'source_id' => (int) $volume->source_id]] + ($required ? ['required' => true] : []);
+    }
+
     /** «work_excerpt_123»: one numbered incipit or explicit of a work, or one of a part's (text_excerpts, step 14.689) */
     public const WORK_EXCERPT_PREFIX = 'work_excerpt_';
 
@@ -625,6 +661,21 @@ class SuggestionRegistry
             foreach ($record->sources()->cards() as $entry) {
                 if ($field = self::sourceEntryField(self::SOURCE_ENTRY_PREFIX . $entry->id, $entry)) {
                     $fields[self::SOURCE_ENTRY_PREFIX . $entry->id] = $field;
+                }
+            }
+        }
+        // the volumes of a source and their parts, each column the page shows (step 14.689)
+        if ($record instanceof Source) {
+            // the parts only once the deploy has migrated their tables (CatalogVolumePart::ready)
+            $parts = \App\Models\CatalogVolumePart::ready();
+            foreach ($record->volumes()->when($parts, fn ($q) => $q->with('parts'))->get() as $volume) {
+                foreach (['title', 'year'] as $what) {
+                    $fields["volume_{$volume->id}_{$what}"] = self::sourceChildField("volume_{$volume->id}_{$what}", $volume);
+                }
+                foreach ($parts ? $volume->parts : [] as $part) {
+                    foreach (['title', 'pages'] as $what) {
+                        $fields["part_{$part->id}_{$what}"] = self::sourceChildField("part_{$part->id}_{$what}", $part);
+                    }
                 }
             }
         }
@@ -1087,6 +1138,17 @@ class SuggestionRegistry
         }
         if (! empty($field['links'])) {
             return \App\Support\ExternalLinks::toLines($record);
+        }
+        if (isset($field['child'])) {
+            // a part's pages are two numbers, read as one range (step 14.689)
+            if ($field['child']['column'] === 'pages') {
+                $row = $field['child']['class']::find($field['child']['id']);
+
+                return $row?->page_first ? ($row->page_last && $row->page_last !== $row->page_first ? "{$row->page_first}–{$row->page_last}" : (string) $row->page_first) : null;
+            }
+            $value = $field['child']['class']::whereKey($field['child']['id'])->value($field['child']['column']);
+
+            return $value === null || $value === '' ? null : (string) $value;
         }
         if (isset($field['note_author_of'])) {
             return ($note = ManuscriptNote::find($field['note_author_of'])) ? ($note->by_author ? 'بله' : 'خیر') : null;
