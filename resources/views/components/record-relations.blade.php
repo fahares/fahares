@@ -68,6 +68,12 @@
                                     @if($info['sub'])<span class="text-[11px] text-muted"> · {{ $info['sub'] }}</span>@endif
                                     @if($item['note'])<span class="text-[11px] text-muted"> ({{ $item['note'] }})</span>@endif
                                     @if($words = $printed[$item['record']->id] ?? null)<span class="block text-[11px] text-muted">{{ __('در فهرست:') }} {{ Num::digits($words) }}</span>@endif
+                                    @if($item['own'] ?? false)
+                                        {{-- a relation wrongly recorded: its removal is suggested from the row itself (step 14.689) --}}
+                                        <button type="button" x-show="$store.suggest.on" x-cloak data-remove-relation="{{ $item['record']->id }}"
+                                            @click="$dispatch('suggest-field', @js(['general' => true, 'relation' => $isManuscript ? 'manuscript_relation_removed' : 'work_relation_removed', 'target' => ['id' => $item['record']->id, 'label' => $info['label'], 'url' => $info['url']]]))"
+                                            class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد حذف') }}</button>
+                                    @endif
                                     @if($item['credit'] ?? null)<span class="block text-[10px] text-muted">{{ __('به پیشنهاد :name', ['name' => $item['credit']]) }}</span>@endif
                                 @elseif(array_key_exists('person', $item))
                                     @if($item['person'])

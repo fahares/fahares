@@ -213,6 +213,8 @@
                     @else
                         <span class="font-bold text-ink">{{ $libraryName }}</span>
                     @endif
+                    {{-- the library and its city are corrected by the relation «منتقل شده یا شماره‌اش تغییر کرده» (step 14.689) --}}
+                    <x-suggest.relation relation="relocated" hint="{{ __('پیشنهاد اصلاح محل نگهداری') }}" class="ms-1" />
                     @if($manuscript->city)<span class="block text-xs text-muted">{{ \App\Support\Vocab::term($manuscript->city) }}</span>@endif
                     {{-- the library's portal of digital copies (step 14.482, backlog item 7) --}}
                     @foreach($manuscript->libraryRecord ? \App\Support\ExternalLinks::of($manuscript->libraryRecord, 'portal') : [] as $portal)
@@ -229,7 +231,8 @@
                     <x-suggest.field name="shelfmark" class="ms-1" />
                     {{-- the number Fankha gave, where the printed catalogue gives another (step 14.554, backlog item 64) --}}
                     @foreach((array) ($manuscript->metadata['other_shelfmarks'] ?? []) as $other)
-                        <div class="text-xs text-muted">{{ __('شمارۀ دیگر:') }} <span class="text-ink font-semibold" dir="ltr">{{ Num::digits($other['shelfmark'] ?? '') }}</span>@if(($other['in'] ?? null) === 'fankha') {{ __('(در فنخا)') }}@endif</div>
+                        <div class="suggest-row text-xs text-muted">{{ __('شمارۀ دیگر:') }} <span class="text-ink font-semibold" dir="ltr">{{ Num::digits($other['shelfmark'] ?? '') }}</span>@if(($other['in'] ?? null) === 'fankha') {{ __('(در فنخا)') }}@endif
+                            @if($loop->last)<x-suggest.field name="other_shelfmarks" class="ms-1" />@endif</div>
                     @endforeach
                 </div>
                 @if($formerLocations)
@@ -402,7 +405,7 @@
                             {{ Num::digits($manuscript->copy_date_raw) }}
                             @if($showParsedYear)<span class="text-muted">({{ Num::digits($manuscript->copy_date_hijri_year) }} {{ __('ق') }})</span>@endif
                             {{-- A note on the date the parser split off it («در حیات مؤلف»), backlog item 96 --}}
-                            @if($manuscript->copy_date_note)<span class="block text-[12px] text-muted">{{ $manuscript->copy_date_note }}</span>@endif
+                            @if($manuscript->copy_date_note)<span class="block text-[12px] text-muted">{{ $manuscript->copy_date_note }} <x-suggest.field name="copy_date_note" title="{{ __('پیشنهاد اصلاح یادداشت تاریخ') }}" aria-label="{{ __('پیشنهاد اصلاح یادداشت تاریخ') }}" /></span>@endif
                             {{-- A three-digit year far before the work, read again as a year that lost a digit (item 128) --}}
                             @if($rereadYear = \App\Support\CopyDateRange::rereadYear($manuscript->copy_date_hedge_raw))
                                 <span class="block text-[12px] text-muted">{{ __('سال :year', ['year' => Num::digits($rereadYear)]) }} {{ $rereadYear < \App\Support\CopyDateRange::EARLIEST ? __('برای تاریخ کتابت بسیار کهن است') : __('از زمان این اثر بسیار پیش‌تر است') }}. {{ str_starts_with($manuscript->copy_date_hedge_raw, \App\Support\CopyDateRange::SWAP) ? __('با فرض جابه‌جا شدن رقم‌ها، چنان‌که رسالۀ دیگری از همین مجلد دارد،') : __('با فرض افتادن یک رقم،') }} {{ __(':date ق خوانده شد.', ['date' => Num::digits($manuscript->copy_date_from === $manuscript->copy_date_to ? $manuscript->copy_date_from : $manuscript->copy_date_from . ' ' . __('تا') . ' ' . $manuscript->copy_date_to)]) }}</span>
@@ -469,7 +472,7 @@
                             <x-suggest.field name="range_from" class="ms-1" />
                         </dd>
                     </div>
-                    <x-ui.meta label="{{ __('شمار سطر') }}" field="lines" :empty="! $manuscript->lines_raw && ! $manuscript->lines && ! $manuscript->inheritsFromCollection('lines')">
+                    <x-ui.meta label="{{ __('شمار سطر') }}" :field="$manuscript->lines_raw && ! $manuscript->inheritsFromCollection('lines') ? 'lines_raw' : 'lines'" :empty="! $manuscript->lines_raw && ! $manuscript->lines && ! $manuscript->inheritsFromCollection('lines')">
                         @if($manuscript->inheritsFromCollection('lines')){{ Num::digits($volume->lines_raw ?: $volume->lines . ' ' . __('سطر')) }} <x-manuscript-inherited :manuscript="$manuscript" field="lines" /><x-suggest.field name="collection_lines" title="{{ __('پیشنهاد اصلاح شمار سطر همۀ مجموعه') }}" aria-label="{{ __('پیشنهاد اصلاح شمار سطر همۀ مجموعه') }}" />@elseif($manuscript->lines_raw){{-- the catalogue's wording keeps every layout: «18 و 21 سطر» (step 13.156) --}}{{ Num::digits($manuscript->lines_raw) }}@elseif($manuscript->lines){{ Num::digits($manuscript->lines) }} {{ __('سطر') }}@else<span class="text-muted">—</span>@endif
                     </x-ui.meta>
                     {{-- The size, the paper and the binding of a treatise in a «مجموعه» are the volume's: they stand in its

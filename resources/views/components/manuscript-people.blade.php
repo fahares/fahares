@@ -30,6 +30,10 @@
                                     <span class="font-semibold text-ink">{{ $p->name }}</span>
                                 @endif
                                 @if($p->note)<span class="text-[11px] text-muted">({{ $p->note }})</span>@endif
+                                {{-- a row wrongly recorded: its removal is suggested from the row itself, as a work's (step 14.689) --}}
+                                <button type="button" x-show="$store.suggest.on" x-cloak data-remove-person-role="{{ $p->id }}"
+                                    @click="$dispatch('suggest-field', @js(['general' => true, 'relation' => 'person_role_removed', 'role' => $p->role, 'roleName' => $p->person ? null : $p->name, 'roleRowId' => $p->id, 'target' => $p->person ? ['id' => $p->person->id, 'label' => $p->person->name, 'url' => route('people.show', $p->person)] : null]))"
+                                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد حذف') }}</button>
                                 @if($p->suggestion?->credit_name)<span class="block text-[10px] text-muted">{{ __('به پیشنهاد :name', ['name' => $p->suggestion->credit_name]) }}</span>@endif
                             </div>
                         @endforeach

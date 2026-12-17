@@ -28,7 +28,8 @@
 
     <header class="text-center grid justify-items-center gap-2 pb-6">
         <p class="text-xs font-bold text-cinnabar">{{ __('مدخل :source', ['source' => $item->source->title]) }}</p>
-        <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $heading }}</h1>
+        {{-- the entry's title and text are the source's, in its language on a page of another (step 14.691) --}}
+        <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance"{!! $item->title !== '' ? \App\Support\DataLang::attr($item->source->language) : '' !!}>{{ $heading }}</h1>
         <p class="text-sm text-muted" data-item-place>{{ $item->placeLabel() }}</p>
         <x-source.cite-link :source="$item->source->code" :volume="$item->volume_number" :entry="$item->urlKey()" label="{{ __('ارجاع به این مدخل') }}" />
         <x-bookmark :record="$item" />
@@ -87,7 +88,7 @@
 
         <div class="relative" data-note-sheet>
             <x-source.cite-quote :cite="\App\Support\SourceReference::forItem($item)->inText()">
-            <x-ui.source-text :title="$item->source->title" :address="$item->placeLabel()"
+            <x-ui.source-text :title="$item->source->title" :address="$item->placeLabel()" :lang="$item->source->language"
                 :viewer="$item->viewer() ? '$dispatch(\'open-catalog-viewer\', ' . \Illuminate\Support\Js::from($item->viewer()) . ')' : null">
                 @foreach($item->pageSegments() as $i => $segment)
                     @if($i > 0)

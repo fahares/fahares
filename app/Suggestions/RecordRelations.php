@@ -221,6 +221,58 @@ class RecordRelations
         ];
     }
 
+    /**
+     * The rows between two works or two copies, in either direction (step 14.689): what a wrong relation's removal
+     * offers the reviewer.
+     */
+    public static function between(Model $record, Model $other): Collection
+    {
+        [$table, $key, $relatedKey] = self::shape($record);
+        if ($record::class !== $other::class) {
+            return collect();
+        }
+
+        return DB::table($table)->where(fn ($q) => $q->where([$key => $record->id, $relatedKey => $other->id])
+            ->orWhere(fn ($q) => $q->where([$key => $other->id, $relatedKey => $record->id])))->orderBy('id')->get();
+    }
+
+    /** The label of one row of between() on the record's page («شرحی است بر», or «شروح» from the other side). */
+    public static function rowLabel(Model $record, object $row): string
+    {
+        [, $key, , $types] = self::shape($record);
+
+        return $types[$row->type][(int) $row->{$key} === $record->id ? 0 : 1] ?? $row->type;
+    }
+
+    /**
+     * Removes rows between two records (a wrong relation, step 14.689). The rows go whole into the log, so the audit
+     * log's rollback puts them back with their ids (removed_record_relations).
+     *
+     * @param  list<int>  $ids  rows of between(); none: all of them
+     */
+    public function remove(Model $record, Model $other, array $ids, ?int $suggestionId): array
+    {
+        [$table] = self::shape($record);
+        $rows = self::between($record, $other);
+        if ($ids) {
+            $rows = $rows->whereIn('id', array_map('intval', $ids));
+        }
+        if ($rows->isEmpty()) {
+            throw new InvalidArgumentException('میان این دو رکورد رابطه‌ای برای حذف نیست.');
+        }
+        DB::table($table)->whereIn('id', $rows->pluck('id'))->delete();
+        if ($record instanceof Work) {
+            self::partsChanged([$record->id, $other->id]);
+        }
+        $removed = $rows->map(fn ($r) => (array) $r)->values()->all();
+
+        return [
+            'old' => ['removed_record_relations' => ['table' => $table, 'rows' => $removed]],
+            'new' => ['removed_relations' => count($removed)],
+            'resolution' => ['removed' => true, 'to' => $other->id, 'types' => $rows->pluck('type')->unique()->values()->all()],
+        ];
+    }
+
     /** Adds "{copy} is {type} {work}" (CROSS_TYPES); the row's id, or null when it is there already. */
     public static function addCross(Manuscript $manuscript, Work $work, string $type, ?string $note): ?int
     {
@@ -310,7 +362,8 @@ class RecordRelations
                 continue;
             }
             $label = $types[$row->type][$outgoing ? 0 : 1];
-            $groups->put($label, ($groups->get($label) ?? collect())->push(['record' => $other, 'note' => $row->note,
+            // own: a row of this table, whose removal may be suggested from the row (step 14.689)
+            $groups->put($label, ($groups->get($label) ?? collect())->push(['record' => $other, 'note' => $row->note, 'own' => true,
                 'credit' => trim((string) ($row->suggestion_id ? $credits->get($row->suggestion_id) : '')) ?: null]));
         }
 

@@ -102,7 +102,11 @@ class SuggestionRegistry
             'scribe_is' => ['label' => 'کاتب این نسخه همان شخصی است که در فهارس ثبت شده', 'target' => 'person', 'action' => 'پیوند کاتب به این شخص', 'apply' => 'contributor_set'],
             'scribe_also' => ['label' => 'کاتب دیگری هم در کتابت این نسخه سهم داشته است', 'target' => 'person', 'action' => 'افزودن کاتب', 'apply' => 'contributor_add'],
             'person_role' => ['label' => 'شخص دیگری با این نسخه مرتبط است (مالک، واقف، مصحح، محشی…)', 'target' => 'person', 'target_optional' => true, 'action' => 'افزودن شخص مرتبط با نسخه', 'apply' => 'person_role'],
+            // remove: the reviewer picks the row to delete, as for a work (step 14.689)
+            'person_role_removed' => ['label' => 'یکی از اشخاص مرتبط با این نسخه نادرست ثبت شده است و باید حذف شود', 'target' => 'person', 'target_optional' => true, 'action' => 'حذف شخص مرتبط با نسخه', 'apply' => 'person_role', 'remove' => true],
             'manuscript_relation' => ['label' => 'این نسخه با نسخۀ دیگری رابطه دارد (استنساخ، مقابله، مجلد دیگر، نسخۀ عکسی یا میکروفیلم)', 'target' => 'manuscript', 'action' => 'ثبت رابطۀ دو نسخه', 'apply' => 'record_relation'],
+            // The other copy is the one named in the wrong row; the reviewer picks the rows between the two (step 14.689)
+            'manuscript_relation_removed' => ['label' => 'رابطۀ این نسخه با نسخۀ دیگری نادرست ثبت شده است و باید حذف شود', 'target' => 'manuscript', 'action' => 'حذف رابطۀ دو نسخه', 'apply' => 'remove_relation'],
             // The new library is optional (only the number changed); payload.shelfmark carries the new number
             'relocated' => ['label' => 'این نسخه به کتابخانۀ دیگری منتقل شده یا شماره‌اش تغییر کرده است', 'target' => 'library', 'target_optional' => true, 'action' => 'تغییر کتابخانه یا شمارۀ نسخه', 'apply' => 'relocate'],
             'redundant' => ['label' => 'این رکورد زائد است (نسخه‌ای وجود ندارد؛ مثلاً توضیح یا سرعنوانی که به‌اشتباه نسخه ثبت شده)', 'target' => null, 'action' => 'حذف رکورد زائد', 'apply' => 'remove'],
@@ -115,6 +119,7 @@ class SuggestionRegistry
             // remove: the reviewer picks the row to delete; role, person or name only point at it
             'person_role_removed' => ['label' => 'یکی از اشخاص مرتبط با این اثر نادرست ثبت شده است و باید حذف شود', 'target' => 'person', 'target_optional' => true, 'action' => 'حذف شخص مرتبط با اثر', 'apply' => 'person_role', 'remove' => true],
             'work_relation' => ['label' => 'این اثر با اثر دیگری رابطه دارد (شرح، حاشیه، ترجمه، تلخیص، نظم، تکمله، ردیه…)', 'target' => 'work', 'action' => 'ثبت رابطۀ دو اثر', 'apply' => 'record_relation'],
+            'work_relation_removed' => ['label' => 'رابطۀ این اثر با اثر دیگری نادرست ثبت شده است و باید حذف شود', 'target' => 'work', 'action' => 'حذف رابطۀ دو اثر', 'apply' => 'remove_relation'],
             // The other work has no record on the site (step 14.280): its title and author are the submitted text, and
             // the relation is a row of work_text_relations. no_direct: there is no second record for the panel's tools.
             'work_relation_text' => ['label' => 'این اثر با اثری رابطه دارد که در فهارس رکوردی ندارد (شرح، حاشیه، ترجمه…)', 'target' => null, 'action' => 'ثبت رابطه با اثری بیرون از فهارس', 'apply' => 'text_relation', 'needs_text' => true, 'no_direct' => true],
@@ -138,6 +143,9 @@ class SuggestionRegistry
             // A period of the person's life (item 139, step 14.219): the kind in payload.role, where, when and the source in
             // the text; the reviewer enters the place and the years on approval. no_direct: a reviewer adds one on the person's page.
             'period' => ['label' => 'دوره‌ای از زندگی این شخص (اقامت، تحصیل، تدریس، سفر، منصب)', 'target' => null, 'action' => 'ثبت دورۀ زندگی', 'apply' => 'person_period', 'needs_text' => true, 'no_direct' => true],
+            // One period that is wrong (step 14.689), sent from that period's own button (from_row: no card of its own); the
+            // reviewer corrects or removes it with the period's form
+            'period_wrong' => ['label' => 'این دورۀ زندگی نادرست ثبت شده است و باید اصلاح یا حذف شود', 'target' => null, 'action' => 'اصلاح یا حذف دورۀ زندگی', 'apply' => 'person_period_fix', 'needs_text' => true, 'no_direct' => true, 'from_row' => true],
             'redundant' => ['label' => 'این رکورد زائد است (شخصی با این نام وجود ندارد؛ مثلاً عنوان یا عبارتی که به‌اشتباه نام شخص ثبت شده)', 'target' => null, 'action' => 'حذف رکورد زائد', 'apply' => 'remove'],
             'conflated' => ['label' => 'دو شخص متفاوت در این رکورد خلط شده‌اند (برخی آثار یا نسخه‌ها از شخص دیگری‌اند)', 'target' => null, 'action' => 'تفکیک شخص', 'apply' => 'split', 'needs_text' => true],
         ],
@@ -352,8 +360,10 @@ class SuggestionRegistry
         }
         $field = self::fields($type)[$name] ?? match (self::typeKey($type)) {
             'manuscript' => self::sourceEntryField($name) ?? self::noteField($name) ?? self::collectionField($name) ?? self::quoteItemField($name),
-            'work' => self::bibliographyPageField($name) ?? self::altTitleField($name),
+            'work' => self::bibliographyPageField($name) ?? self::altTitleField($name) ?? self::sourceEntryField($name) ?? self::workExcerptField($name),
             'person' => self::aliasField($name),
+            // its place in a source, on the card of «در منابع» (step 14.689)
+            'library' => self::sourceEntryField($name),
             default => null,
         };
 
@@ -373,7 +383,8 @@ class SuggestionRegistry
 
             return $own ? ['name' => $field['name']] + $own : null;
         }
-        if (! $field || (isset($field['entry_id']) && ! SourceEntry::whereKey($field['entry_id'])->where('citable_type', $record::class)->where('citable_id', $record->id)->exists())
+        if (! $field || (isset($field['work_excerpt_id']) && ! \App\Models\TextExcerpt::whereKey($field['work_excerpt_id'])->where('owner_type', $record::class)->where('owner_id', $record->id)->exists())
+            || (isset($field['entry_id']) && ! SourceEntry::whereKey($field['entry_id'])->where('citable_type', $record::class)->where('citable_id', $record->id)->exists())
             || (isset($field['bibliography']) && ! array_key_exists($field['name'], self::recordFields($record)))
             // an old list of notes the page no longer shows (step 14.683)
             || (! empty($field['one_line_items']) && ! array_key_exists($field['name'], self::recordFields($record)))
@@ -508,6 +519,30 @@ class SuggestionRegistry
     /** The address field of a manuscript's entry in another source (step 13.3). */
     public const SOURCE_ENTRY_PREFIX = 'source_entry_';
 
+    /** «work_excerpt_123»: one numbered incipit or explicit of a work, or one of a part's (text_excerpts, step 14.689) */
+    public const WORK_EXCERPT_PREFIX = 'work_excerpt_';
+
+    /** The labels of a work's excerpt fields, by kind, for a field read without its row */
+    // @i18n
+    private const WORK_EXCERPT_LABELS = ['incipit' => 'یکی از آغازهای اثر', 'explicit' => 'یکی از انجام‌های اثر'];
+
+    /**
+     * The field of one of a work's rows of text_excerpts: the text as the page shows it under the row's heading
+     * («آغاز ۲ (دیباچه)», «آغاز جلد دوم»). It may not be emptied: a wrong row is one the reviewer removes in the panel.
+     */
+    public static function workExcerptField(string $name, ?\App\Models\TextExcerpt $excerpt = null): ?array
+    {
+        if (! preg_match('/^' . self::WORK_EXCERPT_PREFIX . '(\d+)$/', $name, $m)) {
+            return null;
+        }
+        $excerpt ??= \App\Models\TextExcerpt::whereKey((int) $m[1])->where('owner_type', Work::class)->whereNotNull('text')->first();
+        if (! $excerpt || $excerpt->owner_type !== Work::class) {
+            return null;
+        }
+
+        return ['label' => self::WORK_EXCERPT_LABELS[$excerpt->kind] ?? 'آغاز یا انجام اثر', 'input' => 'textarea', 'work_excerpt_id' => $excerpt->id, 'required' => true];
+    }
+
     /** The name that field had before step 13.3, by the manuscript_catalog_references row. */
     public const CATALOG_REFERENCE_PREFIX = 'catalog_reference_';
 
@@ -581,11 +616,20 @@ class SuggestionRegistry
                     $fields[$prefix . 'new'] = self::quoteItemField($prefix . 'new');
                 }
             }
-            // the record's entries the page shows, each with its own address field (Fankha's own is fankha_page)
+        }
+        // the record's entries the page shows, each with its own address field (Fankha's own is fankha_page): a copy's,
+        // and a work's and a library's, whose cards had the button and no field behind it (step 14.689)
+        if ($record instanceof Manuscript || $record instanceof Work || $record instanceof Library) {
             foreach ($record->sources()->cards() as $entry) {
                 if ($field = self::sourceEntryField(self::SOURCE_ENTRY_PREFIX . $entry->id, $entry)) {
                     $fields[self::SOURCE_ENTRY_PREFIX . $entry->id] = $field;
                 }
+            }
+        }
+        // a work's numbered incipits and explicits and those of its parts, each a field of its own (step 14.689)
+        if ($record instanceof Work) {
+            foreach ($record->excerpts()->whereNotNull('text')->get() as $excerpt) {
+                $fields[self::WORK_EXCERPT_PREFIX . $excerpt->id] = self::workExcerptField(self::WORK_EXCERPT_PREFIX . $excerpt->id, $excerpt);
             }
         }
         if ($record instanceof Manuscript) {
@@ -607,6 +651,15 @@ class SuggestionRegistry
             }
             if (! $record->keepsOldNotes() || ! $record->editorial_notes_list) {
                 unset($fields['editorial_notes']);
+            }
+            // what only some copies have and the page shows only then (step 14.689)
+            foreach (['lines_raw', 'copy_date_note'] as $column) {
+                if (blank($record->{$column})) {
+                    unset($fields[$column]);
+                }
+            }
+            if (! self::metaList($record, 'other_shelfmarks')) {
+                unset($fields['other_shelfmarks']);
             }
             // a note of any type can be added (step 14.269); one of provenance not beside the old list of them
             foreach (ManuscriptNote::GROUPS as $key => $group) {
@@ -1016,6 +1069,9 @@ class SuggestionRegistry
         if (isset($field['quote_item'])) {
             return self::quoteItem($record, $field)['text'] ?? null;
         }
+        if (isset($field['work_excerpt_id'])) {
+            return \App\Models\TextExcerpt::find($field['work_excerpt_id'])?->text;
+        }
         if (isset($field['note_type_of'])) {
             return ManuscriptNote::TYPES[ManuscriptNote::find($field['note_type_of'])?->type] ?? null;
         }
@@ -1032,6 +1088,13 @@ class SuggestionRegistry
             $value = $record instanceof Manuscript ? $record->boundCollection()?->{$field['collection']} : null;
 
             return $value === null || $value === '' ? null : (string) $value;
+        }
+
+        // one key of a JSON column: a person's id in an authority file (step 14.689)
+        if (isset($field['json_key'])) {
+            $value = trim((string) (((array) $record->{$field['json_key'][0]})[$field['json_key'][1]] ?? ''));
+
+            return $value === '' ? null : $value;
         }
 
         // «2–7», «34پ–43ر»: both ends of the copy's place in its volume are one field
@@ -1103,9 +1166,13 @@ class SuggestionRegistry
         $fields = [
             'scribe_name' => ['label' => 'کاتب', 'input' => 'person', 'id_column' => 'scribe_id', 'role' => 'scribe', 'bit_column' => 'is_bika', 'bit_label' => 'بی‌کاتب', 'autograph_column' => 'is_autograph'],
             'copy_date_raw' => ['label' => 'تاریخ کتابت', 'input' => 'hijri_date', 'year_column' => 'copy_date_hijri_year', 'bit_column' => 'is_bita', 'bit_label' => 'بی‌تاریخ'],
+            // what the catalogue says beside the date («در حیات مؤلف»); only on a copy that has one (step 14.689)
+            'copy_date_note' => ['label' => 'یادداشت تاریخ کتابت', 'input' => 'text'],
             'copy_place' => ['label' => 'محل کتابت', 'input' => 'text'],
             'commissioned_by' => ['label' => 'سفارش‌دهندۀ کتابت', 'input' => 'text'],
             'shelfmark' => ['label' => 'شمارۀ نسخه', 'input' => 'text'],
+            // the numbers the copy has besides its own, one to a line; only on a copy that has one (step 14.689)
+            'other_shelfmarks' => ['label' => 'شماره‌های دیگر نسخه', 'input' => 'list', 'meta_key' => 'other_shelfmarks', 'item_key' => 'shelfmark'],
             // chosen from the site's scripts, or a new one proposed (step 14.682, Vocabularies); approval relinks the copy
             'script_names' => ['label' => 'نوع خط', 'input' => 'text', 'vocab' => 'scripts'],
             'script_style' => ['label' => 'کیفیت خط', 'input' => 'text'],
@@ -1113,7 +1180,10 @@ class SuggestionRegistry
             // the page count and the copy's place in its volume, which only the Fankha text filled (step 14.244)
             'pages' => ['label' => 'تعداد صفحه', 'input' => 'integer'],
             'range_from' => ['label' => 'جای نسخه در مجموعه (برگ یا صفحه؛ مثلاً ۲–۷ یا ۳۴پ–۴۳ر)', 'input' => 'text', 'leaf_range' => true],
-            'lines' => ['label' => 'تعداد سطر', 'input' => 'integer'],
+            // a count set here takes the catalogue's wording away, which the page shows before the count (step 14.689)
+            'lines' => ['label' => 'تعداد سطر', 'input' => 'integer', 'clears' => ['lines_raw']],
+            // the catalogue's wording of the lines, which the page shows; the count follows its first number
+            'lines_raw' => ['label' => 'شمار سطر به نوشتۀ فهرست (مثلاً «۱۸ و ۲۱ سطر»)', 'input' => 'text', 'first_number_to' => 'lines'],
             'dimensions' => ['label' => 'ابعاد', 'input' => 'text'],
             'paper' => ['label' => 'کاغذ', 'input' => 'textarea'],
             'binding' => ['label' => 'جلد', 'input' => 'textarea'],
@@ -1181,6 +1251,12 @@ class SuggestionRegistry
             // the catalogue's wording of the life, which the death year and range are read from (step 14.245)
             'life_dates_raw' => ['label' => 'تاریخ زندگی به شیوۀ فهرست (مثلاً «۸۱۷ - ۸۹۸ قمری»، «- ۹۴۰ ؟ قمری»، «قرن ۱۰»، یا سالی که زنده بوده: «۹۳۰ قمری»)', 'input' => 'text', 'life_dates' => true],
             'bio_notes' => ['label' => 'زندگی‌نامۀ کوتاه', 'input' => 'textarea'],
+            // misspelt forms of the name some sources have, one to a line (backlog item 90; step 14.689)
+            'wrong_names' => ['label' => 'صورت‌های نادرست نام در منابع', 'input' => 'list'],
+            // the person's id in each authority file (Person::AUTHORITIES), a key of authority_ids (step 14.689)
+            'authority_viaf' => ['label' => 'شناسۀ VIAF', 'input' => 'text', 'json_key' => ['authority_ids', 'viaf']],
+            'authority_wikidata' => ['label' => 'شناسۀ Wikidata', 'input' => 'text', 'json_key' => ['authority_ids', 'wikidata']],
+            'authority_lc' => ['label' => 'شناسۀ LC', 'input' => 'text', 'json_key' => ['authority_ids', 'lc']],
         ];
     }
 
@@ -1191,6 +1267,8 @@ class SuggestionRegistry
         // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
+            // the other names the library is known by, one to a line (step 14.689)
+            'aliases' => ['label' => 'نام‌های دیگر کتابخانه', 'input' => 'list'],
             'country' => ['label' => 'کشور', 'input' => 'text'],
             'description' => ['label' => 'معرفی کتابخانه', 'input' => 'textarea'],
         ];
@@ -1202,6 +1280,9 @@ class SuggestionRegistry
         // @i18n label
         return [
             'title' => ['label' => 'عنوان منبع', 'input' => 'text', 'required' => true],
+            'short_name' => ['label' => 'نام کوتاه منبع', 'input' => 'text'],
+            // «چاپ ۱۳۸۸», «ویراست دوم» (step 14.689)
+            'edition_label' => ['label' => 'برچسب چاپ', 'input' => 'text'],
             'compiler' => ['label' => 'پدیدآورنده (مؤلف یا فهرست‌نگار)', 'input' => 'text'],
             'publication_place' => ['label' => 'محل نشر', 'input' => 'text'],
             'publisher' => ['label' => 'ناشر', 'input' => 'text'],

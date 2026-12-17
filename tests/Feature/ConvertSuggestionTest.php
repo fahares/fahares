@@ -182,6 +182,14 @@ class ConvertSuggestionTest extends TestCase
                 if (! empty($relation['needs_text'])) {
                     $data['suggested_value'] = 'نام یا بخش تازه';
                 }
+                // a wrong relation names a related record, a wrong period the period (step 14.689)
+                if (($relation['apply'] ?? null) === 'remove_relation') {
+                    [$relTable, $relKey, $relRelated] = $type === 'work' ? ['work_relations', 'work_id', 'related_work_id'] : ['manuscript_relations', 'manuscript_id', 'related_manuscript_id'];
+                    \Illuminate\Support\Facades\DB::table($relTable)->insertOrIgnore([$relKey => $this->records[$type]->id, $relRelated => $this->others[$type]->id, 'type' => $type === 'work' ? 'commentary' : 'copied_from']);
+                }
+                if (($relation['apply'] ?? null) === 'person_period_fix') {
+                    $data['role_row_id'] = \App\Models\PersonPeriod::create(['person_id' => $this->records[$type]->id, 'kind' => 'residence', 'place' => 'قم'])->id;
+                }
                 $s = $this->original($type);
                 $this->convert($s, $data)->assertSessionHasNoErrors()->assertRedirect();
                 $derived = $this->derived($s);

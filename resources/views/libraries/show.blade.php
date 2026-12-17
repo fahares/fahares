@@ -43,16 +43,18 @@
             </p>
         @endif
         @php $namesEditor = $editLibrary(['name', 'aliases'], __('نام کوتاه و نام‌های دیگر')); @endphp
-        @if($library->full_name || $library->aliases || $namesEditor)
-            <div data-edit-block class="flex flex-wrap justify-center items-center gap-1.5 mt-1" @unless($library->full_name || $library->aliases) x-show="$store.edit.on" x-cloak @endunless>
-                @if($library->full_name)<x-ui.chip title="{{ __('نام کوتاه در فهرست‌ها') }}">{{ $library->short_name }}</x-ui.chip>@endif
-                @foreach($library->aliases ?? [] as $alias)
-                    <x-ui.chip title="{{ __('نام دیگر') }}">{{ $alias }}</x-ui.chip>
-                @endforeach
-                @unless($library->aliases)<span class="text-xs text-muted" x-show="$store.edit.on" x-cloak>{{ __('نام دیگری ثبت نشده') }}</span>@endunless
-                <x-edit.pencil :editor="$namesEditor" />
-            </div>
-        @endif
+        {{-- the short name is corrected by the relation «نام این کتابخانه تغییر کرده», the other names by their field
+             (step 14.689); with neither, the row shows in the suggestion and the edit mode --}}
+        <div data-edit-block class="suggest-row flex flex-wrap justify-center items-center gap-1.5 mt-1" @unless($library->full_name || $library->aliases) x-show="$store.edit.on || $store.suggest.on" x-cloak @endunless data-library-names>
+            @if($library->full_name)<x-ui.chip title="{{ __('نام کوتاه در فهرست‌ها') }}">{{ $library->short_name }}</x-ui.chip>@endif
+            <x-suggest.relation relation="renamed" hint="{{ __('پیشنهاد اصلاح نام کتابخانه') }}" />
+            @foreach($library->aliases ?? [] as $alias)
+                <x-ui.chip title="{{ __('نام دیگر') }}">{{ $alias }}</x-ui.chip>
+            @endforeach
+            @unless($library->aliases)<span class="text-xs text-muted" x-show="$store.edit.on || $store.suggest.on" x-cloak>{{ __('نام دیگری ثبت نشده') }}</span>@endunless
+            <x-suggest.field name="aliases" title="{{ __('پیشنهاد اصلاح نام‌های دیگر') }}" aria-label="{{ __('پیشنهاد اصلاح نام‌های دیگر') }}" />
+            <x-edit.pencil :editor="$namesEditor" />
+        </div>
         {{-- the website and the portal of digital copies (step 14.482, backlog items 180 and 7) --}}
         <x-external-links :record="$library" :editor="$editLibrary(['links'], __('پیوندهای کتابخانه'))" class="mt-1" />
         <x-bookmark :record="$library" class="mt-2" />

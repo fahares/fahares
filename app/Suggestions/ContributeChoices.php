@@ -21,7 +21,8 @@ class ContributeChoices
     public static function cards(string $type): array
     {
         $type = SuggestionRegistry::typeKey($type) ?? $type;
-        $offered = array_column(SuggestionRegistry::relationChoices($type), 'label', 'key');
+        // a relation sent from one row of the page (from_row) has no card
+        $offered = array_column(array_filter(SuggestionRegistry::relationChoices($type), fn ($r) => empty($r['from_row'])), 'label', 'key');
         $cards = [];
         foreach (self::defined($type) as $card) {
             $relations = [];
@@ -81,9 +82,15 @@ class ContributeChoices
                     'scribe_is' => __('کاتب همان کسی است که در فهارس صفحه دارد'),
                     'scribe_also' => __('کاتب دیگری هم در کتابت سهم داشته است'),
                 ]],
-                ['icon' => 'person', 'title' => __('شخص دیگری با آن پیوند دارد'), 'example' => __('مالک، واقف، مصحح، محشی، مذهّب…'), 'relations' => ['person_role' => null]],
+                ['icon' => 'person', 'title' => __('شخص دیگری با آن پیوند دارد'), 'example' => __('مالک، واقف، مصحح، محشی، مذهّب…'), 'relations' => [
+                    'person_role' => __('شخصی را باید افزود'),
+                    'person_role_removed' => __('یکی از اشخاص کنونی نادرست است و باید حذف شود'),
+                ]],
                 ['icon' => 'book', 'title' => __('از اثر دیگری است'), 'example' => __('زیر اثر نادرستی آمده است'), 'relations' => ['move_to_work' => null]],
-                ['icon' => 'link', 'title' => __('با نسخۀ دیگری پیوند دارد'), 'example' => __('از روی آن نوشته شده، با آن مقابله شده، مجلد دیگر یا عکس آن است'), 'relations' => ['manuscript_relation' => null]],
+                ['icon' => 'link', 'title' => __('با نسخۀ دیگری پیوند دارد'), 'example' => __('از روی آن نوشته شده، با آن مقابله شده، مجلد دیگر یا عکس آن است'), 'relations' => [
+                    'manuscript_relation' => __('رابطه‌ای را باید افزود'),
+                    'manuscript_relation_removed' => __('یکی از رابطه‌های کنونی نادرست است و باید حذف شود'),
+                ]],
                 ['icon' => 'place', 'title' => __('جا یا شماره‌اش عوض شده است'), 'example' => __('به کتابخانۀ دیگری رفته یا شمارۀ تازه گرفته است'), 'relations' => ['relocated' => null]],
                 ['icon' => 'remove', 'title' => __('این صفحه اصلاً نسخه نیست'), 'example' => __('مثلاً توضیحی که به‌اشتباه نسخه‌ای جدا ثبت شده است'), 'relations' => ['redundant' => null]],
             ],
@@ -100,6 +107,7 @@ class ContributeChoices
                 ['icon' => 'link', 'title' => __('با اثر دیگری پیوند دارد'), 'example' => __('شرح، حاشیه، ترجمه، تلخیص یا ردیۀ اثری دیگر است'), 'relations' => [
                     'work_relation' => __('آن اثر در فهارس صفحه دارد'),
                     'work_relation_text' => __('آن اثر در فهارس صفحه‌ای ندارد'),
+                    'work_relation_removed' => __('یکی از رابطه‌های کنونی نادرست است و باید حذف شود'),
                 ]],
                 ['icon' => 'split', 'title' => __('دو اثر در یک صفحه آمیخته‌اند'), 'example' => __('برخی نسخه‌های این صفحه از اثر دیگری‌اند'), 'relations' => ['conflated' => null]],
                 ['icon' => 'remove', 'title' => __('این صفحه اصلاً اثر نیست'), 'example' => __('مثلاً توضیح یا سرعنوانی که به‌اشتباه اثر ثبت شده است'), 'relations' => ['redundant' => null]],

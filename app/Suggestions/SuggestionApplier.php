@@ -42,6 +42,11 @@ class SuggestionApplier
             return $this->applySourceEntry($record, $field, $value);
         }
 
+        // ...and so does a work's numbered incipit or explicit, or a part's (step 14.689)
+        if (isset($field['work_excerpt_id'])) {
+            return $this->applyWorkExcerpt($record, $field, (string) $value);
+        }
+
         // A copy's typed note lives in its own table too
         if (isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) {
             $result = $this->applyNote($record, $field, $value);
@@ -98,6 +103,12 @@ class SuggestionApplier
                     $this->dropDeathFromLifeDates($record);
                 }
                 $record->{$name} = $value === null ? null : (int) $value;
+                // the wording the page shows before this count goes with a new count (step 14.689)
+                if ($record->isDirty($name)) {
+                    foreach ($field['clears'] ?? [] as $column) {
+                        $record->{$column} = null;
+                    }
+                }
                 break;
 
             case 'boolean':
@@ -143,6 +154,10 @@ class SuggestionApplier
                 }
                 if (isset($field['meta_key'])) {
                     $meta = $record->metadata ?? [];
+                    // a list of objects keeps what each item holds besides its text (step 14.689)
+                    if (isset($field['item_key'])) {
+                        $items = $this->listColumn(is_array($meta[$field['meta_key']] ?? null) ? $meta[$field['meta_key']] : [], $items, $field['item_key']);
+                    }
                     $meta[$field['meta_key']] = $items;
                     $record->metadata = $meta;
                 } else {
@@ -191,6 +206,26 @@ class SuggestionApplier
                         $record->death_year_hijri = null;
                         $record->death_year_gregorian = null;
                     }
+                }
+                // one key of a JSON column (step 14.689): an emptied value takes the key away
+                if (isset($field['json_key'])) {
+                    [$column, $key] = $field['json_key'];
+                    $json = (array) ($record->{$column} ?? []);
+                    if ($value === null) {
+                        unset($json[$key]);
+                        // the LC heading goes with the LC id it belongs to
+                        if ($key === 'lc') {
+                            unset($json['lc_label']);
+                        }
+                    } else {
+                        $json[$key] = $value;
+                    }
+                    $record->{$column} = $json ?: null;
+                    break;
+                }
+                // the count follows the first number of the catalogue's wording, while there is one (step 14.689)
+                if (isset($field['first_number_to']) && $value !== null && preg_match('/\d+/', $this->latinDigits($value), $m)) {
+                    $record->{$field['first_number_to']} = (int) $m[0];
                 }
                 // a subject or a language is one the site has, so its links can follow the wording (step 14.415)
                 // ...or a new one the reviewer accepted (create_terms, step 14.682)
@@ -336,6 +371,31 @@ class SuggestionApplier
 
         // The audit log entry is the manuscript's; the entry's before and after go with it
         return ['old' => ['source_entry' => ['id' => $entry->id] + $old], 'new' => ['source_entry' => ['id' => $entry->id] + $new], 'resolution' => ['entry_id' => $entry->id]];
+    }
+
+    /**
+     * One of a work's rows of text_excerpts (step 14.689). The work's column («آغاز 1: …») holds the text of the first
+     * numbered row: where it holds the old text, it takes the new one, so the two keep saying the same.
+     */
+    private function applyWorkExcerpt(Model $record, array $field, string $value): array
+    {
+        $excerpt = \App\Models\TextExcerpt::find($field['work_excerpt_id']);
+        if (! $excerpt || $excerpt->owner_type !== $record::class || (int) $excerpt->owner_id !== (int) $record->getKey()) {
+            throw new InvalidArgumentException('این آغاز یا انجام از این اثر نیست.');
+        }
+        $before = (string) $excerpt->text;
+        $old = $new = [];
+        $column = ['incipit' => 'incipit_text', 'explicit' => 'explicit_text'][$excerpt->kind] ?? null;
+        $text = trim($before);
+        if ($column && $text !== '' && str_contains((string) $record->{$column}, $text)) {
+            $old[$column] = $record->{$column};
+            $record->{$column} = \Illuminate\Support\Str::replaceFirst($text, $value, (string) $record->{$column});
+            $new[$column] = $record->{$column};
+            $record->save();
+        }
+        $excerpt->update(['text' => $value]);
+
+        return ['old' => $old + ['work_excerpt' => ['id' => $excerpt->id, 'text' => $before]], 'new' => $new + ['work_excerpt' => ['id' => $excerpt->id, 'text' => $value]], 'resolution' => ['excerpt_id' => $excerpt->id]];
     }
 
     /**

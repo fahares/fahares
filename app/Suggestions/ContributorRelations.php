@@ -239,14 +239,17 @@ class ContributorRelations
         }
     }
 
-    /** One of the work's people rows is deleted; the audit log keeps the whole row, so a rollback puts it back. */
-    public function removeRole(Work $work, int $rowId): array
+    /**
+     * One of the work's people rows, or of the copy's (step 14.689), is deleted; the audit log keeps the whole row, so a
+     * rollback puts it back.
+     */
+    public function removeRole(Manuscript|Work $record, int $rowId): array
     {
-        $row = $work->workPeople()->whereKey($rowId)->first()
+        $row = self::roleRows($record)->whereKey($rowId)->first()
             ?? throw new InvalidArgumentException('شخص مرتبطی که باید حذف شود را انتخاب کنید.');
         $snapshot = $row->getAttributes();
         $row->delete();
-        $this->reindex($work);
+        $this->reindex($record);
 
         return [
             'old' => ['removed_person_role' => $snapshot],
