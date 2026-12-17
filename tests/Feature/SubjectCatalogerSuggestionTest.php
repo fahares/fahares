@@ -136,6 +136,37 @@ class SubjectCatalogerSuggestionTest extends TestCase
         $this->assertSame('التفسير التجريبي', $subject->fresh()->written('name', 'ar'));
     }
 
+    /** Step 14.696's Arabic writing of the name is what a suggestion on the Arabic page is about. */
+    public function test_on_the_arabic_page_a_catalogers_name_is_its_arabic_writing(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        $cataloger = $this->cataloger(['name' => 'عبدالله آزمون‌پژوه', 'name_ar' => 'عبد الله آزمون بژوه', 'name_ar_source' => 'manual']);
+
+        $config = $this->deskConfig('/ar/catalogers/' . rawurlencode($cataloger->getRouteKey()));
+        $this->assertSame('عبد الله آزمون بژوه', $config['fields']['name']['prefill'] ?? null);
+
+        $this->suggest($cataloger, 'name', 'عبدالله آزمون بجوه', '/ar')->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->assertSame('ar', $s->locale);
+        $this->assertSame('عبد الله آزمون بژوه', $s->current_value);
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['applied_value' => 'عبدالله آزمون بجوه', 'outcome' => 'adopt'])
+            ->assertSessionHasNoErrors();
+
+        // the Persian name stays; the Arabic page shows the approved writing
+        $cataloger = $cataloger->fresh();
+        $this->assertSame('عبدالله آزمون‌پژوه', $cataloger->name);
+        $this->assertSame('عبدالله آزمون بجوه', $cataloger->name_ar);
+        $this->assertSame('manual', $cataloger->name_ar_source);
+        $this->rollback($cataloger);
+        $this->assertSame('عبد الله آزمون بژوه', $cataloger->fresh()->name_ar);
+
+        // a suggestion on the Persian page is about the Persian name, and leaves the Arabic one
+        $this->suggest($cataloger, 'name', 'عبدالله آزمون‌پژوه تهرانی')->assertOk();
+        $this->approve($cataloger);
+        $this->assertSame('عبدالله آزمون‌پژوه تهرانی', $cataloger->fresh()->name);
+        $this->assertSame('عبد الله آزمون بژوه', $cataloger->fresh()->name_ar);
+    }
+
     public function test_a_catalogers_name_years_and_bio_are_fields(): void
     {
         $cataloger = $this->cataloger(['name' => 'عبدالله آزمون', 'bio' => 'زندگی‌نامۀ کوتاه.', 'death_year_solar' => 1390]);

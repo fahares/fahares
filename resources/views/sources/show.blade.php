@@ -314,6 +314,8 @@
     <x-suggest.readings />
     <x-suggest.notes type="source" />
     <x-suggest.contribute type="source" />
+    <!-- CORRECTION HISTORY: approved suggestions that changed this source, as on the other record pages (step 14.689) -->
+    <x-record-history :record="$source" />
     <x-suggest.desk type="source" :record="$source" />
 </div>
 @endsection

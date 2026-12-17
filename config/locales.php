@@ -56,7 +56,7 @@ return [
             'font' => ['family' => 'Noto Sans Arabic', 'google' => 'Noto+Sans+Arabic:wght@300..900'],
             // At first only the main pages and the works written in Arabic (docs/plans/i18n-arabic.md, section 9)
             'index' => [
-                'routes' => ['home', 'about', 'thanks', 'contact', 'subjects.index', 'libraries.index', 'catalogers.index',
+                'routes' => ['home', 'about', 'thanks', 'contact', 'open-data', 'subjects.index', 'libraries.index', 'catalogers.index',
                     'sources.index', 'insights', 'insights.topic', 'posts.index', 'posts.show'],
                 'work_language' => 'عربی',
             ],

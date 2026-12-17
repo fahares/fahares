@@ -340,6 +340,13 @@ class SitemapController extends Controller
                 'priority' => '0.4',
             ],
             [
+                'loc' => route('open-data'),
+                'alternates' => $main('open-data'),
+                'lastmod' => $defaultDate,
+                'changefreq' => 'monthly',
+                'priority' => '0.5',
+            ],
+            [
                 'loc' => route('contact'),
                 'alternates' => $main('contact'),
                 'lastmod' => $defaultDate,
@@ -438,6 +445,7 @@ class SitemapController extends Controller
         $add('sources.index', [], 'weekly', '0.7');
         $add('about', [], 'monthly', '0.6');
         $add('thanks', [], 'monthly', '0.4');
+        $add('open-data', [], 'monthly', '0.5');
         $add('contact', [], 'monthly', '0.4');
         $add('insights', [], 'daily', '0.7');
         foreach (array_keys(config('insights.topics')) as $topic) {

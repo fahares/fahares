@@ -43,7 +43,8 @@ class WorkController extends Controller
             return redirect()->route('works.show', array_merge(['id' => $canonicalKey], $request->query()), 301);
         }
 
-        $sort = $request->input('sort', 'sequence');
+        // The copies stand oldest first unless the reader picks another order (step 14.702)
+        $sort = $request->input('sort', 'date');
         $direction = strtolower($request->input('direction', 'asc')) === 'desc' ? 'desc' : 'asc';
 
         // Photographs and repeated descriptions of a copy stand under it, not in the list (step 14.16)
@@ -72,7 +73,12 @@ class WorkController extends Controller
                       ->orderByFankhaColumn('entry_number');
                 break;
             case 'date':
-                $query->orderByRaw("ISNULL(copy_date_hijri_year) ASC, copy_date_hijri_year {$direction}")
+            default:
+                $sort = 'date';
+                // a copy dated by a century or a range stands by its first year, among the dated ones
+                $query->orderByRaw("ISNULL(COALESCE(copy_date_hijri_year, copy_date_from)) ASC, COALESCE(copy_date_hijri_year, copy_date_from) {$direction}")
+                      ->orderByFankhaColumn('volume_number')
+                      ->orderByFankhaColumn('page_start')
                       ->orderByFankhaColumn('entry_number');
                 break;
             case 'script':
@@ -84,8 +90,6 @@ class WorkController extends Controller
                       ->orderByFankhaColumn('entry_number');
                 break;
             case 'sequence':
-            default:
-                $sort = 'sequence';
                 // Catalog print order: addenda printed in later volumes follow the main entry's copies
                 $query->orderByFankhaColumn('volume_number', $direction)
                       ->orderByFankhaColumn('page_start', $direction)

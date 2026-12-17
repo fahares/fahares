@@ -18928,7 +18928,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `volume_{id}_title|year` و `part_{id}_title|pages` (`sourceChildField`، کلید `child`). صفحه‌های بخش `page_first`/`page_last` است که از «۱۲–۴۰» خوانده می‌شود. لاگ `source_child` است. بخش‌ها فقط پس از مهاجرت جدولشان خوانده می‌شوند (`CatalogVolumePart::ready`).
 - **دستۀ چهارم:**
   - فهرست‌نگار بخش: بخش در فهرست جلدهای پیشنهاد `volume_cataloger` با شناسۀ `p{id}` می‌آید (`VolumeCatalogers::parts`). `RelationInput` آن را در `payload.part_id` نگه می‌دارد. `VolumeCatalogers::apply(..., $partIds)` جدول `catalog_volume_part_cataloger` را از راه `VolumeEditor::run` جلدِ همان بخش می‌نویسد. لاگ `volume_people` کلید `parts` هم دارد و `undo` آن را برمی‌گرداند. فرم داور برای `part_ids` چک‌باکس دارد.
-  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است، ولی صفحۀ منبع تاریخچۀ اصلاحات ندارد.
+  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است (صفحۀ منبع تاریخچه را از دنبالۀ پایانی همین گام نشان می‌دهد).
 - **آزمون:** `SuggestEverythingTest`، `SuggestableDataTest`؛ `ContributeChoicesTest` و `ConvertSuggestionTest` رابطه‌های `from_row` و رابطه‌هایی را که سطری لازم دارند در نظر می‌گیرند.
 - **موضوع و فهرست‌نگار:**
   - `SuggestionRegistry::TYPES` نوع `subject` (`Subject`) و `cataloger` (`Cataloger`) را گرفت، با `subjectFields()` و `catalogerFields()`، `describe()` برای موضوع و `TYPE_LABELS['subject']`. فهرست‌نگار از پیش در `TARGETS` و `describe()` بود. رابطه، `STRUCTURE_TYPES` و `QUEUE_RELATIONS` ندارند.
@@ -18938,6 +18938,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - قالب‌ها: `subjects/show` و `catalogers/show` با `x-suggest.toggle`، `x-suggest.centered` برای نام، `x-suggest.field` و `field=` روی بخش‌ها و سطرها، `x-suggest.readings`، `x-suggest.notes`، `x-suggest.contribute`، `x-record-history` و `x-suggest.desk`. `catalogers/show` در `SuggestableDataTest::TEMPLATES` است؛ «بخش‌ها» و «کتاب‌شناسی‌ها و مآخذ» در `WITHOUT` (رکوردهای دیگر).
   - `ExternalLinks::fromLines`: برچسب با `preg_replace(…/u)` پیراسته می‌شود، نه `trim()` با فهرست نویسه‌های چندبایتی.
   - آزمون: `SubjectCatalogerSuggestionTest`؛ `ConvertSuggestionTest` هر دو نوع را در رکوردهایش دارد.
+- **دو دنبالۀ مانده:**
+  - `sources/show.blade.php` پیش از `x-suggest.desk`، `<x-record-history :record="$source" />` گرفت (`#correction-history`، `data-edit-refresh="history"`).
+  - `city` و `country` کتابخانه `vocab_term => true` گرفتند. `SuggestionRegistry::displayCurrent` و `prefill` میز پیشنهاد آن‌ها را با `Vocab::term` نشان می‌دهند. `SuggestionInput::columns` مقدار فرستاده از صفحۀ زبان دیگر را با `Vocab::word()` (جست‌وجوی وارونه در `lang/<locale>/vocab.php`) به واژۀ فارسی برمی‌گرداند. `current_value` همان واژۀ فارسی ذخیره‌شده است.
+  - آزمون: `SuggestEverythingTest::test_on_the_arabic_page_a_librarys_city_and_country_are_shown_and_taken_as_that_page_writes_them`، و بررسی تاریخچه در صفحۀ منبع در آزمون کتابخانه و «چاپی از».
 
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
 
@@ -19031,6 +19035,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
   نمونۀ تصادفی ۹۰ سطری خطای آشکار جز همان دو مورد نداشت.
 - **آزمون:** `AuthorLineMentionsTest`.
+
 ### گام ۱۴.۶۹۹: `MergeComparison`، متن‌های یک چیز و «بی‌کا/بی‌تا»
 
 - **`ONE_THING`** (`paper`، `binding`، `incipit_text`، `explicit_text`): برای ردیف متنی با این کلیدها `alike()` حروف دو متن را می‌سنجد (پس از `TextNormalizer::normalize`، `SAME_WORDS` با «سیاه» → «مشکی»، و حذف هر چه حرف نیست). `contained`: ردیفی ساخته نمی‌شود. `fuller` (متن ماندنی درون متن حذف‌شونده است): پیش‌فرض `TAKE`. در غیر این صورت پیش‌فرض `READING` است و `BOTH` فقط یک گزینه می‌ماند. متن‌های دیگر (معرفی، چاپ‌ها، زندگی‌نامه) همچنان پیش‌فرض `BOTH` دارند.
@@ -19039,3 +19044,33 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اصلاح داده (production، `scripts/dev/prod-run suggestions-review`، اسکریپت `fix_merge_joins.php`):** برای هر AuditLog «merge» روی Manuscript از ۲۰۲۶-۱۲-۱۴ که `fields.choices[k] = both` و `k` در `fields.after` بود: اگر مقدار کنونی (فاصله‌ها یکی‌شده) با `after` برابر بود، `before` نوشته شد، با AuditLog «update» (`merge_log_id`). ۱۲۱ `binding`، ۷۳ `explicit_text`، ۳۷ `incipit_text`. هیچ فیلدی پس از ادغام ویرایش نشده بود. `FieldSuggestion`های `reading_ids` با مقدار «نامشخص» و `resolution.origin = merge` پاک شدند (۹۶). ردیف‌های آغاز و انجام دنبال ستون رفتند: از ۱۱۰ ستون، تنها 208536 دو آغاز دارد، و آن دو پیش از ادغام هم بودند. پشتیبان (ستون‌ها با مقدار پیش و پس، و ردیف‌های پیشنهاد): `../fahares-sources/backups/step13/merge_joins_fix_before.txt`.
 - **آزمون:** `MergeComparisonTest::test_two_catalogues_describing_one_binding_or_opening_are_not_run_together_and_silence_is_no_reading`، و پیش‌فرض کاغذ در آزمون نخست `READING` شد.
 - **راه‌اندازی سرور نامه (۲۶ آذر ۱۴۰۵، با تأیید کاربر):** پشتیبان `postfix-virtual.cf.bak-20261217` و `postfix-accounts.cf.bak-20261217` (درون `/tmp/docker-mailserver`). کاربر حساب `site-inbox@fahares.net` را با رمز خودش ساخت (`setup email add`). `setup alias add` نام مستعار روی نشانیِ دارای حساب را نمی‌پذیرد، پس سطر `info@fahares.net info@fahares.net,site-inbox@fahares.net` مستقیم به فایل افزوده شد، به همان شکل `info@dawawin.ir`. تشخیص تغییر postfix را بارگذاری کرد و `postmap -q info@fahares.net texthash:/etc/postfix/virtual` هر دو نشانی را برمی‌گرداند. یک نامۀ آزمایشی از Gmail در یک گذر به هر دو صندوق رسید (`orig_to=<info@fahares.net>`). رونوشت یک `X-Spamd-Result` با `DMARC_POLICY_ALLOW(-1.00)[gmail.com,none]` داشت. `InboxLetter::parse` و `SenderCheck::passes` روی همین نامه درست کار کردند. پس از انتشار، متغیرهای `INBOX_IMAP_*` در Coolify لازم است. نامۀ آزمایشی در `site-inbox` مانده است و نخستین اجرای دستور آن را می‌خواند.
+
+### گام ۱۴.۷۰۰: صفحۀ «دادۀ باز فهارس» (مورد ۲۰۳)
+
+- **نشانی:** `Route::view('/open-data', 'pages.open-data')`، نام `open-data`؛ در `config/locales.php` جزو صفحه‌های نمایه‌شدۀ عربی، و در `SitemapController` (نقشۀ `static` هر دو زبان).
+- **داده:** `config/open-data.php` انتشار، تاریخ، DOI همۀ انتشارها و DOI همین انتشار، شمارها (از `manifest.json`) و پرونده‌ها با حجمشان را دارد. با هر انتشار ماهانه همین پرونده عوض می‌شود.
+- **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
+- **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
+
+### گام ۱۴.۷۰۱: `LocalForms` برای `Cataloger`
+
+- `applies()`: فیلد `name` در `ar`. `isName()`: فیلد `name`، تا فرم داور انتخاب «هر دو صورت» را نشان دهد و خوانش‌ها به تفکیک زبان بیایند.
+- `write()`: `name_ar` و `name_ar_source = manual`؛ مقدار خالی رد می‌شود. `old`/`new` دو ستون رکوردند، پس `AuditLogController` با همان `forceFill` عمومی برمی‌گرداند.
+- `origin()`: «نوشتۀ دستی» یا «ندارد» (پیش‌نویس خودکاری برای فهرست‌نگار نیست).
+- `CatalogerController::index`: `TextSearch::where` روی `name`، `name_ar`، `bio`.
+- **تست:** `SubjectCatalogerSuggestionTest::test_on_the_arabic_page_a_catalogers_name_is_its_arabic_writing`، `CatalogerArabicNameTest::test_the_index_search_finds_a_cataloger_by_the_arabic_name`.
+
+### گام ۱۴.۷۰۲: ترتیب پیش‌فرض نسخه‌های صفحۀ اثر
+
+- **`WorkController::show`:** پیش‌فرض `sort` از `sequence` به `date` تغییر کرد؛ مقدار ناشناخته هم `date` می‌شود. ترتیب `date` به `COALESCE(copy_date_hijri_year, copy_date_from)` است، با تهی‌ها در پایان، و سپس به جای فنخا (`volume_number`، `page_start`، `entry_number`). پیش‌تر فقط `copy_date_hijri_year` بود، و نسخۀ «قرن ۶» به پایان می‌رفت.
+- **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
+- **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
+- **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.
+
+### گام ۱۴.۷۰۵: ایمیج production از Dockerfile
+
+- **`docker/Dockerfile.production`:** چهار مرحله. (۱) `php:8.3-fpm-bookworm` با nginx، git، unzip، curl و procps (`ps`/`pgrep` برای `prod-run`) و افزونه‌های bcmath، calendar، exif، gd (jpeg، webp، freetype)، gettext، gmp، intl، mysqli، pdo_mysql، pcntl، soap، sockets، zip و opcache، به‌علاوۀ composer از `composer:2`. (۲) `composer install` با بسته‌های dev، مثل Nixpacks، پیش از assets، چون Tailwind نماهای pagination در `vendor/` را می‌خواند. (۳) `node:22-bookworm-slim`: `npm ci && npm run build`. (۴) ایمیج اجرا: کد در `/app`، `storage` و `bootstrap/cache` نوشتنی، `CMD bash /app/docker/start.sh`. node در ایمیج اجرا نیست.
+- **`start.sh`** بی‌تغییر کار می‌کند: `mime.types` و `fastcgi_params` را از `--conf-path` در `nginx -V` (`/etc/nginx`) می‌یابد. `STOPSIGNAL SIGQUIT` ایمیج php-fpm را `trap` آن می‌گیرد.
+- **`.github/workflows/image.yml`:** گام نصب Nixpacks برداشته شد؛ `docker build --pull -f docker/Dockerfile.production`. آزمون دود: `version_compare(PHP_VERSION, "8.3.38", "<")`، intl و gd.
+- **آزمون محلی:** ایمیج روی شبکۀ `fahares_default` با پایگاه `fahares_prod` (session و cache در حافظه، `MIGRATE_ON_START=0`): `/up`، `/`، `/sources`، `/catalogers`، `/libraries`، `/subjects`، `/search`، `/sitemap.xml`، `/open-data`، `/insights` همه ۲۰۰؛ `X-Powered-By: PHP/8.3.38`؛ `schedule:list` و `about` بی‌خطا.
+
