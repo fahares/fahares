@@ -1,0 +1,70 @@
+# دادۀ باز فهارس · Fahares open data
+
+**انتشار {release}** · ساخته‌شده در {date} · <https://fahares.net>
+
+<div dir="rtl">
+
+[فهارس](https://fahares.net) پایگاه نسخه‌های خطی جهان اسلام است: نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و منابع، و پیوند آن‌ها با هم. این مجموعه همۀ دادۀ قابل انتشار فهارس است، در چند قالب.
+
+## چه چیزی در این مجموعه هست
+
+| جدول | عنوان | Title | ردیف |
+|---|---|---|---|
+{tables}
+
+شرح هر ستون، با نوع و عنوانش، در `datapackage.json` است ([Frictionless Data](https://specs.frictionlessdata.io/data-package/)). شمار ردیف‌ها، اندازه و sha256 هر پرونده در `manifest.json` است.
+
+## چه چیزی نیست
+
+- دادۀ کاربران سایت: حساب‌ها، یادداشت‌ها، پیشنهادها و آمار.
+- ارجاع‌ها، پیوندها و گزاره‌هایی که رد شده‌اند یا هنوز پیشنهادند.
+- متن منابع: متن صفحه‌ها و متن مدخل‌ها. این‌ها در انتشارهای بعدی، منبع‌به‌منبع، می‌آیند.
+- ترجمه‌های ماشینی.
+
+## چند نکته برای خواندن داده
+
+- **شناسه‌ها پایدارند.** هر رکورد نشانی صفحه‌اش را در فهارس دارد (`url`). رکوردی که در رکورد دیگری ادغام شده، در جدول `redirects` به شناسۀ ماندگار می‌رسد.
+- **دادۀ خودکار نشانه دارد.** نام عربی اشخاص از سه مأخذ است (`name_ar_source`: دستی، قاعده، مدل زبانی). یادداشت‌های نسخه‌ها خواننده‌شان را دارند (`reader`: انسان، مدل زبانی، فهرست برخط). ارجاع‌ها وضع بازبینی و روش تطبیق دارند (`status`, `origin`, `match_method`). جدول `date_estimates` تخمین است، نه تاریخ گفته‌شده در منبع.
+- **مأخذ دست دوم.** فنخا و چند فهرست مشترک دیگر از منابع دیگر گرد آمده‌اند (`secondhand`). کنار هر ارجاع، `record_has_firsthand` می‌گوید آن رکورد مأخذ دست‌اولی با برگه یا متن دارد یا نه.
+- **تاریخ‌ها قمری‌اند**، مگر نام ستون چیز دیگری بگوید (`_solar`، `_gregorian`).
+
+## قالب‌ها
+
+- `csv/` برای هر جدول یک CSV (UTF-8 با BOM، تا اکسل فارسی را درست باز کند).
+- `jsonl/` برای هر جدول یک JSON Lines.
+- `xlsx/` برای هر جدول یک کاربرگ اکسل.
+- `fahares.sqlite` همۀ جدول‌ها در یک پایگاه SQLite، با کلیدها و نمایه‌ها.
+
+## شرط استفاده و شیوۀ استناد
+
+این داده با مجوز [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fa) منتشر می‌شود. در هر استفاده، سه چیز را بیاورید: نام فهارس، نسخۀ انتشار (یا DOI آن)، و پیوند به فهارس (<https://fahares.net>، و اگر می‌شود نشانی خود رکورد).
+
+> فهارس: پایگاه نسخه‌های خطی جهان اسلام، دادۀ باز، انتشار {release}. https://fahares.net
+
+</div>
+
+<div dir="rtl" lang="ar">
+
+> فهارس: قاعدة بيانات المخطوطات في العالم الإسلامي، البيانات المفتوحة، إصدار {release}. https://fahares.net
+
+</div>
+
+## English
+
+[Fahares](https://fahares.net) is a database of the manuscripts of the Islamic world: manuscripts, works, people, libraries and sources, and the links between them. This is all of its publishable data, in several formats: CSV (UTF-8 with BOM), JSON Lines, XLSX and SQLite. `datapackage.json` describes every column; `manifest.json` gives the rows, sizes and checksums.
+
+Not included: the site's user data; rejected or proposed links and claims; the texts of the sources (page and entry texts, to come in later releases); machine translations. Machine-made values are marked (`name_ar_source`, `reader`, `status`, `origin`, `match_method`), `date_estimates` holds inferred ranges, and `secondhand` marks compiled sources such as Fankha. Years are Hijri unless a column says otherwise.
+
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please cite Fahares with the release (or its DOI) and a link to <https://fahares.net>:
+
+> Fahares: Database of the Manuscripts of the Islamic World, open data, release {release}. https://fahares.net
+
+```bibtex
+@misc{fahares_open_data,
+  title  = {Fahares: Database of the Manuscripts of the Islamic World, open data},
+  author = {{Fahares}},
+  year   = {{release}},
+  note   = {Release {release}},
+  url    = {https://fahares.net}
+}
+```
