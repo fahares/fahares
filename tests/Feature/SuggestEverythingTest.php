@@ -308,4 +308,118 @@ class SuggestEverythingTest extends TestCase
         $back = \App\Models\ManuscriptPerson::find($row->id);
         $this->assertSame(['محمد بن علی', 'owner', 'مهر بیضی'], [$back->name, $back->role, $back->note]);
     }
+
+    public function test_a_wrong_relation_of_two_works_is_removed_from_its_row_and_restored(): void
+    {
+        $work = $this->work();
+        $base = $this->work();
+        $other = $this->work();
+        $wrong = \Illuminate\Support\Facades\DB::table('work_relations')->insertGetId(['work_id' => $work->id, 'related_work_id' => $base->id, 'type' => 'commentary', 'note' => 'یادداشت رابطه', 'created_at' => now(), 'updated_at' => now()]);
+        $kept = \Illuminate\Support\Facades\DB::table('work_relations')->insertGetId(['work_id' => $work->id, 'related_work_id' => $other->id, 'type' => 'translation', 'created_at' => now(), 'updated_at' => now()]);
+        $this->get(route('works.show', $work))->assertOk()->assertSee('data-remove-relation="' . $base->id . '"', false);
+
+        $send = fn (Work $to) => $this->actingAs($this->member)->postJson('/suggestions', ['type' => 'work', 'id' => $work->id, 'kind' => 'relation',
+            'field_name' => 'work_relation_removed', 'target_id' => $to->id, 'rationale_citation' => 'مأخذ آزمون']);
+        // a work this one has no relation with is refused
+        $send($this->work())->assertStatus(422)->assertJsonValidationErrors('target_id');
+        $send($base)->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->assertSame('work_relation_removed', $s->field_name);
+
+        $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('data-remove-relation-rows', false)->assertSee('شرحی است بر')->assertSee('یادداشت رابطه');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['relation_ids' => [$wrong], 'revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertSame('approved', $s->fresh()->status);
+        $this->assertFalse(\Illuminate\Support\Facades\DB::table('work_relations')->where('id', $wrong)->exists());
+        $this->assertTrue(\Illuminate\Support\Facades\DB::table('work_relations')->where('id', $kept)->exists());
+        $this->get(route('works.show', $work))->assertOk()->assertDontSee('data-remove-relation="' . $base->id . '"', false)->assertSee('data-remove-relation="' . $other->id . '"', false);
+
+        $this->rollback($work);
+        $back = \Illuminate\Support\Facades\DB::table('work_relations')->find($wrong);
+        $this->assertSame([$work->id, $base->id, 'commentary', 'یادداشت رابطه'], [(int) $back->work_id, (int) $back->related_work_id, $back->type, $back->note]);
+    }
+
+    public function test_a_wrong_relation_of_two_copies_is_offered_on_both_pages(): void
+    {
+        $copy = $this->copy();
+        $source = $this->copy();
+        \Illuminate\Support\Facades\DB::table('manuscript_relations')->insert(['manuscript_id' => $copy->id, 'related_manuscript_id' => $source->id, 'type' => 'copied_from', 'created_at' => now(), 'updated_at' => now()]);
+        $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee('data-remove-relation="' . $source->id . '"', false);
+        $this->get(route('manuscripts.show', $source))->assertOk()->assertSee('data-remove-relation="' . $copy->id . '"', false);
+
+        // from the other side: no rows picked, all of them go
+        $this->actingAs($this->member)->postJson('/suggestions', ['type' => 'manuscript', 'id' => $source->id, 'kind' => 'relation',
+            'field_name' => 'manuscript_relation_removed', 'target_id' => $copy->id, 'rationale_citation' => 'مأخذ آزمون'])->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertSame(0, \Illuminate\Support\Facades\DB::table('manuscript_relations')->where('manuscript_id', $copy->id)->count());
+        $this->get(route('manuscripts.show', $source))->assertOk()->assertSee('رابطه با «');
+    }
+
+    public function test_each_numbered_incipit_of_a_work_and_a_parts_is_a_field_and_the_first_keeps_the_column(): void
+    {
+        $work = $this->work();
+        $work->update(['incipit_text' => 'آغاز 1: حمد بیحد صانعی را']);
+        $first = \App\Models\TextExcerpt::create(['owner_type' => Work::class, 'owner_id' => $work->id, 'kind' => 'incipit', 'n' => 1, 'text' => 'حمد بیحد صانعی را']);
+        $second = \App\Models\TextExcerpt::create(['owner_type' => Work::class, 'owner_id' => $work->id, 'kind' => 'incipit', 'n' => 2, 'text' => 'حمد له اما بعد']);
+        $part = \App\Models\TextExcerpt::create(['owner_type' => Work::class, 'owner_id' => $work->id, 'kind' => 'explicit', 'is_part' => true, 'label' => 'جلد دوم', 'text' => 'تمت الجلد الثانی']);
+        $page = $this->get(route('works.show', $work))->assertOk();
+        foreach ([$first, $second, $part] as $row) {
+            $page->assertSee($this->button('work_excerpt_' . $row->id), false);
+        }
+        // a row of another work is no field of this one
+        $this->suggest($this->work(), 'work_excerpt_' . $first->id, 'متن')->assertStatus(422);
+
+        $this->suggest($work, 'work_excerpt_' . $first->id, 'حمد بی‌حد صانعی را')->assertOk();
+        $this->approve($work);
+        $this->assertSame('حمد بی‌حد صانعی را', $first->fresh()->text);
+        $this->assertSame('آغاز 1: حمد بی‌حد صانعی را', $work->fresh()->incipit_text);
+        $this->get(route('works.show', $work))->assertOk()->assertSee('حمد بی‌حد صانعی را');
+
+        $this->suggest($work, 'work_excerpt_' . $part->id, 'تم الجلد الثانی')->assertOk();
+        $this->approve($work);
+        $this->assertSame('تم الجلد الثانی', $part->fresh()->text);
+        $this->rollback($work);
+        $this->assertSame('تمت الجلد الثانی', $part->fresh()->text);
+
+        // the first one's rollback puts back both the row and the column
+        $log = AuditLog::where('auditable_type', Work::class)->where('auditable_id', $work->id)->where('action', 'verify')->oldest('id')->firstOrFail();
+        $this->actingAs($this->admin)->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
+        $this->assertSame('حمد بیحد صانعی را', $first->fresh()->text);
+        $this->assertSame('آغاز 1: حمد بیحد صانعی را', $work->fresh()->incipit_text);
+    }
+
+    public function test_a_wrong_period_of_a_persons_life_is_corrected_or_removed_from_its_row_and_restored(): void
+    {
+        $person = $this->person();
+        $period = \App\Models\PersonPeriod::create(['person_id' => $person->id, 'kind' => 'residence', 'place' => 'اصفهان', 'source_text' => 'مأخذ دوره']);
+        $this->get(route('people.show', $person))->assertOk()->assertSee('data-period-wrong="' . $period->id . '"', false);
+        // no card of its own in the window
+        $this->assertNotContains('period_wrong', array_column(\App\Suggestions\ContributeChoices::cards(Person::class), 'key'));
+
+        $send = fn (array $extra) => $this->actingAs($this->member)->postJson('/suggestions', $extra + ['type' => 'person', 'id' => $person->id, 'kind' => 'relation',
+            'field_name' => 'period_wrong', 'suggested_value' => 'در شیراز ساکن بود، نه اصفهان', 'rationale_citation' => 'مأخذ آزمون']);
+        // a period of another person, or none, is refused
+        $other = \App\Models\PersonPeriod::create(['person_id' => $this->person()->id, 'kind' => 'residence', 'place' => 'قم']);
+        $send(['role_row_id' => $other->id])->assertStatus(422)->assertJsonValidationErrors('role_row_id');
+        $send(['role_row_id' => $period->id])->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->assertSame($period->id, $s->payload['row_id']);
+
+        $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('data-period-fix', false)->assertSee('حذف این دوره');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['period_form' => 's' . $s->id, 'kind' => 'residence', 'place' => 'شیراز', 'mode' => 'span', 'source_text' => 'مأخذ دوره'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('approved', $s->fresh()->status);
+        $this->assertSame('شیراز', $period->fresh()->place);
+        $this->rollback($person);
+        $this->assertSame('اصفهان', $period->fresh()->place);
+
+        // a removal, and its rollback brings the row back with its id
+        $send(['role_row_id' => $period->id])->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['period_action' => 'delete'])->assertSessionHasNoErrors();
+        $this->assertNull(\App\Models\PersonPeriod::find($period->id));
+        $this->get(route('people.show', $person))->assertOk()->assertDontSee('data-period-wrong="' . $period->id . '"', false);
+        $this->rollback($person);
+        $this->assertSame('اصفهان', \App\Models\PersonPeriod::find($period->id)?->place);
+    }
 }

@@ -53,6 +53,46 @@
             <input type="text" name="admin_notes" value="{{ old('admin_notes', $suggestion->admin_notes) }}" placeholder="یادداشت داخلی (فقط داوران)" class="{{ $relInput }}">
             <button type="submit" class="w-full py-2.5 px-4 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition cursor-pointer">{{ $relation['action'] }}</button>
         </form>
+    @elseif($apply === 'person_period_fix' && $target)
+        {{-- A wrong period of a person's life (step 14.689): its own form, to save corrected, or a removal --}}
+        @php $fixPeriod = $target->periods()->find($suggestion->payload['row_id'] ?? 0); @endphp
+        @if(! $fixPeriod)
+            <p class="text-muted">این دوره دیگر وجود ندارد؛ پیشنهاد را رد یا بایگانی کنید.</p>
+        @else
+            <p class="leading-relaxed text-ink" data-period-fix>دورۀ «{{ trim($fixPeriod->kind_label . ' ' . ($fixPeriod->place_name ?? '') . ' ' . $fixPeriod->date_text) }}» را به‌خواست پیشنهاد اصلاح کنید یا حذف کنید. این تغییر از «گزارش ممیزی» بازگرداندنی است.</p>
+            @php ob_start(); @endphp
+            <label class="grid gap-1 sm:col-span-2"><span class="text-xs text-muted">یادداشت عمومی (پیشنهاددهنده می‌بیند؛ اختیاری)</span><textarea name="public_note" rows="2" class="admin-field w-full">{{ old('public_note', $suggestion->public_note) }}</textarea></label>
+            <label class="grid gap-1 sm:col-span-2"><span class="text-xs text-muted">یادداشت داخلی (فقط داوران)</span><input type="text" name="admin_notes" value="{{ old('admin_notes', $suggestion->admin_notes) }}" class="admin-field w-full"></label>
+            @php $fixExtra = new \Illuminate\Support\HtmlString(ob_get_clean()); @endphp
+            @include('people.partials.period-form', ['action' => $formAction, 'period' => $fixPeriod, 'post' => true, 'formKey' => 's' . $suggestion->id, 'submitLabel' => 'اصلاح دوره', 'extra' => $fixExtra])
+            <form action="{{ $formAction }}" method="POST" onsubmit="return confirm('این دوره حذف شود؟')">
+                @csrf
+                <input type="hidden" name="period_action" value="delete">
+                <button type="submit" class="w-full py-2 px-4 rounded-sm border border-cinnabar text-cinnabar font-bold hover:bg-cinnabar/5 transition cursor-pointer">حذف این دوره</button>
+            </form>
+        @endif
+    @elseif($apply === 'remove_relation' && $target && $relationTarget)
+        {{-- A wrong relation (step 14.689): the rows between the two records, all ticked --}}
+        @php $betweenRows = \App\Suggestions\RecordRelations::between($target, $relationTarget); @endphp
+        <form action="{{ $formAction }}" method="POST" class="space-y-4">
+            @csrf
+            @include('admin.suggestions.partials.revision-field')
+            @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
+            <p class="leading-relaxed text-ink">رابطه‌هایی که علامت می‌زنید از صفحۀ هر دو رکورد حذف می‌شوند. این تغییر از «گزارش ممیزی» بازگرداندنی است و سطرها با یادداشتشان برمی‌گردند.</p>
+            @if($betweenRows->isEmpty())
+                <p class="text-muted">میان این دو رکورد اکنون رابطه‌ای نیست؛ پیشنهاد را رد یا بایگانی کنید.</p>
+            @else
+                <div class="space-y-1.5 p-3 bg-paper border border-line" data-remove-relation-rows>
+                    <span class="block font-bold text-ink">رابطه‌ای که حذف می‌شود:</span>
+                    @foreach($betweenRows as $row)
+                        <label class="flex items-center gap-2"><input type="checkbox" name="relation_ids[]" value="{{ $row->id }}" @checked(in_array($row->id, array_map('intval', old('relation_ids', $betweenRows->pluck('id')->all())), true)) class="accent-cinnabar">
+                            {{ \App\Suggestions\RecordRelations::rowLabel($target, $row) }}: {{ \App\Suggestions\SuggestionRegistry::describe($relationTarget)['label'] }} @if($row->note)<span class="text-muted">— {{ $row->note }}</span>@endif</label>
+                    @endforeach
+                </div>
+                <button type="submit" onclick="return confirm('{{ $relation['action'] }} انجام شود؟')"
+                    class="w-full py-2.5 px-4 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition cursor-pointer">{{ $relation['action'] }}</button>
+            @endif
+        </form>
     @elseif($apply === 'text_relation' && $target)
         {{-- A relation with a work the site has no record of (step 14.280): the reviewer may correct its title and author --}}
         @php $relInput = 'admin-field w-full'; @endphp

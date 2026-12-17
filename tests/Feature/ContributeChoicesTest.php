@@ -16,7 +16,8 @@ class ContributeChoicesTest extends TestCase
             $inCards = array_merge(...array_map(fn ($card) => array_column($card['relations'], 'key'), $cards));
 
             $this->assertSame(count($inCards), count(array_unique($inCards)), "$type: a relation twice");
-            $this->assertEqualsCanonicalizing(array_keys(SuggestionRegistry::RELATIONS[$type]), $inCards, "$type: a relation left out");
+            // a relation sent from one row of the page (from_row, step 14.689) has no card
+            $this->assertEqualsCanonicalizing(array_keys(array_filter(SuggestionRegistry::RELATIONS[$type], fn ($r) => empty($r['from_row']))), $inCards, "$type: a relation left out");
 
             foreach ($cards as $card) {
                 $this->assertNotSame('', $card['title']);

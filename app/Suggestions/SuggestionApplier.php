@@ -42,6 +42,11 @@ class SuggestionApplier
             return $this->applySourceEntry($record, $field, $value);
         }
 
+        // ...and so does a work's numbered incipit or explicit, or a part's (step 14.689)
+        if (isset($field['work_excerpt_id'])) {
+            return $this->applyWorkExcerpt($record, $field, (string) $value);
+        }
+
         // A copy's typed note lives in its own table too
         if (isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) {
             $result = $this->applyNote($record, $field, $value);
@@ -366,6 +371,31 @@ class SuggestionApplier
 
         // The audit log entry is the manuscript's; the entry's before and after go with it
         return ['old' => ['source_entry' => ['id' => $entry->id] + $old], 'new' => ['source_entry' => ['id' => $entry->id] + $new], 'resolution' => ['entry_id' => $entry->id]];
+    }
+
+    /**
+     * One of a work's rows of text_excerpts (step 14.689). The work's column («آغاز 1: …») holds the text of the first
+     * numbered row: where it holds the old text, it takes the new one, so the two keep saying the same.
+     */
+    private function applyWorkExcerpt(Model $record, array $field, string $value): array
+    {
+        $excerpt = \App\Models\TextExcerpt::find($field['work_excerpt_id']);
+        if (! $excerpt || $excerpt->owner_type !== $record::class || (int) $excerpt->owner_id !== (int) $record->getKey()) {
+            throw new InvalidArgumentException('این آغاز یا انجام از این اثر نیست.');
+        }
+        $before = (string) $excerpt->text;
+        $old = $new = [];
+        $column = ['incipit' => 'incipit_text', 'explicit' => 'explicit_text'][$excerpt->kind] ?? null;
+        $text = trim($before);
+        if ($column && $text !== '' && str_contains((string) $record->{$column}, $text)) {
+            $old[$column] = $record->{$column};
+            $record->{$column} = \Illuminate\Support\Str::replaceFirst($text, $value, (string) $record->{$column});
+            $new[$column] = $record->{$column};
+            $record->save();
+        }
+        $excerpt->update(['text' => $value]);
+
+        return ['old' => $old + ['work_excerpt' => ['id' => $excerpt->id, 'text' => $before]], 'new' => $new + ['work_excerpt' => ['id' => $excerpt->id, 'text' => $value]], 'resolution' => ['excerpt_id' => $excerpt->id]];
     }
 
     /**

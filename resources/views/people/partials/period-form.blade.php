@@ -1,5 +1,6 @@
 {{-- The form of one period of a person's life (item 139, step 14.218): $action, $period (null for a new one); for the approval of a
-     suggested period (step 14.219) also $defaults (kind, note, source_text), $submitLabel and $formKey --}}
+     suggested period (step 14.219) also $defaults (kind, note, source_text), $submitLabel and $formKey; $post: a plain POST
+     with an existing $period (step 14.689) --}}
 @php
     use App\Models\PersonPeriod;
     $input = $period ? $period->dateInput() : ['mode' => 'span', 'start' => null, 'start_to' => null, 'end' => null, 'end_to' => null];
@@ -11,7 +12,8 @@
 @endphp
 <form method="POST" action="{{ $action }}" class="grid gap-3 sm:grid-cols-2 text-sm bg-surface border border-line p-3" x-data="{ mode: '{{ $val('mode', $input['mode']) }}' }">
     @csrf
-    @if($period) @method('PUT') @endif
+    {{-- the approval of a suggestion that corrects a period (step 14.689) posts to the approval --}}
+    @if($period && empty($post)) @method('PUT') @endif
     <input type="hidden" name="period_form" value="{{ $key }}">
     <label class="grid gap-1"><span class="text-xs text-muted">{{ __('نوع دوره') }}</span>
         <select name="kind" class="admin-field w-full">

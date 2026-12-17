@@ -348,13 +348,14 @@
                         @foreach(['incipit' => [__('آغاز'), 'incipit_text'], 'explicit' => [__('انجام'), 'explicit_text']] as $kind => [$kindLabel, $field])
                             @if($excerpts->has("{$kind}_numbered"))
                                 @foreach($excerpts["{$kind}_numbered"] as $excerpt)
-                                    <x-ui.quote :label="$excerpt->heading" :field="$loop->first ? $field : null" id="excerpt-{{ $excerpt->id }}">{{ trim($excerpt->text, "«» \t\n\r\0\x0B") }}</x-ui.quote>
+                                    {{-- each row is a field of its own; the first one's text is also in the work's column (step 14.689) --}}
+                                    <x-ui.quote :label="$excerpt->heading" :field="'work_excerpt_' . $excerpt->id" id="excerpt-{{ $excerpt->id }}">{{ trim($excerpt->text, "«» \t\n\r\0\x0B") }}</x-ui.quote>
                                 @endforeach
                             @elseif(! empty($work->{$field}))
                                 <x-ui.quote :label="$kindLabel" :field="$field">{{ trim($work->{$field}, "«» \t\n\r\0\x0B") }}</x-ui.quote>
                             @endif
                             @foreach($excerpts["{$kind}_part"] ?? [] as $excerpt)
-                                <x-ui.quote :label="$excerpt->heading" id="excerpt-{{ $excerpt->id }}">{{ trim($excerpt->text, "«» \t\n\r\0\x0B") }}</x-ui.quote>
+                                <x-ui.quote :label="$excerpt->heading" :field="'work_excerpt_' . $excerpt->id" id="excerpt-{{ $excerpt->id }}">{{ trim($excerpt->text, "«» \t\n\r\0\x0B") }}</x-ui.quote>
                             @endforeach
                         @endforeach
                     </div>

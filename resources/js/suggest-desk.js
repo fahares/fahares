@@ -737,7 +737,7 @@ export default (config) => ({
             if (this.relation?.options) body.append('role', this.roleKey);
             if (['person_role', 'volume_cataloger'].includes(this.relation?.apply)) body.append('role_name', this.roleName);
             if (this.relation?.apply === 'volume_cataloger') body.append('volume_id', this.volumeId);
-            if (this.relation?.remove && this.roleRowId) body.append('role_row_id', this.roleRowId);
+            if ((this.relation?.remove || this.relation?.from_row) && this.roleRowId) body.append('role_row_id', this.roleRowId);
             if (this.relation?.apply === 'relocate') body.append('shelfmark', this.newShelfmark);
         }
         body.append('suggested_value', this.clearing ? '' : this.value);

@@ -478,6 +478,15 @@ class AuditLogController extends Controller
         if ($removedRelations = $old['removed_record_relations'] ?? null) {
             unset($old['removed_record_relations']);
             DB::table($removedRelations['table'])->insertOrIgnore($removedRelations['rows']);
+            // ...as do the rows of a wrong relation's removal (step 14.689); a «part» among them is searched again
+            if ($removedRelations['table'] === 'work_relations') {
+                \App\Suggestions\RecordRelations::partsChanged(array_merge(array_column($removedRelations['rows'], 'work_id'), array_column($removedRelations['rows'], 'related_work_id')));
+            }
+        }
+        // a period of a person's life a reviewer corrected or removed (step 14.689) comes back as it was
+        if ($period = $old['person_period'] ?? null) {
+            unset($old['person_period']);
+            DB::table('person_periods')->updateOrInsert(['id' => $period['id']], array_diff_key($period, ['id' => 0]));
         }
         // A removed person of a work (relation person_role_removed) comes back with its id
         if ($removedRole = $old['removed_person_role'] ?? null) {
@@ -493,6 +502,11 @@ class AuditLogController extends Controller
         // an entry made in a printed catalogue when its shelfmark was taken from it (step 14.554) goes
         if ($addedEntry = $log->new_values['added_source_entry'] ?? null) {
             \App\Models\SourceEntry::whereKey($addedEntry)->delete();
+        }
+        // a work's numbered incipit or explicit (step 14.689) is a row of its own: its text goes back there
+        if ($excerpt = $old['work_excerpt'] ?? null) {
+            unset($old['work_excerpt']);
+            \App\Models\TextExcerpt::whereKey($excerpt['id'])->update(['text' => $excerpt['text']]);
         }
         // A corrected entry in another source (step 13.3) is a row of its own: its earlier columns go back there
         if ($entry = $old['source_entry'] ?? null) {

@@ -182,6 +182,10 @@
                                         @if($period->place_name)<span class="font-semibold text-ink">{{ \App\Support\Vocab::term($period->place_name) }}</span>@endif
                                         <span class="tabular-nums text-ink">{{ Num::digits($period->date_text) }}@if($period->period_certainty) <span class="text-xs text-muted">({{ isset(\App\Models\PersonPeriod::CERTAINTIES[$period->period_certainty]) ? __(\App\Models\PersonPeriod::CERTAINTIES[$period->period_certainty]) : '' }})</span>@endif</span>
                                         @if($period->place && $period->place !== $period->place_name)<span class="text-xs text-muted">«{{ $period->place }}»</span>@endif
+                                        {{-- a period wrongly recorded: its correction or removal is suggested from the row (step 14.689) --}}
+                                        <button type="button" x-show="$store.suggest.on" x-cloak data-period-wrong="{{ $period->id }}"
+                                            @click="$dispatch('suggest-field', @js(['general' => true, 'relation' => 'period_wrong', 'roleRowId' => $period->id]))"
+                                            class="text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد اصلاح یا حذف') }}</button>
                                     </div>
                                     @if($period->note || $period->source_text)
                                         {{-- The source links to the entry it was read from (step 14.668) --}}

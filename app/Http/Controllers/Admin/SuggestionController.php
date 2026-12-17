@@ -428,11 +428,14 @@ class SuggestionController extends Controller
 
         $relation = $suggestion->relationDefinition();
         $record = $suggestion->suggestable;
-        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'text_relation'], true)) {
+        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'remove_relation', 'text_relation'], true)) {
             return $this->approveContributor($request, $suggestion, $relation, $record);
         }
         if ($relation && ($relation['apply'] ?? null) === 'person_period') {
             return $this->approvePersonPeriod($request, $suggestion, $relation, $record);
+        }
+        if ($relation && ($relation['apply'] ?? null) === 'person_period_fix') {
+            return $this->approvePeriodFix($request, $suggestion, $relation, $record);
         }
         if ($relation && ($relation['apply'] ?? null) === 'relocate') {
             return $this->approveRelocation($request, $suggestion, $relation, $record);
@@ -884,6 +887,51 @@ class SuggestionController extends Controller
     }
 
     /**
+     * A wrong period of a person's life (step 14.689): the reviewer saves the period's form, corrected, or removes the
+     * period. The row before goes into the log whole, so the audit log puts it back.
+     */
+    private function approvePeriodFix(Request $request, FieldSuggestion $suggestion, array $relation, $record)
+    {
+        $period = $record instanceof \App\Models\Person ? $record->periods()->find($suggestion->payload['row_id'] ?? 0) : null;
+        if (! $period) {
+            return back()->withErrors(['applied_value' => 'این دوره دیگر وجود ندارد؛ پیشنهاد را رد یا بایگانی کنید.']);
+        }
+        $notes = $request->validate(['public_note' => 'nullable|string|max:2000', 'admin_notes' => 'nullable|string|max:1000', 'period_action' => 'nullable|in:update,delete']);
+        $delete = ($notes['period_action'] ?? 'update') === 'delete';
+        $columns = $delete ? [] : PersonPeriodController::columns($request);
+        DB::transaction(function () use ($suggestion, $record, $period, $columns, $delete, $notes, $request) {
+            $old = $period->getRawOriginal();
+            $text = trim($period->kind_label . ' ' . ($period->place_name ?? '') . ' ' . $period->date_text);
+            if ($delete) {
+                $period->delete();
+            } else {
+                $period->update($columns);
+            }
+            AuditLog::create([
+                'user_id' => auth()->id(),
+                'auditable_type' => $record::class,
+                'auditable_id' => $record->id,
+                'action' => 'verify',
+                'old_values' => ['person_period' => $old],
+                'new_values' => ['person_period' => $delete ? null : $period->fresh()->getRawOriginal(), 'person_period_change' => $delete ? 'delete' : 'update', 'suggestion_id' => $suggestion->id],
+                'ip_address' => $request->ip(),
+            ]);
+            $suggestion->update([
+                'status' => 'approved',
+                'admin_notes' => $notes['admin_notes'] ?? null,
+                'public_note' => trim($notes['public_note'] ?? '') ?: null,
+                'resolution' => ['applied' => true, 'person_period_id' => $period->id, 'removed' => $delete, 'text' => $text],
+                'reviewed_by' => auth()->id(),
+                'reviewed_at' => now(),
+            ]);
+        });
+
+        SuggestionNotifier::reviewed($suggestion->fresh());
+
+        return redirect()->route('admin.suggestions.index')->with('success', "پیشنهاد #{$suggestion->id} ({$relation['action']}) تأیید و اعمال شد.");
+    }
+
+    /**
      * Who copied a manuscript or wrote a work, and another name of a person (see ContributorRelations).
      * Logged as "verify" so the audit log can undo it.
      */
@@ -897,6 +945,8 @@ class SuggestionController extends Controller
             'role_person_id' => 'nullable|integer',
             'role_name' => 'nullable|string|max:600',
             'role_row_id' => 'nullable|integer',
+            'relation_ids' => 'nullable|array',
+            'relation_ids.*' => 'integer',
             'certainty' => 'nullable|in:' . implode(',', array_keys(\App\Models\WorkPerson::CERTAINTIES)),
             'public_note' => 'nullable|string|max:2000',
             'admin_notes' => 'nullable|string|max:1000',
@@ -917,6 +967,8 @@ class SuggestionController extends Controller
                         $record, $person, (string) ($validated['role'] ?? $suggestion->payload['role'] ?? ''),
                         trim($validated['contributor_note'] ?? '') ?: null, $suggestion->id,
                     ),
+                    // A wrong relation (step 14.689): the rows the reviewer ticked, all of them when the form sent none
+                    'remove_relation' => app(\App\Suggestions\RecordRelations::class)->remove($record, $person, $validated['relation_ids'] ?? [], $suggestion->id),
                     // The other work has no record (step 14.280): the reviewer may correct its title and author
                     'text_relation' => app(\App\Suggestions\RecordRelations::class)->addText(
                         $record, (string) ($validated['role'] ?? $suggestion->payload['role'] ?? ''),

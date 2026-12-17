@@ -77,6 +77,14 @@ class RelationInput
                 throw ValidationException::withMessages(['shelfmark' => __('کتابخانه و شمارۀ تازه همان نشانی کنونی نسخه است.')]);
             }
         }
+        // A wrong period of a person's life is the one whose button sent it (step 14.689)
+        if ($apply === 'person_period_fix' && ! ($record instanceof \App\Models\Person && $record->periods()->whereKey((int) ($input['role_row_id'] ?? 0))->exists())) {
+            throw ValidationException::withMessages(['role_row_id' => __('دوره را با دکمۀ کنار همان دوره در صفحۀ شخص انتخاب کنید.')]);
+        }
+        // A wrong relation names a record this one is related to (step 14.689)
+        if ($apply === 'remove_relation' && $target && RecordRelations::between($record, $target)->isEmpty()) {
+            throw ValidationException::withMessages(['target_id' => __('میان این دو رکورد رابطه‌ای ثبت نشده است.')]);
+        }
         if ($relation['target'] && ! $target && empty($relation['target_optional'])) {
             throw ValidationException::withMessages(['target_id' => __('رکورد مقصد را انتخاب کنید.')]);
         }
@@ -90,7 +98,7 @@ class RelationInput
             'name' => in_array($apply, ['person_role', 'volume_cataloger'], true) ? (trim($input['role_name'] ?? '') ?: null) : null,
             'volume_id' => $apply === 'volume_cataloger' && ! empty($input['volume_id']) ? (int) $input['volume_id'] : null,
             // The row a removal points at, when it was sent from that row's own button
-            'row_id' => ! empty($relation['remove']) && ($record instanceof \App\Models\Work || $record instanceof \App\Models\Manuscript) && ContributorRelations::roleRows($record)->whereKey((int) ($input['role_row_id'] ?? 0))->exists() ? (int) $input['role_row_id'] : null,
+            'row_id' => $apply === 'person_period_fix' ? (int) $input['role_row_id'] : (! empty($relation['remove']) && ($record instanceof \App\Models\Work || $record instanceof \App\Models\Manuscript) && ContributorRelations::roleRows($record)->whereKey((int) ($input['role_row_id'] ?? 0))->exists() ? (int) $input['role_row_id'] : null),
             'shelfmark' => $apply === 'relocate' ? (trim($input['shelfmark'] ?? '') ?: null) : null,
         ])];
     }
