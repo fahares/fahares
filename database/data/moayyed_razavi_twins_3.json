@@ -459,6 +459,332 @@
    "removed": "aaly-maarof-bh-zyn-alaaabdyn-abn-mhmd-bhaaa-aldyn-bn-ahmd-mhsn-bn-gyran-aaamly-hly-asdy-az-aaakab-hbyb-bn-mthahr-67498",
    "kept": "zyn-aldyn-aaly-bn-mhmd-aaamly-67505",
    "why": "فهرست مؤید کاتب دورۀ مفتاح الکرامۀ 126 تا 132 را «زين الدين علي بن بهاء الدين محمد العاملي الحلي الأسدي المتصل نسبه إلى حبيب بن مظاهر» می‌نامد (ج 1، ص 127)، همان نام فهرست اهدایی رهبر"
+  },
+  {
+   "removed": "zyn-alaaabdyn-bn-mhmd-bhaaa-aldyn-bn-ahmd-aaamly-hly-asdy-67519",
+   "kept": "zyn-aldyn-aaly-bn-mhmd-aaamly-67505",
+   "why": "کاتب رضوی 38028، همان مؤید 126 که فهرست مؤید کاتبش را «زين الدين علي بن بهاء الدين محمد العاملي الحلي الأسدي» می‌نامد"
+  }
+ ],
+ "unmerge": [
+  {
+   "kept": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "21148",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "removed_id": 296963,
+   "fix": "step 14.695 merge-moayyed-twins",
+   "why": "مؤید 129 از نافلۀ شهر رمضان تا آخر کتاب الصلاة است و رضوی 21148 جلد ۱ تا ۳ (کتاب الطهارة) با تاریخ 1233 و اهدای خرداد 1373؛ فقط برگ (۲۷۳) و قطع یکی بود"
+  }
+ ],
+ "relations": [
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38028",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36109",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38028",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36937",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38028",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "129",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38028",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35848",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38028",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "131",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38028",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36175",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36109",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36937",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36109",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "129",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36109",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35848",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36109",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "131",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36109",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36175",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36937",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "129",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36937",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35848",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36937",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "131",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36937",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36175",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "129",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35848",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "129",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "131",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "129",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36175",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35848",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "131",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "35848",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36175",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  },
+  {
+   "type": "same_set",
+   "from": {
+    "library": "mshhd-shykh-aaly-hydr-205",
+    "shelfmark": "131",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "to": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "36175",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "note": "دورۀ مفتاح الکرامۀ کتابخانۀ شیخ علی حیدر (مؤید 126 تا 132) به خط زین الدین علی بن بهاء الدین محمد عاملی"
+  }
+ ],
+ "fields": [
+  {
+   "copy": {
+    "library": "mshhd-rdoy-1",
+    "shelfmark": "38028",
+    "work": "mifta-ul-karama-fi-s-i-qawaid-il-akam-v30-1783"
+   },
+   "field": "copy_date_raw",
+   "value": "دوشنبه 11 صفر، قرن 13",
+   "citation": "مؤید: 1-127",
+   "why": "فهرست مؤید (ج 1، ص 127، نسخۀ 126) تاریخ را «عصر الإثنين 11 صفر من سني المائة الثالثة بعد الألف» آورده، یعنی سدۀ سیزدهم، نه سال 1300. 11 صفر 1300 در تقویم قراردادی جمعه است، نه دوشنبه. 11 صفر 1222 دوشنبه است، و جلد بعدی همین دوره (مؤید 127، رضوی 36109) 23 ربیع الثانی 1222 کتابت شده؛ پس 1222 محتمل است، ولی در هیچ فهرستی نیامده است."
   }
  ]
 }

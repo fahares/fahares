@@ -176,4 +176,48 @@ class MoayyedTwinsTest extends TestCase
         @unlink($backup);
         @unlink($data);
     }
+
+    /** A merge found wrong is undone with what the command added to it; a field waits for a reviewer; the revert merges again */
+    public function test_a_wrong_merge_is_undone_and_a_date_is_put_to_a_reviewer_and_the_revert_merges_again()
+    {
+        $u = uniqid();
+        $moayyed = Library::create(['name' => 'مؤید ' . $u, 'city' => 'مشهد', 'slug' => 'moayyed-' . $u]);
+        $razavi = Library::create(['name' => 'رضوی ' . $u, 'city' => 'مشهد', 'slug' => 'razavi-' . $u]);
+        $work = Work::create(['primary_title' => 'مفتاح الکرامة', 'clean_title' => 'مفتاح الکرامة', 'slug' => 'twin-w-' . $u, 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (Library $l, string $shelfmark, array $extra = []) => Manuscript::create(['work_id' => $work->id, 'library_id' => $l->id, 'library' => $l->name,
+            'city' => 'مشهد', 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'folios' => 273] + $extra);
+        $removed = $copy($moayyed, '129');
+        $kept = $copy($razavi, '21148', ['copy_date_raw' => 'جمعه آخر صفر 1233ق']);
+        $other = $copy($razavi, '38028', ['copy_date_raw' => 'دوشنبه 11 صفر1300ق']);
+        $key = fn (Library $l, string $s) => ['library' => $l->slug, 'shelfmark' => $s, 'work' => $work->slug];
+        $write = function (array $data) {
+            $file = tempnam(sys_get_temp_dir(), 'moayyed');
+            file_put_contents($file, json_encode($data));
+
+            return $file;
+        };
+        $first = $write(['merges' => [['removed' => $key($moayyed, '129'), 'kept' => $key($razavi, '21148')]]]);
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $first, '--apply' => true, '--backup' => storage_path('app/test-mmt-a-' . $u . '.json')])->assertSuccessful();
+        $this->assertNull(Manuscript::find($removed->id));
+
+        $second = $write(['fix' => 'step 14.713 merge-moayyed-twins',
+            'unmerge' => [['kept' => $key($razavi, '21148'), 'removed_id' => $removed->id, 'fix' => 'step 14.695 merge-moayyed-twins']],
+            'fields' => [['copy' => $key($razavi, '38028'), 'field' => 'copy_date_raw', 'value' => 'دوشنبه 11 صفر، قرن 13', 'citation' => 'مؤید: 1-127', 'why' => 'سدۀ سیزدهم']]]);
+        $backup = storage_path('app/test-mmt-b-' . $u . '.json');
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $second, '--apply' => true, '--backup' => $backup])->expectsOutputToContain('unmerge #' . $removed->id)->assertSuccessful();
+        $this->assertSame('129', Manuscript::find($removed->id)?->shelfmark);
+        $this->assertArrayNotHasKey('former_locations', (array) $kept->fresh()->metadata);
+        $this->assertNull(EntityRedirect::where('entity_type', 'manuscripts')->where('source_id', $removed->id)->first());
+        $date = FieldSuggestion::where('suggestable_id', $other->id)->where('field_name', 'copy_date_raw')->sole();
+        $this->assertSame(['pending', 'دوشنبه 11 صفر1300ق', 'دوشنبه 11 صفر، قرن 13', 'سدۀ سیزدهم'], [$date->status, $date->current_value, $date->suggested_value, $date->admin_notes]);
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $second, '--apply' => true])->expectsOutputToContain('done before: unmerge')->assertSuccessful();
+
+        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('Merged again 1.')->assertSuccessful();
+        $this->assertNull(Manuscript::find($removed->id));
+        $this->assertSame('129', $kept->fresh()->metadata['former_locations'][0]['shelfmark']);
+        $this->assertNull(FieldSuggestion::find($date->id));
+        foreach ([$first, $second, $backup, storage_path('app/test-mmt-a-' . $u . '.json')] as $f) {
+            @unlink($f);
+        }
+    }
 }
