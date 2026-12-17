@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\DB;
  * the sources name him. This keeps them in source_page_links under the kind «author-line», which the page does not draw
  * again (PrintedPage::linked) and the person's page lists (SourceMentions). Run again, it makes the source's index
  * again, but for the lines an editor rejected.
+ *
+ * A copy's scribe named in its lines is kept the same way, under the kind «scribe-line» (step 14.711).
  */
 class IndexAuthorLinesCommand extends Command
 {
@@ -26,7 +28,7 @@ class IndexAuthorLinesCommand extends Command
         {--volume= : Only this volume}
         {--dry-run : Count without saving}';
 
-    protected $description = 'Index the author lines the source pages link, for the person\'s page';
+    protected $description = 'Index the author and scribe lines the source pages link, for the person\'s page';
 
     public function handle(): int
     {
@@ -53,8 +55,8 @@ class IndexAuthorLinesCommand extends Command
                             $direct++;
                             foreach ($lines as $line) {
                                 $rows[] = ['source_page_id' => $page->id, 'ordinal' => null, 'offset' => $line['offset'], 'span' => mb_substr($line['span'], 0, 255),
-                                    'kind' => PrintedPage::AUTHOR_LINE, 'text' => mb_substr($line['span'], 0, 500), 'target_type' => Person::class,
-                                    'target_id' => $line['person'], 'method' => 'author_line', 'created_at' => now(), 'updated_at' => now()];
+                                    'kind' => $line['role'] === 'scribe' ? PrintedPage::SCRIBE_LINE : PrintedPage::AUTHOR_LINE, 'text' => mb_substr($line['span'], 0, 500), 'target_type' => Person::class,
+                                    'target_id' => $line['person'], 'method' => $line['role'] === 'scribe' ? 'scribe_line' : 'author_line', 'created_at' => now(), 'updated_at' => now()];
                             }
 
                             continue;
@@ -71,18 +73,20 @@ class IndexAuthorLinesCommand extends Command
                             ->groupBy('source_item_id')->map(fn ($l) => $l->unique('citable_id')->values());
                         foreach ($printed->authorLines((string) $page->text, $works) as $line) {
                             $rows[] = ['source_page_id' => $page->id, 'ordinal' => null, 'offset' => $line['offset'], 'span' => mb_substr($line['span'], 0, 255),
-                                'kind' => PrintedPage::AUTHOR_LINE, 'text' => mb_substr($line['span'], 0, 500), 'target_type' => Person::class,
-                                'target_id' => $line['person'], 'method' => 'author_line', 'created_at' => now(), 'updated_at' => now()];
+                                'kind' => $line['role'] === 'scribe' ? PrintedPage::SCRIBE_LINE : PrintedPage::AUTHOR_LINE, 'text' => mb_substr($line['span'], 0, 500), 'target_type' => Person::class,
+                                'target_id' => $line['person'], 'method' => $line['role'] === 'scribe' ? 'scribe_line' : 'author_line', 'created_at' => now(), 'updated_at' => now()];
                         }
                     }
                 });
-            $this->line(sprintf('%s: %d pages, %d author lines, %d persons', $source->code, count($pageIds), count($rows), count(array_unique(array_column($rows, 'target_id')))));
+            $scribes = count(array_filter($rows, fn ($r) => $r['kind'] === PrintedPage::SCRIBE_LINE));
+            $this->line(sprintf('%s: %d pages, %d author lines, %d scribe lines, %d persons', $source->code, count($pageIds), count($rows) - $scribes, $scribes,
+                count(array_unique(array_column($rows, 'target_id')))));
             $total += count($rows);
             if ($this->option('dry-run') || ! $pageIds) {
                 continue;
             }
             DB::transaction(function () use ($pageIds, $rows) {
-                $scope = fn () => DB::table('source_page_links')->where('kind', PrintedPage::AUTHOR_LINE);
+                $scope = fn () => DB::table('source_page_links')->whereIn('kind', [PrintedPage::AUTHOR_LINE, PrintedPage::SCRIBE_LINE]);
                 $rejected = [];
                 foreach (array_chunk($pageIds, 5000) as $ids) {
                     foreach ($scope()->whereIn('source_page_id', $ids)->whereNotNull('rejected_at')->get(['source_page_id', 'offset']) as $r) {
@@ -96,7 +100,7 @@ class IndexAuthorLinesCommand extends Command
                 }
             });
         }
-        $this->info(($this->option('dry-run') ? 'Would index ' : 'Indexed ') . "{$total} author lines");
+        $this->info(($this->option('dry-run') ? 'Would index ' : 'Indexed ') . "{$total} author and scribe lines");
 
         return self::SUCCESS;
     }

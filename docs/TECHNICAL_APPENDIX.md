@@ -19116,6 +19116,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان فرمان** (برای `--revert`): `../fahares-sources/backups/step13/step14_708_merge_moayyed_twins_2.json` (۲۹۷٬۹۳۷ بایت). از `/tmp` کانتینر پاک شد.
 - **آزمون:** `MoayyedTwinsTest` (آزمون دوم: ادغام شخص، جابه‌جایی کاتب، اجرای دوباره و بازگشت).
 
+### گام ۱۴.۷۱۱: `PrintedPage::scribes()` و نوع `scribe-line`
+- **جای کار:** پس از `citations()` در `marks()` (و در `authorLinesOf`، پس از نشان‌های بی ارجاع).
+- **شرط نسخه:** هر نشان `manuscript` که نسخه‌اش `scribe` دارد و `has_other_scribes` ندارد. `scribe` به `loadMorph` افزوده شد.
+- **الگوی جست‌وجو:** `scribe_name`، با فاصله و ZWNJ اختیاری میان هر دو حرف و هم‌ارزی ی/ي/ى، ک/ك، ه/ة و ا/أ/إ/آ.
+- **پنجرۀ جست‌وجو:** از آغاز نشان تا آغاز نشان نسخۀ دیگر (`url` دیگر)، حداکثر ۳٬۰۰۰ نویسه.
+  - نشان دوم همان نسخه پنجره را نمی‌بندد. شمارۀ مجموعۀ فهرست مجلس «(۸۸۰۱)» و سطر نسخه‌اش «خط: نسخ، کاتب: …» هر دو نشان یک نسخه‌اند.
+  - شمارۀ مجموعۀ مسجد اعظم پیش از رساله‌ها و وصف نسخه پس از آن‌هاست.
+- **پذیرش نام:** نام باید واژۀ کامل باشد. نام تک‌واژه تنها پس از نشانۀ کاتب یا نام خط پذیرفته می‌شود. «مؤلف» و «ناشناخته» کنار گذاشته می‌شوند.
+- **نشان کاتب:** `kind = person` با `role = scribe`.
+  - نامی که درون نشان نسخه باشد، آن نشان را دو تکه می‌کند، هر دو با همان `url`.
+  - نامی که درون نشان دیگری باشد یا از لبۀ نشانی بگذرد، پیوند نمی‌گیرد.
+  - یک جا تنها یک بار نشان می‌گیرد، چون رساله‌های یک مجموعه که هر کدام رکورد جدایند سطر نسخۀ مشترک دارند.
+- **نمایه:** `authorLines`/`authorLinesOf` نقش هر نشان را برمی‌گردانند. فرمان، ردیف کاتب را با `kind = scribe-line` و `method = scribe_line` ذخیره می‌کند. `linked()` و `LinkCoverage` هر دو نوع را کنار می‌گذارند.
+- **کلید ترجمه:** یادداشت «یادکرد در منابع» صفحۀ شخص کلید تازه گرفت، با ترجمۀ عربی‌اش.
+
 ### گام ۱۴.۷۱۲: `php.ini` و ایمیج بی بسته‌های dev
 
 - **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
