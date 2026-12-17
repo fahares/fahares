@@ -19023,3 +19023,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
 - **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
 - **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.
+### گام ۱۴.۷۰۱: `LocalForms` برای `Cataloger`
+
+- `applies()`: فیلد `name` در `ar`. `isName()`: فیلد `name`، تا فرم داور انتخاب «هر دو صورت» را نشان دهد و خوانش‌ها به تفکیک زبان بیایند.
+- `write()`: `name_ar` و `name_ar_source = manual`؛ مقدار خالی رد می‌شود. `old`/`new` دو ستون رکوردند، پس `AuditLogController` با همان `forceFill` عمومی برمی‌گرداند.
+- `origin()`: «نوشتۀ دستی» یا «ندارد» (پیش‌نویس خودکاری برای فهرست‌نگار نیست).
+- `CatalogerController::index`: `TextSearch::where` روی `name`، `name_ar`، `bio`.
+- **تست:** `SubjectCatalogerSuggestionTest::test_on_the_arabic_page_a_catalogers_name_is_its_arabic_writing`، `CatalogerArabicNameTest::test_the_index_search_finds_a_cataloger_by_the_arabic_name`.

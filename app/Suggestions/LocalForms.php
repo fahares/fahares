@@ -15,7 +15,7 @@ use InvalidArgumentException;
 
 /**
  * The names that have a form of their own in each language (backlog item 138, step 14.657,
- * docs/plans/i18n-suggestions.md): a person's name and other names, a library's full name, a subject's name (step 14.689). Neither form is the
+ * docs/plans/i18n-suggestions.md): a person's name and other names, a library's full name, a subject's name (step 14.689), a cataloguer's name (step 14.701). Neither form is the
  * original of the other. On a page of a language the suggestion form shows that language's form, the suggestion is
  * about it, and approving it writes that form alone: the other language's form changes only when a reviewer says so.
  *
@@ -40,6 +40,8 @@ final class LocalForms
             $record instanceof Library => $field['name'] === 'full_name',
             // a subject's name is shown in the page's language (HasTranslations); its form there is a translation (step 14.689)
             $record instanceof \App\Models\Subject => $field['name'] === 'name',
+            // a cataloguer's name has an Arabic writing (catalogers.name_ar, step 14.696), like a person's
+            $record instanceof \App\Models\Cataloger => $locale === 'ar' && $field['name'] === 'name',
             // a long text whose page of that language shows a translation of it as it stands (step 14.669)
             default => self::isTranslation($record, $field) && self::translation($record, $field, $locale) !== null,
         };
@@ -229,6 +231,18 @@ final class LocalForms
             return ['old' => $old, 'new' => ['name_ar' => $value, 'name_ar_source' => Person::NAME_MANUAL]];
         }
 
+        if ($record instanceof \App\Models\Cataloger) {
+            if ($value === '') {
+                throw new InvalidArgumentException('این فیلد نمی‌تواند خالی بماند.');
+            }
+            $old = ['name_ar' => $record->name_ar, 'name_ar_source' => $record->name_ar_source];
+            $record->name_ar = $value;
+            $record->name_ar_source = 'manual';
+            $record->save();
+
+            return ['old' => $old, 'new' => ['name_ar' => $value, 'name_ar_source' => 'manual']];
+        }
+
         $name = $field['name'];
         $before = ['field' => $name, 'locale' => $locale, 'value' => $record->written($name, $locale)];
         $record->setTranslation($name, $locale, $value, $userId);
@@ -329,6 +343,7 @@ final class LocalForms
             $record instanceof Person => in_array($field['name'], ['name', 'aliases'], true) || isset($field['alias']),
             $record instanceof Library => $field['name'] === 'full_name',
             $record instanceof \App\Models\Subject => $field['name'] === 'name',
+            $record instanceof \App\Models\Cataloger => $field['name'] === 'name',
             default => false,
         };
     }
@@ -390,6 +405,10 @@ final class LocalForms
 
             return $item ? (in_array($item['name'], (array) ($record->aliases_ar_manual ?? []), true) ? 'نوشتۀ دستی'
                 : (isset(((array) $record->aliases_ar)[$item['name']]) ? 'پیش‌نویس' : 'ندارد')) : null;
+        }
+
+        if ($record instanceof \App\Models\Cataloger) {
+            return filled($record->name_ar) ? 'نوشتۀ دستی' : 'ندارد';
         }
 
         return $record->written($field['name'], $locale) !== null ? 'نوشتۀ پنل' : (\App\Support\Vocab::has($record->{$field['name']}, $locale) ? 'پیش‌نویس واژگان' : 'ندارد');
