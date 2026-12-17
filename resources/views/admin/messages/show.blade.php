@@ -18,7 +18,11 @@
 @section('content')
 <x-ui.card class="max-w-3xl space-y-4 text-[13px]">
     <p class="text-xs text-muted">
+        @if($thread->kind === \App\Models\MessageThread::KIND_EMAIL)
+            نامۀ <b class="text-ink">{{ $thread->user?->name }}</b> با ایمیل به {{ config('notifications.inbox.address') }}؛ پاسخ شما در «پیام‌های من» او و با ایمیل به او می‌رسد. اگر در صندوق ایمیل پاسخ داده‌اید، اینجا دوباره پاسخ ندهید.
+        @else
         به <b class="text-ink">{{ $thread->user?->name }}</b>
+        @endif
         @can('users.manage') · <a href="{{ route('admin.users.edit', $thread->user_id) }}" class="text-cinnabar hover:underline">صفحۀ کاربر</a>@endcan
         · کاربر فرستنده را «{{ $thread->staffLabel() }}» می‌بیند.
     </p>

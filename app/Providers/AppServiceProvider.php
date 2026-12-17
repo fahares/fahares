@@ -23,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // route() gives addresses in the language of the page being built (backlog item 138)
         $this->app->extend('url', fn ($url) => \App\Routing\LocalizedUrlGenerator::from($url));
+        // The site's mailbox of letters to its address (step 14.697)
+        $this->app->bind(\App\Messaging\Inbox\Mailbox::class, fn () => new \App\Messaging\Inbox\ImapMailbox((array) config('notifications.inbox')));
     }
 
     /**

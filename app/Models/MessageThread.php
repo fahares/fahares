@@ -9,14 +9,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * A conversation between the site's staff and one user (backlog item 91): about one suggestion (kind
- * "suggestion"), or a direct message from an admin (kind "direct"). The user sees the staff side as
- * «داور فهارس» or «مدیریت فهارس», never a staff member's name or address.
+ * "suggestion"), a direct message from an admin (kind "direct"), or a letter the user sent to the site's address
+ * by email (kind "email", step 14.697). The user sees the staff side as «داور فهارس» or «مدیریت فهارس», never a
+ * staff member's name or address.
  */
 class MessageThread extends Model
 {
     public const KIND_SUGGESTION = 'suggestion';
 
     public const KIND_DIRECT = 'direct';
+
+    /** Opened by the user's email to the site's address (step 14.697) */
+    public const KIND_EMAIL = 'email';
+
+    /** The kinds the admin's message pages hold: everything but the suggestions' threads */
+    public const ADMIN_KINDS = [self::KIND_DIRECT, self::KIND_EMAIL];
 
     protected $guarded = ['id'];
 
