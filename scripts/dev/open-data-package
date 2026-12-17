@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Packs a folder written by `php artisan data:open-export` into the assets of one GitHub release of
-# fahares/fahares-data (backlog item 203, step 14.692): a zip a format, the SQLite file gzipped, and the package's
-# description files beside them. It publishes nothing: the release is made by hand after the user has seen it
+# fahares/fahares-data (backlog item 203, steps 14.692 and 14.704): a zip a format, the SQLite file gzipped, and the
+# package's description files beside them. The Parquet zip is made from the SQLite file by open_data_parquet.py, in
+# a virtualenv with pyarrow ($OPEN_DATA_VENV, default ../fahares-sources/open-data/.venv beside the main checkout,
+# made on first use). It publishes nothing: the release is made by hand after the user has seen it
 # (docs/plans/open-data.md).
 #
 #   scripts/dev/open-data-package <export folder> <assets folder>
@@ -25,6 +27,18 @@ for format in csv jsonl xlsx; do
   fi
 done
 if [ -f "$src/fahares.sqlite" ]; then
+  main=$(dirname "$(git -C "$(dirname "$0")" rev-parse --path-format=absolute --git-common-dir)")
+  venv=${OPEN_DATA_VENV:-$main/../fahares-sources/open-data/.venv}
+  if [ ! -x "$venv/bin/python" ] || ! "$venv/bin/python" -c 'import pyarrow' 2>/dev/null; then
+    python3 -m venv "$venv" && "$venv/bin/pip" install -q pyarrow
+  fi
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  "$venv/bin/python" -I "$(dirname "$0")/open_data_parquet.py" "$src" "$work"
+  cp "$src/README.md" "$src/CITATION.cff" "$src/datapackage.json" "$work/"
+  rm -f "$out/fahares-data-$release-parquet.zip"
+  # Parquet is compressed already: store, do not deflate
+  (cd "$work" && zip -qr -0 "$out/fahares-data-$release-parquet.zip" parquet README.md CITATION.cff datapackage.json)
   gzip -9 -c "$src/fahares.sqlite" > "$out/fahares-data-$release.sqlite.gz"
 fi
 cp "$src/README.md" "$src/CITATION.cff" "$src/datapackage.json" "$src/manifest.json" "$out/"
