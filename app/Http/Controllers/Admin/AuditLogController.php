@@ -652,7 +652,8 @@ class AuditLogController extends Controller
             \App\Suggestions\ManuscriptLocation::recountLibraries([$previousLibrary, $old['library_id']]);
         }
         // A renamed library: the copies of its name on manuscripts follow
-        if ($target instanceof \App\Models\Library && array_key_exists('name', $old)) {
+        // ...and so does its city (step 14.689)
+        if ($target instanceof \App\Models\Library && (array_key_exists('name', $old) || array_key_exists('city', $old))) {
             $target->syncManuscriptCopies();
         }
         if ($createdLibrary = \App\Models\Library::find($log->new_values['created_library_id'] ?? 0)) {

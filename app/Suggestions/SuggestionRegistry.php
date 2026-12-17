@@ -1085,6 +1085,9 @@ class SuggestionRegistry
         if (isset($field['work_excerpt_id'])) {
             return \App\Models\TextExcerpt::find($field['work_excerpt_id'])?->text;
         }
+        if (! empty($field['links'])) {
+            return \App\Support\ExternalLinks::toLines($record);
+        }
         if (isset($field['note_author_of'])) {
             return ($note = ManuscriptNote::find($field['note_author_of'])) ? ($note->by_author ? 'بله' : 'خیر') : null;
         }
@@ -1276,17 +1279,20 @@ class SuggestionRegistry
         ];
     }
 
-    // Name and city are left out: they are copied onto every manuscript and the search index,
-    // so a change goes through the library admin page (reported as a general suggestion)
+    // The name is left out: it goes through the relation «renamed», which keeps the former name. The city is copied onto
+    // every manuscript and the search index, and SuggestionApplier carries it there (step 14.689)
     private static function libraryFields(): array
     {
         // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
+            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true],
             // the other names the library is known by, one to a line (step 14.689)
             'aliases' => ['label' => 'نام‌های دیگر کتابخانه', 'input' => 'list'],
             'country' => ['label' => 'کشور', 'input' => 'text'],
             'description' => ['label' => 'معرفی کتابخانه', 'input' => 'textarea'],
+            // its website and digital copies, one to a line as «label: url» (step 14.689, ExternalLinks::fromLines)
+            'links' => ['label' => 'پیوندهای کتابخانه', 'input' => 'textarea', 'links' => true],
         ];
     }
 
@@ -1304,6 +1310,7 @@ class SuggestionRegistry
             'publisher' => ['label' => 'ناشر', 'input' => 'text'],
             'publication_year' => ['label' => 'سال نشر', 'input' => 'text'],
             'description' => ['label' => 'معرفی منبع', 'input' => 'textarea'],
+            'links' => ['label' => 'پیوندهای منبع', 'input' => 'textarea', 'links' => true],
         ];
     }
 }

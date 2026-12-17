@@ -61,7 +61,10 @@ class SuggestionApplier
             return $this->applyCollection($record, $field, $value, ($input['collection_basis'] ?? null) === 'catalogue' ? 'catalogue' : 'editor');
         }
 
-        switch ($field['input']) {
+        // a record's external links, one to a line (step 14.689)
+        if (! empty($field['links'])) {
+            $record->links = \App\Support\ExternalLinks::fromLines($record, $value);
+        } else switch ($field['input']) {
             case 'catalog_page':
                 $page = SuggestionRegistry::parseCatalogPage($value);
                 if (! $page) {
@@ -247,6 +250,10 @@ class SuggestionApplier
         $record->save();
         $new = $record->getChanges();
         unset($new['updated_at']);
+        // a library's city is copied onto its manuscripts and their search documents (step 14.689)
+        if ($record instanceof \App\Models\Library && array_key_exists('city', $new)) {
+            $record->syncManuscriptCopies();
+        }
         // the rows of the copy's incipits or explicits that changed, for the log to put back one by one (step 14.544)
         if ($this->excerptChange !== null) {
             $record->excerptRowsWritten = false;
