@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Packs a folder written by `php artisan data:open-export` into the assets of one GitHub release of
+# fahares/fahares-data (backlog item 203, step 14.692): a zip a format, the SQLite file gzipped, and the package's
+# description files beside them. It publishes nothing: the release is made by hand after the user has seen it
+# (docs/plans/open-data.md).
+#
+#   scripts/dev/open-data-package <export folder> <assets folder>
+set -euo pipefail
+
+src=${1:?usage: open-data-package <export folder> <assets folder>}
+out=${2:?usage: open-data-package <export folder> <assets folder>}
+src=$(cd "$src" && pwd)
+release=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["release"])' "$src/manifest.json")
+if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["sample_limit"] is None else 1)' "$src/manifest.json"; then :; else
+  echo "open-data-package: $src is a sample (--limit), not a release" >&2
+  exit 1
+fi
+
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
+for format in csv jsonl xlsx; do
+  if [ -d "$src/$format" ]; then
+    rm -f "$out/fahares-data-$release-$format.zip"
+    (cd "$src" && zip -qr -9 "$out/fahares-data-$release-$format.zip" "$format" README.md CITATION.cff datapackage.json)
+  fi
+done
+if [ -f "$src/fahares.sqlite" ]; then
+  gzip -9 -c "$src/fahares.sqlite" > "$out/fahares-data-$release.sqlite.gz"
+fi
+cp "$src/README.md" "$src/CITATION.cff" "$src/datapackage.json" "$src/manifest.json" "$out/"
+(cd "$out" && sha256sum fahares-data-* > SHA256SUMS)
+ls -lh "$out"
