@@ -279,6 +279,9 @@ class SuggestionRegistry
         if ($field['input'] === 'boolean') {
             return __($current);
         }
+        if (! empty($field['vocab_term'])) {
+            return \App\Support\Vocab::term($current);
+        }
         if (isset($field['bit_label']) && $current === $field['bit_label']) {
             return __($current);
         }
@@ -1364,10 +1367,11 @@ class SuggestionRegistry
         // @i18n label
         return [
             'full_name' => ['label' => 'نام کامل', 'input' => 'text'],
-            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true],
+            // a city and a country are vocabulary words: a page of another language shows and takes them in its own (Vocab::word)
+            'city' => ['label' => 'شهر کتابخانه', 'input' => 'text', 'required' => true, 'vocab_term' => true],
             // the other names the library is known by, one to a line (step 14.689)
             'aliases' => ['label' => 'نام‌های دیگر کتابخانه', 'input' => 'list'],
-            'country' => ['label' => 'کشور', 'input' => 'text'],
+            'country' => ['label' => 'کشور', 'input' => 'text', 'vocab_term' => true],
             'description' => ['label' => 'معرفی کتابخانه', 'input' => 'textarea'],
             // its website and digital copies, one to a line as «label: url» (step 14.689, ExternalLinks::fromLines)
             'links' => ['label' => 'پیوندهای کتابخانه', 'input' => 'textarea', 'links' => true],

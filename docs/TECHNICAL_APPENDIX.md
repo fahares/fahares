@@ -18928,7 +18928,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `volume_{id}_title|year` و `part_{id}_title|pages` (`sourceChildField`، کلید `child`). صفحه‌های بخش `page_first`/`page_last` است که از «۱۲–۴۰» خوانده می‌شود. لاگ `source_child` است. بخش‌ها فقط پس از مهاجرت جدولشان خوانده می‌شوند (`CatalogVolumePart::ready`).
 - **دستۀ چهارم:**
   - فهرست‌نگار بخش: بخش در فهرست جلدهای پیشنهاد `volume_cataloger` با شناسۀ `p{id}` می‌آید (`VolumeCatalogers::parts`). `RelationInput` آن را در `payload.part_id` نگه می‌دارد. `VolumeCatalogers::apply(..., $partIds)` جدول `catalog_volume_part_cataloger` را از راه `VolumeEditor::run` جلدِ همان بخش می‌نویسد. لاگ `volume_people` کلید `parts` هم دارد و `undo` آن را برمی‌گرداند. فرم داور برای `part_ids` چک‌باکس دارد.
-  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است، ولی صفحۀ منبع تاریخچۀ اصلاحات ندارد.
+  - `library_is` و `edition_of_is` (`apply => source_link`، `column`، `target_optional`، `from_row`): `SuggestionController::sourceLink` ستون را می‌نویسد (منبعی که چاپی از خودش یا از چاپ خودش باشد رد می‌شود). لاگ `verify` با ستون است و بازگردانی عمومی آن را برمی‌گرداند. جملۀ تاریخچه در `Contributions` است (صفحۀ منبع تاریخچه را از دنبالۀ پایانی همین گام نشان می‌دهد).
 - **آزمون:** `SuggestEverythingTest`، `SuggestableDataTest`؛ `ContributeChoicesTest` و `ConvertSuggestionTest` رابطه‌های `from_row` و رابطه‌هایی را که سطری لازم دارند در نظر می‌گیرند.
 - **موضوع و فهرست‌نگار:**
   - `SuggestionRegistry::TYPES` نوع `subject` (`Subject`) و `cataloger` (`Cataloger`) را گرفت، با `subjectFields()` و `catalogerFields()`، `describe()` برای موضوع و `TYPE_LABELS['subject']`. فهرست‌نگار از پیش در `TARGETS` و `describe()` بود. رابطه، `STRUCTURE_TYPES` و `QUEUE_RELATIONS` ندارند.
@@ -18938,6 +18938,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - قالب‌ها: `subjects/show` و `catalogers/show` با `x-suggest.toggle`، `x-suggest.centered` برای نام، `x-suggest.field` و `field=` روی بخش‌ها و سطرها، `x-suggest.readings`، `x-suggest.notes`، `x-suggest.contribute`، `x-record-history` و `x-suggest.desk`. `catalogers/show` در `SuggestableDataTest::TEMPLATES` است؛ «بخش‌ها» و «کتاب‌شناسی‌ها و مآخذ» در `WITHOUT` (رکوردهای دیگر).
   - `ExternalLinks::fromLines`: برچسب با `preg_replace(…/u)` پیراسته می‌شود، نه `trim()` با فهرست نویسه‌های چندبایتی.
   - آزمون: `SubjectCatalogerSuggestionTest`؛ `ConvertSuggestionTest` هر دو نوع را در رکوردهایش دارد.
+- **دو دنبالۀ مانده:**
+  - `sources/show.blade.php` پیش از `x-suggest.desk`، `<x-record-history :record="$source" />` گرفت (`#correction-history`، `data-edit-refresh="history"`).
+  - `city` و `country` کتابخانه `vocab_term => true` گرفتند. `SuggestionRegistry::displayCurrent` و `prefill` میز پیشنهاد آن‌ها را با `Vocab::term` نشان می‌دهند. `SuggestionInput::columns` مقدار فرستاده از صفحۀ زبان دیگر را با `Vocab::word()` (جست‌وجوی وارونه در `lang/<locale>/vocab.php`) به واژۀ فارسی برمی‌گرداند. `current_value` همان واژۀ فارسی ذخیره‌شده است.
+  - آزمون: `SuggestEverythingTest::test_on_the_arabic_page_a_librarys_city_and_country_are_shown_and_taken_as_that_page_writes_them`، و بررسی تاریخچه در صفحۀ منبع در آزمون کتابخانه و «چاپی از».
 
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
 
@@ -19001,6 +19005,37 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پنل:** `ADMIN_KINDS = [direct, email]` در `Admin\MessageController`، شمارندۀ منو و صفحه‌ها. گزارش پیام در «پیام‌های من» فقط برای `direct` است.
 - **آزمون:** `InboxMailTest` (۶ آزمون، صندوق ساختگی). IMAP واقعی پس از ساخت صندوق روی پروداکشن آزموده می‌شود.
 
+### گام ۱۴.۶۹۸: نمایۀ سطر نویسنده (`sources:index-author-lines`) و یادکرد به تفکیک منبع
+- **ردیف‌ها:** در `source_page_links`، با `kind = author-line` (`PrintedPage::AUTHOR_LINE`)، `target_type = Person`، `method = author_line`، `ordinal = null`، و `offset`/`span` در متن خام صفحه. `PrintedPage::linked()` این نوع را کنار می‌گذارد، چون نشانش را خود صفحه می‌سازد. `LinkCoverage` آن را در `stored_links` نمی‌شمارد.
+- **خواندن:**
+  - صفحه‌ای که یک بلوک دارد (فهرست یا فنخا، بی `SourceItem` و بی نشان سرعنوان نور): با `PrintedPage::authorLinesOf()`، که `marks(..., citations: false)` را روی متن خام صدا می‌زند. حدود ۰٫۲ ثانیه برای هر صفحۀ فنخا.
+  - صفحۀ دیگر (الذریعة و کتاب‌های مدخل‌دار): با `find()` و `authorLines()`. offset نشان بلوک با `PageMarks::strip` به متن خام برگردانده می‌شود. نام نویسندۀ اثرها در متن خام با پیشوند `\u{E021}` پیدا می‌شود.
+  - کتاب مدخل‌داری که در ۳۰۰ صفحۀ نخست سطری ندارد، بقیه‌اش خوانده نمی‌شود. فهرست‌ها همه خوانده می‌شوند.
+- **اجرای دوباره:** ردیف‌های غیررد‌شدۀ صفحه‌های خوانده‌شده پاک و دوباره نوشته می‌شوند. ردیف ردشده (`rejected_at`) با کلید صفحه و offset می‌ماند.
+- **صفحۀ شخص:**
+  - `SourceMentions::bySource($record, 5, $url)` شمار هر منبع را می‌گیرد (به ترتیب `rank`) و پنج ردیف نخست هر منبع را.
+  - `?mentions_source=<code>` فهرست صفحه‌بندی‌شدۀ همان منبع را نشان می‌دهد: `paginate(..., $sourceId)`، ۳۰ ردیف در هر صفحه.
+  - کامپوننت `x-source.mentions`: `more` و `total` و `back`، با `data-mentions-more` و `data-mentions-back`.
+- **قاعده‌ها:**
+  - «نسبت ، نام» تنها وقتی که بخش نخست حداکثر سه واژه باشد و حرف یا فعل جمله نداشته باشد.
+  - نشان الذریعة با `^ل?بعض` پیوند نمی‌گیرد.
+- **شمار روی رونوشت** (پس از سخت‌تر شدن قاعده‌ها):
+
+  | منبع | سطر |
+  |---|---|
+  | فهرست گلپایگانی | ۳٬۰۴۶ |
+  | الذریعة | ۲٬۹۳۱ |
+  | مسجد اعظم | ۲٬۱۴۳ |
+  | فهرست مجلس | ۱٬۶۸۸ |
+  | فنخا ج ۵ | ۱٬۱۷۸ |
+  | سپهسالار | ۱۶۶ |
+  | فهرست مؤید | ۱۸۸ |
+  | فهرست مروی | ۱۴۰ |
+  | فهرست اشکوری | ۱۱۳ |
+
+  نمونۀ تصادفی ۹۰ سطری خطای آشکار جز همان دو مورد نداشت.
+- **آزمون:** `AuthorLineMentionsTest`.
+
 ### گام ۱۴.۶۹۹: `MergeComparison`، متن‌های یک چیز و «بی‌کا/بی‌تا»
 
 - **`ONE_THING`** (`paper`، `binding`، `incipit_text`، `explicit_text`): برای ردیف متنی با این کلیدها `alike()` حروف دو متن را می‌سنجد (پس از `TextNormalizer::normalize`، `SAME_WORDS` با «سیاه» → «مشکی»، و حذف هر چه حرف نیست). `contained`: ردیفی ساخته نمی‌شود. `fuller` (متن ماندنی درون متن حذف‌شونده است): پیش‌فرض `TAKE`. در غیر این صورت پیش‌فرض `READING` است و `BOTH` فقط یک گزینه می‌ماند. متن‌های دیگر (معرفی، چاپ‌ها، زندگی‌نامه) همچنان پیش‌فرض `BOTH` دارند.
@@ -19025,3 +19060,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نشانی‌ها:** `GET /export/list` (`page-list.export`، `throttle:10,1`) و `POST /export/list/queue` (`page-list.export.queue`، `auth`، `throttle:3,10`) در `ListExportController`. کار صفی `ExportSearchResults` پارامتر `list` را با `PageList` می‌خواند و `limit` تازه‌ای دارد.
 - **سهمیه:** `App\Support\ExportQuota` (`MEMBER_DAILY` ۱۰۰٬۰۰۰، `GUEST_DAILY` ۱۰٬۰۰۰، روز تهران، شمارنده در cache برای دو روز). خروجی فوری به `remaining()` بریده می‌شود و ردیف‌های فایل را می‌گیرد. خروجی صفی هنگام درخواست `min(total, QUEUED_LIMIT, remaining)` را برمی‌دارد و همین را به کار می‌دهد. در صفر، `refuse()` با `export_quota` به صفحه برمی‌گردد و `layouts/app` پیام را با پیوند دادۀ باز نشان می‌دهد.
 - **آزمون:** `ListExportTest` (فهرست منبع با جای مدخل و پالایۀ کتابخانه، برابر با شمار صفحه و بی مدخل ردشده؛ نسخه‌های فهرست‌نگار؛ بریدن و رد شدن با سهمیه؛ فهرست صفحه در صف با سهمیه؛ دکمه در صفحۀ کتابخانه و اثر).
+### گام ۱۴.۷۰۱: `LocalForms` برای `Cataloger`
+
+- `applies()`: فیلد `name` در `ar`. `isName()`: فیلد `name`، تا فرم داور انتخاب «هر دو صورت» را نشان دهد و خوانش‌ها به تفکیک زبان بیایند.
+- `write()`: `name_ar` و `name_ar_source = manual`؛ مقدار خالی رد می‌شود. `old`/`new` دو ستون رکوردند، پس `AuditLogController` با همان `forceFill` عمومی برمی‌گرداند.
+- `origin()`: «نوشتۀ دستی» یا «ندارد» (پیش‌نویس خودکاری برای فهرست‌نگار نیست).
+- `CatalogerController::index`: `TextSearch::where` روی `name`، `name_ar`، `bio`.
+- **تست:** `SubjectCatalogerSuggestionTest::test_on_the_arabic_page_a_catalogers_name_is_its_arabic_writing`، `CatalogerArabicNameTest::test_the_index_search_finds_a_cataloger_by_the_arabic_name`.
+
+### گام ۱۴.۷۰۲: ترتیب پیش‌فرض نسخه‌های صفحۀ اثر
+
+- **`WorkController::show`:** پیش‌فرض `sort` از `sequence` به `date` تغییر کرد؛ مقدار ناشناخته هم `date` می‌شود. ترتیب `date` به `COALESCE(copy_date_hijri_year, copy_date_from)` است، با تهی‌ها در پایان، و سپس به جای فنخا (`volume_number`، `page_start`، `entry_number`). پیش‌تر فقط `copy_date_hijri_year` بود، و نسخۀ «قرن ۶» به پایان می‌رفت.
+- **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
+- **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
+- **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.

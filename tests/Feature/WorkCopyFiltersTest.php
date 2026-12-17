@@ -125,6 +125,19 @@ class WorkCopyFiltersTest extends TestCase
             ->assertSee('ش۱۴ش');
     }
 
+    public function test_the_copies_stand_oldest_first_unless_another_order_is_picked()
+    {
+        // 1050 first, then «قرن 12» by its first year, the undated last (step 14.702)
+        $html = $this->page()->assertOk()->assertDontSee('مرتب‌شده بر اساس:')->getContent();
+        $at = fn (string $html, int $n) => mb_strpos($html, 'ش' . \App\Support\Fa::digits($n) . 'ش');
+        $this->assertLessThan($at($html, 11), $at($html, 5));
+        $this->assertLessThan($at($html, 6), $at($html, 11));
+
+        // The catalogue's own order is one click away, and named as the order in use
+        $html = $this->page(['sort' => 'sequence'])->assertOk()->assertSee('مرتب‌شده بر اساس:')->getContent();
+        $this->assertLessThan($at($html, 11), $at($html, 6));
+    }
+
     public function test_pagination_keeps_the_filters()
     {
         foreach (range(15, 45) as $i) {

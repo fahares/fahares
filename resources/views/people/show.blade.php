@@ -423,8 +423,23 @@
             <x-source.lives :person="$person" />
 
             <!-- MENTIONS: where the sources' texts name this person, the reverse of their links to him (step 13.136) -->
-            <x-source.mentions :mentions="\App\Support\SourceMentions::of($person)" title="{{ __('یادکرد در منابع') }}"
-                note="{{ __('این یادکردها را ماشین از روی نام و سال درگذشت یافته است، و ممکن است خطا داشته باشد.') }}" />
+            {{-- by source, a few of each and a link to all; the list of one source when asked (step 14.698) --}}
+            @php
+                $mentionsSource = request()->filled('mentions_source') ? \App\Models\Source::where('code', request('mentions_source'))->first() : null;
+                if ($mentionsSource) {
+                    [$personMentions, $mentionsPages] = \App\Support\SourceMentions::paginate($person, 30, 'mentions', 'mentions', $mentionsSource->id);
+                    [$mentionsMore, $mentionsTotal] = [[], null];
+                } else {
+                    [$personMentions, $mentionsMore] = \App\Support\SourceMentions::bySource($person, 5,
+                        fn ($code) => request()->fullUrlWithQuery(['mentions_source' => $code, 'mentions' => null]) . '#mentions');
+                    $mentionsPages = null;
+                    $mentionsTotal = $personMentions->map(fn ($rows, $label) => $mentionsMore[$label]['total'] ?? $rows->count())->sum();
+                }
+            @endphp
+            <x-source.mentions id="mentions" :mentions="$personMentions" :paginator="$mentionsPages" :more="$mentionsMore" :total="$mentionsTotal"
+                :back="$mentionsSource ? request()->fullUrlWithQuery(['mentions_source' => null, 'mentions' => null]) . '#mentions' : null"
+                title="{{ __('یادکرد در منابع') }}"
+                note="{{ __('این یادکردها را ماشین یافته است، از روی نام و سال درگذشت، یا سطر نویسندۀ اثرهایش در فهرست‌ها، و ممکن است خطا داشته باشد.') }}" />
 
             <x-source.reader-links :record="$person" />
 
