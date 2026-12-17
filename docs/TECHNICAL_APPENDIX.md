@@ -18963,3 +18963,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `AnnouncementText::MARKS` (`` ` `` → `code`، `**` → `b`، `__` → `i`، `~~` → `s`) با الگوی `M(?=\S)([^\n]*?\S)M`. `html()` پس از گریزاندن متن، پیوندها را با نشانگر `\x01N\x02` کنار می‌گذارد، نشانه‌ها را می‌خواند (در واژه‌های پیوند هم) و پیوندها را برمی‌گرداند. `plain()` نشانه‌ها را برمی‌دارد.
 - فرم `admin/announcements/edit`: `window.announcementText` (`plain`، `rich`) در `@push('scripts')`، همان الگوها به JavaScript. `x-data` آن دو را صدا می‌زند.
 - آزمون: `AnnouncementTest::test_telegram_marks_make_bold_italic_struck_and_code_text`.
+
+### گام ۱۴.۶۹۶: `catalogers.name_ar`
+
+- **داده:** `database/data/cataloger_names_ar.php`، ۱۰۷ نام به کلید نام فارسی (شناسه‌ها میان پایگاه‌ها یکی نیستند)، ساخته از جدول سند.
+- **Migration `2026_12_18_100001`:** دو ستون تهی‌پذیر و `fill()` ایستا: برای هر نام، `update` ردیف‌هایی که `name_ar` ندارند، با `name_ar_source = manual`. روی `fahares_prod` محلی ۱۳۷ میلی‌ثانیه، ۱۰۷ ردیف.
+- **`Cataloger::tr('name')`:** در `ar` و با `name_ar` پر، همان؛ وگرنه `name`. `Cataloger::arabicNames($ids)`: `[id => name_ar]` در صفحۀ عربی و `[]` در زبان دیگر (بی پرس‌وجو)، برای نمودارهای آمار که ردیف‌های کش‌شده نام فارسی دارند.
+- **قالب‌ها:** `catalogers/show` و `index`، `home`، `manuscripts/show`، `sources/show` (در حالت تک‌فهرست‌نگار فقط وقتی متن `compiler` با `name` برابر است)، `libraries/show` (`LibraryController` اکنون `name_ar` را هم می‌خواند)، `insights/charts/catalogers` و `completeness`.
+- **دست‌نخورده:** نشانی و slug، نمایه، صدور و دادۀ باز، کش آمار، `SourceReference` و `CiteController`، `app/Suggestions/**`، پنل جز فیلد تازه.
+- **پنل:** «نام عربی» در `admin/catalogers/edit`؛ مقدار تغییرکرده `manual`، خالی هر دو ستون را پاک می‌کند.
+- **تست:** `CatalogerArabicNameTest` (۹ آزمون).
