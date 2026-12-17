@@ -18932,3 +18932,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۶۹۱: نشان زبان متن چاپی
 - `source-items/show.blade.php`: `<x-ui.source-text :lang="$item->source->language">`، و `DataLang::attr()` روی `h1` وقتی مدخل عنوان دارد. `source-pages/show.blade.php`: `@datalang($source->language)` روی `.book-sheet__body`.
 - آزمون: `PublicTextNotesTest::test_a_page_and_an_entry_say_the_language_of_their_printed_text`. نشانی‌های عربی پیش از باز کردن صفحۀ عربی ساخته می‌شوند، چون پس از آن `route()` پیشوند `/ar` را خودش می‌افزاید.
+
+### گام ۱۴.۶۹۴: نشانه‌های قالب در متن اعلان
+- `AnnouncementText::MARKS` (`` ` `` → `code`، `**` → `b`، `__` → `i`، `~~` → `s`) با الگوی `M(?=\S)([^\n]*?\S)M`. `html()` پس از گریزاندن متن، پیوندها را با نشانگر `\x01N\x02` کنار می‌گذارد، نشانه‌ها را می‌خواند (در واژه‌های پیوند هم) و پیوندها را برمی‌گرداند. `plain()` نشانه‌ها را برمی‌دارد.
+- فرم `admin/announcements/edit`: `window.announcementText` (`plain`، `rich`) در `@push('scripts')`، همان الگوها به JavaScript. `x-data` آن دو را صدا می‌زند.
+- آزمون: `AnnouncementTest::test_telegram_marks_make_bold_italic_struck_and_code_text`.
