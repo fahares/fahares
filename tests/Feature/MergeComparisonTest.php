@@ -69,14 +69,42 @@ class MergeComparisonTest extends TestCase
 
         // Same value (folios) and «no» flags are not asked
         $this->assertSame(['paper', 'binding', 'is_illuminated', 'metadata'], array_keys($rows));
-        // Two notes are kept one after the other (step 14.39)
-        $this->assertSame([MergeComparison::BOTH, MergeComparison::TAKE, MergeComparison::TAKE, MergeComparison::BOTH], array_column($rows, 'default'));
-        $this->assertArrayHasKey(MergeComparison::BOTH, $rows['paper']['options'], 'a note may keep both');
+        // Two papers are two readings of one thing, not two notes run together (step 14.699)
+        $this->assertSame([MergeComparison::READING, MergeComparison::TAKE, MergeComparison::TAKE, MergeComparison::BOTH], array_column($rows, 'default'));
+        $this->assertArrayHasKey(MergeComparison::BOTH, $rows['paper']['options'], 'both may still be kept');
         $this->assertSame(['فرنگی'], $rows['paper']['target']);
         $this->assertSame(['ترمه'], $rows['paper']['source']);
 
         // A submitted choice the row does not offer falls back to the default
-        $this->assertSame(MergeComparison::BOTH, MergeComparison::choices([$rows['paper']], ['paper' => 'wrong'])['paper']);
+        $this->assertSame(MergeComparison::READING, MergeComparison::choices([$rows['paper']], ['paper' => 'wrong'])['paper']);
+    }
+
+    public function test_two_catalogues_describing_one_binding_or_opening_are_not_run_together_and_silence_is_no_reading()
+    {
+        $work = $this->work();
+        $source = $this->manuscript(['work_id' => $work->id, 'binding' => 'تیماج سیاه', 'paper' => 'چرم زرد',
+            'incipit_text' => 'علی اعدائهم مادامت السماوات و الارضون، اما بعد فهذا رساله',
+            'explicit_text' => 'تمت', 'is_bika' => true, 'is_bita' => true]);
+        $target = $this->manuscript(['work_id' => $work->id, 'binding' => 'تیماج مشکی', 'paper' => 'فرنگی',
+            'incipit_text' => 'علی اعدائهم ما دامت السماوات و الارضون اما بعد فهذا',
+            'explicit_text' => 'و الحمد لله رب العالمین تمت', 'scribe_name' => 'محمد بن علی', 'copy_date_raw' => '1133ق']);
+        $rows = $this->rows($source, $target);
+
+        // سیاه and مشکی are one colour; a closing the kept text already holds adds nothing; «بی‌کا»/«بی‌تا» is silence
+        $this->assertSame(['paper', 'incipit_text', 'metadata'], array_keys($rows));
+        $this->assertSame(MergeComparison::READING, $rows['paper']['default']);
+        // The fuller wording of one opening takes the place of the shorter
+        $this->assertSame(MergeComparison::TAKE, $rows['incipit_text']['default']);
+
+        $applied = MergeComparison::apply($source, $target);
+        $this->assertSame(['تیماج مشکی', 'فرنگی', 'علی اعدائهم مادامت السماوات و الارضون، اما بعد فهذا رساله', 'محمد بن علی', '1133ق'],
+            [$target->binding, $target->paper, $target->incipit_text, $target->scribe_name, $target->copy_date_raw]);
+        $readings = \App\Models\FieldSuggestion::whereIn('id', $applied['reading_ids'])->pluck('suggested_value', 'field_name')->all();
+        $this->assertSame(['paper' => 'چرم زرد'], $readings);
+        $target->save();
+        // The opening is one quotation on the page, in its fuller wording, and the closing stays the kept one's
+        $this->assertSame(['علی اعدائهم مادامت السماوات و الارضون، اما بعد فهذا رساله'], array_column(\App\Suggestions\SuggestionRegistry::quoteList($target->fresh(), 'incipit_text'), 'text'));
+        $this->assertSame(['و الحمد لله رب العالمین تمت'], array_column(\App\Suggestions\SuggestionRegistry::quoteList($target->fresh(), 'explicit_text'), 'text'));
     }
 
     public function test_a_value_the_two_give_differently_becomes_an_alternative_reading_and_goes_with_the_undo()
