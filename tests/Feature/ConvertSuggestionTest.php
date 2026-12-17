@@ -65,6 +65,9 @@ class ConvertSuggestionTest extends TestCase
         // A source's own page takes field suggestions and notes, with no relations (step 14.52)
         $this->records = ['manuscript' => $manuscript, 'work' => $work, 'person' => $person, 'library' => $library, 'source' => $source];
         $this->cataloger = \App\Models\Cataloger::create(['name' => 'فهرست‌نگار تبدیل', 'slug' => 'cv-cat-' . uniqid()]);
+        // ...and so do a subject's and a cataloger's page (step 14.689)
+        $this->records['subject'] = \App\Models\Subject::create(['name' => 'موضوع تبدیل', 'slug' => 'cv-s-' . uniqid()]);
+        $this->records['cataloger'] = $this->cataloger;
         $this->others = ['manuscript' => $otherManuscript, 'work' => $otherWork, 'person' => $otherPerson, 'library' => $otherLibrary];
     }
 

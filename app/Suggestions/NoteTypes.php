@@ -77,6 +77,9 @@ class NoteTypes
         'person' => ['observation', 'image', 'study'],
         'library' => ['link', 'observation', 'study'],
         'source' => ['link', 'observation', 'study'],
+        // step 14.689
+        'subject' => ['link', 'observation', 'study'],
+        'cataloger' => ['link', 'observation', 'study'],
     ];
 
     public const MAX_FILES = 4;

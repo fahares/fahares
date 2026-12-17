@@ -142,7 +142,8 @@ final class ExternalLinks
             if (! preg_match('~https?://\S+~u', $line, $m) || ! filter_var($m[0], FILTER_VALIDATE_URL)) {
                 throw new \InvalidArgumentException(self::MESSAGES['url'] . ' («' . \Illuminate\Support\Str::limit($line, 60) . '»)');
             }
-            $label = trim(str_replace($m[0], '', $line), " \t:：-–—|،,");
+            // by characters, not bytes: trim() with «،» or «—» in its list cut the last byte of a label ending in «ی» (step 14.689)
+            $label = preg_replace('/^[\s:：\-–—|،,]+|[\s:：\-–—|،,]+$/u', '', str_replace($m[0], '', $line));
             $rows[] = ['kind' => $kinds[$m[0]] ?? 'other', 'label' => $label, 'url' => $m[0]];
         }
         if (count($rows) > self::MAX) {

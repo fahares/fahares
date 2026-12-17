@@ -30,8 +30,10 @@
             </div>
         </div>
         <p class="text-xs font-bold text-cinnabar">{{ __('فهرست‌نگار و نسخه‌شناس') }}</p>
-        {{-- the edit mode's ✎ of the name and of the biography (backlog item 67, phase 3) --}}
-        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">{{ $cataloger->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('cataloger', $cataloger, ['name'])" /></h1>
+        {{-- the edit mode's ✎ of the name and of the biography (backlog item 67, phase 3), and the suggestion's (step 14.689) --}}
+        <h1 class="font-naskh text-[28px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">
+            <x-suggest.centered name="name">{{ $cataloger->name }} <x-edit.pencil :editor="\App\Support\EditMode::editor('cataloger', $cataloger, ['name'])" /></x-suggest.centered>
+        </h1>
         {{-- the rest of the panel's form in the edit mode (step 14.462): an empty line shows only there --}}
         @php
             $edit = fn (array $columns, ?string $label = null) => \App\Support\EditMode::editor('cataloger', $cataloger, $columns, $label);
@@ -42,17 +44,23 @@
         </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-1">
             @if(! empty($cataloger->metadata['specialty']))
-                <span class="inline-flex items-center gap-1"><x-ui.chip>{{ $cataloger->metadata['specialty'] }}</x-ui.chip> <x-edit.pencil :editor="$edit(['meta__specialty'])" /></span>
-            @elseif($edit(['meta__specialty']))
-                <span class="inline-flex items-center gap-1 text-xs text-muted" x-show="$store.edit.on" x-cloak>{{ __('تخصص: ثبت نشده') }} <x-edit.pencil :editor="$edit(['meta__specialty'])" /></span>
+                <span class="suggest-row inline-flex items-center gap-1"><x-ui.chip>{{ $cataloger->metadata['specialty'] }}</x-ui.chip> <x-edit.pencil :editor="$edit(['meta__specialty'])" /> <x-suggest.field name="specialty" /></span>
+            @else
+                <span class="inline-flex items-center gap-1 text-xs text-muted" x-show="$store.edit.on || $store.suggest.on" x-cloak>{{ __('تخصص: ثبت نشده') }} <x-edit.pencil :editor="$edit(['meta__specialty'])" /> <x-suggest.field name="specialty" /></span>
             @endif
             @if($cataloger->person)<x-ui.chip :href="route('people.show', $cataloger->person)" tone="accent">{{ __('مدخل در اشخاص فهارس') }}</x-ui.chip>@endif
         </div>
         {{-- a personal website and other links (step 14.482, backlog item 180) --}}
-        <x-external-links :record="$cataloger" :editor="$edit(['links'], __('پیوندهای فهرست‌نگار'))" />
+        <x-external-links :record="$cataloger" :editor="$edit(['links'], __('پیوندهای فهرست‌نگار'))" suggest />
     </header>
 
     <div class="jadval" aria-hidden="true"></div>
+
+    {{-- the way into contributing on this page (step 14.689, backlog item 193) --}}
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <x-suggest.toggle type="cataloger" />
+        <span class="text-xs text-muted">{{ __('شناسۀ فهارس:') }} <span class="font-mono text-ink font-bold">#{{ $cataloger->id }}</span></span>
+    </div>
 
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] items-start">
         <aside class="space-y-4 lg:order-last lg:sticky lg:top-24">
@@ -78,25 +86,22 @@
                     $hasPlaces = ! empty($cataloger->metadata['birth_place']) || ! empty($cataloger->metadata['resting_place']) || ! empty($cataloger->metadata['death_place']);
                     $placesEditor = $edit(['meta__birth_place', 'meta__death_place', 'meta__resting_place'], __('زادگاه، محل درگذشت و آرامگاه'));
                 @endphp
-                @if($placesEditor)
-                    {{-- the edit mode's ✎ of the places, with the block it puts back --}}
-                    <div class="mt-4 pt-3 border-t border-line" data-edit-block @unless($hasPlaces) x-show="$store.edit.on" x-cloak @endunless>
-                        <div class="flex justify-end mb-1"><x-edit.pencil :editor="$placesEditor" /></div>
-                        <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
-                            <x-ui.meta label="{{ __('زادگاه') }}" :empty="empty($cataloger->metadata['birth_place'])">{{ $cataloger->metadata['birth_place'] ?? '' }}</x-ui.meta>
-                            <x-ui.meta label="{{ __('درگذشت در') }}" :empty="empty($cataloger->metadata['death_place'])">{{ $cataloger->metadata['death_place'] ?? '' }}</x-ui.meta>
-                            <x-ui.meta label="{{ __('آرامگاه') }}" :empty="empty($cataloger->metadata['resting_place'])">{{ $cataloger->metadata['resting_place'] ?? '' }}</x-ui.meta>
-                        </x-ui.meta-list>
-                    </div>
-                @elseif($hasPlaces)
-                    <div class="mt-4 pt-3 border-t border-line">
-                        <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
-                            @if(! empty($cataloger->metadata['birth_place']))<x-ui.meta label="{{ __('زادگاه') }}">{{ $cataloger->metadata['birth_place'] }}</x-ui.meta>@endif
-                            @if(! empty($cataloger->metadata['death_place']))<x-ui.meta label="{{ __('درگذشت در') }}">{{ $cataloger->metadata['death_place'] }}</x-ui.meta>@endif
-                            @if(! empty($cataloger->metadata['resting_place']))<x-ui.meta label="{{ __('آرامگاه') }}">{{ $cataloger->metadata['resting_place'] }}</x-ui.meta>@endif
-                        </x-ui.meta-list>
-                    </div>
-                @endif
+                {{-- the places, with the edit mode's ✎ and each row's suggestion ✎ (step 14.689); with none the block shows in
+                     the edit and the suggestion mode, and there the years of the life, which the header sums up, row by row --}}
+                <div class="mt-4 pt-3 border-t border-line" data-edit-block @unless($hasPlaces) x-show="$store.edit.on || $store.suggest.on" x-cloak @endunless data-cataloger-places>
+                    @if($placesEditor)<div class="flex justify-end mb-1"><x-edit.pencil :editor="$placesEditor" /></div>@endif
+                    <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
+                        <x-ui.meta label="{{ __('زادگاه') }}" field="birth_place" :empty="empty($cataloger->metadata['birth_place'])">{{ $cataloger->metadata['birth_place'] ?? '' }}</x-ui.meta>
+                        <x-ui.meta label="{{ __('درگذشت در') }}" field="death_place" :empty="empty($cataloger->metadata['death_place'])">{{ $cataloger->metadata['death_place'] ?? '' }}</x-ui.meta>
+                        <x-ui.meta label="{{ __('آرامگاه') }}" field="resting_place" :empty="empty($cataloger->metadata['resting_place'])">{{ $cataloger->metadata['resting_place'] ?? '' }}</x-ui.meta>
+                        <div class="contents" x-show="$store.suggest.on" x-cloak data-cataloger-year-rows>
+                            <x-ui.meta label="{{ __('سال تولد (شمسی)') }}" field="birth_year_solar" :empty="! $cataloger->birth_year_solar">{{ Num::digits((string) $cataloger->birth_year_solar) }}</x-ui.meta>
+                            <x-ui.meta label="{{ __('سال وفات (شمسی)') }}" field="death_year_solar" :empty="! $cataloger->death_year_solar">{{ Num::digits((string) $cataloger->death_year_solar) }}</x-ui.meta>
+                            <x-ui.meta label="{{ __('سال تولد (قمری)') }}" field="birth_year_hijri" :empty="! $cataloger->birth_year_hijri">{{ Num::digits((string) $cataloger->birth_year_hijri) }}</x-ui.meta>
+                            <x-ui.meta label="{{ __('سال وفات (قمری)') }}" field="death_year_hijri" :empty="! $cataloger->death_year_hijri">{{ Num::digits((string) $cataloger->death_year_hijri) }}</x-ui.meta>
+                        </div>
+                    </x-ui.meta-list>
+                </div>
             </x-ui.card>
         </aside>
 
@@ -104,49 +109,58 @@
             @php
                 $bioEditor = \App\Support\EditMode::editor('cataloger', $cataloger, ['bio']);
             @endphp
-            @if(! $cataloger->bio && $bioEditor)
-                {{-- no biography yet: the edit mode can write one --}}
-                <div x-show="$store.edit.on" x-cloak data-edit-block>
-                    <h2 class="rubric text-lg"><span>{{ __('زندگی‌نامه و کارنامه') }}</span> <x-edit.pencil :editor="$bioEditor" /></h2>
-                    <p class="mt-2 text-sm text-muted">{{ __('ثبت نشده') }}</p>
-                </div>
-            @endif
             @if($cataloger->bio)
-                <x-ui.section title="{{ __('زندگی‌نامه و کارنامه') }}" data-edit-block>
+                <x-ui.section title="{{ __('زندگی‌نامه و کارنامه') }}" field="bio">
                     <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]">{{ $cataloger->bio }} <x-edit.pencil :editor="$bioEditor" class="ms-1" /></p>
-                    @if(! empty($cataloger->metadata['sources']))
-                        <p class="mt-3 text-xs text-muted leading-loose">{{ __('منابع:') }}
-                            @foreach($cataloger->metadata['sources'] as $source)
-                                {{-- a source without a link is its text alone («رکورد MTIF مجموعه: …») --}}
-                                @if(is_string($source)){{ $source }}@else<a href="{{ $source['url'] }}" target="_blank" rel="noopener" class="underline decoration-line-strong underline-offset-4 hover:text-ink">{{ $source['title'] }}</a>@endif{{ $loop->last ? '' : '، ' }}
-                            @endforeach
-                        </p>
-                    @endif
+                    {{-- the sources of the biography, with their ✎ (step 14.689); with none the line shows in the suggestion mode --}}
+                    <p class="suggest-row mt-3 text-xs text-muted leading-loose" @if(empty($cataloger->metadata['sources'])) x-show="$store.suggest.on" x-cloak @endif data-cataloger-sources>{{ __('منابع:') }}
+                        @forelse($cataloger->metadata['sources'] ?? [] as $source)
+                            {{-- a source without a link is its text alone («رکورد MTIF مجموعه: …») --}}
+                            @if(is_string($source)){{ $source }}@else<a href="{{ $source['url'] }}" target="_blank" rel="noopener" class="underline decoration-line-strong underline-offset-4 hover:text-ink">{{ $source['title'] }}</a>@endif{{ $loop->last ? '' : '، ' }}
+                        @empty
+                            {{ __('ثبت نشده') }}
+                        @endforelse
+                        <x-suggest.field name="sources" />
+                    </p>
                 </x-ui.section>
+            @else
+                {{-- no biography yet: the edit mode can write one, and a suggestion can bring one --}}
+                <div x-show="$store.edit.on || $store.suggest.on" x-cloak data-edit-block>
+                    <x-ui.section title="{{ __('زندگی‌نامه و کارنامه') }}" field="bio">
+                        <p class="text-sm text-muted">{{ __('ثبت نشده') }} <x-edit.pencil :editor="$bioEditor" /></p>
+                    </x-ui.section>
+                </div>
             @endif
 
-            @if(! empty($cataloger->metadata['institutions']) || ! empty($cataloger->metadata['major_catalogs']))
-                <div class="grid md:grid-cols-2 gap-8">
-                    @if(! empty($cataloger->metadata['institutions']))
-                        <x-ui.section title="{{ __('نهادهای محل خدمت') }}">
-                            <ul class="space-y-1 text-sm">
-                                @foreach($cataloger->metadata['institutions'] as $inst)
-                                    <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ $inst }}</span></li>
-                                @endforeach
-                            </ul>
-                        </x-ui.section>
-                    @endif
-                    @if(! empty($cataloger->metadata['major_catalogs']))
-                        <x-ui.section title="{{ __('فهرست‌های شاخص') }}">
-                            <ul class="space-y-1 text-sm">
-                                @foreach($cataloger->metadata['major_catalogs'] as $catName)
-                                    <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ $catName }}</span></li>
-                                @endforeach
-                            </ul>
-                        </x-ui.section>
-                    @endif
+            {{-- with neither list the two show in the suggestion mode, each with its ✎ (step 14.689) --}}
+            @php
+                $institutions = $cataloger->metadata['institutions'] ?? [];
+                $majorCatalogs = $cataloger->metadata['major_catalogs'] ?? [];
+            @endphp
+            <div class="grid md:grid-cols-2 gap-8" @if(empty($institutions) && empty($majorCatalogs)) x-show="$store.suggest.on" x-cloak @endif>
+                <div @if(empty($institutions)) x-show="$store.suggest.on" x-cloak @endif>
+                    <x-ui.section title="{{ __('نهادهای محل خدمت') }}" field="institutions">
+                        <ul class="space-y-1 text-sm">
+                            @forelse($institutions as $inst)
+                                <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ $inst }}</span></li>
+                            @empty
+                                <li class="text-muted">{{ __('ثبت نشده') }}</li>
+                            @endforelse
+                        </ul>
+                    </x-ui.section>
                 </div>
-            @endif
+                <div @if(empty($majorCatalogs)) x-show="$store.suggest.on" x-cloak @endif>
+                    <x-ui.section title="{{ __('فهرست‌های شاخص') }}" field="major_catalogs">
+                        <ul class="space-y-1 text-sm">
+                            @forelse($majorCatalogs as $catName)
+                                <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ $catName }}</span></li>
+                            @empty
+                                <li class="text-muted">{{ __('ثبت نشده') }}</li>
+                            @endforelse
+                        </ul>
+                    </x-ui.section>
+                </div>
+            </div>
 
             <div class="inline-flex border border-line-strong rounded-sm overflow-hidden text-sm" role="tablist">
                 <button type="button" role="tab" @click="activeTab = 'volumes'" :aria-selected="activeTab === 'volumes'"
@@ -252,8 +266,17 @@
                     @endif
                 @endif
             </div>
+
+            <!-- READINGS, RESEARCH NOTES, CONTRIBUTE and CORRECTION HISTORY, as on the other record pages (step 14.689) -->
+            <x-suggest.readings />
+            <x-suggest.notes type="cataloger" />
+            <x-suggest.contribute type="cataloger" />
+            <x-record-history :record="$cataloger" />
         </div>
     </div>
 
 </div>
+
+<!-- SUGGESTION DESK: per-field and general correction suggestions -->
+<x-suggest.desk type="cataloger" :record="$cataloger" />
 @endsection
