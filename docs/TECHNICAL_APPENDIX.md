@@ -18960,13 +18960,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `OpenDataExportTest` (هیچ ستون خصوصی منتشر نمی‌شود و هر پرس‌وجو اجرا می‌شود؛ ارجاع ردشده و منبع پنهان و دورۀ پیشنهادی بیرون می‌مانند؛ سرستون CSV با شرح datapackage یکی است؛ پوشۀ ناتهی رد می‌شود).
 - **اجرا روی `fahares_prod` (۲۶ آذر ۱۴۰۵):** ساخت کامل ۱۹ دقیقه و ۲۰ ثانیه، بیشینۀ حافظه ۲۱۷ مگابایت؛ ۳٬۷۲۹٬۷۲۰ ردیف. سنجش مأخذ دست‌اول به‌تنهایی حدود ۶ دقیقه. حجم پیش از فشرده‌سازی: CSV ۵۶۵ مگابایت، JSONL ۱٫۷ گیگابایت، XLSX ۲۷۱ مگابایت، SQLite ۶۴۶ مگابایت. پس از `open-data-package` (۳۴۱ ثانیه): `csv.zip` ۱۰۹، `jsonl.zip` ۱۳۱، `xlsx.zip` ۲۴۶ و `sqlite.gz` ۱۶۶ مگابایت؛ همه زیر سقف ۲ گیگابایتِ هر دارایی Release. پرونده‌ها در `../fahares-sources/open-data/2026-12-trial-assets/`.
 
-### گام ۱۴.۷۰۰: صفحۀ «دادۀ باز فهارس» (مورد ۲۰۳)
-
-- **نشانی:** `Route::view('/open-data', 'pages.open-data')`، نام `open-data`؛ در `config/locales.php` جزو صفحه‌های نمایه‌شدۀ عربی، و در `SitemapController` (نقشۀ `static` هر دو زبان).
-- **داده:** `config/open-data.php` انتشار، تاریخ، DOI همۀ انتشارها و DOI همین انتشار، شمارها (از `manifest.json`) و پرونده‌ها با حجمشان را دارد. با هر انتشار ماهانه همین پرونده عوض می‌شود.
-- **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
-- **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
-
 ### گام ۱۴.۶۹۳: پیوند خواننده به صفحۀ منبع
 - **داده:** مهاجرت `2026_12_17_100001_add_target_page_to_text_links` ستون nullable `text_links.target_page` را می‌افزاید. گونۀ `page` در `TextLink::TARGETS` به `SourceVolume` می‌رود: `target_id` جلد است و `target_page` صفحه. پیوند به رکورد `target_page` تهی دارد.
 - **ساختن:** `TextLinksController::store` برای `page`، `target.page` را لازم دارد. جلد باید همان جلدی باشد که `/sources/{code}/{volume}` به آن می‌رسد (کمترین id با آن شماره، `reachable()`)، و صفحه باید در آن باشد (`PrintedPage::exists`؛ وگرنه ۴۲۲ «این صفحه در این جلد نیست.»). صفحۀ دیگری از همان جلد پیوند دیگری است، چون `target_page` در کلید `firstOrCreate` است.
@@ -19016,3 +19009,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اصلاح داده (production، `scripts/dev/prod-run suggestions-review`، اسکریپت `fix_merge_joins.php`):** برای هر AuditLog «merge» روی Manuscript از ۲۰۲۶-۱۲-۱۴ که `fields.choices[k] = both` و `k` در `fields.after` بود: اگر مقدار کنونی (فاصله‌ها یکی‌شده) با `after` برابر بود، `before` نوشته شد، با AuditLog «update» (`merge_log_id`). ۱۲۱ `binding`، ۷۳ `explicit_text`، ۳۷ `incipit_text`. هیچ فیلدی پس از ادغام ویرایش نشده بود. `FieldSuggestion`های `reading_ids` با مقدار «نامشخص» و `resolution.origin = merge` پاک شدند (۹۶). ردیف‌های آغاز و انجام دنبال ستون رفتند: از ۱۱۰ ستون، تنها 208536 دو آغاز دارد، و آن دو پیش از ادغام هم بودند. پشتیبان (ستون‌ها با مقدار پیش و پس، و ردیف‌های پیشنهاد): `../fahares-sources/backups/step13/merge_joins_fix_before.txt`.
 - **آزمون:** `MergeComparisonTest::test_two_catalogues_describing_one_binding_or_opening_are_not_run_together_and_silence_is_no_reading`، و پیش‌فرض کاغذ در آزمون نخست `READING` شد.
 - **راه‌اندازی سرور نامه (۲۶ آذر ۱۴۰۵، با تأیید کاربر):** پشتیبان `postfix-virtual.cf.bak-20261217` و `postfix-accounts.cf.bak-20261217` (درون `/tmp/docker-mailserver`). کاربر حساب `site-inbox@fahares.net` را با رمز خودش ساخت (`setup email add`). `setup alias add` نام مستعار روی نشانیِ دارای حساب را نمی‌پذیرد، پس سطر `info@fahares.net info@fahares.net,site-inbox@fahares.net` مستقیم به فایل افزوده شد، به همان شکل `info@dawawin.ir`. تشخیص تغییر postfix را بارگذاری کرد و `postmap -q info@fahares.net texthash:/etc/postfix/virtual` هر دو نشانی را برمی‌گرداند. یک نامۀ آزمایشی از Gmail در یک گذر به هر دو صندوق رسید (`orig_to=<info@fahares.net>`). رونوشت یک `X-Spamd-Result` با `DMARC_POLICY_ALLOW(-1.00)[gmail.com,none]` داشت. `InboxLetter::parse` و `SenderCheck::passes` روی همین نامه درست کار کردند. پس از انتشار، متغیرهای `INBOX_IMAP_*` در Coolify لازم است. نامۀ آزمایشی در `site-inbox` مانده است و نخستین اجرای دستور آن را می‌خواند.
+
+### گام ۱۴.۷۰۰: صفحۀ «دادۀ باز فهارس» (مورد ۲۰۳)
+
+- **نشانی:** `Route::view('/open-data', 'pages.open-data')`، نام `open-data`؛ در `config/locales.php` جزو صفحه‌های نمایه‌شدۀ عربی، و در `SitemapController` (نقشۀ `static` هر دو زبان).
+- **داده:** `config/open-data.php` انتشار، تاریخ، DOI همۀ انتشارها و DOI همین انتشار، شمارها (از `manifest.json`) و پرونده‌ها با حجمشان را دارد. با هر انتشار ماهانه همین پرونده عوض می‌شود.
+- **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
+- **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
