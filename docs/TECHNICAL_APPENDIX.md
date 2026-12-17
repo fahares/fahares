@@ -19111,3 +19111,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `fahares:merge-moayyed-twins --data=database/data/moayyed_razavi_twins_2.json`. `fix` و `note` داده جای ثابت‌ها را می‌گیرند (در `corpus_fix` لاگ‌ها، `mergedBefore` و یادداشت نشانی پیشین) و در پشتیبان می‌مانند. `people`: `PersonMerger::merge($removed, $kept, …, ['corpus_fix' => …], keepPrintedNames: true)`؛ شخصی که دیگر نیست «done before» است. `relinks`: `ContributorRelations::set($copy, $to)` با AuditLog «corpus_update»، فقط اگر `scribe_id` نسخه هنوز `from` باشد. `ReviewedRecordLocked` در هر دو «locked» شمرده می‌شود. `--revert` به ترتیب وارونه: جابه‌جایی‌ها (`set` به شخص پیشین)، ادغام شخص‌ها (`AuditLogController::undo` روی لاگ ادغام)، رابطه‌ها، ادغام نسخه‌ها و ادغام کتابخانه.
 - **تمرین روی `fahares_prod`** (پس از بازاجرای دادۀ گام ۱۴.۶۹۵ برای هم‌سانی با production): ۷۰ ادغام، ۸ تاریخ، ۳۷ ادغام شخص، ۱ جابه‌جایی، ۰ قفل، ۰ ناپیدا. نسخه‌ها ۳۸۲٬۶۲۹ ← ۳۸۲٬۵۵۹، شخص‌ها ۶۶٬۷۹۶ ← ۶۶٬۷۵۹. `--revert` شمار نسخه‌ها، شخص‌ها، `manuscript_people`، `field_suggestions` و `entity_redirects` را به همان پیشین برگرداند.
 - **آزمون:** `MoayyedTwinsTest` (آزمون دوم: ادغام شخص، جابه‌جایی کاتب، اجرای دوباره و بازگشت).
+
+### گام ۱۴.۷۰۹: `mt:translate`
+
+- **کلاس‌های مشترک:** `MachineTranslationQueue::pending()` (گزینش، بیرون‌کشیده از `mt:export`) و `MachineTranslationWriter::write()` (نوشتن ردیف، بیرون‌کشیده از `mt:import`)؛ رفتار دو دستور پیشین همان است.
+- **`App\Support\MachineTranslation`:** رابط `Translator` و پیاده‌سازی `ClaudeTranslator` با SDK رسمی PHP (`anthropic-ai/sdk` ^1.22): `messages->create(maxTokens: 32000, model:, system:` با `cacheControl`، `outputConfig: effort low + json_schema)`. بی `thinking` و `temperature`. `stopReason` پیش از محتوا خوانده می‌شود. خطاهای ۴۰۰/۴۱۳/۴۲۲ خطای همان متن‌اند؛ هر `APIException` دیگر `TranslatorUnavailable` است و اجرا را می‌ایستاند.
+- **`TranslationCheck::faults()`:** برگردان `faults()` اسکریپت Python به PHP؛ ۱۸ نمونه در `TranslationCheckTest`.
+- **جدول `machine_translation_failures`:** `source_hash`، `locale`، `tries`، `reason`؛ `tries >= 2` یعنی کنار گذاشته. ترجمۀ ذخیره‌شده ردیف خطایش را پاک می‌کند.
+- **پیکربندی:** `services.anthropic.key` (`ANTHROPIC_API_KEY`)، `services.anthropic.mt_limit` (`MT_TRANSLATE_LIMIT`، پیش‌فرض ۲۰۰). اعلان `system.mt_backlog` (فقط مدیر، در پنل).
+- **prompt:** به `resources/mt/prompt-fa-ar.txt` رفت تا با برنامه منتشر شود؛ `scripts/dev/mt-translate` از همان‌جا می‌خواند.
+- **وارسی‌نشده:** SDK کلید را با سرآیند `Authorization: Bearer` می‌فرستد (`Client.php`)؛ پذیرش آن با فراخوان واقعی آزموده نشده است.
+- **تست:** `MachineTranslateCommandTest`، `TranslationCheckTest`.
+
+### گام ۱۴.۷۱۰: `Vocabularies::PICKS`
+
+- `PICKS = ['cities' => 'city', 'countries' => 'country']`: فهرست از مقدارهای متمایز ستون `libraries`، برچسب با `Vocab::term`. مسیر `suggestions.vocab` این دو را هم می‌پذیرد.
+- فیلد با کلید `pick` (نه `vocab`) نشان می‌خورد تا فرم داور و `create_terms` به آن دست نزنند. `desk.blade.php` آن را با `single: true` به انتخابگر می‌دهد و `prefill` واژۀ ذخیره‌شده است.
+- `vocab-picker.js`: در حالت `single` مقدار یک واژه است و گزینش تازه جای قبلی را می‌گیرد.
