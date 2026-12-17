@@ -428,7 +428,7 @@ class SuggestionController extends Controller
 
         $relation = $suggestion->relationDefinition();
         $record = $suggestion->suggestable;
-        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'remove_relation', 'text_relation'], true)) {
+        if ($relation && in_array($relation['apply'] ?? null, ['contributor_set', 'contributor_add', 'alias', 'person_role', 'record_relation', 'remove_relation', 'remove_text_relation', 'text_relation'], true)) {
             return $this->approveContributor($request, $suggestion, $relation, $record);
         }
         if ($relation && ($relation['apply'] ?? null) === 'person_period') {
@@ -968,6 +968,7 @@ class SuggestionController extends Controller
                         trim($validated['contributor_note'] ?? '') ?: null, $suggestion->id,
                     ),
                     // A wrong relation (step 14.689): the rows the reviewer ticked, all of them when the form sent none
+                    'remove_text_relation' => app(\App\Suggestions\RecordRelations::class)->removeText($record, (int) ($suggestion->payload['row_id'] ?? 0)),
                     'remove_relation' => app(\App\Suggestions\RecordRelations::class)->remove($record, $person, $validated['relation_ids'] ?? [], $suggestion->id),
                     // The other work has no record (step 14.280): the reviewer may correct its title and author
                     'text_relation' => app(\App\Suggestions\RecordRelations::class)->addText(

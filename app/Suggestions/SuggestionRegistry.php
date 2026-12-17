@@ -120,6 +120,8 @@ class SuggestionRegistry
             'person_role_removed' => ['label' => 'یکی از اشخاص مرتبط با این اثر نادرست ثبت شده است و باید حذف شود', 'target' => 'person', 'target_optional' => true, 'action' => 'حذف شخص مرتبط با اثر', 'apply' => 'person_role', 'remove' => true],
             'work_relation' => ['label' => 'این اثر با اثر دیگری رابطه دارد (شرح، حاشیه، ترجمه، تلخیص، نظم، تکمله، ردیه…)', 'target' => 'work', 'action' => 'ثبت رابطۀ دو اثر', 'apply' => 'record_relation'],
             'work_relation_removed' => ['label' => 'رابطۀ این اثر با اثر دیگری نادرست ثبت شده است و باید حذف شود', 'target' => 'work', 'action' => 'حذف رابطۀ دو اثر', 'apply' => 'remove_relation'],
+            // ...and with a work that has no record (work_text_relations), sent from that row's own button
+            'work_relation_text_removed' => ['label' => 'این رابطه با اثری بیرون از فهارس نادرست ثبت شده است و باید حذف شود', 'target' => null, 'action' => 'حذف رابطه با اثری بیرون از فهارس', 'apply' => 'remove_text_relation', 'from_row' => true],
             // The other work has no record on the site (step 14.280): its title and author are the submitted text, and
             // the relation is a row of work_text_relations. no_direct: there is no second record for the panel's tools.
             'work_relation_text' => ['label' => 'این اثر با اثری رابطه دارد که در فهارس رکوردی ندارد (شرح، حاشیه، ترجمه…)', 'target' => null, 'action' => 'ثبت رابطه با اثری بیرون از فهارس', 'apply' => 'text_relation', 'needs_text' => true, 'no_direct' => true],
@@ -389,7 +391,7 @@ class SuggestionRegistry
             // an old list of notes the page no longer shows (step 14.683)
             || (! empty($field['one_line_items']) && ! array_key_exists($field['name'], self::recordFields($record)))
             // a note of this very copy, or a new one of a type the copy can take
-            || ((isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) && ! array_key_exists($field['name'], self::recordFields($record)))
+            || ((isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of']) || isset($field['note_author_of'])) && ! array_key_exists($field['name'], self::recordFields($record)))
             // one of the copy's incipits or explicits, or one more of them (step 14.419)
             // (a field named by its text, from before the rows of step 14.544, while the text is the copy's)
             || (isset($field['quote_item']) && ! array_key_exists($field['name'], self::recordFields($record)) && ! ($field['quote_item'] !== 'new' && ! isset($field['excerpt_id']) && self::quoteItem($record, $field)))
@@ -640,6 +642,8 @@ class SuggestionRegistry
                 $fields[self::NOTE_PREFIX . $note->id] = self::noteField(self::NOTE_PREFIX . $note->id, $note);
                 // ...and so is its type (step 14.269)
                 $fields[self::NOTE_TYPE_PREFIX . $note->id] = self::noteField(self::NOTE_TYPE_PREFIX . $note->id, $note);
+                // ...and whether it is the author's (step 14.689)
+                $fields[self::NOTE_AUTHOR_PREFIX . $note->id] = self::noteField(self::NOTE_AUTHOR_PREFIX . $note->id, $note);
             }
             $provenance = ! $record->keepsSealsList() || ! $record->ownership_and_seals_list;
             if ($provenance) {
@@ -928,6 +932,9 @@ class SuggestionRegistry
     /** The type of one note, «note_type_{id}» (step 14.269) */
     public const NOTE_TYPE_PREFIX = 'note_type_';
 
+    /** Whether one note is the author's, «note_author_{id}» (step 14.689) */
+    public const NOTE_AUTHOR_PREFIX = 'note_author_';
+
     /** What the form calls a new note of a type, where «افزودن» and the type's short label do not say it */
     // @i18n
     public const NEW_NOTE_LABELS = ['acquisition' => 'افزودن ورود به کتابخانه', 'annex' => 'افزودن یادداشت افزوده‌ها', 'cataloguer' => 'افزودن یادداشت فهرست‌نگار',
@@ -966,6 +973,12 @@ class SuggestionRegistry
             // @i18n label_key
             return $note ? ['label' => 'نوع یادداشت «' . \Illuminate\Support\Str::limit($note->text, 40) . '»', 'label_key' => 'نوع یادداشت «:text»', 'label_args' => ['text' => \Illuminate\Support\Str::limit($note->text, 40)], 'input' => 'choice',
                 'options' => array_values(array_diff_key(ManuscriptNote::TYPES, $note->type === 'other' ? [] : ['other' => 1])), 'note_type_of' => $note->id, 'required' => true] : null;
+        }
+        if (str_starts_with($name, self::NOTE_AUTHOR_PREFIX)) {
+            $note ??= ctype_digit($id = substr($name, strlen(self::NOTE_AUTHOR_PREFIX))) ? ManuscriptNote::find((int) $id) : null;
+
+            // @i18n label_key
+            return $note ? ['label' => 'یادداشت «' . \Illuminate\Support\Str::limit($note->text, 40) . '» از مؤلف است', 'label_key' => 'یادداشت «:text» از مؤلف است', 'label_args' => ['text' => \Illuminate\Support\Str::limit($note->text, 40)], 'input' => 'boolean', 'note_author_of' => $note->id] : null;
         }
         if (! $note && preg_match('/^' . self::NOTE_PREFIX . '(\d+)$/', $name, $m)) {
             $note = ManuscriptNote::find((int) $m[1]);
@@ -1071,6 +1084,9 @@ class SuggestionRegistry
         }
         if (isset($field['work_excerpt_id'])) {
             return \App\Models\TextExcerpt::find($field['work_excerpt_id'])?->text;
+        }
+        if (isset($field['note_author_of'])) {
+            return ($note = ManuscriptNote::find($field['note_author_of'])) ? ($note->by_author ? 'بله' : 'خیر') : null;
         }
         if (isset($field['note_type_of'])) {
             return ManuscriptNote::TYPES[ManuscriptNote::find($field['note_type_of'])?->type] ?? null;

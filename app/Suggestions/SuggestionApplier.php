@@ -48,7 +48,7 @@ class SuggestionApplier
         }
 
         // A copy's typed note lives in its own table too
-        if (isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of'])) {
+        if (isset($field['note_id']) || isset($field['new_note_type']) || isset($field['note_type_of']) || isset($field['note_author_of'])) {
             $result = $this->applyNote($record, $field, $value);
             // the search document holds the types of the copy's notes (step 14.269)
             $record->load('notes')->searchable();
@@ -411,7 +411,7 @@ class SuggestionApplier
 
             return ['old' => ['notes' => []], 'new' => ['notes' => ['id' => $note->id, 'type' => $note->type, 'text' => $note->text]], 'resolution' => ['note_id' => $note->id]];
         }
-        $note = ManuscriptNote::find($field['note_id'] ?? $field['note_type_of']);
+        $note = ManuscriptNote::find($field['note_id'] ?? $field['note_type_of'] ?? $field['note_author_of']);
         if (! $note || (int) $note->manuscript_id !== (int) $record->getKey()) {
             throw new InvalidArgumentException('این یادداشت از این نسخه نیست.');
         }
@@ -426,6 +426,13 @@ class SuggestionApplier
             $note->update(['type' => $type, 'typed_by' => 'editor', 'also' => array_values(array_diff((array) $note->also, [$type])) ?: null]);
 
             return ['old' => ['notes' => $old], 'new' => ['notes' => ['id' => $note->id, 'type' => $type]], 'resolution' => ['note_id' => $note->id]];
+        }
+        // whether the note is the author's (step 14.689); «not the author's» drops the doubt beside it
+        if (isset($field['note_author_of'])) {
+            $by = in_array($value, ['1', 'true', 'بله'], true);
+            $note->update(['by_author' => $by] + ($by ? [] : ['by_author_hedge' => null]));
+
+            return ['old' => ['notes' => $old], 'new' => ['notes' => ['id' => $note->id, 'by_author' => $by]], 'resolution' => ['note_id' => $note->id]];
         }
         if ($value === null) {
             $note->delete();

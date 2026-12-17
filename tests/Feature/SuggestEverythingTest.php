@@ -422,4 +422,50 @@ class SuggestEverythingTest extends TestCase
         $this->rollback($person);
         $this->assertSame('اصفهان', \App\Models\PersonPeriod::find($period->id)?->place);
     }
+
+    public function test_whether_a_copys_note_is_the_authors_is_a_field(): void
+    {
+        $copy = $this->copy();
+        $note = \App\Models\ManuscriptNote::create(['manuscript_id' => $copy->id, 'position' => 1, 'type' => 'ownership', 'text' => 'تملک محمد بن علی', 'by_author' => false, 'typed_by' => 'catalogue']);
+        $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee($this->button('note_author_' . $note->id), false);
+
+        $this->suggest($copy, 'note_author_' . $note->id, 'بله')->assertOk();
+        $this->assertSame('خیر', FieldSuggestion::latest('id')->first()->current_value);
+        $this->approve($copy);
+        $this->assertTrue($note->fresh()->by_author);
+        $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee('از مؤلف');
+
+        $note->update(['by_author_hedge' => 'ظاهراً']);
+        $this->suggest($copy, 'note_author_' . $note->id, 'خیر')->assertOk();
+        $this->approve($copy, ['previous_standing' => 'superseded', 'public_note' => 'یادداشت به خط مالک است.']);
+        $this->assertFalse($note->fresh()->by_author);
+        $this->assertNull($note->fresh()->by_author_hedge);
+        $this->rollback($copy);
+        $this->assertTrue($note->fresh()->by_author);
+        $this->assertSame('ظاهراً', $note->fresh()->by_author_hedge);
+    }
+
+    public function test_a_wrong_relation_with_a_work_outside_the_catalogues_is_removed_from_its_row_and_restored(): void
+    {
+        $work = $this->work();
+        $row = \Illuminate\Support\Facades\DB::table('work_text_relations')->insertGetId(['work_id' => $work->id, 'side' => 'related', 'type' => 'commentary', 'text' => 'شرح الکافیة؛ قمولی', 'source' => 'suggestion', 'created_at' => now(), 'updated_at' => now()]);
+        $this->get(route('works.show', $work))->assertOk()->assertSee('data-remove-text-relation="' . $row . '"', false);
+
+        $send = fn (Work $of) => $this->actingAs($this->member)->postJson('/suggestions', ['type' => 'work', 'id' => $of->id, 'kind' => 'relation',
+            'field_name' => 'work_relation_text_removed', 'role_row_id' => $row, 'rationale_citation' => 'مأخذ آزمون']);
+        $send($this->work())->assertStatus(422)->assertJsonValidationErrors('role_row_id');
+        $send($work)->assertOk();
+        $s = FieldSuggestion::latest('id')->first();
+        $this->assertSame($row, $s->payload['row_id']);
+
+        $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('data-remove-text-relation', false)->assertSee('شرح الکافیة؛ قمولی');
+        $this->actingAs($this->admin)->post(route('admin.suggestions.approve', $s), ['revision_category' => 'scholarly_correction'])->assertSessionHasNoErrors();
+        $this->assertSame('approved', $s->fresh()->status);
+        $this->assertFalse(\Illuminate\Support\Facades\DB::table('work_text_relations')->where('id', $row)->exists());
+        // the history of corrections names it; the relation itself is gone
+        $this->get(route('works.show', $work))->assertOk()->assertDontSee('data-remove-text-relation="' . $row . '"', false)->assertSee('رابطه با «شرح الکافیة؛ قمولی» حذف شد.');
+
+        $this->rollback($work);
+        $this->assertSame('شرح الکافیة؛ قمولی', \Illuminate\Support\Facades\DB::table('work_text_relations')->where('id', $row)->value('text'));
+    }
 }

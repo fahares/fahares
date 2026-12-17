@@ -81,6 +81,7 @@ final class Permissions
         'person_period_fix' => 'people.edit',
         'record_relation' => 'structure.link',
         'remove_relation' => 'structure.link',
+        'remove_text_relation' => 'structure.link',
         'text_relation' => 'structure.link',
         'move' => 'structure.move',
         'relocate' => 'structure.move',

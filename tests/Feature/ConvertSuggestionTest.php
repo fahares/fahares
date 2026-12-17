@@ -187,6 +187,9 @@ class ConvertSuggestionTest extends TestCase
                     [$relTable, $relKey, $relRelated] = $type === 'work' ? ['work_relations', 'work_id', 'related_work_id'] : ['manuscript_relations', 'manuscript_id', 'related_manuscript_id'];
                     \Illuminate\Support\Facades\DB::table($relTable)->insertOrIgnore([$relKey => $this->records[$type]->id, $relRelated => $this->others[$type]->id, 'type' => $type === 'work' ? 'commentary' : 'copied_from']);
                 }
+                if (($relation['apply'] ?? null) === 'remove_text_relation') {
+                    $data['role_row_id'] = \Illuminate\Support\Facades\DB::table('work_text_relations')->insertGetId(['work_id' => $this->records[$type]->id, 'side' => 'related', 'type' => 'commentary', 'text' => 'اثر بیرونی', 'source' => 'suggestion']);
+                }
                 if (($relation['apply'] ?? null) === 'person_period_fix') {
                     $data['role_row_id'] = \App\Models\PersonPeriod::create(['person_id' => $this->records[$type]->id, 'kind' => 'residence', 'place' => 'قم'])->id;
                 }
