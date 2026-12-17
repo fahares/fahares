@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Http\Controllers\Admin\AuditLogController;
 use App\Models\AuditLog;
 use App\Models\FieldSuggestion;
 use App\Models\Library;
@@ -9,6 +10,8 @@ use App\Models\Manuscript;
 use App\Models\ManuscriptPerson;
 use App\Models\Person;
 use App\Models\Work;
+use App\Services\PersonMerger;
+use App\Suggestions\ContributorRelations;
 use App\Suggestions\LibraryMerger;
 use App\Suggestions\MergeComparison;
 use App\Suggestions\RecordMerger;
@@ -35,6 +38,12 @@ use Illuminate\Support\Facades\DB;
  *   record, and the name stays as a reading.
  * - relations: two volumes of one set (same_set).
  *
+ * The second round (step 14.708, database/data/moayyed_razavi_twins_2.json, with --data) holds the pairs judged one
+ * by one from the two catalogues' texts, and two more kinds of change, for the scribes of the merged copies:
+ * - people: one scribe under two person records, one from each catalogue; the removed record goes into the kept one
+ *   through PersonMerger, as the panel's merge (its name stays as another name of the kept one).
+ * - relinks: a copy's scribe moved from a person record that is someone else to the scribe's own record.
+ *
  * A pair with a column a reviewer decided is left alone (ReviewedLock) and listed. Without --apply it only reports.
  * Safe to run again. --revert undoes a run from its backup.
  */
@@ -54,16 +63,23 @@ class MergeMoayyedTwinsCommand extends Command
 
     private array $data = [];
 
+    private string $fix = self::FIX;
+
+    private string $note = self::NOTE;
+
     public function handle(): int
     {
         if ($file = $this->option('revert')) {
             return $this->revert($file);
         }
         $this->data = json_decode((string) file_get_contents($this->option('data') ?: database_path('data/moayyed_razavi_twins.json')), true);
+        $this->fix = $this->data['fix'] ?? self::FIX;
+        $this->note = $this->data['note'] ?? self::NOTE;
         $apply = (bool) $this->option('apply');
         $path = $this->option('backup') ?: storage_path('app/private/backups/merge-moayyed-twins-' . now()->format('Ymd_His') . '.json');
-        $backup = ['command' => $this->getName(), 'library' => null, 'merges' => [], 'relations' => []];
-        $counts = ['library merged' => 0, 'merged' => 0, 'date taken' => 0, 'related' => 0, 'done before' => 0, 'locked' => 0, 'not found' => 0];
+        $backup = ['command' => $this->getName(), 'fix' => $this->fix, 'library' => null, 'merges' => [], 'relations' => [], 'people' => [], 'relinks' => []];
+        $counts = ['library merged' => 0, 'merged' => 0, 'date taken' => 0, 'related' => 0, 'people merged' => 0, 'relinked' => 0,
+            'done before' => 0, 'locked' => 0, 'not found' => 0];
         $apply && @mkdir(dirname($path), 0775, true);
         // by reference: an arrow function would write the backup as it was when made
         $save = function () use ($apply, $path, &$backup) {
@@ -83,7 +99,7 @@ class MergeMoayyedTwinsCommand extends Command
                     DB::transaction(function () use ($from, $to, &$backup) {
                         $result = app(LibraryMerger::class)->merge($from, $to);
                         $log = AuditLog::create(['user_id' => null, 'auditable_type' => Library::class, 'auditable_id' => $to->id, 'action' => 'merge',
-                            'old_values' => $result, 'new_values' => ['target_id' => $to->id, 'added_aliases' => $result['added_aliases'], 'corpus_fix' => self::FIX]]);
+                            'old_values' => $result, 'new_values' => ['target_id' => $to->id, 'added_aliases' => $result['added_aliases'], 'corpus_fix' => $this->fix]]);
                         $backup['library'] = ['source_id' => $from->id, 'target_id' => $to->id, 'log_id' => $log->id, 'result' => $result];
                     });
                     $save();
@@ -133,7 +149,7 @@ class MergeMoayyedTwinsCommand extends Command
                     }
                     $log = AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $kept->id, 'action' => 'merge',
                         'old_values' => ['source_id' => $sourceId] + $result,
-                        'new_values' => ['target_id' => $kept->id, 'corpus_fix' => self::FIX, 'former_location' => $former,
+                        'new_values' => ['target_id' => $kept->id, 'corpus_fix' => $this->fix, 'former_location' => $former,
                             'date_reading_id' => $reading?->id, 'dropped_scribe_rows' => $droppedScribes]]);
                     $backup['merges'][] = ['source_id' => $sourceId, 'target_id' => $kept->id, 'log_id' => $log->id, 'result' => $result,
                         'former_location' => $former, 'date_reading_id' => $reading?->id, 'dropped_scribe_rows' => $droppedScribes];
@@ -175,23 +191,105 @@ class MergeMoayyedTwinsCommand extends Command
                     $id = DB::table('manuscript_relations')->insertGetId(['manuscript_id' => $from->id, 'related_manuscript_id' => $to->id, 'type' => $rel['type'],
                         'note' => isset($rel['note']) ? mb_substr($rel['note'], 0, 500) : null, 'source' => 'fankha', 'created_at' => now(), 'updated_at' => now()]);
                     AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $from->id, 'action' => 'corpus_update',
-                        'old_values' => null, 'new_values' => ['manuscript_relation' => $id, $rel['type'] => $to->id, 'corpus_fix' => self::FIX]]);
+                        'old_values' => null, 'new_values' => ['manuscript_relation' => $id, $rel['type'] => $to->id, 'corpus_fix' => $this->fix]]);
                     $backup['relations'][] = $id;
                 });
                 $save();
             }
         }
 
+        $this->mergePeople($apply, $counts, $backup, $save);
+        $this->relink($apply, $counts, $backup, $save);
+
         foreach ($counts as $kind => $n) {
             $this->line(sprintf('  %-14s %4d', $kind, $n));
         }
-        if ($apply && ($backup['library'] || $backup['merges'] || $backup['relations'])) {
+        if ($apply && ($backup['library'] || $backup['merges'] || $backup['relations'] || $backup['people'] || $backup['relinks'])) {
             $this->info("Backup: {$path}");
         } else {
             $this->info($apply ? 'Nothing to change.' : 'Dry run: nothing changed.');
         }
 
         return self::SUCCESS;
+    }
+
+    /** One scribe under two person records: the removed one goes into the kept one, as the panel's merge */
+    private function mergePeople(bool $apply, array &$counts, array &$backup, callable $save): void
+    {
+        foreach ($this->data['people'] ?? [] as $pair) {
+            $removed = Person::where('slug', $pair['removed'])->first();
+            $kept = Person::where('slug', $pair['kept'])->first();
+            $label = "{$pair['removed']} → {$pair['kept']}";
+            if (! $removed || ! $kept) {
+                $key = $kept && ! $removed ? 'done before' : 'not found';
+                $counts[$key]++;
+                $this->line("  {$key}: person {$label}");
+
+                continue;
+            }
+            $this->line("  person #{$removed->id} {$removed->name} → #{$kept->id} {$kept->name}");
+            if (! $apply) {
+                $counts['people merged']++;
+
+                continue;
+            }
+            try {
+                $log = app(PersonMerger::class)->merge($removed, $kept, null, null, ['corpus_fix' => $this->fix], true);
+            } catch (ReviewedRecordLocked $e) {
+                $counts['locked']++;
+                $this->warn("  locked: person {$label}: {$e->getMessage()}");
+
+                continue;
+            }
+            $counts['people merged']++;
+            $backup['people'][] = ['source_id' => $removed->id, 'target_id' => $kept->id, 'log_id' => $log->id];
+            $save();
+        }
+    }
+
+    /** A copy's scribe moved from a person record that is someone else to the scribe's own record */
+    private function relink(bool $apply, array &$counts, array &$backup, callable $save): void
+    {
+        foreach ($this->data['relinks'] ?? [] as $move) {
+            $copy = $this->find($move['copy']);
+            $from = Person::where('slug', $move['from'])->first();
+            $to = Person::where('slug', $move['to'])->first();
+            $label = "{$move['copy']['shelfmark']}: {$move['from']} → {$move['to']}";
+            if (! $copy || ! $from || ! $to) {
+                $counts['not found']++;
+                $this->line("  not found: relink {$label}");
+
+                continue;
+            }
+            if ((int) $copy->scribe_id !== $from->id) {
+                $key = (int) $copy->scribe_id === $to->id ? 'done before' : 'not found';
+                $counts[$key]++;
+                $this->line("  {$key}: relink {$label}");
+
+                continue;
+            }
+            $this->line("  relink #{$copy->id} {$label}");
+            if (! $apply) {
+                $counts['relinked']++;
+
+                continue;
+            }
+            try {
+                DB::transaction(function () use ($copy, $from, $to, $move, &$backup) {
+                    $change = app(ContributorRelations::class)->set($copy, $to);
+                    $log = AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $copy->id, 'action' => 'corpus_update',
+                        'old_values' => $change['old'], 'new_values' => $change['new'] + ['corpus_fix' => $this->fix, 'why' => $move['why'] ?? null]]);
+                    $backup['relinks'][] = ['copy_id' => $copy->id, 'from_id' => $from->id, 'to_id' => $to->id, 'log_id' => $log->id];
+                });
+            } catch (ReviewedRecordLocked $e) {
+                $counts['locked']++;
+                $this->warn("  locked: relink {$label}: {$e->getMessage()}");
+
+                continue;
+            }
+            $counts['relinked']++;
+            $save();
+        }
     }
 
     /** The merge's choices: the comparison's defaults, but with $takeDate the removed copy's date is taken. */
@@ -219,7 +317,7 @@ class MergeMoayyedTwinsCommand extends Command
             'range_to' => $removed->range_to,
             'folios' => $removed->folios,
             'catalog' => trim((string) $removed->catalog_citation, '[] ') ?: null,
-            'note' => self::NOTE,
+            'note' => $this->note,
         ], fn ($v) => $v !== null && $v !== '');
     }
 
@@ -268,7 +366,7 @@ class MergeMoayyedTwinsCommand extends Command
     private function mergedBefore(Manuscript $kept): bool
     {
         return AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $kept->id)->where('action', 'merge')
-            ->where('new_values->corpus_fix', self::FIX)->exists();
+            ->where('new_values->corpus_fix', $this->fix)->exists();
     }
 
     /** Undoes a run, last first */
@@ -280,6 +378,35 @@ class MergeMoayyedTwinsCommand extends Command
 
             return self::FAILURE;
         }
+        $relinked = 0;
+        foreach (array_reverse($backup['relinks'] ?? []) as $move) {
+            $copy = Manuscript::find($move['copy_id']);
+            $from = Person::find($move['from_id']);
+            if (! $copy || ! $from || (int) $copy->scribe_id !== (int) $move['to_id']) {
+                $this->warn("relink of #{$move['copy_id']}: changed since, left alone.");
+
+                continue;
+            }
+            DB::transaction(function () use ($copy, $from, $move, $backup) {
+                app(ContributorRelations::class)->set($copy, $from);
+                AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $copy->id, 'action' => 'corpus_update',
+                    'old_values' => ['scribe_id' => $move['to_id']], 'new_values' => ['scribe_id' => $from->id, 'rolled_back_log_id' => $move['log_id'],
+                        'corpus_fix' => ($backup['fix'] ?? self::FIX) . ' --revert']]);
+            });
+            $relinked++;
+        }
+        $people = 0;
+        foreach (array_reverse($backup['people'] ?? []) as $merge) {
+            $log = AuditLog::find($merge['log_id']);
+            if (! $log || Person::whereKey($merge['source_id'])->exists()) {
+                $this->warn("person {$merge['source_id']} → {$merge['target_id']}: already split.");
+
+                continue;
+            }
+            DB::transaction(fn () => app(AuditLogController::class)->undo($log, request()));
+            $people++;
+        }
+
         DB::table('manuscript_relations')->whereIn('id', $backup['relations'] ?? [])->delete();
 
         $merger = app(RecordMerger::class);
@@ -308,7 +435,7 @@ class MergeMoayyedTwinsCommand extends Command
                 $target->save();
                 AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $target->id, 'action' => 'rollback_merge',
                     'old_values' => ['rolled_back_log_id' => $merge['log_id'] ?? null, 'target_id' => $target->id],
-                    'new_values' => ['restored_manuscript_id' => $merge['source_id'], 'corpus_fix' => self::FIX . ' --revert']]);
+                    'new_values' => ['restored_manuscript_id' => $merge['source_id'], 'corpus_fix' => ($backup['fix'] ?? self::FIX) . ' --revert']]);
             });
             $done++;
         }
@@ -320,14 +447,14 @@ class MergeMoayyedTwinsCommand extends Command
                 DB::transaction(function () use ($target, $lib) {
                     app(LibraryMerger::class)->undoMerge($target, $lib['result']);
                     AuditLog::create(['user_id' => null, 'auditable_type' => Library::class, 'auditable_id' => $target->id, 'action' => 'rollback_merge',
-                        'old_values' => ['rolled_back_log_id' => $lib['log_id'] ?? null], 'new_values' => ['restored_library_id' => $lib['source_id'], 'corpus_fix' => self::FIX . ' --revert']]);
+                        'old_values' => ['rolled_back_log_id' => $lib['log_id'] ?? null], 'new_values' => ['restored_library_id' => $lib['source_id'], 'corpus_fix' => ($backup['fix'] ?? self::FIX) . ' --revert']]);
                 });
                 $library = 1;
             } else {
                 $this->warn("library #{$lib['source_id']}: already back, or the kept library is gone.");
             }
         }
-        $this->info(sprintf('Reverted %d merges, %d relations and %d library merge.', $done, count($backup['relations'] ?? []), $library));
+        $this->info(sprintf('Reverted %d merges, %d relations, %d library merge, %d person merges and %d relinks.', $done, count($backup['relations'] ?? []), $library, $people, $relinked));
 
         return self::SUCCESS;
     }
