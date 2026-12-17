@@ -19122,3 +19122,44 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
 - **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
 
+### گام ۱۴.۷۱۴: `partialStrategy`، `compoundSplit`، `tabWithEveryWord` و `RELAXED_SUGGESTION_CLOSENESS`
+- **داده (۱۴ تا ۲۶ آذر، ۱۳٬۸۲۶ جست‌وجو):**
+  - بی‌صافی ۲٬۸۲۴ جست‌وجو بود: ۴.۱٪ بی‌نتیجه و ۱۵٪ سست‌شده.
+  - کلیک: سست‌شده‌ها ۱۱٪، پاسخ‌های کامل ۳۰٪. از سست‌شده‌ها `partial` ۳۷۳ بار با ۱۱٪ کلیک، و `quotes` ۴۳ بار با ۷٪.
+- **[SearchController::partialStrategy](../app/Http/Controllers/SearchController.php):**
+  - برای هر دو `matchingStrategy` (`frequency` و `last`) با `limit: 1` و `showRankingScore` یک جست‌وجو می‌فرستد.
+  - `last` فقط وقتی برگزیده می‌شود که `_rankingScore` نتیجۀ اولش بیش از `LAST_WORDS_MARGIN = 0.05` بیشتر باشد.
+  - روی موتور محلی:
+
+    | جست‌وجو | `last` | `frequency` |
+    |---|---|---|
+    | «امین الدین بلیانی» | ۹۱۵ | ۱۷ |
+    | «رساله دلگشا عبید زاکانی» | ۱۸٬۷۸۳ | ۵۹ |
+    | «محمد بن علیشاه خوراسگانی» | ۳۹٬۱۰۱ | ۱۰۴ |
+- **[SearchController::compoundSplit](../app/Http/Controllers/SearchController.php):** میان `unglued` و `FILLER_WORDS` در `relaxation` اجرا می‌شود. همۀ شمارش‌ها `multiSearch`ِ عبارت دقیق‌اند، بی `attributesToSearchOn` (همۀ فیلدهای نمایه) و با صافی زبانه. حداکثر ۳ درخواست به موتور می‌فرستد.
+  - **نامزدها:** حداکثر ۳ واژۀ ۵ تا ۲۴ حرفی.
+  - **جای جدا کردن:** هر بخش دست‌کم ۳ حرف دارد، یا بخش دوم با «ال» آغاز می‌شود و ۴ حرف یا بیشتر دارد.
+  - **لایۀ ۱:** `"چپ راست"` پذیرفته می‌شود اگر بیش از `"واژه"` در نمایه آمده باشد، و پرشمارترینِ آن‌ها برگزیده می‌شود.
+  - **لایۀ ۲:** فقط برای واژه‌ای که هیچ‌جا نیامده. جداسازی‌ای برگزیده می‌شود که کمترینِ `"چپ"` و `"راست"` در آن بیشترین باشد، به شرط آن‌که دست‌کم ۲ باشد.
+  - **خطا:** خطای این بخش، relaxation را نمی‌شکند.
+  - **شبیه‌سازی روی ۸۶ تکواژۀ بی‌نتیجه:** با عبارت دقیق، ۱۸ تا درست جدا شدند و هیچ جداسازی نادرستی نبود. بی عبارت دقیق خطا فراوان است؛ مثلاً «دینام یک» ۱۶۸ نتیجه می‌آورد.
+- **[SearchController::tabWithEveryWord](../app/Http/Controllers/SearchController.php):**
+  - وقتی جست‌وجو صفر است و `canRelax` برقرار است، پیش از `relaxation`، `tabCounts` را با `all` حساب می‌کند. نخستین زبانۀ `TAB_FALLBACK` که شمار دارد برگزیده می‌شود و درخواست به آن redirect می‌شود.
+  - redirect فقط برای صفحۀ ۱ و غیر خروجی است، و پارامتر `from` را با خود می‌برد.
+  - با `from`، redirect دوباره‌ای نیست. `logSearch` در این حالت `relaxed = tab` می‌گیرد و صفحه `data-from-tab` دارد.
+- **`RELAXED_SUGGESTION_CLOSENESS = 90`:** برای «آیا منظور شما» کنار نتیجه‌های سست‌شده به کار می‌رود.
+
+  | جفت | شباهت |
+  |---|---|
+  | «تحفه الزهرا» و «تحفه الزایر» | ۸۱.۸ |
+  | «ایها الوالد» و «ایها الولد» | ۹۵.۲ |
+  | «حیاه القلوب» و «حیاه الفواد» | ۷۲.۷ |
+- **رابط:**
+  - `SearchLog::RELAXED` برچسب `tab` گرفت، و برچسب `split` به «واژۀ چسبیده، «و» یا عدد جدا شد» تغییر کرد.
+  - چهار رشتۀ عربی به `lang/ar.json` افزوده شد.
+  - بنر `partial` در [search.blade.php](../resources/views/search.blade.php) جداسازی را هم نشان می‌دهد («واژه‌ها چنین جدا خوانده شدند»).
+- **آزمون:** `SearchRelaxationTest`:
+  - `test_the_rare_word_is_kept_unless_the_last_words_dropped_match_clearly_better`
+  - `test_a_glued_word_is_split_where_the_index_holds_its_parts`
+  - `test_a_search_with_no_match_in_its_tab_opens_the_tab_that_has_every_word`
+  - آزمون ترتیب گام‌ها برای `frequency` به‌روز شد.
