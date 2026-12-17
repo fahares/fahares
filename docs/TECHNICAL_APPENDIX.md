@@ -19016,3 +19016,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`works/show`:** برچسب «مرتب‌شده بر اساس» فقط وقتی دیده می‌شود که ترتیب جز تاریخ صعودی باشد. `sequence` برچسب «ردیف» گرفت.
 - **اجرای production:** `scripts/dev/prod-run suggestions-review -- 'cd /app && php artisan fahares:estimate-dates --apply'` (۲۵۱٬۸۰۲ تخمین، ۱۰٬۹۴۱ ناسازگاری). ردیف ترکیب اثر 31416 از `449–471` (`to_evidence` نسخۀ 150705) به `449–534` رسید. `reviewed-drift` تنها اثر 25904 را نشان داد که پیش‌تر هم بود.
 - **آزمون:** `WorkCopyFiltersTest::test_the_copies_stand_oldest_first_unless_another_order_is_picked`.
+### گام ۱۴.۷۰۰: صفحۀ «دادۀ باز فهارس» (مورد ۲۰۳)
+
+- **نشانی:** `Route::view('/open-data', 'pages.open-data')`، نام `open-data`؛ در `config/locales.php` جزو صفحه‌های نمایه‌شدۀ عربی، و در `SitemapController` (نقشۀ `static` هر دو زبان).
+- **داده:** `config/open-data.php` انتشار، تاریخ، DOI همۀ انتشارها و DOI همین انتشار، شمارها (از `manifest.json`) و پرونده‌ها با حجمشان را دارد. با هر انتشار ماهانه همین پرونده عوض می‌شود.
+- **قالب:** `resources/views/pages/open-data.blade.php`؛ همۀ جمله‌ها با `__()` و شمارها با `Num::num`، شمارۀ انتشار با `dir="ltr"`. پیوند در پانویس `layouts/app` و زیر صفحۀ `about` در `pages/show`.
+- **آزمون:** `OpenDataPageTest` (پیوند انتشار، هر دو DOI، پرونده‌ها و پانویس؛ پیوند صفحۀ «درباره ما» و نقشۀ سایت).
