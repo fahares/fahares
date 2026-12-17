@@ -493,8 +493,8 @@ class Contributions
             $library = ($s->relationDefinition()['column'] ?? '') === 'library_id';
 
             return self::sentence(match (true) {
-                (bool) $item['after'] => $library ? __('کتابخانۀ منبع «:to» شد.') : __('این منبع چاپی از «:to» ثبت شد.'),
-                default => $library ? __('منبع از کتابخانۀ «:from» جدا شد.') : __('این منبع دیگر چاپی از «:from» نیست.'),
+                (bool) $item['after'] => $library ? __('کتابخانۀ منبع «:to» شد.') : __('این منبع یکی از چاپ‌های «:to» ثبت شد.'),
+                default => $library ? __('منبع از کتابخانۀ «:from» جدا شد.') : __('این منبع دیگر از چاپ‌های «:from» نیست.'),
             }, ['to' => $item['after'] ? $quote($item['after']) : '', 'from' => $item['before'] ? $quote($item['before']) : '']);
         }
         if ($apply === 'remove_relation') {

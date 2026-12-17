@@ -573,7 +573,7 @@ class SuggestEverythingTest extends TestCase
         $this->assertSame($original->id, $source->fresh()->edition_of_id);
         $this->get(route('sources.show', $source->code))->assertSee('چاپ نخست آزمون');
         // the source page has no history of its own; the sentence is made all the same
-        $this->assertStringContainsString('این منبع چاپی از «', json_encode(\App\Suggestions\Contributions::forRecord($source->fresh()), JSON_UNESCAPED_UNICODE));
+        $this->assertStringContainsString('این منبع یکی از چاپ‌های «', json_encode(\App\Suggestions\Contributions::forRecord($source->fresh()), JSON_UNESCAPED_UNICODE));
 
         // with no source picked, the link is emptied
         $send('edition_of_is', null)->assertOk();

@@ -101,7 +101,7 @@
             @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">
-                {{ $slColumn === 'library_id' ? 'کتابخانۀ منبع' : 'منبعی که این منبع چاپی از آن است' }}:
+                {{ $slColumn === 'library_id' ? 'کتابخانۀ منبع' : 'منبعی که این منبع یکی از چاپ‌های آن است' }}:
                 اکنون <b>{{ $slNow ? ($slNow->name ?? $slNow->title) : 'ثبت نشده' }}</b>،
                 پس از تأیید <b>{{ $relationTarget ? ($relationTarget->name ?? $relationTarget->title) : 'خالی' }}</b>.
                 این تغییر از «گزارش ممیزی» بازگرداندنی است.

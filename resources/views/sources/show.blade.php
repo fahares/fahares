@@ -92,7 +92,7 @@
             @else
                 <p class="text-xs text-muted" x-show="$store.suggest.on" x-cloak><button type="button" x-show="$store.suggest.on" x-cloak data-source-link="edition_of_is"
                     @click="$dispatch('suggest-field', { general: true, relation: 'edition_of_is' })"
-                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('این منبع چاپی از منبع دیگری است؟') }}</button></p>
+                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('این منبع یکی از چاپ‌های منبع دیگری است؟') }}</button></p>
             @endif
             <div class="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-1 mt-2 text-sm text-muted" data-source-counts>
                 @if($counts['manuscripts'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['manuscripts']) }}</span> {{ __('نسخه') }}</span>@endif
