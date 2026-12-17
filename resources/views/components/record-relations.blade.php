@@ -91,6 +91,10 @@
                                     @if($item['note'] ?? null)<span class="text-[11px] text-muted"> ({{ $item['note'] }})</span>@endif
                                     <span class="text-[11px] text-muted whitespace-nowrap"> {{ __('· بی پیوند به رکورد اثر') }}</span>
                                     @if($item['manual'] ?? false)
+                                        {{-- a wrong one: its removal is suggested from the row (step 14.689) --}}
+                                        <button type="button" x-show="$store.suggest.on" x-cloak data-remove-text-relation="{{ $item['id'] }}"
+                                            @click="$dispatch('suggest-field', @js(['general' => true, 'relation' => 'work_relation_text_removed', 'roleRowId' => $item['id']]))"
+                                            class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد حذف') }}</button>
                                         @can('structure.link')
                                             <form method="POST" action="{{ route('admin.work-text-relations.destroy', $item['id']) }}" class="inline" onsubmit="return confirm('{{ __('این رابطه برداشته شود؟') }}')">
                                                 @csrf @method('DELETE')

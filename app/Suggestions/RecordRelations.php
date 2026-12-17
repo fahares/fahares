@@ -291,6 +291,18 @@ class RecordRelations
             'created_at' => now(), 'updated_at' => now()]);
     }
 
+    /** Removes one of a work's relations with a work that has no record (a wrong one, step 14.689); the rollback brings it back. */
+    public function removeText(Work $work, int $id): array
+    {
+        $row = DB::table('work_text_relations')->where('id', $id)->where('work_id', $work->id)->where('source', 'suggestion')->first();
+        if (! $row) {
+            throw new InvalidArgumentException('این رابطه دیگر در این اثر نیست.');
+        }
+        DB::table('work_text_relations')->where('id', $row->id)->delete();
+
+        return ['old' => ['removed_text_relation' => (array) $row], 'new' => ['text_relation' => null], 'resolution' => ['removed' => true, 'text' => $row->text]];
+    }
+
     /**
      * Adds a work's relation with a work the site has no record of (work_text_relations, step 14.280): "{work} is a
      * {type} of {text}", or with an option starting with "~" the other way round.

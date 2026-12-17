@@ -503,6 +503,13 @@ class AuditLogController extends Controller
         if ($addedEntry = $log->new_values['added_source_entry'] ?? null) {
             \App\Models\SourceEntry::whereKey($addedEntry)->delete();
         }
+        // a column of a source's volume or of a volume's part (step 14.689)
+        if ($child = $old['source_child'] ?? null) {
+            unset($old['source_child']);
+            if (in_array($child['class'], [\App\Models\SourceVolume::class, \App\Models\CatalogVolumePart::class], true)) {
+                $child['class']::whereKey($child['id'])->update(is_array($child['value']) ? $child['value'] : [$child['column'] => $child['value']]);
+            }
+        }
         // a work's numbered incipit or explicit (step 14.689) is a row of its own: its text goes back there
         if ($excerpt = $old['work_excerpt'] ?? null) {
             unset($old['work_excerpt']);
@@ -652,7 +659,8 @@ class AuditLogController extends Controller
             \App\Suggestions\ManuscriptLocation::recountLibraries([$previousLibrary, $old['library_id']]);
         }
         // A renamed library: the copies of its name on manuscripts follow
-        if ($target instanceof \App\Models\Library && array_key_exists('name', $old)) {
+        // ...and so does its city (step 14.689)
+        if ($target instanceof \App\Models\Library && (array_key_exists('name', $old) || array_key_exists('city', $old))) {
             $target->syncManuscriptCopies();
         }
         if ($createdLibrary = \App\Models\Library::find($log->new_values['created_library_id'] ?? 0)) {

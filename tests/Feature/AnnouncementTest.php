@@ -277,6 +277,28 @@ class AnnouncementTest extends TestCase
         $this->assertSame('نسخه‌های Fihrist و [<b>بد</b>](javascript:alert(1)) افزوده شد.', (new \App\Notifications\AnnouncementNotice($notice))->text);
     }
 
+    public function test_telegram_marks_make_bold_italic_struck_and_code_text()
+    {
+        $T = \App\Support\AnnouncementTelegram::class;
+        $own = "**✍️ عنوان پیام**\n\nمتن __کج__، ~~خط‌خورده~~ و `کد`؛ [**Fihrist**](https://www.fihrist.org.uk/a__b**c) و @fahares_net و 2 ** 3 و **<i>نه</i>**";
+        $notice = $this->running(['body' => $own, 'telegram' => true, 'telegram_text' => $own]);
+
+        // Telegram: the marks become its own tags; a mark inside an address, a lone mark and a mark beside a space stay
+        $this->assertStringStartsWith(
+            "<b>✍️ عنوان پیام</b>\n\nمتن <i>کج</i>، <s>خط‌خورده</s> و <code>کد</code>؛ <a href=\"https://www.fihrist.org.uk/a__b**c\"><b>Fihrist</b></a> و @fahares_net و 2 ** 3 و <b>&lt;i&gt;نه&lt;/i&gt;</b>",
+            $T::for($notice),
+        );
+        // and counts the words alone
+        $this->assertSame($T::length($T::compose(null, null, \App\Support\AnnouncementText::plain($own), null, null)), $T::length($T::compose(null, null, $own, null, null)));
+
+        // The site draws the same marks
+        $this->assertStringContainsString('<b>✍️ عنوان پیام</b>', $notice->payload()['body_html']);
+        $this->assertStringContainsString('<i>کج</i>', $notice->payload()['body_html']);
+
+        // Mail and the notifications list keep the words without the marks
+        $this->assertStringStartsWith("✍️ عنوان پیام\n\nمتن کج، خط‌خورده و کد؛ Fihrist و @fahares_net و 2 ** 3 و <i>نه</i>", (new \App\Notifications\AnnouncementNotice($notice))->text);
+    }
+
     public function test_first_run_puts_the_notice_into_members_notifications_once()
     {
         $form = ['title' => 'فهرست تازه افزوده شد', 'body' => "هزار نسخه.\nدر جست‌وجو هست.", 'link_url' => '/libraries', 'style' => 'card', 'audience' => 'all', 'days' => 10];

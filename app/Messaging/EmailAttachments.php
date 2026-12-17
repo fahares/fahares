@@ -74,11 +74,8 @@ class EmailAttachments
                     $skip('fetch');
                 } elseif (strlen($bytes) > $maxBytes) {
                     $skip('size', strlen($bytes));
-                } elseif ($pdf && str_contains(substr($bytes, 0, 1024), '%PDF-')) {
-                    // a PDF by its header, as a reader looks for it; served as a download, never inline
-                    $pictures[] = ['filename' => $name ?: 'file.pdf', 'content_type' => 'application/pdf', 'extension' => 'pdf', 'bytes' => $bytes];
-                } elseif (! $pdf && ($info = @getimagesizefromstring($bytes)) && isset(self::TYPES[$info[2]])) {
-                    $pictures[] = ['filename' => $name ?: 'image.' . self::TYPES[$info[2]], 'content_type' => image_type_to_mime_type($info[2]), 'extension' => self::TYPES[$info[2]], 'bytes' => $bytes];
+                } elseif ($kept = self::take($name, $pdf, $bytes)) {
+                    $pictures[] = $kept;
                 } else {
                     $skip('type', strlen($bytes));
                 }
@@ -86,6 +83,55 @@ class EmailAttachments
         }
 
         return $pictures;
+    }
+
+    /**
+     * The same choice for the attachments of a letter already in hand, each [filename, content_type, bytes] (a letter
+     * read from the site's mailbox, step 14.697). $skipped takes the rest, as download() gives them.
+     *
+     * @param  list<array{filename: string, content_type: string, bytes: string}>  $files
+     * @return list<array{filename: string, content_type: string, extension: string, bytes: string}>
+     */
+    public static function fromFiles(array $files, array &$skipped = []): array
+    {
+        $skipped = [];
+        $max = (int) config('notifications.inbound.max_attachments', 12);
+        $maxBytes = (int) config('notifications.inbound.max_attachment_bytes', 10 * 1024 * 1024);
+        $pictures = [];
+        foreach ($files as $file) {
+            $type = strtolower(trim((string) $file['content_type']));
+            $name = Str::limit(trim((string) $file['filename']), 190, '');
+            $bytes = (string) $file['bytes'];
+            $pdf = $type === 'application/pdf';
+            $reason = match (true) {
+                ! $pdf && ! str_starts_with($type, 'image/') => 'type',
+                strlen($bytes) > $maxBytes => 'size',
+                count($pictures) >= $max => 'count',
+                default => null,
+            };
+            if ($reason === null && ($kept = self::take($name, $pdf, $bytes))) {
+                $pictures[] = $kept;
+
+                continue;
+            }
+            $skipped[] = ['filename' => $name, 'content_type' => $type, 'size' => strlen($bytes), 'reason' => $reason ?? 'type'];
+        }
+
+        return $pictures;
+    }
+
+    /** A PDF or a picture by its bytes, ready to keep; null when the bytes are neither */
+    private static function take(string $name, bool $pdf, string $bytes): ?array
+    {
+        if ($pdf && str_contains(substr($bytes, 0, 1024), '%PDF-')) {
+            // a PDF by its header, as a reader looks for it; served as a download, never inline
+            return ['filename' => $name ?: 'file.pdf', 'content_type' => 'application/pdf', 'extension' => 'pdf', 'bytes' => $bytes];
+        }
+        if (! $pdf && ($info = @getimagesizefromstring($bytes)) && isset(self::TYPES[$info[2]])) {
+            return ['filename' => $name ?: 'image.' . self::TYPES[$info[2]], 'content_type' => image_type_to_mime_type($info[2]), 'extension' => self::TYPES[$info[2]], 'bytes' => $bytes];
+        }
+
+        return null;
     }
 
     /**

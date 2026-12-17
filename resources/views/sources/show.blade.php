@@ -9,14 +9,14 @@
     $about = array_filter([$source->compiler, $source->publisher, $source->edition_label]);
     // «سید احمد حسینی اشکوری؛ زیر نظر سید محمود مرعشی», each name linking the cataloger
     $catalogers = function ($volume) {
-        $link = fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->display_name ?? $c->name) . '</a>';
+        $link = fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->tr('name')) . '</a>';
         $by = $volume->catalogers->where('pivot.role', '!=', 'supervisor')->map($link)->implode('، ');
         $over = $volume->catalogers->where('pivot.role', 'supervisor')->map($link)->implode('، ');
 
         return new \Illuminate\Support\HtmlString(implode('؛ ', array_filter([$by, $over ? __('زیر نظر :names', ['names' => $over]) : null])));
     };
     // the people of a volume with parts, all its editors (step 13.150)
-    $editors = fn ($volume) => new \Illuminate\Support\HtmlString($volume->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->display_name ?? $c->name) . '</a>')->implode('، '));
+    $editors = fn ($volume) => new \Illuminate\Support\HtmlString($volume->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->tr('name')) . '</a>')->implode('، '));
 @endphp
 
 @section('title', __(':title | منابع و مراجع فهارس', ['title' => $source->title]))
@@ -49,7 +49,7 @@
                     <span class="inline-flex items-center gap-1" @unless($value) x-show="$store.suggest.on" x-cloak @endunless>
                         {{-- the maker a cataloger, their page (step 14.478, item 41) --}}
                         @if($value && $field === 'compiler' && $source->catalogers->isNotEmpty())
-                            @if($source->catalogers->count() === 1)<a href="{{ route('catalogers.show', $source->catalogers->first()) }}" class="text-ink hover:text-cinnabar" data-source-cataloger>{{ Num::digits($value) }}</a>@else{!! $source->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar" data-source-cataloger>' . e($c->display_name ?? $c->name) . '</a>')->implode('، ') !!}@endif
+                            @if($source->catalogers->count() === 1)<a href="{{ route('catalogers.show', $source->catalogers->first()) }}" class="text-ink hover:text-cinnabar" data-source-cataloger>{{ trim($value) === $source->catalogers->first()->name ? $source->catalogers->first()->tr('name') : Num::digits($value) }}</a>@else{!! $source->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar" data-source-cataloger>' . e($c->tr('name')) . '</a>')->implode('، ') !!}@endif
                         @elseif($value){{ Num::digits($value) }}@else<span class="text-muted/70">{{ __(':label: ثبت نشده', ['label' => $label]) }}</span>@endif
                         <x-suggest.field :name="$field" />
                     </span>
@@ -64,16 +64,35 @@
                     <x-suggest.field name="short_name" />
                 </span>
             </p>
+            {{-- its library and the source it is a printing of take a suggestion from their line (step 14.689) --}}
             @if($source->library)
-                <p class="text-sm"><a href="{{ route('libraries.show', $source->library) }}" class="text-cinnabar hover:underline">{{ $source->library->display_name }}</a></p>
+                <p class="text-sm"><a href="{{ route('libraries.show', $source->library) }}" class="text-cinnabar hover:underline">{{ $source->library->display_name }}</a>
+                    <button type="button" x-show="$store.suggest.on" x-cloak data-source-link="library_is"
+                    @click="$dispatch('suggest-field', { general: true, relation: 'library_is' })"
+                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد اصلاح کتابخانه') }}</button></p>
+            @else
+                <p class="text-sm text-muted" x-show="$store.suggest.on" x-cloak>{{ __(':label: ثبت نشده', ['label' => __('کتابخانه')]) }}
+                    <button type="button" x-show="$store.suggest.on" x-cloak data-source-link="library_is"
+                    @click="$dispatch('suggest-field', { general: true, relation: 'library_is' })"
+                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد کتابخانه') }}</button></p>
             @endif
             {{-- its website, such as an online catalogue's (step 14.644) --}}
-            <x-external-links :record="$source" class="md:justify-start" />
+            <x-external-links :record="$source" suggest class="md:justify-start" />
             {{-- a printed catalogue tied to an unprinted one is another book, not a printing of it (step 14.240) --}}
             @if($source->editionOf?->isUnpublished())
-                <p class="text-xs text-muted" data-source-unprinted>{{ __('فهرست چاپی این کتابخانه. شمارۀ جلد و صفحۀ آن با فهرست چاپ‌نشده یکی نیست:') }} <a href="{{ route('sources.show', $source->editionOf->code) }}" class="text-cinnabar hover:underline">{{ $source->editionOf->title }}</a></p>
+                <p class="text-xs text-muted" data-source-unprinted>{{ __('فهرست چاپی این کتابخانه. شمارۀ جلد و صفحۀ آن با فهرست چاپ‌نشده یکی نیست:') }} <a href="{{ route('sources.show', $source->editionOf->code) }}" class="text-cinnabar hover:underline">{{ $source->editionOf->title }}</a>
+                    <button type="button" x-show="$store.suggest.on" x-cloak data-source-link="edition_of_is"
+                    @click="$dispatch('suggest-field', { general: true, relation: 'edition_of_is' })"
+                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد اصلاح') }}</button></p>
             @elseif($source->editionOf)
-                <p class="text-xs text-muted">{!! __('چاپی از :source', ['source' => '<a href="' . e(route('sources.show', $source->editionOf->code)) . '" class="text-cinnabar hover:underline">' . e($source->editionOf->title) . '</a>']) !!}</p>
+                <p class="text-xs text-muted">{!! __('چاپی از :source', ['source' => '<a href="' . e(route('sources.show', $source->editionOf->code)) . '" class="text-cinnabar hover:underline">' . e($source->editionOf->title) . '</a>']) !!}
+                    <button type="button" x-show="$store.suggest.on" x-cloak data-source-link="edition_of_is"
+                    @click="$dispatch('suggest-field', { general: true, relation: 'edition_of_is' })"
+                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('پیشنهاد اصلاح') }}</button></p>
+            @else
+                <p class="text-xs text-muted" x-show="$store.suggest.on" x-cloak><button type="button" x-show="$store.suggest.on" x-cloak data-source-link="edition_of_is"
+                    @click="$dispatch('suggest-field', { general: true, relation: 'edition_of_is' })"
+                    class="ms-1 text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('این منبع یکی از چاپ‌های منبع دیگری است؟') }}</button></p>
             @endif
             <div class="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-1 mt-2 text-sm text-muted" data-source-counts>
                 @if($counts['manuscripts'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['manuscripts']) }}</span> {{ __('نسخه') }}</span>@endif
@@ -138,8 +157,9 @@
                 @foreach($singleParts as $part)
                     <li class="py-2" data-volume-part>
                         <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
-                        @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif
-                        @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }}@endif
+                        <x-suggest.field :name="'part_' . $part->id . '_title'" />
+                        @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif <x-suggest.field :name="'part_' . $part->id . '_pages'" x-show="$store.suggest.on" x-cloak />
+                        @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }} <x-suggest.cataloger :part="$part->id" class="ms-1" />@else<x-suggest.cataloger :part="$part->id" class="ms-1" x-show="$store.suggest.on" x-cloak />@endif
                         @if($part->manuscripts_count)· {{ Num::num($part->manuscripts_count) }} {{ __('نسخه') }}@endif
                     </li>
                 @endforeach
@@ -165,10 +185,11 @@
                 <li id="v{{ $v->volume_number }}" class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 scroll-mt-24 target:bg-paper" data-volume="{{ $v->volume_number }}">
                     <span class="w-12 shrink-0 font-naskh text-lg font-bold text-ink">{{ Num::digits(__('ج') . ' ' . $v->volume_number) }}</span>
                     <span class="flex-1 min-w-40 text-xs text-muted">
-                        @if($v->title && $v->title !== $source->title){{ Num::digits($v->title) }} · @endif
+                        {{-- the volume's title and year, each with its field (step 14.689); a missing one in the suggestion mode --}}
+                        @if($v->title && $v->title !== $source->title){{ Num::digits($v->title) }} <x-suggest.field :name="'volume_' . $v->id . '_title'" /> · @else<x-suggest.field :name="'volume_' . $v->id . '_title'" x-show="$store.suggest.on" x-cloak />@endif
                         @if($row['manuscripts'])<a href="{{ route('search', ['type' => 'manuscripts', 'source_volume_id' => $v->id]) }}" class="text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar" data-volume-manuscripts>{{ Num::num($row['manuscripts']) }} {{ __('نسخه') }}</a> · @endif
                         @if($row['pages']){{ Num::num($row['pages']) }} {{ __('صفحۀ متن') }} @elseif($row['items']){{ Num::num($row['items']) }} {{ __('مدخل') }} @endif
-                        @if($v->publication_year)· {{ Num::digits($v->publication_year) }}@endif
+                        @if($v->publication_year)· {{ Num::digits($v->publication_year) }} <x-suggest.field :name="'volume_' . $v->id . '_year'" />@else<x-suggest.field :name="'volume_' . $v->id . '_year'" x-show="$store.suggest.on" x-cloak />@endif
                         @if($parts->isNotEmpty())
                             {{-- a volume of several libraries' catalogues: its own people are its editors, each part has its own (step 13.150) --}}
                             @if($v->catalogers->isNotEmpty())<span class="block mt-0.5" data-volume-catalogers>{!! __('زیر نظر :names', ['names' => $editors($v)]) !!} <x-suggest.cataloger :volume="$v->id" class="ms-1" /></span>@endif
@@ -184,8 +205,9 @@
                             @foreach($parts as $part)
                                 <li data-volume-part>
                                     <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
-                                    @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif
-                                    @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }}@endif
+                                    <x-suggest.field :name="'part_' . $part->id . '_title'" />
+                                    @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif <x-suggest.field :name="'part_' . $part->id . '_pages'" x-show="$store.suggest.on" x-cloak />
+                                    @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }} <x-suggest.cataloger :part="$part->id" class="ms-1" />@else<x-suggest.cataloger :part="$part->id" class="ms-1" x-show="$store.suggest.on" x-cloak />@endif
                                     @if($part->manuscripts_count)· {{ Num::num($part->manuscripts_count) }} {{ __('نسخه') }}@endif
                                 </li>
                             @endforeach

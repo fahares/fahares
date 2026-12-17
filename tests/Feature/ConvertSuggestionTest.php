@@ -65,7 +65,11 @@ class ConvertSuggestionTest extends TestCase
         // A source's own page takes field suggestions and notes, with no relations (step 14.52)
         $this->records = ['manuscript' => $manuscript, 'work' => $work, 'person' => $person, 'library' => $library, 'source' => $source];
         $this->cataloger = \App\Models\Cataloger::create(['name' => 'فهرست‌نگار تبدیل', 'slug' => 'cv-cat-' . uniqid()]);
-        $this->others = ['manuscript' => $otherManuscript, 'work' => $otherWork, 'person' => $otherPerson, 'library' => $otherLibrary];
+        // ...and so do a subject's and a cataloger's page (step 14.689)
+        $this->records['subject'] = \App\Models\Subject::create(['name' => 'موضوع تبدیل', 'slug' => 'cv-s-' . uniqid()]);
+        $this->records['cataloger'] = $this->cataloger;
+        $this->others = ['manuscript' => $otherManuscript, 'work' => $otherWork, 'person' => $otherPerson, 'library' => $otherLibrary,
+            'source' => Source::create(['code' => 'cv-other-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست دیگر تبدیل'])];
     }
 
     /** A misfiled note on the record, the suggestion the reviewer converts */
@@ -186,6 +190,9 @@ class ConvertSuggestionTest extends TestCase
                 if (($relation['apply'] ?? null) === 'remove_relation') {
                     [$relTable, $relKey, $relRelated] = $type === 'work' ? ['work_relations', 'work_id', 'related_work_id'] : ['manuscript_relations', 'manuscript_id', 'related_manuscript_id'];
                     \Illuminate\Support\Facades\DB::table($relTable)->insertOrIgnore([$relKey => $this->records[$type]->id, $relRelated => $this->others[$type]->id, 'type' => $type === 'work' ? 'commentary' : 'copied_from']);
+                }
+                if (($relation['apply'] ?? null) === 'remove_text_relation') {
+                    $data['role_row_id'] = \Illuminate\Support\Facades\DB::table('work_text_relations')->insertGetId(['work_id' => $this->records[$type]->id, 'side' => 'related', 'type' => 'commentary', 'text' => 'اثر بیرونی', 'source' => 'suggestion']);
                 }
                 if (($relation['apply'] ?? null) === 'person_period_fix') {
                     $data['role_row_id'] = \App\Models\PersonPeriod::create(['person_id' => $this->records[$type]->id, 'kind' => 'residence', 'place' => 'قم'])->id;

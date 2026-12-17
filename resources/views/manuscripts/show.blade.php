@@ -349,15 +349,15 @@
                         </span>
                         <span class="min-w-0">
                             <span class="block text-xs text-muted">{{ __('فهرست‌نگار') }}</span>
-                            <span class="block text-sm font-bold text-ink group-hover:text-cinnabar transition">{{ $cataloger->display_name }}</span>
+                            <span class="block text-sm font-bold text-ink group-hover:text-cinnabar transition">{{ $cataloger->tr('name') }}</span>
                             @if($cataloger->life_years_text)
                                 <span class="block text-[11px] text-muted">{{ Num::digits($cataloger->life_years_text) }}</span>
                             @endif
                             @if($part)
-                                @if($coauthors->isNotEmpty())<span class="block text-[11px] text-muted" data-cataloger-coauthors>{{ __('با :names', ['names' => $coauthors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ')]) }}</span>@endif
-                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->title), 'part' => Num::digits($part->title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ')]) : '' }}</span>
+                                @if($coauthors->isNotEmpty())<span class="block text-[11px] text-muted" data-cataloger-coauthors>{{ __('با :names', ['names' => $coauthors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>@endif
+                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->title), 'part' => Num::digits($part->title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) : '' }}</span>
                             @elseif($supervisors?->isNotEmpty())
-                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->title), 'names' => $supervisors->map(fn ($c) => $c->display_name ?? $c->name)->implode('، ')]) }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->title), 'names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>
                             @endif
                         </span>
                     </a>
@@ -645,14 +645,14 @@
                                                                 @endphp
                                 @if($nt)
                                     <span class="min-w-0">
-                                        <span class="text-ink whitespace-pre-line" data-translation="{{ $nt->origin }}">{{ Num::digits($nt->value) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                        <span class="text-ink whitespace-pre-line" data-translation="{{ $nt->origin }}">{{ Num::digits($nt->value) }}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /> <button type="button" x-show="$store.suggest.on" x-cloak data-suggest-field="note_author_{{ $note->id }}" @click="$dispatch('suggest-field', { field: 'note_author_{{ $note->id }}' })" class="text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('از مؤلف؟') }}</button></span>
                                         <details class="mt-1" data-translation-source>
                                             <summary class="cursor-pointer text-xs text-muted hover:text-ink">{{ __('متن اصلی به فارسی') }}</summary>
                                             <span class="block mt-1 text-ink whitespace-pre-line"@datalang($note->lang ?: $dataLang)>{!! $note->typed_by === 'catalogue' ? \App\Support\CatalogueNoteText::html($note->text, false) : e(Num::digits($note->text)) !!}</span>
                                         </details>
                                     </span>
                                 @else
-                                    <span class="text-ink whitespace-pre-line"{!! \App\Support\DataLang::attrs($note->lang ?: $dataLang) !!}>{!! $note->typed_by === 'catalogue' ? \App\Support\CatalogueNoteText::html($note->text, \App\Support\DataLang::ltr($note->lang)) : e(\App\Support\DataLang::ltr($note->lang) ? $note->text : Num::digits($note->text)) !!}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /></span>
+                                    <span class="text-ink whitespace-pre-line"{!! \App\Support\DataLang::attrs($note->lang ?: $dataLang) !!}>{!! $note->typed_by === 'catalogue' ? \App\Support\CatalogueNoteText::html($note->text, \App\Support\DataLang::ltr($note->lang)) : e(\App\Support\DataLang::ltr($note->lang) ? $note->text : Num::digits($note->text)) !!}@if($note->by_author) <x-ui.chip tone="good" class="!text-[11px] !py-0 ms-1">{{ $note->by_author_hedge ? $note->by_author_hedge . ' ' : '' }}{{ __('از مؤلف') }}</x-ui.chip>@endif <x-suggest.field :name="'note_' . $note->id" /> <x-suggest.field :name="'note_type_' . $note->id" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" aria-label="{{ __('پیشنهاد تغییر نوع این یادداشت') }}" class="!border-line-strong !bg-surface !text-muted" /> <button type="button" x-show="$store.suggest.on" x-cloak data-suggest-field="note_author_{{ $note->id }}" @click="$dispatch('suggest-field', { field: 'note_author_{{ $note->id }}' })" class="text-[11px] text-cinnabar hover:underline cursor-pointer">{{ __('از مؤلف؟') }}</button></span>
                                 @endif
                             </li>
                         @endforeach

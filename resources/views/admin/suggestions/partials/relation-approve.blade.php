@@ -71,6 +71,48 @@
                 <button type="submit" class="w-full py-2 px-4 rounded-sm border border-cinnabar text-cinnabar font-bold hover:bg-cinnabar/5 transition cursor-pointer">حذف این دوره</button>
             </form>
         @endif
+    @elseif($apply === 'remove_text_relation' && $target)
+        {{-- A wrong relation with a work that has no record (step 14.689) --}}
+        @php $textRow = \Illuminate\Support\Facades\DB::table('work_text_relations')->where('id', $suggestion->payload['row_id'] ?? 0)->where('work_id', $target->id)->first(); @endphp
+        @if(! $textRow)
+            <p class="text-muted">این رابطه دیگر در این اثر نیست؛ پیشنهاد را رد یا بایگانی کنید.</p>
+        @else
+            <form action="{{ $formAction }}" method="POST" class="space-y-4" data-remove-text-relation>
+                @csrf
+                @include('admin.suggestions.partials.revision-field')
+                @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
+                <p class="leading-relaxed text-ink">رابطۀ «{{ \App\Suggestions\RecordRelations::WORK_TYPES[$textRow->type][$textRow->side === 'related' ? 0 : 1] ?? $textRow->type }}: {{ $textRow->text }}» از صفحۀ اثر حذف می‌شود. این تغییر از «گزارش ممیزی» بازگرداندنی است.</p>
+                <label class="block space-y-1">
+                    <span class="block font-bold text-ink">یادداشت عمومی <span class="font-normal text-xs text-muted">(پیام به پیشنهاددهنده؛ اختیاری)</span></span>
+                    <textarea name="public_note" rows="2" class="admin-field w-full">{{ old('public_note', $suggestion->public_note) }}</textarea>
+                </label>
+                <input type="text" name="admin_notes" value="{{ old('admin_notes', $suggestion->admin_notes) }}" placeholder="یادداشت داخلی (فقط داوران)" class="admin-field w-full">
+                <button type="submit" onclick="return confirm('{{ $relation['action'] }} انجام شود؟')" class="w-full py-2.5 px-4 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition cursor-pointer">{{ $relation['action'] }}</button>
+            </form>
+        @endif
+    @elseif($apply === 'source_link' && $target)
+        {{-- a source's library or the source it is a printing of (step 14.689) --}}
+        @php
+            $slColumn = $relation['column'];
+            $slNow = $slColumn === 'library_id' ? $target->library : $target->editionOf;
+        @endphp
+        <form action="{{ $formAction }}" method="POST" class="space-y-4" data-source-link>
+            @csrf
+            @include('admin.suggestions.partials.revision-field')
+            @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
+            <p class="leading-relaxed text-ink">
+                {{ $slColumn === 'library_id' ? 'کتابخانۀ منبع' : 'منبعی که این منبع یکی از چاپ‌های آن است' }}:
+                اکنون <b>{{ $slNow ? ($slNow->name ?? $slNow->title) : 'ثبت نشده' }}</b>،
+                پس از تأیید <b>{{ $relationTarget ? ($relationTarget->name ?? $relationTarget->title) : 'خالی' }}</b>.
+                این تغییر از «گزارش ممیزی» بازگرداندنی است.
+            </p>
+            <label class="block space-y-1">
+                <span class="block font-bold text-ink">یادداشت عمومی <span class="font-normal text-xs text-muted">(پیام به پیشنهاددهنده؛ اختیاری)</span></span>
+                <textarea name="public_note" rows="2" class="admin-field w-full">{{ old('public_note', $suggestion->public_note) }}</textarea>
+            </label>
+            <input type="text" name="admin_notes" value="{{ old('admin_notes', $suggestion->admin_notes) }}" placeholder="یادداشت داخلی (فقط داوران)" class="admin-field w-full">
+            <button type="submit" onclick="return confirm('{{ $relation['action'] }} انجام شود؟')" class="w-full py-2.5 px-4 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition cursor-pointer">{{ $relation['action'] }}</button>
+        </form>
     @elseif($apply === 'remove_relation' && $target && $relationTarget)
         {{-- A wrong relation (step 14.689): the rows between the two records, all ticked --}}
         @php $betweenRows = \App\Suggestions\RecordRelations::between($target, $relationTarget); @endphp
@@ -284,7 +326,11 @@
             $vcInput = 'admin-field w-full';
             $vcVolumes = \App\Suggestions\VolumeCatalogers::volumes($target);
             $vcAsked = $suggestion->payload['volume_id'] ?? null;
-            $vcPicked = array_map('intval', (array) old('volume_ids', $vcAsked ? [$vcAsked] : array_column($vcVolumes, 'id')));
+            // a part of a volume asked about (step 14.689): that part ticked, and no volume
+            $vcPartAsked = $suggestion->payload['part_id'] ?? null;
+            $vcParts = $vcPartAsked ? \App\Suggestions\VolumeCatalogers::parts($target) : [];
+            $vcPicked = array_map('intval', (array) old('volume_ids', $vcAsked ? [$vcAsked] : ($vcPartAsked ? [] : array_column($vcVolumes, 'id'))));
+            $vcPickedParts = array_map('intval', (array) old('part_ids', $vcPartAsked ? [$vcPartAsked] : []));
             $vcChoice = old('cataloger_choice', $relationTarget ? 'target' : 'new');
             $vcRole = old('role', $suggestion->payload['role'] ?? 'cataloger');
             $vcMode = old('mode', ! empty($relation['replace']) ? 'replace' : 'add');
@@ -308,6 +354,16 @@
                         <a href="{{ route('admin.sources.volume', [$target->id, $v['id']]) }}" target="_blank" class="text-cinnabar hover:underline">ویرایشگر جلد ↗</a></span></label>
                 @endforeach
             </div>
+            @if($vcParts)
+                <div class="space-y-1.5 p-3 bg-paper border border-line" data-volume-parts-choice>
+                    <span class="block font-bold text-ink">بخش‌ها:</span>
+                    @foreach($vcParts as $vp)
+                        <label class="flex items-center gap-2"><input type="checkbox" name="part_ids[]" value="{{ $vp['part'] }}" @checked(in_array($vp['part'], $vcPickedParts, true)) class="accent-cinnabar">
+                            <span>{{ $vp['label'] }}@if($vp['part'] === $vcPartAsked) <span class="text-cinnabar">(بخش مورد نظر پیشنهاددهنده)</span>@endif — <span class="text-muted">{{ $vp['people'] ?: 'فهرست‌نگار ثبت نشده' }}</span>
+                            <a href="{{ route('admin.sources.volume', [$target->id, $vp['volume']]) }}" target="_blank" class="text-cinnabar hover:underline">ویرایشگر جلد ↗</a></span></label>
+                    @endforeach
+                </div>
+            @endif
             <div class="space-y-1.5 p-3 bg-paper border border-line">
                 <span class="block font-bold text-ink">فهرست‌نگار:</span>
                 @if($relationTarget)

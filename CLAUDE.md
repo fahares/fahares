@@ -64,6 +64,9 @@ until it is whole.
   the panel's person form is `manual`, and no draft replaces it (`people:arabic-names`). Only what is shown changes:
   addresses, comparisons, index fields, exports and stored text keep `name`, and the Persian name is never rewritten.
   It is a change of spelling, not a translation (`docs/plans/i18n-glossary.md`).
+- A cataloguer's name is shown the same way (step 14.696): `$cataloger->tr('name')`, from `catalogers.name_ar` (with
+  `name_ar_source`; one written in the panel's cataloguer form is `manual`). The address, index fields and exports keep
+  `name`; a list built from cached rows holding the Persian name uses `Cataloger::arabicNames($ids)`.
 - A long text of a cataloguer may have a translation written by a language model (step 14.664,
   `docs/plans/i18n-machine-translation.md`): a row of `machine_translations` for one wording of the text
   (`source_hash`), shown by `MachineTranslations::of($record, $field, $language)` in place of the text where the

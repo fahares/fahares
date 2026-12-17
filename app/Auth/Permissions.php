@@ -81,6 +81,7 @@ final class Permissions
         'person_period_fix' => 'people.edit',
         'record_relation' => 'structure.link',
         'remove_relation' => 'structure.link',
+        'remove_text_relation' => 'structure.link',
         'text_relation' => 'structure.link',
         'move' => 'structure.move',
         'relocate' => 'structure.move',
@@ -91,6 +92,7 @@ final class Permissions
         'remove' => 'structure.remove',
         'merge_people' => 'people.merge',
         'volume_cataloger' => 'sources.edit',
+        'source_link' => 'sources.edit',
     ];
 
     public static function exists(string $key): bool

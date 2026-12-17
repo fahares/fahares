@@ -37,6 +37,31 @@
     @endsection
 @endif
 
+@push('scripts')
+<script>
+    // The notice text's forms, as AnnouncementText reads them (steps 14.577, 14.694): a link, and Telegram's marks
+    window.announcementText = (() => {
+        const link = /\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>"']+)\)/g;
+        const marks = [['`', 'code'], ['**', 'b'], ['__', 'i'], ['~~', 's']];
+        const pattern = (m) => { const q = m.replace(/\*/g, '\\*'); return new RegExp(q + '(?=\\S)([^\\n]*?\\S)' + q, 'gu'); };
+        const mark = (s) => marks.reduce((t, [m, tag]) => t.replace(pattern(m), '<' + tag + '>$1</' + tag + '>'), s);
+        return {
+            plain: (s) => marks.reduce((t, [m]) => t.replace(pattern(m), '$1'), s.replace(link, '$1')),
+            rich(s) {
+                const d = document.createElement('div');
+                d.textContent = s;
+                const links = [];
+                const text = d.innerHTML.replace(link, (_, words, url) => {
+                    links.push('<a href="' + url + '" target="_blank" rel="noopener" class="underline text-cinnabar">' + mark(words) + '</a>');
+                    return '\u0001' + (links.length - 1) + '\u0002';
+                });
+                return mark(text).replace(/\u0001(\d+)\u0002/g, (_, i) => links[+i]);
+            },
+        };
+    })();
+</script>
+@endpush
+
 @section('content')
 <div class="space-y-5 text-[13px] max-w-3xl">
 
@@ -76,7 +101,7 @@
     @endif
 
     <form action="{{ $exists ? route('admin.announcements.update', $announcement) : route('admin.announcements.store') }}" method="POST" enctype="multipart/form-data" class="bg-surface border border-line p-4 sm:p-5 space-y-5"
-          x-data="{ ...@js($draft), plain(s) { return s.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '$1') }, rich(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML.replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()<>&quot;']+)\)/g, '<a href=&quot;$2&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; class=&quot;underline text-cinnabar&quot;>$1</a>') }, get noChannel() { return this.locale !== '' && !this.channels.includes(this.locale) }, get footer() { return this.footers[this.locale || this.defaultLocale] || '' }, get more() { return this.mores[this.locale || this.defaultLocale] }, get count() { return [this.plain(this.own.trim()) || [this.title.trim(), this.plain(this.body.trim())].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
+          x-data="{ ...@js($draft), plain(s) { return window.announcementText.plain(s) }, rich(s) { return window.announcementText.rich(s) }, get noChannel() { return this.locale !== '' && !this.channels.includes(this.locale) }, get footer() { return this.footers[this.locale || this.defaultLocale] || '' }, get more() { return this.mores[this.locale || this.defaultLocale] }, get count() { return [this.plain(this.own.trim()) || [this.title.trim(), this.plain(this.body.trim())].filter(Boolean).join('\n\n'), this.link.trim() ? '🔗 ' + (this.label.trim() || this.more) : '', this.footer].filter(Boolean).join('\n\n').length } }">
         @csrf
         @if($exists) @method('PUT') @endif
 
@@ -84,7 +109,7 @@
             <input type="text" name="title" id="title" x-model="title" required maxlength="120" class="{{ $input }} text-base font-bold">
         </x-admin.field>
 
-        <x-admin.field label="متن (اختیاری)" for="body" hint="یک تا سه جمله. متن ساده است و شکستن سطر در آن می‌ماند. برای پیوند دادن یک واژه: ‎[Fihrist](https://www.fihrist.org.uk)‎. اگر مطلب بلند است، آن را در «نوشته‌ها» بنویسید و اینجا به آن پیوند بدهید.">
+        <x-admin.field label="متن (اختیاری)" for="body" hint="یک تا سه جمله. متن ساده است و شکستن سطر در آن می‌ماند. برای پیوند دادن یک واژه: ‎[Fihrist](https://www.fihrist.org.uk)‎؛ برای درشت ‎**واژه**‎، کج ‎__واژه__‎، خط‌خورده ‎~~واژه~~‎ و کد ‎`واژه`‎. اگر مطلب بلند است، آن را در «نوشته‌ها» بنویسید و اینجا به آن پیوند بدهید.">
             <textarea name="body" id="body" rows="3" maxlength="600" x-model="body" class="{{ $input }} leading-7"></textarea>
         </x-admin.field>
 
@@ -171,7 +196,7 @@
             </div>
 
             <div x-show="(telegram || only) && audience === 'all' && !noChannel" x-cloak class="space-y-3">
-                <x-admin.field label="متن تلگرام (اختیاری)" for="telegram_text" error="telegram_text" hint="اگر خالی بماند، عنوان و متن بالا می‌رود. اگر پر شود، همین نوشته به‌جای آن دو می‌رود (برای emoji یا عبارت‌بندی دیگر). پیوند و پانویس در هر دو حال خودکار افزوده می‌شوند. پیوند درون متن مانند متن بالا: ‎[واژه](https://…)‎.">
+                <x-admin.field label="متن تلگرام (اختیاری)" for="telegram_text" error="telegram_text" hint="اگر خالی بماند، عنوان و متن بالا می‌رود. اگر پر شود، همین نوشته به‌جای آن دو می‌رود (برای emoji یا عبارت‌بندی دیگر). پیوند و پانویس در هر دو حال خودکار افزوده می‌شوند. پیوند و قالب درون متن مانند متن بالا: ‎[واژه](https://…)‎، ‎**درشت**‎، ‎__کج__‎، ‎~~خط‌خورده~~‎ و ‎`کد`‎؛ برای نمونه سطر نخست را درشت کنید.">
                     <textarea name="telegram_text" id="telegram_text" rows="4" maxlength="3500" x-model="own" class="{{ $input }} leading-7"></textarea>
                 </x-admin.field>
 

@@ -110,6 +110,49 @@ final class ExternalLinks
         return array_values($out) ?: null;
     }
 
+    /**
+     * The links as lines of a suggestion (step 14.689): «label: url», or the URL alone where the link has no label of
+     * its own.
+     */
+    public static function toLines(object $record): ?string
+    {
+        $lines = array_map(fn ($l) => trim((($l['label'] ?? null) ? $l['label'] . ': ' : '') . $l['url']), array_filter((array) ($record->links ?? []), fn ($l) => ! empty($l['url'])));
+
+        return $lines ? implode("\n", $lines) : null;
+    }
+
+    /**
+     * The lines of an approved suggestion as the column keeps them: each line a URL and what stands before it its label.
+     * A URL the record has keeps its kind; a new one is «other». A line with no URL is refused.
+     */
+    public static function fromLines(object $record, ?string $value): ?array
+    {
+        $kinds = [];
+        foreach ((array) ($record->links ?? []) as $link) {
+            if (! empty($link['url'])) {
+                $kinds[$link['url']] = $link['kind'] ?? 'other';
+            }
+        }
+        $rows = [];
+        foreach (preg_split('/\R/u', (string) $value) as $line) {
+            $line = trim($line);
+            if ($line === '') {
+                continue;
+            }
+            if (! preg_match('~https?://\S+~u', $line, $m) || ! filter_var($m[0], FILTER_VALIDATE_URL)) {
+                throw new \InvalidArgumentException(self::MESSAGES['url'] . ' («' . \Illuminate\Support\Str::limit($line, 60) . '»)');
+            }
+            // by characters, not bytes: trim() with «،» or «—» in its list cut the last byte of a label ending in «ی» (step 14.689)
+            $label = preg_replace('/^[\s:：\-–—|،,]+|[\s:：\-–—|،,]+$/u', '', str_replace($m[0], '', $line));
+            $rows[] = ['kind' => $kinds[$m[0]] ?? 'other', 'label' => $label, 'url' => $m[0]];
+        }
+        if (count($rows) > self::MAX) {
+            throw new \InvalidArgumentException('بیش از ' . self::MAX . ' پیوند نمی‌شود.');
+        }
+
+        return self::normalize($rows);
+    }
+
     /** The links of a record for a page: [kind, label, url, host], a missing label being its kind's name. */
     public static function of(object $record, ?string $kind = null): array
     {

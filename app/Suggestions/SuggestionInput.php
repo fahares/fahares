@@ -32,7 +32,8 @@ final class SuggestionInput
             'role_name' => 'nullable|string|max:600',
             'role_row_id' => 'nullable|integer',
             'shelfmark' => 'nullable|string|max:255',
-            'volume_id' => 'nullable|integer',
+            // a volume's id, or «p{id}» for a part of one (step 14.689)
+            'volume_id' => ['nullable', 'regex:/^p?\d+$/'],
             'note' => 'nullable|array',
             'files' => 'nullable|array|max:' . NoteTypes::MAX_FILES,
             'files.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',

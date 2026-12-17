@@ -15,7 +15,7 @@ class SuggestableDataTest extends TestCase
     /** The record pages, and the components that show a record's data on them */
     private const TEMPLATES = [
         'works/show.blade.php', 'manuscripts/show.blade.php', 'people/show.blade.php', 'libraries/show.blade.php',
-        'sources/show.blade.php', 'subjects/show.blade.php',
+        'sources/show.blade.php', 'subjects/show.blade.php', 'catalogers/show.blade.php',
         'components/work-people.blade.php', 'components/manuscript-people.blade.php', 'components/manuscript-collection.blade.php',
         'components/record-relations.blade.php', 'components/record-history.blade.php',
         'components/source/lives.blade.php', 'components/source/mentions.blade.php', 'components/source/reader-links.blade.php',
@@ -48,6 +48,8 @@ class SuggestableDataTest extends TestCase
         "sources/show.blade.php: __(':type پیوسته به این منبع', ['type' => \$labels[\$linked['type']]])" => 'the records with an entry in the source: each address is a field on the record\'s page',
         "subjects/show.blade.php: __('زیرشاخه‌ها')" => 'the subject\'s children: other subjects',
         "subjects/show.blade.php: __('آثار')" => 'the subject\'s works: other records',
+        "catalogers/show.blade.php: __('بخش‌ها')" => 'the parts of volumes the cataloger wrote: rows of those sources, corrected on the source\'s page',
+        "catalogers/show.blade.php: __('کتاب‌شناسی‌ها و مآخذ')" => 'the bibliographies the cataloger wrote: source records with pages of their own',
         // a source's printed text, which has its own correction flow (the page texts, backlog item 124)
         "works/show.blade.php: __('متن مأخذ')" => 'the printed text of the sources',
         "manuscripts/show.blade.php: __('متن مأخذ')" => 'the printed text of the sources',
@@ -59,7 +61,6 @@ class SuggestableDataTest extends TestCase
         "components/suggest/readings.blade.php: __('اقوال، اصلاحات و تعلیقات')" => 'the approved suggestions themselves',
         "components/record-history.blade.php: __('تاریخچۀ اصلاحات')" => 'the log of corrections',
         // still to get a field: listed as left in backlog item 193 (docs/plans/suggest-everything.md)
-        "sources/show.blade.php: __('بخش‌ها')" => 'TODO item 193: the parts of a volume (title, pages, catalogers)',
     ];
 
     public function test_a_section_or_row_of_a_record_page_takes_suggestions_or_says_why_not(): void

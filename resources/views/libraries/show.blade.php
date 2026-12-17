@@ -31,7 +31,8 @@
             <x-suggest.centered name="full_name">{{ $library->display_name }}</x-suggest.centered>
         </h1>
         <p class="text-sm text-ink">
-            <x-suggest.centered name="country">{{ \App\Support\Vocab::term($library->city) ?? __('ایران') }}@if($library->country && $library->country !== 'ایران')، {{ \App\Support\Vocab::term($library->country) }}@endif</x-suggest.centered>
+            {{-- the city and the country, each with its own field (the city since step 14.689) --}}
+            <x-suggest.centered name="city">{{ \App\Support\Vocab::term($library->city) ?? __('ایران') }}@if($library->country && $library->country !== 'ایران')، {{ \App\Support\Vocab::term($library->country) }}@endif <x-suggest.field name="country" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد اصلاح کشور') }}" aria-label="{{ __('پیشنهاد اصلاح کشور') }}" class="!border-line-strong !bg-surface !text-muted" /></x-suggest.centered>
         </p>
         <a href="#manuscripts" class="text-sm text-muted hover:text-cinnabar transition">
             {!! trans_choice(':count نسخۀ ثبت‌شده', $library->manuscripts_count, ['count' => '<span class="font-bold text-cinnabar tabular-nums">' . e(Num::num($library->manuscripts_count)) . '</span>']) !!}
@@ -56,7 +57,7 @@
             <x-edit.pencil :editor="$namesEditor" />
         </div>
         {{-- the website and the portal of digital copies (step 14.482, backlog items 180 and 7) --}}
-        <x-external-links :record="$library" :editor="$editLibrary(['links'], __('پیوندهای کتابخانه'))" class="mt-1" />
+        <x-external-links :record="$library" :editor="$editLibrary(['links'], __('پیوندهای کتابخانه'))" suggest class="mt-1" />
         <x-bookmark :record="$library" class="mt-2" />
     </header>
 
@@ -102,7 +103,7 @@
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
                             <span><a href="{{ route('sources.show', $volume->source->code) }}" class="text-cinnabar hover:underline">{{ $volume->source->title }}</a>@if($volume->volume_number)<span class="text-muted">، {{ __('جلد :volume', ['volume' => Num::num($volume->volume_number)]) }}</span>@endif
                                 <span class="text-muted">— {{ collect([__('بخش «:title»', ['title' => $part->title]), $part->page_first ? Num::digits($part->pages_text) : null,
-                                    $part->catalogers->pluck('name')->implode('، ') ?: null, $part->manuscripts_count ? trans_choice(':count نسخه', $part->manuscripts_count, ['count' => Num::num($part->manuscripts_count)]) : null])->filter()->implode('، ') }}</span>
+                                    $part->catalogers->map->tr('name')->implode('، ') ?: null, $part->manuscripts_count ? trans_choice(':count نسخه', $part->manuscripts_count, ['count' => Num::num($part->manuscripts_count)]) : null])->filter()->implode('، ') }}</span>
                             </span>
                         </li>
                     @endforeach

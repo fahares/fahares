@@ -63,7 +63,7 @@ final class SuggestionEditForm
                     'roleKey' => (string) ($payload['role'] ?? ''),
                     'roleName' => (string) ($payload['name'] ?? ''),
                     'roleRowId' => $payload['row_id'] ?? null,
-                    'volumeId' => isset($payload['volume_id']) ? (string) $payload['volume_id'] : '',
+                    'volumeId' => isset($payload['part_id']) ? 'p' . $payload['part_id'] : (isset($payload['volume_id']) ? (string) $payload['volume_id'] : ''),
                     'newShelfmark' => (string) ($payload['shelfmark'] ?? ''),
                 ];
                 break;

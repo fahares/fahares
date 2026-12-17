@@ -75,6 +75,7 @@ class CatalogerController extends Controller
 
         return $request->validate(ExternalLinks::rules(Cataloger::class, 'links') + [
             'name' => 'required|string|max:255',
+            'name_ar' => 'nullable|string|max:255',
             'birth_year_solar' => $year,
             'death_year_solar' => $year,
             'birth_year_hijri' => $year,
@@ -94,6 +95,12 @@ class CatalogerController extends Controller
         foreach (['name', 'birth_year_solar', 'death_year_solar', 'birth_year_hijri', 'death_year_hijri', 'bio', 'person_id'] as $column) {
             $value = $validated[$column] ?? null;
             $cataloger->{$column} = is_string($value) ? (trim($value) === '' ? null : trim($value)) : $value;
+        }
+        // the Arabic spelling (step 14.696): one written here is the people's («manual»), an empty one clears both
+        $nameAr = trim((string) ($validated['name_ar'] ?? '')) ?: null;
+        if ($nameAr !== $cataloger->name_ar) {
+            $cataloger->name_ar = $nameAr;
+            $cataloger->name_ar_source = $nameAr ? 'manual' : null;
         }
         if ($request->boolean('links_sent')) {
             $cataloger->links = ExternalLinks::normalize($validated['links'] ?? null);

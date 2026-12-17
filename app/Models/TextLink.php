@@ -20,6 +20,8 @@ class TextLink extends Model
         'manuscript' => Manuscript::class,
         'library' => Library::class,
         'source' => Source::class,
+        // one page of a source: the target is its volume, and target_page the page (step 14.693)
+        'page' => SourceVolume::class,
     ];
 
     public const MAX_PENDING = 100;
@@ -28,7 +30,7 @@ class TextLink extends Model
 
     protected function casts(): array
     {
-        return ['linkable_id' => 'integer', 'target_id' => 'integer', 'page' => 'integer', 'lost' => 'boolean', 'reviewed_at' => 'datetime'];
+        return ['linkable_id' => 'integer', 'target_id' => 'integer', 'target_page' => 'integer', 'page' => 'integer', 'lost' => 'boolean', 'reviewed_at' => 'datetime'];
     }
 
     public function user(): BelongsTo
@@ -62,10 +64,37 @@ class TextLink extends Model
         if (! $this->target) {
             return null;
         }
+        if ($this->target instanceof SourceVolume) {
+            return self::pageRow($this->target, (int) $this->target_page);
+        }
         $row = \App\Suggestions\SuggestionRegistry::describe($this->target);
 
         return ['label' => $row['label'], 'sub' => $row['sub'] ?? null, 'url' => $row['url'] ?? null,
             'type' => \App\Suggestions\SuggestionRegistry::typeLabel($this->target_type)];
+    }
+
+    /**
+     * A page of a source as a target (step 14.693): «[source title]، ج ۳، ص ۱۲۰», without the volume for a source of
+     * one volume; null when the source is gone or the page no longer in the volume.
+     */
+    public static function pageRow(SourceVolume $volume, int $page): ?array
+    {
+        $source = $volume->source;
+        if (! $source || $page < 1) {
+            return null;
+        }
+
+        return ['label' => $source->title . '، ' . self::place($volume, $page), 'sub' => null,
+            'url' => route('source-pages.show', [$source->code, $volume->volume_number, $page]), 'type' => __('صفحۀ منبع')];
+    }
+
+    /** «ج ۳، ص ۱۲۰», or «ص ۱۲۰» in a source of one volume; «ستون» for a source numbered by columns. */
+    public static function place(SourceVolume $volume, int $page): string
+    {
+        $many = SourceVolume::where('source_id', $volume->source_id)->distinct()->count('volume_number') > 1;
+        $unit = __($volume->source?->unit === 'ستون' ? 'ستون' : 'ص') . ' ' . $page;
+
+        return \App\Support\Num::digits($many ? __('ج') . ' ' . $volume->volume_number . '، ' . $unit : $unit);
     }
 
     public function publicName(): string

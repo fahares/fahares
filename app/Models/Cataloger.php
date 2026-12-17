@@ -60,6 +60,33 @@ class Cataloger extends Model
         return $slug ? "{$this->id}-{$slug}" : (string) $this->id;
     }
 
+    /**
+     * The name in the page's language (step 14.696, backlog item 138): on an Arabic page the Arabic spelling, where
+     * there is one. Only for what is shown: addresses, comparisons, index fields and exports keep `name`.
+     */
+    public function tr(string $field, ?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+
+        return $field === 'name' && $locale === 'ar' && filled($this->name_ar) ? $this->name_ar : $this->getAttribute($field);
+    }
+
+    /**
+     * The Arabic names of these cataloguers, [id => name], for a list built from cached rows that hold the Persian
+     * name (the insights pages): empty on a page of another language, with no query.
+     *
+     * @param  iterable<int>  $ids
+     * @return array<int, string>
+     */
+    public static function arabicNames(iterable $ids, ?string $locale = null): array
+    {
+        if (($locale ?? app()->getLocale()) !== 'ar') {
+            return [];
+        }
+
+        return static::whereIn('id', collect($ids)->all())->whereNotNull('name_ar')->where('name_ar', '!=', '')->pluck('name_ar', 'id')->all();
+    }
+
     public function getDisplayNameAttribute(): string
     {
         return $this->name;
