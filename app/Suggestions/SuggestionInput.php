@@ -82,6 +82,10 @@ final class SuggestionInput
                 throw ValidationException::withMessages(['suggested_value' => __('متن پیشنهاد را وارد کنید.')]);
             }
             $fieldValue = $clear ? '' : SuggestionRegistry::submittedValue($field, $validated['suggested_value'] ?? '');
+            // a city or a country written as a page of another language shows it is stored as its Persian word (step 14.689)
+            if ($locale && ! empty($field['vocab_term']) && $fieldValue !== '') {
+                $fieldValue = \App\Support\Vocab::word($fieldValue, $locale) ?? $fieldValue;
+            }
             self::requireCitation($validated);
         }
 

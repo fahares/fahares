@@ -39,6 +39,8 @@
                 $def['input'] === 'boolean' || (! empty($def['bit_column']) && $record->{$name} === null) => '',
                 // a list's names as the site has them, which the picker shows as chosen (step 14.682)
                 isset($def['vocab']) => \App\Suggestions\Vocabularies::prefill($record, $field, $current),
+                // a city or a country as this page shows it; the suggestion takes it back to the Persian word (step 14.689)
+                ! empty($def['vocab_term']) => \App\Support\Vocab::term($current) ?? '',
                 default => $current ?? '',
             },
             // the site's list to choose from, for a subject, a language or a script (step 14.682)
