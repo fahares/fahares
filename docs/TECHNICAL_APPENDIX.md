@@ -18927,6 +18927,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `links` برای کتابخانه و منبع (`links => true`): `ExternalLinks::toLines`/`fromLines`. نشانی‌ای که رکورد دارد نوعش را نگه می‌دارد و نشانی تازه `other` است. سطر بی‌نشانی در تأیید رد می‌شود.
   - `volume_{id}_title|year` و `part_{id}_title|pages` (`sourceChildField`، کلید `child`). صفحه‌های بخش `page_first`/`page_last` است که از «۱۲–۴۰» خوانده می‌شود. لاگ `source_child` است. بخش‌ها فقط پس از مهاجرت جدولشان خوانده می‌شوند (`CatalogVolumePart::ready`).
 - **آزمون:** `SuggestEverythingTest`، `SuggestableDataTest`؛ `ContributeChoicesTest` و `ConvertSuggestionTest` رابطه‌های `from_row` و رابطه‌هایی را که سطری لازم دارند در نظر می‌گیرند.
+- **موضوع و فهرست‌نگار:**
+  - `SuggestionRegistry::TYPES` نوع `subject` (`Subject`) و `cataloger` (`Cataloger`) را گرفت، با `subjectFields()` و `catalogerFields()`، `describe()` برای موضوع و `TYPE_LABELS['subject']`. فهرست‌نگار از پیش در `TARGETS` و `describe()` بود. رابطه، `STRUCTURE_TYPES` و `QUEUE_RELATIONS` ندارند.
+  - موضوع: `name` (الزامی) و `description`. `LocalForms::applies()` و `isName()` برای `name` موضوع درست است: در صفحۀ عربی، `current()` همان `tr('name')` است و `write()` با `setTranslation()` می‌نویسد (لاگ `translation`، بازگردانی از پیش).
+  - فهرست‌نگار: ستون‌های `name` (الزامی)، `bio`، چهار سال (`integer`)؛ `specialty`، `birth_place`، `death_place`، `resting_place` با `json_key => ['metadata', …]`؛ `institutions` و `major_catalogs` فهرست با `meta_key`؛ `sources` فهرست با `meta_key` و `cataloger_sources`، که `currentValue` آن را با `CatalogerController::sourcesText` و `SuggestionApplier` با `CatalogerController::parseSource` («عنوان | https://…») می‌خوانند و می‌نویسند؛ `links` با `links => true`. بازگردانیِ `metadata` کلیدبه‌کلید است (`AuditLog::changedMetadata`).
+  - `NoteTypes::BY_RECORD` (پیوند، نکته، پژوهش)، `ContributeChoices::heading()`، `Contributions::thisRecord()`، دعوت `x-suggest.notes`، `AppServiceProvider` (اقوال و یادداشت‌های `subjects.show` و `catalogers.show`)، `Admin\SuggestionController::recordId('subject')`، جست‌وجوی `SuggestionController::lookup` برای موضوع و برگه‌های پنل.
+  - قالب‌ها: `subjects/show` و `catalogers/show` با `x-suggest.toggle`، `x-suggest.centered` برای نام، `x-suggest.field` و `field=` روی بخش‌ها و سطرها، `x-suggest.readings`، `x-suggest.notes`، `x-suggest.contribute`، `x-record-history` و `x-suggest.desk`. `catalogers/show` در `SuggestableDataTest::TEMPLATES` است؛ «بخش‌ها» و «کتاب‌شناسی‌ها و مآخذ» در `WITHOUT` (رکوردهای دیگر).
+  - `ExternalLinks::fromLines`: برچسب با `preg_replace(…/u)` پیراسته می‌شود، نه `trim()` با فهرست نویسه‌های چندبایتی.
+  - آزمون: `SubjectCatalogerSuggestionTest`؛ `ConvertSuggestionTest` هر دو نوع را در رکوردهایش دارد.
 
 ### گام ۱۴.۶۹۰: پیشنهاد خالی‌شدن فیلد از فرم عمومی
 
