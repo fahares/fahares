@@ -19122,3 +19122,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
 - **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
 
+### گام ۱۴.۷۱۵: صفحه‌های خطا
+
+- **`resources/views/errors/`:** `layout` (از `layouts.app`؛ `robots` برابر `noindex, follow`؛ بخش‌های `heading`، `message`، `search`، `actions`، `footnote`) برای `404`، `403`، `419`، `429` و `4xx`. نشانی‌ای که به هیچ مسیری نخورد میان‌افزار `SetLocale` را نمی‌گذراند، پس `layout` زبان را از پیشوند نشانی (`Locales::publicCodes()` و `prefix()`) می‌گیرد.
+- **`plain`** برای `500` و `5xx`: HTML مستقل با CSS درون‌خطی (رنگ‌های `app.css`، مانند `docker/down/index.html`)، بی `@vite` و بی پرس‌وجوی پایگاه داده، چون همین‌ها ممکن است علت خطا باشند. `503` (حالت `artisan down`) خروجی `DatabaseUnavailable::page()` است.
+- **آزمون:** `ErrorPagesTest` (نشانی ناموجود، رکورد ناموجود، و نبود `/build/` در صفحۀ ۵۰۰). کلیدهای تازه در `lang/ar.json`.
