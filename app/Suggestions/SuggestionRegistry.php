@@ -1144,7 +1144,7 @@ class SuggestionRegistry
             if ($field['child']['column'] === 'pages') {
                 $row = $field['child']['class']::find($field['child']['id']);
 
-                return $row?->page_first ? ($row->page_last && $row->page_last !== $row->page_first ? "{$row->page_first}–{$row->page_last}" : (string) $row->page_first) : null;
+                return $row?->page_first ? \App\Support\Fa::digits($row->page_last && $row->page_last !== $row->page_first ? "{$row->page_first}–{$row->page_last}" : (string) $row->page_first) : null;
             }
             $value = $field['child']['class']::whereKey($field['child']['id'])->value($field['child']['column']);
 

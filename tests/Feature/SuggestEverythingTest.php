@@ -539,7 +539,7 @@ class SuggestEverythingTest extends TestCase
         $this->get(route('sources.show', $source->code))->assertOk()->assertSee('کتابخانۀ مدرسۀ فیضیه');
 
         $this->suggest($source, "part_{$part->id}_pages", '۲–۴۲')->assertOk();
-        $this->assertSame('1–40', FieldSuggestion::latest('id')->first()->current_value);
+        $this->assertSame('۱–۴۰', FieldSuggestion::latest('id')->first()->current_value);
         $this->approve($source);
         $this->assertSame([2, 42], [$part->fresh()->page_first, $part->fresh()->page_last]);
         $this->rollback($source);
