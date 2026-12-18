@@ -19225,12 +19225,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **صف پنل:** ۵۳ ردیف `manuscript_reviews` نوع `fankha_shelfmark` به `fixed` رفت، با `decision` به قالب پنل (`reading`، `as`، `written`) و `step` و `audit_log`. پشتیبان: `step14_716_reviews_before.json`.
 - **پشتیبان‌ها:** `step14_716_shelfmarks_before.json` (۵۳ ردیف شماره و کلیدها)، `step14_716_merge_shelfmark_twins_backup.json` (پشتیبان دستور، برای `--revert`)، `step14_716_copy10678_before.txt`.
 
-### گام ۱۴.۷۲۰: حرف سری ملی در شمارۀ نسخه
-
-- **`App\Support\MelliSeries`:** `RANGES` (بازۀ شماره‌های هر جلد فهرست، از `catalog_volumes.manuscripts_range`)، `series()` (حرف سری نسخه از جلد ارجاع و بازه)، `mark()` / `bare()` / `carry()` / `forms()` برای حرف پایان شماره، و `isLibrary()` با `LIBRARY_SLUG` (`thran-mly-11`). این حرف‌ها تنها در ملی تهران سری‌اند.
-- **`fahares:melli-series-marks`:** متن فنخا از `source_entries` (`legacy_type` = `manuscript`)؛ نوشتن `shelfmark`، `shelfmark_key` و `collection_key` (`resolvedCollectionKey`) با query builder، لاگ ممیزی با `corpus_fix` «step 14.720 melli-series-marks»، سپس `DerivedData::syncCopies`. پشتیبان در `storage/app/private/backups/melli-series-marks-*.json`؛ `--revert` تنها شماره‌ای را برمی‌گرداند که هنوز همان نوشتۀ دستور است.
-- **`Manuscript`:** `plainVolumeKeyOf` شمارۀ «N ف/ع» را «N-ف/ع» می‌کند (برای همۀ کتابخانه‌ها، چنان‌که کلید اجزا هست)؛ `seriesMark()` برای شماره‌ای که حرف سری دارد تهی است.
-- **خوانندگان عدد چاپی:** `CopyResolver`، `HoldingResolver::ofNumber`، `DirectAnswer::byShelfmark` (ترتیب)، `FankhaOcrFix::storedShelfmark` / `shelfmarkHolder`، `FankhaOcrReviewController::writeShelfmark`، `MergeShelfmarkTwinsCommand::find` و نوشتن اصلاح.
 ### گام ۱۴.۷۱۷: `PrintedPage::headings()` و `cutAround()`
 - **جای کار:** در `marks()`، پس از کنار گذاشتن نشان‌های هم‌پوش و پیش از `citations()` و `scribes()`. پس `authorLinesOf` هم آن را دارد.
 - **شرط:** هر نشان `work` که اثرش یک نویسنده دارد (`author` و `authors` با هم). نویسنده از اثر نسخه یا از خود اثر در `$entries` گرفته می‌شود.
@@ -19258,6 +19252,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `RecordUrl` (پیوند یادداشت‌های میز کار به رکورد): الگوی یافتن و `resolve()` پیشوند هر زبان را می‌پذیرند؛ پیش‌تر نشانی `/ar/works/12` هم شناخته نمی‌شد.
 - نقشۀ سایت: نشانی‌های نسخه، شخص، کتابخانه و موضوع از `localized(default, …)`؛ کلید cache بخش `_fa` گرفت تا XML کهنه با نشانی بی‌پیشوند داده نشود.
 - **آزمون:** `BareAddressTest` (۱۲ آزمون): رونوشت مسیرها، 301 با پرس‌وجو، جابه‌جایی پیش از بررسی ورود، فرم به نشانی قدیم، نشانی‌های یگانه، ریشه برای خزنده و مرورگر و کوکی، `root` غیرعمومی، `x-default`، `robots.txt`.
+
+### گام ۱۴.۷۲۰: حرف سری ملی در شمارۀ نسخه
+
+- **`App\Support\MelliSeries`:** `RANGES` (بازۀ شماره‌های هر جلد فهرست، از `catalog_volumes.manuscripts_range`)، `series()` (حرف سری نسخه از جلد ارجاع و بازه)، `mark()` / `bare()` / `carry()` / `forms()` برای حرف پایان شماره، و `isLibrary()` با `LIBRARY_SLUG` (`thran-mly-11`). این حرف‌ها تنها در ملی تهران سری‌اند.
+- **`fahares:melli-series-marks`:** متن فنخا از `source_entries` (`legacy_type` = `manuscript`)؛ نوشتن `shelfmark`، `shelfmark_key` و `collection_key` (`resolvedCollectionKey`) با query builder، لاگ ممیزی با `corpus_fix` «step 14.720 melli-series-marks»، سپس `DerivedData::syncCopies`. پشتیبان در `storage/app/private/backups/melli-series-marks-*.json`؛ `--revert` تنها شماره‌ای را برمی‌گرداند که هنوز همان نوشتۀ دستور است.
+- **`Manuscript`:** `plainVolumeKeyOf` شمارۀ «N ف/ع» را «N-ف/ع» می‌کند (برای همۀ کتابخانه‌ها، چنان‌که کلید اجزا هست)؛ `seriesMark()` برای شماره‌ای که حرف سری دارد تهی است.
+- **خوانندگان عدد چاپی:** `CopyResolver`، `HoldingResolver::ofNumber`، `DirectAnswer::byShelfmark` (ترتیب)، `FankhaOcrFix::storedShelfmark` / `shelfmarkHolder`، `FankhaOcrReviewController::writeShelfmark`، `MergeShelfmarkTwinsCommand::find` و نوشتن اصلاح.
 
 ### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
 
