@@ -367,9 +367,20 @@ class FankhaOcrFix
         return [null, $found === 0 ? 'absent' : 'conflict'];
     }
 
+    /**
+     * A printed shelfmark as this copy would store it: with the series mark its shelfmark carries, for a copy of the
+     * National Library («2897-ف», step 14.720); Fankha prints the number bare.
+     */
+    public static function storedShelfmark(Manuscript $copy, string $printed): string
+    {
+        return \App\Support\MelliSeries::isLibrary($copy->library_id) ? \App\Support\MelliSeries::carry($copy->shelfmark, $printed) : $printed;
+    }
+
     /** Another copy of the same library that has this shelfmark, or null. */
     public static function shelfmarkHolder(Manuscript $copy, string $shelfmark): ?Manuscript
     {
+        $shelfmark = self::storedShelfmark($copy, $shelfmark);
+
         return Manuscript::where('library_id', $copy->library_id)->where('shelfmark', $shelfmark)->where('id', '!=', $copy->id)->first();
     }
 }

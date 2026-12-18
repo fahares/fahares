@@ -19224,3 +19224,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا:** `merge-shelfmark-twins --data=… --backup=… --apply` در یک `prod-run` با فایل‌های فرستاده با `tar`؛ پیدا کردن نسخه با کتابخانه، اثر و شماره است، پس جایی که دو نسخۀ یک اثر یک شماره دارند «not found» می‌دهد. #۱۰۶۷۸ با شناسه و `Manuscript::save()` اصلاح شد (لاگ ممیزی ۲۷۶۰۷۲، `corpus_fix` «step 14.716 shelfmark holder»).
 - **صف پنل:** ۵۳ ردیف `manuscript_reviews` نوع `fankha_shelfmark` به `fixed` رفت، با `decision` به قالب پنل (`reading`، `as`، `written`) و `step` و `audit_log`. پشتیبان: `step14_716_reviews_before.json`.
 - **پشتیبان‌ها:** `step14_716_shelfmarks_before.json` (۵۳ ردیف شماره و کلیدها)، `step14_716_merge_shelfmark_twins_backup.json` (پشتیبان دستور، برای `--revert`)، `step14_716_copy10678_before.txt`.
+
+### گام ۱۴.۷۲۰: حرف سری ملی در شمارۀ نسخه
+
+- **`App\Support\MelliSeries`:** `RANGES` (بازۀ شماره‌های هر جلد فهرست، از `catalog_volumes.manuscripts_range`)، `series()` (حرف سری نسخه از جلد ارجاع و بازه)، `mark()` / `bare()` / `carry()` / `forms()` برای حرف پایان شماره، و `isLibrary()` با `LIBRARY_SLUG` (`thran-mly-11`). این حرف‌ها تنها در ملی تهران سری‌اند.
+- **`fahares:melli-series-marks`:** متن فنخا از `source_entries` (`legacy_type` = `manuscript`)؛ نوشتن `shelfmark`، `shelfmark_key` و `collection_key` (`resolvedCollectionKey`) با query builder، لاگ ممیزی با `corpus_fix` «step 14.720 melli-series-marks»، سپس `DerivedData::syncCopies`. پشتیبان در `storage/app/private/backups/melli-series-marks-*.json`؛ `--revert` تنها شماره‌ای را برمی‌گرداند که هنوز همان نوشتۀ دستور است.
+- **`Manuscript`:** `plainVolumeKeyOf` شمارۀ «N ف/ع» را «N-ف/ع» می‌کند (برای همۀ کتابخانه‌ها، چنان‌که کلید اجزا هست)؛ `seriesMark()` برای شماره‌ای که حرف سری دارد تهی است.
+- **خوانندگان عدد چاپی:** `CopyResolver`، `HoldingResolver::ofNumber`، `DirectAnswer::byShelfmark` (ترتیب)، `FankhaOcrFix::storedShelfmark` / `shelfmarkHolder`، `FankhaOcrReviewController::writeShelfmark`، `MergeShelfmarkTwinsCommand::find` و نوشتن اصلاح.
