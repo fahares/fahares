@@ -160,6 +160,13 @@ return [
             ],
         ],
     ],
+    // Mushar's Persian printed books (step 14.726): «(رجوع شود به) شمع و جمع», «رجوع شود به قران النیرین», «(رجوع شود به
+    // داستان دوستان)» send to the book's own entry of that title (LinkPageRefsCommand::see)
+    'mushar-fa' => [
+        'references' => [
+            'see' => '/\(?[^\S\n]*رجوع[^\S\n]+شود[^\S\n]+به[^\S\n]*\)?[^\S\n]*(?<title>[^\n()]{2,80}?)[^\S\n]*(?=[.)]|\n|$)/u',
+        ],
+    ],
     // the Masjid-e A'zam catalogue's «به جلد 2 ص 304 رجوع شود», «به ج 1 ص 219 مراجعه شود», «به جلد 2 ص 286 همین فهرست
     // رجوع شود» (step 14.513): a volume and page of itself, between «به» and «رجوع/مراجعه»; bounded by its own volumes'
     // pages, as it has no entry in config('bibliography.sources')

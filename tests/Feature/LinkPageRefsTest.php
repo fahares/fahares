@@ -287,6 +287,31 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame([[$near->id, '401'], [$early->id, '7- 9']], $links->map(fn ($l) => [$l->target_id, $l->span])->all());
     }
 
+    public function test_musharss_see_reference_links_the_entry_of_that_title()
+    {
+        // step 14.726: «(رجوع شود به) شمع و جمع» is the book's own entry of that title; a title of two entries, or of none,
+        // is left plain
+        $mushar = Source::create(['code' => 'mushar-fa', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'فهرست کتاب‌های چاپی فارسی']);
+        $volume = SourceVolume::create(['source_id' => $mushar->id, 'volume_number' => 2, 'facsimile_code' => 'mushar-fa']);
+        $entry = fn (int $page, string $title, string $text, int $n) => SourceItem::create(['source_id' => $mushar->id, 'source_volume_id' => $volume->id,
+            'volume_number' => 2, 'item_key' => "2-{$n}", 'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title, 'title_normalized' => $title,
+            'page_start' => $page, 'page_end' => $page, 'text' => $text]);
+        $sham = $entry(90, 'شمع و جمع', "شمع و جمع:\nتهران، 1320 ش، سربی", 1);
+        $entry(91, 'دیوان بلخ', "دیوان بلخ:\nتهران", 2);
+        $entry(92, 'دیوان بلخ', "دیوان بلخ:\nشیراز", 3);
+        $text = "دیوان شمع و جمع\n(رجوع شود به) شمع و جمع\n\nداستانهای دیوان بلخ\n(رجوع شود به) دیوان بلخ.\n\nتذکرۀ ادبا:\n(رجوع شود به داستان دوستان)";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 40, 'text' => $text]);
+        foreach (explode("\n\n", $text) as $n => $part) {
+            $entry(40, strtok($part, "\n"), $part, 10 + $n);
+        }
+
+        $this->artisan('sources:link-page-refs', ['source' => 'mushar-fa'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->get();
+        $this->assertSame([['ref', $sham->id, 'شمع و جمع', 'see']], $links->map(fn ($l) => [$l->kind, $l->target_id, $l->span, $l->method])->all());
+        $this->assertSame('شمع و جمع', mb_substr($text, $links[0]->offset, mb_strlen('شمع و جمع')));
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config

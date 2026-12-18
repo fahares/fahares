@@ -46,7 +46,7 @@ class LinkPageRefsCommand extends Command
     /** The methods whose links are saved: those a hand check found right in 49 of 50 or more (steps 13.155, 14.34). */
     public const ENABLED = [
         'copies' => ['exact', 'part'],
-        'references' => ['title', 'context', 'page', 'page-titled', 'number'],
+        'references' => ['title', 'context', 'page', 'page-titled', 'number', 'see'],
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
         // step 14.548: Dena's copy lines (UnionLineResolver), the four methods 50 of 50 right in a hand check
@@ -155,6 +155,9 @@ class LinkPageRefsCommand extends Command
 
     private function references(Source $source, array $config): array
     {
+        if (isset($config['see'])) {
+            return $this->see($source, $config['see']);
+        }
         // another source the page refers to (step 14.103: Tabaqat's «ذ» is al-Dhari'a), or the source itself
         $target = isset($config['source']) ? Source::where('code', $config['source'])->firstOrFail()->id : $source->id;
         $resolver = new EntryResolver($target);
@@ -273,6 +276,46 @@ class LinkPageRefsCommand extends Command
                     $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_HOLDING, 'text' => $line['span'],
                         'offset' => $line['offset'], 'span' => $line['span'], 'target' => [Manuscript::class, $id], 'method' => $method,
                         'holder' => $holder ?? (object) ['title' => null]];
+                }
+            }
+        });
+
+        return [$links, $count];
+    }
+
+    /**
+     * «(رجوع شود به) شمع و جمع» (Mushar's printed books, step 14.726): the entry of the source itself whose title is the
+     * one named, when one entry has it and it is not the entry the reference stands in; $pattern has the group title.
+     */
+    private function see(Source $source, string $pattern): array
+    {
+        $norm = fn (string $t) => trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\s]/u', ' ', \App\Sources\Bibliography\ItemMatcher::norm($t))));
+        $byTitle = [];
+        foreach (DB::table('source_items')->where('source_id', $source->id)->whereIn('kind', [SourceItem::KIND_ENTRY, SourceItem::KIND_SUB_ENTRY])
+            ->get(['id', 'title']) as $item) {
+            $byTitle[$norm((string) $item->title)][] = (int) $item->id;
+        }
+        $links = [];
+        $count = [];
+        $this->pages($source, function (PageText $text) use ($pattern, $norm, $byTitle, &$links, &$count) {
+            $page = (string) $text->page->text;
+            preg_match_all($pattern, $page, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            foreach ($m as $x) {
+                // without the marks around it: «: «اقامة الشهود فی رد الیهود»», «پند تاریخ:»
+                preg_match('/^([\s:«»"،,]*)(.*?)[\s:«»"،,.]*$/su', $x['title'][0], $t);
+                [$lead, $title] = [$t[1], $t[2]];
+                if (mb_strlen($title) < 2) {
+                    continue;
+                }
+                $offset = mb_strlen(substr($page, 0, $x['title'][1])) + mb_strlen($lead);
+                $holder = $text->holder($offset);
+                $ids = array_values(array_diff($byTitle[$norm($title)] ?? [], [$holder?->id]));
+                $method = match (count($ids)) { 0 => 'see:none', 1 => 'see', default => 'see:several' };
+                $count[$method] = ($count[$method] ?? 0) + 1;
+                if (count($ids) === 1) {
+                    $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_REFERENCE, 'text' => $title,
+                        'offset' => $offset, 'span' => $title, 'target' => [SourceItem::class, $ids[0]], 'method' => $method,
+                        'ref' => ['volume' => null, 'page' => null, 'title' => $title], 'holder' => $holder];
                 }
             }
         });

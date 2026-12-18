@@ -19278,3 +19278,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`in()`:** شکل بی گروه `part` پذیرفته می‌شود و `span` از `page` تا `to` است. بازه‌ای که `to` آن از `page` کمتر است («4-168» سرکیس) خوانده نمی‌شود.
 - **`resolve()`:** همان محک نام، روی همۀ بازه‌ها.
 - **`LinkPageRefsCommand::earlier()`:** `earlier` می‌تواند یک پیکربندی یا فهرستی از آن‌ها باشد. پیکربندی‌ای که منبع مقصدش در پایگاه نیست کنار گذاشته می‌شود.
+### گام ۱۴.۷۲۶: `LinkPageRefsCommand::see()`
+- **فراخوانی:** `references.see` (یک regex با گروه `title`) بخش `references` را به `see()` می‌سپارد.
+- **نمایه:** عنوان مدخل‌های منبع (`entry`، `sub_entry`) با `ItemMatcher::norm` و حذف هر چه حرف نیست بهنجار می‌شود.
+- **پیوند:** نوع `ref` به `SourceItem`. روش‌ها `see`، `see:several` و `see:none` هستند، و تنها `see` در `ENABLED` است.
+  - مدخل نگه‌دارندۀ ارجاع (`PageText::holder`) از نامزدها کنار گذاشته می‌شود.
+  - span و offset از عنوانِ پیراسته از «: « » " ، , .» کناری گرفته می‌شود.
