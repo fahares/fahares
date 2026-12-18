@@ -19155,17 +19155,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
 - **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
 - **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
-### گام ۱۴.۷۱۷: `PrintedPage::headings()` و `cutAround()`
-- **جای کار:** در `marks()`، پس از کنار گذاشتن نشان‌های هم‌پوش و پیش از `citations()` و `scribes()`. پس `authorLinesOf` هم آن را دارد.
-- **شرط:** هر نشان `work` که اثرش یک نویسنده دارد (`author` و `authors` با هم). نویسنده از اثر نسخه یا از خود اثر در `$entries` گرفته می‌شود.
-- **خواندن نام:**
-  - سطر نشان با شماره و «ـ»، «-» یا «.» آغاز شود. نام پس از نخستین « : » (و «از» اختیاری پس از آن) یا « از » است.
-  - نام با `[،,.(:؛«]`، « - »، عدد و واژه‌های نثر (در، به، بخط، که، است، تحریر، تألیف، نگارش، ترجمه، متوفی، درگذشت…) بریده می‌شود.
-  - واژه‌های پایانی‌ای که صورت بهنجارشان (سه حرف یا بیشتر) در نام یا نام‌های دیگر شخص نیست برداشته می‌شوند. «‌که» و «‌است» چسبیده هم برداشته می‌شوند. متن نام همان متن چاپی است، با همان فاصله‌ها.
-- **پذیرش:** `names()` روی نامی که «بن» چسبیده‌اش جدا شده است («محمدبن» ← «محمد بن»)، یا برابری بی‌فاصلۀ نام با همۀ نسبت (دست‌کم ۵ حرف).
-  - «همو» تنها وقتی پذیرفته می‌شود که نویسندۀ اثر نشان `work` پیشین در همان صفحه همین شخص باشد. نخستین سرعنوان صفحه «همو»ی خود را پیوند نمی‌دهد.
-- **نشان:** `kind = person` با `role = author`. `cutAround($marks, $added, $kind)` همان برش `scribes()` است که بیرون کشیده شد. نشان نوع `$kind` دور نام دو تکه می‌شود، و نام درون نوع دیگر یا روی لبۀ نشان پیوند نمی‌گیرد. `scribes()` آن را با `manuscript` صدا می‌زند و `headings()` با `work`.
-
 ### گام ۱۴.۷۱۳: صف بررسی جفت‌های نامعلوم مؤید و رضوی، و ادغام کاتب دورۀ مفتاح الکرامه
 - **داده:** `database/data/moayyed_razavi_twins_3.json`: `fix`، `note`، `credit` (نام پیشنهاددهنده)، ۳۰ `queue` (`removed` مؤید، `kept` رضوی، `cluster`، `verdict` و `question`، متن پیشنهاد) و یک `people` (67498 ← 67505، با `why`).
 - **`FormerLocation`:** `of($copy, $note)` (کتابخانه، شهر، شماره، `range_from/to`، `folios`، `catalog` از `catalog_citation`، `note`)، `add` و `remove` (ذخیره نمی‌کنند). فرمان هم اکنون از این‌ها استفاده می‌کند.
@@ -19227,3 +19216,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`resources/views/errors/`:** `layout` (از `layouts.app`؛ `robots` برابر `noindex, follow`؛ بخش‌های `heading`، `message`، `search`، `actions`، `footnote`) برای `404`، `403`، `419`، `429` و `4xx`. نشانی‌ای که به هیچ مسیری نخورد میان‌افزار `SetLocale` را نمی‌گذراند، پس `layout` زبان را از پیشوند نشانی (`Locales::publicCodes()` و `prefix()`) می‌گیرد.
 - **`plain`** برای `500` و `5xx`: HTML مستقل با CSS درون‌خطی (رنگ‌های `app.css`، مانند `docker/down/index.html`)، بی `@vite` و بی پرس‌وجوی پایگاه داده، چون همین‌ها ممکن است علت خطا باشند. `503` (حالت `artisan down`) خروجی `DatabaseUnavailable::page()` است.
 - **آزمون:** `ErrorPagesTest` (نشانی ناموجود، رکورد ناموجود، و نبود `/build/` در صفحۀ ۵۰۰). کلیدهای تازه در `lang/ar.json`.
+### گام ۱۴.۷۱۷: `PrintedPage::headings()` و `cutAround()`
+- **جای کار:** در `marks()`، پس از کنار گذاشتن نشان‌های هم‌پوش و پیش از `citations()` و `scribes()`. پس `authorLinesOf` هم آن را دارد.
+- **شرط:** هر نشان `work` که اثرش یک نویسنده دارد (`author` و `authors` با هم). نویسنده از اثر نسخه یا از خود اثر در `$entries` گرفته می‌شود.
+- **خواندن نام:**
+  - سطر نشان با شماره و «ـ»، «-» یا «.» آغاز شود. نام پس از نخستین « : » (و «از» اختیاری پس از آن) یا « از » است.
+  - نام با `[،,.(:؛«]`، « - »، عدد و واژه‌های نثر (در، به، بخط، که، است، تحریر، تألیف، نگارش، ترجمه، متوفی، درگذشت…) بریده می‌شود.
+  - واژه‌های پایانی‌ای که صورت بهنجارشان (سه حرف یا بیشتر) در نام یا نام‌های دیگر شخص نیست برداشته می‌شوند. «‌که» و «‌است» چسبیده هم برداشته می‌شوند. متن نام همان متن چاپی است، با همان فاصله‌ها.
+- **پذیرش:** `names()` روی نامی که «بن» چسبیده‌اش جدا شده است («محمدبن» ← «محمد بن»)، یا برابری بی‌فاصلۀ نام با همۀ نسبت (دست‌کم ۵ حرف).
+  - «همو» تنها وقتی پذیرفته می‌شود که نویسندۀ اثر نشان `work` پیشین در همان صفحه همین شخص باشد. نخستین سرعنوان صفحه «همو»ی خود را پیوند نمی‌دهد.
+- **نشان:** `kind = person` با `role = author`. `cutAround($marks, $added, $kind)` همان برش `scribes()` است که بیرون کشیده شد. نشان نوع `$kind` دور نام دو تکه می‌شود، و نام درون نوع دیگر یا روی لبۀ نشان پیوند نمی‌گیرد. `scribes()` آن را با `manuscript` صدا می‌زند و `headings()` با `work`.
