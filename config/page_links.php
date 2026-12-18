@@ -170,6 +170,14 @@ return [
             'pattern' => '/(?<span>دانشگاه[^\S\n]*(?<a>[0-9۰-۹]{1,5})[^\S\n]*\/[^\S\n]*(?<b>[0-9۰-۹]{1,5}))(?![0-9۰-۹\/])/u',
         ],
     ],
+    // the catalogue of Sheikh Ali Heidar Mo'ayyed's library (step 14.729): «يراجع النسخة رقم 554/1», «يراجع النسخة 1 /181» under an
+    // item's line send to another copy of the same library
+    'catalogue-b6b3ae39f183' => [
+        'holdings' => [
+            'reader' => 'cited_shelfmarks', 'city' => 'مشهد', 'library' => 'شیخ علی حیدر', 'heading' => 'previous_line',
+            'pattern' => '/يراجع[^\S\n]+النسخة[^\S\n]+(?:رقم[^\S\n]+)?(?<span>(?<a>[0-9۰-۹٠-٩]{1,5})(?:[^\S\n]*\/[^\S\n]*(?<b>[0-9۰-۹٠-٩]{1,4}))?)(?![0-9۰-۹٠-٩\/])/u',
+        ],
+    ],
     'mushar-fa' => [
         'references' => [
             'see' => '/\(?[^\S\n]*رجوع[^\S\n]+شود[^\S\n]+به[^\S\n]*\)?[^\S\n]*(?<title>[^\n()]{2,80}?)[^\S\n]*(?=[.)]|\n|$)/u',

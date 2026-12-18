@@ -342,6 +342,33 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame('دانشگاه ۱/ ۴۵۷۶', mb_substr($text, $links[0]->offset, mb_strlen('دانشگاه ۱/ ۴۵۷۶')));
     }
 
+    public function test_moayyeds_see_copy_line_links_the_librarys_copy_of_the_items_work()
+    {
+        // step 14.729: «يراجع النسخة رقم 554/1» on a line of its own under the item's line: the library's copy 554/1 when its
+        // work is the item's; «4 / 454» either order; a number whose copy is another work is left plain
+        $source = Source::create(['code' => 'catalogue-b6b3ae39f183', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 30, 'title' => 'فهرس مكتبة المؤيد']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 2, 'facsimile_code' => 'moayyed']);
+        $library = \App\Models\Library::create(['city' => 'مشهد', 'name' => 'شیخ علی حیدر', 'slug' => 'l-' . uniqid()]);
+        $copy = function (string $shelfmark, string $title) use ($library) {
+            $work = \App\Models\Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+
+            return \App\Models\Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'sequence_number' => 1]);
+        };
+        $isagoge = $copy('554/1', 'شرح ايساغوجي');
+        $barghani = $copy('454/4', 'اجوبة مسائل ملا علی البرغانی');
+        $copy('240', 'دیوان حافظ');
+        $text = "624\nمجموعة\n\n1- شرح ايساغوجي / لشمس الدين الفناری (3و - 63و) [ المنطق ]\nيراجع النسخة رقم 554/1\n\n"
+            . "أجوبة مسائل المولى على البرغانی (108 و 165 و) [العقائد]\nيراجع النسخة رقم 4 / 454 . النسخ والنستعليق.\n"
+            . "741\n\nالاستبصار فيما اختلف من الاخبار / للشيخ الطوسي [ الحديث ]\nيراجع النسخة رقم 240، وهذه النسخة ناقصة.";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 134, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'catalogue-b6b3ae39f183', '--only' => 'holdings'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->orderBy('offset')->get();
+        $this->assertSame([[$isagoge->id, '554/1'], [$barghani->id, '4 / 454']], $links->map(fn ($l) => [$l->target_id, $l->span])->all());
+        $this->assertSame('554/1', mb_substr($text, $links[0]->offset, 5));
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config
