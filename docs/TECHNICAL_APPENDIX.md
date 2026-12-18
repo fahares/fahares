@@ -19252,6 +19252,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `RecordUrl` (پیوند یادداشت‌های میز کار به رکورد): الگوی یافتن و `resolve()` پیشوند هر زبان را می‌پذیرند؛ پیش‌تر نشانی `/ar/works/12` هم شناخته نمی‌شد.
 - نقشۀ سایت: نشانی‌های نسخه، شخص، کتابخانه و موضوع از `localized(default, …)`؛ کلید cache بخش `_fa` گرفت تا XML کهنه با نشانی بی‌پیشوند داده نشود.
 - **آزمون:** `BareAddressTest` (۱۲ آزمون): رونوشت مسیرها، 301 با پرس‌وجو، جابه‌جایی پیش از بررسی ورود، فرم به نشانی قدیم، نشانی‌های یگانه، ریشه برای خزنده و مرورگر و کوکی، `root` غیرعمومی، `x-default`، `robots.txt`.
+
 ### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
 
 - **جای سرویس:** `fahares-server`، `/data/mailserver/docker-compose.yml` (پروژۀ compose `mailserver`، سرویس `mailserver`). volumeها: `config` ← `/tmp/docker-mailserver`، `mail-data` ← `/var/mail`، `mail-state` ← `/var/mail-state`، `mail-logs` ← `/var/log/mail`. فایل‌ها مال root است و `sudo` گذرواژه می‌خواهد، پس ویرایش با `docker run --rm -v /data/mailserver:/d alpine …` انجام شد.
