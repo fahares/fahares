@@ -255,6 +255,38 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame('ابراهيم الطبري ابراهيم بن احمد بن محمد الطبري', \App\Support\PageLinks\EarlierPrinting::subject(SourceItem::where('title', 'ابراهيم الطبري')->first()));
     }
 
+    public function test_kahhalas_page_of_rawdats_lithograph_links_the_life_around_its_place_by_the_anchors()
+    {
+        // step 14.724: «روضات الجنات 401» is the anchor [401, 4, 404] (config bibliography.sources.rawdat.earlier.lithograph),
+        // the life looked for within 100 pages of volume 4 p. 404; «7- 9» lies between [1, 1, 1] and [139, 2, 157], so in
+        // volume 1 or 2; «1: 27» is a volume and page of another printing and is not read
+        $rawdat = Source::create(['code' => 'rawdat', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'روضات الجنات']);
+        $kahhala = Source::create(['code' => 'kahhala', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'معجم المؤلفین']);
+        $life = function (int $volume, int $page, string $title, int $n) use ($rawdat) {
+            $v = SourceVolume::firstOrCreate(['source_id' => $rawdat->id, 'volume_number' => $volume], ['facsimile_code' => "rawdat-{$volume}"]);
+
+            return SourceItem::create(['source_id' => $rawdat->id, 'source_volume_id' => $v->id, 'volume_number' => $volume, 'item_key' => "{$volume}-{$n}",
+                'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title, 'title_normalized' => $title, 'page_start' => $page, 'page_end' => $page, 'text' => $title]);
+        };
+        $near = $life(4, 420, 'الشيخ ابو الحسن علي بن مؤمن بن محمد الحضرمي المشتهر بابن عصفور', 1);
+        // the same man far from the place: not looked at
+        $life(4, 40, 'علي بن مؤمن ابن عصفور', 2);
+        $early = $life(1, 12, 'الشيخ ابو العباس احمد بن علي بن احمد النجاشي', 3);
+        $kv = SourceVolume::create(['source_id' => $kahhala->id, 'volume_number' => 7, 'facsimile_code' => 'kahhala']);
+        $text = "علي بن عصفور\n597- 669 ه 1200- 1271 م علي بن مؤمن بن محمد ابن عصفور. نحوي.\n( ط ) الخوانساري: روضات الجنات 401، روضات الجنات 1: 27\n\n"
+            . "أحمد النجاشي\n372- 450 ه 982- 1058 م احمد بن علي بن احمد النجاشي. محدث.\n( ط ) الخوانساري: روضات الجنات 7- 9";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $kv->id, 'page' => 251, 'text' => $text]);
+        foreach (explode("\n\n", $text) as $n => $entry) {
+            SourceItem::create(['source_id' => $kahhala->id, 'source_volume_id' => $kv->id, 'volume_number' => 7, 'item_key' => "7-{$n}", 'position' => $n + 1,
+                'kind' => SourceItem::KIND_ENTRY, 'title' => strtok($entry, "\n"), 'title_normalized' => strtok($entry, "\n"), 'page_start' => 251, 'page_end' => 251, 'text' => $entry]);
+        }
+
+        $this->artisan('sources:link-page-refs', ['source' => 'kahhala', '--only' => 'earlier'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->orderBy('offset')->get();
+        $this->assertSame([[$near->id, '401'], [$early->id, '7- 9']], $links->map(fn ($l) => [$l->target_id, $l->span])->all());
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config

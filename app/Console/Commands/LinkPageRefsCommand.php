@@ -283,18 +283,22 @@ class LinkPageRefsCommand extends Command
     /** A citation of another source in a printing the site does not have (step 14.523, EarlierPrinting). */
     private function earlier(Source $source, array $config): array
     {
-        $resolver = new EarlierPrinting($config);
+        // one printing, or a list of them (Kahhala cites al-A'yan's parts and Rawdat's lithograph, step 14.724)
+        $configs = array_filter(array_is_list($config) ? $config : [$config], fn ($c) => Source::where('code', $c['source'])->exists());
+        $resolvers = array_map(fn ($c) => new EarlierPrinting($c), array_values($configs));
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($resolver, &$links, &$count) {
-            foreach ($resolver->in($text) as $cite) {
-                $holder = $text->holder($cite['offset']);
-                [$id, $method] = $resolver->resolve($cite, $holder);
-                $count[$method] = ($count[$method] ?? 0) + 1;
-                if ($id) {
-                    $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_EARLIER, 'text' => $cite['span'],
-                        'offset' => $cite['offset'], 'span' => $cite['span'], 'target' => [SourceItem::class, $id], 'method' => $method,
-                        'ref' => ['volume' => null, 'page' => null, 'title' => null], 'holder' => $holder];
+        $this->pages($source, function (PageText $text) use ($resolvers, &$links, &$count) {
+            foreach ($resolvers as $resolver) {
+                foreach ($resolver->in($text) as $cite) {
+                    $holder = $text->holder($cite['offset']);
+                    [$id, $method] = $resolver->resolve($cite, $holder);
+                    $count[$method] = ($count[$method] ?? 0) + 1;
+                    if ($id) {
+                        $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_EARLIER, 'text' => $cite['span'],
+                            'offset' => $cite['offset'], 'span' => $cite['span'], 'target' => [SourceItem::class, $id], 'method' => $method,
+                            'ref' => ['volume' => null, 'page' => null, 'title' => null], 'holder' => $holder];
+                    }
                 }
             }
         });
