@@ -19235,11 +19235,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پذیرش:** `names()` روی نامی که «بن» چسبیده‌اش جدا شده است («محمدبن» ← «محمد بن»)، یا برابری بی‌فاصلۀ نام با همۀ نسبت (دست‌کم ۵ حرف).
   - «همو» تنها وقتی پذیرفته می‌شود که نویسندۀ اثر نشان `work` پیشین در همان صفحه همین شخص باشد. نخستین سرعنوان صفحه «همو»ی خود را پیوند نمی‌دهد.
 - **نشان:** `kind = person` با `role = author`. `cutAround($marks, $added, $kind)` همان برش `scribes()` است که بیرون کشیده شد. نشان نوع `$kind` دور نام دو تکه می‌شود، و نام درون نوع دیگر یا روی لبۀ نشان پیوند نمی‌گیرد. `scribes()` آن را با `manuscript` صدا می‌زند و `headings()` با `work`.
+
 ### گام ۱۴.۷۱۸: `ReviewedDriftCommand` و لاگ `merge`
 
 - پرسش لاگ‌ها اکنون `merge` با `user_id` را هم می‌خواند و به ترتیب `id` پیش می‌رود. چنین لاگی همۀ انتظارهای پیشین آن رکورد را پاک می‌کند (`unset($expected[$auditable_id])`)، و تأییدهای پس از آن دوباره انتظار می‌سازند. ادغامی که `rollback_merge` با `rolled_back_log_id` آن آمده باشد کنار می‌ماند (فهرست بازگرداندنی‌ها اکنون `rollback_merge` را هم دارد).
 - نمونه: اثر 25904، تأیید `alternative_titles=null` (لاگ 274997، ۲۵ آذر)، سپس ادغام 15900 به دست کاربر ۲ (لاگ 275114، ۲۶ آذر) که «تعلیم خط» را به نام‌های دیگر افزود.
 - **آزمون:** `test_a_reviewers_later_merge_stands_over_earlier_corrections`: ادغام بازبین هشدار را برمی‌دارد؛ ادغام بی‌کاربر و ادغام بازگردانده هشدار را نگه می‌دارند.
+
 ### گام ۱۴.۷۱۹: فارسی زیر `/fa/`
 
 - `Locales::localizeRoutes` برای هر زبان پیشونددار رونوشت می‌سازد، پس با `prefix => 'fa'` مسیرهای `fa.*` خودبه‌خود ساخته شدند و `LocalizedUrlGenerator` نام مسیر را به آن‌ها می‌برد. مسیرهای `routes/web.php` اکنون فقط نشانی‌های قدیم‌اند.
@@ -19250,6 +19252,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `RecordUrl` (پیوند یادداشت‌های میز کار به رکورد): الگوی یافتن و `resolve()` پیشوند هر زبان را می‌پذیرند؛ پیش‌تر نشانی `/ar/works/12` هم شناخته نمی‌شد.
 - نقشۀ سایت: نشانی‌های نسخه، شخص، کتابخانه و موضوع از `localized(default, …)`؛ کلید cache بخش `_fa` گرفت تا XML کهنه با نشانی بی‌پیشوند داده نشود.
 - **آزمون:** `BareAddressTest` (۱۲ آزمون): رونوشت مسیرها، 301 با پرس‌وجو، جابه‌جایی پیش از بررسی ورود، فرم به نشانی قدیم، نشانی‌های یگانه، ریشه برای خزنده و مرورگر و کوکی، `root` غیرعمومی، `x-default`، `robots.txt`.
+
+### گام ۱۴.۷۲۱: `LibraryLines` و خوانندۀ `library_lines`
+- **`App\Support\PageLinks\LibraryLines::in($text, $libraries)`:**
+  - سطری که با «شماره/شماره.» آغاز می‌شود و سپس «شهر، کتابخانه: شماره» دارد.
+  - `span` همان «شهر، کتابخانه: شماره» است.
+  - صفحه و جلد از آخرین «[… : صفحه/جلد]» تا سطر نسخۀ بعدی خوانده می‌شود، با سقف ۱٬۵۰۰ بایت.
+  - نام کتابخانه با جدول `libraries` پیکربندی به نام سایت در شهر سطر می‌رسد، یا به [شهر، نام] برای کتابخانه‌ای که سایت در شهر دیگری دارد (مؤید). نام بیرون از جدول `library = null` می‌گیرد و شمرده می‌شود (`line:unknown-library`).
+  - `site_order = true`: شماره همان‌طور که سایت می‌نویسد چاپ شده است. `UnionLineResolver::resolve` چنین شماره‌ای را وارونه نمی‌کند، برخلاف شمارۀ راست‌به‌چپ دنا.
+- **`LinkPageRefsCommand::libraryLines()`:** با `holdings.reader = library_lines` فراخوانده می‌شود.
+  - عنوان، عنوان مدخلی است که `PageText::holder()` برای جای سطر می‌دهد، از `source_items`.
+  - روش‌ها پیشوند `line:` دارند. پس همان فهرست `ENABLED` دنا به کار می‌رود و روش تازه‌ای افزوده نشد.
 
 ### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
 
@@ -19284,3 +19297,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پیوند:** نوع `ref` به `SourceItem`. روش‌ها `see`، `see:several` و `see:none` هستند، و تنها `see` در `ENABLED` است.
   - مدخل نگه‌دارندۀ ارجاع (`PageText::holder`) از نامزدها کنار گذاشته می‌شود.
   - span و offset از عنوانِ پیراسته از «: « » " ، , .» کناری گرفته می‌شود.
+
+### گام ۱۴.۷۲۳: «التمليح» در اثر ۱۲۴۰۹ و پیشنهاد نامدار
+
+- **اسکریپت:** `../fahares-sources/mail-corrections/step14_723_tamlih_namdar.php` (خروجی اجرا: `step14_723_run.txt` کنار آن). از حساب کاربر ۲، کنش‌های خود پنل را صدا می‌زند: `Admin\SuggestionController::directReading` برای `primary_title` (با `pair_value` آوانگاری `at-tabyīḍ wa-t tamlīḥ (r.-un fī)` و `previous_standing=alternative`)، سپس `directEdit` برای `alternative_title_new` با ضبط پیشین. پیشنهاد نامدار با `SuggestionInput::columns` و `HeldCredit::columns`، مثل پیشنهادهای کاظمی صدر (گام ۱۴.۶۷۷)، ساخته شد. `STEP_DRY=1` برمی‌گرداند و پیشنهاد یکسانِ در انتظار را دوباره نمی‌سازد.
+- **پشتیبان کامل:** با `ssh fahares-server` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`)، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_723_tamlih_20261218_1634.sql.gz`. حجم ۵۱۲٬۰۰۴٬۶۷۱ بایت، `gzip -t` درست، سرخط `Database: default`، خط پایانی «Dump completed»، md5 `b6a809455e13f10f42b492517474368f`. روی میزبان می‌ماند.
+- **اجرا:** `prod-run mail-triage`، آزمایشی (`STEP_DRY=1`) و سپس واقعی، هر دو با کد خروج ۰. پس از اجرا: `primary_title` و `clean_title` «التبييض و التمليح (رسالة في)»، `alternative_titles` `[{"title":"التبييض و التلميح (رسالة في)"}]`، پیشنهاد ۱۷۳۸ (`general`، کاربر ۶۲، `pending`). `fahares:reviewed-drift`: «Every reviewed correction still holds».
