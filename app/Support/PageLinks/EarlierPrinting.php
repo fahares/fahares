@@ -26,11 +26,27 @@ class EarlierPrinting
     /** @var array<int, array{0: int, 1: int, 2: int, 3: int}> part => [volume, first page, volume, last page] */
     private array $ranges = [];
 
+    /** @var list<array{0: int, 1: int, 2: int}> a printing placed by anchors: [its page, volume, page], in order */
+    private array $anchors = [];
+
+    /** @var array<int, int> the last page of each volume */
+    private array $last = [];
+
+    private int $window = 100;
+
     public function __construct(public readonly array $config)
     {
         $source = Source::where('code', $config['source'])->firstOrFail();
-        $parts = config("bibliography.sources.{$config['source']}.earlier.{$config['printing']}.parts", []);
+        $printing = config("bibliography.sources.{$config['source']}.earlier.{$config['printing']}", []);
+        $parts = $printing['parts'] ?? [];
         $last = config("bibliography.sources.{$config['source']}.text.last_pages", []);
+        $this->last = $last;
+        // Rawdat's one-volume lithograph (step 14.724): pages read in both printings, between which a page is placed
+        if (($printing['places'] ?? null) === 'anchors') {
+            $this->anchors = $printing['anchors'];
+            usort($this->anchors, fn ($a, $b) => $a[0] <=> $b[0]);
+            $this->window = (int) ($printing['window'] ?? 100);
+        }
         ksort($parts);
         $keys = array_keys($parts);
         foreach ($keys as $n => $part) {
@@ -58,14 +74,21 @@ class EarlierPrinting
             preg_match_all('/' . $form . '/u', $plain, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             foreach ($matches as $m) {
                 $start = mb_strlen(substr($plain, 0, $m[0][1]));
-                // the span is the numbers, as a reference's is: «5: 47»
-                $from = mb_strlen(substr($plain, 0, $m['part'][1]));
-                $to = mb_strlen(substr($plain, 0, $m['page'][1])) + mb_strlen($m['page'][0]);
+                // a range of pages, «7- 9», runs forward; «4-168» is something else
+                $range = isset($m['to']) && $m['to'][1] >= 0;
+                if ($range && (int) $m['to'][0] < (int) $m['page'][0]) {
+                    continue;
+                }
+                // the span is the numbers, as a reference's is: «5: 47»; a printing by anchors has a page alone
+                $part = isset($m['part']) && $m['part'][1] >= 0;
+                $from = mb_strlen(substr($plain, 0, ($part ? $m['part'] : $m['page'])[1]));
+                $end = $range ? $m['to'] : $m['page'];
+                $to = mb_strlen(substr($plain, 0, $end[1])) + mb_strlen($end[0]);
                 $span = mb_substr($page->page->text, $at[$from], $at[$to - 1] + 1 - $at[$from]);
                 if (preg_match('/[\x{E020}-\x{E022}]/u', $span)) {
                     continue;
                 }
-                $found[$start] ??= ['offset' => $at[$from], 'span' => $span, 'part' => (int) $m['part'][0], 'page' => (int) $m['page'][0]];
+                $found[$start] ??= ['offset' => $at[$from], 'span' => $span, 'part' => $part ? (int) $m['part'][0] : 0, 'page' => (int) $m['page'][0]];
             }
         }
         ksort($found);
@@ -83,10 +106,15 @@ class EarlierPrinting
         if (! $holder) {
             return [null, 'no-holder'];
         }
-        if (! ($range = $this->ranges[$cite['part']] ?? null)) {
+        if ($this->anchors) {
+            if (! ($segments = $this->around($cite['page']))) {
+                return [null, 'no-place'];
+            }
+        } elseif ($range = $this->ranges[$cite['part']] ?? null) {
+            $segments = [[$range[0], $range[1], $range[3]]];
+        } else {
             return [null, 'no-part'];
         }
-        [$volume, $first, , $last] = $range;
         $name = self::subject($holder);
         // every word of the citing entry's heading that tells its subject apart («التستري» of «جعفر التستري») is in the
         // life's heading: the parts of the opening name alone («بن»، «محمد»، a father's name) chose another's life
@@ -99,12 +127,14 @@ class EarlierPrinting
         // is shared by a family
         [$given, $father] = self::givenAndFather($name, (string) $holder->title);
         $scored = [];
-        foreach ($this->items[$volume] ?? [] as $item) {
-            $heading = ' ' . ItemMatcher::norm((string) $item->title) . ' ';
-            if ($item->page_start >= $first && $item->page_start <= $last && ($hits = ItemMatcher::authorHits($name, (string) $item->title)) >= 2
-                && collect($words)->every(fn ($w) => ItemMatcher::authorHits($w, (string) $item->title) === 1)
-                && self::has($heading, $given) && ($father === null || self::has($heading, $father))) {
-                $scored[$item->id] = $hits;
+        foreach ($segments as [$volume, $first, $last]) {
+            foreach ($this->items[$volume] ?? [] as $item) {
+                $heading = ' ' . ItemMatcher::norm((string) $item->title) . ' ';
+                if ($item->page_start >= $first && $item->page_start <= $last && ($hits = ItemMatcher::authorHits($name, (string) $item->title)) >= 2
+                    && collect($words)->every(fn ($w) => ItemMatcher::authorHits($w, (string) $item->title) === 1)
+                    && self::has($heading, $given) && ($father === null || self::has($heading, $father))) {
+                    $scored[$item->id] = $hits;
+                }
             }
         }
         arsort($scored);
@@ -117,6 +147,45 @@ class EarlierPrinting
         }
 
         return [array_key_first($best), 'name'];
+    }
+
+    /**
+     * Where a page of a printing placed by anchors stands in the site's printing: between the anchors around it, by
+     * the share of the way, give or take the window, in one volume; across the volumes between them when the two anchors
+     * are in different ones. Pages past the last anchor by more than the window are not placed.
+     *
+     * @return list<array{0: int, 1: int, 2: int}>  [volume, first page, last page]
+     */
+    private function around(int $page): array
+    {
+        $before = $after = null;
+        foreach ($this->anchors as $a) {
+            if ($a[0] <= $page) {
+                $before = $a;
+            } elseif ($after === null) {
+                $after = $a;
+            }
+        }
+        if (! $before) {
+            return [];
+        }
+        if (! $after) {
+            return $page - $before[0] <= $this->window ? [[$before[1], max(1, $before[2] - $this->window), $before[2] + 2 * $this->window]] : [];
+        }
+        [$p0, $v0, $q0] = $before;
+        [$p1, $v1, $q1] = $after;
+        if ($v0 === $v1) {
+            $at = (int) round($q0 + ($page - $p0) * ($q1 - $q0) / max(1, $p1 - $p0));
+
+            return [[$v0, max(1, $at - $this->window), $at + $this->window]];
+        }
+        $segments = [[$v0, max(1, $q0 - $this->window), $this->last[$v0] ?? $q0 + 500]];
+        for ($v = $v0 + 1; $v < $v1; $v++) {
+            $segments[] = [$v, 1, $this->last[$v] ?? 500];
+        }
+        $segments[] = [$v1, 1, $q1 + $this->window];
+
+        return $segments;
     }
 
     /**

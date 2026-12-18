@@ -131,6 +131,42 @@ return [
             'next' => '\\n[^\\S\\n]*(?:[0-9۰-۹]+[^\\S\\n]*\\.[^\\S\\n]*[^؛\\n]{2,30}؛|●)',
         ],
     ],
+    // the Hadith manuscripts' catalogue (step 14.721): its copy lines «4/12671. قم، مرعشی: 6665، … [فهرست مرعشی: 231/17]»,
+    // read by App\Support\PageLinks\LibraryLines and linked to the copy as Dena's are (UnionLineResolver). The libraries:
+    // the book's name => the site's name in the line's city, or [city, name] where the site has it in another city.
+    'hadith-mss' => [
+        'holdings' => [
+            'reader' => 'library_lines',
+            'libraries' => [
+                'آستان قدس رضوی' => 'رضوی', 'مرعشی' => 'مرعشی', 'مجلس شورای اسلامی' => 'مجلس', 'مجلس سنا' => 'مجلس سنا',
+                'دانشگاه تهران' => 'دانشگاه', 'گلپایگانی' => 'گلپایگانی', 'ملک' => 'ملک', 'ملی تهران' => 'ملی', 'وزیری' => 'وزیری',
+                'مرکز احیاء میراث اسلامی' => 'مرکز احیاء', 'مسجد اعظم' => 'مسجد اعظم', 'سپهسالار' => 'سپهسالار',
+                'مدرسۀ فیضیه' => 'فیضیه', 'مدرسه فیضیه' => 'فیضیه', 'گوهرشاد' => 'گوهرشاد', 'گوهر شاد' => 'گوهرشاد',
+                'شیخ حیدر علی مؤید' => ['مشهد', 'شیخ علی حیدر'], 'آستان معصومیه (س)' => 'معصومیه',
+                'مدرسۀ غرب' => 'مدرسه غرب', 'مدرسه غرب' => 'مدرسه غرب', 'دانشکدۀ الهیات' => 'الهیات', 'دانشکده الهیات' => 'الهیات',
+                'طبسی حائری' => 'طبسی', 'مدرسۀ مروی' => 'مروی', 'مدرسه مروی' => 'مروی', 'مدرسۀ نواب' => 'نواب', 'مدرسه نواب' => 'نواب',
+                'مدرسۀ نمازی' => 'نمازی', 'مدرسه نمازی' => 'نمازی', 'حسین مفتاح' => 'مفتاح', 'سلطنتی (کاخ گلستان)' => 'سلطنتی',
+                'دکتر علی اصغر مهدوی' => 'مهدوی', 'ملی فارس' => 'ملی', 'فاضل خوانساری' => 'فاضل',
+                'دانشکده ادبیات' => 'ادبیات', 'دانشکدۀ ادبیات' => 'ادبیات', 'ادبیات مشهد' => 'ادبیات',
+                'دار الحدیث' => 'دارالحدیث', 'دارالحدیث' => 'دارالحدیث', 'امام جمعه زنجان' => 'امام جمعه', 'امام جمعۀ زنجان' => 'امام جمعه',
+                'خانقاه نور بخش' => 'نوربخش', 'مدرسۀ حجتیه' => 'حجتیه', 'عمومی اصفهان' => 'عمومی اصفهان (فرهنگ سابق)',
+                'عمومی. اصفهان' => 'عمومی اصفهان (فرهنگ سابق)', 'شاه چراغ' => 'شاهچراغ', 'مدرسۀ امام صادق علیه السلام' => 'امام صادق',
+                'دانشگاه اصفهان' => 'دانشگاه', 'دانشکدۀ حقوق' => 'حقوق', 'دانشکده حقوق' => 'حقوق',
+                'آستان عبد العظیم' => ['تهران', 'عبدالعظیم'], 'آستان عبدالعظیم' => ['تهران', 'عبدالعظیم'],
+                'دائرة المعارف بزرگ اسلامی' => 'دائرة المعارف', 'مدرسۀ چهل ستون' => 'چهل ستون', 'خانقاه احمدیه' => 'خانقاه احمدیه',
+                'کاظم مدیر شانه‌چی' => 'مدیر شانه چی', 'محمود فرهاد معتمد' => 'فرهاد معتمد', 'مدرسۀ باقریه' => 'مدرسه باقریه',
+                'مدرسۀ آیة اللّٰه خویی' => 'مدرسه آیة الله خوئی', 'مینوی' => 'مینوی', 'مؤسسۀ لغتنامه دهخدا' => 'لغت نامه دهخدا',
+                'مدرسۀ امام عصر (عج)' => 'امام عصر', 'مدرسۀ امام عصر علیه السلام' => 'امام عصر',
+            ],
+        ],
+    ],
+    // Mushar's Persian printed books (step 14.726): «(رجوع شود به) شمع و جمع», «رجوع شود به قران النیرین», «(رجوع شود به
+    // داستان دوستان)» send to the book's own entry of that title (LinkPageRefsCommand::see)
+    'mushar-fa' => [
+        'references' => [
+            'see' => '/\(?[^\S\n]*رجوع[^\S\n]+شود[^\S\n]+به[^\S\n]*\)?[^\S\n]*(?<title>[^\n()]{2,80}?)[^\S\n]*(?=[.)]|\n|$)/u',
+        ],
+    ],
     // the Masjid-e A'zam catalogue's «به جلد 2 ص 304 رجوع شود», «به ج 1 ص 219 مراجعه شود», «به جلد 2 ص 286 همین فهرست
     // رجوع شود» (step 14.513): a volume and page of itself, between «به» and «رجوع/مراجعه»; bounded by its own volumes'
     // pages, as it has no entry in config('bibliography.sources')
@@ -195,15 +231,42 @@ return [
     ],
     // Kahhala's «أعيان الشيعة 5: 47» (step 14.523): part 5 page 47 of al-A'yan's 56-part first printing; the life of the
     // citing entry's subject is looked for in that part of the ten volumes the site has (PageLinks\EarlierPrinting)
+    // and its «روضات الجنات 409», «روضات الجنات 7- 9» (step 14.724): a page of Rawdat's one-volume lithograph, placed in
+    // the site's eight volumes by the anchors of config('bibliography.sources.rawdat.earlier.lithograph'); a volume and
+    // page, «روضات الجنات 1: 27», is of another printing and is not read
     'kahhala' => [
         'earlier' => [
-            'source' => 'ayan',
-            'printing' => 'parts',
-            'forms' => [
-                '(?<![\p{L}\p{M}])[اأ]ع[يی]ان\s+ال[شس][يی]ع[ةه]\s*[:،,]?\s*(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})(?![\d:\/])',
+            [
+                'source' => 'ayan',
+                'printing' => 'parts',
+                'forms' => [
+                    '(?<![\p{L}\p{M}])[اأ]ع[يی]ان\s+ال[شس][يی]ع[ةه]\s*[:،,]?\s*(?<part>\d{1,2})\s*:\s*(?<page>\d{1,4})(?![\d:\/])',
+                ],
+            ],
+            [
+                'source' => 'rawdat',
+                'printing' => 'lithograph',
+                'forms' => [
+                    '(?<![\p{L}\p{M}])روضات(?:\s+الجنات|\s+الجناب)?\s*[:،,]?\s*(?<page>\d{1,3})(?:\s*-\s*(?<to>\d{1,3}))?(?![\d:\/])',
+                ],
             ],
         ],
     ],
+    // Sarkis's and Zirikli's «روضات الجنات 219», «روضات الجنات 369- 372»: Rawdat's lithograph, as Kahhala's (step 14.724)
+    'sarkis' => ['earlier' => [[
+            'source' => 'rawdat',
+            'printing' => 'lithograph',
+            'forms' => [
+                '(?<![\p{L}\p{M}])روضات(?:\s+الجنات|\s+الجناب)?\s*[:،,]?\s*(?<page>\d{1,3})(?:\s*-\s*(?<to>\d{1,3}))?(?![\d:\/])',
+            ],
+        ]]],
+    'zirikli' => ['earlier' => [[
+            'source' => 'rawdat',
+            'printing' => 'lithograph',
+            'forms' => [
+                '(?<![\p{L}\p{M}])روضات(?:\s+الجنات|\s+الجناب)?\s*[:،,]?\s*(?<page>\d{1,3})(?:\s*-\s*(?<to>\d{1,3}))?(?![\d:\/])',
+            ],
+        ]]],
     // Tabaqat's «ذ», al-Dhari'a by the same author (step 14.103): «(ذ 243:16)» page and volume (some volume first, read in
     // the order that fits), «(ذ 4 رقم 483)» or «(ذ 150:1 رقم 720)» the entry's number in its volume, which «قم» misprints
     'tabaqat' => [

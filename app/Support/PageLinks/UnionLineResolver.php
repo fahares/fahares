@@ -82,7 +82,8 @@ class UnionLineResolver
         if (! $libraries) {
             return [null, 'no-library'];
         }
-        $shelf = UnionLines::shelfmark($line['shelfmark']);
+        // a line that prints the number as the site writes it (LibraryLines), not right to left as Dena does
+        $shelf = ($line['site_order'] ?? false) ? preg_replace('/\s+/u', '', $line['shelfmark']) : UnionLines::shelfmark($line['shelfmark']);
         $main = UnionLines::main($line['shelfmark']);
         $exact = $base = [];
         foreach ($libraries as $l) {
