@@ -19155,6 +19155,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
 - **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
 - **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
+
 ### گام ۱۴.۷۱۳: صف بررسی جفت‌های نامعلوم مؤید و رضوی، و ادغام کاتب دورۀ مفتاح الکرامه
 - **داده:** `database/data/moayyed_razavi_twins_3.json`: `fix`، `note`، `credit` (نام پیشنهاددهنده)، ۳۰ `queue` (`removed` مؤید، `kept` رضوی، `cluster`، `verdict` و `question`، متن پیشنهاد) و یک `people` (67498 ← 67505، با `why`).
 - **`FormerLocation`:** `of($copy, $note)` (کتابخانه، شهر، شماره، `range_from/to`، `folios`، `catalog` از `catalog_citation`، `note`)، `add` و `remove` (ذخیره نمی‌کنند). فرمان هم اکنون از این‌ها استفاده می‌کند.
@@ -19216,6 +19217,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`resources/views/errors/`:** `layout` (از `layouts.app`؛ `robots` برابر `noindex, follow`؛ بخش‌های `heading`، `message`، `search`، `actions`، `footnote`) برای `404`، `403`، `419`، `429` و `4xx`. نشانی‌ای که به هیچ مسیری نخورد میان‌افزار `SetLocale` را نمی‌گذراند، پس `layout` زبان را از پیشوند نشانی (`Locales::publicCodes()` و `prefix()`) می‌گیرد.
 - **`plain`** برای `500` و `5xx`: HTML مستقل با CSS درون‌خطی (رنگ‌های `app.css`، مانند `docker/down/index.html`)، بی `@vite` و بی پرس‌وجوی پایگاه داده، چون همین‌ها ممکن است علت خطا باشند. `503` (حالت `artisan down`) خروجی `DatabaseUnavailable::page()` است.
 - **آزمون:** `ErrorPagesTest` (نشانی ناموجود، رکورد ناموجود، و نبود `/build/` در صفحۀ ۵۰۰). کلیدهای تازه در `lang/ar.json`.
+
+### گام ۱۴.۷۱۶: شمارۀ نسخه‌های گرفته‌شده
+
+- **دادۀ تصمیم:** `fahares-sources/fankha/pdf-check/shelfmarks/shelfmark_twins_ocr.json` (۵۳ اصلاح، بی ادغام، قالب `fahares:merge-shelfmark-twins`)؛ داوری‌ها در `verdict_*.json` و داوری نسخه‌های هم‌شماره در `holders/verdict_*.json`. رونوشت در پیکره: `reconciliations/fankha_ocr_shelfmark_taken_step14_716.tsv`.
+- **اجرا:** `merge-shelfmark-twins --data=… --backup=… --apply` در یک `prod-run` با فایل‌های فرستاده با `tar`؛ پیدا کردن نسخه با کتابخانه، اثر و شماره است، پس جایی که دو نسخۀ یک اثر یک شماره دارند «not found» می‌دهد. #۱۰۶۷۸ با شناسه و `Manuscript::save()` اصلاح شد (لاگ ممیزی ۲۷۶۰۷۲، `corpus_fix` «step 14.716 shelfmark holder»).
+- **صف پنل:** ۵۳ ردیف `manuscript_reviews` نوع `fankha_shelfmark` به `fixed` رفت، با `decision` به قالب پنل (`reading`، `as`، `written`) و `step` و `audit_log`. پشتیبان: `step14_716_reviews_before.json`.
+- **پشتیبان‌ها:** `step14_716_shelfmarks_before.json` (۵۳ ردیف شماره و کلیدها)، `step14_716_merge_shelfmark_twins_backup.json` (پشتیبان دستور، برای `--revert`)، `step14_716_copy10678_before.txt`.
+
 ### گام ۱۴.۷۱۷: `PrintedPage::headings()` و `cutAround()`
 - **جای کار:** در `marks()`، پس از کنار گذاشتن نشان‌های هم‌پوش و پیش از `citations()` و `scribes()`. پس `authorLinesOf` هم آن را دارد.
 - **شرط:** هر نشان `work` که اثرش یک نویسنده دارد (`author` و `authors` با هم). نویسنده از اثر نسخه یا از خود اثر در `$entries` گرفته می‌شود.
@@ -19236,3 +19245,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`LinkPageRefsCommand::libraryLines()`:** با `holdings.reader = library_lines` فراخوانده می‌شود.
   - عنوان، عنوان مدخلی است که `PageText::holder()` برای جای سطر می‌دهد، از `source_items`.
   - روش‌ها پیشوند `line:` دارند. پس همان فهرست `ENABLED` دنا به کار می‌رود و روش تازه‌ای افزوده نشد.
+
+### گام ۱۴.۷۱۸: `ReviewedDriftCommand` و لاگ `merge`
+
+- پرسش لاگ‌ها اکنون `merge` با `user_id` را هم می‌خواند و به ترتیب `id` پیش می‌رود. چنین لاگی همۀ انتظارهای پیشین آن رکورد را پاک می‌کند (`unset($expected[$auditable_id])`)، و تأییدهای پس از آن دوباره انتظار می‌سازند. ادغامی که `rollback_merge` با `rolled_back_log_id` آن آمده باشد کنار می‌ماند (فهرست بازگرداندنی‌ها اکنون `rollback_merge` را هم دارد).
+- نمونه: اثر 25904، تأیید `alternative_titles=null` (لاگ 274997، ۲۵ آذر)، سپس ادغام 15900 به دست کاربر ۲ (لاگ 275114، ۲۶ آذر) که «تعلیم خط» را به نام‌های دیگر افزود.
+- **آزمون:** `test_a_reviewers_later_merge_stands_over_earlier_corrections`: ادغام بازبین هشدار را برمی‌دارد؛ ادغام بی‌کاربر و ادغام بازگردانده هشدار را نگه می‌دارند.
