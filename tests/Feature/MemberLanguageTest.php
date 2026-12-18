@@ -86,7 +86,7 @@ class MemberLanguageTest extends TestCase
         $notice->id = 'test';
 
         $mail = fn (User $user) => \App\Support\Locales::in($user->preferredLocale(), fn () => $notice->toMail($user));
-        $this->assertSame('الانتقال إلى فهارس', $mail($arabic)->actionText);
+        $this->assertSame('الانتقال إلى موقع فهارس', $mail($arabic)->actionText);
         $this->assertStringContainsString('/ar', $mail($arabic)->actionUrl);
         $this->assertSame('رفتن به فهارس', $mail($persian)->actionText);
         $this->assertStringNotContainsString('/ar', $mail($persian)->actionUrl);
