@@ -19217,3 +19217,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`resources/views/errors/`:** `layout` (از `layouts.app`؛ `robots` برابر `noindex, follow`؛ بخش‌های `heading`، `message`، `search`، `actions`، `footnote`) برای `404`، `403`، `419`، `429` و `4xx`. نشانی‌ای که به هیچ مسیری نخورد میان‌افزار `SetLocale` را نمی‌گذراند، پس `layout` زبان را از پیشوند نشانی (`Locales::publicCodes()` و `prefix()`) می‌گیرد.
 - **`plain`** برای `500` و `5xx`: HTML مستقل با CSS درون‌خطی (رنگ‌های `app.css`، مانند `docker/down/index.html`)، بی `@vite` و بی پرس‌وجوی پایگاه داده، چون همین‌ها ممکن است علت خطا باشند. `503` (حالت `artisan down`) خروجی `DatabaseUnavailable::page()` است.
 - **آزمون:** `ErrorPagesTest` (نشانی ناموجود، رکورد ناموجود، و نبود `/build/` در صفحۀ ۵۰۰). کلیدهای تازه در `lang/ar.json`.
+
+### گام ۱۴.۷۱۶: شمارۀ نسخه‌های گرفته‌شده
+
+- **دادۀ تصمیم:** `fahares-sources/fankha/pdf-check/shelfmarks/shelfmark_twins_ocr.json` (۵۳ اصلاح، بی ادغام، قالب `fahares:merge-shelfmark-twins`)؛ داوری‌ها در `verdict_*.json` و داوری نسخه‌های هم‌شماره در `holders/verdict_*.json`. رونوشت در پیکره: `reconciliations/fankha_ocr_shelfmark_taken_step14_716.tsv`.
+- **اجرا:** `merge-shelfmark-twins --data=… --backup=… --apply` در یک `prod-run` با فایل‌های فرستاده با `tar`؛ پیدا کردن نسخه با کتابخانه، اثر و شماره است، پس جایی که دو نسخۀ یک اثر یک شماره دارند «not found» می‌دهد. #۱۰۶۷۸ با شناسه و `Manuscript::save()` اصلاح شد (لاگ ممیزی ۲۷۶۰۷۲، `corpus_fix` «step 14.716 shelfmark holder»).
+- **صف پنل:** ۵۳ ردیف `manuscript_reviews` نوع `fankha_shelfmark` به `fixed` رفت، با `decision` به قالب پنل (`reading`، `as`، `written`) و `step` و `audit_log`. پشتیبان: `step14_716_reviews_before.json`.
+- **پشتیبان‌ها:** `step14_716_shelfmarks_before.json` (۵۳ ردیف شماره و کلیدها)، `step14_716_merge_shelfmark_twins_backup.json` (پشتیبان دستور، برای `--revert`)، `step14_716_copy10678_before.txt`.
