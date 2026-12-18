@@ -63,7 +63,7 @@ class DenaLineCatalogueTest extends TestCase
             '۶۵۹۹۷. (تهران - ملک ش: ۲۷۳۹) جلال الدین / نسخ / ۲۰۰',
             'برگ / [ف: ۱ - ۱۱۶]',
         ])]);
-        $html = $this->get('/sources/dena/3/page/10')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dena/3/page/10')->assertOk()->getContent();
         $this->assertMatchesRegularExpression('/open-catalog-viewer[^>]*&quot;catalog&quot;:&quot;malek&quot;[^>]*&quot;page&quot;:116/u', $html);
     }
 

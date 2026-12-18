@@ -255,6 +255,6 @@ class SubjectCatalogerSuggestionTest extends TestCase
         // the reviewer's convert form and the record picker find them by their page links
         $this->assertSame(12, \App\Http\Controllers\Admin\SuggestionController::recordId('subject', 'https://fahares.net/subjects/12-کلام'));
         $subject = $this->subject(['name' => 'منطق آزمون']);
-        $this->getJson('/api/suggestions/lookup?type=subject&q=' . urlencode('منطق آزمون'))->assertOk()->assertJsonFragment(['id' => $subject->id]);
+        $this->getJson('/fa/api/suggestions/lookup?type=subject&q=' . urlencode('منطق آزمون'))->assertOk()->assertJsonFragment(['id' => $subject->id]);
     }
 }

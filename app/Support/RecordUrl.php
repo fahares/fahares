@@ -24,7 +24,15 @@ class RecordUrl
         $hosts = array_unique(array_filter([parse_url((string) config('app.url'), PHP_URL_HOST), $served, 'fahares.net', 'www.fahares.net']));
         $host = implode('|', array_map(fn ($h) => preg_quote($h, '~'), $hosts));
 
-        return '~https?://(?:' . $host . ')(?::\d+)?(/(?:manuscripts|works|people|libraries|sources)/[^\s<>"\'«»()،]+)~u';
+        return '~https?://(?:' . $host . ')(?::\d+)?((?:/(?:' . self::prefixes() . '))?/(?:manuscripts|works|people|libraries|sources)/[^\s<>"\'«»()،]+)~u';
+    }
+
+    /** The language prefixes an address may begin with, as a pattern's alternatives */
+    private static function prefixes(): string
+    {
+        $prefixes = array_filter(array_column(config('locales.supported', []), 'prefix'));
+
+        return implode('|', array_map(fn ($prefix) => preg_quote($prefix, '~'), $prefixes)) ?: '(?!)';
     }
 
     /**
@@ -36,6 +44,8 @@ class RecordUrl
     {
         $path = rawurldecode((string) (parse_url($url, PHP_URL_PATH) ?? $url));
         $path = rtrim($path, '/.،,');
+        // the address of any language shows the same record: /fa/works/12, /ar/works/12 and the old /works/12
+        $path = preg_replace('~^/(?:' . self::prefixes() . ')(?=/)~', '', $path);
 
         if (preg_match('~^/(manuscripts|works|people|libraries)/(\d+)~', $path, $m)) {
             $class = ['manuscripts' => Manuscript::class, 'works' => Work::class, 'people' => Person::class, 'libraries' => Library::class][$m[1]];

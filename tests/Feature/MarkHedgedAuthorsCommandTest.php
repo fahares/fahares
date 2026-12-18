@@ -34,8 +34,8 @@ class MarkHedgedAuthorsCommandTest extends TestCase
         $this->assertNull($row($sure)->certainty);
         $this->assertSame(['مصری، عبدالمجید', null, 'doubtful'], [$row($bare)->name, $row($bare)->person_id, $row($bare)->certainty]);
         $this->assertSame(['مصری، عبدالمجید', 'این رساله مختصری است'], [$bare->fresh()->author_name, $bare->fresh()->description]);
-        $this->followingRedirects()->get("/works/{$hedged->id}")->assertOk()->assertSee('(؟)', false);
-        $this->followingRedirects()->get("/works/{$sure->id}")->assertOk()->assertDontSee('(؟)', false);
+        $this->followingRedirects()->get("/fa/works/{$hedged->id}")->assertOk()->assertSee('(؟)', false);
+        $this->followingRedirects()->get("/fa/works/{$sure->id}")->assertOk()->assertDontSee('(؟)', false);
 
         // a second run finds nothing left
         $this->artisan('fahares:mark-hedged-authors', ['--file' => $file])->expectsOutputToContain('marked                0')->assertSuccessful();

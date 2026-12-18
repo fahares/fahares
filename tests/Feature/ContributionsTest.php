@@ -118,7 +118,7 @@ class ContributionsTest extends TestCase
             $this->suggestion($m, ['user_id' => $researcher->id, 'kind' => 'general', 'field_name' => null, 'standing' => null, 'suggested_value' => "کلی بی‌خلاصه {$this->tag}"]),
         ];
 
-        $page = $this->get('/contributions?type=manuscript')->assertOk();
+        $page = $this->get('/fa/contributions?type=manuscript')->assertOk();
         foreach ([$credited, $anonymous, $guest, $staff] as $s) {
             $page->assertSee('data-contribution="' . $s->id . '"', false);
         }
@@ -151,7 +151,7 @@ class ContributionsTest extends TestCase
         $this->suggestion($m, ['kind' => 'general', 'field_name' => null, 'standing' => null, 'public_note' => "خلاصۀ داور {$this->tag}",
             'rationale_citation' => "توضیح پیام کلی {$this->tag}"]);
 
-        $this->get('/contributions?type=manuscript')->assertOk()
+        $this->get('/fa/contributions?type=manuscript')->assertOk()
             ->assertSee('data-contribution-evidence', false)
             ->assertSee("مستند فیلد {$this->tag}")
             ->assertSee('<a href="https://example.org/a"', false)
@@ -179,7 +179,7 @@ class ContributionsTest extends TestCase
         // Nobody without a credited correction has a page, so an id reveals nothing
         $this->suggestion($m, ['user_id' => $other->id]);
         $this->get(route('contributors.show', $other))->assertNotFound();
-        $this->get('/contributors/999999999')->assertNotFound();
+        $this->get('/fa/contributors/999999999')->assertNotFound();
     }
 
     public function test_a_move_reads_the_earlier_work_from_the_resolution_or_the_audit_log()
@@ -207,7 +207,7 @@ class ContributionsTest extends TestCase
     public function test_avatar_upload_replace_and_remove()
     {
         $user = $this->user();
-        $this->actingAs($user)->get('/settings/profile')->assertOk()->assertSee('تصویر کاربر');
+        $this->actingAs($user)->get('/fa/settings/profile')->assertOk()->assertSee('تصویر کاربر');
 
         $this->post('/settings/profile/avatar', ['avatar' => UploadedFile::fake()->image('me.jpg', 600, 400)])->assertRedirect();
         $user->refresh();
@@ -262,9 +262,9 @@ class ContributionsTest extends TestCase
         $m = $this->manuscript();
 
         $anonymous = $this->suggestion($m, ['user_id' => $user->id]);
-        $this->get('/contributions?type=manuscript')->assertDontSee($url, false);
+        $this->get('/fa/contributions?type=manuscript')->assertDontSee($url, false);
 
         $anonymous->update(['credit_name' => "نام {$this->tag}"]);
-        $this->get('/contributions?type=manuscript')->assertSee($url, false);
+        $this->get('/fa/contributions?type=manuscript')->assertSee($url, false);
     }
 }

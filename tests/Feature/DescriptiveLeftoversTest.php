@@ -101,7 +101,7 @@ class DescriptiveLeftoversTest extends TestCase
         $this->assertSame([null, true, 'شاید'], [$doubted->fresh()->scribe_name, $doubted->fresh()->is_autograph, $doubted->fresh()->autograph_hedge]);
         $this->assertSame(['پنجشنبه دهه سوم محرم 1293ق', 1293], [$dated->fresh()->copy_date_raw, $dated->fresh()->copy_date_from]);
         $this->assertSame('دستخط مؤلف (شاید)', $doubted->fresh()->autograph_label);
-        $this->followingRedirects()->get("/manuscripts/{$doubted->id}")->assertOk()->assertSee('دستخط مؤلف (شاید)');
+        $this->followingRedirects()->get("/fa/manuscripts/{$doubted->id}")->assertOk()->assertSee('دستخط مؤلف (شاید)');
 
         // a second run finds nothing left
         $this->artisan('fahares:fix-script-scribe-leftovers', ['--file' => $file])->expectsOutputToContain('already             5')->assertSuccessful();

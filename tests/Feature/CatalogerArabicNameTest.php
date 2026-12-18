@@ -28,7 +28,7 @@ class CatalogerArabicNameTest extends TestCase
         $this->cataloger = Cataloger::create(['name' => 'محمدتقی دانش‌پژوه', 'slug' => 'ca-' . uniqid(), 'name_ar' => 'محمد تقي دانش بژوه', 'name_ar_source' => 'manual']);
     }
 
-    private function path(string $prefix = ''): string
+    private function path(string $prefix = '/fa'): string
     {
         return $prefix . '/catalogers/' . rawurlencode($this->cataloger->getRouteKey());
     }
@@ -92,7 +92,7 @@ class CatalogerArabicNameTest extends TestCase
         $key = $this->cataloger->getRouteKey();
         app()->setLocale('ar');
         $this->assertSame($key, $this->cataloger->fresh()->getRouteKey());
-        $this->assertStringEndsWith($this->path(), route('catalogers.show', $this->cataloger));
+        $this->assertStringEndsWith($this->path(''), route('catalogers.show', $this->cataloger));
         $this->assertStringContainsString(rawurlencode($key), route('ar.catalogers.show', $this->cataloger));
     }
 
@@ -102,7 +102,7 @@ class CatalogerArabicNameTest extends TestCase
         $this->assertStringContainsString('محمد تقي دانش بژوه', $ar);
         $this->assertStringNotContainsString('>محمدتقی دانش‌پژوه<', $ar);
 
-        $fa = $this->get('/catalogers')->assertOk()->getContent();
+        $fa = $this->get('/fa/catalogers')->assertOk()->getContent();
         $this->assertStringContainsString('محمدتقی دانش‌پژوه', $fa);
         $this->assertStringNotContainsString('محمد تقي دانش بژوه', $fa);
     }
@@ -128,7 +128,7 @@ class CatalogerArabicNameTest extends TestCase
         $this->assertStringContainsString('محمد تقي دانش بژوه', $ar);
         $this->assertStringNotContainsString('>محمدتقی دانش‌پژوه<', $ar);
 
-        $fa = $this->get($path)->assertOk()->getContent();
+        $fa = $this->get('/fa' . $path)->assertOk()->getContent();
         $this->assertStringContainsString('محمدتقی دانش‌پژوه', $fa);
         $this->assertStringNotContainsString('محمد تقي دانش بژوه', $fa);
     }

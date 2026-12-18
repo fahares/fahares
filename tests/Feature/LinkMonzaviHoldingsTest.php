@@ -129,7 +129,7 @@ class LinkMonzaviHoldingsTest extends TestCase
             $this->assertSame($l->span, mb_substr($text, $l->offset, mb_strlen($l->span)));
         }
 
-        $html = $this->get('/sources/monzavi/10/page/151')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/monzavi/10/page/151')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('manuscripts.show', $inTehran->id) . '" id="r' . $links[1]->offset . '" class="book-sheet__mark book-sheet__mark--copy"', $html);
 
         // an editor's rejection stays on the next run

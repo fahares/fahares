@@ -127,7 +127,7 @@ class ShelfmarkCataloguesTest extends TestCase
         $this->assertNull($log->old_values['page_start']);
         // the page view marks the copy's line, though Fankha's citation names no volume
         Extractors::forget();
-        $this->get("/sources/{$source->code}/1/page/290")->assertOk()
+        $this->get("/fa/sources/{$source->code}/1/page/290")->assertOk()
             ->assertSee('<a href="' . route('manuscripts.show', $alone->citable) . '" class="book-sheet__mark book-sheet__mark--manuscript"', false);
     }
 

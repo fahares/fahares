@@ -74,7 +74,7 @@ class CollectiveReviewTest extends TestCase
             ->assertSee('اصلاحات و تعلیقات')->assertDontSee('اصلاحات پژوهشگران')
             ->assertSee('id="review"', false)->assertSee(config('contributions.review_title'))
             ->assertSee(route('contribute.next', 'catalog'));
-        $this->get('/contribute')->assertRedirect(route('contributions.index') . '#review');
+        $this->get('/fa/contribute')->assertRedirect(route('contributions.index') . '#review');
         $this->assertStringNotContainsString('تصحیح', route('contribute.next', 'catalog'));
     }
 

@@ -25,7 +25,7 @@ class SourcesShelfTest extends TestCase
         [$catalogue] = $this->catalogue();
         Source::create(['code' => 'empty-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'منبعی بی‌داده']);
 
-        $this->get('/sources')->assertOk()
+        $this->get('/fa/sources')->assertOk()
             ->assertSee('منابع و مراجع', false)
             ->assertSee('data-source-kind="' . Source::KIND_LIBRARY_CATALOGUE . '"', false)
             ->assertSee('data-source="' . $catalogue->code . '"', false)
@@ -37,14 +37,14 @@ class SourcesShelfTest extends TestCase
     {
         [$catalogue, $volume, $library] = $this->catalogue();
 
-        $this->get('/sources/' . $catalogue->code)->assertOk()
+        $this->get('/fa/sources/' . $catalogue->code)->assertOk()
             ->assertSee('<meta name="description"', false)
             ->assertDontSee('noindex', false)
             ->assertSee('فهرست نسخه‌های خطی کتابخانه آزمون', false)
             ->assertSee(route('libraries.show', $library), false)
             ->assertSee('data-volume="1"', false)
             ->assertSee(route('source-pages.show', [$catalogue->code, 1, 17]), false);
-        $this->get('/sources/nothing-here')->assertNotFound();
+        $this->get('/fa/sources/nothing-here')->assertNotFound();
 
         // the library's page lists its catalogue
         $this->get(route('libraries.show', $library))->assertOk()->assertSee('data-library-catalogues', false)
@@ -58,7 +58,7 @@ class SourcesShelfTest extends TestCase
         SourceEntry::create(['citable_type' => Work::class, 'citable_id' => Work::first()->id, 'source_id' => $bib->id, 'volume_number' => 1, 'page_start' => 1,
             'role' => SourceEntry::ROLE_CITATION, 'origin' => 'bibliography', 'status' => SourceEntry::STATUS_VERIFIED]);
 
-        $html = $this->get('/sources')->assertOk()->getContent();
+        $html = $this->get('/fa/sources')->assertOk()->getContent();
         $this->assertLessThan(strpos($html, 'data-source-kind="' . Source::KIND_LIBRARY_CATALOGUE . '"'), strpos($html, 'data-source-kind="' . Source::KIND_BIBLIOGRAPHY . '"'));
     }
 
@@ -69,7 +69,7 @@ class SourcesShelfTest extends TestCase
         SourceEntry::create(['citable_type' => Work::class, 'citable_id' => Work::first()->id, 'source_id' => $union->id, 'volume_number' => 1, 'page_start' => 1,
             'role' => SourceEntry::ROLE_CITATION, 'origin' => 'bibliography', 'status' => SourceEntry::STATUS_VERIFIED]);
 
-        $html = $this->get('/sources')->assertOk()->assertDontSee('data-source-kind="' . Source::KIND_UNION_CATALOGUE . '"', false)->getContent();
+        $html = $this->get('/fa/sources')->assertOk()->assertDontSee('data-source-kind="' . Source::KIND_UNION_CATALOGUE . '"', false)->getContent();
         $section = strpos($html, 'data-source-kind="' . Source::KIND_LIBRARY_CATALOGUE . '"');
         $this->assertLessThan(strpos($html, 'data-source="union-test"'), $section);
     }
@@ -83,14 +83,14 @@ class SourcesShelfTest extends TestCase
             'volume_number' => 1, 'page_start' => 40, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => 'catalogue', 'status' => SourceEntry::STATUS_VERIFIED]);
 
         // both, in the book's order, each with its page; the page the site has the text of opens it
-        $html = $this->get('/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-linked="manuscripts"', false)
+        $html = $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-linked="manuscripts"', false)
             ->assertSee(route('source-pages.show', [$catalogue->code, 1, 17]), false)->getContent();
         $this->assertLessThan(strpos($html, 'شرح الكافية'), strpos($html, 'القرآن الکریم</a>'));
 
         // a title written with the Persian letters finds the Arabic one
-        $this->get('/sources/' . $catalogue->code . '?q=' . urlencode('کافیه'))->assertOk()
+        $this->get('/fa/sources/' . $catalogue->code . '?q=' . urlencode('کافیه'))->assertOk()
             ->assertSee(route('manuscripts.show', $manuscript), false)->assertDontSee('القرآن الکریم</a>', false);
-        $this->get('/sources/' . $catalogue->code . '?q=' . urlencode('ناموجود'))->assertOk()->assertSee('چیزی با این عنوان پیدا نشد', false);
+        $this->get('/fa/sources/' . $catalogue->code . '?q=' . urlencode('ناموجود'))->assertOk()->assertSee('چیزی با این عنوان پیدا نشد', false);
     }
 
     public function test_a_book_in_one_volume_has_no_list_of_volumes_and_each_volume_names_its_catalogers()
@@ -107,13 +107,13 @@ class SourcesShelfTest extends TestCase
 
         // two volumes: a list, each with its catalogers
         $catalogue->update(['volumes_count' => 2]);
-        $this->get('/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-volumes', false)
+        $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-volumes', false)
             ->assertSee('data-volume-catalogers', false)->assertSee('رضا استادی', false)->assertSee('زیر نظر', false)
             ->assertSee(route('catalogers.show', $cataloger), false);
 
         // a book in one volume: its buttons and catalogers in the header
         $catalogue->update(['volumes_count' => 1]);
-        $this->get('/sources/' . $catalogue->code)->assertOk()->assertDontSee('data-source-volumes', false)
+        $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertDontSee('data-source-volumes', false)
             ->assertSee('data-read-volume', false)->assertSee('فهرست‌نگار:', false);
     }
 
@@ -129,7 +129,7 @@ class SourcesShelfTest extends TestCase
         try {
             $this->assertSame(asset("images/sources/covers/{$catalogue->code}.webp"), $catalogue->coverUrl());
             $this->assertSame($catalogue->coverUrl(), $edition->fresh()->coverUrl());
-            $this->get('/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-cover', false);
+            $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-cover', false);
         } finally {
             @unlink($file);
         }
@@ -145,7 +145,7 @@ class SourcesShelfTest extends TestCase
             ['title' => 'نمایه‌ها', 'page' => 900, 'level' => 1],
         ]]])])->assertSuccessful();
 
-        $html = $this->get('/sources/' . $catalogue->code)->assertOk()
+        $html = $this->get('/fa/sources/' . $catalogue->code)->assertOk()
             ->assertSee('۱ نسخه', false)
             ->assertSee('data-source-toc', false)
             ->assertSee('href="' . route('source-pages.show', [$catalogue->code, 1, 17]) . '" class="flex-1 min-w-0 text-ink hover:text-cinnabar">بخش شانزدهم فلسفه</a>', false)
@@ -156,7 +156,7 @@ class SourcesShelfTest extends TestCase
 
         // a book in one volume has its table of contents open under its header
         $catalogue->update(['volumes_count' => 1]);
-        $html = $this->get('/sources/' . $catalogue->code)->assertOk()->assertSee('فهرست مطالب', false)->getContent();
+        $html = $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertSee('فهرست مطالب', false)->getContent();
         $this->assertMatchesRegularExpression('/<details[^>]*\sopen\s[^>]*data-source-toc/u', $html);
     }
 
@@ -164,8 +164,8 @@ class SourcesShelfTest extends TestCase
     {
         [$catalogue] = $this->catalogue();
 
-        $this->get('/sources')->assertOk()->assertSee('data-source-cover-plain', false);
-        $this->get('/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-cover-plain', false);
+        $this->get('/fa/sources')->assertOk()->assertSee('data-source-cover-plain', false);
+        $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertSee('data-source-cover-plain', false);
     }
 
     public function test_the_page_text_turns_and_goes_to_a_page_from_a_bar_over_the_sheet()
@@ -222,7 +222,7 @@ class SourcesShelfTest extends TestCase
         touch($dir . '/p0017.webp');
         try {
             $this->getJson('/api/page-images/' . $volume->facsimile_code . '/1')->assertOk()
-                ->assertJson(['first' => 17, 'last' => 17, 'text' => url("/sources/{$catalogue->code}/1/page") . '/']);
+                ->assertJson(['first' => 17, 'last' => 17, 'text' => url("/fa/sources/{$catalogue->code}/1/page") . '/']);
         } finally {
             @unlink($dir . '/p0017.webp');
             @rmdir($dir);
@@ -236,19 +236,19 @@ class SourcesShelfTest extends TestCase
             'edition_of_id' => $catalogue->id, 'edition_label' => '۱۳۸۸']);
 
         // another printing of a printed book
-        $this->get('/sources/' . $catalogue->code)->assertOk()->assertSee('چاپ‌های دیگر')->assertDontSee('data-source-printed', false);
-        $this->get('/sources/' . $edition->code)->assertOk()->assertSee('چاپی از')->assertDontSee('data-source-unprinted', false);
-        $this->get('/sources')->assertOk()->assertSee('۲ چاپ');
+        $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertSee('چاپ‌های دیگر')->assertDontSee('data-source-printed', false);
+        $this->get('/fa/sources/' . $edition->code)->assertOk()->assertSee('چاپی از')->assertDontSee('data-source-unprinted', false);
+        $this->get('/fa/sources')->assertOk()->assertSee('۲ چاپ');
 
         // the cited catalogue was never printed
         $volume->update(['publication_year' => Source::UNPUBLISHED]);
         $this->assertTrue($catalogue->fresh()->isUnpublished());
-        $this->get('/sources/' . $catalogue->code)->assertOk()->assertSee('فهرست چاپی همین کتابخانه')->assertSee('data-source-printed', false)
+        $this->get('/fa/sources/' . $catalogue->code)->assertOk()->assertSee('فهرست چاپی همین کتابخانه')->assertSee('data-source-printed', false)
             ->assertSee(route('sources.show', $edition->code), false)->assertDontSee('چاپ‌های دیگر');
-        $this->get('/sources/' . $edition->code)->assertOk()->assertSee('data-source-unprinted', false)
+        $this->get('/fa/sources/' . $edition->code)->assertOk()->assertSee('data-source-unprinted', false)
             ->assertSee(route('sources.show', $catalogue->code), false)->assertDontSee('چاپی از');
         // «منابع و مراجع» and the library's page show the printed catalogue, the unprinted one after it
-        $this->get('/sources')->assertOk()->assertDontSee('۲ چاپ')
+        $this->get('/fa/sources')->assertOk()->assertDontSee('۲ چاپ')
             ->assertSee('data-source="' . $edition->code . '"', false)->assertDontSee('data-source="' . $catalogue->code . '"', false);
         $this->get(route('libraries.show', $catalogue->library))->assertOk()
             ->assertSeeInOrder([route('sources.show', $edition->code), route('sources.show', $catalogue->code), 'data-library-unprinted'], false);

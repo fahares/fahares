@@ -23,9 +23,9 @@
             this.dragging = null;
             this.saveOrder();
         },
-        async drop_(id) { await request(@js(url('/my/desk/reading')) + '/' + id, 'DELETE'); this.order = this.order.filter(x => x !== id) },
-        async read(id) { await request(@js(url('/my/desk/reading')) + '/' + id + '/read', 'POST'); location.reload() },
-        async unread(id) { await request(@js(url('/my/desk/reading')) + '/' + id + '/unread', 'POST'); location.reload() },
+        async drop_(id) { await request(@js(\App\Support\Locales::to('/my/desk/reading')) + '/' + id, 'DELETE'); this.order = this.order.filter(x => x !== id) },
+        async read(id) { await request(@js(\App\Support\Locales::to('/my/desk/reading')) + '/' + id + '/read', 'POST'); location.reload() },
+        async unread(id) { await request(@js(\App\Support\Locales::to('/my/desk/reading')) + '/' + id + '/unread', 'POST'); location.reload() },
      }">
     <p class="text-xs text-muted">
         {{ __('صفحه‌ها و مدخل‌های منابع را با دکمۀ «صف خواندن» در خود صفحه بیفزایید؛ در صفحۀ منبع «۱۰ صفحۀ بعد» هم یک‌جا افزوده می‌شود.') }}

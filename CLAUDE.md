@@ -17,6 +17,9 @@ numbers and deploys from colliding.
 The public site is being made multilingual (backlog item 138, `docs/plans/i18n-arabic.md`); Arabic is off in production
 until it is whole.
 
+- Every language is under its prefix, Persian too (`/fa/…`, step 14.719); an address without one is an old address
+  that moves to `/fa/…`. Take an address from `route()`, or from `Locales::to('/my/desk/notes')` where a script adds an
+  id to it; never write `url('/works/…')` or a bare path in a template, a script or a test's GET.
 - In a public template, show numbers with `Num::digits` / `Num::num` and the site's own dates with `@jdate` or
   `LocalDate::format`, not `Fa::` or `Jalali::`: a test fails on those. `Fa` and `Jalali` stay for keys, index fields,
   stored data, commands and the panel.

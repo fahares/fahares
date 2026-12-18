@@ -4,7 +4,7 @@
  * The languages of the public site (backlog item 138, docs/plans/i18n-arabic.md). Nothing in the code names a language:
  * a new one is an entry here, its lang/ files and its translations.
  *
- * prefix  the first segment of the language's addresses; null for the default language, whose addresses have none
+ * prefix  the first segment of the language's addresses; null gives the default language the addresses without one
  * digits    the digits numbers are shown in: persian ۰۱۲, arabic-indic ٠١٢ or latin 012 (App\Support\Num)
  * thousands the separator of thousands
  * calendar  the calendar of the site's own dates (a post's day, «updated on»): persian (solar Hijri) or gregorian
@@ -25,14 +25,24 @@
  *         site's languages (App\Support\LocaleGuess)
  */
 return [
+    // The language the records are written in and the keys of lang/ are: what a page falls back to
     'default' => 'fa',
+
+    /*
+     * No language owns the addresses without a prefix (step 14.719): Persian is under /fa as Arabic is under /ar. An
+     * old address without one (/works/12) moves for good to the default language's (/fa/works/12). The bare home
+     * address goes to the visitor's language, and to this one when it is not known (a crawler, a browser that asks
+     * for neither); the same language is the «x-default» of a page's hreflang group. A language that is not public
+     * yet cannot be it: the default one stands in.
+     */
+    'root' => env('LOCALE_ROOT', 'fa'),
 
     // A visitor who opens any page of a beta language with ?preview=<key> keeps seeing it for the session
     'preview_key' => env('LOCALE_PREVIEW_KEY'),
 
     'supported' => [
         'fa' => [
-            'prefix' => null,
+            'prefix' => 'fa',
             'name' => 'فارسی',
             'dir' => 'rtl',
             'hreflang' => 'fa',

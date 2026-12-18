@@ -92,7 +92,7 @@ class MonzaviSourceTest extends TestCase
             ->assertSee($tie->sourceItem->url(), false)
             ->assertDontSee('دیدن برگه در فهرستواره', false)
             ->assertDontSee('catalogs/monzavi', false);
-        $this->get('/sources/monzavi/6/361-2')->assertOk()->assertSee('تحفة الایادی', false);
+        $this->get('/fa/sources/monzavi/6/361-2')->assertOk()->assertSee('تحفة الایادی', false);
     }
 
     public function test_title_forms_add_the_translation_heading_and_the_quoted_title()

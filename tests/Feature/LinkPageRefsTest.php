@@ -83,7 +83,7 @@ class LinkPageRefsTest extends TestCase
         // the library's links stay
         $this->assertSame(4, DB::table('source_page_links')->where('target_type', Library::class)->count());
 
-        $html = $this->get('/sources/dharia/19/page/170')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dharia/19/page/170')->assertOk()->getContent();
         $url = route('manuscripts.show', $inMajlis->id);
         $this->assertStringContainsString('<a href="' . $url . '" id="m0" class="book-sheet__mark book-sheet__mark--copy"', $html);
         $this->assertMatchesRegularExpression('~<a href="' . preg_quote($url, '~') . '" class="book-sheet__mark book-sheet__mark--copy"[^>]*>۱۰۱۲</a>~u', $html);
@@ -93,7 +93,7 @@ class LinkPageRefsTest extends TestCase
         DB::table('source_page_links')->where('target_id', $inMajlis->id)->where('target_type', Manuscript::class)->update(['rejected_at' => now()]);
         $this->artisan('sources:link-page-refs', ['source' => 'dharia', '--only' => 'copies'])->assertSuccessful();
         $this->assertSame(3, DB::table('source_page_links')->where('target_type', Manuscript::class)->count());
-        $html = $this->get('/sources/dharia/19/page/170')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dharia/19/page/170')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('libraries.show', $majlis) . '" id="m0" class="book-sheet__mark book-sheet__mark--library"', $html);
 
         $this->followingRedirects()->get(route('manuscripts.show', $inIlahiyat->id))->assertOk()->assertSee('یادکرد در منابع')
@@ -125,7 +125,7 @@ class LinkPageRefsTest extends TestCase
         ], $links->map(fn ($l) => [$l->span, $l->target_type, $l->target_id, $l->method])->all());
         $this->assertSame('(161:7)', mb_substr($text, $links[0]->offset, 7));
 
-        $html = $this->get('/sources/dharia/19/page/170')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dharia/19/page/170')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . $named->url() . '" id="r' . $links[0]->offset . '" class="book-sheet__mark book-sheet__mark--entry"', $html);
         $this->assertStringContainsString('<a href="' . route('source-pages.show', ['dharia', 18, 232]) . '" id="r' . $links[1]->offset . '" class="book-sheet__mark book-sheet__mark--page"', $html);
         // the reference to another book stays plain
@@ -136,7 +136,7 @@ class LinkPageRefsTest extends TestCase
 
         // a page whose text changed shows no link where the words are no longer those linked
         DB::table('source_pages')->where('id', $page)->update(['text' => 'X' . $text]);
-        $html = $this->get('/sources/dharia/19/page/170')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dharia/19/page/170')->assertOk()->getContent();
         $this->assertStringNotContainsString('book-sheet__mark--page', $html);
     }
 
@@ -178,7 +178,7 @@ class LinkPageRefsTest extends TestCase
             ['ذ 104:4 رقم 483', SourceItem::class, $afyun->id, 'number'],
         ], $links->map(fn ($l) => [$l->span, $l->target_type, $l->target_id, $l->method])->all());
 
-        $html = $this->get('/sources/tabaqat/9/page/24')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/tabaqat/9/page/24')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . $afyun->url() . '" id="r' . $links[0]->offset . '" class="book-sheet__mark book-sheet__mark--entry"', $html);
         // the entry of al-Dhari'a lists the mention in Tabaqat
         $this->get($afyun->url())->assertOk()->assertSee('/sources/tabaqat/9/page/24#r' . $links[0]->offset, false);

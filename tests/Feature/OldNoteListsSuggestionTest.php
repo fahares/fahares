@@ -79,7 +79,7 @@ class OldNoteListsSuggestionTest extends TestCase
         return json_decode((string) json_decode('"' . html_entity_decode($m[1] ?? '', ENT_QUOTES) . '"'), true) ?? [];
     }
 
-    private function url(Manuscript $copy, string $prefix = ''): string
+    private function url(Manuscript $copy, string $prefix = '/fa'): string
     {
         return $prefix . '/manuscripts/' . rawurlencode($copy->getRouteKey());
     }
