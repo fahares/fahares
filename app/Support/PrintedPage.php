@@ -865,7 +865,74 @@ class PrintedPage
             }
         }
 
+        $kept = self::headings($text, $kept, $entries);
+
         return self::scribes($text, $citations ? self::citations($text, $kept, $entries) : $kept, $entries);
+    }
+
+    /**
+     * A work's author named in its own heading (step 14.717), as the Malek catalogue prints it: «۲ ـ اسرار التجوید (عربی) :
+     * احمدبن زین‌الدین احسائی ، در شش فصل …», «۲ـ مصباح الالغاز از محمد صادق اصفهانی ، …»; the name after « : » or
+     * « از », up to a comma, a bracket, a digit or the first word of prose, when it names the work's one author (names(),
+     * or the whole of his nisba: «شیخ بهائی»). «از همو» links that author too, when the heading before was his work's.
+     * The heading's link is cut around the name.
+     */
+    private static function headings(string $text, array $marks, Collection $entries): array
+    {
+        $authors = [];
+        foreach ($entries as $e) {
+            $work = $e->citable instanceof Manuscript ? $e->citable->work : ($e->citable instanceof \App\Models\Work ? $e->citable : null);
+            $people = $work ? collect([$work->author, ...($work->authors ?? [])])->filter()->unique('id') : collect();
+            if ($people->count() === 1) {
+                $authors[$work->id] = $people->first();
+            }
+        }
+        $norm = fn (string $s) => preg_replace('/[\s\x{200C}ـ]+/u', '', strtr($s, ['ي' => 'ی', 'ى' => 'ی', 'ك' => 'ک', 'ة' => 'ه', 'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا']));
+        $added = [];
+        $before = null;
+        foreach ($marks as $m) {
+            if ($m['kind'] !== 'work') {
+                continue;
+            }
+            $person = $authors[$m['work'] ?? 0] ?? null;
+            [$previous, $before] = [$before, $person];
+            $line = mb_substr($text, $m['at'], $m['length']);
+            if (! $person || ! preg_match('/^[0-9۰-۹]+\s*[ـ\-.]\s*\S.*?(?:\s:\s*(?:از\s+)?|\sاز\s+)/u', $line, $cue)) {
+                continue;
+            }
+            $from = mb_strlen($cue[0]);
+            $from += mb_strlen(mb_substr($line, $from)) - mb_strlen(ltrim(mb_substr($line, $from)));
+            $name = preg_split('/\s*(?:[،,.(:؛«]|\s-\s|[0-9۰-۹])/u', mb_substr($line, $from), 2)[0];
+            $name = preg_split('/\s(?:در|به|بخط|که|است|تحریر|تألیف|تالیف|نگارش|ترجمه|متوف[یا]|درگذشت\S*|درگـذشت\S*)(?:\s|$)/u', $name . ' ', 2)[0];
+            // prose run on after the name («حسین وفائی‌که …», «… بروجردی یادشده»): the last words that are not in his names
+            $known = '|' . implode('|', array_map(fn ($n) => $norm(str_replace('،', '', (string) $n)), [(string) $person->name, ...($person->aliases ?? [])])) . '|';
+            $words = preg_split('/\s+/u', trim($name));
+            while (count($words) > 1) {
+                $last = preg_replace('/\x{200C}(?:که|است)$/u', '', end($words));
+                if (mb_strlen($norm($last)) >= 3 && str_contains($known, $norm($last))) {
+                    $words[count($words) - 1] = $last;
+                    break;
+                }
+                array_pop($words);
+            }
+            // the first words of the name as printed, whatever its spaces
+            if (! preg_match('/^\S+(?:\s+\S+){' . (count($words) - 1) . '}/u', trim($name), $kept)) {
+                continue;
+            }
+            $name = preg_replace('/\x{200C}(?:که|است)$/u', '', $kept[0]);
+            $name = preg_replace('/[\s\x{200C}]+$/u', '', $name);
+            // «محمدبن …», «علی‌بن …»: the name as names() reads it
+            $plain = preg_replace('/(?<=\p{L})\x{200C}?(ابن|بن)(?=\s)/u', ' $1', $name);
+            $nisba = trim(explode('،', (string) $person->name)[0]);
+            $same = $name === 'همو' ? $previous?->id === $person->id
+                : mb_strlen($name) >= 3 && (self::names($person, $plain) || (mb_strlen($norm($nisba)) >= 5 && $norm($name) === $norm($nisba)));
+            if ($same) {
+                $added[] = ['at' => $m['at'] + $from, 'length' => mb_strlen($name), 'url' => route('people.show', $person), 'kind' => 'person',
+                    'title' => $person->tr('name'), 'work' => $m['work'], 'person' => $person->id, 'role' => 'author'];
+            }
+        }
+
+        return self::cutAround($marks, $added, 'work');
     }
 
     /**
@@ -925,12 +992,20 @@ class PrintedPage
             $added[] = ['at' => $at, 'length' => $length, 'url' => route('people.show', $copy->scribe), 'kind' => 'person',
                 'title' => $copy->scribe->tr('name'), 'work' => $m['work'] ?? null, 'person' => $copy->scribe->id, 'role' => 'scribe'];
         }
+        return self::cutAround($marks, $added, 'manuscript');
+    }
+
+    /**
+     * Names found inside the page's marks (a scribe in his copy's line, an author in his work's heading): a mark of
+     * $kind is cut around each name inside it, and keeps its link on both sides; a name inside another kind of mark, or
+     * across a mark's edge, is left unlinked.
+     */
+    private static function cutAround(array $marks, array $added, string $kind): array
+    {
         if (! $added) {
             return $marks;
         }
 
-        // a name inside another mark: the copy's line is cut around it; any other mark keeps its text, and the name is
-        // left unlinked
         $out = [];
         foreach ($marks as $m) {
             $inside = array_values(array_filter($added, fn ($a) => $a['at'] >= $m['at'] && $a['at'] + $a['length'] <= $m['at'] + $m['length']));
@@ -939,7 +1014,7 @@ class PrintedPage
 
                 continue;
             }
-            if ($m['kind'] !== 'manuscript') {
+            if ($m['kind'] !== $kind) {
                 $added = array_values(array_filter($added, fn ($a) => ! in_array($a, $inside, true)));
                 $out[] = $m;
 
@@ -958,7 +1033,7 @@ class PrintedPage
         }
         // a name across a mark's edge is left unlinked
         $added = array_values(array_filter($added, fn ($a) => ! collect($marks)->contains(fn ($m) => $a['at'] < $m['at'] + $m['length'] && $m['at'] < $a['at'] + $a['length']
-            && ! ($m['kind'] === 'manuscript' && $a['at'] >= $m['at'] && $a['at'] + $a['length'] <= $m['at'] + $m['length']))));
+            && ! ($m['kind'] === $kind && $a['at'] >= $m['at'] && $a['at'] + $a['length'] <= $m['at'] + $m['length']))));
         $out = [...$out, ...$added];
         usort($out, fn ($a, $b) => $a['at'] <=> $b['at']);
 

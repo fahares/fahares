@@ -19083,20 +19083,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`.github/workflows/image.yml`:** گام نصب Nixpacks برداشته شد؛ `docker build --pull -f docker/Dockerfile.production`. آزمون دود: `version_compare(PHP_VERSION, "8.3.38", "<")`، intl و gd.
 - **آزمون محلی:** ایمیج روی شبکۀ `fahares_default` با پایگاه `fahares_prod` (session و cache در حافظه، `MIGRATE_ON_START=0`): `/up`، `/`، `/sources`، `/catalogers`، `/libraries`، `/subjects`، `/search`، `/sitemap.xml`، `/open-data`، `/insights` همه ۲۰۰؛ `X-Powered-By: PHP/8.3.38`؛ `schedule:list` و `about` بی‌خطا.
 
-### گام ۱۴.۷۱۱: `PrintedPage::scribes()` و نوع `scribe-line`
-- **جای کار:** پس از `citations()` در `marks()` (و در `authorLinesOf`، پس از نشان‌های بی ارجاع).
-- **شرط نسخه:** هر نشان `manuscript` که نسخه‌اش `scribe` دارد و `has_other_scribes` ندارد. `scribe` به `loadMorph` افزوده شد.
-- **الگوی جست‌وجو:** `scribe_name`، با فاصله و ZWNJ اختیاری میان هر دو حرف و هم‌ارزی ی/ي/ى، ک/ك، ه/ة و ا/أ/إ/آ.
-- **پنجرۀ جست‌وجو:** از آغاز نشان تا آغاز نشان نسخۀ دیگر (`url` دیگر)، حداکثر ۳٬۰۰۰ نویسه.
-  - نشان دوم همان نسخه پنجره را نمی‌بندد. شمارۀ مجموعۀ فهرست مجلس «(۸۸۰۱)» و سطر نسخه‌اش «خط: نسخ، کاتب: …» هر دو نشان یک نسخه‌اند.
-  - شمارۀ مجموعۀ مسجد اعظم پیش از رساله‌ها و وصف نسخه پس از آن‌هاست.
-- **پذیرش نام:** نام باید واژۀ کامل باشد. نام تک‌واژه تنها پس از نشانۀ کاتب یا نام خط پذیرفته می‌شود. «مؤلف» و «ناشناخته» کنار گذاشته می‌شوند.
-- **نشان کاتب:** `kind = person` با `role = scribe`.
-  - نامی که درون نشان نسخه باشد، آن نشان را دو تکه می‌کند، هر دو با همان `url`.
-  - نامی که درون نشان دیگری باشد یا از لبۀ نشانی بگذرد، پیوند نمی‌گیرد.
-  - یک جا تنها یک بار نشان می‌گیرد، چون رساله‌های یک مجموعه که هر کدام رکورد جدایند سطر نسخۀ مشترک دارند.
-- **نمایه:** `authorLines`/`authorLinesOf` نقش هر نشان را برمی‌گردانند. فرمان، ردیف کاتب را با `kind = scribe-line` و `method = scribe_line` ذخیره می‌کند. `linked()` و `LinkCoverage` هر دو نوع را کنار می‌گذارند.
-- **کلید ترجمه:** یادداشت «یادکرد در منابع» صفحۀ شخص کلید تازه گرفت، با ترجمۀ عربی‌اش.
 ### گام ۱۴.۷۰۶: Parquet و روال انتشار ماهانۀ دادۀ باز (مورد ۲۰۳)
 
 - **Parquet:** `scripts/dev/open_data_parquet.py <export> <out>` هر جدول را از `fahares.sqlite` می‌خواند و نوع ستون را از `datapackage.json` می‌گیرد: `integer` → int64، `number` → float64، `boolean` → bool، `datetime` → timestamp، و باقی (آرایه و شیء به‌صورت متن JSON، مانند CSV) → string. هر جدول یک پرونده با فشرده‌سازی zstd در `parquet/<table>.parquet`، با عنوان جدول و ستون در metadata. شمار ردیف هر جدول با `manifest.json` سنجیده می‌شود. pyarrow (۲۶٫۰٫۱) در virtualenv `../fahares-sources/open-data/.venv` کنار checkout اصلی است (`$OPEN_DATA_VENV`). `open-data-package` اگر آن را نیابد، می‌سازدش. zip این قالب بی فشرده‌سازی (`zip -0`) است. GitHub Actions به کار نیامد، چون توکن `gh` دسترسی `workflow` ندارد.
@@ -19130,9 +19116,32 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان فرمان** (برای `--revert`): `../fahares-sources/backups/step13/step14_708_merge_moayyed_twins_2.json` (۲۹۷٬۹۳۷ بایت). از `/tmp` کانتینر پاک شد.
 - **آزمون:** `MoayyedTwinsTest` (آزمون دوم: ادغام شخص، جابه‌جایی کاتب، اجرای دوباره و بازگشت).
 
+### گام ۱۴.۷۱۱: `PrintedPage::scribes()` و نوع `scribe-line`
+- **جای کار:** پس از `citations()` در `marks()` (و در `authorLinesOf`، پس از نشان‌های بی ارجاع).
+- **شرط نسخه:** هر نشان `manuscript` که نسخه‌اش `scribe` دارد و `has_other_scribes` ندارد. `scribe` به `loadMorph` افزوده شد.
+- **الگوی جست‌وجو:** `scribe_name`، با فاصله و ZWNJ اختیاری میان هر دو حرف و هم‌ارزی ی/ي/ى، ک/ك، ه/ة و ا/أ/إ/آ.
+- **پنجرۀ جست‌وجو:** از آغاز نشان تا آغاز نشان نسخۀ دیگر (`url` دیگر)، حداکثر ۳٬۰۰۰ نویسه.
+  - نشان دوم همان نسخه پنجره را نمی‌بندد. شمارۀ مجموعۀ فهرست مجلس «(۸۸۰۱)» و سطر نسخه‌اش «خط: نسخ، کاتب: …» هر دو نشان یک نسخه‌اند.
+  - شمارۀ مجموعۀ مسجد اعظم پیش از رساله‌ها و وصف نسخه پس از آن‌هاست.
+- **پذیرش نام:** نام باید واژۀ کامل باشد. نام تک‌واژه تنها پس از نشانۀ کاتب یا نام خط پذیرفته می‌شود. «مؤلف» و «ناشناخته» کنار گذاشته می‌شوند.
+- **نشان کاتب:** `kind = person` با `role = scribe`.
+  - نامی که درون نشان نسخه باشد، آن نشان را دو تکه می‌کند، هر دو با همان `url`.
+  - نامی که درون نشان دیگری باشد یا از لبۀ نشانی بگذرد، پیوند نمی‌گیرد.
+  - یک جا تنها یک بار نشان می‌گیرد، چون رساله‌های یک مجموعه که هر کدام رکورد جدایند سطر نسخۀ مشترک دارند.
+- **نمایه:** `authorLines`/`authorLinesOf` نقش هر نشان را برمی‌گردانند. فرمان، ردیف کاتب را با `kind = scribe-line` و `method = scribe_line` ذخیره می‌کند. `linked()` و `LinkCoverage` هر دو نوع را کنار می‌گذارند.
+- **کلید ترجمه:** یادداشت «یادکرد در منابع» صفحۀ شخص کلید تازه گرفت، با ترجمۀ عربی‌اش.
 ### گام ۱۴.۷۱۲: `php.ini` و ایمیج بی بسته‌های dev
 
 - **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
 - **`docker/Dockerfile.production`:** `composer install --no-dev`؛ `rm -rf node_modules` در مرحلۀ assets پس از `npm run build`. کد production هیچ کلاسی از بسته‌های dev به کار نمی‌برد (`bootstrap/providers.php` فقط `AppServiceProvider`؛ جست‌وجوی Faker/Mockery/PHPUnit در `app`، `routes`، `config`، `bootstrap`، `database/migrations` خالی).
 - **آزمون محلی:** `ini_get` مقدارها را نشان داد؛ `vendor/phpunit` و `node_modules` نیستند؛ سرآیند `X-Powered-By` نیست.
-
+### گام ۱۴.۷۱۷: `PrintedPage::headings()` و `cutAround()`
+- **جای کار:** در `marks()`، پس از کنار گذاشتن نشان‌های هم‌پوش و پیش از `citations()` و `scribes()`. پس `authorLinesOf` هم آن را دارد.
+- **شرط:** هر نشان `work` که اثرش یک نویسنده دارد (`author` و `authors` با هم). نویسنده از اثر نسخه یا از خود اثر در `$entries` گرفته می‌شود.
+- **خواندن نام:**
+  - سطر نشان با شماره و «ـ»، «-» یا «.» آغاز شود. نام پس از نخستین « : » (و «از» اختیاری پس از آن) یا « از » است.
+  - نام با `[،,.(:؛«]`، « - »، عدد و واژه‌های نثر (در، به، بخط، که، است، تحریر، تألیف، نگارش، ترجمه، متوفی، درگذشت…) بریده می‌شود.
+  - واژه‌های پایانی‌ای که صورت بهنجارشان (سه حرف یا بیشتر) در نام یا نام‌های دیگر شخص نیست برداشته می‌شوند. «‌که» و «‌است» چسبیده هم برداشته می‌شوند. متن نام همان متن چاپی است، با همان فاصله‌ها.
+- **پذیرش:** `names()` روی نامی که «بن» چسبیده‌اش جدا شده است («محمدبن» ← «محمد بن»)، یا برابری بی‌فاصلۀ نام با همۀ نسبت (دست‌کم ۵ حرف).
+  - «همو» تنها وقتی پذیرفته می‌شود که نویسندۀ اثر نشان `work` پیشین در همان صفحه همین شخص باشد. نخستین سرعنوان صفحه «همو»ی خود را پیوند نمی‌دهد.
+- **نشان:** `kind = person` با `role = author`. `cutAround($marks, $added, $kind)` همان برش `scribes()` است که بیرون کشیده شد. نشان نوع `$kind` دور نام دو تکه می‌شود، و نام درون نوع دیگر یا روی لبۀ نشان پیوند نمی‌گیرد. `scribes()` آن را با `manuscript` صدا می‌زند و `headings()` با `work`.
