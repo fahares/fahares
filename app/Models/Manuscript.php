@@ -1112,6 +1112,10 @@ class Manuscript extends Model
             return null;
         }
 
+        // a number with the National Library's series mark: «2897-ف», «2897-ع», the key its parts have (step 14.720)
+        if (preg_match('/^(\d+) ([فع])$/u', $mark, $s)) {
+            $mark = $s[1] . '-' . $s[2];
+        }
         // a plain number of the National Library's Arabic series: «2897-ع», the key its parts would have (step 14.416)
         if (preg_match('/^\d+$/', $mark) && \App\Support\MelliSeries::arabic($rawText)) {
             $mark .= '-' . \App\Support\MelliSeries::ARABIC;
@@ -1134,6 +1138,10 @@ class Manuscript extends Model
      */
     public function seriesMark(): ?array
     {
+        // a shelfmark that carries its series («2897-ع», step 14.720) shows it itself
+        if (\App\Support\MelliSeries::mark($this->shelfmark) !== null) {
+            return null;
+        }
         $text = $this->fankhaText();
         if (\App\Support\MelliSeries::arabic($text)) {
             return ['mark' => \App\Support\MelliSeries::ARABIC, 'title' => __('سری عربی شماره‌های کتابخانۀ ملی')];
