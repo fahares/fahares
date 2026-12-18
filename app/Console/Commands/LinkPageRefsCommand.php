@@ -50,7 +50,7 @@ class LinkPageRefsCommand extends Command
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
         // step 14.548: Dena's copy lines (UnionLineResolver), the four methods 50 of 50 right in a hand check
-        'holdings' => ['line:exact+page', 'line:exact+title', 'line:base+page+title', 'line:base+title', 'related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        'holdings' => ['line:exact+page', 'shelf:exact+title', 'shelf:exact+squashed', 'line:exact+title', 'line:base+page+title', 'line:base+title', 'related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
         // step 14.523: the life of the citing entry's subject in the part of the earlier printing
         'earlier' => ['name'],
     ];
@@ -195,6 +195,9 @@ class LinkPageRefsCommand extends Command
         if (($config['reader'] ?? null) === 'library_lines') {
             return $this->libraryLines($source, $config['libraries'] ?? []);
         }
+        if (($config['reader'] ?? null) === 'cited_shelfmarks') {
+            return $this->citedShelfmarks($source, $config);
+        }
         $resolver = new HoldingResolver($config['libraries']);
         $forms = $resolver->forms();
         $links = [];
@@ -281,6 +284,87 @@ class LinkPageRefsCommand extends Command
         });
 
         return [$links, $count];
+    }
+
+    /**
+     * A copy of another library named by its number in a catalogue's prose (the Malek catalogue's «(دانشگاه ۱/ ۴۵۷۶)», step
+     * 14.728): $config pattern has the groups a and b, the two numbers in either order (the site writes «4576/1»); the
+     * copy is linked only when the work's title is the item's, read from its line («4 ـ المفید فی‌علم التجوید (عربی) : …»).
+     */
+    private function citedShelfmarks(Source $source, array $config): array
+    {
+        $resolver = new \App\Support\PageLinks\UnionLineResolver;
+        $links = [];
+        $count = [];
+        $this->pages($source, function (PageText $text) use ($resolver, $config, &$links, &$count) {
+            $page = (string) $text->page->text;
+            preg_match_all($config['pattern'], $page, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            foreach ($m as $x) {
+                $offset = mb_strlen(substr($page, 0, $x[0][1]));
+                $before = substr($page, 0, $x[0][1]);
+                $line = substr($before, (int) strrpos("\n" . $before, "\n"));
+                // the item's title: after its number, up to the language, the colon of its author or a parenthesis
+                $heading = trim(preg_split('/\s:\s|\s*[(:،,]|\s(?:از|به‌فارسی|بفارسی|به‌عربی)(?!\p{L})/u', preg_replace('/^\s*[0-9۰-۹]+\s*[ـ\-.]\s*/u', '', $line))[0]);
+                $heading = mb_strlen($heading) >= 3 ? $heading : $text->holder($offset)?->title;
+                $digits = fn ($n) => strtr($n, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']);
+                [$a, $b] = [$digits($x['a'][0]), $digits($x['b'][0])];
+                $found = [null, 'none'];
+                foreach (array_unique(["{$a}/{$b}", "{$b}/{$a}"]) as $shelf) {
+                    [$id, $method] = $resolver->resolve(['city' => $config['city'], 'library' => $config['library'], 'shelfmark' => $shelf,
+                        'site_order' => true, 'series' => null, 'volume' => null, 'page' => null], $heading);
+                    if ($id && $method === 'exact+title') {
+                        $found = [$id, 'shelf:exact+title'];
+                        break;
+                    }
+                    // the catalogue glues words the site parts («الدرةالبهیة», «صلاة‌الجمعة»): the titles with no space
+                    if ($id && $method === 'exact-alone' && $heading !== null && self::squashedAgree($id, $heading)) {
+                        $found = [$id, 'shelf:exact+squashed'];
+                        break;
+                    }
+                    $found = $found[0] === null && $id ? [null, "shelf:{$method}"] : $found;
+                }
+                [$id, $method] = $found;
+                $method = $id ? $method : ($method === 'none' ? 'shelf:none' : $method);
+                $count[$method] = ($count[$method] ?? 0) + 1;
+                if ($id) {
+                    $span = trim($x['span'][0]);
+                    $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_HOLDING, 'text' => $span,
+                        'offset' => mb_strlen(substr($page, 0, $x['span'][1])), 'span' => $span, 'target' => [Manuscript::class, $id],
+                        'method' => $method, 'holder' => $text->holder($offset) ?? (object) ['title' => null]];
+                }
+            }
+        });
+
+        return [$links, $count];
+    }
+
+    /**
+     * Whether a title of the copy's work is the heading, both written with no space, or starts with it (6 letters or more):
+     * the catalogue's short title of the site's long one; never a short title of the site's that starts a longer heading,
+     * «طلاق الحائض» of «طلاق الحائض والغائب عن زوجته».
+     */
+    private static function squashedAgree(int $copy, string $heading): bool
+    {
+        // ItemMatcher::norm drops an article only where a space parts it, so every «ال» goes, on both sides
+        $squash = fn (?string $t) => str_replace('ال', '', preg_replace('/[^\p{L}]/u', '', \App\Sources\Bibliography\ItemMatcher::norm((string) $t)));
+        $h = $squash($heading);
+        $w = DB::table('manuscripts')->join('works', 'works.id', '=', 'manuscripts.work_id')->where('manuscripts.id', $copy)
+            ->first(['works.primary_title', 'works.clean_title', 'works.alternative_titles']);
+        if (! $w || mb_strlen($h) < 6) {
+            return false;
+        }
+        $titles = [$w->primary_title, $w->clean_title];
+        foreach ((array) json_decode((string) $w->alternative_titles, true) as $alt) {
+            $titles[] = is_array($alt) ? ($alt['title'] ?? null) : $alt;
+        }
+        foreach (array_filter($titles, 'is_string') as $title) {
+            $t = $squash($title);
+            if (mb_strlen($t) >= 6 && ($t === $h || str_starts_with($t, $h))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

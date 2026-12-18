@@ -162,6 +162,14 @@ return [
     ],
     // Mushar's Persian printed books (step 14.726): «(رجوع شود به) شمع و جمع», «رجوع شود به قران النیرین», «(رجوع شود به
     // داستان دوستان)» send to the book's own entry of that title (LinkPageRefsCommand::see)
+    // the Malek library's catalogue (step 14.728): «(دانشگاه ۱/ ۴۵۷۶)», «(دانشگاه 3/3370)» a copy at the University of Tehran,
+    // its number in either order; «دانشگاه ۱۹۵۱:۳» is a page of its catalogue (citation_forms_malek_step14_728.php)
+    'catalogue-7ac531af190e' => [
+        'holdings' => [
+            'reader' => 'cited_shelfmarks', 'city' => 'تهران', 'library' => 'دانشگاه',
+            'pattern' => '/(?<span>دانشگاه[^\S\n]*(?<a>[0-9۰-۹]{1,5})[^\S\n]*\/[^\S\n]*(?<b>[0-9۰-۹]{1,5}))(?![0-9۰-۹\/])/u',
+        ],
+    ],
     'mushar-fa' => [
         'references' => [
             'see' => '/\(?[^\S\n]*رجوع[^\S\n]+شود[^\S\n]+به[^\S\n]*\)?[^\S\n]*(?<title>[^\n()]{2,80}?)[^\S\n]*(?=[.)]|\n|$)/u',
