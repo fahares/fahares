@@ -74,7 +74,7 @@ class LinkHadithLinesTest extends TestCase
             $this->assertSame($l->span, mb_substr($text, $l->offset, mb_strlen($l->span)));
         }
 
-        $html = $this->get('/sources/hadith-mss/5/page/200')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/hadith-mss/5/page/200')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('manuscripts.show', $byTitle->id) . '"', $html);
     }
 }
