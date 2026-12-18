@@ -32,7 +32,7 @@
         </h1>
         <p class="text-sm text-ink">
             {{-- the city and the country, each with its own field (the city since step 14.689) --}}
-            <x-suggest.centered name="city">{{ \App\Support\Vocab::term($library->city) ?? __('ایران') }}@if($library->country && $library->country !== 'ایران')، {{ \App\Support\Vocab::term($library->country) }}@endif <x-suggest.field name="country" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد اصلاح کشور') }}" aria-label="{{ __('پیشنهاد اصلاح کشور') }}" class="!border-line-strong !bg-surface !text-muted" /></x-suggest.centered>
+            <x-suggest.centered name="city">{{ $library->place_label }} <x-suggest.field name="country" x-show="$store.suggest.on" x-cloak title="{{ __('پیشنهاد اصلاح کشور') }}" aria-label="{{ __('پیشنهاد اصلاح کشور') }}" class="!border-line-strong !bg-surface !text-muted" /></x-suggest.centered>
         </p>
         <a href="#manuscripts" class="text-sm text-muted hover:text-cinnabar transition">
             {!! trans_choice(':count نسخۀ ثبت‌شده', $library->manuscripts_count, ['count' => '<span class="font-bold text-cinnabar tabular-nums">' . e(Num::num($library->manuscripts_count)) . '</span>']) !!}
