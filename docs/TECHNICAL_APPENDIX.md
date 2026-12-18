@@ -19302,3 +19302,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پیوند:** نوع `ref` به `SourceItem`. روش‌ها `see`، `see:several` و `see:none` هستند، و تنها `see` در `ENABLED` است.
   - مدخل نگه‌دارندۀ ارجاع (`PageText::holder`) از نامزدها کنار گذاشته می‌شود.
   - span و offset از عنوانِ پیراسته از «: « » " ، , .» کناری گرفته می‌شود.
+
+### گام ۱۴.۷۲۸: `cited_shelfmarks` و ریخت «دانشگاه» ملک
+- **`LinkPageRefsCommand::citedShelfmarks()`:** با `holdings.reader = cited_shelfmarks` و پیکربندی `pattern` (گروه‌های `span`، `a`، `b`)، `city` و `library` کار می‌کند.
+  - هر جفت عدد، به هر دو ترتیب، با `UnionLineResolver` (`site_order`، بی صفحه) و سرعنوانِ برگرفته از سطر سنجیده می‌شود.
+  - `exact+title` پذیرفته است. `exact-alone` تنها با `squashedAgree()` پذیرفته است: عنوان اثر، بی‌فاصله و بی «ال»، برابر سرعنوان باشد یا با آن آغاز شود (دست‌کم ۶ حرف).
+  - روش‌ها `shelf:exact+title` و `shelf:exact+squashed` (هر دو در `ENABLED`) هستند، و `shelf:exact-alone`، `shelf:base+title` و `shelf:none` پیوند نمی‌گیرند.
+- **ریخت ارجاعی:** ریخت ملک برای `catalogue-459301b5ba0f` با نام «دانشگاه» و گزینه‌های `pairs_after_name`، `pairs_by_fit`، `shelfmarks` و `volumes_in` (`catalogue-e745d8f70fe2` تا جلد ۷) ثبت می‌شود.

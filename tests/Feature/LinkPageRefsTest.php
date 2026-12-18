@@ -312,6 +312,36 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame('شمع و جمع', mb_substr($text, $links[0]->offset, mb_strlen('شمع و جمع')));
     }
 
+    public function test_maleks_university_number_links_the_copy_whose_work_is_the_items()
+    {
+        // step 14.728: «(دانشگاه ۱/ ۴۵۷۶)» is copy 4576/1 at the University of Tehran, the numbers in either order; linked when
+        // the work's title is the item's, written with or without spaces, or the item's short title starting the work's; another
+        // work under that number, and a number of no such copy, are left plain
+        $malek = Source::create(['code' => 'catalogue-7ac531af190e', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 30, 'title' => 'فهرست ملک']);
+        $volume = SourceVolume::create(['source_id' => $malek->id, 'volume_number' => 5, 'facsimile_code' => 'malek']);
+        $uni = \App\Models\Library::create(['city' => 'تهران', 'name' => 'دانشگاه', 'slug' => 'l-' . uniqid()]);
+        $copy = function (string $shelfmark, string $title) use ($uni) {
+            $work = \App\Models\Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+
+            return \App\Models\Manuscript::create(['work_id' => $work->id, 'library_id' => $uni->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'sequence_number' => 1]);
+        };
+        $mufid = $copy('4576/1', 'المفيد في علم التجويد');
+        $fawaid = $copy('1687/1', 'الفوائد الحائرية الاصولية القديمة');
+        $copy('2099/8', 'طلاق الحائض الحاضر زوجها و تحریمه');
+        $text = "۴ ـ المفید فی‌علم التجوید (عربی) : حسن‌بن شجاع در هفت باب (دانشگاه ۱/ ۴۵۷۶) .\n"
+            . "۵ ـ الفوائدالحائریة، از وحید بهبهانی (دانشگاه ۱۶۸۷/۱).\n"
+            . "۶ ـ طلاق الحائض والغائب عن زوجته: از همو (دانشگاه ۲۰۹۹/۸ - مشار ۸۰۳).\n"
+            . "۷ ـ نوروزنامه به‌فارسی (دانشگاه ۷/۳۵۱۳).";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 30, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'catalogue-7ac531af190e', '--only' => 'holdings'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->orderBy('offset')->get();
+        $this->assertSame([[$mufid->id, 'دانشگاه ۱/ ۴۵۷۶', 'shelf:exact+title'], [$fawaid->id, 'دانشگاه ۱۶۸۷/۱', 'shelf:exact+squashed']],
+            $links->map(fn ($l) => [$l->target_id, $l->span, $l->method])->all());
+        $this->assertSame('دانشگاه ۱/ ۴۵۷۶', mb_substr($text, $links[0]->offset, mb_strlen('دانشگاه ۱/ ۴۵۷۶')));
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config
