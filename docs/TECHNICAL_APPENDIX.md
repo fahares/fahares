@@ -19235,6 +19235,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پذیرش:** `names()` روی نامی که «بن» چسبیده‌اش جدا شده است («محمدبن» ← «محمد بن»)، یا برابری بی‌فاصلۀ نام با همۀ نسبت (دست‌کم ۵ حرف).
   - «همو» تنها وقتی پذیرفته می‌شود که نویسندۀ اثر نشان `work` پیشین در همان صفحه همین شخص باشد. نخستین سرعنوان صفحه «همو»ی خود را پیوند نمی‌دهد.
 - **نشان:** `kind = person` با `role = author`. `cutAround($marks, $added, $kind)` همان برش `scribes()` است که بیرون کشیده شد. نشان نوع `$kind` دور نام دو تکه می‌شود، و نام درون نوع دیگر یا روی لبۀ نشان پیوند نمی‌گیرد. `scribes()` آن را با `manuscript` صدا می‌زند و `headings()` با `work`.
+
 ### گام ۱۴.۷۱۸: `ReviewedDriftCommand` و لاگ `merge`
 
 - پرسش لاگ‌ها اکنون `merge` با `user_id` را هم می‌خواند و به ترتیب `id` پیش می‌رود. چنین لاگی همۀ انتظارهای پیشین آن رکورد را پاک می‌کند (`unset($expected[$auditable_id])`)، و تأییدهای پس از آن دوباره انتظار می‌سازند. ادغامی که `rollback_merge` با `rolled_back_log_id` آن آمده باشد کنار می‌ماند (فهرست بازگرداندنی‌ها اکنون `rollback_merge` را هم دارد).
@@ -19252,14 +19253,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - نقشۀ سایت: نشانی‌های نسخه، شخص، کتابخانه و موضوع از `localized(default, …)`؛ کلید cache بخش `_fa` گرفت تا XML کهنه با نشانی بی‌پیشوند داده نشود.
 - **آزمون:** `BareAddressTest` (۱۲ آزمون): رونوشت مسیرها، 301 با پرس‌وجو، جابه‌جایی پیش از بررسی ورود، فرم به نشانی قدیم، نشانی‌های یگانه، ریشه برای خزنده و مرورگر و کوکی، `root` غیرعمومی، `x-default`، `robots.txt`.
 
-### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
-
-- **جای سرویس:** `fahares-server`، `/data/mailserver/docker-compose.yml` (پروژۀ compose `mailserver`، سرویس `mailserver`). volumeها: `config` ← `/tmp/docker-mailserver`، `mail-data` ← `/var/mail`، `mail-state` ← `/var/mail-state`، `mail-logs` ← `/var/log/mail`. فایل‌ها مال root است و `sudo` گذرواژه می‌خواهد، پس ویرایش با `docker run --rm -v /data/mailserver:/d alpine …` انجام شد.
-- **فرمان‌ها:** `docker pull mailserver/docker-mailserver:17.0.0`؛ `docker tag d0fe7668defe mailserver/docker-mailserver:16.0.1-local`؛ `docker compose stop`؛ `tar czf` از `/data/mailserver` (فقط سوکت‌ها کنار ماندند)؛ نسخۀ `docker-compose.yml.bak-20261218` و تغییر `image:` به `17.0.0`؛ `docker compose up -d`.
-- **پشتیبان:** `~/backups/mailserver-17upgrade-20261218.tar.gz` روی سرور (۶ MB) و رونوشت در `fahares-sources/backups/step13/`. این پشتیبان کلیدهای DKIM و درهم‌سازی گذرواژه‌ها را دارد.
-- **Valkey:** پیام آغاز: `lib-redis` قالب `REDIS0012` دارد و Valkey خالی شروع کرد. `/var/mail-state/lib-redis` دست‌نخورده مانده است. نسخه‌ها پس از ارتقا: Dovecot 2.4.1، Postfix 3.10.13، Rspamd 4.1.5.
-- **بازگشت:** `image: mailserver/docker-mailserver:16.0.1` (یا `16.0.1-local`) و `docker compose up -d`. نسخۀ ۱۶ دوباره از `lib-redis` می‌خواند. در بدترین حالت tar بازگردانده شود.
-- **وارسی:** `supervisorctl status`، درگاه‌ها با `fsockopen` از `fahares-app`، `ssl://…:993`، `:465` و `:995`، `postmap -q info@fahares.net texthash:/etc/postfix/virtual` و `setup email list`. از لپ‌تاپ درگاه‌ها «refused» می‌دهد، که از محیط ایزولۀ لپ‌تاپ است (۴۴۳ هم بسته است)، نه از سرور.
 ### گام ۱۴.۷۲۱: `LibraryLines` و خوانندۀ `library_lines`
 - **`App\Support\PageLinks\LibraryLines::in($text, $libraries)`:**
   - سطری که با «شماره/شماره.» آغاز می‌شود و سپس «شهر، کتابخانه: شماره» دارد.
@@ -19270,3 +19263,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`LinkPageRefsCommand::libraryLines()`:** با `holdings.reader = library_lines` فراخوانده می‌شود.
   - عنوان، عنوان مدخلی است که `PageText::holder()` برای جای سطر می‌دهد، از `source_items`.
   - روش‌ها پیشوند `line:` دارند. پس همان فهرست `ENABLED` دنا به کار می‌رود و روش تازه‌ای افزوده نشد.
+
+### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
+
+- **جای سرویس:** `fahares-server`، `/data/mailserver/docker-compose.yml` (پروژۀ compose `mailserver`، سرویس `mailserver`). volumeها: `config` ← `/tmp/docker-mailserver`، `mail-data` ← `/var/mail`، `mail-state` ← `/var/mail-state`، `mail-logs` ← `/var/log/mail`. فایل‌ها مال root است و `sudo` گذرواژه می‌خواهد، پس ویرایش با `docker run --rm -v /data/mailserver:/d alpine …` انجام شد.
+- **فرمان‌ها:** `docker pull mailserver/docker-mailserver:17.0.0`؛ `docker tag d0fe7668defe mailserver/docker-mailserver:16.0.1-local`؛ `docker compose stop`؛ `tar czf` از `/data/mailserver` (فقط سوکت‌ها کنار ماندند)؛ نسخۀ `docker-compose.yml.bak-20261218` و تغییر `image:` به `17.0.0`؛ `docker compose up -d`.
+- **پشتیبان:** `~/backups/mailserver-17upgrade-20261218.tar.gz` روی سرور (۶ MB) و رونوشت در `fahares-sources/backups/step13/`. این پشتیبان کلیدهای DKIM و درهم‌سازی گذرواژه‌ها را دارد.
+- **Valkey:** پیام آغاز: `lib-redis` قالب `REDIS0012` دارد و Valkey خالی شروع کرد. `/var/mail-state/lib-redis` دست‌نخورده مانده است. نسخه‌ها پس از ارتقا: Dovecot 2.4.1، Postfix 3.10.13، Rspamd 4.1.5.
+- **بازگشت:** `image: mailserver/docker-mailserver:16.0.1` (یا `16.0.1-local`) و `docker compose up -d`. نسخۀ ۱۶ دوباره از `lib-redis` می‌خواند. در بدترین حالت tar بازگردانده شود.
+- **وارسی:** `supervisorctl status`، درگاه‌ها با `fsockopen` از `fahares-app`، `ssl://…:993`، `:465` و `:995`، `postmap -q info@fahares.net texthash:/etc/postfix/virtual` و `setup email list`. از لپ‌تاپ درگاه‌ها «refused» می‌دهد، که از محیط ایزولۀ لپ‌تاپ است (۴۴۳ هم بسته است)، نه از سرور.
