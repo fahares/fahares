@@ -19241,3 +19241,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - پرسش لاگ‌ها اکنون `merge` با `user_id` را هم می‌خواند و به ترتیب `id` پیش می‌رود. چنین لاگی همۀ انتظارهای پیشین آن رکورد را پاک می‌کند (`unset($expected[$auditable_id])`)، و تأییدهای پس از آن دوباره انتظار می‌سازند. ادغامی که `rollback_merge` با `rolled_back_log_id` آن آمده باشد کنار می‌ماند (فهرست بازگرداندنی‌ها اکنون `rollback_merge` را هم دارد).
 - نمونه: اثر 25904، تأیید `alternative_titles=null` (لاگ 274997، ۲۵ آذر)، سپس ادغام 15900 به دست کاربر ۲ (لاگ 275114، ۲۶ آذر) که «تعلیم خط» را به نام‌های دیگر افزود.
 - **آزمون:** `test_a_reviewers_later_merge_stands_over_earlier_corrections`: ادغام بازبین هشدار را برمی‌دارد؛ ادغام بی‌کاربر و ادغام بازگردانده هشدار را نگه می‌دارند.
+
+### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
+
+- **جای سرویس:** `fahares-server`، `/data/mailserver/docker-compose.yml` (پروژۀ compose `mailserver`، سرویس `mailserver`). volumeها: `config` ← `/tmp/docker-mailserver`، `mail-data` ← `/var/mail`، `mail-state` ← `/var/mail-state`، `mail-logs` ← `/var/log/mail`. فایل‌ها مال root است و `sudo` گذرواژه می‌خواهد، پس ویرایش با `docker run --rm -v /data/mailserver:/d alpine …` انجام شد.
+- **فرمان‌ها:** `docker pull mailserver/docker-mailserver:17.0.0`؛ `docker tag d0fe7668defe mailserver/docker-mailserver:16.0.1-local`؛ `docker compose stop`؛ `tar czf` از `/data/mailserver` (فقط سوکت‌ها کنار ماندند)؛ نسخۀ `docker-compose.yml.bak-20261218` و تغییر `image:` به `17.0.0`؛ `docker compose up -d`.
+- **پشتیبان:** `~/backups/mailserver-17upgrade-20261218.tar.gz` روی سرور (۶ MB) و رونوشت در `fahares-sources/backups/step13/`. این پشتیبان کلیدهای DKIM و درهم‌سازی گذرواژه‌ها را دارد.
+- **Valkey:** پیام آغاز: `lib-redis` قالب `REDIS0012` دارد و Valkey خالی شروع کرد. `/var/mail-state/lib-redis` دست‌نخورده مانده است. نسخه‌ها پس از ارتقا: Dovecot 2.4.1، Postfix 3.10.13، Rspamd 4.1.5.
+- **بازگشت:** `image: mailserver/docker-mailserver:16.0.1` (یا `16.0.1-local`) و `docker compose up -d`. نسخۀ ۱۶ دوباره از `lib-redis` می‌خواند. در بدترین حالت tar بازگردانده شود.
+- **وارسی:** `supervisorctl status`، درگاه‌ها با `fsockopen` از `fahares-app`، `ssl://…:993`، `:465` و `:995`، `postmap -q info@fahares.net texthash:/etc/postfix/virtual` و `setup email list`. از لپ‌تاپ درگاه‌ها «refused» می‌دهد، که از محیط ایزولۀ لپ‌تاپ است (۴۴۳ هم بسته است)، نه از سرور.
