@@ -126,6 +126,7 @@ class FankhaOcrReviewController extends Controller
         if (! $copy) {
             throw new InvalidArgumentException('این نسخه دیگر وجود ندارد.');
         }
+        $reading = FankhaOcrFix::storedShelfmark($copy, $reading);
         if ($copy->shelfmark === $reading) {
             throw new InvalidArgumentException('شمارۀ نسخه همین است.');
         }
