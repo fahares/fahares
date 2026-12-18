@@ -189,6 +189,9 @@ class LinkPageRefsCommand extends Command
         if (($config['reader'] ?? null) === 'union_lines') {
             return $this->unionLines($source);
         }
+        if (($config['reader'] ?? null) === 'library_lines') {
+            return $this->libraryLines($source, $config['libraries'] ?? []);
+        }
         $resolver = new HoldingResolver($config['libraries']);
         $forms = $resolver->forms();
         $links = [];
@@ -239,6 +242,37 @@ class LinkPageRefsCommand extends Command
                     $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_HOLDING, 'text' => $line['span'],
                         'offset' => $line['offset'], 'span' => $line['span'], 'target' => [Manuscript::class, $id], 'method' => $method,
                         'holder' => (object) ['title' => $heading]];
+                }
+            }
+        });
+
+        return [$links, $count];
+    }
+
+    /**
+     * A bibliography's copy lines by city and library (the Hadith manuscripts' catalogue, step 14.721, LibraryLines): each
+     * links its copy as Dena's lines do (UnionLineResolver), under the title of the entry the page holds it in.
+     */
+    private function libraryLines(Source $source, array $libraries): array
+    {
+        $resolver = new \App\Support\PageLinks\UnionLineResolver;
+        $links = [];
+        $count = [];
+        $this->pages($source, function (PageText $text) use ($resolver, $libraries, &$links, &$count) {
+            foreach (\App\Support\PageLinks\LibraryLines::in((string) $text->page->text, $libraries) as $line) {
+                if ($line['library'] === null) {
+                    $count['line:unknown-library'] = ($count['line:unknown-library'] ?? 0) + 1;
+
+                    continue;
+                }
+                $holder = $text->holder($line['offset']);
+                [$id, $method] = $resolver->resolve($line, $holder?->title);
+                $method = "line:{$method}";
+                $count[$method] = ($count[$method] ?? 0) + 1;
+                if ($id) {
+                    $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_HOLDING, 'text' => $line['span'],
+                        'offset' => $line['offset'], 'span' => $line['span'], 'target' => [Manuscript::class, $id], 'method' => $method,
+                        'holder' => $holder ?? (object) ['title' => null]];
                 }
             }
         });
