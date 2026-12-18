@@ -19253,19 +19253,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - نقشۀ سایت: نشانی‌های نسخه، شخص، کتابخانه و موضوع از `localized(default, …)`؛ کلید cache بخش `_fa` گرفت تا XML کهنه با نشانی بی‌پیشوند داده نشود.
 - **آزمون:** `BareAddressTest` (۱۲ آزمون): رونوشت مسیرها، 301 با پرس‌وجو، جابه‌جایی پیش از بررسی ورود، فرم به نشانی قدیم، نشانی‌های یگانه، ریشه برای خزنده و مرورگر و کوکی، `root` غیرعمومی، `x-default`، `robots.txt`.
 
-### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
-
-- **جای سرویس:** `fahares-server`، `/data/mailserver/docker-compose.yml` (پروژۀ compose `mailserver`، سرویس `mailserver`). volumeها: `config` ← `/tmp/docker-mailserver`، `mail-data` ← `/var/mail`، `mail-state` ← `/var/mail-state`، `mail-logs` ← `/var/log/mail`. فایل‌ها مال root است و `sudo` گذرواژه می‌خواهد، پس ویرایش با `docker run --rm -v /data/mailserver:/d alpine …` انجام شد.
-- **فرمان‌ها:** `docker pull mailserver/docker-mailserver:17.0.0`؛ `docker tag d0fe7668defe mailserver/docker-mailserver:16.0.1-local`؛ `docker compose stop`؛ `tar czf` از `/data/mailserver` (فقط سوکت‌ها کنار ماندند)؛ نسخۀ `docker-compose.yml.bak-20261218` و تغییر `image:` به `17.0.0`؛ `docker compose up -d`.
-- **پشتیبان:** `~/backups/mailserver-17upgrade-20261218.tar.gz` روی سرور (۶ MB) و رونوشت در `fahares-sources/backups/step13/`. این پشتیبان کلیدهای DKIM و درهم‌سازی گذرواژه‌ها را دارد.
-- **Valkey:** پیام آغاز: `lib-redis` قالب `REDIS0012` دارد و Valkey خالی شروع کرد. `/var/mail-state/lib-redis` دست‌نخورده مانده است. نسخه‌ها پس از ارتقا: Dovecot 2.4.1، Postfix 3.10.13، Rspamd 4.1.5.
-- **بازگشت:** `image: mailserver/docker-mailserver:16.0.1` (یا `16.0.1-local`) و `docker compose up -d`. نسخۀ ۱۶ دوباره از `lib-redis` می‌خواند. در بدترین حالت tar بازگردانده شود.
-- **وارسی:** `supervisorctl status`، درگاه‌ها با `fsockopen` از `fahares-app`، `ssl://…:993`، `:465` و `:995`، `postmap -q info@fahares.net texthash:/etc/postfix/virtual` و `setup email list`. از لپ‌تاپ درگاه‌ها «refused» می‌دهد، که از محیط ایزولۀ لپ‌تاپ است (۴۴۳ هم بسته است)، نه از سرور.
-### گام ۱۴.۷۲۳: «التمليح» در اثر ۱۲۴۰۹ و پیشنهاد نامدار
-
-- **اسکریپت:** `../fahares-sources/mail-corrections/step14_723_tamlih_namdar.php` (خروجی اجرا: `step14_723_run.txt` کنار آن). از حساب کاربر ۲، کنش‌های خود پنل را صدا می‌زند: `Admin\SuggestionController::directReading` برای `primary_title` (با `pair_value` آوانگاری `at-tabyīḍ wa-t tamlīḥ (r.-un fī)` و `previous_standing=alternative`)، سپس `directEdit` برای `alternative_title_new` با ضبط پیشین. پیشنهاد نامدار با `SuggestionInput::columns` و `HeldCredit::columns`، مثل پیشنهادهای کاظمی صدر (گام ۱۴.۶۷۷)، ساخته شد. `STEP_DRY=1` برمی‌گرداند و پیشنهاد یکسانِ در انتظار را دوباره نمی‌سازد.
-- **پشتیبان کامل:** با `ssh fahares-server` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`)، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_723_tamlih_20261218_1634.sql.gz`. حجم ۵۱۲٬۰۰۴٬۶۷۱ بایت، `gzip -t` درست، سرخط `Database: default`، خط پایانی «Dump completed»، md5 `b6a809455e13f10f42b492517474368f`. روی میزبان می‌ماند.
-- **اجرا:** `prod-run mail-triage`، آزمایشی (`STEP_DRY=1`) و سپس واقعی، هر دو با کد خروج ۰. پس از اجرا: `primary_title` و `clean_title` «التبييض و التمليح (رسالة في)»، `alternative_titles` `[{"title":"التبييض و التلميح (رسالة في)"}]`، پیشنهاد ۱۷۳۸ (`general`، کاربر ۶۲، `pending`). `fahares:reviewed-drift`: «Every reviewed correction still holds».
 ### گام ۱۴.۷۲۱: `LibraryLines` و خوانندۀ `library_lines`
 - **`App\Support\PageLinks\LibraryLines::in($text, $libraries)`:**
   - سطری که با «شماره/شماره.» آغاز می‌شود و سپس «شهر، کتابخانه: شماره» دارد.
@@ -19276,6 +19263,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`LinkPageRefsCommand::libraryLines()`:** با `holdings.reader = library_lines` فراخوانده می‌شود.
   - عنوان، عنوان مدخلی است که `PageText::holder()` برای جای سطر می‌دهد، از `source_items`.
   - روش‌ها پیشوند `line:` دارند. پس همان فهرست `ENABLED` دنا به کار می‌رود و روش تازه‌ای افزوده نشد.
+
+### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
+
+- **جای سرویس:** `fahares-server`، `/data/mailserver/docker-compose.yml` (پروژۀ compose `mailserver`، سرویس `mailserver`). volumeها: `config` ← `/tmp/docker-mailserver`، `mail-data` ← `/var/mail`، `mail-state` ← `/var/mail-state`، `mail-logs` ← `/var/log/mail`. فایل‌ها مال root است و `sudo` گذرواژه می‌خواهد، پس ویرایش با `docker run --rm -v /data/mailserver:/d alpine …` انجام شد.
+- **فرمان‌ها:** `docker pull mailserver/docker-mailserver:17.0.0`؛ `docker tag d0fe7668defe mailserver/docker-mailserver:16.0.1-local`؛ `docker compose stop`؛ `tar czf` از `/data/mailserver` (فقط سوکت‌ها کنار ماندند)؛ نسخۀ `docker-compose.yml.bak-20261218` و تغییر `image:` به `17.0.0`؛ `docker compose up -d`.
+- **پشتیبان:** `~/backups/mailserver-17upgrade-20261218.tar.gz` روی سرور (۶ MB) و رونوشت در `fahares-sources/backups/step13/`. این پشتیبان کلیدهای DKIM و درهم‌سازی گذرواژه‌ها را دارد.
+- **Valkey:** پیام آغاز: `lib-redis` قالب `REDIS0012` دارد و Valkey خالی شروع کرد. `/var/mail-state/lib-redis` دست‌نخورده مانده است. نسخه‌ها پس از ارتقا: Dovecot 2.4.1، Postfix 3.10.13، Rspamd 4.1.5.
+- **بازگشت:** `image: mailserver/docker-mailserver:16.0.1` (یا `16.0.1-local`) و `docker compose up -d`. نسخۀ ۱۶ دوباره از `lib-redis` می‌خواند. در بدترین حالت tar بازگردانده شود.
+- **وارسی:** `supervisorctl status`، درگاه‌ها با `fsockopen` از `fahares-app`، `ssl://…:993`، `:465` و `:995`، `postmap -q info@fahares.net texthash:/etc/postfix/virtual` و `setup email list`. از لپ‌تاپ درگاه‌ها «refused» می‌دهد، که از محیط ایزولۀ لپ‌تاپ است (۴۴۳ هم بسته است)، نه از سرور.
+
+### گام ۱۴.۷۲۳: «التمليح» در اثر ۱۲۴۰۹ و پیشنهاد نامدار
+
+- **اسکریپت:** `../fahares-sources/mail-corrections/step14_723_tamlih_namdar.php` (خروجی اجرا: `step14_723_run.txt` کنار آن). از حساب کاربر ۲، کنش‌های خود پنل را صدا می‌زند: `Admin\SuggestionController::directReading` برای `primary_title` (با `pair_value` آوانگاری `at-tabyīḍ wa-t tamlīḥ (r.-un fī)` و `previous_standing=alternative`)، سپس `directEdit` برای `alternative_title_new` با ضبط پیشین. پیشنهاد نامدار با `SuggestionInput::columns` و `HeldCredit::columns`، مثل پیشنهادهای کاظمی صدر (گام ۱۴.۶۷۷)، ساخته شد. `STEP_DRY=1` برمی‌گرداند و پیشنهاد یکسانِ در انتظار را دوباره نمی‌سازد.
+- **پشتیبان کامل:** با `ssh fahares-server` از کانتینر `ywghcqimp5628ge4tygusi8q` (`MARIADB_DATABASE=default`)، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_723_tamlih_20261218_1634.sql.gz`. حجم ۵۱۲٬۰۰۴٬۶۷۱ بایت، `gzip -t` درست، سرخط `Database: default`، خط پایانی «Dump completed»، md5 `b6a809455e13f10f42b492517474368f`. روی میزبان می‌ماند.
+- **اجرا:** `prod-run mail-triage`، آزمایشی (`STEP_DRY=1`) و سپس واقعی، هر دو با کد خروج ۰. پس از اجرا: `primary_title` و `clean_title` «التبييض و التمليح (رسالة في)»، `alternative_titles` `[{"title":"التبييض و التلميح (رسالة في)"}]`، پیشنهاد ۱۷۳۸ (`general`، کاربر ۶۲، `pending`). `fahares:reviewed-drift`: «Every reviewed correction still holds».
+
 ### گام ۱۴.۷۲۴: `EarlierPrinting` با `places = anchors`
 - **سازنده:** کل پیکربندی چاپ را می‌خواند. با `places = anchors`، لنگرها (صفحۀ چاپ پیشین، جلد، صفحه) مرتب نگه داشته می‌شوند، با `window` (پیش‌فرض ۱۰۰) و `last_pages` جلدها.
 - **`around($page)`:** فهرست بازه‌های [جلد، صفحۀ نخست، صفحۀ آخر] را برمی‌گرداند.
@@ -19285,6 +19288,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`in()`:** شکل بی گروه `part` پذیرفته می‌شود و `span` از `page` تا `to` است. بازه‌ای که `to` آن از `page` کمتر است («4-168» سرکیس) خوانده نمی‌شود.
 - **`resolve()`:** همان محک نام، روی همۀ بازه‌ها.
 - **`LinkPageRefsCommand::earlier()`:** `earlier` می‌تواند یک پیکربندی یا فهرستی از آن‌ها باشد. پیکربندی‌ای که منبع مقصدش در پایگاه نیست کنار گذاشته می‌شود.
+
 ### گام ۱۴.۷۲۶: `LinkPageRefsCommand::see()`
 - **فراخوانی:** `references.see` (یک regex با گروه `title`) بخش `references` را به `see()` می‌سپارد.
 - **نمایه:** عنوان مدخل‌های منبع (`entry`، `sub_entry`) با `ItemMatcher::norm` و حذف هر چه حرف نیست بهنجار می‌شود.
