@@ -19302,6 +19302,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پیوند:** نوع `ref` به `SourceItem`. روش‌ها `see`، `see:several` و `see:none` هستند، و تنها `see` در `ENABLED` است.
   - مدخل نگه‌دارندۀ ارجاع (`PageText::holder`) از نامزدها کنار گذاشته می‌شود.
   - span و offset از عنوانِ پیراسته از «: « » " ، , .» کناری گرفته می‌شود.
+
 ### گام ۱۴.۷۲۸: `cited_shelfmarks` و ریخت «دانشگاه» ملک
 - **`LinkPageRefsCommand::citedShelfmarks()`:** با `holdings.reader = cited_shelfmarks` و پیکربندی `pattern` (گروه‌های `span`، `a`، `b`)، `city` و `library` کار می‌کند.
   - هر جفت عدد، به هر دو ترتیب، با `UnionLineResolver` (`site_order`، بی صفحه) و سرعنوانِ برگرفته از سطر سنجیده می‌شود.
