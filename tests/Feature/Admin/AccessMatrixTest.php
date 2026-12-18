@@ -211,10 +211,10 @@ class AccessMatrixTest extends TestCase
     public function test_public_page_actions_follow_the_matrix()
     {
         $draft = Post::create(['title' => 'پیش‌نویس', 'slug' => 'matrix-draft-' . uniqid(), 'body' => 'متن']);
-        $this->actingAs($this->admin)->get("/posts/{$draft->getRouteKey()}")->assertOk();
-        $this->actingAs($this->editor)->get("/posts/{$draft->getRouteKey()}")->assertNotFound();
-        $this->actingAs($this->editor)->get('/about')->assertOk()->assertDontSee(route('admin.pages.edit', 'about'), false);
-        $this->actingAs($this->admin)->get('/about')->assertOk()->assertSee(route('admin.pages.edit', 'about'), false);
+        $this->actingAs($this->admin)->get("/fa/posts/{$draft->getRouteKey()}")->assertOk();
+        $this->actingAs($this->editor)->get("/fa/posts/{$draft->getRouteKey()}")->assertNotFound();
+        $this->actingAs($this->editor)->get('/fa/about')->assertOk()->assertDontSee(route('admin.pages.edit', 'about'), false);
+        $this->actingAs($this->admin)->get('/fa/about')->assertOk()->assertSee(route('admin.pages.edit', 'about'), false);
     }
 
     public function test_reviewer_notifications_follow_the_matrix()

@@ -59,7 +59,7 @@ class LocaleRoutesTest extends TestCase
 
     public function test_the_persian_page_is_what_it_was(): void
     {
-        $html = $this->get('/works/' . rawurlencode($this->work->getRouteKey()))->assertOk()->getContent();
+        $html = $this->get('/fa/works/' . rawurlencode($this->work->getRouteKey()))->assertOk()->getContent();
         $this->assertStringContainsString('<html lang="fa" dir="rtl"', $html);
         $this->assertStringContainsString('<meta property="og:locale" content="fa_IR">', $html);
         $this->assertStringContainsString('href="' . route('search') . '"', $html);
@@ -99,7 +99,7 @@ class LocaleRoutesTest extends TestCase
         $this->open();
         $key = rawurlencode($this->work->getRouteKey());
         $this->get('/ar/works/' . $this->work->id . '-x')->assertRedirect(url('/ar/works/' . $key));
-        $this->get('/works/' . $this->work->id . '-x')->assertRedirect(url('/works/' . $key));
+        $this->get('/fa/works/' . $this->work->id . '-x')->assertRedirect(url('/fa/works/' . $key));
     }
 
     public function test_sign_in_stays_in_the_language(): void
@@ -137,10 +137,10 @@ class LocaleRoutesTest extends TestCase
     {
         $key = rawurlencode($this->work->getRouteKey());
         $this->assertSame(url('/ar/works/' . $key), Locales::route('ar', 'works.show', $this->work));
-        $this->assertSame(url('/works/' . $key), Locales::route('fa', 'works.show', $this->work));
+        $this->assertSame(url('/fa/works/' . $key), Locales::route('fa', 'works.show', $this->work));
         $this->assertSame('fa', app()->getLocale());
-        // the sitemap, which has one address, lists Persian addresses as before
-        $this->get('/sitemap-works-1.xml')->assertOk()->assertSee('/works/' . $this->work->id, false)->assertDontSee('/ar/', false);
+        // the sitemap, which has one address, lists Persian addresses under /fa
+        $this->get('/sitemap-works-1.xml')->assertOk()->assertSee('/fa/works/' . $this->work->id, false)->assertDontSee('/ar/', false);
     }
 
     public function test_private_paths_and_the_visit_count_ignore_the_prefix(): void
@@ -159,7 +159,7 @@ class LocaleRoutesTest extends TestCase
     {
         $this->get('/ar')->assertNotFound();
         $this->get($this->workPath())->assertNotFound();
-        $this->get('/')->assertOk();
+        $this->get('/fa')->assertOk();
 
         $this->get('/ar?preview=wrong')->assertNotFound();
         $this->get('/ar?preview=test-preview-key')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -188,8 +188,9 @@ class LocaleRoutesTest extends TestCase
     {
         $lines = array_map('trim', file(public_path('robots.txt')));
         $paths = [];
+        $prefixes = implode('|', array_filter(array_column(config('locales.supported'), 'prefix')));
         foreach ($lines as $line) {
-            if (preg_match('#^Disallow: (/[a-z][^*?]*)$#', $line, $m) && ! preg_match('#^/(admin|api)#', $m[1])) {
+            if (preg_match('#^Disallow: (/[a-z][^*?]*)$#', $line, $m) && ! preg_match('#^/(admin|api)#', $m[1]) && ! preg_match("#^/($prefixes)/#", $m[1])) {
                 $paths[] = $m[1];
             }
         }

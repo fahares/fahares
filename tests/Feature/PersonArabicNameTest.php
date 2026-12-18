@@ -44,7 +44,7 @@ class PersonArabicNameTest extends TestCase
         return $person->fresh();
     }
 
-    private function path(string $prefix = ''): string
+    private function path(string $prefix = '/fa'): string
     {
         return $prefix . '/people/' . rawurlencode($this->person->getRouteKey());
     }
@@ -91,7 +91,7 @@ class PersonArabicNameTest extends TestCase
         $ar = $this->get('/ar' . $path)->assertOk()->getContent();
         $this->assertStringContainsString('الشيخ الطوسي', $ar);
         $this->assertStringNotContainsString('>شیخ طوسی<', $ar);
-        $fa = $this->get($path)->assertOk()->getContent();
+        $fa = $this->get('/fa' . $path)->assertOk()->getContent();
         $this->assertStringContainsString('شیخ طوسی', $fa);
         $this->assertStringNotContainsString('الشيخ الطوسي', $fa);
     }

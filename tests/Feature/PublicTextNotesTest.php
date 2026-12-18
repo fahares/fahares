@@ -151,8 +151,8 @@ class PublicTextNotesTest extends TestCase
         // the paths taken first: once a page of the prefix is open, route() writes its addresses with it
         [$pagePath, $entryPath] = [parse_url($url, PHP_URL_PATH), parse_url($item->url(), PHP_URL_PATH)];
         config(['locales.supported.ar.status' => 'public']);
-        $this->get('/ar' . $pagePath)->assertOk()->assertSee('x-ref="sheet">', false);
-        $this->get('/ar' . $entryPath)->assertOk()->assertSee('text-balance">کشف الغطاء</h1>', false)->assertDontSee('x-ref="text" lang="ar"', false);
+        $this->get(preg_replace('#^/fa/#', '/ar/', $pagePath))->assertOk()->assertSee('x-ref="sheet">', false);
+        $this->get(preg_replace('#^/fa/#', '/ar/', $entryPath))->assertOk()->assertSee('text-balance">کشف الغطاء</h1>', false)->assertDontSee('x-ref="text" lang="ar"', false);
     }
 
     public function test_a_public_note_under_a_name_leads_to_its_writer_and_an_unnamed_one_does_not(): void

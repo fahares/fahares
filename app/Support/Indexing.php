@@ -73,7 +73,7 @@ class Indexing
     }
 
     /**
-     * The hreflang group of this page: language => address, with «x-default» for the default language, of the public
+     * The hreflang group of this page: language => address, with «x-default» for the language of the bare address, of the public
      * languages that index it. Empty unless at least two do: a page that only one language indexes has no group, and
      * a noindex page is in none.
      *
@@ -95,8 +95,10 @@ class Indexing
         foreach ($urls as $code => $url) {
             $group[Locales::get($code)['hreflang']] = $url;
         }
-        if (isset($urls[config('locales.default')])) {
-            $group['x-default'] = $urls[config('locales.default')];
+        // the language the bare address goes to when the visitor's is not known (step 14.719), if it indexes the page
+        $root = $urls[Locales::root()] ?? $urls[config('locales.default')] ?? null;
+        if ($root !== null) {
+            $group['x-default'] = $root;
         }
 
         return $group;

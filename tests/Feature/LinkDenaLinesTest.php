@@ -79,7 +79,7 @@ class LinkDenaLinesTest extends TestCase
             $this->assertSame($l->span, mb_substr($text, $l->offset, mb_strlen($l->span)));
         }
 
-        $html = $this->get('/sources/dena/3/page/10')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dena/3/page/10')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('manuscripts.show', $byPage->id) . '"', $html);
     }
 }

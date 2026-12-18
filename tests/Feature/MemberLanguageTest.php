@@ -53,15 +53,15 @@ class MemberLanguageTest extends TestCase
         $user = $this->member(null);
         $stamp = $user->fresh()->updated_at;
 
-        $this->actingAs($user)->get('/')->assertOk();
+        $this->actingAs($user)->get('/fa')->assertOk();
         $this->assertNull($user->fresh()->locale);
 
-        $this->actingAs($user)->withUnencryptedCookie(LocaleGuess::COOKIE, 'ar')->get('/about')->assertOk();
+        $this->actingAs($user)->withUnencryptedCookie(LocaleGuess::COOKIE, 'ar')->get('/fa/about')->assertOk();
         $this->assertSame('ar', $user->fresh()->locale);
         $this->assertEquals($stamp, $user->fresh()->updated_at);
 
         // A language that is not public is not a choice
-        $this->actingAs($user)->withUnencryptedCookie(LocaleGuess::COOKIE, 'xx')->get('/about')->assertOk();
+        $this->actingAs($user)->withUnencryptedCookie(LocaleGuess::COOKIE, 'xx')->get('/fa/about')->assertOk();
         $this->assertSame('ar', $user->fresh()->locale);
     }
 

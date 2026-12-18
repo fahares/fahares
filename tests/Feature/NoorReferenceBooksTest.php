@@ -85,7 +85,7 @@ class NoorReferenceBooksTest extends TestCase
             ->assertSee('معجم المطبوعات', false)
             ->assertSee($tie->sourceItem->url(), false)
             ->assertDontSee('catalogs/sarkis', false);
-        $this->get('/sources/sarkis/1/page/615')->assertOk()->assertSee('الآثار الباقية', false);
+        $this->get('/fa/sources/sarkis/1/page/615')->assertOk()->assertSee('الآثار الباقية', false);
     }
 
     public function test_a_mushar_entry_is_linked_by_its_title()
@@ -351,7 +351,7 @@ class NoorReferenceBooksTest extends TestCase
         $this->assertSame([['source' => 'hadiyya', 'volume' => 2, 'page' => 347]], BibliographyLinks::citations('هدیة العارفین ٣٤٧/٢'));
         // and its page shows them as links (PrintedPage::prose let only Latin and Persian digits through)
         \App\Models\SourcePage::create(['source_volume_id' => $volume->id, 'page' => 17, 'text' => 'وترجم له الزركلي في الأعلام ٦ / ٢٩٧ وذكر له كتابيه.']);
-        $this->withoutVite()->get('/sources/ahl-al-bayt/1/page/17')->assertOk()->assertSee('book-sheet__cite', false)->assertSee('zirikli', false);
+        $this->withoutVite()->get('/fa/sources/ahl-al-bayt/1/page/17')->assertOk()->assertSee('book-sheet__cite', false)->assertSee('zirikli', false);
 
         $link = collect(BibliographyLinks::segments('اهل البیت فی المکتبة العربیة 19'))->first(fn ($seg) => isset($seg['cite']));
         $this->assertSame(['catalog' => 'ahl-al-bayt', 'catalogName' => 'اهل البیت فی المکتبة العربیة', 'volume' => 1, 'page' => 19], $link['viewer']);

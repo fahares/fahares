@@ -16,7 +16,7 @@
         },
         changed() { this.$dispatch('projects-changed', this.list.filter(p => p.in).map(p => ({ id: p.id, title: p.title }))) },
         async flip(p) {
-            const r = await this.call(@js(url('/my/desk/projects')) + '/' + p.id + '/items', p.in ? 'DELETE' : 'POST', { type: @js($kind), id: {{ $idExpr }} });
+            const r = await this.call(@js(\App\Support\Locales::to('/my/desk/projects')) + '/' + p.id + '/items', p.in ? 'DELETE' : 'POST', { type: @js($kind), id: {{ $idExpr }} });
             p.in = r.in; this.changed();
         },
         async create() {

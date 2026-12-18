@@ -92,7 +92,7 @@ class CiteTest extends TestCase
         $this->assertSame('(بی‌تا). فهرستوارۀ کتاب‌های فارسی (ج ۵، ص ۳۳۶۶).', $ref->apa());
         $this->assertStringNotContainsString(' - ', $ref->printed() . $ref->chicago());
 
-        $this->get('/cite?source=monzavi&volume=5&page=3366')->assertOk()
+        $this->get('/fa/cite?source=monzavi&volume=5&page=3366')->assertOk()
             ->assertSee('پدیدآور، محل نشر، ناشر و سال چاپ این منبع در فهارس ثبت نشده است', false);
     }
 
@@ -124,7 +124,7 @@ class CiteTest extends TestCase
     {
         $this->item();
 
-        $this->get('/cite?source=monzavi&volume=5&page=3366')->assertOk()
+        $this->get('/fa/cite?source=monzavi&volume=5&page=3366')->assertOk()
             ->assertSee('<meta name="robots" content="noindex, follow">', false)
             ->assertSee('ارجاع به این صفحه', false)
             ->assertSeeInOrder(['ارجاع به چاپ منبع', 'ارجاع به فهارس', 'ارجاع درون‌متنی', 'APA', 'شیکاگو', 'نشانی پایدار'], false)
@@ -132,31 +132,31 @@ class CiteTest extends TestCase
             ->assertDontSee('data-cite-missing', false)
             ->assertSee(e(route('cite.show', ['source' => 'monzavi', 'volume' => 5, 'page' => 3366, 'format' => 'bib'])), false);
 
-        $this->get('/cite?source=monzavi&volume=5&entry=1442')->assertOk()
+        $this->get('/fa/cite?source=monzavi&volume=5&entry=1442')->assertOk()
             ->assertSee('ارجاع به این مدخل', false)->assertSee('مدخل «تحفة الامیر»', false)
             ->assertSee('(فهرستواره منزوی، ج ۵، ص ۳۳۶۶–۳۳۶۷، ش ۱۴۴۲)', false);
-        $this->get('/cite?source=monzavi')->assertOk()->assertSee('ارجاع به این کتاب', false)
+        $this->get('/fa/cite?source=monzavi')->assertOk()->assertSee('ارجاع به این کتاب', false)
             ->assertSee('احمد منزوی، فهرستوارۀ کتاب‌های فارسی، تهران: مرکز دائرة‌المعارف بزرگ اسلامی، ۱۳۸۲.', false);
         // the page viewer names the volume by its facsimile code
-        $this->get('/cite?catalog=monzavi&volume=5&page=3366')->assertOk()->assertSee('ص ۳۳۶۶', false);
+        $this->get('/fa/cite?catalog=monzavi&volume=5&page=3366')->assertOk()->assertSee('ص ۳۳۶۶', false);
 
-        $this->get('/cite?source=monzavi&volume=5&page=3366&format=bib')->assertOk()
+        $this->get('/fa/cite?source=monzavi&volume=5&page=3366&format=bib')->assertOk()
             ->assertHeader('Content-Disposition', 'attachment; filename="fahares-monzavi-5-3366.bib"');
-        $this->get('/cite?source=monzavi&volume=5&entry=1442&format=ris')->assertOk()
+        $this->get('/fa/cite?source=monzavi&volume=5&entry=1442&format=ris')->assertOk()
             ->assertHeader('Content-Disposition', 'attachment; filename="fahares-monzavi-5-1442.ris"');
 
-        $this->get('/cite?source=nothing')->assertNotFound();
-        $this->get('/cite?source=monzavi&volume=9&page=1')->assertNotFound();
-        $this->get('/cite?source=monzavi&volume=5&page=4000')->assertNotFound();
-        $this->get('/cite?source=monzavi&volume=5&entry=9999')->assertNotFound();
-        $this->get('/cite?catalog=nothing&volume=5&page=1')->assertNotFound();
+        $this->get('/fa/cite?source=nothing')->assertNotFound();
+        $this->get('/fa/cite?source=monzavi&volume=9&page=1')->assertNotFound();
+        $this->get('/fa/cite?source=monzavi&volume=5&page=4000')->assertNotFound();
+        $this->get('/fa/cite?source=monzavi&volume=5&entry=9999')->assertNotFound();
+        $this->get('/fa/cite?catalog=nothing&volume=5&page=1')->assertNotFound();
     }
 
     public function test_the_source_text_entry_and_source_pages_link_their_citation_and_copy_a_selection_with_it()
     {
         $this->item();
 
-        $this->get('/sources/monzavi/5/page/3366')->assertOk()
+        $this->get('/fa/sources/monzavi/5/page/3366')->assertOk()
             ->assertSee('href="' . e(route('cite.show', ['source' => 'monzavi', 'volume' => 5, 'page' => 3366])) . '"', false)
             ->assertSee('citeQuote(', false)->assertSee('(فهرستواره منزوی، ج ۵، ص ۳۳۶۶)', false);
         $this->get(route('source-items.show', ['monzavi', 5, '1442']))->assertOk()

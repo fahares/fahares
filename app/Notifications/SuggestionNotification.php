@@ -124,11 +124,11 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
     protected function recordUrl(): string
     {
         if ($this->suggestion->kind === 'feedback') {
-            return $this->suggestion->place_url ?? url('/');
+            return $this->suggestion->place_url ?? route('home');
         }
         $record = $this->suggestion->suggestable;
         if (! $record) {
-            return url('/');
+            return route('home');
         }
         // a correction of a name's form in one language shows on that language's pages (step 14.659)
         $locale = $this->suggestion->locale;

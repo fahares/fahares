@@ -76,7 +76,7 @@
                         </div>
                         <div x-show="inProjects.length" class="flex flex-wrap gap-1 pt-0.5">
                             <template x-for="p in inProjects" :key="p.id">
-                                <a :href="@js(url('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="p.title"></a>
+                                <a :href="@js(\App\Support\Locales::to('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="p.title"></a>
                             </template>
                         </div>
                         @if($n = $noteCounts[$b->bookmarkable_type . ':' . $b->bookmarkable_id . ':' . $b->page] ?? 0)

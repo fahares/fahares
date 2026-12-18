@@ -70,12 +70,28 @@ final class LocaleGuess
     }
 
     /**
+     * The language the bare home address (fahares.net/) goes to, when the default language has a prefix of its own
+     * (step 14.719): the one the visitor chose, or the first their browser asks for, or else the site's root
+     * language. A crawler, which names no language, always gets the root one.
+     */
+    public static function root(Request $request): string
+    {
+        $person = trim((string) $request->headers->get('Accept-Language')) !== '' && Visitors::isPerson($request);
+
+        return ($person ? self::chosen($request) ?? self::browser($request) : null) ?? Locales::root();
+    }
+
+    /**
      * Where the home page of the default language sends a visitor who came from outside the site: the home page of
      * the language they chose, or else of the one their browser asks for. Null for everyone else.
      */
     public static function redirect(Request $request): ?string
     {
         $page = Locales::ofRoute($request->route());
+        // with a prefix of its own the default language's home page is an address like any other: the bare one guesses
+        if (Locales::prefix(config('locales.default')) !== null) {
+            return null;
+        }
         if ($page !== config('locales.default') || Locales::routeName($request->route()) !== 'home' || ! self::applies($request)) {
             return null;
         }

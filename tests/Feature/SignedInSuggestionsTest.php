@@ -45,7 +45,7 @@ class SignedInSuggestionsTest extends TestCase
         $m = $this->manuscript();
 
         $this->postJson('/suggestions', $this->suggestion($m))->assertUnauthorized();
-        $this->post('/suggestions', $this->suggestion($m))->assertRedirect('/login');
+        $this->post('/suggestions', $this->suggestion($m))->assertRedirect('/fa/login');
         $this->postJson('/suggestions', ['type' => 'manuscript', 'id' => $m->id, 'kind' => 'note', 'field_name' => 'observation', 'note' => ['text' => 'یادداشت مهمان']])->assertUnauthorized();
         $this->assertSame(0, FieldSuggestion::whereNotNull('suggestable_type')->count());
 
@@ -118,10 +118,10 @@ class SignedInSuggestionsTest extends TestCase
         $s = FieldSuggestion::where('suggestable_id', $m->id)->sole();
         $this->assertNull($s->credit_name);
         $this->assertSame('دکتر ورود', $s->held_credit_name);
-        $this->get('/my/suggestions')->assertSee('پس از')->assertSee('تأیید ایمیل');
+        $this->get('/fa/my/suggestions')->assertSee('پس از')->assertSee('تأیید ایمیل');
 
         $url = URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
-        $this->get($url)->assertRedirect('/my/suggestions')->assertSessionHas('success', fn ($msg) => str_contains($msg, 'نام شما کنار پیشنهادهایتان منتشر می‌شود'));
+        $this->get($url)->assertRedirect('/fa/my/suggestions')->assertSessionHas('success', fn ($msg) => str_contains($msg, 'نام شما کنار پیشنهادهایتان منتشر می‌شود'));
         $this->assertSame(['دکتر ورود', null], [$s->fresh()->credit_name, $s->fresh()->held_credit_name]);
 
         // Verified, a new name is published at once
@@ -197,7 +197,7 @@ class SignedInSuggestionsTest extends TestCase
 
     public function test_sign_in_pages_remember_where_to_return()
     {
-        $this->get('/login?intended=' . urlencode('/works/5?suggest=general'))->assertOk()->assertSessionHas('url.intended', url('/works/5?suggest=general'));
+        $this->get('/fa/login?intended=' . urlencode('/works/5?suggest=general'))->assertOk()->assertSessionHas('url.intended', url('/works/5?suggest=general'));
         $user = $this->user();
         $this->post('/login', ['email' => $user->email, 'password' => 'password123'])->assertRedirect(url('/works/5?suggest=general'));
     }
@@ -206,10 +206,10 @@ class SignedInSuggestionsTest extends TestCase
     {
         $hint = 'لطفاً نام و نام خانوادگی را به فارسی بنویسید';
         $note = 'فقط برای هماهنگی همکاری علمی؛ نمایش داده نمی‌شود.';
-        $this->get('/register')->assertOk()->assertSee($hint)->assertSee($note)->assertSee('name="phone"', false);
+        $this->get('/fa/register')->assertOk()->assertSee($hint)->assertSee($note)->assertSee('name="phone"', false);
 
         $user = $this->user();
-        $this->actingAs($user)->get('/settings/profile')->assertOk()->assertSee($hint)->assertSee($note);
+        $this->actingAs($user)->get('/fa/settings/profile')->assertOk()->assertSee($hint)->assertSee($note);
         $this->post('/settings/profile', ['name' => 'نام فارسی تازه', 'affiliation' => 'دانشگاه تهران', 'phone' => '+44 20 7946 0958'])->assertSessionHas('success');
         $this->assertSame(['نام فارسی تازه', 'دانشگاه تهران', '+442079460958'], [$user->fresh()->name, $user->fresh()->affiliation, $user->fresh()->phone]);
         $this->post('/settings/profile', ['name' => 'نام فارسی تازه', 'phone' => ''])->assertSessionHas('success');
@@ -247,22 +247,22 @@ class SignedInSuggestionsTest extends TestCase
     {
         $bar = 'data-persian-name-bar';
         $latin = $this->user(['name' => 'Ali Rezaei']);
-        $this->actingAs($latin)->get('/')->assertOk()->assertSee($bar, false)->assertSee('Ali Rezaei');
-        $this->get('/settings/profile')->assertOk()->assertDontSee($bar, false);
+        $this->actingAs($latin)->get('/fa')->assertOk()->assertSee($bar, false)->assertSee('Ali Rezaei');
+        $this->get('/fa/settings/profile')->assertOk()->assertDontSee($bar, false);
 
         // Writing it in Persian ends the request; so does keeping it
         $this->post('/settings/profile', ['name' => 'علی رضایی'])->assertSessionHas('success');
-        $this->get('/')->assertDontSee($bar, false);
+        $this->get('/fa')->assertDontSee($bar, false);
 
         $abroad = $this->user(['name' => 'John Smith']);
         $this->actingAs($abroad)->post('/settings/profile/keep-name')->assertSessionHas('success');
         $this->assertNotNull($abroad->fresh()->name_kept_at);
-        $this->get('/')->assertDontSee($bar, false);
+        $this->get('/fa')->assertDontSee($bar, false);
 
         // A Persian name, or a guest, never sees it
-        $this->actingAs($this->user(['name' => 'مریم احمدی']))->get('/')->assertDontSee($bar, false);
+        $this->actingAs($this->user(['name' => 'مریم احمدی']))->get('/fa')->assertDontSee($bar, false);
         $this->post('/logout');
-        $this->get('/')->assertDontSee($bar, false);
+        $this->get('/fa')->assertDontSee($bar, false);
     }
 
     public function test_users_with_a_latin_name_are_asked_once_by_notice_and_email()

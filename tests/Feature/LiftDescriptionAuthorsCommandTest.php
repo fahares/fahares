@@ -59,7 +59,7 @@ class LiftDescriptionAuthorsCommandTest extends TestCase
         $this->assertSame([[null, 'ابن خباز', 'doubtful']], $authors($none));
         $this->assertSame("سعید\nsa‘īd\n\nجنگی است.", $reviewed->fresh()->description);
         $this->assertSame(1, AuditLog::where('auditable_id', $letters->id)->where('auditable_type', Work::class)->where('action', 'corpus_update')->count());
-        $this->followingRedirects()->get("/works/{$letters->id}")->assertOk()->assertSee('طوسی آزمایشی');
+        $this->followingRedirects()->get("/fa/works/{$letters->id}")->assertOk()->assertSee('طوسی آزمایشی');
 
         // a second run finds them done
         $this->artisan('works:lift-description-authors', ['--file' => $file])->expectsOutputToContain('already')->assertSuccessful();

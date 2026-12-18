@@ -56,7 +56,7 @@ class EditorialLocalesTest extends TestCase
         $this->makePost('یادداشت فارسی نمونه', 'fa');
         $this->makePost('تدوينة عربية نموذجية', 'ar');
 
-        $this->get('/posts')->assertOk()->assertSee('یادداشت فارسی نمونه')->assertDontSee('تدوينة عربية نموذجية');
+        $this->get('/fa/posts')->assertOk()->assertSee('یادداشت فارسی نمونه')->assertDontSee('تدوينة عربية نموذجية');
         $this->get('/ar/posts')->assertOk()->assertSee('تدوينة عربية نموذجية')->assertDontSee('یادداشت فارسی نمونه');
     }
 
@@ -66,10 +66,10 @@ class EditorialLocalesTest extends TestCase
         $persian = $this->makePost('یادداشت فارسی', 'fa');
 
         // Arabic is not public: a visitor finds nothing there
-        $this->get('/posts/' . $arabic->id)->assertNotFound();
+        $this->get('/fa/posts/' . $arabic->id)->assertNotFound();
 
         $this->open();
-        $this->get('/posts/' . $arabic->id)->assertStatus(301)->assertRedirect(route('ar.posts.show', $arabic));
+        $this->get('/fa/posts/' . $arabic->id)->assertStatus(301)->assertRedirect(route('ar.posts.show', $arabic));
         $this->get('/ar/posts/' . $persian->id)->assertStatus(301)->assertRedirect(Locales::route('fa', 'posts.show', $persian));
         $this->get('/ar/posts/' . rawurlencode($arabic->getRouteKey()))->assertOk()->assertSee('تدوينة عربية');
     }
@@ -86,7 +86,7 @@ class EditorialLocalesTest extends TestCase
         $this->assertSame($persian->id, $persian->translationIn('fa')->id);
         $this->assertNull($alone->translationIn('ar'));
 
-        $this->get('/posts/' . rawurlencode($persian->getRouteKey()))->assertOk();
+        $this->get('/fa/posts/' . rawurlencode($persian->getRouteKey()))->assertOk();
         $alternates = app('view')->shared('localeAlternates');
         $this->assertSame(route('ar.posts.show', $arabic), $alternates['ar']);
         $this->assertSame(route('posts.show', $persian), $alternates['fa']);
@@ -95,7 +95,7 @@ class EditorialLocalesTest extends TestCase
         $this->assertSame(Locales::route('fa', 'posts.show', $persian), app('view')->shared('localeAlternates')['fa']);
 
         // No version in Arabic: the switch goes to that language's list, not to a page that would redirect back
-        $this->get('/posts/' . rawurlencode($alone->getRouteKey()))->assertOk();
+        $this->get('/fa/posts/' . rawurlencode($alone->getRouteKey()))->assertOk();
         $this->assertSame(Locales::route('ar', 'posts.index'), app('view')->shared('localeAlternates')['ar']);
     }
 
@@ -226,7 +226,7 @@ class EditorialLocalesTest extends TestCase
         $this->assertStringContainsString('<div class="post-body">', $html);
 
         // the Persian page is what it was
-        $html = $this->get('/about')->assertOk()->getContent();
+        $html = $this->get('/fa/about')->assertOk()->getContent();
         $this->assertStringContainsString('<div class="post-body">', $html);
         $this->assertStringContainsString('متن فارسی دربارۀ فهارس.', $html);
         $this->assertStringNotContainsString('نص عربي', $html);
@@ -270,7 +270,7 @@ class EditorialLocalesTest extends TestCase
         $this->assertSame(['شیء همگانی', 'شیء فارسی', 'شیء دوزبانه'], $titles('fa'));
         $this->assertSame(['شیء همگانی', 'شیء دوزبانه', 'شیء عربی'], $titles('ar'));
 
-        $this->get('/')->assertOk()->assertSee('شیء فارسی')->assertDontSee('شیء عربی');
+        $this->get('/fa')->assertOk()->assertSee('شیء فارسی')->assertDontSee('شیء عربی');
         $this->get('/ar')->assertOk()->assertSee('شیء عربی')->assertDontSee('شیء فارسی');
     }
 

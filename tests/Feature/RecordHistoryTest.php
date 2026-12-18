@@ -189,7 +189,7 @@ class RecordHistoryTest extends TestCase
         $this->assertStringNotContainsString('به پیشنهاد فهرست مؤید', $text);
         $this->assertStringContainsString('در ادغام رکورد تکراری در این کتابخانه، قول قمر بنی هاشم (ع) برای', $this->text($this->page($library)));
 
-        $contributions = $this->get('/contributions')->assertOk();
+        $contributions = $this->get('/fa/contributions')->assertOk();
         foreach ([$copy, $merge] as $s) {
             $contributions->assertDontSee('data-contribution="' . $s->id . '"', false);
         }

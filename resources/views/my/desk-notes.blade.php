@@ -3,7 +3,7 @@
      is the page's notes as `Note::toDesk()` gives them. --}}
 @php
     use App\Support\Num;
-    $notesUrl = url('/my/desk/notes');
+    $notesUrl = \App\Support\Locales::to('/my/desk/notes');
 @endphp
 <div class="space-y-4" data-desk-notes
      x-data="{
@@ -114,7 +114,7 @@
                         </template>
                         <div x-show="n.projects.length" class="flex flex-wrap gap-1 pt-1">
                             <template x-for="p in n.projects" :key="p.id">
-                                <a :href="@js(url('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="'{{ __('پروژه: :title') }}'.replace(':title', () => p.title)"></a>
+                                <a :href="@js(\App\Support\Locales::to('/my/desk/projects')) + '/' + p.id" class="px-2 py-0.5 rounded-full border border-gold/60 text-[11px] text-ink hover:text-cinnabar" x-text="'{{ __('پروژه: :title') }}'.replace(':title', () => p.title)"></a>
                             </template>
                         </div>
                         <div x-show="n.links.length" class="flex flex-wrap items-center gap-1.5 pt-1">

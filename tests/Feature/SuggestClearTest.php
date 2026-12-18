@@ -62,7 +62,7 @@ class SuggestClearTest extends TestCase
         $this->assertSame(['clear' => true], $s->payload);
 
         // the reader's own list shows what was asked
-        $this->actingAs($this->user)->get('/my/suggestions')->assertOk()->assertSee(__(\App\Suggestions\SuggestionRegistry::CLEAR_LABEL));
+        $this->actingAs($this->user)->get('/fa/my/suggestions')->assertOk()->assertSee(__(\App\Suggestions\SuggestionRegistry::CLEAR_LABEL));
 
         $admin = User::create(['name' => 'داور خالی', 'email' => uniqid('sc-admin-') . '@example.test', 'password' => 'password123', 'role' => 'admin']);
         $this->actingAs($admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('value="clear" checked', false);

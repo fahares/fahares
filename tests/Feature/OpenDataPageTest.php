@@ -12,7 +12,7 @@ class OpenDataPageTest extends TestCase
     {
         $od = config('open-data');
 
-        $this->get('/open-data')->assertOk()
+        $this->get('/fa/open-data')->assertOk()
             ->assertSee('<h1', false)
             ->assertSee('دادۀ باز فهارس')
             ->assertSee($od['releases'] . '/tag/' . $od['release'], false)
@@ -30,7 +30,7 @@ class OpenDataPageTest extends TestCase
     {
         Page::updateOrCreate(['slug' => 'about'], ['title' => 'درباره ما', 'body' => 'متن فارسی دربارۀ فهارس.']);
 
-        $this->get('/about')->assertOk()->assertSee('صفحۀ <a href="' . e(route('open-data')) . '"', false);
+        $this->get('/fa/about')->assertOk()->assertSee('صفحۀ <a href="' . e(route('open-data')) . '"', false);
         $this->get('/sitemap-static-1.xml')->assertOk()->assertSee(route('open-data'), false);
     }
 }

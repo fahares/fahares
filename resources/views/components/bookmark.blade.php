@@ -66,7 +66,7 @@
                 this.busy = true;
                 try {
                     if (this.on) {
-                        await this.send(@js(url('/my/desk/bookmarks')) + '/' + this.id, 'DELETE');
+                        await this.send(@js(\App\Support\Locales::to('/my/desk/bookmarks')) + '/' + this.id, 'DELETE');
                         this.on = false; this.open = false; this.id = null; this.status = '';
                     } else {
                         const b = await this.send(@js(route('desk.bookmarks.store')), 'POST', { type: @js($type), id: @js($record->getKey()), page: @js($page ?: null) });
@@ -89,13 +89,13 @@
                 if (r) this.queueNote = r.added ? '{{ __(':count صفحۀ بعد به صف افزوده شد.') }}'.replace(':count', r.added.toLocaleString('{{ \App\Support\JsStrings::locale() }}')) : '{{ __('صفحۀ دیگری در این جلد نیست.') }}';
             },
             async readNext() {
-                const r = await this.send(@js(url('/my/desk/reading')) + '/' + this.queueId + '/read', 'POST').catch(() => null);
+                const r = await this.send(@js(\App\Support\Locales::to('/my/desk/reading')) + '/' + this.queueId + '/read', 'POST').catch(() => null);
                 if (! r) return alert('{{ __('ذخیره نشد؛ دوباره بکوشید.') }}');
                 this.queued = false;
                 if (r.next) location.href = r.next; else { this.queueNote = '{{ __('صف خواندن تمام شد.') }}'; this.queueOpen = true; }
             },
             async setStatus(value) {
-                const b = await this.send(@js(url('/my/desk/bookmarks')) + '/' + this.id, 'PATCH', { status: value === this.status ? null : value }).catch(() => null);
+                const b = await this.send(@js(\App\Support\Locales::to('/my/desk/bookmarks')) + '/' + this.id, 'PATCH', { status: value === this.status ? null : value }).catch(() => null);
                 if (b) this.status = b.status ?? '';
             },
          }" @desk-note-count.window="notes = $event.detail">

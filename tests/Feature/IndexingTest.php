@@ -67,11 +67,11 @@ class IndexingTest extends TestCase
         $url = route('works.show', $this->work);
         $html = $this->get($url . '?sort=shelfmark&direction=desc')->assertOk()->getContent();
 
-        $this->assertSame('https://fahares.net/works/' . rawurlencode($this->work->getRouteKey()), $this->canonicalOf($html));
+        $this->assertSame('https://fahares.net/fa/works/' . rawurlencode($this->work->getRouteKey()), $this->canonicalOf($html));
         $this->assertStringNotContainsString('noindex', $html);
 
         $html = $this->get(route('manuscripts.show', $this->manuscript))->assertOk()->getContent();
-        $this->assertSame('https://fahares.net/manuscripts/' . rawurlencode($this->manuscript->getRouteKey()), $this->canonicalOf($html));
+        $this->assertSame('https://fahares.net/fa/manuscripts/' . rawurlencode($this->manuscript->getRouteKey()), $this->canonicalOf($html));
     }
 
     public function test_a_merged_record_redirects_to_the_page_whose_canonical_is_the_target(): void
@@ -80,37 +80,37 @@ class IndexingTest extends TestCase
         EntityRedirect::recordRedirect('works', $gone, $this->work->id);
 
         $target = route('works.show', $this->work);
-        $this->get("/works/{$gone}-old-title")->assertStatus(301)->assertRedirect($target);
+        $this->get("/fa/works/{$gone}-old-title")->assertStatus(301)->assertRedirect($target);
         $this->get("/w/{$gone}")->assertStatus(301);
         // an old slug of a living record goes to the same address
-        $this->get("/works/{$this->work->id}-old-title")->assertStatus(301)->assertRedirect($target);
+        $this->get("/fa/works/{$this->work->id}-old-title")->assertStatus(301)->assertRedirect($target);
 
         $html = $this->get($target)->getContent();
-        $this->assertSame('https://fahares.net/works/' . rawurlencode($this->work->getRouteKey()), $this->canonicalOf($html));
+        $this->assertSame('https://fahares.net/fa/works/' . rawurlencode($this->work->getRouteKey()), $this->canonicalOf($html));
     }
 
     public function test_search_results_are_noindex_but_the_bare_search_page_is_not(): void
     {
-        $html = $this->get('/search')->assertOk()->getContent();
+        $html = $this->get('/fa/search')->assertOk()->getContent();
         $this->assertStringNotContainsString('noindex', $html);
-        $this->assertSame('https://fahares.net/search', $this->canonicalOf($html));
+        $this->assertSame('https://fahares.net/fa/search', $this->canonicalOf($html));
 
-        $html = $this->get('/search?type=manuscripts')->assertOk()->getContent();
+        $html = $this->get('/fa/search?type=manuscripts')->assertOk()->getContent();
         $this->assertStringContainsString('<meta name="robots" content="noindex, follow">', $html);
         $this->assertNull($this->canonicalOf($html), 'a noindex page names no canonical address');
     }
 
     public function test_private_and_form_pages_send_a_noindex_header(): void
     {
-        $this->get('/login')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
-        $this->get('/register')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/fa/login')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/fa/register')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $this->get('/admin')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
 
         $user = User::firstOrCreate(['email' => 'idx-user@fahares.net'], ['name' => 'کاربر', 'password' => 'password123', 'role' => 'user']);
-        $this->actingAs($user)->get('/my/suggestions')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->actingAs($user)->get('/fa/my/suggestions')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
 
         $this->get(route('works.show', $this->work))->assertHeaderMissing('X-Robots-Tag');
-        $this->get('/')->assertHeaderMissing('X-Robots-Tag');
+        $this->get('/fa')->assertHeaderMissing('X-Robots-Tag');
     }
 
     public function test_every_sitemap_address_is_the_records_own_address(): void
@@ -139,7 +139,7 @@ class IndexingTest extends TestCase
 
     public function test_the_quick_search_api_is_rate_limited(): void
     {
-        $this->getJson('/api/search?q=' . urlencode('دیوان'))->assertHeader('X-RateLimit-Limit', '120');
+        $this->getJson('/fa/api/search?q=' . urlencode('دیوان'))->assertHeader('X-RateLimit-Limit', '120');
     }
 
     public function test_the_sitemap_lists_source_entries_with_text_or_a_work_but_not_thin_ones(): void

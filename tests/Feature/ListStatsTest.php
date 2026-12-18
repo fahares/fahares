@@ -86,7 +86,7 @@ class ListStatsTest extends TestCase
         $this->get(route('people.show', $author))->assertOk()
             ->assertDontSee('data-list-stats-link', false)->assertDontSee('data-list-stats-pending', false);
         $this->get(route('list-stats', ['author', $author->id]))->assertNotFound();
-        $this->get('/list-stats/nothing/' . $author->id)->assertNotFound();
+        $this->get('/fa/list-stats/nothing/' . $author->id)->assertNotFound();
     }
 
     public function test_the_page_asks_for_a_summary_not_yet_built_and_draws_one_in_the_cache()

@@ -49,7 +49,7 @@ class AuthorLineMentionsTest extends TestCase
         }
 
         // the page marks each line once: the index is not drawn again
-        $html = $this->get('/sources/masjid-test/3/page/9')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/masjid-test/3/page/9')->assertOk()->getContent();
         $this->assertSame(6, substr_count($html, 'data-record-link="person"'));
 
         // the person's page: five of the source's six, and a link to all of them
@@ -83,7 +83,7 @@ class AuthorLineMentionsTest extends TestCase
         }
         $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 5, 'text' => implode("\n\n", $texts)]);
 
-        $html = $this->get('/sources/masjid-scribe/2/page/5')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/masjid-scribe/2/page/5')->assertOk()->getContent();
         $this->assertSame(2, substr_count($html, route('people.show', $scribe) . '"') + substr_count($html, route('people.show', $other) . '"'));
         // the copy's line, cut around the name, keeps its link on both sides
         $copyUrl = route('manuscripts.show', Manuscript::where('shelfmark', '1903')->first());
@@ -119,7 +119,7 @@ class AuthorLineMentionsTest extends TestCase
         }
         $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 9, 'text' => implode("\n", $lines)]);
 
-        $html = $this->get('/sources/malek-test/5/page/9')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/malek-test/5/page/9')->assertOk()->getContent();
         $this->assertSame(2, substr_count($html, 'href="' . route('people.show', $ahsai) . '"'));
         $this->assertStringNotContainsString(route('people.show', $other) . '"', $html);
         // the heading keeps its work's link on both sides of the name

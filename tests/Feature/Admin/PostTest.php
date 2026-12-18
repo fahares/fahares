@@ -48,7 +48,7 @@ class PostTest extends TestCase
 
         // A draft is hidden from visitors but open to the panel for preview
         auth()->logout();
-        $this->get("/posts/{$post->id}")->assertNotFound();
+        $this->get("/fa/posts/{$post->id}")->assertNotFound();
         $this->get(route('posts.index'))->assertOk()->assertDontSee('گزارش نشست آزمایشی');
         $this->actingAs($this->admin)->get(route('posts.show', $post))->assertOk()->assertSee('پیش‌نویس');
 
@@ -64,7 +64,7 @@ class PostTest extends TestCase
 
         auth()->logout();
         $this->get(route('posts.index'))->assertOk()->assertSee('گزارش نشست آزمایشی');
-        $this->get("/posts/{$post->id}")->assertRedirect(route('posts.show', $post->fresh()));
+        $this->get("/fa/posts/{$post->id}")->assertRedirect(route('posts.show', $post->fresh()));
         $this->get(route('posts.show', $post->fresh()))->assertOk()->assertSee('متن تازه')->assertDontSee('پیش‌نویس');
     }
 

@@ -59,7 +59,7 @@ class AdminPanelTest extends TestCase
     public function test_guest_is_redirected_from_admin()
     {
         $response = $this->get('/admin');
-        $response->assertRedirect('/login');
+        $response->assertRedirect('/fa/login');
     }
 
     public function test_normal_user_is_forbidden_from_admin()

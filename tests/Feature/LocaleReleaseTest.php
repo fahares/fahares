@@ -47,7 +47,7 @@ class LocaleReleaseTest extends TestCase
         config(['locales.supported.ar.status' => 'public']);
     }
 
-    private function path(Work $work, string $prefix = ''): string
+    private function path(Work $work, string $prefix = '/fa'): string
     {
         return $prefix . '/works/' . rawurlencode($work->getRouteKey());
     }
@@ -60,7 +60,7 @@ class LocaleReleaseTest extends TestCase
     public function test_one_language_has_no_switch_no_hreflang_and_no_bar(): void
     {
         config(['locales.supported.ar.status' => 'off']);
-        foreach (['/', $this->path($this->arabic), '/libraries'] as $path) {
+        foreach (['/fa', $this->path($this->arabic), '/fa/libraries'] as $path) {
             $html = $this->browser('ar,en;q=0.8')->get($path)->assertOk()->getContent();
             $this->assertStringNotContainsString('hreflang', $html, $path);
             $this->assertStringNotContainsString('data-language-switch', $html, $path);
@@ -71,14 +71,14 @@ class LocaleReleaseTest extends TestCase
 
     public function test_a_beta_language_is_offered_only_to_those_who_may_open_it(): void
     {
-        $html = $this->browser('ar')->get('/libraries')->assertOk()->getContent();
+        $html = $this->browser('ar')->get('/fa/libraries')->assertOk()->getContent();
         $this->assertStringNotContainsString('data-language-switch', $html);
         $this->assertStringNotContainsString('hreflang', $html);
         $this->assertStringNotContainsString('data-locale-suggestion', $html);
-        $this->browser('ar')->get('/')->assertOk();
+        $this->browser('ar')->get('/fa')->assertOk();
 
         $admin = User::firstOrCreate(['email' => 'rel-admin@fahares.net'], ['name' => 'مدیر', 'password' => 'password123', 'role' => 'admin']);
-        $html = $this->actingAs($admin)->get('/libraries?city=' . rawurlencode('قم'))->assertOk()->getContent();
+        $html = $this->actingAs($admin)->get('/fa/libraries?city=' . rawurlencode('قم'))->assertOk()->getContent();
         $this->assertStringContainsString('data-language-switch="ar"', $html);
         $this->assertStringContainsString('href="http://localhost/ar/libraries?city=' . rawurlencode('قم') . '"', $html);
         // open to staff is not open to search engines
@@ -104,20 +104,20 @@ class LocaleReleaseTest extends TestCase
     {
         $this->open();
         // a main page: indexed in both, each under its own address, in one hreflang group
-        foreach (['/libraries' => '/libraries', '/ar/libraries' => '/ar/libraries'] as $path => $canonical) {
+        foreach (['/fa/libraries' => '/fa/libraries', '/ar/libraries' => '/ar/libraries'] as $path => $canonical) {
             $html = $this->get($path)->assertOk()->getContent();
             $this->assertStringContainsString('<link rel="canonical" href="http://localhost' . $canonical . '">', $html);
-            $this->assertStringContainsString('<link rel="alternate" hreflang="fa" href="http://localhost/libraries">', $html);
+            $this->assertStringContainsString('<link rel="alternate" hreflang="fa" href="http://localhost/fa/libraries">', $html);
             $this->assertStringContainsString('<link rel="alternate" hreflang="ar" href="http://localhost/ar/libraries">', $html);
-            $this->assertStringContainsString('<link rel="alternate" hreflang="x-default" href="http://localhost/libraries">', $html);
+            $this->assertStringContainsString('<link rel="alternate" hreflang="x-default" href="http://localhost/fa/libraries">', $html);
             $this->assertStringNotContainsString('name="robots"', $html);
         }
         $html = $this->get('/ar')->assertOk()->getContent();
         $this->assertStringContainsString('<link rel="alternate" hreflang="ar" href="http://localhost/ar">', $html);
-        $this->assertStringContainsString('<link rel="alternate" hreflang="x-default" href="http://localhost">', $html);
+        $this->assertStringContainsString('<link rel="alternate" hreflang="x-default" href="http://localhost/fa">', $html);
 
         // a work written in Arabic: both
-        foreach (['', '/ar'] as $prefix) {
+        foreach (['/fa', '/ar'] as $prefix) {
             $html = $this->get($this->path($this->arabic, $prefix))->assertOk()->getContent();
             $this->assertStringContainsString('<link rel="canonical" href="http://localhost' . $this->path($this->arabic, $prefix) . '">', $html);
             $this->assertStringContainsString('<link rel="alternate" hreflang="ar" href="http://localhost' . $this->path($this->arabic, '/ar') . '">', $html);
@@ -134,13 +134,13 @@ class LocaleReleaseTest extends TestCase
         $this->assertStringNotContainsString('name="robots"', $html);
 
         // a page that says noindex itself is in no group in either language, and a private one neither
-        foreach (['/compare', '/ar/compare', '/login', '/ar/login'] as $path) {
+        foreach (['/fa/compare', '/ar/compare', '/fa/login', '/ar/login'] as $path) {
             $this->assertStringNotContainsString('rel="alternate" hreflang', $this->get($path)->assertOk()->getContent(), $path);
         }
         // a list of the language that is not one of its main pages waits
         $html = $this->get('/ar/lists')->assertOk()->getContent();
         $this->assertStringContainsString('<meta name="robots" content="noindex, follow">', $html);
-        $this->assertStringNotContainsString('rel="alternate" hreflang', $this->get('/lists')->assertOk()->getContent());
+        $this->assertStringNotContainsString('rel="alternate" hreflang', $this->get('/fa/lists')->assertOk()->getContent());
     }
 
     public function test_the_sitemaps_of_one_language_are_what_they_were(): void
@@ -166,7 +166,7 @@ class LocaleReleaseTest extends TestCase
 
         // the sitemaps write the addresses as they always did, unencoded
         $arabic = 'http://localhost/ar/works/' . $this->arabic->getRouteKey();
-        $persian = 'http://localhost/works/' . $this->arabic->getRouteKey();
+        $persian = 'http://localhost/fa/works/' . $this->arabic->getRouteKey();
         $links = '<xhtml:link rel="alternate" hreflang="fa" href="' . $persian . '"/>' . "\n"
             . '        <xhtml:link rel="alternate" hreflang="ar" href="' . $arabic . '"/>' . "\n"
             . '        <xhtml:link rel="alternate" hreflang="x-default" href="' . $persian . '"/>';
@@ -180,7 +180,7 @@ class LocaleReleaseTest extends TestCase
         $this->assertNotFalse(simplexml_load_string($xml));
         $this->assertStringContainsString("<loc>{$persian}</loc>\n        {$links}", $xml);
         // the Persian work is listed once, in Persian, with no copy named
-        $this->assertStringContainsString('<loc>http://localhost/works/' . $this->persian->getRouteKey() . "</loc>\n        <lastmod>", $xml);
+        $this->assertStringContainsString('<loc>http://localhost/fa/works/' . $this->persian->getRouteKey() . "</loc>\n        <lastmod>", $xml);
         $this->assertStringNotContainsString('/ar/works/' . $this->persian->id . '-', $xml);
 
         $xml = $this->get('/sitemap-ar-static-1.xml')->assertOk()->getContent();
@@ -188,7 +188,7 @@ class LocaleReleaseTest extends TestCase
         foreach (['/ar', '/ar/libraries', '/ar/subjects', '/ar/about', '/ar/insights'] as $path) {
             $this->assertStringContainsString("<loc>http://localhost{$path}</loc>", $xml);
         }
-        $this->assertStringContainsString('<xhtml:link rel="alternate" hreflang="fa" href="http://localhost/libraries"/>', $xml);
+        $this->assertStringContainsString('<xhtml:link rel="alternate" hreflang="fa" href="http://localhost/fa/libraries"/>', $xml);
         // not what the language does not index
         $this->assertStringNotContainsString('/ar/search', $xml);
         $this->assertStringNotContainsString('/ar/subjects/', $xml);
@@ -196,7 +196,7 @@ class LocaleReleaseTest extends TestCase
 
         $xml = $this->get('/sitemap-static-1.xml')->assertOk()->getContent();
         $this->assertNotFalse(simplexml_load_string($xml));
-        $this->assertStringContainsString("<loc>http://localhost/libraries</loc>\n        <xhtml:link", $xml);
+        $this->assertStringContainsString("<loc>http://localhost/fa/libraries</loc>\n        <xhtml:link", $xml);
         $this->assertStringContainsString('<xhtml:link rel="alternate" hreflang="ar" href="http://localhost/ar/libraries"/>', $xml);
         $this->get('/sitemap-ar-people-1.xml')->assertNotFound();
         $this->get('/sitemap-xx-static-1.xml')->assertNotFound();
@@ -232,19 +232,21 @@ class LocaleReleaseTest extends TestCase
         $this->open();
         $this->browser('ar-IQ,ar;q=0.9,en;q=0.8')->get('/')->assertRedirect('http://localhost/ar')->assertStatus(302);
         // the browser's first of the site's languages decides
-        $this->browser('fa-IR,fa;q=0.9,ar;q=0.5')->get('/')->assertOk();
+        $this->browser('fa-IR,fa;q=0.9,ar;q=0.5')->get('/')->assertRedirect('http://localhost/fa')->assertStatus(302);
         $this->browser('en-US,en;q=0.9,ar;q=0.6,fa;q=0.3')->get('/')->assertRedirect('http://localhost/ar');
-        $this->browser('en-US,en;q=0.9')->get('/')->assertOk();
+        $this->browser('en-US,en;q=0.9')->get('/')->assertRedirect('http://localhost/fa');
         // never a crawler, nor one that names no language
-        $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Accept-Language' => 'ar'])->get('/')->assertOk();
-        $this->withHeaders(['User-Agent' => self::BROWSER, 'Accept-Language' => ''])->get('/')->assertOk();
+        $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'Accept-Language' => 'ar'])->get('/')->assertRedirect('http://localhost/fa');
+        $this->withHeaders(['User-Agent' => self::BROWSER, 'Accept-Language' => ''])->get('/')->assertRedirect('http://localhost/fa');
+        // the home page of a language is where it is, whatever the browser asks for
+        $this->browser('ar,en;q=0.8')->get('/fa')->assertOk();
         // a click inside the site is a choice of this page
-        $this->browser('ar', ['Referer' => 'http://localhost/ar/libraries'])->get('/')->assertOk();
+        $this->browser('ar', ['Referer' => 'http://localhost/ar/libraries'])->get('/fa')->assertOk();
         // what the visitor chose stands above the browser, both ways
-        $this->browser('ar')->withUnencryptedCookie(LocaleGuess::COOKIE, 'fa')->get('/')->assertOk();
+        $this->browser('ar')->withUnencryptedCookie(LocaleGuess::COOKIE, 'fa')->get('/')->assertRedirect('http://localhost/fa');
         $this->browser('fa')->withUnencryptedCookie(LocaleGuess::COOKIE, 'ar')->get('/')->assertRedirect('http://localhost/ar');
         // no other page moves, and the address rules
-        $this->browser('ar')->get('/libraries')->assertOk();
+        $this->browser('ar')->get('/fa/libraries')->assertOk();
         $this->browser('fa')->get('/ar')->assertOk();
     }
 
@@ -261,10 +263,10 @@ class LocaleReleaseTest extends TestCase
         $this->assertStringContainsString('این سایت به زبان فارسی نیز در دسترس است.', $html);
 
         foreach ([
-            'the page is in the browser\'s language' => $this->browser('fa,ar;q=0.5')->get('/libraries'),
-            'the browser names neither language' => $this->browser('en-US,en')->get('/libraries'),
-            'a crawler' => $this->withHeaders(['User-Agent' => 'bingbot/2.0', 'Accept-Language' => 'ar'])->get('/libraries'),
-            'the visitor chose' => $this->browser('ar')->withUnencryptedCookie(LocaleGuess::COOKIE, 'fa')->get('/libraries'),
+            'the page is in the browser\'s language' => $this->browser('fa,ar;q=0.5')->get('/fa/libraries'),
+            'the browser names neither language' => $this->browser('en-US,en')->get('/fa/libraries'),
+            'a crawler' => $this->withHeaders(['User-Agent' => 'bingbot/2.0', 'Accept-Language' => 'ar'])->get('/fa/libraries'),
+            'the visitor chose' => $this->browser('ar')->withUnencryptedCookie(LocaleGuess::COOKIE, 'fa')->get('/fa/libraries'),
         ] as $case => $response) {
             $this->assertStringNotContainsString('data-locale-suggestion', $response->assertOk()->getContent(), $case);
         }
@@ -274,17 +276,17 @@ class LocaleReleaseTest extends TestCase
     {
         $this->open();
         // a forged header on a request that did not come from Cloudflare says nothing
-        $html = $this->browser('en-US,en', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/libraries')->getContent();
+        $html = $this->browser('en-US,en', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/fa/libraries')->getContent();
         $this->assertStringNotContainsString('data-locale-suggestion', $html);
 
         $cloudflare = ['REMOTE_ADDR' => '173.245.48.10'];
-        $html = $this->withServerVariables($cloudflare)->browser('en-US,en', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/libraries')->getContent();
+        $html = $this->withServerVariables($cloudflare)->browser('en-US,en', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/fa/libraries')->getContent();
         $this->assertStringContainsString('data-locale-suggestion="ar"', $html);
         // it never moves the visitor, and the browser's own language stands above it
-        $this->withServerVariables($cloudflare)->browser('en-US,en', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/')->assertOk();
-        $html = $this->withServerVariables($cloudflare)->browser('fa', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/libraries')->getContent();
+        $this->withServerVariables($cloudflare)->browser('en-US,en', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/fa')->assertOk();
+        $html = $this->withServerVariables($cloudflare)->browser('fa', ['CF-IPCountry' => 'IQ', 'CF-Connecting-IP' => '5.1.2.3'])->get('/fa/libraries')->getContent();
         $this->assertStringNotContainsString('data-locale-suggestion', $html);
-        $html = $this->withServerVariables($cloudflare)->browser('en', ['CF-IPCountry' => 'DE', 'CF-Connecting-IP' => '5.1.2.3'])->get('/libraries')->getContent();
+        $html = $this->withServerVariables($cloudflare)->browser('en', ['CF-IPCountry' => 'DE', 'CF-Connecting-IP' => '5.1.2.3'])->get('/fa/libraries')->getContent();
         $this->assertStringNotContainsString('data-locale-suggestion', $html);
     }
 }

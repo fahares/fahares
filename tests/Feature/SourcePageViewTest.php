@@ -25,7 +25,7 @@ class SourcePageViewTest extends TestCase
         $volume = $this->monzavi();
         $items = SourceItem::where('source_volume_id', $volume->id)->get()->keyBy('item_key');
 
-        $response = $this->get('/sources/monzavi/6/page/361')->assertOk()
+        $response = $this->get('/fa/sources/monzavi/6/page/361')->assertOk()
             ->assertSee('<meta name="robots" content="noindex, follow">', false)
             // the path above the page leads to the sources, the source and its volume
             ->assertSee('<a href="' . route('sources.index') . '" class="hover:text-cinnabar">منابع</a>', false)
@@ -33,7 +33,7 @@ class SourcePageViewTest extends TestCase
             ->assertSee('فهرستواره کتاب‌های فارسی، ج ۶، ص ۳۶۱', false)
             // the entry that runs on from p. 360, its label leading to that page; then the three that start here,
             // whose headings link no work yet and so are not links: the entry's own page is only in the head above the sheet
-            ->assertSee('href="' . url('/sources/monzavi/6/page/360') . '" class="book-sheet__cont"', false)
+            ->assertSee('href="' . url('/fa/sources/monzavi/6/page/360') . '" class="book-sheet__cont"', false)
             ->assertSee('ادامۀ «تحفة الامیر» از ص ۳۶۰', false)
             ->assertSee('<span class="book-sheet__heading" data-entry-heading>*تحفة الایادی.</span>', false)
             ->assertSee('href="' . $items['361#2']->url() . '" class="text-ink hover:text-cinnabar" data-page-entry', false)
@@ -47,13 +47,13 @@ class SourcePageViewTest extends TestCase
 
         // the page before the first entry is front matter; the volume's first page has no page before it
         DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 5, 'text' => "مقدمه\nسخن مؤلف"]);
-        $this->get('/sources/monzavi/6/page/5')->assertOk()->assertSee('پیش‌گفتار جلد ۶', false)
+        $this->get('/fa/sources/monzavi/6/page/5')->assertOk()->assertSee('پیش‌گفتار جلد ۶', false)
             ->assertSee('/sources/monzavi/6/page/360', false)->assertDontSee('rel="prev"', false);
-        $this->get('/sources/monzavi/6/page/360')->assertOk()->assertSee('/sources/monzavi/6/page/5', false);
+        $this->get('/fa/sources/monzavi/6/page/360')->assertOk()->assertSee('/sources/monzavi/6/page/5', false);
 
         // a blank printed page
         DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 6, 'text' => '']);
-        $this->get('/sources/monzavi/6/page/6')->assertOk()->assertSee('این صفحه در چاپ متنی ندارد', false);
+        $this->get('/fa/sources/monzavi/6/page/6')->assertOk()->assertSee('این صفحه در چاپ متنی ندارد', false);
     }
 
     public function test_the_last_page_of_a_volume_turns_to_the_next_volume()
@@ -62,19 +62,19 @@ class SourcePageViewTest extends TestCase
         $seven = SourceVolume::create(['source_id' => $volume->source_id, 'volume_number' => 7, 'facsimile_code' => 'monzavi']);
         DB::table('source_pages')->insert(['source_volume_id' => $seven->id, 'page' => 1, 'text' => 'جلد هفتم']);
 
-        $this->get('/sources/monzavi/6/page/362')->assertOk()->assertSee('/sources/monzavi/7/page/1', false)->assertSee('ج ۷، ص ۱', false);
-        $this->get('/sources/monzavi/7/page/1')->assertOk()->assertSee('/sources/monzavi/6/page/362', false);
+        $this->get('/fa/sources/monzavi/6/page/362')->assertOk()->assertSee('/sources/monzavi/7/page/1', false)->assertSee('ج ۷، ص ۱', false);
+        $this->get('/fa/sources/monzavi/7/page/1')->assertOk()->assertSee('/sources/monzavi/6/page/362', false);
     }
 
     public function test_a_missing_page_is_not_found_and_a_page_cited_in_the_volume_before_moves_to_its_own()
     {
         $this->monzavi();
 
-        $this->get('/sources/monzavi/6/page/400')->assertNotFound();
-        $this->get('/sources/monzavi/9/page/361')->assertNotFound();
-        $this->get('/sources/nothing/1/page/1')->assertNotFound();
+        $this->get('/fa/sources/monzavi/6/page/400')->assertNotFound();
+        $this->get('/fa/sources/monzavi/9/page/361')->assertNotFound();
+        $this->get('/fa/sources/nothing/1/page/1')->assertNotFound();
         // volumes 1-5 run on: page 3366 is volume 5's (config/bibliography.php)
-        $this->get('/sources/monzavi/4/page/3366')->assertRedirect('/sources/monzavi/5/page/3366')->assertStatus(301);
+        $this->get('/fa/sources/monzavi/4/page/3366')->assertRedirect('/fa/sources/monzavi/5/page/3366')->assertStatus(301);
     }
 
     public function test_a_source_kept_by_entry_gives_its_entries_parts_with_the_page_image()
@@ -88,7 +88,7 @@ class SourcePageViewTest extends TestCase
         $item('1447', 1, 402, 403, "( 1447 : التحفة ) في الطب وكثير\nمن مجرباته .", [[mb_strlen("( 1447 : التحفة ) في الطب وكثير\n"), 403]]);
         $item('1448', 2, 403, 403, '( 1448 : التحفة ) أرجوزة في المبدأ والمعاد .');
 
-        $response = $this->get('/sources/dharia-test/3/page/403')->assertOk()
+        $response = $this->get('/fa/sources/dharia-test/3/page/403')->assertOk()
             ->assertSee('ادامۀ «التحفة» از ص ۴۰۲', false)
             ->assertSee('من مجرباته', false)
             ->assertSee('أرجوزة في المبدأ والمعاد', false)
@@ -98,9 +98,9 @@ class SourcePageViewTest extends TestCase
             ->assertSee('/sources/dharia-test/3/page/402', false);
         $this->assertSame(['1448'], $this->headings($response->getContent()));
         // the page after the last entry's is not there
-        $this->get('/sources/dharia-test/3/page/404')->assertNotFound();
+        $this->get('/fa/sources/dharia-test/3/page/404')->assertNotFound();
         // the entry page links its pages' texts
-        $this->get('/sources/dharia-test/3/1447')->assertOk()->assertSee('/sources/dharia-test/3/page/403', false);
+        $this->get('/fa/sources/dharia-test/3/1447')->assertOk()->assertSee('/sources/dharia-test/3/page/403', false);
     }
 
     public function test_an_entry_whose_number_is_printed_on_its_own_line_is_found_and_its_title_linked()
@@ -114,7 +114,7 @@ class SourcePageViewTest extends TestCase
             'position' => 1, 'kind' => SourceItem::KIND_ENTRY, 'entry_number' => 972, 'title' => 'ترجمه تاريخ عباسه', 'title_normalized' => 'ترجمه تاريخ عباسه',
             'page_start' => 194, 'page_end' => 194, 'text' => '( 972 : ترجمه تاريخ عباسه ) أصله لجرجى زيدان و المترجم ميرزا']);
 
-        $response = $this->get('/sources/dharia-test/26/page/194')->assertOk()
+        $response = $this->get('/fa/sources/dharia-test/26/page/194')->assertOk()
             ->assertSee('<span class="book-sheet__heading" data-entry-heading>[ ۹۷۲ ]</span>', false)
             ->assertSee('<span class="book-sheet__heading">( ترجمه تاريخ عباسه )</span> أصله لجرجى زيدان', false);
         $this->assertSame(['972'], $this->headings($response->getContent()));
@@ -124,7 +124,7 @@ class SourcePageViewTest extends TestCase
         SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $work->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id,
             'source_item_id' => $item->id, 'volume_number' => 26, 'page_start' => 194, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_MATCH,
             'status' => SourceEntry::STATUS_UNVERIFIED, 'confidence' => 80]);
-        $html = $this->get('/sources/dharia-test/26/page/194')->assertOk()
+        $html = $this->get('/fa/sources/dharia-test/26/page/194')->assertOk()
             ->assertSee('<span class="book-sheet__heading" data-entry-heading>[ ۹۷۲ ]</span>', false)
             ->assertSee('<a href="' . route('works.show', $work) . '" class="book-sheet__heading book-sheet__heading--work" title="ترجمه تاريخ عباسه" data-work-link>( ترجمه تاريخ عباسه )</a>', false)
             ->getContent();
@@ -143,7 +143,7 @@ class SourcePageViewTest extends TestCase
             'position' => 1, 'kind' => SourceItem::KIND_ENTRY, 'entry_number' => 47, 'title' => 'كتاب الآداب', 'title_normalized' => 'كتاب الآداب',
             'page_start' => 10, 'page_end' => 10, 'text' => '( 47 : كتاب الآداب ) للواقدي يكثر النقل عنه في فهرسه ( 1 )']);
 
-        $html = $this->get('/sources/dharia-test/1/page/10')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dharia-test/1/page/10')->assertOk()->getContent();
         [$body, $notes] = explode('data-footnotes', $html, 2);
         $this->assertStringContainsString('يكثر النقل عنه في فهرسه ( ۱ )', $body);
         $this->assertStringNotContainsString('قال ابن النديم', $body);
@@ -151,7 +151,7 @@ class SourcePageViewTest extends TestCase
 
         // a closing paragraph whose number is marked nowhere above (Monzavi's index heading «1 - نام نگارندگان») stays
         DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 11, 'text' => "سخن مؤلف\n\n1 - نام نگارندگان"]);
-        $this->get('/sources/dharia-test/1/page/11')->assertOk()->assertSee('نام نگارندگان', false)->assertDontSee('data-footnotes', false);
+        $this->get('/fa/sources/dharia-test/1/page/11')->assertOk()->assertSee('نام نگارندگان', false)->assertDontSee('data-footnotes', false);
     }
 
     public function test_a_catalogue_page_links_its_works_headings_and_copies_lines_in_two_columns()
@@ -184,7 +184,7 @@ class SourcePageViewTest extends TestCase
         $this->entry($source, $volume, $copies[0], ['copy_text' => "1. تهران؛ مجلس؛ شماره نسخه: 7728\nخط: نستعلیق"]);
         $this->entry($source, $volume, $copies[1], ['copy_text' => 'قم؛ مرعشی؛ شماره نسخه: 13448']);
 
-        $html = $this->get('/sources/fankha/2/page/926')->assertOk()
+        $html = $this->get('/fa/sources/fankha/2/page/926')->assertOk()
             ->assertSee('book-sheet--columns', false)
             ->assertSee('آثار این صفحه', false)
             ->assertSee('<a href="' . route('manuscripts.show', $copies[0]) . '" class="book-sheet__mark book-sheet__mark--manuscript"', false)
@@ -235,7 +235,7 @@ class SourcePageViewTest extends TestCase
                 'status' => SourceEntry::STATUS_UNVERIFIED, 'citation_text' => $cite]);
         }
 
-        $html = $this->get('/sources/fankha/2/page/926')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/fankha/2/page/926')->assertOk()->getContent();
         $this->assertStringContainsString('[<a href="' . route('source-pages.show', [$majlis->source->code, 26, 218]) . '" class="book-sheet__cite"', $html);
         $this->assertStringContainsString('data-cite="catalogue">ف: ۲۶ - ۲۱۸</a>]', $html);
         // on the copy's own line the line's link ends before the citation, which opens the page in the viewer
@@ -310,7 +310,7 @@ class SourcePageViewTest extends TestCase
         }
         \App\Sources\CitationForms::forget();
 
-        $html = $this->get('/sources/masjid-azam-ostadi/3/page/7')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/masjid-azam-ostadi/3/page/7')->assertOk()->getContent();
         $title = fn (Manuscript $m) => 'نسخۀ ' . $m->work->primary_title . '، ش ' . \App\Support\Fa::digits($m->shelfmark);
         $link = fn (Manuscript $m, string $text) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__cite" title="' . $title($m) . '" data-cite="copy">' . $text . '</a>';
         $tag = fn (Manuscript $m) => '<a href="' . route('manuscripts.show', $m) . '" class="book-sheet__copy" title="' . $title($m) . '" data-cite="copy">نسخه</a>';
@@ -336,7 +336,7 @@ class SourcePageViewTest extends TestCase
             $source = Source::create(['code' => $code, 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 40, 'title' => $code]);
             $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => $code]);
             DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 5, 'text' => "احمد بن محمد\nمتن نمونه."]);
-            $page = $this->get("/sources/{$code}/1/page/5")->assertOk()->assertSee('book-sheet--columns', false);
+            $page = $this->get("/fa/sources/{$code}/1/page/5")->assertOk()->assertSee('book-sheet--columns', false);
             $columns === 3 ? $page->assertSee('book-sheet--columns-3', false) : $page->assertDontSee('book-sheet--columns-3', false);
         }
     }
@@ -354,7 +354,7 @@ class SourcePageViewTest extends TestCase
             $this->entry($source, $volume, $copy, ['entry_text' => '1- القرآن الکریم', 'copy_text' => "ش {$shelfmark}، نسخ، بی کا، بی تا.", 'page_start' => 17, 'text_page' => 17, 'shelfmark_page' => 17]);
         }
 
-        $html = $this->get('/sources/masjid-test/1/page/17')->assertOk()->assertDontSee('book-sheet--columns', false)->getContent();
+        $html = $this->get('/fa/sources/masjid-test/1/page/17')->assertOk()->assertDontSee('book-sheet--columns', false)->getContent();
         $this->assertSame(1, substr_count($html, 'data-record-link="work"'));
         $this->assertSame(2, substr_count($html, 'data-record-link="manuscript"'));
     }
@@ -402,7 +402,7 @@ class SourcePageViewTest extends TestCase
         DB::table('work_people')->insert(['work_id' => $works[3]->id, 'person_id' => $other->id, 'role' => \App\Models\WorkPerson::AUTHOR, 'position' => 1]);
         DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 9, 'text' => implode("\n", array_column($entries, 2))]);
 
-        $html = $this->get('/sources/masjid-test/3/page/9')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/masjid-test/3/page/9')->assertOk()->getContent();
         // both of Yazdi's lines, each once, the name alone linked (step 14.511)
         $this->assertSame(2, substr_count($html, 'از: <a href="' . route('people.show', $yazdi) . '" class="book-sheet__mark book-sheet__mark--person" title="یزدی، محمد کاظم بن عبدالعظیم" data-record-link="person">سید محمد کاظم طباطبائی یزدی</a> (۱۳۳۷ ق).'));
         $this->assertStringContainsString('data-record-link="person">گنابادی ، مظفر بن محمد قاسم</a>، - ۱۰۳۱ ق', $html);
@@ -431,7 +431,7 @@ class SourcePageViewTest extends TestCase
             '۱. اجوبة المسائل المهنائیة الاولی «۱ پ ـ ۶۵ ر»', '(فقه ـ عربی)', 'کامل.', '۲. اجازه به مهنا بن سنان عبیدلی مدنی «۶۵ پ ـ ۶۸ پ» (اجازه ـ عربی)',
         ])]);
 
-        $html = $this->get('/sources/majlis-test/29/page/326')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/majlis-test/29/page/326')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('manuscripts.show', $copy) . '" class="book-sheet__mark book-sheet__mark--manuscript" title="اجازة للسيد مهنا، ش ۸۹۱۷/۲" data-record-link="manuscript">(۸۹۱۷)</a>', $html);
         $this->assertStringContainsString('data-record-link="person">حسن بن یوسف بن مطهر حلی</a> (۶۴۸ـ۷۲۶ق)', $html);
         $this->assertStringContainsString('<a href="' . route('works.show', $work) . '" class="book-sheet__mark book-sheet__mark--work"', $html);
@@ -514,7 +514,7 @@ class SourcePageViewTest extends TestCase
         }
         DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 4, 'text' => $text]);
 
-        $html = $this->get('/sources/dharia-test/13/page/4')->assertOk()->getContent();
+        $html = $this->get('/fa/sources/dharia-test/13/page/4')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('people.show', $people[0]) . '" class="book-sheet__mark book-sheet__mark--person" title="آل عصفور، حسین بن محمد" data-noor="SB" data-record-link="person">للعلامة الشيخ حسين بن محمد بن أحمد آل عصفور البحراني</a>', $html);
         $this->assertStringNotContainsString(route('people.show', $people[1]), $html);
         $this->assertStringContainsString('<span data-noor="SB">لآية الله العلامة الحلي', $html);
@@ -557,7 +557,7 @@ class SourcePageViewTest extends TestCase
             'kind' => SourceItem::KIND_SUB_ENTRY, 'title' => 'ديوان محمد مذهب', 'title_normalized' => 'ديوان محمد مذهب',
             'page_start' => 218, 'page_end' => 218, 'text' => '( ديوان محمد مذهب ) له المعمى باسم جليل.']);
 
-        $html = $this->get('/sources/dharia-test/9/page/218')->assertOk()
+        $html = $this->get('/fa/sources/dharia-test/9/page/218')->assertOk()
             // only the heading is the heading; its paragraph goes on after it
             ->assertSee('<span class="book-sheet__heading" data-entry-heading>( ۱۳۳۳ : ديوان حاجي أردبيلي )</span>', false)
             ->assertSee('<span class="book-sheet__rest"> أورد شعره في (<span data-noor="WB">گلشن</span> - ص ۱۳۳).</span>', false)
@@ -594,8 +594,8 @@ class SourcePageViewTest extends TestCase
     {
         $html = (string) BibliographyLinks::html('الذریعة 2/1؛ فهرستواره منزوی 361/6 و 3257/4');
 
-        $this->assertStringContainsString('href="' . url('/sources/monzavi/6/page/361') . '" title="متن فهرستواره کتاب‌های فارسی، ج ۶، ص ۳۶۱"', $html);
-        $this->assertStringContainsString('href="' . url('/sources/monzavi/5/page/3257') . '"', $html);
+        $this->assertStringContainsString('href="' . url('/fa/sources/monzavi/6/page/361') . '" title="متن فهرستواره کتاب‌های فارسی، ج ۶، ص ۳۶۱"', $html);
+        $this->assertStringContainsString('href="' . url('/fa/sources/monzavi/5/page/3257') . '"', $html);
         $this->assertSame(1, substr_count($html, 'target="_blank"'));
         $this->assertSame([['monzavi', 6, 361], ['monzavi', 5, 3257]], array_map(fn ($c) => [$c['source'], $c['volume'], $c['page']],
             array_values(array_filter(BibliographyLinks::citations('فهرستواره منزوی 361/6 و 3257/4'), fn ($c) => $c['source'] === 'monzavi'))));
@@ -606,7 +606,7 @@ class SourcePageViewTest extends TestCase
     {
         $volume = $this->monzavi();
         $unmatched = $this->work('اثری بی‌مدخل', 'فهرستواره منزوی 362/6');
-        $this->get(route('works.show', $unmatched))->assertOk()->assertSee('href="' . url('/sources/monzavi/6/page/362') . '"', false);
+        $this->get(route('works.show', $unmatched))->assertOk()->assertSee('href="' . url('/fa/sources/monzavi/6/page/362') . '"', false);
 
         $found = $this->work('تحفة الایادی', 'فهرستواره منزوی 361/6');
         $item = SourceItem::where('source_volume_id', $volume->id)->where('item_key', '361#2')->sole();
@@ -614,14 +614,14 @@ class SourcePageViewTest extends TestCase
             'source_item_id' => $item->id, 'volume_number' => 6, 'page_start' => 361, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_MATCH,
             'status' => SourceEntry::STATUS_UNVERIFIED, 'confidence' => 90]);
         $this->get(route('works.show', $found))->assertOk()
-            ->assertSee('href="' . url('/sources/monzavi/6/page/361') . '" title="متن صفحه در', false)
+            ->assertSee('href="' . url('/fa/sources/monzavi/6/page/361') . '" title="متن صفحه در', false)
             ->assertSee($item->url(), false);
         // the entry's heading on the page text leads to the work tied to it, with ⓘ; a second work shows «+۱»
         $other = $this->work('تحفة الایادی (۲)', 'فهرستواره منزوی 361/6');
         SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $other->id, 'source_id' => $volume->source_id, 'source_volume_id' => $volume->id,
             'source_item_id' => $item->id, 'volume_number' => 6, 'page_start' => 361, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_MATCH,
             'status' => SourceEntry::STATUS_UNVERIFIED, 'confidence' => 70]);
-        $html = $this->get('/sources/monzavi/6/page/361')->assertOk()
+        $html = $this->get('/fa/sources/monzavi/6/page/361')->assertOk()
             ->assertSee('<a href="' . route('works.show', $found) . '" class="book-sheet__heading book-sheet__heading--work" title="تحفة الایادی" data-entry-heading data-work-link>*تحفة الایادی.</a>', false)
             ->assertSee('>+۱</a>', false)
             ->assertSee(route('works.show', $other), false)

@@ -76,8 +76,8 @@ class SourceCatalogerSuggestionTest extends TestCase
             $this->assertStringContainsString('data-suggest-cataloger="' . $id . '"', $html);
         }
         // the picker finds catalogers by name and by their page's link
-        $this->getJson('/api/suggestions/lookup?type=cataloger&q=' . urlencode('اشکوری'))->assertOk()->assertJsonFragment(['id' => $this->right->id]);
-        $this->getJson('/api/suggestions/lookup?type=cataloger&q=' . urlencode('https://fahares.net/catalogers/' . $this->right->getRouteKey()))
+        $this->getJson('/fa/api/suggestions/lookup?type=cataloger&q=' . urlencode('اشکوری'))->assertOk()->assertJsonFragment(['id' => $this->right->id]);
+        $this->getJson('/fa/api/suggestions/lookup?type=cataloger&q=' . urlencode('https://fahares.net/catalogers/' . $this->right->getRouteKey()))
             ->assertOk()->assertJsonPath('0.id', $this->right->id);
     }
 

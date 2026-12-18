@@ -50,13 +50,13 @@
 @endphp
 <div x-data="textNotes({{ \Illuminate\Support\Js::from([
         'kind' => $type, 'id' => $record->getKey(), 'page' => (int) $page ?: null, 'notes' => $mine->concat($public)->values(),
-        'store' => route('desk.notes.store'), 'notesUrl' => url('/my/desk/notes'), 'csrf' => csrf_token(), 'count' => (int) $count,
+        'store' => route('desk.notes.store'), 'notesUrl' => \App\Support\Locales::to('/my/desk/notes'), 'csrf' => csrf_token(), 'count' => (int) $count,
         'guest' => ! $user, 'login' => route('login'), 'creditName' => $user?->name ?? '',
         'canPublish' => (bool) $user?->can('notes.publish'), 'statuses' => \App\Models\Note::PUBLIC_STATUSES,
-        'links' => $links, 'linkStore' => route('text-links.store'), 'linksUrl' => url('/my/text-links'), 'lookup' => route('suggestions.lookup'),
+        'links' => $links, 'linkStore' => route('text-links.store'), 'linksUrl' => \App\Support\Locales::to('/my/text-links'), 'lookup' => route('suggestions.lookup'),
         'linkVolumes' => route('text-links.volumes'),
         'targets' => collect(\App\Models\TextLink::TARGETS)->map(fn ($class, $key) => $key === 'page' ? __('صفحۀ منبع') : __(\App\Suggestions\SuggestionRegistry::typeLabel($class))),
-        'corrections' => $corrections, 'correctionStore' => route('text-corrections.store'), 'correctionsUrl' => url('/my/text-corrections'),
+        'corrections' => $corrections, 'correctionStore' => route('text-corrections.store'), 'correctionsUrl' => \App\Support\Locales::to('/my/text-corrections'),
         'canCorrect' => (bool) $user?->can(\App\Models\TextCorrection::PERMISSION), 'kinds' => \App\Models\TextCorrection::KINDS,
         'fixStatuses' => \App\Models\TextCorrection::STATUSES, 'myAvatar' => $user ? $avatar($user, null) : '',
     ]) }})" x-on:selectionchange.document.debounce.150ms="check()" x-on:scroll.window="button = false"

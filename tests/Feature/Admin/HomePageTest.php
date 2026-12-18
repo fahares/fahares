@@ -77,7 +77,7 @@ class HomePageTest extends TestCase
         $cataloger->update(['home_order' => 1]);
         SiteSetting::put('home.headline', 'عنوان آزمایشی خانه');
 
-        $response = $this->get('/');
+        $response = $this->get('/fa');
 
         $response->assertOk()
             ->assertSeeInOrder(['سرلوح آزمایشی سربرگ', 'منبع آزمایشی سربرگ', 'عنوان آزمایشی خانه', 'فهرست‌نگار آزمایشی خانه', 'نگارۀ آزمایشی بنر', 'گنجینۀ آزمایشی'])

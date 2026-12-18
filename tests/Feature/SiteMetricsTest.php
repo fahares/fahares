@@ -57,7 +57,7 @@ class SiteMetricsTest extends TestCase
         $email = 'metrics-login-' . uniqid() . '@example.com';
         $this->member($email);
         $this->post('/login', ['email' => $email, 'password' => 'wrong-password']);
-        $this->post('/login', ['email' => $email, 'password' => 'secret1234'])->assertRedirect('/');
+        $this->post('/login', ['email' => $email, 'password' => 'secret1234'])->assertRedirect('/fa');
         $this->post('/logout');
         $this->post('/register', ['name' => 'پژوهشگر تازه', 'email' => 'metrics-new-' . uniqid() . '@example.com',
             'password' => 'password123', 'password_confirmation' => 'password123']);

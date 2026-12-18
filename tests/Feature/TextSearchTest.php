@@ -34,15 +34,15 @@ class TextSearchTest extends TestCase
         Cataloger::create(['name' => 'علی صدرایی خویی', 'slug' => 'ts-' . uniqid()]);
         Cataloger::create(['name' => 'مُحمّد تقي دانش‌پژوه', 'slug' => 'ts-' . uniqid()]);
 
-        $this->get('/catalogers?q=' . urlencode('علي صدرائي'))->assertOk()->assertSee('علی صدرایی خویی');
-        $this->get('/catalogers?q=' . urlencode('محمد تقی دانش پژوه'))->assertOk()->assertSee('دانش‌پژوه');
-        $this->get('/catalogers?q=' . urlencode('علی'))->assertOk()->assertDontSee('دانش‌پژوه');
+        $this->get('/fa/catalogers?q=' . urlencode('علي صدرائي'))->assertOk()->assertSee('علی صدرایی خویی');
+        $this->get('/fa/catalogers?q=' . urlencode('محمد تقی دانش پژوه'))->assertOk()->assertSee('دانش‌پژوه');
+        $this->get('/fa/catalogers?q=' . urlencode('علی'))->assertOk()->assertDontSee('دانش‌پژوه');
     }
 
     public function test_the_libraries_are_found_however_the_name_was_typed(): void
     {
         Library::create(['name' => 'کتابخانۀ آیت‌الله مرعشی', 'city' => 'قم', 'slug' => 'ts-' . uniqid()]);
 
-        $this->get('/libraries?q=' . urlencode('آيت الله مرعشي'))->assertOk()->assertSee('آیت‌الله مرعشی');
+        $this->get('/fa/libraries?q=' . urlencode('آيت الله مرعشي'))->assertOk()->assertSee('آیت‌الله مرعشی');
     }
 }

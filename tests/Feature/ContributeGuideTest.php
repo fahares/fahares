@@ -10,7 +10,7 @@ class ContributeGuideTest extends TestCase
 {
     public function test_the_guide_shows_every_figure_with_a_legend_line_for_each_pin(): void
     {
-        $html = $this->get('/guide/contribute')->assertOk()
+        $html = $this->get('/fa/guide/contribute')->assertOk()
             ->assertSee('راهنمای مشارکت')->assertSee('همه از یک در')->assertSee('پیشنهاد شما پس از فرستادن کجا می‌رود؟')
             ->getContent();
 
@@ -28,8 +28,8 @@ class ContributeGuideTest extends TestCase
     public function test_the_guide_is_linked_from_the_footer_and_the_contributions_page(): void
     {
         $url = route('guide.contribute');
-        $this->get('/contributions')->assertOk()->assertSee('href="' . $url . '"', false);
-        $this->get('/contact')->assertOk()->assertSee('href="' . $url . '"', false);
+        $this->get('/fa/contributions')->assertOk()->assertSee('href="' . $url . '"', false);
+        $this->get('/fa/contact')->assertOk()->assertSee('href="' . $url . '"', false);
     }
 
     public function test_the_arabic_guide_is_arabic(): void
