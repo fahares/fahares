@@ -46,7 +46,7 @@ class LinkPageRefsCommand extends Command
     /** The methods whose links are saved: those a hand check found right in 49 of 50 or more (steps 13.155, 14.34). */
     public const ENABLED = [
         'copies' => ['exact', 'part'],
-        'references' => ['title', 'context', 'page', 'page-titled', 'number', 'see'],
+        'references' => ['title', 'context', 'page', 'page-titled', 'number', 'see', 'see:start'],
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
         // step 14.548: Dena's copy lines (UnionLineResolver), the four methods 50 of 50 right in a hand check
@@ -347,6 +347,49 @@ class LinkPageRefsCommand extends Command
     }
 
     /**
+     * Whether the name before a reference («الحسين بن علي الخزاعي الرازي. ياتي بعنوان …», from the last stop or line before
+     * it) agrees with the title of the entry found by the start of its title: either it has no word that is not in the
+     * name referred to (nor «بن», «أبو», «الشيخ», …), or one of those words is in the title.
+     */
+    private function subjectAgrees(string $page, int $at, string $named, string $title, \Closure $norm): bool
+    {
+        $before = mb_substr(substr($page, 0, $at), -150);
+        // the last piece with letters: the name may stand on a line of its own above «ياتي بعنوان»
+        $pieces = array_values(array_filter(preg_split('/[.\n>؛]/u', $before) ?: [], fn ($p) => preg_match('/\p{L}{2}/u', $p)));
+        $subject = $norm((string) end($pieces));
+        // a sentence of prose («… كما مر في ترجمة الحسن بن رباط») names no one the reference stands under
+        if (substr_count($subject, ' ') >= 8) {
+            return true;
+        }
+        $words = array_diff(explode(' ', $subject), explode(' ', $named),
+            ['', 'بن', 'ابن', 'ابو', 'ابی', 'بنت', 'ام', 'شیخ', 'سید', 'و', 'او', 'یقال', 'ه', 'ع', 'ص', 'اقا', 'میرزا', 'ملا', 'حاج', 'مولی', 'مولاهم']);
+        $words = array_filter($words, fn ($w) => mb_strlen($w) >= 2);
+        if (! $words) {
+            return true;
+        }
+        $in = explode(' ', $norm($title));
+        foreach ($words as $w) {
+            if (in_array($w, $in, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** The first index of a sorted list whose value is not below $key. */
+    private function firstFrom(array $sorted, string $key): int
+    {
+        [$lo, $hi] = [0, count($sorted)];
+        while ($lo < $hi) {
+            $mid = intdiv($lo + $hi, 2);
+            strcmp($sorted[$mid], $key) < 0 ? $lo = $mid + 1 : $hi = $mid;
+        }
+
+        return $lo;
+    }
+
+    /**
      * Whether a title of the copy's work is the heading, both written with no space, or starts with it (6 letters or more):
      * the catalogue's short title of the site's long one; never a short title of the site's that starts a longer heading,
      * «طلاق الحائض» of «طلاق الحائض والغائب عن زوجته».
@@ -379,17 +422,25 @@ class LinkPageRefsCommand extends Command
      * «(رجوع شود به) شمع و جمع» (Mushar's printed books, step 14.726): the entry of the source itself whose title is the
      * one named, when one entry has it and it is not the entry the reference stands in; $pattern has the group title.
      */
-    private function see(Source $source, string $pattern): array
+    private function see(Source $source, string|array $config): array
     {
+        // al-A'yan's «ياتي بعنوان الحسن بن أبي سعيد هاشم» (step 14.730): a name of three words or more may be the start of
+        // one entry's title («… هاشم المكاري»); one of two words only the whole of it
+        [$pattern, $prefix] = is_array($config) ? [$config['pattern'], (int) ($config['prefix_words'] ?? 0)] : [$config, 0];
+        $sorted = [];
         $norm = fn (string $t) => trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\s]/u', ' ', \App\Sources\Bibliography\ItemMatcher::norm($t))));
         $byTitle = [];
         foreach (DB::table('source_items')->where('source_id', $source->id)->whereIn('kind', [SourceItem::KIND_ENTRY, SourceItem::KIND_SUB_ENTRY])
             ->get(['id', 'title']) as $item) {
             $byTitle[$norm((string) $item->title)][] = (int) $item->id;
         }
+        if ($prefix) {
+            $sorted = array_keys($byTitle);
+            sort($sorted, SORT_STRING);
+        }
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($pattern, $norm, $byTitle, &$links, &$count) {
+        $this->pages($source, function (PageText $text) use ($pattern, $prefix, $norm, $byTitle, $sorted, &$links, &$count) {
             $page = (string) $text->page->text;
             preg_match_all($pattern, $page, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             foreach ($m as $x) {
@@ -401,8 +452,34 @@ class LinkPageRefsCommand extends Command
                 }
                 $offset = mb_strlen(substr($page, 0, $x['title'][1])) + mb_strlen($lead);
                 $holder = $text->holder($offset);
-                $ids = array_values(array_diff($byTitle[$norm($title)] ?? [], [$holder?->id]));
+                $key = $norm($title);
+                $words = substr_count($key, ' ') + 1;
+                if ($prefix && $words < 2) {
+                    $count['see:short'] = ($count['see:short'] ?? 0) + 1;
+
+                    continue;
+                }
+                $ids = array_values(array_diff($byTitle[$key] ?? [], [$holder?->id]));
                 $method = match (count($ids)) { 0 => 'see:none', 1 => 'see', default => 'see:several' };
+                // a short whole name («إسماعيل بن علي», «حسين بن قاسم») is held to the name it stands under too
+                if ($prefix && count($ids) === 1 && $words <= 3
+                    && ! $this->subjectAgrees($page, $x[0][1], $key, (string) DB::table('source_items')->where('id', $ids[0])->value('title'), $norm)) {
+                    [$ids, $method] = [[], 'see:other-subject'];
+                }
+                // no entry of that whole title: the one whose title starts with it, of the titles in order
+                if (! $ids && $method === 'see:none' && $prefix && $words >= $prefix) {
+                    $found = [];
+                    for ($i = $this->firstFrom($sorted, $key . ' '); $i < count($sorted) && str_starts_with($sorted[$i], $key . ' '); $i++) {
+                        array_push($found, ...$byTitle[$sorted[$i]]);
+                    }
+                    $ids = array_values(array_diff($found, [$holder?->id]));
+                    $method = match (count($ids)) { 0 => 'see:none', 1 => 'see:start', default => 'see:start:several' };
+                    // «الحسين البشنوي ياتي بعنوان الحسين بن داود» names a man of many: the name the reference stands under,
+                    // when it has a word of its own (a nisba, a title), must share one with the entry's title
+                    if (count($ids) === 1 && ! $this->subjectAgrees($page, $x[0][1], $key, (string) DB::table('source_items')->where('id', $ids[0])->value('title'), $norm)) {
+                        [$ids, $method] = [[], 'see:start:other-subject'];
+                    }
+                }
                 $count[$method] = ($count[$method] ?? 0) + 1;
                 if (count($ids) === 1) {
                     $links[] = ['page' => $text->page, 'ordinal' => null, 'kind' => self::KIND_REFERENCE, 'text' => $title,

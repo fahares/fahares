@@ -369,6 +369,31 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame('554/1', mb_substr($text, $links[0]->offset, 5));
     }
 
+    public function test_ayans_yati_biunwan_links_the_entry_of_that_name()
+    {
+        // step 14.730: «ياتي بعنوان إسماعيل بن أبي زياد مسلم» starts the title of one entry; the name it stands under («…
+        // السكوني») shares a word with it. «الحسين البشنوي ياتي بعنوان الحسين بن داود» finds «الحسين بن داود اليعقوبي», whose
+        // title lacks «البشنوي»: left plain, as a name of one word
+        $ayan = Source::create(['code' => 'ayan', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'أعیان الشیعة']);
+        $volume = SourceVolume::create(['source_id' => $ayan->id, 'volume_number' => 3, 'facsimile_code' => 'ayan']);
+        $entry = fn (int $page, string $title, int $n) => SourceItem::create(['source_id' => $ayan->id, 'source_volume_id' => $volume->id,
+            'volume_number' => 3, 'item_key' => "3-{$n}", 'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title,
+            'title_normalized' => $title, 'page_start' => $page, 'page_end' => $page, 'text' => $title]);
+        $sakuni = $entry(432, 'إسماعيل بن أبي زياد مسلم و يقال ابن زياد السكوني الشعيري', 1);
+        $entry(12, 'الحسين بن داود اليعقوبي', 2);
+        $text = "إسماعيل بن زياد السكوني و يقال ابن أبي زياد.\nياتي بعنوان إسماعيل بن أبي زياد مسلم.\n\n"
+            . "الحسين البشنوي\nياتي بعنوان الحسين بن داود.\n\nموسى\nياتي بعنوان موسى.";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 300, 'text' => $text]);
+        foreach (explode("\n\n", $text) as $n => $part) {
+            $entry(300, strtok($part, "\n"), 10 + $n);
+        }
+
+        $this->artisan('sources:link-page-refs', ['source' => 'ayan', '--only' => 'references'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->get();
+        $this->assertSame([[$sakuni->id, 'إسماعيل بن أبي زياد مسلم', 'see:start']], $links->map(fn ($l) => [$l->target_id, $l->span, $l->method])->all());
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config
