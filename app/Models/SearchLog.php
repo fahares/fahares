@@ -29,9 +29,11 @@ class SearchLog extends Model
     /** How a search that found nothing with every word was answered (step 14.534) */
     public const RELAXED = [
         'quotes' => 'بی گیومه',
-        'split' => '«و» یا عدد جدا شد',
+        'split' => 'واژۀ چسبیده، «و» یا عدد جدا شد',
         'filler' => 'بی «کتاب»، «نسخه»…',
         'partial' => 'با بخشی از واژه‌ها',
+        // sent from a tab that had nothing with every word to one that had (step 14.714)
+        'tab' => 'در زبانۀ دیگر',
     ];
 
     /** How long a search is kept */

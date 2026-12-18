@@ -200,6 +200,12 @@ return [
             'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false, 'digest' => true],
             'group' => ['alerts'],
         ],
+        'system.mt_backlog' => [
+            'label' => 'ترجمه‌های ماشینی عربی که از سقف شبانه جا ماندند',
+            'roles' => ['admin'],
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false, 'digest' => false],
+            'group' => ['alerts'],
+        ],
     ],
 
     // Artisan commands whose end is announced on production (system.command_finished); * matches any tail.

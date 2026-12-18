@@ -19116,6 +19116,25 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **پشتیبان فرمان** (برای `--revert`): `../fahares-sources/backups/step13/step14_708_merge_moayyed_twins_2.json` (۲۹۷٬۹۳۷ بایت). از `/tmp` کانتینر پاک شد.
 - **آزمون:** `MoayyedTwinsTest` (آزمون دوم: ادغام شخص، جابه‌جایی کاتب، اجرای دوباره و بازگشت).
 
+### گام ۱۴.۷۰۹: `mt:translate`
+
+- **کلاس‌های مشترک:** `MachineTranslationQueue::pending()` (گزینش، بیرون‌کشیده از `mt:export`) و `MachineTranslationWriter::write()` (نوشتن ردیف، بیرون‌کشیده از `mt:import`)؛ رفتار دو دستور پیشین همان است.
+- **`App\Support\MachineTranslation`:** رابط `Translator` و پیاده‌سازی `ClaudeTranslator` با SDK رسمی PHP (`anthropic-ai/sdk` ^1.22): `submit()` = `messages->batches->create(requests:)` با `customID` = هش متن و `params` همان پارامترهای اسکریپت (`maxTokens` 32000، `system` با `cacheControl`، `outputConfig`: effort low + json_schema؛ بی `thinking` و `temperature`)؛ `status()` = `batches->retrieve()->processingStatus` (۴۰۴ ← `gone`)؛ `results()` = `batches->resultsStream()`. `stopReason` پیش از محتوا خوانده می‌شود. نتیجۀ `errored` از نوع `api_error`/`overloaded_error` و نتیجۀ `expired`/`canceled` «بی پاسخ» است و تلاشی نمی‌شمارد. هر خطای خودِ فراخوان `TranslatorUnavailable` است و اجرا را با کد ۱ می‌ایستاند.
+- **جدول `machine_translation_batches`:** `batch_id`، `status` (`open`/`collected`/`lost`)، `requests`، `lines` (شناسه ← `{type, field, hash, ids}`، بی متن)، زمان‌ها، شمارها و مجموع توکن‌ها. هنگام گرفتن پاسخ، متن از رکورد بازخوانی و هش آن سنجیده می‌شود.
+- **`--collect-only`:** فقط گرفتن پاسخ؛ زمان‌بند ساعتی، وقتی ردیف `open` هست.
+- **`TranslationCheck::faults()`:** برگردان `faults()` اسکریپت Python به PHP؛ ۱۸ نمونه در `TranslationCheckTest`.
+- **جدول `machine_translation_failures`:** `source_hash`، `locale`، `tries`، `reason`؛ `tries >= 2` یعنی کنار گذاشته. ترجمۀ ذخیره‌شده ردیف خطایش را پاک می‌کند.
+- **پیکربندی:** `services.anthropic.key` (`ANTHROPIC_API_KEY`)، `services.anthropic.mt_limit` (`MT_TRANSLATE_LIMIT`، پیش‌فرض ۲۰۰). اعلان `system.mt_backlog` (فقط مدیر، در پنل).
+- **prompt:** به `resources/mt/prompt-fa-ar.txt` رفت تا با برنامه منتشر شود؛ `scripts/dev/mt-translate` از همان‌جا می‌خواند.
+- **وارسی‌نشده:** SDK کلید را با سرآیند `Authorization: Bearer` می‌فرستد (`Client.php`)؛ پذیرش آن با فراخوان واقعی آزموده نشده است.
+- **تست:** `MachineTranslateCommandTest`، `TranslationCheckTest`.
+
+### گام ۱۴.۷۱۰: `Vocabularies::PICKS`
+
+- `PICKS = ['cities' => 'city', 'countries' => 'country']`: فهرست از مقدارهای متمایز ستون `libraries`، برچسب با `Vocab::term`. مسیر `suggestions.vocab` این دو را هم می‌پذیرد.
+- فیلد با کلید `pick` (نه `vocab`) نشان می‌خورد تا فرم داور و `create_terms` به آن دست نزنند. `desk.blade.php` آن را با `single: true` به انتخابگر می‌دهد و `prefill` واژۀ ذخیره‌شده است.
+- `vocab-picker.js`: در حالت `single` مقدار یک واژه است و گزینش تازه جای قبلی را می‌گیرد.
+
 ### گام ۱۴.۷۱۱: `PrintedPage::scribes()` و نوع `scribe-line`
 - **جای کار:** پس از `citations()` در `marks()` (و در `authorLinesOf`، پس از نشان‌های بی ارجاع).
 - **شرط نسخه:** هر نشان `manuscript` که نسخه‌اش `scribe` دارد و `has_other_scribes` ندارد. `scribe` به `loadMorph` افزوده شد.
@@ -19130,6 +19149,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - یک جا تنها یک بار نشان می‌گیرد، چون رساله‌های یک مجموعه که هر کدام رکورد جدایند سطر نسخۀ مشترک دارند.
 - **نمایه:** `authorLines`/`authorLinesOf` نقش هر نشان را برمی‌گردانند. فرمان، ردیف کاتب را با `kind = scribe-line` و `method = scribe_line` ذخیره می‌کند. `linked()` و `LinkCoverage` هر دو نوع را کنار می‌گذارند.
 - **کلید ترجمه:** یادداشت «یادکرد در منابع» صفحۀ شخص کلید تازه گرفت، با ترجمۀ عربی‌اش.
+
 ### گام ۱۴.۷۱۲: `php.ini` و ایمیج بی بسته‌های dev
 
 - **`docker/php/production.ini`** به `/usr/local/etc/php/conf.d/zz-production.ini` کپی می‌شود (پس از ini افزونه‌ها). بخش‌ها: آنچه بیننده از سرور می‌بیند (`expose_php`، `display_errors`، `display_startup_errors` خاموش؛ `log_errors`، `error_log = /proc/self/fd/2`، `error_reporting = E_ALL & ~E_DEPRECATED`)، منابع (`memory_limit = 256M`، `realpath_cache_size = 4096K`)، OPcache (`memory_consumption = 192`، `interned_strings_buffer = 16`، `max_accelerated_files = 20000`، `validate_timestamps = 1` با `revalidate_freq = 2`، چون نماهای کامپایل‌شدۀ Blade در کانتینر عوض می‌شوند؛ JIT خاموش)، و `session.use_strict_mode`، `zend.exception_ignore_args`. محدودیت‌های بارگذاری همچنان در `uploads.ini` و با `-d` از `start.sh`.
@@ -19145,3 +19165,65 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پذیرش:** `names()` روی نامی که «بن» چسبیده‌اش جدا شده است («محمدبن» ← «محمد بن»)، یا برابری بی‌فاصلۀ نام با همۀ نسبت (دست‌کم ۵ حرف).
   - «همو» تنها وقتی پذیرفته می‌شود که نویسندۀ اثر نشان `work` پیشین در همان صفحه همین شخص باشد. نخستین سرعنوان صفحه «همو»ی خود را پیوند نمی‌دهد.
 - **نشان:** `kind = person` با `role = author`. `cutAround($marks, $added, $kind)` همان برش `scribes()` است که بیرون کشیده شد. نشان نوع `$kind` دور نام دو تکه می‌شود، و نام درون نوع دیگر یا روی لبۀ نشان پیوند نمی‌گیرد. `scribes()` آن را با `manuscript` صدا می‌زند و `headings()` با `work`.
+
+### گام ۱۴.۷۱۳: صف بررسی جفت‌های نامعلوم مؤید و رضوی، و ادغام کاتب دورۀ مفتاح الکرامه
+- **داده:** `database/data/moayyed_razavi_twins_3.json`: `fix`، `note`، `credit` (نام پیشنهاددهنده)، ۳۰ `queue` (`removed` مؤید، `kept` رضوی، `cluster`، `verdict` و `question`، متن پیشنهاد) و یک `people` (67498 ← 67505، با `why`).
+- **`FormerLocation`:** `of($copy, $note)` (کتابخانه، شهر، شماره، `range_from/to`، `folios`، `catalog` از `catalog_citation`، `note`)، `add` و `remove` (ذخیره نمی‌کنند). فرمان هم اکنون از این‌ها استفاده می‌کند.
+- **میز پیشنهادها:** در شاخۀ ادغام `SuggestionController::approve`، اگر `payload.keep_place` روشن باشد، رکورد حذف‌شده همان رکورد پیشنهاد باشد (`keep=target`) و دو نسخه در دو کتابخانه باشند، پیش از `mergeManuscript` یک `former_locations` (با `payload.place_note`) روی نسخۀ ماندنی ذخیره می‌شود و در `new_values.former_location` لاگ می‌ماند. `AuditLogController::rollbackMerge` پس از `undoManuscriptMerge` آن را برمی‌دارد.
+- **فرمان:** بخش `queue` برای هر جفت یک `FieldSuggestion` در انتظار می‌سازد: `kind=relation`، `field_name=duplicate`، روی نسخۀ مؤید، `payload` = `target_id` نسخۀ رضوی، `keep_place`، `place_note`، `corpus_fix`، و `rationale_citation` از ارجاع دو نسخه. پیشنهادی با همان هدف «done before» است. `--revert` پیشنهادهای هنوز در انتظار را پاک می‌کند و آن‌هایی را که بازبین تصمیمشان را گرفته نگه می‌دارد.
+- **`unmerge`:** لاگ ادغام فرمان (`old_values.source_id` و `new_values.corpus_fix` داده) با `AuditLogController::undo` بازگردانده می‌شود: ردیف‌های کاتب برداشته‌شده نخست برمی‌گردند و قول تاریخ پاک می‌شود. نشانی پیشین را خود `rollbackMerge` برمی‌دارد. `--revert` آن جفت را با `mergePair` دوباره ادغام می‌کند. مؤید 129 (#296963) از رضوی 21148 (#296881). سنجش همۀ ۲۶۶ رضوی ادغام‌شده: تاریخ اهدا در متن فنخا همه «مهر ۱۳۸۶» است (یکی ۱۳۸۵ و یکی ۱۳۸۴) جز 21148 («خرداد ۱۳۷۳»)، و شماره همه در ۳۵۰۰۰ تا ۳۹۹۹۹ است جز 21148.
+- **`fields`:** پیشنهاد فیلد در انتظار (`kind=field`)، با دلیل در `admin_notes`، که بازبین در پنل می‌بیند. تاریخ رضوی 38028: «دوشنبه 11 صفر، قرن 13» به‌جای «دوشنبه 11 صفر1300ق». در تقویم قراردادی ۱۱ صفر ۱۳۰۰ جمعه است و ۱۱ صفر ۱۲۲۲ دوشنبه.
+- **`relations`:** ۲۱ رابطۀ `same_set` میان هر دو جلد از هفت جلد دوره: رضوی 38028، 36109، 36937، 35848، 36175 و مؤید 129 و 131.
+- **کنار رفته:** چهار جفت (خوشه‌های ۱۳، ۲۳، ۶۲ و ۹۷) که رکورد مؤیدشان در نامزد دیگری ادغام شده است.
+- **شخص ۶۷۵۰۵:** مؤید ج ۱، ص ۱۲۷ (نسخۀ ۱۲۶، کتاب الطهارة): «زين الدين علي بن بهاء الدين محمد العاملي الحلي الأسدي المتصل نسبه إلى حبيب بن مظاهر … عصر الإثنين 11 صفر من سني المائة الثالثة بعد الألف». نسخه‌های ۱۲۷ تا ۱۳۲: «بنفس الخط الذي في النسخة رقم 126»، با مهر «عبده الراجي عبدالغني 1288». نسخۀ ۱۲۶ در فنخا زیر شیخ علی حیدر نیامده است.
+- **تمرین روی `fahares_prod`** (پس از بازاجرای دور دوم): ۱ جداکردن، ۲۱ رابطه، ۲ ادغام شخص، ۳۱ پیشنهاد، ۰ قفل، ۰ ناپیدا. `--revert` نسخه‌ها، شخص‌ها، رابطه‌ها و نشانی‌های جایگزین را برگرداند. `field_suggestions` یکی بیش ماند: ادغام دوباره با کد تازۀ مقایسه یک قول بیشتر می‌سازد.
+- **اجرای production (۲۷ آذر ۱۴۰۵، پس از دستۀ ۵۴۰ / 8fc2097c):** پشتیبان کامل `~/backups/before_step14_713b_moayyed_twins_3_20261218_0148.sql.gz` روی fahares-server (۵۰۹٬۱۵۸٬۵۳۵ بایت، md5 `6922f3b39d4849af8d7452cb31df5c2b`، gzip سالم، dump کامل). اجرای آزمایشی: ۱ جداکردن، ۱۵ رابطه و ۶ ناپیدا (رابطه‌های مؤید ۱۲۹، که در اجرای آزمایشی هنوز جدا نشده است). `--apply` (لاگ ادغام #275341 بازگردانده شد): ۱ جداکردن، ۲۱ رابطه، ۲ ادغام شخص، ۳۱ پیشنهاد، ۰ قفل، ۰ ناپیدا. `reviewed-drift` فقط اثر 25904 را نشان داد (لاگ 274997، پیش از این اجرا). پشتیبان فرمان: `fahares-sources/backups/step13/step14_713b_merge_moayyed_twins_3.json`، پاک‌شده از `/tmp` کانتینر. بررسی: #296963 (مؤید ۱۲۹) با کاتب ۶۷۵۰۵ برگشته و رابطۀ دوره را نشان می‌دهد؛ رضوی 21148 دیگر نشانی پیشین ندارد؛ ۶۷۵۰۵ هفت نسخه دارد.
+- **آزمون:** `MoayyedTwinsTest` (آزمون سوم)، `MergeComparisonTest`.
+
+### گام ۱۴.۷۱۴: `partialStrategy`، `compoundSplit`، `tabWithEveryWord` و `RELAXED_SUGGESTION_CLOSENESS`
+- **داده (۱۴ تا ۲۶ آذر، ۱۳٬۸۲۶ جست‌وجو):**
+  - بی‌صافی ۲٬۸۲۴ جست‌وجو بود: ۴.۱٪ بی‌نتیجه و ۱۵٪ سست‌شده.
+  - کلیک: سست‌شده‌ها ۱۱٪، پاسخ‌های کامل ۳۰٪. از سست‌شده‌ها `partial` ۳۷۳ بار با ۱۱٪ کلیک، و `quotes` ۴۳ بار با ۷٪.
+- **[SearchController::partialStrategy](../app/Http/Controllers/SearchController.php):**
+  - برای هر دو `matchingStrategy` (`frequency` و `last`) با `limit: 1` و `showRankingScore` یک جست‌وجو می‌فرستد.
+  - `last` فقط وقتی برگزیده می‌شود که `_rankingScore` نتیجۀ اولش بیش از `LAST_WORDS_MARGIN = 0.05` بیشتر باشد.
+  - روی موتور محلی:
+
+    | جست‌وجو | `last` | `frequency` |
+    |---|---|---|
+    | «امین الدین بلیانی» | ۹۱۵ | ۱۷ |
+    | «رساله دلگشا عبید زاکانی» | ۱۸٬۷۸۳ | ۵۹ |
+    | «محمد بن علیشاه خوراسگانی» | ۳۹٬۱۰۱ | ۱۰۴ |
+- **[SearchController::compoundSplit](../app/Http/Controllers/SearchController.php):** میان `unglued` و `FILLER_WORDS` در `relaxation` اجرا می‌شود. همۀ شمارش‌ها `multiSearch`ِ عبارت دقیق‌اند، بی `attributesToSearchOn` (همۀ فیلدهای نمایه) و با صافی زبانه. حداکثر ۳ درخواست به موتور می‌فرستد.
+  - **نامزدها:** حداکثر ۳ واژۀ ۵ تا ۲۴ حرفی.
+  - **جای جدا کردن:** هر بخش دست‌کم ۳ حرف دارد، یا بخش دوم با «ال» آغاز می‌شود و ۴ حرف یا بیشتر دارد.
+  - **لایۀ ۱:** `"چپ راست"` پذیرفته می‌شود اگر بیش از `"واژه"` در نمایه آمده باشد، و پرشمارترینِ آن‌ها برگزیده می‌شود.
+  - **لایۀ ۲:** فقط برای واژه‌ای که هیچ‌جا نیامده. جداسازی‌ای برگزیده می‌شود که کمترینِ `"چپ"` و `"راست"` در آن بیشترین باشد، به شرط آن‌که دست‌کم ۲ باشد.
+  - **خطا:** خطای این بخش، relaxation را نمی‌شکند.
+  - **شبیه‌سازی روی ۸۶ تکواژۀ بی‌نتیجه:** با عبارت دقیق، ۱۸ تا درست جدا شدند و هیچ جداسازی نادرستی نبود. بی عبارت دقیق خطا فراوان است؛ مثلاً «دینام یک» ۱۶۸ نتیجه می‌آورد.
+- **[SearchController::tabWithEveryWord](../app/Http/Controllers/SearchController.php):**
+  - وقتی جست‌وجو صفر است و `canRelax` برقرار است، پیش از `relaxation`، `tabCounts` را با `all` حساب می‌کند. نخستین زبانۀ `TAB_FALLBACK` که شمار دارد برگزیده می‌شود و درخواست به آن redirect می‌شود.
+  - redirect فقط برای صفحۀ ۱ و غیر خروجی است، و پارامتر `from` را با خود می‌برد.
+  - با `from`، redirect دوباره‌ای نیست. `logSearch` در این حالت `relaxed = tab` می‌گیرد و صفحه `data-from-tab` دارد.
+- **`RELAXED_SUGGESTION_CLOSENESS = 90`:** برای «آیا منظور شما» کنار نتیجه‌های سست‌شده به کار می‌رود.
+
+  | جفت | شباهت |
+  |---|---|
+  | «تحفه الزهرا» و «تحفه الزایر» | ۸۱.۸ |
+  | «ایها الوالد» و «ایها الولد» | ۹۵.۲ |
+  | «حیاه القلوب» و «حیاه الفواد» | ۷۲.۷ |
+- **رابط:**
+  - `SearchLog::RELAXED` برچسب `tab` گرفت، و برچسب `split` به «واژۀ چسبیده، «و» یا عدد جدا شد» تغییر کرد.
+  - چهار رشتۀ عربی به `lang/ar.json` افزوده شد.
+  - بنر `partial` در [search.blade.php](../resources/views/search.blade.php) جداسازی را هم نشان می‌دهد («واژه‌ها چنین جدا خوانده شدند»).
+- **آزمون:** `SearchRelaxationTest`:
+  - `test_the_rare_word_is_kept_unless_the_last_words_dropped_match_clearly_better`
+  - `test_a_glued_word_is_split_where_the_index_holds_its_parts`
+  - `test_a_search_with_no_match_in_its_tab_opens_the_tab_that_has_every_word`
+  - آزمون ترتیب گام‌ها برای `frequency` به‌روز شد.
+
+### گام ۱۴.۷۱۵: صفحه‌های خطا
+
+- **`resources/views/errors/`:** `layout` (از `layouts.app`؛ `robots` برابر `noindex, follow`؛ بخش‌های `heading`، `message`، `search`، `actions`، `footnote`) برای `404`، `403`، `419`، `429` و `4xx`. نشانی‌ای که به هیچ مسیری نخورد میان‌افزار `SetLocale` را نمی‌گذراند، پس `layout` زبان را از پیشوند نشانی (`Locales::publicCodes()` و `prefix()`) می‌گیرد.
+- **`plain`** برای `500` و `5xx`: HTML مستقل با CSS درون‌خطی (رنگ‌های `app.css`، مانند `docker/down/index.html`)، بی `@vite` و بی پرس‌وجوی پایگاه داده، چون همین‌ها ممکن است علت خطا باشند. `503` (حالت `artisan down`) خروجی `DatabaseUnavailable::page()` است.
+- **آزمون:** `ErrorPagesTest` (نشانی ناموجود، رکورد ناموجود، و نبود `/build/` در صفحۀ ۵۰۰). کلیدهای تازه در `lang/ar.json`.

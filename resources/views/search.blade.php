@@ -238,6 +238,13 @@
                     <x-export-menu :params="request()->except(['page', 'per_page'])" :total="$results->total()" />
                 </div>
 
+                {{-- Sent from a tab that had nothing with every word (step 14.714) --}}
+                @if(($fromTab ?? null) && ! ($relaxed ?? null))
+                    <p class="mb-4 border border-line bg-paper px-4 py-3 text-sm" data-from-tab="{{ $fromTab }}">
+                        {{ __('در زبانۀ «:from» چیزی با «:query» پیدا نشد؛ این‌ها نتیجه‌های زبانۀ «:to» است.', ['from' => __(\App\Http\Controllers\SearchController::LABELS[$fromTab][0]), 'query' => $query, 'to' => __(\App\Http\Controllers\SearchController::LABELS[$type][0])]) }}
+                    </p>
+                @endif
+
                 {{-- Nothing with every word as typed: the results of fewer demands, said plainly (step 14.534) --}}
                 @if($relaxed ?? null)
                     @php
@@ -248,8 +255,12 @@
                         <p>
                             @if($relaxed['kind'] === 'quotes')
                                 {{ __('عبارت دقیق «:query» پیدا نشد. نتیجه‌ها همین واژه‌ها را دارند، نه لزوماً پشت سر هم.', ['query' => $query]) }}
-                            @elseif($relaxed['strategy'] === 'last')
+                            @elseif($relaxed['kind'] === 'partial')
                                 {!! __('با همۀ واژه‌های «:query» چیزی پیدا نشد. نتیجه‌ها :part را دارند و آن‌ها که بیشتر دارند، نخست آمده‌اند.', ['query' => e($query), 'part' => '<b>' . e(__('بخشی از واژه‌ها')) . '</b>']) !!}
+                                {{-- a word parted first («عطرسازی» → «عطر سازی»), then searched with some of the words (step 14.714) --}}
+                                @if(\App\Helpers\TextNormalizer::normalize(str_replace('"', ' ', $query)) !== $relaxed['query'] && count(explode(' ', $relaxed['query'])) > count(explode(' ', \App\Helpers\TextNormalizer::normalize(str_replace('"', ' ', $query)))))
+                                    {!! __('واژه‌ها چنین جدا خوانده شدند: «:words».', ['words' => '<span class="font-semibold">' . e($relaxed['query']) . '</span>']) !!}
+                                @endif
                             @else
                                 {!! __('برای «:query» چیزی پیدا نشد. نتیجه‌ها برای «:relaxed» است.', ['query' => e($query), 'relaxed' => '<span class="font-semibold">' . e($relaxed['query']) . '</span>']) !!}
                             @endif

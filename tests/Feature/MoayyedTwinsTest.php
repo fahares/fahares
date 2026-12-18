@@ -83,7 +83,7 @@ class MoayyedTwinsTest extends TestCase
         $this->artisan('fahares:merge-moayyed-twins', ['--data' => $data, '--apply' => true])->expectsOutputToContain('done before: 379 → 37894')
             ->expectsOutputToContain('Nothing to change.')->assertSuccessful();
 
-        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('Reverted 2 merges, 1 relations, 1 library merge, 0 person merges and 0 relinks.')->assertSuccessful();
+        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('Reverted 2 merges, 1 relations, 1 library merge, 0 person merges, 0 relinks and 0 queued.')->assertSuccessful();
         $this->assertSame('379', Manuscript::find($removed->id)?->shelfmark);
         $this->assertSame($repeat->id, (int) Manuscript::find($fromRepeat->id)?->library_id);
         $back = $kept->fresh();
@@ -128,11 +128,96 @@ class MoayyedTwinsTest extends TestCase
         $this->artisan('fahares:merge-moayyed-twins', ['--data' => $data, '--apply' => true])->expectsOutputToContain('done before: person')
             ->expectsOutputToContain('Nothing to change.')->assertSuccessful();
 
-        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('1 person merges and 1 relinks')->assertSuccessful();
+        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('1 person merges, 1 relinks')->assertSuccessful();
         $this->assertSame('ظاهر بیک بدخشی', Person::find($removed->id)?->name);
         $this->assertSame($removed->id, (int) $other->fresh()->scribe_id);
         $this->assertSame($author->id, (int) $copy->fresh()->scribe_id);
         @unlink($backup);
         @unlink($data);
+    }
+
+    /** The third round (step 14.713): an unsettled pair waits on the suggestions desk; approved, it keeps the place */
+    public function test_an_unsettled_pair_is_queued_and_its_approval_keeps_the_former_place_and_the_undo_takes_it_away()
+    {
+        $u = uniqid();
+        $moayyed = Library::create(['name' => 'مؤید ' . $u, 'city' => 'مشهد', 'slug' => 'moayyed-' . $u]);
+        $razavi = Library::create(['name' => 'رضوی ' . $u, 'city' => 'مشهد', 'slug' => 'razavi-' . $u]);
+        $work = Work::create(['primary_title' => 'میزان الحساب', 'clean_title' => 'میزان الحساب', 'slug' => 'twin-w-' . $u, 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (Library $l, string $shelfmark) => Manuscript::create(['work_id' => $work->id, 'library_id' => $l->id, 'library' => $l->name, 'city' => 'مشهد',
+            'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'folios' => 37]);
+        $removed = $copy($moayyed, '1102');
+        $kept = $copy($razavi, '36101');
+        $key = fn (Library $l, string $s) => ['library' => $l->slug, 'shelfmark' => $s, 'work' => $work->slug];
+        $data = tempnam(sys_get_temp_dir(), 'moayyed');
+        file_put_contents($data, json_encode(['fix' => 'step 14.713 merge-moayyed-twins', 'note' => 'یک نسخه در دو فهرست', 'credit' => 'سنجش دو فهرست',
+            'queue' => [['removed' => $key($moayyed, '1102'), 'kept' => $key($razavi, '36101'), 'question' => 'همان نسخۀ رضوی 36101 است؟ برگ ۳۷ برابر.']]]));
+        $backup = storage_path('app/test-merge-moayyed-twins-' . $u . '.json');
+
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $data, '--apply' => true, '--backup' => $backup])->expectsOutputToContain('Backup:')->assertSuccessful();
+        $s = FieldSuggestion::where('suggestable_id', $removed->id)->where('field_name', 'duplicate')->sole();
+        $this->assertSame(['pending', $kept->id, true], [$s->status, $s->payload['target_id'], $s->payload['keep_place']]);
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $data, '--apply' => true])->expectsOutputToContain('done before: 1102')->assertSuccessful();
+
+        $admin = \App\Models\User::create(['name' => 'مدیر', 'email' => uniqid('twin-admin-') . '@example.test', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin)->post("/admin/suggestions/{$s->id}/approve", ['keep' => 'target'])->assertSessionHasNoErrors();
+        $this->assertNull(Manuscript::find($removed->id));
+        $former = $kept->fresh()->metadata['former_locations'][0];
+        $this->assertSame([$moayyed->id, '1102', 37, 'یک نسخه در دو فهرست'], [$former['library_id'], $former['shelfmark'], $former['folios'], $former['note']]);
+
+        $log = AuditLog::activeForSuggestion($s->id);
+        $this->actingAs($admin)->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
+        $this->assertNotNull(Manuscript::find($removed->id));
+        $this->assertArrayNotHasKey('former_locations', (array) $kept->fresh()->metadata);
+
+        // the revert takes away a suggestion still waiting, and leaves one a reviewer decided
+        $this->assertSame('pending', $s->fresh()->status);
+        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('and 1 queued.')->assertSuccessful();
+        $this->assertNull(FieldSuggestion::find($s->id));
+        @unlink($backup);
+        @unlink($data);
+    }
+
+    /** A merge found wrong is undone with what the command added to it; a field waits for a reviewer; the revert merges again */
+    public function test_a_wrong_merge_is_undone_and_a_date_is_put_to_a_reviewer_and_the_revert_merges_again()
+    {
+        $u = uniqid();
+        $moayyed = Library::create(['name' => 'مؤید ' . $u, 'city' => 'مشهد', 'slug' => 'moayyed-' . $u]);
+        $razavi = Library::create(['name' => 'رضوی ' . $u, 'city' => 'مشهد', 'slug' => 'razavi-' . $u]);
+        $work = Work::create(['primary_title' => 'مفتاح الکرامة', 'clean_title' => 'مفتاح الکرامة', 'slug' => 'twin-w-' . $u, 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (Library $l, string $shelfmark, array $extra = []) => Manuscript::create(['work_id' => $work->id, 'library_id' => $l->id, 'library' => $l->name,
+            'city' => 'مشهد', 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'folios' => 273] + $extra);
+        $removed = $copy($moayyed, '129');
+        $kept = $copy($razavi, '21148', ['copy_date_raw' => 'جمعه آخر صفر 1233ق']);
+        $other = $copy($razavi, '38028', ['copy_date_raw' => 'دوشنبه 11 صفر1300ق']);
+        $key = fn (Library $l, string $s) => ['library' => $l->slug, 'shelfmark' => $s, 'work' => $work->slug];
+        $write = function (array $data) {
+            $file = tempnam(sys_get_temp_dir(), 'moayyed');
+            file_put_contents($file, json_encode($data));
+
+            return $file;
+        };
+        $first = $write(['merges' => [['removed' => $key($moayyed, '129'), 'kept' => $key($razavi, '21148')]]]);
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $first, '--apply' => true, '--backup' => storage_path('app/test-mmt-a-' . $u . '.json')])->assertSuccessful();
+        $this->assertNull(Manuscript::find($removed->id));
+
+        $second = $write(['fix' => 'step 14.713 merge-moayyed-twins',
+            'unmerge' => [['kept' => $key($razavi, '21148'), 'removed_id' => $removed->id, 'fix' => 'step 14.695 merge-moayyed-twins']],
+            'fields' => [['copy' => $key($razavi, '38028'), 'field' => 'copy_date_raw', 'value' => 'دوشنبه 11 صفر، قرن 13', 'citation' => 'مؤید: 1-127', 'why' => 'سدۀ سیزدهم']]]);
+        $backup = storage_path('app/test-mmt-b-' . $u . '.json');
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $second, '--apply' => true, '--backup' => $backup])->expectsOutputToContain('unmerge #' . $removed->id)->assertSuccessful();
+        $this->assertSame('129', Manuscript::find($removed->id)?->shelfmark);
+        $this->assertArrayNotHasKey('former_locations', (array) $kept->fresh()->metadata);
+        $this->assertNull(EntityRedirect::where('entity_type', 'manuscripts')->where('source_id', $removed->id)->first());
+        $date = FieldSuggestion::where('suggestable_id', $other->id)->where('field_name', 'copy_date_raw')->sole();
+        $this->assertSame(['pending', 'دوشنبه 11 صفر1300ق', 'دوشنبه 11 صفر، قرن 13', 'سدۀ سیزدهم'], [$date->status, $date->current_value, $date->suggested_value, $date->admin_notes]);
+        $this->artisan('fahares:merge-moayyed-twins', ['--data' => $second, '--apply' => true])->expectsOutputToContain('done before: unmerge')->assertSuccessful();
+
+        $this->artisan('fahares:merge-moayyed-twins', ['--revert' => $backup])->expectsOutputToContain('Merged again 1.')->assertSuccessful();
+        $this->assertNull(Manuscript::find($removed->id));
+        $this->assertSame('129', $kept->fresh()->metadata['former_locations'][0]['shelfmark']);
+        $this->assertNull(FieldSuggestion::find($date->id));
+        foreach ([$first, $second, $backup, storage_path('app/test-mmt-a-' . $u . '.json')] as $f) {
+            @unlink($f);
+        }
     }
 }

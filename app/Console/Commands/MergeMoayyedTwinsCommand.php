@@ -16,6 +16,7 @@ use App\Suggestions\LibraryMerger;
 use App\Suggestions\MergeComparison;
 use App\Suggestions\RecordMerger;
 use App\Suggestions\ReviewedRecordLocked;
+use App\Support\FormerLocation;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -43,6 +44,11 @@ use Illuminate\Support\Facades\DB;
  * - people: one scribe under two person records, one from each catalogue; the removed record goes into the kept one
  *   through PersonMerger, as the panel's merge (its name stays as another name of the kept one).
  * - relinks: a copy's scribe moved from a person record that is someone else to the scribe's own record.
+ *
+ * The third (step 14.713, moayyed_razavi_twins_3.json) holds the pairs left unsettled, for a reviewer: queue makes
+ * for each the suggestion «this copy is a duplicate» on the Mo'ayyed record, pointing at the Razavi one, with the
+ * judgement's reasons. Approved on the suggestions desk it merges them as this command does, the Mo'ayyed place
+ * kept as a former location (payload keep_place).
  *
  * A pair with a column a reviewer decided is left alone (ReviewedLock) and listed. Without --apply it only reports.
  * Safe to run again. --revert undoes a run from its backup.
@@ -77,8 +83,8 @@ class MergeMoayyedTwinsCommand extends Command
         $this->note = $this->data['note'] ?? self::NOTE;
         $apply = (bool) $this->option('apply');
         $path = $this->option('backup') ?: storage_path('app/private/backups/merge-moayyed-twins-' . now()->format('Ymd_His') . '.json');
-        $backup = ['command' => $this->getName(), 'fix' => $this->fix, 'library' => null, 'merges' => [], 'relations' => [], 'people' => [], 'relinks' => []];
-        $counts = ['library merged' => 0, 'merged' => 0, 'date taken' => 0, 'related' => 0, 'people merged' => 0, 'relinked' => 0,
+        $backup = ['command' => $this->getName(), 'fix' => $this->fix, 'note' => $this->note, 'library' => null, 'merges' => [], 'relations' => [], 'people' => [], 'relinks' => [], 'queued' => [], 'unmerged' => []];
+        $counts = ['library merged' => 0, 'merged' => 0, 'date taken' => 0, 'related' => 0, 'people merged' => 0, 'relinked' => 0, 'queued' => 0, 'unmerged' => 0,
             'done before' => 0, 'locked' => 0, 'not found' => 0];
         $apply && @mkdir(dirname($path), 0775, true);
         // by reference: an arrow function would write the backup as it was when made
@@ -107,6 +113,8 @@ class MergeMoayyedTwinsCommand extends Command
             }
         }
 
+        $this->unmerge($apply, $counts, $backup, $save);
+
         $merger = app(RecordMerger::class);
         foreach ($this->data['merges'] ?? [] as $pair) {
             $kept = $this->find($pair['kept']);
@@ -128,32 +136,7 @@ class MergeMoayyedTwinsCommand extends Command
                 continue;
             }
             try {
-                DB::transaction(function () use ($merger, $removed, $kept, $pair, $choices, &$backup) {
-                    $sourceId = $removed->id;
-                    $former = $this->formerLocation($removed);
-                    $meta = $kept->metadata ?? [];
-                    $meta['former_locations'] = array_values(array_merge((array) ($meta['former_locations'] ?? []), [$former]));
-                    $kept->metadata = $meta;
-                    $kept->save();
-
-                    // the Razavi date, as the reading of the date the Mo'ayyed catalogue gives
-                    $reading = isset($pair['take_date']) ? $this->keptDateReading($kept, $removed, $pair['take_date']) : null;
-                    $hadScribe = DB::table('manuscript_people')->where('manuscript_id', $kept->id)->where('role', ManuscriptPerson::SCRIBE)->exists();
-                    $result = $merger->mergeManuscript($removed, $kept, $choices);
-
-                    $droppedScribes = [];
-                    if ($hadScribe && $result['added_scribe_ids']) {
-                        $droppedScribes = DB::table('manuscript_people')->whereIn('id', $result['added_scribe_ids'])->get()->map(fn ($r) => (array) $r)->all();
-                        DB::table('manuscript_people')->whereIn('id', $result['added_scribe_ids'])->delete();
-                        Person::recountMany(array_filter(array_column($droppedScribes, 'person_id')));
-                    }
-                    $log = AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $kept->id, 'action' => 'merge',
-                        'old_values' => ['source_id' => $sourceId] + $result,
-                        'new_values' => ['target_id' => $kept->id, 'corpus_fix' => $this->fix, 'former_location' => $former,
-                            'date_reading_id' => $reading?->id, 'dropped_scribe_rows' => $droppedScribes]]);
-                    $backup['merges'][] = ['source_id' => $sourceId, 'target_id' => $kept->id, 'log_id' => $log->id, 'result' => $result,
-                        'former_location' => $former, 'date_reading_id' => $reading?->id, 'dropped_scribe_rows' => $droppedScribes];
-                });
+                $backup['merges'][] = $this->mergePair($merger, $removed, $kept, $choices, $pair['take_date'] ?? null);
             } catch (ReviewedRecordLocked $e) {
                 $counts['locked']++;
                 $this->warn("  locked: {$label}: {$e->getMessage()}");
@@ -200,11 +183,13 @@ class MergeMoayyedTwinsCommand extends Command
 
         $this->mergePeople($apply, $counts, $backup, $save);
         $this->relink($apply, $counts, $backup, $save);
+        $this->queue($apply, $counts, $backup, $save);
+        $this->suggestFields($apply, $counts, $backup, $save);
 
         foreach ($counts as $kind => $n) {
             $this->line(sprintf('  %-14s %4d', $kind, $n));
         }
-        if ($apply && ($backup['library'] || $backup['merges'] || $backup['relations'] || $backup['people'] || $backup['relinks'])) {
+        if ($apply && ($backup['library'] || $backup['merges'] || $backup['relations'] || $backup['people'] || $backup['relinks'] || $backup['queued'] || $backup['unmerged'])) {
             $this->info("Backup: {$path}");
         } else {
             $this->info($apply ? 'Nothing to change.' : 'Dry run: nothing changed.');
@@ -292,6 +277,161 @@ class MergeMoayyedTwinsCommand extends Command
         }
     }
 
+    /** One pair merged, in a transaction; returns its backup entry */
+    private function mergePair(RecordMerger $merger, Manuscript $removed, Manuscript $kept, array $choices, ?string $takeDate): array
+    {
+        return DB::transaction(function () use ($merger, $removed, $kept, $choices, $takeDate) {
+            $sourceId = $removed->id;
+            $former = FormerLocation::of($removed, $this->note);
+            FormerLocation::add($kept, $former);
+            $kept->save();
+
+            // the Razavi date, as the reading of the date the Mo'ayyed catalogue gives
+            $reading = $takeDate !== null ? $this->keptDateReading($kept, $removed, $takeDate) : null;
+            $hadScribe = DB::table('manuscript_people')->where('manuscript_id', $kept->id)->where('role', ManuscriptPerson::SCRIBE)->exists();
+            $result = $merger->mergeManuscript($removed, $kept, $choices);
+
+            $droppedScribes = [];
+            if ($hadScribe && $result['added_scribe_ids']) {
+                $droppedScribes = DB::table('manuscript_people')->whereIn('id', $result['added_scribe_ids'])->get()->map(fn ($r) => (array) $r)->all();
+                DB::table('manuscript_people')->whereIn('id', $result['added_scribe_ids'])->delete();
+                Person::recountMany(array_filter(array_column($droppedScribes, 'person_id')));
+            }
+            $log = AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $kept->id, 'action' => 'merge',
+                'old_values' => ['source_id' => $sourceId] + $result,
+                'new_values' => ['target_id' => $kept->id, 'corpus_fix' => $this->fix, 'former_location' => $former,
+                    'date_reading_id' => $reading?->id, 'dropped_scribe_rows' => $droppedScribes]]);
+
+            return ['source_id' => $sourceId, 'target_id' => $kept->id, 'log_id' => $log->id, 'result' => $result,
+                'former_location' => $former, 'date_reading_id' => $reading?->id, 'dropped_scribe_rows' => $droppedScribes];
+        });
+    }
+
+    /**
+     * A merge of an earlier run that the second look found wrong (step 14.713): undone as the panel's history undoes
+     * it, with what this command added to it (the scribe rows taken away, the date reading, the former location).
+     */
+    private function unmerge(bool $apply, array &$counts, array &$backup, callable $save): void
+    {
+        foreach ($this->data['unmerge'] ?? [] as $item) {
+            $kept = $this->find($item['kept']);
+            $label = "#{$item['removed_id']} out of {$item['kept']['shelfmark']}";
+            if (Manuscript::whereKey($item['removed_id'])->exists()) {
+                $counts['done before']++;
+                $this->line("  done before: unmerge {$label}");
+
+                continue;
+            }
+            $log = $kept ? AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $kept->id)->where('action', 'merge')
+                ->where('old_values->source_id', (int) $item['removed_id'])->where('new_values->corpus_fix', $item['fix'])->latest('id')->first() : null;
+            if (! $log || $log->isRolledBack()) {
+                $counts['not found']++;
+                $this->line("  not found: unmerge {$label}");
+
+                continue;
+            }
+            $this->line("  unmerge {$label} (log #{$log->id})");
+            $counts['unmerged']++;
+            if (! $apply) {
+                continue;
+            }
+            DB::transaction(function () use ($log) {
+                DB::table('manuscript_people')->insertOrIgnore((array) ($log->new_values['dropped_scribe_rows'] ?? []));
+                app(AuditLogController::class)->undo($log, request());
+                if ($reading = $log->new_values['date_reading_id'] ?? null) {
+                    FieldSuggestion::whereKey($reading)->delete();
+                }
+            });
+            $backup['unmerged'][] = ['source_id' => (int) $item['removed_id'], 'target_id' => $kept->id, 'log_id' => $log->id];
+            $save();
+        }
+    }
+
+    /** A field of a copy put to a reviewer: a pending suggestion with the evidence */
+    private function suggestFields(bool $apply, array &$counts, array &$backup, callable $save): void
+    {
+        foreach ($this->data['fields'] ?? [] as $item) {
+            $copy = $this->find($item['copy']);
+            $label = "{$item['copy']['shelfmark']} {$item['field']}";
+            if (! $copy) {
+                $counts['not found']++;
+                $this->line("  not found: {$label}");
+
+                continue;
+            }
+            if (FieldSuggestion::where('suggestable_type', Manuscript::class)->where('suggestable_id', $copy->id)->where('field_name', $item['field'])
+                ->where('suggested_value', $item['value'])->exists()) {
+                $counts['done before']++;
+                $this->line("  done before: {$label}");
+
+                continue;
+            }
+            $this->line("  suggest #{$copy->id} {$label}: {$copy->{$item['field']}} → {$item['value']}");
+            $counts['queued']++;
+            if (! $apply) {
+                continue;
+            }
+            $suggestion = FieldSuggestion::create([
+                'suggestable_type' => Manuscript::class,
+                'suggestable_id' => $copy->id,
+                'kind' => 'field',
+                'field_name' => $item['field'],
+                'current_value' => (string) $copy->{$item['field']},
+                'suggested_value' => $item['value'],
+                'rationale_citation' => $item['citation'] ?? null,
+                'admin_notes' => $item['why'] ?? null,
+                'credit_name' => mb_substr($this->data['credit'] ?? 'فهارس', 0, 120),
+                'payload' => ['corpus_fix' => $this->fix],
+                'status' => 'pending',
+            ]);
+            $backup['queued'][] = $suggestion->id;
+            $save();
+        }
+    }
+
+    /** An unsettled pair, put to a reviewer as the suggestion that the Mo'ayyed copy is the Razavi one */
+    private function queue(bool $apply, array &$counts, array &$backup, callable $save): void
+    {
+        foreach ($this->data['queue'] ?? [] as $pair) {
+            $removed = $this->find($pair['removed']);
+            $kept = $this->find($pair['kept']);
+            $label = "{$pair['removed']['shelfmark']} ≟ {$pair['kept']['shelfmark']} ({$pair['kept']['work']})";
+            if (! $removed || ! $kept) {
+                $counts['not found']++;
+                $this->line("  not found: {$label}");
+
+                continue;
+            }
+            $open = FieldSuggestion::where('suggestable_type', Manuscript::class)->where('suggestable_id', $removed->id)
+                ->where('kind', 'relation')->where('field_name', 'duplicate')->where('payload->target_id', $kept->id)->exists();
+            if ($open) {
+                $counts['done before']++;
+                $this->line("  done before: {$label}");
+
+                continue;
+            }
+            $this->line("  queue #{$removed->id} ≟ #{$kept->id} {$label}");
+            $counts['queued']++;
+            if (! $apply) {
+                continue;
+            }
+            $suggestion = FieldSuggestion::create([
+                'suggestable_type' => Manuscript::class,
+                'suggestable_id' => $removed->id,
+                'kind' => 'relation',
+                'field_name' => 'duplicate',
+                'current_value' => null,
+                'suggested_value' => mb_substr($pair['question'], 0, 2000),
+                'rationale_citation' => mb_substr(trim($removed->catalog_citation . ' ' . $kept->catalog_citation), 0, 255) ?: null,
+                'credit_name' => mb_substr($this->data['credit'] ?? 'فهارس', 0, 120),
+                'payload' => ['target_id' => $kept->id, 'keep_place' => true, 'place_note' => $this->note, 'corpus_fix' => $this->fix],
+                'status' => 'pending',
+            ]);
+            $backup['queued'][] = $suggestion->id;
+            $save();
+        }
+    }
+
     /** The merge's choices: the comparison's defaults, but with $takeDate the removed copy's date is taken. */
     private function choices(Manuscript $removed, Manuscript $kept, bool $takeDate): array
     {
@@ -303,22 +443,6 @@ class MergeMoayyedTwinsCommand extends Command
         }
 
         return $choices;
-    }
-
-    /** The place the copy had in the Mo'ayyed library, as the kept copy keeps it */
-    private function formerLocation(Manuscript $removed): array
-    {
-        return array_filter([
-            'library_id' => $removed->library_id,
-            'library' => $removed->libraryRecord?->name ?? $removed->library,
-            'city' => $removed->city,
-            'shelfmark' => $removed->shelfmark,
-            'range_from' => $removed->range_from,
-            'range_to' => $removed->range_to,
-            'folios' => $removed->folios,
-            'catalog' => trim((string) $removed->catalog_citation, '[] ') ?: null,
-            'note' => $this->note,
-        ], fn ($v) => $v !== null && $v !== '');
     }
 
     /** The kept copy's own date, as an approved alternative reading citing its catalogue, before the other is taken */
@@ -378,6 +502,8 @@ class MergeMoayyedTwinsCommand extends Command
 
             return self::FAILURE;
         }
+        // the suggestions still waiting go; one a reviewer has decided stays, with what it did
+        $queued = FieldSuggestion::whereIn('id', $backup['queued'] ?? [])->where('status', 'pending')->delete();
         $relinked = 0;
         foreach (array_reverse($backup['relinks'] ?? []) as $move) {
             $copy = Manuscript::find($move['copy_id']);
@@ -426,12 +552,7 @@ class MergeMoayyedTwinsCommand extends Command
                 if ($merge['date_reading_id'] ?? null) {
                     FieldSuggestion::whereKey($merge['date_reading_id'])->delete();
                 }
-                $meta = $target->metadata ?? [];
-                $meta['former_locations'] = array_values(array_filter((array) ($meta['former_locations'] ?? []), fn ($l) => $l != $merge['former_location']));
-                if (! $meta['former_locations']) {
-                    unset($meta['former_locations']);
-                }
-                $target->metadata = $meta ?: null;
+                FormerLocation::remove($target, $merge['former_location']);
                 $target->save();
                 AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $target->id, 'action' => 'rollback_merge',
                     'old_values' => ['rolled_back_log_id' => $merge['log_id'] ?? null, 'target_id' => $target->id],
@@ -454,7 +575,23 @@ class MergeMoayyedTwinsCommand extends Command
                 $this->warn("library #{$lib['source_id']}: already back, or the kept library is gone.");
             }
         }
-        $this->info(sprintf('Reverted %d merges, %d relations, %d library merge, %d person merges and %d relinks.', $done, count($backup['relations'] ?? []), $library, $people, $relinked));
+        // a merge the run undid is made again, last
+        $remerged = 0;
+        $this->fix = ($backup['fix'] ?? self::FIX) . ' --revert';
+        foreach ($backup['unmerged'] ?? [] as $item) {
+            $removed = Manuscript::find($item['source_id']);
+            $kept = Manuscript::find($item['target_id']);
+            if (! $removed || ! $kept) {
+                $this->warn("unmerge of #{$item['source_id']}: merged again or gone, left alone.");
+
+                continue;
+            }
+            $this->note = $backup['note'] ?? self::NOTE;
+            $this->mergePair(app(RecordMerger::class), $removed, $kept, [], null);
+            $remerged++;
+        }
+        $remerged && $this->info("Merged again {$remerged}.");
+        $this->info(sprintf('Reverted %d merges, %d relations, %d library merge, %d person merges, %d relinks and %d queued.', $done, count($backup['relations'] ?? []), $library, $people, $relinked, $queued));
 
         return self::SUCCESS;
     }

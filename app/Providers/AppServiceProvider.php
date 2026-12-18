@@ -25,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->extend('url', fn ($url) => \App\Routing\LocalizedUrlGenerator::from($url));
         // The site's mailbox of letters to its address (step 14.697)
         $this->app->bind(\App\Messaging\Inbox\Mailbox::class, fn () => new \App\Messaging\Inbox\ImapMailbox((array) config('notifications.inbox')));
+        // The language model mt:translate sends the long texts to (step 14.709); tests bind a fake
+        $this->app->bind(\App\Support\MachineTranslation\Translator::class,
+            fn () => new \App\Support\MachineTranslation\ClaudeTranslator((string) config('services.anthropic.key')));
     }
 
     /**

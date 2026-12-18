@@ -135,8 +135,10 @@ class SearchController extends Controller
         $snippets = [];
         $engineDown = false;
         // Found nothing with every word, no filter and no direct answer: the same search with fewer words (step 14.534)
-        $relax = fn () => $relaxed || $alternatives || $searchQuery === '' || $type === 'sources' || ! $filters->isEmpty() || ($direct && ! $direct->isEmpty())
-            ? null : $this->relaxation($type, $searchQuery, $searchAttrs, $filters->engine());
+        $canRelax = ! $relaxed && ! $alternatives && $searchQuery !== '' && $type !== 'sources' && $filters->isEmpty() && ! ($direct && ! $direct->isEmpty());
+        $relax = fn () => $canRelax ? $this->relaxation($type, $searchQuery, $searchAttrs, $filters->engine()) : null;
+        // Sent here from a tab that had nothing with every word (step 14.714)
+        $fromTab = in_array($request->input('from'), self::TYPES, true) && $request->input('from') !== $type ? $request->input('from') : null;
         // «قانون ابن سینا»: the title words once more among the named author's works, ranked up (step 14.128)
         $byAuthor = $type === 'works' && ! $relaxed && ! $alternatives && ! $sort && $searchQuery !== '' && in_array($scope, ['titles_names', 'all'], true)
             ? AuthorInQuery::split($searchQuery) : null;
@@ -230,8 +232,14 @@ class SearchController extends Controller
             $results = $ordered->paginate($perPage)->withQueryString();
         }
 
-        if (! $engineDown && $results->total() === 0 && ($again = $relax())) {
-            return $this->search($request, $exportLimit, $idsOnly, $again);
+        if (! $engineDown && $results->total() === 0 && $canRelax) {
+            // A title searched among the authors («حیاه القلوب»): the tab that has every word, rather than fewer words here (step 14.714)
+            if (! $exportLimit && ! $idsOnly && ! $fromTab && (int) $request->input('page', 1) === 1 && ($tab = $this->tabWithEveryWord($type, $fullQuery, $scope))) {
+                return redirect()->route('search', ['q' => $rawQuery, 'type' => $tab, 'scope' => $scope, 'from' => $type]);
+            }
+            if ($again = $relax()) {
+                return $this->search($request, $exportLimit, $idsOnly, $again);
+            }
         }
 
         if ($type === 'sources') {
@@ -258,13 +266,18 @@ class SearchController extends Controller
         // The other tabs count every word as typed, so a relaxed page still tells where all of them are found
         $tabCounts = $searchQuery !== '' && ! $exportLimit ? $this->tabCounts($fullQuery, $scope, $type, $results->total(), $alternatives) : [];
         $suggestion = ! $exportLimit && ($results->total() === 0 || $relaxed) && $fullQuery !== '' ? $this->getDidYouMeanSuggestion($fullQuery, $type) : null;
+        // Beside results of fewer words only a near spelling of the same words: «ایها الوالد» → «ایها الولد», not
+        // «تحفه الزهرا» → «تحفه الزایر» (step 14.714)
+        if ($suggestion && $relaxed && self::closeness($fullQuery, $suggestion) < self::RELAXED_SUGGESTION_CLOSENESS) {
+            $suggestion = null;
+        }
         // What the direct answer shows (the entries of a catalogue page, the libraries of a number) is found too:
         // «ذریعه ج ۳ ص ۴۰۲» is not a search that found nothing (step 14.533)
         $found = $results->total() + ($direct ? $direct->count() : 0);
-        $searchLogId = $exportLimit || $engineDown ? null : $this->logSearch($request, $fullQuery, $type, $scope, $filters, $found, $results->currentPage(), relaxed: $relaxed['kind'] ?? null);
+        $searchLogId = $exportLimit || $engineDown ? null : $this->logSearch($request, $fullQuery, $type, $scope, $filters, $found, $results->currentPage(), relaxed: $relaxed['kind'] ?? ($fromTab ? 'tab' : null));
 
         return compact('results', 'query', 'type', 'scope', 'filters', 'options', 'sortKey', 'perPage', 'direct', 'searchLogId', 'engineDown',
-            'tabCounts', 'suggestion', 'relaxed');
+            'tabCounts', 'suggestion', 'relaxed', 'fromTab');
     }
 
     /**
@@ -841,10 +854,6 @@ class SearchController extends Controller
         return __('یافته در معرفی اثر');
     }
 
-    /**
-     * Hit counts for the other tabs, so a search on the wrong tab points to where the matches are.
-     * The current tab keeps its filtered total; the others count the bare query in the same scope.
-     */
     /** Words that name no title: «کتاب مرجان جادو اثر شیخ بهایی», «نسخه کافی شماره ۴» (step 14.534) */
     public const FILLER_WORDS = ['کتاب', 'اثر', 'نسخه', 'نسخۀ', 'نسخ', 'خطی', 'شماره', 'شمارۀ', 'مخطوط', 'مخطوطه', 'دستنویس'];
 
@@ -852,7 +861,9 @@ class SearchController extends Controller
      * The same search with fewer demands, the first that finds something (step 14.534): without the quotes of an
      * exact phrase; with «و» taken off an Arabic word it was written onto («والحصبه», which the title writes «و
      * الحصبه») and a number parted from the word it touches («حکمت239»); without the filler words; and at last with
-     * only some of the words, the engine dropping them from the end («کلیله و دمنه بایسنقری»). Each is counted by the
+     * only some of the words («کلیله و دمنه بایسنقری»), which partialStrategy chooses. Since step 14.714 a glued word is
+     * also parted where the index holds its parts (compoundSplit), and a search that finds nothing in its tab but has
+     * every word in another is sent to that tab before any of this (tabWithEveryWord). Each is counted by the
      * engine before it is chosen; null when none finds anything.
      *
      * @return array{query: string, strategy: string, kind: string}|null
@@ -872,22 +883,155 @@ class SearchController extends Controller
             $add(str_replace('"', ' ', $q), 'all', 'quotes');
         }
         $add(self::unglued($q), 'all', 'split');
+        try {
+            $add($this->compoundSplit($q, $type, $searchAttrs, $engineFilter), 'all', 'split');
+        } catch (\Throwable $e) {
+            Log::warning('Search compound split failed: ' . $e->getMessage());
+        }
         $add(implode(' ', array_filter(explode(' ', $q), fn ($w) => ! in_array($w, self::FILLER_WORDS, true))), 'all', 'filler');
         if (count(array_filter(explode(' ', $q), fn ($w) => ! str_starts_with($w, '-'))) > 1) {
-            $add($q, 'last', 'partial');
+            $add($q, 'frequency', 'partial');
         }
 
         try {
             $index = app(MeiliClient::class)->index(self::INDEXES[$type]);
+            $base = ($searchAttrs ? ['attributesToSearchOn' => $searchAttrs] : []) + ($engineFilter ? ['filter' => $engineFilter] : []);
             foreach ($steps as $step) {
-                $options = ['matchingStrategy' => $step['strategy'], 'limit' => 0] + ($searchAttrs ? ['attributesToSearchOn' => $searchAttrs] : [])
-                    + ($engineFilter ? ['filter' => $engineFilter] : []);
-                if ($index->search($step['query'], $options)->getEstimatedTotalHits() > 0) {
+                if ($step['kind'] === 'partial') {
+                    return ($strategy = $this->partialStrategy($index, $step['query'], $base)) ? ['strategy' => $strategy] + $step : null;
+                }
+                if ($index->search($step['query'], ['matchingStrategy' => $step['strategy'], 'limit' => 0] + $base)->getEstimatedTotalHits() > 0) {
                     return $step;
                 }
             }
         } catch (\Throwable $e) {
             Log::warning('Search relaxation failed: ' . $e->getMessage());
+        }
+
+        return null;
+    }
+
+    /** How much better the top match of dropping words from the end must be to be chosen over dropping the commonest */
+    public const LAST_WORDS_MARGIN = 0.05;
+
+    /**
+     * Which words a search with only some of them keeps (step 14.714). The engine drops either the commonest first
+     * («frequency»), which keeps the rare word that names the thing («امین الدین بلیانی» → «بلیانی», 17 people, not
+     * 915 of «امین الدین»), or the last first («last»), which keeps a title typed with one word too many («کلیله و
+     * دمنه بایسنقری»). The commonest go first, unless the top match of the other is clearly the better match by the
+     * engine's own ranking score. Null when neither finds anything.
+     */
+    protected function partialStrategy(\Meilisearch\Endpoints\Indexes $index, string $q, array $base): ?string
+    {
+        $top = fn (string $strategy) => $index->search($q, ['matchingStrategy' => $strategy, 'limit' => 1, 'showRankingScore' => true,
+            'attributesToRetrieve' => ['id']] + $base)->getHits()[0]['_rankingScore'] ?? null;
+        $frequency = $top('frequency');
+        $last = $top('last');
+        if ($frequency === null && $last === null) {
+            return null;
+        }
+
+        return $frequency === null || ($last !== null && $last > $frequency + self::LAST_WORDS_MARGIN) ? 'last' : 'frequency';
+    }
+
+    /** The longest word that is split, and the most split at once */
+    private const COMPOUND_MAX_LETTERS = 24;
+
+    private const COMPOUND_MAX_WORDS = 3;
+
+    /**
+     * Words typed without the space their title has (step 14.714): a title typed with a half-space is indexed as two
+     * words, since the normalizer reads a half-space as a space, and «زادالمعاد» finds nothing where «زاد المعاد»
+     * finds 23. The index is the dictionary, so no list of words is kept:
+     *
+     * - a word of at least five letters, each part at least three letters, or the second beginning with the article
+     *   and the first of two («درالسالکین»); counts are of every field of the tab's index;
+     * - a split found as an exact phrase («"بحر المغفره"») more often than the word as typed is taken, the most found
+     *   first: «زاد المعاد» is far more often in the index than a note's «زادالمعاد»;
+     * - else, for a word the index never holds as it is, one whose two parts are each words of the index («عطرسازی»
+     *   → «عطر سازی»), the rarer part most found, which the search with some of the words then finds; a rare word
+     *   held somewhere («بایسنقری») stays whole.
+     *
+     * Three requests to the engine at most, each a multi-search; the query unchanged when nothing splits.
+     */
+    protected function compoundSplit(string $q, string $type, ?array $searchAttrs, ?string $engineFilter): string
+    {
+        $words = explode(' ', $q);
+        $candidates = array_values(array_unique(array_filter($words, fn ($w) => preg_match('/^\p{L}{5,' . self::COMPOUND_MAX_LETTERS . '}$/u', $w))));
+        if (! $candidates) {
+            return $q;
+        }
+        $index = self::INDEXES[$type];
+        // every field of the tab's index: a word held anywhere in it («بایسنقری» in a note) is a word, not two
+        $count = function (array $phrases) use ($index, $engineFilter): array {
+            $queries = array_map(fn ($p) => self::partQueries($index, ['"' . $p . '"'], null, $engineFilter, fn ($query) => $query->setLimit(0))[0], $phrases);
+            $results = app(MeiliClient::class)->multiSearch(array_values($queries))['results'] ?? [];
+
+            return array_combine($phrases, array_map(fn ($i) => (int) ($results[$i]['estimatedTotalHits'] ?? 0), array_keys($phrases)));
+        };
+
+        // how often the index holds each word as it is: a split must be found more often than that
+        $held = $count($candidates);
+        $splits = [];
+        foreach (array_slice($candidates, 0, self::COMPOUND_MAX_WORDS) as $word) {
+            $letters = mb_str_split($word);
+            for ($i = 2; $i <= count($letters) - 2; $i++) {
+                $left = implode('', array_slice($letters, 0, $i));
+                $right = implode('', array_slice($letters, $i));
+                if ((mb_strlen($left) >= 3 && mb_strlen($right) >= 3) || (str_starts_with($right, 'ال') && mb_strlen($right) >= 4)) {
+                    $splits[$word][] = [$left, $right];
+                }
+            }
+        }
+        if (! $splits) {
+            return $q;
+        }
+
+        $phrases = $count(array_values(array_unique(array_merge(...array_map(fn ($pairs) => array_map(fn ($p) => "{$p[0]} {$p[1]}", $pairs), array_values($splits))))));
+        $parts = null;
+        $chosen = [];
+        foreach ($splits as $word => $pairs) {
+            $best = null;
+            foreach ($pairs as [$left, $right]) {
+                $n = $phrases["{$left} {$right}"];
+                if ($n > $held[$word] && (! $best || $n > $best[1])) {
+                    $best = ["{$left} {$right}", $n];
+                }
+            }
+            // two words of the index, only for a word it never holds as it is
+            if (! $best && $held[$word] === 0) {
+                $parts ??= $count(array_values(array_unique(array_merge(...array_map(fn ($ps) => array_merge(...$ps), array_values($splits))))));
+                foreach ($pairs as [$left, $right]) {
+                    $n = min($parts[$left], $parts[$right]);
+                    if ($n >= 2 && (! $best || $n > $best[1])) {
+                        $best = ["{$left} {$right}", $n];
+                    }
+                }
+            }
+            if ($best) {
+                $chosen[$word] = $best[0];
+            }
+        }
+
+        return implode(' ', array_map(fn ($w) => $chosen[$w] ?? $w, $words));
+    }
+
+    /** The tabs a search that found nothing with every word is sent to, first the first that has them (step 14.714) */
+    public const TAB_FALLBACK = [
+        'works' => ['manuscripts', 'authors'],
+        'manuscripts' => ['works'],
+        'authors' => ['works', 'manuscripts', 'scribes'],
+        'scribes' => ['manuscripts', 'authors', 'works'],
+    ];
+
+    /** The first other tab that has every word of the search, in the same scope; null when none */
+    protected function tabWithEveryWord(string $type, string $searchQuery, string $scope): ?string
+    {
+        $counts = $this->tabCounts($searchQuery, $scope, $type, 0);
+        foreach (self::TAB_FALLBACK[$type] ?? [] as $tab) {
+            if (($counts[$tab] ?? 0) > 0) {
+                return $tab;
+            }
         }
 
         return null;
@@ -901,6 +1045,10 @@ class SearchController extends Controller
         return preg_replace('/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L})/u', ' ', $q);
     }
 
+    /**
+     * Hit counts for the other tabs, so a search on the wrong tab points to where the matches are.
+     * The current tab keeps its filtered total; the others count the bare query in the same scope.
+     */
     protected function tabCounts(string $searchQuery, string $scope, string $type, int $currentTotal, array $alternatives = []): array
     {
         $indexes = self::INDEXES;
@@ -1091,6 +1239,9 @@ class SearchController extends Controller
      * which the old 30 let through (step 14.534)
      */
     public const SUGGESTION_CLOSENESS = 70;
+
+    /** The same beside results of fewer words: a near spelling only (step 14.714) */
+    public const RELAXED_SUGGESTION_CLOSENESS = 90;
 
     /** The likeness of two texts, by letters (not bytes), normalized */
     public static function closeness(string $a, string $b): float

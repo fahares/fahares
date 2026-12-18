@@ -395,6 +395,12 @@ class AuditLogController extends Controller
                 ?? throw new \Exception("رکورد ماندنی با شناسه #{$log->auditable_id} یافت نشد.");
             $merger = app(\App\Suggestions\RecordMerger::class);
             $restored = $target instanceof Work ? $merger->undoWorkMerge($target, $old) : $merger->undoManuscriptMerge($target, $old);
+            // the removed copy's place, kept on the target by the merge (step 14.713)
+            if ($target instanceof Manuscript && ($former = $log->new_values['former_location'] ?? null)) {
+                $target->refresh();
+                \App\Support\FormerLocation::remove($target, $former);
+                $target->save();
+            }
 
             if ($suggestionId = $log->new_values['suggestion_id'] ?? null) {
                 FieldSuggestion::whereKey($suggestionId)->update(['status' => 'pending', 'resolution' => null, 'reviewed_by' => null, 'reviewed_at' => null]);
