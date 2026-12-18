@@ -48,5 +48,21 @@ Disallow: /ar/notes/
 Disallow: /ar/messages/
 Disallow: /ar/api/
 Disallow: /ar/insights/lookup
+Disallow: /fa/search/export
+Disallow: /fa/my/
+Disallow: /fa/settings/
+Disallow: /fa/account/
+Disallow: /fa/notifications
+Disallow: /fa/login
+Disallow: /fa/register
+Disallow: /fa/forgot-password
+Disallow: /fa/reset-password/
+Disallow: /fa/email/
+Disallow: /fa/auth/
+Disallow: /fa/contribute/
+Disallow: /fa/notes/
+Disallow: /fa/messages/
+Disallow: /fa/api/
+Disallow: /fa/insights/lookup
 
 Sitemap: https://fahares.net/sitemap.xml

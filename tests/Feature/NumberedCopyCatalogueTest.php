@@ -165,9 +165,9 @@ class NumberedCopyCatalogueTest extends TestCase
 
         // the page view links the copy eight pages after its work's heading, and the heading where it stands
         Extractors::forget();
-        $this->get("/sources/{$source->code}/3/page/1488")->assertOk()
+        $this->get("/fa/sources/{$source->code}/3/page/1488")->assertOk()
             ->assertSee('<a href="' . route('manuscripts.show', $far->citable) . '" class="book-sheet__mark book-sheet__mark--manuscript"', false);
-        $this->get("/sources/{$source->code}/3/page/1495")->assertOk()->assertSee('آثار این صفحه', false)
+        $this->get("/fa/sources/{$source->code}/3/page/1495")->assertOk()->assertSee('آثار این صفحه', false)
             ->assertSee('<a href="' . route('works.show', $broken->citable->work) . '" class="book-sheet__mark book-sheet__mark--work"', false);
     }
 

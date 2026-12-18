@@ -124,11 +124,11 @@ class MergeSplitSourcesTest extends TestCase
         $this->assertSame(0, DB::table('catalog_volume_cataloger')->where('catalog_volume_id', $dup2->id)->count());
 
         // the folded addresses lead to the kept source, with their query
-        $this->get('/sources/' . $folded[0] . '?list=manuscripts')->assertMovedPermanently()
+        $this->get('/fa/sources/' . $folded[0] . '?list=manuscripts')->assertMovedPermanently()
             ->assertRedirect(route('sources.show', $marashi->code) . '?list=manuscripts');
-        $this->get('/sources/' . $folded[1])->assertMovedPermanently()->assertRedirect(route('sources.show', $golpayegani->code));
-        $this->get('/sources/' . $golpayegani->code)->assertOk()->assertSee(self::GOLPAYEGANI, false);
-        $this->get('/sources/nothing-here')->assertNotFound();
+        $this->get('/fa/sources/' . $folded[1])->assertMovedPermanently()->assertRedirect(route('sources.show', $golpayegani->code));
+        $this->get('/fa/sources/' . $golpayegani->code)->assertOk()->assertSee(self::GOLPAYEGANI, false);
+        $this->get('/fa/sources/nothing-here')->assertNotFound();
 
         // again: nothing to fold; sources:backfill leaves the folded catalogues one
         $sources = Source::count();

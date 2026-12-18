@@ -19231,3 +19231,39 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`fahares:melli-series-marks`:** متن فنخا از `source_entries` (`legacy_type` = `manuscript`)؛ نوشتن `shelfmark`، `shelfmark_key` و `collection_key` (`resolvedCollectionKey`) با query builder، لاگ ممیزی با `corpus_fix` «step 14.720 melli-series-marks»، سپس `DerivedData::syncCopies`. پشتیبان در `storage/app/private/backups/melli-series-marks-*.json`؛ `--revert` تنها شماره‌ای را برمی‌گرداند که هنوز همان نوشتۀ دستور است.
 - **`Manuscript`:** `plainVolumeKeyOf` شمارۀ «N ف/ع» را «N-ف/ع» می‌کند (برای همۀ کتابخانه‌ها، چنان‌که کلید اجزا هست)؛ `seriesMark()` برای شماره‌ای که حرف سری دارد تهی است.
 - **خوانندگان عدد چاپی:** `CopyResolver`، `HoldingResolver::ofNumber`، `DirectAnswer::byShelfmark` (ترتیب)، `FankhaOcrFix::storedShelfmark` / `shelfmarkHolder`، `FankhaOcrReviewController::writeShelfmark`، `MergeShelfmarkTwinsCommand::find` و نوشتن اصلاح.
+### گام ۱۴.۷۱۷: `PrintedPage::headings()` و `cutAround()`
+- **جای کار:** در `marks()`، پس از کنار گذاشتن نشان‌های هم‌پوش و پیش از `citations()` و `scribes()`. پس `authorLinesOf` هم آن را دارد.
+- **شرط:** هر نشان `work` که اثرش یک نویسنده دارد (`author` و `authors` با هم). نویسنده از اثر نسخه یا از خود اثر در `$entries` گرفته می‌شود.
+- **خواندن نام:**
+  - سطر نشان با شماره و «ـ»، «-» یا «.» آغاز شود. نام پس از نخستین « : » (و «از» اختیاری پس از آن) یا « از » است.
+  - نام با `[،,.(:؛«]`، « - »، عدد و واژه‌های نثر (در، به، بخط، که، است، تحریر، تألیف، نگارش، ترجمه، متوفی، درگذشت…) بریده می‌شود.
+  - واژه‌های پایانی‌ای که صورت بهنجارشان (سه حرف یا بیشتر) در نام یا نام‌های دیگر شخص نیست برداشته می‌شوند. «‌که» و «‌است» چسبیده هم برداشته می‌شوند. متن نام همان متن چاپی است، با همان فاصله‌ها.
+- **پذیرش:** `names()` روی نامی که «بن» چسبیده‌اش جدا شده است («محمدبن» ← «محمد بن»)، یا برابری بی‌فاصلۀ نام با همۀ نسبت (دست‌کم ۵ حرف).
+  - «همو» تنها وقتی پذیرفته می‌شود که نویسندۀ اثر نشان `work` پیشین در همان صفحه همین شخص باشد. نخستین سرعنوان صفحه «همو»ی خود را پیوند نمی‌دهد.
+- **نشان:** `kind = person` با `role = author`. `cutAround($marks, $added, $kind)` همان برش `scribes()` است که بیرون کشیده شد. نشان نوع `$kind` دور نام دو تکه می‌شود، و نام درون نوع دیگر یا روی لبۀ نشان پیوند نمی‌گیرد. `scribes()` آن را با `manuscript` صدا می‌زند و `headings()` با `work`.
+
+### گام ۱۴.۷۱۸: `ReviewedDriftCommand` و لاگ `merge`
+
+- پرسش لاگ‌ها اکنون `merge` با `user_id` را هم می‌خواند و به ترتیب `id` پیش می‌رود. چنین لاگی همۀ انتظارهای پیشین آن رکورد را پاک می‌کند (`unset($expected[$auditable_id])`)، و تأییدهای پس از آن دوباره انتظار می‌سازند. ادغامی که `rollback_merge` با `rolled_back_log_id` آن آمده باشد کنار می‌ماند (فهرست بازگرداندنی‌ها اکنون `rollback_merge` را هم دارد).
+- نمونه: اثر 25904، تأیید `alternative_titles=null` (لاگ 274997، ۲۵ آذر)، سپس ادغام 15900 به دست کاربر ۲ (لاگ 275114، ۲۶ آذر) که «تعلیم خط» را به نام‌های دیگر افزود.
+- **آزمون:** `test_a_reviewers_later_merge_stands_over_earlier_corrections`: ادغام بازبین هشدار را برمی‌دارد؛ ادغام بی‌کاربر و ادغام بازگردانده هشدار را نگه می‌دارند.
+
+### گام ۱۴.۷۱۹: فارسی زیر `/fa/`
+
+- `Locales::localizeRoutes` برای هر زبان پیشونددار رونوشت می‌سازد، پس با `prefix => 'fa'` مسیرهای `fa.*` خودبه‌خود ساخته شدند و `LocalizedUrlGenerator` نام مسیر را به آن‌ها می‌برد. مسیرهای `routes/web.php` اکنون فقط نشانی‌های قدیم‌اند.
+- `Locales::isBare($route)`: مسیر بی‌پیشوندی که رونوشت زبانی دارد (نه پنل، پیوند کوتاه، نقشۀ سایت، مسیر امضاشده). `SetLocale` برای `GET`/`HEAD` چنین مسیری: خانه → 302 به `LocaleGuess::root($request)` با `Vary: Accept-Language, Cookie` و `no-store`؛ هر صفحۀ دیگر → 301 به `Locales::url(default, query: true)`. روش‌های دیگر (POST و …) به زبان پیش‌فرض پاسخ می‌گیرند.
+- `Locales::root()`: `config('locales.root')` اگر عمومی باشد، وگرنه زبان پیش‌فرض. `Indexing::hreflangs` و `SitemapController::alternates` نشانی همین زبان را `x-default` می‌گذارند (اگر آن زبان صفحه را نمایه کند، وگرنه زبان پیش‌فرض).
+- `LocaleGuess::redirect` (فرستادن از خانۀ زبان پیش‌فرض) وقتی زبان پیش‌فرض پیشوند دارد کاری نمی‌کند؛ `prefix => null` همچنان رفتار پیشین را می‌دهد.
+- `Locales::to('/my/desk/notes')`: نشانی یک مسیر در زبان صفحه، برای نشانی‌ای که اسکریپت شناسه به آن می‌افزاید. ۲۰ `url('/my/…')` در قالب‌ها به آن برگشت (در صفحۀ عربی هم پیش‌تر به فارسی می‌رفتند).
+- `RecordUrl` (پیوند یادداشت‌های میز کار به رکورد): الگوی یافتن و `resolve()` پیشوند هر زبان را می‌پذیرند؛ پیش‌تر نشانی `/ar/works/12` هم شناخته نمی‌شد.
+- نقشۀ سایت: نشانی‌های نسخه، شخص، کتابخانه و موضوع از `localized(default, …)`؛ کلید cache بخش `_fa` گرفت تا XML کهنه با نشانی بی‌پیشوند داده نشود.
+- **آزمون:** `BareAddressTest` (۱۲ آزمون): رونوشت مسیرها، 301 با پرس‌وجو، جابه‌جایی پیش از بررسی ورود، فرم به نشانی قدیم، نشانی‌های یگانه، ریشه برای خزنده و مرورگر و کوکی، `root` غیرعمومی، `x-default`، `robots.txt`.
+
+### گام ۱۴.۷۲۲: ارتقای docker-mailserver به 17.0.0
+
+- **جای سرویس:** `fahares-server`، `/data/mailserver/docker-compose.yml` (پروژۀ compose `mailserver`، سرویس `mailserver`). volumeها: `config` ← `/tmp/docker-mailserver`، `mail-data` ← `/var/mail`، `mail-state` ← `/var/mail-state`، `mail-logs` ← `/var/log/mail`. فایل‌ها مال root است و `sudo` گذرواژه می‌خواهد، پس ویرایش با `docker run --rm -v /data/mailserver:/d alpine …` انجام شد.
+- **فرمان‌ها:** `docker pull mailserver/docker-mailserver:17.0.0`؛ `docker tag d0fe7668defe mailserver/docker-mailserver:16.0.1-local`؛ `docker compose stop`؛ `tar czf` از `/data/mailserver` (فقط سوکت‌ها کنار ماندند)؛ نسخۀ `docker-compose.yml.bak-20261218` و تغییر `image:` به `17.0.0`؛ `docker compose up -d`.
+- **پشتیبان:** `~/backups/mailserver-17upgrade-20261218.tar.gz` روی سرور (۶ MB) و رونوشت در `fahares-sources/backups/step13/`. این پشتیبان کلیدهای DKIM و درهم‌سازی گذرواژه‌ها را دارد.
+- **Valkey:** پیام آغاز: `lib-redis` قالب `REDIS0012` دارد و Valkey خالی شروع کرد. `/var/mail-state/lib-redis` دست‌نخورده مانده است. نسخه‌ها پس از ارتقا: Dovecot 2.4.1، Postfix 3.10.13، Rspamd 4.1.5.
+- **بازگشت:** `image: mailserver/docker-mailserver:16.0.1` (یا `16.0.1-local`) و `docker compose up -d`. نسخۀ ۱۶ دوباره از `lib-redis` می‌خواند. در بدترین حالت tar بازگردانده شود.
+- **وارسی:** `supervisorctl status`، درگاه‌ها با `fsockopen` از `fahares-app`، `ssl://…:993`، `:465` و `:995`، `postmap -q info@fahares.net texthash:/etc/postfix/virtual` و `setup email list`. از لپ‌تاپ درگاه‌ها «refused» می‌دهد، که از محیط ایزولۀ لپ‌تاپ است (۴۴۳ هم بسته است)، نه از سرور.

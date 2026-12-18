@@ -69,7 +69,7 @@ class SuggestionLocalFormsTest extends TestCase
         $this->assertStringNotContainsString('سید رضی', json_encode($config['fields'], JSON_UNESCAPED_UNICODE));
 
         // ...and the Persian page the Persian one, as before
-        $this->assertSame('شریف رضی آزمون', $this->deskConfig('/people/' . rawurlencode($this->person->getRouteKey()))['fields']['name']['prefill']);
+        $this->assertSame('شریف رضی آزمون', $this->deskConfig('/fa/people/' . rawurlencode($this->person->getRouteKey()))['fields']['name']['prefill']);
     }
 
     public function test_a_suggestion_keeps_its_language_and_both_forms(): void
@@ -168,7 +168,7 @@ class SuggestionLocalFormsTest extends TestCase
 
         $names = fn (string $url) => collect($this->actingAs($this->member)->getJson($url)->assertOk()->json())->pluck('name')->all();
         $this->assertContains('الشريف الرضي', $names('/ar/api/suggestions/people?q=' . urlencode('شریف رضی')));
-        $this->assertContains('شریف رضی آزمون', $names('/api/suggestions/people?q=' . urlencode('شریف رضی')));
+        $this->assertContains('شریف رضی آزمون', $names('/fa/api/suggestions/people?q=' . urlencode('شریف رضی')));
     }
 
     public function test_a_reviewer_direct_edit_on_an_arabic_page_edits_the_arabic_form(): void
@@ -348,7 +348,7 @@ class SuggestionLocalFormsTest extends TestCase
         $data = $notice->toArray($this->member);
         $this->assertStringContainsString('صفحه‌های عربی', json_encode($data, JSON_UNESCAPED_UNICODE));
 
-        $this->actingAs($this->member)->get('/my/suggestions')->assertOk()->assertSee('data-own-language', false)->assertSee('الشريف الرضي الموسوي')
+        $this->actingAs($this->member)->get('/fa/my/suggestions')->assertOk()->assertSee('data-own-language', false)->assertSee('الشريف الرضي الموسوي')
             ->assertSee('/ar/people/', false);
 
         // a correction of both says nothing of the kind

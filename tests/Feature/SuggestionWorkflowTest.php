@@ -193,7 +193,7 @@ class SuggestionWorkflowTest extends TestCase
         $this->suggest($m, ['field_name' => 'copy_date_raw', 'suggested_value' => '۱۴ رجب ۱۲۳۹ق', 'rationale_citation' => 'ترقیمۀ نسخه'])->assertOk();
         $s = FieldSuggestion::where('suggestable_id', $m->id)->sole();
 
-        $this->get("/admin/suggestions/{$s->id}")->assertRedirect('/login');
+        $this->get("/admin/suggestions/{$s->id}")->assertRedirect('/fa/login');
         $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('value="1239"', false);
 
         $this->approve($s, ['hijri_year' => 1239])->assertRedirect('/admin/suggestions');
@@ -496,8 +496,8 @@ class SuggestionWorkflowTest extends TestCase
         $this->assertSame('انتقال نسخه به اثر دیگر', $s->field_label);
 
         // The target picker finds records by pasted link or id
-        $this->getJson('/api/suggestions/lookup?type=manuscript&q=' . urlencode("https://fahares.net/m/{$m->id}"))->assertOk()->assertJsonPath('0.id', $m->id);
-        $this->getJson('/api/suggestions/lookup?type=work&q=' . urlencode('#' . $work->id))->assertOk()->assertJsonPath('0.id', $work->id);
+        $this->getJson('/fa/api/suggestions/lookup?type=manuscript&q=' . urlencode("https://fahares.net/m/{$m->id}"))->assertOk()->assertJsonPath('0.id', $m->id);
+        $this->getJson('/fa/api/suggestions/lookup?type=work&q=' . urlencode('#' . $work->id))->assertOk()->assertJsonPath('0.id', $work->id);
     }
 
     public function test_moving_a_manuscript_to_another_work_and_back()
@@ -544,12 +544,12 @@ class SuggestionWorkflowTest extends TestCase
 
         // Until the decision the note is the reviewer's: the forms start from it, the submitter does not see it
         $this->actingAs($this->admin)->get("/admin/suggestions/{$s->id}")->assertOk()->assertSee('آغاز نسخه همان آغاز اثر مقصد است')->assertSee('فهرست دیده شد');
-        $this->actingAs($user)->get('/my/suggestions')->assertOk()->assertDontSee('آغاز نسخه همان آغاز اثر مقصد است');
+        $this->actingAs($user)->get('/fa/my/suggestions')->assertOk()->assertDontSee('آغاز نسخه همان آغاز اثر مقصد است');
 
         $this->approve($s, ['public_note' => 'آغاز نسخه همان آغاز اثر مقصد است', 'admin_notes' => 'فهرست دیده شد'])->assertRedirect('/admin/suggestions');
         $s->refresh();
         $this->assertSame(['approved', 'آغاز نسخه همان آغاز اثر مقصد است', $to->id], [$s->status, $s->public_note, $m->fresh()->work_id]);
-        $this->actingAs($user)->get('/my/suggestions')->assertOk()->assertSee('آغاز نسخه همان آغاز اثر مقصد است');
+        $this->actingAs($user)->get('/fa/my/suggestions')->assertOk()->assertSee('آغاز نسخه همان آغاز اثر مقصد است');
 
         // After the decision the note can still be corrected; a research note has its own form
         $this->actingAs($this->admin)->post("/admin/suggestions/{$s->id}/reviewer-note", ['public_note' => 'متن اصلاح‌شده'])->assertSessionHas('success');
@@ -951,7 +951,7 @@ class SuggestionWorkflowTest extends TestCase
             $this->get(route('works.show', $work))->assertOk()->assertSee('x-data="vocabPicker()"', false)
                 ->assertSee('subjects?locale=' . config('locales.default'), false);
             $this->getJson(route('suggestions.vocab', ['list' => 'subjects']))->assertOk()->assertJsonFragment(['name' => "فقه {$tag}", 'label' => "فقه {$tag}"]);
-            $this->getJson('/api/suggestions/vocab/people')->assertNotFound();
+            $this->getJson('/fa/api/suggestions/vocab/people')->assertNotFound();
             $field = SuggestionRegistry::fieldOf($work, 'subject_summary');
             $this->assertSame("اصول {$tag}، فقه {$tag}", \App\Suggestions\Vocabularies::prefill($work, $field, $work->subject_summary));
             $this->assertSame(["تاریخ {$tag}"], \App\Suggestions\Vocabularies::unknown('subjects', "فقه {$tag}، تاریخ {$tag}"));
@@ -1374,10 +1374,10 @@ class SuggestionWorkflowTest extends TestCase
         $theirs = $this->pendingFor($m);
 
         $this->post('/logout');
-        $this->get('/my/suggestions')->assertRedirect('/login');
+        $this->get('/fa/my/suggestions')->assertRedirect('/fa/login');
 
         $this->approve($mine, ['applied_value' => 'هرات', 'outcome' => 'adopt', 'public_note' => 'سپاس از دقت شما']);
-        $this->actingAs($user)->get('/my/suggestions')->assertOk()
+        $this->actingAs($user)->get('/fa/my/suggestions')->assertOk()
             ->assertSee('مقدار منتخب')->assertSee('سپاس از دقت شما')->assertSee('هرات')
             ->assertDontSee('شمارش');
 
@@ -1485,10 +1485,10 @@ class SuggestionWorkflowTest extends TestCase
 
         $user->notify(new \App\Notifications\SuggestionReviewed($s));
         $this->assertSame(1, $user->unreadNotifications()->count());
-        $this->actingAs($user)->get('/notifications')->assertOk()->assertSee('پذیرفته نشد')->assertSee('مستند کافی نبود');
+        $this->actingAs($user)->get('/fa/notifications')->assertOk()->assertSee('پذیرفته نشد')->assertSee('مستند کافی نبود');
         $this->assertSame(0, $user->unreadNotifications()->count());
 
-        $this->get('/settings/notifications')->assertOk()->assertSee('نتیجۀ داوری پیشنهادهای من')->assertDontSee('پیشنهاد اصلاحی تازه برای داوری');
+        $this->get('/fa/settings/notifications')->assertOk()->assertSee('نتیجۀ داوری پیشنهادهای من')->assertDontSee('پیشنهاد اصلاحی تازه برای داوری');
         $this->post('/settings/notifications', ['enabled' => ['suggestion.reviewed' => ['database' => 1]]])->assertSessionHas('success');
         $this->assertSame(['database'], \App\Notifications\NotificationPreferences::channelsFor($user, 'suggestion.reviewed'));
 
@@ -1514,13 +1514,13 @@ class SuggestionWorkflowTest extends TestCase
         $user = User::where('email', 'claimer@example.com')->firstOrFail();
         \Illuminate\Support\Facades\Notification::assertSentTo($user, \Illuminate\Auth\Notifications\VerifyEmail::class);
         $this->assertNull($guest->fresh()->user_id);
-        $this->get('/my/suggestions')->assertSee('ایمیل حساب شما هنوز تأیید نشده است');
+        $this->get('/fa/my/suggestions')->assertSee('ایمیل حساب شما هنوز تأیید نشده است');
 
         $url = \Illuminate\Support\Facades\URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
-        $this->get($url)->assertRedirect('/my/suggestions')->assertSessionHas('success', fn ($m) => str_contains($m, '۱ پیشنهادی'));
+        $this->get($url)->assertRedirect('/fa/my/suggestions')->assertSessionHas('success', fn ($m) => str_contains($m, '۱ پیشنهادی'));
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
         $this->assertSame($user->id, $guest->fresh()->user_id);
-        $this->get('/my/suggestions')->assertSee('هرات')->assertDontSee('ایمیل حساب شما هنوز تأیید نشده است');
+        $this->get('/fa/my/suggestions')->assertSee('هرات')->assertDontSee('ایمیل حساب شما هنوز تأیید نشده است');
 
         $user->delete();
     }
@@ -1544,12 +1544,12 @@ class SuggestionWorkflowTest extends TestCase
 
         // The button only appears once a Google client is configured
         config(['services.google.client_id' => null]);
-        $this->get('/login')->assertOk()->assertDontSee('ورود با حساب گوگل');
+        $this->get('/fa/login')->assertOk()->assertDontSee('ورود با حساب گوگل');
         $this->get('/auth/google')->assertNotFound();
 
         // A new Google account: created, verified, signed in, and its guest suggestions claimed
         $this->fakeGoogle('g-111', 'G-New@example.com');
-        $this->get('/login')->assertSee('ورود با حساب گوگل');
+        $this->get('/fa/login')->assertSee('ورود با حساب گوگل');
         $this->get('/auth/google/callback')->assertRedirect()->assertSessionHas('success');
         $created = User::where('email', 'g-new@example.com')->firstOrFail();
         $this->assertAuthenticatedAs($created);
@@ -1568,7 +1568,7 @@ class SuggestionWorkflowTest extends TestCase
         // A Google account without a verified email is refused
         $this->post('/logout');
         $this->fakeGoogle('g-333', 'g-unverified@example.com', false);
-        $this->get('/auth/google/callback')->assertRedirect('/login');
+        $this->get('/auth/google/callback')->assertRedirect('/fa/login');
         $this->assertGuest();
         $this->assertSame(0, User::where('email', 'g-unverified@example.com')->count());
 
@@ -1579,7 +1579,7 @@ class SuggestionWorkflowTest extends TestCase
     {
         \Illuminate\Support\Facades\Notification::fake();
         $user = $this->researcher('test-forgot@fahares.net');
-        $this->get('/login')->assertSee('گذرواژه را فراموش کرده‌اید؟');
+        $this->get('/fa/login')->assertSee('گذرواژه را فراموش کرده‌اید؟');
 
         // The same answer for unknown addresses, so the form does not reveal who has an account
         $this->post('/forgot-password', ['email' => 'nobody-here@example.com'])->assertSessionHas('success');
@@ -1593,8 +1593,8 @@ class SuggestionWorkflowTest extends TestCase
         });
 
         $this->post('/reset-password', ['token' => 'wrong', 'email' => $user->email, 'password' => 'newpassword9', 'password_confirmation' => 'newpassword9'])->assertSessionHasErrors('email');
-        $this->get("/reset-password/{$token}?email=" . urlencode($user->email))->assertOk()->assertSee('تعیین گذرواژۀ تازه');
-        $this->post('/reset-password', ['token' => $token, 'email' => $user->email, 'password' => 'newpassword9', 'password_confirmation' => 'newpassword9'])->assertRedirect('/login');
+        $this->get("/fa/reset-password/{$token}?email=" . urlencode($user->email))->assertOk()->assertSee('تعیین گذرواژۀ تازه');
+        $this->post('/reset-password', ['token' => $token, 'email' => $user->email, 'password' => 'newpassword9', 'password_confirmation' => 'newpassword9'])->assertRedirect('/fa/login');
         $this->assertTrue(\Illuminate\Support\Facades\Hash::check('newpassword9', $user->fresh()->password));
 
         $user->delete();
@@ -1752,7 +1752,7 @@ class SuggestionWorkflowTest extends TestCase
         $this->get(route('manuscripts.show', $m))->assertSee('اصلاح به پیشنهاد پژوهشگر آزمون');
         \Illuminate\Support\Facades\Notification::assertSentTo($user, \App\Notifications\SuggestionReviewed::class);
 
-        $this->actingAs($user)->get('/my/suggestions')->assertOk()->assertSee('تبدیل شد')->assertSee('ساخته‌شده از پیشنهاد #' . $note->id);
+        $this->actingAs($user)->get('/fa/my/suggestions')->assertOk()->assertSee('تبدیل شد')->assertSee('ساخته‌شده از پیشنهاد #' . $note->id);
 
         // A pasted link moves a note to another record, and a type not allowed there is refused
         $other = $this->work();
@@ -1907,7 +1907,7 @@ class SuggestionWorkflowTest extends TestCase
     {
         \Illuminate\Support\Facades\Notification::fake();
         \Illuminate\Support\Facades\Storage::fake('public');
-        $this->get('/')->assertOk()->assertSee('گزارش اشکال یا پیشنهاد');
+        $this->get('/fa')->assertOk()->assertSee('گزارش اشکال یا پیشنهاد');
 
         // Only the path on this site is kept; guests cannot attach files
         $this->postJson('/feedback', ['category' => 'bug', 'message' => 'x'])->assertStatus(422)->assertJsonValidationErrors('message');
@@ -1926,7 +1926,7 @@ class SuggestionWorkflowTest extends TestCase
         $this->actingAs($user)->postJson('/feedback', ['category' => 'idea', 'message' => 'کاش فیلتر سده هم داشت', 'page_url' => '/subjects', 'page_title' => 'موضوعات', 'files' => [$shot()]])->assertOk();
         $mine = FieldSuggestion::where('kind', 'feedback')->where('user_id', $user->id)->sole();
         $this->get(route('notes.file', [$mine, 0]))->assertOk();
-        $this->get('/my/suggestions')->assertSee('صفحه: موضوعات')->assertSee('پیشنهاد برای سایت');
+        $this->get('/fa/my/suggestions')->assertSee('صفحه: موضوعات')->assertSee('پیشنهاد برای سایت');
 
         // Reviewers filter and resolve it; the sender gets the answer; screenshots stay private
         $this->actingAs($this->admin)->get('/admin/suggestions?type=feedback')->assertOk()->assertSee('صفحه: موضوعات');
@@ -2174,7 +2174,7 @@ class SuggestionWorkflowTest extends TestCase
         // Something must change; the library picker finds libraries by name
         $this->relate($m, 'relocated', null)->assertStatus(422)->assertJsonValidationErrors('shelfmark');
         $this->relate($m, 'relocated', $from, ['shelfmark' => '1234'])->assertStatus(422)->assertJsonValidationErrors('shelfmark');
-        $this->getJson('/api/suggestions/lookup?type=library&q=' . urlencode($to->name))->assertOk()->assertJsonPath('0.id', $to->id);
+        $this->getJson('/fa/api/suggestions/lookup?type=library&q=' . urlencode($to->name))->assertOk()->assertJsonPath('0.id', $to->id);
 
         $this->relate($m, 'relocated', $to, ['shelfmark' => '77/5'])->assertOk();
         $s = $this->pendingFor($m);
@@ -2236,8 +2236,8 @@ class SuggestionWorkflowTest extends TestCase
         $this->assertSame([$dup->name, $dup->full_name], $kept->aliases);
         $this->assertSame([$dup->full_name, 'معرفی', 2], [$kept->full_name, $kept->description, $kept->manuscripts_count]);
         $this->get(route('libraries.show', $kept))->assertSee('title="نام دیگر"', false)->assertSee($dup->name);
-        $this->get('/libraries?q=' . urlencode($dup->name))->assertSee($kept->name);
-        $this->getJson('/api/suggestions/lookup?type=library&q=' . urlencode($dup->name))->assertJsonPath('0.id', $kept->id);
+        $this->get('/fa/libraries?q=' . urlencode($dup->name))->assertSee($kept->name);
+        $this->getJson('/fa/api/suggestions/lookup?type=library&q=' . urlencode($dup->name))->assertJsonPath('0.id', $kept->id);
 
         $log = AuditLog::where('auditable_type', Library::class)->where('auditable_id', $kept->id)->where('action', 'merge')->sole();
         $this->actingAs($this->admin)->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');

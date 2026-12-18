@@ -72,7 +72,7 @@ class InsightsTopicPagesTest extends TestCase
             ->assertSee('id="places"', false)
             ->assertSee('id="movement"', false)
             ->assertDontSee('id="timeline"', false);
-        $this->get('/insights/no-such-topic')->assertNotFound();
+        $this->get('/fa/insights/no-such-topic')->assertNotFound();
         // The choices of the filter form keep their own address beside the topics
         $this->get(route('insights.lookup', ['field' => 'subject']))->assertOk()->assertJsonIsArray();
     }

@@ -114,7 +114,7 @@ class SuggestionEditTest extends TestCase
 
         // approved: no longer edited
         $this->edit($s, ['suggested_value' => 'سمرقند', 'rationale_citation' => 'ترقیمۀ نسخه'])->assertStatus(409);
-        $this->actingAs($this->user)->get('/my/suggestions')->assertOk()->assertDontSee('data-edit-suggestion', false);
+        $this->actingAs($this->user)->get('/fa/my/suggestions')->assertOk()->assertDontSee('data-edit-suggestion', false);
     }
 
     public function test_an_edit_reopens_a_rejected_suggestion()
@@ -123,7 +123,7 @@ class SuggestionEditTest extends TestCase
         $s = $this->suggestPlace($m);
         $this->actingAs($this->admin)->post("/admin/suggestions/{$s->id}/reject", ['public_note' => 'مستند ناکافی', 'revision' => 0])->assertRedirect('/admin/suggestions');
 
-        $this->actingAs($this->user)->get('/my/suggestions')->assertOk()
+        $this->actingAs($this->user)->get('/fa/my/suggestions')->assertOk()
             ->assertSee('ویرایش و ارسال دوباره')->assertDontSee('data-retract-suggestion', false)
             ->assertSee('edit_suggestion=' . $s->id, false);
 
@@ -208,8 +208,8 @@ class SuggestionEditTest extends TestCase
         $this->actingAs($this->user)->postJson('/feedback', ['category' => 'bug', 'message' => 'جستجو کار نمی‌کند'])->assertOk();
         $s = FieldSuggestion::where('user_id', $this->user->id)->where('kind', 'feedback')->sole();
 
-        $this->get('/my/suggestions')->assertOk()->assertSee('data-edit-suggestion', false)->assertSee(route('my.suggestions.update', $s), false);
-        $this->post("/my/suggestions/{$s->id}/edit", ['suggested_value' => 'جستجوی عنوان با «ال» کار نمی‌کند'])->assertRedirect('/my/suggestions');
+        $this->get('/fa/my/suggestions')->assertOk()->assertSee('data-edit-suggestion', false)->assertSee(route('my.suggestions.update', $s), false);
+        $this->post("/my/suggestions/{$s->id}/edit", ['suggested_value' => 'جستجوی عنوان با «ال» کار نمی‌کند'])->assertRedirect('/fa/my/suggestions');
         $this->assertSame(['جستجوی عنوان با «ال» کار نمی‌کند', 'bug', 1], [$s->fresh()->suggested_value, $s->fresh()->field_name, $s->fresh()->revision]);
     }
 }

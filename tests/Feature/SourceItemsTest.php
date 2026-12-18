@@ -96,7 +96,7 @@ class SourceItemsTest extends TestCase
             ->assertSee('یاد شده در', false)
             ->assertDontSee('في الطب', false);
 
-        $this->get('/sources/dharia-test/3/1447')->assertOk()
+        $this->get('/fa/sources/dharia-test/3/1447')->assertOk()
             ->assertSee('التحفة', false)
             ->assertSee('data-page-turn', false)
             ->assertSee('ص ۴۰۳', false)
@@ -104,7 +104,7 @@ class SourceItemsTest extends TestCase
             ->assertSee('فقط در متن این مدخل یاد شده است', false)
             ->assertSee($sub->url(), false);
         $this->get($sub->url())->assertOk()->assertSee('ذیل', false);
-        $this->get('/sources/dharia-test/3/9999')->assertNotFound();
+        $this->get('/fa/sources/dharia-test/3/9999')->assertNotFound();
     }
 
     public function test_a_bibliography_line_whose_places_are_all_on_the_cards_shows_only_in_suggestion_mode()

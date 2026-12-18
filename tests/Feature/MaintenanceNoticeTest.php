@@ -46,7 +46,7 @@ class MaintenanceNoticeTest extends TestCase
         $at = CarbonImmutable::now()->addHours(3);
         MaintenanceNotice::set($at, 45, 'جست‌وجو هم در این مدت در دسترس نیست.');
 
-        $page = $this->get('/');
+        $page = $this->get('/fa');
         $page->assertOk();
         $page->assertSee('data-maintenance-notice', false);
         $page->assertSee('حدود ۴۵ دقیقه');
@@ -54,14 +54,14 @@ class MaintenanceNoticeTest extends TestCase
         $this->assertSame(0, Announcement::count(), 'no Telegram notice without --telegram');
 
         $this->travelTo($at->addMinutes(46));
-        $this->get('/')->assertDontSee('data-maintenance-notice', false);
+        $this->get('/fa')->assertDontSee('data-maintenance-notice', false);
     }
 
     public function test_clear_takes_the_notice_down(): void
     {
         MaintenanceNotice::set(CarbonImmutable::now()->addHour(), 30);
         $this->artisan('fahares:maintenance-notice', ['--clear' => true])->assertSuccessful();
-        $this->get('/')->assertDontSee('data-maintenance-notice', false);
+        $this->get('/fa')->assertDontSee('data-maintenance-notice', false);
     }
 
     public function test_telegram_posts_once_and_edits_the_same_post_when_moved(): void

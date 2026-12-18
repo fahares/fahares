@@ -36,6 +36,17 @@ class SetLocale
             $user->setAttribute('locale', $chosen)->syncOriginalAttribute('locale');
         }
 
+        // An address without a language prefix is an old one (step 14.719): the home page goes to the visitor's
+        // language, any other page for good to the default language's copy, with its query string
+        if (Locales::isBare($request->route()) && $request->isMethodSafe()) {
+            if (Locales::routeName($request->route()) === 'home') {
+                return redirect()->to(Locales::route(LocaleGuess::root($request), 'home'), 302,
+                    ['Vary' => 'Accept-Language, Cookie', 'Cache-Control' => 'private, no-store']);
+            }
+
+            return redirect()->to(Locales::url($code, $request, query: true), 301);
+        }
+
         // A visitor who came to the home page from outside goes on to the language they chose or their browser asks
         // for (step 14.641); never a crawler, and never from any other page
         if ($to = LocaleGuess::redirect($request)) {

@@ -268,7 +268,7 @@ class AdminSourcesTest extends TestCase
         $this->assertSame($partOfDuplicate->id, $onDuplicate->fresh()->citedEntry?->catalog_volume_part_id);
         $this->assertSame($kept->id, SourceVolume::find($f5->id)->source_id);
         $this->assertSame($kept->id, $citedAsFolded->fresh()->cited_source_id, 'how the folded source is cited is the kept one\'s');
-        $this->get('/sources/merge-fold')->assertMovedPermanently()->assertRedirect(route('sources.show', 'merge-keep'));
+        $this->get('/fa/sources/merge-fold')->assertMovedPermanently()->assertRedirect(route('sources.show', 'merge-keep'));
         $log = AuditLog::where('auditable_type', Source::class)->where('action', 'merge')->sole();
         $this->actingAs($this->admin)->get("/admin/sources/{$kept->id}")->assertSee('برگرداندن ادغام')->assertSee('در این منبع ادغام شد');
         $this->actingAs($this->admin)->get('/admin/audit-logs')->assertOk()->assertDontSee($log->old_values['snapshot']);
@@ -283,7 +283,7 @@ class AdminSourcesTest extends TestCase
         $this->assertSame([$cataloger->id], CatalogVolume::find($f2->id)->catalogers()->pluck('catalogers.id')->all());
         $this->assertSame($folded->id, SourceVolume::find($f5->id)->source_id);
         $this->assertSame($folded->id, $citedAsFolded->fresh()->cited_source_id);
-        $this->get('/sources/merge-fold')->assertOk();
+        $this->get('/fa/sources/merge-fold')->assertOk();
 
         // once only, and the same from the audit log
         $this->actingAs($this->admin)->post("/admin/sources/merges/{$log->id}/undo")->assertSessionHas('error');

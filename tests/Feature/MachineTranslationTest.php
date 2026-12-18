@@ -80,7 +80,7 @@ class MachineTranslationTest extends TestCase
         $page->assertSee('رسالة في آداب الكتابة.">', false);
 
         // the Persian page never shows it
-        $this->get('/works/' . $key)->assertOk()->assertSee('رساله‌ای است در آداب کتابت.')->assertDontSee('رسالة في آداب الكتابة.')
+        $this->get('/fa/works/' . $key)->assertOk()->assertSee('رساله‌ای است در آداب کتابت.')->assertDontSee('رسالة في آداب الكتابة.')
             ->assertDontSee('data-translation', false);
     }
 

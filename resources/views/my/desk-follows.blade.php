@@ -19,7 +19,7 @@
                     <div class="min-w-[11rem] flex-1">
                         <a x-show="! editing" href="{{ $s->url() }}" class="block text-sm font-bold text-ink hover:text-cinnabar truncate" x-text="title">{{ $s->title }}</a>
                         <form x-show="editing" x-cloak class="flex gap-1"
-                              @submit.prevent="request(@js(url('/my/desk/searches')) + '/' + id, 'PATCH', { title }).then(() => editing = false)">
+                              @submit.prevent="request(@js(\App\Support\Locales::to('/my/desk/searches')) + '/' + id, 'PATCH', { title }).then(() => editing = false)">
                             <input x-model="title" maxlength="160" class="flex-1 min-w-0 text-sm border border-line-strong rounded-sm px-2 py-1">
                             <x-ui.btn size="sm" type="submit">{{ __('ذخیره') }}</x-ui.btn>
                         </form>
@@ -27,11 +27,11 @@
                     <span x-show="count" class="px-2 py-0.5 rounded-full bg-cinnabar text-white text-[11px] font-bold shrink-0"
                           x-text="'{{ __(':count تازه') }}'.replace(':count', fmt(count))"></span>
                     <label class="flex items-center gap-1 text-[11px] text-muted shrink-0" title="{{ __('هر صبح نتیجه‌های تازه را بجوید و خبر دهد') }}">
-                        <input type="checkbox" x-model="notify" @change="request(@js(url('/my/desk/searches')) + '/' + id, 'PATCH', { notify })"> {{ __('خبرم کن') }}
+                        <input type="checkbox" x-model="notify" @change="request(@js(\App\Support\Locales::to('/my/desk/searches')) + '/' + id, 'PATCH', { notify })"> {{ __('خبرم کن') }}
                     </label>
                     <button type="button" @click="editing = ! editing" class="text-[11px] text-muted hover:text-cinnabar shrink-0">{{ __('نام') }}</button>
                     <button type="button" @click="filing = ! filing" class="text-[11px] text-muted hover:text-cinnabar shrink-0" data-search-to-project>{{ __('پروژه') }}</button>
-                    <button type="button" @click="confirm('{{ __('این جست‌وجو از میز کار برداشته شود؟') }}') && request(@js(url('/my/desk/searches')) + '/' + id, 'DELETE').then(() => gone = true)"
+                    <button type="button" @click="confirm('{{ __('این جست‌وجو از میز کار برداشته شود؟') }}') && request(@js(\App\Support\Locales::to('/my/desk/searches')) + '/' + id, 'DELETE').then(() => gone = true)"
                             class="text-[11px] text-muted hover:text-red-600 shrink-0">{{ __('حذف') }}</button>
                 </div>
                 {{-- a saved search may stand in a project, beside its bookmarks and notes (step 14.596) --}}
@@ -43,7 +43,7 @@
                         @endforeach
                         <li class="flex gap-3 pt-1 text-[11px]">
                             @if($s->new_count > $s->newRows->count())<span class="text-muted">{{ trans_choice('و :count نتیجۀ دیگر', $s->new_count - $s->newRows->count(), ['count' => Num::num($s->new_count - $s->newRows->count())]) }}</span>@endif
-                            <button type="button" class="text-muted hover:text-cinnabar" @click="request(@js(url('/my/desk/searches')) + '/' + id + '/seen', 'POST').then(() => count = 0)">{{ __('دیدم') }}</button>
+                            <button type="button" class="text-muted hover:text-cinnabar" @click="request(@js(\App\Support\Locales::to('/my/desk/searches')) + '/' + id + '/seen', 'POST').then(() => count = 0)">{{ __('دیدم') }}</button>
                         </li>
                     </ul>
                 @endif
@@ -72,11 +72,11 @@
                         <template x-if="news">
                             <span class="flex items-center gap-2 shrink-0">
                                 <span class="px-2 py-0.5 rounded-full bg-cinnabar text-white text-[11px] font-bold" x-text="news"></span>
-                                <button type="button" class="text-[11px] text-muted hover:text-cinnabar" @click="request(@js(url('/my/desk/follows')) + '/{{ $f->id }}/seen', 'POST').then(() => news = '')">{{ __('دیدم') }}</button>
+                                <button type="button" class="text-[11px] text-muted hover:text-cinnabar" @click="request(@js(\App\Support\Locales::to('/my/desk/follows')) + '/{{ $f->id }}/seen', 'POST').then(() => news = '')">{{ __('دیدم') }}</button>
                             </span>
                         </template>
                         <button type="button" class="text-[11px] text-muted hover:text-red-600 shrink-0"
-                                @click="request(@js(url('/my/desk/follows')) + '/{{ $f->id }}', 'DELETE').then(() => gone = true)">{{ __('دنبال نکن') }}</button>
+                                @click="request(@js(\App\Support\Locales::to('/my/desk/follows')) + '/{{ $f->id }}', 'DELETE').then(() => gone = true)">{{ __('دنبال نکن') }}</button>
                     </li>
                 @endforeach
             </ul>

@@ -9,14 +9,14 @@ class AuthTest extends TestCase
 {
     public function test_user_can_view_login_page(): void
     {
-        $response = $this->get('/login');
+        $response = $this->get('/fa/login');
         $response->assertStatus(200);
         $response->assertSee('ورود به حساب کاربری');
     }
 
     public function test_user_can_view_register_page(): void
     {
-        $response = $this->get('/register');
+        $response = $this->get('/fa/register');
         $response->assertStatus(200);
         $response->assertSee('ثبت‌نام پژوهشگر');
     }
@@ -32,7 +32,7 @@ class AuthTest extends TestCase
             'affiliation' => 'دانشگاه فردوسی مشهد',
         ]);
 
-        $response->assertRedirect('/');
+        $response->assertRedirect('/fa');
         $this->assertAuthenticated();
 
         $user = User::where('email', $email)->first();
@@ -56,11 +56,11 @@ class AuthTest extends TestCase
             'password' => 'secret1234',
         ]);
 
-        $response->assertRedirect('/');
+        $response->assertRedirect('/fa');
         $this->assertAuthenticatedAs($user);
 
         $logoutResponse = $this->post('/logout');
-        $logoutResponse->assertRedirect('/');
+        $logoutResponse->assertRedirect('/fa');
         $this->assertGuest();
     }
 }

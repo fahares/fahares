@@ -196,8 +196,8 @@ class SearchFiltersTest extends TestCase
         // Removing a chip keeps the rest, and the old tab of all people opens the one it meant
         $this->get(route('search', ['type' => 'scribes', 'century' => 11, 'copy_city' => 'اصفهان']))
             ->assertSee(e(route('search', ['type' => 'scribes', 'copy_city' => 'اصفهان'])), false);
-        $this->get('/search?type=people&q=' . urlencode('مؤلف') . '&century=11')->assertRedirect(route('search', ['type' => 'authors', 'q' => 'مؤلف', 'century' => 11]));
-        $this->get('/search?type=people&role=scribe&century=11')->assertStatus(301)->assertRedirect(route('search', ['type' => 'scribes']));
+        $this->get('/fa/search?type=people&q=' . urlencode('مؤلف') . '&century=11')->assertRedirect(route('search', ['type' => 'authors', 'q' => 'مؤلف', 'century' => 11]));
+        $this->get('/fa/search?type=people&role=scribe&century=11')->assertStatus(301)->assertRedirect(route('search', ['type' => 'scribes']));
     }
 
     public function test_record_pages_open_their_lists_in_the_search_with_every_author_and_scribe(): void

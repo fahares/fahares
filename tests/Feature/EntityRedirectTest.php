@@ -52,7 +52,7 @@ class EntityRedirectTest extends TestCase
         $this->assertNull(Person::find($source->id));
 
         // Visit deleted source URL as guest
-        $response = $this->get("/people/{$source->id}");
+        $response = $this->get("/fa/people/{$source->id}");
         $response->assertStatus(301);
         $response->assertRedirect(route('people.show', $target->getRouteKey()));
     }
@@ -80,7 +80,7 @@ class EntityRedirectTest extends TestCase
         $this->assertNull(Subject::find($source->id));
 
         // Visit deleted source URL as guest
-        $response = $this->get("/subjects/{$source->id}");
+        $response = $this->get("/fa/subjects/{$source->id}");
         $response->assertStatus(301);
         $response->assertRedirect(route('subjects.show', $target->getRouteKey()));
     }
@@ -124,12 +124,12 @@ class EntityRedirectTest extends TestCase
         ]);
 
         // Direct request to A should redirect straight to C
-        $responseA = $this->get("/people/{$personA->id}");
+        $responseA = $this->get("/fa/people/{$personA->id}");
         $responseA->assertStatus(301);
         $responseA->assertRedirect(route('people.show', $personC->getRouteKey()));
 
         // Direct request to B should also redirect straight to C
-        $responseB = $this->get("/people/{$personB->id}");
+        $responseB = $this->get("/fa/people/{$personB->id}");
         $responseB->assertStatus(301);
         $responseB->assertRedirect(route('people.show', $personC->getRouteKey()));
     }
@@ -158,7 +158,7 @@ class EntityRedirectTest extends TestCase
             'target_id' => $target->id,
         ]);
 
-        $this->get("/people/{$source->id}")->assertStatus(301);
+        $this->get("/fa/people/{$source->id}")->assertStatus(301);
 
         // 2. Find merge log and rollback
         $log = AuditLog::where('auditable_type', Person::class)
@@ -173,7 +173,7 @@ class EntityRedirectTest extends TestCase
         $this->assertNotNull(Person::find($source->id));
         $this->assertNull(EntityRedirect::where('entity_type', 'people')->where('source_id', $source->id)->first());
 
-        $restoredResponse = $this->get("/people/{$source->id}");
+        $restoredResponse = $this->get("/fa/people/{$source->id}");
         // Follow redirect to canonical slug
         $restoredResponse->assertRedirect(route('people.show', $source->getRouteKey()));
         $followResponse = $this->get(route('people.show', $source->getRouteKey()));

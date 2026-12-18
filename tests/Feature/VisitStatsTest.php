@@ -306,7 +306,7 @@ class VisitStatsTest extends TestCase
         $work = Work::create(['primary_title' => 'اثر زبان بازدید', 'clean_title' => 'اثر زبان بازدید', 'slug' => 'visit-lang-' . uniqid(), 'volume_number' => 1, 'page_start' => 10]);
         $key = rawurlencode($work->getRouteKey());
 
-        $this->visit('/works/' . $key)->assertOk();
+        $this->visit('/fa/works/' . $key)->assertOk();
         $arabic = $this->visit('/ar/works/' . $key, ['Accept-Language' => 'ar'])->assertOk();
         $this->assertNotNull($this->tag($arabic), 'an Arabic page carries its tag');
         $this->assertSame(2, PageViews::flush(true));

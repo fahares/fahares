@@ -133,7 +133,10 @@ class SitemapController extends Controller
     /** Part of the cache keys: empty while the site has one language, so its sitemaps are what they were */
     protected function languagesKey(): string
     {
-        return ($others = $this->otherLanguages()) ? '_' . implode('-', $others) : '';
+        // …and the default language's own prefix (step 14.719), so no sitemap of the addresses without it is served
+        $own = Locales::prefix(config('locales.default'));
+
+        return ($own !== null ? '_' . $own : '') . (($others = $this->otherLanguages()) ? '_' . implode('-', $others) : '');
     }
 
     /** The language (languages.name) whose works a language indexes, if it has such a rule */
@@ -161,7 +164,7 @@ class SitemapController extends Controller
 
     /**
      * The copies of a page for a sitemap entry: hreflang => address of each language in $codes, with x-default for
-     * the default one; empty unless there are two.
+     * the language of the bare address (Locales::root), or else the default one; empty unless there are two.
      */
     protected function alternates(array $codes, callable $address): array
     {
@@ -172,8 +175,9 @@ class SitemapController extends Controller
         foreach ($codes as $code) {
             $links[Locales::get($code)['hreflang']] = $address($code);
         }
-        if (in_array(config('locales.default'), $codes, true)) {
-            $links['x-default'] = $address(config('locales.default'));
+        $root = in_array(Locales::root(), $codes, true) ? Locales::root() : config('locales.default');
+        if (in_array($root, $codes, true)) {
+            $links['x-default'] = $address($root);
         }
 
         return $links;
@@ -412,7 +416,7 @@ class SitemapController extends Controller
         foreach ($subjects as $s) {
             $slug = Str::slug($s->name ?? '', '-', null) ?: 'subject';
             $urls[] = [
-                'loc' => url("/subjects/{$s->id}-{$slug}"),
+                'loc' => $this->localized(config('locales.default'), "/subjects/{$s->id}-{$slug}"),
                 'lastmod' => $s->updated_at ? Carbon::parse($s->updated_at)->toIso8601String() : $defaultDate,
                 'changefreq' => 'monthly',
                 'priority' => '0.7',
@@ -560,7 +564,7 @@ class SitemapController extends Controller
             $routeKey = "{$row->id}-{$slug}";
 
             $urls[] = [
-                'loc' => url("/manuscripts/{$routeKey}"),
+                'loc' => $this->localized(config('locales.default'), "/manuscripts/{$routeKey}"),
                 'lastmod' => $row->updated_at ? Carbon::parse($row->updated_at)->toIso8601String() : $defaultDate,
                 'changefreq' => 'monthly',
                 'priority' => '0.7',
@@ -599,7 +603,7 @@ class SitemapController extends Controller
             $routeKey = "{$row->id}-{$slug}";
 
             $urls[] = [
-                'loc' => url("/people/{$routeKey}"),
+                'loc' => $this->localized(config('locales.default'), "/people/{$routeKey}"),
                 'lastmod' => $row->updated_at ? Carbon::parse($row->updated_at)->toIso8601String() : $defaultDate,
                 'changefreq' => 'monthly',
                 'priority' => '0.6',
@@ -638,7 +642,7 @@ class SitemapController extends Controller
             $routeKey = "{$row->id}-{$slug}";
 
             $urls[] = [
-                'loc' => url("/libraries/{$routeKey}"),
+                'loc' => $this->localized(config('locales.default'), "/libraries/{$routeKey}"),
                 'lastmod' => $row->updated_at ? Carbon::parse($row->updated_at)->toIso8601String() : $defaultDate,
                 'changefreq' => 'monthly',
                 'priority' => '0.6',

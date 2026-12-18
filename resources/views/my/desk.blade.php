@@ -18,7 +18,7 @@
 @endphp
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
      x-data="{
-        csrf: @js(csrf_token()), fmt(n) { return Number(n).toLocaleString(@js($jsLocale)) }, base: @js(url('/my/desk/bookmarks')),
+        csrf: @js(csrf_token()), fmt(n) { return Number(n).toLocaleString(@js($jsLocale)) }, base: @js(\App\Support\Locales::to('/my/desk/bookmarks')),
         async request(url, method, body) {
             const res = await fetch(url, { method, headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': this.csrf }, body: body ? JSON.stringify(body) : null });
             if (! res.ok) { alert('{{ __('ذخیره نشد؛ دوباره بکوشید.') }}'); throw new Error(res.status); }

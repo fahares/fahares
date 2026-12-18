@@ -9,9 +9,10 @@ use Illuminate\Routing\Router;
 use Illuminate\Support\Str;
 
 /**
- * The languages of the public site (config/locales.php, backlog item 138). The default language keeps the addresses
- * the site always had; every other language has a copy of each public route under its prefix, made here from the
- * routes of routes/web.php, so a route added there is in every language at once.
+ * The languages of the public site (config/locales.php, backlog item 138). Every language with a prefix has a copy
+ * of each public route under it, made here from the routes of routes/web.php, so a route added there is in every
+ * language at once. Since step 14.719 the default language has a prefix too (/fa), and the routes of routes/web.php
+ * themselves are only the old addresses, which move on to it.
  */
 class Locales
 {
@@ -32,6 +33,26 @@ class Locales
     public static function prefix(?string $code = null): ?string
     {
         return self::get($code)['prefix'] ?? null;
+    }
+
+    /**
+     * The language of the bare home address for a visitor whose language is not known, and the «x-default» of the
+     * hreflang groups (config locales.root, step 14.719): the default language while that one is not public.
+     */
+    public static function root(): string
+    {
+        $code = (string) config('locales.root');
+
+        return in_array($code, self::publicCodes(), true) ? $code : config('locales.default');
+    }
+
+    /**
+     * Is this the address a page had before the default language got a prefix (/works/12, now /fa/works/12)? Such a
+     * GET moves on to the prefixed one (SetLocale); a form posted to it is still answered, in the default language.
+     */
+    public static function isBare(?Route $route): bool
+    {
+        return $route !== null && self::prefix(config('locales.default')) !== null && self::localizable($route);
     }
 
     public static function isPublic(?string $code = null): bool
@@ -140,6 +161,17 @@ class Locales
         }
 
         return $path;
+    }
+
+    /**
+     * The address of a path of the site in the page's language (/my/desk/notes is /fa/my/desk/notes), for an address a
+     * script adds an id to and so cannot take from route().
+     */
+    public static function to(string $path): string
+    {
+        $prefix = self::prefix();
+
+        return url(($prefix !== null ? '/' . $prefix : '') . '/' . ltrim($path, '/'));
     }
 
     /** The address of a named route in another language, e.g. for a language switch, hreflang or a sitemap */

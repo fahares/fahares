@@ -25,7 +25,7 @@ class ErrorPagesTest extends TestCase
 
     public function test_a_missing_record_shows_the_designed_404(): void
     {
-        $this->get('/manuscripts/999999999')
+        $this->get('/fa/manuscripts/999999999')
             ->assertNotFound()
             ->assertSee('این صفحه پیدا نشد');
     }

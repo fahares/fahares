@@ -23,7 +23,7 @@ class ContactPageTest extends TestCase
 
     public function test_the_page_shows_every_channel_and_is_linked_from_the_footer()
     {
-        $this->get('/contact')->assertOk()
+        $this->get('/fa/contact')->assertOk()
             ->assertSee('<h1', false)
             ->assertSee('تماس با ما')
             ->assertSee('mailto:info@fahares.net', false)
@@ -38,10 +38,10 @@ class ContactPageTest extends TestCase
             ->assertSee(route('contact.store'), false);
 
         // Only the Iranian number has Eitaa
-        $this->assertSame(1, substr_count($this->get('/contact')->getContent(), 'eitaa.com/'));
+        $this->assertSame(1, substr_count($this->get('/fa/contact')->getContent(), 'eitaa.com/'));
 
         // The footer link (in the layout of every page)
-        $this->get('/contact')->assertSee('<li><a href="' . route('contact') . '"', false);
+        $this->get('/fa/contact')->assertSee('<li><a href="' . route('contact') . '"', false);
     }
 
     public function test_a_guest_message_reaches_the_feedback_queue_and_asks_for_an_answer_by_email()
@@ -95,7 +95,7 @@ class ContactPageTest extends TestCase
         Notification::fake();
         $user = User::create(['name' => 'کاربر تماس', 'email' => 'contact-user-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'user']);
 
-        $this->actingAs($user)->get('/contact')->assertOk()->assertDontSee('name="email"', false);
+        $this->actingAs($user)->get('/fa/contact')->assertOk()->assertDontSee('name="email"', false);
         $this->actingAs($user)->post('/contact', ['message' => 'پیامی از کاربر واردشده برای گروه.', 'started' => encrypt(now()->subMinute()->timestamp)])
             ->assertRedirect(route('contact'));
 
@@ -105,6 +105,6 @@ class ContactPageTest extends TestCase
 
         // «contact» belongs to this page only
         $this->postJson('/feedback', ['category' => 'contact', 'message' => 'از راه پنجرۀ بازخورد'])->assertStatus(422);
-        $this->get('/contact')->assertSee('value="bug"', false)->assertDontSee('value="contact"', false);
+        $this->get('/fa/contact')->assertSee('value="bug"', false)->assertDontSee('value="contact"', false);
     }
 }

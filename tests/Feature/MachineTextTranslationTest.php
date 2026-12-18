@@ -87,7 +87,7 @@ class MachineTextTranslationTest extends TestCase
         $this->assertGreaterThan(0, substr_count($page->getContent(), 'rubric'));
 
         // the Persian page never shows it
-        $this->get('/manuscripts/' . $key)->assertOk()->assertSee(self::RESIDUAL . ' ؛ ' . self::RESIDUAL_2)
+        $this->get('/fa/manuscripts/' . $key)->assertOk()->assertSee(self::RESIDUAL . ' ؛ ' . self::RESIDUAL_2)
             ->assertDontSee('فائدة أولى في الطب.')->assertDontSee('data-translation', false);
     }
 
@@ -170,6 +170,6 @@ class MachineTextTranslationTest extends TestCase
             ->assertSee(self::NOTE_2)->assertSee('Bound in leather.')->assertDontSee('مجلّد بالجلد.');
         $this->assertSame(1, substr_count($page->getContent(), 'data-translation-source'));
 
-        $this->get('/manuscripts/' . $key)->assertOk()->assertSee(self::NOTE)->assertDontSee('نسخة حسنة الخط.')->assertDontSee('data-translation', false);
+        $this->get('/fa/manuscripts/' . $key)->assertOk()->assertSee(self::NOTE)->assertDontSee('نسخة حسنة الخط.')->assertDontSee('data-translation', false);
     }
 }

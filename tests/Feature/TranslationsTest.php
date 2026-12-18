@@ -190,7 +190,7 @@ class TranslationsTest extends TestCase
             'volume_number' => 1, 'page_start' => 1, 'composition_year_hijri' => 770, 'incipit_text' => 'الحمد لله']);
         $key = rawurlencode($work->getRouteKey());
 
-        $fa = $this->get('/works/' . $key)->assertOk();
+        $fa = $this->get('/fa/works/' . $key)->assertOk();
         $fa->assertSee('شناسنامۀ اثر')->assertSee('تاریخ تألیف')->assertSee('فهرست نسخه‌ها')->assertSee('هیچ نسخه‌ای برای این اثر ثبت نشده است.');
         $fa->assertDontSee('بطاقة الأثر')->assertDontSee('تاريخ التأليف');
 
@@ -212,7 +212,7 @@ class TranslationsTest extends TestCase
             'shelfmark' => '1234', 'copy_date_text' => '1100', 'copy_date_year' => 1100, 'scribe_name' => 'محمد بن علی', 'folio_count' => 120]);
         $key = rawurlencode($manuscript->getRouteKey());
 
-        $fa = $this->get('/manuscripts/' . $key)->assertOk();
+        $fa = $this->get('/fa/manuscripts/' . $key)->assertOk();
         $fa->assertSee('شناسنامۀ نسخۀ خطی')->assertSee('تاریخ کتابت')->assertDontSee('بطاقة النسخة الخطية');
 
         $ar = $this->get('/ar/manuscripts/' . $key)->assertOk();
@@ -226,12 +226,12 @@ class TranslationsTest extends TestCase
     {
         config(['locales.supported.ar.status' => 'public']);
 
-        $this->get('/search')->assertOk()->assertSee('دامنۀ جست‌وجو')->assertDontSee('نطاق البحث');
+        $this->get('/fa/search')->assertOk()->assertSee('دامنۀ جست‌وجو')->assertDontSee('نطاق البحث');
         $this->get('/ar/search')->assertOk()->assertSee('نطاق البحث')->assertDontSee('دامنۀ جست‌وجو');
 
         $this->get('/ar')->assertOk()->assertSee('مثال:')->assertDontSee('نمونه:');
 
-        $this->get('/libraries')->assertOk()->assertSee('نام کتابخانه یا مرکز')->assertDontSee('اسم المكتبة أو المركز');
+        $this->get('/fa/libraries')->assertOk()->assertSee('نام کتابخانه یا مرکز')->assertDontSee('اسم المكتبة أو المركز');
         $this->get('/ar/libraries')->assertOk()->assertSee('اسم المكتبة أو المركز')->assertDontSee('نام کتابخانه یا مرکز');
     }
 
@@ -243,7 +243,7 @@ class TranslationsTest extends TestCase
         $this->get('/ar/libraries')->assertOk()
             ->assertSee('&family=Noto+Sans+Arabic:wght@300..900&family=Vazirmatn', false)
             ->assertSee('style="--font-sans: \'Noto Sans Arabic\', \'Vazirmatn\'', false);
-        $this->get('/libraries')->assertOk()->assertDontSee('Noto+Sans+Arabic', false)->assertDontSee('--font-sans:', false)
+        $this->get('/fa/libraries')->assertOk()->assertDontSee('Noto+Sans+Arabic', false)->assertDontSee('--font-sans:', false)
             ->assertSee('family=Noto+Naskh+Arabic:wght@500;700&family=Vazirmatn', false);
     }
 
@@ -267,7 +267,7 @@ class TranslationsTest extends TestCase
         $work = \App\Models\Work::create(['primary_title' => 'اثر آزمون زبان داده', 'clean_title' => 'اثر آزمون زبان داده', 'slug' => 'dl-' . uniqid(),
             'volume_number' => 1, 'page_start' => 1, 'description' => 'رساله‌ای است در آداب کتابت.']);
         $key = rawurlencode($work->getRouteKey());
-        $this->get('/works/' . $key)->assertOk()->assertSee('رساله‌ای است در آداب کتابت.')
+        $this->get('/fa/works/' . $key)->assertOk()->assertSee('رساله‌ای است در آداب کتابت.')
             ->assertDontSee('data-text-language', false)->assertDontSee('max-w-[72ch]" lang=', false);
         $this->get('/ar/works/' . $key)->assertOk()->assertSee('max-w-[72ch]" lang="fa">', false)
             ->assertSee('data-text-language>النص بالفارسية</span>', false);
@@ -278,7 +278,7 @@ class TranslationsTest extends TestCase
         $work->sourceEntries()->create(['source_id' => $source->id, 'role' => 'entry', 'origin' => 'catalogue']);
         $this->assertSame('ar', $work->fresh()->sources()->language());
         $this->get('/ar/works/' . $key)->assertOk()->assertDontSee('data-text-language', false)->assertDontSee('max-w-[72ch]" lang=', false);
-        $this->get('/works/' . $key)->assertOk()->assertSee('max-w-[72ch]" lang="ar">', false)->assertDontSee('data-text-language', false);
+        $this->get('/fa/works/' . $key)->assertOk()->assertSee('max-w-[72ch]" lang="ar">', false)->assertDontSee('data-text-language', false);
     }
 
     /** Step 14.622: the scripts get their text and digits in the page's language; the Persian page gets no table */
@@ -292,7 +292,7 @@ class TranslationsTest extends TestCase
         $this->assertSame('ar-EG', \App\Support\JsStrings::locale('ar'));
         $this->assertNull(\App\Support\JsStrings::table());
 
-        $this->get('/libraries')->assertOk()->assertDontSee('faharesI18n', false);
+        $this->get('/fa/libraries')->assertOk()->assertDontSee('faharesI18n', false);
         $page = $this->get('/ar/libraries')->assertOk()->assertSee('window.faharesI18n = {"locale":"ar-EG","t":{', false);
         $page->assertSee(json_encode('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.', JSON_UNESCAPED_UNICODE) . ':', false);
     }
@@ -305,7 +305,7 @@ class TranslationsTest extends TestCase
             '/subjects' => ['موضوعات و شاخه‌های دانش', 'الموضوعات وفروع العلم'], '/catalogers' => ['فهرست‌نگاران و کتاب‌شناسان', 'المفهرِسون والببليوغرافيون'],
             '/posts' => ['جریده', 'الجريدة']];
         foreach ($pages as $path => [$persian, $arabic]) {
-            $this->get($path)->assertOk()->assertSee('>' . $persian . '</h1>', false)->assertDontSee('>' . $arabic . '</h1>', false);
+            $this->get('/fa' . $path)->assertOk()->assertSee('>' . $persian . '</h1>', false)->assertDontSee('>' . $arabic . '</h1>', false);
             $this->get('/ar' . $path)->assertOk()->assertSee('>' . $arabic . '</h1>', false)->assertDontSee('>' . $persian . '</h1>', false);
         }
     }

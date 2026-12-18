@@ -46,7 +46,7 @@ class IstanbulSourcesTest extends TestCase
             ->assertSee('کشف الظنون، ج ۱، ستون ۵۰۰', false)
             ->assertSee('صلاح الدين خليل بن كيكلدى', false)
             ->assertSee($tie->sourceItem->url(), false);
-        $this->get('/sources/kashf/1/500-1')->assertOk()->assertSee('تنقيح الفهوم', false)->assertSee('ج ۱، ستون ۵۰۰', false);
+        $this->get('/fa/sources/kashf/1/500-1')->assertOk()->assertSee('تنقيح الفهوم', false)->assertSee('ج ۱، ستون ۵۰۰', false);
     }
 
     public function test_a_model_decision_stands_only_with_its_evidence_in_the_entry()

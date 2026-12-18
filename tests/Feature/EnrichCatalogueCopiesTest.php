@@ -136,7 +136,7 @@ class EnrichCatalogueCopiesTest extends TestCase
         ], ['images' => 'https://w3id.org/vhmml/readingRoom/view/77'])]);
         $this->enrich()->expectsOutputToContain('images: 1')->assertExitCode(0);
 
-        $page = $this->followingRedirects()->get('/manuscripts/' . $id)->assertOk()->getContent();
+        $page = $this->followingRedirects()->get('/fa/manuscripts/' . $id)->assertOk()->getContent();
         // its own digits, not the page's
         $this->assertStringContainsString('<span class="text-ink whitespace-pre-line" lang="en" dir="ltr">Former Owner: Hammer-Purgstall, 1774-1856', $page);
         $this->assertStringContainsString('<span class="text-ink whitespace-pre-line">مهر دارد', $page);
@@ -145,7 +145,7 @@ class EnrichCatalogueCopiesTest extends TestCase
 
         $this->enrich(['--undo' => true])->assertExitCode(0);
         $this->assertArrayNotHasKey('images', Manuscript::find($id)->metadata['vhmml']);
-        $this->assertStringNotContainsString('data-online-images', $this->followingRedirects()->get('/manuscripts/' . $id)->getContent());
+        $this->assertStringNotContainsString('data-online-images', $this->followingRedirects()->get('/fa/manuscripts/' . $id)->getContent());
     }
 
     public function test_a_web_address_and_a_printed_page_the_site_holds_are_links()
@@ -168,7 +168,7 @@ class EnrichCatalogueCopiesTest extends TestCase
             ])]);
             $this->enrich()->assertExitCode(0);
 
-            $html = $this->followingRedirects()->get('/manuscripts/' . $id)->assertOk()->getContent();
+            $html = $this->followingRedirects()->get('/fa/manuscripts/' . $id)->assertOk()->getContent();
             $this->assertStringContainsString('<a href="' . route('source-pages.show', ['dharia', 13, 339]) . '" class="text-cinnabar hover:underline">الذریعه ۱۳/۳۳۹</a>', $html);
             $this->assertStringContainsString('<span class="text-ink whitespace-pre-line">الذریعه ۱۳/۹۹۹۹', $html);
             $this->assertStringContainsString('Bibliography: ÖNB Katalog: <a href="http://data.onb.ac.at/rec/AC1" target="_blank" rel="noopener nofollow"', $html);

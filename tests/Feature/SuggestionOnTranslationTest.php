@@ -91,7 +91,7 @@ class SuggestionOnTranslationTest extends TestCase
         $key = rawurlencode($work->getRouteKey());
 
         $this->assertSame('رسالة في آداب الكتابة.', $this->deskConfig('/ar/works/' . $key)['fields']['description']['prefill']);
-        $this->assertSame(self::TEXT, $this->deskConfig('/works/' . $key)['fields']['description']['prefill']);
+        $this->assertSame(self::TEXT, $this->deskConfig('/fa/works/' . $key)['fields']['description']['prefill']);
     }
 
     public function test_an_arabic_correction_approved_for_itself_changes_the_translation_alone(): void
