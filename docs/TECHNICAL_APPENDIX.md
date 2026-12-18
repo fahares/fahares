@@ -19224,3 +19224,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا:** `merge-shelfmark-twins --data=… --backup=… --apply` در یک `prod-run` با فایل‌های فرستاده با `tar`؛ پیدا کردن نسخه با کتابخانه، اثر و شماره است، پس جایی که دو نسخۀ یک اثر یک شماره دارند «not found» می‌دهد. #۱۰۶۷۸ با شناسه و `Manuscript::save()` اصلاح شد (لاگ ممیزی ۲۷۶۰۷۲، `corpus_fix` «step 14.716 shelfmark holder»).
 - **صف پنل:** ۵۳ ردیف `manuscript_reviews` نوع `fankha_shelfmark` به `fixed` رفت، با `decision` به قالب پنل (`reading`، `as`، `written`) و `step` و `audit_log`. پشتیبان: `step14_716_reviews_before.json`.
 - **پشتیبان‌ها:** `step14_716_shelfmarks_before.json` (۵۳ ردیف شماره و کلیدها)، `step14_716_merge_shelfmark_twins_backup.json` (پشتیبان دستور، برای `--revert`)، `step14_716_copy10678_before.txt`.
+### گام ۱۴.۷۱۸: `ReviewedDriftCommand` و لاگ `merge`
+
+- پرسش لاگ‌ها اکنون `merge` با `user_id` را هم می‌خواند و به ترتیب `id` پیش می‌رود. چنین لاگی همۀ انتظارهای پیشین آن رکورد را پاک می‌کند (`unset($expected[$auditable_id])`)، و تأییدهای پس از آن دوباره انتظار می‌سازند. ادغامی که `rollback_merge` با `rolled_back_log_id` آن آمده باشد کنار می‌ماند (فهرست بازگرداندنی‌ها اکنون `rollback_merge` را هم دارد).
+- نمونه: اثر 25904، تأیید `alternative_titles=null` (لاگ 274997، ۲۵ آذر)، سپس ادغام 15900 به دست کاربر ۲ (لاگ 275114، ۲۶ آذر) که «تعلیم خط» را به نام‌های دیگر افزود.
+- **آزمون:** `test_a_reviewers_later_merge_stands_over_earlier_corrections`: ادغام بازبین هشدار را برمی‌دارد؛ ادغام بی‌کاربر و ادغام بازگردانده هشدار را نگه می‌دارند.
