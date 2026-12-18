@@ -19217,3 +19217,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`resources/views/errors/`:** `layout` (از `layouts.app`؛ `robots` برابر `noindex, follow`؛ بخش‌های `heading`، `message`، `search`، `actions`، `footnote`) برای `404`، `403`، `419`، `429` و `4xx`. نشانی‌ای که به هیچ مسیری نخورد میان‌افزار `SetLocale` را نمی‌گذراند، پس `layout` زبان را از پیشوند نشانی (`Locales::publicCodes()` و `prefix()`) می‌گیرد.
 - **`plain`** برای `500` و `5xx`: HTML مستقل با CSS درون‌خطی (رنگ‌های `app.css`، مانند `docker/down/index.html`)، بی `@vite` و بی پرس‌وجوی پایگاه داده، چون همین‌ها ممکن است علت خطا باشند. `503` (حالت `artisan down`) خروجی `DatabaseUnavailable::page()` است.
 - **آزمون:** `ErrorPagesTest` (نشانی ناموجود، رکورد ناموجود، و نبود `/build/` در صفحۀ ۵۰۰). کلیدهای تازه در `lang/ar.json`.
+
+### گام ۱۴.۷۱۸: `ReviewedDriftCommand` و لاگ `merge`
+
+- پرسش لاگ‌ها اکنون `merge` با `user_id` را هم می‌خواند و به ترتیب `id` پیش می‌رود. چنین لاگی همۀ انتظارهای پیشین آن رکورد را پاک می‌کند (`unset($expected[$auditable_id])`)، و تأییدهای پس از آن دوباره انتظار می‌سازند. ادغامی که `rollback_merge` با `rolled_back_log_id` آن آمده باشد کنار می‌ماند (فهرست بازگرداندنی‌ها اکنون `rollback_merge` را هم دارد).
+- نمونه: اثر 25904، تأیید `alternative_titles=null` (لاگ 274997، ۲۵ آذر)، سپس ادغام 15900 به دست کاربر ۲ (لاگ 275114، ۲۶ آذر) که «تعلیم خط» را به نام‌های دیگر افزود.
+- **آزمون:** `test_a_reviewers_later_merge_stands_over_earlier_corrections`: ادغام بازبین هشدار را برمی‌دارد؛ ادغام بی‌کاربر و ادغام بازگردانده هشدار را نگه می‌دارند.

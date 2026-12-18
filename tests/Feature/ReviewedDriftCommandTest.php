@@ -57,4 +57,31 @@ class ReviewedDriftCommandTest extends TestCase
             ->assertFailed();
         $this->artisan('fahares:reviewed-drift --type=manuscript')->assertSuccessful();
     }
+
+    /** A reviewer's later merge into the record stands over the corrections before it; a batch merge or a merge rolled back does not (step 14.718) */
+    public function test_a_reviewers_later_merge_stands_over_earlier_corrections(): void
+    {
+        $reviewer = User::factory()->create()->id;
+        $merged = $this->work('اثر آزمایشی ادغام بازبین');
+        $batch = $this->work('اثر آزمایشی ادغام دسته‌ای');
+        $rolled = $this->work('اثر آزمایشی ادغام برگشته');
+        foreach ([$merged, $batch, $rolled] as $w) {
+            $this->verify(Work::class, $w->id, ['alternative_titles' => null, 'direct_edit' => true], $reviewer);
+            DB::table('works')->where('id', $w->id)->update(['alternative_titles' => json_encode([['title' => 'تعلیم خط']])]);
+        }
+        $merge = fn (Work $w, ?int $user) => AuditLog::create(['user_id' => $user, 'auditable_type' => Work::class, 'auditable_id' => $w->id, 'action' => 'merge',
+            'old_values' => ['source_id' => 1], 'new_values' => ['target_id' => $w->id]]);
+        $merge($merged, $reviewer);
+        $merge($batch, null);
+        $log = $merge($rolled, $reviewer);
+        AuditLog::create(['user_id' => $reviewer, 'auditable_type' => Work::class, 'auditable_id' => $rolled->id, 'action' => 'rollback_merge',
+            'old_values' => ['rolled_back_log_id' => $log->id], 'new_values' => ['restored_id' => 1]]);
+
+        $this->artisan('fahares:reviewed-drift --type=work')
+            ->expectsOutputToContain('2 reviewed value(s) differ')
+            ->doesntExpectOutputToContain('| ' . $merged->id . ' ')
+            ->expectsOutputToContain('| ' . $batch->id . ' ')
+            ->expectsOutputToContain('| ' . $rolled->id . ' ')
+            ->assertFailed();
+    }
 }

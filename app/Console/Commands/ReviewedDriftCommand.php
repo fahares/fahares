@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\DB;
  * The reviewed corrections whose value is no longer in the record (step 14.679). A reviewed correction is a «verify»
  * or «update» log of a copy, work or person written by a reviewer, or carrying an approved suggestion, a direct edit,
  * a review answer or a person's renaming followed to their works; its last value of each column is compared with the
- * column as it is now. A correction later rolled back is left out.
+ * column as it is now. A correction later rolled back is left out. A merge into the record made later by a signed-in
+ * reviewer stands over the corrections before it (step 14.718): the reviewer chose the merged record's values
+ * (work 25904 took the merged work's title as another title after its other titles were reviewed empty).
  *
  * A batch command can undo a correction without a word: ProtectedColumns guards only the commands that ask it, and a
  * command that writes with DB::table may leave no log at all (fahares:fill-death-years gave person 6637 back the
@@ -65,17 +67,25 @@ class ReviewedDriftCommand extends Command
     {
         $table = (new $class)->getTable();
         $columns = array_flip(array_diff(DB::getSchemaBuilder()->getColumnListing($table), self::SKIP));
-        $rolledBack = AuditLog::where('auditable_type', $class)->where('action', 'rollback_verify')->pluck('old_values')
+        $rolledBack = AuditLog::where('auditable_type', $class)->whereIn('action', ['rollback_verify', 'rollback_merge'])->pluck('old_values')
             ->map(fn ($old) => $old['rolled_back_log_id'] ?? null)->filter()->flip();
 
         /** @var array<int, array<string, array{value: mixed, log: int, suggestion: ?int}>> $expected */
         $expected = [];
-        AuditLog::where('auditable_type', $class)->whereIn('action', ['verify', 'update'])
+        AuditLog::where('auditable_type', $class)
             // the reviewed logs only, in the query: the batch commands' logs are many
-            ->where(fn ($q) => $q->whereNotNull('user_id')
-                ->orWhereRaw("JSON_CONTAINS_PATH(new_values, 'one', '$." . implode("', '$.", ProtectedColumns::REVIEWED_KEYS) . "')"))
-            ->select(['id', 'user_id', 'auditable_id', 'new_values'])->orderBy('id')
+            ->where(fn ($q) => $q->where(fn ($q) => $q->whereIn('action', ['verify', 'update', 'merge'])->whereNotNull('user_id'))
+                ->orWhereIn('action', ['verify', 'update'])->whereRaw("JSON_CONTAINS_PATH(new_values, 'one', '$." . implode("', '$.", ProtectedColumns::REVIEWED_KEYS) . "')"))
+            ->select(['id', 'user_id', 'auditable_id', 'action', 'new_values'])->orderBy('id')
             ->each(function (AuditLog $log) use (&$expected, $columns, $rolledBack) {
+                if ($log->action === 'merge') {
+                    if (isset($rolledBack[$log->id])) {
+                        return;
+                    }
+                    unset($expected[$log->auditable_id]);
+
+                    return;
+                }
                 $new = $log->new_values;
                 if (! is_array($new) || isset($rolledBack[$log->id])) {
                     return;
