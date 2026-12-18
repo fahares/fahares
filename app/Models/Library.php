@@ -24,6 +24,22 @@ class Library extends Model
         static::deleted(fn () => \App\Support\DirectAnswer::forgetLibraries());
     }
 
+    /**
+     * Where the library is, in the page's language (step 14.727): the city, and the country when it is not Iran
+     * («نجف، عراق», «قم»). A library with no city shows its country, whichever it is, and one with neither shows
+     * nothing: the place is never guessed.
+     */
+    public function getPlaceLabelAttribute(): string
+    {
+        $city = trim((string) $this->city);
+        $country = trim((string) $this->country);
+
+        return implode(__('، '), array_filter([
+            \App\Support\Vocab::term($city),
+            $country !== '' && ($country !== 'ایران' || $city === '') ? \App\Support\Vocab::term($country) : null,
+        ]));
+    }
+
     protected function casts(): array
     {
         return [

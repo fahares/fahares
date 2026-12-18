@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', __('موضوعات و شاخه‌های دانشی نسخ خطی | فهارس'))
-@section('meta_description', __('درختواره جامع موضوعات و رده‌بندی‌های دانشی متون و نسخه‌های کهن خطی ایران و جهان اسلام، شامل بیش از :count اثر.', ['count' => \App\Support\Num::approx(\App\Support\SiteStats::all()['works'])]))
+@section('meta_description', __('درختواره جامع موضوعات و رده‌بندی‌های دانشی متون و نسخه‌های کهن خطی، شامل بیش از :count اثر.', ['count' => \App\Support\Num::approx(\App\Support\SiteStats::all()['works'])]))
 
 @section('content')
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6" 
