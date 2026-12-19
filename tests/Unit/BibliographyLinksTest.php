@@ -597,4 +597,19 @@ class BibliographyLinksTest extends TestCase
         // vol. 3 (medicine, step 14.549): «كتاب الحيوان», German III 350, Arabic 554
         $this->assertSame([['sezgin', 3, 554]], $viewer('سزگین 350/3'));
     }
+
+    public function test_danishnama_citations_open_its_scanned_volumes_and_still_read_the_others()
+    {
+        // step 14.765: vol. 1 (Central Asia, pp. 1-1042) and vol. 4 part 1 (pp. 1-921) have page images
+        $segments = fn (string $entry) => array_values(array_filter(BibliographyLinks::segments($entry), fn ($s) => isset($s['cite'])));
+        $viewer = fn (string $entry) => array_map(fn ($s) => isset($s['viewer']) ? [$s['viewer']['catalog'], $s['viewer']['volume'], $s['viewer']['page']] : null, $segments($entry));
+
+        $this->assertSame([['dabf', 1, 55]], $viewer('دانشنامه ادب فارسی آسیای مرکزی 55/1'));
+        $this->assertSame([['dabf', 4, 901]], $viewer('دانشنامه ادب فارسی 901/4'));
+        $this->assertSame([['dabf', 1, 539]], $viewer('دانشنامه ادب فارسی، ج1، ص539'));
+        // a page past the scan, and a volume with no images: read as citations, not linked to an image
+        $this->assertSame([null], $viewer('دانشنامه ادب فارسی 1739/4'));
+        $this->assertSame(['source' => 'dabf', 'volume' => 4, 'page' => 1739], $segments('دانشنامه ادب فارسی 1739/4')[0]['cite']);
+        $this->assertSame([null], $viewer('دانشنامه ادب فارسی 120/2'));
+    }
 }

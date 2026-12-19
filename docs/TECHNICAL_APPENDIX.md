@@ -19572,6 +19572,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - هر دو بی لایۀ متن‌اند. folio ده صفحۀ ارجاع‌شده خوانده شد: ج ۱ ص ۲۵۵، ۳۵۴، ۴۲۵، ۵۵۰ و ۷۸۱؛ ج ۴ ص ۷۳، ۲۴۲، ۳۲۷، ۷۹۹ و ۹۰۱. ص ۹۰۱ همان مدخل «جوهر آفتابه‌چی» است که فنخا «تذکرة الواقعات» را به آن ارجاع داده.
   - `extract_edition_pages.py --offset 14 --last 1042 --width 787` و `--offset 16 --last 921 --width 752`، ۱۹۴ MB.
   - منبع پیکربندی ندارد. برگه از `source_volumes.facsimile_code` می‌آید (`SourceEntry::viewer`). پس `facsimile_code = dabf`، `page_first`/`page_last` جلدهای ۱ و ۴ نوشته شد و `metadata.images = false` برداشته شد.
+  - سطر کتاب‌شناسی فنخا در صفحۀ اثر پیوند را از `CitationForms::sources` می‌گیرد، و شکل منبع بی‌پیکربندی تنها `plain` است با بازۀ `source_volumes`. پس `bibliography.sources.dabf` با `viewer.last_pages = [1 => 1042, 4 => 921]` و `plain` تهی افزوده شد.
+    - بی `plain` تهی، `page_last = 921` ج ۴ ارجاع‌های پس از آن را از خواندن بیرون می‌برد («1739/4» روی رونوشت دیگر cite نبود)، و `SourceEntrySync` سطرشان را در ویرایش بعدی رکورد پاک می‌کرد.
+    - الگو «[اآ]سیای مرکزی» را هم می‌گیرد، چون `normalize` «آ» را «ا» می‌کند.
+    - آزمون: `BibliographyLinksTest::test_danishnama_citations_open_its_scanned_volumes_and_still_read_the_others`.
   - سنجش روی رونوشت: ۴۱ ارجاع از ۷۲ `viewer()` دارند: همۀ ۲۹ ارجاع ج ۱ و ۱۲ ارجاع ج ۴ تا ص ۹۲۱.
 - **پروداکشن (۲۸ آذر ۱۴۰۵، به اجازۀ کاربر):**
   - **پشتیبان:** پیش از اجرا هیچ صفحۀ متنی برای این جلدها نبود (`backups/step13/step14_765_before.txt`)، پس بازگرداندن یعنی پاک کردن `source_pages` همان جلدها. ردیف‌های `dabf` در `step14_765_dabf_before.json` است.
