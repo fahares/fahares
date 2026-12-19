@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
  * is then noted as one line appended to a file of the current minute; `fahares:flush-page-views` loads the closed
  * minutes into page_views every minute, so no request waits on an INSERT. Until step 14.473 a view was noted when
  * the page was sent, crawlers included (SiteSetting «visits.beacon_since»).
- * Nothing identifies the reader: no IP, no account, no cookie. Unique visitors are told apart by a
+ * Nothing identifies the reader: no IP, no account, no cookie; of the address only its country is kept (step 14.748). Unique visitors are told apart by a
  * hash of IP and user agent with a salt that is drawn each day and deleted the next, so a hash cannot be traced
  * back nor matched across days. page_views keeps 30 days; `fahares:aggregate-page-views` folds each day into
  * page_view_daily first, which keeps the counts for good.
@@ -57,8 +57,9 @@ final class PageViews
 
     /**
      * Breakdowns of the whole site, kept in page_view_daily beside the records under these types: _site (key ''),
-     * _device (mobile, desktop), _member (member, guest), _locale (the language code of the page; step 14.641) and
-     * _referrer (a domain, '' for none, «self» for the site)
+     * _device (mobile, desktop), _member (member, guest), _locale (the language code of the page; step 14.641),
+     * _country (the visitor's country code, '' when not known; step 14.748) and _referrer (a domain, '' for none,
+     * «self» for the site)
      */
     public const SITE = '_site';
 
@@ -133,6 +134,8 @@ final class PageViews
                 (bool) $subject[2],
                 (string) $subject[4],
                 $locale,
+                // The country of the address (step 14.748); the address itself is not kept
+                GeoCountry::of($request),
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
             $dir = self::directory();
@@ -289,8 +292,8 @@ final class PageViews
             $rows = $nonces = [];
             foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
                 $view = json_decode($line, true);
-                // 7 fields: a view noted before step 14.474, with no nonce
-                if (! is_array($view) || ! in_array(count($view), [7, 8, 9], true)) {
+                // 7 fields: a view noted before step 14.474, with no nonce; 9 before step 14.748, with no country
+                if (! is_array($view) || ! in_array(count($view), [7, 8, 9, 10], true)) {
                     continue;
                 }
                 [$day, $type, $key, $visitor, $referrer, $mobile, $member] = $view;
@@ -304,7 +307,8 @@ final class PageViews
                 }
                 $rows[] = ['day' => $day, 'type' => $type, 'ref' => $key, 'visitor' => $visitor, 'referrer' => $referrer,
                     'is_mobile' => (bool) $mobile, 'is_member' => (bool) $member,
-                    'locale' => isset($view[8]) ? mb_substr((string) $view[8], 0, 10) : null];
+                    'locale' => isset($view[8]) ? mb_substr((string) $view[8], 0, 10) : null,
+                    'country' => isset($view[9]) && preg_match('/^[A-Z]{2}$/', (string) $view[9]) ? (string) $view[9] : null];
             }
             foreach (array_chunk($rows, 1000) as $chunk) {
                 DB::table('page_views')->insert($chunk);
@@ -362,6 +366,10 @@ final class PageViews
         $default = (string) config('locales.default');
         foreach ($views()->selectRaw('COALESCE(locale, ?) AS lang', [$default])->selectRaw($count)->groupBy('lang')->get() as $row) {
             $add('_locale', $row->lang, $row);
+        }
+        // '' for a view whose country is not known (step 14.748)
+        foreach ($views()->selectRaw("COALESCE(country, '') AS cc")->selectRaw($count)->groupBy('cc')->get() as $row) {
+            $add('_country', $row->cc, $row);
         }
         foreach ($views()->selectRaw("COALESCE(referrer, '') AS host")->selectRaw($count)->groupBy('host')->get() as $row) {
             $add('_referrer', $row->host, $row);
