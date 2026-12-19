@@ -264,6 +264,7 @@
                     <x-ui.meta label="{{ __('تاریخ تألیف') }}" field="composition_date_raw" :empty="! $composed && ! $compositionEstimate">
                         @if($composed)
                             {{ Num::digits($dateFrom->composition_date_raw ?: $dateFrom->composition_year_hijri . ' ' . __('ق')) }}
+                            @if(app()->getLocale() !== config('locales.default'))<x-certainty :level="$dateFrom->composition_date_certainty" :hedge="$dateFrom->composition_date_hedge_raw" />@endif
                             @if($work->inherits('composition'))<x-work-inherited :from="$dateFrom" />@endif
                         @elseif($compositionEstimate)
                             <x-date-estimate :estimate="$compositionEstimate" name="composition" />
@@ -561,7 +562,7 @@
                                 </td>
                                 <td class="py-2.5 px-3">
                                     @if($ms->scribe_name)
-                                        {{ $ms->scribe_label }}
+                                        {{ $ms->scribe_label }} <x-certainty :level="$ms->scribe_certainty" :hedge="$ms->scribe_hedge_raw" />
                                         <x-ui.life :person="$ms->scribe" />
                                         @if($ms->is_autograph)<span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 ms-1">({{ __('مؤلف') }}{{ $ms->autograph_hedge ? "، {$ms->autograph_hedge}" : "" }})</span>@endif
                                     @elseif($ms->is_autograph)

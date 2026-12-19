@@ -289,6 +289,18 @@ class Manuscript extends Model
                 $manuscript->forceFill(self::copyDateColumns($manuscript->copy_date_raw, $death, $floor, $shared, $years));
                 $manuscript->forceFill(self::rereadSortYear($manuscript->only(['copy_date_from', 'copy_date_to', 'copy_date_hedge_raw'])));
             }
+            // A hedge word that opens the scribe's name is the scribe's certainty, not part of the name (item 18, step 14.766)
+            if ($manuscript->isDirty('scribe_name') && ! $manuscript->isDirty('scribe_hedge_raw')) {
+                [$name, $hedge] = \App\Support\Certainty::splitName($manuscript->scribe_name);
+                if ($hedge !== null) {
+                    $manuscript->forceFill(['scribe_name' => $name, 'scribe_hedge_raw' => $hedge, 'scribe_certainty' => \App\Support\Certainty::of($hedge)]);
+                }
+            }
+            // ...and the place keeps its text, with its hedge and certainty beside it
+            if ($manuscript->isDirty('copy_place') && ! $manuscript->isDirty('copy_place_certainty')) {
+                $hedge = \App\Support\Certainty::placeHedge($manuscript->copy_place);
+                $manuscript->forceFill(['copy_place_hedge_raw' => $hedge, 'copy_place_certainty' => \App\Support\Certainty::of($hedge)]);
+            }
             // The city the place of copying names, beside its text (item 139, step 14.209)
             if ($manuscript->isDirty('copy_place')) {
                 $manuscript->copy_city = \App\Support\CopyPlaces::cityOf($manuscript->copy_place);
