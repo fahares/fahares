@@ -19340,9 +19340,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`subject_check`:** پیش‌فرضش برای پیکربندی آرایه‌ای روشن است و برای پیکربندی رشته‌ای (مشار) خاموش. ریحانه خاموش.
 - **بهنجارسازی:** پیش از `ItemMatcher::norm`، «آل» جدا به «خاندان» برگردانده می‌شود تا حرف تعریف شمرده نشود.
 - **فهرست واژه‌های بی‌نشان:** واژه‌های حوالۀ ریحانه («در باب کنی»، «ذیلا»، «شرح حالش») به فهرست `subjectAgrees()` افزوده شد.
+
 ### گام ۱۴.۷۳۵: `see` برای الأعلام
 - **پیکربندی:** `config/page_links.php` در `zirikli.references.see`، با الگوی گیومه، `prefix_words = 3` و `subject_check = false`.
 - **روضات:** آزموده شد و ۰ پیوند داد. عنوان مدخل‌هایش با لقب آغاز می‌شود، و پیوندش به برابری درون عنوان (نه آغاز آن) نیاز دارد.
+
+### گام ۱۴.۷۳۶: اسلایدهای خانه پشت `app.posts_public`
+- `HomeController::index` اسلایدها (`HomeItem::section('slides')`) را فقط وقتی `config('app.posts_public')` روشن است می‌خواند؛ وگرنه مجموعۀ خالی است و بخش غلطک در `home.blade.php` (`@if($slides->isNotEmpty())`) چاپ نمی‌شود.
+- برخلاف صفحه‌های جریده، پیش‌نمایش برای مدیر ندارد.
+- آزمون: `HomePageTest::test_no_slides_while_the_jarideh_is_off`، و آزمون نمایش محتوای خانه اکنون `posts_public` را روشن می‌کند.
+
 ### گام ۱۴.۷۳۷: `see` با `within` (روضات)
 - **`within`:** `['min_words' => 2, 'honours' => [...]]`، که `seeWithin()` آن را می‌خواند. روش‌ها `see:within` و `see:within:several` هستند، و `see:within` به فهرست `ENABLED` افزوده شد.
 - **جست‌وجو:** با `str_contains` روی عنوان‌های بهنجارشده و با مرز فاصله انجام می‌شود. جایی که پیش از نام، پس از کنار گذاشتن لقب‌ها، «بن/ابن/بنت» آمده باشد رد می‌شود.
@@ -19355,3 +19362,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - جایی که پیوند دیگری از همان صفحه در همان `offset` هست، و ارجاع صفحه به خودش، کنار می‌رود.
   - ارجاع ردشده (`rejected_at`) در اجرای دوباره بازساخته نمی‌شود.
 - **نما:** `source-pages/show.blade.php` با `<x-source.mentions id="cited">`، `SourceMentions::paginate($sourcePage, 20, 'cited', 'cited')` و `data-page-cited`.
+
+### گام ۱۴.۷۳۹: اصلاح ۱۳ نسخۀ ملی بیرون از بازه
+
+- اسکریپت tinker یک‌باره: `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، با چک `ProtectedColumns` و `AuditLog` «update» با `corpus_fix` = «step 14.739 Melli copies outside their volume range (user decision)».
+- ارجاع وارونه: در مدخل `source_entries` با `origin = fankha_citation`، ستون‌های `volume_number`، `page_start` و `source_volume_id` (جلدهای منبع 100038) درست شد و `citation_text` چاپی ماند؛ یادداشت در `notes`.
+- دو نسخۀ 76744 و 76747 با `RecordMerger::moveManuscript` درون `ReviewedLock::asReviewer` میان اثرهای 15637 و 15639 جابه‌جا شدند. سپس `DerivedData::syncCopies`.

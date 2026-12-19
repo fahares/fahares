@@ -321,7 +321,7 @@
                         @foreach($authoredWorks as $work)
                             <li class="py-3">
                                 <a href="{{ route('works.show', $work) }}" class="flex items-baseline gap-2 group">
-                                    <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $work->primary_title }}</span>
+                                    <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $work->shown_title }}</span>
                                     <span class="leader" aria-hidden="true"></span>
                                     <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]) }}</span>
                                 </a>
@@ -335,7 +335,7 @@
                                 @foreach(\App\Support\WorkParts::inheritors($work, 'author') as $part)
                                     <a href="{{ route('works.show', $part) }}" class="mt-1.5 ps-4 flex items-baseline gap-2 text-sm group" data-inherited-part>
                                         <span class="text-xs text-muted whitespace-nowrap">{{ __('↲ بخشی از این اثر:') }}</span>
-                                        <span class="font-naskh font-bold text-ink group-hover:text-cinnabar transition">{{ $part->primary_title }}</span>
+                                        <span class="font-naskh font-bold text-ink group-hover:text-cinnabar transition">{{ $part->shown_title }}</span>
                                         <span class="leader" aria-hidden="true"></span>
                                         <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $part->manuscripts_count, ['count' => Num::num($part->manuscripts_count)]) }}</span>
                                     </a>
@@ -361,7 +361,7 @@
                         @foreach($scribedManuscripts as $ms)
                             <li class="py-3">
                                 <a href="{{ route('manuscripts.show', $ms) }}" class="flex flex-wrap items-baseline gap-x-2 group">
-                                    <span class="font-naskh text-base font-bold text-ink group-hover:text-cinnabar transition">{{ $ms->work?->primary_title ?? __('نسخۀ بی‌عنوان') }}</span>
+                                    <span class="font-naskh text-base font-bold text-ink group-hover:text-cinnabar transition">{{ $ms->work?->shown_title ?? __('نسخۀ بی‌عنوان') }}</span>
                                     @if($ms->is_autograph)<x-ui.chip tone="good" class="!text-[11px]">{{ $ms->autograph_label }}</x-ui.chip>@endif
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
@@ -386,7 +386,7 @@
                         @foreach($rows as $row)
                             <li class="py-3">
                                 <a href="{{ route('works.show', $row->work) }}" class="flex items-baseline gap-2 group">
-                                    <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $row->work->primary_title }}</span>
+                                    <span class="font-naskh text-base sm:text-lg font-bold text-ink group-hover:text-cinnabar transition">{{ $row->work->shown_title }}</span>
                                     <span class="leader" aria-hidden="true"></span>
                                     <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $row->work->manuscripts_count, ['count' => Num::num($row->work->manuscripts_count)]) }}</span>
                                 </a>
@@ -409,7 +409,7 @@
                             @continue(! $row->manuscript)
                             <li class="py-2.5 flex flex-wrap items-baseline justify-between gap-2">
                                 <a href="{{ route('manuscripts.show', $row->manuscript) }}" class="font-semibold text-ink hover:text-cinnabar transition">
-                                    {{ $row->manuscript->work?->primary_title ?? __('نسخه') }}
+                                    {{ $row->manuscript->work?->shown_title ?? __('نسخه') }}
                                     <span class="font-normal text-muted">· {{ $row->manuscript->libraryRecord?->short_name ?? \App\Support\Vocab::term($row->manuscript->library) }} <span dir="ltr">{{ Num::digits($row->manuscript->shelfmark) }}</span></span>
                                 </a>
                                 <span class="text-xs text-muted">{{ $row->role_label }}@if($row->note) · {{ $row->note }}@endif</span>

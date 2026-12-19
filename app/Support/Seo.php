@@ -26,13 +26,13 @@ class Seo
     {
         $author = $work->author_label;
 
-        return ($author ? __(':title، اثر :author', ['title' => $work->primary_title, 'author' => $author]) : $work->primary_title).' | '.__(self::SITE);
+        return ($author ? __(':title، اثر :author', ['title' => $work->shown_title, 'author' => $author]) : $work->shown_title).' | '.__(self::SITE);
     }
 
     /** @param  string|null  $intro  the work's introduction as the page shows it */
     public static function workDescription(Work $work, ?string $intro = null): string
     {
-        $head = $work->primary_title;
+        $head = $work->shown_title;
         if ($author = $work->author_label) {
             $head = __(':title اثر :author', ['title' => $head, 'author' => $author]);
         }
@@ -56,7 +56,7 @@ class Seo
 
     public static function manuscriptTitle(Manuscript $manuscript): string
     {
-        $title = __('نسخۀ خطی :title', ['title' => $manuscript->work?->primary_title ?? __('بی‌عنوان')]);
+        $title = __('نسخۀ خطی :title', ['title' => $manuscript->work?->shown_title ?? __('بی‌عنوان')]);
         if ($year = $manuscript->copy_date_hijri_year) {
             $title .= '، '.__('کتابت :yearق', ['year' => Num::digits($year)]);
         }
@@ -67,7 +67,7 @@ class Seo
     public static function manuscriptDescription(Manuscript $manuscript): string
     {
         $work = $manuscript->work;
-        $text = __('نسخۀ خطی :title', ['title' => $work?->primary_title ?? __('بی‌عنوان')]);
+        $text = __('نسخۀ خطی :title', ['title' => $work?->shown_title ?? __('بی‌عنوان')]);
         if ($author = $work?->author_label) {
             $text .= ' '.__('اثر :author', ['author' => $author]);
         }

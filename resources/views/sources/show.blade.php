@@ -292,7 +292,7 @@
                             @continue(! $record)
                             <tr class="hover:bg-paper" data-linked-entry="{{ $entry->id }}">
                                 <td class="py-2.5 px-3">
-                                    <a href="{{ $linked['type'] === 'works' ? route('works.show', $record) : route('manuscripts.show', $record) }}" class="font-semibold hover:text-cinnabar">{{ $work?->primary_title ?? __('بی‌عنوان') }}</a>
+                                    <a href="{{ $linked['type'] === 'works' ? route('works.show', $record) : route('manuscripts.show', $record) }}" class="font-semibold hover:text-cinnabar">{{ $work?->shown_title ?? __('بی‌عنوان') }}</a>
                                 </td>
                                 <td class="py-2.5 px-3">{{ $work?->effective_author?->tr('name') ?? $work?->effective_author_name ?? '—' }}</td>
                                 @if($linked['type'] === 'manuscripts')

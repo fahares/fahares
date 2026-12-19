@@ -100,10 +100,10 @@
                     <span class="shrink-0 {{ $shelfCol }} whitespace-nowrap text-muted tabular-nums"><span dir="ltr">{{ \App\Support\Num::digits($m->shelfmark) }}</span><x-series-mark :manuscript="$m" /></span>
                     <span class="flex-1 min-w-0">
                         @if($current)
-                            <span class="text-ink">{{ $m->work?->primary_title ?? __('نسخه') }}</span>
+                            <span class="text-ink">{{ $m->work?->shown_title ?? __('نسخه') }}</span>
                             <span class="text-[10px] text-emerald-700 dark:text-emerald-400">{{ __('(همین نسخه)') }}</span>
                         @else
-                            <a href="{{ route('manuscripts.show', $m) }}" class="text-ink hover:text-cinnabar transition">{{ $m->work?->primary_title ?? __('نسخه') }}</a>
+                            <a href="{{ route('manuscripts.show', $m) }}" class="text-ink hover:text-cinnabar transition">{{ $m->work?->shown_title ?? __('نسخه') }}</a>
                         @endif
                         @if($added = $m->provenance())<x-ui.chip class="!text-[10px] !py-0" title="{{ $added['label'] }}" data-added-copy>{{ $added['chip'] }}</x-ui.chip>@endif
                         @if($m->inMargin())<span class="text-[10px] text-cinnabar" title="{{ __('به گفتۀ فهرست، در هامش رساله‌ای دیگر نوشته شده است') }}">{{ __('(در حاشیه)') }}</span>@endif
