@@ -19542,6 +19542,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - پس از آن: ج ۴۰ در تولید ۳۰۸ `entry_text`، ۲۶۶ `copy_text`، ۳۶۴ صفحۀ متن؛ صفحۀ متن ص ۱۲۲ و نسخۀ ۳۱۴۹۶۰ در fahares.net با ۲۰۰ و برگۀ `majlis-p2/v40/p0122.webp`. `/tmp` تولید پاک است؛ `fahares:reviewed-drift` پس از هر اجرا «Every reviewed correction still holds».
 - **برگۀ پیگیری:** ردیف ۴۳۸ `_bi-tasvir/results.tsv` اکنون `live` (۲۲۴ ارجاع در همان صفحه) و اکسل دوباره ساخته شد.
 
+### گام ۱۴.۷۶۶: قطعیت کاتب و محل، `<x-certainty>`، JSON-LD
+
+- مهاجرت `2026_12_19_600001_add_certainty_to_scribes_and_copy_place`: `manuscripts.scribe_certainty`، `scribe_hedge_raw`، `copy_place_certainty`، `copy_place_hedge_raw`؛ `manuscript_people.certainty`، `hedge_raw` (ADD COLUMN nullable، آنی).
+- `Certainty::splitName()` (فقط واژۀ آغازین با فاصله و متن پس از آن؛ «؟» درون یا پس از نام، تردید در خوانش است و در نام می‌ماند: ۵۹ نام کاتب «… (؟)» دست نخورد)، `placeHedge()` (واژۀ آغازین، پرانتز پایانی «(؟)»/«(احتمالا)»، یا «؟» پایانی)، `onlyHedge()` (بدون `trim` با فهرست نویسۀ چندبایتی، که بایت آغاز «ا» را می‌برید)، و `mark()`.
+- هوک `saving` در `Manuscript` (نام کاتب و محل، مگر ستون تردید خودش dirty باشد) و `ManuscriptPerson` (نام یا یادداشت).
+- `fahares:split-scribe-hedges`: نام کاتب با `ProtectedColumns::strip`، ردیف‌های کاتب همان شخص یا همان نام (مگر `protectsRows(people)`)، `AuditLog` «corpus_update» با `corpus_fix`، `searchable()` نسخه‌های تغییرکرده. محل فقط ستون‌های کنار متن را می‌نویسد.
+- نمایش: `components/certainty.blade.php` (بر `Certainty::mark`)؛ `contributors` و `work-people`، صفحۀ نسخه (کاتب؛ و در صفحۀ غیرفارسی تاریخ کتابت و محل، چون متن خام واژه را دارد؛ بی نشانه برای تاریخ بازخوانی‌شده)، فهرست نسخه‌های اثر، نتیجۀ جستجو، صفحۀ شخص (pivot `certainty`، `hedge_raw` در `authoredWorks` و `scribedManuscripts`؛ وفات)، `Person::life_span` («د. ۱۰۵۰؟ ق» وقتی خود سال مشکوک است). کلیدهای عربی «انتساب با تردید» و «کاتب بودن او با تردید».
+- `Seo`: `authorRef()` مؤلفی را که ردیف `work_people` او محتمل یا مشکوک است اعلام نمی‌کند؛ `creator` با `scribe_certainty` و `deathDate` با `death_certainty` حذف می‌شوند.
+- `OpenData\Tables`: ستون‌های تازه در `manuscripts` و `manuscript_people`. یافتۀ جانبی: جدول «کاتبان نسخه‌ها» در داده‌های باز هنوز از جدول کهنۀ `manuscript_scribe` ساخته می‌شود، نه از `manuscript_people`.
+- آزمون: `CertaintyMarksTest` (۵ آزمون). تمرین روی `fahares_prod`: دستور با `--apply` و بی آن (اجرای دوم ۰)؛ صفحه‌های `/fa` و `/ar` (`LOCALE_AR_STATUS=public`) نسخۀ ۱۱۶۶۳ و ۱۰۱۷۵ و شخص ۱۷۱ و ۶۰۲.
+
 ### گام ۱۴.۷۶۸: `within` با `strict` (اعیان)
 - **پیکربندی:** `page_links.ayan.references.see.within = ['min_words' => 3, 'strict' => true, 'honours' => [...]]`.
 - **`seeWithin()` با `strict`:**
@@ -19568,14 +19579,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **قاعدۀ سنا:** اکنون برای `تهران|شورا` هم برقرار است، یعنی «سنا…» در `series` به `تهران|مجلسسنا` می‌رود.
 - **سنجش روی رونوشت:** `sources:link-page-refs dena --dry-run`: `no-library` از ۱۴٬۲۰۳ به ۲۷۴ رسید، و پیوندها از ۲۲۵٬۷۴۲ به ۲۳۷٬۳۲۸. روش‌ها: `exact+page` ۱۸۳٬۳۵۴، `exact+title` ۲۵٬۹۱۹، `base+page+title` ۱۷٬۳۴۰، `base+title` ۱۰٬۷۱۵ و `base+title:no-number` ۳۹۷.
 - **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
-
-### گام ۱۴.۷۶۶: قطعیت کاتب و محل، `<x-certainty>`، JSON-LD
-
-- مهاجرت `2026_12_19_600001_add_certainty_to_scribes_and_copy_place`: `manuscripts.scribe_certainty`، `scribe_hedge_raw`، `copy_place_certainty`، `copy_place_hedge_raw`؛ `manuscript_people.certainty`، `hedge_raw` (ADD COLUMN nullable، آنی).
-- `Certainty::splitName()` (فقط واژۀ آغازین با فاصله و متن پس از آن؛ «؟» درون یا پس از نام، تردید در خوانش است و در نام می‌ماند: ۵۹ نام کاتب «… (؟)» دست نخورد)، `placeHedge()` (واژۀ آغازین، پرانتز پایانی «(؟)»/«(احتمالا)»، یا «؟» پایانی)، `onlyHedge()` (بدون `trim` با فهرست نویسۀ چندبایتی، که بایت آغاز «ا» را می‌برید)، و `mark()`.
-- هوک `saving` در `Manuscript` (نام کاتب و محل، مگر ستون تردید خودش dirty باشد) و `ManuscriptPerson` (نام یا یادداشت).
-- `fahares:split-scribe-hedges`: نام کاتب با `ProtectedColumns::strip`، ردیف‌های کاتب همان شخص یا همان نام (مگر `protectsRows(people)`)، `AuditLog` «corpus_update» با `corpus_fix`، `searchable()` نسخه‌های تغییرکرده. محل فقط ستون‌های کنار متن را می‌نویسد.
-- نمایش: `components/certainty.blade.php` (بر `Certainty::mark`)؛ `contributors` و `work-people`، صفحۀ نسخه (کاتب؛ و در صفحۀ غیرفارسی تاریخ کتابت و محل، چون متن خام واژه را دارد؛ بی نشانه برای تاریخ بازخوانی‌شده)، فهرست نسخه‌های اثر، نتیجۀ جستجو، صفحۀ شخص (pivot `certainty`، `hedge_raw` در `authoredWorks` و `scribedManuscripts`؛ وفات)، `Person::life_span` («د. ۱۰۵۰؟ ق» وقتی خود سال مشکوک است). کلیدهای عربی «انتساب با تردید» و «کاتب بودن او با تردید».
-- `Seo`: `authorRef()` مؤلفی را که ردیف `work_people` او محتمل یا مشکوک است اعلام نمی‌کند؛ `creator` با `scribe_certainty` و `deathDate` با `death_certainty` حذف می‌شوند.
-- `OpenData\Tables`: ستون‌های تازه در `manuscripts` و `manuscript_people`. یافتۀ جانبی: جدول «کاتبان نسخه‌ها» در داده‌های باز هنوز از جدول کهنۀ `manuscript_scribe` ساخته می‌شود، نه از `manuscript_people`.
-- آزمون: `CertaintyMarksTest` (۵ آزمون). تمرین روی `fahares_prod`: دستور با `--apply` و بی آن (اجرای دوم ۰)؛ صفحه‌های `/fa` و `/ar` (`LOCALE_AR_STATUS=public`) نسخۀ ۱۱۶۶۳ و ۱۰۱۷۵ و شخص ۱۷۱ و ۶۰۲.
