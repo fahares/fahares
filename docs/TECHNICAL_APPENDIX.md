@@ -19367,3 +19367,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - جایی که پیوند دیگری از همان صفحه در همان `offset` هست، و ارجاع صفحه به خودش، کنار می‌رود.
   - ارجاع ردشده (`rejected_at`) در اجرای دوباره بازساخته نمی‌شود.
 - **نما:** `source-pages/show.blade.php` با `<x-source.mentions id="cited">`، `SourceMentions::paginate($sourcePage, 20, 'cited', 'cited')` و `data-page-cited`.
+### گام ۱۴.۷۴۳: `LinkCoverageCommand::drops()` و `scripts/dev/coverage-watch`
+- **شمارنده‌های پاییده:** `LinkCoverageCommand::WATCHED` (`cites`، `text`، `viewer`، `url`، `marked_work`، `marked_copy`، `marked_person`، `items_linked`، `stored_links`).
+- **آستانه:** `DROP_SHARE = 0.02`، و افت دست‌کم ۵.
+- **ترتیب اجرا:** گزیدۀ پیشین پیش از نوشتن خوانده می‌شود و با تاریخ تغییرش کپی می‌شود. سپس خطوط `DROP code counter: was → now` چاپ می‌شوند، و با `--fail-on-drop` خروج ۱ است.
+- **اسکریپت:** `scripts/dev/coverage-watch` در `/var/www/html` (نسخۀ اصلی) و با `DB_DATABASE=fahares_prod`، `CACHE_STORE=array` و `SCOUT_DRIVER=null` اجرا می‌شود. گزارشش در `~/.fahares/coverage-watch.tsv` است.
