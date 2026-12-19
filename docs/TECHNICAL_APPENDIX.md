@@ -19552,6 +19552,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `Seo`: `authorRef()` مؤلفی را که ردیف `work_people` او محتمل یا مشکوک است اعلام نمی‌کند؛ `creator` با `scribe_certainty` و `deathDate` با `death_certainty` حذف می‌شوند.
 - `OpenData\Tables`: ستون‌های تازه در `manuscripts` و `manuscript_people`. یافتۀ جانبی: جدول «کاتبان نسخه‌ها» در داده‌های باز هنوز از جدول کهنۀ `manuscript_scribe` ساخته می‌شود، نه از `manuscript_people`.
 - آزمون: `CertaintyMarksTest` (۵ آزمون). تمرین روی `fahares_prod`: دستور با `--apply` و بی آن (اجرای دوم ۰)؛ صفحه‌های `/fa` و `/ar` (`LOCALE_AR_STATUS=public`) نسخۀ ۱۱۶۶۳ و ۱۰۱۷۵ و شخص ۱۷۱ و ۶۰۲.
+- اجرای پروداکشن (۲۸ آذر ۱۴۰۵، پس از دستۀ ۵۸۵): پشتیبان فقط‌خواندنی از ۳٬۶۹۸ نسخه و ۴۱۵ ردیف `manuscript_people` (ستون‌های نام، یادداشت، محل و قطعیت؛ `fahares-sources/backups/step13/step14_766_scribes_places_before.json.gz`). اجرای آزمایشی همان شمار رونوشت. `prod-run certainty-plan -- php artisan fahares:split-scribe-hedges --apply`: scribe_name ۳۱۵، scribe_row_matched ۲۱۵، row_note ۱۴۵، place ۳٬۰۸۷، protected ۰؛ اجرای دوباره ۰؛ `fahares:reviewed-drift` بی مورد. پس از اجرا: `scribe_certainty` ۳۱۵، `copy_place_certainty` ۳٬۰۸۷، `manuscript_people.certainty` ۳۶۰.
 
 ### گام ۱۴.۷۶۸: `within` با `strict` (اعیان)
 - **پیکربندی:** `page_links.ayan.references.see.within = ['min_words' => 3, 'strict' => true, 'honours' => [...]]`.
