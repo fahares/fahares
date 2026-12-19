@@ -137,4 +137,50 @@ class TextContributionsTest extends TestCase
             // the source's own text says its language on a page of another
             ->assertSee('lang="fa"', false);
     }
+
+    public function test_the_source_page_counts_them_and_their_list_follows_the_pages(): void
+    {
+        $source = $this->volume->source;
+        $this->get(route('sources.show', $source->code))->assertOk()->assertDontSee('data-source-annotations-line', false);
+        $this->get(route('sources.annotations', $source->code))->assertNotFound();
+
+        $reader = $this->user();
+        $later = $this->note($reader, ['credit_name' => "نامدار {$this->tag}"], 90);
+        $earlier = $this->note($reader, [], 12);
+        $this->correction($reader);
+
+        $this->get(route('sources.show', $source->code))->assertOk()
+            ->assertSee('data-source-annotations-line', false)
+            ->assertSee(route('sources.annotations', $source->code), false)
+            // two notes and one correction, on three pages
+            ->assertSee(trans_choice(':count تعلیق', 2, ['count' => \App\Support\Num::num(2)]))
+            ->assertSee(trans_choice(':count صفحه', 3, ['count' => \App\Support\Num::num(3)]));
+
+        $this->get(route('sources.annotations', $source->code))->assertOk()
+            ->assertSee('data-contribution-correction=', false)
+            ->assertSeeInOrder(['data-contribution-note="' . $earlier->id . '"', 'data-contribution-correction=', 'data-contribution-note="' . $later->id . '"'], false)
+            ->assertSee(\App\Support\Num::digits('ج 3، ص 12'));
+    }
+
+    public function test_a_copy_page_shows_the_notes_on_the_text_of_its_entry_only(): void
+    {
+        $work = Work::create(['primary_title' => "اثر {$this->tag}", 'clean_title' => 'اثر', 'slug' => 'tcn-' . uniqid()]);
+        $copy = \App\Models\Manuscript::create(['work_id' => $work->id, 'shelfmark' => '۱۲۳', 'sequence_number' => 1, 'volume_number' => 1, 'page_start' => 1]);
+        \App\Models\SourceEntry::create(['citable_type' => \App\Models\Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $this->volume->source_id,
+            'source_volume_id' => $this->volume->id, 'volume_number' => 3, 'page_start' => 41, 'origin' => \App\Models\SourceEntry::ORIGIN_MATCH,
+            'confidence' => 90, 'entry_text' => "نسخۀ نستعلیق، کاتب محمد، سنۀ ۷۲۳ {$this->tag}، ۱۲۰ برگ", 'text_status' => \App\Models\SourceEntry::TEXT_AUTO]);
+        $reader = $this->user();
+        $mine = $this->note($reader, ['credit_name' => "نامدار {$this->tag}"]);
+        // another entry of the same page: its piece is not in this copy's text
+        $other = Note::create(['user_id' => $reader->id, 'body' => "دربارۀ نسخۀ دیگر {$this->tag}", 'public_status' => 'published', 'published_at' => now()]);
+        NoteLink::create(['note_id' => $other->id, 'user_id' => $reader->id, 'linkable_type' => SourceVolume::class, 'linkable_id' => $this->volume->id,
+            'page' => 41, 'origin' => 'manual', 'title' => 'x', 'quote' => 'نسخۀ دیگری در همین صفحه']);
+
+        $this->get(route('manuscripts.show', $copy))->assertOk()
+            ->assertSee('data-reader-notes', false)
+            ->assertSee('data-reader-note="' . $mine->id . '"', false)
+            ->assertSee($mine->body)
+            ->assertSee('#note-' . $mine->id, false)
+            ->assertDontSee('data-reader-note="' . $other->id . '"', false);
+    }
 }

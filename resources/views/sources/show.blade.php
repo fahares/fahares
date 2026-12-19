@@ -101,6 +101,12 @@
                 @if($counts['items'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['items']) }}</span> {{ __('مدخل چاپی') }}</span>@endif
                 @if($counts['pages'])<span><span class="font-bold text-ink tabular-nums">{{ Num::num($counts['pages']) }}</span> {{ __('صفحۀ متن') }}</span>@endif
             </div>
+            @if($annotations['notes'] + $annotations['corrections'])
+                <p class="text-sm text-muted" data-source-annotations-line>
+                    @include('sources.annotations-count', ['counts' => $annotations])
+                    <a href="{{ route('sources.annotations', $source->code) }}" class="text-cinnabar hover:underline whitespace-nowrap">{{ __('دیدن فهرست') }} ←</a>
+                </p>
+            @endif
             @php $singleParts = $single && $single['volume']->relationLoaded('parts') ? $single['volume']->parts : collect(); @endphp
             @if($single && $singleParts->isNotEmpty() && $single['volume']->catalogers->isNotEmpty())
                 <p class="text-sm text-muted" data-volume-catalogers>{!! __('زیر نظر :names', ['names' => $editors($single['volume'])]) !!} <x-suggest.cataloger :volume="$single['volume']->id" class="ms-1" /></p>
