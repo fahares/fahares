@@ -37,4 +37,22 @@ class BidiTest extends TestCase
         $once = Bidi::isolateCodes('شمارۀ 437(m)');
         $this->assertSame($once, Bidi::isolateCodes($once));
     }
+
+    public function test_a_double_number_is_laid_out_right_to_left_each_number_left_to_right(): void
+    {
+        $this->assertSame("\u{2067}\u{2066}6824/4\u{2069}-\u{2066}35/4\u{2069}\u{2069}", Bidi::pair('6824/4-35/4'));
+        $this->assertSame("\u{2067}\u{2066}1050/2\u{2069} - \u{2066}6/140\u{2069}\u{2069}", Bidi::pair('1050/2 - 6/140'));
+        $this->assertSame("\u{2067}\u{2066}980ض\u{2069}-\u{2066}6/70\u{2069}\u{2069}", Bidi::pair('980ض-6/70'));
+        $this->assertSame("\u{2067}\u{2066}۶۸۲۴/۴\u{2069}-\u{2066}۳۵/۴\u{2069}\u{2069}", Bidi::pair('۶۸۲۴/۴-۳۵/۴'));
+    }
+
+    public function test_a_value_that_is_not_a_double_number_is_left_as_it_is(): void
+    {
+        foreach (['6824/4', '1-7865/ 53/75', '11/96-1 و 1996/3', '1: 7670/10-52', 'ع-2897', 'Ar 1-7', ''] as $value) {
+            $this->assertSame($value, Bidi::pair($value));
+        }
+        $this->assertNull(Bidi::pair(null));
+        $once = Bidi::pair('4106-21/26');
+        $this->assertSame($once, Bidi::pair($once));
+    }
 }

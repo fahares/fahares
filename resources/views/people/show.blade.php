@@ -367,7 +367,7 @@
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                                     @if($ms->work && $ms->work->author_id !== $person->id && $ms->work->author_label)<span>{{ __('از :author', ['author' => $ms->work->author_label]) }} <x-ui.life :person="$ms->work->effective_author" /></span>@endif
                                     <span class="text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) }}@if($ms->city)، {{ \App\Support\Vocab::term($ms->city) }}@endif</span>
-                                    <span>{{ __('شمارۀ') }} @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span>@else — @endif</span>
+                                    <span>{{ __('شمارۀ') }} @if($ms->shelfmark)<span dir="ltr">{{ $ms->shownShelfmark() }}</span>@else — @endif</span>
                                     @if($ms->copy_date_raw)<span>{{ __('کتابت') }} {{ Num::digits($ms->copy_date_raw) }}</span>@endif
                                 </div>
                             </li>
@@ -410,7 +410,7 @@
                             <li class="py-2.5 flex flex-wrap items-baseline justify-between gap-2">
                                 <a href="{{ route('manuscripts.show', $row->manuscript) }}" class="font-semibold text-ink hover:text-cinnabar transition">
                                     {{ $row->manuscript->work?->shown_title ?? __('نسخه') }}
-                                    <span class="font-normal text-muted">· {{ $row->manuscript->libraryRecord?->short_name ?? \App\Support\Vocab::term($row->manuscript->library) }} <span dir="ltr">{{ Num::digits($row->manuscript->shelfmark) }}</span></span>
+                                    <span class="font-normal text-muted">· {{ $row->manuscript->libraryRecord?->short_name ?? \App\Support\Vocab::term($row->manuscript->library) }} <span dir="ltr">{{ $row->manuscript->shownShelfmark() }}</span></span>
                                 </a>
                                 <span class="text-xs text-muted">{{ $row->role_label }}@if($row->note) · {{ $row->note }}@endif</span>
                             </li>

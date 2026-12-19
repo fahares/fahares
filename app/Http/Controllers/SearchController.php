@@ -1151,7 +1151,7 @@ class SearchController extends Controller
                         'author_name' => $m->work?->author?->tr('name') ?? $m->work?->author_name,
                         'library' => $m->libraryRecord?->short_name ?? \App\Support\Vocab::term($m->library) ?? __('کتابخانه نامشخص'),
                         'library_full_name' => $m->libraryRecord?->display_name,
-                        'shelfmark' => $m->shelfmark,
+                        'shelfmark' => \App\Support\ShownShelfmark::text($m->shelfmark, $m->library, $m->city),
                         'accession_number' => $m->shelfmark,
                         'url' => route('manuscripts.show', $m, false),
                     ]);

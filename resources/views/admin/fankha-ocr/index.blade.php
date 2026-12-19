@@ -121,7 +121,7 @@
             @else
                 @php $m = $review->manuscript; $other = $extra[$review->id]['other'] ?? null; $holder = $extra[$review->id]['holder'] ?? null; @endphp
                 <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <span>شمارۀ نسخه در سایت: <b class="text-base" dir="ltr">{{ $m?->shelfmark ?? $s['shelfmark'] }}</b></span>
+                    <span>شمارۀ نسخه در سایت: <b class="text-base" dir="ltr">{{ \App\Support\ShownShelfmark::text($m?->shelfmark ?? $s['shelfmark'], $m?->library, $m?->city) }}</b></span>
                     <span>چاپ (PDF): <b class="text-base text-cinnabar" dir="ltr">{{ $s['printed'] }}</b></span>
                     <span class="text-muted">{{ $s['city'] }}، {{ $s['library'] }}</span>
                 </div>
@@ -132,7 +132,7 @@
                             <div class="text-xs text-muted">{{ $label }}</div>
                             @if($copy)
                                 <div><a href="{{ route('manuscripts.permalink', $copy->id) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $copy->work?->primary_title ?? 'نسخۀ #' . $copy->id }}</a>
-                                    <span class="text-muted">#{{ Fa::digits((string) $copy->id) }} · ش <span dir="ltr">{{ $copy->shelfmark }}</span></span></div>
+                                    <span class="text-muted">#{{ Fa::digits((string) $copy->id) }} · ش <span dir="ltr">{{ \App\Support\ShownShelfmark::text($copy->shelfmark, $copy->library, $copy->city) }}</span></span></div>
                                 @if($ep)
                                     <figure class="border border-line bg-paper">
                                         <a href="{{ $image(...$ep) }}" target="_blank"><img src="{{ $image(...$ep) }}" loading="lazy" alt="" class="w-full"></a>

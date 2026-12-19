@@ -35,7 +35,7 @@
     @foreach($manuscripts as $m)
         <x-admin.row data-manuscript-row="{{ $m->id }}">
             <x-admin.cell main>
-                <a href="{{ route('manuscripts.show', $m) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $fa(collect([$m->library ?: 'بی کتابخانه', $m->shelfmark])->filter()->implode('، ')) }}</a>
+                <a href="{{ route('manuscripts.show', $m) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $fa(collect([$m->library ?: 'بی کتابخانه', \App\Support\ShownShelfmark::text($m->shelfmark, $m->library, $m->city)])->filter()->implode('، ')) }}</a>
                 @if($m->rangeLabel())<span class="text-xs text-muted">{{ $fa($m->rangeLabel()) }}</span>@endif
                 <span class="text-xs text-muted tabular-nums">#{{ $fa($m->id) }}</span>
                 @if($m->fankhaEntry === null)<x-ui.chip>ساخته‌شده در پنل</x-ui.chip>@endif

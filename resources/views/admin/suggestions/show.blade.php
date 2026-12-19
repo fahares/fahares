@@ -149,12 +149,12 @@
                             @if($clearing)
                                 پیشنهاد می‌کند <b>{{ $suggestion->field_label }}</b> این {{ $typeLabel }} خالی شود@if($current !== '') (اکنون <b>{{ $quote($current) }}</b>)@endif.
                             @elseif($current === '')
-                                پیشنهاد می‌کند برای <b>{{ $suggestion->field_label }}</b> این {{ $typeLabel }} مقدار <b>{{ $quote($suggestion->suggested_value) }}</b> ثبت شود@if($suggestedPerson) و به شخص <span class="tabular-nums">#{{ $fa($suggestedPerson) }}</span> پیوند بخورد@endif.
+                                پیشنهاد می‌کند برای <b>{{ $suggestion->field_label }}</b> این {{ $typeLabel }} مقدار <b>{{ $quote($suggestion->shownValue($suggestion->suggested_value)) }}</b> ثبت شود@if($suggestedPerson) و به شخص <span class="tabular-nums">#{{ $fa($suggestedPerson) }}</span> پیوند بخورد@endif.
                             @elseif(mb_strlen($current) > 80 || mb_strlen((string) $suggestion->suggested_value) > 80)
                                 {{-- two long texts look alike in a sentence; the comparison below shows the change --}}
                                 پیشنهاد می‌کند متن <b>{{ $suggestion->field_label }}</b> این {{ $typeLabel }} را تغییر دهد، چنان‌که در مقایسۀ زیر آمده است@if($suggestedPerson) و به شخص <span class="tabular-nums">#{{ $fa($suggestedPerson) }}</span> پیوند بخورد@endif.
                             @else
-                                پیشنهاد می‌کند <b>{{ $suggestion->field_label }}</b> این {{ $typeLabel }} از <b>{{ $quote($current) }}</b> به <b>{{ $quote($suggestion->suggested_value) }}</b> تغییر کند@if($suggestedPerson) و به شخص <span class="tabular-nums">#{{ $fa($suggestedPerson) }}</span> پیوند بخورد@endif.
+                                پیشنهاد می‌کند <b>{{ $suggestion->field_label }}</b> این {{ $typeLabel }} از <b>{{ $quote($suggestion->shownValue($current)) }}</b> به <b>{{ $quote($suggestion->shownValue($suggestion->suggested_value)) }}</b> تغییر کند@if($suggestedPerson) و به شخص <span class="tabular-nums">#{{ $fa($suggestedPerson) }}</span> پیوند بخورد@endif.
                             @endif
                             @break
                         @case('relation')
@@ -252,7 +252,7 @@
                         <div class="whitespace-pre-line leading-7 text-ink"><span class="text-xs text-muted">متن پیشنهاددهنده:</span> {{ $suggestion->suggested_value }}</div>
                     @endif
                     @if(! empty($payload['shelfmark']))
-                        <p>شمارۀ تازۀ پیشنهادی: <b>{{ $payload['shelfmark'] }}</b></p>
+                        <p>شمارۀ تازۀ پیشنهادی: <b>{{ \App\Support\ShownShelfmark::text($payload['shelfmark'], $suggestion->suggestable?->library, $suggestion->suggestable?->city) }}</b></p>
                     @endif
                     @if(($relation['apply'] ?? null) === 'volume_cataloger')
                         {{-- what the submitter chose for a source's cataloger (step 14.58) --}}

@@ -254,6 +254,19 @@ class FieldSuggestion extends Model
         return (string) $value;
     }
 
+    /**
+     * A value of the suggestion as a page shows it: a shelfmark of a library that writes its shelfmarks as a pair of
+     * numbers laid out as the copy's own is (backlog item 197). Every other value is returned as it is.
+     */
+    public function shownValue(?string $value): ?string
+    {
+        if ($value === null || $this->field_name !== 'shelfmark' || ! $this->suggestable instanceof \App\Models\Manuscript) {
+            return $value;
+        }
+
+        return \App\Support\ShownShelfmark::text($value, $this->suggestable->library, $this->suggestable->city);
+    }
+
     /** Where the suggestion is about: a record, or for site feedback the page it was sent from. */
     public function getPlaceLabelAttribute(): string
     {
