@@ -1222,7 +1222,15 @@ class PrintedPage
         if ($found !== null) {
             return ['volume' => $volume->volume_number, 'page' => $found];
         }
+        // the volume's front matter comes before its first page, and the next volume's before that volume's first
+        // page (step 14.759): such a neighbour has `front`, its place among the front pages, in place of `page`
+        if ($step < 0 && ($front = FrontPage::edge($volume, last: true))) {
+            return $front;
+        }
         $other = SourceVolume::where('source_id', $source->id)->where('volume_number', $volume->volume_number + $step)->first();
+        if ($other && $step > 0 && ($front = FrontPage::edge($other, last: false))) {
+            return $front;
+        }
         $edge = $other ? self::edge($other, -$step) : null;
 
         return $edge !== null ? ['volume' => $other->volume_number, 'page' => $edge] : null;
@@ -1233,7 +1241,7 @@ class PrintedPage
      * step of 1 and its first for -1 (the edge a reader comes to from the volume before or after). A volume kept by
      * entry has every page its entries cover.
      */
-    private static function edge(SourceVolume $volume, int $step, ?int $page = null): ?int
+    public static function edge(SourceVolume $volume, int $step, ?int $page = null): ?int
     {
         $forward = $page !== null ? $step > 0 : $step < 0;
         if (self::hasPageTexts($volume)) {

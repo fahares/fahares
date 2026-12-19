@@ -197,7 +197,12 @@
                     $entryCards = $sources->cards()->reject(fn ($e) => $e->isMention());
                     $coveredPages = $entryCards->filter(fn ($e) => $e->sourceItem)->map(fn ($e) => [$e->sourceVolume?->facsimile_code, $e->volumeNumber(), $e->sourceItem->page_start, $e->sourceItem->page_end]);
                     $covered = fn ($vp) => $coveredPages->contains(fn ($c) => $c[0] === $vp['catalog'] && $c[1] === (int) $vp['volume'] && $vp['page'] >= $c[2] && $vp['page'] <= $c[3]);
-                    $viewerPages = collect(\App\Support\BibliographyLinks::viewerPages($bibliography))->reject($covered);
+                    $viewerPages = collect(\App\Support\BibliographyLinks::viewerPages($bibliography))->reject($covered)
+                        ->map(fn ($vp) => ['vp' => $vp, 'source' => \App\Support\BibliographyLinks::viewerSource($vp)]);
+                    // a cited page of a union catalogue (Dena) goes with Fankha, after the first-hand sources, and does
+                    // not make the page first-hand (step 14.761)
+                    [$secondHandPages, $viewerPages] = $viewerPages->partition(fn ($p) => $p['source']?->kind === \App\Models\Source::KIND_UNION_CATALOGUE);
+                    $viewerPages = $viewerPages->pluck('vp');
                     // the printed catalogues of its copies that introduce the work (step 14.378)
                     $workCatalogues = \App\Support\WorkCatalogues::for($work);
                     // Fankha's card and text left out, but for its audience, when the reader sees the work in a bibliography
@@ -206,27 +211,12 @@
                     $visibility = \App\Support\SourceVisibility::forViewer();
                 @endphp
                 @foreach($viewerPages as $vp)
-                    @php
-                        // a page a page map placed (Sezgin's German pages, step 14.527): the cited page, and the image's beside it
-                        $vpRef = Num::digits(__('ج :volume، :unit :page', ['volume' => $vp['volume'], 'unit' => __(config("bibliography.sources.{$vp['catalog']}.unit", 'ص')), 'page' => ($vp['cited'] ?? $vp['page'])])
-                            . (isset($vp['printed']) ? " ({$vp['printed']})" : ''));
-                        $vpField = \App\Suggestions\SuggestionRegistry::bibliographyPageName($vp);
-                        $vpThumb = asset('storage/catalogs/' . $vp['catalog'] . '/v' . str_pad($vp['volume'], 2, '0', STR_PAD_LEFT) . '/p' . str_pad($vp['page'], 4, '0', STR_PAD_LEFT) . '.webp');
-                    @endphp
-                    <div class="space-y-2 pb-4 border-b border-line" data-viewer-card>
-                        <div class="text-sm font-bold text-ink">{{ $vp['catalogName'] }}، {{ $vpRef }} @if(\App\Suggestions\SuggestionRegistry::bibliographyPageField($vpField))<x-suggest.field :name="$vpField" class="ms-1" />@endif</div>
-                        <button type="button" @click="$dispatch('open-catalog-viewer', @js($vp))" class="block w-full group cursor-pointer" title="{{ __('دیدن برگه در :source', ['source' => $vp['catalogName']]) }}">
-                            <div class="aspect-[16/9] lg:aspect-[4/3] overflow-hidden border border-line bg-white">
-                                <img src="{{ $vpThumb }}" alt="{{ __('برگۀ :ref در :source', ['ref' => $vpRef, 'source' => $vp['catalogName']]) }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:opacity-90 transition" onerror="this.closest('[data-viewer-card]').remove()">
-                            </div>
-                            <span class="block mt-1.5 text-xs font-semibold text-cinnabar">{{ __('دیدن برگه در :source', ['source' => $vp['catalogName']]) }}</span>
-                        </button>
-                        @if($vpText = \App\Support\PrintedPage::urlForViewer($vp))
-                            <a href="{{ $vpText }}" class="inline-block text-xs text-muted hover:text-cinnabar" data-page-text>{{ __('متن صفحه ←') }}</a>
-                        @endif
-                    </div>
+                    <x-source.viewer-card :vp="$vp" />
                 @endforeach
-                @php [$secondHandCards, $firstHandCards] = $visibility->filter($entryCards, $seesFirstHand)->partition(fn ($e) => $e->isSecondHand()); @endphp
+                @php
+                    [$secondHandCards, $firstHandCards] = $visibility->filter($entryCards, $seesFirstHand)->partition(fn ($e) => $e->isSecondHand());
+                    $secondHandPages = $secondHandPages->filter(fn ($p) => $visibility->shows($p['source'], $seesFirstHand))->pluck('vp');
+                @endphp
                 @foreach($firstHandCards as $entry)
                     <x-source.page-card :entry="$entry" :record="$work" />
                 @endforeach
@@ -248,9 +238,12 @@
                         </div>
                     </details>
                 @endif
-                @if($secondHandCards->isNotEmpty())
-                    {{-- Fankha's own card after the others (backlog item 147) --}}
+                @if($secondHandCards->isNotEmpty() || $secondHandPages->isNotEmpty())
+                    {{-- Fankha's own card after the others (backlog item 147), and Dena's cited pages (step 14.761) --}}
                     <x-source.secondary>
+                        @foreach($secondHandPages as $vp)
+                            <x-source.viewer-card :vp="$vp" />
+                        @endforeach
                         @foreach($secondHandCards as $entry)
                             <x-source.page-card :entry="$entry" :record="$work" />
                         @endforeach

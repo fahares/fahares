@@ -4,6 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\Manuscript;
 use App\Models\Person;
+use App\Models\Source;
+use App\Models\SourceEntry;
+use App\Models\User;
 use App\Models\Work;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
@@ -104,5 +107,29 @@ class WorkPageTest extends TestCase
         $this->assertSame('translation', \App\Support\WorkRelationLinker::formOf(['verse', 'translation']));
         $this->assertSame('verse', \App\Support\WorkRelationLinker::formOf(['treatise', 'verse']));
         $this->assertNull(\App\Support\WorkRelationLinker::formOf([]));
+    }
+
+    public function test_a_cited_page_of_dena_comes_after_the_first_hand_sources()
+    {
+        // step 14.761: Dena, like Fankha, is compiled from the printed catalogues; its page in the bibliography came first
+        Source::firstOrCreate(['code' => 'dena'], ['kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'فهرستوارۀ دست‌نوشته‌های ایران (دنا)', 'short_name' => 'دنا']);
+        Source::firstOrCreate(['code' => 'dharia'], ['kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'الذریعة الی تصانیف الشیعة', 'short_name' => 'الذریعة']);
+        $work = Work::create(['primary_title' => 'اثر آزمایشی دنا', 'clean_title' => 'اثر آزمایشی دنا', 'slug' => 'work-dena-' . uniqid()]);
+        SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $work->id, 'role' => SourceEntry::ROLE_CITATION, 'origin' => SourceEntry::ORIGIN_FANKHA,
+            'citation_text' => 'دنا 347/2 (20 نسخه)', 'sort_order' => 1]);
+        $dharia = SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $work->id, 'role' => SourceEntry::ROLE_CITATION, 'origin' => SourceEntry::ORIGIN_FANKHA,
+            'citation_text' => 'الذریعة 507/2', 'sort_order' => 2]);
+
+        // an editor sees both: al-Dhari'a first, Dena under the second-hand heading
+        $this->actingAs(User::factory()->create(['role' => 'editor']))->get(route('works.show', $work))->assertOk()
+            ->assertSeeInOrder(['در مآخذ کتاب‌شناسی', 'دیدن برگه در الذریعة', 'مأخذ دست دوم', 'دیدن برگه در دنا']);
+        auth()->logout();
+
+        // a guest who sees al-Dhari'a's page does not get Dena's, a fallback source like Fankha
+        $this->get(route('works.show', $work))->assertOk()->assertSee('دیدن برگه در الذریعة')->assertDontSee('دیدن برگه در دنا');
+
+        // nor does Dena's page alone make the page first-hand: with no other page the guest sees it
+        $dharia->delete();
+        $this->get(route('works.show', $work))->assertOk()->assertSee('دیدن برگه در دنا')->assertSee('مأخذ دست دوم');
     }
 }
