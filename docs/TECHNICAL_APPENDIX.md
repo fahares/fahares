@@ -19343,3 +19343,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۷۳۵: `see` برای الأعلام
 - **پیکربندی:** `config/page_links.php` در `zirikli.references.see`، با الگوی گیومه، `prefix_words = 3` و `subject_check = false`.
 - **روضات:** آزموده شد و ۰ پیوند داد. عنوان مدخل‌هایش با لقب آغاز می‌شود، و پیوندش به برابری درون عنوان (نه آغاز آن) نیاز دارد.
+### گام ۱۴.۷۳۷: `see` با `within` (روضات)
+- **`within`:** `['min_words' => 2, 'honours' => [...]]`، که `seeWithin()` آن را می‌خواند. روش‌ها `see:within` و `see:within:several` هستند، و `see:within` به فهرست `ENABLED` افزوده شد.
+- **جست‌وجو:** با `str_contains` روی عنوان‌های بهنجارشده و با مرز فاصله انجام می‌شود. جایی که پیش از نام، پس از کنار گذاشتن لقب‌ها، «بن/ابن/بنت» آمده باشد رد می‌شود.
+- **آغاز بریده:** باید `max(min_words, 3)` واژه غیر از «بن/ابن/ابو/بنت» داشته باشد.
