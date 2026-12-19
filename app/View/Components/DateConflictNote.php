@@ -31,7 +31,7 @@ class DateConflictNote extends Component
      * «تاریخ کتابت» and «این نسخه» the way Persian does.
      * @i18n
      */
-    private const ANSWER_THIS = [
+    public const ANSWER_THIS = [
         'birth' => 'تاریخ تولد این شخص', 'death' => 'تاریخ وفات این شخص', 'period' => 'دورۀ زندگی این شخص',
         'composition' => 'تاریخ تألیف این اثر', 'copy' => 'تاریخ کتابت این نسخه',
     ];
@@ -40,7 +40,7 @@ class DateConflictNote extends Component
      * The date of another record as an answer.
      * @i18n
      */
-    private const ANSWER_OF = [
+    public const ANSWER_OF = [
         'birth' => 'تاریخ تولد «:title»', 'death' => 'تاریخ وفات «:title»', 'period' => 'دورۀ زندگی «:title»',
         'composition' => 'تاریخ تألیف «:title»', 'copy' => 'تاریخ کتابت «:title»',
     ];
