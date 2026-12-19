@@ -13657,7 +13657,7 @@ PHP 8.3 و Laravel 13، پایگاه داده‌ی MariaDB، موتور جستج
 - **دست‌نخورده:** عنوان فهرست‌ها (۲۹۵ منبع) فارسی است و ترجمۀ عنوان کتاب تصمیم کاربر است. عنوان‌هایی که از دادۀ کش‌شده یا API به صفحه می‌رسند (جدول‌های آمار، پیشنهادهای جست‌وجو) هنوز با حروف خودشان‌اند.
 - **آزمون:** `ArabicSpellingTest` (۱۱ آزمون تازه). migration ندارد.
 - **پس از استقرار (با تأیید کاربر):** `people:arabic-names import --file=database/data/people_ar_step14_738.tsv --write` و سپس `scout:import "App\Models\Person"` برای همان‌ها.
-- **اجرا در production (۲۸ آذر ۱۴۰۵، با تأیید کاربر):** `people:arabic-names import --file=database/data/people_ar_step14_738.tsv --write` با `prod-run`، پس از اجرای آزمایشی با همان شمار: ۲۹ نوشته، ۰ دستی، ۰ ردشده. تنها `name_ar` و `name_ar_source` (`model`) همان ۲۹ ردیف عوض شد؛ پیش از آن هر ۲۹ ردیف نام عربی نداشتند. `fahares:reviewed-drift` پس از اجرا: همۀ اصلاح‌های بازبینی‌شده برجاست. پشتیبان ردیف‌ها: `../fahares-sources/backups/step13/people_name_ar_before_step14_738_import.json`. نمایۀ جست‌وجوی این اشخاص هنوز تازه نشده است.
+- **اجرا در production (۲۸ آذر ۱۴۰۵، با تأیید کاربر):** `people:arabic-names import --file=database/data/people_ar_step14_738.tsv --write` با `prod-run`، پس از اجرای آزمایشی با همان شمار: ۲۹ نوشته، ۰ دستی، ۰ ردشده. تنها `name_ar` و `name_ar_source` (`model`) همان ۲۹ ردیف عوض شد؛ پیش از آن هر ۲۹ ردیف نام عربی نداشتند. `fahares:reviewed-drift` پس از اجرا: همۀ اصلاح‌های بازبینی‌شده برجاست. پشتیبان ردیف‌ها: `../fahares-sources/backups/step13/people_name_ar_before_step14_738_import.json`. سپس نمایۀ جست‌وجوی همان ۲۹ شخص با `prod-run` تازه شد (`searchable()` روی همان شناسه‌ها، نه `scout:import` کل جدول)؛ جست‌وجوی «بلوتارخ» رکورد پلوتارک را می‌آورد.
 
 #### گام ۱۴.۷۳۹ — نسخه‌های کتابخانۀ ملی بیرون از بازۀ جلدشان (۲۸ آذر ۱۴۰۵)
 
