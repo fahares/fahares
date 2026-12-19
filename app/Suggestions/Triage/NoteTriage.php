@@ -46,6 +46,9 @@ final class NoteTriage
 
     public const CANDIDATES = 12;
 
+    /** A refusal that says the record already holds what the proposal asks */
+    public const ALREADY = 'رکورد هم‌اکنون همین را دارد.';
+
     private const ENTRY_TEXT = 3000;
 
     public function __construct(private readonly NoteTriager $triager) {}
@@ -87,9 +90,10 @@ final class NoteTriage
                 }
             }
         }
+        $already = $refused !== [] && count(array_filter($refused, fn ($r) => str_ends_with($r, self::ALREADY))) === count($refused);
         $outcome = match (true) {
             $made !== [] => 'suggested',
-            $answer['verdict'] === 'none' => 'none',
+            $answer['verdict'] === 'none' || $already => 'none',
             default => 'unsure',
         };
 
@@ -208,14 +212,25 @@ final class NoteTriage
             if (! $field) {
                 throw ValidationException::withMessages(['id' => 'فیلد پیدا نشد.']);
             }
-            if ($value === trim((string) SuggestionRegistry::currentValue($record, $field))) {
-                throw ValidationException::withMessages(['suggested_value' => 'مقدار پیشنهادی همان مقدار کنونی است.']);
+            $current = trim((string) SuggestionRegistry::currentValue($record, $field));
+            // an empty value asks for the field to be emptied (step 14.775), where it may be
+            $clear = $value === '';
+            if ($clear && (! SuggestionRegistry::clearable($field) || $current === '')) {
+                throw ValidationException::withMessages(['suggested_value' => $current === '' ? self::ALREADY : 'این فیلد را نمی‌توان خالی کرد.']);
+            }
+            if (! $clear && $value === $current) {
+                throw ValidationException::withMessages(['suggested_value' => self::ALREADY]);
             }
             $same = FieldSuggestion::where('suggestable_type', $record::class)->where('suggestable_id', $record->getKey())
                 ->where('status', 'pending')->where('field_name', $field['name'])->where('suggested_value', $value)->exists();
-            $input += ['kind' => 'field', 'field_name' => $field['name'], 'suggested_value' => $value];
+            $input += ['kind' => 'field', 'field_name' => $field['name'], 'suggested_value' => $value] + ($clear ? ['clear' => true] : []);
         } else {
             $candidates = TriageTargets::find($kind, $record, $proposal);
+            // the work it is said to be of is the copy's own: the note asks for what is already so (step 14.775)
+            if ($kind === 'move_to_work' && count($candidates) === 1 && $candidates[0]->getKey() === (int) $record->work_id) {
+                throw ValidationException::withMessages(['target_id' => self::ALREADY]);
+            }
+            $candidates = array_values(array_filter($candidates, fn ($c) => ! ($kind === 'move_to_work' && $c->getKey() === (int) $record->work_id)));
             if (count($candidates) !== 1) {
                 $found = array_map(fn ($r) => ['id' => $r->getKey()] + SuggestionRegistry::describe($r), array_slice($candidates, 0, 5));
                 throw ValidationException::withMessages(['target_id' => $candidates ? 'مقصد یکتا پیدا نشد (' . count($candidates) . ' نامزد).' : 'مقصد در فهارس پیدا نشد.']);
