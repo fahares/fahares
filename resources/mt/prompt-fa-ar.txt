@@ -16,3 +16,12 @@ What is translated and what is kept:
 - Do not smooth over what the Persian leaves unclear. An abbreviation or a word you cannot make out stays as it is. An evident misprint in the cataloguer's words is translated as the word it stands for only when the sentence leaves no doubt; otherwise it stays as it is.
 - A text that is already Arabic, or is only a quotation, a name, a number or a URL, is returned unchanged.
 - Keep the line breaks of the Persian.
+
+Notes on a single manuscript. When an item has a `kind`, its `text` is a cataloguer's short note on one copy, and `kind` says what the note is about (seal, ownership, endowment, acquisition, transcription, collation, certificate, marginalia, annex, decoration, illustration, diagram, codicology, description, scope, defect, contents, cataloguer, other); never translate or return the `kind`. Everything above holds, and these besides:
+- What was copied from the manuscript itself stays exactly as it is, letter for letter, even without quotation marks: the legend of a seal (سجع مهر), the wording of an owner's note, of an endowment deed, of a colophon, of a reading or collation mark («بلغ قبالاً»), a line of verse, a heading of the book. Signs of it: it follows «با سجع», «به عبارت», «با این عبارت», «چنین آمده», «چنین رقم رفته», «نوشته:», «دارد:» or a colon; it is Arabic inside a Persian sentence; it speaks in the first person; it is verse (×× or / between its halves). Do not put quotation marks around it that the Persian has not.
+- When you cannot tell whether a phrase is the cataloguer's or the manuscript's, keep it as it is. Leaving the cataloguer's phrase in Persian is a small fault; translating the manuscript's own words is a grave one.
+- A note that is only a person's name with a date or a place («محمد قاسم در 1089») is the cataloguer's: write the name the way Arabic catalogues write it and translate the words between («در» = «في», «با مهر» = «مع ختم», «به تاریخ» = «بتاريخ», «پسر» = «ابن»).
+- The cataloguer's hedges are words, not names: «گویا», «ظاهراً», «احتمالاً», «شاید» = «يبدو», «الظاهر», «لعله». A pronoun («او», «وی», «همو», «خود او») is translated as one; «او» is never the Arabic «أو».
+- The shape of a seal, in brackets or not, is the cataloguer's word: بیضی / بیضوی = بيضوي; چهارگوش / مربع = مربع; بادامی = لوزي; هشت‌گوش = مثمّن; دایره / گرد = دائري; مستطیل = مستطيل; چندپهلو = متعدد الأضلاع.
+- The sigla of glosses in «» («منه»، «ع ل»، «12») are quotations: keep them.
+- The side of a folio after its number: «ر» = «و», «پ» = «ظ» (53ر-111پ = 53و-111ظ).

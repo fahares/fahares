@@ -77,7 +77,7 @@ class DerivedDataTest extends TestCase
             // Saved as a model: the hook ranges it
             $copy = Manuscript::find($this->copy($work));
             $copy->update(['copy_date_raw' => 'نزدیک عصر مؤلف']);
-            $this->assertSame([1050, 1125, 'probable', 'نزدیک عصر مؤلف'], [$copy->copy_date_from, $copy->copy_date_to, $copy->copy_date_certainty, $copy->copy_date_hedge_raw]);
+            $this->assertSame([1050, 1125, null, 'نزدیک عصر مؤلف'], [$copy->copy_date_from, $copy->copy_date_to, $copy->copy_date_certainty, $copy->copy_date_hedge_raw]);
             // Written with DB::table: refresh-derived finds it and ranges it
             $other = $this->copy($work, ['copy_date_raw' => 'در حیات مؤلف']);
             $this->artisan('fahares:refresh-derived', ['--apply' => true, '--show' => 500])->assertSuccessful();

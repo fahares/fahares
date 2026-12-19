@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Stores one translation line (step 14.664, moved out of mt:import in step 14.709 so that mt:translate stores exactly
  * as the import does). A line is {type, field, locale, hash, ids, value, model, prompt}; the type `manuscript_note`
- * (step 14.666) is the translation of a text kept by its hash, whose `ids` are not read.
+ * (step 14.666; its field `notes` for the old lists, `text` for a typed note, step 14.757) is the translation of a text
+ * kept by its hash, whose `ids` are not read.
  *
  * A translation is written only for a record whose text still has the wording that was translated (`hash`); a row a
  * person wrote or read is never replaced; the same value again changes nothing. The records' own texts are only read.
@@ -25,7 +26,7 @@ final class MachineTranslationWriter
     public static function write(array $line, bool $write): array
     {
         $counts = self::COUNTS;
-        if (($line['type'] ?? null) === 'manuscript_note') {
+        if (($line['type'] ?? null) === MachineTranslations::NOTE_TYPE) {
             self::writeText($line, $write, $counts);
 
             return $counts;
@@ -89,7 +90,7 @@ final class MachineTranslationWriter
     {
         $value = is_string($line['value'] ?? null) ? trim($line['value']) : '';
         $locale = $line['locale'] ?? null;
-        if (($line['field'] ?? null) !== 'notes' || $value === '' || ! is_string($locale) || $locale === config('locales.default')
+        if (! in_array($line['field'] ?? null, ['notes', MachineTranslations::NOTE_FIELD], true) || $value === '' || ! is_string($locale) || $locale === config('locales.default')
             || ! config("locales.supported.{$locale}") || ! is_string($line['hash'] ?? null) || preg_match('/^[0-9a-f]{40}$/', $line['hash']) !== 1) {
             $counts['bad_line']++;
 

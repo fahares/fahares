@@ -25,6 +25,15 @@ final class MachineTranslations
         'work' => ['model' => Work::class, 'fields' => ['description'], 'context' => ['primary_title' => 'title', 'author_name' => 'author']],
     ];
 
+    /**
+     * The typed notes of the copies (manuscript_notes.text) in the files and in the nightly run (step 14.757): a
+     * translation kept by the text, not by a record (machine_text_translations), so a wording edited later is a new
+     * text that waits for its own translation.
+     */
+    public const NOTE_TYPE = 'manuscript_note';
+
+    public const NOTE_FIELD = 'text';
+
     /** Whether pages of the language show translations */
     public static function enabled(?string $locale = null): bool
     {
@@ -98,17 +107,31 @@ final class MachineTranslations
      */
     public static function workLanguages(array $ids): array
     {
+        return self::languages(Work::class, $ids);
+    }
+
+    /**
+     * The same for the records of any model that has source entries (a copy, for its notes: step 14.757)
+     *
+     * @param  array<int, int>  $ids
+     * @return array<int, string>
+     */
+    public static function languages(string $model, array $ids): array
+    {
         $languages = [];
         if ($ids === []) {
             return $languages;
         }
-        $rows = DB::table('source_entries as e')->join('sources as s', 's.id', '=', 'e.source_id')
-            ->where('e.citable_type', Work::class)->whereIn('e.citable_id', $ids)->whereNotNull('s.language')
-            ->where(fn ($q) => $q->where('e.is_primary', true)
-                ->orWhere(fn ($q) => $q->where('e.role', \App\Models\SourceEntry::ROLE_ENTRY)->where('e.origin', \App\Models\SourceEntry::ORIGIN_CATALOGUE)))
-            ->orderByDesc('e.is_primary')->orderBy('e.id')->get(['e.citable_id', 's.language']);
-        foreach ($rows as $row) {
-            $languages[$row->citable_id] ??= $row->language;
+        // MariaDB turns a list of 1,000 values or more into a subquery and then reads every entry of the type
+        foreach (array_chunk($ids, 500) as $some) {
+            $rows = DB::table('source_entries as e')->join('sources as s', 's.id', '=', 'e.source_id')
+                ->where('e.citable_type', $model)->whereIn('e.citable_id', $some)->whereNotNull('s.language')
+                ->where(fn ($q) => $q->where('e.is_primary', true)
+                    ->orWhere(fn ($q) => $q->where('e.role', \App\Models\SourceEntry::ROLE_ENTRY)->where('e.origin', \App\Models\SourceEntry::ORIGIN_CATALOGUE)))
+                ->orderByDesc('e.is_primary')->orderBy('e.id')->get(['e.citable_id', 's.language']);
+            foreach ($rows as $row) {
+                $languages[$row->citable_id] ??= $row->language;
+            }
         }
 
         return $languages;

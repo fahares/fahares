@@ -102,7 +102,7 @@ class MachineTranslateCommandTest extends TestCase
 
         $this->assertSame(2, MachineTranslation::count());
         $row = MachineTranslation::where('translatable_id', $twin->id)->first();
-        $this->assertSame(['رسالة في آداب الكتابة.', 'ar', 'machine', ClaudeTranslator::MODEL, 'fa-ar-2', MachineTranslations::hash($one->description)],
+        $this->assertSame(['رسالة في آداب الكتابة.', 'ar', 'machine', ClaudeTranslator::MODEL, 'fa-ar-3', MachineTranslations::hash($one->description)],
             [$row->value, $row->locale, $row->origin, $row->model, $row->prompt_version, $row->source_hash]);
         $this->assertNull($row->reviewed_at);
         $batch = $batch->fresh();
@@ -318,6 +318,96 @@ class MachineTranslateCommandTest extends TestCase
         $this->assertSame('open', $batch->fresh()->status);
         $this->assertSame(0, MachineTranslationFailure::count());
         $this->assertSame(0, MachineTranslation::count());
+    }
+
+    private function note(string $text, string $type = 'seal', ?string $lang = null): \App\Models\ManuscriptNote
+    {
+        $work = $this->work('');
+        $copy = \App\Models\Manuscript::create(['work_id' => $work->id, 'sequence_number' => 1, 'volume_number' => 1, 'page_start' => 1, 'shelfmark' => 'n-' . uniqid()]);
+
+        return \App\Models\ManuscriptNote::create(['manuscript_id' => $copy->id, 'position' => 1, 'type' => $type, 'text' => $text, 'typed_by' => 'sonnet', 'lang' => $lang]);
+    }
+
+    /** Step 14.757: the typed notes of the copies wait for a translation too, after the works' texts */
+    public function test_the_typed_notes_go_with_their_kind_and_are_stored_by_their_text(): void
+    {
+        $this->work('رساله‌ای است در آداب کتابت.');
+        $one = $this->note('وقف‌نامه کتاب به تاریخ 1251 با مهر «عبده حسن الحسینی» (بیضی)', 'endowment');
+        $this->note('وقف‌نامه کتاب به تاریخ 1251 با مهر «عبده حسن الحسینی» (بیضی)', 'endowment');
+        $this->note('Bound in leather.', 'codicology', 'en');
+        $this->translator->answers[$one->text] = 'وقفية الكتاب بتاريخ 1251 مع ختم «عبده حسن الحسینی» (بيضوي)';
+        $batch = $this->submitAndEnd();
+
+        $sent = array_values($this->translator->batches['batch_1']);
+        $this->assertSame(['work', 'manuscript_note'], array_column($sent, 'type'), 'the works first, a wording of two notes once, no English note');
+        $this->assertSame(['text', 'endowment', 2], [$sent[1]['field'], $sent[1]['kind'], count($sent[1]['ids'])]);
+        $this->assertStringContainsString('"kind":"endowment"', ClaudeTranslator::userMessage($sent[1]));
+
+        $this->run709(['--write' => true, '--collect-only' => true])->assertSuccessful();
+
+        $row = \App\Models\MachineTextTranslation::where('source_hash', MachineTranslations::hash($one->text))->firstOrFail();
+        $this->assertSame(['وقفية الكتاب بتاريخ 1251 مع ختم «عبده حسن الحسینی» (بيضوي)', 'ar', 'machine', 'fa-ar-3'], [$row->value, $row->locale, $row->origin, $row->prompt_version]);
+        $this->assertSame(2, $batch->fresh()->stored, 'the work and the wording of the two notes');
+
+        // nothing is pending now
+        $this->run709()->assertSuccessful();
+        $this->assertCount(1, $this->translator->batches);
+    }
+
+    public function test_a_note_whose_persian_is_edited_waits_for_a_translation_again(): void
+    {
+        $note = $this->note('مقابله شده با اصل مصنف', 'collation');
+        \App\Models\MachineTextTranslation::create(['source_hash' => MachineTranslations::hash($note->text), 'locale' => 'ar', 'value' => 'قوبلت على أصل المصنف', 'origin' => 'edited']);
+        $this->run709()->assertSuccessful();
+        $this->assertSame([], $this->translator->batches);
+
+        $note->update(['text' => 'مقابله شده با اصل مصنف در 1073']);
+        $this->translator->answers[$note->text] = 'قوبلت على أصل المصنف في 1073';
+        $this->submitAndEnd();
+        $this->assertSame([$note->text], array_column($this->translator->batches['batch_1'], 'text'));
+        $this->run709(['--write' => true, '--collect-only' => true])->assertSuccessful();
+
+        $this->assertSame('قوبلت على أصل المصنف في 1073', \App\Models\MachineTextTranslation::where('source_hash', MachineTranslations::hash($note->text))->value('value'));
+        $this->assertSame('edited', \App\Models\MachineTextTranslation::where('value', 'قوبلت على أصل المصنف')->value('origin'), 'the old wording keeps its row');
+    }
+
+    public function test_a_note_edited_while_its_batch_ran_is_stale(): void
+    {
+        $note = $this->note('مقابله شده با اصل مصنف', 'collation');
+        $this->translator->answers[$note->text] = 'قوبلت على أصل المصنف';
+        $batch = $this->submitAndEnd();
+        $note->update(['text' => 'مقابله نشده']);
+
+        $this->run709(['--write' => true, '--collect-only' => true])->assertSuccessful();
+
+        $this->assertSame(0, \App\Models\MachineTextTranslation::count());
+        $this->assertSame(1, $batch->fresh()->stale);
+    }
+
+    public function test_the_notes_stay_out_when_the_setting_is_off_and_the_export_writes_them(): void
+    {
+        $note = $this->note('با مهر او در آغاز کتاب');
+        $this->artisan('mt:export', ['type' => 'manuscript_note', 'field' => 'text', '--file' => $this->file])->assertSuccessful();
+        $line = json_decode(trim(file_get_contents(base_path($this->file))), true);
+        $this->assertSame(['manuscript_note', 'text', 'ar', MachineTranslations::hash($note->text), [$note->id], 'seal', $note->text],
+            [$line['type'], $line['field'], $line['locale'], $line['hash'], $line['ids'], $line['kind'], $line['text']]);
+
+        config(['services.anthropic.mt_notes' => false]);
+        $this->run709()->assertSuccessful();
+        $this->assertSame([], $this->translator->batches);
+    }
+
+    public function test_the_check_of_a_note_knows_a_quotation_without_marks(): void
+    {
+        $check = fn (string $fa, string $ar, bool $note = true) => \App\Support\MachineTranslation\TranslationCheck::faults($fa, $ar, 'end_turn', $note);
+        $colophon = 'برگ 125ر: تمام شد کتاب که از تصنیف شیخ است و این نسخه را در آن روز برای او نوشته شده';
+        $kept = 'الورقة 125و: تمام شد کتاب که از تصنیف شیخ است و این نسخه را در آن روز برای او نوشته شده';
+        $this->assertSame([], $check($colophon, $kept), 'what follows the colon was kept letter for letter');
+        $this->assertNotSame([], $check($colophon, $kept, false), 'a description is held to the old rule');
+        $this->assertSame([], $check('این کتاب را که از آن او است برای وی نوشته شده', 'این کتاب را که از آن او است برای وی نوشته شده'), 'a note that is only a quotation comes back as it is');
+        $this->assertNotSame([], $check('نسخه‌ای است که از روی آن برای این کتابخانه نوشته شده: خوب', 'نسخه‌ای است که از روی آن برای این کتابخانه نوشته شده: جيد'), 'the cataloguer\'s words left in Persian');
+        $this->assertNotSame([], $check('با مهر «عبده محمد حسین الرضوی» (بیضی)', 'مع ختم «عبد محمد حسين رضوي» (بيضوي)'), 'a short legend changed');
+        $this->assertSame([], $check('با مهر «عبده محمد حسین الرضوی» (بیضی)', 'مع ختم «عبده محمد حسین الرضوی» (بيضوي)'));
     }
 
     public function test_it_selects_what_the_export_exports(): void

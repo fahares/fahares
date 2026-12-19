@@ -19439,6 +19439,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **قالب:** `contributions/text-item.blade.php` (نشانه‌های `data-contribution-note` و `data-contribution-correction`)؛ برچسب آمار «اصلاح و تعلیق»، نوار سپاس `trans_choice(':count مشارکت')`، «نخستین مشارکت:». کلید بی‌مصرف `:count اصلاح` از `lang/ar.json` برداشته شد (`TranslationsTest` صورت جمع را فقط بر کلید `trans_choice` می‌پذیرد).
 - **آمار «رکورد اصلاح‌شده»** فقط رکوردهای پیشنهادها را می‌شمارد؛ جای متن رکورد نیست.
 
+### گام ۱۴.۷۵۶: `App\Support\Certainty`
+
+- `Certainty::LEVELS` (برچسب‌ها، `@i18n`)، `WORDS` (واژه ← درجه؛ واژۀ ناشناخته محتمل)، `of()` (هم با واژۀ خام هم با شکل `TextNormalizer::normalize`)، `DATE_WORDS` و `dateHedge()`: واژۀ آغازین تاریخ با فاصله، پرانتز یا چسبیده به رقم، «قرن»، «سده»، «ق N»، «حدود»، «اوایل/اواسط/اواخر»، «نیمه»، «در »، «از »، «عصر»، «زمان»، «نزدیک»؛ وگرنه «؟».
+- `CopyDateRange`: سه الگوی تکراری واژۀ تردید جای خود را به `Certainty::dateHedge` دادند و `HEDGES` خصوصی حذف شد. `relative()` درجه را فقط از واژۀ تردید می‌گیرد (`?? 'probable'` برداشته شد). عبارت «عصر مؤلف» همچنان در `copy_date_hedge_raw` می‌ماند، چون `DateEstimates\Loader::namesAuthorsTime` از آن می‌فهمد که بازه از وفات مؤلف ساخته شده است.
+- `PersonNameMatcher::certainty()` به `Certainty::of()` واگذار شد؛ `PersonNameMatcher::HEDGES` برای `MarkHedgedAuthorsCommand::hedgeOf` همان‌گونه ماند. `WorkPerson::CERTAINTIES` و `PersonPeriod::CERTAINTIES` لفظی ماندند (برای شمارش کلیدهای ترجمه) و `CertaintyTest` برابری‌شان را با `Certainty::LEVELS` می‌سنجد.
+- آزمون‌ها: `CertaintyTest`، `CopyDateRangeTest::test_a_hedge_word_glued_to_the_date_is_still_a_hedge`، و انتظار «عصر مؤلف» بی درجه در `CopyDateRangeTest` و `DerivedDataTest`.
+- تمرین: `fahares:fill-copy-date-ranges` روی `fahares_prod_20261216`: ۸۶۲ تغییر با کد تازه، ۱۷ با کد main (رانش پیشین). تفکیک: probable→null ۶۹۳ (+۲ با جابه‌جایی بازه)، null→probable ۱۴۹، null→doubtful ۳ (+۱ با بازۀ تازه)، و یک «در عصر مؤلف» بی بازه که بازه گرفت. `--works`: ۰ تغییر.
+
 ### گام ۱۴.۷۵۸: صفحۀ منبع، `sources.annotations` و `x-source.reader-notes`
 
 - **`TextContributions::sourceRows($source)`:** زیرپرس‌وجوی `UNION ALL` با ستون‌های `t`، `id`، `vol`، `pg`: پیوندهای بادار (`quote`) یادداشت‌های منتشرشده، با `GROUP BY note_id` و کمینۀ جلد و صفحه، و اصلاح‌های پذیرفته‌شده، هر دو با `LEFT JOIN` به `source_volumes` (صفحۀ خود پیوند) و `source_items` (صفحۀ نخست مدخل). `sourceCounts()` از همان، `SUM(t = …)` و `COUNT(DISTINCT vol, pg)`.
