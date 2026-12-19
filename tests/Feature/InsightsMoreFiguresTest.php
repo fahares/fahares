@@ -295,8 +295,7 @@ class InsightsMoreFiguresTest extends TestCase
             ->assertSee('نمونه از همین ارقام')
             ->assertSee('جدول داده‌ها')
             ->assertSee('data-insights-table="copies-by-century"', false)
-            ->assertSee('data-file="fahares-copies-by-century-library=' . $this->library->id . '.csv"', false)
-            ->assertSee('function insightsCsv', false)
+            ->assertSee(e(route('insights.export', ['library' => $this->library->id, 'table' => 'copies-by-century', 'format' => 'csv'])), false)
             ->assertSee('بلندترین ستون سدۀ ۱۱ است، با ۱۲ نسخه');
     }
 }

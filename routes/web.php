@@ -84,6 +84,8 @@ Route::post('/visits/beacon', VisitBeaconController::class)->name('visits.beacon
 // Statistical insights: figures built nightly by fahares:build-insights
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights');
 Route::get('/insights/lookup', [InsightsController::class, 'lookup'])->middleware('throttle:120,1')->name('insights.lookup');
+// One table of the page as an Excel or CSV file, under its filters (backlog item 204)
+Route::get('/insights/export', [InsightsController::class, 'export'])->middleware('throttle:10,1')->name('insights.export');
 // The cities of the map, asked for by its script (step 14.377)
 Route::get('/insights/map-data', [InsightsController::class, 'map'])->middleware('throttle:120,1')->name('insights.map');
 // The summary of a long list on a record page, asked for when not in the cache (backlog item 106)

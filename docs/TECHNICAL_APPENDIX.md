@@ -19381,3 +19381,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
 - `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
 - کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
+
+### گام ۱۴.۷۵۲: خروجی جدول‌های بینش (مورد ۲۰۴)
+
+- **نشانی:** `GET /insights/export` (`insights.export`، `throttle:10,1`)، با `table` (کلید `file` جدول در `InsightsTables`)، `format` و پارامترهای `InsightsScope`. پیش از نشانی `/insights/{topic}` تعریف شده است. دامنه از همان `InsightsController::scope()` می‌گذرد، پس ساخت دامنۀ تازه همان محدودیت ساعتی صفحه را دارد.
+- **`App\Support\InsightsExport`:** `tables($scope)` جدول‌ها را به کلید `file` می‌دهد، از `InsightsTables::for(Insights::spoken(Insights::localized(Insights::get($scope))))`، همان دادۀ صفحه. در دامنۀ تهی، جدول `firsthand` از `FirsthandCoverage::summary()` هم هست. `rows($table, $limit)` نام‌های ستون `name` را با `InsightsTables::shownNames` به زبان صفحه می‌برد و `''` را `null` می‌کند. `fileName()` همان پسوند دامنه را دارد که فایل CSV پیشین داشت (`fahares-copies-by-century-library=12`). `download()` برگه را برای زبان `rtl` راست‌به‌چپ می‌کند.
+- **`SearchExport::writeRows($headers, $rows, $format, $target, $rightToLeft)`:** بخش نوشتن `write()` که رکورد نمی‌شناسد: پوشۀ موقت، بریدن خانۀ بلند xlsx و بستن نویسنده در `finally`. `write()` اکنون ردیف‌ها را با یک generator به آن می‌دهد.
+- **سقف و آمار:** `min(MEMBER_LIMIT|GUEST_LIMIT, ExportQuota::remaining())`، و `ExportQuota::take` به شمار ردیف‌ها. در صفر، `ExportQuota::refuse`. `SearchLog` با `kind=export`، `type=insights`، `scope=insights`، `query` کلید جدول، `filters` دامنه و `results_count` شمار ردیف‌های جدول، فقط برای `SearchLog::isCountable`. در `admin/search_stats` برچسب `insights` «جدول بینش‌ها» است و پیوندش به `/insights` می‌رود.
+- **قالب:** `insights/data-table` پیوندها را درون `summary` دارد (`data-insights-export`). `insightsCsv()`، دکمۀ آن، `data-v` خانه‌ها و `$csvSuffix` در `insights/index` برداشته شدند.
+- **آزمون:** `InsightsExportTest` (پیوندها با فیلتر صفحه؛ CSV با BOM، سرستون‌ها و عددهای دامنه؛ xlsx راست‌به‌چپ با عدد؛ ثبت در `search_logs` و سهمیه؛ جدول ناشناخته ۴۰۴). `InsightsMoreFiguresTest` پیوند خروجی را به‌جای `data-file` می‌سنجد.

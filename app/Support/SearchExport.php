@@ -142,6 +142,20 @@ class SearchExport
     public static function write(iterable $records, string $type, string $format, string $target): void
     {
         $columns = self::columns($type);
+        $rows = (function () use ($records, $columns) {
+            foreach ($records as $record) {
+                yield array_map(fn ($value) => $value($record), array_values($columns));
+            }
+        })();
+        self::writeRows(array_keys($columns), $rows, $format, $target);
+    }
+
+    /**
+     * Writes a header and rows of plain values, the part of write() that does not know the records: also the tables of
+     * the insights pages (InsightsExport, backlog item 204). $rightToLeft turns the xlsx sheet right to left.
+     */
+    public static function writeRows(array $headers, iterable $rows, string $format, string $target, bool $rightToLeft = true): void
+    {
         $csv = $format === 'csv';
         $tempFolder = $csv ? null : self::makeTempFolder();
         if ($csv) {
@@ -154,11 +168,10 @@ class SearchExport
         try {
             $writer->openToFile($target);
             if (! $csv) {
-                $writer->getCurrentSheet()->setSheetView((new SheetView)->setRightToLeft(true));
+                $writer->getCurrentSheet()->setSheetView((new SheetView)->setRightToLeft($rightToLeft));
             }
-            $writer->addRow(Row::fromValues(array_keys($columns), (new Style)->setFontBold()));
-            foreach ($records as $record) {
-                $values = array_map(fn ($value) => $value($record), array_values($columns));
+            $writer->addRow(Row::fromValues($headers, (new Style)->setFontBold()));
+            foreach ($rows as $values) {
                 $writer->addRow(Row::fromValues($csv ? $values : array_map(self::fitCell(...), $values)));
             }
         } finally {

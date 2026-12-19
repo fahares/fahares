@@ -111,8 +111,6 @@
     @php $notes = \App\Support\InsightsNotes::for(\App\Support\Insights::spoken($data)); @endphp
     @php
         $tables = \App\Support\InsightsTables::for(\App\Support\Insights::spoken($data));
-        // The scope in the name of a downloaded file: «-author=1110-century=5-8»
-        $csvSuffix = $scope->isEmpty() ? '' : '-' . trim(preg_replace('/[^\p{L}\p{N}=._-]+/u', '-', urldecode(http_build_query($scope->query()))), '-');
     @endphp
     @if(! $topic)
     <dl class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
