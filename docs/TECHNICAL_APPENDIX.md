@@ -19374,3 +19374,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
 - درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
+
+### گام ۱۴.۷۴۵: هشت شمارۀ گرفته‌شده
+
+- اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` با query builder، چک `ProtectedColumns`، `AuditLog` «update» با `corpus_fix` = «step 14.745 taken shelfmarks read from the catalogues (user decision)»؛ `ManuscriptReview` (`fankha_shelfmark`) با `status = fixed` و `decision` به همان شکل گام ۱۴.۷۱۶ (`step`، `evidence`، `audit_log`). داوری‌ها در `fahares-sources/fankha/pdf-check/shelfmarks/verdict_5.json`.
+- هشدار تازه در `INSTRUCTIONS.md` همان پوشه: شمارۀ مجموعه در برخی فهرست‌ها سرعنوانِ پیش از مدخل است (گام ۱۴.۷۴۲).
