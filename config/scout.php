@@ -158,6 +158,9 @@ return [
                     'has_autograph',
                     'bibliographies',
                     'author_ids',
+                    // what the cataloguer gave with doubt (backlog item 18, step 14.773)
+                    'era_hedged',
+                    'hedged_author_ids',
                     'related_person_ids',
                 ],
                 'sortableAttributes' => [
@@ -260,6 +263,11 @@ return [
                     'author_ids',
                     'copy_from',
                     'copy_to',
+                    // what the cataloguer gave with doubt (backlog item 18, step 14.773)
+                    'copy_hedged',
+                    'place_hedged',
+                    'hedged_scribe_ids',
+                    'hedged_author_ids',
                     'copy_century',
                     'note_types',
                 ],

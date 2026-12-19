@@ -114,8 +114,9 @@ class RefreshDerivedCommand extends Command
             }
         }, 'manuscripts.id', 'id');
         DB::table('works')->select(DerivedData::WORK_COLUMNS)->orderBy('id')->chunkById(5000, function ($rows) {
+            $guard = \App\Suggestions\ProtectedColumns::for(\App\Models\Work::class, $rows->pluck('id')->all());
             foreach ($rows as $row) {
-                if ($cols = DerivedData::workChanges($row)) {
+                if ($cols = DerivedData::workChanges($row, $guard)) {
                     $this->add('composition_date_range', $row->id, "#{$row->id} «{$row->composition_date_raw}»: {$row->composition_date_from}–{$row->composition_date_to} → {$cols['composition_date_from']}–{$cols['composition_date_to']}");
                 }
             }

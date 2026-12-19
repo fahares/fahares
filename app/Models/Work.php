@@ -33,7 +33,9 @@ class Work extends Model
             }
             // ...and its range, certainty and hedge word, as for a copy's date (backlog item 96)
             if ($work->isDirty('composition_date_raw')) {
-                $work->forceFill(self::compositionDateColumns($work->composition_date_raw));
+                // a level given in the same save (a reviewer's choice; step 14.773) stands over the one the text says
+                $level = $work->isDirty('composition_date_certainty') ? ['composition_date_certainty' => $work->composition_date_certainty] : [];
+                $work->forceFill(self::compositionDateColumns($work->composition_date_raw))->forceFill($level);
             }
             // The city the place of composition names, beside its text (item 139, step 14.209)
             if ($work->isDirty('composition_place')) {
@@ -204,7 +206,7 @@ class Work extends Model
         $estimate = fn (string $column) => \App\Support\DateEstimates\EstimateText::placedCompositions(\Illuminate\Support\Facades\DB::query())
             ->whereColumn('date_estimates.subject_id', 'works.id')->select("date_estimates.{$column}");
 
-        return $query->select('works.*')->selectSub($estimate('year_from'), 'estimate_from')->selectSub($estimate('year_to'), 'estimate_to')->with(['subjects:id,name', 'languages:id,name', 'author:id,name,aliases,wrong_names,death_year_hijri', 'authors:people.id', 'manuscripts:id,work_id,incipit_text,explicit_text,is_autograph', 'baseWorks:works.id,primary_title,clean_title', 'workPeople.person:id,name,aliases',
+        return $query->select('works.*')->selectSub($estimate('year_from'), 'estimate_from')->selectSub($estimate('year_to'), 'estimate_to')->with(['subjects:id,name', 'languages:id,name', 'author:id,name,aliases,wrong_names,death_year_hijri,death_certainty', 'authors:people.id', 'manuscripts:id,work_id,incipit_text,explicit_text,is_autograph', 'baseWorks:works.id,primary_title,clean_title', 'workPeople.person:id,name,aliases',
             'sourceEntries' => fn ($q) => $q->select('id', 'citable_type', 'citable_id', 'source_id', 'status'),
             'fankhaEntry' => fn ($q) => $q->select('id', 'citable_type', 'citable_id', 'legacy_type', 'volume_number', 'page_start', 'page_end')]);
     }
@@ -424,6 +426,10 @@ class Work extends Model
             // an author known by the century alone counts by its middle (Person::eraYear, step 14.213)
             'author_death_year' => $author?->eraYear(),
             'era_year' => ($era = $composed ?: $author?->eraYear()) ? (int) $era : null,
+            // What the cataloguer gave with doubt, for the search option that leaves it out (backlog item 18, step
+            // 14.773): the era's date (the composition's, or else the author's death) and the authors named so
+            'era_hedged' => \App\Support\Certainty::isHedged($composed ? $this->traitSource('composition')->composition_date_certainty : $author?->death_certainty),
+            'hedged_author_ids' => $from->authors->filter(fn ($a) => \App\Support\Certainty::isHedged($a->pivot->certainty ?? null))->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
             // A work with no era may be found by its estimated composition, when the reader asks for estimates
             // (step 14.197); and the order by composition may fall back on the middle of the estimate
             'era_estimate_from' => $era ? null : ($this->compositionEstimate()[0] ?? null),
@@ -569,7 +575,7 @@ class Work extends Model
     {
         return $this->belongsToMany(Person::class, 'work_people')
             ->withPivotValue('role', WorkPerson::AUTHOR)
-            ->withPivot(['position', 'note'])
+            ->withPivot(['position', 'note', 'certainty'])
             ->orderByPivot('position');
     }
 

@@ -42,7 +42,7 @@ class DerivedData
     public static function copyChanges(object $row, ProtectedColumns $guard, ?int $authorDeath = null, ?int $floor = null, bool $sharedInVolume = false): array
     {
         $years = Manuscript::volumeYears($row->library_id === null ? null : (int) $row->library_id, $row->collection_key, (int) $row->id);
-        $date = Manuscript::copyDateColumns($row->copy_date_raw, $authorDeath, $floor, $sharedInVolume, $years);
+        $date = self::keepReviewedLevel(Manuscript::copyDateColumns($row->copy_date_raw, $authorDeath, $floor, $sharedInVolume, $years), $row, 'copy_date', $guard);
         $extent = CopyExtent::columns($row, $guard)['columns'];
 
         return [
@@ -65,9 +65,9 @@ class DerivedData
     }
 
     /** A work's composition date columns when they differ from what its date text gives, else null. */
-    public static function workChanges(object $row): ?array
+    public static function workChanges(object $row, ?ProtectedColumns $guard = null): ?array
     {
-        $cols = Work::compositionDateColumns($row->composition_date_raw);
+        $cols = self::keepReviewedLevel(Work::compositionDateColumns($row->composition_date_raw), $row, 'composition_date', $guard);
 
         return $cols !== self::range($row, 'composition_date') ? $cols : null;
     }
@@ -156,9 +156,10 @@ class DerivedData
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
         $counts = ['works' => count($ids), 'dates' => 0, 'with_dedication' => 0];
         foreach (array_chunk($ids, 1000) as $chunk) {
-            DB::transaction(function () use ($chunk, &$counts) {
+            $guard = ProtectedColumns::for(Work::class, $chunk);
+            DB::transaction(function () use ($chunk, $guard, &$counts) {
                 foreach (DB::table('works')->whereIn('id', $chunk)->get(self::WORK_COLUMNS) as $row) {
-                    if ($cols = self::workChanges($row)) {
+                    if ($cols = self::workChanges($row, $guard)) {
                         DB::table('works')->where('id', $row->id)->update($cols);
                         $counts['dates']++;
                     }
@@ -187,6 +188,19 @@ class DerivedData
     }
 
     /** The stored range columns of a row (copy_date, composition_date or death), typed as the column functions give them. */
+    /**
+     * The date's columns with the level a reviewer approved (a suggestion of the level, or of a date that gave it; backlog
+     * item 18, step 14.773) in place of the one its text says
+     */
+    public static function keepReviewedLevel(array $cols, object $row, string $prefix, ?ProtectedColumns $guard): array
+    {
+        if ($guard && $guard->strip((int) $row->id, ["{$prefix}_certainty" => 1]) === []) {
+            $cols["{$prefix}_certainty"] = $row->{"{$prefix}_certainty"};
+        }
+
+        return $cols;
+    }
+
     private static function range(object $row, string $prefix): array
     {
         $int = fn ($v) => $v === null ? null : (int) $v;

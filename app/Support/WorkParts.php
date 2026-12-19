@@ -104,6 +104,19 @@ class WorkParts
         return $cases === '' ? $column : "(CASE {$id}{$cases} ELSE {$column} END)";
     }
 
+    /** The same for the certainty of the composition's date (backlog item 18, step 14.773) */
+    public static function compositionCertaintySql(string $column = 'works.composition_date_certainty', string $id = 'works.id'): string
+    {
+        $cases = '';
+        foreach (self::inheritedCompositions() as $partId => $source) {
+            if ($source->composition_year_hijri) {
+                $cases .= ' WHEN ' . (int) $partId . ' THEN ' . ($source->composition_date_certainty ? DB::getPdo()->quote($source->composition_date_certainty) : 'NULL');
+            }
+        }
+
+        return $cases === '' ? $column : "(CASE {$id}{$cases} ELSE {$column} END)";
+    }
+
     /** The one work this work is a part of; null for a work that is a part of none, or of more than one */
     public static function wholeId(int $workId): ?int
     {
