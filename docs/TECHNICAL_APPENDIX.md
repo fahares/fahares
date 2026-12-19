@@ -19462,6 +19462,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `PersonNameMatcher::certainty()` به `Certainty::of()` واگذار شد؛ `PersonNameMatcher::HEDGES` برای `MarkHedgedAuthorsCommand::hedgeOf` همان‌گونه ماند. `WorkPerson::CERTAINTIES` و `PersonPeriod::CERTAINTIES` لفظی ماندند (برای شمارش کلیدهای ترجمه) و `CertaintyTest` برابری‌شان را با `Certainty::LEVELS` می‌سنجد.
 - آزمون‌ها: `CertaintyTest`، `CopyDateRangeTest::test_a_hedge_word_glued_to_the_date_is_still_a_hedge`، و انتظار «عصر مؤلف» بی درجه در `CopyDateRangeTest` و `DerivedDataTest`.
 - تمرین: `fahares:fill-copy-date-ranges` روی `fahares_prod_20261216`: ۸۶۲ تغییر با کد تازه، ۱۷ با کد main (رانش پیشین). تفکیک: probable→null ۶۹۳ (+۲ با جابه‌جایی بازه)، null→probable ۱۴۹، null→doubtful ۳ (+۱ با بازۀ تازه)، و یک «در عصر مؤلف» بی بازه که بازه گرفت. `--works`: ۰ تغییر.
+- اجرای پروداکشن (۲۸ آذر ۱۴۰۵، پس از استقرار): پشتیبان با tinker فقط‌خواندنی از ۴٬۱۸۹ نسخه‌ای که درجه، واژۀ تردید یا واژه‌ای از «گویا/ظاهرا/احتمالا/محتملا/شاید/؟/عصر/حیات/زمان/روزگار» دارند (ده ستون تاریخ کتابت، JSON فشرده در `fahares-sources/backups/step13/step14_756_copy_dates_before.json.gz`). اجرای آزمایشی پروداکشن ۸۶۲ تغییر، مثل رونوشت. `prod-run certainty-plan -- php artisan fahares:fill-copy-date-ranges --apply`: ۸۶۲ نوشته شد؛ اجرای دوباره ۰ تغییر؛ `fahares:reviewed-drift` بی مورد. شمار پس از اجرا: probable ۲٬۶۳۳، doubtful ۲۷۱.
 
 ### گام ۱۴.۷۵۸: صفحۀ منبع، `sources.annotations` و `x-source.reader-notes`
 
