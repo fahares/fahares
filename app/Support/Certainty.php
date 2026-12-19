@@ -33,6 +33,24 @@ final class Certainty
         self::DOUBTFUL => 'مشکوک',
     ];
 
+    /**
+     * The same levels as a suggestion offers them (backlog item 18, step 14.773): «certain» is said as «without doubt»,
+     * since the site never calls a value certain in its public pages (the user's decision on question 4)
+     *
+     * @i18n
+     */
+    public const CHOICES = [
+        self::CERTAIN => 'بی‌تردید',
+        self::PROBABLE => 'محتمل',
+        self::DOUBTFUL => 'مشکوک',
+    ];
+
+    /** A suggestion field for the level of a value: one of CHOICES, stored as its key; emptied, the level is none */
+    public static function field(): array
+    {
+        return ['input' => 'choice', 'options' => array_values(self::CHOICES), 'codes' => self::CHOICES, 'certainty' => true];
+    }
+
     /** The cataloguer's hedge words and the level each says; any other hedge word is probable. */
     public const WORDS = [
         '؟' => self::DOUBTFUL,
@@ -64,6 +82,12 @@ final class Certainty
 
     /** @var array<string, string>|null normalized word => level */
     private static ?array $normalized = null;
+
+    /** Is the level one of doubt (probable or doubtful), not given plainly or marked certain by a reviewer? */
+    public static function isHedged(?string $level): bool
+    {
+        return $level === self::PROBABLE || $level === self::DOUBTFUL;
+    }
 
     /** The level a hedge word says; null when there is none. */
     public static function of(?string $hedge): ?string

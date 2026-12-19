@@ -170,6 +170,11 @@
             <input type="checkbox" name="estimates" value="1" @checked($v('estimates')) class="mt-0.5 w-4 h-4 rounded text-cinnabar focus:ring-cinnabar border-line-strong">
             <span>{{ __('با تاریخ‌های تخمینی تألیف') }}</span>
         </label>
+        {{-- What the cataloguer gave with doubt is left out of the other filters (backlog item 18, step 14.773) --}}
+        <label class="flex items-start gap-2 text-xs text-ink/80 cursor-pointer" title="{{ __('در فیلتر سده، اثری که تاریخ تألیفش (یا وفات مؤلفش) را فهرست‌نگار با تردید آورده نمی‌آید؛ در فهرست آثار یک شخص، اثری که انتسابش به او با تردید آمده.') }}">
+            <input type="checkbox" name="no_hedged" value="1" @checked($v('no_hedged')) class="mt-0.5 w-4 h-4 rounded text-cinnabar focus:ring-cinnabar border-line-strong">
+            <span>{{ __('آنچه فهرست‌نگار با تردید آورده در نتایج نیاید') }}</span>
+        </label>
         <div class="space-y-2 {{ $hide('workForms') }}">
             <label for="f-form" class="{{ $label }}">{{ __('قالب اثر') }}</label>
             <select id="f-form" name="work_form" class="{{ $field }}">
@@ -218,6 +223,11 @@
                 <input type="text" inputmode="numeric" name="year_to" value="{{ $v('year_to') }}" placeholder="{{ __('تا') }}" aria-label="{{ __('سال کتابت، تا') }}" class="{{ $field }} !p-2 tabular-nums">
             </div>
         </div>
+        {{-- What the cataloguer gave with doubt is left out of the other filters (backlog item 18, step 14.773) --}}
+        <label class="flex items-start gap-2 text-xs text-ink/80 cursor-pointer" title="{{ __('در فیلتر سده و سال، نسخه‌ای که تاریخ کتابتش را فهرست‌نگار با تردید آورده نمی‌آید؛ در فیلتر محل کتابت، محلی که با تردید آمده؛ در نسخه‌های یک کاتب یا آثار یک مؤلف، انتسابی که با تردید آمده.') }}">
+            <input type="checkbox" name="no_hedged" value="1" @checked($v('no_hedged')) class="mt-0.5 w-4 h-4 rounded text-cinnabar focus:ring-cinnabar border-line-strong">
+            <span>{{ __('آنچه فهرست‌نگار با تردید آورده در نتایج نیاید') }}</span>
+        </label>
 
         <div class="space-y-2 {{ $hide('scripts') }}">
             <label for="f-script" class="{{ $label }}">{{ __('خط') }}</label>

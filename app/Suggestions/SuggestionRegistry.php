@@ -1289,6 +1289,11 @@ class SuggestionRegistry
         $fields = [
             'scribe_name' => ['label' => 'کاتب', 'input' => 'person', 'id_column' => 'scribe_id', 'role' => 'scribe', 'bit_column' => 'is_bika', 'bit_label' => 'بی‌کاتب', 'autograph_column' => 'is_autograph'],
             'copy_date_raw' => ['label' => 'تاریخ کتابت', 'input' => 'hijri_date', 'year_column' => 'copy_date_hijri_year', 'bit_column' => 'is_bita', 'bit_label' => 'بی‌تاریخ'],
+            // the level of doubt of the date, the scribe and the place, where no hedge word in the text says it; once
+            // approved, no batch command takes it back (ProtectedColumns; backlog item 18, step 14.773)
+            'copy_date_certainty' => ['label' => 'تردید در تاریخ کتابت'] + \App\Support\Certainty::field(),
+            'scribe_certainty' => ['label' => 'تردید در کاتب'] + \App\Support\Certainty::field(),
+            'copy_place_certainty' => ['label' => 'تردید در محل کتابت'] + \App\Support\Certainty::field(),
             // what the catalogue says beside the date («در حیات مؤلف»); only on a copy that has one (step 14.689)
             'copy_date_note' => ['label' => 'یادداشت تاریخ کتابت', 'input' => 'text'],
             'copy_place' => ['label' => 'محل کتابت', 'input' => 'text'],
@@ -1338,6 +1343,8 @@ class SuggestionRegistry
             'transliteration' => ['label' => 'آوانگاری عنوان', 'input' => 'text'],
             'author_name' => ['label' => 'پدیدآور', 'input' => 'person', 'id_column' => 'author_id', 'role' => 'author'],
             'composition_date_raw' => ['label' => 'تاریخ تألیف', 'input' => 'hijri_date', 'year_column' => 'composition_year_hijri'],
+            // the level of doubt of the date (backlog item 18, step 14.773)
+            'composition_date_certainty' => ['label' => 'تردید در تاریخ تألیف'] + \App\Support\Certainty::field(),
             'composition_place' => ['label' => 'محل تألیف', 'input' => 'text'],
             // the wording and the links to the site's subjects and languages change together (step 14.415, WorkTerms)
             // ...chosen from the site's lists, or a new one proposed (step 14.682, Vocabularies)
