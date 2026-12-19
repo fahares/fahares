@@ -84,11 +84,16 @@
                 ['سایت‌ها و برنامه‌های ارجاع‌دهنده', collect($sites), 'فقط دامنه، یا نام برنامه در اندروید، ثبت می‌شود.'],
                 ['دستگاه و کاربر', collect(['موبایل' => $totals['mobile'], 'دسکتاپ' => $views - $totals['mobile'], 'کاربر واردشده' => $totals['members'], 'مهمان' => $views - $totals['members']]), 'سهم از همۀ بازدیدها.'],
                 ...($locales ? [['زبان صفحه', collect($locales), 'سهم از همۀ بازدیدها، به زبان صفحه‌ای که باز شده است.']] : []),
+                ['کشور بازدیدکننده', collect($countries), 'از روی نشانی IP، با پایگاه DB-IP روی سرور' . ($geoipVersion ? ' (نسخۀ ' . Fa::digits($geoipVersion) . ')' : '') . '؛ خود نشانی ذخیره نمی‌شود. بازدیدهای پیش از آغاز ثبت کشور «نامعلوم»اند.' . ($geoipVersion === null ? ' پایگاه اکنون در دسترس نیست.' : '')],
             ] as [$title, $counts, $note])
                 <x-ui.card class="space-y-2">
                     <h2 class="rubric text-base">{{ $title }}</h2>
                     <p class="text-[11px] text-muted">{{ $note }}</p>
-                    @php $whole = in_array($title, ['دستگاه و کاربر', 'زبان صفحه'], true) ? max(1, $views) : max(1, $counts->sum()); @endphp
+                    @if($title === 'کشور بازدیدکننده')
+                        {{-- the attribution DB-IP's licence (CC BY 4.0) asks for --}}
+                        <p class="text-[11px] text-muted" dir="ltr"><a href="https://db-ip.com" class="underline" rel="noopener" target="_blank">IP Geolocation by DB-IP</a></p>
+                    @endif
+                    @php $whole = in_array($title, ['دستگاه و کاربر', 'زبان صفحه', 'کشور بازدیدکننده'], true) ? max(1, $views) : max(1, $counts->sum()); @endphp
                     @forelse($counts->filter() as $label => $n)
                         <div>
                             <div class="flex items-baseline gap-2">
