@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# The monthly watch of the page texts' links (stage 5 of docs/plans/page-text-linking-all-sources.md, step 14.743): runs
+# sources:link-coverage on every source of the local production copy `fahares_prod` and compares each with the last run
+# (storage/app/coverage/summary.tsv of the main checkout). A counter of what is linked that fell by more than 2% is
+# listed as «DROP code counter: was → now», and the script exits 1. Refresh the copy first (scripts/dev/refresh-prod-copy),
+# so the run measures this month's data.
+#
+#   scripts/dev/coverage-watch            measure and compare
+#   scripts/dev/coverage-watch --status   the copy's backup and the last runs
+#
+# Each run is logged to ~/.fahares/coverage-watch.tsv (date, the copy's backup, exit status, drops).
+set -Euo pipefail
+
+STATE="${FAHARES_STATE_DIR:-$HOME/.fahares}"
+LOG="$STATE/coverage-watch.tsv"
+mkdir -p "$STATE"
+main="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
+copy="$(tail -n 1 "$STATE/prodcopy.tsv" 2>/dev/null | cut -f2)"
+
+if [[ "${1:-}" == "--status" ]]; then
+    echo "copy: ${copy:-unknown} (scripts/dev/refresh-prod-copy --status)"
+    echo "last runs:"
+    tail -n 6 "$LOG" 2>/dev/null || echo "  none"
+    exit 0
+fi
+
+out="$(mktemp)"
+trap 'rm -f "$out"' EXIT
+# the main checkout's code, so each month's summary replaces the one before in the same place
+docker exec -w /var/www/html -e DB_DATABASE=fahares_prod -e CACHE_STORE=array -e SCOUT_DRIVER=null fahares_app \
+    php -d memory_limit=3G artisan sources:link-coverage --fail-on-drop --top=0 < /dev/null 2>&1 | tee "$out"
+status=${PIPESTATUS[0]}
+drops="$(grep -c '^DROP ' "$out" || true)"
+printf '%s\t%s\t%s\t%s\n' "$(date '+%Y-%m-%d %H:%M')" "${copy:-unknown}" "$status" "$drops" >> "$LOG"
+if [[ "$drops" -gt 0 ]]; then
+    echo >&2
+    echo "coverage fell in $drops counters since the last run (see DROP lines above)" >&2
+fi
+exit "$status"

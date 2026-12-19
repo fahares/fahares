@@ -19360,7 +19360,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اسکریپت tinker یک‌باره: `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، با چک `ProtectedColumns` و `AuditLog` «update» با `corpus_fix` = «step 14.739 Melli copies outside their volume range (user decision)».
 - ارجاع وارونه: در مدخل `source_entries` با `origin = fankha_citation`، ستون‌های `volume_number`، `page_start` و `source_volume_id` (جلدهای منبع 100038) درست شد و `citation_text` چاپی ماند؛ یادداشت در `notes`.
 - دو نسخۀ 76744 و 76747 با `RecordMerger::moveManuscript` درون `ReviewedLock::asReviewer` میان اثرهای 15637 و 15639 جابه‌جا شدند. سپس `DerivedData::syncCopies`.
-
 ### گام ۱۴.۷۴۱: `sources:index-citations` و نوع `cite`
 - **ثابت:** `PrintedPage::CITATION = 'cite'`. `PrintedPage::linked()` و `LinkCoverage` آن را کنار می‌گذارند.
 - **فرمان:** `IndexCitationsCommand`. برای هر صفحۀ متن‌دار، `BibliographyLinks::inProse` روی متن بی‌نشانه (`PrintedPage::withoutMarks`، با نگاشت جای هر حرف) اجرا می‌شود.
@@ -19369,7 +19368,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - جایی که پیوند دیگری از همان صفحه در همان `offset` هست، و ارجاع صفحه به خودش، کنار می‌رود.
   - ارجاع ردشده (`rejected_at`) در اجرای دوباره بازساخته نمی‌شود.
 - **نما:** `source-pages/show.blade.php` با `<x-source.mentions id="cited">`، `SourceMentions::paginate($sourcePage, 20, 'cited', 'cited')` و `data-page-cited`.
-
 ### گام ۱۴.۷۴۲: گوهرشاد 1778/5
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
@@ -19381,3 +19379,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
 - `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
 - کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
+### گام ۱۴.۷۴۳: `LinkCoverageCommand::drops()` و `scripts/dev/coverage-watch`
+- **شمارنده‌های پاییده:** `LinkCoverageCommand::WATCHED` (`cites`، `text`، `viewer`، `url`، `marked_work`، `marked_copy`، `marked_person`، `items_linked`، `stored_links`).
+- **آستانه:** `DROP_SHARE = 0.02`، و افت دست‌کم ۵.
+- **ترتیب اجرا:** گزیدۀ پیشین پیش از نوشتن خوانده می‌شود و با تاریخ تغییرش کپی می‌شود. سپس خطوط `DROP code counter: was → now` چاپ می‌شوند، و با `--fail-on-drop` خروج ۱ است.
+- **اسکریپت:** `scripts/dev/coverage-watch` در `/var/www/html` (نسخۀ اصلی) و با `DB_DATABASE=fahares_prod`، `CACHE_STORE=array` و `SCOUT_DRIVER=null` اجرا می‌شود. گزارشش در `~/.fahares/coverage-watch.tsv` است.
