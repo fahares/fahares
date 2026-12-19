@@ -46,7 +46,7 @@ class LinkPageRefsCommand extends Command
     /** The methods whose links are saved: those a hand check found right in 49 of 50 or more (steps 13.155, 14.34). */
     public const ENABLED = [
         'copies' => ['exact', 'part'],
-        'references' => ['title', 'context', 'page', 'page-titled', 'number', 'see', 'see:start'],
+        'references' => ['title', 'context', 'page', 'page-titled', 'number', 'see', 'see:start', 'see:within'],
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
         // step 14.548: Dena's copy lines (UnionLineResolver), the four methods 50 of 50 right in a hand check
@@ -425,6 +425,58 @@ class LinkPageRefsCommand extends Command
      * «(رجوع شود به) شمع و جمع» (Mushar's printed books, step 14.726): the entry of the source itself whose title is the
      * one named, when one entry has it and it is not the entry the reference stands in; $pattern has the group title.
      */
+    /**
+     * Rawdat's «سيجيء في ترجمة الشيخ ابي اسحاق الاسفرايني المشهور» (step 14.737): without the honours and kin words it opens
+     * with, and with «ابی» read «ابو» as a title has it, the longest start of the name (two words at least, «بن» not counted) that
+     * stands as whole words inside one title; the words after it are the sentence's own («المشهور», «انه», «رحمه الله»).
+     */
+    private function seeWithin(string $key, array $within, array $byTitle, \Closure $norm, ?int $holder): array
+    {
+        $lead = array_map($norm, $within['honours'] ?? []);
+        $words = explode(' ', $key);
+        while ($words && in_array($words[0], $lead, true)) {
+            array_shift($words);
+        }
+        if ($words && in_array($words[0], ['ابی', 'ابي'], true)) {
+            $words[0] = 'ابو';
+        }
+        $least = (int) ($within['min_words'] ?? 2);
+        for ($n = count($words); $n > 0; $n--) {
+            $name = array_slice($words, 0, $n);
+            // a start cut from a longer name needs three words of its own: «الحسن بن جعفر» of «الحسن بن جعفر بن محمد الدوریستی» is
+            // anybody's
+            $own = count(array_diff($name, ['بن', 'ابن', 'ابو', 'بنت']));
+            if ($own < ($n < count($words) ? max($least, 3) : $least)) {
+                break;
+            }
+            if (in_array(end($name), ['بن', 'ابن', 'ابو', 'بنت'], true)) {
+                continue;
+            }
+            $needle = ' ' . implode(' ', $name) . ' ';
+            $found = [];
+            foreach ($byTitle as $t => $tids) {
+                // the man himself, not a father in his line: «… بن احمد بن الحسن» is not «احمد بن الحسن»
+                for ($at = strpos(' ' . $t . ' ', $needle); $at !== false; $at = strpos(' ' . $t . ' ', $needle, $at + 1)) {
+                    $before = explode(' ', trim(substr(' ' . $t, 0, $at)));
+                    while ($before && in_array(end($before), $lead, true)) {
+                        array_pop($before);
+                    }
+                    if (! in_array(end($before), ['بن', 'ابن', 'بنت'], true)) {
+                        array_push($found, ...$tids);
+
+                        break;
+                    }
+                }
+            }
+            $ids = array_values(array_diff(array_unique($found), [$holder]));
+            if ($ids) {
+                return count($ids) === 1 ? [$ids, 'see:within'] : [[], 'see:within:several'];
+            }
+        }
+
+        return [[], 'see:none'];
+    }
+
     private function see(Source $source, string|array $config): array
     {
         // al-A'yan's «ياتي بعنوان الحسن بن أبي سعيد هاشم» (step 14.730): a name of three words or more may be the start of
@@ -434,6 +486,9 @@ class LinkPageRefsCommand extends Command
         $least = is_array($config) ? (int) ($config['min_words'] ?? 2) : 2;
         // and its references stand under another name of the same man («ملا ظهوری ← ظهوری»): no check of the name above
         $checked = is_array($config) ? (bool) ($config['subject_check'] ?? true) : false;
+        // Rawdat's titles open with a man's honours and run on with his line («الشیخ المتبحر الامام عبد الله بن احمد … بن الخشاب»): a name
+        // with no title of its own or of its start is looked for as whole words inside one title (step 14.737)
+        $within = is_array($config) ? (array) ($config['within'] ?? []) : [];
         $sorted = [];
         // «آل» is a family, not an article: «آل الشهید ثانی» is not «شهید ثانی» (Rayhana, step 14.733)
         $norm = fn (string $t) => trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\s]/u', ' ',
@@ -449,7 +504,7 @@ class LinkPageRefsCommand extends Command
         }
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($pattern, $prefix, $least, $checked, $norm, $byTitle, $sorted, &$links, &$count) {
+        $this->pages($source, function (PageText $text) use ($pattern, $prefix, $least, $checked, $within, $norm, $byTitle, $sorted, &$links, &$count) {
             $page = (string) $text->page->text;
             preg_match_all($pattern, $page, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             foreach ($m as $x) {
@@ -488,6 +543,9 @@ class LinkPageRefsCommand extends Command
                     if ($checked && count($ids) === 1 && ! $this->subjectAgrees($page, $x[0][1], $key, (string) DB::table('source_items')->where('id', $ids[0])->value('title'), $norm)) {
                         [$ids, $method] = [[], 'see:start:other-subject'];
                     }
+                }
+                if (! $ids && $method === 'see:none' && $within) {
+                    [$ids, $method] = $this->seeWithin($key, $within, $byTitle, $norm, $holder?->id);
                 }
                 $count[$method] = ($count[$method] ?? 0) + 1;
                 if (count($ids) === 1) {

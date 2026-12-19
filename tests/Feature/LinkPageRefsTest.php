@@ -439,6 +439,26 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame([$falah->id, $shayban->id], $links->pluck('target_id')->all());
     }
 
+    public function test_rawdats_fi_tarjama_links_the_entry_whose_long_title_holds_the_name()
+    {
+        // step 14.737: «سيجيء في ترجمة الشيخ عبد اللّه بن أسعد اليافعى المكي» finds the title that holds «عبد الله بن اسعد», not the
+        // words after it; «الحسن بن جعفر بن محمّد الدوريستي» is not the father in another man's line («… بن الحسن بن جعفر»)
+        $rawdat = Source::create(['code' => 'rawdat', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'روضات الجنات']);
+        $volume = SourceVolume::create(['source_id' => $rawdat->id, 'volume_number' => 5, 'facsimile_code' => 'rawdat']);
+        $entry = fn (int $page, string $title, int $n) => SourceItem::create(['source_id' => $rawdat->id, 'source_volume_id' => $volume->id,
+            'volume_number' => 5, 'item_key' => "5-{$n}", 'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title,
+            'title_normalized' => $title, 'page_start' => $page, 'page_end' => $page, 'text' => $title]);
+        $yafii = $entry(20, 'الشيخ ابو السعادات عفيف الدين عبد اللّه بن اسعد التميمى اليافعى المكى', 1);
+        $entry(30, 'السيد ابو السعادات هبة اللّه بن على بن الحسن بن جعفر بن محمد الحسنى', 2);
+        $text = "و سيجيء في ترجمة الشيخ عبد اللّه بن أسعد المكي إن شاء اللّه.\nو تقدّم في ترجمة الحسن بن جعفر بن محمّد الدوريستي أنّه كان.";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 10, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'rawdat', '--only' => 'references'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->get();
+        $this->assertSame([$yafii->id], $links->pluck('target_id')->all());
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config
