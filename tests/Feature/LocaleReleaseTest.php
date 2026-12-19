@@ -289,4 +289,18 @@ class LocaleReleaseTest extends TestCase
         $html = $this->withServerVariables($cloudflare)->browser('en', ['CF-IPCountry' => 'DE', 'CF-Connecting-IP' => '5.1.2.3'])->get('/fa/libraries')->getContent();
         $this->assertStringNotContainsString('data-locale-suggestion', $html);
     }
+
+    public function test_the_country_from_the_hosts_database_offers_too(): void
+    {
+        $this->open();
+        \App\Support\GeoCountry::fake(fn (string $ip) => $ip === '5.1.2.3' ? 'IQ' : null);
+        try {
+            $html = $this->withServerVariables(['REMOTE_ADDR' => '5.1.2.3'])->browser('en-US,en')->get('/fa/libraries')->getContent();
+            $this->assertStringContainsString('data-locale-suggestion="ar"', $html);
+            $html = $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.9'])->browser('en-US,en')->get('/fa/libraries')->getContent();
+            $this->assertStringNotContainsString('data-locale-suggestion', $html);
+        } finally {
+            \App\Support\GeoCountry::fake(null);
+        }
+    }
 }
