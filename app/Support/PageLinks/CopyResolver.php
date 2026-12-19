@@ -28,9 +28,10 @@ class CopyResolver
             return [null, 'no-entry'];
         }
         $agrees = fn (Manuscript $m) => collect($m->work ? array_merge(...$m->work->searchTitles()) : [])->contains(fn ($t) => Titles::agree($t, $entry->title));
-        // the National Library's series mark («2897-ف», step 14.720) is not in the printed number
-        $melli = \App\Support\MelliSeries::isLibrary($libraryId);
-        $exact = $found->filter(fn (Manuscript $m) => preg_replace('/\s+/u', '', TextNormalizer::normalize($melli ? \App\Support\MelliSeries::bare((string) $m->shelfmark) : (string) $m->shelfmark)) === $shelfmark['number']
+        // a series mark (the National Library's «2897-ف», step 14.720; the Faculty of Theology's row «210ج», step 14.754)
+        // is not in the printed number
+        $kind = \App\Support\SeriesMarks::kind($libraryId);
+        $exact = $found->filter(fn (Manuscript $m) => preg_replace('/\s+/u', '', TextNormalizer::normalize(\App\Support\SeriesMarks::bare($kind, (string) $m->shelfmark))) === $shelfmark['number']
             || ($suffix !== '' && str_contains(TextNormalizer::normalize($m->shelfmark), $suffix)));
         if ($exact->count() === 1) {
             return $agrees($exact->first()) ? [$exact->first(), 'exact'] : [null, 'title-differs'];

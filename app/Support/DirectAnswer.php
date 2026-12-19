@@ -142,12 +142,13 @@ class DirectAnswer
             $found = $withSuffix->isNotEmpty() ? $withSuffix : $found;
         }
 
-        // the National Library's series mark («2897-ف», step 14.720) is not part of the number asked for
-        $melli = \App\Support\MelliSeries::isLibrary($libraryId);
+        // a series mark (the National Library's «2897-ف», step 14.720; the Faculty of Theology's row «210ج», step 14.754)
+        // is not part of the number asked for
+        $kind = \App\Support\SeriesMarks::kind($libraryId);
 
-        return $found->sortBy(function (Manuscript $m) use ($number, $melli) {
+        return $found->sortBy(function (Manuscript $m) use ($number, $kind) {
             $key = Manuscript::collectionKey($m->shelfmark);
-            $own = TextNormalizer::normalize($melli ? \App\Support\MelliSeries::bare((string) $m->shelfmark) : (string) $m->shelfmark);
+            $own = TextNormalizer::normalize(\App\Support\SeriesMarks::bare($kind, (string) $m->shelfmark));
 
             // The shelfmark itself, then the parts of its bound volume in order, then other collections' marks
             return [$own === $number ? 0 : ($key ? 1 : 2), (int) ($key['part'] ?? 0), $m->id];

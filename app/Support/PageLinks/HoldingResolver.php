@@ -129,9 +129,10 @@ class HoldingResolver
     {
         $base = Holdings::base($number);
         $same = $copies->filter(fn (Manuscript $m) => Holdings::base($m->shelfmark) === $base);
-        // the National Library's series mark («9421/1-ف», step 14.720) is not in the printed number
-        $melli = $same->pluck('library_id')->unique()->filter(fn ($id) => \App\Support\MelliSeries::isLibrary($id === null ? null : (int) $id))->all();
-        $own = fn (Manuscript $m) => in_array($m->library_id, $melli) ? \App\Support\MelliSeries::bare((string) $m->shelfmark) : (string) $m->shelfmark;
+        // a series mark (the National Library's «9421/1-ف», step 14.720; the Faculty of Theology's row «210ج», step 14.754)
+        // is not in the printed number
+        $kinds = $same->pluck('library_id')->unique()->mapWithKeys(fn ($id) => [(int) $id => \App\Support\SeriesMarks::kind($id === null ? null : (int) $id)])->all();
+        $own = fn (Manuscript $m) => \App\Support\SeriesMarks::bare($kinds[(int) $m->library_id] ?? null, (string) $m->shelfmark);
         $exact = $same->filter(fn (Manuscript $m) => preg_replace('/\s+/u', '', Holdings::ascii($own($m))) === $number);
 
         return ($exact->isNotEmpty() ? $exact : $same)->pluck('id')->values();
