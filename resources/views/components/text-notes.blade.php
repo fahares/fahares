@@ -35,6 +35,21 @@
                 'url' => $named ? route('contributors.show', $named) : null, 'elsewhere' => $elsewhere($l)];
         })
         ->sortBy('elsewhere')->unique('id')->values();
+    // Fahares' own marks from the adopted corrections of the records on this text (step 14.762): shown as public
+    // notes under the name «فهارس», each saying on whose suggestion
+    $public = $public->concat(\App\Models\TextMark::with(['suggestion.user', 'entry'])->onText(\App\Models\NoteLink::textTargets($record, (int) $page))
+        ->limit(100)->get()->map(fn ($m) => ['id' => 'f' . $m->id, 'html' => e($m->sentence()) . '<br><span class="text-muted">'
+            . e(__('به پیشنهاد :name', ['name' => $m->creditName()])) . '</span>', 'quote' => $m->quote, 'prefix' => $m->prefix,
+            'suffix' => $m->suffix, 'mine' => false, 'public' => 'published', 'name' => __('فهارس'), 'fahares' => $m->kind,
+            'date' => \App\Support\LocalDate::format($m->suggestion?->reviewed_at, 'long'),
+            'avatar' => '<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold/20 text-ink font-bold">' . e(__('ف')) . '</span>',
+            'url' => null, 'elsewhere' => false]))->values();
+    // what came of a suggestion made from a note (step 14.763): the note stays, the line says what Fahares did with it
+    $outcomes = \App\Suggestions\NoteOutcomes::of($mine->concat($public)->pluck('id')->filter(fn ($id) => is_numeric($id)));
+    $withOutcome = fn ($n) => $n + ['outcome' => \App\Suggestions\NoteOutcomes::label($outcomes[(int) $n["id"]] ?? null),
+        'outcome_key' => $outcomes[(int) $n["id"]] ?? null];
+    $mine = $mine->map($withOutcome);
+    $public = $public->map($withOutcome);
     $links = \App\Models\TextLink::with('target')->where('linkable_type', $record::class)->where('linkable_id', $record->getKey())
         ->where('page', (int) $page)
         ->where(fn ($q) => $q->where(fn ($q) => $q->where('status', 'published')->where('lost', false))->when($user, fn ($q) => $q->orWhere('user_id', $user->id)))
@@ -244,6 +259,7 @@
                     <button type="button" class="hover:text-cinnabar" @click.stop="step(1)">{{ __('بعدی') }}</button>
                 </div>
                 <div class="text-ink leading-relaxed max-h-60 overflow-y-auto" x-html="shown?.html"></div>
+                <p x-show="shown?.outcome" class="text-[11px]" :class="shown?.outcome_key === 'rejected' ? 'text-muted' : 'text-ink'" x-text="shown?.outcome" data-note-outcome></p>
                 {{-- the text's own link, when the mark lies in one: its click opened this instead (step 14.678) --}}
                 <a x-show="via" :href="via?.href" class="block text-[11px] text-muted hover:text-cinnabar truncate" data-text-via>{!! __('پیوند همین تکه: :link', ['link' => '<b class="text-ink" x-text="via?.text"></b>']) !!} ←</a>
                 <template x-if="shown && ! shown.mine">
@@ -330,6 +346,7 @@
                             </div>
                         </div>
                         <div x-show="editing !== n.id" class="note-card__body" :class="active === n.id ? '' : 'note-card__body--short'" x-html="n.html" data-note-body></div>
+                        <p x-show="n.outcome && editing !== n.id" class="mt-1 text-[11px]" :class="n.outcome_key === 'rejected' ? 'text-muted' : 'text-ink'" x-text="n.outcome" data-note-outcome></p>
                         {{-- the writer's own note edited in its card (step 14.684) --}}
                         <template x-if="editing === n.id">
                             <div class="space-y-1.5 text-[11px]" @click.stop data-rail-edit>

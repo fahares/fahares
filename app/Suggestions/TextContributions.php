@@ -85,6 +85,8 @@ class TextContributions
     {
         $notes->load(['user', 'links' => fn ($q) => $q->whereNotNull('quote')->with('linkable')]);
         $items = [];
+        // what came of a suggestion made from the note (step 14.763)
+        $outcomes = NoteOutcomes::of($notes->modelKeys());
         foreach ($notes as $note) {
             $link = $note->links->first();
             $place = $link ? self::place($link->linkable, (int) $link->page) : null;
@@ -99,6 +101,7 @@ class TextContributions
                 'title' => $note->title,
                 'text' => mb_strimwidth((string) $note->body, 0, 600, '…'),
                 'replacement' => null,
+                'outcome' => $outcomes[$note->id] ?? null,
             ];
         }
 

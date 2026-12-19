@@ -28,6 +28,9 @@ class AppServiceProvider extends ServiceProvider
         // The language model mt:translate sends the long texts to (step 14.709); tests bind a fake
         $this->app->bind(\App\Support\MachineTranslation\Translator::class,
             fn () => new \App\Support\MachineTranslation\ClaudeTranslator((string) config('services.anthropic.key')));
+        // ...and the one notes:triage asks about readers' notes (step 14.760)
+        $this->app->bind(\App\Suggestions\Triage\NoteTriager::class,
+            fn () => new \App\Suggestions\Triage\ClaudeNoteTriager((string) config('services.anthropic.key')));
     }
 
     /**

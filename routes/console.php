@@ -87,3 +87,8 @@ Schedule::command('mt:translate --write')->dailyAt('02:40')->timezone('Asia/Tehr
 // when no batch is open it costs no request to the API
 Schedule::command('mt:translate --write --collect-only')->hourly()->withoutOverlapping(120)
     ->when(fn () => filled(config('services.anthropic.key')) && \App\Models\MachineTranslationBatch::where('status', \App\Models\MachineTranslationBatch::OPEN)->exists());
+
+// Readers' published notes on a source's text are read by a language model each hour, which drafts suggestions from
+// those that show a mistake in the data (step 14.760); a note is read once, so most hours cost nothing
+Schedule::command('notes:triage --write')->hourly()->withoutOverlapping(60)
+    ->when(fn () => filled(config('services.anthropic.key')) && \App\Models\Note::where('triage', 'pending')->exists());

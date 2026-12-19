@@ -399,6 +399,8 @@ class SuggestionController extends Controller
         if ($previous) {
             SuggestionNotifier::reviewed($previous->fresh(), 'demoted');
         }
+        // the sources' text marked with the correction, in place of the field's earlier one (step 14.762)
+        \App\Suggestions\TextMarks::sync($suggestion->fresh());
 
         return redirect()->route('admin.suggestions.index')->with('success', $message);
     }
