@@ -111,7 +111,7 @@ class MergeShelfmarkTwinsCommand extends Command
                 continue;
             }
             // the printed number given the copy's series mark, for the National Library (step 14.720)
-            $fix['to'] = \App\Support\MelliSeries::isLibrary($copy->library_id) ? \App\Support\MelliSeries::carry($copy->shelfmark, $fix['to']) : $fix['to'];
+            $fix['to'] = \App\Support\SeriesMarks::carry(\App\Support\SeriesMarks::kind($copy->library_id), $copy->shelfmark, $fix['to']);
             DB::transaction(function () use ($copy, $fix, &$backup) {
                 $old = $copy->shelfmark;
                 $copy->shelfmark = $fix['to'];
@@ -144,7 +144,7 @@ class MergeShelfmarkTwinsCommand extends Command
             return null;
         }
         // a National Library copy may carry its series mark beside the printed number («2897-ف», step 14.720)
-        $forms = \App\Support\MelliSeries::isLibrary($libraryId) ? \App\Support\MelliSeries::forms($key['shelfmark']) : [$key['shelfmark']];
+        $forms = \App\Support\SeriesMarks::forms(\App\Support\SeriesMarks::kind($libraryId), $key['shelfmark']);
         $copies = Manuscript::where('library_id', $libraryId)->where('work_id', $workId)->whereIn('shelfmark', $forms)->get();
 
         return $copies->count() === 1 ? $copies->first() : null;

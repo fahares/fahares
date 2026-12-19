@@ -75,6 +75,9 @@ class SourceController extends Controller
             ->groupBy('source_volume_id')->get()->keyBy('source_volume_id');
         $items = SourceItem::whereIn('source_volume_id', $volumeIds)->selectRaw('source_volume_id, count(*) n, min(page_start) first_page')
             ->groupBy('source_volume_id')->get()->keyBy('source_volume_id');
+        // each volume's first front page, before printed page 1 (step 14.759)
+        $fronts = \App\Models\SourceFrontPage::ready() ? DB::table('source_front_pages')->whereIn('source_volume_id', $volumeIds)
+            ->selectRaw('source_volume_id, min(position) first')->groupBy('source_volume_id')->pluck('first', 'source_volume_id') : collect();
         $images = SourceShelf::hasImages($source);
         // the manuscripts each volume describes; Fankha's take seconds to count, so kept a day
         $copies = \Illuminate\Support\Facades\Cache::remember("sources:copies:{$source->id}", now()->addDay(), fn () => DB::table('source_entries')
@@ -92,6 +95,7 @@ class SourceController extends Controller
             'toc' => $this->toc($source, $v),
             'read' => ($first = $pages[$v->id]->first_page ?? $items[$v->id]->first_page ?? null)
                 ? route('source-pages.show', [$source->code, $v->volume_number, $first]) : null,
+            'front' => isset($fronts[$v->id]) ? route('source-front-pages.show', [$source->code, $v->volume_number, $fronts[$v->id]]) : null,
             'viewer' => $images && $v->facsimile_code ? ['catalog' => $v->facsimile_code, 'catalogName' => $source->shown_name,
                 'volume' => $v->volume_number, 'page' => (int) ($v->page_first ?: $first ?: 1)] : null,
         ]);

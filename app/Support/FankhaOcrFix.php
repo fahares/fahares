@@ -369,11 +369,12 @@ class FankhaOcrFix
 
     /**
      * A printed shelfmark as this copy would store it: with the series mark its shelfmark carries, for a copy of the
-     * National Library («2897-ف», step 14.720); Fankha prints the number bare.
+     * National Library («2897-ف», step 14.720) or a row of the Faculty of Theology («210ج», step 14.754); Fankha prints the
+     * number bare.
      */
     public static function storedShelfmark(Manuscript $copy, string $printed): string
     {
-        return \App\Support\MelliSeries::isLibrary($copy->library_id) ? \App\Support\MelliSeries::carry($copy->shelfmark, $printed) : $printed;
+        return \App\Support\SeriesMarks::carry(\App\Support\SeriesMarks::kind($copy->library_id), $copy->shelfmark, $printed);
     }
 
     /** Another copy of the same library that has this shelfmark, or null. */

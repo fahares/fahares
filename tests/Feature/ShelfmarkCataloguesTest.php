@@ -73,6 +73,33 @@ class ShelfmarkCataloguesTest extends TestCase
         $this->assertStringStartsWith("۶۵۴۸\nمجموعه\n۱. القصیدة", $this->majlis('6548/9', 120)['entry_text']);
     }
 
+    public function test_a_majlis_treatise_headed_on_its_own_is_its_own_entry()
+    {
+        // pages 15-16 of vol 2/40 (step 14.755), shortened: the text layer gives «۴۰۳/۱» as «1 / 403», and «3.» is the
+        // book's running number; each treatise has its own «نسخه شناسی:» and register number
+        $pages = [
+            15 => "(ثبت 210786)\n1 / 403\n2\n3. شرح الفرائض السرا جیة = شرح السید\nاز: ابوالحسن جرجانی\nموضوع: فقه اهل سنّت (حنفی)\n"
+                . '2. حاجی خلیفه؛ کشف الظنون: ج 2، ص 1248.',
+            16 => "که اواخر ذی الحجه ی سال 811 هـ شرح گردیده است.\nنسخه شناسی: نـوع خـط: نـسخ ترکـی، نـام کاتب: نامعلوم،\n"
+                . "قطع: رقعی.\n(ثبت: 210787)\n2 / 403\n4\n4. الفرائض = فرائض شهاب الدین\nاز: ناشناخته\n"
+                . "نسخه شناسی: نوع خط: نسخ.\n(ثبت: 210787)\n404/1\n5. جهة الوحدة\n",
+        ];
+        $read = fn (string $shelfmark, int $page) => (new ShelfmarkHeadedCatalogueExtractor)->extract($pages, $shelfmark, $page);
+
+        $first = $read('403/1', 15);
+        $this->assertSame("1 / 403\n2\n3. شرح الفرائض السرا جیة = شرح السید\nاز: ابوالحسن جرجانی\nموضوع: فقه اهل سنّت (حنفی)\n"
+            . "2. حاجی خلیفه؛ کشف الظنون: ج 2، ص 1248.\nکه اواخر ذی الحجه ی سال 811 هـ شرح گردیده است.", $first['entry_text']);
+        $this->assertSame("نسخه شناسی: نـوع خـط: نـسخ ترکـی، نـام کاتب: نامعلوم،\nقطع: رقعی.\n(ثبت: 210787)", $first['copy_text']);
+        $this->assertSame([15, 16, 15], [$first['page_start'], $first['page_end'], $first['shelfmark_page']]);
+        // the second treatise starts on page 16 under its own heading, not the running number «4.»
+        $this->assertStringStartsWith("2 / 403\n4\n4. الفرائض", $read('403/2', 16)['entry_text']);
+        // a treatise Fankha cites a page off is still the one its shelfmark names
+        $this->assertSame(16, $read('403/2', 15)['page_start']);
+        $this->assertStringStartsWith("404/1\n5. جهة الوحدة", $read('404/1', 16)['entry_text']);
+        // a treatise the volume does not head is not taken for another
+        $this->assertNull($read('403/3', 16));
+    }
+
     public function test_a_marvi_copy_is_its_work_and_its_own_line()
     {
         $found = $this->marvi('394', 262);
