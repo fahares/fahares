@@ -19519,6 +19519,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `x-text-notes` حاشیه‌ها را در فهرست یادداشت‌های عمومی با شناسۀ `f{id}`، نام «فهارس»، نشان «ف» و جملۀ «به پیشنهاد [نام]» می‌گذارد؛ `x-source.reader-notes` زیر متن مأخذ هر مدخل `data-text-marks` را نشان می‌دهد. حاشیه در آمار مشارکت‌ها شمرده نمی‌شود.
 - **فرمان:** `text-marks:sync [--write] [--suggestion=ID]`؛ بی `--write` برای هر مدخل هر پیشنهاد حالت را چاپ می‌کند. روی `fahares_prod` (۲۸ آذر ۱۴۰۵): ۳۴ پیشنهاد منتخب در این فیلدها، و در مدخل‌ها ۲۰ «اصلاح»، ۷ «افزوده»، ۴ بی‌حاشیه (متن مقدار تازه را دارد) و ۴۳ بی‌متن.
 - **آزمون:** `tests/Feature/TextMarksTest` (سه آزمون: سه حالت و نام‌ها، تأیید و اصلاح بعدی و برگرداندن با نمایش در صفحۀ منبع و نسخه، و فرمان).
+
+### گام ۱۴.۷۶۳: `NoteOutcomes`
+
+- **`App\Suggestions\NoteOutcomes::of($noteIds)`:** برای هر تعلیقی که پیشنهادی با `payload.from_note` دارد، دورترین نتیجه را برمی‌گرداند، به این ترتیب: `adopted` (تأییدشده، فیلد یا رابطه)، `noted` (تأییدشده از نوع `note`)، `alternative` (`standing` `alternative`)، `pending`، `rejected`. پیشنهادِ `converted` یا `retracted` شمرده نمی‌شود، چون پیشنهاد تبدیل‌شده همان شناسۀ تعلیق را دارد. `label()` جملۀ نمایشی را در زبان صفحه برمی‌گرداند (`LABELS` با `@i18n`).
+- **نمایش (`data-note-outcome`):** در کارت تعلیق در حاشیۀ صفحۀ منبع و رکورد (`x-text-notes`، کلیدهای `outcome` و `outcome_key` در هر یادداشت)، زیر متن مأخذ (`x-source.reader-notes`) و در «اصلاحات و تعلیقات» (`TextContributions::noteItems` کلید `outcome`، `contributions/text-item`). خود تعلیق با هیچ نتیجه‌ای پنهان یا پاک نمی‌شود.
+- **آزمون:** `NoteTriageTest::test_beside_the_note_what_came_of_its_suggestion`.
+
+### گام ۱۴.۷۶۴: پیشنهاد رابطه در `notes:triage` و `TriageTargets`
+
+- **طرح پاسخ:** هر پیشنهاد `kind` دارد (`field`، `move_to_work`، `duplicate`) و همۀ کلیدها، از جمله `target_title`، `target_author`، `target_place`، `target_shelfmark` و `target_ref`، لازم‌اند و رشتۀ خالی برای «ندارد» است. در `context()` هر نامزدِ نسخه `relations` دارد، با برچسب و مقدار کنونی (اثر و پدیدآور، کتابخانه و شماره). `NoteTriage::RELATIONS` فهرست رابطه‌های مجاز است.
+- **`App\Suggestions\Triage\TriageTargets::find`:** مقصد را فقط از گفتۀ تعلیق پیدا می‌کند:
+  - اثر: از پیوند `/works/N`، یا آثار صفحۀ فنخایی که `target_ref` نام برده («فنخا ج ۱۴ ص ۲۴»)، وگرنه با جست‌وجوی عنوان (`TextSearch`، ۴۰ تا). عنوان تاشده باید برابر باشد، یا اگر دست‌کم ۶ حرف است درون عنوان باشد. اگر پدیدآوری نام برده شده، یکی از بخش‌های نامش (دست‌کم ۵ حرف) در `author_name` باشد. اثر کنونی نسخه کنار گذاشته می‌شود.
+  - نسخه: از پیوند `/manuscripts/N`، یا `shelfmark_key` برابر با شماره (رقم لاتین)، به شرطی که نام کتابخانه یا شهر با `target_place` هم‌پوشانی داشته باشد.
+- **`suggest()`:** فقط وقتی **درست یک** مقصد پیدا شود پیشنهاد `relation` می‌سازد (`target_id` در `payload`، از مسیر `SuggestionInput` و `RelationInput`) و پیشنهادِ تکراری در صف را دوباره نمی‌سازد. اگر هیچ یا چند مقصد پیدا شود، پیشنهاد در `refused` می‌رود و تا ۵ نامزد در `triage_result.targets[i]` (با `SuggestionRegistry::describe`) می‌ماند. پنل یادداشت‌ها پیشنهادهای رابطه و نامزدها را با پیوند نشان می‌دهد (`data-triage-proposal`، `data-triage-targets`).
+- **آزمون:** `NoteTriageTest::test_a_relation_is_proposed_only_when_its_target_is_one_record`.
 - **اجرا در تولید (هر کدام با تأیید کاربر):** پوشۀ `majlis-p2/v40` (۳۶۴ پرونده، ۲۸ مگابایت) با `tar | ssh` به `/app/storage/app/public/catalogs/majlis-p2/` رفت (۲۸ آذر، پیش از انتشار): فهرست نام و اندازه یکسان، مالک 1000:1000، و ص ۱۳، ۱۲۲ و ۳۷۶ از fahares.net با ۲۰۰ می‌آیند. پس از انتشار (batch581، کد روی تولید ۲۰:۴۰؛ کاربر اجرا را پیشاپیش تأیید کرد)، همه با `prod-run`:
   - پشتیبان: ردیف #۴۳۸ `catalog_volumes` و `source_volumes`، ۳۰۹ ردیف `source_entries` و شمار `source_pages` (۰) با tinker، در `../fahares-sources/backups/step13/step14755_vol438_before.json.gz`.
   - `catalogs:set-facsimiles`: خشک و اجرا «0 created, 1 updated, 285 unchanged».

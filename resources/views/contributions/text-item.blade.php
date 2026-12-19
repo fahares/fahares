@@ -48,6 +48,7 @@
             <span class="block text-[10px] font-bold text-muted">{{ $item['entry'] === 'note' ? __('تعلیق') : __('توضیح پژوهشگر') }}</span>
             @if($item['title'])<p class="m-0 font-bold text-ink">{{ $item['title'] }}</p>@endif
             @if($item['text'])<p class="m-0 whitespace-pre-line">{{ $item['text'] }}</p>@endif
+            @if(! empty($item['outcome']))<p class="m-0 mt-1 text-[11px] {{ $item['outcome'] === 'rejected' ? 'text-muted' : 'text-ink' }}" data-note-outcome="{{ $item['outcome'] }}">{{ \App\Suggestions\NoteOutcomes::label($item['outcome']) }}</p>@endif
         </div>
     @endif
 </article>
