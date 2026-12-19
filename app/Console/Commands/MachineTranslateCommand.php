@@ -17,9 +17,9 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * The nightly Arabic translation of long texts (step 14.709, backlog item 138, docs/plans/i18n-machine-translation.md):
- * what `mt:export` would export, sent to the language model as a Message Batch (half the price of single requests;
+ * what `mt:export` would export (the works' descriptions, then the typed notes of the copies: step 14.757), sent to the language model as a Message Batch (half the price of single requests;
  * nothing is urgent at night), checked as scripts/dev/mt-translate checks it, and stored as `mt:import` stores it
- * (origin `machine`, prompt `fa-ar-2`).
+ * (origin `machine`, prompt `fa-ar-3`).
  *
  *   mt:translate [--limit=200] [--write] [--collect-only]
  *
@@ -77,8 +77,13 @@ class MachineTranslateCommand extends Command
         return self::SUCCESS;
     }
 
-    /** @return array{pending: array<string, array<string, mixed>>, ready: array<string, array<string, mixed>>, held: int} */
-    private function pending(): array
+    /**
+     * What waits. Of the typed notes of the copies only a night's lines are kept (the cap and as many as are held): all
+     * of them at once need more memory than a command has, while their backlog is large. `waiting` counts every wording.
+     *
+     * @return array{waiting: int, ready: array<string, array<string, mixed>>, ready_count: int, held: int}
+     */
+    private function pending(int $limit): array
     {
         $pending = [];
         foreach (MachineTranslations::TYPES as $name => $type) {
@@ -86,18 +91,27 @@ class MachineTranslateCommand extends Command
                 $pending += MachineTranslationQueue::pending($name, $field, self::LOCALE)['lines'];
             }
         }
-        $held = MachineTranslationFailure::where('locale', self::LOCALE)->whereIn('source_hash', array_keys($pending))
-            ->where('tries', '>=', MachineTranslationFailure::MAX_TRIES)->pluck('source_hash')->flip();
+        $waiting = count($pending);
+        $held = MachineTranslationFailure::where('locale', self::LOCALE)->where('tries', '>=', MachineTranslationFailure::MAX_TRIES)
+            ->pluck('source_hash')->flip();
+        // the typed notes of the copies after the works' texts (step 14.757): the cap takes the long texts first
+        if (config('services.anthropic.mt_notes', true)) {
+            $notes = MachineTranslationQueue::pendingNotes(self::LOCALE, $limit + $held->count());
+            $waiting += $notes['counts']['wordings'] - count(array_intersect_key($notes['lines'], $pending));
+            $pending += $notes['lines'];
+        }
+        $heldHere = $held->intersectByKeys($pending)->count();
+        $ready = array_filter($pending, fn ($line) => ! isset($held[$line['hash']]));
 
-        return ['pending' => $pending, 'ready' => array_filter($pending, fn ($line) => ! isset($held[$line['hash']])), 'held' => count($held)];
+        return ['waiting' => $waiting, 'ready' => $ready, 'ready_count' => $waiting - $heldHere, 'held' => $heldHere];
     }
 
     private function dryRun(int $limit): int
     {
-        $found = $this->pending();
+        $found = $this->pending($limit);
         $open = MachineTranslationBatch::where('status', MachineTranslationBatch::OPEN)->get();
         $send = $open->isEmpty() ? min($limit, count($found['ready'])) : 0;
-        $this->table(['pending', 'held', 'would_send', 'over_cap'], [[count($found['pending']), $found['held'], $send, $open->isEmpty() ? count($found['ready']) - $send : 0]]);
+        $this->table(['pending', 'held', 'would_send', 'over_cap'], [[$found['waiting'], $found['held'], $send, $open->isEmpty() ? $found['ready_count'] - $send : 0]]);
         foreach ($open as $batch) {
             $this->line("open batch {$batch->batch_id}: {$batch->requests} texts, sent " . $batch->submitted_at->diffForHumans(null, true) . ' ago');
         }
@@ -154,7 +168,7 @@ class MachineTranslateCommand extends Command
                 continue;
             }
             $why = $result->error !== null ? [$result->error] : ($result->stopReason !== 'end_turn' ? ["stop:{$result->stopReason}"]
-                : TranslationCheck::faults($text, $result->value, $result->stopReason));
+                : TranslationCheck::faults($text, $result->value, $result->stopReason, $line['type'] === MachineTranslations::NOTE_TYPE));
             if ($why !== []) {
                 $mine['faulty']++;
                 $this->noteFailure($line['hash'], implode('; ', $why));
@@ -185,12 +199,16 @@ class MachineTranslateCommand extends Command
     /** The text of the line as its records hold it now, or null when none of them still has the wording that was sent */
     private function currentText(array $line): ?string
     {
-        $type = MachineTranslations::TYPES[$line['type']] ?? null;
-        if (! $type) {
-            return null;
+        if ($line['type'] === MachineTranslations::NOTE_TYPE) {
+            $texts = DB::table('manuscript_notes')->whereIn('id', $line['ids'])->pluck('text');
+        } else {
+            $type = MachineTranslations::TYPES[$line['type']] ?? null;
+            if (! $type) {
+                return null;
+            }
+            $model = $type['model'];
+            $texts = DB::table((new $model)->getTable())->whereIn('id', $line['ids'])->pluck($line['field']);
         }
-        $model = $type['model'];
-        $texts = DB::table((new $model)->getTable())->whereIn('id', $line['ids'])->pluck($line['field']);
         foreach ($texts as $text) {
             if (is_string($text) && trim($text) !== '' && MachineTranslations::hash($text) === $line['hash']) {
                 return trim(str_replace(["\r\n", "\r"], "\n", $text));
@@ -203,9 +221,9 @@ class MachineTranslateCommand extends Command
     /** Sends the pending texts that are not held, at most the cap, as one batch */
     private function submit(Translator $translator, int $limit): void
     {
-        $found = $this->pending();
+        $found = $this->pending($limit);
         $batch = array_slice($found['ready'], 0, $limit, true);
-        $over = count($found['ready']) - count($batch);
+        $over = $found['ready_count'] - count($batch);
         $sent = null;
         if ($batch !== []) {
             $lines = [];
@@ -219,7 +237,7 @@ class MachineTranslateCommand extends Command
                 'requests' => count($lines), 'lines' => $made, 'submitted_at' => now()]);
             $sent = $id;
         }
-        $this->table(['pending', 'held', 'sent', 'over_cap', 'batch'], [[count($found['pending']), $found['held'], count($batch), $over, $sent ?? '-']]);
+        $this->table(['pending', 'held', 'sent', 'over_cap', 'batch'], [[$found['waiting'], $found['held'], count($batch), $over, $sent ?? '-']]);
         if ($over > 0) {
             SystemNotices::machineTranslationBacklog($over, $limit);
         }

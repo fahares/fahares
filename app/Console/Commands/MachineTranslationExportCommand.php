@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
  * The texts a language model is to translate (step 14.664, backlog item 138, docs/plans/i18n-machine-translation.md).
  *
  *   mt:export work description ar --file=storage/app/mt/export.jsonl [--limit=200]
+ *   mt:export manuscript_note text ar --file=…      the typed notes of the copies, {…, kind, text} (step 14.757)
  *
  * One line of JSON for one wording: {type, field, locale, hash, ids, title, author, text}. A text is in the file when
  * it is in the site's own language and has no translation of its present wording; the same text of several records is
@@ -27,7 +28,8 @@ class MachineTranslationExportCommand extends Command
         $type = MachineTranslations::TYPES[$this->argument('type')] ?? null;
         $field = $this->argument('field');
         $locale = $this->argument('locale');
-        if (! $type || ! in_array($field, $type['fields'], true)) {
+        $notes = $this->argument('type') === MachineTranslations::NOTE_TYPE && $field === MachineTranslations::NOTE_FIELD;
+        if (! $notes && (! $type || ! in_array($field, $type['fields'], true))) {
             return $this->refuse('unknown type or field');
         }
         if ($locale === config('locales.default') || ! config("locales.supported.{$locale}")) {
@@ -38,7 +40,7 @@ class MachineTranslationExportCommand extends Command
             return $this->refuse('--file');
         }
         $limit = $this->option('limit') !== null ? (int) $this->option('limit') : null;
-        $found = MachineTranslationQueue::pending($this->argument('type'), $field, $locale, $limit);
+        $found = $notes ? MachineTranslationQueue::pendingNotes($locale, $limit) : MachineTranslationQueue::pending($this->argument('type'), $field, $locale, $limit);
         $counts = $found['counts'];
         $lines = $found['lines'];
 

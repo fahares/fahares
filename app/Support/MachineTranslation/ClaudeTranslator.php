@@ -23,7 +23,7 @@ final class ClaudeTranslator implements Translator
     public const MODEL = 'claude-opus-5-5';
 
     /** Written with every translation, as PROMPT in scripts/dev/mt-translate */
-    public const PROMPT = 'fa-ar-2';
+    public const PROMPT = 'fa-ar-3';
 
     public const MAX_TOKENS = 32000;
 
@@ -125,7 +125,7 @@ final class ClaudeTranslator implements Translator
     public static function userMessage(array $line): string
     {
         $work = ['id' => '1'];
-        foreach (['title', 'author'] as $key) {
+        foreach (['title', 'author', 'kind'] as $key) {
             if (! empty($line[$key])) {
                 $work[$key] = $line[$key];
             }
