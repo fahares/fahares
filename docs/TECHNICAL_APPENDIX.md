@@ -19375,6 +19375,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
 - درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
 
+### گام ۱۴.۷۴۳: `LinkCoverageCommand::drops()` و `scripts/dev/coverage-watch`
+- **شمارنده‌های پاییده:** `LinkCoverageCommand::WATCHED` (`cites`، `text`، `viewer`، `url`، `marked_work`، `marked_copy`، `marked_person`، `items_linked`، `stored_links`).
+- **آستانه:** `DROP_SHARE = 0.02`، و افت دست‌کم ۵.
+- **ترتیب اجرا:** گزیدۀ پیشین پیش از نوشتن خوانده می‌شود و با تاریخ تغییرش کپی می‌شود. سپس خطوط `DROP code counter: was → now` چاپ می‌شوند، و با `--fail-on-drop` خروج ۱ است.
+- **اسکریپت:** `scripts/dev/coverage-watch` در `/var/www/html` (نسخۀ اصلی) و با `DB_DATABASE=fahares_prod`، `CACHE_STORE=array` و `SCOUT_DRIVER=null` اجرا می‌شود. گزارشش در `~/.fahares/coverage-watch.tsv` است.
+
 ### گام ۱۴.۷۴۴: نسخۀ بی‌شماره بی برچسب
 
 - `manuscripts/show.blade.php`: برچسب «شمارۀ نسخه» در سرصفحه و ردیف «شمارۀ نسخه:» کارت QR درون `@if($manuscript->shelfmark)`؛ بی آن فقط `__('بی‌شماره')` چاپ می‌شود. «شمارۀ» نشانی پیشین (`$former['shelfmark']`) هم فقط کنار شماره می‌آید.
@@ -19387,3 +19393,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `components/source/secondary.blade.php`: `<details>`/`<summary>` و `x-effect` حالت پیشنهاد جای خود را به `<div class="space-y-3" data-secondary-sources>` با برچسب «مأخذ دست دوم» دادند؛ prop `open` برداشته شد.
 - `manuscripts/show.blade.php`: `:open` گام ۱۴.۴۹۸ (نسخۀ تنها از فهرست وب) برداشته شد.
 - `CatalogReferencesTest`: بخش فنخا `div` است و `<details … data-secondary-sources` در صفحه نیست. `SourcePagesTest`: توضیح به‌روز شد.
+### گام ۱۴.۷۴۵: هشت شمارۀ گرفته‌شده
+
+- اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` با query builder، چک `ProtectedColumns`، `AuditLog` «update» با `corpus_fix` = «step 14.745 taken shelfmarks read from the catalogues (user decision)»؛ `ManuscriptReview` (`fankha_shelfmark`) با `status = fixed` و `decision` به همان شکل گام ۱۴.۷۱۶ (`step`، `evidence`، `audit_log`). داوری‌ها در `fahares-sources/fankha/pdf-check/shelfmarks/verdict_5.json`.
+- هشدار تازه در `INSTRUCTIONS.md` همان پوشه: شمارۀ مجموعه در برخی فهرست‌ها سرعنوانِ پیش از مدخل است (گام ۱۴.۷۴۲).
+
+### گام ۱۴.۷۴۶: برچسب `is_autograph`
+- کلید `__('اصل نسخه (دستخط مؤلف)')` در `manuscripts/show.blade.php` و برچسب‌های `ManuscriptCreator::FLAGS` و `SuggestionRegistry::FLAG_LABELS` به کلید موجود `نسخۀ اصل (دستخط مؤلف)` (همان صفحۀ اثر) برگشت. برچسب‌ها فقط نشان داده می‌شوند و جایی ذخیره یا مقایسه نمی‌شوند.
+
+### گام ۱۴.۷۴۸: `GeoCountry` و پایگاه مشترک `~/geoip`
+
+- **میزبان:** `~/geoip/dbip-country-lite.mmdb` و `~/geoip/VERSION` (ماه پایگاه) در خانۀ کاربر `tabib` روی `fahares-server`. `scripts/server/geoip-update.sh` (نسخه‌ای از آن در همان پوشه است) نسخۀ ماه جاری و، اگر هنوز نبود، ماه پیش را از `download.db-ip.com/free/` می‌گیرد. فایل کمتر از ۳ مگابایت یا بی نشانۀ `MaxMind.com` پذیرفته نمی‌شود، فایل یکسان دست نمی‌خورد و جایگزینی با `mv` است. crontab: `47 4 * * 1 $HOME/geoip/geoip-update.sh >>$HOME/geoip/update.log 2>&1`. sudo بی‌رمز نیست، پس پوشه به‌جای `/srv/geoip` در خانۀ کاربر است. داکر bind mount را با root می‌سازد و فایل‌ها ۶۴۴اند.
+- **Coolify:** `LocalPersistentVolume` شمارۀ ۵ (`name = geoip`، `host_path = /home/tabib/geoip`، `mount_path = /geoip`) برای Application شمارۀ ۱، از tinker در کانتینر `coolify`. Coolify گزینۀ فقط‌خواندنی ندارد، ولی کد فقط می‌خواند. با استقرار بعدی اعمال می‌شود.
+- **`App\Support\GeoCountry`:** `of($request)` اول `CF-IPCountry` را می‌گیرد، تنها وقتی `via_cloudflare` باشد و جز `XX`/`T1`. سپس `ofIp($request->ip())` را با `maxmind-db/reader` (پکیج تازه) روی `config('services.geoip.database')` اجرا می‌کند (`GEOIP_DATABASE`، پیش‌فرض `/geoip/dbip-country-lite.mmdb`). نشانی خصوصی یا رزروشده null است. Reader در هر کارگر php-fpm باز می‌ماند و با تغییر `filemtime` دوباره باز می‌شود. `fake()` برای آزمون‌هاست.
+- **آمار:** ستون `page_views.country` (`char(2)`، nullable، بی نمایه؛ migration `2026_12_19_500001`). خط بافر beacon فیلد دهمی دارد و خط ۹فیلدی پیشین بی کشور بار می‌شود. `dayRows` دستۀ `_country` را با `''` برای نامعلوم می‌سازد. `VisitStatsController::countryViews` نام فارسی را با `Locale::getDisplayRegion('-XX', 'fa')` (intl) می‌دهد: ۱۵ کشور نخست، «کشورهای دیگر» و «نامعلوم». سهم‌ها از همۀ بازدیدهاست.
+- **حدس زبان:** `LocaleGuess::country()` اکنون `GeoCountry::of` را می‌خواند. پس نوار پیشنهاد زبان برای مرورگری که هیچ زبان سایت را نمی‌خواهد، بی Cloudflare هم کار می‌کند.
+- **مجوز:** DB-IP Lite زیر CC BY 4.0 است. انتساب «IP Geolocation by DB-IP» با پیوند در کارت کشور پنل آمده است.

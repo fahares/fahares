@@ -43,7 +43,7 @@ class ManuscriptCreator
 
     /** The yes-or-no features of a copy, as its page names them */
     public const FLAGS = [
-        'is_autograph' => 'اصل نسخه (دستخط مؤلف)',
+        'is_autograph' => 'نسخۀ اصل (دستخط مؤلف)',
         'has_author_marginalia' => 'حواشی به خط مؤلف',
         'corrected_by_author' => 'مقابله یا تصحیح به دست مؤلف',
         'collated_with_author_copy' => 'مقابله با نسخۀ مؤلف',

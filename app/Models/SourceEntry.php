@@ -493,6 +493,12 @@ class SourceEntry extends Model
         return $this->source?->short_name ?: ($this->source?->title ?? '');
     }
 
+    /** The same name as the page shows it (step 14.747): in the page's language, by Source::shown_name. */
+    public function shownSourceName(): string
+    {
+        return $this->source?->shown_name ?? '';
+    }
+
     public function volumeNumber(): ?int
     {
         return $this->volume_number ?? $this->sourceVolume?->volume_number;
@@ -530,7 +536,7 @@ class SourceEntry extends Model
     /** «فنخا (استدراک)»: the source, and the entry's role when it is not an entry. */
     public function sourceLabel(): string
     {
-        $name = $this->origin === self::ORIGIN_FANKHA_CITATION ? ($this->sourceVolume?->title ?: $this->sourceName()) : $this->sourceName();
+        $name = $this->origin === self::ORIGIN_FANKHA_CITATION ? ($this->sourceVolume?->title ?: $this->shownSourceName()) : $this->shownSourceName();
 
         return $this->role === self::ROLE_ENTRY ? $name : __(':name (:role)', ['name' => $name, 'role' => $this->roleLabel()]);
     }
@@ -576,12 +582,12 @@ class SourceEntry extends Model
      */
     public function textTitle(): string
     {
-        $title = (string) $this->source?->title;
-        $short = (string) $this->source?->short_name;
+        $title = (string) $this->source?->shown_title;
+        $short = $this->source && filled($this->source->short_name) ? $this->source->shown_name : '';
         $title = match (true) {
             $this->source?->kind === Source::KIND_LIBRARY_CATALOGUE => $this->printedTextTitle(),
             $title !== '' => $title . ($short !== '' && ! str_contains($title, $short) ? " ({$short})" : ''),
-            default => $this->sourceName(),
+            default => $this->shownSourceName(),
         };
 
         return $this->role === self::ROLE_ENTRY ? $title : __(':title، :role', ['title' => $title, 'role' => $this->roleLabel()]);
@@ -620,10 +626,10 @@ class SourceEntry extends Model
         if (isset($config['map'])) {
             $at = \App\Support\BibliographyLinks::mappedPage($config, (int) $volume->volume_number, $page);
 
-            return $at ? ['catalogName' => $this->sourceName()] + \App\Support\BibliographyLinks::mappedViewer($config, (int) $volume->volume_number, $page, $at) : null;
+            return $at ? ['catalogName' => $this->shownSourceName()] + \App\Support\BibliographyLinks::mappedViewer($config, (int) $volume->volume_number, $page, $at) : null;
         }
 
-        return ['catalog' => $code, 'catalogName' => $this->sourceName(), 'volume' => $volume->volume_number ?? $this->volume_number ?? 1, 'page' => $page];
+        return ['catalog' => $code, 'catalogName' => $this->shownSourceName(), 'volume' => $volume->volume_number ?? $this->volume_number ?? 1, 'page' => $page];
     }
 
     /** The text of the cited page, for a source the site has as text only (plan docs/plans/source-page-text.md). */
