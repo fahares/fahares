@@ -77,6 +77,9 @@ until it is whole.
   with the origin `edited` is never replaced by a run (`mt:export`, `scripts/dev/mt-translate`, `mt:import`).
   A manuscript's note texts (`residual_notes`, `editorial_notes`) repeat on many copies, so their translations are
   kept by the text in `machine_text_translations` and found with `MachineTranslations::texts()` (step 14.666).
+  The typed notes (`manuscript_notes.text`) are in the nightly `mt:translate` too, each sent with its type as `kind`
+  (step 14.757): what the cataloguer reports is translated, what was copied from the manuscript itself (a seal's
+  legend, an owner's or endowment note, a colophon, a verse) stays letter for letter, with or without quotation marks.
 - A work's title is shown on an Arabic page with Arabic letters (step 14.738): print it as `$work->shown_title`
   (`shown_clean_title`), which turns the «ک» and «ی» of an Arabic title into «ك» and «ي» (`App\Support\ArabicSpelling`)
   and leaves a Persian title, and the title of a work said to be in another language, as it is. Addresses, comparisons, index fields, exports and stored text keep

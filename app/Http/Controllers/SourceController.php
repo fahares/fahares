@@ -6,6 +6,7 @@ use App\Models\Manuscript;
 use App\Models\Source;
 use App\Models\SourceEntry;
 use App\Models\SourceItem;
+use App\Suggestions\TextContributions;
 use App\Support\SourceShelf;
 use App\Models\Work;
 use Illuminate\Http\Request;
@@ -31,6 +32,32 @@ class SourceController extends Controller
         $groups = collect(self::KINDS)->filter(fn ($k) => $sources->has($k))->mapWithKeys(fn ($k) => [$k => $sources[$k]]);
 
         return view('sources.index', ['groups' => $groups, 'counts' => $counts]);
+    }
+
+    /**
+     * The readers' notes and corrections on the source's text (backlog item 205, step 14.758), by volume and page, each
+     * as «اصلاحات و تعلیقات» lists it, with the way to its page.
+     */
+    public function annotations(Request $request, string $code)
+    {
+        $source = Source::where('code', $code)->first();
+        if (! $source) {
+            $merged = Source::mergedInto($code) ?? abort(404);
+
+            return redirect()->route('sources.annotations', $merged->code, 301);
+        }
+        $counts = TextContributions::sourceCounts($source);
+        abort_unless($counts['notes'] + $counts['corrections'] > 0, 404);
+
+        $page = TextContributions::sourceRows($source)->orderBy('vol')->orderBy('pg')->orderBy('t')->orderBy('id')->paginate(50);
+        $rows = collect($page->items());
+        $items = [
+            'note' => TextContributions::noteItems(\App\Models\Note::whereIn('id', $rows->where('t', 'note')->pluck('id'))->get()),
+            'correction' => TextContributions::correctionItems(\App\Models\TextCorrection::whereIn('id', $rows->where('t', 'correction')->pluck('id'))->get()),
+        ];
+        $page->setCollection($rows->map(fn ($r) => isset($items[$r->t][$r->id]) ? $items[$r->t][$r->id] + ['vol' => (int) $r->vol, 'pg' => (int) $r->pg] : null)->filter()->values());
+
+        return view('sources.annotations', ['source' => $source, 'items' => $page, 'counts' => $counts]);
     }
 
     public function show(Request $request, string $code)
@@ -78,7 +105,10 @@ class SourceController extends Controller
 
         $linked = $this->linked($request, $source, $counts, $volumes);
 
-        return view('sources.show', compact('source', 'counts', 'volumes', 'images', 'single', 'linked'));
+        // the readers' notes and corrections on its text, with the way to their list (step 14.758)
+        $annotations = TextContributions::sourceCounts($source);
+
+        return view('sources.show', compact('source', 'counts', 'volumes', 'images', 'single', 'linked', 'annotations'));
     }
 
     /**

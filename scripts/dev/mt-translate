@@ -18,6 +18,10 @@ letters or more in «» is in it letter for letter (ي and ك allowed, for title
 more that the text does not, and none of the text's is missing; it has no Arabic-Indic digit or Latin word the text
 has not; no run of Persian words stands outside its quotations; and its length is within reason. A text that fails is
 sent once more, alone; failing again it is refused and stays untranslated.
+
+A line with a `kind` is a typed note of a copy (`mt:export manuscript_note text ar`, step 14.757): the kind goes to the
+model with the text, and the note is checked as TranslationCheck::faults() checks one (quotations from 12 letters on; a
+quotation without marks after a colon, kept letter for letter, is not Persian left untranslated).
 """
 import argparse
 import json
@@ -31,7 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MODEL = 'claude-opus-5-5'
-PROMPT = 'fa-ar-2'
+PROMPT = 'fa-ar-3'
 SYSTEM = (HERE.parent.parent / 'resources' / 'mt' / 'prompt-fa-ar.txt').read_text()
 PRICE_IN, PRICE_OUT = 4.0, 20.0  # dollars per million tokens, list price; a batch is half of it
 GROUP_CHARS, GROUP_ITEMS = 3000, int(os.environ.get('MT_GROUP_ITEMS', 10))  # 1: each text alone, for a second try
@@ -50,6 +54,7 @@ SCHEMA = {
 }
 
 QUOTE = re.compile(r'«([^«»]{25,})»')
+NOTE_QUOTE = re.compile(r'«([^«»]{12,})»')  # in a copy's note a shorter quotation is already a seal's legend
 PERSIAN_WORDS = re.compile(r'(?<![\w‌])(است|که|را|می‌\S+|این|آن|از|برای|شده|کرده|نیز|یا)(?![\w‌])')
 
 
@@ -61,14 +66,25 @@ def outside_quotes(text):
     return re.sub(r'«[^«»]*»|"[^"]*"', ' ', text)
 
 
-def faults(fa, ar, stop='end_turn'):
-    """Why a translation is not taken; empty when it passes."""
+def without_kept_tail(fa, ar):
+    """A note and its translation without the quotation that has no marks: all of it when the note came back as it
+    is, else what follows the first colon of the translation when the note has it letter for letter."""
+    if norm(fa) == norm(ar):
+        return '', ''
+    head, colon, tail = ar.partition(':')
+    at = norm(fa).find(norm(tail)) if colon and tail.strip() else -1
+    return (norm(fa)[:at], head) if at >= 0 else (fa, ar)
+
+
+def faults(fa, ar, stop='end_turn', note=False):
+    """Why a translation is not taken; empty when it passes. `note`: the text is a note on one copy (it has a `kind`),
+    as in TranslationCheck::faults()."""
     if not isinstance(ar, str) or not ar.strip():
         return ['missing']
     found = []
     if stop != 'end_turn':
         found.append(f'stop:{stop}')
-    for quote in QUOTE.findall(fa):
+    for quote in (NOTE_QUOTE if note else QUOTE).findall(fa):
         if norm(quote) not in norm(ar):
             found.append('quote changed: ' + quote[:40])
     long_fa, long_ar = (Counter(n for n in re.findall(r'\d+', t) if len(n) >= 3) for t in (fa, ar))
@@ -80,8 +96,9 @@ def faults(fa, ar, stop='end_turn'):
         found.append('arabic-indic digits')
     if set(re.findall(r'[A-Za-z]{3,}', ar)) - set(re.findall(r'[A-Za-z]{3,}', fa)):
         found.append('latin added')
-    left = len(PERSIAN_WORDS.findall(outside_quotes(ar)))
-    if left >= 3 and left > len(PERSIAN_WORDS.findall(outside_quotes(fa))) / 4:
+    fa_prose, ar_prose = without_kept_tail(fa, ar) if note else (fa, ar)
+    left = len(PERSIAN_WORDS.findall(outside_quotes(ar_prose)))
+    if left >= 3 and left > len(PERSIAN_WORDS.findall(outside_quotes(fa_prose))) / 4:
         found.append(f'persian outside quotes: {left} words')
     ratio = len(ar) / max(len(fa), 1)
     if len(fa) >= 60 and not 0.5 <= ratio <= 2:
@@ -116,7 +133,7 @@ def groups(lines):
 
 
 def params(group):
-    works = [{k: v for k, v in (('id', str(n + 1)), ('title', line.get('title')), ('author', line.get('author')), ('text', line['text'])) if v}
+    works = [{k: v for k, v in (('id', str(n + 1)), ('title', line.get('title')), ('author', line.get('author')), ('kind', line.get('kind')), ('text', line['text'])) if v}
              for n, line in enumerate(group)]
     return {
         'model': MODEL,
@@ -181,7 +198,7 @@ class Tally:
 def sort_out(tally, group, got, again):
     for line in group:
         ar, stop = got.get(line['hash'], (None, 'no answer'))
-        why = faults(line['text'], ar, stop)
+        why = faults(line['text'], ar, stop, note=bool(line.get('kind')))
         if why:
             # every answer that failed, with the reasons: failed.jsonl is read by a person, and is never imported
             with (tally.folder / 'failed.jsonl').open('a') as fh:
