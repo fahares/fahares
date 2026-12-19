@@ -68,7 +68,7 @@
         ['chain' => $photoChain, 'mother' => $mother] = $manuscript->facsimileChain();
         $motherNote = $manuscript->original_note ?? collect($photoChain)->map(fn ($p) => $p->original_note)->filter()->last();
         $possiblySame = $manuscript->possiblySame();
-        $motherLabel = $mother ? trim(($mother->libraryRecord?->tr('name') ?? \App\Support\Vocab::term($mother->library) ?? '') . ' ' . ($mother->shelfmark ?? '')) : null;
+        $motherLabel = $mother ? trim(($mother->libraryRecord?->tr('name') ?? \App\Support\Vocab::term($mother->library) ?? '') . ' ' . ($mother->shownShelfmark() ?? '')) : null;
         // The «مجموعه» the copy reads from: treatises bound together, two or more (backlog item 163, step 14.324)
         $volume = $manuscript->boundCollection();
         $fromMother = fn (?string $value) => $value !== null && $value !== ''
@@ -105,7 +105,7 @@
             <a href="{{ route('works.show', $manuscript->work) }}" class="hover:text-cinnabar truncate max-w-xs">{{ $manuscript->work->shown_title }}</a>
             <span aria-hidden="true">/</span>
         @endif
-        <span class="text-ink font-semibold">@if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else {{ __('شناسنامۀ نسخه') }} @endif</span>
+        <span class="text-ink font-semibold">@if($manuscript->shelfmark)<span dir="ltr">{{ $manuscript->shownShelfmark() }}</span><x-series-mark :manuscript="$manuscript" />@else {{ __('شناسنامۀ نسخه') }} @endif</span>
     </nav>
 
     <!-- MANUSCRIPT HEADER -->
@@ -126,7 +126,7 @@
         <p class="mt-1 text-base sm:text-lg text-ink">
             <span class="font-bold">{{ $libraryName }}</span>@if($manuscript->city)<span class="text-muted">، {{ \App\Support\Vocab::term($manuscript->city) }}</span>@endif
             <span class="text-muted">·</span>
-            <span class="font-bold text-cinnabar">{{ __('شمارۀ') }} @if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else — @endif</span>
+            <span class="font-bold text-cinnabar">{{ __('شمارۀ') }} @if($manuscript->shelfmark)<span dir="ltr">{{ $manuscript->shownShelfmark() }}</span><x-series-mark :manuscript="$manuscript" />@else — @endif</span>
         </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-2">
             @if($manuscript->copy_date_raw)<x-ui.chip>{{ __('کتابت :date', ['date' => Num::digits($manuscript->copy_date_raw)]) }}</x-ui.chip>@endif
@@ -146,11 +146,11 @@
         <div class="border border-line bg-paper px-4 py-3 text-sm leading-relaxed space-y-1.5" data-copy-link x-data>
             @if($mother)
                 <p>{!! __('این نسخه عکسی یا میکروفیلمِ :copy است.', ['copy' => '<a href="' . e(route('manuscripts.show', $mother)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits($motherLabel)) . '</a>' . ($mother->city ? '<span class="text-muted">، ' . e(\App\Support\Vocab::term($mother->city)) . '</span>' : '')]) !!}
-                    @if($photoChain)<span class="text-muted">{!! __('(از راه عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(\App\Support\Vocab::term($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
+                    @if($photoChain)<span class="text-muted">{!! __('(از راه عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(\App\Support\Vocab::term($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shownShelfmark() ?? '')))) . '</a>']) !!}</span>@endif
                     {{ __('آنچه این نسخه ندارد و با خط نقطه‌چین آمده، از آن نسخه است.') }}</p>
             @elseif($manuscript->is_facsimile)
                 <p>{{ __('این نسخه عکسی یا میکروفیلم است. نسخۀ مادر:') }} <span class="font-semibold">{{ $motherNote ? Num::digits($motherNote) : __('نامعلوم') }}</span>
-                    @if($photoChain)<span class="text-muted">{!! __('(همان مادرِ عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(\App\Support\Vocab::term($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shelfmark ?? '')))) . '</a>']) !!}</span>@endif
+                    @if($photoChain)<span class="text-muted">{!! __('(همان مادرِ عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(\App\Support\Vocab::term($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shownShelfmark() ?? '')))) . '</a>']) !!}</span>@endif
                 </p>
                 @if($motherNote)
                     <button type="button" @click="$dispatch('suggest-field', { general: true, relation: 'manuscript_relation' })" class="text-[13px] font-bold text-cinnabar hover:underline cursor-pointer">{{ __('این نسخۀ مادر را در سامانه یافته‌اید؟') }}</button>
@@ -159,7 +159,7 @@
                 @endif
             @endif
             @if($possiblySame)
-                <p>{!! __('بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ :copy است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.', ['copy' => '<a href="' . e(route('manuscripts.show', $possiblySame)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($possiblySame->libraryRecord?->tr('name') ?? \App\Support\Vocab::term($possiblySame->library) ?? '') . ' ' . ($possiblySame->shelfmark ?? '')))) . '</a>']) !!}</p>
+                <p>{!! __('بنا بر یادداشت «همان نسخه بالا» در مأخذ، این معرفی احتمالاً همان نسخۀ :copy است. تا روشن شدن آن، دو رکورد جدا مانده‌اند.', ['copy' => '<a href="' . e(route('manuscripts.show', $possiblySame)) . '" class="font-semibold border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(($possiblySame->libraryRecord?->tr('name') ?? \App\Support\Vocab::term($possiblySame->library) ?? '') . ' ' . ($possiblySame->shownShelfmark() ?? '')))) . '</a>']) !!}</p>
                 {{-- One step for a reader who knows: a suggestion with the other copy already chosen, for the reviewers --}}
                 @php $sameTarget = \App\Suggestions\SuggestionRegistry::describe($possiblySame) + ['id' => $possiblySame->id]; @endphp
                 <div class="flex flex-wrap items-center gap-2 text-[13px]" data-same-answer>
@@ -228,11 +228,11 @@
                 <div>
                     {{-- an unnumbered copy says «بی‌شماره» alone, with no «شمارۀ نسخه» above it (step 14.744) --}}
                     @if($manuscript->shelfmark)<div class="text-xs text-muted">{{ __('شمارۀ نسخه') }}</div>@endif
-                    <span class="font-naskh text-2xl font-bold text-cinnabar">@if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else {{ __('بی‌شماره') }} @endif</span>
+                    <span class="font-naskh text-2xl font-bold text-cinnabar">@if($manuscript->shelfmark)<span dir="ltr">{{ $manuscript->shownShelfmark() }}</span><x-series-mark :manuscript="$manuscript" />@else {{ __('بی‌شماره') }} @endif</span>
                     <x-suggest.field name="shelfmark" class="ms-1" />
                     {{-- the number Fankha gave, where the printed catalogue gives another (step 14.554, backlog item 64) --}}
                     @foreach((array) ($manuscript->metadata['other_shelfmarks'] ?? []) as $other)
-                        <div class="suggest-row text-xs text-muted">{{ __('شمارۀ دیگر:') }} <span class="text-ink font-semibold" dir="ltr">{{ Num::digits($other['shelfmark'] ?? '') }}</span>@if(($other['in'] ?? null) === 'fankha') {{ __('(در فنخا)') }}@endif
+                        <div class="suggest-row text-xs text-muted">{{ __('شمارۀ دیگر:') }} <span class="text-ink font-semibold" dir="ltr">{{ \App\Support\ShownShelfmark::of($other['shelfmark'] ?? '', $manuscript->library, $manuscript->city) }}</span>@if(($other['in'] ?? null) === 'fankha') {{ __('(در فنخا)') }}@endif
                             @if($loop->last)<x-suggest.field name="other_shelfmarks" class="ms-1" />@endif</div>
                     @endforeach
                 </div>
@@ -240,7 +240,7 @@
                     <!-- Where the copy was before it moved or was renumbered (older catalogs cite these) -->
                     <div class="pt-3 border-t border-line text-xs text-muted space-y-0.5">
                         @foreach($formerLocations as $former)
-                            <div>{{ __('نشانی پیشین:') }} <span class="text-ink font-semibold">{{ implode('، ', array_filter([\App\Support\Vocab::term($former['library'] ?? null), \App\Support\Vocab::term($former['city'] ?? null)])) ?: '—' }}، @if(isset($former['shelfmark'])){{ __('شمارۀ') }} <span dir="ltr">{{ Num::digits($former['shelfmark']) }}</span>@else{{ __('بی‌شماره') }}@endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> ({{ __('در :catalog', ['catalog' => Num::digits($former['catalog'])]) }})</span>@endif</div>
+                            <div>{{ __('نشانی پیشین:') }} <span class="text-ink font-semibold">{{ implode('، ', array_filter([\App\Support\Vocab::term($former['library'] ?? null), \App\Support\Vocab::term($former['city'] ?? null)])) ?: '—' }}، @if(isset($former['shelfmark'])){{ __('شمارۀ') }} <span dir="ltr">{{ \App\Support\ShownShelfmark::of($former['shelfmark'], $former['library'] ?? null, $former['city'] ?? null) }}</span>@else{{ __('بی‌شماره') }}@endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> ({{ __('در :catalog', ['catalog' => Num::digits($former['catalog'])]) }})</span>@endif</div>
                         @endforeach
                     </div>
                 @endif
@@ -821,7 +821,7 @@
                 <div class="flex justify-between items-center">
                     @if($manuscript->shelfmark)
                         <span class="text-stone-400">{{ __('شمارۀ نسخه:') }}</span>
-                        <span class="font-bold text-cinnabar" dir="ltr">{{ $manuscript->shelfmark }}</span>
+                        <span class="font-bold text-cinnabar" dir="ltr">{{ \App\Support\ShownShelfmark::text($manuscript->shelfmark, $manuscript->library, $manuscript->city) }}</span>
                     @else
                         <span class="font-bold text-cinnabar">{{ __('بی‌شماره') }}</span>
                     @endif
@@ -871,7 +871,7 @@
 <x-seo.json-ld :data="\App\Support\Seo::breadcrumbs(array_values(array_filter([
     $manuscript->libraryRecord ? [$manuscript->libraryRecord->display_name, route('libraries.show', $manuscript->libraryRecord)] : null,
     $manuscript->work ? [$manuscript->work->primary_title, route('works.show', $manuscript->work)] : null,
-    [$manuscript->shelfmark ?? __('نسخۀ خطی'), null],
+    [\App\Support\ShownShelfmark::text($manuscript->shelfmark, $manuscript->library, $manuscript->city) ?? __('نسخۀ خطی'), null],
 ])))" />
 @endpush
 

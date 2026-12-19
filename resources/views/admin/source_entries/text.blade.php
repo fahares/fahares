@@ -14,7 +14,7 @@
 @section('title', 'متن مأخذ')
 @section('page_title', 'متن مأخذ: ' . $entry->textTitle())
 @section('breadcrumb')
-    <a href="{{ $recordUrl }}" class="hover:text-cinnabar">{{ $record->work?->primary_title ?? $record->primary_title ?? 'رکورد' }}@if($record->shelfmark ?? null)، شمارۀ <span dir="ltr">{{ Fa::digits($record->shelfmark) }}</span>@endif</a>
+    <a href="{{ $recordUrl }}" class="hover:text-cinnabar">{{ $record->work?->primary_title ?? $record->primary_title ?? 'رکورد' }}@if($record->shelfmark ?? null)، شمارۀ <span dir="ltr">{{ Fa::digits(\App\Support\ShownShelfmark::text($record->shelfmark, $record->library ?? null, $record->city ?? null)) }}</span>@endif</a>
     <span>/</span>
     <span>{{ $entry->cardLabel($record) }}</span>
 @endsection
