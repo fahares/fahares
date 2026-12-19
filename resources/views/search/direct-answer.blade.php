@@ -73,7 +73,7 @@
                                 <a href="{{ route('manuscripts.show', $item) }}" dir="ltr" class="font-bold text-cinnabar hover:underline tabular-nums">{{ $item->shelfmark ?? __('بی‌شماره') }}</a>
                                 @if($direct->kind === DirectAnswer::CITATION)<span class="text-xs text-muted">{{ $item->libraryRecord?->short_name ?? \App\Support\Vocab::term($item->library) }}</span>@endif
                             @endif
-                            <a href="{{ $list === 'works' ? route('works.show', $item) : route('manuscripts.show', $item) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar">{{ $work?->primary_title ?? __('نسخۀ بی‌عنوان') }}</a>
+                            <a href="{{ $list === 'works' ? route('works.show', $item) : route('manuscripts.show', $item) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar">{{ $work?->shown_title ?? __('نسخۀ بی‌عنوان') }}</a>
                             @if($work?->effective_author ?? null)<span class="text-xs text-muted">{{ $work->effective_author->tr('name') }}</span>@elseif($work?->effective_author_name)<span class="text-xs text-muted">{{ $work->effective_author_name }}</span>@endif
                         </li>
                     @endforeach

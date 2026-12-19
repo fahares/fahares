@@ -609,6 +609,17 @@ class Work extends Model
         return $this->belongsToMany(Subject::class);
     }
 
+    /** The title as the page's language spells it (ArabicSpelling, step 14.738); primary_title is the title itself */
+    public function getShownTitleAttribute(): ?string
+    {
+        return \App\Support\ArabicSpelling::shown($this->primary_title);
+    }
+
+    public function getShownCleanTitleAttribute(): ?string
+    {
+        return \App\Support\ArabicSpelling::shown($this->clean_title);
+    }
+
     public function languages(): BelongsToMany
     {
         return $this->belongsToMany(Language::class);

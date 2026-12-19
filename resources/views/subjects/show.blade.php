@@ -119,7 +119,7 @@
                 @foreach($works as $work)
                     <li class="py-3.5 space-y-1">
                         <div class="flex items-baseline gap-2">
-                            <a href="{{ route('works.show', $work) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">{{ $work->primary_title }}</a>
+                            <a href="{{ route('works.show', $work) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">{{ $work->shown_title }}</a>
                             <span class="leader hidden sm:block" aria-hidden="true"></span>
                             <span class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]) }}</span>
                         </div>

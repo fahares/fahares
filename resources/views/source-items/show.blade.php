@@ -64,7 +64,7 @@
                             @foreach($links as $link)
                                 <li class="flex items-start gap-1" data-machine-item="{{ $link->reviewKey() }}" data-item-link>
                                     <span class="min-w-0">
-                                        <a href="{{ route('works.show', $link->citable) }}" class="font-bold text-ink hover:text-cinnabar">{{ $link->citable->primary_title }}</a>
+                                        <a href="{{ route('works.show', $link->citable) }}" class="font-bold text-ink hover:text-cinnabar">{{ $link->citable->shown_title }}</a>
                                         @if($link->citable->author_label)<span class="text-xs text-muted">، {{ $link->citable->author_label }}</span>@endif
                                         @if($link->isMention())<span class="block text-[11px] text-muted">{{ __('فقط در متن این مدخل یاد شده است') }}</span>@endif
                                     </span>
