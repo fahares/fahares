@@ -229,10 +229,24 @@ class EnrichCatalogueCopiesCommand extends Command
                 DB::table('manuscript_notes')->insert($rows);
             }
             $metadata['enriched'] = ['catalogue' => $line['catalogue'], 'fields' => $fields];
-            DB::table('manuscripts')->where('id', $copy->id)->update($columns + [
+            DB::table('manuscripts')->where('id', $copy->id)->update($columns + self::placeLevel($columns) + [
                 'metadata' => json_encode($metadata, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'updated_at' => now()]);
         });
         $this->touched[] = (int) $copy->id;
+    }
+
+    /**
+     * The level of doubt of a place the update writes, as a copy's saving hook gives it: «Mosul (?)» is doubtful (backlog
+     * item 18, step 14.773); nothing when the update writes no place
+     */
+    private static function placeLevel(array $columns): array
+    {
+        if (! array_key_exists('copy_place', $columns)) {
+            return [];
+        }
+        $hedge = \App\Support\Certainty::placeHedge($columns['copy_place']);
+
+        return ['copy_place_hedge_raw' => $hedge, 'copy_place_certainty' => \App\Support\Certainty::of($hedge)];
     }
 
     private function undo(object $copy, array $metadata, bool $dry, bool $count = true): void
@@ -258,7 +272,7 @@ class EnrichCatalogueCopiesCommand extends Command
         unset($metadata['enriched'], $metadata[$catalogue]['images']);
         DB::transaction(function () use ($copy, $metadata, $mine, $columns) {
             DB::table('manuscript_notes')->whereIn('id', $mine)->delete();
-            DB::table('manuscripts')->where('id', $copy->id)->update($columns + [
+            DB::table('manuscripts')->where('id', $copy->id)->update($columns + self::placeLevel($columns) + [
                 'metadata' => $metadata ? json_encode($metadata, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null, 'updated_at' => now()]);
         });
         $this->touched[] = (int) $copy->id;

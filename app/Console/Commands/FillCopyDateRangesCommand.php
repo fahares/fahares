@@ -53,11 +53,14 @@ class FillCopyDateRangesCommand extends Command
                 $floors = $table === 'works' ? [] : Manuscript::copyFloors($rows->pluck('work_id'));
                 // a duration that two treatises of one volume share has no kind (step 14.188)
                 $shared = $table === 'works' ? [] : Manuscript::sharedVolumeDates($rows);
+                // a level a reviewer approved stays (backlog item 18, step 14.773)
+                $guard = \App\Suggestions\ProtectedColumns::for($table === 'works' ? Work::class : Manuscript::class, $rows->pluck('id')->all());
                 foreach ($rows as $row) {
                     $counts['dated']++;
                     $cols = $columns($row->raw, $deaths[$row->work_id] ?? null, $floors[$row->work_id] ?? null,
                         $table !== 'works' && isset($shared[Manuscript::volumeDateKey($row->library_id === null ? null : (int) $row->library_id, $row->collection_key, $row->raw)]),
                         $table === 'works' ? null : Manuscript::volumeYears($row->library_id === null ? null : (int) $row->library_id, $row->collection_key, (int) $row->id));
+                    $cols = \App\Support\DerivedData::keepReviewedLevel($cols, (object) ['id' => $row->id, "{$prefix}_certainty" => $row->certainty], $prefix, $guard);
                     $counts['kind_' . ($cols["{$prefix}_kind"] ?? 'none')] = ($counts['kind_' . ($cols["{$prefix}_kind"] ?? 'none')] ?? 0) + 1;
                     if ($cols["{$prefix}_from"] === null && $cols["{$prefix}_to"] === null) {
                         $pattern = preg_replace('/[0-9۰-۹]+/u', 'N', mb_substr($row->raw, 0, 40));
