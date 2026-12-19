@@ -19354,6 +19354,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`within`:** `['min_words' => 2, 'honours' => [...]]`، که `seeWithin()` آن را می‌خواند. روش‌ها `see:within` و `see:within:several` هستند، و `see:within` به فهرست `ENABLED` افزوده شد.
 - **جست‌وجو:** با `str_contains` روی عنوان‌های بهنجارشده و با مرز فاصله انجام می‌شود. جایی که پیش از نام، پس از کنار گذاشتن لقب‌ها، «بن/ابن/بنت» آمده باشد رد می‌شود.
 - **آغاز بریده:** باید `max(min_words, 3)` واژه غیر از «بن/ابن/ابو/بنت» داشته باشد.
+### گام ۱۴.۷۳۹: اصلاح ۱۳ نسخۀ ملی بیرون از بازه
+
+- اسکریپت tinker یک‌باره: `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، با چک `ProtectedColumns` و `AuditLog` «update» با `corpus_fix` = «step 14.739 Melli copies outside their volume range (user decision)».
+- ارجاع وارونه: در مدخل `source_entries` با `origin = fankha_citation`، ستون‌های `volume_number`، `page_start` و `source_volume_id` (جلدهای منبع 100038) درست شد و `citation_text` چاپی ماند؛ یادداشت در `notes`.
+- دو نسخۀ 76744 و 76747 با `RecordMerger::moveManuscript` درون `ReviewedLock::asReviewer` میان اثرهای 15637 و 15639 جابه‌جا شدند. سپس `DerivedData::syncCopies`.
 ### گام ۱۴.۷۴۱: `sources:index-citations` و نوع `cite`
 - **ثابت:** `PrintedPage::CITATION = 'cite'`. `PrintedPage::linked()` و `LinkCoverage` آن را کنار می‌گذارند.
 - **فرمان:** `IndexCitationsCommand`. برای هر صفحۀ متن‌دار، `BibliographyLinks::inProse` روی متن بی‌نشانه (`PrintedPage::withoutMarks`، با نگاشت جای هر حرف) اجرا می‌شود.
@@ -19362,9 +19367,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - جایی که پیوند دیگری از همان صفحه در همان `offset` هست، و ارجاع صفحه به خودش، کنار می‌رود.
   - ارجاع ردشده (`rejected_at`) در اجرای دوباره بازساخته نمی‌شود.
 - **نما:** `source-pages/show.blade.php` با `<x-source.mentions id="cited">`، `SourceMentions::paginate($sourcePage, 20, 'cited', 'cited')` و `data-page-cited`.
-
-### گام ۱۴.۷۳۹: اصلاح ۱۳ نسخۀ ملی بیرون از بازه
-
-- اسکریپت tinker یک‌باره: `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، با چک `ProtectedColumns` و `AuditLog` «update» با `corpus_fix` = «step 14.739 Melli copies outside their volume range (user decision)».
-- ارجاع وارونه: در مدخل `source_entries` با `origin = fankha_citation`، ستون‌های `volume_number`، `page_start` و `source_volume_id` (جلدهای منبع 100038) درست شد و `citation_text` چاپی ماند؛ یادداشت در `notes`.
-- دو نسخۀ 76744 و 76747 با `RecordMerger::moveManuscript` درون `ReviewedLock::asReviewer` میان اثرهای 15637 و 15639 جابه‌جا شدند. سپس `DerivedData::syncCopies`.
