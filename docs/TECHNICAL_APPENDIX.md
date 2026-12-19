@@ -19374,3 +19374,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
 - درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
+
+### گام ۱۴.۷۴۶: برچسب `is_autograph`
+- کلید `__('اصل نسخه (دستخط مؤلف)')` در `manuscripts/show.blade.php` و برچسب‌های `ManuscriptCreator::FLAGS` و `SuggestionRegistry::FLAG_LABELS` به کلید موجود `نسخۀ اصل (دستخط مؤلف)` (همان صفحۀ اثر) برگشت. برچسب‌ها فقط نشان داده می‌شوند و جایی ذخیره یا مقایسه نمی‌شوند.
