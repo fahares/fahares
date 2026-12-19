@@ -248,6 +248,15 @@
             </nav>
         </div>
         </x-source.cite-quote>
+        {{-- where the sources' texts cite this page: a citation read in another source's page, a reference of this source
+             to its own page (step 14.741, SourceMentions) --}}
+        @php($citedPage = \App\Models\SourcePage::where('source_volume_id', $printed->volume->id)->where('page', $printed->page)->first())
+        @if($citedPage)
+            @php([$pageMentions, $pageMentionsPages] = \App\Support\SourceMentions::paginate($citedPage, 20, 'cited', 'cited'))
+            <x-source.mentions id="cited" :mentions="$pageMentions" :paginator="$pageMentionsPages" title="{{ __('ارجاع منابع به این صفحه') }}"
+                class="{{ $width }} mx-auto mt-8" data-page-cited
+                note="{{ __('این ارجاع‌ها را ماشین از متن صفحه‌های منابع خوانده است، و ممکن است خطا داشته باشند.') }}" />
+        @endif
         {{-- where readers linked a piece of another source's text to this page (step 14.693) --}}
         <x-source.reader-links :record="$printed->volume" :page="$printed->page" class="{{ $width }} mx-auto mt-8" />
     </div>
