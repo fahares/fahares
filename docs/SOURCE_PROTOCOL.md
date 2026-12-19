@@ -42,6 +42,7 @@
 - [ ] **قالب:** متن صفحه‌ها در قالب `{"page": شماره‌ی چاپی، "text": …}`، به‌صورت `.jsonl.gz`، در `../fahares-sources/{code}/`.
 - [ ] **کیفیت متن:** روی نمونه دیده شود: غلط OCR، ستون‌های درهم (نمونه: فنخا ج ۲۳ ص ۱۱۵)، نویسه‌های عربی و فارسی (ي/ی، ك/ک)، ارقام، و جای نقطه پیش از عدد (قائمیه: «در .1070»).
 - [ ] **ورود:** `php artisan sources:import-pages {facsimile_code} {pages} --volume=N`.
+- [ ] **پیش‌صفحه‌ها:** صفحه‌های پیش از ص ۱ چاپی (شناسنامه، صفحۀ عنوان، پیشگفتار، مقدمه با شماره‌گذاری جدا) در `source_pages` نمی‌روند. با `{"volume", "position", "kind", "printed_page", "text"}` و `php artisan sources:import-front-pages {code} {file}` در `source_front_pages` می‌روند، و تصویرشان در `catalogs/{code}/vNN/front/fMM.webp` (گام ۱۴.۷۵۹، گلپایگانی).
 - [ ] **استخراج‌گر (`sources.extractor`):** آیا قالب منبع با قالبی موجود در `App\Sources\Extractors\Extractors::FORMATS` یکی است؟
   - اگر یکی است، `--extractor=…` هنگام ورود صفحه‌ها.
   - اگر نزدیک است، پارامتر تازه برای همان خانواده‌ی قالب، نه کد تازه.

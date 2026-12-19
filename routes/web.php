@@ -111,6 +111,11 @@ Route::get('/sources/{code}/{volume}/page/{page}', [\App\Http\Controllers\Source
     ->where(['code' => '[a-z0-9-]+', 'volume' => '[0-9]+', 'page' => '[0-9]+'])
     ->name('source-pages.show');
 
+// A page of a volume's front matter, by its place before printed page 1: /sources/{code}/1/front/5 (step 14.759)
+Route::get('/sources/{code}/{volume}/front/{position}', [\App\Http\Controllers\SourceFrontPageController::class, 'show'])
+    ->where(['code' => '[a-z0-9-]+', 'volume' => '[0-9]+', 'position' => '[0-9]+'])
+    ->name('source-front-pages.show');
+
 // The printed entries of a source (al-Dhari'a): /sources/dharia/3/1442, «1345-2» for a number printed twice,
 // «1442.1» for the first unnumbered entry after 1442
 Route::get('/sources/{code}/{volume}/{key}', [\App\Http\Controllers\SourceItemController::class, 'show'])

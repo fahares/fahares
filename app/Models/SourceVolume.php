@@ -56,6 +56,12 @@ class SourceVolume extends Model
         return $this->belongsToMany(Cataloger::class, 'catalog_volume_cataloger', 'catalog_volume_id', 'cataloger_id')->withPivot('role');
     }
 
+    /** The pages of its front matter, before printed page 1, in their order (step 14.759). */
+    public function frontPages(): HasMany
+    {
+        return $this->hasMany(SourceFrontPage::class)->orderBy('position');
+    }
+
     /** The catalogues of the libraries the volume holds, under its catalog volume's id (step 13.150). */
     public function parts(): HasMany
     {

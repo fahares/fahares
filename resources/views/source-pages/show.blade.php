@@ -5,8 +5,11 @@
     $source = $printed->source;
     $sourceName = $source->shown_name;
     $volumeNumber = $printed->volume->volume_number;
-    $pageUrl = fn (?array $p) => $p ? route('source-pages.show', [$source->code, $p['volume'], $p['page']]) : null;
-    $pageLabel = fn (array $p) => Num::digits(($p['volume'] !== $volumeNumber ? __('ج') . " {$p['volume']}، " : '') . __($printed->unit()) . ' ' . $p['page']);
+    // a neighbour may be a page of the front matter, before page 1 (step 14.759): it has `front` and `label`
+    $pageUrl = fn (?array $p) => $p ? (isset($p['front']) ? route('source-front-pages.show', [$source->code, $p['volume'], $p['front']])
+        : route('source-pages.show', [$source->code, $p['volume'], $p['page']])) : null;
+    $pageLabel = fn (array $p) => ($p['volume'] !== $volumeNumber ? Num::digits(__('ج') . " {$p['volume']}") . '، ' : '')
+        . ($p['label'] ?? Num::digits(__($printed->unit()) . ' ' . $p['page']));
     $viewer = $printed->viewer();
     // a book's odd page lies left of the spine in a right-to-left book: its gutter is on the right, its number on the left
     $odd = $printed->page % 2 === 1;

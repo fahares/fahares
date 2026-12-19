@@ -111,6 +111,7 @@
                 <p class="text-sm text-muted" x-show="$store.suggest.on" x-cloak>{{ __('فهرست‌نگار: ثبت نشده') }} <x-suggest.cataloger :volume="$single['volume']->id" class="ms-1" /></p>
             @endif
             <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-2">
+                @if($single && $single['front'])<x-ui.btn size="sm" :href="$single['front']" data-volume-front>{{ __('پیش‌صفحه‌ها') }}</x-ui.btn>@endif
                 @if($single && $single['read'])<x-ui.btn size="sm" variant="primary" :href="$single['read']" data-read-volume>{{ __('خواندن متن') }}</x-ui.btn>@endif
                 @if($single && $single['viewer'])<x-ui.btn size="sm" x-data x-on:click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($single['viewer']) }})">{{ __('دیدن برگه‌ها') }}</x-ui.btn>@endif
                 @if($counts['items'])
@@ -198,6 +199,7 @@
                         @else<span class="block mt-0.5" x-show="$store.suggest.on" x-cloak>{{ __('فهرست‌نگار: ثبت نشده') }} <x-suggest.cataloger :volume="$v->id" class="ms-1" /></span>@endif
                     </span>
                     <span class="flex flex-wrap gap-2">
+                        @if($row['front'])<x-ui.btn size="sm" :href="$row['front']" data-volume-front>{{ __('پیش‌صفحه‌ها') }}</x-ui.btn>@endif
                         @if($row['read'])<x-ui.btn size="sm" :href="$row['read']" data-read-volume>{{ __('خواندن متن') }}</x-ui.btn>@endif
                         @if($row['viewer'])<x-ui.btn size="sm" x-data x-on:click="$dispatch('open-catalog-viewer', {{ \Illuminate\Support\Js::from($row['viewer']) }})">{{ __('دیدن برگه‌ها') }}</x-ui.btn>@endif
                     </span>
