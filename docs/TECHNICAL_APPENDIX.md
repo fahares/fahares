@@ -19360,3 +19360,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اسکریپت tinker یک‌باره: `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، با چک `ProtectedColumns` و `AuditLog` «update» با `corpus_fix` = «step 14.739 Melli copies outside their volume range (user decision)».
 - ارجاع وارونه: در مدخل `source_entries` با `origin = fankha_citation`، ستون‌های `volume_number`، `page_start` و `source_volume_id` (جلدهای منبع 100038) درست شد و `citation_text` چاپی ماند؛ یادداشت در `notes`.
 - دو نسخۀ 76744 و 76747 با `RecordMerger::moveManuscript` درون `ReviewedLock::asReviewer` میان اثرهای 15637 و 15639 جابه‌جا شدند. سپس `DerivedData::syncCopies`.
+
+### گام ۱۴.۷۴۲: گوهرشاد 1778/5
+
+- اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
+- درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
