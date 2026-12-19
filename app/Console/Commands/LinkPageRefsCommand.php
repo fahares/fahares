@@ -288,8 +288,10 @@ class LinkPageRefsCommand extends Command
 
     /**
      * A copy of another library named by its number in a catalogue's prose (the Malek catalogue's «(دانشگاه ۱/ ۴۵۷۶)», step
-     * 14.728): $config pattern has the groups a and b, the two numbers in either order (the site writes «4576/1»); the
-     * copy is linked only when the work's title is the item's, read from its line («4 ـ المفید فی‌علم التجوید (عربی) : …»).
+     * 14.728), or of the catalogue's own library («يراجع النسخة رقم 554/1», Mo'ayyed, step 14.729): $config pattern has the
+     * groups a and b, the two numbers in either order (the site writes «4576/1»), b optional; the copy is linked only when
+     * the work's title is the item's, read from its line («4 ـ المفید فی‌علم التجوید (عربی) : …»), or from the line above
+     * (heading = previous_line).
      */
     private function citedShelfmarks(Source $source, array $config): array
     {
@@ -303,13 +305,19 @@ class LinkPageRefsCommand extends Command
                 $offset = mb_strlen(substr($page, 0, $x[0][1]));
                 $before = substr($page, 0, $x[0][1]);
                 $line = substr($before, (int) strrpos("\n" . $before, "\n"));
-                // the item's title: after its number, up to the language, the colon of its author or a parenthesis
-                $heading = trim(preg_split('/\s:\s|\s*[(:،,]|\s(?:از|به‌فارسی|بفارسی|به‌عربی)(?!\p{L})/u', preg_replace('/^\s*[0-9۰-۹]+\s*[ـ\-.]\s*/u', '', $line))[0]);
+                // Mo'ayyed's «يراجع النسخة رقم 554/1» has a line of its own under the item's: the last line before it with letters
+                if (($config['heading'] ?? null) === 'previous_line') {
+                    $lines = array_values(array_filter(explode("\n", substr($before, 0, max(0, strlen($before) - strlen($line)))), fn ($l) => preg_match('/\p{L}{2}/u', $l)));
+                    $line = (string) end($lines);
+                }
+                // the item's title: after its number, up to the language, the colon or slash of its author, a parenthesis or
+                // its subject in brackets
+                $heading = trim(preg_split('/\s:\s|\s*[(:،,\/\[]|\s(?:از|به‌فارسی|بفارسی|به‌عربی)(?!\p{L})/u', preg_replace('/^\s*[0-9۰-۹]+\s*[ـ\-.]\s*/u', '', $line))[0]);
                 $heading = mb_strlen($heading) >= 3 ? $heading : $text->holder($offset)?->title;
-                $digits = fn ($n) => strtr($n, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9']);
-                [$a, $b] = [$digits($x['a'][0]), $digits($x['b'][0])];
+                $digits = fn ($n) => strtr($n, ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9']);
+                [$a, $b] = [$digits($x['a'][0]), isset($x['b']) && $x['b'][1] >= 0 ? $digits($x['b'][0]) : null];
                 $found = [null, 'none'];
-                foreach (array_unique(["{$a}/{$b}", "{$b}/{$a}"]) as $shelf) {
+                foreach ($b === null ? [$a] : array_unique(["{$a}/{$b}", "{$b}/{$a}"]) as $shelf) {
                     [$id, $method] = $resolver->resolve(['city' => $config['city'], 'library' => $config['library'], 'shelfmark' => $shelf,
                         'site_order' => true, 'series' => null, 'volume' => null, 'page' => null], $heading);
                     if ($id && $method === 'exact+title') {

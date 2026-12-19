@@ -19309,3 +19309,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `exact+title` پذیرفته است. `exact-alone` تنها با `squashedAgree()` پذیرفته است: عنوان اثر، بی‌فاصله و بی «ال»، برابر سرعنوان باشد یا با آن آغاز شود (دست‌کم ۶ حرف).
   - روش‌ها `shelf:exact+title` و `shelf:exact+squashed` (هر دو در `ENABLED`) هستند، و `shelf:exact-alone`، `shelf:base+title` و `shelf:none` پیوند نمی‌گیرند.
 - **ریخت ارجاعی:** ریخت ملک برای `catalogue-459301b5ba0f` با نام «دانشگاه» و گزینه‌های `pairs_after_name`، `pairs_by_fit`، `shelfmarks` و `volumes_in` (`catalogue-e745d8f70fe2` تا جلد ۷) ثبت می‌شود.
+
+### گام ۱۴.۷۲۹: `cited_shelfmarks` برای فهرست مؤید
+- **گروه `b`:** اختیاری شد. بی آن، شمارۀ تنها آزموده می‌شود. رقم‌های عربی هم به لاتین برگردانده می‌شوند.
+- **`heading = previous_line`:** سرعنوان، آخرین سطر حرف‌دار پیش از سطر ارجاع است.
+- **برش سرعنوان:** در «/» و «[» هم بریده می‌شود.
+- **پیکربندی:** `config/page_links.php`، `catalogue-b6b3ae39f183`، کتابخانۀ «شیخ علی حیدر» در مشهد.
