@@ -47,7 +47,7 @@
             <select id="f-source" name="source_id" class="{{ $field }}">
                 <option value="">{{ __('همۀ منابع') }}</option>
                 @foreach($options['sources'] as $source)
-                    <option value="{{ $source->id }}" @selected($v('source_id') === $source->id)>{{ $source->short_name ?: $source->title }}{{ $n($source->matching_count) }}</option>
+                    <option value="{{ $source->id }}" @selected($v('source_id') === $source->id)>{{ $source->shown_name }}{{ $n($source->matching_count) }}</option>
                 @endforeach
             </select>
         </div>
@@ -184,7 +184,7 @@
             <select id="f-source" name="source_id" class="{{ $field }}">
                 <option value="">{{ __('همۀ آثار') }}</option>
                 @foreach($options['sources'] as $source)
-                    <option value="{{ $source->id }}" @selected($v('source_id') === $source->id)>{{ $source->short_name ?: $source->title }}{{ $n($source->matching_count) }}</option>
+                    <option value="{{ $source->id }}" @selected($v('source_id') === $source->id)>{{ $source->shown_name }}{{ $n($source->matching_count) }}</option>
                 @endforeach
             </select>
         </div>

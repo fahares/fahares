@@ -5,7 +5,7 @@
 
 @section('content')
 @php
-    $fieldLabels = ['name' => 'نام', 'full_name' => 'نام کامل'];
+    $fieldLabels = ['name' => 'نام', 'full_name' => 'نام کامل', 'title' => 'عنوان', 'short_name' => 'نام کوتاه'];
     $query = fn (array $change) => route('admin.translations.index', array_filter($change + ['kind' => $kind, 'locale' => $locale, 'missing' => $missing ? 1 : null, 'q' => $search ?: null]));
 @endphp
 <p class="text-sm text-muted leading-7 mb-4">

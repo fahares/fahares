@@ -138,11 +138,11 @@ class PrintedPage
         $record = fn ($link) => ($records[$link->target_type] ?? collect())->get($link->target_id);
         $target = function ($record): ?array {
             return match (true) {
-                $record instanceof SourceItem => [$record->url(), ($record->source?->short_name ?: $record->source?->title) . "، {$record->placeLabel()}: {$record->title}", 'entry'],
+                $record instanceof SourceItem => [$record->url(), $record->source?->shown_name . "، {$record->placeLabel()}: {$record->title}", 'entry'],
                 $record instanceof \App\Models\Subject => [route('subjects.show', $record), __('موضوع: :name', ['name' => $record->tr('name')]), 'subject'],
                 $record instanceof \App\Models\Library => [route('libraries.show', $record), __('کتابخانۀ :name، :city', ['name' => $record->tr('name'), 'city' => Vocab::term($record->city)]), 'library'],
                 $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => Num::digits($record->shelfmark)]) . ' ' . ($record->libraryRecord?->tr('name') ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
-                $record instanceof \App\Models\SourcePage => [$record->url(), Num::digits(($record->volume->source->short_name ?: $record->volume->source->title) . '، ' . __('ج') . ' ' . $record->volume->volume_number . '، ' . __('ص') . ' ' . $record->page), 'page'],
+                $record instanceof \App\Models\SourcePage => [$record->url(), Num::digits($record->volume->source->shown_name . '، ' . __('ج') . ' ' . $record->volume->volume_number . '، ' . __('ص') . ' ' . $record->page), 'page'],
                 $record !== null => [route('people.show', $record), $record->tr('name'), 'person-guess'],
                 default => null,
             };
@@ -565,7 +565,7 @@ class PrintedPage
             return $v->facsimile_code && $v->source?->hasPageImages() && $page >= ($v->page_first ?: 1) && ($last === null || $page <= $last);
         });
 
-        return $volume ? ['catalog' => $volume->facsimile_code, 'catalogName' => $volume->source->short_name ?: $volume->source->title,
+        return $volume ? ['catalog' => $volume->facsimile_code, 'catalogName' => $volume->source->shown_name,
             'volume' => $volume->volume_number, 'page' => $page] : null;
     }
 
@@ -1122,7 +1122,7 @@ class PrintedPage
     {
         $code = $this->source->hasPageImages() ? $this->volume->facsimile_code : null;
 
-        return $code ? ['catalog' => $code, 'catalogName' => $this->source->short_name ?: $this->source->title,
+        return $code ? ['catalog' => $code, 'catalogName' => $this->source->shown_name,
             'volume' => $this->volume->volume_number, 'page' => $this->page] : null;
     }
 

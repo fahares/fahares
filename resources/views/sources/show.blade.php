@@ -4,7 +4,7 @@
     use App\Support\Num;
     use App\Models\Source;
     use App\Support\SearchFilters;
-    $name = $source->short_name ?: $source->title;
+    $name = $source->shown_name;
     $kind = isset(Source::KIND_LABELS[$source->kind]) ? __(Source::KIND_LABELS[$source->kind]) : __('منبع');
     $about = array_filter([$source->compiler, $source->publisher, $source->edition_label]);
     // «سید احمد حسینی اشکوری؛ زیر نظر سید محمود مرعشی», each name linking the cataloger
@@ -19,8 +19,8 @@
     $editors = fn ($volume) => new \Illuminate\Support\HtmlString($volume->catalogers->map(fn ($c) => '<a href="' . e(route('catalogers.show', $c)) . '" class="text-ink hover:text-cinnabar">' . e($c->tr('name')) . '</a>')->implode('، '));
 @endphp
 
-@section('title', __(':title | منابع و مراجع فهارس', ['title' => $source->title]))
-@section('meta_description', __(':kind: :title:about. جلدها، متن صفحه‌ها و برگۀ چاپی آن در فهارس.', ['kind' => $kind, 'title' => $source->title, 'about' => $about ? '، ' . implode('، ', $about) : '']))
+@section('title', __(':title | منابع و مراجع فهارس', ['title' => $source->shown_title]))
+@section('meta_description', __(':kind: :title:about. جلدها، متن صفحه‌ها و برگۀ چاپی آن در فهارس.', ['kind' => $kind, 'title' => $source->shown_title, 'about' => $about ? '، ' . implode('، ', $about) : '']))
 
 @section('content')
 {{-- One source (step 13.80): what it is, what the site has of it, and each volume with where to start reading its text
@@ -39,7 +39,8 @@
         <x-source.cover :source="$source" size="large" class="w-44 sm:w-52 md:w-full mx-auto" />
         <div class="grid gap-2 justify-items-center md:justify-items-start text-center md:text-start md:pt-4">
             <p class="text-xs font-bold text-cinnabar">{{ $kind }}</p>
-            <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance"><x-suggest.centered name="title" class="md:ms-0">{{ $source->title }}</x-suggest.centered></h1>
+            <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance"><x-suggest.centered name="title" class="md:ms-0">{{ $source->shown_title }}</x-suggest.centered></h1>
+            <x-source.translation :source="$source" class="text-base sm:text-lg leading-relaxed" />
             {{-- the compiler, publisher and year, each correctable (step 14.52); an empty one shows only in suggestion mode --}}
             @php
                 $makers = ['compiler' => [__('پدیدآورنده'), $source->compiler], 'publication_place' => [__('محل نشر'), $source->publication_place], 'publisher' => [__('ناشر'), $source->publisher], 'publication_year' => [__('سال نشر'), $source->publication_year]];
@@ -144,7 +145,7 @@
             @endif
             <ul class="space-y-1 text-sm">
                 @foreach($source->editions as $edition)
-                    <li><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif</li>
+                    <li><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->shown_title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif</li>
                 @endforeach
             </ul>
         </x-ui.section>

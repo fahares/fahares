@@ -414,7 +414,7 @@
                             <li class="py-4 space-y-1.5" data-pos="{{ ($results->currentPage() - 1) * $results->perPage() + $loop->iteration }}">
                                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                                     <a href="{{ $item->url() }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">{{ $item->title ?: __('مدخل بی‌عنوان') }}</a>
-                                    <span class="text-xs text-muted whitespace-nowrap">{{ $item->source?->short_name ?: $item->source?->title }}، {{ $item->placeLabel() }}</span>
+                                    <span class="text-xs text-muted whitespace-nowrap">{{ $item->source?->shown_name }}، {{ $item->placeLabel() }}</span>
                                 </div>
                                 <p class="text-[13px] text-ink/85 leading-7 font-naskh border-s-2 border-gold ps-3">
                                     {!! $item->snippet['text'] ?? null ? $marked($item->snippet['text']) : e(Str::limit($item->text, 260)) !!}
