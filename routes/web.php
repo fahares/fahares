@@ -103,6 +103,10 @@ Route::get('/sources', [\App\Http\Controllers\SourceController::class, 'index'])
 Route::get('/sources/{code}', [\App\Http\Controllers\SourceController::class, 'show'])
     ->where('code', '[a-z0-9-]+')
     ->name('sources.show');
+// The readers' notes and corrections on one source's text, in the order of its pages (backlog item 205, step 14.758)
+Route::get('/sources/{code}/annotations', [\App\Http\Controllers\SourceController::class, 'annotations'])
+    ->where('code', '[a-z0-9-]+')
+    ->name('sources.annotations');
 
 // The text of a printed page of a source: /sources/monzavi/5/page/3366 (plan docs/plans/source-page-text.md)
 Route::get('/sources/{code}/{volume}/page/{page}', [\App\Http\Controllers\SourcePageController::class, 'show'])

@@ -62,5 +62,7 @@
     {{-- the signs of this source that this text has (step 14.159) --}}
     <x-slot:footer>
         <x-source.legend :source="$entry->source" :text="implode(PHP_EOL, array_filter([$workText, $entryText, $copyText]))" />
+        {{-- the readers' notes and corrections on this text (step 14.758) --}}
+        <x-source.reader-notes :entry="$entry" :text="implode(PHP_EOL, array_filter([$workText, $entryText, $copyText]))" />
     </x-slot:footer>
 </x-ui.source-text>
