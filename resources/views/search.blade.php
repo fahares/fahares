@@ -337,7 +337,7 @@
                                     <span><span class="font-semibold text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) ?? __('نامشخص') }}</span>@if($ms->city)، {{ \App\Support\Vocab::term($ms->city) }}@endif</span>
                                     @if($ms->shelfmark)<span>{{ __('شمارۀ') }} <span dir="ltr" class="font-semibold text-cinnabar">@highlight(\App\Support\ShownShelfmark::text($ms->shelfmark, $ms->library, $ms->city), $query)</span></span>@else<span class="font-semibold text-cinnabar">{{ __('بی‌شماره') }}</span>@endif
                                     @if($ms->scribe_name)
-                                        <span>{{ __('کاتب:') }} @highlight($ms->scribe_label, $query) <x-ui.life :person="$ms->scribe" /></span>
+                                        <span>{{ __('کاتب:') }} @highlight($ms->scribe_label, $query) <x-certainty :level="$ms->scribe_certainty" :hedge="$ms->scribe_hedge_raw" /> <x-ui.life :person="$ms->scribe" /></span>
                                     @elseif($ms->is_autograph)
                                         <span>{{ __('کاتب:') }} <span class="text-emerald-700 dark:text-emerald-300">{{ __('مؤلف') }}{{ $ms->autograph_hedge ? " ({$ms->autograph_hedge})" : "" }}</span></span>
                                     @endif

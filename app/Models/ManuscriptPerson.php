@@ -39,6 +39,22 @@ class ManuscriptPerson extends Model
         'reader' => 'خواننده (یادداشت مطالعه)',
     ];
 
+    protected static function booted(): void
+    {
+        // A hedge word that opens the name, or that is the whole note, is the row's certainty (item 18, step 14.766)
+        static::saving(function (ManuscriptPerson $row) {
+            if ($row->isDirty('hedge_raw')) {
+                return;
+            }
+            [$name, $hedge] = $row->isDirty('name') ? \App\Support\Certainty::splitName($row->name) : [$row->name, null];
+            $note = $row->isDirty('note') ? \App\Support\Certainty::onlyHedge($row->note) : null;
+            if ($hedge !== null || $note !== null) {
+                $row->forceFill(['name' => $name, 'hedge_raw' => $hedge ?? $note, 'certainty' => \App\Support\Certainty::of($hedge ?? $note)]
+                    + ($note !== null ? ['note' => null] : []));
+            }
+        });
+    }
+
     public function manuscript(): BelongsTo
     {
         return $this->belongsTo(Manuscript::class);

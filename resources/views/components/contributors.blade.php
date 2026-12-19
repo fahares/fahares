@@ -11,9 +11,10 @@
                 ? '<a href="' . e(route('people.show', $entry->person)) . '" class="' . e($linkClass) . '">' . e($entry->person->tr('name')) . '</a>'
                 : '<span>' . e($entry->name) . '</span>';
             // The catalogue's doubt about the attribution («؟ …» in Fankha), kept as the row's certainty (step 14.38)
+            // (backlog item 18: the cataloguer's word on a Persian page, the level's name on another)
             if ($entry->certainty) {
-                $hedge = $entry->hedge_raw ?: ($entry->certainty === 'doubtful' ? '؟' : __('محتملاً'));
-                $name .= ' <span class="font-normal text-muted" title="' . e(__('انتساب اثر به او در فهرست با تردید آمده است')) . '">(' . e($hedge) . ')</span>';
+                $name .= ' ' . \App\Support\Certainty::mark($entry->certainty, $entry->hedge_raw,
+                    $entry instanceof \App\Models\WorkPerson ? __('انتساب اثر به او در فهرست با تردید آمده است') : null);
             }
             if ($life && $entry->person?->life_span) {
                 $name .= ' <span class="text-muted font-normal text-[0.9em] whitespace-nowrap">(' . e($entry->person->life_span) . ')</span>';
