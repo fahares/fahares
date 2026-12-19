@@ -19375,7 +19375,73 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
 - درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
 
+### گام ۱۴.۷۴۳: `LinkCoverageCommand::drops()` و `scripts/dev/coverage-watch`
+- **شمارنده‌های پاییده:** `LinkCoverageCommand::WATCHED` (`cites`، `text`، `viewer`، `url`، `marked_work`، `marked_copy`، `marked_person`، `items_linked`، `stored_links`).
+- **آستانه:** `DROP_SHARE = 0.02`، و افت دست‌کم ۵.
+- **ترتیب اجرا:** گزیدۀ پیشین پیش از نوشتن خوانده می‌شود و با تاریخ تغییرش کپی می‌شود. سپس خطوط `DROP code counter: was → now` چاپ می‌شوند، و با `--fail-on-drop` خروج ۱ است.
+- **اسکریپت:** `scripts/dev/coverage-watch` در `/var/www/html` (نسخۀ اصلی) و با `DB_DATABASE=fahares_prod`، `CACHE_STORE=array` و `SCOUT_DRIVER=null` اجرا می‌شود. گزارشش در `~/.fahares/coverage-watch.tsv` است.
+
+### گام ۱۴.۷۴۴: نسخۀ بی‌شماره بی برچسب
+
+- `manuscripts/show.blade.php`: برچسب «شمارۀ نسخه» در سرصفحه و ردیف «شمارۀ نسخه:» کارت QR درون `@if($manuscript->shelfmark)`؛ بی آن فقط `__('بی‌شماره')` چاپ می‌شود. «شمارۀ» نشانی پیشین (`$former['shelfmark']`) هم فقط کنار شماره می‌آید.
+- `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
+- `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
+- کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
+
 ### گام ۱۴.۷۴۵: هشت شمارۀ گرفته‌شده
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` با query builder، چک `ProtectedColumns`، `AuditLog` «update» با `corpus_fix` = «step 14.745 taken shelfmarks read from the catalogues (user decision)»؛ `ManuscriptReview` (`fankha_shelfmark`) با `status = fixed` و `decision` به همان شکل گام ۱۴.۷۱۶ (`step`، `evidence`، `audit_log`). داوری‌ها در `fahares-sources/fankha/pdf-check/shelfmarks/verdict_5.json`.
 - هشدار تازه در `INSTRUCTIONS.md` همان پوشه: شمارۀ مجموعه در برخی فهرست‌ها سرعنوانِ پیش از مدخل است (گام ۱۴.۷۴۲).
+
+### گام ۱۴.۷۴۶: برچسب `is_autograph`
+- کلید `__('اصل نسخه (دستخط مؤلف)')` در `manuscripts/show.blade.php` و برچسب‌های `ManuscriptCreator::FLAGS` و `SuggestionRegistry::FLAG_LABELS` به کلید موجود `نسخۀ اصل (دستخط مؤلف)` (همان صفحۀ اثر) برگشت. برچسب‌ها فقط نشان داده می‌شوند و جایی ذخیره یا مقایسه نمی‌شوند.
+
+### گام ۱۴.۷۴۸: `GeoCountry` و پایگاه مشترک `~/geoip`
+
+- **میزبان:** `~/geoip/dbip-country-lite.mmdb` و `~/geoip/VERSION` (ماه پایگاه) در خانۀ کاربر `tabib` روی `fahares-server`. `scripts/server/geoip-update.sh` (نسخه‌ای از آن در همان پوشه است) نسخۀ ماه جاری و، اگر هنوز نبود، ماه پیش را از `download.db-ip.com/free/` می‌گیرد. فایل کمتر از ۳ مگابایت یا بی نشانۀ `MaxMind.com` پذیرفته نمی‌شود، فایل یکسان دست نمی‌خورد و جایگزینی با `mv` است. crontab: `47 4 * * 1 $HOME/geoip/geoip-update.sh >>$HOME/geoip/update.log 2>&1`. sudo بی‌رمز نیست، پس پوشه به‌جای `/srv/geoip` در خانۀ کاربر است. داکر bind mount را با root می‌سازد و فایل‌ها ۶۴۴اند.
+- **Coolify:** `LocalPersistentVolume` شمارۀ ۵ (`name = geoip`، `host_path = /home/tabib/geoip`، `mount_path = /geoip`) برای Application شمارۀ ۱، از tinker در کانتینر `coolify`. Coolify گزینۀ فقط‌خواندنی ندارد، ولی کد فقط می‌خواند. با استقرار بعدی اعمال می‌شود.
+- **`App\Support\GeoCountry`:** `of($request)` اول `CF-IPCountry` را می‌گیرد، تنها وقتی `via_cloudflare` باشد و جز `XX`/`T1`. سپس `ofIp($request->ip())` را با `maxmind-db/reader` (پکیج تازه) روی `config('services.geoip.database')` اجرا می‌کند (`GEOIP_DATABASE`، پیش‌فرض `/geoip/dbip-country-lite.mmdb`). نشانی خصوصی یا رزروشده null است. Reader در هر کارگر php-fpm باز می‌ماند و با تغییر `filemtime` دوباره باز می‌شود. `fake()` برای آزمون‌هاست.
+- **آمار:** ستون `page_views.country` (`char(2)`، nullable، بی نمایه؛ migration `2026_12_19_500001`). خط بافر beacon فیلد دهمی دارد و خط ۹فیلدی پیشین بی کشور بار می‌شود. `dayRows` دستۀ `_country` را با `''` برای نامعلوم می‌سازد. `VisitStatsController::countryViews` نام فارسی را با `Locale::getDisplayRegion('-XX', 'fa')` (intl) می‌دهد: ۱۵ کشور نخست، «کشورهای دیگر» و «نامعلوم». سهم‌ها از همۀ بازدیدهاست.
+- **حدس زبان:** `LocaleGuess::country()` اکنون `GeoCountry::of` را می‌خواند. پس نوار پیشنهاد زبان برای مرورگری که هیچ زبان سایت را نمی‌خواهد، بی Cloudflare هم کار می‌کند.
+- **مجوز:** DB-IP Lite زیر CC BY 4.0 است. انتساب «IP Geolocation by DB-IP» با پیوند در کارت کشور پنل آمده است.
+
+### گام ۱۴.۷۴۹: فنخا باز، نه جمع‌شده
+
+- `components/source/secondary.blade.php`: `<details>`/`<summary>` و `x-effect` حالت پیشنهاد جای خود را به `<div class="space-y-3" data-secondary-sources>` با برچسب «مأخذ دست دوم» دادند؛ prop `open` برداشته شد.
+- `manuscripts/show.blade.php`: `:open` گام ۱۴.۴۹۸ (نسخۀ تنها از فهرست وب) برداشته شد.
+- `CatalogReferencesTest`: بخش فنخا `div` است و `<details … data-secondary-sources` در صفحه نیست. `SourcePagesTest`: توضیح به‌روز شد.
+
+### گام ۱۴.۷۵۱: شماره‌های دوگانۀ گلپایگانی (مورد ۱۹۷)
+
+- **`App\Support\Bidi::pair`:** مقداری به شکل «عدد-عدد» (هر بخش با رقم آغاز می‌شود و فاصله یا خط تیره ندارد: «6824/4-35/4»، «980ض-6/70»، «1050/2 - 6/140») را `RLI (LRI a PDI) sep (LRI b PDI) PDI` می‌کند. پس بخش نخست در هر جهتی سمت راست است، حتی درون `<span dir="ltr">`. مقدار دیگر («1-7865/ 53/75»، «1: 7670/10-52»، «Ar 1-7») دست نمی‌خورد. اگر مقدار یک بار جدا شده باشد، دوباره جدا نمی‌شود.
+- **`config/shelfmarks.php` (`pairs`):** فهرست [شهر، نام] کتابخانه‌هایی که شماره‌شان دوگانه است، با همان `city` و `library` نسخه. فعلاً فقط `['قم', 'گلپایگانی']` در آن است، و «ي» با «ی» یکی شمرده می‌شود (۴ نسخه با «گلپايگانی»). شکل‌های همانند در معصومیه («99/4-5845»)، ملی («1-12/5») و شاهچراغ («1042-1045»، بازه) معنای روشنی ندارند و بیرون ماندند.
+- **`App\Support\ShownShelfmark`:** `of()` با رقم صفحه، `text()` با رقم خود مقدار (برای `@highlight` جست‌وجو و جاهایی که پنل `Fa::digits` می‌زند)، و `pairs()`. همچنین `Manuscript::shownShelfmark()` و `FieldSuggestion::shownValue()` اضافه شدند. دومی برای مقدار پیشنهادی فیلد `shelfmark` یک نسخه است: در پیشنهاد ۷۱۳ «35/4-6824/4» درست مانند شمارۀ خود نسخه چیده می‌شود.
+- **جاها:** `manuscripts/show` (سرصفحه، مسیر، کارت شماره، شمارۀ دیگر، نشانی پیشین با کتابخانۀ خودش، مادر، عکسی، کارت QR، breadcrumbs JSON-LD)، `Seo::manuscriptTitle/Description`، `works/show`، `libraries/show`، `people/show`، `catalogers/show`، `sources/show`، `manuscript-collection`، `manuscript-siblings-stating`، `compare` و `CompareController`، `search` و `search/direct-answer` و `SearchController` (جست‌وجوی سرصفحه)، `contribute/cards/mixed`، `suggest/desk` (`config.shelfmark`، `recordLabel` از `SuggestionRegistry::describe`)، `suggest/reading`، `my/suggestions`، `Bookmark::describe` (میز)، `PrintedPage` (پیوندهای برگۀ منبع)، `PersonPlaces`، `Contributions`. در پنل: `suggestions/show` و `partials/outcome` و `relation-approve`، `printed-shelfmarks`، `fankha-ocr`، `copy-reviews`، `person-reviews`، `claims`، `catalog_references`، `manuscripts/index|create`، `source_entries/text`. هیچ فیلد فرم یا مقدار ذخیره‌شده‌ای جداساز نمی‌گیرد. جست‌وجو جداسازها را از پرسش برمی‌دارد (`TextNormalizer`)، پس رونوشت شماره از صفحه هم پیدا می‌شود.
+- **آزمون:** `tests/Unit/BidiTest` (۲ آزمون تازه) و `tests/Feature/GolpayeganiShelfmarkTest` (۶ آزمون: کتابخانه‌ها، صفحۀ نسخه و عنوان آن با `shelfmark` دست‌نخورده، صفحۀ عربی با رقم عربی، فهرست کتابخانه، کتابخانۀ دیگر بی‌تغییر، مقدار پیشنهادی).
+- **سنجش روی `fahares_prod`:** `/fa/manuscripts/127769` و `/ar/…` (`LOCALE_AR_STATUS=public`): «۳۵/۴-۶۸۲۴/۴» به‌شکل دیداری، یعنی ۶۸۲۴/۴ سمت راست. همین در جدول نسخه‌های اثر ۲۵۹۰۴، فهرست رساله‌های مجموعۀ ۶۸۲۴ و فهرست کتابخانۀ گلپایگانی هم دیده شد. «1-7865/ 53/75» دست نخورد.
+- **معنای عدد دوم:** صفحه‌های متن فهرست (منابع 100020 و 100049) از مدخل‌ها آغاز می‌شوند و مقدمه ندارند. الگو چنین است: ۷۰۱۷ ← ۳۶/۱۷، ۷۱۹۷ ← ۳۶/۱۹۷، ۶۴۸۸ ← ۳۳/۳۸، ۹۱۶ ← ۶/۶. پس عدد دوم به احتمال زیاد «ردیف/جایگاه» است، ولی این حدس با مقدمۀ چاپ سنجیده نشده است.
+
+### گام ۱۴.۷۵۲: خروجی جدول‌های بینش (مورد ۲۰۴)
+
+- **نشانی:** `GET /insights/export` (`insights.export`، `throttle:10,1`)، با `table` (کلید `file` جدول در `InsightsTables`)، `format` و پارامترهای `InsightsScope`. پیش از نشانی `/insights/{topic}` تعریف شده است. دامنه از همان `InsightsController::scope()` می‌گذرد، پس ساخت دامنۀ تازه همان محدودیت ساعتی صفحه را دارد.
+- **`App\Support\InsightsExport`:** `tables($scope)` جدول‌ها را به کلید `file` می‌دهد، از `InsightsTables::for(Insights::spoken(Insights::localized(Insights::get($scope))))`، همان دادۀ صفحه. در دامنۀ تهی، جدول `firsthand` از `FirsthandCoverage::summary()` هم هست. `rows($table, $limit)` نام‌های ستون `name` را با `InsightsTables::shownNames` به زبان صفحه می‌برد و `''` را `null` می‌کند. `fileName()` همان پسوند دامنه را دارد که فایل CSV پیشین داشت (`fahares-copies-by-century-library=12`). `download()` برگه را برای زبان `rtl` راست‌به‌چپ می‌کند.
+- **`SearchExport::writeRows($headers, $rows, $format, $target, $rightToLeft)`:** بخش نوشتن `write()` که رکورد نمی‌شناسد: پوشۀ موقت، بریدن خانۀ بلند xlsx و بستن نویسنده در `finally`. `write()` اکنون ردیف‌ها را با یک generator به آن می‌دهد.
+- **سقف و آمار:** `min(MEMBER_LIMIT|GUEST_LIMIT, ExportQuota::remaining())`، و `ExportQuota::take` به شمار ردیف‌ها. در صفر، `ExportQuota::refuse`. `SearchLog` با `kind=export`، `type=insights`، `scope=insights`، `query` کلید جدول، `filters` دامنه و `results_count` شمار ردیف‌های جدول، فقط برای `SearchLog::isCountable`. در `admin/search_stats` برچسب `insights` «جدول بینش‌ها» است و پیوندش به `/insights` می‌رود.
+- **قالب:** `insights/data-table` پیوندها را درون `summary` دارد (`data-insights-export`). `insightsCsv()`، دکمۀ آن، `data-v` خانه‌ها و `$csvSuffix` در `insights/index` برداشته شدند.
+- **آزمون:** `InsightsExportTest` (پیوندها با فیلتر صفحه؛ CSV با BOM، سرستون‌ها و عددهای دامنه؛ xlsx راست‌به‌چپ با عدد؛ ثبت در `search_logs` و سهمیه؛ جدول ناشناخته ۴۰۴). `InsightsMoreFiguresTest` پیوند خروجی را به‌جای `data-file` می‌سنجد.
+
+### گام ۱۴.۷۵۳: تعلیق و اصلاح متن در «اصلاحات و تعلیقات»
+
+- **`App\Suggestions\TextContributions`:** `notes()` (یادداشت با `public_status = published` و دست‌کم یک `NoteLink` با `quote`) و `corrections()` (`TextCorrection` با وضع `applied` یا `published`)؛ `credited()` همان قاعدۀ `credit_name` پیشنهادها؛ `dateColumn()` تاریخ فهرست (`COALESCE(published_at, updated_at)` و `COALESCE(reviewed_at, updated_at)`)؛ `noteItems()`/`correctionItems()` سطر صفحه با `place()` (نام کوتاه منبع در زبان صفحه، جلد و صفحه یا جای مدخل، و `lang` منبع برای `@datalang`). پیوند تعلیق `#note-{id}` دارد که `text-anchor.js` همان را باز می‌کند.
+- **`ContributionsController`:** `parts()` برای هر فیلتر یک تا سه پرس‌وجو می‌دهد (پیشنهادها جز با `kind=text`؛ تعلیق و اصلاح متن با `kind` خالی یا `text` و `type` خالی یا `source`). `feed()` شناسه و تاریخ هر سه را با `UNION ALL` در یک زیرپرس‌وجو صفحه‌بندی می‌کند و هر صفحه را از جدول خودش بار می‌کند؛ پیشنهادها همچنان با `Contributions::summarize` (سطری که با سطر دیگری یکی شده حذف می‌شود). `researchers()` شمار سه منبع را جمع می‌زند و `creditNames()` تازه‌ترین نام را از هر سه برمی‌دارد. `show()` با هر یک از سه ۴۰۴ نیست و `notes`/`corrections` را جدا به قالب می‌دهد.
+- **قالب:** `contributions/text-item.blade.php` (نشانه‌های `data-contribution-note` و `data-contribution-correction`)؛ برچسب آمار «اصلاح و تعلیق»، نوار سپاس `trans_choice(':count مشارکت')`، «نخستین مشارکت:». کلید بی‌مصرف `:count اصلاح` از `lang/ar.json` برداشته شد (`TranslationsTest` صورت جمع را فقط بر کلید `trans_choice` می‌پذیرد).
+- **آمار «رکورد اصلاح‌شده»** فقط رکوردهای پیشنهادها را می‌شمارد؛ جای متن رکورد نیست.
+
+### گام ۱۴.۷۵۸: صفحۀ منبع، `sources.annotations` و `x-source.reader-notes`
+
+- **`TextContributions::sourceRows($source)`:** زیرپرس‌وجوی `UNION ALL` با ستون‌های `t`، `id`، `vol`، `pg`: پیوندهای بادار (`quote`) یادداشت‌های منتشرشده، با `GROUP BY note_id` و کمینۀ جلد و صفحه، و اصلاح‌های پذیرفته‌شده، هر دو با `LEFT JOIN` به `source_volumes` (صفحۀ خود پیوند) و `source_items` (صفحۀ نخست مدخل). `sourceCounts()` از همان، `SUM(t = …)` و `COUNT(DISTINCT vol, pg)`.
+- **`SourceController::annotations`** (`GET /sources/{code}/annotations`، `sources.annotations`): ۴۰۴ بی تعلیق، ۳۰۱ برای منبع ادغام‌شده، صفحه‌بندی ۵۰تایی به ترتیب `vol, pg, t, id`؛ قالب `sources/annotations.blade.php` با `contributions/text-item` و عنوان هر صفحه. جملۀ شمار در `sources/annotations-count.blade.php`، مشترک میان این صفحه و `sources/show` (`$annotations` از `show()`).
+- **`TextContributions::forEntry($entry, $text)`:** هدف‌ها `NoteLink::textTargets($entry->sourceItem, 0)` یا صفحه‌های `page_start`…`page_end` (تا ۳۰ صفحه) جلد مدخل؛ تکه با `TextAnchor::fold` و `mb_strpos` در متن نشان‌داده‌شده پیدا می‌شود (بی‌شباهت‌یابی، چون صفحه مدخل‌های دیگری هم دارد) و به ترتیب جای تکه مرتب می‌شود. یادداشتی با چند تکه همان تکۀ این متن را نشان می‌دهد. `annotatedSources()` (با `once()`، یک پرس‌وجو در هر درخواست) منبع‌هایی را می‌دهد که اصلاً تعلیق دارند، تا مدخل منبع‌های دیگر پرس‌وجویی نکنند.
+- **`components/source/reader-notes.blade.php`:** در `footer` کادر `x-source.text` (بیرون از `lang` متن منبع، چون متن تعلیق از خواننده است)، با `data-reader-notes` و `data-reader-note`/`data-reader-correction`. تکه با `@datalang` زبان منبع.
+- **معنای دو عدد:** صفحه‌های متن سایت (منابع 100020 و 100049) از ص ۱ چاپی آغاز می‌شوند (برگ ۲۰ PDF). مقدمه در برگ‌های ۱ تا ۱۹ `fahares-sources/golpaygani/d1199476.pdf` است. بند ۳ «نکاتی دربارۀ این فهرست» (ص ۱۲–۱۳ چاپی، برگ‌های ۱۷–۱۸) می‌گوید: عدد پس از خط تیره «شمارۀ نسخه» است و عددِ پس از ممیزِ آن جای رساله در مجموعه. عدد پیش از خط تیره «شمارۀ صورت» است و پس از ممیزِ آن «شمارۀ مخرج». نمونه «۷۷۹۹/۲-۳۹/۱۷۹» است: نسخۀ ۷۷۹۹، رسالۀ دوم؛ صورت ۳۹، مخرج ۱۷۹. چون چاپ «از سمت چپ» شمارۀ صورت را می‌آورد، شمارۀ نسخه سمت راست است و `Bidi::pair` همان چیدمان چاپ را می‌سازد. فهرست «نامگو» (فهرستی دیگر از همین کتابخانه) به گفتۀ مقدمه صورت و مخرج را پیش از شمارۀ نسخه می‌آورد. الگوی داده نیز با این معنا می‌خواند: ۷۰۱۷ ← ۳۶/۱۷ و ۷۱۹۷ ← ۳۶/۱۹۷.
+- **لایۀ متن مقدمه:** برگ‌های ۲ تا ۵ (شناسنامه، عنوان، پیشگفتار ناشر) قلم زرنگار `TT9Cxo00` دارند و `fahares-sources/majlis/zarnegar-decode/decode.py` آن‌ها را درست می‌خواند. برگ‌های ۶ تا ۱۹ (`ZarNormalPS`، `ZarBoldPS`، TrueType) زرنگار نیستند: لایۀ یونی‌کد با شکل‌های نمایشی عربی دارند که با NFKC و بازچینی سطرها خوانا می‌شود. ساختار صفحه‌های سایت (`source_pages.page` از ص ۱ چاپی) جایی برای صفحه‌های پیش از ص ۱ ندارد.

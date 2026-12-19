@@ -137,7 +137,7 @@
             <x-admin.cell main class="md:min-w-48">
                 @if($ref->citable)
                     <a href="{{ route('manuscripts.show', $ref->citable) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $ref->citable->work?->primary_title ?? 'بی‌عنوان' }}</a>
-                    <span class="block text-xs text-muted">شمارۀ <span dir="ltr">{{ Fa::digits($ref->citable->shelfmark) }}</span></span>
+                    <span class="block text-xs text-muted">شمارۀ <span dir="ltr">{{ Fa::digits(\App\Support\ShownShelfmark::text($ref->citable->shelfmark, $ref->citable->library, $ref->citable->city)) }}</span></span>
                 @endif
             </x-admin.cell>
             <x-admin.cell class="basis-full md:min-w-72">

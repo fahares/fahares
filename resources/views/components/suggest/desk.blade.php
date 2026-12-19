@@ -97,7 +97,7 @@
         // ...gathered in the window's cards, which «مشارکت در این صفحه» offers first (step 14.603)
         'cards' => $cards = \App\Suggestions\ContributeChoices::cards($type),
         // this record's name, for a relation's wording once the other record is chosen (step 14.290)
-        'recordLabel' => in_array(SuggestionRegistry::typeKey($type), ['work', 'manuscript'], true) ? SuggestionRegistry::describe($record)['label'] : null,
+        'recordLabel' => in_array(SuggestionRegistry::typeKey($type), ['work', 'manuscript'], true) ? \App\Support\Bidi::isolateCodes(SuggestionRegistry::describe($record)['label']) : null,
         'csrf' => csrf_token(),
         'userName' => auth()->user()?->name,
         'creditName' => auth()->user() ? \App\Models\FieldSuggestion::creditNameFor(auth()->user()) : null,
@@ -121,7 +121,7 @@
         'noteFields' => array_map(fn ($label) => __($label), \App\Suggestions\NoteTypes::FIELDS),
         'maxFiles' => \App\Suggestions\NoteTypes::MAX_FILES,
         // The current number, shown beside the «moved or renumbered» suggestion
-        'shelfmark' => $type === 'manuscript' ? $record->shelfmark : null,
+        'shelfmark' => $type === 'manuscript' ? \App\Support\ShownShelfmark::text($record->shelfmark, $record->library, $record->city) : null,
         // A source's volumes with their catalogers, for «the cataloger is someone else» (step 14.58)
         // ...and their parts, «p{id}» (step 14.689)
         'volumes' => $type === 'source' ? array_merge(\App\Suggestions\VolumeCatalogers::volumes($record, true), \App\Suggestions\VolumeCatalogers::parts($record, true)) : [],

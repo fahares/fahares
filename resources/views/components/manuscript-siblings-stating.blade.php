@@ -6,7 +6,7 @@
     // treatises that say the same (in the form two statements are compared in) stand under one value, in the order of their leaves
     $groups = ($manuscript->boundCollection() ? $manuscript->siblingsStating($field) : collect())
         ->groupBy(fn ($m) => \App\Support\CollectionValues::compared($field, $m))->values();
-    $link = fn ($m) => '<a href="' . e(route('manuscripts.show', $m)) . '" class="border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition" dir="ltr">' . e(Num::digits($m->shelfmark)) . '</a>';
+    $link = fn ($m) => '<a href="' . e(route('manuscripts.show', $m)) . '" class="border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition" dir="ltr">' . e($m->shownShelfmark()) . '</a>';
     // «۲۱۷۱۴/۱ و ۲۱۷۱۴/۲»، «الف، ب و ج»، and past six «… و ۳ رسالۀ دیگر»
     $names = function ($same) use ($link) {
         $links = $same->take(6)->map($link)->all();

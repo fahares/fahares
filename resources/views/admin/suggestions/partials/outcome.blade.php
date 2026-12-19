@@ -6,7 +6,7 @@
                         — جای خود را به <a href="{{ route('admin.suggestions.show', $suggestion->supersededBy) }}" class="text-cinnabar hover:underline">#{{ $fa($suggestion->superseded_by) }}</a> داد.
                     @endif
                     @if($suggestion->applied_value !== null)
-                        <span class="block mt-1">مقدار ثبت‌شده: <b class="text-ink">{{ $suggestion->display_value }}</b></span>
+                        <span class="block mt-1">مقدار ثبت‌شده: <b class="text-ink">{{ $suggestion->shownValue($suggestion->display_value) }}</b></span>
                     @endif
                 </p>
             @endif

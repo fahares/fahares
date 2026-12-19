@@ -36,9 +36,9 @@
         @php $s = $review->suggestion; $m = $review->manuscript; $options = (array) ($s['options'] ?? []); @endphp
         <article id="shelfmark-review-{{ $review->id }}" class="bg-surface border border-line p-4 sm:p-5 space-y-3 scroll-mt-20">
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span>شمارۀ نسخه (فنخا): <b class="text-base" dir="ltr">{{ $m?->shelfmark ?? $s['shelfmark'] }}</b></span>
+                <span>شمارۀ نسخه (فنخا): <b class="text-base" dir="ltr">{{ \App\Support\ShownShelfmark::text($m?->shelfmark ?? $s['shelfmark'], $m?->library, $m?->city) }}</b></span>
                 @if(count($options) === 1)
-                    <span>چاپ: <b class="text-base text-cinnabar" dir="ltr">{{ $options[0]['shelfmark'] }}</b></span>
+                    <span>چاپ: <b class="text-base text-cinnabar" dir="ltr">{{ \App\Support\ShownShelfmark::text($options[0]['shelfmark'], $m?->library, $m?->city) }}</b></span>
                 @endif
                 <span class="text-xs font-bold">{{ PrintedShelfmarkFix::LEVELS[$s['level']] ?? $s['level'] }}</span>
                 <span class="text-muted">{{ PrintedShelfmarkFix::GROUPS[$s['group']] ?? $s['group'] }}</span>
@@ -60,7 +60,7 @@
                     @php $holder = $holders[$review->id][$i] ?? null; $p = (int) ($o['shelf_page'] ?: $o['page']); @endphp
                     <div class="border border-line bg-paper p-3 space-y-1.5 min-w-0">
                         <div class="flex flex-wrap items-baseline gap-x-3">
-                            <b class="text-base text-cinnabar" dir="ltr">{{ $o['shelfmark'] }}</b>
+                            <b class="text-base text-cinnabar" dir="ltr">{{ \App\Support\ShownShelfmark::text($o['shelfmark'], $m?->library, $m?->city) }}</b>
                             <a href="{{ $page($s, $o['volume'], $p) }}" target="_blank" class="text-xs text-cinnabar hover:underline">برگۀ چاپی ج {{ Fa::digits((string) $o['volume']) }}، ص {{ Fa::digits((string) $p) }} ↗</a>
                             <span class="text-xs text-muted">عنوان {{ Fa::digits((string) round($o['title_score'] * 100)) }}٪ · مؤلف {{ Fa::digits((string) round($o['author_score'] * 100)) }}٪</span>
                         </div>
@@ -72,7 +72,7 @@
                         @if($review->isOpen() && ! $holder)
                             <form method="POST" action="{{ route('admin.printed-shelfmarks.fix', $review) }}">@csrf
                                 <input type="hidden" name="option" value="{{ $i }}">
-                                <button class="px-3 py-1.5 bg-ink text-paper text-xs font-bold">شمارۀ چاپ: «<span dir="ltr">{{ $o['shelfmark'] }}</span>»</button>
+                                <button class="px-3 py-1.5 bg-ink text-paper text-xs font-bold">شمارۀ چاپ: «<span dir="ltr">{{ \App\Support\ShownShelfmark::text($o['shelfmark'], $m?->library, $m?->city) }}</span>»</button>
                             </form>
                         @endif
                     </div>

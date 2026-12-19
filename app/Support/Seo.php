@@ -61,7 +61,7 @@ class Seo
             $title .= '، '.__('کتابت :yearق', ['year' => Num::digits($year)]);
         }
 
-        return $title.' | '.self::libraryName($manuscript).' ('.($manuscript->shelfmark ?? __('بی‌شماره')).')';
+        return $title.' | '.self::libraryName($manuscript).' ('.(Bidi::isolate(ShownShelfmark::text($manuscript->shelfmark, $manuscript->library, $manuscript->city)) ?? __('بی‌شماره')).')';
     }
 
     public static function manuscriptDescription(Manuscript $manuscript): string
@@ -91,7 +91,7 @@ class Seo
             $text .= ' ('.Vocab::term($city).')';
         }
         if ($manuscript->shelfmark) {
-            $text .= '، '.__('شمارۀ :shelfmark', ['shelfmark' => $manuscript->shelfmark]);
+            $text .= '، '.__('شمارۀ :shelfmark', ['shelfmark' => Bidi::isolate(ShownShelfmark::text($manuscript->shelfmark, $manuscript->library, $manuscript->city))]);
         }
 
         return $text.'.';

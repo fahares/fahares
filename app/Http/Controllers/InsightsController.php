@@ -10,7 +10,11 @@ use App\Models\Person;
 use App\Models\Script;
 use App\Models\Subject;
 use App\Models\Work;
+use App\Models\SearchLog;
 use App\Support\CopyPlaces;
+use App\Support\ExportQuota;
+use App\Support\InsightsExport;
+use App\Support\SearchExport;
 use App\Support\FirsthandCoverage;
 use App\Support\Insights;
 use App\Support\TextSearch;
@@ -44,6 +48,33 @@ class InsightsController extends Controller
     {
         return response()->json(['cities' => Insights::mapCities(Insights::get($this->scope($request))['places']['cities'])])
             ->header('Cache-Control', 'private, max-age=600');
+    }
+
+    /**
+     * One table of the page as an Excel or CSV file, under the page's filters (backlog item 204): `table` is its file
+     * key (InsightsTables). The same row limits and daily quota as the export of a search, and it counts among the
+     * exports in the search stats, with the table as its query and the scope as its filters.
+     */
+    public function export(Request $request)
+    {
+        $file = (string) $request->query('table', '');
+        abort_unless(preg_match('/^[a-z0-9-]{1,60}$/', $file), 404);
+        $remaining = ExportQuota::remaining($request->user(), $request->ip());
+        if ($remaining === 0) {
+            return ExportQuota::refuse($request->user());
+        }
+        $scope = $this->scope($request);
+        $table = InsightsExport::tables($scope)[$file] ?? abort(404);
+        $format = $request->query('format') === 'csv' ? 'csv' : 'xlsx';
+        $rows = InsightsExport::rows($table, min($request->user() ? SearchExport::MEMBER_LIMIT : SearchExport::GUEST_LIMIT, $remaining));
+        ExportQuota::take($request->user(), $request->ip(), count($rows));
+        if (SearchLog::isCountable($request)) {
+            rescue(fn () => SearchLog::create(['query' => $file, 'type' => 'insights', 'scope' => 'insights', 'filters' => $scope->query() ?: null,
+                'results_count' => count($table['rows']), 'is_member' => $request->user() !== null,
+                'user_id' => $request->user()?->search_history ? $request->user()->id : null, 'kind' => SearchLog::KIND_EXPORT, 'format' => $format]), report: false);
+        }
+
+        return InsightsExport::download($table, $rows, $format, InsightsExport::fileName($file, $scope));
     }
 
     private function scope(Request $request): InsightsScope

@@ -38,7 +38,7 @@
                 <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <a href="{{ route('manuscripts.show', $m->id) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $m->work?->primary_title ?? 'نسخۀ #' . $m->id }}</a>
                     <span class="text-muted tabular-nums">#{{ Fa::digits((string) $m->id) }}</span>
-                    <span class="text-muted">{{ implode(' · ', array_filter([$m->libraryRecord?->name ?? $m->library, $m->shelfmark ? 'ش ' . Fa::digits($m->shelfmark) : null])) }}</span>
+                    <span class="text-muted">{{ implode(' · ', array_filter([$m->libraryRecord?->name ?? $m->library, $m->shelfmark ? 'ش ' . Fa::digits(\App\Support\ShownShelfmark::text($m->shelfmark, $m->library, $m->city)) : null])) }}</span>
                     @if($pages)
                         <span class="text-xs font-bold">برگۀ فنخا: ج {{ Fa::digits((string) $entry->volume_number) }}، ص
                             @foreach($pages as $page)<a href="{{ route('source-pages.show', [$entry->source->code, $entry->volume_number, $page]) }}" target="_blank" class="text-cinnabar hover:underline">{{ Fa::digits((string) $page) }}</a>{{ $loop->last ? '' : '–' }}@endforeach

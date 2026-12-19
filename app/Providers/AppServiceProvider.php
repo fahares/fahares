@@ -35,6 +35,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // an error page of an address no route matched speaks the language of its prefix (step 14.747)
+        View::creator(['errors::*', 'errors.*'], fn () => \App\Support\Locales::ofUnmatchedAddress(request()));
+
         // The columns of one date (App\Support\DateSpan) under a prefix: `$table->dateSpan('stay')` for a new date,
         // `$table->dateSpanKind('copy_date')` for a date that has its outer years, certainty and hedge already
         Blueprint::macro('dateSpanKind', function (string $prefix) {

@@ -8,8 +8,8 @@
     ];
     // a yes/no flag is kept as «بله» / «خیر»: the page says it in its language
     $isFlag = ($s->fieldDefinition()['input'] ?? null) === 'boolean';
-    $said = fn (?string $v) => $isFlag && $v !== null ? __($v) : $v;
-    $linkify = fn (string $text) => preg_replace('~https?://[^\s<]+~u', '<a href="$0" target="_blank" rel="nofollow noopener" class="text-cinnabar hover:underline break-all" dir="ltr">$0</a>', e($text));
+    $said = fn (?string $v) => $isFlag && $v !== null ? __($v) : $s->shownValue($v);
+    $linkify = fn (string $text) => preg_replace('~https?://[^\s<]+~u', '<a href="$0" target="_blank" rel="nofollow noopener" class="text-cinnabar hover:underline break-all" dir="ltr">$0</a>', e(\App\Support\Bidi::isolateCodes($text)));
 @endphp
 {{-- The evidence is open from the start; the button closes it (step 14.409) --}}
 <div x-data="{ open: true }" class="space-y-1.5">

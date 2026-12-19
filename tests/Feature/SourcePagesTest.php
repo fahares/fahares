@@ -112,7 +112,7 @@ class SourcePagesTest extends TestCase
 
         // (the work's al-Dhari'a page makes it first-hand: Fankha beside it is for its audience, step 14.426)
         $this->actingAs(\App\Models\User::factory()->create(['role' => 'editor']))->get(route('works.show', $this->work))->assertOk()
-            // Fankha's own place only on its folded card and text, not in the list (backlog item 147)
+            // Fankha's own place only on its card and text, shown open (step 14.236's fold undone), not in the list (backlog item 147)
             ->assertSeeInOrder(['مآخذ کتاب‌شناسی', 'الذریعة', 'دنا', 'متن مأخذ', 'مأخذ دست دوم', 'فهرستگان نسخه‌های خطی ایران (فنخا)، استدراک', 'متن فنخای اثر'])
             ->assertSee("field: 'bibliography_page_dharia_25_101'", false)
             // no «به روایت فنخا» over the description, and Fankha's own card folded under the others (backlog item 147)

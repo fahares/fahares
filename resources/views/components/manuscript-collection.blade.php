@@ -54,7 +54,7 @@
                         @if(filled($value))
                             {{ $show($value) }}
                             @if(($basis[$field] ?? null) === 'editor')<span class="block text-[12px] text-muted" data-collection-basis="editor">{{ __('به تصحیح ویراستار، برای همۀ مجموعه.') }}</span>@endif
-                            @if($only)<span class="block text-[12px] text-muted">{{ $only->is($manuscript) ? __('تنها در مدخل همین رساله آمده است.') : __('تنها در مدخل رسالۀ :n آمده است.', ['n' => \App\Support\Num::digits($only->shelfmark)]) }}</span>@endif
+                            @if($only)<span class="block text-[12px] text-muted">{{ $only->is($manuscript) ? __('تنها در مدخل همین رساله آمده است.') : __('تنها در مدخل رسالۀ :n آمده است.', ['n' => $only->shownShelfmark()]) }}</span>@endif
                             @if($differs)<span class="block text-[12px] text-muted" data-own-entry="{{ $field }}">{{ __('در مدخل این رساله:') }} {{ $show($mine) }}</span>@endif
                         @else
                             {{ $show($mine) }}
@@ -81,7 +81,7 @@
                             <li class="flex items-start gap-3 leading-relaxed">
                                 <span class="mt-0.5 shrink-0 w-20 text-center text-[11px] font-bold py-0.5 border border-line text-muted">{{ __(\App\Models\ManuscriptNote::TYPES[$row['note']->type] ?? $row['note']->type) }}</span>
                                 <span class="text-ink whitespace-pre-line">{{ \App\Support\Num::digits($row['note']->text) }}
-                                    <span class="block text-[11px] text-muted">{{ __('از مدخل') }} @foreach($row['copies'] as $m)<a href="{{ route('manuscripts.show', $m) }}" class="hover:text-cinnabar" dir="ltr">{{ \App\Support\Num::digits($m->shelfmark) }}</a>@if(! $loop->last)، @endif @endforeach</span>
+                                    <span class="block text-[11px] text-muted">{{ __('از مدخل') }} @foreach($row['copies'] as $m)<a href="{{ route('manuscripts.show', $m) }}" class="hover:text-cinnabar" dir="ltr">{{ $m->shownShelfmark() }}</a>@if(! $loop->last)، @endif @endforeach</span>
                                 </span>
                             </li>
                         @endforeach
@@ -97,7 +97,7 @@
             @foreach($siblings as $i => $m)
                 @php $current = $m->is($manuscript); @endphp
                 <li @if($i >= 12) x-show="all" x-cloak @endif class="py-2 flex items-baseline gap-3 {{ $current ? 'font-bold' : '' }}">
-                    <span class="shrink-0 {{ $shelfCol }} whitespace-nowrap text-muted tabular-nums"><span dir="ltr">{{ \App\Support\Num::digits($m->shelfmark) }}</span><x-series-mark :manuscript="$m" /></span>
+                    <span class="shrink-0 {{ $shelfCol }} whitespace-nowrap text-muted tabular-nums"><span dir="ltr">{{ $m->shownShelfmark() }}</span><x-series-mark :manuscript="$m" /></span>
                     <span class="flex-1 min-w-0">
                         @if($current)
                             <span class="text-ink">{{ $m->work?->shown_title ?? __('نسخه') }}</span>

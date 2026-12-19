@@ -507,8 +507,10 @@ class CatalogReferencesTest extends TestCase
         $editor = User::factory()->create(['role' => 'editor']);
         $this->actingAs($editor)->get(route('manuscripts.show', $ms))->assertOk()
             // the library catalogues first (the page seen before the one Fankha cites), Fankha last
-            // Fankha's own card folded under them, «مأخذ دست دوم», and no «به نشانی فنخا» (backlog item 147)
+            // Fankha's own card after them under «مأخذ دست دوم», and no «به نشانی فنخا» (backlog item 147)
             ->assertSeeInOrder(['در مآخذ نسخه‌شناسی', 'چاپ ۱۳۶۵', $this->fankhaVolume->title, 'مأخذ دست دوم', 'دیدن برگه'])
+            // shown open like every other source, not folded behind a click
+            ->assertSee('<div class="space-y-3" data-secondary-sources>', false)->assertDontSee('<details class="group" data-secondary-sources', false)
             ->assertDontSee('به نشانی فنخا')->assertDontSee('دیدن برگه در فنخا')
             // its audience may correct the place in Fankha
             ->assertSee('نشانی در فنخا', false)

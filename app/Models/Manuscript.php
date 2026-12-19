@@ -425,6 +425,12 @@ class Manuscript extends Model
         ];
     }
 
+    /** The shelfmark as a page shows it: a double number laid out right to left, the page's digits (backlog item 197) */
+    public function shownShelfmark(): ?string
+    {
+        return \App\Support\ShownShelfmark::of($this->shelfmark, $this->library, $this->city);
+    }
+
     public function getAccessionNumberAttribute(): ?string
     {
         return $this->shelfmark;

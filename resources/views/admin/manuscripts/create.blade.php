@@ -26,7 +26,7 @@
     @if($from)
         <x-admin.notice>
             جزء دیگری از مجموعۀ
-            <a href="{{ route('manuscripts.show', $from) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $fa(trim(($from->libraryRecord?->name ?? $from->library) . ' ' . $from->shelfmark)) }}</a>:
+            <a href="{{ route('manuscripts.show', $from) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $fa(trim(($from->libraryRecord?->name ?? $from->library) . ' ' . \App\Support\ShownShelfmark::text($from->shelfmark, $from->library, $from->city))) }}</a>:
             کتابخانه و شمارۀ مجموعه از همان نسخه آمده است.
             {{-- what the new treatise will read from the collection if its own fields are left empty (step 14.330) --}}
             @php
@@ -56,7 +56,7 @@
                     @foreach($duplicates as $d)
                         <li>
                             <a href="{{ route('manuscripts.show', $d) }}" target="_blank" class="font-bold hover:text-cinnabar">{{ $d->work?->primary_title ?? 'نسخه' }}</a>
-                            <span class="text-muted">— {{ $fa($d->shelfmark) }}{{ $d->rangeLabel() ? '، ' . $d->rangeLabel() : '' }} (#{{ $fa($d->id) }})</span>
+                            <span class="text-muted">— {{ $fa(\App\Support\ShownShelfmark::text($d->shelfmark, $d->library, $d->city)) }}{{ $d->rangeLabel() ? '، ' . $d->rangeLabel() : '' }} (#{{ $fa($d->id) }})</span>
                         </li>
                     @endforeach
                 </ul>

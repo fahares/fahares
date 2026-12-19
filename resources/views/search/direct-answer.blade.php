@@ -70,7 +70,7 @@
                         @php $work = $list === 'works' ? $item : $item->work; @endphp
                         <li class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-1.5" @if($i >= $shown) x-show="more" x-cloak @endif>
                             @if($list === 'manuscripts')
-                                <a href="{{ route('manuscripts.show', $item) }}" dir="ltr" class="font-bold text-cinnabar hover:underline tabular-nums">{{ $item->shelfmark ?? __('بی‌شماره') }}</a>
+                                <a href="{{ route('manuscripts.show', $item) }}" dir="ltr" class="font-bold text-cinnabar hover:underline tabular-nums">{{ \App\Support\ShownShelfmark::text($item->shelfmark, $item->library, $item->city) ?? __('بی‌شماره') }}</a>
                                 @if($direct->kind === DirectAnswer::CITATION)<span class="text-xs text-muted">{{ $item->libraryRecord?->short_name ?? \App\Support\Vocab::term($item->library) }}</span>@endif
                             @endif
                             <a href="{{ $list === 'works' ? route('works.show', $item) : route('manuscripts.show', $item) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar">{{ $work?->shown_title ?? __('نسخۀ بی‌عنوان') }}</a>

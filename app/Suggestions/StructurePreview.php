@@ -80,7 +80,7 @@ class StructurePreview
                 $lines[] = "«{$other->name}» به " . ($record instanceof Manuscript ? 'کاتبان' : 'پدیدآوران') . ' این رکورد افزوده می‌شود.';
                 break;
             case 'relocate':
-                $lines[] = 'نشانی کنونی نسخه «' . ($record->libraryRecord?->name ?? $record->library ?? '—') . '، شمارۀ ' . ($record->shelfmark ?? 'بی‌شماره') . '» در «نشانی پیشین» می‌ماند.';
+                $lines[] = 'نشانی کنونی نسخه «' . ($record->libraryRecord?->name ?? $record->library ?? '—') . '، ' . ($record->shelfmark !== null ? 'شمارۀ ' . $record->shelfmark : 'بی‌شماره') . '» در «نشانی پیشین» می‌ماند.';
                 break;
             case 'merge_people':
                 $lines[] = 'ادغام اشخاص در ابزار ادغام اشخاص انجام می‌شود، با مقایسۀ کامل دو شخص.';

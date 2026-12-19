@@ -144,7 +144,7 @@ class PrintedPage
                 $record instanceof SourceItem => [$record->url(), $record->source?->shown_name . "، {$record->placeLabel()}: {$record->title}", 'entry'],
                 $record instanceof \App\Models\Subject => [route('subjects.show', $record), __('موضوع: :name', ['name' => $record->tr('name')]), 'subject'],
                 $record instanceof \App\Models\Library => [route('libraries.show', $record), __('کتابخانۀ :name، :city', ['name' => $record->tr('name'), 'city' => Vocab::term($record->city)]), 'library'],
-                $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => Num::digits($record->shelfmark)]) . ' ' . ($record->libraryRecord?->tr('name') ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
+                $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => $record->shownShelfmark()]) . ' ' . ($record->libraryRecord?->tr('name') ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
                 $record instanceof \App\Models\SourcePage => [$record->url(), Num::digits($record->volume->source->shown_name . '، ' . __('ج') . ' ' . $record->volume->volume_number . '، ' . __('ص') . ' ' . $record->page), 'page'],
                 $record !== null => [route('people.show', $record), $record->tr('name'), 'person-guess'],
                 default => null,
@@ -648,9 +648,9 @@ class PrintedPage
             foreach ($works as $work => $held) {
                 if (count($held) === 1 && ($m = $manuscripts->get(array_key_first($held)))) {
                     $copies[$key][$work] = ['url' => route('manuscripts.show', $m), 'title' => trim(match (true) {
-                        $m->libraryRecord && $m->shelfmark => __('نسخۀ :work در :library، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->tr('name'), 'shelfmark' => Num::digits($m->shelfmark)]),
+                        $m->libraryRecord && $m->shelfmark => __('نسخۀ :work در :library، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->tr('name'), 'shelfmark' => $m->shownShelfmark()]),
                         (bool) $m->libraryRecord => __('نسخۀ :work در :library', ['work' => $m->work?->primary_title ?? '', 'library' => $m->libraryRecord->tr('name')]),
-                        (bool) $m->shelfmark => __('نسخۀ :work، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'shelfmark' => Num::digits($m->shelfmark)]),
+                        (bool) $m->shelfmark => __('نسخۀ :work، ش :shelfmark', ['work' => $m->work?->primary_title ?? '', 'shelfmark' => $m->shownShelfmark()]),
                         default => __('نسخۀ :work', ['work' => $m->work?->primary_title ?? '']),
                     })];
                 }
@@ -797,7 +797,7 @@ class PrintedPage
                     // the Majlis catalogue opens an entry with the copy's number, «(۸۹۱۷)» (step 14.511): it is the copy's,
                     // and the work's heading is the treatise's numbered line under it, «۲. اجازه به مهنا …»
                     $wanted[] = [$heading, route('manuscripts.show', $e->citable), 'manuscript',
-                        implode('، ', array_filter([$e->citable->work?->primary_title, __('ش') . ' ' . Num::digits((string) $e->citable->shelfmark)])), 'work' => $e->citable->work_id];
+                        implode('، ', array_filter([$e->citable->work?->primary_title, __('ش') . ' ' . Num::digits((string) ShownShelfmark::text($e->citable->shelfmark, $e->citable->library, $e->citable->city))])), 'work' => $e->citable->work_id];
                     $heading = collect(explode("\n", (string) $e->entry_text))->map(fn ($l) => trim($l))
                         ->first(fn ($l) => preg_match('/^[0-9۰-۹]+\s*[.\-ـ]\s*\S/u', $l)) ?? '';
                 }
