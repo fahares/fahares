@@ -19360,6 +19360,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اسکریپت tinker یک‌باره: `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، با چک `ProtectedColumns` و `AuditLog` «update» با `corpus_fix` = «step 14.739 Melli copies outside their volume range (user decision)».
 - ارجاع وارونه: در مدخل `source_entries` با `origin = fankha_citation`، ستون‌های `volume_number`، `page_start` و `source_volume_id` (جلدهای منبع 100038) درست شد و `citation_text` چاپی ماند؛ یادداشت در `notes`.
 - دو نسخۀ 76744 و 76747 با `RecordMerger::moveManuscript` درون `ReviewedLock::asReviewer` میان اثرهای 15637 و 15639 جابه‌جا شدند. سپس `DerivedData::syncCopies`.
+
 ### گام ۱۴.۷۴۱: `sources:index-citations` و نوع `cite`
 - **ثابت:** `PrintedPage::CITATION = 'cite'`. `PrintedPage::linked()` و `LinkCoverage` آن را کنار می‌گذارند.
 - **فرمان:** `IndexCitationsCommand`. برای هر صفحۀ متن‌دار، `BibliographyLinks::inProse` روی متن بی‌نشانه (`PrintedPage::withoutMarks`، با نگاشت جای هر حرف) اجرا می‌شود.
@@ -19368,10 +19369,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - جایی که پیوند دیگری از همان صفحه در همان `offset` هست، و ارجاع صفحه به خودش، کنار می‌رود.
   - ارجاع ردشده (`rejected_at`) در اجرای دوباره بازساخته نمی‌شود.
 - **نما:** `source-pages/show.blade.php` با `<x-source.mentions id="cited">`، `SourceMentions::paginate($sourcePage, 20, 'cited', 'cited')` و `data-page-cited`.
+
 ### گام ۱۴.۷۴۲: گوهرشاد 1778/5
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
 - درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
+
+### گام ۱۴.۷۴۳: `LinkCoverageCommand::drops()` و `scripts/dev/coverage-watch`
+- **شمارنده‌های پاییده:** `LinkCoverageCommand::WATCHED` (`cites`، `text`، `viewer`، `url`، `marked_work`، `marked_copy`، `marked_person`، `items_linked`، `stored_links`).
+- **آستانه:** `DROP_SHARE = 0.02`، و افت دست‌کم ۵.
+- **ترتیب اجرا:** گزیدۀ پیشین پیش از نوشتن خوانده می‌شود و با تاریخ تغییرش کپی می‌شود. سپس خطوط `DROP code counter: was → now` چاپ می‌شوند، و با `--fail-on-drop` خروج ۱ است.
+- **اسکریپت:** `scripts/dev/coverage-watch` در `/var/www/html` (نسخۀ اصلی) و با `DB_DATABASE=fahares_prod`، `CACHE_STORE=array` و `SCOUT_DRIVER=null` اجرا می‌شود. گزارشش در `~/.fahares/coverage-watch.tsv` است.
 
 ### گام ۱۴.۷۴۴: نسخۀ بی‌شماره بی برچسب
 
@@ -19379,15 +19387,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
 - `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
 - کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
-### گام ۱۴.۷۴۳: `LinkCoverageCommand::drops()` و `scripts/dev/coverage-watch`
-- **شمارنده‌های پاییده:** `LinkCoverageCommand::WATCHED` (`cites`، `text`، `viewer`، `url`، `marked_work`، `marked_copy`، `marked_person`، `items_linked`، `stored_links`).
-- **آستانه:** `DROP_SHARE = 0.02`، و افت دست‌کم ۵.
-- **ترتیب اجرا:** گزیدۀ پیشین پیش از نوشتن خوانده می‌شود و با تاریخ تغییرش کپی می‌شود. سپس خطوط `DROP code counter: was → now` چاپ می‌شوند، و با `--fail-on-drop` خروج ۱ است.
-- **اسکریپت:** `scripts/dev/coverage-watch` در `/var/www/html` (نسخۀ اصلی) و با `DB_DATABASE=fahares_prod`، `CACHE_STORE=array` و `SCOUT_DRIVER=null` اجرا می‌شود. گزارشش در `~/.fahares/coverage-watch.tsv` است.
+
 ### گام ۱۴.۷۴۵: هشت شمارۀ گرفته‌شده
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` با query builder، چک `ProtectedColumns`، `AuditLog` «update» با `corpus_fix` = «step 14.745 taken shelfmarks read from the catalogues (user decision)»؛ `ManuscriptReview` (`fankha_shelfmark`) با `status = fixed` و `decision` به همان شکل گام ۱۴.۷۱۶ (`step`، `evidence`، `audit_log`). داوری‌ها در `fahares-sources/fankha/pdf-check/shelfmarks/verdict_5.json`.
 - هشدار تازه در `INSTRUCTIONS.md` همان پوشه: شمارۀ مجموعه در برخی فهرست‌ها سرعنوانِ پیش از مدخل است (گام ۱۴.۷۴۲).
+
+### گام ۱۴.۷۴۶: برچسب `is_autograph`
+- کلید `__('اصل نسخه (دستخط مؤلف)')` در `manuscripts/show.blade.php` و برچسب‌های `ManuscriptCreator::FLAGS` و `SuggestionRegistry::FLAG_LABELS` به کلید موجود `نسخۀ اصل (دستخط مؤلف)` (همان صفحۀ اثر) برگشت. برچسب‌ها فقط نشان داده می‌شوند و جایی ذخیره یا مقایسه نمی‌شوند.
 
 ### گام ۱۴.۷۴۸: `GeoCountry` و پایگاه مشترک `~/geoip`
 
@@ -19397,5 +19404,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آمار:** ستون `page_views.country` (`char(2)`، nullable، بی نمایه؛ migration `2026_12_19_500001`). خط بافر beacon فیلد دهمی دارد و خط ۹فیلدی پیشین بی کشور بار می‌شود. `dayRows` دستۀ `_country` را با `''` برای نامعلوم می‌سازد. `VisitStatsController::countryViews` نام فارسی را با `Locale::getDisplayRegion('-XX', 'fa')` (intl) می‌دهد: ۱۵ کشور نخست، «کشورهای دیگر» و «نامعلوم». سهم‌ها از همۀ بازدیدهاست.
 - **حدس زبان:** `LocaleGuess::country()` اکنون `GeoCountry::of` را می‌خواند. پس نوار پیشنهاد زبان برای مرورگری که هیچ زبان سایت را نمی‌خواهد، بی Cloudflare هم کار می‌کند.
 - **مجوز:** DB-IP Lite زیر CC BY 4.0 است. انتساب «IP Geolocation by DB-IP» با پیوند در کارت کشور پنل آمده است.
-### گام ۱۴.۷۴۶: برچسب `is_autograph`
-- کلید `__('اصل نسخه (دستخط مؤلف)')` در `manuscripts/show.blade.php` و برچسب‌های `ManuscriptCreator::FLAGS` و `SuggestionRegistry::FLAG_LABELS` به کلید موجود `نسخۀ اصل (دستخط مؤلف)` (همان صفحۀ اثر) برگشت. برچسب‌ها فقط نشان داده می‌شوند و جایی ذخیره یا مقایسه نمی‌شوند.
