@@ -128,7 +128,7 @@
                     {{-- With no death date, the latest year a dated work or copy shows the person alive (step 14.172) --}}
                     @php $alive = $person->death_year_hijri ? null : \App\Support\DateEstimates\EstimateText::aliveIn($person->id); @endphp
                     <x-ui.meta label="{{ __('وفات') }}" field="death_year_hijri">
-                        @if($person->death_year_hijri){{ Num::digits($person->death_year_hijri) }} {{ __('ق') }}@elseif($alive)<x-date-estimate :estimate="$alive" name="alive" />@else<span class="text-muted">{{ __('نامشخص') }}</span>@endif
+                        @if($person->death_year_hijri){{ Num::digits($person->death_year_hijri) }} {{ __('ق') }} <x-certainty :level="$person->death_certainty" :hedge="$person->death_hedge_raw" />@elseif($alive)<x-date-estimate :estimate="$alive" name="alive" />@else<span class="text-muted">{{ __('نامشخص') }}</span>@endif
                     </x-ui.meta>
                     @if($alive)<x-date-estimate-why :estimate="$alive" name="alive" />@endif
                     <x-date-conflict-note type="person" :id="$person->id" field="death" />
@@ -326,6 +326,8 @@
                                     <span class="text-xs text-muted tabular-nums whitespace-nowrap">{{ trans_choice(':count نسخه', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]) }}</span>
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                                    {{-- the catalogue gave the work to this person with doubt (backlog item 18) --}}
+                                    @if($work->pivot?->certainty)<span>{{ __('انتساب با تردید') }} <x-certainty :level="$work->pivot->certainty" :hedge="$work->pivot->hedge_raw" :title="__('انتساب اثر به او در فهرست با تردید آمده است')" /></span>@endif
                                     @if($work->effective_composition_year)<span>{{ __('تألیف :year ق', ['year' => Num::digits($work->effective_composition_year)]) }}</span>@endif
                                     @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
                                     @foreach($work->subjects->take(2) as $s)<span>{{ $s->title }}</span>@endforeach
@@ -365,6 +367,8 @@
                                     @if($ms->is_autograph)<x-ui.chip tone="good" class="!text-[11px]">{{ $ms->autograph_label }}</x-ui.chip>@endif
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                                    {{-- the catalogue named this person the scribe with doubt (backlog item 18) --}}
+                                    @if($ms->pivot?->certainty)<span>{{ __('کاتب بودن او با تردید') }} <x-certainty :level="$ms->pivot->certainty" :hedge="$ms->pivot->hedge_raw" /></span>@endif
                                     @if($ms->work && $ms->work->author_id !== $person->id && $ms->work->author_label)<span>{{ __('از :author', ['author' => $ms->work->author_label]) }} <x-ui.life :person="$ms->work->effective_author" /></span>@endif
                                     <span class="text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) }}@if($ms->city)، {{ \App\Support\Vocab::term($ms->city) }}@endif</span>
                                     <span>{{ __('شمارۀ') }} @if($ms->shelfmark)<span dir="ltr">{{ $ms->shownShelfmark() }}</span>@else — @endif</span>
@@ -392,7 +396,7 @@
                                 </a>
                                 <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                                     @if($row->work->author_label && $row->work->author_id !== $person->id)<span>{{ __('از :author', ['author' => $row->work->author_label]) }}</span>@endif
-                                    @if($row->hedge_label)<span>{{ $row->hedge_label }}</span>@endif
+                                    <x-certainty :level="$row->certainty" :hedge="$row->hedge_raw" />
                                     @if($row->note)<span>{{ $row->note }}</span>@endif
                                 </div>
                             </li>

@@ -141,12 +141,29 @@ class Seo
             '@id' => route('works.show', $work).'#work',
             'name' => $work->primary_title,
             'alternateName' => self::list($work->alternative_titles),
-            'author' => ($author = $work->effective_author) ? self::personRef($author) : null,
+            'author' => self::authorRef($work),
             'inLanguage' => count($languages) === 1 ? $languages[0] : ($languages ?: null),
             'about' => $work->subjects->map(fn ($s) => ['@type' => 'Thing', 'name' => $s->tr('name')])->values()->all() ?: null,
             'description' => self::plain($intro, self::DESCRIPTION_LENGTH),
             'url' => route('works.show', $work),
         ]);
+    }
+
+    /**
+     * The work's author for schema.org, unless the catalogue gave the work to them with doubt: schema.org cannot say
+     * «probably», so a doubtful or probable attribution is not declared (backlog item 18, the user's decision, step 14.766).
+     */
+    private static function authorRef(Work $work): ?array
+    {
+        $author = $work->effective_author;
+        if (! $author) {
+            return null;
+        }
+        $from = $work->traitSource('author');
+        $doubted = \App\Models\WorkPerson::where('work_id', $from->id)->where('person_id', $author->id)->where('role', \App\Models\WorkPerson::AUTHOR)
+            ->whereIn('certainty', [\App\Support\Certainty::PROBABLE, \App\Support\Certainty::DOUBTFUL])->exists();
+
+        return $doubted ? null : self::personRef($author);
     }
 
     public static function manuscriptSchema(Manuscript $manuscript): array
@@ -169,10 +186,11 @@ class Seo
                 '@id' => route('works.show', $work).'#work',
                 'name' => $work->primary_title,
                 'url' => route('works.show', $work),
-                'author' => ($author = $work->effective_author) ? self::personRef($author) : null,
+                'author' => self::authorRef($work),
             ]) : null,
-            'creator' => $manuscript->scribe ? self::personRef($manuscript->scribe)
-                : ($manuscript->scribe_name ? ['@type' => 'Person', 'name' => $manuscript->scribe_label] : null),
+            // a scribe the catalogue named with doubt is not declared (backlog item 18, step 14.766)
+            'creator' => $manuscript->scribe_certainty ? null : ($manuscript->scribe ? self::personRef($manuscript->scribe)
+                : ($manuscript->scribe_name ? ['@type' => 'Person', 'name' => $manuscript->scribe_label] : null)),
             'numberOfPages' => $manuscript->pages ?: null,
             'description' => self::manuscriptDescription($manuscript),
             'url' => route('manuscripts.show', $manuscript),
@@ -188,7 +206,8 @@ class Seo
             'name' => $person->tr('name'),
             'alternateName' => self::list($person->aliases),
             // a Gregorian year is the one date schema.org can read; the Hijri dates stay in the description
-            'deathDate' => $person->death_year_gregorian ? (string) $person->death_year_gregorian : null,
+            // ...and no death date the catalogue gave with doubt (backlog item 18, step 14.766)
+            'deathDate' => $person->death_year_gregorian && ! $person->death_certainty ? (string) $person->death_year_gregorian : null,
             'description' => self::plain(self::personDescription($person), self::DESCRIPTION_LENGTH),
             'sameAs' => collect($person->authorityLinks())->pluck('url')->filter()->values()->all() ?: null,
             'url' => route('people.show', $person),
