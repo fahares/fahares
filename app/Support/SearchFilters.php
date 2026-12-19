@@ -447,14 +447,14 @@ class SearchFilters
                 'copy_city' => __('محل کتابت: :name', ['name' => Vocab::term($value)]),
                 'facsimile' => __($value === '1' ? 'فقط عکسی' : 'فقط اصل (بی عکسی)'),
                 'work_form' => __('قالب: :name', ['name' => __(self::WORK_FORMS[$value])]),
-                'source_id' => __($this->type === 'sources' ? 'در :name' : 'یادشده در :name', ['name' => $this->source->short_name ?: $this->source->title]),
+                'source_id' => __($this->type === 'sources' ? 'در :name' : 'یادشده در :name', ['name' => $this->source->shown_name]),
                 'volume' => __('جلد :n', ['n' => $fa($value)]),
                 'has_autograph' => __('دارای دستخط مؤلف'),
                 'estimates' => __($this->type === 'authors' ? 'با سدۀ فعالیت (تخمینی)' : 'با تاریخ‌های تخمینی تألیف'),
                 // «فهرست مرعشی ج ۳»; a book in one volume, by its title alone
                 'source_volume_id' => $this->sourceVolume->source->volumes_count === 1
-                    ? __('در فهرست: :name', ['name' => $this->sourceVolume->source->short_name ?: $this->sourceVolume->source->title])
-                    : __('در فهرست: :name ج :n', ['name' => $this->sourceVolume->source->short_name ?: $this->sourceVolume->source->title, 'n' => $fa($this->sourceVolume->volume_number)]),
+                    ? __('در فهرست: :name', ['name' => $this->sourceVolume->source->shown_name])
+                    : __('در فهرست: :name ج :n', ['name' => $this->sourceVolume->source->shown_name, 'n' => $fa($this->sourceVolume->volume_number)]),
                 'role' => __($this->type === 'scribes' || $value === 'scribe' ? 'همچنین :role' : 'نقش: :role', ['role' => __(self::ROLES[$value])]),
                 'death_century' => __('سدۀ :n (وفات)', ['n' => $fa($value)]),
                 'life_city' => __('شهر زندگی: :name', ['name' => Vocab::term($value)]),

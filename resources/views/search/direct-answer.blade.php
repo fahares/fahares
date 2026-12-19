@@ -31,7 +31,7 @@
                 {!! __('شمارۀ :number در :library', ['number' => '<span dir="ltr">' . e(Num::digits($direct->number)) . '</span>', 'library' => e($libName)]) !!}
             @else
                 {{-- A source whose pages the site holds links the page itself (step 14.533) --}}
-                @if($pageUrl = $direct->pageUrl())<a href="{{ $pageUrl }}" class="hover:underline">@endif{{ $direct->source ? ($direct->source->short_name ?: $direct->source->title) : ($direct->fankha ? __('فنخا') : __('فهرست‌های :library', ['library' => $libName])) }}@if($direct->volume)، {{ __('ج') }} {{ Num::digits($direct->volume) }}@endif، {{ __('ص') }} {{ Num::digits($direct->page) }}@if($pageUrl)</a>@endif
+                @if($pageUrl = $direct->pageUrl())<a href="{{ $pageUrl }}" class="hover:underline">@endif{{ $direct->source ? $direct->source->shown_name : ($direct->fankha ? __('فنخا') : __('فهرست‌های :library', ['library' => $libName])) }}@if($direct->volume)، {{ __('ج') }} {{ Num::digits($direct->volume) }}@endif، {{ __('ص') }} {{ Num::digits($direct->page) }}@if($pageUrl)</a>@endif
             @endif
             @if($direct->manuscripts->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ trans_choice(':count نسخه', $direct->manuscripts->count(), ['count' => Num::num($direct->manuscripts->count())]) }}</span>@endif
             @if($direct->items->isNotEmpty())<span class="font-sans text-xs font-semibold text-muted tabular-nums">{{ trans_choice(':count مدخل', $direct->items->count(), ['count' => Num::num($direct->items->count())]) }}</span>@endif

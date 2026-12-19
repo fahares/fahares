@@ -19361,6 +19361,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - ارجاع وارونه: در مدخل `source_entries` با `origin = fankha_citation`، ستون‌های `volume_number`، `page_start` و `source_volume_id` (جلدهای منبع 100038) درست شد و `citation_text` چاپی ماند؛ یادداشت در `notes`.
 - دو نسخۀ 76744 و 76747 با `RecordMerger::moveManuscript` درون `ReviewedLock::asReviewer` میان اثرهای 15637 و 15639 جابه‌جا شدند. سپس `DerivedData::syncCopies`.
 
+### گام ۱۴.۷۴۱: `sources:index-citations` و نوع `cite`
+- **ثابت:** `PrintedPage::CITATION = 'cite'`. `PrintedPage::linked()` و `LinkCoverage` آن را کنار می‌گذارند.
+- **فرمان:** `IndexCitationsCommand`. برای هر صفحۀ متن‌دار، `BibliographyLinks::inProse` روی متن بی‌نشانه (`PrintedPage::withoutMarks`، با نگاشت جای هر حرف) اجرا می‌شود.
+  - تکه‌هایی که `internal` و `url` دارند، با نشانی `…/sources/{code}/{volume}/page/{page}`، به شناسۀ `source_pages` برگردانده می‌شوند.
+  - ردیف با `ordinal = null`، `offset` در متن اصلی، `span` و `method = cite` ذخیره می‌شود.
+  - جایی که پیوند دیگری از همان صفحه در همان `offset` هست، و ارجاع صفحه به خودش، کنار می‌رود.
+  - ارجاع ردشده (`rejected_at`) در اجرای دوباره بازساخته نمی‌شود.
+- **نما:** `source-pages/show.blade.php` با `<x-source.mentions id="cited">`، `SourceMentions::paginate($sourcePage, 20, 'cited', 'cited')` و `data-page-cited`.
+
 ### گام ۱۴.۷۴۲: گوهرشاد 1778/5
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).

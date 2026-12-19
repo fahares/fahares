@@ -3,7 +3,7 @@
 @php
     use App\Support\Num;
     $source = $printed->source;
-    $sourceName = $source->short_name ?: $source->title;
+    $sourceName = $source->shown_name;
     $volumeNumber = $printed->volume->volume_number;
     $pageUrl = fn (?array $p) => $p ? route('source-pages.show', [$source->code, $p['volume'], $p['page']]) : null;
     $pageLabel = fn (array $p) => Num::digits(($p['volume'] !== $volumeNumber ? __('ج') . " {$p['volume']}، " : '') . __($printed->unit()) . ' ' . $p['page']);
@@ -14,7 +14,7 @@
     $snippet = mb_substr(preg_replace('/\s+/u', ' ', \App\Support\PageMarks::strip(collect($printed->blocks)->pluck('text')->implode(' '))), 0, 150);
 @endphp
 
-@section('title', __(':title، :place | فهارس', ['title' => $source->title, 'place' => $printed->placeLabel()]))
+@section('title', __(':title، :place | فهارس', ['title' => $source->shown_title, 'place' => $printed->placeLabel()]))
 @section('meta_description', $sourceName . '، ' . $printed->placeLabel() . ($snippet !== '' ? ': ' . $snippet : ''))
 {{-- every entry's text has its own page; this one is for reading on, not for the index --}}
 @section('robots', 'noindex, follow')
@@ -46,7 +46,7 @@
         <span class="text-ink font-semibold">{{ Num::digits(__($printed->unit()) . ' ' . $printed->page) }}</span>
     </nav>
 
-    <h1 class="sr-only">{{ $source->title }}، {{ $printed->placeLabel() }}</h1>
+    <h1 class="sr-only">{{ $source->shown_title }}، {{ $printed->placeLabel() }}</h1>
 
     <div>
         <x-source.cite-quote :cite="\App\Support\SourceReference::forPage($printed)->inText()" within=".book-sheet" class="min-w-0">
@@ -146,7 +146,7 @@
             <article @class(['book-sheet mx-auto', $width, 'book-sheet--columns' => $printed->columns() > 1, 'book-sheet--columns-3' => $printed->columns() > 2, 'book-sheet--odd' => $odd]) data-printed-page>
                 <header class="book-sheet__head">
                     <span @class(['book-sheet__folio', 'order-last' => $odd])>{{ Num::digits($printed->page) }}</span>
-                    <span class="book-sheet__title">{{ $source->title }}</span>
+                    <span class="book-sheet__title">{{ $source->shown_title }}</span>
                     <span @class(['book-sheet__volume', 'order-first' => $odd])>{{ Num::digits(__('ج') . ' ' . $volumeNumber) }}</span>
                 </header>
 
@@ -248,6 +248,15 @@
             </nav>
         </div>
         </x-source.cite-quote>
+        {{-- where the sources' texts cite this page: a citation read in another source's page, a reference of this source
+             to its own page (step 14.741, SourceMentions) --}}
+        @php($citedPage = \App\Models\SourcePage::where('source_volume_id', $printed->volume->id)->where('page', $printed->page)->first())
+        @if($citedPage)
+            @php([$pageMentions, $pageMentionsPages] = \App\Support\SourceMentions::paginate($citedPage, 20, 'cited', 'cited'))
+            <x-source.mentions id="cited" :mentions="$pageMentions" :paginator="$pageMentionsPages" title="{{ __('ارجاع منابع به این صفحه') }}"
+                class="{{ $width }} mx-auto mt-8" data-page-cited
+                note="{{ __('این ارجاع‌ها را ماشین از متن صفحه‌های منابع خوانده است، و ممکن است خطا داشته باشند.') }}" />
+        @endif
         {{-- where readers linked a piece of another source's text to this page (step 14.693) --}}
         <x-source.reader-links :record="$printed->volume" :page="$printed->page" class="{{ $width }} mx-auto mt-8" />
     </div>
