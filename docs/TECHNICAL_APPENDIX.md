@@ -19374,3 +19374,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
 - درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
+
+### گام ۱۴.۷۴۴: نسخۀ بی‌شماره بی برچسب
+
+- `manuscripts/show.blade.php`: برچسب «شمارۀ نسخه» در سرصفحه و ردیف «شمارۀ نسخه:» کارت QR درون `@if($manuscript->shelfmark)`؛ بی آن فقط `__('بی‌شماره')` چاپ می‌شود. «شمارۀ» نشانی پیشین (`$former['shelfmark']`) هم فقط کنار شماره می‌آید.
+- `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
+- `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
+- کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
