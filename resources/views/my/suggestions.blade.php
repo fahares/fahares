@@ -66,7 +66,7 @@
                 ! empty($s->payload['clear']) => __(\App\Suggestions\SuggestionRegistry::CLEAR_LABEL),
                 $relationDef && $s->suggested_value === $relationDef['label'] => __($relationDef['label']),
                 $isBool => __($s->suggested_label),
-                default => $s->suggested_label,
+                default => $s->shownValue($s->suggested_label),
             };
         @endphp
         <article class="bg-surface p-5 sm:p-6 rounded-sm border border-line shadow-sm space-y-3 text-xs sm:text-sm">
@@ -87,7 +87,7 @@
             <div class="p-3 rounded-sm bg-paper text-ink whitespace-pre-line break-words">{{ \App\Support\Bidi::isolateCodes(\Illuminate\Support\Str::limit($suggested, 600)) }}</div>
 
             @if($s->applied_value !== null && trim($s->applied_value) !== trim($s->suggested_value))
-                <p class="text-ink/80"><span class="font-bold text-muted">{{ __('مقدار ثبت‌شده:') }}</span> {{ $isBool ? __($s->display_value) : $s->display_value }}</p>
+                <p class="text-ink/80"><span class="font-bold text-muted">{{ __('مقدار ثبت‌شده:') }}</span> {{ $isBool ? __($s->display_value) : $s->shownValue($s->display_value) }}</p>
             @endif
             @if($s->status === 'approved' && $s->changedItsLanguageAlone())
                 <p class="text-ink/80" data-own-language>{{ __('این اصلاح در صفحه‌های عربی سایت دیده می‌شود.') }}</p>

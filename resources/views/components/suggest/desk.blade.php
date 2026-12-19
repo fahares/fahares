@@ -121,7 +121,7 @@
         'noteFields' => array_map(fn ($label) => __($label), \App\Suggestions\NoteTypes::FIELDS),
         'maxFiles' => \App\Suggestions\NoteTypes::MAX_FILES,
         // The current number, shown beside the «moved or renumbered» suggestion
-        'shelfmark' => $type === 'manuscript' ? $record->shelfmark : null,
+        'shelfmark' => $type === 'manuscript' ? \App\Support\ShownShelfmark::text($record->shelfmark, $record->library, $record->city) : null,
         // A source's volumes with their catalogers, for «the cataloger is someone else» (step 14.58)
         // ...and their parts, «p{id}» (step 14.689)
         'volumes' => $type === 'source' ? array_merge(\App\Suggestions\VolumeCatalogers::volumes($record, true), \App\Suggestions\VolumeCatalogers::parts($record, true)) : [],

@@ -27,8 +27,11 @@
                     <p class="text-xs text-muted"><a href="{{ route('contributions.index') }}" class="hover:text-cinnabar">{{ __(config('contributions.title')) }}</a></p>
                     <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed break-words">{{ $researcher['name'] }}</h1>
                     <p class="text-xs sm:text-sm text-muted">
-                        {{ __(':count اصلاح تأییدشده در :records رکورد', ['count' => Num::num($researcher['count']), 'records' => Num::num($researcher['records'])]) }}
-                        @if($researcher['first']) · {{ __('نخستین اصلاح:') }} {{ LocalDate::format(\Illuminate\Support\Carbon::parse($researcher['first']), 'long') }}@endif
+                        @if($researcher['count']){{ __(':count اصلاح تأییدشده در :records رکورد', ['count' => Num::num($researcher['count']), 'records' => Num::num($researcher['records'])]) }}@endif
+                        {{-- the notes and corrections of the sources' text (step 14.753) --}}
+                        @if($researcher['notes'])@if($researcher['count']) · @endif<span data-researcher-notes>{{ trans_choice(':count تعلیق بر متن منابع', $researcher['notes'], ['count' => Num::num($researcher['notes'])]) }}</span>@endif
+                        @if($researcher['corrections'])@if($researcher['count'] || $researcher['notes']) · @endif<span data-researcher-corrections>{{ trans_choice(':count اصلاح متن منبع', $researcher['corrections'], ['count' => Num::num($researcher['corrections'])]) }}</span>@endif
+                        @if($researcher['first']) · {{ __('نخستین مشارکت:') }} {{ LocalDate::format(\Illuminate\Support\Carbon::parse($researcher['first']), 'long') }}@endif
                     </p>
                 </div>
             </div>
@@ -36,13 +39,13 @@
             <div>
                 <h1 class="font-naskh text-2xl sm:text-3xl font-bold text-ink leading-relaxed">{{ __(config('contributions.title')) }}</h1>
                 <p class="mt-1 text-xs sm:text-sm text-muted leading-6">
-                    {{ __('اصلاحاتی که پژوهشگران در داده‌های فهارس پیشنهاد کرده‌اند و داوران پس از بررسی پذیرفته‌اند، تازه‌ترین در بالا.') }}
+                    {{ __('اصلاحاتی که پژوهشگران در داده‌های فهارس پیشنهاد کرده‌اند و داوران پس از بررسی پذیرفته‌اند، و تعلیق‌ها و اصلاح‌های خوانندگان بر متن منابع، تازه‌ترین در بالا.') }}
                     {{ __('نام هر پژوهشگر فقط با اجازۀ خود او آمده است. در صفحۀ هر نسخه، اثر، شخص، کتابخانه یا منبع می‌توانید با «مشارکت در این صفحه» در این کار سهیم شوید.') }}
                     <a href="{{ route('guide.contribute') }}" class="text-cinnabar hover:underline whitespace-nowrap">{{ __('راهنمای مشارکت') }} ←</a>
                 </p>
             </div>
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center m-0">
-                @foreach([['total', __('اصلاح تأییدشده')], ['contributors', __('مشارکت‌کننده')], ['records', __('رکورد اصلاح‌شده')], ['recent', __('در ۳۰ روز اخیر')]] as [$key, $label])
+                @foreach([['total', __('اصلاح و تعلیق')], ['contributors', __('مشارکت‌کننده')], ['records', __('رکورد اصلاح‌شده')], ['recent', __('در ۳۰ روز اخیر')]] as [$key, $label])
                     <div class="p-3 rounded-sm bg-paper border border-line">
                         <dd class="m-0 text-xl font-bold text-cinnabar tabular-nums">{{ Num::num($stats[$key]) }}</dd>
                         <dt class="text-[11px] text-muted">{{ $label }}</dt>
@@ -66,7 +69,7 @@
                         <a href="{{ route('contributors.show', $r['user']) }}" class="group grid justify-items-center content-start gap-1.5 text-center">
                             <x-ui.avatar :user="$r['user']" :name="$r['name']" size="2xl" class="!w-20 !h-20 sm:!w-28 sm:!h-28 !text-3xl sm:!text-4xl ring-1 ring-line group-hover:ring-2 group-hover:ring-cinnabar transition" />
                             <span class="text-xs sm:text-sm font-bold text-ink leading-snug group-hover:text-cinnabar transition break-words">{{ $r['name'] }}</span>
-                            <span class="text-[11px] text-muted tabular-nums">{{ trans_choice(':count اصلاح', $r['count'], ['count' => Num::num($r['count'])]) }}</span>
+                            <span class="text-[11px] text-muted tabular-nums">{{ trans_choice(':count مشارکت', $r['count'], ['count' => Num::num($r['count'])]) }}</span>
                         </a>
                     </li>
                 @endforeach
@@ -103,6 +106,7 @@
                 @foreach(\App\Suggestions\Contributions::KINDS as $kind => $label)
                     <option value="{{ $kind }}" @selected($filters['kind'] === $kind)>{{ __($label) }}</option>
                 @endforeach
+                <option value="{{ \App\Suggestions\TextContributions::KIND }}" @selected($filters['kind'] === \App\Suggestions\TextContributions::KIND)>{{ __(\App\Suggestions\TextContributions::KIND_LABEL) }}</option>
             </select>
         </label>
         <label class="space-y-1">
@@ -127,13 +131,17 @@
     <div class="space-y-3">
         @forelse($items as $item)
             @php
-                $s = $item['suggestion'];
+                $s = $item['suggestion'] ?? null;
                 $c = $item['contributor'];
                 $thisMonth = LocalDate::format($item['date'], 'MMMM y');
             @endphp
             @if($thisMonth !== $month)
                 @php $month = $thisMonth; @endphp
                 <h2 class="rubric text-base pt-2">{{ $month }}</h2>
+            @endif
+            @if(isset($item['entry']))
+                @include('contributions.text-item')
+                @continue
             @endif
             <article class="bg-surface p-4 sm:p-5 rounded-sm border border-line space-y-2.5 text-xs sm:text-sm" data-contribution="{{ $s->id }}">
                 <div class="flex flex-wrap items-center justify-between gap-2">

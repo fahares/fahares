@@ -150,7 +150,7 @@
                                         <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" onclick="event.stopPropagation()">{{ $ms->work?->shown_title ?? __('نسخۀ بی‌عنوان') }}</a>
                                     </td>
                                     <td class="py-2.5 px-3">{{ $ms->work?->effective_author?->tr('name') ?? $ms->work?->effective_author_name ?? '—' }}</td>
-                                    <td class="py-2.5 px-3 font-semibold">@if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else {{ __('بی‌شماره') }} @endif</td>
+                                    <td class="py-2.5 px-3 font-semibold">@if($ms->shelfmark)<span dir="ltr">{{ $ms->shownShelfmark() }}</span><x-series-mark :manuscript="$ms" />@else {{ __('بی‌شماره') }} @endif</td>
                                     <td class="py-2.5 px-3">
                                         @if($ms->scribe_name)
                                             {{ $ms->scribe_label }}

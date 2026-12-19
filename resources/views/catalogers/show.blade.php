@@ -258,7 +258,7 @@
                                     <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted mt-0.5">
                                         <span>{{ __('از :author', ['author' => $m->work?->effective_author?->name ?? __('ناشناخته')]) }}</span>
                                         <span class="text-ink" title="{{ $m->libraryRecord?->display_name }}">{{ $m->libraryRecord?->short_name ?? \App\Support\Vocab::term($m->library) }}</span>
-                                        @if($m->shelfmark)<span>{{ __('شمارۀ') }} <span dir="ltr">{{ Num::digits($m->shelfmark) }}</span></span>@endif
+                                        @if($m->shelfmark)<span>{{ __('شمارۀ') }} <span dir="ltr">{{ $m->shownShelfmark() }}</span></span>@endif
                                         @if($place)<span>{{ $place->cardLabel($m) }}</span>@endif
                                     </div>
                                 </div>

@@ -15,10 +15,11 @@
     $searches = (int) $totals->searches;
     $answered = (int) $totals->answered;
     $pct = fn ($part, $whole) => $whole ? Fa::digits(round(100 * $part / $whole)) . '٪' : '—';
-    $tabLabels = ['works' => 'آثار', 'manuscripts' => 'نسخه‌ها', 'authors' => 'پدیدآوران', 'scribes' => 'کاتبان', 'sources' => 'منابع', 'people' => 'اشخاص (زبانۀ پیشین)'];
+    $tabLabels = ['works' => 'آثار', 'manuscripts' => 'نسخه‌ها', 'authors' => 'پدیدآوران', 'scribes' => 'کاتبان', 'sources' => 'منابع', 'people' => 'اشخاص (زبانۀ پیشین)', 'insights' => 'جدول بینش‌ها'];
     $scopeLabels = ['titles' => 'فقط عنوان', 'titles_names' => 'عنوان و نام', 'all' => 'همۀ اطلاعات'];
     $maxDay = max(1, ...array_column($daily, 'n'));
-    $searchUrl = fn ($row) => route('search', ['q' => $row->query, 'type' => $row->type]);
+    // an export of an insights table (backlog item 204) has the table's key as its query: the way is to the page
+    $searchUrl = fn ($row) => $row->type === 'insights' ? route('insights') : route('search', ['q' => $row->query, 'type' => $row->type]);
     $tiles = [
         ['جست‌وجو', Fa::num($searches), Fa::num((int) $totals->queries) . ' عبارت متفاوت'],
         ['بی‌نتیجه', $pct((int) $totals->empty, $searches), Fa::num((int) $totals->empty) . ' جست‌وجو'],

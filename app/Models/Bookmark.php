@@ -116,7 +116,7 @@ class Bookmark extends Model
         return match (true) {
             $record instanceof Manuscript => [
                 'title' => $record->work?->primary_title ?? 'نسخۀ خطی',
-                'sub' => implode('، ', array_filter([$record->libraryRecord?->name ?? (is_string($record->library) ? $record->library : null), $record->shelfmark ? Fa::digits('ش ' . $record->shelfmark) : null, $record->city])),
+                'sub' => implode('، ', array_filter([$record->libraryRecord?->name ?? (is_string($record->library) ? $record->library : null), $record->shelfmark ? Fa::digits('ش ' . \App\Support\ShownShelfmark::text($record->shelfmark, $record->library, $record->city)) : null, $record->city])),
                 'url' => route('manuscripts.show', $record),
             ],
             $record instanceof Work => [

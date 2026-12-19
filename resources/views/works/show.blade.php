@@ -181,7 +181,7 @@
                     <a href="{{ route('manuscripts.show', $earliest) }}" class="block mt-3 pt-3 border-t border-line text-xs text-start group">
                         <span class="block text-muted">{{ __('کهن‌ترین نسخۀ تاریخ‌دار') }}</span>
                         <span class="block font-bold text-ink group-hover:text-cinnabar transition" title="{{ $earliest->libraryRecord?->display_name }}">
-                            {{ $earliest->libraryRecord?->short_name ?? \App\Support\Vocab::term($earliest->library) ?? __('کتابخانۀ نامشخص') }}@if($earliest->shelfmark)، <span dir="ltr">{{ Num::digits($earliest->shelfmark) }}</span>@endif
+                            {{ $earliest->libraryRecord?->short_name ?? \App\Support\Vocab::term($earliest->library) ?? __('کتابخانۀ نامشخص') }}@if($earliest->shelfmark)، <span dir="ltr">{{ $earliest->shownShelfmark() }}</span>@endif
                         </span>
                         <span class="block text-muted">{{ Num::digits($earliest->copy_date_raw ?: $earliest->copy_date_hijri_year . ' ' . __('ق')) }}</span>
                     </a>
@@ -249,7 +249,7 @@
                     </details>
                 @endif
                 @if($secondHandCards->isNotEmpty())
-                    {{-- Fankha's own card folded under the others (backlog item 147) --}}
+                    {{-- Fankha's own card after the others (backlog item 147) --}}
                     <x-source.secondary>
                         @foreach($secondHandCards as $entry)
                             <x-source.page-card :entry="$entry" :record="$work" />
@@ -558,7 +558,7 @@
                                     @if($ms->is_facsimile)<span class="block text-[11px] text-amber-800 dark:text-amber-300">{{ __('مادر:') }} {{ $ms->original_note ? Num::digits($ms->original_note) : __('نامعلوم') }}</span>@endif
                                 </td>
                                 <td class="py-2.5 px-3 font-semibold">
-                                    @if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else {{ __('بی‌شماره') }} @endif
+                                    @if($ms->shelfmark)<span dir="ltr">{{ $ms->shownShelfmark() }}</span><x-series-mark :manuscript="$ms" />@else {{ __('بی‌شماره') }} @endif
                                     @if($ms->is_addendum_entry)
                                         <span class="block text-[10px] font-semibold text-muted" title="{{ __('معرفی‌شده در بخش استدراک، ج :volume ص :page', ['volume' => $ms->fankhaEntry?->volume_number, 'page' => $ms->fankhaEntry?->page_start]) }}">{{ __('استدراک') }}</span>
                                     @endif
@@ -595,7 +595,7 @@
                                         <span aria-hidden="true">↲</span>
                                         <span class="px-1.5 rounded-sm border border-line text-[10px] font-semibold">{{ $isPhoto ? __('عکسی') : __('احتمالاً همان نسخه') }}</span>
                                         <a href="{{ route('manuscripts.show', $child) }}" class="font-semibold text-ink hover:text-cinnabar">{{ $child->libraryRecord?->short_name ?? \App\Support\Vocab::term($child->library) ?? __('نامشخص') }}@if($child->city)، {{ \App\Support\Vocab::term($child->city) }}@endif</a>
-                                        · {{ __('شمارۀ') }} @if($child->shelfmark)<span dir="ltr">{{ Num::digits($child->shelfmark) }}</span>@else — @endif
+                                        · {{ __('شمارۀ') }} @if($child->shelfmark)<span dir="ltr">{{ $child->shownShelfmark() }}</span>@else — @endif
                                         @if($child->catalog_citation) · {{ Num::digits(trim($child->catalog_citation, '[] ')) }}@endif
                                         @if($link['note'])<span class="block text-[11px]">{{ $link['note'] }}</span>@endif
                                     </td>
