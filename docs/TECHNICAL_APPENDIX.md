@@ -19323,12 +19323,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - اگر این تکه ۹ واژه یا بیشتر داشته باشد نثر است، و محک می‌گذرد.
   - وگرنه واژه‌هایش، جز واژه‌های نام ارجاع‌شده و واژه‌های بی‌نشان («بن»، «ابو»، «شیخ»، …)، دست‌کم یکی‌شان باید در عنوان مدخل باشد. پیوندی که محک را نگذراند `see:start:other-subject` یا `see:other-subject` می‌شود.
 - **دامنه:** محک برای `see:start` و برای `see` با نام سه‌واژه‌ای یا کوتاه‌تر اجرا می‌شود.
-### گام ۱۴.۷۳۳: `see` با `min_words` و `subject_check`
-- **`min_words`:** کمترین شمار واژۀ نام (پیش‌فرض ۲) است. ریحانه ۱.
-- **`subject_check`:** پیش‌فرضش برای پیکربندی آرایه‌ای روشن است و برای پیکربندی رشته‌ای (مشار) خاموش. ریحانه خاموش.
-- **بهنجارسازی:** پیش از `ItemMatcher::norm`، «آل» جدا به «خاندان» برگردانده می‌شود تا حرف تعریف شمرده نشود.
-- **فهرست واژه‌های بی‌نشان:** واژه‌های حوالۀ ریحانه («در باب کنی»، «ذیلا»، «شرح حالش») به فهرست `subjectAgrees()` افزوده شد.
-
 ### گام ۱۴.۷۳۱: ادغام دو نسخۀ تکراری با شناسه
 
 - اسکریپت tinker یک‌باره (نه فرمان): `RecordMerger::mergeManuscript($source, $target, $fields)` درون `ReviewedLock::asReviewer` و تراکنش، و `AuditLog` «merge» به همان شکل `merge-shelfmark-twins` (`old_values` = `source_id` و نتیجۀ ادغام، `new_values.corpus_fix` = «step 14.731 Fankha twin copies (user decision)»، با `why` و `fields`). گزینه‌ها: `48346→48307` با `range_from: target`؛ `148637→148636` با `folios: target`، `incipit_text: source`، `explicit_text: target`، `metadata: target`؛ `148638→148636` با `folios`، `range_from` و `incipit_text: target` و `metadata: both`.
@@ -19339,3 +19333,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اسکریپت:** `../fahares-sources/mail-corrections/step14_732_asefi_merge.php` (خروجی اجرا: `step14_732_run.txt` کنار آن). از حساب کاربر ۲، `PersonMerger::merge($removed, $kept, 2)` با پیش‌فرض‌های پنل برای `16451, 51779, 11007, 45286, 61479, 44231 → 14605`. پیش‌فرض‌ها: نام چاپی روی نسخه‌های تک‌کاتبه نام رکورد ماندگار می‌شود و نام برداشته‌شده نام دیگر. سپس `Admin\StructureController::apply($r, 'manuscript', 61859)` با `relation=move_to_work`، `target=57331` و دلیل در `suggested_value` (پیشنهاد مستقیم ۳۰۲۲). `STEP_DRY=1` برمی‌گرداند.
 - **پشتیبان کامل:** با `ssh fahares-server` از کانتینر `ywghcqimp5628ge4tygusi8q`، `mariadb-dump --single-transaction --quick` بی دادۀ `cache`، `sessions` و `jobs`، در `~/backups/before_step14_732_asefi_20261219_1319.sql.gz`. حجم ۵۱۲٬۶۷۴٬۲۵۵ بایت، `gzip -t` درست، سرخط `Database: default`، خط پایانی «Dump completed»، md5 `1ccfb37d5dcd340005d59dcbd3b40e66`. روی میزبان می‌ماند.
 - **اجرا:** `prod-run --wait mail-triage`، پشت `link-page-refs ayan` جلسۀ دیگر. اجرای آزمایشی و سپس واقعی، هر دو با کد خروج ۰. لاگ‌های merge ۲۸۸۳۵۰ تا ۲۸۸۳۵۵. `scribed_from`/`scribed_to` رکورد ماندگار در جدول تازه نشد (همان رفتار ادغام پنل). نمایه آن را از نسخه‌ها می‌سازد.
+### گام ۱۴.۷۳۳: `see` با `min_words` و `subject_check`
+- **`min_words`:** کمترین شمار واژۀ نام (پیش‌فرض ۲) است. ریحانه ۱.
+- **`subject_check`:** پیش‌فرضش برای پیکربندی آرایه‌ای روشن است و برای پیکربندی رشته‌ای (مشار) خاموش. ریحانه خاموش.
+- **بهنجارسازی:** پیش از `ItemMatcher::norm`، «آل» جدا به «خاندان» برگردانده می‌شود تا حرف تعریف شمرده نشود.
+- **فهرست واژه‌های بی‌نشان:** واژه‌های حوالۀ ریحانه («در باب کنی»، «ذیلا»، «شرح حالش») به فهرست `subjectAgrees()` افزوده شد.
