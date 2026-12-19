@@ -19429,6 +19429,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سقف و آمار:** `min(MEMBER_LIMIT|GUEST_LIMIT, ExportQuota::remaining())`، و `ExportQuota::take` به شمار ردیف‌ها. در صفر، `ExportQuota::refuse`. `SearchLog` با `kind=export`، `type=insights`، `scope=insights`، `query` کلید جدول، `filters` دامنه و `results_count` شمار ردیف‌های جدول، فقط برای `SearchLog::isCountable`. در `admin/search_stats` برچسب `insights` «جدول بینش‌ها» است و پیوندش به `/insights` می‌رود.
 - **قالب:** `insights/data-table` پیوندها را درون `summary` دارد (`data-insights-export`). `insightsCsv()`، دکمۀ آن، `data-v` خانه‌ها و `$csvSuffix` در `insights/index` برداشته شدند.
 - **آزمون:** `InsightsExportTest` (پیوندها با فیلتر صفحه؛ CSV با BOM، سرستون‌ها و عددهای دامنه؛ xlsx راست‌به‌چپ با عدد؛ ثبت در `search_logs` و سهمیه؛ جدول ناشناخته ۴۰۴). `InsightsMoreFiguresTest` پیوند خروجی را به‌جای `data-file` می‌سنجد.
+
 ### گام ۱۴.۷۵۳: تعلیق و اصلاح متن در «اصلاحات و تعلیقات»
 
 - **`App\Suggestions\TextContributions`:** `notes()` (یادداشت با `public_status = published` و دست‌کم یک `NoteLink` با `quote`) و `corrections()` (`TextCorrection` با وضع `applied` یا `published`)؛ `credited()` همان قاعدۀ `credit_name` پیشنهادها؛ `dateColumn()` تاریخ فهرست (`COALESCE(published_at, updated_at)` و `COALESCE(reviewed_at, updated_at)`)؛ `noteItems()`/`correctionItems()` سطر صفحه با `place()` (نام کوتاه منبع در زبان صفحه، جلد و صفحه یا جای مدخل، و `lang` منبع برای `@datalang`). پیوند تعلیق `#note-{id}` دارد که `text-anchor.js` همان را باز می‌کند.
