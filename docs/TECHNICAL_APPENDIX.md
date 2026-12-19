@@ -19315,3 +19315,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`heading = previous_line`:** سرعنوان، آخرین سطر حرف‌دار پیش از سطر ارجاع است.
 - **برش سرعنوان:** در «/» و «[» هم بریده می‌شود.
 - **پیکربندی:** `config/page_links.php`، `catalogue-b6b3ae39f183`، کتابخانۀ «شیخ علی حیدر» در مشهد.
+
+### گام ۱۴.۷۳۱: ادغام دو نسخۀ تکراری با شناسه
+
+- اسکریپت tinker یک‌باره (نه فرمان): `RecordMerger::mergeManuscript($source, $target, $fields)` درون `ReviewedLock::asReviewer` و تراکنش، و `AuditLog` «merge» به همان شکل `merge-shelfmark-twins` (`old_values` = `source_id` و نتیجۀ ادغام، `new_values.corpus_fix` = «step 14.731 Fankha twin copies (user decision)»، با `why` و `fields`). گزینه‌ها: `48346→48307` با `range_from: target`؛ `148637→148636` با `folios: target`، `incipit_text: source`، `explicit_text: target`، `metadata: target`؛ `148638→148636` با `folios`، `range_from` و `incipit_text: target` و `metadata: both`.
+- `DerivedData::syncCopies` پس از ادغام اجرا نشد: سطرها را از متن فنخای نسخۀ ماندگار دوباره می‌خواند و «lines_raw» گرفته‌شده از رکورد برداشته‌شده را پاک می‌کرد.
