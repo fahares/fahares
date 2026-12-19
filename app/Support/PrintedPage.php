@@ -29,6 +29,9 @@ class PrintedPage
     /** A copy's scribe named in its lines, indexed for the person's mentions as the author lines are (step 14.711) */
     public const SCRIBE_LINE = 'scribe-line';
 
+    /** A citation of another source's page that the page reads in its text, indexed for that page's mentions (step 14.741) */
+    public const CITATION = 'cite';
+
     /**
      * @param  Collection<int, SourceItem>  $items  the entries on the page, in their order
      * @param  list<array{item: ?SourceItem, text: string, continued: bool, marks?: list<array{at: int, length: int, url: string, kind: string, title: string}>}>  $blocks
@@ -121,7 +124,7 @@ class PrintedPage
     {
         $spans = SourceMentions::hasSpans();
         // an author line's link is the index of a mark the page makes itself (step 14.698), not drawn again
-        $links = DB::table('source_page_links')->where('source_page_id', $pageId)->whereNull('rejected_at')->whereNotIn('kind', [self::AUTHOR_LINE, self::SCRIBE_LINE])
+        $links = DB::table('source_page_links')->where('source_page_id', $pageId)->whereNull('rejected_at')->whereNotIn('kind', [self::AUTHOR_LINE, self::SCRIBE_LINE, self::CITATION])
             ->get(['ordinal', 'kind', 'target_type', 'target_id', ...($spans ? ['offset', 'span'] : [])]);
         if ($links->isEmpty()) {
             return $text;
