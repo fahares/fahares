@@ -19315,6 +19315,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`heading = previous_line`:** سرعنوان، آخرین سطر حرف‌دار پیش از سطر ارجاع است.
 - **برش سرعنوان:** در «/» و «[» هم بریده می‌شود.
 - **پیکربندی:** `config/page_links.php`، `catalogue-b6b3ae39f183`، کتابخانۀ «شیخ علی حیدر» در مشهد.
+
 ### گام ۱۴.۷۳۰: `see` با `prefix_words` و `subjectAgrees()`
 - **پیکربندی:** `references.see` اکنون رشته یا آرایۀ `{pattern, prefix_words}` است.
 - **آغاز عنوان:** با `prefix_words`، عنوان‌های بهنجار منبع مرتب نگه داشته می‌شوند. اگر نام برابر عنوانی نباشد، با جست‌وجوی دودویی (`firstFrom()`) عنوان‌هایی یافته می‌شوند که با «نام + فاصله» آغاز می‌شوند. روش‌ها `see:start` و `see:start:several` هستند، و `see:short` برای نام تک‌واژه‌ای.
