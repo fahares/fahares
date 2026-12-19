@@ -5,7 +5,22 @@
 @php
     $items = \App\Suggestions\TextContributions::forEntry($entry, $text);
     $lang = $entry->source?->language;
+    // Fahares' marks on this entry from the record's adopted corrections (step 14.762)
+    $marks = \App\Models\TextMark::with(['suggestion', 'entry'])->where('source_entry_id', $entry->id)->orderBy('id')->get();
 @endphp
+@if($marks->isNotEmpty())
+    <div class="mt-2 space-y-2" data-text-marks>
+        @foreach($marks as $mark)
+            <div class="p-3 rounded-sm bg-gold/10 border border-gold/40 text-xs leading-loose break-words space-y-1" data-text-mark="{{ $mark->kind }}">
+                @if($mark->kind === \App\Models\TextMark::CORRECTED)
+                    <div class="text-muted"><span class="font-naskh"@datalang($lang)>«{{ $mark->quote }}»</span></div>
+                @endif
+                <p class="m-0 text-ink">{{ $mark->sentence() }}</p>
+                <div class="text-[11px] text-muted">{{ __('به پیشنهاد :name', ['name' => $mark->creditName()]) }}</div>
+            </div>
+        @endforeach
+    </div>
+@endif
 @if($items)
     <div class="mt-2 space-y-2" data-reader-notes>
         <div class="text-xs font-bold text-muted">{{ __('تعلیق و اصلاح خوانندگان بر این متن') }}</div>
