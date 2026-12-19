@@ -19518,6 +19518,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **قلاب‌ها:** `Admin\SuggestionController::approve` پس از تأیید فیلد `sync` می‌کند؛ `Admin\AuditLogController` در برگرداندن تأیید، پیشنهاد برگشته و پیشنهادِ تنزل‌یافته‌ای را که دوباره منتخب شده `sync` می‌کند.
 - **نمایش:** `x-text-notes` حاشیه‌ها را در فهرست یادداشت‌های عمومی با شناسۀ `f{id}`، نام «فهارس»، نشان «ف» و جملۀ «به پیشنهاد [نام]» می‌گذارد؛ `x-source.reader-notes` زیر متن مأخذ هر مدخل `data-text-marks` را نشان می‌دهد. حاشیه در آمار مشارکت‌ها شمرده نمی‌شود.
 - **فرمان:** `text-marks:sync [--write] [--suggestion=ID]`؛ بی `--write` برای هر مدخل هر پیشنهاد حالت را چاپ می‌کند. روی `fahares_prod` (۲۸ آذر ۱۴۰۵): ۳۴ پیشنهاد منتخب در این فیلدها، و در مدخل‌ها ۲۰ «اصلاح»، ۷ «افزوده»، ۴ بی‌حاشیه (متن مقدار تازه را دارد) و ۴۳ بی‌متن.
+- **اجرا در پروداکشن (۲۸ آذر ۱۴۰۵، با تأیید کاربر، از `prod-run`):** پیش از اجرا وضع `text_marks` (خالی) و `notes.triage` (۳۵ تعلیق، هیچ‌کدام خوانده‌نشده) در `fahares-sources/backups/step13/step14.762-before-text-marks-notes.json` برداشته شد. `text-marks:sync --write` برای ۴۴ پیشنهاد منتخب ۲۴ حاشیۀ «اصلاح» و ۹ «افزوده» ساخت؛ `fahares:reviewed-drift` تغییری نیافت. سپس `notes:triage --queue-existing --write` ۳۰ تعلیق منتشرشده را در صف ساعتی گذاشت.
 - **آزمون:** `tests/Feature/TextMarksTest` (سه آزمون: سه حالت و نام‌ها، تأیید و اصلاح بعدی و برگرداندن با نمایش در صفحۀ منبع و نسخه، و فرمان).
 
 ### گام ۱۴.۷۶۳: `NoteOutcomes`
