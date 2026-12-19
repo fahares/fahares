@@ -19634,14 +19634,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **قاعدۀ سنا:** اکنون برای `تهران|شورا` هم برقرار است، یعنی «سنا…» در `series` به `تهران|مجلسسنا` می‌رود.
 - **سنجش روی رونوشت:** `sources:link-page-refs dena --dry-run`: `no-library` از ۱۴٬۲۰۳ به ۲۷۴ رسید، و پیوندها از ۲۲۵٬۷۴۲ به ۲۳۷٬۳۲۸. روش‌ها: `exact+page` ۱۸۳٬۳۵۴، `exact+title` ۲۵٬۹۱۹، `base+page+title` ۱۷٬۳۴۰، `base+title` ۱۰٬۷۱۵ و `base+title:no-number` ۳۹۷.
 
-### گام ۱۴.۷۷۶: `TieItemsByTitleCommand::ownNameIn`، `authorLine` و `authorSpan`
-- **`ownNameIn($person, $line)`:** نخستین واژۀ نام پس از ویرگول («میرزا، سید، ملا، شیخ، حاج، اقا، امیر» کنار)، با یکسانی حرف‌ها و بی‌اعراب، اما با «ال». این واژه باید واژه‌ای از سطر باشد (همچنین «ال…»، «ل…» یا «لل…») که «بن»، «ابن»، «بنت» یا «عبد» پیش از آن نیست. اگر چنین واژه‌ای در سطر نبود، نام پنج‌حرفی یا بلندتر بی‌فاصله‌ها پذیرفته می‌شود. `ItemMatcher::norm` به کار نرفت، چون «اللّٰه» را به «ل ه» می‌برد.
-- **`authorLine($text)`:** سطر دوم، یا سطری با «المؤلف:» در سطرهای ۲ تا ۵.
-- **`authorSpan`:** این شکل‌ها هم خوانده می‌شوند: سطر «نام (تاریخ)» بی «ل»، پیشوند «- »، «المؤلف:» و «تأليف». نام در « ص »، «صاحب»، «نزيل»، «الشهير»، «المعروف» و «المتخلص» بریده می‌شود.
-- **پاک کردن:** پس از ساختن گره‌ها، ردیف‌های `title_author_tie` این منبع با `status=unverified` که `legacy_id`شان در گره‌های این اجرا نیست پاک می‌شوند.
-- **سنجش روی رونوشت:** `sources:tie-items-by-title kalam-turath`: «358 tied, 10 kept, 250 author lines». `idah`: «281 tied, 32 kept, 190 author lines». `sources:link-coverage idah kalam-turath`: items ۶۰/۱۱۴۴ و ۱۳/۴۸۹.
-- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
-
 ### گام ۱۴.۷۷۳: `no_hedged`، فیلدهای درجه در پیشنهاد، پارسر v2.11.0
 
 - **نمایه:** `Manuscript::toSearchableArray` با `copy_hedged`، `place_hedged`، `hedged_scribe_ids` (ردیف‌های کاتب با درجه، و `scribe_id` با `scribe_certainty`) و `hedged_author_ids`؛ `Work` با `era_hedged` (درجۀ تاریخ تألیف، از کل برای جزء؛ وگرنه `death_certainty` مؤلف) و `hedged_author_ids`. `Certainty::isHedged()` (محتمل یا مشکوک؛ «certain» بازبین تردید نیست). `withPivot` کاتبان و مؤلفان `certainty` را هم دارد. این فیلدها در `filterableAttributes` آمدند.
@@ -19652,3 +19644,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پیکره (`fahares-corpus`، شاخۀ `certainty-step14_773`):** `scripts/certainty_words.json` (همان جدول `Certainty::WORDS`) و `scripts/certainty.py` (`level()`، `add_levels()`). `fankha_parser_v2.py` 2.11.0: `HEDGE_LEAD` واژۀ چسبیده به رقم یا «قرن» را می‌گیرد؛ `split_name_hedge()` «؟» و «(؟)» پایان نام کاتب را در نام نگه می‌دارد (در `join_scribe` هم همین)؛ `parse_work` در پایان `add_levels` را اجرا می‌کند (`certainty`، `autograph_certainty`، `by_author_certainty`). `fankha_v2_copy_scribes_export.py` واژه را در `hedge` و `certainty` می‌فرستد، نه در `note`. آزمون: `tests/test_certainty.py` (۴ آزمون). سنجش روی همۀ ۳۴ جلد در برابر 2.10.0 بر همان متن: ۲۸۸ نسخه تغییر کرد، شامل ۱۵۳ تاریخ با واژۀ چسبیده و ۱۳۵ نام کاتب که «؟» در آن ماند. درجه‌ها: تاریخ ۲٬۵۴۵ محتمل و ۱۷۶ مشکوک، کاتب ۳۸۴ و ۴۱، محل ۲۴۰ و ۲۲. کامیت `1273dbd` در شاخۀ `certainty-step14_773` پیکره، که push نشده و در main ادغام نشده است.
 - **آزمون:** `SearchNoHedgedTest` (۳ آزمون) و `CertaintySuggestionTest` (۲ آزمون).
 
+
+### گام ۱۴.۷۷۶: `TieItemsByTitleCommand::ownNameIn`، `authorLine` و `authorSpan`
+- **`ownNameIn($person, $line)`:** نخستین واژۀ نام پس از ویرگول («میرزا، سید، ملا، شیخ، حاج، اقا، امیر» کنار)، با یکسانی حرف‌ها و بی‌اعراب، اما با «ال». این واژه باید واژه‌ای از سطر باشد (همچنین «ال…»، «ل…» یا «لل…») که «بن»، «ابن»، «بنت» یا «عبد» پیش از آن نیست. اگر چنین واژه‌ای در سطر نبود، نام پنج‌حرفی یا بلندتر بی‌فاصله‌ها پذیرفته می‌شود. `ItemMatcher::norm` به کار نرفت، چون «اللّٰه» را به «ل ه» می‌برد.
+- **`authorLine($text)`:** سطر دوم، یا سطری با «المؤلف:» در سطرهای ۲ تا ۵.
+- **`authorSpan`:** این شکل‌ها هم خوانده می‌شوند: سطر «نام (تاریخ)» بی «ل»، پیشوند «- »، «المؤلف:» و «تأليف». نام در « ص »، «صاحب»، «نزيل»، «الشهير»، «المعروف» و «المتخلص» بریده می‌شود.
+- **پاک کردن:** پس از ساختن گره‌ها، ردیف‌های `title_author_tie` این منبع با `status=unverified` که `legacy_id`شان در گره‌های این اجرا نیست پاک می‌شوند.
+- **سنجش روی رونوشت:** `sources:tie-items-by-title kalam-turath`: «358 tied, 10 kept, 250 author lines». `idah`: «281 tied, 32 kept, 190 author lines». `sources:link-coverage idah kalam-turath`: items ۶۰/۱۱۴۴ و ۱۳/۴۸۹.
