@@ -19410,6 +19410,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `components/source/secondary.blade.php`: `<details>`/`<summary>` و `x-effect` حالت پیشنهاد جای خود را به `<div class="space-y-3" data-secondary-sources>` با برچسب «مأخذ دست دوم» دادند؛ prop `open` برداشته شد.
 - `manuscripts/show.blade.php`: `:open` گام ۱۴.۴۹۸ (نسخۀ تنها از فهرست وب) برداشته شد.
 - `CatalogReferencesTest`: بخش فنخا `div` است و `<details … data-secondary-sources` در صفحه نیست. `SourcePagesTest`: توضیح به‌روز شد.
+
 ### گام ۱۴.۷۵۱: شماره‌های دوگانۀ گلپایگانی (مورد ۱۹۷)
 
 - **`App\Support\Bidi::pair`:** مقداری به شکل «عدد-عدد» (هر بخش با رقم آغاز می‌شود و فاصله یا خط تیره ندارد: «6824/4-35/4»، «980ض-6/70»، «1050/2 - 6/140») را `RLI (LRI a PDI) sep (LRI b PDI) PDI` می‌کند. پس بخش نخست در هر جهتی سمت راست است، حتی درون `<span dir="ltr">`. مقدار دیگر («1-7865/ 53/75»، «1: 7670/10-52»، «Ar 1-7») دست نمی‌خورد. اگر مقدار یک بار جدا شده باشد، دوباره جدا نمی‌شود.
