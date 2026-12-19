@@ -19397,3 +19397,5 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آمار:** ستون `page_views.country` (`char(2)`، nullable، بی نمایه؛ migration `2026_12_19_500001`). خط بافر beacon فیلد دهمی دارد و خط ۹فیلدی پیشین بی کشور بار می‌شود. `dayRows` دستۀ `_country` را با `''` برای نامعلوم می‌سازد. `VisitStatsController::countryViews` نام فارسی را با `Locale::getDisplayRegion('-XX', 'fa')` (intl) می‌دهد: ۱۵ کشور نخست، «کشورهای دیگر» و «نامعلوم». سهم‌ها از همۀ بازدیدهاست.
 - **حدس زبان:** `LocaleGuess::country()` اکنون `GeoCountry::of` را می‌خواند. پس نوار پیشنهاد زبان برای مرورگری که هیچ زبان سایت را نمی‌خواهد، بی Cloudflare هم کار می‌کند.
 - **مجوز:** DB-IP Lite زیر CC BY 4.0 است. انتساب «IP Geolocation by DB-IP» با پیوند در کارت کشور پنل آمده است.
+### گام ۱۴.۷۴۶: برچسب `is_autograph`
+- کلید `__('اصل نسخه (دستخط مؤلف)')` در `manuscripts/show.blade.php` و برچسب‌های `ManuscriptCreator::FLAGS` و `SuggestionRegistry::FLAG_LABELS` به کلید موجود `نسخۀ اصل (دستخط مؤلف)` (همان صفحۀ اثر) برگشت. برچسب‌ها فقط نشان داده می‌شوند و جایی ذخیره یا مقایسه نمی‌شوند.
