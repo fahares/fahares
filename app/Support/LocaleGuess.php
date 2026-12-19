@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
  * Which language a visitor is likely to want (docs/plans/i18n-arabic.md, section 4.3; step 14.641). The address
  * always rules: a page under /ar is Arabic whatever the browser says. Then comes what the visitor chose (the «locale»
  * cookie, set by the language switch and by the suggestion bar, kept a year), then a guess: the first of the site's
- * languages the browser asks for (Accept-Language), and only if it names none, the country. A guess moves no one off a
+ * languages the browser asks for (Accept-Language), and only if it names none, the country (GeoCountry). A guess moves no one off a
  * page they asked for: it sends a visitor on from the home page alone, and elsewhere it shows a bar that offers the
  * other language. Crawlers are never guessed for: they send no Accept-Language and see the page of the address.
  */
@@ -40,13 +40,13 @@ final class LocaleGuess
     }
 
     /**
-     * The language of the visitor's country, known only while Cloudflare proxies the site (its CF-IPCountry header,
-     * taken when CloudflareClientIp found the request to come from Cloudflare). It only ever shows the bar.
+     * The language of the visitor's country: Cloudflare's CF-IPCountry header while it proxies the site, else the
+     * host's shared IP-to-country database (GeoCountry, step 14.748). It only ever shows the bar.
      */
     public static function country(Request $request): ?string
     {
-        $country = strtoupper((string) $request->headers->get('CF-IPCountry'));
-        if ($country === '' || ! $request->attributes->get('via_cloudflare')) {
+        $country = GeoCountry::of($request);
+        if ($country === null) {
             return null;
         }
         foreach (Locales::publicCodes() as $code) {

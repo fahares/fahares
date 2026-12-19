@@ -12,14 +12,24 @@ use Illuminate\Support\Facades\DB;
  * and the names its citations are written with that no citation form reads yet. Run it on the local production copy
  * before and after linking a source (docs/SOURCE_PROTOCOL.md, step 5). Writes storage/app/coverage/summary.tsv and a
  * {code}.tsv of names per source; changes nothing in the database.
+ *
+ * Stage 5 (step 14.743): a run compares each source with the summary it replaces, and lists a counter of what is linked
+ * that fell by more than DROP_SHARE (a citation form changed, a link command dropped its rows); the summary replaced is
+ * kept as summary-{date}.tsv. With --fail-on-drop such a fall makes the run fail, for scripts/dev/coverage-watch.
  */
 class LinkCoverageCommand extends Command
 {
+    /** The counters of what is linked that a later run is held to, and how much of one may fall unnoticed. */
+    public const WATCHED = ['cites', 'text', 'viewer', 'url', 'marked_work', 'marked_copy', 'marked_person', 'items_linked', 'stored_links'];
+
+    public const DROP_SHARE = 0.02;
+
     protected $signature = 'sources:link-coverage
         {source?* : Codes of the sources whose page texts are measured; all sources with page texts when none}
         {--sample=100 : Pages rendered per source to count the lines of its entries the page marks (0 skips it)}
         {--max-pages= : Read at most this many pages per source, a fixed random sample}
-        {--top=15 : Unread names shown per source}';
+        {--top=15 : Unread names shown per source}
+        {--fail-on-drop : Exit with failure when a source\'s coverage fell since the last run (the monthly watch, stage 5)}';
 
     protected $description = 'Measure how much of the sources\' page texts is linked, and list the citation names no form reads';
 
@@ -62,10 +72,59 @@ class LinkCoverageCommand extends Command
             foreach ($rows as $r) {
                 $out[] = implode("\t", array_map(fn ($v) => str_replace(["\t", "\n"], ' ', (string) $v), $r));
             }
-            file_put_contents($codes ? "{$dir}/summary-" . implode('-', $codes) . '.tsv' : "{$dir}/summary.tsv", implode("\n", $out) . "\n");
+            $file = $codes ? "{$dir}/summary-" . implode('-', $codes) . '.tsv' : "{$dir}/summary.tsv";
+            $drops = is_file($file) ? self::drops(self::read($file), $rows) : [];
+            if (is_file($file)) {
+                copy($file, preg_replace('/\.tsv$/', '', $file) . '-' . date('Y-m-d', filemtime($file)) . '.tsv');
+            }
+            file_put_contents($file, implode("\n", $out) . "\n");
+            foreach ($drops as [$code, $counter, $was, $now]) {
+                $this->warn(sprintf('DROP %s %s: %d → %d', $code, $counter, $was, $now));
+            }
+            if ($drops && $this->option('fail-on-drop')) {
+                $this->error(count($drops) . ' counters fell since the last run');
+
+                return self::FAILURE;
+            }
         }
         $this->info("Written to {$dir}");
 
         return self::SUCCESS;
+    }
+
+    /** A summary file's rows by source code. */
+    private static function read(string $file): array
+    {
+        $lines = array_values(array_filter(explode("\n", (string) file_get_contents($file))));
+        $head = explode("\t", array_shift($lines) ?? '');
+        $rows = [];
+        foreach ($lines as $line) {
+            $row = array_combine($head, array_pad(explode("\t", $line), count($head), ''));
+            $rows[$row['code'] ?? ''] = $row;
+        }
+
+        return $rows;
+    }
+
+    /**
+     * The watched counters of the new rows that fell below the old by more than DROP_SHARE (and by 5 at least): a source
+     * measured on a sample of pages (--max-pages) moves a little between runs.
+     *
+     * @return list<array{0: string, 1: string, 2: int, 3: int}>
+     */
+    public static function drops(array $old, array $rows): array
+    {
+        $drops = [];
+        foreach ($rows as $row) {
+            foreach (self::WATCHED as $counter) {
+                $was = (int) ($old[$row['code']][$counter] ?? 0);
+                $now = (int) ($row[$counter] ?? 0);
+                if ($was - $now >= 5 && $now < $was * (1 - self::DROP_SHARE)) {
+                    $drops[] = [$row['code'], $counter, $was, $now];
+                }
+            }
+        }
+
+        return $drops;
     }
 }

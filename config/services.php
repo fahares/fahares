@@ -42,6 +42,12 @@ return [
         'mt_limit' => (int) env('MT_TRANSLATE_LIMIT', 200),
     ],
 
+    // The host's shared IP-to-country database (step 14.748, App\Support\GeoCountry), mounted read-only at /geoip;
+    // without the file the visitor's country is simply not known
+    'geoip' => [
+        'database' => env('GEOIP_DATABASE', '/geoip/dbip-country-lite.mmdb'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

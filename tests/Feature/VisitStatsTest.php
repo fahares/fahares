@@ -6,6 +6,7 @@ use App\Auth\Permissions;
 use App\Models\Library;
 use App\Models\User;
 use App\Models\Work;
+use App\Support\GeoCountry;
 use App\Support\PageViews;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -29,6 +30,7 @@ class VisitStatsTest extends TestCase
 
     protected function tearDown(): void
     {
+        GeoCountry::fake(null);
         File::deleteDirectory($this->buffer);
         parent::tearDown();
     }
@@ -359,5 +361,50 @@ class VisitStatsTest extends TestCase
 
         DB::table('page_views')->insert([$row('ar')]);
         $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()->assertSee('زبان صفحه')->assertSee('العربية');
+    }
+
+    public function test_the_visitors_country_is_noted_from_the_address_and_the_address_is_not(): void
+    {
+        GeoCountry::fake(fn (string $ip) => ['5.1.2.3' => 'IQ', '203.0.113.47' => 'IR'][$ip] ?? null);
+        $library = $this->library();
+        $page = route('libraries.show', $library);
+
+        $this->visit($page)->assertOk();
+        $this->visit($page, [], '5.1.2.3')->assertOk();
+        $this->visit($page, [], '198.51.100.9')->assertOk();
+        // through Cloudflare its own header is taken; a request straight to the host cannot forge it
+        $this->visit($page, ['CF-Connecting-IP' => '5.1.2.3', 'CF-IPCountry' => 'SA'], '173.245.48.10')->assertOk();
+        $this->visit($page, ['CF-Connecting-IP' => '5.1.2.3', 'CF-IPCountry' => 'SA'])->assertOk();
+        $this->assertSame(5, PageViews::flush(true));
+
+        $this->assertSame(['IR', 'IQ', null, 'SA', 'IR'], DB::table('page_views')->orderBy('id')->pluck('country')->all());
+        $this->assertSame(['' => 1, 'IQ' => 1, 'IR' => 2, 'SA' => 1], collect(PageViews::dayRows(PageViews::today()))->where('type', '_country')->pluck('views', 'ref')->sortKeys()->all());
+        $this->assertFalse(collect(DB::table('page_views')->first())->contains(fn ($value) => is_string($value) && str_contains($value, '5.1.2.3')));
+
+        // a line written before the country was added loads with none
+        file_put_contents($this->buffer . '/views-200001010000.jsonl', json_encode([PageViews::today(), 'library', (string) $library->id, 'abc', null, false, false, 'nonce-nine', 'fa']) . "\n");
+        $this->assertSame(1, PageViews::flush(true));
+        $this->assertNull(DB::table('page_views')->orderByDesc('id')->value('country'));
+    }
+
+    public function test_without_the_database_the_country_is_unknown(): void
+    {
+        config(['services.geoip.database' => '/nonexistent/geoip-' . uniqid() . '.mmdb']);
+        $this->assertNull(GeoCountry::ofIp('5.1.2.3'));
+        $this->assertFalse(GeoCountry::available());
+        $this->visit(route('libraries.show', $this->library()))->assertOk();
+        $this->assertSame(1, PageViews::flush(true));
+        $this->assertNull(DB::table('page_views')->value('country'));
+    }
+
+    public function test_the_panel_names_the_countries_in_persian(): void
+    {
+        $today = PageViews::today();
+        $row = fn ($country) => ['day' => $today, 'type' => 'page', 'ref' => 'home', 'visitor' => 'a', 'referrer' => null, 'is_mobile' => false, 'is_member' => false, 'locale' => 'fa', 'country' => $country];
+        DB::table('page_views')->insert([$row('IR'), $row('IR'), $row('IQ'), $row(null)]);
+        $admin = User::create(['name' => 'مدیر کشور', 'email' => 'visit-country@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+
+        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
+            ->assertSee('کشور بازدیدکننده')->assertSeeInOrder(['ایران', 'عراق', 'نامعلوم'])->assertSee('IP Geolocation by DB-IP');
     }
 }
