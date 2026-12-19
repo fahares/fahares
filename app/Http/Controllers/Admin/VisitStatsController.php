@@ -13,6 +13,7 @@ use App\Models\Source;
 use App\Models\Subject;
 use App\Models\Work;
 use App\Support\Fa;
+use App\Support\GeoCountry;
 use App\Support\PageViews;
 use App\Support\Referrers;
 use Illuminate\Http\Request;
@@ -54,7 +55,7 @@ class VisitStatsController extends Controller
         }
         $today = now(PageViews::TIMEZONE)->startOfDay();
         $since = $today->copy()->subDays($days - 1);
-        $rows = PageViews::rows($since->toDateString(), [PageViews::SITE, '_device', '_member', '_locale', '_referrer', PageViews::LANDING]);
+        $rows = PageViews::rows($since->toDateString(), [PageViews::SITE, '_device', '_member', '_locale', '_country', '_referrer', PageViews::LANDING]);
 
         $site = $rows->where('type', PageViews::SITE)->keyBy('day');
         // Every day of the period, so a quiet day shows as a gap rather than disappearing
@@ -126,6 +127,9 @@ class VisitStatsController extends Controller
             ],
             // Views by language, only when more than one language has views in the period (step 14.641)
             'locales' => $this->localeViews($sum('_locale')),
+            // Views by the visitor's country (step 14.748)
+            'countries' => $this->countryViews($sum('_country')),
+            'geoipVersion' => GeoCountry::available() ? (GeoCountry::version() ?? '') : null,
             'sources' => $sources,
             'sites' => array_slice($sites, 0, 15, true),
             'landing' => $landing->values(),
@@ -146,6 +150,27 @@ class VisitStatsController extends Controller
         foreach ($byCode->sortDesc() as $code => $n) {
             $name = config("locales.supported.$code.name", $code);
             $named[$name] = ($named[$name] ?? 0) + $n;
+        }
+
+        return $named;
+    }
+
+    /** Persian name of country => views, the first 15, then «دیگر» and «نامعلوم» (no country known) */
+    private function countryViews(Collection $byCode): array
+    {
+        $byCode = $byCode->filter();
+        $unknown = (int) ($byCode[''] ?? 0);
+        $known = $byCode->except([''])->sortDesc();
+        $named = [];
+        foreach ($known->take(15) as $code => $n) {
+            $name = \Locale::getDisplayRegion('-' . $code, 'fa');
+            $named[$name !== '' && $name !== $code ? $name : $code] = $n;
+        }
+        if ($rest = (int) $known->slice(15)->sum()) {
+            $named['کشورهای دیگر'] = $rest;
+        }
+        if ($unknown) {
+            $named['نامعلوم'] = $unknown;
         }
 
         return $named;
