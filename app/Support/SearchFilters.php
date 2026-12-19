@@ -30,9 +30,12 @@ class SearchFilters
     public const PARAMS = [
         // «estimates» is no filter of its own: with it the century also takes the works of no date whose estimated
         // composition may lie in it, and the order by composition falls back on the estimate (step 14.197)
-        'works' => ['author_id', 'subject_id', 'language_id', 'century', 'work_form', 'source_id', 'has_autograph', 'estimates'],
+        // «no_hedged» is no filter of its own either (backlog item 18, step 14.773): with it the other filters leave out what
+        // the cataloguer gave with doubt, each in its own field: the date for the century and years, the attribution
+        // for the scribe and the author, the place for the place of copying
+        'works' => ['author_id', 'subject_id', 'language_id', 'century', 'work_form', 'source_id', 'has_autograph', 'estimates', 'no_hedged'],
         'manuscripts' => ['work_id', 'scribe_id', 'author_id', 'library_id', 'city', 'subject_id', 'language_id', 'century', 'year_from', 'year_to', 'script_id',
-            'copy_city', 'facsimile', 'folios_from', 'folios_to', 'flags', 'note_types', 'source_volume_id'],
+            'copy_city', 'facsimile', 'folios_from', 'folios_to', 'flags', 'note_types', 'source_volume_id', 'no_hedged'],
         // The people in two tabs (step 14.154): the century is of the death of an author, of the copies of a scribe
         // «estimates» on the authors' tab: the century also takes those of no known century last seen alive in it (step 14.198)
         // «death_century» is no field of the form: the century of the death alone (century_hijri), which the chart
@@ -203,7 +206,7 @@ class SearchFilters
             'life_kind' => is_string($value) && isset(\App\Models\PersonPeriod::KINDS[$value]) ? $value : null,
             'work_form' => isset(self::WORK_FORMS[$value]) ? $value : null,
             'facsimile' => in_array($value, ['0', '1'], true) ? $value : null,
-            'has_autograph', 'estimates' => $value === '1' ? '1' : null,
+            'has_autograph', 'estimates', 'no_hedged' => $value === '1' ? '1' : null,
             'role' => isset(self::ROLES[$value]) ? $value : null,
             'flags' => array_values(array_unique(array_intersect(array_filter((array) $value, 'is_string'), array_keys(self::FLAGS)))) ?: null,
             // The copies that have a note of every chosen type (step 14.269)
@@ -270,19 +273,20 @@ class SearchFilters
     {
         $quote = fn ($v) => '"' . addslashes((string) $v) . '"';
         $parts = [self::tabEngine($this->type)];
+        $plain = (bool) $this->get('no_hedged');
 
         foreach ($this->values as $param => $value) {
             $parts[] = match ($param) {
                 'work_id' => "work_id = {$value}",
-                'scribe_id' => "scribe_ids = {$value}",
-                'author_id' => "author_ids = {$value}",
+                'scribe_id' => "scribe_ids = {$value}" . ($plain ? " AND NOT hedged_scribe_ids = {$value}" : ''),
+                'author_id' => "author_ids = {$value}" . ($plain ? " AND NOT hedged_author_ids = {$value}" : ''),
                 'subject_id' => 'subjects IN [' . $this->subjectFamily()->map(fn ($s) => $quote($s->name))->implode(', ') . ']',
                 'language_id' => 'languages = ' . $quote($this->language->name),
                 'library_id' => count($value) === 1 ? "library_id = {$value[0]}" : 'library_id IN [' . implode(', ', $value) . ']',
                 'city' => 'city = ' . $quote($value),
                 'script_id' => 'scripts = ' . $quote($this->script->name),
                 'copy_city' => $this->type === 'scribes' ? 'copy_cities = ' . $quote($value) : (($places = collect(CopyPlaces::variants($value))->map(fn ($p) => $quote(TextNormalizer::normalize($p)))->unique()->implode(', ')) !== ''
-                    ? "copy_place IN [{$places}]" : 'id = 0'),
+                    ? "copy_place IN [{$places}]" . ($plain ? ' AND place_hedged != true' : '') : 'id = 0'),
                 'facsimile' => 'is_facsimile = ' . ($value === '1' ? 'true' : 'false'),
                 'folios_from' => "folios >= {$value}",
                 'folios_to' => "folios <= {$value}",
@@ -311,7 +315,8 @@ class SearchFilters
             [$from, $to] = $range;
             // A copy's whole date within the years (Manuscript::copyBounds); a work's «era»
             [$start, $end] = $this->type === 'works' ? ['era_year', 'era_year'] : ['copy_from', 'copy_to'];
-            $part = implode(' AND ', array_filter([$from !== null ? "{$start} >= {$from}" : null, $to !== null ? "{$end} <= {$to}" : null]));
+            $part = implode(' AND ', array_filter([$from !== null ? "{$start} >= {$from}" : null, $to !== null ? "{$end} <= {$to}" : null,
+                $plain ? ($this->type === 'works' ? 'era_hedged != true' : 'copy_hedged != true') : null]));
             if ($this->type === 'works' && $this->get('estimates')) {
                 // ...or, having no era, an estimated composition that reaches into the years
                 $estimated = implode(' AND ', array_filter([$to !== null ? "era_estimate_from <= {$to}" : null, $from !== null ? "era_estimate_to >= {$from}" : null]));
@@ -345,6 +350,8 @@ class SearchFilters
             'scribes' => $query->where('is_scribe', true),
             default => null,
         };
+        // Without what the cataloguer gave with doubt (no_hedged): a level of doubt, not none or a reviewer's «certain»
+        $plain = fn ($q, $column) => $this->get('no_hedged') ? $q->where(fn ($q) => $q->whereNull($column)->orWhereNotIn($column, [\App\Support\Certainty::PROBABLE, \App\Support\Certainty::DOUBTFUL])) : $q;
         foreach ($this->values as $param => $value) {
             match ($param) {
                 // Subqueries on the link tables, not whereHas: the database runs them as one semi-join instead of
@@ -353,8 +360,8 @@ class SearchFilters
                 // ...and the treatises that read the scribe, the hand or a provenance note from their «مجموعه», as their
                 // search documents do (CollectionIndex, step 14.329)
                 'scribe_id' => $query->whereIn('manuscripts.id', \App\Support\CollectionIndex::with('scribe', $value,
-                    DB::table('manuscript_people')->where('role', ManuscriptPerson::SCRIBE)->where('person_id', $value)->select('manuscript_id'))),
-                'author_id' => $query->whereIn($this->workKey(), DB::table('work_people')->where('role', WorkPerson::AUTHOR)->where('person_id', $value)->select('work_id')),
+                    $plain(DB::table('manuscript_people')->where('role', ManuscriptPerson::SCRIBE)->where('person_id', $value), 'certainty')->select('manuscript_id'))),
+                'author_id' => $query->whereIn($this->workKey(), $plain(DB::table('work_people')->where('role', WorkPerson::AUTHOR)->where('person_id', $value), 'certainty')->select('work_id')),
                 'subject_id' => $query->whereIn($this->workKey(), DB::table('subject_work')->whereIn('subject_id', $this->subjectFamily()->pluck('id'))->select('work_id')),
                 'language_id' => $query->whereIn($this->workKey(), DB::table('language_work')->where('language_id', $value)->select('work_id')),
                 'library_id' => $query->whereIn('manuscripts.library_id', $value),
@@ -362,7 +369,7 @@ class SearchFilters
                 'script_id' => $query->whereIn('manuscripts.id', \App\Support\CollectionIndex::with('script', $value, DB::table('manuscript_script')->where('script_id', $value)->select('manuscript_id'))),
                 'copy_city' => $this->type === 'scribes'
                     ? $scribesOf(fn ($copies) => $copies->whereIn('manuscripts.copy_place', CopyPlaces::variants($value)))
-                    : $query->whereIn('copy_place', CopyPlaces::variants($value)),
+                    : $plain($query->whereIn('copy_place', CopyPlaces::variants($value)), 'manuscripts.copy_place_certainty'),
                 'facsimile' => $query->where('is_facsimile', $value === '1'),
                 'folios_from' => $query->where('folios', '>=', $value),
                 'folios_to' => $query->where('folios', '<=', $value),
@@ -408,9 +415,11 @@ class SearchFilters
                 $era = \App\Models\Person::ERA_YEAR_SQL;
                 // a part's year is the one it reads from its whole, as in the index (step 14.315)
                 $composed = DB::raw(\App\Support\WorkParts::compositionYearSql());
-                $query->where(fn ($q) => $q->where(fn ($q) => $between($q, $composed)->whereNotNull($composed))
+                // ...the composition's date, or the death, as the cataloguer gave it without doubt (no_hedged)
+                $composedSure = $this->get('no_hedged') ? DB::raw(\App\Support\WorkParts::compositionCertaintySql()) : null;
+                $query->where(fn ($q) => $q->where(fn ($q) => $plain($between($q, $composed)->whereNotNull($composed), $composedSure))
                     ->orWhere(fn ($q) => $q->whereNull($composed)
-                        ->whereIn('works.author_id', $between(DB::table('people')->whereRaw($era . ' IS NOT NULL'), DB::raw($era))->select('id')))
+                        ->whereIn('works.author_id', $plain($between(DB::table('people')->whereRaw($era . ' IS NOT NULL'), DB::raw($era)), 'people.death_certainty')->select('id')))
                     // ...or, having no era, an estimated composition that reaches into the years (as in the index)
                     ->when($estimates, fn ($q) => $q->orWhere(fn ($q) => $q->whereNull($composed)
                         ->where(fn ($q) => $q->whereNull('works.author_id')->orWhereNotIn('works.author_id', DB::table('people')->whereRaw($era . ' IS NOT NULL')->select('id')))
@@ -419,6 +428,7 @@ class SearchFilters
                             ->when($from !== null, fn ($e) => $e->where('date_estimates.year_to', '>=', $from))))));
             } else {
                 \App\Models\Manuscript::whereCopiedWithin($query, $from, $to);
+                $plain($query, 'manuscripts.copy_date_certainty');
             }
         }
 
@@ -451,6 +461,7 @@ class SearchFilters
                 'volume' => __('جلد :n', ['n' => $fa($value)]),
                 'has_autograph' => __('دارای دستخط مؤلف'),
                 'estimates' => __($this->type === 'authors' ? 'با سدۀ فعالیت (تخمینی)' : 'با تاریخ‌های تخمینی تألیف'),
+                'no_hedged' => __('آنچه فهرست‌نگار با تردید آورده در نتایج نیاید'),
                 // «فهرست مرعشی ج ۳»; a book in one volume, by its title alone
                 'source_volume_id' => $this->sourceVolume->source->volumes_count === 1
                     ? __('در فهرست: :name', ['name' => $this->sourceVolume->source->shown_name])

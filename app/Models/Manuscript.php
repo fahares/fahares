@@ -286,7 +286,9 @@ class Manuscript extends Model
                     && DB::table('manuscripts')->where('library_id', $manuscript->library_id)->where('collection_key', $manuscript->collection_key)
                         ->where('copy_date_raw', $manuscript->copy_date_raw)->when($manuscript->exists, fn ($q) => $q->where('id', '<>', $manuscript->id))->exists();
                 $years = self::volumeYears($manuscript->library_id, $manuscript->collection_key, $manuscript->id);
-                $manuscript->forceFill(self::copyDateColumns($manuscript->copy_date_raw, $death, $floor, $shared, $years));
+                // a level given in the same save (a reviewer's choice; step 14.773) stands over the one the text says
+                $level = $manuscript->isDirty('copy_date_certainty') ? ['copy_date_certainty' => $manuscript->copy_date_certainty] : [];
+                $manuscript->forceFill(self::copyDateColumns($manuscript->copy_date_raw, $death, $floor, $shared, $years))->forceFill($level);
                 $manuscript->forceFill(self::rereadSortYear($manuscript->only(['copy_date_from', 'copy_date_to', 'copy_date_hedge_raw'])));
             }
             // A hedge word that opens the scribe's name is the scribe's certainty, not part of the name (item 18, step 14.766)
@@ -297,6 +299,11 @@ class Manuscript extends Model
                 }
             }
             // ...and the place keeps its text, with its hedge and certainty beside it
+            // ...and a level chosen alone (a suggestion, step 14.773) is the level of the scribe's row too, which his page shows
+            if ($manuscript->exists && $manuscript->isDirty('scribe_certainty') && ! $manuscript->isDirty('scribe_name') && $manuscript->scribe_id) {
+                DB::table('manuscript_people')->where('manuscript_id', $manuscript->id)->where('role', ManuscriptPerson::SCRIBE)
+                    ->where('person_id', $manuscript->scribe_id)->update(['certainty' => $manuscript->scribe_certainty]);
+            }
             if ($manuscript->isDirty('copy_place') && ! $manuscript->isDirty('copy_place_certainty')) {
                 $hedge = \App\Support\Certainty::placeHedge($manuscript->copy_place);
                 $manuscript->forceFill(['copy_place_hedge_raw' => $hedge, 'copy_place_certainty' => \App\Support\Certainty::of($hedge)]);
@@ -770,6 +777,14 @@ class Manuscript extends Model
             // The bounds of the copying date and the century it lies in, as the filters of the search read them
             // (whereCopiedWithin, step 14.114)
             ...$this->copyBounds(),
+            // What the cataloguer gave with doubt, for the search option that leaves it out (backlog item 18, step
+            // 14.773): the copy's date and place, its scribes and its work's authors named so
+            'copy_hedged' => \App\Support\Certainty::isHedged($this->copy_date_certainty),
+            'place_hedged' => \App\Support\Certainty::isHedged($this->copy_place_certainty),
+            'hedged_scribe_ids' => $this->scribes->filter(fn ($s) => \App\Support\Certainty::isHedged($s->pivot->certainty ?? null))->pluck('id')
+                ->when($this->scribe_id && \App\Support\Certainty::isHedged($this->scribe_certainty), fn ($ids) => $ids->push($this->scribe_id))
+                ->map(fn ($id) => (int) $id)->unique()->values()->all(),
+            'hedged_author_ids' => $this->work?->authors->filter(fn ($a) => \App\Support\Certainty::isHedged($a->pivot->certainty ?? null))->pluck('id')->map(fn ($id) => (int) $id)->values()->all() ?? [],
             'copy_place' => \App\Helpers\TextNormalizer::normalize($this->copy_place),
             'commissioned_by' => \App\Helpers\TextNormalizer::normalize($this->commissioned_by),
             'script_names' => $this->script_names,
@@ -1024,7 +1039,7 @@ class Manuscript extends Model
     {
         return $this->belongsToMany(Person::class, 'manuscript_people')
             ->withPivotValue('role', ManuscriptPerson::SCRIBE)
-            ->withPivot(['position', 'note'])
+            ->withPivot(['position', 'note', 'certainty'])
             ->orderByPivot('position');
     }
 
