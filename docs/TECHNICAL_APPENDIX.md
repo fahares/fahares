@@ -19519,3 +19519,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `x-text-notes` حاشیه‌ها را در فهرست یادداشت‌های عمومی با شناسۀ `f{id}`، نام «فهارس»، نشان «ف» و جملۀ «به پیشنهاد [نام]» می‌گذارد؛ `x-source.reader-notes` زیر متن مأخذ هر مدخل `data-text-marks` را نشان می‌دهد. حاشیه در آمار مشارکت‌ها شمرده نمی‌شود.
 - **فرمان:** `text-marks:sync [--write] [--suggestion=ID]`؛ بی `--write` برای هر مدخل هر پیشنهاد حالت را چاپ می‌کند. روی `fahares_prod` (۲۸ آذر ۱۴۰۵): ۳۴ پیشنهاد منتخب در این فیلدها، و در مدخل‌ها ۲۰ «اصلاح»، ۷ «افزوده»، ۴ بی‌حاشیه (متن مقدار تازه را دارد) و ۴۳ بی‌متن.
 - **آزمون:** `tests/Feature/TextMarksTest` (سه آزمون: سه حالت و نام‌ها، تأیید و اصلاح بعدی و برگرداندن با نمایش در صفحۀ منبع و نسخه، و فرمان).
+- **اجرا در تولید (هر کدام با تأیید کاربر):** پوشۀ `majlis-p2/v40` (۳۶۴ پرونده، ۲۸ مگابایت) با `tar | ssh` به `/app/storage/app/public/catalogs/majlis-p2/` رفت (۲۸ آذر، پیش از انتشار): فهرست نام و اندازه یکسان، مالک 1000:1000، و ص ۱۳، ۱۲۲ و ۳۷۶ از fahares.net با ۲۰۰ می‌آیند. پس از انتشار (batch581، کد روی تولید ۲۰:۴۰؛ کاربر اجرا را پیشاپیش تأیید کرد)، همه با `prod-run`:
+  - پشتیبان: ردیف #۴۳۸ `catalog_volumes` و `source_volumes`، ۳۰۹ ردیف `source_entries` و شمار `source_pages` (۰) با tinker، در `../fahares-sources/backups/step13/step14755_vol438_before.json.gz`.
+  - `catalogs:set-facsimiles`: خشک و اجرا «0 created, 1 updated, 285 unchanged».
+  - `sources:import-pages majlis-p2 /tmp/p755/v40-2.jsonl.gz --volume=40` (پرونده درون قفل بار شد، md5 `6c5fc519…` یکی): «364 pages saved».
+  - `sources:take-texts catalogue-af2952129bfd`: خشک و اجرا هر دو taken ۳۱۶، not found ۲۶، address changed ۹، moved ۳ (همان تمرین)؛ خشک دوم taken ۰.
+  - پس از آن: ج ۴۰ در تولید ۳۰۸ `entry_text`، ۲۶۶ `copy_text`، ۳۶۴ صفحۀ متن؛ صفحۀ متن ص ۱۲۲ و نسخۀ ۳۱۴۹۶۰ در fahares.net با ۲۰۰ و برگۀ `majlis-p2/v40/p0122.webp`. `/tmp` تولید پاک است؛ `fahares:reviewed-drift` پس از هر اجرا «Every reviewed correction still holds».
+- **برگۀ پیگیری:** ردیف ۴۳۸ `_bi-tasvir/results.tsv` اکنون `live` (۲۲۴ ارجاع در همان صفحه) و اکسل دوباره ساخته شد.
