@@ -13,6 +13,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Source extends Model
 {
+    use \App\Models\Concerns\HasTranslations;
+
+    /** Shown in the page's language (step 14.740): shown_title, title_translation, shown_name. */
+    public const TRANSLATABLE = ['title', 'short_name'];
+
     public const KIND_LIBRARY_CATALOGUE = 'library_catalogue';
 
     public const KIND_BIBLIOGRAPHY = 'bibliography';
@@ -71,6 +76,73 @@ class Source extends Model
                 $source->audience ??= self::UNION_CATALOGUE_AUDIENCE;
             }
         });
+    }
+
+    /**
+     * The title or short name in another language (step 14.740): the one written in the panel, or the draft of
+     * lang/<language>/sources.php by the source's code. Null when there is neither.
+     */
+    public function translationOf(string $field, ?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+        if ($locale === config('locales.default') || blank($this->getAttribute($field))) {
+            return null;
+        }
+
+        return $this->written($field, $locale) ?? self::drafts($locale)[$this->code][$field] ?? null;
+    }
+
+    /** What the page shows of a field while the panel holds nothing for it, for the panel's own list. */
+    public function draftOf(string $field, string $locale): ?string
+    {
+        return self::drafts($locale)[$this->code][$field]
+            ?? ($this->language === $locale ? \App\Support\ArabicSpelling::shown($this->getAttribute($field), $locale) : null);
+    }
+
+    /** @return array<string, array<string, string>> */
+    public static function drafts(string $locale): array
+    {
+        static $drafts = [];
+
+        return $drafts[$locale] ??= is_file($path = lang_path($locale . '/sources.php')) ? require $path : [];
+    }
+
+    /**
+     * The title as the page shows it (step 14.740). A title is a book's own name and is never replaced by a
+     * translation: only a source written in the page's language is shown in that language's letters («الذریعة» as
+     * «الذريعة» on an Arabic page). Addresses, citations to copy, exports and comparisons keep `title`.
+     */
+    public function getShownTitleAttribute(): string
+    {
+        $locale = app()->getLocale();
+        if ($locale === config('locales.default') || $this->language !== $locale) {
+            return (string) $this->title;
+        }
+
+        return $this->translationOf('title', $locale) ?? \App\Support\ArabicSpelling::shown($this->title, $locale);
+    }
+
+    /** The translation of the title of a source in another language, to show beside the title; null when none. */
+    public function getTitleTranslationAttribute(): ?string
+    {
+        $locale = app()->getLocale();
+
+        return $this->language === $locale ? null : $this->translationOf('title', $locale);
+    }
+
+    /**
+     * The name for a compact place: the short name, the site's own label for the book («فنخا», «مشار فارسی»), in the
+     * page's language, or the title as shown_title gives it.
+     */
+    public function getShownNameAttribute(): string
+    {
+        if (blank($this->short_name)) {
+            return $this->shown_title;
+        }
+        $locale = app()->getLocale();
+
+        return $this->translationOf('short_name', $locale)
+            ?? ($this->language === $locale ? \App\Support\ArabicSpelling::shown($this->short_name, $locale) : $this->short_name);
     }
 
     protected function casts(): array

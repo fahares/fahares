@@ -65,7 +65,7 @@ class SourceController extends Controller
             'toc' => $this->toc($source, $v),
             'read' => ($first = $pages[$v->id]->first_page ?? $items[$v->id]->first_page ?? null)
                 ? route('source-pages.show', [$source->code, $v->volume_number, $first]) : null,
-            'viewer' => $images && $v->facsimile_code ? ['catalog' => $v->facsimile_code, 'catalogName' => $source->short_name ?: $source->title,
+            'viewer' => $images && $v->facsimile_code ? ['catalog' => $v->facsimile_code, 'catalogName' => $source->shown_name,
                 'volume' => $v->volume_number, 'page' => (int) ($v->page_first ?: $first ?: 1)] : null,
         ]);
 

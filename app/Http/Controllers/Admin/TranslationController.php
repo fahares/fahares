@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Language;
 use App\Models\Library;
 use App\Models\Script;
+use App\Models\Source;
 use App\Models\Subject;
 use App\Support\Translations;
 use App\Support\Vocab;
@@ -14,22 +15,25 @@ use Illuminate\Http\Request;
 /**
  * The names of the vocabulary in the site's other languages (step 14.632, backlog item 138): one page for each kind
  * of record, a box for each language, and «ناقص» for what has neither a translation written here nor a draft in the
- * vocabulary file (lang/<language>/vocab.php).
+ * vocabulary file (lang/<language>/vocab.php). The sources' titles and short names are here too (step 14.740), with
+ * their drafts from lang/<language>/sources.php.
  */
 class TranslationController extends Controller
 {
-    /** key => [class, label, the column the list is ordered by] */
+    /** key => [class, label, the column the list is ordered by, the column the box searches (`name` when not given)] */
     public const KINDS = [
         'subjects' => [Subject::class, 'موضوع‌ها', 'works_count'],
         'languages' => [Language::class, 'زبان‌ها', 'works_count'],
         'scripts' => [Script::class, 'خط‌ها', 'manuscripts_count'],
         'libraries' => [Library::class, 'کتابخانه‌ها', 'manuscripts_count'],
+        'sources' => [Source::class, 'منابع', 'rank', 'title'],
     ];
 
     public function index(Request $request)
     {
         $kind = array_key_exists($request->query('kind'), self::KINDS) ? $request->query('kind') : 'subjects';
         [$class, , $order] = self::KINDS[$kind];
+        $searched = self::KINDS[$kind][3] ?? 'name';
         $locales = self::locales();
         $locale = in_array($request->query('locale'), $locales, true) ? $request->query('locale') : ($locales[0] ?? null);
         abort_unless($locale, 404);
@@ -37,7 +41,7 @@ class TranslationController extends Controller
         $search = trim((string) $request->query('q'));
 
         $records = $class::query()
-            ->when($search !== '', fn ($q) => \App\Support\TextSearch::where($q, 'name', $search))
+            ->when($search !== '', fn ($q) => \App\Support\TextSearch::where($q, $searched, $search))
             ->orderByDesc($order)->orderBy('id')->get();
         $written = Translations::of($class, $locale);
         $rows = $records->map(fn ($record) => [
@@ -45,7 +49,8 @@ class TranslationController extends Controller
             'fields' => collect($class::TRANSLATABLE)->filter(fn ($field) => filled($record->{$field}))->mapWithKeys(fn ($field) => [$field => [
                 'value' => $record->{$field},
                 'written' => $written[$record->id][$field] ?? null,
-                'draft' => Vocab::has($record->{$field}, $locale) ? Vocab::term($record->{$field}, $locale) : null,
+                'draft' => method_exists($record, 'draftOf') ? $record->draftOf($field, $locale)
+                    : (Vocab::has($record->{$field}, $locale) ? Vocab::term($record->{$field}, $locale) : null),
             ]])->all(),
         ]);
         $lacks = fn (array $row) => collect($row['fields'])->contains(fn ($f) => $f['written'] === null && $f['draft'] === null);

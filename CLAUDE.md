@@ -81,6 +81,11 @@ until it is whole.
   (`shown_clean_title`), which turns the «ک» and «ی» of an Arabic title into «ك» and «ي» (`App\Support\ArabicSpelling`)
   and leaves a Persian title, and the title of a work said to be in another language, as it is. Addresses, comparisons, index fields, exports and stored text keep
   `primary_title`.
+- A source's title is never replaced by a translation (step 14.740): print it as `$source->shown_title` (its own
+  letters; Arabic letters for a source written in Arabic) and, where the title is a heading, its translation under it
+  with `<x-source.translation :source="$source" />`. A compact place prints `$source->shown_name` (the short name in
+  the page's language). The Arabic drafts are in `lang/ar/sources.php` by the source's code; one written in the panel
+  stands above them. Citations to copy, exports, addresses and comparisons keep `title` and `short_name`.
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the

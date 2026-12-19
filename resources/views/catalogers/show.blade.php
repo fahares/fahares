@@ -185,13 +185,14 @@
                                 $source = $cat['source'];
                                 $first = $cat['volumes']->first();
                                 $numbers = $cat['labels'];
-                                $title = preg_replace('/\s*-\s*(?:جلد\s.*|[0-9۰-۹]+)$/u', '', $source->title);
+                                $title = preg_replace('/\s*-\s*(?:جلد\s.*|[0-9۰-۹]+)$/u', '', $source->shown_title);
                                 $years = $cat['volumes']->pluck('publication_year')->filter()->unique()->values();
                             @endphp
                             <li data-cataloger-catalogue>
                                 @if($cat['linked'])<a href="{{ route('sources.show', $source->code) }}" class="group grid gap-2 content-start">@else<div class="grid gap-2 content-start">@endif
                                     <x-source.cover :source="$source" :title="$title" class="w-full {{ $cat['linked'] ? 'group-hover:-translate-y-1 transition duration-300 motion-reduce:transition-none' : '' }}" />
                                     <span class="text-sm font-bold text-ink leading-6 {{ $cat['linked'] ? 'group-hover:text-cinnabar transition' : '' }}">{{ $title }}</span>
+                                    <x-source.translation :source="$source" class="text-xs leading-5" />
                                     <span class="text-[11px] text-muted leading-5">
                                         @if($first->library){{ $first->library->display_name }}@endif
                                         {{-- a book in one volume says none --}}
@@ -223,8 +224,9 @@
                             @foreach($references as $source)
                                 <li data-cataloger-reference>
                                     <a href="{{ route('sources.show', $source->code) }}" class="group grid gap-2 content-start">
-                                        <x-source.cover :source="$source" :title="$source->title" class="w-full group-hover:-translate-y-1 transition duration-300 motion-reduce:transition-none" />
-                                        <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $source->title }}</span>
+                                        <x-source.cover :source="$source" :title="$source->shown_title" class="w-full group-hover:-translate-y-1 transition duration-300 motion-reduce:transition-none" />
+                                        <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $source->shown_title }}</span>
+                                        <x-source.translation :source="$source" class="text-xs leading-5" />
                                         <span class="text-[11px] text-muted leading-5">
                                             {{ isset(\App\Models\Source::KIND_LABELS[$source->kind]) ? __(\App\Models\Source::KIND_LABELS[$source->kind]) : __('منبع') }}
                                             @if(($source->volumes_count ?? 1) > 1)· {{ Num::num($source->volumes_count) }} {{ __('جلد') }}@endif

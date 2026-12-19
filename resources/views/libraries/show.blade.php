@@ -87,11 +87,11 @@
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
                             @if($catalogue->isUnpublished() && $catalogue->editions->isNotEmpty())
                                 {{-- an unprinted catalogue comes after the printed one of the library (step 14.240) --}}
-                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>{{ __('فهرست چاپ‌نشده') }}</a>
+                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->shown_title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>{{ __('فهرست چاپ‌نشده') }}</a>
                                 </span>
                             @else
-                            <span><a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline">{{ $catalogue->title }}</a>
-                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->title) }}</a>@endforeach
+                            <span><a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline">{{ $catalogue->shown_title }}</a>
+                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->shown_title) }}</a>@endforeach
                             </span>
                             @endif
                         </li>
@@ -101,7 +101,7 @@
                         @php($volume = $part->sourceVolume)
                         <li class="flex gap-2.5 leading-relaxed" data-library-part>
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
-                            <span><a href="{{ route('sources.show', $volume->source->code) }}" class="text-cinnabar hover:underline">{{ $volume->source->title }}</a>@if($volume->volume_number)<span class="text-muted">، {{ __('جلد :volume', ['volume' => Num::num($volume->volume_number)]) }}</span>@endif
+                            <span><a href="{{ route('sources.show', $volume->source->code) }}" class="text-cinnabar hover:underline">{{ $volume->source->shown_title }}</a>@if($volume->volume_number)<span class="text-muted">، {{ __('جلد :volume', ['volume' => Num::num($volume->volume_number)]) }}</span>@endif
                                 <span class="text-muted">— {{ collect([__('بخش «:title»', ['title' => $part->title]), $part->page_first ? Num::digits($part->pages_text) : null,
                                     $part->catalogers->map->tr('name')->implode('، ') ?: null, $part->manuscripts_count ? trans_choice(':count نسخه', $part->manuscripts_count, ['count' => Num::num($part->manuscripts_count)]) : null])->filter()->implode('، ') }}</span>
                             </span>
