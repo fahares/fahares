@@ -66,6 +66,18 @@ class BibliographyLinks
     }
 
     /**
+     * The source a viewer page is of, for its kind and visibility (step 14.761): a page of a union catalogue, compiled from
+     * the printed catalogues (Dena), goes with Fankha after the first-hand sources. Null for a catalog no source's viewer
+     * names (a page map's image catalog).
+     */
+    public static function viewerSource(array $page): ?\App\Models\Source
+    {
+        $code = collect(self::sources())->search(fn ($src) => ($src['viewer']['catalog'] ?? null) === $page['catalog']);
+
+        return $code === false ? null : \App\Models\Source::byCode((string) $code);
+    }
+
+    /**
      * The entries with every citation of one viewer page ($old: catalog, volume, page) changed to another volume
      * and page, written in the form the citation had: «101/25» (page/volume), «25/101», «ج 25، ص 101», «1-93»
      * or «1: 127» (volume first), or a bare page when only the page changes. Null when no citation of that page

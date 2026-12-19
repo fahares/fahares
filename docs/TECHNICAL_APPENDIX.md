@@ -19487,3 +19487,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `SourceFrontPagesTest` (۳ آزمون: ورود، جایگزینی، اجرای آزمایشی و ردِ فایل نادرست؛ متن، برچسب، ورق زدن در دو سو و میان جلدها، تصویر و نبود آن، دکمه‌های صفحۀ منبع؛ ۴۰۴ و جلد بی‌پیش‌صفحه مانند پیش).
 - **تمرین روی `fahares_prod`:** مهاجرت تنها همین فایل و `sources:import-front-pages catalogue-d0b9646d3e36 golpaygani_front.jsonl`: ۳۴ صفحه در جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴ (۱۸، ۱، ۴، ۱، ۴، ۱، ۴، ۱)؛ اجرای دوم همان. در مرورگر: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، ص ۱ ← `front/18`، ص ۵۷۳ ← `2/front/1`، `3/front/1` ← `2/page/1100`.
 - **پروداکشن (پس از انتشار، با اجازۀ کاربر):** پشتیبان، فرستادن `catalogs/golpaygani/v0N/front/` (۳۴ فایل، حدود ۲٫۷ MB) و ورود با `prod-run`.
+### گام ۱۴.۷۶۱: برگۀ دنا در بخش دست دوم صفحۀ اثر
+
+- **`BibliographyLinks::viewerSource($page)`:** منبع یک برگۀ `viewerPages()`، از کد منبعی در `sources()` که `viewer.catalog` آن همان `catalog` برگه است (`Source::byCode`). کاتالوگ تصویری نقشۀ صفحه (سزگین) منبعی ندارد و `null` است، پس دست اول شمرده می‌شود.
+- **`works/show`:** `$viewerPages` با `viewerSource` به دو بخش می‌شود. برگه‌ای که منبعش `KIND_UNION_CATALOGUE` است در `$seesFirstHand` شمرده نمی‌شود، با `SourceVisibility::shows($source, $seesFirstHand)` پالوده می‌شود و درون `<x-source.secondary>` پیش از کارت‌های فنخا می‌آید. بخش دوم هم وقتی کارت فنخایی نیست نمایش داده می‌شود.
+- **`components/source/viewer-card`:** نشانه‌گذاری پیشین برگه در `works/show` بی‌تغییر (`data-viewer-card`، `x-suggest.field`، `open-catalog-viewer`، «متن صفحه ←»).
+- **آزمون:** `WorkPageTest::test_a_cited_page_of_dena_comes_after_the_first_hand_sources` (ویراستار: الذریعة، «مأخذ دست دوم»، دنا به ترتیب؛ مهمان با برگۀ الذریعة دنا را نمی‌بیند؛ با دنای تنها می‌بیند).
