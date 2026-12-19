@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="ناوبری صفحات" class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4">
+    <nav role="navigation" aria-label="{{ __('ناوبری صفحات') }}" class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4">
 
         {{-- Results Summary Count --}}
         <div class="text-xs sm:text-sm text-muted font-medium">
@@ -30,7 +30,7 @@
             @endif
 
             <span class="text-xs text-stone-500 font-medium">
-                صفحه {{ number_format($paginator->currentPage()) }} از {{ number_format($paginator->lastPage()) }}
+                {{ __('صفحۀ :page از :last', ['page' => $pn($paginator->currentPage()), 'last' => $pn($paginator->lastPage())]) }}
             </span>
 
             @if ($paginator->hasMorePages())

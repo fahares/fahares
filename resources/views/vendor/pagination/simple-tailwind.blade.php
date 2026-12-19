@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="ناوبری صفحات" class="flex items-center justify-between gap-3 py-4">
+    <nav role="navigation" aria-label="{{ __('ناوبری صفحات') }}" class="flex items-center justify-between gap-3 py-4">
 
         @if ($paginator->onFirstPage())
             <span class="px-4 py-2 text-xs font-semibold text-stone-300 dark:text-stone-600 bg-surface border border-line rounded-xl cursor-not-allowed">

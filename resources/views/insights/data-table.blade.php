@@ -14,6 +14,9 @@
         $type === 'pct' => Num::digits(str_replace('.', '٫', (string) $value)) . '٪',
         default => $value,
     };
+    // a name the cached figures hold in Persian, as this page's language shows it (step 14.734)
+    $shownNames = \App\Support\InsightsTables::shownNames($tables);
+    $cell = fn ($value, string $type) => $type === 'name' ? ($shownNames[$value] ?? $value) : $value;
 @endphp
 @foreach($tables as $table)
     <details class="mt-4 text-xs group" data-insights-table="{{ $table['file'] }}">
@@ -27,14 +30,14 @@
                 <thead class="sticky top-0 bg-paper text-muted">
                     <tr>
                         @foreach($table['columns'] as [$label, $type])
-                            <th scope="col" class="px-2.5 py-1.5 font-semibold whitespace-nowrap {{ $type === 'text' ? 'text-start' : 'text-end' }}">{{ $label }}</th>
+                            <th scope="col" class="px-2.5 py-1.5 font-semibold whitespace-nowrap {{ in_array($type, ['text', 'name'], true) ? 'text-start' : 'text-end' }}">{{ $label }}</th>
                         @endforeach
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($table['rows'] as $row)
 {{-- A row on one line, without the indent of the template: the tables are most of a page's bytes (step 14.377) --}}
-<tr class="border-t border-line">@foreach($row as $i => $value)<td data-v="{{ $value }}" class="px-2.5 py-1 {{ $table['columns'][$i][1] === 'text' ? 'text-start text-ink' : 'text-end text-ink whitespace-nowrap' }}">{{ $show($value, $table['columns'][$i][1]) }}</td>@endforeach</tr>
+<tr class="border-t border-line">@foreach($row as $i => $value)<td data-v="{{ $cell($value, $table['columns'][$i][1]) }}" class="px-2.5 py-1 {{ in_array($table['columns'][$i][1], ['text', 'name'], true) ? 'text-start text-ink' : 'text-end text-ink whitespace-nowrap' }}">{{ $show($cell($value, $table['columns'][$i][1]), $table['columns'][$i][1]) }}</td>@endforeach</tr>
                     @endforeach
                 </tbody>
             </table>

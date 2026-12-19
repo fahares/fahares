@@ -26,8 +26,24 @@ class DateConflictNote extends Component
 
     private const ROUTES = ['person' => 'people.show', 'work' => 'works.show', 'manuscript' => 'manuscripts.show'];
 
-    // @i18n
-    private const OF_THIS = ['person' => 'این شخص', 'work' => 'این اثر', 'manuscript' => 'این نسخه'];
+    /**
+     * The date of this record as an answer, a whole sentence for each (step 14.734): another language cannot join
+     * «تاریخ کتابت» and «این نسخه» the way Persian does.
+     * @i18n
+     */
+    private const ANSWER_THIS = [
+        'birth' => 'تاریخ تولد این شخص', 'death' => 'تاریخ وفات این شخص', 'period' => 'دورۀ زندگی این شخص',
+        'composition' => 'تاریخ تألیف این اثر', 'copy' => 'تاریخ کتابت این نسخه',
+    ];
+
+    /**
+     * The date of another record as an answer.
+     * @i18n
+     */
+    private const ANSWER_OF = [
+        'birth' => 'تاریخ تولد «:title»', 'death' => 'تاریخ وفات «:title»', 'period' => 'دورۀ زندگی «:title»',
+        'composition' => 'تاریخ تألیف «:title»', 'copy' => 'تاریخ کتابت «:title»',
+    ];
 
     /**
      * Where an answer about the other record leads: its page, named on the answer (step 14.238).
@@ -101,14 +117,13 @@ class DateConflictNote extends Component
         $fieldLabel = DateConflict::FIELD_LABELS[$field];
         $title = $record['title'] ?? '';
         $short = \Illuminate\Support\Str::limit($title, 28);
-        $answer = DateConflict::answerLabel($field);
 
         // the answers follow the question «کدام نادرست است؟», so each only names what is wrong
         $choices = [
-            $this->choice(DateConflict::answerLabel($this->field) . ' ' . __(self::OF_THIS[$this->type]), $this->type, $this->id, $c,
+            $this->choice(__(self::ANSWER_THIS[$this->field]), $this->type, $this->id, $c,
                 ['field' => self::FIELDS[$this->field]]),
             // a period of the life has no field of its own in the form: the answer is a note on the person
-            $this->choice($sameRecord ? "{$answer} " . __(self::OF_THIS[$type]) : "{$answer} «{$short}»", $type, $id, $c,
+            $this->choice($sameRecord ? __(self::ANSWER_THIS[$field]) : __(self::ANSWER_OF[$field], ['title' => $short]), $type, $id, $c,
                 isset(self::FIELDS[$field]) ? ['field' => self::FIELDS[$field]] : ['general' => true, 'value' => "{$fieldLabel} نادرست ثبت شده است: "]),
         ];
         if ($tie = self::TIES[$c->rule] ?? null) {
@@ -120,9 +135,9 @@ class DateConflictNote extends Component
         $choices[] = $this->choice(__('هیچ‌کدام؛ هر دو درست‌اند'), $this->type, $this->id, $c, ['general' => true, 'value' => "{$c->label}، ولی هر دو تاریخ درست‌اند: "]);
 
         return [
-            'id' => $c->id, 'label' => $c->label, 'gap' => $c->gap,
+            'id' => $c->id, 'label' => __($c->label), 'gap' => $c->gap,
             'other' => $sameRecord ? null : ['title' => $title, 'url' => route(self::ROUTES[$type], $id)],
-            'otherField' => $fieldLabel, 'otherDate' => $record['dates'][$field] ?? null,
+            'otherField' => __($fieldLabel), 'otherDate' => $record['dates'][$field] ?? null,
             'choices' => $choices,
         ];
     }
