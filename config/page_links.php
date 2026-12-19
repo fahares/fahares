@@ -296,7 +296,13 @@ return [
                 '(?<![\p{L}\p{M}])روضات(?:\s+الجنات|\s+الجناب)?\s*[:،,]?\s*(?<page>\d{1,3})(?:\s*-\s*(?<to>\d{1,3}))?(?![\d:\/])',
             ],
         ]]],
-    'zirikli' => ['earlier' => [[
+    // al-Zirikli (step 14.735): «في هامش «بادين بن حيوس»», «اقرأ كلمة … في ترجمة «سليمان بن صرد»», «انظر ترجمة «…»»: the entry of the
+    // name in quotes, as al-A'yan's (LinkPageRefsCommand::see)
+    'zirikli' => ['references' => ['see' => [
+        'pattern' => '/(?:في[^\S\n]+(?:ترجمة|هامش|حاشية)|انظر[^\S\n]+(?:ترجمة[^\S\n]+)?|راجع[^\S\n]+(?:ترجمة[^\S\n]+)?)[^\S\n]*«(?<title>[^«»\n]{3,60})»/u',
+        // in the notes, under no name of the man
+        'prefix_words' => 3, 'subject_check' => false,
+    ]], 'earlier' => [[
             'source' => 'rawdat',
             'printing' => 'lithograph',
             'forms' => [
