@@ -55,17 +55,29 @@ class CopyDateRangeTest extends TestCase
         $this->assertSame([null, null], array_values(array_intersect_key(CopyDateRange::parse('قرن 13'), ['hedge' => 0, 'certainty' => 0])));
     }
 
+    public function test_a_hedge_word_glued_to_the_date_is_still_a_hedge()
+    {
+        // 291 copies wrote the word with no space and were taken as certain (backlog item 18, step 14.756)
+        $hedge = fn (string $raw) => array_values(array_intersect_key(CopyDateRange::parse($raw), ['from' => 0, 'to' => 0, 'certainty' => 0, 'hedge' => 0]));
+        $this->assertSame([1101, 1200, 'probable', 'محتملاً'], $hedge('محتملاًقرن12'));
+        $this->assertSame([1101, 1200, 'probable', 'محتملا'], $hedge('محتملاقرن 12'));
+        $this->assertSame([801, 900, 'probable', 'گویا'], $hedge('گویاقرن9'));
+        $this->assertSame([1250, 1250, 'probable', 'احتمالاً'], $hedge('احتمالاً1250'));
+        // a word that only starts like one is no hedge
+        $this->assertNull(CopyDateRange::parse('شایدی 1250')['hedge']);
+    }
+
     public function test_a_date_that_names_the_authors_time_is_ranged_from_the_authors_death()
     {
         $r = fn (string $raw) => array_slice(array_values(CopyDateRange::relative($raw, 1050) ?? []), 0, 4);
-        $this->assertSame([1000, 1050, 'probable', 'در حیات مؤلف'], $r('در حیات مؤلف'));
-        $this->assertSame([1000, 1050, 'probable', 'در زمان حیات مؤلف'], $r('در زمان حیات مؤلف'));
-        $this->assertSame([1000, 1050, 'probable', 'عصر تألیف'], $r('در عصر تألیف'));
-        $this->assertSame([1000, 1075, 'probable', 'در عصر مؤلف'], $r('در عصر مؤلف'));
-        $this->assertSame([1000, 1075, 'probable', 'از عصر مؤلف'], $r('از عصر مؤلف و به خط وی تصحیح شده'));
-        $this->assertSame([1000, 1075, 'probable', 'عصر مولف'], $r('عصر مولف'));
-        $this->assertSame([1050, 1125, 'probable', 'نزدیک عصر مؤلف'], $r('نزدیک عصر مؤلف'));
-        $this->assertSame([1050, 1125, 'probable', 'نزدیک به زمان ناظم'], $r('نزدیک به زمان ناظم'));
+        $this->assertSame([1000, 1050, null, 'در حیات مؤلف'], $r('در حیات مؤلف'));
+        $this->assertSame([1000, 1050, null, 'در زمان حیات مؤلف'], $r('در زمان حیات مؤلف'));
+        $this->assertSame([1000, 1050, null, 'عصر تألیف'], $r('در عصر تألیف'));
+        $this->assertSame([1000, 1075, null, 'در عصر مؤلف'], $r('در عصر مؤلف'));
+        $this->assertSame([1000, 1075, null, 'از عصر مؤلف'], $r('از عصر مؤلف و به خط وی تصحیح شده'));
+        $this->assertSame([1000, 1075, null, 'عصر مولف'], $r('عصر مولف'));
+        $this->assertSame([1050, 1125, null, 'نزدیک عصر مؤلف'], $r('نزدیک عصر مؤلف'));
+        $this->assertSame([1050, 1125, null, 'نزدیک به زمان ناظم'], $r('نزدیک به زمان ناظم'));
         $this->assertSame([1000, 1075, 'probable', 'ظاهراً در عصر مؤلف'], $r('ظاهراً در عصر مؤلف'));
         $this->assertSame([1000, 1075, 'doubtful', 'شاید از عصر مؤلف'], $r('شاید از عصر مؤلف'));
         // A year of its own, another person's time, or no death year: not relative
