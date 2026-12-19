@@ -1,17 +1,11 @@
 {{--
     The error pages of the public site in its own frame (header, footer, search): 404, 403, 419, 429 and any other 4xx.
     A 5xx page is plain (errors/plain), since the frame needs the database and may be what failed.
-    An address no route matched ran no middleware, so its language is read here from its prefix (/ar/…).
+    An address no route matched ran no middleware, so its language is read from its prefix (/ar/…): when the error
+    view is made (AppServiceProvider), so that the page's own sentences are in it too (step 14.747), and here again.
 --}}
 @php
-    if (request()->route() === null) {
-        $prefix = request()->segment(1);
-        foreach (\App\Support\Locales::publicCodes() as $code) {
-            if ($prefix !== null && \App\Support\Locales::prefix($code) === $prefix) {
-                app()->setLocale($code);
-            }
-        }
-    }
+    \App\Support\Locales::ofUnmatchedAddress(request());
     $status = isset($exception) && method_exists($exception, 'getStatusCode') ? $exception->getStatusCode() : 404;
 @endphp
 @extends('layouts.app')

@@ -144,6 +144,22 @@ class Locales
     }
 
     /** A route's name without its language: «works.show» for «ar.works.show» */
+    /**
+     * Sets the language of a page no route matched, which ran no middleware, from its prefix (/ar/…): an error page's
+     * own sentences are read before its frame (step 14.747).
+     */
+    public static function ofUnmatchedAddress(Request $request): void
+    {
+        if ($request->route() !== null || ($prefix = $request->segment(1)) === null) {
+            return;
+        }
+        foreach (self::publicCodes() as $code) {
+            if (self::prefix($code) === $prefix) {
+                app()->setLocale($code);
+            }
+        }
+    }
+
     public static function routeName(?Route $route): ?string
     {
         return $route instanceof LocalizedRoute ? $route->baseName : $route?->getName();
