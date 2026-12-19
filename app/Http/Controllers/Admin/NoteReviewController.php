@@ -22,15 +22,21 @@ class NoteReviewController extends Controller
     public function index(Request $request)
     {
         $status = in_array($request->query('status'), ['published', 'rejected'], true) ? $request->query('status') : 'pending';
+        // published notes the language model could not settle (step 14.760)
+        $unsure = $status === 'published' && $request->query('triage') === 'unsure';
         $notes = Note::where('public_status', $status)->with(['user:id,name,email', 'reviewer:id,name'])
+            ->when($unsure, fn ($q) => $q->whereIn('triage', ['unsure', 'failed']))
             ->orderBy($status === 'pending' ? 'updated_at' : 'reviewed_at', $status === 'pending' ? 'asc' : 'desc')
             ->paginate(30)->withQueryString();
         NotesController::loadLinks($notes->getCollection());
-        $made = FieldSuggestion::where('kind', 'note')->whereIn('payload->from_note', $notes->pluck('id'))->get(['id', 'payload'])
+        $made = FieldSuggestion::whereIn('payload->from_note', $notes->pluck('id'))->get(['id', 'kind', 'field_name', 'status', 'payload'])
             ->groupBy(fn ($s) => $s->payload['from_note'] ?? 0);
         $counts = Note::whereNotNull('public_status')->selectRaw('public_status, count(*) n')->groupBy('public_status')->pluck('n', 'public_status');
 
-        return view('admin.notes.index', ['notes' => $notes, 'status' => $status, 'counts' => $counts, 'made' => $made]);
+        $unsureCount = Note::where('public_status', 'published')->whereIn('triage', ['unsure', 'failed'])->count();
+
+        return view('admin.notes.index', ['notes' => $notes, 'status' => $status, 'counts' => $counts, 'made' => $made,
+            'unsure' => $unsure, 'unsureCount' => $unsureCount]);
     }
 
     /**
@@ -64,6 +70,20 @@ class NoteReviewController extends Controller
         ]);
 
         return redirect()->route('admin.suggestions.show', $suggestion)->with('success', 'پیشنهاد از روی یادداشت ساخته شد و در صف پیشنهادهاست.');
+    }
+
+    /**
+     * The language model's reading of a published note (step 14.760): read it again at the next hourly run, or set
+     * it aside (`dismissed`) once a reviewer has seen to it.
+     */
+    public function triage(Request $request, Note $note)
+    {
+        $data = $request->validate(['action' => ['required', 'in:again,dismiss']]);
+        abort_unless($note->public_status === 'published', 404);
+        $note->timestamps = false;
+        $note->forceFill($data['action'] === 'again' ? ['triage' => 'pending', 'triaged_at' => null] : ['triage' => 'dismissed'])->saveQuietly();
+
+        return back()->with('success', $data['action'] === 'again' ? 'یادداشت در اجرای ساعت بعد دوباره خوانده می‌شود.' : 'یادداشت از فهرست بررسی کنار گذاشته شد.');
     }
 
     public function review(Request $request, Note $note)

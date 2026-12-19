@@ -35,6 +35,15 @@
                 'url' => $named ? route('contributors.show', $named) : null, 'elsewhere' => $elsewhere($l)];
         })
         ->sortBy('elsewhere')->unique('id')->values();
+    // Fahares' own marks from the adopted corrections of the records on this text (step 14.762): shown as public
+    // notes under the name «فهارس», each saying on whose suggestion
+    $public = $public->concat(\App\Models\TextMark::with(['suggestion.user', 'entry'])->onText(\App\Models\NoteLink::textTargets($record, (int) $page))
+        ->limit(100)->get()->map(fn ($m) => ['id' => 'f' . $m->id, 'html' => e($m->sentence()) . '<br><span class="text-muted">'
+            . e(__('به پیشنهاد :name', ['name' => $m->creditName()])) . '</span>', 'quote' => $m->quote, 'prefix' => $m->prefix,
+            'suffix' => $m->suffix, 'mine' => false, 'public' => 'published', 'name' => __('فهارس'), 'fahares' => $m->kind,
+            'date' => \App\Support\LocalDate::format($m->suggestion?->reviewed_at, 'long'),
+            'avatar' => '<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold/20 text-ink font-bold">' . e(__('ف')) . '</span>',
+            'url' => null, 'elsewhere' => false]))->values();
     $links = \App\Models\TextLink::with('target')->where('linkable_type', $record::class)->where('linkable_id', $record->getKey())
         ->where('page', (int) $page)
         ->where(fn ($q) => $q->where(fn ($q) => $q->where('status', 'published')->where('lost', false))->when($user, fn ($q) => $q->orWhere('user_id', $user->id)))

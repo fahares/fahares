@@ -507,6 +507,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/text-links', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'index'])->name('text-links.index');
         Route::post('/text-links/{link}/review', [\App\Http\Controllers\Admin\TextLinkReviewController::class, 'review'])->name('text-links.review');
         Route::post('/notes/{note}/suggest', [\App\Http\Controllers\Admin\NoteReviewController::class, 'suggest'])->name('notes.suggest');
+        Route::post('/notes/{note}/triage', [\App\Http\Controllers\Admin\NoteReviewController::class, 'triage'])->name('notes.triage');
     });
     // readers' corrections of the sources' text (step 14.598, backlog item 131)
     Route::middleware('can:source_entries.edit')->group(function () {

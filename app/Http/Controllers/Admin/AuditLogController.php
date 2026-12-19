@@ -740,6 +740,8 @@ class AuditLogController extends Controller
             }
         }
 
+        // the marks on the sources' text follow the readings back (step 14.762): the rolled back one's go, a demoted one's return
+        $marked = array_filter([$suggestion?->id, $demoted['id'] ?? null]);
         if (! empty($log->new_values['promoted'])) {
             $suggestion?->update(['standing' => 'alternative', 'superseded_by' => null, 'resolution' => ['applied' => false]]);
             $suggestion = null;
@@ -747,6 +749,10 @@ class AuditLogController extends Controller
         // another title's suggestion goes back under the field it was sent for (step 14.286)
         $suggestion?->update(['status' => 'pending', 'standing' => null, 'applied_value' => null, 'superseded_by' => null, 'resolution' => null, 'reviewed_by' => null, 'reviewed_at' => null]
             + (isset($suggestion->resolution['field_was']) ? ['field_name' => $suggestion->resolution['field_was']] : []));
+
+        foreach ($marked as $id) {
+            \App\Suggestions\TextMarks::sync(FieldSuggestion::find($id));
+        }
 
         AuditLog::create([
             'user_id' => auth()->id(),
