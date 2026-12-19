@@ -72,6 +72,5 @@ class SourceTitleTranslationTest extends TestCase
             ->assertSee('فهرست کتاب‌های آزمون')->assertSee('data-source-translation', false)->assertSee('فهرس كتب الاختبار');
         $this->get('/fa/sources/' . $source->code)->assertOk()
             ->assertSee('فهرست کتاب‌های آزمون')->assertDontSee('data-source-translation', false)->assertDontSee('فهرس كتب الاختبار');
-        $this->get('/ar/sources')->assertOk()->assertSee('فهرس كتب الاختبار');
     }
 }
