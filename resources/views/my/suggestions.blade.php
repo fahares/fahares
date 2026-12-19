@@ -75,7 +75,7 @@
                     @if($s->kind === 'feedback')
                         <a href="{{ $s->place_url ?? '#' }}" class="font-bold text-ink hover:text-cinnabar break-words">{{ __('صفحه: :title', ['title' => $s->payload['title'] ?? $s->payload['url'] ?? __('نامشخص')]) }}</a>
                     @elseif($record)
-                        <a href="{{ $record['url'] }}" class="font-bold text-ink hover:text-cinnabar break-words">{{ $record['label'] }}</a>
+                        <a href="{{ $record['url'] }}" class="font-bold text-ink hover:text-cinnabar break-words">{{ \App\Support\Bidi::isolateCodes($record['label']) }}</a>
                     @else
                         <span class="font-bold text-muted">{{ __('رکورد دیگر وجود ندارد (شاید ادغام شده است)') }}</span>
                     @endif
@@ -84,7 +84,7 @@
                 <span class="{{ $pill }} {{ $statusClass }} shrink-0">{{ $statusLabel }}</span>
             </div>
 
-            <div class="p-3 rounded-sm bg-paper text-ink whitespace-pre-line break-words">{{ \Illuminate\Support\Str::limit($suggested, 600) }}</div>
+            <div class="p-3 rounded-sm bg-paper text-ink whitespace-pre-line break-words">{{ \App\Support\Bidi::isolateCodes(\Illuminate\Support\Str::limit($suggested, 600)) }}</div>
 
             @if($s->applied_value !== null && trim($s->applied_value) !== trim($s->suggested_value))
                 <p class="text-ink/80"><span class="font-bold text-muted">{{ __('مقدار ثبت‌شده:') }}</span> {{ $isBool ? __($s->display_value) : $s->display_value }}</p>
@@ -107,7 +107,7 @@
             @endif
             {{-- A note the reviewer saved before deciding is theirs until the decision (step 14.242) --}}
             @if($s->public_note && $s->status !== 'pending')
-                <p class="text-ink/80 whitespace-pre-line"><span class="font-bold text-muted">{{ __('یادداشت داور:') }}</span> {{ $s->public_note }}</p>
+                <p class="text-ink/80 whitespace-pre-line"><span class="font-bold text-muted">{{ __('یادداشت داور:') }}</span> {{ \App\Support\Bidi::isolateCodes($s->public_note) }}</p>
             @endif
             {{-- The reviewers' questions and the answers (backlog item 91) --}}
             @if($s->thread)
