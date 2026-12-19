@@ -37,4 +37,14 @@ class ErrorPagesTest extends TestCase
         $this->assertStringContainsString('خطایی در سایت رخ داد', $html);
         $this->assertStringNotContainsString('/build/', $html);
     }
+
+    /** Step 14.747: the page's own sentences are in the language of the address's prefix, not only its frame */
+    public function test_an_unknown_address_under_a_language_prefix_is_in_that_language(): void
+    {
+        config(['locales.supported.ar.status' => 'public']);
+
+        $this->get('/ar/no-such-page-' . uniqid())->assertNotFound()
+            ->assertSee(__('این صفحه پیدا نشد', [], 'ar'))->assertDontSee('این صفحه پیدا نشد');
+        $this->get('/fa/no-such-page-' . uniqid())->assertNotFound()->assertSee('این صفحه پیدا نشد');
+    }
 }

@@ -27,7 +27,7 @@ class TextCorrectionsController extends Controller
         abort_unless($anchor, 422);
         $user = $request->user();
         if (! $user->can(TextCorrection::PERMISSION) && TextCorrection::where('user_id', $user->id)->where('status', 'pending')->count() >= TextCorrection::MAX_PENDING) {
-            return response()->json(['message' => 'پیشنهادهای در انتظار داوری شما بسیار است؛ پس از داوری آن‌ها دوباره بکوشید.'], 429);
+            return response()->json(['message' => __('پیشنهادهای در انتظار داوری شما بسیار است؛ پس از داوری آن‌ها دوباره بکوشید.')], 429);
         }
 
         $correction = new TextCorrection([

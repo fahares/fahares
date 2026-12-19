@@ -73,4 +73,17 @@ class SourceTitleTranslationTest extends TestCase
         $this->get('/fa/sources/' . $source->code)->assertOk()
             ->assertSee('فهرست کتاب‌های آزمون')->assertDontSee('data-source-translation', false)->assertDontSee('فهرس كتب الاختبار');
     }
+
+    /** Step 14.747: a record's reference names the source as the page shows it; what is stored keeps sourceName() */
+    public function test_an_entry_names_its_source_in_the_pages_language(): void
+    {
+        $source = $this->source(['title' => 'الذریعة الی تصانیف الشیعة', 'short_name' => 'الذریعة', 'language' => 'ar']);
+        $entry = new \App\Models\SourceEntry(['source_id' => $source->id]);
+        $entry->setRelation('source', $source);
+
+        $this->assertSame('الذریعة', $entry->shownSourceName());
+        app()->setLocale('ar');
+        $this->assertSame('الذريعة', $entry->shownSourceName());
+        $this->assertSame('الذریعة', $entry->sourceName());
+    }
 }
