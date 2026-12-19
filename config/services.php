@@ -40,6 +40,8 @@ return [
         'key' => env('ANTHROPIC_API_KEY'),
         // the most texts one run translates; the rest wait for the next night
         'mt_limit' => (int) env('MT_TRANSLATE_LIMIT', 200),
+        // whether the nightly run also takes the typed notes of the copies (step 14.757)
+        'mt_notes' => (bool) env('MT_TRANSLATE_NOTES', true),
     ],
 
     // The host's shared IP-to-country database (step 14.748, App\Support\GeoCountry), mounted read-only at /geoip;

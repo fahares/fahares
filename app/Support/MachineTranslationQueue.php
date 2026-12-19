@@ -2,7 +2,9 @@
 
 namespace App\Support;
 
+use App\Models\MachineTextTranslation;
 use App\Models\MachineTranslation;
+use App\Models\Manuscript;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -73,5 +75,100 @@ final class MachineTranslationQueue
         $counts['lines'] = count($lines);
 
         return ['counts' => $counts, 'lines' => $lines];
+    }
+
+    /** At most this many of a wording's notes are named in its line: enough to find the text again when the answer comes */
+    public const NOTE_IDS = 20;
+
+    /**
+     * The typed notes of the copies that wait for a translation (step 14.757): a note is pending when it is in the
+     * site's own language (its own `lang`, else that of its copy's source) and its text, as it stands, has no
+     * translation in machine_text_translations. A note whose Persian is edited is thereby a new text and pending
+     * again; the old wording's translation stays for the copies that still have it. The same words on many copies
+     * are one line, with the type of the first as `kind`.
+     *
+     * @return array{counts: array<string, int>, lines: array<string, array<string, mixed>>}  the lines by hash:
+     *                                                                                        {type, field, locale, hash, ids, kind, text}
+     */
+    public static function pendingNotes(string $locale, ?int $limit = null): array
+    {
+        $own = config('locales.default');
+        $counts = ['texts' => 0, 'other_language' => 0, 'translated' => 0, 'edited_stale' => 0, 'to_translate' => 0, 'lines' => 0, 'chars' => 0];
+        $lines = [];
+        $seen = [];
+        $languages = self::copiesOfAnotherLanguage();
+        DB::table('manuscript_notes')->where('text', '!=', '')->where(fn ($q) => $q->whereNull('lang')->orWhere('lang', $own))
+            ->select(['id', 'manuscript_id', 'type', 'lang', 'text'])
+            ->chunkById(2000, function ($notes) use (&$counts, &$lines, &$seen, $locale, $limit, $own, $languages) {
+                $hashes = [];
+                foreach ($notes as $note) {
+                    $hashes[$note->id] = MachineTranslations::hash($note->text);
+                }
+                $have = MachineTextTranslation::where('locale', $locale)->whereIn('source_hash', array_values(array_unique($hashes)))
+                    ->pluck('source_hash')->flip();
+                foreach ($notes as $note) {
+                    if (trim($note->text) === '') {
+                        continue;
+                    }
+                    $counts['texts']++;
+                    if (($note->lang ?: ($languages[$note->manuscript_id] ?? $own)) !== $own) {
+                        $counts['other_language']++;
+
+                        continue;
+                    }
+                    $hash = $hashes[$note->id];
+                    if (isset($have[$hash])) {
+                        $counts['translated']++;
+
+                        continue;
+                    }
+                    $counts['to_translate']++;
+                    if (isset($lines[$hash])) {
+                        if (count($lines[$hash]['ids']) < self::NOTE_IDS) {
+                            $lines[$hash]['ids'][] = $note->id;
+                        }
+
+                        continue;
+                    }
+                    $seen[$hash] = true;
+                    if ($limit !== null && count($lines) >= $limit) {
+                        continue;
+                    }
+                    $text = trim(str_replace(["\r\n", "\r"], "\n", $note->text));
+                    $counts['chars'] += mb_strlen($text);
+                    $lines[$hash] = ['type' => MachineTranslations::NOTE_TYPE, 'field' => MachineTranslations::NOTE_FIELD, 'locale' => $locale,
+                        'hash' => $hash, 'ids' => [$note->id], 'kind' => $note->type, 'text' => $text];
+                }
+            });
+        $counts['lines'] = count($lines);
+        // every wording that waits, those over the limit too: the nightly run keeps only a night's lines in memory
+        $counts['wordings'] = count($seen);
+
+        return ['counts' => $counts, 'lines' => $lines];
+    }
+
+    /**
+     * The copies whose descriptions are not in the site's own language, with that language. Asking the language of
+     * every copy that has a note is slow; only a copy with an entry in a source of another language can have one, so
+     * those few are asked.
+     *
+     * @return array<int, string>
+     */
+    private static function copiesOfAnotherLanguage(): array
+    {
+        $own = config('locales.default');
+        $sources = DB::table('sources')->whereNotNull('language')->where('language', '!=', $own)->pluck('id');
+        $found = [];
+        if ($sources->isEmpty()) {
+            return $found;
+        }
+        $copies = DB::table('source_entries')->where('citable_type', Manuscript::class)->whereIn('source_id', $sources)->distinct()->pluck('citable_id')->all();
+        foreach (MachineTranslations::languages(Manuscript::class, $copies) as $id => $language) {
+            if ($language !== $own) {
+                $found[$id] = $language;
+            }
+        }
+
+        return $found;
     }
 }
