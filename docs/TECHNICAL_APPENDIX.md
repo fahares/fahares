@@ -19375,6 +19375,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` دو نسخه با query builder و `AuditLog` «update» (`corpus_fix` = «step 14.742 Goharshad 1778/5 (user decision)»)؛ سپس `RecordMerger::mergeManuscript` برای `10678→10822` (بی گزینه، هیچ ستونی جدا نبود) و `10697→10822` با `lines` و `lines_raw` = `target`، و `DerivedData::syncCopies([10822])` (چون چیزی از رکورد برداشته‌شده گرفته نشد، بی‌خطر بود).
 - درس: در فهرست‌هایی که شمارۀ مجموعه سرعنوان پیش از مدخل است، شمارۀ رساله از سرعنوانِ بالای آن خوانده می‌شود؛ خوانش عامل از این فهرست‌ها پیش از اعمال با تصویر سنجیده شود.
 
+### گام ۱۴.۷۴۴: نسخۀ بی‌شماره بی برچسب
+
+- `manuscripts/show.blade.php`: برچسب «شمارۀ نسخه» در سرصفحه و ردیف «شمارۀ نسخه:» کارت QR درون `@if($manuscript->shelfmark)`؛ بی آن فقط `__('بی‌شماره')` چاپ می‌شود. «شمارۀ» نشانی پیشین (`$former['shelfmark']`) هم فقط کنار شماره می‌آید.
+- `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
+- `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
+- کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
+
 ### گام ۱۴.۷۴۸: `GeoCountry` و پایگاه مشترک `~/geoip`
 
 - **میزبان:** `~/geoip/dbip-country-lite.mmdb` و `~/geoip/VERSION` (ماه پایگاه) در خانۀ کاربر `tabib` روی `fahares-server`. `scripts/server/geoip-update.sh` (نسخه‌ای از آن در همان پوشه است) نسخۀ ماه جاری و، اگر هنوز نبود، ماه پیش را از `download.db-ip.com/free/` می‌گیرد. فایل کمتر از ۳ مگابایت یا بی نشانۀ `MaxMind.com` پذیرفته نمی‌شود، فایل یکسان دست نمی‌خورد و جایگزینی با `mv` است. crontab: `47 4 * * 1 $HOME/geoip/geoip-update.sh >>$HOME/geoip/update.log 2>&1`. sudo بی‌رمز نیست، پس پوشه به‌جای `/srv/geoip` در خانۀ کاربر است. داکر bind mount را با root می‌سازد و فایل‌ها ۶۴۴اند.
@@ -19383,9 +19390,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آمار:** ستون `page_views.country` (`char(2)`، nullable، بی نمایه؛ migration `2026_12_19_500001`). خط بافر beacon فیلد دهمی دارد و خط ۹فیلدی پیشین بی کشور بار می‌شود. `dayRows` دستۀ `_country` را با `''` برای نامعلوم می‌سازد. `VisitStatsController::countryViews` نام فارسی را با `Locale::getDisplayRegion('-XX', 'fa')` (intl) می‌دهد: ۱۵ کشور نخست، «کشورهای دیگر» و «نامعلوم». سهم‌ها از همۀ بازدیدهاست.
 - **حدس زبان:** `LocaleGuess::country()` اکنون `GeoCountry::of` را می‌خواند. پس نوار پیشنهاد زبان برای مرورگری که هیچ زبان سایت را نمی‌خواهد، بی Cloudflare هم کار می‌کند.
 - **مجوز:** DB-IP Lite زیر CC BY 4.0 است. انتساب «IP Geolocation by DB-IP» با پیوند در کارت کشور پنل آمده است.
-### گام ۱۴.۷۴۴: نسخۀ بی‌شماره بی برچسب
-
-- `manuscripts/show.blade.php`: برچسب «شمارۀ نسخه» در سرصفحه و ردیف «شمارۀ نسخه:» کارت QR درون `@if($manuscript->shelfmark)`؛ بی آن فقط `__('بی‌شماره')` چاپ می‌شود. «شمارۀ» نشانی پیشین (`$former['shelfmark']`) هم فقط کنار شماره می‌آید.
-- `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
-- `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
-- کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
