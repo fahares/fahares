@@ -19381,3 +19381,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `search.blade.php`: «شمارۀ» و `@highlight` فقط برای نسخۀ شماره‌دار.
 - `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
 - کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
+
+### گام ۱۴.۷۴۹: فنخا باز، نه جمع‌شده
+
+- `components/source/secondary.blade.php`: `<details>`/`<summary>` و `x-effect` حالت پیشنهاد جای خود را به `<div class="space-y-3" data-secondary-sources>` با برچسب «مأخذ دست دوم» دادند؛ prop `open` برداشته شد.
+- `manuscripts/show.blade.php`: `:open` گام ۱۴.۴۹۸ (نسخۀ تنها از فهرست وب) برداشته شد.
+- `CatalogReferencesTest`: بخش فنخا `div` است و `<details … data-secondary-sources` در صفحه نیست. `SourcePagesTest`: توضیح به‌روز شد.

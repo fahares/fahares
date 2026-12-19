@@ -249,7 +249,7 @@
                     </details>
                 @endif
                 @if($secondHandCards->isNotEmpty())
-                    {{-- Fankha's own card folded under the others (backlog item 147) --}}
+                    {{-- Fankha's own card after the others (backlog item 147) --}}
                     <x-source.secondary>
                         @foreach($secondHandCards as $entry)
                             <x-source.page-card :entry="$entry" :record="$work" />

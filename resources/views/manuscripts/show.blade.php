@@ -278,8 +278,7 @@
                     @endif
                 @endforeach
                 @if($secondHandGroups->isNotEmpty())
-                    {{-- open when a catalogue on the web is all the copy has: the record there is its one description (step 14.498) --}}
-                    <x-source.secondary :open="$firstHandGroups->isEmpty() && $secondHandGroups->contains(fn ($g) => $g['entries']->contains(fn ($e) => $e->recordUrl()))">
+                    <x-source.secondary>
                         @foreach($secondHandGroups as $group)
                             @foreach($group['entries'] as $entry)
                                 <x-source.page-card :entry="$entry" :record="$manuscript" />
