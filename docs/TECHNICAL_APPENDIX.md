@@ -19341,10 +19341,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بهنجارسازی:** پیش از `ItemMatcher::norm`، «آل» جدا به «خاندان» برگردانده می‌شود تا حرف تعریف شمرده نشود.
 - **فهرست واژه‌های بی‌نشان:** واژه‌های حوالۀ ریحانه («در باب کنی»، «ذیلا»، «شرح حالش») به فهرست `subjectAgrees()` افزوده شد.
 
+### گام ۱۴.۷۳۵: `see` برای الأعلام
+- **پیکربندی:** `config/page_links.php` در `zirikli.references.see`، با الگوی گیومه، `prefix_words = 3` و `subject_check = false`.
+- **روضات:** آزموده شد و ۰ پیوند داد. عنوان مدخل‌هایش با لقب آغاز می‌شود، و پیوندش به برابری درون عنوان (نه آغاز آن) نیاز دارد.
+
 ### گام ۱۴.۷۳۶: اسلایدهای خانه پشت `app.posts_public`
 - `HomeController::index` اسلایدها (`HomeItem::section('slides')`) را فقط وقتی `config('app.posts_public')` روشن است می‌خواند؛ وگرنه مجموعۀ خالی است و بخش غلطک در `home.blade.php` (`@if($slides->isNotEmpty())`) چاپ نمی‌شود.
 - برخلاف صفحه‌های جریده، پیش‌نمایش برای مدیر ندارد.
 - آزمون: `HomePageTest::test_no_slides_while_the_jarideh_is_off`، و آزمون نمایش محتوای خانه اکنون `posts_public` را روشن می‌کند.
-### گام ۱۴.۷۳۵: `see` برای الأعلام
-- **پیکربندی:** `config/page_links.php` در `zirikli.references.see`، با الگوی گیومه، `prefix_words = 3` و `subject_check = false`.
-- **روضات:** آزموده شد و ۰ پیوند داد. عنوان مدخل‌هایش با لقب آغاز می‌شود، و پیوندش به برابری درون عنوان (نه آغاز آن) نیاز دارد.
