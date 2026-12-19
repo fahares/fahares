@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
  */
 class PersonNameMatcher
 {
-    /** The cataloguer's hedge words and the certainty they express. */
+    /** The hedge words the attribution backfills look for at the start of an author line; their levels are Certainty's. */
     public const HEDGES = ['؟' => 'doubtful', 'محتملا' => 'probable', 'ظاهرا' => 'probable', 'گویا' => 'probable', 'شاید' => 'doubtful', 'احتمالا' => 'probable'];
 
     /** @var array<string, int[]>|null normalized name or other name => person ids */
@@ -28,12 +28,7 @@ class PersonNameMatcher
     /** The certainty a hedge word expresses; null when there is none. */
     public static function certainty(?string $hedge): ?string
     {
-        $hedge = trim((string) $hedge);
-        if ($hedge === '') {
-            return null;
-        }
-
-        return self::HEDGES[TextNormalizer::normalize($hedge)] ?? self::HEDGES[$hedge] ?? 'probable';
+        return Certainty::of($hedge);
     }
 
     /** The Hijri century of a death year. */

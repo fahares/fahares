@@ -19404,3 +19404,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آمار:** ستون `page_views.country` (`char(2)`، nullable، بی نمایه؛ migration `2026_12_19_500001`). خط بافر beacon فیلد دهمی دارد و خط ۹فیلدی پیشین بی کشور بار می‌شود. `dayRows` دستۀ `_country` را با `''` برای نامعلوم می‌سازد. `VisitStatsController::countryViews` نام فارسی را با `Locale::getDisplayRegion('-XX', 'fa')` (intl) می‌دهد: ۱۵ کشور نخست، «کشورهای دیگر» و «نامعلوم». سهم‌ها از همۀ بازدیدهاست.
 - **حدس زبان:** `LocaleGuess::country()` اکنون `GeoCountry::of` را می‌خواند. پس نوار پیشنهاد زبان برای مرورگری که هیچ زبان سایت را نمی‌خواهد، بی Cloudflare هم کار می‌کند.
 - **مجوز:** DB-IP Lite زیر CC BY 4.0 است. انتساب «IP Geolocation by DB-IP» با پیوند در کارت کشور پنل آمده است.
+
+### گام ۱۴.۷۵۶: `App\Support\Certainty`
+
+- `Certainty::LEVELS` (برچسب‌ها، `@i18n`)، `WORDS` (واژه ← درجه؛ واژۀ ناشناخته محتمل)، `of()` (هم با واژۀ خام هم با شکل `TextNormalizer::normalize`)، `DATE_WORDS` و `dateHedge()`: واژۀ آغازین تاریخ با فاصله، پرانتز یا چسبیده به رقم، «قرن»، «سده»، «ق N»، «حدود»، «اوایل/اواسط/اواخر»، «نیمه»، «در »، «از »، «عصر»، «زمان»، «نزدیک»؛ وگرنه «؟».
+- `CopyDateRange`: سه الگوی تکراری واژۀ تردید جای خود را به `Certainty::dateHedge` دادند و `HEDGES` خصوصی حذف شد. `relative()` درجه را فقط از واژۀ تردید می‌گیرد (`?? 'probable'` برداشته شد). عبارت «عصر مؤلف» همچنان در `copy_date_hedge_raw` می‌ماند، چون `DateEstimates\Loader::namesAuthorsTime` از آن می‌فهمد که بازه از وفات مؤلف ساخته شده است.
+- `PersonNameMatcher::certainty()` به `Certainty::of()` واگذار شد؛ `PersonNameMatcher::HEDGES` برای `MarkHedgedAuthorsCommand::hedgeOf` همان‌گونه ماند. `WorkPerson::CERTAINTIES` و `PersonPeriod::CERTAINTIES` لفظی ماندند (برای شمارش کلیدهای ترجمه) و `CertaintyTest` برابری‌شان را با `Certainty::LEVELS` می‌سنجد.
+- آزمون‌ها: `CertaintyTest`، `CopyDateRangeTest::test_a_hedge_word_glued_to_the_date_is_still_a_hedge`، و انتظار «عصر مؤلف» بی درجه در `CopyDateRangeTest` و `DerivedDataTest`.
+- تمرین: `fahares:fill-copy-date-ranges` روی `fahares_prod_20261216`: ۸۶۲ تغییر با کد تازه، ۱۷ با کد main (رانش پیشین). تفکیک: probable→null ۶۹۳ (+۲ با جابه‌جایی بازه)، null→probable ۱۴۹، null→doubtful ۳ (+۱ با بازۀ تازه)، و یک «در عصر مؤلف» بی بازه که بازه گرفت. `--works`: ۰ تغییر.

@@ -15,11 +15,13 @@ namespace App\Support;
  *   - «پیش از 1100» has no start, «پس از 1100» no end;
  *   - a date with no Hijri year but a solar or Gregorian one («1370ش», «1886م») is the Hijri years that year spans
  *     (HijriYear::otherCalendar, step 14.181); the text keeps its own calendar.
- * The hedge word («محتملاً», «گویا», «(؟)») is kept as written, with its certainty.
+ * The hedge word («محتملاً», «گویا», «(؟)», also glued to the date: «محتملاًقرن12») is kept as written, with its
+ * certainty (Certainty).
  *
  * A date with no year that names the author's time takes its range from the author's death D (relative()):
- * «در حیات مؤلف» and «در عصر تألیف» D−50 to D, «در/از عصر مؤلف» D−50 to D+25, «نزدیک عصر مؤلف» D to D+75. It is an estimate, so its
- * certainty is at least probable, and the phrase is kept as the hedge.
+ * «در حیات مؤلف» and «در عصر تألیف» D−50 to D, «در/از عصر مؤلف» D−50 to D+25, «نزدیک عصر مؤلف» D to D+75. It is the
+ * bound of the date, not a doubt: it has a certainty only with a hedge word of its own («گویا از عصر مؤلف»; backlog
+ * item 18, step 14.756). The phrase is kept as the hedge, which the date estimates read (DateEstimates\Loader).
  *
  * A date that is one three-digit year far before its work, or before EARLIEST, is read again as a year that lost a
  * digit (reread()); a date all of whose years are before EARLIEST and that no reading fits has no range (early()).
@@ -34,8 +36,6 @@ namespace App\Support;
  */
 class CopyDateRange
 {
-    private const HEDGES = 'محتملاً|محتملا|احتمالاً|احتمالا|ظاهراً|ظاهرا|گویا|شاید';
-
     /** «قرن 13», «سده 13», and «ق 13» where the «ق» stands alone («1268ق» is a year). */
     private const CENTURY = '(?:قرن|سده|(?<![\p{L}\d])ق\.?(?=\s*\d))';
 
@@ -65,17 +65,12 @@ class CopyDateRange
             if ($other === null) {
                 return $none;
             }
-            $hedge = preg_match('/(?:^|\s|\()(' . self::HEDGES . ')(?=\s|\)|$)/u', $text, $h) ? $h[1] : (str_contains($text, '؟') ? '؟' : null);
+            $hedge = Certainty::dateHedge($text);
 
-            return ['from' => $other[0], 'to' => $other[1], 'certainty' => PersonNameMatcher::certainty($hedge), 'hedge' => $hedge,
+            return ['from' => $other[0], 'to' => $other[1], 'certainty' => Certainty::of($hedge), 'hedge' => $hedge,
                 'kind' => $other[0] === $other[1] ? null : DateSpan::BETWEEN];
         }
-        $hedge = null;
-        if (preg_match('/(?:^|\s|\()(' . self::HEDGES . ')(?=\s|\)|$)/u', $clause, $m)) {
-            $hedge = $m[1];
-        } elseif (str_contains($clause, '؟')) {
-            $hedge = '؟';
-        }
+        $hedge = Certainty::dateHedge($clause);
         $century = self::centuries($clause) ?? self::bareCenturies($clause);
         [$from, $to] = $century ?? self::years($clause) ?? [null, null];
         if ($from === null && $to === null) {
@@ -87,7 +82,7 @@ class CopyDateRange
             default => self::kindOfYears($clause),
         };
 
-        return ['from' => $from, 'to' => $to, 'certainty' => PersonNameMatcher::certainty($hedge), 'hedge' => $hedge, 'kind' => $kind];
+        return ['from' => $from, 'to' => $to, 'certainty' => Certainty::of($hedge), 'hedge' => $hedge, 'kind' => $kind];
     }
 
     /** «تا» and «الی» say a duration when the years are this far apart or less; a dash and «و» when this far or less. */
@@ -275,10 +270,10 @@ class CopyDateRange
             return null;
         }
         [$before, $after] = self::RELATIVE[$kind];
-        $hedge = preg_match('/(?:^|\s|\()(' . self::HEDGES . ')(?=\s|\)|$)/u', $text, $h) ? $h[1] : (str_contains($text, '؟') ? '؟' : null);
+        $hedge = Certainty::dateHedge($text);
 
         return ['from' => $authorDeath - $before, 'to' => $authorDeath + $after,
-            'certainty' => PersonNameMatcher::certainty($hedge) ?? 'probable', 'hedge' => trim(($hedge && $hedge !== '؟' ? $hedge . ' ' : '') . $m[0]),
+            'certainty' => Certainty::of($hedge), 'hedge' => trim(($hedge && $hedge !== '؟' ? $hedge . ' ' : '') . $m[0]),
             'kind' => DateSpan::BETWEEN];
     }
 
@@ -333,7 +328,7 @@ class CopyDateRange
     {
         $part = '(اوایل|اوائل|اواسط|اواخر)?\s*';
         // only a hedge word or «در» may come before them: «رمضان 10 و 11» is two days
-        if (! preg_match('/^\(?\s*(?:(?:' . self::HEDGES . '|در|حدود|حدوداً)\s*)*' . $part . '(\d{1,2})\s*(?:و|-|–|تا|یا)\s*' . $part . '(\d{1,2})\s*(?:ق|قمری|هجری)?\s*\)?$/u', trim($clause), $m)) {
+        if (! preg_match('/^\(?\s*(?:(?:' . Certainty::DATE_WORDS . '|در|حدود|حدوداً)\s*)*' . $part . '(\d{1,2})\s*(?:و|-|–|تا|یا)\s*' . $part . '(\d{1,2})\s*(?:ق|قمری|هجری)?\s*\)?$/u', trim($clause), $m)) {
             return null;
         }
         [$first, $last] = [(int) $m[2], (int) $m[4]];
