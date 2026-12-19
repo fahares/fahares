@@ -19526,3 +19526,29 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `sources:take-texts catalogue-af2952129bfd`: خشک و اجرا هر دو taken ۳۱۶، not found ۲۶، address changed ۹، moved ۳ (همان تمرین)؛ خشک دوم taken ۰.
   - پس از آن: ج ۴۰ در تولید ۳۰۸ `entry_text`، ۲۶۶ `copy_text`، ۳۶۴ صفحۀ متن؛ صفحۀ متن ص ۱۲۲ و نسخۀ ۳۱۴۹۶۰ در fahares.net با ۲۰۰ و برگۀ `majlis-p2/v40/p0122.webp`. `/tmp` تولید پاک است؛ `fahares:reviewed-drift` پس از هر اجرا «Every reviewed correction still holds».
 - **برگۀ پیگیری:** ردیف ۴۳۸ `_bi-tasvir/results.tsv` اکنون `live` (۲۲۴ ارجاع در همان صفحه) و اکسل دوباره ساخته شد.
+
+### گام ۱۴.۷۶۸: `within` با `strict` (اعیان)
+- **پیکربندی:** `page_links.ayan.references.see.within = ['min_words' => 3, 'strict' => true, 'honours' => [...]]`.
+- **`seeWithin()` با `strict`:**
+  - کلیدی که با «بن/ابن/بنت» آغاز شود `see:none` است.
+  - شمار واژه‌های خودِ نام «عبد» را کم می‌کند («عبد الله» یک واژه است).
+  - `ownName($before, $lead, $norm)`: هر واژۀ پیش از نام در عنوان باید لقب (`honours`)، «او»، «الخواجه»، کنیه («ابو/ابی/ام» با واژۀ پس از آن) یا لقبی با «الدین/الدولة/الملک/الملوک/الإسلام/الشریعة» باشد.
+  - نام بریده (`$n < count($words)`) وقتی پذیرفته است که نه نخستین واژۀ بریده «بن/ابن/بنت» باشد و نه واژۀ پس از نام در عنوان.
+- **بی `strict` (روضات):** همان قاعدۀ گام ۱۴.۷۳۷، یعنی واژۀ پیش از نام، پس از کنار گذاشتن لقب‌ها، «بن/ابن/بنت» نباشد.
+- **سنجش روی رونوشت:** `sources:link-page-refs ayan --dry-run`: `see:within` ۱۲۲، `see:within:several` ۱۵، `see:none` ۳۲۸، و پیوندها ۲۱۰ (پیش از این ۸۸). روضات بی‌تغییر: `see:within` ۱۸.
+
+### گام ۱۴.۷۶۹: سزگین در فهرست ملک
+- **شکل:** `source_citation_forms` (cited `sezgin`، citing `catalogue-7ac531af190e`، `page_text`)، با `names = [سزگین، سزگن]` و `options = {volumes: 10, pairs_after_name, pairs_by_fit}`.
+  - پیکربندی پایۀ `bibliography.sources.sezgin` (`viewer.map = sezgin_pages.json`، `parted`) در `CitationForms::sources` می‌ماند.
+  - `pairs_by_fit` با `last_pages` نمایشگر می‌سنجد. جلد ۷ `last_pages` ندارد، پس خوانده نمی‌شود.
+- **`LinkCoverage::NOT_NAMES`:** «اندازه» افزوده شد.
+- **سنجش روی رونوشت:** `sources:link-coverage catalogue-7ac531af190e --sample=0`: viewer از ۴۵۰ به ۵۱۴، و cites از ۶۳۶ به ۷۰۰. ۵۷۰ شکل ارجاع پس از اجرای پرونده.
+
+### گام ۱۴.۷۷۱: نام‌های تازۀ کتابخانه در فهرستگان حدیث
+- **پیکربندی:** ۳۶ کلید به `page_links.hadith-mss.holdings.libraries`. مقدار آرایه‌ای `[شهر، نام]` شهر سطر را هم عوض می‌کند (`امامزاده هلال بن محمد` ← `آران کاشان|محمد هلال`).
+- **سنجش روی رونوشت:** `line:unknown-library` از ۱٬۷۷۸ به ۱٬۰۱۶ رسید، و پیوندها از ۱۰٬۵۸۴ به ۱۰٬۸۲۹. روش‌ها: `exact+title` ۲٬۷۳۷، `base+title` ۳٬۰۸۷، `exact+page` ۴٬۰۸۱، `base+page+title` ۹۲۴.
+
+### گام ۱۴.۷۷۲: `UnionLineResolver::ALIASES`
+- **ثابت:** «شهر|نام» دنا ← فهرست «شهر|نام» سایت. در سازنده، کلید `tightKey` که خودش در `libraries` نیست، شناسه‌های همۀ نام‌های سایتش را می‌گیرد.
+- **قاعدۀ سنا:** اکنون برای `تهران|شورا` هم برقرار است، یعنی «سنا…» در `series` به `تهران|مجلسسنا` می‌رود.
+- **سنجش روی رونوشت:** `sources:link-page-refs dena --dry-run`: `no-library` از ۱۴٬۲۰۳ به ۲۷۴ رسید، و پیوندها از ۲۲۵٬۷۴۲ به ۲۳۷٬۳۲۸. روش‌ها: `exact+page` ۱۸۳٬۳۵۴، `exact+title` ۲۵٬۹۱۹، `base+page+title` ۱۷٬۳۴۰، `base+title` ۱۰٬۷۱۵ و `base+title:no-number` ۳۹۷.

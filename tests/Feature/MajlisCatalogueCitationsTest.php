@@ -93,6 +93,28 @@ class MajlisCatalogueCitationsTest extends TestCase
     }
 
     /**
+     * Step 14.769: the Malek catalogue cites Sezgin's GAS by the German volume and page, in either order («سزگین ۳: ۲۵۱»,
+     * «سزگین ۳۸۴:۷»): the Arabic page the margins' map places it on (database/data/citation_forms_malek_sezgin_step14_769.php).
+     * A volume the site lacks (7) reads nothing, and the Arabic printing it cites beside it («ترجمۀ عربی ۲:۸۵») is not read.
+     */
+    public function test_the_malek_catalogue_reads_sezgin_by_the_german_page()
+    {
+        Source::create(['code' => 'catalogue-7ac531af190e', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست ملک']);
+        Source::firstOrCreate(['code' => 'sezgin'], ['kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 10, 'title' => 'تاریخ التراث العربی', 'volumes_count' => 10]);
+        ob_start();
+        require base_path('database/data/citation_forms_malek_sezgin_step14_769.php');
+        $this->assertStringStartsWith('1 form;', ob_get_clean());
+
+        $viewer = fn (string $text) => array_values(array_map(fn ($s) => [$s['viewer']['catalog'], $s['viewer']['volume'], $s['viewer']['page']],
+            array_filter(BibliographyLinks::inProse($text, 'catalogue-7ac531af190e'), fn ($s) => isset($s['viewer']))));
+        // German III 251 is Arabic 386, I 439 is in the third part of vol. 1
+        $this->assertSame([['sezgin', 3, 386]], $viewer('(بروکلمن ذیل ۱ ص ۳۶ ـ سزگین ۳: ۲۵۱)'));
+        $this->assertSame([['sezgin-p3', 1, 91]], $viewer('(سزگین ۱:۴۳۹، ترجمۀ عربی ۲:۸۵)'));
+        $this->assertSame([['sezgin', 8, 288]], $viewer('(سزگین ۱۶۱:۸)'));
+        $this->assertSame([], $viewer('(سزگین ۳۸۴:۷ ـ فیلمها)'));
+    }
+
+    /**
      * Steps 14.610 and 14.612: Rawdat al-jannat's «ريحانة الادب 79:5» and the Damghan catalogue's «مرعشی٧٦/١», page
      * before volume.
      */

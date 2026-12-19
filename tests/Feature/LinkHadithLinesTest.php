@@ -77,4 +77,25 @@ class LinkHadithLinesTest extends TestCase
         $html = $this->get('/fa/sources/hadith-mss/5/page/200')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('manuscripts.show', $byTitle->id) . '"', $html);
     }
+
+    public function test_a_library_the_lines_name_otherwise_is_the_sites()
+    {
+        // step 14.771: «قم، سید احمد زنجانی» is the site's «زنجانی (آیة الله)», and «آران و بیدگل، امامزاده هلال بن محمد» its «محمد
+        // هلال» of «آران کاشان» (config page_links.hadith-mss.holdings.libraries)
+        $source = Source::create(['code' => 'hadith-mss', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 60, 'title' => 'فهرستگان حدیث', 'short_name' => 'حدیث']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 6, 'facsimile_code' => 'hadith-6']);
+        $library = fn (string $city, string $name) => Library::create(['city' => $city, 'name' => $name, 'slug' => 'l-' . uniqid()]);
+        $work = Work::create(['primary_title' => 'الوافی', 'clean_title' => 'الوافی', 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (Library $lib, string $shelfmark) => Manuscript::create(['work_id' => $work->id, 'library_id' => $lib->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'sequence_number' => 1]);
+        $zanjani = $copy($library('قم', 'زنجانی (آیة الله)'), '49');
+        $hilal = $copy($library('آران کاشان', 'محمد هلال'), '64');
+
+        SourceItem::create(['source_id' => $source->id, 'source_volume_id' => $volume->id, 'volume_number' => 6, 'item_key' => '3001',
+            'position' => 1, 'page_start' => 280, 'page_end' => 280, 'title' => 'الوافی', 'title_normalized' => 'الوافی', 'text' => "3001. الوافی\n(عربی)"]);
+        $text = "3001. الوافی\n(عربی)\nنسخه‌ها:\n1/17170. قم، سید احمد زنجانی: 49، نسخ.\n2/17171. آران و بیدگل، امامزاده هلال بن محمد: 64، نسخ.";
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 280, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'hadith-mss', '--only' => 'holdings'])->assertSuccessful();
+        $this->assertSame([$zanjani->id, $hilal->id], DB::table('source_page_links')->where('kind', 'holding')->orderBy('offset')->pluck('target_id')->all());
+    }
 }
