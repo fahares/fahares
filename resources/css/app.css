@@ -2,6 +2,17 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The width from which the header shows its actions in full and its links wide apart (step 14.734): xl, and never
+   in Arabic, whose menu and sign-in label are about 120px longer than the 80rem the header has. There the header
+   stays the compact one that fits from lg, with its links a little wider from xl. */
+@custom-variant roomy {
+    @media (width >= 80rem) {
+        html:not([lang="ar"]) & {
+            @slot;
+        }
+    }
+}
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';

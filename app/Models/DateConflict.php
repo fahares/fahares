@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class DateConflict extends Model
 {
+    // @i18n
     public const FIELD_LABELS = ['birth' => 'تولد', 'death' => 'وفات', 'composition' => 'تألیف', 'copy' => 'کتابت', 'period' => 'دورۀ زندگی'];
 
     /**
@@ -27,7 +28,10 @@ class DateConflict extends Model
         return ($field === 'period' ? '' : 'تاریخ ') . self::FIELD_LABELS[$field];
     }
 
-    /** What is wrong, by the rule and the two dates it ties: rule => [a_field > b_field => label]. */
+    /**
+     * What is wrong, by the rule and the two dates it ties: rule => [a_field > b_field => label].
+     * @i18n
+     */
     public const LABELS = [
         Loader::RULE_LIFE => ['death>birth' => 'عمر بیش از ۱۰۰ سال', 'birth>death' => 'وفات پیش از تولد'],
         Loader::RULE_AUTHOR => ['composition>death' => 'تألیف پس از وفات مؤلف', 'birth>composition' => 'مؤلف هنگام تألیف کمتر از ۱۵ ساله'],

@@ -100,40 +100,41 @@
                             <div class="flex items-center gap-2">
                                 <span class="font-naskh text-[28px] font-bold text-ink leading-none group-hover:text-cinnabar transition-colors">{{ __('فهارس') }}</span>
                             </div>
-                            <span class="text-[11px] text-muted font-medium mt-1">{{ __('پایگاه جامع نسخه‌های خطی') }}</span>
+                            <span class="text-[11px] text-muted font-medium mt-1 lg:hidden roomy:inline">{{ __('پایگاه جامع نسخه‌های خطی') }}</span>
                         </div>
                     </a>
                 </div>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-ink">
-                    <a href="{{ route('search') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('search') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                {{-- below «roomy» (resources/css/app.css: from xl, never in Arabic) the links sit closer, the actions are icons and the brand loses its second line: with the language button and «جریده» the bar ran under the logo (step 14.734) --}}
+                <nav class="hidden lg:flex items-center gap-1 lg:gap-0 roomy:gap-1 text-sm lg:text-[13px] xl:text-sm font-semibold text-ink">
+                    <a href="{{ route('search') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('search') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('جست‌وجو') }}
                     </a>
-                    <a href="{{ route('subjects.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('subjects.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('subjects.index') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('subjects.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('موضوعات') }}
                     </a>
-                    <a href="{{ route('libraries.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('libraries.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('libraries.index') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('libraries.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('کتابخانه‌ها و مراکز') }}
                     </a>
-                    <a href="{{ route('catalogers.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('catalogers.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('catalogers.index') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('catalogers.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('فهرست‌نگاران') }}
                     </a>
-                    <a href="{{ route('sources.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('sources.*', 'source-pages.*', 'source-items.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('sources.index') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('sources.*', 'source-pages.*', 'source-items.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('منابع') }}
                     </a>
                     @if (config('app.posts_public'))
-                    <a href="{{ route('posts.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('posts.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('posts.index') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('posts.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('جریده') }}
                     </a>
                     @endif
-                    <a href="{{ route('contributions.index') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('contributions.*', 'contributors.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('contributions.index') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('contributions.*', 'contributors.*') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __(config('contributions.title')) }}
                     </a>
-                    <a href="{{ route('insights') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('insights', 'insights.topic') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('insights') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('insights', 'insights.topic') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('آمار') }}
                     </a>
-                    <a href="{{ route('about') }}" class="px-3 lg:px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('about') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
+                    <a href="{{ route('about') }}" class="px-3 lg:px-1 xl:px-2 roomy:px-3 py-2 rounded-lg whitespace-nowrap hover:text-cinnabar hover:bg-paper transition {{ request()->routeIs('about') ? 'text-cinnabar bg-amber-50/60 dark:bg-amber-950/20' : '' }}">
                         {{ __('درباره ما') }}
                     </a>
                 </nav>
@@ -176,13 +177,13 @@
                         @endphp
                         <div x-data="{ userMenuOpen: false }" class="relative">
                             <button @click="userMenuOpen = !userMenuOpen" aria-label="{{ __('حساب کاربری: :name', ['name' => auth()->user()->name]) }}"
-                                    class="relative flex items-center gap-2 p-1 sm:ps-1 sm:pe-3 lg:p-1 xl:ps-1 xl:pe-3 rounded-full border border-gold/40 bg-cinnabar/10 text-ink text-xs font-bold hover:border-gold transition cursor-pointer">
+                                    class="relative flex items-center gap-2 p-1 sm:ps-1 sm:pe-3 lg:p-1 roomy:ps-1 roomy:pe-3 rounded-full border border-gold/40 bg-cinnabar/10 text-ink text-xs font-bold hover:border-gold transition cursor-pointer">
                                 <x-ui.avatar :user="auth()->user()" size="sm" class="!w-7 !h-7" />
-                                <span class="hidden sm:inline lg:hidden xl:inline max-w-[120px] truncate">{{ auth()->user()->name }}</span>
+                                <span class="hidden sm:inline lg:hidden roomy:inline max-w-[120px] truncate">{{ auth()->user()->name }}</span>
                                 @if($unreadNotifications)
-                                    <span class="absolute -top-1 -end-1 sm:static lg:absolute xl:static px-1.5 min-w-[1.25rem] text-center rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold" title="{{ __('اعلان خوانده‌نشده') }}">{{ $unreadNotifications }}</span>
+                                    <span class="absolute -top-1 -end-1 sm:static lg:absolute roomy:static px-1.5 min-w-[1.25rem] text-center rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold" title="{{ __('اعلان خوانده‌نشده') }}">{{ $unreadNotifications }}</span>
                                 @endif
-                                <svg class="hidden sm:block lg:hidden xl:block w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg class="hidden sm:block lg:hidden roomy:block w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                                 </svg>
                             </button>
@@ -285,7 +286,7 @@
                             <svg class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                             </svg>
-                            <span class="lg:hidden xl:inline">{{ __('ورود / عضویت') }}</span>
+                            <span class="lg:hidden roomy:inline">{{ __('ورود / عضویت') }}</span>
                         </a>
                     @endauth
 
