@@ -226,7 +226,8 @@
                     @endforeach
                 </div>
                 <div>
-                    <div class="text-xs text-muted">{{ __('شمارۀ نسخه') }}</div>
+                    {{-- an unnumbered copy says «بی‌شماره» alone, with no «شمارۀ نسخه» above it (step 14.744) --}}
+                    @if($manuscript->shelfmark)<div class="text-xs text-muted">{{ __('شمارۀ نسخه') }}</div>@endif
                     <span class="font-naskh text-2xl font-bold text-cinnabar">@if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else {{ __('بی‌شماره') }} @endif</span>
                     <x-suggest.field name="shelfmark" class="ms-1" />
                     {{-- the number Fankha gave, where the printed catalogue gives another (step 14.554, backlog item 64) --}}
@@ -239,7 +240,7 @@
                     <!-- Where the copy was before it moved or was renumbered (older catalogs cite these) -->
                     <div class="pt-3 border-t border-line text-xs text-muted space-y-0.5">
                         @foreach($formerLocations as $former)
-                            <div>{{ __('نشانی پیشین:') }} <span class="text-ink font-semibold">{{ implode('، ', array_filter([\App\Support\Vocab::term($former['library'] ?? null), \App\Support\Vocab::term($former['city'] ?? null)])) ?: '—' }}، {{ __('شمارۀ') }} @if(isset($former['shelfmark']))<span dir="ltr">{{ Num::digits($former['shelfmark']) }}</span>@else {{ __('بی‌شماره') }} @endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> ({{ __('در :catalog', ['catalog' => Num::digits($former['catalog'])]) }})</span>@endif</div>
+                            <div>{{ __('نشانی پیشین:') }} <span class="text-ink font-semibold">{{ implode('، ', array_filter([\App\Support\Vocab::term($former['library'] ?? null), \App\Support\Vocab::term($former['city'] ?? null)])) ?: '—' }}، @if(isset($former['shelfmark'])){{ __('شمارۀ') }} <span dir="ltr">{{ Num::digits($former['shelfmark']) }}</span>@else{{ __('بی‌شماره') }}@endif</span>@if($extent = \App\Support\FormerLocation::extent($former))<span>، {{ $extent }}</span>@endif @if(isset($former['catalog']))<span> ({{ __('در :catalog', ['catalog' => Num::digits($former['catalog'])]) }})</span>@endif</div>
                         @endforeach
                     </div>
                 @endif
@@ -818,8 +819,12 @@
             <!-- Details -->
             <div class="space-y-1.5 text-start bg-paper p-3 rounded-2xl border border-stone-200/70 dark:border-stone-700/70 text-xs">
                 <div class="flex justify-between items-center">
-                    <span class="text-stone-400">{{ __('شماره نسخه:') }}</span>
-                    <span class="font-bold text-cinnabar">{{ $manuscript->shelfmark ?? __('بی‌شماره') }}</span>
+                    @if($manuscript->shelfmark)
+                        <span class="text-stone-400">{{ __('شمارۀ نسخه:') }}</span>
+                        <span class="font-bold text-cinnabar" dir="ltr">{{ $manuscript->shelfmark }}</span>
+                    @else
+                        <span class="font-bold text-cinnabar">{{ __('بی‌شماره') }}</span>
+                    @endif
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-stone-400">{{ __('کتابخانه:') }}</span>

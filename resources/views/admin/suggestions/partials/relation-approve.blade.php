@@ -294,7 +294,7 @@
             @include('admin.suggestions.partials.revision-field')
             @foreach($directFields as $directName => $directValue)<input type="hidden" name="{{ $directName }}" value="{{ $directValue }}">@endforeach
             <p class="leading-relaxed text-ink">
-                نشانی کنونی: <strong>{{ $target->libraryRecord?->name ?? $target->library ?? '—' }}</strong>{{ $target->city ? '، ' . $target->city : '' }}، شمارۀ <strong>{{ $target->shelfmark ?? 'بی‌شماره' }}</strong>.
+                نشانی کنونی: <strong>{{ $target->libraryRecord?->name ?? $target->library ?? '—' }}</strong>{{ $target->city ? '، ' . $target->city : '' }}، @if($target->shelfmark !== null)شمارۀ <strong>{{ $target->shelfmark }}</strong>@else<strong>بی‌شماره</strong>@endif.
                 نشانی پیشین در شناسنامۀ نسخه با عنوان «نشانی پیشین» می‌ماند و شمار نسخه‌های هر دو کتابخانه به‌روز می‌شود. این تغییر از «گزارش ممیزی» بازگرداندنی است.
             </p>
             <div class="space-y-1.5 p-3 bg-paper border border-line">
