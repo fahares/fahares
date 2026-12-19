@@ -17,7 +17,7 @@
                 <dd class="m-0 text-ink">{{ __($item['meaning']) }}</dd>
             @endforeach
             @if(! empty($legend['origin']))
-                <div class="col-span-2 pt-1.5 mt-1 border-t border-dashed border-line text-muted">{{ __('برگرفته از :source', ['source' => $source->title]) }}، {{ __($legend['origin']) }}</div>
+                <div class="col-span-2 pt-1.5 mt-1 border-t border-dashed border-line text-muted">{{ __('برگرفته از :source', ['source' => $source->shown_title]) }}، {{ __($legend['origin']) }}</div>
             @endif
         </dl>
     </details>

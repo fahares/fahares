@@ -157,7 +157,7 @@ class SourceItem extends Model
     {
         $code = $this->source?->hasPageImages() === false ? null : $this->sourceVolume?->facsimile_code;
 
-        return $code ? ['catalog' => $code, 'catalogName' => $this->source?->short_name ?: $this->source?->title,
+        return $code ? ['catalog' => $code, 'catalogName' => $this->source?->shown_name,
             'volume' => $this->volume_number, 'page' => $page ?? $this->page_start] : null;
     }
 }
