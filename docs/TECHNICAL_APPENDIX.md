@@ -19542,6 +19542,45 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - پس از آن: ج ۴۰ در تولید ۳۰۸ `entry_text`، ۲۶۶ `copy_text`، ۳۶۴ صفحۀ متن؛ صفحۀ متن ص ۱۲۲ و نسخۀ ۳۱۴۹۶۰ در fahares.net با ۲۰۰ و برگۀ `majlis-p2/v40/p0122.webp`. `/tmp` تولید پاک است؛ `fahares:reviewed-drift` پس از هر اجرا «Every reviewed correction still holds».
 - **برگۀ پیگیری:** ردیف ۴۳۸ `_bi-tasvir/results.tsv` اکنون `live` (۲۲۴ ارجاع در همان صفحه) و اکسل دوباره ساخته شد.
 
+### گام ۱۴.۷۶۵: متن صفحه از لایۀ OCR و hOCR، و برگه‌های دانشنامۀ ادب فارسی
+- **پرونده‌ها:** همه بیرون از git، در `../fahares-sources`. ابزارها در scratchpad جلسه بودند و در این گام به مخزن نیامدند. روش در `docs/SOURCE_PROTOCOL.md` (دام‌ها) ثبت شد.
+  - `brockelmann/text/v01-02.jsonl.gz`، `brockelmann-suppl/text/v01-03.jsonl.gz`.
+  - `storey/text/v01.jsonl.gz`، `v02.jsonl.gz`، و نقشه‌های `v01-{s1,f1,f2,f3}.map.json`.
+  - `rieu/v01-03.map.json` و `.jsonl.gz`.
+  - `melli/archive/v{11,12,14-19,22}.hocr.html`، `.jsonl.gz` و `MD5SUMS`.
+  - `dabf/archive-v01.pdf`، `archive-v04.pdf`.
+- **استخراج از لایۀ PDF (`pdftotext -q -raw`):**
+  - نقشۀ صفحه به برگه (یا «برگ:l»/«برگ:r» برای نیمه‌برگ، با بریدن `-x/-W`).
+  - شکستگی خط تیره‌دار به هم وصل شد. با `--heads` سنجیده شد که صفحه شمارۀ خودش را در خط‌های لبه دارد.
+  - حالت پیش‌فرض `pdftotext` OCR ذیل بروکلمان (DLI) را واژه‌به‌واژه در خط‌های جدا می‌شکند. با `-raw` سهم صفحه‌های دارای شمارۀ خود در ذیل ج ۱ از ۳۹۷/۹۷۴ به ۸۰۶/۹۷۴ رسید.
+- **فاصلۀ برگه تا صفحه:**
+  - بروکلمان و ذیل: نقشه‌های موجود `map.json`.
+  - استوری بخش ۱ (۱۹۲۷): برگه = صفحه + ۲۳، سنجیده با برگۀ سایت ص ۳۰. دفتر ۱: −۴۴؛ دفتر ۲: −۲۳۲؛ دفتر ۱۹۳۹: −۴۲۸.
+  - ریو (لایۀ متن PDFهای docibox): +۸، −۴۲۰، −۸۴۴.
+- **فهرست ملی (`catalogue-b9897ff5222f`، hOCR جفت‌برگ‌ها):**
+  - هر برگ از میانه با مرکز خط به دو صفحه بریده شد. واژه‌های عربی‌نویس از راست به چپ خوانده شدند. «»» در خطی که «« ندارد «،» است. ی/ک فارسی شد.
+  - **نقشه:** رأی هر برگ از شمارۀ سرصفحه (رقم‌های فاصله‌دار به هم وصل شدند) است: c = صفحۀ راست − ۲ × برگ.
+  - تنها رأی‌های ±۸ از فاصلۀ اصلی ماندند. هر برگ اکثریت پنجرۀ ۱۲تایی را با دست‌کم ۲ رأی می‌گیرد.
+  - رشته‌های دست‌کم ۳ برگه‌ای در ±۳ از فاصلۀ اصلی نگه داشته شدند، و میان دو رشتۀ هم‌فاصله پر شد. صفحۀ تکراری کنار رفت، و خط سرصفحه‌ای که تنها شماره است برداشته شد.
+  - ج ۱۵ برگ‌های ۱ تا ۲۳ را با c=−۱۹ نادرست جفت کرده بود (سنجیده با برگۀ ص ۱۹). از آن پس رشته‌های دورتر از ±۳ کنار می‌روند.
+  - لایۀ `_text.pdf` archive.org برای کتاب فارسی حرف‌به‌حرف جداست و به کار نمی‌آید.
+  - شمار صفحه‌ها: ج ۱۱ ۸۱۲، ج ۱۲ ۴۹۳، ج ۱۴ ۳۰۸، ج ۱۵ ۱۹۰، ج ۱۶ ۴۶۲، ج ۱۷ ۴۷۹، ج ۱۸ ۳۸۸، ج ۱۹ ۳۸۱، ج ۲۲ ۱۳۵.
+  - ۱۲ نمونه با برگۀ سایت یکی بود: ج ۱۱ ص ۱۰۰ و ۸۰۰، ج ۱۹ ص ۴۰۵، و یک صفحۀ تصادفی از هر جلد.
+- **دانشنامۀ ادب فارسی (`dabf`، ساختۀ `sources:import-bibliography-names`):**
+  - **ج ۱:** archive.org `1_20201122_20201122_2123`. برگه = صفحه + ۱۴، سنجیده در برگه‌های ۱۵، ۶۹، ۵۵۳، ۱۰۴۰ و ۱۰۵۰. صفحه‌های ۱ تا ۱۰۴۲.
+  - **ج ۴ بخش ۱:** `4_20201123_202011`. برگه = صفحه + ۱۶، سنجیده در برگه‌های ۳۰، ۱۰۰، ۵۰۰ و ۹۳۰. صفحه‌های ۱ تا ۹۲۱.
+  - هر دو بی لایۀ متن‌اند. folio ده صفحۀ ارجاع‌شده خوانده شد: ج ۱ ص ۲۵۵، ۳۵۴، ۴۲۵، ۵۵۰ و ۷۸۱؛ ج ۴ ص ۷۳، ۲۴۲، ۳۲۷، ۷۹۹ و ۹۰۱. ص ۹۰۱ همان مدخل «جوهر آفتابه‌چی» است که فنخا «تذکرة الواقعات» را به آن ارجاع داده.
+  - `extract_edition_pages.py --offset 14 --last 1042 --width 787` و `--offset 16 --last 921 --width 752`، ۱۹۴ MB.
+  - منبع پیکربندی ندارد. برگه از `source_volumes.facsimile_code` می‌آید (`SourceEntry::viewer`). پس `facsimile_code = dabf`، `page_first`/`page_last` جلدهای ۱ و ۴ نوشته شد و `metadata.images = false` برداشته شد.
+  - سنجش روی رونوشت: ۴۱ ارجاع از ۷۲ `viewer()` دارند: همۀ ۲۹ ارجاع ج ۱ و ۱۲ ارجاع ج ۴ تا ص ۹۲۱.
+- **پروداکشن (۲۸ آذر ۱۴۰۵، به اجازۀ کاربر):**
+  - **پشتیبان:** پیش از اجرا هیچ صفحۀ متنی برای این جلدها نبود (`backups/step13/step14_765_before.txt`)، پس بازگرداندن یعنی پاک کردن `source_pages` همان جلدها. ردیف‌های `dabf` در `step14_765_dabf_before.json` است.
+  - **متن:** `sources:import-pages {code} {file} --volume=N` برای هر جلد، در قفل `prod-run`. پرونده‌ها با `tar | prod-run` فرستاده شدند، با `md5sum -c` سنجیده شدند، و `/tmp` پس از آن پاک شد.
+  - مرحلۀ ۱ (بروکلمان، ذیل، استوری): ۵٬۵۰۹ صفحه. مرحلۀ ۲ (ریو و فهرست ملی): ۴٬۸۶۹ صفحه.
+  - **وارسی متن:** این صفحه‌ها پاسخ ۲۰۰ و متن درست دادند: `brockelmann/1/page/302`، `brockelmann-suppl/2/page/601`، `storey/1/page/30`، `storey/2/page/219`، `rieu/2/page/600`، `catalogue-b9897ff5222f/11/page/100` و `19/page/155`.
+  - **`sources:link-coverage`:** تنها جفت‌های تاریخ و ارجاع‌های غربی خوانده نشدند. شکل ارجاع تازه‌ای لازم نبود.
+  - **برگه‌های dabf:** ۱٬۹۶۳ تصویر با `tar | ssh fahares-app` به `storage/app/public/catalogs/dabf` رفت و `md5sum -c` یکی بود. سپس همان اسکریپت tinker رونوشت با `prod-run` اجرا شد.
+
 ### گام ۱۴.۷۶۶: قطعیت کاتب و محل، `<x-certainty>`، JSON-LD
 
 - مهاجرت `2026_12_19_600001_add_certainty_to_scribes_and_copy_place`: `manuscripts.scribe_certainty`، `scribe_hedge_raw`، `copy_place_certainty`، `copy_place_hedge_raw`؛ `manuscript_people.certainty`، `hedge_raw` (ADD COLUMN nullable، آنی).
@@ -19553,6 +19592,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `OpenData\Tables`: ستون‌های تازه در `manuscripts` و `manuscript_people`. یافتۀ جانبی: جدول «کاتبان نسخه‌ها» در داده‌های باز هنوز از جدول کهنۀ `manuscript_scribe` ساخته می‌شود، نه از `manuscript_people`.
 - آزمون: `CertaintyMarksTest` (۵ آزمون). تمرین روی `fahares_prod`: دستور با `--apply` و بی آن (اجرای دوم ۰)؛ صفحه‌های `/fa` و `/ar` (`LOCALE_AR_STATUS=public`) نسخۀ ۱۱۶۶۳ و ۱۰۱۷۵ و شخص ۱۷۱ و ۶۰۲.
 - اجرای پروداکشن (۲۸ آذر ۱۴۰۵، پس از دستۀ ۵۸۵): پشتیبان فقط‌خواندنی از ۳٬۶۹۸ نسخه و ۴۱۵ ردیف `manuscript_people` (ستون‌های نام، یادداشت، محل و قطعیت؛ `fahares-sources/backups/step13/step14_766_scribes_places_before.json.gz`). اجرای آزمایشی همان شمار رونوشت. `prod-run certainty-plan -- php artisan fahares:split-scribe-hedges --apply`: scribe_name ۳۱۵، scribe_row_matched ۲۱۵، row_note ۱۴۵، place ۳٬۰۸۷، protected ۰؛ اجرای دوباره ۰؛ `fahares:reviewed-drift` بی مورد. پس از اجرا: `scribe_certainty` ۳۱۵، `copy_place_certainty` ۳٬۰۸۷، `manuscript_people.certainty` ۳۶۰.
+
+### گام ۱۴.۷۶۷: عکس جلد منابع
+- **روش:** نامزدها با اسکریپت به webp با عرض ۶۴۰ پیکسل تبدیل شدند. برگه‌های تماس ساخته و با چشم دیده شدند. پرونده‌ها به نام کد منبع در `public/images/sources/covers/{code}.webp` گذاشته شدند (`Source::coverUrl` با `is_file`).
+- **کنار رفتند (۱۳):**
+  - کتاب یا چاپ دیگر: `catalogue-b89f67efe34f`، `amir-najaf`، `brockelmann-suppl`، `catalogue-844bb8bee31a` (فهرست چاپی‌ها)، `brockelmann` (کتاب ۱۹۰۹)، `kamil-athir`، `dhayl-hanabila` و `catalogue-43064d22d8a0`.
+  - جلد سفید یا ساده: `storey`، `ahl-al-bayt`، `rieu`، `tabaqat-shafiiyya-shuhba` و `ilal-mutanahiya`.
+- **جابه‌جا:** جلد یافته برای `asnawi` طبقات ابن قاضی شهبه بود و به `tabaqat-shafiiyya-shuhba` رفت.
+- **صفحۀ عنوان PDFهای موجود:** `brockelmann` (برگ ۶)، `brockelmann-suppl` (ذیل ج ۱، برگ ۶) و `storey` (بخش ۱، برگ ۲).
+- **فهرست:** `../fahares-sources/_survey-availability/covers_index.tsv` (نامزدها و سرچشمه‌شان) و `nocover.txt` (۳۹ منبع بی‌جلد).
 
 ### گام ۱۴.۷۶۸: `within` با `strict` (اعیان)
 - **پیکربندی:** `page_links.ayan.references.see.within = ['min_words' => 3, 'strict' => true, 'honours' => [...]]`.
