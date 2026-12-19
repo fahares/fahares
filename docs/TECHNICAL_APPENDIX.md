@@ -19384,3 +19384,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آستانه:** `DROP_SHARE = 0.02`، و افت دست‌کم ۵.
 - **ترتیب اجرا:** گزیدۀ پیشین پیش از نوشتن خوانده می‌شود و با تاریخ تغییرش کپی می‌شود. سپس خطوط `DROP code counter: was → now` چاپ می‌شوند، و با `--fail-on-drop` خروج ۱ است.
 - **اسکریپت:** `scripts/dev/coverage-watch` در `/var/www/html` (نسخۀ اصلی) و با `DB_DATABASE=fahares_prod`، `CACHE_STORE=array` و `SCOUT_DRIVER=null` اجرا می‌شود. گزارشش در `~/.fahares/coverage-watch.tsv` است.
+### گام ۱۴.۷۴۵: هشت شمارۀ گرفته‌شده
+
+- اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` با query builder، چک `ProtectedColumns`، `AuditLog` «update» با `corpus_fix` = «step 14.745 taken shelfmarks read from the catalogues (user decision)»؛ `ManuscriptReview` (`fankha_shelfmark`) با `status = fixed` و `decision` به همان شکل گام ۱۴.۷۱۶ (`step`، `evidence`، `audit_log`). داوری‌ها در `fahares-sources/fankha/pdf-check/shelfmarks/verdict_5.json`.
+- هشدار تازه در `INSTRUCTIONS.md` همان پوشه: شمارۀ مجموعه در برخی فهرست‌ها سرعنوانِ پیش از مدخل است (گام ۱۴.۷۴۲).
