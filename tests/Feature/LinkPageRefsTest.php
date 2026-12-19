@@ -394,6 +394,31 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame([[$sakuni->id, 'إسماعيل بن أبي زياد مسلم', 'see:start']], $links->map(fn ($l) => [$l->target_id, $l->span, $l->method])->all());
     }
 
+    public function test_rayhanas_biunwan_links_the_entry_of_that_name()
+    {
+        // step 14.733: «بعنوان حافظ ابرو خواهد آمد», «بعنوان دربندی نگارش دادیم» (one word, Rayhana's entries being by the
+        // name a man is known by), the start of «ابو یوسف قاضی- یعقوب بن ابراهیم»; another name of the man above is no
+        // matter; «شهید ثانی» is not the family «آل الشهید ثانی»
+        $rayhana = Source::create(['code' => 'rayhana', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'ریحانة الادب']);
+        $volume = SourceVolume::create(['source_id' => $rayhana->id, 'volume_number' => 2, 'facsimile_code' => 'rayhana']);
+        $entry = fn (int $page, string $title, int $n) => SourceItem::create(['source_id' => $rayhana->id, 'source_volume_id' => $volume->id,
+            'volume_number' => 2, 'item_key' => "2-{$n}", 'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title,
+            'title_normalized' => $title, 'page_start' => $page, 'page_end' => $page, 'text' => $title]);
+        $hafiz = $entry(9, 'حافظ آبرو', 1);
+        $darbandi = $entry(20, 'دربندی', 2);
+        $yusuf = $entry(321, 'ابو یوسف قاضی- یعقوب بن ابراهیم', 3);
+        $entry(465, 'آل الشهید ثانی', 4);
+        $text = "آبرو بعنوان حافظ ابرو خواهد آمد.\nآقا دربندی بعنوان دربندی نگارش دادیم.\n"
+            . "انصاری یعقوب بن ابراهیم در باب کنی بعنوان ابو یوسف قاضی خواهد آمد.\nشیخ زین الدین بعنوان شهید ثانی خواهد آمد.";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 100, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'rayhana', '--only' => 'references'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->orderBy('offset')->get();
+        $this->assertSame([[$hafiz->id, 'حافظ ابرو'], [$darbandi->id, 'دربندی'], [$yusuf->id, 'ابو یوسف قاضی']],
+            $links->map(fn ($l) => [$l->target_id, $l->span])->all());
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config

@@ -362,7 +362,10 @@ class LinkPageRefsCommand extends Command
             return true;
         }
         $words = array_diff(explode(' ', $subject), explode(' ', $named),
-            ['', 'بن', 'ابن', 'ابو', 'ابی', 'بنت', 'ام', 'شیخ', 'سید', 'و', 'او', 'یقال', 'ه', 'ع', 'ص', 'اقا', 'میرزا', 'ملا', 'حاج', 'مولی', 'مولاهم']);
+            ['', 'بن', 'ابن', 'ابو', 'ابی', 'بنت', 'ام', 'شیخ', 'سید', 'و', 'او', 'یقال', 'ه', 'ع', 'ص', 'اقا', 'میرزا', 'ملا', 'حاج', 'مولی', 'مولاهم',
+                // Rayhana's «… - در باب سوم کنی ذیلا بعنوان», «که شرح حالش هم بعنوان»
+                'در', 'باب', 'کنی', 'اول', 'دوم', 'دویم', 'سوم', 'سیم', 'سیوم', 'قسمت', 'ذیلا', 'زیر', 'تحت', 'که', 'است', 'شرح', 'حال', 'حالش',
+                'ترجمه', 'مولف', 'هم', 'نیز', 'اوست', 'وی', 'خاتمه', 'همین', 'کتاب', 'اینجا', 'انشاء', 'الله', 'تعالی']);
         $words = array_filter($words, fn ($w) => mb_strlen($w) >= 2);
         if (! $words) {
             return true;
@@ -427,8 +430,14 @@ class LinkPageRefsCommand extends Command
         // al-A'yan's «ياتي بعنوان الحسن بن أبي سعيد هاشم» (step 14.730): a name of three words or more may be the start of
         // one entry's title («… هاشم المكاري»); one of two words only the whole of it
         [$pattern, $prefix] = is_array($config) ? [$config['pattern'], (int) ($config['prefix_words'] ?? 0)] : [$config, 0];
+        // Rayhana's entries are by the one name a man is known by («دربندی»): a name of one word is read there
+        $least = is_array($config) ? (int) ($config['min_words'] ?? 2) : 2;
+        // and its references stand under another name of the same man («ملا ظهوری ← ظهوری»): no check of the name above
+        $checked = is_array($config) ? (bool) ($config['subject_check'] ?? true) : false;
         $sorted = [];
-        $norm = fn (string $t) => trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\s]/u', ' ', \App\Sources\Bibliography\ItemMatcher::norm($t))));
+        // «آل» is a family, not an article: «آل الشهید ثانی» is not «شهید ثانی» (Rayhana, step 14.733)
+        $norm = fn (string $t) => trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\s]/u', ' ',
+            \App\Sources\Bibliography\ItemMatcher::norm(preg_replace('/(?<![\p{L}\p{M}])آل(?=\s)/u', 'خاندان', $t)))));
         $byTitle = [];
         foreach (DB::table('source_items')->where('source_id', $source->id)->whereIn('kind', [SourceItem::KIND_ENTRY, SourceItem::KIND_SUB_ENTRY])
             ->get(['id', 'title']) as $item) {
@@ -440,7 +449,7 @@ class LinkPageRefsCommand extends Command
         }
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($pattern, $prefix, $norm, $byTitle, $sorted, &$links, &$count) {
+        $this->pages($source, function (PageText $text) use ($pattern, $prefix, $least, $checked, $norm, $byTitle, $sorted, &$links, &$count) {
             $page = (string) $text->page->text;
             preg_match_all($pattern, $page, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             foreach ($m as $x) {
@@ -454,7 +463,7 @@ class LinkPageRefsCommand extends Command
                 $holder = $text->holder($offset);
                 $key = $norm($title);
                 $words = substr_count($key, ' ') + 1;
-                if ($prefix && $words < 2) {
+                if ($prefix && $words < $least) {
                     $count['see:short'] = ($count['see:short'] ?? 0) + 1;
 
                     continue;
@@ -462,7 +471,7 @@ class LinkPageRefsCommand extends Command
                 $ids = array_values(array_diff($byTitle[$key] ?? [], [$holder?->id]));
                 $method = match (count($ids)) { 0 => 'see:none', 1 => 'see', default => 'see:several' };
                 // a short whole name («إسماعيل بن علي», «حسين بن قاسم») is held to the name it stands under too
-                if ($prefix && count($ids) === 1 && $words <= 3
+                if ($checked && count($ids) === 1 && $words <= 3
                     && ! $this->subjectAgrees($page, $x[0][1], $key, (string) DB::table('source_items')->where('id', $ids[0])->value('title'), $norm)) {
                     [$ids, $method] = [[], 'see:other-subject'];
                 }
@@ -476,7 +485,7 @@ class LinkPageRefsCommand extends Command
                     $method = match (count($ids)) { 0 => 'see:none', 1 => 'see:start', default => 'see:start:several' };
                     // «الحسين البشنوي ياتي بعنوان الحسين بن داود» names a man of many: the name the reference stands under,
                     // when it has a word of its own (a nisba, a title), must share one with the entry's title
-                    if (count($ids) === 1 && ! $this->subjectAgrees($page, $x[0][1], $key, (string) DB::table('source_items')->where('id', $ids[0])->value('title'), $norm)) {
+                    if ($checked && count($ids) === 1 && ! $this->subjectAgrees($page, $x[0][1], $key, (string) DB::table('source_items')->where('id', $ids[0])->value('title'), $norm)) {
                         [$ids, $method] = [[], 'see:start:other-subject'];
                     }
                 }

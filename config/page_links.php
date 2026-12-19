@@ -188,6 +188,16 @@ return [
             ],
         ],
     ],
+    // Rayhanat al-Adab (step 14.733): «بعنوان خطیب خوارزمی نگارش دادیم», «… بعنوان حافظ ابرو خواهد آمد», «بعنوان رضی شاطبی مذکور شد»: the
+    // entry of that name (its entries are by the name a man is known by), as al-A'yan's (LinkPageRefsCommand::see)
+    'rayhana' => [
+        'references' => [
+            'see' => [
+                'pattern' => '/(?<![\p{L}\p{M}])(?:ب|به[^\S\n]*)عنوان[^\S\n]+(?<title>[^.،؛:\n()«»\[\]\-]{2,60}?)[^\S\n]+(?:خواهد[^\S\n]+آمد|نگارش[^\S\n]+(?:دادیم|یافت|یافته|خواهیم)|مذکور[^\S\n]+(?:شد|گردید|است|میگردد|می‌گردد)|گذشت|ذکر[^\S\n]+(?:شد|کردیم|خواهد))/u',
+                'prefix_words' => 3, 'min_words' => 1, 'subject_check' => false,
+            ],
+        ],
+    ],
     'mushar-fa' => [
         'references' => [
             'see' => '/\(?[^\S\n]*رجوع[^\S\n]+شود[^\S\n]+به[^\S\n]*\)?[^\S\n]*(?<title>[^\n()]{2,80}?)[^\S\n]*(?=[.)]|\n|$)/u',
