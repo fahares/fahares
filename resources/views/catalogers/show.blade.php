@@ -252,7 +252,7 @@
                             @php $place = (new \App\Support\RecordSources($m->sourceEntries))->cards()->first(); @endphp
                             <li class="py-3 flex items-start gap-3">
                                 <div class="min-w-0 flex-1">
-                                    <a href="{{ route('manuscripts.show', $m) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar transition">{{ $m->work?->clean_title ?: ($m->work?->primary_title ?: __('نسخۀ خطی')) }}</a>
+                                    <a href="{{ route('manuscripts.show', $m) }}" class="font-naskh text-base font-bold text-ink hover:text-cinnabar transition">{{ $m->work?->shown_clean_title ?: ($m->work?->shown_title ?: __('نسخۀ خطی')) }}</a>
                                     <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted mt-0.5">
                                         <span>{{ __('از :author', ['author' => $m->work?->effective_author?->name ?? __('ناشناخته')]) }}</span>
                                         <span class="text-ink" title="{{ $m->libraryRecord?->display_name }}">{{ $m->libraryRecord?->short_name ?? \App\Support\Vocab::term($m->library) }}</span>

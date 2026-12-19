@@ -147,7 +147,7 @@
                                     onauxclick="if (event.button === 1) { window.open('{{ route('manuscripts.show', $ms) }}', '_blank'); }"
                                     class="hover:bg-paper cursor-pointer transition">
                                     <td class="py-2.5 px-3">
-                                        <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" onclick="event.stopPropagation()">{{ $ms->work?->primary_title ?? __('نسخۀ بی‌عنوان') }}</a>
+                                        <a href="{{ route('manuscripts.show', $ms) }}" class="font-semibold hover:text-cinnabar" onclick="event.stopPropagation()">{{ $ms->work?->shown_title ?? __('نسخۀ بی‌عنوان') }}</a>
                                     </td>
                                     <td class="py-2.5 px-3">{{ $ms->work?->effective_author?->tr('name') ?? $ms->work?->effective_author_name ?? '—' }}</td>
                                     <td class="py-2.5 px-3 font-semibold">@if($ms->shelfmark)<span dir="ltr">{{ Num::digits($ms->shelfmark) }}</span><x-series-mark :manuscript="$ms" />@else {{ __('بی‌شماره') }} @endif</td>

@@ -129,7 +129,7 @@
                                 @foreach($links as $link)
                                     <li class="flex items-start gap-1" data-machine-item="{{ $link->reviewKey() }}" data-item-link>
                                         <span class="min-w-0">
-                                            <a href="{{ route('works.show', $link->citable) }}" class="font-bold text-ink hover:text-cinnabar">{{ $link->citable->primary_title }}</a>
+                                            <a href="{{ route('works.show', $link->citable) }}" class="font-bold text-ink hover:text-cinnabar">{{ $link->citable->shown_title }}</a>
                                             @if($link->citable->author_label)<span class="text-xs text-muted">، {{ $link->citable->author_label }}</span>@endif
                                         </span>
                                         @if($link->isAwaitingReview())
@@ -201,7 +201,7 @@
                             @else
                                 <div class="book-sheet__headline">
                                     @if($workUrl && ! $title)
-                                        <a href="{{ $workUrl }}" class="book-sheet__heading book-sheet__heading--work" title="{{ $work->citable->primary_title }}" data-entry-heading data-work-link>{{ \App\Support\PrintedPage::text($lines[0]) }}</a>
+                                        <a href="{{ $workUrl }}" class="book-sheet__heading book-sheet__heading--work" title="{{ $work->citable->shown_title }}" data-entry-heading data-work-link>{{ \App\Support\PrintedPage::text($lines[0]) }}</a>
                                     @else
                                         <span class="book-sheet__heading" data-entry-heading>{{ \App\Support\PrintedPage::text($lines[0]) }}</span>
                                     @endif
@@ -212,7 +212,7 @@
                                     @if($rest !== '')<span class="book-sheet__rest">{{ \App\Support\PrintedPage::text($rest, $author) }}</span>@endif
                                 </div>
                                 @if($title)
-                                    <div class="whitespace-pre-line">@if($workUrl)<a href="{{ $workUrl }}" class="book-sheet__heading book-sheet__heading--work" title="{{ $work->citable->primary_title }}" data-work-link>{{ \App\Support\PrintedPage::text($title) }}</a>@else<span class="book-sheet__heading">{{ \App\Support\PrintedPage::text($title) }}</span>@endif{{ \App\Support\PrintedPage::text(rtrim($lines[1]), $author) }}</div>
+                                    <div class="whitespace-pre-line">@if($workUrl)<a href="{{ $workUrl }}" class="book-sheet__heading book-sheet__heading--work" title="{{ $work->citable->shown_title }}" data-work-link>{{ \App\Support\PrintedPage::text($title) }}</a>@else<span class="book-sheet__heading">{{ \App\Support\PrintedPage::text($title) }}</span>@endif{{ \App\Support\PrintedPage::text(rtrim($lines[1]), $author) }}</div>
                                 @elseif(isset($lines[1]) && trim($lines[1]) !== '')
                                     <div class="whitespace-pre-line">{{ \App\Support\PrintedPage::text(trim($lines[1], "\n"), $author) }}</div>
                                 @endif

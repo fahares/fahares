@@ -107,7 +107,7 @@
         @if($others->isNotEmpty())
             <section class="space-y-2" x-data="{ q: '' }" data-compare-others>
                 <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="text-sm font-bold text-ink">{{ __('نسخه‌های دیگر «:title»', ['title' => $copies->first()->work?->primary_title]) }}</h2>
+                    <h2 class="text-sm font-bold text-ink">{{ __('نسخه‌های دیگر «:title»', ['title' => $copies->first()->work?->shown_title]) }}</h2>
                     <input x-model="q" placeholder="{{ __('پالایش با کتابخانه، شماره یا تاریخ…') }}" class="ms-auto w-64 max-w-full text-xs border border-line-strong rounded-sm px-2 py-1 bg-paper">
                 </div>
                 <ul class="bg-surface rounded-sm border border-line divide-y divide-line max-h-96 overflow-y-auto text-sm">

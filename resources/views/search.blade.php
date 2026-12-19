@@ -285,13 +285,13 @@
                         @foreach($results as $work)
                             <li class="py-4 space-y-1.5" data-pos="{{ ($results->currentPage() - 1) * $results->perPage() + $loop->iteration }}">
                                 <div class="flex items-baseline gap-2">
-                                    <a href="{{ route('works.show', $work) }}" class="font-naskh text-lg sm:text-xl font-bold text-ink hover:text-cinnabar transition leading-relaxed">@highlight($work->primary_title, $query)</a>
+                                    <a href="{{ route('works.show', $work) }}" class="font-naskh text-lg sm:text-xl font-bold text-ink hover:text-cinnabar transition leading-relaxed">@highlight($work->shown_title, $query)</a>
                                     <span class="leader hidden sm:block" aria-hidden="true"></span>
                                     <a href="{{ route('works.show', $work) }}#manuscripts" class="ms-auto sm:ms-0 text-xs text-muted tabular-nums whitespace-nowrap hover:text-cinnabar">{{ trans_choice(':count نسخه', $work->manuscripts_count, ['count' => Num::num($work->manuscripts_count)]) }}</a>
                                 </div>
                                 @if(($work->clean_title && $work->clean_title !== $work->primary_title) || ($work->match_reason ?? null))
                                     <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
-                                        @if($work->clean_title && $work->clean_title !== $work->primary_title)<span>@highlight($work->clean_title, $query)</span>@endif
+                                        @if($work->clean_title && $work->clean_title !== $work->primary_title)<span>@highlight($work->shown_clean_title, $query)</span>@endif
                                         @if($work->match_reason ?? null)<x-ui.chip class="!text-[11px] !py-0">{{ $work->match_reason }}</x-ui.chip>@endif
                                     </div>
                                 @endif
@@ -324,7 +324,7 @@
                         @foreach($results as $ms)
                             <li class="py-4 space-y-1.5" data-pos="{{ ($results->currentPage() - 1) * $results->perPage() + $loop->iteration }}">
                                 <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                    <a href="{{ route('manuscripts.show', $ms) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">@highlight($ms->work?->primary_title ?? __('نسخۀ بی‌عنوان'), $query)</a>
+                                    <a href="{{ route('manuscripts.show', $ms) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">@highlight($ms->work?->shown_title ?? __('نسخۀ بی‌عنوان'), $query)</a>
                                     @if($ms->is_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">{{ $ms->autograph_label }}</x-ui.chip>@endif
                                     @if($ms->century_text)<span class="ms-auto text-xs text-muted whitespace-nowrap">{{ Num::digits($ms->century_text) }}</span>@endif
                                 </div>
@@ -423,7 +423,7 @@
                                     <div class="flex flex-wrap items-center gap-2 text-xs">
                                         <span class="text-muted">{{ __('در فهارس:') }}</span>
                                         @foreach($item->linked_works as $linked)
-                                            <a href="{{ route('works.show', $linked) }}" class="text-cinnabar hover:underline">{{ $linked->primary_title }}</a>@if(! $loop->last)<span class="text-muted">·</span>@endif
+                                            <a href="{{ route('works.show', $linked) }}" class="text-cinnabar hover:underline">{{ $linked->shown_title }}</a>@if(! $loop->last)<span class="text-muted">·</span>@endif
                                         @endforeach
                                     </div>
                                 @endif

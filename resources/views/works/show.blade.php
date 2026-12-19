@@ -83,7 +83,7 @@
         <span aria-hidden="true">/</span>
         <a href="{{ route('search', ['type' => 'works']) }}" class="hover:text-cinnabar">{{ __('آثار') }}</a>
         <span aria-hidden="true">/</span>
-        <span class="text-ink font-semibold truncate">{{ $work->primary_title }}</span>
+        <span class="text-ink font-semibold truncate">{{ $work->shown_title }}</span>
     </nav>
 
     <!-- WORK HEADER -->
@@ -91,15 +91,15 @@
         <p class="text-xs font-bold text-cinnabar">{{ __('شناسنامۀ اثر') }}</p>
         @if($wholes->isNotEmpty())
             <p class="text-sm text-muted" data-part-of>{{ __('بخشی از:') }}
-                @foreach($wholes as $whole)<a href="{{ route('works.show', $whole) }}" class="font-bold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $whole->primary_title }}</a>@unless($loop->last)، @endunless @endforeach
+                @foreach($wholes as $whole)<a href="{{ route('works.show', $whole) }}" class="font-bold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $whole->shown_title }}</a>@unless($loop->last)، @endunless @endforeach
             </p>
         @endif
         <h1 class="font-naskh text-[26px] sm:text-[38px] font-bold leading-[1.6] text-ink text-balance">
-            <x-suggest.centered name="primary_title">{{ $work->primary_title }}</x-suggest.centered>
+            <x-suggest.centered name="primary_title">{{ $work->shown_title }}</x-suggest.centered>
         </h1>
 
         @if($work->clean_title && $work->clean_title !== $work->primary_title)
-            <p class="text-sm text-muted">{{ __('عنوان پیراسته:') }} <span class="text-ink">{{ $work->clean_title }}</span></p>
+            <p class="text-sm text-muted">{{ __('عنوان پیراسته:') }} <span class="text-ink">{{ $work->shown_clean_title }}</span></p>
         @endif
 
         <p class="text-xs text-muted" dir="ltr" @unless($work->transliteration) x-show="$store.suggest.on" x-cloak @endunless>
@@ -655,7 +655,7 @@
             <div class="space-y-1.5 text-start bg-paper p-3 rounded-2xl border border-stone-200/70 dark:border-stone-700/70 text-xs">
                 <div class="flex justify-between items-center">
                     <span class="text-stone-400">{{ __('عنوان اثر:') }}</span>
-                    <span class="font-bold text-cinnabar truncate max-w-[200px]">{{ $work->primary_title }}</span>
+                    <span class="font-bold text-cinnabar truncate max-w-[200px]">{{ $work->shown_title }}</span>
                 </div>
                 @if($work->effective_author || $work->effective_author_name)
                     <div class="flex justify-between items-center">

@@ -11,7 +11,7 @@
     <section class="p-3 border border-line bg-paper space-y-1.5 min-w-0">
         <h3 class="text-[11px] font-bold text-muted m-0">{{ __('اثر') }}</h3>
         @if($work)
-            <a href="{{ route('works.show', $work) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar break-words leading-7">{{ $work->primary_title }}</a>
+            <a href="{{ route('works.show', $work) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar break-words leading-7">{{ $work->shown_title }}</a>
             <p class="m-0 text-xs sm:text-sm text-ink">{{ __('پدیدآور در فهرست:') }} <b>{{ $work->author_name }}</b></p>
             @if($translit)<p class="m-0 text-xs text-muted" dir="ltr">{{ $translit }}</p>@endif
             <p class="m-0 text-[11px] text-muted">

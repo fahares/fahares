@@ -17,7 +17,7 @@
         <h3 class="text-[11px] font-bold text-muted m-0">{{ __('نسخه در فهارس') }}</h3>
         <p class="m-0 font-bold text-ink leading-7 break-words">
             @if($copy)
-                <a href="{{ route('manuscripts.show', $copy) }}" target="_blank" class="hover:text-cinnabar">{{ $work?->primary_title ?? __('نسخه') }}</a>
+                <a href="{{ route('manuscripts.show', $copy) }}" target="_blank" class="hover:text-cinnabar">{{ $work?->shown_title ?? __('نسخه') }}</a>
             @endif
         </p>
         @if($work?->author_name)

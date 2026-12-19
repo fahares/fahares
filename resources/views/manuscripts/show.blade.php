@@ -102,7 +102,7 @@
         <a href="{{ route('search', ['type' => 'manuscripts']) }}" class="hover:text-cinnabar">{{ __('نسخه‌ها') }}</a>
         <span aria-hidden="true">/</span>
         @if($manuscript->work)
-            <a href="{{ route('works.show', $manuscript->work) }}" class="hover:text-cinnabar truncate max-w-xs">{{ $manuscript->work->primary_title }}</a>
+            <a href="{{ route('works.show', $manuscript->work) }}" class="hover:text-cinnabar truncate max-w-xs">{{ $manuscript->work->shown_title }}</a>
             <span aria-hidden="true">/</span>
         @endif
         <span class="text-ink font-semibold">@if($manuscript->shelfmark)<span dir="ltr">{{ Num::digits($manuscript->shelfmark) }}</span><x-series-mark :manuscript="$manuscript" />@else {{ __('شناسنامۀ نسخه') }} @endif</span>
@@ -113,7 +113,7 @@
         <p class="text-xs font-bold text-cinnabar">{{ __('شناسنامۀ نسخۀ خطی') }}</p>
         @if($manuscript->work)
             <h1 class="font-naskh text-[26px] sm:text-[36px] font-bold leading-[1.6] text-ink text-balance">
-                <a href="{{ route('works.show', $manuscript->work) }}" class="hover:text-cinnabar transition">{{ $manuscript->work->primary_title }}</a>
+                <a href="{{ route('works.show', $manuscript->work) }}" class="hover:text-cinnabar transition">{{ $manuscript->work->shown_title }}</a>
             </h1>
             @if($manuscript->work->effective_author)
                 <p class="text-sm text-ink">
