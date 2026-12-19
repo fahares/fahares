@@ -19439,6 +19439,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **قالب:** `contributions/text-item.blade.php` (نشانه‌های `data-contribution-note` و `data-contribution-correction`)؛ برچسب آمار «اصلاح و تعلیق»، نوار سپاس `trans_choice(':count مشارکت')`، «نخستین مشارکت:». کلید بی‌مصرف `:count اصلاح` از `lang/ar.json` برداشته شد (`TranslationsTest` صورت جمع را فقط بر کلید `trans_choice` می‌پذیرد).
 - **آمار «رکورد اصلاح‌شده»** فقط رکوردهای پیشنهادها را می‌شمارد؛ جای متن رکورد نیست.
 
+### گام ۱۴.۷۵۴: `SeriesMarks`
+
+- `SeriesMarks::kind($libraryId)` (یک پرس‌وجو: `melli`، `rows` یا null)، `row()`، `bare($kind, $shelfmark)`، `forms($kind, $printed)`، `carry($kind, $present, $printed)`. ردیف تنها برای کتابخانۀ `thran-alhyat-40` خوانده می‌شود؛ جای دیگر حرف پایانی بخشی از شماره است («1125الف»). `MelliSeries` برای سری‌های ملی می‌ماند و `SeriesMarks` آن را صدا می‌زند.
+- اسکریپت نوشتن یک‌باره است: ستون‌های `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، چک `ProtectedColumns` و هم‌خوانی شمارۀ کنونی با `writes.json`، `AuditLog` «update» با `corpus_fix` = «step 14.754 Faculty of Theology row letters (user decision)»، و `DerivedData::syncCopies`.
+
 ### گام ۱۴.۷۵۵: مجلس ج ۲/۴۰ (#۴۳۸) از کانال «دستنویس»
 
 - **یافتن:** `tdl chat export --all --with-content` برای ۳۰ کانال (فهرست در `../fahares-sources/telegram-other-channels/`: `exports/*.json.gz`، `docs.tsv` همۀ پیام‌های پرونده‌دار، `needed-matches.tsv` نامزدهای ۱۰۶ جلد برگۀ «مورد نیاز»، README). رأی دوازده پروندۀ دانلودشده در `../fahares-sources/_a1-files.tsv` با کلید `tg:…`: اهدایی رهبری ج ۲ (دو .doc) و ج ۳ بخش ۲ (PDF از Word، «مسالک الافهام» ص ۶۱۸–۶۳۵ در برابر ۶۲۸–۶۴۲ فنخا) و «فهرس مكتبة آستان» کانال «کتاب‌شناسی‌ها» (ج ۲، ۳، ۵، ۲۳–۲۵) بازتایپ Word؛ «مسجد اعظم ج ۴» همان چاپ استادی؛ «آستان قدس ج ۱ (قدیم)» چاپ دیگر ج ۱.
@@ -19475,10 +19480,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **معنای دو عدد:** صفحه‌های متن سایت (منابع 100020 و 100049) از ص ۱ چاپی آغاز می‌شوند (برگ ۲۰ PDF). مقدمه در برگ‌های ۱ تا ۱۹ `fahares-sources/golpaygani/d1199476.pdf` است. بند ۳ «نکاتی دربارۀ این فهرست» (ص ۱۲–۱۳ چاپی، برگ‌های ۱۷–۱۸) می‌گوید: عدد پس از خط تیره «شمارۀ نسخه» است و عددِ پس از ممیزِ آن جای رساله در مجموعه. عدد پیش از خط تیره «شمارۀ صورت» است و پس از ممیزِ آن «شمارۀ مخرج». نمونه «۷۷۹۹/۲-۳۹/۱۷۹» است: نسخۀ ۷۷۹۹، رسالۀ دوم؛ صورت ۳۹، مخرج ۱۷۹. چون چاپ «از سمت چپ» شمارۀ صورت را می‌آورد، شمارۀ نسخه سمت راست است و `Bidi::pair` همان چیدمان چاپ را می‌سازد. فهرست «نامگو» (فهرستی دیگر از همین کتابخانه) به گفتۀ مقدمه صورت و مخرج را پیش از شمارۀ نسخه می‌آورد. الگوی داده نیز با این معنا می‌خواند: ۷۰۱۷ ← ۳۶/۱۷ و ۷۱۹۷ ← ۳۶/۱۹۷.
 - **لایۀ متن مقدمه:** برگ‌های ۲ تا ۵ (شناسنامه، عنوان، پیشگفتار ناشر) قلم زرنگار `TT9Cxo00` دارند و `fahares-sources/majlis/zarnegar-decode/decode.py` آن‌ها را درست می‌خواند. برگ‌های ۶ تا ۱۹ (`ZarNormalPS`، `ZarBoldPS`، TrueType) زرنگار نیستند: لایۀ یونی‌کد با شکل‌های نمایشی عربی دارند که با NFKC و بازچینی سطرها خوانا می‌شود. ساختار صفحه‌های سایت (`source_pages.page` از ص ۱ چاپی) جایی برای صفحه‌های پیش از ص ۱ ندارد.
 
-### گام ۱۴.۷۵۴: `SeriesMarks`
-
-- `SeriesMarks::kind($libraryId)` (یک پرس‌وجو: `melli`، `rows` یا null)، `row()`، `bare($kind, $shelfmark)`، `forms($kind, $printed)`، `carry($kind, $present, $printed)`. ردیف تنها برای کتابخانۀ `thran-alhyat-40` خوانده می‌شود؛ جای دیگر حرف پایانی بخشی از شماره است («1125الف»). `MelliSeries` برای سری‌های ملی می‌ماند و `SeriesMarks` آن را صدا می‌زند.
-- اسکریپت نوشتن یک‌باره است: ستون‌های `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، چک `ProtectedColumns` و هم‌خوانی شمارۀ کنونی با `writes.json`، `AuditLog` «update» با `corpus_fix` = «step 14.754 Faculty of Theology row letters (user decision)»، و `DerivedData::syncCopies`.
 ### گام ۱۴.۷۵۹: پیش‌صفحه‌های فهرست گلپایگانی
 
 - **متن:** `fahares-sources/golpaygani/text/front/build_front.py drafts` پیش‌صفحه‌ها را از `v0N.map.json` می‌یابد (هر صفحۀ PDF پیش از ص ۱ چاپی، جز برگ سفید نخست؛ در جلد زوج فقط صفحۀ پیش از ص ۱). صفحه‌ای با قلم `TT…o00` از `majlis/zarnegar-decode/decode.py` می‌گذرد و بقیه از `gtext.page_lines_fixed` و `paragraphs` (سرصفحۀ مقدمه، «٢ کتابخانه آیة الله گلپایگانی» یا «مقدمه ٣»، برداشته می‌شود؛ بند شماره‌دار با تورفتگی آویختۀ حدود ۱٫۶ em، که `paragraphs` برای «آغاز» ۰٫۷ em می‌پذیرد، با سطر بعد یکی می‌شود). پیش‌نویس‌ها در `draft/` و متن بازبینی‌شده در `pages/vNN_MM.txt`. اصلاح‌های دستی: شناسنامه‌ها (فاصله‌های اضافۀ زرنگار، شابک‌ها با رقم لاتین به ترتیب چاپ، «@» نشانی، Z ردۀ کنگره)، سرعنوان و امضای پیشگفتار، و صفحه‌های عنوان BMitra («ة» که در چاپ «ۀ» است، تشدید، خط تیره‌ها، رقم فارسی). مقدمه با تصویر ۱۴۰ dpi مقابله شد و تنها یک بند شکسته (سطر پررنگ میان بند، ص ۳) یکی شد؛ «پزوهشگران»، «تشکر کر .»، «سپاسگزام .» و «ا گر» در چاپ همین‌اند. `pages.tsv` جلد، جایگاه، صفحۀ PDF، نوع و شمارۀ چاپی مقدمه را دارد و `build_front.py jsonl` فایل `text/golpaygani_front.jsonl` را می‌سازد.
@@ -19489,12 +19490,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `SourceFrontPagesTest` (۳ آزمون: ورود، جایگزینی، اجرای آزمایشی و ردِ فایل نادرست؛ متن، برچسب، ورق زدن در دو سو و میان جلدها، تصویر و نبود آن، دکمه‌های صفحۀ منبع؛ ۴۰۴ و جلد بی‌پیش‌صفحه مانند پیش).
 - **تمرین روی `fahares_prod`:** مهاجرت تنها همین فایل و `sources:import-front-pages catalogue-d0b9646d3e36 golpaygani_front.jsonl`: ۳۴ صفحه در جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴ (۱۸، ۱، ۴، ۱، ۴، ۱، ۴، ۱)؛ اجرای دوم همان. در مرورگر: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، ص ۱ ← `front/18`، ص ۵۷۳ ← `2/front/1`، `3/front/1` ← `2/page/1100`.
 - **پروداکشن (پس از انتشار، با اجازۀ کاربر):** پشتیبان، فرستادن `catalogs/golpaygani/v0N/front/` (۳۴ فایل، حدود ۲٫۷ MB) و ورود با `prod-run`.
-### گام ۱۴.۷۶۱: برگۀ دنا در بخش دست دوم صفحۀ اثر
-
-- **`BibliographyLinks::viewerSource($page)`:** منبع یک برگۀ `viewerPages()`، از کد منبعی در `sources()` که `viewer.catalog` آن همان `catalog` برگه است (`Source::byCode`). کاتالوگ تصویری نقشۀ صفحه (سزگین) منبعی ندارد و `null` است، پس دست اول شمرده می‌شود.
-- **`works/show`:** `$viewerPages` با `viewerSource` به دو بخش می‌شود. برگه‌ای که منبعش `KIND_UNION_CATALOGUE` است در `$seesFirstHand` شمرده نمی‌شود، با `SourceVisibility::shows($source, $seesFirstHand)` پالوده می‌شود و درون `<x-source.secondary>` پیش از کارت‌های فنخا می‌آید. بخش دوم هم وقتی کارت فنخایی نیست نمایش داده می‌شود.
-- **`components/source/viewer-card`:** نشانه‌گذاری پیشین برگه در `works/show` بی‌تغییر (`data-viewer-card`، `x-suggest.field`، `open-catalog-viewer`، «متن صفحه ←»).
-- **آزمون:** `WorkPageTest::test_a_cited_page_of_dena_comes_after_the_first_hand_sources` (ویراستار: الذریعة، «مأخذ دست دوم»، دنا به ترتیب؛ مهمان با برگۀ الذریعة دنا را نمی‌بیند؛ با دنای تنها می‌بیند).
 
 ### گام ۱۴.۷۶۰: `notes:triage`، `NoteTriage` و `ClaudeNoteTriager`
 
@@ -19506,6 +19501,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پنل:** `admin/notes` زبانۀ «نیازمند نگاه داور» (`status=published&triage=unsure`: `unsure` و `failed`)، کادر `data-note-triage` با خلاصه، پیشنهادهای نامطمئن و ساخته‌نشده، و دکمه‌های «خواندن دوباره» و «کنار گذاشتن» (`POST admin/notes/{note}/triage`، `admin.notes.triage`). فهرست پیشنهادهای ساخته‌شده از یادداشت حالا همۀ گونه‌هاست، نه فقط `note`. `admin/suggestions/show` کادر `data-triage-draft` را برای پیش‌نویس مدل نشان می‌دهد.
 - **آزمون:** `tests/Feature/NoteTriageTest` (۶ آزمون: صف و زمینه، ساخت و رد پیشنهاد، پاسخ‌های `none`/`unsure`/`failed` و اجرای خشک و بی‌کلید، `--queue-existing`، پنل، و درخواست `ClaudeNoteTriager` با transporter ساختگی).
 - **سنجش زمینه روی `fahares_prod`:** برای یادداشت‌های ۷ تا ۳۵ زمینه ساخته شد؛ در یادداشت ۲۲ (کاتب) نسخۀ ۲۱۶۵۵۴، که تکه در `copy_text` آن است، نخستین نامزد است. مدل هنوز روی داده‌های واقعی اجرا نشده است.
+
+### گام ۱۴.۷۶۱: برگۀ دنا در بخش دست دوم صفحۀ اثر
+
+- **`BibliographyLinks::viewerSource($page)`:** منبع یک برگۀ `viewerPages()`، از کد منبعی در `sources()` که `viewer.catalog` آن همان `catalog` برگه است (`Source::byCode`). کاتالوگ تصویری نقشۀ صفحه (سزگین) منبعی ندارد و `null` است، پس دست اول شمرده می‌شود.
+- **`works/show`:** `$viewerPages` با `viewerSource` به دو بخش می‌شود. برگه‌ای که منبعش `KIND_UNION_CATALOGUE` است در `$seesFirstHand` شمرده نمی‌شود، با `SourceVisibility::shows($source, $seesFirstHand)` پالوده می‌شود و درون `<x-source.secondary>` پیش از کارت‌های فنخا می‌آید. بخش دوم هم وقتی کارت فنخایی نیست نمایش داده می‌شود.
+- **`components/source/viewer-card`:** نشانه‌گذاری پیشین برگه در `works/show` بی‌تغییر (`data-viewer-card`، `x-suggest.field`، `open-catalog-viewer`، «متن صفحه ←»).
+- **آزمون:** `WorkPageTest::test_a_cited_page_of_dena_comes_after_the_first_hand_sources` (ویراستار: الذریعة، «مأخذ دست دوم»، دنا به ترتیب؛ مهمان با برگۀ الذریعة دنا را نمی‌بیند؛ با دنای تنها می‌بیند).
 
 ### گام ۱۴.۷۶۲: `text_marks`، `TextMarks` و `text-marks:sync`
 
