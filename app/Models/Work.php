@@ -612,12 +612,20 @@ class Work extends Model
     /** The title as the page's language spells it (ArabicSpelling, step 14.738); primary_title is the title itself */
     public function getShownTitleAttribute(): ?string
     {
-        return \App\Support\ArabicSpelling::shown($this->primary_title);
+        return $this->titleIsArabic() ? \App\Support\ArabicSpelling::shown($this->primary_title) : $this->primary_title;
     }
 
     public function getShownCleanTitleAttribute(): ?string
     {
-        return \App\Support\ArabicSpelling::shown($this->clean_title);
+        return $this->titleIsArabic() ? \App\Support\ArabicSpelling::shown($this->clean_title) : $this->clean_title;
+    }
+
+    /** A work said to be in another language than Arabic keeps its title's letters; one with no language said may be Arabic */
+    private function titleIsArabic(): bool
+    {
+        $language = trim((string) $this->language_summary);
+
+        return $language === '' || str_contains($language, 'عربی');
     }
 
     public function languages(): BelongsToMany

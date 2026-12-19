@@ -79,7 +79,7 @@ until it is whole.
   kept by the text in `machine_text_translations` and found with `MachineTranslations::texts()` (step 14.666).
 - A work's title is shown on an Arabic page with Arabic letters (step 14.738): print it as `$work->shown_title`
   (`shown_clean_title`), which turns the «ک» and «ی» of an Arabic title into «ك» and «ي» (`App\Support\ArabicSpelling`)
-  and leaves a Persian title as it is. Addresses, comparisons, index fields, exports and stored text keep
+  and leaves a Persian title, and the title of a work said to be in another language, as it is. Addresses, comparisons, index fields, exports and stored text keep
   `primary_title`.
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds

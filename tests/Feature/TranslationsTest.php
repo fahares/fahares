@@ -187,7 +187,7 @@ class TranslationsTest extends TestCase
     {
         config(['locales.supported.ar.status' => 'public']);
         $work = Work::create(['primary_title' => 'کتاب ترجمه آزمایشی', 'clean_title' => 'کتاب ترجمه آزمایشی', 'slug' => 'tr-' . uniqid(),
-            'volume_number' => 1, 'page_start' => 1, 'composition_year_hijri' => 770, 'incipit_text' => 'الحمد لله']);
+            'volume_number' => 1, 'page_start' => 1, 'composition_year_hijri' => 770, 'incipit_text' => 'الحمد لله', 'language_summary' => 'فارسی']);
         $key = rawurlencode($work->getRouteKey());
 
         $fa = $this->get('/fa/works/' . $key)->assertOk();
@@ -198,9 +198,17 @@ class TranslationsTest extends TestCase
         $ar->assertSee('بطاقة الأثر')->assertSee('تاريخ التأليف')->assertSee('قائمة النسخ')->assertSee('لم تُسجَّل أي نسخة لهذا الأثر.');
         $ar->assertSee('الصفحة الرئيسية')->assertSee('تسجيل الدخول');
         $ar->assertDontSee('شناسنامۀ اثر')->assertDontSee('فهرست نسخه‌ها');
-        // the data is not translated
+        // the data is not translated, and a Persian work's title keeps its letters (step 14.738)
         $ar->assertSee('کتاب ترجمه آزمایشی')->assertSee('الحمد لله');
         $ar->assertSee('<title>کتاب ترجمه آزمایشی | فهارس</title>', false);
+
+        // an Arabic work's title is shown with Arabic letters, and is the same title in Persian
+        $arabic = Work::create(['primary_title' => 'الکافی فی الاصول', 'clean_title' => 'الکافی فی الاصول', 'slug' => 'tr-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'language_summary' => 'عربی']);
+        $key = rawurlencode($arabic->getRouteKey());
+        // (the title itself stays in the page's data: the suggestion form, the JSON-LD)
+        $this->get('/ar/works/' . $key)->assertOk()->assertSee('<title>الكافي في الاصول | فهارس</title>', false);
+        $this->get('/fa/works/' . $key)->assertOk()->assertSee('الکافی فی الاصول')->assertDontSee('الكافي في الاصول');
     }
 
     public function test_the_manuscript_page_is_arabic_under_the_prefix(): void
