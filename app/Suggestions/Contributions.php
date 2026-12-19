@@ -406,7 +406,7 @@ class Contributions
             $catalog = trim((string) ($f['catalog'] ?? ''));
             // the readings cite «فهرست {catalog}»; with one merge on the copy they are all its own
             $own = $readings->filter(fn ($r) => $merges->count() === 1 || trim((string) $r['suggestion']->credit_name) === 'فهرست ' . $catalog);
-            $place = trim(implode('، ', array_filter([$f['library'] ?? null, isset($f['shelfmark']) ? __('ش :shelfmark', ['shelfmark' => $f['shelfmark']]) : null])));
+            $place = trim(implode('، ', array_filter([$f['library'] ?? null, isset($f['shelfmark']) ? __('ش :shelfmark', ['shelfmark' => \App\Support\ShownShelfmark::text($f['shelfmark'], $f['library'] ?? null, $f['city'] ?? null)]) : null])));
             $extent = \App\Support\FormerLocation::extent($f);
 
             return [
@@ -666,7 +666,7 @@ class Contributions
     private static function location(?string $library, ?string $shelfmark): ?string
     {
         // not trim($text, '، '): trim cuts bytes, and the first byte of «،» is also that of «د», «ا»… (step 14.66)
-        $text = preg_replace('/^[،\s]+|[،\s]+$/u', '', ($library ?? '') . ($shelfmark ? '، ' . __('ش :shelfmark', ['shelfmark' => $shelfmark]) : ''));
+        $text = preg_replace('/^[،\s]+|[،\s]+$/u', '', ($library ?? '') . ($shelfmark ? '، ' . __('ش :shelfmark', ['shelfmark' => \App\Support\ShownShelfmark::text($shelfmark, $library)]) : ''));
 
         return $text === '' ? null : $text;
     }

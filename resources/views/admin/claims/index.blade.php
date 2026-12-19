@@ -59,7 +59,7 @@
                 <div class="min-w-0">
                     @if($ms)
                         <a href="{{ route('manuscripts.permalink', $ms->id) }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $ms->work?->primary_title ?? 'نسخۀ #' . $ms->id }}</a>
-                        <span class="text-muted">· {{ $ms->libraryRecord?->name ?? $ms->library }} · <span dir="ltr">{{ Fa::digits((string) $ms->shelfmark) }}</span></span>
+                        <span class="text-muted">· {{ $ms->libraryRecord?->name ?? $ms->library }} · <span dir="ltr">{{ Fa::digits((string) \App\Support\ShownShelfmark::text($ms->shelfmark, $ms->library, $ms->city)) }}</span></span>
                     @else
                         <span class="text-muted">رکورد دیگر وجود ندارد.</span>
                     @endif

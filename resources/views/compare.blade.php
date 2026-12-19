@@ -12,7 +12,7 @@
     $ids = $copies->pluck('id');
     $with = fn ($id) => route('compare', ['ms' => $ids->concat([$id])->unique()->implode(',')]);
     $without = fn ($id) => route('compare', ['ms' => $ids->reject(fn ($x) => $x === $id)->implode(',')]);
-    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->tr('name') ?? (is_string($m->library) ? \App\Support\Vocab::term($m->library) : null), $m->shelfmark ? Num::digits(__('ش :no', ['no' => $m->shelfmark])) : null]));
+    $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->tr('name') ?? (is_string($m->library) ? \App\Support\Vocab::term($m->library) : null), $m->shelfmark ? __('ش :no', ['no' => $m->shownShelfmark()]) : null]));
 @endphp
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
      x-data="{
