@@ -19410,3 +19410,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `components/source/secondary.blade.php`: `<details>`/`<summary>` و `x-effect` حالت پیشنهاد جای خود را به `<div class="space-y-3" data-secondary-sources>` با برچسب «مأخذ دست دوم» دادند؛ prop `open` برداشته شد.
 - `manuscripts/show.blade.php`: `:open` گام ۱۴.۴۹۸ (نسخۀ تنها از فهرست وب) برداشته شد.
 - `CatalogReferencesTest`: بخش فنخا `div` است و `<details … data-secondary-sources` در صفحه نیست. `SourcePagesTest`: توضیح به‌روز شد.
+
+### گام ۱۴.۷۵۳: تعلیق و اصلاح متن در «اصلاحات و تعلیقات»
+
+- **`App\Suggestions\TextContributions`:** `notes()` (یادداشت با `public_status = published` و دست‌کم یک `NoteLink` با `quote`) و `corrections()` (`TextCorrection` با وضع `applied` یا `published`)؛ `credited()` همان قاعدۀ `credit_name` پیشنهادها؛ `dateColumn()` تاریخ فهرست (`COALESCE(published_at, updated_at)` و `COALESCE(reviewed_at, updated_at)`)؛ `noteItems()`/`correctionItems()` سطر صفحه با `place()` (نام کوتاه منبع در زبان صفحه، جلد و صفحه یا جای مدخل، و `lang` منبع برای `@datalang`). پیوند تعلیق `#note-{id}` دارد که `text-anchor.js` همان را باز می‌کند.
+- **`ContributionsController`:** `parts()` برای هر فیلتر یک تا سه پرس‌وجو می‌دهد (پیشنهادها جز با `kind=text`؛ تعلیق و اصلاح متن با `kind` خالی یا `text` و `type` خالی یا `source`). `feed()` شناسه و تاریخ هر سه را با `UNION ALL` در یک زیرپرس‌وجو صفحه‌بندی می‌کند و هر صفحه را از جدول خودش بار می‌کند؛ پیشنهادها همچنان با `Contributions::summarize` (سطری که با سطر دیگری یکی شده حذف می‌شود). `researchers()` شمار سه منبع را جمع می‌زند و `creditNames()` تازه‌ترین نام را از هر سه برمی‌دارد. `show()` با هر یک از سه ۴۰۴ نیست و `notes`/`corrections` را جدا به قالب می‌دهد.
+- **قالب:** `contributions/text-item.blade.php` (نشانه‌های `data-contribution-note` و `data-contribution-correction`)؛ برچسب آمار «اصلاح و تعلیق»، نوار سپاس `trans_choice(':count مشارکت')`، «نخستین مشارکت:». کلید بی‌مصرف `:count اصلاح` از `lang/ar.json` برداشته شد (`TranslationsTest` صورت جمع را فقط بر کلید `trans_choice` می‌پذیرد).
+- **آمار «رکورد اصلاح‌شده»** فقط رکوردهای پیشنهادها را می‌شمارد؛ جای متن رکورد نیست.
