@@ -19519,6 +19519,21 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `x-text-notes` حاشیه‌ها را در فهرست یادداشت‌های عمومی با شناسۀ `f{id}`، نام «فهارس»، نشان «ف» و جملۀ «به پیشنهاد [نام]» می‌گذارد؛ `x-source.reader-notes` زیر متن مأخذ هر مدخل `data-text-marks` را نشان می‌دهد. حاشیه در آمار مشارکت‌ها شمرده نمی‌شود.
 - **فرمان:** `text-marks:sync [--write] [--suggestion=ID]`؛ بی `--write` برای هر مدخل هر پیشنهاد حالت را چاپ می‌کند. روی `fahares_prod` (۲۸ آذر ۱۴۰۵): ۳۴ پیشنهاد منتخب در این فیلدها، و در مدخل‌ها ۲۰ «اصلاح»، ۷ «افزوده»، ۴ بی‌حاشیه (متن مقدار تازه را دارد) و ۴۳ بی‌متن.
 - **آزمون:** `tests/Feature/TextMarksTest` (سه آزمون: سه حالت و نام‌ها، تأیید و اصلاح بعدی و برگرداندن با نمایش در صفحۀ منبع و نسخه، و فرمان).
+
+### گام ۱۴.۷۶۳: `NoteOutcomes`
+
+- **`App\Suggestions\NoteOutcomes::of($noteIds)`:** برای هر تعلیقی که پیشنهادی با `payload.from_note` دارد، دورترین نتیجه را برمی‌گرداند، به این ترتیب: `adopted` (تأییدشده، فیلد یا رابطه)، `noted` (تأییدشده از نوع `note`)، `alternative` (`standing` `alternative`)، `pending`، `rejected`. پیشنهادِ `converted` یا `retracted` شمرده نمی‌شود، چون پیشنهاد تبدیل‌شده همان شناسۀ تعلیق را دارد. `label()` جملۀ نمایشی را در زبان صفحه برمی‌گرداند (`LABELS` با `@i18n`).
+- **نمایش (`data-note-outcome`):** در کارت تعلیق در حاشیۀ صفحۀ منبع و رکورد (`x-text-notes`، کلیدهای `outcome` و `outcome_key` در هر یادداشت)، زیر متن مأخذ (`x-source.reader-notes`) و در «اصلاحات و تعلیقات» (`TextContributions::noteItems` کلید `outcome`، `contributions/text-item`). خود تعلیق با هیچ نتیجه‌ای پنهان یا پاک نمی‌شود.
+- **آزمون:** `NoteTriageTest::test_beside_the_note_what_came_of_its_suggestion`.
+
+### گام ۱۴.۷۶۴: پیشنهاد رابطه در `notes:triage` و `TriageTargets`
+
+- **طرح پاسخ:** هر پیشنهاد `kind` دارد (`field`، `move_to_work`، `duplicate`) و همۀ کلیدها، از جمله `target_title`، `target_author`، `target_place`، `target_shelfmark` و `target_ref`، لازم‌اند و رشتۀ خالی برای «ندارد» است. در `context()` هر نامزدِ نسخه `relations` دارد، با برچسب و مقدار کنونی (اثر و پدیدآور، کتابخانه و شماره). `NoteTriage::RELATIONS` فهرست رابطه‌های مجاز است.
+- **`App\Suggestions\Triage\TriageTargets::find`:** مقصد را فقط از گفتۀ تعلیق پیدا می‌کند:
+  - اثر: از پیوند `/works/N`، یا آثار صفحۀ فنخایی که `target_ref` نام برده («فنخا ج ۱۴ ص ۲۴»)، وگرنه با جست‌وجوی عنوان (`TextSearch`، ۴۰ تا). عنوان تاشده باید برابر باشد، یا اگر دست‌کم ۶ حرف است درون عنوان باشد. اگر پدیدآوری نام برده شده، یکی از بخش‌های نامش (دست‌کم ۵ حرف) در `author_name` باشد. اثر کنونی نسخه کنار گذاشته می‌شود.
+  - نسخه: از پیوند `/manuscripts/N`، یا `shelfmark_key` برابر با شماره (رقم لاتین)، به شرطی که نام کتابخانه یا شهر با `target_place` هم‌پوشانی داشته باشد.
+- **`suggest()`:** فقط وقتی **درست یک** مقصد پیدا شود پیشنهاد `relation` می‌سازد (`target_id` در `payload`، از مسیر `SuggestionInput` و `RelationInput`) و پیشنهادِ تکراری در صف را دوباره نمی‌سازد. اگر هیچ یا چند مقصد پیدا شود، پیشنهاد در `refused` می‌رود و تا ۵ نامزد در `triage_result.targets[i]` (با `SuggestionRegistry::describe`) می‌ماند. پنل یادداشت‌ها پیشنهادهای رابطه و نامزدها را با پیوند نشان می‌دهد (`data-triage-proposal`، `data-triage-targets`).
+- **آزمون:** `NoteTriageTest::test_a_relation_is_proposed_only_when_its_target_is_one_record`.
 - **اجرا در تولید (هر کدام با تأیید کاربر):** پوشۀ `majlis-p2/v40` (۳۶۴ پرونده، ۲۸ مگابایت) با `tar | ssh` به `/app/storage/app/public/catalogs/majlis-p2/` رفت (۲۸ آذر، پیش از انتشار): فهرست نام و اندازه یکسان، مالک 1000:1000، و ص ۱۳، ۱۲۲ و ۳۷۶ از fahares.net با ۲۰۰ می‌آیند. پس از انتشار (batch581، کد روی تولید ۲۰:۴۰؛ کاربر اجرا را پیشاپیش تأیید کرد)، همه با `prod-run`:
   - پشتیبان: ردیف #۴۳۸ `catalog_volumes` و `source_volumes`، ۳۰۹ ردیف `source_entries` و شمار `source_pages` (۰) با tinker، در `../fahares-sources/backups/step13/step14755_vol438_before.json.gz`.
   - `catalogs:set-facsimiles`: خشک و اجرا «0 created, 1 updated, 285 unchanged».
@@ -19526,3 +19541,42 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `sources:take-texts catalogue-af2952129bfd`: خشک و اجرا هر دو taken ۳۱۶، not found ۲۶، address changed ۹، moved ۳ (همان تمرین)؛ خشک دوم taken ۰.
   - پس از آن: ج ۴۰ در تولید ۳۰۸ `entry_text`، ۲۶۶ `copy_text`، ۳۶۴ صفحۀ متن؛ صفحۀ متن ص ۱۲۲ و نسخۀ ۳۱۴۹۶۰ در fahares.net با ۲۰۰ و برگۀ `majlis-p2/v40/p0122.webp`. `/tmp` تولید پاک است؛ `fahares:reviewed-drift` پس از هر اجرا «Every reviewed correction still holds».
 - **برگۀ پیگیری:** ردیف ۴۳۸ `_bi-tasvir/results.tsv` اکنون `live` (۲۲۴ ارجاع در همان صفحه) و اکسل دوباره ساخته شد.
+
+### گام ۱۴.۷۶۶: قطعیت کاتب و محل، `<x-certainty>`، JSON-LD
+
+- مهاجرت `2026_12_19_600001_add_certainty_to_scribes_and_copy_place`: `manuscripts.scribe_certainty`، `scribe_hedge_raw`، `copy_place_certainty`، `copy_place_hedge_raw`؛ `manuscript_people.certainty`، `hedge_raw` (ADD COLUMN nullable، آنی).
+- `Certainty::splitName()` (فقط واژۀ آغازین با فاصله و متن پس از آن؛ «؟» درون یا پس از نام، تردید در خوانش است و در نام می‌ماند: ۵۹ نام کاتب «… (؟)» دست نخورد)، `placeHedge()` (واژۀ آغازین، پرانتز پایانی «(؟)»/«(احتمالا)»، یا «؟» پایانی)، `onlyHedge()` (بدون `trim` با فهرست نویسۀ چندبایتی، که بایت آغاز «ا» را می‌برید)، و `mark()`.
+- هوک `saving` در `Manuscript` (نام کاتب و محل، مگر ستون تردید خودش dirty باشد) و `ManuscriptPerson` (نام یا یادداشت).
+- `fahares:split-scribe-hedges`: نام کاتب با `ProtectedColumns::strip`، ردیف‌های کاتب همان شخص یا همان نام (مگر `protectsRows(people)`)، `AuditLog` «corpus_update» با `corpus_fix`، `searchable()` نسخه‌های تغییرکرده. محل فقط ستون‌های کنار متن را می‌نویسد.
+- نمایش: `components/certainty.blade.php` (بر `Certainty::mark`)؛ `contributors` و `work-people`، صفحۀ نسخه (کاتب؛ و در صفحۀ غیرفارسی تاریخ کتابت و محل، چون متن خام واژه را دارد؛ بی نشانه برای تاریخ بازخوانی‌شده)، فهرست نسخه‌های اثر، نتیجۀ جستجو، صفحۀ شخص (pivot `certainty`، `hedge_raw` در `authoredWorks` و `scribedManuscripts`؛ وفات)، `Person::life_span` («د. ۱۰۵۰؟ ق» وقتی خود سال مشکوک است). کلیدهای عربی «انتساب با تردید» و «کاتب بودن او با تردید».
+- `Seo`: `authorRef()` مؤلفی را که ردیف `work_people` او محتمل یا مشکوک است اعلام نمی‌کند؛ `creator` با `scribe_certainty` و `deathDate` با `death_certainty` حذف می‌شوند.
+- `OpenData\Tables`: ستون‌های تازه در `manuscripts` و `manuscript_people`. یافتۀ جانبی: جدول «کاتبان نسخه‌ها» در داده‌های باز هنوز از جدول کهنۀ `manuscript_scribe` ساخته می‌شود، نه از `manuscript_people`.
+- آزمون: `CertaintyMarksTest` (۵ آزمون). تمرین روی `fahares_prod`: دستور با `--apply` و بی آن (اجرای دوم ۰)؛ صفحه‌های `/fa` و `/ar` (`LOCALE_AR_STATUS=public`) نسخۀ ۱۱۶۶۳ و ۱۰۱۷۵ و شخص ۱۷۱ و ۶۰۲.
+- اجرای پروداکشن (۲۸ آذر ۱۴۰۵، پس از دستۀ ۵۸۵): پشتیبان فقط‌خواندنی از ۳٬۶۹۸ نسخه و ۴۱۵ ردیف `manuscript_people` (ستون‌های نام، یادداشت، محل و قطعیت؛ `fahares-sources/backups/step13/step14_766_scribes_places_before.json.gz`). اجرای آزمایشی همان شمار رونوشت. `prod-run certainty-plan -- php artisan fahares:split-scribe-hedges --apply`: scribe_name ۳۱۵، scribe_row_matched ۲۱۵، row_note ۱۴۵، place ۳٬۰۸۷، protected ۰؛ اجرای دوباره ۰؛ `fahares:reviewed-drift` بی مورد. پس از اجرا: `scribe_certainty` ۳۱۵، `copy_place_certainty` ۳٬۰۸۷، `manuscript_people.certainty` ۳۶۰.
+
+### گام ۱۴.۷۶۸: `within` با `strict` (اعیان)
+- **پیکربندی:** `page_links.ayan.references.see.within = ['min_words' => 3, 'strict' => true, 'honours' => [...]]`.
+- **`seeWithin()` با `strict`:**
+  - کلیدی که با «بن/ابن/بنت» آغاز شود `see:none` است.
+  - شمار واژه‌های خودِ نام «عبد» را کم می‌کند («عبد الله» یک واژه است).
+  - `ownName($before, $lead, $norm)`: هر واژۀ پیش از نام در عنوان باید لقب (`honours`)، «او»، «الخواجه»، کنیه («ابو/ابی/ام» با واژۀ پس از آن) یا لقبی با «الدین/الدولة/الملک/الملوک/الإسلام/الشریعة» باشد.
+  - نام بریده (`$n < count($words)`) وقتی پذیرفته است که نه نخستین واژۀ بریده «بن/ابن/بنت» باشد و نه واژۀ پس از نام در عنوان.
+- **بی `strict` (روضات):** همان قاعدۀ گام ۱۴.۷۳۷، یعنی واژۀ پیش از نام، پس از کنار گذاشتن لقب‌ها، «بن/ابن/بنت» نباشد.
+- **سنجش روی رونوشت:** `sources:link-page-refs ayan --dry-run`: `see:within` ۱۲۲، `see:within:several` ۱۵، `see:none` ۳۲۸، و پیوندها ۲۱۰ (پیش از این ۸۸). روضات بی‌تغییر: `see:within` ۱۸.
+
+### گام ۱۴.۷۶۹: سزگین در فهرست ملک
+- **شکل:** `source_citation_forms` (cited `sezgin`، citing `catalogue-7ac531af190e`، `page_text`)، با `names = [سزگین، سزگن]` و `options = {volumes: 10, pairs_after_name, pairs_by_fit}`.
+  - پیکربندی پایۀ `bibliography.sources.sezgin` (`viewer.map = sezgin_pages.json`، `parted`) در `CitationForms::sources` می‌ماند.
+  - `pairs_by_fit` با `last_pages` نمایشگر می‌سنجد. جلد ۷ `last_pages` ندارد، پس خوانده نمی‌شود.
+- **`LinkCoverage::NOT_NAMES`:** «اندازه» افزوده شد.
+- **سنجش روی رونوشت:** `sources:link-coverage catalogue-7ac531af190e --sample=0`: viewer از ۴۵۰ به ۵۱۴، و cites از ۶۳۶ به ۷۰۰. ۵۷۰ شکل ارجاع پس از اجرای پرونده.
+
+### گام ۱۴.۷۷۱: نام‌های تازۀ کتابخانه در فهرستگان حدیث
+- **پیکربندی:** ۳۶ کلید به `page_links.hadith-mss.holdings.libraries`. مقدار آرایه‌ای `[شهر، نام]` شهر سطر را هم عوض می‌کند (`امامزاده هلال بن محمد` ← `آران کاشان|محمد هلال`).
+- **سنجش روی رونوشت:** `line:unknown-library` از ۱٬۷۷۸ به ۱٬۰۱۶ رسید، و پیوندها از ۱۰٬۵۸۴ به ۱۰٬۸۲۹. روش‌ها: `exact+title` ۲٬۷۳۷، `base+title` ۳٬۰۸۷، `exact+page` ۴٬۰۸۱، `base+page+title` ۹۲۴.
+
+### گام ۱۴.۷۷۲: `UnionLineResolver::ALIASES`
+- **ثابت:** «شهر|نام» دنا ← فهرست «شهر|نام» سایت. در سازنده، کلید `tightKey` که خودش در `libraries` نیست، شناسه‌های همۀ نام‌های سایتش را می‌گیرد.
+- **قاعدۀ سنا:** اکنون برای `تهران|شورا` هم برقرار است، یعنی «سنا…» در `series` به `تهران|مجلسسنا` می‌رود.
+- **سنجش روی رونوشت:** `sources:link-page-refs dena --dry-run`: `no-library` از ۱۴٬۲۰۳ به ۲۷۴ رسید، و پیوندها از ۲۲۵٬۷۴۲ به ۲۳۷٬۳۲۸. روش‌ها: `exact+page` ۱۸۳٬۳۵۴، `exact+title` ۲۵٬۹۱۹، `base+page+title` ۱۷٬۳۴۰، `base+title` ۱۰٬۷۱۵ و `base+title:no-number` ۳۹۷.
+- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.

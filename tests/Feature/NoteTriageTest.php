@@ -125,6 +125,73 @@ class NoteTriageTest extends TestCase
         $this->assertSame('unsure', $note->fresh()->triage);
     }
 
+    public function test_a_relation_is_proposed_only_when_its_target_is_one_record(): void
+    {
+        $author = "مؤلف {$this->tag}";
+        $target = Work::create(['primary_title' => "نهایة الارب {$this->tag}", 'clean_title' => "نهایة الارب {$this->tag}", 'author_name' => $author, 'slug' => 'ntr-' . uniqid()]);
+        $twin = Manuscript::create(['work_id' => $target->id, 'library' => "کتابخانۀ مجلس {$this->tag}", 'shelfmark' => '12362', 'sequence_number' => 1, 'volume_number' => 1, 'page_start' => 1]);
+        $note = $this->note();
+        $context = NoteTriage::context($note);
+        $this->assertSame(['move_to_work', 'duplicate'], array_keys($context['candidates'][0]['relations']));
+        $this->assertSame("اثر {$this->tag}", $context['candidates'][0]['relations']['move_to_work']['current']);
+
+        $key = 'manuscript:' . $this->copy->id;
+        $blank = ['field' => '', 'value' => '', 'target_title' => '', 'target_author' => '', 'target_place' => '', 'target_shelfmark' => '', 'target_ref' => ''];
+        $this->answer = ['verdict' => 'suggest', 'summary' => 'نسخه از اثر دیگری است.', 'proposals' => [
+            ['record' => $key, 'kind' => 'move_to_work', 'target_title' => "نهایة الارب {$this->tag}", 'target_author' => $author, 'reason' => 'به گفتۀ تعلیق.'] + $blank,
+            ['record' => $key, 'kind' => 'duplicate', 'target_place' => "مجلس {$this->tag}", 'target_shelfmark' => '۱۲۳۶۲', 'reason' => 'همان نسخه.'] + $blank,
+            // a relation outside the list
+            ['record' => $key, 'kind' => 'author_is', 'reason' => ''] + $blank,
+        ]];
+        $this->artisan('notes:triage', ['--write' => true])->assertSuccessful();
+        $made = FieldSuggestion::where('payload->from_note', $note->id)->get()->keyBy('field_name');
+        $this->assertSame(['relation', 'pending', $target->id], [$made['move_to_work']->kind, $made['move_to_work']->status, (int) $made['move_to_work']->payload['target_id']]);
+        $this->assertSame($twin->id, (int) $made['duplicate']->payload['target_id']);
+        $this->assertCount(1, $note->fresh()->triage_result['refused']);
+        $this->assertSame($this->copy->work_id, $this->copy->fresh()->work_id);
+
+        // two works answer the title: no suggestion, the reviewer is shown both
+        Work::create(['primary_title' => "شرح الوقایه {$this->tag}", 'clean_title' => 'شرح', 'author_name' => 'الف', 'slug' => 'ntr-' . uniqid()]);
+        Work::create(['primary_title' => "شرح الوقایه {$this->tag}", 'clean_title' => 'شرح', 'author_name' => 'ب', 'slug' => 'ntr-' . uniqid()]);
+        $second = $this->note();
+        $this->answer = ['verdict' => 'suggest', 'summary' => 'از شرح الوقایه است.', 'proposals' => [
+            ['record' => $key, 'kind' => 'move_to_work', 'target_title' => "شرح الوقایه {$this->tag}", 'reason' => 'به گفتۀ تعلیق.'] + $blank,
+        ]];
+        $this->artisan('notes:triage', ['--write' => true, '--note' => $second->id])->assertSuccessful();
+        $second->refresh();
+        $this->assertSame('unsure', $second->triage);
+        $this->assertCount(2, $second->triage_result['targets'][0]);
+        $this->assertSame(0, FieldSuggestion::where('payload->from_note', $second->id)->count());
+        $reviewer = User::create(['name' => 'داور', 'email' => 'ntr-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($reviewer)->get(route('admin.notes.index', ['status' => 'published', 'triage' => 'unsure']))->assertOk()
+            ->assertSee('data-triage-targets', false)->assertSee("شرح الوقایه {$this->tag}");
+    }
+
+    public function test_beside_the_note_what_came_of_its_suggestion(): void
+    {
+        $note = $this->note(['title' => "کاتب {$this->tag}"]);
+        $this->assertSame([], \App\Suggestions\NoteOutcomes::of([$note->id]));
+        $s = FieldSuggestion::create(['suggestable_type' => Manuscript::class, 'suggestable_id' => $this->copy->id, 'kind' => 'field', 'field_name' => 'scribe_name',
+            'suggested_value' => 'ابوالقاسم', 'status' => 'pending', 'guest_name' => 'x', 'payload' => ['from_note' => $note->id]]);
+        $this->assertSame([$note->id => 'pending'], \App\Suggestions\NoteOutcomes::of([$note->id]));
+        \Illuminate\Support\Facades\DB::table('source_pages')->insert(['source_volume_id' => $this->volume->id, 'page' => 41,
+            'text' => "کاتب: محمد کتابدار، سنۀ ۱۲۰۵ {$this->tag}"]);
+        $page = route('source-pages.show', [$this->volume->source->code, 3, 41]);
+        $this->get($page)->assertOk()->assertSee('در دست داوری است');
+
+        // not approved: the note stays, and says so
+        $s->update(['status' => 'rejected']);
+        $this->get($page)->assertSee("کاتب این نسخه ابوالقاسم است {$this->tag}")->assertSee('پیشنهاد برآمده از این تعلیق را تأیید نکردند');
+        $this->get(route('manuscripts.show', $this->copy))->assertSee('data-note-outcome="rejected"', false);
+        $this->get(route('contributions.index', ['kind' => 'text']))->assertSee('data-note-outcome="rejected"', false);
+
+        // an adopted one outweighs another that was not
+        FieldSuggestion::create(['suggestable_type' => Manuscript::class, 'suggestable_id' => $this->copy->id, 'kind' => 'field', 'field_name' => 'copy_date_raw',
+            'suggested_value' => '1206', 'status' => 'approved', 'standing' => 'adopted', 'guest_name' => 'x', 'payload' => ['from_note' => $note->id]]);
+        $this->assertSame([$note->id => 'adopted'], \App\Suggestions\NoteOutcomes::of([$note->id]));
+        $this->get($page)->assertSee('این تعلیق به اصلاح در فهارس انجامید');
+    }
+
     public function test_none_unsure_and_failed_answers_and_the_dry_run(): void
     {
         $note = $this->note();

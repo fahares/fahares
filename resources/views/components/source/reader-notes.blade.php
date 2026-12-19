@@ -34,6 +34,7 @@
                 </div>
                 @if($item['title'])<p class="m-0 font-bold text-ink">{{ $item['title'] }}</p>@endif
                 @if($item['text'])<p class="m-0 text-ink/85 whitespace-pre-line">{{ $item['text'] }}</p>@endif
+            @if(! empty($item['outcome']))<p class="m-0 mt-1 text-[11px] {{ $item['outcome'] === 'rejected' ? 'text-muted' : 'text-ink' }}" data-note-outcome="{{ $item['outcome'] }}">{{ \App\Suggestions\NoteOutcomes::label($item['outcome']) }}</p>@endif
                 <div class="flex flex-wrap items-center gap-x-2 text-[11px] text-muted">
                     @if($item['contributor']['url'])
                         <a href="{{ $item['contributor']['url'] }}" class="font-semibold text-ink hover:text-cinnabar">{{ $item['contributor']['name'] }}</a>

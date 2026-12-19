@@ -39,6 +39,11 @@ final class NoteTriage
         'person' => ['name', 'aliases', 'birth_year_hijri', 'death_year_hijri', 'life_dates_raw'],
     ];
 
+    /** The relations it may propose (step 14.764): a copy of another work, or the same copy as another record */
+    public const RELATIONS = [
+        'manuscript' => ['move_to_work', 'duplicate'],
+    ];
+
     public const CANDIDATES = 12;
 
     private const ENTRY_TEXT = 3000;
@@ -65,13 +70,20 @@ final class NoteTriage
         }
         $made = [];
         $refused = [];
+        $targets = [];
         if ($answer['verdict'] === 'suggest') {
             $keys = array_column($context['candidates'], 'key');
-            foreach ((array) ($answer['proposals'] ?? []) as $proposal) {
+            foreach (array_values((array) ($answer['proposals'] ?? [])) as $i => $proposal) {
+                $found = [];
                 try {
-                    $made[] = self::suggest($note, $proposal, $keys, $context['note'])->id;
+                    $made[] = self::suggest($note, $proposal, $keys, $context['note'], $found)->id;
                 } catch (ValidationException $e) {
-                    $refused[] = ($proposal['record'] ?? '?') . '/' . ($proposal['field'] ?? '?') . ': ' . collect($e->errors())->flatten()->first();
+                    $refused[] = ($proposal['record'] ?? '?') . '/' . (($proposal['kind'] ?? 'field') === 'field' ? ($proposal['field'] ?? '?') : $proposal['kind'])
+                        . ': ' . collect($e->errors())->flatten()->first();
+                }
+                // the records a relation's target could be, when it is not one: for the reviewer
+                if ($found) {
+                    $targets[$i] = $found;
                 }
             }
         }
@@ -84,7 +96,7 @@ final class NoteTriage
         return self::record($note, $outcome, [
             'verdict' => $answer['verdict'], 'summary' => (string) ($answer['summary'] ?? ''),
             'proposals' => array_values((array) ($answer['proposals'] ?? [])),
-            'suggestions' => $made, 'refused' => $refused, 'usage' => $reply['usage'], 'model' => ClaudeNoteTriager::MODEL,
+            'suggestions' => $made, 'refused' => $refused, 'targets' => $targets, 'usage' => $reply['usage'], 'model' => ClaudeNoteTriager::MODEL,
         ]);
     }
 
@@ -123,6 +135,8 @@ final class NoteTriage
                 'entry_text' => mb_substr($text, 0, self::ENTRY_TEXT),
                 'quote_in_entry' => $quote !== '' && mb_strpos(TextAnchor::fold($text), $quote) !== false,
                 'fields' => $fields,
+                // the relations it may propose, with what the record now holds (step 14.764)
+                'relations' => self::relations($type, $citable),
             ];
         }
         // the entry the piece is in comes first, and only a few are sent
@@ -165,34 +179,55 @@ final class NoteTriage
         return $entries->unique('id')->sortBy('id')->values();
     }
 
-    /** One proposal as a pending suggestion by the note's writer; throws ValidationException when it does not hold. */
-    private static function suggest(Note $note, array $proposal, array $keys, array $about): FieldSuggestion
+    /**
+     * One proposal as a pending suggestion by the note's writer; throws ValidationException when it does not hold.
+     * A relation's target found more than once, or not at all, puts the records it could be in $found.
+     */
+    private static function suggest(Note $note, array $proposal, array $keys, array $about, array &$found = []): FieldSuggestion
     {
         $key = (string) ($proposal['record'] ?? '');
+        $kind = (string) ($proposal['kind'] ?? 'field');
         [$type, $id] = array_pad(explode(':', $key, 2), 2, null);
-        if (! in_array($key, $keys, true) || ! in_array($proposal['field'] ?? null, self::FIELDS[$type] ?? [], true)) {
-            throw ValidationException::withMessages(['field_name' => 'رکورد یا فیلد از میان آنچه به مدل داده شد نیست.']);
+        $allowed = $kind === 'field' ? in_array($proposal['field'] ?? null, self::FIELDS[$type] ?? [], true) : in_array($kind, self::RELATIONS[$type] ?? [], true);
+        if (! in_array($key, $keys, true) || ! $allowed) {
+            throw ValidationException::withMessages(['field_name' => 'رکورد، فیلد یا رابطه از میان آنچه به مدل داده شد نیست.']);
         }
         $record = SuggestionRegistry::modelClass($type)::find((int) $id);
-        $value = trim((string) ($proposal['value'] ?? ''));
-        $field = $record ? SuggestionRegistry::fieldOf($record, $proposal['field']) : null;
-        if (! $field) {
+        if (! $record) {
             throw ValidationException::withMessages(['id' => 'رکورد پیدا نشد.']);
-        }
-        if ($value === trim((string) SuggestionRegistry::currentValue($record, $field))) {
-            throw ValidationException::withMessages(['suggested_value' => 'مقدار پیشنهادی همان مقدار کنونی است.']);
-        }
-        $duplicate = FieldSuggestion::where('suggestable_type', $record::class)->where('suggestable_id', $record->getKey())
-            ->where('status', 'pending')->where('field_name', $field['name'])->where('suggested_value', $value)->exists();
-        if ($duplicate) {
-            throw ValidationException::withMessages(['suggested_value' => 'همین پیشنهاد در صف هست.']);
         }
         $citation = trim(implode(' — ', array_filter([
             trim(($about['source'] ?? '') . ($about['place'] ? '، ' . $about['place'] : ''), '، '),
             $about['quote'] ? '«' . $about['quote'] . '»' : null,
         ])) . "\n\nتعلیق خواننده: " . trim(($note->title ? $note->title . "\n" : '') . $note->body));
-        $input = ['type' => $type, 'id' => $record->getKey(), 'kind' => 'field', 'field_name' => $field['name'],
-            'suggested_value' => $value, 'rationale_citation' => mb_substr($citation, 0, 5000)];
+        $input = ['type' => $type, 'id' => $record->getKey(), 'rationale_citation' => mb_substr($citation, 0, 5000)];
+
+        if ($kind === 'field') {
+            $value = trim((string) ($proposal['value'] ?? ''));
+            $field = SuggestionRegistry::fieldOf($record, $proposal['field']);
+            if (! $field) {
+                throw ValidationException::withMessages(['id' => 'فیلد پیدا نشد.']);
+            }
+            if ($value === trim((string) SuggestionRegistry::currentValue($record, $field))) {
+                throw ValidationException::withMessages(['suggested_value' => 'مقدار پیشنهادی همان مقدار کنونی است.']);
+            }
+            $same = FieldSuggestion::where('suggestable_type', $record::class)->where('suggestable_id', $record->getKey())
+                ->where('status', 'pending')->where('field_name', $field['name'])->where('suggested_value', $value)->exists();
+            $input += ['kind' => 'field', 'field_name' => $field['name'], 'suggested_value' => $value];
+        } else {
+            $candidates = TriageTargets::find($kind, $record, $proposal);
+            if (count($candidates) !== 1) {
+                $found = array_map(fn ($r) => ['id' => $r->getKey()] + SuggestionRegistry::describe($r), array_slice($candidates, 0, 5));
+                throw ValidationException::withMessages(['target_id' => $candidates ? 'مقصد یکتا پیدا نشد (' . count($candidates) . ' نامزد).' : 'مقصد در فهارس پیدا نشد.']);
+            }
+            $target = $candidates[0];
+            $same = FieldSuggestion::where('suggestable_type', $record::class)->where('suggestable_id', $record->getKey())
+                ->where('status', 'pending')->where('field_name', $kind)->where('payload->target_id', $target->getKey())->exists();
+            $input += ['kind' => 'relation', 'field_name' => $kind, 'target_id' => $target->getKey(), 'suggested_value' => ''];
+        }
+        if ($same) {
+            throw ValidationException::withMessages(['suggested_value' => 'همین پیشنهاد در صف هست.']);
+        }
         $validated = Validator::make($input, SuggestionInput::rules())->validate();
         // the note is written in Persian on a Persian page: the suggestion is too
         $columns = SuggestionInput::columns(Request::create('/', 'POST', $input), $record, $validated, config('locales.default'));
@@ -204,6 +239,21 @@ final class NoteTriage
         ] + array_replace($columns, ['payload' => ($columns['payload'] ?? []) + [
             'from_note' => $note->id, 'triage' => ['model' => ClaudeNoteTriager::MODEL, 'reason' => (string) ($proposal['reason'] ?? '')],
         ]]));
+    }
+
+    /** @return array<string, array{label: string, current: ?string}> */
+    private static function relations(string $type, $record): array
+    {
+        $out = [];
+        foreach (self::RELATIONS[$type] ?? [] as $kind) {
+            $out[$kind] = ['label' => SuggestionRegistry::relation($type, $kind)['label'] ?? $kind, 'current' => match ($kind) {
+                'move_to_work' => trim(($record->work?->primary_title ?? '') . ($record->work?->author_name ? ' — ' . $record->work->author_name : '')) ?: null,
+                'duplicate' => trim(implode('، ', array_filter([$record->library, $record->shelfmark ? 'ش ' . $record->shelfmark : null]))) ?: null,
+                default => null,
+            }];
+        }
+
+        return $out;
     }
 
     private static function record(Note $note, string $outcome, array $result): string

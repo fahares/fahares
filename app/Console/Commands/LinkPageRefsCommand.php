@@ -440,12 +440,20 @@ class LinkPageRefsCommand extends Command
         if ($words && in_array($words[0], ['ابی', 'ابي'], true)) {
             $words[0] = 'ابو';
         }
+        // al-A'yan's titles open with the man's own name, after his honours, kunya and titles only («الشيخ أبو منصور احمد بن علي»),
+        // where Rawdat's put his kunya and titles after his line («… بن أبان، ابو على الفارسى»): held strictly there (step 14.768)
+        $strict = (bool) ($within['strict'] ?? false);
+        // «ابن عمنا السيد علي» names a kinsman, not a man
+        if ($strict && $words && in_array($words[0], ['بن', 'ابن', 'بنت'], true)) {
+            return [[], 'see:none'];
+        }
         $least = (int) ($within['min_words'] ?? 2);
         for ($n = count($words); $n > 0; $n--) {
             $name = array_slice($words, 0, $n);
             // a start cut from a longer name needs three words of its own: «الحسن بن جعفر» of «الحسن بن جعفر بن محمد الدوریستی» is
             // anybody's
-            $own = count(array_diff($name, ['بن', 'ابن', 'ابو', 'بنت']));
+            // and, held strictly, «عبد الله» is one name: «بكار بن عبد الله» of «بكار بن عبد الله بن مصعب» is two
+            $own = count(array_diff($name, ['بن', 'ابن', 'ابو', 'بنت'])) - ($strict ? count(array_keys($name, 'عبد', true)) : 0);
             if ($own < ($n < count($words) ? max($least, 3) : $least)) {
                 break;
             }
@@ -458,10 +466,17 @@ class LinkPageRefsCommand extends Command
                 // the man himself, not a father in his line: «… بن احمد بن الحسن» is not «احمد بن الحسن»
                 for ($at = strpos(' ' . $t . ' ', $needle); $at !== false; $at = strpos(' ' . $t . ' ', $needle, $at + 1)) {
                     $before = explode(' ', trim(substr(' ' . $t, 0, $at)));
-                    while ($before && in_array(end($before), $lead, true)) {
-                        array_pop($before);
+                    if ($strict) {
+                        $after = strtok(substr(' ' . $t . ' ', $at + strlen($needle)), ' ');
+                        $agrees = $this->ownName($before, $lead, $norm) && ($n === count($words)
+                            || (! in_array($words[$n], ['بن', 'ابن', 'بنت'], true) && ! in_array($after, ['بن', 'ابن', 'بنت'], true)));
+                    } else {
+                        while ($before && in_array(end($before), $lead, true)) {
+                            array_pop($before);
+                        }
+                        $agrees = ! in_array(end($before), ['بن', 'ابن', 'بنت'], true);
                     }
-                    if (! in_array(end($before), ['بن', 'ابن', 'بنت'], true)) {
+                    if ($agrees) {
                         array_push($found, ...$tids);
 
                         break;
@@ -475,6 +490,32 @@ class LinkPageRefsCommand extends Command
         }
 
         return [[], 'see:none'];
+    }
+
+    /**
+     * Whether the words of a title before a name are only the man's honours, kunyas and titles («الشيخ», «أبو منصور», «ركن الدين»,
+     * «نظام الملك», «أو»), so that the name is his own and not a father's in his line («… علي بن شهاب الدين أحمد») or another
+     * man's («الشريف أحمد الشاعر الشجاع الجواد بن الحسن»): al-A'yan's titles, held strictly (step 14.768).
+     */
+    private function ownName(array $before, array $lead, \Closure $norm): bool
+    {
+        $before = array_values(array_filter($before, fn ($w) => $w !== ''));
+        $titles = array_map($norm, ['الدين', 'الدولة', 'الملك', 'الملوك', 'الإسلام', 'الشريعة']);
+        for ($i = 0; $i < count($before); $i++) {
+            $w = $before[$i];
+            if (in_array($w, $lead, true) || in_array($w, ['او', 'الخواجه', 'خواجه'], true)) {
+                continue;
+            }
+            if (in_array($w, ['ابو', 'ابی', 'ام'], true) || in_array($before[$i + 1] ?? null, $titles, true)) {
+                $i++;
+
+                continue;
+            }
+
+            return false;
+        }
+
+        return true;
     }
 
     private function see(Source $source, string|array $config): array

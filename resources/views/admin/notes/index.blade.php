@@ -49,9 +49,24 @@
                     </p>
                     @if(! empty($tr['summary']))<p class="leading-6">{{ $tr['summary'] }}</p>@endif
                     @if(! empty($tr['error']))<p class="text-red-600" dir="ltr">{{ $tr['error'] }}</p>@endif
-                    @if($note->triage === 'unsure')
-                        @foreach($tr['proposals'] ?? [] as $p)
-                            <p class="text-muted">پیشنهاد نامطمئن: {{ $p['record'] ?? '' }} · {{ $p['field'] ?? '' }} → «{{ $p['value'] ?? '' }}» — {{ $p['reason'] ?? '' }}</p>
+                    @if(in_array($note->triage, ['unsure', 'suggested'], true))
+                        @foreach($tr['proposals'] ?? [] as $i => $p)
+                            @php $rel = ($p['kind'] ?? 'field') !== 'field'; @endphp
+                            @if($note->triage === 'unsure' || $rel)
+                                <p class="text-muted" data-triage-proposal="{{ $p['kind'] ?? 'field' }}">{{ $note->triage === 'unsure' ? 'پیشنهاد نامطمئن' : 'پیشنهاد' }}: {{ $p['record'] ?? '' }} ·
+                                    @if(($p['kind'] ?? 'field') === 'move_to_work') از اثر دیگر: «{{ $p['target_title'] ?? '' }}»@if(! empty($p['target_author'])) از {{ $p['target_author'] }}@endif
+                                    @elseif(($p['kind'] ?? '') === 'duplicate') همان نسخۀ {{ $p['target_place'] ?? '' }} {{ $p['target_shelfmark'] ?? '' }}
+                                    @else {{ $p['field'] ?? '' }} → «{{ $p['value'] ?? '' }}»@endif
+                                    @if(! empty($p['target_ref'])) ({{ $p['target_ref'] }})@endif — {{ $p['reason'] ?? '' }}</p>
+                                {{-- the records the target could be, when it was not one (step 14.764): the reviewer picks --}}
+                                @if(! empty($tr['targets'][$i]))
+                                    <ul class="ps-4 list-disc" data-triage-targets>
+                                        @foreach($tr['targets'][$i] as $t)
+                                            <li><a href="{{ $t['url'] ?? '#' }}" class="text-cinnabar hover:underline" target="_blank">{{ $t['label'] ?? $t['id'] }}</a>@if(! empty($t['sub'])) <span class="text-muted">· {{ $t['sub'] }}</span>@endif</li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            @endif
                         @endforeach
                     @endif
                     @foreach($tr['refused'] ?? [] as $r)<p class="text-muted">ساخته نشد: {{ $r }}</p>@endforeach

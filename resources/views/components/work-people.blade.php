@@ -23,7 +23,7 @@
                             <div>
                                 {{-- The catalogue's own phrase before the name («حسب الامر», «به نام») --}}
                                 @if($p->label_raw)<span class="text-[12px] text-muted" title="{{ __('تعبیر فهرست') }}">{{ $p->label_raw }}</span>@endif
-                                @if($p->hedge_label)<span class="text-[12px] text-muted" title="{{ __('به تردید فهرست‌نگار') }}">{{ $p->hedge_label }}</span>@endif
+                                <x-certainty :level="$p->certainty" :hedge="$p->hedge_raw" class="!text-[12px]" />
                                 @if($p->person)
                                     <a href="{{ route('people.show', $p->person) }}" class="font-semibold text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $p->person->tr('name') }}</a>
                                     <x-ui.life :person="$p->person" />
