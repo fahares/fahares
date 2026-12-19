@@ -19490,6 +19490,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `SourceFrontPagesTest` (۳ آزمون: ورود، جایگزینی، اجرای آزمایشی و ردِ فایل نادرست؛ متن، برچسب، ورق زدن در دو سو و میان جلدها، تصویر و نبود آن، دکمه‌های صفحۀ منبع؛ ۴۰۴ و جلد بی‌پیش‌صفحه مانند پیش).
 - **تمرین روی `fahares_prod`:** مهاجرت تنها همین فایل و `sources:import-front-pages catalogue-d0b9646d3e36 golpaygani_front.jsonl`: ۳۴ صفحه در جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴ (۱۸، ۱، ۴، ۱، ۴، ۱، ۴، ۱)؛ اجرای دوم همان. در مرورگر: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، ص ۱ ← `front/18`، ص ۵۷۳ ← `2/front/1`، `3/front/1` ← `2/page/1100`.
 - **پروداکشن (پس از انتشار، با اجازۀ کاربر):** پشتیبان، فرستادن `catalogs/golpaygani/v0N/front/` (۳۴ فایل، حدود ۲٫۷ MB) و ورود با `prod-run`.
+- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
 
 ### گام ۱۴.۷۶۰: `notes:triage`، `NoteTriage` و `ClaudeNoteTriager`
 
@@ -19579,4 +19580,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ثابت:** «شهر|نام» دنا ← فهرست «شهر|نام» سایت. در سازنده، کلید `tightKey` که خودش در `libraries` نیست، شناسه‌های همۀ نام‌های سایتش را می‌گیرد.
 - **قاعدۀ سنا:** اکنون برای `تهران|شورا` هم برقرار است، یعنی «سنا…» در `series` به `تهران|مجلسسنا` می‌رود.
 - **سنجش روی رونوشت:** `sources:link-page-refs dena --dry-run`: `no-library` از ۱۴٬۲۰۳ به ۲۷۴ رسید، و پیوندها از ۲۲۵٬۷۴۲ به ۲۳۷٬۳۲۸. روش‌ها: `exact+page` ۱۸۳٬۳۵۴، `exact+title` ۲۵٬۹۱۹، `base+page+title` ۱۷٬۳۴۰، `base+title` ۱۰٬۷۱۵ و `base+title:no-number` ۳۹۷.
-- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
+
+### گام ۱۴.۷۷۶: `TieItemsByTitleCommand::ownNameIn`، `authorLine` و `authorSpan`
+- **`ownNameIn($person, $line)`:** نخستین واژۀ نام پس از ویرگول («میرزا، سید، ملا، شیخ، حاج، اقا، امیر» کنار)، با یکسانی حرف‌ها و بی‌اعراب، اما با «ال». این واژه باید واژه‌ای از سطر باشد (همچنین «ال…»، «ل…» یا «لل…») که «بن»، «ابن»، «بنت» یا «عبد» پیش از آن نیست. اگر چنین واژه‌ای در سطر نبود، نام پنج‌حرفی یا بلندتر بی‌فاصله‌ها پذیرفته می‌شود. `ItemMatcher::norm` به کار نرفت، چون «اللّٰه» را به «ل ه» می‌برد.
+- **`authorLine($text)`:** سطر دوم، یا سطری با «المؤلف:» در سطرهای ۲ تا ۵.
+- **`authorSpan`:** این شکل‌ها هم خوانده می‌شوند: سطر «نام (تاریخ)» بی «ل»، پیشوند «- »، «المؤلف:» و «تأليف». نام در « ص »، «صاحب»، «نزيل»، «الشهير»، «المعروف» و «المتخلص» بریده می‌شود.
+- **پاک کردن:** پس از ساختن گره‌ها، ردیف‌های `title_author_tie` این منبع با `status=unverified` که `legacy_id`شان در گره‌های این اجرا نیست پاک می‌شوند.
+- **سنجش روی رونوشت:** `sources:tie-items-by-title kalam-turath`: «358 tied, 10 kept, 250 author lines». `idah`: «281 tied, 32 kept, 190 author lines». `sources:link-coverage idah kalam-turath`: items ۶۰/۱۱۴۴ و ۱۳/۴۸۹.
