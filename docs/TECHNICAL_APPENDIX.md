@@ -19388,14 +19388,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `StructurePreview` (relocate) و `admin/suggestions/partials/relation-approve.blade.php`: «شمارۀ X» یا «بی‌شماره».
 - کلید `"شماره نسخه:"` از `lang/ar.json` حذف شد (دیگر جایی به کار نمی‌رفت).
 
-### گام ۱۴.۷۵۲: خروجی جدول‌های بینش (مورد ۲۰۴)
-
-- **نشانی:** `GET /insights/export` (`insights.export`، `throttle:10,1`)، با `table` (کلید `file` جدول در `InsightsTables`)، `format` و پارامترهای `InsightsScope`. پیش از نشانی `/insights/{topic}` تعریف شده است. دامنه از همان `InsightsController::scope()` می‌گذرد، پس ساخت دامنۀ تازه همان محدودیت ساعتی صفحه را دارد.
-- **`App\Support\InsightsExport`:** `tables($scope)` جدول‌ها را به کلید `file` می‌دهد، از `InsightsTables::for(Insights::spoken(Insights::localized(Insights::get($scope))))`، همان دادۀ صفحه. در دامنۀ تهی، جدول `firsthand` از `FirsthandCoverage::summary()` هم هست. `rows($table, $limit)` نام‌های ستون `name` را با `InsightsTables::shownNames` به زبان صفحه می‌برد و `''` را `null` می‌کند. `fileName()` همان پسوند دامنه را دارد که فایل CSV پیشین داشت (`fahares-copies-by-century-library=12`). `download()` برگه را برای زبان `rtl` راست‌به‌چپ می‌کند.
-- **`SearchExport::writeRows($headers, $rows, $format, $target, $rightToLeft)`:** بخش نوشتن `write()` که رکورد نمی‌شناسد: پوشۀ موقت، بریدن خانۀ بلند xlsx و بستن نویسنده در `finally`. `write()` اکنون ردیف‌ها را با یک generator به آن می‌دهد.
-- **سقف و آمار:** `min(MEMBER_LIMIT|GUEST_LIMIT, ExportQuota::remaining())`، و `ExportQuota::take` به شمار ردیف‌ها. در صفر، `ExportQuota::refuse`. `SearchLog` با `kind=export`، `type=insights`، `scope=insights`، `query` کلید جدول، `filters` دامنه و `results_count` شمار ردیف‌های جدول، فقط برای `SearchLog::isCountable`. در `admin/search_stats` برچسب `insights` «جدول بینش‌ها» است و پیوندش به `/insights` می‌رود.
-- **قالب:** `insights/data-table` پیوندها را درون `summary` دارد (`data-insights-export`). `insightsCsv()`، دکمۀ آن، `data-v` خانه‌ها و `$csvSuffix` در `insights/index` برداشته شدند.
-- **آزمون:** `InsightsExportTest` (پیوندها با فیلتر صفحه؛ CSV با BOM، سرستون‌ها و عددهای دامنه؛ xlsx راست‌به‌چپ با عدد؛ ثبت در `search_logs` و سهمیه؛ جدول ناشناخته ۴۰۴). `InsightsMoreFiguresTest` پیوند خروجی را به‌جای `data-file` می‌سنجد.
 ### گام ۱۴.۷۴۵: هشت شمارۀ گرفته‌شده
 
 - اسکریپت tinker یک‌باره: `shelfmark`/`shelfmark_key`/`collection_key` با query builder، چک `ProtectedColumns`، `AuditLog` «update» با `corpus_fix` = «step 14.745 taken shelfmarks read from the catalogues (user decision)»؛ `ManuscriptReview` (`fankha_shelfmark`) با `status = fixed` و `decision` به همان شکل گام ۱۴.۷۱۶ (`step`، `evidence`، `audit_log`). داوری‌ها در `fahares-sources/fankha/pdf-check/shelfmarks/verdict_5.json`.
@@ -19412,3 +19404,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آمار:** ستون `page_views.country` (`char(2)`، nullable، بی نمایه؛ migration `2026_12_19_500001`). خط بافر beacon فیلد دهمی دارد و خط ۹فیلدی پیشین بی کشور بار می‌شود. `dayRows` دستۀ `_country` را با `''` برای نامعلوم می‌سازد. `VisitStatsController::countryViews` نام فارسی را با `Locale::getDisplayRegion('-XX', 'fa')` (intl) می‌دهد: ۱۵ کشور نخست، «کشورهای دیگر» و «نامعلوم». سهم‌ها از همۀ بازدیدهاست.
 - **حدس زبان:** `LocaleGuess::country()` اکنون `GeoCountry::of` را می‌خواند. پس نوار پیشنهاد زبان برای مرورگری که هیچ زبان سایت را نمی‌خواهد، بی Cloudflare هم کار می‌کند.
 - **مجوز:** DB-IP Lite زیر CC BY 4.0 است. انتساب «IP Geolocation by DB-IP» با پیوند در کارت کشور پنل آمده است.
+
+### گام ۱۴.۷۵۲: خروجی جدول‌های بینش (مورد ۲۰۴)
+
+- **نشانی:** `GET /insights/export` (`insights.export`، `throttle:10,1`)، با `table` (کلید `file` جدول در `InsightsTables`)، `format` و پارامترهای `InsightsScope`. پیش از نشانی `/insights/{topic}` تعریف شده است. دامنه از همان `InsightsController::scope()` می‌گذرد، پس ساخت دامنۀ تازه همان محدودیت ساعتی صفحه را دارد.
+- **`App\Support\InsightsExport`:** `tables($scope)` جدول‌ها را به کلید `file` می‌دهد، از `InsightsTables::for(Insights::spoken(Insights::localized(Insights::get($scope))))`، همان دادۀ صفحه. در دامنۀ تهی، جدول `firsthand` از `FirsthandCoverage::summary()` هم هست. `rows($table, $limit)` نام‌های ستون `name` را با `InsightsTables::shownNames` به زبان صفحه می‌برد و `''` را `null` می‌کند. `fileName()` همان پسوند دامنه را دارد که فایل CSV پیشین داشت (`fahares-copies-by-century-library=12`). `download()` برگه را برای زبان `rtl` راست‌به‌چپ می‌کند.
+- **`SearchExport::writeRows($headers, $rows, $format, $target, $rightToLeft)`:** بخش نوشتن `write()` که رکورد نمی‌شناسد: پوشۀ موقت، بریدن خانۀ بلند xlsx و بستن نویسنده در `finally`. `write()` اکنون ردیف‌ها را با یک generator به آن می‌دهد.
+- **سقف و آمار:** `min(MEMBER_LIMIT|GUEST_LIMIT, ExportQuota::remaining())`، و `ExportQuota::take` به شمار ردیف‌ها. در صفر، `ExportQuota::refuse`. `SearchLog` با `kind=export`، `type=insights`، `scope=insights`، `query` کلید جدول، `filters` دامنه و `results_count` شمار ردیف‌های جدول، فقط برای `SearchLog::isCountable`. در `admin/search_stats` برچسب `insights` «جدول بینش‌ها» است و پیوندش به `/insights` می‌رود.
+- **قالب:** `insights/data-table` پیوندها را درون `summary` دارد (`data-insights-export`). `insightsCsv()`، دکمۀ آن، `data-v` خانه‌ها و `$csvSuffix` در `insights/index` برداشته شدند.
+- **آزمون:** `InsightsExportTest` (پیوندها با فیلتر صفحه؛ CSV با BOM، سرستون‌ها و عددهای دامنه؛ xlsx راست‌به‌چپ با عدد؛ ثبت در `search_logs` و سهمیه؛ جدول ناشناخته ۴۰۴). `InsightsMoreFiguresTest` پیوند خروجی را به‌جای `data-file` می‌سنجد.
