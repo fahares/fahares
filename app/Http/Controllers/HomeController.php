@@ -21,7 +21,8 @@ class HomeController extends Controller
         $topLibraries = Library::orderByDesc('manuscripts_count')->take(8)->get();
 
         $hero = HomeItem::section('hero')->active()->forLocale()->first();
-        $slides = HomeItem::section('slides')->active()->forLocale()->get();
+        // The slides are the Jarideh's posts: out of the home page while the Jarideh is off (config app.posts_public, step 14.411)
+        $slides = config('app.posts_public') ? HomeItem::section('slides')->active()->forLocale()->get() : collect();
         $treasures = HomeItem::section('treasures')->active()->forLocale()->get();
         $homeCatalogers = Cataloger::whereNotNull('home_order')->orderBy('home_order')->get();
 

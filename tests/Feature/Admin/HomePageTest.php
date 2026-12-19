@@ -67,6 +67,7 @@ class HomePageTest extends TestCase
 
     public function test_home_shows_admin_content_and_live_counts_in_persian_digits()
     {
+        config(['app.posts_public' => true]);
         HomeItem::query()->update(['is_active' => false]);
         $this->slide(['title' => 'نگارۀ آزمایشی بنر']);
         $this->slide(['section' => 'hero', 'title' => 'سرلوح آزمایشی سربرگ', 'credit' => 'منبع آزمایشی سربرگ']);
@@ -89,6 +90,15 @@ class HomePageTest extends TestCase
             ->assertSee('عنوان آزمایشی خانه')
             ->assertSee(Fa::num(SiteStats::all()['works']))
             ->assertDontSee('۷۶ هزار');
+    }
+
+    public function test_no_slides_while_the_jarideh_is_off()
+    {
+        config(['app.posts_public' => false]);
+        HomeItem::query()->update(['is_active' => false]);
+        $this->slide(['title' => 'اسلاید جریدۀ پنهان']);
+
+        $this->get('/fa')->assertOk()->assertDontSee('اسلاید جریدۀ پنهان')->assertDontSee('aria-roledescription="carousel"', false);
     }
 
     public function test_empty_setting_falls_back_to_default()

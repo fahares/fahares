@@ -19340,3 +19340,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`subject_check`:** پیش‌فرضش برای پیکربندی آرایه‌ای روشن است و برای پیکربندی رشته‌ای (مشار) خاموش. ریحانه خاموش.
 - **بهنجارسازی:** پیش از `ItemMatcher::norm`، «آل» جدا به «خاندان» برگردانده می‌شود تا حرف تعریف شمرده نشود.
 - **فهرست واژه‌های بی‌نشان:** واژه‌های حوالۀ ریحانه («در باب کنی»، «ذیلا»، «شرح حالش») به فهرست `subjectAgrees()` افزوده شد.
+
+### گام ۱۴.۷۳۶: اسلایدهای خانه پشت `app.posts_public`
+- `HomeController::index` اسلایدها (`HomeItem::section('slides')`) را فقط وقتی `config('app.posts_public')` روشن است می‌خواند؛ وگرنه مجموعۀ خالی است و بخش غلطک در `home.blade.php` (`@if($slides->isNotEmpty())`) چاپ نمی‌شود.
+- برخلاف صفحه‌های جریده، پیش‌نمایش برای مدیر ندارد.
+- آزمون: `HomePageTest::test_no_slides_while_the_jarideh_is_off`، و آزمون نمایش محتوای خانه اکنون `posts_public` را روشن می‌کند.
