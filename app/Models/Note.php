@@ -35,7 +35,8 @@ class Note extends Model
 
     protected function casts(): array
     {
-        return ['pinned' => 'boolean', 'published_at' => 'datetime', 'reviewed_at' => 'datetime', 'tags' => 'array'];
+        return ['pinned' => 'boolean', 'published_at' => 'datetime', 'reviewed_at' => 'datetime', 'tags' => 'array',
+            'triaged_at' => 'datetime', 'triage_result' => 'array'];
     }
 
     public function user(): BelongsTo
@@ -47,6 +48,13 @@ class Note extends Model
     {
         // a note deleted leaves its projects (step 14.564)
         static::deleted(fn (self $note) => ProjectItem::where('itemable_type', self::class)->where('itemable_id', $note->id)->delete());
+        // a note published, or its text changed while it is, waits to be read by notes:triage (step 14.760)
+        static::saving(function (self $note) {
+            if ($note->public_status === 'published' && ($note->isDirty('public_status') || $note->isDirty(['title', 'body']))) {
+                $note->triage = 'pending';
+                $note->triaged_at = null;
+            }
+        });
     }
 
     public function reviewer(): BelongsTo

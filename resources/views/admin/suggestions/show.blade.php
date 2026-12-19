@@ -274,6 +274,15 @@
 
             @includeWhen($suggestion->review_queue, 'admin.suggestions.partials.collective')
 
+            {{-- A draft the language model made from a reader's note (step 14.760): the reader did not write this suggestion --}}
+            @if(isset($suggestion->payload['triage']))
+                <x-ui.card class="space-y-1 text-xs" data-triage-draft>
+                    <h3 class="font-bold text-muted">پیش‌نویس مدل زبانی از روی تعلیق خواننده</h3>
+                    <p class="leading-6">این پیشنهاد را خود خواننده نفرستاده است: مدل زبانی ({{ $suggestion->payload['triage']['model'] ?? '' }}) آن را از <a href="{{ route('admin.notes.index', ['status' => 'published']) }}#note-{{ $suggestion->payload['from_note'] ?? '' }}" class="text-cinnabar hover:underline">تعلیق شمارۀ {{ \App\Support\Fa::digits($suggestion->payload['from_note'] ?? '') }}</a> او ساخته است. پیش از تأیید، متن تعلیق را با مقدار پیشنهادی بسنجید.</p>
+                    @if(! empty($suggestion->payload['triage']['reason']))<p class="text-muted">دلیل مدل: {{ $suggestion->payload['triage']['reason'] }}</p>@endif
+                </x-ui.card>
+            @endif
+
             {{-- Evidence --}}
             @if(! in_array($kind, ['note', 'feedback'], true) || $suggestion->rationale_citation)
                 <x-ui.card class="space-y-2" data-evidence>

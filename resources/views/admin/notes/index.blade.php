@@ -13,11 +13,15 @@
         ['label' => 'در انتظار', 'count' => $counts['pending'] ?? 0, 'active' => $status === 'pending', 'url' => route('admin.notes.index')],
         ['label' => 'منتشرشده', 'count' => $counts['published'] ?? 0, 'active' => $status === 'published', 'url' => route('admin.notes.index', ['status' => 'published'])],
         ['label' => 'ردشده', 'count' => $counts['rejected'] ?? 0, 'active' => $status === 'rejected', 'url' => route('admin.notes.index', ['status' => 'rejected'])],
+        ['label' => 'نیازمند نگاه داور', 'count' => $unsureCount, 'active' => $unsure, 'url' => route('admin.notes.index', ['status' => 'published', 'triage' => 'unsure'])],
     ]" />
+    @if($unsure)
+        <p class="text-muted leading-7 max-w-3xl">یادداشت‌های منتشرشده‌ای که مدل زبانی نتوانست بگوید اصلاحی در داده می‌خواهند یا نه، یا خواندنشان شکست خورد. پس از رسیدگی، «کنار گذاشتن» آن را از این فهرست برمی‌دارد.</p>
+    @endif
 
     @forelse($notes as $note)
         @php $link = $note->links->firstWhere(fn ($l) => $l->quote); @endphp
-        <article class="bg-surface border border-line p-4 space-y-2" data-review-note="{{ $note->id }}">
+        <article id="note-{{ $note->id }}" class="bg-surface border border-line p-4 space-y-2" data-review-note="{{ $note->id }}">
             <p class="text-[11px] text-muted">
                 <b class="text-ink">{{ $note->user?->name }}</b> با نام «{{ $note->publicName() }}»@if($note->held_credit_name) (نام تا تأیید ایمیل نگه داشته شده)@endif
                 · {{ \App\Support\Jalali::format($note->updated_at, 'long_time') }}
@@ -35,10 +39,32 @@
                 @if($status !== 'published')<button name="decision" value="publish" class="px-3 py-1.5 bg-cinnabar text-white text-xs font-bold">انتشار</button>@endif
                 @if($status !== 'rejected')<button name="decision" value="reject" class="px-3 py-1.5 border border-line text-xs">{{ $status === 'published' ? 'برداشتن از نمایش' : 'رد' }}</button>@endif
             </form>
-            {{-- a suggestion on a record, from the note (step 14.589) --}}
+            {{-- the language model's reading of the note (step 14.760) --}}
+            @if($note->triage && $note->public_status === 'published')
+                @php $tr = $note->triage_result ?? []; @endphp
+                <div class="text-xs bg-paper border border-line p-2 space-y-1" data-note-triage="{{ $note->triage }}">
+                    <p><b>بررسی مدل زبانی:</b>
+                        {{ ['pending' => 'در انتظار خواندن', 'none' => 'اصلاحی در داده نمی‌خواهد', 'suggested' => 'پیشنهاد ساخته شد', 'unsure' => 'روشن نیست؛ داور ببیند', 'failed' => 'خواندن شکست خورد', 'dismissed' => 'کنار گذاشته شد'][$note->triage] ?? $note->triage }}
+                        @if($note->triaged_at) · {{ \App\Support\Jalali::format($note->triaged_at, 'long_time') }}@endif
+                    </p>
+                    @if(! empty($tr['summary']))<p class="leading-6">{{ $tr['summary'] }}</p>@endif
+                    @if(! empty($tr['error']))<p class="text-red-600" dir="ltr">{{ $tr['error'] }}</p>@endif
+                    @if($note->triage === 'unsure')
+                        @foreach($tr['proposals'] ?? [] as $p)
+                            <p class="text-muted">پیشنهاد نامطمئن: {{ $p['record'] ?? '' }} · {{ $p['field'] ?? '' }} → «{{ $p['value'] ?? '' }}» — {{ $p['reason'] ?? '' }}</p>
+                        @endforeach
+                    @endif
+                    @foreach($tr['refused'] ?? [] as $r)<p class="text-muted">ساخته نشد: {{ $r }}</p>@endforeach
+                    <form method="POST" action="{{ route('admin.notes.triage', $note) }}" class="flex gap-2 pt-1">@csrf
+                        <button name="action" value="again" class="px-2 py-1 border border-line">خواندن دوباره</button>
+                        @if($note->triage !== 'dismissed')<button name="action" value="dismiss" class="px-2 py-1 border border-line">کنار گذاشتن</button>@endif
+                    </form>
+                </div>
+            @endif
+            {{-- a suggestion on a record, from the note (step 14.589), by hand or by the language model (step 14.760) --}}
             @can('suggestions.review')
                 @foreach($made[$note->id] ?? [] as $s)
-                    <p class="text-xs">از این یادداشت <a href="{{ route('admin.suggestions.show', $s->id) }}" class="text-cinnabar hover:underline">پیشنهاد {{ \App\Support\Fa::digits($s->id) }}</a> ساخته شده است.</p>
+                    <p class="text-xs">از این یادداشت <a href="{{ route('admin.suggestions.show', $s->id) }}" class="text-cinnabar hover:underline">پیشنهاد {{ \App\Support\Fa::digits($s->id) }}</a>@if(isset($s->payload['triage'])) (پیش‌نویس مدل زبانی، {{ $s->field_name }}، {{ $s->status }})@endif ساخته شده است.</p>
                 @endforeach
                 <details class="text-xs" data-note-suggest>
                     <summary class="cursor-pointer text-muted hover:text-cinnabar">ساختن پیشنهاد «مشاهده و نکتۀ پژوهشی» از روی این یادداشت</summary>
