@@ -419,6 +419,26 @@ class LinkPageRefsTest extends TestCase
             $links->map(fn ($l) => [$l->target_id, $l->span])->all());
     }
 
+    public function test_ziriklis_note_links_the_entry_named_in_quotes()
+    {
+        // step 14.735: «و انظر ترجمة «محمد بن فلاح» الآتي», «في ترجمة «شيبان بن سلمة»»; a name in quotes after no cue is not read
+        $zirikli = Source::create(['code' => 'zirikli', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'الأعلام']);
+        $volume = SourceVolume::create(['source_id' => $zirikli->id, 'volume_number' => 6, 'facsimile_code' => 'zirikli']);
+        $entry = fn (int $page, string $title, int $n) => SourceItem::create(['source_id' => $zirikli->id, 'source_volume_id' => $volume->id,
+            'volume_number' => 6, 'item_key' => "6-{$n}", 'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title,
+            'title_normalized' => $title, 'page_start' => $page, 'page_end' => $page, 'text' => $title]);
+        $falah = $entry(332, 'محمد بن فلاح بن هبة اللَّه، من سلالة الإمام', 1);
+        $shayban = $entry(180, 'شيبان بن سلمة السدوسي الحروري', 2);
+        $text = "( 2 ) ابن خلدون 4: 333 و انظر ترجمة « محمد بن فلاح » الآتي.\n( 3 ) و قد تقدم ذكر الحرورية في ترجمة « شيبان بن سلمة ».\n"
+            . "( 4 ) و سماه « شيبان بن سلمة » خطأ.";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 10, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'zirikli', '--only' => 'references'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->orderBy('offset')->get();
+        $this->assertSame([$falah->id, $shayban->id], $links->pluck('target_id')->all());
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config
