@@ -19354,6 +19354,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`within`:** `['min_words' => 2, 'honours' => [...]]`، که `seeWithin()` آن را می‌خواند. روش‌ها `see:within` و `see:within:several` هستند، و `see:within` به فهرست `ENABLED` افزوده شد.
 - **جست‌وجو:** با `str_contains` روی عنوان‌های بهنجارشده و با مرز فاصله انجام می‌شود. جایی که پیش از نام، پس از کنار گذاشتن لقب‌ها، «بن/ابن/بنت» آمده باشد رد می‌شود.
 - **آغاز بریده:** باید `max(min_words, 3)` واژه غیر از «بن/ابن/ابو/بنت» داشته باشد.
+
 ### گام ۱۴.۷۳۹: اصلاح ۱۳ نسخۀ ملی بیرون از بازه
 
 - اسکریپت tinker یک‌باره: `shelfmark`، `shelfmark_key` و `collection_key` (`Manuscript::resolvedCollectionKey`) با query builder، با چک `ProtectedColumns` و `AuditLog` «update» با `corpus_fix` = «step 14.739 Melli copies outside their volume range (user decision)».
