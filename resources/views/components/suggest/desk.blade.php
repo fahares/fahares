@@ -97,7 +97,7 @@
         // ...gathered in the window's cards, which «مشارکت در این صفحه» offers first (step 14.603)
         'cards' => $cards = \App\Suggestions\ContributeChoices::cards($type),
         // this record's name, for a relation's wording once the other record is chosen (step 14.290)
-        'recordLabel' => in_array(SuggestionRegistry::typeKey($type), ['work', 'manuscript'], true) ? SuggestionRegistry::describe($record)['label'] : null,
+        'recordLabel' => in_array(SuggestionRegistry::typeKey($type), ['work', 'manuscript'], true) ? \App\Support\Bidi::isolateCodes(SuggestionRegistry::describe($record)['label']) : null,
         'csrf' => csrf_token(),
         'userName' => auth()->user()?->name,
         'creditName' => auth()->user() ? \App\Models\FieldSuggestion::creditNameFor(auth()->user()) : null,

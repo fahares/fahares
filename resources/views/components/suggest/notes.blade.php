@@ -72,7 +72,7 @@
                             <p class="text-[11px] text-muted"><time datetime="{{ $n->reviewed_at->toIso8601String() }}">@jdate($n->reviewed_at, 'long')</time></p>
                         @endif
                         @if($n->public_note)
-                            <p class="text-xs text-ink/80 whitespace-pre-line"><span class="font-bold text-muted">{{ __('یادداشت داور:') }}</span> {{ $n->public_note }}</p>
+                            <p class="text-xs text-ink/80 whitespace-pre-line"><span class="font-bold text-muted">{{ __('یادداشت داور:') }}</span> {{ \App\Support\Bidi::isolateCodes($n->public_note) }}</p>
                         @endif
                         </div>
                     </li>
