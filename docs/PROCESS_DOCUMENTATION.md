@@ -14020,6 +14020,7 @@ PHP 8.3 و Laravel 13، پایگاه داده‌ی MariaDB، موتور جستج
   - سرکیس با این راه تنها ۱۵ گره می‌گیرد، چون ساختار مدخلش جداست، و ماند.
 - **آزمون:** یک آزمون تازه در `LinkPageRefsTest`. migration ندارد.
 - **پس از استقرار:** `php artisan sources:tie-items-by-title kalam-turath` و `php artisan sources:tie-items-by-title idah`.
+- **اجرا در production (۲۹ آذر ۱۴۰۵، به خواست کاربر):** پیش از اجرا گره و پیوند نویسنده‌ای در این دو منبع نبود (`step14_776_before.json.gz` در `fahares-sources/backups/step13/`). معجم: «358 tied, 10 kept, 250 author lines linked»؛ ایضاح: «281 tied, 32 kept, 190 author lines linked»، همان شمار رونوشت. `reviewed-drift` پاک بود. در `/fa/sources/kalam-turath/1/page/106` نام «محمد باقر بن محمد كاظم رشاد الزنجاني» به شخص ۱۱۲۴ پیوند دارد.
 
 ## قالب ثبت گام‌های آینده
 
