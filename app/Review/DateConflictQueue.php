@@ -39,6 +39,7 @@ class DateConflictQueue extends ReviewQueue
 
     private const ROUTES = ['person' => 'people.show', 'work' => 'works.show', 'manuscript' => 'manuscripts.show'];
 
+    // @i18n
     private const TYPES = ['person' => 'شخص', 'work' => 'اثر', 'manuscript' => 'نسخه'];
 
     public function key(): string
@@ -88,8 +89,8 @@ class DateConflictQueue extends ReviewQueue
             [$type, $id, $field] = $this->side($item, $side);
             $record = $records["{$type}:{$id}"] ?? null;
             $sides[$side] = [
-                'type' => self::TYPES[$type],
-                'field' => DateConflict::FIELD_LABELS[$field],
+                'type' => __(self::TYPES[$type]),
+                'field' => __(DateConflict::FIELD_LABELS[$field]),
                 'title' => $record['title'] ?? null,
                 'detail' => $record['detail'] ?? null,
                 'date' => $record['dates'][$field] ?? null,
@@ -98,7 +99,7 @@ class DateConflictQueue extends ReviewQueue
                 'url' => $record ? route(self::ROUTES[$type], $id) : null,
             ];
         }
-        $answers = $this->labels($item, $records);
+        $answers = $this->shown($item, $records);
 
         return [
             'conflict' => $item,
@@ -181,6 +182,25 @@ class DateConflictQueue extends ReviewQueue
             $labels['tie'] = $tie[1];
         }
         $labels['none'] = self::ANSWERS['none'];
+
+        return $labels;
+    }
+
+    /**
+     * The same answers as the card prints them (step 14.774): the two dates as whole sentences in the page's
+     * language. The report that is stored keeps labels(), in Persian.
+     *
+     * @return array<string, string>
+     */
+    private function shown(DateConflict $c, array $records): array
+    {
+        $labels = $this->labels($c, $records);
+        $same = $c->a_type === $c->b_type && (int) $c->a_id === (int) $c->b_id;
+        foreach (['a', 'b'] as $side) {
+            [$type, $id, $field] = $this->side($c, $side);
+            $title = Str::limit((string) ($records["{$type}:{$id}"]['title'] ?? __(self::TYPES[$type])), 40);
+            $labels[$side] = $same ? __(DateConflictNote::ANSWER_THIS[$field]) : __(DateConflictNote::ANSWER_OF[$field], ['title' => $title]);
+        }
 
         return $labels;
     }

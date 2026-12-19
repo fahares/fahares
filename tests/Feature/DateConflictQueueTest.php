@@ -113,6 +113,18 @@ class DateConflictQueueTest extends TestCase
             ->assertSee('این اثر از این شخص نیست')->assertSee('هیچ‌کدام؛ هر دو درست‌اند');
     }
 
+    /** Step 14.774: the card's own words are in the page's language; the titles stay as they are */
+    public function test_the_card_is_in_the_pages_language()
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        $conflict = $this->conflict();
+        $this->actingAs($this->user('باحث'))->get('/ar/contribute/date/' . $conflict->id)->assertOk()
+            ->assertSee(__('تألیف پس از وفات مؤلف', [], 'ar'))->assertDontSee('تألیف پس از وفات مؤلف')
+            ->assertSee(__('تاریخ تألیف «:title»', ['title' => 'اثر آزمایشی صف تاریخ'], 'ar'))
+            ->assertSee(__('تاریخ وفات «:title»', ['title' => 'مؤلف آزمایشی صف'], 'ar'))
+            ->assertDontSee('تاریخ تألیف «')->assertDontSee('تاریخ وفات «');
+    }
+
     public function test_a_guest_cannot_answer_and_an_unknown_answer_is_refused()
     {
         $conflict = $this->conflict();
