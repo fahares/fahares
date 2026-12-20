@@ -596,6 +596,35 @@ class LinkPageRefsTest extends TestCase
         $this->assertFalse(\App\Console\Commands\TieItemsByTitleCommand::ownNameIn('صیمری، مفلح بن حسن', '- لحسين ابن مفلح بن الحسين الصيمرى'));
     }
 
+    public function test_sarkis_books_are_tied_by_the_author_heading_they_stand_under()
+    {
+        // step 14.777: سرکیس lists an author's printed books under his heading «الباجوري «ابراهيم»», with --under-author
+        $source = Source::create(['code' => 'sarkis-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'سرکیس']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => 'sarkis-test']);
+        $person = fn (string $name) => \App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid(), 'is_author' => true]);
+        $work = fn (string $title, $author) => Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'author_id' => $author->id, 'author_name' => $author->name]);
+        $bajuri = $person('باجوری، ابراهیم بن محمد');
+        $tuhfa = $work('تحفة المريد على جوهرة التوحيد', $bajuri);
+        // the same title by another man of the nisba
+        $work('التذكرة في تخطيط الكرة', $person('باجوری، محمود بن عمر'));
+        $item = fn (array $a) => SourceItem::create($a + ['source_id' => $source->id, 'source_volume_id' => $volume->id, 'volume_number' => 1,
+            'page_start' => 508, 'page_end' => 508, 'title_normalized' => $a['title']]);
+        $heading = $item(['item_key' => '508#0', 'position' => 1, 'kind' => SourceItem::KIND_ENTRY, 'title' => 'الباجوري «ابراهيم»',
+            'text' => "الباجوري «ابراهيم»\nبن محمد بن احمد الشافعي شيخ الجامع الازهر"]);
+        foreach (['تحفة المريد على جوهرة التوحيد', 'التذكرة في تخطيط الكرة'] as $n => $title) {
+            $item(['item_key' => '508#' . ($n + 1), 'position' => $n + 2, 'kind' => SourceItem::KIND_SUB_ENTRY, 'parent_id' => $heading->id,
+                'title' => $title, 'text' => ($n + 1) . " - {$title}\nمصر 1300"]);
+        }
+
+        $this->artisan('sources:tie-items-by-title', ['source' => 'sarkis-test'])->assertSuccessful();
+        $this->assertSame(0, \App\Models\SourceEntry::where('source_id', $source->id)->count());
+        $this->artisan('sources:tie-items-by-title', ['source' => 'sarkis-test', '--under-author' => true])->assertSuccessful();
+
+        $this->assertSame([$tuhfa->id], \App\Models\SourceEntry::where('source_id', $source->id)->pluck('citable_id')->all());
+        $this->assertSame(0, DB::table('source_page_links')->count());
+    }
+
     public function test_a_source_without_forms_is_refused()
     {
         Source::create(['code' => 'kashf', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'کشف الظنون']);
