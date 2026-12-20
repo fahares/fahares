@@ -21,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prepend(\App\Http\Middleware\RedirectWwwHost::class);
         // The visitor's address while Cloudflare proxies the site in an outage (backlog item 136)
         $middleware->append(\App\Http\Middleware\CloudflareClientIp::class);
+        // An address the bot trap caught is refused for a day, before anything else is done for it (step 14.789)
+        $middleware->append(\App\Http\Middleware\BlockTrappedClients::class);
         // search/click only records which rank of an anonymous search was opened (SearchController::click)
         $middleware->validateCsrfTokens(except: ['telegram/webhook', 'search/click', 'messages/inbound']);
         // The language a visitor chose is set by the page's own script (App\Support\LocaleGuess), so it is read plain

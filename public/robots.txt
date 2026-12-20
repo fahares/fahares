@@ -32,6 +32,8 @@ Disallow: /api/
 Disallow: /insights/lookup
 # The comparison of copies: any set of a work's copies is a page of its own (step 14.788)
 Disallow: /compare
+# Nothing to read here (step 14.789)
+Disallow: /stacks/
 
 # The same pages under a language prefix (backlog item 138, step 14.641); a test keeps the two lists alike
 Disallow: /ar/search/export
@@ -51,6 +53,7 @@ Disallow: /ar/messages/
 Disallow: /ar/api/
 Disallow: /ar/insights/lookup
 Disallow: /ar/compare
+Disallow: /ar/stacks/
 Disallow: /fa/search/export
 Disallow: /fa/my/
 Disallow: /fa/settings/
@@ -68,5 +71,6 @@ Disallow: /fa/messages/
 Disallow: /fa/api/
 Disallow: /fa/insights/lookup
 Disallow: /fa/compare
+Disallow: /fa/stacks/
 
 Sitemap: https://fahares.net/sitemap.xml

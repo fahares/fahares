@@ -132,6 +132,41 @@
         </x-admin.table>
     </section>
 
+    <section class="space-y-2" data-bot-trap>
+        <h2 class="rubric text-base">تلۀ ربات‌ها <span class="font-sans text-xs font-normal text-muted">{{ Fa::num($trapped->count()) }} نشانی</span></h2>
+        <p class="text-[11px] text-muted">
+            هر صفحه پیوندی دارد که خواننده نمی‌بیند و robots.txt آن را منع کرده است. هر کس آن را باز کند، رباتی است که قاعده‌ها را نمی‌خواند.
+            نشانی‌اش تا {{ Fa::num(\App\Support\BotTrap::BAN_HOURS) }} ساعت روی همۀ صفحه‌ها پاسخ ۴۲۹ می‌گیرد، جز نشانی‌های ایران و کلودفلر که فقط شمرده می‌شوند.
+        </p>
+        @if($trapDays->isNotEmpty())
+            <p class="text-[12px] text-muted">
+                @foreach($trapDays->take(14) as $d)
+                    <span class="inline-block me-3 whitespace-nowrap">@jdate(\Illuminate\Support\Carbon::parse($d->day), 'date'): {{ Fa::num($d->addresses) }} نشانی، {{ Fa::num($d->banned) }} بسته</span>
+                @endforeach
+            </p>
+        @endif
+        <x-admin.table :is-empty="$trapped->isEmpty()" empty="هنوز رباتی در تله نیفتاده است.">
+            <x-slot:head>
+                <x-admin.th>نشانی</x-admin.th>
+                <x-admin.th>کشور</x-admin.th>
+                <x-admin.th>بار</x-admin.th>
+                <x-admin.th>بسته</x-admin.th>
+                <x-admin.th>معرفی خود</x-admin.th>
+                <x-admin.th>آخرین بار</x-admin.th>
+            </x-slot:head>
+            @foreach($trapped as $t)
+                <x-admin.row>
+                    <x-admin.cell main><span dir="ltr" class="font-mono text-[12px]">{{ $t->ip }}</span></x-admin.cell>
+                    <x-admin.cell label="کشور">{{ $t->country ?? '—' }}</x-admin.cell>
+                    <x-admin.cell label="بار" class="tabular-nums">{{ Fa::num($t->hits) }}</x-admin.cell>
+                    <x-admin.cell label="بسته">{{ $t->banned ? 'بله' : 'نه' }}</x-admin.cell>
+                    <x-admin.cell label="معرفی خود" class="text-[11px] text-muted"><span dir="ltr" class="break-all">{{ $t->user_agent }}</span></x-admin.cell>
+                    <x-admin.cell label="آخرین بار" class="text-muted whitespace-nowrap">@jdate(\Illuminate\Support\Carbon::parse($t->last_at), 'datetime')</x-admin.cell>
+                </x-admin.row>
+            @endforeach
+        </x-admin.table>
+    </section>
+
     <section class="space-y-2" data-slow-routes>
         <h2 class="rubric text-base">کندترین مسیرها</h2>
         <p class="text-[11px] text-muted">

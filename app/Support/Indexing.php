@@ -16,7 +16,7 @@ class Indexing
         'admin', 'admin/*',
         'my', 'my/*', 'settings', 'settings/*', 'account/*', 'notifications', 'notifications/*',
         'login', 'register', 'forgot-password', 'reset-password', 'reset-password/*', 'email/*', 'auth/*',
-        'contribute/*', 'notes/*', 'messages/*', 'api/*', 'search/export', 'search/export/*', 'insights/lookup',
+        'contribute/*', 'notes/*', 'messages/*', 'api/*', 'search/export', 'search/export/*', 'insights/lookup', 'stacks/*',
     ];
 
     public static function isPrivate(Request $request): bool
