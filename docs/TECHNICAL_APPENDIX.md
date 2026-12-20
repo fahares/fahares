@@ -19665,3 +19665,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ownNameIn`:** «» و * هم جداکنندۀ واژه‌اند («الباجوري «ابراهيم»»).
 - **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
 
+### گام ۱۴.۷۸۰: برگه‌های ج ۱ `tazkira`
+- **تصویرها:** `extract_edition_pages.py ../fahares-sources/tazkira/archive-v01.pdf --code tazkira --volume 1 --offset 18 --first 1 --last 765 --width 1360` (JBIG2 یک‌بیتی، عرض رایج ۱۳۶۰). ۷۶۵ پرونده، ۸۵ مگابایت. ساخت نخست با `--offset 17` (عدد مورد ۲۰۹) برگۀ ۱۰۰ را «۹۹» نشان داد. شمارۀ چاپی ص ۵، ۲۵۰، ۶۰۰ و ۷۶۵ با فاصلۀ ۱۸ درست است.
+- **پیکربندی:** `viewer` با `last_pages [1 => 765]` کنار `text` (همانند `ahl-al-bayt`). `pageLink` اول بازۀ برگه‌ها را می‌خواند و بیرون از آن به `text` می‌رسد.
+- **`place()`:** بازه پیش‌تر `viewer ?? text` بود، پس صفحه‌های ج ۲ (و ص ۶۶۹–۷۲۸ اهل البیت) جا نمی‌گرفت. اکنون صفحه‌ای پذیرفته است که در بازۀ برگه‌ها یا متن باشد. برای منبعی که هیچ‌کدام را ندارد، رفتار مانند پیش است.
+- **داده:** پشتیبان در `../fahares-sources/backups/step13/step14_780_tazkira_before.json`. اجرا با `prod-run`: `metadata = {"config":"tazkira"}`، و `facsimile_code` جلد ۲ (۱۰۰۰۱۶۱) برابر `null`. «Every reviewed correction still holds». روی رونوشت: `viewer()` برای ۳۳ از ۳۳ مدخل ج ۱ و ۰ از ۵۸ مدخل ج ۲ برگه داد، و `pageTextUrl` هر ۹۱ مدخل را نگه داشت.
+- **وارسی:** `api/page-images/tazkira/1` بازۀ ۱ تا ۷۶۵ را برگرداند. پاسخ `storage/catalogs/tazkira/v01/p0303.webp` ۲۰۰ بود. مالک پرونده‌ها مانند دیگر کاتالوگ‌ها `1000:978` است.
