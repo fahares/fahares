@@ -51,6 +51,9 @@ class NoorReferenceBooksTest extends TestCase
         $this->assertSame([['sarkis', 1, 615]], $viewer('سرکیس، معجم 615/1'));
         $this->assertSame([['sarkis', 2, 1611]], $viewer('معجم المطبوعات 1611'));
         $this->assertSame([['sarkis', 2, 1500]], $viewer('معجم المطبوعات 1500/1'));
+        // the print numbers 1977 after 1974: no image of 1975-76
+        $this->assertSame([['sarkis', 2, 1977]], $viewer('معجم المطبوعات 1977/2'));
+        $this->assertSame([], $viewer('معجم المطبوعات 1975/2'));
     }
 
     public function test_the_registry_makes_the_sources_with_their_volumes_and_images_only_where_the_site_has_them()
