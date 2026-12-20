@@ -282,6 +282,18 @@ return [
             'kind' => 'bibliography',
             'compiler' => 'یوسف الیان سرکیس',
             'edition_label' => 'افست قم، ۱۴۱۰ق',
+            // column images (step 14.787): archive.org's scan of the Cairo 1928 printing (SAR1928ARAR), whose numbered
+            // columns are the text's; two columns a leaf, cut at the gutter, leaf = ceil(column / 2) + 8 in volume 1
+            // and (column - 1145) div 2 + 3 in volume 2, one more from 1849 to 1974, the scan having the leaf of 1847-48
+            // twice (../fahares-sources/sarkis/v0N.map.json); the print skips 1975-76, its column after 1974 is 1977
+            'viewer' => [
+                'catalog' => 'sarkis',
+                'name' => 'معجم المطبوعات',
+                'first_pages' => [2 => 1145],
+                'last_pages' => [1 => 1144, 2 => 2024],
+                'runs' => [[1, 2]],
+                'missing' => [2 => [1975, 1976]],
+            ],
             'text' => [
                 'catalog' => 'sarkis',
                 'name' => 'معجم المطبوعات',
