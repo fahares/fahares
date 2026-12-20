@@ -218,11 +218,14 @@ final class NoteTriage
             if ($clear && (! SuggestionRegistry::clearable($field) || $current === '')) {
                 throw ValidationException::withMessages(['suggested_value' => $current === '' ? self::ALREADY : 'این فیلد را نمی‌توان خالی کرد.']);
             }
-            if (! $clear && $value === $current) {
+            // the same value whatever its digits, spaces and punctuation (step 14.782): «1393ش» is «۱۳۹۳ ش»
+            $folded = TextAnchor::fold($value);
+            if (! $clear && $folded === TextAnchor::fold($current)) {
                 throw ValidationException::withMessages(['suggested_value' => self::ALREADY]);
             }
             $same = FieldSuggestion::where('suggestable_type', $record::class)->where('suggestable_id', $record->getKey())
-                ->where('status', 'pending')->where('field_name', $field['name'])->where('suggested_value', $value)->exists();
+                ->where('status', 'pending')->where('field_name', $field['name'])->pluck('suggested_value')
+                ->contains(fn ($v) => TextAnchor::fold((string) $v) === $folded);
             $input += ['kind' => 'field', 'field_name' => $field['name'], 'suggested_value' => $value] + ($clear ? ['clear' => true] : []);
         } else {
             $candidates = TriageTargets::find($kind, $record, $proposal);

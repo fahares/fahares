@@ -119,7 +119,8 @@ class NoteTriageTest extends TestCase
         // nothing applied
         $this->assertSame('محمد کتابدار', $this->copy->fresh()->scribe_name);
 
-        // read again, the same proposal is not made twice
+        // read again, the same proposal is not made twice, even written with other digits and spaces (step 14.782)
+        $this->answer['proposals'][0]['value'] = ' ابوالقاسم ';
         $this->artisan('notes:triage', ['--write' => true, '--note' => $note->id])->assertSuccessful();
         $this->assertSame(1, FieldSuggestion::where('payload->from_note', $note->id)->count());
         $this->assertSame('unsure', $note->fresh()->triage);
@@ -227,6 +228,12 @@ class NoteTriageTest extends TestCase
         $this->answer = ['verdict' => 'suggest', 'summary' => 'محل کتابت نادرست است.', 'proposals' => [$field + ['field' => 'copy_place'], $field + ['field' => 'dimensions']]];
         $this->artisan('notes:triage', ['--write' => true])->assertSuccessful();
         $made = FieldSuggestion::where('payload->from_note', $note->id)->sole();
+        // a value the record has, written with other digits, is not a correction
+        $this->copy->update(['copy_place' => 'اصفهان، 1205']);
+        $again = $this->note();
+        $this->answer['proposals'] = [['field' => 'copy_place', 'value' => 'اصفهان ۱۲۰۵'] + $field];
+        $this->artisan('notes:triage', ['--write' => true, '--note' => $again->id])->assertSuccessful();
+        $this->assertSame('none', $again->fresh()->triage);
         $this->assertSame(['copy_place', '', true], [$made->field_name, (string) $made->suggested_value, (bool) $made->payload['clear']]);
         // dimensions is empty already
         $this->assertStringEndsWith(NoteTriage::ALREADY, $note->fresh()->triage_result['refused'][0]);
