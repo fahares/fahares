@@ -19670,6 +19670,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ستون‌ها:** `manuscript_id, person_id, name, position, note, certainty, hedge_raw`. کلید `id` جدول زنده است (همه بالای `ContributorRelations::LEGACY_ID_OFFSET`، ۱۰٬۰۰۰٬۰۰۰)، ولی منتشر نمی‌شود.
 - **پرس‌وجوی مقایسه روی `fahares_prod`:** برای هر نسخه، `GROUP_CONCAT(person_id|name|position|note ORDER BY position, id)` در دو جدول. نتیجه: ۹۶٬۳۲۴ یکسان، ۱٬۱۸۴ ناهمسان، ۶٬۶۷۶ فقط در زنده، ۹۱ فقط در کهنه. ۱۰۰ ردیف کهنه همتای `id + 10000000` ندارد و ۱٬۱۱۷ همتا تغییر کرده است. قطعیت کاتبان زنده: ۳۲۷ `probable`، ۳۳ `doubtful`، باقی تهی.
 - **ماندۀ همسان:** `work_authors` دادۀ باز هم هنوز از جدول کهنۀ `work_author` خوانده می‌شود.
+
 ### گام ۱۴.۷۸۰: برگه‌های ج ۱ `tazkira`
 - **تصویرها:** `extract_edition_pages.py ../fahares-sources/tazkira/archive-v01.pdf --code tazkira --volume 1 --offset 18 --first 1 --last 765 --width 1360` (JBIG2 یک‌بیتی، عرض رایج ۱۳۶۰). ۷۶۵ پرونده، ۸۵ مگابایت. ساخت نخست با `--offset 17` (عدد مورد ۲۰۹) برگۀ ۱۰۰ را «۹۹» نشان داد. شمارۀ چاپی ص ۵، ۲۵۰، ۶۰۰ و ۷۶۵ با فاصلۀ ۱۸ درست است.
 - **پیکربندی:** `viewer` با `last_pages [1 => 765]` کنار `text` (همانند `ahl-al-bayt`). `pageLink` اول بازۀ برگه‌ها را می‌خواند و بیرون از آن به `text` می‌رسد.
