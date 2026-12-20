@@ -19746,3 +19746,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کد:** `BotTrap::bannable($ip, $country, $agent)` برای `SEARCH_ENGINES` = `/googlebot|bingbot|yandexbot|duckduckbot|google-inspectiontool/i` (همان `$search_engine` در `docker/nginx.conf`) `false` می‌دهد.
 - **آزمون:** `BotTrapTest::test_cloudflare_and_iran_addresses_are_counted_but_not_refused` نشانی `66.249.66.*` با Googlebot را هم می‌سنجد.
 
+### گام ۱۴.۷۹۷: حذف `compare` از `page_views`
+- **پشتیبان:** `scripts/dev/prod-run task-management -- '… php artisan tinker /tmp/pv797/backup.php < /dev/null …'`؛ خروجی «ROWS 7941 DAILY 2390»، در `fahares-sources/backups/step13/page-views-compare-before-14.797.json.gz` (کلیدهای `page_views` و `page_view_daily_2026_12_19`).
+- **حذف:** `DB::table('page_views')->whereIn('day', ['2026-12-19', '2026-12-20'])->where('type', 'page')->where('ref', 'compare')->where('is_member', 0)->delete()` → «deleted 7941». سپس `PageViews::dayRows('2026-12-19')` در یک تراکنش جای ردیف‌های آن روز `page_view_daily` را گرفت (۲٬۳۸۰ ردیف)، همان کار `PageViews::aggregate()`.
+- **پس از اجرا:** `_site` ‏۲۰۲۶-۱۲-۱۹: ‏۲٬۸۴۶ بازدید و ۱٬۷۷۳ بازدیدکننده؛ `page_views` ‏۲۰۲۶-۱۲-۲۰: ‏۱٬۴۱۰ و ۷۵۷؛ دو ردیف `compare` ماند. `fahares:reviewed-drift`: «Every reviewed correction still holds.»
+
