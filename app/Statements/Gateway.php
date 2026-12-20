@@ -136,6 +136,7 @@ final class Gateway
             $from->forceFill(['merged_into_id' => $into->id])->save();
             $this->changed($from);
             $this->changed($into);
+            $this->referrersChanged([$from->id, $into->id]);
         });
     }
 
@@ -149,6 +150,50 @@ final class Gateway
             $entity->forceFill(['merged_into_id' => null])->save();
             $this->changed($entity);
             $this->changed($into);
+            $this->referrersChanged([$entity->id, $into->id]);
+        });
+    }
+
+    /**
+     * A source's entry is about another record now, or its tie to the record was confirmed or rejected, or it stands
+     * elsewhere among the record's sources: the records it was and is about are to be built again. Called by
+     * EntryObserver; a change made without the model's events is found by the auditing sweep.
+     *
+     * @param  list<array{0: ?string, 1: ?int}>  $records  the type and id of each
+     */
+    public function entryChanged(SourceEntry $entry, array $records): void
+    {
+        if (! Attestation::query()->where('source_entry_id', $entry->id)->exists()) {
+            return;
+        }
+        foreach ($records as [$class, $id]) {
+            if ($class && $id && ($type = array_search($class, Entity::MODELS, true))) {
+                $entity = Entity::query()->firstOrCreate(['type' => $type, 'record_id' => $id]);
+                $this->changed($entity->current());
+            }
+        }
+    }
+
+    /**
+     * A source's entry is being deleted. Its attestations stay (what was said was said), and keep what they were
+     * about: an attestation with neither an entry nor a subject would be about nothing.
+     */
+    public function entryDeleting(SourceEntry $entry): void
+    {
+        if (! Attestation::query()->where('source_entry_id', $entry->id)->exists()) {
+            return;
+        }
+        $type = array_search($entry->citable_type, Entity::MODELS, true);
+        if (! $type || ! $entry->citable_id) {
+            return;
+        }
+        DB::transaction(function () use ($entry, $type) {
+            $subject = Entity::query()->firstOrCreate(['type' => $type, 'record_id' => $entry->citable_id]);
+            Attestation::query()->where('source_entry_id', $entry->id)->update(['subject_entity_id' => $subject->id]);
+            if ($entry->source_id) {
+                Attestation::query()->where('source_entry_id', $entry->id)->whereNull('source_id')->update(['source_id' => $entry->source_id]);
+            }
+            $this->changed($subject->current());
         });
     }
 
@@ -260,6 +305,18 @@ final class Gateway
         }
 
         return ValueKey::of($value, $forms);
+    }
+
+    /**
+     * The entities with a statement valued with one of these: who that value is has changed (a merge, or its undoing),
+     * so their statements are to be built again.
+     *
+     * @param  list<int>  $entityIds
+     */
+    private function referrersChanged(array $entityIds): void
+    {
+        Entity::query()->whereIn('id', fn ($q) => $q->select('subject_entity_id')->from('statements')
+            ->whereIn('value_entity_id', $entityIds))->increment('statements_version');
     }
 
     /** The entity's statements are no longer what its projection was built from. */

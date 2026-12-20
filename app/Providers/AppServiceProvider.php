@@ -66,6 +66,10 @@ class AppServiceProvider extends ServiceProvider
             $class::observe(\App\Observers\ReviewDecisions::class);
         }
 
+        // A source's entry that moves to another record, or whose tie is confirmed or rejected, makes the statements of
+        // its records stale (backlog item 206, step 14.799)
+        \App\Models\SourceEntry::observe(\App\Statements\EntryObserver::class);
+
         // The access matrix's permissions answer as Gate abilities; any other ability falls through to its own gate or policy
         Gate::before(fn ($user, string $ability) => Permissions::exists($ability) ? $user->hasPermission($ability) : null);
 

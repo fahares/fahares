@@ -94,4 +94,98 @@ class StatementRefreshTest extends TestCase
         $this->artisan('statements:audit', ['--from' => 1])->assertSuccessful();
         $this->assertNotNull($stale->fresh());
     }
+
+    public function test_a_person_is_stale_when_what_a_copy_says_of_him_changes_and_not_otherwise(): void
+    {
+        $person = Entity::for(\App\Models\Person::create(['name' => 'زید', 'normalized_name' => 'زید', 'slug' => 'rf-' . uniqid()]));
+        $copy = $this->copy('عمرو');
+        $refresh = new Refresh();
+        $said = $this->gateway->attest('scribe', Attestation::KIND_USER, 'manual', Value::name('زید', $person->id), subject: $copy);
+
+        $refresh->entity($copy);
+        $this->assertSame([$person->id], Refresh::stale()->pluck('id')->all());
+        $refresh->entity($person);
+
+        // built again with nothing new said: the person is left alone
+        $refresh->entity($copy);
+        $this->assertSame(0, Refresh::stale()->count());
+
+        // the suggestion is accepted: what the copy says of the person has changed
+        $this->gateway->judge($said->fresh()->statement, \App\Models\Judgement::ACCEPT, null);
+        $refresh->entity($copy);
+        $this->assertSame([$person->id], Refresh::stale()->pluck('id')->all());
+    }
+
+    public function test_merging_a_person_makes_the_copies_that_name_him_stale(): void
+    {
+        $make = fn (string $name) => Entity::for(\App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'rf-' . uniqid()]));
+        [$zayd, $twin] = [$make('زید بن علی'), $make('زید بن علی کاشانی')];
+        $copy = $this->copy('عمرو');
+        $other = $this->copy('بکر');
+        $this->gateway->attest('scribe', Attestation::KIND_USER, 'manual', Value::name('زید بن علی کاشانی', $twin->id), subject: $copy);
+        $refresh = new Refresh();
+        foreach ([$copy, $other, $zayd, $twin] as $entity) {
+            $refresh->entity($entity);
+        }
+        $this->assertSame(0, Refresh::stale()->count());
+
+        $this->gateway->merge($twin, $zayd);
+
+        $this->assertEqualsCanonicalizing([$copy->id, $zayd->id, $twin->id], Refresh::stale()->pluck('id')->all());
+        $this->artisan('statements:rebuild')->assertSuccessful();
+        $this->assertSame(1, Statement::query()->where('subject_entity_id', $copy->id)->where('value_key', "e:{$zayd->id}")->count());
+
+        $this->gateway->unmerge($twin->fresh());
+        $this->assertContains($copy->id, Refresh::stale()->pluck('id')->all());
+        $this->assertNotContains($other->id, Refresh::stale()->pluck('id')->all());
+    }
+
+    public function test_an_entry_that_moves_or_whose_tie_is_decided_makes_its_records_stale(): void
+    {
+        $from = $this->copy('زید');
+        $to = $this->copy('عمرو');
+        $refresh = new Refresh();
+        $refresh->entity($from);
+        $refresh->entity($to);
+        $entry = SourceEntry::query()->findOrFail(Attestation::query()->orderBy('id')->value('source_entry_id'));
+
+        // a column the statements do not read
+        $entry->update(['entry_text' => 'متن مدخل']);
+        $this->assertSame(0, Refresh::stale()->count());
+
+        $entry->update(['status' => SourceEntry::STATUS_REJECTED]);
+        $this->assertSame([$from->id], Refresh::stale()->pluck('id')->all());
+        $refresh->entity($from);
+        $this->assertNull(Statement::query()->where('subject_entity_id', $from->id)->value('basis'));
+
+        $entry->update(['citable_id' => $to->record_id, 'status' => SourceEntry::STATUS_VERIFIED]);
+        $this->assertEqualsCanonicalizing([$from->id, $to->id], Refresh::stale()->pluck('id')->all());
+        $this->artisan('statements:rebuild')->assertSuccessful();
+        $this->assertSame(0, Statement::query()->where('subject_entity_id', $from->id)->count());
+        $this->assertSame(2, Statement::query()->where('subject_entity_id', $to->id)->count());
+
+        // an entry with no attestation costs nothing and marks nothing
+        $bare = SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $to->record_id,
+            'origin' => SourceEntry::ORIGIN_MANUAL, 'role' => SourceEntry::ROLE_ENTRY]);
+        $bare->update(['citable_id' => $from->record_id]);
+        $bare->delete();
+        $this->assertSame(0, Refresh::stale()->count());
+    }
+
+    public function test_the_attestations_of_a_deleted_entry_keep_what_they_were_about(): void
+    {
+        $copy = $this->copy('زید');
+        (new Refresh())->entity($copy);
+        $entry = SourceEntry::query()->findOrFail(Attestation::query()->value('source_entry_id'));
+
+        $entry->delete();
+
+        $attestation = Attestation::query()->first();
+        $this->assertNull($attestation->source_entry_id);
+        $this->assertSame($copy->id, $attestation->subject_entity_id);
+        $this->assertTrue($this->gateway->subjectOf($attestation)->is($copy));
+        (new Refresh())->entity($copy);
+        $this->assertSame(['n:زید'], Statement::query()->where('subject_entity_id', $copy->id)->pluck('value_key')->all());
+        $this->assertSame(0, Refresh::stale()->count());
+    }
 }

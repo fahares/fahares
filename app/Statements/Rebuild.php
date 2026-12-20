@@ -50,6 +50,7 @@ final class Rebuild
             $keys = $this->keys($attestations);
             /** @var Collection<int, Statement> $statements */
             $statements = Statement::query()->where('subject_entity_id', $entity->id)->get()->keyBy('id');
+            $before = $this->valued($statements);
 
             // an attestation that was about this entity and is about another now (its entry was linked elsewhere, a
             // merge was undone) no longer stands behind a statement here
@@ -101,8 +102,42 @@ final class Rebuild
 
             $this->statuses($statements, $judgements, $attestations, $qualifiers);
 
+            // an entity that a statement here is about reads it too (a person's copies): it is stale where what is
+            // said of it here has changed
+            $after = $this->valued($statements);
+            $neighbours = array_keys(array_diff_assoc($before, $after) + array_diff_assoc($after, $before));
+            if ($neighbours !== []) {
+                Entity::query()->whereIn('id', $neighbours)->increment('statements_version');
+            }
+
             return $version;
         });
+    }
+
+    /**
+     * What the statements say of each entity they are valued with, for the properties whose definition names
+     * neighbours.
+     *
+     * @param  Collection<int, Statement>  $statements
+     * @return array<int, string> by the valued entity's id
+     */
+    private function valued(Collection $statements): array
+    {
+        $said = [];
+        if (! $statements->contains(fn (Statement $s) => $s->value_entity_id !== null)) {
+            return $said;
+        }
+        $withNeighbours = Property::query()->whereIn('id', $statements->pluck('property_id')->unique())->get()
+            ->filter(fn (Property $p) => Registry::has($p->key) && Registry::get($p->key)->neighbours !== [])->pluck('id')->flip();
+
+        foreach ($statements->sortBy('id') as $statement) {
+            if ($statement->value_entity_id && isset($withNeighbours[$statement->property_id])) {
+                $said[$statement->value_entity_id] = ($said[$statement->value_entity_id] ?? '')
+                    . "{$statement->property_id}:{$statement->status}:{$statement->basis};";
+            }
+        }
+
+        return $said;
     }
 
     /**
