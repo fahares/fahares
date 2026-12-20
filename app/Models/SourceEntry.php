@@ -536,7 +536,7 @@ class SourceEntry extends Model
     /** «فنخا (استدراک)»: the source, and the entry's role when it is not an entry. */
     public function sourceLabel(): string
     {
-        $name = $this->origin === self::ORIGIN_FANKHA_CITATION ? ($this->sourceVolume?->title ?: $this->shownSourceName()) : $this->shownSourceName();
+        $name = $this->origin === self::ORIGIN_FANKHA_CITATION ? ($this->sourceVolume?->shown_title ?: $this->shownSourceName()) : $this->shownSourceName();
 
         return $this->role === self::ROLE_ENTRY ? $name : __(':name (:role)', ['name' => $name, 'role' => $this->roleLabel()]);
     }
@@ -558,7 +558,7 @@ class SourceEntry extends Model
 
         return Num::digits(implode(__('،') . ' ', array_filter([
             $this->sourceLabel(),
-            $this->origin !== self::ORIGIN_FANKHA_CITATION && $this->editionLabel() ? __('چاپ :edition', ['edition' => $this->editionLabel()]) : null,
+            $this->origin !== self::ORIGIN_FANKHA_CITATION && $this->editionLabel() ? __('چاپ :edition', ['edition' => $this->shownEditionLabel()]) : null,
             $this->placeLabel($record instanceof Work),
             $this->itemLabel(),
             $row,
@@ -675,6 +675,12 @@ class SourceEntry extends Model
     public function editionLabel(): ?string
     {
         return $this->sourceVolume?->edition_label ?: $this->source?->edition_label;
+    }
+
+    /** The same in the page's language (step 14.778). */
+    public function shownEditionLabel(): ?string
+    {
+        return $this->sourceVolume ? $this->sourceVolume->shown_edition_label : $this->source?->shown('edition_label');
     }
 
     /**

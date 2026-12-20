@@ -205,6 +205,27 @@ class MemberLanguageTest extends TestCase
         $this->get(route('admin.mail.preview'))->assertOk()->assertDontSee('توقيع عربي');
     }
 
+    /** The plain-text half of a mail and the line under its button are in the member's language too */
+    public function test_the_text_half_of_a_mail_and_the_link_line_are_in_the_members_language()
+    {
+        $this->open();
+        SiteSetting::put(SiteSetting::localizedKey('mail.footer', 'ar'), 'تذييل عربي');
+        SiteSetting::put(SiteSetting::localizedKey('mail.subtitle', 'ar'), 'عنوان عربي');
+        $arabic = $this->member('ar');
+        $notice = new AnnouncementNotice(Announcement::create(['title' => 'عنوان', 'body' => 'متن', 'style' => 'card', 'audience' => 'all', 'days' => 5]));
+        $notice->id = 'test';
+        [$html, $text] = \App\Support\Locales::in('ar', function () use ($notice, $arabic) {
+            $mail = $notice->toMail($arabic);
+
+            return [(string) $mail->render(), (string) app(\Illuminate\Mail\Markdown::class)->renderText('notifications::email', $mail->data())];
+        });
+        $this->assertStringContainsString('تذييل عربي', $text);
+        $this->assertStringContainsString('عنوان عربي', $text);
+        $this->assertStringNotContainsString(SiteSetting::DEFAULTS['mail.footer'], $text);
+        $this->assertStringNotContainsString('having trouble', $html);
+        $this->assertStringContainsString('فافتح هذا الرابط في متصفحك', $html);
+    }
+
     // ---- step 14.648: what was still Persian in a member's messages
 
     public function test_a_review_notice_names_the_field_and_the_person_in_the_members_language()

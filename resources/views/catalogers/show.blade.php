@@ -209,8 +209,8 @@
                             <ul class="divide-y divide-line border-y border-line" data-cataloger-parts>
                                 @foreach($parts as $part)
                                     <li class="py-2.5 text-sm" data-cataloger-part>
-                                        <span class="font-bold text-ink">{{ Num::digits($part->title) }}</span>
-                                        <span class="text-xs text-muted">· {{ Num::digits($part->volume->title) }}@if($part->pages_text) · {{ Num::digits($part->pages_text) }}@endif @if($part->manuscripts_count) · {{ Num::num($part->manuscripts_count) }} {{ __('نسخه') }} @endif</span>
+                                        <span class="font-bold text-ink">{{ Num::digits($part->shown_title) }}</span>
+                                        <span class="text-xs text-muted">· {{ Num::digits($part->volume->shown_title) }}@if($part->pages_text) · {{ Num::digits($part->pages_text) }}@endif @if($part->manuscripts_count) · {{ Num::num($part->manuscripts_count) }} {{ __('نسخه') }} @endif</span>
                                     </li>
                                 @endforeach
                             </ul>

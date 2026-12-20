@@ -3,7 +3,7 @@
 <div class="space-y-1">
     <h2 class="font-naskh text-lg sm:text-xl font-bold text-ink leading-relaxed m-0">{{ __('کدام نادرست است؟') }}</h2>
     <p class="text-sm text-ink leading-7 m-0">
-        <b class="text-cinnabar">{{ $conflict->label }}</b>
+        <b class="text-cinnabar">{{ __($conflict->label) }}</b>
         <span class="text-muted">· {{ __('فاصله :n سال', ['n' => Num::num($conflict->gap)]) }}</span>
     </p>
     <p class="text-xs sm:text-sm text-muted leading-6 m-0">

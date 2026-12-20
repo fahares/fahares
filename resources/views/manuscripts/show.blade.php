@@ -355,9 +355,9 @@
                             @endif
                             @if($part)
                                 @if($coauthors->isNotEmpty())<span class="block text-[11px] text-muted" data-cataloger-coauthors>{{ __('با :names', ['names' => $coauthors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>@endif
-                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->title), 'part' => Num::digits($part->title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) : '' }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->shown_title), 'part' => Num::digits($part->shown_title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) : '' }}</span>
                             @elseif($supervisors?->isNotEmpty())
-                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->title), 'names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->shown_title), 'names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>
                             @endif
                         </span>
                     </a>
