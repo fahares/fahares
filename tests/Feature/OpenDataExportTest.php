@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\Library;
 use App\Models\Manuscript;
+use App\Models\ManuscriptPerson;
 use App\Models\Person;
 use App\Models\Source;
 use App\Models\SourceEntry;
 use App\Models\Work;
+use App\Models\WorkPerson;
 use App\OpenData\Tables;
 use App\Support\SourceVisibility;
 use Illuminate\Support\Facades\DB;
@@ -114,6 +116,48 @@ class OpenDataExportTest extends TestCase
         $manifest = json_decode(file_get_contents("{$this->dir}/manifest.json"), true);
         $this->assertSame(count($entries), $manifest['rows']['source_entries']);
         $this->assertStringContainsString('2026-12', file_get_contents("{$this->dir}/CITATION.cff"));
+    }
+
+    /** The scribes come from manuscript_people (role scribe) with their certainty, not from the old manuscript_scribe (step 14.779). */
+    public function test_the_scribes_table_reads_the_live_scribes_with_their_certainty(): void
+    {
+        $library = Library::create(['name' => 'کتابخانۀ آزمون کاتبان', 'city' => 'قم', 'slug' => 'od-' . uniqid()]);
+        $work = Work::create(['primary_title' => 'اثر آزمون کاتبان', 'clean_title' => 'اثر آزمون کاتبان', 'slug' => 'od-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $copy = Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'library' => $library->name, 'city' => 'قم', 'shelfmark' => '78']);
+        $person = Person::create(['name' => 'کاتب آزمون دوم', 'normalized_name' => 'کاتب آزمون دوم', 'slug' => 'od-' . uniqid()]);
+        $row = fn (array $values) => DB::table('manuscript_people')->insertGetId($values + ['manuscript_id' => $copy->id, 'created_at' => now(), 'updated_at' => now()]);
+        $scribe = $row(['person_id' => $person->id, 'name' => 'کاتب آزمون دوم', 'role' => ManuscriptPerson::SCRIBE, 'position' => 0, 'certainty' => 'probable', 'hedge_raw' => 'ظاهراً']);
+        $unlinked = $row(['name' => 'نام بی‌شخص', 'role' => ManuscriptPerson::SCRIBE, 'position' => 1, 'note' => 'یادداشت آزمون']);
+        $owner = $row(['person_id' => $person->id, 'name' => 'مالک آزمون', 'role' => 'owner', 'position' => 0]);
+        DB::table('manuscript_scribe')->insert(['manuscript_id' => $copy->id, 'name' => 'کاتب کهنه', 'position' => 0]);
+
+        $table = collect((new Tables)->all())->firstWhere('name', 'manuscript_scribes');
+        $this->assertSame(['manuscript_id', 'person_id', 'name', 'position', 'note', 'certainty', 'hedge_raw'], array_column($table['columns'], 0));
+        $rows = ($table['query'])()->where('manuscript_id', $copy->id)->orderBy('position')->get()->keyBy('id');
+
+        $this->assertSame([$scribe, $unlinked], $rows->keys()->all(), 'only the scribe rows of manuscript_people; the owner and the old table stay out');
+        $this->assertNotContains($owner, $rows->keys()->all());
+        $this->assertSame(['probable', 'ظاهراً'], [$rows[$scribe]->certainty, $rows[$scribe]->hedge_raw]);
+        $this->assertSame([null, 'نام بی‌شخص', 'یادداشت آزمون'], [$rows[$unlinked]->person_id, $rows[$unlinked]->name, $rows[$unlinked]->note]);
+    }
+
+    /** The authors come from work_people (role author) with their certainty, not from the old work_author (step 14.779). */
+    public function test_the_authors_table_reads_the_live_authors_with_their_certainty(): void
+    {
+        $work = Work::create(['primary_title' => 'اثر آزمون پدیدآوران', 'clean_title' => 'اثر آزمون پدیدآوران', 'slug' => 'od-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $person = Person::create(['name' => 'پدیدآور آزمون', 'normalized_name' => 'پدیدآور آزمون', 'slug' => 'od-' . uniqid()]);
+        $row = fn (array $values) => DB::table('work_people')->insertGetId($values + ['work_id' => $work->id, 'created_at' => now(), 'updated_at' => now()]);
+        $author = $row(['person_id' => $person->id, 'name' => 'پدیدآور آزمون', 'role' => WorkPerson::AUTHOR, 'position' => 0, 'certainty' => 'doubtful', 'hedge_raw' => 'منسوب']);
+        $translator = $row(['person_id' => $person->id, 'name' => 'مترجم آزمون', 'role' => 'translator', 'position' => 0]);
+        DB::table('work_author')->insert(['work_id' => $work->id, 'name' => 'پدیدآور کهنه', 'position' => 0]);
+
+        $table = collect((new Tables)->all())->firstWhere('name', 'work_authors');
+        $this->assertSame(['work_id', 'person_id', 'name', 'position', 'note', 'certainty', 'hedge_raw'], array_column($table['columns'], 0));
+        $rows = ($table['query'])()->where('work_id', $work->id)->get()->keyBy('id');
+
+        $this->assertSame([$author], $rows->keys()->all(), 'only the author rows of work_people; the translator and the old table stay out');
+        $this->assertNotContains($translator, $rows->keys()->all());
+        $this->assertSame(['doubtful', 'منسوب'], [$rows[$author]->certainty, $rows[$author]->hedge_raw]);
     }
 
     public function test_it_refuses_a_folder_that_is_not_empty(): void

@@ -1,10 +1,10 @@
-{{-- The plain-text twin of html/message: the Persian title above, the footer and the site's address below --}}
+{{-- The plain-text twin of html/message: the title above in the reader's language, the footer and the site's address below --}}
 @php($site = \App\Models\SiteSetting::class)
 <x-mail::layout>
     {{-- Header --}}
     <x-slot:header>
         <x-mail::header :url="config('app.url')">
-            فهارس — {{ $site::get('mail.subtitle') }}
+            فهارس — {{ $site::text('mail.subtitle') }}
         </x-mail::header>
     </x-slot:header>
 
@@ -23,7 +23,7 @@
     {{-- Footer --}}
     <x-slot:footer>
         <x-mail::footer>
-            {{ $site::get('mail.footer') }} — {{ config('app.url') }}
+            {{ $site::text('mail.footer') }} — {{ config('app.url') }}
         </x-mail::footer>
     </x-slot:footer>
 </x-mail::layout>

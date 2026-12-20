@@ -28,7 +28,7 @@ class LinkCoverage
     private const PAIR = '/(?<name>(?:[\p{L}\p{M}\x{200C}]+[ \t]+){0,3}[\p{L}\p{M}\x{200C}]{2,})[ \t]*[:،,(]?[ \t]*(?:ج[ \t]*)?(?<a>[0-9۰-۹٠-٩]{1,4})[ \t]*(?:[-\/:]|[،,]?[ \t]*ص)[ \t]*(?<b>[0-9۰-۹٠-٩]{1,4})(?![0-9۰-۹٠-٩])/u';
 
     /** Words that are not a source's name, dropped from the front of a name read before a pair. */
-    private const NOT_NAMES = ['و', 'در', 'به', 'از', 'ج', 'ص', 'صص', 'ش', 'ر', 'ک', 'رک', 'نیز', 'همان', 'برگ', 'سطر', 'شماره', 'سال', 'قمری', 'شمسی', 'ق', 'ه', 'م', 'في', 'فی', 'من', 'ذکره', 'راجع', 'انظر', 'تاریخ', 'سنه', 'سنة'];
+    private const NOT_NAMES = ['و', 'در', 'به', 'از', 'ج', 'ص', 'صص', 'ش', 'ر', 'ک', 'رک', 'نیز', 'همان', 'برگ', 'سطر', 'شماره', 'سال', 'قمری', 'شمسی', 'ق', 'ه', 'م', 'في', 'فی', 'من', 'ذکره', 'راجع', 'انظر', 'تاریخ', 'سنه', 'سنة', 'اندازه'];
 
     /**
      * @return array{summary: array<string, int|string>, names: array<string, array{total: int, read: int, example: string}>}

@@ -121,13 +121,18 @@ class DeskToolsTest extends TestCase
             ->assertSee('data-differs', false)->assertSee('آغاز')->assertSee('noindex', false);
         // the base of the word comparison can be any column (step 14.596)
         $page->assertSee('data-compare-base', false)->assertSee('پایۀ سنجش');
-        // the work's other copy can be added
-        $page->assertSee(route('compare', ['ms' => "{$a->id},{$b->id},{$c->id}"]), false);
+        // the work's other copy can be added, and a copy removed, by a button of a form, not by a link that a crawler
+        // would follow from every set of copies to every other (step 14.788)
+        $page->assertSee('name="ms" value="' . "{$a->id},{$b->id},{$c->id}" . '"', false)->assertSee('name="ms" value="' . $b->id . '"', false)
+            ->assertDontSee('href="' . route('compare', ['ms' => "{$a->id},{$b->id},{$c->id}"]), false)
+            ->assertDontSee('href="' . route('compare', ['ms' => $b->id]) . '"', false)
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false);
         $this->get(route('compare'))->assertOk()->assertSee('نسخه‌ای برای مقایسه برگزیده نشده است');
 
         $this->assertTrue(str_contains($page->getContent(), 'مقایسۀ نسخه‌های یک اثر'));
         // the copy's page gives the button to a guest as well as to a member (step 14.670)
-        $this->get(route('manuscripts.show', $a))->assertOk()->assertSee('data-compare-button', false)->assertSee(route('compare', ['ms' => $a->id]), false);
+        $this->get(route('manuscripts.show', $a))->assertOk()->assertSee('data-compare-button', false)->assertSee(route('compare', ['ms' => $a->id]), false)
+            ->assertSee('rel="nofollow" data-compare-button', false);
         $this->actingAs($this->user())->get(route('manuscripts.show', $a))->assertOk()->assertSee(route('compare', ['ms' => $a->id]), false);
     }
 }

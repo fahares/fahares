@@ -19490,6 +19490,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `SourceFrontPagesTest` (۳ آزمون: ورود، جایگزینی، اجرای آزمایشی و ردِ فایل نادرست؛ متن، برچسب، ورق زدن در دو سو و میان جلدها، تصویر و نبود آن، دکمه‌های صفحۀ منبع؛ ۴۰۴ و جلد بی‌پیش‌صفحه مانند پیش).
 - **تمرین روی `fahares_prod`:** مهاجرت تنها همین فایل و `sources:import-front-pages catalogue-d0b9646d3e36 golpaygani_front.jsonl`: ۳۴ صفحه در جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴ (۱۸، ۱، ۴، ۱، ۴، ۱، ۴، ۱)؛ اجرای دوم همان. در مرورگر: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، ص ۱ ← `front/18`، ص ۵۷۳ ← `2/front/1`، `3/front/1` ← `2/page/1100`.
 - **پروداکشن (پس از انتشار، با اجازۀ کاربر):** پشتیبان، فرستادن `catalogs/golpaygani/v0N/front/` (۳۴ فایل، حدود ۲٫۷ MB) و ورود با `prod-run`.
+- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
 
 ### گام ۱۴.۷۶۰: `notes:triage`، `NoteTriage` و `ClaudeNoteTriager`
 
@@ -19518,6 +19519,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **قلاب‌ها:** `Admin\SuggestionController::approve` پس از تأیید فیلد `sync` می‌کند؛ `Admin\AuditLogController` در برگرداندن تأیید، پیشنهاد برگشته و پیشنهادِ تنزل‌یافته‌ای را که دوباره منتخب شده `sync` می‌کند.
 - **نمایش:** `x-text-notes` حاشیه‌ها را در فهرست یادداشت‌های عمومی با شناسۀ `f{id}`، نام «فهارس»، نشان «ف» و جملۀ «به پیشنهاد [نام]» می‌گذارد؛ `x-source.reader-notes` زیر متن مأخذ هر مدخل `data-text-marks` را نشان می‌دهد. حاشیه در آمار مشارکت‌ها شمرده نمی‌شود.
 - **فرمان:** `text-marks:sync [--write] [--suggestion=ID]`؛ بی `--write` برای هر مدخل هر پیشنهاد حالت را چاپ می‌کند. روی `fahares_prod` (۲۸ آذر ۱۴۰۵): ۳۴ پیشنهاد منتخب در این فیلدها، و در مدخل‌ها ۲۰ «اصلاح»، ۷ «افزوده»، ۴ بی‌حاشیه (متن مقدار تازه را دارد) و ۴۳ بی‌متن.
+- **اجرا در پروداکشن (۲۸ آذر ۱۴۰۵، با تأیید کاربر، از `prod-run`):** پیش از اجرا وضع `text_marks` (خالی) و `notes.triage` (۳۵ تعلیق، هیچ‌کدام خوانده‌نشده) در `fahares-sources/backups/step13/step14.762-before-text-marks-notes.json` برداشته شد. `text-marks:sync --write` برای ۴۴ پیشنهاد منتخب ۲۴ حاشیۀ «اصلاح» و ۹ «افزوده» ساخت؛ `fahares:reviewed-drift` تغییری نیافت. سپس `notes:triage --queue-existing --write` ۳۰ تعلیق منتشرشده را در صف ساعتی گذاشت.
 - **آزمون:** `tests/Feature/TextMarksTest` (سه آزمون: سه حالت و نام‌ها، تأیید و اصلاح بعدی و برگرداندن با نمایش در صفحۀ منبع و نسخه، و فرمان).
 
 ### گام ۱۴.۷۶۳: `NoteOutcomes`
@@ -19541,4 +19543,196 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - `sources:take-texts catalogue-af2952129bfd`: خشک و اجرا هر دو taken ۳۱۶، not found ۲۶، address changed ۹، moved ۳ (همان تمرین)؛ خشک دوم taken ۰.
   - پس از آن: ج ۴۰ در تولید ۳۰۸ `entry_text`، ۲۶۶ `copy_text`، ۳۶۴ صفحۀ متن؛ صفحۀ متن ص ۱۲۲ و نسخۀ ۳۱۴۹۶۰ در fahares.net با ۲۰۰ و برگۀ `majlis-p2/v40/p0122.webp`. `/tmp` تولید پاک است؛ `fahares:reviewed-drift` پس از هر اجرا «Every reviewed correction still holds».
 - **برگۀ پیگیری:** ردیف ۴۳۸ `_bi-tasvir/results.tsv` اکنون `live` (۲۲۴ ارجاع در همان صفحه) و اکسل دوباره ساخته شد.
-- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
+
+### گام ۱۴.۷۶۵: متن صفحه از لایۀ OCR و hOCR، و برگه‌های دانشنامۀ ادب فارسی
+- **پرونده‌ها:** همه بیرون از git، در `../fahares-sources`. ابزارها در scratchpad جلسه بودند و در این گام به مخزن نیامدند. روش در `docs/SOURCE_PROTOCOL.md` (دام‌ها) ثبت شد.
+  - `brockelmann/text/v01-02.jsonl.gz`، `brockelmann-suppl/text/v01-03.jsonl.gz`.
+  - `storey/text/v01.jsonl.gz`، `v02.jsonl.gz`، و نقشه‌های `v01-{s1,f1,f2,f3}.map.json`.
+  - `rieu/v01-03.map.json` و `.jsonl.gz`.
+  - `melli/archive/v{11,12,14-19,22}.hocr.html`، `.jsonl.gz` و `MD5SUMS`.
+  - `dabf/archive-v01.pdf`، `archive-v04.pdf`.
+- **استخراج از لایۀ PDF (`pdftotext -q -raw`):**
+  - نقشۀ صفحه به برگه (یا «برگ:l»/«برگ:r» برای نیمه‌برگ، با بریدن `-x/-W`).
+  - شکستگی خط تیره‌دار به هم وصل شد. با `--heads` سنجیده شد که صفحه شمارۀ خودش را در خط‌های لبه دارد.
+  - حالت پیش‌فرض `pdftotext` OCR ذیل بروکلمان (DLI) را واژه‌به‌واژه در خط‌های جدا می‌شکند. با `-raw` سهم صفحه‌های دارای شمارۀ خود در ذیل ج ۱ از ۳۹۷/۹۷۴ به ۸۰۶/۹۷۴ رسید.
+- **فاصلۀ برگه تا صفحه:**
+  - بروکلمان و ذیل: نقشه‌های موجود `map.json`.
+  - استوری بخش ۱ (۱۹۲۷): برگه = صفحه + ۲۳، سنجیده با برگۀ سایت ص ۳۰. دفتر ۱: −۴۴؛ دفتر ۲: −۲۳۲؛ دفتر ۱۹۳۹: −۴۲۸.
+  - ریو (لایۀ متن PDFهای docibox): +۸، −۴۲۰، −۸۴۴.
+- **فهرست ملی (`catalogue-b9897ff5222f`، hOCR جفت‌برگ‌ها):**
+  - هر برگ از میانه با مرکز خط به دو صفحه بریده شد. واژه‌های عربی‌نویس از راست به چپ خوانده شدند. «»» در خطی که «« ندارد «،» است. ی/ک فارسی شد.
+  - **نقشه:** رأی هر برگ از شمارۀ سرصفحه (رقم‌های فاصله‌دار به هم وصل شدند) است: c = صفحۀ راست − ۲ × برگ.
+  - تنها رأی‌های ±۸ از فاصلۀ اصلی ماندند. هر برگ اکثریت پنجرۀ ۱۲تایی را با دست‌کم ۲ رأی می‌گیرد.
+  - رشته‌های دست‌کم ۳ برگه‌ای در ±۳ از فاصلۀ اصلی نگه داشته شدند، و میان دو رشتۀ هم‌فاصله پر شد. صفحۀ تکراری کنار رفت، و خط سرصفحه‌ای که تنها شماره است برداشته شد.
+  - ج ۱۵ برگ‌های ۱ تا ۲۳ را با c=−۱۹ نادرست جفت کرده بود (سنجیده با برگۀ ص ۱۹). از آن پس رشته‌های دورتر از ±۳ کنار می‌روند.
+  - لایۀ `_text.pdf` archive.org برای کتاب فارسی حرف‌به‌حرف جداست و به کار نمی‌آید.
+  - شمار صفحه‌ها: ج ۱۱ ۸۱۲، ج ۱۲ ۴۹۳، ج ۱۴ ۳۰۸، ج ۱۵ ۱۹۰، ج ۱۶ ۴۶۲، ج ۱۷ ۴۷۹، ج ۱۸ ۳۸۸، ج ۱۹ ۳۸۱، ج ۲۲ ۱۳۵.
+  - ۱۲ نمونه با برگۀ سایت یکی بود: ج ۱۱ ص ۱۰۰ و ۸۰۰، ج ۱۹ ص ۴۰۵، و یک صفحۀ تصادفی از هر جلد.
+- **دانشنامۀ ادب فارسی (`dabf`، ساختۀ `sources:import-bibliography-names`):**
+  - **ج ۱:** archive.org `1_20201122_20201122_2123`. برگه = صفحه + ۱۴، سنجیده در برگه‌های ۱۵، ۶۹، ۵۵۳، ۱۰۴۰ و ۱۰۵۰. صفحه‌های ۱ تا ۱۰۴۲.
+  - **ج ۴ بخش ۱:** `4_20201123_202011`. برگه = صفحه + ۱۶، سنجیده در برگه‌های ۳۰، ۱۰۰، ۵۰۰ و ۹۳۰. صفحه‌های ۱ تا ۹۲۱.
+  - هر دو بی لایۀ متن‌اند. folio ده صفحۀ ارجاع‌شده خوانده شد: ج ۱ ص ۲۵۵، ۳۵۴، ۴۲۵، ۵۵۰ و ۷۸۱؛ ج ۴ ص ۷۳، ۲۴۲، ۳۲۷، ۷۹۹ و ۹۰۱. ص ۹۰۱ همان مدخل «جوهر آفتابه‌چی» است که فنخا «تذکرة الواقعات» را به آن ارجاع داده.
+  - `extract_edition_pages.py --offset 14 --last 1042 --width 787` و `--offset 16 --last 921 --width 752`، ۱۹۴ MB.
+  - منبع پیکربندی ندارد. برگه از `source_volumes.facsimile_code` می‌آید (`SourceEntry::viewer`). پس `facsimile_code = dabf`، `page_first`/`page_last` جلدهای ۱ و ۴ نوشته شد و `metadata.images = false` برداشته شد.
+  - سطر کتاب‌شناسی فنخا در صفحۀ اثر پیوند را از `CitationForms::sources` می‌گیرد، و شکل منبع بی‌پیکربندی تنها `plain` است با بازۀ `source_volumes`. پس `bibliography.sources.dabf` با `viewer.last_pages = [1 => 1042, 4 => 921]` و `plain` تهی افزوده شد.
+    - بی `plain` تهی، `page_last = 921` ج ۴ ارجاع‌های پس از آن را از خواندن بیرون می‌برد («1739/4» روی رونوشت دیگر cite نبود)، و `SourceEntrySync` سطرشان را در ویرایش بعدی رکورد پاک می‌کرد.
+    - الگو «[اآ]سیای مرکزی» را هم می‌گیرد، چون `normalize` «آ» را «ا» می‌کند.
+    - آزمون: `BibliographyLinksTest::test_danishnama_citations_open_its_scanned_volumes_and_still_read_the_others`.
+  - سنجش روی رونوشت: ۴۱ ارجاع از ۷۲ `viewer()` دارند: همۀ ۲۹ ارجاع ج ۱ و ۱۲ ارجاع ج ۴ تا ص ۹۲۱.
+- **پروداکشن (۲۸ آذر ۱۴۰۵، به اجازۀ کاربر):**
+  - **پشتیبان:** پیش از اجرا هیچ صفحۀ متنی برای این جلدها نبود (`backups/step13/step14_765_before.txt`)، پس بازگرداندن یعنی پاک کردن `source_pages` همان جلدها. ردیف‌های `dabf` در `step14_765_dabf_before.json` است.
+  - **متن:** `sources:import-pages {code} {file} --volume=N` برای هر جلد، در قفل `prod-run`. پرونده‌ها با `tar | prod-run` فرستاده شدند، با `md5sum -c` سنجیده شدند، و `/tmp` پس از آن پاک شد.
+  - مرحلۀ ۱ (بروکلمان، ذیل، استوری): ۵٬۵۰۹ صفحه. مرحلۀ ۲ (ریو و فهرست ملی): ۴٬۸۶۹ صفحه.
+  - **وارسی متن:** این صفحه‌ها پاسخ ۲۰۰ و متن درست دادند: `brockelmann/1/page/302`، `brockelmann-suppl/2/page/601`، `storey/1/page/30`، `storey/2/page/219`، `rieu/2/page/600`، `catalogue-b9897ff5222f/11/page/100` و `19/page/155`.
+  - **`sources:link-coverage`:** تنها جفت‌های تاریخ و ارجاع‌های غربی خوانده نشدند. شکل ارجاع تازه‌ای لازم نبود.
+  - **برگه‌های dabf:** ۱٬۹۶۳ تصویر با `tar | ssh fahares-app` به `storage/app/public/catalogs/dabf` رفت و `md5sum -c` یکی بود. سپس همان اسکریپت tinker رونوشت با `prod-run` اجرا شد.
+
+### گام ۱۴.۷۶۶: قطعیت کاتب و محل، `<x-certainty>`، JSON-LD
+
+- مهاجرت `2026_12_19_600001_add_certainty_to_scribes_and_copy_place`: `manuscripts.scribe_certainty`، `scribe_hedge_raw`، `copy_place_certainty`، `copy_place_hedge_raw`؛ `manuscript_people.certainty`، `hedge_raw` (ADD COLUMN nullable، آنی).
+- `Certainty::splitName()` (فقط واژۀ آغازین با فاصله و متن پس از آن؛ «؟» درون یا پس از نام، تردید در خوانش است و در نام می‌ماند: ۵۹ نام کاتب «… (؟)» دست نخورد)، `placeHedge()` (واژۀ آغازین، پرانتز پایانی «(؟)»/«(احتمالا)»، یا «؟» پایانی)، `onlyHedge()` (بدون `trim` با فهرست نویسۀ چندبایتی، که بایت آغاز «ا» را می‌برید)، و `mark()`.
+- هوک `saving` در `Manuscript` (نام کاتب و محل، مگر ستون تردید خودش dirty باشد) و `ManuscriptPerson` (نام یا یادداشت).
+- `fahares:split-scribe-hedges`: نام کاتب با `ProtectedColumns::strip`، ردیف‌های کاتب همان شخص یا همان نام (مگر `protectsRows(people)`)، `AuditLog` «corpus_update» با `corpus_fix`، `searchable()` نسخه‌های تغییرکرده. محل فقط ستون‌های کنار متن را می‌نویسد.
+- نمایش: `components/certainty.blade.php` (بر `Certainty::mark`)؛ `contributors` و `work-people`، صفحۀ نسخه (کاتب؛ و در صفحۀ غیرفارسی تاریخ کتابت و محل، چون متن خام واژه را دارد؛ بی نشانه برای تاریخ بازخوانی‌شده)، فهرست نسخه‌های اثر، نتیجۀ جستجو، صفحۀ شخص (pivot `certainty`، `hedge_raw` در `authoredWorks` و `scribedManuscripts`؛ وفات)، `Person::life_span` («د. ۱۰۵۰؟ ق» وقتی خود سال مشکوک است). کلیدهای عربی «انتساب با تردید» و «کاتب بودن او با تردید».
+- `Seo`: `authorRef()` مؤلفی را که ردیف `work_people` او محتمل یا مشکوک است اعلام نمی‌کند؛ `creator` با `scribe_certainty` و `deathDate` با `death_certainty` حذف می‌شوند.
+- `OpenData\Tables`: ستون‌های تازه در `manuscripts` و `manuscript_people`. یافتۀ جانبی: جدول «کاتبان نسخه‌ها» در داده‌های باز هنوز از جدول کهنۀ `manuscript_scribe` ساخته می‌شود، نه از `manuscript_people`.
+- آزمون: `CertaintyMarksTest` (۵ آزمون). تمرین روی `fahares_prod`: دستور با `--apply` و بی آن (اجرای دوم ۰)؛ صفحه‌های `/fa` و `/ar` (`LOCALE_AR_STATUS=public`) نسخۀ ۱۱۶۶۳ و ۱۰۱۷۵ و شخص ۱۷۱ و ۶۰۲.
+- اجرای پروداکشن (۲۸ آذر ۱۴۰۵، پس از دستۀ ۵۸۵): پشتیبان فقط‌خواندنی از ۳٬۶۹۸ نسخه و ۴۱۵ ردیف `manuscript_people` (ستون‌های نام، یادداشت، محل و قطعیت؛ `fahares-sources/backups/step13/step14_766_scribes_places_before.json.gz`). اجرای آزمایشی همان شمار رونوشت. `prod-run certainty-plan -- php artisan fahares:split-scribe-hedges --apply`: scribe_name ۳۱۵، scribe_row_matched ۲۱۵، row_note ۱۴۵، place ۳٬۰۸۷، protected ۰؛ اجرای دوباره ۰؛ `fahares:reviewed-drift` بی مورد. پس از اجرا: `scribe_certainty` ۳۱۵، `copy_place_certainty` ۳٬۰۸۷، `manuscript_people.certainty` ۳۶۰.
+
+### گام ۱۴.۷۶۷: عکس جلد منابع
+- **روش:** نامزدها با اسکریپت به webp با عرض ۶۴۰ پیکسل تبدیل شدند. برگه‌های تماس ساخته و با چشم دیده شدند. پرونده‌ها به نام کد منبع در `public/images/sources/covers/{code}.webp` گذاشته شدند (`Source::coverUrl` با `is_file`).
+- **کنار رفتند (۱۳):**
+  - کتاب یا چاپ دیگر: `catalogue-b89f67efe34f`، `amir-najaf`، `brockelmann-suppl`، `catalogue-844bb8bee31a` (فهرست چاپی‌ها)، `brockelmann` (کتاب ۱۹۰۹)، `kamil-athir`، `dhayl-hanabila` و `catalogue-43064d22d8a0`.
+  - جلد سفید یا ساده: `storey`، `ahl-al-bayt`، `rieu`، `tabaqat-shafiiyya-shuhba` و `ilal-mutanahiya`.
+- **جابه‌جا:** جلد یافته برای `asnawi` طبقات ابن قاضی شهبه بود و به `tabaqat-shafiiyya-shuhba` رفت.
+- **صفحۀ عنوان PDFهای موجود:** `brockelmann` (برگ ۶)، `brockelmann-suppl` (ذیل ج ۱، برگ ۶) و `storey` (بخش ۱، برگ ۲).
+- **فهرست:** `../fahares-sources/_survey-availability/covers_index.tsv` (نامزدها و سرچشمه‌شان) و `nocover.txt` (۳۹ منبع بی‌جلد).
+
+### گام ۱۴.۷۶۸: `within` با `strict` (اعیان)
+- **پیکربندی:** `page_links.ayan.references.see.within = ['min_words' => 3, 'strict' => true, 'honours' => [...]]`.
+- **`seeWithin()` با `strict`:**
+  - کلیدی که با «بن/ابن/بنت» آغاز شود `see:none` است.
+  - شمار واژه‌های خودِ نام «عبد» را کم می‌کند («عبد الله» یک واژه است).
+  - `ownName($before, $lead, $norm)`: هر واژۀ پیش از نام در عنوان باید لقب (`honours`)، «او»، «الخواجه»، کنیه («ابو/ابی/ام» با واژۀ پس از آن) یا لقبی با «الدین/الدولة/الملک/الملوک/الإسلام/الشریعة» باشد.
+  - نام بریده (`$n < count($words)`) وقتی پذیرفته است که نه نخستین واژۀ بریده «بن/ابن/بنت» باشد و نه واژۀ پس از نام در عنوان.
+- **بی `strict` (روضات):** همان قاعدۀ گام ۱۴.۷۳۷، یعنی واژۀ پیش از نام، پس از کنار گذاشتن لقب‌ها، «بن/ابن/بنت» نباشد.
+- **سنجش روی رونوشت:** `sources:link-page-refs ayan --dry-run`: `see:within` ۱۲۲، `see:within:several` ۱۵، `see:none` ۳۲۸، و پیوندها ۲۱۰ (پیش از این ۸۸). روضات بی‌تغییر: `see:within` ۱۸.
+
+### گام ۱۴.۷۶۹: سزگین در فهرست ملک
+- **شکل:** `source_citation_forms` (cited `sezgin`، citing `catalogue-7ac531af190e`، `page_text`)، با `names = [سزگین، سزگن]` و `options = {volumes: 10, pairs_after_name, pairs_by_fit}`.
+  - پیکربندی پایۀ `bibliography.sources.sezgin` (`viewer.map = sezgin_pages.json`، `parted`) در `CitationForms::sources` می‌ماند.
+  - `pairs_by_fit` با `last_pages` نمایشگر می‌سنجد. جلد ۷ `last_pages` ندارد، پس خوانده نمی‌شود.
+- **`LinkCoverage::NOT_NAMES`:** «اندازه» افزوده شد.
+- **سنجش روی رونوشت:** `sources:link-coverage catalogue-7ac531af190e --sample=0`: viewer از ۴۵۰ به ۵۱۴، و cites از ۶۳۶ به ۷۰۰. ۵۷۰ شکل ارجاع پس از اجرای پرونده.
+
+### گام ۱۴.۷۷۱: نام‌های تازۀ کتابخانه در فهرستگان حدیث
+- **پیکربندی:** ۳۶ کلید به `page_links.hadith-mss.holdings.libraries`. مقدار آرایه‌ای `[شهر، نام]` شهر سطر را هم عوض می‌کند (`امامزاده هلال بن محمد` ← `آران کاشان|محمد هلال`).
+- **سنجش روی رونوشت:** `line:unknown-library` از ۱٬۷۷۸ به ۱٬۰۱۶ رسید، و پیوندها از ۱۰٬۵۸۴ به ۱۰٬۸۲۹. روش‌ها: `exact+title` ۲٬۷۳۷، `base+title` ۳٬۰۸۷، `exact+page` ۴٬۰۸۱، `base+page+title` ۹۲۴.
+
+### گام ۱۴.۷۷۲: `UnionLineResolver::ALIASES`
+- **ثابت:** «شهر|نام» دنا ← فهرست «شهر|نام» سایت. در سازنده، کلید `tightKey` که خودش در `libraries` نیست، شناسه‌های همۀ نام‌های سایتش را می‌گیرد.
+- **قاعدۀ سنا:** اکنون برای `تهران|شورا` هم برقرار است، یعنی «سنا…» در `series` به `تهران|مجلسسنا` می‌رود.
+- **سنجش روی رونوشت:** `sources:link-page-refs dena --dry-run`: `no-library` از ۱۴٬۲۰۳ به ۲۷۴ رسید، و پیوندها از ۲۲۵٬۷۴۲ به ۲۳۷٬۳۲۸. روش‌ها: `exact+page` ۱۸۳٬۳۵۴، `exact+title` ۲۵٬۹۱۹، `base+page+title` ۱۷٬۳۴۰، `base+title` ۱۰٬۷۱۵ و `base+title:no-number` ۳۹۷.
+
+### گام ۱۴.۷۷۳: `no_hedged`، فیلدهای درجه در پیشنهاد، پارسر v2.11.0
+
+- **نمایه:** `Manuscript::toSearchableArray` با `copy_hedged`، `place_hedged`، `hedged_scribe_ids` (ردیف‌های کاتب با درجه، و `scribe_id` با `scribe_certainty`) و `hedged_author_ids`؛ `Work` با `era_hedged` (درجۀ تاریخ تألیف، از کل برای جزء؛ وگرنه `death_certainty` مؤلف) و `hedged_author_ids`. `Certainty::isHedged()` (محتمل یا مشکوک؛ «certain» بازبین تردید نیست). `withPivot` کاتبان و مؤلفان `certainty` را هم دارد. این فیلدها در `filterableAttributes` آمدند.
+- **فیلتر:** `SearchFilters` پارامتر `no_hedged` را دارد (آثار و نسخه‌ها)، و این پارامتر خودش فیلتر نیست. در موتور: `scribe_ids = X AND NOT hedged_scribe_ids = X`، `author_ids = X AND NOT hedged_author_ids = X`، `place_hedged != true` و `copy_hedged != true` / `era_hedged != true` در بازۀ سال. سندی که فیلد را ندارد از `!=` و `NOT … =` می‌گذرد (روی نمایۀ موقت Meilisearch آزموده شد)، پس فقط سندهای دارای تردید باید دوباره نمایه شوند. در پایگاه داده، همان شرط روی `manuscript_people.certainty`، `work_people.certainty`، `copy_place_certainty` و `copy_date_certainty` است، و برای آثار روی `WorkParts::compositionCertaintySql()` و `people.death_certainty`. چیپ و چک‌باکس در `search/filters.blade.php` دو کلید عربی تازه دارند.
+- **`fahares:reindex-hedged`** (`--count`، `--works`، `--manuscripts`، آهسته مانند `reindex-work-estimates`) همین سندها را دوباره نمایه می‌کند. روی `fahares_prod`: ۱۲٬۷۸۴ نسخه و ۶٬۱۷۰ اثر.
+- **پیشنهاد:** `Certainty::CHOICES` (بی‌تردید، محتمل، مشکوک، با کد certain، probable و doubtful) و `Certainty::field()` (ورودی `choice` با `codes`). فیلدهای `copy_date_certainty`، `scribe_certainty` و `copy_place_certainty` برای نسخه و `composition_date_certainty` برای اثر آمدند. پذیرش در `AuditLog` «verify» ثبت می‌شود، پس ستون در `ProtectedColumns` است. `DerivedData::keepReviewedLevel()` درجۀ قفل‌شده را در `copyChanges`، `workChanges` (با guard تازه در `syncWorks` و `refresh-derived`) و `fill-copy-date-ranges` نگه می‌دارد. هوک ذخیره هم درجه‌ای را که در همان ذخیره داده شده بر درجۀ متن ترجیح می‌دهد. درجۀ کاتب که تنها تغییر کند به ردیف `manuscript_people` همان کاتب هم می‌رود. صفحۀ نسخه و اثر نشانۀ تاریخ و محل را در صفحۀ فارسی هم نشان می‌دهند وقتی `*_hedge_raw` خالی است (همۀ درجه‌های کنونی واژه دارند: ۳٬۴۴۶ تاریخ کتابت، ۳٬۰۸۷ محل، ۶۲ تاریخ تألیف).
+- **vHMML:** `EnrichCatalogueCopiesCommand::placeLevel()` هنگام نوشتن یا برداشتن `copy_place` درجه را هم می‌نویسد.
+- **پیکره (`fahares-corpus`، شاخۀ `certainty-step14_773`):** `scripts/certainty_words.json` (همان جدول `Certainty::WORDS`) و `scripts/certainty.py` (`level()`، `add_levels()`). `fankha_parser_v2.py` 2.11.0: `HEDGE_LEAD` واژۀ چسبیده به رقم یا «قرن» را می‌گیرد؛ `split_name_hedge()` «؟» و «(؟)» پایان نام کاتب را در نام نگه می‌دارد (در `join_scribe` هم همین)؛ `parse_work` در پایان `add_levels` را اجرا می‌کند (`certainty`، `autograph_certainty`، `by_author_certainty`). `fankha_v2_copy_scribes_export.py` واژه را در `hedge` و `certainty` می‌فرستد، نه در `note`. آزمون: `tests/test_certainty.py` (۴ آزمون). سنجش روی همۀ ۳۴ جلد در برابر 2.10.0 بر همان متن: ۲۸۸ نسخه تغییر کرد، شامل ۱۵۳ تاریخ با واژۀ چسبیده و ۱۳۵ نام کاتب که «؟» در آن ماند. درجه‌ها: تاریخ ۲٬۵۴۵ محتمل و ۱۷۶ مشکوک، کاتب ۳۸۴ و ۴۱، محل ۲۴۰ و ۲۲. کامیت `1273dbd` در شاخۀ `certainty-step14_773` پیکره، که به تأیید کاربر در main پیکره ادغام شد (`c72b990`) و همان روز به GitHub push شد.
+- **آزمون:** `SearchNoHedgedTest` (۳ آزمون) و `CertaintySuggestionTest` (۲ آزمون).
+- **اجرای پروداکشن (۲۸ آذر ۱۴۰۵):** کد در انتشار پیشین رسیده بود. `prod-run certainty-plan -- php artisan scout:sync-index-settings` (هر چهار نمایه)، سپس `php -d memory_limit=1G artisan fahares:reindex-hedged` (۲۳:۱۹ تا ۲۳:۲۴، exit 0): ۱۲٬۲۳۸ نسخه و ۶٬۱۷۰ اثر. `reviewed-drift` بی مورد. سنجش با Meilisearch: کاتب #۲۳۵۶۱ ۲۷ نسخه، با `NOT hedged_scribe_ids` صفر (۲۷ ردیف محتمل یا مشکوک)؛ سدۀ ۱۲ ۳۸٬۵۹۵ و بی تردید ۳۷٬۹۲۴؛ `era_hedged = true` ۴٬۵۲۰ اثر. صفحۀ `/fa/search?type=manuscripts&scribe_id=23561&no_hedged=1` با ۲۰۰ و «نتیجه‌ای» آمد. هیچ پشتیبانی لازم نبود، چون این دستورها دادۀ پایگاه را نمی‌نویسند.
+
+### گام ۱۴.۷۷۵: صفحۀ فنخا در `TriageTargets`، «هم‌اکنون همین است» و خالی کردن فیلد
+
+- **صفحۀ فنخا:** وقتی `target_ref` صفحۀ فنخا را می‌دهد، آثار آن صفحه امتیاز می‌گیرند: برابری یا دربرداشتن کل عنوان ۲، یک واژۀ عنوان (دست‌کم ۴ حرف، بی واژه‌های عامی مانند «رساله» و «شرح») ۱، و اگر پدیدآوری نام برده شده، یک واژۀ نام او (دست‌کم ۵ حرف) شرط است و ۱ می‌افزاید. آثار با بیشترین امتیاز برگردانده می‌شوند. بیرون از صفحۀ فنخا همان قاعدۀ گام ۱۴.۷۶۴ با واژه‌های نام پدیدآور می‌ماند.
+- **`NoteTriage::ALREADY`:** اگر تنها مقصدِ «از اثر دیگر است» اثر کنونی نسخه باشد، یا مقدار پیشنهادی همان مقدار کنونی، یا فیلدی که باید خالی شود از پیش خالی باشد، پیشنهاد با این پیام رد می‌شود. اگر همۀ ردشده‌ها چنین باشند، نتیجۀ تعلیق `none` است، نه `unsure`.
+- **خالی کردن:** مقدار خالی برای فیلدی که `clearable` است پیشنهاد `clear` می‌سازد (`payload.clear`). دستور مدل می‌گوید فقط وقتی تعلیق مقدار کنونی را نادرست و بی‌جا در این رکورد بداند.
+- **سبب:** نخستین خواندن ۲۰ تعلیق در پروداکشن (۲۸ آذر ۱۴۰۵): ۱ پیشنهاد، ۱۲ بی‌اصلاح، ۷ نامطمئن. تعلیق ۲۶ (فنخا ج ۲۵ ص ۳۳۹) مقصد را پیدا نکرد، چون عنوان را مدل «رسالة فی القدر» نوشته بود و نسخه از پیش به همان اثر جرجانی پیوند داشت. پیشنهاد خالی کردن «اطلاعات چاپ» در تعلیق ۷ هم با خطای «متن پیشنهاد را وارد کنید» رد شده بود.
+- **آزمون:** دو آزمون تازه در `NoteTriageTest`.
+
+### گام ۱۴.۷۷۶: `TieItemsByTitleCommand::ownNameIn`، `authorLine` و `authorSpan`
+- **`ownNameIn($person, $line)`:** نخستین واژۀ نام پس از ویرگول («میرزا، سید، ملا، شیخ، حاج، اقا، امیر» کنار)، با یکسانی حرف‌ها و بی‌اعراب، اما با «ال». این واژه باید واژه‌ای از سطر باشد (همچنین «ال…»، «ل…» یا «لل…») که «بن»، «ابن»، «بنت» یا «عبد» پیش از آن نیست. اگر چنین واژه‌ای در سطر نبود، نام پنج‌حرفی یا بلندتر بی‌فاصله‌ها پذیرفته می‌شود. `ItemMatcher::norm` به کار نرفت، چون «اللّٰه» را به «ل ه» می‌برد.
+- **`authorLine($text)`:** سطر دوم، یا سطری با «المؤلف:» در سطرهای ۲ تا ۵.
+- **`authorSpan`:** این شکل‌ها هم خوانده می‌شوند: سطر «نام (تاریخ)» بی «ل»، پیشوند «- »، «المؤلف:» و «تأليف». نام در « ص »، «صاحب»، «نزيل»، «الشهير»، «المعروف» و «المتخلص» بریده می‌شود.
+- **پاک کردن:** پس از ساختن گره‌ها، ردیف‌های `title_author_tie` این منبع با `status=unverified` که `legacy_id`شان در گره‌های این اجرا نیست پاک می‌شوند.
+- **سنجش روی رونوشت:** `sources:tie-items-by-title kalam-turath`: «358 tied, 10 kept, 250 author lines». `idah`: «281 tied, 32 kept, 190 author lines». `sources:link-coverage idah kalam-turath`: items ۶۰/۱۱۴۴ و ۱۳/۴۸۹.
+
+### گام ۱۴.۷۷۷: `tie-items-by-title --under-author`
+- **گزینه:** `KIND_SUB_ENTRY` هم خوانده می‌شود. سطر نویسندۀ زیرمدخل، `title` مدخلِ `parent_id` آن است. زیرمدخلی که مدخل پدر ندارد کنار می‌ماند. گره‌ها `link => false` دارند و `authorLinks` از آن‌ها می‌گذرد.
+- **`ownNameIn`:** «» و * هم جداکنندۀ واژه‌اند («الباجوري «ابراهيم»»).
+- **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
+
+### گام ۱۴.۷۷۹: `manuscript_scribes` و `work_authors` دادۀ باز از `manuscript_people` و `work_people`
+
+### گام ۱۴.۷۷۹: `manuscript_scribes` دادۀ باز از `manuscript_people`
+- **`Tables::link(..., where: [...])`:** آرایۀ شرط به `DB::table($table)->select($select)->where($where)` می‌رود. آرایۀ خالی شرطی نمی‌افزاید.
+- **ستون‌ها:** `manuscript_id, person_id, name, position, note, certainty, hedge_raw`. کلید `id` جدول زنده است (همه بالای `ContributorRelations::LEGACY_ID_OFFSET`، ۱۰٬۰۰۰٬۰۰۰)، ولی منتشر نمی‌شود.
+- **پرس‌وجوی مقایسه روی `fahares_prod`:** برای هر نسخه، `GROUP_CONCAT(person_id|name|position|note ORDER BY position, id)` در دو جدول. نتیجه: ۹۶٬۳۲۴ یکسان، ۱٬۱۸۴ ناهمسان، ۶٬۶۷۶ فقط در زنده، ۹۱ فقط در کهنه. ۱۰۰ ردیف کهنه همتای `id + 10000000` ندارد و ۱٬۱۱۷ همتا تغییر کرده است. قطعیت کاتبان زنده: ۳۲۷ `probable`، ۳۳ `doubtful`، باقی تهی.
+- **ماندۀ همسان:** `work_authors` دادۀ باز هم هنوز از جدول کهنۀ `work_author` خوانده می‌شود.
+
+- **`work_authors`:** از `work_people` با `where: ['role' => WorkPerson::AUTHOR]` و ستون‌های `work_id, person_id, name, position, note, certainty, hedge_raw`. همان پرس‌وجوی مقایسه با `work_id`: ۴۴٬۵۱۹ یکسان، ۳۴ ناهمسان، ۳٬۷۲۶ فقط در زنده، ۴۱ فقط در کهنه. هیچ ردیف پدیدآور `source_entry_id` ندارد، پس این ستون نیامد.
+
+### گام ۱۴.۷۸۰: برگه‌های ج ۱ `tazkira`
+- **تصویرها:** `extract_edition_pages.py ../fahares-sources/tazkira/archive-v01.pdf --code tazkira --volume 1 --offset 18 --first 1 --last 765 --width 1360` (JBIG2 یک‌بیتی، عرض رایج ۱۳۶۰). ۷۶۵ پرونده، ۸۵ مگابایت. ساخت نخست با `--offset 17` (عدد مورد ۲۰۹) برگۀ ۱۰۰ را «۹۹» نشان داد. شمارۀ چاپی ص ۵، ۲۵۰، ۶۰۰ و ۷۶۵ با فاصلۀ ۱۸ درست است.
+- **پیکربندی:** `viewer` با `last_pages [1 => 765]` کنار `text` (همانند `ahl-al-bayt`). `pageLink` اول بازۀ برگه‌ها را می‌خواند و بیرون از آن به `text` می‌رسد.
+- **`place()`:** بازه پیش‌تر `viewer ?? text` بود، پس صفحه‌های ج ۲ (و ص ۶۶۹–۷۲۸ اهل البیت) جا نمی‌گرفت. اکنون صفحه‌ای پذیرفته است که در بازۀ برگه‌ها یا متن باشد. برای منبعی که هیچ‌کدام را ندارد، رفتار مانند پیش است.
+- **داده:** پشتیبان در `../fahares-sources/backups/step13/step14_780_tazkira_before.json`. اجرا با `prod-run`: `metadata = {"config":"tazkira"}`، و `facsimile_code` جلد ۲ (۱۰۰۰۱۶۱) برابر `null`. «Every reviewed correction still holds». روی رونوشت: `viewer()` برای ۳۳ از ۳۳ مدخل ج ۱ و ۰ از ۵۸ مدخل ج ۲ برگه داد، و `pageTextUrl` هر ۹۱ مدخل را نگه داشت.
+- **وارسی:** `api/page-images/tazkira/1` بازۀ ۱ تا ۷۶۵ را برگرداند. پاسخ `storage/catalogs/tazkira/v01/p0303.webp` ۲۰۰ بود. مالک پرونده‌ها مانند دیگر کاتالوگ‌ها `1000:978` است.
+
+### گام ۱۴.۷۸۱: `Contributions::relationLogs`
+- **`relationLogs($suggestions)`:** شناسه‌های رکورد پیشنهادهای `kind=relation` گردآوری می‌شوند: `suggestable_id` و هر مقدار عددی در `resolution` و `payload` (اثر مقصد انتقال، رکورد ماندۀ ادغام). سپس `auditLogs($ids, $records)` شرط `whereIn('auditable_id', …)` را پیش از `JSON_VALUE(new_values, '$.suggestion_id') IN (…)` می‌گذارد. `summarize()` از آن استفاده می‌کند.
+- **`snapshotLabel`:** اگر کلید `attributes` در تصویر باشد، آن را می‌خواند (تصویر `RecordMerger` از اثر).
+- **سنجش روی `fahares_prod`:** همۀ ۲۴۸ پیشنهاد رابطه: روش قدیم ۱۸۸ لاگ در ۱۹٫۲۲ ثانیه، روش تازه همان ۱۸۸ لاگ (هیچ‌کدام جا نماند) در ۰٫۴۸ ثانیه.
+
+### گام ۱۴.۷۸۲: مقایسۀ تاشدۀ مقدار در `NoteTriage::suggest`
+
+- مقدار پیشنهادی با `TextAnchor::fold` (رقم لاتین، بی فاصله و نشانه) با مقدار کنونی و با پیشنهادهای در صف همان رکورد و فیلد مقایسه می‌شود. پیش از این، مقایسه حرف به حرف بود.
+- **سبب:** تعلیق ۳۷ در پروداکشن دو بار خوانده شد و دو پیشنهاد یکسان ساخت (۳۱۶۴ «1393ش، 2 ج» و ۳۱۶۷ «۱۳۹۳ ش، ۲ ج»).
+- **آزمون:** `NoteTriageTest` (خواندن دوبارۀ مقدار با فاصلۀ دیگر، و مقدار کنونی با رقم دیگر).
+
+### گام ۱۴.۷۸۵: ادغام کتابخانۀ ۱۰۲۱ در ۳
+- **دستور:** `scripts/dev/prod-run contrib-prose -- "printf … > /tmp/m14785.json && php artisan catalogs:merge-duplicates --data=/tmp/m14785.json"`، با داده `{"libraries":[{"target":"thran-danshgah-3","sources":[{"slug":"thran-danshgah-thra-1022"}]}]}`.
+- **خروجی:** «Before: 540 libraries, 477 volumes» و «After: 539 libraries»؛ `fahares:reviewed-drift`: «Every reviewed correction still holds.»
+- **پس از اجرا:** نسخۀ ۲۲۷۷۴۰ `library_id=3` و `collection_id=5213` دارد و `copies_count` مجموعه ۶۱ است. مجموعۀ خالی ۳۲۶۵۲ حذف شد. `manuscripts_count` کتابخانۀ ۳ به ۳۰٬۴۶۱ رسید و `/fa/libraries/1021` با ۳۰۱ به کتابخانۀ ۳ می‌رود. پیشنهاد تأییدشدۀ ۵۲۳ (نام کامل، از مریم نامدار) روی شناسۀ ۱۰۲۱ مانده و از راه `entity_redirects` به ۳ می‌رسد.
+- **نام غلط:** `LibraryMerger` نام «دانشگاه تهرا» را به `aliases` کتابخانۀ ۳ افزوده بود. به خواست کاربر با یک اجرای جدای tinker از راه `prod-run` حذف شد و لاگ `update` (با `old_values.aliases`) برایش ثبت شد. اکنون `aliases` = «دانشگاه تهران»، «کتابخانه دانشگاه تهران».
+
+### گام ۱۴.۷۸۷: برگه‌های `sarkis`
+- **اسکن:** archive.org `SAR1928ARAR` (مطبعة سركيس، مصر ۱۹۲۸)، دو PDF با ۵۸۴ و ۶۲۰ برگ، در `../fahares-sources/sarkis/archive-v0N.pdf`. hOCR، scandata و page_numbers.json هم آنجاست.
+- **شمارش برگ:** نمایشگر و jp2های archive.org برگ را از ۰ می‌شمارند و PDF از ۱. پروندۀ jp2 `_0100` برابر برگ ۱۰۱ PDF است. `page_numbers.json` این اسکن ستون‌ها را درست نمی‌شناسد و به کار نیامد.
+- **نقشه (`v0N.map.json`، ستون ← `LEAF:r|l`):**
+  - ج ۱: برگ = ⌈ستون / ۲⌉ + ۸.
+  - ج ۲: برگ = ⌊(ستون − ۱۱۴۵) / ۲⌋ + ۳. برای ۱۸۴۹ تا ۱۹۷۴ یکی بیشتر، چون برگ ۳۵۵ تکرار برگ ۳۵۴ است.
+  - ستون فرد راست است و زوج چپ. ۱۹۷۵ و ۱۹۷۶ در چاپ نیست: برگ ۴۱۹ ستون‌های ۱۹۷۷ و ۱۹۷۸ است، و بند ۶۱ «قسم المجاميع» از پایان ۱۹۷۴ در آغاز ۱۹۷۷ ادامه دارد.
+- **ساخت:** `extract_edition_pages.py --map … --width 1000 --mupdf --keep-foot` (بی `--keep-foot`، `bottom_trim` پایان ستون ۱۸۵ را برید). ۲۰۲۲ پرونده، ۱۵۸ مگابایت.
+- **وارسی:**
+  - سرصفحۀ نزدیک به بیست ستون در سراسر دو جلد با چشم خوانده شد.
+  - `match.py` واژه‌های hOCR هر نیمه‌برگ را با متن همۀ ستون‌های سایت سنجید (پذیرش: هم‌پوشانی ≥ ۰٫۲۵ و فاصله ≥ ۰٫۱ از دومی). ج ۱: ۱۰۶۶ هم‌سو و یک ناهمسو (ستون ۸۷۲ که سرصفحه‌اش درست است). ج ۲: ۸۴۸ هم‌سو و سه ناهمسو (دو نیمۀ برگ تکراری ۳۵۵، و «۱۹۷۵» نور).
+- **پیکربندی:** `viewer` با همان بازه‌ها و `runs` متن، و `missing [2 => [1975, 1976]]`. `api/page-images/sarkis/2` بخش‌های `[[1145,1974],[1977,2024]]` را می‌دهد.
+- **داده:** پشتیبان در `../fahares-sources/backups/step13/step14_787_sarkis_before.json`. اجرا با `prod-run`:
+  - `metadata = {"config":"sarkis"}`.
+  - `source_pages` ۱۱۳۷۰۴: صفحۀ ۱۹۷۵ به ۱۹۷۷.
+  - ۱۱ بند `source_items` (۲۱۱۸۱۱–۲۱۱۸۲۱): `page_start`/`page_end` ۱۹۷۵ به ۱۹۷۷ و `item_key` «1975#n» به «1977#n»، با Eloquent تا نمایۀ جستجو هم به‌روز شود.
+  - هیچ مدخل، `source_item_refs`، تصحیح، یادداشت یا نشانکی به آن‌ها اشاره نمی‌کرد.
+  - «Every reviewed correction still holds».
+- **روی رونوشت:** `viewer()` برای ۱۰۳۸ از ۱۰۳۸ مدخل برگه داد و `pageTextUrl` برای ۱۰۳۷ (مانند پیش).
+
+### گام ۱۴.۷۸۸: دام خزندۀ `compare`
+- **تشخیص (خواندنی، `ssh fahares-server`):** در `docker logs coolify-proxy` از ساعت ۱۲:۱۱ به وقت تهران، ۴۴٬۵۵۸ پاسخ ۵۰۳ از router ‏`fahares-down@docker` آمد، در پنجره‌های یک دقیقه‌ای با دو سه دقیقه فاصله. `healthcheck` اپ (`curl /up`، فاصله و timeout ‏۵ ثانیه، ۱۰ تلاش) پیاپی «Health check exceeded timeout (5s)» داشت. در یک ساعت ۶۱٬۸۰۵ درخواست رسید که ۳۱٬۳۶۲ تای آن `/fa/compare` بود، از ۱۹٬۳۰۰ IP. در لاگ nginx اپ، `request_time` این درخواست‌ها ۱۴ تا ۱۷ ثانیه بود. کشور ۱۰٬۷۸۳ درخواست `/compare` در نیم ساعت، با `dbip-country-lite`: آمریکا ۷۱۵۰، برزیل ۱۲۴۵، آرژانتین ۳۱۵، پاکستان ۲۹۰. ایران در ده کشور نخست نبود.
+- **`resources/views/compare.blade.php`:** `$with` و `$without` فهرست شناسه‌ها را برمی‌گردانند. «×» و «+ افزودن» دکمه‌های یک `<form method="get">` با `<input type="hidden" name="ms">` هستند (`data-compare-remove`، `data-compare-add`). `robots` برابر `noindex, nofollow` است.
+- **`components/compare-button.blade.php`:** `rel="nofollow"`.
+- **`public/robots.txt`:** `Disallow: /compare`، `/ar/compare`، `/fa/compare`.
+- **`docker/nginx.conf`:** `map $request_uri $compare_page` (الگوی `^/(fa/|ar/)?compare(\?|$)`)، `limit_conn_zone $compare_page zone=compare:1m`، `limit_conn_status 429` و `limit_conn compare 3` در `location = /index.php`. map در یک nginx 1.27 آزموده شد: `/fa/compare?ms=1,2`، `/compare` و `/ar/compare?ms=3` کلید `compare` گرفتند و `/fa/compare/x`، `/fa/comparex`، `/fa/works/1?compare=1` و `/fa/manuscripts/5` کلید تهی.
+- **آزمون:** `DeskToolsTest::test_copies_are_compared_side_by_side` فرم‌ها، نبود پیوند `href` به مجموعۀ دیگر، `noindex, nofollow` و `rel="nofollow"` را می‌سنجد.
+
+### گام ۱۴.۷۸۹: `App\Support\BotTrap`
+- **سنجش (لاگ nginx اپ، ۴۰ دقیقه، ۲۹ آذر):** ۴۸٬۱۶۰ درخواست از ۵٬۲۸۲ نشانی، و ۱۳۳ هزار ثانیه زمان PHP. سهم مسیرها از زمان: `/manuscripts/X` ‏۳۲٫۵٪، `/works/X` ‏۱۴٫۳٪، برگه‌های منبع روی هم حدود ۳۰٪، `/compare` ‏۳٫۴٪. یک نشانی، `35.209.174.35` (Google Cloud)، با `Chrome/131.0.0.0` ‏۲۱٬۸۷۷ درخواست فرستاد، از جمله ۱٬۵۰۶ بار `/my/desk/add`، و هیچ درخواست `robots.txt` در لاگ نبود. PerplexityBot از ۱۸.۹۷.۹.* هر نشانی حدود ۹۰۰ درخواست فرستاد.
+- **مسیر:** `bot-trap` = `GET /stacks/{shelf}` (`BotTrapController::show`) پاسخ ۲۰۰ با صفحۀ تهی و `X-Robots-Tag: noindex, nofollow` می‌دهد. `stacks/*` در `Indexing::PRIVATE_PATHS` است و `robots.txt` آن را برای `/`، `/fa/` و `/ar/` منع می‌کند.
+- **پیوند:** در `layouts/app` پیش از `</footer>`: `<a … rel="nofollow" tabindex="-1" aria-hidden="true" class="hidden" data-bot-trap>`. شماره از `crc32` مسیر صفحه می‌آید (`BotTrap::shelf`).
+- **بستن:** `BotTrap::caught` نشانی را، اگر در `CloudflareClientIp::RANGES` یا `WARP_RANGES` (`104.28.0.0/16`، `2a09:bac0::/29`) نباشد و کشورش `IR` نباشد، با `touch` فایل `storage/framework/bot-trap/<sha1(ip)>` می‌بندد. middleware سراسری `BlockTrappedClients`، پس از `CloudflareClientIp`، برای فایلی که `mtime` آن کمتر از ۲۴ ساعت گذشته باشد، پاسخ ۴۲۹ با `Retry-After: 3600` می‌دهد. فایل‌ها در کانتینرند و با هر استقرار پاک می‌شوند؛ ربات با گذر دوباره از تله دوباره بسته می‌شود.
+- **جدول:** `bot_trap_daily` (`day`، `ip`، `country`، `user_agent`، `hits`، `banned`، `first_at`، `last_at`، یکتا روی `day` و `ip`). `fahares:flush-site-metrics --prune` ردیف‌های بیش از ۹۰ روز و فایل‌های کهنۀ بستن را پاک می‌کند.
+- **پنل:** بخش `data-bot-trap` در `admin/member_stats`: آمار روزانه و ۴۰ نشانی با بیشترین بار.
+- **آزمون:** `BotTrapTest` (پیوند و robots، شمردن و بستن و باز شدن پس از یک روز، نبستن WARP و کلودفلر و ایران، پنل و پاک‌سازی).
+

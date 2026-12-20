@@ -355,9 +355,9 @@
                             @endif
                             @if($part)
                                 @if($coauthors->isNotEmpty())<span class="block text-[11px] text-muted" data-cataloger-coauthors>{{ __('با :names', ['names' => $coauthors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>@endif
-                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->title), 'part' => Num::digits($part->title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) : '' }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-part>{{ __('در «:volume»، بخش «:part»', ['volume' => Num::digits($catalogVolume->shown_title), 'part' => Num::digits($part->shown_title)]) }}{{ $part->pages_text ? ' (' . Num::digits($part->pages_text) . ')' : '' }}{{ $supervisors?->isNotEmpty() ? '، ' . __('زیر نظر :names', ['names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) : '' }}</span>
                             @elseif($supervisors?->isNotEmpty())
-                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->title), 'names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>
+                                <span class="block text-[11px] text-muted" data-cataloger-volume>{{ __('در «:volume»، زیر نظر :names', ['volume' => Num::digits($catalogVolume->shown_title), 'names' => $supervisors->map(fn ($c) => $c->tr('name'))->implode('، ')]) }}</span>
                             @endif
                         </span>
                     </a>
@@ -383,9 +383,10 @@
                             @endif
                         @elseif($manuscript->scribe_id)
                             <a href="{{ route('people.show', $manuscript->scribe_id) }}" class="font-semibold border-b border-line-strong hover:text-cinnabar hover:border-cinnabar transition">{{ $manuscript->loadMissing('scribe')->scribe_label ?: __('دیدن کاتب') }}</a>
+                            <x-certainty :level="$manuscript->scribe_certainty" :hedge="$manuscript->scribe_hedge_raw" />
                             <x-ui.life :person="$manuscript->scribe" />
                         @elseif($manuscript->scribe_name)
-                            {{ $manuscript->scribe_name }}
+                            {{ $manuscript->scribe_name }} <x-certainty :level="$manuscript->scribe_certainty" :hedge="$manuscript->scribe_hedge_raw" />
                         @elseif($inherited = $fromMother($mother?->scribe_name))
                             {!! $inherited !!}
                         @elseif($manuscript->inheritsFromCollection('scribe'))
@@ -403,6 +404,8 @@
                     <x-ui.meta label="{{ __('تاریخ کتابت') }}" field="copy_date_raw">
                         @if($manuscript->copy_date_raw)
                             {{ Num::digits($manuscript->copy_date_raw) }}
+                            {{-- the text keeps the cataloguer's word; a page of another language adds the level's name (item 18) --}}
+                            @if((app()->getLocale() !== config('locales.default') || $manuscript->copy_date_hedge_raw === null) && ! \App\Support\CopyDateRange::rereadYear($manuscript->copy_date_hedge_raw))<x-certainty :level="$manuscript->copy_date_certainty" :hedge="$manuscript->copy_date_hedge_raw" />@endif
                             @if($showParsedYear)<span class="text-muted">({{ Num::digits($manuscript->copy_date_hijri_year) }} {{ __('ق') }})</span>@endif
                             {{-- A note on the date the parser split off it («در حیات مؤلف»), backlog item 96 --}}
                             @if($manuscript->copy_date_note)<span class="block text-[12px] text-muted">{{ $manuscript->copy_date_note }} <x-suggest.field name="copy_date_note" title="{{ __('پیشنهاد اصلاح یادداشت تاریخ') }}" aria-label="{{ __('پیشنهاد اصلاح یادداشت تاریخ') }}" /></span>@endif
@@ -422,7 +425,7 @@
                     </x-ui.meta>
                     <x-date-conflict-note type="manuscript" :id="$manuscript->id" field="copy" />
                     <x-ui.meta label="{{ __('محل کتابت') }}" field="copy_place">
-                        @if($manuscript->copy_place){{ $manuscript->copy_place }}@elseif($inherited = $fromMother($mother?->copy_place)){!! $inherited !!}@else<span class="text-muted">{{ __('ثبت نشده') }}</span><x-manuscript-siblings-stating :manuscript="$manuscript" field="copy_place" what="{{ __('محل کتابت') }}" />@endif
+                        @if($manuscript->copy_place){{ $manuscript->copy_place }}@if(app()->getLocale() !== config('locales.default') || $manuscript->copy_place_hedge_raw === null) <x-certainty :level="$manuscript->copy_place_certainty" :hedge="$manuscript->copy_place_hedge_raw" />@endif @elseif($inherited = $fromMother($mother?->copy_place)){!! $inherited !!}@else<span class="text-muted">{{ __('ثبت نشده') }}</span><x-manuscript-siblings-stating :manuscript="$manuscript" field="copy_place" what="{{ __('محل کتابت') }}" />@endif
                     </x-ui.meta>
                     {{-- A commissioner listed among the people of the copy (role patron, backlog item 96) is not repeated here --}}
                     @unless($manuscript->commissioned_by && $manuscript->otherPeople()->where('role', 'patron')->whereNull('person_id')->where('name', $manuscript->commissioned_by)->exists())

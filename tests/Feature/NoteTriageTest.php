@@ -119,7 +119,8 @@ class NoteTriageTest extends TestCase
         // nothing applied
         $this->assertSame('محمد کتابدار', $this->copy->fresh()->scribe_name);
 
-        // read again, the same proposal is not made twice
+        // read again, the same proposal is not made twice, even written with other digits and spaces (step 14.782)
+        $this->answer['proposals'][0]['value'] = ' ابوالقاسم ';
         $this->artisan('notes:triage', ['--write' => true, '--note' => $note->id])->assertSuccessful();
         $this->assertSame(1, FieldSuggestion::where('payload->from_note', $note->id)->count());
         $this->assertSame('unsure', $note->fresh()->triage);
@@ -190,6 +191,52 @@ class NoteTriageTest extends TestCase
             'suggested_value' => '1206', 'status' => 'approved', 'standing' => 'adopted', 'guest_name' => 'x', 'payload' => ['from_note' => $note->id]]);
         $this->assertSame([$note->id => 'adopted'], \App\Suggestions\NoteOutcomes::of([$note->id]));
         $this->get($page)->assertSee('این تعلیق به اصلاح در فهارس انجامید');
+    }
+
+    public function test_a_fankha_page_gives_the_work_by_a_word_of_its_title_and_the_own_work_is_already_so(): void
+    {
+        $fankha = Source::firstOrCreate(['code' => 'fankha'], ['kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 1, 'title' => 'فنخا', 'unit' => 'صفحه', 'volumes_count' => 45]);
+        $works = [];
+        foreach (['عبدالرزاق کاشی' => 'القضاء و القدر', 'جرجانی، علی بن محمد' => 'القضاء و القدر', 'پورونی' => 'رسالة فی الجبر'] as $author => $title) {
+            $works[$author] = Work::create(['primary_title' => $title, 'clean_title' => $title, 'author_name' => $author, 'slug' => 'ntr-' . uniqid()]);
+            SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $works[$author]->id, 'source_id' => $fankha->id, 'volume_number' => 25,
+                'page_start' => 339, 'page_end' => 340, 'origin' => SourceEntry::ORIGIN_MATCH, 'confidence' => 90]);
+        }
+        $note = $this->note();
+        $key = 'manuscript:' . $this->copy->id;
+        $move = ['record' => $key, 'kind' => 'move_to_work', 'field' => '', 'value' => '', 'target_title' => 'رسالة فی القدر', 'target_author' => 'میرشریف جرجانی',
+            'target_place' => '', 'target_shelfmark' => '', 'target_ref' => 'فنخا ج ۲۵ ص ۳۳۹', 'reason' => 'آغاز و انجام همان است.'];
+        $this->answer = ['verdict' => 'suggest', 'summary' => 'از رسالۀ جرجانی است.', 'proposals' => [$move]];
+        $this->artisan('notes:triage', ['--write' => true])->assertSuccessful();
+        $made = FieldSuggestion::where('payload->from_note', $note->id)->sole();
+        $this->assertSame($works['جرجانی، علی بن محمد']->id, (int) $made->payload['target_id']);
+
+        // the copy already is of that work: nothing to suggest, and the note needs no reviewer
+        $this->copy->update(['work_id' => $works['جرجانی، علی بن محمد']->id]);
+        $second = $this->note();
+        $this->artisan('notes:triage', ['--write' => true, '--note' => $second->id])->assertSuccessful();
+        $this->assertSame('none', $second->fresh()->triage);
+        $this->assertSame(0, FieldSuggestion::where('payload->from_note', $second->id)->count());
+    }
+
+    public function test_an_empty_value_asks_for_the_field_to_be_emptied(): void
+    {
+        $this->copy->update(['copy_place' => 'اصفهان']);
+        $note = $this->note();
+        $field = ['record' => 'manuscript:' . $this->copy->id, 'kind' => 'field', 'value' => '', 'target_title' => '', 'target_author' => '',
+            'target_place' => '', 'target_shelfmark' => '', 'target_ref' => '', 'reason' => 'محل کتابت از نسخۀ دیگر است.'];
+        $this->answer = ['verdict' => 'suggest', 'summary' => 'محل کتابت نادرست است.', 'proposals' => [$field + ['field' => 'copy_place'], $field + ['field' => 'dimensions']]];
+        $this->artisan('notes:triage', ['--write' => true])->assertSuccessful();
+        $made = FieldSuggestion::where('payload->from_note', $note->id)->sole();
+        // a value the record has, written with other digits, is not a correction
+        $this->copy->update(['copy_place' => 'اصفهان، 1205']);
+        $again = $this->note();
+        $this->answer['proposals'] = [['field' => 'copy_place', 'value' => 'اصفهان ۱۲۰۵'] + $field];
+        $this->artisan('notes:triage', ['--write' => true, '--note' => $again->id])->assertSuccessful();
+        $this->assertSame('none', $again->fresh()->triage);
+        $this->assertSame(['copy_place', '', true], [$made->field_name, (string) $made->suggested_value, (bool) $made->payload['clear']]);
+        // dimensions is empty already
+        $this->assertStringEndsWith(NoteTriage::ALREADY, $note->fresh()->triage_result['refused'][0]);
     }
 
     public function test_none_unsure_and_failed_answers_and_the_dry_run(): void

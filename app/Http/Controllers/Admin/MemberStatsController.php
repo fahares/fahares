@@ -70,6 +70,13 @@ class MemberStatsController extends Controller
         $requests = (int) DB::table('route_timings_daily')->where('day', '>=', $sinceDay)->sum('requests');
         $slow = (int) DB::table('route_timings_daily')->where('day', '>=', $sinceDay)->sum('over_1s');
 
+        // The bot trap (step 14.789): the addresses that opened the link no reader sees, most hits first
+        $trapped = DB::table('bot_trap_daily')->where('day', '>=', $sinceDay)->select('ip')
+            ->selectRaw('SUM(hits) AS hits, MAX(country) AS country, MAX(user_agent) AS user_agent, MAX(banned) AS banned, MAX(last_at) AS last_at, COUNT(*) AS days')
+            ->groupBy('ip')->orderByDesc('hits')->limit(40)->get();
+        $trapDays = DB::table('bot_trap_daily')->where('day', '>=', $sinceDay)->select('day')
+            ->selectRaw('COUNT(*) AS addresses, SUM(hits) AS hits, SUM(banned) AS banned')->groupBy('day')->orderByDesc('day')->get();
+
         return view('admin.member_stats.index', [
             'days' => $days,
             'members' => DB::table('users')->count(),
@@ -85,6 +92,8 @@ class MemberStatsController extends Controller
             'routes' => $routes,
             'requests' => $requests,
             'slow' => $slow,
+            'trapped' => $trapped,
+            'trapDays' => $trapDays,
         ]);
     }
 }

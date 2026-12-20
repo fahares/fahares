@@ -82,4 +82,34 @@ class LinkDenaLinesTest extends TestCase
         $html = $this->get('/fa/sources/dena/3/page/10')->assertOk()->getContent();
         $this->assertStringContainsString('<a href="' . route('manuscripts.show', $byPage->id) . '"', $html);
     }
+
+    public function test_a_library_named_otherwise_is_the_sites()
+    {
+        // step 14.772: Dena's «شورا» is the Majlis library («سنا ف» its Senate's copies), and «روضاتی» the library of either
+        // Rawdati, the number and page deciding (UnionLineResolver::ALIASES)
+        $source = Source::create(['code' => 'dena', 'kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'دنا', 'short_name' => 'دنا']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 4, 'facsimile_code' => 'dena-4']);
+        $library = fn (string $city, string $name) => Library::create(['city' => $city, 'name' => $name, 'slug' => 'l-' . uniqid()]);
+        [$majlis, $sena] = [$library('تهران', 'مجلس'), $library('تهران', 'مجلس سنا')];
+        [$ahmad, $ali] = [$library('اصفهان', 'روضاتی، سید احمد'), $library('اصفهان', 'روضاتی، سید محمد علی')];
+        $work = Work::create(['primary_title' => 'برزخيه', 'clean_title' => 'برزخيه', 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (Library $lib, string $shelfmark) => Manuscript::create(['work_id' => $work->id, 'library_id' => $lib->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'sequence_number' => 1]);
+        $cited = fn (Manuscript $m, int $v, int $page) => SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $m->id, 'source_id' => $source->id,
+            'volume_number' => $v, 'page_start' => $page, 'origin' => SourceEntry::ORIGIN_FANKHA_CITATION, 'citation_text' => "[ف: {$v}-{$page}]"]);
+        $inMajlis = $copy($majlis, '3067/2');
+        $cited($inMajlis, 8, 207);
+        $inSena = $copy($sena, '450');
+        $cited($inSena, 2, 166);
+        $copy($majlis, '450');
+        $copy($ahmad, '7');
+        $inAli = $copy($ali, '12');
+        $cited($inAli, 1, 30);
+
+        $text = "• برزخيه / عرفان / فارسی [3]\n۱. (تهران - شورا ش: ۲ / ۳۰۶۷) / نسخ / [ف: ۸ - ۲۰۷]\n۲. (ته ران - شورا ش: ۴۵۰) / [سنا ف: ۲ - ۱۶۶]\n"
+            . '۳. (اصفهان - روضاتی ش: ۱۲) / [ف: ۱ - ۳۰]';
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 5, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'dena', '--only' => 'holdings'])->assertSuccessful();
+        $this->assertSame([$inMajlis->id, $inSena->id, $inAli->id], DB::table('source_page_links')->where('kind', 'holding')->orderBy('offset')->pluck('target_id')->all());
+    }
 }

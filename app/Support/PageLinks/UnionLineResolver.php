@@ -22,6 +22,31 @@ use Illuminate\Support\Facades\DB;
  */
 class UnionLineResolver
 {
+    /**
+     * Libraries a union catalogue names otherwise than the site (step 14.772): Dena's «شورا» is the Majlis library («شورا»
+     * and «مجلس شورا» were merged into it in step 12.41; «سنا ف» still marks the Senate's copies), «انجمن آثارملی» the
+     * society the site names by its later name, «مفتاح، محمد حسین» and «نجومی، سید مرتضی» the libraries of those men. A name
+     * may stand for more than one library: «روضاتی» is the library of either Rawdati, and the copy's number decides.
+     */
+    public const ALIASES = [
+        'تهران|شورا' => ['تهران|مجلس'], 'تهران|انجمن آثارملی' => ['تهران|انجمن آثار و مفاخر فرهنگی'],
+        'تهران|مفتاح، محمد حسین' => ['تهران|مفتاح'], 'تهران|مینوی، مجتبی' => ['تهران|مینوی'], 'تهران|مطالعات اسلامی' => ['تهران|مؤسسه مطالعات اسلامی'],
+        'تهران|حوزه حضرت عبدالعظیم' => ['تهران|حوزه آستان حضرت عبدالعظیم'], 'تهران|مدرسه مروی' => ['تهران|مروی'],
+        'اصفهان|دانشگاه اصفهان' => ['اصفهان|دانشگاه'], 'اصفهان|دانشکده ادبیات' => ['اصفهان|ادبیات'], 'اصفهان|دانشکده ادبیات اصفهان' => ['اصفهان|ادبیات'],
+        'اصفهان|صارم الدوله' => ['اصفهان|صارم الدوله (کتابخانه فرهنگ اصفهان)', 'اصفهان|صارم الدوله (کتابخانه فرهنگ)'],
+        'اصفهان|روضاتی' => ['اصفهان|روضاتی، سید احمد', 'اصفهان|روضاتی، سید محمد علی'], 'اصفهان|ضیاءالدین علامه' => ['اصفهان|علامه فانی (ضیاء الدین)'],
+        'مشهد|مدرسه نواب' => ['مشهد|نواب'], 'مشهد|مولوی، عبدالمجید' => ['مشهد|مولوی'], 'اراک|دهگان، ابراهیم' => ['اراک|دهگان'],
+        'زهان|مدرسه جعفریه' => ['زهان|مدرسه جعفریه زهان'], 'زنجان|امام جمعه زنجان' => ['زنجان|امام جمعه'], 'قم|مدرسه حجتیه' => ['قم|حجتیه'],
+        'قم|طبسی حائری' => ['قم|طبسی'], 'قم|مدرسه فیضیه' => ['قم|فیضیه'], 'قم|مؤسسه امام صادق' => ['قم|امام صادق'],
+        'یزد|کاظمینی، میرزا محمد' => ['یزد|کاظمینی'], 'تبریز|قاضی طباطبائی، محمد علی' => ['تبریز|قاضی طباطبائی'],
+        'تبریز|دانشکده ادبیات تبریز' => ['تبریز|ادبیات'], 'خوی|شریف' => ['خوی|ملا علی خوئی (شریف)'], 'مراغه|عمومی مراغه' => ['مراغه|کتابخانۀ عمومی مراغه'],
+        'مراغه|مسجد جامع' => ['مراغه|مسجد جامع مراغه'], 'بیرجند|دیانی، شیخ محمد علی' => ['بیرجند|دیانی'], 'ساری|عمومی ساری' => ['ساری|عمومی'],
+        'سمنان|عمومی سمنان' => ['سمنان|عمومی'], 'سمنان|میراث فرهنگی' => ['سمنان|میراث فرهنگی سمنان'], 'اهواز|دانشگاه اهواز' => ['اهواز|دانشگاه'],
+        'رشت|ملی رشت' => ['رشت|ملی'], 'کرمانشاه|نجومی، سید مرتضی' => ['کرمانشاه|نجومی'], 'کرمانشاه|نجومی، سیدمرتضی' => ['کرمانشاه|نجومی'],
+        'دامغان|فتحعلی بیگ' => ['دامغان|صادقیه'], 'قائن|فرهنگ و ارشاد اسلامی قائن' => ['قائن|فرهنگ و ارشاد'],
+        'کاشان|فرهنگ و ارشاد اسلامی کاشان' => ['کاشان|فرهنگ و ارشاد'], 'اخوان زنجانی|جلیل' => ['زنجان|اخوان زنجانی-جلیل'],
+    ];
+
     /** @var array<string, list<int>> library ids by «city|name» without spaces */
     private array $libraries = [];
 
@@ -46,6 +71,12 @@ class UnionLineResolver
         \App\Support\MemoryLimit::raiseTo('2048M');
         foreach (DB::table('libraries')->get(['id', 'city', 'name']) as $l) {
             $this->libraries[self::tight($l->city) . '|' . self::tight($l->name)][] = (int) $l->id;
+        }
+        foreach (self::ALIASES as $name => $sites) {
+            $key = self::tightKey($name);
+            if (! isset($this->libraries[$key])) {
+                $this->libraries[$key] = array_values(array_unique(array_merge(...array_map(fn ($s) => $this->libraries[self::tightKey($s)] ?? [], $sites))));
+            }
         }
         DB::table('manuscripts')->select('id', 'library_id', 'shelfmark', 'work_id')->orderBy('id')->chunk(50000, function ($rows) {
             foreach ($rows as $r) {
@@ -75,7 +106,7 @@ class UnionLineResolver
     {
         $key = self::tight($line['city']) . '|' . self::tight($line['library']);
         // «(تهران - مجلس ش: 1198) … [سنا ف: 2 - 166]»: the Senate's library, which Dena names «مجلس»
-        if ($key === 'تهران|مجلس' && $line['series'] !== null && str_starts_with(self::tight($line['series']), 'سنا')) {
+        if (in_array($key, ['تهران|مجلس', 'تهران|شورا'], true) && $line['series'] !== null && str_starts_with(self::tight($line['series']), 'سنا')) {
             $key = 'تهران|مجلسسنا';
         }
         $libraries = $this->libraries[$key] ?? [];
@@ -156,6 +187,14 @@ class UnionLineResolver
         }
 
         return false;
+    }
+
+    /** A «city|name» key without spaces (tight). */
+    private static function tightKey(string $key): string
+    {
+        [$city, $name] = explode('|', $key, 2);
+
+        return self::tight($city) . '|' . self::tight($name);
     }
 
     /** Letters made one and no spaces, as the OCR splits words («م جلس»، «مسجداعظم»). */

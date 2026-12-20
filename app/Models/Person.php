@@ -470,7 +470,8 @@ class Person extends Model
     public function getLifeSpanAttribute(): ?string
     {
         $birth = $this->birth_year_hijri;
-        $death = $this->death_year_hijri;
+        // a death the catalogue gave with doubt («- 1050؟») keeps its «؟» (backlog item 18, step 14.766)
+        $death = $this->death_year_hijri ? $this->death_year_hijri . ($this->death_certainty === \App\Support\Certainty::DOUBTFUL && (int) $this->death_from === (int) $this->death_year_hijri ? '؟' : '') : null;
 
         $text = match (true) {
             $birth && $death => __(':birth–:death ق', ['birth' => \App\Support\Num::digits($birth), 'death' => \App\Support\Num::digits($death)]),
@@ -776,7 +777,7 @@ class Person extends Model
      */
     public function authoredWorks(): BelongsToMany
     {
-        return $this->belongsToMany(Work::class, 'work_people')->withPivotValue('role', WorkPerson::AUTHOR)->withPivot(['position', 'note']);
+        return $this->belongsToMany(Work::class, 'work_people')->withPivotValue('role', WorkPerson::AUTHOR)->withPivot(['position', 'note', 'certainty', 'hedge_raw']);
     }
 
     public function works(): BelongsToMany
@@ -801,7 +802,7 @@ class Person extends Model
      */
     public function scribedManuscripts(): BelongsToMany
     {
-        return $this->belongsToMany(Manuscript::class, 'manuscript_people')->withPivotValue('role', ManuscriptPerson::SCRIBE)->withPivot(['position', 'note']);
+        return $this->belongsToMany(Manuscript::class, 'manuscript_people')->withPivotValue('role', ManuscriptPerson::SCRIBE)->withPivot(['position', 'note', 'certainty', 'hedge_raw']);
     }
 
     /**

@@ -4,9 +4,11 @@ namespace App\OpenData;
 
 use App\Models\Claim;
 use App\Models\Manuscript;
+use App\Models\ManuscriptPerson;
 use App\Models\Person;
 use App\Models\SourceEntry;
 use App\Models\Work;
+use App\Models\WorkPerson;
 use App\Support\SourceVisibility;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -63,14 +65,18 @@ final class Tables
             $this->collections(),
             $this->link('collection_readings', 'رساله‌های مجموعه‌ها', 'Collection readings', 'نسخه‌های هر مجموعه و ترتیبشان.', 'collection_readings',
                 [['collection_id', 'integer', 'مجموعه'], ['manuscript_id', 'integer', 'نسخه'], ['kind', 'string', 'گونه'], ['ref', 'string', 'جای در مجموعه']], 'id'),
-            $this->link('manuscript_scribes', 'کاتبان نسخه‌ها', 'Manuscript scribes', 'کاتب یا کاتبان هر نسخه.', 'manuscript_scribe',
-                [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت']], 'id'),
+            // the live scribes, role scribe of manuscript_people (step 13.151); manuscript_scribe is the frozen table of before it (step 14.779)
+            $this->link('manuscript_scribes', 'کاتبان نسخه‌ها', 'Manuscript scribes', 'کاتب یا کاتبان هر نسخه، با قطعیت نسبت هر کاتب.', 'manuscript_people',
+                [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت'],
+                    ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید']], 'id', where: ['role' => ManuscriptPerson::SCRIBE]),
             $this->link('manuscript_people', 'اشخاص دیگر نسخه‌ها', 'Manuscript people', 'اشخاص دیگر هر نسخه به نقششان: مالک، واقف، مصحح و مانند آن.', 'manuscript_people',
-                [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['role', 'string', 'نقش'], ['label_raw', 'string', 'عبارت فهرست'], ['note', 'string', 'یادداشت'], ['position', 'integer', 'ترتیب']], 'id'),
+                [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['role', 'string', 'نقش'], ['label_raw', 'string', 'عبارت فهرست'], ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید'], ['note', 'string', 'یادداشت'], ['position', 'integer', 'ترتیب']], 'id'),
             $this->link('manuscript_scripts', 'خط نسخه‌ها', 'Manuscript scripts', 'خط یا خط‌های هر نسخه.', 'manuscript_script',
                 [['manuscript_id', 'integer', 'نسخه'], ['script_id', 'integer', 'خط'], ['is_primary', 'boolean', 'خط اصلی']], null, ['manuscript_id', 'script_id']),
-            $this->link('work_authors', 'پدیدآوران آثار', 'Work authors', 'پدیدآور یا پدیدآوران هر اثر.', 'work_author',
-                [['work_id', 'integer', 'اثر'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در منبع آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت']], 'id'),
+            // the live authors, role author of work_people (step 13.151); work_author is the frozen table of before it (step 14.779)
+            $this->link('work_authors', 'پدیدآوران آثار', 'Work authors', 'پدیدآور یا پدیدآوران هر اثر، با قطعیت نسبت هر پدیدآور.', 'work_people',
+                [['work_id', 'integer', 'اثر'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در منبع آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت'],
+                    ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید']], 'id', where: ['role' => WorkPerson::AUTHOR]),
             $this->link('work_people', 'اشخاص دیگر آثار', 'Work people', 'اشخاص دیگر هر اثر به نقششان: مترجم، شارح، مهدی‌الیه و مانند آن.', 'work_people',
                 [['work_id', 'integer', 'اثر'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در منبع آمده'], ['role', 'string', 'نقش'], ['label_raw', 'string', 'عبارت منبع'], ['note', 'string', 'یادداشت'], ['position', 'integer', 'ترتیب'], ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید'], ['source_entry_id', 'integer', 'ارجاع']], 'id'),
             $this->link('work_languages', 'زبان آثار', 'Work languages', 'زبان یا زبان‌های هر اثر.', 'language_work',
@@ -99,10 +105,10 @@ final class Tables
 
     private function manuscripts(): array
     {
-        $plain = ['work_id', 'library_id', 'collection_id', 'scribe_id', 'scribe_name', 'has_other_scribes', 'city', 'library', 'shelfmark',
+        $plain = ['work_id', 'library_id', 'collection_id', 'scribe_id', 'scribe_name', 'scribe_certainty', 'scribe_hedge_raw', 'has_other_scribes', 'city', 'library', 'shelfmark',
             'is_bika', 'is_bita', 'is_autograph', 'autograph_hedge', 'copy_date_raw', 'copy_date_hijri_year', 'copy_date_from', 'copy_date_to',
             'copy_date_kind', 'copy_date_start_to', 'copy_date_end_from', 'copy_date_certainty', 'copy_date_hedge_raw', 'copy_date_note',
-            'copy_place', 'copy_city', 'copy_region', 'commissioned_by', 'script_names', 'script_style', 'folios', 'pages', 'extent_raw',
+            'copy_place', 'copy_place_certainty', 'copy_place_hedge_raw', 'copy_city', 'copy_region', 'commissioned_by', 'script_names', 'script_style', 'folios', 'pages', 'extent_raw',
             'range_from', 'range_to', 'range_from_number', 'range_to_number', 'lines', 'lines_raw', 'line_counts', 'dimensions', 'paper',
             'binding', 'incipit_text', 'explicit_text', 'is_corrected', 'has_marginal_notes', 'is_ruled', 'has_catchwords', 'is_facsimile',
             'is_collated', 'is_illuminated', 'is_illustrated', 'has_author_marginalia', 'copied_from_author_copy', 'collated_with_author_copy',
@@ -116,14 +122,14 @@ final class Tables
             'columns' => [
                 ['id', 'integer', 'شناسه'], ['url', 'string', 'نشانی در فهارس'],
                 ['work_id', 'integer', 'اثر'], ['library_id', 'integer', 'کتابخانه'], ['collection_id', 'integer', 'مجموعه'],
-                ['scribe_id', 'integer', 'کاتب'], ['scribe_name', 'string', 'نام کاتب چنان‌که در فهرست آمده'], ['has_other_scribes', 'boolean', 'کاتبان دیگر دارد'],
+                ['scribe_id', 'integer', 'کاتب'], ['scribe_name', 'string', 'نام کاتب چنان‌که در فهرست آمده'], ['scribe_certainty', 'string', 'قطعیت کاتب'], ['scribe_hedge_raw', 'string', 'واژۀ تردید کاتب'], ['has_other_scribes', 'boolean', 'کاتبان دیگر دارد'],
                 ['city', 'string', 'شهر کتابخانه'], ['library', 'string', 'نام کتابخانه چنان‌که در فهرست آمده'], ['shelfmark', 'string', 'شمارۀ نسخه'],
                 ['is_bika', 'boolean', 'بی‌کاتب (بی‌کا)'], ['is_bita', 'boolean', 'بی‌تاریخ (بی‌تا)'], ['is_autograph', 'boolean', 'دستخط مؤلف'], ['autograph_hedge', 'string', 'تردید در دستخط مؤلف'],
                 ['copy_date_raw', 'string', 'تاریخ کتابت چنان‌که در فهرست آمده'], ['copy_date_hijri_year', 'integer', 'سال کتابت (قمری)'],
                 ['copy_date_from', 'integer', 'آغاز بازۀ تاریخ کتابت'], ['copy_date_to', 'integer', 'پایان بازۀ تاریخ کتابت'], ['copy_date_kind', 'string', 'گونۀ تاریخ کتابت'],
                 ['copy_date_start_to', 'integer', 'پایان آغازِ بازه'], ['copy_date_end_from', 'integer', 'آغاز پایانِ بازه'], ['copy_date_certainty', 'string', 'قطعیت تاریخ کتابت'],
                 ['copy_date_hedge_raw', 'string', 'واژۀ تردید تاریخ کتابت'], ['copy_date_note', 'string', 'یادداشت تاریخ کتابت'],
-                ['copy_place', 'string', 'جای کتابت'], ['copy_city', 'string', 'شهر کتابت'], ['copy_region', 'string', 'ناحیۀ کتابت'], ['commissioned_by', 'string', 'سفارش‌دهنده'],
+                ['copy_place', 'string', 'جای کتابت'], ['copy_place_certainty', 'string', 'قطعیت جای کتابت'], ['copy_place_hedge_raw', 'string', 'واژۀ تردید جای کتابت'], ['copy_city', 'string', 'شهر کتابت'], ['copy_region', 'string', 'ناحیۀ کتابت'], ['commissioned_by', 'string', 'سفارش‌دهنده'],
                 ['script_names', 'string', 'خط'], ['script_style', 'string', 'شیوۀ خط'], ['folios', 'integer', 'شمار برگ'], ['pages', 'integer', 'شمار صفحه'], ['extent_raw', 'string', 'اندازۀ متن چنان‌که در فهرست آمده'],
                 ['range_from', 'string', 'آغاز جای در مجموعه'], ['range_to', 'string', 'پایان جای در مجموعه'], ['range_from_number', 'integer', 'آغاز جای در مجموعه (عدد)'], ['range_to_number', 'integer', 'پایان جای در مجموعه (عدد)'],
                 ['lines', 'integer', 'شمار سطر'], ['lines_raw', 'string', 'سطر چنان‌که در فهرست آمده'], ['line_counts', 'array', 'شمارهای سطر'], ['dimensions', 'string', 'اندازه'],
@@ -482,12 +488,12 @@ final class Tables
      * pages ordered by `order`.
      */
     private function link(string $name, string $title, string $titleEn, string $description, string $table, array $columns, ?string $key,
-        array $order = [], ?array $select = null, ?\Closure $row = null): array
+        array $order = [], ?array $select = null, ?\Closure $row = null, array $where = []): array
     {
         $select ??= [...array_column($columns, 0), ...($key && ! in_array($key, array_column($columns, 0), true) ? [$key] : [])];
 
         return ['name' => $name, 'title' => $title, 'title_en' => $titleEn, 'description' => $description,
-            'query' => fn () => DB::table($table)->select($select), 'key' => $key, 'order' => $order, 'columns' => $columns, 'row' => $row];
+            'query' => fn () => DB::table($table)->select($select)->where($where), 'key' => $key, 'order' => $order, 'columns' => $columns, 'row' => $row];
     }
 
     /** The published word for a kind of record, from a model's class or a word another table uses. */

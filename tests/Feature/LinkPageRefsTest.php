@@ -459,6 +459,34 @@ class LinkPageRefsTest extends TestCase
         $this->assertSame([$yafii->id], $links->pluck('target_id')->all());
     }
 
+    public function test_ayans_name_with_no_title_of_its_own_links_the_entry_that_holds_it_as_the_mans_own_name()
+    {
+        // step 14.768: «ياتي بعنوان أحمد بن علي بن أبي طالب الطبرسي» is in «الشيخ أبو منصور احمد بن علي …», after his honour and
+        // kunya. Left plain: a father in another man's line after a title («… علي بن شهاب الدين أحمد بن محمد بن أبي جامع»), a
+        // name after words that are not his titles («الشريف أحمد الشاعر الجواد بن الحسن بن داود»), a long line cut short to
+        // its start («احمد بن محمد بن محمد بن الحسن» of «… بن سليمان») and a kinsman («ابن عمنا السيد علي»)
+        $ayan = Source::create(['code' => 'ayan', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'أعیان الشیعة']);
+        $volume = SourceVolume::create(['source_id' => $ayan->id, 'volume_number' => 2, 'facsimile_code' => 'ayan']);
+        $entry = fn (int $page, string $title, int $n) => SourceItem::create(['source_id' => $ayan->id, 'source_volume_id' => $volume->id,
+            'volume_number' => 2, 'item_key' => "2-{$n}", 'position' => $n, 'kind' => SourceItem::KIND_ENTRY, 'title' => $title,
+            'title_normalized' => $title, 'page_start' => $page, 'page_end' => $page, 'text' => $title]);
+        $tabrisi = $entry(500, 'الشيخ أبو منصور احمد بن علي بن أبي طالب الطبرسي', 1);
+        $entry(510, 'الشيخ رضي الدين بن نور الدين علي بن شهاب الدين أحمد بن محمد بن أبي جامع الحارثي', 2);
+        $entry(520, 'الشريف أحمد الشاعر الشجاع الجواد بن الحسن بن داود', 3);
+        $entry(530, 'شرف الدين احمد بن محمد بن محمد بن الحسن بن علي بن احمد', 4);
+        $entry(540, 'السيد رضا ابن عمنا السيد علي ابن السيد محمد الأمين', 5);
+        $text = "أحمد بن أبي طالب الطبرسي\nياتي بعنوان أحمد بن علي بن أبي طالب الطبرسي.\n"
+            . "أحمد بن أبي جامع\nياتي بعنوان أحمد بن محمد بن أبي جامع.\nالشيخ جواد\nياتي بعنوان جواد بن حسن بن داود.\n"
+            . "احمد بن محمد بن الحسن الزراري\nياتي بعنوان احمد بن محمد بن محمد بن الحسن بن سليمان بن الجهم.\n"
+            . "السيد حسين\nمر في ترجمة ابن عمنا السيد علي المذكور.";
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 100, 'text' => $text]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'ayan', '--only' => 'references'])->assertSuccessful();
+
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->get();
+        $this->assertSame([[$tabrisi->id, 'أحمد بن علي بن أبي طالب الطبرسي', 'see:within']], $links->map(fn ($l) => [$l->target_id, $l->span, $l->method])->all());
+    }
+
     public function test_ahl_al_bayts_copy_clauses_give_the_library_number_and_catalogue_page()
     {
         // step 14.528, with the source's own config
@@ -514,6 +542,87 @@ class LinkPageRefsTest extends TestCase
             $links->map(fn ($l) => [$l->kind, $l->target_type, $l->target_id, $l->span])->all());
         $this->assertSame('حافظ السيوطي ، جلال الدين أبي الفضل', \App\Console\Commands\TieItemsByTitleCommand::authorSpan('للحافظ السيوطي ، جلال الدين أبي الفضل ، المتوفّى ٩١١.'));
         $this->assertNull(\App\Console\Commands\TieItemsByTitleCommand::authorSpan('في مناقب فاطمة ، لأبي السيادة'));
+    }
+
+    public function test_kalam_turath_and_idah_entries_are_tied_by_the_author_named_as_himself()
+    {
+        // step 14.776: معجم التراث الکلامی's name-and-dates line and «المؤلف:», ایضاح المکنون's «- ل…»; a father or a son
+        // of the same nisba is not the author
+        $source = Source::create(['code' => 'kalam-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'معجم']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => 'kalam-test']);
+        $person = fn (string $name) => \App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid(), 'is_author' => true]);
+        $work = fn (string $title, $author) => Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'author_id' => $author->id, 'author_name' => $author->name]);
+        $zanjani = $person('زنجانی، محمد باقر بن محمد کاظم');
+        $ibtal = $work('ابطال محو الموهوم', $zanjani);
+        $farid = $person('داماد، فرید الدین');
+        $ithbat = $work('اثبات الواجب', $farid);
+        $tunkabuni = $person('تنکابنی، محمد بن سلیمان');
+        $tadhkira = $work('تذکرة العلماء', $tunkabuni);
+        // «علی بن سلیمان» is the son of the «سليمان … البحراني» the line names
+        $work('الإشارات', $person('بحرانی، علی بن سلیمان'));
+        $entries = [
+            "201. ابطال محو الموهوم\nمحمد باقر بن محمد كاظم رشاد الزنجاني (... - 1400 ه‍).\nوهو رد على السنگلجي.",
+            "401. اثبات الواجب\n[بالفارسية]\nالمؤلف: فريد الدين الداماد\nالمخطوط في: سپهسالار 3:38.",
+            "تذكرة العلماء\n- لمحمد بن سليمان التنكابنى الشيعى ص اسرار البكاء.",
+            "1045. الإشارات\nسليمان بن عبد اللّٰه بن علي الماحوزي البحراني (1075-1121 ه‍)\nأنظر: الذريعة 2:95.",
+        ];
+        $page = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 9, 'text' => implode("\n\n", $entries)]);
+        foreach ($entries as $n => $text) {
+            $title = preg_replace('/^\d+\. /u', '', strtok($text, "\n"));
+            SourceItem::create(['source_id' => $source->id, 'source_volume_id' => $volume->id, 'volume_number' => 1, 'item_key' => "9#{$n}", 'position' => $n + 1,
+                'kind' => SourceItem::KIND_ENTRY, 'title' => $title, 'title_normalized' => $title, 'page_start' => 9, 'page_end' => 9, 'text' => $text]);
+        }
+        // a tie an earlier run made that this run does not make goes; one a person accepted stays
+        $item = SourceItem::where('source_id', $source->id)->where('position', 4)->first();
+        foreach (['unverified' => 1, 'verified' => 2] as $status => $id) {
+            \App\Models\SourceEntry::create(['legacy_type' => 'title_author_tie', 'legacy_id' => $item->id + 1000 * $id, 'citable_type' => Work::class,
+                'citable_id' => $ibtal->id, 'source_id' => $source->id, 'source_item_id' => $item->id, 'role' => 'entry', 'origin' => 'match', 'status' => $status]);
+        }
+
+        $this->artisan('sources:tie-items-by-title', ['source' => 'kalam-test'])->assertSuccessful();
+
+        $ties = \App\Models\SourceEntry::where('source_id', $source->id)->orderBy('id')->get();
+        $this->assertSame([['verified', $ibtal->id], ['unverified', $ibtal->id], ['unverified', $ithbat->id], ['unverified', $tadhkira->id]],
+            $ties->map(fn ($e) => [$e->status, $e->citable_id])->all());
+        $links = DB::table('source_page_links')->where('source_page_id', $page)->orderBy('offset')->get();
+        $this->assertSame([
+            [$zanjani->id, 'محمد باقر بن محمد كاظم رشاد الزنجاني'],
+            [$farid->id, 'فريد الدين الداماد'],
+            [$tunkabuni->id, 'محمد بن سليمان التنكابنى الشيعى'],
+        ], $links->map(fn ($l) => [$l->target_id, $l->span])->all());
+        $this->assertTrue(\App\Console\Commands\TieItemsByTitleCommand::ownNameIn('اصفهانی، میرزا مهدی', 'مهدي الغروي الاصفهاني (1303-1365 ه‍)'));
+        $this->assertTrue(\App\Console\Commands\TieItemsByTitleCommand::ownNameIn('سماهیجی، عبدالله بن صالح', 'عبد اللّٰه بن صالح السماهيجي'));
+        $this->assertFalse(\App\Console\Commands\TieItemsByTitleCommand::ownNameIn('صیمری، مفلح بن حسن', '- لحسين ابن مفلح بن الحسين الصيمرى'));
+    }
+
+    public function test_sarkis_books_are_tied_by_the_author_heading_they_stand_under()
+    {
+        // step 14.777: سرکیس lists an author's printed books under his heading «الباجوري «ابراهيم»», with --under-author
+        $source = Source::create(['code' => 'sarkis-test', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 20, 'title' => 'سرکیس']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => 'sarkis-test']);
+        $person = fn (string $name) => \App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid(), 'is_author' => true]);
+        $work = fn (string $title, $author) => Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'author_id' => $author->id, 'author_name' => $author->name]);
+        $bajuri = $person('باجوری، ابراهیم بن محمد');
+        $tuhfa = $work('تحفة المريد على جوهرة التوحيد', $bajuri);
+        // the same title by another man of the nisba
+        $work('التذكرة في تخطيط الكرة', $person('باجوری، محمود بن عمر'));
+        $item = fn (array $a) => SourceItem::create($a + ['source_id' => $source->id, 'source_volume_id' => $volume->id, 'volume_number' => 1,
+            'page_start' => 508, 'page_end' => 508, 'title_normalized' => $a['title']]);
+        $heading = $item(['item_key' => '508#0', 'position' => 1, 'kind' => SourceItem::KIND_ENTRY, 'title' => 'الباجوري «ابراهيم»',
+            'text' => "الباجوري «ابراهيم»\nبن محمد بن احمد الشافعي شيخ الجامع الازهر"]);
+        foreach (['تحفة المريد على جوهرة التوحيد', 'التذكرة في تخطيط الكرة'] as $n => $title) {
+            $item(['item_key' => '508#' . ($n + 1), 'position' => $n + 2, 'kind' => SourceItem::KIND_SUB_ENTRY, 'parent_id' => $heading->id,
+                'title' => $title, 'text' => ($n + 1) . " - {$title}\nمصر 1300"]);
+        }
+
+        $this->artisan('sources:tie-items-by-title', ['source' => 'sarkis-test'])->assertSuccessful();
+        $this->assertSame(0, \App\Models\SourceEntry::where('source_id', $source->id)->count());
+        $this->artisan('sources:tie-items-by-title', ['source' => 'sarkis-test', '--under-author' => true])->assertSuccessful();
+
+        $this->assertSame([$tuhfa->id], \App\Models\SourceEntry::where('source_id', $source->id)->pluck('citable_id')->all());
+        $this->assertSame(0, DB::table('source_page_links')->count());
     }
 
     public function test_a_source_without_forms_is_refused()

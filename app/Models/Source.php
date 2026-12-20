@@ -15,8 +15,11 @@ class Source extends Model
 {
     use \App\Models\Concerns\HasTranslations;
 
-    /** Shown in the page's language (step 14.740): shown_title, title_translation, shown_name. */
-    public const TRANSLATABLE = ['title', 'short_name'];
+    /**
+     * Shown in the page's language: shown_title, title_translation, shown_name (step 14.740), and shown() for the
+     * compiler, the publisher, the printing's label and the description (step 14.778).
+     */
+    public const TRANSLATABLE = ['title', 'short_name', 'compiler', 'publisher', 'edition_label', 'description'];
 
     public const KIND_LIBRARY_CATALOGUE = 'library_catalogue';
 
@@ -89,13 +92,28 @@ class Source extends Model
             return null;
         }
 
-        return $this->written($field, $locale) ?? self::drafts($locale)[$this->code][$field] ?? null;
+        return $this->written($field, $locale) ?? self::drafts($locale)[$this->code][$field]
+            ?? \App\Support\SourceTerms::of($field, $this->getAttribute($field), $locale);
+    }
+
+    /**
+     * The compiler, publisher, printing's label or description as the page shows it (step 14.778): the one written
+     * in the panel, the draft by the source's code or by the Persian value (lang/<language>/source-terms.php), or
+     * the value itself, in Arabic letters for a source written in Arabic. Citations to copy and exports keep the value.
+     */
+    public function shown(string $field): ?string
+    {
+        $locale = app()->getLocale();
+        $value = $this->getAttribute($field);
+
+        return $this->translationOf($field, $locale)
+            ?? ($this->language === $locale ? \App\Support\ArabicSpelling::shown($value, $locale) : $value);
     }
 
     /** What the page shows of a field while the panel holds nothing for it, for the panel's own list. */
     public function draftOf(string $field, string $locale): ?string
     {
-        return self::drafts($locale)[$this->code][$field]
+        return self::drafts($locale)[$this->code][$field] ?? \App\Support\SourceTerms::of($field, $this->getAttribute($field), $locale)
             ?? ($this->language === $locale ? \App\Support\ArabicSpelling::shown($this->getAttribute($field), $locale) : null);
     }
 

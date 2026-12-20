@@ -100,7 +100,7 @@ class Contributions
     public static function summarize(iterable $suggestions): Collection
     {
         $suggestions = collect($suggestions);
-        $logs = self::auditLogs($suggestions->where('kind', 'relation')->pluck('id')->all());
+        $logs = self::relationLogs($suggestions);
 
         return self::joinConverted($suggestions->map(fn (FieldSuggestion $s) => self::summary($s, $logs[$s->id] ?? null)));
     }
@@ -609,7 +609,7 @@ class Contributions
     }
 
     /** @return array<int, AuditLog> by suggestion id */
-    private static function auditLogs(array $ids): array
+    private static function auditLogs(array $ids, ?array $records = null): array
     {
         if (! $ids) {
             return [];
@@ -617,10 +617,28 @@ class Contributions
         $ids = array_map('intval', $ids);
 
         return AuditLog::whereRaw("JSON_VALUE(new_values, '$.suggestion_id') IN (" . implode(',', $ids) . ')')
+            // the indexed record ids first: the JSON alone reads the whole table (step 14.781)
+            ->when($records !== null, fn ($q) => $q->whereIn('auditable_id', $records ?: [0]))
             ->orderBy('id')
             ->get()
             ->keyBy(fn ($log) => (int) $log->new_values['suggestion_id'])
             ->all();
+    }
+
+    /**
+     * The audit log entries of the structural corrections among these: a correction's entry is on its record or on
+     * a record its resolution names (the work a copy went to, the record a duplicate went into).
+     *
+     * @return array<int, AuditLog> by suggestion id
+     */
+    private static function relationLogs(iterable $suggestions): array
+    {
+        $relations = collect($suggestions)->where('kind', 'relation');
+        $records = $relations->flatMap(fn (FieldSuggestion $s) => [(int) $s->suggestable_id,
+            ...array_map('intval', array_filter(array_merge(array_values((array) $s->resolution), array_values((array) $s->payload)), fn ($v) => is_int($v) || (is_string($v) && ctype_digit($v))))])
+            ->filter()->unique()->values()->all();
+
+        return self::auditLogs($relations->pluck('id')->all(), $records);
     }
 
     private static function link(?Model $record): ?array
@@ -660,6 +678,9 @@ class Contributions
 
     private static function snapshotLabel(?array $snapshot, $id): string
     {
+        // a work's snapshot keeps its columns under «attributes» (RecordMerger)
+        $snapshot = $snapshot['attributes'] ?? $snapshot;
+
         return $snapshot['primary_title'] ?? $snapshot['name'] ?? ($id ? '#' . \App\Support\Num::digits((string) $id) : __('نامشخص'));
     }
 

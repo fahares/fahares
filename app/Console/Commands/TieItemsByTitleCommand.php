@@ -31,6 +31,7 @@ class TieItemsByTitleCommand extends Command
 
     protected $signature = 'sources:tie-items-by-title
         {source : The code of the bibliography whose entries are tied}
+        {--under-author : Also tie the books listed under an author\'s heading (sub-entries, as in سرکیس), by that heading}
         {--dry-run : Report what would be tied and linked, without saving}';
 
     protected $description = 'Tie a bibliography\'s entries to works by title and author line, and link the author line';
@@ -38,8 +39,11 @@ class TieItemsByTitleCommand extends Command
     public function handle(): int
     {
         $source = Source::where('code', $this->argument('source'))->firstOrFail();
-        $items = SourceItem::where('source_id', $source->id)->where('kind', SourceItem::KIND_ENTRY)->orderBy('id')
-            ->get(['id', 'source_volume_id', 'volume_number', 'entry_number', 'title', 'text', 'page_start', 'page_end']);
+        // step 14.777: with --under-author, a book under an author's heading too, whose author line is the heading
+        $kinds = $this->option('under-author') ? [SourceItem::KIND_ENTRY, SourceItem::KIND_SUB_ENTRY] : [SourceItem::KIND_ENTRY];
+        $items = SourceItem::where('source_id', $source->id)->whereIn('kind', $kinds)->orderBy('id')
+            ->get(['id', 'source_volume_id', 'volume_number', 'entry_number', 'title', 'text', 'page_start', 'page_end', 'kind', 'parent_id']);
+        $headings = SourceItem::whereIn('id', $items->where('kind', SourceItem::KIND_SUB_ENTRY)->pluck('parent_id')->filter()->unique())->pluck('title', 'id');
         $keys = $items->mapWithKeys(fn ($i) => [$i->id => Titles::key($i->title)])->filter(fn ($k) => mb_strlen($k) >= 4);
         $wanted = array_flip($keys->values()->all());
         $byKey = [];
@@ -58,12 +62,17 @@ class TieItemsByTitleCommand extends Command
         $ties = [];
         foreach ($items as $item) {
             $works = $byKey[$keys[$item->id] ?? ''] ?? [];
-            $line = explode("\n", (string) $item->text)[1] ?? '';
+            $under = $item->kind === SourceItem::KIND_SUB_ENTRY;
+            if ($under && ! isset($headings[$item->parent_id])) {
+                continue;
+            }
+            $line = $under ? (string) $headings[$item->parent_id] : self::authorLine((string) $item->text);
             $named = array_filter($works, fn ($w) => $w->author_id && isset($people[$w->author_id])
-                && ItemMatcher::authorHits($people[$w->author_id]->name, $line) >= 2);
+                && ItemMatcher::authorHits($people[$w->author_id]->name, $line) >= 2 && self::ownNameIn($people[$w->author_id]->name, $line));
             if (count($named) === 1) {
                 $work = reset($named);
-                $ties[] = ['item' => $item, 'work' => $work, 'person' => $people[$work->author_id], 'line' => $line];
+                // the heading is the author's own entry, not a line of this book: no author link
+                $ties[] = ['item' => $item, 'work' => $work, 'person' => $people[$work->author_id], 'line' => $line, 'link' => ! $under];
             }
         }
         $this->info(count($ties) . " of {$items->count()} entries tie to a work by title and author line");
@@ -74,7 +83,7 @@ class TieItemsByTitleCommand extends Command
             return self::SUCCESS;
         }
 
-        $made = ['tied' => 0, 'kept' => 0, 'authors' => 0];
+        $made = ['tied' => 0, 'kept' => 0, 'dropped' => 0, 'authors' => 0];
         DB::transaction(function () use ($source, $ties, &$made) {
             foreach ($ties as $t) {
                 $item = $t['item'];
@@ -101,9 +110,12 @@ class TieItemsByTitleCommand extends Command
                 ] + ($row->text_status === SourceEntry::TEXT_EDITED ? [] : ['entry_text' => $item->text, 'text_status' => SourceEntry::TEXT_AUTO]))->save();
                 $made['tied']++;
             }
+            // a tie of an earlier run that this run no longer makes goes, unless a person reviewed it (step 14.776)
+            $made['dropped'] = SourceEntry::where('legacy_type', self::LEGACY_TYPE)->where('source_id', $source->id)
+                ->where('status', SourceEntry::STATUS_UNVERIFIED)->whereNotIn('legacy_id', array_map(fn ($t) => $t['item']->id, $ties))->delete();
             $made['authors'] = $this->authorLinks($source, $ties);
         });
-        $this->info("{$made['tied']} tied, {$made['kept']} kept as they were, {$made['authors']} author lines linked");
+        $this->info("{$made['tied']} tied, {$made['kept']} kept as they were, {$made['dropped']} of an earlier run dropped, {$made['authors']} author lines linked");
 
         return self::SUCCESS;
     }
@@ -121,7 +133,7 @@ class TieItemsByTitleCommand extends Command
         foreach ($ties as $t) {
             $page = (clone $pages)->where('source_volumes.volume_number', $t['item']->volume_number)->where('source_pages.page', $t['item']->page_start)
                 ->first(['source_pages.id', 'source_pages.text']);
-            if (! $page || ! ($span = self::authorSpan($t['line']))) {
+            if (! $t['link'] || ! $page || ! ($span = self::authorSpan($t['line']))) {
                 continue;
             }
             $offset = mb_strpos($page->text, $span);
@@ -137,15 +149,73 @@ class TieItemsByTitleCommand extends Command
         return count($rows);
     }
 
-    /** The author's words of the line: after its «ل», up to «المتوفّى», a date, a note or a full stop. */
+    /**
+     * Whether the line names the man by his own first name, not only as someone's father (step 14.776): «بحرانی، علی بن
+     * سلیمان» is not «سليمان بن عبد الله بن علي الماحوزي», though both name سليمان and بحراني. The first word after the
+     * comma of the site's name (after a title of honour) must be a word of the line («القاسم» or «لمحمد» for «قاسم» or
+     * «محمد») that no «بن» stands before, or, five
+     * letters or more, be in the line with its spaces taken out («روز بهان» for «روزبهان»).
+     */
+    public static function ownNameIn(string $person, string $line): bool
+    {
+        // letters made one, marks taken out, «ال» kept («اللّٰه» stays a word)
+        $norm = fn (string $t) => preg_replace('/[\x{064B}-\x{065F}\x{0670}\x{0640}]/u', '', strtr($t, ['ي' => 'ی', 'ى' => 'ی',
+            'ك' => 'ک', 'ة' => 'ه', 'ۀ' => 'ه', 'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', 'ٱ' => 'ا', 'ئ' => 'ی', 'ؤ' => 'و', 'ء' => '']));
+        $ism = trim(str_contains($person, '،') ? explode('،', $person, 2)[1] : $person);
+        // «اصفهانی، میرزا مهدی»: the name after a title of honour
+        $ismWords = array_values(array_diff(preg_split('/\s+/u', $norm($ism)), ['میرزا', 'سید', 'ملا', 'شیخ', 'حاج', 'اقا', 'امیر']));
+        $first = $ismWords[0] ?? '';
+        if (mb_strlen($first) < 2) {
+            return false;
+        }
+        $words = preg_split('/[\s()\[\]«»*،,.:\-]+/u', $norm($line), -1, PREG_SPLIT_NO_EMPTY);
+        $seen = false;
+        foreach ($words as $i => $word) {
+            // «القاسم» for «قاسم», and «لمحمد» or «للحسن» after the «ل» of the author line
+            if (in_array($word, [$first, 'ال' . $first, 'ل' . $first, 'لل' . $first], true)) {
+                $seen = true;
+                // «بن علی» is his father's name, «عبد الهادی» another name than «الهادی»
+                if (! in_array($words[$i - 1] ?? '', ['بن', 'ابن', 'بنت', 'عبد'], true)) {
+                    return true;
+                }
+            }
+        }
+
+        return ! $seen && mb_strlen($first) >= 5 && str_contains(implode('', $words), $first);
+    }
+
+    /**
+     * The entry's author line: the second line, or (step 14.776) a later line that names the author as معجم التراث
+     * الکلامی does («المؤلف: …», after a «[بالفارسية]» line).
+     */
+    public static function authorLine(string $text): string
+    {
+        $lines = explode("\n", $text);
+        foreach (array_slice($lines, 1, 4) as $line) {
+            if (preg_match('/^\s*المؤلف\s*:/u', $line)) {
+                return $line;
+            }
+        }
+
+        return $lines[1] ?? '';
+    }
+
+    /**
+     * The author's words of the line: after its «ل» (also after a dash, «- لشمس الدين …» as in ایضاح المکنون) or its
+     * «المؤلف:» or «تأليف», up to «المتوفّى», «ص» (the book that names him, in ایضاح), a date, a note or a full stop; or a line of the name and its dates alone (step 14.776).
+     */
     public static function authorSpan(string $line): ?string
     {
         // «لشمس الدين …», and «للحافظ السيوطي …» (ل on ال), whose words start after «لل»
-        if (! preg_match('/^\s*(لل|ل)/u', $line, $m)) {
+        // a line that is the name and its dates alone, «محمد باقر … الزنجاني (... - 1400 ه‍).», as معجم التراث الکلامی
+        if (preg_match('/^\s*([^()\[\]:،.]{4,90}?)\s*\([^()]*[0-9٠-٩۰-۹.][^()]*\)\.?\s*$/u', $line, $d) && ! preg_match('/^\s*(?:-\s*)?ل/u', $line)) {
+            return trim($d[1]);
+        }
+        if (! preg_match('/^\s*(?:-\s*)?(?:المؤلف\s*:\s*|تأليف\s+|لل|ل)/u', $line, $m)) {
             return null;
         }
-        $rest = mb_substr(ltrim($line), mb_strlen($m[1]));
-        $name = preg_split('/\s*(?:،?\s*المتو[فّ]+[ىي]|،?\s*المتوفی|،?\s*المعروف|،?\s*مؤلّ?ف|،?\s*المولود|،?\s*نزيل|،?\s*من أعلام|[\.(\[:]|[0-9٠-٩۰-۹])/u', $rest, 2)[0];
+        $rest = mb_substr($line, mb_strlen($m[0]));
+        $name = preg_split('/\s*(?:،?\s*المتو[فّ]+[ىي]|،?\s*المتوفی|،?\s*المعروف|،?\s*مؤلّ?ف|،?\s*المولود|،?\s*نزيل|،?\s*من أعلام|\s+ص\s|\s+(?:صاحب|نزيل|الشهير|المعروف|المتخلص)\s|[\.(\[:]|[0-9٠-٩۰-۹])/u', $rest, 2)[0];
         $name = preg_replace('/[\s،,]+$/u', '', $name);
         // at most 90 letters, cut at a word
         if (mb_strlen($name) > 90) {

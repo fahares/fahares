@@ -45,6 +45,20 @@ class SourceVolume extends Model
         return 0;
     }
 
+    /** The title as the page shows it (step 14.778): the book's title in the page's language, then «المجلد …». */
+    public function getShownTitleAttribute(): ?string
+    {
+        return app()->getLocale() === config('locales.default') ? $this->title : \App\Support\SourceTerms::volumeTitle($this->title, $this->source);
+    }
+
+    /** The printing's label as the page shows it, the volume's or else its source's (step 14.778). */
+    public function getShownEditionLabelAttribute(): ?string
+    {
+        return filled($this->edition_label)
+            ? (\App\Support\SourceTerms::of('edition_label', $this->edition_label) ?? $this->edition_label)
+            : $this->source?->shown('edition_label');
+    }
+
     public function source(): BelongsTo
     {
         return $this->belongsTo(Source::class);

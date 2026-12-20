@@ -46,17 +46,23 @@ class NoorReferenceBooksTest extends TestCase
         // the column books' dashes keep their meaning
         $this->assertSame([['kashf', 1, 93], ['hadiyya', 2, 6]], $cite('کشف الظنون 1-93، هدیة العارفین 2-6'));
 
-        $html = (string) BibliographyLinks::html('سرکیس، معجم 615/1');
-        $this->assertStringContainsString('/sources/sarkis/1/page/615', $html);
+        // the Cairo 1928 column images (step 14.787); a column cited with the wrong volume of the run opens its own
+        $viewer = fn (string $s) => collect(BibliographyLinks::segments($s))->pluck('viewer')->filter()->map(fn ($v) => [$v['catalog'], $v['volume'], $v['page']])->values()->all();
+        $this->assertSame([['sarkis', 1, 615]], $viewer('سرکیس، معجم 615/1'));
+        $this->assertSame([['sarkis', 2, 1611]], $viewer('معجم المطبوعات 1611'));
+        $this->assertSame([['sarkis', 2, 1500]], $viewer('معجم المطبوعات 1500/1'));
+        // the print numbers 1977 after 1974: no image of 1975-76
+        $this->assertSame([['sarkis', 2, 1977]], $viewer('معجم المطبوعات 1977/2'));
+        $this->assertSame([], $viewer('معجم المطبوعات 1975/2'));
     }
 
-    public function test_the_registry_makes_the_sources_with_their_volumes_and_no_images()
+    public function test_the_registry_makes_the_sources_with_their_volumes_and_images_only_where_the_site_has_them()
     {
         $this->artisan('sources:backfill', ['--only' => ['registry']])->assertSuccessful();
 
         $sources = Source::whereIn('code', ['mushar-fa', 'mushar-ar', 'sarkis'])->get()->keyBy('code');
         $this->assertCount(3, $sources);
-        $this->assertSame([Source::KIND_BIBLIOGRAPHY, 'معجم المطبوعات', 'یوسف الیان سرکیس', 'ستون', false],
+        $this->assertSame([Source::KIND_BIBLIOGRAPHY, 'معجم المطبوعات', 'یوسف الیان سرکیس', 'ستون', true],
             [$sources['sarkis']->kind, $sources['sarkis']->short_name, $sources['sarkis']->compiler, $sources['sarkis']->unit, $sources['sarkis']->hasPageImages()]);
         $volumes = $sources['mushar-fa']->volumes()->get()->keyBy('volume_number');
         $this->assertCount(5, $volumes);

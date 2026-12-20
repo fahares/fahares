@@ -44,7 +44,7 @@
                     @php
                         $text = $sum($source, 'pages') + $sum($source, 'items') > 0;
                         $images = collect([$source, ...$source->editions])->contains(fn ($e) => SourceShelf::hasImages($e));
-                        $haystack = mb_strtolower($source->title . ' ' . $source->title_translation . ' ' . $source->shown_name . ' ' . $source->short_name . ' ' . $source->library?->display_name . ' ' . $source->compiler);
+                        $haystack = mb_strtolower($source->title . ' ' . $source->title_translation . ' ' . $source->shown_name . ' ' . $source->short_name . ' ' . $source->library?->display_name . ' ' . $source->compiler . ' ' . $source->shown('compiler'));
                         // an unprinted catalogue is shown by the library's printed one, the book a reader can open,
                         // with that book's own volumes and counts (step 14.240)
                         $printed = $source->isUnpublished() ? $source->editions->first() : null;
@@ -57,7 +57,7 @@
                             <span class="text-sm font-bold text-ink leading-6 group-hover:text-cinnabar transition">{{ $card->shown_title }}</span>
                             <x-source.translation :source="$card" class="text-xs leading-5" />
                             <span class="text-[11px] text-muted leading-5">
-                                {{ $card->library?->display_name ?? $source->library?->display_name ?? $card->compiler }}
+                                {{ $card->library?->display_name ?? $source->library?->display_name ?? $card->shown('compiler') }}
                                 @if($source->editions->isNotEmpty() && ! $printed)· {{ Num::num($source->editions->count() + 1) }} {{ __('چاپ') }}@endif
                                 @if(($card->volumes_count ?? $card->volumes->count()) > 1)· {{ Num::num($card->volumes_count ?? $card->volumes->count()) }} {{ __('جلد') }}@endif
                                 @if($n = $count('manuscripts'))· {{ Num::num($n) }} {{ __('نسخه') }}@endif
