@@ -43,7 +43,7 @@
             <x-source.translation :source="$source" class="text-base sm:text-lg leading-relaxed" />
             {{-- the compiler, publisher and year, each correctable (step 14.52); an empty one shows only in suggestion mode --}}
             @php
-                $makers = ['compiler' => [__('پدیدآورنده'), $source->shown('compiler')], 'publication_place' => [__('محل نشر'), \App\Support\Vocab::term($source->publication_place)], 'publisher' => [__('ناشر'), $source->shown('publisher')], 'publication_year' => [__('سال نشر'), $source->publication_year]];
+                $makers = ['compiler' => [__('پدیدآورنده'), $source->shown('compiler')], 'publication_place' => [__('محل نشر'), \App\Support\Vocab::term($source->publication_place)], 'publisher' => [__('ناشر'), $source->shown('publisher')], 'publication_year' => [__('سال نشر'), \App\Support\SourceTerms::year($source->publication_year)]];
             @endphp
             <p class="flex flex-wrap justify-center md:justify-start items-center gap-x-3 gap-y-1 text-sm text-muted" @unless($about || $source->publication_year || $source->publication_place) x-show="$store.suggest.on" x-cloak @endunless data-source-makers>
                 @foreach($makers as $field => [$label, $value])
@@ -164,7 +164,7 @@
             <ul class="divide-y divide-line border-y border-line text-xs text-muted" data-volume-parts>
                 @foreach($singleParts as $part)
                     <li class="py-2" data-volume-part>
-                        <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
+                        <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->shown_title) }}</a>@else{{ Num::digits($part->shown_title) }}@endif</span>
                         <x-suggest.field :name="'part_' . $part->id . '_title'" />
                         @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif <x-suggest.field :name="'part_' . $part->id . '_pages'" x-show="$store.suggest.on" x-cloak />
                         @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }} <x-suggest.cataloger :part="$part->id" class="ms-1" />@else<x-suggest.cataloger :part="$part->id" class="ms-1" x-show="$store.suggest.on" x-cloak />@endif
@@ -197,7 +197,7 @@
                         @if($v->title && $v->title !== $source->title){{ Num::digits($v->shown_title) }} <x-suggest.field :name="'volume_' . $v->id . '_title'" /> · @else<x-suggest.field :name="'volume_' . $v->id . '_title'" x-show="$store.suggest.on" x-cloak />@endif
                         @if($row['manuscripts'])<a href="{{ route('search', ['type' => 'manuscripts', 'source_volume_id' => $v->id]) }}" class="text-ink border-b border-line-strong hover:text-cinnabar hover:border-cinnabar" data-volume-manuscripts>{{ Num::num($row['manuscripts']) }} {{ __('نسخه') }}</a> · @endif
                         @if($row['pages']){{ Num::num($row['pages']) }} {{ __('صفحۀ متن') }} @elseif($row['items']){{ Num::num($row['items']) }} {{ __('مدخل') }} @endif
-                        @if($v->publication_year)· {{ Num::digits($v->publication_year) }} <x-suggest.field :name="'volume_' . $v->id . '_year'" />@else<x-suggest.field :name="'volume_' . $v->id . '_year'" x-show="$store.suggest.on" x-cloak />@endif
+                        @if($v->publication_year)· {{ Num::digits(\App\Support\SourceTerms::year($v->publication_year)) }} <x-suggest.field :name="'volume_' . $v->id . '_year'" />@else<x-suggest.field :name="'volume_' . $v->id . '_year'" x-show="$store.suggest.on" x-cloak />@endif
                         @if($parts->isNotEmpty())
                             {{-- a volume of several libraries' catalogues: its own people are its editors, each part has its own (step 13.150) --}}
                             @if($v->catalogers->isNotEmpty())<span class="block mt-0.5" data-volume-catalogers>{!! __('زیر نظر :names', ['names' => $editors($v)]) !!} <x-suggest.cataloger :volume="$v->id" class="ms-1" /></span>@endif
@@ -213,7 +213,7 @@
                         <ul class="basis-full grid gap-1 ps-16 text-xs text-muted" data-volume-parts>
                             @foreach($parts as $part)
                                 <li data-volume-part>
-                                    <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->title) }}</a>@else{{ Num::digits($part->title) }}@endif</span>
+                                    <span class="text-ink">@if($part->library)<a href="{{ route('libraries.show', $part->library) }}" class="hover:text-cinnabar">{{ Num::digits($part->shown_title) }}</a>@else{{ Num::digits($part->shown_title) }}@endif</span>
                                     <x-suggest.field :name="'part_' . $part->id . '_title'" />
                                     @if($part->pages_text)· {{ Num::digits($part->pages_text) }}@endif <x-suggest.field :name="'part_' . $part->id . '_pages'" x-show="$store.suggest.on" x-cloak />
                                     @if($part->catalogers->isNotEmpty())· {{ $catalogers($part) }} <x-suggest.cataloger :part="$part->id" class="ms-1" />@else<x-suggest.cataloger :part="$part->id" class="ms-1" x-show="$store.suggest.on" x-cloak />@endif
