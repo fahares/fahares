@@ -19736,3 +19736,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پنل:** بخش `data-bot-trap` در `admin/member_stats`: آمار روزانه و ۴۰ نشانی با بیشترین بار.
 - **آزمون:** `BotTrapTest` (پیوند و robots، شمردن و بستن و باز شدن پس از یک روز، نبستن WARP و کلودفلر و ایران، پنل و پاک‌سازی).
 
+### گام ۱۴.۷۹۱: `limit_req zone=clients`
+- **سنجش:** `docker logs coolify-proxy --since 6m`: ‏۲٬۵۵۶ درخواست از `35.208.218.109`، بیشتر `/fa/manuscripts/X` (۲٬۱۷۱) و برگه‌های منبع، بی هیچ درخواست CSS، JS یا تصویر و بی درخواست `/stacks/`. جدول `bot_trap_daily` تهی ماند.
+- **`docker/nginx.conf`:** `geo $client_addr $shared_addr` با بازه‌های `CloudflareClientIp::RANGES` و WARP (`104.28.0.0/16`، `2a09:bac0::/29`)؛ `map $http_user_agent $search_engine` (`googlebot|bingbot|yandexbot|duckduckbot|google-inspectiontool`)؛ `map "$shared_addr$search_engine" $paced_client` که فقط برای `00` نشانی را می‌دهد؛ `limit_req_zone $paced_client zone=clients:10m rate=90r/m` و `limit_req zone=clients burst=90 nodelay` در `location = /index.php`.
+- **آزمون در nginx 1.27:** کلید `35.208.218.109` نشانی را گرفت؛ `1.2.3.4, 104.28.5.5`، `172.68.1.1` و Googlebot کلید تهی گرفتند. با یک `location` ایستا و همین سقف، از ۱۲۰ درخواست یک نشانی ۹۱ تا ۲۰۰ گرفت و ۲۹ تا رد شد؛ از `104.28.1.1` هر ۱۲۰ تا ۲۰۰ گرفت. (`return` پیش از مرحلۀ `limit_req` پاسخ می‌دهد و برای این آزمون به کار نمی‌آید.)
+
