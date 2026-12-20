@@ -51,6 +51,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Search Engine
 Route::get('/search', [SearchController::class, 'index'])->name('search');
+// The bot trap (step 14.789): a link no reader sees and robots.txt forbids; whoever opens it is a crawler that reads no rules
+Route::get('/stacks/{shelf}', [\App\Http\Controllers\BotTrapController::class, 'show'])->whereNumber('shelf')->name('bot-trap');
 // Desk projects shared by their owners (step 14.575): the public lists, and a project's read-only link
 Route::get('/lists', [\App\Http\Controllers\ListsController::class, 'index'])->name('lists.index');
 Route::get('/lists/{project}', [\App\Http\Controllers\ListsController::class, 'show'])->whereNumber('project')->name('lists.show');

@@ -542,6 +542,8 @@
                 <p class="text-stone-400">Laravel 13 & Meilisearch</p>
             </div>
         </div>
+        {{-- The bot trap (step 14.789, App\Support\BotTrap): no reader sees or reaches this link, robots.txt forbids it --}}
+        <a href="{{ route('bot-trap', ['shelf' => \App\Support\BotTrap::shelf(request())]) }}" rel="nofollow" tabindex="-1" aria-hidden="true" class="hidden" data-bot-trap>{{ __('فهرست') }}</a>
     </footer>
 
     <!-- Site feedback: report a problem or suggest, from any page -->

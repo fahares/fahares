@@ -20,6 +20,7 @@ class FlushSiteMetricsCommand extends Command
         }
         if ($this->option('prune')) {
             $this->info(SiteMetrics::prune() . ' old rows dropped.');
+            $this->info(\App\Support\BotTrap::prune() . ' old bot trap rows dropped.');
         }
 
         return self::SUCCESS;

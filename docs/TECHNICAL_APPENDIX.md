@@ -19726,3 +19726,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`public/robots.txt`:** `Disallow: /compare`، `/ar/compare`، `/fa/compare`.
 - **`docker/nginx.conf`:** `map $request_uri $compare_page` (الگوی `^/(fa/|ar/)?compare(\?|$)`)، `limit_conn_zone $compare_page zone=compare:1m`، `limit_conn_status 429` و `limit_conn compare 3` در `location = /index.php`. map در یک nginx 1.27 آزموده شد: `/fa/compare?ms=1,2`، `/compare` و `/ar/compare?ms=3` کلید `compare` گرفتند و `/fa/compare/x`، `/fa/comparex`، `/fa/works/1?compare=1` و `/fa/manuscripts/5` کلید تهی.
 - **آزمون:** `DeskToolsTest::test_copies_are_compared_side_by_side` فرم‌ها، نبود پیوند `href` به مجموعۀ دیگر، `noindex, nofollow` و `rel="nofollow"` را می‌سنجد.
+
+### گام ۱۴.۷۸۹: `App\Support\BotTrap`
+- **سنجش (لاگ nginx اپ، ۴۰ دقیقه، ۲۹ آذر):** ۴۸٬۱۶۰ درخواست از ۵٬۲۸۲ نشانی، و ۱۳۳ هزار ثانیه زمان PHP. سهم مسیرها از زمان: `/manuscripts/X` ‏۳۲٫۵٪، `/works/X` ‏۱۴٫۳٪، برگه‌های منبع روی هم حدود ۳۰٪، `/compare` ‏۳٫۴٪. یک نشانی، `35.209.174.35` (Google Cloud)، با `Chrome/131.0.0.0` ‏۲۱٬۸۷۷ درخواست فرستاد، از جمله ۱٬۵۰۶ بار `/my/desk/add`، و هیچ درخواست `robots.txt` در لاگ نبود. PerplexityBot از ۱۸.۹۷.۹.* هر نشانی حدود ۹۰۰ درخواست فرستاد.
+- **مسیر:** `bot-trap` = `GET /stacks/{shelf}` (`BotTrapController::show`) پاسخ ۲۰۰ با صفحۀ تهی و `X-Robots-Tag: noindex, nofollow` می‌دهد. `stacks/*` در `Indexing::PRIVATE_PATHS` است و `robots.txt` آن را برای `/`، `/fa/` و `/ar/` منع می‌کند.
+- **پیوند:** در `layouts/app` پیش از `</footer>`: `<a … rel="nofollow" tabindex="-1" aria-hidden="true" class="hidden" data-bot-trap>`. شماره از `crc32` مسیر صفحه می‌آید (`BotTrap::shelf`).
+- **بستن:** `BotTrap::caught` نشانی را، اگر در `CloudflareClientIp::RANGES` یا `WARP_RANGES` (`104.28.0.0/16`، `2a09:bac0::/29`) نباشد و کشورش `IR` نباشد، با `touch` فایل `storage/framework/bot-trap/<sha1(ip)>` می‌بندد. middleware سراسری `BlockTrappedClients`، پس از `CloudflareClientIp`، برای فایلی که `mtime` آن کمتر از ۲۴ ساعت گذشته باشد، پاسخ ۴۲۹ با `Retry-After: 3600` می‌دهد. فایل‌ها در کانتینرند و با هر استقرار پاک می‌شوند؛ ربات با گذر دوباره از تله دوباره بسته می‌شود.
+- **جدول:** `bot_trap_daily` (`day`، `ip`، `country`، `user_agent`، `hits`، `banned`، `first_at`، `last_at`، یکتا روی `day` و `ip`). `fahares:flush-site-metrics --prune` ردیف‌های بیش از ۹۰ روز و فایل‌های کهنۀ بستن را پاک می‌کند.
+- **پنل:** بخش `data-bot-trap` در `admin/member_stats`: آمار روزانه و ۴۰ نشانی با بیشترین بار.
+- **آزمون:** `BotTrapTest` (پیوند و robots، شمردن و بستن و باز شدن پس از یک روز، نبستن WARP و کلودفلر و ایران، پنل و پاک‌سازی).
+
