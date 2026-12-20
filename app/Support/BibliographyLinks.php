@@ -559,9 +559,12 @@ class BibliographyLinks
         if (! $src) {
             return null;
         }
-        $bounds = $src['viewer'] ?? $src['text'] ?? [];
-        $holds = fn (int $v, int $p) => $v >= 1 && $v <= $src['volumes'] && $p >= ($bounds['first_pages'][$v] ?? 1)
+        // a page of the images or of the text: the History of Tazkiras has images of volume 1 and text of both (step 14.780)
+        $within = fn (array $bounds, int $v, int $p) => $p >= ($bounds['first_pages'][$v] ?? 1)
             && (! isset($bounds['last_pages']) || $p <= ($bounds['last_pages'][$v] ?? 0));
+        $holds = fn (int $v, int $p) => $v >= 1 && $v <= $src['volumes'] && (isset($src['viewer']) || isset($src['text'])
+            ? (isset($src['viewer']) && $within($src['viewer'], $v, $p)) || (isset($src['text']) && $within($src['text'], $v, $p))
+            : $within([], $v, $p));
         foreach ($ordered ? [[$first, $second]] : [[$second, $first], [$first, $second]] as [$volume, $page]) {
             if ($holds($volume, $page)) {
                 return [$volume, $page];

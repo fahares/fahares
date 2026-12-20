@@ -612,4 +612,20 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame(['source' => 'dabf', 'volume' => 4, 'page' => 1739], $segments('دانشنامه ادب فارسی 1739/4')[0]['cite']);
         $this->assertSame([null], $viewer('دانشنامه ادب فارسی 120/2'));
     }
+
+    public function test_history_of_tazkiras_opens_the_images_of_volume_one_and_the_text_of_volume_two()
+    {
+        // step 14.780: volume 1 (pp. 1-765) has page images; volume 2 has its page texts only
+        $segments = fn (string $entry) => array_values(array_filter(BibliographyLinks::segments($entry), fn ($s) => isset($s['cite'])));
+
+        $one = $segments('تاریخ تذکره‌های فارسی 303/1')[0];
+        $this->assertSame(['catalog' => 'tazkira', 'catalogName' => 'تاریخ تذکره‌های فارسی', 'volume' => 1, 'page' => 303], $one['viewer']);
+        $two = $segments('تاریخ تذکره‌های فارسی 512/2')[0];
+        $this->assertArrayNotHasKey('viewer', $two);
+        $this->assertStringEndsWith('/sources/tazkira/2/page/512', $two['url']);
+        $this->assertSame(['source' => 'tazkira', 'volume' => 2, 'page' => 512], $two['cite']);
+        // a page of volume 2 past volume 1's last is still placed, as in the page texts of other sources
+        $this->assertSame([2, 800], BibliographyLinks::place('tazkira', 800, 2));
+        $this->assertSame([1, 700], BibliographyLinks::place('tazkira', 700, 1));
+    }
 }

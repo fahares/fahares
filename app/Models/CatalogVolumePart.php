@@ -40,6 +40,12 @@ class CatalogVolumePart extends Model
         ];
     }
 
+    /** The title as the page shows it (step 14.778): its draft in lang/<language>/source-terms.php, or itself. */
+    public function getShownTitleAttribute(): ?string
+    {
+        return \App\Support\SourceTerms::of('part', $this->title) ?? $this->title;
+    }
+
     public function volume(): BelongsTo
     {
         return $this->belongsTo(CatalogVolume::class, 'catalog_volume_id');

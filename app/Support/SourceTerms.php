@@ -30,7 +30,7 @@ final class SourceTerms
     /** @var array<string, array<string, array<string, string>>> */
     private static array $terms = [];
 
-    /** The draft of a value in a group (`compiler`, `publisher`, `edition_label`, `volume`, `volume_head`), or null. */
+    /** The draft of a value in a group (`compiler`, `publisher`, `edition_label`, `volume`, `volume_head`, `part`), or null. */
     public static function of(string $group, ?string $value, ?string $locale = null): ?string
     {
         return blank($value) ? null : (self::terms($locale ?? app()->getLocale())[$group][trim($value)] ?? null);
@@ -60,6 +60,21 @@ final class SourceTerms
         $tail = self::tail($m[2], $locale);
 
         return $head === null || $tail === null ? $title : $head . ' - ' . $tail;
+    }
+
+    /**
+     * The year of a printing as the page shows it: «۱۴۰۳ ق» as «۱۴۰۳ هـ», «پاییز ۱۳۸۸» as «خريف ۱۳۸۸», «بی‌تا» as
+     * «د.ت». The digits are the caller's (Num::digits).
+     */
+    public static function year(?string $year, ?string $locale = null): ?string
+    {
+        if (blank($year) || ($locale ?? app()->getLocale()) !== 'ar') {
+            return $year;
+        }
+
+        return strtr(preg_replace('/(?<=[0-9۰-۹])\s*ق$/u', ' هـ', trim($year)), [
+            'بهار' => 'ربيع', 'تابستان' => 'صيف', 'پاییز' => 'خريف', 'زمستان' => 'شتاء', 'بی‌تا' => 'د.ت', Source::UNPUBLISHED => 'غير مطبوع',
+        ]);
     }
 
     /** «جلد سوم - بخش دوم (مجلد پنجم): اخبار، اصول، فقه» in the page's language; null when a part of it has no draft. */
