@@ -8,6 +8,7 @@ use App\Models\ManuscriptPerson;
 use App\Models\Person;
 use App\Models\SourceEntry;
 use App\Models\Work;
+use App\Models\WorkPerson;
 use App\Support\SourceVisibility;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -72,8 +73,10 @@ final class Tables
                 [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['role', 'string', 'نقش'], ['label_raw', 'string', 'عبارت فهرست'], ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید'], ['note', 'string', 'یادداشت'], ['position', 'integer', 'ترتیب']], 'id'),
             $this->link('manuscript_scripts', 'خط نسخه‌ها', 'Manuscript scripts', 'خط یا خط‌های هر نسخه.', 'manuscript_script',
                 [['manuscript_id', 'integer', 'نسخه'], ['script_id', 'integer', 'خط'], ['is_primary', 'boolean', 'خط اصلی']], null, ['manuscript_id', 'script_id']),
-            $this->link('work_authors', 'پدیدآوران آثار', 'Work authors', 'پدیدآور یا پدیدآوران هر اثر.', 'work_author',
-                [['work_id', 'integer', 'اثر'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در منبع آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت']], 'id'),
+            // the live authors, role author of work_people (step 13.151); work_author is the frozen table of before it (step 14.779)
+            $this->link('work_authors', 'پدیدآوران آثار', 'Work authors', 'پدیدآور یا پدیدآوران هر اثر، با قطعیت نسبت هر پدیدآور.', 'work_people',
+                [['work_id', 'integer', 'اثر'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در منبع آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت'],
+                    ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید']], 'id', where: ['role' => WorkPerson::AUTHOR]),
             $this->link('work_people', 'اشخاص دیگر آثار', 'Work people', 'اشخاص دیگر هر اثر به نقششان: مترجم، شارح، مهدی‌الیه و مانند آن.', 'work_people',
                 [['work_id', 'integer', 'اثر'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در منبع آمده'], ['role', 'string', 'نقش'], ['label_raw', 'string', 'عبارت منبع'], ['note', 'string', 'یادداشت'], ['position', 'integer', 'ترتیب'], ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید'], ['source_entry_id', 'integer', 'ارجاع']], 'id'),
             $this->link('work_languages', 'زبان آثار', 'Work languages', 'زبان یا زبان‌های هر اثر.', 'language_work',
