@@ -19681,3 +19681,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`place()`:** بازه پیش‌تر `viewer ?? text` بود، پس صفحه‌های ج ۲ (و ص ۶۶۹–۷۲۸ اهل البیت) جا نمی‌گرفت. اکنون صفحه‌ای پذیرفته است که در بازۀ برگه‌ها یا متن باشد. برای منبعی که هیچ‌کدام را ندارد، رفتار مانند پیش است.
 - **داده:** پشتیبان در `../fahares-sources/backups/step13/step14_780_tazkira_before.json`. اجرا با `prod-run`: `metadata = {"config":"tazkira"}`، و `facsimile_code` جلد ۲ (۱۰۰۰۱۶۱) برابر `null`. «Every reviewed correction still holds». روی رونوشت: `viewer()` برای ۳۳ از ۳۳ مدخل ج ۱ و ۰ از ۵۸ مدخل ج ۲ برگه داد، و `pageTextUrl` هر ۹۱ مدخل را نگه داشت.
 - **وارسی:** `api/page-images/tazkira/1` بازۀ ۱ تا ۷۶۵ را برگرداند. پاسخ `storage/catalogs/tazkira/v01/p0303.webp` ۲۰۰ بود. مالک پرونده‌ها مانند دیگر کاتالوگ‌ها `1000:978` است.
+
+### گام ۱۴.۷۸۵: ادغام کتابخانۀ ۱۰۲۱ در ۳
+- **دستور:** `scripts/dev/prod-run contrib-prose -- "printf … > /tmp/m14785.json && php artisan catalogs:merge-duplicates --data=/tmp/m14785.json"`، با داده `{"libraries":[{"target":"thran-danshgah-3","sources":[{"slug":"thran-danshgah-thra-1022"}]}]}`.
+- **خروجی:** «Before: 540 libraries, 477 volumes» و «After: 539 libraries»؛ `fahares:reviewed-drift`: «Every reviewed correction still holds.»
+- **پس از اجرا:** نسخۀ ۲۲۷۷۴۰ `library_id=3` و `collection_id=5213` دارد و `copies_count` مجموعه ۶۱ است. مجموعۀ خالی ۳۲۶۵۲ حذف شد. `manuscripts_count` کتابخانۀ ۳ به ۳۰٬۴۶۱ رسید و `/fa/libraries/1021` با ۳۰۱ به کتابخانۀ ۳ می‌رود. پیشنهاد تأییدشدۀ ۵۲۳ (نام کامل، از مریم نامدار) روی شناسۀ ۱۰۲۱ مانده و از راه `entity_redirects` به ۳ می‌رسد.
