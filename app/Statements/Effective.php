@@ -17,7 +17,9 @@ use Illuminate\Support\Facades\DB;
  *   - Otherwise what the first of the record's sources says: `source`. The sources stand in the order of the record's
  *     page (RecordSources): by the rank of the source, so a library's own catalogue, written by one who saw the copy,
  *     comes before Fankha and Dena, compiled from the others; and a page seen before one known from a citation. The
- *     entry the record was made from stands above no other (the user's decision, 29 Azar 1405). One source's saying
+ *     entry the record was made from stands above no other (the user's decision, 29 Azar 1405). An entry tied to
+ *     the record by an automatic match that no reviewer has confirmed comes after all the others: what it says is
+ *     no surer than that it is about this record. One of a link that was rejected says nothing here. One source's saying
  *     is taken whole: its two scribes, not one of its and one of another's. A user's attestation is never in effect
  *     before a reviewer decides.
  *
@@ -37,6 +39,9 @@ final class Effective
     {
         $attestations = Attestation::query()->whereIn('statement_id', $statements->pluck('id'))->whereNull('retracted_at')
             ->where('stance', '!=', Attestation::STANCE_DENIES)->orderBy('id')->get();
+        $rejected = SourceEntry::query()->whereIn('id', $attestations->pluck('source_entry_id')->filter()->unique())
+            ->where('status', SourceEntry::STATUS_REJECTED)->pluck('id')->flip();
+        $attestations = $attestations->reject(fn (Attestation $a) => isset($rejected[$a->source_entry_id]))->values();
         $ranks = self::ranks($attestations);
         $attestations = $attestations->sortBy(fn (Attestation $a) => $ranks[$a->id])->values();
         $order = DB::table('attestation_qualifiers')->whereIn('attestation_id', $attestations->pluck('id'))
@@ -81,6 +86,7 @@ final class Effective
             $ranks[$a->id] = [
                 $a->kind !== Attestation::KIND_SOURCE,
                 $entry === null,
+                $entry?->origin === SourceEntry::ORIGIN_MATCH && $entry->status !== SourceEntry::STATUS_VERIFIED,
                 $entry?->source?->rank ?? Source::KIND_RANKS[Source::KIND_OTHER],
                 $entry?->origin === SourceEntry::ORIGIN_FANKHA_CITATION,
                 $entry?->id ?? 0,

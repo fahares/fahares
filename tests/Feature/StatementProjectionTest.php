@@ -98,6 +98,24 @@ class StatementProjectionTest extends TestCase
         $this->assertSame([['بکر', Effective::SOURCE, 0]], $this->effect($copy));
     }
 
+    public function test_a_catalogue_tied_by_an_unconfirmed_match_comes_after_fankha_until_the_link_is_confirmed(): void
+    {
+        $copy = $this->copy();
+        $this->says($this->entry($copy, primary: true), 'بکر');
+        $matched = $this->entry($copy);
+        $matched->update(['origin' => SourceEntry::ORIGIN_MATCH, 'status' => SourceEntry::STATUS_UNVERIFIED]);
+        $this->says($matched, 'زید');
+
+        $this->assertSame([['بکر', Effective::SOURCE, 0], ['زید', null, 0]], $this->effect($copy));
+
+        $matched->update(['status' => SourceEntry::STATUS_VERIFIED]);
+        $this->assertSame([['زید', Effective::SOURCE, 0], ['بکر', null, 0]], $this->effect($copy));
+
+        // a link a reviewer rejected says nothing of this copy
+        $matched->update(['status' => SourceEntry::STATUS_REJECTED]);
+        $this->assertSame([['بکر', Effective::SOURCE, 0], ['زید', null, 0]], $this->effect($copy));
+    }
+
     public function test_what_a_reviewer_accepted_is_in_effect_and_nothing_else(): void
     {
         $copy = $this->copy();
