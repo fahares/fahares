@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Statements;
+
+use App\Models\Attestation;
+use App\Models\Source;
+use App\Models\SourceEntry;
+use App\Models\Statement;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * The statements of one entity and property that are in effect: what its page and its columns show (backlog item 206,
+ * step 14.796; docs/plans/statement-model.md, section 6).
+ *
+ *   - What a reviewer accepted, if anything was: `judged`.
+ *   - Otherwise what the first of the record's sources says: `source`. The first is the entry the record was made
+ *     from, then the others in the order of the record's page (RecordSources: the rank of the source, a page seen
+ *     before one known from a citation). One source's saying is taken whole: its two scribes, not one of its and one
+ *     of another's. A user's attestation is never in effect before a reviewer decides.
+ *
+ * A value in effect without a decision may change when a source is added; a decided one does not.
+ */
+final class Effective
+{
+    public const JUDGED = 'judged';
+
+    public const SOURCE = 'source';
+
+    /**
+     * @param  Collection<int, Statement>  $statements  of one entity and one property, with their status
+     * @return list<array{statement: Statement, attestation: ?Attestation, basis: string}> in the order they are shown
+     */
+    public static function among(Collection $statements): array
+    {
+        $attestations = Attestation::query()->whereIn('statement_id', $statements->pluck('id'))->whereNull('retracted_at')
+            ->where('stance', '!=', Attestation::STANCE_DENIES)->orderBy('id')->get();
+        $ranks = self::ranks($attestations);
+        $attestations = $attestations->sortBy(fn (Attestation $a) => $ranks[$a->id])->values();
+        $order = DB::table('attestation_qualifiers')->whereIn('attestation_id', $attestations->pluck('id'))
+            ->where('qualifier', 'order')->pluck('value_number', 'attestation_id');
+
+        $accepted = $statements->where('status', Statement::STATUS_ACCEPTED);
+        if ($accepted->isNotEmpty()) {
+            $chosen = $accepted->map(fn (Statement $s) => ['statement' => $s, 'basis' => self::JUDGED,
+                'attestation' => $attestations->firstWhere('statement_id', $s->id)]);
+        } else {
+            $candidates = $statements->where('status', Statement::STATUS_CANDIDATE)->keyBy('id');
+            $said = $attestations->filter(fn (Attestation $a) => $a->kind === Attestation::KIND_SOURCE && $candidates->has($a->statement_id));
+            $first = $said->first();
+            // every attestation of the first source: of its entry, or that one attestation where it has no entry
+            $chosen = $said->filter(fn (Attestation $a) => $first->source_entry_id ? $a->source_entry_id === $first->source_entry_id : $a->id === $first->id)
+                ->unique('statement_id')
+                ->map(fn (Attestation $a) => ['statement' => $candidates[$a->statement_id], 'basis' => self::SOURCE, 'attestation' => $a]);
+        }
+
+        return $chosen->sortBy(fn (array $row) => [
+            // «none» after the names, the preferred one first, then the order its source gave
+            $row['statement']->value_key === ValueKey::ABSENT,
+            ! $row['statement']->preferred,
+            (float) ($order[$row['attestation']?->id] ?? PHP_INT_MAX),
+            $row['attestation']?->id ?? PHP_INT_MAX,
+            $row['statement']->id,
+        ])->values()->all();
+    }
+
+    /**
+     * @param  Collection<int, Attestation>  $attestations
+     * @return array<int, list<int|bool>> a sort key by attestation id: sources before the rest, in the order of their entries
+     */
+    private static function ranks(Collection $attestations): array
+    {
+        $entries = SourceEntry::query()->with('source')->whereIn('id', $attestations->pluck('source_entry_id')->filter()->unique())
+            ->get()->keyBy('id');
+
+        $ranks = [];
+        foreach ($attestations as $a) {
+            $entry = $entries[$a->source_entry_id] ?? null;
+            $ranks[$a->id] = [
+                $a->kind !== Attestation::KIND_SOURCE,
+                $entry === null,
+                ! $entry?->is_primary,
+                $entry?->source?->rank ?? Source::KIND_RANKS[Source::KIND_OTHER],
+                $entry?->origin === SourceEntry::ORIGIN_FANKHA_CITATION,
+                $entry?->id ?? 0,
+                $a->id,
+            ];
+        }
+
+        return $ranks;
+    }
+}

@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Statements;
+
+use App\Models\Entity;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * The scribe of a copy in today's tables (step 14.796): `manuscripts.is_bika`, `scribe_id`, `scribe_name`,
+ * `scribe_certainty`, `scribe_hedge_raw`, and the `manuscript_people` rows with the role «scribe».
+ *
+ * `manuscripts.has_other_scribes` is not here: phase 0 found it is not «more than one scribe» (72 rows against 532),
+ * and what it does mean is still open (docs/plans/statement-model-phase0.md, 3.4).
+ */
+final class ScribeProjection implements Projection
+{
+    public function property(): string
+    {
+        return 'scribe';
+    }
+
+    public function compute(Entity $entity, array $effective): array
+    {
+        $people = [];
+        $absent = false;
+        $wording = null;
+        foreach ($effective as $row) {
+            if ($row['statement']->value_key === ValueKey::ABSENT) {
+                $absent = true;
+
+                continue;
+            }
+            $wording ??= $row['attestation']?->raw_text;
+            $people[] = [
+                'person_id' => $row['statement']->value_entity_id ? $this->personId($row['statement']->value_entity_id) : null,
+                // the wording of the source in effect, not of whichever attestation came first
+                'name' => $row['attestation']?->value_text ?? $row['statement']->value_text,
+                'certainty' => $row['attestation']?->certainty,
+                'hedge_raw' => $row['attestation']?->hedge_raw,
+            ];
+        }
+
+        // today's child table holds the scribes that are people, and every scribe of a copy that has more than one; a
+        // single bare name is only in the record's wording
+        $rows = count($people) > 1 ? $people : array_values(array_filter($people, fn (array $p) => $p['person_id'] !== null));
+
+        return [
+            'is_bika' => $absent && $people === [],
+            'scribe_id' => $people[0]['person_id'] ?? null,
+            // the record's column holds the source's whole wording («الف و ب» for two scribes), and nothing where the
+            // source's wording was not kept and the scribe is a person
+            'scribe_name' => $wording ?? (($people[0]['person_id'] ?? null) === null ? $people[0]['name'] ?? null : null),
+            'scribe_certainty' => $people[0]['certainty'] ?? null,
+            'scribe_hedge_raw' => $people[0]['hedge_raw'] ?? null,
+            // a row holds a name of its own only where it has no person
+            'manuscript_people' => array_map(fn (array $p) => ['person_id' => $p['person_id'],
+                'name' => $p['person_id'] === null ? $p['name'] : null, 'certainty' => $p['certainty'], 'hedge_raw' => $p['hedge_raw']], $rows),
+        ];
+    }
+
+    public function current(Entity $entity): array
+    {
+        $copy = DB::table('manuscripts')->where('id', $entity->record_id)
+            ->first(['is_bika', 'scribe_id', 'scribe_name', 'scribe_certainty', 'scribe_hedge_raw']);
+        $people = DB::table('manuscript_people')->where('manuscript_id', $entity->record_id)->where('role', 'scribe')
+            ->orderBy('position')->orderBy('id')->get(['person_id', 'name', 'certainty', 'hedge_raw']);
+
+        $people = $people->map(fn ($p) => ['person_id' => $p->person_id, 'name' => $p->person_id === null ? self::blank($p->name) : null,
+            'certainty' => self::blank($p->certainty), 'hedge_raw' => self::blank($p->hedge_raw)])->all();
+        // the first scribe's row is kept by the record's own columns (Manuscript::saved): the doubt and its word are
+        // on the record.
+        if ($people !== [] && $people[0]['person_id'] === $copy?->scribe_id) {
+            $people[0]['certainty'] ??= self::blank($copy?->scribe_certainty);
+            $people[0]['hedge_raw'] ??= self::blank($copy?->scribe_hedge_raw);
+        }
+
+        return [
+            'is_bika' => (bool) $copy?->is_bika,
+            'scribe_id' => $copy?->scribe_id,
+            'scribe_name' => self::blank($copy?->scribe_name),
+            'scribe_certainty' => self::blank($copy?->scribe_certainty),
+            'scribe_hedge_raw' => self::blank($copy?->scribe_hedge_raw),
+            'manuscript_people' => $people,
+        ];
+    }
+
+    private function personId(int $entityId): ?int
+    {
+        return Entity::query()->whereKey($entityId)->where('type', Entity::PERSON)->value('record_id');
+    }
+
+    private static function blank(?string $value): ?string
+    {
+        return $value === '' ? null : $value;
+    }
+}

@@ -263,7 +263,7 @@ final class Rebuild
         }
     }
 
-    /** What each statement of the entity is, by the last decision in force on it. */
+    /** What each statement of the entity is, by the last decision in force on it, and which are in effect. */
     private function statuses(Entity $entity): void
     {
         $statements = Statement::query()->where('subject_entity_id', $entity->id)->get();
@@ -283,10 +283,20 @@ final class Rebuild
                     default => null,
                 };
             }
-            $statement->fill(['status' => $status, 'preferred' => $preferred && $status === Statement::STATUS_ACCEPTED,
-                'basis' => $status === Statement::STATUS_CANDIDATE ? null : 'judged']);
-            if ($statement->isDirty()) {
-                $statement->save();
+            $statement->fill(['status' => $status, 'preferred' => $preferred && $status === Statement::STATUS_ACCEPTED]);
+        }
+
+        // which of them are in effect, and in what order
+        foreach ($statements->groupBy('property_id') as $ofProperty) {
+            $effective = [];
+            foreach (Effective::among($ofProperty) as $position => $row) {
+                $effective[$row['statement']->id] = ['basis' => $row['basis'], 'position' => $position];
+            }
+            foreach ($ofProperty as $statement) {
+                $statement->fill($effective[$statement->id] ?? ['basis' => null, 'position' => 0]);
+                if ($statement->isDirty()) {
+                    $statement->save();
+                }
             }
         }
     }
