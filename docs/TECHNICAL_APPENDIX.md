@@ -19666,10 +19666,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
 
 ### گام ۱۴.۷۷۹: `manuscript_scribes` و `work_authors` دادۀ باز از `manuscript_people` و `work_people`
-### گام ۱۴.۷۸۱: `Contributions::relationLogs`
-- **`relationLogs($suggestions)`:** شناسه‌های رکورد پیشنهادهای `kind=relation` گردآوری می‌شوند: `suggestable_id` و هر مقدار عددی در `resolution` و `payload` (اثر مقصد انتقال، رکورد ماندۀ ادغام). سپس `auditLogs($ids, $records)` شرط `whereIn('auditable_id', …)` را پیش از `JSON_VALUE(new_values, '$.suggestion_id') IN (…)` می‌گذارد. `summarize()` از آن استفاده می‌کند.
-- **`snapshotLabel`:** اگر کلید `attributes` در تصویر باشد، آن را می‌خواند (تصویر `RecordMerger` از اثر).
-- **سنجش روی `fahares_prod`:** همۀ ۲۴۸ پیشنهاد رابطه: روش قدیم ۱۸۸ لاگ در ۱۹٫۲۲ ثانیه، روش تازه همان ۱۸۸ لاگ (هیچ‌کدام جا نماند) در ۰٫۴۸ ثانیه.
+
 ### گام ۱۴.۷۷۹: `manuscript_scribes` دادۀ باز از `manuscript_people`
 - **`Tables::link(..., where: [...])`:** آرایۀ شرط به `DB::table($table)->select($select)->where($where)` می‌رود. آرایۀ خالی شرطی نمی‌افزاید.
 - **ستون‌ها:** `manuscript_id, person_id, name, position, note, certainty, hedge_raw`. کلید `id` جدول زنده است (همه بالای `ContributorRelations::LEGACY_ID_OFFSET`، ۱۰٬۰۰۰٬۰۰۰)، ولی منتشر نمی‌شود.
@@ -19677,12 +19674,19 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ماندۀ همسان:** `work_authors` دادۀ باز هم هنوز از جدول کهنۀ `work_author` خوانده می‌شود.
 
 - **`work_authors`:** از `work_people` با `where: ['role' => WorkPerson::AUTHOR]` و ستون‌های `work_id, person_id, name, position, note, certainty, hedge_raw`. همان پرس‌وجوی مقایسه با `work_id`: ۴۴٬۵۱۹ یکسان، ۳۴ ناهمسان، ۳٬۷۲۶ فقط در زنده، ۴۱ فقط در کهنه. هیچ ردیف پدیدآور `source_entry_id` ندارد، پس این ستون نیامد.
+
 ### گام ۱۴.۷۸۰: برگه‌های ج ۱ `tazkira`
 - **تصویرها:** `extract_edition_pages.py ../fahares-sources/tazkira/archive-v01.pdf --code tazkira --volume 1 --offset 18 --first 1 --last 765 --width 1360` (JBIG2 یک‌بیتی، عرض رایج ۱۳۶۰). ۷۶۵ پرونده، ۸۵ مگابایت. ساخت نخست با `--offset 17` (عدد مورد ۲۰۹) برگۀ ۱۰۰ را «۹۹» نشان داد. شمارۀ چاپی ص ۵، ۲۵۰، ۶۰۰ و ۷۶۵ با فاصلۀ ۱۸ درست است.
 - **پیکربندی:** `viewer` با `last_pages [1 => 765]` کنار `text` (همانند `ahl-al-bayt`). `pageLink` اول بازۀ برگه‌ها را می‌خواند و بیرون از آن به `text` می‌رسد.
 - **`place()`:** بازه پیش‌تر `viewer ?? text` بود، پس صفحه‌های ج ۲ (و ص ۶۶۹–۷۲۸ اهل البیت) جا نمی‌گرفت. اکنون صفحه‌ای پذیرفته است که در بازۀ برگه‌ها یا متن باشد. برای منبعی که هیچ‌کدام را ندارد، رفتار مانند پیش است.
 - **داده:** پشتیبان در `../fahares-sources/backups/step13/step14_780_tazkira_before.json`. اجرا با `prod-run`: `metadata = {"config":"tazkira"}`، و `facsimile_code` جلد ۲ (۱۰۰۰۱۶۱) برابر `null`. «Every reviewed correction still holds». روی رونوشت: `viewer()` برای ۳۳ از ۳۳ مدخل ج ۱ و ۰ از ۵۸ مدخل ج ۲ برگه داد، و `pageTextUrl` هر ۹۱ مدخل را نگه داشت.
 - **وارسی:** `api/page-images/tazkira/1` بازۀ ۱ تا ۷۶۵ را برگرداند. پاسخ `storage/catalogs/tazkira/v01/p0303.webp` ۲۰۰ بود. مالک پرونده‌ها مانند دیگر کاتالوگ‌ها `1000:978` است.
+
+### گام ۱۴.۷۸۱: `Contributions::relationLogs`
+- **`relationLogs($suggestions)`:** شناسه‌های رکورد پیشنهادهای `kind=relation` گردآوری می‌شوند: `suggestable_id` و هر مقدار عددی در `resolution` و `payload` (اثر مقصد انتقال، رکورد ماندۀ ادغام). سپس `auditLogs($ids, $records)` شرط `whereIn('auditable_id', …)` را پیش از `JSON_VALUE(new_values, '$.suggestion_id') IN (…)` می‌گذارد. `summarize()` از آن استفاده می‌کند.
+- **`snapshotLabel`:** اگر کلید `attributes` در تصویر باشد، آن را می‌خواند (تصویر `RecordMerger` از اثر).
+- **سنجش روی `fahares_prod`:** همۀ ۲۴۸ پیشنهاد رابطه: روش قدیم ۱۸۸ لاگ در ۱۹٫۲۲ ثانیه، روش تازه همان ۱۸۸ لاگ (هیچ‌کدام جا نماند) در ۰٫۴۸ ثانیه.
+
 ### گام ۱۴.۷۸۲: مقایسۀ تاشدۀ مقدار در `NoteTriage::suggest`
 
 - مقدار پیشنهادی با `TextAnchor::fold` (رقم لاتین، بی فاصله و نشانه) با مقدار کنونی و با پیشنهادهای در صف همان رکورد و فیلد مقایسه می‌شود. پیش از این، مقایسه حرف به حرف بود.
