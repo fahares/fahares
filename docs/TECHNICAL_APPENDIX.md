@@ -19665,3 +19665,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ownNameIn`:** «» و * هم جداکنندۀ واژه‌اند («الباجوري «ابراهيم»»).
 - **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
 
+### گام ۱۴.۷۸۱: `Contributions::relationLogs`
+- **`relationLogs($suggestions)`:** شناسه‌های رکورد پیشنهادهای `kind=relation` گردآوری می‌شوند: `suggestable_id` و هر مقدار عددی در `resolution` و `payload` (اثر مقصد انتقال، رکورد ماندۀ ادغام). سپس `auditLogs($ids, $records)` شرط `whereIn('auditable_id', …)` را پیش از `JSON_VALUE(new_values, '$.suggestion_id') IN (…)` می‌گذارد. `summarize()` از آن استفاده می‌کند.
+- **`snapshotLabel`:** اگر کلید `attributes` در تصویر باشد، آن را می‌خواند (تصویر `RecordMerger` از اثر).
+- **سنجش روی `fahares_prod`:** همۀ ۲۴۸ پیشنهاد رابطه: روش قدیم ۱۸۸ لاگ در ۱۹٫۲۲ ثانیه، روش تازه همان ۱۸۸ لاگ (هیچ‌کدام جا نماند) در ۰٫۴۸ ثانیه.
