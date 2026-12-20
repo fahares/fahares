@@ -19698,3 +19698,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **خروجی:** «Before: 540 libraries, 477 volumes» و «After: 539 libraries»؛ `fahares:reviewed-drift`: «Every reviewed correction still holds.»
 - **پس از اجرا:** نسخۀ ۲۲۷۷۴۰ `library_id=3` و `collection_id=5213` دارد و `copies_count` مجموعه ۶۱ است. مجموعۀ خالی ۳۲۶۵۲ حذف شد. `manuscripts_count` کتابخانۀ ۳ به ۳۰٬۴۶۱ رسید و `/fa/libraries/1021` با ۳۰۱ به کتابخانۀ ۳ می‌رود. پیشنهاد تأییدشدۀ ۵۲۳ (نام کامل، از مریم نامدار) روی شناسۀ ۱۰۲۱ مانده و از راه `entity_redirects` به ۳ می‌رسد.
 - **نام غلط:** `LibraryMerger` نام «دانشگاه تهرا» را به `aliases` کتابخانۀ ۳ افزوده بود. به خواست کاربر با یک اجرای جدای tinker از راه `prod-run` حذف شد و لاگ `update` (با `old_values.aliases`) برایش ثبت شد. اکنون `aliases` = «دانشگاه تهران»، «کتابخانه دانشگاه تهران».
+
+### گام ۱۴.۷۸۷: برگه‌های `sarkis`
+- **اسکن:** archive.org `SAR1928ARAR` (مطبعة سركيس، مصر ۱۹۲۸)، دو PDF با ۵۸۴ و ۶۲۰ برگ، در `../fahares-sources/sarkis/archive-v0N.pdf`. hOCR، scandata و page_numbers.json هم آنجاست.
+- **شمارش برگ:** نمایشگر و jp2های archive.org برگ را از ۰ می‌شمارند و PDF از ۱. پروندۀ jp2 `_0100` برابر برگ ۱۰۱ PDF است. `page_numbers.json` این اسکن ستون‌ها را درست نمی‌شناسد و به کار نیامد.
+- **نقشه (`v0N.map.json`، ستون ← `LEAF:r|l`):**
+  - ج ۱: برگ = ⌈ستون / ۲⌉ + ۸.
+  - ج ۲: برگ = ⌊(ستون − ۱۱۴۵) / ۲⌋ + ۳. برای ۱۸۴۹ تا ۱۹۷۴ یکی بیشتر، چون برگ ۳۵۵ تکرار برگ ۳۵۴ است.
+  - ستون فرد راست است و زوج چپ. ۱۹۷۵ و ۱۹۷۶ در چاپ نیست: برگ ۴۱۹ ستون‌های ۱۹۷۷ و ۱۹۷۸ است، و بند ۶۱ «قسم المجاميع» از پایان ۱۹۷۴ در آغاز ۱۹۷۷ ادامه دارد.
+- **ساخت:** `extract_edition_pages.py --map … --width 1000 --mupdf --keep-foot` (بی `--keep-foot`، `bottom_trim` پایان ستون ۱۸۵ را برید). ۲۰۲۲ پرونده، ۱۵۸ مگابایت.
+- **وارسی:**
+  - سرصفحۀ نزدیک به بیست ستون در سراسر دو جلد با چشم خوانده شد.
+  - `match.py` واژه‌های hOCR هر نیمه‌برگ را با متن همۀ ستون‌های سایت سنجید (پذیرش: هم‌پوشانی ≥ ۰٫۲۵ و فاصله ≥ ۰٫۱ از دومی). ج ۱: ۱۰۶۶ هم‌سو و یک ناهمسو (ستون ۸۷۲ که سرصفحه‌اش درست است). ج ۲: ۸۴۸ هم‌سو و سه ناهمسو (دو نیمۀ برگ تکراری ۳۵۵، و «۱۹۷۵» نور).
+- **پیکربندی:** `viewer` با همان بازه‌ها و `runs` متن، و `missing [2 => [1975, 1976]]`. `api/page-images/sarkis/2` بخش‌های `[[1145,1974],[1977,2024]]` را می‌دهد.
+- **داده:** پشتیبان در `../fahares-sources/backups/step13/step14_787_sarkis_before.json`. اجرا با `prod-run`:
+  - `metadata = {"config":"sarkis"}`.
+  - `source_pages` ۱۱۳۷۰۴: صفحۀ ۱۹۷۵ به ۱۹۷۷.
+  - ۱۱ بند `source_items` (۲۱۱۸۱۱–۲۱۱۸۲۱): `page_start`/`page_end` ۱۹۷۵ به ۱۹۷۷ و `item_key` «1975#n» به «1977#n»، با Eloquent تا نمایۀ جستجو هم به‌روز شود.
+  - هیچ مدخل، `source_item_refs`، تصحیح، یادداشت یا نشانکی به آن‌ها اشاره نمی‌کرد.
+  - «Every reviewed correction still holds».
+- **روی رونوشت:** `viewer()` برای ۱۰۳۸ از ۱۰۳۸ مدخل برگه داد و `pageTextUrl` برای ۱۰۳۷ (مانند پیش).
