@@ -14033,6 +14033,7 @@ PHP 8.3 و Laravel 13، پایگاه داده‌ی MariaDB، موتور جستج
   - ۳۰ نمونه خوانده شد و نادرستی در آن‌ها دیده نشد.
 - **آزمون:** یک آزمون تازه در `LinkPageRefsTest`. migration ندارد.
 - **پس از استقرار:** `php artisan sources:tie-items-by-title sarkis --under-author`.
+- **اجرا در production (۲۹ آذر ۱۴۰۵، به خواست کاربر):** پیش از اجرا سرکیس گرۀ `title_author_tie` نداشت (`step14_777_before.json.gz` در `fahares-sources/backups/step13/`). «88 of 14118 entries … 72 tied, 16 kept»، همان شمار رونوشت. `reviewed-drift` پاک بود.
 
 #### گام ۱۴.۷۷۸ — دادۀ منابع در صفحۀ عربی: گردآورنده، ناشر، برچسب چاپ، توضیح و عنوان جلدها (مورد ۱۳۸، ۲۹ آذر ۱۴۰۵)
 
