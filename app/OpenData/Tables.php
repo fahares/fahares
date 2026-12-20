@@ -4,6 +4,7 @@ namespace App\OpenData;
 
 use App\Models\Claim;
 use App\Models\Manuscript;
+use App\Models\ManuscriptPerson;
 use App\Models\Person;
 use App\Models\SourceEntry;
 use App\Models\Work;
@@ -63,8 +64,10 @@ final class Tables
             $this->collections(),
             $this->link('collection_readings', 'رساله‌های مجموعه‌ها', 'Collection readings', 'نسخه‌های هر مجموعه و ترتیبشان.', 'collection_readings',
                 [['collection_id', 'integer', 'مجموعه'], ['manuscript_id', 'integer', 'نسخه'], ['kind', 'string', 'گونه'], ['ref', 'string', 'جای در مجموعه']], 'id'),
-            $this->link('manuscript_scribes', 'کاتبان نسخه‌ها', 'Manuscript scribes', 'کاتب یا کاتبان هر نسخه.', 'manuscript_scribe',
-                [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت']], 'id'),
+            // the live scribes, role scribe of manuscript_people (step 13.151); manuscript_scribe is the frozen table of before it (step 14.779)
+            $this->link('manuscript_scribes', 'کاتبان نسخه‌ها', 'Manuscript scribes', 'کاتب یا کاتبان هر نسخه، با قطعیت نسبت هر کاتب.', 'manuscript_people',
+                [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['position', 'integer', 'ترتیب'], ['note', 'string', 'یادداشت'],
+                    ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید']], 'id', where: ['role' => ManuscriptPerson::SCRIBE]),
             $this->link('manuscript_people', 'اشخاص دیگر نسخه‌ها', 'Manuscript people', 'اشخاص دیگر هر نسخه به نقششان: مالک، واقف، مصحح و مانند آن.', 'manuscript_people',
                 [['manuscript_id', 'integer', 'نسخه'], ['person_id', 'integer', 'شخص'], ['name', 'string', 'نام چنان‌که در فهرست آمده'], ['role', 'string', 'نقش'], ['label_raw', 'string', 'عبارت فهرست'], ['certainty', 'string', 'قطعیت'], ['hedge_raw', 'string', 'واژۀ تردید'], ['note', 'string', 'یادداشت'], ['position', 'integer', 'ترتیب']], 'id'),
             $this->link('manuscript_scripts', 'خط نسخه‌ها', 'Manuscript scripts', 'خط یا خط‌های هر نسخه.', 'manuscript_script',
@@ -482,12 +485,12 @@ final class Tables
      * pages ordered by `order`.
      */
     private function link(string $name, string $title, string $titleEn, string $description, string $table, array $columns, ?string $key,
-        array $order = [], ?array $select = null, ?\Closure $row = null): array
+        array $order = [], ?array $select = null, ?\Closure $row = null, array $where = []): array
     {
         $select ??= [...array_column($columns, 0), ...($key && ! in_array($key, array_column($columns, 0), true) ? [$key] : [])];
 
         return ['name' => $name, 'title' => $title, 'title_en' => $titleEn, 'description' => $description,
-            'query' => fn () => DB::table($table)->select($select), 'key' => $key, 'order' => $order, 'columns' => $columns, 'row' => $row];
+            'query' => fn () => DB::table($table)->select($select)->where($where), 'key' => $key, 'order' => $order, 'columns' => $columns, 'row' => $row];
     }
 
     /** The published word for a kind of record, from a model's class or a word another table uses. */

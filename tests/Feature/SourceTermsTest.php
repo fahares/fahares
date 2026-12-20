@@ -97,10 +97,29 @@ class SourceTermsTest extends TestCase
         $this->assertSame('الأولى', $bare->shown_edition_label);
     }
 
+    public function test_a_part_of_a_volume_and_the_year_of_a_printing_are_shown_in_the_pages_language(): void
+    {
+        $part = new \App\Models\CatalogVolumePart(['title' => 'کتابخانه مجتبی مینوی']);
+        $unknown = new \App\Models\CatalogVolumePart(['title' => 'کتابخانه‌ای ناشناخته']);
+
+        $this->assertSame('کتابخانه مجتبی مینوی', $part->shown_title);
+        $this->assertSame('۱۴۰۳ ق', SourceTerms::year('۱۴۰۳ ق'));
+
+        app()->setLocale('ar');
+        $this->assertSame('مكتبة مجتبى مينوي', $part->shown_title);
+        $this->assertSame('کتابخانه‌ای ناشناخته', $unknown->shown_title);
+        $this->assertSame('۱۴۰۳ هـ', SourceTerms::year('۱۴۰۳ ق'));
+        $this->assertSame('1354-1375 هـ', SourceTerms::year('1354-1375 ق'));
+        $this->assertSame('خريف ۱۳۸۸', SourceTerms::year('پاییز ۱۳۸۸'));
+        $this->assertSame('د.ت', SourceTerms::year('بی‌تا'));
+        $this->assertSame('۱۹۸۲ م', SourceTerms::year('۱۹۸۲ م'));
+        $this->assertSame('۱۳۹۰', SourceTerms::year('۱۳۹۰'));
+    }
+
     public function test_the_terms_file_has_no_empty_value(): void
     {
         $terms = require lang_path('ar/source-terms.php');
-        $this->assertSame(['compiler', 'publisher', 'edition_label', 'volume', 'volume_head'], array_keys($terms));
+        $this->assertSame(['compiler', 'publisher', 'edition_label', 'volume', 'volume_head', 'part'], array_keys($terms));
         foreach ($terms as $group => $rows) {
             foreach ($rows as $persian => $arabic) {
                 $this->assertNotSame('', trim($arabic), "{$group}: «{$persian}» has an Arabic value");

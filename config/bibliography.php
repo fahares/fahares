@@ -701,6 +701,13 @@ return [
             'kind' => 'bibliography',
             'compiler' => 'احمد گلچین معانی',
             'edition_label' => 'چاپ دوم، تهران، ۱۳۶۳ش',
+            // volume 1's scan (step 14.780): archive.org's copy of this printing, leaf = page + 18; volume 2 has text
+            // only, its source_volumes row without a facsimile_code, so its citations open the page text
+            'viewer' => [
+                'catalog' => 'tazkira',
+                'name' => 'تاریخ تذکره‌های فارسی',
+                'last_pages' => [1 => 765],
+            ],
             'text' => [
                 'catalog' => 'tazkira',
                 'name' => 'تاریخ تذکره‌های فارسی',

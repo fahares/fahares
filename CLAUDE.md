@@ -90,7 +90,8 @@ until it is whole.
   the page's language). The Arabic drafts are in `lang/ar/sources.php` by the source's code; one written in the panel
   stands above them. Citations to copy, exports, addresses and comparisons keep `title` and `short_name`.
 - What else a source's page says of the book is shown in the page's language (step 14.778): `$source->shown('compiler')`
-  (also `publisher`, `edition_label`, `description`), `$volume->shown_title` and `$volume->shown_edition_label`. The
+  (also `publisher`, `edition_label`, `description`), `$volume->shown_title`, `$volume->shown_edition_label`,
+  `$part->shown_title` and `SourceTerms::year($year)`. The
   Arabic drafts are in `lang/ar/source-terms.php` by the Persian value; a volume's title is read by rule
   (`App\Support\SourceTerms::volumeTitle`: the book's title, then «المجلد …»), and one the rule cannot read stays whole.
   Citations to copy, exports and the suggestion forms keep the stored value.
