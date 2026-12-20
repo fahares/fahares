@@ -9,6 +9,7 @@ use App\Models\Person;
 use App\Models\Source;
 use App\Models\SourceEntry;
 use App\Models\Work;
+use App\Models\WorkPerson;
 use App\OpenData\Tables;
 use App\Support\SourceVisibility;
 use Illuminate\Support\Facades\DB;
@@ -138,6 +139,25 @@ class OpenDataExportTest extends TestCase
         $this->assertNotContains($owner, $rows->keys()->all());
         $this->assertSame(['probable', 'ظاهراً'], [$rows[$scribe]->certainty, $rows[$scribe]->hedge_raw]);
         $this->assertSame([null, 'نام بی‌شخص', 'یادداشت آزمون'], [$rows[$unlinked]->person_id, $rows[$unlinked]->name, $rows[$unlinked]->note]);
+    }
+
+    /** The authors come from work_people (role author) with their certainty, not from the old work_author (step 14.779). */
+    public function test_the_authors_table_reads_the_live_authors_with_their_certainty(): void
+    {
+        $work = Work::create(['primary_title' => 'اثر آزمون پدیدآوران', 'clean_title' => 'اثر آزمون پدیدآوران', 'slug' => 'od-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $person = Person::create(['name' => 'پدیدآور آزمون', 'normalized_name' => 'پدیدآور آزمون', 'slug' => 'od-' . uniqid()]);
+        $row = fn (array $values) => DB::table('work_people')->insertGetId($values + ['work_id' => $work->id, 'created_at' => now(), 'updated_at' => now()]);
+        $author = $row(['person_id' => $person->id, 'name' => 'پدیدآور آزمون', 'role' => WorkPerson::AUTHOR, 'position' => 0, 'certainty' => 'doubtful', 'hedge_raw' => 'منسوب']);
+        $translator = $row(['person_id' => $person->id, 'name' => 'مترجم آزمون', 'role' => 'translator', 'position' => 0]);
+        DB::table('work_author')->insert(['work_id' => $work->id, 'name' => 'پدیدآور کهنه', 'position' => 0]);
+
+        $table = collect((new Tables)->all())->firstWhere('name', 'work_authors');
+        $this->assertSame(['work_id', 'person_id', 'name', 'position', 'note', 'certainty', 'hedge_raw'], array_column($table['columns'], 0));
+        $rows = ($table['query'])()->where('work_id', $work->id)->get()->keyBy('id');
+
+        $this->assertSame([$author], $rows->keys()->all(), 'only the author rows of work_people; the translator and the old table stay out');
+        $this->assertNotContains($translator, $rows->keys()->all());
+        $this->assertSame(['doubtful', 'منسوب'], [$rows[$author]->certainty, $rows[$author]->hedge_raw]);
     }
 
     public function test_it_refuses_a_folder_that_is_not_empty(): void
