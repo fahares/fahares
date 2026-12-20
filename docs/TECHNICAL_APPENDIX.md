@@ -19692,6 +19692,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - مقدار پیشنهادی با `TextAnchor::fold` (رقم لاتین، بی فاصله و نشانه) با مقدار کنونی و با پیشنهادهای در صف همان رکورد و فیلد مقایسه می‌شود. پیش از این، مقایسه حرف به حرف بود.
 - **سبب:** تعلیق ۳۷ در پروداکشن دو بار خوانده شد و دو پیشنهاد یکسان ساخت (۳۱۶۴ «1393ش، 2 ج» و ۳۱۶۷ «۱۳۹۳ ش، ۲ ج»).
 - **آزمون:** `NoteTriageTest` (خواندن دوبارۀ مقدار با فاصلۀ دیگر، و مقدار کنونی با رقم دیگر).
+
 ### گام ۱۴.۷۸۵: ادغام کتابخانۀ ۱۰۲۱ در ۳
 - **دستور:** `scripts/dev/prod-run contrib-prose -- "printf … > /tmp/m14785.json && php artisan catalogs:merge-duplicates --data=/tmp/m14785.json"`، با داده `{"libraries":[{"target":"thran-danshgah-3","sources":[{"slug":"thran-danshgah-thra-1022"}]}]}`.
 - **خروجی:** «Before: 540 libraries, 477 volumes» و «After: 539 libraries»؛ `fahares:reviewed-drift`: «Every reviewed correction still holds.»
