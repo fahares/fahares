@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\IpUtils;
  * refused (429) on every page for BAN_HOURS by BlockTrappedClients. The ban is a file per address under
  * storage/framework/bot-trap, so the check on each request is one stat of a local file, with no database. Two kinds of
  * address are counted but never banned, since readers share them with others: Cloudflare's (its VPN, WARP, is used
- * by many readers in Iran, WARP_RANGES) and Iran's own.
+ * by many readers in Iran, WARP_RANGES) and Iran's own; and the search engines are never banned.
  */
 final class BotTrap
 {
@@ -30,6 +30,12 @@ final class BotTrap
 
     /** Cloudflare WARP's egress addresses, which many readers share (outside CloudflareClientIp::RANGES) */
     private const WARP_RANGES = ['104.28.0.0/16', '2a09:bac0::/29'];
+
+    /**
+     * Search engines are counted but not banned (step 14.793): a crawler may keep an older robots.txt for a day, and
+     * the search engines must not lose the site for one. The same names as docker/nginx.conf's $search_engine.
+     */
+    public const SEARCH_ENGINES = '/googlebot|bingbot|yandexbot|duckduckbot|google-inspectiontool/i';
 
     /** Countries whose addresses are counted but not banned */
     private const NEVER_BANNED_COUNTRIES = ['IR'];
@@ -48,7 +54,7 @@ final class BotTrap
             return false;
         }
         $country = GeoCountry::of($request);
-        $banned = self::bannable($ip, $country);
+        $banned = self::bannable($ip, $country, (string) $request->userAgent());
         if ($banned) {
             $file = self::file($ip);
             File::ensureDirectoryExists(dirname($file));
@@ -68,9 +74,10 @@ final class BotTrap
         return $banned;
     }
 
-    public static function bannable(string $ip, ?string $country): bool
+    public static function bannable(string $ip, ?string $country, string $agent = ''): bool
     {
-        return ! IpUtils::checkIp($ip, [...CloudflareClientIp::RANGES, ...self::WARP_RANGES])
+        return ! preg_match(self::SEARCH_ENGINES, $agent)
+            && ! IpUtils::checkIp($ip, [...CloudflareClientIp::RANGES, ...self::WARP_RANGES])
             && ! in_array($country, self::NEVER_BANNED_COUNTRIES, true);
     }
 
