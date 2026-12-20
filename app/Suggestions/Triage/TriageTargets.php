@@ -31,36 +31,62 @@ final class TriageTargets
         };
     }
 
-    /** @return list<Work> */
+    /**
+     * The copy's own work stays in the list (step 14.775): when it is the one answer, the note asks for what is already so.
+     *
+     * @return list<Work>
+     */
     private static function works(Model $copy, string $ref, string $title, string $author): array
     {
-        $own = (int) ($copy->work_id ?? 0);
         $ref = self::digits($ref);
         if (preg_match('~/works/(\d+)~u', $ref, $m)) {
-            return Work::whereKey((int) $m[1])->whereKeyNot($own)->get()->all();
+            return Work::whereKey((int) $m[1])->get()->all();
         }
         $t = TextAnchor::fold($title);
+        $words = self::words($title, 4);
+        $authors = self::words($author, 5);
+        // a Fankha page the note names: the works whose entries are on it, matched by a word of the title or the author
+        if (preg_match('/فنخا\D{0,6}(\d+)\D{1,8}?(\d+)/u', $ref, $m)) {
+            $pool = Work::whereIn('id', SourceEntry::where('citable_type', Work::class)->whereHas('source', fn ($q) => $q->where('code', 'fankha'))
+                ->where('volume_number', (int) $m[1])->where('page_start', '<=', (int) $m[2])
+                ->whereRaw('COALESCE(page_end, page_start) >= ?', [(int) $m[2]])->select('citable_id'))->get();
+            $scored = $pool->map(fn (Work $w) => [$w, self::score($w, $t, $words, $authors)])->filter(fn ($x) => $x[1] > 0);
+            $best = $scored->max(fn ($x) => $x[1]);
+
+            return $scored->filter(fn ($x) => $x[1] === $best)->map(fn ($x) => $x[0])->values()->all();
+        }
         if (mb_strlen($t) < 3) {
             return [];
         }
-        // a Fankha page the note names: the works whose entries are on it
-        $pool = preg_match('/فنخا\D{0,6}(\d+)\D{1,8}?(\d+)/u', $ref, $m)
-            ? Work::whereIn('id', SourceEntry::where('citable_type', Work::class)->whereHas('source', fn ($q) => $q->where('code', 'fankha'))
-                ->where('volume_number', (int) $m[1])->where('page_start', '<=', (int) $m[2])
-                ->whereRaw('COALESCE(page_end, page_start) >= ?', [(int) $m[2]])->select('citable_id'))->get()
-            : TextSearch::where(Work::query(), ['primary_title', 'clean_title'], $title)->limit(self::LIMIT)->get();
-        $authors = self::forms($author);
 
-        return $pool->filter(function (Work $w) use ($t, $authors, $own) {
-            if ($w->id === $own) {
-                return false;
-            }
-            $titles = array_map(fn ($x) => TextAnchor::fold($x), array_filter([$w->primary_title, $w->clean_title]));
-            $titled = (bool) array_filter($titles, fn ($x) => $x === $t || (mb_strlen($t) >= 6 && str_contains($x, $t)));
-            $by = TextAnchor::fold($w->author_name);
+        return TextSearch::where(Work::query(), ['primary_title', 'clean_title'], $title)->limit(self::LIMIT)->get()
+            ->filter(fn (Work $w) => self::titled($w, $t) && (! $authors || self::by($w, $authors)))->values()->all();
+    }
 
-            return $titled && (! $authors || (bool) array_filter($authors, fn ($a) => str_contains($by, $a)));
-        })->values()->all();
+    /** On a Fankha page: the title's whole or a word of it, and the author when the note names one (0: not this one). */
+    private static function score(Work $w, string $t, array $words, array $authors): int
+    {
+        if ($authors && ! self::by($w, $authors)) {
+            return 0;
+        }
+        $titles = implode(' ', array_map(fn ($x) => TextAnchor::fold($x), array_filter([$w->primary_title, $w->clean_title])));
+        $title = self::titled($w, $t) ? 2 : (array_filter($words, fn ($x) => str_contains($titles, $x)) ? 1 : 0);
+
+        return $authors ? $title + 1 : $title;
+    }
+
+    private static function titled(Work $w, string $t): bool
+    {
+        $titles = array_map(fn ($x) => TextAnchor::fold($x), array_filter([$w->primary_title, $w->clean_title]));
+
+        return $t !== '' && (bool) array_filter($titles, fn ($x) => $x === $t || (mb_strlen($t) >= 6 && str_contains($x, $t)));
+    }
+
+    private static function by(Work $w, array $authors): bool
+    {
+        $by = TextAnchor::fold($w->author_name);
+
+        return $by !== '' && (bool) array_filter($authors, fn ($a) => str_contains($by, $a));
     }
 
     /** @return list<Manuscript> */
@@ -84,10 +110,13 @@ final class TriageTargets
             })->values()->all();
     }
 
-    /** @return list<string> a name's folded parts of five letters or more */
-    private static function forms(string $name): array
+    /** @return list<string> the folded words of a title or a name, of $min letters or more, but the common ones */
+    private static function words(string $text, int $min): array
     {
-        return array_values(array_filter(array_map(fn ($x) => TextAnchor::fold($x), preg_split('/[،,]|\s+بن\s+/u', $name)), fn ($x) => mb_strlen($x) >= 5));
+        $common = ['رساله', 'رسالة', 'کتاب', 'شرح', 'حاشیه', 'حاشیة', 'محمد', 'احمد', 'الدین'];
+
+        return array_values(array_filter(array_map(fn ($x) => TextAnchor::fold($x), preg_split('/[\s،,]+/u', $text)),
+            fn ($x) => mb_strlen($x) >= $min && ! in_array($x, array_map(fn ($c) => TextAnchor::fold($c), $common), true)));
     }
 
     private static function digits(string $text): string

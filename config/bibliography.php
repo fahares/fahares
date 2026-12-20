@@ -594,6 +594,21 @@ return [
                 'runs' => [[1, 2]],
             ],
         ],
+        // Danishnama-yi adab-i farsi (ed. Hasan Anusha): vol. 1, Central Asia (pp. 1-1042), and vol. 4 part 1, the
+        // Subcontinent (pp. 1-921), from archive.org scans (step 14.765; leaf = page + 14 and + 16). The source was made
+        // from Fankha's table of names, and its other volumes and pages are still read, unlinked («plain»), so their
+        // citations keep their entries.
+        'dabf' => [
+            'label' => 'دانشنامۀ ادب فارسی',
+            'pattern' => 'دانشنامه(?:\x{200C}|\s)?(?:ی|ۀ)? ادب فارسی(?: [اآ]سیای مرکزی)?',
+            'volumes' => 6,
+            'viewer' => [
+                'catalog' => 'dabf',
+                'name' => 'دانشنامۀ ادب فارسی',
+                'last_pages' => [1 => 1042, 4 => 921],
+            ],
+            'plain' => ['first_pages' => [], 'last_pages' => []],
+        ],
         // Fu'ad Sayyid's Fihris al-makhtutat al-musawwara, vol. 1 part 1 (Cairo, Ma'had al-makhtutat; 1-0538): pp. 15-567.
         'musawwara' => [
             'label' => 'فهرس المخطوطات المصورة',

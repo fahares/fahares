@@ -19490,6 +19490,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `SourceFrontPagesTest` (۳ آزمون: ورود، جایگزینی، اجرای آزمایشی و ردِ فایل نادرست؛ متن، برچسب، ورق زدن در دو سو و میان جلدها، تصویر و نبود آن، دکمه‌های صفحۀ منبع؛ ۴۰۴ و جلد بی‌پیش‌صفحه مانند پیش).
 - **تمرین روی `fahares_prod`:** مهاجرت تنها همین فایل و `sources:import-front-pages catalogue-d0b9646d3e36 golpaygani_front.jsonl`: ۳۴ صفحه در جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴ (۱۸، ۱، ۴، ۱، ۴، ۱، ۴، ۱)؛ اجرای دوم همان. در مرورگر: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، ص ۱ ← `front/18`، ص ۵۷۳ ← `2/front/1`، `3/front/1` ← `2/page/1100`.
 - **پروداکشن (پس از انتشار، با اجازۀ کاربر):** پشتیبان، فرستادن `catalogs/golpaygani/v0N/front/` (۳۴ فایل، حدود ۲٫۷ MB) و ورود با `prod-run`.
+- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
 
 ### گام ۱۴.۷۶۰: `notes:triage`، `NoteTriage` و `ClaudeNoteTriager`
 
@@ -19573,6 +19574,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - هر دو بی لایۀ متن‌اند. folio ده صفحۀ ارجاع‌شده خوانده شد: ج ۱ ص ۲۵۵، ۳۵۴، ۴۲۵، ۵۵۰ و ۷۸۱؛ ج ۴ ص ۷۳، ۲۴۲، ۳۲۷، ۷۹۹ و ۹۰۱. ص ۹۰۱ همان مدخل «جوهر آفتابه‌چی» است که فنخا «تذکرة الواقعات» را به آن ارجاع داده.
   - `extract_edition_pages.py --offset 14 --last 1042 --width 787` و `--offset 16 --last 921 --width 752`، ۱۹۴ MB.
   - منبع پیکربندی ندارد. برگه از `source_volumes.facsimile_code` می‌آید (`SourceEntry::viewer`). پس `facsimile_code = dabf`، `page_first`/`page_last` جلدهای ۱ و ۴ نوشته شد و `metadata.images = false` برداشته شد.
+  - سطر کتاب‌شناسی فنخا در صفحۀ اثر پیوند را از `CitationForms::sources` می‌گیرد، و شکل منبع بی‌پیکربندی تنها `plain` است با بازۀ `source_volumes`. پس `bibliography.sources.dabf` با `viewer.last_pages = [1 => 1042, 4 => 921]` و `plain` تهی افزوده شد.
+    - بی `plain` تهی، `page_last = 921` ج ۴ ارجاع‌های پس از آن را از خواندن بیرون می‌برد («1739/4» روی رونوشت دیگر cite نبود)، و `SourceEntrySync` سطرشان را در ویرایش بعدی رکورد پاک می‌کرد.
+    - الگو «[اآ]سیای مرکزی» را هم می‌گیرد، چون `normalize` «آ» را «ا» می‌کند.
+    - آزمون: `BibliographyLinksTest::test_danishnama_citations_open_its_scanned_volumes_and_still_read_the_others`.
   - سنجش روی رونوشت: ۴۱ ارجاع از ۷۲ `viewer()` دارند: همۀ ۲۹ ارجاع ج ۱ و ۱۲ ارجاع ج ۴ تا ص ۹۲۱.
 - **پروداکشن (۲۸ آذر ۱۴۰۵، به اجازۀ کاربر):**
   - **پشتیبان:** پیش از اجرا هیچ صفحۀ متنی برای این جلدها نبود (`backups/step13/step14_765_before.txt`)، پس بازگرداندن یعنی پاک کردن `source_pages` همان جلدها. ردیف‌های `dabf` در `step14_765_dabf_before.json` است.
@@ -19628,7 +19633,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ثابت:** «شهر|نام» دنا ← فهرست «شهر|نام» سایت. در سازنده، کلید `tightKey` که خودش در `libraries` نیست، شناسه‌های همۀ نام‌های سایتش را می‌گیرد.
 - **قاعدۀ سنا:** اکنون برای `تهران|شورا` هم برقرار است، یعنی «سنا…» در `series` به `تهران|مجلسسنا` می‌رود.
 - **سنجش روی رونوشت:** `sources:link-page-refs dena --dry-run`: `no-library` از ۱۴٬۲۰۳ به ۲۷۴ رسید، و پیوندها از ۲۲۵٬۷۴۲ به ۲۳۷٬۳۲۸. روش‌ها: `exact+page` ۱۸۳٬۳۵۴، `exact+title` ۲۵٬۹۱۹، `base+page+title` ۱۷٬۳۴۰، `base+title` ۱۰٬۷۱۵ و `base+title:no-number` ۳۹۷.
-- **پروداکشن (۲۸ آذر ۱۴۰۵، پس از انتشار، با اجازۀ کاربر):** ثبت پیش از اجرا (جدول تهی، جلدهای ۵۱، ۵۶، ۵۷، ۴۵۰–۴۵۴) در `fahares-sources/backups/step13/step14.759-before-source_front_pages.txt`؛ `C=golpaygani send.sh` (۳۴ فایل `front/`)؛ `gzip -c golpaygani_front.jsonl | prod-run --wait golpaygani-front -- …sources:import-front-pages catalogue-d0b9646d3e36 …`: «34 front pages saved in 8 volumes.»، `reviewed-drift` بی‌تغییر، فایل `/tmp` پاک شد. بررسی: `/fa/sources/catalogue-d0b9646d3e36/1/front/5` («مقدمه، ص ۱»)، `1/front/1`، `3/front/2`، `8/front/1` با کد ۲۰۰؛ پیش از `1/page/1` «مقدمه، ص ۱۴»؛ تصویر `golpaygani/v01/front/f05.webp` ۲۰۰؛ هشت دکمۀ «پیش‌صفحه‌ها» در صفحۀ منبع.
 
 ### گام ۱۴.۷۷۳: `no_hedged`، فیلدهای درجه در پیشنهاد، پارسر v2.11.0
 
@@ -19639,4 +19643,25 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **vHMML:** `EnrichCatalogueCopiesCommand::placeLevel()` هنگام نوشتن یا برداشتن `copy_place` درجه را هم می‌نویسد.
 - **پیکره (`fahares-corpus`، شاخۀ `certainty-step14_773`):** `scripts/certainty_words.json` (همان جدول `Certainty::WORDS`) و `scripts/certainty.py` (`level()`، `add_levels()`). `fankha_parser_v2.py` 2.11.0: `HEDGE_LEAD` واژۀ چسبیده به رقم یا «قرن» را می‌گیرد؛ `split_name_hedge()` «؟» و «(؟)» پایان نام کاتب را در نام نگه می‌دارد (در `join_scribe` هم همین)؛ `parse_work` در پایان `add_levels` را اجرا می‌کند (`certainty`، `autograph_certainty`، `by_author_certainty`). `fankha_v2_copy_scribes_export.py` واژه را در `hedge` و `certainty` می‌فرستد، نه در `note`. آزمون: `tests/test_certainty.py` (۴ آزمون). سنجش روی همۀ ۳۴ جلد در برابر 2.10.0 بر همان متن: ۲۸۸ نسخه تغییر کرد، شامل ۱۵۳ تاریخ با واژۀ چسبیده و ۱۳۵ نام کاتب که «؟» در آن ماند. درجه‌ها: تاریخ ۲٬۵۴۵ محتمل و ۱۷۶ مشکوک، کاتب ۳۸۴ و ۴۱، محل ۲۴۰ و ۲۲. کامیت `1273dbd` در شاخۀ `certainty-step14_773` پیکره، که push نشده و در main ادغام نشده است.
 - **آزمون:** `SearchNoHedgedTest` (۳ آزمون) و `CertaintySuggestionTest` (۲ آزمون).
+- **اجرای پروداکشن (۲۸ آذر ۱۴۰۵):** کد در انتشار پیشین رسیده بود. `prod-run certainty-plan -- php artisan scout:sync-index-settings` (هر چهار نمایه)، سپس `php -d memory_limit=1G artisan fahares:reindex-hedged` (۲۳:۱۹ تا ۲۳:۲۴، exit 0): ۱۲٬۲۳۸ نسخه و ۶٬۱۷۰ اثر. `reviewed-drift` بی مورد. سنجش با Meilisearch: کاتب #۲۳۵۶۱ ۲۷ نسخه، با `NOT hedged_scribe_ids` صفر (۲۷ ردیف محتمل یا مشکوک)؛ سدۀ ۱۲ ۳۸٬۵۹۵ و بی تردید ۳۷٬۹۲۴؛ `era_hedged = true` ۴٬۵۲۰ اثر. صفحۀ `/fa/search?type=manuscripts&scribe_id=23561&no_hedged=1` با ۲۰۰ و «نتیجه‌ای» آمد. هیچ پشتیبانی لازم نبود، چون این دستورها دادۀ پایگاه را نمی‌نویسند.
+
+### گام ۱۴.۷۷۵: صفحۀ فنخا در `TriageTargets`، «هم‌اکنون همین است» و خالی کردن فیلد
+
+- **صفحۀ فنخا:** وقتی `target_ref` صفحۀ فنخا را می‌دهد، آثار آن صفحه امتیاز می‌گیرند: برابری یا دربرداشتن کل عنوان ۲، یک واژۀ عنوان (دست‌کم ۴ حرف، بی واژه‌های عامی مانند «رساله» و «شرح») ۱، و اگر پدیدآوری نام برده شده، یک واژۀ نام او (دست‌کم ۵ حرف) شرط است و ۱ می‌افزاید. آثار با بیشترین امتیاز برگردانده می‌شوند. بیرون از صفحۀ فنخا همان قاعدۀ گام ۱۴.۷۶۴ با واژه‌های نام پدیدآور می‌ماند.
+- **`NoteTriage::ALREADY`:** اگر تنها مقصدِ «از اثر دیگر است» اثر کنونی نسخه باشد، یا مقدار پیشنهادی همان مقدار کنونی، یا فیلدی که باید خالی شود از پیش خالی باشد، پیشنهاد با این پیام رد می‌شود. اگر همۀ ردشده‌ها چنین باشند، نتیجۀ تعلیق `none` است، نه `unsure`.
+- **خالی کردن:** مقدار خالی برای فیلدی که `clearable` است پیشنهاد `clear` می‌سازد (`payload.clear`). دستور مدل می‌گوید فقط وقتی تعلیق مقدار کنونی را نادرست و بی‌جا در این رکورد بداند.
+- **سبب:** نخستین خواندن ۲۰ تعلیق در پروداکشن (۲۸ آذر ۱۴۰۵): ۱ پیشنهاد، ۱۲ بی‌اصلاح، ۷ نامطمئن. تعلیق ۲۶ (فنخا ج ۲۵ ص ۳۳۹) مقصد را پیدا نکرد، چون عنوان را مدل «رسالة فی القدر» نوشته بود و نسخه از پیش به همان اثر جرجانی پیوند داشت. پیشنهاد خالی کردن «اطلاعات چاپ» در تعلیق ۷ هم با خطای «متن پیشنهاد را وارد کنید» رد شده بود.
+- **آزمون:** دو آزمون تازه در `NoteTriageTest`.
+
+### گام ۱۴.۷۷۶: `TieItemsByTitleCommand::ownNameIn`، `authorLine` و `authorSpan`
+- **`ownNameIn($person, $line)`:** نخستین واژۀ نام پس از ویرگول («میرزا، سید، ملا، شیخ، حاج، اقا، امیر» کنار)، با یکسانی حرف‌ها و بی‌اعراب، اما با «ال». این واژه باید واژه‌ای از سطر باشد (همچنین «ال…»، «ل…» یا «لل…») که «بن»، «ابن»، «بنت» یا «عبد» پیش از آن نیست. اگر چنین واژه‌ای در سطر نبود، نام پنج‌حرفی یا بلندتر بی‌فاصله‌ها پذیرفته می‌شود. `ItemMatcher::norm` به کار نرفت، چون «اللّٰه» را به «ل ه» می‌برد.
+- **`authorLine($text)`:** سطر دوم، یا سطری با «المؤلف:» در سطرهای ۲ تا ۵.
+- **`authorSpan`:** این شکل‌ها هم خوانده می‌شوند: سطر «نام (تاریخ)» بی «ل»، پیشوند «- »، «المؤلف:» و «تأليف». نام در « ص »، «صاحب»، «نزيل»، «الشهير»، «المعروف» و «المتخلص» بریده می‌شود.
+- **پاک کردن:** پس از ساختن گره‌ها، ردیف‌های `title_author_tie` این منبع با `status=unverified` که `legacy_id`شان در گره‌های این اجرا نیست پاک می‌شوند.
+- **سنجش روی رونوشت:** `sources:tie-items-by-title kalam-turath`: «358 tied, 10 kept, 250 author lines». `idah`: «281 tied, 32 kept, 190 author lines». `sources:link-coverage idah kalam-turath`: items ۶۰/۱۱۴۴ و ۱۳/۴۸۹.
+
+### گام ۱۴.۷۷۷: `tie-items-by-title --under-author`
+- **گزینه:** `KIND_SUB_ENTRY` هم خوانده می‌شود. سطر نویسندۀ زیرمدخل، `title` مدخلِ `parent_id` آن است. زیرمدخلی که مدخل پدر ندارد کنار می‌ماند. گره‌ها `link => false` دارند و `authorLinks` از آن‌ها می‌گذرد.
+- **`ownNameIn`:** «» و * هم جداکنندۀ واژه‌اند («الباجوري «ابراهيم»»).
+- **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
 
