@@ -14,10 +14,12 @@ use Illuminate\Support\Facades\DB;
  * step 14.796; docs/plans/statement-model.md, section 6).
  *
  *   - What a reviewer accepted, if anything was: `judged`.
- *   - Otherwise what the first of the record's sources says: `source`. The first is the entry the record was made
- *     from, then the others in the order of the record's page (RecordSources: the rank of the source, a page seen
- *     before one known from a citation). One source's saying is taken whole: its two scribes, not one of its and one
- *     of another's. A user's attestation is never in effect before a reviewer decides.
+ *   - Otherwise what the first of the record's sources says: `source`. The sources stand in the order of the record's
+ *     page (RecordSources): by the rank of the source, so a library's own catalogue, written by one who saw the copy,
+ *     comes before Fankha and Dena, compiled from the others; and a page seen before one known from a citation. The
+ *     entry the record was made from stands above no other (the user's decision, 29 Azar 1405). One source's saying
+ *     is taken whole: its two scribes, not one of its and one of another's. A user's attestation is never in effect
+ *     before a reviewer decides.
  *
  * A value in effect without a decision may change when a source is added; a decided one does not.
  */
@@ -79,7 +81,6 @@ final class Effective
             $ranks[$a->id] = [
                 $a->kind !== Attestation::KIND_SOURCE,
                 $entry === null,
-                ! $entry?->is_primary,
                 $entry?->source?->rank ?? Source::KIND_RANKS[Source::KIND_OTHER],
                 $entry?->origin === SourceEntry::ORIGIN_FANKHA_CITATION,
                 $entry?->id ?? 0,

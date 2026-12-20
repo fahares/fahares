@@ -8,6 +8,7 @@ use App\Models\Judgement;
 use App\Models\Library;
 use App\Models\Manuscript;
 use App\Models\Person;
+use App\Models\Source;
 use App\Models\SourceEntry;
 use App\Models\Statement;
 use App\Models\Work;
@@ -50,9 +51,13 @@ class StatementProjectionTest extends TestCase
             'library_id' => $library->id] + $columns);
     }
 
+    /** An entry of the library's own catalogue (`primary`: of Fankha, which the record was made from). */
     private function entry(Manuscript $copy, bool $primary = false): SourceEntry
     {
-        return SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id,
+        $kind = $primary ? Source::KIND_UNION_CATALOGUE : Source::KIND_LIBRARY_CATALOGUE;
+        $source = Source::create(['code' => 'pj-' . uniqid(), 'kind' => $kind, 'rank' => Source::KIND_RANKS[$kind], 'title' => 'منبع آزمایشی']);
+
+        return SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $source->id,
             'origin' => SourceEntry::ORIGIN_MANUAL, 'role' => SourceEntry::ROLE_ENTRY, 'is_primary' => $primary]);
     }
 
@@ -71,17 +76,26 @@ class StatementProjectionTest extends TestCase
             ->orderBy('id')->get()->map(fn (Statement $s) => [$s->value_text ?? $s->value_key, $s->basis, $s->position])->all();
     }
 
-    public function test_without_a_decision_the_first_source_is_in_effect_whole_and_in_its_own_order(): void
+    public function test_without_a_decision_the_librarys_own_catalogue_is_in_effect_whole_and_in_its_own_order(): void
     {
         $copy = $this->copy();
-        $other = $this->entry($copy);
-        $made = $this->entry($copy, primary: true);
-        $this->says($other, 'بکر');
-        $this->says($made, 'عمرو', order: 2);
-        $this->says($made, 'زید', order: 1);
+        $fankha = $this->entry($copy, primary: true);
+        $own = $this->entry($copy);
+        $this->says($fankha, 'بکر');
+        $this->says($own, 'عمرو', order: 2);
+        $this->says($own, 'زید', order: 1);
         $this->gateway->attest('scribe', Attestation::KIND_USER, 'manual', Value::name('خالد'), subject: Entity::for($copy));
 
         $this->assertSame([['زید', Effective::SOURCE, 0], ['عمرو', Effective::SOURCE, 1], ['بکر', null, 0], ['خالد', null, 0]], $this->effect($copy));
+    }
+
+    public function test_fankha_is_in_effect_where_no_other_source_says_anything_of_the_property(): void
+    {
+        $copy = $this->copy();
+        $this->says($this->entry($copy, primary: true), 'بکر');
+        $this->entry($copy);
+
+        $this->assertSame([['بکر', Effective::SOURCE, 0]], $this->effect($copy));
     }
 
     public function test_what_a_reviewer_accepted_is_in_effect_and_nothing_else(): void
@@ -98,8 +112,8 @@ class StatementProjectionTest extends TestCase
     public function test_a_rejected_saying_of_the_first_source_leaves_the_next_source_in_effect(): void
     {
         $copy = $this->copy();
-        $first = $this->says($this->entry($copy, primary: true), 'زید');
-        $this->says($this->entry($copy), 'بکر');
+        $first = $this->says($this->entry($copy), 'زید');
+        $this->says($this->entry($copy, primary: true), 'بکر');
         $this->effect($copy);
         $this->gateway->judge($first->fresh()->statement, Judgement::REJECT, null);
 
@@ -115,14 +129,14 @@ class StatementProjectionTest extends TestCase
         // the first scribe's row is made by the record itself; the second scribe's by the parser
         DB::table('manuscript_people')->insert(['manuscript_id' => $copy->id, 'person_id' => $amr->id, 'role' => 'scribe', 'position' => 1]);
         DB::table('manuscript_people')->insert(['manuscript_id' => $copy->id, 'name' => 'بانی', 'role' => 'patron', 'position' => 0]);
-        $entry = $this->entry($copy, primary: true);
+        $entry = $this->entry($copy);
         $this->says($entry, 'عمرو', $amr, 2, ['raw_text' => 'زید بن علی کاتب']);
         $this->says($entry, 'زید بن علی', $zayd, 1, ['raw_text' => 'زید بن علی کاتب', 'certainty' => 'probable', 'hedge_raw' => 'گویا']);
         // with more than one scribe, one who was not recognised has a row too, under his name
         DB::table('manuscript_people')->insert(['manuscript_id' => $copy->id, 'name' => 'خالد', 'role' => 'scribe', 'position' => 2]);
         $this->says($entry, 'خالد', order: 3);
-        // another catalogue names the same person in its own words: the columns keep the first source's wording
-        $this->says($this->entry($copy), 'زید بن علی الکاتب', $zayd);
+        // Fankha names the same person in its own words: the columns keep the first source's wording
+        $this->says($this->entry($copy, primary: true), 'زید بن علی الکاتب', $zayd);
         $this->effect($copy);
 
         $this->assertSame([], (new Projector())->differences(Entity::for($copy)));
