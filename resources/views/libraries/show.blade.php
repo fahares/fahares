@@ -87,11 +87,11 @@
                             <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
                             @if($catalogue->isUnpublished() && $catalogue->editions->isNotEmpty())
                                 {{-- an unprinted catalogue comes after the printed one of the library (step 14.240) --}}
-                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->shown_title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->edition_label) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>{{ __('فهرست چاپ‌نشده') }}</a>
+                                <span>@foreach($catalogue->editions as $edition)<a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ $edition->shown_title }}</a>@if($edition->edition_label)<span class="text-muted"> ({{ Num::digits($edition->shown('edition_label')) }})</span>@endif<span class="text-muted">، </span>@endforeach<a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline" data-library-unprinted>{{ __('فهرست چاپ‌نشده') }}</a>
                                 </span>
                             @else
                             <span><a href="{{ route('sources.show', $catalogue->code) }}" class="text-cinnabar hover:underline">{{ $catalogue->shown_title }}</a>
-                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->edition_label ?: $edition->shown_title) }}</a>@endforeach
+                                @foreach($catalogue->editions as $edition)<span class="text-muted">، </span><a href="{{ route('sources.show', $edition->code) }}" class="text-cinnabar hover:underline">{{ Num::digits($edition->shown('edition_label') ?: $edition->shown_title) }}</a>@endforeach
                             </span>
                             @endif
                         </li>

@@ -32,6 +32,18 @@ class CatalogVolume extends Model
         ];
     }
 
+    /** The volume of the source registry under the same id (step 13.4). */
+    public function sourceVolume(): BelongsTo
+    {
+        return $this->belongsTo(SourceVolume::class, 'id');
+    }
+
+    /** The title as the page shows it (step 14.778, SourceVolume::shown_title). */
+    public function getShownTitleAttribute(): ?string
+    {
+        return app()->getLocale() === config('locales.default') ? $this->title : ($this->sourceVolume?->shown_title ?? $this->title);
+    }
+
     public function getCoverImageUrlAttribute(): ?string
     {
         if ($this->cover_image_path) {

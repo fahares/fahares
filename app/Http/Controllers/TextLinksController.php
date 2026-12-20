@@ -78,7 +78,7 @@ class TextLinksController extends Controller
         $rows = $volumes->map(function (SourceVolume $v) use ($paged, $byItem) {
             $range = $paged[$v->id] ?? $byItem[$v->id] ?? null;
 
-            return $range && $range->first_page !== null ? ['id' => $v->id, 'number' => $v->volume_number, 'title' => $v->title,
+            return $range && $range->first_page !== null ? ['id' => $v->id, 'number' => $v->volume_number, 'title' => $v->shown_title,
                 'first' => (int) $range->first_page, 'last' => (int) $range->last_page] : null;
         })->filter()->values();
 
