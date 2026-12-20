@@ -1,0 +1,270 @@
+<?php
+
+namespace App\Statements;
+
+use App\Models\Attestation;
+use App\Models\Entity;
+use App\Models\Judgement;
+use App\Models\Property;
+use App\Models\SourceEntry;
+use App\Models\Statement;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * The one way into the statement model's tables (backlog item 206, step 14.794; docs/plans/statement-model.md,
+ * section 9). Every attestation, judgement and merge is written here, checked against the registry, in one
+ * transaction with the mark that its subject's statements have changed (`entities.statements_version`). Nothing else
+ * writes these tables: StatementGatewayGuardTest fails on code that does.
+ *
+ * The gateway writes what was said and what was decided. It does not build statements: the rebuild does (step 4 of
+ * phase 1a), for every entity this class has marked.
+ */
+final class Gateway
+{
+    /**
+     * Records that a speaker said something.
+     *
+     * Where it was said is one of three: `entry` (a source's entry in the system; the subject is the record the
+     * entry is about), or `subject` with a `sourceId` and a typed address, or `subject` with only `citationRaw`.
+     * A user, a reviewer and an inference always name the `subject`.
+     *
+     * @param  array<string, array{value_text?: ?string, value_term?: ?string, value_number?: int|float|string|null, value_from?: ?int, value_to?: ?int, value_entity_id?: ?int, raw_text?: ?string}>  $qualifiers  by qualifier name
+     * @param  array<string, mixed>  $more  the other columns of the attestation: raw_text, certainty, hedge_raw, alt_group, via_attestation_id, reader, reading_confidence, reason, author_id, suggestion_id, source_id, cite_volume, cite_page, cite_entry, citation_raw, about
+     */
+    public function attest(
+        string $property,
+        string $kind,
+        string $method,
+        ?Value $value = null,
+        string $stance = Attestation::STANCE_ASSERTS,
+        ?SourceEntry $entry = null,
+        ?Entity $subject = null,
+        array $qualifiers = [],
+        array $more = [],
+    ): Attestation {
+        $definition = $this->definition($property);
+        $subject = $this->subject($definition, $kind, $entry, $subject, $more);
+        $this->checkValue($definition, $value, $stance);
+        $this->checkQualifiers($definition, $qualifiers);
+        if (! in_array($kind, Attestation::KINDS, true)) {
+            throw new Refused("Unknown kind «{$kind}».");
+        }
+        if ($unknown = array_diff(array_keys($more), self::MORE)) {
+            throw new Refused('Unknown column «' . implode('», «', $unknown) . '».');
+        }
+
+        return DB::transaction(function () use ($definition, $kind, $method, $value, $stance, $entry, $subject, $qualifiers, $more) {
+            $attestation = Attestation::query()->create([
+                'kind' => $kind,
+                'method' => $method,
+                'stance' => $stance,
+                'property_id' => Property::byKey($definition->key)->id,
+                'source_entry_id' => $entry?->id,
+                // with an entry the subject follows the entry (a merge or a new link moves it); without one it is fixed
+                'subject_entity_id' => $entry ? null : $subject->id,
+                'value_key' => $this->key($value, $stance, $qualifiers),
+            ] + ($value?->columns() ?? []) + $more);
+
+            foreach ($qualifiers as $name => $qualifier) {
+                DB::table('attestation_qualifiers')->insert(['attestation_id' => $attestation->id, 'qualifier' => $name] + $qualifier);
+            }
+            $this->changed($subject);
+
+            return $attestation;
+        });
+    }
+
+    /** The reader read the text again and this reading no longer stands. The row stays. */
+    public function retract(Attestation $attestation): void
+    {
+        if ($attestation->retracted_at) {
+            return;
+        }
+        DB::transaction(function () use ($attestation) {
+            $attestation->forceFill(['retracted_at' => now()])->save();
+            $this->changed($this->subjectOf($attestation));
+        });
+    }
+
+    /**
+     * Records what a reviewer decided about a statement. The judgement keeps the attestations that stood behind the
+     * statement at that moment: after a rebuild it sits on whichever statement holds them (question 12 of the plan).
+     *
+     * @param  array<string, mixed>  $more  reason, suggestion_id, undoes_id, previous_statement_id
+     */
+    public function judge(Statement $statement, string $verdict, ?int $userId, array $more = []): Judgement
+    {
+        if (! in_array($verdict, Judgement::VERDICTS, true)) {
+            throw new Refused("Unknown verdict «{$verdict}».");
+        }
+        if ($unknown = array_diff(array_keys($more), ['reason', 'suggestion_id', 'undoes_id', 'previous_statement_id'])) {
+            throw new Refused('Unknown column «' . implode('», «', $unknown) . '».');
+        }
+        $seen = $statement->attestations()->standing()->pluck('id');
+        if ($seen->isEmpty()) {
+            throw new Refused('A statement with no standing attestation cannot be judged: there is nothing the decision would rest on.');
+        }
+
+        return DB::transaction(function () use ($statement, $verdict, $userId, $more, $seen) {
+            $judgement = Judgement::query()->create([
+                'statement_id' => $statement->id, 'verdict' => $verdict, 'user_id' => $userId, 'decided_at' => now(),
+            ] + $more);
+            $judgement->attestations()->attach($seen);
+            if (isset($more['suggestion_id'])) {
+                $judgement->suggestions()->attach($more['suggestion_id']);
+            }
+            $this->changed($statement->subject);
+
+            return $judgement;
+        });
+    }
+
+    /**
+     * Says that one entity is another. Only this column changes: no attestation is moved, so `unmerge` gives back
+     * exactly what there was.
+     */
+    public function merge(Entity $from, Entity $into): void
+    {
+        $into = $into->current();
+        if ($from->type !== $into->type) {
+            throw new Refused("A {$from->type} cannot be merged into a {$into->type}.");
+        }
+        if ($from->is($into)) {
+            throw new Refused('An entity cannot be merged into itself, or into one that was merged into it.');
+        }
+        DB::transaction(function () use ($from, $into) {
+            $from->forceFill(['merged_into_id' => $into->id])->save();
+            $this->changed($from);
+            $this->changed($into);
+        });
+    }
+
+    public function unmerge(Entity $entity): void
+    {
+        if (! $entity->merged_into_id) {
+            return;
+        }
+        DB::transaction(function () use ($entity) {
+            $into = $entity->current();
+            $entity->forceFill(['merged_into_id' => null])->save();
+            $this->changed($entity);
+            $this->changed($into);
+        });
+    }
+
+    /** The entity an attestation is about now. */
+    public function subjectOf(Attestation $attestation): Entity
+    {
+        if ($attestation->source_entry_id && ($record = $attestation->sourceEntry?->citable)) {
+            return Entity::for($record)->current();
+        }
+        if ($attestation->subject) {
+            return $attestation->subject->current();
+        }
+
+        throw new Refused("Attestation {$attestation->id} has neither an entry with a record nor a subject.");
+    }
+
+    /** The columns `attest` takes beside its own arguments. */
+    private const MORE = ['raw_text', 'certainty', 'hedge_raw', 'alt_group', 'via_attestation_id', 'replaces_id', 'reader',
+        'reading_confidence', 'reason', 'author_id', 'suggestion_id', 'source_id', 'cite_volume', 'cite_page',
+        'cite_entry', 'citation_raw', 'about'];
+
+    private function definition(string $property): PropertyDefinition
+    {
+        if (! Registry::has($property)) {
+            throw new Refused("No property «{$property}» in the registry.");
+        }
+
+        return Registry::get($property);
+    }
+
+    private function subject(PropertyDefinition $definition, string $kind, ?SourceEntry $entry, ?Entity $subject, array $more): Entity
+    {
+        if ($entry && $subject) {
+            throw new Refused('An attestation is tied to an entry or to a subject, not both: the entry says what it is about.');
+        }
+        if ($entry) {
+            if ($kind !== Attestation::KIND_SOURCE) {
+                throw new Refused("Only a source's attestation is tied to an entry.");
+            }
+            $record = $entry->citable ?? throw new Refused("Entry {$entry->id} is about no record.");
+            $subject = Entity::for($record);
+        } elseif (! $subject) {
+            throw new Refused('An attestation needs an entry or a subject.');
+        } elseif ($kind === Attestation::KIND_SOURCE && empty($more['source_id']) && empty($more['citation_raw'])) {
+            throw new Refused('A source\'s attestation without an entry names its source, or keeps the citation as written.');
+        }
+        if (! in_array($subject->type, $definition->subjectTypes, true)) {
+            throw new Refused("«{$definition->key}» is not a property of a {$subject->type}.");
+        }
+
+        return $subject;
+    }
+
+    private function checkValue(PropertyDefinition $definition, ?Value $value, string $stance): void
+    {
+        if (! in_array($stance, Attestation::STANCES, true)) {
+            throw new Refused("Unknown stance «{$stance}».");
+        }
+        if ($stance === Attestation::STANCE_ABSENT) {
+            if (! $definition->absenceMeaningful) {
+                throw new Refused("A source cannot say «none» of «{$definition->key}».");
+            }
+            if ($value) {
+                throw new Refused('«None» has no value.');
+            }
+
+            return;
+        }
+        if (! $value) {
+            throw new Refused('An attestation that asserts or denies says a value.');
+        }
+        if ($value->type !== $definition->valueType) {
+            throw new Refused("«{$definition->key}» takes a {$definition->valueType->value}, not a {$value->type->value}.");
+        }
+        if ($value->type === ValueType::EntityOrName && ($value->text === null || $value->text === '')) {
+            throw new Refused('A name is always there, recognised or not.');
+        }
+        if ($value->entityId) {
+            $type = Entity::query()->whereKey($value->entityId)->value('type');
+            if (! in_array($type, $definition->valueEntityTypes, true)) {
+                throw new Refused("The value of «{$definition->key}» is not a " . ($type ?? 'known entity') . '.');
+            }
+        }
+    }
+
+    private function checkQualifiers(PropertyDefinition $definition, array $qualifiers): void
+    {
+        if ($unknown = array_diff(array_keys($qualifiers), $definition->qualifiers)) {
+            throw new Refused("«{$definition->key}» takes no qualifier «" . implode('», «', $unknown) . '».');
+        }
+        foreach ($qualifiers as $name => $qualifier) {
+            if (array_diff(array_keys($qualifier), ['value_text', 'value_term', 'value_number', 'value_from', 'value_to', 'value_entity_id', 'raw_text'])
+                || array_filter($qualifier, fn ($v) => $v !== null && $v !== '') === []) {
+                throw new Refused("The qualifier «{$name}» is empty or has an unknown column.");
+            }
+        }
+    }
+
+    /** @param  array<string, array<string, mixed>>  $qualifiers */
+    private function key(?Value $value, string $stance, array $qualifiers): string
+    {
+        $forms = [];
+        foreach ($qualifiers as $name => $q) {
+            $forms[$name] = $q['value_entity_id'] ?? $q['value_term'] ?? $q['value_text'] ?? $q['value_number']
+                ?? (isset($q['value_from']) || isset($q['value_to']) ? ($q['value_from'] ?? '') . '-' . ($q['value_to'] ?? '') : null);
+        }
+        if ($stance === Attestation::STANCE_ABSENT) {
+            return ValueKey::ABSENT;
+        }
+
+        return ValueKey::of($value, $forms);
+    }
+
+    /** The entity's statements are no longer what its projection was built from. */
+    private function changed(Entity $entity): void
+    {
+        Entity::query()->whereKey($entity->id)->increment('statements_version');
+    }
+}
