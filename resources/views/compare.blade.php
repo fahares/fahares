@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', __('مقایسۀ نسخه‌های یک اثر') . ($copies->first()?->work ? ': ' . $copies->first()->work->primary_title : '') . ' | ' . __('فهارس'))
-@section('robots', 'noindex, follow')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
 {{-- Two to five manuscripts side by side (step 14.570): the features in rows, the differing rows marked (and alone
@@ -10,8 +10,10 @@
 @php
     use App\Support\Num;
     $ids = $copies->pluck('id');
-    $with = fn ($id) => route('compare', ['ms' => $ids->concat([$id])->unique()->implode(',')]);
-    $without = fn ($id) => route('compare', ['ms' => $ids->reject(fn ($x) => $x === $id)->implode(',')]);
+    // Adding and removing a copy are buttons of a GET form, not links (step 14.788): as links every page led to every
+    // other set of copies, and a crawler that followed them all took the site down on 20 Dec 2026.
+    $with = fn ($id) => $ids->concat([$id])->unique()->implode(',');
+    $without = fn ($id) => $ids->reject(fn ($x) => $x === $id)->implode(',');
     $label = fn ($m) => implode('، ', array_filter([$m->libraryRecord?->tr('name') ?? (is_string($m->library) ? \App\Support\Vocab::term($m->library) : null), $m->shelfmark ? __('ش :no', ['no' => $m->shownShelfmark()]) : null]));
 @endphp
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6"
@@ -70,7 +72,7 @@
                             <th class="p-3 text-start align-top min-w-[14rem] border-s border-line" data-compare-column="{{ $m->id }}" :class="base === {{ $loop->index }} &amp;&amp; 'bg-gold/10'">
                                 <a href="{{ route('manuscripts.show', $m) }}" class="font-bold text-ink hover:text-cinnabar">{{ $label($m) ?: __('نسخۀ :id', ['id' => Num::digits($m->id)]) }}</a>
                                 @if($copies->count() > 1)
-                                    <a href="{{ $without($m->id) }}" class="ms-1 text-xs text-muted hover:text-red-600" title="{{ __('برداشتن از مقایسه') }}">×</a>
+                                    <form method="get" action="{{ route('compare') }}" class="inline"><input type="hidden" name="ms" value="{{ $without($m->id) }}"><button type="submit" class="ms-1 text-xs text-muted hover:text-red-600" title="{{ __('برداشتن از مقایسه') }}" data-compare-remove>×</button></form>
                                     <label class="mt-1 flex items-center gap-1 text-[11px] font-normal text-muted cursor-pointer" title="{{ __('آغاز و انجام نسخه‌های دیگر با این ستون سنجیده شود') }}">
                                         <input type="radio" name="compare-base" value="{{ $loop->index }}" :checked="base === {{ $loop->index }}" @change="base = {{ $loop->index }}" data-compare-base> {{ __('پایۀ سنجش') }}
                                     </label>
@@ -115,7 +117,7 @@
                         @php $line = implode('، ', array_filter([$label($m), \App\Support\Vocab::term($m->city), $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
                         <li class="flex items-center gap-3 px-4 py-2" x-show="! q || faMatches(@js($line), q)">
                             <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: __('نسخۀ :id', ['id' => Num::digits($m->id)]) }}</a>
-                            <a href="{{ $with($m->id) }}" class="shrink-0 text-xs font-bold text-cinnabar hover:underline" data-compare-add>{{ __('+ افزودن') }}</a>
+                            <form method="get" action="{{ route('compare') }}" class="shrink-0"><input type="hidden" name="ms" value="{{ $with($m->id) }}"><button type="submit" class="text-xs font-bold text-cinnabar hover:underline" data-compare-add>{{ __('+ افزودن') }}</button></form>
                         </li>
                     @endforeach
                 </ul>

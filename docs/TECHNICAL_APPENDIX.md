@@ -19698,3 +19698,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **خروجی:** «Before: 540 libraries, 477 volumes» و «After: 539 libraries»؛ `fahares:reviewed-drift`: «Every reviewed correction still holds.»
 - **پس از اجرا:** نسخۀ ۲۲۷۷۴۰ `library_id=3` و `collection_id=5213` دارد و `copies_count` مجموعه ۶۱ است. مجموعۀ خالی ۳۲۶۵۲ حذف شد. `manuscripts_count` کتابخانۀ ۳ به ۳۰٬۴۶۱ رسید و `/fa/libraries/1021` با ۳۰۱ به کتابخانۀ ۳ می‌رود. پیشنهاد تأییدشدۀ ۵۲۳ (نام کامل، از مریم نامدار) روی شناسۀ ۱۰۲۱ مانده و از راه `entity_redirects` به ۳ می‌رسد.
 - **نام غلط:** `LibraryMerger` نام «دانشگاه تهرا» را به `aliases` کتابخانۀ ۳ افزوده بود. به خواست کاربر با یک اجرای جدای tinker از راه `prod-run` حذف شد و لاگ `update` (با `old_values.aliases`) برایش ثبت شد. اکنون `aliases` = «دانشگاه تهران»، «کتابخانه دانشگاه تهران».
+
+### گام ۱۴.۷۸۸: دام خزندۀ `compare`
+- **تشخیص (خواندنی، `ssh fahares-server`):** در `docker logs coolify-proxy` از ساعت ۱۲:۱۱ به وقت تهران، ۴۴٬۵۵۸ پاسخ ۵۰۳ از router ‏`fahares-down@docker` آمد، در پنجره‌های یک دقیقه‌ای با دو سه دقیقه فاصله. `healthcheck` اپ (`curl /up`، فاصله و timeout ‏۵ ثانیه، ۱۰ تلاش) پیاپی «Health check exceeded timeout (5s)» داشت. در یک ساعت ۶۱٬۸۰۵ درخواست رسید که ۳۱٬۳۶۲ تای آن `/fa/compare` بود، از ۱۹٬۳۰۰ IP. در لاگ nginx اپ، `request_time` این درخواست‌ها ۱۴ تا ۱۷ ثانیه بود. کشور ۱۰٬۷۸۳ درخواست `/compare` در نیم ساعت، با `dbip-country-lite`: آمریکا ۷۱۵۰، برزیل ۱۲۴۵، آرژانتین ۳۱۵، پاکستان ۲۹۰. ایران در ده کشور نخست نبود.
+- **`resources/views/compare.blade.php`:** `$with` و `$without` فهرست شناسه‌ها را برمی‌گردانند. «×» و «+ افزودن» دکمه‌های یک `<form method="get">` با `<input type="hidden" name="ms">` هستند (`data-compare-remove`، `data-compare-add`). `robots` برابر `noindex, nofollow` است.
+- **`components/compare-button.blade.php`:** `rel="nofollow"`.
+- **`public/robots.txt`:** `Disallow: /compare`، `/ar/compare`، `/fa/compare`.
+- **`docker/nginx.conf`:** `map $request_uri $compare_page` (الگوی `^/(fa/|ar/)?compare(\?|$)`)، `limit_conn_zone $compare_page zone=compare:1m`، `limit_conn_status 429` و `limit_conn compare 3` در `location = /index.php`. map در یک nginx 1.27 آزموده شد: `/fa/compare?ms=1,2`، `/compare` و `/ar/compare?ms=3` کلید `compare` گرفتند و `/fa/compare/x`، `/fa/comparex`، `/fa/works/1?compare=1` و `/fa/manuscripts/5` کلید تهی.
+- **آزمون:** `DeskToolsTest::test_copies_are_compared_side_by_side` فرم‌ها، نبود پیوند `href` به مجموعۀ دیگر، `noindex, nofollow` و `rel="nofollow"` را می‌سنجد.
+
