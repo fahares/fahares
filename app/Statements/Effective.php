@@ -33,18 +33,22 @@ final class Effective
 
     /**
      * @param  Collection<int, Statement>  $statements  of one entity and one property, with their status
+     * @param  Collection<int, Attestation>|null  $attestations  the entity's, where the caller has read them already
+     * @param  Collection<int, mixed>|null  $order  the «order» qualifier by attestation id, with them
      * @return list<array{statement: Statement, attestation: ?Attestation, basis: string}> in the order they are shown
      */
-    public static function among(Collection $statements): array
+    public static function among(Collection $statements, ?Collection $attestations = null, ?Collection $order = null): array
     {
-        $attestations = Attestation::query()->whereIn('statement_id', $statements->pluck('id'))->whereNull('retracted_at')
-            ->where('stance', '!=', Attestation::STANCE_DENIES)->orderBy('id')->get();
-        $rejected = SourceEntry::query()->whereIn('id', $attestations->pluck('source_entry_id')->filter()->unique())
-            ->where('status', SourceEntry::STATUS_REJECTED)->pluck('id')->flip();
-        $attestations = $attestations->reject(fn (Attestation $a) => isset($rejected[$a->source_entry_id]))->values();
-        $ranks = self::ranks($attestations);
+        $ids = $statements->pluck('id')->flip();
+        $attestations = ($attestations ?? Attestation::query()->whereIn('statement_id', $ids->keys())->orderBy('id')->get())
+            ->filter(fn (Attestation $a) => isset($ids[$a->statement_id]) && $a->retracted_at === null && $a->stance !== Attestation::STANCE_DENIES);
+        $entries = $attestations->pluck('source_entry_id')->filter()->unique();
+        $entries = $entries->isEmpty() ? collect() : SourceEntry::query()->with('source')->whereIn('id', $entries)->get()->keyBy('id');
+        // a link a reviewer rejected says nothing of this record
+        $attestations = $attestations->reject(fn (Attestation $a) => $entries->get($a->source_entry_id)?->status === SourceEntry::STATUS_REJECTED);
+        $ranks = self::ranks($attestations, $entries);
         $attestations = $attestations->sortBy(fn (Attestation $a) => $ranks[$a->id])->values();
-        $order = DB::table('attestation_qualifiers')->whereIn('attestation_id', $attestations->pluck('id'))
+        $order ??= DB::table('attestation_qualifiers')->whereIn('attestation_id', $attestations->pluck('id'))
             ->where('qualifier', 'order')->pluck('value_number', 'attestation_id');
 
         $accepted = $statements->where('status', Statement::STATUS_ACCEPTED);
@@ -73,13 +77,11 @@ final class Effective
 
     /**
      * @param  Collection<int, Attestation>  $attestations
+     * @param  Collection<int, SourceEntry>  $entries  by id
      * @return array<int, list<int|bool>> a sort key by attestation id: sources before the rest, in the order of their entries
      */
-    private static function ranks(Collection $attestations): array
+    private static function ranks(Collection $attestations, Collection $entries): array
     {
-        $entries = SourceEntry::query()->with('source')->whereIn('id', $attestations->pluck('source_entry_id')->filter()->unique())
-            ->get()->keyBy('id');
-
         $ranks = [];
         foreach ($attestations as $a) {
             $entry = $entries[$a->source_entry_id] ?? null;
