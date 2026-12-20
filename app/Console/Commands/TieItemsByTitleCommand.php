@@ -31,6 +31,7 @@ class TieItemsByTitleCommand extends Command
 
     protected $signature = 'sources:tie-items-by-title
         {source : The code of the bibliography whose entries are tied}
+        {--under-author : Also tie the books listed under an author\'s heading (sub-entries, as in سرکیس), by that heading}
         {--dry-run : Report what would be tied and linked, without saving}';
 
     protected $description = 'Tie a bibliography\'s entries to works by title and author line, and link the author line';
@@ -38,8 +39,11 @@ class TieItemsByTitleCommand extends Command
     public function handle(): int
     {
         $source = Source::where('code', $this->argument('source'))->firstOrFail();
-        $items = SourceItem::where('source_id', $source->id)->where('kind', SourceItem::KIND_ENTRY)->orderBy('id')
-            ->get(['id', 'source_volume_id', 'volume_number', 'entry_number', 'title', 'text', 'page_start', 'page_end']);
+        // step 14.777: with --under-author, a book under an author's heading too, whose author line is the heading
+        $kinds = $this->option('under-author') ? [SourceItem::KIND_ENTRY, SourceItem::KIND_SUB_ENTRY] : [SourceItem::KIND_ENTRY];
+        $items = SourceItem::where('source_id', $source->id)->whereIn('kind', $kinds)->orderBy('id')
+            ->get(['id', 'source_volume_id', 'volume_number', 'entry_number', 'title', 'text', 'page_start', 'page_end', 'kind', 'parent_id']);
+        $headings = SourceItem::whereIn('id', $items->where('kind', SourceItem::KIND_SUB_ENTRY)->pluck('parent_id')->filter()->unique())->pluck('title', 'id');
         $keys = $items->mapWithKeys(fn ($i) => [$i->id => Titles::key($i->title)])->filter(fn ($k) => mb_strlen($k) >= 4);
         $wanted = array_flip($keys->values()->all());
         $byKey = [];
@@ -58,12 +62,17 @@ class TieItemsByTitleCommand extends Command
         $ties = [];
         foreach ($items as $item) {
             $works = $byKey[$keys[$item->id] ?? ''] ?? [];
-            $line = self::authorLine((string) $item->text);
+            $under = $item->kind === SourceItem::KIND_SUB_ENTRY;
+            if ($under && ! isset($headings[$item->parent_id])) {
+                continue;
+            }
+            $line = $under ? (string) $headings[$item->parent_id] : self::authorLine((string) $item->text);
             $named = array_filter($works, fn ($w) => $w->author_id && isset($people[$w->author_id])
                 && ItemMatcher::authorHits($people[$w->author_id]->name, $line) >= 2 && self::ownNameIn($people[$w->author_id]->name, $line));
             if (count($named) === 1) {
                 $work = reset($named);
-                $ties[] = ['item' => $item, 'work' => $work, 'person' => $people[$work->author_id], 'line' => $line];
+                // the heading is the author's own entry, not a line of this book: no author link
+                $ties[] = ['item' => $item, 'work' => $work, 'person' => $people[$work->author_id], 'line' => $line, 'link' => ! $under];
             }
         }
         $this->info(count($ties) . " of {$items->count()} entries tie to a work by title and author line");
@@ -124,7 +133,7 @@ class TieItemsByTitleCommand extends Command
         foreach ($ties as $t) {
             $page = (clone $pages)->where('source_volumes.volume_number', $t['item']->volume_number)->where('source_pages.page', $t['item']->page_start)
                 ->first(['source_pages.id', 'source_pages.text']);
-            if (! $page || ! ($span = self::authorSpan($t['line']))) {
+            if (! $t['link'] || ! $page || ! ($span = self::authorSpan($t['line']))) {
                 continue;
             }
             $offset = mb_strpos($page->text, $span);
@@ -159,7 +168,7 @@ class TieItemsByTitleCommand extends Command
         if (mb_strlen($first) < 2) {
             return false;
         }
-        $words = preg_split('/[\s()\[\]،,.:\-]+/u', $norm($line), -1, PREG_SPLIT_NO_EMPTY);
+        $words = preg_split('/[\s()\[\]«»*،,.:\-]+/u', $norm($line), -1, PREG_SPLIT_NO_EMPTY);
         $seen = false;
         foreach ($words as $i => $word) {
             // «القاسم» for «قاسم», and «لمحمد» or «للحسن» after the «ل» of the author line

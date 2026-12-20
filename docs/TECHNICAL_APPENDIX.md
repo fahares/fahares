@@ -19659,3 +19659,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`authorSpan`:** این شکل‌ها هم خوانده می‌شوند: سطر «نام (تاریخ)» بی «ل»، پیشوند «- »، «المؤلف:» و «تأليف». نام در « ص »، «صاحب»، «نزيل»، «الشهير»، «المعروف» و «المتخلص» بریده می‌شود.
 - **پاک کردن:** پس از ساختن گره‌ها، ردیف‌های `title_author_tie` این منبع با `status=unverified` که `legacy_id`شان در گره‌های این اجرا نیست پاک می‌شوند.
 - **سنجش روی رونوشت:** `sources:tie-items-by-title kalam-turath`: «358 tied, 10 kept, 250 author lines». `idah`: «281 tied, 32 kept, 190 author lines». `sources:link-coverage idah kalam-turath`: items ۶۰/۱۱۴۴ و ۱۳/۴۸۹.
+
+### گام ۱۴.۷۷۷: `tie-items-by-title --under-author`
+- **گزینه:** `KIND_SUB_ENTRY` هم خوانده می‌شود. سطر نویسندۀ زیرمدخل، `title` مدخلِ `parent_id` آن است. زیرمدخلی که مدخل پدر ندارد کنار می‌ماند. گره‌ها `link => false` دارند و `authorLinks` از آن‌ها می‌گذرد.
+- **`ownNameIn`:** «» و * هم جداکنندۀ واژه‌اند («الباجوري «ابراهيم»»).
+- **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
+
