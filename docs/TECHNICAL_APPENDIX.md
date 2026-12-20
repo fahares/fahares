@@ -19665,3 +19665,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`ownNameIn`:** «» و * هم جداکنندۀ واژه‌اند («الباجوري «ابراهيم»»).
 - **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
 
+### گام ۱۴.۷۷۹: `manuscript_scribes` دادۀ باز از `manuscript_people`
+- **`Tables::link(..., where: [...])`:** آرایۀ شرط به `DB::table($table)->select($select)->where($where)` می‌رود. آرایۀ خالی شرطی نمی‌افزاید.
+- **ستون‌ها:** `manuscript_id, person_id, name, position, note, certainty, hedge_raw`. کلید `id` جدول زنده است (همه بالای `ContributorRelations::LEGACY_ID_OFFSET`، ۱۰٬۰۰۰٬۰۰۰)، ولی منتشر نمی‌شود.
+- **پرس‌وجوی مقایسه روی `fahares_prod`:** برای هر نسخه، `GROUP_CONCAT(person_id|name|position|note ORDER BY position, id)` در دو جدول. نتیجه: ۹۶٬۳۲۴ یکسان، ۱٬۱۸۴ ناهمسان، ۶٬۶۷۶ فقط در زنده، ۹۱ فقط در کهنه. ۱۰۰ ردیف کهنه همتای `id + 10000000` ندارد و ۱٬۱۱۷ همتا تغییر کرده است. قطعیت کاتبان زنده: ۳۲۷ `probable`، ۳۳ `doubtful`، باقی تهی.
+- **ماندۀ همسان:** `work_authors` دادۀ باز هم هنوز از جدول کهنۀ `work_author` خوانده می‌شود.
