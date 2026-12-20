@@ -1,0 +1,293 @@
+<?php
+
+namespace App\Statements;
+
+use App\Models\Attestation;
+use App\Models\Entity;
+use App\Models\Judgement;
+use App\Models\Property;
+use App\Models\Statement;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Builds the statements of one entity from what was said about it (backlog item 206, step 14.795;
+ * docs/plans/statement-model.md, sections 5.5 and 8, and question 12). A statement is computed: this class may run
+ * any number of times and gives the same rows, with the same ids.
+ *
+ *   1. The attestations about the entity: those of the entries of its record, and of the records merged into it, and
+ *      those that name it or one of them. A merged entity has none: they are its target's.
+ *   2. Their keys as they stand now: an entity that was merged is its target, and a bare name written as an
+ *      attestation of the same entity and property that was recognised as a person is that person. (Only the same
+ *      spelling, on the same record: anything looser is compatible, never the same.)
+ *   3. One statement for each key, found again by its key, so it keeps its id.
+ *   4. Each judgement on the statement that holds the attestations its reviewer saw. Where that is not one statement
+ *      (a split), where a merge brought two decisions together that did not know of each other, or where a decision
+ *      against a value would fall on a statement that a source's attestation the reviewer never saw now stands
+ *      behind, the judgement waits for a reviewer and is not applied: what the sources say stays in effect.
+ *
+ * The rebuild reads and writes only the statement model's tables. The projection to today's columns is another step.
+ */
+final class Rebuild
+{
+    /** The verdicts that say what a statement is; `prefer` and `reopen` say something beside it. */
+    private const STANDING = [Judgement::ACCEPT => Statement::STATUS_ACCEPTED,
+        Judgement::ALTERNATIVE => Statement::STATUS_ALTERNATIVE, Judgement::REJECT => Statement::STATUS_REJECTED];
+
+    /**
+     * @return int the entity's `statements_version` this rebuild started from: its projection is of that version
+     */
+    public function of(Entity $entity): int
+    {
+        return DB::transaction(function () use ($entity) {
+            $entity = Entity::query()->lockForUpdate()->findOrFail($entity->id);
+            $version = $entity->statements_version;
+
+            $attestations = $entity->merged_into_id ? collect() : $this->attestations($entity);
+            $keys = $this->keys($attestations);
+
+            // an attestation that was about this entity and is about another now (its entry was linked elsewhere, a
+            // merge was undone) no longer stands behind a statement here
+            Attestation::query()->whereNotIn('id', $attestations->pluck('id'))
+                ->whereIn('statement_id', fn ($q) => $q->select('id')->from('statements')->where('subject_entity_id', $entity->id))
+                ->update(['statement_id' => null]);
+
+            $kept = [];
+            $seen = DB::table('judgement_attestations')->whereIn('attestation_id', $attestations->pluck('id'))
+                ->pluck('attestation_id')->flip();
+            foreach ($attestations->groupBy(fn (Attestation $a) => $a->property_id . ' ' . $keys[$a->id]) as $group) {
+                $stands = $group->contains('retracted_at', null);
+                // readings that were all taken back make a statement only where a decision rested on one of them
+                if (! $stands && ! $group->contains(fn (Attestation $a) => isset($seen[$a->id]))) {
+                    Attestation::query()->whereIn('id', $group->pluck('id'))->whereNotNull('statement_id')->update(['statement_id' => null]);
+
+                    continue;
+                }
+                $statement = $this->statement($entity, $group, $keys[$group->first()->id]);
+                if ($stands) {
+                    $kept[] = $statement->id;
+                }
+            }
+            $this->place($entity, $kept);
+
+            // a statement nothing stands behind any more, and that no judgement sits on, is gone
+            $stale = Statement::query()->where('subject_entity_id', $entity->id)->whereNotIn('id', $kept)
+                ->whereNotExists(fn ($q) => $q->from('judgements')->whereColumn('judgements.statement_id', 'statements.id'))
+                ->pluck('id');
+            Attestation::query()->whereIn('statement_id', $stale)->update(['statement_id' => null]);
+            Statement::query()->whereIn('id', $stale)->delete();
+
+            $this->statuses($entity);
+
+            return $version;
+        });
+    }
+
+    /**
+     * Every attestation about the entity, standing or retracted (a retracted one still says where a judgement that
+     * saw it belongs).
+     *
+     * @return Collection<int, Attestation>
+     */
+    private function attestations(Entity $entity): Collection
+    {
+        $family = $this->family($entity);
+
+        $query = Attestation::query()->whereIn('subject_entity_id', $family->pluck('id'));
+        foreach ($family->whereNotNull('record_id')->groupBy('type') as $type => $entities) {
+            if ($model = Entity::MODELS[$type] ?? null) {
+                $query->orWhereIn('source_entry_id', fn ($q) => $q->select('id')->from('source_entries')
+                    ->where('citable_type', $model)->whereIn('citable_id', $entities->pluck('record_id')));
+            }
+        }
+
+        return $query->orderBy('id')->get();
+    }
+
+    /**
+     * The entity and every entity merged into it, directly or through another.
+     *
+     * @return Collection<int, Entity>
+     */
+    private function family(Entity $entity): Collection
+    {
+        $family = collect([$entity]);
+        for ($ids = [$entity->id]; $ids !== [];) {
+            $merged = Entity::query()->whereIn('merged_into_id', $ids)->whereNotIn('id', $family->pluck('id'))->get();
+            $family = $family->concat($merged);
+            $ids = $merged->pluck('id')->all();
+        }
+
+        return $family;
+    }
+
+    /**
+     * The key each attestation has now.
+     *
+     * @param  Collection<int, Attestation>  $attestations
+     * @return array<int, string> by attestation id
+     */
+    private function keys(Collection $attestations): array
+    {
+        $current = $this->currentEntities($attestations->pluck('value_entity_id')->filter()->unique());
+
+        // the names that were recognised, by property and spelling
+        $recognised = [];
+        foreach ($attestations as $a) {
+            if ($a->value_entity_id && $a->value_text !== null) {
+                $recognised[$a->property_id][NameForm::key($a->value_text)] ??= $current[$a->value_entity_id];
+            }
+        }
+
+        $keys = [];
+        foreach ($attestations as $a) {
+            $key = (string) $a->value_key;
+            [$value, $qualifiers] = array_pad(explode('|', $key, 2), 2, null);
+            $entity = $a->value_entity_id ? $current[$a->value_entity_id]
+                : (str_starts_with($value, 'n:') ? $recognised[$a->property_id][NameForm::key((string) $a->value_text)] ?? null : null);
+            // a key cut to its length keeps its own form: its parts cannot be told apart
+            if ($entity && mb_strlen($key) < 190) {
+                $key = "e:{$entity}" . ($qualifiers === null ? '' : "|{$qualifiers}");
+            }
+            $keys[$a->id] = $key;
+        }
+
+        return $keys;
+    }
+
+    /**
+     * @param  Collection<int, int>  $ids
+     * @return array<int, int> an entity id => the id of the entity that stands for it now
+     */
+    private function currentEntities(Collection $ids): array
+    {
+        $current = [];
+        foreach (Entity::query()->whereIn('id', $ids)->get() as $entity) {
+            $current[$entity->id] = $entity->current()->id;
+        }
+
+        return $current;
+    }
+
+    /**
+     * The statement of one key, made or found again, with what its attestations say.
+     *
+     * @param  Collection<int, Attestation>  $group
+     */
+    private function statement(Entity $entity, Collection $group, string $key): Statement
+    {
+        $standing = $group->whereNull('retracted_at');
+        // the wording of the first attestation, and the entity of the first that was recognised
+        $first = $standing->first() ?? $group->first();
+        $recognised = $standing->firstWhere('value_entity_id', '!=', null);
+        $valueEntity = str_starts_with($key, 'e:') ? (int) explode('|', mb_substr($key, 2))[0] : null;
+
+        $statement = Statement::query()->firstOrNew(['subject_entity_id' => $entity->id,
+            'property_id' => $first->property_id, 'value_key' => $key]);
+        $statement->fill(array_intersect_key($first->getAttributes(), array_flip(['value_text', 'value_text_id', 'value_term',
+            'value_number', 'value_from', 'value_to', 'value_start_to', 'value_end_from', 'value_kind', 'value_json', 'value_lang'])));
+        $statement->fill([
+            'value_entity_id' => $valueEntity ?? $recognised?->value_entity_id,
+            'support' => [
+                'attestations' => $standing->count(),
+                'sources' => $standing->where('kind', Attestation::KIND_SOURCE)
+                    ->map(fn (Attestation $a) => $a->source_entry_id ? "e{$a->source_entry_id}" : "a{$a->id}")->unique()->count(),
+                'asserts' => $standing->where('stance', Attestation::STANCE_ASSERTS)->count(),
+                'denies' => $standing->where('stance', Attestation::STANCE_DENIES)->count(),
+                'doubt' => $standing->contains('certainty', 'doubtful') ? 'doubtful'
+                    : ($standing->contains('certainty', 'probable') ? 'probable' : null),
+            ],
+        ])->save();
+
+        Attestation::query()->whereIn('id', $group->pluck('id'))->where(fn ($q) => $q->whereNull('statement_id')
+            ->orWhere('statement_id', '!=', $statement->id))->update(['statement_id' => $statement->id]);
+
+        if ($statement->wasRecentlyCreated) {
+            foreach (DB::table('attestation_qualifiers')->where('attestation_id', $first->id)->where('qualifier', '!=', 'order')->get() as $q) {
+                DB::table('statement_qualifiers')->insert(['statement_id' => $statement->id] + array_diff_key((array) $q,
+                    ['id' => 0, 'attestation_id' => 0]));
+            }
+        }
+
+        return $statement;
+    }
+
+    /**
+     * Puts each judgement that concerns the entity on the statement its attestations stand behind now, or marks it as
+     * waiting for a reviewer.
+     *
+     * @param  list<int>  $statements  the entity's statements that attestations stand behind
+     */
+    private function place(Entity $entity, array $statements): void
+    {
+        $own = Statement::query()->where('subject_entity_id', $entity->id)->pluck('id');
+        $judgements = Judgement::query()->with('attestations')
+            ->where(fn ($q) => $q->whereIn('statement_id', $own)
+                ->orWhereHas('attestations', fn ($a) => $a->whereIn('attestations.statement_id', $statements)))
+            ->orderBy('id')->get();
+        $undone = Judgement::query()->whereIn('undoes_id', $judgements->pluck('id'))->pluck('undoes_id')->flip();
+
+        foreach ($judgements as $judgement) {
+            $homes = $judgement->attestations->pluck('statement_id')->unique();
+            $one = $homes->count() === 1 && $homes->first() !== null;
+            $this->mark($judgement, $one ? $homes->first() : null, $one ? null : Judgement::WHY_SPLIT);
+        }
+
+        // the decisions on each statement that are in force: not taken back, and placed
+        $inForce = $judgements->filter(fn (Judgement $j) => ! $j->needs_review && ! isset($undone[$j->id])
+            && isset(self::STANDING[$j->verdict]))->groupBy('statement_id');
+        foreach ($inForce as $statementId => $onStatement) {
+            $last = $onStatement->last();
+            $lastSaw = $last->attestations->pluck('id')->flip();
+
+            // an earlier decision the last one did not know of: it saw none of what the earlier one rested on
+            $unknown = $onStatement->first(fn (Judgement $j) => $j->id !== $last->id && $j->verdict !== $last->verdict
+                && $j->attestations->pluck('id')->intersect($lastSaw->keys())->isEmpty());
+            if ($unknown) {
+                $onStatement->each(fn (Judgement $j) => $this->mark($j, $statementId, Judgement::WHY_CONFLICT));
+
+                continue;
+            }
+            if ($last->verdict !== Judgement::ACCEPT && Attestation::query()->where('statement_id', $statementId)
+                ->where('kind', Attestation::KIND_SOURCE)->whereNull('retracted_at')->whereNotIn('id', $lastSaw->keys())->exists()) {
+                $this->mark($last, $statementId, Judgement::WHY_NEW_SUPPORT);
+            }
+        }
+    }
+
+    private function mark(Judgement $judgement, ?int $statementId, ?string $why): void
+    {
+        $judgement->forceFill(['statement_id' => $statementId, 'needs_review' => $why !== null, 'review_why' => $why]);
+        if ($judgement->isDirty()) {
+            $judgement->save();
+        }
+    }
+
+    /** What each statement of the entity is, by the last decision in force on it. */
+    private function statuses(Entity $entity): void
+    {
+        $statements = Statement::query()->where('subject_entity_id', $entity->id)->get();
+        $judgements = Judgement::query()->whereIn('statement_id', $statements->pluck('id'))->where('needs_review', false)
+            ->orderBy('id')->get();
+        $undone = Judgement::query()->whereIn('undoes_id', $judgements->pluck('id'))->pluck('undoes_id')->flip();
+        $judgements = $judgements->reject(fn (Judgement $j) => isset($undone[$j->id]))->groupBy('statement_id');
+
+        foreach ($statements as $statement) {
+            $status = Statement::STATUS_CANDIDATE;
+            $preferred = false;
+            foreach ($judgements->get($statement->id, []) as $judgement) {
+                match (true) {
+                    isset(self::STANDING[$judgement->verdict]) => $status = self::STANDING[$judgement->verdict],
+                    $judgement->verdict === Judgement::REOPEN => $status = Statement::STATUS_CANDIDATE,
+                    $judgement->verdict === Judgement::PREFER => $preferred = true,
+                    default => null,
+                };
+            }
+            $statement->fill(['status' => $status, 'preferred' => $preferred && $status === Statement::STATUS_ACCEPTED,
+                'basis' => $status === Statement::STATUS_CANDIDATE ? null : 'judged']);
+            if ($statement->isDirty()) {
+                $statement->save();
+            }
+        }
+    }
+}
