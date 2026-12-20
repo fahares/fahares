@@ -19666,6 +19666,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش روی رونوشت:** `sources:tie-items-by-title sarkis --under-author`: «88 of 14118 entries … 72 tied, 16 kept». `link-coverage sarkis`: items ۲۵/۷۲۸.
 
 ### گام ۱۴.۷۷۹: `manuscript_scribes` و `work_authors` دادۀ باز از `manuscript_people` و `work_people`
+### گام ۱۴.۷۸۱: `Contributions::relationLogs`
+- **`relationLogs($suggestions)`:** شناسه‌های رکورد پیشنهادهای `kind=relation` گردآوری می‌شوند: `suggestable_id` و هر مقدار عددی در `resolution` و `payload` (اثر مقصد انتقال، رکورد ماندۀ ادغام). سپس `auditLogs($ids, $records)` شرط `whereIn('auditable_id', …)` را پیش از `JSON_VALUE(new_values, '$.suggestion_id') IN (…)` می‌گذارد. `summarize()` از آن استفاده می‌کند.
+- **`snapshotLabel`:** اگر کلید `attributes` در تصویر باشد، آن را می‌خواند (تصویر `RecordMerger` از اثر).
+- **سنجش روی `fahares_prod`:** همۀ ۲۴۸ پیشنهاد رابطه: روش قدیم ۱۸۸ لاگ در ۱۹٫۲۲ ثانیه، روش تازه همان ۱۸۸ لاگ (هیچ‌کدام جا نماند) در ۰٫۴۸ ثانیه.
+### گام ۱۴.۷۷۹: `manuscript_scribes` دادۀ باز از `manuscript_people`
 - **`Tables::link(..., where: [...])`:** آرایۀ شرط به `DB::table($table)->select($select)->where($where)` می‌رود. آرایۀ خالی شرطی نمی‌افزاید.
 - **ستون‌ها:** `manuscript_id, person_id, name, position, note, certainty, hedge_raw`. کلید `id` جدول زنده است (همه بالای `ContributorRelations::LEGACY_ID_OFFSET`، ۱۰٬۰۰۰٬۰۰۰)، ولی منتشر نمی‌شود.
 - **پرس‌وجوی مقایسه روی `fahares_prod`:** برای هر نسخه، `GROUP_CONCAT(person_id|name|position|note ORDER BY position, id)` در دو جدول. نتیجه: ۹۶٬۳۲۴ یکسان، ۱٬۱۸۴ ناهمسان، ۶٬۶۷۶ فقط در زنده، ۹۱ فقط در کهنه. ۱۰۰ ردیف کهنه همتای `id + 10000000` ندارد و ۱٬۱۱۷ همتا تغییر کرده است. قطعیت کاتبان زنده: ۳۲۷ `probable`، ۳۳ `doubtful`، باقی تهی.
