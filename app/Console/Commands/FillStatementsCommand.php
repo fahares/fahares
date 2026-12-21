@@ -25,6 +25,7 @@ class FillStatementsCommand extends Command
         {--chunk=1000 : Copies read at a time}
         {--catalogue= : Read the own lines of this library catalogue again (sources.code), not the columns of the records}
         {--reader= : The reader of the catalogue, when its code does not name it (golpayegani, masjid-azam)}
+        {--reviewed : The decisions made before the model: changes of the scribe by reviewers, and the scribes kept from merged records}
         {--dry-run : Count what would be written and write nothing}';
 
     protected $description = 'Attest what the records\' columns say of a property, in step with the columns';
@@ -45,6 +46,21 @@ class FillStatementsCommand extends Command
         $dry = (bool) $this->option('dry-run');
         if ($this->option('catalogue')) {
             return $this->catalogue($dry);
+        }
+        if ($this->option('reviewed')) {
+            $fill = new \App\Statements\Readers\ReviewedFill();
+            $refused = [];
+            foreach (['decisions', 'alternatives'] as $part) {
+                $tally = $fill->{$part}($dry);
+                $refused += $tally['refused'];
+                $this->info(($dry ? '[dry run] ' : '') . $part . ': ' . collect($tally)->except('refused')->map(fn ($n, $k) => "{$n} {$k}")->implode(', ')
+                    . ', ' . count($tally['refused']) . ' refused.');
+            }
+            foreach ($refused as $id => $why) {
+                $this->warn("refused, {$id}: {$why}");
+            }
+
+            return $refused === [] ? self::SUCCESS : self::FAILURE;
         }
         $total = ['copies' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'refused' => []];
         $last = max(0, (int) $this->option('from') - 1);

@@ -201,6 +201,6 @@ class ScribeRecordReaderTest extends TestCase
         DB::disableQueryLog();
 
         $this->assertSame($ids, array_keys($read));
-        $this->assertSame(4, $queries);
+        $this->assertSame(5, $queries);
     }
 }

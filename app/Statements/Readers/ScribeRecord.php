@@ -56,15 +56,20 @@ final class ScribeRecord
     /** Marked as the author's own hand, and no scribe is recorded. */
     public const AUTOGRAPH_NO_SCRIBE = 'autograph_no_scribe';
 
+    /** A reviewer changed the scribe: the drafts are what the record held before. */
+    public const DECIDED = 'decided';
+
     private const ROLES = 'م[ؤو]لف|مصنف|مترجم|ناظم|شارح|محشی|جامع|گردآورنده|مصحح';
 
     /**
      * @param  iterable<int>  $ids  manuscripts
      * @return array<int, array{entry_id: ?int, drafts: list<array{stance: string, name: ?string, person_id: ?int, order: ?int, raw_text: ?string, certainty: ?string, hedge_raw: ?string, named_as: ?string}>, flags: list<string>}>
      */
-    public function many(iterable $ids): array
+    public function many(iterable $ids, bool $asFirstSaid = true): array
     {
         $ids = collect($ids)->map(fn ($id) => (int) $id)->all();
+        // where a reviewer changed the scribe, the entry said what the record held before (ScribeDecisions)
+        $before = $asFirstSaid ? ScribeDecisions::of($ids) : [];
         $copies = DB::table('manuscripts')->join('works', 'works.id', '=', 'manuscripts.work_id')->whereIn('manuscripts.id', $ids)
             ->get(['manuscripts.id', 'is_bika', 'scribe_id', 'scribe_name', 'scribe_certainty', 'scribe_hedge_raw', 'is_autograph', 'works.author_id'])
             ->keyBy('id');
@@ -73,6 +78,11 @@ final class ScribeRecord
             ->groupBy('manuscript_id');
         $names = DB::table('people')->whereIn('id', $rows->flatten(1)->pluck('person_id')->merge($copies->pluck('scribe_id'))->filter()->unique())
             ->pluck('name', 'id');
+        foreach ($before as $one) {
+            if (($one['before']['scribe_id'] ?? null) && ! isset($names[$one['before']['scribe_id']])) {
+                $names[$one['before']['scribe_id']] = DB::table('people')->where('id', $one['before']['scribe_id'])->value('name');
+            }
+        }
         $entries = [];
         foreach (DB::table('source_entries')->where('citable_type', Manuscript::class)->whereIn('citable_id', $ids)
             ->where(fn ($q) => $q->where('is_primary', 1)->orWhere('origin', SourceEntry::ORIGIN_CATALOGUE))
@@ -83,6 +93,16 @@ final class ScribeRecord
         $read = [];
         foreach ($ids as $id) {
             if ($copy = $copies->get($id)) {
+                if (isset($before[$id])) {
+                    foreach ($before[$id]['before'] as $column => $value) {
+                        $copy->{$column} = $value;
+                    }
+                    // the scribes' rows are of today: before the decision the record's columns were all there is to go by
+                    $read[$id] = ['entry_id' => $entries[$id] ?? null] + $this->one($copy, [], $names, decided: true);
+                    $read[$id]['flags'][] = self::DECIDED;
+
+                    continue;
+                }
                 $read[$id] = ['entry_id' => $entries[$id] ?? null] + $this->one($copy, $rows->get($id, collect())->values()->all(), $names);
             }
         }
@@ -131,7 +151,7 @@ final class ScribeRecord
      * @param  \Illuminate\Support\Collection<int, string>  $names
      * @return array{drafts: list<array<string, mixed>>, flags: list<string>}
      */
-    private function one(object $copy, array $rows, $names): array
+    private function one(object $copy, array $rows, $names, bool $decided = false): array
     {
         $drafts = [];
         $flags = [];
@@ -155,7 +175,7 @@ final class ScribeRecord
         if ($rows === [] && ($wording !== null || $copy->scribe_id)) {
             $drafts[] = self::draft(Attestation::STANCE_ASSERTS, name: $wording ?? $names[$copy->scribe_id] ?? null, person: $copy->scribe_id,
                 wording: $wording, certainty: self::blank($copy->scribe_certainty), hedge: self::blank($copy->scribe_hedge_raw));
-            if ($copy->scribe_id) {
+            if ($copy->scribe_id && ! $decided) {
                 $flags[] = self::PERSON_WITHOUT_ROW;
             }
         }

@@ -90,14 +90,14 @@ final class Gateway
      * Records what a reviewer decided about a statement. The judgement keeps the attestations that stood behind the
      * statement at that moment: after a rebuild it sits on whichever statement holds them (question 12 of the plan).
      *
-     * @param  array<string, mixed>  $more  reason, suggestion_id, undoes_id, previous_statement_id
+     * @param  array<string, mixed>  $more  reason, suggestion_id, undoes_id, previous_statement_id, decided_at
      */
     public function judge(Statement $statement, string $verdict, ?int $userId, array $more = []): Judgement
     {
         if (! in_array($verdict, Judgement::VERDICTS, true)) {
             throw new Refused("Unknown verdict «{$verdict}».");
         }
-        if ($unknown = array_diff(array_keys($more), ['reason', 'suggestion_id', 'undoes_id', 'previous_statement_id'])) {
+        if ($unknown = array_diff(array_keys($more), ['reason', 'suggestion_id', 'undoes_id', 'previous_statement_id', 'decided_at'])) {
             throw new Refused('Unknown column «' . implode('», «', $unknown) . '».');
         }
         $seen = $statement->attestations()->standing()->pluck('id');
@@ -107,7 +107,9 @@ final class Gateway
 
         return DB::transaction(function () use ($statement, $verdict, $userId, $more, $seen) {
             $judgement = Judgement::query()->create([
-                'statement_id' => $statement->id, 'verdict' => $verdict, 'user_id' => $userId, 'decided_at' => now(),
+                'statement_id' => $statement->id, 'verdict' => $verdict, 'user_id' => $userId,
+                // a decision carried over from before the model keeps its own day
+                'decided_at' => $more['decided_at'] ?? now(),
             ] + $more);
             $judgement->attestations()->attach($seen);
             if (isset($more['suggestion_id'])) {

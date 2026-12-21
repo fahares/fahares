@@ -1,0 +1,140 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Attestation;
+use App\Models\Entity;
+use App\Models\Judgement;
+use App\Models\Library;
+use App\Models\Manuscript;
+use App\Models\Person;
+use App\Models\Source;
+use App\Models\SourceEntry;
+use App\Models\Statement;
+use App\Models\User;
+use App\Models\Work;
+use App\Statements\Projector;
+use App\Statements\Readers\RecordFill;
+use App\Statements\Readers\ReviewedFill;
+use App\Statements\Registry;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+/**
+ * Step 14.804 (backlog item 206, phase 2 step 2): decisions about the scribe made before the model. The record's
+ * entry keeps what the record held before a reviewer changed it, and the reviewer's saying is accepted.
+ */
+class StatementReviewedFillTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Registry::sync();
+    }
+
+    private function copy(array $columns = []): Manuscript
+    {
+        $library = Library::create(['name' => 'کتابخانۀ آزمایشی ' . uniqid(), 'city' => 'قم', 'slug' => 'rf-lib-' . uniqid()]);
+        $work = Work::create(['primary_title' => 'اثر آزمایشی', 'clean_title' => 'اثر آزمایشی', 'slug' => 'rf-work-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1]);
+        $copy = Manuscript::create(['work_id' => $work->id, 'sequence_number' => 1, 'volume_number' => 1, 'page_start' => 1,
+            'library_id' => $library->id] + $columns);
+        $this->entry($copy, true);
+
+        return $copy;
+    }
+
+    private function entry(Manuscript $copy, bool $primary): SourceEntry
+    {
+        $source = Source::create(['code' => 'rf-' . uniqid(), 'kind' => Source::KIND_UNION_CATALOGUE,
+            'rank' => Source::KIND_RANKS[Source::KIND_UNION_CATALOGUE], 'title' => 'منبع آزمایشی']);
+
+        return SourceEntry::query()->where('citable_type', Manuscript::class)->where('citable_id', $copy->id)->where('is_primary', $primary)->first()
+            ?? SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $source->id,
+                'origin' => SourceEntry::ORIGIN_FANKHA, 'role' => SourceEntry::ROLE_ENTRY, 'is_primary' => $primary]);
+    }
+
+    private function decided(Manuscript $copy, array $old, array $new, ?int $user): void
+    {
+        DB::table('audit_logs')->insert(['user_id' => $user, 'auditable_type' => Manuscript::class, 'auditable_id' => $copy->id, 'action' => 'verify',
+            'old_values' => json_encode($old), 'new_values' => json_encode($new), 'created_at' => '2026-11-01 10:00:00']);
+    }
+
+    private function differences(Manuscript $copy): array
+    {
+        return (new Projector())->differences(Entity::for($copy));
+    }
+
+    public function test_a_scribe_a_reviewer_wrote_is_his_saying_and_the_entry_keeps_what_it_said(): void
+    {
+        $reviewer = User::factory()->create();
+        $copy = $this->copy(['scribe_name' => 'حسن بن حسین تبریزی']);
+        (new RecordFill())->scribes([$copy->id]);
+        $this->decided($copy, ['scribe_name' => 'حسن بن حسین'], ['scribe_name' => 'حسن بن حسین تبریزی', 'direct_edit' => true], $reviewer->id);
+
+        $tally = (new ReviewedFill())->decisions();
+        $this->assertSame([1, 1, 1], [$tally['copies'], $tally['attested'], $tally['judged']]);
+
+        $entry = Attestation::query()->standing()->where('method', 'record')->sole();
+        $this->assertSame('حسن بن حسین', $entry->value_text);
+        $manual = Attestation::query()->standing()->where('method', ReviewedFill::MANUAL)->sole();
+        $this->assertSame([Attestation::KIND_REVIEWER, 'حسن بن حسین تبریزی', null], [$manual->kind, $manual->value_text, $manual->source_entry_id]);
+        $judgement = Judgement::query()->sole();
+        $this->assertSame([Judgement::ACCEPT, $reviewer->id, '2026-11-01 10:00:00'], [$judgement->verdict, $judgement->user_id, (string) $judgement->decided_at]);
+        $this->assertSame(Statement::STATUS_ACCEPTED, Statement::query()->find($manual->statement_id)->status);
+        $this->assertSame([], $this->differences($copy));
+
+        // again: nothing is written twice
+        $before = [DB::table('attestations')->count(), DB::table('judgements')->count()];
+        $again = (new ReviewedFill())->decisions();
+        $this->assertSame([0, 0], [$again['attested'], $again['judged']]);
+        $this->assertSame($before, [DB::table('attestations')->count(), DB::table('judgements')->count()]);
+        // and the fill from the columns leaves the entry's old saying alone
+        $this->assertSame(0, (new RecordFill())->scribes([$copy->id])['added']);
+    }
+
+    public function test_a_scribe_a_reviewer_took_away_is_rejected(): void
+    {
+        $reviewer = User::factory()->create();
+        $copy = $this->copy();
+        $this->decided($copy, ['scribe_name' => 'رضاقلی مافی'], ['scribe_name' => null, 'suggestion_id' => null], $reviewer->id);
+
+        $tally = (new ReviewedFill())->decisions();
+        $this->assertSame([1, 0, 1], [$tally['copies'], $tally['attested'], $tally['judged']]);
+        $this->assertSame('رضاقلی مافی', Attestation::query()->standing()->sole()->value_text);
+        $this->assertSame(Judgement::REJECT, Judgement::query()->sole()->verdict);
+        $this->assertSame([], $this->differences($copy));
+    }
+
+    public function test_a_name_that_followed_its_person_is_no_decision(): void
+    {
+        $copy = $this->copy(['scribe_name' => 'حسن بن حسین']);
+        $this->decided($copy, ['scribe_name' => 'حسن'], ['scribe_name' => 'حسن بن حسین', 'followed_person' => 5], null);
+
+        $this->assertSame(0, (new ReviewedFill())->decisions()['copies']);
+    }
+
+    public function test_the_scribe_of_a_merged_record_is_its_entrys_saying_kept_as_another_opinion(): void
+    {
+        $reviewer = User::factory()->create();
+        $copy = $this->copy(['scribe_name' => 'حسن بن حسین']);
+        $merged = $this->entry($copy, false);
+        (new RecordFill())->scribes([$copy->id]);
+        $id = DB::table('field_suggestions')->insertGetId(['suggestable_type' => Manuscript::class, 'suggestable_id' => $copy->id, 'kind' => 'field',
+            'field_name' => 'scribe_name', 'current_value' => 'حسن بن حسین', 'suggested_value' => 'علی بن احمد', 'status' => 'approved',
+            'standing' => 'alternative', 'resolution' => json_encode(['applied' => false, 'origin' => 'merge', 'merged_id' => 1]),
+            'reviewed_by' => $reviewer->id, 'reviewed_at' => '2026-11-02 09:00:00', 'created_at' => now(), 'updated_at' => now()]);
+
+        $tally = (new ReviewedFill())->alternatives();
+        $this->assertSame([1, 1, 1, 0], [$tally['suggestions'], $tally['attested'], $tally['judged'], $tally['without_entry']]);
+        $attestation = Attestation::query()->where('method', ReviewedFill::MERGED)->sole();
+        $this->assertSame([$merged->id, 'علی بن احمد', $id], [$attestation->source_entry_id, $attestation->value_text, $attestation->suggestion_id]);
+        $this->assertSame(Statement::STATUS_ALTERNATIVE, Statement::query()->find($attestation->statement_id)->status);
+        // the record still shows its own scribe
+        $this->assertSame([], $this->differences($copy));
+        $this->assertSame(0, (new RecordFill())->scribes([$copy->id])['retracted']);
+
+        $again = (new ReviewedFill())->alternatives();
+        $this->assertSame([0, 0], [$again['attested'], $again['judged']]);
+    }
+}
