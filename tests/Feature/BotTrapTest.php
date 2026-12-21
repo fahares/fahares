@@ -75,6 +75,11 @@ class BotTrapTest extends TestCase
         $this->client($cloudflare)->get(route('home'))->assertOk();
         $this->assertSame(0, (int) DB::table('bot_trap_daily')->where('ip', $cloudflare)->value('banned'));
 
+        $google = $this->ip('66.249.66.');
+        $this->client($google)->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'])->get('/fa/stacks/5')->assertOk();
+        $this->client($google)->get(route('home'))->assertOk();
+        $this->assertSame(0, (int) DB::table('bot_trap_daily')->where('ip', $google)->value('banned'));
+
         $iran = $this->ip('203.0.113.');
         GeoCountry::fake(fn () => 'IR');
         $this->client($iran)->get('/fa/stacks/5')->assertOk();

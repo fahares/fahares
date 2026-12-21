@@ -19736,3 +19736,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پنل:** بخش `data-bot-trap` در `admin/member_stats`: آمار روزانه و ۴۰ نشانی با بیشترین بار.
 - **آزمون:** `BotTrapTest` (پیوند و robots، شمردن و بستن و باز شدن پس از یک روز، نبستن WARP و کلودفلر و ایران، پنل و پاک‌سازی).
 
+### گام ۱۴.۷۹۱: `limit_req zone=clients`
+- **سنجش:** `docker logs coolify-proxy --since 6m`: ‏۲٬۵۵۶ درخواست از `35.208.218.109`، بیشتر `/fa/manuscripts/X` (۲٬۱۷۱) و برگه‌های منبع، بی هیچ درخواست CSS، JS یا تصویر و بی درخواست `/stacks/`. جدول `bot_trap_daily` تهی ماند.
+- **`docker/nginx.conf`:** `geo $client_addr $shared_addr` با بازه‌های `CloudflareClientIp::RANGES` و WARP (`104.28.0.0/16`، `2a09:bac0::/29`)؛ `map $http_user_agent $search_engine` (`googlebot|bingbot|yandexbot|duckduckbot|google-inspectiontool`)؛ `map "$shared_addr$search_engine" $paced_client` که فقط برای `00` نشانی را می‌دهد؛ `limit_req_zone $paced_client zone=clients:10m rate=90r/m` و `limit_req zone=clients burst=90 nodelay` در `location = /index.php`.
+- **آزمون در nginx 1.27:** کلید `35.208.218.109` نشانی را گرفت؛ `1.2.3.4, 104.28.5.5`، `172.68.1.1` و Googlebot کلید تهی گرفتند. با یک `location` ایستا و همین سقف، از ۱۲۰ درخواست یک نشانی ۹۱ تا ۲۰۰ گرفت و ۲۹ تا رد شد؛ از `104.28.1.1` هر ۱۲۰ تا ۲۰۰ گرفت. (`return` پیش از مرحلۀ `limit_req` پاسخ می‌دهد و برای این آزمون به کار نمی‌آید.)
+
+### گام ۱۴.۷۹۳: `BotTrap::SEARCH_ENGINES`
+- **تله در تولید، ۲۹ آذر، نیم ساعت پس از استقرار:** ۱۳ ردیف `bot_trap_daily`، همه `banned=1`: ‏۱۲ نشانی `198.105.176.*` با `ExaSearchBot/1.0` و `216.73.219.18` با `ClaudeBot`.
+- **کد:** `BotTrap::bannable($ip, $country, $agent)` برای `SEARCH_ENGINES` = `/googlebot|bingbot|yandexbot|duckduckbot|google-inspectiontool/i` (همان `$search_engine` در `docker/nginx.conf`) `false` می‌دهد.
+- **آزمون:** `BotTrapTest::test_cloudflare_and_iran_addresses_are_counted_but_not_refused` نشانی `66.249.66.*` با Googlebot را هم می‌سنجد.
+
+### گام ۱۴.۷۹۷: حذف `compare` از `page_views`
+- **پشتیبان:** `scripts/dev/prod-run task-management -- '… php artisan tinker /tmp/pv797/backup.php < /dev/null …'`؛ خروجی «ROWS 7941 DAILY 2390»، در `fahares-sources/backups/step13/page-views-compare-before-14.797.json.gz` (کلیدهای `page_views` و `page_view_daily_2026_12_19`).
+- **حذف:** `DB::table('page_views')->whereIn('day', ['2026-12-19', '2026-12-20'])->where('type', 'page')->where('ref', 'compare')->where('is_member', 0)->delete()` → «deleted 7941». سپس `PageViews::dayRows('2026-12-19')` در یک تراکنش جای ردیف‌های آن روز `page_view_daily` را گرفت (۲٬۳۸۰ ردیف)، همان کار `PageViews::aggregate()`.
+- **پس از اجرا:** `_site` ‏۲۰۲۶-۱۲-۱۹: ‏۲٬۸۴۶ بازدید و ۱٬۷۷۳ بازدیدکننده؛ `page_views` ‏۲۰۲۶-۱۲-۲۰: ‏۱٬۴۱۰ و ۷۵۷؛ دو ردیف `compare` ماند. `fahares:reviewed-drift`: «Every reviewed correction still holds.»
+
