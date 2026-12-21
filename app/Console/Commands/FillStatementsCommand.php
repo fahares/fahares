@@ -23,6 +23,8 @@ class FillStatementsCommand extends Command
         {--to= : Stop after this manuscript id}
         {--limit= : Read at most this many copies}
         {--chunk=1000 : Copies read at a time}
+        {--catalogue= : Read the own lines of this library catalogue again (sources.code), not the columns of the records}
+        {--reader= : The reader of the catalogue, when its code does not name it (golpayegani, masjid-azam)}
         {--dry-run : Count what would be written and write nothing}';
 
     protected $description = 'Attest what the records\' columns say of a property, in step with the columns';
@@ -41,6 +43,9 @@ class FillStatementsCommand extends Command
         }
 
         $dry = (bool) $this->option('dry-run');
+        if ($this->option('catalogue')) {
+            return $this->catalogue($dry);
+        }
         $total = ['copies' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'refused' => []];
         $last = max(0, (int) $this->option('from') - 1);
         $limit = $this->option('limit') === null ? PHP_INT_MAX : (int) $this->option('limit');
@@ -68,6 +73,47 @@ class FillStatementsCommand extends Command
         }
         $this->info(sprintf('%s%d copies: %d kept, %d added, %d retracted, %d refused.%s', $dry ? '[dry run] ' : '', $total['copies'], $total['kept'],
             $total['added'], $total['retracted'], count($total['refused']), $total['copies'] ? ' To go on from here: --from=' . ($last + 1) : ''));
+
+        return $total['refused'] === [] ? self::SUCCESS : self::FAILURE;
+    }
+
+    /** The attestations of one catalogue, from its own lines: --from, --to and --limit go by entry id. */
+    private function catalogue(bool $dry): int
+    {
+        $source = \App\Models\Source::query()->where('code', $this->option('catalogue'))->first();
+        $reader = $this->option('reader') ?: (ReadCopyLinesCommand::BY_CODE[$this->option('catalogue')] ?? null);
+        if (! $source || ! isset(ReadCopyLinesCommand::READERS[$reader])) {
+            $this->error($source ? 'Name the reader with --reader (' . implode(', ', array_keys(ReadCopyLinesCommand::READERS)) . ')' : 'No source ' . $this->option('catalogue'));
+
+            return self::FAILURE;
+        }
+        $fill = new \App\Statements\Readers\CatalogueFill();
+        $total = ['entries' => 0, 'said' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'refused' => []];
+        $last = max(0, (int) $this->option('from') - 1);
+        $limit = $this->option('limit') === null ? PHP_INT_MAX : (int) $this->option('limit');
+
+        while ($total['entries'] < $limit) {
+            $ids = DB::table('source_entries')->where('source_id', $source->id)->where('id', '>', $last)
+                ->when($this->option('to'), fn ($q, $to) => $q->where('id', '<=', (int) $to))
+                ->orderBy('id')->limit(min((int) $this->option('chunk'), $limit - $total['entries']))->pluck('id');
+            if ($ids->isEmpty()) {
+                break;
+            }
+            $tally = $fill->scribes($source, $reader, $ids, $dry);
+            foreach (['said', 'kept', 'added', 'retracted'] as $key) {
+                $total[$key] += $tally[$key];
+            }
+            $total['entries'] += $ids->count();
+            $total['refused'] += $tally['refused'];
+            $last = $ids->last();
+        }
+
+        foreach (array_slice($total['refused'], 0, 20, true) as $id => $why) {
+            $this->warn("refused, entry {$id}: {$why}");
+        }
+        $this->info(sprintf('%s%d entries, %d say something of the scribe: %d kept, %d added, %d retracted, %d refused.%s', $dry ? '[dry run] ' : '',
+            $total['entries'], $total['said'], $total['kept'], $total['added'], $total['retracted'], count($total['refused']),
+            $total['entries'] ? ' To go on from here: --from=' . ($last + 1) : ''));
 
         return $total['refused'] === [] ? self::SUCCESS : self::FAILURE;
     }

@@ -110,7 +110,7 @@ final class RecordFill
     }
 
     /** @param  \Illuminate\Support\Collection<int, int>  $entities  the entity of each person who has one */
-    private static function ofDraft(array $draft, $entities): string
+    public static function ofDraft(array $draft, $entities): string
     {
         $absent = $draft['stance'] === Attestation::STANCE_ABSENT;
 
@@ -121,7 +121,7 @@ final class RecordFill
             $draft['raw_text'], $draft['certainty'], $draft['hedge_raw'], $draft['order'], $draft['named_as'], true);
     }
 
-    private static function signature(string $stance, ?int $entity, ?string $text, ?string $wording, ?string $certainty, ?string $hedge, ?int $order,
+    public static function signature(string $stance, ?int $entity, ?string $text, ?string $wording, ?string $certainty, ?string $hedge, ?int $order,
         ?string $namedAs, bool $ownEntry): string
     {
         return json_encode([$stance, $entity, $text, $wording, $certainty, $hedge, $order, $namedAs, $ownEntry], JSON_UNESCAPED_UNICODE);

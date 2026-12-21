@@ -111,7 +111,7 @@ final class ScribeRecord
         return [
             'property' => 'scribe',
             'kind' => Attestation::KIND_SOURCE,
-            'method' => self::METHOD,
+            'method' => $draft['method'] ?? self::METHOD,
             'stance' => $draft['stance'],
             'value' => $draft['stance'] === Attestation::STANCE_ABSENT ? null
                 : Value::name((string) $draft['name'], $person ? Entity::for($person)->id : null),
@@ -119,7 +119,8 @@ final class ScribeRecord
                 'order' => $draft['order'] ? ['value_number' => $draft['order']] : null,
                 'named_as' => $draft['named_as'] ? ['value_term' => $draft['named_as']] : null,
             ]),
-            'more' => array_filter(['raw_text' => $draft['raw_text'], 'certainty' => $draft['certainty'], 'hedge_raw' => $draft['hedge_raw']])
+            'more' => array_filter(['raw_text' => $draft['raw_text'], 'certainty' => $draft['certainty'], 'hedge_raw' => $draft['hedge_raw'],
+                'reader' => $draft['reader'] ?? null])
                 // a copy with no entry of its own (eight of them) speaks for itself
                 + ($entry ? [] : ['citation_raw' => 'record']),
         ] + ($entry ? ['entry' => $entry] : ['subject' => Entity::for(Manuscript::query()->findOrFail($copy))]);
@@ -227,7 +228,7 @@ final class ScribeRecord
     }
 
     /** @return array{stance: string, name: ?string, person_id: ?int, order: ?int, raw_text: ?string, certainty: ?string, hedge_raw: ?string, named_as: ?string} */
-    private static function draft(string $stance, ?string $name = null, ?int $person = null, ?int $order = null, ?string $wording = null,
+    public static function draft(string $stance, ?string $name = null, ?int $person = null, ?int $order = null, ?string $wording = null,
         ?string $certainty = null, ?string $hedge = null): array
     {
         return ['stance' => $stance, 'name' => $name, 'person_id' => $person, 'order' => $order, 'raw_text' => $wording,
