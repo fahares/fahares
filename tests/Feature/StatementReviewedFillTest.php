@@ -97,13 +97,18 @@ class StatementReviewedFillTest extends TestCase
     {
         $reviewer = User::factory()->create();
         $copy = $this->copy();
-        $this->decided($copy, ['scribe_name' => 'رضاقلی مافی'], ['scribe_name' => null, 'suggestion_id' => null], $reviewer->id);
+        // the person the record named then is gone since
+        $this->decided($copy, ['scribe_id' => 99999999, 'scribe_name' => 'رضاقلی مافی'], ['scribe_id' => null, 'scribe_name' => null], $reviewer->id);
 
         $tally = (new ReviewedFill())->decisions();
         $this->assertSame([1, 0, 1], [$tally['copies'], $tally['attested'], $tally['judged']]);
         $this->assertSame('رضاقلی مافی', Attestation::query()->standing()->sole()->value_text);
         $this->assertSame(Judgement::REJECT, Judgement::query()->sole()->verdict);
         $this->assertSame([], $this->differences($copy));
+
+        $before = [DB::table('attestations')->count(), DB::table('judgements')->count()];
+        (new ReviewedFill())->decisions();
+        $this->assertSame($before, [DB::table('attestations')->count(), DB::table('judgements')->count()]);
     }
 
     public function test_a_name_that_followed_its_person_is_no_decision(): void

@@ -97,6 +97,10 @@ final class ScribeRecord
                     foreach ($before[$id]['before'] as $column => $value) {
                         $copy->{$column} = $value;
                     }
+                    // a person who has since been merged away or deleted: the name is what is left of what the entry said
+                    if ($copy->scribe_id && empty($names[$copy->scribe_id])) {
+                        $copy->scribe_id = null;
+                    }
                     // the scribes' rows are of today: before the decision the record's columns were all there is to go by
                     $read[$id] = ['entry_id' => $entries[$id] ?? null] + $this->one($copy, [], $names, decided: true);
                     $read[$id]['flags'][] = self::DECIDED;
