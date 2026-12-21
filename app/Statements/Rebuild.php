@@ -271,7 +271,7 @@ final class Rebuild
 
         if ($statement->wasRecentlyCreated) {
             foreach ($qualifiers->get($first->id, []) as $q) {
-                if ($q->qualifier !== 'order') {
+                if (! in_array($q->qualifier, ValueKey::NOT_IN_KEY, true)) {
                     DB::table('statement_qualifiers')->insert(['statement_id' => $statement->id] + array_diff_key((array) $q,
                         ['id' => 0, 'attestation_id' => 0]));
                 }

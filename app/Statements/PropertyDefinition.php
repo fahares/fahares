@@ -33,7 +33,7 @@ final class PropertyDefinition
     public const STAGES = [self::STAGE_LEGACY, self::STAGE_SHADOW, self::STAGE_LIVE];
 
     /** The qualifiers, defined once for every property (section 5.4). */
-    public const QUALIFIERS = ['part', 'role_label', 'time', 'place', 'label', 'order', 'kind'];
+    public const QUALIFIERS = ['part', 'role_label', 'time', 'place', 'label', 'order', 'kind', 'named_as'];
 
     /**
      * @param  string  $key  stable, and without the subject's type in it (`scribe`, not `manuscript.scribe`)

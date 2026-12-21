@@ -1,0 +1,241 @@
+<?php
+
+namespace App\Statements\Readers;
+
+use App\Models\Attestation;
+use App\Models\Entity;
+use App\Models\Manuscript;
+use App\Models\ManuscriptPerson;
+use App\Models\Person;
+use App\Models\SourceEntry;
+use App\Statements\Value;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * What a copy's own columns say of its scribe today, as drafts of attestations (backlog item 206, step 14.802;
+ * docs/plans/statement-model-phase2.md, step 1). It reads `manuscripts.is_bika`, `scribe_id`, `scribe_name` with its
+ * doubt, and the `manuscript_people` rows of the role «scribe», and writes nothing.
+ *
+ * The speaker is the entry the record was made from: its first entry (Fankha's), or the one catalogue entry of a copy
+ * that came from a library's catalogue. The method is `record`: read from today's columns, not from the source's text.
+ *
+ * A scribe the source named as the work's author («کاتب = مؤلف») is kept as the person he is (the user's decision,
+ * 29 Azar 1405), with the qualifier `named_as` on the attestation.
+ */
+final class ScribeRecord
+{
+    public const METHOD = 'record';
+
+    /** The record says «no scribe is named» and names one. */
+    public const BIKA_AND_SCRIBE = 'bika_and_scribe';
+
+    /** Two scribes' rows hold one position. */
+    public const SHARED_POSITION = 'shared_position';
+
+    /** The first scribe's row is not the person of `scribe_id`. */
+    public const FIRST_ROW_DIFFERS = 'first_row_differs';
+
+    /** `scribe_id` is set and the copy has no scribes' row. */
+    public const PERSON_WITHOUT_ROW = 'person_without_row';
+
+    /** A bare name that is a role, not a name: «مؤلف», «به خط مؤلف», «مترجم». */
+    public const ROLE_WORD = 'role_word';
+
+    /** A bare name that points at someone through a role: «پسر مؤلف». */
+    public const KIN_OF_ROLE = 'kin_of_role';
+
+    /** A bare name that says nothing: «نامشخص». */
+    public const NOT_A_NAME = 'not_a_name';
+
+    /** One bare name that reads as two («الف و ب») and has not been split into rows. */
+    public const MAYBE_SEVERAL = 'maybe_several';
+
+    /** Marked as the author's own hand, and the scribe is someone else than the work's author. */
+    public const AUTOGRAPH_OTHER_SCRIBE = 'autograph_other_scribe';
+
+    /** Marked as the author's own hand, and no scribe is recorded. */
+    public const AUTOGRAPH_NO_SCRIBE = 'autograph_no_scribe';
+
+    private const ROLES = 'م[ؤو]لف|مصنف|مترجم|ناظم|شارح|محشی|جامع|گردآورنده|مصحح';
+
+    /**
+     * @param  iterable<int>  $ids  manuscripts
+     * @return array<int, array{entry_id: ?int, drafts: list<array{stance: string, name: ?string, person_id: ?int, order: ?int, raw_text: ?string, certainty: ?string, hedge_raw: ?string, named_as: ?string}>, flags: list<string>}>
+     */
+    public function many(iterable $ids): array
+    {
+        $ids = collect($ids)->map(fn ($id) => (int) $id)->all();
+        $copies = DB::table('manuscripts')->join('works', 'works.id', '=', 'manuscripts.work_id')->whereIn('manuscripts.id', $ids)
+            ->get(['manuscripts.id', 'is_bika', 'scribe_id', 'scribe_name', 'scribe_certainty', 'scribe_hedge_raw', 'is_autograph', 'works.author_id'])
+            ->keyBy('id');
+        $rows = DB::table('manuscript_people')->whereIn('manuscript_id', $ids)->where('role', ManuscriptPerson::SCRIBE)
+            ->orderBy('position')->orderBy('id')->get(['manuscript_id', 'person_id', 'name', 'certainty', 'hedge_raw', 'position'])
+            ->groupBy('manuscript_id');
+        $names = DB::table('people')->whereIn('id', $rows->flatten(1)->pluck('person_id')->merge($copies->pluck('scribe_id'))->filter()->unique())
+            ->pluck('name', 'id');
+        $entries = [];
+        foreach (DB::table('source_entries')->where('citable_type', Manuscript::class)->whereIn('citable_id', $ids)
+            ->where(fn ($q) => $q->where('is_primary', 1)->orWhere('origin', SourceEntry::ORIGIN_CATALOGUE))
+            ->orderByDesc('is_primary')->orderBy('id')->get(['id', 'citable_id']) as $entry) {
+            $entries[$entry->citable_id] ??= $entry->id;
+        }
+
+        $read = [];
+        foreach ($ids as $id) {
+            if ($copy = $copies->get($id)) {
+                $read[$id] = ['entry_id' => $entries[$id] ?? null] + $this->one($copy, $rows->get($id, collect())->values()->all(), $names);
+            }
+        }
+
+        return $read;
+    }
+
+    /** @return array{entry_id: ?int, drafts: list<array<string, mixed>>, flags: list<string>} */
+    public function of(int $id): array
+    {
+        return $this->many([$id])[$id] ?? ['entry_id' => null, 'drafts' => [], 'flags' => []];
+    }
+
+    /**
+     * A draft as the gateway takes it: `(new Gateway)->attest(...$reader->arguments($draft, $read, $copy))`.
+     *
+     * @param  array<string, mixed>  $draft
+     * @param  array{entry_id: ?int}  $read
+     * @return array<string, mixed>
+     */
+    public function arguments(array $draft, array $read, Manuscript $copy): array
+    {
+        $entry = $read['entry_id'] ? SourceEntry::query()->find($read['entry_id']) : null;
+        $person = $draft['person_id'] ? Person::query()->find($draft['person_id']) : null;
+
+        return [
+            'property' => 'scribe',
+            'kind' => Attestation::KIND_SOURCE,
+            'method' => self::METHOD,
+            'stance' => $draft['stance'],
+            'value' => $draft['stance'] === Attestation::STANCE_ABSENT ? null
+                : Value::name((string) $draft['name'], $person ? Entity::for($person)->id : null),
+            'qualifiers' => array_filter([
+                'order' => $draft['order'] ? ['value_number' => $draft['order']] : null,
+                'named_as' => $draft['named_as'] ? ['value_term' => $draft['named_as']] : null,
+            ]),
+            'more' => array_filter(['raw_text' => $draft['raw_text'], 'certainty' => $draft['certainty'], 'hedge_raw' => $draft['hedge_raw']])
+                // a copy with no entry of its own (eight of them) speaks for itself
+                + ($entry ? [] : ['citation_raw' => 'record']),
+        ] + ($entry ? ['entry' => $entry] : ['subject' => Entity::for($copy)]);
+    }
+
+    /**
+     * @param  list<object>  $rows
+     * @param  \Illuminate\Support\Collection<int, string>  $names
+     * @return array{drafts: list<array<string, mixed>>, flags: list<string>}
+     */
+    private function one(object $copy, array $rows, $names): array
+    {
+        $drafts = [];
+        $flags = [];
+        $wording = self::blank($copy->scribe_name);
+
+        if ($copy->is_bika) {
+            $drafts[] = self::draft(Attestation::STANCE_ABSENT);
+        }
+        foreach ($rows as $i => $row) {
+            // the first scribe's row is kept by the record's columns: his name as the source wrote it and his doubt
+            $first = $i === 0 && $row->person_id !== null && $row->person_id === $copy->scribe_id;
+            $drafts[] = self::draft(Attestation::STANCE_ASSERTS,
+                name: self::blank($row->name) ?? ($first ? $wording : null) ?? ($row->person_id ? $names[$row->person_id] ?? null : null),
+                person: $row->person_id,
+                order: $i + 1,
+                wording: $wording,
+                certainty: self::blank($row->certainty) ?? ($first ? self::blank($copy->scribe_certainty) : null),
+                hedge: self::blank($row->hedge_raw) ?? ($first ? self::blank($copy->scribe_hedge_raw) : null),
+            );
+        }
+        if ($rows === [] && ($wording !== null || $copy->scribe_id)) {
+            $drafts[] = self::draft(Attestation::STANCE_ASSERTS, name: $wording ?? $names[$copy->scribe_id] ?? null, person: $copy->scribe_id,
+                wording: $wording, certainty: self::blank($copy->scribe_certainty), hedge: self::blank($copy->scribe_hedge_raw));
+            if ($copy->scribe_id) {
+                $flags[] = self::PERSON_WITHOUT_ROW;
+            }
+        }
+
+        $said = array_values(array_filter($drafts, fn (array $d) => $d['stance'] === Attestation::STANCE_ASSERTS));
+        if ($copy->is_bika && $said !== []) {
+            $flags[] = self::BIKA_AND_SCRIBE;
+        }
+        if (count($rows) !== count(array_unique(array_map(fn ($r) => (int) $r->position, $rows)))) {
+            $flags[] = self::SHARED_POSITION;
+        }
+        if ($rows !== [] && $rows[0]->person_id !== $copy->scribe_id) {
+            $flags[] = self::FIRST_ROW_DIFFERS;
+        }
+        foreach ($said as $draft) {
+            if ($draft['person_id'] === null && ($flag = self::wordFlag((string) $draft['name'], count($said)))) {
+                $flags[] = $flag;
+            }
+        }
+        if ($copy->is_autograph) {
+            $flags = array_merge($flags, $this->asAuthor($drafts, $said, $copy->author_id));
+        }
+
+        return ['drafts' => $drafts, 'flags' => array_values(array_unique($flags))];
+    }
+
+    /**
+     * The copy is marked as the author's own hand: the scribe who is the work's author was named as «the author».
+     *
+     * @param  list<array<string, mixed>>  $drafts  changed in place
+     * @param  list<array<string, mixed>>  $said
+     * @return list<string>
+     */
+    private function asAuthor(array &$drafts, array $said, ?int $author): array
+    {
+        if ($said === []) {
+            return [self::AUTOGRAPH_NO_SCRIBE];
+        }
+        foreach ($drafts as &$draft) {
+            if ($draft['stance'] === Attestation::STANCE_ASSERTS && $author !== null && $draft['person_id'] === $author) {
+                $draft['named_as'] = 'author';
+
+                return [];
+            }
+        }
+        unset($draft);
+        // a bare «مؤلف» of a work with no author's record is still the author
+        foreach ($drafts as &$draft) {
+            if ($draft['person_id'] === null && preg_match('/^(?:به )?(?:خط )?(?:م[ؤو]لف|مصنف)$/u', trim((string) $draft['name']))) {
+                $draft['named_as'] = 'author';
+
+                return [];
+            }
+        }
+
+        return [self::AUTOGRAPH_OTHER_SCRIBE];
+    }
+
+    private static function wordFlag(string $name, int $said): ?string
+    {
+        $name = trim(preg_replace('/\s+/u', ' ', str_replace("\u{200C}", ' ', $name)));
+
+        return match (true) {
+            (bool) preg_match('/^(?:به )?(?:خط )?(?:' . self::ROLES . ')(?: کتاب| رساله| اثر)?$/u', $name) => self::ROLE_WORD,
+            (bool) preg_match('/^(?:پسر|فرزند|نواده|نوه|برادر|پدر|شاگرد|داماد|سبط)\S* (?:' . self::ROLES . ')$/u', $name) => self::KIN_OF_ROLE,
+            (bool) preg_match('/^(?:نامشخص|نامعلوم|ناشناس|ناشناخته|مجهول|نامعین|\?|؟|-|—)$/u', $name) => self::NOT_A_NAME,
+            $said === 1 && (bool) preg_match('/\S{2,} \S.* و \S{2,} \S/u', $name) && ! preg_match('/معروف|مشهور|شهیر|ملقب|متخلص|مدعو/u', $name) => self::MAYBE_SEVERAL,
+            default => null,
+        };
+    }
+
+    /** @return array{stance: string, name: ?string, person_id: ?int, order: ?int, raw_text: ?string, certainty: ?string, hedge_raw: ?string, named_as: ?string} */
+    private static function draft(string $stance, ?string $name = null, ?int $person = null, ?int $order = null, ?string $wording = null,
+        ?string $certainty = null, ?string $hedge = null): array
+    {
+        return ['stance' => $stance, 'name' => $name, 'person_id' => $person, 'order' => $order, 'raw_text' => $wording,
+            'certainty' => $certainty, 'hedge_raw' => $hedge, 'named_as' => null];
+    }
+
+    private static function blank(?string $value): ?string
+    {
+        return $value === null || trim($value) === '' ? null : $value;
+    }
+}
