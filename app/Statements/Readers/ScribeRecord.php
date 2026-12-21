@@ -97,13 +97,13 @@ final class ScribeRecord
     }
 
     /**
-     * A draft as the gateway takes it: `(new Gateway)->attest(...$reader->arguments($draft, $read, $copy))`.
+     * A draft as the gateway takes it: `(new Gateway)->attest(...$reader->arguments($draft, $read, $copyId))`.
      *
      * @param  array<string, mixed>  $draft
      * @param  array{entry_id: ?int}  $read
      * @return array<string, mixed>
      */
-    public function arguments(array $draft, array $read, Manuscript $copy): array
+    public function arguments(array $draft, array $read, int $copy): array
     {
         $entry = $read['entry_id'] ? SourceEntry::query()->find($read['entry_id']) : null;
         $person = $draft['person_id'] ? Person::query()->find($draft['person_id']) : null;
@@ -122,7 +122,7 @@ final class ScribeRecord
             'more' => array_filter(['raw_text' => $draft['raw_text'], 'certainty' => $draft['certainty'], 'hedge_raw' => $draft['hedge_raw']])
                 // a copy with no entry of its own (eight of them) speaks for itself
                 + ($entry ? [] : ['citation_raw' => 'record']),
-        ] + ($entry ? ['entry' => $entry] : ['subject' => Entity::for($copy)]);
+        ] + ($entry ? ['entry' => $entry] : ['subject' => Entity::for(Manuscript::query()->findOrFail($copy))]);
     }
 
     /**

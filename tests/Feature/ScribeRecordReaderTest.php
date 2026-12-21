@@ -69,7 +69,7 @@ class ScribeRecordReaderTest extends TestCase
     {
         $read = $this->reader->of($copy->id);
         foreach ($read['drafts'] as $draft) {
-            (new Gateway())->attest(...$this->reader->arguments($draft, $read, $copy));
+            (new Gateway())->attest(...$this->reader->arguments($draft, $read, $copy->id));
         }
         (new Rebuild())->of(Entity::for($copy));
 
