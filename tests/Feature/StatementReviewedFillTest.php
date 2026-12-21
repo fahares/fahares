@@ -137,4 +137,35 @@ class StatementReviewedFillTest extends TestCase
         $again = (new ReviewedFill())->alternatives();
         $this->assertSame([0, 0], [$again['attested'], $again['judged']]);
     }
+
+    public function test_a_decision_that_keeps_the_person_and_changes_the_wording_shows_the_new_wording(): void
+    {
+        $reviewer = User::factory()->create();
+        $scribe = Person::create(['name' => 'محمد صالح جهرمی', 'normalized_name' => 'محمد صالح جهرمی', 'slug' => 'rf-' . uniqid()]);
+        $copy = $this->copy(['scribe_id' => $scribe->id, 'scribe_name' => 'محمد صالح بن عباس جهرمی']);
+        $this->decided($copy, ['scribe_name' => 'محمد صالح بن عباس جهرمی کاشانی'], ['scribe_name' => 'محمد صالح بن عباس جهرمی', 'direct_edit' => true], $reviewer->id);
+
+        (new ReviewedFill())->decisions();
+
+        // one person, one statement, two wordings: the reviewer's is the one in effect
+        $this->assertSame(1, Statement::query()->count());
+        $this->assertSame([], $this->differences($copy));
+    }
+
+    public function test_of_two_entries_of_one_rank_the_one_the_record_was_made_from_speaks_first(): void
+    {
+        $copy = $this->copy();
+        // the merged record's entry is the older one
+        SourceEntry::query()->where('citable_id', $copy->id)->where('citable_type', Manuscript::class)->delete();
+        $merged = $this->entry($copy, false);
+        $own = $this->entry($copy, true);
+        $copy->update(['scribe_name' => 'حسن بن حسین']);
+        (new RecordFill())->scribes([$copy->id]);
+        (new \App\Statements\Gateway())->attest('scribe', Attestation::KIND_SOURCE, ReviewedFill::MERGED, \App\Statements\Value::name('علی بن احمد'), entry: $merged);
+        (new \App\Statements\Rebuild())->of(Entity::for($copy));
+
+        $this->assertLessThan($own->id, $merged->id);
+        $this->assertSame($own->id, Attestation::query()->where('method', 'record')->sole()->source_entry_id);
+        $this->assertSame([], $this->differences($copy));
+    }
 }

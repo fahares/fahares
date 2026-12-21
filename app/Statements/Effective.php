@@ -53,8 +53,11 @@ final class Effective
 
         $accepted = $statements->where('status', Statement::STATUS_ACCEPTED);
         if ($accepted->isNotEmpty()) {
+            // the wording of an accepted value is the reviewer's or the user's own, the latest, where they wrote one: a
+            // decision may keep the person and change how the name is written
             $chosen = $accepted->map(fn (Statement $s) => ['statement' => $s, 'basis' => self::JUDGED,
-                'attestation' => $attestations->firstWhere('statement_id', $s->id)]);
+                'attestation' => $attestations->where('statement_id', $s->id)->where('kind', '!=', Attestation::KIND_SOURCE)->sortByDesc('id')->first()
+                    ?? $attestations->firstWhere('statement_id', $s->id)]);
         } else {
             $candidates = $statements->where('status', Statement::STATUS_CANDIDATE)->keyBy('id');
             $said = $attestations->filter(fn (Attestation $a) => $a->kind === Attestation::KIND_SOURCE && $candidates->has($a->statement_id));
@@ -91,6 +94,8 @@ final class Effective
                 $entry?->origin === SourceEntry::ORIGIN_MATCH && $entry->status !== SourceEntry::STATUS_VERIFIED,
                 $entry?->source?->rank ?? Source::KIND_RANKS[Source::KIND_OTHER],
                 $entry?->origin === SourceEntry::ORIGIN_FANKHA_CITATION,
+                // among entries that rank alike (two of Fankha's after a merge), the one the record was made from
+                $entry !== null && ! $entry->is_primary,
                 $entry?->id ?? 0,
                 $a->id,
             ];
