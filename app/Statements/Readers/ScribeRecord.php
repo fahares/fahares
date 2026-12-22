@@ -56,6 +56,12 @@ final class ScribeRecord
     /** Marked as the author's own hand, and no scribe is recorded. */
     public const AUTOGRAPH_NO_SCRIBE = 'autograph_no_scribe';
 
+    /** «No scribe named», and scribes' rows that a merged record brought: the rows are not read as this record's saying. */
+    public const MERGED_ROWS = 'merged_rows';
+
+    /** The first scribe's row holds a doubt that the record's own columns do not. */
+    public const DOUBT_ONLY_ON_ROW = 'doubt_only_on_row';
+
     /** A reviewer changed the scribe: the drafts are what the record held before. */
     public const DECIDED = 'decided';
 
@@ -164,6 +170,12 @@ final class ScribeRecord
         if ($copy->is_bika) {
             $drafts[] = self::draft(Attestation::STANCE_ABSENT);
         }
+        // a record that says «no scribe is named» and names none in its own columns holds scribes' rows only from a
+        // record merged into it (RecordMerger adds them): they are that record's entry's saying, not this one's
+        if ($copy->is_bika && ! $copy->scribe_id && $wording === null && $rows !== []) {
+            $rows = [];
+            $flags[] = self::MERGED_ROWS;
+        }
         foreach ($rows as $i => $row) {
             // the first scribe's row is kept by the record's columns: his name as the source wrote it and his doubt
             $first = $i === 0 && $row->person_id !== null && $row->person_id === $copy->scribe_id;
@@ -193,6 +205,11 @@ final class ScribeRecord
         }
         if ($rows !== [] && $rows[0]->person_id !== $copy->scribe_id) {
             $flags[] = self::FIRST_ROW_DIFFERS;
+        }
+        if ($rows !== [] && $rows[0]->person_id === $copy->scribe_id && $rows[0]->person_id !== null
+            && (self::blank($rows[0]->certainty) ?? self::blank($rows[0]->hedge_raw)) !== null
+            && (self::blank($copy->scribe_certainty) ?? self::blank($copy->scribe_hedge_raw)) === null) {
+            $flags[] = self::DOUBT_ONLY_ON_ROW;
         }
         foreach ($said as $draft) {
             if ($draft['person_id'] === null && ($flag = self::wordFlag((string) $draft['name'], count($said)))) {

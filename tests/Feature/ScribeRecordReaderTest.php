@@ -203,4 +203,14 @@ class ScribeRecordReaderTest extends TestCase
         $this->assertSame($ids, array_keys($read));
         $this->assertSame(5, $queries);
     }
+
+    public function test_rows_a_merged_record_brought_to_a_copy_with_no_scribe_are_not_its_own_saying(): void
+    {
+        $copy = $this->copy(['is_bika' => true]);
+        $this->row($copy, $this->person('کاتبِ رکورد ادغام‌شده'), null, 1);
+        $read = $this->reader->of($copy->id);
+
+        $this->assertSame([Attestation::STANCE_ABSENT], array_column($read['drafts'], 'stance'));
+        $this->assertSame([ScribeRecord::MERGED_ROWS], $read['flags']);
+    }
 }
