@@ -82,6 +82,9 @@ class Manuscript extends Model
         // HMML's metadata is CC BY 4.0: the credit names HMML and the licence (step 14.545)
         'vhmml' => ['name' => 'vHMML', 'licence' => ['label' => 'CC BY 4.0', 'url' => 'https://creativecommons.org/licenses/by/4.0/deed.fa',
             'credit' => 'فرادادۀ این نسخه از vHMML، با مجوز']],
+        // the open dataset of Early Islamic Works is CC BY 4.0 too (step 14.807)
+        'islamicworks' => ['name' => 'Early Islamic Works', 'licence' => ['label' => 'CC BY 4.0', 'url' => 'https://creativecommons.org/licenses/by/4.0/deed.fa',
+            'credit' => 'فرادادۀ این نسخه از Early Islamic Works، با مجوز']],
     ];
 
     /**
