@@ -432,6 +432,57 @@ class ImportCatalogueCopiesTest extends TestCase
             ->assertSee('E ۱')->assertDontSee('K ۱')->assertDontSee('K ۲');
     }
 
+    /**
+     * A catalogue whose copies are in many libraries gives them in one file (Early Islamic Works, step 14.807): each
+     * library is made as a file of its own would be, and the leaves of one codex kept apart are related, each way round.
+     * Undo leaves a copy the library had before from another catalogue.
+     */
+    public function test_a_file_of_many_libraries_makes_each_and_relates_the_leaves_of_one_codex()
+    {
+        $paris = 'icc-iw-paris-' . uniqid();
+        $petersburg = 'icc-iw-spb-' . uniqid();
+        $library = fn (string $s, string $city) => ['slug' => $s, 'name' => 'کتابخانۀ آزمون ' . $s, 'city' => $city, 'country' => 'فرانسه', 'full_name' => 'کتابخانۀ آزمون'];
+        $copy = fn (string $shelfmark, string $record) => ['shelfmark' => $shelfmark, 'work' => ['slug' => $this->riaz->slug], 'copy_date_raw' => 'حدود قرن 1',
+            'paper' => 'پوست', 'script_names' => 'حجازی', 'source_kind' => 'online', 'source_url' => "https://islamicworks.vercel.app/works/{$record}",
+            'source_text' => 'Early Islamic Works', 'islamicworks' => ['record' => $record, 'name' => 'Codex Marcel 19 (with Arabe 328f)', 'pieces' => 2]];
+        // the library had a copy under one of the shelfmarks before, from another catalogue
+        $had = Library::create($library($paris, 'پاریس') + ['manuscripts_count' => 0]);
+        $old = Manuscript::create(['library_id' => $had->id, 'work_id' => $this->riaz->id, 'shelfmark' => 'Arabe 330', 'city' => 'پاریس', 'library' => $had->name]);
+        $data = ['catalogue' => 'islamicworks', 'source' => ['code' => $paris . '-iw', 'kind' => 'union_catalogue', 'visibility' => 'always',
+            'short_name' => 'Early Islamic Works', 'title' => 'Early Islamic Works'], 'libraries' => [
+                ['library' => $library($paris, 'پاریس'), 'copies' => [$copy('Arabe 328f', 'codex-marcel-19'), $copy('Arabe 330', 'arabe-330')]],
+                ['library' => $library($petersburg, 'سن پترزبورگ'), 'copies' => [$copy('Marcel 19', 'codex-marcel-19')]],
+            ], 'relations' => [['type' => 'same_codex', 'record' => 'codex-marcel-19', 'copies' => ["{$petersburg}|Marcel 19", "{$paris}|Arabe 328f"]]]];
+        File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful();
+        $this->assertNull(Library::where('slug', $petersburg)->first());
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
+            ->expectsOutputToContain('1 copies made (0 under new works), 1 unchanged, 1 given their entry in the source.')
+            ->expectsOutputToContain('1 relations made, 0 unchanged.');
+
+        $leaf = Manuscript::where('library_id', $had->id)->where('shelfmark', 'Arabe 328f')->firstOrFail();
+        $other = Manuscript::where('library_id', Library::where('slug', $petersburg)->value('id'))->firstOrFail();
+        $this->assertSame(['پوست', 'codex-marcel-19'], [$leaf->paper, $leaf->metadata['islamicworks']['record']]);
+        $this->assertSame(1, DB::table('manuscript_relations')->where('type', 'same_codex')->where('source', 'islamicworks')
+            ->whereIn('manuscript_id', [$leaf->id, $other->id])->count());
+        foreach ([[$leaf, 'Marcel 19'], [$other, 'Arabe 328f']] as [$page, $mark]) {
+            $this->followingRedirects()->get(route('manuscripts.show', $page->id))->assertOk()
+                ->assertSee('پاره‌های دیگر همین نسخه')->assertSee($mark)->assertSee('دیدن رکورد در Early Islamic Works')->assertSee('CC BY 4.0');
+        }
+        // a second run makes nothing
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('0 relations made, 1 unchanged.');
+
+        // undo takes the catalogue's own copies and leaves the one the library had
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
+        $this->assertNull(Manuscript::find($leaf->id));
+        $this->assertNull(Library::where('slug', $petersburg)->first());
+        $this->assertNotNull(Manuscript::find($old->id));
+        $this->assertSame(0, DB::table('manuscript_relations')->where('type', 'same_codex')->whereIn('manuscript_id', [$leaf->id, $other->id])->count());
+        $old->delete();
+        $had->delete();
+    }
+
     public function test_a_format_by_name_is_labelled_as_a_format_and_not_in_centimetres()
     {
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();

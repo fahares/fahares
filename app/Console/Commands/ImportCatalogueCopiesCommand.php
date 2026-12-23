@@ -42,6 +42,11 @@ use Illuminate\Support\Facades\File;
  * «vhmml:600817»). A record of several items whose copies are under different works names none of them; such a work
  * is named by one of its copies instead (via_copy: «library slug|shelfmark», «uk-cambridge-university-library|D. 7/1»;
  * step 14.566).
+ *
+ * A catalogue whose copies are in many libraries (Early Islamic Works, step 14.807) gives them all in one file:
+ * «libraries», each with its library and copies, takes the place of «library» and «copies», and each is made as a
+ * file of its own would be. «relations» names the copies that are leaves of one codex kept apart
+ * (type same_codex, copies «library slug|shelfmark»): every two of a set are related, once.
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -55,8 +60,11 @@ class ImportCatalogueCopiesCommand extends Command
     private const VOLUME_COLUMNS = ['title', 'volume_number', 'facsimile_code', 'page_first', 'page_last', 'pages_count', 'publisher',
         'publication_year', 'manuscripts_range', 'edition_label'];
 
-    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545). */
-    public const CATALOGUES = ['fihrist', 'vhmml'];
+    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545, 14.807). */
+    public const CATALOGUES = ['fihrist', 'vhmml', 'islamicworks'];
+
+    /** The catalogue of the data, the source of the relations it makes between copies. */
+    private string $catalogueOf = 'fihrist';
 
     /** @var array<string, int> the work of each catalogue record the data names in via_record */
     private array $byRecord = [];
@@ -75,15 +83,79 @@ class ImportCatalogueCopiesCommand extends Command
         }
         $data = json_decode(File::get($path), true, 512, JSON_THROW_ON_ERROR);
         $data['catalogue'] ??= 'fihrist';
+        $this->catalogueOf = $data['catalogue'];
         if (! in_array($data['catalogue'], self::CATALOGUES, true)) {
             $this->error("Unknown catalogue: {$data['catalogue']}");
 
             return self::FAILURE;
         }
         $dry = (bool) $this->option('dry-run');
+        if (isset($data['libraries'])) {
+            return $this->libraries($data, $creator, $records, $dry);
+        }
         if ($this->option('undo')) {
             return $this->undo($data, $creator, $dry);
         }
+
+        return $this->library($data, $creator, $records, $dry);
+    }
+
+    /**
+     * The file of a catalogue whose copies are in many libraries: each library as a file of its own, then the relations
+     * between the copies. Undo goes the other way round; the relations go with their copies (cascade).
+     */
+    private function libraries(array $data, ManuscriptCreator $creator, RecordCreator $records, bool $dry): int
+    {
+        $shared = array_diff_key($data, ['libraries' => true, 'relations' => true]) + ['libraries_file' => true];
+        $undo = (bool) $this->option('undo');
+        foreach ($undo ? array_reverse($data['libraries']) : $data['libraries'] as $one) {
+            $status = $undo ? $this->undo($one + $shared, $creator, $dry) : $this->library($one + $shared, $creator, $records, $dry);
+            if ($status !== self::SUCCESS) {
+                return $status;
+            }
+        }
+        if (! $undo) {
+            $this->relate($data['relations'] ?? [], $dry);
+        }
+
+        return self::SUCCESS;
+    }
+
+    /** The leaves of one codex (same_codex): every two copies of a set, once, whichever way round a row already has them. */
+    private function relate(array $sets, bool $dry): void
+    {
+        $made = $have = $absent = 0;
+        foreach ($sets as $set) {
+            $ids = [];
+            foreach ($set['copies'] as $via) {
+                [$library, $shelfmark] = explode('|', $via, 2) + [1 => ''];
+                $id = Manuscript::query()->whereHas('library', fn ($q) => $q->where('slug', $library))->where('shelfmark', $shelfmark)->orderBy('id')->value('id');
+                $id ? $ids[] = (int) $id : $absent++;
+            }
+            foreach ($ids as $i => $a) {
+                foreach (array_slice($ids, $i + 1) as $b) {
+                    $exists = DB::table('manuscript_relations')->where('type', $set['type'])
+                        ->where(fn ($q) => $q->where(['manuscript_id' => $a, 'related_manuscript_id' => $b])->orWhere(fn ($q) => $q->where(['manuscript_id' => $b, 'related_manuscript_id' => $a])))
+                        ->exists();
+                    if ($exists || $a === $b) {
+                        $have++;
+
+                        continue;
+                    }
+                    $made++;
+                    $dry || DB::table('manuscript_relations')->insert(['manuscript_id' => $a, 'related_manuscript_id' => $b, 'type' => $set['type'],
+                        'source' => $this->catalogueOf, 'created_at' => now(), 'updated_at' => now()]);
+                }
+            }
+        }
+        if ($sets) {
+            $this->info(sprintf('%d relations made, %d unchanged%s%s.', $made, $have, $absent ? ", {$absent} copies not on the site" : '', $dry ? ' (dry run)' : ''));
+        }
+    }
+
+    /** One library of the data: the library, its volume and its copies. */
+    private function library(array $data, ManuscriptCreator $creator, RecordCreator $records, bool $dry): int
+    {
 
         // a work the catalogue's earlier imports made is named by the record of one of its copies (via_record): its slug
         // carries the work's id, which a local rehearsal copy gives otherwise than production (step 14.540)
@@ -319,6 +391,7 @@ class ImportCatalogueCopiesCommand extends Command
             'range' => $copy['range'] ?? null,
             'lines' => $copy['lines'] ?? null,
             'dimensions' => $copy['dimensions'] ?? null,
+            'paper' => $copy['paper'] ?? null,
             'binding' => $copy['binding'] ?? null,
             'script_names' => $copy['script_names'] ?? null,
             'incipit_text' => $copy['incipit_text'] ?? null,
@@ -364,7 +437,11 @@ class ImportCatalogueCopiesCommand extends Command
             return self::SUCCESS;
         }
         $shelfmarks = collect($data['copies'])->pluck('shelfmark')->all();
-        $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)->pluck('id');
+        $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)
+            // in a library other catalogues have copies in too, only the copies this catalogue made: one it found there
+            // («unchanged») is another's, and stays (step 14.807)
+            ->when(isset($data['libraries_file']), fn ($q) => $q->whereNotNull(DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')")))
+            ->pluck('id');
         $logs = \App\Models\AuditLog::where('auditable_type', Manuscript::class)->whereIn('auditable_id', $ids)
             // the newest first: a work made for the first copy of a key keeps it until its later copies are gone
             ->where('action', 'create')->orderByDesc('id')->get()->filter(fn ($log) => ! empty($log->new_values['panel']));
