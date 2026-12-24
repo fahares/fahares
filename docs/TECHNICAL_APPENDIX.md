@@ -19841,6 +19841,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** ستون‌های `page_views.detail` و `page_views.ip`؛ در `page_view_daily` نوع `_detail` با `ref` به شکل `compare|12,45`، `cite.show|monzavi/5/3366` (مدخل: `monzavi/5/e:1442`) و `insights.topic|time`. جمع خود صفحه (`page`/`compare`) مثل پیش می‌ماند. سطر بافر ۱۲ خانه دارد و سطرهای کوتاه‌تر پیشین هم خوانده می‌شوند. `PageViews::prune` حذف شد؛ `BotTrap::prune` تنها پروندۀ منع‌های گذشته را پاک می‌کند.
 - **nginx:** `geo $client_addr $blocked_net` و پاسخ ۴۰۳ در `location = /index.php`؛ `robots.txt` و پرونده‌های ایستا باز می‌مانند.
 - **آزمون:** `VisitStatsTest` (مقایسه، ارجاع و موضوع، IP)، `BotTrapTest`، `DeskToolsTest`.
+- **پاک‌سازی تولید (۴ دی):** `page_views` با `type=page`، `ref=compare`، `is_member=0`، `referrer=google.com` و روز ۲۰۲۶-۱۲-۲۰ تا ۲۴: ۹٬۵۳۹ ردیف؛ سپس `PageViews::dayRows()` برای هر روز در همان تراکنش. پشتیبان: `fahares-sources/backups/step13/page-views-compare-before-14.813-cleanup.json.gz` (`page_views` ۹٬۵۳۹ و `page_view_daily` ۶٬۴۷۲ ردیف). `_site` پس از آن: ۱٬۹۱۳، ۱٬۷۱۹، ۲٬۰۳۶، ۱٬۸۵۲ و ۱٬۴۶۲، برابر شمار ردیف‌های مانده.
 
 ### گام ۱۴.۸۱۵: اعلان هجوم (`SurgeWatch`)
 - **داده:** `page_views.noted_at` (دقیقۀ بازدید به UTC، از نام پروندۀ بافر) و جدول `traffic_minutes` (`minute`، `requests`، `very_slow`)، که `SiteMetrics::flush` پر می‌کند و ۳۰ روز می‌ماند.
