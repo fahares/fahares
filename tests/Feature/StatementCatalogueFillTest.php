@@ -92,7 +92,7 @@ class StatementCatalogueFillTest extends TestCase
 
     public function test_what_the_reader_took_for_a_scribe_and_is_none_is_not_attested(): void
     {
-        foreach (['وسیاق', 'ونستعلیق', 'رجب', 'زیبا', 'بی جلد', 'افتادگی از انجام', 'از روی خط مولف', '(از روی نسخه محمد برادرزاده مولف)', 'شنبه', 'نام کاتب پاک شده'] as $word) {
+        foreach (['وسیاق', 'ونستعلیق', 'رجب', 'زیبا', 'بی جلد', 'افتادگی از انجام', 'از روی خط مولف', '(از روی نسخه محمد برادرزاده مولف)', 'به امر آقا محمد مهدی القزوینی', 'به خطهای مختلف', 'شنبه', 'نام کاتب پاک شده'] as $word) {
             $this->assertTrue(CatalogueFill::notAName($word), $word);
         }
         foreach (['محمد رشید', 'احمد بن اسماعیل', 'رجبعلی بن حسن', 'محبعلی بن محمد علی متخلص به (میرزا گلشن) یا(گلش)', 'عبدالله توتونچی'] as $name) {
