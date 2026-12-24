@@ -97,14 +97,39 @@ class StatementRebuildTest extends TestCase
 
         $statements = $this->statements($copy);
 
-        $this->assertSame(["e:{$zayd->id}", 'n:عمرو', 'n:زیدبنعلیکاشانی'], array_keys($statements));
+        // the longer wording of another source of this copy is the same scribe (step 14.806)
+        $this->assertSame(["e:{$zayd->id}", 'n:عمرو'], array_keys($statements));
         $first = Statement::query()->where('value_key', "e:{$zayd->id}")->first();
-        $this->assertSame(2, $first->support['attestations']);
-        $this->assertSame(2, $first->support['sources']);
+        $this->assertSame(3, $first->support['attestations']);
+        $this->assertSame(3, $first->support['sources']);
         $this->assertSame($zayd->id, $first->value_entity_id);
         $this->assertSame('زید بن علی', $first->value_text);
-        $this->assertSame('probable', Statement::query()->where('value_key', 'n:زیدبنعلیکاشانی')->first()->support['doubt']);
+        $this->assertSame('probable', $first->support['doubt']);
         $this->assertSame(0, Attestation::query()->whereNull('statement_id')->count());
+    }
+
+    public function test_another_wording_of_a_copys_scribe_is_the_person_one_source_was_linked_to(): void
+    {
+        $copy = $this->copy();
+        $ali = $this->person('علی رضا قمی');
+        $this->says($this->entry($copy), 'علی رضا قمی', $ali);
+        $this->says($this->entry($copy), 'علی رضا القمی بدرخواست ملا محمد صادق');
+        // one word of the name differs: one of the two sources is wrong, and no rule says which
+        $this->says($this->entry($copy), 'علی رضا کاشانی');
+
+        $this->assertSame(["e:{$ali->id}", 'n:علیرضاکاشانی'], array_keys($this->statements($copy)));
+        $this->assertSame(2, Statement::query()->where('value_key', "e:{$ali->id}")->first()->support['attestations']);
+    }
+
+    public function test_a_wording_that_fits_two_of_the_copys_scribes_is_neither(): void
+    {
+        $copy = $this->copy();
+        $entry = $this->entry($copy);
+        $this->says($entry, 'محمد حسین بن علی قمی', $this->person('محمد حسین بن علی قمی'));
+        $this->says($entry, 'محمد حسین بن علی کاشانی', $this->person('محمد حسین بن علی کاشانی'));
+        $this->says($this->entry($copy), 'محمد حسین بن علی');
+
+        $this->assertArrayHasKey('n:محمدحسینبنعلی', $this->statements($copy));
     }
 
     public function test_a_rebuild_run_again_changes_nothing_and_keeps_every_id(): void

@@ -57,15 +57,71 @@ final class NameForm
     }
 
     /**
+     * Whether two wordings of the scribe (owner, patron) of one and the same copy name one person: the question is not
+     * whether two names in the whole database are one man, but whether two catalogues that describe one copy wrote its
+     * one scribe differently (the user's decision, 3 Dey 1405). So beside what compare() takes for one name, a wording
+     * is the other with something after it: «علی رضا قمی بدرخواست ملا محمد صادق», «سلیمان بن شیخ جان طالقانی درکربلا»,
+     * «محمدرحیم، ساکن طهران». The shorter one has two words or more.
+     *
+     * A word that differs («حسن» and «حسین», «محمد» and «محمود») is not folded: one of the two sources is wrong, and a
+     * reviewer says which.
+     */
+    public static function sameBearer(string $a, string $b): bool
+    {
+        if (self::compare($a, $b) !== Comparison::Incompatible) {
+            return true;
+        }
+        foreach ([self::words($a), self::words($a, false)] as $wordsA) {
+            foreach ([self::words($b), self::words($b, false)] as $wordsB) {
+                [$short, $long] = mb_strlen(implode('', $wordsA)) <= mb_strlen(implode('', $wordsB)) ? [$wordsA, $wordsB] : [$wordsB, $wordsA];
+                if (self::begins($short, $long)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Whether the long wording begins with the short one, whole words of it, however the words are spaced.
+     *
+     * @param  list<string>  $short
+     * @param  list<string>  $long
+     */
+    private static function begins(array $short, array $long): bool
+    {
+        if (count($short) < 2 && count($long) < 2) {
+            return false;
+        }
+        $short = implode('', $short);
+        if (mb_strlen($short) < 7) {
+            return false;
+        }
+        $head = '';
+        foreach ($long as $word) {
+            $head .= $word;
+            if ($head === $short) {
+                return true;
+            }
+            if (mb_strlen($head) > mb_strlen($short)) {
+                return false;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * The name's words with what a catalogue may add or leave out set aside.
      *
      * @return list<string>
      */
-    public static function words(string $name): array
+    public static function words(string $name, bool $turn = true): array
     {
         $name = TextNormalizer::normalize($name);
         // «طباطبائی، مرتضی» is «مرتضی طباطبائی»
-        if (preg_match('/^([^،,]+)[،,]\s*([^،,]+)$/u', $name, $m)) {
+        if ($turn && preg_match('/^([^،,]+)[،,]\s*([^،,]+)$/u', $name, $m)) {
             $name = $m[2] . ' ' . $m[1];
         }
         $name = preg_replace('/[^\p{L}\p{N}\s]/u', ' ', $name);

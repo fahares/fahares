@@ -133,7 +133,8 @@ final class CatalogueFill
     /** «مؤلف», «بخط مولف», «به خط شاعر», «مترجم»: the role the words name, or null for a name. */
     public static function role(string $said): ?string
     {
-        $word = preg_replace('/^(?:به\s*|ب)?خط\s*(?:خود\s*)?/u', '', trim(CopyLine::normalize($said), " .\t"));
+        // «مولّف»: the marks over the letters are not part of the word
+        $word = preg_replace('/^(?:به\s*|ب)?خط\s*(?:خود\s*)?/u', '', trim(preg_replace('/\p{Mn}+/u', '', CopyLine::normalize($said)), " .\t"));
 
         return match (true) {
             in_array($word, ['مولف', 'مصنف', 'شاعر', 'ناظم', 'گردآورنده', 'جامع', 'شارح', 'محشی'], true) => 'author',
@@ -166,7 +167,8 @@ final class CatalogueFill
             || in_array($bare, $scripts, true) || CopyLine::scriptsAt($bare) !== [] && mb_strlen($bare) < 25
             || (bool) preg_match('/^(?:و?(?:نستعلق|سیاق)|زیبا|کهن|ناقص|ناخوانا|مقوا|بی ?نقطه|بی ?جلد|تیماج|میشن|مجیز|بدون مولف|شنبه|یکشنبه|دوشنبه|سه ?شنبه|چهارشنبه|پنجشنبه|پنج شنبه|جمعه)$/u', $word)
             || (bool) preg_match('/^(?:محرم|صفر|ربیع|جمادی|رجب|شعبان|رمضان|شوال|ذی ?قعده|ذی ?حجه|ذیقعده|ذیحجه)(?:\s+(?:الاول|الثانی|الاخر|الاولی|الثانیه|المرجب|المعظم|المبارک|المکرم|الحرام))?$/u', $word)
-            || (bool) preg_match('/^(?:افتادگی|از روی|عبارات|با |بدون |دارای |نسخه |در حاشیه)/u', $word)
+            // in brackets too: «(از روی نسخه محمد برادرزاده مولف)»
+            || (bool) preg_match('/^[(\[]?\s*(?:افتادگی|از روی|عبارات|با |بدون |دارای |نسخه |در حاشیه)/u', $word)
             || CopyLine::isNote($word) || CopyLine::isDate($word);
     }
 
