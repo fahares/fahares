@@ -1,0 +1,594 @@
+{
+ "from": "Malek vol. 7: the catalogue's series number, as Fankha has it",
+ "to": "the shelfmark the catalogue prints beside the series number",
+ "records": [
+  {
+   "table": "manuscripts",
+   "id": 12016,
+   "shelfmark": "975/78",
+   "v2": "3846/78 (Malek vol. 7, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/78",
+     "to": "3846/78"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 12017,
+   "shelfmark": "975/79",
+   "v2": "3846/79 (Malek vol. 7, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/79",
+     "to": "3846/79"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 12019,
+   "shelfmark": "975/80",
+   "v2": "3846/80 (Malek vol. 7, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/80",
+     "to": "3846/80"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 47009,
+   "shelfmark": "975/75",
+   "v2": "3846/75 (Malek vol. 7, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/75",
+     "to": "3846/75"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 47016,
+   "shelfmark": "975/70",
+   "v2": "3846/70 (Malek vol. 7, p. 100)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/70",
+     "to": "3846/70"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 47103,
+   "shelfmark": "975/87",
+   "v2": "3846/87 (Malek vol. 7, p. 102)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/87",
+     "to": "3846/87"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 47113,
+   "shelfmark": "975/68",
+   "v2": "3846/68 (Malek vol. 7, p. 100)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/68",
+     "to": "3846/68"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59619,
+   "shelfmark": "975/7",
+   "v2": "3846/7 (Malek vol. 7, p. 93)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/7",
+     "to": "3846/7"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59632,
+   "shelfmark": "975/13",
+   "v2": "3846/13 (Malek vol. 7, p. 94)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/13",
+     "to": "3846/13"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59647,
+   "shelfmark": "975/15",
+   "v2": "3846/15 (Malek vol. 7, p. 94)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/15",
+     "to": "3846/15"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59648,
+   "shelfmark": "975/16",
+   "v2": "3846/16 (Malek vol. 7, p. 94)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/16",
+     "to": "3846/16"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59649,
+   "shelfmark": "975/12",
+   "v2": "3846/12 (Malek vol. 7, p. 94)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/12",
+     "to": "3846/12"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59669,
+   "shelfmark": "975/22",
+   "v2": "3846/22 (Malek vol. 7, p. 95)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/22",
+     "to": "3846/22"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59705,
+   "shelfmark": "975/8",
+   "v2": "3846/8 (Malek vol. 7, p. 93)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/8",
+     "to": "3846/8"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59832,
+   "shelfmark": "975/116",
+   "v2": "3846/116 (Malek vol. 7, p. 105)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/116",
+     "to": "3846/116"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59833,
+   "shelfmark": "975/38",
+   "v2": "3846/38 (Malek vol. 7, p. 96)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/38",
+     "to": "3846/38"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59834,
+   "shelfmark": "975/107",
+   "v2": "3846/107 (Malek vol. 7, p. 104)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/107",
+     "to": "3846/107"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59835,
+   "shelfmark": "975/40",
+   "v2": "3846/40 (Malek vol. 7, p. 97)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/40",
+     "to": "3846/40"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 59836,
+   "shelfmark": "975/117",
+   "v2": "3846/117 (Malek vol. 7, p. 106)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/117",
+     "to": "3846/117"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 85860,
+   "shelfmark": "975/76",
+   "v2": "3846/76 (Malek vol. 7, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/76",
+     "to": "3846/76"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 127326,
+   "shelfmark": "975/82",
+   "v2": "3846/82 (Malek vol. 7, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/82",
+     "to": "3846/82"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 138176,
+   "shelfmark": "975/83",
+   "v2": "3846/83 (Malek vol. 7, p. 102)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/83",
+     "to": "3846/83"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 148654,
+   "shelfmark": "975/81",
+   "v2": "3846/81 (Malek vol. 7, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/81",
+     "to": "3846/81"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 156799,
+   "shelfmark": "975/44",
+   "v2": "3846/44 (Malek vol. 7, p. 97)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/44",
+     "to": "3846/44"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 172688,
+   "shelfmark": "975/51",
+   "v2": "3846/51 (Malek vol. 7, p. 98)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/51",
+     "to": "3846/51"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 209905,
+   "shelfmark": "975/50",
+   "v2": "3846/50 (Malek vol. 7, p. 98)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/50",
+     "to": "3846/50"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 211343,
+   "shelfmark": "975/132",
+   "v2": "3846/132 (Malek vol. 7, p. 107)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/132",
+     "to": "3846/132"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 212498,
+   "shelfmark": "975/112",
+   "v2": "3846/112 (Malek vol. 7, p. 105)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/112",
+     "to": "3846/112"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 218450,
+   "shelfmark": "975/53",
+   "v2": "3846/53 (Malek vol. 7, p. 98)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/53",
+     "to": "3846/53"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 223163,
+   "shelfmark": "975/109",
+   "v2": "3846/109 (Malek vol. 7, p. 105)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/109",
+     "to": "3846/109"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 223188,
+   "shelfmark": "975/23",
+   "v2": "3846/23 (Malek vol. 7, p. 95)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/23",
+     "to": "3846/23"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 223201,
+   "shelfmark": "975/98",
+   "v2": "3846/98 (Malek vol. 7, p. 103)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/98",
+     "to": "3846/98"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 225629,
+   "shelfmark": "975/52",
+   "v2": "3846/52 (Malek vol. 7, p. 98)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/52",
+     "to": "3846/52"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 300659,
+   "shelfmark": "975/89",
+   "v2": "3846/89 (Malek vol. 7, p. 102)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/89",
+     "to": "3846/89"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 305429,
+   "shelfmark": "975/65",
+   "v2": "3846/65 (Malek vol. 7, p. 100)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/65",
+     "to": "3846/65"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306406,
+   "shelfmark": "975/103",
+   "v2": "3846/103 (Malek vol. 7, p. 104)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/103",
+     "to": "3846/103"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306410,
+   "shelfmark": "975/119",
+   "v2": "3846/119 (Malek vol. 7, p. 106)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/119",
+     "to": "3846/119"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306411,
+   "shelfmark": "975/111",
+   "v2": "3846/111 (Malek vol. 7, p. 105)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/111",
+     "to": "3846/111"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306412,
+   "shelfmark": "975/110",
+   "v2": "3846/110 (Malek vol. 7, p. 105)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/110",
+     "to": "3846/110"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306413,
+   "shelfmark": "975/62",
+   "v2": "3846/62 (Malek vol. 7, p. 99)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/62",
+     "to": "3846/62"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306414,
+   "shelfmark": "975/45",
+   "v2": "3846/45 (Malek vol. 7, p. 97)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/45",
+     "to": "3846/45"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306415,
+   "shelfmark": "975/97",
+   "v2": "3846/97 (Malek vol. 7, p. 103)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/97",
+     "to": "3846/97"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 306416,
+   "shelfmark": "975/106",
+   "v2": "3846/106 (Malek vol. 7, p. 104)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/106",
+     "to": "3846/106"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 334283,
+   "shelfmark": "975/32",
+   "v2": "3846/32 (Malek vol. 7, p. 96)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/32",
+     "to": "3846/32"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 334287,
+   "shelfmark": "975/99",
+   "v2": "3846/99 (Malek vol. 7, p. 103)",
+   "changes": {
+    "shelfmark": {
+     "from": "975/99",
+     "to": "3846/99"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 19970,
+   "shelfmark": "982/4",
+   "v2": "3962/4 (Malek vol. 7, p. 114)",
+   "changes": {
+    "shelfmark": {
+     "from": "982/4",
+     "to": "3962/4"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 38357,
+   "shelfmark": "982/34",
+   "v2": "3962/34 (Malek vol. 7, p. 117)",
+   "changes": {
+    "shelfmark": {
+     "from": "982/34",
+     "to": "3962/34"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 62871,
+   "shelfmark": "982/36",
+   "v2": "3962/36 (Malek vol. 7, p. 117)",
+   "changes": {
+    "shelfmark": {
+     "from": "982/36",
+     "to": "3962/36"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 206307,
+   "shelfmark": "1015/7",
+   "v2": "4039/7 (Malek vol. 7, p. 159)",
+   "changes": {
+    "shelfmark": {
+     "from": "1015/7",
+     "to": "4039/7"
+    }
+   }
+  }
+ ]
+}
