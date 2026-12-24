@@ -19838,3 +19838,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **شمار:** نسخه ۳۸۲٬۴۰۲ ← ۳۸۴٬۵۲۳، اثر ۹۴٬۷۴۴ ← ۹۴٬۹۵۵، شخص ۶۶٬۷۳۸ ← ۶۶٬۷۷۰، کتابخانه ۵۳۹ ← ۶۳۳. ۷۰ زندگی به اشخاص بسته شد.
   - **زمان:** پروندۀ قرآن ۶۸ دقیقه (در تمرین با `SCOUT_DRIVER=null` ۹ دقیقه)، چون با ساختن هر نسخه `Manuscript::reindexWorks` همۀ نسخه‌های اثر «القرآن الکریم» (حدود ۵٬۵۰۰) را می‌خواند. پروندۀ آثار حدود ۳ دقیقه.
   - **قطع ssh:** اتصال سه بار بریده شد. فرمان با `setsid nohup` درون ظرف و گزارش در `/tmp` اجرا شد و آسیبی ندید؛ `prod-run` هم تا پایان آن به نشست‌های دیگر راه نداد.
+
+### گام ۱۴.۸۲۰: رکورد منبع بر نسخه‌های پیشین (`added`)
+- **کد:** `ImportCatalogueCopiesCommand::addRecord` در پرونده‌های چندکتابخانه‌ای `metadata.<catalogue>` را با `added: true` روی نسخه‌ای می‌گذارد که کتابخانه از پیش زیر همان شماره و همان اثر داشت. نسخه‌ای که رکورد دارد دست نمی‌خورد. `Manuscript::onlineRecord()` و `OpenData\Tables` رکورد `added` را مأخذ نسخه نمی‌شمارند.
+- **برگرداندن:** `--undo` نسخه‌های ساختۀ منبع را از بودن `metadata.<catalogue>.record` می‌شناسد؛ بی این نشان، نسخه‌های ساختۀ فهرست‌های دیگر هم پاک می‌شد. اکنون `added` کنار گذاشته می‌شود و تنها کلید رکورد برداشته می‌شود.
+- **آزمون:** `ImportCatalogueCopiesTest::test_a_file_of_many_libraries_makes_each_and_relates_the_leaves_of_one_codex`.
