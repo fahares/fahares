@@ -63,7 +63,7 @@ class TiePersonLivesCommand extends Command
 
                 continue;
             }
-            $key = ['legacy_type' => self::LEGACY_TYPE, 'legacy_id' => $person->id * 1000000 + $source->id, 'legacy_index' => 0];
+            $key = self::key($person, $source);
             if ($this->option('undo')) {
                 $row = SourceEntry::where($key)->where('source_item_id', $item->id)->whereNull('reviewed_at')->first();
                 if ($row) {
@@ -89,21 +89,33 @@ class TiePersonLivesCommand extends Command
             if (! $this->option('apply')) {
                 continue;
             }
-            SourceEntry::create($key + [
-                'citable_type' => Person::class, 'citable_id' => $person->id, 'source_id' => $source->id,
-                'source_volume_id' => $item->source_volume_id, 'source_item_id' => $item->id, 'volume_number' => $item->volume_number,
-                'page_start' => $item->page_start, 'page_end' => $item->page_end > $item->page_start ? $item->page_end : null,
-                'entry_number' => $item->entry_number, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_MATCH,
-                'match_method' => $t['method'], 'confidence' => (int) $t['confidence'], 'status' => SourceEntry::STATUS_UNVERIFIED,
-                'citation_text' => $source->title, 'text_status' => SourceEntry::TEXT_NONE,
-                'notes' => filled($t['evidence'] ?? null) ? 'شاهد: ' . $t['evidence'] : null,
-            ]);
+            self::tie($person, $source, $item, $t['method'], (int) $t['confidence'], $t['evidence'] ?? null);
         }
 
         $this->table(array_keys($counts), [array_values($counts)]);
         $this->info($this->option('apply') ? 'Saved.' : 'Dry run; pass --apply to save.');
 
         return self::SUCCESS;
+    }
+
+    /** @return array{legacy_type: string, legacy_id: int, legacy_index: int} the one tie of a person in a source */
+    private static function key(Person $person, Source $source): array
+    {
+        return ['legacy_type' => self::LEGACY_TYPE, 'legacy_id' => $person->id * 1000000 + $source->id, 'legacy_index' => 0];
+    }
+
+    /** The unverified entry that ties a person to a life (catalogs:import-copies makes the ties of its new people with it too). */
+    public static function tie(Person $person, Source $source, SourceItem $item, string $method, int $confidence, ?string $evidence = null): SourceEntry
+    {
+        return SourceEntry::create(self::key($person, $source) + [
+            'citable_type' => Person::class, 'citable_id' => $person->id, 'source_id' => $source->id,
+            'source_volume_id' => $item->source_volume_id, 'source_item_id' => $item->id, 'volume_number' => $item->volume_number,
+            'page_start' => $item->page_start, 'page_end' => $item->page_end > $item->page_start ? $item->page_end : null,
+            'entry_number' => $item->entry_number, 'role' => SourceEntry::ROLE_ENTRY, 'origin' => SourceEntry::ORIGIN_MATCH,
+            'match_method' => $method, 'confidence' => $confidence, 'status' => SourceEntry::STATUS_UNVERIFIED,
+            'citation_text' => $source->title, 'text_status' => SourceEntry::TEXT_NONE,
+            'notes' => filled($evidence) ? 'شاهد: ' . $evidence : null,
+        ]);
     }
 
     /** The person a removed person's slug was merged into, following later merges of that person too. */

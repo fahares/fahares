@@ -520,6 +520,60 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertSame(0, Library::whereIn('slug', $slugs)->count());
     }
 
+    /** The authors the site has no person of: made once, with their lives, named by the new works, taken back with them (step 14.807). */
+    public function test_a_file_makes_the_people_its_new_works_name()
+    {
+        $id = uniqid();
+        $slug = 'icc-iw-people-' . $id;
+        $name = 'سحنون آزمون، عبدالسلام بن سعید';
+        $about = 'خیاط آزمون، عبدالرحیم بن محمد';
+        $source = \App\Models\Source::create(['code' => 'icc-lives-' . $id, 'title' => 'کتاب تراجم آزمون', 'kind' => \App\Models\Source::KIND_BIOGRAPHICAL, 'visibility' => 'always']);
+        $volume = DB::table('source_volumes')->insertGetId(['source_id' => $source->id, 'volume_number' => 4]);
+        $item = \App\Models\SourceItem::create(['source_id' => $source->id, 'source_volume_id' => $volume, 'volume_number' => 4, 'item_key' => '5#4', 'position' => 1,
+            'page_start' => 5, 'page_end' => 5, 'title' => 'سحنون', 'title_normalized' => 'سحنون', 'text' => 'سحنون 160- 240 ه']);
+        $copy = fn (string $shelfmark, array $author) => ['shelfmark' => $shelfmark, 'work' => ['title' => "اثر {$shelfmark} آزمون", 'key' => "islamicworks:{$shelfmark}-{$id}", 'reuse_key' => true] + $author,
+            'source_kind' => 'online', 'source_url' => "https://islamicworks.vercel.app/works/{$shelfmark}", 'source_text' => 'Early Islamic Works', 'islamicworks' => ['record' => $shelfmark, 'work_key' => "{$shelfmark}-{$id}"]];
+        $data = ['catalogue' => 'islamicworks', 'people' => [
+            ['key' => 'sahnun', 'name' => $name, 'name_ar' => 'سحنون، عبد السلام بن سعيد', 'aliases' => ['سحنون تنوخی آزمون'], 'aliases_ar' => ['سحنون تنوخی آزمون' => 'سحنون التنوخي'],
+                'birth_year_hijri' => 160, 'death_year_hijri' => 240, 'authority_ids' => ['wikidata' => 'Q708848'], 'lives' => [['source' => $source->code, 'volume' => 4, 'item_key' => '5#4']]],
+            ['key' => 'khayyat', 'name' => $about, 'life_dates_raw' => '- حدود 300 قمری', 'century_hijri' => 3],
+        ], 'libraries' => [['library' => ['slug' => $slug, 'name' => 'کتابخانۀ آزمون ' . $slug, 'city' => 'فاس', 'country' => 'مراکش', 'full_name' => 'کتابخانۀ آزمون'],
+            'copies' => [$copy('A1', ['author_key' => 'sahnun', 'author_name' => 'سحنون']), $copy('A2', ['author_key' => 'sahnun', 'author_name' => 'سحنون']), $copy('A3', ['author_key' => 'khayyat'])]]]];
+        $write = fn (array $data) => File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
+        $people = fn () => Person::whereIn('name', [$name, $about])->orderBy('id')->get();
+
+        // a work that names a person the file does not have: nothing is made
+        $write(['people' => [$data['people'][0]]] + $data);
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertFailed()->expectsOutputToContain('khayyat');
+        $this->assertCount(0, $people());
+
+        $write($data);
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful()->expectsOutputToContain('2 people made');
+        $this->assertCount(0, $people());
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('2 people made, 0 unchanged, 1 lives tied.');
+        [$sahnun, $khayyat] = $people()->all();
+        $this->assertSame(['سحنون، عبد السلام بن سعيد', 'model', 160, 240, ['wikidata' => 'Q708848'], ['سحنون تنوخی آزمون' => 'سحنون التنوخي']],
+            [$sahnun->name_ar, $sahnun->name_ar_source, $sahnun->birth_year_hijri, $sahnun->death_year_hijri, $sahnun->authority_ids, $sahnun->aliases_ar]);
+        $this->assertSame([null, 295, 305, 3], [$khayyat->death_year_hijri, $khayyat->death_from, $khayyat->death_to, $khayyat->century_hijri]);
+        $this->assertSame([2, 1], [Work::where('author_id', $sahnun->id)->count(), Work::where('author_id', $khayyat->id)->count()]);
+        $this->assertSame($item->id, (int) SourceEntry::where('citable_type', Person::class)->where('citable_id', $sahnun->id)->sole()->source_item_id);
+
+        // a second run makes no one
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('0 people made, 2 unchanged, 0 lives tied.');
+        $this->assertCount(2, $people());
+
+        // undo takes back the people nothing else names: one a work of another source names now stays
+        $else = Work::create(['primary_title' => 'اثری دیگر آزمون', 'clean_title' => 'اثری دیگر آزمون', 'slug' => 'icc-iw-else-' . $id, 'author_id' => $khayyat->id, 'author_name' => $about]);
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful()->expectsOutputToContain('undo: 1 people');
+        $this->assertSame([$khayyat->id], $people()->pluck('id')->all());
+        $this->assertSame(0, SourceEntry::where('citable_type', Person::class)->where('citable_id', $sahnun->id)->count());
+        $else->delete();
+        $khayyat->delete();
+        $item->delete();
+        DB::table('source_volumes')->where('id', $volume)->delete();
+        $source->delete();
+    }
+
     public function test_a_format_by_name_is_labelled_as_a_format_and_not_in_centimetres()
     {
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();

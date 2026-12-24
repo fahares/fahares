@@ -2878,7 +2878,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-kairouan-before-235",
@@ -3014,7 +3015,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mukhtasar-saghir",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن عبدالحکم، عبدالله بن عبدالحکم"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mukhtasar-saghir-ibn-abd-al-hakam-raqqada",
@@ -3046,7 +3048,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-kira-kairouan-256",
@@ -3081,7 +3084,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-istihqaq-luqata-kairouan-256",
@@ -3115,7 +3119,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-tahur-kairouan-258",
@@ -3150,7 +3155,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-hajj-raqqada-69-10-495",
@@ -3186,7 +3192,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:uyayna",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سفیان بن عیینه"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/hadith-sufyan-ibn-uyayna-kairouan",
@@ -3219,7 +3226,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:hujja",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:یحیی بن عمر کنانی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/hujja-yahya-ibn-umar-raqqada",
@@ -3252,7 +3260,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:zakat-ghumr",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن ابی الغمر، عبدالرحمن بن عمر"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/zakat-ibn-abi-al-ghumr-raqqada",
@@ -3287,7 +3296,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:dawa-ashhab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اشهب بن عبدالعزیز قیسی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/dawa-ashhab-raqqada",
@@ -3322,7 +3332,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:ashriba-sallam",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:یحیی بن سلام بصری"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/ashriba-yahya-ibn-sallam-kairouan",
@@ -3356,7 +3367,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:hajj-ashhab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اشهب بن عبدالعزیز قیسی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/hajj-ashhab-kairouan-212-1083",
@@ -3390,7 +3402,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-sarf-kairouan-before-276",
@@ -3424,7 +3437,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:asadiyya",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اسد بن فرات"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/asadiyya-sariqa-kairouan",
@@ -3459,7 +3473,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:majalis-ashhab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اشهب بن عبدالعزیز قیسی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/majalis-ashhab-raqqada",
@@ -3529,7 +3544,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:sahnun-mukhtalita",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mukhtalita-sahnun-kairouan-282",
@@ -3633,7 +3649,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:sahnun-mukhtalita",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mukhtalita-hajj-kairouan-284",
@@ -3668,7 +3685,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:itq-ashhab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اشهب بن عبدالعزیز قیسی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/itq-ashhab-raqqada-2-1649",
@@ -3703,7 +3721,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mukatab-ashhab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اشهب بن عبدالعزیز قیسی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mukatab-ashhab-raqqada-30-119",
@@ -3738,7 +3757,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:ghasb-ashhab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اشهب بن عبدالعزیز قیسی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/ghasb-ashhab-raqqada",
@@ -3773,7 +3793,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:hajj-ashhab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اشهب بن عبدالعزیز قیسی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/hajj-ashhab-raqqada-31-148",
@@ -3877,7 +3898,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-zakat-ii-kairouan-294",
@@ -3912,7 +3934,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-istihqaq-kairouan-before-295",
@@ -3980,7 +4003,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:majishun",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ماجشون، عبدالعزیز بن عبدالله"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/hajj-majishun-raqqada-3-1628",
@@ -4014,7 +4038,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:samaa-habib",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن حبیب، عبدالملک بن حبیب"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/samaa-ibn-habib-shahadat-raqqada-4-272",
@@ -4048,7 +4073,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:samaa-habib",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن حبیب، عبدالملک بن حبیب"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/samaa-ibn-habib-itq-raqqada-19-278",
@@ -4117,7 +4143,8 @@
       "subject": "تفسیر",
       "language": "عربی",
       "key": "islamicworks:tafsir-sallam",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:یحیی بن سلام بصری"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/tafsir-yahya-ibn-sallam-kairouan-fragments",
@@ -4185,7 +4212,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:akhfash",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:اخفش، احمد بن عمران"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/tafsir-gharib-muwatta-akhfash-kairouan-394",
@@ -4218,7 +4246,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:muzayn",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن مزین، یحیی بن ابراهیم"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/tafsir-muwatta-ibn-muzayn-kairouan-394",
@@ -4358,7 +4387,8 @@
       "subject": "تاریخ پیامبر اکرم (ص)",
       "language": "عربی",
       "key": "islamicworks:maghazi-mamar",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:معمر بن راشد"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/maghazi-mamar-oi-17635",
@@ -4972,7 +5002,8 @@
       "subject": "تاریخ پیامبر اکرم (ص)",
       "language": "عربی",
       "key": "islamicworks:dhikr-nabi",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن عقده، احمد بن محمد"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/dhikr-al-nabi-ibn-uqda-oi-17638",
@@ -5054,7 +5085,8 @@
       "subject": "تراجم",
       "language": "عربی",
       "key": "islamicworks:tabaqat-khalifa",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن خیاط، خلیفة بن خیاط"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/tabaqat-khalifa-zahiriyya",
@@ -5183,7 +5215,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:kawsaj",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:کوسج، اسحاق بن منصور"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/masail-kawsaj-zahiriyya-fiqh-hanbali-1",
@@ -5397,7 +5430,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:harbi",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:حربی، ابراهیم بن اسحاق"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/gharib-harbi-zahiriyya-372",
@@ -5521,7 +5555,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:sadan",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سعدان بن نصر بغدادی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/sadan-ibn-nasr-hadith-zahiriyya-4556",
@@ -5847,7 +5882,7 @@
      "shelfmark": "23740",
      "work": {
       "title": "البعث و النشور",
-      "author_name": "ابن ابی داود، عبدالله بن سلیمان سجستانی",
+      "author_slug": "sajestaniabd-ol-lah-ebn-e-soleyman-55012",
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:bath",
@@ -5885,7 +5920,8 @@
       "subject": "کلام و اعتقادات",
       "language": "عربی",
       "key": "islamicworks:intisar",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:خیاط، عبدالرحیم بن محمد"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/intisar-khayyat-dar-al-kutub-852",
@@ -6808,7 +6844,7 @@
      "shelfmark": "Ar 4475",
      "work": {
       "title": "الذب عن مذهب الامام مالک",
-      "author_name": "ابن ابی زید قیروانی، عبدالله بن عبدالرحمن",
+      "author_slug": "ebn-e-abi-zayd-abd-ol-lah-ebn-e-abd-or-rahman-52872",
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:dhabb",
@@ -6848,7 +6884,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-chesterbeatty",
@@ -6892,7 +6929,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:siyar",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:فزاری، ابراهیم بن محمد"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/siyar-fazari-qarawiyyin",
@@ -6927,7 +6965,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-qarawiyyin-796",
@@ -6961,7 +7000,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:abu-musab",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابومصعب زهری، احمد بن ابی بکر"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mukhtasar-abu-musab-qarawiyyin",
@@ -6991,7 +7031,7 @@
      "shelfmark": "793",
      "work": {
       "title": "النوادر و الزیادات علی ما فی المدونة",
-      "author_name": "ابن ابی زید قیروانی، عبدالله بن عبدالرحمن",
+      "author_slug": "ebn-e-abi-zayd-abd-ol-lah-ebn-e-abd-or-rahman-52872",
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:nawadir",
@@ -7064,7 +7104,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mukhtasar-kabir",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن عبدالحکم، عبدالله بن عبدالحکم"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mukhtasar-kabir-ibn-abd-al-hakam-qarawiyyin",
@@ -7543,7 +7584,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:salat-nuaym",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابونعیم کوفی، فضل بن دکین"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/kitab-al-salat-abu-nuaym-haddad",
@@ -7764,7 +7806,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:tayalisi",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:طیالسی، سلیمان بن داود"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/musnad-tayalisi-khudabaksh",
@@ -8029,7 +8072,7 @@
      "shelfmark": "Kalam 168",
      "work": {
       "title": "رسائل القاسم الرسی",
-      "author_name": "رسی، قاسم بن ابراهیم",
+      "author_slug": "hasani-qasem-e-bn-e-ebrahim-2816",
       "subject": "کلام و اعتقادات",
       "language": "عربی",
       "key": "islamicworks:rassi",
@@ -8077,7 +8120,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:sahifa-lahia",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن لهیعه، عبدالله بن لهیعه"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/sahifa-ibn-lahia-heidelberg",
@@ -8639,7 +8683,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:salat-waki",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:وکیع بن جراح"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/kitab-al-salat-waki-louvre-jdw-45",
@@ -8863,7 +8908,8 @@
       "subject": "تفسیر",
       "language": "عربی",
       "key": "islamicworks:thaqafi",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ثقفی، موسی بن عبدالرحمن"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/tafsir-thaqafi-mahmudiyya-57",
@@ -9003,7 +9049,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:adab-qadi",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:قیسی، هیثم بن سلیمان"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/adab-al-qadi-haytham-tunis",
@@ -9038,7 +9085,8 @@
       "subject": "تفسیر",
       "language": "عربی",
       "key": "islamicworks:tafsir-sallam",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:یحیی بن سلام بصری"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/tafsir-yahya-ibn-sallam-tunis-7447",
@@ -9154,7 +9202,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-nikah-bl-or-9810c",
@@ -9190,7 +9239,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:nudur",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:ابن قاسم، عبدالرحمن بن قاسم"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/british-library-or-9810-kitab-al-nudur-ibn-al-qasim",
@@ -9345,7 +9395,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:said-mansur",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سعید بن منصور خراسانی"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/sunan-said-koprulu",
@@ -9565,7 +9616,7 @@
      "shelfmark": "بدون شماره (تفسیر سفیان ثوری)",
      "work": {
       "title": "تفسیر القرآن",
-      "author_name": "سفیان ثوری، سفیان بن سعید",
+      "author_slug": "sawrisofyan-ebn-e-masruq-59024",
       "subject": "تفسیر",
       "language": "عربی",
       "key": "islamicworks:thawri",
@@ -9610,12 +9661,7 @@
     {
      "shelfmark": "Veliyüddin Efendi 3139",
      "work": {
-      "title": "المأثور فیما اتفق لفظه و اختلف معناه",
-      "author_name": "ابو العمیثل، عبدالله بن خلید",
-      "subject": "لغت",
-      "language": "عربی",
-      "key": "islamicworks:mathur",
-      "reuse_key": true
+      "slug": "al-matur-v27-1415"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mathur-abu-l-amaythal-veliyuddin-3139",
@@ -9636,8 +9682,7 @@
        "Lexicography",
        "Istanbul",
        "Dated"
-      ],
-      "work_key": "mathur"
+      ]
      }
     }
    ]
@@ -9782,7 +9827,8 @@
       "subject": "فقه",
       "language": "عربی",
       "key": "islamicworks:mudawwana",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سحنون، عبدالسلام بن سعید"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/mudawwana-rabat-kattani-343",
@@ -9827,7 +9873,8 @@
       "subject": "انساب",
       "language": "عربی",
       "key": "islamicworks:hadhf",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:سدوسی، مؤرج بن عمرو"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/hadhf-nasab-quraysh-tamgrout",
@@ -9950,7 +9997,8 @@
       "subject": "حدیث",
       "language": "عربی",
       "key": "islamicworks:jami-mamar",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:معمر بن راشد"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/jami-mamar-ankara",
@@ -9996,7 +10044,8 @@
       "subject": "تفسیر",
       "language": "عربی",
       "key": "islamicworks:busti",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:بستی، اسحاق بن ابراهیم"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/tafsir-busti-alexandria",
@@ -10363,7 +10412,8 @@
       "subject": "اخلاق",
       "language": "عربی",
       "key": "islamicworks:hannad",
-      "reuse_key": true
+      "reuse_key": true,
+      "author_key": "islamicworks:هناد بن سری"
      },
      "source_kind": "online",
      "source_url": "https://islamicworks.vercel.app/works/zuhd-hannad-princeton-746h",
@@ -10480,6 +10530,904 @@
     "de-berlin-staatsbibliothek|Ms. Or. 379"
    ],
    "record": "bnf-arabe-2047-genealogy"
+  }
+ ],
+ "people": [
+  {
+   "key": "islamicworks:ابن ابی الغمر، عبدالرحمن بن عمر",
+   "name": "ابن ابی الغمر، عبدالرحمن بن عمر",
+   "name_ar": "ابن أبي الغمر، عبد الرحمن بن عمر",
+   "aliases": [
+    "ابو زید ابن ابی الغمر مصری"
+   ],
+   "aliases_ar": {
+    "ابو زید ابن ابی الغمر مصری": "أبو زيد ابن أبي الغمر المصري"
+   },
+   "birth_year_hijri": 160,
+   "death_year_hijri": 234,
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "309#1"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابن حبیب، عبدالملک بن حبیب",
+   "name": "ابن حبیب، عبدالملک بن حبیب",
+   "name_ar": "ابن حبيب، عبد الملك بن حبيب",
+   "aliases": [
+    "عبدالملک بن حبیب سلمی قرطبی"
+   ],
+   "aliases_ar": {
+    "عبدالملک بن حبیب سلمی قرطبی": "عبد الملك بن حبيب السلمي القرطبي"
+   },
+   "birth_year_hijri": 174,
+   "death_year_hijri": 238,
+   "authority_ids": {
+    "wikidata": "Q12223823"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "354#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 6,
+     "item_key": "181#2"
+    },
+    {
+     "source": "zirikli",
+     "volume": 4,
+     "item_key": "157#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابن خیاط، خلیفة بن خیاط",
+   "name": "ابن خیاط، خلیفة بن خیاط",
+   "name_ar": "ابن خياط، خليفة بن خياط",
+   "aliases": [
+    "خلیفة بن خیاط عصفری",
+    "شباب عصفری"
+   ],
+   "aliases_ar": {
+    "خلیفة بن خیاط عصفری": "خليفة بن خياط العصفري",
+    "شباب عصفری": "شباب العصفري"
+   },
+   "death_year_hijri": 240,
+   "authority_ids": {
+    "wikidata": "Q519405"
+   },
+   "lives": [
+    {
+     "source": "kahhala",
+     "volume": 4,
+     "item_key": "108#3"
+    },
+    {
+     "source": "zirikli",
+     "volume": 2,
+     "item_key": "312#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابن عبدالحکم، عبدالله بن عبدالحکم",
+   "name": "ابن عبدالحکم، عبدالله بن عبدالحکم",
+   "name_ar": "ابن عبد الحكم، عبد الله بن عبد الحكم",
+   "aliases": [
+    "عبدالله بن عبدالحکم مصری"
+   ],
+   "aliases_ar": {
+    "عبدالله بن عبدالحکم مصری": "عبد الله بن عبد الحكم المصري"
+   },
+   "birth_year_hijri": 155,
+   "death_year_hijri": 214,
+   "authority_ids": {
+    "wikidata": "Q12223514"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "338#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 6,
+     "item_key": "67#2"
+    },
+    {
+     "source": "zirikli",
+     "volume": 4,
+     "item_key": "95#3"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابن عقده، احمد بن محمد",
+   "name": "ابن عقده، احمد بن محمد",
+   "name_ar": "ابن عقدة، أحمد بن محمد",
+   "aliases": [
+    "ابوالعباس ابن عقده کوفی"
+   ],
+   "aliases_ar": {
+    "ابوالعباس ابن عقده کوفی": "أبو العباس ابن عقدة الكوفي"
+   },
+   "birth_year_hijri": 249,
+   "death_year_hijri": 332,
+   "authority_ids": {
+    "wikidata": "Q47467853"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 4,
+     "item_key": "77#2"
+    },
+    {
+     "source": "kahhala",
+     "volume": 2,
+     "item_key": "106#3"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "207#4"
+    },
+    {
+     "source": "ayan",
+     "volume": 3,
+     "item_key": "112#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابن قاسم، عبدالرحمن بن قاسم",
+   "name": "ابن قاسم، عبدالرحمن بن قاسم",
+   "name_ar": "ابن القاسم، عبد الرحمن بن القاسم",
+   "aliases": [
+    "عبدالرحمن بن قاسم عتقی"
+   ],
+   "aliases_ar": {
+    "عبدالرحمن بن قاسم عتقی": "عبد الرحمن بن القاسم العتقي"
+   },
+   "birth_year_hijri": 132,
+   "death_year_hijri": 191,
+   "authority_ids": {
+    "wikidata": "Q3147434"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 2,
+     "item_key": "307#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 5,
+     "item_key": "165#2"
+    },
+    {
+     "source": "zirikli",
+     "volume": 3,
+     "item_key": "323#1"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابن لهیعه، عبدالله بن لهیعه",
+   "name": "ابن لهیعه، عبدالله بن لهیعه",
+   "name_ar": "ابن لهيعة، عبد الله بن لهيعة",
+   "aliases": [
+    "عبدالله بن لهیعه حضرمی"
+   ],
+   "aliases_ar": {
+    "عبدالله بن لهیعه حضرمی": "عبد الله بن لهيعة الحضرمي"
+   },
+   "birth_year_hijri": 97,
+   "death_year_hijri": 174,
+   "authority_ids": {
+    "wikidata": "Q12223568"
+   },
+   "lives": [
+    {
+     "source": "zirikli",
+     "volume": 4,
+     "item_key": "115#3"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابن مزین، یحیی بن ابراهیم",
+   "name": "ابن مزین، یحیی بن ابراهیم",
+   "name_ar": "ابن مزين، يحيى بن إبراهيم",
+   "aliases": [
+    "یحیی بن زکریا بن ابراهیم بن مزین"
+   ],
+   "aliases_ar": {
+    "یحیی بن زکریا بن ابراهیم بن مزین": "يحيى بن زكريا بن إبراهيم بن مزين"
+   },
+   "death_year_hijri": 259,
+   "authority_ids": {
+    "wikidata": "Q22690802"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "610#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 8,
+     "item_key": "134#1"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابومصعب زهری، احمد بن ابی بکر",
+   "name": "ابومصعب زهری، احمد بن ابی بکر",
+   "name_ar": "أبو مصعب الزهري، أحمد بن أبي بكر",
+   "aliases": [
+    "احمد بن قاسم زهری مدنی"
+   ],
+   "aliases_ar": {
+    "احمد بن قاسم زهری مدنی": "أحمد بن القاسم الزهري المدني"
+   },
+   "birth_year_hijri": 150,
+   "death_year_hijri": 242,
+   "authority_ids": {
+    "wikidata": "Q4695517"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "85#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "197#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:ابونعیم کوفی، فضل بن دکین",
+   "name": "ابونعیم کوفی، فضل بن دکین",
+   "name_ar": "أبو نعيم الكوفي، الفضل بن دكين",
+   "aliases": [
+    "فضل بن دکین ملائی"
+   ],
+   "aliases_ar": {
+    "فضل بن دکین ملائی": "الفضل بن دكين الملائي"
+   },
+   "birth_year_hijri": 130,
+   "death_year_hijri": 219,
+   "authority_ids": {
+    "wikidata": "Q12190974"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "431#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 8,
+     "item_key": "67#4"
+    },
+    {
+     "source": "zirikli",
+     "volume": 5,
+     "item_key": "148#3"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:اخفش، احمد بن عمران",
+   "name": "اخفش، احمد بن عمران",
+   "name_ar": "الأخفش، أحمد بن عمران",
+   "aliases": [
+    "احمد بن عمران الهانی"
+   ],
+   "aliases_ar": {
+    "احمد بن عمران الهانی": "أحمد بن عمران الألهاني"
+   },
+   "life_dates_raw": "- پیش از 250 قمری",
+   "century_hijri": 3,
+   "lives": [
+    {
+     "source": "ayan",
+     "volume": 3,
+     "item_key": "54#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "189#4"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:اسد بن فرات",
+   "name": "اسد بن فرات",
+   "name_ar": "أسد بن الفرات",
+   "aliases": [
+    "اسد بن فرات بن سنان قیروانی"
+   ],
+   "aliases_ar": {
+    "اسد بن فرات بن سنان قیروانی": "أسد بن الفرات بن سنان القيرواني"
+   },
+   "birth_year_hijri": 142,
+   "death_year_hijri": 213,
+   "authority_ids": {
+    "wikidata": "Q527954"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "122#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 2,
+     "item_key": "240#4"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "298#4"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:اشهب بن عبدالعزیز قیسی",
+   "name": "اشهب بن عبدالعزیز قیسی",
+   "name_ar": "أشهب بن عبد العزيز القيسي",
+   "aliases": [
+    "قیسی، اشهب بن عبدالعزیز"
+   ],
+   "aliases_ar": {
+    "قیسی، اشهب بن عبدالعزیز": "القيسي، أشهب بن عبد العزيز"
+   },
+   "birth_year_hijri": 145,
+   "death_year_hijri": 204,
+   "authority_ids": {
+    "wikidata": "Q12179848"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "139#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "333#3"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:بستی، اسحاق بن ابراهیم",
+   "name": "بستی، اسحاق بن ابراهیم",
+   "name_ar": "البستي، إسحاق بن إبراهيم",
+   "aliases": [
+    "قاضی اسحاق بستی"
+   ],
+   "aliases_ar": {
+    "قاضی اسحاق بستی": "القاضي إسحاق البستي"
+   },
+   "death_year_hijri": 307
+  },
+  {
+   "key": "islamicworks:ثقفی، موسی بن عبدالرحمن",
+   "name": "ثقفی، موسی بن عبدالرحمن",
+   "name_ar": "الثقفي، موسى بن عبد الرحمن",
+   "aliases": [
+    "موسی بن عبدالرحمن صنعانی"
+   ],
+   "aliases_ar": {
+    "موسی بن عبدالرحمن صنعانی": "موسى بن عبد الرحمن الصنعاني"
+   },
+   "life_dates_raw": "- حدود 190 قمری",
+   "century_hijri": 2
+  },
+  {
+   "key": "islamicworks:حربی، ابراهیم بن اسحاق",
+   "name": "حربی، ابراهیم بن اسحاق",
+   "name_ar": "الحربي، إبراهيم بن إسحاق",
+   "aliases": [
+    "ابراهیم حربی"
+   ],
+   "aliases_ar": {
+    "ابراهیم حربی": "إبراهيم الحربي"
+   },
+   "birth_year_hijri": 198,
+   "death_year_hijri": 285,
+   "authority_ids": {
+    "wikidata": "Q6532342"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "34#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 1,
+     "item_key": "12#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "32#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:خیاط، عبدالرحیم بن محمد",
+   "name": "خیاط، عبدالرحیم بن محمد",
+   "name_ar": "الخياط، عبد الرحيم بن محمد",
+   "aliases": [
+    "ابوالحسین خیاط معتزلی",
+    "ابن خیاط، عبدالرحیم بن محمد"
+   ],
+   "aliases_ar": {
+    "ابوالحسین خیاط معتزلی": "أبو الحسين الخياط المعتزلي",
+    "ابن خیاط، عبدالرحیم بن محمد": "ابن الخياط، عبد الرحيم بن محمد"
+   },
+   "life_dates_raw": "- حدود 300 قمری",
+   "century_hijri": 3,
+   "authority_ids": {
+    "wikidata": "Q100258797"
+   },
+   "lives": [
+    {
+     "source": "kahhala",
+     "volume": 5,
+     "item_key": "213#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 3,
+     "item_key": "347#8"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:سحنون، عبدالسلام بن سعید",
+   "name": "سحنون، عبدالسلام بن سعید",
+   "name_ar": "سحنون، عبد السلام بن سعيد",
+   "aliases": [
+    "عبدالسلام بن سعید تنوخی قیروانی"
+   ],
+   "aliases_ar": {
+    "عبدالسلام بن سعید تنوخی قیروانی": "عبد السلام بن سعيد التنوخي القيرواني"
+   },
+   "birth_year_hijri": 160,
+   "death_year_hijri": 240,
+   "authority_ids": {
+    "wikidata": "Q708848"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "316#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 5,
+     "item_key": "224#2"
+    },
+    {
+     "source": "zirikli",
+     "volume": 4,
+     "item_key": "5#4"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:سدوسی، مؤرج بن عمرو",
+   "name": "سدوسی، مؤرج بن عمرو",
+   "name_ar": "السدوسي، مؤرج بن عمرو",
+   "aliases": [
+    "مؤرج سدوسی"
+   ],
+   "aliases_ar": {
+    "مؤرج سدوسی": "مؤرج السدوسي"
+   },
+   "death_year_hijri": 195,
+   "authority_ids": {
+    "wikidata": "Q12237980"
+   },
+   "lives": [
+    {
+     "source": "kahhala",
+     "volume": 13,
+     "item_key": "33#3"
+    },
+    {
+     "source": "zirikli",
+     "volume": 7,
+     "item_key": "318#4"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:سعدان بن نصر بغدادی",
+   "name": "سعدان بن نصر بغدادی",
+   "name_ar": "سعدان بن نصر البغدادي",
+   "death_year_hijri": 265,
+   "authority_ids": {
+    "wikidata": "Q108268509"
+   }
+  },
+  {
+   "key": "islamicworks:سعید بن منصور خراسانی",
+   "name": "سعید بن منصور خراسانی",
+   "name_ar": "سعيد بن منصور الخراساني",
+   "aliases": [
+    "خراسانی، سعید بن منصور"
+   ],
+   "aliases_ar": {
+    "خراسانی، سعید بن منصور": "الخراساني، سعيد بن منصور"
+   },
+   "death_year_hijri": 227,
+   "authority_ids": {
+    "wikidata": "Q16118794"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "267#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 4,
+     "item_key": "232#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:سفیان بن عیینه",
+   "name": "سفیان بن عیینه",
+   "name_ar": "سفيان بن عيينة",
+   "aliases": [
+    "هلالی، سفیان بن عیینه",
+    "ابن عیینه"
+   ],
+   "aliases_ar": {
+    "هلالی، سفیان بن عیینه": "الهلالي، سفيان بن عيينة",
+    "ابن عیینه": "ابن عيينة"
+   },
+   "birth_year_hijri": 107,
+   "death_year_hijri": 198,
+   "authority_ids": {
+    "wikidata": "Q7634669"
+   },
+   "lives": [
+    {
+     "source": "ayan",
+     "volume": 7,
+     "item_key": "266#6"
+    },
+    {
+     "source": "fuqaha",
+     "volume": 2,
+     "item_key": "244#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 3,
+     "item_key": "105#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:طیالسی، سلیمان بن داود",
+   "name": "طیالسی، سلیمان بن داود",
+   "name_ar": "الطيالسي، سليمان بن داود",
+   "aliases": [
+    "ابوداود طیالسی"
+   ],
+   "aliases_ar": {
+    "ابوداود طیالسی": "أبو داود الطيالسي"
+   },
+   "birth_year_hijri": 133,
+   "death_year_hijri": 204,
+   "authority_ids": {
+    "wikidata": "Q4670117"
+   },
+   "lives": [
+    {
+     "source": "kahhala",
+     "volume": 4,
+     "item_key": "262#3"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:فزاری، ابراهیم بن محمد",
+   "name": "فزاری، ابراهیم بن محمد",
+   "name_ar": "الفزاري، إبراهيم بن محمد",
+   "aliases": [
+    "ابواسحاق فزاری"
+   ],
+   "aliases_ar": {
+    "ابواسحاق فزاری": "أبو إسحاق الفزاري"
+   },
+   "death_year_hijri": 186,
+   "authority_ids": {
+    "wikidata": "Q20383561"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 2,
+     "item_key": "34#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 1,
+     "item_key": "90#4"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "59#4"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:قیسی، هیثم بن سلیمان",
+   "name": "قیسی، هیثم بن سلیمان",
+   "name_ar": "القيسي، الهيثم بن سليمان",
+   "aliases": [
+    "ابوالمهلب هیثم بن سلیمان"
+   ],
+   "aliases_ar": {
+    "ابوالمهلب هیثم بن سلیمان": "أبو المهلب الهيثم بن سليمان"
+   },
+   "life_dates_raw": "- حدود 310 قمری",
+   "century_hijri": 4,
+   "authority_ids": {
+    "wikidata": "Q124773883"
+   }
+  },
+  {
+   "key": "islamicworks:ماجشون، عبدالعزیز بن عبدالله",
+   "name": "ماجشون، عبدالعزیز بن عبدالله",
+   "name_ar": "الماجشون، عبد العزيز بن عبد الله",
+   "aliases": [
+    "عبدالعزیز بن ابی سلمه ماجشون"
+   ],
+   "aliases_ar": {
+    "عبدالعزیز بن ابی سلمه ماجشون": "عبد العزيز بن أبي سلمة الماجشون"
+   },
+   "death_year_hijri": 164,
+   "authority_ids": {
+    "wikidata": "Q1309400"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 2,
+     "item_key": "319#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 5,
+     "item_key": "251#3"
+    },
+    {
+     "source": "zirikli",
+     "volume": 4,
+     "item_key": "22#1"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:معمر بن راشد",
+   "name": "معمر بن راشد",
+   "name_ar": "معمر بن راشد",
+   "aliases": [
+    "ازدی، معمر بن راشد",
+    "معمر بن راشد بصری"
+   ],
+   "aliases_ar": {
+    "ازدی، معمر بن راشد": "الأزدي، معمر بن راشد",
+    "معمر بن راشد بصری": "معمر بن راشد البصري"
+   },
+   "birth_year_hijri": 95,
+   "death_year_hijri": 153,
+   "authority_ids": {
+    "wikidata": "Q15230056"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 2,
+     "item_key": "556#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 12,
+     "item_key": "309#3"
+    },
+    {
+     "source": "zirikli",
+     "volume": 7,
+     "item_key": "272#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:هناد بن سری",
+   "name": "هناد بن سری",
+   "name_ar": "هناد بن السري",
+   "aliases": [
+    "هناد بن سری کوفی"
+   ],
+   "aliases_ar": {
+    "هناد بن سری کوفی": "هناد بن السري الكوفي"
+   },
+   "birth_year_hijri": 152,
+   "death_year_hijri": 243,
+   "authority_ids": {
+    "wikidata": "Q12250101"
+   },
+   "lives": [
+    {
+     "source": "kahhala",
+     "volume": 13,
+     "item_key": "154#2"
+    },
+    {
+     "source": "zirikli",
+     "volume": 8,
+     "item_key": "96#1"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:وکیع بن جراح",
+   "name": "وکیع بن جراح",
+   "name_ar": "وكيع بن الجراح",
+   "aliases": [
+    "رؤاسی، وکیع بن جراح"
+   ],
+   "aliases_ar": {
+    "رؤاسی، وکیع بن جراح": "الرؤاسي، وكيع بن الجراح"
+   },
+   "birth_year_hijri": 129,
+   "death_year_hijri": 197,
+   "authority_ids": {
+    "wikidata": "Q12251200"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 2,
+     "item_key": "611#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 13,
+     "item_key": "166#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 8,
+     "item_key": "117#2"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:کوسج، اسحاق بن منصور",
+   "name": "کوسج، اسحاق بن منصور",
+   "name_ar": "الكوسج، إسحاق بن منصور",
+   "aliases": [
+    "اسحاق بن منصور مروزی"
+   ],
+   "aliases_ar": {
+    "اسحاق بن منصور مروزی": "إسحاق بن منصور المروزي"
+   },
+   "death_year_hijri": 251,
+   "authority_ids": {
+    "wikidata": "Q22684336"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "120#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 2,
+     "item_key": "239#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 1,
+     "item_key": "297#1"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:یحیی بن سلام بصری",
+   "name": "یحیی بن سلام بصری",
+   "name_ar": "يحيى بن سلام البصري",
+   "aliases": [
+    "یحیی بن سلام تیمی"
+   ],
+   "aliases_ar": {
+    "یحیی بن سلام تیمی": "يحيى بن سلام التيمي"
+   },
+   "birth_year_hijri": 124,
+   "death_year_hijri": 200,
+   "authority_ids": {
+    "wikidata": "Q105730187"
+   },
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 2,
+     "item_key": "625#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 13,
+     "item_key": "200#4"
+    },
+    {
+     "source": "zirikli",
+     "volume": 8,
+     "item_key": "148#3"
+    }
+   ]
+  },
+  {
+   "key": "islamicworks:یحیی بن عمر کنانی",
+   "name": "یحیی بن عمر کنانی",
+   "name_ar": "يحيى بن عمر الكناني",
+   "aliases": [
+    "کنانی، یحیی بن عمر"
+   ],
+   "aliases_ar": {
+    "کنانی، یحیی بن عمر": "الكناني، يحيى بن عمر"
+   },
+   "birth_year_hijri": 213,
+   "death_year_hijri": 289,
+   "lives": [
+    {
+     "source": "fuqaha",
+     "volume": 3,
+     "item_key": "619#1"
+    },
+    {
+     "source": "kahhala",
+     "volume": 13,
+     "item_key": "217#1"
+    },
+    {
+     "source": "zirikli",
+     "volume": 8,
+     "item_key": "160#4"
+    }
+   ]
   }
  ]
 }

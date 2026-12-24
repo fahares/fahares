@@ -9,6 +9,7 @@ use App\Models\Manuscript;
 use App\Models\Person;
 use App\Models\Source;
 use App\Models\SourceEntry;
+use App\Models\SourceItem;
 use App\Models\Work;
 use App\Suggestions\ManuscriptCreator;
 use App\Suggestions\RecordCreator;
@@ -46,7 +47,10 @@ use Illuminate\Support\Facades\File;
  * A catalogue whose copies are in many libraries (Early Islamic Works, step 14.807) gives them all in one file:
  * «libraries», each with its library and copies, takes the place of «library» and «copies», and each is made as a
  * file of its own would be. «relations» names the copies that are leaves of one codex kept apart
- * (type same_codex, copies «library slug|shelfmark»): every two of a set are related, once.
+ * (type same_codex, copies «library slug|shelfmark»): every two of a set are related, once. «people» are the authors
+ * the site has no person of, each with a key a new work names (work.author_key): the person is made as the panel makes
+ * one, with his Arabic name, authority ids and lives in the books of lives; one of the same name and death is not made
+ * again. Undo takes back a person this file made while nothing else names him.
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -71,6 +75,9 @@ class ImportCatalogueCopiesCommand extends Command
 
     /** @var array<string, int> the work of each copy of the site the data names in via_copy («library slug|shelfmark») */
     private array $byCopy = [];
+
+    /** @var array<string, int> the person of each key of the file's «people» */
+    private array $people = [];
 
     /** @var array<string, ?int>|null in a file of many libraries, the work of each key made so far, whichever library its copy is in */
     private ?array $madeAcross = null;
@@ -109,8 +116,18 @@ class ImportCatalogueCopiesCommand extends Command
      */
     private function libraries(array $data, ManuscriptCreator $creator, RecordCreator $records, bool $dry): int
     {
-        $shared = array_diff_key($data, ['libraries' => true, 'relations' => true]) + ['libraries_file' => true];
+        $shared = array_diff_key($data, ['libraries' => true, 'relations' => true, 'people' => true]) + ['libraries_file' => true];
         $undo = (bool) $this->option('undo');
+        if (! $undo) {
+            $unknown = collect($data['libraries'])->flatMap(fn ($l) => array_column(array_column($l['copies'], 'work'), 'author_key'))
+                ->diff(array_column($data['people'] ?? [], 'key'))->unique();
+            if ($unknown->isNotEmpty()) {
+                $this->error('Not among the people of the file: ' . $unknown->implode(', '));
+
+                return self::FAILURE;
+            }
+            $this->makePeople($data['people'] ?? [], $records, $dry);
+        }
         // a text with copies in several libraries is one work (step 14.807)
         $this->madeAcross = $undo ? null : $this->worksByKey(array_merge(...array_column($data['libraries'], 'copies')));
         foreach ($undo ? array_reverse($data['libraries']) : $data['libraries'] as $one) {
@@ -119,11 +136,92 @@ class ImportCatalogueCopiesCommand extends Command
                 return $status;
             }
         }
-        if (! $undo) {
+        if ($undo) {
+            $this->removePeople($data['people'] ?? [], $records, $dry);
+        } else {
             $this->relate($data['relations'] ?? [], $dry);
         }
 
         return self::SUCCESS;
+    }
+
+    /** The person of the site a row of «people» is: the same name and the same death, as the row writes them. */
+    private function personOf(array $row): ?Person
+    {
+        return Person::where('name', $row['name'])
+            ->when(isset($row['death_year_hijri']), fn ($q) => $q->where('death_year_hijri', $row['death_year_hijri']),
+                fn ($q) => $q->where('life_dates_raw', $row['life_dates_raw'] ?? null))
+            ->orderBy('id')->first();
+    }
+
+    /** The authors the site has no person of, and their lives in the books of lives. */
+    private function makePeople(array $rows, RecordCreator $records, bool $dry): void
+    {
+        $made = $lives = 0;
+        foreach ($rows as $row) {
+            $person = $this->personOf($row);
+            if (! $person) {
+                $made++;
+                if ($dry) {
+                    foreach ($records->personDuplicates($row['name'], $row['aliases'] ?? []) as $near) {
+                        $this->warn("near namesake of {$row['name']}: #{$near->id} {$near->name}" . ($near->death_year_hijri ? " (-{$near->death_year_hijri})" : ''));
+                    }
+
+                    continue;
+                }
+                $person = DB::transaction(function () use ($row, $records) {
+                    $person = $records->createPerson(['aliases' => implode("\n", $row['aliases'] ?? []), 'source_text' => $this->peopleSource()]
+                        + array_intersect_key($row, array_flip(['name', 'birth_year_hijri', 'death_year_hijri', 'century_hijri'])));
+                    // what the panel's form has no field for
+                    $person->update(array_intersect_key($row, array_flip(['life_dates_raw', 'authority_ids', 'aliases_ar']))
+                        + (isset($row['name_ar']) ? ['name_ar' => $row['name_ar'], 'name_ar_source' => Person::NAME_MODEL] : []));
+
+                    return $person;
+                });
+            }
+            $this->people[$row['key']] = $person->id;
+            foreach ($row['lives'] ?? [] as $life) {
+                $lives += $dry ? 0 : (int) $this->life($person, $life);
+            }
+        }
+        if ($rows) {
+            $this->info(sprintf('%d people made, %d unchanged, %d lives tied%s.', $made, count($rows) - $made, $lives, $dry ? ' (dry run)' : ''));
+        }
+    }
+
+    /** One life of a new person, as sources:tie-person-lives ties a judged one; false where he has a life in that source. */
+    private function life(Person $person, array $life): bool
+    {
+        $source = Source::where('code', $life['source'])->where('kind', Source::KIND_BIOGRAPHICAL)->first();
+        $item = $source ? SourceItem::where('source_id', $source->id)->where('volume_number', $life['volume'])->where('item_key', $life['item_key'])->first() : null;
+        if (! $item) {
+            $this->warn("missing life: {$person->name}: {$life['source']} {$life['volume']} {$life['item_key']}");
+
+            return false;
+        }
+        if (SourceEntry::where('citable_type', Person::class)->where('citable_id', $person->id)->where('source_id', $source->id)->exists()) {
+            return false;
+        }
+        TiePersonLivesCommand::tie($person, $source, $item, 'name_death_judged', 95);
+
+        return true;
+    }
+
+    private function removePeople(array $rows, RecordCreator $records, bool $dry): void
+    {
+        $ids = collect($rows)->map(fn ($row) => $this->personOf($row)?->id)->filter();
+        // only one this file made: a person the site had before is another's
+        $made = \App\Models\AuditLog::where('auditable_type', Person::class)->whereIn('auditable_id', $ids)->where('action', 'create')
+            ->get()->filter(fn ($log) => ($log->new_values['source_text'] ?? null) === $this->peopleSource())->pluck('auditable_id')->unique();
+        $dry || $records->removePeople($made->all());
+        if ($rows) {
+            $this->line(sprintf('undo: %d people%s', $dry ? $made->count() : $made->count() - Person::whereIn('id', $made)->count(), $dry ? ' (dry run)' : ''));
+        }
+    }
+
+    private function peopleSource(): string
+    {
+        return "catalogs:import-copies: {$this->catalogueOf}";
     }
 
     /** The leaves of one codex (same_codex): every two copies of a set, once, whichever way round a row already has them. */
@@ -400,7 +498,12 @@ class ImportCatalogueCopiesCommand extends Command
             'work_id' => $madeWork ?? $this->workId($work),
             'work_title' => $existing ? null : ($work['title'] ?? null),
             'author_name' => $existing ? null : ($work['author_name'] ?? null),
-            'author_id' => ! $existing && isset($work['author_slug']) ? Person::where('slug', $work['author_slug'])->value('id') : null,
+            'author_id' => match (true) {
+                $existing => null,
+                isset($work['author_key']) => $this->people[$work['author_key']] ?? null,
+                isset($work['author_slug']) => Person::where('slug', $work['author_slug'])->value('id'),
+                default => null,
+            },
             'scribe_name' => $copy['scribe_name'] ?? null,
             'copy_date_raw' => $copy['copy_date_raw'] ?? null,
             'folios' => $copy['folios'] ?? null,
