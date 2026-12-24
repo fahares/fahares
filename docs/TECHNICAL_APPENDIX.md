@@ -19767,3 +19767,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **جلد:** `kufic-leaf.jpg` (ویکی‌انبار، «Koran Page - Google Art Project»، مالکیت عمومی) با `-crop 1020x952+540+170 -resize 600x560!`، زیر آن کادر `#16263f` با خط و قاب `#c49a45`، نشان لوزی سایت، «Early Islamic Works» با Noto Sans Bold ۵۰ و «1–316 AH · 610–929 CE». ۶۰۰×۹۰۰، `-quality 88`. پرونده‌های کار در `../fahares-sources/islamicworks/cover-dl/`.
 - **تمرین روی `fahares_prod` (۲ دی ۱۴۰۵):** اجرای خشک: ۷۰ کتابخانۀ تازه، ۱۸ موجود. اجرا: ۱٬۷۹۵ نسخه با `metadata.islamicworks.record`، ۱٬۸۱۵ مأخذ منبع، ۳۲ رابطۀ `same_codex`. ۲۰ نسخه‌ای که سایت داشت (توبینگن ۱۷ از vHMML، کمبریج ۲، بادلیان ۱) همه زیر «القرآن الکریم» بودند. `/fa/manuscripts/395177` (BnF Arabe 328f) و `/fa/manuscripts/395917` (Marcel 19) هر کدام دیگری را زیر «پاره‌های دیگر همین نسخه» نشان می‌دهند. ۵۰ صفحۀ تصادفی نسخه، `/fa/sources/islamicworks` و `/fa/sources` پاسخ ۲۰۰ بی «Exception» دادند. تمرین در `fahares_prod` مانده است؛ `--undo` آن را برمی‌دارد.
 
+
+### گام ۱۴.۸۱۰: ارسال تکراری فرم تماس
+
+- **کد:** `ContactController::store` پیش از ساختن رکورد `Cache::add('contact-sent:' . sha1(فرستنده|موضوع|متن), 1, ۱۰ دقیقه)` می‌زند؛ فرستنده `u<id>` یا ایمیل مهمان با حروف کوچک است. اگر کلید از پیش باشد، رکوردی ساخته نمی‌شود، اعلانی نمی‌رود و همان پیام موفقیت برمی‌گردد. در `pages/contact.blade.php` فرم `x-data="{ sending: false }"` دارد و دکمه با `:disabled="sending"` بسته می‌شود.
+- **آزمون:** `ContactPageTest::test_the_same_message_sent_again_is_stored_once`.

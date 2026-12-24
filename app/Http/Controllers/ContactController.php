@@ -5,18 +5,23 @@ namespace App\Http\Controllers;
 use App\Models\FieldSuggestion;
 use App\Notifications\SuggestionNotifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
  * The «تماس با ما» page and its form (backlog item 173, step 14.431). A message is stored as site
  * feedback of category "contact", so it reaches the panel's review queue, its notifications and its
  * conversation box; a guest's reply goes to the email they gave. Spam: a honeypot field, a minimum
- * time on the page, and the route's rate limit.
+ * time on the page, and the route's rate limit. The same text from the same sender within
+ * REPEAT_MINUTES is one message: a button pressed three times stored three (step 14.810).
  */
 class ContactController extends Controller
 {
     /** A form sent sooner than this after the page was rendered is taken for a bot */
     public const MIN_SECONDS = 3;
+
+    /** The same sender's same text within this many minutes is not stored again */
+    public const REPEAT_MINUTES = 10;
 
     public function show(Request $request)
     {
@@ -69,6 +74,15 @@ class ContactController extends Controller
         }
 
         $subject = trim($validated['subject'] ?? '') ?: null;
+        $sent = redirect()->route('contact')->with('contact_sent', __('پیام شما رسید. سپاس از نامه‌تان؛ به‌زودی پاسخ می‌دهیم.'));
+
+        // A second press of the button, or the form sent again from the browser's history: the first one is kept
+        $sender = $user ? 'u' . $user->id : mb_strtolower(trim($validated['email']));
+        $key = 'contact-sent:' . sha1($sender . '|' . $subject . '|' . trim($validated['message']));
+        if (! Cache::add($key, 1, now()->addMinutes(self::REPEAT_MINUTES))) {
+            return $sent;
+        }
+
         $suggestion = FieldSuggestion::create([
             'suggestable_type' => null,
             'suggestable_id' => null,
@@ -92,6 +106,6 @@ class ContactController extends Controller
 
         SuggestionNotifier::submitted($suggestion);
 
-        return redirect()->route('contact')->with('contact_sent', __('پیام شما رسید. سپاس از نامه‌تان؛ به‌زودی پاسخ می‌دهیم.'));
+        return $sent;
     }
 }
