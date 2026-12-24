@@ -19842,3 +19842,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین:** ادغام ۲، اصلاح ۱؛ `reviewed-drift` بی مورد. ۳۸۴۶ در ۱۳۴ نسخه ماند، چون یکی کم و یکی افزوده شد. پس از `--revert` همۀ ستون‌های نسخه‌ها و ارجاع‌ها به حال پیش برگشت، جز شمارندۀ مجموعه‌ها (`copies_count`) که یکی کم ماند و `Collections::sync` درستش می‌کند.
 - **مانده:** ارجاع وارونۀ «[ف: 307-7]» (شناسۀ ۶۵۸۴۲۲) روی ۲۷۳۱۸۱ می‌ماند. منبعی ندارد و در صفحه دیده نمی‌شود.
 - **اجرا در پروداکشن (با تأیید کاربر):** پشتیبان چهار رکورد، سپس در یک `prod-run`: `fahares:merge-shelfmark-twins --data=… --apply --backup=…`، و آوردن پروندۀ پشتیبان دستور به این دستگاه. در ۴ دی ۱۴۰۵ اجرا شد؛ پشتیبان: `before_step14_818_prod_20261225.json.gz`، و پروندۀ `--revert`: `run_step14_818_merge_shelfmark_twins_prod.json`.
+
+### گام ۱۴.۸۱۹: `malek_3962_34_date.json`
+- [malek_3962_34_date.json](../database/data/malek_3962_34_date.json) با `fahares:rebuild-copies --apply`، نسخۀ ۳۸۳۵۷، تنها `copy_date_raw` (سال و بازه از آن گرفته شد). پشتیبان: `before_step14_819_prod_20261225.json.gz`.
