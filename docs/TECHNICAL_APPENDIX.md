@@ -19880,3 +19880,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **زمان:** پروندۀ قرآن ۶۸ دقیقه (در تمرین با `SCOUT_DRIVER=null` ۹ دقیقه)، چون با ساختن هر نسخه `Manuscript::reindexWorks` همۀ نسخه‌های اثر «القرآن الکریم» (حدود ۵٬۵۰۰) را می‌خواند. پروندۀ آثار حدود ۳ دقیقه.
   - **قطع ssh:** اتصال سه بار بریده شد. فرمان با `setsid nohup` درون ظرف و گزارش در `/tmp` اجرا شد و آسیبی ندید؛ `prod-run` هم تا پایان آن به نشست‌های دیگر راه نداد.
 - **اجرا در تولید (۴ دی ۱۴۰۵، به تأیید کاربر، با `prod-run`):** `catalogs:set-facsimiles`: ۴ تازه، ۳۱۱ بی‌تغییر، «Every reviewed correction still holds». پشتیبان: `../fahares-sources/backups/step13/step14_814_catalog_tables_before.jsonl.gz`. صفحۀ منبع ۲۰۰، چهار دکمۀ «دیدن برگه‌ها»، و برگۀ ج ۵ باز می‌شود.
+- **اجرا در پروداکشن (با تأیید کاربر):** پشتیبان این ۴۹ رکورد و ارجاع‌هایشان، سپس در یک `prod-run`: `fahares:rebuild-copies --file=… --apply` (۴۹) و `sources:take-texts catalogue-7ac531af190e` (۲). در ۴ دی ۱۴۰۵ با همین شمارها اجرا شد؛ پشتیبان: `before_step14_812_prod_20261224.json.gz`.
+
+### گام ۱۴.۸۱۸: `malek_v7_twins.json`
+- **داده:** [malek_v7_twins.json](../database/data/malek_v7_twins.json) برای `fahares:merge-shelfmark-twins --data`.
+  - ۳۱۳۶۲۲ در ۵۹۶۸۹ ادغام می‌شود، سپس ۵۹۶۸۹ با `corrections` شمارۀ ۳۸۴۶/۱۷ می‌گیرد. این ترتیب، اثر ۱۱۰۷۰ را نگه می‌دارد.
+  - ۲۷۳۱۸۲ در ۲۷۳۱۸۱ ادغام می‌شود. `pages` و `range_from` از رکورد ماندنی است، چون «۸۹پ» برگ یادشده در متن چاپ است. اندازه، کاغذ، جلد و «مذهّب» از رکورد حذف‌شونده پر می‌شود.
+- **تمرین:** ادغام ۲، اصلاح ۱؛ `reviewed-drift` بی مورد. ۳۸۴۶ در ۱۳۴ نسخه ماند، چون یکی کم و یکی افزوده شد. پس از `--revert` همۀ ستون‌های نسخه‌ها و ارجاع‌ها به حال پیش برگشت، جز شمارندۀ مجموعه‌ها (`copies_count`) که یکی کم ماند و `Collections::sync` درستش می‌کند.
+- **مانده:** ارجاع وارونۀ «[ف: 307-7]» (شناسۀ ۶۵۸۴۲۲) روی ۲۷۳۱۸۱ می‌ماند. منبعی ندارد و در صفحه دیده نمی‌شود.
+- **اجرا در پروداکشن (با تأیید کاربر):** پشتیبان چهار رکورد، سپس در یک `prod-run`: `fahares:merge-shelfmark-twins --data=… --apply --backup=…`، و آوردن پروندۀ پشتیبان دستور به این دستگاه. در ۴ دی ۱۴۰۵ اجرا شد؛ پشتیبان: `before_step14_818_prod_20261225.json.gz`، و پروندۀ `--revert`: `run_step14_818_merge_shelfmark_twins_prod.json`.

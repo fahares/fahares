@@ -1,0 +1,42 @@
+{
+ "about": "Two copies of Malek vol. 7 with two records each, one under the catalogue's series number (step 14.812 left them): the data of fahares:merge-shelfmark-twins --data.",
+ "merges": [
+  {
+   "library": "thran-mlk-15",
+   "removed": {
+    "shelfmark": "3846/17",
+    "work": "name-ha-v32-1619"
+   },
+   "kept": {
+    "shelfmark": "975/17",
+    "work": "pasox-e-name-ye-abd-ol-momen-xan-v6-897"
+   },
+   "why": "Malek vol. 7 p. 94: collection 3846 (series 975), part 17 «پاسخ‌نامۀ بالا که شاه عباس همراه امامقلی بیگ فرستاده», ff. 56r-57r, the leaves and incipit of both records. Fankha has it under «پاسخ نامه عبدالمؤمن خان» (vol. 6 p. 409) and among «نامه ها» (vol. 32 p. 844); the work that names the letter keeps it, and the correction below gives it the printed shelfmark."
+  },
+  {
+   "library": "thran-mlk-15",
+   "removed": {
+    "shelfmark": "1061/3",
+    "work": "al-muxatibat-v28-1047"
+   },
+   "kept": {
+    "shelfmark": "4263/3",
+    "work": "al-muxatibat-v28-1047"
+   },
+   "fields": {
+    "pages": "target",
+    "range_from": "target"
+   },
+   "why": "Malek vol. 7 p. 307: collection 4263 (series 1061), part 3 «المخاطبات», ff. 74v-104v. The removed record's «89پ» is a leaf the print mentions, not the extent."
+  }
+ ],
+ "corrections": [
+  {
+   "library": "thran-mlk-15",
+   "shelfmark": "975/17",
+   "work": "pasox-e-name-ye-abd-ol-momen-xan-v6-897",
+   "to": "3846/17",
+   "why": "The printed shelfmark, once the other record of the copy is merged."
+  }
+ ]
+}
