@@ -24,6 +24,7 @@ final class ScribeProjection implements Projection
         $people = [];
         $absent = false;
         $wording = null;
+        $own = null;
         foreach ($effective as $row) {
             if ($row['statement']->value_key === ValueKey::ABSENT) {
                 $absent = true;
@@ -31,6 +32,7 @@ final class ScribeProjection implements Projection
                 continue;
             }
             $wording ??= $row['attestation']?->raw_text;
+            $own ??= $row['attestation']?->method === 'record';
             $people[] = [
                 'person_id' => $row['statement']->value_entity_id ? $this->personId($row['statement']->value_entity_id) : null,
                 // the wording of the source in effect, not of whichever attestation came first
@@ -49,8 +51,9 @@ final class ScribeProjection implements Projection
             'scribe_id' => $people[0]['person_id'] ?? null,
             // the record's column holds the source's whole wording («الف و ب» for two scribes), and nothing where the
             // source's wording was not kept and the scribe is a person
-            // nor where the wording only names the scribe by a role («مؤلف») and the person is found
-            'scribe_name' => (($people[0]['person_id'] ?? null) !== null && $wording !== null && Readers\CatalogueFill::role($wording) !== null ? null : $wording)
+            // nor where another source than the record's own columns only names the scribe by a role («مؤلف») and
+            // the person is found; the record's own «ناظم» stays as it is written
+            'scribe_name' => (($people[0]['person_id'] ?? null) !== null && $wording !== null && ! $own && Readers\CatalogueFill::role($wording) !== null ? null : $wording)
                 ?? (($people[0]['person_id'] ?? null) === null ? $people[0]['name'] ?? null : null),
             'scribe_certainty' => $people[0]['certainty'] ?? null,
             'scribe_hedge_raw' => $people[0]['hedge_raw'] ?? null,
