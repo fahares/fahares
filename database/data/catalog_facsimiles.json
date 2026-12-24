@@ -6477,6 +6477,151 @@
      "step": "14.806"
     }
    }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 1,
+   "facsimile_code": "marashi-rahnama",
+   "page_first": 1,
+   "page_last": 351,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "راهنمای نسخه‌های خطی کتابخانه بزرگ آیت‌الله العظمی مرعشی نجفی - جلد اول"
+   },
+   "publication_year": "۱۳۷۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "سید-احمد-حسینی-اشکوری",
+     "role": "cataloger"
+    }
+   ],
+   "source": {
+    "code": "marashi-rahnama",
+    "short_name": "راهنمای مرعشی",
+    "description": "نمایه‌های فهرست نسخه‌های خطی کتابخانۀ آیت‌الله مرعشی نجفی. ج ۱ و ۲ راهنمای جلدهای ۱ تا ۲۰ فهرست است (استدراکات و غلطنامه‌ها، نام کتاب‌ها، موضوع‌ها، مؤلفان، اجازه‌ها و جاها)، ج ۳ راهنمای جلدهای ۲۱ تا ۳۰ و ج ۵ راهنمای جلدهای ۴۱ تا ۵۰."
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139453 - راهنمای فهرست آیت الله مرعشی ج1.pdf"
+     ],
+     "leaf_maps": [
+      "marashi-rahnama/v01.map.json"
+     ],
+     "note": "راهنمای ج ۱ تا ۲۰ فهرست: استدراکات و غلطنامه‌ها، فهرست الفبایی کتاب‌ها، نام اجازه‌دهندگان و اجازه‌گیرندگان",
+     "step": "14.814"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 2,
+   "facsimile_code": "marashi-rahnama",
+   "page_first": 1,
+   "page_last": 426,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "راهنمای نسخه‌های خطی کتابخانه بزرگ آیت‌الله العظمی مرعشی نجفی - جلد دوم"
+   },
+   "publication_year": "۱۳۷۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "سید-احمد-حسینی-اشکوری",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139454 - راهنمای فهرست آیت الله مرعشی ج1.pdf"
+     ],
+     "leaf_maps": [
+      "marashi-rahnama/v02.map.json"
+     ],
+     "note": "راهنمای ج ۱ تا ۲۰ فهرست: فهرست موضوعی کتاب‌ها، نام مؤلفان، نام جاها",
+     "step": "14.814"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 3,
+   "facsimile_code": "marashi-rahnama",
+   "page_first": 1,
+   "page_last": 511,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "راهنمای نسخه‌های خطی کتابخانه بزرگ آیت‌الله العظمی مرعشی نجفی - جلد سوم"
+   },
+   "publication_year": "۱۳۸۲",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "میر-محمود-موسوی",
+     "role": "cataloger"
+    },
+    {
+     "slug": "حسین-متقی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139450 - فهرست_نسخه_های_خطی_کتابخانه_عمومی_حضرت_آیت_الله_مرعشی_نجفی_راهنما.pdf"
+     ],
+     "leaf_maps": [
+      "marashi-rahnama/v03.map.json"
+     ],
+     "note": "راهنمای ج ۲۱ تا ۳۰ فهرست: عناوین و پدیدآوران",
+     "step": "14.814"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 5,
+   "facsimile_code": "marashi-rahnama",
+   "page_first": 1,
+   "page_last": 648,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "راهنمای نسخه‌های خطی کتابخانه بزرگ آیت‌الله العظمی مرعشی نجفی - جلد پنجم"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139472 - راهنمای نسخه های خطی شماره 5.pdf"
+     ],
+     "leaf_maps": [
+      "marashi-rahnama/v05.map.json"
+     ],
+     "note": "راهنمای ج ۴۱ تا ۵۰ فهرست: نام کتاب‌ها و مؤلفان",
+     "step": "14.814"
+    }
+   }
   }
  ]
 }
