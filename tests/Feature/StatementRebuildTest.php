@@ -121,6 +121,16 @@ class StatementRebuildTest extends TestCase
         $this->assertSame(2, Statement::query()->where('value_key', "e:{$ali->id}")->first()->support['attestations']);
     }
 
+    public function test_two_names_one_source_gives_are_two_scribes(): void
+    {
+        $copy = $this->copy();
+        $entry = $this->entry($copy);
+        $this->says($entry, 'جلال الدین محمد بن علی', $this->person('جلال الدین محمد بن علی'));
+        $this->says($entry, 'جلال الدین محمد');
+
+        $this->assertArrayHasKey('n:جلالالدینمحمد', $this->statements($copy));
+    }
+
     public function test_a_wording_that_fits_two_of_the_copys_scribes_is_neither(): void
     {
         $copy = $this->copy();

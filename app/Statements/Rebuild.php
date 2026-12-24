@@ -201,7 +201,7 @@ final class Rebuild
                 $recognised[$a->property_id][NameForm::key($a->value_text)] ??= $current[$a->value_entity_id];
                 // a retracted wording, or one of a link that was rejected, still spells the name; it names no one
                 if ($a->retracted_at === null) {
-                    $wordings[$a->property_id][$a->value_text] = $current[$a->value_entity_id];
+                    $wordings[$a->property_id][] = [$a->value_text, $current[$a->value_entity_id], $a->source_entry_id];
                 }
             }
         }
@@ -212,7 +212,7 @@ final class Rebuild
             [$value, $qualifiers] = array_pad(explode('|', $key, 2), 2, null);
             $entity = $a->value_entity_id ? $current[$a->value_entity_id]
                 : (str_starts_with($value, 'n:') ? $recognised[$a->property_id][NameForm::key((string) $a->value_text)]
-                    ?? $this->bearer((string) $a->value_text, $wordings[$a->property_id] ?? []) : null);
+                    ?? $this->bearer($a, $wordings[$a->property_id] ?? []) : null);
             // a key cut to its length keeps its own form: its parts cannot be told apart
             if ($entity && mb_strlen($key) < 190) {
                 $key = "e:{$entity}" . ($qualifiers === null ? '' : "|{$qualifiers}");
@@ -225,15 +225,16 @@ final class Rebuild
 
     /**
      * The entity a bare name of this record stands for: the one whose wording, by another source of the same record,
-     * is this name written otherwise (NameForm::sameBearer). None where the name fits two of the record's entities.
+     * is this name written otherwise (NameForm::sameBearer). Not by the same source: two names in one entry are two
+     * scribes. None where the name fits two of the record's entities.
      *
-     * @param  array<string, int>  $wordings  the entity by each wording a source of this record gave it
+     * @param  list<array{0: string, 1: int, 2: ?int}>  $wordings  a wording, its entity and the entry that gave it
      */
-    private function bearer(string $name, array $wordings): ?int
+    private function bearer(Attestation $name, array $wordings): ?int
     {
         $found = [];
-        foreach ($wordings as $wording => $entity) {
-            if (NameForm::sameBearer($name, (string) $wording)) {
+        foreach ($wordings as [$wording, $entity, $entry]) {
+            if (($entry === null || $entry !== $name->source_entry_id) && NameForm::sameBearer((string) $name->value_text, $wording)) {
                 $found[$entity] = true;
             }
         }

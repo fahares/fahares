@@ -91,18 +91,17 @@ final class NameForm
      */
     private static function begins(array $short, array $long): bool
     {
-        if (count($short) < 2 && count($long) < 2) {
-            return false;
-        }
+        // one given name alone («ابراهیم», «جلال الدین» as one word) is the beginning of too many names
+        $words = count($short);
         $short = implode('', $short);
         if (mb_strlen($short) < 7) {
             return false;
         }
         $head = '';
-        foreach ($long as $word) {
+        foreach ($long as $i => $word) {
             $head .= $word;
             if ($head === $short) {
-                return true;
+                return max($words, $i + 1) >= 2;
             }
             if (mb_strlen($head) > mb_strlen($short)) {
                 return false;
