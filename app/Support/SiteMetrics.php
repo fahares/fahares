@@ -134,9 +134,10 @@ class SiteMetrics
             }
         }
 
-        $timings = $missing = [];
+        $timings = $missing = $minutes = [];
         $count = 0;
         foreach ($files as $file) {
+            $minute = preg_match('/metrics-(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)\./', basename($file), $m) ? "$m[1]-$m[2]-$m[3] $m[4]:$m[5]:00" : null;
             foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
                 $row = json_decode($line, true);
                 if (! is_array($row) || count($row) !== 4) {
@@ -148,6 +149,11 @@ class SiteMetrics
                     $t = &$timings["$day|$route"];
                     $t ??= ['day' => $day, 'route' => $route, 'requests' => 0, 'total_ms' => 0, 'max_ms' => 0, 'over_1s' => 0, 'over_3s' => 0];
                     $t['requests']++;
+                    if ($minute) {
+                        $minutes[$minute] ??= ['minute' => $minute, 'requests' => 0, 'very_slow' => 0];
+                        $minutes[$minute]['requests']++;
+                        $minutes[$minute]['very_slow'] += $ms >= self::VERY_SLOW_MS ? 1 : 0;
+                    }
                     $t['total_ms'] += $ms;
                     $t['max_ms'] = max($t['max_ms'], $ms);
                     $t['over_1s'] += $ms >= self::SLOW_MS ? 1 : 0;
@@ -163,7 +169,12 @@ class SiteMetrics
             }
         }
 
-        DB::transaction(function () use ($timings, $missing) {
+        DB::transaction(function () use ($timings, $missing, $minutes) {
+            // The requests of each minute, for the surge watch (step 14.815)
+            if ($minutes) {
+                DB::table('traffic_minutes')->upsert(array_values($minutes), ['minute'],
+                    ['requests' => DB::raw('requests + VALUES(requests)'), 'very_slow' => DB::raw('very_slow + VALUES(very_slow)')]);
+            }
             foreach (array_chunk(array_values($timings), 200) as $chunk) {
                 DB::table('route_timings_daily')->upsert($chunk, ['day', 'route'], [
                     'requests' => DB::raw('requests + VALUES(requests)'),
@@ -188,6 +199,8 @@ class SiteMetrics
     public static function prune(): int
     {
         $before = now(PageViews::TIMEZONE)->subDays(self::KEEP_DAYS)->toDateString();
+
+        DB::table('traffic_minutes')->where('minute', '<', now('UTC')->subDays(30))->delete();
 
         return DB::table('not_found_daily')->where('day', '<', $before)->delete()
             + DB::table('route_timings_daily')->where('day', '<', $before)->delete();

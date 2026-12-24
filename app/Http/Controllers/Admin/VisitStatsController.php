@@ -28,7 +28,10 @@ class VisitStatsController extends Controller
     public const PERIODS = SearchStatsController::PERIODS;
 
     /** Other pages by their route name */
-    private const PAGE_LABELS = [
+    public const PAGE_LABELS = [
+        'compare' => 'مقایسۀ نسخه‌ها',
+        'cite.show' => 'ارجاع آماده',
+        'open-data' => 'دادۀ باز',
         'home' => 'صفحۀ خانه',
         'about' => 'درباره ما',
         'contact' => 'تماس با ما',

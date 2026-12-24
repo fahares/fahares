@@ -309,6 +309,8 @@ final class PageViews
         try {
             $seen = self::seenNonces();
             $rows = $nonces = [];
+            // The file's name is the minute its views were noted in, in UTC (step 14.815)
+            $minute = preg_match('/views-(\d{12})\./', basename($file), $m) ? Carbon::createFromFormat('YmdHi', $m[1], 'UTC')->startOfMinute() : null;
             foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
                 $view = json_decode($line, true);
                 // 7 fields: a view noted before step 14.474, with no nonce; 9 before step 14.748, with no country; 10
@@ -330,7 +332,7 @@ final class PageViews
                     'locale' => isset($view[8]) ? mb_substr((string) $view[8], 0, 10) : null,
                     'country' => isset($view[9]) && preg_match('/^[A-Z]{2}$/', (string) $view[9]) ? (string) $view[9] : null,
                     'detail' => ($view[10] ?? '') !== '' ? mb_substr((string) $view[10], 0, 90) : null,
-                    'ip' => filter_var($view[11] ?? '', FILTER_VALIDATE_IP) ?: null];
+                    'ip' => filter_var($view[11] ?? '', FILTER_VALIDATE_IP) ?: null, 'noted_at' => $minute];
             }
             foreach (array_chunk($rows, 1000) as $chunk) {
                 DB::table('page_views')->insert($chunk);
@@ -558,10 +560,16 @@ final class PageViews
      */
     public static function networks(string $since, int $limit = 15): \Illuminate\Support\Collection
     {
-        return DB::table('page_views')->where('day', '>=', $since)->whereNotNull('ip')
+        return self::groupNetworks(DB::table('page_views')->where('day', '>=', $since))->orderByDesc('views')->limit($limit)->get();
+    }
+
+    /** The views of a query by network: network, country, views, ips, members */
+    public static function groupNetworks(\Illuminate\Database\Query\Builder $views): \Illuminate\Database\Query\Builder
+    {
+        return $views->whereNotNull('ip')
             ->selectRaw("IF(ip LIKE '%:%', CONCAT(SUBSTRING_INDEX(ip, ':', 4), '::/64'), CONCAT(SUBSTRING_INDEX(ip, '.', 3), '.0/24')) AS network")
             ->selectRaw('MAX(country) AS country, COUNT(*) AS views, COUNT(DISTINCT ip) AS ips, SUM(is_member) AS members')
-            ->groupBy('network')->orderByDesc('views')->limit($limit)->get();
+            ->groupBy('network');
     }
 
     /** All views of one record or page, for its admins (folded days and the rest) */
