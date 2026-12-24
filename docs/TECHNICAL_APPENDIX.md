@@ -19890,13 +19890,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مانده:** ارجاع وارونۀ «[ف: 307-7]» (شناسۀ ۶۵۸۴۲۲) روی ۲۷۳۱۸۱ می‌ماند. منبعی ندارد و در صفحه دیده نمی‌شود.
 - **اجرا در پروداکشن (با تأیید کاربر):** پشتیبان چهار رکورد، سپس در یک `prod-run`: `fahares:merge-shelfmark-twins --data=… --apply --backup=…`، و آوردن پروندۀ پشتیبان دستور به این دستگاه. در ۴ دی ۱۴۰۵ اجرا شد؛ پشتیبان: `before_step14_818_prod_20261225.json.gz`، و پروندۀ `--revert`: `run_step14_818_merge_shelfmark_twins_prod.json`.
 
+### گام ۱۴.۸۱۹: `malek_3962_34_date.json`
+- [malek_3962_34_date.json](../database/data/malek_3962_34_date.json) با `fahares:rebuild-copies --apply`، نسخۀ ۳۸۳۵۷، تنها `copy_date_raw` (سال و بازه از آن گرفته شد). پشتیبان: `before_step14_819_prod_20261225.json.gz`.
+
 ### گام ۱۴.۸۲۰: رکورد منبع بر نسخه‌های پیشین (`added`)
 - **کد:** `ImportCatalogueCopiesCommand::addRecord` در پرونده‌های چندکتابخانه‌ای `metadata.<catalogue>` را با `added: true` روی نسخه‌ای می‌گذارد که کتابخانه از پیش زیر همان شماره و همان اثر داشت. نسخه‌ای که رکورد دارد دست نمی‌خورد. `Manuscript::onlineRecord()` و `OpenData\Tables` رکورد `added` را مأخذ نسخه نمی‌شمارند.
 - **برگرداندن:** `--undo` نسخه‌های ساختۀ منبع را از بودن `metadata.<catalogue>.record` می‌شناسد؛ بی این نشان، نسخه‌های ساختۀ فهرست‌های دیگر هم پاک می‌شد. اکنون `added` کنار گذاشته می‌شود و تنها کلید رکورد برداشته می‌شود.
 - **آزمون:** `ImportCatalogueCopiesTest::test_a_file_of_many_libraries_makes_each_and_relates_the_leaves_of_one_codex`.
 - **اجرا در تولید (۴ دی ۱۴۰۵):** هر دو پرونده در ۳۵ ثانیه. پشتیبان کامل روی میزبان: `~/backups/before_step14_820_islamicworks_20261225_010612.sql.gz`، ۷۳۷٬۳۲۹٬۳۴۷ بایت، `gzip -t` درست، «Dump completed»، ۱۱۲ جدول، md5 `615218cba057cdaa671dbe6c1f77b2a1`.
-### گام ۱۴.۸۱۹: `malek_3962_34_date.json`
-- [malek_3962_34_date.json](../database/data/malek_3962_34_date.json) با `fahares:rebuild-copies --apply`، نسخۀ ۳۸۳۵۷، تنها `copy_date_raw` (سال و بازه از آن گرفته شد). پشتیبان: `before_step14_819_prod_20261225.json.gz`.
 
 ### گام ۱۴.۸۲۴: `malek_3962_undated.json`
 - [malek_3962_undated.json](../database/data/malek_3962_undated.json) با `fahares:rebuild-copies --apply`، نسخه‌های ۱۹۹۷۰ و ۶۲۸۷۱: `copy_date_raw` از تهی به تاریخ مجموعه و `is_bita` از ۱ به ۰. پشتیبان: `before_step14_824_prod_20261225.json.gz`.
