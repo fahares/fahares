@@ -19834,6 +19834,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - یادداشت: ۲۵ یادداشت انگلیسی رکوردها در `NOTES` به فارسی و در `lang/ar.json` به عربی؛ رکورد بی‌یادداشت جملۀ `KINDS` را می‌گیرد. یادداشت تازه‌ای که در `NOTES` نباشد آزمون را می‌اندازد.
   - اختلاف با عدد منبع: `millon-2022-lot-128-quran` (۱۴۹ در برابر ۱۵۰).
 - **آزمون:** `QuranContentsTest`.
+
 ### گام ۱۴.۸۱۲: `malek_v7_shelfmarks.json`
 - **داده:** [malek_v7_shelfmarks.json](../database/data/malek_v7_shelfmarks.json)، ۴۹ رکورد برای `fahares:rebuild-copies`، تنها با تغییر `shelfmark`. متن فنخا دست نخورد، چون چاپ فنخا همین شماره‌ها را دارد. شناسه‌ها در پروداکشن همان است (سنجیده شد).
 - **تمرین:** نوشته ۴۹، اجرای دوم «already» ۴۹. `reviewed-drift` بی مورد. ستون‌های دگرگون: `shelfmark`، `shelfmark_key`، `collection_key` و `collection_id`.
