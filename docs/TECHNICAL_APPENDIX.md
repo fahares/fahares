@@ -19759,7 +19759,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ترکی مرعشی:** کد تصویر `marashi-turki`، ص ۶–۳۷۵ (۳۶۹ تصویر، بی ص ۳۰۹)، روی `catalog_volumes` با عنوان «… - 1».
 - **بازۀ شماره‌ها:** هر جلد مرعشی از ج ۳۹ ۴۰۰ شماره دارد (ج ۳۹: ۱۵۳۰۱–۱۵۷۰۰ … ج ۶۳: ۲۴۹۰۱–۲۵۳۰۰)، از صفحۀ عنوان‌ها؛ در ۴۷ تا ۴۹ شمارۀ نخست از خود متن سنجیده شد (۱۸۵۰۱، ۱۸۹۰۱، ۱۹۳۰۱). بازۀ غازی خسرو از پیشگفتارهاست (ج ۱۲ تا ۱۶ و ۱۸)، و ج ۱۷ از میان دو جلد کناری.
 - **داده و کد:** `database/data/catalog_facsimiles.json` (مرعشی و ترکی)، `catalog_facsimiles_gazi_husrev.json`، `catalogue_copies/gazi-husrev-library.json` (کتابخانۀ تنها، `copies: []`). `SetCatalogFacsimilesCommand`: کلیدهای `catalogers` (`slug`، `role`، `name`، `name_ar`؛ جلدی که فهرست‌نگار دارد دست نمی‌خورد) و `source` (تنها برای منبعی که همین جلد ساخته است). `SourceEntrySync::syncVolume`: منبع با `metadata.group` هم پیدا می‌شود، و `volumes_count` با هر جلد تازه شمرده می‌شود. `DataLang`: `bs`.
-- **ترتیب فرمان‌ها در تولید** (پس از استقرار و رفتن تصویرها، هر کدام با `--dry-run` نخست):
+- **تصویرها در تولید (۳ دی ۱۴۰۵، به تأیید کاربر، پیش از انتشار):** `telegram-mottaqi/send.sh` ۳۱٬۶۴۴ پرونده (۲٫۴ گیگابایت) را در یک دور فرستاد؛ ۱۴۷ صفحۀ ج ۳۲ از پیش در سرور و یکسان بود. md5 همۀ ۳۱٬۷۹۱ پرونده در دو سو یکی است، مالک 1000:1000، و هفت نمونه از fahares.net با ۲۰۰ آمد.
+- **ترتیب فرمان‌ها در تولید** (پس از استقرار، هر کدام با `--dry-run` نخست):
   1. `catalogs:import-copies database/data/catalogue_copies/gazi-husrev-library.json`
   2. `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_gazi_husrev.json`
   3. `catalogs:set-facsimiles`
