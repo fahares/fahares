@@ -19840,4 +19840,5 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **صفحه‌ها:** ج ۱: ۱–۳۵۱؛ ج ۲: ۱–۴۲۶ (برگ = صفحه)؛ ج ۳: ۱–۵۱۱؛ ج ۵: ۱–۶۴۸ (برگ = صفحه + ۳). شمارۀ چاپی یک برگ از هر هشت برگ، و هشت برگ پایانی، با چشم سنجیده شد. نقشه‌ها در `../fahares-sources/marashi-rahnama/`. `extract_edition_pages.py --width 1100 --mupdf --trim-edges`، ۱۳۸ مگابایت.
 - **داده:** چهار مدخل `create` در `catalog_facsimiles.json`، کد منبع با کلید `source` ج ۱. عکس جلد از جلد رنگی ج ۵. بازۀ شمارۀ نسخه (`manuscripts_range`) ننوشته شد، چون راهنما خود نسخه‌ای معرفی نمی‌کند.
 - **خانه‌های بی‌نیاز پروتکل:** متن صفحه (پرونده‌ها لایۀ متن ندارند و OCR نمایۀ دوستونی پر از شماره مطمئن نیست)، پیوند به رکوردها (نمایه است).
-- **در تولید، پس از استقرار و رفتن `catalogs/marashi-rahnama`:** `catalogs:set-facsimiles` (نخست با `--dry-run`؛ چهار جلد تازه).
+- **تصویرها در تولید (۳ دی ۱۴۰۵، به تأیید کاربر):** `telegram-mottaqi/send.sh`، ۱٬۹۳۶ پرونده، md5 در دو سو یکی، سه نمونه از fahares.net با ۲۰۰.
+- **در تولید، پس از استقرار:** `catalogs:set-facsimiles` (نخست با `--dry-run`؛ چهار جلد تازه).
