@@ -49,7 +49,9 @@ final class ScribeProjection implements Projection
             'scribe_id' => $people[0]['person_id'] ?? null,
             // the record's column holds the source's whole wording («الف و ب» for two scribes), and nothing where the
             // source's wording was not kept and the scribe is a person
-            'scribe_name' => $wording ?? (($people[0]['person_id'] ?? null) === null ? $people[0]['name'] ?? null : null),
+            // nor where the wording only names the scribe by a role («مؤلف») and the person is found
+            'scribe_name' => (($people[0]['person_id'] ?? null) !== null && $wording !== null && Readers\CatalogueFill::role($wording) !== null ? null : $wording)
+                ?? (($people[0]['person_id'] ?? null) === null ? $people[0]['name'] ?? null : null),
             'scribe_certainty' => $people[0]['certainty'] ?? null,
             'scribe_hedge_raw' => $people[0]['hedge_raw'] ?? null,
             // a row holds a name of its own only where it has no person

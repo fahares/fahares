@@ -11,11 +11,11 @@ namespace App\Support;
 final class DataLang
 {
     /** The languages a source may be in, for the panel's form. */
-    public const LANGUAGES = ['fa' => 'فارسی', 'ar' => 'عربی', 'en' => 'انگلیسی', 'de' => 'آلمانی', 'tr' => 'ترکی', 'ur' => 'اردو', 'fr' => 'فرانسوی', 'ru' => 'روسی'];
+    public const LANGUAGES = ['fa' => 'فارسی', 'ar' => 'عربی', 'en' => 'انگلیسی', 'de' => 'آلمانی', 'tr' => 'ترکی', 'ur' => 'اردو', 'fr' => 'فرانسوی', 'ru' => 'روسی', 'bs' => 'بوسنیایی'];
 
     // @i18n
     private const LABELS = ['fa' => 'متن به فارسی', 'ar' => 'متن به عربی', 'en' => 'متن به انگلیسی', 'de' => 'متن به آلمانی',
-        'tr' => 'متن به ترکی', 'ur' => 'متن به اردو', 'fr' => 'متن به فرانسوی', 'ru' => 'متن به روسی'];
+        'tr' => 'متن به ترکی', 'ur' => 'متن به اردو', 'fr' => 'متن به فرانسوی', 'ru' => 'متن به روسی', 'bs' => 'متن به بوسنیایی'];
 
     public static function differs(?string $language): bool
     {

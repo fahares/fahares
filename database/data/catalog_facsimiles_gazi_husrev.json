@@ -1,0 +1,590 @@
+{
+ "volumes": [
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 1,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 3,
+   "page_last": 628,
+   "publication_year": "۲۰۰۰",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "edition_label": "چاپ دوم",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد اول"
+   },
+   "source": {
+    "code": "gazi-husrev",
+    "short_name": "فهرست غازی خسرو بک",
+    "language": "bs",
+    "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+    "description": "فهرست نسخه‌های خطی عربی، ترکی، فارسی و بوسنیایی کتابخانۀ غازی خسرو بک در سارایوو، در ۱۸ جلد (۱۹۹۱–۲۰۱۳).",
+    "edition_label": null
+   },
+   "catalogers": [
+    {
+     "slug": "قاسم-دوبراچا",
+     "name": "قاسم دوبراچا",
+     "name_ar": "قاسم دوبراچا",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139504 - فهرس الغازي خسرو 1.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v01.map.json"
+     ],
+     "step": "14.806",
+     "note": "ص ۲۵۴–۲۵۵ و ۳۱۸–۳۱۹ در اسکن نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 2,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 3,
+   "page_last": 1047,
+   "publication_year": "۲۰۰۲",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "edition_label": "چاپ دوم",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد دوم"
+   },
+   "catalogers": [
+    {
+     "slug": "قاسم-دوبراچا",
+     "name": "قاسم دوبراچا",
+     "name_ar": "قاسم دوبراچا",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139505 - فهرس الغازي خسرو 2.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v02.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 3,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 3,
+   "page_last": 518,
+   "publication_year": "۱۹۹۱",
+   "publisher": "مشیخت جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد سوم"
+   },
+   "catalogers": [
+    {
+     "slug": "زینل-فاییچ",
+     "name": "زینل فاییچ",
+     "name_ar": "زينل فايتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139506 - فهرس الغازي خسرو 3.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v03.map.json"
+     ],
+     "step": "14.806",
+     "note": "ص ۲۴۴–۲۴۵ در اسکن نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 4,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 5,
+   "page_last": 534,
+   "publication_year": "۱۹۹۸",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد چهارم"
+   },
+   "catalogers": [
+    {
+     "slug": "فهیم-نامتاک",
+     "name": "فهیم نامتاک",
+     "name_ar": "فهيم علي ناميتاك",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139507 - فهرس الغازي خسرو 4.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v04.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 5,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 1,
+   "page_last": 498,
+   "publication_year": "۱۹۹۹",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد پنجم"
+   },
+   "catalogers": [
+    {
+     "slug": "زینل-فاییچ",
+     "name": "زینل فاییچ",
+     "name_ar": "زينل فايتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139508 - فهرس الغازي خسرو 5.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v05.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 6,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 1,
+   "page_last": 550,
+   "publication_year": "۱۹۹۹",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد ششم"
+   },
+   "catalogers": [
+    {
+     "slug": "مصطفی-یاهیچ",
+     "name": "مصطفی یاهیچ",
+     "name_ar": "مصطفى يحيتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139509 - فهرس الغازي خسرو 6.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v06.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 7,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 5,
+   "page_last": 568,
+   "publication_year": "۲۰۰۰",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد هفتم"
+   },
+   "catalogers": [
+    {
+     "slug": "حاسو-پوپارا",
+     "name": "حاسو پوپارا",
+     "name_ar": "حاسو بوبارا",
+     "role": "cataloger"
+    },
+    {
+     "slug": "زینل-فاییچ",
+     "name": "زینل فاییچ",
+     "name_ar": "زينل فايتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139510 - فهرس الغازي خسرو 7.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v07.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 8,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 5,
+   "page_last": 564,
+   "publication_year": "۲۰۰۰",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد هشتم"
+   },
+   "catalogers": [
+    {
+     "slug": "مصطفی-یاهیچ",
+     "name": "مصطفی یاهیچ",
+     "name_ar": "مصطفى يحيتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139511 - فهرس الغازي خسرو 8.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v08.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 9,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 1,
+   "page_last": 608,
+   "publication_year": "۲۰۰۱",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد نهم"
+   },
+   "catalogers": [
+    {
+     "slug": "حاسو-پوپارا",
+     "name": "حاسو پوپارا",
+     "name_ar": "حاسو بوبارا",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139512 - فهرس الغازي خسرو 9.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v09.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 10,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 5,
+   "page_last": 508,
+   "publication_year": "۲۰۰۲",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد دهم"
+   },
+   "catalogers": [
+    {
+     "slug": "عثمان-لاویچ",
+     "name": "عثمان لاویچ",
+     "name_ar": "عثمان لافيتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139513 - فهرس الغازي خسرو 10.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v10.map.json"
+     ],
+     "step": "14.806",
+     "note": "ص ۱۸۸–۱۸۹ در اسکن نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 11,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 5,
+   "page_last": 731,
+   "publication_year": "۲۰۰۳",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد یازدهم"
+   },
+   "catalogers": [
+    {
+     "slug": "زینل-فاییچ",
+     "name": "زینل فاییچ",
+     "name_ar": "زينل فايتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139514 - فهرس الغازي خسرو 11.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v11.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 12,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 3,
+   "page_last": 591,
+   "publication_year": "۲۰۰۳",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد دوازدهم",
+    "manuscripts_range": "۷۱۶۱-۷۵۳۹"
+   },
+   "catalogers": [
+    {
+     "slug": "مصطفی-یاهیچ",
+     "name": "مصطفی یاهیچ",
+     "name_ar": "مصطفى يحيتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139515 - فهرس الغازي خسرو 12.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v12.map.json"
+     ],
+     "step": "14.806",
+     "note": "ص ۴۰۷–۴۱۲ در اسکن نیست یا محو است"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 13,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 5,
+   "page_last": 679,
+   "publication_year": "۲۰۰۴",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد سیزدهم",
+    "manuscripts_range": "۷۵۴۰-۷۸۱۸"
+   },
+   "catalogers": [
+    {
+     "slug": "حاسو-پوپارا",
+     "name": "حاسو پوپارا",
+     "name_ar": "حاسو بوبارا",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139516 - فهرس الغازي خسرو 13.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v13.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 14,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 7,
+   "page_last": 592,
+   "publication_year": "۲۰۰۵",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد چهاردهم",
+    "manuscripts_range": "۷۸۱۹-۸۲۸۷"
+   },
+   "catalogers": [
+    {
+     "slug": "عثمان-لاویچ",
+     "name": "عثمان لاویچ",
+     "name_ar": "عثمان لافيتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139517 - فهرس الغازي خسرو 14.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v14.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 15,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 5,
+   "page_last": 294,
+   "publication_year": "۲۰۰۶",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد پانزدهم",
+    "manuscripts_range": "۸۲۸۸-۸۸۳۹"
+   },
+   "catalogers": [
+    {
+     "slug": "عثمان-لاویچ",
+     "name": "عثمان لاویچ",
+     "name_ar": "عثمان لافيتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139518 - فهرس الغازي خسرو 15.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v15.map.json"
+     ],
+     "step": "14.806",
+     "note": "ص ۲۶۹–۲۷۰ (سفید) در اسکن نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 16,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 3,
+   "page_last": 784,
+   "publication_year": "۲۰۰۸",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد شانزدهم",
+    "manuscripts_range": "۸۸۴۰-۹۳۸۱"
+   },
+   "catalogers": [
+    {
+     "slug": "حاسو-پوپارا",
+     "name": "حاسو پوپارا",
+     "name_ar": "حاسو بوبارا",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139519 - فهرس الغازي خسرو 16.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v16.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 17,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 3,
+   "page_last": 676,
+   "publication_year": "۲۰۱۰",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد هفدهم",
+    "manuscripts_range": "۹۳۸۲-۹۹۰۳"
+   },
+   "catalogers": [
+    {
+     "slug": "عثمان-لاویچ",
+     "name": "عثمان لاویچ",
+     "name_ar": "عثمان لافيتش",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139520 - فهرس الغازي خسرو 17.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v17.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "ba-sarajevo-gazi-husrev-beg",
+   "volume_number": 18,
+   "facsimile_code": "gazi-husrev",
+   "page_first": 3,
+   "page_last": 644,
+   "publication_year": "۲۰۱۳",
+   "publisher": "مؤسسۀ میراث اسلامی الفرقان، لندن؛ ریاست جامعۀ اسلامی بوسنی و هرزگوین، سارایوو",
+   "create": {
+    "title": "Katalog arapskih, turskih, perzijskih i bosanskih rukopisa - جلد هجدهم",
+    "manuscripts_range": "۹۹۰۴-۱۰۱۹۰"
+   },
+   "catalogers": [
+    {
+     "slug": "حاسو-پوپارا",
+     "name": "حاسو پوپارا",
+     "name_ar": "حاسو بوبارا",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139521 - فهرس الغازي خسرو 18.pdf"
+     ],
+     "leaf_maps": [
+      "gazi-husrev/v18.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  }
+ ]
+}

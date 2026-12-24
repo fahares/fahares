@@ -3890,15 +3890,18 @@
    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد سی و دوم",
    "facsimile_code": "marashi",
    "page_first": 3,
-   "page_last": 149,
+   "page_last": 1176,
    "metadata": {
     "facsimile": {
      "files": [
-      "marashi/v32-pp1-149.pdf"
+      "marashi/v32-pp1-149.pdf",
+      "telegram-mottaqi/files/139437 - فهرست آیت الله مرعشی ج32.pdf"
      ],
-     "leaf_maps": [],
-     "note": "نور (دانلود کاربر، تلگرام ۳ آذر ۱۴۰۵)؛ نسخۀ نور تنها ۱۴۹ برگ است؛ برگ = صفحه",
-     "step": "14.354"
+     "leaf_maps": [
+      "marashi/v32.map.json"
+     ],
+     "note": "ص ۳–۶ از نسخۀ نور (تلگرام ۳ آذر ۱۴۰۵)، ص ۷–۱۱۷۶ عکس‌های فایل آقای متقی؛ ص ۱۰۵۲–۱۰۵۵ در عکس‌ها نیست",
+     "step": "14.806"
     }
    }
   },
@@ -5642,6 +5645,836 @@
      ],
      "note": "پروندۀ چاپی (کانال تلگرام «دستنویس» 10840، RAR فهرست‌های مجلس)؛ برگ = صفحه − ۱؛ نسخه‌های ۴۰۱ تا ۵۱۰؛ نمایه‌ها (ص ۳۷۷ به بعد) کنار ماند؛ پیش‌چاپ v40.pdf گام ۱۴.۲۰۸ رد شده بود",
      "step": "14.755"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 39,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 810,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد سی و نهم",
+    "manuscripts_range": "۱۵۳۰۱-۱۵۷۰۰"
+   },
+   "publication_year": "۱۳۹۰",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "میر-محمود-موسوی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139444 - فهرست آیت الله مرعشی ج39.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v39.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 40,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 901,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهلم",
+    "manuscripts_range": "۱۵۷۰۱-۱۶۱۰۰"
+   },
+   "publication_year": "۱۳۹۰",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139445 - فهرست آیت الله مرعشی ج40.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v40.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 41,
+   "facsimile_code": "marashi",
+   "page_first": 5,
+   "page_last": 871,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و یکم",
+    "manuscripts_range": "۱۶۱۰۱-۱۶۵۰۰"
+   },
+   "publication_year": "۱۳۹۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدعلی-صالحی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139446 - فهرست آیت الله مرعشی ج41.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v41.map.json"
+     ],
+     "step": "14.806",
+     "note": "سه جفت صفحه دو بار عکس گرفته شده است"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 42,
+   "facsimile_code": "marashi",
+   "page_first": 7,
+   "page_last": 856,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و دوم",
+    "manuscripts_range": "۱۶۵۰۱-۱۶۹۰۰"
+   },
+   "publication_year": "۱۳۹۲",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "میر-محمود-موسوی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139447 - فهرست آیت الله مرعشی ج42.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v42.map.json"
+     ],
+     "step": "14.806",
+     "note": "یک جفت صفحه دو بار عکس گرفته شده است"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 43,
+   "facsimile_code": "marashi",
+   "page_first": 7,
+   "page_last": 852,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و سوم",
+    "manuscripts_range": "۱۶۹۰۱-۱۷۳۰۰"
+   },
+   "publication_year": "۱۳۹۴",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "سید-محمد-اصفیانی",
+     "role": "cataloger"
+    },
+    {
+     "slug": "محمدعلی-صالحی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139448 - فهرست آیت الله مرعشی ج43.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v43.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 44,
+   "facsimile_code": "marashi",
+   "page_first": 7,
+   "page_last": 1034,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و چهارم",
+    "manuscripts_range": "۱۷۳۰۱-۱۷۷۰۰"
+   },
+   "publication_year": "۱۳۹۳",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139449 - فهرست_نسخ_خطي_کتابخانه_آيت_الله_مرعشي_ـ_ج44.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v44.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 46,
+   "facsimile_code": "marashi",
+   "page_first": 11,
+   "page_last": 728,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و ششم",
+    "manuscripts_range": "۱۸۱۰۱-۱۸۵۰۰"
+   },
+   "publication_year": "۱۳۹۵",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "میر-محمود-موسوی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139475 - فهرس مكتبة مرعشی مرعشي ج46.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v46.map.json"
+     ],
+     "step": "14.806",
+     "note": "اسکن دوصفحه‌ای؛ ص ۵۰۲ و ۵۰۳ پیدا نشد (برگ ۲۵۴ و ۲۵۵ تصویر بی‌سرصفحه است)"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 47,
+   "facsimile_code": "marashi",
+   "page_first": 11,
+   "page_last": 874,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و هفتم",
+    "manuscripts_range": "۱۸۵۰۱-۱۸۹۰۰"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139456 - متن 47.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v47.map.json"
+     ],
+     "step": "14.806",
+     "note": "نسخۀ آمادۀ چاپ، بی صفحۀ عنوان و شناسنامه؛ سال و همکار آن در فایل نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 48,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 845,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و هشتم",
+    "manuscripts_range": "۱۸۹۰۱-۱۹۳۰۰"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139457 - متن 48.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v48.map.json"
+     ],
+     "step": "14.806",
+     "note": "نسخۀ آمادۀ چاپ، بی صفحۀ عنوان و شناسنامه؛ سال و همکار آن در فایل نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 49,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 819,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد چهل و نهم",
+    "manuscripts_range": "۱۹۳۰۱-۱۹۷۰۰"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139458 - 49 نهایی.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v49.map.json"
+     ],
+     "step": "14.806",
+     "note": "نسخۀ آمادۀ چاپ، بی صفحۀ عنوان و شناسنامه؛ سال و همکار آن در فایل نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 50,
+   "facsimile_code": "marashi",
+   "page_first": 17,
+   "page_last": 902,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاهم",
+    "manuscripts_range": "۱۹۷۰۱-۲۰۱۰۰"
+   },
+   "publication_year": "۱۴۰۰",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدعلی-صالحی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139459 - فهرست نسخه های خطی ج 50 .pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v50.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 51,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 803,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و یکم",
+    "manuscripts_range": "۲۰۱۰۱-۲۰۵۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-اوسطی",
+     "name": "محمدحسین اوسطی",
+     "name_ar": "محمد حسين الأوسطي",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139460 - فهرست نسخه های خطی ج 51 .pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v51.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 52,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 712,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و دوم",
+    "manuscripts_range": "۲۰۵۰۱-۲۰۹۰۰"
+   },
+   "publication_year": "۱۴۰۰",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139461 - فهرست نسخه های خطی ج 52 .pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v52.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 53,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 694,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و سوم",
+    "manuscripts_range": "۲۰۹۰۱-۲۱۳۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدعلی-صالحی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139462 - فهرست_نسخه_های_خطی_کتابخانه_مرعشی_ج_53_.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v53.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 54,
+   "facsimile_code": "marashi",
+   "page_first": 11,
+   "page_last": 673,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و چهارم",
+    "manuscripts_range": "۲۱۳۰۱-۲۱۷۰۰"
+   },
+   "publication_year": "۱۴۰۰",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "میر-محمود-موسوی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139463 - فهرست نسخه های خطی ج 54 .pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v54.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 55,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 600,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و پنجم",
+    "manuscripts_range": "۲۱۷۰۱-۲۲۱۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139464 - فهرست نسخه های خطی ج 55.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v55.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 56,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 862,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و ششم",
+    "manuscripts_range": "۲۲۱۰۱-۲۲۵۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-اوسطی",
+     "name": "محمدحسین اوسطی",
+     "name_ar": "محمد حسين الأوسطي",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139465 - فهرست_نسخه_های_خطی_کتابخانه_بزرگ_آیت_الله_العظمی_مرعشی_نجفی_ج_56.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v56.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 57,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 764,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و هفتم",
+    "manuscripts_range": "۲۲۵۰۱-۲۲۹۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139466 - فهرست_نسخه_های_خطی_کتابخانه_بزرگ_آیت_الله_العظمی_مرعشی_نجفی_ج_57.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v57.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 58,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 874,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و هشتم",
+    "manuscripts_range": "۲۲۹۰۱-۲۳۳۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "میر-محمود-موسوی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139467 - فهرست_نسخه_های_خطی_کتابخانه_بزرگ_آیت_الله_العظمی_مرعشی_نجفی_ج_58.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v58.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 59,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 859,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد پنجاه و نهم",
+    "manuscripts_range": "۲۳۳۰۱-۲۳۷۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139468 - فهرست نسخه های خطی ج 59.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v59.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 60,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 792,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد شصتم",
+    "manuscripts_range": "۲۳۷۰۱-۲۴۱۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدعلی-صالحی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139469 - فهرست نسخه های خطی ج 60.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v60.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 61,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 946,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد شصت و یکم",
+    "manuscripts_range": "۲۴۱۰۱-۲۴۵۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدحسین-امینی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139470 - فهرست نسخه های خطی ج 61.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v61.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 62,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 701,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد شصت و دوم",
+    "manuscripts_range": "۲۴۵۰۱-۲۴۹۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "محمدعلی-صالحی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139471 - فهرست نسخه های خطی ج 62.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v62.map.json"
+     ],
+     "step": "14.806"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 63,
+   "facsimile_code": "marashi",
+   "page_first": 9,
+   "page_last": 728,
+   "publisher": "کتابخانه مرعشی",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانه عمومی آیت‌الله العظمی مرعشی نجفی - جلد شصت و سوم",
+    "manuscripts_range": "۲۴۹۰۱-۲۵۳۰۰"
+   },
+   "publication_year": "۱۴۰۱",
+   "catalogers": [
+    {
+     "slug": "سید-محمود-مرعشی-نجفی",
+     "role": "supervisor"
+    },
+    {
+     "slug": "میر-محمود-موسوی",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/files/139473 - راهنمای نسخه های خطی شماره 63 .pdf"
+     ],
+     "leaf_maps": [
+      "marashi/v63.map.json"
+     ],
+     "step": "14.806",
+     "note": "نام فایل «راهنمای نسخه‌های خطی شمارۀ ۶۳» است، ولی صفحۀ عنوانش جلد شصت و سوم فهرست است"
+    }
+   }
+  },
+  {
+   "library_slug": "km-mraashy-2",
+   "volume_number": 1,
+   "title": "فهرست نسخه های خطی ترکی کتابخانه بزرگ حضرت آیة الله العظمی مرعشی نجفی «گنجینه جهانی مخطوطات اسلامی» - 1",
+   "facsimile_code": "marashi-turki",
+   "page_first": 6,
+   "page_last": 375,
+   "publication_year": "۱۳۸۱",
+   "publisher": "کتابخانه مرعشی",
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram-mottaqi/turki-rar/Muttaqi-2002-Fihrist-Turki-1-000-085.pdf",
+      "telegram-mottaqi/turki-rar/Muttaqi-2002-Fihrist-Turki-1-086-155.pdf",
+      "telegram-mottaqi/turki-rar/Muttaqi-2002-Fihrist-Turki-1-156-245.pdf",
+      "telegram-mottaqi/turki-rar/Muttaqi-2002-Fihrist-Turki-1-246-308.pdf",
+      "telegram-mottaqi/turki-rar/Muttaqi-2002-Fihrist-Turki-1-309-328-index.pdf",
+      "telegram-mottaqi/turki-rar/Muttaqi-2002-Fihrist-Turki-1-329-375-illustrations.pdf"
+     ],
+     "leaf_maps": [
+      "marashi/work/turki/f1.map.json",
+      "marashi/work/turki/f2.map.json",
+      "marashi/work/turki/f3.map.json",
+      "marashi/work/turki/f4.map.json",
+      "marashi/work/turki/f5.map.json",
+      "marashi/work/turki/f6.map.json"
+     ],
+     "note": "اسکن دوصفحه‌ای، از شش فایل؛ ص ۱۲ و ۱۳ و چند صفحۀ دیگر شمارۀ چاپی ندارد",
+     "step": "14.806"
     }
    }
   }
