@@ -136,4 +136,43 @@ class SetCatalogFacsimilesTest extends TestCase
         $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('share an image folder')->assertFailed();
         $this->assertNull($this->volume2->fresh()->facsimile_code);
     }
+
+    public function test_a_created_volume_takes_its_cataloguers_and_a_second_run_leaves_a_change_of_them_alone()
+    {
+        $known = \App\Models\Cataloger::create(['name' => 'فهرست‌نگار آشنا', 'slug' => 'known-' . uniqid()]);
+        $new = 'new-' . uniqid();
+        $path = $this->data([['volume_number' => 39, 'facsimile_code' => 'majlis-test', 'page_first' => 10, 'page_last' => 810,
+            'create' => ['title' => 'فهرست کتابخانه مجلس آزمایشی - جلد سی و نهم'],
+            'catalogers' => [['slug' => $known->slug, 'role' => 'supervisor'], ['slug' => $new, 'name' => 'فهرست‌نگار تازه']]]]);
+
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path, '--dry-run' => true])->expectsOutputToContain('new cataloguer: فهرست‌نگار تازه')->assertSuccessful();
+        $this->assertFalse(\App\Models\Cataloger::where('slug', $new)->exists());
+
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->assertSuccessful();
+        $volume = CatalogVolume::where('library_id', $this->library->id)->where('volume_number', 39)->firstOrFail();
+        $this->assertSame(['supervisor', 'cataloger'], $volume->catalogers()->orderBy('catalogers.id')->get()->map(fn ($c) => $c->pivot->role)->all());
+
+        $this->assertSame(1, $known->fresh()->volumes_count);
+
+        $volume->catalogers()->detach($known->id);
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('0 created, 0 updated, 1 unchanged')->assertSuccessful();
+        $this->assertSame([$new], $volume->catalogers()->pluck('slug')->all());
+    }
+
+    public function test_a_new_catalogue_takes_the_code_and_language_of_the_data_and_its_next_volume_joins_it()
+    {
+        $code = 'made-' . uniqid();
+        $volume = fn (int $n) => ['volume_number' => $n, 'facsimile_code' => $code, 'page_first' => 1, 'page_last' => 90,
+            'create' => ['title' => "Katalog rukopisa {$code} - جلد {$n}"], 'source' => ['code' => $code, 'language' => 'bs', 'short_name' => 'فهرست آزمایشی']];
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $this->data([$volume(1), $volume(2)])])->assertSuccessful();
+
+        $source = \App\Models\Source::where('code', $code)->sole();
+        $this->assertSame(['bs', 'فهرست آزمایشی', 2], [$source->language, $source->short_name, $source->volumes_count]);
+        $this->assertSame([1, 2], $source->volumes()->orderBy('volume_number')->pluck('volume_number')->all());
+
+        // what the panel changed since is left as it is
+        $source->update(['short_name' => 'نام داور']);
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $this->data([$volume(1), $volume(2)])])->expectsOutputToContain('2 unchanged')->assertSuccessful();
+        $this->assertSame('نام داور', $source->fresh()->short_name);
+    }
 }

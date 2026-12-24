@@ -2,8 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Cataloger;
 use App\Models\CatalogVolume;
 use App\Models\Library;
+use App\Models\SourceVolume;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
@@ -17,6 +19,11 @@ use Illuminate\Support\Facades\File;
  * volume, «جلد ۲/۲۴»), its exact title, never by local id. A volume the site has no row for yet (printed after Fankha,
  * or a part Fankha never cites) is created from «create» and joins the library's catalogue through the volume sync.
  * A volume of no single library («library_slug» null) is found by its exact title among the volumes with no library.
+ * A volume created here may name its cataloguers («catalogers»: slug, role, and the name of one the site has no record
+ * of yet, who is then made; step 14.806); a volume that has cataloguers already keeps them as they are.
+ * A volume whose catalogue was not a source yet makes that source, and «source» says what else it is: a code of its
+ * own, which does not hang on the library's id as the made one does (so its cover can be in the same release), its
+ * language, short name and the like (step 14.806).
  * Safe to run again: unchanged rows are reported and left alone.
  */
 class SetCatalogFacsimilesCommand extends Command
@@ -28,6 +35,8 @@ class SetCatalogFacsimilesCommand extends Command
     protected $description = 'Set the page images (facsimile code and page range) of scanned library catalogue volumes';
 
     private const COLUMNS = ['facsimile_code', 'page_first', 'page_last', 'pages_count', 'edition_label', 'publication_year', 'publisher'];
+
+    private const SOURCE_COLUMNS = ['code', 'short_name', 'language', 'publisher', 'publication_place', 'edition_label', 'description'];
 
     public function handle(): int
     {
@@ -75,11 +84,55 @@ class SetCatalogFacsimilesCommand extends Command
             if (! $dry && $state !== 'unchanged') {
                 $volume->save();
             }
+            $this->catalogers($volume, $spec['catalogers'] ?? [], $dry);
+            if ($state === 'create' && isset($spec['source']) && ! $dry) {
+                $this->source($volume, $spec['source']);
+            }
         }
         $this->info(sprintf('%d created, %d updated, %d unchanged%s.', $counts['create'], $counts['update'], $counts['unchanged'],
             $dry ? ' (dry run)' : ''));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The cataloguers of a volume that has none yet (step 14.806); those of any other volume are left alone.
+     *
+     * @param  array<int, array{slug: string, name?: string, name_ar?: string, role?: string}>  $specs
+     */
+    private function catalogers(CatalogVolume $volume, array $specs, bool $dry): void
+    {
+        if (! $specs || ($volume->exists && $volume->catalogers()->exists())) {
+            return;
+        }
+        $ids = [];
+        foreach ($specs as $spec) {
+            $cataloger = Cataloger::where('slug', $spec['slug'])->first();
+            if (! $cataloger && ! isset($spec['name'])) {
+                $this->warn("  no cataloguer {$spec['slug']}");
+
+                continue;
+            }
+            $this->line('  ' . ($cataloger ? 'cataloguer: ' : 'new cataloguer: ') . ($cataloger->name ?? $spec['name']));
+            if ($dry) {
+                continue;
+            }
+            $cataloger ??= Cataloger::create(['slug' => $spec['slug'], 'name' => $spec['name']]
+                + (isset($spec['name_ar']) ? ['name_ar' => $spec['name_ar'], 'name_ar_source' => 'manual'] : []));
+            $volume->catalogers()->syncWithoutDetaching([$cataloger->id => ['role' => $spec['role'] ?? 'cataloger']]);
+            $ids[] = $cataloger->id;
+        }
+        $ids && Cataloger::recount($ids);
+    }
+
+    /** What the data says of the source a created volume made; a source that had volumes before is left alone. */
+    private function source(CatalogVolume $volume, array $spec): void
+    {
+        $source = SourceVolume::findOrFail($volume->id)->source;
+        if ($source->volumes()->count() === 1 && $source->code !== $spec['code']) {
+            $source->update(collect($spec)->only(self::SOURCE_COLUMNS)->all());
+            $this->line("  source: {$source->code}");
+        }
     }
 
     /**

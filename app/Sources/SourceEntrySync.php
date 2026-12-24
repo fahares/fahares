@@ -712,7 +712,9 @@ class SourceEntrySync
             DB::table('source_volumes')->where('id', $volume->id)->update($values);
         } else {
             $key = self::groupKey($row);
+            // a source given a code of its own keeps its group in metadata.group (step 14.806)
             $sourceId = DB::table('sources')->where('code', self::groupCode($key, $row))->value('id')
+                ?? DB::table('sources')->where('metadata->group', $key)->value('id')
                 ?? DB::table('sources')->insertGetId([
                     'code' => self::groupCode($key, $row),
                     'kind' => Source::KIND_LIBRARY_CATALOGUE,
@@ -726,6 +728,8 @@ class SourceEntrySync
                     'created_at' => now(), 'updated_at' => now(),
                 ]);
             DB::table('source_volumes')->insert(['id' => $volume->id, 'source_id' => $sourceId, 'created_at' => now()] + $values);
+            DB::table('sources')->where('id', $sourceId)
+                ->update(['volumes_count' => DB::table('source_volumes')->where('source_id', $sourceId)->count()]);
         }
         if ($volume->edition_of_id && ($of = \App\Models\CatalogVolume::find($volume->edition_of_id))) {
             DB::table('source_volumes')->where('id', $of->id)->exists() || self::syncVolume($of);
