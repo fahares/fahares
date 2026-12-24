@@ -185,7 +185,7 @@ class ImportCatalogueCopiesCommand extends Command
         // page request timed out on it (step 14.498). Each copy is made in its own (copy()), and a run that stops half
         // way is finished by running it again: a copy made is «unchanged», and one without its entry gets it.
         return (function () use ($data, $dry, $library, $creator, $records) {
-            $library ??= Library::create(collect($data['library'])->only(['slug', 'name', 'city', 'country', 'full_name'])->all() + ['manuscripts_count' => 0]);
+            $library ??= Library::create(collect($data['library'])->only(['slug', 'name', 'city', 'country', 'full_name', 'description'])->all() + ['manuscripts_count' => 0]);
             // a catalogue on the web has no volume of printed pages to cite (step 14.498)
             $volume = $source = null;
             if (isset($data['volume'])) {
@@ -207,9 +207,18 @@ class ImportCatalogueCopiesCommand extends Command
             // the work an earlier run made for it: one text the data of several libraries share (step 14.558)
             $made = $this->worksByKey($data['copies']);
 
-            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0];
+            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0, 'conflict' => 0];
             foreach ($data['copies'] as $copy) {
                 $have = $creator->duplicates($library->id, $copy['shelfmark']);
+                // in a library that has copies from elsewhere, the number may be another book's (a library that numbers its
+                // Qur'ans apart): that copy is not this one, and takes no entry, unless the data says it is (same_copy; step 14.807)
+                if (isset($data['libraries_file']) && empty($copy['same_copy']) && $have->isNotEmpty() && ($workId = $this->workId($copy['work']))
+                    && $have->every(fn ($had) => (int) $had->work_id !== $workId)) {
+                    $this->warn("another work has the shelfmark: {$library->slug}|{$copy['shelfmark']} (#{$have->first()->id})");
+                    $counts['conflict']++;
+
+                    continue;
+                }
                 if ($have->isNotEmpty()) {
                     $counts['unchanged']++;
                     // a copy made before the catalogue was a source takes its entry now
@@ -436,7 +445,8 @@ class ImportCatalogueCopiesCommand extends Command
 
             return self::SUCCESS;
         }
-        $shelfmarks = collect($data['copies'])->pluck('shelfmark')->all();
+        // as ManuscriptCreator keeps it: a longer one is cut at 100 letters
+        $shelfmarks = collect($data['copies'])->map(fn ($c) => mb_substr(trim((string) $c['shelfmark']), 0, 100))->all();
         $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)
             // in a library other catalogues have copies in too, only the copies this catalogue made: one it found there
             // («unchanged») is another's, and stays (step 14.807)
@@ -448,6 +458,12 @@ class ImportCatalogueCopiesCommand extends Command
         $this->line(sprintf('undo: %d copies%s', $logs->count(), $dry ? ' (dry run)' : ''));
         if ($dry) {
             return self::SUCCESS;
+        }
+        // the entries this catalogue gave copies the library had before (step 14.807)
+        if (isset($data['libraries_file'], $data['source']) && ($sourceId = Source::where('code', $data['source']['code'])->value('id'))) {
+            SourceEntry::where('source_id', $sourceId)->where('origin', SourceEntry::ORIGIN_CATALOGUE)->where('citable_type', Manuscript::class)
+                ->whereIn('citable_id', Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)->pluck('id')->diff($ids))
+                ->whereIn('url', collect($data['copies'])->pluck('source_url')->filter()->unique())->delete();
         }
         // each copy in a transaction of its own (ManuscriptCreator::undo), not one over all of them (step 14.512)
         foreach ($logs as $log) {
