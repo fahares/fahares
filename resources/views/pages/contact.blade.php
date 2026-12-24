@@ -73,7 +73,8 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('contact.store') }}" class="space-y-4 text-xs">
+        {{-- The button is closed after the first press, so a second press sends nothing (step 14.810) --}}
+        <form method="POST" action="{{ route('contact.store') }}" class="space-y-4 text-xs" x-data="{ sending: false }" @submit="sending ? $event.preventDefault() : (sending = true)">
             @csrf
             <input type="hidden" name="started" value="{{ $startedAt }}">
             @guest
@@ -101,7 +102,7 @@
             {{-- Honeypot: hidden from people, filled by bots --}}
             <div class="hidden" aria-hidden="true"><label>{{ __('وب‌سایت') }} <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="flex justify-end">
-                <button type="submit" class="px-5 py-2.5 bg-cinnabar hover:opacity-90 text-on-cinnabar rounded-xl font-bold shadow-md transition">{{ __('ارسال پیام') }}</button>
+                <button type="submit" :disabled="sending" class="px-5 py-2.5 bg-cinnabar hover:opacity-90 text-on-cinnabar rounded-xl font-bold shadow-md transition disabled:opacity-60 disabled:cursor-wait">{{ __('ارسال پیام') }}</button>
             </div>
         </form>
     </section>

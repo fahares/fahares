@@ -2107,6 +2107,15 @@ class SuggestionWorkflowTest extends TestCase
         $this->relate($b, 'manuscript_relation', $a, ['role' => 'same_set'])->assertOk();
         $this->approve($this->pendingFor($b), ['role' => 'same_set'])->assertSessionHasErrors('applied_value');
 
+        // «Leaves of one codex» (step 14.807) has no direction either, and each leaf's page lists the other
+        $leaf = $this->manuscript();
+        $other = $this->manuscript();
+        $this->relate($leaf, 'manuscript_relation', $other, ['role' => 'same_codex'])->assertOk();
+        $this->approve($this->pendingFor($leaf), ['role' => 'same_codex']);
+        $this->get(route('manuscripts.show', $other))->assertSee('پاره‌های دیگر همین نسخه');
+        $this->get(route('manuscripts.show', $leaf))->assertSee('پاره‌های دیگر همین نسخه');
+        DB::table('manuscript_relations')->where('type', 'same_codex')->delete();
+
         $c = $this->manuscript();
         app(\App\Suggestions\RecordMerger::class)->mergeManuscript($b, $c);
         $this->removedManuscripts[] = $b->id;

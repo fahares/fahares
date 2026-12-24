@@ -43,6 +43,9 @@ class RecordRelations
         'copied_from' => ['استنساخ‌شده از', 'نسخه‌هایی که از روی این نسخه استنساخ شده‌اند'],
         'collated_with' => ['مقابله‌شده با', 'نسخه‌هایی که با این نسخه مقابله شده‌اند'],
         'same_set' => ['مجلدهای دیگر از همان دوره', 'مجلدهای دیگر از همان دوره'],
+        // The leaves of one codex kept apart, in several libraries or under several shelfmarks of one (step 14.807):
+        // each holding is a copy of its own, and its page lists the others
+        'same_codex' => ['پاره‌های دیگر همین نسخه', 'پاره‌های دیگر همین نسخه'],
         'facsimile_of' => ['نسخۀ عکسی یا میکروفیلمِ', 'نسخه‌های عکسی و میکروفیلم‌های این نسخه'],
         // Two descriptions that may be of one copy, kept apart until that is shown (step 14.16)
         'possibly_same' => ['احتمالاً همان نسخۀ', 'معرفی‌های دیگری که احتمالاً همین نسخه‌اند'],
@@ -61,7 +64,7 @@ class RecordRelations
     ];
 
     /** Types with no direction: one option, and a pair is the same either way round */
-    public const SYMMETRIC = ['same_set', 'possibly_same', 'distinct_from'];
+    public const SYMMETRIC = ['same_set', 'same_codex', 'possibly_same', 'distinct_from'];
 
     /** @return array{0: string, 1: string, 2: string, 3: array} table, record key, related key, types */
     private static function shape(Model $record): array
@@ -84,6 +87,7 @@ class RecordRelations
         foreach ($types as $type => [$forward]) {
             $options[$type] = match ($type) {
                 'same_set' => "این {$noun} و {$chosen} مجلدهای یک دوره‌اند",
+                'same_codex' => "این {$noun} و {$chosen} پاره‌های یک نسخه‌اند",
                 'possibly_same' => "این {$noun} و {$chosen} احتمالاً یک نسخه‌اند",
                 'distinct_from' => "این {$noun} و {$chosen} دو نسخۀ جدایند، نه یک نسخه",
                 default => "این {$noun} {$forward} {$chosen}{$verb}",
@@ -117,6 +121,7 @@ class RecordRelations
             // Manuscript labels are participles and need «است» to read as a sentence
             $options[$type] = match ($type) {
                 'same_set' => __(':this و :chosen مجلدهای یک دوره‌اند', $values),
+                'same_codex' => __(':this و :chosen پاره‌های یک نسخه‌اند', $values),
                 'possibly_same' => __(':this و :chosen احتمالاً یک نسخه‌اند', $values),
                 'distinct_from' => __(':this و :chosen دو نسخۀ جدایند، نه یک نسخه', $values),
                 default => $manuscript ? __(':this :forward :chosen است', $values) : __(':this :forward :chosen', $values),

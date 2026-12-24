@@ -81,6 +81,28 @@ class ContactPageTest extends TestCase
         $this->assertSame($before, FieldSuggestion::where('field_name', 'contact')->count());
     }
 
+    public function test_the_same_message_sent_again_is_stored_once()
+    {
+        // Step 14.810: a button pressed three times stored three messages
+        Notification::fake();
+        $form = $this->form(['started' => encrypt(now()->subMinute()->timestamp)]);
+        $count = fn () => FieldSuggestion::where('field_name', 'contact')->where('guest_email', $form['email'])->count();
+
+        for ($i = 0; $i < 3; $i++) {
+            $this->post('/contact', $form)->assertRedirect(route('contact'))->assertSessionHas('contact_sent');
+        }
+        $this->assertSame(1, $count());
+
+        // Another text from the same sender is another message, and so is the same text after a while
+        $this->post('/contact', ['message' => 'پرسش دیگری هم دربارۀ همان فهرست دارم.'] + $form)->assertRedirect(route('contact'));
+        $this->assertSame(2, $count());
+        $this->travel(\App\Http\Controllers\ContactController::REPEAT_MINUTES + 1)->minutes();
+        $this->post('/contact', ['started' => encrypt(now()->subMinute()->timestamp)] + $form)->assertRedirect(route('contact'));
+        $this->assertSame(3, $count());
+
+        $this->get('/fa/contact')->assertSee(':disabled="sending"', false);
+    }
+
     public function test_the_form_is_rate_limited()
     {
         Notification::fake();

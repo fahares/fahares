@@ -11,6 +11,7 @@ use App\Models\SourceEntry;
 use App\Models\Work;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /**
@@ -430,6 +431,147 @@ class ImportCatalogueCopiesTest extends TestCase
             ->assertSee('E ۱');
         $this->get(route('sources.show', [$code, 'library' => $eton->id]))->assertOk()
             ->assertSee('E ۱')->assertDontSee('K ۱')->assertDontSee('K ۲');
+    }
+
+    /**
+     * A catalogue whose copies are in many libraries gives them in one file (Early Islamic Works, step 14.807): each
+     * library is made as a file of its own would be, and the leaves of one codex kept apart are related, each way round.
+     * Undo leaves a copy the library had before from another catalogue.
+     */
+    public function test_a_file_of_many_libraries_makes_each_and_relates_the_leaves_of_one_codex()
+    {
+        $paris = 'icc-iw-paris-' . uniqid();
+        $petersburg = 'icc-iw-spb-' . uniqid();
+        $library = fn (string $s, string $city) => ['slug' => $s, 'name' => 'کتابخانۀ آزمون ' . $s, 'city' => $city, 'country' => 'فرانسه', 'full_name' => 'کتابخانۀ آزمون'];
+        $copy = fn (string $shelfmark, string $record) => ['shelfmark' => $shelfmark, 'work' => ['slug' => $this->riaz->slug], 'copy_date_raw' => 'حدود قرن 1',
+            'paper' => 'پوست', 'script_names' => 'حجازی', 'source_kind' => 'online', 'source_url' => "https://islamicworks.vercel.app/works/{$record}",
+            'source_text' => 'Early Islamic Works', 'islamicworks' => ['record' => $record, 'name' => 'Codex Marcel 19 (with Arabe 328f)', 'pieces' => 2]];
+        // the library had a copy under one of the shelfmarks before, from another catalogue
+        $had = Library::create($library($paris, 'پاریس') + ['manuscripts_count' => 0]);
+        $old = Manuscript::create(['library_id' => $had->id, 'work_id' => $this->riaz->id, 'shelfmark' => 'Arabe 330', 'city' => 'پاریس', 'library' => $had->name]);
+        // and another book under a third: it is not the catalogue's copy
+        $else = Work::create(['primary_title' => 'اثری دیگر آزمون', 'clean_title' => 'اثری دیگر آزمون', 'slug' => 'icc-iw-else-' . uniqid()]);
+        $another = Manuscript::create(['library_id' => $had->id, 'work_id' => $else->id, 'shelfmark' => 'Arabe 331', 'city' => 'پاریس', 'library' => $had->name]);
+        $data = ['catalogue' => 'islamicworks', 'source' => ['code' => $paris . '-iw', 'kind' => 'union_catalogue', 'visibility' => 'always',
+            'short_name' => 'Early Islamic Works', 'title' => 'Early Islamic Works'], 'libraries' => [
+                ['library' => $library($paris, 'پاریس'), 'copies' => [$copy('Arabe 328f', 'codex-marcel-19'), $copy('Arabe 330', 'arabe-330'), $copy('Arabe 331', 'arabe-331')]],
+                ['library' => $library($petersburg, 'سن پترزبورگ'), 'copies' => [$copy('Marcel 19', 'codex-marcel-19'), $copy(str_repeat('Marcel 20 ', 12), 'marcel-20')]],
+            ], 'relations' => [['type' => 'same_codex', 'record' => 'codex-marcel-19', 'copies' => ["{$petersburg}|Marcel 19", "{$paris}|Arabe 328f"]]]];
+        File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful();
+        $this->assertNull(Library::where('slug', $petersburg)->first());
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
+            ->expectsOutputToContain('another work has the shelfmark')
+            ->expectsOutputToContain('1 copies made (0 under new works), 1 unchanged, 1 given their entry in the source.')
+            ->expectsOutputToContain('1 relations made, 0 unchanged.');
+
+        $leaf = Manuscript::where('library_id', $had->id)->where('shelfmark', 'Arabe 328f')->firstOrFail();
+        $other = Manuscript::where('library_id', Library::where('slug', $petersburg)->value('id'))->firstOrFail();
+        $entries = fn (Manuscript $m) => SourceEntry::where('citable_type', Manuscript::class)->where('citable_id', $m->id)->where('url', 'like', 'https://islamicworks%')->count();
+        $this->assertSame([1, 0], [$entries($old), $entries($another)]);
+        $this->assertSame(['پوست', 'codex-marcel-19'], [$leaf->paper, $leaf->metadata['islamicworks']['record']]);
+        $this->assertSame(1, DB::table('manuscript_relations')->where('type', 'same_codex')->where('source', 'islamicworks')
+            ->whereIn('manuscript_id', [$leaf->id, $other->id])->count());
+        foreach ([[$leaf, 'Marcel 19'], [$other, 'Arabe 328f']] as [$page, $mark]) {
+            $this->followingRedirects()->get(route('manuscripts.show', $page->id))->assertOk()
+                ->assertSee('پاره‌های دیگر همین نسخه')->assertSee($mark)->assertSee('دیدن رکورد در Early Islamic Works')->assertSee('CC BY 4.0');
+        }
+        // a second run makes nothing
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('0 relations made, 1 unchanged.');
+
+        // undo takes the catalogue's own copies and leaves the one the library had
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
+        $this->assertNull(Manuscript::find($leaf->id));
+        $this->assertNull(Library::where('slug', $petersburg)->first());
+        $this->assertNotNull(Manuscript::find($old->id));
+        $this->assertSame(0, $entries($old));
+        $this->assertSame(0, DB::table('manuscript_relations')->where('type', 'same_codex')->whereIn('manuscript_id', [$leaf->id, $other->id])->count());
+        $old->delete();
+        $another->delete();
+        $else->delete();
+        $had->delete();
+    }
+
+    /** A text with copies in several libraries of one file is one work, in the first run and in a later one (step 14.807). */
+    public function test_a_file_of_many_libraries_puts_one_text_under_one_work()
+    {
+        $slugs = array_map(fn ($city) => "icc-iw-{$city}-" . uniqid(), ['kairouan', 'fez', 'rabat']);
+        $key = 'mudawwana-' . uniqid();
+        $of = fn (string $slug, string $shelfmark) => ['library' => ['slug' => $slug, 'name' => 'کتابخانۀ آزمون ' . $slug, 'city' => 'فاس', 'country' => 'مراکش', 'full_name' => 'کتابخانۀ آزمون'],
+            'copies' => [['shelfmark' => $shelfmark, 'work' => ['title' => 'المدونة آزمون', 'author_name' => 'سحنون آزمون', 'key' => "islamicworks:{$key}", 'reuse_key' => true],
+                'source_kind' => 'online', 'source_url' => 'https://islamicworks.vercel.app/works/' . Str::slug($shelfmark), 'source_text' => 'Early Islamic Works', 'islamicworks' => ['record' => $shelfmark, 'work_key' => $key]]]];
+        $libraries = [$of($slugs[0], 'Milaff 69'), $of($slugs[1], '796'), $of($slugs[2], '343')];
+        $write = fn (array $some) => File::put($this->file, json_encode(['catalogue' => 'islamicworks', 'libraries' => $some], JSON_UNESCAPED_UNICODE));
+        $works = fn () => Manuscript::whereIn('library_id', Library::whereIn('slug', $slugs)->pluck('id'))->pluck('work_id');
+
+        $write(array_slice($libraries, 0, 2));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->assertCount(2, $works());
+        $write($libraries);
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->assertCount(3, $works());
+        $this->assertCount(1, $works()->unique());
+        $work = $works()->first();
+        $this->assertSame('سحنون آزمون', Work::find($work)->author_name);
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
+        $this->assertNull(Work::find($work));
+        $this->assertSame(0, Library::whereIn('slug', $slugs)->count());
+    }
+
+    /** The authors the site has no person of: made once, with their lives, named by the new works, taken back with them (step 14.807). */
+    public function test_a_file_makes_the_people_its_new_works_name()
+    {
+        $id = uniqid();
+        $slug = 'icc-iw-people-' . $id;
+        $name = 'سحنون آزمون، عبدالسلام بن سعید';
+        $about = 'خیاط آزمون، عبدالرحیم بن محمد';
+        $source = \App\Models\Source::create(['code' => 'icc-lives-' . $id, 'title' => 'کتاب تراجم آزمون', 'kind' => \App\Models\Source::KIND_BIOGRAPHICAL, 'visibility' => 'always']);
+        $volume = DB::table('source_volumes')->insertGetId(['source_id' => $source->id, 'volume_number' => 4]);
+        $item = \App\Models\SourceItem::create(['source_id' => $source->id, 'source_volume_id' => $volume, 'volume_number' => 4, 'item_key' => '5#4', 'position' => 1,
+            'page_start' => 5, 'page_end' => 5, 'title' => 'سحنون', 'title_normalized' => 'سحنون', 'text' => 'سحنون 160- 240 ه']);
+        $copy = fn (string $shelfmark, array $author) => ['shelfmark' => $shelfmark, 'work' => ['title' => "اثر {$shelfmark} آزمون", 'key' => "islamicworks:{$shelfmark}-{$id}", 'reuse_key' => true] + $author,
+            'source_kind' => 'online', 'source_url' => "https://islamicworks.vercel.app/works/{$shelfmark}", 'source_text' => 'Early Islamic Works', 'islamicworks' => ['record' => $shelfmark, 'work_key' => "{$shelfmark}-{$id}"]];
+        $data = ['catalogue' => 'islamicworks', 'people' => [
+            ['key' => 'sahnun', 'name' => $name, 'name_ar' => 'سحنون، عبد السلام بن سعيد', 'aliases' => ['سحنون تنوخی آزمون'], 'aliases_ar' => ['سحنون تنوخی آزمون' => 'سحنون التنوخي'],
+                'birth_year_hijri' => 160, 'death_year_hijri' => 240, 'authority_ids' => ['wikidata' => 'Q708848'], 'lives' => [['source' => $source->code, 'volume' => 4, 'item_key' => '5#4']]],
+            ['key' => 'khayyat', 'name' => $about, 'life_dates_raw' => '- حدود 300 قمری', 'century_hijri' => 3],
+        ], 'libraries' => [['library' => ['slug' => $slug, 'name' => 'کتابخانۀ آزمون ' . $slug, 'city' => 'فاس', 'country' => 'مراکش', 'full_name' => 'کتابخانۀ آزمون'],
+            'copies' => [$copy('A1', ['author_key' => 'sahnun', 'author_name' => 'سحنون']), $copy('A2', ['author_key' => 'sahnun', 'author_name' => 'سحنون']), $copy('A3', ['author_key' => 'khayyat'])]]]];
+        $write = fn (array $data) => File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
+        $people = fn () => Person::whereIn('name', [$name, $about])->orderBy('id')->get();
+
+        // a work that names a person the file does not have: nothing is made
+        $write(['people' => [$data['people'][0]]] + $data);
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertFailed()->expectsOutputToContain('khayyat');
+        $this->assertCount(0, $people());
+
+        $write($data);
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful()->expectsOutputToContain('2 people made');
+        $this->assertCount(0, $people());
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('2 people made, 0 unchanged, 1 lives tied.');
+        [$sahnun, $khayyat] = $people()->all();
+        $this->assertSame(['سحنون، عبد السلام بن سعيد', 'model', 160, 240, ['wikidata' => 'Q708848'], ['سحنون تنوخی آزمون' => 'سحنون التنوخي']],
+            [$sahnun->name_ar, $sahnun->name_ar_source, $sahnun->birth_year_hijri, $sahnun->death_year_hijri, $sahnun->authority_ids, $sahnun->aliases_ar]);
+        $this->assertSame([null, 295, 305, 3], [$khayyat->death_year_hijri, $khayyat->death_from, $khayyat->death_to, $khayyat->century_hijri]);
+        $this->assertSame([2, 1], [Work::where('author_id', $sahnun->id)->count(), Work::where('author_id', $khayyat->id)->count()]);
+        $this->assertSame($item->id, (int) SourceEntry::where('citable_type', Person::class)->where('citable_id', $sahnun->id)->sole()->source_item_id);
+
+        // a second run makes no one
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('0 people made, 2 unchanged, 0 lives tied.');
+        $this->assertCount(2, $people());
+
+        // undo takes back the people nothing else names: one a work of another source names now stays
+        $else = Work::create(['primary_title' => 'اثری دیگر آزمون', 'clean_title' => 'اثری دیگر آزمون', 'slug' => 'icc-iw-else-' . $id, 'author_id' => $khayyat->id, 'author_name' => $about]);
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful()->expectsOutputToContain('undo: 1 people');
+        $this->assertSame([$khayyat->id], $people()->pluck('id')->all());
+        $this->assertSame(0, SourceEntry::where('citable_type', Person::class)->where('citable_id', $sahnun->id)->count());
+        $else->delete();
+        $khayyat->delete();
+        $item->delete();
+        DB::table('source_volumes')->where('id', $volume)->delete();
+        $source->delete();
     }
 
     public function test_a_format_by_name_is_labelled_as_a_format_and_not_in_centimetres()
