@@ -12,6 +12,7 @@ use App\Models\SourceVolume;
 use App\Models\Work;
 use App\Sources\Extractors\Extractors;
 use App\Sources\Extractors\ListedShelfmarkCatalogueExtractor;
+use App\Sources\Extractors\SerialShelfmarkCatalogueExtractor;
 use App\Sources\Extractors\ShelfmarkHeadedCatalogueExtractor;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -35,6 +36,19 @@ class ShelfmarkCataloguesTest extends TestCase
         263 => "( ش ۰۰۰[؟] )\nبحارالانوار (حدیث ،عربی)\n* ش ۹۳ ،رحلی،جلد اول ودوم .\n* ش ۱۲۴ رحلی ، جلد یازدهم .\n( ش ۹۶۳ )\nبه خط نسخ ، تاریخ ۱۲۳۱ .\n",
         290 => "( ش ۶۵۱ - خشتی )\n۱ - اکسیرالعارفین ملاصدرا ، تحریر ۱۲۷۹ .\n۲ - رسالة فی خلق الاعمال از ملا صدرا ، تحریر ۱۲۷۹ .\n( ش۶۵۷ - خشتی )\n۱ - خرائج راوندی ، تحریر ۱۲۷۱ .\n",
     ];
+
+    /** Pages of Malek vols. 6–9, shortened (step 14.808): the ways its numbers are printed. */
+    private const MALEK = [
+        92 => "۹۷۵\n۳۸۴۶ نستعلیق سدۀ یازدهم ، انجام افتاده .\n۱- نامۀ شاه عباس\n۷- پاسخ سلطان محمد",
+        93 => "۸- نامه‌ای دیگر\n۹۷۶ [؟]\n۳۸۵۰ نسخ سدۀ ۱۲، ۶۶ گ.\n۱- تجوید",
+        94 => "۳۸۵۳ به‌چند شکسته نستعلیق ونسخ باتاریخ .\n۱- اشجار و اثمار\n۹۷۷\nجنگ علیقلی میرزا اعتضاد السلطنه\n۳۸۶۱ نسخ چندکاتب ، بایك فهرست .\n۱- وصایا",
+        95 => "۹۷۸\nشکستۀ خوش سدۀ ۱۳ ، ۱۳۲ گ.\n۱- دیوان نورعلیشاه\n۹۷۹\n۳۸۷۲ نسخ سدۀ ۱۰ .\n۹۸۰\n۳۸۸۹ نسخ ابوالقاسم شریف .\n۱- مرآت الحق\n۹۸۱\n۳۸۸۲ نسخ سدۀ ۱۴ .\n۹۸۲\n۳۸۹۵ نسخ سدۀ ۱۱ .",
+    ];
+
+    private function malek(string $shelfmark, int $page): ?array
+    {
+        return (new SerialShelfmarkCatalogueExtractor)->extract(self::MALEK, $shelfmark, $page);
+    }
 
     private function majlis(string $shelfmark, int $page, array $hints = []): ?array
     {
@@ -120,6 +134,30 @@ class ShelfmarkCataloguesTest extends TestCase
         $this->assertSame('۲ - رسالة فی خلق الاعمال از ملا صدرا ، تحریر ۱۲۷۹ .', $found['entry_text']);
         $this->assertSame("( ش ۶۵۱ - خشتی )\n۲ - رسالة فی خلق الاعمال از ملا صدرا ، تحریر ۱۲۷۹ .", $found['copy_text']);
         $this->assertSame('۱ - خرائج راوندی ، تحریر ۱۲۷۱ .', $this->marvi('657/1', 290)['entry_text']);
+    }
+
+    public function test_a_malek_copy_is_read_however_its_numbers_are_printed()
+    {
+        // a doubtful series number, and the copy ends where the one with no series number begins
+        $this->assertSame('۱- تجوید', $this->malek('3850/1', 93)['entry_text']);
+        $this->assertSame(976, $this->malek('3850/1', 93)['entry_number']);
+        // no series number: the copy stands in its place between its neighbours
+        $this->assertSame(['۱- اشجار و اثمار', null], [$this->malek('3853/1', 94)['entry_text'], $this->malek('3853/1', 94)['entry_number']]);
+        // a title line between the two numbers stays with the copy's description
+        $this->assertSame("جنگ علیقلی میرزا اعتضاد السلطنه\n۳۸۶۱ نسخ چندکاتب ، بایك فهرست .", $this->malek('3861/1', 94)['copy_text']);
+    }
+
+    public function test_a_malek_copy_cited_by_a_number_the_volume_does_not_print()
+    {
+        // the series number in place of the shelfmark
+        $this->assertSame('۷- پاسخ سلطان محمد', $this->malek('975/7', 92)['entry_text']);
+        $this->assertSame($this->malek('3846/8', 93), $this->malek('975/8', 93));
+        // no shelfmark printed, and one printed out of order: the number falls in its place
+        $this->assertSame('۱- دیوان نورعلیشاه', $this->malek('3870/1', 95)['entry_text']);
+        $this->assertSame('۱- مرآت الحق', $this->malek('3881/1', 95)['entry_text']);
+        // a digit away from a number in its order: another copy
+        $this->assertNull($this->malek('3854/1', 94));
+        $this->assertNull($this->malek('3894', 95));
     }
 
     public function test_the_command_reads_a_one_volume_catalogue_s_citation_of_a_page_alone()

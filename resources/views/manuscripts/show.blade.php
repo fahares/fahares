@@ -495,6 +495,9 @@
                 </x-ui.meta-list>
             </x-ui.section>
 
+            <!-- The verses a copy of the Qur'an holds (step 14.811) -->
+            <x-quran-contents :manuscript="$manuscript" />
+
             <!-- The «مجموعه» the copy is bound in: what is the volume's, and its treatises (from the shelfmark) -->
             <x-manuscript-collection :manuscript="$manuscript" />
 
