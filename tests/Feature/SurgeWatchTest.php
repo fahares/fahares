@@ -37,7 +37,7 @@ class SurgeWatchTest extends TestCase
         $admin = User::create(['name' => 'مدیر هجوم', 'email' => 'surge-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'admin']);
         $this->views(59);
         $this->assertSame([], SurgeWatch::run(), 'below the threshold');
-        $this->views(100);
+        $this->views(100, [], fn ($i) => ['visitor' => 'other' . $i]);
 
         $told = SurgeWatch::run();
         $this->assertCount(1, $told);

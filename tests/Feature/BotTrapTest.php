@@ -55,7 +55,7 @@ class BotTrapTest extends TestCase
         $this->assertSame(1, (int) $row->banned);
         $this->assertSame('Mozilla/5.0 Chrome/131', $row->user_agent);
 
-        $this->client($ip)->get(route('home'))->assertStatus(429)->assertHeader('Retry-After', '3600');
+        $this->client($ip)->get(route('home'))->assertStatus(429)->assertHeader('Retry-After', '3600')->assertSee('fahares-data/releases/latest');
         $this->client($other)->get(route('home'))->assertOk();
 
         // a day later it is let in again

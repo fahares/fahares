@@ -1,0 +1,11 @@
+Too many requests, or a crawler we had to refuse.
+
+Collecting the data? You do not need to crawl. The whole catalogue is free
+to download (CC BY 4.0) as CSV, JSON Lines, XLSX, Parquet and SQLite:
+https://github.com/fahares/fahares-data/releases/latest
+About the site, for language models: https://fahares.net/llms.txt
+
+A reader who sees this by mistake: please wait a little, or write to
+info@fahares.net with the address you came from.
+
+اگر خواننده‌اید و این پیام را به اشتباه می‌بینید، کمی بعد دوباره بیایید یا به info@fahares.net بنویسید.
