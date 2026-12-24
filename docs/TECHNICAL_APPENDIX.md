@@ -19833,3 +19833,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - یادداشت: ۲۵ یادداشت انگلیسی رکوردها در `NOTES` به فارسی و در `lang/ar.json` به عربی؛ رکورد بی‌یادداشت جملۀ `KINDS` را می‌گیرد. یادداشت تازه‌ای که در `NOTES` نباشد آزمون را می‌اندازد.
   - اختلاف با عدد منبع: `millon-2022-lot-128-quran` (۱۴۹ در برابر ۱۵۰).
 - **آزمون:** `QuranContentsTest`.
+
+### گام ۱۴.۸۱۳: ربات‌های صفحۀ مقایسه و آمار ریزتر
+- **ریشۀ آمار:** بازدید مهمان `compare` در `page_views`: ۲۹ آذر ۵۶۴ (پس از پاک‌سازی گام ۱۴.۷۹۷)، ۳۰ آذر ۳٬۵۵۶، ۱ دی ۳٬۶۵۷، ۲ دی ۱٬۷۶۳، ۳ دی ۶. از ۹٬۵۴۶ بازدید، ۹٬۵۳۹ با ارجاع `google.com` و ۷ از داخل سایت.
+- **IPها (لاگ Traefik، ۳ دی، حدود ۱۲ ساعت):** ۲٬۲۱۱ درخواست مقایسه از ۱٬۰۳۴ نشانی در ۲۸۱ بازۀ /24. ۵۵٪ از `47.79` و `47.82` (Alibaba Cloud، در پایگاه کشور: سنگاپور)؛ بقیه از بیش از ۱۳۰ بازۀ /16 پراکنده، که بسته نشدند.
+- **کد:** `CompareController::show` با یک نسخه، مهمان، و نه از داخل سایت (`Sec-Fetch-Site: same-origin` یا `Referer` خود سایت) نمای `compare-start` را می‌دهد. `PageViews::skip()` صفحه را از شمارش بیرون می‌گذارد و `PageViews::describe()` محتوای صفحه را نام می‌برد.
+- **داده:** ستون‌های `page_views.detail` و `page_views.ip`؛ در `page_view_daily` نوع `_detail` با `ref` به شکل `compare|12,45`، `cite.show|monzavi/5/3366` (مدخل: `monzavi/5/e:1442`) و `insights.topic|time`. جمع خود صفحه (`page`/`compare`) مثل پیش می‌ماند. سطر بافر ۱۲ خانه دارد و سطرهای کوتاه‌تر پیشین هم خوانده می‌شوند. `PageViews::prune` حذف شد؛ `BotTrap::prune` تنها پروندۀ منع‌های گذشته را پاک می‌کند.
+- **nginx:** `geo $client_addr $blocked_net` و پاسخ ۴۰۳ در `location = /index.php`؛ `robots.txt` و پرونده‌های ایستا باز می‌مانند.
+- **آزمون:** `VisitStatsTest` (مقایسه، ارجاع و موضوع، IP)، `BotTrapTest`، `DeskToolsTest`.
