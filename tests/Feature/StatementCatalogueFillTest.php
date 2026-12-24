@@ -1,0 +1,103 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Attestation;
+use App\Models\Entity;
+use App\Models\Library;
+use App\Models\Manuscript;
+use App\Models\Person;
+use App\Models\Source;
+use App\Models\SourceEntry;
+use App\Models\Work;
+use App\Statements\Readers\CatalogueFill;
+use App\Statements\Registry;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+/**
+ * Step 14.804 (backlog item 206, phase 2 step 2): what a library's catalogue says of the scribe, read again from its
+ * own line, as attestations of that entry.
+ */
+class StatementCatalogueFillTest extends TestCase
+{
+    private Source $source;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Registry::sync();
+        $this->source = Source::create(['code' => 'cf-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE,
+            'rank' => Source::KIND_RANKS[Source::KIND_LIBRARY_CATALOGUE], 'title' => 'فهرست آزمایشی']);
+    }
+
+    private function entry(string $line, ?Person $author = null, array $more = []): SourceEntry
+    {
+        $library = Library::create(['name' => 'کتابخانۀ آزمایشی ' . uniqid(), 'city' => 'قم', 'slug' => 'cf-lib-' . uniqid()]);
+        $work = Work::create(['primary_title' => 'اثر آزمایشی', 'clean_title' => 'اثر آزمایشی', 'slug' => 'cf-work-' . uniqid(),
+            'volume_number' => 1, 'page_start' => 1, 'author_id' => $author?->id]);
+        $copy = Manuscript::create(['work_id' => $work->id, 'sequence_number' => 1, 'volume_number' => 1, 'page_start' => 1, 'library_id' => $library->id]);
+
+        return SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $this->source->id,
+            'origin' => SourceEntry::ORIGIN_FANKHA_CITATION, 'role' => SourceEntry::ROLE_ENTRY, 'copy_text' => $line] + $more);
+    }
+
+    private function fill(array $entries, bool $dry = false): array
+    {
+        return array_diff_key((new CatalogueFill())->scribes($this->source, 'masjid-azam', array_map(fn ($e) => $e->id, $entries), $dry), ['refused' => 0]);
+    }
+
+    public function test_a_name_an_absence_and_the_authors_hand_are_read_from_the_line(): void
+    {
+        $author = Person::create(['name' => 'مؤلف آزمایشی', 'normalized_name' => 'مؤلف آزمایشی', 'slug' => 'cf-' . uniqid()]);
+        $named = $this->entry('ش 2220، 92 برگ، 14×22، نسخ (شاید) محمد بن محمدهادی بن مراد موسوی خلخالی در .1356');
+        $none = $this->entry('ش 3371، 85 برگ، 13×19، نسخ، بیکا، بیتا. آخرش افتادگی دارد.');
+        $own = $this->entry('ش 2482، 192 برگ، 16 × 22، نسخ مؤلف، با مهر بیضوی «صراط علی حق نمسکه» روی برگ اول.', $author);
+        $silent = $this->entry('ش 12، 10 برگ، 14×22.');
+
+        $this->assertSame(['entries' => 4, 'said' => 3, 'kept' => 0, 'added' => 3, 'retracted' => 0], $this->fill([$named, $none, $own, $silent]));
+
+        $a = Attestation::query()->where('source_entry_id', $named->id)->sole();
+        $this->assertSame(['rule', 'masjid-azam', 'محمد بن محمدهادی بن مراد موسوی خلخالی', null, 'شاید'], [$a->method, $a->reader, $a->value_text, $a->value_entity_id, $a->hedge_raw]);
+        $this->assertNull($a->subject_entity_id);
+        $this->assertSame(Attestation::STANCE_ABSENT, Attestation::query()->where('source_entry_id', $none->id)->sole()->stance);
+        $o = Attestation::query()->where('source_entry_id', $own->id)->sole();
+        $this->assertSame(Entity::for($author)->id, $o->value_entity_id);
+        $this->assertSame('author', DB::table('attestation_qualifiers')->where('attestation_id', $o->id)->where('qualifier', 'named_as')->value('value_term'));
+        $this->assertSame(0, Attestation::query()->where('source_entry_id', $silent->id)->count());
+    }
+
+    public function test_a_second_run_writes_nothing_and_a_line_read_otherwise_replaces_the_reading(): void
+    {
+        $entry = $this->entry('ش 3371، 85 برگ، 13×19، نسخ، بیکا، بیتا.');
+        $this->fill([$entry]);
+        $before = [DB::table('attestations')->count(), DB::table('entities')->sum('statements_version')];
+
+        $this->assertSame(['entries' => 1, 'said' => 1, 'kept' => 1, 'added' => 0, 'retracted' => 0], $this->fill([$entry]));
+        $this->assertSame($before, [DB::table('attestations')->count(), DB::table('entities')->sum('statements_version')]);
+
+        $entry->forceFill(['copy_text' => 'ش 3371، 85 برگ، 13×19.'])->saveQuietly();
+        $this->assertSame(['entries' => 1, 'said' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 1], $this->fill([$entry]));
+        $this->assertSame(0, Attestation::query()->standing()->count());
+    }
+
+    public function test_a_rejected_entry_and_a_dry_run_write_nothing(): void
+    {
+        $rejected = $this->entry('ش 3371، 85 برگ، 13×19، نسخ، بیکا، بیتا.', null, ['origin' => SourceEntry::ORIGIN_MATCH, 'status' => SourceEntry::STATUS_REJECTED]);
+        $entry = $this->entry('ش 3372، 85 برگ، 13×19، نسخ، بیکا، بیتا.');
+
+        $this->assertSame(['entries' => 1, 'said' => 1, 'kept' => 0, 'added' => 1, 'retracted' => 0], $this->fill([$rejected, $entry], dry: true));
+        $this->assertSame(0, DB::table('attestations')->count());
+    }
+
+    public function test_what_the_reader_took_for_a_scribe_and_is_none_is_not_attested(): void
+    {
+        foreach (['وسیاق', 'ونستعلیق', 'رجب', 'زیبا', 'بی جلد', 'افتادگی از انجام', 'از روی خط مولف', 'شنبه', 'نام کاتب پاک شده'] as $word) {
+            $this->assertTrue(CatalogueFill::notAName($word), $word);
+        }
+        foreach (['محمد رشید', 'احمد بن اسماعیل', 'رجبعلی بن حسن', 'محبعلی بن محمد علی متخلص به (میرزا گلشن) یا(گلش)', 'عبدالله توتونچی'] as $name) {
+            $this->assertFalse(CatalogueFill::notAName($name), $name);
+        }
+        $this->assertSame(['author', 'author', 'translator', null], array_map([CatalogueFill::class, 'role'], ['بخط مولف', 'به خط شاعر', 'مترجم', 'محمد مولف']));
+    }
+}

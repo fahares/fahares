@@ -27,7 +27,7 @@ final class Registry
                 subjectTypes: [Entity::MANUSCRIPT],
                 valueType: ValueType::EntityOrName,
                 cardinality: PropertyDefinition::SINGLE_PER_PART,
-                qualifiers: ['part', 'role_label', 'order'],
+                qualifiers: ['part', 'role_label', 'order', 'named_as'],
                 absenceMeaningful: true,
                 valueEntityTypes: [Entity::PERSON],
                 inverseLabel: 'نسخه‌هایی که کتابت کرده',

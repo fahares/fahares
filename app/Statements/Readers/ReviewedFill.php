@@ -1,0 +1,158 @@
+<?php
+
+namespace App\Statements\Readers;
+
+use App\Models\Attestation;
+use App\Models\Entity;
+use App\Models\Judgement;
+use App\Models\Manuscript;
+use App\Models\Property;
+use App\Models\SourceEntry;
+use App\Models\Statement;
+use App\Statements\Gateway;
+use App\Statements\Rebuild;
+use App\Statements\Refused;
+use App\Statements\Value;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * The decisions about the scribe made before the statement model, as attestations and judgements (backlog item 206,
+ * step 14.804; docs/plans/statement-model-phase2.md, step 2).
+ *
+ * `decisions`: where a reviewer changed the scribe, the record's entry keeps what the record held before (RecordFill,
+ * through ScribeRecord), what the record holds now is the saying of the user or reviewer, and a judgement accepts it;
+ * where the reviewer emptied the scribe, a judgement rejects what the entry says.
+ *
+ * `alternatives`: the scribe of a record that was merged away and kept as «قول دیگر» is the saying of that record's
+ * own entry, now an entry of the record that stayed, with the judgement «alternative» (the user's decision of 30 Azar
+ * 1405).
+ *
+ * Both run again without writing anything twice.
+ */
+final class ReviewedFill
+{
+    public const MANUAL = 'manual';
+
+    public const MERGED = 'merged_record';
+
+    public function __construct(private readonly Gateway $gateway = new Gateway(), private readonly ScribeRecord $reader = new ScribeRecord(),
+        private readonly Rebuild $rebuild = new Rebuild())
+    {
+    }
+
+    /** @return array{copies: int, attested: int, judged: int, refused: array<int, string>} */
+    public function decisions(bool $dry = false): array
+    {
+        $tally = ['copies' => 0, 'attested' => 0, 'judged' => 0, 'refused' => []];
+        $property = Property::byKey('scribe')->id;
+        foreach (ScribeDecisions::of() as $id => $decision) {
+            $copy = Manuscript::query()->find($id);
+            if (! $copy) {
+                continue;
+            }
+            $tally['copies']++;
+            $now = $this->reader->many([$id], asFirstSaid: false)[$id]['drafts'];
+            $entity = Entity::for($copy);
+            $standing = Attestation::query()->standing()->where('property_id', $property)->where('subject_entity_id', $entity->id)
+                ->where('method', self::MANUAL)->get();
+            $people = DB::table('entities')->where('type', Entity::PERSON)->whereIn('record_id', array_filter(array_column($now, 'person_id')) ?: [0])
+                ->pluck('id', 'record_id');
+            $have = $standing->map(fn (Attestation $a) => RecordFill::signature($a->stance, $a->value_entity_id, $a->value_text, $a->raw_text, $a->certainty,
+                $a->hedge_raw, null, null, true))->all();
+            $new = array_values(array_filter($now, fn (array $d) => ! in_array(RecordFill::ofDraft(['order' => null, 'named_as' => null] + $d, $people), $have, true)));
+            if ($dry) {
+                $tally['attested'] += count($new);
+
+                continue;
+            }
+            try {
+                DB::transaction(function () use ($id, $copy, $entity, $decision, $now, $new, $property, &$tally) {
+                    (new RecordFill($this->gateway, $this->reader))->scribes([$id]);
+                    foreach ($new as $draft) {
+                        $arguments = $this->reader->arguments(['order' => null, 'named_as' => null] + $draft, ['entry_id' => null], $id);
+                        $arguments['kind'] = $decision['suggestion_id'] ? Attestation::KIND_USER : Attestation::KIND_REVIEWER;
+                        $arguments['method'] = self::MANUAL;
+                        $arguments['more'] = array_filter(['suggestion_id' => $decision['suggestion_id'], 'reason' => $decision['why']]
+                            + array_diff_key($arguments['more'], ['citation_raw' => 0]));
+                        $this->gateway->attest(...$arguments);
+                        $tally['attested']++;
+                    }
+                    $this->rebuild->of($entity);
+                    $statements = Statement::query()->where('subject_entity_id', $entity->id)->where('property_id', $property)->get();
+                    $by = fn (string $method) => Attestation::query()->standing()->whereIn('statement_id', $statements->pluck('id'))
+                        ->where('method', $method)->pluck('statement_id')->unique();
+                    // what the record holds now is accepted; a scribe the reviewer took away is rejected
+                    [$ids, $verdict, $status] = $now !== [] ? [$by(self::MANUAL), Judgement::ACCEPT, Statement::STATUS_ACCEPTED]
+                        : [$by(ScribeRecord::METHOD), Judgement::REJECT, Statement::STATUS_REJECTED];
+                    foreach ($statements->whereIn('id', $ids)->where('status', '!=', $status) as $statement) {
+                        $this->gateway->judge($statement, $verdict, $decision['user_id'], array_filter(['suggestion_id' => $decision['suggestion_id'],
+                            'reason' => $decision['why'], 'decided_at' => $decision['decided_at']]));
+                        $tally['judged']++;
+                    }
+                    $this->rebuild->of($entity->fresh());
+                });
+            } catch (Refused $e) {
+                $tally['refused'][$id] = $e->getMessage();
+            }
+        }
+
+        return $tally;
+    }
+
+    /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, without_entry: int, refused: array<int, string>} */
+    public function alternatives(bool $dry = false): array
+    {
+        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'without_entry' => 0, 'refused' => []];
+        $property = Property::byKey('scribe')->id;
+        $suggestions = DB::table('field_suggestions')->where('suggestable_type', Manuscript::class)->where('field_name', 'scribe_name')
+            ->where('status', 'approved')->where('standing', 'alternative')->where('resolution', 'like', '%"origin":"%merge"%')
+            ->whereNotNull('suggested_value')->where('suggested_value', '!=', '')->orderBy('id')
+            ->get(['id', 'suggestable_id', 'suggested_value', 'reviewed_by', 'reviewed_at', 'created_at']);
+
+        foreach ($suggestions as $suggestion) {
+            $copy = Manuscript::query()->find($suggestion->suggestable_id);
+            if (! $copy) {
+                continue;
+            }
+            $tally['suggestions']++;
+            // the merged record's own entry came along to the record that stayed
+            $entries = SourceEntry::query()->where('citable_type', Manuscript::class)->where('citable_id', $copy->id)
+                ->where('origin', SourceEntry::ORIGIN_FANKHA)->where('is_primary', 0)->get();
+            $entry = $entries->count() === 1 ? $entries->first() : null;
+            $tally['without_entry'] += $entry ? 0 : 1;
+            $entity = Entity::for($copy);
+            $attestation = Attestation::query()->standing()->where('property_id', $property)->where('method', self::MERGED)
+                ->where('suggestion_id', $suggestion->id)->first();
+            if ($dry) {
+                $tally['attested'] += $attestation ? 0 : 1;
+
+                continue;
+            }
+            try {
+                DB::transaction(function () use ($suggestion, $entry, $entity, $property, &$attestation, &$tally) {
+                    if (! $attestation) {
+                        $attestation = $this->gateway->attest('scribe', Attestation::KIND_SOURCE, self::MERGED, Value::name((string) $suggestion->suggested_value),
+                            entry: $entry, subject: $entry ? null : $entity,
+                            more: ['suggestion_id' => $suggestion->id, 'raw_text' => $suggestion->suggested_value] + ($entry ? [] : ['citation_raw' => 'merged record']));
+                        $tally['attested']++;
+                    }
+                    $this->rebuild->of($entity);
+                    $statement = Statement::query()->find($attestation->fresh()->statement_id);
+                    // the same scribe as the record's own is no other opinion: nothing to decide
+                    if ($statement && Attestation::query()->standing()->where('statement_id', $statement->id)->where('id', '!=', $attestation->id)->exists()) {
+                        $tally['same_as_record']++;
+                    } elseif ($statement && $statement->status !== Statement::STATUS_ALTERNATIVE) {
+                        $this->gateway->judge($statement, Judgement::ALTERNATIVE, $suggestion->reviewed_by, ['suggestion_id' => $suggestion->id,
+                            'decided_at' => $suggestion->reviewed_at ?? $suggestion->created_at]);
+                        $tally['judged']++;
+                        $this->rebuild->of($entity->fresh());
+                    }
+                });
+            } catch (Refused $e) {
+                $tally['refused'][$suggestion->id] = $e->getMessage();
+            }
+        }
+
+        return $tally;
+    }
+}

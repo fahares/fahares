@@ -18,8 +18,11 @@ final class ValueKey
     /** A key is stored in 190 characters; a longer one keeps its start and ends in a hash of the whole. */
     private const LIMIT = 190;
 
-    /** Qualifiers that say where a value stands, not what it is: they are not part of the claim. */
-    private const NOT_IN_KEY = ['order'];
+    /**
+     * Qualifiers that say where a value stands (`order`) or by what word the source pointed at it (`named_as`: «کاتب =
+     * مؤلف»), not what it is: they are not part of the claim, and they stay on the attestation.
+     */
+    public const NOT_IN_KEY = ['order', 'named_as'];
 
     /**
      * @param  array<string, string|int|null>  $qualifiers  by qualifier name, each already in its normal form
