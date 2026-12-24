@@ -19853,4 +19853,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش در «منابع»:** `/sources` و نقشۀ سایت تنها منبعی را می‌آوردند که رکورد، مدخل یا متن داشت، پس منبع تنها تصویردار پنهان می‌ماند (غازی خسرو، ترکی مرعشی، الهیات تهران). `SourceShelf::has` پوشۀ تصویر را هم می‌شمارد. آزمون: `SourcesShelfTest`.
 - **خانه‌های بی‌نیاز پروتکل:** متن صفحه (پرونده‌ها لایۀ متن ندارند و OCR نمایۀ دوستونی پر از شماره مطمئن نیست)، پیوند به رکوردها (نمایه است).
 - **تصویرها در تولید (۳ دی ۱۴۰۵، به تأیید کاربر):** `telegram-mottaqi/send.sh`، ۱٬۹۳۶ پرونده، md5 در دو سو یکی، سه نمونه از fahares.net با ۲۰۰.
-- **در تولید، پس از استقرار:** `catalogs:set-facsimiles` (نخست با `--dry-run`؛ چهار جلد تازه).
+- **اجرا در تولید (۴ دی ۱۴۰۵، به تأیید کاربر، با `prod-run`):** `catalogs:set-facsimiles`: ۴ تازه، ۳۱۱ بی‌تغییر، «Every reviewed correction still holds». پشتیبان: `../fahares-sources/backups/step13/step14_814_catalog_tables_before.jsonl.gz`. صفحۀ منبع ۲۰۰، چهار دکمۀ «دیدن برگه‌ها»، و برگۀ ج ۵ باز می‌شود.
