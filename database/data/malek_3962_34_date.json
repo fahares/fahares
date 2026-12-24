@@ -1,0 +1,18 @@
+{
+ "from": "Fankha: the date of the treaty (24 Muharram 1294) as the copy date",
+ "to": "Malek vol. 7 p. 113: collection 3962 copied 16 Jumada I 1321; p. 117: 1294 is the date of the treaty of part 34",
+ "records": [
+  {
+   "table": "manuscripts",
+   "id": 38357,
+   "shelfmark": "3962/34",
+   "v2": "3962/34 (Malek vol. 7, pp. 113, 117)",
+   "changes": {
+    "copy_date_raw": {
+     "from": "24 محرم 1294ق",
+     "to": "16 جمادی الاول 1321ق"
+    }
+   }
+  }
+ ]
+}

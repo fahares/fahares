@@ -1,0 +1,38 @@
+{
+ "from": "Fankha: «بی‌تا»",
+ "to": "Malek vol. 7 p. 113: collection 3962 «با تاریخ ۱۶ ج ۱۳۲۱/۱ (ش ۳۶)», in one hand",
+ "records": [
+  {
+   "table": "manuscripts",
+   "id": 19970,
+   "shelfmark": "3962/4",
+   "v2": "3962/4 (Malek vol. 7, p. 113)",
+   "changes": {
+    "copy_date_raw": {
+     "from": null,
+     "to": "16 جمادی الاول 1321ق"
+    },
+    "is_bita": {
+     "from": 1,
+     "to": 0
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 62871,
+   "shelfmark": "3962/36",
+   "v2": "3962/36 (Malek vol. 7, p. 113)",
+   "changes": {
+    "copy_date_raw": {
+     "from": null,
+     "to": "16 جمادی الاول 1321ق"
+    },
+    "is_bita": {
+     "from": 1,
+     "to": 0
+    }
+   }
+  }
+ ]
+}
