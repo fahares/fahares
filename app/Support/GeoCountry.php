@@ -12,7 +12,7 @@ use MaxMind\Db\Reader;
  * that scripts/server/geoip-update.sh keeps fresh in ~/geoip on fahares-server and Coolify mounts at /geoip; one
  * lookup is a few reads of a local file, with no request to anyone. While Cloudflare proxies the site its own
  * CF-IPCountry header is taken instead (CloudflareClientIp). Without the file, as in tests and on a laptop, the
- * country is null and nothing else changes. The address itself is never stored.
+ * country is null and nothing else changes.
  */
 final class GeoCountry
 {

@@ -35,7 +35,7 @@
         @if($beaconSince && $daily[0]['day']->toDateString() < $beaconSince)
             <strong>پیش از @jdate(\Illuminate\Support\Carbon::parse($beaconSince), 'date')</strong> هر صفحۀ فرستاده‌شده شمرده می‌شد، از جمله خزنده‌هایی که خود را مرورگر نشان می‌دهند؛ برای همین شمار آن روزها بسیار بیشتر است.
         @endif
-        هیچ IP، شناسۀ کاربر یا کوکی‌ای ذخیره نمی‌شود. بازدیدکنندۀ یکتا با هش IP و مرورگر و نمکی که هر روز عوض و پاک می‌شود شمرده می‌شود، پس فقط در همان روز معنا دارد و جمع چند روز آدم‌های یکتا نیست.
+        نشانی IP هر بازدید نگه داشته می‌شود تا ربات‌هایی که خود را خواننده جا می‌زنند از روی شبکه‌شان شناخته شوند؛ شناسۀ کاربر و کوکی ذخیره نمی‌شود. بازدیدکنندۀ یکتا در هر روز جدا شمرده می‌شود، پس جمع چند روز آدم‌های یکتا نیست.
         بازدیدها با چند دقیقه تأخیر می‌رسند. روزها به وقت تهران‌اند.
         <a href="{{ route('admin.search-stats.index', ['days' => $days]) }}" class="font-bold text-cinnabar hover:underline">آمار جست‌وجو</a>
     </x-admin.notice>
@@ -84,7 +84,7 @@
                 ['سایت‌ها و برنامه‌های ارجاع‌دهنده', collect($sites), 'فقط دامنه، یا نام برنامه در اندروید، ثبت می‌شود.'],
                 ['دستگاه و کاربر', collect(['موبایل' => $totals['mobile'], 'دسکتاپ' => $views - $totals['mobile'], 'کاربر واردشده' => $totals['members'], 'مهمان' => $views - $totals['members']]), 'سهم از همۀ بازدیدها.'],
                 ...($locales ? [['زبان صفحه', collect($locales), 'سهم از همۀ بازدیدها، به زبان صفحه‌ای که باز شده است.']] : []),
-                ['کشور بازدیدکننده', collect($countries), 'از روی نشانی IP، با پایگاه DB-IP روی سرور' . ($geoipVersion ? ' (نسخۀ ' . Fa::digits($geoipVersion) . ')' : '') . '؛ خود نشانی ذخیره نمی‌شود. بازدیدهای پیش از آغاز ثبت کشور «نامعلوم»اند.' . ($geoipVersion === null ? ' پایگاه اکنون در دسترس نیست.' : '')],
+                ['کشور بازدیدکننده', collect($countries), 'از روی نشانی IP، با پایگاه DB-IP روی سرور' . ($geoipVersion ? ' (نسخۀ ' . Fa::digits($geoipVersion) . ')' : '') . '. بازدیدهای پیش از آغاز ثبت کشور «نامعلوم»اند.' . ($geoipVersion === null ? ' پایگاه اکنون در دسترس نیست.' : '')],
             ] as [$title, $counts, $note])
                 <x-ui.card class="space-y-2">
                     <h2 class="rubric text-base">{{ $title }}</h2>
@@ -166,11 +166,60 @@
                     </x-admin.table>
                 </section>
             @endforeach
+            @foreach($details as $heading => $items)
+                <section class="space-y-2" data-visit-details>
+                    <h2 class="rubric text-base">{{ $heading }}</h2>
+                    <x-admin.table :is-empty="false" empty="">
+                        <x-slot:head>
+                            <x-admin.th>محتوا</x-admin.th>
+                            <x-admin.th>بازدید</x-admin.th>
+                            <x-admin.th>بازدیدکنندۀ روزانه</x-admin.th>
+                        </x-slot:head>
+                        @foreach($items as $item)
+                            <x-admin.row>
+                                <x-admin.cell main>
+                                    @if($item->url)
+                                        <a href="{{ $item->url }}" target="_blank" class="font-bold text-ink hover:text-cinnabar">{{ $item->label }}</a>
+                                    @else
+                                        <span class="text-muted">{{ $item->label }}</span>
+                                    @endif
+                                </x-admin.cell>
+                                <x-admin.cell label="بازدید" class="tabular-nums">{{ Fa::num($item->views) }}</x-admin.cell>
+                                <x-admin.cell label="بازدیدکنندۀ روزانه" class="tabular-nums">{{ Fa::num($item->visitors) }}</x-admin.cell>
+                            </x-admin.row>
+                        @endforeach
+                    </x-admin.table>
+                </section>
+            @endforeach
+            @if($networks->isNotEmpty())
+                <section class="space-y-2" data-visit-networks>
+                    <h2 class="rubric text-base">بازه‌های IP پربازدید</h2>
+                    <p class="text-[11px] text-muted">در حداکثر ۳۰ روز اخیر. بازه‌ای با نشانی‌های بسیار و یکی دو بازدید از هر کدام معمولاً ربات است.</p>
+                    <x-admin.table :is-empty="false" empty="">
+                        <x-slot:head>
+                            <x-admin.th>بازه</x-admin.th>
+                            <x-admin.th>کشور</x-admin.th>
+                            <x-admin.th>نشانی</x-admin.th>
+                            <x-admin.th>بازدید</x-admin.th>
+                            <x-admin.th>از اعضا</x-admin.th>
+                        </x-slot:head>
+                        @foreach($networks as $network)
+                            <x-admin.row>
+                                <x-admin.cell main><span dir="ltr" class="tabular-nums">{{ $network->network }}</span></x-admin.cell>
+                                <x-admin.cell label="کشور">{{ $network->country }}</x-admin.cell>
+                                <x-admin.cell label="نشانی" class="tabular-nums">{{ Fa::num($network->ips) }}</x-admin.cell>
+                                <x-admin.cell label="بازدید" class="tabular-nums">{{ Fa::num($network->views) }}</x-admin.cell>
+                                <x-admin.cell label="از اعضا" class="tabular-nums">{{ Fa::num($network->members) }}</x-admin.cell>
+                            </x-admin.row>
+                        @endforeach
+                    </x-admin.table>
+                </section>
+            @endif
         </div>
     @endif
 
     <p class="text-[11px] text-muted">
-        بازدیدهای تک‌تک ۳۰ روز نگه داشته می‌شوند و هر شب در شمار روزانه جمع می‌شوند.
+        بازدیدهای تک‌تک هر شب در شمار روزانه جمع می‌شوند.
         @if($lastAggregated) آخرین روز جمع‌شده: @jdate(\Illuminate\Support\Carbon::parse($lastAggregated), 'date'). @else هنوز روزی جمع نشده است. @endif
     </p>
 </div>
