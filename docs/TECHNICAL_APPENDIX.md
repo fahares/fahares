@@ -19871,3 +19871,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پرونده‌ها:** `public/llms.txt`، `public/refused.txt` و توضیح بالای `public/robots.txt`. ایستا هستند تا برای شبکه‌های بسته هم باز بمانند و PHP نخواهند. نشانی‌ها به `releases/latest` و DOI همۀ انتشارهاست، پس با انتشار ماهانه عوض نمی‌شوند؛ شمارهای گردشدۀ `llms.txt` را `OpenDataPageTest` با `config/open-data.php` می‌سنجد (رواداری ۱۰٪).
 - **nginx:** `error_page 403 429 /refused.txt` با `location` داخلی و `Retry-After`؛ پاسخ‌های خود برنامه دست نمی‌خورند. `BlockTrappedClients` همان متن را می‌دهد.
 - **Dataset:** `Seo::datasetSchema()` در صفحۀ دادۀ باز.
+- **اجرا در تولید (۳ و ۴ دی ۱۴۰۵):**
+  - **پشتیبان کامل:** روی میزبان، `~/backups/before_step14_807_islamicworks_20261224_231227.sql.gz`، ۷۳۷٬۰۲۳٬۷۴۳ بایت، `gzip -t` درست، «Dump completed»، ۱۱۱ جدول، md5 `ad57122ab4616b45a857ab2fbd4f1026`.
+  - **شمار:** نسخه ۳۸۲٬۴۰۲ ← ۳۸۴٬۵۲۳، اثر ۹۴٬۷۴۴ ← ۹۴٬۹۵۵، شخص ۶۶٬۷۳۸ ← ۶۶٬۷۷۰، کتابخانه ۵۳۹ ← ۶۳۳. ۷۰ زندگی به اشخاص بسته شد.
+  - **زمان:** پروندۀ قرآن ۶۸ دقیقه (در تمرین با `SCOUT_DRIVER=null` ۹ دقیقه)، چون با ساختن هر نسخه `Manuscript::reindexWorks` همۀ نسخه‌های اثر «القرآن الکریم» (حدود ۵٬۵۰۰) را می‌خواند. پروندۀ آثار حدود ۳ دقیقه.
+  - **قطع ssh:** اتصال سه بار بریده شد. فرمان با `setsid nohup` درون ظرف و گزارش در `/tmp` اجرا شد و آسیبی ندید؛ `prod-run` هم تا پایان آن به نشست‌های دیگر راه نداد.
