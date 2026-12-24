@@ -72,6 +72,9 @@ class ImportCatalogueCopiesCommand extends Command
     /** @var array<string, int> the work of each copy of the site the data names in via_copy («library slug|shelfmark») */
     private array $byCopy = [];
 
+    /** @var array<string, ?int>|null in a file of many libraries, the work of each key made so far, whichever library its copy is in */
+    private ?array $madeAcross = null;
+
     public function handle(ManuscriptCreator $creator, RecordCreator $records): int
     {
         $path = $this->argument('file');
@@ -108,6 +111,8 @@ class ImportCatalogueCopiesCommand extends Command
     {
         $shared = array_diff_key($data, ['libraries' => true, 'relations' => true]) + ['libraries_file' => true];
         $undo = (bool) $this->option('undo');
+        // a text with copies in several libraries is one work (step 14.807)
+        $this->madeAcross = $undo ? null : $this->worksByKey(array_merge(...array_column($data['libraries'], 'copies')));
         foreach ($undo ? array_reverse($data['libraries']) : $data['libraries'] as $one) {
             $status = $undo ? $this->undo($one + $shared, $creator, $dry) : $this->library($one + $shared, $creator, $records, $dry);
             if ($status !== self::SUCCESS) {
@@ -205,7 +210,7 @@ class ImportCatalogueCopiesCommand extends Command
             $online = isset($data['source']) && ! $dry ? $this->onlineSource($data['source']) : null;
             // the works made in this run, by the catalogue's key of the work; and, for a key the rules gave (reuse_key),
             // the work an earlier run made for it: one text the data of several libraries share (step 14.558)
-            $made = $this->worksByKey($data['copies']);
+            $made = $this->madeAcross ?? $this->worksByKey($data['copies']);
 
             $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0, 'conflict' => 0];
             foreach ($data['copies'] as $copy) {
@@ -296,6 +301,9 @@ class ImportCatalogueCopiesCommand extends Command
                         'reviewed_at' => now(),
                     ]);
                 });
+            }
+            if ($this->madeAcross !== null) {
+                $this->madeAcross = $made;
             }
             if (! $dry) {
                 $library->update(['manuscripts_count' => Manuscript::where('library_id', $library->id)->count()]);
@@ -516,23 +524,23 @@ class ImportCatalogueCopiesCommand extends Command
     }
 
     /**
-     * @return array<string, int> each catalogue key of a new work the data marks reuse_key, with the work of the first copy
-     * the site has under that key (metadata.fihrist.work_key)
+     * @return array<string, int> each catalogue key of a new work the data marks reuse_key, «catalogue:key», with the work of
+     * the first copy the site has under that key (metadata.<catalogue>.work_key)
      */
     private function worksByKey(array $copies): array
     {
         $keys = collect($copies)->filter(fn ($c) => ! isset($c['work']['slug']) && ! empty($c['work']['reuse_key']))
-            ->pluck('work.key')->filter(fn ($k) => str_starts_with((string) $k, 'fihrist:'))->unique()->values();
-        if ($keys->isEmpty()) {
-            return [];
-        }
-        $found = Manuscript::query()
-            ->whereIn(DB::raw("json_value(metadata, '$.fihrist.work_key')"), $keys->map(fn ($k) => substr($k, 8))->all())
-            ->orderBy('id')
-            ->get(['work_id', DB::raw("json_value(metadata, '$.fihrist.work_key') as work_key")]);
+            ->pluck('work.key')->filter(fn ($k) => in_array(strstr((string) $k, ':', true), self::CATALOGUES, true))->unique()->values();
         $out = [];
-        foreach ($found as $m) {
-            $out['fihrist:' . $m->work_key] ??= $m->work_id;
+        foreach ($keys->groupBy(fn ($k) => strstr($k, ':', true)) as $catalogue => $named) {
+            $path = "json_value(metadata, '$.{$catalogue}.work_key')";
+            $found = Manuscript::query()
+                ->whereIn(DB::raw($path), $named->map(fn ($k) => substr($k, strlen($catalogue) + 1))->all())
+                ->orderBy('id')
+                ->get(['work_id', DB::raw("{$path} as work_key")]);
+            foreach ($found as $m) {
+                $out["{$catalogue}:{$m->work_key}"] ??= $m->work_id;
+            }
         }
 
         return $out;
