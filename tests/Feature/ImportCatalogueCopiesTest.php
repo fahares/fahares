@@ -445,10 +445,10 @@ class ImportCatalogueCopiesTest extends TestCase
         $library = fn (string $s, string $city) => ['slug' => $s, 'name' => 'کتابخانۀ آزمون ' . $s, 'city' => $city, 'country' => 'فرانسه', 'full_name' => 'کتابخانۀ آزمون'];
         $copy = fn (string $shelfmark, string $record) => ['shelfmark' => $shelfmark, 'work' => ['slug' => $this->riaz->slug], 'copy_date_raw' => 'حدود قرن 1',
             'paper' => 'پوست', 'script_names' => 'حجازی', 'source_kind' => 'online', 'source_url' => "https://islamicworks.vercel.app/works/{$record}",
-            'source_text' => 'Early Islamic Works', 'islamicworks' => ['record' => $record, 'name' => 'Codex Marcel 19 (with Arabe 328f)', 'pieces' => 2]];
+            'source_text' => 'Early Islamic Works', 'islamicworks' => ['record' => $record, 'name' => 'Codex Marcel 19 (with Arabe 328f)', 'pieces' => 2, 'quran' => ['ranges' => ['2:1-2:20'], 'precision' => 'exact']]];
         // the library had a copy under one of the shelfmarks before, from another catalogue
         $had = Library::create($library($paris, 'پاریس') + ['manuscripts_count' => 0]);
-        $old = Manuscript::create(['library_id' => $had->id, 'work_id' => $this->riaz->id, 'shelfmark' => 'Arabe 330', 'city' => 'پاریس', 'library' => $had->name]);
+        $old = Manuscript::create(['library_id' => $had->id, 'work_id' => $this->riaz->id, 'shelfmark' => 'Arabe 330', 'city' => 'پاریس', 'library' => $had->name, 'metadata' => ['residual_notes' => 'یادداشت آزمون']]);
         // and another book under a third: it is not the catalogue's copy
         $else = Work::create(['primary_title' => 'اثری دیگر آزمون', 'clean_title' => 'اثری دیگر آزمون', 'slug' => 'icc-iw-else-' . uniqid()]);
         $another = Manuscript::create(['library_id' => $had->id, 'work_id' => $else->id, 'shelfmark' => 'Arabe 331', 'city' => 'پاریس', 'library' => $had->name]);
@@ -463,13 +463,19 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertNull(Library::where('slug', $petersburg)->first());
         $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
             ->expectsOutputToContain('another work has the shelfmark')
-            ->expectsOutputToContain('1 copies made (0 under new works), 1 unchanged, 1 given their entry in the source.')
+            ->expectsOutputToContain('1 copies made (0 under new works), 1 unchanged, 1 given their entry in the source, 1 given their record.')
             ->expectsOutputToContain('1 relations made, 0 unchanged.');
 
         $leaf = Manuscript::where('library_id', $had->id)->where('shelfmark', 'Arabe 328f')->firstOrFail();
         $other = Manuscript::where('library_id', Library::where('slug', $petersburg)->value('id'))->firstOrFail();
         $entries = fn (Manuscript $m) => SourceEntry::where('citable_type', Manuscript::class)->where('citable_id', $m->id)->where('url', 'like', 'https://islamicworks%')->count();
         $this->assertSame([1, 0], [$entries($old), $entries($another)]);
+        // the copy it had keeps its own metadata and takes the record, marked; the other book takes none (step 14.820)
+        $old->refresh();
+        $this->assertSame(['یادداشت آزمون', 'arabe-330', true], [$old->metadata['residual_notes'], $old->metadata['islamicworks']['record'], $old->metadata['islamicworks']['added']]);
+        $this->assertNull($old->onlineRecord());
+        $this->assertNull($another->refresh()->metadata['islamicworks'] ?? null);
+        $this->followingRedirects()->get(route('manuscripts.show', $old->id))->assertOk()->assertSee('بقره ۱ تا ۲۰')->assertDontSee('فرادادۀ این نسخه از Early Islamic Works');
         $this->assertSame(['پوست', 'codex-marcel-19'], [$leaf->paper, $leaf->metadata['islamicworks']['record']]);
         $this->assertSame(1, DB::table('manuscript_relations')->where('type', 'same_codex')->where('source', 'islamicworks')
             ->whereIn('manuscript_id', [$leaf->id, $other->id])->count());
@@ -478,7 +484,8 @@ class ImportCatalogueCopiesTest extends TestCase
                 ->assertSee('پاره‌های دیگر همین نسخه')->assertSee($mark)->assertSee('دیدن رکورد در Early Islamic Works')->assertSee('CC BY 4.0');
         }
         // a second run makes nothing
-        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('0 relations made, 1 unchanged.');
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()->expectsOutputToContain('0 relations made, 1 unchanged.')
+            ->doesntExpectOutputToContain('given their record');
 
         // undo takes the catalogue's own copies and leaves the one the library had
         $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
@@ -486,6 +493,7 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertNull(Library::where('slug', $petersburg)->first());
         $this->assertNotNull(Manuscript::find($old->id));
         $this->assertSame(0, $entries($old));
+        $this->assertSame(['residual_notes' => 'یادداشت آزمون'], $old->refresh()->metadata);
         $this->assertSame(0, DB::table('manuscript_relations')->where('type', 'same_codex')->whereIn('manuscript_id', [$leaf->id, $other->id])->count());
         $old->delete();
         $another->delete();

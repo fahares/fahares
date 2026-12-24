@@ -50,7 +50,9 @@ use Illuminate\Support\Facades\File;
  * (type same_codex, copies «library slug|shelfmark»): every two of a set are related, once. «people» are the authors
  * the site has no person of, each with a key a new work names (work.author_key): the person is made as the panel makes
  * one, with his Arabic name, authority ids and lives in the books of lives; one of the same name and death is not made
- * again. Undo takes back a person this file made while nothing else names him.
+ * again. Undo takes back a person this file made while nothing else names him. A copy a library had before takes, with
+ * its entry, the catalogue's record marked «added» (step 14.820): the page shows the verses a Qur'an holds, while the copy
+ * stays the one another catalogue made, for its credit, for the exports and for undo, which only takes the record off.
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -310,7 +312,7 @@ class ImportCatalogueCopiesCommand extends Command
             // the work an earlier run made for it: one text the data of several libraries share (step 14.558)
             $made = $this->madeAcross ?? $this->worksByKey($data['copies']);
 
-            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0, 'conflict' => 0];
+            $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0, 'recorded' => 0, 'conflict' => 0];
             foreach ($data['copies'] as $copy) {
                 $have = $creator->duplicates($library->id, $copy['shelfmark']);
                 // in a library that has copies from elsewhere, the number may be another book's (a library that numbers its
@@ -332,6 +334,9 @@ class ImportCatalogueCopiesCommand extends Command
                                 $dry || $this->onlineEntry($had, $online, $copy['source_url']);
                             }
                         }
+                    }
+                    if (isset($data['libraries_file']) && ! empty($copy[$data['catalogue']])) {
+                        $counts['recorded'] += $this->addRecord($have, $copy, $data['catalogue'], $dry);
                     }
                     // step 14.447 wrote the entry as a match awaiting review; a reviewer's word, if any, stays
                     if (! $source) {
@@ -412,10 +417,11 @@ class ImportCatalogueCopiesCommand extends Command
                     \App\Http\Controllers\SourceController::forgetLinked((int) $id);
                 }
             }
-            $this->info(sprintf('%d copies made (%d under new works%s), %d unchanged%s%s%s.', $counts['create'], $counts['new_work'],
+            $this->info(sprintf('%d copies made (%d under new works%s), %d unchanged%s%s%s%s.', $counts['create'], $counts['new_work'],
                 $counts['works'] < $counts['new_work'] ? ", {$counts['works']} works" : '',
                 $counts['unchanged'], $counts['settled'] ? ", {$counts['settled']} entries settled as the catalogue's own" : '',
-                $counts['linked'] ? ", {$counts['linked']} given their entry in the source" : '', $dry ? ' (dry run)' : ''));
+                $counts['linked'] ? ", {$counts['linked']} given their entry in the source" : '',
+                $counts['recorded'] ? ", {$counts['recorded']} given their record" : '', $dry ? ' (dry run)' : ''));
 
             return self::SUCCESS;
         })();
@@ -429,6 +435,27 @@ class ImportCatalogueCopiesCommand extends Command
         return Source::firstOrCreate(['code' => $spec['code']], collect($spec)->only(['title', 'short_name', 'visibility', 'publisher',
             'publication_place', 'description'])->all() + ['kind' => $kind, 'rank' => Source::KIND_RANKS[$kind] ?? Source::KIND_RANKS[Source::KIND_OTHER],
                 'volumes_count' => 0]);
+    }
+
+    /**
+     * The catalogue's record on a copy the site had before, marked «added»: not on one of another work that has the same
+     * number, nor on one that has the record. A run again changes nothing (step 14.820).
+     *
+     * @return int the copies that took it
+     */
+    private function addRecord(\Illuminate\Support\Collection $have, array $copy, string $catalogue, bool $dry): int
+    {
+        $workId = empty($copy['same_copy']) ? $this->workId($copy['work']) : null;
+        $added = 0;
+        foreach (Manuscript::whereIn('id', $have->pluck('id'))->get() as $had) {
+            if (isset($had->metadata[$catalogue]) || ($workId && (int) $had->work_id !== $workId)) {
+                continue;
+            }
+            $added++;
+            $dry || $had->update(['metadata' => ($had->metadata ?? []) + [$catalogue => $copy[$catalogue] + ['added' => true]]]);
+        }
+
+        return $added;
     }
 
     /** Whether the copy has no entry yet in the source of that code (made or still to be made). */
@@ -558,7 +585,11 @@ class ImportCatalogueCopiesCommand extends Command
         }
         // as ManuscriptCreator keeps it: a longer one is cut at 100 letters
         $shelfmarks = collect($data['copies'])->map(fn ($c) => mb_substr(trim((string) $c['shelfmark']), 0, 100))->all();
-        $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)
+        // the copies the library had before, which only took the catalogue's record (step 14.820): never undone themselves
+        $added = ! isset($data['libraries_file']) ? collect() : Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)
+            ->whereNotNull(DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')"))->get()
+            ->filter(fn ($m) => ! empty($m->metadata[$data['catalogue']]['added']));
+        $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)->whereNotIn('id', $added->pluck('id'))
             // in a library other catalogues have copies in too, only the copies this catalogue made: one it found there
             // («unchanged») is another's, and stays (step 14.807)
             ->when(isset($data['libraries_file']), fn ($q) => $q->whereNotNull(DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')")))
@@ -570,6 +601,7 @@ class ImportCatalogueCopiesCommand extends Command
         if ($dry) {
             return self::SUCCESS;
         }
+        $added->each(fn ($m) => $m->update(['metadata' => \Illuminate\Support\Arr::except($m->metadata, [$data['catalogue']])]));
         // the entries this catalogue gave copies the library had before (step 14.807)
         if (isset($data['libraries_file'], $data['source']) && ($sourceId = Source::where('code', $data['source']['code'])->value('id'))) {
             SourceEntry::where('source_id', $sourceId)->where('origin', SourceEntry::ORIGIN_CATALOGUE)->where('citable_type', Manuscript::class)

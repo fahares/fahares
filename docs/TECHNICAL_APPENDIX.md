@@ -19889,3 +19889,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین:** ادغام ۲، اصلاح ۱؛ `reviewed-drift` بی مورد. ۳۸۴۶ در ۱۳۴ نسخه ماند، چون یکی کم و یکی افزوده شد. پس از `--revert` همۀ ستون‌های نسخه‌ها و ارجاع‌ها به حال پیش برگشت، جز شمارندۀ مجموعه‌ها (`copies_count`) که یکی کم ماند و `Collections::sync` درستش می‌کند.
 - **مانده:** ارجاع وارونۀ «[ف: 307-7]» (شناسۀ ۶۵۸۴۲۲) روی ۲۷۳۱۸۱ می‌ماند. منبعی ندارد و در صفحه دیده نمی‌شود.
 - **اجرا در پروداکشن (با تأیید کاربر):** پشتیبان چهار رکورد، سپس در یک `prod-run`: `fahares:merge-shelfmark-twins --data=… --apply --backup=…`، و آوردن پروندۀ پشتیبان دستور به این دستگاه. در ۴ دی ۱۴۰۵ اجرا شد؛ پشتیبان: `before_step14_818_prod_20261225.json.gz`، و پروندۀ `--revert`: `run_step14_818_merge_shelfmark_twins_prod.json`.
+
+### گام ۱۴.۸۲۰: رکورد منبع بر نسخه‌های پیشین (`added`)
+- **کد:** `ImportCatalogueCopiesCommand::addRecord` در پرونده‌های چندکتابخانه‌ای `metadata.<catalogue>` را با `added: true` روی نسخه‌ای می‌گذارد که کتابخانه از پیش زیر همان شماره و همان اثر داشت. نسخه‌ای که رکورد دارد دست نمی‌خورد. `Manuscript::onlineRecord()` و `OpenData\Tables` رکورد `added` را مأخذ نسخه نمی‌شمارند.
+- **برگرداندن:** `--undo` نسخه‌های ساختۀ منبع را از بودن `metadata.<catalogue>.record` می‌شناسد؛ بی این نشان، نسخه‌های ساختۀ فهرست‌های دیگر هم پاک می‌شد. اکنون `added` کنار گذاشته می‌شود و تنها کلید رکورد برداشته می‌شود.
+- **آزمون:** `ImportCatalogueCopiesTest::test_a_file_of_many_libraries_makes_each_and_relates_the_leaves_of_one_codex`.
