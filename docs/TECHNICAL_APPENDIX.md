@@ -19821,3 +19821,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 - **کد:** `ContactController::store` پیش از ساختن رکورد `Cache::add('contact-sent:' . sha1(فرستنده|موضوع|متن), 1, ۱۰ دقیقه)` می‌زند؛ فرستنده `u<id>` یا ایمیل مهمان با حروف کوچک است. اگر کلید از پیش باشد، رکوردی ساخته نمی‌شود، اعلانی نمی‌رود و همان پیام موفقیت برمی‌گردد. در `pages/contact.blade.php` فرم `x-data="{ sending: false }"` دارد و دکمه با `:disabled="sending"` بسته می‌شود.
 - **آزمون:** `ContactPageTest::test_the_same_message_sent_again_is_stored_once`.
+
+### گام ۱۴.۸۱۱: آیه‌های نسخه (`QuranContents`)
+- **داده:** `metadata.islamicworks.quran`: `ranges` («2:265-3:4»، «9:12»، یا سورۀ کامل «18» و «1-2»)، `precision`، `source` و `note`. داده و پروندۀ ورود عوض نشد و فرمانی لازم نیست.
+- **کد:** `App\Support\QuranContents::of($manuscript)` و جزء `<x-quran-contents>` در `manuscripts/show.blade.php`. `Quran::AYAHS` (شمار کوفی، ۶٬۲۳۶) و `Quran::sura()` با نام عربی سوره‌ها، که برچسب آیه در متن صفحه‌ها (`Quran::label`) هم در صفحۀ عربی به کار می‌برد.
+  - شمار آیه: تنها برای `exact`، و با «دست‌کم» برای `partial` و `conservative`؛ آیۀ دو بار آمده یک بار شمرده می‌شود. برای `bounds`، `suras` و `approximate` شماری گفته نمی‌شود.
+  - یادداشت: ۲۵ یادداشت انگلیسی رکوردها در `NOTES` به فارسی و در `lang/ar.json` به عربی؛ رکورد بی‌یادداشت جملۀ `KINDS` را می‌گیرد. یادداشت تازه‌ای که در `NOTES` نباشد آزمون را می‌اندازد.
+  - اختلاف با عدد منبع: `millon-2022-lot-128-quran` (۱۴۹ در برابر ۱۵۰).
+- **آزمون:** `QuranContentsTest`.
