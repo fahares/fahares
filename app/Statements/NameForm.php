@@ -93,13 +93,13 @@ final class NameForm
     {
         // one given name alone («ابراهیم», «جلال الدین» as one word) is the beginning of too many names
         $words = count($short);
-        $short = implode('', $short);
+        $short = self::skeleton(implode('', $short));
         if (mb_strlen($short) < 7) {
             return false;
         }
         $head = '';
         foreach ($long as $i => $word) {
-            $head .= $word;
+            $head .= self::skeleton($word);
             if ($head === $short) {
                 return max($words, $i + 1) >= 2;
             }
@@ -109,6 +109,15 @@ final class NameForm
         }
 
         return false;
+    }
+
+    /**
+     * The letters of a name with what two catalogues write differently taken out, wherever the words are cut: the
+     * article («فخرالدین حسینی», «فخر الدین الحسینی»), the marks over the letters, the «ا» of «اسمعیل».
+     */
+    private static function skeleton(string $letters): string
+    {
+        return str_replace(['اسماعیل', 'ال'], ['اسمعیل', ''], preg_replace('/\p{Mn}+/u', '', $letters));
     }
 
     /**
