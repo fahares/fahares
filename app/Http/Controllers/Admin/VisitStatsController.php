@@ -28,7 +28,10 @@ class VisitStatsController extends Controller
     public const PERIODS = SearchStatsController::PERIODS;
 
     /** Other pages by their route name */
-    private const PAGE_LABELS = [
+    public const PAGE_LABELS = [
+        'compare' => 'مقایسۀ نسخه‌ها',
+        'cite.show' => 'ارجاع آماده',
+        'open-data' => 'دادۀ باز',
         'home' => 'صفحۀ خانه',
         'about' => 'درباره ما',
         'contact' => 'تماس با ما',
@@ -45,6 +48,13 @@ class VisitStatsController extends Controller
         'profile' => 'حساب من',
         'my.suggestions' => 'پیشنهادهای من',
         'notifications.index' => 'اعلان‌ها',
+    ];
+
+    /** The pages counted by their content too: route name => heading */
+    private const DETAIL_LABELS = [
+        'compare' => 'نسخه‌های مقایسه‌شده',
+        'cite.show' => 'ارجاع‌های بازشده',
+        'insights.topic' => 'موضوع‌های بینش‌ها',
     ];
 
     public function index(Request $request)
@@ -114,6 +124,16 @@ class VisitStatsController extends Controller
             }
         }
 
+        // What the pages of many contents showed (step 14.813), by page
+        $details = [];
+        foreach (self::DETAIL_LABELS as $page => $label) {
+            $items = PageViews::topDetails($page, $since->toDateString());
+            if ($items->isNotEmpty()) {
+                $labels = $this->detailLabels($page, $items->keys());
+                $details[$label] = $items->map(fn ($n, $ref) => (object) (['views' => $n->views, 'visitors' => $n->visitors] + ($labels[$ref] ?? ['label' => $ref, 'url' => null])));
+            }
+        }
+
         return view('admin.visit_stats.index', [
             'days' => $days,
             'daily' => $calendar,
@@ -135,6 +155,10 @@ class VisitStatsController extends Controller
             'landing' => $landing->values(),
             'beaconSince' => SiteSetting::get('visits.beacon_since'),
             'top' => $top,
+            'details' => $details,
+            // At most the last 30 days: read from the single views
+            'networks' => PageViews::networks($today->copy()->subDays(min($days, 30) - 1)->toDateString())
+                ->each(fn ($n) => $n->country = $n->country ? \Locale::getDisplayRegion('-' . $n->country, 'fa') : 'نامعلوم'),
             'lastAggregated' => PageViews::lastAggregated(),
         ]);
     }
@@ -174,6 +198,36 @@ class VisitStatsController extends Controller
         }
 
         return $named;
+    }
+
+    /** detail => [label, url] of a page's contents, as its controller described them (PageViews::describe) */
+    private function detailLabels(string $page, Collection $details): array
+    {
+        if ($page === 'compare') {
+            $names = $this->labels('manuscript', $details->flatMap(fn ($ids) => explode(',', $ids))->unique()->values());
+
+            return $details->mapWithKeys(fn ($ids) => [$ids => [
+                'label' => implode(' / ', array_map(fn ($id) => $names[$id]['label'] ?? 'نسخۀ ' . Fa::digits($id), explode(',', $ids))),
+                'url' => route('compare', ['ms' => $ids]),
+            ]])->all();
+        }
+        if ($page === 'insights.topic') {
+            return $details->mapWithKeys(fn ($topic) => [$topic => [
+                'label' => config("insights.topics.$topic.name", $topic),
+                'url' => config("insights.topics.$topic") ? route('insights.topic', $topic) : null,
+            ]])->all();
+        }
+        $sources = Source::whereIn('code', $details->map(fn ($d) => explode('/', $d)[0])->unique())->get()->keyBy('code');
+
+        return $details->mapWithKeys(function ($detail) use ($sources) {
+            [$code, $volume, $at] = array_pad(explode('/', $detail, 3), 3, null);
+            $entry = $at !== null && str_starts_with($at, 'e:') ? substr($at, 2) : null;
+            $label = ($sources->get($code)?->short_name ?: $sources->get($code)?->title ?: $code) . ($volume !== null ? '، ج ' . Fa::digits($volume) : '')
+                . ($entry !== null ? '، مدخل ' . Fa::digits($entry) : ($at !== null ? '، ص ' . Fa::digits($at) : ''));
+
+            return [$detail => ['label' => $label, 'url' => route('cite.show', array_filter(
+                ['source' => $code, 'volume' => $volume, 'entry' => $entry, 'page' => $entry === null ? $at : null], fn ($v) => $v !== null))]];
+        })->all();
     }
 
     /** ref => [label, url] of the records or pages of a type */

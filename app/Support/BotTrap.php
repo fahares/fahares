@@ -25,9 +25,6 @@ final class BotTrap
 {
     public const BAN_HOURS = 24;
 
-    /** How long the daily rows are kept */
-    public const KEEP_DAYS = 90;
-
     /** Cloudflare WARP's egress addresses, which many readers share (outside CloudflareClientIp::RANGES) */
     private const WARP_RANGES = ['104.28.0.0/16', '2a09:bac0::/29'];
 
@@ -97,17 +94,16 @@ final class BotTrap
         return storage_path('framework/bot-trap/' . sha1($ip));
     }
 
-    /** Drop the rows past their keeping and the bans past their time */
+    /** Drop the bans past their time; the daily rows are kept for good (step 14.813). Returns the number dropped */
     public static function prune(): int
     {
-        $before = now(PageViews::TIMEZONE)->subDays(self::KEEP_DAYS)->toDateString();
-        $rows = DB::table('bot_trap_daily')->where('day', '<', $before)->delete();
+        $dropped = 0;
         foreach (glob(storage_path('framework/bot-trap/*')) ?: [] as $file) {
             if (@filemtime($file) < time() - self::BAN_HOURS * 3600) {
-                @unlink($file);
+                $dropped += (int) @unlink($file);
             }
         }
 
-        return $rows;
+        return $dropped;
     }
 }

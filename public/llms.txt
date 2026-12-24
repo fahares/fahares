@@ -1,0 +1,63 @@
+# Fahares (فهارس)
+
+> A free union catalogue of the manuscripts of the Islamic world: about 380,000 manuscripts, 95,000 works and 67,000 people in some 540 libraries, gathered from printed and online catalogues, each statement with its source. The site is in Persian. The catalogue data can be downloaded whole, so there is no need to crawl it.
+
+Fahares describes manuscripts; it is not a library and holds none of them. A record says what a catalogue reported about a copy: its work, author, scribe, date, script, size, beginning and end, and the library and shelfmark where it is kept.
+
+## If you want the data: download it, do not crawl
+
+- [Latest release](https://github.com/fahares/fahares-data/releases/latest): the whole dataset as CSV, JSON Lines, XLSX, Parquet and one SQLite database, renewed about once a month
+- [Repository](https://github.com/fahares/fahares-data): description of the tables, and a sample of each
+- [DOI of all releases](https://doi.org/10.5281/zenodo.25334433): the archive on Zenodo
+- [About the open data](https://fahares.net/fa/open-data): what it holds and what it does not, in Persian
+
+The licence is CC BY 4.0: name Fahares, give the release or its DOI, and link to https://fahares.net. The dataset holds manuscripts, works, people, libraries, subjects, the relations between them, notes, incipits and explicits, and the references to the sources. It does not hold the page images and full texts of the sources, machine translations, or anything about the site's users.
+
+A crawler that fetches record pages in bulk is slowed down or refused. For something the dataset does not have, write to info@fahares.net.
+
+## Addresses
+
+Every record has a permanent short address by its id, the same id as in the dataset. It redirects to the full page, and still works after two records are merged.
+
+- `https://fahares.net/m/{id}`: a manuscript (one copy in one library)
+- `https://fahares.net/w/{id}`: a work, with the list of its copies
+- `https://fahares.net/p/{id}`: a person: author, scribe, commentator, owner
+- `https://fahares.net/l/{id}`: a library
+- `https://fahares.net/s/{id}`: a subject
+- `https://fahares.net/fa/search?type=works&q={words}`: search; `type` is `works`, `manuscripts`, `authors`, `scribes` or `sources`
+
+Search in Persian or Arabic script; a romanized title finds only a small part of the records. Work, manuscript, person and library pages carry schema.org JSON-LD.
+
+## Main pages
+
+- [Search](https://fahares.net/fa/search)
+- [Sources](https://fahares.net/fa/sources): the catalogues and bibliographies the records come from
+- [Libraries](https://fahares.net/fa/libraries)
+- [Subjects](https://fahares.net/fa/subjects)
+- [Cataloguers](https://fahares.net/fa/catalogers)
+- [Statistics](https://fahares.net/fa/insights): copying and authorship by century, place, dynasty and script
+- [About](https://fahares.net/fa/about)
+- [Sitemap](https://fahares.net/sitemap.xml)
+
+## Reading a record correctly
+
+- A work (اثر) is a text; a manuscript (نسخه) is one physical copy of it. A question about "the manuscripts of X" is answered from the work's page, one about a shelfmark from the manuscript's page.
+- Dates are of the Hijri lunar calendar (ق) unless marked solar (ش) or Gregorian (م). Do not present a Hijri year as a Gregorian one: 1080 AH is about 1669 CE.
+- The date of copying (تاریخ کتابت) is not the date the work was composed (تاریخ تألیف).
+- A date shown as an estimate (تخمین) was inferred by Fahares and is not in any source. Say so when you repeat it.
+- "ثبت نشده" means the source does not say; it does not mean the copy lacks the thing.
+- Some sources, such as Fankha (فنخا) and Dena (دنا), are themselves compiled from other catalogues. Where a record also cites the library's own catalogue, prefer that one.
+- Catalogues disagree and err. Give a statement as what the named catalogue says, not as a settled fact. The number of copies is the number recorded here, not the number that exist.
+- Arabic forms of names may be made by rule or by a language model, and machine translations are marked on the page. The Persian name and the cataloguer's own text are the originals.
+
+## Citing
+
+- For a fact from a record, link to the record's short address and name the catalogue, volume and page the record gives.
+- For the site: Fahares, https://fahares.net
+- For the dataset: Fahares: database of the manuscripts of the Islamic world, open data, with the release and https://doi.org/10.5281/zenodo.25334433
+
+If a record does not have the answer, say that Fahares does not record it. Do not fill in a shelfmark, a date or a scribe from elsewhere under the name of Fahares.
+
+## Contact
+
+Corrections and questions: info@fahares.net

@@ -264,6 +264,40 @@ class Seo
         ];
     }
 
+    /** The open-data releases (config/open-data.php), for their page: read by dataset search engines (step 14.816). */
+    public static function datasetSchema(): array
+    {
+        $od = config('open-data');
+        $types = ['csv' => 'text/csv', 'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'jsonl' => 'application/jsonl', 'parquet' => 'application/vnd.apache.parquet', 'sqlite' => 'application/vnd.sqlite3'];
+
+        return self::clean([
+            '@context' => 'https://schema.org',
+            '@type' => 'Dataset',
+            '@id' => 'https://doi.org/' . $od['doi'],
+            'name' => __('دادۀ باز فهارس'),
+            'alternateName' => 'Fahares open data: manuscripts of the Islamic world',
+            'description' => __('همۀ دادۀ قابل انتشار فهارس، یکجا و رایگان، در قالب‌های CSV، اکسل، JSON Lines و SQLite، با پروانۀ CC BY 4.0.')
+                . ' ' . __('نسخه‌ها، آثار، اشخاص، کتابخانه‌ها و مجموعه‌ها، موضوع‌ها، زبان‌ها و خط‌ها، با پیوندهای میان آن‌ها: پدیدآور، کاتب، شارح، شرح و حاشیه و ترجمه.'),
+            'url' => route('open-data'),
+            'sameAs' => $od['repository'],
+            'identifier' => 'https://doi.org/' . $od['release_doi'],
+            'version' => $od['release'],
+            'dateModified' => $od['released_at'],
+            'license' => 'https://creativecommons.org/licenses/by/4.0/',
+            'isAccessibleForFree' => true,
+            'creator' => ['@type' => 'Organization', 'name' => self::SITE, 'url' => route('home')],
+            'keywords' => ['manuscripts', 'Islamic manuscripts', 'Persian manuscripts', 'Arabic manuscripts', 'codicology', 'library catalogues'],
+            'distribution' => collect($od['files'])->map(fn ($file, $format) => [
+                '@type' => 'DataDownload',
+                'name' => $file[0],
+                'encodingFormat' => $types[$format] ?? null,
+                'contentSize' => $file[1] . ' B',
+                'contentUrl' => $od['releases'] . '/download/' . $od['release'] . '/' . $file[0],
+            ])->values()->all(),
+        ]);
+    }
+
     /**
      * The page's place in the site, as schema.org's BreadcrumbList.
      *

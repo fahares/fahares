@@ -90,14 +90,27 @@ class StatementCatalogueFillTest extends TestCase
         $this->assertSame(0, DB::table('attestations')->count());
     }
 
+    public function test_for_whom_the_copy_was_made_is_not_part_of_the_scribes_name(): void
+    {
+        $entry = $this->entry('ش 2221، 92 برگ، 14×22، نسخ علی رضا قمی بدرخواست ملا محمد صادق در .1250');
+        $this->fill([$entry]);
+
+        $a = Attestation::query()->where('source_entry_id', $entry->id)->sole();
+        $this->assertSame('علی رضا قمی', $a->value_text);
+        $this->assertStringContainsString('بدرخواست ملا محمد صادق', $a->raw_text);
+        $this->assertTrue(CatalogueFill::notAName('بدستور میرزا احمد'));
+        $this->assertFalse(CatalogueFill::notAName('برایم بن علی'));
+    }
+
     public function test_what_the_reader_took_for_a_scribe_and_is_none_is_not_attested(): void
     {
-        foreach (['وسیاق', 'ونستعلیق', 'رجب', 'زیبا', 'بی جلد', 'افتادگی از انجام', 'از روی خط مولف', 'شنبه', 'نام کاتب پاک شده'] as $word) {
+        foreach (['وسیاق', 'ونستعلیق', 'رجب', 'زیبا', 'بی جلد', 'افتادگی از انجام', 'از روی خط مولف', '(از روی نسخه محمد برادرزاده مولف)', 'به امر آقا محمد مهدی القزوینی', 'به خطهای مختلف', 'شنبه', 'نام کاتب پاک شده'] as $word) {
             $this->assertTrue(CatalogueFill::notAName($word), $word);
         }
         foreach (['محمد رشید', 'احمد بن اسماعیل', 'رجبعلی بن حسن', 'محبعلی بن محمد علی متخلص به (میرزا گلشن) یا(گلش)', 'عبدالله توتونچی'] as $name) {
             $this->assertFalse(CatalogueFill::notAName($name), $name);
         }
-        $this->assertSame(['author', 'author', 'translator', null], array_map([CatalogueFill::class, 'role'], ['بخط مولف', 'به خط شاعر', 'مترجم', 'محمد مولف']));
+        $this->assertSame(['author', 'author', 'author', 'translator', null],
+            array_map([CatalogueFill::class, 'role'], ['بخط مولف', 'مولّف', 'به خط شاعر', 'مترجم', 'محمد مولف']));
     }
 }

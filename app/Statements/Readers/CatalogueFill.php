@@ -133,7 +133,8 @@ final class CatalogueFill
     /** «مؤلف», «بخط مولف», «به خط شاعر», «مترجم»: the role the words name, or null for a name. */
     public static function role(string $said): ?string
     {
-        $word = preg_replace('/^(?:به\s*|ب)?خط\s*(?:خود\s*)?/u', '', trim(CopyLine::normalize($said), " .\t"));
+        // «مولّف»: the marks over the letters are not part of the word
+        $word = preg_replace('/^(?:به\s*|ب)?خط\s*(?:خود\s*)?/u', '', trim(preg_replace('/\p{Mn}+/u', '', CopyLine::normalize($said)), " .\t"));
 
         return match (true) {
             in_array($word, ['مولف', 'مصنف', 'شاعر', 'ناظم', 'گردآورنده', 'جامع', 'شارح', 'محشی'], true) => 'author',
@@ -142,14 +143,22 @@ final class CatalogueFill
         };
     }
 
+    /** «at the request of», «by order of», «for»: what follows is the one the copy was made for. */
+    private const FOR_WHOM = 'به ?درخواست|بدرخواست|به ?دستور|بدستور|به ?خواهش|بخواهش|به ?فرمایش|بفرمایش|به ?امر|بامر|به ?همت|به ?جهت|برای';
+
     /** The pieces around the scribe that the reader took along: «مولف جلد:مقوا». */
     private static function tidy(string $said): string
     {
         $said = preg_replace('/\s*(?:جلد|کاغذ|عناوین)\s*:.*$/u', '', trim($said));
+        // «کاتب: ملا محمد علی بن کربلائی رجب»
+        $said = preg_replace('/^کاتب\s*:\s*/u', '', $said);
         // a second script before the name («ونستعلیق قربان علی») and the year after it («محمد کریم بن محمد رحیم در1230»)
         $said = preg_replace('/^و\s*(?:نستعلیق|نسخ|شکسته|ثلث|رقاع|تعلیق)\s+(?=\S+\s+\S)/u', '', $said);
 
-        return trim(preg_replace('/\s+در\s*\.?\d{3,4}\s*(?:ق|ه)?\.?$/u', '', $said));
+        $said = trim(preg_replace('/\s+در\s*\.?\d{3,4}\s*(?:ق|ه)?\.?$/u', '', $said));
+
+        // for whom it was copied is not the scribe's name: «علی رضا قمی بدرخواست ملا محمد صادق» (the user, 4 Dey 1405)
+        return trim(preg_replace('/(?<=\S)\s+(?:' . self::FOR_WHOM . ')\s+\S.*$/u', '', $said));
     }
 
     /**
@@ -166,7 +175,8 @@ final class CatalogueFill
             || in_array($bare, $scripts, true) || CopyLine::scriptsAt($bare) !== [] && mb_strlen($bare) < 25
             || (bool) preg_match('/^(?:و?(?:نستعلق|سیاق)|زیبا|کهن|ناقص|ناخوانا|مقوا|بی ?نقطه|بی ?جلد|تیماج|میشن|مجیز|بدون مولف|شنبه|یکشنبه|دوشنبه|سه ?شنبه|چهارشنبه|پنجشنبه|پنج شنبه|جمعه)$/u', $word)
             || (bool) preg_match('/^(?:محرم|صفر|ربیع|جمادی|رجب|شعبان|رمضان|شوال|ذی ?قعده|ذی ?حجه|ذیقعده|ذیحجه)(?:\s+(?:الاول|الثانی|الاخر|الاولی|الثانیه|المرجب|المعظم|المبارک|المکرم|الحرام))?$/u', $word)
-            || (bool) preg_match('/^(?:افتادگی|از روی|عبارات|با |بدون |دارای |نسخه |در حاشیه)/u', $word)
+            // in brackets too: «(از روی نسخه محمد برادرزاده مولف)»
+            || (bool) preg_match('/^[(\[]?\s*(?:افتادگی|از روی|عبارات|با |بدون |دارای |نسخه |در حاشیه|به خطهای |به خط های |(?:' . self::FOR_WHOM . ') )/u', $word)
             || CopyLine::isNote($word) || CopyLine::isDate($word);
     }
 

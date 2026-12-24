@@ -200,6 +200,13 @@ return [
             'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false, 'digest' => true],
             'group' => ['alerts'],
         ],
+        // A surge of crawlers or of load (step 14.815, App\Support\SurgeWatch)
+        'system.surge' => [
+            'label' => 'هجوم احتمالی ربات‌ها یا بار سنگین روی سایت',
+            'roles' => ['admin'],
+            'channels' => ['database' => true, 'mail' => false, 'webpush' => false, 'telegram' => false, 'digest' => true],
+            'group' => ['alerts'],
+        ],
         'system.mt_backlog' => [
             'label' => 'ترجمه‌های ماشینی عربی که از سقف شبانه جا ماندند',
             'roles' => ['admin'],

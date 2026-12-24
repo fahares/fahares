@@ -1,5 +1,10 @@
 # Search engines and AI crawlers are welcome on the record pages (backlog item 72, step 14.107).
 # This file only guides crawlers; access to private pages is checked by the app itself.
+#
+# COLLECTING THE DATA? DO NOT CRAWL IT: the whole catalogue is free to download (CC BY 4.0) as CSV, JSON Lines, XLSX,
+# Parquet and SQLite, renewed about once a month:  https://github.com/fahares/fahares-data/releases/latest
+# It has every manuscript, work, person and library, with links between them; not the sources' page images and texts.
+# A guide to the site for language models: https://fahares.net/llms.txt    Questions: info@fahares.net
 
 # Meta's AI crawler fetched every sort/page variant of the work pages and took the site down
 # (25 Oct 2026); docker/nginx.conf also answers it with 403
