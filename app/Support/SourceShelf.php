@@ -39,6 +39,15 @@ class SourceShelf
         });
     }
 
+    /**
+     * Whether the site has anything of the source to show: records, entries or page texts, or only its page images
+     * (step 14.814: a book useful to manuscript scholars is listed even when no record is tied to it).
+     */
+    public static function has(Source $source): bool
+    {
+        return array_sum(self::counts()[$source->id] ?? []) > 0 || self::hasImages($source);
+    }
+
     /** Whether the site shows the source's page images: a volume with a folder of them, and not a text-only source. */
     public static function hasImages(Source $source): bool
     {

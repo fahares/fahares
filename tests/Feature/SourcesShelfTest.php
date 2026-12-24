@@ -33,6 +33,26 @@ class SourcesShelfTest extends TestCase
             ->assertDontSee('data-source="empty-test"', false);
     }
 
+    public function test_a_source_with_nothing_but_page_images_is_listed_and_in_the_sitemap()
+    {
+        $this->catalogue();
+        $code = 'images-only-' . uniqid();
+        $source = Source::create(['code' => $code, 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'راهنمای آزمون']);
+        SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'title' => 'راهنمای آزمون - جلد اول', 'facsimile_code' => $code, 'page_first' => 1, 'page_last' => 9]);
+        $this->get('/fa/sources')->assertOk()->assertDontSee('data-source="' . $code . '"', false);
+
+        $dir = storage_path('app/public/catalogs/' . $code);
+        mkdir($dir . '/v01', 0775, true);
+        try {
+            $this->get('/fa/sources')->assertOk()->assertSee('data-source="' . $code . '"', false);
+            \Illuminate\Support\Facades\Cache::flush();
+            $this->get(route('sitemap.chunk', ['type' => 'static', 'page' => 1]))->assertOk()->assertSee(route('sources.show', $code), false);
+        } finally {
+            rmdir($dir . '/v01');
+            rmdir($dir);
+        }
+    }
+
     public function test_a_source_page_shows_its_volumes_with_where_to_read_and_its_library()
     {
         [$catalogue, $volume, $library] = $this->catalogue();
