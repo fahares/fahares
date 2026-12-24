@@ -19,6 +19,7 @@ use App\Support\FirsthandCoverage;
 use App\Support\Insights;
 use App\Support\TextSearch;
 use App\Support\InsightsScope;
+use App\Support\PageViews;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -30,6 +31,9 @@ class InsightsController extends Controller
     public function index(Request $request, ?string $topic = null)
     {
         $scope = $this->scope($request);
+        if ($topic !== null) {
+            PageViews::describe($request, $topic); // which topic, for the visit stats (step 14.813)
+        }
 
         // How far the copies stand on their libraries' own catalogues (step 14.256): a measure of the whole site, so
         // only on the page that is not narrowed to a scope

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Source;
 use App\Models\SourceItem;
 use App\Models\SourceVolume;
+use App\Support\PageViews;
 use App\Support\PrintedPage;
 use App\Support\SourceReference;
 use Illuminate\Http\Request;
@@ -20,6 +21,9 @@ class CiteController extends Controller
     public function show(Request $request)
     {
         $reference = $this->reference($request);
+        // the place cited, for the visit stats: «code», «code/volume/page» or «code/volume/e:entry» (step 14.813)
+        PageViews::describe($request, implode('/', array_filter([$reference->source->code, $reference->volume?->volume_number,
+            $reference->item ? 'e:' . $reference->item->urlKey() : $reference->page], fn ($part) => $part !== null)));
 
         return match ($request->query('format')) {
             'bib' => $this->download($reference->bibtex(), $reference->key() . '.bib', 'application/x-bibtex'),

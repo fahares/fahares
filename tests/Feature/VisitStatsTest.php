@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Auth\Permissions;
 use App\Models\Library;
+use App\Models\Manuscript;
+use App\Models\Source;
 use App\Models\User;
 use App\Models\Work;
 use App\Support\GeoCountry;
@@ -73,7 +75,7 @@ class VisitStatsTest extends TestCase
         // A tag changed to another record, a bad signature, or a crawler's beacon
         [$payload, $signature] = explode('.', $tag['v']);
         $fields = json_decode(base64_decode(strtr($payload, '-_', '+/')), true);
-        $this->assertCount(6, $fields, 'record, key, signed in, time given, nonce, language');
+        $this->assertCount(7, $fields, 'record, key, signed in, time given, nonce, language, detail');
         $this->assertSame('fa', $fields[5]);
         $fields[1] = (string) ($library->id + 1);
         $forged = rtrim(strtr(base64_encode(json_encode($fields)), '+/', '-_'), '=');
@@ -158,6 +160,57 @@ class VisitStatsTest extends TestCase
             ->assertSeeInOrder(['صفحه‌های فرود', 'اثر فرود آزمون', '۳', 'جست‌وجوی Google ۲، ایمیل و پیام‌رسان ۱']);
     }
 
+    public function test_a_comparison_is_counted_with_its_copies_and_one_copy_from_outside_is_not(): void
+    {
+        $work = Work::create(['primary_title' => 'اثر مقایسۀ آمار', 'clean_title' => 'اثر مقایسۀ آمار', 'slug' => 'visit-cmp-' . uniqid(), 'volume_number' => 1, 'page_start' => 10]);
+        $library = $this->library();
+        [$a, $b] = array_map(fn ($n) => Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'shelfmark' => (string) (9100 + $n),
+            'volume_number' => 1, 'page_start' => 1, 'sequence_number' => $n]), [1, 2]);
+        $google = ['Referer' => 'https://www.google.com/'];
+
+        // One copy from outside the site: a light page with a button, not counted
+        $start = $this->visit(route('compare', ['ms' => $a->id]), $google)->assertOk()
+            ->assertSee('data-compare-start', false)->assertSee('name="ms" value="' . $a->id . '"', false)->assertDontSee('data-compare-column', false);
+        $this->assertNull($this->tag($start));
+        $this->visit(route('compare', ['ms' => $a->id]))->assertOk()->assertSee('data-compare-start', false);
+        $this->assertSame('', $this->noted());
+
+        // From the copy's page it opens at once; two copies open from anywhere, and their order does not matter
+        $this->visit(route('compare', ['ms' => $a->id]), ['Referer' => route('manuscripts.show', $a)])->assertOk()->assertSee('data-compare-column', false);
+        $this->visit(route('compare', ['ms' => $a->id]), ['Sec-Fetch-Site' => 'same-origin'])->assertOk()->assertSee('data-compare-column', false);
+        $this->visit(route('compare', ['ms' => "{$b->id},{$a->id}"]), $google)->assertOk()->assertSee('data-compare-column', false);
+        $this->visit(route('compare', ['ms' => "{$a->id},{$b->id}"]), ['Referer' => 'https://t.me/'])->assertOk();
+        $this->assertSame(4, PageViews::flush(true));
+        $this->assertSame([(string) $a->id, (string) $a->id, "{$a->id},{$b->id}", "{$a->id},{$b->id}"], DB::table('page_views')->orderBy('id')->pluck('detail')->all());
+        $this->assertSame(['compare'], DB::table('page_views')->distinct()->pluck('ref')->all(), 'the page keeps its own total');
+
+        $admin = User::create(['name' => 'مدیر مقایسه', 'email' => 'visit-cmp@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
+            ->assertSee('نسخه‌های مقایسه‌شده')->assertSee(route('compare', ['ms' => "{$a->id},{$b->id}"]), false)
+            ->assertSee('بازه‌های IP پربازدید')->assertSee('203.0.113.0/24');
+
+        // Folded, the counts stay the same
+        $before = PageViews::topDetails('compare', PageViews::today());
+        $this->travel(1)->days();
+        PageViews::aggregate();
+        $this->assertSame(2, (int) DB::table('page_view_daily')->where('type', PageViews::DETAIL)->where('ref', "compare|{$a->id},{$b->id}")->value('views'));
+        $this->assertEquals($before, PageViews::topDetails('compare', now(PageViews::TIMEZONE)->subDays(2)->toDateString()));
+    }
+
+    public function test_the_place_cited_and_the_topic_are_counted(): void
+    {
+        $source = Source::create(['code' => 'visit-cite-' . uniqid(), 'title' => 'منبع آمار ارجاع', 'short_name' => 'آمار ارجاع', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 90]);
+        $topic = array_key_first(config('insights.topics'));
+        $this->visit(route('cite.show', ['source' => $source->code]))->assertOk();
+        $this->visit(route('insights.topic', $topic))->assertOk();
+        $this->assertSame(2, PageViews::flush(true));
+        $this->assertSame([$source->code, $topic], DB::table('page_views')->orderBy('id')->pluck('detail')->all());
+
+        $admin = User::create(['name' => 'مدیر ارجاع', 'email' => 'visit-cite@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
+            ->assertSeeInOrder(['ارجاع‌های بازشده', 'آمار ارجاع', 'موضوع‌های بینش‌ها', config("insights.topics.$topic.name")]);
+    }
+
     private function noted(): string
     {
         return implode('', array_map('file_get_contents', glob($this->buffer . '/views-*') ?: []));
@@ -168,7 +221,7 @@ class VisitStatsTest extends TestCase
         return Library::create(['name' => 'کتابخانۀ آزمایشی بازدید', 'city' => 'قم', 'slug' => 'visit-library-' . uniqid()]);
     }
 
-    public function test_a_page_view_is_noted_after_the_response_without_the_ip_and_loaded_later(): void
+    public function test_a_page_view_is_noted_after_the_response_with_its_address_and_loaded_later(): void
     {
         $library = $this->library();
 
@@ -180,7 +233,6 @@ class VisitStatsTest extends TestCase
 
         // Noted in the buffer, not yet in the table
         $this->assertSame(0, DB::table('page_views')->count());
-        $this->assertStringNotContainsString(self::IP, $this->noted());
         $this->assertSame(2, PageViews::flush(true));
 
         $views = DB::table('page_views')->orderBy('id')->get();
@@ -190,9 +242,8 @@ class VisitStatsTest extends TestCase
         $this->assertSame([PageViews::SELF, 1], [$views[1]->referrer, (int) $views[1]->is_mobile]);
         $this->assertMatchesRegularExpression('~^[0-9a-f]{16}$~', $views[0]->visitor);
         $this->assertNotSame($views[0]->visitor, $views[1]->visitor, 'another browser is another visitor');
-        foreach ($views as $view) {
-            $this->assertStringNotContainsString(self::IP, json_encode($view));
-        }
+        // the address is kept since step 14.813
+        $this->assertSame([self::IP, self::IP], $views->pluck('ip')->all());
         $this->assertSame('', $this->noted(), 'the loaded files are removed');
     }
 
@@ -235,7 +286,7 @@ class VisitStatsTest extends TestCase
         $this->assertSame([basename(glob($this->buffer . '/salt-*')[0])], ['salt-' . PageViews::today()], 'the past day\'s salt is deleted');
     }
 
-    public function test_the_nightly_command_folds_the_past_days_and_prunes_the_old_views(): void
+    public function test_the_nightly_command_folds_the_past_days_and_keeps_the_single_views(): void
     {
         $day = fn (int $ago) => now(PageViews::TIMEZONE)->subDays($ago)->toDateString();
         $view = fn (int $ago, string $type, string $ref, string $visitor, ?string $referrer = null, bool $mobile = false) => [
@@ -260,8 +311,7 @@ class VisitStatsTest extends TestCase
         $this->assertSame(2, (int) $daily(2, '_referrer', PageViews::SELF)->views);
         $this->assertSame(1, (int) $daily(40, 'work', '7')->views);
         $this->assertNull($daily(0, 'work', '7'), 'today is not over');
-        $this->assertSame(0, DB::table('page_views')->where('day', $day(40))->count(), 'older than 30 days, and folded');
-        $this->assertSame(6, DB::table('page_views')->count());
+        $this->assertSame(7, DB::table('page_views')->count(), 'the single views stay (step 14.813)');
 
         // Run again, nothing is counted twice; the record's total adds today's single views
         $this->artisan('fahares:aggregate-page-views')->assertSuccessful();
@@ -363,7 +413,7 @@ class VisitStatsTest extends TestCase
         $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()->assertSee('زبان صفحه')->assertSee('العربية');
     }
 
-    public function test_the_visitors_country_is_noted_from_the_address_and_the_address_is_not(): void
+    public function test_the_visitors_country_is_noted_from_the_address(): void
     {
         GeoCountry::fake(fn (string $ip) => ['5.1.2.3' => 'IQ', '203.0.113.47' => 'IR'][$ip] ?? null);
         $library = $this->library();
@@ -379,7 +429,6 @@ class VisitStatsTest extends TestCase
 
         $this->assertSame(['IR', 'IQ', null, 'SA', 'IR'], DB::table('page_views')->orderBy('id')->pluck('country')->all());
         $this->assertSame(['' => 1, 'IQ' => 1, 'IR' => 2, 'SA' => 1], collect(PageViews::dayRows(PageViews::today()))->where('type', '_country')->pluck('views', 'ref')->sortKeys()->all());
-        $this->assertFalse(collect(DB::table('page_views')->first())->contains(fn ($value) => is_string($value) && str_contains($value, '5.1.2.3')));
 
         // a line written before the country was added loads with none
         file_put_contents($this->buffer . '/views-200001010000.jsonl', json_encode([PageViews::today(), 'library', (string) $library->id, 'abc', null, false, false, 'nonce-nine', 'fa']) . "\n");

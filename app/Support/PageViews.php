@@ -16,18 +16,21 @@ use Symfony\Component\HttpFoundation\Response;
  * is then noted as one line appended to a file of the current minute; `fahares:flush-page-views` loads the closed
  * minutes into page_views every minute, so no request waits on an INSERT. Until step 14.473 a view was noted when
  * the page was sent, crawlers included (SiteSetting «visits.beacon_since»).
- * Nothing identifies the reader: no IP, no account, no cookie; of the address only its country is kept (step 14.748). Unique visitors are told apart by a
- * hash of IP and user agent with a salt that is drawn each day and deleted the next, so a hash cannot be traced
- * back nor matched across days. page_views keeps 30 days; `fahares:aggregate-page-views` folds each day into
- * page_view_daily first, which keeps the counts for good.
+ * Each view keeps its address and the address's country, so that crawlers passing as readers can be told by their
+ * networks (step 14.813, the user's decision; until then no address was kept); no account and no cookie is. Unique
+ * visitors are told apart by a hash of IP and user agent with a salt drawn each day. The single views are kept for
+ * good; `fahares:aggregate-page-views` folds each day into page_view_daily, which the stats page reads.
  */
 final class PageViews
 {
     /** Days are those of the readers, most of them in Iran */
     public const TIMEZONE = 'Asia/Tehran';
 
-    /** How long the single views are kept; their daily counts stay */
-    public const KEEP_DAYS = 30;
+    /**
+     * What a page whose content depends on its address showed (step 14.813): the copies compared, the place cited,
+     * the topic. The page's controller names it with describe(); in page_view_daily its ref is «page|detail».
+     */
+    public const DETAIL = '_detail';
 
     /** Route name => the record type it shows, with the record's id in its {id} */
     public const RECORD_ROUTES = [
@@ -95,10 +98,23 @@ final class PageViews
         }
         // The time it was given and a nonce of its own (step 14.474): a tag kept and sent again is counted once
         $payload = rtrim(strtr(base64_encode(json_encode(
-            [$subject[0], $subject[1], auth()->check(), now()->getTimestamp(), bin2hex(random_bytes(6)), app()->getLocale()], JSON_UNESCAPED_UNICODE
+            [$subject[0], $subject[1], auth()->check(), now()->getTimestamp(), bin2hex(random_bytes(6)), app()->getLocale(),
+                (string) $request->attributes->get('visit.detail', '')], JSON_UNESCAPED_UNICODE
         )), '+/', '-_'), '=');
 
         return $payload . '.' . self::signature($payload);
+    }
+
+    /** Names what the page shows, for the finer counts; a page's name and this are at most 120 characters together */
+    public static function describe(Request $request, string $detail): void
+    {
+        $request->attributes->set('visit.detail', mb_substr($detail, 0, 90));
+    }
+
+    /** Leaves the page being answered out of the counts */
+    public static function skip(Request $request): void
+    {
+        $request->attributes->set('visit.skip', true);
     }
 
     /** Notes the view a page's tag stands for, sent back by the browser that ran the page; never fails the request */
@@ -111,7 +127,7 @@ final class PageViews
                 return;
             }
             $subject = json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true);
-            if (! is_array($subject) || ! in_array(count($subject), [5, 6], true)) {
+            if (! is_array($subject) || ! in_array(count($subject), [5, 6, 7], true)) {
                 return;
             }
             // A tag older than TAG_LIFETIME is not counted: a browser sends it the moment the page has run
@@ -134,8 +150,10 @@ final class PageViews
                 (bool) $subject[2],
                 (string) $subject[4],
                 $locale,
-                // The country of the address (step 14.748); the address itself is not kept
+                // The country of the address (step 14.748), what the page showed and the address (step 14.813)
                 GeoCountry::of($request),
+                (string) ($subject[6] ?? ''),
+                (string) $request->ip(),
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
             $dir = self::directory();
@@ -159,6 +177,7 @@ final class PageViews
             && str_starts_with((string) $response->headers->get('Content-Type'), 'text/html')
             && ! $request->ajax() && ! $request->expectsJson() && ! $request->hasHeader('X-Livewire')
             && ! $request->is('admin', 'admin/*', 'up')
+            && ! $request->attributes->get('visit.skip')
             && self::fromPerson($request);
     }
 
@@ -211,7 +230,7 @@ final class PageViews
         return mb_substr($host, 0, 100);
     }
 
-    /** One reader of one day, without anything that can be traced back to them */
+    /** One reader of one day */
     public static function visitor(Request $request, string $day): string
     {
         return substr(hash('sha256', self::salt($day) . '|' . $request->ip() . '|' . $request->userAgent()), 0, 16);
@@ -292,8 +311,9 @@ final class PageViews
             $rows = $nonces = [];
             foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
                 $view = json_decode($line, true);
-                // 7 fields: a view noted before step 14.474, with no nonce; 9 before step 14.748, with no country
-                if (! is_array($view) || ! in_array(count($view), [7, 8, 9, 10], true)) {
+                // 7 fields: a view noted before step 14.474, with no nonce; 9 before step 14.748, with no country; 10
+                // before step 14.813, with no detail and address
+                if (! is_array($view) || ! in_array(count($view), [7, 8, 9, 10, 12], true)) {
                     continue;
                 }
                 [$day, $type, $key, $visitor, $referrer, $mobile, $member] = $view;
@@ -308,7 +328,9 @@ final class PageViews
                 $rows[] = ['day' => $day, 'type' => $type, 'ref' => $key, 'visitor' => $visitor, 'referrer' => $referrer,
                     'is_mobile' => (bool) $mobile, 'is_member' => (bool) $member,
                     'locale' => isset($view[8]) ? mb_substr((string) $view[8], 0, 10) : null,
-                    'country' => isset($view[9]) && preg_match('/^[A-Z]{2}$/', (string) $view[9]) ? (string) $view[9] : null];
+                    'country' => isset($view[9]) && preg_match('/^[A-Z]{2}$/', (string) $view[9]) ? (string) $view[9] : null,
+                    'detail' => ($view[10] ?? '') !== '' ? mb_substr((string) $view[10], 0, 90) : null,
+                    'ip' => filter_var($view[11] ?? '', FILTER_VALIDATE_IP) ?: null];
             }
             foreach (array_chunk($rows, 1000) as $chunk) {
                 DB::table('page_views')->insert($chunk);
@@ -376,6 +398,10 @@ final class PageViews
         }
         foreach (self::landingRows($day) as $key => $row) {
             $add(self::LANDING, $key, $row);
+        }
+        foreach ($views()->whereNotNull('detail')->select('ref', 'detail')->selectRaw($count)->groupBy('ref', 'detail')->get() as $row) {
+            // page_view_daily.ref holds 120 characters
+            $add(self::DETAIL, mb_substr("{$row->ref}|{$row->detail}", 0, 120), $row);
         }
 
         return $rows;
@@ -460,18 +486,6 @@ final class PageViews
         return $days->all();
     }
 
-    /** Deletes the single views older than KEEP_DAYS whose day is folded; returns their number */
-    public static function prune(): int
-    {
-        $cutoff = now(self::TIMEZONE)->subDays(self::KEEP_DAYS)->toDateString();
-        $last = self::lastAggregated();
-        if (! $last) {
-            return 0;
-        }
-
-        return DB::table('page_views')->where('day', '<', min($cutoff, $last))->delete();
-    }
-
     /**
      * Counts from $since: page_view_daily for the folded days and page_views for the rest, as rows of
      * day, type, ref, views, visitors. $types limits them to these types.
@@ -518,6 +532,36 @@ final class PageViews
         }
 
         return collect($merged)->sortByDesc('views')->take($limit);
+    }
+
+    /** The most opened contents of a page (describe()) from $since: detail => (object) [views, visitors], as in top() */
+    public static function topDetails(string $page, string $since, int $limit = 10): \Illuminate\Support\Collection
+    {
+        $last = self::lastAggregated();
+        $folded = $last ? DB::table('page_view_daily')->where('type', self::DETAIL)->where('ref', 'like', addcslashes($page, '%_\\') . '|%')
+            ->whereBetween('day', [$since, $last])->select('ref')->selectRaw('SUM(views) AS views, SUM(visitors) AS visitors')
+            ->groupBy('ref')->orderByDesc('views')->limit($limit * 5)->get()
+            ->each(fn ($row) => $row->ref = mb_substr($row->ref, mb_strlen($page) + 1)) : collect();
+        $live = DB::table('page_views')->where('type', 'page')->where('ref', $page)->whereNotNull('detail')
+            ->where('day', '>=', $since)->when($last, fn ($q) => $q->where('day', '>', $last))
+            ->select('detail AS ref')->selectRaw('COUNT(*) AS views, COUNT(DISTINCT day, visitor) AS visitors')
+            ->groupBy('detail')->orderByDesc('views')->limit($limit * 5)->get();
+
+        return $folded->concat($live)->groupBy('ref')
+            ->map(fn ($rows) => (object) ['views' => (int) $rows->sum('views'), 'visitors' => (int) $rows->sum('visitors')])
+            ->sortByDesc('views')->take($limit);
+    }
+
+    /**
+     * The networks with the most views from $since (step 14.813), the first three numbers of an IPv4 address or the
+     * first four groups of an IPv6 one: many addresses of one network with a view or two each are a crawler.
+     */
+    public static function networks(string $since, int $limit = 15): \Illuminate\Support\Collection
+    {
+        return DB::table('page_views')->where('day', '>=', $since)->whereNotNull('ip')
+            ->selectRaw("IF(ip LIKE '%:%', CONCAT(SUBSTRING_INDEX(ip, ':', 4), '::/64'), CONCAT(SUBSTRING_INDEX(ip, '.', 3), '.0/24')) AS network")
+            ->selectRaw('MAX(country) AS country, COUNT(*) AS views, COUNT(DISTINCT ip) AS ips, SUM(is_member) AS members')
+            ->groupBy('network')->orderByDesc('views')->limit($limit)->get();
     }
 
     /** All views of one record or page, for its admins (folded days and the rest) */
