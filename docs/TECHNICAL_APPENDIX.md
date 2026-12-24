@@ -19845,3 +19845,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۸۱۹: `malek_3962_34_date.json`
 - [malek_3962_34_date.json](../database/data/malek_3962_34_date.json) با `fahares:rebuild-copies --apply`، نسخۀ ۳۸۳۵۷، تنها `copy_date_raw` (سال و بازه از آن گرفته شد). پشتیبان: `before_step14_819_prod_20261225.json.gz`.
+
+### گام ۱۴.۸۲۴: `malek_3962_undated.json`
+- [malek_3962_undated.json](../database/data/malek_3962_undated.json) با `fahares:rebuild-copies --apply`، نسخه‌های ۱۹۹۷۰ و ۶۲۸۷۱: `copy_date_raw` از تهی به تاریخ مجموعه و `is_bita` از ۱ به ۰. پشتیبان: `before_step14_824_prod_20261225.json.gz`.
