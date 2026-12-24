@@ -387,9 +387,8 @@ class SitemapController extends Controller
                 'changefreq' => 'monthly', 'priority' => '0.4'];
         }
         // each source the site has something of (step 13.80); its page texts stay out (noindex)
-        $shelf = \App\Support\SourceShelf::counts();
-        foreach (\App\Models\Source::orderBy('id')->get(['id', 'code', 'updated_at']) as $source) {
-            if (array_sum($shelf[$source->id] ?? []) > 0) {
+        foreach (\App\Models\Source::with('volumes')->orderBy('id')->get() as $source) {
+            if (\App\Support\SourceShelf::has($source)) {
                 $urls[] = [
                     'loc' => route('sources.show', $source->code),
                     'lastmod' => $source->updated_at?->toIso8601String() ?? $defaultDate,
