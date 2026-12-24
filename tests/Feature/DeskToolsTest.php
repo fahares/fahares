@@ -131,8 +131,8 @@ class DeskToolsTest extends TestCase
 
         $this->assertTrue(str_contains($page->getContent(), 'مقایسۀ نسخه‌های یک اثر'));
         // the copy's page gives the button to a guest as well as to a member (step 14.670)
-        $this->get(route('manuscripts.show', $a))->assertOk()->assertSee('data-compare-button', false)->assertSee(route('compare', ['ms' => $a->id]), false)
-            ->assertSee('rel="nofollow" data-compare-button', false);
-        $this->actingAs($this->user())->get(route('manuscripts.show', $a))->assertOk()->assertSee(route('compare', ['ms' => $a->id]), false);
+        $this->get(route('manuscripts.show', $a))->assertOk()->assertSee('data-compare-button', false)
+            ->assertSee('name="ms" value="' . $a->id . '"', false)->assertDontSee(route('compare', ['ms' => $a->id]), false);
+        $this->actingAs($this->user())->get(route('manuscripts.show', $a))->assertOk()->assertSee('data-compare-button', false);
     }
 }

@@ -19852,3 +19852,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **خانه‌های بی‌نیاز پروتکل:** متن صفحه (پرونده‌ها لایۀ متن ندارند و OCR نمایۀ دوستونی پر از شماره مطمئن نیست)، پیوند به رکوردها (نمایه است).
 - **تصویرها در تولید (۳ دی ۱۴۰۵، به تأیید کاربر):** `telegram-mottaqi/send.sh`، ۱٬۹۳۶ پرونده، md5 در دو سو یکی، سه نمونه از fahares.net با ۲۰۰.
 - **در تولید، پس از استقرار:** `catalogs:set-facsimiles` (نخست با `--dry-run`؛ چهار جلد تازه).
+### گام ۱۴.۸۱۳: ربات‌های صفحۀ مقایسه و آمار ریزتر
+- **ریشۀ آمار:** بازدید مهمان `compare` در `page_views`: ۲۹ آذر ۵۶۴ (پس از پاک‌سازی گام ۱۴.۷۹۷)، ۳۰ آذر ۳٬۵۵۶، ۱ دی ۳٬۶۵۷، ۲ دی ۱٬۷۶۳، ۳ دی ۶. از ۹٬۵۴۶ بازدید، ۹٬۵۳۹ با ارجاع `google.com` و ۷ از داخل سایت.
+- **IPها (لاگ Traefik، ۳ دی، حدود ۱۲ ساعت):** ۲٬۲۱۱ درخواست مقایسه از ۱٬۰۳۴ نشانی در ۲۸۱ بازۀ /24. ۵۵٪ از `47.79` و `47.82` (Alibaba Cloud، در پایگاه کشور: سنگاپور)؛ بقیه از بیش از ۱۳۰ بازۀ /16 پراکنده، که بسته نشدند.
+- **کد:** `CompareController::show` با یک نسخه، مهمان، و نه از داخل سایت (`Sec-Fetch-Site: same-origin` یا `Referer` خود سایت) نمای `compare-start` را می‌دهد. `PageViews::skip()` صفحه را از شمارش بیرون می‌گذارد و `PageViews::describe()` محتوای صفحه را نام می‌برد.
+- **داده:** ستون‌های `page_views.detail` و `page_views.ip`؛ در `page_view_daily` نوع `_detail` با `ref` به شکل `compare|12,45`، `cite.show|monzavi/5/3366` (مدخل: `monzavi/5/e:1442`) و `insights.topic|time`. جمع خود صفحه (`page`/`compare`) مثل پیش می‌ماند. سطر بافر ۱۲ خانه دارد و سطرهای کوتاه‌تر پیشین هم خوانده می‌شوند. `PageViews::prune` حذف شد؛ `BotTrap::prune` تنها پروندۀ منع‌های گذشته را پاک می‌کند.
+- **nginx:** `geo $client_addr $blocked_net` و پاسخ ۴۰۳ در `location = /index.php`؛ `robots.txt` و پرونده‌های ایستا باز می‌مانند.
+- **آزمون:** `VisitStatsTest` (مقایسه، ارجاع و موضوع، IP)، `BotTrapTest`، `DeskToolsTest`.
+- **پاک‌سازی تولید (۴ دی):** `page_views` با `type=page`، `ref=compare`، `is_member=0`، `referrer=google.com` و روز ۲۰۲۶-۱۲-۲۰ تا ۲۴: ۹٬۵۳۹ ردیف؛ سپس `PageViews::dayRows()` برای هر روز در همان تراکنش. پشتیبان: `fahares-sources/backups/step13/page-views-compare-before-14.813-cleanup.json.gz` (`page_views` ۹٬۵۳۹ و `page_view_daily` ۶٬۴۷۲ ردیف). `_site` پس از آن: ۱٬۹۱۳، ۱٬۷۱۹، ۲٬۰۳۶، ۱٬۸۵۲ و ۱٬۴۶۲، برابر شمار ردیف‌های مانده.
+
+### گام ۱۴.۸۱۵: اعلان هجوم (`SurgeWatch`)
+- **داده:** `page_views.noted_at` (دقیقۀ بازدید به UTC، از نام پروندۀ بافر) و جدول `traffic_minutes` (`minute`، `requests`، `very_slow`)، که `SiteMetrics::flush` پر می‌کند و ۳۰ روز می‌ماند.
+- **آستانه‌ها (`visits.surge`):** صفحه ≥ ۶۰ بازدید مهمان در ساعت، ≥ ۵ برابر میانگین ساعتی هفت روز گذشتۀ همان صفحه و ارجاع، و ≥ ۹۰٪ بازدیدکنندۀ جدا (رکوردها با هم، به نوعشان)؛ شبکۀ /24 با ≥ ۶۰ بازدید از ≥ ۱۰ نشانی؛ ≥ ۲٬۰۰۰ درخواست در دقیقه و ≥ ۲٫۵ برابر یک روز گذشته؛ ≥ ۲۰۰ پاسخ بیش از سه ثانیه و ≥ ۱۰٪ درخواست‌ها.
+- **سنجش پیش از انتخاب:** از ۱۴ تا ۲۸ آذر هیچ صفحه‌ای از یک راه ورود بیرونی بیش از ۹۹ بازدید در روز نداشت؛ در هجوم، مقایسه تا ۱۵۲ در ساعت. درخواست‌های ۳ دی در لاگ Traefik: میانۀ ۵۸۵ و بیشینۀ ۲٬۰۴۴ در دقیقه.
+- **اعلان:** نوع `system.surge` با کانال گروهی `alerts`؛ زمان‌بند `visits:surge-watch` هر پنج دقیقه. آزمون: `SurgeWatchTest`.
+
+### گام ۱۴.۸۱۶: راهنمای خزنده‌ها
+- **پرونده‌ها:** `public/llms.txt`، `public/refused.txt` و توضیح بالای `public/robots.txt`. ایستا هستند تا برای شبکه‌های بسته هم باز بمانند و PHP نخواهند. نشانی‌ها به `releases/latest` و DOI همۀ انتشارهاست، پس با انتشار ماهانه عوض نمی‌شوند؛ شمارهای گردشدۀ `llms.txt` را `OpenDataPageTest` با `config/open-data.php` می‌سنجد (رواداری ۱۰٪).
+- **nginx:** `error_page 403 429 /refused.txt` با `location` داخلی و `Retry-After`؛ پاسخ‌های خود برنامه دست نمی‌خورند. `BlockTrappedClients` همان متن را می‌دهد.
+- **Dataset:** `Seo::datasetSchema()` در صفحۀ دادۀ باز.

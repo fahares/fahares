@@ -55,7 +55,7 @@ class BotTrapTest extends TestCase
         $this->assertSame(1, (int) $row->banned);
         $this->assertSame('Mozilla/5.0 Chrome/131', $row->user_agent);
 
-        $this->client($ip)->get(route('home'))->assertStatus(429)->assertHeader('Retry-After', '3600');
+        $this->client($ip)->get(route('home'))->assertStatus(429)->assertHeader('Retry-After', '3600')->assertSee('fahares-data/releases/latest');
         $this->client($other)->get(route('home'))->assertOk();
 
         // a day later it is let in again
@@ -88,19 +88,20 @@ class BotTrapTest extends TestCase
         $this->assertSame(0, (int) DB::table('bot_trap_daily')->where('ip', $iran)->value('banned'));
     }
 
-    public function test_the_panel_lists_the_trapped_addresses_and_old_rows_are_pruned(): void
+    public function test_the_panel_lists_the_trapped_addresses_and_old_rows_are_kept(): void
     {
         $ip = $this->ip();
         DB::table('bot_trap_daily')->insert(['day' => now('Asia/Tehran')->toDateString(), 'ip' => $ip, 'country' => 'US',
             'user_agent' => 'TrapTestAgent', 'hits' => 7, 'banned' => true, 'first_at' => now(), 'last_at' => now()]);
-        DB::table('bot_trap_daily')->insert(['day' => now('Asia/Tehran')->subDays(BotTrap::KEEP_DAYS + 5)->toDateString(), 'ip' => $ip,
+        DB::table('bot_trap_daily')->insert(['day' => now('Asia/Tehran')->subDays(400)->toDateString(), 'ip' => $ip,
             'country' => 'US', 'user_agent' => '', 'hits' => 1, 'banned' => true, 'first_at' => now(), 'last_at' => now()]);
         $admin = User::create(['name' => 'مدیر', 'email' => 'trap-admin-' . uniqid() . '@example.com', 'password' => 'secret1234', 'role' => 'admin']);
 
         $this->actingAs($admin)->get(route('admin.member-stats.index'))->assertOk()
             ->assertSee('تلۀ ربات‌ها')->assertSee($ip)->assertSee('TrapTestAgent')->assertSee('data-bot-trap', false);
 
-        $this->assertGreaterThanOrEqual(1, BotTrap::prune());
-        $this->assertSame(1, DB::table('bot_trap_daily')->where('ip', $ip)->count());
+        // the addresses are kept for good (step 14.813)
+        BotTrap::prune();
+        $this->assertSame(2, DB::table('bot_trap_daily')->where('ip', $ip)->count());
     }
 }

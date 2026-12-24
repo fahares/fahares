@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Manuscript;
 use App\Support\Num;
+use App\Support\PageViews;
 use App\Support\Vocab;
 use Illuminate\Http\Request;
 
@@ -51,8 +52,22 @@ class CompareController extends Controller
     public function show(Request $request)
     {
         $ids = collect(explode(',', (string) $request->query('ms')))->map(fn ($id) => (int) $id)->filter()->unique()->take(self::MAX)->values();
+        // One copy is not yet a comparison: it is what the button on a copy's page opens. Crawlers passing as readers
+        // come to these addresses from outside by the thousand (step 14.813), so from outside the site a guest gets a
+        // light page with a button that goes on, without the table's queries and out of the visit stats. A link to a
+        // real comparison, two copies or more, opens and counts from anywhere.
+        if ($ids->count() === 1 && ! auth()->check() && ! self::fromInside($request)) {
+            PageViews::skip($request);
+
+            return view('compare-start', ['id' => $ids->first()]);
+        }
         $found = Manuscript::with(['work', 'libraryRecord', 'scribe'])->whereIn('id', $ids)->get()->keyBy('id');
         $copies = $ids->map(fn ($id) => $found[$id] ?? null)->filter()->values();
+
+        if ($copies->isNotEmpty()) {
+            // the same copies in another order are one comparison
+            PageViews::describe($request, $copies->pluck('id')->sort()->implode(','));
+        }
 
         $table = [];
         foreach (self::rows() as $label => $value) {
@@ -73,5 +88,12 @@ class CompareController extends Controller
             ->get(['id', 'work_id', 'library_id', 'library', 'city', 'shelfmark', 'copy_date_raw', 'copy_date_hijri_year']) : collect();
 
         return view('compare', ['copies' => $copies, 'table' => array_values($table), 'texts' => $texts, 'others' => $others, 'max' => self::MAX]);
+    }
+
+    /** Whether the reader came by a button or link of the site itself */
+    private static function fromInside(Request $request): bool
+    {
+        return $request->headers->get('Sec-Fetch-Site') === 'same-origin'
+            || PageViews::referrerOf((string) $request->headers->get('Referer'), $request->getHost()) === PageViews::SELF;
     }
 }

@@ -106,4 +106,5 @@
         <p class="text-xs text-muted leading-6">{!! __('DOI بالا به تازه‌ترین انتشار می‌رسد. هر انتشار DOI خودش را هم دارد؛ DOI انتشار :release این است: :doi.', ['release' => '<span dir="ltr">' . e(Num::digits($od['release'])) . '</span>', 'doi' => '<a href="https://doi.org/' . e($od['release_doi']) . '" class="text-cinnabar hover:underline" dir="ltr">' . e($od['release_doi']) . '</a>']) !!}</p>
     </section>
 </article>
+<x-seo.json-ld :data="\App\Support\Seo::datasetSchema()" />
 @endsection

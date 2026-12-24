@@ -54,6 +54,12 @@ class SystemNotices
         ));
     }
 
+    /** A surge of crawlers or of load (step 14.815); SurgeWatch keeps one surge from being told again and again */
+    public static function surge(array $lines): void
+    {
+        NotificationPreferences::broadcast('system.surge', new Notice('system.surge', 'هجوم احتمالی ربات‌ها به سایت', $lines, route('admin.visit-stats.index', ['days' => 7])));
+    }
+
     /** Whether the search index alerted and has been healthy since: then tells the admins once and starts afresh. */
     public static function checkSearchRecovered(): void
     {

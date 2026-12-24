@@ -14,7 +14,9 @@ Schedule::command('fahares:flush-page-views')->everyMinute()->withoutOverlapping
 // The 404s and the route timings (step 14.535); once a day the rows past a year are dropped
 Schedule::command('fahares:flush-site-metrics')->everyMinute()->withoutOverlapping(5);
 Schedule::command('fahares:flush-site-metrics --prune')->dailyAt('05:20')->withoutOverlapping(10);
-// and each night the past day is folded into daily counts and views older than 30 days are deleted
+// The admins are told of a surge of crawlers or of load (step 14.815)
+Schedule::call(fn () => \App\Support\SurgeWatch::run())->name('visits:surge-watch')->everyFiveMinutes();
+// and each night the past day is folded into daily counts
 Schedule::command('fahares:aggregate-page-views')->dailyAt('00:20')->timezone('Asia/Tehran')->withoutOverlapping(30);
 
 // Run every minute by a Coolify scheduled task (`php artisan schedule:run`): the queue holds
