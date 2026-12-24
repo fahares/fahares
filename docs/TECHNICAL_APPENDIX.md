@@ -19815,3 +19815,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   1. پشتیبان `source_entries` و `source_pages` منبع `catalogue-7ac531af190e`، و رونوشت به `../fahares-sources/backups/step13/`.
   2. در یک `prod-run`، با جریان tar و `md5sum -c`: `sources:import-pages malek malek_v0N.jsonl.gz --volume=N` برای N از ۶ تا ۹، سپس `sources:take-texts catalogue-7ac531af190e` (باید ۷٬۶۴۳ باشد)، و پاک کردن پرونده‌ها.
 - **مانده:** ۴۸ رکورد ج ۷ با شمارۀ ردیف (۹۷۵، ۹۸۲، ۱۰۱۵، ۱۰۶۱) باید شمارۀ نسخه بگیرند (۳۸۴۶، ۳۹۶۲، ۴۰۳۹، ۴۲۶۳). همه در تمرین متن گرفتند.
+
+### گام ۱۴.۸۱۰: ارسال تکراری فرم تماس
+
+- **کد:** `ContactController::store` پیش از ساختن رکورد `Cache::add('contact-sent:' . sha1(فرستنده|موضوع|متن), 1, ۱۰ دقیقه)` می‌زند؛ فرستنده `u<id>` یا ایمیل مهمان با حروف کوچک است. اگر کلید از پیش باشد، رکوردی ساخته نمی‌شود، اعلانی نمی‌رود و همان پیام موفقیت برمی‌گردد. در `pages/contact.blade.php` فرم `x-data="{ sending: false }"` دارد و دکمه با `:disabled="sending"` بسته می‌شود.
+- **آزمون:** `ContactPageTest::test_the_same_message_sent_again_is_stored_once`.
