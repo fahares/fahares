@@ -28,6 +28,15 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
     /** What follows a title: its author, or how the text begins. */
     private const AFTER_TITLE = '/^[(\[]?\s*(?:تالیف|از(?!\p{L})|اثر|ترجمه|ترجمۀ|ساختۀ|سرودۀ|نگارش|گردآورد|متن\s*از|بنام|چلبی|چند نسخه|اغاز|رساله)/u';
 
+    /** A line that only announces a quotation, which stands on the lines after it: «آغاز :», «انجام (افتاده) :», «در آن آمده :». */
+    private const ANNOUNCES = '/^(?:اغا[زر]|انجام)(?=[\s(:]).{0,30}$|:$/u';
+
+    /** The letter a chapter begins with. */
+    private const LETTER = '/^(?:\p{L}|الف)$/u';
+
+    /** How the description of a collection of verse goes on: «غزلیات است به ترتیب تهجی», «دارای شعرهای عربی سپس …». */
+    private const GOES_ON = '/^(?:دارای|نخست|سپس|انگاه|با\s*دیباچه|از\s*دیباچه|گزیده|در\s*مثنوی|بدینگونه)|^(?:هفت|غزل|قصاید|قصیده|مثنوی).*(?:\s|\x{200C})(?:است|هاست)(?!\p{L})/u';
+
     /** @var array<string, array> the reading of each volume's pages */
     private static array $read = [];
 
@@ -112,13 +121,25 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
             $copies = [];
         };
         foreach ($plain as $i => $text) {
+            // the corrections printed after the last copy, «استدراکات», belong to no copy
+            if (preg_match('/^(?:استدراک|استدراکات)$/u', $text)) {
+                $close($i);
+
+                break;
+            }
             if ($head = self::copyHead($text, $plain[$i - 1] ?? '')) {
                 if ($copies) {
                     $copies[array_key_last($copies)]['to'] = $i;
                 }
                 $copies[] = $head + ['from' => $i, 'to' => $i + 1];
-            } elseif ($copies && self::isTitle($text, $plain[$i - 1], $plain[$i + 1] ?? '')) {
+            } elseif ($copies && self::isTitle($text, $plain[$i - 1], $plain[$i + 1] ?? '', self::quoted($plain, $i))) {
                 $close($i);
+            }
+            // a page the scan lacks, noted in the text: what stands before it is of another work than what comes after
+            if (preg_match('/^\[افتادگی/u', $text)) {
+                $close($i + 1);
+
+                continue;
             }
             // the letter a chapter begins with, «ب», or the part's heading, is no part of its first work
             if (! $copies && $from === $i && preg_match('/^(?:\p{L}|الف|نسخه.{0,2}های خطی|ترکی)$/u', $text)) {
@@ -144,9 +165,36 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
         return null;
     }
 
-    /** Whether a line after a copy is the next work's title, not the copy's description going on. */
-    private static function isTitle(string $text, string $before, string $next): bool
+    /** Whether a line stands in a quotation announced on a line of its own, «آغاز :», with nothing but verse between. */
+    private static function quoted(array $plain, int $i): bool
     {
+        for ($j = $i - 1; $j >= max(0, $i - 14); $j--) {
+            if (preg_match(self::ANNOUNCES, $plain[$j])) {
+                return true;
+            }
+            if (preg_match(self::LETTER, $plain[$j]) || self::copyHead($plain[$j], $plain[$j - 1] ?? '')) {
+                return false;
+            }
+        }
+
+        return false;
+    }
+
+    /** Whether a line after a copy is the next work's title, not the copy's description going on. */
+    private static function isTitle(string $text, string $before, string $next, bool $quoted): bool
+    {
+        if (preg_match(self::LETTER, $text)) {
+            return true;
+        }
+        if (preg_match(self::GOES_ON, $text) || preg_match('/^[(.\s]*(?:اغاز|\.)/u', $text) || ! preg_match('/\p{L}{2}/u', $text)) {
+            return false;
+        }
+        // a verse of the quotation, not the title after it: that one has its author on the next line, or is a poet's divan,
+        // or ends in a colon
+        if ($quoted && ! str_ends_with($text, ':') && ! preg_match('/^(?:دیوان|کلیات)(?!\p{L})/u', $text) && (mb_strlen($text) > 80
+            || ! preg_match(self::AFTER_TITLE, $next) || preg_match('/^(?:اغاز|از [^(.،\d]+$)/u', $next))) {
+            return false;
+        }
         // «الدعاء (کتاب -) در این کتابخانه چندین …»: a title turned round, whatever goes on after it
         if (preg_match('/^[^(]{2,40}\((?:کتاب|رساله)\s*[-–ـ]\s*\)/u', $text)) {
             return true;
@@ -171,7 +219,7 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
         }
         $length = mb_strlen($text);
         if (preg_match('/[.،؛:]$/u', $text)) {
-            return ! $sentence && $length <= 60 && (str_ends_with($text, ':') || ($followed && ! preg_match('/^اغاز/u', $next)));
+            return ! $sentence && $length <= (str_ends_with($text, ':') ? 70 : 60) && (str_ends_with($text, ':') || ($followed && ! preg_match('/^اغاز/u', $next)));
         }
 
         return $length <= ($followed ? 200 : 110);
