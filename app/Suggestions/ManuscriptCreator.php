@@ -20,6 +20,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use Laravel\Scout\ModelObserver;
 
 /**
  * Makes a copy's record from the panel (backlog item 149, step 14.306): a treatise a researcher saw in a volume and
@@ -375,7 +376,10 @@ class ManuscriptCreator
     {
         if ($workId && ($work = Work::find($workId))) {
             $work->update(['manuscripts_count' => Manuscript::where('work_id', $workId)->count()]);
-            $work->searchable();
+            // an import holds the works' indexing back and does each once at its end (catalogs:import-copies, step 14.830)
+            if (! ModelObserver::syncingDisabledFor(Work::class)) {
+                $work->searchable();
+            }
         }
         if ($libraryId) {
             DB::table('libraries')->where('id', $libraryId)->update(['manuscripts_count' => Manuscript::where('library_id', $libraryId)->count()]);

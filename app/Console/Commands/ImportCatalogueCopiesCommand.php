@@ -84,6 +84,9 @@ class ImportCatalogueCopiesCommand extends Command
     /** @var array<string, ?int>|null in a file of many libraries, the work of each key made so far, whichever library its copy is in */
     private ?array $madeAcross = null;
 
+    /** @var array<int, true> the works that got a copy: indexed once each when the run ends (step 14.830) */
+    private array $toIndex = [];
+
     public function handle(ManuscriptCreator $creator, RecordCreator $records): int
     {
         $path = $this->argument('file');
@@ -102,14 +105,20 @@ class ImportCatalogueCopiesCommand extends Command
             return self::FAILURE;
         }
         $dry = (bool) $this->option('dry-run');
-        if (isset($data['libraries'])) {
-            return $this->libraries($data, $creator, $records, $dry);
-        }
         if ($this->option('undo')) {
-            return $this->undo($data, $creator, $dry);
+            return isset($data['libraries']) ? $this->libraries($data, $creator, $records, $dry) : $this->undo($data, $creator, $dry);
         }
 
-        return $this->library($data, $creator, $records, $dry);
+        // indexing a work reads all its copies: done with each new copy, 1,825 Qur'ans under a work of 5,500 took 68
+        // minutes. A run stopped by an error still indexes the works it reached; one that is killed does not.
+        try {
+            return Work::withoutSyncingToSearch(fn () => isset($data['libraries'])
+                ? $this->libraries($data, $creator, $records, $dry) : $this->library($data, $creator, $records, $dry));
+        } finally {
+            foreach (array_chunk(array_keys($this->toIndex), 50) as $ids) {
+                Work::whereIn('id', $ids)->searchable();
+            }
+        }
     }
 
     /**
@@ -365,6 +374,7 @@ class ImportCatalogueCopiesCommand extends Command
                 // the copy, its record and its entries together, in a transaction of its own
                 DB::transaction(function () use ($copy, $data, $library, $key, $isNew, $online, $source, $volume, $creator, $records, &$made) {
                     $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
+                    $this->toIndex[$manuscript->work_id] = true;
                     // the record in the online catalogue's own words (Fihrist's or vHMML's LC romanization and English
                     // prose), kept beside the provenance for an English site and for search; the page shows its romanized title
                     $catalogue = $data['catalogue'];
@@ -566,7 +576,6 @@ class ImportCatalogueCopiesCommand extends Command
             'transliteration' => $work['transliteration'] ?? null,
         ], fn ($v) => $v !== null && $v !== ''));
         $records->linkTerms($model);
-        $model->searchable();
     }
 
     /**
