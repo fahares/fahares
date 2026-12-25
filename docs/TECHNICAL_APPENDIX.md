@@ -19951,5 +19951,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۸۳۰: نمایه‌سازی در `catalogs:import-copies` و `people:link-wikidata`
 - **نمایه‌سازی:** فرمان درون `Work::withoutSyncingToSearch` اجرا می‌شود و `ManuscriptCreator::recount` هم آن را رعایت می‌کند؛ اثرهای نسخه‌دارشده در `finally` با هم نمایه می‌شوند. اگر فرایند کشته شود (نه خطا)، نمایۀ آن اثرها کهنه می‌ماند. `--undo` مانند پیش است.
 - **`people:link-wikidata [--dry-run]`:** دادۀ `database/data/early_authors_wikidata.tsv` (slug، شناسه، نام). شخصی که شناسۀ دیگر دارد، شناسه‌ای که بر شخص دیگری است و شخصی که داور شناسه‌هایش را اصلاح کرده (`ProtectedColumns`) گزارش می‌شود و دست نمی‌خورد. هر نوشتن یک ردیف `audit_logs` با `corpus_fix` دارد.
+- **پروداکشن (۴ دی ۱۴۰۵):** ۸۹ شخص، بار دوم بی‌تغییر، `fahares:reviewed-drift` پاک. پشتیبان: `before_step14_830_prod_20261225.ndjson.gz` (شناسه‌های ۳۰۹ شخص، md5 `833187b020f1d6d7add60c2269339fc5`).
 - **سنجش شناسه‌ها:** هر ۱۹۱ شناسۀ مجموعه با نام عربی و سال مرگ ویکی‌داده سنجیده شد؛ همه انسان‌اند و نام‌ها می‌خواند.
 - **چاپ‌ها:** `../fahares-sources/islamicworks/works-map.tsv` (دست‌نویس، ۱۲۶ اثر) و `tools/editions.py`، برون‌داد `editions.tsv`. نقل در کتاب دیگر، فهرست‌ها (سزگین، ابن ندیم) و نشانی مقاله‌ها کنار گذاشته شده است.
