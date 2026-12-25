@@ -4,14 +4,45 @@ return [
     /*
      * Sources printed in more than one column, by source code: their page text (/sources/{code}/{volume}/page/{page}) is
      * set in as many columns, without following the print's own column break; a narrow screen has one, a middling one
-     * at most two (backlog item 129). Measured on the page images of every source with page text (step 14.623): the
-     * others are printed in one column, or have no images to tell (Monzavi, A'yan, Mushar…), and keep one.
+     * at most two (backlog item 129). A number is the whole source's. An array gives the source's own number in `all`
+     * (1 when left out) and, by volume number, the volume's number or its page ranges [from, to, columns] that differ:
+     * an index in two columns at the end of a book in one, a preface in one before entries in two.
+     *
+     * Counted on every page image of the sources with page text (steps 14.623 and 14.832,
+     * scripts/sources/page_columns.py), the edges seen by eye. A page of a source counted by column (Kashf, Sarkis,
+     * Mushar, Mosaffa) is one column of the print and stays one; tables and lists of a title and its number are not
+     * columns. Monzavi, hadith-mss and kalam-turath have no page images to tell.
      */
     'columns' => [
         'fankha' => 2,
         'dena' => 2,
         'kahhala' => 2,
         'zirikli' => 3,
+        'ayan' => 2,
+        'rieu' => 2,
+        'catalogue-af2952129bfd' => ['all' => 2, 20 => [[1, 8, 1]], 29 => [[919, 1046, 1]]], // Majlis
+        'fehrestname-iran' => ['all' => 2, 1 => [[3, 54, 1]]],
+        // indexes
+        'brockelmann' => [2 => [[512, 688, 2]]],
+        'brockelmann-suppl' => [3 => [[502, 1190, 2]]],
+        'storey' => [2 => [[341, 346, 2]]],
+        'dharia' => [26 => [[319, 406, 2]]],
+        'tabaqat' => [6 => [[195, 212, 2], [215, 222, 2]]],
+        'zaydiyya' => [3 => [[177, 272, 2]]],
+        'catalogue-8ebe2ad8f35a' => [1 => [[385, 410, 2]]], // Damghan
+        'catalogue-8d53a4d57b75' => [1 => [[465, 474, 2]]], // Sadeq Ashkevari
+        'catalogue-b6b3ae39f183' => [1 => [[443, 456, 2]]], // al-Mu'ayyad
+        'catalogue-b9897ff5222f' => [ // the National Library
+            11 => [[761, 817, 2]], 12 => [[564, 577, 2]], 15 => [[311, 335, 2]], 16 => [[469, 491, 2]],
+            17 => [[452, 483, 2]], 18 => [[383, 410, 2]], 19 => [[375, 410, 2]],
+        ],
+        // the articles and news of Turathuna set in two columns
+        'catalogue-cddd31891851' => [
+            7 => [[172, 218, 2], [386, 400, 2]], 9 => [[225, 239, 2]], 20 => [[106, 124, 2], [226, 238, 2]],
+            22 => [[128, 166, 2], [205, 230, 2]], 23 => [[125, 148, 2], [221, 238, 2]], 24 => [[127, 153, 2], [238, 254, 2]],
+            25 => [[103, 113, 2], [243, 254, 2]], 49 => [[231, 246, 2]], 50 => [[273, 313, 2], [457, 478, 2]],
+            52 => [[243, 262, 2]], 69 => [[403, 422, 2]],
+        ],
     ],
 
     /*

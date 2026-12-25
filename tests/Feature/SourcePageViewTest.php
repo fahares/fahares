@@ -341,6 +341,47 @@ class SourcePageViewTest extends TestCase
         }
     }
 
+    public function test_the_columns_of_a_page_are_its_volumes_or_page_ranges()
+    {
+        config(['catalogs.columns.ranged' => ['all' => 2, 1 => [[1, 4, 1], [90, 99, 3]], 2 => 1], 'catalogs.columns.indexed' => [1 => [[90, 99, 2]]]]);
+        $expected = ['ranged' => [1 => [4 => 1, 5 => 2, 90 => 3], 2 => [5 => 1], 3 => [5 => 2]], 'indexed' => [1 => [89 => 1, 90 => 2, 99 => 2], 2 => [90 => 1]]];
+        foreach ($expected as $code => $volumes) {
+            $source = Source::create(['code' => $code, 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 40, 'title' => $code]);
+            foreach ($volumes as $number => $pages) {
+                $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => $number]);
+                foreach ($pages as $page => $columns) {
+                    DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => $page, 'text' => 'متن نمونه.']);
+                    $this->assertSame($columns, \App\Support\PrintedPage::find($source, $volume, $page)->columns(), "{$code} {$number}/{$page}");
+                }
+            }
+        }
+    }
+
+    public function test_the_columns_of_a_book_in_latin_letters_start_on_the_left()
+    {
+        foreach (['rieu' => 'en', 'ayan' => 'ar'] as $code => $language) {
+            $source = Source::create(['code' => $code, 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 40, 'title' => $code, 'language' => $language]);
+            $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1]);
+            DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 5, 'text' => 'Foll. 399']);
+            $html = $this->get("/fa/sources/{$code}/1/page/5")->assertOk()->assertSee('book-sheet--columns', false)->getContent();
+            $this->assertSame($language === 'en' ? 1 : 0, preg_match('/<div class="book-sheet__body"[^>]* dir="ltr"/', $html));
+        }
+    }
+
+    public function test_every_column_setting_is_a_number_or_ranges_in_order()
+    {
+        foreach (config('catalogs.columns') as $code => $set) {
+            foreach (is_array($set) ? $set : ['all' => $set] as $volume => $value) {
+                $this->assertTrue($volume === 'all' ? is_int($value) : is_int($volume), $code);
+                $last = 0;
+                foreach (is_array($value) ? $value : [] as [$from, $to, $columns]) {
+                    $this->assertTrue($from > $last && $to >= $from && in_array($columns, [1, 2, 3], true), "{$code} {$volume}: {$from}");
+                    $last = $to;
+                }
+            }
+        }
+    }
+
     public function test_a_heading_shared_by_a_catalogues_copies_links_their_work_once()
     {
         // Masjid-e A'zam: «1- القرآن الکریم» heads the copies «ش 714…» and «ش 1392…»
