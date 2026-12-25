@@ -18,6 +18,8 @@ use App\Console\Commands\MatchCatalogEditionCommand as Format;
  * cited page alone: the copy whose series number it is (Fankha's «975/7» is the 7th treatise of no. 975, shelfmark
  * 3846), else the one copy in whose place it falls and whose printed number is missing, or out of order and a digit away. A
  * number a digit away but in order is left alone: it is as often another copy (vol. 5 prints 1035 where 1034 is cited).
+ *
+ * Vols. 1–4 are arranged by title with starred copies: StarredCopyCatalogueExtractor reads those.
  */
 class SerialShelfmarkCatalogueExtractor implements EntryTextExtractor
 {
@@ -36,12 +38,18 @@ class SerialShelfmarkCatalogueExtractor implements EntryTextExtractor
     /** @var array<string, array> the reading of each volume's pages */
     private static array $read = [];
 
+    /** @var array<string, bool> whether a volume's copies are starred lines under their works */
+    private static array $starred = [];
+
     public function extract(array $pages, string $shelfmark, int $page, array $hints = []): ?array
     {
         if (! $pages || ! preg_match('/(\d+)(?:\s*\/\s*(\d+))?/', Format::digits($shelfmark), $m)) {
             return null;
         }
         $key = md5(implode(',', array_keys($pages)) . '|' . array_sum(array_map('strlen', $pages)));
+        if (self::$starred[$key] ??= StarredCopyCatalogueExtractor::reads($pages)) {
+            return app(StarredCopyCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
+        }
         $read = self::$read[$key] ??= self::read($pages);
         $part = isset($m[2]) ? (int) $m[2] : null;
         $entry = null;

@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Sources\Extractors;
+
+use App\Console\Commands\MatchCatalogEditionCommand as Format;
+
+/**
+ * Catalogues arranged by title, whose copies stand under their work each on a starred line with its shelfmark,
+ * «* ۱۲۹۵) نسخ سدۀ دوازدهم، …»: the Malek library catalogue, vols 1–4 (backlog item 147). Its other volumes are read by
+ * SerialShelfmarkCatalogueExtractor, which hands these over, since both are one source with one extractor.
+ *
+ * The work's title, author and incipit are the entry text; the copy's line and the lines that go on from it are the copy
+ * text. The print leaves out the star of some copies, «۲۳۶۳) نسخ …», and the bracket of some, «* ۱۹۳۴ نسخ …».
+ *
+ * A copy stands on every page from its work's title to the last copy of the work, since Fankha cites either page.
+ */
+class StarredCopyCatalogueExtractor implements EntryTextExtractor
+{
+    /** A copy's line, with its star: «* ۱۲۹۵) …», «* ۸۶۲ : …», «* (۱۳۴۸ …», «* ۱۰۱۰/۲) …»; one with no number is a copy too. */
+    private const STARRED = '/^\*\s*(?:\(?\s*(\d{1,5})(?:\s*\/\s*(\d{1,3}))?(?!\d)|[^\s*])/u';
+
+    /** A copy's line whose star was left out. */
+    private const PLAIN = '/^(\d{1,5})\s*(?:\[؟\])?\s*\)\s*\D/u';
+
+    /** Words of a copy's description, which no title has: its leaves, lines, paper, binding, size. */
+    private const PHYSICAL = '/\d\s*گ(?!\p{L})|\d\s*س(?!\p{L})|کاغذ\s*(?:ترمه|فرنگی|فستقی|دولت)|جلد\s*(?:میشن|رویه|روغنی|ساغری|تیماج)|شنگرف|×/u';
+
+    /** What follows a title: its author, or how the text begins. */
+    private const AFTER_TITLE = '/^[(\[]?\s*(?:تالیف|از(?!\p{L})|اثر|ترجمه|ترجمۀ|ساختۀ|سرودۀ|نگارش|گردآورد|متن\s*از|بنام|چلبی|چند نسخه|اغاز|رساله)/u';
+
+    /** @var array<string, array> the reading of each volume's pages */
+    private static array $read = [];
+
+    /** Whether the volume is printed so: its starred copies outnumber the lines that are a number alone. */
+    public static function reads(array $pages): bool
+    {
+        $text = Format::digits(implode("\n", $pages));
+
+        return preg_match_all('/^\s*\*\s*\(?\s*\d/mu', $text) > preg_match_all('/^\s*\[?\d{1,4}\]?\s*(?:\[؟\])?\s*$/mu', $text);
+    }
+
+    public function extract(array $pages, string $shelfmark, int $page, array $hints = []): ?array
+    {
+        if (! $pages || ! preg_match('/(\d+)(?:\s*\/\s*(\d+))?/', Format::digits($shelfmark), $m)) {
+            return null;
+        }
+        $key = md5(implode(',', array_keys($pages)) . '|' . array_sum(array_map('strlen', $pages)));
+        $read = self::$read[$key] ??= self::read($pages);
+        $part = isset($m[2]) ? (int) $m[2] : null;
+        $lines = $read['lines'];
+        $found = null;
+        foreach ($read['works'] as $work) {
+            if ($work['page_start'] > $page || $work['page_last'] < $page) {
+                continue;
+            }
+            foreach ($work['copies'] as $copy) {
+                if ($copy['number'] !== (int) $m[1] || ($part !== null && $copy['part'] !== null && $copy['part'] !== $part)) {
+                    continue;
+                }
+                // a number printed twice near one place: the one on the page itself
+                if (! $found || ($lines[$found[1]['from']]['page'] !== $page && $lines[$copy['from']]['page'] === $page)) {
+                    $found = [$work, $copy];
+                }
+            }
+        }
+        if (! $found) {
+            return null;
+        }
+        [$work, $copy] = $found;
+        $at = $lines[$copy['from']]['page'];
+        $last = $lines[$copy['to'] - 1]['page'];
+
+        return [
+            'entry_text' => $work['copies'][0]['from'] > $work['from'] ? self::join($lines, range($work['from'], $work['copies'][0]['from'] - 1)) : null,
+            'copy_text' => self::join($lines, range($copy['from'], $copy['to'] - 1)),
+            'page_start' => $work['page_start'],
+            'page_end' => $last > $work['page_start'] ? $last : null,
+            'shelfmark_page' => $at,
+            'entry_number' => null,
+        ];
+    }
+
+    /**
+     * The volume's lines (without footnotes) and its works in order: each with its first line, its pages, and its
+     * copies, a copy with its number (null where not printed), its first line and the line after its last.
+     *
+     * @return array{lines: list<array{page: int, text: string}>, works: list<array>}
+     */
+    public static function read(array $pages): array
+    {
+        $lines = [];
+        foreach ($pages as $page => $text) {
+            foreach (preg_split('/\R/u', (string) $text) as $line) {
+                if (trim($line) === '---') {
+                    break;
+                }
+                if (trim($line) !== '') {
+                    $lines[] = ['page' => (int) $page, 'text' => trim($line)];
+                }
+            }
+        }
+        $plain = array_map(fn ($line) => Format::digits($line['text']), $lines);
+        $works = [];
+        $from = 0;
+        $copies = [];
+        $close = function (int $end) use (&$works, &$from, &$copies, $lines) {
+            if ($copies) {
+                $copies[array_key_last($copies)]['to'] = $end;
+                $works[] = ['from' => $from, 'copies' => $copies, 'page_start' => $lines[$from]['page'], 'page_last' => $lines[$end - 1]['page']];
+            }
+            $from = $end;
+            $copies = [];
+        };
+        foreach ($plain as $i => $text) {
+            if ($head = self::copyHead($text, $plain[$i - 1] ?? '')) {
+                if ($copies) {
+                    $copies[array_key_last($copies)]['to'] = $i;
+                }
+                $copies[] = $head + ['from' => $i, 'to' => $i + 1];
+            } elseif ($copies && self::isTitle($text, $plain[$i - 1], $plain[$i + 1] ?? '')) {
+                $close($i);
+            }
+            // the letter a chapter begins with, «ب», or the part's heading, is no part of its first work
+            if (! $copies && $from === $i && preg_match('/^(?:\p{L}|الف|نسخه.{0,2}های خطی|ترکی)$/u', $text)) {
+                $from = $i + 1;
+            }
+        }
+        $close(count($lines));
+
+        return ['lines' => $lines, 'works' => $works];
+    }
+
+    /** The number (and part) of the copy a line begins, null when it begins none. */
+    private static function copyHead(string $text, string $before): ?array
+    {
+        if (preg_match(self::STARRED, $text, $m)) {
+            return ['number' => isset($m[1]) ? (int) $m[1] : null, 'part' => isset($m[2]) ? (int) $m[2] : null];
+        }
+        // «(درگذشتۀ / ۹۱۱) …» closes a bracket of the line before
+        if (preg_match(self::PLAIN, $text, $m) && (mb_strrpos($before, '(') ?: 0) <= (mb_strrpos($before, ')') ?: 0)) {
+            return ['number' => (int) $m[1], 'part' => null];
+        }
+
+        return null;
+    }
+
+    /** Whether a line after a copy is the next work's title, not the copy's description going on. */
+    private static function isTitle(string $text, string $before, string $next): bool
+    {
+        // «الدعاء (کتاب -) در این کتابخانه چندین …»: a title turned round, whatever goes on after it
+        if (preg_match('/^[^(]{2,40}\((?:کتاب|رساله)\s*[-–ـ]\s*\)/u', $text)) {
+            return true;
+        }
+        // a verse, an incipit before its «انجام», or what a line ending in a colon announces, «آغاز :»
+        if (preg_match('/^انجام/u', $next) || preg_match('/\S {3,}\S/u', $text) || preg_match('/:$/u', $before)) {
+            return false;
+        }
+        if (preg_match('/^(?:اغاز|انجام|نخستین|اخرین|(?:باب|فصل)[\s(]|[\d«×*])/u', $text) || preg_match(self::PHYSICAL, $text)
+            || (preg_match(self::PHYSICAL, $next) && ! self::copyHead($next, $text))) {
+            return false;
+        }
+        // the end of a quotation begun on a line before
+        if (str_ends_with($text, '»') && ! str_contains($text, '«')) {
+            return false;
+        }
+        $sentence = (bool) preg_match('/(?:^|[\s\x{200C}])است(?!\p{L})|^قسمتی/u', $text);
+        $followed = (bool) preg_match(self::AFTER_TITLE, $next);
+        // an incipit's next line is a title only with its author after it
+        if (! $followed && preg_match('/^اغاز/u', $before)) {
+            return false;
+        }
+        $length = mb_strlen($text);
+        if (preg_match('/[.،؛:]$/u', $text)) {
+            return ! $sentence && $length <= 60 && (str_ends_with($text, ':') || ($followed && ! preg_match('/^اغاز/u', $next)));
+        }
+
+        return $length <= ($followed ? 200 : 110);
+    }
+
+    /** The lines, a paragraph each. */
+    private static function join(array $lines, array $ids): ?string
+    {
+        $text = implode("\n", array_map(fn ($i) => $lines[$i]['text'], $ids));
+
+        return $text === '' ? null : $text;
+    }
+}

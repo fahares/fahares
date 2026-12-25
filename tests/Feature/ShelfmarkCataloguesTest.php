@@ -45,6 +45,56 @@ class ShelfmarkCataloguesTest extends TestCase
         95 => "۹۷۸\nشکستۀ خوش سدۀ ۱۳ ، ۱۳۲ گ.\n۱- دیوان نورعلیشاه\n۹۷۹\n۳۸۷۲ نسخ سدۀ ۱۰ .\n۹۸۰\n۳۸۸۹ نسخ ابوالقاسم شریف .\n۱- مرآت الحق\n۹۸۱\n۳۸۸۲ نسخ سدۀ ۱۴ .\n۹۸۲\n۳۸۹۵ نسخ سدۀ ۱۱ .",
     ];
 
+    /** Pages of Malek vol. 1, shortened: works by title, their copies starred lines, some without star or bracket. */
+    private const MALEK_STARRED = [
+        12 => "ب\nاثبات الواجب\nتألیف دوانی (دانشگاه ۳: ۱۵۵)\nآغاز : بسمله ...،\n* ۷۱۵) نسخ سدۀ ۱۱، ۴۱گ ۱۷س، ۱۲/۷×۲۱/۲، کاغذ ترمه .\n"
+            . "آغاز (افتاده) : القسم الثانی ... .\n۲۳۶۳) نسخ از روی خط شارح ، ۳۰۱ گ .",
+        13 => "* ۱۹۳۴ نسخ شوال ۱۰۹۶ ، در نسخه‌ای آمده (درگذشتۀ\n۹۱۱) در هشت باب .\n۱۲۸گ ۱۲س، کاغذ چوبی .\nاثولوجیا\nمتن از ارسطو است .\n* ۱۲۹۵) نسخ سدۀ دوازدهم .\n---\n۱- نام او چنین آمده است .",
+        14 => "* نسخ سدۀ ۱۲ ، ۱۶۶گ .\nالاجازة (رسالة فی -) :\nتألیف علامه\n* ۱۰۱۰/۲) نسخ ۱۰۸۰ .\nادعیة الاسبوع\n* ۷۱۵) نسخ محمد شفیع .",
+    ];
+
+    private function starred(string $shelfmark, int $page): ?array
+    {
+        return (new SerialShelfmarkCatalogueExtractor)->extract(self::MALEK_STARRED, $shelfmark, $page);
+    }
+
+    public function test_a_starred_copy_is_read_under_its_work_s_title()
+    {
+        $found = $this->starred('715', 12);
+        $this->assertSame("اثبات الواجب\nتألیف دوانی (دانشگاه ۳: ۱۵۵)\nآغاز : بسمله ...،", $found['entry_text']);
+        $this->assertSame("* ۷۱۵) نسخ سدۀ ۱۱، ۴۱گ ۱۷س، ۱۲/۷×۲۱/۲، کاغذ ترمه .\nآغاز (افتاده) : القسم الثانی ... .", $found['copy_text']);
+        $this->assertSame([12, null, 12, null], [$found['page_start'], $found['page_end'], $found['shelfmark_page'], $found['entry_number']]);
+        // the same number under another work, on its own page
+        $this->assertSame('ادعیة الاسبوع', $this->starred('715', 14)['entry_text']);
+        $this->assertNull($this->starred('1295', 12));
+    }
+
+    public function test_a_copy_printed_without_its_star_or_its_bracket_is_a_copy()
+    {
+        $this->assertSame('۲۳۶۳) نسخ از روی خط شارح ، ۳۰۱ گ .', $this->starred('2363', 12)['copy_text']);
+        // cited by the page of its work's title; «۹۱۱)» closes a bracket and is no copy, and the leaves go on with it
+        $found = $this->starred('1934', 12);
+        $this->assertStringEndsWith("(درگذشتۀ\n۹۱۱) در هشت باب .\n۱۲۸گ ۱۲س، کاغذ چوبی .", $found['copy_text']);
+        $this->assertSame([12, 13, 13], [$found['page_start'], $found['page_end'], $found['shelfmark_page']]);
+        $this->assertNull($this->starred('911', 13));
+    }
+
+    public function test_a_starred_work_ends_at_the_next_title()
+    {
+        // the footnote is no part of the copy, and the copy with no number is not its going on
+        $found = $this->starred('1295', 13);
+        $this->assertSame(["اثولوجیا\nمتن از ارسطو است .", '* ۱۲۹۵) نسخ سدۀ دوازدهم .'], [$found['entry_text'], $found['copy_text']]);
+        $this->assertSame("الاجازة (رسالة فی -) :\nتألیف علامه", $this->starred('1010/2', 14)['entry_text']);
+        $this->assertNull($this->starred('1010/3', 14));
+        // a verse of a copy's incipit is no title, and a title turned round is one, whatever goes on after it
+        $pages = [216 => "دیوان\nاز نوایی\n* ۴۸۰۰) نستعلیق .\nآغاز :\nاشرقت من عکس شمس الکاس\nیارعکسین می‌داکور\nانجام :\nدم خیر    ورخیر\n* ۵۴) نسخ .\n"
+            . "الدعاء (کتاب -) در این کتابخانه چندین نسخه است که شناسانده میشود:\n* ۵۷) دارای سورۀ یس .\n* ۶۳) دارای دعا ."];
+        $read = fn (string $shelfmark) => (new SerialShelfmarkCatalogueExtractor)->extract($pages, $shelfmark, 216);
+        $this->assertStringEndsWith('ورخیر', $read('4800')['copy_text']);
+        $this->assertSame("دیوان\nاز نوایی", $read('54')['entry_text']);
+        $this->assertStringStartsWith('الدعاء (کتاب -)', $read('63')['entry_text']);
+    }
+
     private function malek(string $shelfmark, int $page): ?array
     {
         return (new SerialShelfmarkCatalogueExtractor)->extract(self::MALEK, $shelfmark, $page);
