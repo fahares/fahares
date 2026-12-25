@@ -110,7 +110,9 @@ final class CatalogueFill
                 if (! $hedge) {
                     $name = $said;
                 }
-                $draft = ScribeRecord::draft(Attestation::STANCE_ASSERTS, name: $name, wording: $raw,
+                // «گویا به خط مولف», «احتمالاً مولف»: the author, with the catalogue's doubt; the wording is the role's words, as
+                // without the doubt, and the word of doubt is kept beside it (step 14.828)
+                $draft = $hedge && self::role((string) $name) !== null ? self::byRole((string) $name, $author, $hedge) : ScribeRecord::draft(Attestation::STANCE_ASSERTS, name: $name, wording: $raw,
                     certainty: $hedge ? \App\Support\Certainty::of($hedge) : null, hedge: $hedge ?: null);
             }
         } elseif ($line->has('bika')) {
@@ -121,10 +123,11 @@ final class CatalogueFill
     }
 
     /** The scribe named by a role in the work: its author is the person (the user's decision), another role stays a word. */
-    private static function byRole(string $word, ?int $author): array
+    private static function byRole(string $word, ?int $author, ?string $hedge = null): array
     {
         $role = self::role($word) ?? 'author';
-        $draft = ScribeRecord::draft(Attestation::STANCE_ASSERTS, name: $word, person: $role === 'author' ? $author : null, wording: $word);
+        $draft = ScribeRecord::draft(Attestation::STANCE_ASSERTS, name: $word, person: $role === 'author' ? $author : null, wording: $word,
+            certainty: $hedge ? \App\Support\Certainty::of($hedge) : null, hedge: $hedge ?: null);
         $draft['named_as'] = $role;
 
         return $draft;

@@ -589,4 +589,36 @@ class ImportCatalogueCopiesTest extends TestCase
 
         $this->followingRedirects()->get(route('manuscripts.show', $two->id))->assertOk()->assertSee('قطع')->assertSee('رحلی کوچک')->assertDontSee('اندازه (سانتی‌متر)');
     }
+
+    /** Indexing a work reads all its copies, so a work that gets many copies is indexed once, after the last (step 14.830). */
+    public function test_a_work_is_indexed_once_at_the_end()
+    {
+        $data = json_decode(File::get($this->file), true);
+        foreach (['901', '902', '903'] as $shelfmark) {
+            $data['copies'][] = ['shelfmark' => $shelfmark] + $data['copies'][0];
+        }
+        File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
+        $engine = new class extends \Laravel\Scout\Engines\NullEngine
+        {
+            public array $works = [];
+
+            public function update($models)
+            {
+                foreach ($models as $model) {
+                    if ($model instanceof Work) {
+                        $this->works[] = [$model->id, $model->manuscripts_count];
+                    }
+                }
+            }
+        };
+        app(\Laravel\Scout\EngineManager::class)->extend('icc-spy', fn () => $engine);
+        config(['scout.driver' => 'icc-spy']);
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+
+        $this->assertSame([[$this->riaz->id, 4]], array_values(array_filter($engine->works, fn ($w) => $w[0] === $this->riaz->id)));
+        // the two new works of the file, each with its copy; making a work with its subjects indexes nothing else
+        $this->assertCount(3, array_unique(array_column($engine->works, 0)));
+        $this->assertFalse(\Laravel\Scout\ModelObserver::syncingDisabledFor(Work::class));
+    }
 }

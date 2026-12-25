@@ -246,6 +246,37 @@ class ShelfmarkCataloguesTest extends TestCase
             ->assertSee('<a href="' . route('manuscripts.show', $alone->citable) . '" class="book-sheet__mark book-sheet__mark--manuscript"', false);
     }
 
+    public function test_a_copy_cited_on_a_wrong_page_is_found_by_its_number_and_title()
+    {
+        $library = Library::create(['name' => 'ملک', 'city' => 'تهران', 'slug' => 'malek-' . uniqid()]);
+        $source = Source::create(['code' => 'catalogue-' . uniqid(), 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست ملک',
+            'library_id' => $library->id, 'extractor' => 'serial_shelfmarks']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => 'malek-test', 'page_first' => 1, 'page_last' => 623]);
+        foreach (self::MALEK_STARRED + [434 => "کشف الالتباس عن موجزابی العباس\nتألیف صیمری\n* ۱۲۲۴) نسخ سدۀ۱۱ ."] as $page => $text) {
+            DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => $page, 'text' => $text]);
+        }
+        $cite = function (string $shelfmark, string $title) use ($library, $source, $volume) {
+            $work = Work::create(['primary_title' => $title, 'clean_title' => $title, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+            $copy = Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'shelfmark' => $shelfmark]);
+
+            return SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id,
+                'volume_number' => 1, 'page_start' => 343, 'citation_text' => '[ف: 1-343]', 'origin' => 'fankha_citation', 'text_status' => SourceEntry::TEXT_NONE]);
+        };
+        $wrong = $cite('1224', 'كشف الالتباس عن موجز ابى العباس');
+        $other = $cite('1295', 'نهج البلاغة'); // the number is there, under another title
+        $twice = $cite('715', 'اثبات الواجب'); // the number stands at two places
+
+        $this->artisan('sources:take-texts', ['source' => $source->code])->assertSuccessful();
+        $this->assertSame(SourceEntry::TEXT_NONE, $wrong->fresh()->text_status);
+
+        $this->artisan('sources:take-texts', ['source' => $source->code, '--by-title' => true])->assertSuccessful();
+        $wrong->refresh();
+        $this->assertSame([SourceEntry::TEXT_AUTO, 434, '[ف: 1-343]'], [$wrong->text_status, $wrong->page_start, $wrong->citation_text]);
+        $this->assertSame([SourceEntry::TEXT_NONE, SourceEntry::TEXT_NONE], [$other->fresh()->text_status, $twice->fresh()->text_status]);
+        $log = AuditLog::where('auditable_type', SourceEntry::class)->where('auditable_id', $wrong->id)->latest('id')->firstOrFail();
+        $this->assertSame(343, $log->old_values['page_start']);
+    }
+
     public function test_a_misprinted_shelfmark_is_corrected_or_claimed_from_the_print()
     {
         $library = Library::create(['name' => 'مروی', 'city' => 'تهران', 'slug' => 'marvi-' . uniqid()]);

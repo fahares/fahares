@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Console\Commands\MatchCatalogEditionCommand as Format;
 use App\Models\AuditLog;
 use App\Models\Manuscript;
 use App\Models\Source;
@@ -22,13 +23,16 @@ use Illuminate\Console\Command;
  * 140) is read in the volume whose pages hold it, or, when its last digits fell off («[ف: 4-188]» for p. 1884), at the
  * pages of its own volume that begin with it; an entry with no page is sought through its whole volume. Such a move
  * is taken only when one place alone shows the copy's own numbers. A text already taken, or written by hand, is never touched, so a second
- * run finds nothing to do. Each change is an «update» in the audit log, so it rolls back like any other.
+ * run finds nothing to do. With --by-title, a copy not found near its page is sought through its whole volume (step
+ * 14.829: Fankha's «[ف: 1-343]» for a copy printed on p. 434), and taken where its number stands once in the volume,
+ * under a heading with at least half of its work's title. Each change is an «update» in the audit log, so it rolls back like any other.
  */
 class TakeSourceTextsCommand extends Command
 {
     protected $signature = 'sources:take-texts
         {source : The source, by id or code}
         {--extractor= : Set the source\'s printed format first}
+        {--by-title : Seek a copy not found near its page through its whole volume, by its number and its work\'s title}
         {--dry-run : Report what would change without saving}
         {--show=15 : How many copies not found to list}';
 
@@ -66,7 +70,7 @@ class TakeSourceTextsCommand extends Command
         // a batch at a time: a large catalogue's copies (the Majlis catalogue's 40,000) at once outgrow PHP's memory
         foreach ($ids->chunk(1000) as $batch) {
             $order = $batch->flip();
-            $entries = SourceEntry::with(['sourceVolume', 'citable'])->whereIn('id', $batch->all())->get()->sortBy(fn ($e) => $order[$e->id]);
+            $entries = SourceEntry::with(['sourceVolume', 'citable.work'])->whereIn('id', $batch->all())->get()->sortBy(fn ($e) => $order[$e->id]);
             foreach ($entries as $entry) {
                 $entry->setRelation('source', $source);
                 // Fankha cites a one-volume catalogue «[ف: 62]», a page with no volume, which the import left without a page
@@ -83,7 +87,7 @@ class TakeSourceTextsCommand extends Command
                     continue;
                 }
                 $found = $entry->page_start ? TextRefresh::find($entry, null, null) : null;
-                if (! $found && ($place = $this->relocate($entry, $source))) {
+                if (! $found && ($place = $this->relocate($entry, $source) ?? ($this->option('by-title') ? $this->byTitle($entry) : null))) {
                     [$volume, $found] = $place;
                     $moved = $entry->only(['source_volume_id', 'volume_number', 'page_start']);
                     $entry->forceFill(['source_volume_id' => $volume->id, 'volume_number' => $volume->volume_number])->setRelation('sourceVolume', $volume);
@@ -142,6 +146,41 @@ class TakeSourceTextsCommand extends Command
         $dry && $this->warn('Dry run: nothing is saved.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The one place in the entry's own volume that shows its copy's number, if the text there has at least half the
+     * words of the work's title; null when the number stands at two places, or only a misprint of it was read.
+     *
+     * @return array{0: SourceVolume, 1: array}|null
+     */
+    private function byTitle(SourceEntry $entry): ?array
+    {
+        $title = ClaimShelfmarksCommand::words((string) $entry->citable?->work?->primary_title);
+        if (! $title || ! preg_match('/\d+/', Format::digits((string) $entry->citable->shelfmark), $number)) {
+            return null;
+        }
+        $places = [];
+        foreach (array_keys(Extractors::pages($entry->source_volume_id)) as $page) {
+            $found = Extractors::extract($entry, $page, null, true);
+            $head = $found ? Format::digits(strtok((string) $found['copy_text'], "\n") . "\n" . strtok((string) $found['entry_text'], "\n")) : '';
+            if ($found && preg_match('/(?<!\d)' . $number[0] . '(?!\d)/', $head)) {
+                $places[$found['shelfmark_page'] . '|' . $found['entry_number']] = $found;
+            }
+        }
+        $found = reset($places);
+        if (count($places) !== 1) {
+            return null;
+        }
+        // the print runs words together, «قواعدالاحکام»: a longer word counts inside another too
+        $words = ClaimShelfmarksCommand::words($found['entry_text'] . ' ' . $found['copy_text']);
+        $all = implode(' ', $words);
+        $seen = array_filter($title, fn ($word) => in_array($word, $words, true) || (mb_strlen($word) >= 4 && str_contains($all, $word)));
+        if (count($seen) / count($title) < 0.5) {
+            return null;
+        }
+
+        return [$entry->sourceVolume, $found];
     }
 
     /**
