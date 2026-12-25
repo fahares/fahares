@@ -262,6 +262,37 @@ class ShelfmarkCataloguesTest extends TestCase
         $this->assertSame('* ۶۳۸۹) نسخ ۱۳۱۵', $found['copy_text']);
     }
 
+    public function test_a_title_is_known_by_the_author_on_its_next_line()
+    {
+        $pages = [
+            696 => "ـ گ ـ\nگلشن توحید\nاز شاهدی (ذریعه ۱۸: ۲۲۷)\n* ۵۵۳۲) نستعلیق سدۀ ۱۱، ۴۰ گ\nانجام\nخود نوشته است ختم کردش آن زمان\nنهصدو چهل سال بد تاریخ آن\nگلشن حکمت\nاز محمد معالی مدنی در پزشکی و ستاره شناسی و صناعات مبتنی بر احکام و عقاید\n* ۴۵۱۹) نسخ سدۀ ۱۳",
+            849 => "هشت بهشت\nاز امیرخسرو\n* ۴۸۰۶) نستعلیق سدۀ ۱۳، ۱۸۲ گ ۲۰ س، ۱۸×۲۹، جلد میشن سیاه لایی.\nهفت اقلیم\nازامین احمد رازی (تاشکند ۸: ۷۸۹، ایوانف ۲: ۴۶۹ س ۷۰۶)\n* ۴۳۱۳) نستعلیق ۱۰۳۰\nدراین نسخه «فصل سوم» است با عنوان باب\nدارای:\n۱- دیباچه\nآغاز وانجام(تذکره)\nتألیف خواجه نصیر\n* ۲۵۵۳) نسخ ۱۲۹۹",
+        ];
+        $read = StarredCopyCatalogueExtractor::read($pages);
+        $works = array_map(fn ($w) => [$read['lines'][$w['from']]['text'], array_column($w['copies'], 'number')], $read['works']);
+        $this->assertSame([['گلشن توحید', [5532]], ['گلشن حکمت', [4519]], ['هشت بهشت', [4806]], ['هفت اقلیم', [4313]], ['آغاز وانجام(تذکره)', [2553]]], $works);
+    }
+
+    public function test_a_treatise_of_a_collected_volume_is_read_alone()
+    {
+        $pages = [
+            669 => "کلیات نعمةالله ولی کرمانی\nاز شاه نعمةالله (ذریعه ۹: ۱۲۱۵)\n* ۴۱۸۴) نستعلیق سدۀ ۱۱، ۳۱۰گ ۱۷س\n۱ ـ شرح فصوص (۲ر ـ ۲۹ر)\n۲ ـ مناسك حج (۲۹ر ـ ۳۳ر)",
+            670 => "۳ ـ اصطلاحات (۳۳ر ـ ۹۷ر) در یك باب:\n۱ ـ دیباچه\n۵ ـ دایره (۱۱۳پ ـ ۱۲۳پ)\n۶ ـ خلوت (۱۳۰ر)\n* ۴۲۶۲) نسخ سدۀ ۱۲",
+        ];
+        $extractor = new StarredCopyCatalogueExtractor;
+
+        $found = $extractor->extract($pages, '4184/2', 669);
+        $this->assertSame("* ۴۱۸۴) نستعلیق سدۀ ۱۱، ۳۱۰گ ۱۷س\n۲ ـ مناسك حج (۲۹ر ـ ۳۳ر)", $found['copy_text']);
+        $found = $extractor->extract($pages, '4184/6', 670);
+        $this->assertSame("* ۴۱۸۴) نستعلیق سدۀ ۱۱، ۳۱۰گ ۱۷س\n۶ ـ خلوت (۱۳۰ر)", $found['copy_text']);
+        $this->assertSame([669, 670, 670], [$found['page_start'], $found['page_end'], $found['shelfmark_page']]);
+        // the fourth is missing from the print, so the third may hold it: the whole list is given for either
+        $whole = $extractor->extract($pages, '4184', 669)['copy_text'];
+        $this->assertStringContainsString('۱ ـ دیباچه', $whole);
+        $this->assertSame($whole, $extractor->extract($pages, '4184/3', 670)['copy_text']);
+        $this->assertSame($whole, $extractor->extract($pages, '4184/4', 670)['copy_text']);
+    }
+
     public function test_a_copy_cited_on_a_wrong_page_is_found_by_its_number_and_title()
     {
         $library = Library::create(['name' => 'ملک', 'city' => 'تهران', 'slug' => 'malek-' . uniqid()]);

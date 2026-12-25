@@ -29,13 +29,13 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
     private const AFTER_TITLE = '/^[(\[]?\s*(?:تالیف|از(?!\p{L})|اثر|ترجمه|ترجمۀ|ساختۀ|سرودۀ|نگارش|گردآورد|متن\s*از|بنام|چلبی|چند نسخه|اغاز|رساله)/u';
 
     /** A line that only announces a quotation, which stands on the lines after it: «آغاز :», «انجام (افتاده) :», «در آن آمده :». */
-    private const ANNOUNCES = '/^(?:اغا[زر]|انجام)(?=[\s(:]).{0,30}$|:$/u';
+    private const ANNOUNCES = '/^(?:اغا[زر]|انجام)(?:[\s(:].{0,30})?$|:$/u';
 
-    /** The letter a chapter begins with. */
-    private const LETTER = '/^(?:\p{L}|الف)$/u';
+    /** The letter a chapter begins with, «ب» or «ـ ر ـ». */
+    private const LETTER = '/^[ـ\s]*(?:\p{L}|الف)[ـ\s]*$/u';
 
     /** How the description of a collection of verse goes on: «غزلیات است به ترتیب تهجی», «دارای شعرهای عربی سپس …». */
-    private const GOES_ON = '/^(?:دارای|نخست|سپس|انگاه|با\s*دیباچه|از\s*دیباچه|گزیده|در\s*مثنوی|بدینگونه)|^(?:هفت|غزل|قصاید|قصیده|مثنوی).*(?:\s|\x{200C})(?:است|هاست)(?!\p{L})/u';
+    private const GOES_ON = '/^(?:دارای|نخست|سپس|انگاه|با\s*دیباچه|در\s*این\s*نسخه|از\s*دیباچه|گزیده|در\s*مثنوی|بدینگونه)|(?<!\p{L})دارای\s*:$|^(?:هفت|غزل|قصاید|قصیده|مثنوی).*(?:\s|\x{200C})(?:است|هاست)(?!\p{L})/u';
 
     /** @var array<string, array> the reading of each volume's pages */
     private static array $read = [];
@@ -76,12 +76,18 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
             return null;
         }
         [$work, $copy] = $found;
+        $text = range($copy['from'], $copy['to'] - 1);
         $at = $lines[$copy['from']]['page'];
         $last = $lines[$copy['to'] - 1]['page'];
+        if ($part !== null && $copy['part'] === null && ($item = self::item($lines, $copy, $part))) {
+            $text = [...range($copy['from'], $item['first'] - 1), ...range($item['from'], $item['to'] - 1)];
+            $at = $lines[$item['from']]['page'];
+            $last = $lines[$item['to'] - 1]['page'];
+        }
 
         return [
             'entry_text' => $work['copies'][0]['from'] > $work['from'] ? self::join($lines, range($work['from'], $work['copies'][0]['from'] - 1)) : null,
-            'copy_text' => self::join($lines, range($copy['from'], $copy['to'] - 1)),
+            'copy_text' => self::join($lines, $text),
             'page_start' => $work['page_start'],
             'page_end' => $last > $work['page_start'] ? $last : null,
             'shelfmark_page' => $at,
@@ -142,13 +148,37 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
                 continue;
             }
             // the letter a chapter begins with, «ب», or the part's heading, is no part of its first work
-            if (! $copies && $from === $i && preg_match('/^(?:\p{L}|الف|نسخه.{0,2}های خطی|ترکی)$/u', $text)) {
+            if (! $copies && $from === $i && preg_match('/^(?:[ـ\s]*\p{L}[ـ\s]*|الف|نسخه.{0,2}های خطی|ترکی)$/u', $text)) {
                 $from = $i + 1;
             }
         }
         $close(count($lines));
 
         return ['lines' => $lines, 'works' => $works];
+    }
+
+    /**
+     * A treatise of a collected volume, whose works are told one by one under its copy, «۳ ـ اصطلاحات صوفیان (۳۳ر ـ ۹۷ر)
+     * …»: its first line and the line after its last, with the first line of the list. Null where the list lacks it.
+     *
+     * @return array{first: int, from: int, to: int}|null
+     */
+    private static function item(array $lines, array $copy, int $part): ?array
+    {
+        $items = [];
+        $last = 0;
+        for ($i = $copy['from'] + 1; $i < $copy['to']; $i++) {
+            // a number out of order belongs to a list inside a treatise; one may be missing or misprinted
+            if (preg_match('/^(\d{1,3})\s*[-–ـ](?!\s*\d)/u', Format::digits($lines[$i]['text']), $m) && $m[1] > $last && $m[1] <= $last + 2) {
+                $items[$last = (int) $m[1]] = $i;
+            }
+        }
+        // where the next number is missing, its treatise stands unseen in this one's text: the whole list is given then
+        if (count($items) < 2 || ! isset($items[$part]) || ($part < $last && ! isset($items[$part + 1]))) {
+            return null;
+        }
+
+        return ['first' => reset($items), 'from' => $items[$part], 'to' => $items[$part + 1] ?? $copy['to']];
     }
 
     /** The number (and part) of the copy a line begins, null when it begins none. */
@@ -186,13 +216,13 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
         if (preg_match(self::LETTER, $text)) {
             return true;
         }
-        if (preg_match(self::GOES_ON, $text) || preg_match('/^[(.\s]*(?:اغاز|\.)/u', $text) || ! preg_match('/\p{L}{2}/u', $text)) {
+        if (preg_match(self::GOES_ON, $text) || preg_match('/^[(.\s]*(?:اغاز(?! و ?انجام ?\()|\.)/u', $text) || ! preg_match('/\p{L}{2}/u', $text)) {
             return false;
         }
         // a verse of the quotation, not the title after it: that one has its author on the next line, or is a poet's divan,
         // or ends in a colon
-        if ($quoted && ! str_ends_with($text, ':') && ! preg_match('/^(?:دیوان|کلیات)(?!\p{L})/u', $text) && (mb_strlen($text) > 80
-            || ! preg_match(self::AFTER_TITLE, $next) || preg_match('/^(?:اغاز|از [^(.،\d]+$)/u', $next))) {
+        if ($quoted && ! str_ends_with($text, ':') && ! preg_match('/^(?:دیوان(?!\p{L})|کلیات(?!\p{L})|شرح\s|مثنوی$)/u', $text) && (mb_strlen($text) > 80
+            || ! preg_match(self::AFTER_TITLE, $next) && ! preg_match('/^از\p{L}/u', $next) || preg_match('/^(?:اغاز|از[^(.،\d]{0,50}$)/u', $next))) {
             return false;
         }
         // «الدعاء (کتاب -) در این کتابخانه چندین …»: a title turned round, whatever goes on after it
@@ -203,8 +233,10 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
         if (preg_match('/^انجام/u', $next) || preg_match('/\S {3,}\S/u', $text) || preg_match('/:$/u', $before)) {
             return false;
         }
-        if (preg_match('/^(?:اغاز|انجام|نخستین|اخرین|(?:باب|فصل)[\s(]|[\d«×*])/u', $text) || preg_match(self::PHYSICAL, $text)
-            || (preg_match(self::PHYSICAL, $next) && ! self::copyHead($next, $text))) {
+        // «هفت اقلیم» and «از امین احمد رازی …»: the author's long line may name another copy's leaves or a page «س ۷۰۶»
+        $author = mb_strlen($text) <= 60 && ! preg_match('/[.،]$/u', $text) && preg_match('/^(?:تالیف|از(?!\s*(?:ان|روی|اغاز)(?!\p{L})))/u', $next);
+        if (preg_match('/^(?:اغاز(?! و ?انجام ?\()|انجام|نخستین|اخرین|(?:باب|فصل)[\s(]|[\d«×*])/u', $text) || preg_match(self::PHYSICAL, $text)
+            || (! $author && preg_match(self::PHYSICAL, $next) && ! self::copyHead($next, $text))) {
             return false;
         }
         // the end of a quotation begun on a line before
@@ -212,7 +244,7 @@ class StarredCopyCatalogueExtractor implements EntryTextExtractor
             return false;
         }
         $sentence = (bool) preg_match('/(?:^|[\s\x{200C}])است(?!\p{L})|^قسمتی/u', $text);
-        $followed = (bool) preg_match(self::AFTER_TITLE, $next);
+        $followed = $author || preg_match(self::AFTER_TITLE, $next);
         // an incipit's next line is a title only with its author after it
         if (! $followed && preg_match('/^اغاز/u', $before)) {
             return false;
