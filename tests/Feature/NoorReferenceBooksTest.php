@@ -8,6 +8,7 @@ use App\Models\SourceItem;
 use App\Models\SourceVolume;
 use App\Models\Work;
 use App\Support\BibliographyLinks;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
@@ -88,6 +89,50 @@ class NoorReferenceBooksTest extends TestCase
 
         $this->artisan('sources:backfill', ['--only' => ['registry'], '--code' => ['no-such-book']])->assertFailed();
         $this->artisan('sources:backfill', ['--code' => $books])->assertFailed();
+    }
+
+    public function test_the_readers_write_their_marks_with_their_signs()
+    {
+        // noor_reference_books.py had lost them, and its texts held the bare kinds (step 14.835)
+        foreach (['aqabozorg', 'istanbul', 'monzavi', 'reference_books'] as $reader) {
+            $this->assertSame(1, preg_match("/^OPEN, SEP, CLOSE = '(.*)', '(.*)', '(.*)'$/mu", file_get_contents(base_path("scripts/sources/noor_{$reader}.py")), $m));
+            $signs = array_map(fn ($s) => json_decode('"' . $s . '"'), array_slice($m, 1));
+            $this->assertSame(["\u{E020}", "\u{E021}", "\u{E022}"], $signs, $reader);
+        }
+    }
+
+    public function test_the_marks_written_without_their_signs_are_put_back_in_the_page_texts()
+    {
+        [$o, $s, $c] = ["\u{E020}", "\u{E021}", "\u{E022}"];
+        $pages = [
+            // a verse ends with its vowels, before the stop; a hadith's end is not known and its word goes
+            "لقوله تعالى: ayah 49:10إِنَّمَا اَلْمُؤْمِنُونَ إِخْوَةٌ و\nhadithقوله ص: المؤمن أخو المؤمن." => "لقوله تعالى: {$o}ayah 49:10{$s}إِنَّمَا اَلْمُؤْمِنُونَ إِخْوَةٌ{$c} و\nقوله ص: المؤمن أخو المؤمن.",
+            'والآية ayah 3:18(شَهِدَ اَللّٰهُ أَنَّهُ) مناقشاً سعد الدين' => "والآية {$o}ayah 3:18{$s}(شَهِدَ اَللّٰهُ أَنَّهُ){$c} مناقشاً سعد الدين",
+            "\"ayah 41:40اِعْمَلُوا مٰا شِئْتُمْ\" ( 2 ) ayah 1:7غَيْرِ اَلْمَغْضُوبِ، هم" => "\"{$o}ayah 41:40{$s}اِعْمَلُوا مٰا شِئْتُمْ{$c}\" ( 2 ) {$o}ayah 1:7{$s}غَيْرِ اَلْمَغْضُوبِ{$c}، هم",
+            "حيث يقول:\nhadith\nفلما تنازعنا" => "حيث يقول:\nفلما تنازعنا",
+            "عز و جل:\nhadithayah 76:12وَ جَزٰاهُمْ قال" => "عز و جل:\n{$o}ayah 76:12{$s}وَ جَزٰاهُمْ{$c} قال",
+            // a Latin passage ends where the Arabic goes on, without a footnote's number
+            'شيعةlatin Chieista قد انضموا' => "شيعة{$o}latin{$s} Chieista{$c} قد انضموا",
+            '( 1 ) latin G.Rat ( 2 ) latin H.Sauvaire.' => "( 1 ) {$o}latin{$s} G.Rat{$c} ( 2 ) {$o}latin{$s} H.Sauvaire.{$c}",
+            // the word itself, and a text whose marks are whole
+            'arabicaetlatine و هو' => 'arabicaetlatine و هو',
+            "{$o}hadith{$s}المؤمن{$c} و {$o}ayah 1:7{$s}غَيْرِ{$c}" => "{$o}hadith{$s}المؤمن{$c} و {$o}ayah 1:7{$s}غَيْرِ{$c}",
+        ];
+        $source = Source::create(['code' => 'ayan', 'kind' => Source::KIND_BIOGRAPHICAL, 'rank' => 30, 'title' => 'أعیان الشیعة']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1]);
+        $other = SourceVolume::create(['source_id' => Source::create(['code' => 'storey-x', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'x'])->id, 'volume_number' => 1]);
+        foreach (array_keys($pages) as $i => $text) {
+            DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => $i + 1, 'text' => $text]);
+        }
+        DB::table('source_pages')->insert(['source_volume_id' => $other->id, 'page' => 1, 'text' => 'the hadith latin x']);
+        $texts = fn () => DB::table('source_pages')->where('source_volume_id', $volume->id)->orderBy('page')->pluck('text')->all();
+
+        $this->artisan('sources:restore-page-marks', ['--dry-run' => true])->assertSuccessful();
+        $this->assertSame(array_map('strval', array_keys($pages)), $texts());
+        $this->artisan('sources:restore-page-marks')->assertSuccessful()->expectsOutputToContain('7 pages');
+        $this->assertSame(array_values($pages), $texts());
+        $this->assertSame('the hadith latin x', DB::table('source_pages')->where('source_volume_id', $other->id)->value('text'));
+        $this->artisan('sources:restore-page-marks')->assertSuccessful()->expectsOutputToContain('0 pages');
     }
 
     public function test_sarkis_entries_are_authors_with_their_books_and_a_book_is_linked_to_its_work()
