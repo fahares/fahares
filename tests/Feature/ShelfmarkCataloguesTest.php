@@ -10,6 +10,7 @@ use App\Models\Source;
 use App\Models\SourceEntry;
 use App\Models\SourceVolume;
 use App\Models\Work;
+use App\Sources\Extractors\StarredCopyCatalogueExtractor;
 use App\Sources\Extractors\Extractors;
 use App\Sources\Extractors\ListedShelfmarkCatalogueExtractor;
 use App\Sources\Extractors\SerialShelfmarkCatalogueExtractor;
@@ -244,6 +245,21 @@ class ShelfmarkCataloguesTest extends TestCase
         Extractors::forget();
         $this->get("/fa/sources/{$source->code}/1/page/290")->assertOk()
             ->assertSee('<a href="' . route('manuscripts.show', $alone->citable) . '" class="book-sheet__mark book-sheet__mark--manuscript"', false);
+    }
+
+    public function test_a_verse_quoted_on_its_own_lines_is_no_title()
+    {
+        $pages = [
+            304 => "دیوان صائب\n(فرهنگ سخنوران ۳۲۱)\n* ۵۰۶) نستعلیق ۱۰۸۳، ۲۱۰ گ ۱۵ س\nغزلیات است به ترتیب تهجی\nآغاز :\nیارب از دل مشرق نور هدایت کن مرا\nانجام (افتاده) :\nمیدهد میدان به سیل تند رو ازسادگی\nرشتۀ عالم را سپه درچشم سوزن میکند\n* ۵۳۶۰) نستعلیق ۱۰۹۷، ۱۹۰ گ\nآغاز :\nای لاله‌زار و داغ تو صحرای سینه‌ها\nوی ساحت چمن ز کلکت آبگینه‌ها\nاز پرتو خیال تو ای صاحب جمال\nدیوان صافی\nاز صافی اصفهانی (ذریعه ۹ : ۵۸۷).\n* ۵۵۳۸) نستعلیق سدۀ ۱۳",
+            385 => "آغاز :\nگردولت‌صبح وصل او میخواهی\nآه سحر و گریۀ شب می‌باید\nذ\nذخیرۀ خوارزمشاهی\nسیداسماعیل گرگانی.\n* ۴۴۹۳) نسخ ۶۷۳، ۵۲۸ گ\nذخیرۀ نظام شاهی\nرستم گرگانی.",
+            386 => "[افتادگی: برگی از چاپ در تصویرها نیست]\nآغاز :\nالحمدلله القادر\n* ۶۳۸۹) نسخ ۱۳۱۵\nاستدراکات\nص ۲ س ۵ : به آب چشمۀ تیغش کند پاك",
+        ];
+        $read = StarredCopyCatalogueExtractor::read($pages);
+        $works = array_map(fn ($w) => [$read['lines'][$w['from']]['text'], array_column($w['copies'], 'number')], $read['works']);
+        $this->assertSame([['دیوان صائب', [506, 5360]], ['دیوان صافی', [5538]], ['ذخیرۀ خوارزمشاهی', [4493]], ['آغاز :', [6389]]], $works);
+        // the corrections after the last copy are not of its text
+        $found = (new StarredCopyCatalogueExtractor)->extract($pages, '6389', 386);
+        $this->assertSame('* ۶۳۸۹) نسخ ۱۳۱۵', $found['copy_text']);
     }
 
     public function test_a_copy_cited_on_a_wrong_page_is_found_by_its_number_and_title()
