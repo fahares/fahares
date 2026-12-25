@@ -7,7 +7,7 @@ final class Checks
 {
     /** @var array<string, list<class-string<Check>>> */
     public const FOR = [
-        'scribe' => [AbsentAndNamed::class, ScribeOutsideCopyDate::class],
+        'scribe' => [AbsentAndNamed::class, ScribeOutsideCopyDate::class, ScribeCopiesFarApart::class],
     ];
 
     /** @return list<Check> */

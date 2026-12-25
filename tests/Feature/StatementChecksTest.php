@@ -100,6 +100,27 @@ class StatementChecksTest extends TestCase
         $this->assertSame([$late->id, $early->id], $this->found(new ScribeOutsideCopyDate()));
     }
 
+    public function test_the_dated_copies_of_a_scribe_further_apart_than_a_working_life_are_all_listed(): void
+    {
+        $person = fn () => Entity::for(Person::create(['name' => 'کاتب ' . uniqid(), 'normalized_name' => 'کاتب', 'slug' => 'ck-' . uniqid()]));
+        $copies = function (Entity $who, array $years): array {
+            return array_map(function (?int $year) use ($who) {
+                $copy = $this->copy($year ? ['copy_date_from' => $year, 'copy_date_to' => $year] : []);
+                $this->gateway->attest('scribe', Attestation::KIND_SOURCE, 'rule', Value::name('کاتب', $who->id), entry: $this->entry($copy));
+                (new Rebuild())->of(Entity::for($copy));
+
+                return $copy->id;
+            }, $years);
+        };
+        $namesakes = $copies($person(), [735, 1008, null, 1293]);
+        $copies($person(), [1200, 1265]);
+
+        $found = iterator_to_array((new \App\Statements\Checks\ScribeCopiesFarApart())->find(), false);
+
+        $this->assertSame([$namesakes[0], $namesakes[1], $namesakes[3]], array_column($found, 'record'));
+        $this->assertStringContainsString('3 dated copies from 735 to 1293 (558 years); this one 735', $found[0]['why']);
+    }
+
     public function test_the_command_lists_and_exports_and_writes_nothing_else(): void
     {
         $file = storage_path('app/review-list-' . uniqid() . '.tsv');
