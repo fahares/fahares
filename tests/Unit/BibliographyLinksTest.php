@@ -575,6 +575,17 @@ class BibliographyLinksTest extends TestCase
         $this->assertSame([], $viewer('آغازنامه 300/4'), 'past its last page');
         // «آغاز نامه» with a space is the opening of a letter in Fankha, not this book
         $this->assertSame([], $viewer('آغاز نامه 13 بیت اول'));
+        // step 14.823: the index of the Dharia's names, its pages running on through three volumes; not the Dharia itself
+        $this->assertSame([['dharia-alam', 1, 196]], $viewer('فهرس اعلام الذریعه 196/1'));
+        $this->assertSame([], $viewer('فهرست اعلام الذریعه، 200/3'));
+        $this->assertSame([['dharia-alam', 1, 390]], $viewer('فهرست اعلام الذریعه 390/1'));
+        $this->assertSame([['dharia-alam', 3, 2427]], $viewer('فهرس أعلام الذریعة 2427/3'));
+        $this->assertSame([], $viewer('فهرس اعلام الذریعه 841/1'), 'blank in the scan');
+        $this->assertSame([['dharia', 1, 390]], $viewer('الذریعه 390/1'));
+        $this->assertSame([['pakistan-rahnama', 1, 132]], $viewer('راهنمای فهرست مشترک پاکستان ص 132'));
+        $this->assertSame([['mushtarak-pakistan', 5, 609]], $viewer('مشترک پاکستان 609/5'));
+        // Fankha read Fihris al-Turath in two volumes, not the site's one-volume printing
+        $this->assertSame([], $viewer('فهرس التراث 298/1-299'));
     }
 
     public function test_sezgin_citations_open_the_arabic_page_their_german_page_is_on()

@@ -30,6 +30,7 @@ class BackfillSourcesCommand extends Command
 {
     protected $signature = 'sources:backfill
         {--only=* : registry, references, bibliography (default: all, in this order)}
+        {--code=* : With --only=registry, only these reference works of config/bibliography.php; nothing else is written}
         {--dry-run : Count what would be written without writing}';
 
     protected $description = 'Copy catalogs and Fankha\'s catalogue citations into sources and source_entries, and read the bibliographies again';
@@ -70,6 +71,14 @@ class BackfillSourcesCommand extends Command
             return self::FAILURE;
         }
 
+        if ($codes = $this->option('code')) {
+            if ($parts !== ['registry'] || ($unknown = array_diff($codes, array_keys(config('bibliography.sources'))))) {
+                $this->error(($unknown ?? []) ? 'Not in config/bibliography.php: ' . implode(', ', $unknown) : '--code goes with --only=registry alone');
+
+                return self::FAILURE;
+            }
+        }
+
         foreach (self::PARTS as $part) {
             if (! in_array($part, $parts, true)) {
                 continue;
@@ -92,14 +101,17 @@ class BackfillSourcesCommand extends Command
         $stats = ['catalogs' => 0, 'reference works' => 0, 'catalogue sources' => 0, 'volumes copied' => 0, 'volumes made' => 0];
         $now = now();
 
-        foreach (DB::table('catalogs')->orderBy('id')->get() as $c) {
+        // --code (step 14.823): a few new books are made without the rest of the registry being written again
+        $codes = $this->option('code');
+
+        foreach ($codes ? [] : DB::table('catalogs')->orderBy('id')->get() as $c) {
             $this->upsertSource(['id' => $c->id], Sync::catalogSourceValues($c));
             $stats['catalogs']++;
             // Fankha's page images are the viewer's default folder, storage/app/public/catalogs/fankha
             $stats['volumes made'] += Sync::ensureVolumes($c->id, range(1, max(1, (int) $c->volumes_count)), $c->code === 'fankha' ? 'fankha' : null, null, $this->dry);
         }
 
-        foreach (config('bibliography.sources') as $key => $src) {
+        foreach ($codes ? array_intersect_key(config('bibliography.sources'), array_flip($codes)) : config('bibliography.sources') as $key => $src) {
             $kind = $src['kind'] ?? self::CONFIG_KINDS[$key] ?? Source::KIND_OTHER;
             // the page images the viewer shows, or the page texts of a source the site has as text only
             $pages = $src['viewer'] ?? $src['text'] ?? [];
@@ -114,7 +126,8 @@ class BackfillSourcesCommand extends Command
                 'unit' => ($src['unit'] ?? null) === 'ستون' ? 'ستون' : 'صفحه',
                 'metadata' => json_encode(['config' => $key] + (isset($src['viewer']) || ! isset($src['text']) ? [] : ['images' => false])
                     + array_diff_key($had, ['config' => 1, 'images' => 1]), JSON_UNESCAPED_UNICODE),
-            ] + array_intersect_key($src, array_flip(['compiler', 'publisher', 'edition_label'])));
+            ] + array_intersect_key($src, array_flip(['compiler', 'publisher', 'edition_label'])),
+                array_intersect_key($src, array_flip(['language', 'description'])));
             $stats['reference works']++;
             // a volume the config gives no last page has no pages on the site (Majma vol. 4, step 14.519): no folder either
             $paged = fn ($v) => isset($pages['catalog']) && (! isset($pages['last_pages']) || isset($pages['last_pages'][$v]));
@@ -131,6 +144,10 @@ class BackfillSourcesCommand extends Command
                         'updated_at' => now()]);
                 }
             }
+        }
+
+        if ($codes) {
+            return array_filter($stats);
         }
 
         // catalog_volumes: one source per library and title, and one per later printing
@@ -263,8 +280,11 @@ class BackfillSourcesCommand extends Command
             ->delete();
     }
 
-    /** Inserts or updates one source found by $key and returns its id. */
-    private function upsertSource(array $key, array $values): int
+    /**
+     * Inserts or updates one source found by $key and returns its id. $once: what a new source is given and an existing
+     * one keeps as it is, since the panel edits it.
+     */
+    private function upsertSource(array $key, array $values, array $once = []): int
     {
         $existing = DB::table('sources')->where($key)->value('id');
         if ($this->dry) {
@@ -276,7 +296,7 @@ class BackfillSourcesCommand extends Command
             return $existing;
         }
 
-        return DB::table('sources')->insertGetId($key + $values + \App\Models\Source::defaultVisibility($values['kind'] ?? null)
+        return DB::table('sources')->insertGetId($key + $values + $once + \App\Models\Source::defaultVisibility($values['kind'] ?? null)
             + ['created_at' => now(), 'updated_at' => now()]);
     }
 

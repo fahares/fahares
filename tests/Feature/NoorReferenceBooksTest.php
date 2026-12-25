@@ -69,6 +69,27 @@ class NoorReferenceBooksTest extends TestCase
         $this->assertSame(['mushar-fa', 2861, 3976], [$volumes[3]->facsimile_code, $volumes[3]->page_first, $volumes[3]->page_last]);
     }
 
+    public function test_code_writes_only_the_named_books_and_leaves_the_panels_words()
+    {
+        $books = ['dharia-alam', 'fehrestname-iran'];
+        $this->artisan('sources:backfill', ['--only' => ['registry'], '--code' => $books])->assertSuccessful();
+
+        $this->assertFalse(Source::where('code', 'sarkis')->exists());
+        $index = Source::where('code', 'dharia-alam')->firstOrFail();
+        $this->assertSame(['ar', 'علی‌نقی منزوی و فرزندان و نوادگان مؤلف الذریعة', 3], [$index->language, $index->compiler, (int) $index->volumes_count]);
+        $this->assertEquals([[1, 916], [917, 1808], [1809, 2692]], $index->volumes()->get()->sortBy('volume_number')->map(fn ($v) => [$v->page_first, $v->page_last])->values()->all());
+        $this->assertNotNull($index->description);
+
+        // the description and language are the panel's after the source is made
+        Source::where('code', 'dharia-alam')->update(['description' => 'نوشتۀ پنل']);
+        $this->artisan('sources:backfill', ['--only' => ['registry'], '--code' => $books])->assertSuccessful();
+        $this->assertSame('نوشتۀ پنل', Source::where('code', 'dharia-alam')->value('description'));
+        $this->assertSame(2, Source::whereIn('code', $books)->count());
+
+        $this->artisan('sources:backfill', ['--only' => ['registry'], '--code' => ['no-such-book']])->assertFailed();
+        $this->artisan('sources:backfill', ['--code' => $books])->assertFailed();
+    }
+
     public function test_sarkis_entries_are_authors_with_their_books_and_a_book_is_linked_to_its_work()
     {
         $volume = $this->volume('sarkis', 'معجم المطبوعات', 1);

@@ -22,6 +22,7 @@ return [
      *   a column cited without its volume is not taken, since Fankha took those from another printing. openings true:
      *   a book of lives headed by their subjects' nisbas, whose names come at their openings (ItemMatcher::matchLife).
      * - kind, compiler, publisher, edition_label (optional): the source's registry row (sources:backfill --only=registry).
+     * - language, description (optional): written when the source is made, and left to the panel after that.
      */
     'sources' => [
         'dharia' => [
@@ -946,6 +947,151 @@ return [
                 'last_pages' => [1 => 800, 2 => 800, 3 => 1056, 4 => 264],
                 // not in the scan: the leaves after p. 725, p. 749 (vol. 3) and p. 229 (vol. 4) are a page pair further on
                 'missing' => [3 => [726, 727, 750, 751], 4 => [230, 231]],
+            ],
+        ],
+        // Eight reference books useful to those who work with manuscripts (step 14.823), images and, for Mottaqi's, page texts;
+        // they are made by sources:backfill --only=registry alone. Leaf maps in ../fahares-sources/{code}/vNN.map.json.
+        // Only the first two are cited by Fankha; the pattern (?!) of a book matches nothing.
+        //
+        // The index of names of the Dharia (University of Tehran 1377 Sh), its pages running on through three volumes:
+        // «فهرست اعلام الذریعه 390/1». The name must not be read as the Dharia itself.
+        'dharia-alam' => [
+            'label' => 'فهرس أعلام الذریعة إلی تصانیف الشیعة',
+            'pattern' => 'فهر(?:س|ست) اعلام (?:ال)?ذریعه(?: الی تصانیف الشیعه)?',
+            'volumes' => 3,
+            'kind' => 'bibliography',
+            'language' => 'ar',
+            'compiler' => 'علی‌نقی منزوی و فرزندان و نوادگان مؤلف الذریعة',
+            'publisher' => 'انتشارات دانشگاه تهران',
+            'edition_label' => 'تهران، ۱۳۷۷ش',
+            'description' => 'نمایۀ نام‌های الذریعة در سه جلد با شماره‌گذاری پیوسته: برای هر شخص، جلد و صفحه‌های الذریعة که نامش در آن‌ها آمده است. ج ۱: آ تا الرئیس محمد، ج ۲: ز تا ف، ج ۳: ق تا ی.',
+            'viewer' => [
+                'catalog' => 'dharia-alam',
+                'name' => 'فهرس أعلام الذریعة',
+                // no runs: Fankha's one «200/3» is on no p. 200 of the book, and must not open volume 1
+                'first_pages' => [2 => 917, 3 => 1809],
+                'last_pages' => [1 => 916, 2 => 1808, 3 => 2692],
+                // blank leaves in the scan
+                'missing' => [1 => [840, 841, 844, 845, 848, 849, 852, 853]],
+            ],
+        ],
+        // Anjum Hamid's index of the titles and persons of Ahmad Munzavi's Union Catalogue of Persian Manuscripts in Pakistan
+        'pakistan-rahnama' => [
+            'label' => 'راهنمای فهرست مشترک نسخه‌های خطی فارسی پاکستان',
+            'pattern' => 'راهنمای فهرست مشترک(?: نسخه ?های خطی فارسی)? پاکستان',
+            'volumes' => 1,
+            'kind' => 'other',
+            'compiler' => 'انجم حمید',
+            'publisher' => 'مرکز تحقیقات فارسی ایران و پاکستان',
+            'edition_label' => 'اسلام‌آباد، ۱۳۷۷ش',
+            'description' => 'نمایۀ کتاب‌ها و کسان فهرست مشترک نسخه‌های خطی فارسی پاکستان، تألیف احمد منزوی، با شمارۀ جلد و صفحۀ آن.',
+            'viewer' => [
+                'catalog' => 'pakistan-rahnama',
+                'name' => 'راهنمای مشترک پاکستان',
+                'last_pages' => [1 => 936],
+                'missing' => [1 => [356]],
+            ],
+        ],
+        // The lists of libraries and collections of the first volume of Sezgin's Geschichte, translated by Changiz Pahlavan:
+        // a book of its own, not a volume of sezgin-fa (Khane-ye Ketab)
+        'sezgin-ketabkhaneha' => [
+            'label' => 'تاریخ نگارش‌های عربی ۱: کتابخانه‌ها و مجموعه‌های نسخه‌های خطی عربی در جهان',
+            'pattern' => '(?!)',
+            'volumes' => 1,
+            'kind' => 'bibliography',
+            'compiler' => 'فؤاد سزگین، ترجمۀ چنگیز پهلوان',
+            'publisher' => 'انتشارات معارف',
+            'edition_label' => '۱۳۶۶ش',
+            'description' => 'کتابخانه‌ها و مجموعه‌های دارای نسخۀ خطی عربی به ترتیب کشور و شهر، با فهرست‌های چاپ‌شدۀ هر یک، همراه با کتاب‌شناسی علوم قرآنی، حدیث، تاریخ‌نگاری، فقه، کلام و تصوف.',
+            'viewer' => [
+                'catalog' => 'sezgin-ketabkhaneha',
+                'name' => 'کتابخانه‌های سزگین',
+                'last_pages' => [1 => 543],
+            ],
+        ],
+        'dalil-maktabat' => [
+            'label' => 'دلیل مکتبات المخطوطات فی الوطن العربی',
+            'pattern' => '(?!)',
+            'volumes' => 1,
+            'kind' => 'other',
+            'language' => 'ar',
+            'compiler' => 'محمد محمد عارف، با مقدمۀ فیصل الحفیان',
+            'publisher' => 'معهد المخطوطات العربیة',
+            'edition_label' => 'القاهرة، ۱۴۲۲ق/۲۰۰۱م',
+            'description' => 'راهنمای کتابخانه‌های دارای نسخۀ خطی در کشورهای عربی: نشانی، شمار نسخه‌ها، فهرست‌ها و خدمات هر کتابخانه.',
+            'viewer' => [
+                'catalog' => 'dalil-maktabat',
+                'name' => 'دلیل مکتبات المخطوطات',
+                'last_pages' => [1 => 294],
+            ],
+        ],
+        // The fourth edition, in one volume; Fankha cites an earlier one in two («فهرس التراث 298/1»), whose pages are others,
+        // so the name is not read
+        'fihris-turath' => [
+            'label' => 'فهرس التراث',
+            'pattern' => '(?!)',
+            'volumes' => 1,
+            'kind' => 'bibliography',
+            'language' => 'ar',
+            'compiler' => 'السید محمد حسین الحسینی الجلالی',
+            'publisher' => 'دار الولاء',
+            'edition_label' => 'بیروت، الطبعة الرابعة، ۱۴۳۶ق/۲۰۱۵م',
+            'description' => 'مؤلفان شیعه به ترتیب سده‌ها، با آثار هر یک و نسخه‌های خطی و چاپ‌های آن‌ها. چاپ چهارم، در یک جلد.',
+            'viewer' => [
+                'catalog' => 'fihris-turath',
+                'name' => 'فهرس التراث',
+                'last_pages' => [1 => 1080],
+                'missing' => [1 => [8]],
+            ],
+        ],
+        'aqdam-makhtutat' => [
+            'label' => 'أقدم المخطوطات العربیة فی مکتبات العالم',
+            'pattern' => '(?!)',
+            'volumes' => 1,
+            'kind' => 'bibliography',
+            'language' => 'ar',
+            'compiler' => 'کورکیس عواد',
+            'publisher' => 'وزارة الثقافة والإعلام، دار الرشید للنشر',
+            'edition_label' => 'بغداد، ۱۹۸۲م',
+            'description' => 'نسخه‌های خطی عربی نوشته‌شده از صدر اسلام تا سال ۵۰۰ هجری در کتابخانه‌های جهان: مصحف‌ها، کتاب مقدس، پاپیروس‌ها و کتاب‌ها.',
+            'viewer' => [
+                'catalog' => 'aqdam-makhtutat',
+                'name' => 'أقدم المخطوطات',
+                'last_pages' => [1 => 247],
+            ],
+        ],
+        // The text ends on p. 64; the plates after it bear no number and stand as pp. 65-84
+        'bayani-ketabshenasi' => [
+            'label' => 'کتاب‌شناسی کتاب‌های خطی',
+            'pattern' => '(?!)',
+            'volumes' => 1,
+            'kind' => 'other',
+            'compiler' => 'مهدی بیانی، به کوشش حسین محبوبی اردکانی',
+            'publisher' => 'انجمن آثار ملی',
+            'edition_label' => 'تهران، ۱۳۵۳ش',
+            'description' => 'راهنمای شناختن و فهرست کردن نسخۀ خطی: تقسیم‌بندی مطالب، کاغذ، خط، آرایش، جلد و توصیف نسخه، با بیست تصویر در پایان.',
+            'viewer' => [
+                'catalog' => 'bayani-ketabshenasi',
+                'name' => 'کتاب‌شناسی کتاب‌های خطی',
+                'last_pages' => [1 => 84],
+            ],
+        ],
+        // The author's own typeset file: the pages left blank in it (the forewords and the empty backs) are not on the site.
+        // Page texts by scripts/sources/pdf_glyph_pages.py.
+        'fehrestname-iran' => [
+            'label' => 'فهرست‌نامۀ ایران: کتاب‌شناسی فهرست‌های دست‌نویس‌های اسلامی در کتابخانه‌های ایران',
+            'pattern' => '(?!)',
+            'volumes' => 1,
+            'kind' => 'bibliography',
+            'compiler' => 'حسین متقی',
+            'edition_label' => 'تهران، ۱۳۹۰ش',
+            'description' => 'فهرستِ فهرست‌های نسخه‌های خطی ایران به ترتیب شهر و کتابخانه: فهرست‌های مستقل، مقاله‌ها و فهرست‌های منتشرنشده، با شمار نسخه‌های هر یک و نمایه‌های پدیدآوران، عنوان‌ها، کتابخانه‌ها و شهرها.',
+            'viewer' => [
+                'catalog' => 'fehrestname-iran',
+                'name' => 'فهرست‌نامۀ ایران',
+                'first_pages' => [1 => 3],
+                'last_pages' => [1 => 648],
+                'missing' => [1 => [4, 6, 7, 8, 36, 54, 462, 636, 640]],
             ],
         ],
     ],
