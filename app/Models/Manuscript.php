@@ -99,7 +99,8 @@ class Manuscript extends Model
     {
         foreach (self::ONLINE_CATALOGUES as $code => $catalogue) {
             $record = $this->metadata[$code] ?? null;
-            if (is_array($record)) {
+            // a record added to a copy another catalogue made is not where the copy's own data come from (step 14.820)
+            if (is_array($record) && empty($record['added'])) {
                 return ['name' => $catalogue['name'], 'romanized' => array_values(array_filter([$record['title'] ?? null, $record['author'] ?? null], 'is_string')),
                     'licence' => $catalogue['licence'], 'acknowledgments' => is_string($record['acknowledgments'] ?? null) ? $record['acknowledgments'] : null,
                     'images' => is_string($record['images'] ?? null) && str_starts_with($record['images'], 'https://') ? $record['images'] : null];

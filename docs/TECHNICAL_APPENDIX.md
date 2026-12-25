@@ -19880,3 +19880,31 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **شمار:** نسخه ۳۸۲٬۴۰۲ ← ۳۸۴٬۵۲۳، اثر ۹۴٬۷۴۴ ← ۹۴٬۹۵۵، شخص ۶۶٬۷۳۸ ← ۶۶٬۷۷۰، کتابخانه ۵۳۹ ← ۶۳۳. ۷۰ زندگی به اشخاص بسته شد.
   - **زمان:** پروندۀ قرآن ۶۸ دقیقه (در تمرین با `SCOUT_DRIVER=null` ۹ دقیقه)، چون با ساختن هر نسخه `Manuscript::reindexWorks` همۀ نسخه‌های اثر «القرآن الکریم» (حدود ۵٬۵۰۰) را می‌خواند. پروندۀ آثار حدود ۳ دقیقه.
   - **قطع ssh:** اتصال سه بار بریده شد. فرمان با `setsid nohup` درون ظرف و گزارش در `/tmp` اجرا شد و آسیبی ندید؛ `prod-run` هم تا پایان آن به نشست‌های دیگر راه نداد.
+- **اجرا در تولید (۴ دی ۱۴۰۵، به تأیید کاربر، با `prod-run`):** `catalogs:set-facsimiles`: ۴ تازه، ۳۱۱ بی‌تغییر، «Every reviewed correction still holds». پشتیبان: `../fahares-sources/backups/step13/step14_814_catalog_tables_before.jsonl.gz`. صفحۀ منبع ۲۰۰، چهار دکمۀ «دیدن برگه‌ها»، و برگۀ ج ۵ باز می‌شود.
+- **اجرا در پروداکشن (با تأیید کاربر):** پشتیبان این ۴۹ رکورد و ارجاع‌هایشان، سپس در یک `prod-run`: `fahares:rebuild-copies --file=… --apply` (۴۹) و `sources:take-texts catalogue-7ac531af190e` (۲). در ۴ دی ۱۴۰۵ با همین شمارها اجرا شد؛ پشتیبان: `before_step14_812_prod_20261224.json.gz`.
+
+### گام ۱۴.۸۱۸: `malek_v7_twins.json`
+- **داده:** [malek_v7_twins.json](../database/data/malek_v7_twins.json) برای `fahares:merge-shelfmark-twins --data`.
+  - ۳۱۳۶۲۲ در ۵۹۶۸۹ ادغام می‌شود، سپس ۵۹۶۸۹ با `corrections` شمارۀ ۳۸۴۶/۱۷ می‌گیرد. این ترتیب، اثر ۱۱۰۷۰ را نگه می‌دارد.
+  - ۲۷۳۱۸۲ در ۲۷۳۱۸۱ ادغام می‌شود. `pages` و `range_from` از رکورد ماندنی است، چون «۸۹پ» برگ یادشده در متن چاپ است. اندازه، کاغذ، جلد و «مذهّب» از رکورد حذف‌شونده پر می‌شود.
+- **تمرین:** ادغام ۲، اصلاح ۱؛ `reviewed-drift` بی مورد. ۳۸۴۶ در ۱۳۴ نسخه ماند، چون یکی کم و یکی افزوده شد. پس از `--revert` همۀ ستون‌های نسخه‌ها و ارجاع‌ها به حال پیش برگشت، جز شمارندۀ مجموعه‌ها (`copies_count`) که یکی کم ماند و `Collections::sync` درستش می‌کند.
+- **مانده:** ارجاع وارونۀ «[ف: 307-7]» (شناسۀ ۶۵۸۴۲۲) روی ۲۷۳۱۸۱ می‌ماند. منبعی ندارد و در صفحه دیده نمی‌شود.
+- **اجرا در پروداکشن (با تأیید کاربر):** پشتیبان چهار رکورد، سپس در یک `prod-run`: `fahares:merge-shelfmark-twins --data=… --apply --backup=…`، و آوردن پروندۀ پشتیبان دستور به این دستگاه. در ۴ دی ۱۴۰۵ اجرا شد؛ پشتیبان: `before_step14_818_prod_20261225.json.gz`، و پروندۀ `--revert`: `run_step14_818_merge_shelfmark_twins_prod.json`.
+
+### گام ۱۴.۸۱۹: `malek_3962_34_date.json`
+- [malek_3962_34_date.json](../database/data/malek_3962_34_date.json) با `fahares:rebuild-copies --apply`، نسخۀ ۳۸۳۵۷، تنها `copy_date_raw` (سال و بازه از آن گرفته شد). پشتیبان: `before_step14_819_prod_20261225.json.gz`.
+
+### گام ۱۴.۸۲۰: رکورد منبع بر نسخه‌های پیشین (`added`)
+- **کد:** `ImportCatalogueCopiesCommand::addRecord` در پرونده‌های چندکتابخانه‌ای `metadata.<catalogue>` را با `added: true` روی نسخه‌ای می‌گذارد که کتابخانه از پیش زیر همان شماره و همان اثر داشت. نسخه‌ای که رکورد دارد دست نمی‌خورد. `Manuscript::onlineRecord()` و `OpenData\Tables` رکورد `added` را مأخذ نسخه نمی‌شمارند.
+- **برگرداندن:** `--undo` نسخه‌های ساختۀ منبع را از بودن `metadata.<catalogue>.record` می‌شناسد؛ بی این نشان، نسخه‌های ساختۀ فهرست‌های دیگر هم پاک می‌شد. اکنون `added` کنار گذاشته می‌شود و تنها کلید رکورد برداشته می‌شود.
+- **آزمون:** `ImportCatalogueCopiesTest::test_a_file_of_many_libraries_makes_each_and_relates_the_leaves_of_one_codex`.
+- **اجرا در تولید (۴ دی ۱۴۰۵):** هر دو پرونده در ۳۵ ثانیه. پشتیبان کامل روی میزبان: `~/backups/before_step14_820_islamicworks_20261225_010612.sql.gz`، ۷۳۷٬۳۲۹٬۳۴۷ بایت، `gzip -t` درست، «Dump completed»، ۱۱۲ جدول، md5 `615218cba057cdaa671dbe6c1f77b2a1`.
+
+### گام ۱۴.۸۲۴: `malek_3962_undated.json`
+- [malek_3962_undated.json](../database/data/malek_3962_undated.json) با `fahares:rebuild-copies --apply`، نسخه‌های ۱۹۹۷۰ و ۶۲۸۷۱: `copy_date_raw` از تهی به تاریخ مجموعه و `is_bita` از ۱ به ۰. پشتیبان: `before_step14_824_prod_20261225.json.gz`.
+
+### گام ۱۴.۸۲۵: OCR شبانه
+- **ابزار:** `../fahares-sources/ocr-claude/_night/`: صف جلدها (`candidates.json`)، سازندۀ دسته‌ها (`gen.py`، با `gen.py status` برای شمارش)، برآورد مصرف (`left.py`) و یادداشت‌ها (`RUNBOOK.md`). نرخ واقعی: هر ۱٬۰۰۰ صفحه حدود ۱٫۵٪ مصرف هفتگی.
+- **پیش از بارگذاری:** (۱) در جلدهای کم‌وضوح (میکروفیلم‌ها ج ۱ تا ۳، دانشگاه تهران ج ۲۰) رقم‌های ۲ و ۳ وارسی شود. (۲) ترتیب طول و عرض، ترتیب جلد و صفحه در ارجاع‌ها و نشان پانوشت در صفحه‌های پیش از قاعده‌های تازۀ `INSTRUCTIONS.md` یکدست نیست. (۳) نشان دعایی در بخشی از مرعشی ج ۳۲ حدسی نوشته شده است.
+- **نقص تصویرها:** صفحه‌های بریده یا ناهمخوان در `RUNBOOK.md` آمده است. نشریه ج ۶ ص ۵۱ و ۵۲ (تصویر دست‌نویس) پروندۀ متن ندارد.
+- **تصحیح دستی روی چاپ:** ملک ج ۱ و سپهسالار ج ۴؛ در متن نیامده است.
