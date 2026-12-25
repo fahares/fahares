@@ -19923,6 +19923,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **در تولید، پس از استقرار و فرستادن تصویرها:**
   - `sources:backfill --only=registry --code=dharia-alam --code=pakistan-rahnama --code=sezgin-ketabkhaneha --code=dalil-maktabat --code=fihris-turath --code=aqdam-makhtutat --code=bayani-ketabshenasi --code=fehrestname-iran`: هشت منبع و ده جلد؛
   - `sources:import-pages fehrestname-iran <v01.pages.jsonl.gz>`: ۶۳۶ صفحه.
+  - **اجرا شد (۴ دی ۱۴۰۵):** منابع از ۲۹۸ به ۳۰۶ و جلدها از ۱٬۵۴۲ به ۱٬۵۵۲ رسید؛ شناسه‌ها `100384` تا `100391`. پشتیبان: `../fahares-sources/backups/step13/before_step14_823_prod_20261225.ndjson.gz`. `reviewed-drift` چیزی نیافت.
 
 ### گام ۱۴.۸۲۴: `malek_3962_undated.json`
 - [malek_3962_undated.json](../database/data/malek_3962_undated.json) با `fahares:rebuild-copies --apply`، نسخه‌های ۱۹۹۷۰ و ۶۲۸۷۱: `copy_date_raw` از تهی به تاریخ مجموعه و `is_bita` از ۱ به ۰. پشتیبان: `before_step14_824_prod_20261225.json.gz`.
