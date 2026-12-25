@@ -90,6 +90,18 @@ class StatementCatalogueFillTest extends TestCase
         $this->assertSame(0, DB::table('attestations')->count());
     }
 
+    public function test_the_authors_hand_said_with_doubt_is_the_author_with_that_doubt(): void
+    {
+        $author = Person::create(['name' => 'مؤلف آزمایشی', 'normalized_name' => 'مؤلف آزمایشی', 'slug' => 'cf-' . uniqid()]);
+        $entry = $this->entry('ش 2223، 92 برگ، 14×22، نسخ گویا به خط مؤلف در .1250', $author);
+        $this->fill([$entry]);
+
+        $a = Attestation::query()->where('source_entry_id', $entry->id)->sole();
+        $this->assertSame([Entity::for($author)->id, 'گویا', 'probable'], [$a->value_entity_id, $a->hedge_raw, $a->certainty]);
+        $this->assertSame('author', DB::table('attestation_qualifiers')->where('attestation_id', $a->id)->where('qualifier', 'named_as')->value('value_term'));
+        $this->assertNotNull(CatalogueFill::role($a->raw_text));
+    }
+
     public function test_for_whom_the_copy_was_made_is_not_part_of_the_scribes_name(): void
     {
         $entry = $this->entry('ش 2221، 92 برگ، 14×22، نسخ علی رضا قمی بدرخواست ملا محمد صادق در .1250');
