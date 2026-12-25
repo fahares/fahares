@@ -1359,6 +1359,8 @@ class SuggestionRegistry
             'incipit_text' => ['label' => 'آغاز اثر', 'input' => 'textarea'],
             'explicit_text' => ['label' => 'انجام اثر', 'input' => 'textarea'],
             'print_info' => ['label' => 'چاپ‌ها و سوابق اثر', 'input' => 'textarea'],
+            // one to a line, what it is and then its address (step 14.834)
+            'links' => ['label' => 'چاپ‌های برخط اثر', 'input' => 'textarea', 'links' => true],
             'bibliography' => ['label' => 'مآخذ کتاب‌شناسی', 'input' => 'list'],
             // Where the work's entry starts in Fankha (page_end moves with it); each cited bibliography page gets a
             // bibliography_page_{catalog}_{volume}_{page} field

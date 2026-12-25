@@ -1,0 +1,1194 @@
+{
+ "step": "14.834",
+ "source": "Early Islamic Works (CC BY 4.0), https://islamicworks.vercel.app/dataset",
+ "works": [
+  {
+   "slug": "qasidat-u-banat-suad-v25-463",
+   "title": "قصيدة بانت سعاد",
+   "author": "کعب بن زهیر",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "La Bânat So'âd, éd. et trad. René Basset, Alger: A. Jourdan, 1910",
+     "url": "https://archive.org/details/labnatsodpo00kabi"
+    }
+   ]
+  },
+  {
+   "slug": "d-e-hassan-ebn-e-sabet-v15-288",
+   "title": "دیوان حسان بن ثابت",
+   "author": "حسان بن ثابت",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "The Diwan of Hassan b. Thabit, ed. Hartwig Hirschfeld, Leiden: Brill, 1910",
+     "url": "https://archive.org/details/diwanofhassantha00hassuoft"
+    }
+   ]
+  },
+  {
+   "slug": "axbar-u-ubayd-ibn-i-saryyat-il-jurhami-fi-axbar-il-yaman-wa-asir-i-ha-wa-ansib-i-ha-v2-886",
+   "title": "اخبار عبید بن شریة الجرهمى فی أخبار الیمن و أشعارها و أنسابها",
+   "author": "جرهمی، عبید بن شریة",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "أخبار عبيد بن شرية الجرهمي، مع كتاب التيجان في ملوك حمير لابن هشام، دائرة المعارف العثمانية - حيدر آباد، 1347 هـ - 1928 م",
+     "url": "https://shamela.ws/book/37473"
+    },
+    {
+     "kind": "edition",
+     "label": "أخبار عبيد بن شرية الجرهمي، مع كتاب التيجان في ملوك حمير لابن هشام، دائرة المعارف العثمانية - حيدر آباد، 1347 هـ - 1928 م (مصوّر)",
+     "url": "https://archive.org/details/atiyjan"
+    }
+   ]
+  },
+  {
+   "slug": "tafsir-u-ibn-i-abbas-v8-1669",
+   "title": "تفسیر ابن عباس",
+   "author": "ابن عباس، عبدالله بن عباس",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تنوير المقباس من تفسير ابن عباس",
+     "url": "https://shamela.ws/book/12877"
+    }
+   ]
+  },
+  {
+   "slug": "k-u-suliym-i-bn-i-qays-i-hilali-v25-2014",
+   "title": "کتاب سلیم بن قیس هلالی",
+   "author": "سلیم بن قیس هلالی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كتاب سليم بن قيس الهلالي، تحقيق: محمد باقر الأنصاري الزنجاني، الهادي - قم، 1415 هـ، 3 مجلدات",
+     "url": "https://archive.org/details/syedtaqii789_gmail_201712"
+    }
+   ]
+  },
+  {
+   "slug": "d-u-axtal-v14-2704",
+   "title": "دیوان اخطل",
+   "author": "اخطل، غیاث بن غوث",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "شعر الأخطل، تحقيق: فخر الدين قباوة، دار الفكر - دمشق، الرابعة، 1416 هـ - 1996 م",
+     "url": "https://archive.org/details/gamal_taha_hotmail_Pdf_201605"
+    }
+   ]
+  },
+  {
+   "slug": "as-saifat-ul-kamilat-us-sajjadiya-v21-874",
+   "title": "الصحيفة الكاملة السجادية",
+   "author": "علی بن حسین (ع)، امام چهارم",
+   "links": [
+    {
+     "kind": "translation",
+     "label": "The Psalms of Islam, trans. William C. Chittick, London: Muhammadi Trust, 1988",
+     "url": "https://al-islam.org/sahifa-al-kamilah-al-sajjadiyya-imam-ali-zayn-al-abidin"
+    }
+   ]
+  },
+  {
+   "slug": "r-ye-hoquq-v16-1189",
+   "title": "رساله حقوق",
+   "author": "علی بن حسین (ع)، امام چهارم",
+   "links": [
+    {
+     "kind": "translation",
+     "label": "The Treatise on Rights, trans. William C. Chittick, in The Psalms of Islam, London, 1988",
+     "url": "https://al-islam.org/treatise-rights-risalat-al-huquq-imam-ali-zayn-al-abidin"
+    }
+   ]
+  },
+  {
+   "slug": "d-ul-farazdaq-v15-1348",
+   "title": "دیوان الفرزدق",
+   "author": "فرزدق، همام بن غالب",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "Divan de Férazdak, éd. et trad. Richard Boucher, Paris: A. Labitte, 1870, vol. 1",
+     "url": "https://archive.org/details/divandefrazdak01farauoft"
+    },
+    {
+     "kind": "edition",
+     "label": "Divan de Férazdak, éd. et trad. Richard Boucher, Paris: A. Labitte, 1870, vol. 2",
+     "url": "https://archive.org/details/divandefrazdak02farauoft"
+    }
+   ]
+  },
+  {
+   "slug": "d-u-u-r-rumma-v15-543",
+   "title": "دیوان ذوالرمه",
+   "author": "ذوالرمه، غیلان بن عقبه",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "ديوان ذي الرمة، شرح أبي نصر الباهلي، تحقيق: عبد القدوس أبو صالح، مؤسسة الإيمان - جدة، 1402 هـ - 1982 م",
+     "url": "https://shamela.ws/book/16545"
+    }
+   ]
+  },
+  {
+   "slug": "an-nasix-wa-l-mansux-fi-k-il-lah-taala-v32-1366",
+   "title": "الناسخ و المنسوخ فی کتاب الله تعالی",
+   "author": "سدوسی، قتاده بن دعامه",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الناسخ والمنسوخ في كتاب الله تعالى، تحقيق: حاتم صالح الضامن، مؤسسة الرسالة - بيروت، 1404 هـ - 1984 م",
+     "url": "https://archive.org/details/nasikhwamansookhbyimamqatadabinduamasadoosibasri"
+    }
+   ]
+  },
+  {
+   "slug": "al-majmu-v28-570",
+   "title": "المجموع",
+   "author": "زید بن علی",
+   "links": [
+    {
+     "kind": "translation",
+     "label": "Musnad Imam Zaid ibn Ali (English)",
+     "url": "https://archive.org/details/musnad-zaid"
+    }
+   ]
+  },
+  {
+   "slug": "al-adab-ul-kabir-v2-1263",
+   "title": "الادب الکبیر",
+   "author": "ابن مقفع، عبدالله بن دادویه",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الأدب الصغير والأدب الكبير، دار صادر - بيروت",
+     "url": "https://archive.org/details/0635pdf_201912"
+    },
+    {
+     "kind": "edition",
+     "label": "الأدب الكبير، مؤسسة هنداوي",
+     "url": "https://www.hindawi.org/books/84694028"
+    }
+   ]
+  },
+  {
+   "slug": "al-kalila-wa-d-dimna-v26-1292",
+   "title": "الكليلة و الدمنة",
+   "author": "ابن مقفع، عبدالله بن دادویه",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كليلة ودمنة، المطبعة الأميرية ببولاق - القاهرة، 1355 هـ - 1936 م",
+     "url": "https://archive.org/details/2017-klelah_dimnah-almoqaffaa"
+    }
+   ]
+  },
+  {
+   "slug": "al-fiqh-ul-akbar-v24-495",
+   "title": "الفقه الاکبر",
+   "author": "ابوحنیفه، نعمان بن ثابت",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الفقه الأكبر، ينسب لأبي حنيفة، مطبوع مع الشرح الميسر لمحمد بن عبد الرحمن الخميس، مكتبة الفرقان - الإمارات، الأولى، 1419هـ - 1999م",
+     "url": "https://app.turath.io/book/6388"
+    }
+   ]
+  },
+  {
+   "slug": "tafsir-ul-muqatil-v8-2101",
+   "title": "تفسير المقاتل",
+   "author": "مقاتل بن سلیمان",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تفسير مقاتل بن سليمان، تحقيق: عبد الله محمود شحاتة، دار إحياء التراث العربي - بيروت، الأولى، 1423 هـ - 2002 م، 5 vols",
+     "url": "https://archive.org/details/tafseer-e-maqatil-bin-suleman"
+    }
+   ]
+  },
+  {
+   "slug": "as-siyar-wa-l-magazi-v18-1797",
+   "title": "السير و المغازی",
+   "author": "ابن اسحاق، محمد بن اسحاق",
+   "links": [
+    {
+     "kind": "translation",
+     "label": "The Life of Muhammad: A Translation of Ibn Ishaq's Sirat Rasul Allah, trans. A. Guillaume, Oxford University Press, 1955",
+     "url": "https://archive.org/details/TheLifeOfMohammedGuillaume"
+    },
+    {
+     "kind": "edition",
+     "label": "كتاب السير والمغازي، رواية يونس بن بكير، تحقيق: سهيل زكار، دار الفكر - بيروت، 1978 م",
+     "url": "https://archive.org/details/20191123_20191123_1212"
+    },
+    {
+     "kind": "edition",
+     "label": "سيرة ابن إسحاق، تحقيق: أحمد فريد المزيدي، دار الكتب العلمية - بيروت، 2004 م",
+     "url": "https://archive.org/details/20210502_20210502_0905"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "تاریخ الخلفاء",
+   "author": "ابن اسحاق، محمد بن اسحاق",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "Nabia Abbott, Studies in Arabic Literary Papyri I: Historical Texts, Chicago, 1957, Document 6",
+     "url": "https://isac-assets.s3.amazonaws.com/isac-publications/oip75.pdf"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "الجامع",
+   "author": "معمر بن راشد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الجامع لمعمر بن راشد، ملحق بالمصنف لعبد الرزاق (ج 10–11)، تحقيق: حبيب الرحمن الأعظمي، المجلس العلمي - الهند، الثانية، 1403 هـ - 1983 م",
+     "url": "https://archive.org/details/waq15649"
+    },
+    {
+     "kind": "edition",
+     "label": "الجامع لمعمر بن راشد (تراث)",
+     "url": "https://app.turath.io/book/5610"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "المغازی",
+   "author": "معمر بن راشد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "The Expeditions, ed. and trans. Sean W. Anthony, New York: NYU Press, 2014",
+     "url": "https://archive.org/details/loal-te-aeb"
+    },
+    {
+     "kind": "edition",
+     "label": "المغازي لمعمر بن راشد، ضمن المصنف لعبد الرزاق (ج 5)، تحقيق: حبيب الرحمن الأعظمي، المجلس العلمي - الهند، الثانية، 1403 هـ - 1983 م",
+     "url": "https://archive.org/details/waq15649"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "تفسیر القرآن",
+   "author": "ثوری، سفیان بن مسروق",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تفسير سفيان الثوري، دار الكتب العلمية - بيروت، 1403 هـ - 1983 م",
+     "url": "https://shamela.ws/book/2229"
+    }
+   ]
+  },
+  {
+   "slug": "mufaaliyat-v30-1953",
+   "title": "مفضلیات",
+   "author": "مفضل ضبی، مفضل بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "المفضليات، تحقيق: أحمد محمد شاكر وعبد السلام محمد هارون، دار المعارف - القاهرة، السادسة",
+     "url": "https://shamela.ws/book/6904"
+    },
+    {
+     "kind": "edition",
+     "label": "The Mufaddaliyat, ed. Charles James Lyall, vol. 1: Arabic Text, Oxford: Clarendon Press, 1921",
+     "url": "https://archive.org/details/mufaddaliyatant01mufauoft"
+    }
+   ]
+  },
+  {
+   "slug": "al-ayn-v23-263",
+   "title": "العين",
+   "author": "فراهیدی، خلیل بن احمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كتاب العين، تحقيق: د. مهدي المخزومي ود. إبراهيم السامرائي، دار ومكتبة الهلال",
+     "url": "https://shamela.ws/book/1682"
+    }
+   ]
+  },
+  {
+   "slug": "al-muwatta-fi-l-adi-v32-950",
+   "title": "الموطأ فی الحدیث",
+   "author": "مالک بن انس",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الموطأ (رواية يحيى بن يحيى)، تحقيق: محمد فؤاد عبد الباقي، دار إحياء التراث العربي، بيروت، 1406 هـ - 1985 م",
+     "url": "https://shamela.ws/book/1699"
+    },
+    {
+     "kind": "translation",
+     "label": "Muwatta' Imam Malik, trans. Muhammad Rahimuddin, New Delhi: Kitab Bhavan",
+     "url": "https://archive.org/details/muwattaimammalik0000mali"
+    },
+    {
+     "kind": "translation",
+     "label": "Al-Muwatta of Imam Malik ibn Anas, trans. Aisha Abdurrahman Bewley, London: Kegan Paul International, 1989",
+     "url": "https://archive.org/details/malikmuwatta_202408"
+    }
+   ]
+  },
+  {
+   "slug": "az-zuhd-wa-r-raqayiq-v17-996",
+   "title": "الزهد و الرقايق",
+   "author": "ابن مبارک، عبدالله بن مبارک",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الزهد والرقائق لابن المبارك، رواية الحسين المروزي (وزيادات نعيم بن حماد)، تحقيق: حبيب الرحمن الأعظمي، مجلس إحياء المعارف - ماليكاون، الهند",
+     "url": "https://shamela.ws/book/13028"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "السیر",
+   "author": "فزاری، ابراهیم بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كتاب السير لأبي إسحاق الفزاري، تحقيق: فاروق حمادة، مؤسسة الرسالة - بيروت، 1408 هـ - 1987 م",
+     "url": "https://shamela.ws/book/29344"
+    }
+   ]
+  },
+  {
+   "slug": "ma-yalan-u-fi-hil-awam-v27-1560",
+   "title": "ما يلحن فيه العوام",
+   "author": "کسائی، علی بن حمزه",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "ما تلحن فيه العامة، تحقيق: رمضان عبد التواب",
+     "url": "https://archive.org/details/4890pdf"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "الاصل (المبسوط)",
+   "author": "شیبانی، محمد بن حسن",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الأصل (العبادات)، تحقيق: أبو الوفا الأفغاني، مطبعة مجلس دائرة المعارف العثمانية، الأولى، 1966 - 1973 م",
+     "url": "https://shamela.ws/book/6164"
+    },
+    {
+     "kind": "edition",
+     "label": "الأصل، تحقيق: د. محمد بوينوكالن، دار ابن حزم - بيروت / وزارة الأوقاف والشؤون الإسلامية - قطر، الأولى، 1433 هـ - 2012 م (13 مجلداً)",
+     "url": "https://archive.org/details/20191213_20191213_0628"
+    }
+   ]
+  },
+  {
+   "slug": "al-atar-v1-37",
+   "title": "الآثار",
+   "author": "شیبانی، محمد بن حسن",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الآثار، تحقيق: أبو الوفا الأفغاني، لجنة إحياء المعارف النعمانية - حيدر آباد (تصوير دار الكتب العلمية - بيروت)",
+     "url": "https://shamela.ws/book/1332"
+    },
+    {
+     "kind": "edition",
+     "label": "كتاب الآثار، تحقيق: خالد العواد، دار النوادر - دمشق وبيروت، 1429 هـ - 2008 م",
+     "url": "https://archive.org/details/athar_alshibany"
+    }
+   ]
+  },
+  {
+   "slug": "الحجة-علی-أهل-المدینة-90809",
+   "title": "الحجة علی أهل المدینة",
+   "author": "محمد بن الحسن الشیبانی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كتاب الحجة على أهل المدينة، تحقيق: مهدي حسن الكيلاني القادري، 4 مجلدات (حيدر آباد 1965 / بيروت: عالم الكتب 1983)",
+     "url": "https://app.turath.io/book/6161"
+    }
+   ]
+  },
+  {
+   "slug": "al-jami-ul-kabir-fi-l-furu-v9-1609",
+   "title": "الجامع الكبير في الفروع",
+   "author": "شیبانی، محمد بن حسن",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الجامع الكبير، عني بمقابلة أصوله: أبو الوفاء الأفغاني، لجنة إحياء المعارف النعمانية بحيدر آباد الدكن، الأولى 1356 هـ - 1937 م",
+     "url": "https://shamela.ws/book/1157"
+    }
+   ]
+  },
+  {
+   "slug": "al-jami-us-sagir-fi-l-furu-v9-1540",
+   "title": "الجامع الصغير فی الفروع",
+   "author": "شیبانی، محمد بن حسن",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الجامع الصغير، عالم الكتب - بيروت، الأولى 1406 هـ (مع التعليق للكنوي)",
+     "url": "https://shamela.ws/book/6160"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "حذف من نسب قریش",
+   "author": "سدوسی، مؤرج بن عمرو",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "حذف من نسب قريش، تحقيق: صلاح الدين المنجد، 1960 م",
+     "url": "https://archive.org/details/XCXCVVV"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "الموطأ",
+   "author": "ابن وهب، عبدالله بن وهب",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كتاب المحاربة من موطأ ابن وهب، دار الغرب الإسلامي - بيروت",
+     "url": "https://shamela.ws/book/30173"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "الجامع",
+   "author": "ابن وهب، عبدالله بن وهب",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الجامع، تحقيق: د. رفعت فوزي عبد المطلب ود. علي عبد الباسط مزيد، دار الوفاء، الأولى 1425 هـ - 2005 م",
+     "url": "https://shamela.ws/book/26865"
+    }
+   ]
+  },
+  {
+   "slug": "d-u-abi-nuwas-v14-2684",
+   "title": "دیوان ابی نواس",
+   "author": "ابونواس، حسن بن هانی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "ديوان أبي نواس، تحقيق: Wilhelm Ahlwardt، 1861 م",
+     "url": "https://archive.org/details/06951861pdf1350"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "[حدیث سفیان بن عیینة]",
+   "author": "سفیان بن عیینه",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "جزء حديث سفيان بن عيينة، رواية المروزي، تحقيق: مسعد بن عبد الحميد السعدني، دار الصحابة - طنطا، 1412 هـ - 1992 م",
+     "url": "https://shamela.ws/book/26337"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "تفسیر یحیی بن سلام",
+   "author": "یحیی بن سلام بصری",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تفسير يحيى بن سلام، تحقيق: هند شلبي، دار الكتب العلمية - بيروت، 1425 هـ - 2004 م",
+     "url": "https://shamela.ws/book/12851"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "المسند",
+   "author": "طیالسی، سلیمان بن داود",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "مسند أبي داود الطيالسي، تحقيق: د. محمد بن عبد المحسن التركي، دار هجر - مصر، الأولى، 1419 هـ - 1999 م",
+     "url": "https://shamela.ws/book/1456"
+    }
+   ]
+  },
+  {
+   "slug": "al-jamhara-v10-777",
+   "title": "الجمهرة",
+   "author": "ابن کلبی، هشام بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "جمهرة النسب، رواية السكري عن ابن حبيب، تحقيق: د. حسن ناجي، عالم الكتب - بيروت، الأولى، 1407 هـ - 1986 م",
+     "url": "https://shamela.ws/book/919"
+    }
+   ]
+  },
+  {
+   "slug": "tankis-ul-asnam-v9-733",
+   "title": "تنکیس الاصنام",
+   "author": "ابن کلبی، هشام بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كتاب الأصنام، تحقيق: أحمد زكي باشا، دار الكتب المصرية - القاهرة، الرابعة، 2000م",
+     "url": "https://shamela.ws/book/6513"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "الرسالة",
+   "author": "شافعی، محمد بن ادریس",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الرسالة، تحقيق: أحمد محمد شاكر (عن أصل بخط الربيع بن سليمان)، مصطفى البابي الحلبي - مصر، الأولى، 1357 هـ - 1938 م",
+     "url": "https://shamela.ws/book/8180"
+    }
+   ]
+  },
+  {
+   "slug": "al-umm-v4-1850",
+   "title": "الام",
+   "author": "شافعی، محمد بن ادریس",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الأم، دار الفكر - بيروت، الثانية 1403 هـ - 1983 م (عن طبعة بولاق)",
+     "url": "https://shamela.ws/book/1655"
+    }
+   ]
+  },
+  {
+   "slug": "maani-l-quran-v30-385",
+   "title": "معانی القرآن",
+   "author": "فراء، یحیی بن زیاد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "معاني القرآن، تحقيق: أحمد يوسف النجاتي ومحمد علي النجار وعبد الفتاح إسماعيل الشلبي، دار المصرية للتأليف والترجمة - مصر، الأولى",
+     "url": "https://shamela.ws/book/23634"
+    }
+   ]
+  },
+  {
+   "slug": "کتاب-المغازی-87568",
+   "title": "کتاب المغازی",
+   "author": "ابو عبد الله محمد بن عمر الواقدی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "المغازي، تحقيق: د. مارسدن جونس، جامعة أكسفورد - لندن، 1966 م",
+     "url": "https://shamela.ws/book/23680"
+    }
+   ]
+  },
+  {
+   "slug": "naqaez-e-farazdaq-va-jarir-v33-1527",
+   "title": "نقائض فرزدق و جریر",
+   "author": "تیمی، معمر بن مثنی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "شرح نقائض جرير والفرزدق لأبي عبيدة، تحقيق: محمد إبراهيم حور ووليد محمود خالص، المجمع الثقافي، أبو ظبي، الثانية، 1998م",
+     "url": "https://shamela.ws/book/13609"
+    }
+   ]
+  },
+  {
+   "slug": "as-sirat-un-nabawiyya-v18-1718",
+   "title": "السيرة النبوية",
+   "author": "ابن هشام، عبدالملک بن هشام",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "السيرة النبوية لابن هشام، تحقيق: مصطفى السقا وإبراهيم الأبياري وعبد الحفيظ شلبي، مصطفى البابي الحلبي بمصر، الثانية، 1375 هـ - 1955 م",
+     "url": "https://shamela.ws/book/23833"
+    }
+   ]
+  },
+  {
+   "slug": "tabaqat-ul-kubra-v22-199",
+   "title": "الطبقات الکبری",
+   "author": "ابن سعد، محمد بن سعد زهری",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الطبقات الكبرى، تحقيق: محمد عبد القادر عطا، دار الكتب العلمية - بيروت، الأولى، 1410 هـ - 1990 م",
+     "url": "https://shamela.ws/book/1686"
+    }
+   ]
+  },
+  {
+   "slug": "at-tarix-wa-l-ilal-v6-2008",
+   "title": "التاریخ و العلل",
+   "author": "بغدادی، یحیی بن معین",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "التاريخ عن يحيى بن معين، رواية عباس الدوري، تحقيق: د. أحمد محمد نور سيف، مركز البحث العلمي وإحياء التراث الإسلامي - مكة المكرمة، الأولى، 1399 هـ - 1979 م",
+     "url": "https://shamela.ws/book/3508"
+    }
+   ]
+  },
+  {
+   "slug": "al-musannaf-v29-1665",
+   "title": "المصنف",
+   "author": "ابن ابی شیبه، عبدالله بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الكتاب المصنف في الأحاديث والآثار، تحقيق: كمال يوسف الحوت، مكتبة الرشد - الرياض، الأولى، 1409 هـ - 1989 م",
+     "url": "https://shamela.ws/book/9944"
+    }
+   ]
+  },
+  {
+   "slug": "musnad-v29-946",
+   "title": "مسند",
+   "author": "ابن راهویه، اسحاق بن ابراهیم",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "مسند إسحاق بن راهويه، تحقيق: د. عبد الغفور بن عبد الحق البلوشي، مكتبة الإيمان - المدينة المنورة، الأولى، 1412 هـ - 1991 م",
+     "url": "https://shamela.ws/book/13159"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "الطبقات",
+   "author": "ابن خیاط، خلیفة بن خیاط",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "طبقات خليفة بن خياط، رواية موسى بن زكريا التستري ومحمد بن أحمد الأزدي، تحقيق: د. سهيل زكار، دار الفكر، 1414 هـ - 1993 م",
+     "url": "https://shamela.ws/book/8682"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "المدونة الکبری",
+   "author": "سحنون، عبدالسلام بن سعید",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "المدونة، دار الكتب العلمية، الأولى، 1415هـ - 1994م",
+     "url": "https://shamela.ws/book/587"
+    }
+   ]
+  },
+  {
+   "slug": "al-musnad-v29-947",
+   "title": "المسند",
+   "author": "ابن حنبل، احمد بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "مسند الإمام أحمد بن حنبل، تحقيق: شعيب الأرنؤوط وعادل مرشد وآخرين، مؤسسة الرسالة، الأولى، 1421 هـ - 2001 م",
+     "url": "https://shamela.ws/book/25794"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "الاشربة",
+   "author": "ابن حنبل، احمد بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الأشربة، تحقيق: صبحي السامرائي، عالم الكتب، الثانية 1405 هـ - 1985 م",
+     "url": "https://shamela.ws/book/12995"
+    }
+   ]
+  },
+  {
+   "slug": "al-makasib-wa-l-wara-wa-s-subha-v31-889",
+   "title": "المكاسب و الورع و الشبهة",
+   "author": "حارث محاسبی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "المكاسب والورع والشبهة، تحقيق: نور سعيد، دار الفكر اللبناني - بيروت، الأولى، 1992",
+     "url": "https://shamela.ws/book/6230"
+    }
+   ]
+  },
+  {
+   "slug": "isla-ul-mantiq-v4-189",
+   "title": "اصلاح المنطق",
+   "author": "ابن سکیت، یعقوب بن اسحاق",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "إصلاح المنطق، تحقيق: محمد مرعب، دار إحياء التراث العربي، الأولى 1423 هـ - 2002 م",
+     "url": "https://shamela.ws/book/7508"
+    }
+   ]
+  },
+  {
+   "slug": "tarix-e-makke-v6-1902",
+   "title": "تاریخ مکه",
+   "author": "ازرقی، محمد بن عبدالله",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "أخبار مكة وما جاء فيها من الآثار، تحقيق: علي عمر، مكتبة الثقافة الإسلامية، القاهرة، الأولى، 1437 هـ - 2016 م",
+     "url": "https://shamela.ws/book/30062"
+    }
+   ]
+  },
+  {
+   "slug": "sunan-da-darimi-v18-1147",
+   "title": "سنن الدارمی",
+   "author": "دارمی، عبدالله بن عبدالرحمن",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "مسند الدارمي (سنن الدارمي)، تحقيق: حسين سليم أسد الداراني، دار المغني، السعودية، الأولى، 1412 هـ - 2000 م",
+     "url": "https://shamela.ws/book/21795"
+    }
+   ]
+  },
+  {
+   "slug": "al-bayan-wa-t-tabyin-v6-615",
+   "title": "البيان و التبيين",
+   "author": "جاحظ، عمرو بن بحر",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "البيان والتبيين، دار ومكتبة الهلال، بيروت، 1423 هـ",
+     "url": "https://shamela.ws/book/10614"
+    }
+   ]
+  },
+  {
+   "slug": "at-taj-v6-1154",
+   "title": "التاج",
+   "author": "جاحظ، عمرو بن بحر",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "التاج في أخلاق الملوك (ينسب للجاحظ)، تحقيق: أحمد زكي باشا، المطبعة الأميرية - القاهرة، الأولى، 1332هـ - 1914م",
+     "url": "https://shamela.ws/book/22623"
+    }
+   ]
+  },
+  {
+   "slug": "k-ul-qawl-fi-l-bigal-v26-84",
+   "title": "كتاب القول فی البغال",
+   "author": "جاحظ، عمرو بن بحر",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "البغال، دار ومكتبة الهلال، بيروت، الثانية، 1418 هـ",
+     "url": "https://shamela.ws/book/10506"
+    }
+   ]
+  },
+  {
+   "slug": "کتاب-الحیوان-88017",
+   "title": "کتاب الحیوان",
+   "author": "الجاحظ",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الحيوان، دار الكتب العلمية - بيروت، الثانية، 1424 هـ",
+     "url": "https://shamela.ws/book/23775"
+    }
+   ]
+  },
+  {
+   "slug": "الجزء-الرابع-من-التاریخ-الکبیر-92333",
+   "title": "الجزء الرابع من التاریخ الکبیر",
+   "author": "ابو عبد الله محمد بن اسماعیل بن المغیرة البخاری",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "التاريخ الكبير، دائرة المعارف العثمانية، حيدر آباد - الدكن، طبع تحت مراقبة: محمد عبد المعيد خان",
+     "url": "https://shamela.ws/book/956"
+    }
+   ]
+  },
+  {
+   "slug": "al-jami-us-sai-v9-1537",
+   "title": "الجامع الصحيح",
+   "author": "بخاری، محمد بن اسماعیل",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "صحيح البخاري، الطبعة السلطانية، المطبعة الكبرى الأميرية ببولاق، 1311 هـ (تصوير دار طوق النجاة، بيروت، 1422 هـ)",
+     "url": "https://shamela.ws/book/1681"
+    }
+   ]
+  },
+  {
+   "slug": "sai-u-muslim-v21-815",
+   "title": "صحیح مسلم",
+   "author": "قشیری نیشابوری، مسلم بن الحجاج",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "صحيح مسلم، تحقيق: محمد فؤاد عبد الباقي، مطبعة عيسى البابي الحلبي، القاهرة، 1374 هـ - 1955 م",
+     "url": "https://shamela.ws/book/1727"
+    }
+   ]
+  },
+  {
+   "slug": "sunan-u-ibn-i-maja-v18-1143",
+   "title": "سنن ابن ماجه",
+   "author": "ابن ماجه، محمد بن یزید",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "سنن ابن ماجه، تحقيق: محمد فؤاد عبد الباقي، دار إحياء الكتب العربية - فيصل عيسى البابي الحلبي",
+     "url": "https://shamela.ws/book/1198"
+    }
+   ]
+  },
+  {
+   "slug": "sunan-u-abi-dawud-v18-1144",
+   "title": "سنن ابی داود",
+   "author": "ابوداود، سلیمان بن اشعث",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "سنن أبي داود، تحقيق: محمد محيي الدين عبد الحميد، المكتبة العصرية، صيدا - بيروت",
+     "url": "https://shamela.ws/book/1726"
+    }
+   ]
+  },
+  {
+   "slug": "adab-ul-katib-v2-1262",
+   "title": "ادب الکاتب",
+   "author": "ابن قتیبه، عبدالله بن مسلم",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "أدب الكاتب، تحقيق: محمد الدالي، مؤسسة الرسالة",
+     "url": "https://shamela.ws/book/26349"
+    }
+   ]
+  },
+  {
+   "slug": "کتاب-الأنواء-82243",
+   "title": "کتاب الأنواء",
+   "author": "ابن قتیبة، عبد الله ابن مسلم",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الأنواء في مواسم العرب",
+     "url": "https://shamela.ws/book/9093"
+    }
+   ]
+  },
+  {
+   "slug": "al-maaref-v30-209",
+   "title": "المعارف",
+   "author": "ابن قتیبه، عبدالله بن مسلم",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "المعارف، تحقيق: ثروت عكاشة، الهيئة المصرية العامة للكتاب، القاهرة، الثانية، 1992 م",
+     "url": "https://shamela.ws/book/12129"
+    }
+   ]
+  },
+  {
+   "slug": "garib-ul-adi-v23-629",
+   "title": "غریب الحدیث",
+   "author": "ابن قتیبه، عبدالله بن مسلم",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "غريب الحديث، تحقيق: د. عبد الله الجبوري، مطبعة العاني - بغداد، الأولى، 1397 هـ",
+     "url": "https://shamela.ws/book/7012"
+    }
+   ]
+  },
+  {
+   "slug": "الشعر-والشعراء-88087",
+   "title": "الشعر والشعراء",
+   "author": "ابو محمد عبد الله بن مسلم بن قتیبه",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الشعر والشعراء، دار الحديث، القاهرة، 1423 هـ",
+     "url": "https://shamela.ws/book/23785"
+    }
+   ]
+  },
+  {
+   "slug": "tawil-u-muskil-il-quran-v6-2099",
+   "title": "تأویل مشکل القرآن",
+   "author": "ابن قتیبه، عبدالله بن مسلم",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تأويل مشكل القرآن، تحقيق: إبراهيم شمس الدين، دار الكتب العلمية، بيروت",
+     "url": "https://shamela.ws/book/23596"
+    }
+   ]
+  },
+  {
+   "slug": "ansab-ul-asraf-v5-14",
+   "title": "أنساب الأشراف",
+   "author": "بلاذری، احمد بن یحیی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "جمل من أنساب الأشراف، تحقيق: سهيل زكار ورياض زركلي، دار الفكر - بيروت، الأولى، 1417 هـ - 1996 م",
+     "url": "https://shamela.ws/book/9773"
+    }
+   ]
+  },
+  {
+   "slug": "al-jami-us-sai-v9-1538",
+   "title": "الجامع الصحيح",
+   "author": "ترمذی، محمد بن عیسی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "سنن الترمذي، تحقيق: أحمد محمد شاكر ومحمد فؤاد عبد الباقي وإبراهيم عطوة عوض، مصطفى البابي الحلبي - مصر، الثانية، 1395 هـ - 1975 م",
+     "url": "https://shamela.ws/book/1435"
+    }
+   ]
+  },
+  {
+   "slug": "as-samail-un-nabawiyya-wa-l-xasail-ul-mustafawiya-v21-300",
+   "title": "الشمائل النبویة و الخصائل المصطفویة",
+   "author": "ترمذی، محمد بن عیسی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الشمائل المحمدية، تحقيق: سيد بن عباس الجليمي، المكتبة التجارية - مكة المكرمة، الأولى، 1413 هـ - 1993 م",
+     "url": "https://shamela.ws/book/13037"
+    }
+   ]
+  },
+  {
+   "slug": "as-samt-v21-1485",
+   "title": "الصمت",
+   "author": "ابن ابی الدنیا، عبدالله بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الصمت وآداب اللسان، تحقيق: أبو إسحاق الحويني، دار الكتاب العربي - بيروت، الأولى، 1410 هـ - 1990 م",
+     "url": "https://shamela.ws/book/13039"
+    }
+   ]
+  },
+  {
+   "slug": "کتاب-الشکر-87100",
+   "title": "کتاب الشکر",
+   "author": "ابو بکر عبد الله بن محمد بن عبید بن ابی الدنیا القرشی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الشكر، تحقيق: بدر البدر، المكتب الإسلامي - الكويت، الثالثة، 1400 هـ - 1980 م",
+     "url": "https://shamela.ws/book/13036"
+    }
+   ]
+  },
+  {
+   "slug": "at-tawakkul-ala-l-lah-v9-1062",
+   "title": "التوكل علی الله",
+   "author": "ابن ابی الدنیا، عبدالله بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "التوكل على الله (ضمن مجموعة رسائل ابن أبي الدنيا)، تحقيق: مصطفى عبد القادر عطا، مؤسسة الكتب الثقافية، بيروت، الأولى، 1413 هـ - 1993 م",
+     "url": "https://shamela.ws/book/8254"
+    }
+   ]
+  },
+  {
+   "slug": "at-tawba-v9-795",
+   "title": "التوبة",
+   "author": "ابن ابی الدنیا، عبدالله بن محمد",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "كتاب التوبة، تحقيق: مجدي السيد إبراهيم، مكتبة القرآن، مصر",
+     "url": "https://shamela.ws/book/8253"
+    }
+   ]
+  },
+  {
+   "slug": "al-kamil-fi-l-luga-v25-1542",
+   "title": "الكامل في اللغة",
+   "author": "مبرّد، محمد بن یزید",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "الكامل في اللغة والأدب، تحقيق: محمد أبو الفضل إبراهيم، دار الفكر العربي - القاهرة، الثالثة 1417 هـ - 1997 م",
+     "url": "https://shamela.ws/book/8505"
+    }
+   ]
+  },
+  {
+   "slug": "al-muqtazab-fi-n-naw-v31-404",
+   "title": "المقتضب فی النحو",
+   "author": "مبرد، محمد بن یزید",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "المقتضب، تحقيق: محمد عبد الخالق عظيمة، عالم الكتب - بيروت",
+     "url": "https://shamela.ws/book/6965"
+    }
+   ]
+  },
+  {
+   "slug": "basair-ud-darajat-v6-45",
+   "title": "بصائر الدرجات",
+   "author": "صفار، محمد بن حسن",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "بصائر الدرجات",
+     "url": "https://archive.org/details/bsair-aldrjat"
+    }
+   ]
+  },
+  {
+   "slug": "al-musnad-ul-bazzaz-v29-957",
+   "title": "المسند البزاز",
+   "author": "بزاز، احمد بن عمرو",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "مسند البزار المنشور باسم البحر الزخار، تحقيق: محفوظ الرحمن زين الله وعادل بن سعد وصبري عبد الخالق الشافعي، مكتبة العلوم والحكم - المدينة المنورة، 1988–2009 م",
+     "url": "https://shamela.ws/book/12981"
+    }
+   ]
+  },
+  {
+   "slug": "nawadir-ul-usul-fi-marifat-i-axbar-ur-rasul-v33-1825",
+   "title": "نوادر الاصول فی معرفة اخبار الرسول",
+   "author": "حکیم ترمذی، محمد بن علی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "نوادر الأصول في أحاديث الرسول، تحقيق: عبد الرحمن عميرة، دار الجيل - بيروت",
+     "url": "https://shamela.ws/book/720"
+    }
+   ]
+  },
+  {
+   "slug": "as-sunan-ul-kabira-v18-1149",
+   "title": "السنن الكبيرة",
+   "author": "نسائی، احمد بن علی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "السنن الكبرى، تحقيق: حسن عبد المنعم شلبي، مؤسسة الرسالة - بيروت، الأولى، 1421 هـ - 2001 م",
+     "url": "https://shamela.ws/book/8361"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "سنن النسائی",
+   "author": "نسائی، احمد بن علی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "سنن النسائي المجتبى، تحقيق: محمد رضوان عرقسوسي ومحمد أنس مصطفى الخن وآخرين، دار الرسالة العالمية، الأولى، 1439 هـ - 2018 م",
+     "url": "https://shamela.ws/book/1339"
+    }
+   ]
+  },
+  {
+   "slug": "musnad-u-abi-yala-al-musili-v29-950",
+   "title": "مسند ابی یعلی الموصلی",
+   "author": "تمیمی، احمد بن علی",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "مسند أبي يعلى الموصلي، تحقيق: سعيد بن محمد السناري، دار الحديث - القاهرة، الأولى، 1434 هـ - 2013 م",
+     "url": "https://shamela.ws/book/181"
+    }
+   ]
+  },
+  {
+   "slug": "tafsir-ul-quran-il-karim-v8-2016",
+   "title": "تفسیر القرآن الكريم",
+   "author": "قمی، علی بن ابراهیم",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تفسير القمي، مجلدان",
+     "url": "https://archive.org/details/1_20250308_20250308_1122"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "جامع البیان فی تفسیر القرآن",
+   "author": "طبری، محمد بن جریر",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "جامع البيان عن تأويل آي القرآن، دار التربية والتراث - مكة المكرمة",
+     "url": "https://shamela.ws/book/43"
+    }
+   ]
+  },
+  {
+   "slug": "tahib-ul-aar-wa-tafsil-u-maani-abit-an-ir-rasul-il-lah-min-al-axbar-v9-1084",
+   "title": "تهذیب الآثار و تفصیل معانی الثابت عن الرسول الله (ص) من الأخبار",
+   "author": "طبری، محمد بن جریر",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تهذيب الآثار (الجزء المفقود)، تحقيق: علي رضا بن عبد الله بن علي رضا، دار المأمون للتراث - دمشق، الأولى، 1416هـ - 1995م",
+     "url": "https://shamela.ws/book/5597"
+    }
+   ]
+  },
+  {
+   "slug": "tarix-ur-rusul-wa-l-muluk-v6-1560",
+   "title": "تاریخ الرسل و الملوک",
+   "author": "طبری، محمد بن جریر",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "تاريخ الطبري = تاريخ الرسل والملوك، تحقيق: محمد أبو الفضل إبراهيم، دار المعارف بمصر، الثانية 1387 هـ - 1967 م",
+     "url": "https://shamela.ws/book/9783"
+    }
+   ]
+  },
+  {
+   "slug": null,
+   "title": "البعث و النشور",
+   "author": "سجستانی، عبدالله بن سلیمان",
+   "links": [
+    {
+     "kind": "edition",
+     "label": "البعث، تحقيق: أبو هاجر محمد السعيد بن بسيوني زغلول، دار الكتب العلمية، بيروت، الأولى، 1407 هـ - 1987 م",
+     "url": "https://shamela.ws/book/8251"
+    }
+   ]
+  }
+ ]
+}
