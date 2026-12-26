@@ -156,8 +156,8 @@ class VisitStatsTest extends TestCase
         $this->assertSame(2, DB::table('page_view_daily')->where('type', PageViews::LANDING)->count());
 
         $admin = User::create(['name' => 'مدیر فرود', 'email' => 'landing-admin@fahares.net', 'password' => 'password123', 'role' => 'admin']);
-        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
-            ->assertSeeInOrder(['صفحه‌های فرود', 'اثر فرود آزمون', '۳', 'جست‌وجوی Google ۲، ایمیل و پیام‌رسان ۱']);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'sources']))->assertOk()
+            ->assertSeeInOrder(['صفحه‌های فرود', 'اثر فرود آزمون', 'جست‌وجوی Google ۲، ایمیل و پیام‌رسان ۱', '۳']);
     }
 
     public function test_a_comparison_is_counted_with_its_copies_and_one_copy_from_outside_is_not(): void
@@ -185,8 +185,9 @@ class VisitStatsTest extends TestCase
         $this->assertSame(['compare'], DB::table('page_views')->distinct()->pluck('ref')->all(), 'the page keeps its own total');
 
         $admin = User::create(['name' => 'مدیر مقایسه', 'email' => 'visit-cmp@fahares.net', 'password' => 'password123', 'role' => 'admin']);
-        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
-            ->assertSee('نسخه‌های مقایسه‌شده')->assertSee(route('compare', ['ms' => "{$a->id},{$b->id}"]), false)
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'content']))->assertOk()
+            ->assertSee('نسخه‌های مقایسه‌شده')->assertSee(route('compare', ['ms' => "{$a->id},{$b->id}"]), false);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'behaviour']))->assertOk()
             ->assertSee('بازه‌های IP پربازدید')->assertSee('203.0.113.0/24');
 
         // Folded, the counts stay the same
@@ -207,7 +208,7 @@ class VisitStatsTest extends TestCase
         $this->assertSame([$source->code, $topic], DB::table('page_views')->orderBy('id')->pluck('detail')->all());
 
         $admin = User::create(['name' => 'مدیر ارجاع', 'email' => 'visit-cite@fahares.net', 'password' => 'password123', 'role' => 'admin']);
-        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'content']))->assertOk()
             ->assertSeeInOrder(['ارجاع‌های بازشده', 'آمار ارجاع', 'موضوع‌های بینش‌ها', config("insights.topics.$topic.name")]);
     }
 
@@ -334,12 +335,16 @@ class VisitStatsTest extends TestCase
         $admin = User::create(['name' => 'مدیر بازدید', 'email' => 'visit-admin@fahares.net', 'password' => 'password123', 'role' => 'admin']);
         $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
             ->assertSee('بازدید در هر روز')
-            ->assertSee('جست‌وجوی Google')->assertSee('example.org')
+            ->assertSee('جست‌وجوی Google')->assertSee('data-visit-chart', false)
+            ->assertSee(route('admin.search-stats.index', ['days' => 30]), false);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'sources']))->assertOk()->assertSee('example.org')
             // Gmail is mail, not a search; the way back from signing in with Google is no way into the site
             ->assertSee('ایمیل و پیام‌رسان')->assertSee('Gmail (برنامه)')->assertDontSee('accounts.google.com')
-            ->assertSee('۱ بازدید دیگر با کلیک درون خود سایت')
-            ->assertSeeInOrder(['پربازدیدترین آثار', 'اثر پربازدید آزمون', 'صفحه‌های منبع پربازدید', 'ج ۵، ص ۳۳۶۶'])
-            ->assertSee(route('admin.search-stats.index', ['days' => 30]), false);
+            ->assertSee('۱ بازدید دیگر با کلیک درون خود سایت');
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'content']))->assertOk()
+            ->assertSeeInOrder(['پربازدیدترین آثار', 'اثر پربازدید آزمون', 'صفحه‌های منبع پربازدید', 'ج ۵، ص ۳۳۶۶']);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'content', 'kind' => 'work']))->assertOk()
+            ->assertSee('اثر پربازدید آزمون')->assertDontSee('ج ۵، ص ۳۳۶۶');
         $this->actingAs($admin)->get(route('admin.dashboard'))->assertSee(route('admin.visit-stats.index'), false);
         // The record's page tells its admins its views
         $this->actingAs($admin)->get(route('works.show', $work))->assertSee('۳ بازدید');
@@ -407,10 +412,10 @@ class VisitStatsTest extends TestCase
         $admin = User::create(['name' => 'مدیر زبان', 'email' => 'visit-lang@fahares.net', 'password' => 'password123', 'role' => 'admin']);
 
         DB::table('page_views')->insert([$row('fa'), $row(null)]);
-        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()->assertDontSee('زبان صفحه');
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'audience']))->assertOk()->assertDontSee('زبان صفحه');
 
         DB::table('page_views')->insert([$row('ar')]);
-        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()->assertSee('زبان صفحه')->assertSee('العربية');
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'audience']))->assertOk()->assertSee('زبان صفحه')->assertSee('العربية');
     }
 
     public function test_the_visitors_country_is_noted_from_the_address(): void
@@ -453,7 +458,87 @@ class VisitStatsTest extends TestCase
         DB::table('page_views')->insert([$row('IR'), $row('IR'), $row('IQ'), $row(null)]);
         $admin = User::create(['name' => 'مدیر کشور', 'email' => 'visit-country@fahares.net', 'password' => 'password123', 'role' => 'admin']);
 
-        $this->actingAs($admin)->get(route('admin.visit-stats.index'))->assertOk()
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'audience']))->assertOk()
             ->assertSee('کشور بازدیدکننده')->assertSeeInOrder(['ایران', 'عراق', 'نامعلوم'])->assertSee('IP Geolocation by DB-IP');
+    }
+
+    /** A page opened with these fields in its beacon; returns the tag */
+    private function beacon(string $page, array $fields, array $headers = []): array
+    {
+        $headers += self::BROWSER;
+        $tag = $this->tag($this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders($headers)->get($page));
+        $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders($headers)->post($tag['url'], ['v' => $tag['v']] + $fields)->assertNoContent();
+
+        return $tag;
+    }
+
+    public function test_the_browsers_facts_and_the_reading_time_are_kept(): void
+    {
+        $page = route('libraries.show', $this->library());
+        $reader = str_repeat('ab', 8);
+        $tag = $this->beacon($page, ['i' => $reader, 's' => str_repeat('cd', 8), 'w' => 1920, 'c' => 'telegram||نوروز<b>']);
+        $this->beacon($page, ['i' => "x' OR 1", 's' => 'short', 'w' => -5], ['User-Agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile/15E148 Safari/604.1']);
+        // Sent each time the page is hidden, the whole time so far; the greatest stands, and never more than the page's age
+        $leave = fn (string $v, int $t, int $d) => $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders(self::BROWSER)
+            ->post($tag['url'], ['v' => $v, 't' => $t, 'd' => $d])->assertNoContent();
+        $leave($tag['v'], 40, 70);
+        $leave($tag['v'], 12, 90);
+        $leave($tag['v'] . 'x', 55, 99);
+
+        $this->assertSame(2, PageViews::flush(true), 'a page left is not another view');
+        [$first, $second] = DB::table('page_views')->orderBy('id')->get()->all();
+        $this->assertSame([$reader, str_repeat('cd', 8), 'Firefox', 'Linux', 1920, 'telegram||نوروزb', 40, 90],
+            [$first->reader, $first->session, $first->browser, $first->os, (int) $first->screen, $first->campaign, (int) $first->seconds, (int) $first->scroll]);
+        $this->assertSame([null, null, 'Safari', 'iOS', null, null, null], [$second->reader, $second->session, $second->browser, $second->os, $second->screen, $second->campaign, $second->seconds]);
+        $leave($tag['v'], 86400, 100);
+        PageViews::flush(true);
+        $this->assertLessThanOrEqual(120, (int) DB::table('page_views')->orderBy('id')->value('seconds'));
+        $this->assertSame([], glob($this->buffer . '/leave-*'));
+
+        $admin = User::create(['name' => 'مدیر رفتار', 'email' => 'visit-facts@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'behaviour']))->assertOk()->assertSee('نشست تک‌صفحه‌ای');
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'audience']))->assertOk()->assertSee('Firefox')->assertSee('iOS')->assertSee('از ۱ مرورگر');
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['tab' => 'sources']))->assertOk()->assertSee('telegram / نوروزb');
+    }
+
+    public function test_a_reader_who_comes_back_another_day_is_known(): void
+    {
+        $row = fn (int $ago, string $reader) => ['day' => now(PageViews::TIMEZONE)->subDays($ago)->toDateString(), 'type' => 'page', 'ref' => 'home', 'visitor' => "v$ago", 'reader' => $reader];
+        DB::table('page_views')->insert([$row(40, 'reader-a'), $row(1, 'reader-a'), $row(1, 'reader-b'), $row(1, 'reader-b'), $row(0, 'reader-c'), $row(40, 'reader-d')]);
+        $report = new \App\Support\VisitReport(\App\Support\VisitPeriod::fromRequest(request()));
+        $this->assertSame(['all' => 3, 'returning' => 1], $report->readers());
+    }
+
+    public function test_the_readers_of_crawled_days_are_estimated_and_their_shares_left_out(): void
+    {
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-10 12:00', PageViews::TIMEZONE));
+        config(['visits.crawled' => [['2026-12-05', '2026-12-06']], 'visits.crawled_base' => ['2026-12-01', '2026-12-04']]);
+        $rows = [];
+        foreach (range(1, 9) as $d) {
+            $crawled = in_array($d, [5, 6], true);
+            foreach ([[PageViews::SITE, '', $crawled ? 9000 : 200, $crawled ? 8000 : 80], ['_device', 'mobile', 100, 40], ['_device', 'desktop', $crawled ? 8900 : 100, 40],
+                ['_country', $crawled ? 'US' : 'IR', $crawled ? 9000 : 200, 80]] as [$type, $ref, $views, $visitors]) {
+                $rows[] = ['day' => "2026-12-0$d", 'type' => $type, 'ref' => $ref, 'views' => $views, 'visitors' => $visitors];
+            }
+        }
+        DB::table('page_view_daily')->insert($rows);
+        $period = \App\Support\VisitPeriod::fromRequest(\Illuminate\Http\Request::create('/?from=' . urlencode(\App\Support\Jalali::format(now()->parse('2026-12-04'), 'y/M/d')) . '&to=' . urlencode(\App\Support\Jalali::format(now()->parse('2026-12-07'), 'y/M/d'))));
+        $this->assertSame(['2026-12-04', '2026-12-07'], [$period->since(), $period->until()]);
+
+        $report = new \App\Support\VisitReport($period);
+        $this->assertSame([200, 200, 200, 200], array_column($report->daily(), 'views'));
+        $this->assertSame([false, true, true, false], array_column($report->daily(), 'estimated'));
+        $this->assertSame(['IR' => 400], $report->breakdown('_country')->all());
+        $raw = new \App\Support\VisitReport($period, true);
+        $this->assertSame([200, 9000, 9000, 200], array_column($raw->daily(), 'views'));
+
+        $admin = User::create(['name' => 'مدیر برآورد', 'email' => 'visit-estimate@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        foreach (array_keys(\App\Http\Controllers\Admin\VisitStatsController::TABS) as $tab) {
+            $this->actingAs($admin)->get(route('admin.visit-stats.index', ['days' => 7, 'tab' => $tab]))->assertOk()->assertSee('برآورد');
+            $this->actingAs($admin)->get(route('admin.visit-stats.index', ['days' => 1, 'tab' => $tab, 'raw' => 1]))->assertOk();
+        }
+        // Three whole days against the three before them, one of each side estimated: the whole is compared
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['from' => \App\Support\Jalali::format(now()->parse('2026-12-07'), 'y/M/d')]))->assertOk()->assertSee('درصدها در برابر');
+        $this->actingAs($admin)->get(route('admin.visit-stats.index', ['days' => 365]))->assertOk()->assertSee('مقایسه نمی‌شود');
     }
 }
