@@ -20027,6 +20027,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برگ‌های نبوده در اسکن:** ج ۳۷ ص ۱ تا ۳، ۴۰۰ و ۴۰۱؛ ج ۳۸ تا ص ۹، ۶۲۸ و ۶۲۹؛ ج ۴۱ ص ۱۲ تا ۱۷، ۲۶۶ و ۲۶۷.
 - **دستورها:** `sources:import-pages majlis <فایل> --volume=NN` برای هفت جلد، سپس `sources:take-texts catalogue-af2952129bfd --by-title`؛ باید ۶٬۷۱۴ متن بگیرد (۲۸ تا با صفحۀ دیگر، ۷ تا از آن‌ها در ج ۲۹ و ۳۲) و اجرای دوم هیچ. سپس `text_status` مدخل‌های ۵۹۸۷۵۵، ۷۰۹۸۴۴، ۷۱۳۹۱۳، ۵۹۵۳۶۴ و ۷۰۴۰۷۲ (نسخه‌های ۱۰۲۷۴/۱ و ۲، ۹۲۰۰، ۴۱۸/۵ کر و ۴۸۳ کر) `stale` شود و `sources:retext --entry=…` برایشان اجرا شود.
 - **بی‌متن:** ۶۵ نسخۀ این هفت جلد. بیشترشان در برگ‌های نبوده‌اند (۱۴۰۰۱، ۱۴۵۰۱، ۱۳۸۳۹، ۱۴۴۷۴) یا شماره‌شان در فنخا نادرست است (۲۱۳۴۶۳/۱، ۱۳۸۷۴۱/۳۹، ۶/۱۳۷۹۴/۲).
+- **اجرا در پروداکشن (۵ دی ۱۴۰۵):** پشتیبان `before_step14_839_prod_20261226.ndjson.gz` (۳۹٬۵۱۹ مدخل، ۲٬۱۷۶ صفحه، ۵۴ جلد). هنگام `sources:take-texts` ارتباط ssh از سوی سرور قطع شد (خروج ۲۵۵) و قفل `prod-run` آزاد شد، ولی فرمان روی سرور تا پایان رفت: شمار هر هفت جلد با تمرین محلی یکی است و ۶٬۷۱۴ ردیف در `audit_logs` هست. سپس اجرای دوم ۰، `sources:retext` پنج مدخل، و `fahares:reviewed-drift` بی‌مورد.
 
 ### گام ۱۴.۸۴۰: برگه‌های `kalam-turath` و ج ۱ `monzavi`
 - **فایل‌ها:** `../fahares-sources/kalam-turath-scan/` (`v1–v5.pdf`، `v0N.map.json`، `images/`: ۵۶۸ + ۴۹۳ + ۵۷۰ + ۵۷۶ + ۵۳۹ = ۲٬۷۴۶ پرونده، ۱۸۰ مگابایت) و `../fahares-sources/monzavi-fehrestvareh-scan/` (`v01.pdf` md5 `d59ac854b50c171cf18a654b2b361012`، ۷۹۵ پرونده، ۶۱ مگابایت). ساخت با `extract_edition_pages.py --map … --width 1000 --mupdf --keep-foot`.
