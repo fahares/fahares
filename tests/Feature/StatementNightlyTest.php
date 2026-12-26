@@ -58,7 +58,9 @@ class StatementNightlyTest extends TestCase
         $plain = $this->copy(['scribe_name' => 'حسن بن حسین']);
         $flagged = $this->copy(['scribe_name' => 'سید محمد طباطبائی و عبد المجید حسینی', 'has_other_scribes' => true]);
 
+        $this->assertFalse(ShadowLog::begun());
         $this->artisan('statements:nightly', ['--baseline' => true])->assertSuccessful();
+        $this->assertTrue(ShadowLog::begun());
         $this->assertSame(1, Statement::query()->where('subject_entity_id', Entity::for($plain)->id)->count());
         // the flag that says «and others» where the wording names none is a difference read before the period began
         $this->assertSame([[Entity::for($flagged)->id, 1]], DB::table(ShadowLog::TABLE)->get()->map(fn ($r) => [$r->entity_id, (int) $r->baseline])->all());

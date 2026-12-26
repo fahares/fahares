@@ -98,8 +98,8 @@ Schedule::command('notes:triage --write')->hourly()->withoutOverlapping(60)
 // The statement model's shadow period (backlog item 206, step 14.845): each night the attestations are brought in step
 // with what today's code wrote in the records' columns, the statements of what changed are built again, and the
 // records that changed are compared with their columns; once a week every copy is compared. Nothing runs before the
-// model has been filled.
+// baseline has been taken by hand (`statements:nightly --all --baseline`): the first run is a person's, not the scheduler's.
 Schedule::command('statements:nightly')->dailyAt('01:10')->timezone('Asia/Tehran')->withoutOverlapping(120)
-    ->when(fn () => \Illuminate\Support\Facades\DB::table('attestations')->exists());
+    ->when(fn () => \App\Statements\ShadowLog::begun());
 Schedule::command('statements:nightly --all --no-fill')->fridays()->at('02:00')->timezone('Asia/Tehran')->withoutOverlapping(180)
-    ->when(fn () => \Illuminate\Support\Facades\DB::table('attestations')->exists());
+    ->when(fn () => \App\Statements\ShadowLog::begun());
