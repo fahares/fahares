@@ -109,7 +109,9 @@ class StatementFillTest extends TestCase
             $this->assertSame($differing, array_keys((new Projector())->differences($entity)));
         }
         foreach (['حسن و غیره' => 'حسن', 'ابراهیم و کاتبان دیگر' => 'ابراهیم', 'عبدالکریم خالدی و برادرش' => 'عبدالکریم خالدی',
-            'محمد الطریحی و ...' => 'محمد الطریحی', 'علی اکبر و حسین بن منصور' => null, 'و دیگران' => null] as $wording => $named) {
+            'محمد الطریحی و ...' => 'محمد الطریحی', 'علی اکبر و حسین بن منصور' => null, 'و دیگران' => null,
+            'جعفر بن غازی رازی با دو پسرش' => 'جعفر بن غازی رازی', 'ولد ملا ... بیدرون کوکو ...' => null,
+            'مجدالدین اصفهانی (تا پایان) و بقیه از کاتبان دیگر' => 'مجدالدین اصفهانی (تا پایان)'] as $wording => $named) {
             $this->assertSame([$named ?? $wording, $named !== null], array_slice(ScribeRecord::splitOthers($wording), 0, 2), $wording);
         }
     }

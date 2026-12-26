@@ -67,9 +67,9 @@ final class ScribeRecord
 
     /**
      * What a source writes after the names for scribes it does not name: «و دیگران», «و غیره», «و چند کاتب دیگر», «و
-     * برادرش» (step 14.842). A word of doubt may stand before it: «و احتمالاً دیگران».
+     * برادرش», «با دو پسرش» (step 14.842). The «و» stands alone: the one that ends «دو» or a name is not it. A word of doubt may stand before it: «و احتمالاً دیگران».
      */
-    private const OTHERS = '(?:دیگران|غیره|غیر ?هما?|غیرهم|جز او|دیگری|\\.{2,}|…|چند (?:نفر|تن|کاتب) دیگر|کاتب(?:ی|ان|انی)? دیگر|کس(?:ی|ان|انی) دیگر'
+    private const OTHERS = '(?:دیگران|غیره|غیر ?هما?|غیرهم|جز او|دیگری|\\.{2,}|…|چند (?:نفر|تن|کاتب) دیگر|(?:بقیه )?(?:از )?کاتب(?:ی|ان|انی)? دیگر|کس(?:ی|ان|انی) دیگر'
         . '|(?:برادر|پسر|فرزند|فرزندان|پدر|شاگرد|شاگردان)(?:ش|شان| وی| او))';
 
     private const ROLES = 'م[ؤو]لف|مصنف|مترجم|ناظم|شارح|محشی|جامع|گردآورنده|مصحح';
@@ -287,7 +287,7 @@ final class ScribeRecord
      */
     public static function splitOthers(?string $wording): array
     {
-        if ($wording === null || ! preg_match('/^(.*?\S)\s*[،,]?\s*و\s+(?:(' . \App\Support\Certainty::NAME_WORDS . ')\s+)?' . self::OTHERS . '\s*[.]?$/us',
+        if ($wording === null || ! preg_match('/^(.*?\S)(?:\s*[،,]\s*|\s+)(?:و|با(?: مساعدت| کمک| همکاری)?)\s+(?:(' . \App\Support\Certainty::NAME_WORDS . ')\s+)?(?:دو |سه |چند )?' . self::OTHERS . '\s*[.]?$/us',
             trim(str_replace("\u{200C}", ' ', $wording)), $m)) {
             return [$wording, false, null];
         }
