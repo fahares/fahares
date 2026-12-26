@@ -71,6 +71,7 @@ final class Effective
         return $chosen->sortBy(fn (array $row) => [
             // «none» after the names, the preferred one first, then the order its source gave
             $row['statement']->value_key === ValueKey::ABSENT,
+            $row['statement']->value_key === ValueKey::OTHERS,
             ! $row['statement']->preferred,
             (float) ($order[$row['attestation']?->id] ?? PHP_INT_MAX),
             $row['attestation']?->id ?? PHP_INT_MAX,

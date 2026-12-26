@@ -34,6 +34,20 @@ final class Value
         return new self(ValueType::EntityOrName, entityId: $entityId, text: self::clean($name), lang: $lang);
     }
 
+    /** «And others»: scribes the source says there are and does not name (the user's decision, 5 Dey 1405). */
+    public const OTHERS = 'others';
+
+    /** The unnamed others beside the names of a property whose value is a name. */
+    public static function others(): self
+    {
+        return new self(ValueType::EntityOrName, term: self::OTHERS);
+    }
+
+    public function isOthers(): bool
+    {
+        return $this->type === ValueType::EntityOrName && $this->term === self::OTHERS;
+    }
+
     public static function text(string $text, ?string $lang = null): self
     {
         return new self(ValueType::ShortText, text: self::clean($text), lang: $lang);

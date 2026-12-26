@@ -15,6 +15,9 @@ final class ValueKey
     /** The key of «the source says there is none». */
     public const ABSENT = 'absent';
 
+    /** The key of «and others, not named». */
+    public const OTHERS = 'others';
+
     /** A key is stored in 190 characters; a longer one keeps its start and ends in a hash of the whole. */
     private const LIMIT = 190;
 
@@ -31,7 +34,7 @@ final class ValueKey
     {
         $key = match ($value->type) {
             ValueType::Entity => 'e:' . $value->entityId,
-            ValueType::EntityOrName => $value->entityId ? 'e:' . $value->entityId : 'n:' . NameForm::key((string) $value->text),
+            ValueType::EntityOrName => $value->isOthers() ? self::OTHERS : ($value->entityId ? 'e:' . $value->entityId : 'n:' . NameForm::key((string) $value->text)),
             ValueType::ShortText, ValueType::LongText => 't:' . self::text((string) $value->text),
             ValueType::Term => 'w:' . self::text((string) $value->term),
             ValueType::Number => '#:' . self::number($value->number),

@@ -270,6 +270,13 @@ final class Gateway
         if ($value->type !== $definition->valueType) {
             throw new Refused("«{$definition->key}» takes a {$definition->valueType->value}, not a {$value->type->value}.");
         }
+        if ($value->isOthers()) {
+            if (! $definition->absenceMeaningful || $value->entityId || $stance !== Attestation::STANCE_ASSERTS) {
+                throw new Refused("«And others» is only asserted, of a property whose names a source may leave out.");
+            }
+
+            return;
+        }
         if ($value->type === ValueType::EntityOrName && ($value->text === null || $value->text === '')) {
             throw new Refused('A name is always there, recognised or not.');
         }

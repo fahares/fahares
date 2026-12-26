@@ -89,7 +89,7 @@ final class RecordFill
         // an attestation follows its entry, and an entry may have moved to another copy since: every entry of these copies
         $byEntry = DB::table('source_entries')->where('citable_type', \App\Models\Manuscript::class)->whereIn('citable_id', $ids)->pluck('citable_id', 'id');
         $byEntity = DB::table('entities')->where('type', Entity::MANUSCRIPT)->whereIn('record_id', $ids)->pluck('record_id', 'id');
-        $columns = ['id', 'source_entry_id', 'subject_entity_id', 'stance', 'value_entity_id', 'value_text', 'raw_text', 'certainty', 'hedge_raw'];
+        $columns = ['id', 'source_entry_id', 'subject_entity_id', 'stance', 'value_entity_id', 'value_text', 'value_term', 'raw_text', 'certainty', 'hedge_raw'];
         $query = fn () => DB::table('attestations')->where('property_id', $property)->where('method', ScribeRecord::METHOD)->whereNull('retracted_at');
         $rows = $query()->whereIn('source_entry_id', $byEntry->keys())->get($columns)
             ->merge($byEntity->isEmpty() ? [] : $query()->whereNull('source_entry_id')->whereIn('subject_entity_id', $byEntity->keys())->get($columns));
@@ -100,7 +100,7 @@ final class RecordFill
         foreach ($rows as $row) {
             $copy = $row->source_entry_id ? $byEntry[$row->source_entry_id] : $byEntity[$row->subject_entity_id];
             $q = $qualifiers->get($row->id, collect())->keyBy('qualifier');
-            $standing[$copy][$row->id] = ['id' => $row->id, 'signature' => self::signature($row->stance, $row->value_entity_id, $row->value_text,
+            $standing[$copy][$row->id] = ['id' => $row->id, 'signature' => self::signature($row->stance, $row->value_entity_id, self::text($row),
                 $row->raw_text, $row->certainty, $row->hedge_raw, isset($q['order']) ? (int) $q['order']->value_number : null, $q['named_as']->value_term ?? null,
                 // an attestation that hangs on another entry than the record's own is not what the reader would write now
                 $row->source_entry_id === null || $row->source_entry_id === ($read[$copy]['entry_id'] ?? null))];
@@ -117,8 +117,14 @@ final class RecordFill
         return self::signature($draft['stance'],
             // a person with no entity yet has no attestation either
             $draft['person_id'] ? $entities[$draft['person_id']] ?? -1 : null,
-            $absent ? null : Value::name((string) $draft['name'])->text,
+            $absent ? null : (! empty($draft['others']) ? '@' . Value::OTHERS : Value::name((string) $draft['name'])->text),
             $draft['raw_text'], $draft['certainty'], $draft['hedge_raw'], $draft['order'], $draft['named_as'], true);
+    }
+
+    /** The value of a stored attestation as a draft's signature has it. */
+    public static function text(object $row): ?string
+    {
+        return $row->value_term === Value::OTHERS ? '@' . Value::OTHERS : $row->value_text;
     }
 
     public static function signature(string $stance, ?int $entity, ?string $text, ?string $wording, ?string $certainty, ?string $hedge, ?int $order,
